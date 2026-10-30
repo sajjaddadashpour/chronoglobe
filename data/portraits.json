@@ -10126,5 +10126,445 @@
   "license": "CC0",
   "what": "Flag of the Khanate of Khiva, \"The museum of Khiva displays (vertically) the flag used by the khanate of Khiva during the civil war (1917-1922). The khanate, which had been annexed by Russia in 1873, ",
   "src": "portraits/17cf0362d166.png"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_the_Great": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Friedrich_der_Gro%C3%9Fe_-_Johann_Georg_Ziesenis_-_Google_Cultural_Institute_(cropped_2).jpg",
+  "file": "File:Friedrich_der_Große_-_Johann_Georg_Ziesenis_-_Google_Cultural_Institute_(cropped_2).jpg",
+  "artist": "Johann Georg Ziesenis",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/6aa3a19ac7c0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_William_II_of_Prussia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Anton_Graff_-_Frederick_William_II_of_Prussia.png",
+  "file": "File:Anton_Graff_-_Frederick_William_II_of_Prussia.png",
+  "artist": "Anton Graff",
+  "license": "Public domain",
+  "what": "Portrait of Friedrich Wilhelm II oil on canvasmedium QS:P186,Q296955;P186,Q12321255,P518,Q861259 height: 48 cm (18.8 in); width: 38 cm (14.9 in)dimensions QS:P2048,48U174728dimensions QS:P2049,38U1747",
+  "src": "portraits/e76f933434c0.png"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_William_III_of_Prussia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Frederick_William_III.jpg",
+  "file": "File:Portrait_of_Frederick_William_III.jpg",
+  "artist": "After Franz Krüger",
+  "license": "Public domain",
+  "what": "Portrait of Frederick William III of Prussia",
+  "src": "portraits/254a187cb6f8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_William_IV_of_Prussia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Friedrich_Wilhelm_IV_of_Prussia_(1847).jpg",
+  "file": "File:Friedrich_Wilhelm_IV_of_Prussia_(1847).jpg",
+  "artist": "Hermann Biow",
+  "license": "Public domain",
+  "what": "Cropped 1847 Photograph of Friedrich Wilhelm IV of Prussia",
+  "src": "portraits/7f0a99638327.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Maria_Theresa": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Kaiserin_Maria_Theresia_(HRR).jpg",
+  "file": "File:Kaiserin_Maria_Theresia_(HRR).jpg",
+  "artist": "Martin van Meytens",
+  "license": "Public domain",
+  "what": "\"Meytens painted this portrait on the occasion of the opening of the new building of the Academy in 1759 (Husslein-Arco/Lechner 2014) vanaf 1759\" [1]",
+  "src": "portraits/4c5c8a59b53a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Joseph_II%2C_Holy_Roman_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Anton_von_Maron_006.png",
+  "file": "File:Anton_von_Maron_006.png",
+  "artist": "Anton von Maron",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/83d51ab90564.png"
+ },
+ "https://en.wikipedia.org/wiki/Leopold_II%2C_Holy_Roman_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Anton_Hickel_-_Portrait_of_Emperor_Leopold_II,_formerly_identified_as_Joseph_II.jpg",
+  "file": "File:Anton_Hickel_-_Portrait_of_Emperor_Leopold_II,_formerly_identified_as_Joseph_II.jpg",
+  "artist": "Anton Hickel",
+  "license": "Public domain",
+  "what": "Portrait of Leopold II, Holy Roman Emperor (1747-1792), formerly identified as his brother Joseph II, Holy Roman Emperor (1741-1790).",
+  "src": "portraits/9ac42e280280.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Francis_II%2C_Holy_Roman_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Francis_II,_Holy_Roman_Emperor_by_Friedrich_von_Amerling_(4x5_cropped).jpg",
+  "file": "File:Francis_II,_Holy_Roman_Emperor_by_Friedrich_von_Amerling_(4x5_cropped).jpg",
+  "artist": "Friedrich von Amerling",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/54bcf7a94ef6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ferdinand_I_of_Austria": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Kaiser_Ferdinand_I.jpg",
+  "file": "File:Kaiser_Ferdinand_I.jpg",
+  "artist": "Eduard Edlinger",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/8c9cea8675c8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Maximilian_III_Joseph%2C_Elector_of_Bavaria": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Maximilian_III_Joseph_of_Bavaria_by_Georges_Desmar%C3%A9es.jpg",
+  "file": "File:Maximilian_III_Joseph_of_Bavaria_by_Georges_Desmarées.jpg",
+  "artist": "Georg Desmarées",
+  "license": "Public domain",
+  "what": "Portrait of Maximilian III Joseph, Elector of Bavaria (1727-1777), husband of Maria Anna Sophia of Saxony (1728-1797).",
+  "src": "portraits/6f13471b9d20.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_Theodore%2C_Elector_of_Bavaria": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Kurf%C3%BCrst_Karl_Theodor_(Bayern).jpg",
+  "file": "File:Kurfürst_Karl_Theodor_(Bayern).jpg",
+  "artist": "Anna Dorothea Therbusch",
+  "license": "Public domain",
+  "what": "Charles Theodore, Elector of Bavaria (1724-1799)",
+  "src": "portraits/c42afdf1b470.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Maximilian_I_Joseph_of_Bavaria": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_Max_I_Joseph_in_Coronation_Robe.jpg",
+  "file": "File:King_Max_I_Joseph_in_Coronation_Robe.jpg",
+  "artist": "Joseph Karl Stieler",
+  "license": "Public domain",
+  "what": "Portrait of Maximilian I Joseph of Bavaria (1756-1825)",
+  "src": "portraits/e5fe99a9c438.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ludwig_I_of_Bavaria": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Joseph_Karl_Stieler_-_King_Ludwig_I_in_his_Coronation_Robes_-_WGA21796.jpg",
+  "file": "File:Joseph_Karl_Stieler_-_King_Ludwig_I_in_his_Coronation_Robes_-_WGA21796.jpg",
+  "artist": "Joseph Karl Stieler",
+  "license": "Public domain",
+  "what": "Portrait by Joseph Stieler, 1825",
+  "src": "portraits/8de74404f3b2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_Augustus_I_of_Saxony": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Frederick_Augustus_I_of_Saxony_by_Marcello_Bacciarelli_(ca_1808-1809).png",
+  "file": "File:Frederick_Augustus_I_of_Saxony_by_Marcello_Bacciarelli_(ca_1808-1809).png",
+  "artist": "Marcello Bacciarelli",
+  "license": "CC BY-SA 4.0",
+  "what": "Fryderyk August (1750-1827)",
+  "src": "portraits/21c5944df8f4.png"
+ },
+ "https://en.wikipedia.org/wiki/Anthony_of_Saxony": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Anton-sachsen.jpg",
+  "file": "File:Anton-sachsen.jpg",
+  "artist": "Carl Christian Vogel von Vogelstein",
+  "license": "Public domain",
+  "what": "Portrait of Anton I of Saxony (1755-1836), husband of Maria Theresa of Austria, Queen of Saxony (1767–1827).",
+  "src": "portraits/c4ad37f02a98.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_Augustus_II_of_Saxony": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_Frederick_Augustus_II_of_Saxony.jpg",
+  "file": "File:King_Frederick_Augustus_II_of_Saxony.jpg",
+  "artist": "Carl Christian Vogel von Vogelstein",
+  "license": "Public domain",
+  "what": "King Frederick Augustus II of Saxony",
+  "src": "portraits/1182259afea5.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ernest_Augustus%2C_King_of_Hanover": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ernest_Augustus_I_of_Hanover.PNG",
+  "file": "File:Ernest_Augustus_I_of_Hanover.PNG",
+  "artist": "George Dawe",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/0bcc7f6b4b37.png"
+ },
+ "https://en.wikipedia.org/wiki/Charles_Eugene%2C_Duke_of_W%C3%BCrttemberg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:900-249_Herzog_Carl_Eugen_(cropped).jpg",
+  "file": "File:900-249_Herzog_Carl_Eugen_(cropped).jpg",
+  "artist": "Christian Jakob Schlotterbeck",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/3326eac0b071.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_Eugene%2C_Duke_of_W%C3%BCrttemberg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Herzog_Ludwig_Eugen_von_W%C3%BCrttemberg_in_rotem_Uniformrock.jpg",
+  "file": "File:Herzog_Ludwig_Eugen_von_Württemberg_in_rotem_Uniformrock.jpg",
+  "artist": "Unidentified painter",
+  "license": "Public domain",
+  "what": "Wohl Portrait des Herzog Ludwig Eugen von Württemberg (1731-1795) in rotem Uniformrock mit Orden und goldenen Knöpfen als Halbfigur, ein Buch in seiner rechten Hand haltendMedium:",
+  "src": "portraits/3afd95b4935e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_II_Eugene%2C_Duke_of_W%C3%BCrttemberg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Circle_of_Pesne_-_Prince_Friedrich_Eugen_of_W%C3%BCrttemberg.png",
+  "file": "File:Circle_of_Pesne_-_Prince_Friedrich_Eugen_of_Württemberg.png",
+  "artist": "German School / Circle of Antoine Pesne",
+  "license": "Public domain",
+  "what": "Portrait of Friedrich II Eugen, Duke of Württemberg (1732-1797)",
+  "src": "portraits/2c87078c3187.png"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_I_of_W%C3%BCrttemberg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Seele-Friedrich_I..jpg",
+  "file": "File:Seele-Friedrich_I..jpg",
+  "artist": "Johann Baptist Seele",
+  "license": "Public domain",
+  "what": "Portrait of Frederick I of Württemberg (1754-1816)",
+  "src": "portraits/88932d29fd06.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_I_of_W%C3%BCrttemberg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nig_Wilhelm_I_W%C3%BCrtt.jpg",
+  "file": "File:König_Wilhelm_I_Württ.jpg",
+  "artist": "Joseph Karl Stieler",
+  "license": "Public domain",
+  "what": "König Wilhelm I. von Württemberg (1816-1864)",
+  "src": "portraits/143daa5ff398.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_Frederick%2C_Grand_Duke_of_Baden": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Karl_Friedrich_Markgraf_von_Baden.jpg",
+  "file": "File:Karl_Friedrich_Markgraf_von_Baden.jpg",
+  "artist": "Unidentified painter",
+  "license": "Public domain",
+  "what": "Karl Friedrich von Baden",
+  "src": "portraits/a137489c42f6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles%2C_Grand_Duke_of_Baden": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Grossherzog_Karl_von_Baden_1811.jpg",
+  "file": "File:Grossherzog_Karl_von_Baden_1811.jpg",
+  "artist": "François Gérard",
+  "license": "Public domain",
+  "what": "Portrait of Charles, Grand Duke of Baden (1786-1818), husband of Stéphanie de Beauharnais (1789-1860).",
+  "src": "portraits/97330998bca4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_I%2C_Grand_Duke_of_Baden": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Grossherzog_Ludwig_von_Baden_1820.jpg",
+  "file": "File:Grossherzog_Ludwig_von_Baden_1820.jpg",
+  "artist": "Unidentified painter",
+  "license": "Public domain",
+  "what": "Grand Duke Ludwig I. von Baden (1763-1830)",
+  "src": "portraits/aaf06211272d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Leopold%2C_Grand_Duke_of_Baden": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Leopold,_Grand_Duke_of_Baden.PNG",
+  "file": "File:Leopold,_Grand_Duke_of_Baden.PNG",
+  "artist": "Franz Xaver Winterhalter",
+  "license": "Public domain",
+  "what": "Leopold, Grand Duke of Baden",
+  "src": "portraits/d5eaa4fa5eb9.png"
+ },
+ "https://en.wikipedia.org/wiki/Adolphus_Frederick_IV%2C_Duke_of_Mecklenburg-Strelitz": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:HerzogAdolfFriedrichIV.jpg",
+  "file": "File:HerzogAdolfFriedrichIV.jpg",
+  "artist": "",
+  "license": "Public domain",
+  "what": "Herzog Adolf Friedrich IV. von Mecklenburg-Strelitz",
+  "src": "portraits/b27199a624c4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_II%2C_Grand_Duke_of_Mecklenburg-Strelitz": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Carl_Ludwig_Friedrich_(1741-1816),_Duke_of_Mecklenburg-Strelitz,_later_Carl_II,_Grand_Duke_of_Mecklenburg-Strelitz.jpg",
+  "file": "File:Carl_Ludwig_Friedrich_(1741-1816),_Duke_of_Mecklenburg-Strelitz,_later_Carl_II,_Grand_Duke_of_Mecklenburg-Strelitz.jpg",
+  "artist": "Johann Georg Ziesenis",
+  "license": "Public domain",
+  "what": "Three-quarters length, seated, facing three-quarters to the left, wearing a red uniform with blue facings and cuffs and a blue sash and star of the Order of St Andrew of Russia, holding an open book i",
+  "src": "portraits/087046a85731.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George%2C_Grand_Duke_of_Mecklenburg-Strelitz": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:GeorgMecklenburg.JPG",
+  "file": "File:GeorgMecklenburg.JPG",
+  "artist": "After Franz Krüger",
+  "license": "Public domain",
+  "what": "Portrait of George, Grand Duke of Mecklenburg-Strelitz (1779-1860), son of Karl II, Grand Duke of Mecklenburg-Strelitz",
+  "src": "portraits/c17893a91356.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_Augustus_I%2C_Duke_of_Oldenburg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Friedrich_August_von_Oldenburg.jpg",
+  "file": "File:Friedrich_August_von_Oldenburg.jpg",
+  "artist": "Theodor Friedrich Stein",
+  "license": "Public domain",
+  "what": "Portrait of Friedrich August (1711-1785), Prince-Bishop of Lübeck and Duke of Oldenburg",
+  "src": "portraits/c17ae39cd7ca.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_Albert%2C_Prince_of_Anhalt-Bernburg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:FrederickAlbertAnhaltBernburg.jpg",
+  "file": "File:FrederickAlbertAnhaltBernburg.jpg",
+  "artist": "E. Beckley",
+  "license": "Public domain",
+  "what": "Portrait of Frederick Albert, Prince of Anhalt-Bernburg (1735-1796), son of Victor Frederick, Prince of Anhalt-Bernburg (1700-1765).",
+  "src": "portraits/7ab3ac699759.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Alexius_Frederick_Christian%2C_Duke_of_Anhalt-Bernburg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Alexius_Friedrich_Christian_F%C3%BCrst_von_Anhalt-Bernburg.jpg",
+  "file": "File:Alexius_Friedrich_Christian_Fürst_von_Anhalt-Bernburg.jpg",
+  "artist": "Karl Christian Kehrer",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/1f90103ccaf1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Leopold_III%2C_Duke_of_Anhalt-Dessau": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Leopold_III_of_Anhalt-Dessau.JPG",
+  "file": "File:Leopold_III_of_Anhalt-Dessau.JPG",
+  "artist": "Unidentified painter",
+  "license": "Public domain",
+  "what": "Leopold III, Duke of Anhalt-Dessau (1740-1817)",
+  "src": "portraits/66ef068fc768.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_II_of_Mecklenburg-Schwerin": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Georg_David_Matthieu_002.jpg",
+  "file": "File:Georg_David_Matthieu_002.jpg",
+  "artist": "Georg David Matthieu",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/028041aafeed.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_Francis_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ludwigslust,_Schloss,_Rudolph_Suhrland,_Portr%C3%A4t_Friedrich_Franz_I,_Gro%C3%9Fherzog_von_Mecklenburg-Schwerin.jpg",
+  "file": "File:Ludwigslust,_Schloss,_Rudolph_Suhrland,_Porträt_Friedrich_Franz_I,_Großherzog_von_Mecklenburg-Schwerin.jpg",
+  "artist": "Dguendel",
+  "license": "CC BY 4.0",
+  "what": "Ludwigslust, palace, Rudolph Suhrland, portrait of Friedrich Franz I, Grand Duke of Mecklenburg-Schwerin",
+  "src": "portraits/9c8d8d2b368b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Paul_Frederick%2C_Grand_Duke_of_Mecklenburg-Schwerin": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:1800_Paul_Friedrich.jpg",
+  "file": "File:1800_Paul_Friedrich.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Paul Frederik van Mecklenburg",
+  "src": "portraits/9aea47a56489.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_William%2C_Duke_of_Brunswick-Wolfenb%C3%BCttel": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Herzog_Friedrich_Wilhelm_von_Braunschweig-Oels,_der_Schwarze_Herzog.jpg",
+  "file": "File:Herzog_Friedrich_Wilhelm_von_Braunschweig-Oels,_der_Schwarze_Herzog.jpg",
+  "artist": "Johann Christian August Schwartz",
+  "license": "Public domain",
+  "what": "Portrait of Frederick William, Duke of Brunswick-Wolfenbüttel (1771-1815)",
+  "src": "portraits/0257029e5d71.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_II%2C_Duke_of_Brunswick": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:CarlBraunsweichWelf.jpg",
+  "file": "File:CarlBraunsweichWelf.jpg",
+  "artist": "Unknow artist",
+  "license": "CC BY-SA 4.0",
+  "what": "Karl Von Braunsweich",
+  "src": "portraits/6fb37a5007c2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William%2C_Duke_of_Brunswick": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Wilhelm_(Braunschweig)_(cropped).jpg",
+  "file": "File:Wilhelm_(Braunschweig)_(cropped).jpg",
+  "artist": "Grüneberg's Verlag, Braunschweig",
+  "license": "Public domain",
+  "what": "Wilhelm August Ludwig Maximilian Friedrich (* 25. April 1806 in Braunschweig; † 18. Oktober 1884 in Sibyllenort), Herzog zu Braunschweig und Lüneburg. Porträt. Fotografie / Albumindruck, um 1870. Von ",
+  "src": "portraits/6ecfe1efb480.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Peter_I_of_Oldenburg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Peter_I_Oldenburg.jpg",
+  "file": "File:Peter_I_Oldenburg.jpg",
+  "artist": "Georg Friedrich Adolph Schöner",
+  "license": "Public domain",
+  "what": "Porträt des Herzogs. Der Regent ist im zivilen Frack dargestellt. Nur der Bruststern des St.-Andreas-Ordens verweist auf seinen hohen Stand",
+  "src": "portraits/c2a8c7d9d8b3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Augustus%2C_Grand_Duke_of_Oldenburg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Paul_Friedrich_August_von_Oldenburg.jpg",
+  "file": "File:Paul_Friedrich_August_von_Oldenburg.jpg",
+  "artist": "Carl Siegmund Walther (1783 – 1866)",
+  "license": "Public domain",
+  "what": "Paul Friedrich August von Oldenburg",
+  "src": "portraits/ed139f08d3e2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_Augustus%2C_Grand_Duke_of_Saxe-Weimar-Eisenach": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fherzog_Carl_August_1822.jpg",
+  "file": "File:Großherzog_Carl_August_1822.jpg",
+  "artist": "Heinrich Christoph Kolbe",
+  "license": "Public domain",
+  "what": "Portrait of Charles Augustus, Grand Duke of Saxe-Weimar-Eisenach (1757-1828)",
+  "src": "portraits/c7cafa7d83e6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_Frederick%2C_Grand_Duke_of_Saxe-Weimar-Eisenach": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Karl_Friedrich_of_Saxe-Weimar-Eisenach.jpg",
+  "file": "File:Karl_Friedrich_of_Saxe-Weimar-Eisenach.jpg",
+  "artist": "Johann Friedrich August Tischbein",
+  "license": "Public domain",
+  "what": "Portrait of Carl Friedrich I, Grand Duke of Saxe-Weimar-Eisenach",
+  "src": "portraits/058fcfe0e276.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ernest_II%2C_Duke_of_Saxe-Gotha-Altenburg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ernst-II_1775.jpg",
+  "file": "File:Ernst-II_1775.jpg",
+  "artist": "Johann Jonas Michael († 1791)",
+  "license": "Public domain",
+  "what": "Portrait of Ernest II of Sachsen-Gotha-Altenburg (1745-1804)",
+  "src": "portraits/9ecd1712dc91.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Augustus%2C_Duke_of_Saxe-Gotha-Altenburg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ludwig_Doell_-_Portr%C3%A4t_des_Herzogs_August_von_Sachsen-Gotha-Altenburg_(1812).jpg",
+  "file": "File:Ludwig_Doell_-_Porträt_des_Herzogs_August_von_Sachsen-Gotha-Altenburg_(1812).jpg",
+  "artist": "Ludwig Döll",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/0c8abbf53de0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_IV%2C_Duke_of_Saxe-Gotha-Altenburg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Friedrich_IV_von_Sachsen-Gotha,_by_Carl_Christian_Vogel_von_Vogelstein.jpg",
+  "file": "File:Friedrich_IV_von_Sachsen-Gotha,_by_Carl_Christian_Vogel_von_Vogelstein.jpg",
+  "artist": "Carl Christian Vogel von Vogelstein",
+  "license": "Public domain",
+  "what": "Friedrich IV von Sachsen-Gotha",
+  "src": "portraits/dfeda172de51.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Karl_August%2C_Prince_of_Waldeck_and_Pyrmont": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:F%C3%BCrst_Carl_von_Waldeck_und_Pyrmont.jpg",
+  "file": "File:Fürst_Carl_von_Waldeck_und_Pyrmont.jpg",
+  "artist": "Johann Georg Ziesenis",
+  "license": "Public domain",
+  "what": "Fürst Carl von Waldeck und Pyrmont (1704-1763)",
+  "src": "portraits/49976a97fe5a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Friedrich_Karl_August%2C_Prince_of_Waldeck_and_Pyrmont": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Friedrich_Karl_August_von_Waldeck_(cropped).jpg",
+  "file": "File:Friedrich_Karl_August_von_Waldeck_(cropped).jpg",
+  "artist": "Johann Friedrich August Tischbein",
+  "license": "Public domain",
+  "what": "Bildnis des Fürsten Friedrich Carl August von Waldeck und Pyrmont (1743-1812)",
+  "src": "portraits/64447f4af035.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Leopold_I%2C_Prince_of_Lippe": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Leopold_I._F%C3%BCrst_zur_Lippe.jpg",
+  "file": "File:Leopold_I._Fürst_zur_Lippe.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Leopold I. Fürst zur Lippe",
+  "src": "portraits/f5231566dc87.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Leopold_II%2C_Prince_of_Lippe": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Leopold_II._F%C3%BCrst_zur_Lippe.jpg",
+  "file": "File:Leopold_II._Fürst_zur_Lippe.jpg",
+  "artist": "Not mentioned",
+  "license": "Public domain",
+  "what": "Leopold II. Fürst zur Lippe",
+  "src": "portraits/0d9278547077.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_II%2C_Count_of_Schaumburg-Lippe": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Philipp_II_of_Schaumburg-Lippe.jpg",
+  "file": "File:Philipp_II_of_Schaumburg-Lippe.jpg",
+  "artist": "Anton Wilhelm Strack",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/6f7041bdd3e3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_William%2C_Prince_of_Schaumburg-Lippe": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Georg_Wilhelm_of_Schaumburg-Lippe.jpg",
+  "file": "File:Georg_Wilhelm_of_Schaumburg-Lippe.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Georg Wilhelm Count later Prince of Schaumburg-Lippe",
+  "src": "portraits/00eb44cd057f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Hermann%2C_Prince_of_Hohenzollern-Hechingen": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Hermannhohenzollern.jpg",
+  "file": "File:Hermannhohenzollern.jpg",
+  "artist": "Unidentified painter",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/4324e2d22b13.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_I%2C_Duke_of_Brunswick-Wolfenb%C3%BCttel": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:After_Ziesenis_-_Charles_I,_Duke_of_Brunswick-Wolfenb%C3%BCttel.png",
+  "file": "File:After_Ziesenis_-_Charles_I,_Duke_of_Brunswick-Wolfenbüttel.png",
+  "artist": "After Johann Georg Ziesenis",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/04e45f854af0.png"
+ },
+ "https://en.wikipedia.org/wiki/Charles_William_Ferdinand%2C_Duke_of_Brunswick": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ziesenis_-_Charles_William_Ferdinand_of_Brunswick_-_SPSG.png",
+  "file": "File:Ziesenis_-_Charles_William_Ferdinand_of_Brunswick_-_SPSG.png",
+  "artist": "Johann Georg Ziesenis",
+  "license": "Public domain",
+  "what": "Portrait of Charles William Ferdinand, Duke of Brunswick-Wolfenbüttel (1735-1806), husband of Princess Augusta of Great Britain (1737-1813).",
+  "src": "portraits/01ad192513b2.png"
  }
 }

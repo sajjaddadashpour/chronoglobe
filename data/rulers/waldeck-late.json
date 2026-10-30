@@ -4,5 +4,30 @@
  "label": "Principality of Waldeck and Pyrmont",
  "start": 1740,
  "end": 1850,
- "records": []
+ "records": [
+  {
+   "name": "Karl August",
+   "title": "Prince of Waldeck and Pyrmont",
+   "start": 1728,
+   "end": 1763,
+   "article": "https://en.wikipedia.org/wiki/Karl_August%2C_Prince_of_Waldeck_and_Pyrmont",
+   "source_url": "https://en.wikipedia.org/wiki/Karl_August%2C_Prince_of_Waldeck_and_Pyrmont",
+   "source_name": "Wikipedia: Karl August, Prince of Waldeck and Pyrmont",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Principality_of_Waldeck_and_Pyrmont",
+   "polity_id": "waldeck-late"
+  },
+  {
+   "name": "Friedrich Karl August",
+   "title": "Prince of Waldeck and Pyrmont",
+   "start": 1763,
+   "end": 1812,
+   "article": "https://en.wikipedia.org/wiki/Friedrich_Karl_August%2C_Prince_of_Waldeck_and_Pyrmont",
+   "source_url": "https://en.wikipedia.org/wiki/Friedrich_Karl_August%2C_Prince_of_Waldeck_and_Pyrmont",
+   "source_name": "Wikipedia: Friedrich Karl August, Prince of Waldeck and Pyrmont",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Principality_of_Waldeck_and_Pyrmont",
+   "polity_id": "waldeck-late"
+  }
+ ]
 }

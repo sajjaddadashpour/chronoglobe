@@ -4,5 +4,30 @@
  "label": "Duchy of Holstein",
  "start": 1766,
  "end": 1850,
- "records": []
+ "records": [
+  {
+   "name": "Christian VII",
+   "title": "Duke of Holstein (King of Denmark)",
+   "start": 1766,
+   "end": 1808,
+   "article": "https://en.wikipedia.org/wiki/Christian_VII_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Schleswig-Holstein",
+   "source_name": "Wikipedia: List of rulers of Schleswig-Holstein",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Christian_VII_of_Denmark",
+   "polity_id": "holstein-late"
+  },
+  {
+   "name": "Frederick VI",
+   "title": "Duke of Holstein (King of Denmark)",
+   "start": 1808,
+   "end": 1839,
+   "article": "https://en.wikipedia.org/wiki/Frederick_VI_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Schleswig-Holstein",
+   "source_name": "Wikipedia: List of rulers of Schleswig-Holstein",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_VI_of_Denmark",
+   "polity_id": "holstein-late"
+  }
+ ]
 }

@@ -4,5 +4,30 @@
  "label": "Hohenzollern principalities",
  "start": 1740,
  "end": 1850,
- "records": []
+ "records": [
+  {
+   "name": "Hermann",
+   "title": "Prince of Hohenzollern-Hechingen",
+   "start": 1798,
+   "end": 1810,
+   "article": "https://en.wikipedia.org/wiki/Hermann%2C_Prince_of_Hohenzollern-Hechingen",
+   "source_url": "https://en.wikipedia.org/wiki/House_of_Hohenzollern",
+   "source_name": "Wikipedia: House of Hohenzollern",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Hermann%2C_Prince_of_Hohenzollern-Hechingen",
+   "polity_id": "hohenzollern-late"
+  },
+  {
+   "name": "Anton Aloys",
+   "title": "Prince of Hohenzollern-Sigmaringen",
+   "start": 1785,
+   "end": 1831,
+   "article": "https://en.wikipedia.org/wiki/Anton_Aloys%2C_Prince_of_Hohenzollern-Sigmaringen",
+   "source_url": "https://en.wikipedia.org/wiki/House_of_Hohenzollern",
+   "source_name": "Wikipedia: House of Hohenzollern",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Anton_Aloys%2C_Prince_of_Hohenzollern-Sigmaringen",
+   "polity_id": "hohenzollern-late"
+  }
+ ]
 }

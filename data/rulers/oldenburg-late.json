@@ -11,10 +11,34 @@
    "start": 1774,
    "end": 1785,
    "article": "https://en.wikipedia.org/wiki/Frederick_Augustus_I%2C_Duke_of_Oldenburg",
-   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Oldenburg",
-   "source_name": "Wikipedia: Duchy of Oldenburg",
+   "source_url": "https://en.wikipedia.org/wiki/Counts%2C_dukes_and_grand_dukes_of_Oldenburg",
+   "source_name": "Wikipedia: Counts, dukes and grand dukes of Oldenburg",
    "confidence": "curated-verified",
    "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_Augustus_I%2C_Duke_of_Oldenburg",
+   "polity_id": "oldenburg-late"
+  },
+  {
+   "name": "Peter Frederick Louis (regent, Duke from 1823)",
+   "title": "Duke (or regent) of Oldenburg",
+   "start": 1785,
+   "end": 1829,
+   "article": "https://en.wikipedia.org/wiki/Peter_I_of_Oldenburg",
+   "source_url": "https://en.wikipedia.org/wiki/Counts%2C_dukes_and_grand_dukes_of_Oldenburg",
+   "source_name": "Wikipedia: Counts, dukes and grand dukes of Oldenburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Peter_I_of_Oldenburg",
+   "polity_id": "oldenburg-late"
+  },
+  {
+   "name": "Augustus",
+   "title": "Duke (or regent) of Oldenburg",
+   "start": 1829,
+   "end": 1850,
+   "article": "https://en.wikipedia.org/wiki/Augustus%2C_Grand_Duke_of_Oldenburg",
+   "source_url": "https://en.wikipedia.org/wiki/Counts%2C_dukes_and_grand_dukes_of_Oldenburg",
+   "source_name": "Wikipedia: Counts, dukes and grand dukes of Oldenburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Augustus%2C_Grand_Duke_of_Oldenburg",
    "polity_id": "oldenburg-late"
   }
  ]

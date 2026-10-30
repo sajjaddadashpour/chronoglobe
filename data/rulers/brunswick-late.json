@@ -4,5 +4,66 @@
  "label": "Duchy of Brunswick-Wolfenbüttel",
  "start": 1740,
  "end": 1850,
- "records": []
+ "records": [
+  {
+   "name": "Charles I",
+   "title": "Duke of Brunswick",
+   "start": 1735,
+   "end": 1780,
+   "article": "https://en.wikipedia.org/wiki/Charles_I%2C_Duke_of_Brunswick-Wolfenb%C3%BCttel",
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Brunswick-L%C3%BCneburg",
+   "source_name": "Wikipedia: Duchy of Brunswick-Lüneburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_I%2C_Duke_of_Brunswick-Wolfenb%C3%BCttel",
+   "polity_id": "brunswick-late"
+  },
+  {
+   "name": "Charles William Ferdinand",
+   "title": "Duke of Brunswick",
+   "start": 1780,
+   "end": 1806,
+   "article": "https://en.wikipedia.org/wiki/Charles_William_Ferdinand%2C_Duke_of_Brunswick",
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Brunswick-L%C3%BCneburg",
+   "source_name": "Wikipedia: Duchy of Brunswick-Lüneburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_William_Ferdinand%2C_Duke_of_Brunswick",
+   "polity_id": "brunswick-late"
+  },
+  {
+   "name": "Frederick William",
+   "title": "Duke of Brunswick",
+   "start": 1806,
+   "end": 1815,
+   "article": "https://en.wikipedia.org/wiki/Frederick_William%2C_Duke_of_Brunswick-Wolfenb%C3%BCttel",
+   "source_url": "https://en.wikipedia.org/wiki/Principality_of_Brunswick-Wolfenb%C3%BCttel",
+   "source_name": "Wikipedia: Principality of Brunswick-Wolfenbüttel",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_William%2C_Duke_of_Brunswick-Wolfenb%C3%BCttel",
+   "polity_id": "brunswick-late"
+  },
+  {
+   "name": "Charles II",
+   "title": "Duke of Brunswick",
+   "start": 1815,
+   "end": 1830,
+   "article": "https://en.wikipedia.org/wiki/Charles_II%2C_Duke_of_Brunswick",
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Brunswick",
+   "source_name": "Wikipedia: Duchy of Brunswick",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_II%2C_Duke_of_Brunswick",
+   "polity_id": "brunswick-late"
+  },
+  {
+   "name": "William",
+   "title": "Duke of Brunswick",
+   "start": 1830,
+   "end": 1850,
+   "article": "https://en.wikipedia.org/wiki/William%2C_Duke_of_Brunswick",
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Brunswick",
+   "source_name": "Wikipedia: Duchy of Brunswick",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/William%2C_Duke_of_Brunswick",
+   "polity_id": "brunswick-late"
+  }
+ ]
 }
