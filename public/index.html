@@ -19,7 +19,7 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 #yearbox{background:#0f141d;color:#f3e6c4;border:1px solid #3a3424;border-radius:14px;padding:5px 10px;font:14px system-ui}
 #ui label{font:13px system-ui;color:#cfc8b6}#status{top:64px}a{color:#9cc4ff}
 #status{position:fixed;top:14px;right:22px;opacity:.7;z-index:2}
-.lbl{color:#fff6de;font-family:Georgia,serif;font-weight:600;text-shadow:0 0 2px #000,0 0 4px #000,0 0 8px #000c;-webkit-text-stroke:.25px #0008;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:auto;transition:opacity .2s}.lbl:hover{color:#ffd98a}
+.lbl{color:#fff6de;font-family:Georgia,serif;font-weight:600;text-shadow:0 0 2px #000,0 0 4px #000,0 0 8px #000c;-webkit-text-stroke:.25px #0008;letter-spacing:.02em;cursor:pointer;white-space:normal;width:max-content;max-width:10em;text-align:center;line-height:1.05;transform:translate(-50%,-50%);pointer-events:auto;transition:opacity .2s}.lbl:hover{color:#ffd98a}
 #card{position:fixed;top:64px;right:22px;width:340px;max-height:calc(100vh - 190px);overflow:auto;background:#0d1118f0;border:1px solid #3a3424;border-radius:10px;z-index:1000;display:none;box-shadow:0 10px 40px #000}
 #card .imgw{position:relative}#card img{width:100%;display:block;border-radius:10px 10px 0 0}
 #card .badge{position:absolute;left:8px;top:8px;background:#000b;color:#ffd98a;font-size:11px;padding:3px 7px;border-radius:4px;letter-spacing:.04em}
@@ -85,7 +85,7 @@ function stats(f){ // largest outer ring centroid + total area (deg^2, cos-lat w
     a/=2;if(!a)continue;const c=[cx/(6*a),cy/(6*a)];const A=Math.abs(a)*Math.cos(c[1]*Math.PI/180);tot+=A;if(A>ba){ba=A;best=c}}
   return best&&{lng:best[0],lat:best[1],area:tot}}
 function ang(a,b){const r=Math.PI/180,s=Math.sin(a.lat*r)*Math.sin(b.lat*r)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.cos((a.lng-b.lng)*r);return Math.acos(Math.min(1,s))/r}
-const FAMOUS=new Set(['German Empire','Roman Empire','Ottoman Empire','Russian Empire','United Kingdom of Great Britain and Ireland','Austro-Hungarian Empire','France','Japan','Empire of Japan','Qing Empire','Manchu Empire','Ming Chinese Empire','Han','Han Empire','Mughal Empire','Holy Roman Empire','Byzantine Empire','Abbasid Caliphate','Mongol Empire','Inca Empire','Aztec Empire','Parthian Empire','Achaemenid Empire','Mauryan Empire','Tang Empire','Song Empire','Spain','Portugal','Italy','Kingdom of Italy','United States','Persia','Egypt','Carthage','Mali','Khmer Empire']);
+const FAMOUS=new Set(['German Empire','Roman Empire','Ottoman Empire','Russian Empire','United Kingdom of Great Britain and Ireland','Austro-Hungarian Empire','France','Japan','Empire of Japan','Qing Empire','Manchu Empire','Ming Chinese Empire','Han','Han Empire','Mughal Empire','Holy Roman Empire','Byzantine Empire','Abbasid Caliphate','Mongol Empire','Inca Empire','Aztec Empire','Parthian Empire','Achaemenid Empire','Mauryan Empire','Tang Empire','Song Empire','Spain','Portugal','Italy','Kingdom of Italy','United States','Persia','Egypt','Carthage','Mali','Khmer Empire','Maya city-states','Purépecha Empire','Mixtec Empire','Mexihcah (Triple Alliance)']);
 function labels(features){
   const byName={};for(const f of features){const n=f.properties.NAME;if(!n)continue;const s=stats(f);if(!s)continue;
     if(!byName[n]||s.area>byName[n].area)byName[n]={...s,name:n,disp:!!f.properties.DISPUTED}}

@@ -9,7 +9,7 @@ await pg.goto(U,{waitUntil:'networkidle'});await pg.waitForTimeout(3000);await p
 const n=await pg.evaluate(()=>+document.getElementById('slider').max);const rows=[];
 for(let i=0;i<=n;i++){
  const y=await pg.evaluate(i=>{const s=document.getElementById('slider');s.value=i;s.dispatchEvent(new Event('input',{bubbles:true}));return idx[i].year},i);cur=y;
- await pg.waitForFunction(y=>window.__shown===y,y,{timeout:30000}).catch(()=>errs.push([y,'TIMEOUT loading snapshot']));await pg.waitForTimeout(1200);
+ await pg.waitForFunction(y=>window.__shown===y,y,{timeout:30000}).catch(()=>errs.push([y,'TIMEOUT loading snapshot']));await pg.waitForFunction(()=>g.htmlElementsData().every(l=>l.__el&&l.__el.isConnected),null,{timeout:20000}).catch(()=>{});await pg.waitForTimeout(1500);
  const r=await pg.evaluate(()=>{const els=[...document.querySelectorAll('.lbl,.mk')].filter(e=>e.style.visibility!=='hidden'&&getComputedStyle(e).opacity!=='0'&&e.offsetParent);
   const R=els.map(e=>{const t=e.querySelector('.t');const x=(t&&getComputedStyle(t).display!=='none')?e:(e.querySelector('.dot')||e);const b=x.getBoundingClientRect();return {n:e.textContent,b,fs:parseFloat(getComputedStyle(e).fontSize)}}).filter(o=>o.b.width>0&&o.b.x>-50&&o.b.x<1450);
   const ov=[];for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i].b,c=R[j].b;const w=Math.min(a.right,c.right)-Math.max(a.left,c.left),h=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top);if(w>4&&h>4)ov.push(R[i].n+' × '+R[j].n)}
