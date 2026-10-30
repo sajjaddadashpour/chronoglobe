@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "argead-empire",
+ "label": "Empire of Alexander the Great (Argead Macedon)",
+ "start": -336,
+ "end": -306,
+ "records": [
+  {
+   "name": "Philip III Arrhidaeus",
+   "title": "Joint kings after Alexander (successors)",
+   "start": -323,
+   "end": -317,
+   "article": "https://en.wikipedia.org/wiki/Philip_III_of_Macedon",
+   "source_url": "https://en.wikipedia.org/wiki/Argead_dynasty",
+   "source_name": "Wikipedia: Argead dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Philip_III_of_Macedon",
+   "polity_id": "argead-empire"
+  },
+  {
+   "name": "Alexander IV",
+   "title": "Joint kings after Alexander (successors)",
+   "start": -323,
+   "end": -309,
+   "article": "https://en.wikipedia.org/wiki/Alexander_IV_of_Macedon",
+   "source_url": "https://en.wikipedia.org/wiki/Argead_dynasty",
+   "source_name": "Wikipedia: Argead dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Alexander_IV_of_Macedon",
+   "polity_id": "argead-empire"
+  },
+  {
+   "name": "Alexander III (the Great)",
+   "title": "King of Macedon (Argead)",
+   "start": -336,
+   "end": -323,
+   "article": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+   "source_url": "https://en.wikipedia.org/wiki/Argead_dynasty",
+   "source_name": "Wikipedia: Argead dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+   "polity_id": "argead-empire"
+  }
+ ]
+}

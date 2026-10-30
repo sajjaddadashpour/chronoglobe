@@ -6473,6 +6473,69 @@
     "text": "Around 2000 BC southern Mesopotamia was again divided among rival city-states, chiefly Isin and Larsa, after the fall of the Third Dynasty of Ur (c. 2004 BC); Babylon under Hammurabi later united the region.",
     "source_url": "https://en.wikipedia.org/wiki/Isin-Larsa_period"
    }
+  },
+  {
+   "id": "argead-empire",
+   "label": "Empire of Alexander the Great (Argead Macedon)",
+   "start": -336,
+   "end": -306,
+   "article": "Alexander_the_Great",
+   "context": "diadochi",
+   "capitals_manual": [
+    {
+     "name": "Pella",
+     "start": -336,
+     "end": -323,
+     "page": "Macedonia_(ancient_kingdom)"
+    },
+    {
+     "name": "Babylon",
+     "start": -323,
+     "end": -320,
+     "page": "Alexander_the_Great"
+    }
+   ],
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Macedon (Argead)",
+     "records": [
+      {
+       "name": "Alexander III (the Great)",
+       "page": "Alexander_the_Great",
+       "start": -336,
+       "end": -323,
+       "title": "King of Macedon (Argead)",
+       "verify": "Argead_dynasty",
+       "verify_also": "Alexander_the_Great"
+      }
+     ]
+    },
+    {
+     "type": "manual",
+     "title": "Joint kings after Alexander (successors)",
+     "records": [
+      {
+       "name": "Philip III Arrhidaeus",
+       "page": "Philip_III_of_Macedon",
+       "start": -323,
+       "end": -317,
+       "title": "Joint kings after Alexander (successors)",
+       "verify": "Argead_dynasty",
+       "verify_also": "Philip_III_of_Macedon"
+      },
+      {
+       "name": "Alexander IV",
+       "page": "Alexander_IV_of_Macedon",
+       "start": -323,
+       "end": -309,
+       "title": "Joint kings after Alexander (successors)",
+       "verify": "Argead_dynasty",
+       "verify_also": "Alexander_IV_of_Macedon"
+      }
+     ]
+    }
+   ]
   }
  ],
  "snapshots": {
@@ -7114,6 +7177,9 @@
   "city-states": [
    "sumer-city-states",
    "mesopotamia-isin-larsa"
+  ],
+  "Empire of Alexander": [
+   "argead-empire"
   ]
  },
  "lineages": {
@@ -7193,6 +7259,29 @@
     {
      "name": "Wikipedia: Cuneiform",
      "url": "https://en.wikipedia.org/wiki/Cuneiform"
+    }
+   ]
+  },
+  "diadochi": {
+   "start": -336,
+   "end": -301,
+   "text": "Alexander III of Macedon (r. 336–323 BC), of the Argead dynasty, conquered the Achaemenid Persian Empire and reached the Indus before dying at Babylon in 323 BC. His generals, the Diadochi, then fought over the empire; by the Battle of Ipsus (301 BC) it had split into the Ptolemaic, Seleucid, Antigonid and other kingdoms.",
+   "sources": [
+    {
+     "name": "Wikipedia: Alexander the Great",
+     "url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+    },
+    {
+     "name": "Wikipedia: Argead dynasty",
+     "url": "https://en.wikipedia.org/wiki/Argead_dynasty"
+    },
+    {
+     "name": "Wikipedia: Diadochi",
+     "url": "https://en.wikipedia.org/wiki/Diadochi"
+    },
+    {
+     "name": "Wikipedia: Wars of the Diadochi",
+     "url": "https://en.wikipedia.org/wiki/Wars_of_the_Diadochi"
     }
    ]
   }

@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "argead-empire",
+ "label": "Empire of Alexander the Great (Argead Macedon)",
+ "records": [
+  {
+   "name": "Pella",
+   "start": -336,
+   "end": -323,
+   "source_url": "https://en.wikipedia.org/wiki/Macedonia_%28ancient_kingdom%29",
+   "source_name": "Wikipedia: Macedonia (ancient kingdom)",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Babylon",
+   "start": -323,
+   "end": -320,
+   "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+   "source_name": "Wikipedia: Alexander the Great",
+   "confidence": "curated-verified"
+  }
+ ]
+}

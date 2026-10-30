@@ -136,10 +136,10 @@ function schedLayout(){if(lq)return;lq=true;requestAnimationFrame(()=>requestAni
 function layout(){const pov=g.pointOfView(),placed=[];const LIMB=pov.altitude>1.5?62:pov.altitude>0.8?50:38;
  const items=[...lastLabels.slice(0,budget()),...curMs.filter(m=>!m.ruin),...curMs.filter(m=>m.ruin)]; // ruins last: a ruin dot never covers a name
  for(const l of items){const el=l.__el;if(!el)continue;const far=ang(pov,l)>LIMB;let ok=!far;
-  if(ok){const c=g.getScreenCoords(l.lat,l.lng,0.01),w=el.offsetWidth||40,h=el.offsetHeight||14,isL=!l.kind;
+  if(ok){const c=g.getScreenCoords(l.lat,l.lng,0.01);if(!el.classList.contains('crowd')&&el.offsetWidth)el._fullW=el.offsetWidth;const w=el._fullW||el.offsetWidth||40,h=el.offsetHeight||14,isL=!l.kind;
    const r=isL?{x0:c.x-w/2,x1:c.x+w/2,y0:c.y-h/2,y1:c.y+h/2}:l.ruin?{x0:c.x-5,x1:c.x+5,y0:c.y-5,y1:c.y+5}:{x0:c.x-5,x1:c.x-5+w,y0:c.y-5,y1:c.y-5+h};
    if(isL&&pov.altitude>1.4&&l.size<0.34&&!l.disp&&!FAMOUS.has(l.name))ok=false;else ok=!placed.some(p=>r.x0<p.x1+(isL?6:3)&&r.x1>p.x0-(isL?6:3)&&r.y0<p.y1+(isL?3:1)&&r.y1>p.y0-(isL?3:1));if(ok)placed.push(r)}
-  if(!ok&&l.kind==='site'&&!far){el.style.visibility='';el.classList.add('crowd')}else{el.classList.remove('crowd');el.style.visibility=ok?'':'hidden'}}}
+  if(l.kind==='site'&&!far){if(!ok){el._free=0;el.classList.add('crowd')}else if(el.classList.contains('crowd')&&++el._free>=3)el.classList.remove('crowd');el.style.visibility=''}else{el.classList.remove('crowd');el.style.visibility=ok?'':'hidden'}}}
 function budget(){const a=g.pointOfView().altitude;return a>2.2?40:a>1.6?60:a>1.0?90:110}
 let lastB=0;g.onZoom(()=>{schedLayout();saveURL();const b=budget(),far=g.pointOfView().altitude>1.5;document.body.classList.toggle('far',far);if(b!==lastB){lastB=b;refresh()}});
 function timeline(title){const n=NAT.nations.find(n=>n.title===title);if(!n)return '';
@@ -241,7 +241,7 @@ qEl.addEventListener('input',async()=>{const raw=qEl.value.trim();const d=await 
     for(const [n,ys] of d.polities){const k=Math.max(norm(n).indexOf(t),DN[n]?DN[n].map(e=>norm(e.name).indexOf(t)).reduce((a,b)=>Math.max(a,b),-1):-1);if(k<0)continue;const years=ys.map(i=>d.years[i]);let y=yr!==null?years.reduce((a,b)=>Math.abs(b-yr)<Math.abs(a-yr)?b:a):years[Math.floor(years.length/2)];
       hits.push({kind:'pol',score:(k===0?0:1)+(norm(n)===t?-1:0),label:dn(n),sub:`On ${years.length} map${years.length>1?'s':''}, ${fmt(years[0])} – ${fmt(years[years.length-1])}`,year:y,names:[n]})}
     const toks=t.split(/\s+/);for(const [n,a,b,pid,ti] of d.rulers){const nn=norm(n),hay=nn+' '+norm(ti||'')+' '+norm(d.pol[pid][0]);if(!toks.every(w=>hay.includes(w)))continue;const k=toks.some(w=>nn.includes(w))?nn.indexOf(toks.find(w=>nn.includes(w))):-1;if(k<0)continue;if(yr!==null&&(yr<a-1||yr>b+1))continue;const P=d.pol[pid];
-      hits.push({kind:'rul',score:(k===0?0.5:1.5)-Math.min(b-a,60)/200,label:n,sub:`${ti?ti+', ':''}${P[0]} · ${yr_(a)}–${yr_(b)}`,year:Math.round((a+b)/2),names:P[1]})}
+      hits.push({kind:'rul',score:(k===0?0.5:1.5)-Math.min(b-a,60)/200-(/\bthe Great\b/.test(n)?0.4:0),label:n,sub:`${ti?ti+', ':''}${P[0]} · ${yr_(a)}–${yr_(b)}`,year:Math.round((a+b)/2),names:P[1]})}
     hits.sort((x,y)=>x.score-y.score||x.label.length-y.label.length);hits=hits.slice(0,30)}}
   rEl.innerHTML=hits.map((h,i)=>`<li role="option" id="sr${i}" aria-selected="false"><b>${esc(h.label)}</b> <span style="opacity:.6;font-size:11px">${h.kind==='rul'?'ruler':h.kind==='pol'?'polity':''}</span><small>${esc(h.sub)}</small></li>`).join('')||(raw?'<li aria-disabled="true"><small>No match in our maps or ruler records</small></li>':'');
   rEl.style.display=raw?'block':'none';qEl.setAttribute('aria-expanded',raw?'true':'false');
