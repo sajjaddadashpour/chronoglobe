@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "mecklenburg-strelitz-late",
+ "label": "Mecklenburg-Strelitz",
+ "records": [
+  {
+   "name": "Strelitz then Neustrelitz",
+   "start": 1740,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Mecklenburg-Strelitz",
+   "source_name": "Wikipedia: Duchy of Mecklenburg-Strelitz (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

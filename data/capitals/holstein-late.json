@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "holstein-late",
+ "label": "Duchy of Holstein",
+ "records": [
+  {
+   "name": "Glückstadt",
+   "start": 1766,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Holstein",
+   "source_name": "Wikipedia: Duchy of Holstein (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

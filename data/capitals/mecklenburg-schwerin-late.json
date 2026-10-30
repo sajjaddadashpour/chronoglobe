@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "mecklenburg-schwerin-late",
+ "label": "Mecklenburg-Schwerin",
+ "records": [
+  {
+   "name": "Schwerin",
+   "start": 1740,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Mecklenburg-Schwerin",
+   "source_name": "Wikipedia: Duchy of Mecklenburg-Schwerin (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

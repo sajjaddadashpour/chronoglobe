@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "bavaria-late",
+ "label": "Electorate / Kingdom of Bavaria",
+ "start": 1740,
+ "end": 1850,
+ "records": [
+  {
+   "name": "Maximilian III Joseph",
+   "title": "Elector (King from 1806) of Bavaria",
+   "start": 1745,
+   "end": 1777,
+   "article": "https://en.wikipedia.org/wiki/Maximilian_III_Joseph%2C_Elector_of_Bavaria",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Bavaria",
+   "source_name": "Wikipedia: List of rulers of Bavaria",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Maximilian_III_Joseph%2C_Elector_of_Bavaria",
+   "polity_id": "bavaria-late"
+  },
+  {
+   "name": "Charles Theodore",
+   "title": "Elector (King from 1806) of Bavaria",
+   "start": 1777,
+   "end": 1799,
+   "article": "https://en.wikipedia.org/wiki/Charles_Theodore%2C_Elector_of_Bavaria",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Bavaria",
+   "source_name": "Wikipedia: List of rulers of Bavaria",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_Theodore%2C_Elector_of_Bavaria",
+   "polity_id": "bavaria-late"
+  },
+  {
+   "name": "Maximilian I Joseph",
+   "title": "Elector (King from 1806) of Bavaria",
+   "start": 1799,
+   "end": 1825,
+   "article": "https://en.wikipedia.org/wiki/Maximilian_I_Joseph_of_Bavaria",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Bavaria",
+   "source_name": "Wikipedia: List of rulers of Bavaria",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Maximilian_I_Joseph_of_Bavaria",
+   "polity_id": "bavaria-late"
+  },
+  {
+   "name": "Ludwig I",
+   "title": "Elector (King from 1806) of Bavaria",
+   "start": 1825,
+   "end": 1848,
+   "article": "https://en.wikipedia.org/wiki/Ludwig_I_of_Bavaria",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Bavaria",
+   "source_name": "Wikipedia: List of rulers of Bavaria",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ludwig_I_of_Bavaria",
+   "polity_id": "bavaria-late"
+  }
+ ]
+}

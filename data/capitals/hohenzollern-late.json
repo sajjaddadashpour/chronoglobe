@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "hohenzollern-late",
+ "label": "Hohenzollern principalities",
+ "records": [
+  {
+   "name": "Sigmaringen",
+   "start": 1740,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Hohenzollern-Sigmaringen",
+   "source_name": "Wikipedia: Hohenzollern-Sigmaringen (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

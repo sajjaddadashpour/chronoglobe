@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "swabia-circle",
+ "label": "Swabian Circle",
+ "records": [
+  {
+   "name": "Ulm",
+   "start": 1740,
+   "end": 1806,
+   "source_url": "https://en.wikipedia.org/wiki/Swabian_Circle",
+   "source_name": "Wikipedia: Swabian Circle (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

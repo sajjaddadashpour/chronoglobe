@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "lippe-late",
+ "label": "Principality of Lippe",
+ "records": [
+  {
+   "name": "Detmold",
+   "start": 1740,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Principality_of_Lippe",
+   "source_name": "Wikipedia: Principality of Lippe (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

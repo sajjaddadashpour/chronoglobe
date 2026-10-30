@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "polity_id": "habsburg-late",
+ "label": "Habsburg Monarchy / Austrian Empire",
+ "start": 1740,
+ "end": 1850,
+ "records": [
+  {
+   "name": "Maria Theresa",
+   "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+   "start": 1740,
+   "end": 1780,
+   "article": "https://en.wikipedia.org/wiki/Maria_Theresa",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Austria",
+   "source_name": "Wikipedia: List of rulers of Austria",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Maria_Theresa",
+   "polity_id": "habsburg-late"
+  },
+  {
+   "name": "Joseph II",
+   "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+   "start": 1780,
+   "end": 1790,
+   "article": "https://en.wikipedia.org/wiki/Joseph_II%2C_Holy_Roman_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Austria",
+   "source_name": "Wikipedia: List of rulers of Austria",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Joseph_II%2C_Holy_Roman_Emperor",
+   "polity_id": "habsburg-late"
+  },
+  {
+   "name": "Leopold II",
+   "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+   "start": 1790,
+   "end": 1792,
+   "article": "https://en.wikipedia.org/wiki/Leopold_II%2C_Holy_Roman_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Austria",
+   "source_name": "Wikipedia: List of rulers of Austria",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Leopold_II%2C_Holy_Roman_Emperor",
+   "polity_id": "habsburg-late"
+  },
+  {
+   "name": "Francis II (Francis I of Austria)",
+   "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+   "start": 1792,
+   "end": 1835,
+   "article": "https://en.wikipedia.org/wiki/Francis_II%2C_Holy_Roman_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Austria",
+   "source_name": "Wikipedia: List of rulers of Austria",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Francis_II%2C_Holy_Roman_Emperor",
+   "polity_id": "habsburg-late"
+  },
+  {
+   "name": "Ferdinand I",
+   "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+   "start": 1835,
+   "end": 1848,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_I_of_Austria",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Austria",
+   "source_name": "Wikipedia: List of rulers of Austria",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ferdinand_I_of_Austria",
+   "polity_id": "habsburg-late"
+  }
+ ]
+}

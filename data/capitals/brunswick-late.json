@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "brunswick-late",
+ "label": "Duchy of Brunswick-Wolfenbüttel",
+ "records": [
+  {
+   "name": "Brunswick",
+   "start": 1753,
+   "end": 1815,
+   "source_url": "https://en.wikipedia.org/wiki/Principality_of_Brunswick-Wolfenb%C3%BCttel",
+   "source_name": "Wikipedia: Principality of Brunswick-Wolfenbüttel (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Wolfenbüttel",
+   "start": 1432,
+   "end": 1753,
+   "source_url": "https://en.wikipedia.org/wiki/Principality_of_Brunswick-Wolfenb%C3%BCttel",
+   "source_name": "Wikipedia: Principality of Brunswick-Wolfenbüttel (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "prussia-k",
+ "label": "Kingdom of Prussia",
+ "start": 1740,
+ "end": 1850,
+ "records": [
+  {
+   "name": "Frederick the Great",
+   "title": "King of Prussia",
+   "start": 1740,
+   "end": 1786,
+   "article": "https://en.wikipedia.org/wiki/Frederick_the_Great",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Prussia",
+   "source_name": "Wikipedia: List of monarchs of Prussia",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_the_Great",
+   "polity_id": "prussia-k"
+  },
+  {
+   "name": "Frederick William II",
+   "title": "King of Prussia",
+   "start": 1786,
+   "end": 1797,
+   "article": "https://en.wikipedia.org/wiki/Frederick_William_II_of_Prussia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Prussia",
+   "source_name": "Wikipedia: List of monarchs of Prussia",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_William_II_of_Prussia",
+   "polity_id": "prussia-k"
+  },
+  {
+   "name": "Frederick William III",
+   "title": "King of Prussia",
+   "start": 1797,
+   "end": 1840,
+   "article": "https://en.wikipedia.org/wiki/Frederick_William_III_of_Prussia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Prussia",
+   "source_name": "Wikipedia: List of monarchs of Prussia",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_William_III_of_Prussia",
+   "polity_id": "prussia-k"
+  },
+  {
+   "name": "Frederick William IV",
+   "title": "King of Prussia",
+   "start": 1840,
+   "end": 1850,
+   "article": "https://en.wikipedia.org/wiki/Frederick_William_IV_of_Prussia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Prussia",
+   "source_name": "Wikipedia: List of monarchs of Prussia",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_William_IV_of_Prussia",
+   "polity_id": "prussia-k"
+  }
+ ]
+}

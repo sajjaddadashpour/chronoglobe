@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "baden-late",
+ "label": "Margraviate / Grand Duchy of Baden",
+ "records": [
+  {
+   "name": "Karlsruhe",
+   "start": 1715,
+   "end": 1803,
+   "source_url": "https://en.wikipedia.org/wiki/Margraviate_of_Baden",
+   "source_name": "Wikipedia: Margraviate of Baden (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

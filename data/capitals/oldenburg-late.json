@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "oldenburg-late",
+ "label": "Duchy of Oldenburg",
+ "records": [
+  {
+   "name": "Oldenburg",
+   "start": 1774,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Oldenburg",
+   "source_name": "Wikipedia: Duchy of Oldenburg (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

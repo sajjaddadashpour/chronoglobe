@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "anhalt-late",
+ "label": "Anhalt principalities",
+ "records": [
+  {
+   "name": "Magdeburg",
+   "start": 1740,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Anhalt",
+   "source_name": "Wikipedia: Anhalt (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

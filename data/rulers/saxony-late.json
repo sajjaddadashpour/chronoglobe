@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "saxony-late",
+ "label": "Electorate / Kingdom of Saxony",
+ "start": 1763,
+ "end": 1850,
+ "records": [
+  {
+   "name": "Frederick Augustus I",
+   "title": "Elector (King from 1806) of Saxony",
+   "start": 1763,
+   "end": 1827,
+   "article": "https://en.wikipedia.org/wiki/Frederick_Augustus_I_of_Saxony",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Saxony",
+   "source_name": "Wikipedia: List of rulers of Saxony",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_Augustus_I_of_Saxony",
+   "polity_id": "saxony-late"
+  },
+  {
+   "name": "Anthony",
+   "title": "Elector (King from 1806) of Saxony",
+   "start": 1827,
+   "end": 1836,
+   "article": "https://en.wikipedia.org/wiki/Anthony_of_Saxony",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Saxony",
+   "source_name": "Wikipedia: List of rulers of Saxony",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Anthony_of_Saxony",
+   "polity_id": "saxony-late"
+  },
+  {
+   "name": "Frederick Augustus II",
+   "title": "Elector (King from 1806) of Saxony",
+   "start": 1836,
+   "end": 1850,
+   "article": "https://en.wikipedia.org/wiki/Frederick_Augustus_II_of_Saxony",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Saxony",
+   "source_name": "Wikipedia: List of rulers of Saxony",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_Augustus_II_of_Saxony",
+   "polity_id": "saxony-late"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "bremen-free",
+ "label": "Free Imperial City of Bremen",
+ "records": [
+  {
+   "name": "Bremen",
+   "start": 1740,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Free_Hanseatic_City_of_Bremen",
+   "source_name": "Wikipedia: Free Hanseatic City of Bremen (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "polity_id": "thuringia-late",
+ "label": "Saxon duchies and Thuringian states",
+ "start": 1740,
+ "end": 1850,
+ "records": [
+  {
+   "name": "Charles Augustus",
+   "title": "Duke (Grand Duke from 1815) of Saxe-Weimar-Eisenach",
+   "start": 1758,
+   "end": 1828,
+   "article": "https://en.wikipedia.org/wiki/Charles_Augustus%2C_Grand_Duke_of_Saxe-Weimar-Eisenach",
+   "source_url": "https://en.wikipedia.org/wiki/Saxe-Weimar-Eisenach",
+   "source_name": "Wikipedia: Saxe-Weimar-Eisenach",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_Augustus%2C_Grand_Duke_of_Saxe-Weimar-Eisenach",
+   "polity_id": "thuringia-late"
+  },
+  {
+   "name": "Charles Frederick",
+   "title": "Duke (Grand Duke from 1815) of Saxe-Weimar-Eisenach",
+   "start": 1828,
+   "end": 1850,
+   "article": "https://en.wikipedia.org/wiki/Charles_Frederick%2C_Grand_Duke_of_Saxe-Weimar-Eisenach",
+   "source_url": "https://en.wikipedia.org/wiki/Saxe-Weimar-Eisenach",
+   "source_name": "Wikipedia: Saxe-Weimar-Eisenach",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_Frederick%2C_Grand_Duke_of_Saxe-Weimar-Eisenach",
+   "polity_id": "thuringia-late"
+  },
+  {
+   "name": "Ernest II",
+   "title": "Duke of Saxe-Gotha-Altenburg",
+   "start": 1772,
+   "end": 1804,
+   "article": "https://en.wikipedia.org/wiki/Ernest_II%2C_Duke_of_Saxe-Gotha-Altenburg",
+   "source_url": "https://en.wikipedia.org/wiki/Saxe-Gotha-Altenburg",
+   "source_name": "Wikipedia: Saxe-Gotha-Altenburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ernest_II%2C_Duke_of_Saxe-Gotha-Altenburg",
+   "polity_id": "thuringia-late"
+  },
+  {
+   "name": "Augustus",
+   "title": "Duke of Saxe-Gotha-Altenburg",
+   "start": 1804,
+   "end": 1822,
+   "article": "https://en.wikipedia.org/wiki/Augustus%2C_Duke_of_Saxe-Gotha-Altenburg",
+   "source_url": "https://en.wikipedia.org/wiki/Saxe-Gotha-Altenburg",
+   "source_name": "Wikipedia: Saxe-Gotha-Altenburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Augustus%2C_Duke_of_Saxe-Gotha-Altenburg",
+   "polity_id": "thuringia-late"
+  },
+  {
+   "name": "Frederick IV",
+   "title": "Duke of Saxe-Gotha-Altenburg",
+   "start": 1822,
+   "end": 1825,
+   "article": "https://en.wikipedia.org/wiki/Frederick_IV%2C_Duke_of_Saxe-Gotha-Altenburg",
+   "source_url": "https://en.wikipedia.org/wiki/Saxe-Gotha-Altenburg",
+   "source_name": "Wikipedia: Saxe-Gotha-Altenburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_IV%2C_Duke_of_Saxe-Gotha-Altenburg",
+   "polity_id": "thuringia-late"
+  }
+ ]
+}

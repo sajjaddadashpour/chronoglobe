@@ -151,7 +151,7 @@ class H(http.server.SimpleHTTPRequestHandler):
                 for r in db['rulers']:
                     if r.get('portrait'):r['img']=r['portrait']['src']
                 c.update(found=True,rulers=db['rulers'],capitals=db['capitals'],capital_records=db['capital_records'],era=db['polity'],
-                         dynasty_title=db['dynasty_title'],dynasty_list=db['dynasty_list'],data_sources=db['sources'],source='data')
+                         dynasty_title=db['dynasty_title'],dynasty_list=db['dynasty_list'],data_sources=db['sources'],source='data',context=db['context'],government=db['government'])
                 if not db['description']:  # fall back to the polity's own article summary, never an empty card
                     pc=card(db['article'].rsplit('/wiki/',1)[1].replace('_',' '),y)
                     if pc.get('found'):c.update(extract=pc.get('extract'),url=pc.get('url'),title=pc.get('title'),description=pc.get('description'))

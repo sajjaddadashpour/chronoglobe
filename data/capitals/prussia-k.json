@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "prussia-k",
+ "label": "Kingdom of Prussia",
+ "records": [
+  {
+   "name": "Berlin Königsberg",
+   "start": 1806,
+   "end": 1809,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Prussia",
+   "source_name": "Wikipedia: Kingdom of Prussia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

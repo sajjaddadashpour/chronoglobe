@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "aq-qoyunlu-confed",
+ "label": "Aq Qoyunlu",
+ "records": [
+  {
+   "name": "Diyarbakır",
+   "start": 1378,
+   "end": 1469,
+   "source_url": "https://en.wikipedia.org/wiki/Aq_Qoyunlu",
+   "source_name": "Wikipedia: Aq Qoyunlu",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Tabriz",
+   "start": 1469,
+   "end": 1503,
+   "source_url": "https://en.wikipedia.org/wiki/Aq_Qoyunlu",
+   "source_name": "Wikipedia: Aq Qoyunlu",
+   "confidence": "curated-verified"
+  }
+ ]
+}

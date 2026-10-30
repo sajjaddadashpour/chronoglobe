@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "baden-late",
+ "label": "Margraviate / Grand Duchy of Baden",
+ "start": 1740,
+ "end": 1850,
+ "records": [
+  {
+   "name": "Charles Frederick",
+   "title": "Margrave (Grand Duke from 1806) of Baden",
+   "start": 1738,
+   "end": 1811,
+   "article": "https://en.wikipedia.org/wiki/Charles_Frederick%2C_Grand_Duke_of_Baden",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Baden",
+   "source_name": "Wikipedia: List of rulers of Baden",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_Frederick%2C_Grand_Duke_of_Baden",
+   "polity_id": "baden-late"
+  },
+  {
+   "name": "Charles",
+   "title": "Margrave (Grand Duke from 1806) of Baden",
+   "start": 1811,
+   "end": 1818,
+   "article": "https://en.wikipedia.org/wiki/Charles%2C_Grand_Duke_of_Baden",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Baden",
+   "source_name": "Wikipedia: List of rulers of Baden",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles%2C_Grand_Duke_of_Baden",
+   "polity_id": "baden-late"
+  },
+  {
+   "name": "Louis I",
+   "title": "Margrave (Grand Duke from 1806) of Baden",
+   "start": 1818,
+   "end": 1830,
+   "article": "https://en.wikipedia.org/wiki/Louis_I%2C_Grand_Duke_of_Baden",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Baden",
+   "source_name": "Wikipedia: List of rulers of Baden",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Louis_I%2C_Grand_Duke_of_Baden",
+   "polity_id": "baden-late"
+  },
+  {
+   "name": "Leopold",
+   "title": "Margrave (Grand Duke from 1806) of Baden",
+   "start": 1830,
+   "end": 1850,
+   "article": "https://en.wikipedia.org/wiki/Leopold%2C_Grand_Duke_of_Baden",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Baden",
+   "source_name": "Wikipedia: List of rulers of Baden",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Leopold%2C_Grand_Duke_of_Baden",
+   "polity_id": "baden-late"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "mecklenburg-strelitz-late",
+ "label": "Mecklenburg-Strelitz",
+ "start": 1740,
+ "end": 1850,
+ "records": [
+  {
+   "name": "Adolphus Frederick IV",
+   "title": "Duke (Grand Duke from 1815) of Mecklenburg-Strelitz",
+   "start": 1752,
+   "end": 1794,
+   "article": "https://en.wikipedia.org/wiki/Adolphus_Frederick_IV%2C_Duke_of_Mecklenburg-Strelitz",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Mecklenburg",
+   "source_name": "Wikipedia: List of rulers of Mecklenburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Adolphus_Frederick_IV%2C_Duke_of_Mecklenburg-Strelitz",
+   "polity_id": "mecklenburg-strelitz-late"
+  },
+  {
+   "name": "Charles II",
+   "title": "Duke (Grand Duke from 1815) of Mecklenburg-Strelitz",
+   "start": 1794,
+   "end": 1816,
+   "article": "https://en.wikipedia.org/wiki/Charles_II%2C_Grand_Duke_of_Mecklenburg-Strelitz",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Mecklenburg",
+   "source_name": "Wikipedia: List of rulers of Mecklenburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_II%2C_Grand_Duke_of_Mecklenburg-Strelitz",
+   "polity_id": "mecklenburg-strelitz-late"
+  },
+  {
+   "name": "George",
+   "title": "Duke (Grand Duke from 1815) of Mecklenburg-Strelitz",
+   "start": 1816,
+   "end": 1850,
+   "article": "https://en.wikipedia.org/wiki/George%2C_Grand_Duke_of_Mecklenburg-Strelitz",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Mecklenburg",
+   "source_name": "Wikipedia: List of rulers of Mecklenburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/George%2C_Grand_Duke_of_Mecklenburg-Strelitz",
+   "polity_id": "mecklenburg-strelitz-late"
+  }
+ ]
+}

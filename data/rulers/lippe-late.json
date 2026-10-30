@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "lippe-late",
+ "label": "Principality of Lippe",
+ "start": 1740,
+ "end": 1850,
+ "records": [
+  {
+   "name": "Leopold I",
+   "title": "Count (Prince from 1789) of Lippe",
+   "start": 1782,
+   "end": 1802,
+   "article": "https://en.wikipedia.org/wiki/Leopold_I%2C_Prince_of_Lippe",
+   "source_url": "https://en.wikipedia.org/wiki/Principality_of_Lippe",
+   "source_name": "Wikipedia: Principality of Lippe",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Leopold_I%2C_Prince_of_Lippe",
+   "polity_id": "lippe-late"
+  },
+  {
+   "name": "Leopold II (regent: Pauline, to 1820)",
+   "title": "Count (Prince from 1789) of Lippe",
+   "start": 1802,
+   "end": 1850,
+   "article": "https://en.wikipedia.org/wiki/Leopold_II%2C_Prince_of_Lippe",
+   "source_url": "https://en.wikipedia.org/wiki/Principality_of_Lippe",
+   "source_name": "Wikipedia: Principality of Lippe",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Leopold_II%2C_Prince_of_Lippe",
+   "polity_id": "lippe-late"
+  }
+ ]
+}

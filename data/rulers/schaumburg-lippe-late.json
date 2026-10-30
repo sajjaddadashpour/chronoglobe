@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "schaumburg-lippe-late",
+ "label": "Schaumburg-Lippe",
+ "start": 1740,
+ "end": 1850,
+ "records": [
+  {
+   "name": "Philip II Ernest",
+   "title": "Count (Prince from 1807) of Schaumburg-Lippe",
+   "start": 1777,
+   "end": 1787,
+   "article": "https://en.wikipedia.org/wiki/Philip_II%2C_Count_of_Schaumburg-Lippe",
+   "source_url": "https://en.wikipedia.org/wiki/Schaumburg-Lippe",
+   "source_name": "Wikipedia: Schaumburg-Lippe",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Philip_II%2C_Count_of_Schaumburg-Lippe",
+   "polity_id": "schaumburg-lippe-late"
+  },
+  {
+   "name": "George William",
+   "title": "Count (Prince from 1807) of Schaumburg-Lippe",
+   "start": 1787,
+   "end": 1850,
+   "article": "https://en.wikipedia.org/wiki/George_William%2C_Prince_of_Schaumburg-Lippe",
+   "source_url": "https://en.wikipedia.org/wiki/Schaumburg-Lippe",
+   "source_name": "Wikipedia: Schaumburg-Lippe",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/George_William%2C_Prince_of_Schaumburg-Lippe",
+   "polity_id": "schaumburg-lippe-late"
+  }
+ ]
+}

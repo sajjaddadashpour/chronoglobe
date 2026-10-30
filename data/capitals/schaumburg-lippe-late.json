@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "schaumburg-lippe-late",
+ "label": "Schaumburg-Lippe",
+ "records": [
+  {
+   "name": "Bückeburg",
+   "start": 1740,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Schaumburg-Lippe",
+   "source_name": "Wikipedia: Schaumburg-Lippe (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -31,3 +31,5 @@ out={'_doc':'Derived by tools/search/build.py from snapshots, data/polities.json
      'years':[e['year'] for e in idx],'polities':[[n,[yi[y] for y in sorted(v)]] for n,v in sorted(names.items())],'rulers':rulers,'pol':labels}
 json.dump(out,open(P('public/data/search.json'),'w'),ensure_ascii=False,separators=(',',':'))
 print(len(out['polities']),'polities',len(rulers),'rulers',os.path.getsize(P('public/data/search.json'))//1024,'KB')
+
+DN=json.load(open(P('data/display_names.json')));json.dump({k:v for k,v in DN.items() if not k.startswith('_')},open(P('public/data/display_names.json'),'w'),ensure_ascii=False)

@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "anhalt-late",
+ "label": "Anhalt principalities",
+ "start": 1740,
+ "end": 1850,
+ "records": [
+  {
+   "name": "Frederick Albert",
+   "title": "Prince (Duke from 1806) of Anhalt-Bernburg",
+   "start": 1765,
+   "end": 1796,
+   "article": "https://en.wikipedia.org/wiki/Frederick_Albert%2C_Prince_of_Anhalt-Bernburg",
+   "source_url": "https://en.wikipedia.org/wiki/Anhalt-Bernburg",
+   "source_name": "Wikipedia: Anhalt-Bernburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_Albert%2C_Prince_of_Anhalt-Bernburg",
+   "polity_id": "anhalt-late"
+  },
+  {
+   "name": "Alexius Frederick Christian",
+   "title": "Prince (Duke from 1806) of Anhalt-Bernburg",
+   "start": 1796,
+   "end": 1834,
+   "article": "https://en.wikipedia.org/wiki/Alexius_Frederick_Christian%2C_Duke_of_Anhalt-Bernburg",
+   "source_url": "https://en.wikipedia.org/wiki/Anhalt-Bernburg",
+   "source_name": "Wikipedia: Anhalt-Bernburg",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Alexius_Frederick_Christian%2C_Duke_of_Anhalt-Bernburg",
+   "polity_id": "anhalt-late"
+  },
+  {
+   "name": "Leopold III Frederick Franz",
+   "title": "Prince (Duke from 1807) of Anhalt-Dessau",
+   "start": 1758,
+   "end": 1817,
+   "article": "https://en.wikipedia.org/wiki/Leopold_III%2C_Duke_of_Anhalt-Dessau",
+   "source_url": "https://en.wikipedia.org/wiki/Anhalt-Dessau",
+   "source_name": "Wikipedia: Anhalt-Dessau",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Leopold_III%2C_Duke_of_Anhalt-Dessau",
+   "polity_id": "anhalt-late"
+  }
+ ]
+}

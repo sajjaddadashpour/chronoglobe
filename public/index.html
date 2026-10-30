@@ -28,7 +28,7 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 #card .x{position:absolute;right:8px;top:6px;cursor:pointer;font-size:20px;color:#fff;text-shadow:0 0 4px #000;z-index:2}
 #card .rul{display:flex;gap:10px;margin:10px 0;padding:8px;background:#171c26;border-radius:8px;align-items:flex-start}#card .por{width:56px;height:70px;object-fit:cover;border-radius:4px;border-radius:4px}
 .mk{cursor:pointer;display:flex;align-items:center;gap:4px;transform:translate(-5px,-5px);font:600 11px system-ui;color:#ffe9b0;text-shadow:0 0 3px #000,0 0 5px #000;white-space:nowrap}
-.mk .dot{width:9px;height:9px;border-radius:50%;background:#ff9d3b;border:1.5px solid #fff;box-shadow:0 0 6px #ff9d3b}
+.mk{padding:4px;margin:-4px}.mk .dot{width:9px;height:9px;border-radius:50%;background:#ff9d3b;border:1.5px solid #fff;box-shadow:0 0 6px #ff9d3b}
 .mk.ruin{opacity:.55}.mk.ruin .t,body.far .mk .t{display:none}.mk:hover .t{display:inline!important}.mk:hover{z-index:5}.mk.ruin .dot{background:#8a7a66;box-shadow:none}.mk.nat .dot{background:#5fd39a;border-radius:2px;box-shadow:0 0 6px #5fd39a}.mk.nat{color:#c9f5dd}
 #card .tl ul{margin:4px 0 0 0;padding-left:16px}#card .tl li{margin:3px 0;font-size:12.5px}
 #card .fine{font-size:11px;opacity:.6;margin-top:8px}
@@ -74,7 +74,7 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 Data: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> (GPL-3.0) · Imagery: NASA Blue Marble (public domain) · Facts: <a href="https://en.wikipedia.org">Wikipedia</a> · Orange dots: archaeological sites (dates approx.) · Green squares: Indigenous homeland markers (approx. location, not borders) (CC BY-SA) &amp; Wikidata (CC0) · <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT)</div></div>
 <script src="vendor/globe.gl.min.js"></script>
 <script>
-const FIX={Tlinoit:'Tlingit',Hopie:'Hopi',Obiwa:'Ojibwe'};const dn=n=>FIX[n]||n;
+let DN={};fetch('data/display_names.json').then(r=>r.json()).then(x=>{DN=x;refresh()}).catch(()=>{});const dn=n=>{const L=DN[n];if(!L)return n;const y=typeof siteYear==='number'?siteYear:0;const h=L.find(e=>y>=e.from&&y<=e.to);return h?h.name:n};
 let SITES=[],NAT={nations:[],alias:{}},siteYear=0,lastLabels=[];
 fetch('data/sites.json').then(r=>r.json()).then(x=>{SITES=x;refresh()});fetch('data/nations.json').then(r=>r.json()).then(x=>{NAT=x;refresh()});
 const fmt=y=>y<0?`${-y} BC`:`${y} AD`;const cache={};let idx=[],req=0,curYear=0;
@@ -124,7 +124,7 @@ function nearest(y){let b=0;idx.forEach((e,i)=>{if(Math.abs(e.year-y)<Math.abs(i
 let exactYear=null;function jump(y){if(!isNaN(y)){exactYear=y;siteYear=y;return load(nearest(y))}return Promise.resolve()}
 function mk(m){const e=document.createElement('div');e.className='mk '+m.kind+(m.ruin?' ruin':'');
  e.innerHTML=`<span class="dot"></span><span class="t">${esc(m.name)}</span>`;e.title=m.kind==='site'?(m.ruin?'ruins · ':'')+'archaeological site':'homeland (approx.)';
- e.onclick=ev=>{ev.stopPropagation();m.kind==='site'?siteCard(m.s):openCard(m.name)};m.__el=e;return e}
+ e.onclick=ev=>{ev.stopPropagation();m.kind==='site'?siteCard(m.s):natCard(m.name)};e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label',m.name);e.onkeydown=ev=>ev.key==='Enter'&&e.onclick(ev);m.__el=e;return e}
 function refresh(){const Y=siteYear;const ms=[];
  for(const s of SITES){if(Y>=s.start&&Y<=s.end)ms.push({kind:'site',name:s.title,lat:s.lat,lng:s.lng,s});
    else if(Y>s.end&&document.getElementById('ruins').checked)ms.push({kind:'site',ruin:true,name:s.title,lat:s.lat,lng:s.lng,s})}
@@ -144,7 +144,8 @@ function budget(){const a=g.pointOfView().altitude;return a>2.2?40:a>1.6?60:a>1.
 let lastB=0;g.onZoom(()=>{schedLayout();saveURL();const b=budget(),far=g.pointOfView().altitude>1.5;document.body.classList.toggle('far',far);if(b!==lastB){lastB=b;refresh()}});
 function timeline(title){const n=NAT.nations.find(n=>n.title===title);if(!n)return '';
  return `<div class="tl"><b>Timeline</b> <span class="fine">(well-documented events; dates per Wikipedia)</span><ul>${n.events.map(e=>`<li><b>${e[0]<0?-e[0]+' BC':e[0]}</b> ${esc(e[1])} <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(e[2].replace(/ /g,'_'))}" target="_blank">[src]</a></li>`).join('')}</ul></div>`}
-async function siteCard(s){const el=document.getElementById('card');el.style.display='block';el.innerHTML='<div class="b">loading…</div>';
+async function natCard(name){const n=NAT.nations.find(x=>x.title===name);await openCard(name);const el=document.getElementById('card');if(n&&/No reliable source/.test(el.textContent)){el.querySelector('.b').innerHTML=`<h2>${esc(name)}</h2><div class="sub">Indigenous homeland marker · location approximate, not a border</div>${timeline(name)}<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(name.replace(/ /g,'_'))}" target="_blank">Wikipedia: ${esc(name)}</a><div class="fine">No sourced summary loaded yet for this nation.</div>`}}
+async function siteCard(s){if(!s)return;const el=document.getElementById('card');el.style.display='block';el.innerHTML='<div class="b">loading…</div>';
  let c={};try{c=await (await fetch('/api/card?name='+encodeURIComponent(s.title)+'&year=99999')).json()}catch(e){}
  const f=s.img?`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.img)}?width=640`:null;
  el.innerHTML=`<button class="x" aria-label="Close card" onclick="closeCard()">×</button>${f?`<div class="imgw"><img src="${f}" alt=""><a class="badge" style="color:#cde" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.img)}" target="_blank">Photo: Wikimedia Commons (author/license)</a></div>`:'<div class="ph">No photo on Wikidata</div>'}
@@ -152,11 +153,11 @@ async function siteCard(s){const el=document.getElementById('card');el.style.dis
  <p>${esc(c.extract||s.desc||'')}</p><a href="${esc(s.url)}" target="_blank">Source: Wikipedia — ${esc(s.title)}</a>
  <div class="fine">Coordinates & photo: Wikidata/Commons. Dates curated from Wikipedia, rounded; scholarly estimates vary.</div></div>`}
 const yr=y=>y==null?'?':(y<0?`${-y} BC`:`${y}`);
-function rul(c){const R=c.rulers||[];if(!R.length)return '<div class="rul"><b>Ruler:</b> unknown for this year <span class="fine">(no dated record in Wikidata)</span></div>';
+function rul(c){const R=c.rulers||[];if(!R.length&&c.government)return `<div class="rul"><div>${esc(c.government.text)} <a href="${esc(c.government.source_url)}" target="_blank">[src]</a></div></div>`;if(!R.length)return '<div class="rul"><b>Ruler:</b> unknown for this year <span class="fine">(no dated record in Wikidata)</span></div>';
  return R.map(r=>{const P=r.portrait,im=P?`<a href="${esc(P.commons_url)}" target="_blank" title="${esc((P.artist||'Unknown author')+' · '+(P.license||'see Commons'))}"><img class="por" src="${esc(P.src)}" alt="${esc(r.name)}"></a>`:r.img&&c.source!=='data'?`<a href="${esc(r.img.replace('Special:FilePath/','File:').replace('http:','https:'))}" target="_blank" title="Portrait: Wikimedia Commons"><img class="por" src="${esc(r.img.replace('http:','https:'))}?width=120" alt=""></a>`:'<div class="por" title="No free historical portrait found" style="display:flex;align-items:center;justify-content:center;background:#222a38;font-size:10px;color:#8a93a6;text-align:center">no portrait</div>';
   const pn=x=>x?`<a href="${esc(x.url)}" target="_blank">${esc(x.name)}</a> (${yr(x.start)}–${yr(x.end)})`:'—';
   return `<div class="rul">${im}<div><div class="fine" style="margin:0">${esc(r.title)}</div><a href="${esc(r.url)}" target="_blank"><b>${esc(r.name)}</b></a><div>${yr(r.start)}–${yr(r.end)}</div>
-  <div class="fine" style="margin-top:3px">Before: ${pn(r.prev)}<br>After: ${pn(r.next)}</div></div></div>`}).join('')+(c.source==='data'?'':'<div class="fine">Rulers: Wikidata (CC0). Portraits: Wikimedia Commons (click for author/license).</div>')}
+  <div class="fine" style="margin-top:3px">Before: ${pn(r.prev)}<br>After: ${pn(r.next)}</div></div></div>`}).join('')+(c.government?`<div class="fine">${esc(c.government.text)} <a href="${esc(c.government.source_url)}" target="_blank">[src]</a></div>`:'')+(c.source==='data'?'':'<div class="fine">Rulers: Wikidata (CC0). Portraits: Wikimedia Commons (click for author/license).</div>')}
 function dynasty(c){const L=c.dynasty_list||[];if(L.length<2)return '';
  return `<details class="dyn"${L.length<=20?' open':''}><summary>${esc(c.era||'')} · ${L.length} rulers (${esc(c.dynasty_title||'')})</summary><ol style="margin:6px 0;padding-left:20px">${L.map(x=>`<li style="${x.current?'color:#ffd27a;font-weight:bold':''}">${x.current?'▶ ':''}<a href="${esc(x.url)}" target="_blank" style="color:inherit">${esc(x.name)}</a> <span class="fine">${yr(x.start)}–${yr(x.end)}</span></li>`).join('')}</ol></details>`}
 function sources(c){const S=[...(c.data_sources||[])];if(c.url&&!S.some(x=>x.url===c.url))S.unshift({name:'Wikipedia: '+(c.title||''),url:c.url});
@@ -178,7 +179,7 @@ async function openCard(name){curCard=name;saveURL();const el=document.getElemen
   el.innerHTML=`<button class="x" aria-label="Close card" onclick="closeCard()">×</button>${hero}<div class="b">
    <div class="sub">as shown in the ${fmt(curYear)} snapshot${c.title&&c.title!==name?` · Wikipedia: ${esc(c.title)}`:''}</div>
    ${c.found?`<div class="facts"><b>Capital${c.capitals&&c.capitals.length>1?'s':''}</b><span>${caps} <span class="fine">${c.capital_records&&c.capital_records.length?`(in ${fmt(curYear)}; <a href="${esc(c.capital_records[0].source_url)}" target="_blank">source</a>)`:'(Wikidata; may differ in this period)'}</span></span>${c.era?`<b>Era</b><span>${esc(c.era)}</span>`:''}${c.description?`<b>What</b><span>${esc(c.description)}</span>`:''}</div>
-   <p>${esc(c.extract)}</p><h3>Ruler in ${fmt(curYear)}</h3>${rul(c)}${dynasty(c)}${timeline(c.title)}${sources(c)}
+   <p>${esc(c.extract)}</p><h3>Ruler in ${fmt(curYear)}</h3>${rul(c)}${c.context?`<h3>Context</h3><p style="font-size:13px">${esc(c.context.text)}</p><div class="fine">${c.context.sources.map(x=>`<a href="${esc(x.url)}" target="_blank">${esc(x.name)}</a>`).join(' · ')}</div>`:''}${dynasty(c)}${timeline(c.title)}${sources(c)}
    <div class="fine">${c.source==='data'?'Summary describes this dynasty/era.':'Summary describes the polity overall, not only this year.'} Text CC BY-SA from Wikipedia.${c.image?' Picture is an AI-generated impression of the capital, not historically exact.':' Shape: the map snapshot shown.'}</div>`
    :'<p>No reliable source yet for this name.</p>'}</div>`}
 fetch('data/index.json').then(r=>r.json()).then(x=>{idx=x;const s=document.getElementById('slider');s.max=idx.length-1;let pend=null;s.oninput=()=>{siteYear=idx[+s.value].year;document.getElementById('shown').textContent=fmt(idx[+s.value].year);if(pend===null)requestAnimationFrame(()=>{const v=pend;pend=null;load(v)});pend=+s.value};
@@ -216,8 +217,8 @@ qEl.addEventListener('input',async()=>{const raw=qEl.value.trim();const d=await 
    const t=norm(txt);
    if(!t&&yr!==null)hits.push({kind:'year',label:'Go to '+fmt(yr),sub:idx[nearest(yr)].year===yr?'Map available':'Shows nearest map, '+fmt(idx[nearest(yr)].year),year:yr});
    if(t.length>=2){
-    for(const [n,ys] of d.polities){const k=norm(n).indexOf(t);if(k<0)continue;const years=ys.map(i=>d.years[i]);let y=yr!==null?years.reduce((a,b)=>Math.abs(b-yr)<Math.abs(a-yr)?b:a):years[Math.floor(years.length/2)];
-      hits.push({kind:'pol',score:(k===0?0:1)+(norm(n)===t?-1:0),label:n,sub:`On ${years.length} map${years.length>1?'s':''}, ${fmt(years[0])} – ${fmt(years[years.length-1])}`,year:y,names:[n]})}
+    for(const [n,ys] of d.polities){const k=Math.max(norm(n).indexOf(t),DN[n]?DN[n].map(e=>norm(e.name).indexOf(t)).reduce((a,b)=>Math.max(a,b),-1):-1);if(k<0)continue;const years=ys.map(i=>d.years[i]);let y=yr!==null?years.reduce((a,b)=>Math.abs(b-yr)<Math.abs(a-yr)?b:a):years[Math.floor(years.length/2)];
+      hits.push({kind:'pol',score:(k===0?0:1)+(norm(n)===t?-1:0),label:dn(n),sub:`On ${years.length} map${years.length>1?'s':''}, ${fmt(years[0])} – ${fmt(years[years.length-1])}`,year:y,names:[n]})}
     const toks=t.split(/\s+/);for(const [n,a,b,pid,ti] of d.rulers){const nn=norm(n),hay=nn+' '+norm(ti||'')+' '+norm(d.pol[pid][0]);if(!toks.every(w=>hay.includes(w)))continue;const k=toks.some(w=>nn.includes(w))?nn.indexOf(toks.find(w=>nn.includes(w))):-1;if(k<0)continue;if(yr!==null&&(yr<a-1||yr>b+1))continue;const P=d.pol[pid];
       hits.push({kind:'rul',score:(k===0?0.5:1.5),label:n,sub:`${ti?ti+', ':''}${P[0]} · ${yr_(a)}–${yr_(b)}`,year:Math.round((a+b)/2),names:P[1]})}
     hits.sort((x,y)=>x.score-y.score||x.label.length-y.label.length);hits=hits.slice(0,30)}}

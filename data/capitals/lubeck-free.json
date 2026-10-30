@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "lubeck-free",
+ "label": "Free Imperial City of Lübeck",
+ "records": [
+  {
+   "name": "Lübeck",
+   "start": 1740,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Free_City_of_L%C3%BCbeck",
+   "source_name": "Wikipedia: Free City of Lübeck (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

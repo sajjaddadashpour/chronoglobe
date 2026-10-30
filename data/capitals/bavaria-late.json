@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "bavaria-late",
+ "label": "Electorate / Kingdom of Bavaria",
+ "records": [
+  {
+   "name": "Munich",
+   "start": 1740,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Electorate_of_Bavaria",
+   "source_name": "Wikipedia: Electorate of Bavaria (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

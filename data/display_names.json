@@ -1,0 +1,81 @@
+{
+ "_doc": "Hand-curated display names for awkward/literal historical-basemaps NAME values. Map NAME -> list of {from,to,name,source}. The raw NAME still keys data/polities.json snapshots. Built into public/data/display_names.json by tools/search/build.py.",
+ "Emirate of the White Sheep Turks": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Aq Qoyunlu",
+   "source": "https://en.wikipedia.org/wiki/Aq_Qoyunlu"
+  }
+ ],
+ "Khanate of the Golden Horde": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Golden Horde",
+   "source": "https://en.wikipedia.org/wiki/Golden_Horde"
+  }
+ ],
+ "White Russia": [
+  {
+   "from": 1919,
+   "to": 1991,
+   "name": "Byelorussian SSR",
+   "source": "https://en.wikipedia.org/wiki/Byelorussian_Soviet_Socialist_Republic"
+  }
+ ],
+ "Korea, Democratic People's Republic of": [
+  {
+   "from": 1948,
+   "to": 99999,
+   "name": "North Korea",
+   "source": "https://en.wikipedia.org/wiki/North_Korea"
+  }
+ ],
+ "Great Khanate": [
+  {
+   "from": 1271,
+   "to": 1368,
+   "name": "Yuan dynasty (Great Khanate)",
+   "source": "https://en.wikipedia.org/wiki/Yuan_dynasty"
+  },
+  {
+   "from": 1368,
+   "to": 1635,
+   "name": "Northern Yuan",
+   "source": "https://en.wikipedia.org/wiki/Northern_Yuan"
+  }
+ ],
+ "Kingdom of the Two Sicilies": [
+  {
+   "from": -99999,
+   "to": 1815,
+   "name": "Kingdoms of Naples and Sicily",
+   "source": "https://en.wikipedia.org/wiki/Kingdom_of_the_Two_Sicilies"
+  }
+ ],
+ "Tlinoit": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Tlingit",
+   "source": "https://en.wikipedia.org/wiki/Tlingit"
+  }
+ ],
+ "Hopie": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Hopi",
+   "source": "https://en.wikipedia.org/wiki/Hopi"
+  }
+ ],
+ "Obiwa": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Ojibwe",
+   "source": "https://en.wikipedia.org/wiki/Ojibwe"
+  }
+ ]
+}

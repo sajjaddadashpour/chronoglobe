@@ -87,10 +87,12 @@ def from_manual(polity,src):
     """Hand-entered records; kept only if the cited Wikipedia article text contains both years (checked at build time)."""
     out=[]
     for m in src['records']:
-        t=page_text(m.get('verify',m['page']));ok=str(abs(m['start'])) in t and (m['end'] is None or str(abs(m['end'])) in t)
+        chk=lambda pg:(lambda t:str(abs(m['start'])) in t and (m['end'] is None or str(abs(m['end'])) in t))(page_text(pg))
+        ok=chk(m.get('verify',m['page']))
+        if ok and m.get('verify_also'):ok=chk(m['verify_also'])  # multi-source: list page AND the ruler's own article must both carry the years
         if not ok:print('  ! manual record not verified, dropped:',m);continue
         u='https://en.wikipedia.org/wiki/'+urllib.parse.quote(m['page'])
-        out.append({'name':m['name'],'title':m['title'],'start':m['start'],'end':m['end'],'article':u,'source_url':'https://en.wikipedia.org/wiki/'+urllib.parse.quote(m.get('verify',m['page'])),'source_name':'Wikipedia: '+m.get('verify',m['page']).replace('_',' '),'confidence':'curated-verified'})
+        out.append({'name':m['name'],'title':m['title'],'start':m['start'],'end':m['end'],'article':u,'source_url':'https://en.wikipedia.org/wiki/'+urllib.parse.quote(m.get('verify',m['page'])),'source_name':'Wikipedia: '+m.get('verify',m['page']).replace('_',' '),'confidence':'curated-verified',**({'also_verified_in':'https://en.wikipedia.org/wiki/'+urllib.parse.quote(m['verify_also'])} if m.get('verify_also') else {})})
     return out
 def yrs(s):
     out=[]

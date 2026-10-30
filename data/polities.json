@@ -3522,6 +3522,1002 @@
      "title": "Khan"
     }
    ]
+  },
+  {
+   "id": "prussia-k",
+   "label": "Kingdom of Prussia",
+   "start": 1740,
+   "end": 1850,
+   "article": "Kingdom_of_Prussia",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Prussia",
+     "records": [
+      {
+       "name": "Frederick the Great",
+       "page": "Frederick_the_Great",
+       "start": 1740,
+       "end": 1786,
+       "title": "King of Prussia",
+       "verify": "List_of_monarchs_of_Prussia",
+       "verify_also": "Frederick_the_Great"
+      },
+      {
+       "name": "Frederick William II",
+       "page": "Frederick_William_II_of_Prussia",
+       "start": 1786,
+       "end": 1797,
+       "title": "King of Prussia",
+       "verify": "List_of_monarchs_of_Prussia",
+       "verify_also": "Frederick_William_II_of_Prussia"
+      },
+      {
+       "name": "Frederick William III",
+       "page": "Frederick_William_III_of_Prussia",
+       "start": 1797,
+       "end": 1840,
+       "title": "King of Prussia",
+       "verify": "List_of_monarchs_of_Prussia",
+       "verify_also": "Frederick_William_III_of_Prussia"
+      },
+      {
+       "name": "Frederick William IV",
+       "page": "Frederick_William_IV_of_Prussia",
+       "start": 1840,
+       "end": 1861,
+       "title": "King of Prussia",
+       "verify": "List_of_monarchs_of_Prussia",
+       "verify_also": "Frederick_William_IV_of_Prussia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "habsburg-late",
+   "label": "Habsburg Monarchy / Austrian Empire",
+   "start": 1740,
+   "end": 1850,
+   "article": "Austrian_Empire",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+     "records": [
+      {
+       "name": "Maria Theresa",
+       "page": "Maria_Theresa",
+       "start": 1740,
+       "end": 1780,
+       "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+       "verify": "List_of_rulers_of_Austria",
+       "verify_also": "Maria_Theresa"
+      },
+      {
+       "name": "Joseph II",
+       "page": "Joseph_II,_Holy_Roman_Emperor",
+       "start": 1780,
+       "end": 1790,
+       "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+       "verify": "List_of_rulers_of_Austria",
+       "verify_also": "Joseph_II,_Holy_Roman_Emperor"
+      },
+      {
+       "name": "Leopold II",
+       "page": "Leopold_II,_Holy_Roman_Emperor",
+       "start": 1790,
+       "end": 1792,
+       "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+       "verify": "List_of_rulers_of_Austria",
+       "verify_also": "Leopold_II,_Holy_Roman_Emperor"
+      },
+      {
+       "name": "Francis II (Francis I of Austria)",
+       "page": "Francis_II,_Holy_Roman_Emperor",
+       "start": 1792,
+       "end": 1835,
+       "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+       "verify": "List_of_rulers_of_Austria",
+       "verify_also": "Francis_II,_Holy_Roman_Emperor"
+      },
+      {
+       "name": "Ferdinand I",
+       "page": "Ferdinand_I_of_Austria",
+       "start": 1835,
+       "end": 1848,
+       "title": "Habsburg ruler (Archduke of Austria; Emperor of Austria from 1804)",
+       "verify": "List_of_rulers_of_Austria",
+       "verify_also": "Ferdinand_I_of_Austria"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bavaria-late",
+   "label": "Electorate / Kingdom of Bavaria",
+   "start": 1740,
+   "end": 1850,
+   "article": "Electorate_of_Bavaria",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Elector (King from 1806) of Bavaria",
+     "records": [
+      {
+       "name": "Maximilian III Joseph",
+       "page": "Maximilian_III_Joseph,_Elector_of_Bavaria",
+       "start": 1745,
+       "end": 1777,
+       "title": "Elector (King from 1806) of Bavaria",
+       "verify": "List_of_rulers_of_Bavaria",
+       "verify_also": "Maximilian_III_Joseph,_Elector_of_Bavaria"
+      },
+      {
+       "name": "Charles Theodore",
+       "page": "Charles_Theodore,_Elector_of_Bavaria",
+       "start": 1777,
+       "end": 1799,
+       "title": "Elector (King from 1806) of Bavaria",
+       "verify": "List_of_rulers_of_Bavaria",
+       "verify_also": "Charles_Theodore,_Elector_of_Bavaria"
+      },
+      {
+       "name": "Maximilian I Joseph",
+       "page": "Maximilian_I_Joseph_of_Bavaria",
+       "start": 1799,
+       "end": 1825,
+       "title": "Elector (King from 1806) of Bavaria",
+       "verify": "List_of_rulers_of_Bavaria",
+       "verify_also": "Maximilian_I_Joseph_of_Bavaria"
+      },
+      {
+       "name": "Ludwig I",
+       "page": "Ludwig_I_of_Bavaria",
+       "start": 1825,
+       "end": 1848,
+       "title": "Elector (King from 1806) of Bavaria",
+       "verify": "List_of_rulers_of_Bavaria",
+       "verify_also": "Ludwig_I_of_Bavaria"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saxony-late",
+   "label": "Electorate / Kingdom of Saxony",
+   "start": 1763,
+   "end": 1850,
+   "article": "Electorate_of_Saxony",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Elector (King from 1806) of Saxony",
+     "records": [
+      {
+       "name": "Frederick Augustus I",
+       "page": "Frederick_Augustus_I_of_Saxony",
+       "start": 1763,
+       "end": 1827,
+       "title": "Elector (King from 1806) of Saxony",
+       "verify": "List_of_rulers_of_Saxony",
+       "verify_also": "Frederick_Augustus_I_of_Saxony"
+      },
+      {
+       "name": "Anthony",
+       "page": "Anthony_of_Saxony",
+       "start": 1827,
+       "end": 1836,
+       "title": "Elector (King from 1806) of Saxony",
+       "verify": "List_of_rulers_of_Saxony",
+       "verify_also": "Anthony_of_Saxony"
+      },
+      {
+       "name": "Frederick Augustus II",
+       "page": "Frederick_Augustus_II_of_Saxony",
+       "start": 1836,
+       "end": 1854,
+       "title": "Elector (King from 1806) of Saxony",
+       "verify": "List_of_rulers_of_Saxony",
+       "verify_also": "Frederick_Augustus_II_of_Saxony"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hanover-late",
+   "label": "Electorate / Kingdom of Hanover",
+   "start": 1760,
+   "end": 1850,
+   "article": "Electorate_of_Hanover",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Elector (King from 1814) of Hanover",
+     "records": [
+      {
+       "name": "George III",
+       "page": "George_III",
+       "start": 1760,
+       "end": 1820,
+       "title": "Elector (King from 1814) of Hanover",
+       "verify": "Kingdom_of_Hanover",
+       "verify_also": "George_III"
+      },
+      {
+       "name": "George IV",
+       "page": "George_IV",
+       "start": 1820,
+       "end": 1830,
+       "title": "Elector (King from 1814) of Hanover",
+       "verify": "Kingdom_of_Hanover",
+       "verify_also": "George_IV"
+      },
+      {
+       "name": "William IV",
+       "page": "William_IV",
+       "start": 1830,
+       "end": 1837,
+       "title": "Elector (King from 1814) of Hanover",
+       "verify": "Kingdom_of_Hanover",
+       "verify_also": "William_IV"
+      },
+      {
+       "name": "Ernest Augustus",
+       "page": "Ernest_Augustus,_King_of_Hanover",
+       "start": 1837,
+       "end": 1851,
+       "title": "Elector (King from 1814) of Hanover",
+       "verify": "Kingdom_of_Hanover",
+       "verify_also": "Ernest_Augustus,_King_of_Hanover"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wurttemberg-late",
+   "label": "Duchy / Kingdom of Württemberg",
+   "start": 1740,
+   "end": 1850,
+   "article": "Duchy_of_Württemberg",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Duke (Elector 1803, King 1806) of Württemberg",
+     "records": [
+      {
+       "name": "Charles Eugene",
+       "page": "Charles_Eugene,_Duke_of_Württemberg",
+       "start": 1737,
+       "end": 1793,
+       "title": "Duke (Elector 1803, King 1806) of Württemberg",
+       "verify": "List_of_rulers_of_Württemberg",
+       "verify_also": "Charles_Eugene,_Duke_of_Württemberg"
+      },
+      {
+       "name": "Louis Eugene",
+       "page": "Louis_Eugene,_Duke_of_Württemberg",
+       "start": 1793,
+       "end": 1795,
+       "title": "Duke (Elector 1803, King 1806) of Württemberg",
+       "verify": "List_of_rulers_of_Württemberg",
+       "verify_also": "Louis_Eugene,_Duke_of_Württemberg"
+      },
+      {
+       "name": "Frederick II Eugene",
+       "page": "Frederick_II_Eugene,_Duke_of_Württemberg",
+       "start": 1795,
+       "end": 1797,
+       "title": "Duke (Elector 1803, King 1806) of Württemberg",
+       "verify": "List_of_rulers_of_Württemberg",
+       "verify_also": "Frederick_II_Eugene,_Duke_of_Württemberg"
+      },
+      {
+       "name": "Frederick I",
+       "page": "Frederick_I_of_Württemberg",
+       "start": 1797,
+       "end": 1816,
+       "title": "Duke (Elector 1803, King 1806) of Württemberg",
+       "verify": "List_of_rulers_of_Württemberg",
+       "verify_also": "Frederick_I_of_Württemberg"
+      },
+      {
+       "name": "William I",
+       "page": "William_I_of_Württemberg",
+       "start": 1816,
+       "end": 1864,
+       "title": "Duke (Elector 1803, King 1806) of Württemberg",
+       "verify": "List_of_rulers_of_Württemberg",
+       "verify_also": "William_I_of_Württemberg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baden-late",
+   "label": "Margraviate / Grand Duchy of Baden",
+   "start": 1740,
+   "end": 1850,
+   "article": "Margraviate_of_Baden",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Margrave (Grand Duke from 1806) of Baden",
+     "records": [
+      {
+       "name": "Charles Frederick",
+       "page": "Charles_Frederick,_Grand_Duke_of_Baden",
+       "start": 1738,
+       "end": 1811,
+       "title": "Margrave (Grand Duke from 1806) of Baden",
+       "verify": "List_of_rulers_of_Baden",
+       "verify_also": "Charles_Frederick,_Grand_Duke_of_Baden"
+      },
+      {
+       "name": "Charles",
+       "page": "Charles,_Grand_Duke_of_Baden",
+       "start": 1811,
+       "end": 1818,
+       "title": "Margrave (Grand Duke from 1806) of Baden",
+       "verify": "List_of_rulers_of_Baden",
+       "verify_also": "Charles,_Grand_Duke_of_Baden"
+      },
+      {
+       "name": "Louis I",
+       "page": "Louis_I,_Grand_Duke_of_Baden",
+       "start": 1818,
+       "end": 1830,
+       "title": "Margrave (Grand Duke from 1806) of Baden",
+       "verify": "List_of_rulers_of_Baden",
+       "verify_also": "Louis_I,_Grand_Duke_of_Baden"
+      },
+      {
+       "name": "Leopold",
+       "page": "Leopold,_Grand_Duke_of_Baden",
+       "start": 1830,
+       "end": 1852,
+       "title": "Margrave (Grand Duke from 1806) of Baden",
+       "verify": "List_of_rulers_of_Baden",
+       "verify_also": "Leopold,_Grand_Duke_of_Baden"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mecklenburg-schwerin-late",
+   "label": "Mecklenburg-Schwerin",
+   "start": 1740,
+   "end": 1850,
+   "article": "Duchy_of_Mecklenburg-Schwerin",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Duke (Grand Duke from 1815) of Mecklenburg-Schwerin",
+     "records": [
+      {
+       "name": "Frederick",
+       "page": "Frederick,_Duke_of_Mecklenburg-Schwerin",
+       "start": 1756,
+       "end": 1785,
+       "title": "Duke (Grand Duke from 1815) of Mecklenburg-Schwerin",
+       "verify": "List_of_rulers_of_Mecklenburg",
+       "verify_also": "Frederick,_Duke_of_Mecklenburg-Schwerin"
+      },
+      {
+       "name": "Frederick Francis I",
+       "page": "Frederick_Francis_I,_Grand_Duke_of_Mecklenburg-Schwerin",
+       "start": 1785,
+       "end": 1837,
+       "title": "Duke (Grand Duke from 1815) of Mecklenburg-Schwerin",
+       "verify": "List_of_rulers_of_Mecklenburg",
+       "verify_also": "Frederick_Francis_I,_Grand_Duke_of_Mecklenburg-Schwerin"
+      },
+      {
+       "name": "Paul Frederick",
+       "page": "Paul_Frederick,_Grand_Duke_of_Mecklenburg-Schwerin",
+       "start": 1837,
+       "end": 1842,
+       "title": "Duke (Grand Duke from 1815) of Mecklenburg-Schwerin",
+       "verify": "List_of_rulers_of_Mecklenburg",
+       "verify_also": "Paul_Frederick,_Grand_Duke_of_Mecklenburg-Schwerin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mecklenburg-strelitz-late",
+   "label": "Mecklenburg-Strelitz",
+   "start": 1740,
+   "end": 1850,
+   "article": "Duchy_of_Mecklenburg-Strelitz",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Duke (Grand Duke from 1815) of Mecklenburg-Strelitz",
+     "records": [
+      {
+       "name": "Adolphus Frederick IV",
+       "page": "Adolphus_Frederick_IV,_Duke_of_Mecklenburg-Strelitz",
+       "start": 1752,
+       "end": 1794,
+       "title": "Duke (Grand Duke from 1815) of Mecklenburg-Strelitz",
+       "verify": "List_of_rulers_of_Mecklenburg",
+       "verify_also": "Adolphus_Frederick_IV,_Duke_of_Mecklenburg-Strelitz"
+      },
+      {
+       "name": "Charles II",
+       "page": "Charles_II,_Grand_Duke_of_Mecklenburg-Strelitz",
+       "start": 1794,
+       "end": 1816,
+       "title": "Duke (Grand Duke from 1815) of Mecklenburg-Strelitz",
+       "verify": "List_of_rulers_of_Mecklenburg",
+       "verify_also": "Charles_II,_Grand_Duke_of_Mecklenburg-Strelitz"
+      },
+      {
+       "name": "George",
+       "page": "George,_Grand_Duke_of_Mecklenburg-Strelitz",
+       "start": 1816,
+       "end": 1860,
+       "title": "Duke (Grand Duke from 1815) of Mecklenburg-Strelitz",
+       "verify": "List_of_rulers_of_Mecklenburg",
+       "verify_also": "George,_Grand_Duke_of_Mecklenburg-Strelitz"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brunswick-late",
+   "label": "Duchy of Brunswick-Wolfenbüttel",
+   "start": 1740,
+   "end": 1850,
+   "article": "Principality_of_Brunswick-Wolfenbüttel",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Duke of Brunswick",
+     "records": [
+      {
+       "name": "Charles I",
+       "page": "Charles_I,_Duke_of_Brunswick-Wolfenbüttel",
+       "start": 1735,
+       "end": 1780,
+       "title": "Duke of Brunswick",
+       "verify": "List_of_rulers_of_Brunswick",
+       "verify_also": "Charles_I,_Duke_of_Brunswick-Wolfenbüttel"
+      },
+      {
+       "name": "Charles William Ferdinand",
+       "page": "Charles_William_Ferdinand,_Duke_of_Brunswick",
+       "start": 1780,
+       "end": 1806,
+       "title": "Duke of Brunswick",
+       "verify": "List_of_rulers_of_Brunswick",
+       "verify_also": "Charles_William_Ferdinand,_Duke_of_Brunswick"
+      },
+      {
+       "name": "Frederick William",
+       "page": "Frederick_William,_Duke_of_Brunswick-Wolfenbüttel",
+       "start": 1806,
+       "end": 1815,
+       "title": "Duke of Brunswick",
+       "verify": "List_of_rulers_of_Brunswick",
+       "verify_also": "Frederick_William,_Duke_of_Brunswick-Wolfenbüttel"
+      },
+      {
+       "name": "Charles II",
+       "page": "Charles_II,_Duke_of_Brunswick",
+       "start": 1815,
+       "end": 1830,
+       "title": "Duke of Brunswick",
+       "verify": "List_of_rulers_of_Brunswick",
+       "verify_also": "Charles_II,_Duke_of_Brunswick"
+      },
+      {
+       "name": "William",
+       "page": "William,_Duke_of_Brunswick",
+       "start": 1830,
+       "end": 1884,
+       "title": "Duke of Brunswick",
+       "verify": "List_of_rulers_of_Brunswick",
+       "verify_also": "William,_Duke_of_Brunswick"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oldenburg-late",
+   "label": "Duchy of Oldenburg",
+   "start": 1774,
+   "end": 1850,
+   "article": "Duchy_of_Oldenburg",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Duke (or regent) of Oldenburg",
+     "records": [
+      {
+       "name": "Frederick Augustus I",
+       "page": "Frederick_Augustus_I,_Duke_of_Oldenburg",
+       "start": 1774,
+       "end": 1785,
+       "title": "Duke (or regent) of Oldenburg",
+       "verify": "Duchy_of_Oldenburg",
+       "verify_also": "Frederick_Augustus_I,_Duke_of_Oldenburg"
+      },
+      {
+       "name": "Peter Frederick Louis (regent, Duke from 1823)",
+       "page": "Peter_I,_Grand_Duke_of_Oldenburg",
+       "start": 1785,
+       "end": 1829,
+       "title": "Duke (or regent) of Oldenburg",
+       "verify": "Duchy_of_Oldenburg",
+       "verify_also": "Peter_I,_Grand_Duke_of_Oldenburg"
+      },
+      {
+       "name": "Augustus",
+       "page": "Augustus,_Grand_Duke_of_Oldenburg",
+       "start": 1829,
+       "end": 1853,
+       "title": "Duke (or regent) of Oldenburg",
+       "verify": "Duchy_of_Oldenburg",
+       "verify_also": "Augustus,_Grand_Duke_of_Oldenburg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anhalt-late",
+   "label": "Anhalt principalities",
+   "start": 1740,
+   "end": 1850,
+   "article": "Anhalt",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Prince (Duke from 1807) of Anhalt-Dessau",
+     "records": [
+      {
+       "name": "Leopold III Frederick Franz",
+       "page": "Leopold_III,_Duke_of_Anhalt-Dessau",
+       "start": 1758,
+       "end": 1817,
+       "title": "Prince (Duke from 1807) of Anhalt-Dessau",
+       "verify": "Anhalt-Dessau",
+       "verify_also": "Leopold_III,_Duke_of_Anhalt-Dessau"
+      },
+      {
+       "name": "Leopold IV",
+       "page": "Leopold_IV,_Duke_of_Anhalt",
+       "start": 1817,
+       "end": 1871,
+       "title": "Prince (Duke from 1807) of Anhalt-Dessau",
+       "verify": "Anhalt-Dessau",
+       "verify_also": "Leopold_IV,_Duke_of_Anhalt"
+      }
+     ]
+    },
+    {
+     "type": "manual",
+     "title": "Prince (Duke from 1806) of Anhalt-Bernburg",
+     "records": [
+      {
+       "name": "Frederick Albert",
+       "page": "Frederick_Albert,_Prince_of_Anhalt-Bernburg",
+       "start": 1765,
+       "end": 1796,
+       "title": "Prince (Duke from 1806) of Anhalt-Bernburg",
+       "verify": "Anhalt-Bernburg",
+       "verify_also": "Frederick_Albert,_Prince_of_Anhalt-Bernburg"
+      },
+      {
+       "name": "Alexius Frederick Christian",
+       "page": "Alexius_Frederick_Christian,_Duke_of_Anhalt-Bernburg",
+       "start": 1796,
+       "end": 1834,
+       "title": "Prince (Duke from 1806) of Anhalt-Bernburg",
+       "verify": "Anhalt-Bernburg",
+       "verify_also": "Alexius_Frederick_Christian,_Duke_of_Anhalt-Bernburg"
+      }
+     ]
+    }
+   ],
+   "government": {
+    "text": "Anhalt was split among branches of the House of Ascania (Dessau, Bernburg, Köthen, Zerbst until 1793); the map merges them.",
+    "source_url": "https://en.wikipedia.org/wiki/Anhalt"
+   }
+  },
+  {
+   "id": "thuringia-late",
+   "label": "Saxon duchies and Thuringian states",
+   "start": 1740,
+   "end": 1850,
+   "article": "Ernestine_duchies",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Duke (Grand Duke from 1815) of Saxe-Weimar-Eisenach",
+     "records": [
+      {
+       "name": "Charles Augustus",
+       "page": "Charles_Augustus,_Grand_Duke_of_Saxe-Weimar-Eisenach",
+       "start": 1758,
+       "end": 1828,
+       "title": "Duke (Grand Duke from 1815) of Saxe-Weimar-Eisenach",
+       "verify": "Saxe-Weimar-Eisenach",
+       "verify_also": "Charles_Augustus,_Grand_Duke_of_Saxe-Weimar-Eisenach"
+      },
+      {
+       "name": "Charles Frederick",
+       "page": "Charles_Frederick,_Grand_Duke_of_Saxe-Weimar-Eisenach",
+       "start": 1828,
+       "end": 1853,
+       "title": "Duke (Grand Duke from 1815) of Saxe-Weimar-Eisenach",
+       "verify": "Saxe-Weimar-Eisenach",
+       "verify_also": "Charles_Frederick,_Grand_Duke_of_Saxe-Weimar-Eisenach"
+      }
+     ]
+    },
+    {
+     "type": "manual",
+     "title": "Duke of Saxe-Gotha-Altenburg",
+     "records": [
+      {
+       "name": "Ernest II",
+       "page": "Ernest_II,_Duke_of_Saxe-Gotha-Altenburg",
+       "start": 1772,
+       "end": 1804,
+       "title": "Duke of Saxe-Gotha-Altenburg",
+       "verify": "Saxe-Gotha-Altenburg",
+       "verify_also": "Ernest_II,_Duke_of_Saxe-Gotha-Altenburg"
+      },
+      {
+       "name": "Augustus",
+       "page": "Augustus,_Duke_of_Saxe-Gotha-Altenburg",
+       "start": 1804,
+       "end": 1822,
+       "title": "Duke of Saxe-Gotha-Altenburg",
+       "verify": "Saxe-Gotha-Altenburg",
+       "verify_also": "Augustus,_Duke_of_Saxe-Gotha-Altenburg"
+      },
+      {
+       "name": "Frederick IV",
+       "page": "Frederick_IV,_Duke_of_Saxe-Gotha-Altenburg",
+       "start": 1822,
+       "end": 1825,
+       "title": "Duke of Saxe-Gotha-Altenburg",
+       "verify": "Saxe-Gotha-Altenburg",
+       "verify_also": "Frederick_IV,_Duke_of_Saxe-Gotha-Altenburg"
+      }
+     ]
+    }
+   ],
+   "government": {
+    "text": "Not one state: \"Thuringia\" here merges the Ernestine Saxon duchies (Weimar, Gotha, Meiningen, Hildburghausen, Coburg-Saalfeld) plus Schwarzburg and Reuss. Two of the largest are listed.",
+    "source_url": "https://en.wikipedia.org/wiki/Ernestine_duchies"
+   }
+  },
+  {
+   "id": "waldeck-late",
+   "label": "Principality of Waldeck and Pyrmont",
+   "start": 1740,
+   "end": 1850,
+   "article": "Principality_of_Waldeck_and_Pyrmont",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Prince of Waldeck and Pyrmont",
+     "records": [
+      {
+       "name": "Frederick Karl August",
+       "page": "Frederick_Karl_August,_Prince_of_Waldeck_and_Pyrmont",
+       "start": 1763,
+       "end": 1812,
+       "title": "Prince of Waldeck and Pyrmont",
+       "verify": "Principality_of_Waldeck_and_Pyrmont",
+       "verify_also": "Frederick_Karl_August,_Prince_of_Waldeck_and_Pyrmont"
+      },
+      {
+       "name": "George I",
+       "page": "George_I,_Prince_of_Waldeck_and_Pyrmont",
+       "start": 1812,
+       "end": 1813,
+       "title": "Prince of Waldeck and Pyrmont",
+       "verify": "Principality_of_Waldeck_and_Pyrmont",
+       "verify_also": "George_I,_Prince_of_Waldeck_and_Pyrmont"
+      },
+      {
+       "name": "George II",
+       "page": "George_II,_Prince_of_Waldeck_and_Pyrmont",
+       "start": 1813,
+       "end": 1845,
+       "title": "Prince of Waldeck and Pyrmont",
+       "verify": "Principality_of_Waldeck_and_Pyrmont",
+       "verify_also": "George_II,_Prince_of_Waldeck_and_Pyrmont"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lippe-late",
+   "label": "Principality of Lippe",
+   "start": 1740,
+   "end": 1850,
+   "article": "Principality_of_Lippe",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Count (Prince from 1789) of Lippe",
+     "records": [
+      {
+       "name": "Simon August",
+       "page": "Simon_August,_Count_of_Lippe-Detmold",
+       "start": 1747,
+       "end": 1782,
+       "title": "Count (Prince from 1789) of Lippe",
+       "verify": "Principality_of_Lippe",
+       "verify_also": "Simon_August,_Count_of_Lippe-Detmold"
+      },
+      {
+       "name": "Leopold I",
+       "page": "Leopold_I,_Prince_of_Lippe",
+       "start": 1782,
+       "end": 1802,
+       "title": "Count (Prince from 1789) of Lippe",
+       "verify": "Principality_of_Lippe",
+       "verify_also": "Leopold_I,_Prince_of_Lippe"
+      },
+      {
+       "name": "Leopold II (regent: Pauline, to 1820)",
+       "page": "Leopold_II,_Prince_of_Lippe",
+       "start": 1802,
+       "end": 1851,
+       "title": "Count (Prince from 1789) of Lippe",
+       "verify": "Principality_of_Lippe",
+       "verify_also": "Leopold_II,_Prince_of_Lippe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schaumburg-lippe-late",
+   "label": "Schaumburg-Lippe",
+   "start": 1740,
+   "end": 1850,
+   "article": "Schaumburg-Lippe",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Count (Prince from 1807) of Schaumburg-Lippe",
+     "records": [
+      {
+       "name": "Philip II Ernest",
+       "page": "Philip_II,_Count_of_Schaumburg-Lippe",
+       "start": 1777,
+       "end": 1787,
+       "title": "Count (Prince from 1807) of Schaumburg-Lippe",
+       "verify": "Schaumburg-Lippe",
+       "verify_also": "Philip_II,_Count_of_Schaumburg-Lippe"
+      },
+      {
+       "name": "George William",
+       "page": "George_William,_Prince_of_Schaumburg-Lippe",
+       "start": 1787,
+       "end": 1860,
+       "title": "Count (Prince from 1807) of Schaumburg-Lippe",
+       "verify": "Schaumburg-Lippe",
+       "verify_also": "George_William,_Prince_of_Schaumburg-Lippe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hohenzollern-late",
+   "label": "Hohenzollern principalities",
+   "start": 1740,
+   "end": 1850,
+   "article": "Hohenzollern-Sigmaringen",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Prince of Hohenzollern-Sigmaringen",
+     "records": [
+      {
+       "name": "Anton Aloys",
+       "page": "Anton_Aloys,_Prince_of_Hohenzollern-Sigmaringen",
+       "start": 1785,
+       "end": 1831,
+       "title": "Prince of Hohenzollern-Sigmaringen",
+       "verify": "Hohenzollern-Sigmaringen",
+       "verify_also": "Anton_Aloys,_Prince_of_Hohenzollern-Sigmaringen"
+      }
+     ]
+    },
+    {
+     "type": "manual",
+     "title": "Prince of Hohenzollern-Hechingen",
+     "records": [
+      {
+       "name": "Hermann",
+       "page": "Hermann,_Prince_of_Hohenzollern-Hechingen",
+       "start": 1798,
+       "end": 1810,
+       "title": "Prince of Hohenzollern-Hechingen",
+       "verify": "Hohenzollern-Hechingen",
+       "verify_also": "Hermann,_Prince_of_Hohenzollern-Hechingen"
+      }
+     ]
+    }
+   ],
+   "government": {
+    "text": "Two small Swabian principalities ruled by Catholic branches of the Hohenzollern family (Sigmaringen and Hechingen).",
+    "source_url": "https://en.wikipedia.org/wiki/Hohenzollern-Sigmaringen"
+   }
+  },
+  {
+   "id": "holstein-late",
+   "label": "Duchy of Holstein",
+   "start": 1766,
+   "end": 1850,
+   "article": "Duchy_of_Holstein",
+   "context": "hre-late",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Duke of Holstein (King of Denmark)",
+     "records": [
+      {
+       "name": "Christian VII",
+       "page": "Christian_VII_of_Denmark",
+       "start": 1766,
+       "end": 1808,
+       "title": "Duke of Holstein (King of Denmark)",
+       "verify": "Duchy_of_Holstein",
+       "verify_also": "Christian_VII_of_Denmark"
+      },
+      {
+       "name": "Frederick VI",
+       "page": "Frederick_VI_of_Denmark",
+       "start": 1808,
+       "end": 1839,
+       "title": "Duke of Holstein (King of Denmark)",
+       "verify": "Duchy_of_Holstein",
+       "verify_also": "Frederick_VI_of_Denmark"
+      }
+     ]
+    }
+   ],
+   "government": {
+    "text": "A duchy of the Holy Roman Empire (from 1815 of the German Confederation) held by the King of Denmark.",
+    "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Holstein"
+   }
+  },
+  {
+   "id": "luxembourg-french",
+   "label": "Luxembourg (French département of Forêts)",
+   "start": 1795,
+   "end": 1814,
+   "article": "Forêts",
+   "context": "hre-late",
+   "sources": [],
+   "government": {
+    "text": "Annexed by revolutionary France in 1795 as the département of Forêts; before that it was part of the Austrian Netherlands. It became a Grand Duchy in 1815.",
+    "source_url": "https://en.wikipedia.org/wiki/Forêts"
+   }
+  },
+  {
+   "id": "hamburg-free",
+   "label": "Free Imperial City of Hamburg",
+   "start": 1740,
+   "end": 1850,
+   "article": "Free_City_of_Hamburg",
+   "context": "hre-late",
+   "sources": [],
+   "government": {
+    "text": "A free imperial city with no monarch: governed by its Senate and burgomasters (the Cuxhaven area, Amt Ritzebüttel, belonged to Hamburg). Occupied by France 1806–1814.",
+    "source_url": "https://en.wikipedia.org/wiki/Free_City_of_Hamburg"
+   }
+  },
+  {
+   "id": "bremen-free",
+   "label": "Free Imperial City of Bremen",
+   "start": 1740,
+   "end": 1850,
+   "article": "Free_Hanseatic_City_of_Bremen",
+   "context": "hre-late",
+   "sources": [],
+   "government": {
+    "text": "A free imperial city with no monarch, governed by its Senate (Rat) and burgomasters.",
+    "source_url": "https://en.wikipedia.org/wiki/Free_Hanseatic_City_of_Bremen"
+   }
+  },
+  {
+   "id": "lubeck-free",
+   "label": "Free Imperial City of Lübeck",
+   "start": 1740,
+   "end": 1850,
+   "article": "Free_City_of_Lübeck",
+   "context": "hre-late",
+   "sources": [],
+   "government": {
+    "text": "A free imperial city with no monarch, governed by its Senate and burgomasters; seat of the Hanseatic League.",
+    "source_url": "https://en.wikipedia.org/wiki/Free_City_of_Lübeck"
+   }
+  },
+  {
+   "id": "swabia-circle",
+   "label": "Swabian Circle",
+   "start": 1740,
+   "end": 1806,
+   "article": "Swabian_Circle",
+   "context": "hre-late",
+   "sources": [],
+   "government": {
+    "text": "Not a single state: an Imperial Circle grouping dozens of small principalities, abbeys, counties and free cities for defence and taxes. The map shows the region as one shape.",
+    "source_url": "https://en.wikipedia.org/wiki/Swabian_Circle"
+   }
+  },
+  {
+   "id": "aq-qoyunlu-confed",
+   "label": "Aq Qoyunlu",
+   "start": 1378,
+   "end": 1503,
+   "article": "Aq_Qoyunlu",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Aq Qoyunlu",
+     "title": "Sultan"
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Diyarbakır",
+     "start": 1378,
+     "end": 1469,
+     "page": "Aq_Qoyunlu"
+    },
+    {
+     "name": "Tabriz",
+     "start": 1469,
+     "end": 1503,
+     "page": "Aq_Qoyunlu"
+    }
+   ],
+   "government": {
+    "text": "Aq Qoyunlu (\"White Sheep\") was a Sunni Turkoman tribal confederation, c. 1378–1503, ruling eastern Anatolia, Iraq and Iran from Tabriz at its height.",
+    "source_url": "https://en.wikipedia.org/wiki/Aq_Qoyunlu"
+   }
   }
  ],
  "snapshots": {
@@ -3984,6 +4980,81 @@
   ],
   "Bokhara Khanate": [
    "bukhara-emirate"
+  ],
+  "Prussia": [
+   "prussia-k"
+  ],
+  "Austrian Empire": [
+   "habsburg-late"
+  ],
+  "Bavaria": [
+   "bavaria-late"
+  ],
+  "Saxony": [
+   "saxony-late"
+  ],
+  "Hanover": [
+   "hanover-late"
+  ],
+  "Württemberg": [
+   "wurttemberg-late"
+  ],
+  "Baden": [
+   "baden-late"
+  ],
+  "Mecklenburg-Schwerin": [
+   "mecklenburg-schwerin-late"
+  ],
+  "Mecklenburg-Strelitz": [
+   "mecklenburg-strelitz-late"
+  ],
+  "Brunswick": [
+   "brunswick-late"
+  ],
+  "Oldenburg": [
+   "oldenburg-late"
+  ],
+  "Anhalt": [
+   "anhalt-late"
+  ],
+  "Thuringia": [
+   "thuringia-late"
+  ],
+  "Waldeck": [
+   "waldeck-late"
+  ],
+  "Lippe-Detmold": [
+   "lippe-late"
+  ],
+  "Schaumburg-Lippe": [
+   "schaumburg-lippe-late"
+  ],
+  "Hohenzollern": [
+   "hohenzollern-late"
+  ],
+  "Holstein": [
+   "holstein-late"
+  ],
+  "Luxembourg": [
+   "luxembourg-french"
+  ],
+  "Hamburg": [
+   "hamburg-free"
+  ],
+  "Cuxhaven": [
+   "hamburg-free"
+  ],
+  "Bremen": [
+   "bremen-free"
+  ],
+  "Lübeck": [
+   "lubeck-free"
+  ],
+  "Swabia": [
+   "swabia-circle"
+  ],
+  "Emirate of the White Sheep Turks": [
+   "aq-qoyunlu-confed"
   ]
  },
  "lineages": {
@@ -4018,5 +5089,34 @@
    "israel-and-judah",
    "judah"
   ]
+ },
+ "contexts": {
+  "hre-late": {
+   "text": "Around 1800 the German lands were still the Holy Roman Empire: some 300 territories (kingdoms, electorates, duchies, prince-bishoprics, imperial counties and free imperial cities) under an elected emperor with little direct power. After French victories, the 1803 Reichsdeputationshauptschluss secularised most church states and abolished most free cities; in 1806 sixteen states left to form Napoleon's Confederation of the Rhine and Francis II dissolved the Empire on 6 August 1806. The 1815 Congress of Vienna replaced it with the German Confederation of 39 states. On this map many small territories are merged into larger shapes, so borders are simplified.",
+   "sources": [
+    {
+     "name": "Wikipedia: Holy Roman Empire",
+     "url": "https://en.wikipedia.org/wiki/Holy_Roman_Empire"
+    },
+    {
+     "name": "Wikipedia: Dissolution of the Holy Roman Empire",
+     "url": "https://en.wikipedia.org/wiki/Dissolution_of_the_Holy_Roman_Empire"
+    },
+    {
+     "name": "Wikipedia: German mediatisation",
+     "url": "https://en.wikipedia.org/wiki/German_mediatisation"
+    },
+    {
+     "name": "Wikipedia: Confederation of the Rhine",
+     "url": "https://en.wikipedia.org/wiki/Confederation_of_the_Rhine"
+    },
+    {
+     "name": "Wikipedia: German Confederation",
+     "url": "https://en.wikipedia.org/wiki/German_Confederation"
+    }
+   ],
+   "start": 1740,
+   "end": 1815
+  }
  }
 }

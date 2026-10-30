@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "hanover-late",
+ "label": "Electorate / Kingdom of Hanover",
+ "records": [
+  {
+   "name": "Hanover",
+   "start": 1760,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Electorate_of_Hanover",
+   "source_name": "Wikipedia: Electorate of Hanover (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

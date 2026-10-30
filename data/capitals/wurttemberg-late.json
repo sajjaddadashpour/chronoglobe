@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "wurttemberg-late",
+ "label": "Duchy / Kingdom of Württemberg",
+ "records": [
+  {
+   "name": "Stuttgart",
+   "start": 1740,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_W%C3%BCrttemberg",
+   "source_name": "Wikipedia: Duchy of Württemberg (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

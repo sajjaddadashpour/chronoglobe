@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "saxony-late",
+ "label": "Electorate / Kingdom of Saxony",
+ "records": [
+  {
+   "name": "Dresden",
+   "start": 1547,
+   "end": 1806,
+   "source_url": "https://en.wikipedia.org/wiki/Electorate_of_Saxony",
+   "source_name": "Wikipedia: Electorate of Saxony (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

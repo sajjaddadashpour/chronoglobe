@@ -1,0 +1,97 @@
+{
+ "schema": 1,
+ "polity_id": "aq-qoyunlu-confed",
+ "label": "Aq Qoyunlu",
+ "start": 1378,
+ "end": 1503,
+ "records": [
+  {
+   "name": "Uzun Hasan",
+   "title": "Sultan",
+   "start": 1465,
+   "end": 1478,
+   "article": "https://en.wikipedia.org/wiki/Uzun_Hasan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "aq-qoyunlu-confed"
+  },
+  {
+   "name": "Sultan-Khalil",
+   "title": "Sultan",
+   "start": 1478,
+   "end": 1478,
+   "article": "https://en.wikipedia.org/wiki/Sultan-Khalil",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "aq-qoyunlu-confed"
+  },
+  {
+   "name": "Yaqub (Aq Qoyunlu)",
+   "title": "Sultan",
+   "start": 1478,
+   "end": 1490,
+   "article": "https://en.wikipedia.org/wiki/Yaqub_%28Aq_Qoyunlu%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "aq-qoyunlu-confed"
+  },
+  {
+   "name": "Baysunghur (Aq Qoyunlu)",
+   "title": "Sultan",
+   "start": 1490,
+   "end": 1492,
+   "article": "https://en.wikipedia.org/wiki/Baysunghur_%28Aq_Qoyunlu%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "aq-qoyunlu-confed"
+  },
+  {
+   "name": "Rustam Beg",
+   "title": "Sultan",
+   "start": 1492,
+   "end": 1496,
+   "article": "https://en.wikipedia.org/wiki/Rustam_Beg",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "aq-qoyunlu-confed"
+  },
+  {
+   "name": "Ahmad Beg",
+   "title": "Sultan",
+   "start": 1496,
+   "end": 1497,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_Beg",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "aq-qoyunlu-confed"
+  },
+  {
+   "name": "Alvand Beg",
+   "title": "Sultan",
+   "start": 1497,
+   "end": 1502,
+   "article": "https://en.wikipedia.org/wiki/Alvand_Beg",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "aq-qoyunlu-confed"
+  },
+  {
+   "name": "Sultan Murad (Aq Qoyunlu)",
+   "title": "Sultan",
+   "start": 1500,
+   "end": 1503,
+   "article": "https://en.wikipedia.org/wiki/Sultan_Murad_%28Aq_Qoyunlu%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "aq-qoyunlu-confed"
+  }
+ ]
+}
