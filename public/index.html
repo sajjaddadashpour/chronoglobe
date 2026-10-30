@@ -32,6 +32,18 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 .mk.ruin{opacity:.55}.mk.ruin .t,body.far .mk .t{display:none}.mk:hover .t{display:inline!important}.mk:hover{z-index:5}.mk.ruin .dot{background:#8a7a66;box-shadow:none}.mk.nat .dot{background:#5fd39a;border-radius:2px;box-shadow:0 0 6px #5fd39a}.mk.nat{color:#c9f5dd}
 #card .tl ul{margin:4px 0 0 0;padding-left:16px}#card .tl li{margin:3px 0;font-size:12.5px}
 #card .fine{font-size:11px;opacity:.6;margin-top:8px}
+#card{width:370px}
+#card .hero{position:relative;height:208px;overflow:hidden;border-radius:10px 10px 0 0;background:#111}
+#card .hero img{width:100%;height:100%;object-fit:cover;border-radius:0}
+#card .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#0d1118 100%)}
+#card .hero h2{position:absolute;left:16px;right:16px;bottom:8px;z-index:1;font:600 23px Georgia,serif;color:#fff3d6;text-shadow:0 2px 8px #000;margin:0}
+#card .badge{z-index:2}
+#card .sil{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1d2636,#0d1118)}
+#card .sil svg{width:78%;height:78%;filter:drop-shadow(0 0 10px #0008)}
+#card .sil .nb{position:absolute;left:8px;top:8px;z-index:2;font-size:11px;color:#9ab;background:#0008;padding:3px 7px;border-radius:4px}
+#card .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;margin:6px 0 10px}#card .facts b{color:#d9c79c;font-weight:600}
+#card h3{font:600 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#9a8f76;margin:14px 0 6px}
+#card .rul{background:#151a24;border:1px solid #232a38}
 </style></head><body>
 <div id="top"><a class="brand" href="#" onclick="intro(true);return false"><img src="logo.svg" alt=""><span>Chrono<b>globe</b></span></a><nav><a href="about.html">About</a><a href="submit.html">Submit a map</a></nav></div>
 <div id="intro"><div class="hero"><img src="logo.svg" alt=""><h1>Chrono<b>globe</b></h1><p class="tag">Turn back time on Earth.</p>
@@ -126,15 +138,23 @@ function rul(c){const R=c.rulers||[];if(!R.length)return '<div class="rul"><b>Ru
   const pn=x=>x?`<a href="${esc(x.url)}" target="_blank">${esc(x.name)}</a> (${yr(x.start)}–${yr(x.end)})`:'—';
   return `<div class="rul">${im}<div><div class="fine" style="margin:0;text-transform:capitalize">${esc(r.title)}</div><a href="${esc(r.url)}" target="_blank"><b>${esc(r.name)}</b></a><div>${yr(r.start)}–${yr(r.end)}</div>
   <div class="fine" style="margin-top:3px">Before: ${pn(r.prev)}<br>After: ${pn(r.next)}</div></div></div>`}).join('')+'<div class="fine">Rulers: Wikidata (CC0). Portraits: Wikimedia Commons (click for author/license).</div>'}
+function silhouette(name){const F=(g.polygonsData()||[]).filter(f=>f.properties.NAME===name);if(!F.length)return '';
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const rings=[];for(const f of F){const P=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;for(const p of P){rings.push(p[0]);for(const [x,y] of p[0]){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}}
+ if(x1-x0>300)return '';const k=Math.cos((y0+y1)/2*Math.PI/180),W=(x1-x0)*k||1,H=(y1-y0)||1;
+ const d=rings.map(r=>'M'+r.map(([x,y])=>((x-x0)*k).toFixed(2)+','+(y1-y).toFixed(2)).join('L')+'Z').join('');
+ return `<svg viewBox="${-W*.05} ${-H*.05} ${W*1.1} ${H*1.1}" preserveAspectRatio="xMidYMid meet"><path d="${d}" fill="hsla(${hue(name)},65%,55%,.75)" stroke="#ffe9b8" stroke-width="${Math.max(W,H)/180}" stroke-linejoin="round"/></svg>`}
 async function openCard(name){const el=document.getElementById('card');el.style.display='block';
   el.innerHTML=`<div class="b"><h2>${esc(dn(name))}</h2><div class="sub">in ${fmt(curYear)} · loading facts…</div></div>`;
   let c;try{c=await (await fetch(`/api/card?name=${encodeURIComponent(name)}&year=${curYear}`)).json()}catch(e){c={found:false}}
-  const img=c.image?`<div class="imgw"><img src="${c.image}" alt="AI illustration of the capital"><span class="badge">AI ILLUSTRATION · not a real image</span></div>`:`<div class="ph">No illustration yet</div>`;
-  const cap=c.capitals&&c.capitals.length?`<b>Capital${c.capitals.length>1?'s':''}</b> (per Wikidata; may differ in this period): ${c.capitals.map(esc).join(', ')}`:'<b>Capital:</b> unknown / not recorded';
-  el.innerHTML=`<span class="x" onclick="this.parentNode.style.display='none'">×</span>${img}<div class="b"><h2>${esc(dn(name))}</h2>
+  const title=`<h2>${esc(dn(name))}</h2>`;
+  const hero=c.image?`<div class="hero"><img src="${c.image}" alt="AI illustration of the capital"><span class="badge">AI ILLUSTRATION · not a real image</span>${title}</div>`
+   :`<div class="hero sil">${silhouette(name)||'<div style="font:64px Georgia;color:#3a4558">◍</div>'}<span class="nb">Territory in ${fmt(curYear)} · no illustration yet</span>${title}</div>`;
+  const caps=c.capitals&&c.capitals.length?c.capitals.map(esc).join(', '):'not recorded';
+  el.innerHTML=`<span class="x" onclick="this.parentNode.style.display='none'">×</span>${hero}<div class="b">
    <div class="sub">as shown in the ${fmt(curYear)} snapshot${c.title&&c.title!==name?` · Wikipedia: ${esc(c.title)}`:''}</div>
-   ${c.found?`<div>${cap}</div>${rul(c)}${timeline(c.title)}<p>${esc(c.extract)}</p><a href="${esc(c.url)}" target="_blank" rel="noopener">Source: Wikipedia — ${esc(c.title)}</a>
-   <div class="fine">Summary describes the polity overall, not only this year. Text CC BY-SA from Wikipedia.${c.image?' Picture is an AI-generated impression of the capital, not historically exact.':''}</div>`
+   ${c.found?`<div class="facts"><b>Capital${c.capitals&&c.capitals.length>1?'s':''}</b><span>${caps} <span class="fine">(Wikidata; may differ in this period)</span></span>${c.description?`<b>What</b><span>${esc(c.description)}</span>`:''}</div>
+   <p>${esc(c.extract)}</p><h3>Ruler in ${fmt(curYear)}</h3>${rul(c)}${timeline(c.title)}<a href="${esc(c.url)}" target="_blank" rel="noopener">Source: Wikipedia — ${esc(c.title)}</a>
+   <div class="fine">Summary describes the polity overall, not only this year. Text CC BY-SA from Wikipedia.${c.image?' Picture is an AI-generated impression of the capital, not historically exact.':' Shape: the map snapshot shown.'}</div>`
    :'<p>No matching Wikipedia article found for this name.</p>'}</div>`}
 fetch('data/index.json').then(r=>r.json()).then(x=>{idx=x;const s=document.getElementById('slider');s.max=idx.length-1;let pend=null;s.oninput=()=>{document.getElementById('shown').textContent=fmt(idx[+s.value].year);if(pend===null)requestAnimationFrame(()=>{const v=pend;pend=null;load(v)});pend=+s.value};
  const go=()=>jump(parseInt(document.getElementById('yearbox').value));document.getElementById('go').onclick=go;document.getElementById('yearbox').onkeydown=e=>e.key==='Enter'&&go();

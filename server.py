@@ -59,6 +59,23 @@ def card(name,year=0):
         except Exception:pass
         c['capitals']=list(dict.fromkeys(x for x in caps if x))
     os.makedirs(os.path.dirname(cp),exist_ok=True);json.dump(c,open(cp,'w'),indent=1);return c
+IMGD=os.path.join(PUB,'cards','img')
+def pick_img(sl,year):
+    # files: <slug>.webp|.jpg (any era) or <slug>--<fromYear>.webp (era-specific, BC as m123); choose latest fromYear <= year
+    best=None;base=None
+    for f in os.listdir(IMGD):
+        b,e=os.path.splitext(f)
+        if e not in('.webp','.jpg'):continue
+        if b==sl:base=base if (base and base.endswith('.webp')) else f
+        elif b.startswith(sl+'--'):
+            t=b[len(sl)+2:];fy=-int(t[1:]) if t.startswith('m') else int(t) if t.isdigit() else None
+            if fy is None:continue
+            if fy<=year and (best is None or fy>best[0]):best=(fy,f)
+            elif base is None and (best is None) :pass
+    if best:return 'cards/img/'+best[1]
+    if base:return 'cards/img/'+base
+    eras=sorted((f for f in os.listdir(IMGD) if f.startswith(sl+'--')))
+    return 'cards/img/'+eras[0] if eras else None
 def wy(t):
     m=re.match(r'([+-]?\d+)-',t or '')
     if not m:return None
@@ -109,8 +126,8 @@ class H(http.server.SimpleHTTPRequestHandler):
         if s.path.startswith('/api/card'):
             q=urllib.parse.parse_qs(urllib.parse.urlparse(s.path).query);n=(q.get('name') or [''])[0][:120]
             if not n:return s.j(400,{'error':'name required'})
-            y=int((q.get('year') or ['0'])[0] or 0);c=dict(card(n,y));im='cards/img/'+slug(c.get('title') or n)+'.jpg'
-            c['rulers']=for_year(c['qid'],y,c.get('title','')) if c.get('qid') else [];c['image']=im if os.path.exists(os.path.join(PUB,im)) else None
+            y=int((q.get('year') or ['0'])[0] or 0);c=dict(card(n,y));im=pick_img(slug(c.get('title') or n),y)
+            c['rulers']=for_year(c['qid'],y,c.get('title','')) if c.get('qid') else [];c['image']=im
             return s.j(200,c)
         return super().do_GET()
     def do_POST(s):

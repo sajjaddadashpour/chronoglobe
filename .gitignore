@@ -4,3 +4,4 @@ queue/
 __pycache__/
 *.pyc
 tools/geofix/node_modules/
+tools/.cache/
