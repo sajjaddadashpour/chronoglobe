@@ -100,7 +100,7 @@ function refresh(){const Y=siteYear;const ms=[];
  if(document.getElementById('natl').checked){const shown=new Set(lastLabels.map(l=>NAT.alias[l.name]||l.name));
    for(const n of NAT.nations)if(!shown.has(n.title)&&Y>=(n.from??1000)&&Y<=(n.to??99999))ms.push({kind:'nat',name:n.title,lat:n.lat,lng:n.lng})}
  curMs=ms;g.htmlElementsData([...lastLabels.slice(0,budget()),...ms]);schedLayout()}
-let curMs=[],lq=false;
+let curMs=[],lq=false;setInterval(()=>schedLayout(),300);
 function schedLayout(){if(lq)return;lq=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{lq=false;layout()}))}
 function layout(){const pov=g.pointOfView(),placed=[];const LIMB=pov.altitude>1.5?62:pov.altitude>0.8?50:38;
  const items=[...lastLabels.slice(0,budget()),...curMs.filter(m=>m.kind==='nat'||!m.ruin)];
