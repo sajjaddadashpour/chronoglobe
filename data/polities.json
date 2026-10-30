@@ -1522,6 +1522,26 @@
      "type": "wikidata_country",
      "qid": "Q843"
     }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Karachi",
+     "start": 1947,
+     "end": 1959,
+     "page": "Karachi"
+    },
+    {
+     "name": "Rawalpindi (interim)",
+     "start": 1959,
+     "end": 1967,
+     "page": "Rawalpindi"
+    },
+    {
+     "name": "Islamabad",
+     "start": 1967,
+     "end": null,
+     "page": "Islamabad"
+    }
    ]
   },
   {

@@ -4,12 +4,28 @@
  "label": "Pakistan",
  "records": [
   {
-   "name": "Islamabad",
+   "name": "Karachi",
    "start": 1947,
+   "end": 1959,
+   "source_url": "https://en.wikipedia.org/wiki/Karachi",
+   "source_name": "Wikipedia: Karachi",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Rawalpindi (interim)",
+   "start": 1959,
+   "end": 1967,
+   "source_url": "https://en.wikipedia.org/wiki/Rawalpindi",
+   "source_name": "Wikipedia: Rawalpindi",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Islamabad",
+   "start": 1967,
    "end": null,
-   "source_url": "https://en.wikipedia.org/wiki/Pakistan",
-   "source_name": "Wikipedia: Pakistan (infobox)",
-   "confidence": "parsed-infobox"
+   "source_url": "https://en.wikipedia.org/wiki/Islamabad",
+   "source_name": "Wikipedia: Islamabad",
+   "confidence": "curated-verified"
   }
  ]
 }

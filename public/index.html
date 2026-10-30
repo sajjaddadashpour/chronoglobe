@@ -136,10 +136,10 @@ const yr=y=>y==null?'?':(y<0?`${-y} BC`:`${y}`);
 function rul(c){const R=c.rulers||[];if(!R.length)return '<div class="rul"><b>Ruler:</b> unknown for this year <span class="fine">(no dated record in Wikidata)</span></div>';
  return R.map(r=>{const P=r.portrait,im=P?`<a href="${esc(P.commons_url)}" target="_blank" title="${esc((P.artist||'Unknown author')+' · '+(P.license||'see Commons'))}"><img class="por" src="${esc(P.src)}" alt="${esc(r.name)}"></a>`:r.img&&c.source!=='data'?`<a href="${esc(r.img.replace('Special:FilePath/','File:').replace('http:','https:'))}" target="_blank" title="Portrait: Wikimedia Commons"><img class="por" src="${esc(r.img.replace('http:','https:'))}?width=120" alt=""></a>`:'<div class="por" title="No free historical portrait found" style="display:flex;align-items:center;justify-content:center;background:#222a38;font-size:10px;color:#8a93a6;text-align:center">no portrait</div>';
   const pn=x=>x?`<a href="${esc(x.url)}" target="_blank">${esc(x.name)}</a> (${yr(x.start)}–${yr(x.end)})`:'—';
-  return `<div class="rul">${im}<div><div class="fine" style="margin:0;text-transform:capitalize">${esc(r.title)}</div><a href="${esc(r.url)}" target="_blank"><b>${esc(r.name)}</b></a><div>${yr(r.start)}–${yr(r.end)}</div>
+  return `<div class="rul">${im}<div><div class="fine" style="margin:0">${esc(r.title)}</div><a href="${esc(r.url)}" target="_blank"><b>${esc(r.name)}</b></a><div>${yr(r.start)}–${yr(r.end)}</div>
   <div class="fine" style="margin-top:3px">Before: ${pn(r.prev)}<br>After: ${pn(r.next)}</div></div></div>`}).join('')+(c.source==='data'?'':'<div class="fine">Rulers: Wikidata (CC0). Portraits: Wikimedia Commons (click for author/license).</div>')}
 function dynasty(c){const L=c.dynasty_list||[];if(L.length<2)return '';
- return `<details class="dyn"${L.length<=20?' open':''}><summary>${esc(c.era||'')} · all ${L.length} ${esc(c.dynasty_title||'rulers')}s</summary><ol style="margin:6px 0;padding-left:20px">${L.map(x=>`<li style="${x.current?'color:#ffd27a;font-weight:bold':''}">${x.current?'▶ ':''}<a href="${esc(x.url)}" target="_blank" style="color:inherit">${esc(x.name)}</a> <span class="fine">${yr(x.start)}–${yr(x.end)}</span></li>`).join('')}</ol></details>`}
+ return `<details class="dyn"${L.length<=20?' open':''}><summary>${esc(c.era||'')} · ${L.length} rulers (${esc(c.dynasty_title||'')})</summary><ol style="margin:6px 0;padding-left:20px">${L.map(x=>`<li style="${x.current?'color:#ffd27a;font-weight:bold':''}">${x.current?'▶ ':''}<a href="${esc(x.url)}" target="_blank" style="color:inherit">${esc(x.name)}</a> <span class="fine">${yr(x.start)}–${yr(x.end)}</span></li>`).join('')}</ol></details>`}
 function sources(c){const S=[...(c.data_sources||[])];if(c.url&&!S.some(x=>x.url===c.url))S.unshift({name:'Wikipedia: '+(c.title||''),url:c.url});
  const P=(c.rulers||[]).filter(r=>r.portrait).map(r=>({name:`Portrait of ${r.name}: ${r.portrait.artist||'unknown author'}, ${r.portrait.license||'see file page'} (Wikimedia Commons)`,url:r.portrait.commons_url}));
  const A=[...S,...P];if(!A.length)return '<h3>Sources</h3><div class="fine">No reliable source yet.</div>';
@@ -152,7 +152,7 @@ function silhouette(name){const F=(g.polygonsData()||[]).filter(f=>f.properties.
 async function openCard(name){const el=document.getElementById('card');el.style.display='block';
   el.innerHTML=`<div class="b"><h2>${esc(dn(name))}</h2><div class="sub">in ${fmt(curYear)} · loading facts…</div></div>`;
   let c;try{c=await (await fetch(`/api/card?name=${encodeURIComponent(name)}&year=${curYear}`)).json()}catch(e){c={found:false}}
-  const title=`<h2>${esc(dn(name))}</h2>`;
+  const title=`<h2>${esc(c.source==='data'&&c.era?c.era:dn(name))}</h2>`;
   const hero=c.image?`<div class="hero"><img src="${c.image}" alt="AI illustration of the capital"><span class="badge">AI ILLUSTRATION · not a real image</span>${title}</div>`
    :`<div class="hero sil">${silhouette(name)||'<div style="font:64px Georgia;color:#3a4558">◍</div>'}<span class="nb">Territory in ${fmt(curYear)} · no illustration yet</span>${title}</div>`;
   const caps=c.capitals&&c.capitals.length?c.capitals.map(esc).join(', '):'not recorded';

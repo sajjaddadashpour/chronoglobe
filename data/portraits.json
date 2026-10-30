@@ -1942,5 +1942,317 @@
   "license": "CC BY-SA 3.0",
   "what": "Coin of Abu Kalijar, an Buyid Emir.",
   "src": "portraits/2d06c3ad4605.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Tughril_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Seljuk_Sultan_Tugrul_Bey_sitting_on_his_throne._Topkap%C4%B1_Saray%C4%B1_M%C3%BCzesi_1653-3_(304_B).jpg",
+  "file": "File:Seljuk_Sultan_Tugrul_Bey_sitting_on_his_throne._Topkapı_Sarayı_Müzesi_1653-3_(304_B).jpg",
+  "artist": "1314 artist",
+  "license": "Public domain",
+  "what": "Miniature depicting Seljuk Sultan Tugrul Bey sitting on his throne. Topkapı Sarayı Müzesi 1653-3 (304 B) H1653 304b Rashidi illustration “Tughrul Beg came to Nishabur in the year 429 and sat on the th",
+  "src": "portraits/8a2509ad3e67.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Alp_Arslan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Alp_Arslan_on_throne_Majma_al-Tawarikh_by_Hafiz_Abru_(cropped).png",
+  "file": "File:Alp_Arslan_on_throne_Majma_al-Tawarikh_by_Hafiz_Abru_(cropped).png",
+  "artist": "Hafiz-i Abru",
+  "license": "Public domain",
+  "what": "Miniature painted illustration from the Majma' al-Tawarikh of Hafiz 'Abru. Depicts accession to the throne of Herat by Alp Arslan (20 January 1029 – 15 December 1072). Miniature from dispersed Majma' ",
+  "src": "portraits/6a0d13d6ce76.png"
+ },
+ "https://en.wikipedia.org/wiki/Malik-Shah_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Malik-Shah_I.jpg",
+  "file": "File:Malik-Shah_I.jpg",
+  "artist": "Rashid Al-Din",
+  "license": "Public domain",
+  "what": "Coronation of Malik-Shah I. This painting is from the book Jami' al-Tawarikh (literally \"Compendium of Chronicles\" but often referred to as The Universal History or History of the World), by Rashid al",
+  "src": "portraits/37e46acb1a05.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mahmud_I_%28Seljuk_sultan%29": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gold_dinar_of_the_Seljuk_sultan_Mahmud_I,_minted_at_Isfahan_in_1093_or_1094.jpg",
+  "file": "File:Gold_dinar_of_the_Seljuk_sultan_Mahmud_I,_minted_at_Isfahan_in_1093_or_1094.jpg",
+  "artist": "American Numismatic Society",
+  "license": "CC0",
+  "what": "Gold dinar of the Seljuk sultan Mahmud I, minted at Isfahan in 1093 or 1094",
+  "src": "portraits/7db3dbb3e24b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Berkyaruq": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:BarkiyaruqPainting.jpg",
+  "file": "File:BarkiyaruqPainting.jpg",
+  "artist": "Rashid al-Din Hamadani",
+  "license": "Public domain",
+  "what": "Coronation of Barkiyaruq. This painting is from the book Jami' al-Tawarikh (literally \"Compendium of Chronicles\" but often referred to as The Universal History or History of the World), by Rashid al-D",
+  "src": "portraits/caf8ff92ac11.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Muhammad_I_Tapar": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Investiture_scene_of_Muhammad_I_Tapar.jpg",
+  "file": "File:Investiture_scene_of_Muhammad_I_Tapar.jpg",
+  "artist": "Rashid al-Din Hamadani",
+  "license": "Public domain",
+  "what": "Coronation of Muhammad I Tapar. This painting is from the book Jami' al-Tawarikh (literally \"Compendium of Chronicles\" but often referred to as The Universal History or History of the World), by Rashi",
+  "src": "portraits/b2037f65b0d7.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mahmud_II_%28Seljuk_sultan%29": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_struck_under_Mughith_al-Din_Mahmud_II,_citing_governor_Inanch_Yabghu.jpg",
+  "file": "File:Coin_struck_under_Mughith_al-Din_Mahmud_II,_citing_governor_Inanch_Yabghu.jpg",
+  "artist": "User:LouisAragon (uploader)",
+  "license": "CC BY-SA 2.5",
+  "what": "ISLAMIC, Seljuks. Western Iran. Mughith al-Din Mahmud II. AH 511-525 / AD 1118-1131. AV Dinar (22mm, 1.48 g, 8h). Citing Inanj Yabghu Zangi, governor. [Rudhravar mint]. [Dated AH 519 (AD 1125/6)]. cf.",
+  "src": "portraits/72c357ad42de.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ahmad_Sanjar": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ahmad_Sanjar.jpg",
+  "file": "File:Ahmad_Sanjar.jpg",
+  "artist": "Rashid Al-Din",
+  "license": "Public domain",
+  "what": "Coronation of Ahmad Sanjar. This painting is from the book Jami' al-Tawarikh (literally \"Compendium of Chronicles\" but often referred to as The Universal History or History of the World), by Rashid al",
+  "src": "portraits/79ffb8c95a84.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Malik-Shah_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Folio_from_Hafiz_Abru%27s_Majma%27al-Tawarikh_depicting_the_Great_Seljuk_Sultan_Malik_Shah_III_(r._1152-1153)_Malik_Shah_III_portrait.jpg",
+  "file": "File:Folio_from_Hafiz_Abru's_Majma'al-Tawarikh_depicting_the_Great_Seljuk_Sultan_Malik_Shah_III_(r._1152-1153)_Malik_Shah_III_portrait.jpg",
+  "artist": "Circa 1425 artist",
+  "license": "Public domain",
+  "what": "Folio from Hafiz Abru's Majma'al-Tawarikh depicting the Great Seljuk Sultan Malik Shah III (r. 1152-1153) Malik Shah III portrait",
+  "src": "portraits/e5da0edd4f45.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Muhammad_II_ibn_Mahmud": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Turkish_Sultan_mourning_for_his_wife,_folio_from_a_manuscript_of_Nigaristan,_Iran,_probably_Shiraz,_dated_1573-74.jpg",
+  "file": "File:Turkish_Sultan_mourning_for_his_wife,_folio_from_a_manuscript_of_Nigaristan,_Iran,_probably_Shiraz,_dated_1573-74.jpg",
+  "artist": "Aga Khan Museum",
+  "license": "Public domain",
+  "what": "Turkish Sultan mourning for his wife, Folio from a manuscript of Nigaristan Accession Number:AKM272.f142r Creator:Author: Ahmad b. Muhammad Ghaffari, Persian, died 1567 Scribe: Ahmad al-Shirazi Place:",
+  "src": "portraits/7a2902183618.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Arslan-Shah_%28Seljuk_sultan%29": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Map_of_the_Seljuks_in_1180_CE.png",
+  "file": "File:Map_of_the_Seljuks_in_1180_CE.png",
+  "artist": "Demis MAP server",
+  "license": "CC BY-SA 4.0",
+  "what": "Map of the Seljuks in 1180 CESource: (1958) The Cambridge History of Iran: Volume 5: The Saljuq and Mongol Periods, Cambridge: Cambridge University Press, p. 188, Map 4 ISBN: 9781139054973.",
+  "src": "portraits/a3e67f2850ee.png"
+ },
+ "https://en.wikipedia.org/wiki/Toghrul_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tughril_III.jpg",
+  "file": "File:Tughril_III.jpg",
+  "artist": "Author: Benjamin Banayan (rugrabbit.com), photographed at the Metropolitan Museum of Art exhibit \"COURT AND COSMOS: The ",
+  "license": "CC BY-SA 4.0",
+  "what": "Tughril III p.76",
+  "src": "portraits/7aa249eb2c3a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Hulegu_Khan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Hulagu_Khan.jpg",
+  "file": "File:Hulagu_Khan.jpg",
+  "artist": "Rashid-al-Din Hamadani",
+  "license": "Public domain",
+  "what": "Hulagu Khan.",
+  "src": "portraits/778ffe266bed.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abaqa_Khan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Abaqa_Khan.jpg",
+  "file": "File:Abaqa_Khan.jpg",
+  "artist": "Rashid-al-Din Hamadani",
+  "license": "Public domain",
+  "what": "Abaqa Khan.",
+  "src": "portraits/4f9abf500a69.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Tekuder": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Teg%C3%BCder_et_Shams_al-D%C3%AEn_Djuvayn%C3%AE_(cropped).jpeg",
+  "file": "File:Tegüder_et_Shams_al-Dîn_Djuvaynî_(cropped).jpeg",
+  "artist": "Sayf al-Vâhidî. Hérât. Afghanistan",
+  "license": "Public domain",
+  "what": "Tekuder and Shams ad-Din Juvayni. Jami' al-tawarikh, Rashid al-Din.",
+  "src": "portraits/40528dd80ffc.jpeg"
+ },
+ "https://en.wikipedia.org/wiki/Arghun": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:ArghunEnthroned_(cropped).png",
+  "file": "File:ArghunEnthroned_(cropped).png",
+  "artist": "Sayf al-Vâhidî",
+  "license": "Public domain",
+  "what": "Arghun and his khatun (possibly Qutlugh Khatun)",
+  "src": "portraits/d52e3e420def.png"
+ },
+ "https://en.wikipedia.org/wiki/Gaykhatu": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:GeikhatuEnthroned_(cropped).png",
+  "file": "File:GeikhatuEnthroned_(cropped).png",
+  "artist": "Shams al-Dîn Kâshânî",
+  "license": "Public domain",
+  "what": "Geikhatu's enthronement",
+  "src": "portraits/5336ba56ebc4.png"
+ },
+ "https://en.wikipedia.org/wiki/Baydu": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:N%C3%A9gociations_entre_repr%C3%A9sentants_de_Ghazan_et_de_Bayd%C3%BB.jpeg",
+  "file": "File:Négociations_entre_représentants_de_Ghazan_et_de_Baydû.jpeg",
+  "artist": "Sayf al-Vâhidî. Hérât. Afghanistan",
+  "license": "Public domain",
+  "what": "Negotiations between representatives of Ghazan and Baydu. Jami' al-Tawarikh, Rashid al-Din.",
+  "src": "portraits/0d64554a5127.jpeg"
+ },
+ "https://en.wikipedia.org/wiki/Ghazan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ghazan_with_wife_at_his_court.jpg",
+  "file": "File:Ghazan_with_wife_at_his_court.jpg",
+  "artist": "Unknown Mongol author",
+  "license": "Public domain",
+  "what": "Ghazan_with_wife_at_his_court. Mongol document, end of the 13th century. Source: Hachette Atlas Histoire de l'Humanite (1989)",
+  "src": "portraits/6fff65be199b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/%C3%96ljait%C3%BC": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Khan_Oljaitu_accepts_Yuan_ambassadors,_as_featured_in_Majma%27_al-Tavarikh_(cropped)_(cropped).jpg",
+  "file": "File:Khan_Oljaitu_accepts_Yuan_ambassadors,_as_featured_in_Majma'_al-Tavarikh_(cropped)_(cropped).jpg",
+  "artist": "anonymous",
+  "license": "Public domain",
+  "what": "Khan Oljaitu accepts Yuan ambassadors, as featured in Compendium of Chronicles of Rashiduldin Hamadani, kept at British Museum in London",
+  "src": "portraits/5e3d2c754d1d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abu_Sa%27id_Bahadur_Khan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Abu_sa%27id.jpg",
+  "file": "File:Abu_sa'id.jpg",
+  "artist": "www.numisbids.com",
+  "license": "CC0",
+  "what": "Islamic Coins, Ilkhanid, Abu Sa'id (716-736h), gold dinar, type H, al-Basra 735h/Khani year 34, wt. 8.42gms. (A.2216; Diler p. 474), good very fine and rare.",
+  "src": "portraits/7df9dc41f7b6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Arpa_Ke%27un": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%D8%B3%DA%A9%D9%87_%D8%A2%D8%B1%D9%BE%D8%A7%D8%AE%D8%A7%D9%86.jpg",
+  "file": "File:سکه_آرپاخان.jpg",
+  "artist": "M.samei",
+  "license": "CC BY-SA 4.0",
+  "what": "سکه دینار آرپاخان ضرب بغداد روی سکه: لا اله الا الله محمد رسول الله نام چهار خلیفه در حاشیه پشت سکه: السلطان الاعظم ارباخان خلد الله ملکه و دولته ضرب بغداد",
+  "src": "portraits/290820d2f966.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Muhammad_Khan_%28Ilkhan%29": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ilkhanids,_Muhammad_Khan_(1337-1338)_Dinar,_Al-Jazira_mint,_Dated_AH_737_(1336-1337).jpg",
+  "file": "File:Ilkhanids,_Muhammad_Khan_(1337-1338)_Dinar,_Al-Jazira_mint,_Dated_AH_737_(1336-1337).jpg",
+  "artist": "CNG",
+  "license": "CC BY-SA 2.5",
+  "what": "Ilkhanids, Muhammad Khan (1337-1338) Dinar, Al-Jazira mint, Dated AH 737 (1336-1337)",
+  "src": "portraits/4fd7118a9196.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Togha_Tem%C3%BCr": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gold_Dinar_of_Taghaytimur,_Kashan,_739_H,_1338-1339.jpg",
+  "file": "File:Gold_Dinar_of_Taghaytimur,_Kashan,_739_H,_1338-1339.jpg",
+  "artist": "American Numismatic Society",
+  "license": "CC BY-SA 4.0",
+  "what": "Gold Dinar of Taghaytimur, Kashan, 739 H, 1338-1339",
+  "src": "portraits/1d13b173d6de.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jahan_Tem%C3%BCr": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Silver_dirham_of_Jahan_Tem%C3%BCr.jpg",
+  "file": "File:Silver_dirham_of_Jahan_Temür.jpg",
+  "artist": "Arshia Ghanbari (uploader on Zeno.ru)",
+  "license": "Public domain",
+  "what": "Silver dirham of Jahan Temür (Arzinjan)",
+  "src": "portraits/2803b98662de.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Sati_Beg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mu%27nis_al-ahrar_Frontipiece,_1341.jpg",
+  "file": "File:Mu'nis_al-ahrar_Frontipiece,_1341.jpg",
+  "artist": "14th century artist",
+  "license": "Public domain",
+  "what": "Mu'nis al-ahrar Frontipiece, 1341. Depiction of the Il-khanid ruler of the city of Isfahan in February-March 1341. \"Since any evidence of the identity of the princely couple portrayed in the frontispi",
+  "src": "portraits/54bbafd36cb0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Suleiman_Khan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mu%27nis_al-ahrar_Frontipiece,_1341.jpg",
+  "file": "File:Mu'nis_al-ahrar_Frontipiece,_1341.jpg",
+  "artist": "14th century artist",
+  "license": "Public domain",
+  "what": "Mu'nis al-ahrar Frontipiece, 1341. Depiction of the Il-khanid ruler of the city of Isfahan in February-March 1341. \"Since any evidence of the identity of the princely couple portrayed in the frontispi",
+  "src": "portraits/7e3d8260e0de.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Anushirwan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Silver_Dirham_of_Anushirwan,_Tiflis,_1344-1353.jpg",
+  "file": "File:Silver_Dirham_of_Anushirwan,_Tiflis,_1344-1353.jpg",
+  "artist": "American Numismatic Society",
+  "license": "CC0",
+  "what": "Silver Dirham of Anushirwan, Tiflis, 1344-1353",
+  "src": "portraits/911e66c6f5ff.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ghazan_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ilkhanids._Ghazan_II._AH_757-758_AD_1356-1357_Tabriz_mint._Dated_AH_757_(AD_1356).jpg",
+  "file": "File:Ilkhanids._Ghazan_II._AH_757-758_AD_1356-1357_Tabriz_mint._Dated_AH_757_(AD_1356).jpg",
+  "artist": "CNG",
+  "license": "CC BY-SA 2.5",
+  "what": "Ilkhanids. Ghazan II. AH 757-758 AD 1356-1357 Tabriz mint. Dated AH 757 (AD 1356)",
+  "src": "portraits/aee0ec0f8b29.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Timur": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Timur_reconstruction03.jpg",
+  "file": "File:Timur_reconstruction03.jpg",
+  "artist": "user:shakko",
+  "license": "CC BY-SA 3.0",
+  "what": "File:Amir Timur (9333672292).jpg \"Timur was a typical Mongoloid. His grandsons Ulugh-Beg and Mohammed Sultan were \"hybrids\" and in type closely ressembled the present-day town-dwelling Uzbeks. The son",
+  "src": "portraits/c37789078f9c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Khalil_Sultan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Khalil_Sultan_enthroned._Timurid_genealogy_1405-1409_(Topkapi_Sarayi_M%C3%BCzesi,_H2152)_f.32a.jpg",
+  "file": "File:Khalil_Sultan_enthroned._Timurid_genealogy_1405-1409_(Topkapi_Sarayi_Müzesi,_H2152)_f.32a.jpg",
+  "artist": "1405-1409 artist",
+  "license": "Public domain",
+  "what": "Khalil Sultan enthroned. Timurid genealogy 1405-1409 (Topkapi Sarayi Müzesi, H2152) f.32a",
+  "src": "portraits/8f36957b9820.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Shah_Rukh": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Contemporary_portrait_of_Shah_Rukh,_painted_in_his_lifetime_in_1435-36,_by_commission_of_his_son_Ibrahim_Sultan.jpg",
+  "file": "File:Contemporary_portrait_of_Shah_Rukh,_painted_in_his_lifetime_in_1435-36,_by_commission_of_his_son_Ibrahim_Sultan.jpg",
+  "artist": "1435-1436 artist",
+  "license": "Public domain",
+  "what": "Contemporary portrait of Shah Rukh, in 1435-36. Portrait commissioned by his son Ibrahim Sultan in his 1436 Zafarnama, while Shah Rukh was still living and ruling (1377–1447). Freer Gallery of Art Col",
+  "src": "portraits/0ffa89e6b202.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ulugh_Beg": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg,_Timurid_painting_1425-50.jpg",
+  "file": "File:Ulugh_Beg,_Timurid_painting_1425-50.jpg",
+  "artist": "Unknown artistUnknown artist",
+  "license": "Public domain",
+  "what": "Name and title of Ulugh Beg on the canopy over the ruler.(Art of the Persian courts : selections from the Art and History Trust Collection p.70) Ulugh Beg, Timurid painting 1425-50 Ulugh Beg with ladi",
+  "src": "portraits/2dd39f7e0700.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abdullah_Mirza": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Princely_banquet._Frontispiece_from_a_Shahnama_manuscript,_Shiraz,_1444._Possibly_made_for_Abdallah_Mirza,_son_of_Ibrahim_Sultan_(detail).jpg",
+  "file": "File:Princely_banquet._Frontispiece_from_a_Shahnama_manuscript,_Shiraz,_1444._Possibly_made_for_Abdallah_Mirza,_son_of_Ibrahim_Sultan_(detail).jpg",
+  "artist": "1444 painter",
+  "license": "Public domain",
+  "what": "Princely banquet. Frontispiece from a Shahnama manuscript, Shiraz, 1444. Possibly made for Abdallah Mirza, son of Ibrahim Sultan (detail). Similar to a scene of Khusrau and Shirin [1] \"The painting on",
+  "src": "portraits/5ae1adbd13ce.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abu_Sa%27id_Mirza": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jam%E2%80%99i_Jam_(The_Cup_of_Jamshid)_22.jpg",
+  "file": "File:Jam’i_Jam_(The_Cup_of_Jamshid)_22.jpg",
+  "artist": "1459-60 artist",
+  "license": "Public domain",
+  "what": "Jam’i Jam (The Cup of Jamshid) 22",
+  "src": "portraits/b04fc57a8dcd.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Sultan_Husayn_Bayqara": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sultan_Husayn_Mirza_Bayqara_at_the_age_of_about_50_years._1500%E2%80%9325_copy_from_Behz%C4%81d%27s_original_of_about_1490.jpg",
+  "file": "File:Portrait_of_Sultan_Husayn_Mirza_Bayqara_at_the_age_of_about_50_years._1500–25_copy_from_Behzād's_original_of_about_1490.jpg",
+  "artist": "Kamāl ud-Dīn Behzād",
+  "license": "Public domain",
+  "what": "Portrait of Sultan Husayn Mirza Bayqara at the age of about 50 years. Copy from Behzād's original about 1490, possibly a study of Behzād's Alexander and the Hermit. \"Portrait of Sultan Husayn Mirza, f",
+  "src": "portraits/5ad8a9c621cc.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Badi%27_al-Zaman_Mirza": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Prince_Badi_al-Zaman_at_the_coronation_of_his_father_Sultan_Husayn_Bayqara_in_Herat_in_1469.jpg",
+  "file": "File:Prince_Badi_al-Zaman_at_the_coronation_of_his_father_Sultan_Husayn_Bayqara_in_Herat_in_1469.jpg",
+  "artist": "1469 artist, Herat",
+  "license": "Public domain",
+  "what": "Prince Badi al-Zaman at the coronation of his father Sultan Husayn Bayqara in Herat in 1469.Art of the Persian courts : selections from the Art and History Trust Collection by Soudavar, Abolala pp.87-",
+  "src": "portraits/83c427cbbe30.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mahmud_Hotak": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mahmud_Hotak_Coin.jpg",
+  "file": "File:Mahmud_Hotak_Coin.jpg",
+  "artist": "M.samei",
+  "license": "CC BY-SA 4.0",
+  "what": "سکه ده شاهی محمود هوتکی",
+  "src": "portraits/e89a12c1997f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ashraf_Hotak": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:A_coin_of_Ashraf_Hotak_(Ashrafi).jpg",
+  "file": "File:A_coin_of_Ashraf_Hotak_(Ashrafi).jpg",
+  "artist": "Ashrafi coin of Ashraf Hotak",
+  "license": "CC BY-SA 4.0",
+  "what": "سکه ضرب شده توسط اشرف شاه هوتکی که بعدها به اشرفی معروف شد",
+  "src": "portraits/c1f588cbd1ac.jpg"
  }
 }
