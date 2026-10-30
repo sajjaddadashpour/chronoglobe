@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "nsw-colony",
+ "label": "Colony of New South Wales",
+ "start": 1788,
+ "end": 1900,
+ "records": [
+  {
+   "name": "Arthur Phillip",
+   "title": "Governor of New South Wales",
+   "start": 1788,
+   "end": 1792,
+   "article": "https://en.wikipedia.org/wiki/Arthur_Phillip",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_New_South_Wales",
+   "source_name": "Wikipedia: List of governors of New South Wales",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Arthur_Phillip",
+   "polity_id": "nsw-colony"
+  },
+  {
+   "name": "John Hunter",
+   "title": "Governor of New South Wales",
+   "start": 1795,
+   "end": 1800,
+   "article": "https://en.wikipedia.org/wiki/John_Hunter_%28Royal_Navy_officer%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_New_South_Wales",
+   "source_name": "Wikipedia: List of governors of New South Wales",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/John_Hunter_%28Royal_Navy_officer%29",
+   "polity_id": "nsw-colony"
+  },
+  {
+   "name": "Philip Gidley King",
+   "title": "Governor of New South Wales",
+   "start": 1800,
+   "end": 1806,
+   "article": "https://en.wikipedia.org/wiki/Philip_Gidley_King",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_New_South_Wales",
+   "source_name": "Wikipedia: List of governors of New South Wales",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Philip_Gidley_King",
+   "polity_id": "nsw-colony"
+  },
+  {
+   "name": "William Bligh",
+   "title": "Governor of New South Wales",
+   "start": 1806,
+   "end": 1808,
+   "article": "https://en.wikipedia.org/wiki/William_Bligh",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_New_South_Wales",
+   "source_name": "Wikipedia: List of governors of New South Wales",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/William_Bligh",
+   "polity_id": "nsw-colony"
+  },
+  {
+   "name": "Lachlan Macquarie",
+   "title": "Governor of New South Wales",
+   "start": 1810,
+   "end": 1821,
+   "article": "https://en.wikipedia.org/wiki/Lachlan_Macquarie",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_New_South_Wales",
+   "source_name": "Wikipedia: List of governors of New South Wales",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Lachlan_Macquarie",
+   "polity_id": "nsw-colony"
+  },
+  {
+   "name": "Thomas Brisbane",
+   "title": "Governor of New South Wales",
+   "start": 1821,
+   "end": 1825,
+   "article": "https://en.wikipedia.org/wiki/Thomas_Brisbane",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_New_South_Wales",
+   "source_name": "Wikipedia: List of governors of New South Wales",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Thomas_Brisbane",
+   "polity_id": "nsw-colony"
+  }
+ ]
+}

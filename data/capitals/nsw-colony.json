@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "nsw-colony",
+ "label": "Colony of New South Wales",
+ "records": [
+  {
+   "name": "Sydney",
+   "start": 1788,
+   "end": 1900,
+   "source_url": "https://en.wikipedia.org/wiki/Colony_of_New_South_Wales",
+   "source_name": "Wikipedia: Colony of New South Wales",
+   "confidence": "curated-verified"
+  }
+ ]
+}

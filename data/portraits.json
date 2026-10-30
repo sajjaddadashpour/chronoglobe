@@ -10566,5 +10566,53 @@
   "license": "Public domain",
   "what": "Portrait of Charles William Ferdinand, Duke of Brunswick-Wolfenbüttel (1735-1806), husband of Princess Augusta of Great Britain (1737-1813).",
   "src": "portraits/01ad192513b2.png"
+ },
+ "https://en.wikipedia.org/wiki/Arthur_Phillip": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Arthur_Phillip_-_Wheatley_ML124_(cropped).jpg",
+  "file": "File:Arthur_Phillip_-_Wheatley_ML124_(cropped).jpg",
+  "artist": "Francis Wheatley",
+  "license": "Public domain",
+  "what": "Captain Arthur Phillip, 1786, by Francis Wheatley, oil painting, State Library of New South Wales ML 124",
+  "src": "portraits/1dee9244a75a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_Hunter_%28Royal_Navy_officer%29": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gouverneur_John_Hunter.jpg",
+  "file": "File:Gouverneur_John_Hunter.jpg",
+  "artist": "William Mineard Bennett",
+  "license": "Public domain",
+  "what": "John Hunter (* 1737; † 1821), Gouverneur von New South Wales.",
+  "src": "portraits/806f93ced6d9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_Gidley_King": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Philip_Gidley_King_SLNSW-FL3251488.jpg",
+  "file": "File:Philip_Gidley_King_SLNSW-FL3251488.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Portrait of Philip Gidley King, third Governor of New South Wales, ca. 1798, by unknown, oil painting, State Library of New South Wales, ML 546",
+  "src": "portraits/ffa1f5c67df8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Bligh": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:WilliamBligh.jpeg",
+  "file": "File:WilliamBligh.jpeg",
+  "artist": "Alexander Huey",
+  "license": "Public domain",
+  "what": "Portrait of Rear Admiral William Bligh by Alexander Huey, en:1814",
+  "src": "portraits/4e01eb94c54b.jpeg"
+ },
+ "https://en.wikipedia.org/wiki/Lachlan_Macquarie": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ln-Governor-Lachlan_macquarie.jpg",
+  "file": "File:Ln-Governor-Lachlan_macquarie.jpg",
+  "artist": "John Opie?",
+  "license": "Public domain",
+  "what": "Lachlan Macquarie attributed to John Opie (1761–1807)",
+  "src": "portraits/3c9b3e2b00b4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Thomas_Brisbane": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sir_Thomas_Brisbane,_Governor_of_New_South_Wales.jpg",
+  "file": "File:Sir_Thomas_Brisbane,_Governor_of_New_South_Wales.jpg",
+  "artist": "E. E. Friedrich T. Schenck (1811-1885)",
+  "license": "Public domain",
+  "what": "Portrait of Sir Thomas Makdougall Brisbane, 1st Baronet. Painted by E. E. Friedrich T. Schenck in 1850.",
+  "src": "portraits/8b96796053c1.jpg"
  }
 }

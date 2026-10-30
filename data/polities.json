@@ -4509,6 +4509,87 @@
     "text": "Aq Qoyunlu (\"White Sheep\") was a Sunni Turkoman tribal confederation, c. 1378–1503, ruling eastern Anatolia, Iraq and Iran from Tabriz at its height.",
     "source_url": "https://en.wikipedia.org/wiki/Aq_Qoyunlu"
    }
+  },
+  {
+   "id": "nsw-colony",
+   "label": "Colony of New South Wales",
+   "start": 1788,
+   "end": 1900,
+   "article": "Colony_of_New_South_Wales",
+   "capitals_manual": [
+    {
+     "name": "Sydney",
+     "start": 1788,
+     "end": 1900,
+     "page": "Colony_of_New_South_Wales"
+    }
+   ],
+   "government": {
+    "text": "A British penal colony founded at Sydney Cove in 1788 on the lands of the Eora and neighbouring nations, ruled by a governor appointed by London. The 1788 claim ran to 135° E; actual settlement was a small area around Sydney.",
+    "source_url": "https://en.wikipedia.org/wiki/Colony_of_New_South_Wales"
+   },
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Governor of New South Wales",
+     "records": [
+      {
+       "name": "Arthur Phillip",
+       "page": "Arthur_Phillip",
+       "start": 1788,
+       "end": 1792,
+       "title": "Governor of New South Wales",
+       "verify": "List_of_governors_of_New_South_Wales",
+       "verify_also": "Arthur_Phillip"
+      },
+      {
+       "name": "John Hunter",
+       "page": "John_Hunter_(Royal_Navy_officer)",
+       "start": 1795,
+       "end": 1800,
+       "title": "Governor of New South Wales",
+       "verify": "List_of_governors_of_New_South_Wales",
+       "verify_also": "John_Hunter_(Royal_Navy_officer)"
+      },
+      {
+       "name": "Philip Gidley King",
+       "page": "Philip_Gidley_King",
+       "start": 1800,
+       "end": 1806,
+       "title": "Governor of New South Wales",
+       "verify": "List_of_governors_of_New_South_Wales",
+       "verify_also": "Philip_Gidley_King"
+      },
+      {
+       "name": "William Bligh",
+       "page": "William_Bligh",
+       "start": 1806,
+       "end": 1808,
+       "title": "Governor of New South Wales",
+       "verify": "List_of_governors_of_New_South_Wales",
+       "verify_also": "William_Bligh"
+      },
+      {
+       "name": "Lachlan Macquarie",
+       "page": "Lachlan_Macquarie",
+       "start": 1810,
+       "end": 1821,
+       "title": "Governor of New South Wales",
+       "verify": "List_of_governors_of_New_South_Wales",
+       "verify_also": "Lachlan_Macquarie"
+      },
+      {
+       "name": "Thomas Brisbane",
+       "page": "Thomas_Brisbane",
+       "start": 1821,
+       "end": 1825,
+       "title": "Governor of New South Wales",
+       "verify": "List_of_governors_of_New_South_Wales",
+       "verify_also": "Thomas_Brisbane"
+      }
+     ]
+    }
+   ]
   }
  ],
  "snapshots": {
@@ -5046,6 +5127,9 @@
   ],
   "Emirate of the White Sheep Turks": [
    "aq-qoyunlu-confed"
+  ],
+  "New South Wales": [
+   "nsw-colony"
   ]
  },
  "lineages": {
