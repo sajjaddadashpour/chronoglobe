@@ -29,7 +29,7 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 #card .rul{display:flex;gap:10px;margin:10px 0;padding:8px;background:#171c26;border-radius:8px;align-items:flex-start}#card .por{width:56px;height:70px;object-fit:cover;border-radius:4px;border-radius:4px}
 .mk{cursor:pointer;display:flex;align-items:center;gap:4px;transform:translate(-5px,-5px);font:600 11px system-ui;color:#ffe9b0;text-shadow:0 0 3px #000,0 0 5px #000;white-space:nowrap}
 .mk{padding:4px;margin:-4px}.mk .dot{width:9px;height:9px;border-radius:50%;background:#ff9d3b;border:1.5px solid #fff;box-shadow:0 0 6px #ff9d3b}
-.mk.ruin{opacity:.55}.mk.later{opacity:.35}.mk.later .dot{background:transparent;border-style:dashed}.mk.ruin .t,body.far .mk .t{display:none}.mk:hover .t{display:inline!important}.mk:hover{z-index:5}.mk.ruin .dot{background:#8a7a66;box-shadow:none}.mk.nat .dot{background:#5fd39a;border-radius:2px;box-shadow:0 0 6px #5fd39a}.mk.nat{color:#c9f5dd}
+.mk.crowd .t{display:none!important}.mk.ruin{opacity:.55}.mk.later{opacity:.35}.mk.later .dot{background:transparent;border-style:dashed}.mk.ruin .t,body.far .mk .t{display:none}.mk:hover .t{display:inline!important}.mk:hover{z-index:5}.mk.ruin .dot{background:#8a7a66;box-shadow:none}.mk.nat .dot{background:#5fd39a;border-radius:2px;box-shadow:0 0 6px #5fd39a}.mk.nat{color:#c9f5dd}
 #card .tl ul{margin:4px 0 0 0;padding-left:16px}#card .tl li{margin:3px 0;font-size:12.5px}
 #card .fine{font-size:11px;opacity:.6;margin-top:8px}
 #card{width:370px}
@@ -87,7 +87,7 @@ const g=Globe({rendererConfig:{antialias:true,logarithmicDepthBuffer:true}})(doc
  .polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(d=>d.properties.CULTURE?'rgba(232,194,122,0.5)':'rgba(255,244,214,0.85)').polygonAltitude(0.004)
  .polygonLabel(d=>`<div style="background:#000c;padding:4px 8px;border-radius:4px"><b>${esc(dn(d.properties.NAME)||'(unnamed)')}</b>${d.properties.CULTURE?`<div style="font-size:11px;opacity:.8">cultural zone, approximate (not a state)</div>`:''}${d.properties.DISPUTED?`<div style="font-size:11px;opacity:.8">disputed: ${esc(d.properties.DISPUTED)}</div>`:''}</div>`)
  .onPolygonHover(h=>{hov=h;g.polygonCapColor(g.polygonCapColor())})
- .onPolygonClick(d=>d.properties.NAME&&openCard(d.properties.NAME))
+ .onPolygonClick(d=>setTimeout(()=>{if(Date.now()-(window.__mkHit||0)<1500)return;d.properties.NAME&&openCard(d.properties.NAME)},80))
  .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01)
  .htmlElement(l=>{if(l.kind)return mk(l);const e=document.createElement('div');e.className='lbl';e.textContent=dn(l.name)+(l.disp?' (disputed)':'')+(l.cult?' · cultural zone':'');if(l.cult)e.style.fontStyle='italic';e.style.fontSize=(9+l.size*9)+'px';e.onclick=()=>openCard(l.name);l.__el=e;return e})
  .htmlElementVisibilityModifier((el,v)=>{el.style.opacity=v?1:0;el.style.pointerEvents=v?'auto':'none'});
@@ -124,7 +124,7 @@ function nearest(y){let b=0;idx.forEach((e,i)=>{if(Math.abs(e.year-y)<Math.abs(i
 let exactYear=null;function jump(y){if(!isNaN(y)){exactYear=y;siteYear=y;return load(nearest(y))}return Promise.resolve()}
 function mk(m){const e=document.createElement('div');e.className='mk '+m.kind+(m.ruin?' ruin':'')+(m.later?' later':'');
  e.innerHTML=`<span class="dot"></span><span class="t">${esc(m.name)}</span>`;e.title=m.kind==='site'?(m.later?'not yet built (c. '+yr(m.s.start)+') · ':m.ruin?'ruins · ':'')+'archaeological site':'homeland (approx.)';
- e.onclick=ev=>{ev.stopPropagation();m.kind==='site'?siteCard(m.s):natCard(m.name)};e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label',m.name);e.onkeydown=ev=>ev.key==='Enter'&&e.onclick(ev);m.__el=e;return e}
+ e.onclick=ev=>{window.__mkHit=Date.now();ev.stopPropagation();m.kind==='site'?siteCard(m.s):natCard(m.name)};e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label',m.name);e.onkeydown=ev=>ev.key==='Enter'&&e.onclick(ev);m.__el=e;return e}
 function refresh(){const Y=siteYear;const ms=[];
  for(const s of SITES){if(Y>=s.start&&Y<=s.end)ms.push({kind:'site',name:s.title,lat:s.lat,lng:s.lng,s});
    else if(document.getElementById('ruins').checked)ms.push({kind:'site',ruin:true,later:Y<s.start,name:s.title,lat:s.lat,lng:s.lng,s})}
@@ -139,7 +139,7 @@ function layout(){const pov=g.pointOfView(),placed=[];const LIMB=pov.altitude>1.
   if(ok){const c=g.getScreenCoords(l.lat,l.lng,0.01),w=el.offsetWidth||40,h=el.offsetHeight||14,isL=!l.kind;
    const r=isL?{x0:c.x-w/2,x1:c.x+w/2,y0:c.y-h/2,y1:c.y+h/2}:l.ruin?{x0:c.x-5,x1:c.x+5,y0:c.y-5,y1:c.y+5}:{x0:c.x-5,x1:c.x-5+w,y0:c.y-5,y1:c.y-5+h};
    if(isL&&pov.altitude>1.4&&l.size<0.34&&!l.disp&&!FAMOUS.has(l.name))ok=false;else ok=!placed.some(p=>r.x0<p.x1+(isL?6:3)&&r.x1>p.x0-(isL?6:3)&&r.y0<p.y1+(isL?3:1)&&r.y1>p.y0-(isL?3:1));if(ok)placed.push(r)}
-  el.style.visibility=ok?'':'hidden'}}
+  if(!ok&&l.kind==='site'&&!far){el.style.visibility='';el.classList.add('crowd')}else{el.classList.remove('crowd');el.style.visibility=ok?'':'hidden'}}}
 function budget(){const a=g.pointOfView().altitude;return a>2.2?40:a>1.6?60:a>1.0?90:110}
 let lastB=0;g.onZoom(()=>{schedLayout();saveURL();const b=budget(),far=g.pointOfView().altitude>1.5;document.body.classList.toggle('far',far);if(b!==lastB){lastB=b;refresh()}});
 function timeline(title){const n=NAT.nations.find(n=>n.title===title);if(!n)return '';
@@ -193,6 +193,12 @@ async function goBuilt(title){const s=SITES.find(x=>x.title===title);if(!s)retur
  const n=polyAt(s.lat,s.lng);if(n){await openCard(n);const el=document.querySelector('#card .b');if(el)el.insertAdjacentHTML('afterbegin',`<div class="fine" style="margin-bottom:6px">Who held this area when <b>${esc(s.title)}</b> was built (c. ${yr(s.start)}), per the ${fmt(curYear)} map. Builders: see the site's <a href="${esc(s.url)}" target="_blank">Wikipedia article</a>.</div>`)}
  else{siteCard(s);toast('No polity drawn here on the '+fmt(curYear)+' map')}}
 window.goBuilt=goBuilt;
+
+// markers win over overlapping labels: a tap/click within 10px of a visible marker dot opens that marker
+document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('#card,#ui,#search,#legend,#top,#hint,.mk'))return;
+ let best=null,bd=11;for(const m of document.querySelectorAll('.mk')){if(m.style.visibility==='hidden'||m.style.opacity==='0')continue;const d=m.querySelector('.dot');if(!d)continue;const r=d.getBoundingClientRect();
+  const dx=Math.max(r.left-ev.clientX,0,ev.clientX-r.right),dy=Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom),dist=Math.hypot(dx,dy);if(dist<bd){bd=dist;best=m}}
+ if(best&&!best.contains(ev.target)){ev.stopPropagation();ev.preventDefault();best.onclick(ev)}},true);
 window.jump=jump;window.__g=g;
 // ---- shared state, URL, search, presets, play, hint ----
 const MOBILE=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches;
@@ -227,7 +233,7 @@ qEl.addEventListener('input',async()=>{const raw=qEl.value.trim();const d=await 
     for(const [n,ys] of d.polities){const k=Math.max(norm(n).indexOf(t),DN[n]?DN[n].map(e=>norm(e.name).indexOf(t)).reduce((a,b)=>Math.max(a,b),-1):-1);if(k<0)continue;const years=ys.map(i=>d.years[i]);let y=yr!==null?years.reduce((a,b)=>Math.abs(b-yr)<Math.abs(a-yr)?b:a):years[Math.floor(years.length/2)];
       hits.push({kind:'pol',score:(k===0?0:1)+(norm(n)===t?-1:0),label:dn(n),sub:`On ${years.length} map${years.length>1?'s':''}, ${fmt(years[0])} – ${fmt(years[years.length-1])}`,year:y,names:[n]})}
     const toks=t.split(/\s+/);for(const [n,a,b,pid,ti] of d.rulers){const nn=norm(n),hay=nn+' '+norm(ti||'')+' '+norm(d.pol[pid][0]);if(!toks.every(w=>hay.includes(w)))continue;const k=toks.some(w=>nn.includes(w))?nn.indexOf(toks.find(w=>nn.includes(w))):-1;if(k<0)continue;if(yr!==null&&(yr<a-1||yr>b+1))continue;const P=d.pol[pid];
-      hits.push({kind:'rul',score:(k===0?0.5:1.5),label:n,sub:`${ti?ti+', ':''}${P[0]} · ${yr_(a)}–${yr_(b)}`,year:Math.round((a+b)/2),names:P[1]})}
+      hits.push({kind:'rul',score:(k===0?0.5:1.5)-Math.min(b-a,60)/200,label:n,sub:`${ti?ti+', ':''}${P[0]} · ${yr_(a)}–${yr_(b)}`,year:Math.round((a+b)/2),names:P[1]})}
     hits.sort((x,y)=>x.score-y.score||x.label.length-y.label.length);hits=hits.slice(0,30)}}
   rEl.innerHTML=hits.map((h,i)=>`<li role="option" id="sr${i}" aria-selected="false"><b>${esc(h.label)}</b> <span style="opacity:.6;font-size:11px">${h.kind==='rul'?'ruler':h.kind==='pol'?'polity':''}</span><small>${esc(h.sub)}</small></li>`).join('')||(raw?'<li aria-disabled="true"><small>No match in our maps or ruler records</small></li>':'');
   rEl.style.display=raw?'block':'none';qEl.setAttribute('aria-expanded',raw?'true':'false');
