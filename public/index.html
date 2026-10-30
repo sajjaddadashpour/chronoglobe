@@ -204,7 +204,7 @@ window.jump=jump;window.__g=g;
 const MOBILE=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches;
 function thin(r,k){if(r.length<=24)return r;const o=r.filter((_,i)=>i%k===0);if(o[o.length-1]!==r[r.length-1])o.push(r[r.length-1]);return o.length>=4?o:r}
 function snap(file){return fetch('data/'+file).then(r=>r.json()).then(gj=>{gj.features=gj.features.filter(f=>f.geometry);
-  if(MOBILE)for(const f of gj.features)CGThin.thinGeom(f.geometry,3);
+  if(MOBILE)for(const f of gj.features)CGThin.thinGeom(f.geometry,3);for(const f of gj.features)CGThin.clean(f.geometry);gj.features=gj.features.filter(f=>f.geometry.coordinates.length);
   gj.labels=labels(gj.features);return gj})}
 if(MOBILE){g.renderer().setPixelRatio(1);g.atmosphereAltitude(0.1);g.bumpImageUrl(null);g.pointOfView({lat:32,lng:30,altitude:2.6})}
 let curCard=null,booting=false,urlT=null;
