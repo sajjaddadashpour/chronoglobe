@@ -90,7 +90,7 @@ function labels(features){
   const byName={};for(const f of features){const n=f.properties.NAME;if(!n)continue;const s=stats(f);if(!s)continue;
     if(!byName[n]||s.area>byName[n].area)byName[n]={...s,name:n,disp:!!f.properties.DISPUTED}}
   const IMP=/Empire|Kingdom|Caliphate|Sultanate|Khanate|Dynasty|United Kingdom|Republic|Confederation|States|Raj|Rome|Persia|China|France|Spain|Japan|Egypt/;
-  for(const l of Object.values(byName))l.pri=l.area*(IMP.test(l.name)?4:1)*(FAMOUS.has(l.name)?4:1);
+  for(const l of Object.values(byName))l.pri=l.area*(IMP.test(l.name)?4:1)*(FAMOUS.has(l.name)?4:1)*(l.disp?60:1);
   const L=Object.values(byName).sort((a,b)=>b.pri-a.pri),out=[];
   for(const l of L){if(out.length>=110)break;if(l.area<2.5&&!FAMOUS.has(l.name)&&!l.disp)continue;l.size=Math.max(FAMOUS.has(l.name)?0.75:0.28,Math.min(1.5,Math.sqrt(l.area)/14));
     const cw=o=>Math.max(2.5,o.size*Math.min(o.name.length,18)*0.6);const k=FAMOUS.has(l.name)?0.55:1.2;if(out.every(o=>ang(o,l)>(cw(o)+cw(l))/2*k))out.push(l)}
