@@ -186,7 +186,7 @@ fetch('data/index.json').then(r=>r.json()).then(x=>{idx=x;const s=document.getEl
  const go=()=>jump(parseInt(document.getElementById('yearbox').value));document.getElementById('go').onclick=go;document.getElementById('yearbox').onkeydown=e=>e.key==='Enter'&&go();
  document.getElementById('ruins').onchange=refresh;document.getElementById('natl').onchange=refresh;
  buildTicks();buildPresets();const q=new URLSearchParams(location.search);booting=true;jump(q.get('year')!==null?+q.get('year'):1914).then(()=>{booting=false;if(q.get('card'))openCard(q.get('card'))});if(q.get('site'))setTimeout(()=>siteCard(SITES.find(s=>s.title===q.get('site'))),2500);if(q.get('lat'))g.pointOfView({lat:+q.get('lat'),lng:+q.get('lng'),altitude:+(q.get('alt')||1.6)})});
-window.jump=jump;
+window.jump=jump;window.__g=g;
 // ---- shared state, URL, search, presets, play, hint ----
 const MOBILE=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches;
 function thin(r,k){if(r.length<=24)return r;const o=r.filter((_,i)=>i%k===0);if(o[o.length-1]!==r[r.length-1])o.push(r[r.length-1]);return o.length>=4?o:r}

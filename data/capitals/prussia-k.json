@@ -4,12 +4,12 @@
  "label": "Kingdom of Prussia",
  "records": [
   {
-   "name": "Berlin Königsberg",
-   "start": 1806,
-   "end": 1809,
+   "name": "Berlin",
+   "start": 1740,
+   "end": 1850,
    "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Prussia",
-   "source_name": "Wikipedia: Kingdom of Prussia (infobox)",
-   "confidence": "parsed-infobox"
+   "source_name": "Wikipedia: Kingdom of Prussia",
+   "confidence": "curated-verified"
   }
  ]
 }

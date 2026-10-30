@@ -3573,6 +3573,14 @@
       }
      ]
     }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Berlin",
+     "start": 1740,
+     "end": 1850,
+     "page": "Kingdom_of_Prussia"
+    }
    ]
   },
   {
@@ -4084,6 +4092,14 @@
       }
      ]
     }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Oldenburg",
+     "start": 1774,
+     "end": 1850,
+     "page": "Duchy_of_Oldenburg"
+    }
    ]
   },
   {
@@ -4436,7 +4452,15 @@
    "government": {
     "text": "A free imperial city with no monarch: governed by its Senate and burgomasters (the Cuxhaven area, Amt Ritzebüttel, belonged to Hamburg). Occupied by France 1806–1814.",
     "source_url": "https://en.wikipedia.org/wiki/Free_City_of_Hamburg"
-   }
+   },
+   "capitals_manual": [
+    {
+     "name": "Hamburg",
+     "start": 1740,
+     "end": 1850,
+     "page": "Free_City_of_Hamburg"
+    }
+   ]
   },
   {
    "id": "bremen-free",
@@ -4449,7 +4473,15 @@
    "government": {
     "text": "A free imperial city with no monarch, governed by its Senate (Rat) and burgomasters.",
     "source_url": "https://en.wikipedia.org/wiki/Free_Hanseatic_City_of_Bremen"
-   }
+   },
+   "capitals_manual": [
+    {
+     "name": "Bremen",
+     "start": 1740,
+     "end": 1850,
+     "page": "Free_Hanseatic_City_of_Bremen"
+    }
+   ]
   },
   {
    "id": "lubeck-free",
@@ -4462,7 +4494,15 @@
    "government": {
     "text": "A free imperial city with no monarch, governed by its Senate and burgomasters; seat of the Hanseatic League.",
     "source_url": "https://en.wikipedia.org/wiki/Free_City_of_Lübeck"
-   }
+   },
+   "capitals_manual": [
+    {
+     "name": "Lübeck",
+     "start": 1740,
+     "end": 1850,
+     "page": "Free_City_of_Lübeck"
+    }
+   ]
   },
   {
    "id": "swabia-circle",
