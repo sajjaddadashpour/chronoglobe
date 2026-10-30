@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Chronoglobe: turn back time on Earth</title><link rel="icon" href="favicon.svg">
 <meta name="description" content="An interactive globe of world history: borders, rulers, archaeological sites and Indigenous nations through time, sourced from open data.">
 <meta property="og:title" content="Chronoglobe"><meta property="og:description" content="Turn back time on Earth."><meta property="og:image" content="https://chronoglobe.si/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overflow:hidden}
 #ui{z-index:1000 !important;position:fixed;left:0;right:0;bottom:0;padding:16px 22px;background:linear-gradient(transparent,#000d 45%);z-index:2}
@@ -56,14 +56,21 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 #hint{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:1003;background:#0d1118f2;border:1px solid #e8c27a88;border-radius:12px;padding:10px 14px;font-size:13px;max-width:min(92vw,520px);display:flex;gap:12px;align-items:center}#hint button{background:#e8c27a;border:0;border-radius:12px;padding:4px 12px;font-weight:600;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:160px;transform:translateX(-50%);background:#e8c27a;color:#1a1408;padding:6px 14px;border-radius:14px;font-weight:600;z-index:3000;display:none}
 #card .x{background:none;border:0}
-@media (max-width:700px){#ui{padding:10px 12px}#row{flex-wrap:wrap;gap:8px}#shown{font-size:22px;min-width:0;width:100%}#sw{flex-basis:100%}#note{display:none}#search{left:12px;right:12px;width:auto;top:54px}#top{padding:0 12px}.brand{font-size:18px}#top nav a{margin-left:10px;font-size:11px}
+@media (max-width:900px),(max-height:500px){#ui{padding:10px 12px}#row{flex-wrap:wrap;gap:8px}#shown{font-size:22px;min-width:0;width:100%}#sw{flex-basis:100%}#note{display:none}#search{left:12px;right:12px;width:auto;top:54px}#top{padding:0 12px}.brand{font-size:18px}#top nav a{margin-left:10px;font-size:11px}
  #card{left:8px;right:8px;width:auto!important;top:auto;bottom:8px;max-height:58vh;z-index:1004}#legend{left:12px;bottom:auto;top:100px;max-width:70vw}#hint{top:auto;bottom:200px}#row2 .pre{padding:4px 9px!important;font-size:12px!important}#ui label{font-size:12px}}
 #more{display:none}
-@media (max-width:700px){#ui{padding:6px 10px 8px;z-index:1003;background:rgba(10,13,20,.92)}#row{flex-wrap:nowrap;gap:8px;align-items:center}#shown{font-size:16px!important;width:auto!important;min-width:64px;white-space:nowrap}#sw{flex:1 1 auto;flex-basis:auto!important}#ticks{display:none}
+@media (max-width:900px),(max-height:500px){#ui{padding:6px 10px 8px;z-index:1003;background:rgba(10,13,20,.92)}#row{flex-wrap:nowrap;gap:8px;align-items:center}#shown{font-size:16px!important;width:auto!important;min-width:64px;white-space:nowrap}#sw{flex:1 1 auto;flex-basis:auto!important}#ticks{display:none}
  #row>label,#yearbox,#go,#share,#row2 .pre,#row2>span{display:none}#row2{display:none;margin-top:6px;flex-wrap:wrap;gap:6px}#more,#row #play{display:inline-block;padding:5px 10px;border-radius:14px;border:0;font-weight:600;font-size:13px;white-space:nowrap}#more{background:#2a3142;color:#eee}
  body.more #row2{display:flex}body.more #row2 .pre,body.more #row2>span,body.more #share{display:inline-block}body.more #ui{max-height:55vh;overflow:auto}body.more #lay{display:flex}
  #lay{display:none;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:12px}#lay label{display:inline-flex!important;gap:4px}#lay .yb{display:inline-flex;gap:6px;align-items:center}#lay .yb input{width:110px}
  #legend{top:96px;font-size:12px}#search input{padding:8px 12px;font-size:14px}#hint{bottom:90px!important}}
+#srch{display:none}
+@media (max-width:900px),(max-height:500px){#ui{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ #top{padding-top:env(safe-area-inset-top);padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ #legend,#note,#search{display:none}body.srch #search{display:block;top:calc(50px + env(safe-area-inset-top))}
+ body.more #ui #legend{display:block;position:static;max-width:none;margin-top:8px}body.more #ui #note{display:block;font-size:11px;margin-top:8px;opacity:.75}
+ #srch{display:inline-block;padding:5px 9px;border-radius:14px;border:0;background:#2a3142;color:#eee;font-size:13px}}
+@media (max-height:500px){#top{height:40px}#top .brand{font-size:15px}#top .brand img{height:22px}body.more #ui{max-height:70vh}#card{max-height:80vh;top:8px;bottom:8px;left:auto;right:8px;width:min(46vw,380px)!important}}
 </style></head><body>
 <div id="top"><a class="brand" href="#" onclick="intro(true);return false"><img src="logo.svg" alt=""><span>Chrono<b>globe</b></span></a><nav><a href="about.html">About</a><a href="submit.html">Submit a map</a></nav></div>
 <div id="intro"><div class="hero"><img src="logo.svg" alt=""><h1>Chrono<b>globe</b></h1><p class="tag">Turn back time on Earth.</p>
@@ -219,12 +226,12 @@ document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePicker()});
 window.jump=jump;window.__g=g;
 // ---- shared state, URL, search, presets, play, hint ----
-const MOBILE=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches;
+const MOBILE=matchMedia('(max-width:900px),(max-height:500px)').matches||matchMedia('(pointer:coarse)').matches;
 function thin(r,k){if(r.length<=24)return r;const o=r.filter((_,i)=>i%k===0);if(o[o.length-1]!==r[r.length-1])o.push(r[r.length-1]);return o.length>=4?o:r}
 function snap(file){return fetch('data/'+file).then(r=>r.json()).then(gj=>{gj.features=gj.features.filter(f=>f.geometry);
   if(MOBILE)for(const f of gj.features)CGThin.thinGeom(f.geometry,3);for(const f of gj.features)CGThin.clean(f.geometry);gj.features=gj.features.filter(f=>f.geometry.coordinates.length);
   gj.labels=labels(gj.features);return gj})}
-if(MOBILE){const row=document.getElementById('row'),pl=document.getElementById('play');row.appendChild(pl);const mb=document.createElement('button');mb.id='more';mb.textContent='☰ More';mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Layers, year box, jump-to and share');mb.onclick=()=>{const o=document.body.classList.toggle('more');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕ Close':'☰ More'};row.appendChild(mb);
+if(MOBILE){const row=document.getElementById('row'),pl=document.getElementById('play');row.appendChild(pl);const mb=document.createElement('button');mb.id='more';mb.textContent='☰ More';mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Layers, year box, jump-to and share');mb.onclick=()=>{const o=document.body.classList.toggle('more');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕ Close':'☰ More'};row.appendChild(mb);const sb=document.createElement('button');sb.id='srch';sb.textContent='🔍';sb.setAttribute('aria-label','Search');sb.onclick=()=>{const o=document.body.classList.toggle('srch');if(o)document.getElementById('q').focus()};row.insertBefore(sb,mb);const ui=document.getElementById('ui');ui.appendChild(document.getElementById('legend'));ui.appendChild(document.getElementById('note'));
  const lay=document.createElement('div');lay.id='lay';const yb=document.createElement('span');yb.className='yb';yb.append(...[...row.children].filter(e=>e.matches('label[for=yearbox]')||e.id==='yearbox'||e.id==='go'));for(const e of yb.children)e.style.display='inline-block';lay.appendChild(yb);for(const l of [...row.querySelectorAll(':scope>label')])lay.appendChild(l);row.after(lay)}
 if(MOBILE){g.renderer().setPixelRatio(1);g.atmosphereAltitude(0.1);g.bumpImageUrl(null);g.pointOfView({lat:32,lng:30,altitude:2.6})}
 let curCard=null,booting=false,urlT=null;
