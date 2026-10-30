@@ -13,6 +13,12 @@ Originals are preserved in public/data/detail/world_<year>_australia_detail.geoj
 import json,os
 from shapely.geometry import shape,mapping
 from shapely.ops import unary_union
+from shapely.geometry.polygon import orient
+from shapely.geometry import MultiPolygon,Polygon
+def cw(g):  # d3/globe.gl want clockwise exterior rings (else the shape covers the rest of the globe)
+    if isinstance(g,Polygon):return orient(g,-1.0)
+    if isinstance(g,MultiPolygon):return MultiPolygon([orient(p,-1.0) for p in g.geoms if p.area>0.01])
+    return MultiPolygon([orient(p,-1.0) for p in getattr(g,'geoms',[]) if isinstance(p,Polygon)])
 H=os.path.dirname(os.path.abspath(__file__));D=os.path.join(H,'..','..','public','data')
 BOX=lambda s:110<s.x<156 and -45<s.y<-9
 peoples={}
@@ -43,10 +49,10 @@ for y in [1700,1715,1783,1800,1815]:
     colony=nsw[0] if nsw else (NSW_1815 if y==1800 else None)
     if colony:
         cs=shape(colony['geometry']).buffer(0);main=main.difference(cs)
-        out.append({'type':'Feature','properties':{**colony['properties'],'NAME':'New South Wales','SUBJECTO':'Kingdom of Great Britain' if y==1800 else colony['properties'].get('SUBJECTO')},'geometry':mapping(cs)})
-    out.append({'type':'Feature','properties':{'NAME':'Aboriginal Australia','BORDERPRECISION':1},'geometry':mapping(main)})
+        out.append({'type':'Feature','properties':{**colony['properties'],'NAME':'New South Wales','SUBJECTO':'Kingdom of Great Britain' if y==1800 else colony['properties'].get('SUBJECTO')},'geometry':mapping(cw(cs))})
+    out.append({'type':'Feature','properties':{'NAME':'Aboriginal Australia','BORDERPRECISION':1},'geometry':mapping(cw(main))})
     for f in tas:
-        out.append({'type':'Feature','properties':{**f['properties'],'NAME':"Van Diemen's Land" if y==1815 else 'Aboriginal Tasmanians','BORDERPRECISION':1},'geometry':mapping(S(f))})
+        out.append({'type':'Feature','properties':{**f['properties'],'NAME':"Van Diemen's Land" if y==1815 else 'Aboriginal Tasmanians','BORDERPRECISION':1},'geometry':mapping(cw(S(f)))})
     out+=keep
     cur['features']=rest+out;json.dump(cur,open(p,'w'),separators=(',',':'),ensure_ascii=False)
     print(y,'kept',len(out),'markers',len(pts),'from',len(orig))
