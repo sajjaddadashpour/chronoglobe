@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "new-france",
+ "label": "New France",
+ "records": [
+  {
+   "name": "Quebec City",
+   "start": 1608,
+   "end": 1763,
+   "source_url": "https://en.wikipedia.org/wiki/New_France",
+   "source_name": "Wikipedia: New France",
+   "confidence": "curated-verified"
+  }
+ ]
+}

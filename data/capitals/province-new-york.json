@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "province-new-york",
+ "label": "Province of New York",
+ "records": [
+  {
+   "name": "New York City",
+   "start": 1664,
+   "end": 1776,
+   "source_url": "https://en.wikipedia.org/wiki/Province_of_New_York",
+   "source_name": "Wikipedia: Province of New York",
+   "confidence": "curated-verified"
+  }
+ ]
+}

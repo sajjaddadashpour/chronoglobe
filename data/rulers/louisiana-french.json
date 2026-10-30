@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "louisiana-french",
+ "label": "French Louisiana",
+ "start": 1682,
+ "end": 1763,
+ "records": [
+  {
+   "name": "Louis XIV",
+   "title": "Sovereign (King of France)",
+   "start": 1643,
+   "end": 1715,
+   "article": "https://en.wikipedia.org/wiki/Louis_XIV",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
+   "source_name": "Wikipedia: List of French monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Louis_XIV",
+   "polity_id": "louisiana-french"
+  },
+  {
+   "name": "Louis XV",
+   "title": "Sovereign (King of France)",
+   "start": 1715,
+   "end": 1763,
+   "article": "https://en.wikipedia.org/wiki/Louis_XV",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
+   "source_name": "Wikipedia: List of French monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Louis_XV",
+   "polity_id": "louisiana-french"
+  }
+ ]
+}

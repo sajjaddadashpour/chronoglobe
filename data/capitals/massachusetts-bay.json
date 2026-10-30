@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "massachusetts-bay",
+ "label": "Massachusetts Bay Colony / Province",
+ "records": [
+  {
+   "name": "Boston",
+   "start": 1630,
+   "end": 1776,
+   "source_url": "https://en.wikipedia.org/wiki/Massachusetts_Bay_Colony",
+   "source_name": "Wikipedia: Massachusetts Bay Colony",
+   "confidence": "curated-verified"
+  }
+ ]
+}

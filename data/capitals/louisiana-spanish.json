@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "louisiana-spanish",
+ "label": "Spanish Louisiana",
+ "records": [
+  {
+   "name": "New Orleans",
+   "start": 1763,
+   "end": 1803,
+   "source_url": "https://en.wikipedia.org/wiki/Louisiana_%28New_Spain%29",
+   "source_name": "Wikipedia: Louisiana (New Spain)",
+   "confidence": "curated-verified"
+  }
+ ]
+}

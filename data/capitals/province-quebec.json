@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "province-quebec",
+ "label": "Province of Quebec (British)",
+ "records": [
+  {
+   "name": "Quebec City",
+   "start": 1763,
+   "end": 1791,
+   "source_url": "https://en.wikipedia.org/wiki/Province_of_Quebec_%281763%E2%80%931791%29",
+   "source_name": "Wikipedia: Province of Quebec (1763–1791)",
+   "confidence": "curated-verified"
+  }
+ ]
+}

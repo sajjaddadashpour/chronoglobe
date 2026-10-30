@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "new-netherland",
+ "label": "New Netherland",
+ "start": 1614,
+ "end": 1664,
+ "records": [
+  {
+   "name": "Peter Stuyvesant",
+   "title": "Director of New Netherland",
+   "start": 1647,
+   "end": 1664,
+   "article": "https://en.wikipedia.org/wiki/Peter_Stuyvesant",
+   "source_url": "https://en.wikipedia.org/wiki/New_Netherland",
+   "source_name": "Wikipedia: New Netherland",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Peter_Stuyvesant",
+   "polity_id": "new-netherland"
+  }
+ ]
+}

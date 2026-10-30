@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "province-carolina",
+ "label": "Province of Carolina / South Carolina",
+ "records": [
+  {
+   "name": "Charles Town",
+   "start": 1670,
+   "end": 1776,
+   "source_url": "https://en.wikipedia.org/wiki/Province_of_South_Carolina",
+   "source_name": "Wikipedia: Province of South Carolina",
+   "confidence": "curated-verified"
+  }
+ ]
+}

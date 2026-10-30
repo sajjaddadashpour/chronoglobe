@@ -4630,6 +4630,869 @@
      ]
     }
    ]
+  },
+  {
+   "id": "colony-virginia",
+   "label": "Colony of Virginia",
+   "start": 1607,
+   "end": 1776,
+   "article": "Colony_of_Virginia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+     "records": [
+      {
+       "name": "Charles I",
+       "page": "Charles_I_of_England",
+       "start": 1625,
+       "end": 1649,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Charles_I_of_England"
+      },
+      {
+       "name": "Charles II",
+       "page": "Charles_II_of_England",
+       "start": 1660,
+       "end": 1685,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Charles_II_of_England"
+      },
+      {
+       "name": "James II",
+       "page": "James_II_of_England",
+       "start": 1685,
+       "end": 1688,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "James_II_of_England"
+      },
+      {
+       "name": "William III",
+       "page": "William_III_of_England",
+       "start": 1689,
+       "end": 1702,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "William_III_of_England"
+      },
+      {
+       "name": "Anne",
+       "page": "Anne,_Queen_of_Great_Britain",
+       "start": 1702,
+       "end": 1714,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "Anne,_Queen_of_Great_Britain"
+      },
+      {
+       "name": "George I",
+       "page": "George_I_of_Great_Britain",
+       "start": 1714,
+       "end": 1727,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_I_of_Great_Britain"
+      },
+      {
+       "name": "George II",
+       "page": "George_II_of_Great_Britain",
+       "start": 1727,
+       "end": 1760,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_II_of_Great_Britain"
+      },
+      {
+       "name": "George III",
+       "page": "George_III",
+       "start": 1760,
+       "end": 1820,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_III"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Jamestown",
+     "start": 1607,
+     "end": 1699,
+     "page": "Colony_of_Virginia"
+    },
+    {
+     "name": "Williamsburg",
+     "start": 1699,
+     "end": 1776,
+     "page": "Colony_of_Virginia"
+    }
+   ],
+   "government": {
+    "text": "An English (British from 1707) colony founded at Jamestown in 1607, a royal colony from 1624 run by governors appointed by the Crown; it declared independence in 1776. The 1649–1660 Commonwealth had no monarch.",
+    "source_url": "https://en.wikipedia.org/wiki/Colony_of_Virginia"
+   }
+  },
+  {
+   "id": "massachusetts-bay",
+   "label": "Massachusetts Bay Colony / Province",
+   "start": 1628,
+   "end": 1776,
+   "article": "Massachusetts_Bay_Colony",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+     "records": [
+      {
+       "name": "Charles I",
+       "page": "Charles_I_of_England",
+       "start": 1625,
+       "end": 1649,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Charles_I_of_England"
+      },
+      {
+       "name": "Charles II",
+       "page": "Charles_II_of_England",
+       "start": 1660,
+       "end": 1685,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Charles_II_of_England"
+      },
+      {
+       "name": "James II",
+       "page": "James_II_of_England",
+       "start": 1685,
+       "end": 1688,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "James_II_of_England"
+      },
+      {
+       "name": "William III",
+       "page": "William_III_of_England",
+       "start": 1689,
+       "end": 1702,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "William_III_of_England"
+      },
+      {
+       "name": "Anne",
+       "page": "Anne,_Queen_of_Great_Britain",
+       "start": 1702,
+       "end": 1714,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "Anne,_Queen_of_Great_Britain"
+      },
+      {
+       "name": "George I",
+       "page": "George_I_of_Great_Britain",
+       "start": 1714,
+       "end": 1727,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_I_of_Great_Britain"
+      },
+      {
+       "name": "George II",
+       "page": "George_II_of_Great_Britain",
+       "start": 1727,
+       "end": 1760,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_II_of_Great_Britain"
+      },
+      {
+       "name": "George III",
+       "page": "George_III",
+       "start": 1760,
+       "end": 1820,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_III"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Boston",
+     "start": 1630,
+     "end": 1776,
+     "page": "Massachusetts_Bay_Colony"
+    }
+   ],
+   "government": {
+    "text": "An English Puritan colony chartered in 1628/29; merged into the royal Province of Massachusetts Bay in 1691/92.",
+    "source_url": "https://en.wikipedia.org/wiki/Massachusetts_Bay_Colony"
+   }
+  },
+  {
+   "id": "province-carolina",
+   "label": "Province of Carolina / South Carolina",
+   "start": 1663,
+   "end": 1776,
+   "article": "Province_of_South_Carolina",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+     "records": [
+      {
+       "name": "Charles II",
+       "page": "Charles_II_of_England",
+       "start": 1660,
+       "end": 1685,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Charles_II_of_England"
+      },
+      {
+       "name": "James II",
+       "page": "James_II_of_England",
+       "start": 1685,
+       "end": 1688,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "James_II_of_England"
+      },
+      {
+       "name": "William III",
+       "page": "William_III_of_England",
+       "start": 1689,
+       "end": 1702,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "William_III_of_England"
+      },
+      {
+       "name": "Anne",
+       "page": "Anne,_Queen_of_Great_Britain",
+       "start": 1702,
+       "end": 1714,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "Anne,_Queen_of_Great_Britain"
+      },
+      {
+       "name": "George I",
+       "page": "George_I_of_Great_Britain",
+       "start": 1714,
+       "end": 1727,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_I_of_Great_Britain"
+      },
+      {
+       "name": "George II",
+       "page": "George_II_of_Great_Britain",
+       "start": 1727,
+       "end": 1760,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_II_of_Great_Britain"
+      },
+      {
+       "name": "George III",
+       "page": "George_III",
+       "start": 1760,
+       "end": 1820,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_III"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Charles Town",
+     "start": 1670,
+     "end": 1776,
+     "page": "Province_of_South_Carolina"
+    }
+   ],
+   "government": {
+    "text": "Granted to eight Lords Proprietors in 1663; Charles Town (Charleston) founded 1670; South Carolina became a separate royal province in 1712–1729.",
+    "source_url": "https://en.wikipedia.org/wiki/Province_of_South_Carolina"
+   }
+  },
+  {
+   "id": "british-america",
+   "label": "British America",
+   "start": 1607,
+   "end": 1783,
+   "article": "British_America",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+     "records": [
+      {
+       "name": "Charles I",
+       "page": "Charles_I_of_England",
+       "start": 1625,
+       "end": 1649,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Charles_I_of_England"
+      },
+      {
+       "name": "Charles II",
+       "page": "Charles_II_of_England",
+       "start": 1660,
+       "end": 1685,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Charles_II_of_England"
+      },
+      {
+       "name": "James II",
+       "page": "James_II_of_England",
+       "start": 1685,
+       "end": 1688,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "James_II_of_England"
+      },
+      {
+       "name": "William III",
+       "page": "William_III_of_England",
+       "start": 1689,
+       "end": 1702,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "William_III_of_England"
+      },
+      {
+       "name": "Anne",
+       "page": "Anne,_Queen_of_Great_Britain",
+       "start": 1702,
+       "end": 1714,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "Anne,_Queen_of_Great_Britain"
+      },
+      {
+       "name": "George I",
+       "page": "George_I_of_Great_Britain",
+       "start": 1714,
+       "end": 1727,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_I_of_Great_Britain"
+      },
+      {
+       "name": "George II",
+       "page": "George_II_of_Great_Britain",
+       "start": 1727,
+       "end": 1760,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_II_of_Great_Britain"
+      },
+      {
+       "name": "George III",
+       "page": "George_III",
+       "start": 1760,
+       "end": 1820,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_III"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [],
+   "government": {
+    "text": "Not one state: Britain's separate American colonies, each with its own governor and assembly.",
+    "source_url": "https://en.wikipedia.org/wiki/British_America"
+   }
+  },
+  {
+   "id": "new-france",
+   "label": "New France",
+   "start": 1534,
+   "end": 1763,
+   "article": "New_France",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King of France)",
+     "records": [
+      {
+       "name": "Louis XIII",
+       "page": "Louis_XIII",
+       "start": 1610,
+       "end": 1643,
+       "title": "Sovereign (King of France)",
+       "verify": "List_of_French_monarchs",
+       "verify_also": "Louis_XIII"
+      },
+      {
+       "name": "Louis XIV",
+       "page": "Louis_XIV",
+       "start": 1643,
+       "end": 1715,
+       "title": "Sovereign (King of France)",
+       "verify": "List_of_French_monarchs",
+       "verify_also": "Louis_XIV"
+      },
+      {
+       "name": "Louis XV",
+       "page": "Louis_XV",
+       "start": 1715,
+       "end": 1774,
+       "title": "Sovereign (King of France)",
+       "verify": "List_of_French_monarchs",
+       "verify_also": "Louis_XV"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Quebec City",
+     "start": 1608,
+     "end": 1763,
+     "page": "New_France"
+    }
+   ],
+   "government": {
+    "text": "France's North American colony, governed from Quebec by a governor general and an intendant; ceded to Britain and Spain in 1763.",
+    "source_url": "https://en.wikipedia.org/wiki/New_France"
+   }
+  },
+  {
+   "id": "louisiana-french",
+   "label": "French Louisiana",
+   "start": 1682,
+   "end": 1763,
+   "article": "Louisiana_(New_France)",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King of France)",
+     "records": [
+      {
+       "name": "Louis XIV",
+       "page": "Louis_XIV",
+       "start": 1643,
+       "end": 1715,
+       "title": "Sovereign (King of France)",
+       "verify": "List_of_French_monarchs",
+       "verify_also": "Louis_XIV"
+      },
+      {
+       "name": "Louis XV",
+       "page": "Louis_XV",
+       "start": 1715,
+       "end": 1774,
+       "title": "Sovereign (King of France)",
+       "verify": "List_of_French_monarchs",
+       "verify_also": "Louis_XV"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Mobile",
+     "start": 1702,
+     "end": 1720,
+     "page": "Louisiana_(New_France)"
+    },
+    {
+     "name": "Biloxi",
+     "start": 1720,
+     "end": 1722,
+     "page": "Louisiana_(New_France)"
+    },
+    {
+     "name": "New Orleans",
+     "start": 1722,
+     "end": 1763,
+     "page": "Louisiana_(New_France)"
+    }
+   ],
+   "government": {
+    "text": "A district of New France claimed by La Salle in 1682; capital at Mobile, then Biloxi, then New Orleans from 1722. Ceded to Spain in 1762/63.",
+    "source_url": "https://en.wikipedia.org/wiki/Louisiana_(New_France)"
+   }
+  },
+  {
+   "id": "louisiana-spanish",
+   "label": "Spanish Louisiana",
+   "start": 1763,
+   "end": 1803,
+   "article": "Louisiana_(New_Spain)",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King of Spain)",
+     "records": [
+      {
+       "name": "Charles III",
+       "page": "Charles_III_of_Spain",
+       "start": 1759,
+       "end": 1788,
+       "title": "Sovereign (King of Spain)",
+       "verify": "List_of_Spanish_monarchs",
+       "verify_also": "Charles_III_of_Spain"
+      },
+      {
+       "name": "Charles IV",
+       "page": "Charles_IV_of_Spain",
+       "start": 1788,
+       "end": 1808,
+       "title": "Sovereign (King of Spain)",
+       "verify": "List_of_Spanish_monarchs",
+       "verify_also": "Charles_IV_of_Spain"
+      }
+     ]
+    },
+    {
+     "type": "manual",
+     "title": "Governor of Spanish Louisiana",
+     "records": [
+      {
+       "name": "Manuel Gayoso de Lemos",
+       "page": "Manuel_Gayoso_de_Lemos",
+       "start": 1797,
+       "end": 1799,
+       "title": "Governor of Spanish Louisiana",
+       "verify": "List_of_colonial_governors_of_Louisiana",
+       "verify_also": "Manuel_Gayoso_de_Lemos"
+      },
+      {
+       "name": "Marqués de Casa Calvo",
+       "page": "Sebastián_Calvo_de_la_Puerta",
+       "start": 1799,
+       "end": 1801,
+       "title": "Governor of Spanish Louisiana",
+       "verify": "List_of_colonial_governors_of_Louisiana",
+       "verify_also": "Sebastián_Calvo_de_la_Puerta"
+      },
+      {
+       "name": "Juan Manuel de Salcedo",
+       "page": "Juan_Manuel_de_Salcedo",
+       "start": 1801,
+       "end": 1803,
+       "title": "Governor of Spanish Louisiana",
+       "verify": "List_of_colonial_governors_of_Louisiana",
+       "verify_also": "Juan_Manuel_de_Salcedo"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "New Orleans",
+     "start": 1763,
+     "end": 1803,
+     "page": "Louisiana_(New_Spain)"
+    }
+   ],
+   "government": {
+    "text": "Ceded by France to Spain in 1762/63 and governed from New Orleans. Secretly retroceded to France by the Treaty of San Ildefonso (October 1800) but still run by Spanish governors until the 1803 handover and the Louisiana Purchase. The source map labels it French; in 1800 it was administered by Spain.",
+    "source_url": "https://en.wikipedia.org/wiki/Louisiana_(New_Spain)"
+   }
+  },
+  {
+   "id": "province-quebec",
+   "label": "Province of Quebec (British)",
+   "start": 1763,
+   "end": 1791,
+   "article": "Province_of_Quebec_(1763–1791)",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+     "records": [
+      {
+       "name": "George III",
+       "page": "George_III",
+       "start": 1760,
+       "end": 1820,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_III"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Quebec City",
+     "start": 1763,
+     "end": 1791,
+     "page": "Province_of_Quebec_(1763–1791)"
+    }
+   ],
+   "government": {
+    "text": "A British colony created from conquered New France in 1763 (the source map labels it French in 1783; it was British then).",
+    "source_url": "https://en.wikipedia.org/wiki/Province_of_Quebec_(1763–1791)"
+   }
+  },
+  {
+   "id": "spanish-florida",
+   "label": "Spanish Florida",
+   "start": 1565,
+   "end": 1763,
+   "article": "Spanish_Florida",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King of Spain)",
+     "records": [
+      {
+       "name": "Philip III",
+       "page": "Philip_III_of_Spain",
+       "start": 1598,
+       "end": 1621,
+       "title": "Sovereign (King of Spain)",
+       "verify": "List_of_Spanish_monarchs",
+       "verify_also": "Philip_III_of_Spain"
+      },
+      {
+       "name": "Philip IV",
+       "page": "Philip_IV_of_Spain",
+       "start": 1621,
+       "end": 1665,
+       "title": "Sovereign (King of Spain)",
+       "verify": "List_of_Spanish_monarchs",
+       "verify_also": "Philip_IV_of_Spain"
+      },
+      {
+       "name": "Charles II",
+       "page": "Charles_II_of_Spain",
+       "start": 1665,
+       "end": 1700,
+       "title": "Sovereign (King of Spain)",
+       "verify": "List_of_Spanish_monarchs",
+       "verify_also": "Charles_II_of_Spain"
+      },
+      {
+       "name": "Philip V",
+       "page": "Philip_V_of_Spain",
+       "start": 1700,
+       "end": 1746,
+       "title": "Sovereign (King of Spain)",
+       "verify": "List_of_Spanish_monarchs",
+       "verify_also": "Philip_V_of_Spain"
+      },
+      {
+       "name": "Ferdinand VI",
+       "page": "Ferdinand_VI",
+       "start": 1746,
+       "end": 1759,
+       "title": "Sovereign (King of Spain)",
+       "verify": "List_of_Spanish_monarchs",
+       "verify_also": "Ferdinand_VI"
+      },
+      {
+       "name": "Charles III",
+       "page": "Charles_III_of_Spain",
+       "start": 1759,
+       "end": 1788,
+       "title": "Sovereign (King of Spain)",
+       "verify": "List_of_Spanish_monarchs",
+       "verify_also": "Charles_III_of_Spain"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "St. Augustine",
+     "start": 1565,
+     "end": 1763,
+     "page": "Spanish_Florida"
+    }
+   ],
+   "government": {
+    "text": "Spain's colony on the Florida peninsula, governed from St. Augustine (founded 1565), ceded to Britain in 1763.",
+    "source_url": "https://en.wikipedia.org/wiki/Spanish_Florida"
+   }
+  },
+  {
+   "id": "new-netherland",
+   "label": "New Netherland",
+   "start": 1614,
+   "end": 1664,
+   "article": "New_Netherland",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Director of New Netherland",
+     "records": [
+      {
+       "name": "Peter Stuyvesant",
+       "page": "Peter_Stuyvesant",
+       "start": 1647,
+       "end": 1664,
+       "title": "Director of New Netherland",
+       "verify": "New_Netherland",
+       "verify_also": "Peter_Stuyvesant"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "New Amsterdam",
+     "start": 1625,
+     "end": 1664,
+     "page": "New_Netherland"
+    }
+   ],
+   "government": {
+    "text": "A Dutch colony run by the Dutch West India Company through a Director; taken by England in 1664 and renamed New York.",
+    "source_url": "https://en.wikipedia.org/wiki/New_Netherland"
+   }
+  },
+  {
+   "id": "province-new-york",
+   "label": "Province of New York",
+   "start": 1664,
+   "end": 1776,
+   "article": "Province_of_New_York",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+     "records": [
+      {
+       "name": "Charles II",
+       "page": "Charles_II_of_England",
+       "start": 1660,
+       "end": 1685,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Charles_II_of_England"
+      },
+      {
+       "name": "James II",
+       "page": "James_II_of_England",
+       "start": 1685,
+       "end": 1688,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "James_II_of_England"
+      },
+      {
+       "name": "William III",
+       "page": "William_III_of_England",
+       "start": 1689,
+       "end": 1702,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "William_III_of_England"
+      },
+      {
+       "name": "Anne",
+       "page": "Anne,_Queen_of_Great_Britain",
+       "start": 1702,
+       "end": 1714,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "Anne,_Queen_of_Great_Britain"
+      },
+      {
+       "name": "George I",
+       "page": "George_I_of_Great_Britain",
+       "start": 1714,
+       "end": 1727,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_I_of_Great_Britain"
+      },
+      {
+       "name": "George II",
+       "page": "George_II_of_Great_Britain",
+       "start": 1727,
+       "end": 1760,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_II_of_Great_Britain"
+      },
+      {
+       "name": "George III",
+       "page": "George_III",
+       "start": 1760,
+       "end": 1820,
+       "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_III"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "New York City",
+     "start": 1664,
+     "end": 1776,
+     "page": "Province_of_New_York"
+    }
+   ],
+   "government": {
+    "text": "The English colony that replaced New Netherland in 1664 (the source map still labels it New Amsterdam).",
+    "source_url": "https://en.wikipedia.org/wiki/Province_of_New_York"
+   }
+  },
+  {
+   "id": "lower-canada",
+   "label": "Province of Lower Canada",
+   "start": 1791,
+   "end": 1841,
+   "article": "Lower_Canada",
+   "capitals_manual": [
+    {
+     "name": "Quebec City",
+     "start": 1791,
+     "end": 1841,
+     "page": "Lower_Canada"
+    }
+   ],
+   "government": {
+    "text": "A British colony (1791–1841) formed by splitting the Province of Quebec; the source map labels it French, but it was British.",
+    "source_url": "https://en.wikipedia.org/wiki/Lower_Canada"
+   },
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sovereign (King of Great Britain)",
+     "records": [
+      {
+       "name": "George III",
+       "page": "George_III",
+       "start": 1760,
+       "end": 1820,
+       "title": "Sovereign (King of Great Britain)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_III"
+      },
+      {
+       "name": "George IV",
+       "page": "George_IV",
+       "start": 1820,
+       "end": 1830,
+       "title": "Sovereign (King of Great Britain)",
+       "verify": "List_of_British_monarchs",
+       "verify_also": "George_IV"
+      }
+     ]
+    }
+   ]
   }
  ],
  "snapshots": {
@@ -5170,6 +6033,42 @@
   ],
   "New South Wales": [
    "nsw-colony"
+  ],
+  "Virginia": [
+   "colony-virginia"
+  ],
+  "Massachusetts Bay": [
+   "massachusetts-bay"
+  ],
+  "South Carolina": [
+   "province-carolina"
+  ],
+  "British American colonies": [
+   "british-america"
+  ],
+  "New France": [
+   "new-france"
+  ],
+  "Louisiana": [
+   "louisiana-french",
+   "louisiana-spanish"
+  ],
+  "Luisiana": [
+   "louisiana-spanish"
+  ],
+  "Quebec": [
+   "province-quebec",
+   "lower-canada"
+  ],
+  "Florida": [
+   "spanish-florida"
+  ],
+  "Florida (Spain)": [
+   "spanish-florida"
+  ],
+  "New Amsterdam": [
+   "new-netherland",
+   "province-new-york"
   ]
  },
  "lineages": {

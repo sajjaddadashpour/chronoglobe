@@ -12,3 +12,10 @@ def bad(c):
         if t and t in (c.get('name') or '').lower():return None
     if hit:return 'instance of '+','.join(sorted(hit))
     return None
+
+# A plain-name Wikipedia match that is a modern administrative unit (US state, Philippine town, ...) must never stand in
+# for a historical polity before that unit existed. Used by server.py only on the live-fallback path (no registry match).
+MODERN_ADMIN=re.compile(r"(U\.S\. state|[Ss]tate of the United States|[Pp]rovince of (Canada|the Philippines)|Canadian province|[Mm]unicipality (in|of)|[Ss]tate (of|in) (Australia|Germany|Mexico|India|Brazil|Nigeria|Venezuela)|Australian state|German state|[Pp]rovince of (Argentina|Spain|Italy|Indonesia)|[Cc]ounty (in|of) )")
+def modern_admin(c,year):
+    d=(c.get('description') or '')
+    return bool(MODERN_ADMIN.search(d)) and year<1900

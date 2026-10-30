@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "colony-virginia",
+ "label": "Colony of Virginia",
+ "records": [
+  {
+   "name": "Jamestown",
+   "start": 1607,
+   "end": 1699,
+   "source_url": "https://en.wikipedia.org/wiki/Colony_of_Virginia",
+   "source_name": "Wikipedia: Colony of Virginia",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Williamsburg",
+   "start": 1699,
+   "end": 1776,
+   "source_url": "https://en.wikipedia.org/wiki/Colony_of_Virginia",
+   "source_name": "Wikipedia: Colony of Virginia",
+   "confidence": "curated-verified"
+  }
+ ]
+}

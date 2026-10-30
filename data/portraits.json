@@ -10614,5 +10614,101 @@
   "license": "Public domain",
   "what": "Portrait of Sir Thomas Makdougall Brisbane, 1st Baronet. Painted by E. E. Friedrich T. Schenck in 1850.",
   "src": "portraits/8b96796053c1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_I_of_England": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_Charles_I_after_original_by_van_Dyck.jpg",
+  "file": "File:King_Charles_I_after_original_by_van_Dyck.jpg",
+  "artist": "Workshop of Anthony van Dyck",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/698ddb809c87.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_II_of_England": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_Charles_II_by_John_Michael_Wright_or_studio.jpg",
+  "file": "File:King_Charles_II_by_John_Michael_Wright_or_studio.jpg",
+  "artist": "John Michael Wright",
+  "license": "Public domain",
+  "what": "This set of images was gathered by User:Dcoetzee from the National Portrait Gallery, London website using a special tool. All images in this batch have a known author, but have manually examined for s",
+  "src": "portraits/8cba9432fde4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/James_II_of_England": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:James_II_by_Peter_Lely.jpg",
+  "file": "File:James_II_by_Peter_Lely.jpg",
+  "artist": "School of Peter Lely",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/17d544e89008.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_III_of_England": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_William_III_of_England,_(1650-1702).jpg",
+  "file": "File:King_William_III_of_England,_(1650-1702).jpg",
+  "artist": "Godfrey Kneller",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/f4a28b60dc2f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Manuel_Gayoso_de_Lemos": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Manuel-gayoso-de-lemos-governor-of-natchez.jpg",
+  "file": "File:Manuel-gayoso-de-lemos-governor-of-natchez.jpg",
+  "artist": "Pedro Joseph de Lemos",
+  "license": "Public domain",
+  "what": "Posthumous portrait of Manuel Gayoso de Lemos, Governor of Spanish Louisiana (1797-99)",
+  "src": "portraits/602488aa561a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Sebasti%C3%A1n_Calvo_de_la_Puerta": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Marquess_of_Casa_Calvo.png",
+  "file": "File:Marquess_of_Casa_Calvo.png",
+  "artist": "José Francisco Xavier de Salazar y Mendoza",
+  "license": "Public domain",
+  "what": "Portrait of an Important Spanish Colonial Official, likely Sebastián Nicolás Calvo de la Puerta y O'Farrill, Marqués de Casa-Calvo (1751–1820), unsigned",
+  "src": "portraits/e2a23dfe2b96.png"
+ },
+ "https://en.wikipedia.org/wiki/Charles_III_of_Spain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Charles_III_of_Spain_high_resolution.jpg",
+  "file": "File:Charles_III_of_Spain_high_resolution.jpg",
+  "artist": "Anton Raphael Mengs",
+  "license": "Public domain",
+  "what": "Retrato del rey Carlos III de España (1716-1788), que fue hijo del rey Felipe V de España y de su segunda esposa, la reina Isabel de Farnesio.",
+  "src": "portraits/066774f15cde.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_IV_of_Spain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Carlos_IV_de_rojo.jpg",
+  "file": "File:Carlos_IV_de_rojo.jpg",
+  "artist": "Francisco Goya",
+  "license": "Public domain",
+  "what": "Carlos IV, rey de España",
+  "src": "portraits/38ea9a1c6b88.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_II_of_Spain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Juan_de_Miranda_Carreno_002.jpg",
+  "file": "File:Juan_de_Miranda_Carreno_002.jpg",
+  "artist": "Juan Carreño de Miranda",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/bd2efe85272f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_V_of_Spain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Philip_V_of_Spain.jpg",
+  "file": "File:Philip_V_of_Spain.jpg",
+  "artist": "Jean Ranc",
+  "license": "Public domain",
+  "what": "This is an official portrait of Felipe V (1683-1746), the first Bourbon king of Spain. The grandson of Louis XIV (1638-1715) of France, he was born in Versailles and was proclaimed King of Spain in 17",
+  "src": "portraits/ca02d7485a90.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ferdinand_VI": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Fernando_VI.jpg",
+  "file": "File:Fernando_VI.jpg",
+  "artist": "Louis-Michel van Loo",
+  "license": "Public domain",
+  "what": "Ferdinand VI of Spain (1713-1759)",
+  "src": "portraits/609f43076577.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Peter_Stuyvesant": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Petrus_(Peter_Pieter)_Stuyvesant_portrait_c1660.jpg",
+  "file": "File:Petrus_(Peter_Pieter)_Stuyvesant_portrait_c1660.jpg",
+  "artist": "unknown painter (attributed to Hendrick Couturier, in the past was considered a Rembrandt)",
+  "license": "Public domain",
+  "what": "Portrait of Peter Stuyvesant (1612–1672). All of the prints of Stuyvesant from the 19th century are said to be based on this painting. His birthname was \"Pieter Stuyvesant\". Later he Latinized his bir",
+  "src": "portraits/b8dbe6ae6c63.jpg"
  }
 }

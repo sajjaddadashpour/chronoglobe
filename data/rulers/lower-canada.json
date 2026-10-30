@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "lower-canada",
+ "label": "Province of Lower Canada",
+ "start": 1791,
+ "end": 1841,
+ "records": [
+  {
+   "name": "George III",
+   "title": "Sovereign (King of Great Britain)",
+   "start": 1760,
+   "end": 1820,
+   "article": "https://en.wikipedia.org/wiki/George_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_British_monarchs",
+   "source_name": "Wikipedia: List of British monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/George_III",
+   "polity_id": "lower-canada"
+  },
+  {
+   "name": "George IV",
+   "title": "Sovereign (King of Great Britain)",
+   "start": 1820,
+   "end": 1830,
+   "article": "https://en.wikipedia.org/wiki/George_IV",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_British_monarchs",
+   "source_name": "Wikipedia: List of British monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/George_IV",
+   "polity_id": "lower-canada"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "province-quebec",
+ "label": "Province of Quebec (British)",
+ "start": 1763,
+ "end": 1791,
+ "records": [
+  {
+   "name": "George III",
+   "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+   "start": 1760,
+   "end": 1791,
+   "article": "https://en.wikipedia.org/wiki/George_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_British_monarchs",
+   "source_name": "Wikipedia: List of British monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/George_III",
+   "polity_id": "province-quebec"
+  }
+ ]
+}

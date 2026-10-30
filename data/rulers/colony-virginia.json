@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "polity_id": "colony-virginia",
+ "label": "Colony of Virginia",
+ "start": 1607,
+ "end": 1776,
+ "records": [
+  {
+   "name": "Charles I",
+   "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+   "start": 1625,
+   "end": 1649,
+   "article": "https://en.wikipedia.org/wiki/Charles_I_of_England",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_I_of_England",
+   "polity_id": "colony-virginia"
+  },
+  {
+   "name": "Charles II",
+   "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+   "start": 1660,
+   "end": 1685,
+   "article": "https://en.wikipedia.org/wiki/Charles_II_of_England",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_II_of_England",
+   "polity_id": "colony-virginia"
+  },
+  {
+   "name": "James II",
+   "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+   "start": 1685,
+   "end": 1688,
+   "article": "https://en.wikipedia.org/wiki/James_II_of_England",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/James_II_of_England",
+   "polity_id": "colony-virginia"
+  },
+  {
+   "name": "William III",
+   "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+   "start": 1689,
+   "end": 1702,
+   "article": "https://en.wikipedia.org/wiki/William_III_of_England",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/William_III_of_England",
+   "polity_id": "colony-virginia"
+  },
+  {
+   "name": "Anne",
+   "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+   "start": 1702,
+   "end": 1714,
+   "article": "https://en.wikipedia.org/wiki/Anne%2C_Queen_of_Great_Britain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_British_monarchs",
+   "source_name": "Wikipedia: List of British monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Anne%2C_Queen_of_Great_Britain",
+   "polity_id": "colony-virginia"
+  },
+  {
+   "name": "George I",
+   "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+   "start": 1714,
+   "end": 1727,
+   "article": "https://en.wikipedia.org/wiki/George_I_of_Great_Britain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_British_monarchs",
+   "source_name": "Wikipedia: List of British monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/George_I_of_Great_Britain",
+   "polity_id": "colony-virginia"
+  },
+  {
+   "name": "George II",
+   "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+   "start": 1727,
+   "end": 1760,
+   "article": "https://en.wikipedia.org/wiki/George_II_of_Great_Britain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_British_monarchs",
+   "source_name": "Wikipedia: List of British monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/George_II_of_Great_Britain",
+   "polity_id": "colony-virginia"
+  },
+  {
+   "name": "George III",
+   "title": "Sovereign (King/Queen of England, of Great Britain from 1707)",
+   "start": 1760,
+   "end": 1776,
+   "article": "https://en.wikipedia.org/wiki/George_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_British_monarchs",
+   "source_name": "Wikipedia: List of British monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/George_III",
+   "polity_id": "colony-virginia"
+  }
+ ]
+}

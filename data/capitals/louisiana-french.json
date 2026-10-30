@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "louisiana-french",
+ "label": "French Louisiana",
+ "records": [
+  {
+   "name": "Mobile",
+   "start": 1702,
+   "end": 1720,
+   "source_url": "https://en.wikipedia.org/wiki/Louisiana_%28New_France%29",
+   "source_name": "Wikipedia: Louisiana (New France)",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Biloxi",
+   "start": 1720,
+   "end": 1722,
+   "source_url": "https://en.wikipedia.org/wiki/Louisiana_%28New_France%29",
+   "source_name": "Wikipedia: Louisiana (New France)",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "New Orleans",
+   "start": 1722,
+   "end": 1763,
+   "source_url": "https://en.wikipedia.org/wiki/Louisiana_%28New_France%29",
+   "source_name": "Wikipedia: Louisiana (New France)",
+   "confidence": "curated-verified"
+  }
+ ]
+}

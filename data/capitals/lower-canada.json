@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "lower-canada",
+ "label": "Province of Lower Canada",
+ "records": [
+  {
+   "name": "Quebec City",
+   "start": 1791,
+   "end": 1841,
+   "source_url": "https://en.wikipedia.org/wiki/Lower_Canada",
+   "source_name": "Wikipedia: Lower Canada",
+   "confidence": "curated-verified"
+  }
+ ]
+}

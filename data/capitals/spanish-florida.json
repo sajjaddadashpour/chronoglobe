@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "spanish-florida",
+ "label": "Spanish Florida",
+ "records": [
+  {
+   "name": "St. Augustine",
+   "start": 1565,
+   "end": 1763,
+   "source_url": "https://en.wikipedia.org/wiki/Spanish_Florida",
+   "source_name": "Wikipedia: Spanish Florida",
+   "confidence": "curated-verified"
+  }
+ ]
+}

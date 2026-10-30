@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "new-netherland",
+ "label": "New Netherland",
+ "records": [
+  {
+   "name": "New Amsterdam",
+   "start": 1625,
+   "end": 1664,
+   "source_url": "https://en.wikipedia.org/wiki/New_Netherland",
+   "source_name": "Wikipedia: New Netherland",
+   "confidence": "curated-verified"
+  }
+ ]
+}

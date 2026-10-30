@@ -155,12 +155,20 @@ class H(http.server.SimpleHTTPRequestHandler):
                 if not db['description']:  # fall back to the polity's own article summary, never an empty card
                     pc=card(db['article'].rsplit('/wiki/',1)[1].replace('_',' '),y)
                     if pc.get('found'):c.update(extract=pc.get('extract'),url=pc.get('url'),title=pc.get('title'),description=pc.get('description'))
+                if db['description']:c['description']=None  # never keep the raw-name match's tagline (e.g. 'Luisiana' -> a town in the Philippines)
                 if db['description']:c.update(extract=db['description']['text'],url=db['description']['source_url'],title=db['description']['source_name'].split(': ',1)[1].replace(' (CC BY-SA)',''))
                 c.setdefault('url',db['article'])
             elif rulers_db.is_lineage(n):  # known lineage but no sourced polity for this year: never borrow another era's article/image
                 c={'name':n,'found':False,'rulers':[],'image':None,'source':'none','reason':'no reliable source yet for this year'}
             else:
-                c['rulers']=for_year(c['qid'],y,c.get('title','')) if c.get('qid') else [];c['source']='wikidata-live'
+                if c.get('found') and card_guard.modern_admin(c,y):  # try the people/historic forms first
+                    for v in (n+' people',n+' tribe',n+' (colony)','Colony of '+n,'Province of '+n):
+                        x=card(v,y)
+                        if x.get('found') and not card_guard.modern_admin(x,y) and x.get('title')!=c.get('title'):c=dict(x);break
+                if c.get('found') and card_guard.modern_admin(c,y):
+                    c={'name':n,'found':False,'rulers':[],'image':None,'source':'none','reason':'only a modern place of this name was found ('+(c.get('description') or '')+'); not shown for '+str(y)}
+                else:
+                    c['rulers']=for_year(c['qid'],y,c.get('title','')) if c.get('qid') else [];c['source']='wikidata-live'
             return s.j(200,c)
         return super().do_GET()
     def do_POST(s):
