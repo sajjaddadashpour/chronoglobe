@@ -65,13 +65,13 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const g=Globe({rendererConfig:{antialias:true,logarithmicDepthBuffer:true}})(document.getElementById('globe'))
  .globeImageUrl('img/earth-blue-marble.jpg').bumpImageUrl('img/earth-topology.png').backgroundImageUrl('img/night-sky.png')
  .showAtmosphere(true).atmosphereColor('#7fb2ff').atmosphereAltitude(0.18)
- .polygonCapColor(d=>d.properties.NAME?`hsla(${hue(d.properties.NAME)},70%,55%,${d===hov?0.55:0.32})`:'rgba(0,0,0,0)')
+ .polygonCapColor(d=>d.properties.DISPUTED?`hsla(0,0%,72%,${d===hov?0.5:0.3})`:d.properties.NAME?`hsla(${hue(d.properties.NAME)},70%,55%,${d===hov?0.55:0.32})`:'rgba(0,0,0,0)')
  .polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,244,214,0.85)').polygonAltitude(0.004)
- .polygonLabel(d=>`<div style="background:#000c;padding:4px 8px;border-radius:4px"><b>${esc(dn(d.properties.NAME)||'(unnamed)')}</b></div>`)
+ .polygonLabel(d=>`<div style="background:#000c;padding:4px 8px;border-radius:4px"><b>${esc(dn(d.properties.NAME)||'(unnamed)')}</b>${d.properties.DISPUTED?`<div style="font-size:11px;opacity:.8">disputed: ${esc(d.properties.DISPUTED)}</div>`:''}</div>`)
  .onPolygonHover(h=>{hov=h;g.polygonCapColor(g.polygonCapColor())})
  .onPolygonClick(d=>d.properties.NAME&&openCard(d.properties.NAME))
  .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01)
- .htmlElement(l=>{if(l.kind)return mk(l);const e=document.createElement('div');e.className='lbl';e.textContent=dn(l.name);e.style.fontSize=(9+l.size*9)+'px';e.onclick=()=>openCard(l.name);l.__el=e;return e})
+ .htmlElement(l=>{if(l.kind)return mk(l);const e=document.createElement('div');e.className='lbl';e.textContent=dn(l.name)+(l.disp?' (disputed)':'');e.style.fontSize=(9+l.size*9)+'px';e.onclick=()=>openCard(l.name);l.__el=e;return e})
  .htmlElementVisibilityModifier((el,v)=>{el.style.opacity=v?1:0;el.style.pointerEvents=v?'auto':'none'});
 let hov=null;
 
@@ -88,11 +88,11 @@ function ang(a,b){const r=Math.PI/180,s=Math.sin(a.lat*r)*Math.sin(b.lat*r)+Math
 const FAMOUS=new Set(['German Empire','Roman Empire','Ottoman Empire','Russian Empire','United Kingdom of Great Britain and Ireland','Austro-Hungarian Empire','France','Japan','Empire of Japan','Qing Empire','Manchu Empire','Ming Chinese Empire','Han','Han Empire','Mughal Empire','Holy Roman Empire','Byzantine Empire','Abbasid Caliphate','Mongol Empire','Inca Empire','Aztec Empire','Parthian Empire','Achaemenid Empire','Mauryan Empire','Tang Empire','Song Empire','Spain','Portugal','Italy','Kingdom of Italy','United States','Persia','Egypt','Carthage','Mali','Khmer Empire']);
 function labels(features){
   const byName={};for(const f of features){const n=f.properties.NAME;if(!n)continue;const s=stats(f);if(!s)continue;
-    if(!byName[n]||s.area>byName[n].area)byName[n]={...s,name:n}}
+    if(!byName[n]||s.area>byName[n].area)byName[n]={...s,name:n,disp:!!f.properties.DISPUTED}}
   const IMP=/Empire|Kingdom|Caliphate|Sultanate|Khanate|Dynasty|United Kingdom|Republic|Confederation|States|Raj|Rome|Persia|China|France|Spain|Japan|Egypt/;
   for(const l of Object.values(byName))l.pri=l.area*(IMP.test(l.name)?4:1)*(FAMOUS.has(l.name)?4:1);
   const L=Object.values(byName).sort((a,b)=>b.pri-a.pri),out=[];
-  for(const l of L){if(out.length>=110)break;if(l.area<2.5&&!FAMOUS.has(l.name))continue;l.size=Math.max(FAMOUS.has(l.name)?0.75:0.28,Math.min(1.5,Math.sqrt(l.area)/14));
+  for(const l of L){if(out.length>=110)break;if(l.area<2.5&&!FAMOUS.has(l.name)&&!l.disp)continue;l.size=Math.max(FAMOUS.has(l.name)?0.75:0.28,Math.min(1.5,Math.sqrt(l.area)/14));
     const cw=o=>Math.max(2.5,o.size*Math.min(o.name.length,18)*0.6);const k=FAMOUS.has(l.name)?0.55:1.2;if(out.every(o=>ang(o,l)>(cw(o)+cw(l))/2*k))out.push(l)}
   return out}
 async function load(i){const my=++req,e=idx[i];document.getElementById('status').textContent='loading '+fmt(e.year)+'…';
@@ -115,10 +115,10 @@ function refresh(){const Y=siteYear;const ms=[];
 let curMs=[],lq=false;setInterval(()=>schedLayout(),300);
 function schedLayout(){if(lq)return;lq=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{lq=false;layout()}))}
 function layout(){const pov=g.pointOfView(),placed=[];const LIMB=pov.altitude>1.5?62:pov.altitude>0.8?50:38;
- const items=[...lastLabels.slice(0,budget()),...curMs.filter(m=>m.kind==='nat'||!m.ruin)];
+ const items=[...lastLabels.slice(0,budget()),...curMs.filter(m=>!m.ruin),...curMs.filter(m=>m.ruin)]; // ruins last: a ruin dot never covers a name
  for(const l of items){const el=l.__el;if(!el)continue;const far=ang(pov,l)>LIMB;let ok=!far;
   if(ok){const c=g.getScreenCoords(l.lat,l.lng,0.01),w=el.offsetWidth||40,h=el.offsetHeight||14,isL=!l.kind;
-   const r=isL?{x0:c.x-w/2,x1:c.x+w/2,y0:c.y-h/2,y1:c.y+h/2}:{x0:c.x-5,x1:c.x-5+w,y0:c.y-5,y1:c.y-5+h};
+   const r=isL?{x0:c.x-w/2,x1:c.x+w/2,y0:c.y-h/2,y1:c.y+h/2}:l.ruin?{x0:c.x-5,x1:c.x+5,y0:c.y-5,y1:c.y+5}:{x0:c.x-5,x1:c.x-5+w,y0:c.y-5,y1:c.y-5+h};
    ok=!placed.some(p=>r.x0<p.x1+3&&r.x1>p.x0-3&&r.y0<p.y1+1&&r.y1>p.y0-1);if(ok)placed.push(r)}
   el.style.visibility=ok?'':'hidden'}}
 function budget(){const a=g.pointOfView().altitude;return a>2.2?40:a>1.6?60:a>1.0?90:110}
@@ -134,10 +134,16 @@ async function siteCard(s){const el=document.getElementById('card');el.style.dis
  <div class="fine">Coordinates & photo: Wikidata/Commons. Dates curated from Wikipedia, rounded; scholarly estimates vary.</div></div>`}
 const yr=y=>y==null?'?':(y<0?`${-y} BC`:`${y}`);
 function rul(c){const R=c.rulers||[];if(!R.length)return '<div class="rul"><b>Ruler:</b> unknown for this year <span class="fine">(no dated record in Wikidata)</span></div>';
- return R.map(r=>{const im=r.img?`<a href="${esc(r.img.replace('Special:FilePath/','File:').replace('http:','https:'))}" target="_blank" title="Portrait: Wikimedia Commons"><img class="por" src="${esc(r.img.replace('http:','https:'))}?width=120" alt=""></a>`:'';
+ return R.map(r=>{const P=r.portrait,im=P?`<a href="${esc(P.commons_url)}" target="_blank" title="${esc((P.artist||'Unknown author')+' · '+(P.license||'see Commons'))}"><img class="por" src="${esc(P.src)}" alt="${esc(r.name)}"></a>`:r.img&&c.source!=='data'?`<a href="${esc(r.img.replace('Special:FilePath/','File:').replace('http:','https:'))}" target="_blank" title="Portrait: Wikimedia Commons"><img class="por" src="${esc(r.img.replace('http:','https:'))}?width=120" alt=""></a>`:'<div class="por" title="No free historical portrait found" style="display:flex;align-items:center;justify-content:center;background:#222a38;font-size:10px;color:#8a93a6;text-align:center">no portrait</div>';
   const pn=x=>x?`<a href="${esc(x.url)}" target="_blank">${esc(x.name)}</a> (${yr(x.start)}–${yr(x.end)})`:'—';
   return `<div class="rul">${im}<div><div class="fine" style="margin:0;text-transform:capitalize">${esc(r.title)}</div><a href="${esc(r.url)}" target="_blank"><b>${esc(r.name)}</b></a><div>${yr(r.start)}–${yr(r.end)}</div>
-  <div class="fine" style="margin-top:3px">Before: ${pn(r.prev)}<br>After: ${pn(r.next)}</div></div></div>`}).join('')+'<div class="fine">Rulers: Wikidata (CC0). Portraits: Wikimedia Commons (click for author/license).</div>'}
+  <div class="fine" style="margin-top:3px">Before: ${pn(r.prev)}<br>After: ${pn(r.next)}</div></div></div>`}).join('')+(c.source==='data'?'':'<div class="fine">Rulers: Wikidata (CC0). Portraits: Wikimedia Commons (click for author/license).</div>')}
+function dynasty(c){const L=c.dynasty_list||[];if(L.length<2)return '';
+ return `<details class="dyn"${L.length<=20?' open':''}><summary>${esc(c.era||'')} · all ${L.length} ${esc(c.dynasty_title||'rulers')}s</summary><ol style="margin:6px 0;padding-left:20px">${L.map(x=>`<li style="${x.current?'color:#ffd27a;font-weight:bold':''}">${x.current?'▶ ':''}<a href="${esc(x.url)}" target="_blank" style="color:inherit">${esc(x.name)}</a> <span class="fine">${yr(x.start)}–${yr(x.end)}</span></li>`).join('')}</ol></details>`}
+function sources(c){const S=[...(c.data_sources||[])];if(c.url&&!S.some(x=>x.url===c.url))S.unshift({name:'Wikipedia: '+(c.title||''),url:c.url});
+ const P=(c.rulers||[]).filter(r=>r.portrait).map(r=>({name:`Portrait of ${r.name}: ${r.portrait.artist||'unknown author'}, ${r.portrait.license||'see file page'} (Wikimedia Commons)`,url:r.portrait.commons_url}));
+ const A=[...S,...P];if(!A.length)return '<h3>Sources</h3><div class="fine">No reliable source yet.</div>';
+ return `<h3>Sources</h3><ol class="fine srcs" style="padding-left:18px">${A.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ol>`}
 function silhouette(name){const F=(g.polygonsData()||[]).filter(f=>f.properties.NAME===name);if(!F.length)return '';
  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const rings=[];for(const f of F){const P=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;for(const p of P){rings.push(p[0]);for(const [x,y] of p[0]){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}}
  if(x1-x0>300)return '';const k=Math.cos((y0+y1)/2*Math.PI/180),W=(x1-x0)*k||1,H=(y1-y0)||1;
@@ -152,10 +158,10 @@ async function openCard(name){const el=document.getElementById('card');el.style.
   const caps=c.capitals&&c.capitals.length?c.capitals.map(esc).join(', '):'not recorded';
   el.innerHTML=`<span class="x" onclick="this.parentNode.style.display='none'">×</span>${hero}<div class="b">
    <div class="sub">as shown in the ${fmt(curYear)} snapshot${c.title&&c.title!==name?` · Wikipedia: ${esc(c.title)}`:''}</div>
-   ${c.found?`<div class="facts"><b>Capital${c.capitals&&c.capitals.length>1?'s':''}</b><span>${caps} <span class="fine">(Wikidata; may differ in this period)</span></span>${c.description?`<b>What</b><span>${esc(c.description)}</span>`:''}</div>
-   <p>${esc(c.extract)}</p><h3>Ruler in ${fmt(curYear)}</h3>${rul(c)}${timeline(c.title)}<a href="${esc(c.url)}" target="_blank" rel="noopener">Source: Wikipedia — ${esc(c.title)}</a>
-   <div class="fine">Summary describes the polity overall, not only this year. Text CC BY-SA from Wikipedia.${c.image?' Picture is an AI-generated impression of the capital, not historically exact.':' Shape: the map snapshot shown.'}</div>`
-   :'<p>No matching Wikipedia article found for this name.</p>'}</div>`}
+   ${c.found?`<div class="facts"><b>Capital${c.capitals&&c.capitals.length>1?'s':''}</b><span>${caps} <span class="fine">${c.capital_records&&c.capital_records.length?`(in ${fmt(curYear)}; <a href="${esc(c.capital_records[0].source_url)}" target="_blank">source</a>)`:'(Wikidata; may differ in this period)'}</span></span>${c.era?`<b>Era</b><span>${esc(c.era)}</span>`:''}${c.description?`<b>What</b><span>${esc(c.description)}</span>`:''}</div>
+   <p>${esc(c.extract)}</p><h3>Ruler in ${fmt(curYear)}</h3>${rul(c)}${dynasty(c)}${timeline(c.title)}${sources(c)}
+   <div class="fine">${c.source==='data'?'Summary describes this dynasty/era.':'Summary describes the polity overall, not only this year.'} Text CC BY-SA from Wikipedia.${c.image?' Picture is an AI-generated impression of the capital, not historically exact.':' Shape: the map snapshot shown.'}</div>`
+   :'<p>No reliable source yet for this name.</p>'}</div>`}
 fetch('data/index.json').then(r=>r.json()).then(x=>{idx=x;const s=document.getElementById('slider');s.max=idx.length-1;let pend=null;s.oninput=()=>{document.getElementById('shown').textContent=fmt(idx[+s.value].year);if(pend===null)requestAnimationFrame(()=>{const v=pend;pend=null;load(v)});pend=+s.value};
  const go=()=>jump(parseInt(document.getElementById('yearbox').value));document.getElementById('go').onclick=go;document.getElementById('yearbox').onkeydown=e=>e.key==='Enter'&&go();
  document.getElementById('ruins').onchange=refresh;document.getElementById('natl').onchange=refresh;

@@ -214,5 +214,21 @@
 {
 "year": 2010,
 "file": "world_2010.geojson"
+},
+{
+"year": 2015,
+"file": "world_2015.geojson"
+},
+{
+"year": 2020,
+"file": "world_2020.geojson"
+},
+{
+"year": 2025,
+"file": "world_2025.geojson"
+},
+{
+"year": 2026,
+"file": "world_2026.geojson"
 }
 ]
