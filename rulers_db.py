@@ -11,7 +11,7 @@ def _load(kind):
 RUL=_load('rulers');CAP=_load('capitals')
 def _j(f,dflt):
     f=os.path.join(D,f);return json.load(open(f)) if os.path.exists(f) else dflt
-PORT=_j('portraits.json',{});DESC=_j('descriptions.json',{})
+PORT={**_j('portraits_p18.json',{}),**_j('portraits.json',{})};DESC=_j('descriptions.json',{})
 def _pic(r):
     p=PORT.get(r['article']);return {**r,'portrait':p} if p else r
 def _in(s,e,y,open_end=9999):
@@ -46,7 +46,7 @@ def lookup(name,year):
     caps=[c for c in CAP.get(p['id'],[]) if _in(c['start'] if c['start'] is not None else -99999,c['end'],year)]
     main=rul[0]['title'] if rul else None
     dyn=[{'name':x['name'],'start':x['start'],'end':x['end'],'url':x['article'],'current':x in cur,'portrait':PORT.get(x['article'])} for x in R if x['title']==main]
-    desc=DESC.get(p['id'])
+    desc=next((v for k,v in DESC.items() if k.startswith(p['id']+'@') and _in(v['start'],v['end'],year)),None) or DESC.get(p['id'])
     src={}
     if desc:src[desc['source_url']]={'name':desc['source_name'],'url':desc['source_url']}
     for x in rul+caps:src.setdefault(x['source_url'],{'name':x['source_name'],'url':x['source_url']})

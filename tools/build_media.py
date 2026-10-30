@@ -48,6 +48,11 @@ def main(only):
         s=cached('sum:'+p['article'],lambda:jget('https://en.wikipedia.org/api/rest_v1/page/summary/'+urllib.parse.quote(p['article'])))
         if s.get('extract'):
             DS[p['id']]={'text':s['extract'][:700],'source_url':s['content_urls']['desktop']['page'],'source_name':'Wikipedia: '+s['title']+' (CC BY-SA)'}
+        for ea in p.get('era_articles',[]):
+            x=cached('sum:'+ea['article'],lambda:jget('https://en.wikipedia.org/api/rest_v1/page/summary/'+urllib.parse.quote(ea['article'])))
+            if x.get('extract'):DS[p['id']+'@'+str(ea['start'])]={'text':x['extract'][:700],'source_url':x['content_urls']['desktop']['page'],'source_name':'Wikipedia: '+x['title']+' (CC BY-SA)','start':ea['start'],'end':ea['end']}
+        if only and p['id'] in only and os.environ.get('DESC_ONLY'):
+            json.dump(DS,open(os.path.join(D,'descriptions.json'),'w'),indent=1,ensure_ascii=False);continue
         recs=json.load(open(os.path.join(D,'rulers',p['id']+'.json')))['records']
         n=0
         for r in recs:

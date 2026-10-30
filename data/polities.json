@@ -996,7 +996,44 @@
      "page": "Tokyo"
     }
    ],
-   "end_shogun": 1868
+   "end_shogun": 1868,
+   "era_articles": [
+    {
+     "start": -660,
+     "end": 1185,
+     "article": "History_of_Japan"
+    },
+    {
+     "start": 1185,
+     "end": 1333,
+     "article": "Kamakura_shogunate"
+    },
+    {
+     "start": 1336,
+     "end": 1573,
+     "article": "Ashikaga_shogunate"
+    },
+    {
+     "start": 1573,
+     "end": 1603,
+     "article": "Azuchi–Momoyama_period"
+    },
+    {
+     "start": 1603,
+     "end": 1868,
+     "article": "Tokugawa_shogunate"
+    },
+    {
+     "start": 1868,
+     "end": 1947,
+     "article": "Empire_of_Japan"
+    },
+    {
+     "start": 1947,
+     "end": null,
+     "article": "Japan"
+    }
+   ]
   },
   {
    "id": "mughal",
