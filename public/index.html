@@ -65,7 +65,7 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 <button id="enter">Explore the globe</button><p class="fine2">Borders are approximate · <a href="about.html">About &amp; credits</a></p></div></div>
 <div id="status" role="status" aria-live="polite"></div>
 <div id="search" role="search"><input id="q" type="search" placeholder="Search a country, empire or ruler…" aria-label="Search polities and rulers" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sres"><ul id="sres" role="listbox" aria-label="Search results"></ul></div>
-<details id="legend"><summary>Legend</summary><div><span class="sw" style="background:hsla(30,70%,55%,.5)"></span>Polity territory (colour only tells neighbours apart)<br><span class="sw" style="background:hsla(0,0%,72%,.45)"></span>Disputed territory (grey, marked "disputed")<br><span class="mk" style="display:inline-flex;transform:none"><span class="dot"></span></span> Archaeological site (occupied then)<br><span class="mk ruin" style="display:inline-flex;transform:none;opacity:.8"><span class="dot"></span></span> Ruins (site after its end date)<br><span class="mk nat" style="display:inline-flex;transform:none"><span class="dot"></span></span> Indigenous homeland marker (approx. location, not a border)<br><span style="opacity:.7">Borders are approximate snapshots, not exact lines.</span></div></details>
+<details id="legend"><summary>Legend</summary><div><span class="sw" style="background:hsla(30,70%,55%,.5)"></span>Polity territory (colour only tells neighbours apart)<br><span class="sw" style="background:rgba(232,194,122,.25)"></span><i>Cultural zone</i> (approximate area of an archaeological culture, not a state)<br><span class="sw" style="background:hsla(0,0%,72%,.45)"></span>Disputed territory (grey, marked "disputed")<br><span class="mk" style="display:inline-flex;transform:none"><span class="dot"></span></span> Archaeological site (occupied then)<br><span class="mk ruin" style="display:inline-flex;transform:none;opacity:.8"><span class="dot"></span></span> Ruins (site after its end date)<br><span class="mk nat" style="display:inline-flex;transform:none"><span class="dot"></span></span> Indigenous homeland marker (approx. location, not a border)<br><span style="opacity:.7">Borders are approximate snapshots, not exact lines.</span></div></details>
 <div id="toast" role="status"></div><div id="globe"></div><div id="card"></div>
 <div id="ui"><div id="row"><div id="shown" aria-live="polite">…</div><div id="sw"><input id="slider" type="range" min="0" step="1" aria-label="Map snapshot year"><div id="ticks" aria-hidden="true"></div></div>
 <label for="yearbox">Year</label> <input id="yearbox" aria-describedby="note" type="number" placeholder="-500 = 500 BC"><button id="go">Go</button><label><input type="checkbox" id="ruins" checked> ruins</label><label><input type="checkbox" id="natl" checked> Indigenous homelands</label></div>
@@ -75,21 +75,21 @@ Data: <a href="https://github.com/aourednik/historical-basemaps">historical-base
 <script src="vendor/globe.gl.min.js"></script>
 <script>
 let DN={};fetch('data/display_names.json').then(r=>r.json()).then(x=>{DN=x;refresh()}).catch(()=>{});const dn=n=>{const L=DN[n];if(!L)return n;const y=typeof siteYear==='number'?siteYear:0;const h=L.find(e=>y>=e.from&&y<=e.to);return h?h.name:n};
-let AUP={},SITES=[],NAT={nations:[],alias:{}},siteYear=0,lastLabels=[];
-fetch('data/sites.json').then(r=>r.json()).then(x=>{SITES=x;refresh()});fetch('data/au_peoples.json').then(r=>r.json()).then(x=>{AUP=x.years;refresh()}).catch(()=>{});fetch('data/nations.json').then(r=>r.json()).then(x=>{NAT=x;refresh()});
+let CULT=[],AUP={},SITES=[],NAT={nations:[],alias:{}},siteYear=0,lastLabels=[];
+fetch('data/sites.json').then(r=>r.json()).then(x=>{SITES=x;refresh()});fetch('data/cultures.json').then(r=>r.json()).then(x=>{CULT=x.features;if(idx.length)load(nearest(siteYear))}).catch(()=>{});fetch('data/au_peoples.json').then(r=>r.json()).then(x=>{AUP=x.years;refresh()}).catch(()=>{});fetch('data/nations.json').then(r=>r.json()).then(x=>{NAT=x;refresh()});
 const fmt=y=>y<0?`${-y} BC`:`${y} AD`;const cache={};let idx=[],req=0,curYear=0;
 const hue=s=>{let h=0;for(const c of s||'?')h=(h*31+c.charCodeAt(0))%360;return h};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const g=Globe({rendererConfig:{antialias:true,logarithmicDepthBuffer:true}})(document.getElementById('globe'))
  .globeImageUrl('img/earth-blue-marble.jpg').bumpImageUrl('img/earth-topology.png').backgroundImageUrl('img/night-sky.png')
  .showAtmosphere(true).atmosphereColor('#7fb2ff').atmosphereAltitude(0.18)
- .polygonCapColor(d=>d.properties.DISPUTED?`hsla(0,0%,72%,${d===hov?0.5:0.3})`:d.properties.NAME?`hsla(${hue(d.properties.NAME)},70%,55%,${d===hov?0.55:0.32})`:'rgba(0,0,0,0)')
- .polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,244,214,0.85)').polygonAltitude(0.004)
- .polygonLabel(d=>`<div style="background:#000c;padding:4px 8px;border-radius:4px"><b>${esc(dn(d.properties.NAME)||'(unnamed)')}</b>${d.properties.DISPUTED?`<div style="font-size:11px;opacity:.8">disputed: ${esc(d.properties.DISPUTED)}</div>`:''}</div>`)
+ .polygonCapColor(d=>d.properties.CULTURE?`rgba(232,194,122,${d===hov?0.28:0.14})`:d.properties.DISPUTED?`hsla(0,0%,72%,${d===hov?0.5:0.3})`:d.properties.NAME?`hsla(${hue(d.properties.NAME)},70%,55%,${d===hov?0.55:0.32})`:'rgba(0,0,0,0)')
+ .polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(d=>d.properties.CULTURE?'rgba(232,194,122,0.5)':'rgba(255,244,214,0.85)').polygonAltitude(0.004)
+ .polygonLabel(d=>`<div style="background:#000c;padding:4px 8px;border-radius:4px"><b>${esc(dn(d.properties.NAME)||'(unnamed)')}</b>${d.properties.CULTURE?`<div style="font-size:11px;opacity:.8">cultural zone, approximate (not a state)</div>`:''}${d.properties.DISPUTED?`<div style="font-size:11px;opacity:.8">disputed: ${esc(d.properties.DISPUTED)}</div>`:''}</div>`)
  .onPolygonHover(h=>{hov=h;g.polygonCapColor(g.polygonCapColor())})
  .onPolygonClick(d=>d.properties.NAME&&openCard(d.properties.NAME))
  .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01)
- .htmlElement(l=>{if(l.kind)return mk(l);const e=document.createElement('div');e.className='lbl';e.textContent=dn(l.name)+(l.disp?' (disputed)':'');e.style.fontSize=(9+l.size*9)+'px';e.onclick=()=>openCard(l.name);l.__el=e;return e})
+ .htmlElement(l=>{if(l.kind)return mk(l);const e=document.createElement('div');e.className='lbl';e.textContent=dn(l.name)+(l.disp?' (disputed)':'')+(l.cult?' · cultural zone':'');if(l.cult)e.style.fontStyle='italic';e.style.fontSize=(9+l.size*9)+'px';e.onclick=()=>openCard(l.name);l.__el=e;return e})
  .htmlElementVisibilityModifier((el,v)=>{el.style.opacity=v?1:0;el.style.pointerEvents=v?'auto':'none'});
 let hov=null;
 
@@ -106,7 +106,7 @@ function ang(a,b){const r=Math.PI/180,s=Math.sin(a.lat*r)*Math.sin(b.lat*r)+Math
 const FAMOUS=new Set(['German Empire','Roman Empire','Ottoman Empire','Russian Empire','United Kingdom of Great Britain and Ireland','Austro-Hungarian Empire','France','Japan','Empire of Japan','Qing Empire','Manchu Empire','Ming Chinese Empire','Han','Han Empire','Mughal Empire','Holy Roman Empire','Byzantine Empire','Abbasid Caliphate','Mongol Empire','Inca Empire','Aztec Empire','Parthian Empire','Achaemenid Empire','Mauryan Empire','Tang Empire','Song Empire','Spain','Portugal','Italy','Kingdom of Italy','United States','Persia','Egypt','Carthage','Mali','Khmer Empire','Maya city-states','Purépecha Empire','Mixtec Empire','Mexihcah (Triple Alliance)']);
 function labels(features){
   const byName={};for(const f of features){const n=f.properties.NAME;if(!n)continue;const s=stats(f);if(!s)continue;
-    if(!byName[n]||s.area>byName[n].area)byName[n]={...s,name:n,disp:!!f.properties.DISPUTED}}
+    if(!byName[n]||s.area>byName[n].area)byName[n]={...s,name:n,disp:!!f.properties.DISPUTED,cult:!!f.properties.CULTURE}}
   const IMP=/Empire|Kingdom|Caliphate|Sultanate|Khanate|Dynasty|United Kingdom|Republic|Confederation|States|Raj|Rome|Persia|China|France|Spain|Japan|Egypt/;
   for(const l of Object.values(byName))l.pri=l.area*(IMP.test(l.name)?4:1)*(FAMOUS.has(l.name)?4:1)*(l.disp?60:1);
   const L=Object.values(byName).sort((a,b)=>b.pri-a.pri),out=[];
@@ -116,7 +116,7 @@ function labels(features){
 async function load(i){if(!idx[i])return;const my=++req,e=idx[i];document.getElementById('status').textContent='loading '+fmt(e.year)+'…';
   if(!cache[e.file])cache[e.file]=snap(e.file);
   const gj=await cache[e.file];if(my!==req)return;curYear=e.year;prefetch(i);
-  g.polygonsData(gj.features);lastLabels=gj.labels;window.__labels=gj.labels;if(!exactYear)siteYear=e.year;exactYear=null;refresh();
+  const sy=exactYear??e.year;g.polygonsData([...gj.features,...CULT.filter(f=>sy>=f.properties.from&&sy<=f.properties.to)]);lastLabels=[...labels(CULT.filter(f=>sy>=f.properties.from&&sy<=f.properties.to)).map(l=>({...l,size:Math.max(l.size,0.45)})),...gj.labels];window.__labels=gj.labels;if(!exactYear)siteYear=e.year;exactYear=null;refresh();
   document.getElementById('shown').textContent=fmt(e.year);document.getElementById('status').textContent='';document.getElementById('slider').value=i;window.__shown=e.year;if(siteYear!==e.year)document.getElementById('shown').innerHTML=fmt(siteYear)+`<div class="near" title="No border map exists for this exact year; the nearest available snapshot is shown">Showing ${fmt(e.year)} map for ${fmt(siteYear)}</div>`;
   document.querySelectorAll('#ticks i').forEach((t,k)=>t.classList.toggle('on',k===i));document.getElementById('slider').setAttribute('aria-valuetext',fmt(e.year)+' map');saveURL();}
 function prefetch(i){setTimeout(()=>{for(const j of [i-1,i+1]){const e=idx[j];if(e&&!cache[e.file])cache[e.file]=snap(e.file)}},400)}
