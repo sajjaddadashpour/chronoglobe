@@ -4,7 +4,21 @@ import urllib.request,urllib.parse,hashlib,http.server,json,os,uuid,datetime,re,
 ROOT=os.path.dirname(os.path.abspath(__file__));PUB=os.path.join(ROOT,'public');Q=os.environ.get('QUEUE_DIR',os.path.join(ROOT,'queue'))
 MAX=15*1024*1024
 UA={'User-Agent':'HistoryGlobe/0.2 (local educational project)'}
-CARDS=os.path.join(PUB,'cards')
+CARDS=os.path.join(PUB,'cards')  # baked cache shipped with the image (read-only fallback)
+CACHE=os.environ.get('CACHE_DIR',CARDS)  # writable cache; on Railway this lives on the volume
+def cpath(kind,f):
+    w=os.path.join(CACHE,kind,f)
+    if os.path.exists(w):return w
+    b=os.path.join(CARDS,kind,f)
+    return b if os.path.exists(b) else w
+import threading,time
+RL={};RLK=threading.Lock()
+def limited(ip,n=5,win=3600):
+    now=time.time()
+    with RLK:
+        h=[t for t in RL.get(ip,[]) if now-t<win];full=len(h)>=n
+        if not full:h.append(now)
+        RL[ip]=h;return full
 def slug(n):return re.sub(r'[^a-z0-9]+','-',n.lower()).strip('-')[:60] or hashlib.md5(n.encode()).hexdigest()[:10]
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=15) as r:return json.load(r)
@@ -16,8 +30,7 @@ ALIAS.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file_
 MODERN={'Mali':1900,'Persia':1700}
 def card(name,year=0):
     if name in ALIAS and year<MODERN.get(name,99999):name=ALIAS[name]
-    os.makedirs(os.path.join(CARDS,'wiki'),exist_ok=True)
-    cp=os.path.join(CARDS,'wiki',slug(name)+'.json')
+    cp=cpath('wiki',slug(name)+'.json')
     if os.path.exists(cp):return json.load(open(cp))
     s=summary(name)
     if not s or s.get('type')!='standard':
@@ -42,14 +55,14 @@ def card(name,year=0):
                 caps=[L[i]['labels'].get('en',{}).get('value') for i in ids[:5] if L[i].get('labels',{}).get('en')]
         except Exception:pass
         c['capitals']=list(dict.fromkeys(x for x in caps if x))
-    json.dump(c,open(cp,'w'),indent=1);return c
+    os.makedirs(os.path.dirname(cp),exist_ok=True);json.dump(c,open(cp,'w'),indent=1);return c
 def wy(t):
     m=re.match(r'([+-]?\d+)-',t or '')
     if not m:return None
     y=int(m[1]);return y if y>0 else y-1   # astronomical -> our BC negatives (0 = 1 BC)
 EXTRA_OFFICES={'Han dynasty':['Q268218'],'Ming dynasty':['Q268218'],'Tang dynasty':['Q268218'],'Song dynasty':['Q268218'],'Qing dynasty':['Q268218'],'Jin dynasty (1115–1234)':['Q268218'],'Byzantine Empire':['Q18577504'],'Holy Roman Empire':['Q181765'],'Mughal Empire':['Q15390704'],'Mamluk Sultanate':['Q4115925'],'England':['Q18810062'],'Kingdom of England':['Q18810062']}
 def rulers(qid,title=''):
-    os.makedirs(os.path.join(CARDS,'rulers'),exist_ok=True);cp=os.path.join(CARDS,'rulers',qid+'.json')
+    cp=cpath('rulers',qid+'.json')
     if os.path.exists(cp):return json.load(open(cp))
     extra=' '.join('wd:'+x for x in EXTRA_OFFICES.get(title,[])) or 'wd:Q0'
     s=f"""SELECT ?person ?personLabel ?posLabel ?src ?start ?end ?img ?article WHERE {{
@@ -70,7 +83,7 @@ def rulers(qid,title=''):
         k=(r['qid'],r['title'],r['start'],r['end'])
         if k not in seen and not re.match(r'^Q\d+$',r['name'] or 'Q1'):seen[k]=r
     out={'list':sorted(seen.values(),key=lambda r:(r['start'] if r['start'] is not None else 99999))}
-    json.dump(out,open(cp,'w'));return out
+    os.makedirs(os.path.dirname(cp),exist_ok=True);json.dump(out,open(cp,'w'));return out
 def for_year(qid,y,title=''):
     L=[r for r in rulers(qid,title)['list'] if r['start'] is not None]
     cur=[r for r in L if r['start']<=y and (r['end'] if r['end'] is not None else (r['start']+1 if r['start']==y else -1e9))>=y]
@@ -107,6 +120,9 @@ class H(http.server.SimpleHTTPRequestHandler):
             name=p.get_param('name',header='content-disposition')
             if name=='image':img=(p.get_filename() or 'upload',p.get_payload(decode=True))
             else:f[name]=p.get_content().strip()
+        if f.get('website'):return s.j(200,{'id':'ok','status':'pending'})  # honeypot: bots fill hidden field; pretend success, store nothing
+        ip=(s.headers.get('X-Forwarded-For') or s.client_address[0]).split(',')[0].strip()
+        if limited(ip):return s.j(429,{'error':'too many submissions from your address; please try again in an hour'})
         try:year=int(f.get('year',''))
         except ValueError:return s.j(400,{'error':'year must be a whole number'})
         if not img or not img[1] or not f.get('region') or not f.get('source'):return s.j(400,{'error':'image, region and source are required'})

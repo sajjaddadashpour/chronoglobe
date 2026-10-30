@@ -8,7 +8,7 @@ label{display:block;margin:14px 0 4px}input,textarea{width:100%;padding:8px;back
 <label>Region *</label><input name="region" required placeholder="e.g. Anatolia, Western Europe">
 <label>Source citation *</label><textarea name="source" rows="3" required placeholder="Author, title, publisher, year, page / archive link"></textarea>
 <label>Notes (optional)</label><textarea name="notes" rows="2"></textarea>
-<button>Submit for review</button></form><p id="msg"></p>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website</label><input name="website" tabindex="-1" autocomplete="off"></div><button>Submit for review</button></form><p id="msg"></p>
 <script>document.getElementById('f').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('msg');m.textContent='Sending…';
 const r=await fetch('/api/submit',{method:'POST',body:new FormData(e.target)});const j=await r.json();
 m.textContent=r.ok?`Thanks! Queued for review as ${j.id}.`:'Error: '+j.error;if(r.ok)e.target.reset();}</script></body></html>
