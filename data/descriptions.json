@@ -103,5 +103,25 @@
   "text": "The United States of America (USA), also known as the United States (U.S.) or America, is a country primarily located in North America. It is a federal republic consisting of 50 states and a federal capital district, Washington, D.C. The 48 contiguous states border Canada to the north and Mexico to the south, with the semi-exclave of Alaska in the northwest and the archipelago of Hawaii in the Pacific Ocean. The United States also asserts sovereignty over five major island territories and various uninhabited islands in Oceania and the Caribbean. It has the world's fourth-largest total area and third-largest population, exceeding 341 million.",
   "source_url": "https://en.wikipedia.org/wiki/United_States",
   "source_name": "Wikipedia: United States (CC BY-SA)"
+ },
+ "britain": {
+  "text": "The United Kingdom of Great Britain and Northern Ireland, commonly known as the United Kingdom (UK) or Britain, is a country in Northwestern Europe, off the coast of the continental mainland. It comprises England, Scotland, Wales and Northern Ireland, with a population of over 69 million in 2025. The UK includes the island of Great Britain, the north-eastern part of the island of Ireland, and most of the smaller islands within the British Isles, covering 94,354 square miles (244,376 km2). It shares a land border with the Republic of Ireland and is surrounded by the Atlantic Ocean, the North Sea, the English Channel, the Celtic Sea and the Irish Sea, while maintaining sovereignty over the Cro",
+  "source_url": "https://en.wikipedia.org/wiki/United_Kingdom",
+  "source_name": "Wikipedia: United Kingdom (CC BY-SA)"
+ },
+ "france-monarchy": {
+  "text": "The Kingdom of France is the historiographical name or umbrella term given to various political entities of France in the medieval and early modern period. It was one of the most powerful states in Europe from the High Middle Ages to 1848 during its dissolution. It was also an early colonial power, with colonies in Asia and Africa, and the largest being New France in North America geographically centred on the Great Lakes. In the 16th to the 18th centuries, the French colonial empire stretched from a total area at its peak in 1680 to over 10 million square kilometres, the second-largest empire in the world at the time behind the Spanish Empire.",
+  "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_France",
+  "source_name": "Wikipedia: Kingdom of France (CC BY-SA)"
+ },
+ "france-republic": {
+  "text": "France, officially the French Republic, is a country primarily located in Western Europe. Its overseas regions and territories include French Guiana in South America, Saint Pierre and Miquelon in the North Atlantic, the French West Indies, and many islands in Oceania and the Indian Ocean. Metropolitan France shares borders with Belgium and Luxembourg to the north; Germany to the northeast; Switzerland to the east; Italy and Monaco to the southeast; Andorra and Spain to the south; and a maritime border with the United Kingdom to the northwest. Its metropolitan area extends from the Rhine to the Atlantic Ocean and from the Mediterranean Sea to the English Channel and the North Sea. Its 18 inte",
+  "source_url": "https://en.wikipedia.org/wiki/France",
+  "source_name": "Wikipedia: France (CC BY-SA)"
+ },
+ "russia-monarchy": {
+  "text": "The Tsardom of Russia, also known as the Tsardom of Moscow, was the centralized Russian state from the assumption of the title of tsar by Ivan IV in 1547 until the foundation of the Russian Empire by Peter the Great in 1721. It is generally regarded as the first phase of Tsarist Russia.",
+  "source_url": "https://en.wikipedia.org/wiki/Tsardom_of_Russia",
+  "source_name": "Wikipedia: Tsardom of Russia (CC BY-SA)"
  }
 }

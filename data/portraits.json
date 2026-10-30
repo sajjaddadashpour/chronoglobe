@@ -2614,5 +2614,1573 @@
   "license": "Public domain",
   "what": "U.S. President Joe Biden's official portrait, 2021",
   "src": "portraits/abfba24f6460.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Anne%2C_Queen_of_Great_Britain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Dahl,_Michael_-_Queen_Anne_-_NPG_6187.jpg",
+  "file": "File:Dahl,_Michael_-_Queen_Anne_-_NPG_6187.jpg",
+  "artist": "Michael Dahl",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/a9f61fba6615.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_I_of_Great_Britain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_George_I_by_Sir_Godfrey_Kneller,_Bt_(3).jpg",
+  "file": "File:King_George_I_by_Sir_Godfrey_Kneller,_Bt_(3).jpg",
+  "artist": "Workshop of Godfrey Kneller",
+  "license": "Public domain",
+  "what": "This set of images was gathered by User:Dcoetzee from the National Portrait Gallery, London website using a special tool. All images in this batch have been confirmed as author died before 1939 accord",
+  "src": "portraits/97b8424c1f9a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_II_of_Great_Britain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:George_II_by_Thomas_Hudson.jpg",
+  "file": "File:George_II_by_Thomas_Hudson.jpg",
+  "artist": "Thomas Hudson",
+  "license": "Public domain",
+  "what": "Portrait of George II (1683–1760)",
+  "src": "portraits/b20d3c9669e3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Allan_Ramsay_-_King_George_III_in_coronation_robes_-_Google_Art_Project.jpg",
+  "file": "File:Allan_Ramsay_-_King_George_III_in_coronation_robes_-_Google_Art_Project.jpg",
+  "artist": "Allan Ramsay",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/1c15004ccb2f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_IV": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Thomas_Lawrence_(1769-1830)_-_George_IV_(1762-1830)_-_RCIN_405918_-_Royal_Collection.jpg",
+  "file": "File:Thomas_Lawrence_(1769-1830)_-_George_IV_(1762-1830)_-_RCIN_405918_-_Royal_Collection.jpg",
+  "artist": "Thomas Lawrence",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/66e5cf7f36d1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_IV": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:William_IV_in_1833_by_Shee_cropped.jpg",
+  "file": "File:William_IV_in_1833_by_Shee_cropped.jpg",
+  "artist": "Martin Archer Shee",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/6a16ead12f49.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Queen_Victoria": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Queen_Victoria_by_Bassano.jpg",
+  "file": "File:Queen_Victoria_by_Bassano.jpg",
+  "artist": "Alexander Bassano",
+  "license": "Public domain",
+  "what": "Queen Victoria, 1819–1901, by Bassano, 1882. Glass copy negative, half-plate.",
+  "src": "portraits/aa2004b876c5.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Edward_VII": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King-Edward-VII_(cropped)_(b).jpg",
+  "file": "File:King-Edward-VII_(cropped)_(b).jpg",
+  "artist": "W. &amp; D. Downey",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/cd173798808d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_V": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_George_1923_LCCN2014715558_(cropped).jpg",
+  "file": "File:King_George_1923_LCCN2014715558_(cropped).jpg",
+  "artist": "Bassano Ltd",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/b4ed08a4f41c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Edward_VIII": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:HRH_The_Prince_of_Wales_No_4_(HS85-10-36416).jpg",
+  "file": "File:HRH_The_Prince_of_Wales_No_4_(HS85-10-36416).jpg",
+  "artist": "Freeland Studio",
+  "license": "Public domain",
+  "what": "Original caption: \"H.R.H. The Prince of Wales. No. 4.\"",
+  "src": "portraits/164b33b508b0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_VI": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_George_VI_LOC_matpc.14736_A_(cropped).jpg",
+  "file": "File:King_George_VI_LOC_matpc.14736_A_(cropped).jpg",
+  "artist": "Matson Photo Service",
+  "license": "Public domain",
+  "what": "Portrait of George VI (1895–1952)",
+  "src": "portraits/39484938c7f5.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Elizabeth_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Queen_Elizabeth_II_official_portrait_for_1959_tour_(retouched)_(cropped)_(3-to-4_aspect_ratio).jpg",
+  "file": "File:Queen_Elizabeth_II_official_portrait_for_1959_tour_(retouched)_(cropped)_(3-to-4_aspect_ratio).jpg",
+  "artist": "Donald McKague",
+  "license": "Public domain",
+  "what": "Official portrait of Queen Elizabeth II before the start of her 1959 tour, wearing the Vladimir Tiara, the Queen Victoria Jubilee Necklace, the blue Garter Riband, Badge and Garter Star and the Royal ",
+  "src": "portraits/eabc97272a60.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_Charles_III_(July_2023).jpg",
+  "file": "File:King_Charles_III_(July_2023).jpg",
+  "artist": "White House",
+  "license": "Public domain",
+  "what": "It was an honor meeting with His Majesty this morning for a wide-ranging discussion on the global challenges facing our nations.",
+  "src": "portraits/6d57b779da0d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Robert_Walpole": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Robert-Walpole-1st-Earl-of-Orford.jpg",
+  "file": "File:Robert-Walpole-1st-Earl-of-Orford.jpg",
+  "artist": "Studio of Jean-Baptiste van Loo",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/56ae7281bd93.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Spencer_Compton,_1st_Earl_of_Wilmington": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Spencer_Compton,_1st_Earl_of_Wilmington_(1673%E2%80%931743).jpg",
+  "file": "File:Spencer_Compton,_1st_Earl_of_Wilmington_(1673–1743).jpg",
+  "artist": "Attributed to Godfrey Kneller",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/216892815fac.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Henry_Pelham": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Henry_Pelham_by_William_Hoare.jpg",
+  "file": "File:Henry_Pelham_by_William_Hoare.jpg",
+  "artist": "William Hoare",
+  "license": "Public domain",
+  "what": "Given to the National Portrait Gallery, London in 1866. See source website for additional information. This set of images was gathered by User:Dcoetzee from the National Portrait Gallery, London websi",
+  "src": "portraits/cd8e7f49455b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Thomas_Pelham-Holles,_1st_Duke_of_Newcastle": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:1stDukeOfNewcastleOld.jpg",
+  "file": "File:1stDukeOfNewcastleOld.jpg",
+  "artist": "William Hoare",
+  "license": "Public domain",
+  "what": "Thomas Pelham-Holles, 1st Duke of Newcastle-upon-Tyne (1693-1768)",
+  "src": "portraits/cbb44664c54a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Cavendish,_4th_Duke_of_Devonshire": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:4th_Duke_of_Devonshire_after_Hudson.jpg",
+  "file": "File:4th_Duke_of_Devonshire_after_Hudson.jpg",
+  "artist": "After Thomas Hudson",
+  "license": "Public domain",
+  "what": "Portrait of William Cavendish (1720–1764)",
+  "src": "portraits/aefa3e3f81dd.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_Stuart,_3rd_Earl_of_Bute": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:John_Stuart,_3rd_Earl_of_Bute,_by_Joshua_Reynolds.jpg",
+  "file": "File:John_Stuart,_3rd_Earl_of_Bute,_by_Joshua_Reynolds.jpg",
+  "artist": "Joshua Reynolds",
+  "license": "Public domain",
+  "what": "Portrait of John Stuart (1713–1792)",
+  "src": "portraits/438f871bc161.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_Grenville": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:George_Grenville_(1712%E2%80%931770)_by_William_Hoare_(1707-1792).jpg",
+  "file": "File:George_Grenville_(1712–1770)_by_William_Hoare_(1707-1792).jpg",
+  "artist": "William Hoare",
+  "license": "Public domain",
+  "what": "Portrait of George Grenville (1712–1770)",
+  "src": "portraits/7e8df6d69133.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_Watson-Wentworth,_2nd_Marquess_of_Rockingham": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:2nd_Marquess_of_Rockingham.jpg",
+  "file": "File:2nd_Marquess_of_Rockingham.jpg",
+  "artist": "After Joshua Reynolds",
+  "license": "Public domain",
+  "what": "Portrait of Charles Watson-Wentworth (1730–1782)",
+  "src": "portraits/b01c5b6d03fe.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Pitt,_1st_Earl_of_Chatham": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:William_Pitt,_1st_Earl_of_Chatham_by_William_Hoare.jpg",
+  "file": "File:William_Pitt,_1st_Earl_of_Chatham_by_William_Hoare.jpg",
+  "artist": "Studio of William Hoare",
+  "license": "Public domain",
+  "what": "Portrait of the British statesman William Pitt, 1st Earl of Chatham (1708–1778), at three-quarter length, grey wig falling behind shoulders; rich brown velvet suit, white cravat, shirt and wrist ruffl",
+  "src": "portraits/5726c5e270bf.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Augustus_FitzRoy,_3rd_Duke_of_Grafton": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Augustus_FitzRoy,_3rd_Duke_of_Grafton.jpg",
+  "file": "File:Augustus_FitzRoy,_3rd_Duke_of_Grafton.jpg",
+  "artist": "Sir Nathaniel Dance-Holland",
+  "license": "CC BY-SA 4.0",
+  "what": "Portrait of Augustus FitzRoy, 3rd Duke of Grafton by Sir Nathaniel Dance-Holland",
+  "src": "portraits/dab25f9d5cd0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Frederick_North,_Lord_North": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Frederick_North,_2nd_Earl_of_Guilford_by_Nathaniel_Dance,_(later_Sir_Nathaniel_Dance-Holland,_Bt).jpg",
+  "file": "File:Frederick_North,_2nd_Earl_of_Guilford_by_Nathaniel_Dance,_(later_Sir_Nathaniel_Dance-Holland,_Bt).jpg",
+  "artist": "Nathaniel Dance-Holland",
+  "license": "Public domain",
+  "what": "Portrait of Frederick North (1732–1792)",
+  "src": "portraits/ff60a72339c4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Petty,_2nd_Earl_of_Shelburne": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:William_Petty,_2nd_Earl_of_Shelburne_by_Jean_Laurent_Mosnier.jpg",
+  "file": "File:William_Petty,_2nd_Earl_of_Shelburne_by_Jean_Laurent_Mosnier.jpg",
+  "artist": "Jean-Laurent Mosnier",
+  "license": "Public domain",
+  "what": "Portrait of William Petty (1737–1805)",
+  "src": "portraits/9b333fd85062.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Pitt_the_Younger": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:OlderPittThe_Younger.jpg",
+  "file": "File:OlderPittThe_Younger.jpg",
+  "artist": "John Hoppner",
+  "license": "Public domain",
+  "what": "Portrait of the Right Honourable William Pitt the Younger (1759-1806), three-quarter-length, in a black coat, standing before a column and gold brocade drape. The present portrait is one of various ve",
+  "src": "portraits/5b68912797dd.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Cavendish-Bentinck,_3rd_Duke_of_Portland": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:3rd_Duke_of_Portland.jpg",
+  "file": "File:3rd_Duke_of_Portland.jpg",
+  "artist": "After Joshua Reynolds",
+  "license": "Public domain",
+  "what": "A three-quarter-length portrait of William Cavendish-Bentinck, 3rd Duke of Portland, turned to the left, gazing to the left, seated in a red upholstered armchair, holding some papers with his left han",
+  "src": "portraits/5c38b2625b59.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Henry_Addington": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Henry_Addington,_1st_Viscount_Sidmouth.jpg",
+  "file": "File:Henry_Addington,_1st_Viscount_Sidmouth.jpg",
+  "artist": "William Beechey",
+  "license": "Public domain",
+  "what": "Portrait of Henry Addington (1757–1844)",
+  "src": "portraits/e2c40585fc21.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Grenville,_1st_Baron_Grenville": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:1st_Baron_Grenville.jpg",
+  "file": "File:1st_Baron_Grenville.jpg",
+  "artist": "John Hoppner",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/2673f9fe437e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Spencer_Perceval": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Spencer_Perceval_by_George_Francis_Joseph.jpg",
+  "file": "File:Spencer_Perceval_by_George_Francis_Joseph.jpg",
+  "artist": "George Francis Joseph",
+  "license": "Public domain",
+  "what": "Spencer Perceval, by George Francis Joseph (died 1846), given to the National Portrait Gallery, London in 1857. See source website for additional information.",
+  "src": "portraits/90f08d097361.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Robert_Jenkinson,_2nd_Earl_of_Liverpool": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sir_Thomas_Lawrence_(1769-1830)_-_Robert_Banks_Jenkinson_(1770-1828),_2nd_Earl_of_Liverpool_-_RCIN_404930_-_Royal_Collection.jpg",
+  "file": "File:Sir_Thomas_Lawrence_(1769-1830)_-_Robert_Banks_Jenkinson_(1770-1828),_2nd_Earl_of_Liverpool_-_RCIN_404930_-_Royal_Collection.jpg",
+  "artist": "Thomas Lawrence",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/8c4eea8d5eb7.jpg"
+ },
+ "https://en.wikipedia.org/wiki/F._J._Robinson,_1st_Viscount_Goderich": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Frederick_John_Robinson,_1st_Earl_of_Ripon_by_Sir_Thomas_Lawrence.jpg",
+  "file": "File:Frederick_John_Robinson,_1st_Earl_of_Ripon_by_Sir_Thomas_Lawrence.jpg",
+  "artist": "Thomas Lawrence",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/8333358d57c6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_Canning": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:George_Canning,_Prime_Minister_of_The_United_Kingdom.jpg",
+  "file": "File:George_Canning,_Prime_Minister_of_The_United_Kingdom.jpg",
+  "artist": "After Thomas Lawrence",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/fa86679f4196.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Arthur_Wellesley,_1st_Duke_of_Wellington": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sir_Arthur_Wellesley,_1st_Duke_of_Wellington.jpg",
+  "file": "File:Sir_Arthur_Wellesley,_1st_Duke_of_Wellington.jpg",
+  "artist": "Thomas Lawrence",
+  "license": "Public domain",
+  "what": "The Duke of Wellington is standing at half-length, wearing Field Marshal’s uniform, with the Garter star and sash, the badge of the Golden Fleece, and a special badge ordered by the Prince Regent to b",
+  "src": "portraits/7a61bfc83906.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_Grey,_2nd_Earl_Grey": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Charles_Grey,_2nd_Earl_Grey_after_Sir_Thomas_Lawrence.jpg",
+  "file": "File:Charles_Grey,_2nd_Earl_Grey_after_Sir_Thomas_Lawrence.jpg",
+  "artist": "After Thomas Lawrence",
+  "license": "Public domain",
+  "what": "Portrait of Charles Grey (1764–1845)",
+  "src": "portraits/dce0745a74ab.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Lamb,_2nd_Viscount_Melbourne": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:William_Lamb,_2nd_Viscount_Melbourne.jpg",
+  "file": "File:William_Lamb,_2nd_Viscount_Melbourne.jpg",
+  "artist": "John Partridge",
+  "license": "Public domain",
+  "what": "Portrait of William Lamb (1779–1848)",
+  "src": "portraits/de62d180c6a9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Robert_Peel": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sir_Robert_Peel,_2nd_Bt_by_Henry_William_Pickersgill-detail.jpg",
+  "file": "File:Sir_Robert_Peel,_2nd_Bt_by_Henry_William_Pickersgill-detail.jpg",
+  "artist": "Henry William Pickersgill",
+  "license": "Public domain",
+  "what": "Detail of Sir Robert Peel, 2nd Bt, by Henry William Pickersgill",
+  "src": "portraits/59bac76f885f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_Russell,_1st_Earl_Russell": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:John_Russell,_1st_Earl_Russell_circa_1867.jpg",
+  "file": "File:John_Russell,_1st_Earl_Russell_circa_1867.jpg",
+  "artist": "Elliott &amp; Fry",
+  "license": "Public domain",
+  "what": "John Russell, 1st Earl Russell photographed around 1867",
+  "src": "portraits/94a5694f8b28.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_Hamilton-Gordon,_4th_Earl_of_Aberdeen": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:George-Hamilton-Gordon-4th-Earl-of-Aberdeen_(3x4_cropped).jpg",
+  "file": "File:George-Hamilton-Gordon-4th-Earl-of-Aberdeen_(3x4_cropped).jpg",
+  "artist": "John Jabez Edwin Mayall",
+  "license": "Public domain",
+  "what": "Depicted person: George Hamilton-Gordon, 4th Earl of Aberdeen – British politician (1784-1860)",
+  "src": "portraits/29e1f2c06529.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Edward_Smith-Stanley,_14th_Earl_of_Derby": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Edward_Smith-Stanley,_14th_Earl_of_Derby_circa_1867_(cropped).jpg",
+  "file": "File:Edward_Smith-Stanley,_14th_Earl_of_Derby_circa_1867_(cropped).jpg",
+  "artist": "W. &amp; D. Downey",
+  "license": "Public domain",
+  "what": "Edward Smith-Stanley, 14th Earl of Derby photographed around 1867",
+  "src": "portraits/380fa56462fc.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Henry_John_Temple,_3rd_Viscount_Palmerston": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Henry_John_Temple,_3rd_Viscount_Palmerston.jpg",
+  "file": "File:Henry_John_Temple,_3rd_Viscount_Palmerston.jpg",
+  "artist": "",
+  "license": "Public domain",
+  "what": "Portrait of Henry John Temple (1784–1865)",
+  "src": "portraits/1ed3fe3e8b5e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Benjamin_Disraeli": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Benjamin_Disraeli,_Earl_of_Beaconsfield_(3x4_cropped).jpg",
+  "file": "File:Benjamin_Disraeli,_Earl_of_Beaconsfield_(3x4_cropped).jpg",
+  "artist": "Cornelius Jabez Hughes",
+  "license": "Public domain",
+  "what": "Depicted person: Benjamin Disraeli – British statesman (1804–1881)",
+  "src": "portraits/126d8f04f743.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Ewart_Gladstone": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:William_Ewart_Gladstone,_1892_(cropped).jpg",
+  "file": "File:William_Ewart_Gladstone,_1892_(cropped).jpg",
+  "artist": "Samuel Alexander Walker",
+  "license": "Public domain",
+  "what": "Portrait of William Ewart Gladstone (1809–1898)",
+  "src": "portraits/84826dd9ebc2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Robert_Gascoyne-Cecil,_3rd_Marquess_of_Salisbury": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Robert-Gascoyne-Cecil-3rd-Marquess-of-Salisbury_(cropped).jpg",
+  "file": "File:Robert-Gascoyne-Cecil-3rd-Marquess-of-Salisbury_(cropped).jpg",
+  "artist": "Elliott &amp; Fry",
+  "license": "Public domain",
+  "what": "Portrait of Robert Gascoyne-Cecil (1830–1903)",
+  "src": "portraits/c92fc26c2df3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Archibald_Primrose,_5th_Earl_of_Rosebery": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:The_Earl_of_Rosebery.jpg",
+  "file": "File:The_Earl_of_Rosebery.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "The Earl of Rosebery, President of the Society of Comparative Legislation.",
+  "src": "portraits/f580cf1b8180.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Arthur_Balfour": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:A.J._Balfour_LCCN2014682753_(cropped).jpg",
+  "file": "File:A.J._Balfour_LCCN2014682753_(cropped).jpg",
+  "artist": "Bain News Service, publisher",
+  "license": "Public domain",
+  "what": "Title: A.J. Balfour Abstract/medium: 1 negative : glass ; 5 x 7 in. or smaller.",
+  "src": "portraits/282d3c29a10d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Henry_Campbell-Bannerman": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sir-Henry-Campbell-Bannerman.jpg",
+  "file": "File:Sir-Henry-Campbell-Bannerman.jpg",
+  "artist": "George Charles Beresford",
+  "license": "Public domain",
+  "what": "Depicted person: Henry Campbell-Bannerman – British Prime Minister from 1905 to 1908 (1836–1908)",
+  "src": "portraits/d70b9828e173.jpg"
+ },
+ "https://en.wikipedia.org/wiki/H._H._Asquith": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Herbert_Henry_Asquith.jpg",
+  "file": "File:Herbert_Henry_Asquith.jpg",
+  "artist": "Bain News Service",
+  "license": "Public domain",
+  "what": "H.H. Asquith, former Prime Minister of the UK.",
+  "src": "portraits/e29ca916b6ea.jpg"
+ },
+ "https://en.wikipedia.org/wiki/David_Lloyd_George": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:David_Lloyd_George.jpg",
+  "file": "File:David_Lloyd_George.jpg",
+  "artist": "Harris &amp; Ewing",
+  "license": "Public domain",
+  "what": "David Lloyd GeorgePremierminister Führer der britischen Delegation",
+  "src": "portraits/c90a96419ff2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Bonar_Law": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Bonar_Law_1923_portrait_by_Walter_Stoneman_(3x4_cropped).jpg",
+  "file": "File:Bonar_Law_1923_portrait_by_Walter_Stoneman_(3x4_cropped).jpg",
+  "artist": "Bain News Service",
+  "license": "Public domain",
+  "what": "A. Bonar Lawlabel QS:Len,\"A. Bonar Law\"",
+  "src": "portraits/b97b01ad1a91.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Stanley_Baldwin": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Stanley_Baldwin_1932.jpg",
+  "file": "File:Stanley_Baldwin_1932.jpg",
+  "artist": "Bassano Ltd",
+  "license": "Public domain",
+  "what": "Portrait of Stanley Baldwin in 1932 provided by Bassano Ltd",
+  "src": "portraits/d5c119ce7e65.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ramsay_MacDonald": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:J._Ramsay_MacDonald_LCCN2014715885_(cropped).jpg",
+  "file": "File:J._Ramsay_MacDonald_LCCN2014715885_(cropped).jpg",
+  "artist": "Walter Stoneman",
+  "license": "Public domain",
+  "what": "J. Ramsay MacDonaldtitle QS:P1476,en:\"J. Ramsay MacDonald\"label QS:Len,\"J. Ramsay MacDonald\"",
+  "src": "portraits/0d16dc81e5b2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Neville_Chamberlain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Neville-Chamberlain.jpg",
+  "file": "File:Neville-Chamberlain.jpg",
+  "artist": "Bassano Ltd",
+  "license": "Public domain",
+  "what": "Depicted person: Neville Chamberlain – Prime Minister of the United Kingdom from 1937 to 1940",
+  "src": "portraits/f84475f09305.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Winston_Churchill": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_(restored).jpg",
+  "file": "File:Sir_Winston_Churchill_-_19086236948_(restored).jpg",
+  "artist": "",
+  "license": "Public domain",
+  "what": "Karsh called this picture \"The Roaring Lion\" at the Wayback Machine",
+  "src": "portraits/de0c547eeab4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Clement_Attlee": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Person_attlee2.jpg",
+  "file": "File:Person_attlee2.jpg",
+  "artist": "Presumably Yousuf Karsh",
+  "license": "Public domain",
+  "what": "Portrait of Attlee, post-WW2",
+  "src": "portraits/1a9ad784df46.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Anthony_Eden": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Anthony_Eden_(retouched)_(cropped).jpg",
+  "file": "File:Anthony_Eden_(retouched)_(cropped).jpg",
+  "artist": "Walter Stoneman",
+  "license": "Public domain",
+  "what": "The Secretary of State for Foreign Affairs, Anthony Eden, in 1942.",
+  "src": "portraits/39f3a75926b6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Harold_Macmillan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Harold_Macmillan.jpg",
+  "file": "File:Harold_Macmillan.jpg",
+  "artist": "Unknown photographer",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/683c987ca985.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Alec_Douglas-Home": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Alec_Douglas-Home_(c1963).jpg",
+  "file": "File:Alec_Douglas-Home_(c1963).jpg",
+  "artist": "Unknown photographer for Anefo",
+  "license": "CC0",
+  "what": "Een portret van Sir Alec Douglas-Home de nieuwe engelse premier",
+  "src": "portraits/b3f1c2c02461.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Harold_Wilson": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:President_Gerald_Ford_and_British_Prime_Minister_Harold_Wilson_(crop).jpg",
+  "file": "File:President_Gerald_Ford_and_British_Prime_Minister_Harold_Wilson_(crop).jpg",
+  "artist": "Courtesy Gerald R. Ford Library",
+  "license": "Public domain",
+  "what": "President Gerald Ford with British Prime Minister Harold Wilson during a press conference at the International Economic Summit in Rambouillet.",
+  "src": "portraits/83350fa572e8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Edward_Heath": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Edward_Heath_4_Allan_Warren.jpg",
+  "file": "File:Edward_Heath_4_Allan_Warren.jpg",
+  "artist": "Allan Warren",
+  "license": "CC BY-SA 3.0",
+  "what": "Sir Edward Heath taken in his home in Salisbury England. The photograph on the desk is of Said bin Taimur, the 13th Sultan of Muscat and Oman.",
+  "src": "portraits/6505020247f0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/James_Callaghan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Prime_Minister_James_Callaghan_(cropped_2).jpg",
+  "file": "File:Prime_Minister_James_Callaghan_(cropped_2).jpg",
+  "artist": "Marion S. Trikosko",
+  "license": "Public domain",
+  "what": "Prime Minister James Callaghan, White House [Prime Minister of the United Kingdom]",
+  "src": "portraits/ab3fae03fab9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Margaret_Thatcher": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Margaret_Thatcher_stock_portrait_(cropped).jpg",
+  "file": "File:Margaret_Thatcher_stock_portrait_(cropped).jpg",
+  "artist": "derivative work by Begoon",
+  "license": "Copyrighted free use",
+  "what": "Portrait of Margaret Thatcher (1925–2013)",
+  "src": "portraits/64bdfa130fe3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_Major": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:John_Major_1993_(3).jpg",
+  "file": "File:John_Major_1993_(3).jpg",
+  "artist": "Series: Photographs Relating to the Clinton Administration, 1/20/1993 - 1/20/2001 Collection: Photographs of the White H",
+  "license": "Public domain",
+  "what": "Photographs of President William Jefferson Clinton and British Prime Minister John Major delivering press statements in the East Room of the White House. The images were photographed by Ralph Alswang ",
+  "src": "portraits/a9bf2a64eb55.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Tony_Blair": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tony_Blair_(2010).jpg",
+  "file": "File:Tony_Blair_(2010).jpg",
+  "artist": "Pavel Golovkin",
+  "license": "CC BY 4.0",
+  "what": "Tony Blair, Middle East Quartet Representative",
+  "src": "portraits/9e64907bae6f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Gordon_Brown": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gordon_Brown_(2008).jpg",
+  "file": "File:Gordon_Brown_(2008).jpg",
+  "artist": "Unknown photographer",
+  "license": "OGL 3",
+  "what": "Official portrait of Prime Minister Gordon Brown (high resolution); Crown copyright",
+  "src": "portraits/284dfdefe3d8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/David_Cameron": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:David_Cameron_Official_Portrait_2023_(cropped).jpg",
+  "file": "File:David_Cameron_Official_Portrait_2023_(cropped).jpg",
+  "artist": "Lauren Hurley / No 10 Downing Street",
+  "license": "OGL 3",
+  "what": "Foreign Secretary David Cameron poses for an official portrait at 10 Downing Street. Picture by Lauren Hurley / No 10 Downing Street",
+  "src": "portraits/b1779da46ba3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Theresa_May": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Baroness_May_of_Maidenhead_crop_2.jpg",
+  "file": "File:Official_portrait_of_Baroness_May_of_Maidenhead_crop_2.jpg",
+  "artist": "Roger Harris",
+  "license": "CC BY 3.0",
+  "what": "Official portrait of Baroness May of Maidenhead, former prime minister",
+  "src": "portraits/4eacb0a8c1be.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Boris_Johnson": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Boris_Johnson_official_portrait_(cropped).jpg",
+  "file": "File:Boris_Johnson_official_portrait_(cropped).jpg",
+  "artist": "Ben Shread",
+  "license": "OGL 3",
+  "what": "Depicted person: Boris Johnson – Prime Minister of the United Kingdom from 2019 to 2022",
+  "src": "portraits/6ced2863eeb3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Rishi_Sunak": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Prime_Minister_Rishi_Sunak_(cropped).jpg",
+  "file": "File:Portrait_of_Prime_Minister_Rishi_Sunak_(cropped).jpg",
+  "artist": "Prime Minister's Office",
+  "license": "OGL 3",
+  "what": "24/11/2022. London, United Kingdom. Portrait of Prime Minister Rishi Sunak in 10 Downing Street. Picture by Simon Walker / No 10 Downing Street",
+  "src": "portraits/3d386968c1be.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Liz_Truss": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Liz_Truss_(3x4_cropped_b).jpg",
+  "file": "File:Official_portrait_of_Liz_Truss_(3x4_cropped_b).jpg",
+  "artist": "Prime Minister's Office",
+  "license": "OGL 3",
+  "what": "22/09/2022. London, United Kingdom. Official Portrait of Prime Minister Liz Truss in No10 Downing Street. 10 Downing Street. Picture by Simon Dawson / No 10 Downing Street",
+  "src": "portraits/6a6638c830cb.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Keir_Starmer": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_Portrait_(cropped).jpg",
+  "file": "File:Prime_Minister_Keir_Starmer_Portrait_(cropped).jpg",
+  "artist": "Prime Minister's Office",
+  "license": "OGL 3",
+  "what": "05/07/2024. London, United Kingdom. The Prime Minister Sir Keir Starmer's official portraits upon his official appointment by His Majesty The King. Picture by Simon Dawson/ No 10 Downing Street",
+  "src": "portraits/8170b93347aa.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Andy_Burnham": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Andy_Burnham_portrait_(cropped).jpg",
+  "file": "File:Prime_Minister_Andy_Burnham_portrait_(cropped).jpg",
+  "artist": "Prime Minister's Office",
+  "license": "OGL 3",
+  "what": "22/07/2026. London, United Kingdom. Prime Minister Andy Burnham Official Portrait. 10 Downing Street. Picture by Alecsandra Dragoi / No 10 Downing Street",
+  "src": "portraits/ee62a29b40e6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Napoleon": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+  "file": "File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+  "artist": "Jacques-Louis David",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/811c7ce75d2b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Napoleon_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Alexandre_Cabanel_002.jpg",
+  "file": "File:Alexandre_Cabanel_002.jpg",
+  "artist": "Alexandre Cabanel",
+  "license": "Public domain",
+  "what": "The life-size state portrait was completed by Alexandre Cabanel at the behest of the emperor himself. Napoleon III is seen standing, wearing haute couture instead of a military uniform: a black dinner",
+  "src": "portraits/a7a8a19a6e2e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_the_Bald": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_nationale_de_France_-_Bible_de_Vivien_Ms._Latin_1_folio_423r_d%C3%A9tail_Le_comte_Vivien_offre_le_manuscrit_de_la_Bible_faite_%C3%A0_l%27abbaye_de_Saint-Martin_de_Tours_%C3%A0_Charles_le_Chauve.jpg",
+  "file": "File:Bibliothèque_nationale_de_France_-_Bible_de_Vivien_Ms._Latin_1_folio_423r_détail_Le_comte_Vivien_offre_le_manuscrit_de_la_Bible_faite_à_l'abbaye_de_Saint-Martin_de_Tours_à_Charles_le_Chauve.jpg",
+  "artist": "Comte Vivien - Moines de l'abbaye Saint-Martin de Tours, vers 850",
+  "license": "Public domain",
+  "what": "Bibliothèque nationale de France - Bible de Vivien Ms. Latin 1 folio 423r détail Le comte Vivien offre le manuscrit de la Bible faite à l'abbaye de Saint-Martin de Tours à Charles le Chauve",
+  "src": "portraits/4964da4a552e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Pepin_II_of_Aquitaine": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Denier_-_Pepin_II_-_Toulouse_mint.png",
+  "file": "File:Denier_-_Pepin_II_-_Toulouse_mint.png",
+  "artist": "https://gallica.bnf.fr/",
+  "license": "CC BY-SA 4.0",
+  "what": "Minted from 845 to 848",
+  "src": "portraits/372c3fd68d63.png"
+ },
+ "https://en.wikipedia.org/wiki/Charles_the_Child": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Denier_-_Charles_the_Bald_-_Melle_Mint.png",
+  "file": "File:Denier_-_Charles_the_Bald_-_Melle_Mint.png",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY-SA 4.0",
+  "what": "Carolingian. Charles the Bald or Charles the Simple Immobilized Type Denier ND (860-925) MS61 NGC, Melle mint",
+  "src": "portraits/7a82bedab9b1.png"
+ },
+ "https://en.wikipedia.org/wiki/Louis_the_German": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ludwig_der_Deutsche.jpg",
+  "file": "File:Ludwig_der_Deutsche.jpg",
+  "artist": "",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/bd5ab81b6896.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Carloman%2C_son_of_Charles_the_Bald": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Carloman_(son_of_Charles_the_bald)_during_his_rebellion.jpg",
+  "file": "File:Carloman_(son_of_Charles_the_bald)_during_his_rebellion.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY-SA 4.0",
+  "what": "Folio 229 of the illuminated manuscript Royal MS 16 G VI in the British Library, a copy of the Grandes Chroniques de France. In 870, Carloman rebelled (perhaps claimed kingship?) against his father an",
+  "src": "portraits/c712d0defdc2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_the_Stammerer": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Denier_sous_Louis_II_dit_le_B%C3%A8gue.jpg",
+  "file": "File:Denier_sous_Louis_II_dit_le_Bègue.jpg",
+  "artist": "cgb.fr",
+  "license": "CC BY-SA 3.0",
+  "what": "Nom de l'atelier/ville : Visé Métal : argent Diamètre : 18mm Axe des coins : 1h. Poids : 0,96g. Degré de rareté : R3 Titulature avers : + HVDOVVICVS PEX, (légende commençant à 9 heures). Description a",
+  "src": "portraits/12b547e01477.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_III_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Basilique_de_Saint-Denis_@_Saint-Denis_(cropped).jpg",
+  "file": "File:Basilique_de_Saint-Denis_@_Saint-Denis_(cropped).jpg",
+  "artist": "Guilhem Vellut from Paris, France",
+  "license": "CC BY 2.0",
+  "what": "Basilique de Saint-Denis @ Saint-Denis",
+  "src": "portraits/9867a2068757.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Carloman_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Basilica_di_saint_Denis_Carlomanno_II_di_Francia_(rotated).jpeg",
+  "file": "File:Basilica_di_saint_Denis_Carlomanno_II_di_Francia_(rotated).jpeg",
+  "artist": "Sailko",
+  "license": "CC BY 2.5",
+  "what": "Basilica_di_saint_Denis Carlomanno_II_di_Francia Paris",
+  "src": "portraits/a990f332cd77.jpeg"
+ },
+ "https://en.wikipedia.org/wiki/Boso_of_Provence": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_Boson_of_Provence.JPG",
+  "file": "File:King_Boson_of_Provence.JPG",
+  "artist": "",
+  "license": "CC BY-SA 3.0",
+  "what": "",
+  "src": "portraits/4ddea7566a09.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_the_Fat": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sceau_de_Charles_le_gros.jpg",
+  "file": "File:Sceau_de_Charles_le_gros.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Sceau de Charles III le gros, IXème siècle. Bayerisches Nationalmuseum, Munich.",
+  "src": "portraits/2fb359493a0a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Odo_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coronation_of_Odo.png",
+  "file": "File:Coronation_of_Odo.png",
+  "artist": "Makers of the 13th-century Grandes Chroniques de France",
+  "license": "Public domain",
+  "what": "Coronation of Odo of Paris, King of West Francia, from the 13th-century Grandes Chroniques de France (higher quality)",
+  "src": "portraits/05d65a5c9171.png"
+ },
+ "https://en.wikipedia.org/wiki/Guy_III_of_Spoleto": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Guido_di_Spoleto.png",
+  "file": "File:Guido_di_Spoleto.png",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Guy of Spoleto, Wido imperator, from BnF lat. 5411, the Chronicon Casauriense.",
+  "src": "portraits/f19d2a768237.png"
+ },
+ "https://en.wikipedia.org/wiki/Charles_the_Simple": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Denier_sous_Charles_III_le_Simple.jpg",
+  "file": "File:Denier_sous_Charles_III_le_Simple.jpg",
+  "artist": "cgb.fr",
+  "license": "CC BY-SA 3.0",
+  "what": "Nom de l'atelier/ville : Bourges Métal : argent Diamètre : 20,5mm Axe des coins : 6h. Poids : 1,67g. Titulature avers : + CARLVS INP AVC. Description avers : Croix. Traduction avers : (Charles, empere",
+  "src": "portraits/5d381104a294.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Robert_I_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Robert_Ier_roi_des_Francs.jpg",
+  "file": "File:Robert_Ier_roi_des_Francs.jpg",
+  "artist": "AnonymousUnknown author",
+  "license": "Public domain",
+  "what": "Robert Ier, roi des Francs, représenté en médaillon dans un arbre généalogique (détail d'une enluminure du XIVe siècle).",
+  "src": "portraits/0316e795a8de.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Rudolph_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:King_Rudolph_of_France.jpg",
+  "file": "File:King_Rudolph_of_France.jpg",
+  "artist": "Grandes Chroniques de France",
+  "license": "CC0",
+  "what": "King Rudolph of France",
+  "src": "portraits/ac56c544bfb2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_IV_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Monnaie_-_Tr%C3%A9sor_de_F%C3%A9camp,_Louis_IV_(936-954),_denier,_Chinon_-_btv1b11306996m_(transparent_version).png",
+  "file": "File:Monnaie_-_Trésor_de_Fécamp,_Louis_IV_(936-954),_denier,_Chinon_-_btv1b11306996m_(transparent_version).png",
+  "artist": "Louis IV (0921-0954 ; roi des Francs). Autorité émettrice de monnaie Chinon (France ; atelier monétaire). Atelier monéta",
+  "license": "Public domain",
+  "what": "Appartient à l’ensemble documentaire : MonnFeo Langue : latin",
+  "src": "portraits/0f69e424a4be.png"
+ },
+ "https://en.wikipedia.org/wiki/Lothair_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:T%C3%AAte_de_la_statue_du_roi_Lothaire_fab_en_1140.JPG",
+  "file": "File:Tête_de_la_statue_du_roi_Lothaire_fab_en_1140.JPG",
+  "artist": "G.Garitan",
+  "license": "CC BY-SA 4.0",
+  "what": "tête du roi sculptée au XIIe siècle.",
+  "src": "portraits/bf62bb6edc01.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles%2C_Duke_of_Lower_Lorraine": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Denier_Struck_at_Laon_by_Charles_of_Lorraine_as_King_of_France,_987%E2%80%93990.png",
+  "file": "File:Denier_Struck_at_Laon_by_Charles_of_Lorraine_as_King_of_France,_987–990.png",
+  "artist": "https://fr.numista.com/people/bretagne",
+  "license": "Public domain",
+  "what": "Minted during his second elevation as anti-king against Hugh Capet (pages 61 to 66)",
+  "src": "portraits/da2abf4713af.png"
+ },
+ "https://en.wikipedia.org/wiki/Louis_V_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis_V_of_France_in_the_Bibliotheque.jpg",
+  "file": "File:Louis_V_of_France_in_the_Bibliotheque.jpg",
+  "artist": "AnonymousUnknown author",
+  "license": "Public domain",
+  "what": "Louis V of France in the Bibliotheque.",
+  "src": "portraits/f9d05802650b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Hugh_Capet": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:SceauHuguesCapet_(cropped).PNG",
+  "file": "File:SceauHuguesCapet_(cropped).PNG",
+  "artist": "LeThéodorus",
+  "license": "CC BY-SA 3.0",
+  "what": "Sceau d'Hugues Capet autrefois fixé sur un diplôme du roi en faveur de Saint-Philibert de Tournus, relevé par Jean Mabillon en 1681 et publié dans son œuvre, De re diplomatica.",
+  "src": "portraits/ea6860f92ea3.png"
+ },
+ "https://en.wikipedia.org/wiki/Robert_II_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Robert_II_the_pious,_denier_-_Laon.png",
+  "file": "File:Robert_II_the_pious,_denier_-_Laon.png",
+  "artist": "Odysseus numismatique",
+  "license": "Public domain",
+  "what": "ROB FRAN REX (unreadable) Corronated bust of Robert II facing",
+  "src": "portraits/8a8a36bae3d4.png"
+ },
+ "https://en.wikipedia.org/wiki/Hugh_of_France_%28son_of_Robert_II%29": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Denier_de_Hugues_(II)_de_France,_fils_de_Robert_II_le_pieux.png",
+  "file": "File:Denier_de_Hugues_(II)_de_France,_fils_de_Robert_II_le_pieux.png",
+  "artist": "Sneakier",
+  "license": "CC BY 4.0",
+  "what": "transparent version",
+  "src": "portraits/72d56bfac520.png"
+ },
+ "https://en.wikipedia.org/wiki/Henry_I_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sceau_du_roi_Henri_Ier.jpg",
+  "file": "File:Sceau_du_roi_Henri_Ier.jpg",
+  "artist": "Natalis de Wailly",
+  "license": "Public domain",
+  "what": "Seal of king Henry I.",
+  "src": "portraits/858671c2d879.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_I_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sceau_du_roi_Philippe_Ier.jpg",
+  "file": "File:Sceau_du_roi_Philippe_Ier.jpg",
+  "artist": "Natalis de Wailly",
+  "license": "Public domain",
+  "what": "Seal of king Philip I.",
+  "src": "portraits/f5846da5454d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_VI_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis_VI_of_France.jpg",
+  "file": "File:Louis_VI_of_France.jpg",
+  "artist": "Natalis de Wailly (1805-1886)",
+  "license": "Public domain",
+  "what": "Seal of Louis VI of France.",
+  "src": "portraits/16fefa13d6cf.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_of_France_%281116%E2%80%931131%29": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Philip_of_France_(1131).jpg",
+  "file": "File:Philip_of_France_(1131).jpg",
+  "artist": "Chroniques de Saint-Denis",
+  "license": "Public domain",
+  "what": "The young king Philip of France (1116–1131), son of King Louis VI the Fat, being killed by a boar. (British Library, Royal 16 G VI f. 309)",
+  "src": "portraits/3a1269b62f31.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_VII_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis_7.jpg",
+  "file": "File:Louis_7.jpg",
+  "artist": "Natalis de Wailly (1805-1886)",
+  "license": "Public domain",
+  "what": "Seal of Louis VII of France.",
+  "src": "portraits/4fa329bdcb70.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_II_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sceau_de_Philippe_Auguste._-_Archives_Nationales_-_SC-D157.jpg",
+  "file": "File:Sceau_de_Philippe_Auguste._-_Archives_Nationales_-_SC-D157.jpg",
+  "artist": "",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/f016b36f5f20.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_VIII_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis8.jpg",
+  "file": "File:Louis8.jpg",
+  "artist": "Natalis de Wailly",
+  "license": "Public domain",
+  "what": "Seal of Louis VII of France.",
+  "src": "portraits/a75e6a7bc145.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_IX_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Saintlouis_(cropped).jpg",
+  "file": "File:Saintlouis_(cropped).jpg",
+  "artist": "AnonymousUnknown author",
+  "license": "Public domain",
+  "what": "Saint Louis",
+  "src": "portraits/581a53cef14b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_III_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Philip_III_of_France.jpg",
+  "file": "File:Philip_III_of_France.jpg",
+  "artist": "AnonymousUnknown author",
+  "license": "CC BY-SA 3.0",
+  "what": "Philip III of France",
+  "src": "portraits/6aa5379dabf4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_IV_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Philip_IV_of_France_1285-1314.jpg",
+  "file": "File:Philip_IV_of_France_1285-1314.jpg",
+  "artist": "Anonymous, original uploader https://en.wikipedia.org/wiki/User:Michaelsanders",
+  "license": "Public domain",
+  "what": "Phillip IV of france in a contemporary manuscript,Paris, Bibliothèque nationale de France, MS lat. 8504",
+  "src": "portraits/d395ffa71a95.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_X_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ludv%C3%ADk_X.png",
+  "file": "File:Ludvík_X.png",
+  "artist": "AnonymousUnknown author",
+  "license": "Public domain",
+  "what": "Miniature depiction of Louis X from the Life of Saint Louis, c. 1330–1340",
+  "src": "portraits/cc8c795240f1.png"
+ },
+ "https://en.wikipedia.org/wiki/John_I_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:JeanIposthume.JPG",
+  "file": "File:JeanIposthume.JPG",
+  "artist": "Phidelorme",
+  "license": "CC BY-SA 4.0",
+  "what": "Gisant du roi Jean Ier le Posthume, à la basilique de Saint-Denis",
+  "src": "portraits/29a2bd79b744.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_V_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sacre_Philippe5_France_01_(cropped).jpg",
+  "file": "File:Sacre_Philippe5_France_01_(cropped).jpg",
+  "artist": "Grandes Chroniques de France",
+  "license": "Public domain",
+  "what": "Coronation of Philip V of France. (Bibliothèque nationale de France)",
+  "src": "portraits/f7f5a8e0fae5.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_IV_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coronation_of_Charles_IV_the_Fair_(cropped).png",
+  "file": "File:Coronation_of_Charles_IV_the_Fair_(cropped).png",
+  "artist": "Unknown 14th-c. French artist",
+  "license": "Public domain",
+  "what": "Couronnement de Charles IV le Bel",
+  "src": "portraits/6ebe79dd6c10.png"
+ },
+ "https://en.wikipedia.org/wiki/Philip_VI_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Phil6france.jpg",
+  "file": "File:Phil6france.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Philippe VI de Valois, détail de la miniature Le procès de Robert d'Artois (vers 1336), Bibliothèque nationale de France, manuscrit Français 18437, folio 2 [1].",
+  "src": "portraits/ac5138e25baa.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_II_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jean_II_Le_Bon_-_BnF_-_Mus%C3%A9e_du_Louvre_Peinures_RF_2490.jpg",
+  "file": "File:Jean_II_Le_Bon_-_BnF_-_Musée_du_Louvre_Peinures_RF_2490.jpg",
+  "artist": "anonymous",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/de9d08a9dcac.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_V_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Saint-Denis_(93),_basilique,_gisant_de_Charles_V_sculpt%C3%A9_lorsqu%27il_avait_27_ans_2.jpg",
+  "file": "File:Saint-Denis_(93),_basilique,_gisant_de_Charles_V_sculpté_lorsqu'il_avait_27_ans_2.jpg",
+  "artist": "P.poschadel",
+  "license": "CC BY-SA 3.0",
+  "what": "Recumbent of Charles V (1364) carved by André Beauneveu at his request when he was 27 years old.",
+  "src": "portraits/6543255ab0fb.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_VI_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Charles_VI_de_France_-_Dialogues_de_Pierre_Salmon_-_Bib_de_Gen%C3%A8ve_MsFr165f4.jpg",
+  "file": "File:Charles_VI_de_France_-_Dialogues_de_Pierre_Salmon_-_Bib_de_Genève_MsFr165f4.jpg",
+  "artist": "Attributed to Mazarine Master",
+  "license": "Public domain",
+  "what": "Carlo VI di Francia",
+  "src": "portraits/2f110f98fbd9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Henry_VI_of_England": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Henry_VI_of_England,_Shrewsbury_book.jpg",
+  "file": "File:Henry_VI_of_England,_Shrewsbury_book.jpg",
+  "artist": "Poems and Romances (Shrewsbury book), illuminated by the MASTER OF JOHN TALBOT",
+  "license": "Public domain",
+  "what": "Illuminated miniature of Henry VI of England",
+  "src": "portraits/e5f0c9ee49ad.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_VII_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:KarlVII.jpg",
+  "file": "File:KarlVII.jpg",
+  "artist": "",
+  "license": "Public domain",
+  "what": "Charles VII of France",
+  "src": "portraits/b917171b670a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_XI": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis_XI_(1423-1483).jpg",
+  "file": "File:Louis_XI_(1423-1483).jpg",
+  "artist": "Jacob de Litemont",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/69bdb9fe5e8e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_VIII_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_King_Charles_VIII_of_France_(1470%E2%80%931498),_by_anonymous_artist,_16th_century_(cropped)_2.jpg",
+  "file": "File:Portrait_of_King_Charles_VIII_of_France_(1470–1498),_by_anonymous_artist,_16th_century_(cropped)_2.jpg",
+  "artist": "anonymous / After Jean Perréal",
+  "license": "Public domain",
+  "what": "Portrait of King Charles VIII of France (1470–1498), wearing the Collar of the Order of Saint Michael",
+  "src": "portraits/a634b119db9b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_XII": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ludwig_XII._von_Frankreich.jpg",
+  "file": "File:Ludwig_XII._von_Frankreich.jpg",
+  "artist": "Workshop of Jean Perréal",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/a3d93dd74367.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Francis_I_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ier_Louvre.jpg",
+  "file": "File:François_Ier_Louvre.jpg",
+  "artist": "Jean Clouet",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/2cd6d482a469.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Henry_II_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Henry_II_of_France-Fran%C3%A7ois_Clouet_(altered).jpg",
+  "file": "File:Henry_II_of_France-François_Clouet_(altered).jpg",
+  "artist": "Workshop of François Clouet",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/09b206cff2d5.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Francis_II_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_du_roi_de_France_Fran%C3%A7ois_II.jpg",
+  "file": "File:Portrait_du_roi_de_France_François_II.jpg",
+  "artist": "Attributed to François Clouet",
+  "license": "Public domain",
+  "what": "Portrait of Charles IX, king of France, oil on oak panel by François Clouet.",
+  "src": "portraits/30e1bb517535.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_IX_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_King_Charles_IX_of_France_(1550%E2%80%931574),_by_After_Fran%C3%A7ois_Clouet.jpg",
+  "file": "File:Portrait_of_King_Charles_IX_of_France_(1550–1574),_by_After_François_Clouet.jpg",
+  "artist": "After François Clouet",
+  "license": "Public domain",
+  "what": "Portrait of Charles IX of France (1550-1574)label QS:Len,\"Portrait of Charles IX of France (1550-1574)\"label QS:Lde,\"Porträt Karls IX. von Frankreich\"label QS:Lfr,\"Portrait de Charles IX de France\"",
+  "src": "portraits/8d39168f2155.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Henry_III_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Quesnel_Henry_III_of_France_in_Polish_hat.jpg",
+  "file": "File:Quesnel_Henry_III_of_France_in_Polish_hat.jpg",
+  "artist": "Attributed to Étienne Dumonstier",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/2b1ba381c68f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles%2C_Cardinal_de_Bourbon_%28born_1523%29": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Beauregard_-_Cardinal_Charles_de_Bourbon_(1523-1590).jpg",
+  "file": "File:Château_de_Beauregard_-_Cardinal_Charles_de_Bourbon_(1523-1590).jpg",
+  "artist": "Unknown authorUnknown author (French art)",
+  "license": "Public domain",
+  "what": "Porträt des Kardinals Charles de Bourbon, als \"Karl X.\" König von Frankreich unter der Katholischen Liga",
+  "src": "portraits/0242191e8dd0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Henry_IV_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Frans_Pourbus_the_Younger_(Antwerp_1569_-_Paris_1622)_-_Henri_IV,_King_of_France_(1553-1610)_-_RCIN_402972_-_Royal_Collection.jpg",
+  "file": "File:Frans_Pourbus_the_Younger_(Antwerp_1569_-_Paris_1622)_-_Henri_IV,_King_of_France_(1553-1610)_-_RCIN_402972_-_Royal_Collection.jpg",
+  "artist": "Frans Pourbus the Younger",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/ac4359a4f303.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_XIII": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Luis_XIII,_rey_de_Francia_(Philippe_de_Champaigne).jpg",
+  "file": "File:Luis_XIII,_rey_de_Francia_(Philippe_de_Champaigne).jpg",
+  "artist": "Philippe de Champaigne",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/74f87fb0ffde.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_XIV": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis_XIV_of_France.jpg",
+  "file": "File:Louis_XIV_of_France.jpg",
+  "artist": "Hyacinthe Rigaud",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/2418b0169b32.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_XV": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis_XV,_King_of_France_(1710-1774)_edited_2.jpg",
+  "file": "File:Louis_XV,_King_of_France_(1710-1774)_edited_2.jpg",
+  "artist": "Workshop of Louis-Michel van Loo",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/614293a26946.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_XVI": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Antoine-Fran%C3%A7ois_Callet_-_Louis_XVI,_roi_de_France_et_de_Navarre_(1754-1793),_rev%C3%AAtu_du_grand_costume_royal_en_1779_-_Google_Art_Project.jpg",
+  "file": "File:Antoine-François_Callet_-_Louis_XVI,_roi_de_France_et_de_Navarre_(1754-1793),_revêtu_du_grand_costume_royal_en_1779_-_Google_Art_Project.jpg",
+  "artist": "Antoine-François Callet",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/9bd72de08771.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_XVII": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis_Charles_of_France5.jpg",
+  "file": "File:Louis_Charles_of_France5.jpg",
+  "artist": "Alexander Kucharsky",
+  "license": "Public domain",
+  "what": "Portrait of Louis XVII of France (1785-1795), son of Louis XVI of France (1754-1793).",
+  "src": "portraits/9578baee9680.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Napoleon_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Le_duc_de_Reichstadt.jpg",
+  "file": "File:Le_duc_de_Reichstadt.jpg",
+  "artist": "Leopold Bucher",
+  "license": "Public domain",
+  "what": "Napoleon II, also known as Franz, Duke of Reichstadt",
+  "src": "portraits/1e7efd9260f0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_XVIII": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:G%C3%A9rard_-_Louis_XVIII_of_France_in_Coronation_Robes.jpg",
+  "file": "File:Gérard_-_Louis_XVIII_of_France_in_Coronation_Robes.jpg",
+  "artist": "François Gérard",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/44fadb328a0a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_X_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Carlos_X_de_Francia_(Fran%C3%A7ois_G%C3%A9rard).jpg",
+  "file": "File:Carlos_X_de_Francia_(François_Gérard).jpg",
+  "artist": "François Gérard",
+  "license": "Public domain",
+  "what": "Coronation portrait of Charles X, by François Gérard, 1825",
+  "src": "portraits/d15a90537629.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_XIX": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis-Antoine,_Duke_of_Angouleme_-_Lawrence_1825.jpg",
+  "file": "File:Louis-Antoine,_Duke_of_Angouleme_-_Lawrence_1825.jpg",
+  "artist": "Thomas Lawrence",
+  "license": "Public domain",
+  "what": "Portrait of Louis Antoine, Duke of Angoulême (1775-1844), husband of Marie Thérèse of France (1778-1851).",
+  "src": "portraits/11049179cfe6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Henry_V_of_France": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%C3%89tienne_Neurdein_-_Comte_de_Chambord_(chiffre_de_trois_quarts_ca_1870).jpg",
+  "file": "File:Étienne_Neurdein_-_Comte_de_Chambord_(chiffre_de_trois_quarts_ca_1870).jpg",
+  "artist": "Étienne Neurdein",
+  "license": "Public domain",
+  "what": "Henri Count of Chambord.",
+  "src": "portraits/b82dbab2dbd0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_Philippe_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:1841_portrait_painting_of_Louis_Philippe_I_(King_of_the_French)_by_Winterhalter.jpg",
+  "file": "File:1841_portrait_painting_of_Louis_Philippe_I_(King_of_the_French)_by_Winterhalter.jpg",
+  "artist": "Franz Xaver Winterhalter",
+  "license": "Public domain",
+  "what": "Louis-Philippe, King of the French from 1830 to 1848 (July Monarchy)",
+  "src": "portraits/a7ad4efd8f39.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis_Philippe_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portret_van_Louis_Philippe_Albert_d%27Orl%C3%A9ans,_Comte_de_Paris,_RP-F-F01142-BP_(2).jpg",
+  "file": "File:Portret_van_Louis_Philippe_Albert_d'Orléans,_Comte_de_Paris,_RP-F-F01142-BP_(2).jpg",
+  "artist": "Rijksmuseum",
+  "license": "CC0",
+  "what": "IdentificatieTitel(s): Portret van Louis Philippe Albert d'Orléans, Comte de ParisObjecttype: foto albumblad Objectnummer: RP-F-F01142-BPOmschrijving: Onderdeel van Album van een Franse amateur met fo",
+  "src": "portraits/ef051c2c8375.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Louis-Jules_Trochu": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis_Jules_Trochu.jpg",
+  "file": "File:Louis_Jules_Trochu.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Louis Jules Trochu, Marchal of France",
+  "src": "portraits/837db78f1316.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Adolphe_Thiers": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Adolphe_Thiers_Nadar_2.JPG",
+  "file": "File:Adolphe_Thiers_Nadar_2.JPG",
+  "artist": "Nadar",
+  "license": "Public domain",
+  "what": "Portrait of Adolphe Thiers (1797-1877)",
+  "src": "portraits/3e183e2a5c43.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Patrice_de_MacMahon": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Patrice_de_MacMahon_Photograph_(cropped)(2).jpg",
+  "file": "File:Patrice_de_MacMahon_Photograph_(cropped)(2).jpg",
+  "artist": "Mathieu Deroche",
+  "license": "Public domain",
+  "what": "French soldier and statesman Patrice de Mac-Mahon, duc de Magenta (1808 - 1893), circa 1890. Mac-Mahon, who was of Irish descent, was the first president of the Third Republic of France from 1875 to 1",
+  "src": "portraits/06f384c7ac1e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jules_Gr%C3%A9vy": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_Jules_Gr%C3%A9vy_(cropped)(3).jpg",
+  "file": "File:Portrait_Jules_Grévy_(cropped)(3).jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Cropped portrait of French President, Jules Grévy.",
+  "src": "portraits/e2a5c0eb7f08.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Sadi_Carnot_(statesman)": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_de_Sadi_Carnot_(cropped).jpg",
+  "file": "File:Portrait_officiel_de_Sadi_Carnot_(cropped).jpg",
+  "artist": "",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/9828f22d8025.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_Dupuy": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Charles_Dupuy,_French_Prime_minister.jpg",
+  "file": "File:Charles_Dupuy,_French_Prime_minister.jpg",
+  "artist": "",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/d4dc98e8cffd.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jean_Casimir-Perier": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jean_Casimir-Perier(1847-1907)_(cropped)_(b)(2).jpg",
+  "file": "File:Jean_Casimir-Perier(1847-1907)_(cropped)_(b)(2).jpg",
+  "artist": "Nadar",
+  "license": "Public domain",
+  "what": "Jean Casimir-Perier (1847-1907)",
+  "src": "portraits/de495d72be59.jpg"
+ },
+ "https://en.wikipedia.org/wiki/F%C3%A9lix_Faure": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:President_F%C3%A9lix_Faure_(cropped)_(2).jpg",
+  "file": "File:President_Félix_Faure_(cropped)_(2).jpg",
+  "artist": "Attributed to Nadar",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/b657c3c2e94a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/%C3%89mile_Loubet": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%C3%89mile_Loubet_by_Paul_Nadar_c1900_(cropped)(2).jpg",
+  "file": "File:Émile_Loubet_by_Paul_Nadar_c1900_(cropped)(2).jpg",
+  "artist": "Paul Nadar",
+  "license": "Public domain",
+  "what": "Photogravure of Émile Loubet",
+  "src": "portraits/65d61ef403f5.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Armand_Falli%C3%A8res": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Armand_Falli%C3%A8res_Paris_(cropped).jpg",
+  "file": "File:Armand_Fallières_Paris_(cropped).jpg",
+  "artist": "AnonymousUnknown author (Keystone France)",
+  "license": "Public domain",
+  "what": "Armand Fallières in Paris",
+  "src": "portraits/06727e9fba18.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Raymond_Poincar%C3%A9": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Raymond_Poincar%C3%A9_officiel_(cropped).jpg",
+  "file": "File:Raymond_Poincaré_officiel_(cropped).jpg",
+  "artist": "Braun",
+  "license": "Public domain",
+  "what": "signed official portrait of Raymond Poincaré (1860-1934), president of the French Republic (1913-1920)",
+  "src": "portraits/90feb7672c8e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Alexandre_Millerand": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Alexandre_Millerand_(cropped).jpg",
+  "file": "File:Alexandre_Millerand_(cropped).jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Alexandre Millerand",
+  "src": "portraits/c47bd4dabbff.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Paul_Deschanel": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_P._Deschanel.jpg",
+  "file": "File:Portrait_officiel_P._Deschanel.jpg",
+  "artist": "AnonymousUnknown author",
+  "license": "Public domain",
+  "what": "Portrait officiel du président de la République française Paul Deschanel.",
+  "src": "portraits/a61aff416669.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Fran%C3%A7ois-Marsal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Fr%C3%A9d%C3%A9ric_Fran%C3%A7ois-Marsal_1920_(1).jpg",
+  "file": "File:Frédéric_François-Marsal_1920_(1).jpg",
+  "artist": "Agence de presse Meurisse",
+  "license": "Public domain",
+  "what": "French statesman Frédéric François-Marsal (1874-1958) as Minister of Finance in 1920.",
+  "src": "portraits/4a0f6ee55179.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Gaston_Doumergue": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gaston_Doumergue_1924_crop.jpg",
+  "file": "File:Gaston_Doumergue_1924_crop.jpg",
+  "artist": "Agence de presse Meurisse",
+  "license": "Public domain",
+  "what": "French President Gaston Doumergue (1863-1937) as Grand Maître de la Légion d'Honneur in 1924.",
+  "src": "portraits/937bb46ce285.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Paul_Doumer": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Paul-Doumer_(cropped).jpg",
+  "file": "File:Paul-Doumer_(cropped).jpg",
+  "artist": "Anonymous, National Library of France",
+  "license": "Public domain",
+  "what": "Portrait of Paul Doumer at the Élysée Palace.",
+  "src": "portraits/3099654dbd14.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Albert_Lebrun": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Albert_Lebrun_1932_(2)_(cropped_2).jpg",
+  "file": "File:Albert_Lebrun_1932_(2)_(cropped_2).jpg",
+  "artist": "Agence de presse Meurisse",
+  "license": "Public domain",
+  "what": "French statesman Albert Lebrun (1871-1950).",
+  "src": "portraits/02a7ab4c2891.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Georges_Bidault": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Georges_Bidault.jpg",
+  "file": "File:Georges_Bidault.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY-SA 3.0 nl",
+  "what": "Georges Bidault",
+  "src": "portraits/60c59b534684.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Vincent_Auriol": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_Vincent_Auriol.jpg",
+  "file": "File:Portrait_officiel_Vincent_Auriol.jpg",
+  "artist": "AnonymousUnknown author (Studio Harcourt)",
+  "license": "Public domain",
+  "what": "Portrait officiel du président de la République française (1947-1954) Vincent Auriol.",
+  "src": "portraits/adcd515ae3cf.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ren%C3%A9_Coty": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ren%C3%A9_Coty_-_1954.jpg",
+  "file": "File:René_Coty_-_1954.jpg",
+  "artist": "SyntaxTerror",
+  "license": "CC0",
+  "what": "René Coty en 1954.",
+  "src": "portraits/01f4744be994.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Charles_de_Gaulle": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:De_Gaulle-OWI_(cropped)_(c)(2).jpg",
+  "file": "File:De_Gaulle-OWI_(cropped)_(c)(2).jpg",
+  "artist": "Office of War Information, Overseas Picture Division. [1] The image prefix (LC-USW3) at the Library of Congress image pa",
+  "license": "Public domain",
+  "what": "A WWII photo portrait of General Charles de Gaulle of the Free French Forces and first president of the Fifth Republic serving from 1959 to 1969. (Image cropped by Emiya1980 using https://www.befunky.",
+  "src": "portraits/43eee712ad9a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Georges_Pompidou": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Georges_Pompidou_and_Antoine_Pinay_1969_(cropped)_2.jpg",
+  "file": "File:Georges_Pompidou_and_Antoine_Pinay_1969_(cropped)_2.jpg",
+  "artist": "Farabola",
+  "license": "Public domain",
+  "what": "FOTOGRAFIA PRESS PHOTO VINTAGE 1969 ANTOINE PINAY CON GEORGES POMPIDOU, PARIGI",
+  "src": "portraits/efc58cb874a3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Alain_Poher": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Poher_1980s_(cropped).jpg",
+  "file": "File:Poher_1980s_(cropped).jpg",
+  "artist": "European Parliament",
+  "license": "European Parliament",
+  "what": "Portrait d'Alain Poher dans les années 1980.",
+  "src": "portraits/84a0b57294b9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Val%C3%A9ry_Giscard_d%27Estaing": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Val%C3%A9ry_Giscard_d%27Estaing_(1975).jpg",
+  "file": "File:Valéry_Giscard_d'Estaing_(1975).jpg",
+  "artist": "Christian Lambiotte",
+  "license": "CC BY 4.0",
+  "what": "Valéry Giscard d'Estaing, President of the French Republic",
+  "src": "portraits/be857556a331.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Mitterrand": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:President_Fran%C3%A7ois_Mitterrand_in_1983_(cropped).jpg",
+  "file": "File:President_François_Mitterrand_in_1983_(cropped).jpg",
+  "artist": "Comet Photo AG (Zürich)",
+  "license": "CC BY-SA 4.0",
+  "what": "François Mitterand, State visit in Switzerland, 1983",
+  "src": "portraits/ca6b7e8723ca.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jacques_Chirac": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jacques_Chirac_(1997)_(cropped).jpg",
+  "file": "File:Jacques_Chirac_(1997)_(cropped).jpg",
+  "artist": "Christian Lambiotte",
+  "license": "CC BY 4.0",
+  "what": "Portrait of Jacques Chirac (1932–2019)",
+  "src": "portraits/98209c451b64.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Nicolas_Sarkozy": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Nicolas_Sarkozy_in_2010.jpg",
+  "file": "File:Nicolas_Sarkozy_in_2010.jpg",
+  "artist": "European People's Party",
+  "license": "CC BY 2.0",
+  "what": "EPP Summit October 2010",
+  "src": "portraits/ec808321a8b5.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Hollande": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Hollande_-_2017_(27869823159)_(cropped_2).jpg",
+  "file": "File:François_Hollande_-_2017_(27869823159)_(cropped_2).jpg",
+  "artist": "Web Summit",
+  "license": "CC BY 2.0",
+  "what": "François Hollande in 2017",
+  "src": "portraits/8583b9b2f73d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Emmanuel_Macron": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_2025_(cropped).jpg",
+  "file": "File:Emmanuel_Macron_2025_(cropped).jpg",
+  "artist": "Nebojša Tejić",
+  "license": "Public domain",
+  "what": "Foto: Nebojša Tejić / STA",
+  "src": "portraits/9d19d1cb6930.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Nicholas_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mikola_II_(cropped)-2.jpg",
+  "file": "File:Mikola_II_(cropped)-2.jpg",
+  "artist": "Unknown author (originally uploaded to Wikimedia Commons on 22 August 2012 by Peruanec)",
+  "license": "Public domain",
+  "what": "Photograph of Nicholas II. Image cropped and subjected to the following changes (decreased brightness, increased contrast, decreased highlights, increased shadowing) using Photo Editor at https://www.",
+  "src": "portraits/f1683f8b3070.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Vasily_II_of_Moscow": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Titulyarnik_-_Vasily_Vasiliyevich.jpg",
+  "file": "File:Titulyarnik_-_Vasily_Vasiliyevich.jpg",
+  "artist": "collective",
+  "license": "Public domain",
+  "what": "Василий Васильевич",
+  "src": "portraits/f17ee4e666d2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ivan_III_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ivan_III_of_Russia_3.jpg",
+  "file": "File:Ivan_III_of_Russia_3.jpg",
+  "artist": "",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/1385ed387ab8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Vasili_III_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Vasili_III_of_Russia.jpg",
+  "file": "File:Vasili_III_of_Russia.jpg",
+  "artist": "André Thévet",
+  "license": "Public domain",
+  "what": "Vasili III of Russia",
+  "src": "portraits/cbc4cb3f7541.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ivan_the_Terrible": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ivan_grozny_frame.jpg",
+  "file": "File:Ivan_grozny_frame.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Ivan IV. Portrety, gerby i pechati Bolshoi gosudarstvennoi knigi 1672 g. [Portraits, Coats of Arms and Official Seals in the Great State Book of 1672] (from ru:Царский титулярник) St. Petersburg: Izd-",
+  "src": "portraits/4968cf7a9fa4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Feodor_I_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Fedor_ioannovich01_reconstruction.jpg",
+  "file": "File:Fedor_ioannovich01_reconstruction.jpg",
+  "artist": "Shakko",
+  "license": "CC BY-SA 3.0",
+  "what": "Forensic facial reconstruction of tsar Feodor Ioannovich. Made by M.Gerasimov, 1963",
+  "src": "portraits/f923f6dfd940.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Irina_Godunova": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Irina_godunova03_reconstruction.jpg",
+  "file": "File:Irina_godunova03_reconstruction.jpg",
+  "artist": "Sergey Nikitin",
+  "license": "CC BY-SA 3.0",
+  "what": "Irina Godunova, Forensic facial reconstruction by S.A.Nikitin.",
+  "src": "portraits/48c890a0d3ac.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Boris_Godunov": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Boris_Godunov.jpg",
+  "file": "File:Boris_Godunov.jpg",
+  "artist": "",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/9142e07e081e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Feodor_II_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tsar_Fyodr_II.jpg",
+  "file": "File:Tsar_Fyodr_II.jpg",
+  "artist": "Неизвестный автор",
+  "license": "CC BY-SA 3.0",
+  "what": "Изображение царя Фёдора II (Годунова).",
+  "src": "portraits/17118f1e68e8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/False_Dmitry_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:False_Dmitry_I_portrait.png",
+  "file": "File:False_Dmitry_I_portrait.png",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "A portrait of the Russian tsar and impostor False Dmitry I made in Poland-Lithuania in the early 17th century",
+  "src": "portraits/38a7b9c583f5.png"
+ },
+ "https://en.wikipedia.org/wiki/Vasili_IV_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Vasily_shuysky.jpg",
+  "file": "File:Vasily_shuysky.jpg",
+  "artist": "Collective of Kremlin armory",
+  "license": "Public domain",
+  "what": "Tsar Vasili Shuysky. Miniature from 'Tsarsky titularnik', 1672. Василий Шуйский. Царь и Великий князь Василий Иоаннович Шуйский. Копия из \"Титулярника\" 17 века. Автор копии - В.Н. Нечаев, 1887",
+  "src": "portraits/8788c104e506.jpg"
+ },
+ "https://en.wikipedia.org/wiki/W%C5%82adys%C5%82aw_IV_Vasa": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Rubens_Wladyslaw_Vasa.jpg",
+  "file": "File:Rubens_Wladyslaw_Vasa.jpg",
+  "artist": "Peter Paul Rubens",
+  "license": "Public domain",
+  "what": "Pendant of Portrait of Sigismund III Vasa.",
+  "src": "portraits/66c2783b1c1e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Michael_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Michael-I-Romanov-Wedekind_(cropped).jpg",
+  "file": "File:Michael-I-Romanov-Wedekind_(cropped).jpg",
+  "artist": "Johann Heinrich Wedekind",
+  "license": "Public domain",
+  "what": "Michael I of Russia, the first tsar of the Romanov-Dynasty (1613 - 1645)",
+  "src": "portraits/8cd812651fba.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Alexis_I_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Alexis_I_of_Russia_(1670-1680s,_GIM).jpg",
+  "file": "File:Alexis_I_of_Russia_(1670-1680s,_GIM).jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Неизвестный русский художник второй половины 17 века. Школа Оружейной палаты. Портрет царя Алексея Михайловича. Конец 1670 - начало 1680 годов",
+  "src": "portraits/2bd645b4350f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Feodor_III_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Feodor_III_of_Russia.jpg",
+  "file": "File:Feodor_III_of_Russia.jpg",
+  "artist": "Unknown artistUnknown artist",
+  "license": "Public domain",
+  "what": "Feodor (Theodore) III Alexeevich of Russia (In Russian: Фёдор III Алексеевич) (June 9, 1661 - May 7, 1682)",
+  "src": "portraits/862ad1f2680a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ivan_V_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ivan_V_(Russian_museum).jpg",
+  "file": "File:Ivan_V_(Russian_museum).jpg",
+  "artist": "Attributed to Mikhail Choglokov",
+  "license": "Public domain",
+  "what": "Портрет царя Ивана V",
+  "src": "portraits/74ce74f1ab10.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Peter_the_Great": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Inconnu_d%27apr%C3%A8s_J.-M._Nattier,_Portrait_de_Pierre_Ier_(mus%C3%A9e_de_l%E2%80%99Ermitage).jpg",
+  "file": "File:Inconnu_d'après_J.-M._Nattier,_Portrait_de_Pierre_Ier_(musée_de_l’Ermitage).jpg",
+  "artist": "Attributed to Jean-Marc Nattier",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/1d139c0a504f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Catherine_I_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Catherine_I_of_Russia_by_Nattier.jpg",
+  "file": "File:Catherine_I_of_Russia_by_Nattier.jpg",
+  "artist": "Jean-Marc Nattier",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/88c233df3918.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Peter_II_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Emperor_Peter_II_Alexeyevich_-_Google_Cultural_Institute.jpg",
+  "file": "File:Portrait_of_Emperor_Peter_II_Alexeyevich_-_Google_Cultural_Institute.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/e4fe1ad03c0e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Anna_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Louis_Caravaque,_Portrait_of_Empress_Anna_Ioannovna_(1730).jpg",
+  "file": "File:Louis_Caravaque,_Portrait_of_Empress_Anna_Ioannovna_(1730).jpg",
+  "artist": "Louis Caravaque",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/a0e295562841.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ivan_VI_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ivan_VI_Antonovich_(Oranienbaum).jpg",
+  "file": "File:Ivan_VI_Antonovich_(Oranienbaum).jpg",
+  "artist": "anonymous / Unidentified painter",
+  "license": "Public domain",
+  "what": "Portrait of the Emperor of Russia Ivan VI Antonovich (1740-1764)",
+  "src": "portraits/7802181d9d39.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Elizabeth_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Elizabeth_of_Russia_by_V.Eriksen.jpg",
+  "file": "File:Elizabeth_of_Russia_by_V.Eriksen.jpg",
+  "artist": "Vigilius Eriksen",
+  "license": "Public domain",
+  "what": "«Портрет императрицы Елизаветы Петровны» 1757 Холст, масло ГМЗ Царское Село",
+  "src": "portraits/2315e8257d78.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Peter_III_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coronation_portrait_of_Peter_III_of_Russia_-1761.JPG",
+  "file": "File:Coronation_portrait_of_Peter_III_of_Russia_-1761.JPG",
+  "artist": "Lucas Conrad Pfandzelt",
+  "license": "Public domain",
+  "what": "Пфанцельт (Пфандцельт, Фанцельт), Лукас Конрад. Портрет Петра III. Германия, 1761 г.",
+  "src": "portraits/6683c5c84b41.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Catherine_the_Great": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Catherine_II_after_Roslin,_Rokotov_(1780s,_Kunsthistorisches_Museum).jpg",
+  "file": "File:Catherine_II_after_Roslin,_Rokotov_(1780s,_Kunsthistorisches_Museum).jpg",
+  "artist": "After Alexander Roslin",
+  "license": "Public domain",
+  "what": "Person depicted: Empress Catherine II of Russia, daughter of C.A. Anhalt-Zerb.",
+  "src": "portraits/c2d171a9153d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Paul_I_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Emperor_Paul_I_of_Russia.png",
+  "file": "File:Emperor_Paul_I_of_Russia.png",
+  "artist": "Vladimir Borovikovsky",
+  "license": "Public domain",
+  "what": "Emperor Paul I of Russia by Vladimir Borovikovsky",
+  "src": "portraits/008a54c3ba8c.png"
+ },
+ "https://en.wikipedia.org/wiki/Alexander_I_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Alexander_I_of_Russia_by_G.Dawe_(1826,_Peterhof)-crop.jpg",
+  "file": "File:Alexander_I_of_Russia_by_G.Dawe_(1826,_Peterhof)-crop.jpg",
+  "artist": "George Dawe",
+  "license": "Public domain",
+  "what": "Emperor (Tsar) Alexander I of Russia (1826, Peterhof)",
+  "src": "portraits/9e8464bdd12d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Nicholas_I_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Botman_-_Emperor_Nicholas_I_(cropped)_(b).jpg",
+  "file": "File:Botman_-_Emperor_Nicholas_I_(cropped)_(b).jpg",
+  "artist": "Georg von Bothmann",
+  "license": "Public domain",
+  "what": "Портрет императора Николая I",
+  "src": "portraits/8700c76f8616.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Alexander_II_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Zar_Alexander_II_(cropped)_(cropped).jpg",
+  "file": "File:Zar_Alexander_II_(cropped)_(cropped).jpg",
+  "artist": "Attributed to W. &amp; D. Downey",
+  "license": "Public domain",
+  "what": "Portrait of Czar Alexander II, National Archives of Canada, No. C-010136 (cropped version)",
+  "src": "portraits/8b9fe1a0c9c4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Alexander_III_of_Russia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tsar_Alexander_III_c._1885.jpg",
+  "file": "File:Tsar_Alexander_III_c._1885.jpg",
+  "artist": "Sergey Lvovich Levitsky",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/bac574e0e423.jpg"
  }
 }
