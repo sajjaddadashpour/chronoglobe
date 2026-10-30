@@ -6448,6 +6448,31 @@
      "page": "Kingdom_of_Greece"
     }
    ]
+  },
+  {
+   "id": "sumer-city-states",
+   "label": "Sumerian city-states",
+   "start": -4000,
+   "end": -2335,
+   "article": "Sumer",
+   "sources": [],
+   "government": {
+    "text": "Not one state: independent city-states of southern Mesopotamia such as Uruk, Eridu, Ur, Kish and Lagash, each with its own ruler (en, ensi or lugal). The Uruk period (c. 4000–3100 BC) saw the first cities and the invention of cuneiform writing; the Early Dynastic period followed (c. 2900–2350 BC) until Sargon of Akkad unified the region. The map shape is approximate and also covers the wider \"Uruk world\" up the Euphrates.",
+    "source_url": "https://en.wikipedia.org/wiki/Sumer"
+   },
+   "context": "sumer"
+  },
+  {
+   "id": "mesopotamia-isin-larsa",
+   "label": "Mesopotamian city-states (Isin–Larsa period)",
+   "start": -2334,
+   "end": -1501,
+   "article": "Isin-Larsa_period",
+   "sources": [],
+   "government": {
+    "text": "Around 2000 BC southern Mesopotamia was again divided among rival city-states, chiefly Isin and Larsa, after the fall of the Third Dynasty of Ur (c. 2004 BC); Babylon under Hammurabi later united the region.",
+    "source_url": "https://en.wikipedia.org/wiki/Isin-Larsa_period"
+   }
   }
  ],
  "snapshots": {
@@ -7085,6 +7110,10 @@
   ],
   "Greece": [
    "eu-greece"
+  ],
+  "city-states": [
+   "sumer-city-states",
+   "mesopotamia-isin-larsa"
   ]
  },
  "lineages": {
@@ -7147,6 +7176,25 @@
    ],
    "start": 1740,
    "end": 1815
+  },
+  "sumer": {
+   "start": -4000,
+   "end": -2335,
+   "text": "Key sites: Uruk (largest city of its age, c. 3200 BC), Eridu (held by Sumerians to be the first city), Ur, Kish and Lagash. Earliest proto-cuneiform tablets come from Uruk, c. 3300–3100 BC.",
+   "sources": [
+    {
+     "name": "Wikipedia: Sumer",
+     "url": "https://en.wikipedia.org/wiki/Sumer"
+    },
+    {
+     "name": "Wikipedia: Uruk period",
+     "url": "https://en.wikipedia.org/wiki/Uruk_period"
+    },
+    {
+     "name": "Wikipedia: Cuneiform",
+     "url": "https://en.wikipedia.org/wiki/Cuneiform"
+    }
+   ]
   }
  }
 }

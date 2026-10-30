@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "mesopotamia-isin-larsa",
+ "label": "Mesopotamian city-states (Isin–Larsa period)",
+ "records": [
+  {
+   "name": "Isin and Larsa",
+   "start": -2334,
+   "end": -1501,
+   "source_url": "https://en.wikipedia.org/wiki/Isin-Larsa_period",
+   "source_name": "Wikipedia: Isin-Larsa period (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}
