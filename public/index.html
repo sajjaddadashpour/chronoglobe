@@ -58,6 +58,12 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 #card .x{background:none;border:0}
 @media (max-width:700px){#ui{padding:10px 12px}#row{flex-wrap:wrap;gap:8px}#shown{font-size:22px;min-width:0;width:100%}#sw{flex-basis:100%}#note{display:none}#search{left:12px;right:12px;width:auto;top:54px}#top{padding:0 12px}.brand{font-size:18px}#top nav a{margin-left:10px;font-size:11px}
  #card{left:8px;right:8px;width:auto!important;top:auto;bottom:8px;max-height:58vh;z-index:1004}#legend{left:12px;bottom:auto;top:100px;max-width:70vw}#hint{top:auto;bottom:200px}#row2 .pre{padding:4px 9px!important;font-size:12px!important}#ui label{font-size:12px}}
+#more{display:none}
+@media (max-width:700px){#ui{padding:6px 10px 8px;z-index:1003;background:rgba(10,13,20,.92)}#row{flex-wrap:nowrap;gap:8px;align-items:center}#shown{font-size:16px!important;width:auto!important;min-width:64px;white-space:nowrap}#sw{flex:1 1 auto;flex-basis:auto!important}#ticks{display:none}
+ #row>label,#yearbox,#go,#share,#row2 .pre,#row2>span{display:none}#row2{display:none;margin-top:6px;flex-wrap:wrap;gap:6px}#more,#row #play{display:inline-block;padding:5px 10px;border-radius:14px;border:0;font-weight:600;font-size:13px;white-space:nowrap}#more{background:#2a3142;color:#eee}
+ body.more #row2{display:flex}body.more #row2 .pre,body.more #row2>span,body.more #share{display:inline-block}body.more #ui{max-height:55vh;overflow:auto}body.more #lay{display:flex}
+ #lay{display:none;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:12px}#lay label{display:inline-flex!important;gap:4px}#lay .yb{display:inline-flex;gap:6px;align-items:center}#lay .yb input{width:110px}
+ #legend{top:96px;font-size:12px}#search input{padding:8px 12px;font-size:14px}#hint{bottom:90px!important}}
 </style></head><body>
 <div id="top"><a class="brand" href="#" onclick="intro(true);return false"><img src="logo.svg" alt=""><span>Chrono<b>globe</b></span></a><nav><a href="about.html">About</a><a href="submit.html">Submit a map</a></nav></div>
 <div id="intro"><div class="hero"><img src="logo.svg" alt=""><h1>Chrono<b>globe</b></h1><p class="tag">Turn back time on Earth.</p>
@@ -218,6 +224,8 @@ function thin(r,k){if(r.length<=24)return r;const o=r.filter((_,i)=>i%k===0);if(
 function snap(file){return fetch('data/'+file).then(r=>r.json()).then(gj=>{gj.features=gj.features.filter(f=>f.geometry);
   if(MOBILE)for(const f of gj.features)CGThin.thinGeom(f.geometry,3);for(const f of gj.features)CGThin.clean(f.geometry);gj.features=gj.features.filter(f=>f.geometry.coordinates.length);
   gj.labels=labels(gj.features);return gj})}
+if(MOBILE){const row=document.getElementById('row'),pl=document.getElementById('play');row.appendChild(pl);const mb=document.createElement('button');mb.id='more';mb.textContent='☰ More';mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Layers, year box, jump-to and share');mb.onclick=()=>{const o=document.body.classList.toggle('more');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕ Close':'☰ More'};row.appendChild(mb);
+ const lay=document.createElement('div');lay.id='lay';const yb=document.createElement('span');yb.className='yb';yb.append(...[...row.children].filter(e=>e.matches('label[for=yearbox]')||e.id==='yearbox'||e.id==='go'));for(const e of yb.children)e.style.display='inline-block';lay.appendChild(yb);for(const l of [...row.querySelectorAll(':scope>label')])lay.appendChild(l);row.after(lay)}
 if(MOBILE){g.renderer().setPixelRatio(1);g.atmosphereAltitude(0.1);g.bumpImageUrl(null);g.pointOfView({lat:32,lng:30,altitude:2.6})}
 let curCard=null,booting=false,urlT=null;
 function closeCard(){document.getElementById('card').style.display='none';curCard=null;saveURL()}window.closeCard=closeCard;
