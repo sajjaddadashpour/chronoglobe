@@ -25,18 +25,21 @@ def get(u):
 def summary(t):
     try:return get('https://en.wikipedia.org/api/rest_v1/page/summary/'+urllib.parse.quote(t.replace(' ','_')))
     except Exception:return None
-ALIAS={'Ming Chinese Empire':'Ming dynasty','Mali':'Mali Empire','Songhai':'Songhai Empire','Manchu Empire':'Qing dynasty','Han':'Han dynasty','Rome':'Roman Republic','Empire of Ghana':'Ghana Empire','Persia':'Qajar Iran'}
+ALIAS={'Ming Chinese Empire':'Ming dynasty','Mali':'Mali Empire','Songhai':'Songhai Empire','Manchu Empire':'Qing dynasty','Han':'Han dynasty','Rome':'Roman Republic','Empire of Ghana':'Ghana Empire','Persia':'Qajar Iran','Maiou':'Maidu','Hopie':'Hopi','Serano':'Serrano people','Kawahsu':'Kawaiisu','Tenimo':'Tenino people'}
 ALIAS.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'public','data','nations.json')))['alias'])
 MODERN={'Mali':1900,'Persia':1700}
 def card(name,year=0):
     if name in ALIAS and year<MODERN.get(name,99999):name=ALIAS[name]
-    cp=cpath('wiki',slug(name)+'.json')
+    cp=cpath('wiki2',slug(name)+'.json')
     if os.path.exists(cp):return json.load(open(cp))
     s=summary(name)
     if not s or s.get('type')!='standard':
         try:
             h=get('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=1&srsearch='+urllib.parse.quote(name))['query']['search']
-            s=summary(h[0]['title']) if h else None
+            t0=h[0]['title'] if h else ''
+            import difflib
+            ok=t0 and (difflib.SequenceMatcher(None,name.lower(),t0.lower()).ratio()>=0.6 or name.lower() in t0.lower())
+            s=summary(t0) if ok else None
         except Exception:s=None
     c={'name':name,'found':bool(s and s.get('type')=='standard')}
     if c['found']:
