@@ -1,0 +1,12 @@
+{
+ "name": "Haiti",
+ "found": true,
+ "title": "Haiti",
+ "description": "Country in the Caribbean",
+ "extract": "Haiti, officially the Republic of Haiti, is a country in the Caribbean on the island of Hispaniola in the Caribbean Sea, east of Cuba and Jamaica and south of The Bahamas. It occupies the western side of the island, which it shares with the Dominican Republic. Haiti is the third largest country in the Caribbean by area, and with an estimated population of 11.4 million, it is the most populous Caribbean country. The capital and largest city is Port-au-Prince.",
+ "url": "https://en.wikipedia.org/wiki/Haiti",
+ "qid": "Q790",
+ "capitals": [
+  "Port-au-Prince"
+ ]
+}

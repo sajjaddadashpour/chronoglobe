@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Tiny server: static files from public/, POST /api/submit -> queue/ (pending review). Python 3 stdlib only."""
+import urllib.request,urllib.parse,hashlib,http.server,json,os,uuid,datetime,re,email.parser,email.policy
+ROOT=os.path.dirname(os.path.abspath(__file__));PUB=os.path.join(ROOT,'public');Q=os.environ.get('QUEUE_DIR',os.path.join(ROOT,'queue'))
+MAX=15*1024*1024
+UA={'User-Agent':'HistoryGlobe/0.2 (local educational project)'}
+CARDS=os.path.join(PUB,'cards')
+def slug(n):return re.sub(r'[^a-z0-9]+','-',n.lower()).strip('-')[:60] or hashlib.md5(n.encode()).hexdigest()[:10]
+def get(u):
+    with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=15) as r:return json.load(r)
+def summary(t):
+    try:return get('https://en.wikipedia.org/api/rest_v1/page/summary/'+urllib.parse.quote(t.replace(' ','_')))
+    except Exception:return None
+ALIAS={'Ming Chinese Empire':'Ming dynasty','Mali':'Mali Empire','Songhai':'Songhai Empire','Manchu Empire':'Qing dynasty','Han':'Han dynasty','Rome':'Roman Republic','Empire of Ghana':'Ghana Empire','Persia':'Qajar Iran'}
+ALIAS.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'public','data','nations.json')))['alias'])
+MODERN={'Mali':1900,'Persia':1700}
+def card(name,year=0):
+    if name in ALIAS and year<MODERN.get(name,99999):name=ALIAS[name]
+    os.makedirs(os.path.join(CARDS,'wiki'),exist_ok=True)
+    cp=os.path.join(CARDS,'wiki',slug(name)+'.json')
+    if os.path.exists(cp):return json.load(open(cp))
+    s=summary(name)
+    if not s or s.get('type')!='standard':
+        try:
+            h=get('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=1&srsearch='+urllib.parse.quote(name))['query']['search']
+            s=summary(h[0]['title']) if h else None
+        except Exception:s=None
+    c={'name':name,'found':bool(s and s.get('type')=='standard')}
+    if c['found']:
+        ex=s.get('extract','');sents=re.split(r'(?<=[.!?])\s+',ex)
+        txt='';
+        for x in sents:
+            if len(txt)+len(x)>480:break
+            txt+=x+' '
+        c.update(title=s['title'],description=s.get('description',''),extract=txt.strip() or ex[:480],url=s['content_urls']['desktop']['page'],qid=s.get('wikibase_item'))
+        caps=[]
+        try:
+            e=get(f"https://www.wikidata.org/wiki/Special:EntityData/{c['qid']}.json")['entities'][c['qid']]
+            ids=[x['mainsnak']['datavalue']['value']['id'] for x in e['claims'].get('P36',[]) if 'datavalue' in x['mainsnak']]
+            if ids:
+                L=get('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids='+'|'.join(ids[:5]))['entities']
+                caps=[L[i]['labels'].get('en',{}).get('value') for i in ids[:5] if L[i].get('labels',{}).get('en')]
+        except Exception:pass
+        c['capitals']=list(dict.fromkeys(x for x in caps if x))
+    json.dump(c,open(cp,'w'),indent=1);return c
+def wy(t):
+    m=re.match(r'([+-]?\d+)-',t or '')
+    if not m:return None
+    y=int(m[1]);return y if y>0 else y-1   # astronomical -> our BC negatives (0 = 1 BC)
+EXTRA_OFFICES={'Han dynasty':['Q268218'],'Ming dynasty':['Q268218'],'Tang dynasty':['Q268218'],'Song dynasty':['Q268218'],'Qing dynasty':['Q268218'],'Jin dynasty (1115–1234)':['Q268218'],'Byzantine Empire':['Q18577504'],'Holy Roman Empire':['Q181765'],'Mughal Empire':['Q15390704'],'Mamluk Sultanate':['Q4115925'],'England':['Q18810062'],'Kingdom of England':['Q18810062']}
+def rulers(qid,title=''):
+    os.makedirs(os.path.join(CARDS,'rulers'),exist_ok=True);cp=os.path.join(CARDS,'rulers',qid+'.json')
+    if os.path.exists(cp):return json.load(open(cp))
+    extra=' '.join('wd:'+x for x in EXTRA_OFFICES.get(title,[])) or 'wd:Q0'
+    s=f"""SELECT ?person ?personLabel ?posLabel ?src ?start ?end ?img ?article WHERE {{
+ {{ wd:{qid} p:P35 ?st. ?st ps:P35 ?person. BIND("P35" AS ?src) }}
+ UNION {{ wd:{qid} p:P6 ?st. ?st ps:P6 ?person. BIND("P6" AS ?src) }}
+ UNION {{ {{ wd:{qid} wdt:P1906|wdt:P1313 ?pos. }} UNION {{ VALUES ?pos {{ {extra} }} }} ?person p:P39 ?st. ?st ps:P39 ?pos. BIND("P39" AS ?src) }}
+ OPTIONAL{{?st pq:P580 ?start}} OPTIONAL{{?st pq:P582 ?end}} OPTIONAL{{?person wdt:P18 ?img}}
+ OPTIONAL{{?article schema:about ?person; schema:isPartOf <https://en.wikipedia.org/>}}
+ SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". ?person rdfs:label ?personLabel. ?pos rdfs:label ?posLabel. }} }}"""
+    try:b=get('https://query.wikidata.org/sparql?format=json&query='+urllib.parse.quote(s))['results']['bindings']
+    except Exception as e:return {'error':str(e)[:100],'list':[]}
+    seen={};
+    for x in b:
+        v=lambda k:x.get(k,{}).get('value')
+        title=v('posLabel') or {'P35':'head of state','P6':'head of government'}.get(v('src'),'ruler')
+        r={'qid':v('person').rsplit('/',1)[1],'name':v('personLabel'),'title':title,'start':wy(v('start')),'end':wy(v('end')),
+           'img':v('img'),'url':v('article') or 'https://www.wikidata.org/wiki/'+v('person').rsplit('/',1)[1]}
+        k=(r['qid'],r['title'],r['start'],r['end'])
+        if k not in seen and not re.match(r'^Q\d+$',r['name'] or 'Q1'):seen[k]=r
+    out={'list':sorted(seen.values(),key=lambda r:(r['start'] if r['start'] is not None else 99999))}
+    json.dump(out,open(cp,'w'));return out
+def for_year(qid,y,title=''):
+    L=[r for r in rulers(qid,title)['list'] if r['start'] is not None]
+    cur=[r for r in L if r['start']<=y and (r['end'] if r['end'] is not None else (r['start']+1 if r['start']==y else -1e9))>=y]
+    by={}
+    pq=set()
+    for r in cur:
+        if r['qid'] in pq:continue
+        pq.add(r['qid']);by.setdefault(r['title'],r)  # one per office/person
+    res=[]
+    for t,r in list(by.items())[:3]:
+        same=[x for x in L if x['title']==t and x['qid']!=r['qid']]
+        prev=[x for x in same if x['start']<r['start']];nxt=[x for x in same if x['start']>r['start']]
+        res.append({**r,'prev':prev[-1] if prev else None,'next':nxt[0] if nxt else None})
+    return res
+class H(http.server.SimpleHTTPRequestHandler):
+    def __init__(s,*a,**k):super().__init__(*a,directory=PUB,**k)
+    def j(s,c,o):b=json.dumps(o).encode();s.send_response(c);s.send_header('Content-Type','application/json');s.send_header('Content-Length',len(b));s.end_headers();s.wfile.write(b)
+    def do_GET(s):
+        if s.path.startswith('/api/card'):
+            q=urllib.parse.parse_qs(urllib.parse.urlparse(s.path).query);n=(q.get('name') or [''])[0][:120]
+            if not n:return s.j(400,{'error':'name required'})
+            y=int((q.get('year') or ['0'])[0] or 0);c=dict(card(n,y));im='cards/img/'+slug(c.get('title') or n)+'.jpg'
+            c['rulers']=for_year(c['qid'],y,c.get('title','')) if c.get('qid') else [];c['image']=im if os.path.exists(os.path.join(PUB,im)) else None
+            return s.j(200,c)
+        return super().do_GET()
+    def do_POST(s):
+        if s.path!='/api/submit':return s.j(404,{'error':'not found'})
+        n=int(s.headers.get('Content-Length',0))
+        if n>MAX:return s.j(413,{'error':'file too large (15 MB max)'})
+        raw=b'Content-Type: '+s.headers['Content-Type'].encode()+b'\r\n\r\n'+s.rfile.read(n)
+        msg=email.parser.BytesParser(policy=email.policy.default).parsebytes(raw)
+        f={};img=None
+        for p in msg.iter_parts():
+            name=p.get_param('name',header='content-disposition')
+            if name=='image':img=(p.get_filename() or 'upload',p.get_payload(decode=True))
+            else:f[name]=p.get_content().strip()
+        try:year=int(f.get('year',''))
+        except ValueError:return s.j(400,{'error':'year must be a whole number'})
+        if not img or not img[1] or not f.get('region') or not f.get('source'):return s.j(400,{'error':'image, region and source are required'})
+        sid=datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:6]
+        ext=re.sub(r'[^a-z0-9.]','',os.path.splitext(img[0])[1].lower())[:6] or '.bin'
+        os.makedirs(os.path.join(Q,'uploads'),exist_ok=True)
+        open(os.path.join(Q,'uploads',sid+ext),'wb').write(img[1])
+        rec={'id':sid,'status':'pending','year':year,'region':f['region'][:200],'source':f['source'][:2000],'notes':f.get('notes','')[:2000],'image':'uploads/'+sid+ext,'original_filename':img[0][:200],'received_utc':datetime.datetime.utcnow().isoformat()+'Z'}
+        with open(os.path.join(Q,'submissions.jsonl'),'a') as o:o.write(json.dumps(rec)+'\n')
+        s.j(200,{'id':sid,'status':'pending'})
+if __name__=='__main__':
+    port=int(os.environ.get('PORT',8080));print(f'listening on 0.0.0.0:{port}',flush=True)
+    http.server.ThreadingHTTPServer(('0.0.0.0',port),H).serve_forever()

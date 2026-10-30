@@ -1,0 +1,15 @@
+{
+ "name": "Spain",
+ "found": true,
+ "title": "Spain",
+ "description": "Country in Southern and Western Europe",
+ "extract": "Spain, officially the Kingdom of Spain, is a country in Southern and Western Europe with territories in North Africa. Featuring the southernmost point of continental Europe, it is the largest country in Southern Europe and the fourth-most populous European Union (EU) member state.",
+ "url": "https://en.wikipedia.org/wiki/Spain",
+ "qid": "Q29",
+ "capitals": [
+  "Madrid",
+  "Toledo city",
+  "Madrid city",
+  "Valladolid city"
+ ]
+}

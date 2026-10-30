@@ -1,0 +1,16 @@
+{
+ "name": "Roman Empire",
+ "found": true,
+ "title": "Roman Empire",
+ "description": "27 BC\u2013476/1453 AD state and civilization",
+ "extract": "The Roman Empire was a state that dominated the Mediterranean and much of Europe, Western Asia, and North Africa during the classical period. The Roman Republic had previously conquered most of these territories, which later came under permanent single-person rule following Octavian's rise to power and the establishment of the Augustan Principate in 27 BC. By the late 3rd century AD, the empire had been divided many times.",
+ "url": "https://en.wikipedia.org/wiki/Roman_Empire",
+ "qid": "Q2277",
+ "capitals": [
+  "Rome",
+  "Milan",
+  "Ravenna",
+  "Roma",
+  "Constantinople"
+ ]
+}

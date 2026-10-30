@@ -1,0 +1,13 @@
+{
+ "name": "Yemen",
+ "found": true,
+ "title": "Yemen",
+ "description": "Country in West Asia",
+ "extract": "Yemen, officially the Republic of Yemen, is a country in West Asia. Located in southern Arabia, the country includes the Socotra Archipelago and borders Saudi Arabia to the north, Oman to the northeast, the Arabian Sea to the east, the Gulf of Aden to the south, and the Red Sea to the west. It also shares maritime borders with Djibouti, Eritrea, and Somalia across the Horn of Africa.",
+ "url": "https://en.wikipedia.org/wiki/Yemen",
+ "qid": "Q805",
+ "capitals": [
+  "Sanaa",
+  "Aden"
+ ]
+}

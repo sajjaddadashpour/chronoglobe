@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Submit a map · Chronoglobe</title><link rel="icon" href="favicon.svg">
+<style>body{background:#05070d;color:#e8e6df;font:15px system-ui;max-width:560px;margin:40px auto;padding:0 16px}
+label{display:block;margin:14px 0 4px}input,textarea{width:100%;padding:8px;background:#111824;color:#eee;border:1px solid #334}button{margin-top:16px;padding:10px 18px}a{color:#9cc4ff}</style></head><body>
+<p><a href="index.html">← back to Chronoglobe</a></p><h1>Submit a map</h1>
+<p>Have an old map, atlas plate or book page? Send it with its source. Every submission goes into a review queue; nothing appears on the globe until it is checked.</p>
+<form id="f"><label>Image (map scan or photo) *</label><input type="file" name="image" accept="image/*" required>
+<label>Year it depicts * (negative = BC)</label><input type="number" name="year" required>
+<label>Region *</label><input name="region" required placeholder="e.g. Anatolia, Western Europe">
+<label>Source citation *</label><textarea name="source" rows="3" required placeholder="Author, title, publisher, year, page / archive link"></textarea>
+<label>Notes (optional)</label><textarea name="notes" rows="2"></textarea>
+<button>Submit for review</button></form><p id="msg"></p>
+<script>document.getElementById('f').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('msg');m.textContent='Sending…';
+const r=await fetch('/api/submit',{method:'POST',body:new FormData(e.target)});const j=await r.json();
+m.textContent=r.ok?`Thanks! Queued for review as ${j.id}.`:'Error: '+j.error;if(r.ok)e.target.reset();}</script></body></html>

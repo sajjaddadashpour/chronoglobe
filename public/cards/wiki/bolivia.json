@@ -1,0 +1,13 @@
+{
+ "name": "Bolivia",
+ "found": true,
+ "title": "Bolivia",
+ "description": "Country in South America",
+ "extract": "Bolivia, officially the Plurinational State of Bolivia, is a landlocked country located in central South America. Its geography primarily consists of an Andean region to the west and tropical lowlands to the east and north.",
+ "url": "https://en.wikipedia.org/wiki/Bolivia",
+ "qid": "Q750",
+ "capitals": [
+  "Sucre",
+  "La Paz"
+ ]
+}

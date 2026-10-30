@@ -1,0 +1,49 @@
+# Chronoglobe (chronoglobe.si)
+
+Formerly "History Globe". Landing overlay, about page (`about.html`), logo/favicon (`logo.svg`, `favicon.svg`) and social preview (`og.png`, generated from `tools/og.html`).
+
+An interactive 3D globe of the world's polities that you can move through time. Drag the slider to scrub through the 54 snapshots (123,000 BC to 2010 AD), or type a year (negative = BC) to jump to the nearest snapshot. Hover over a polity to see its name. Snapshots load lazily, one GeoJSON file per year, and are cached once fetched.
+
+## Run
+    python3 server.py          # http://localhost:8080  (PORT env to change)
+Python 3 stdlib only. `index.html?year=1500` deep-links a year.
+Screenshots: `npm install && npx playwright install chromium && node shoot.js` (server running) -> shots/*.png
+
+## Submit a map
+`/submit.html` collects an image, year, region, source citation and notes. `POST /api/submit` stores the image in `queue/uploads/` and appends a `status: "pending"` record to `queue/submissions.jsonl`. Nothing is published automatically; a reviewer must cross-check each one and turn it into GeoJSON by hand. Limit: 15 MB. There is no auth or spam protection, so add both before you expose it publicly.
+
+## v2 features
+- The globe uses NASA Blue Marble imagery with a bump map and starfield, all stored locally in `public/img/` (from the three-globe examples; the imagery is public domain). It renders with antialiasing at a pixel ratio of up to 2. Borders are semi-transparent polity tints with crisp light strokes.
+- Each polity has one label at the centroid of its largest polygon. Labels are HTML, sized by area and decluttered greedily, largest first, with up to 110 per snapshot. Labels on the far side of the globe are hidden.
+- Click a label or a region to open a card. `GET /api/card?name=&year=` resolves the name to a Wikipedia article (REST summary API, falling back to search). A small alias table handles ambiguous names such as Mali before 1900 → Mali Empire, and Ming Chinese Empire → Ming dynasty. The card shows a short extract (about 480 characters), the source link and the capital(s) from Wikidata P36. If Wikidata has no capital, the card says "unknown". Results are cached in `public/cards/wiki/`.
+- Capital pictures are **AI illustrations** that were pre-generated for 20 major polities and stored as `public/cards/img/<wikipedia-title-slug>.jpg`. They are badged "AI ILLUSTRATION · not a real image". Any other polity shows a "No illustration yet" placeholder. To add one, drop a jpg with the right slug into that folder.
+
+## Data & licenses
+- Borders: [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps), **GPL-3.0** (copy in `public/data/LICENSE-historical-basemaps.txt`, commit in `SOURCE_COMMIT.txt`). If you redistribute the data, keep the license and credit, and share any changes under GPL-3.0. Borders are approximate, and the dataset includes a BORDERPRECISION field.
+- Card text: Wikipedia (CC BY-SA 4.0, attributed with a link on each card). Capitals: Wikidata (CC0).
+- Earth imagery: NASA Blue Marble (public domain), via three-globe example assets.
+- Globe: [globe.gl](https://github.com/vasturiano/globe.gl), MIT (vendored in `public/vendor/`).
+- For precise borders from 1886 onward, consider adding [CShapes 2.0](https://icr.ethz.ch/data/cshapes/) (check its license).
+
+## Limits
+- The card summaries describe the whole polity, not the exact snapshot year. Wikidata capitals list every capital the polity ever had.
+- Name matching is heuristic. Generic names (e.g. "Hindu kingdoms", hunter-gatherer groups) may land on a loosely related article.
+- Cards need internet access on the server the first time each one is loaded.
+- Images are not generated on demand, because the server has no image API. Only 20 have been pre-generated.
+- Label decluttering works in globe degrees, not screen pixels, so small overlaps remain in dense regions such as Europe.
+Only snapshot years are available, not every year. The nearest snapshot to 1 AD is 1 BC. Ancient borders are coarse. Colors come from the polity name, so they stay the same across years.
+
+## v3: rulers on cards
+`/api/card` also returns the ruler(s) in power in the snapshot year, using Wikidata SPARQL only. The sources are:
+1. The polity's head of state (P35) and head of government (P6) statements, with their start (P580) and end (P582) times.
+2. The officeholders (P39) of the offices the polity names under P1906 and P1313.
+3. A small hand-checked list of extra offices for polities whose items don't link one: Emperor of China, Byzantine emperor, Holy Roman Emperor, Mughal emperor, Sultan of Egypt and Monarch of England.
+
+A ruler is only shown if a dated record covers the year. Otherwise the card says "Ruler: unknown for this year". Previous and next rulers are the neighbours in the same office, ordered by start date. Portraits are Wikidata P18 images from Commons, and each one links to its Commons file page for author and license. Results are cached per Wikidata item in `public/cards/rulers/`. Year conversion: Wikidata's year −26 (astronomical) is 27 BC.
+Labels now get priority when they are on a list of well-known polities or have Empire, Kingdom, etc. in the name, so major polities such as the German Empire (1914) are no longer dropped. `coverage.py` samples random polities to measure ruler coverage.
+
+## v4: archaeological sites and Indigenous North America
+- **Sites** (`public/data/sites.json`, built by `tools/build_sites.py` from `tools/sites_curated.json`): 74 sites. Coordinates, photo (P18) and Wikidata ID come from Wikidata through each site's Wikipedia article. Occupation ranges were curated by hand, rounded and checked against the Wikipedia summaries where those give dates. All dates are marked approximate. A site shows as an orange dot while the selected year is inside its range, and as a faded "ruins" dot afterwards (toggle). Sites use the exact year you type, while borders use the nearest map snapshot. Clicking a dot opens a card with the Wikipedia summary, a source link, and the Commons photo linked to its file page for author and license.
+- **Indigenous North America** (`public/data/nations.json`): an alias table maps the base-map polygon names to Wikipedia articles (Iroquois → Haudenosaunee, Obiwa → Ojibwe, Teton → Lakota people, Mi'kma'ki → Mi'kmaq, etc.). Green square markers show approximate homeland locations for 16 major nations and cultures. These are **not borders**. A marker only appears when the base map has no polygon for that nation. Cards show a short timeline of well-documented events, each linked to its Wikipedia article.
+- **Native Land Digital** was not used: its territory data now requires an API key tied to an account (api-docs.native-land.ca), so nothing was downloaded. If you get a key, check their terms (attribution; it isn't for commercial use) before adding it.
+- **Spread of farming layer**: skipped. I didn't find a ready, openly licensed dataset.

@@ -1,0 +1,16 @@
+{
+ "name": "Holy Roman Empire",
+ "found": true,
+ "title": "Holy Roman Empire",
+ "description": "European political entity (800/962\u20131806)",
+ "extract": "The Holy Roman Empire, also known as the Holy Roman Empire of the German Nation after 1512, was a polity comprising and controlling much of Central Europe and Western Europe, headed by the Holy Roman Emperor and characterized by a decentralized political structure. It developed in the Early Middle Ages, and lasted for a millennium until its dissolution in 1806 during the Napoleonic Wars.",
+ "url": "https://en.wikipedia.org/wiki/Holy_Roman_Empire",
+ "qid": "Q12548",
+ "capitals": [
+  "Aachen",
+  "Prague",
+  "Prague",
+  "Vienna",
+  "Regensburg"
+ ]
+}

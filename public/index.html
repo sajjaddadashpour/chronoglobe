@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Chronoglobe: turn back time on Earth</title><link rel="icon" href="favicon.svg">
+<meta name="description" content="An interactive globe of world history: borders, rulers, archaeological sites and Indigenous nations through time, sourced from open data.">
+<meta property="og:title" content="Chronoglobe"><meta property="og:description" content="Turn back time on Earth."><meta property="og:image" content="https://chronoglobe.si/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overflow:hidden}
+#ui{z-index:1000 !important;position:fixed;left:0;right:0;bottom:0;padding:16px 22px;background:linear-gradient(transparent,#000d 45%);z-index:2}
+#row{display:flex;gap:14px;align-items:center}#slider{flex:1;accent-color:#e8c27a}#yearbox{width:90px}
+#shown{font:600 30px Georgia,serif;min-width:170px;color:#f3dfb0}
+#note{opacity:.65;font-size:12px;margin-top:6px}#top{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:1001;background:linear-gradient(#000c,transparent)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#f3e6c4;font:400 21px Georgia,serif;letter-spacing:.06em}.brand img{width:28px}.brand b{color:#e8c27a;font-weight:400}
+#top nav a{margin-left:18px;color:#d9d2bf;text-decoration:none;font:13px system-ui;letter-spacing:.05em;text-transform:uppercase;opacity:.8}#top nav a:hover{opacity:1;color:#e8c27a}
+#intro{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#05070d99 0,#05070df2 70%);transition:opacity .6s}
+#intro.hide{opacity:0;pointer-events:none}.hero{text-align:center;max-width:560px;padding:20px}.hero img{width:84px}.hero h1{font:400 64px Georgia,serif;letter-spacing:.06em;margin:10px 0 0;color:#f3e6c4}.hero h1 b{color:#e8c27a;font-weight:400}
+.tag{font:italic 24px Georgia,serif;color:#e8c27a;margin:4px 0 18px}.lede{font:16px/1.6 system-ui;color:#cfc8b6}
+#enter{margin-top:18px;padding:13px 30px;font:600 15px system-ui;letter-spacing:.06em;color:#1a1408;background:linear-gradient(#f0d290,#d3a54f);border:0;border-radius:30px;cursor:pointer;box-shadow:0 6px 30px #e8c27a44}
+.fine2{font:12px system-ui;color:#8d8778;margin-top:16px}.fine2 a{color:#c9b98f}
+#ui button{background:#e8c27a;border:0;border-radius:14px;padding:5px 14px;font:600 13px system-ui;cursor:pointer}
+#yearbox{background:#0f141d;color:#f3e6c4;border:1px solid #3a3424;border-radius:14px;padding:5px 10px;font:14px system-ui}
+#ui label{font:13px system-ui;color:#cfc8b6}#status{top:64px}a{color:#9cc4ff}
+#status{position:fixed;top:14px;right:22px;opacity:.7;z-index:2}
+.lbl{color:#fff6de;font-family:Georgia,serif;font-weight:600;text-shadow:0 0 3px #000,0 0 6px #000;cursor:pointer;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:auto;transition:opacity .2s}.lbl:hover{color:#ffd98a}
+#card{position:fixed;top:64px;right:22px;width:340px;max-height:calc(100vh - 190px);overflow:auto;background:#0d1118f0;border:1px solid #3a3424;border-radius:10px;z-index:1000;display:none;box-shadow:0 10px 40px #000}
+#card .imgw{position:relative}#card img{width:100%;display:block;border-radius:10px 10px 0 0}
+#card .badge{position:absolute;left:8px;top:8px;background:#000b;color:#ffd98a;font-size:11px;padding:3px 7px;border-radius:4px;letter-spacing:.04em}
+#card .ph{height:150px;display:flex;align-items:center;justify-content:center;background:#1a1f2a;color:#889;border-radius:10px 10px 0 0}
+#card .b{padding:12px 16px 16px}#card h2{font:600 20px Georgia,serif;margin:0 0 2px;color:#f3dfb0}#card .sub{opacity:.7;font-size:12px;margin-bottom:8px}
+#card .x{position:absolute;right:8px;top:6px;cursor:pointer;font-size:20px;color:#fff;text-shadow:0 0 4px #000;z-index:2}
+#card .rul{display:flex;gap:10px;margin:10px 0;padding:8px;background:#171c26;border-radius:8px;align-items:flex-start}#card .por{width:56px;height:70px;object-fit:cover;border-radius:4px;border-radius:4px}
+.mk{cursor:pointer;display:flex;align-items:center;gap:4px;transform:translate(-5px,-5px);font:600 11px system-ui;color:#ffe9b0;text-shadow:0 0 3px #000,0 0 5px #000;white-space:nowrap}
+.mk .dot{width:9px;height:9px;border-radius:50%;background:#ff9d3b;border:1.5px solid #fff;box-shadow:0 0 6px #ff9d3b}
+.mk.ruin{opacity:.55}.mk.ruin .dot{background:#8a7a66;box-shadow:none}.mk.nat .dot{background:#5fd39a;border-radius:2px;box-shadow:0 0 6px #5fd39a}.mk.nat{color:#c9f5dd}
+#card .tl ul{margin:4px 0 0 0;padding-left:16px}#card .tl li{margin:3px 0;font-size:12.5px}
+#card .fine{font-size:11px;opacity:.6;margin-top:8px}
+</style></head><body>
+<div id="top"><a class="brand" href="#" onclick="intro(true);return false"><img src="logo.svg" alt=""><span>Chrono<b>globe</b></span></a><nav><a href="about.html">About</a><a href="submit.html">Submit a map</a></nav></div>
+<div id="intro"><div class="hero"><img src="logo.svg" alt=""><h1>Chrono<b>globe</b></h1><p class="tag">Turn back time on Earth.</p>
+<p class="lede">Drag the slider or type a year to watch borders shift from 123,000 BC to today. Click any name for its rulers, capital and story, all drawn from open sources and cited.</p>
+<button id="enter">Explore the globe</button><p class="fine2">Borders are approximate · <a href="about.html">About &amp; credits</a></p></div></div>
+<div id="status"></div><div id="globe"></div><div id="card"></div>
+<div id="ui"><div id="row"><div id="shown">…</div><input id="slider" type="range" min="0" step="1">
+<label>Year <input id="yearbox" type="number" placeholder="-500 = 500 BC"></label><button id="go">Go</button><label><input type="checkbox" id="ruins" checked> ruins</label><label><input type="checkbox" id="natl" checked> Indigenous homelands</label></div>
+<div id="note">Borders are approximate, especially for older eras; the map jumps to the nearest available snapshot. Click a name or region for a card.
+Data: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> (GPL-3.0) · Imagery: NASA Blue Marble (public domain) · Facts: <a href="https://en.wikipedia.org">Wikipedia</a> · Orange dots: archaeological sites (dates approx.) · Green squares: Indigenous homeland markers (approx. location, not borders) (CC BY-SA) &amp; Wikidata (CC0) · <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT)</div></div>
+<script src="vendor/globe.gl.min.js"></script>
+<script>
+const FIX={Tlinoit:'Tlingit',Hopie:'Hopi',Obiwa:'Ojibwe'};const dn=n=>FIX[n]||n;
+let SITES=[],NAT={nations:[],alias:{}},siteYear=0,lastLabels=[];
+fetch('data/sites.json').then(r=>r.json()).then(x=>{SITES=x;refresh()});fetch('data/nations.json').then(r=>r.json()).then(x=>{NAT=x;refresh()});
+const fmt=y=>y<0?`${-y} BC`:`${y} AD`;const cache={};let idx=[],req=0,curYear=0;
+const hue=s=>{let h=0;for(const c of s||'?')h=(h*31+c.charCodeAt(0))%360;return h};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const g=Globe({rendererConfig:{antialias:true,logarithmicDepthBuffer:true}})(document.getElementById('globe'))
+ .globeImageUrl('img/earth-blue-marble.jpg').bumpImageUrl('img/earth-topology.png').backgroundImageUrl('img/night-sky.png')
+ .showAtmosphere(true).atmosphereColor('#7fb2ff').atmosphereAltitude(0.18)
+ .polygonCapColor(d=>d.properties.NAME?`hsla(${hue(d.properties.NAME)},70%,55%,${d===hov?0.55:0.32})`:'rgba(0,0,0,0)')
+ .polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,244,214,0.85)').polygonAltitude(0.004)
+ .polygonLabel(d=>`<div style="background:#000c;padding:4px 8px;border-radius:4px"><b>${esc(dn(d.properties.NAME)||'(unnamed)')}</b></div>`)
+ .onPolygonHover(h=>{hov=h;g.polygonCapColor(g.polygonCapColor())})
+ .onPolygonClick(d=>d.properties.NAME&&openCard(d.properties.NAME))
+ .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01)
+ .htmlElement(l=>{if(l.kind)return mk(l);const e=document.createElement('div');e.className='lbl';e.textContent=dn(l.name);e.style.fontSize=(9+l.size*9)+'px';e.onclick=()=>openCard(l.name);return e})
+ .htmlElementVisibilityModifier((el,v)=>{el.style.opacity=v?1:0;el.style.pointerEvents=v?'auto':'none'});
+let hov=null;
+
+g.renderer().setPixelRatio(Math.min(devicePixelRatio,2));
+const sun=g.lights?null:null;
+g.pointOfView({lat:32,lng:30,altitude:2.0});
+function stats(f){ // largest outer ring centroid + total area (deg^2, cos-lat weighted)
+  const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;let best=null,ba=-1,tot=0;
+  for(const p of polys){const r=p[0];let a=0,cx=0,cy=0;
+    for(let i=0,j=r.length-1;i<r.length;j=i++){const k=r[j][0]*r[i][1]-r[i][0]*r[j][1];a+=k;cx+=(r[j][0]+r[i][0])*k;cy+=(r[j][1]+r[i][1])*k}
+    a/=2;if(!a)continue;const c=[cx/(6*a),cy/(6*a)];const A=Math.abs(a)*Math.cos(c[1]*Math.PI/180);tot+=A;if(A>ba){ba=A;best=c}}
+  return best&&{lng:best[0],lat:best[1],area:tot}}
+function ang(a,b){const r=Math.PI/180,s=Math.sin(a.lat*r)*Math.sin(b.lat*r)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.cos((a.lng-b.lng)*r);return Math.acos(Math.min(1,s))/r}
+const FAMOUS=new Set(['German Empire','Roman Empire','Ottoman Empire','Russian Empire','United Kingdom of Great Britain and Ireland','Austro-Hungarian Empire','France','Japan','Empire of Japan','Qing Empire','Manchu Empire','Ming Chinese Empire','Han','Han Empire','Mughal Empire','Holy Roman Empire','Byzantine Empire','Abbasid Caliphate','Mongol Empire','Inca Empire','Aztec Empire','Parthian Empire','Achaemenid Empire','Mauryan Empire','Tang Empire','Song Empire','Spain','Portugal','Italy','Kingdom of Italy','United States','Persia','Egypt','Carthage','Mali','Khmer Empire']);
+function labels(features){
+  const byName={};for(const f of features){const n=f.properties.NAME;if(!n)continue;const s=stats(f);if(!s)continue;
+    if(!byName[n]||s.area>byName[n].area)byName[n]={...s,name:n}}
+  const IMP=/Empire|Kingdom|Caliphate|Sultanate|Khanate|Dynasty|United Kingdom|Republic|Confederation|States|Raj|Rome|Persia|China|France|Spain|Japan|Egypt/;
+  for(const l of Object.values(byName))l.pri=l.area*(IMP.test(l.name)?4:1)*(FAMOUS.has(l.name)?4:1);
+  const L=Object.values(byName).sort((a,b)=>b.pri-a.pri),out=[];
+  for(const l of L){if(out.length>=110)break;if(l.area<2.5&&!FAMOUS.has(l.name))continue;l.size=Math.max(FAMOUS.has(l.name)?0.75:0.28,Math.min(1.5,Math.sqrt(l.area)/14));
+    const cw=o=>Math.max(2.5,o.size*Math.min(o.name.length,18)*0.6);const k=FAMOUS.has(l.name)?0.55:1.2;if(out.every(o=>ang(o,l)>(cw(o)+cw(l))/2*k))out.push(l)}
+  return out}
+async function load(i){const my=++req,e=idx[i];document.getElementById('status').textContent='loading '+fmt(e.year)+'…';
+  if(!cache[e.file])cache[e.file]=fetch('data/'+e.file).then(r=>r.json()).then(gj=>{gj.features=gj.features.filter(f=>f.geometry);gj.labels=labels(gj.features);return gj});
+  const gj=await cache[e.file];if(my!==req)return;curYear=e.year;
+  g.polygonsData(gj.features);lastLabels=gj.labels;window.__labels=gj.labels;if(!exactYear)siteYear=e.year;exactYear=null;refresh();
+  document.getElementById('shown').textContent=fmt(e.year);document.getElementById('status').textContent='';document.getElementById('slider').value=i;window.__shown=e.year;if(siteYear!==e.year)document.getElementById('shown').innerHTML=fmt(siteYear)+`<div style="font:12px system-ui;opacity:.7">borders: nearest map ${fmt(e.year)}</div>`;}
+function nearest(y){let b=0;idx.forEach((e,i)=>{if(Math.abs(e.year-y)<Math.abs(idx[b].year-y))b=i});return b}
+let exactYear=null;function jump(y){if(!isNaN(y)){exactYear=y;siteYear=y;load(nearest(y))}}
+function mk(m){const e=document.createElement('div');e.className='mk '+m.kind+(m.ruin?' ruin':'');
+ e.innerHTML=`<span class="dot"></span><span class="t">${esc(m.name)}</span>`;e.title=m.kind==='site'?(m.ruin?'ruins · ':'')+'archaeological site':'homeland (approx.)';
+ e.onclick=ev=>{ev.stopPropagation();m.kind==='site'?siteCard(m.s):openCard(m.name)};return e}
+function refresh(){const Y=siteYear;const ms=[];
+ for(const s of SITES){if(Y>=s.start&&Y<=s.end)ms.push({kind:'site',name:s.title,lat:s.lat,lng:s.lng,s});
+   else if(Y>s.end&&document.getElementById('ruins').checked)ms.push({kind:'site',ruin:true,name:s.title,lat:s.lat,lng:s.lng,s})}
+ if(document.getElementById('natl').checked){const shown=new Set(lastLabels.map(l=>NAT.alias[l.name]||l.name));
+   for(const n of NAT.nations)if(!shown.has(n.title)&&Y>=(n.from??1000)&&Y<=(n.to??99999))ms.push({kind:'nat',name:n.title,lat:n.lat,lng:n.lng})}
+ g.htmlElementsData([...lastLabels,...ms])}
+function timeline(title){const n=NAT.nations.find(n=>n.title===title);if(!n)return '';
+ return `<div class="tl"><b>Timeline</b> <span class="fine">(well-documented events; dates per Wikipedia)</span><ul>${n.events.map(e=>`<li><b>${e[0]<0?-e[0]+' BC':e[0]}</b> ${esc(e[1])} <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(e[2].replace(/ /g,'_'))}" target="_blank">[src]</a></li>`).join('')}</ul></div>`}
+async function siteCard(s){const el=document.getElementById('card');el.style.display='block';el.innerHTML='<div class="b">loading…</div>';
+ let c={};try{c=await (await fetch('/api/card?name='+encodeURIComponent(s.title)+'&year=99999')).json()}catch(e){}
+ const f=s.img?`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.img)}?width=640`:null;
+ el.innerHTML=`<span class="x" onclick="this.parentNode.style.display='none'">×</span>${f?`<div class="imgw"><img src="${f}" alt=""><a class="badge" style="color:#cde" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.img)}" target="_blank">Photo: Wikimedia Commons (author/license)</a></div>`:'<div class="ph">No photo on Wikidata</div>'}
+ <div class="b"><h2>${esc(s.title)}</h2><div class="sub">Archaeological site · occupied c. ${yr(s.start)}–${yr(s.end)} <b>(approximate)</b>${siteYear>s.end?' · ruins in '+fmt(siteYear):''}</div>
+ <p>${esc(c.extract||s.desc||'')}</p><a href="${esc(s.url)}" target="_blank">Source: Wikipedia — ${esc(s.title)}</a>
+ <div class="fine">Coordinates & photo: Wikidata/Commons. Dates curated from Wikipedia, rounded; scholarly estimates vary.</div></div>`}
+const yr=y=>y==null?'?':(y<0?`${-y} BC`:`${y}`);
+function rul(c){const R=c.rulers||[];if(!R.length)return '<div class="rul"><b>Ruler:</b> unknown for this year <span class="fine">(no dated record in Wikidata)</span></div>';
+ return R.map(r=>{const im=r.img?`<a href="${esc(r.img.replace('Special:FilePath/','File:').replace('http:','https:'))}" target="_blank" title="Portrait: Wikimedia Commons"><img class="por" src="${esc(r.img.replace('http:','https:'))}?width=120" alt=""></a>`:'';
+  const pn=x=>x?`<a href="${esc(x.url)}" target="_blank">${esc(x.name)}</a> (${yr(x.start)}–${yr(x.end)})`:'—';
+  return `<div class="rul">${im}<div><div class="fine" style="margin:0;text-transform:capitalize">${esc(r.title)}</div><a href="${esc(r.url)}" target="_blank"><b>${esc(r.name)}</b></a><div>${yr(r.start)}–${yr(r.end)}</div>
+  <div class="fine" style="margin-top:3px">Before: ${pn(r.prev)}<br>After: ${pn(r.next)}</div></div></div>`}).join('')+'<div class="fine">Rulers: Wikidata (CC0). Portraits: Wikimedia Commons (click for author/license).</div>'}
+async function openCard(name){const el=document.getElementById('card');el.style.display='block';
+  el.innerHTML=`<div class="b"><h2>${esc(dn(name))}</h2><div class="sub">in ${fmt(curYear)} · loading facts…</div></div>`;
+  let c;try{c=await (await fetch(`/api/card?name=${encodeURIComponent(name)}&year=${curYear}`)).json()}catch(e){c={found:false}}
+  const img=c.image?`<div class="imgw"><img src="${c.image}" alt="AI illustration of the capital"><span class="badge">AI ILLUSTRATION · not a real image</span></div>`:`<div class="ph">No illustration yet</div>`;
+  const cap=c.capitals&&c.capitals.length?`<b>Capital${c.capitals.length>1?'s':''}</b> (per Wikidata; may differ in this period): ${c.capitals.map(esc).join(', ')}`:'<b>Capital:</b> unknown / not recorded';
+  el.innerHTML=`<span class="x" onclick="this.parentNode.style.display='none'">×</span>${img}<div class="b"><h2>${esc(dn(name))}</h2>
+   <div class="sub">as shown in the ${fmt(curYear)} snapshot${c.title&&c.title!==name?` · Wikipedia: ${esc(c.title)}`:''}</div>
+   ${c.found?`<div>${cap}</div>${rul(c)}${timeline(c.title)}<p>${esc(c.extract)}</p><a href="${esc(c.url)}" target="_blank" rel="noopener">Source: Wikipedia — ${esc(c.title)}</a>
+   <div class="fine">Summary describes the polity overall, not only this year. Text CC BY-SA from Wikipedia.${c.image?' Picture is an AI-generated impression of the capital, not historically exact.':''}</div>`
+   :'<p>No matching Wikipedia article found for this name.</p>'}</div>`}
+fetch('data/index.json').then(r=>r.json()).then(x=>{idx=x;const s=document.getElementById('slider');s.max=idx.length-1;s.oninput=()=>load(+s.value);
+ const go=()=>jump(parseInt(document.getElementById('yearbox').value));document.getElementById('go').onclick=go;document.getElementById('yearbox').onkeydown=e=>e.key==='Enter'&&go();
+ document.getElementById('ruins').onchange=refresh;document.getElementById('natl').onchange=refresh;
+ const q=new URLSearchParams(location.search);jump(q.get('year')!==null?+q.get('year'):1914);if(q.get('card'))setTimeout(()=>openCard(q.get('card')),1500);if(q.get('site'))setTimeout(()=>siteCard(SITES.find(s=>s.title===q.get('site'))),2500);if(q.get('lat'))g.pointOfView({lat:+q.get('lat'),lng:+q.get('lng'),altitude:+(q.get('alt')||1.6)})});
+window.jump=jump;
+function intro(show){document.getElementById('intro').classList.toggle('hide',!show)}
+document.getElementById('enter').onclick=()=>{intro(false);try{localStorage.cg_seen=1}catch(e){}};
+if(new URLSearchParams(location.search).toString()&&!new URLSearchParams(location.search).has('intro')||(()=>{try{return localStorage.cg_seen}catch(e){}})())intro(false);window.openCard=openCard;
+</script></body></html>

@@ -1,0 +1,15 @@
+{
+ "name": "Parthian Empire",
+ "found": true,
+ "title": "Parthian Empire",
+ "description": "Iranian empire (247 BC \u2013 224 AD)",
+ "extract": "The Parthian Empire, also known as the Arsacid Empire, was a major Iranian political and cultural power centered in ancient Iran from 247\u00a0BC to 224\u00a0AD. Its latter name comes from its founder, Arsaces I, who led the Parni tribe in conquering the region of Parthia in Iran's northeast, then a satrapy (province) under Andragoras, who was rebelling against the Seleucid Empire. Mithridates I greatly expanded the empire by seizing Media and Mesopotamia from the Seleucids.",
+ "url": "https://en.wikipedia.org/wiki/Parthian_Empire",
+ "qid": "Q1986139",
+ "capitals": [
+  "Nisa",
+  "Ctesiphon",
+  "Seleucia",
+  "Hecatompylos"
+ ]
+}

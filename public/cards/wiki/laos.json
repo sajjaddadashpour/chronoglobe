@@ -1,0 +1,12 @@
+{
+ "name": "Laos",
+ "found": true,
+ "title": "Laos",
+ "description": "Country in Southeast Asia",
+ "extract": "Laos, officially the Lao People's Democratic Republic (LPDR), is a country in Mainland Southeast Asia; it is the only landlocked country in Southeast Asia. It is bordered by Myanmar and China to the northwest, Vietnam to the east, Cambodia to the southeast, and Thailand to the west and southwest. Laos has a population of more than 8 million, and its capital and most populous city is Vientiane.",
+ "url": "https://en.wikipedia.org/wiki/Laos",
+ "qid": "Q819",
+ "capitals": [
+  "Vientiane"
+ ]
+}

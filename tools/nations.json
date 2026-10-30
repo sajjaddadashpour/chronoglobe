@@ -1,0 +1,325 @@
+{
+"alias": {
+"Iroquois": "Haudenosaunee",
+"Obiwa": "Ojibwe",
+"Teton": "Lakota people",
+"Santee": "Dakota people",
+"Yankton": "Yankton Sioux Tribe",
+"Hopie": "Hopi",
+"Hopi": "Hopi",
+"Tlinoit": "Tlingit",
+"Delaware": "Lenape",
+"Huron": "Wyandot people",
+"Algonquin": "Algonquin people",
+"Crow": "Crow people",
+"Cheyenne": "Cheyenne",
+"Navajo": "Navajo",
+"Apache": "Apache",
+"Cherokee": "Cherokee",
+"Comanche": "Comanche",
+"Cree": "Cree",
+"Blackfoot": "Blackfoot Confederacy",
+"Mi'kma'ki": "Mi'kmaq",
+"Natchez": "Natchez people",
+"Calusa": "Calusa",
+"Beothuk": "Beothuk",
+"Innu": "Innu",
+"Montagnais Innu": "Innu",
+"Naskapi Innu": "Innu",
+"Thule": "Thule people",
+"Shawnee": "Shawnee",
+"Pawnee": "Pawnee people",
+"Osage": "Osage Nation",
+"Nez Perce": "Nez Perce",
+"Pomo": "Pomo people",
+"Ute": "Ute people",
+"Kiowa": "Kiowa",
+"Arapaho": "Arapaho",
+"Mandan": "Mandan",
+"Caddo": "Caddo",
+"Miami": "Miami people",
+"Potawatomi": "Potawatomi",
+"Inupiaq": "Iñupiat",
+"Yup'ik & Cup'ik": "Yupik peoples",
+"Catawba": "Catawba people",
+"Wichita": "Wichita people",
+"Shoshoni": "Shoshone"
+},
+"nations": [
+{
+"title": "Haudenosaunee",
+"lat": 43.0,
+"lng": -76.2,
+"events": [
+[
+1142,
+"Confederacy formed under the Great Law of Peace, likely between 1142 and 1660 (date uncertain; oral tradition)",
+"Haudenosaunee"
+],
+[
+1722,
+"Tuscarora join as the sixth nation",
+"Tuscarora people"
+],
+[
+1784,
+"Treaty of Fort Stanwix with the United States",
+"Treaty of Fort Stanwix (1784)"
+],
+[
+1794,
+"Treaty of Canandaigua",
+"Treaty of Canandaigua"
+]
+]
+},
+{
+"title": "Cherokee",
+"lat": 35.3,
+"lng": -84.0,
+"events": [
+[
+1785,
+"Treaty of Hopewell",
+"Treaty of Hopewell"
+],
+[
+1825,
+"By 1825 most Cherokees could read and write using Sequoyah's syllabary",
+"Cherokee syllabary"
+],
+[
+1827,
+"Cherokee Nation adopts a written constitution",
+"Cherokee Nation (1794–1907)"
+],
+[
+1830,
+"US Indian Removal Act",
+"Indian Removal Act"
+],
+[
+1838,
+"Forced removal: the Trail of Tears (1838–1839)",
+"Trail of Tears"
+]
+]
+},
+{
+"title": "Lakota people",
+"lat": 44.0,
+"lng": -102.0,
+"events": [
+[
+1851,
+"Treaty of Fort Laramie",
+"Treaty of Fort Laramie (1851)"
+],
+[
+1868,
+"Treaty of Fort Laramie recognises the Great Sioux Reservation",
+"Treaty of Fort Laramie (1868)"
+],
+[
+1876,
+"Battle of the Little Bighorn",
+"Battle of the Little Bighorn"
+],
+[
+1890,
+"Wounded Knee Massacre",
+"Wounded Knee Massacre"
+]
+]
+},
+{
+"title": "Navajo",
+"lat": 36.2,
+"lng": -109.5,
+"events": [
+[
+1864,
+"The Long Walk to Bosque Redondo (1864–1866)",
+"Long Walk of the Navajo"
+],
+[
+1868,
+"Treaty of Bosque Redondo; return to homeland",
+"Treaty of Bosque Redondo"
+]
+]
+},
+{
+"title": "Apache",
+"lat": 33.5,
+"lng": -108.5,
+"events": [
+[
+1886,
+"Geronimo surrenders to the US Army",
+"Geronimo"
+]
+]
+},
+{
+"title": "Cree",
+"lat": 54.0,
+"lng": -100.0,
+"events": [
+[
+1876,
+"Treaty 6 signed",
+"Treaty 6"
+]
+]
+},
+{
+"title": "Ojibwe",
+"lat": 47.0,
+"lng": -88.5,
+"events": [
+[
+1850,
+"Sandy Lake Tragedy",
+"Sandy Lake Tragedy"
+],
+[
+1854,
+"Treaty of La Pointe",
+"Treaty of La Pointe"
+]
+]
+},
+{
+"title": "Comanche",
+"lat": 33.5,
+"lng": -100.5,
+"events": [
+[
+1706,
+"First recorded in Spanish New Mexico",
+"Comanche"
+],
+[
+1867,
+"Medicine Lodge Treaty",
+"Medicine Lodge Treaty"
+],
+[
+1875,
+"Quanah Parker's band arrives at Fort Sill",
+"Quanah Parker"
+]
+]
+},
+{
+"title": "Puebloans",
+"lat": 35.5,
+"lng": -106.3,
+"events": [
+[
+1680,
+"Pueblo Revolt expels Spanish colonists",
+"Pueblo Revolt"
+]
+]
+},
+{
+"title": "Inuit",
+"lat": 66.0,
+"lng": -85.0,
+"events": [
+[
+1999,
+"Nunavut territory created",
+"Nunavut"
+]
+]
+},
+{
+"title": "Mi'kmaq",
+"lat": 45.5,
+"lng": -63.5,
+"events": [
+[
+1752,
+"Peace and Friendship Treaty of 1752",
+"Peace and Friendship Treaties"
+]
+]
+},
+{
+"title": "Blackfoot Confederacy",
+"lat": 49.5,
+"lng": -112.5,
+"events": [
+[
+1877,
+"Treaty 7 signed",
+"Treaty 7"
+]
+]
+},
+{
+"title": "Haida people",
+"lat": 53.3,
+"lng": -132.0,
+"events": [
+[
+1862,
+"Smallpox epidemic devastates Pacific Northwest peoples",
+"1862 Pacific Northwest smallpox epidemic"
+]
+]
+},
+{
+"title": "Métis",
+"lat": 49.9,
+"lng": -97.1,
+"events": [
+[
+1869,
+"Red River Resistance (1869–1870)",
+"Red River Rebellion"
+],
+[
+1885,
+"North-West Resistance",
+"North-West Rebellion"
+]
+],
+"from": 1700
+},
+{
+"title": "Tlingit",
+"lat": 57.0,
+"lng": -135.3,
+"events": [
+[
+1804,
+"Battle of Sitka",
+"Battle of Sitka"
+]
+]
+},
+{
+"title": "Mississippian culture",
+"lat": 38.66,
+"lng": -90.06,
+"events": [
+[
+1000,
+"Mississippian period begins (end of the 10th century to the 16th century)",
+"Mississippian culture"
+],
+[
+1050,
+"Cahokia grows into the largest city north of Mexico",
+"Cahokia"
+]
+],
+"from": 1000,
+"to": 1600
+}
+]
+}
