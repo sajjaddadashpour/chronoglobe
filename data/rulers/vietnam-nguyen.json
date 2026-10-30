@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "polity_id": "vietnam-nguyen",
+ "label": "Nguyễn dynasty (Vietnam)",
+ "start": 1802,
+ "end": 1945,
+ "records": [
+  {
+   "name": "Gia Long",
+   "title": "Emperor",
+   "start": 1802,
+   "end": 1820,
+   "article": "https://en.wikipedia.org/wiki/Gia_Long",
+   "source_url": "https://en.wikipedia.org/wiki/Gia_Long",
+   "source_name": "Wikipedia: Gia Long",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Minh Mạng",
+   "title": "Emperor",
+   "start": 1820,
+   "end": 1841,
+   "article": "https://en.wikipedia.org/wiki/Minh_M%E1%BA%A1ng",
+   "source_url": "https://en.wikipedia.org/wiki/Minh_M%E1%BA%A1ng",
+   "source_name": "Wikipedia: Minh Mạng",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Thiệu Trị",
+   "title": "Emperor",
+   "start": 1841,
+   "end": 1847,
+   "article": "https://en.wikipedia.org/wiki/Thi%E1%BB%87u_Tr%E1%BB%8B",
+   "source_url": "https://en.wikipedia.org/wiki/Thi%E1%BB%87u_Tr%E1%BB%8B",
+   "source_name": "Wikipedia: Thiệu Trị",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Tự Đức",
+   "title": "Emperor",
+   "start": 1847,
+   "end": 1883,
+   "article": "https://en.wikipedia.org/wiki/T%E1%BB%B1_%C4%90%E1%BB%A9c",
+   "source_url": "https://en.wikipedia.org/wiki/T%E1%BB%B1_%C4%90%E1%BB%A9c",
+   "source_name": "Wikipedia: Tự Đức",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Dục Đức",
+   "title": "Emperor",
+   "start": 1883,
+   "end": 1883,
+   "article": "https://en.wikipedia.org/wiki/D%E1%BB%A5c_%C4%90%E1%BB%A9c",
+   "source_url": "https://en.wikipedia.org/wiki/D%E1%BB%A5c_%C4%90%E1%BB%A9c",
+   "source_name": "Wikipedia: Dục Đức",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Hiệp Hòa",
+   "title": "Emperor",
+   "start": 1883,
+   "end": 1883,
+   "article": "https://en.wikipedia.org/wiki/Hi%E1%BB%87p_H%C3%B2a",
+   "source_url": "https://en.wikipedia.org/wiki/Hi%E1%BB%87p_H%C3%B2a",
+   "source_name": "Wikipedia: Hiệp Hòa",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Kiến Phúc",
+   "title": "Emperor",
+   "start": 1883,
+   "end": 1884,
+   "article": "https://en.wikipedia.org/wiki/Ki%E1%BA%BFn_Ph%C3%BAc",
+   "source_url": "https://en.wikipedia.org/wiki/Ki%E1%BA%BFn_Ph%C3%BAc",
+   "source_name": "Wikipedia: Kiến Phúc",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Hàm Nghi",
+   "title": "Emperor",
+   "start": 1884,
+   "end": 1885,
+   "article": "https://en.wikipedia.org/wiki/H%C3%A0m_Nghi",
+   "source_url": "https://en.wikipedia.org/wiki/H%C3%A0m_Nghi",
+   "source_name": "Wikipedia: Hàm Nghi",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Đồng Khánh",
+   "title": "Emperor",
+   "start": 1885,
+   "end": 1889,
+   "article": "https://en.wikipedia.org/wiki/%C4%90%E1%BB%93ng_Kh%C3%A1nh",
+   "source_url": "https://en.wikipedia.org/wiki/%C4%90%E1%BB%93ng_Kh%C3%A1nh",
+   "source_name": "Wikipedia: Đồng Khánh",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Thành Thái",
+   "title": "Emperor",
+   "start": 1889,
+   "end": 1907,
+   "article": "https://en.wikipedia.org/wiki/Th%C3%A0nh_Th%C3%A1i",
+   "source_url": "https://en.wikipedia.org/wiki/Th%C3%A0nh_Th%C3%A1i",
+   "source_name": "Wikipedia: Thành Thái",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Duy Tân",
+   "title": "Emperor",
+   "start": 1907,
+   "end": 1916,
+   "article": "https://en.wikipedia.org/wiki/Duy_T%C3%A2n",
+   "source_url": "https://en.wikipedia.org/wiki/Duy_T%C3%A2n",
+   "source_name": "Wikipedia: Duy Tân",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Khải Định",
+   "title": "Emperor",
+   "start": 1916,
+   "end": 1925,
+   "article": "https://en.wikipedia.org/wiki/Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh",
+   "source_url": "https://en.wikipedia.org/wiki/Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh",
+   "source_name": "Wikipedia: Khải Định",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  },
+  {
+   "name": "Bảo Đại",
+   "title": "Emperor",
+   "start": 1926,
+   "end": 1945,
+   "article": "https://en.wikipedia.org/wiki/B%E1%BA%A3o_%C4%90%E1%BA%A1i",
+   "source_url": "https://en.wikipedia.org/wiki/B%E1%BA%A3o_%C4%90%E1%BA%A1i",
+   "source_name": "Wikipedia: Bảo Đại",
+   "confidence": "curated-verified",
+   "polity_id": "vietnam-nguyen"
+  }
+ ]
+}

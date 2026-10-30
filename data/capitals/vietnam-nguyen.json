@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "vietnam-nguyen",
+ "label": "Nguyễn dynasty (Vietnam)",
+ "records": [
+  {
+   "name": "Huế",
+   "start": 1802,
+   "end": 1945,
+   "source_url": "https://en.wikipedia.org/wiki/Nguy%E1%BB%85n_dynasty",
+   "source_name": "Wikipedia: Nguyễn dynasty",
+   "confidence": "curated-verified"
+  }
+ ]
+}

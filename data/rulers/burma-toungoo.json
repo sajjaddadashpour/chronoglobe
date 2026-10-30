@@ -1,0 +1,174 @@
+{
+ "schema": 1,
+ "polity_id": "burma-toungoo",
+ "label": "Toungoo dynasty (Burma)",
+ "start": 1510,
+ "end": 1752,
+ "records": [
+  {
+   "name": "Mingyinyo",
+   "title": "King",
+   "start": 1510,
+   "end": 1530,
+   "article": "https://en.wikipedia.org/wiki/Mingyinyo",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Tabinshwehti",
+   "title": "King",
+   "start": 1530,
+   "end": 1550,
+   "article": "https://en.wikipedia.org/wiki/Tabinshwehti",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Bayinnaung",
+   "title": "King",
+   "start": 1550,
+   "end": 1581,
+   "article": "https://en.wikipedia.org/wiki/Bayinnaung",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Nanda Bayin",
+   "title": "King",
+   "start": 1581,
+   "end": 1599,
+   "article": "https://en.wikipedia.org/wiki/Nanda_Bayin",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Nyaungyan Min",
+   "title": "King",
+   "start": 1599,
+   "end": 1605,
+   "article": "https://en.wikipedia.org/wiki/Nyaungyan_Min",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Anaukpetlun",
+   "title": "King",
+   "start": 1605,
+   "end": 1628,
+   "article": "https://en.wikipedia.org/wiki/Anaukpetlun",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Minyedeippa",
+   "title": "King",
+   "start": 1628,
+   "end": 1629,
+   "article": "https://en.wikipedia.org/wiki/Minyedeippa",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Thalun",
+   "title": "King",
+   "start": 1629,
+   "end": 1648,
+   "article": "https://en.wikipedia.org/wiki/Thalun",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Pindale Min",
+   "title": "King",
+   "start": 1648,
+   "end": 1661,
+   "article": "https://en.wikipedia.org/wiki/Pindale_Min",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Pye Min",
+   "title": "King",
+   "start": 1661,
+   "end": 1672,
+   "article": "https://en.wikipedia.org/wiki/Pye_Min",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Narawara",
+   "title": "King",
+   "start": 1672,
+   "end": 1673,
+   "article": "https://en.wikipedia.org/wiki/Narawara",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Minye Kyawhtin",
+   "title": "King",
+   "start": 1673,
+   "end": 1698,
+   "article": "https://en.wikipedia.org/wiki/Minye_Kyawhtin",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Sanay Min",
+   "title": "King",
+   "start": 1698,
+   "end": 1714,
+   "article": "https://en.wikipedia.org/wiki/Sanay_Min",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Taninganway Min",
+   "title": "King",
+   "start": 1714,
+   "end": 1733,
+   "article": "https://en.wikipedia.org/wiki/Taninganway_Min",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  },
+  {
+   "name": "Mahadhammaraza Dipadi",
+   "title": "King",
+   "start": 1733,
+   "end": 1752,
+   "article": "https://en.wikipedia.org/wiki/Mahadhammaraza_Dipadi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-toungoo"
+  }
+ ]
+}

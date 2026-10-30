@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "polity_id": "tibet-ganden",
+ "label": "Ganden Phodrang (Tibet)",
+ "start": 1642,
+ "end": 1959,
+ "records": [
+  {
+   "name": "5th Dalai Lama",
+   "title": "Dalai Lama",
+   "start": 1642,
+   "end": 1682,
+   "article": "https://en.wikipedia.org/wiki/5th_Dalai_Lama",
+   "source_url": "https://en.wikipedia.org/wiki/5th_Dalai_Lama",
+   "source_name": "Wikipedia: 5th Dalai Lama",
+   "confidence": "curated-verified",
+   "polity_id": "tibet-ganden"
+  },
+  {
+   "name": "6th Dalai Lama",
+   "title": "Dalai Lama",
+   "start": 1697,
+   "end": 1706,
+   "article": "https://en.wikipedia.org/wiki/6th_Dalai_Lama",
+   "source_url": "https://en.wikipedia.org/wiki/6th_Dalai_Lama",
+   "source_name": "Wikipedia: 6th Dalai Lama",
+   "confidence": "curated-verified",
+   "polity_id": "tibet-ganden"
+  },
+  {
+   "name": "7th Dalai Lama",
+   "title": "Dalai Lama",
+   "start": 1720,
+   "end": 1757,
+   "article": "https://en.wikipedia.org/wiki/7th_Dalai_Lama",
+   "source_url": "https://en.wikipedia.org/wiki/7th_Dalai_Lama",
+   "source_name": "Wikipedia: 7th Dalai Lama",
+   "confidence": "curated-verified",
+   "polity_id": "tibet-ganden"
+  },
+  {
+   "name": "8th Dalai Lama",
+   "title": "Dalai Lama",
+   "start": 1758,
+   "end": 1804,
+   "article": "https://en.wikipedia.org/wiki/8th_Dalai_Lama",
+   "source_url": "https://en.wikipedia.org/wiki/8th_Dalai_Lama",
+   "source_name": "Wikipedia: 8th Dalai Lama",
+   "confidence": "curated-verified",
+   "polity_id": "tibet-ganden"
+  },
+  {
+   "name": "9th Dalai Lama",
+   "title": "Dalai Lama",
+   "start": 1810,
+   "end": 1815,
+   "article": "https://en.wikipedia.org/wiki/9th_Dalai_Lama",
+   "source_url": "https://en.wikipedia.org/wiki/9th_Dalai_Lama",
+   "source_name": "Wikipedia: 9th Dalai Lama",
+   "confidence": "curated-verified",
+   "polity_id": "tibet-ganden"
+  },
+  {
+   "name": "10th Dalai Lama",
+   "title": "Dalai Lama",
+   "start": 1826,
+   "end": 1837,
+   "article": "https://en.wikipedia.org/wiki/10th_Dalai_Lama",
+   "source_url": "https://en.wikipedia.org/wiki/10th_Dalai_Lama",
+   "source_name": "Wikipedia: 10th Dalai Lama",
+   "confidence": "curated-verified",
+   "polity_id": "tibet-ganden"
+  },
+  {
+   "name": "11th Dalai Lama",
+   "title": "Dalai Lama",
+   "start": 1842,
+   "end": 1856,
+   "article": "https://en.wikipedia.org/wiki/11th_Dalai_Lama",
+   "source_url": "https://en.wikipedia.org/wiki/11th_Dalai_Lama",
+   "source_name": "Wikipedia: 11th Dalai Lama",
+   "confidence": "curated-verified",
+   "polity_id": "tibet-ganden"
+  },
+  {
+   "name": "12th Dalai Lama",
+   "title": "Dalai Lama",
+   "start": 1860,
+   "end": 1875,
+   "article": "https://en.wikipedia.org/wiki/12th_Dalai_Lama",
+   "source_url": "https://en.wikipedia.org/wiki/12th_Dalai_Lama",
+   "source_name": "Wikipedia: 12th Dalai Lama",
+   "confidence": "curated-verified",
+   "polity_id": "tibet-ganden"
+  },
+  {
+   "name": "13th Dalai Lama",
+   "title": "Dalai Lama",
+   "start": 1879,
+   "end": 1933,
+   "article": "https://en.wikipedia.org/wiki/13th_Dalai_Lama",
+   "source_url": "https://en.wikipedia.org/wiki/13th_Dalai_Lama",
+   "source_name": "Wikipedia: 13th Dalai Lama",
+   "confidence": "curated-verified",
+   "polity_id": "tibet-ganden"
+  },
+  {
+   "name": "14th Dalai Lama",
+   "title": "Dalai Lama",
+   "start": 1940,
+   "end": 1959,
+   "article": "https://en.wikipedia.org/wiki/14th_Dalai_Lama",
+   "source_url": "https://en.wikipedia.org/wiki/14th_Dalai_Lama",
+   "source_name": "Wikipedia: 14th Dalai Lama",
+   "confidence": "curated-verified",
+   "polity_id": "tibet-ganden"
+  }
+ ]
+}

@@ -4182,5 +4182,669 @@
   "license": "Public domain",
   "what": "",
   "src": "portraits/bac574e0e423.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Joseph_Stalin": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:StalinCropped1943.jpg",
+  "file": "File:StalinCropped1943.jpg",
+  "artist": "Franklin D. Roosevelt Library Public Domain Photographs",
+  "license": "Public domain",
+  "what": "A cropped image of Joseph Stalin during the Tehran Conference. In the full photo he is sitting beside Franklin D. Roosevelt, and Winston Churchill on the portico of the Russian Embassy.",
+  "src": "portraits/4ae616eb7c91.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Nikita_Khrushchev": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:1956_Press_Photo_Communist_Party_Secretary_Nikita_S._Khrushchev_in_Moscow_(cropped).jpg",
+  "file": "File:1956_Press_Photo_Communist_Party_Secretary_Nikita_S._Khrushchev_in_Moscow_(cropped).jpg",
+  "artist": "TASS",
+  "license": "Public domain",
+  "what": "Retouched official picture of Soviet leader Nikita Khrushchev.",
+  "src": "portraits/c78fe81bc238.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Leonid_Brezhnev": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Leonid_Brezhnev,_Staatshoofden,_portretten,_Bestanddeelnr_925-6564_(cropped)(2).jpg",
+  "file": "File:Leonid_Brezhnev,_Staatshoofden,_portretten,_Bestanddeelnr_925-6564_(cropped)(2).jpg",
+  "artist": "Vladimir Musaelyan",
+  "license": "CC0",
+  "what": "Collectie / Archief : Fotocollectie Anefo Reportage / Serie : Leonid Brezjnev, leider van de Sovjet-Unie Beschrijving : staatshoofden, portretten Datum : 9 juni 1972 Locatie : Sovjet-Unie Trefwoorden ",
+  "src": "portraits/e8a945ca1c80.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Yuri_Andropov": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Yuri_Andropov_(cropped).jpg",
+  "file": "File:Yuri_Andropov_(cropped).jpg",
+  "artist": "TASS",
+  "license": "Public domain",
+  "what": "Soviet leader Yuri Andropov.",
+  "src": "portraits/2ca2678d100c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Konstantin_Chernenko": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD_%D0%A7%D0%B5%D1%80%D0%BD%D0%B5%D0%BD%D0%BA%D0%BE_(cropped).jpg",
+  "file": "File:Константин_Черненко_(cropped).jpg",
+  "artist": "Associated Press",
+  "license": "Public domain",
+  "what": "Генеральный секретарь ЦК КПСС Константин Черненко.",
+  "src": "portraits/c489244e488b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mikhail_Gorbachev": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev_(crop).jpg",
+  "file": "File:RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev_(crop).jpg",
+  "artist": "RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev.jpg: Vladimir Vyatkin / Владимир Вяткин derivative wor",
+  "license": "CC BY-SA 3.0",
+  "what": "“General Secretary of the CPSU CC M. Gorbachev”. General Secretary of the CPSU Central Committee Mikhail Gorbachev speaking at the 20th Congress of the VLKSM. Kremlin Palace of Congresses.",
+  "src": "portraits/78b4929872d9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Boris_Yeltsin": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Boris_Yeltsin_(3x4_cropped).jpg",
+  "file": "File:Boris_Yeltsin_(3x4_cropped).jpg",
+  "artist": "Presidential Press and Information Office",
+  "license": "CC BY 4.0",
+  "what": "Official portrait of Boris Yeltsin (Борис Николаевич Ельцин).",
+  "src": "portraits/1d93ec5b3b3c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Viktor_Chernomyrdin": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%95%D0%A0%D0%9D%D0%9E%D0%9C%D0%AB%D0%A0%D0%94%D0%98%D0%9D_%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80_%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87.jpg",
+  "file": "File:ЧЕРНОМЫРДИН_Виктор_Степанович.jpg",
+  "artist": "Александр Стручков",
+  "license": "CC BY-SA 3.0",
+  "what": "2003 г. ЧЕРНОМЫРДИН Виктор Степанович",
+  "src": "portraits/26e3a015e5ce.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Vladimir_Putin": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_(2026_02_23)_(cropped).jpg",
+  "file": "File:Vladimir_Putin_(2026_02_23)_(cropped).jpg",
+  "artist": "Kremlin.ru",
+  "license": "CC BY 4.0",
+  "what": "Vladimir Putin con il colonnello Vjacheslav Vedenin",
+  "src": "portraits/ac783b8c2e88.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Dmitry_Medvedev": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Dmitry_Medvedev_(2026-02-06).jpg",
+  "file": "File:Dmitry_Medvedev_(2026-02-06).jpg",
+  "artist": "Пресс-служба Президента России",
+  "license": "CC BY 4.0",
+  "what": "Deputy Chairman of the Security Council Dmitry Medvedev and Federation Council Speaker Valentina Matviyenko before the meeting with permanent members of the Security Council.",
+  "src": "portraits/4fe14b122c8b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Osman_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:I_Osman.jpg",
+  "file": "File:I_Osman.jpg",
+  "artist": "Ottoman miniature painting",
+  "license": "Public domain",
+  "what": "Osman I, the founder of the Ottoman Empire. Ottoman miniature painting. Located at Topkapı Sarayı Müzesi, Istanbul (Inv. H 1563, Fol. 37a).",
+  "src": "portraits/c08fe8869680.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Orhan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Metehanzade_orhangazi.jpg",
+  "file": "File:Metehanzade_orhangazi.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Detail of an Ottoman miniature painting depicting Orhan, Sultan of the Ottoman Empire from 1326 to 1360. The painting is preserved at the Topkapı Palace Museum in Istanbul, Turkey.",
+  "src": "portraits/9ca7017ff321.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Murad_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Murad_I.jpg",
+  "file": "File:Murad_I.jpg",
+  "artist": "Painting: Unknown artist Photograph: Sonia Halliday Photographs",
+  "license": "Public domain",
+  "what": "Detail of an Ottoman miniature painting depicting Murad I, Sultan of the Ottoman Empire from 1359 to 1389. The painting is preserved at the Topkapı Palace Museum in Istanbul, Turkey.",
+  "src": "portraits/a3436307a13e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Savc%C4%B1_Bey": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Rycaut1694bd1_0192_(cropped).jpg",
+  "file": "File:Rycaut1694bd1_0192_(cropped).jpg",
+  "artist": "en:Paul Rycaut, en:Sagredo, Giovanni",
+  "license": "Public domain",
+  "what": "Murad has his first-born son \"Saulex\" blinded, 1374",
+  "src": "portraits/acbfccbc49c3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Bayezid_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:The_accession_of_Sultan_Bayezid_I_(enthroned)._Ahmed%C3%AE,_Iskendername,_VBNM,_circa_1460.,_Cod._Or._XC_(57),_y._240b.jpg",
+  "file": "File:The_accession_of_Sultan_Bayezid_I_(enthroned)._Ahmedî,_Iskendername,_VBNM,_circa_1460.,_Cod._Or._XC_(57),_y._240b.jpg",
+  "artist": "1460 artist",
+  "license": "Public domain",
+  "what": "The accession of Sultan Bayezid I (enthroned). Ahmedî, Iskendername, VBNM, circa 1460, Cod. Or. XC (57), y. 240b \"This Iskandarnama manuscript contains 277 folios with 66 illustrations and a large num",
+  "src": "portraits/be1cc62c099c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/S%C3%BCleyman_%C3%87elebi": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Suleyman_Celebi_(166345075).jpg",
+  "file": "File:Suleyman_Celebi_(166345075).jpg",
+  "artist": "Jean-Jacques Boissard",
+  "license": "Public domain",
+  "what": "Süleyman Çelebi Jean-Jacques Boissard: Vitæ Et Icones Svltanorvm Tvrcicorvm, Principvm Persarvm aliorumque ... ab Osmane usque ad Mahometem II : Ad vivum ex antiquis Mettallis effictæ ... nunc descrip",
+  "src": "portraits/9ef9bc27a36a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/%C4%B0sa_%C3%87elebi": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_(Nachfolger)_-_Sultan_Iriscelebei_-_2244_-_Bavarian_State_Painting_Collections.jpg",
+  "file": "File:Paolo_Veronese_(Nachfolger)_-_Sultan_Iriscelebei_-_2244_-_Bavarian_State_Painting_Collections.jpg",
+  "artist": "Paolo Veronese",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/aeffbfb8b40f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mehmed_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mehmet_I_honoraries_miniature.jpg",
+  "file": "File:Mehmet_I_honoraries_miniature.jpg",
+  "artist": "Ottoman miniature painter",
+  "license": "Public domain",
+  "what": "Sultan Mehmed I with his dignitaries. Ottoman miniature painting, kept at Istanbul Üniversitesi Rektörlügü, Istanbul (Inv. T 5970, fol 264v) \"The manuscript Inv. T 5970 in the collection of the Istanb",
+  "src": "portraits/95f2f7333cdc.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Musa_%C3%87elebi": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_(Nachfolger)_-_Bildnis_des_Sultans_Moise_-_2238_-_Bavarian_State_Painting_Collections.jpg",
+  "file": "File:Paolo_Veronese_(Nachfolger)_-_Bildnis_des_Sultans_Moise_-_2238_-_Bavarian_State_Painting_Collections.jpg",
+  "artist": "Paolo Veronese",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/4386d9b9185d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Murad_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Murad_II._H%C3%BCnername,_folio_143b._TSMK_Hazine_1523_(created_1584-1588).jpg",
+  "file": "File:Murad_II._Hünername,_folio_143b._TSMK_Hazine_1523_(created_1584-1588).jpg",
+  "artist": "1584-1588 artist",
+  "license": "Public domain",
+  "what": "Murad II. Hünername, folio 143b. TSMK Hazine 1523 (created 1584-1588)",
+  "src": "portraits/0c934c529baf.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mehmed_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Bellini,_Gentile_-_Sultan_Mehmet_II.jpg",
+  "file": "File:Bellini,_Gentile_-_Sultan_Mehmet_II.jpg",
+  "artist": "Gentile Bellini",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/78686d5fe6f9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Bayezid_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_(Nachfolger)_-_Sultan_Bajozeth_II._-_2246_-_Bavarian_State_Painting_Collections.jpg",
+  "file": "File:Paolo_Veronese_(Nachfolger)_-_Sultan_Bajozeth_II._-_2246_-_Bavarian_State_Painting_Collections.jpg",
+  "artist": "Paolo Veronese",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/1be1b5a239ef.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Cem_Sultan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Cem_Sultan,_Pinturicchio,_liberia_piccolomini,_1502-07_circa,_Pio_II_giunge_ad_Ancona_per_dare_inizio_alla_crociata_07.jpg",
+  "file": "File:Cem_Sultan,_Pinturicchio,_liberia_piccolomini,_1502-07_circa,_Pio_II_giunge_ad_Ancona_per_dare_inizio_alla_crociata_07.jpg",
+  "artist": "Pinturicchio, 1502-07 circa",
+  "license": "CC BY-SA 3.0",
+  "what": "Cem Sultan, Pinturicchio, liberia piccolomini, 1502-07 circa, Pio II giunge ad Ancona per dare inizio alla crociata 07",
+  "src": "portraits/de71927ebca8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Selim_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Nakka%C5%9F_Selim.jpg",
+  "file": "File:Nakkaş_Selim.jpg",
+  "artist": "Naḳḳāş ʿOs̠mān",
+  "license": "Public domain",
+  "what": "Selim I., osmanische Miniatur, gemalt von Nakkaş Osman.",
+  "src": "portraits/cd91bf04c374.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Suleiman_the_Magnificent": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg",
+  "file": "File:EmperorSuleiman.jpg",
+  "artist": "Circle of Titian",
+  "license": "Public domain",
+  "what": "Delle tre versioni del ritratto di Solimano, ricordate dalle fonti come «di mano di Tiziano», ne sono giunte fino a noi solo due, iconograficamente diverse tra loro, ma entrambe riferibili alla botteg",
+  "src": "portraits/d6bab331babb.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Selim_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_(Nachfolger)_-_Sultan_Selim_II._-_2248_-_Bavarian_State_Painting_Collections.jpg",
+  "file": "File:Paolo_Veronese_(Nachfolger)_-_Sultan_Selim_II._-_2248_-_Bavarian_State_Painting_Collections.jpg",
+  "artist": "Follower of Paolo Veronese",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/f6dd37860d3d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Murad_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Murad_III._Semailname_(Millet_Library,_Ali_Em%C3%AEr%C3%AE_Collection,_History,_MS_no._1216).jpg",
+  "file": "File:Murad_III._Semailname_(Millet_Library,_Ali_Emîrî_Collection,_History,_MS_no._1216).jpg",
+  "artist": "16th century artist",
+  "license": "Public domain",
+  "what": "Murad III. Semailname (Millet Library, Ali Emîrî Collection, History, MS no. 1216)",
+  "src": "portraits/0366246269a1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mehmed_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sultan_Mehmet_III_of_the_Ottoman_Empire.jpg",
+  "file": "File:Sultan_Mehmet_III_of_the_Ottoman_Empire.jpg",
+  "artist": "Cristofano dell'Altissimo",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/5a6eaf290795.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ahmed_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sultan_Ahmet_I_(r._1603%E2%80%9317)_(cropped).jpg",
+  "file": "File:Portrait_of_Sultan_Ahmet_I_(r._1603–17)_(cropped).jpg",
+  "artist": "17th century artist",
+  "license": "CC0",
+  "what": "",
+  "src": "portraits/81763e1f2f80.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mustafa_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mustafa_I_portrait.jpg",
+  "file": "File:Mustafa_I_portrait.jpg",
+  "artist": "Unknown painter",
+  "license": "CC BY-SA 4.0",
+  "what": "Portrait of Mustafa I, Topkapi palace",
+  "src": "portraits/486099f902b6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Osman_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Osman_The_Young.jpg",
+  "file": "File:Osman_The_Young.jpg",
+  "artist": "Levni, Album, 1720-30, fol.1b . 2 January 1730. Unknown 1150 Sultan-Osman-Han",
+  "license": "CC BY-SA 4.0",
+  "what": "II.Osman",
+  "src": "portraits/95245d12b9db.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Murad_IV": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:IV_Murat.jpg",
+  "file": "File:IV_Murat.jpg",
+  "artist": "Ottoman miniature painting",
+  "license": "Public domain",
+  "what": "Sultan Murat IV on his way to the Baghdad campaign, dressed in the armour of an Arab. Topkapı Sarayı Müzesi, Istanbul (Inv. H 2134, Fol 1r)",
+  "src": "portraits/f4d8795ccc28.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ibrahim_%28Ottoman_sultan%29": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ibrahim_Deli.jpg",
+  "file": "File:Ibrahim_Deli.jpg",
+  "artist": "Ottoman miniature painting",
+  "license": "Public domain",
+  "what": "Sultan Ibrahim I \"the Mad\". Ottoman miniature painting, detail from a family-tree: The Sultan's portrait. [exhibition held at the Topkapı Palace Museum in Istanbul, 6.6.-6.9. 2000]. Topkapı Sarayı Müz",
+  "src": "portraits/0511758444b2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mehmed_IV": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mahomet_IV._sonst_Achmet_genannt_T%C3%BCrckischer_Ka%C3%BFser.jpg",
+  "file": "File:Mahomet_IV._sonst_Achmet_genannt_Türckischer_Kaÿser.jpg",
+  "artist": "Koppmayer, Jacob (1640-1701)",
+  "license": "Public domain",
+  "what": "IV. Mehmed (Isztambul, 1642. január 2. – Drinápoly, 1693. január 6.) oszmán szultán 1648-tól 1687-ig. Úgy ismert a történelemben, mint Mehmed Avci (a vadász), mivel nagyon szeretett vadászni.",
+  "src": "portraits/67b8344981cc.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ahmed_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ahmed_II_Sahand_Ace.jpg",
+  "file": "File:Ahmed_II_Sahand_Ace.jpg",
+  "artist": "https://www.pinterest.com",
+  "license": "CC BY-SA 4.0",
+  "what": "Ahmed II",
+  "src": "portraits/c29a7f449e4e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mustafa_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mustafa_II_dressed_in_full_armour.JPG",
+  "file": "File:Mustafa_II_dressed_in_full_armour.JPG",
+  "artist": "Levni",
+  "license": "Public domain",
+  "what": "Sultan Mustafa II dressed in full armour",
+  "src": "portraits/c50ff0a27cfc.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ahmed_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sultan_Ahmed_III_(1673%E2%80%931736),_three-quarter-length,_standing,_with_a_view_onto_the_Bosphorus_and_the_Hagia_Sophia_by_Jean-Baptiste_Vanmour.jpg",
+  "file": "File:Portrait_of_Sultan_Ahmed_III_(1673–1736),_three-quarter-length,_standing,_with_a_view_onto_the_Bosphorus_and_the_Hagia_Sophia_by_Jean-Baptiste_Vanmour.jpg",
+  "artist": "Jean-Baptiste Vanmour",
+  "license": "CC0",
+  "what": "Portrait of Sultan Ahmed III (1673–1736), three-quarter-length, standing, with a view onto the Bosphorus and the Hagia Sophia by Jean-Baptiste Vanmour",
+  "src": "portraits/0849755fcfbf.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mahmud_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sultan_Mahmud_I_%E2%80%93_Jean_Baptiste_Vanmour.jpg",
+  "file": "File:Sultan_Mahmud_I_–_Jean_Baptiste_Vanmour.jpg",
+  "artist": "Jean Baptiste Vanmour",
+  "license": "Public domain",
+  "what": "De sultan is geportretteerd in de open lucht vergezeld door twee dienaren. Op de achtergrond zien we enkele gebouwen. Mogelijk moet dit het haremgedeelte van het paleis van de sultan, het Topkapı Sara",
+  "src": "portraits/b4a7486e75a0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Osman_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:III.Osman.webp",
+  "file": "File:III.Osman.webp",
+  "artist": "III. Osman, Kebir Musavver Silsilenâme, Rafael, 1757-89 civarı, minyatür",
+  "license": "CC BY-SA 4.0",
+  "what": "III.Osman",
+  "src": "portraits/f161e81782b0.webp"
+ },
+ "https://en.wikipedia.org/wiki/Mustafa_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sultan_Mustafa_III.jpg",
+  "file": "File:Sultan_Mustafa_III.jpg",
+  "artist": "Silsilename:Levni",
+  "license": "Public domain",
+  "what": "Mustapha III",
+  "src": "portraits/3d544aaea567.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abdul_Hamid_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Abd%C3%BClhamid_I_of_the_Ottoman_Empire.jpg",
+  "file": "File:Portrait_of_Abdülhamid_I_of_the_Ottoman_Empire.jpg",
+  "artist": "Attribué à Ferdinando Tonioli",
+  "license": "Public domain",
+  "what": "Abdul Hamid I by Ferdinando Tonioli",
+  "src": "portraits/94f7b8b39d3d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Selim_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Konstantin_Kapidagli_002.jpg",
+  "file": "File:Konstantin_Kapidagli_002.jpg",
+  "artist": "Konstantin Kapıdağlı",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/4e775ab646bb.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mustafa_IV": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:IV.Mustafa.jpg",
+  "file": "File:IV.Mustafa.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY-SA 4.0",
+  "what": "Ottoman Sultan",
+  "src": "portraits/3b25a1f763da.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mahmud_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:II._Mahmud_(Bilinmeyen_Ressam).jpg",
+  "file": "File:II._Mahmud_(Bilinmeyen_Ressam).jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Anonymous. Portrait of Sultan Mahmud II. Mid-nineteenth century. Oil on canvas, 135 x 190 cm. Topkapı Palace Museum, Istanbul",
+  "src": "portraits/ef3e35517ef1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abd%C3%BClmecid_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sultan_Abd%C3%BClmecid%27in_%C5%9Fehzadelik_zamanlar%C4%B1.jpg",
+  "file": "File:Sultan_Abdülmecid'in_şehzadelik_zamanları.jpg",
+  "artist": "Konstantin Cretius",
+  "license": "Public domain",
+  "what": "An oil painting portrait of Sultan Abdülmecid from his princely period in the National Palaces Painting Museum.",
+  "src": "portraits/676ec2e3bb2d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abdulaziz": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sultan_Abd-ul-Aziz_-_P._Sebah_(1838-1910).jpg",
+  "file": "File:Sultan_Abd-ul-Aziz_-_P._Sebah_(1838-1910).jpg",
+  "artist": "Sebah, Pascal (1823–1886). Photographer, founder of the historic (now defunct) Foto Sabah in Beyoğlu, Istanbul, which wa",
+  "license": "Public domain",
+  "what": "Sultan Abd-ul-Aziz",
+  "src": "portraits/0704dcb37103.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Murad_V": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Murad_V.jpg",
+  "file": "File:Portrait_of_Murad_V.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "A portrait of young Murad V, Ottoman Turkey, Second Half 19th Century",
+  "src": "portraits/bab5b4aa94c0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abdul_Hamid_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sultan_Gazi_Abd%C3%BCl_Hamid_II_-_%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%A7%D9%84%D8%BA%D8%A7%D8%B2%D9%8A_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%AD%D9%85%D9%8A%D8%AF_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A.png",
+  "file": "File:Sultan_Gazi_Abdül_Hamid_II_-_السلطان_الغازي_عبد_الحميد_الثاني.png",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/e0860c9efa11.png"
+ },
+ "https://en.wikipedia.org/wiki/Mehmed_V": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sultan_Muhammed_Chan_V.,_Kaiser_der_Osmanen_1915_C._Pietzner.jpg",
+  "file": "File:Sultan_Muhammed_Chan_V.,_Kaiser_der_Osmanen_1915_C._Pietzner.jpg",
+  "artist": "Carl Pietzner",
+  "license": "Public domain",
+  "what": "Seine Majestät Sultan Muhammed Chan V., Kaiser der Osmanen",
+  "src": "portraits/93f184c1302a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mehmed_VI": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sultan_Mehmed_VI_of_the_Ottoman_Empire.jpg",
+  "file": "File:Sultan_Mehmed_VI_of_the_Ottoman_Empire.jpg",
+  "artist": "George Grantham Bain",
+  "license": "Public domain",
+  "what": "36th and last Sultan of the Ottoman Empire, also 115 th Caliph of Islam; Mehmed VI.",
+  "src": "portraits/204288a3a36c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Hongwu_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_assis_de_l%27empereur_Ming_Taizu.jpg",
+  "file": "File:Portrait_assis_de_l'empereur_Ming_Taizu.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/17019a0b7191.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Yongle_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_assis_de_l%27empereur_Ming_Chengzu.jpg",
+  "file": "File:Portrait_assis_de_l'empereur_Ming_Chengzu.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Seated portrait of Emperor Ming Chengzu",
+  "src": "portraits/c588761840ad.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Hongxi_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_assis_de_l%27empereur_Ming_Renzong.jpg",
+  "file": "File:Portrait_assis_de_l'empereur_Ming_Renzong.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/fab4bc16e892.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Xuande_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ming_Xuanzong.jpg",
+  "file": "File:Ming_Xuanzong.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/621d6b3e5488.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Emperor_Yingzong_of_Ming": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ming_Yingzong_(1).jpg",
+  "file": "File:Ming_Yingzong_(1).jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/63d97a662414.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Chenghua_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:MingXianzong1.jpg",
+  "file": "File:MingXianzong1.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/4f775f340834.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Hongzhi_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Hongzhi1.jpg",
+  "file": "File:Hongzhi1.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Ming dynasty 1368–1644 'Portrait of the Hongzhi Emperor' (reign 1488–1505) hanging scroll, ink and colours on silk209.8 x 154.4 cm, National Palace Museum, Taipei",
+  "src": "portraits/bcac1d628534.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Zhengde_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ming_Wuzong.jpg",
+  "file": "File:Ming_Wuzong.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/536e418250b4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jiajing_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_de_l%27empereur_Jiajing.jpg",
+  "file": "File:Portrait_officiel_de_l'empereur_Jiajing.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Portrait assis de l'empereur Jiajing (1507-1567) vêtu d'une robe décorée de douze dragons. Le motif du dragon (à cinq griffes), symbole du pouvoir impérial, est réservé à l'empereur et à sa famille. L",
+  "src": "portraits/125acedeb47c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Longqing_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:MingMuzong1.jpg",
+  "file": "File:MingMuzong1.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/c069711df515.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Wanli_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:MingShenzong1.jpg",
+  "file": "File:MingShenzong1.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/967c31012c8c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Taichang_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:MingGuangzong1.jpg",
+  "file": "File:MingGuangzong1.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/b3aba2a06828.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Tianqi_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_assis_de_l%27empereur_Tianqi.jpg",
+  "file": "File:Portrait_assis_de_l'empereur_Tianqi.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "​此像與其他後期的明代帝王像軸類似，頭戴翼善冠、身著龍袞服，正向坐於寶座上，後方安置大屏風。熹宗像可謂諸帝王像中擺設最為繽紛者。除了基本配備外，無論是玉雕龍紋寶座兩旁的紅漆金彩高几、几上的香爐、瓶花、書冊卷軸、寶座上枕肘的繡墩，連下方鋪設的地毯，都是裝飾繁耨、精緻豔麗。藉由錦簇花團般的佈景與袍服，構築屬於明代帝王的威儀與榮盛。",
+  "src": "portraits/28d13374642d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Shunzhi_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85%E4%B8%96%E7%A5%96%E9%A1%BA%E6%B2%BB%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F.jpg",
+  "file": "File:清世祖顺治皇帝朝服像.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "​清世祖顺治皇帝朝服像",
+  "src": "portraits/06e5877ce608.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Kangxi_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85%E5%9C%A3%E7%A5%96%E5%BA%B7%E7%86%99%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F.jpg",
+  "file": "File:清圣祖康熙皇帝朝服像.jpg",
+  "artist": "AnonymousUnknown author Qing Dynasty Court Painter",
+  "license": "Public domain",
+  "what": "Portrait of the Kangxi Emperor in Court Dress",
+  "src": "portraits/b5770c9c0ae7.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Yongzheng_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%E9%9B%8D%E6%AD%A3%E6%9C%9D%E6%9C%8D%E5%83%8F%E8%BD%B4.jpg",
+  "file": "File:雍正朝服像轴.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/9720ca3a4775.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Qianlong_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%E4%B9%BE%E9%9A%86%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E8%BD%B4.png",
+  "file": "File:乾隆皇帝朝服像轴.png",
+  "artist": "Giuseppe Castiglione",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/d241e14497aa.png"
+ },
+ "https://en.wikipedia.org/wiki/Jiaqing_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E4%BB%81%E5%AE%97%E5%98%89%E5%BA%86%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg",
+  "file": "File:清_佚名_《清仁宗嘉庆皇帝朝服像》.jpg",
+  "artist": "Annonymous Qing Dynasty Court Painter",
+  "license": "Public domain",
+  "what": "Qing Dynasty Anonymous \"The Emperor Renzong Jiaqing of the Qing Dynasty\"",
+  "src": "portraits/a44885118b0d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Daoguang_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85%E4%BA%BA%E7%94%BB%E6%97%BB%E5%AE%81%E6%9C%9D%E6%9C%8D%E5%83%8F%E8%BD%B4.png",
+  "file": "File:清人画旻宁朝服像轴.png",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/ca5e39826107.png"
+ },
+ "https://en.wikipedia.org/wiki/Xianfeng_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%E3%80%8A%E5%92%B8%E4%B8%B0%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg",
+  "file": "File:《咸丰皇帝朝服像》.jpg",
+  "artist": "Qing Dynasty Court Painter",
+  "license": "Public domain",
+  "what": "Statue of Emperor Xianfeng",
+  "src": "portraits/43c7a809bc9e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Tongzhi_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E7%A9%86%E5%AE%97%E5%90%8C%E6%B2%BB%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg",
+  "file": "File:清_佚名_《清穆宗同治皇帝朝服像》.jpg",
+  "artist": "Annonymous Qing Dynasty Court Painter",
+  "license": "Public domain",
+  "what": "\"Portrait of Emperor Muzong Tongzhi of the Qing Dynasty\"",
+  "src": "portraits/75ef662e4173.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Guangxu_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%E5%85%89%E7%BB%AA%E5%B8%9D.jpg",
+  "file": "File:光绪帝.jpg",
+  "artist": "AnonymousUnknown author",
+  "license": "Public domain",
+  "what": "​光绪帝画像",
+  "src": "portraits/52c251d8f853.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Xuantong_Emperor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Puyi,_Manchukuo_period_(cropped).jpg",
+  "file": "File:Puyi,_Manchukuo_period_(cropped).jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "MANCHURIA PERIOD PUYI",
+  "src": "portraits/2b56ff2a95dd.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mao_Zedong": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mao_Zedong_1950_Portrait_(3x4_cropped)(2).jpg",
+  "file": "File:Mao_Zedong_1950_Portrait_(3x4_cropped)(2).jpg",
+  "artist": "Chen Zhengqing (1917–1966)",
+  "license": "Public domain",
+  "what": "This is an official portrait of Mao Zedong (aka Mao Tse-Tung), chairman of the Chinese Communist Party, taken on November 10, 1950, in Beijing, China.",
+  "src": "portraits/8828761228a0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Hua_Guofeng": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_de_Bretagne_-_Hua_Guofeng_197904-02_(cropped).jpg",
+  "file": "File:Musée_de_Bretagne_-_Hua_Guofeng_197904-02_(cropped).jpg",
+  "artist": "Sigismond Michalowski",
+  "license": "CC BY-SA 4.0",
+  "what": "Visite officielle de Hua Guofeng à Rennes en avril 1979.",
+  "src": "portraits/3dd3be5e8a53.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Hu_Yaobang": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Hu_Yaobang_and_Nilde_Iotti_(7)_(4to3).jpg",
+  "file": "File:Hu_Yaobang_and_Nilde_Iotti_(7)_(4to3).jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY-SA 4.0",
+  "what": "Hu Yaobang and Nilde Iotti",
+  "src": "portraits/28fb4c81e070.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Zhao_Ziyang": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Bezoek_Chinese_premier_Zhao_Ziyang_,_met_premier_Lubbers_tijdens_regeringsdiner,_Bestanddeelnr_933-3563_(cropped).jpg",
+  "file": "File:Bezoek_Chinese_premier_Zhao_Ziyang_,_met_premier_Lubbers_tijdens_regeringsdiner,_Bestanddeelnr_933-3563_(cropped).jpg",
+  "artist": "Rob Bogaerts / Anefo",
+  "license": "CC0",
+  "what": "Collectie / Archief : Fotocollectie Anefo Reportage / Serie : [ onbekend ] Beschrijving : Bezoek Chinese premier Zhao Ziyang , met premier Lubbers tijdens regeringsdiner Datum : 17 juni 1985 Trefwoord",
+  "src": "portraits/b4e94881f8b0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jiang_Zemin": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:President_Jiang_Zemin_2002.png",
+  "file": "File:President_Jiang_Zemin_2002.png",
+  "artist": "The Presidential Press and Information Office",
+  "license": "CC BY 4.0",
+  "what": "Президент России Владимир Путин с Председателем КНР Цзян Цзэминем во время церемонии подписания российско-китайских документов.",
+  "src": "portraits/83250eeabba5.png"
+ },
+ "https://en.wikipedia.org/wiki/Hu_Jintao": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Chinese_President_Hu_Jintao_in_2011.jpg",
+  "file": "File:Chinese_President_Hu_Jintao_in_2011.jpg",
+  "artist": "Dilma Rousseff from Brasil",
+  "license": "CC BY-SA 2.0",
+  "what": "Hu Jintao: General Secretary of the Chinese Communist Party (2002-2012)",
+  "src": "portraits/fb6a5e81d696.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Xi_Jinping": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_visits_China_(55066713683)_(cropped%2Bangle).jpg",
+  "file": "File:Prime_Minister_Keir_Starmer_visits_China_(55066713683)_(cropped+angle).jpg",
+  "artist": "Simon Dawson / No 10 Downing Street",
+  "license": "CC BY 4.0",
+  "what": "29/01/2026. Beijing, China. Prime Minister of the United Kingdom Keir Starmer meets General Secretary of the Chinese Communist Party Xi Jinping for a bilateral meeting at the Great Hall of the People.",
+  "src": "portraits/0c303e154ecd.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Liu_Shaoqi": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Liu_Shaoqi_in_1959.jpg",
+  "file": "File:Liu_Shaoqi_in_1959.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Liu Shaoqi in 1959",
+  "src": "portraits/ae0ba3b6c375.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Li_Xiannian": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Li_Xiannian_(2).jpg",
+  "file": "File:Li_Xiannian_(2).jpg",
+  "artist": "NARA",
+  "license": "Public domain",
+  "what": "Li Xiannian before a state dinner",
+  "src": "portraits/170b8c7866e1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Yang_Shangkun": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Yang_Shangkun_2.jpg",
+  "file": "File:Yang_Shangkun_2.jpg",
+  "artist": "unknown author",
+  "license": "Public domain",
+  "what": "Yang Shangkun",
+  "src": "portraits/123cdd1af407.jpg"
  }
 }

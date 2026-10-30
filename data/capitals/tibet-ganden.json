@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "tibet-ganden",
+ "label": "Ganden Phodrang (Tibet)",
+ "records": [
+  {
+   "name": "Lhasa",
+   "start": 1642,
+   "end": 1959,
+   "source_url": "https://en.wikipedia.org/wiki/Ganden_Phodrang",
+   "source_name": "Wikipedia: Ganden Phodrang (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

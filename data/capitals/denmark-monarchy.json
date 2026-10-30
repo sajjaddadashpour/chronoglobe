@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "denmark-monarchy",
+ "label": "Denmark (monarchy)",
+ "records": [
+  {
+   "name": "Copenhagen",
+   "start": 1448,
+   "end": 1849,
+   "source_url": "https://en.wikipedia.org/wiki/Denmark",
+   "source_name": "Wikipedia: Denmark (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

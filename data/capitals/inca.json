@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "inca",
+ "label": "Inca Empire",
+ "records": [
+  {
+   "name": "Cusco",
+   "start": 1438,
+   "end": 1572,
+   "source_url": "https://en.wikipedia.org/wiki/Inca_Empire",
+   "source_name": "Wikipedia: Inca Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

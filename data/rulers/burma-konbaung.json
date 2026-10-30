@@ -1,0 +1,130 @@
+{
+ "schema": 1,
+ "polity_id": "burma-konbaung",
+ "label": "Konbaung dynasty (Burma)",
+ "start": 1752,
+ "end": 1885,
+ "records": [
+  {
+   "name": "Alaungpaya",
+   "title": "King",
+   "start": 1752,
+   "end": 1760,
+   "article": "https://en.wikipedia.org/wiki/Alaungpaya",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  },
+  {
+   "name": "Naungdawgyi",
+   "title": "King",
+   "start": 1760,
+   "end": 1763,
+   "article": "https://en.wikipedia.org/wiki/Naungdawgyi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  },
+  {
+   "name": "Hsinbyushin",
+   "title": "King",
+   "start": 1763,
+   "end": 1776,
+   "article": "https://en.wikipedia.org/wiki/Hsinbyushin",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  },
+  {
+   "name": "Singu Min",
+   "title": "King",
+   "start": 1776,
+   "end": 1782,
+   "article": "https://en.wikipedia.org/wiki/Singu_Min",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  },
+  {
+   "name": "Phaungkaza Maung Maung",
+   "title": "King",
+   "start": 1782,
+   "end": 1782,
+   "article": "https://en.wikipedia.org/wiki/Phaungkaza_Maung_Maung",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  },
+  {
+   "name": "Bodawpaya",
+   "title": "King",
+   "start": 1782,
+   "end": 1819,
+   "article": "https://en.wikipedia.org/wiki/Bodawpaya",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  },
+  {
+   "name": "Bagyidaw",
+   "title": "King",
+   "start": 1819,
+   "end": 1837,
+   "article": "https://en.wikipedia.org/wiki/Bagyidaw",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  },
+  {
+   "name": "Tharrawaddy Min",
+   "title": "King",
+   "start": 1837,
+   "end": 1846,
+   "article": "https://en.wikipedia.org/wiki/Tharrawaddy_Min",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  },
+  {
+   "name": "Pagan Min",
+   "title": "King",
+   "start": 1846,
+   "end": 1853,
+   "article": "https://en.wikipedia.org/wiki/Pagan_Min",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  },
+  {
+   "name": "Mindon Min",
+   "title": "King",
+   "start": 1853,
+   "end": 1878,
+   "article": "https://en.wikipedia.org/wiki/Mindon_Min",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  },
+  {
+   "name": "Thibaw Min",
+   "title": "King",
+   "start": 1878,
+   "end": 1885,
+   "article": "https://en.wikipedia.org/wiki/Thibaw_Min",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "burma-konbaung"
+  }
+ ]
+}

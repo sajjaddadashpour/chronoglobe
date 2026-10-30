@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "polity_id": "burma-toungoo",
+ "label": "Toungoo dynasty (Burma)",
+ "records": [
+  {
+   "name": "Toungoo",
+   "start": 1510,
+   "end": 1539,
+   "source_url": "https://en.wikipedia.org/wiki/Toungoo_dynasty",
+   "source_name": "Wikipedia: Toungoo dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Pegu",
+   "start": 1539,
+   "end": 1599,
+   "source_url": "https://en.wikipedia.org/wiki/Toungoo_dynasty",
+   "source_name": "Wikipedia: Toungoo dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ava",
+   "start": 1599,
+   "end": 1613,
+   "source_url": "https://en.wikipedia.org/wiki/Toungoo_dynasty",
+   "source_name": "Wikipedia: Toungoo dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Pegu",
+   "start": 1613,
+   "end": 1635,
+   "source_url": "https://en.wikipedia.org/wiki/Toungoo_dynasty",
+   "source_name": "Wikipedia: Toungoo dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ava",
+   "start": 1635,
+   "end": 1752,
+   "source_url": "https://en.wikipedia.org/wiki/Toungoo_dynasty",
+   "source_name": "Wikipedia: Toungoo dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

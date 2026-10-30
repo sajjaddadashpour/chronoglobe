@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "bukhara",
+ "label": "Khanate of Bukhara",
+ "records": [
+  {
+   "name": "Bukhara",
+   "start": 1562,
+   "end": 1562,
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

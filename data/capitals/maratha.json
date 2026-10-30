@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "polity_id": "maratha",
+ "label": "Maratha Confederacy",
+ "records": [
+  {
+   "name": "Royal seat: Rajgad",
+   "start": 1647,
+   "end": 1674,
+   "source_url": "https://en.wikipedia.org/wiki/Maratha_Confederacy",
+   "source_name": "Wikipedia: Maratha Confederacy (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Raigad",
+   "start": 1674,
+   "end": 1689,
+   "source_url": "https://en.wikipedia.org/wiki/Maratha_Confederacy",
+   "source_name": "Wikipedia: Maratha Confederacy (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Jinji",
+   "start": 1689,
+   "end": 1698,
+   "source_url": "https://en.wikipedia.org/wiki/Maratha_Confederacy",
+   "source_name": "Wikipedia: Maratha Confederacy (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Satara",
+   "start": 1700,
+   "end": 1818,
+   "source_url": "https://en.wikipedia.org/wiki/Maratha_Confederacy",
+   "source_name": "Wikipedia: Maratha Confederacy (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Peshwa's seat: Poona",
+   "start": 1728,
+   "end": 1818,
+   "source_url": "https://en.wikipedia.org/wiki/Maratha_Confederacy",
+   "source_name": "Wikipedia: Maratha Confederacy (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

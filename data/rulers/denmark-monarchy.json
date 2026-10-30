@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "polity_id": "denmark-monarchy",
+ "label": "Denmark (monarchy)",
+ "start": 1448,
+ "end": 1849,
+ "records": [
+  {
+   "name": "Christian I of Denmark",
+   "title": "King",
+   "start": 1448,
+   "end": 1481,
+   "article": "https://en.wikipedia.org/wiki/Christian_I_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Christian_I_of_Denmark",
+   "source_name": "Wikipedia: Christian I of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "John, King of Denmark",
+   "title": "King",
+   "start": 1481,
+   "end": 1513,
+   "article": "https://en.wikipedia.org/wiki/John%2C_King_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/John%2C_King_of_Denmark",
+   "source_name": "Wikipedia: John, King of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Christian II of Denmark",
+   "title": "King",
+   "start": 1513,
+   "end": 1523,
+   "article": "https://en.wikipedia.org/wiki/Christian_II_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Christian_II_of_Denmark",
+   "source_name": "Wikipedia: Christian II of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Frederick I of Denmark",
+   "title": "King",
+   "start": 1523,
+   "end": 1533,
+   "article": "https://en.wikipedia.org/wiki/Frederick_I_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Frederick_I_of_Denmark",
+   "source_name": "Wikipedia: Frederick I of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Christian III of Denmark",
+   "title": "King",
+   "start": 1534,
+   "end": 1559,
+   "article": "https://en.wikipedia.org/wiki/Christian_III_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Christian_III_of_Denmark",
+   "source_name": "Wikipedia: Christian III of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Frederick II of Denmark",
+   "title": "King",
+   "start": 1559,
+   "end": 1588,
+   "article": "https://en.wikipedia.org/wiki/Frederick_II_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Frederick_II_of_Denmark",
+   "source_name": "Wikipedia: Frederick II of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Christian IV of Denmark",
+   "title": "King",
+   "start": 1588,
+   "end": 1648,
+   "article": "https://en.wikipedia.org/wiki/Christian_IV_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Christian_IV_of_Denmark",
+   "source_name": "Wikipedia: Christian IV of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Frederick III of Denmark",
+   "title": "King",
+   "start": 1648,
+   "end": 1670,
+   "article": "https://en.wikipedia.org/wiki/Frederick_III_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Frederick_III_of_Denmark",
+   "source_name": "Wikipedia: Frederick III of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Christian V of Denmark",
+   "title": "King",
+   "start": 1670,
+   "end": 1699,
+   "article": "https://en.wikipedia.org/wiki/Christian_V_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Christian_V_of_Denmark",
+   "source_name": "Wikipedia: Christian V of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Frederick IV of Denmark",
+   "title": "King",
+   "start": 1699,
+   "end": 1730,
+   "article": "https://en.wikipedia.org/wiki/Frederick_IV_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Frederick_IV_of_Denmark",
+   "source_name": "Wikipedia: Frederick IV of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Christian VI of Denmark",
+   "title": "King",
+   "start": 1730,
+   "end": 1746,
+   "article": "https://en.wikipedia.org/wiki/Christian_VI_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Christian_VI_of_Denmark",
+   "source_name": "Wikipedia: Christian VI of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Frederick V of Denmark",
+   "title": "King",
+   "start": 1746,
+   "end": 1766,
+   "article": "https://en.wikipedia.org/wiki/Frederick_V_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Frederick_V_of_Denmark",
+   "source_name": "Wikipedia: Frederick V of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Christian VII of Denmark",
+   "title": "King",
+   "start": 1766,
+   "end": 1808,
+   "article": "https://en.wikipedia.org/wiki/Christian_VII_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Christian_VII_of_Denmark",
+   "source_name": "Wikipedia: Christian VII of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Frederick VI of Denmark",
+   "title": "King",
+   "start": 1808,
+   "end": 1839,
+   "article": "https://en.wikipedia.org/wiki/Frederick_VI_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Frederick_VI_of_Denmark",
+   "source_name": "Wikipedia: Frederick VI of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Christian VIII of Denmark",
+   "title": "King",
+   "start": 1839,
+   "end": 1848,
+   "article": "https://en.wikipedia.org/wiki/Christian_VIII_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Christian_VIII_of_Denmark",
+   "source_name": "Wikipedia: Christian VIII of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  },
+  {
+   "name": "Frederick VII of Denmark",
+   "title": "King",
+   "start": 1848,
+   "end": 1849,
+   "article": "https://en.wikipedia.org/wiki/Frederick_VII_of_Denmark",
+   "source_url": "https://en.wikipedia.org/wiki/Frederick_VII_of_Denmark",
+   "source_name": "Wikipedia: Frederick VII of Denmark",
+   "confidence": "curated-verified",
+   "polity_id": "denmark-monarchy"
+  }
+ ]
+}

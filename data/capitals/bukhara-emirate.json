@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "bukhara-emirate",
+ "label": "Emirate of Bukhara",
+ "records": [
+  {
+   "name": "Bukhara",
+   "start": 1785,
+   "end": 1920,
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara",
+   "source_name": "Wikipedia: Emirate of Bukhara (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

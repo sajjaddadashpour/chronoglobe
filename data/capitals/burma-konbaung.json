@@ -1,0 +1,63 @@
+{
+ "schema": 1,
+ "polity_id": "burma-konbaung",
+ "label": "Konbaung dynasty (Burma)",
+ "records": [
+  {
+   "name": "Shwebo",
+   "start": 1752,
+   "end": 1760,
+   "source_url": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
+   "source_name": "Wikipedia: Konbaung dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Sagaing",
+   "start": 1760,
+   "end": 1765,
+   "source_url": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
+   "source_name": "Wikipedia: Konbaung dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ava",
+   "start": 1765,
+   "end": 1783,
+   "source_url": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
+   "source_name": "Wikipedia: Konbaung dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ava",
+   "start": 1821,
+   "end": 1842,
+   "source_url": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
+   "source_name": "Wikipedia: Konbaung dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Amarapura",
+   "start": 1783,
+   "end": 1821,
+   "source_url": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
+   "source_name": "Wikipedia: Konbaung dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Amarapura",
+   "start": 1842,
+   "end": 1857,
+   "source_url": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
+   "source_name": "Wikipedia: Konbaung dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Mandalay",
+   "start": 1857,
+   "end": 1885,
+   "source_url": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
+   "source_name": "Wikipedia: Konbaung dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

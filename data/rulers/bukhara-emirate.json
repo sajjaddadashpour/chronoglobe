@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "polity_id": "bukhara-emirate",
+ "label": "Emirate of Bukhara",
+ "start": 1785,
+ "end": 1920,
+ "records": [
+  {
+   "name": "Daniyal biy",
+   "title": "Emir",
+   "start": 1758,
+   "end": 1785,
+   "article": "https://en.wikipedia.org/wiki/Daniyal_biy",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara",
+   "source_name": "Wikipedia: Emirate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara-emirate"
+  },
+  {
+   "name": "Shahmurad",
+   "title": "Emir",
+   "start": 1785,
+   "end": 1800,
+   "article": "https://en.wikipedia.org/wiki/Shahmurad",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara",
+   "source_name": "Wikipedia: Emirate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara-emirate"
+  },
+  {
+   "name": "Haydar bin Shahmurad",
+   "title": "Emir",
+   "start": 1800,
+   "end": 1826,
+   "article": "https://en.wikipedia.org/wiki/Haydar_bin_Shahmurad",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara",
+   "source_name": "Wikipedia: Emirate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara-emirate"
+  },
+  {
+   "name": "Mir Hussein bin Haydar",
+   "title": "Emir",
+   "start": 1826,
+   "end": 1827,
+   "article": "https://en.wikipedia.org/wiki/Mir_Hussein_bin_Haydar",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara",
+   "source_name": "Wikipedia: Emirate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara-emirate"
+  },
+  {
+   "name": "Umar bin Haydar",
+   "title": "Emir",
+   "start": 1827,
+   "end": 1827,
+   "article": "https://en.wikipedia.org/wiki/Umar_bin_Haydar",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara",
+   "source_name": "Wikipedia: Emirate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara-emirate"
+  },
+  {
+   "name": "Nasrullah Khan (Bukhara)",
+   "title": "Emir",
+   "start": 1827,
+   "end": 1860,
+   "article": "https://en.wikipedia.org/wiki/Nasrullah_Khan_%28Bukhara%29",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara",
+   "source_name": "Wikipedia: Emirate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara-emirate"
+  },
+  {
+   "name": "Muzaffar bin Nasrullah",
+   "title": "Emir",
+   "start": 1860,
+   "end": 1885,
+   "article": "https://en.wikipedia.org/wiki/Muzaffar_bin_Nasrullah",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara",
+   "source_name": "Wikipedia: Emirate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara-emirate"
+  },
+  {
+   "name": "'Abd al-Ahad Khan",
+   "title": "Emir",
+   "start": 1885,
+   "end": 1910,
+   "article": "https://en.wikipedia.org/wiki/%27Abd_al-Ahad_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara",
+   "source_name": "Wikipedia: Emirate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara-emirate"
+  },
+  {
+   "name": "Mohammed Alim Khan",
+   "title": "Emir",
+   "start": 1910,
+   "end": 1920,
+   "article": "https://en.wikipedia.org/wiki/Mohammed_Alim_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara",
+   "source_name": "Wikipedia: Emirate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara-emirate"
+  }
+ ]
+}

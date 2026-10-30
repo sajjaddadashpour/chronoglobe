@@ -767,6 +767,215 @@
      "title": "Emperor"
     },
     {
+     "type": "manual",
+     "title": "Shogun",
+     "records": [
+      {
+       "name": "Ashikaga Takauji",
+       "title": "Shogun",
+       "start": 1338,
+       "end": 1358,
+       "page": "Ashikaga_Takauji"
+      },
+      {
+       "name": "Ashikaga Yoshiakira",
+       "title": "Shogun",
+       "start": 1358,
+       "end": 1367,
+       "page": "Ashikaga_Yoshiakira"
+      },
+      {
+       "name": "Ashikaga Yoshimitsu",
+       "title": "Shogun",
+       "start": 1368,
+       "end": 1394,
+       "page": "Ashikaga_Yoshimitsu"
+      },
+      {
+       "name": "Ashikaga Yoshimochi",
+       "title": "Shogun",
+       "start": 1395,
+       "end": 1423,
+       "page": "Ashikaga_Yoshimochi"
+      },
+      {
+       "name": "Ashikaga Yoshikazu",
+       "title": "Shogun",
+       "start": 1423,
+       "end": 1425,
+       "page": "Ashikaga_Yoshikazu"
+      },
+      {
+       "name": "Ashikaga Yoshinori",
+       "title": "Shogun",
+       "start": 1429,
+       "end": 1441,
+       "page": "Ashikaga_Yoshinori"
+      },
+      {
+       "name": "Ashikaga Yoshikatsu",
+       "title": "Shogun",
+       "start": 1442,
+       "end": 1443,
+       "page": "Ashikaga_Yoshikatsu"
+      },
+      {
+       "name": "Ashikaga Yoshimasa",
+       "title": "Shogun",
+       "start": 1449,
+       "end": 1473,
+       "page": "Ashikaga_Yoshimasa"
+      },
+      {
+       "name": "Ashikaga Yoshihisa",
+       "title": "Shogun",
+       "start": 1473,
+       "end": 1489,
+       "page": "Ashikaga_Yoshihisa"
+      },
+      {
+       "name": "Ashikaga Yoshitane",
+       "title": "Shogun",
+       "start": 1490,
+       "end": 1493,
+       "page": "Ashikaga_Yoshitane"
+      },
+      {
+       "name": "Ashikaga Yoshizumi",
+       "title": "Shogun",
+       "start": 1494,
+       "end": 1508,
+       "page": "Ashikaga_Yoshizumi"
+      },
+      {
+       "name": "Ashikaga Yoshiharu",
+       "title": "Shogun",
+       "start": 1521,
+       "end": 1546,
+       "page": "Ashikaga_Yoshiharu"
+      },
+      {
+       "name": "Ashikaga Yoshiteru",
+       "title": "Shogun",
+       "start": 1546,
+       "end": 1565,
+       "page": "Ashikaga_Yoshiteru"
+      },
+      {
+       "name": "Ashikaga Yoshiaki",
+       "title": "Shogun",
+       "start": 1568,
+       "end": 1573,
+       "page": "Ashikaga_Yoshiaki"
+      },
+      {
+       "name": "Tokugawa Ieyasu",
+       "title": "Shogun",
+       "start": 1603,
+       "end": 1605,
+       "page": "Tokugawa_Ieyasu"
+      },
+      {
+       "name": "Tokugawa Hidetada",
+       "title": "Shogun",
+       "start": 1605,
+       "end": 1623,
+       "page": "Tokugawa_Hidetada"
+      },
+      {
+       "name": "Tokugawa Iemitsu",
+       "title": "Shogun",
+       "start": 1623,
+       "end": 1651,
+       "page": "Tokugawa_Iemitsu"
+      },
+      {
+       "name": "Tokugawa Ietsuna",
+       "title": "Shogun",
+       "start": 1651,
+       "end": 1680,
+       "page": "Tokugawa_Ietsuna"
+      },
+      {
+       "name": "Tokugawa Tsunayoshi",
+       "title": "Shogun",
+       "start": 1680,
+       "end": 1709,
+       "page": "Tokugawa_Tsunayoshi"
+      },
+      {
+       "name": "Tokugawa Ienobu",
+       "title": "Shogun",
+       "start": 1709,
+       "end": 1712,
+       "page": "Tokugawa_Ienobu"
+      },
+      {
+       "name": "Tokugawa Ietsugu",
+       "title": "Shogun",
+       "start": 1713,
+       "end": 1716,
+       "page": "Tokugawa_Ietsugu"
+      },
+      {
+       "name": "Tokugawa Yoshimune",
+       "title": "Shogun",
+       "start": 1716,
+       "end": 1745,
+       "page": "Tokugawa_Yoshimune"
+      },
+      {
+       "name": "Tokugawa Ieshige",
+       "title": "Shogun",
+       "start": 1745,
+       "end": 1760,
+       "page": "Tokugawa_Ieshige"
+      },
+      {
+       "name": "Tokugawa Ieharu",
+       "title": "Shogun",
+       "start": 1760,
+       "end": 1786,
+       "page": "Tokugawa_Ieharu"
+      },
+      {
+       "name": "Tokugawa Ienari",
+       "title": "Shogun",
+       "start": 1787,
+       "end": 1837,
+       "page": "Tokugawa_Ienari"
+      },
+      {
+       "name": "Tokugawa Ieyoshi",
+       "title": "Shogun",
+       "start": 1837,
+       "end": 1853,
+       "page": "Tokugawa_Ieyoshi"
+      },
+      {
+       "name": "Tokugawa Iesada",
+       "title": "Shogun",
+       "start": 1853,
+       "end": 1858,
+       "page": "Tokugawa_Iesada"
+      },
+      {
+       "name": "Tokugawa Iemochi",
+       "title": "Shogun",
+       "start": 1858,
+       "end": 1866,
+       "page": "Tokugawa_Iemochi"
+      },
+      {
+       "name": "Tokugawa Yoshinobu",
+       "title": "Shogun",
+       "start": 1867,
+       "end": 1868,
+       "page": "Tokugawa_Yoshinobu"
+      }
+     ]
+    },
+    {
      "type": "wikidata_position",
      "qid": "Q274948",
      "title": "Prime Minister"
@@ -786,7 +995,8 @@
      "end": null,
      "page": "Tokyo"
     }
-   ]
+   ],
+   "end_shogun": 1868
   },
   {
    "id": "mughal",
@@ -2746,6 +2956,515 @@
      "page": "Aq_Qoyunlu"
     }
    ]
+  },
+  {
+   "id": "vietnam-nguyen",
+   "label": "Nguyễn dynasty (Vietnam)",
+   "start": 1802,
+   "end": 1945,
+   "article": "Nguyễn_dynasty",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Emperor",
+     "records": [
+      {
+       "name": "Gia Long",
+       "title": "Emperor",
+       "start": 1802,
+       "end": 1820,
+       "page": "Gia_Long"
+      },
+      {
+       "name": "Minh Mạng",
+       "title": "Emperor",
+       "start": 1820,
+       "end": 1841,
+       "page": "Minh_Mạng"
+      },
+      {
+       "name": "Thiệu Trị",
+       "title": "Emperor",
+       "start": 1841,
+       "end": 1847,
+       "page": "Thiệu_Trị"
+      },
+      {
+       "name": "Tự Đức",
+       "title": "Emperor",
+       "start": 1847,
+       "end": 1883,
+       "page": "Tự_Đức"
+      },
+      {
+       "name": "Dục Đức",
+       "title": "Emperor",
+       "start": 1883,
+       "end": 1883,
+       "page": "Dục_Đức"
+      },
+      {
+       "name": "Hiệp Hòa",
+       "title": "Emperor",
+       "start": 1883,
+       "end": 1883,
+       "page": "Hiệp_Hòa"
+      },
+      {
+       "name": "Kiến Phúc",
+       "title": "Emperor",
+       "start": 1883,
+       "end": 1884,
+       "page": "Kiến_Phúc"
+      },
+      {
+       "name": "Hàm Nghi",
+       "title": "Emperor",
+       "start": 1884,
+       "end": 1885,
+       "page": "Hàm_Nghi"
+      },
+      {
+       "name": "Đồng Khánh",
+       "title": "Emperor",
+       "start": 1885,
+       "end": 1889,
+       "page": "Đồng_Khánh"
+      },
+      {
+       "name": "Thành Thái",
+       "title": "Emperor",
+       "start": 1889,
+       "end": 1907,
+       "page": "Thành_Thái"
+      },
+      {
+       "name": "Duy Tân",
+       "title": "Emperor",
+       "start": 1907,
+       "end": 1916,
+       "page": "Duy_Tân"
+      },
+      {
+       "name": "Khải Định",
+       "title": "Emperor",
+       "start": 1916,
+       "end": 1925,
+       "page": "Khải_Định"
+      },
+      {
+       "name": "Bảo Đại",
+       "title": "Emperor",
+       "start": 1926,
+       "end": 1945,
+       "page": "Bảo_Đại"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Huế",
+     "start": 1802,
+     "end": 1945,
+     "page": "Nguyễn_dynasty"
+    }
+   ]
+  },
+  {
+   "id": "burma-konbaung",
+   "label": "Konbaung dynasty (Burma)",
+   "start": 1752,
+   "end": 1885,
+   "article": "Konbaung_dynasty",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Burmese_monarchs",
+     "section": "Konbaung",
+     "title": "King"
+    }
+   ]
+  },
+  {
+   "id": "burma-toungoo",
+   "label": "Toungoo dynasty (Burma)",
+   "start": 1510,
+   "end": 1752,
+   "article": "Toungoo_dynasty",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Burmese_monarchs",
+     "section": "Toungoo",
+     "title": "King"
+    }
+   ]
+  },
+  {
+   "id": "tibet-ganden",
+   "label": "Ganden Phodrang (Tibet)",
+   "start": 1642,
+   "end": 1959,
+   "article": "Ganden_Phodrang",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Dalai Lama",
+     "records": [
+      {
+       "name": "5th Dalai Lama",
+       "title": "Dalai Lama",
+       "start": 1642,
+       "end": 1682,
+       "page": "5th_Dalai_Lama"
+      },
+      {
+       "name": "6th Dalai Lama",
+       "title": "Dalai Lama",
+       "start": 1697,
+       "end": 1706,
+       "page": "6th_Dalai_Lama"
+      },
+      {
+       "name": "7th Dalai Lama",
+       "title": "Dalai Lama",
+       "start": 1720,
+       "end": 1757,
+       "page": "7th_Dalai_Lama"
+      },
+      {
+       "name": "8th Dalai Lama",
+       "title": "Dalai Lama",
+       "start": 1758,
+       "end": 1804,
+       "page": "8th_Dalai_Lama"
+      },
+      {
+       "name": "9th Dalai Lama",
+       "title": "Dalai Lama",
+       "start": 1810,
+       "end": 1815,
+       "page": "9th_Dalai_Lama"
+      },
+      {
+       "name": "10th Dalai Lama",
+       "title": "Dalai Lama",
+       "start": 1826,
+       "end": 1837,
+       "page": "10th_Dalai_Lama"
+      },
+      {
+       "name": "11th Dalai Lama",
+       "title": "Dalai Lama",
+       "start": 1842,
+       "end": 1856,
+       "page": "11th_Dalai_Lama"
+      },
+      {
+       "name": "12th Dalai Lama",
+       "title": "Dalai Lama",
+       "start": 1860,
+       "end": 1875,
+       "page": "12th_Dalai_Lama"
+      },
+      {
+       "name": "13th Dalai Lama",
+       "title": "Dalai Lama",
+       "start": 1879,
+       "end": 1933,
+       "page": "13th_Dalai_Lama"
+      },
+      {
+       "name": "14th Dalai Lama",
+       "title": "Dalai Lama",
+       "start": 1940,
+       "end": 1959,
+       "page": "14th_Dalai_Lama"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inca",
+   "label": "Inca Empire",
+   "start": 1438,
+   "end": 1572,
+   "article": "Inca_Empire",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sapa Inca",
+     "records": [
+      {
+       "name": "Pachacuti",
+       "title": "Sapa Inca",
+       "start": 1438,
+       "end": 1471,
+       "page": "Pachacuti"
+      },
+      {
+       "name": "Topa Inca Yupanqui",
+       "title": "Sapa Inca",
+       "start": 1471,
+       "end": 1493,
+       "page": "Topa_Inca_Yupanqui"
+      },
+      {
+       "name": "Huayna Capac",
+       "title": "Sapa Inca",
+       "start": 1493,
+       "end": 1527,
+       "page": "Huayna_Capac"
+      },
+      {
+       "name": "Huáscar",
+       "title": "Sapa Inca",
+       "start": 1527,
+       "end": 1532,
+       "page": "Huáscar"
+      },
+      {
+       "name": "Atahualpa",
+       "title": "Sapa Inca",
+       "start": 1532,
+       "end": 1533,
+       "page": "Atahualpa"
+      },
+      {
+       "name": "Manco Inca Yupanqui",
+       "title": "Sapa Inca",
+       "start": 1533,
+       "end": 1544,
+       "page": "Manco_Inca_Yupanqui"
+      },
+      {
+       "name": "Sayri Túpac",
+       "title": "Sapa Inca",
+       "start": 1544,
+       "end": 1560,
+       "page": "Sayri_Túpac"
+      },
+      {
+       "name": "Titu Cusi Yupanqui",
+       "title": "Sapa Inca",
+       "start": 1563,
+       "end": 1571,
+       "page": "Titu_Cusi_Yupanqui"
+      },
+      {
+       "name": "Túpac Amaru",
+       "title": "Sapa Inca",
+       "start": 1571,
+       "end": 1572,
+       "page": "Túpac_Amaru"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maratha",
+   "label": "Maratha Confederacy",
+   "start": 1674,
+   "end": 1818,
+   "article": "Maratha_Confederacy",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Peshwa",
+     "section": ".",
+     "title": "Peshwa"
+    },
+    {
+     "type": "wikipedia_list",
+     "page": "Chhatrapati",
+     "section": ".",
+     "title": "Chhatrapati"
+    }
+   ]
+  },
+  {
+   "id": "denmark-monarchy",
+   "label": "Denmark (monarchy)",
+   "start": 1448,
+   "end": 1849,
+   "article": "Denmark",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King",
+     "records": [
+      {
+       "name": "Christian I of Denmark",
+       "title": "King",
+       "start": 1448,
+       "end": 1481,
+       "page": "Christian_I_of_Denmark"
+      },
+      {
+       "name": "John, King of Denmark",
+       "title": "King",
+       "start": 1481,
+       "end": 1513,
+       "page": "John,_King_of_Denmark"
+      },
+      {
+       "name": "Christian II of Denmark",
+       "title": "King",
+       "start": 1513,
+       "end": 1523,
+       "page": "Christian_II_of_Denmark"
+      },
+      {
+       "name": "Frederick I of Denmark",
+       "title": "King",
+       "start": 1523,
+       "end": 1533,
+       "page": "Frederick_I_of_Denmark"
+      },
+      {
+       "name": "Christian III of Denmark",
+       "title": "King",
+       "start": 1534,
+       "end": 1559,
+       "page": "Christian_III_of_Denmark"
+      },
+      {
+       "name": "Frederick II of Denmark",
+       "title": "King",
+       "start": 1559,
+       "end": 1588,
+       "page": "Frederick_II_of_Denmark"
+      },
+      {
+       "name": "Christian IV of Denmark",
+       "title": "King",
+       "start": 1588,
+       "end": 1648,
+       "page": "Christian_IV_of_Denmark"
+      },
+      {
+       "name": "Frederick III of Denmark",
+       "title": "King",
+       "start": 1648,
+       "end": 1670,
+       "page": "Frederick_III_of_Denmark"
+      },
+      {
+       "name": "Christian V of Denmark",
+       "title": "King",
+       "start": 1670,
+       "end": 1699,
+       "page": "Christian_V_of_Denmark"
+      },
+      {
+       "name": "Frederick IV of Denmark",
+       "title": "King",
+       "start": 1699,
+       "end": 1730,
+       "page": "Frederick_IV_of_Denmark"
+      },
+      {
+       "name": "Christian VI of Denmark",
+       "title": "King",
+       "start": 1730,
+       "end": 1746,
+       "page": "Christian_VI_of_Denmark"
+      },
+      {
+       "name": "Frederick V of Denmark",
+       "title": "King",
+       "start": 1746,
+       "end": 1766,
+       "page": "Frederick_V_of_Denmark"
+      },
+      {
+       "name": "Christian VII of Denmark",
+       "title": "King",
+       "start": 1766,
+       "end": 1808,
+       "page": "Christian_VII_of_Denmark"
+      },
+      {
+       "name": "Frederick VI of Denmark",
+       "title": "King",
+       "start": 1808,
+       "end": 1839,
+       "page": "Frederick_VI_of_Denmark"
+      },
+      {
+       "name": "Christian VIII of Denmark",
+       "title": "King",
+       "start": 1839,
+       "end": 1848,
+       "page": "Christian_VIII_of_Denmark"
+      },
+      {
+       "name": "Frederick VII of Denmark",
+       "title": "King",
+       "start": 1848,
+       "end": 1863,
+       "page": "Frederick_VII_of_Denmark"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Copenhagen",
+     "start": 1448,
+     "end": 1849,
+     "page": "Copenhagen"
+    }
+   ]
+  },
+  {
+   "id": "bukhara",
+   "label": "Khanate of Bukhara",
+   "start": 1500,
+   "end": 1785,
+   "article": "Khanate_of_Bukhara",
+   "sources": []
+  },
+  {
+   "id": "bukhara-emirate",
+   "label": "Emirate of Bukhara",
+   "start": 1785,
+   "end": 1920,
+   "article": "Emirate_of_Bukhara",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Emirate_of_Bukhara",
+     "section": ".",
+     "title": "Emir"
+    }
+   ]
+  },
+  {
+   "id": "kazakh",
+   "label": "Kazakh Khanate",
+   "start": 1465,
+   "end": 1847,
+   "article": "Kazakh_Khanate",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Kazakh_Khanate",
+     "section": ".",
+     "title": "Khan"
+    }
+   ]
+  },
+  {
+   "id": "khiva",
+   "label": "Khanate of Khiva",
+   "start": 1511,
+   "end": 1920,
+   "article": "Khanate_of_Khiva",
+   "sources": []
   }
  ],
  "snapshots": {
@@ -2996,7 +3715,8 @@
    "c-democratic-republic-of-the-congo"
   ],
   "Denmark": [
-   "c-denmark"
+   "c-denmark",
+   "denmark-monarchy"
   ],
   "Afghanistan": [
    "c-afghanistan"
@@ -3089,9 +3809,12 @@
    "c-oman"
   ],
   "Burma": [
+   "burma-konbaung",
+   "burma-toungoo",
    "c-burma"
   ],
   "Vietnam": [
+   "vietnam-nguyen",
    "c-vietnam"
   ],
   "Malaysia": [
@@ -3141,7 +3864,67 @@
   "Judah": "lineage:israel",
   "Kingdom of Judah": "lineage:israel",
   "Kingdom of Israel": "lineage:israel",
-  "Israel and Judah": "lineage:israel"
+  "Israel and Judah": "lineage:israel",
+  "Dai Viet": [
+   "vietnam-nguyen"
+  ],
+  "Đại Việt": [
+   "vietnam-nguyen"
+  ],
+  "Annam": [
+   "vietnam-nguyen"
+  ],
+  "French Indochina": [
+   "vietnam-nguyen"
+  ],
+  "French Indo-China": [
+   "vietnam-nguyen"
+  ],
+  "Cochin China": [
+   "vietnam-nguyen"
+  ],
+  "Ava": [
+   "burma-konbaung",
+   "burma-toungoo"
+  ],
+  "Burmese kingdoms": [
+   "burma-konbaung",
+   "burma-toungoo"
+  ],
+  "Tibet": [
+   "tibet-ganden"
+  ],
+  "Inca Empire": [
+   "inca"
+  ],
+  "Maratha Confederacy": [
+   "maratha"
+  ],
+  "Mahratta states": [
+   "maratha"
+  ],
+  "Maratha Empire": [
+   "maratha"
+  ],
+  "Denmark-Norway": [
+   "denmark-monarchy"
+  ],
+  "Kalmar Union": [
+   "denmark-monarchy"
+  ],
+  "Bukara Khanate": [
+   "bukhara"
+  ],
+  "central Asian khanates": [
+   "bukhara",
+   "bukhara-emirate"
+  ],
+  "Quazaq Khanate": [
+   "kazakh"
+  ],
+  "Khiva Khanate": [
+   "khiva"
+  ]
  },
  "lineages": {
   "iran": [

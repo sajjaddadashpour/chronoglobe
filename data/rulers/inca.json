@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "polity_id": "inca",
+ "label": "Inca Empire",
+ "start": 1438,
+ "end": 1572,
+ "records": [
+  {
+   "name": "Pachacuti",
+   "title": "Sapa Inca",
+   "start": 1438,
+   "end": 1471,
+   "article": "https://en.wikipedia.org/wiki/Pachacuti",
+   "source_url": "https://en.wikipedia.org/wiki/Pachacuti",
+   "source_name": "Wikipedia: Pachacuti",
+   "confidence": "curated-verified",
+   "polity_id": "inca"
+  },
+  {
+   "name": "Topa Inca Yupanqui",
+   "title": "Sapa Inca",
+   "start": 1471,
+   "end": 1493,
+   "article": "https://en.wikipedia.org/wiki/Topa_Inca_Yupanqui",
+   "source_url": "https://en.wikipedia.org/wiki/Topa_Inca_Yupanqui",
+   "source_name": "Wikipedia: Topa Inca Yupanqui",
+   "confidence": "curated-verified",
+   "polity_id": "inca"
+  },
+  {
+   "name": "Huayna Capac",
+   "title": "Sapa Inca",
+   "start": 1493,
+   "end": 1527,
+   "article": "https://en.wikipedia.org/wiki/Huayna_Capac",
+   "source_url": "https://en.wikipedia.org/wiki/Huayna_Capac",
+   "source_name": "Wikipedia: Huayna Capac",
+   "confidence": "curated-verified",
+   "polity_id": "inca"
+  },
+  {
+   "name": "Huáscar",
+   "title": "Sapa Inca",
+   "start": 1527,
+   "end": 1532,
+   "article": "https://en.wikipedia.org/wiki/Hu%C3%A1scar",
+   "source_url": "https://en.wikipedia.org/wiki/Hu%C3%A1scar",
+   "source_name": "Wikipedia: Huáscar",
+   "confidence": "curated-verified",
+   "polity_id": "inca"
+  },
+  {
+   "name": "Atahualpa",
+   "title": "Sapa Inca",
+   "start": 1532,
+   "end": 1533,
+   "article": "https://en.wikipedia.org/wiki/Atahualpa",
+   "source_url": "https://en.wikipedia.org/wiki/Atahualpa",
+   "source_name": "Wikipedia: Atahualpa",
+   "confidence": "curated-verified",
+   "polity_id": "inca"
+  },
+  {
+   "name": "Manco Inca Yupanqui",
+   "title": "Sapa Inca",
+   "start": 1533,
+   "end": 1544,
+   "article": "https://en.wikipedia.org/wiki/Manco_Inca_Yupanqui",
+   "source_url": "https://en.wikipedia.org/wiki/Manco_Inca_Yupanqui",
+   "source_name": "Wikipedia: Manco Inca Yupanqui",
+   "confidence": "curated-verified",
+   "polity_id": "inca"
+  },
+  {
+   "name": "Sayri Túpac",
+   "title": "Sapa Inca",
+   "start": 1544,
+   "end": 1560,
+   "article": "https://en.wikipedia.org/wiki/Sayri_T%C3%BApac",
+   "source_url": "https://en.wikipedia.org/wiki/Sayri_T%C3%BApac",
+   "source_name": "Wikipedia: Sayri Túpac",
+   "confidence": "curated-verified",
+   "polity_id": "inca"
+  },
+  {
+   "name": "Titu Cusi Yupanqui",
+   "title": "Sapa Inca",
+   "start": 1563,
+   "end": 1571,
+   "article": "https://en.wikipedia.org/wiki/Titu_Cusi_Yupanqui",
+   "source_url": "https://en.wikipedia.org/wiki/Titu_Cusi_Yupanqui",
+   "source_name": "Wikipedia: Titu Cusi Yupanqui",
+   "confidence": "curated-verified",
+   "polity_id": "inca"
+  },
+  {
+   "name": "Túpac Amaru",
+   "title": "Sapa Inca",
+   "start": 1571,
+   "end": 1572,
+   "article": "https://en.wikipedia.org/wiki/T%C3%BApac_Amaru",
+   "source_url": "https://en.wikipedia.org/wiki/T%C3%BApac_Amaru",
+   "source_name": "Wikipedia: Túpac Amaru",
+   "confidence": "curated-verified",
+   "polity_id": "inca"
+  }
+ ]
+}

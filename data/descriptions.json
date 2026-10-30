@@ -123,5 +123,35 @@
   "text": "The Tsardom of Russia, also known as the Tsardom of Moscow, was the centralized Russian state from the assumption of the title of tsar by Ivan IV in 1547 until the foundation of the Russian Empire by Peter the Great in 1721. It is generally regarded as the first phase of Tsarist Russia.",
   "source_url": "https://en.wikipedia.org/wiki/Tsardom_of_Russia",
   "source_name": "Wikipedia: Tsardom of Russia (CC BY-SA)"
+ },
+ "ussr": {
+  "text": "The Soviet Union, officially the Union of Soviet Socialist Republics (USSR), was a transcontinental country that spanned much of Eurasia from its formation in 1922 until its dissolution in 1991. It was the world's third-most populous country, the largest by area, and bordered twelve other countries. A diverse multinational state, it was organized as a federal union of national republics, with the largest and most populous being the Russian Soviet Federative Socialist Republic (SFSR). The world's flagship communist state, it was governed by the Communist Party under Marxism–Leninism, through soviet councils. The Soviet economy was also centrally planned. Its capital and largest city was Mosco",
+  "source_url": "https://en.wikipedia.org/wiki/Soviet_Union",
+  "source_name": "Wikipedia: Soviet Union (CC BY-SA)"
+ },
+ "russia": {
+  "text": "Russia, or the Russian Federation, is a country in Eastern Europe and North Asia. It is the largest country in the world, spanning eleven time zones and sharing land borders with fourteen countries. With a population of over 140 million, Russia is the most populous country in Europe and the ninth-most populous in the world. It is a highly urbanised country, with three-fourths of its population living in urban areas. Moscow, the most populous metropolitan area in Europe, is the capital and largest city of Russia, while Saint Petersburg is its second-largest city and a major cultural centre.",
+  "source_url": "https://en.wikipedia.org/wiki/Russia",
+  "source_name": "Wikipedia: Russia (CC BY-SA)"
+ },
+ "ottoman": {
+  "text": "The Ottoman Empire, also known historically as Turkey or the Turkish Empire, was a state that spanned much of Southeastern Europe, West Asia, and North Africa from the 14th century to the early 20th century, centred in modern-day Turkey. It also controlled parts of southeastern Central Europe between the early 16th and early 18th centuries.",
+  "source_url": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+  "source_name": "Wikipedia: Ottoman Empire (CC BY-SA)"
+ },
+ "ming": {
+  "text": "The Ming dynasty, officially the Great Ming, was an imperial dynasty of China that ruled from 1368 to 1644, following the collapse of the Mongol-led Yuan dynasty. The Ming was the last imperial dynasty of China ruled by the Han people, the majority ethnic group in China. Although the primary capital of Beijing fell in 1644 to a rebellion led by Li Zicheng, numerous rump regimes ruled by remnants of the Ming imperial family, collectively called the Southern Ming, survived until 1662.",
+  "source_url": "https://en.wikipedia.org/wiki/Ming_dynasty",
+  "source_name": "Wikipedia: Ming dynasty (CC BY-SA)"
+ },
+ "qing": {
+  "text": "The Qing dynasty, officially the Great Qing, also known as the Qing Empire or Qing China, was a Manchu-led imperial dynasty of China and an early modern empire in East Asia which existed from 1636/1644 to 1912. The last imperial dynasty in Chinese history, the Qing dynasty was preceded by the Ming dynasty and succeeded by the Republic of China. At the height of its power, the empire stretched from the Sea of Japan in the east to the Pamir Mountains in the west, and from the Mongolian Plateau in the north to the South China Sea in the south. Originally emerging from the Later Jin dynasty founded in 1616 and proclaimed in Shenyang in 1636, the dynasty seized control of the Ming capital Beijing",
+  "source_url": "https://en.wikipedia.org/wiki/Qing_dynasty",
+  "source_name": "Wikipedia: Qing dynasty (CC BY-SA)"
+ },
+ "prc": {
+  "text": "China, officially the People's Republic of China (PRC), is a country in East Asia. It is divided into 33 province-level divisions, including two special administrative regions. Beijing is the capital, while Shanghai is the most populous city by urban area. Its geography features the Central Plain, major rivers such as the Yangtze and Yellow River, deserts, subtropical and temperate forests, plateaus, and mountain ranges such as the Himalayas. It is the world's second-most populous country after India, with a population exceeding 1.4 billion. Covering 9.6 million square kilometers (3,700,000 sq mi), it is the third largest country by area.",
+  "source_url": "https://en.wikipedia.org/wiki/China",
+  "source_name": "Wikipedia: China (CC BY-SA)"
  }
 }

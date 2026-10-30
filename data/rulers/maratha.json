@@ -1,0 +1,174 @@
+{
+ "schema": 1,
+ "polity_id": "maratha",
+ "label": "Maratha Confederacy",
+ "start": 1674,
+ "end": 1818,
+ "records": [
+  {
+   "name": "Moropant Trimbak Pingle",
+   "title": "Peshwa",
+   "start": 1674,
+   "end": 1683,
+   "article": "https://en.wikipedia.org/wiki/Moropant_Trimbak_Pingle",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Moreshvar Pingale",
+   "title": "Peshwa",
+   "start": 1683,
+   "end": 1689,
+   "article": "https://en.wikipedia.org/wiki/Moreshvar_Pingale",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Ramchandra Pant Amatya",
+   "title": "Peshwa",
+   "start": 1689,
+   "end": 1708,
+   "article": "https://en.wikipedia.org/wiki/Ramchandra_Pant_Amatya",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Bahiroji Pingale",
+   "title": "Peshwa",
+   "start": 1708,
+   "end": 1711,
+   "article": "https://en.wikipedia.org/wiki/Bahiroji_Pingale",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Parshuram Pant Pratinidhi",
+   "title": "Peshwa",
+   "start": 1711,
+   "end": 1713,
+   "article": "https://en.wikipedia.org/wiki/Parshuram_Pant_Pratinidhi",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Balaji Vishwanath",
+   "title": "Peshwa",
+   "start": 1713,
+   "end": 1720,
+   "article": "https://en.wikipedia.org/wiki/Balaji_Vishwanath",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Bajirao",
+   "title": "Peshwa",
+   "start": 1720,
+   "end": 1740,
+   "article": "https://en.wikipedia.org/wiki/Bajirao",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Nanasaheb Peshwa",
+   "title": "Peshwa",
+   "start": 1740,
+   "end": 1761,
+   "article": "https://en.wikipedia.org/wiki/Nanasaheb_Peshwa",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Madhavrao I",
+   "title": "Peshwa",
+   "start": 1761,
+   "end": 1772,
+   "article": "https://en.wikipedia.org/wiki/Madhavrao_I",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Narayanrao Peshwa",
+   "title": "Peshwa",
+   "start": 1772,
+   "end": 1773,
+   "article": "https://en.wikipedia.org/wiki/Narayanrao_Peshwa",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Raghunathrao",
+   "title": "Peshwa",
+   "start": 1773,
+   "end": 1774,
+   "article": "https://en.wikipedia.org/wiki/Raghunathrao",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Madhavrao II",
+   "title": "Peshwa",
+   "start": 1774,
+   "end": 1796,
+   "article": "https://en.wikipedia.org/wiki/Madhavrao_II",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Baji Rao II",
+   "title": "Peshwa",
+   "start": 1796,
+   "end": 1802,
+   "article": "https://en.wikipedia.org/wiki/Baji_Rao_II",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Amrut Rao",
+   "title": "Peshwa",
+   "start": 1802,
+   "end": 1803,
+   "article": "https://en.wikipedia.org/wiki/Amrut_Rao",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  },
+  {
+   "name": "Baji Rao II",
+   "title": "Peshwa",
+   "start": 1803,
+   "end": 1818,
+   "article": "https://en.wikipedia.org/wiki/Baji_Rao_II",
+   "source_url": "https://en.wikipedia.org/wiki/Peshwa",
+   "source_name": "Wikipedia: Peshwa",
+   "confidence": "parsed-list",
+   "polity_id": "maratha"
+  }
+ ]
+}

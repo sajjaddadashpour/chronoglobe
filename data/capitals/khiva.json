@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "khiva",
+ "label": "Khanate of Khiva",
+ "records": [
+  {
+   "name": "Konye-Urgench",
+   "start": 1511,
+   "end": 1598,
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Khiva",
+   "source_name": "Wikipedia: Khanate of Khiva (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Khiva",
+   "start": 1599,
+   "end": 1920,
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Khiva",
+   "source_name": "Wikipedia: Khanate of Khiva (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "polity_id": "kazakh",
+ "label": "Kazakh Khanate",
+ "start": 1465,
+ "end": 1847,
+ "records": [
+  {
+   "name": "Kerei Khan",
+   "title": "Khan",
+   "start": 1456,
+   "end": 1473,
+   "article": "https://en.wikipedia.org/wiki/Kerei_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Janibek Khan",
+   "title": "Khan",
+   "start": 1473,
+   "end": 1480,
+   "article": "https://en.wikipedia.org/wiki/Janibek_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Burunduk Khan",
+   "title": "Khan",
+   "start": 1480,
+   "end": 1511,
+   "article": "https://en.wikipedia.org/wiki/Burunduk_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Kasym Khan",
+   "title": "Khan",
+   "start": 1511,
+   "end": 1518,
+   "article": "https://en.wikipedia.org/wiki/Kasym_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Mamash Khan",
+   "title": "Khan",
+   "start": 1518,
+   "end": 1523,
+   "article": "https://en.wikipedia.org/wiki/Mamash_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Taiyr Khan",
+   "title": "Khan",
+   "start": 1523,
+   "end": 1533,
+   "article": "https://en.wikipedia.org/wiki/Taiyr_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Ahmet Khan",
+   "title": "Khan",
+   "start": 1533,
+   "end": 1535,
+   "article": "https://en.wikipedia.org/wiki/Ahmet_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Haqnazar Khan",
+   "title": "Khan",
+   "start": 1538,
+   "end": 1580,
+   "article": "https://en.wikipedia.org/wiki/Haqnazar_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Salqam Jangir Khan",
+   "title": "Khan",
+   "start": 1628,
+   "end": 1652,
+   "article": "https://en.wikipedia.org/wiki/Salqam_Jangir_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Tauke Khan",
+   "title": "Khan",
+   "start": 1680,
+   "end": 1715,
+   "article": "https://en.wikipedia.org/wiki/Tauke_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Ablai Khan",
+   "title": "Khan",
+   "start": 1771,
+   "end": 1781,
+   "article": "https://en.wikipedia.org/wiki/Ablai_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  },
+  {
+   "name": "Kenesary Khan",
+   "title": "Khan",
+   "start": 1841,
+   "end": 1847,
+   "article": "https://en.wikipedia.org/wiki/Kenesary_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate",
+   "confidence": "parsed-list",
+   "polity_id": "kazakh"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "kazakh",
+ "label": "Kazakh Khanate",
+ "records": [
+  {
+   "name": "Saraishyq",
+   "start": 1508,
+   "end": 1513,
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Turkistan",
+   "start": 1599,
+   "end": 1781,
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Tashkent",
+   "start": 1759,
+   "end": 1781,
+   "source_url": "https://en.wikipedia.org/wiki/Kazakh_Khanate",
+   "source_name": "Wikipedia: Kazakh Khanate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

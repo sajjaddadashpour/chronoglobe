@@ -28,6 +28,7 @@ def summary(t):
     except Exception:return None
 ALIAS={'Ming Chinese Empire':'Ming dynasty','Mali':'Mali Empire','Songhai':'Songhai Empire','Manchu Empire':'Qing dynasty','Han':'Han dynasty','Rome':'Roman Republic','Empire of Ghana':'Ghana Empire','Persia':'Qajar Iran','Maiou':'Maidu','Hopie':'Hopi','Serano':'Serrano people','Kawahsu':'Kawaiisu','Tenimo':'Tenino people'}
 ALIAS.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'public','data','nations.json')))['alias'])
+ALIAS.update({k:v for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','card_aliases.json'))).items() if not k.startswith('_')})
 MODERN={'Mali':1900,'Persia':1700}
 def card(name,year=0):
     if name in ALIAS and year<MODERN.get(name,99999):name=ALIAS[name]
@@ -143,6 +144,9 @@ class H(http.server.SimpleHTTPRequestHandler):
                     if r.get('portrait'):r['img']=r['portrait']['src']
                 c.update(found=True,rulers=db['rulers'],capitals=db['capitals'],capital_records=db['capital_records'],era=db['polity'],
                          dynasty_title=db['dynasty_title'],dynasty_list=db['dynasty_list'],data_sources=db['sources'],source='data')
+                if not db['description']:  # fall back to the polity's own article summary, never an empty card
+                    pc=card(db['article'].rsplit('/wiki/',1)[1].replace('_',' '),y)
+                    if pc.get('found'):c.update(extract=pc.get('extract'),url=pc.get('url'),title=pc.get('title'),description=pc.get('description'))
                 if db['description']:c.update(extract=db['description']['text'],url=db['description']['source_url'],title=db['description']['source_name'].split(': ',1)[1].replace(' (CC BY-SA)',''))
                 c.setdefault('url',db['article'])
             elif rulers_db.is_lineage(n):  # known lineage but no sourced polity for this year: never borrow another era's article/image
