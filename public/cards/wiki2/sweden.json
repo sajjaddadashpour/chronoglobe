@@ -1,0 +1,19 @@
+{
+ "name": "Sweden",
+ "found": true,
+ "title": "Sweden",
+ "description": "Country in Northern Europe",
+ "extract": "Sweden, formally the Kingdom of Sweden, is a Nordic country located on the Scandinavian Peninsula in Northern Europe. It borders Norway to the west and north, Finland to the east, and shares a maritime border with Denmark to the south. At 450,295 square kilometres (173,860\u00a0sq\u00a0mi) and with a population of 10.6 million, Sweden is the largest and most populous Nordic country, and is the fifth-largest country in Europe. Its capital and largest city is Stockholm.",
+ "url": "https://en.wikipedia.org/wiki/Sweden",
+ "qid": "Q34",
+ "p31": [
+  "Q3624078",
+  "Q6256",
+  "Q179164",
+  "Q63791824",
+  "Q41614"
+ ],
+ "capitals": [
+  "Stockholm"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Minoan",
+ "found": true,
+ "title": "Minoan civilization",
+ "description": "Bronze Age civilization on Crete and other Aegean Islands",
+ "extract": "The Minoan civilization was a Bronze Age culture centered on the island of Crete. Known for its monumental architecture and Minoan art, it is often regarded as the first civilization in Europe. They traded extensively, exporting agricultural products and luxury crafts in exchange for raw metals which were difficult to obtain on Crete. Through traders and artisans, their cultural influence reached beyond Crete to the Aegean and eastern Mediterranean.",
+ "url": "https://en.wikipedia.org/wiki/Minoan_civilization",
+ "qid": "Q134178",
+ "p31": [
+  "Q465299",
+  "Q2718886",
+  "Q28171280",
+  "Q11514315",
+  "Q1292119"
+ ],
+ "capitals": []
+}

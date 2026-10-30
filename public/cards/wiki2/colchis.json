@@ -1,0 +1,16 @@
+{
+ "name": "Colchis",
+ "found": true,
+ "title": "Colchis",
+ "description": "Historical region of Georgia",
+ "extract": "In classical antiquity and Greco-Roman geography, Colchis was an exonym for the Georgian polity of Egrisi located on the eastern coast of the Black Sea, centered in present-day western Georgia also including the region of Abkhazia.",
+ "url": "https://en.wikipedia.org/wiki/Colchis",
+ "qid": "Q183150",
+ "p31": [
+  "Q3024240",
+  "Q417175"
+ ],
+ "capitals": [
+  "Kutaisi"
+ ]
+}

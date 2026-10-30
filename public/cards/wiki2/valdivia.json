@@ -1,0 +1,14 @@
+{
+ "name": "Valdivia",
+ "found": true,
+ "title": "Valdivia",
+ "description": "City in Chile",
+ "extract": "Valdivia is a city and commune in southern Chile, administered by the Municipality of Valdivia. The city is named after its founder, Pedro de Valdivia, and is located at the confluence of the Calle-Calle, Valdivia, and Cau-Cau Rivers, approximately 15\u00a0km (9\u00a0mi) east of the coastal towns of Corral and Niebla. Since October 2007, Valdivia has been the capital of Los R\u00edos Region and is also the capital of Valdivia Province.",
+ "url": "https://en.wikipedia.org/wiki/Valdivia",
+ "qid": "Q160687",
+ "p31": [
+  "Q25412763",
+  "Q1549591"
+ ],
+ "capitals": []
+}

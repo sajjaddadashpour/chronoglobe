@@ -1,0 +1,17 @@
+{
+ "name": "Gabon",
+ "found": true,
+ "title": "Gabon",
+ "description": "Country in Central Africa",
+ "extract": "Gabon, officially the Gabonese Republic, is a country on the Atlantic coast of Central Africa, lying on the equator. It is bordered by Equatorial Guinea to the northwest, Cameroon to the north, the Republic of the Congo to the east and south, while sharing a maritime border with S\u00e3o Tom\u00e9 and Pr\u00edncipe to the west in the Gulf of Guinea. It has an area of 270,000 square kilometres (100,000\u00a0sq\u00a0mi) and a population of 2.6 million people.",
+ "url": "https://en.wikipedia.org/wiki/Gabon",
+ "qid": "Q1000",
+ "p31": [
+  "Q6256",
+  "Q3624078",
+  "Q179023"
+ ],
+ "capitals": [
+  "Libreville"
+ ]
+}

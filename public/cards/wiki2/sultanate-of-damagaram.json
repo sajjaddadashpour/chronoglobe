@@ -1,0 +1,16 @@
+{
+ "name": "Sultanate of Damagaram",
+ "found": true,
+ "title": "Sultanate of Damagaram",
+ "description": "Muslim state in pre-colonial Niger",
+ "extract": "The Sultanate of Damagaram was a Muslim pre-colonial state in what is now southeastern Niger, centered on the city of Zinder or (Damagaram)",
+ "url": "https://en.wikipedia.org/wiki/Sultanate_of_Damagaram",
+ "qid": "Q4154364",
+ "p31": [
+  "Q3024240",
+  "Q12759805"
+ ],
+ "capitals": [
+  "Zinder"
+ ]
+}

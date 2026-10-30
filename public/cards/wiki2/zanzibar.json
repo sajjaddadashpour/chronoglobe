@@ -1,0 +1,16 @@
+{
+ "name": "Zanzibar",
+ "found": true,
+ "title": "Zanzibar",
+ "description": "Semi-autonomous region of Tanzania",
+ "extract": "Zanzibar is a Tanzanian semi-autonomous region off the coast of East Africa. It is located in the Indian Ocean, and consists of many small islands and two large ones: Unguja Island and Pemba Island. The capital is Zanzibar City, located on the island of Unguja. Its historic centre, Stone Town, is a UNESCO World Heritage Site.",
+ "url": "https://en.wikipedia.org/wiki/Zanzibar",
+ "qid": "Q1774",
+ "p31": [
+  "Q107390",
+  "Q56061"
+ ],
+ "capitals": [
+  "Zanzibar City"
+ ]
+}

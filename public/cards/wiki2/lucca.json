@@ -1,0 +1,14 @@
+{
+ "name": "Lucca",
+ "found": true,
+ "title": "Lucca",
+ "description": "City and comune in Tuscany, Italy",
+ "extract": "Lucca is a city and comune in Tuscany, Central Italy, on the Serchio River, in a fertile plain.",
+ "url": "https://en.wikipedia.org/wiki/Lucca",
+ "qid": "Q13373",
+ "p31": [
+  "Q747074",
+  "Q515"
+ ],
+ "capitals": []
+}

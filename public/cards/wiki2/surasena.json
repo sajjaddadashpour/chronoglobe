@@ -1,0 +1,16 @@
+{
+ "name": "Surasena",
+ "found": true,
+ "title": "Surasena",
+ "description": "Ancient Indian region",
+ "extract": "The kingdom of Surasena was an ancient Indian region corresponding to the present-day Braj region in Uttar Pradesh, with Mathura as its capital city. According to the Buddhist text Anguttara Nikaya, Surasena was one of the sixteen Mahajanapadas in the 6th century BCE. Also, it is mentioned in the Hindu epic poem Ramayana. The ancient Greek writers refer to the Sourasenoi and its cities, Methora and Cleisobra/Kleisobora.",
+ "url": "https://en.wikipedia.org/wiki/Surasena",
+ "qid": "Q1330149",
+ "p31": [
+  "Q3024240",
+  "Q846025"
+ ],
+ "capitals": [
+  "Mathura"
+ ]
+}

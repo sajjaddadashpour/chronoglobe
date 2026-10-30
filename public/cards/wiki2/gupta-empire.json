@@ -1,0 +1,18 @@
+{
+ "name": "Gupta Empire",
+ "found": true,
+ "title": "Gupta Empire",
+ "description": "Ancient Indian empire (c. 3rd century CE \u2013 575 CE)",
+ "extract": "The Gupta Empire was an Indian empire during the classical period of the Indian subcontinent which existed from the mid 3rd century to mid 6th century CE. At its peak, the dynasty ruled over an empire that spanned much of the northern Indian subcontinent. This period has been considered as the Golden Age of India by some historians, although this characterisation has been disputed by others. The ruling dynasty of the empire was founded by Gupta.",
+ "url": "https://en.wikipedia.org/wiki/Gupta_Empire",
+ "qid": "Q11774",
+ "p31": [
+  "Q3024240",
+  "Q48349",
+  "Q11042",
+  "Q6256"
+ ],
+ "capitals": [
+  "Pataliputra"
+ ]
+}

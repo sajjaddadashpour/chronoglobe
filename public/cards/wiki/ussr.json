@@ -1,0 +1,12 @@
+{
+ "name": "USSR",
+ "found": true,
+ "title": "Soviet Union",
+ "description": "Country in Eurasia from 1922 to 1991",
+ "extract": "The Soviet Union, officially the Union of Soviet Socialist Republics (USSR), was a transcontinental country that spanned much of Eurasia from its formation in 1922 until its dissolution in 1991. It was the world's third-most populous country, the largest by area, and bordered twelve other countries.",
+ "url": "https://en.wikipedia.org/wiki/Soviet_Union",
+ "qid": "Q15180",
+ "capitals": [
+  "Moscow"
+ ]
+}

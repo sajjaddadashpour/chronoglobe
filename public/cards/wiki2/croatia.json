@@ -1,0 +1,18 @@
+{
+ "name": "Croatia",
+ "found": true,
+ "title": "Croatia",
+ "description": "Country in Central and Southeastern Europe",
+ "extract": "Croatia, officially the Republic of Croatia, is a country in Central and Southeastern Europe, on the coast of the Adriatic Sea. It borders Slovenia to the northwest, Hungary to the northeast, Serbia to the east, Bosnia and Herzegovina and Montenegro to the southeast, and shares a maritime border with Italy to the west. The Croatian archipelago contains over 1,000 islands and islets, the largest overseas territory on the Adriatic Sea.",
+ "url": "https://en.wikipedia.org/wiki/Croatia",
+ "qid": "Q224",
+ "p31": [
+  "Q3624078",
+  "Q179164",
+  "Q51576574",
+  "Q6256"
+ ],
+ "capitals": [
+  "Zagreb"
+ ]
+}

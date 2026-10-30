@@ -1,0 +1,14 @@
+{
+ "name": "Thrace",
+ "found": true,
+ "title": "Thrace",
+ "description": "Geographical and historical region in Southeast Europe",
+ "extract": "Thrace is a geographical and historical region in Southeast Europe roughly corresponding to the province of Thrace in the Roman Empire. Bounded by the Balkan Mountains to the north, the Aegean Sea to the south, and the Black Sea to the east, it comprises present-day southeastern Bulgaria, northeastern Greece, and the European part of Turkey, corresponding to Northern, Western and East Thrace respectively.",
+ "url": "https://en.wikipedia.org/wiki/Thrace",
+ "qid": "Q41741",
+ "p31": [
+  "Q1620908",
+  "Q28171280"
+ ],
+ "capitals": []
+}

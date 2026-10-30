@@ -1,0 +1,14 @@
+{
+ "name": "Chiricahua",
+ "found": true,
+ "title": "Chiricahua",
+ "description": "Band of Apache Native Americans",
+ "extract": "The Chiricahua are a band of Apache Native Americans.",
+ "url": "https://en.wikipedia.org/wiki/Chiricahua",
+ "qid": "Q1074730",
+ "p31": [
+  "Q102090",
+  "Q36747"
+ ],
+ "capitals": []
+}

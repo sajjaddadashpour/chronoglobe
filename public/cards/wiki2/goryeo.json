@@ -1,0 +1,17 @@
+{
+ "name": "Goryeo",
+ "found": true,
+ "title": "Goryeo",
+ "description": "Korean dynasty (918\u20131392)",
+ "extract": "Goryeo was a Korean state founded in 918, during a time of national division called the Later Three Kingdoms period, that unified and ruled the Korean Peninsula until the establishment of Joseon in 1392.",
+ "url": "https://en.wikipedia.org/wiki/Goryeo",
+ "qid": "Q28208",
+ "p31": [
+  "Q3024240",
+  "Q164950"
+ ],
+ "capitals": [
+  "Kaesong",
+  "Ganghwa Island"
+ ]
+}

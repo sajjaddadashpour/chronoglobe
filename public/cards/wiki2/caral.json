@@ -1,0 +1,13 @@
+{
+ "name": "Caral",
+ "found": true,
+ "title": "Caral",
+ "description": "Archaeological site in Peru",
+ "extract": "The Sacred City of Caral-Supe, or simply Caral, is an archaeological site in Peru where the remains of the main city of the Caral civilization are found. It is located in the Supe District of Peru, near the current town of Caral, 182 kilometres (113\u00a0mi) north of Lima, 23 kilometres (14\u00a0mi) from the coast and 350 meters above sea level. It is attributed an antiquity of 5,000 years and it is considered the oldest city in the Americas and one of the oldest in the world.",
+ "url": "https://en.wikipedia.org/wiki/Caral",
+ "qid": "Q219279",
+ "p31": [
+  "Q839954"
+ ],
+ "capitals": []
+}

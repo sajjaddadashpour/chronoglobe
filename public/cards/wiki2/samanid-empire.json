@@ -1,0 +1,17 @@
+{
+ "name": "Samanid Empire",
+ "found": true,
+ "title": "Samanid Empire",
+ "description": "819\u2013999 Sunni Iranian empire in Central Asia",
+ "extract": "The Samanid Empire was a Persianate Sunni Muslim empire, ruled by a dynasty of Iranian dehqan origin, from 819 to 999. The empire was centred in Khorasan and Transoxiana, and at its greatest extent included northeastern Iran and Central Asia.",
+ "url": "https://en.wikipedia.org/wiki/Samanid_Empire",
+ "qid": "Q12150341",
+ "p31": [
+  "Q3024240",
+  "Q12536"
+ ],
+ "capitals": [
+  "Bukhara",
+  "Samarkand"
+ ]
+}

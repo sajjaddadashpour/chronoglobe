@@ -1,0 +1,13 @@
+{
+ "name": "Rift Valley States",
+ "found": true,
+ "title": "Great Rift Valley",
+ "description": "Continuous geographic trench from Asia to Southeast Africa",
+ "extract": "The Great Rift Valley (GRV) is a series of contiguous geographic depressions, approximately 6,500 kilometres (4,000\u00a0mi) in total length, which, in its original definition, runs from \"the plains of northern Syria\" in the north, through the Red Sea, to Mozambique in the south.",
+ "url": "https://en.wikipedia.org/wiki/Great_Rift_Valley",
+ "qid": "Q81591",
+ "p31": [
+  "Q192810"
+ ],
+ "capitals": []
+}

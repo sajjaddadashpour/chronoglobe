@@ -1,0 +1,17 @@
+{
+ "name": "Kyivan Rus",
+ "found": true,
+ "title": "Kievan Rus'",
+ "description": "c. 880\u20131240 East Slavic state in Europe",
+ "extract": "Kievan Rus', also known as Kyivan Rus', was the first East Slavic state and, later, an amalgam of principalities, in Eastern Europe from the late 9th to the mid-13th century. Encompassing a variety of polities and peoples, including East Slavic, Norse, and Finnic, it was ruled by the Rurik dynasty, founded by the Varangian prince Rurik. The name was coined by Russian historians in the 19th century to describe the period when Kiev was preeminent.",
+ "url": "https://en.wikipedia.org/wiki/Kievan_Rus'",
+ "qid": "Q1108445",
+ "p31": [
+  "Q3024240",
+  "Q4389937",
+  "Q43702"
+ ],
+ "capitals": [
+  "Kyiv"
+ ]
+}

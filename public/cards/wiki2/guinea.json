@@ -1,0 +1,16 @@
+{
+ "name": "Guinea",
+ "found": true,
+ "title": "Guinea",
+ "description": "Country in West Africa",
+ "extract": "Guinea, officially the Republic of Guinea, is a coastal country located in West Africa. It borders the Atlantic Ocean to the west, Guinea-Bissau to the northwest, Senegal to the north, Mali to the northeast, Ivory Coast to the southeast, and Sierra Leone and Liberia to the south. It is sometimes referred to as Guinea-Conakry, after its capital Conakry, to distinguish it from other territories in the eponymous region, such as Guinea-Bissau and Equatorial Guinea.",
+ "url": "https://en.wikipedia.org/wiki/Guinea",
+ "qid": "Q1006",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Conakry"
+ ]
+}

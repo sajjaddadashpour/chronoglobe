@@ -1,0 +1,18 @@
+{
+ "name": "Azerbaijan",
+ "found": true,
+ "title": "Azerbaijan",
+ "description": "Country in Eastern Europe and West Asia",
+ "extract": "Azerbaijan, officially the Republic of Azerbaijan, is a landlocked country at the boundary of Western Asia and Eastern Europe. It is a part of the South Caucasus region and is bounded by the Caspian Sea to the east, Russia's republic of Dagestan to the north, Georgia to the northwest, Turkey and Armenia to the west, and Iran to the south. Baku is the capital and largest city.",
+ "url": "https://en.wikipedia.org/wiki/Azerbaijan",
+ "qid": "Q227",
+ "p31": [
+  "Q3624078",
+  "Q6256",
+  "Q123480",
+  "Q140892892"
+ ],
+ "capitals": [
+  "Baku"
+ ]
+}

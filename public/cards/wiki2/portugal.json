@@ -1,0 +1,19 @@
+{
+ "name": "Portugal",
+ "found": true,
+ "title": "Portugal",
+ "description": "Country in Southwestern Europe",
+ "extract": "Portugal, officially the Portuguese Republic, is a country in Southwestern Europe. Mainland Portugal is located on the southwestern portion of the Iberian Peninsula, and bordered by Spain to the north and east. Portugal also includes the archipelagos of Madeira and the Azores in the Atlantic Ocean. The country has a population of 11.4\u00a0million, and Lisbon, its capital, is the largest city.",
+ "url": "https://en.wikipedia.org/wiki/Portugal",
+ "qid": "Q45",
+ "p31": [
+  "Q3624078",
+  "Q6256",
+  "Q20181813",
+  "Q140892892"
+ ],
+ "capitals": [
+  "Lisbon",
+  "Coimbra"
+ ]
+}

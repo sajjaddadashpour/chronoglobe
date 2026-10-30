@@ -1,0 +1,17 @@
+{
+ "name": "Dahomey",
+ "found": true,
+ "title": "Dahomey",
+ "description": "1600\u20131904 kingdom in West Africa",
+ "extract": "The Kingdom of Dahomey was a West African kingdom located within the present-day Republic of Benin that existed from approximately 1600 until 1904. It developed on the Abomey Plateau among the Fon people in the early 17th century and became a regional power in the 18th century by expanding south to conquer key cities like Whydah belonging to the Kingdom of Whydah on the Atlantic coast, which granted it unhindered access to the Atlantic Slave Trade.",
+ "url": "https://en.wikipedia.org/wiki/Dahomey",
+ "qid": "Q468814",
+ "p31": [
+  "Q3024240",
+  "Q1371288",
+  "Q164142"
+ ],
+ "capitals": [
+  "Abomey"
+ ]
+}

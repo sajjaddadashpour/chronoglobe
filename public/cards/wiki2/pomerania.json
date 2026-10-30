@@ -1,0 +1,13 @@
+{
+ "name": "Pomerania",
+ "found": true,
+ "title": "Pomerania",
+ "description": "Historical region on the southern shore of the Baltic Sea in Central Europe",
+ "extract": "Pomerania is a historical region on the southern shore of the Baltic Sea in Central Europe, split between Poland and Germany. The central and eastern part belongs to the West Pomeranian, Pomeranian and Kuyavian-Pomeranian voivodeships of Poland, while the western part belongs to the German states of Mecklenburg-Western Pomerania and Brandenburg.",
+ "url": "https://en.wikipedia.org/wiki/Pomerania",
+ "qid": "Q104520",
+ "p31": [
+  "Q1620908"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Seychelles",
+ "found": true,
+ "title": "Seychelles",
+ "description": "Island country in the Indian Ocean",
+ "extract": "Seychelles, officially the Republic of Seychelles, is an archipelagic country consisting of 115 islands in the Indian Ocean. Its capital and largest city, Victoria, is 1,500 kilometres east of mainland Africa. Nearby island countries and territories include the Maldives, Comoros, Madagascar, Mauritius, and the French overseas departments of Mayotte and R\u00e9union to the south; and the Chagos Archipelago to the east.",
+ "url": "https://en.wikipedia.org/wiki/Seychelles",
+ "qid": "Q1042",
+ "p31": [
+  "Q7270",
+  "Q3624078",
+  "Q112099",
+  "Q6256",
+  "Q11815167"
+ ],
+ "capitals": [
+  "Victoria"
+ ]
+}

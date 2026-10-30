@@ -1,0 +1,16 @@
+{
+ "name": "Persepolis",
+ "found": true,
+ "title": "Persepolis",
+ "description": "Ceremonial capital of the Achaemenid Empire",
+ "extract": "Persepolis was the ceremonial capital of the Achaemenid Empire. It is situated in the plains of Marvdasht, encircled by the southern Zagros Mountains, Fars province of Iran. It is one of the key Iranian cultural heritage sites and a UNESCO World Heritage Site.",
+ "url": "https://en.wikipedia.org/wiki/Persepolis",
+ "qid": "Q129072",
+ "p31": [
+  "Q15661340",
+  "Q839954",
+  "Q2065736",
+  "Q2319498"
+ ],
+ "capitals": []
+}

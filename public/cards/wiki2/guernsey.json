@@ -1,0 +1,13 @@
+{
+ "name": "Guernsey",
+ "found": true,
+ "title": "Guernsey",
+ "description": "English Channel island near Normandy",
+ "extract": "Guernsey is the second-largest island in the Channel Islands, located 27 miles (43\u00a0km) west of the Cotentin Peninsula, Normandy. It is the largest island in the Bailiwick of Guernsey, which includes five other inhabited islands \u2013 Alderney, Herm, Jethou, Brecqhou and Sark \u2013 and many small islets and rocks. In 2023, the population of the island was 64,781. The land area of the island is 24 square miles (62\u00a0km2).",
+ "url": "https://en.wikipedia.org/wiki/Guernsey",
+ "qid": "Q3311985",
+ "p31": [
+  "Q23442"
+ ],
+ "capitals": []
+}

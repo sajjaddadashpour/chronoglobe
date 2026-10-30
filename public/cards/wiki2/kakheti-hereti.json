@@ -1,0 +1,15 @@
+{
+ "name": "Kakheti-Hereti",
+ "found": true,
+ "title": "Kingdom of Kakheti-Hereti",
+ "description": "Medieval Georgian kingdom",
+ "extract": "The Kingdom of Kakheti-Hereti was an early medieval Georgian monarchy in eastern Georgia, centered at the province of Kakheti, with its capital first at Telavi. It emerged in c. 1014 AD, under the leadership of energetic ruler of principality of Kakheti, Kvirike III the Great that finally defeated the ruler of Hereti and crowned himself as a king of the unified realms of Kakheti and Hereti.",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kakheti-Hereti",
+ "qid": "Q7216494",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Telavi"
+ ]
+}

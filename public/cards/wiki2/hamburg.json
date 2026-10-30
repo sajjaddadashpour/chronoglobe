@@ -1,0 +1,22 @@
+{
+ "name": "Hamburg",
+ "found": true,
+ "title": "Hamburg",
+ "description": "City and state in Germany",
+ "extract": "Hamburg, officially the Free and Hanseatic City of Hamburg, is the second-largest city in Germany after Berlin and sixth-largest city in the European Union, with a population of over 1.9\u00a0million. The Hamburg Metropolitan Region has a population of over 5.1 million and is the tenth-largest metropolitan region by GDP in the European Union. At the base of the Jutland Peninsula, the 110\u00a0km (68\u00a0mi)-long Elbe estuary begins in Hamburg, at the confluence of the Alster and Bille.",
+ "url": "https://en.wikipedia.org/wiki/Hamburg",
+ "qid": "Q1055",
+ "p31": [
+  "Q1221156",
+  "Q1549591",
+  "Q707813",
+  "Q57318",
+  "Q2264924",
+  "Q200250",
+  "Q15974307",
+  "Q42744322",
+  "Q133442",
+  "Q85636199"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Swedes",
+ "found": true,
+ "title": "Swedes",
+ "description": "Ethnic group native to Sweden",
+ "extract": "Swedes, or Swedish people, are an ethnic group native to Sweden, who share a common ancestry, culture, history, and language. Swedes mostly inhabit Sweden but have also migrated to other countries, especially the other Nordic countries. A substantial diaspora in other countries include the Swedish Americans in the United States and Canada.",
+ "url": "https://en.wikipedia.org/wiki/Swedes",
+ "qid": "Q165192",
+ "p31": [
+  "Q41710"
+ ],
+ "capitals": []
+}

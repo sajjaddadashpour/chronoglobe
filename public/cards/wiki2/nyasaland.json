@@ -1,0 +1,15 @@
+{
+ "name": "Nyasaland",
+ "found": true,
+ "title": "Nyasaland",
+ "description": "British protectorate from 1907 to 1964",
+ "extract": "The Nyasaland Protectorate, or simply Nyasaland, was a British protectorate in Africa that was established in 1907 when the former British Central Africa Protectorate changed its name. Between 1953 and 1963, Nyasaland was part of the Federation of Rhodesia and Nyasaland. After the Federation was dissolved, Nyasaland became independent from Britain on 6 July 1964 and was renamed Malawi.",
+ "url": "https://en.wikipedia.org/wiki/Nyasaland",
+ "qid": "Q1649306",
+ "p31": [
+  "Q21479969"
+ ],
+ "capitals": [
+  "Zomba"
+ ]
+}

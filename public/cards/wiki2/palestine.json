@@ -1,0 +1,21 @@
+{
+ "name": "Palestine",
+ "found": true,
+ "title": "Palestine",
+ "description": "Country in West Asia",
+ "extract": "Palestine, officially the State of Palestine, is a country in the Southern Levant region of West Asia. Situated between the Mediterranean Sea and Jordan River, it comprises the territories of the West Bank and the Gaza Strip, both of which are under occupation by Israel. Palestine shares the majority of its borders with Israel, while the West Bank borders Jordan to the east and the Gaza Strip borders Egypt to the southwest.",
+ "url": "https://en.wikipedia.org/wiki/Palestine",
+ "qid": "Q219060",
+ "p31": [
+  "Q6256",
+  "Q82794",
+  "Q3624078",
+  "Q10711424",
+  "Q51576574"
+ ],
+ "capitals": [
+  "East Jerusalem",
+  "Ramallah",
+  "Jerusalem"
+ ]
+}

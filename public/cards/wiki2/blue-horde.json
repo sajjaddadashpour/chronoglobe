@@ -1,0 +1,15 @@
+{
+ "name": "Blue Horde",
+ "found": true,
+ "title": "Blue Horde",
+ "description": "Mongol horde of the 13th-14th centuries",
+ "extract": "The Blue Horde was a crucial component of the Mongol Empire established after Genghis Khan's demise in 1227. Functioning as the eastern part of the split Golden Horde, it contrasted with the White Horde's western segment, adhering to the Mongolian and Turkic tradition of cardinal direction colors.",
+ "url": "https://en.wikipedia.org/wiki/Blue_Horde",
+ "qid": "Q644979",
+ "p31": [
+  "Q3024240",
+  "Q331644",
+  "Q1345055"
+ ],
+ "capitals": []
+}

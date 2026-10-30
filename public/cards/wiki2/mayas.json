@@ -1,0 +1,14 @@
+{
+ "name": "Mayas",
+ "found": true,
+ "title": "Maya peoples",
+ "description": "Indigenous people of Mesoamerica",
+ "extract": "Maya are an ethnolinguistic group of Indigenous peoples in Mesoamerica. Maya peoples are generally descended from the same populations that inhabited the region during the ancient Maya civilization. Today, they primarily live in Guatemala, southeast Mexico, Belize, and westernmost El Salvador and Honduras.",
+ "url": "https://en.wikipedia.org/wiki/Maya_peoples",
+ "qid": "Q45914",
+ "p31": [
+  "Q41710",
+  "Q116795925"
+ ],
+ "capitals": []
+}

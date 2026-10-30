@@ -1,0 +1,13 @@
+{
+ "name": "Karelians",
+ "found": true,
+ "title": "Karelians",
+ "description": "Ethnic group",
+ "extract": "Karelians are a Baltic Finnic ethnic group who are indigenous to the historical region of Karelia, which is today split between Finland and Russia. Karelians living in Russian Karelia are considered a distinct ethnic group closely related to Finnish Karelians, who are considered a subset of Finns.",
+ "url": "https://en.wikipedia.org/wiki/Karelians",
+ "qid": "Q213470",
+ "p31": [
+  "Q41710"
+ ],
+ "capitals": []
+}

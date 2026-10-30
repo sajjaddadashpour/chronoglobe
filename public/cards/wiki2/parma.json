@@ -1,0 +1,16 @@
+{
+ "name": "Parma",
+ "found": true,
+ "title": "Parma",
+ "description": "City in Emilia-Romagna, Italy",
+ "extract": "Parma is a city in the region of Emilia-Romagna in northern Italy, known for its architecture, music, art, prosciutto (ham), cheese and surrounding countryside. With a population of 199,450 as of 2026, Parma is the second most populous city in Emilia-Romagna after Bologna, the region's capital.",
+ "url": "https://en.wikipedia.org/wiki/Parma",
+ "qid": "Q2683",
+ "p31": [
+  "Q747074",
+  "Q515",
+  "Q1549591",
+  "Q5107861"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Principality of Polotsk",
+ "found": true,
+ "title": "Principality of Polotsk",
+ "description": "Medieval principality of the Early East Slavs (862-1307)",
+ "extract": "The Principality of Polotsk, also known as the Duchy of Polotsk or Polotskian Rus', was a medieval principality. The origin and date of the establishment of the state are uncertain. Chronicles of Kievan Rus' mention Polotsk being conquered by Vladimir the Great, and thereafter it became associated with Kievan Rus' and its ruling Rurikids.",
+ "url": "https://en.wikipedia.org/wiki/Principality_of_Polotsk",
+ "qid": "Q517333",
+ "p31": [
+  "Q208500",
+  "Q1371288",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Polatsak"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Saar Protectorate",
+ "found": true,
+ "title": "Saar Protectorate",
+ "description": "French protectorate (1947\u20131956)",
+ "extract": "The Saar Protectorate, officially and commonly known as Saarland, was a French protectorate and a disputed territory separated from Germany. On joining West Germany in 1957, it became the smallest \"federal state\", the Saarland, not counting the \"city states\" of Berlin, Hamburg, and Bremen. It is named after the Saar River.",
+ "url": "https://en.wikipedia.org/wiki/Saar_Protectorate",
+ "qid": "Q310293",
+ "p31": [
+  "Q3024240",
+  "Q164142"
+ ],
+ "capitals": [
+  "Saarbr\u00fccken"
+ ]
+}

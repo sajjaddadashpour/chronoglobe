@@ -1,0 +1,19 @@
+{
+ "name": "Austria",
+ "found": true,
+ "title": "Austria",
+ "description": "Country in Central Europe",
+ "extract": "Austria, formally the Republic of Austria, is a landlocked country in Central Europe, lying in the Eastern Alps. It is a federation of nine states, of which the capital Vienna is the most populous city and state. Austria is bordered by Germany to the northwest, the Czech Republic to the north, Slovakia to the northeast, Hungary to the east, Slovenia and Italy to the south, and Switzerland and Liechtenstein to the west.",
+ "url": "https://en.wikipedia.org/wiki/Austria",
+ "qid": "Q40",
+ "p31": [
+  "Q3624078",
+  "Q4209223",
+  "Q123480",
+  "Q127693126",
+  "Q6256"
+ ],
+ "capitals": [
+  "Vienna"
+ ]
+}

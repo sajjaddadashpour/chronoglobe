@@ -1,0 +1,21 @@
+{
+ "name": "Puerto Rico",
+ "found": true,
+ "title": "Puerto Rico",
+ "description": "U.S. territory in the Caribbean",
+ "extract": "Puerto Rico, officially the Commonwealth of Puerto Rico, is a self-governing Caribbean archipelago and island organized as an unincorporated territory of the United States under the designation of commonwealth. Located about 1,000 miles (1,600\u00a0km) southeast of Miami, Florida, between the Dominican Republic in the Greater Antilles and the U.S.",
+ "url": "https://en.wikipedia.org/wiki/Puerto_Rico",
+ "qid": "Q1183",
+ "p31": [
+  "Q783733",
+  "Q462778",
+  "Q1048835",
+  "Q7252696",
+  "Q3502482",
+  "Q1352230",
+  "Q609591"
+ ],
+ "capitals": [
+  "San Juan"
+ ]
+}

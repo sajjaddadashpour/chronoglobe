@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "polity_id": "kr-japanese-rule",
+ "label": "Korea under Japanese rule (Chōsen)",
+ "start": 1910,
+ "end": 1945,
+ "records": [
+  {
+   "name": "Terauchi Masatake",
+   "title": "Governor-General of Korea",
+   "start": 1910,
+   "end": 1916,
+   "article": "https://en.wikipedia.org/wiki/Terauchi_Masatake",
+   "source_url": "https://en.wikipedia.org/wiki/Governor-General_of_Korea",
+   "source_name": "Wikipedia: Governor-General of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Terauchi_Masatake",
+   "polity_id": "kr-japanese-rule"
+  },
+  {
+   "name": "Hasegawa Yoshimichi",
+   "title": "Governor-General of Korea",
+   "start": 1916,
+   "end": 1919,
+   "article": "https://en.wikipedia.org/wiki/Hasegawa_Yoshimichi",
+   "source_url": "https://en.wikipedia.org/wiki/Governor-General_of_Korea",
+   "source_name": "Wikipedia: Governor-General of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Hasegawa_Yoshimichi",
+   "polity_id": "kr-japanese-rule"
+  },
+  {
+   "name": "Saitō Makoto",
+   "title": "Governor-General of Korea",
+   "start": 1919,
+   "end": 1927,
+   "article": "https://en.wikipedia.org/wiki/Sait%C5%8D_Makoto",
+   "source_url": "https://en.wikipedia.org/wiki/Governor-General_of_Korea",
+   "source_name": "Wikipedia: Governor-General of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Sait%C5%8D_Makoto",
+   "polity_id": "kr-japanese-rule"
+  },
+  {
+   "name": "Yamanashi Hanzō",
+   "title": "Governor-General of Korea",
+   "start": 1927,
+   "end": 1929,
+   "article": "https://en.wikipedia.org/wiki/Yamanashi_Hanz%C5%8D",
+   "source_url": "https://en.wikipedia.org/wiki/Governor-General_of_Korea",
+   "source_name": "Wikipedia: Governor-General of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Yamanashi_Hanz%C5%8D",
+   "polity_id": "kr-japanese-rule"
+  },
+  {
+   "name": "Ugaki Kazushige",
+   "title": "Governor-General of Korea",
+   "start": 1931,
+   "end": 1936,
+   "article": "https://en.wikipedia.org/wiki/Kazushige_Ugaki",
+   "source_url": "https://en.wikipedia.org/wiki/Governor-General_of_Korea",
+   "source_name": "Wikipedia: Governor-General of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kazushige_Ugaki",
+   "polity_id": "kr-japanese-rule"
+  },
+  {
+   "name": "Minami Jirō",
+   "title": "Governor-General of Korea",
+   "start": 1936,
+   "end": 1942,
+   "article": "https://en.wikipedia.org/wiki/Jir%C5%8D_Minami",
+   "source_url": "https://en.wikipedia.org/wiki/Governor-General_of_Korea",
+   "source_name": "Wikipedia: Governor-General of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Jir%C5%8D_Minami",
+   "polity_id": "kr-japanese-rule"
+  },
+  {
+   "name": "Koiso Kuniaki",
+   "title": "Governor-General of Korea",
+   "start": 1942,
+   "end": 1944,
+   "article": "https://en.wikipedia.org/wiki/Kuniaki_Koiso",
+   "source_url": "https://en.wikipedia.org/wiki/Governor-General_of_Korea",
+   "source_name": "Wikipedia: Governor-General of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kuniaki_Koiso",
+   "polity_id": "kr-japanese-rule"
+  },
+  {
+   "name": "Abe Nobuyuki",
+   "title": "Governor-General of Korea",
+   "start": 1944,
+   "end": 1945,
+   "article": "https://en.wikipedia.org/wiki/Nobuyuki_Abe",
+   "source_url": "https://en.wikipedia.org/wiki/Governor-General_of_Korea",
+   "source_name": "Wikipedia: Governor-General of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Nobuyuki_Abe",
+   "polity_id": "kr-japanese-rule"
+  }
+ ]
+}

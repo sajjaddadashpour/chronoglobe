@@ -1,0 +1,13 @@
+{
+ "name": "Guiana",
+ "found": true,
+ "title": "The Guianas",
+ "description": "Geographical region in north-eastern South America",
+ "extract": "The Guianas, also spelled Guyanas or Guayanas, are a geographical region in north-eastern South America. In contemporary use, the term usually refers to \"the three Guianas\": Guyana, Suriname, and French Guiana.",
+ "url": "https://en.wikipedia.org/wiki/The_Guianas",
+ "qid": "Q650667",
+ "p31": [
+  "Q82794"
+ ],
+ "capitals": []
+}

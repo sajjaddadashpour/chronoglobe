@@ -6536,6 +6536,1018 @@
      ]
     }
    ]
+  },
+  {
+   "id": "kr-gojoseon",
+   "label": "Gojoseon",
+   "start": -400,
+   "end": -108,
+   "article": "Gojoseon",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Wanggeom-seong (near Pyongyang)",
+     "start": -400,
+     "end": -108,
+     "page": "Gojoseon"
+    }
+   ],
+   "government": "Earliest Korean kingdom recorded in Chinese sources; ruled from the Liaodong–northern Korea region until Han China conquered it in 108 BC. Its traditional 2333 BC founding by Dangun is legend.",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Gojoseon",
+     "records": [
+      {
+       "name": "Jun of Gojoseon",
+       "page": "Jun_of_Gojoseon",
+       "start": -220,
+       "end": -194,
+       "title": "King of Gojoseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Jun_of_Gojoseon"
+      },
+      {
+       "name": "Wiman",
+       "page": "Wiman_Joseon",
+       "start": -194,
+       "end": -161,
+       "title": "King of Gojoseon",
+       "verify": "Gojoseon",
+       "verify_also": "Wiman_Joseon"
+      },
+      {
+       "name": "Ugeo of Gojoseon",
+       "page": "Ugeo_of_Gojoseon",
+       "start": -130,
+       "end": -108,
+       "title": "King of Gojoseon",
+       "verify": "Wiman_Joseon",
+       "verify_also": "Ugeo_of_Gojoseon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr-samhan",
+   "label": "Samhan (Mahan, Jinhan, Byeonhan)",
+   "start": -100,
+   "end": 300,
+   "article": "Samhan",
+   "context": "korea",
+   "government": "Proto–Three Kingdoms confederacies of chiefdoms in the southern Korean peninsula, from which Baekje, Silla and Gaya grew.",
+   "sources": []
+  },
+  {
+   "id": "kr-goguryeo",
+   "label": "Goguryeo",
+   "start": -37,
+   "end": 668,
+   "article": "Goguryeo",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Jolbon",
+     "start": -37,
+     "end": 3,
+     "page": "Jolbon"
+    },
+    {
+     "name": "Gungnae (Ji'an)",
+     "start": 3,
+     "end": 427,
+     "page": "Gungnae_City"
+    },
+    {
+     "name": "Pyongyang",
+     "start": 427,
+     "end": 668,
+     "page": "Pyongyang"
+    }
+   ],
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Goguryeo",
+     "records": [
+      {
+       "name": "Dongmyeong (Jumong)",
+       "page": "Dongmyeong_of_Goguryeo",
+       "start": -37,
+       "end": -19,
+       "title": "King of Goguryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Dongmyeong_of_Goguryeo"
+      },
+      {
+       "name": "Sosurim",
+       "page": "Sosurim_of_Goguryeo",
+       "start": 371,
+       "end": 384,
+       "title": "King of Goguryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Sosurim_of_Goguryeo"
+      },
+      {
+       "name": "Gwanggaeto the Great",
+       "page": "Gwanggaeto_the_Great",
+       "start": 391,
+       "end": 413,
+       "title": "King of Goguryeo",
+       "verify": "Goguryeo",
+       "verify_also": "Gwanggaeto_the_Great"
+      },
+      {
+       "name": "Jangsu",
+       "page": "Jangsu_of_Goguryeo",
+       "start": 413,
+       "end": 491,
+       "title": "King of Goguryeo",
+       "verify": "Goguryeo",
+       "verify_also": "Jangsu_of_Goguryeo"
+      },
+      {
+       "name": "Yeongyang",
+       "page": "Yeongyang_of_Goguryeo",
+       "start": 590,
+       "end": 618,
+       "title": "King of Goguryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Yeongyang_of_Goguryeo"
+      },
+      {
+       "name": "Yeongnyu",
+       "page": "Yeongnyu_of_Goguryeo",
+       "start": 618,
+       "end": 642,
+       "title": "King of Goguryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Yeongnyu_of_Goguryeo"
+      },
+      {
+       "name": "Bojang",
+       "page": "Bojang_of_Goguryeo",
+       "start": 642,
+       "end": 668,
+       "title": "King of Goguryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Bojang_of_Goguryeo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr-baekje",
+   "label": "Baekje",
+   "start": -18,
+   "end": 660,
+   "article": "Baekje",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Wiryeseong (Seoul area)",
+     "start": -18,
+     "end": 475,
+     "page": "Wiryeseong"
+    },
+    {
+     "name": "Ungjin (Gongju)",
+     "start": 475,
+     "end": 538,
+     "page": "Gongju"
+    },
+    {
+     "name": "Sabi (Buyeo)",
+     "start": 538,
+     "end": 660,
+     "page": "Buyeo_County"
+    }
+   ],
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Baekje",
+     "records": [
+      {
+       "name": "Onjo",
+       "page": "Onjo_of_Baekje",
+       "start": -18,
+       "end": 28,
+       "title": "King of Baekje",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Onjo_of_Baekje"
+      },
+      {
+       "name": "Geunchogo",
+       "page": "Geunchogo_of_Baekje",
+       "start": 346,
+       "end": 375,
+       "title": "King of Baekje",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Geunchogo_of_Baekje"
+      },
+      {
+       "name": "Muryeong",
+       "page": "Muryeong_of_Baekje",
+       "start": 501,
+       "end": 523,
+       "title": "King of Baekje",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Muryeong_of_Baekje"
+      },
+      {
+       "name": "Seong",
+       "page": "Seong_of_Baekje",
+       "start": 523,
+       "end": 554,
+       "title": "King of Baekje",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Seong_of_Baekje"
+      },
+      {
+       "name": "Mu",
+       "page": "Mu_of_Baekje",
+       "start": 600,
+       "end": 641,
+       "title": "King of Baekje",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Mu_of_Baekje"
+      },
+      {
+       "name": "Uija",
+       "page": "Uija_of_Baekje",
+       "start": 641,
+       "end": 660,
+       "title": "King of Baekje",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Uija_of_Baekje"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr-silla",
+   "label": "Silla",
+   "start": -57,
+   "end": 668,
+   "article": "Silla",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Seorabeol (Gyeongju)",
+     "start": -57,
+     "end": 668,
+     "page": "Gyeongju"
+    }
+   ],
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King/Queen of Silla",
+     "records": [
+      {
+       "name": "Hyeokgeose",
+       "page": "Hyeokgeose_of_Silla",
+       "start": -57,
+       "end": 4,
+       "title": "King/Queen of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Hyeokgeose_of_Silla"
+      },
+      {
+       "name": "Beopheung",
+       "page": "Beopheung_of_Silla",
+       "start": 514,
+       "end": 540,
+       "title": "King/Queen of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Beopheung_of_Silla"
+      },
+      {
+       "name": "Jinheung",
+       "page": "Jinheung_of_Silla",
+       "start": 540,
+       "end": 576,
+       "title": "King/Queen of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Jinheung_of_Silla"
+      },
+      {
+       "name": "Seondeok",
+       "page": "Queen_Seondeok_of_Silla",
+       "start": 632,
+       "end": 647,
+       "title": "King/Queen of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Queen_Seondeok_of_Silla"
+      },
+      {
+       "name": "Jindeok",
+       "page": "Queen_Jindeok_of_Silla",
+       "start": 647,
+       "end": 654,
+       "title": "King/Queen of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Queen_Jindeok_of_Silla"
+      },
+      {
+       "name": "Muyeol",
+       "page": "Muyeol_of_Silla",
+       "start": 654,
+       "end": 661,
+       "title": "King/Queen of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Muyeol_of_Silla"
+      },
+      {
+       "name": "Munmu",
+       "page": "Munmu_of_Silla",
+       "start": 661,
+       "end": 681,
+       "title": "King/Queen of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Munmu_of_Silla"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr-gaya",
+   "label": "Gaya confederacy",
+   "start": 42,
+   "end": 562,
+   "article": "Gaya_confederacy",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Gimhae (Geumgwan Gaya)",
+     "start": 42,
+     "end": 532,
+     "page": "Gaya_confederacy"
+    },
+    {
+     "name": "Goryeong (Daegaya)",
+     "start": 532,
+     "end": 562,
+     "page": "Gaya_confederacy"
+    }
+   ],
+   "government": "League of small kingdoms on the southern coast, famed for iron; absorbed by Silla by 562.",
+   "sources": []
+  },
+  {
+   "id": "kr-unified-silla",
+   "label": "Unified Silla",
+   "start": 668,
+   "end": 935,
+   "article": "Unified_Silla",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Gyeongju",
+     "start": 668,
+     "end": 935,
+     "page": "Gyeongju"
+    }
+   ],
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Silla",
+     "records": [
+      {
+       "name": "Munmu",
+       "page": "Munmu_of_Silla",
+       "start": 661,
+       "end": 681,
+       "title": "King of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Munmu_of_Silla"
+      },
+      {
+       "name": "Sinmun",
+       "page": "Sinmun_of_Silla",
+       "start": 681,
+       "end": 692,
+       "title": "King of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Sinmun_of_Silla"
+      },
+      {
+       "name": "Seongdeok",
+       "page": "Seongdeok_of_Silla",
+       "start": 702,
+       "end": 737,
+       "title": "King of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Seongdeok_of_Silla"
+      },
+      {
+       "name": "Gyeongdeok",
+       "page": "Gyeongdeok_of_Silla",
+       "start": 742,
+       "end": 765,
+       "title": "King of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Gyeongdeok_of_Silla"
+      },
+      {
+       "name": "Heondeok",
+       "page": "Heondeok_of_Silla",
+       "start": 809,
+       "end": 826,
+       "title": "King of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Heondeok_of_Silla"
+      },
+      {
+       "name": "Gyeongsun",
+       "page": "Gyeongsun_of_Silla",
+       "start": 927,
+       "end": 935,
+       "title": "King of Silla",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Gyeongsun_of_Silla"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr-balhae",
+   "label": "Balhae",
+   "start": 698,
+   "end": 926,
+   "article": "Balhae",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Dongmo Mountain",
+     "start": 698,
+     "end": 742,
+     "page": "Balhae"
+    },
+    {
+     "name": "Sanggyeong",
+     "start": 755,
+     "end": 926,
+     "page": "Balhae"
+    }
+   ],
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Balhae",
+     "records": [
+      {
+       "name": "Go (Dae Joyeong)",
+       "page": "Go_of_Balhae",
+       "start": 698,
+       "end": 719,
+       "title": "King of Balhae",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Go_of_Balhae"
+      },
+      {
+       "name": "Mu",
+       "page": "Mu_of_Balhae",
+       "start": 719,
+       "end": 737,
+       "title": "King of Balhae",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Mu_of_Balhae"
+      },
+      {
+       "name": "Mun",
+       "page": "Mun_of_Balhae",
+       "start": 737,
+       "end": 793,
+       "title": "King of Balhae",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Mun_of_Balhae"
+      },
+      {
+       "name": "Seon",
+       "page": "Seon_of_Balhae",
+       "start": 818,
+       "end": 830,
+       "title": "King of Balhae",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Seon_of_Balhae"
+      },
+      {
+       "name": "Dae Inseon",
+       "page": "Dae_Inseon",
+       "start": 906,
+       "end": 926,
+       "title": "King of Balhae",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Dae_Inseon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr-goryeo",
+   "label": "Goryeo",
+   "start": 918,
+   "end": 1392,
+   "article": "Goryeo",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Gaegyeong (Kaesong)",
+     "start": 918,
+     "end": 1232,
+     "page": "Goryeo"
+    },
+    {
+     "name": "Ganghwa",
+     "start": 1232,
+     "end": 1270,
+     "page": "Ganghwa_Island"
+    },
+    {
+     "name": "Gaegyeong (Kaesong)",
+     "start": 1270,
+     "end": 1392,
+     "page": "Goryeo"
+    }
+   ],
+   "government": "From 1270 to 1356 Goryeo kept its own kings but was a semi-autonomous vassal (son-in-law state) of the Mongol Yuan dynasty.",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Goryeo",
+     "records": [
+      {
+       "name": "Taejo (Wang Geon)",
+       "page": "Taejo_of_Goryeo",
+       "start": 918,
+       "end": 943,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Taejo_of_Goryeo"
+      },
+      {
+       "name": "Gwangjong",
+       "page": "Gwangjong_of_Goryeo",
+       "start": 949,
+       "end": 975,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Gwangjong_of_Goryeo"
+      },
+      {
+       "name": "Seongjong",
+       "page": "Seongjong_of_Goryeo",
+       "start": 981,
+       "end": 997,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Seongjong_of_Goryeo"
+      },
+      {
+       "name": "Hyeonjong",
+       "page": "Hyeonjong_of_Goryeo",
+       "start": 1009,
+       "end": 1031,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Hyeonjong_of_Goryeo"
+      },
+      {
+       "name": "Munjong",
+       "page": "Munjong_of_Goryeo",
+       "start": 1046,
+       "end": 1083,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Munjong_of_Goryeo"
+      },
+      {
+       "name": "Injong",
+       "page": "Injong_of_Goryeo",
+       "start": 1122,
+       "end": 1146,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Injong_of_Goryeo"
+      },
+      {
+       "name": "Gojong",
+       "page": "Gojong_of_Goryeo",
+       "start": 1213,
+       "end": 1259,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Gojong_of_Goryeo"
+      },
+      {
+       "name": "Wonjong",
+       "page": "Wonjong_of_Goryeo",
+       "start": 1259,
+       "end": 1274,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Wonjong_of_Goryeo"
+      },
+      {
+       "name": "Chungnyeol",
+       "page": "Chungnyeol_of_Goryeo",
+       "start": 1274,
+       "end": 1308,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Chungnyeol_of_Goryeo"
+      },
+      {
+       "name": "Chungseon",
+       "page": "Chungseon_of_Goryeo",
+       "start": 1308,
+       "end": 1313,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Chungseon_of_Goryeo"
+      },
+      {
+       "name": "Gongmin",
+       "page": "Gongmin_of_Goryeo",
+       "start": 1351,
+       "end": 1374,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Gongmin_of_Goryeo"
+      },
+      {
+       "name": "U",
+       "page": "U_of_Goryeo",
+       "start": 1374,
+       "end": 1388,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "U_of_Goryeo"
+      },
+      {
+       "name": "Gongyang",
+       "page": "Gongyang_of_Goryeo",
+       "start": 1389,
+       "end": 1392,
+       "title": "King of Goryeo",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Gongyang_of_Goryeo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr-joseon",
+   "label": "Joseon",
+   "start": 1392,
+   "end": 1897,
+   "article": "Joseon",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Gaegyeong (Kaesong)",
+     "start": 1392,
+     "end": 1394,
+     "page": "Kaesong"
+    },
+    {
+     "name": "Hanseong (Seoul)",
+     "start": 1394,
+     "end": 1897,
+     "page": "Hanseong"
+    }
+   ],
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Joseon",
+     "records": [
+      {
+       "name": "Taejo (Yi Seong-gye)",
+       "page": "Taejo_of_Joseon",
+       "start": 1392,
+       "end": 1398,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Taejo_of_Joseon"
+      },
+      {
+       "name": "Taejong",
+       "page": "Taejong_of_Joseon",
+       "start": 1400,
+       "end": 1418,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Taejong_of_Joseon"
+      },
+      {
+       "name": "Sejong the Great",
+       "page": "Sejong_the_Great",
+       "start": 1418,
+       "end": 1450,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Sejong_the_Great"
+      },
+      {
+       "name": "Sejo",
+       "page": "Sejo_of_Joseon",
+       "start": 1455,
+       "end": 1468,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Sejo_of_Joseon"
+      },
+      {
+       "name": "Seongjong",
+       "page": "Seongjong_of_Joseon",
+       "start": 1469,
+       "end": 1494,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Seongjong_of_Joseon"
+      },
+      {
+       "name": "Yeonsangun",
+       "page": "Yeonsangun_of_Joseon",
+       "start": 1494,
+       "end": 1506,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Yeonsangun_of_Joseon"
+      },
+      {
+       "name": "Jungjong",
+       "page": "Jungjong_of_Joseon",
+       "start": 1506,
+       "end": 1544,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Jungjong_of_Joseon"
+      },
+      {
+       "name": "Seonjo",
+       "page": "Seonjo_of_Joseon",
+       "start": 1567,
+       "end": 1608,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Seonjo_of_Joseon"
+      },
+      {
+       "name": "Gwanghaegun",
+       "page": "Gwanghaegun_of_Joseon",
+       "start": 1608,
+       "end": 1623,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Gwanghaegun_of_Joseon"
+      },
+      {
+       "name": "Injo",
+       "page": "Injo_of_Joseon",
+       "start": 1623,
+       "end": 1649,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Injo_of_Joseon"
+      },
+      {
+       "name": "Hyojong",
+       "page": "Hyojong_of_Joseon",
+       "start": 1649,
+       "end": 1659,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Hyojong_of_Joseon"
+      },
+      {
+       "name": "Sukjong",
+       "page": "Sukjong_of_Joseon",
+       "start": 1674,
+       "end": 1720,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Sukjong_of_Joseon"
+      },
+      {
+       "name": "Yeongjo",
+       "page": "Yeongjo_of_Joseon",
+       "start": 1724,
+       "end": 1776,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Yeongjo_of_Joseon"
+      },
+      {
+       "name": "Jeongjo",
+       "page": "Jeongjo_of_Joseon",
+       "start": 1776,
+       "end": 1800,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Jeongjo_of_Joseon"
+      },
+      {
+       "name": "Sunjo",
+       "page": "Sunjo_of_Joseon",
+       "start": 1800,
+       "end": 1834,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Sunjo_of_Joseon"
+      },
+      {
+       "name": "Cheoljong",
+       "page": "Cheoljong_of_Joseon",
+       "start": 1849,
+       "end": 1864,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Cheoljong_of_Joseon"
+      },
+      {
+       "name": "Gojong",
+       "page": "Gojong_of_Korea",
+       "start": 1864,
+       "end": 1897,
+       "title": "King of Joseon",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Gojong_of_Korea"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr-korean-empire",
+   "label": "Korean Empire",
+   "start": 1897,
+   "end": 1910,
+   "article": "Korean_Empire",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Hanseong (Seoul)",
+     "start": 1897,
+     "end": 1910,
+     "page": "Hanseong"
+    }
+   ],
+   "government": "Gojong proclaimed the Korean Empire in 1897; it became a Japanese protectorate in 1905 and was annexed by Japan in 1910.",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Emperor of Korea",
+     "records": [
+      {
+       "name": "Gwangmu Emperor (Gojong)",
+       "page": "Gojong_of_Korea",
+       "start": 1897,
+       "end": 1907,
+       "title": "Emperor of Korea",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Gojong_of_Korea"
+      },
+      {
+       "name": "Yunghui Emperor (Sunjong)",
+       "page": "Sunjong_of_Korea",
+       "start": 1907,
+       "end": 1910,
+       "title": "Emperor of Korea",
+       "verify": "List_of_monarchs_of_Korea",
+       "verify_also": "Sunjong_of_Korea"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr-japanese-rule",
+   "label": "Korea under Japanese rule (Chōsen)",
+   "start": 1910,
+   "end": 1945,
+   "article": "Korea_under_Japanese_rule",
+   "context": "korea",
+   "capitals_manual": [
+    {
+     "name": "Keijō (Seoul)",
+     "start": 1910,
+     "end": 1945,
+     "page": "Seoul"
+    }
+   ],
+   "government": "Annexed by the Empire of Japan in 1910 and ruled by a Japanese Governor-General until Japan's surrender in August 1945.",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Governor-General of Korea",
+     "records": [
+      {
+       "name": "Terauchi Masatake",
+       "page": "Terauchi_Masatake",
+       "start": 1910,
+       "end": 1916,
+       "title": "Governor-General of Korea",
+       "verify": "Governor-General_of_Korea",
+       "verify_also": "Terauchi_Masatake"
+      },
+      {
+       "name": "Hasegawa Yoshimichi",
+       "page": "Hasegawa_Yoshimichi",
+       "start": 1916,
+       "end": 1919,
+       "title": "Governor-General of Korea",
+       "verify": "Governor-General_of_Korea",
+       "verify_also": "Hasegawa_Yoshimichi"
+      },
+      {
+       "name": "Saitō Makoto",
+       "page": "Saitō_Makoto",
+       "start": 1919,
+       "end": 1927,
+       "title": "Governor-General of Korea",
+       "verify": "Governor-General_of_Korea",
+       "verify_also": "Saitō_Makoto"
+      },
+      {
+       "name": "Yamanashi Hanzō",
+       "page": "Yamanashi_Hanzō",
+       "start": 1927,
+       "end": 1929,
+       "title": "Governor-General of Korea",
+       "verify": "Governor-General_of_Korea",
+       "verify_also": "Yamanashi_Hanzō"
+      },
+      {
+       "name": "Ugaki Kazushige",
+       "page": "Kazushige_Ugaki",
+       "start": 1931,
+       "end": 1936,
+       "title": "Governor-General of Korea",
+       "verify": "Governor-General_of_Korea",
+       "verify_also": "Kazushige_Ugaki"
+      },
+      {
+       "name": "Minami Jirō",
+       "page": "Jirō_Minami",
+       "start": 1936,
+       "end": 1942,
+       "title": "Governor-General of Korea",
+       "verify": "Governor-General_of_Korea",
+       "verify_also": "Jirō_Minami"
+      },
+      {
+       "name": "Koiso Kuniaki",
+       "page": "Kuniaki_Koiso",
+       "start": 1942,
+       "end": 1944,
+       "title": "Governor-General of Korea",
+       "verify": "Governor-General_of_Korea",
+       "verify_also": "Kuniaki_Koiso"
+      },
+      {
+       "name": "Abe Nobuyuki",
+       "page": "Nobuyuki_Abe",
+       "start": 1944,
+       "end": 1945,
+       "title": "Governor-General of Korea",
+       "verify": "Governor-General_of_Korea",
+       "verify_also": "Nobuyuki_Abe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr-soviet-admin",
+   "label": "Soviet Civil Administration in North Korea",
+   "start": 1945,
+   "end": 1948,
+   "article": "Soviet_Civil_Administration",
+   "context": "korea",
+   "government": "Soviet occupation of Korea north of the 38th parallel after Japan's surrender; the DPRK was proclaimed in September 1948.",
+   "sources": []
+  },
+  {
+   "id": "kr-usamgik",
+   "label": "United States Army Military Government in Korea",
+   "start": 1945,
+   "end": 1948,
+   "article": "United_States_Army_Military_Government_in_Korea",
+   "context": "korea",
+   "government": "US occupation of Korea south of the 38th parallel; the Republic of Korea was proclaimed in August 1948.",
+   "sources": []
   }
  ],
  "snapshots": {
@@ -7180,6 +8192,63 @@
   ],
   "Empire of Alexander": [
    "argead-empire"
+  ],
+  "Gojoseon": [
+   "kr-gojoseon"
+  ],
+  "Koguryo": [
+   "kr-goguryeo"
+  ],
+  "Goguryeo": [
+   "kr-goguryeo"
+  ],
+  "Paekche": [
+   "kr-baekje"
+  ],
+  "Baekje": [
+   "kr-baekje"
+  ],
+  "Silla": [
+   "kr-silla",
+   "kr-unified-silla"
+  ],
+  "Silia": [
+   "kr-unified-silla"
+  ],
+  "Unified Silla": [
+   "kr-unified-silla"
+  ],
+  "Parhae": [
+   "kr-balhae"
+  ],
+  "Balhae": [
+   "kr-balhae"
+  ],
+  "Goryeo": [
+   "kr-goryeo"
+  ],
+  "Korea": [
+   "kr-goryeo",
+   "kr-joseon",
+   "kr-korean-empire"
+  ],
+  "Joseon": [
+   "kr-joseon"
+  ],
+  "Korean Empire": [
+   "kr-korean-empire"
+  ],
+  "Korea under Japanese rule": [
+   "kr-japanese-rule"
+  ],
+  "Korea (USSR)": [
+   "kr-soviet-admin"
+  ],
+  "Korea (USA)": [
+   "kr-usamgik"
+  ],
+  "Samhan": [
+   "kr-samhan"
   ]
  },
  "lineages": {
@@ -7284,6 +8353,13 @@
      "url": "https://en.wikipedia.org/wiki/Wars_of_the_Diadochi"
     }
    ]
+  },
+  "korea": {
+   "start": -400,
+   "end": 1948,
+   "title": "Korea through time",
+   "text": "The Korean peninsula passed from Gojoseon through the Proto–Three Kingdoms (Samhan) to the Three Kingdoms of Goguryeo, Baekje and Silla (with Gaya), then Unified Silla alongside Balhae, Goryeo (918–1392), Joseon (1392–1897), the short Korean Empire, Japanese rule (1910–45), and division into North and South in 1945–48.",
+   "source": "https://en.wikipedia.org/wiki/History_of_Korea"
   }
  }
 }

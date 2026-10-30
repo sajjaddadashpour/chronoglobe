@@ -1,0 +1,16 @@
+{
+ "name": "Lombardy",
+ "found": true,
+ "title": "Lombardy",
+ "description": "Region of Italy",
+ "extract": "Lombardy is an administrative region of Italy that covers 23,844\u00a0km2 (9,206\u00a0sq\u00a0mi); it is located in northern Italy and with a population of about 10 million is the most populous region, constituting more than one-sixth of Italy's population. Lombardy is located between the Alps mountain range and tributaries of the river Po, and includes Milan, its capital and largest city, whose metropolitan area is the largest in the country and among the largest in the EU.",
+ "url": "https://en.wikipedia.org/wiki/Lombardy",
+ "qid": "Q1210",
+ "p31": [
+  "Q16110",
+  "Q3502482"
+ ],
+ "capitals": [
+  "Milan"
+ ]
+}

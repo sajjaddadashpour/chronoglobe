@@ -1,0 +1,13 @@
+{
+ "name": "Hail",
+ "found": true,
+ "title": "Hail",
+ "description": "Form of solid precipitation",
+ "extract": "Hail is a form of solid atmospheric precipitation. It is distinct from ice pellets, though the two are often confused. It consists of balls or irregular lumps of ice, each of which is called a hailstone. Ice pellets generally fall in cold weather, while hail growth is greatly inhibited during low surface temperatures.",
+ "url": "https://en.wikipedia.org/wiki/Hail",
+ "qid": "Q37602",
+ "p31": [
+  "Q118733587"
+ ],
+ "capitals": []
+}

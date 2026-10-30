@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "kr-gojoseon",
+ "label": "Gojoseon",
+ "start": -400,
+ "end": -108,
+ "records": [
+  {
+   "name": "Jun of Gojoseon",
+   "title": "King of Gojoseon",
+   "start": -220,
+   "end": -194,
+   "article": "https://en.wikipedia.org/wiki/Jun_of_Gojoseon",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Jun_of_Gojoseon",
+   "polity_id": "kr-gojoseon"
+  }
+ ]
+}

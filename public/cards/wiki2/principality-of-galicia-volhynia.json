@@ -1,0 +1,19 @@
+{
+ "name": "Principality of Galicia-Volhynia",
+ "found": true,
+ "title": "Kingdom of Galicia\u2013Volhynia",
+ "description": "Kingdom in Eastern Europe (1199\u20131349)",
+ "extract": "The Kingdom of Galicia\u2013Volhynia, known as the Principality of Galicia\u2013Volhynia before 1253, and also known as the Kingdom of Ruthenia or Kingdom of Rus', was a medieval state in Eastern Europe which existed from 1199 to 1349. Its territory was predominantly located in modern-day Ukraine, with parts in Belarus, Poland, Romania, Moldova, and Lithuania.",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_Galicia%E2%80%93Volhynia",
+ "qid": "Q239502",
+ "p31": [
+  "Q417175",
+  "Q208500"
+ ],
+ "capitals": [
+  "Halych",
+  "Che\u0142m",
+  "Lviv",
+  "Volodymyr"
+ ]
+}

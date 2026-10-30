@@ -1,0 +1,15 @@
+{
+ "name": "Lopburi Kingdom",
+ "found": true,
+ "title": "Lopburi province",
+ "description": "Province of Thailand",
+ "extract": "Lopburi is a province in the central region of Thailand. The province is divided into 11 administrative districts, and Mueang Lopburi district is the capital. With over 720,000 people, the province is Thailand's 31st largest area and 35th most populous. There are eight neighboring provinces, Phetchabun, Chaiyaphum, Nakhon Ratchasima, Saraburi, Phra Nakhon Si Ayutthaya, Ang Thong, Sing Buri, and Nakhon Sawan.",
+ "url": "https://en.wikipedia.org/wiki/Lopburi_province",
+ "qid": "Q336122",
+ "p31": [
+  "Q50198"
+ ],
+ "capitals": [
+  "Lopburi"
+ ]
+}

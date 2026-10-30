@@ -1,0 +1,17 @@
+{
+ "name": "Togoland",
+ "found": true,
+ "title": "Togoland",
+ "description": "German protectorate in West Africa (1884\u20131914); now part of Ghana and Togo",
+ "extract": "Togoland, officially the Togoland Protectorate, was a protectorate of the German Empire in West Africa from 1884 to 1914, encompassing what is now the nation of Togo and most of what is now the Volta Region of Ghana, approximately 90,400\u00a0km2 in size. During the period known as the \"Scramble for Africa\", the colony was established in 1884 and was gradually extended inland.",
+ "url": "https://en.wikipedia.org/wiki/Togoland",
+ "qid": "Q161062",
+ "p31": [
+  "Q164142"
+ ],
+ "capitals": [
+  "Baguida",
+  "Sebe",
+  "Lom\u00e9"
+ ]
+}

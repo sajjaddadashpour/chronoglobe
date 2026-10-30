@@ -1,0 +1,19 @@
+{
+ "name": "Solomon Islands",
+ "found": true,
+ "title": "Solomon Islands",
+ "description": "Island country in Melanesia",
+ "extract": "Solomon Islands is an archipelagic country consisting of six major islands and over 1,000 smaller islands in Melanesia, Oceania, to the north-east of Australia. It is adjacent to Bougainville to the west, New Caledonia and Vanuatu to the south-east, Fiji, Tuvalu, and Wallis and Futuna to the east, and the Federated States of Micronesia and Nauru to the north.",
+ "url": "https://en.wikipedia.org/wiki/Solomon_Islands",
+ "qid": "Q685",
+ "p31": [
+  "Q202686",
+  "Q112099",
+  "Q3624078",
+  "Q6256",
+  "Q11815167"
+ ],
+ "capitals": [
+  "Honiara"
+ ]
+}

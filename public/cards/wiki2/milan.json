@@ -1,0 +1,20 @@
+{
+ "name": "Milan",
+ "found": true,
+ "title": "Milan",
+ "description": "Second-largest city in Italy",
+ "extract": "Milan is the capital and largest city of the region of Lombardy, in northern Italy, and the seat of the Metropolitan City of Milan. It is the second-largest city in Italy after the country's capital, Rome, with a population of 1,362,863 in 2026. The city's wider metropolitan area is the largest in Italy, and the fourth-largest in the European Union, with an estimated population of 6.55 million.",
+ "url": "https://en.wikipedia.org/wiki/Milan",
+ "qid": "Q490",
+ "p31": [
+  "Q515",
+  "Q956214",
+  "Q956214",
+  "Q956214",
+  "Q4115680",
+  "Q1549591",
+  "Q200250",
+  "Q747074"
+ ],
+ "capitals": []
+}

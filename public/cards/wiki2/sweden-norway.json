@@ -1,0 +1,17 @@
+{
+ "name": "Sweden\u2013Norway",
+ "found": true,
+ "title": "Union between Sweden and Norway",
+ "description": "Personal union of Sweden and Norway (1814\u20131905)",
+ "extract": "Sweden and Norway or Sweden\u2013Norway, officially the United Kingdoms of Sweden and Norway, and known as the United Kingdoms, was a personal union of the separate kingdoms of Sweden and Norway under a common monarch and common foreign policy that lasted from 1814 until its peaceful dissolution in 1905.",
+ "url": "https://en.wikipedia.org/wiki/Union_between_Sweden_and_Norway",
+ "qid": "Q62589",
+ "p31": [
+  "Q188800",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Stockholm",
+  "Christiania"
+ ]
+}

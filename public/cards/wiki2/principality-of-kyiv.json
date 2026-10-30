@@ -1,0 +1,21 @@
+{
+ "name": "Principality of Kyiv",
+ "found": true,
+ "title": "Principality of Kiev",
+ "description": "Medieval East Slavic state",
+ "extract": "The inner Principality of Kiev was a medieval principality centered on the city of Kiev.",
+ "url": "https://en.wikipedia.org/wiki/Principality_of_Kiev",
+ "qid": "Q1483430",
+ "p31": [
+  "Q208500",
+  "Q3624078",
+  "Q161243",
+  "Q3624078",
+  "Q21855250",
+  "Q2494447",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Kyiv"
+ ]
+}

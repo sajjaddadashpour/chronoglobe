@@ -1,0 +1,14 @@
+{
+ "name": "Nejd",
+ "found": true,
+ "title": "Najd",
+ "description": "Region in central Saudi Arabia",
+ "extract": "Najd, alternatively romanized as Nejd, is a historical region of the Arabian Peninsula that includes most of the central region of Saudi Arabia. It is roughly bounded by the Hejaz region to the west, the Nafud desert in al-Jawf to the north, the ad-Dahna Desert in al-Ahsa to the east, and the Rub' al-Khali to the south, though it lacks precise boundaries due to varying geographical and political limits throughout history.",
+ "url": "https://en.wikipedia.org/wiki/Najd",
+ "qid": "Q208154",
+ "p31": [
+  "Q34876",
+  "Q1620908"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Guadeloupe",
+ "found": true,
+ "title": "Guadeloupe",
+ "description": "Overseas department and region of France",
+ "extract": "Guadeloupe is an overseas department and region of France in the Caribbean. It consists of six inhabited islands\u2014Basse-Terre, Grande-Terre, Marie-Galante, La D\u00e9sirade, and two \u00celes des Saintes\u2014and 30 uninhabited islets and 3 inhabited islets. It is south of Antigua and Barbuda and Montserrat and north of Dominica.",
+ "url": "https://en.wikipedia.org/wiki/Guadeloupe",
+ "qid": "Q17012",
+ "p31": [
+  "Q36784",
+  "Q202216",
+  "Q161243"
+ ],
+ "capitals": [
+  "Basse-Terre"
+ ]
+}

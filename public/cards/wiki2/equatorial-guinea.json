@@ -1,0 +1,17 @@
+{
+ "name": "Equatorial Guinea",
+ "found": true,
+ "title": "Equatorial Guinea",
+ "description": "Country in Central Africa",
+ "extract": "Equatorial Guinea, officially the Republic of Equatorial Guinea, is a country on the west coast of Central Africa and the only Spanish-speaking country in Africa. It has an area of 28,000 square kilometres (11,000\u00a0sq\u00a0mi). Formerly the colony of Spanish Guinea, its post-independence name refers to its location both near the Equator and in the African region of Guinea.",
+ "url": "https://en.wikipedia.org/wiki/Equatorial_Guinea",
+ "qid": "Q983",
+ "p31": [
+  "Q6256",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Malabo",
+  "Ciudad de la Paz"
+ ]
+}

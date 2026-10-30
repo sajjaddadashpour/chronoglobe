@@ -1,0 +1,20 @@
+{
+ "name": "Assyria",
+ "found": true,
+ "title": "Assyria",
+ "description": "Major Mesopotamian civilization",
+ "extract": "Assyria was a major ancient Mesopotamian civilization that existed from the 21st to the 7th century BC which conquered and administered most of West Asia from the Assyrian heartland in Upper Mesopotamia.",
+ "url": "https://en.wikipedia.org/wiki/Assyria",
+ "qid": "Q41137",
+ "p31": [
+  "Q3024240",
+  "Q48349"
+ ],
+ "capitals": [
+  "Assur",
+  "Ekallatum",
+  "Nineveh",
+  "Tell Leilan",
+  "Kar-Tukulti-Ninurta"
+ ]
+}

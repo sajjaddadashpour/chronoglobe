@@ -1,0 +1,15 @@
+{
+ "name": "Abnaki",
+ "found": true,
+ "title": "Abenaki",
+ "description": "Indigenous people of the Northeastern Woodlands",
+ "extract": "The Abenaki are an Indigenous people of the Northeastern Woodlands of Canada and the United States. They are an Algonquian-speaking people and part of the Wabanaki Confederacy. The Eastern Abenaki language was predominantly spoken in Maine, while the Western Abenaki language was spoken in Quebec, Vermont, and New Hampshire.",
+ "url": "https://en.wikipedia.org/wiki/Abenaki",
+ "qid": "Q318806",
+ "p31": [
+  "Q41710",
+  "Q49297",
+  "Q863284"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Malagasy",
+ "found": true,
+ "title": "Malagasy language",
+ "description": "Austronesian language of Madagascar",
+ "extract": "Malagasy is an Austronesian language and dialect continuum spoken in Madagascar. The standard variety, called Official Malagasy, is one of the official languages of Madagascar, alongside French.",
+ "url": "https://en.wikipedia.org/wiki/Malagasy_language",
+ "qid": "Q7930",
+ "p31": [
+  "Q33742",
+  "Q152559",
+  "Q1288568"
+ ],
+ "capitals": []
+}

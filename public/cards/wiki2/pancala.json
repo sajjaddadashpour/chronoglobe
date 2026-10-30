@@ -1,0 +1,15 @@
+{
+ "name": "Pancala",
+ "found": true,
+ "title": "Panchala",
+ "description": "Ancient Hindu kingdom of India",
+ "extract": "Panchala was an ancient kingdom of northern India, located in the Ganges-Yamuna Doab of the upper gangetic plain, which is identified as Kanyakubja or region around Kannauj. During the late Vedic period, it was one of the most powerful states of ancient India, closely allied with the Kuru kingdom. By the c. 5th century BCE, it had become an oligarchic confederacy, considered one of the sixteen mahajanapadas of the Indian subcontinent.",
+ "url": "https://en.wikipedia.org/wiki/Panchala",
+ "qid": "Q558603",
+ "p31": [
+  "Q1414991",
+  "Q3024240",
+  "Q846025"
+ ],
+ "capitals": []
+}

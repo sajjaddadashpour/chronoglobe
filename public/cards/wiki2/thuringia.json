@@ -1,0 +1,15 @@
+{
+ "name": "Thuringia",
+ "found": true,
+ "title": "Thuringia",
+ "description": "State in Germany",
+ "extract": "Thuringia is a landlocked state in central Germany. With 2.1 million people, it is 12th-largest by population, and with 16,171 square kilometers, it is 11th-largest in area. It is the country's centermost state.",
+ "url": "https://en.wikipedia.org/wiki/Thuringia",
+ "qid": "Q1205",
+ "p31": [
+  "Q1221156"
+ ],
+ "capitals": [
+  "Erfurt"
+ ]
+}

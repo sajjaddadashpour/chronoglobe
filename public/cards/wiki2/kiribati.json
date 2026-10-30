@@ -1,0 +1,18 @@
+{
+ "name": "Kiribati",
+ "found": true,
+ "title": "Kiribati",
+ "description": "Island country in the central Pacific",
+ "extract": "Kiribati, officially the Republic of Kiribati, is an archipelagic country spanning the Micronesia and Polynesia sub-regions of Oceania in the central Pacific Ocean. The state comprises 32 atolls and other islands and one remote raised coral island, Banaba. Its total land area is 811\u00a0km2 (313\u00a0sq\u00a0mi) dispersed over 3,441,810\u00a0km2 (1,328,890\u00a0sq\u00a0mi) of ocean.",
+ "url": "https://en.wikipedia.org/wiki/Kiribati",
+ "qid": "Q710",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q11815167",
+  "Q6256"
+ ],
+ "capitals": [
+  "South Tarawa"
+ ]
+}

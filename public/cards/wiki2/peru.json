@@ -1,0 +1,16 @@
+{
+ "name": "Peru",
+ "found": true,
+ "title": "Peru",
+ "description": "Country in South America",
+ "extract": "Peru, officially the Republic of Peru, is a country in western South America. It is bordered to the north by Ecuador and Colombia, to the east by Brazil, to the southeast by Bolivia, to the south by Chile, and to the south and west by the Pacific Ocean.",
+ "url": "https://en.wikipedia.org/wiki/Peru",
+ "qid": "Q419",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Lima"
+ ]
+}

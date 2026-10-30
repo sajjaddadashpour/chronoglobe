@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "kr-japanese-rule",
+ "label": "Korea under Japanese rule (Chōsen)",
+ "records": [
+  {
+   "name": "Keijō (Seoul)",
+   "start": 1910,
+   "end": 1945,
+   "source_url": "https://en.wikipedia.org/wiki/Seoul",
+   "source_name": "Wikipedia: Seoul",
+   "confidence": "curated-verified"
+  }
+ ]
+}

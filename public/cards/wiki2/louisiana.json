@@ -1,0 +1,15 @@
+{
+ "name": "Louisiana",
+ "found": true,
+ "title": "Louisiana",
+ "description": "U.S. state",
+ "extract": "Louisiana is a state in the Deep South and South Central regions of the United States. It is bordered by Texas to the west, Arkansas to the north, and Mississippi to the east. Of the 50 U.S. states, it ranks 31st in area and 25th in population, with roughly 4.6 million residents. Reflecting its French heritage, Louisiana is the only U.S. state with political subdivisions termed parishes, which are equivalent to counties, making it one of only two U.S.",
+ "url": "https://en.wikipedia.org/wiki/Louisiana",
+ "qid": "Q1588",
+ "p31": [
+  "Q35657"
+ ],
+ "capitals": [
+  "Baton Rouge"
+ ]
+}

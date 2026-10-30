@@ -1,0 +1,15 @@
+{
+ "name": "Dorset",
+ "found": true,
+ "title": "Dorset",
+ "description": "County of England",
+ "extract": "Dorset is a ceremonial county in South West England. It is bordered by Somerset to the north-west, Wiltshire to the north and the north-east, Hampshire to the east, the Isle of Wight across the Solent to the south-east, the English Channel to the south, and Devon to the west. The largest settlement is Bournemouth.",
+ "url": "https://en.wikipedia.org/wiki/Dorset",
+ "qid": "Q23159",
+ "p31": [
+  "Q180673"
+ ],
+ "capitals": [
+  "Dorchester"
+ ]
+}

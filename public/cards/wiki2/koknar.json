@@ -1,0 +1,15 @@
+{
+ "name": "Koknar",
+ "found": true,
+ "title": "Kok-Nar language",
+ "description": "Extinct Australian language",
+ "extract": "Kok Narr (Kok-Nar) is an extinct Paman language of the Cape York Peninsula, Queensland, Australia.",
+ "url": "https://en.wikipedia.org/wiki/Kok-Nar_language",
+ "qid": "Q6426526",
+ "p31": [
+  "Q34770",
+  "Q45762",
+  "Q38058796"
+ ],
+ "capitals": []
+}

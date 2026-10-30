@@ -1,0 +1,17 @@
+{
+ "name": "Burkina Faso",
+ "found": true,
+ "title": "Burkina Faso",
+ "description": "Country in West Africa",
+ "extract": "Burkina Faso is a landlocked country in West Africa. It is bordered by Mali to the northwest, Niger to the northeast, Benin to the southeast, Togo and Ghana to the south, and Ivory Coast to the southwest. It covers an area of 274,223\u00a0km2 (105,878\u00a0sq\u00a0mi). In 2024, the country had an estimated population of approximately 23,286,000. Its citizens are known as Burkinabes, and its capital and largest city is Ouagadougou.",
+ "url": "https://en.wikipedia.org/wiki/Burkina_Faso",
+ "qid": "Q965",
+ "p31": [
+  "Q3624078",
+  "Q123480",
+  "Q6256"
+ ],
+ "capitals": [
+  "Ouagadougou"
+ ]
+}

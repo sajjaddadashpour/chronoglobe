@@ -1,0 +1,18 @@
+{
+ "name": "East Germany",
+ "found": true,
+ "title": "East Germany",
+ "description": "Country in Central Europe (1949\u20131990)",
+ "extract": "East Germany, officially the German Democratic Republic (GDR), was a country in Central Europe from its formation on 7 October 1949 until its reunification with West Germany on 3 October 1990. Until 1989, it was generally viewed as a communist state and described itself as a socialist workers' and peasants' state.",
+ "url": "https://en.wikipedia.org/wiki/East_Germany",
+ "qid": "Q16957",
+ "p31": [
+  "Q3024240",
+  "Q325261",
+  "Q7275",
+  "Q17007978"
+ ],
+ "capitals": [
+  "East Berlin"
+ ]
+}

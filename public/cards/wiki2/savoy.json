@@ -1,0 +1,17 @@
+{
+ "name": "Savoy",
+ "found": true,
+ "title": "Savoy",
+ "description": "Cultural-historical region in the Western Alps",
+ "extract": "Savoy is a cultural-historical region in the Western Alps. Situated on the cultural boundary between Occitania and Piedmont, the area extends from Lake Geneva in the north to the Dauphin\u00e9 in the south and west and to the Aosta Valley in the east.",
+ "url": "https://en.wikipedia.org/wiki/Savoy",
+ "qid": "Q14118",
+ "p31": [
+  "Q572995",
+  "Q209495",
+  "Q1620908"
+ ],
+ "capitals": [
+  "Chamb\u00e9ry"
+ ]
+}

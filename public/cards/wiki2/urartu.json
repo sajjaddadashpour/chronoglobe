@@ -1,0 +1,17 @@
+{
+ "name": "Urartu",
+ "found": true,
+ "title": "Urartu",
+ "description": "Iron-Age kingdom of the ancient Near East",
+ "extract": "Urartu was an ancient civilization and Iron Age kingdom centered on the Armenian highlands between Lake Van, Lake Urmia, and Lake Sevan. The territory of the ancient kingdom of Urartu extended over the modern frontiers of Turkey, Iran, Iraq, and Armenia. Its kings left behind cuneiform inscriptions in the Urartian language, a member of the Hurro-Urartian language family.",
+ "url": "https://en.wikipedia.org/wiki/Urartu",
+ "qid": "Q185068",
+ "p31": [
+  "Q3024240",
+  "Q28171280"
+ ],
+ "capitals": [
+  "Tushpa",
+  "Arzashkun"
+ ]
+}

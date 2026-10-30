@@ -1,0 +1,13 @@
+{
+ "name": "Aboriginal Australians",
+ "found": true,
+ "title": "Aboriginal Australians",
+ "description": "One of the two categories of Indigenous Australians",
+ "extract": "Aboriginal Australians are the various indigenous peoples of the Australian mainland and many of its islands, excluding the ethnically distinct people of the Torres Strait Islands.",
+ "url": "https://en.wikipedia.org/wiki/Aboriginal_Australians",
+ "qid": "Q12060728",
+ "p31": [
+  "Q41710"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Afghanistan",
+ "found": true,
+ "title": "Afghanistan",
+ "description": "Country in Central and South Asia",
+ "extract": "Afghanistan, officially the Islamic Emirate of Afghanistan, is a landlocked country located at the crossroads of Central and South Asia. It is bordered by Pakistan to the east and south, Iran to the west, Turkmenistan to the northwest, Uzbekistan to the north, Tajikistan to the northeast, and China to the northeast and east.",
+ "url": "https://en.wikipedia.org/wiki/Afghanistan",
+ "qid": "Q889",
+ "p31": [
+  "Q3624078",
+  "Q123480",
+  "Q6256"
+ ],
+ "capitals": [
+  "Kabul"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "name": "L\u00fcbeck",
+ "found": true,
+ "title": "L\u00fcbeck",
+ "description": "City in Schleswig-Holstein, Germany",
+ "extract": "L\u00fcbeck, officially the Hanseatic City of L\u00fcbeck, is a city in Northern Germany. With around 220,000 inhabitants, it is the second-largest city on the German Baltic coast and the second-largest city in the state of Schleswig-Holstein, after its capital, Kiel. It is the 36th-largest city in Germany.",
+ "url": "https://en.wikipedia.org/wiki/L%C3%BCbeck",
+ "qid": "Q2843",
+ "p31": [
+  "Q1549591",
+  "Q707813",
+  "Q253030",
+  "Q1221156",
+  "Q42744322",
+  "Q133442",
+  "Q61856863"
+ ],
+ "capitals": []
+}

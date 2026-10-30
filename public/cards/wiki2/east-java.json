@@ -1,0 +1,13 @@
+{
+ "name": "East Java",
+ "found": true,
+ "title": "East Java",
+ "description": "Province in Java, Indonesia",
+ "extract": "East Java is a province of Indonesia located in the easternmost third of Java island. It has a land border only with the province of Central Java to the west; the Java Sea and the Indian Ocean border its northern and southern coasts, respectively, while the narrow Bali Strait to the east separates Java from Bali by around 2.29 kilometers (1.42\u00a0mi).",
+ "url": "https://en.wikipedia.org/wiki/East_Java",
+ "qid": "Q3586",
+ "p31": [
+  "Q5098"
+ ],
+ "capitals": []
+}

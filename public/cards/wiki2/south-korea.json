@@ -1,0 +1,17 @@
+{
+ "name": "South Korea",
+ "found": true,
+ "title": "South Korea",
+ "description": "Country in East Asia",
+ "extract": "South Korea, officially the Republic of Korea (ROK), is a country in East Asia. It extends over the southern half of the Korean Peninsula and includes the adjacent islands. It borders North Korea to its north along the Korean Demilitarized Zone, with the Yellow Sea to the west and the Sea of Japan to the east.",
+ "url": "https://en.wikipedia.org/wiki/South_Korea",
+ "qid": "Q884",
+ "p31": [
+  "Q3624078",
+  "Q1520223",
+  "Q6256"
+ ],
+ "capitals": [
+  "Seoul"
+ ]
+}

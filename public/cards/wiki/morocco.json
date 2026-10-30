@@ -1,0 +1,12 @@
+{
+ "name": "Morocco",
+ "found": true,
+ "title": "Morocco",
+ "description": "Country in North Africa",
+ "extract": "Morocco, officially the Kingdom of Morocco, is a country in North Africa. It has coastlines on the Mediterranean Sea to the north and the Atlantic Ocean to the west, and has land borders with Algeria to the east; the Spanish exclaves of Ceuta, Melilla and Pe\u00f1\u00f3n de V\u00e9lez de la Gomera along the north, which it claims together with several small Spanish-controlled islands; and the disputed territory of Western Sahara to the south, partly occupied by Morocco since 1975.",
+ "url": "https://en.wikipedia.org/wiki/Morocco",
+ "qid": "Q1028",
+ "capitals": [
+  "Rabat"
+ ]
+}

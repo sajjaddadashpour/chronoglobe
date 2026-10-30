@@ -1,0 +1,12 @@
+{
+ "name": "Venezuela",
+ "found": true,
+ "title": "Venezuela",
+ "description": "Country in South America",
+ "extract": "Venezuela, officially the Bolivarian Republic of Venezuela, is a country on the northern coast of South America, consisting of a continental landmass and various islands and islets in the Caribbean Sea. It comprises an area of 912,050\u00a0km2 (352,140\u00a0sq\u00a0mi), with a population estimated at 31.8 million in 2025. The capital and largest urban agglomeration is Caracas.",
+ "url": "https://en.wikipedia.org/wiki/Venezuela",
+ "qid": "Q717",
+ "capitals": [
+  "Caracas"
+ ]
+}

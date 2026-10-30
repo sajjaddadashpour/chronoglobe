@@ -1,0 +1,19 @@
+{
+ "name": "Gojoseon",
+ "found": true,
+ "title": "Old Chos\u014fn",
+ "description": "? \u2013 108 BC state in East Asia",
+ "extract": "Old Chos\u014fn, also known as Gojoseon and its contemporary name Joseon, was the first kingdom on the Korean Peninsula. According to Korean mythology, the kingdom was established by the legendary king Tan'gun. Old Chos\u014fn possessed the most advanced culture in the Korean Peninsula at the time and was an important marker in the progression towards the more centralized states of later periods.",
+ "url": "https://en.wikipedia.org/wiki/Old_Chos%C5%8Fn",
+ "qid": "Q28405",
+ "p31": [
+  "Q3024240",
+  "Q28171280",
+  "Q417175"
+ ],
+ "capitals": [
+  "Asadal",
+  "Pyongyang",
+  "Wanggeom-seong"
+ ]
+}

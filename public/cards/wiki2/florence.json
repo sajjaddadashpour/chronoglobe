@@ -1,0 +1,16 @@
+{
+ "name": "Florence",
+ "found": true,
+ "title": "Florence",
+ "description": "Largest city in Tuscany, Italy",
+ "extract": "Florence is the capital and most populous city of the Italian region of Tuscany, and, as of 2026, with a population of 361,625, the 8th most populous city in the country. It is also the capital of the eponymous metropolitan province, which counts 988,494 inhabitants, while Eurostat estimates that 696,767 people live in the urban area of Florence.",
+ "url": "https://en.wikipedia.org/wiki/Florence",
+ "qid": "Q2044",
+ "p31": [
+  "Q747074",
+  "Q1549591",
+  "Q5119",
+  "Q4115680"
+ ],
+ "capitals": []
+}

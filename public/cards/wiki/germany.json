@@ -1,0 +1,13 @@
+{
+ "name": "Germany",
+ "found": true,
+ "title": "Germany",
+ "description": "Country in Europe",
+ "extract": "Germany, officially the Federal Republic of Germany, is a country in Western and Central Europe. It lies between the Baltic Sea and the North Sea to the north with the Alps to the south. Its 16 constituent states have a total population of over 83 million, making it the most populous member state of the European Union (EU).",
+ "url": "https://en.wikipedia.org/wiki/Germany",
+ "qid": "Q183",
+ "capitals": [
+  "Berlin",
+  "Bonn"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Champa",
+ "found": true,
+ "title": "Champa",
+ "description": "Coastal states in present-day Vietnam, c. 192\u20131832",
+ "extract": "Champa was a collection of independent Cham polities that extended across the coast of what is present-day central and southern Vietnam from approximately 2nd century AD until 1832.",
+ "url": "https://en.wikipedia.org/wiki/Champa",
+ "qid": "Q216786",
+ "p31": [
+  "Q1250464",
+  "Q48349",
+  "Q8432",
+  "Q1620908",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Vijaya"
+ ]
+}

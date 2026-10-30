@@ -1,0 +1,17 @@
+{
+ "name": "Caucasian Albania",
+ "found": true,
+ "title": "Caucasian Albania",
+ "description": "Ancient state in the Caucasus",
+ "extract": "Caucasian Albania is a modern exonym for a former state located in ancient times in the Caucasus, mostly overlapping the region of present-day Azerbaijan. The modern endonyms for the area are Aghwank and Aluank, among the Udi people, who regard themselves as descended from the inhabitants of Caucasian Albania. However, its original endonym is unknown.",
+ "url": "https://en.wikipedia.org/wiki/Caucasian_Albania",
+ "qid": "Q177076",
+ "p31": [
+  "Q3024240",
+  "Q15649504"
+ ],
+ "capitals": [
+  "Kabalaka",
+  "Partav"
+ ]
+}

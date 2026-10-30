@@ -1,0 +1,18 @@
+{
+ "name": "Frankish Kingdom",
+ "found": true,
+ "title": "Francia",
+ "description": "Western European kingdom (c. 481\u2013843)",
+ "extract": "The Kingdom of the Franks, also known as the Frankish Kingdom or Francia, was the largest post-Roman kingdom in Western Europe. It was established by the Franks, one of the Germanic peoples. Its founder was King Clovis I who united Frankish tribes and expanded the Frankish realm into Roman Gaul. During the Early Middle Ages, the kingdom was ruled by the Merovingian and Carolingian dynasties.",
+ "url": "https://en.wikipedia.org/wiki/Francia",
+ "qid": "Q146246",
+ "p31": [
+  "Q5402094",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Tournai",
+  "Paris",
+  "Aachen"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Avanti",
+ "found": true,
+ "title": "Avanti (region)",
+ "description": "Historical country in India",
+ "extract": "Avanti was an ancient Indian Mahajanapada, roughly corresponding to the present-day Malwa region. According to the Buddhist texts, the Anguttara Nikaya, Avanti was one of the solasa mahajanapadas of the 6th century BCE. The janapada was divided into two parts by the Vindhyas, the northern part had its capital at Ujjayini and the southern part had its centre at Mahishmati.",
+ "url": "https://en.wikipedia.org/wiki/Avanti_(region)",
+ "qid": "Q4827705",
+ "p31": [
+  "Q1039325",
+  "Q417175",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Ujjain"
+ ]
+}

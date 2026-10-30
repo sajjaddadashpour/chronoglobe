@@ -1,0 +1,23 @@
+{
+ "name": "Abbasid Caliphate",
+ "found": true,
+ "title": "Abbasid Caliphate",
+ "description": "Third Islamic caliphate",
+ "extract": "The Abbasid Caliphate or Abbasid Empire was the third Islamic caliphate, ruled by the Abbasid dynasty. The dynasty was descended from Muhammad's uncle, Abbas ibn Abd al-Muttalib, after whom it is named. The Abbasids rose to power in 750, when the Abbasid revolution overthrew the preceding Umayyad Caliphate. They ruled as caliphs from their base in Iraq until 1258, with Baghdad as their capital for most of their history.",
+ "url": "https://en.wikipedia.org/wiki/Abbasid_Caliphate",
+ "qid": "Q12536",
+ "p31": [
+  "Q131401",
+  "Q7275",
+  "Q3024240",
+  "Q4204060",
+  "Q7275",
+  "Q6256"
+ ],
+ "capitals": [
+  "Samarra",
+  "Hashimiyya",
+  "Baghdad",
+  "Cairo"
+ ]
+}

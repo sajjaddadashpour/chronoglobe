@@ -1,0 +1,19 @@
+{
+ "name": "Polish\u2013Lithuanian Commonwealth",
+ "found": true,
+ "title": "Polish\u2013Lithuanian Commonwealth",
+ "description": "Aristocratic republic in Europe (1569\u20131795)",
+ "extract": "The Polish\u2013Lithuanian Commonwealth, also referred to as Poland\u2013Lithuania or the First Polish Republic, was a federative real union between the Kingdom of Poland and the Grand Duchy of Lithuania, existing from 1569 to 1795. This state was among the largest, most populated countries of 16th- to 18th-century Europe.",
+ "url": "https://en.wikipedia.org/wiki/Polish%E2%80%93Lithuanian_Commonwealth",
+ "qid": "Q172107",
+ "p31": [
+  "Q3624078",
+  "Q3024240",
+  "Q1088391"
+ ],
+ "capitals": [
+  "Krak\u00f3w",
+  "Warsaw",
+  "Vilnius"
+ ]
+}

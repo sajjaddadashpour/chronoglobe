@@ -1,0 +1,17 @@
+{
+ "name": "Hafsid Caliphate",
+ "found": true,
+ "title": "Hafsid dynasty",
+ "description": "1229\u20131574 Sunni Berber dynasty in North Africa",
+ "extract": "The Hafsid dynasty was a Sunni Muslim dynasty of Berber descent that ruled Ifriqiya from 1229 to 1574. The dynasty was founded by Abu Zakariya Yahya, who was initially appointed governor of the region by the Almohad caliph before declaring his independence.",
+ "url": "https://en.wikipedia.org/wiki/Hafsid_dynasty",
+ "qid": "Q752662",
+ "p31": [
+  "Q164950",
+  "Q3024240",
+  "Q12759805"
+ ],
+ "capitals": [
+  "Tunis"
+ ]
+}

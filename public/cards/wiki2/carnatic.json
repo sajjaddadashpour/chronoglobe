@@ -1,0 +1,13 @@
+{
+ "name": "Carnatic",
+ "found": true,
+ "title": "Carnatic music",
+ "description": "Music genre originating in southern India",
+ "extract": "Carnatic music is a system of music commonly associated with South India, including the modern Indian states of Andhra Pradesh, Karnataka, Kerala, Tamil Nadu and Telangana. Most Carnatic compositions are in Telugu and Sanskrit languages. It is one of two main sub-genres of Indian classical music that evolved from ancient Hindu texts and traditions; in particular, the Samaveda is cited as a key foundation.",
+ "url": "https://en.wikipedia.org/wiki/Carnatic_music",
+ "qid": "Q956883",
+ "p31": [
+  "Q188451"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Bosporian Kingdom",
+ "found": true,
+ "title": "Bosporan Kingdom",
+ "description": "Greco-Scythian state near Sea of Azov (c. 438 BC\u2013c. AD 527)",
+ "extract": "The Bosporan Kingdom, also known as the Kingdom of the Cimmerian Bosporus, was an ancient Greco-Scythian state located in eastern Crimea and the Taman Peninsula on the shores of the Cimmerian Bosporus, centered in the present-day Strait of Kerch. It was the first truly 'Hellenistic' state, in the sense that a mixed population adopted the Greek language and civilization, under aristocratic consolidated leadership.",
+ "url": "https://en.wikipedia.org/wiki/Bosporan_Kingdom",
+ "qid": "Q321371",
+ "p31": [
+  "Q3932025",
+  "Q3932035"
+ ],
+ "capitals": [
+  "Panticapaeum"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "name": "Buyid dynasty",
+ "found": true,
+ "title": "Buyid dynasty",
+ "description": "Shia dynasty in Iran and Iraq (934\u20131062)",
+ "extract": "The Buyid dynasty or Buyid Empire was a Zaydi and later Twelver Shi'a dynasty of Daylamite origin. Founded by Imad al-Dawla, they mainly ruled over central and southern Iran, and Iraq from 934 to 1062. The Buyids, together with the rise of other Iranian dynasties in the region, represents a period in Iranian history sometimes referred to as the Iranian Intermezzo.",
+ "url": "https://en.wikipedia.org/wiki/Buyid_dynasty",
+ "qid": "Q273874",
+ "p31": [
+  "Q164950",
+  "Q3024240",
+  "Q417175"
+ ],
+ "capitals": [
+  "Shiraz",
+  "Ray",
+  "Baghdad",
+  "Hamadan"
+ ]
+}

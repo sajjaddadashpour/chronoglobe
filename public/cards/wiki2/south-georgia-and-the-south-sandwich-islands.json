@@ -1,0 +1,17 @@
+{
+ "name": "South Georgia and the South Sandwich Islands",
+ "found": true,
+ "title": "South Georgia and the South Sandwich Islands",
+ "description": "British Overseas Territory in the South Atlantic",
+ "extract": "South Georgia and the South Sandwich Islands (SGSSI) is a British Overseas Territory in the southern Atlantic Ocean. It is a remote and inhospitable collection of islands, consisting of South Georgia and a chain of smaller islands known as the South Sandwich Islands. South Georgia is 165 kilometres (103\u00a0mi) long and 35 kilometres (22\u00a0mi) wide and is by far the largest island in the territory.",
+ "url": "https://en.wikipedia.org/wiki/South_Georgia_and_the_South_Sandwich_Islands",
+ "qid": "Q35086",
+ "p31": [
+  "Q46395",
+  "Q15239622"
+ ],
+ "capitals": [
+  "King Edward Point",
+  "Grytviken"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Wakaya",
+ "found": true,
+ "title": "Wakaya Island",
+ "description": "Privately owned island in Fiji",
+ "extract": "Wakaya is a privately owned island in Fiji's Lomaiviti Archipelago. Situated at 17.65\u00b0 South and 179.02\u00b0 East, it covers an area of 8 square kilometres (3.1\u00a0mi2). It is 18 kilometres (11\u00a0mi) to the east of Ovalau, the main island in the Lomaiviti Group. Two other islands close to Wakaya are Makogai to the north, and Batiki to the south-east.",
+ "url": "https://en.wikipedia.org/wiki/Wakaya_Island",
+ "qid": "Q630394",
+ "p31": [
+  "Q2984210",
+  "Q1161185"
+ ],
+ "capitals": []
+}

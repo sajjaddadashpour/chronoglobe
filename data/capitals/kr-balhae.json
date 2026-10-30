@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "kr-balhae",
+ "label": "Balhae",
+ "records": [
+  {
+   "name": "Dongmo Mountain",
+   "start": 698,
+   "end": 742,
+   "source_url": "https://en.wikipedia.org/wiki/Balhae",
+   "source_name": "Wikipedia: Balhae",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Sanggyeong",
+   "start": 755,
+   "end": 926,
+   "source_url": "https://en.wikipedia.org/wiki/Balhae",
+   "source_name": "Wikipedia: Balhae",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Angevin Empire",
+ "found": true,
+ "title": "Angevin Empire",
+ "description": "Territories of the House of Plantagenet",
+ "extract": "The Angevin Empire was the collection of territories held by the House of Plantagenet during the 12th and 13th centuries, when they ruled over an area covering roughly all of present-day England, half of France, and parts of Ireland and Wales, and claiming overlordship and some influence over the remaining parts of Wales, Scotland and Ireland. It may be described as an early example of a composite monarchy.",
+ "url": "https://en.wikipedia.org/wiki/Angevin_Empire",
+ "qid": "Q538677",
+ "p31": [
+  "Q417175",
+  "Q188800",
+  "Q130533560"
+ ],
+ "capitals": []
+}

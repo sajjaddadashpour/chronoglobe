@@ -1,0 +1,16 @@
+{
+ "name": "Liberia",
+ "found": true,
+ "title": "Liberia",
+ "description": "Country in West Africa",
+ "extract": "Liberia, officially the Republic of Liberia, is a country on the West African coast. It is bordered by Sierra Leone to its northwest, Guinea to its north, Ivory Coast to its east, and the Atlantic Ocean to its south and southwest. It has a population of around 5.5\u00a0million and covers an area of 43,000 square miles (111,369\u00a0km2). The official language is English, though over 20 indigenous languages are spoken, reflecting the country's ethnic and cultural diversity.",
+ "url": "https://en.wikipedia.org/wiki/Liberia",
+ "qid": "Q1014",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Monrovia"
+ ]
+}

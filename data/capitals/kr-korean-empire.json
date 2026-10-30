@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "kr-korean-empire",
+ "label": "Korean Empire",
+ "records": [
+  {
+   "name": "Hanseong (Seoul)",
+   "start": 1897,
+   "end": 1910,
+   "source_url": "https://en.wikipedia.org/wiki/Hanseong",
+   "source_name": "Wikipedia: Hanseong",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Orange Free State",
+ "found": true,
+ "title": "Orange Free State",
+ "description": "1854\u20131902 Boer republic in Southern Africa",
+ "extract": "The Orange Free State was a landlocked independent Boer republic in Southern Africa during the second half of the 19th century, which ceased to exist after it was defeated and surrendered to the British Empire at the end of the Second Boer War in 1902. It is one of the three historical precursors to the present-day Free State province.",
+ "url": "https://en.wikipedia.org/wiki/Orange_Free_State",
+ "qid": "Q218023",
+ "p31": [
+  "Q3624078",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Bloemfontein"
+ ]
+}

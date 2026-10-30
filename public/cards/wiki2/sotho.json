@@ -1,0 +1,14 @@
+{
+ "name": "Sotho",
+ "found": true,
+ "title": "Sotho language",
+ "description": "Southern Bantu language of Lesotho and neighbouring countries",
+ "extract": "Sotho, also known as Sesotho, Southern Sotho, or Sesotho sa Borwa, is a Southern Bantu language spoken in Lesotho, as its national language, and South Africa, where it is an official language.",
+ "url": "https://en.wikipedia.org/wiki/Sotho_language",
+ "qid": "Q34340",
+ "p31": [
+  "Q33742",
+  "Q1288568"
+ ],
+ "capitals": []
+}

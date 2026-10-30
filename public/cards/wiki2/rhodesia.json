@@ -1,0 +1,16 @@
+{
+ "name": "Rhodesia",
+ "found": true,
+ "title": "Rhodesia",
+ "description": "Unrecognised state in southern Africa, 1965 to 1979",
+ "extract": "Rhodesia, officially the Republic of Rhodesia from 1970 onwards, was an unrecognised state in Southern Africa that existed from 1965 to 1979. Rhodesia was the de facto successor to the self-governing colony of Southern Rhodesia following its unilateral declaration of independence (UDI) from the United Kingdom in 1965. Throughout this fourteen-year period, Rhodesia faced internal conflict and political unrest.",
+ "url": "https://en.wikipedia.org/wiki/Rhodesia",
+ "qid": "Q217169",
+ "p31": [
+  "Q99541706",
+  "Q10711424"
+ ],
+ "capitals": [
+  "Harare"
+ ]
+}

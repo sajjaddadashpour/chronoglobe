@@ -1,0 +1,20 @@
+{
+ "name": "Kingdom of England",
+ "found": true,
+ "title": "Kingdom of England",
+ "description": "Sovereign state in Europe before 1707",
+ "extract": "The Kingdom of England was a sovereign state on the island of Great Britain from 927, when all of the Anglo-Saxon kingdoms were united under the rule of \u00c6thelstan, until 1 May 1707, when it relinquished its sovereignty along with Scotland to form the Kingdom of Great Britain, which would later become the United Kingdom. The Kingdom of England was among the most powerful states in Europe during the medieval and early modern periods.",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_England",
+ "qid": "Q179876",
+ "p31": [
+  "Q3624078",
+  "Q3024240",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Winchester",
+  "London",
+  "Westminster",
+  "City of London"
+ ]
+}

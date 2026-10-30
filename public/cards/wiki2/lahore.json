@@ -1,0 +1,18 @@
+{
+ "name": "Lahore",
+ "found": true,
+ "title": "Lahore",
+ "description": "Capital of Punjab, Pakistan",
+ "extract": "Lahore is the capital and largest city of the Pakistani province of Punjab. It is the second-largest city in Pakistan, after Karachi, and 27th largest in the world, with a population of over 14 million. Lahore is one of the country's major industrial, educational and economic hubs, and is considered the historic capital and cultural centre of the wider Punjab region.",
+ "url": "https://en.wikipedia.org/wiki/Lahore",
+ "qid": "Q11739",
+ "p31": [
+  "Q515",
+  "Q1549591",
+  "Q56061",
+  "Q902814",
+  "Q174844",
+  "Q11271835"
+ ],
+ "capitals": []
+}

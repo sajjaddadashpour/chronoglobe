@@ -1,0 +1,13 @@
+{
+ "name": "Fulani Empire",
+ "found": true,
+ "title": "Sokoto Caliphate",
+ "description": "Islamic state in West Africa (1804\u20131903)",
+ "extract": "The Sokoto Caliphate, also known as the Sultanate of Sokoto, was a Sunni Muslim caliphate in West Africa. It was founded by Usman dan Fodio in 1804 during the Fulani jihads after defeating the Hausa Kingdoms in the Fulani War. The boundaries of the caliphate extended to parts of present-day Cameroon, Burkina Faso, Niger, and Nigeria. By 1837, the Caliphate had a population of 10\u201320 million people, becoming the most populous empire in West Africa.",
+ "url": "https://en.wikipedia.org/wiki/Sokoto_Caliphate",
+ "qid": "Q600524",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": []
+}

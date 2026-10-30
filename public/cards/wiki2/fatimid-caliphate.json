@@ -1,0 +1,20 @@
+{
+ "name": "Fatimid Caliphate",
+ "found": true,
+ "title": "Fatimid Caliphate",
+ "description": "Fourth Islamic caliphate (909\u20131171)",
+ "extract": "The Fatimid Caliphate, also known as the Fatimid Empire, was a caliphate that existed from the tenth to the twelfth centuries CE under the rule of the Fatimids, an Isma'ili Shi'a dynasty. Spanning a large area of North Africa and West Asia, it extended from the western Mediterranean in the west to the Red Sea in the east. The Fatimids traced their ancestry from the Islamic prophet Muhammad's daughter Fatima and her husband Ali, considered the first Imam of Shi'a Islam.",
+ "url": "https://en.wikipedia.org/wiki/Fatimid_Caliphate",
+ "qid": "Q160307",
+ "p31": [
+  "Q131401",
+  "Q1323642",
+  "Q3024240",
+  "Q4204060"
+ ],
+ "capitals": [
+  "Mahdia",
+  "Al-Mansuriya",
+  "Cairo"
+ ]
+}

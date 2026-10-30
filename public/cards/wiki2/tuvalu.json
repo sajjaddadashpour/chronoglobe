@@ -1,0 +1,19 @@
+{
+ "name": "Tuvalu",
+ "found": true,
+ "title": "Tuvalu",
+ "description": "Island country in Oceania",
+ "extract": "Tuvalu is an archipelagic country in the Polynesian sub-region of Oceania in the Pacific Ocean, about midway between Hawaii and Australia. It lies east-northeast of the Santa Cruz Islands, northeast of Vanuatu, southeast of Nauru, south of Kiribati, west of Tokelau, northwest of Samoa and Wallis and Futuna, and north of Fiji.",
+ "url": "https://en.wikipedia.org/wiki/Tuvalu",
+ "qid": "Q672",
+ "p31": [
+  "Q112099",
+  "Q3624078",
+  "Q202686",
+  "Q6256",
+  "Q11815167"
+ ],
+ "capitals": [
+  "Funafuti"
+ ]
+}

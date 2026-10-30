@@ -1,0 +1,17 @@
+{
+ "name": "Schaumburg-Lippe",
+ "found": true,
+ "title": "Schaumburg-Lippe",
+ "description": "German principality (1647\u20131918)",
+ "extract": "Schaumburg-Lippe, also called Lippe-Schaumburg, was created as a county in 1647, became a principality in 1807 and a free state in 1918, and was until 1946 a small state in Germany, located in the present-day state of Lower Saxony, with its capital at B\u00fcckeburg, an area of 340\u00a0km2 (130\u00a0sq\u00a0mi) and over 40,000 inhabitants.",
+ "url": "https://en.wikipedia.org/wiki/Schaumburg-Lippe",
+ "qid": "Q310650",
+ "p31": [
+  "Q3024240",
+  "Q26879769",
+  "Q26830017"
+ ],
+ "capitals": [
+  "B\u00fcckeburg"
+ ]
+}

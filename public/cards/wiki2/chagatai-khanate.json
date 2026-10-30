@@ -1,0 +1,18 @@
+{
+ "name": "Chagatai Khanate",
+ "found": true,
+ "title": "Chagatai Khanate",
+ "description": "13th\u201314th-century Mongol khanate in Central Asia",
+ "extract": "The Chagatai Khanate, also known as the Chagatai Ulus, was a Mongol khanate that comprised the lands ruled by Chagatai Khan, second son of Genghis Khan, and his descendants and successors. Over time, its Mongol ruling groups underwent a gradual and uneven process of linguistic and cultural Turkification and Islamization, though Mongolian political and administrative traditions remained important.",
+ "url": "https://en.wikipedia.org/wiki/Chagatai_Khanate",
+ "qid": "Q487829",
+ "p31": [
+  "Q3024240",
+  "Q331644",
+  "Q1345055"
+ ],
+ "capitals": [
+  "Almaliq",
+  "Qarshi"
+ ]
+}

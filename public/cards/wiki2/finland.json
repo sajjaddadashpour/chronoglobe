@@ -1,0 +1,19 @@
+{
+ "name": "Finland",
+ "found": true,
+ "title": "Finland",
+ "description": "Country in Northern Europe",
+ "extract": "Finland, officially the Republic of Finland, is a Nordic country in Northern Europe. It borders Sweden to the northwest, Norway to the north, and Russia to the east, with the Gulf of Bothnia to the west and the Gulf of Finland to the south, opposite Estonia. Its capital and largest city is Helsinki. Finland has a population of 5.7 million. The official languages are Finnish and Swedish, the mother tongues of 83.5 percent and 5.0 percent of the population, respectively.",
+ "url": "https://en.wikipedia.org/wiki/Finland",
+ "qid": "Q33",
+ "p31": [
+  "Q3624078",
+  "Q6256",
+  "Q179164",
+  "Q63791824"
+ ],
+ "capitals": [
+  "Helsinki",
+  "Turku"
+ ]
+}

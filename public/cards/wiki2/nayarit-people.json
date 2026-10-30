@@ -1,0 +1,15 @@
+{
+ "name": "Nayarit people",
+ "found": true,
+ "title": "Nayarit",
+ "description": "State of Mexico",
+ "extract": "Nayarit, officially the Free and Sovereign State of Nayarit, is one of the 31 states that, along with Mexico City, comprise the Federal Entities of Mexico. It is divided in 20 municipalities and its capital city is Tepic.",
+ "url": "https://en.wikipedia.org/wiki/Nayarit",
+ "qid": "Q79920",
+ "p31": [
+  "Q15149663"
+ ],
+ "capitals": [
+  "Tepic"
+ ]
+}

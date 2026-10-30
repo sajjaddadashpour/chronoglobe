@@ -1,0 +1,16 @@
+{
+ "name": "Djibouti",
+ "found": true,
+ "title": "Djibouti",
+ "description": "Country in the Horn of Africa",
+ "extract": "Djibouti, officially the Republic of Djibouti, is a country in the Horn of Africa, bordered by Somalia to the south, Ethiopia to the southwest, Eritrea in the north, and the Red Sea and the Gulf of Aden to the east. The country has an area of 23,200\u00a0km2 (8,958\u00a0sq\u00a0mi).",
+ "url": "https://en.wikipedia.org/wiki/Djibouti",
+ "qid": "Q977",
+ "p31": [
+  "Q6256",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Djibouti"
+ ]
+}

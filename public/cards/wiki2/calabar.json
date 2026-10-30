@@ -1,0 +1,15 @@
+{
+ "name": "Calabar",
+ "found": true,
+ "title": "Calabar",
+ "description": "Capital city of Cross River State, Nigeria",
+ "extract": "Calabar (also referred to as Callabar, Calabari, Calbari, Cali and Kalabar) is the capital city of Cross River State, Nigeria. It was originally named Akwa Akpa, in the Efik language, as the Efik people dominate this area. The city is adjacent to the Calabar and Great Kwa rivers, and the creeks of the Cross River.",
+ "url": "https://en.wikipedia.org/wiki/Calabar",
+ "qid": "Q844091",
+ "p31": [
+  "Q515",
+  "Q2264924",
+  "Q1639634"
+ ],
+ "capitals": []
+}

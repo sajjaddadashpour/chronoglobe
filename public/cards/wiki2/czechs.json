@@ -1,0 +1,15 @@
+{
+ "name": "Czechs",
+ "found": true,
+ "title": "Czechs",
+ "description": "West Slavic ethnic group",
+ "extract": "The Czechs, or the Czech people (\u010cesk\u00fd lid), are a West Slavic ethnic group and nation native to the Czech Republic in Central Europe. They share a common culture, ancestry, history, and speak the Czech language.",
+ "url": "https://en.wikipedia.org/wiki/Czechs",
+ "qid": "Q170217",
+ "p31": [
+  "Q41710",
+  "Q2472587",
+  "Q33829"
+ ],
+ "capitals": []
+}

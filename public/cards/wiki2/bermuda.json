@@ -1,0 +1,16 @@
+{
+ "name": "Bermuda",
+ "found": true,
+ "title": "Bermuda",
+ "description": "British Overseas Territory in the North Atlantic",
+ "extract": "Bermuda is a British Overseas Territory in the North Atlantic Ocean. The closest land outside the territory is in the US state of North Carolina, about 1,035\u00a0km (643\u00a0mi) to the west-northwest.",
+ "url": "https://en.wikipedia.org/wiki/Bermuda",
+ "qid": "Q23635",
+ "p31": [
+  "Q46395",
+  "Q56061"
+ ],
+ "capitals": [
+  "Hamilton"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Electoral Hesse",
+ "found": true,
+ "title": "Electorate of Hesse",
+ "description": "State of the Holy Roman Empire and the German Confederation (1803\u20131866)",
+ "extract": "The Electorate of Hesse, also known as Hesse-Kassel or Kurhessen, was the title used for the former Landgraviate of Hesse-Kassel after an 1803 reform where Francis II, Holy Roman Emperor elevated its ruler to the rank of Elector, thus giving him a vote in any future elections to the emperorship. When the Holy Roman Empire was abolished in 1806, William I, Elector of Hesse, chose to retain the title of Elector, even though there was no longer an Emperor to elect.",
+ "url": "https://en.wikipedia.org/wiki/Electorate_of_Hesse",
+ "qid": "Q529605",
+ "p31": [
+  "Q20521456",
+  "Q3024240",
+  "Q3624078",
+  "Q26830017"
+ ],
+ "capitals": [
+  "Kassel"
+ ]
+}

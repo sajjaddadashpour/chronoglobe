@@ -1,0 +1,12 @@
+{
+ "name": "Zimbabwe",
+ "found": true,
+ "title": "Zimbabwe",
+ "description": "Country in Southeast Africa",
+ "extract": "Zimbabwe, officially the Republic of Zimbabwe, is a landlocked country in Southeast Africa, between the Zambezi and Limpopo River, bordered by South Africa to the south, Botswana to the southwest, Zambia to the north, and Mozambique to the east. The capital and largest city is Harare, and the second largest is Bulawayo.",
+ "url": "https://en.wikipedia.org/wiki/Zimbabwe",
+ "qid": "Q954",
+ "capitals": [
+  "Harare"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Bunyoro",
+ "found": true,
+ "title": "Bunyoro",
+ "description": "Bantu kingdom in western Uganda",
+ "extract": "Bunyoro, formally called the Kingdom of Bunyoro-Kitara, is a Bantu traditional monarchy in Western Uganda. It was one of the most powerful kingdoms in Central and East Africa from the 16th century to the 19th century. It is ruled by the King (Omukama) of Bunyoro-Kitara. The current ruler is Solomon Iguru I, the 27th Omukama.",
+ "url": "https://en.wikipedia.org/wiki/Bunyoro",
+ "qid": "Q889897",
+ "p31": [
+  "Q3024240",
+  "Q1620908",
+  "Q1250464"
+ ],
+ "capitals": []
+}

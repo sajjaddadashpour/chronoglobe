@@ -1,0 +1,17 @@
+{
+ "name": "Le\u00f3n",
+ "found": true,
+ "title": "Kingdom of Le\u00f3n",
+ "description": "Medieval state on the Iberian Peninsula",
+ "extract": "The Kingdom of Le\u00f3n was a medieval state situated in the northwest region of the Iberian Peninsula. It was founded in 910, when the Christian princes of Asturias along the northern coast of the peninsula shifted their capital from Oviedo to the city of Le\u00f3n. The kings of Le\u00f3n fought civil wars, wars against neighbouring kingdoms, and invasions by the Moors and the Vikings, to sustain their kingdom through a turbulent age.",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_Le%C3%B3n",
+ "qid": "Q175276",
+ "p31": [
+  "Q3024240",
+  "Q1250464",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Le\u00f3n"
+ ]
+}

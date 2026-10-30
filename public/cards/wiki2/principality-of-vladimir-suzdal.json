@@ -1,0 +1,18 @@
+{
+ "name": "Principality of Vladimir-Suzdal",
+ "found": true,
+ "title": "Vladimir-Suzdal",
+ "description": "Russian principality (1125\u20131389)",
+ "extract": "The Grand Principality of Vladimir, before 1157 the Principality of Suzdal, commonly known as Vladimir-Suzdal, or simply Suzdalia, was a Russian principality. Its capital was the city of Vladimir. In Russian historiography, its original territory is commonly denoted as northeast Russia or northeast Rus'.",
+ "url": "https://en.wikipedia.org/wiki/Vladimir-Suzdal",
+ "qid": "Q83546",
+ "p31": [
+  "Q3024240",
+  "Q1371288"
+ ],
+ "capitals": [
+  "Rostov Veliky",
+  "Suzdal",
+  "Vladimir"
+ ]
+}

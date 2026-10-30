@@ -1,0 +1,18 @@
+{
+ "name": "Montenegro",
+ "found": true,
+ "title": "Montenegro",
+ "description": "Country in Southeastern Europe",
+ "extract": "Montenegro is a country in Southeastern Europe, on the Balkan Peninsula. Its 25 municipalities have a total population of 633,158 people in an area of 13,883\u00a0km2. It is bordered by Serbia to the northeast, Bosnia and Herzegovina to the northwest, Kosovo to the east, Albania to the southeast, and Croatia to the west, and has a coastline along the Adriatic Sea to the southwest.",
+ "url": "https://en.wikipedia.org/wiki/Montenegro",
+ "qid": "Q236",
+ "p31": [
+  "Q3624078",
+  "Q51576574",
+  "Q6256",
+  "Q127693126"
+ ],
+ "capitals": [
+  "Podgorica"
+ ]
+}

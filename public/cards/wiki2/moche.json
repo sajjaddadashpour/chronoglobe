@@ -1,0 +1,16 @@
+{
+ "name": "Moche",
+ "found": true,
+ "title": "Moche culture",
+ "description": "Culture that flourished 100 to 800 AD in Peru",
+ "extract": "The Moche civilization flourished in northern Peru from about 100 to 800 AD, during the Regional Development Epoch. The capital of a Southern Moche polity was near present-day Moche, Trujillo, Peru, with several other, possibly independent, regions under Moche influence.",
+ "url": "https://en.wikipedia.org/wiki/Moche_culture",
+ "qid": "Q208188",
+ "p31": [
+  "Q465299",
+  "Q1292119",
+  "Q11042",
+  "Q8432"
+ ],
+ "capitals": []
+}

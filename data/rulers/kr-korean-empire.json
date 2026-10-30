@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "kr-korean-empire",
+ "label": "Korean Empire",
+ "start": 1897,
+ "end": 1910,
+ "records": [
+  {
+   "name": "Gwangmu Emperor (Gojong)",
+   "title": "Emperor of Korea",
+   "start": 1897,
+   "end": 1907,
+   "article": "https://en.wikipedia.org/wiki/Gojong_of_Korea",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Gojong_of_Korea",
+   "polity_id": "kr-korean-empire"
+  },
+  {
+   "name": "Yunghui Emperor (Sunjong)",
+   "title": "Emperor of Korea",
+   "start": 1907,
+   "end": 1910,
+   "article": "https://en.wikipedia.org/wiki/Sunjong_of_Korea",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Sunjong_of_Korea",
+   "polity_id": "kr-korean-empire"
+  }
+ ]
+}

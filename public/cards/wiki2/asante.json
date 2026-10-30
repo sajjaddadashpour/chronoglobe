@@ -1,0 +1,15 @@
+{
+ "name": "Asante",
+ "found": true,
+ "title": "Asante Empire",
+ "description": "Former Akan empire centred on present-day Ghana",
+ "extract": "The Asante Empire, also known as the Ashanti Empire, was an Akan state that lasted from 1701 to 1902, in what is now modern-day Ghana. It expanded from the Ashanti Region to include most of Ghana and also parts of Ivory Coast and Togo.",
+ "url": "https://en.wikipedia.org/wiki/Asante_Empire",
+ "qid": "Q722071",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Kumasi"
+ ]
+}

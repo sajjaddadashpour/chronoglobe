@@ -1,0 +1,14 @@
+{
+ "name": "Mixtecs",
+ "found": true,
+ "title": "Mixtec",
+ "description": "Ethnic group",
+ "extract": "The Mixtecs or Mixtecos are Indigenous Mesoamerican peoples of Mexico inhabiting the region known as La Mixteca of Oaxaca and Puebla as well as La Monta\u00f1a Region and Costa Chica Regions of the state of Guerrero. The Mixtec culture was the main Mixtec civilization, which lasted from around 1500 BCE until being conquered by the Spanish in 1523 CE.",
+ "url": "https://en.wikipedia.org/wiki/Mixtec",
+ "qid": "Q623215",
+ "p31": [
+  "Q41710",
+  "Q116795925"
+ ],
+ "capitals": []
+}

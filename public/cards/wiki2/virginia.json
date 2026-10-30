@@ -1,0 +1,15 @@
+{
+ "name": "Virginia",
+ "found": true,
+ "title": "Virginia",
+ "description": "U.S. state",
+ "extract": "Virginia, officially the Commonwealth of Virginia, is a state in the Southeastern and Mid-Atlantic regions of the United States between the Atlantic Coast and the Appalachian Mountains. It borders Kentucky to the west, Tennessee to the south-west, North Carolina to the south, West Virginia to the north-west, and Maryland to the north. The state's capital is Richmond and its most populous city is Virginia Beach.",
+ "url": "https://en.wikipedia.org/wiki/Virginia",
+ "qid": "Q1370",
+ "p31": [
+  "Q35657"
+ ],
+ "capitals": [
+  "Richmond"
+ ]
+}

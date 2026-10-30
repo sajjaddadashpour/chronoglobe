@@ -1,0 +1,23 @@
+{
+ "name": "France",
+ "found": true,
+ "title": "France",
+ "description": "Country primarily in Western Europe",
+ "extract": "France, officially the French Republic, is a country primarily located in Western Europe. Its overseas regions and territories include French Guiana in South America, Saint Pierre and Miquelon in the North Atlantic, the French West Indies, and many islands in Oceania and the Indian Ocean.",
+ "url": "https://en.wikipedia.org/wiki/France",
+ "qid": "Q142",
+ "p31": [
+  "Q3624078",
+  "Q20181813",
+  "Q51576574",
+  "Q7270",
+  "Q6256"
+ ],
+ "capitals": [
+  "Paris",
+  "Bayeux",
+  "Vichy",
+  "Algiers",
+  "London"
+ ]
+}

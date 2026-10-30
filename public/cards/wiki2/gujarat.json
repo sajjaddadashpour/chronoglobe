@@ -1,0 +1,15 @@
+{
+ "name": "Gujarat",
+ "found": true,
+ "title": "Gujarat",
+ "description": "State in western India",
+ "extract": "Gujarat is a state along the western coast of India. Its coastline of about 2,340\u00a0km (1,450\u00a0mi) is the longest in the country, most of which lies on the Kathiawar peninsula. Gujarat is the fifth-largest Indian state by area, covering some 196,024\u00a0km2 (75,685\u00a0mi2); and the ninth-most populous state, with a population of 60.4\u00a0million in 2011.",
+ "url": "https://en.wikipedia.org/wiki/Gujarat",
+ "qid": "Q1061",
+ "p31": [
+  "Q12443800"
+ ],
+ "capitals": [
+  "Gandhinagar"
+ ]
+}

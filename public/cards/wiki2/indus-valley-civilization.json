@@ -1,0 +1,14 @@
+{
+ "name": "Indus valley civilization",
+ "found": true,
+ "title": "Indus Valley Civilisation",
+ "description": "Bronze Age civilisation in South Asia",
+ "extract": "The Indus Valley Civilisation (IVC), also known as the Indus Civilisation, was a Bronze Age civilisation in the northwestern regions of South Asia, lasting from 3300\u00a0BCE to 1300\u00a0BCE, and in its mature form from 2600\u00a0BCE to 1900\u00a0BCE. Together with ancient Egypt, Mesopotamia, and China, it was one of the four centres of the ancient world; it was geographically larger than ancient Egypt and Mesopotamia combined.",
+ "url": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+ "qid": "Q42534",
+ "p31": [
+  "Q465299",
+  "Q28171280"
+ ],
+ "capitals": []
+}

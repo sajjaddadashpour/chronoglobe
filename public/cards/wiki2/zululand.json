@@ -1,0 +1,16 @@
+{
+ "name": "Zululand",
+ "found": true,
+ "title": "Zulu Kingdom",
+ "description": "1816\u20131897 native state in southern Africa",
+ "extract": "The Zulu Kingdom, sometimes referred to as the Zulu Empire, was a monarchy in Southern Africa. During the 1810s, Shaka established a standing army that consolidated rival clans and built a large following which ruled a wide expanse of Southern Africa that extended along the coast of the Indian Ocean from the Tugela River in the south to the Pongola River in the north, centred on the present KwaZulu-Natal province of South Africa.",
+ "url": "https://en.wikipedia.org/wiki/Zulu_Kingdom",
+ "qid": "Q729768",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Bulawayo",
+  "Ulundi"
+ ]
+}

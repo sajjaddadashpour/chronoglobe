@@ -1,0 +1,20 @@
+{
+ "name": "Cholas",
+ "found": true,
+ "title": "Chola dynasty",
+ "description": "Tamil dynasty of South India",
+ "extract": "The Chola dynasty was a Tamil dynasty originating from Southern India. At its height, it ruled over the Chola Empire, an expansive maritime empire. The earliest datable references to the Chola are from inscriptions dated to the 3rd century BCE during the reign of Ashoka of the Maurya Empire. The Mahabharata, one of the two major epics of ancient India, contains references to the Cholas.",
+ "url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+ "qid": "Q151148",
+ "p31": [
+  "Q48349",
+  "Q3024240",
+  "Q1250464",
+  "Q11514315",
+  "Q15401699",
+  "Q164950"
+ ],
+ "capitals": [
+  "Puhar"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Italian Somaliland",
+ "found": true,
+ "title": "Italian Somaliland",
+ "description": "Italian territory in Africa (1889\u20131941)",
+ "extract": "Italian Somaliland comprised self-ruling protectorates and colonial possessions of the Kingdom of Italy in present-day Somalia. It lasted from the late 19th century to 1941, when it was occupied by British troops; from 1950 to 1960 it was revived as the UN Trust Territory of Somalia under Italian administration.",
+ "url": "https://en.wikipedia.org/wiki/Italian_Somaliland",
+ "qid": "Q319984",
+ "p31": [
+  "Q133156",
+  "Q19953632"
+ ],
+ "capitals": [
+  "Mogadishu"
+ ]
+}

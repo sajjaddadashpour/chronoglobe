@@ -1,0 +1,18 @@
+{
+ "name": "England",
+ "found": true,
+ "title": "England",
+ "description": "Country within the United Kingdom",
+ "extract": "England is a country that is part of the United Kingdom. It is located on the island of Great Britain, of which it covers about 62%, and more than 100 smaller adjacent islands. England shares a land border with Scotland to the north and another land border with Wales to the west, and is surrounded by the North Sea to the east, the English Channel to the south, the Celtic Sea to the south-west, and the Irish Sea to the west.",
+ "url": "https://en.wikipedia.org/wiki/England",
+ "qid": "Q21",
+ "p31": [
+  "Q3336843",
+  "Q518261",
+  "Q6266",
+  "Q6256"
+ ],
+ "capitals": [
+  "London"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "name": "Poland",
+ "found": true,
+ "title": "Poland",
+ "description": "Country in Central Europe",
+ "extract": "Poland, officially the Republic of Poland, is a country in Central Europe. It extends from the Baltic Sea in the north to the Sudetes and Carpathian Mountains in the south, and borders Lithuania and Russia to the northeast; Belarus and Ukraine to the east; Slovakia and the Czech Republic to the south; and Germany to the west. The territory has a varied landscape, diverse ecosystems, and a temperate climate.",
+ "url": "https://en.wikipedia.org/wiki/Poland",
+ "qid": "Q36",
+ "p31": [
+  "Q3624078",
+  "Q6256",
+  "Q63791824",
+  "Q127693126"
+ ],
+ "capitals": [
+  "Warsaw",
+  "Gniezno",
+  "Krak\u00f3w"
+ ]
+}

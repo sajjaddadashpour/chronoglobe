@@ -1,0 +1,16 @@
+{
+ "name": "Kwarezm",
+ "found": true,
+ "title": "Khwarazm",
+ "description": "Oasis region in Central Asia",
+ "extract": "Khwarazm, or Chorasmia, is a large oasis region on the Amu Darya river delta in western Central Asia, bordered on the north by the (former) Aral Sea, on the east by the Kyzylkum Desert, on the south by the Karakum Desert, and on the west by the Ustyurt Plateau. It was the center of the Iranian Khwarezmian civilization until the 9th century, when Turkic tribes moved into and ruled the lands.",
+ "url": "https://en.wikipedia.org/wiki/Khwarazm",
+ "qid": "Q182647",
+ "p31": [
+  "Q82794",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Khiva"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Tukular Caliphate",
+ "found": true,
+ "title": "Caliphate",
+ "description": "Islamic form of government",
+ "extract": "A caliphate is an institution or public office under the leadership of an Islamic steward with the title of caliph, a person considered a political\u2013religious successor to the Islamic prophet Muhammad and a leader of the entire Muslim world (ummah). Historically, the caliphates were polities based on Islam which developed into multi-ethnic trans-national empires.",
+ "url": "https://en.wikipedia.org/wiki/Caliphate",
+ "qid": "Q131401",
+ "p31": [
+  "Q1307214",
+  "Q15617994"
+ ],
+ "capitals": []
+}

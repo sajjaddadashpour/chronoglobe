@@ -1,0 +1,16 @@
+{
+ "name": "Grand Duchy of Moscow",
+ "found": true,
+ "title": "Grand Principality of Moscow",
+ "description": "Russian principality (1263\u20131547)",
+ "extract": "The Grand Principality of Moscow, before 1389 the Principality of Moscow, also known by the exonym Muscovy, was a late medieval Russian monarchy. Its capital was the city of Moscow. Originally established as an appanage principality in the 13th century, Moscow became the leading Russian principality and was transformed into a centralized Russian state in the late 15th century, laying the groundwork for Tsarist Russia.",
+ "url": "https://en.wikipedia.org/wiki/Grand_Principality_of_Moscow",
+ "qid": "Q170770",
+ "p31": [
+  "Q3024240",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Moscow"
+ ]
+}

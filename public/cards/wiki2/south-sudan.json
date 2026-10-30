@@ -1,0 +1,17 @@
+{
+ "name": "South Sudan",
+ "found": true,
+ "title": "South Sudan",
+ "description": "Country in East Africa",
+ "extract": "South Sudan, officially the Republic of South Sudan (RoSS), is a landlocked country in East Africa. It is bordered by Sudan to the north, Ethiopia to the east, Kenya to the southeast, Uganda to the south, the Democratic Republic of the Congo to the southwest, and the Central African Republic to the west. South Sudan's diverse landscape includes vast plains and plateaus, dry and tropical savannahs, inland floodplains, and forested mountains.",
+ "url": "https://en.wikipedia.org/wiki/South_Sudan",
+ "qid": "Q958",
+ "p31": [
+  "Q3624078",
+  "Q123480",
+  "Q6256"
+ ],
+ "capitals": [
+  "Juba"
+ ]
+}

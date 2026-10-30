@@ -1,0 +1,14 @@
+{
+ "name": "Tunis",
+ "found": true,
+ "title": "Tunis",
+ "description": "Capital and largest city of Tunisia",
+ "extract": "Tunis is the capital and largest city of Tunisia. The greater metropolitan area of Tunis, often referred to as \"Grand Tunis\", has about 2,700,000 inhabitants. As of 2020, it was the third-largest city in the Maghreb region and the fifteenth-largest in the Arab world.",
+ "url": "https://en.wikipedia.org/wiki/Tunis",
+ "qid": "Q3572",
+ "p31": [
+  "Q1549591",
+  "Q41067667"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Crete",
+ "found": true,
+ "title": "Crete",
+ "description": "Largest Greek island",
+ "extract": "Crete is the largest and most populous island of Greece, the 89th largest island in the world, and the fifth largest island in the Mediterranean Sea, after Sicily, Sardinia, Cyprus, and Corsica. Crete is located approximately 100\u00a0km (62\u00a0mi) south of the Peloponnese, and about 300\u00a0km (190\u00a0mi) southwest of Anatolia. Crete has an area of 8,450\u00a0km2 (3,260\u00a0mi2) and a coastline of 1,046\u00a0km (650\u00a0mi).",
+ "url": "https://en.wikipedia.org/wiki/Crete",
+ "qid": "Q34374",
+ "p31": [
+  "Q23442",
+  "Q1048163"
+ ],
+ "capitals": [
+  "Heraklion"
+ ]
+}

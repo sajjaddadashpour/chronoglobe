@@ -1,0 +1,17 @@
+{
+ "name": "Dacia",
+ "found": true,
+ "title": "Dacia",
+ "description": "Ancient kingdom in Southeastern Europe (168 BC \u2013 106 AD)",
+ "extract": "Dacia was the land inhabited by the Dacians, its core in Transylvania, stretching to the Danube in the south, the Black Sea in the east, and the Tisza in the west. The Carpathian Mountains were located in the middle of Dacia. It thus roughly corresponds to present-day Romania, as well as parts of Moldova, Bulgaria, Serbia, Hungary, Slovakia, Czech Republic, Poland and Ukraine.",
+ "url": "https://en.wikipedia.org/wiki/Dacia",
+ "qid": "Q173082",
+ "p31": [
+  "Q3024240",
+  "Q28171280",
+  "Q1620908"
+ ],
+ "capitals": [
+  "Sarmizegetusa Regia"
+ ]
+}

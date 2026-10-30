@@ -1,0 +1,18 @@
+{
+ "name": "Federated States of Micronesia",
+ "found": true,
+ "title": "Federated States of Micronesia",
+ "description": "Island country in Oceania",
+ "extract": "The Federated States of Micronesia (FSM), or simply Micronesia, is an island country in Micronesia, a region of Oceania. The federation encompasses the majority of the Caroline Islands and consists of four states\u2014from west to east: Yap, Chuuk, Pohnpei, and Kosrae\u2014that span the western Pacific just north of the equator for a longitudinal distance of almost 2,700\u00a0km (1,700\u00a0mi).",
+ "url": "https://en.wikipedia.org/wiki/Federated_States_of_Micronesia",
+ "qid": "Q702",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q6256"
+ ],
+ "capitals": [
+  "Palikir",
+  "Kolonia"
+ ]
+}

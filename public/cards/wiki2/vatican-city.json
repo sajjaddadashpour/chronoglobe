@@ -1,0 +1,26 @@
+{
+ "name": "Vatican City",
+ "found": true,
+ "title": "Vatican City",
+ "description": "Enclaved Holy See's independent city-state",
+ "extract": "Vatican City, officially the Vatican City State, is a landlocked sovereign city-state in Southern Europe. Ruled by the pope, it is an enclave within the city of Rome, Italy, and serves as the administrative center of the Catholic Church. Vatican City is governed by the Holy See, the episcopal see of the Diocese of Rome and central authority of the church worldwide, which is itself a sovereign entity under international law.",
+ "url": "https://en.wikipedia.org/wiki/Vatican_City",
+ "qid": "Q237",
+ "p31": [
+  "Q133442",
+  "Q171441",
+  "Q123480",
+  "Q6256",
+  "Q98116669",
+  "Q19691007",
+  "Q702492",
+  "Q1200957",
+  "Q10551526",
+  "Q7396640",
+  "Q127693126",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Vatican City"
+ ]
+}

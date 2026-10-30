@@ -1,0 +1,15 @@
+{
+ "name": "Essex",
+ "found": true,
+ "title": "Essex",
+ "description": "County of England",
+ "extract": "Essex is a ceremonial county in the East of England. It is bordered by Cambridgeshire and Suffolk to the north, the North Sea to the east, Kent across the Thames Estuary to the south, Greater London to the south-west, and Hertfordshire to the west. The largest settlement is Southend-on-Sea.",
+ "url": "https://en.wikipedia.org/wiki/Essex",
+ "qid": "Q23240",
+ "p31": [
+  "Q180673"
+ ],
+ "capitals": [
+  "Chelmsford"
+ ]
+}

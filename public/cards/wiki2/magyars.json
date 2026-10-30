@@ -1,0 +1,14 @@
+{
+ "name": "Magyars",
+ "found": true,
+ "title": "Hungarians",
+ "description": "Ethnic group",
+ "extract": "Hungarians, also known as Magyars, are an ethnic group native to present day Hungary, and the Carpathian Basin who share a common culture, language, history and ancestry. They have a notable presence in parts of the former Kingdom of Hungary. The Hungarian language belongs to the Ugric branch of the Uralic language family, alongside the Khanty and Mansi languages.",
+ "url": "https://en.wikipedia.org/wiki/Hungarians",
+ "qid": "Q133032",
+ "p31": [
+  "Q41710",
+  "Q33829"
+ ],
+ "capitals": []
+}

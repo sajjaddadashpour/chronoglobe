@@ -1,0 +1,19 @@
+{
+ "name": "Lagos",
+ "found": true,
+ "title": "Lagos",
+ "description": "Most populous city in Nigeria",
+ "extract": "Lagos, or Lagos City, is a large metropolitan port city in southwestern Nigeria. As of November 2025, the size of the city's population has been estimated to be between 17 and 21 million residents, making Lagos the largest city in Nigeria, the most populous urban area on the African continent, and one of the fastest-growing megacities in the world.",
+ "url": "https://en.wikipedia.org/wiki/Lagos",
+ "qid": "Q8673",
+ "p31": [
+  "Q515",
+  "Q2264924",
+  "Q1549591",
+  "Q1907114",
+  "Q174844",
+  "Q257391",
+  "Q129268952"
+ ],
+ "capitals": []
+}

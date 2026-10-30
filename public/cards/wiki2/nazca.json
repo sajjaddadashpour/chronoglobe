@@ -1,0 +1,13 @@
+{
+ "name": "Nazca",
+ "found": true,
+ "title": "Nazca",
+ "description": "Archaeological site and modern city in Peru",
+ "extract": "Nazca is a city and system of valleys on the southern coast of Peru. The city of Nazca is the largest in the Nazca Province. The name is derived from the Nazca culture, which flourished in the area between 100 BC and AD 800. This culture was responsible for the Nazca Lines and the ceremonial city of Cahuachi. They also constructed additional underground aqueducts, named puquios, in a regional system that still functions today.",
+ "url": "https://en.wikipedia.org/wiki/Nazca",
+ "qid": "Q1711521",
+ "p31": [
+  "Q515"
+ ],
+ "capitals": []
+}

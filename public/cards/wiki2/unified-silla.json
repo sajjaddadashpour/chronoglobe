@@ -1,0 +1,16 @@
+{
+ "name": "Unified Silla",
+ "found": true,
+ "title": "Unified Silla",
+ "description": "Korean kingdom (668\u2013935)",
+ "extract": "Unified Silla, Late Silla, or Greater Silla is the name often applied to the historical period of the Korean kingdom of Silla after its conquest of Goguryeo in 668 AD, which marked the end of the Three Kingdoms period. In the 7th century, a Silla\u2013Tang alliance conquered Baekje in the Baekje\u2013Tang War.",
+ "url": "https://en.wikipedia.org/wiki/Unified_Silla",
+ "qid": "Q715257",
+ "p31": [
+  "Q3024240",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Gyeongju"
+ ]
+}

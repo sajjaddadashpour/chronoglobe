@@ -1,0 +1,19 @@
+{
+ "name": "Fiji",
+ "found": true,
+ "title": "Fiji",
+ "description": "Country in Oceania",
+ "extract": "Fiji, officially the Republic of Fiji, is an archipelagic country in Melanesia, part of Oceania in the South Pacific Ocean. It lies about 1,100 nautical miles north-northeast of New Zealand. Fiji consists of an archipelago of more than 330 islands\u2014of which about 110 are permanently inhabited\u2014and more than 500 islets, amounting to a total land area of about 18,300 square kilometres (7,100\u00a0sq\u00a0mi). The most outlying island group is Ono-i-Lau.",
+ "url": "https://en.wikipedia.org/wiki/Fiji",
+ "qid": "Q712",
+ "p31": [
+  "Q112099",
+  "Q3624078",
+  "Q179164",
+  "Q11815167",
+  "Q6256"
+ ],
+ "capitals": [
+  "Suva"
+ ]
+}

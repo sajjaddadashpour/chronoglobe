@@ -1,0 +1,14 @@
+{
+ "name": "Islamic states",
+ "found": true,
+ "title": "Islamic state",
+ "description": "Government based on Islamic law",
+ "extract": "An Islamic state has a form of government based on sharia. As a term, it has been used to describe various historical polities and theories of governance in the Islamic world. As a translation of the Arabic term dawlah isl\u0101miyyah it refers to a modern notion associated with political Islam (Islamism).",
+ "url": "https://en.wikipedia.org/wiki/Islamic_state",
+ "qid": "Q4204060",
+ "p31": [
+  "Q1307214",
+  "Q183039"
+ ],
+ "capitals": []
+}

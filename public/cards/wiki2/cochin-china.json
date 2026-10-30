@@ -1,0 +1,15 @@
+{
+ "name": "Cochin China",
+ "found": true,
+ "title": "Cochinchina",
+ "description": "Historical name for various regions of Vietnam",
+ "extract": "Cochinchina or Cochin-China is a historical exonym for part of Vietnam, depending on the contexts, usually for Southern Vietnam. Sometimes it referred to the whole of Vietnam, but it was commonly used to refer to the region south of the Gianh River.",
+ "url": "https://en.wikipedia.org/wiki/Cochinchina",
+ "qid": "Q505503",
+ "p31": [
+  "Q1620908"
+ ],
+ "capitals": [
+  "Ho Chi Minh City"
+ ]
+}

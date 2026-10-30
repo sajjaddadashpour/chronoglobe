@@ -1,0 +1,19 @@
+{
+ "name": "Portuguese East Africa",
+ "found": true,
+ "title": "Portuguese Mozambique",
+ "description": "1505\u20131975 Portuguese possession in East Africa",
+ "extract": "Portuguese Mozambique or Portuguese East Africa were the common terms by which Mozambique was designated during the period in which it was a Portuguese overseas province. Portuguese Mozambique originally constituted a string of Portuguese possessions along the south-east African coast, and later became a unified province, which now forms the Republic of Mozambique.",
+ "url": "https://en.wikipedia.org/wiki/Portuguese_Mozambique",
+ "qid": "Q889394",
+ "p31": [
+  "Q133156",
+  "Q333542",
+  "Q11514315",
+  "Q333542",
+  "Q200464"
+ ],
+ "capitals": [
+  "Maputo"
+ ]
+}

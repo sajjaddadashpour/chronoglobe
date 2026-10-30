@@ -1,0 +1,14 @@
+{
+ "name": "Quapaw",
+ "found": true,
+ "title": "Quapaw",
+ "description": "Native American tribe in Oklahoma",
+ "extract": "The Quapaw or Arkansas, officially the Quapaw Nation, is a U.S. federally recognized tribe comprising about 6,000 citizens. Also known as the Og\u00e1xpa or \u201cDownstream\u201d people, their ancestral homelands are traced from what is now the Ohio River, west to the Mississippi River to present-day St. Louis, south across present-day Arkansas and eastern and southern Oklahoma. The government forcibly removed them from Arkansas Territory in 1834. The tribal capital is Quapaw, Oklahoma.",
+ "url": "https://en.wikipedia.org/wiki/Quapaw",
+ "qid": "Q1268882",
+ "p31": [
+  "Q41710",
+  "Q7840353"
+ ],
+ "capitals": []
+}

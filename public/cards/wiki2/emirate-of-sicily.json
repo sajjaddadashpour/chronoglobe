@@ -1,0 +1,16 @@
+{
+ "name": "Emirate of Sicily",
+ "found": true,
+ "title": "Muslim Sicily",
+ "description": "Period of Sicilian history under Islamic rule from 827 to 1091",
+ "extract": "The island of Sicily was under Islamic rule from the late ninth to the late eleventh centuries. It became a prosperous and influential commercial power in the Mediterranean, with its capital of Palermo serving as a major cultural and political center of the Muslim world.",
+ "url": "https://en.wikipedia.org/wiki/Muslim_Sicily",
+ "qid": "Q1250763",
+ "p31": [
+  "Q189898",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Palermo"
+ ]
+}

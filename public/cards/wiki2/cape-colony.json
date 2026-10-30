@@ -1,0 +1,17 @@
+{
+ "name": "Cape Colony",
+ "found": true,
+ "title": "Cape Colony",
+ "description": "British colony from 1806 to 1910",
+ "extract": "The Cape Colony, also known as the Cape of Good Hope, was a British colony in present-day South Africa named after the Cape of Good Hope. It existed from 1795 to 1802, and again from 1806 to 1910, when it united with three other colonies to form the Union of South Africa, then became the Cape Province, which existed even after 1961, when South Africa had become a republic, albeit temporarily outside the Commonwealth of Nations (1961\u201394).",
+ "url": "https://en.wikipedia.org/wiki/Cape_Colony",
+ "qid": "Q370736",
+ "p31": [
+  "Q3024240",
+  "Q133156",
+  "Q1351282"
+ ],
+ "capitals": [
+  "Cape Town"
+ ]
+}

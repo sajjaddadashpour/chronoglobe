@@ -1,0 +1,14 @@
+{
+ "name": "central Asian khanates",
+ "found": true,
+ "title": "Central Asia",
+ "description": "Subregion of the Asian continent",
+ "extract": "Central Asia is a region of Asia consisting of Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan, and most of Kazakhstan. The countries as a group are also colloquially referred to as the \"-stans\" as all have names ending with the Persian suffix \"-stan\" in both respective native languages and most other languages.",
+ "url": "https://en.wikipedia.org/wiki/Central_Asia",
+ "qid": "Q27275",
+ "p31": [
+  "Q82794",
+  "Q3502482"
+ ],
+ "capitals": []
+}

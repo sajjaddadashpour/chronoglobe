@@ -1,0 +1,14 @@
+{
+ "name": "Polynesians",
+ "found": true,
+ "title": "Polynesians",
+ "description": "Austronesian ethnolinguistic group",
+ "extract": "Polynesians are an ethnolinguistic group comprising closely related ethnic groups native to Polynesia, which encompasses the islands within the Polynesian Triangle in the Pacific Ocean. They trace their early prehistoric origins to Island Southeast Asia and are part of the larger Austronesian ethnolinguistic group, with an Urheimat in Taiwan. They speak the Polynesian languages, a branch of the Oceanic subfamily within the Austronesian language family.",
+ "url": "https://en.wikipedia.org/wiki/Polynesians",
+ "qid": "Q1042001",
+ "p31": [
+  "Q41710",
+  "Q4533081"
+ ],
+ "capitals": []
+}

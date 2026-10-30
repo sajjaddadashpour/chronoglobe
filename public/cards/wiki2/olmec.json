@@ -1,0 +1,15 @@
+{
+ "name": "Olmec",
+ "found": true,
+ "title": "Olmecs",
+ "description": "Earliest known major Mesoamerican civilization",
+ "extract": "The Olmecs or Olmec were an early major Mesoamerican civilization, flourishing in the modern-day Mexican states of Veracruz and Tabasco from roughly 1200 to 400\u00a0BC during Mesoamerica's formative period. They are known as one of the cradles of civilization. The Olmecs were initially centered at the site of their development in San Lorenzo Tenochtitl\u00e1n, but moved to La Venta in the 10th century BC following the decline of San Lorenzo.",
+ "url": "https://en.wikipedia.org/wiki/Olmecs",
+ "qid": "Q135364",
+ "p31": [
+  "Q8432",
+  "Q11042",
+  "Q41710"
+ ],
+ "capitals": []
+}

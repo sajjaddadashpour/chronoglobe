@@ -1,0 +1,17 @@
+{
+ "name": "French Polynesia",
+ "found": true,
+ "title": "French Polynesia",
+ "description": "French overseas collectivity in the Pacific",
+ "extract": "French Polynesia is an overseas collectivity of France and its sole overseas country; it is classified as a non-self-governing territory by the United Nations. It comprises 121 geographically dispersed islands and atolls stretching over more than 2,000 kilometres (1,200\u00a0mi) in the South Pacific Ocean. French Polynesia is associated with the European Union as an overseas country and territory (OCT).",
+ "url": "https://en.wikipedia.org/wiki/French_Polynesia",
+ "qid": "Q30971",
+ "p31": [
+  "Q719487",
+  "Q2327385",
+  "Q1451600"
+ ],
+ "capitals": [
+  "Papeete"
+ ]
+}

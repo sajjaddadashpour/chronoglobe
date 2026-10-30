@@ -1,0 +1,17 @@
+{
+ "name": "French Cameroons",
+ "found": true,
+ "title": "French Cameroon",
+ "description": "1916\u20131960 French mandate in Central Africa",
+ "extract": "French Cameroon, also known as the French Cameroons, was a French mandate territory in Central Africa. It now forms part of the independent country of Cameroon.",
+ "url": "https://en.wikipedia.org/wiki/French_Cameroon",
+ "qid": "Q1028848",
+ "p31": [
+  "Q3024240",
+  "Q426759",
+  "Q985073"
+ ],
+ "capitals": [
+  "Yaound\u00e9"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Bagan",
+ "found": true,
+ "title": "Bagan",
+ "description": "UNESCO historical city in Mandalay Region, Myanmar",
+ "extract": "Bagan is a medieval city and a UNESCO World Heritage Site in the Mandalay Region of Myanmar. From the 9th to 13th centuries, the city was the capital of the Pagan Kingdom, the first kingdom that unified the regions that would later constitute Myanmar.",
+ "url": "https://en.wikipedia.org/wiki/Bagan",
+ "qid": "Q29317",
+ "p31": [
+  "Q7830262",
+  "Q839954",
+  "Q15661340"
+ ],
+ "capitals": []
+}

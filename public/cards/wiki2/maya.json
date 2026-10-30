@@ -1,0 +1,17 @@
+{
+ "name": "Maya",
+ "found": true,
+ "title": "Maya civilization",
+ "description": "Mesoamerican civilization (c. 2000 BC \u2013 1697 AD)",
+ "extract": "The Maya civilization was a Mesoamerican civilization that existed from antiquity to the early modern period. Known by its ancient temples and glyphs (script), the civilization is also noted for its art, architecture, mathematics, calendar, and astronomical system. The Maya script is the most sophisticated and highly developed writing system in the pre-Columbian Americas.",
+ "url": "https://en.wikipedia.org/wiki/Maya_civilization",
+ "qid": "Q28567",
+ "p31": [
+  "Q3024240",
+  "Q8432",
+  "Q16887380",
+  "Q28171280",
+  "Q202390"
+ ],
+ "capitals": []
+}

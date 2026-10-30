@@ -1,0 +1,14 @@
+{
+ "name": "Guugu-Yimidhirr",
+ "found": true,
+ "title": "Guugu Yimithirr language",
+ "description": "Australian Aboriginal language",
+ "extract": "Guugu Yimithirr, also rendered Guugu Yimidhirr, Guguyimidjir, and many other spellings, is an Australian Aboriginal language, the traditional language of the Guugu Yimithirr people of Far North Queensland. It belongs to the Pama-Nyungan language family. Most of the speakers today live at the community of Hope Vale, about 46 kilometres (29\u00a0mi) from Cooktown. However, as of June 2020 only about half of the Guugu Yimithirr nation speak the language.",
+ "url": "https://en.wikipedia.org/wiki/Guugu_Yimithirr_language",
+ "qid": "Q56543",
+ "p31": [
+  "Q33742",
+  "Q1288568"
+ ],
+ "capitals": []
+}

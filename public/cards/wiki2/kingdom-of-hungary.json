@@ -1,0 +1,22 @@
+{
+ "name": "Kingdom of Hungary",
+ "found": true,
+ "title": "Kingdom of Hungary",
+ "description": "Central European monarchy (1000\u20131946)",
+ "extract": "The Kingdom of Hungary was a monarchy in Central Europe that existed for nearly a millennium, from 1000 to 1946. The Catholic kingdom emerged as a continuation of the Grand Principality of Hungary upon the coronation of the first king Stephen I at Esztergom around 1000; his family led the monarchy for 300\u00a0years. By the 12th century, the kingdom had become a European power.",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_Hungary",
+ "qid": "Q171150",
+ "p31": [
+  "Q417175",
+  "Q3024240",
+  "Q3624078",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Budapest",
+  "Bratislava",
+  "Buda",
+  "Visegr\u00e1d",
+  "Timi\u0219oara"
+ ]
+}

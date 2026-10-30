@@ -1,0 +1,15 @@
+{
+ "name": "Tuscany",
+ "found": true,
+ "title": "Tuscany",
+ "description": "Region of Italy",
+ "extract": "Tuscany is a region of central Italy. With a population of 3,659,222 in an area of 22,987.04 square kilometres, it is the 9th most populous and 5th-largest region of Italy. The capital and largest city is Florence.",
+ "url": "https://en.wikipedia.org/wiki/Tuscany",
+ "qid": "Q1273",
+ "p31": [
+  "Q16110"
+ ],
+ "capitals": [
+  "Florence"
+ ]
+}

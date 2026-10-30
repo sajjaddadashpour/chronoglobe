@@ -1,0 +1,17 @@
+{
+ "name": "Scotland",
+ "found": true,
+ "title": "Scotland",
+ "description": "Country within the United Kingdom",
+ "extract": "Scotland is a country that is part of the United Kingdom, consisting of the northern part of the island of Great Britain and adjacent islands, principally in the archipelagos of the Hebrides and the Northern Isles. In 2022 the country's population was about 5.4 million. Its capital city is Edinburgh, whilst Glasgow is the largest and the most populous of the cities in the country.",
+ "url": "https://en.wikipedia.org/wiki/Scotland",
+ "qid": "Q22",
+ "p31": [
+  "Q3336843",
+  "Q6266",
+  "Q6256"
+ ],
+ "capitals": [
+  "Edinburgh"
+ ]
+}

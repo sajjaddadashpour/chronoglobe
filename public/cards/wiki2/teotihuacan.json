@@ -1,0 +1,14 @@
+{
+ "name": "Teotihuacan",
+ "found": true,
+ "title": "Teotihuacan",
+ "description": "Ancient Mesoamerican city",
+ "extract": "Teotihuacan is an ancient Mesoamerican city located in a sub-valley of the Valley of Mexico, which is located in the State of Mexico, 40 kilometers (25\u00a0mi) northeast of modern-day Mexico City.",
+ "url": "https://en.wikipedia.org/wiki/Teotihuacan",
+ "qid": "Q172613",
+ "p31": [
+  "Q839954",
+  "Q1081138"
+ ],
+ "capitals": []
+}

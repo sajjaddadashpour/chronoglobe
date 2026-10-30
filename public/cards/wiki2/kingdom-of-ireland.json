@@ -1,0 +1,17 @@
+{
+ "name": "Kingdom of Ireland",
+ "found": true,
+ "title": "Kingdom of Ireland",
+ "description": "Dependency of England and then of Great Britain (1542\u20131800)",
+ "extract": "The Kingdom of Ireland was a dependency of England from 1542 to 1707, and then of Great Britain from 1707 to 1800. It was ruled by the monarchs of England and then of Great Britain in personal union, and was administered from Dublin Castle by a viceroy appointed by the English king: the Lord Lieutenant of Ireland. By the late 17th century, the state was dominated by the Protestant Anglo-Irish minority, known as the Protestant Ascendancy.",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_Ireland",
+ "qid": "Q215530",
+ "p31": [
+  "Q3024240",
+  "Q3624078",
+  "Q417175"
+ ],
+ "capitals": [
+  "Dublin"
+ ]
+}

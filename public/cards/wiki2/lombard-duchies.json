@@ -1,0 +1,13 @@
+{
+ "name": "Lombard duchies",
+ "found": true,
+ "title": "Duke (Lombard)",
+ "description": "Military family commander",
+ "extract": "Among the Lombards, the duke or dux was the man who acted as political and military commander of a set of \"military families\", irrespective of any territorial appropriation.",
+ "url": "https://en.wikipedia.org/wiki/Duke_(Lombard)",
+ "qid": "Q3715809",
+ "p31": [
+  "Q355567"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Shan states",
+ "found": true,
+ "title": "Shan States",
+ "description": "Historical states inhabited by the Shan people",
+ "extract": "The Shan States were a collection of Shan (Tai) principalities called m\u00f6ng whose rulers bore the title saopha (sawbwa). The term \"Shan States\" was first used during the British rule in Burma as a geopolitical designation for certain autonomous areas of Burma, analogous to the princely states of British India.",
+ "url": "https://en.wikipedia.org/wiki/Shan_States",
+ "qid": "Q4765854",
+ "p31": [
+  "Q3024240",
+  "Q1798550"
+ ],
+ "capitals": []
+}

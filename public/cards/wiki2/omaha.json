@@ -1,0 +1,15 @@
+{
+ "name": "Omaha",
+ "found": true,
+ "title": "Omaha, Nebraska",
+ "description": "Largest city in Nebraska, US",
+ "extract": "Omaha is the most populous city in the U.S. state of Nebraska. It is located in the Midwestern United States along the Missouri River, about 10\u00a0mi (15\u00a0km) north of the mouth of the Platte River. Omaha had a population of 486,051 at the 2020 census, and with a 2025 population estimate of 488,797, it is the 42nd-most populous U.S. city.",
+ "url": "https://en.wikipedia.org/wiki/Omaha%2C_Nebraska",
+ "qid": "Q43199",
+ "p31": [
+  "Q1549591",
+  "Q1093829",
+  "Q62049"
+ ],
+ "capitals": []
+}

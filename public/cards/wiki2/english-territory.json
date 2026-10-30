@@ -1,0 +1,13 @@
+{
+ "name": "English territory",
+ "found": true,
+ "title": "Territory",
+ "description": "Area of land under a jurisdiction",
+ "extract": "A territory is an area of land, sea, or space, belonging or connected\u00a0to a particular country, person, or animal.",
+ "url": "https://en.wikipedia.org/wiki/Territory",
+ "qid": "Q183366",
+ "p31": [
+  "Q15617994"
+ ],
+ "capitals": []
+}

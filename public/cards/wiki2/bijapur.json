@@ -1,0 +1,15 @@
+{
+ "name": "Bijapur",
+ "found": true,
+ "title": "Bijapur",
+ "description": "City in Karnataka, India",
+ "extract": "Bijapur is the district headquarters of the Bijapur district of the Karnataka state of India. It is also the headquarters for Bijapur Taluk. Bijapur city is well known for its historical monuments of architectural importance built during the rule of the Adil Shahi dynasty. It is also well known for the popular Karnataka premier league team, the Bijapur Bulls.",
+ "url": "https://en.wikipedia.org/wiki/Bijapur",
+ "qid": "Q3636023",
+ "p31": [
+  "Q486972",
+  "Q515",
+  "Q1549591"
+ ],
+ "capitals": []
+}

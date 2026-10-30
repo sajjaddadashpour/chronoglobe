@@ -1,0 +1,18 @@
+{
+ "name": "Crimean Khanate",
+ "found": true,
+ "title": "Crimean Khanate",
+ "description": "1441\u20131783 Crimean Tatar state",
+ "extract": "The Crimean Khanate, self-defined as the Throne of Crimea and Desht-i Kipchak, and in old European historiography and geography known as Little Tartary, was a Crimean Tatar state established by Hac\u0131 I Giray existing from 1441 to 1783.",
+ "url": "https://en.wikipedia.org/wiki/Crimean_Khanate",
+ "qid": "Q160440",
+ "p31": [
+  "Q3024240",
+  "Q331644"
+ ],
+ "capitals": [
+  "Bakhchysarai",
+  "Chufut-Kale",
+  "Staroselye"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Kamerun",
+ "found": true,
+ "title": "Kamerun",
+ "description": "West African colony of the German Empire from 1884 to 1916",
+ "extract": "Kamerun was a Central African colony of the German Empire from 1884 to 1916 in the region of today's Republic of Cameroon. Kamerun also included northern parts of Gabon and the Congo with western parts of the Central African Republic, southwestern parts of Chad and far northeastern parts of Nigeria.",
+ "url": "https://en.wikipedia.org/wiki/Kamerun",
+ "qid": "Q668294",
+ "p31": [
+  "Q3024240",
+  "Q133156"
+ ],
+ "capitals": [
+  "Buea",
+  "Yaound\u00e9",
+  "Douala"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Bhutan",
+ "found": true,
+ "title": "Bhutan",
+ "description": "Country in South Asia",
+ "extract": "Bhutan, officially the Kingdom of Bhutan, is a landlocked country in South Asia, located in the Eastern Himalayas, bordering China's Tibet Autonomous Region to the north and northwest and India to the south and southeast. With a population of over 800,000 (800,871) and a territory of 38,394 square kilometres (14,824\u00a0sq\u00a0mi), Bhutan ranks 133rd in land area and 160th in population.",
+ "url": "https://en.wikipedia.org/wiki/Bhutan",
+ "qid": "Q917",
+ "p31": [
+  "Q3624078",
+  "Q123480",
+  "Q417175",
+  "Q6256",
+  "Q1309121"
+ ],
+ "capitals": [
+  "Thimphu"
+ ]
+}

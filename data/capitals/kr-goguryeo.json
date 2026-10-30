@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "kr-goguryeo",
+ "label": "Goguryeo",
+ "records": [
+  {
+   "name": "Jolbon",
+   "start": -37,
+   "end": 3,
+   "source_url": "https://en.wikipedia.org/wiki/Jolbon",
+   "source_name": "Wikipedia: Jolbon",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Gungnae (Ji'an)",
+   "start": 3,
+   "end": 427,
+   "source_url": "https://en.wikipedia.org/wiki/Gungnae_City",
+   "source_name": "Wikipedia: Gungnae City",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Pyongyang",
+   "start": 427,
+   "end": 668,
+   "source_url": "https://en.wikipedia.org/wiki/Pyongyang",
+   "source_name": "Wikipedia: Pyongyang",
+   "confidence": "curated-verified"
+  }
+ ]
+}

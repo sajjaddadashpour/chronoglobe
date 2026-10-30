@@ -1,0 +1,17 @@
+{
+ "name": "Song Empire",
+ "found": true,
+ "title": "Song dynasty",
+ "description": "Imperial dynasty of China (960\u20131279)",
+ "extract": "The Song dynasty was an imperial dynasty of China that ruled from 960 to 1279. The dynasty was founded by Emperor Taizu of Song, who usurped the throne of the Later Zhou dynasty and went on to conquer the rest of the Ten Kingdoms, ending the Five Dynasties and Ten Kingdoms period. The Song often came into conflict with the contemporaneous Liao, Western Xia, and Jin dynasties in northern China.",
+ "url": "https://en.wikipedia.org/wiki/Song_dynasty",
+ "qid": "Q7462",
+ "p31": [
+  "Q12857432",
+  "Q50068795"
+ ],
+ "capitals": [
+  "Bianliang",
+  "Lin'an Prefecture"
+ ]
+}

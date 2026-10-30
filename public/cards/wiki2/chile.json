@@ -1,0 +1,19 @@
+{
+ "name": "Chile",
+ "found": true,
+ "title": "Chile",
+ "description": "Country in South America",
+ "extract": "Chile, officially the Republic of Chile, is a country in the Southern Cone of southwestern South America. It is the southernmost country in the world and the closest to Antarctica, extending along a narrow strip of land between the Andes Mountains and the Pacific Ocean. According to the 2024 census, Chile had an enumerated population of 18.5 million.",
+ "url": "https://en.wikipedia.org/wiki/Chile",
+ "qid": "Q298",
+ "p31": [
+  "Q3624078",
+  "Q6256",
+  "Q6266",
+  "Q5255892",
+  "Q1323642"
+ ],
+ "capitals": [
+  "Santiago"
+ ]
+}

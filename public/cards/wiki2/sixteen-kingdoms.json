@@ -1,0 +1,16 @@
+{
+ "name": "Sixteen Kingdoms",
+ "found": true,
+ "title": "Sixteen Kingdoms",
+ "description": "Period of Chinese history from 304 to 439",
+ "extract": "The Sixteen Kingdoms, less commonly the Sixteen States, was a period in Chinese history from AD 304 to 439 when the political order of the Jin dynasty (266\u2013420) in northern China fragmented into a series of short-lived dynastic states.",
+ "url": "https://en.wikipedia.org/wiki/Sixteen_Kingdoms",
+ "qid": "Q683551",
+ "p31": [
+  "Q11514315",
+  "Q16887380",
+  "Q29428403",
+  "Q93468132"
+ ],
+ "capitals": []
+}

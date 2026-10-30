@@ -1,0 +1,20 @@
+{
+ "name": "Kingdom of Hawaii",
+ "found": true,
+ "title": "Hawaiian Kingdom",
+ "description": "Country in the Pacific Ocean (1795\u20131893)",
+ "extract": "The Hawaiian Kingdom, also known as the Kingdom of Hawai\u02bbi, was an archipelagic country from 1795 to 1893, which eventually encompassed all of the inhabited Hawaiian Islands. It was established in 1795 when Kamehameha I, then Ali\u02bbi nui of Hawaii, conquered the islands of O\u02bbahu, Maui, Moloka\u02bbi, and L\u0101na\u02bbi, and unified them under one government. In 1810, the Hawaiian Islands were fully unified when the islands of Kaua\u02bbi and Ni\u02bbihau voluntarily joined the Hawaiian Kingdom.",
+ "url": "https://en.wikipedia.org/wiki/Hawaiian_Kingdom",
+ "qid": "Q156418",
+ "p31": [
+  "Q3624078",
+  "Q417175",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Honolulu",
+  "Kailua-Kona",
+  "Hilo",
+  "Lahaina"
+ ]
+}

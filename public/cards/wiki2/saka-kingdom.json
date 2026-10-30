@@ -1,0 +1,16 @@
+{
+ "name": "Saka Kingdom",
+ "found": true,
+ "title": "Indo-Scythian Kingdom",
+ "description": "Nomadic Iranian peoples of Saka and Scythian origin",
+ "extract": "The Indo-Scythians, also known as Indo-Sakas, were a group of nomadic people of Iranic Scythian origin who migrated from Central Asia southward into the present-day regions of Afghanistan, eastern Iran and the northwestern Indian subcontinent. The migrations persisted from the middle of the second century BCE to the fourth century CE.",
+ "url": "https://en.wikipedia.org/wiki/Indo-Scythian_Kingdom",
+ "qid": "Q240123",
+ "p31": [
+  "Q3024240",
+  "Q41710"
+ ],
+ "capitals": [
+  "Sigal"
+ ]
+}

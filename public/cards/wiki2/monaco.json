@@ -1,0 +1,20 @@
+{
+ "name": "Monaco",
+ "found": true,
+ "title": "Monaco",
+ "description": "Microstate in Western Europe",
+ "extract": "Monaco, officially the Principality of Monaco, is a sovereign city-state and microstate in Western Europe. Situated on the French Riviera, it is a semi-enclave bordered by France to the north, east, and west, with the Mediterranean Sea to the south; the Italian region of Liguria is about 15\u00a0km (9.3\u00a0mi) east.",
+ "url": "https://en.wikipedia.org/wiki/Monaco",
+ "qid": "Q235",
+ "p31": [
+  "Q3624078",
+  "Q179164",
+  "Q208500",
+  "Q133442",
+  "Q902814",
+  "Q6256"
+ ],
+ "capitals": [
+  "Monaco"
+ ]
+}

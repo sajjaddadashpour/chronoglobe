@@ -1,0 +1,18 @@
+{
+ "name": "Roman Republic",
+ "found": true,
+ "title": "Roman Republic",
+ "description": "Period of Roman history (c. 509 \u2013 27 BC)",
+ "extract": "The Roman Republic was the era of classical Roman civilisation beginning with the overthrow of the Roman Kingdom and ending in 27\u00a0BC with the establishment of the Roman Empire following the War of Actium. During this period, Rome's control expanded from the city's immediate surroundings to hegemony over the entire Mediterranean world.",
+ "url": "https://en.wikipedia.org/wiki/Roman_Republic",
+ "qid": "Q17167",
+ "p31": [
+  "Q11514315",
+  "Q1307214",
+  "Q48349",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Rome"
+ ]
+}

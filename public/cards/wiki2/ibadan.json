@@ -1,0 +1,14 @@
+{
+ "name": "Ibadan",
+ "found": true,
+ "title": "Ibadan",
+ "description": "Capital city of Oyo State, Nigeria",
+ "extract": "Ibadan is the capital and most populous city of Oyo State, in Nigeria. It is one of the largest cities by population in Nigeria with a population of 4.3 million within its metropolitan area. At 3,080 square kilometres (1,190\u00a0mi2) it is the country's largest city by land area. At the time of Nigeria's independence in 1960, Ibadan was the largest and most populous city in the country, and the second-most populous in Africa behind Cairo.",
+ "url": "https://en.wikipedia.org/wiki/Ibadan",
+ "qid": "Q183298",
+ "p31": [
+  "Q515",
+  "Q1549591"
+ ],
+ "capitals": []
+}

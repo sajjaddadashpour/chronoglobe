@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "kr-baekje",
+ "label": "Baekje",
+ "start": -18,
+ "end": 660,
+ "records": [
+  {
+   "name": "Onjo",
+   "title": "King of Baekje",
+   "start": -18,
+   "end": 28,
+   "article": "https://en.wikipedia.org/wiki/Onjo_of_Baekje",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Onjo_of_Baekje",
+   "polity_id": "kr-baekje"
+  },
+  {
+   "name": "Geunchogo",
+   "title": "King of Baekje",
+   "start": 346,
+   "end": 375,
+   "article": "https://en.wikipedia.org/wiki/Geunchogo_of_Baekje",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Geunchogo_of_Baekje",
+   "polity_id": "kr-baekje"
+  },
+  {
+   "name": "Muryeong",
+   "title": "King of Baekje",
+   "start": 501,
+   "end": 523,
+   "article": "https://en.wikipedia.org/wiki/Muryeong_of_Baekje",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Muryeong_of_Baekje",
+   "polity_id": "kr-baekje"
+  },
+  {
+   "name": "Seong",
+   "title": "King of Baekje",
+   "start": 523,
+   "end": 554,
+   "article": "https://en.wikipedia.org/wiki/Seong_of_Baekje",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Seong_of_Baekje",
+   "polity_id": "kr-baekje"
+  },
+  {
+   "name": "Mu",
+   "title": "King of Baekje",
+   "start": 600,
+   "end": 641,
+   "article": "https://en.wikipedia.org/wiki/Mu_of_Baekje",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mu_of_Baekje",
+   "polity_id": "kr-baekje"
+  },
+  {
+   "name": "Uija",
+   "title": "King of Baekje",
+   "start": 641,
+   "end": 660,
+   "article": "https://en.wikipedia.org/wiki/Uija_of_Baekje",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Uija_of_Baekje",
+   "polity_id": "kr-baekje"
+  }
+ ]
+}

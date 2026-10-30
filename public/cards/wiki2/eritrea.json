@@ -1,0 +1,16 @@
+{
+ "name": "Eritrea",
+ "found": true,
+ "title": "Eritrea",
+ "description": "Country in the Horn of Africa",
+ "extract": "Eritrea, officially the State of Eritrea, is a country in the Horn of Africa region of East Africa. Its capital and largest city is Asmara. The country is bordered by Ethiopia to the south, Sudan to the west, and Djibouti to the southeast. The northeastern and eastern parts of Eritrea have an extensive coastline along the Red Sea. The country has a total area of approximately 117,600\u00a0km2 (45,406\u00a0sq\u00a0mi), and includes the Dahlak Archipelago and several of the Hanish Islands.",
+ "url": "https://en.wikipedia.org/wiki/Eritrea",
+ "qid": "Q986",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Asmara"
+ ]
+}

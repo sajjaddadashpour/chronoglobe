@@ -1,0 +1,19 @@
+{
+ "name": "Lesotho",
+ "found": true,
+ "title": "Lesotho",
+ "description": "Country in Southern Africa",
+ "extract": "Lesotho, officially the Kingdom of Lesotho, is a landlocked country in Southern Africa. Surrounded by South Africa, it is the largest of the three sovereign, non-exclave enclaves in the world. Lesotho is located in the Maloti Mountains, with the highest peak in southern Africa. It has an area of over 30,000\u00a0km2 (11,600\u00a0mi2), with a population of about 2.3 million. Its capital and largest city is Maseru.",
+ "url": "https://en.wikipedia.org/wiki/Lesotho",
+ "qid": "Q1013",
+ "p31": [
+  "Q3624078",
+  "Q171441",
+  "Q123480",
+  "Q417175",
+  "Q6256"
+ ],
+ "capitals": [
+  "Maseru"
+ ]
+}

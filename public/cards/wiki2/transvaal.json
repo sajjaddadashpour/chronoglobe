@@ -1,0 +1,15 @@
+{
+ "name": "Transvaal",
+ "found": true,
+ "title": "Transvaal (province)",
+ "description": "1910\u20131994 province of South Africa",
+ "extract": "The Province of Transvaal, commonly referred to as the Transvaal, was a province of South Africa from 1910 until 1994, when a new constitution subdivided it following the end of apartheid. The name Transvaal is from the Latin prefix trans, which means across from, or on the other side. Hence, Transvaal refers to the province's geographical location to the north of the Vaal River. Its capital was Pretoria, which was also the country's executive capital.",
+ "url": "https://en.wikipedia.org/wiki/Transvaal_(province)",
+ "qid": "Q190959",
+ "p31": [
+  "Q191093"
+ ],
+ "capitals": [
+  "Pretoria"
+ ]
+}

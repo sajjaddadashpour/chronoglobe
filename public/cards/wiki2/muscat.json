@@ -1,0 +1,15 @@
+{
+ "name": "Muscat",
+ "found": true,
+ "title": "Muscat",
+ "description": "Capital and largest city of Oman",
+ "extract": "Muscat is the capital and most populous city of Oman. It is the seat of the Governorate of Muscat. According to the National Centre for Statistics and Information (NCSI), the population of the Muscat Governorate in 2022 was 1.72 million. The metropolitan area includes six provinces, called wilayat, and spans approximately 6,500\u00a0km2 (2,500\u00a0sq\u00a0mi). The Hajar Mountains dominate the view from Muscat.",
+ "url": "https://en.wikipedia.org/wiki/Muscat",
+ "qid": "Q3826",
+ "p31": [
+  "Q1549591",
+  "Q3250615",
+  "Q108178728"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Viceroyalty of New Spain",
+ "found": true,
+ "title": "New Spain",
+ "description": "Kingdom of the Spanish Empire (1521\u20131821)",
+ "extract": "New Spain, officially the Viceroyalty of New Spain, originally the Kingdom of New Spain, was an integral territorial entity of the Spanish Empire, established by Habsburg Spain. It was one of several domains established during the Spanish conquest of the Americas, and had its capital in Mexico City.",
+ "url": "https://en.wikipedia.org/wiki/New_Spain",
+ "qid": "Q170603",
+ "p31": [
+  "Q20203507"
+ ],
+ "capitals": [
+  "Mexico City"
+ ]
+}

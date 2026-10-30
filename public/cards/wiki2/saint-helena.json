@@ -1,0 +1,15 @@
+{
+ "name": "Saint Helena",
+ "found": true,
+ "title": "Saint Helena",
+ "description": "Island belonging to the United Kingdom",
+ "extract": "Saint Helena is a volcanic tropical island located in the South Atlantic Ocean, west of Africa. The nearest countries geographically are Angola and Namibia. The island is about 1,860\u00a0km (1,160\u00a0mi) west of Angola, 3,280\u00a0km (2,040\u00a0mi) east of Brazil and South America, and 4,000\u00a0km (2,500\u00a0mi) east of Rio de Janeiro, Brazil. It is one of the three constituent parts of Saint Helena, Ascension and Tristan da Cunha, a British overseas territory.",
+ "url": "https://en.wikipedia.org/wiki/Saint_Helena",
+ "qid": "Q34497",
+ "p31": [
+  "Q23442",
+  "Q46395",
+  "Q1351282"
+ ],
+ "capitals": []
+}

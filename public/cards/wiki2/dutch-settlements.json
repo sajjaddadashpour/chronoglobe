@@ -1,0 +1,15 @@
+{
+ "name": "Dutch settlements",
+ "found": true,
+ "title": "Straits Settlements",
+ "description": "British colony in Southeast Asia (1826\u20131946)",
+ "extract": "The Straits Settlements were a group of British territories located in Southeast Asia. Originally established in 1826 as part of the territories controlled by the British East India Company, the Straits Settlements came under control of the British Raj in 1858 and then under direct British control as a Crown colony in 1867.",
+ "url": "https://en.wikipedia.org/wiki/Straits_Settlements",
+ "qid": "Q376178",
+ "p31": [
+  "Q1351282"
+ ],
+ "capitals": [
+  "Singapore"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Yugoslavia",
+ "found": true,
+ "title": "Yugoslavia",
+ "description": "1918\u20131992 country in Southeast Europe",
+ "extract": "Yugoslavia was a country in Central Europe and the Balkans that existed from 1918 to 1992. It came into existence following World War I, under the name of the Kingdom of Serbs, Croats and Slovenes, from the merger of the Kingdom of Serbia with the provisional State of Slovenes, Croats and Serbs, and constituted the first union of South Slavic peoples as a sovereign state, following centuries of foreign rule over the region under the Ottoman Empire and the Habsburg monarchy.",
+ "url": "https://en.wikipedia.org/wiki/Yugoslavia",
+ "qid": "Q36704",
+ "p31": [
+  "Q3024240",
+  "Q3624078",
+  "Q51576574"
+ ],
+ "capitals": [
+  "Belgrade"
+ ]
+}

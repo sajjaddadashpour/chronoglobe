@@ -1,0 +1,20 @@
+{
+ "name": "Luxembourg",
+ "found": true,
+ "title": "Luxembourg",
+ "description": "Country in Western Europe",
+ "extract": "Luxembourg, officially the Grand Duchy of Luxembourg, is a landlocked country in Western Europe. It is bordered by Belgium to the west and north, Germany to the east, and France to the south and west. Its capital and most populous city, Luxembourg City, is one of the four institutional seats of the European Union and hosts several EU institutions, notably the Court of Justice of the European Union, the highest judicial authority in the EU.",
+ "url": "https://en.wikipedia.org/wiki/Luxembourg",
+ "qid": "Q32",
+ "p31": [
+  "Q3624078",
+  "Q179164",
+  "Q165116",
+  "Q123480",
+  "Q6256",
+  "Q113136497"
+ ],
+ "capitals": [
+  "Luxembourg"
+ ]
+}

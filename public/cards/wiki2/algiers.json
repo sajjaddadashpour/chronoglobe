@@ -1,0 +1,15 @@
+{
+ "name": "Algiers",
+ "found": true,
+ "title": "Algiers",
+ "description": "Capital and largest city of Algeria",
+ "extract": "Algiers, officially Capital City of Algiers, is the capital and largest city of Algeria, located on the Mediterranean Sea in the north-central portion of the country. In 2025, an estimated 4.325 million people resided within the urban area. Algiers is the third-largest city on the Mediterranean, the tenth-largest city in the Arab world, and the 19th-largest city in Africa by population.",
+ "url": "https://en.wikipedia.org/wiki/Algiers",
+ "qid": "Q3561",
+ "p31": [
+  "Q486972",
+  "Q515",
+  "Q5119"
+ ],
+ "capitals": []
+}

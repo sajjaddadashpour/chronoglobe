@@ -1,0 +1,15 @@
+{
+ "name": "Novgorod",
+ "found": true,
+ "title": "Veliky Novgorod",
+ "description": "City in Novgorod Oblast, Russia",
+ "extract": "Veliky Novgorod, also known simply as Novgorod, is the largest city and the administrative centre of Novgorod Oblast, Russia. The city lies along the Volkhov River, just 6 kilometres (3.7\u00a0mi) downstream of its outflow from Lake Ilmen, and is situated on the M10 federal highway, which connects Moscow and Saint Petersburg. The city has a population of 224,286\u2009(2021 census).",
+ "url": "https://en.wikipedia.org/wiki/Veliky_Novgorod",
+ "qid": "Q2235",
+ "p31": [
+  "Q7930989",
+  "Q1549591",
+  "Q13626398"
+ ],
+ "capitals": []
+}

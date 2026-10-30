@@ -1,0 +1,15 @@
+{
+ "name": "Kent",
+ "found": true,
+ "title": "Kent",
+ "description": "County of England",
+ "extract": "Kent is a ceremonial county in South East England. It is bordered by Essex across the Thames Estuary to the north, the Strait of Dover to the south-east, East Sussex to the south-west, Surrey to the west, and Greater London to the north-west.",
+ "url": "https://en.wikipedia.org/wiki/Kent",
+ "qid": "Q23298",
+ "p31": [
+  "Q180673"
+ ],
+ "capitals": [
+  "Maidstone"
+ ]
+}

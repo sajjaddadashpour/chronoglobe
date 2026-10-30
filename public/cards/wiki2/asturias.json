@@ -1,0 +1,16 @@
+{
+ "name": "Asturias",
+ "found": true,
+ "title": "Asturias",
+ "description": "Autonomous community and province of Spain",
+ "extract": "Asturias, officially the Principality of Asturias, is an autonomous community in northwestern Spain. It is coextensive with the province of Asturias and contains some of the territory that was part of the larger Kingdom of Asturias in the Middle Ages. Divided into eight comarcas (counties), the autonomous community of Asturias is bordered by Cantabria to the east, by Le\u00f3n to the south, by Lugo (Galicia) to the west, and by the Cantabrian Sea to the north.",
+ "url": "https://en.wikipedia.org/wiki/Asturias",
+ "qid": "Q3934",
+ "p31": [
+  "Q10742",
+  "Q104117291"
+ ],
+ "capitals": [
+  "Oviedo City"
+ ]
+}

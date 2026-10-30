@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "kr-gojoseon",
+ "label": "Gojoseon",
+ "records": [
+  {
+   "name": "Wanggeom-seong (near Pyongyang)",
+   "start": -400,
+   "end": -108,
+   "source_url": "https://en.wikipedia.org/wiki/Gojoseon",
+   "source_name": "Wikipedia: Gojoseon",
+   "confidence": "curated-verified"
+  }
+ ]
+}

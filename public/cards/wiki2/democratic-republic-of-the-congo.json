@@ -1,0 +1,16 @@
+{
+ "name": "Democratic Republic of the Congo",
+ "found": true,
+ "title": "Democratic Republic of the Congo",
+ "description": "Country in Central Africa",
+ "extract": "The Democratic Republic of the Congo (DRC), also known as the DR Congo, Congo-Kinshasa, or simply the Congo, and formerly named Zaire, is a country in Central Africa. By land area, it is the second-largest country in Africa and the eleventh-largest in the world. With a population of about 124\u00a0million people, the Democratic Republic of the Congo is the fourth-most populous country in Africa and the most populous Francophone country in the world.",
+ "url": "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo",
+ "qid": "Q974",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Kinshasa"
+ ]
+}

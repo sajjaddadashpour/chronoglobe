@@ -1,0 +1,18 @@
+{
+ "name": "Prussia",
+ "found": true,
+ "title": "Prussia",
+ "description": "German state from 1525 to 1947",
+ "extract": "Prussia was a German state centred on the North European Plain. It originated from the 1525 secularization act of the Prussian part of the State of the Teutonic Order. For centuries, the House of Hohenzollern ruled Prussia, expanding its size with the Prussian Army. Prussia, with its capital at K\u00f6nigsberg and then, when it became the Kingdom of Prussia in 1701, Berlin, decisively shaped the history of Germany.",
+ "url": "https://en.wikipedia.org/wiki/Prussia",
+ "qid": "Q38872",
+ "p31": [
+  "Q3024240",
+  "Q3624078",
+  "Q113136497"
+ ],
+ "capitals": [
+  "Berlin",
+  "K\u00f6nigsberg"
+ ]
+}

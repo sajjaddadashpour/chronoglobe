@@ -1,0 +1,16 @@
+{
+ "name": "Mauryan Empire",
+ "found": true,
+ "title": "Maurya Empire",
+ "description": "Ancient Indian empire (c. 321\u2013185 BCE)",
+ "extract": "The Maurya Empire was a geographically extensive Iron Age historical power in South Asia with its power base in Magadha. Founded by Chandragupta Maurya around c. 320 BCE, it existed in loose-knit fashion until 185\u00a0BCE. The primary sources for the written records of the Mauryan times are partial records of the lost history of Megasthenes in Roman texts of several centuries later, and the Edicts of Ashoka.",
+ "url": "https://en.wikipedia.org/wiki/Maurya_Empire",
+ "qid": "Q62943",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Pataliputra",
+  "Patna"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Netherlands Antilles",
+ "found": true,
+ "title": "Netherlands Antilles",
+ "description": "1954\u20132010 Caribbean constituent country of the Netherlands",
+ "extract": "The Netherlands Antilles, also known as the Dutch Antilles, was a constituent Caribbean country of the Kingdom of the Netherlands consisting of the islands of Saba, Sint Eustatius, and Sint Maarten in the Lesser Antilles, and Aruba, Bonaire, and Cura\u00e7ao in the Leeward Antilles.",
+ "url": "https://en.wikipedia.org/wiki/Netherlands_Antilles",
+ "qid": "Q25227",
+ "p31": [
+  "Q15304003",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Willemstad"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Mapuche",
+ "found": true,
+ "title": "Mapuche",
+ "description": "Indigenous people of South America",
+ "extract": "The Mapuche, also known as Araucanians, are a group of Indigenous inhabitants of south-central Chile and southwestern Argentina, including parts of Patagonia. The collective term refers to a wide-ranging ethnicity composed of various groups who share a common social, religious, and economic structure, as well as a common linguistic heritage as Mapudungun speakers.",
+ "url": "https://en.wikipedia.org/wiki/Mapuche",
+ "qid": "Q178484",
+ "p31": [
+  "Q103817"
+ ],
+ "capitals": []
+}

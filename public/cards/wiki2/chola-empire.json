@@ -1,0 +1,16 @@
+{
+ "name": "Chola Empire",
+ "found": true,
+ "title": "Chola Empire",
+ "description": "Medieval Indian empire (848\u20131279)",
+ "extract": "The Chola Empire, which is often referred to as the Imperial Cholas, was a medieval thalassocratic empire based in southern India that was ruled by the Chola dynasty, and comprised overseas dominions, protectorates and spheres of influence in southeast Asia.",
+ "url": "https://en.wikipedia.org/wiki/Chola_Empire",
+ "qid": "Q6806806",
+ "p31": [
+  "Q48349",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Gangaikonda Cholapuram"
+ ]
+}

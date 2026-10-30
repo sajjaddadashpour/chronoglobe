@@ -1,0 +1,18 @@
+{
+ "name": "Tonga",
+ "found": true,
+ "title": "Tonga",
+ "description": "Country in Oceania",
+ "extract": "Tonga, officially the Kingdom of Tonga, is an island country in Polynesia, part of Oceania. The country has 171 islands, of which 45 are inhabited. Its total surface area is about 750\u00a0km2 (290\u00a0sq\u00a0mi), scattered over 700,000\u00a0km2 (270,000\u00a0sq\u00a0mi) in the southern Pacific Ocean. As of September\u00a02026, Tonga has a population of 103,291, 70% of whom live on the main island, Tongatapu. The country stretches approximately 800\u00a0km north-south.",
+ "url": "https://en.wikipedia.org/wiki/Tonga",
+ "qid": "Q678",
+ "p31": [
+  "Q6256",
+  "Q3624078",
+  "Q112099",
+  "Q918240"
+ ],
+ "capitals": [
+  "Nuku\u02bbalofa"
+ ]
+}

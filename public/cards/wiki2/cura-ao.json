@@ -1,0 +1,17 @@
+{
+ "name": "Cura\u00e7ao",
+ "found": true,
+ "title": "Cura\u00e7ao",
+ "description": "Island country within the Kingdom of the Netherlands",
+ "extract": "Cura\u00e7ao, officially the Country of Cura\u00e7ao, is a constituent country within the Kingdom of the Netherlands. It is an island country located in the southern Caribbean Sea, specifically the Dutch Caribbean region, about 65\u00a0km (40\u00a0mi) north of Venezuela and 80\u00a0km (50\u00a0mi) southeast of Aruba. Cura\u00e7ao includes the main island of Cura\u00e7ao, and the much smaller, uninhabited island of Klein Cura\u00e7ao.",
+ "url": "https://en.wikipedia.org/wiki/Cura%C3%A7ao",
+ "qid": "Q25279",
+ "p31": [
+  "Q15304003",
+  "Q112099",
+  "Q6256"
+ ],
+ "capitals": [
+  "Willemstad"
+ ]
+}

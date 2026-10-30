@@ -1,0 +1,19 @@
+{
+ "name": "Babylonia",
+ "found": true,
+ "title": "Babylonia",
+ "description": "Ancient Amorite-Akkadian state in Mesopotamia",
+ "extract": "Babylonia was an ancient Akkadian-speaking state and cultural area based on the city of Babylon in central-southern Mesopotamia. It emerged as an Akkadian-populated but Amorite-ruled state c. 1894 BC. During the reign of Hammurabi and afterwards, Babylonia was retrospectively called \"the country of Akkad\", a deliberate archaism in reference to the previous glory of the Akkadian Empire.",
+ "url": "https://en.wikipedia.org/wiki/Babylonia",
+ "qid": "Q47690",
+ "p31": [
+  "Q7275",
+  "Q3024240",
+  "Q3502482",
+  "Q28171280",
+  "Q96196009"
+ ],
+ "capitals": [
+  "Babylon"
+ ]
+}

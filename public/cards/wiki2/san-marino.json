@@ -1,0 +1,20 @@
+{
+ "name": "San Marino",
+ "found": true,
+ "title": "San Marino",
+ "description": "Microstate in Southern Europe",
+ "extract": "San Marino, officially the Republic of San Marino, is a landlocked country in Southern Europe, completely surrounded by Italy. Located on the northeastern slopes of the Apennine Mountains, it is the larger of two microstates within the Italian Peninsula, the other being Vatican City. San Marino is the fifth-smallest country in the world, with a land area of just over 61 square kilometres (24\u00a0sq\u00a0mi) and a population of 34,042 as of 2025 which in 2026 dropped to 33,559.",
+ "url": "https://en.wikipedia.org/wiki/San_Marino",
+ "qid": "Q238",
+ "p31": [
+  "Q3624078",
+  "Q171441",
+  "Q123480",
+  "Q244381",
+  "Q51576574",
+  "Q6256"
+ ],
+ "capitals": [
+  "San Marino"
+ ]
+}

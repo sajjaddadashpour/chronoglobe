@@ -1,0 +1,13 @@
+{
+ "name": "Mardu",
+ "found": true,
+ "title": "Mardu",
+ "description": "Human settlement in England",
+ "extract": "Mardu is a small village in Shropshire, England. It is located a mile northwest of the village of Whitcott Keysett.",
+ "url": "https://en.wikipedia.org/wiki/Mardu",
+ "qid": "Q3877527",
+ "p31": [
+  "Q532"
+ ],
+ "capitals": []
+}

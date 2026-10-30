@@ -1,0 +1,16 @@
+{
+ "name": "Anglo-Egyptian Sudan",
+ "found": true,
+ "title": "Anglo-Egyptian Sudan",
+ "description": "1899\u20131956 period of Anglo-Egyptian rule in Sudan",
+ "extract": "Anglo-Egyptian Sudan was a condominium of the United Kingdom and Egypt between 1899 and 1956, corresponding to the territory of what is now both Sudans and parts of southeastern Libya. Legally, sovereignty and administration were shared between both Egypt and the United Kingdom, but in practice the structure of the condominium ensured effective British control over Sudan, with Egypt having limited local power and influence.",
+ "url": "https://en.wikipedia.org/wiki/Anglo-Egyptian_Sudan",
+ "qid": "Q541455",
+ "p31": [
+  "Q3024240",
+  "Q734818"
+ ],
+ "capitals": [
+  "Khartoum"
+ ]
+}

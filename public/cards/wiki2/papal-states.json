@@ -1,0 +1,19 @@
+{
+ "name": "Papal States",
+ "found": true,
+ "title": "Papal States",
+ "description": "Italian state from 756 to 1870",
+ "extract": "The Papal States, officially the State of the Church, were a conglomeration of territories on the Italian Peninsula under the direct sovereign rule of the pope from 756 to 1870. They were among the major Italian states from the 8th century until the unification of Italy, which took place between 1859 and 1870, culminating in their incorporation into the Kingdom of Italy.",
+ "url": "https://en.wikipedia.org/wiki/Papal_States",
+ "qid": "Q170174",
+ "p31": [
+  "Q3024240",
+  "Q3624078",
+  "Q10551526",
+  "Q4592997",
+  "Q107230986"
+ ],
+ "capitals": [
+  "Rome"
+ ]
+}

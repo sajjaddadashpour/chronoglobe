@@ -1,0 +1,15 @@
+{
+ "name": "Brandenburg",
+ "found": true,
+ "title": "Brandenburg",
+ "description": "State in Germany",
+ "extract": "Brandenburg, officially the State of Brandenburg, is a landlocked state in northeastern Germany. Brandenburg borders Poland and the states of Berlin, Mecklenburg-Vorpommern, Lower Saxony, Saxony-Anhalt, and Saxony. It is the fifth-largest German state by area and the tenth-most populous, with 2.5\u00a0million residents. Potsdam is the state capital and largest city. Other major towns are Cottbus, Brandenburg an der Havel and Frankfurt (Oder).",
+ "url": "https://en.wikipedia.org/wiki/Brandenburg",
+ "qid": "Q1208",
+ "p31": [
+  "Q1221156"
+ ],
+ "capitals": [
+  "Potsdam"
+ ]
+}

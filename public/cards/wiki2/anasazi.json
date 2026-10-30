@@ -1,0 +1,15 @@
+{
+ "name": "Anasazi",
+ "found": true,
+ "title": "Ancestral Puebloans",
+ "description": "Ancient Native American culture in Four Corners region of the US",
+ "extract": "The Ancestral Puebloans, also known as Ancestral Pueblo peoples or the Basketmaker-Pueblo culture, were an ancient Native American culture of Pueblo peoples spanning the present-day Four Corners region of the United States, comprising southeastern Utah, northeastern Arizona, northwestern New Mexico, and southwestern Colorado. They are believed to have developed, at least in part, from the Oshara tradition, which developed from the Picosa culture.",
+ "url": "https://en.wikipedia.org/wiki/Ancestral_Puebloans",
+ "qid": "Q478805",
+ "p31": [
+  "Q55208590",
+  "Q465299",
+  "Q8432"
+ ],
+ "capitals": []
+}

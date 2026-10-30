@@ -1,0 +1,16 @@
+{
+ "name": "Danzig",
+ "found": true,
+ "title": "Gda\u0144sk",
+ "description": "City in Pomeranian Voivodeship, Poland",
+ "extract": "Gda\u0144sk, historically known in English as Danzig, is a city on the Baltic coast of northern Poland, and the capital of the Pomeranian Voivodeship. With a population of 486,492, it is Poland's sixth-largest city and its major seaport.",
+ "url": "https://en.wikipedia.org/wiki/Gda%C5%84sk",
+ "qid": "Q1792",
+ "p31": [
+  "Q1549591",
+  "Q2264924",
+  "Q707813",
+  "Q925381"
+ ],
+ "capitals": []
+}

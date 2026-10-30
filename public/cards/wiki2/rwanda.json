@@ -1,0 +1,18 @@
+{
+ "name": "Rwanda",
+ "found": true,
+ "title": "Rwanda",
+ "description": "Country in East Africa",
+ "extract": "Rwanda, officially the Republic of Rwanda, is a landlocked country in East Africa. Its geography is dominated by mountains in the west and savanna in the southeast. The largest and most notable lakes are mainly in the western and northern regions of the country, and several volcanoes that form part of the Virunga volcanic chain are primarily in the northwest. The climate is considered tropical highland, with two rainy seasons and two dry seasons each year.",
+ "url": "https://en.wikipedia.org/wiki/Rwanda",
+ "qid": "Q1037",
+ "p31": [
+  "Q3624078",
+  "Q123480",
+  "Q6256",
+  "Q7270"
+ ],
+ "capitals": [
+  "Kigali"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Kingdom of Pagan",
+ "found": true,
+ "title": "Pagan Kingdom",
+ "description": "Polity in Myanmar (846\u20131297)",
+ "extract": "The Pagan Kingdom, also called Bagan Empire (\u1015\u102f\u1002\u1036\u1027\u1000\u101b\u102c\u1007\u103a\u1014\u102d\u102f\u1004\u103a\u1004\u1036\u1010\u1031\u102c\u103a) or the First Burmese Empire, was the first Burmese kingdom to unify the regions that would later constitute modern-day Myanmar. Pagan's 250-year rule over the Irrawaddy valley and its periphery laid the foundation for the ascent of Burmese language and culture, the spread of Bamar ethnicity in Upper Myanmar, and the growth of Theravada Buddhism in Myanmar and in mainland Southeast Asia.",
+ "url": "https://en.wikipedia.org/wiki/Pagan_Kingdom",
+ "qid": "Q888574",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Bagan"
+ ]
+}

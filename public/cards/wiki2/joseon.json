@@ -1,0 +1,19 @@
+{
+ "name": "Joseon",
+ "found": true,
+ "title": "Joseon",
+ "description": "1392\u20131897 Korean dynasty",
+ "extract": "Joseon, officially Great Joseon State, was a dynastic kingdom of Korea that existed for 505 years. It was founded by Taejo of Joseon in 1392 and replaced by the Korean Empire in 1897. The kingdom was founded after the overthrow of Goryeo in what is today the city of Kaesong. In 1393, Korea was retitled and the capital was moved to modern-day Seoul.",
+ "url": "https://en.wikipedia.org/wiki/Joseon",
+ "qid": "Q28179",
+ "p31": [
+  "Q3024240",
+  "Q417175",
+  "Q3624078",
+  "Q1309121",
+  "Q164950"
+ ],
+ "capitals": [
+  "Hanseongbu"
+ ]
+}

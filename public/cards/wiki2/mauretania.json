@@ -1,0 +1,16 @@
+{
+ "name": "Mauretania",
+ "found": true,
+ "title": "Mauretania",
+ "description": "Ancient kingdom in North Africa",
+ "extract": "Mauretania is the Latin name for a region in the ancient Mediterranean Maghreb. Originally established in the northwest of Morocco, it encompassed at its height northern-central Morocco and western-central Algeria. Its Indigenous inhabitants were known to the peninsular Romans as the Mauri, and the Masaesyli. The population was also called Libyan or Libu, a label used to indicate all the populations of Berber origin who lived west of Egypt.",
+ "url": "https://en.wikipedia.org/wiki/Mauretania",
+ "qid": "Q309272",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Volubilis",
+  "Cherchell"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Nauru",
+ "found": true,
+ "title": "Nauru",
+ "description": "Island country in Oceania",
+ "extract": "Nauru or Naoero, officially the Republic of Naoero, is an island country and microstate in the South Pacific Ocean. It lies within the Micronesia subregion of Oceania; its nearest neighbour is Banaba about 300 kilometres (190\u00a0mi) to the east. Yaren is its de facto capital.",
+ "url": "https://en.wikipedia.org/wiki/Nauru",
+ "qid": "Q697",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q7270",
+  "Q6256"
+ ],
+ "capitals": [
+  "Yaren District"
+ ]
+}

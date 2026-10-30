@@ -1,0 +1,14 @@
+{
+ "name": "Jicarilla",
+ "found": true,
+ "title": "Jicarilla Apache",
+ "description": "Native American ethnic group",
+ "extract": "Jicarilla Apache, one of several loosely organized autonomous bands of the Eastern Apache, refers to the members of the Jicarilla Apache Nation currently living in New Mexico and speaking a Southern Athabaskan language. The term jicarilla comes from Mexican Spanish meaning \"little basket\", referring to the small sealed baskets they used as drinking vessels. To neighboring Apache bands, such as the Mescalero and Lipan, they were known as Kinya-Inde.",
+ "url": "https://en.wikipedia.org/wiki/Jicarilla_Apache",
+ "qid": "Q659307",
+ "p31": [
+  "Q41710",
+  "Q7840353"
+ ],
+ "capitals": []
+}

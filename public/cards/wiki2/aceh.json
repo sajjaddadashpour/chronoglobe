@@ -1,0 +1,15 @@
+{
+ "name": "Aceh",
+ "found": true,
+ "title": "Aceh",
+ "description": "Autonomous province in Sumatra, Indonesia",
+ "extract": "Aceh is the westernmost province of Indonesia. It is located on the northern end of Sumatra island, with Banda Aceh being its capital and largest city. It is bordered by the Indian Ocean to the west, Strait of Malacca to the northeast, and the province of North Sumatra to the east as its sole land border. It shares maritime borders with Malaysia and Thailand to the east, and the Andaman and Nicobar Islands of India to the north.",
+ "url": "https://en.wikipedia.org/wiki/Aceh",
+ "qid": "Q1823",
+ "p31": [
+  "Q5098"
+ ],
+ "capitals": [
+  "Banda Aceh"
+ ]
+}

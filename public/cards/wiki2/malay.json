@@ -1,0 +1,16 @@
+{
+ "name": "Malay",
+ "found": true,
+ "title": "Malays (ethnic group)",
+ "description": "Austronesian ethnic group",
+ "extract": "Malays are an Austronesian ethnoreligious group native to the Malay Peninsula, eastern Sumatra, coastal Borneo, and the smaller islands that lie between these locations \u2014 areas that are collectively known as the Malay world. These locations are today part of the countries of Malaysia, Indonesia, southern part of Thailand, Singapore and Brunei.",
+ "url": "https://en.wikipedia.org/wiki/Malays_(ethnic_group)",
+ "qid": "Q142702",
+ "p31": [
+  "Q41710",
+  "Q83828",
+  "Q1945590",
+  "Q1004875"
+ ],
+ "capitals": []
+}

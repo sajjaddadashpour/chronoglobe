@@ -1,0 +1,16 @@
+{
+ "name": "Pskov",
+ "found": true,
+ "title": "Pskov",
+ "description": "City in Pskov Oblast, Russia",
+ "extract": "Pskov is a city in northwestern Russia and the administrative center of Pskov Oblast, located about 20 kilometers (12\u00a0mi) east of the Estonian border, on the Velikaya River. Population: 193,082\u2009(2021 census); 203,279\u2009(2010 census); 202,780\u2009(2002 census); 203,789\u2009(1989 Soviet census).",
+ "url": "https://en.wikipedia.org/wiki/Pskov",
+ "qid": "Q2214",
+ "p31": [
+  "Q97660032",
+  "Q707813",
+  "Q7930989",
+  "Q1549591"
+ ],
+ "capitals": []
+}

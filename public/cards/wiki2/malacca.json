@@ -1,0 +1,15 @@
+{
+ "name": "Malacca",
+ "found": true,
+ "title": "Malacca",
+ "description": "State of Malaysia",
+ "extract": "Malacca, officially the Historic State of Malacca, is a state in Malaysia located in the southern region of the Malay Peninsula, facing the Strait of Malacca. The state is bordered by Negeri Sembilan to the north and west and Johor to the south and east. The exclave of Tanjung Tuan borders Negeri Sembilan to the north. Its capital is Malacca City, which was inscribed as a UNESCO World Heritage Site alongside George Town in 2008.",
+ "url": "https://en.wikipedia.org/wiki/Malacca",
+ "qid": "Q185221",
+ "p31": [
+  "Q15063586"
+ ],
+ "capitals": [
+  "Malacca"
+ ]
+}

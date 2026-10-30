@@ -1,0 +1,17 @@
+{
+ "name": "Turkmenistan",
+ "found": true,
+ "title": "Turkmenistan",
+ "description": "Country in Central Asia",
+ "extract": "Turkmenistan, formerly known as Turkmenia, is a landlocked country in Central Asia, bordered by Kazakhstan and Uzbekistan to the north, Afghanistan to the southeast, Iran to the south and southwest, and the Caspian Sea to the west. It is one of six independent Turkic states. Ashgabat is the capital and largest city.",
+ "url": "https://en.wikipedia.org/wiki/Turkmenistan",
+ "qid": "Q874",
+ "p31": [
+  "Q3624078",
+  "Q123480",
+  "Q6256"
+ ],
+ "capitals": [
+  "Ashgabat"
+ ]
+}

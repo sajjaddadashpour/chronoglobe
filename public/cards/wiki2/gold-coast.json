@@ -1,0 +1,14 @@
+{
+ "name": "Gold Coast",
+ "found": true,
+ "title": "Gold Coast, Queensland",
+ "description": "Australian coastal city",
+ "extract": "The Gold Coast, also known by its initials, GC, is a coastal city and region in the state of Queensland, Australia, located approximately 66 kilometres (41\u00a0mi) south-southeast of the centre of the state capital, Brisbane. It is on the central eastern coast of Australia adjoining the Pacific Ocean. It is Queensland's second-largest city after Brisbane, as well as Australia's sixth-largest city and the most populous non-capital city.",
+ "url": "https://en.wikipedia.org/wiki/Gold_Coast%2C_Queensland",
+ "qid": "Q140075",
+ "p31": [
+  "Q515",
+  "Q1549591"
+ ],
+ "capitals": []
+}

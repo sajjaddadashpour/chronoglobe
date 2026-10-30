@@ -1,0 +1,20 @@
+{
+ "name": "Khanate of the Golden Horde",
+ "found": true,
+ "title": "Golden Horde",
+ "description": "1242\u20131502 Turkicized Mongol khanate",
+ "extract": "The Golden Horde, or Ulus of Jochi, self-designated as Ulug Ulus, was originally a Mongol and later Turkicized khanate established in the 13th century, originating from the northwestern part of the Mongol Empire. After the division of the empire in 1259, it became a functionally independent khanate. It is also known as the Kipchak Khanate, and replaced the earlier, less organized Cuman\u2013Kipchak confederation.",
+ "url": "https://en.wikipedia.org/wiki/Golden_Horde",
+ "qid": "Q79965",
+ "p31": [
+  "Q331644",
+  "Q2495771",
+  "Q3024240",
+  "Q1345055"
+ ],
+ "capitals": [
+  "Sarai",
+  "Sarai Berke",
+  "Bolgar"
+ ]
+}

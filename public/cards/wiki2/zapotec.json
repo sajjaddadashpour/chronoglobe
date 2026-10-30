@@ -1,0 +1,13 @@
+{
+ "name": "Zapotec",
+ "found": true,
+ "title": "Zapotec peoples",
+ "description": "Indigenous people of Mexico",
+ "extract": "The Zapotec are an Indigenous people of Mexico. Their population is primarily concentrated in the southern state of Oaxaca, but Zapotec communities also exist in neighboring states. The present-day population is estimated at 400,000 to 650,000, many of whom are monolingual in one of the Native Zapotec languages and dialects.",
+ "url": "https://en.wikipedia.org/wiki/Zapotec_peoples",
+ "qid": "Q147401",
+ "p31": [
+  "Q41710"
+ ],
+ "capitals": []
+}

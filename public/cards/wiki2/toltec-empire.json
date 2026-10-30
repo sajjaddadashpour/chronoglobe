@@ -1,0 +1,14 @@
+{
+ "name": "Toltec Empire",
+ "found": true,
+ "title": "Toltec Empire",
+ "description": "Mesoamerican empire",
+ "extract": "The Toltec Empire, Toltec Kingdom or Altepetl Tollan was a political entity in pre-Hispanic Mexico that was associated with the Toltec culture. It existed through the Classic and Postclassic periods of Mesoamerican chronology, but gained most of its power in the Postclassic. During this time its sphere of influence reached as far away as the Yucatan Peninsula.",
+ "url": "https://en.wikipedia.org/wiki/Toltec_Empire",
+ "qid": "Q17523945",
+ "p31": [
+  "Q48349",
+  "Q3024240"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Cyrenaica",
+ "found": true,
+ "title": "Cyrenaica",
+ "description": "Eastern coastal region of Libya",
+ "extract": "Cyrenaica or Kyrenaika, is the eastern region of Libya. Cyrenaica includes all of the eastern part of Libya between the 16th and 25th meridians east, including the Kufra District. The coastal region, also known as Pentapolis in antiquity, was part of the Roman province of Crete and Cyrenaica, later divided into Libya Pentapolis and Libya Sicca. During the Islamic period, the area came to be known as Barqa, after the city of Barca.",
+ "url": "https://en.wikipedia.org/wiki/Cyrenaica",
+ "qid": "Q165198",
+ "p31": [
+  "Q1620908",
+  "Q3622002"
+ ],
+ "capitals": []
+}

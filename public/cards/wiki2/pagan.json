@@ -1,0 +1,16 @@
+{
+ "name": "Pagan",
+ "found": true,
+ "title": "Paganism",
+ "description": "Christian exonym for non-Christian religious groups",
+ "extract": "In early Christianity, paganism collectively referred to the diverse religious practices of all people who were polytheists. More specifically, it denoted anyone who did not adhere to an Abrahamic religion in the Roman Empire. The term pagan was an exonym used by Christians to distinguish themselves from those deemed outside their faith, and very few self-identified with the label.",
+ "url": "https://en.wikipedia.org/wiki/Paganism",
+ "qid": "Q29536",
+ "p31": [
+  "Q49447",
+  "Q110401222",
+  "Q49773",
+  "Q16334295"
+ ],
+ "capitals": []
+}

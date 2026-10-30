@@ -1,0 +1,18 @@
+{
+ "name": "Satavahanihara",
+ "found": true,
+ "title": "Satavahana dynasty",
+ "description": "Indian dynasty (2nd century BCE \u2013 3rd century CE)",
+ "extract": "The Satavahanas, also referred to as the Andhras in the Puranas, were an ancient Indian dynasty. Most modern scholars believe that the Satavahana rule began in the late 2nd century BCE and lasted until the early 3rd century CE, although some assign the beginning of their rule to as early as the 3rd century BCE based on the Puranas, but uncorroborated by archaeological evidence. The Satavahana kingdom mainly comprised the present-day Andhra Pradesh, Telangana, and Maharashtra.",
+ "url": "https://en.wikipedia.org/wiki/Satavahana_dynasty",
+ "qid": "Q5257",
+ "p31": [
+  "Q164950",
+  "Q48349",
+  "Q3024240",
+  "Q11042"
+ ],
+ "capitals": [
+  "Amaravathi"
+ ]
+}

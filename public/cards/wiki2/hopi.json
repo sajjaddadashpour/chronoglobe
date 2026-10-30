@@ -1,0 +1,13 @@
+{
+ "name": "Hopi",
+ "found": true,
+ "title": "Hopi",
+ "description": "Native American tribe in Arizona",
+ "extract": "The Hopi are Native Americans who primarily live in northeastern Arizona. The majority are enrolled in the Hopi Tribe of Arizona and live on the Hopi Reservation in northeastern Arizona; however, some Hopi people are enrolled in the Colorado River Indian Tribes of the Colorado River Indian Reservation at the border of Arizona and California.",
+ "url": "https://en.wikipedia.org/wiki/Hopi",
+ "qid": "Q117255",
+ "p31": [
+  "Q41710"
+ ],
+ "capitals": []
+}

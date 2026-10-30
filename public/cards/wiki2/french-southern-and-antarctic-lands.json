@@ -1,0 +1,16 @@
+{
+ "name": "French Southern and Antarctic Lands",
+ "found": true,
+ "title": "French Southern and Antarctic Lands",
+ "description": "Overseas territory of France",
+ "extract": "The French Southern and Antarctic Lands is an overseas territory of France.",
+ "url": "https://en.wikipedia.org/wiki/French_Southern_and_Antarctic_Lands",
+ "qid": "Q129003",
+ "p31": [
+  "Q161243",
+  "Q1048835"
+ ],
+ "capitals": [
+  "Port-aux-Fran\u00e7ais"
+ ]
+}

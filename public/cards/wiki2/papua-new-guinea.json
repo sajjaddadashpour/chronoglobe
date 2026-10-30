@@ -1,0 +1,20 @@
+{
+ "name": "Papua New Guinea",
+ "found": true,
+ "title": "Papua New Guinea",
+ "description": "Country in Oceania",
+ "extract": "Papua New Guinea (PNG), officially the Independent State of Papua New Guinea, is an island nation in Oceania that comprises the eastern half of the island of New Guinea and offshore islands in Melanesia, a region of the southwestern Pacific Ocean north of Australia. It has a land border with Indonesia to the west and maritime borders with Australia to the south and the Solomon Islands to the east. Its capital is Port Moresby.",
+ "url": "https://en.wikipedia.org/wiki/Papua_New_Guinea",
+ "qid": "Q691",
+ "p31": [
+  "Q202686",
+  "Q112099",
+  "Q6256",
+  "Q3624078",
+  "Q11815167",
+  "Q41614"
+ ],
+ "capitals": [
+  "Port Moresby"
+ ]
+}

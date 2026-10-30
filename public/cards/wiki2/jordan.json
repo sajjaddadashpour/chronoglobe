@@ -1,0 +1,17 @@
+{
+ "name": "Jordan",
+ "found": true,
+ "title": "Jordan",
+ "description": "Country in West Asia",
+ "extract": "Jordan, officially the Hashemite Kingdom of Jordan, is a country in the Southern Levant region of West Asia. Jordan is bordered by Syria to the north, Iraq to the east, Saudi Arabia to the south, and both Israel and Palestine to the west. The Jordan River, flowing into the Dead Sea, is located along the country's western border within the Jordan Rift Valley. Jordan has a small coastline along the Red Sea in its southwest, separated by the Gulf of Aqaba from Egypt.",
+ "url": "https://en.wikipedia.org/wiki/Jordan",
+ "qid": "Q810",
+ "p31": [
+  "Q3624078",
+  "Q41614",
+  "Q6256"
+ ],
+ "capitals": [
+  "Amman"
+ ]
+}

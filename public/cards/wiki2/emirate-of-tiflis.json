@@ -1,0 +1,15 @@
+{
+ "name": "Emirate of Tiflis",
+ "found": true,
+ "title": "Emirate of Tbilisi",
+ "description": "Muslim outpost in the Caucasus",
+ "extract": "The Emirate of Tbilisi was a Muslim emirate in Transcaucasia. The Emirs of Tbilisi ruled over the parts of today's eastern Georgia from their base in the city of Tbilisi, from 736 to 1080. Established by the Arabs during their rule of Georgian lands, the emirate was an important outpost of the Muslim rule in the Caucasus until recaptured by the Georgians under King David IV in 1122.",
+ "url": "https://en.wikipedia.org/wiki/Emirate_of_Tbilisi",
+ "qid": "Q1337828",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Tbilisi"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Saint Kitts and Nevis",
+ "found": true,
+ "title": "Saint Kitts and Nevis",
+ "description": "Country in the West Indies",
+ "extract": "Saint Kitts and Nevis (SKN), officially the Federation of Saint Kitts and Nevis, is an island country located in the Caribbean consisting of the two islands of Saint Kitts and Nevis, in the Leeward Islands chain of the Lesser Antilles. With 261 square kilometres (101\u00a0sq\u00a0mi) of territory, and roughly 48,000 inhabitants, it is the smallest sovereign state in the Western Hemisphere, in both area and population, as well as the world's smallest sovereign Federation.",
+ "url": "https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis",
+ "qid": "Q763",
+ "p31": [
+  "Q202686",
+  "Q112099",
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Basseterre"
+ ]
+}

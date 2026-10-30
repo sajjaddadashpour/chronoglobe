@@ -1,0 +1,13 @@
+{
+ "name": "Illyrians",
+ "found": true,
+ "title": "Illyrians",
+ "description": "Ancient Western Balkanic tribes",
+ "extract": "The Illyrians were a group of Indo-European-speaking people who inhabited the western Balkan Peninsula in ancient times. They constituted one of the three main Paleo-Balkan populations, along with the Thracians and Greeks.",
+ "url": "https://en.wikipedia.org/wiki/Illyrians",
+ "qid": "Q146715",
+ "p31": [
+  "Q4204501"
+ ],
+ "capitals": []
+}

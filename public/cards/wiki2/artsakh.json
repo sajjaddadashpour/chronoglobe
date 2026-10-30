@@ -1,0 +1,17 @@
+{
+ "name": "Artsakh",
+ "found": true,
+ "title": "Republic of Artsakh",
+ "description": "Breakaway state in the South Caucasus (1991\u20132023)",
+ "extract": "Artsakh, officially the Republic of Artsakh or the Republic of Nagorno-Karabakh, was a breakaway state in the South Caucasus whose territory was internationally recognised as part of Azerbaijan. Between 1991 and 2023, Artsakh controlled parts of the former Nagorno-Karabakh Autonomous Oblast of the Azerbaijani Soviet Socialist Republic, including its capital Stepanakert.",
+ "url": "https://en.wikipedia.org/wiki/Republic_of_Artsakh",
+ "qid": "Q244165",
+ "p31": [
+  "Q10711424",
+  "Q3024240",
+  "Q1179466"
+ ],
+ "capitals": [
+  "Khankendi"
+ ]
+}

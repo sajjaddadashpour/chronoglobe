@@ -1,0 +1,16 @@
+{
+ "name": "Korean Empire",
+ "found": true,
+ "title": "Korean Empire",
+ "description": "Empire in East Asia (1897\u20131910)",
+ "extract": "The Korean Empire, officially the Empire of Korea or Imperial Korea in English and commonly called Taehan Cheguk in Korean, was a Korean monarchical state proclaimed in October 1897 by King Gojong of the Joseon dynasty. The empire lasted until the Japanese annexation of Korea in August 1910.",
+ "url": "https://en.wikipedia.org/wiki/Korean_Empire",
+ "qid": "Q28233",
+ "p31": [
+  "Q3024240",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Hanseongbu"
+ ]
+}

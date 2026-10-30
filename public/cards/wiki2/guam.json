@@ -1,0 +1,17 @@
+{
+ "name": "Guam",
+ "found": true,
+ "title": "Guam",
+ "description": "U.S. territory in Micronesia",
+ "extract": "Guam is an organized, unincorporated territory of the United States in the Micronesia subregion of Oceania, in the western Pacific Ocean. Guam's capital is Hag\u00e5t\u00f1a, and the most populous village is Dededo. It is the westernmost point and territory of the United States, reckoned from the geographic center of the U.S. In Oceania, Guam is the largest and southernmost of the Mariana Islands and the largest island in Micronesia. As of September 2026, its population was 170,476.",
+ "url": "https://en.wikipedia.org/wiki/Guam",
+ "qid": "Q16635",
+ "p31": [
+  "Q462778",
+  "Q23442",
+  "Q783733",
+  "Q1352230",
+  "Q3337001"
+ ],
+ "capitals": []
+}

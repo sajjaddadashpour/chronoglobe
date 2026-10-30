@@ -1,0 +1,15 @@
+{
+ "name": "Naples",
+ "found": true,
+ "title": "Naples",
+ "description": "Regional capital city of Campania, Italy",
+ "extract": "Naples is the regional capital of Campania, southern Italy. With a population of 905,050 within the city's administrative limits as of 2026, it is the largest city in southern Italy and the third-largest city in Italy after Rome and Milan, while its province-level municipality is the third most populous metropolitan city in Italy with a population of 2,954,847 residents \u2013 or the second largest according to OECD data.",
+ "url": "https://en.wikipedia.org/wiki/Naples",
+ "qid": "Q2634",
+ "p31": [
+  "Q515",
+  "Q747074",
+  "Q1549591"
+ ],
+ "capitals": []
+}

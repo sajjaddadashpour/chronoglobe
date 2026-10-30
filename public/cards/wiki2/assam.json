@@ -1,0 +1,15 @@
+{
+ "name": "Assam",
+ "found": true,
+ "title": "Assam",
+ "description": "State in Northeast India",
+ "extract": "Assam is a state in Northeast India, located south of the Eastern Himalayas along the Brahmaputra Valley and Barak River valleys. It covers an area of 78,438\u00a0km2 (30,285\u00a0sq\u00a0mi), and is the second largest state in northeastern India by area. As per the 2011 census, the state had a population of 31.2 million, and is the largest by population in the region. It shares international borders with Bhutan to the north and with Bangladesh to the southwest.",
+ "url": "https://en.wikipedia.org/wiki/Assam",
+ "qid": "Q1164",
+ "p31": [
+  "Q12443800"
+ ],
+ "capitals": [
+  "Dispur"
+ ]
+}

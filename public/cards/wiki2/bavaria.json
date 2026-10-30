@@ -1,0 +1,18 @@
+{
+ "name": "Bavaria",
+ "found": true,
+ "title": "Bavaria",
+ "description": "State in Germany",
+ "extract": "Bavaria, officially the Free State of Bavaria, is a landlocked state of Germany. It borders the states of Baden-W\u00fcrttemberg to the west, Hesse to the north-west, and Thuringia and Saxony to the north, as well as the countries of Switzerland and Austria to the south and the Czech Republic to the east. The state's capital and largest city is Munich; other major cities include Nuremberg, Augsburg, Regensburg, and Ingolstadt.",
+ "url": "https://en.wikipedia.org/wiki/Bavaria",
+ "qid": "Q980",
+ "p31": [
+  "Q1221156",
+  "Q107390",
+  "Q836915",
+  "Q596321"
+ ],
+ "capitals": [
+  "Munich"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Awngthim",
+ "found": true,
+ "title": "Awngthim language",
+ "description": "Extinct Australian Aboriginal language",
+ "extract": "Awngthim is an extinct Australian Aboriginal language formerly spoken in Cape York in Queensland, Australia by the Winduwinda people. The Awngthim language region includes the areas around Weipa and the Cook Shire.",
+ "url": "https://en.wikipedia.org/wiki/Awngthim_language",
+ "qid": "Q4830109",
+ "p31": [
+  "Q34770",
+  "Q45762",
+  "Q38058796"
+ ],
+ "capitals": []
+}

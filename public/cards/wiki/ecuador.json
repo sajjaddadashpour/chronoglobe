@@ -1,0 +1,12 @@
+{
+ "name": "Ecuador",
+ "found": true,
+ "title": "Ecuador",
+ "description": "Country in South America",
+ "extract": "Ecuador, officially the Republic of Ecuador, is a country in northwestern South America, bordered by Colombia on the north, Peru on the east and south, and the Pacific Ocean on the west. It also includes the Gal\u00e1pagos Province which contains the Gal\u00e1pagos Islands in the Pacific, about 1,000 kilometers west of the mainland. The country's capital is Quito, and the largest city is Guayaquil.",
+ "url": "https://en.wikipedia.org/wiki/Ecuador",
+ "qid": "Q736",
+ "capitals": [
+  "Quito"
+ ]
+}

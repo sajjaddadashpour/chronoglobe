@@ -1,0 +1,12 @@
+{
+ "name": "Hungary",
+ "found": true,
+ "title": "Hungary",
+ "description": "Country in Central Europe",
+ "extract": "Hungary is a landlocked country in Central Europe. Spanning much of the Carpathian Basin, it is bordered by Slovakia to the north, Ukraine to the northeast, Romania to the east and southeast, Serbia to the south, Croatia and Slovenia to the southwest, and Austria to the west. Hungary lies within the Danube River's drainage basin and is dominated by great lowland plains.",
+ "url": "https://en.wikipedia.org/wiki/Hungary",
+ "qid": "Q28",
+ "capitals": [
+  "Budapest"
+ ]
+}

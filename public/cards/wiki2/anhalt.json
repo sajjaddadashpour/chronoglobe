@@ -1,0 +1,15 @@
+{
+ "name": "Anhalt",
+ "found": true,
+ "title": "Saxony-Anhalt",
+ "description": "State in Germany",
+ "extract": "Saxony-Anhalt is a landlocked state of Germany. It covers an area of 20,555 square kilometres (7,936\u00a0sq\u00a0mi)\nand has a population of about 2.14 million inhabitants, making it the 8th-largest state in Germany by area and the 11th-largest by population. Saxony-Anhalt borders the states of Brandenburg, Saxony, Thuringia and Lower Saxony. Its capital is Magdeburg.",
+ "url": "https://en.wikipedia.org/wiki/Saxony-Anhalt",
+ "qid": "Q1206",
+ "p31": [
+  "Q1221156"
+ ],
+ "capitals": [
+  "Magdeburg"
+ ]
+}

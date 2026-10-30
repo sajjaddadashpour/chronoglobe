@@ -1,0 +1,13 @@
+{
+ "name": "Dodecanese Islands",
+ "found": true,
+ "title": "Dodecanese",
+ "description": "Group of Greek islands",
+ "extract": "The Dodecanese are a group of 15 larger and 150 smaller Greek islands in the southeastern Aegean Sea and Eastern Mediterranean, off the coast of Anatolia, of which 26 are inhabited. This island group generally defines the eastern limit of the Sea of Crete. They belong to the wider Southern Sporades island group.",
+ "url": "https://en.wikipedia.org/wiki/Dodecanese",
+ "qid": "Q131555",
+ "p31": [
+  "Q1402592"
+ ],
+ "capitals": []
+}

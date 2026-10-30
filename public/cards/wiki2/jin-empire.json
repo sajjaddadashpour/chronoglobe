@@ -1,0 +1,17 @@
+{
+ "name": "Jin Empire",
+ "found": true,
+ "title": "Jin dynasty (266\u2013420)",
+ "description": "Imperial dynasty in China",
+ "extract": "The Jin dynasty or the Jin Empire, officially Jin, sometimes distinguished as the Sima Jin or the Two Jins, was an imperial dynasty in China that existed from 266 to 420 CE. It was founded by Sima Yan, posthumously known as Emperor Wu of Jin, who previously served as the regent of the Cao Wei dynasty.",
+ "url": "https://en.wikipedia.org/wiki/Jin_dynasty_(266%E2%80%93420)",
+ "qid": "Q7352",
+ "p31": [
+  "Q12857432",
+  "Q50068795",
+  "Q6428674"
+ ],
+ "capitals": [
+  "Luoyang"
+ ]
+}

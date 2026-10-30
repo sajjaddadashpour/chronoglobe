@@ -1,0 +1,18 @@
+{
+ "name": "United Kingdom",
+ "found": true,
+ "title": "United Kingdom",
+ "description": "Country in Northwestern Europe",
+ "extract": "The United Kingdom of Great Britain and Northern Ireland, commonly known as the United Kingdom (UK) or Britain, is a country in Northwestern Europe, off the coast of the continental mainland. It comprises England, Scotland, Wales and Northern Ireland, with a population of over 69\u00a0million in 2025.",
+ "url": "https://en.wikipedia.org/wiki/United_Kingdom",
+ "qid": "Q145",
+ "p31": [
+  "Q3624078",
+  "Q6256",
+  "Q20181813",
+  "Q112099"
+ ],
+ "capitals": [
+  "London"
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "kr-unified-silla",
+ "label": "Unified Silla",
+ "start": 668,
+ "end": 935,
+ "records": [
+  {
+   "name": "Munmu",
+   "title": "King of Silla",
+   "start": 661,
+   "end": 681,
+   "article": "https://en.wikipedia.org/wiki/Munmu_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Munmu_of_Silla",
+   "polity_id": "kr-unified-silla"
+  },
+  {
+   "name": "Sinmun",
+   "title": "King of Silla",
+   "start": 681,
+   "end": 692,
+   "article": "https://en.wikipedia.org/wiki/Sinmun_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Sinmun_of_Silla",
+   "polity_id": "kr-unified-silla"
+  },
+  {
+   "name": "Seongdeok",
+   "title": "King of Silla",
+   "start": 702,
+   "end": 737,
+   "article": "https://en.wikipedia.org/wiki/Seongdeok_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Seongdeok_of_Silla",
+   "polity_id": "kr-unified-silla"
+  },
+  {
+   "name": "Gyeongdeok",
+   "title": "King of Silla",
+   "start": 742,
+   "end": 765,
+   "article": "https://en.wikipedia.org/wiki/Gyeongdeok_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Gyeongdeok_of_Silla",
+   "polity_id": "kr-unified-silla"
+  },
+  {
+   "name": "Heondeok",
+   "title": "King of Silla",
+   "start": 809,
+   "end": 826,
+   "article": "https://en.wikipedia.org/wiki/Heondeok_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Heondeok_of_Silla",
+   "polity_id": "kr-unified-silla"
+  },
+  {
+   "name": "Gyeongsun",
+   "title": "King of Silla",
+   "start": 927,
+   "end": 935,
+   "article": "https://en.wikipedia.org/wiki/Gyeongsun_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Gyeongsun_of_Silla",
+   "polity_id": "kr-unified-silla"
+  }
+ ]
+}

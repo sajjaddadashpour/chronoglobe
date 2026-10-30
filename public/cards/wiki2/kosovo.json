@@ -1,0 +1,19 @@
+{
+ "name": "Kosovo",
+ "found": true,
+ "title": "Kosovo",
+ "description": "Country in Southeastern Europe",
+ "extract": "Kosovo, officially the Republic of Kosovo, is a landlocked country in Southeastern Europe with partial diplomatic recognition. It is bordered by Albania to the southwest, Montenegro to the west, Serbia to the north and east, and North Macedonia to the southeast. It covers an area of 10,887\u00a0km2 (4,203\u00a0sq\u00a0mi) and has a population of nearly 1.6 million, of whom the vast majority are ethnic Albanians.",
+ "url": "https://en.wikipedia.org/wiki/Kosovo",
+ "qid": "Q1246",
+ "p31": [
+  "Q179164",
+  "Q123480",
+  "Q10711424",
+  "Q6256",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Pristina"
+ ]
+}

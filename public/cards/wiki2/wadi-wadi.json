@@ -1,0 +1,15 @@
+{
+ "name": "Wadi Wadi",
+ "found": true,
+ "title": "Wadi Wadi dialect",
+ "description": "Extinct Australian Aboriginal language",
+ "extract": "Wadi-Wadi is an extinct Indigenous Australian language once spoken in Victoria and New South Wales.",
+ "url": "https://en.wikipedia.org/wiki/Wadi_Wadi_dialect",
+ "qid": "Q7959249",
+ "p31": [
+  "Q34770",
+  "Q45762",
+  "Q38058796"
+ ],
+ "capitals": []
+}

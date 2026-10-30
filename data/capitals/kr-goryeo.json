@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "kr-goryeo",
+ "label": "Goryeo",
+ "records": [
+  {
+   "name": "Gaegyeong (Kaesong)",
+   "start": 918,
+   "end": 1232,
+   "source_url": "https://en.wikipedia.org/wiki/Goryeo",
+   "source_name": "Wikipedia: Goryeo",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Ganghwa",
+   "start": 1232,
+   "end": 1270,
+   "source_url": "https://en.wikipedia.org/wiki/Ganghwa_Island",
+   "source_name": "Wikipedia: Ganghwa Island",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Gaegyeong (Kaesong)",
+   "start": 1270,
+   "end": 1392,
+   "source_url": "https://en.wikipedia.org/wiki/Goryeo",
+   "source_name": "Wikipedia: Goryeo",
+   "confidence": "curated-verified"
+  }
+ ]
+}

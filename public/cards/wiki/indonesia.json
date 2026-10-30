@@ -1,0 +1,15 @@
+{
+ "name": "Indonesia",
+ "found": true,
+ "title": "Indonesia",
+ "description": "Country in Southeast Asia and Oceania",
+ "extract": "Indonesia, officially the Republic of Indonesia, is a country in Southeast Asia and Oceania, between the Indian and Pacific oceans. Comprising between 13,000 and 17,000 islands\u2014including Sumatra, Java, Sulawesi, and parts of Borneo and New Guinea\u2014it is the world's largest archipelagic state and the 14th-largest country by area. Indonesia has extensive tropical forests and marine ecosystems that support some of the world's highest levels of biodiversity.",
+ "url": "https://en.wikipedia.org/wiki/Indonesia",
+ "qid": "Q252",
+ "capitals": [
+  "Jakarta",
+  "Bukittinggi",
+  "Yogyakarta",
+  "Nusantara"
+ ]
+}

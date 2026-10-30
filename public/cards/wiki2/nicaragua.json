@@ -1,0 +1,16 @@
+{
+ "name": "Nicaragua",
+ "found": true,
+ "title": "Nicaragua",
+ "description": "Country in Central America",
+ "extract": "Nicaragua, officially the Republic of Nicaragua, is a country in Central America, comprising 130,370 square kilometers (50,340\u00a0sq\u00a0mi). With a population of 7,097,329 as of 2026, it is the third-most populous country in Central America after Guatemala and Honduras, and the largest by area in all of Central America.",
+ "url": "https://en.wikipedia.org/wiki/Nicaragua",
+ "qid": "Q811",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Managua"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Zhangzhung Kingdom",
+ "found": true,
+ "title": "Zhangzhung",
+ "description": "Ancient kingdom in western Tibet",
+ "extract": "Zhangzhung or Shangshung was an ancient kingdom existing from about 500 BC to 625 AD when it was conquered by the Tibetan Empire to its east. Zhangzhung people were mentioned frequently in ancient Tibetan texts as the original rulers of the area around Mount Kailash. Zhangzhung culture is associated with the Bon religion, which influenced the philosophies and practices of Tibetan Buddhism.",
+ "url": "https://en.wikipedia.org/wiki/Zhangzhung",
+ "qid": "Q1358851",
+ "p31": [
+  "Q465299",
+  "Q3024240",
+  "Q417175"
+ ],
+ "capitals": [
+  "Kyunglung"
+ ]
+}

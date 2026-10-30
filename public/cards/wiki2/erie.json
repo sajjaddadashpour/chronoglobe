@@ -1,0 +1,16 @@
+{
+ "name": "Erie",
+ "found": true,
+ "title": "Erie, Pennsylvania",
+ "description": "City in Pennsylvania, United States",
+ "extract": "Erie is a city on the south shore of Lake Erie and the county seat of Erie County, Pennsylvania, United States. It is the fifth-most populous city in Pennsylvania and the most populous in Northwestern Pennsylvania with a population of 94,831 as of the 2020 census. The Erie metropolitan area had a population of 270,876 in 2020. Erie is about 80 miles (130\u00a0km) from Buffalo, 90 miles (140\u00a0km) from Cleveland, and 120 miles (190\u00a0km) from Pittsburgh.",
+ "url": "https://en.wikipedia.org/wiki/Erie%2C_Pennsylvania",
+ "qid": "Q234061",
+ "p31": [
+  "Q21010817",
+  "Q62049",
+  "Q1549591",
+  "Q110266204"
+ ],
+ "capitals": []
+}

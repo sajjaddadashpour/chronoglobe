@@ -1,0 +1,15 @@
+{
+ "name": "Great Zimbabwe",
+ "found": true,
+ "title": "Great Zimbabwe",
+ "description": "Ruins of an ancient/medieval city in southeast Zimbabwe",
+ "extract": "Great Zimbabwe was a city in the south-eastern hills of the modern country of Zimbabwe, near Masvingo. It was settled from around 1000 AD, and served as the capital of the Kingdom of Great Zimbabwe from the 13th century. It is the largest stone structure in precolonial Southern Africa. Major construction on the city began in the 11th century and continued until the 15th century. The city was abandoned in the 16th or 17th century.",
+ "url": "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+ "qid": "Q209217",
+ "p31": [
+  "Q109607",
+  "Q839954",
+  "Q515"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Hanover",
+ "found": true,
+ "title": "Hanover",
+ "description": "Capital of Lower Saxony, Germany",
+ "extract": "Hanover is the capital and largest city of the German state of Lower Saxony. Its population of 535,932 (2021) makes it the 13th-largest city in Germany as well as the fourth-largest in northern Germany after Berlin, Hamburg and Bremen. Hanover's urban area comprises the towns of Garbsen, Langenhagen and Laatzen and has a population of about 791,000 (2018).",
+ "url": "https://en.wikipedia.org/wiki/Hanover",
+ "qid": "Q1715",
+ "p31": [
+  "Q1549591",
+  "Q85635929",
+  "Q707813",
+  "Q42744322",
+  "Q134626",
+  "Q133997300",
+  "Q14784328"
+ ],
+ "capitals": []
+}

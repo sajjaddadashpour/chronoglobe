@@ -1,0 +1,16 @@
+{
+ "name": "Siberians",
+ "found": true,
+ "title": "Siberians",
+ "description": "Russians from Siberia",
+ "extract": "The Siberians, or Siberiaks, (Sibriatic) are the ethnically Russian inhabitants of Siberia. They are considered a subgroup or ethnographic group of the Russians.",
+ "url": "https://en.wikipedia.org/wiki/Siberians",
+ "qid": "Q4418370",
+ "p31": [
+  "Q41710",
+  "Q3449457",
+  "Q2472587",
+  "Q217438"
+ ],
+ "capitals": []
+}

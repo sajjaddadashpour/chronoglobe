@@ -1,0 +1,15 @@
+{
+ "name": "Xinjiang",
+ "found": true,
+ "title": "Xinjiang",
+ "description": "Autonomous region of China",
+ "extract": "Xinjiang, officially the Xinjiang Uygur Autonomous Region (XUAR), is an autonomous region of the People's Republic of China (PRC), in the northwest of the country at the crossroads of Central Asia and East Asia. The largest province-level division of China by area and the 8th-largest country subdivision in the world, Xinjiang spans over 1.6\u00a0million square kilometers (620,000\u00a0sq\u00a0mi) and has about 25 million inhabitants.",
+ "url": "https://en.wikipedia.org/wiki/Xinjiang",
+ "qid": "Q34800",
+ "p31": [
+  "Q57362"
+ ],
+ "capitals": [
+  "\u00dcr\u00fcmqi"
+ ]
+}

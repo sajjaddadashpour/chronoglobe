@@ -1,0 +1,14 @@
+{
+ "name": "Ngalkbun",
+ "found": true,
+ "title": "Dalabon language",
+ "description": "Australian Aboriginal language",
+ "extract": "Dalabon is a Gunwinyguan language of Arnhem Land, Australia. It is a severely endangered language, with perhaps as one or two fluent speakers remaining as of 2025. Dalabon is also known as Dangbon, Ngalkbun, and Buwan.",
+ "url": "https://en.wikipedia.org/wiki/Dalabon_language",
+ "qid": "Q3913790",
+ "p31": [
+  "Q34770",
+  "Q1288568"
+ ],
+ "capitals": []
+}

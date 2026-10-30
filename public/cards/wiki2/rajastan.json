@@ -1,0 +1,15 @@
+{
+ "name": "Rajastan",
+ "found": true,
+ "title": "Rajasthan",
+ "description": "State in northwestern India",
+ "extract": "Rajasthan is a state in northwestern India. It is the largest Indian state by area and the seventh largest by population. It covers 342,239 square kilometres (132,139\u00a0mi2) or 10.4 per cent of India's total geographical area. It is on India's northwestern side, where it comprises most of the wide and inhospitable Thar Desert and shares a border with the Pakistani provinces of Punjab to the northwest and Sindh to the west, along the Sutlej-Indus River valley.",
+ "url": "https://en.wikipedia.org/wiki/Rajasthan",
+ "qid": "Q1437",
+ "p31": [
+  "Q12443800"
+ ],
+ "capitals": [
+  "Jaipur"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Welsh",
+ "found": true,
+ "title": "Welsh people",
+ "description": "Ethnic group native to Wales",
+ "extract": "The Welsh are an ethnic group and nation native to Wales who share a common ancestry, history and culture. Wales is one of the four countries of the United Kingdom. The majority of people living in Wales are British citizens.",
+ "url": "https://en.wikipedia.org/wiki/Welsh_people",
+ "qid": "Q188353",
+ "p31": [
+  "Q6266",
+  "Q231002",
+  "Q41710"
+ ],
+ "capitals": []
+}

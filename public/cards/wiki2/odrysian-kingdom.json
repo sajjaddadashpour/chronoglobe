@@ -1,0 +1,17 @@
+{
+ "name": "Odrysian Kingdom",
+ "found": true,
+ "title": "Odrysian kingdom",
+ "description": "Union of Thracian tribes and kingdoms (5th century BC to 3rd century BC)",
+ "extract": "The Odrysian kingdom was an ancient Thracian state that thrived between the early 5th century BC and the early 3rd / late 1st century BC. Located in present-day Bulgaria, southeastern Romania, northern Greece and European Turkey, it was a tribal amalgam dominated by the Odrysians that was the first large political entity to develop in the eastern Balkans. Before the foundation of Seuthopolis in the late 4th century it had no fixed capital.",
+ "url": "https://en.wikipedia.org/wiki/Odrysian_kingdom",
+ "qid": "Q870517",
+ "p31": [
+  "Q3024240",
+  "Q417175",
+  "Q170156"
+ ],
+ "capitals": [
+  "Seuthopolis"
+ ]
+}

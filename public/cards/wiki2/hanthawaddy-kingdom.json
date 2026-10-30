@@ -1,0 +1,18 @@
+{
+ "name": "Hanthawaddy kingdom",
+ "found": true,
+ "title": "Hanthawaddy kingdom",
+ "description": "Polity in lower Myanmar (1287\u20131552)",
+ "extract": "The Hanthawaddy Kingdom, classical name Ham\u0325s\u0101vat\u012b, was the major polity that ruled lower Burma (Myanmar) from 1287 to 1539 and briefly from 1550 to 1552, before serving as the imperial capital of the Burmese Toungoo dynasty.",
+ "url": "https://en.wikipedia.org/wiki/Hanthawaddy_kingdom",
+ "qid": "Q1572529",
+ "p31": [
+  "Q3024240",
+  "Q417175"
+ ],
+ "capitals": [
+  "Mottama",
+  "Donwun",
+  "Bago"
+ ]
+}

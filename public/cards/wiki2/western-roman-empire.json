@@ -1,0 +1,18 @@
+{
+ "name": "Western Roman Empire",
+ "found": true,
+ "title": "Western Roman Empire",
+ "description": "Western half of the Roman Empire (395\u2013476)",
+ "extract": "In modern historiography, the Western Roman Empire was the Roman Empire's western provinces collectively during any period in which they were administered separately from the eastern provinces by a separate, independent imperial court. Particularly from AD 395 to 476, there were separate, coequal courts dividing the governance of the empire into western and eastern provinces with a distinct imperial succession in the separate courts.",
+ "url": "https://en.wikipedia.org/wiki/Western_Roman_Empire",
+ "qid": "Q42834",
+ "p31": [
+  "Q48349",
+  "Q3024240",
+  "Q56061"
+ ],
+ "capitals": [
+  "Mediolanum",
+  "Ravenna"
+ ]
+}

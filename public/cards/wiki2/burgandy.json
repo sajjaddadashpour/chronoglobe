@@ -1,0 +1,15 @@
+{
+ "name": "Burgandy",
+ "found": true,
+ "title": "Burgundy",
+ "description": "Historical region in France",
+ "extract": "Burgundy is a historical region in France, broadly corresponding to the territory of the former administrative region of the same name, which existed from 1982 to 2015 before it was merged on 1 January 2016 into Bourgogne-Franche-Comt\u00e9. Its capital is Dijon.",
+ "url": "https://en.wikipedia.org/wiki/Burgundy",
+ "qid": "Q1173",
+ "p31": [
+  "Q36784"
+ ],
+ "capitals": [
+  "Dijon"
+ ]
+}

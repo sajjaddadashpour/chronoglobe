@@ -1,0 +1,18 @@
+{
+ "name": "Saudi Arabia",
+ "found": true,
+ "title": "Saudi Arabia",
+ "description": "Country in West Asia",
+ "extract": "Saudi Arabia, officially the Kingdom of Saudi Arabia (KSA), is a country in West Asia that occupies the bulk of the Arabian Peninsula. Covering a land area of approximately 2,149,690\u00a0km2 (830,000\u00a0sq\u00a0mi), it is the fifth-largest country in Asia and the twelfth-largest in the world.",
+ "url": "https://en.wikipedia.org/wiki/Saudi_Arabia",
+ "qid": "Q851",
+ "p31": [
+  "Q3624078",
+  "Q417175",
+  "Q6256"
+ ],
+ "capitals": [
+  "Riyadh",
+  "Diriyah"
+ ]
+}

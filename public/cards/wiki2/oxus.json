@@ -1,0 +1,13 @@
+{
+ "name": "Oxus",
+ "found": true,
+ "title": "Amu Darya",
+ "description": "River in Central Asia",
+ "extract": "The Amu Darya, historically known as the Oxus, is a major river in Central Asia which flows through Afghanistan, Tajikistan, Turkmenistan, and Uzbekistan. Rising in the Pamir Mountains, north of the Hindu Kush, the Amu Darya is formed by the confluence of the Vakhsh and Panj rivers, in the Tigrovaya Balka Nature Reserve on the border between Afghanistan and Tajikistan, and flows from there north-westwards into the southern remnants of the Aral Sea.",
+ "url": "https://en.wikipedia.org/wiki/Amu_Darya",
+ "qid": "Q8493",
+ "p31": [
+  "Q4022"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Grand Duchy of Hesse",
+ "found": true,
+ "title": "Grand Duchy of Hesse",
+ "description": "State in western Germany (1806\u20131918)",
+ "extract": "The Grand Duchy of Hesse and by Rhine was a grand duchy in western Germany that existed from 1806 to 1918. The grand duchy originally formed from the Landgraviate of Hesse-Darmstadt in 1806 as the Grand Duchy of Hesse. It assumed the name Hesse and by Rhine in 1816 to distinguish itself from the Electorate of Hesse, which had formed from the neighbouring Landgraviate of Hesse-Kassel. Colloquially, the grand duchy continued to be known by its former name of Hesse-Darmstadt.",
+ "url": "https://en.wikipedia.org/wiki/Grand_Duchy_of_Hesse",
+ "qid": "Q20135",
+ "p31": [
+  "Q3024240",
+  "Q26879769",
+  "Q165116",
+  "Q113136497"
+ ],
+ "capitals": [
+  "Darmstadt"
+ ]
+}

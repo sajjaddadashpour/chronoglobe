@@ -1,0 +1,19 @@
+{
+ "name": "Malawi",
+ "found": true,
+ "title": "Malawi",
+ "description": "Country in Southeast Africa",
+ "extract": "Malawi, officially the Republic of Malawi, is a landlocked country in Southeast Africa. It is bordered by Zambia to the west, Tanzania to the north and northeast, and Mozambique to the east, south, and southwest. Malawi spans over 118,484\u00a0km2 (45,747\u00a0sq\u00a0mi) and has a population of 22,224,282. Lilongwe is its capital and largest city.",
+ "url": "https://en.wikipedia.org/wiki/Malawi",
+ "qid": "Q1020",
+ "p31": [
+  "Q7270",
+  "Q3624078",
+  "Q123480",
+  "Q6256"
+ ],
+ "capitals": [
+  "Lilongwe",
+  "Zomba"
+ ]
+}

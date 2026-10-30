@@ -1,0 +1,13 @@
+{
+ "name": "Fox",
+ "found": true,
+ "title": "Fox",
+ "description": "Group of carnivorous mammals",
+ "extract": "Foxes are small-to-medium-sized omnivorous mammals belonging to several genera of the family Canidae. They have a flattened skull; upright, triangular ears; a pointed, slightly upturned snout; and a long, bushy tail (\"brush\").",
+ "url": "https://en.wikipedia.org/wiki/Fox",
+ "qid": "Q8331",
+ "p31": [
+  "Q55983715"
+ ],
+ "capitals": []
+}

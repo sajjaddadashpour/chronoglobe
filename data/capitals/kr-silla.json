@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "kr-silla",
+ "label": "Silla",
+ "records": [
+  {
+   "name": "Seorabeol (Gyeongju)",
+   "start": -57,
+   "end": 668,
+   "source_url": "https://en.wikipedia.org/wiki/Gyeongju",
+   "source_name": "Wikipedia: Gyeongju",
+   "confidence": "curated-verified"
+  }
+ ]
+}

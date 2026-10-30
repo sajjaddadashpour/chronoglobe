@@ -1,0 +1,17 @@
+{
+ "name": "Togo",
+ "found": true,
+ "title": "Togo",
+ "description": "Country in West Africa",
+ "extract": "Togo, officially the Togolese Republic, is a country located in West Africa. It is bordered by Ghana to the west, Benin to the east and Burkina Faso to the north. It is one of the least developed countries in the world and has a lower-middle income economy. It extends north from the Gulf of Guinea to the Burkina Faso\u2013Togo border. It is a small, tropical country, spanning 57,000 square kilometres with a population of approximately 8 million.",
+ "url": "https://en.wikipedia.org/wiki/Togo",
+ "qid": "Q945",
+ "p31": [
+  "Q7270",
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Lom\u00e9"
+ ]
+}

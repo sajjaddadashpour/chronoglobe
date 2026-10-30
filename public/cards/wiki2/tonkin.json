@@ -1,0 +1,16 @@
+{
+ "name": "Tonkin",
+ "found": true,
+ "title": "Tonkin",
+ "description": "Historical name for Northern Vietnam",
+ "extract": "Tonkin, also spelled Tongkin, Tonquin or Tongking, is an exonym referring to the area surrounding the Red River Delta of northern Vietnam. During the 17th and 18th centuries, this term referred to the domain of \u0110\u00e0ng Ngo\u00e0i, under the control of the Tr\u1ecbnh lords, encompassing both the Northern region proper and the Thanh\u2013Ngh\u1ec7 region, north of the Gianh River at the 17.7th parallel.",
+ "url": "https://en.wikipedia.org/wiki/Tonkin",
+ "qid": "Q622778",
+ "p31": [
+  "Q82794",
+  "Q56061"
+ ],
+ "capitals": [
+  "Hanoi"
+ ]
+}

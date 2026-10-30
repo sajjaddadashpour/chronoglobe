@@ -1,0 +1,17 @@
+{
+ "name": "Bremen",
+ "found": true,
+ "title": "Bremen",
+ "description": "Capital of the Free Hanseatic City of Bremen, Germany",
+ "extract": "Bremen, officially the City Municipality of Bremen, is the capital and most populous city of the German state of the Free Hanseatic City of Bremen, a two-city-state consisting of the city of Bremen itself, and Bremerhaven. An important port city with about 586,000 inhabitants, this Hanseatic city is the 11th-largest city of Germany and the second-largest city in Northern Germany after Hamburg.",
+ "url": "https://en.wikipedia.org/wiki/Bremen",
+ "qid": "Q24879",
+ "p31": [
+  "Q1187811",
+  "Q1549591",
+  "Q707813",
+  "Q42744322",
+  "Q85635638"
+ ],
+ "capitals": []
+}

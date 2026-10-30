@@ -1,0 +1,17 @@
+{
+ "name": "British East Africa",
+ "found": true,
+ "title": "East Africa Protectorate",
+ "description": "British protectorate in Africa from 1895 to 1920",
+ "extract": "East Africa Protectorate was a British protectorate in the African Great Lakes, occupying roughly the same area as present-day Kenya, from the Indian Ocean inland to the border with Uganda in the west part.",
+ "url": "https://en.wikipedia.org/wiki/East_Africa_Protectorate",
+ "qid": "Q876185",
+ "p31": [
+  "Q164142",
+  "Q133156"
+ ],
+ "capitals": [
+  "Mombasa",
+  "Nairobi"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Hejaz",
+ "found": true,
+ "title": "Hejaz",
+ "description": "Geographic region of the Arabian Peninsula",
+ "extract": "The Hejaz or Hijaz is a historical region of the Arabian Peninsula that includes the majority of the western region of Saudi Arabia, covering the cities of Mecca, Medina, Jeddah, Tabuk, Yanbu, Taif and Al-Bahah. It is thus known as the \"Western Province\", and it is bordered in the west by the Red Sea, in the north by Jordan and the Gulf of Aqaba, in the east by the Najd, and in the south by South Arabia.",
+ "url": "https://en.wikipedia.org/wiki/Hejaz",
+ "qid": "Q169977",
+ "p31": [
+  "Q82794",
+  "Q1620908"
+ ],
+ "capitals": []
+}

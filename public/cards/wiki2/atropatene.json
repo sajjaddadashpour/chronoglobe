@@ -1,0 +1,17 @@
+{
+ "name": "Atropatene",
+ "found": true,
+ "title": "Atropatene",
+ "description": "Ancient Iranian kingdom (c. 323 BC \u2013 226 AD)",
+ "extract": "Atropatene, also known as Atropatia or Atropatian Media, was an ancient Iranian kingdom established in c. 323 BC by the Persian satrap Atropates. The kingdom, mostly centered around the present-day Azerbaijan region in northwestern Iran, was ruled by Atropates' descendants until the early 1st-century AD, when the Parthian Arsacid dynasty supplanted them. It was conquered by the Sasanians in 226, and turned into a province governed by a marzban (\"margrave\").",
+ "url": "https://en.wikipedia.org/wiki/Atropatene",
+ "qid": "Q260437",
+ "p31": [
+  "Q3024240",
+  "Q1620908"
+ ],
+ "capitals": [
+  "Ganzak",
+  "Ardabil"
+ ]
+}

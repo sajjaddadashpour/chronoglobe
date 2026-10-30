@@ -1,0 +1,16 @@
+{
+ "name": "Sicily",
+ "found": true,
+ "title": "Sicily",
+ "description": "Island in the Mediterranean, region of Italy",
+ "extract": "Sicily, officially the Sicilian Region, is an island in the central Mediterranean Sea and one of the twenty regions of Italy, situated south of the Italian Peninsula in continental Europe. With over 4.7 million inhabitants, including 1.2 million in and around the capital city of Palermo, it is both the largest and most populous island in the Mediterranean Sea.",
+ "url": "https://en.wikipedia.org/wiki/Sicily",
+ "qid": "Q1460",
+ "p31": [
+  "Q1710033",
+  "Q3502482"
+ ],
+ "capitals": [
+  "Palermo"
+ ]
+}

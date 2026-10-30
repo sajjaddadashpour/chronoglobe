@@ -1,0 +1,22 @@
+{
+ "name": "Swiss Confederation",
+ "found": true,
+ "title": "Switzerland",
+ "description": "Country in Central Europe",
+ "extract": "Switzerland, officially the Swiss Confederation, is a landlocked country located at the intersection of Central, Western, and Southern Europe. It is bordered by Germany to the north, France to the west, Austria and Liechtenstein to the east, and Italy to the south.",
+ "url": "https://en.wikipedia.org/wiki/Switzerland",
+ "qid": "Q39",
+ "p31": [
+  "Q7275",
+  "Q123480",
+  "Q170156",
+  "Q687554",
+  "Q43702",
+  "Q206696",
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Bern"
+ ]
+}

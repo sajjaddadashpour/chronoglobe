@@ -1,0 +1,13 @@
+{
+ "name": "Vasconia",
+ "found": true,
+ "title": "Vasconia",
+ "description": "Basque region from 5th to 8th centuries",
+ "extract": "Vasconia refers to a large territory inhabited, structured, and defended by the Vascones from the late 6th century until the 11th century. This territory served as a buffer zone or natural line of defense against incursions from external powers such as the Franks, the Visigoths, and the Umayyads.",
+ "url": "https://en.wikipedia.org/wiki/Vasconia",
+ "qid": "Q11705002",
+ "p31": [
+  "Q3502482"
+ ],
+ "capitals": []
+}

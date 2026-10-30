@@ -1,0 +1,16 @@
+{
+ "name": "Kushan Empire",
+ "found": true,
+ "title": "Kushan Empire",
+ "description": "30\u2013375 CE empire in Central and South Asia",
+ "extract": "The Kushan Empire was a syncretic empire formed by the Yuezhi in the early 1st century CE. Initially based in the Bactrian territories, it spread to encompass much of what is now Afghanistan, India, Pakistan, Tajikistan, Turkmenistan and Uzbekistan. Kushan territory in India extended at least as far as Saketa and Sarnath near Varanasi, where inscriptions have been found dating to the era of the Kushan emperor Kanishka the Great.",
+ "url": "https://en.wikipedia.org/wiki/Kushan_Empire",
+ "qid": "Q25979",
+ "p31": [
+  "Q3024240",
+  "Q48349"
+ ],
+ "capitals": [
+  "Bagram"
+ ]
+}

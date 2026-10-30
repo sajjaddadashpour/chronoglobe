@@ -1,0 +1,14 @@
+{
+ "name": "Parthia",
+ "found": true,
+ "title": "Parthia",
+ "description": "Historical region located in northeastern Iran",
+ "extract": "Parthia is a historical region located in northeastern Greater Iran. It was conquered and subjugated by the empire of the Medes during the 7th century BC, was incorporated into the subsequent Achaemenid Empire under Cyrus the Great in the 6th century BC, and formed part of the Hellenistic Seleucid Empire after the 4th-century BC conquests of Alexander the Great.",
+ "url": "https://en.wikipedia.org/wiki/Parthia",
+ "qid": "Q1645483",
+ "p31": [
+  "Q1620908",
+  "Q3024240"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Timurid Empire",
+ "found": true,
+ "title": "Timurid Empire",
+ "description": "Turco-Mongol empire (1370\u20131507)",
+ "extract": "The Timurid Empire was a late medieval Turco-Mongol, culturally Persianate, Muslim empire that dominated Greater Iran in the early 15th century, comprising modern-day Iran, Iraq, Afghanistan, much of Central Asia, the South Caucasus, and parts of contemporary Pakistan, North India, and Turkey. The empire had a syncretic culture and combined Turkic, Mongolic, and Persian influences, with the last members of the dynasty being regarded as \"ideal Perso-Islamic rulers\".",
+ "url": "https://en.wikipedia.org/wiki/Timurid_Empire",
+ "qid": "Q484195",
+ "p31": [
+  "Q48349",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Samarkand",
+  "Herat"
+ ]
+}

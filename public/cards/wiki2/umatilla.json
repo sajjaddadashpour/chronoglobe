@@ -1,0 +1,15 @@
+{
+ "name": "Umatilla",
+ "found": true,
+ "title": "Umatilla people",
+ "description": "Indigenous people of America",
+ "extract": "The Umatilla are a Sahaptin-speaking Native American tribe who traditionally inhabited the Columbia Plateau region of the northwestern United States, along the Umatilla and Columbia rivers.",
+ "url": "https://en.wikipedia.org/wiki/Umatilla_people",
+ "qid": "Q491747",
+ "p31": [
+  "Q41710",
+  "Q49297",
+  "Q133311"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Kuthant",
+ "found": true,
+ "title": "Gkuthaarn language",
+ "description": "Extinct Australian Aboriginal language",
+ "extract": "Gkuthaarn, also rendered Kuthant, Kutanda and other variant spellings, is an extinct Paman language of the Cape York Peninsula, Queensland, Australia. It also known as Karundi/Garandi, but the Garandi language may be a separate dialect.",
+ "url": "https://en.wikipedia.org/wiki/Gkuthaarn_language",
+ "qid": "Q6448417",
+ "p31": [
+  "Q34770",
+  "Q45762",
+  "Q38058796"
+ ],
+ "capitals": []
+}

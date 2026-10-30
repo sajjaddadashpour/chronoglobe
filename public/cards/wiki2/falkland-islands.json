@@ -1,0 +1,17 @@
+{
+ "name": "Falkland Islands",
+ "found": true,
+ "title": "Falkland Islands",
+ "description": "Group of islands in the South Atlantic",
+ "extract": "The Falkland Islands, commonly referred to as the Falklands, is an archipelago in the South Atlantic Ocean on the Patagonian Shelf. The principal islands are about 300\u00a0mi (500\u00a0km) east of South America's southern Patagonian coast and 752\u00a0mi (1,210\u00a0km) from Cape Dubouzet at the northern tip of the Antarctic Peninsula, at a latitude of about 52\u00b0S. The archipelago, with an area of 4,700\u00a0sq\u00a0mi (12,000\u00a0km2), comprises East Falkland, West Falkland, and 776 smaller islands.",
+ "url": "https://en.wikipedia.org/wiki/Falkland_Islands",
+ "qid": "Q9648",
+ "p31": [
+  "Q46395",
+  "Q1351282",
+  "Q15239622"
+ ],
+ "capitals": [
+  "Stanley"
+ ]
+}

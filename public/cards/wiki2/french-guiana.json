@@ -1,0 +1,16 @@
+{
+ "name": "French Guiana",
+ "found": true,
+ "title": "French Guiana",
+ "description": "Overseas department of France",
+ "extract": "French Guiana, also known by its French name Guyane or Guyane fran\u00e7aise, is an overseas department and region of France located on the northern coast of South America in the Guianas and the West Indies. Bordered by Suriname to the west and Brazil to the east and south, French Guiana covers a total area of 84,000\u00a0km2 (32,000\u00a0sq\u00a0mi) and a land area of 83,534\u00a0km2 (32,253\u00a0sq\u00a0mi). As of January 2026, it is home to 298,554 people.",
+ "url": "https://en.wikipedia.org/wiki/French_Guiana",
+ "qid": "Q3769",
+ "p31": [
+  "Q202216",
+  "Q36784"
+ ],
+ "capitals": [
+  "Cayenne"
+ ]
+}

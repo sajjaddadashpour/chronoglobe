@@ -1,0 +1,23 @@
+{
+ "name": "Waldeck",
+ "found": true,
+ "title": "Principality of Waldeck and Pyrmont",
+ "description": "Principality in the Holy Roman Empire and Germany",
+ "extract": "The County of Waldeck was a state of the Holy Roman Empire and its successors from the late 12th century until 1929. In 1349 the county gained Imperial immediacy and in 1712 was raised to the rank of principality. After the dissolution of the Holy Roman Empire in 1806 it was a constituent state of its successors: the Confederation of the Rhine, the German Confederation, the North German Confederation, and the German Empire.",
+ "url": "https://en.wikipedia.org/wiki/Principality_of_Waldeck_and_Pyrmont",
+ "qid": "Q165763",
+ "p31": [
+  "Q353344",
+  "Q208500",
+  "Q6256",
+  "Q836915",
+  "Q26830017",
+  "Q26879769",
+  "Q113136497",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Waldeck",
+  "Bad Arolsen"
+ ]
+}

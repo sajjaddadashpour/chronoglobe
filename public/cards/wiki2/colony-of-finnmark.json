@@ -1,0 +1,17 @@
+{
+ "name": "Colony of Finnmark",
+ "found": true,
+ "title": "Finnmark",
+ "description": "County in Northern Norway",
+ "extract": "Finnmark is a county in northern Norway. By land, it borders Troms county to the west, Finland's Lapland region to the south, and Russia's Murmansk Oblast to the east, and by water, the Norwegian Sea to the northwest, and the Barents Sea to the north and northeast.",
+ "url": "https://en.wikipedia.org/wiki/Finnmark",
+ "qid": "Q50632",
+ "p31": [
+  "Q192299",
+  "Q83640434",
+  "Q192299"
+ ],
+ "capitals": [
+  "Vads\u00f8"
+ ]
+}

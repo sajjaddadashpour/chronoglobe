@@ -1,0 +1,16 @@
+{
+ "name": "Qataban",
+ "found": true,
+ "title": "Qataban",
+ "description": "Ancient Yemeni kingdom",
+ "extract": "Qataban was an ancient Yemenite kingdom in South Arabia that existed from the early 1st millennium BCE to the late 1st or 2nd centuries CE.",
+ "url": "https://en.wikipedia.org/wiki/Qataban",
+ "qid": "Q748595",
+ "p31": [
+  "Q1250464",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Timna"
+ ]
+}

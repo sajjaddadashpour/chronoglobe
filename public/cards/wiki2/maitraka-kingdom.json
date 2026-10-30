@@ -1,0 +1,16 @@
+{
+ "name": "Maitraka Kingdom",
+ "found": true,
+ "title": "Maitraka dynasty",
+ "description": "Dynasty that ruled western India from c. 475 to 767",
+ "extract": "The Maitraka dynasty ruled the Kingdom of Valabhi in western India from approximately 475 to 776 from their capital at Vallabhi. With the sole exception of Dharapa\u1e6d\u1e6da, who is associated with sun-worship, they were followers of Shaivism.",
+ "url": "https://en.wikipedia.org/wiki/Maitraka_dynasty",
+ "qid": "Q6737189",
+ "p31": [
+  "Q164950",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Vallabhi"
+ ]
+}

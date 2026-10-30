@@ -1,0 +1,14 @@
+{
+ "name": "Narva",
+ "found": true,
+ "title": "Narva",
+ "description": "City in Estonia",
+ "extract": "Narva is a city and municipality in Estonia. It is located in Ida-Viru County, at the eastern extreme point of Estonia, on the west bank of the Narva river, which forms the Estonia\u2013Russia international border. As of 1 January 2026, the population of Narva was approximately 51,411, according to data compiled by national statistical bureaus in the Baltic region. Narva is Estonia's third-largest city after Tallinn and Tartu.",
+ "url": "https://en.wikipedia.org/wiki/Narva",
+ "qid": "Q102158",
+ "p31": [
+  "Q11881845",
+  "Q902814"
+ ],
+ "capitals": []
+}

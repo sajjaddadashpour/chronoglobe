@@ -1,0 +1,13 @@
+{
+ "name": "Baden",
+ "found": true,
+ "title": "Baden",
+ "description": "Historical territory in South Germany and North Switzerland",
+ "extract": "Baden is a historical territory in southwestern Germany. In earlier times, it was considered to be on both sides of the Upper Rhine, but since the Napoleonic Wars, it has been considered only east of the Rhine.",
+ "url": "https://en.wikipedia.org/wiki/Baden",
+ "qid": "Q6877935",
+ "p31": [
+  "Q82794"
+ ],
+ "capitals": []
+}

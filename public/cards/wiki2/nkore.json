@@ -1,0 +1,15 @@
+{
+ "name": "Nkore",
+ "found": true,
+ "title": "Ankole",
+ "description": "Former Bantu kingdom in south-western Uganda",
+ "extract": "Ankole was a traditional Bantu kingdom in Uganda and lasted from the 15th century until 1967. The kingdom was located in south-western Uganda, east of Lake Edward.",
+ "url": "https://en.wikipedia.org/wiki/Ankole",
+ "qid": "Q538636",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Mbarara City"
+ ]
+}

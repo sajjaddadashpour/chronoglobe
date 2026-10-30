@@ -1,0 +1,12 @@
+{
+ "name": "Oman",
+ "found": true,
+ "title": "Oman",
+ "description": "Country in West Asia",
+ "extract": "Oman, officially the Sultanate of Oman, is a country in the southeastern Arabian Peninsula in West Asia. It shares land borders with Saudi Arabia, the United Arab Emirates, and Yemen, and maritime borders with Iran and Pakistan. Its coastline extends along the Arabian Sea to the southeast and the Gulf of Oman to the northeast.",
+ "url": "https://en.wikipedia.org/wiki/Oman",
+ "qid": "Q842",
+ "capitals": [
+  "Muscat"
+ ]
+}

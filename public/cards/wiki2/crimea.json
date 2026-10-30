@@ -1,0 +1,14 @@
+{
+ "name": "Crimea",
+ "found": true,
+ "title": "Crimea",
+ "description": "Peninsula in Europe",
+ "extract": "Crimea is a peninsula in Eastern Europe, on the northern coast of the Black Sea, almost entirely surrounded by the Black Sea and the smaller Sea of Azov. The Isthmus of Perekop connects the peninsula to Kherson Oblast in mainland Ukraine. To the east, the Crimean Bridge, constructed in 2018, spans the Strait of Kerch, linking the peninsula with Krasnodar Krai in Russia.",
+ "url": "https://en.wikipedia.org/wiki/Crimea",
+ "qid": "Q7835",
+ "p31": [
+  "Q34763",
+  "Q15239622"
+ ],
+ "capitals": []
+}

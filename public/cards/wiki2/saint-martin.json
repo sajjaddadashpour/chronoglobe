@@ -1,0 +1,13 @@
+{
+ "name": "Saint Martin",
+ "found": true,
+ "title": "Saint Martin (island)",
+ "description": "Small island in the Caribbean",
+ "extract": "Saint Martin is an island in Leeward Islands of the Lesser Antilles in the northeastern Caribbean, approximately 300\u00a0km (190\u00a0mi) east of Puerto Rico. The 87\u00a0km2 (34\u00a0mi2) island has been divided since 1648 roughly 60:40 between France and the Kingdom of the Netherlands, but the Dutch part is more populated than the French. The northern French part comprises the Collectivity of Saint Martin and is an overseas collectivity of France.",
+ "url": "https://en.wikipedia.org/wiki/Saint_Martin_(island)",
+ "qid": "Q25596",
+ "p31": [
+  "Q23442"
+ ],
+ "capitals": []
+}

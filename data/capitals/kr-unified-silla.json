@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "kr-unified-silla",
+ "label": "Unified Silla",
+ "records": [
+  {
+   "name": "Gyeongju",
+   "start": 668,
+   "end": 935,
+   "source_url": "https://en.wikipedia.org/wiki/Gyeongju",
+   "source_name": "Wikipedia: Gyeongju",
+   "confidence": "curated-verified"
+  }
+ ]
+}

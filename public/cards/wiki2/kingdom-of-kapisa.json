@@ -1,0 +1,16 @@
+{
+ "name": "Kingdom of Kapisa",
+ "found": true,
+ "title": "Kingdom of Kapisa",
+ "description": "Ancient kingdom in modern-day Afghanistan",
+ "extract": "The Kingdom of Kapisa, appearing in contemporary Chinese sources as Caoguo and Jibin, was a state located in what is now Afghanistan during the late 1st millennium. Its capital was the city of Kapisa. The kingdom stretched from the Hindu Kush in the north to Bamiyan and Kandahar in the south and west, out as far as the modern Jalalabad District in the east.",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kapisa",
+ "qid": "Q6412614",
+ "p31": [
+  "Q3024240",
+  "Q1250464"
+ ],
+ "capitals": [
+  "Kapisi"
+ ]
+}

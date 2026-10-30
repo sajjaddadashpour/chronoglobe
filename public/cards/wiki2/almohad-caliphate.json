@@ -1,0 +1,17 @@
+{
+ "name": "Almohad Caliphate",
+ "found": true,
+ "title": "Almohad Caliphate",
+ "description": "1121\u20131269 Berber empire in North Africa and Iberia",
+ "extract": "The Almohad Caliphate or Almohad Empire was a North African Muslim empire ruled by a Berber dynasty from 1130 to 1269, which at its height controlled much of the Maghreb and the Iberian Peninsula (al-Andalus). The Spanish name \"Almohads\" derives from the Arabic al-Muwa\u1e25\u1e25id\u016bn, \"those who espouse Oneness\", reflecting the dynasty's emphasis on divine unity and its protest against what it regarded as the lax character of prevailing Islam, particularly under the Almoravids.",
+ "url": "https://en.wikipedia.org/wiki/Almohad_Caliphate",
+ "qid": "Q199688",
+ "p31": [
+  "Q131401",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Tinmel",
+  "Marrakech"
+ ]
+}

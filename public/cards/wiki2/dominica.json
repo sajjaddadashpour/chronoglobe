@@ -1,0 +1,17 @@
+{
+ "name": "Dominica",
+ "found": true,
+ "title": "Dominica",
+ "description": "Country in the Caribbean",
+ "extract": "Dominica officially the Commonwealth of Dominica, is an island country in the Caribbean. It is part of the Windward Islands chain in the Lesser Antilles archipelago in the Caribbean Sea. The capital, Roseau, is located on the western side of the island. Dominica's closest neighbours are two constituent territories of the European Union, both overseas departments of France: Guadeloupe to the northwest and Martinique to the south-southeast.",
+ "url": "https://en.wikipedia.org/wiki/Dominica",
+ "qid": "Q784",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q6256"
+ ],
+ "capitals": [
+  "Roseau"
+ ]
+}

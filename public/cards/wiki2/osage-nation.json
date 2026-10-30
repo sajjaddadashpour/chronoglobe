@@ -1,0 +1,13 @@
+{
+ "name": "Osage Nation",
+ "found": true,
+ "title": "Osage Nation",
+ "description": "Native American tribe in Oklahoma",
+ "extract": "The Osage Nation is a federally recognized Native American tribe in Oklahoma.",
+ "url": "https://en.wikipedia.org/wiki/Osage_Nation",
+ "qid": "Q947650",
+ "p31": [
+  "Q7840353"
+ ],
+ "capitals": []
+}

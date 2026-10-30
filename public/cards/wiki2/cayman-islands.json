@@ -1,0 +1,16 @@
+{
+ "name": "Cayman Islands",
+ "found": true,
+ "title": "Cayman Islands",
+ "description": "British Overseas Territory in the Caribbean",
+ "extract": "The Cayman Islands is a self-governing British Overseas Territory in the western Caribbean. With a population of over 90,000, it is the most populated of all the British Overseas Territories. The 264-square-kilometre (102-square-mile) territory comprises the three islands of Grand Cayman, Cayman Brac and Little Cayman, which are located south of Cuba and north-east of Honduras, between Jamaica and Mexico's Yucat\u00e1n Peninsula.",
+ "url": "https://en.wikipedia.org/wiki/Cayman_Islands",
+ "qid": "Q5785",
+ "p31": [
+  "Q46395",
+  "Q1402592"
+ ],
+ "capitals": [
+  "George Town"
+ ]
+}

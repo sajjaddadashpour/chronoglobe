@@ -1,0 +1,15 @@
+{
+ "name": "Ghana Empire",
+ "found": true,
+ "title": "Ghana Empire",
+ "description": "Empire in West Africa from c. 200s to c. 1200s",
+ "extract": "The Ghana Empire, also known as simply Ghana, Ghanata, or Wagadu, was an ancient western-Sahelian empire based in the modern-day southeast of Mauritania and western Mali.",
+ "url": "https://en.wikipedia.org/wiki/Ghana_Empire",
+ "qid": "Q206789",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Koumbi Saleh"
+ ]
+}

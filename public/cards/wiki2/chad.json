@@ -1,0 +1,17 @@
+{
+ "name": "Chad",
+ "found": true,
+ "title": "Chad",
+ "description": "Country in Central Africa",
+ "extract": "Chad, officially the Republic of Chad, is a landlocked country in Central Africa. It is bordered by Libya to the north, Sudan to the east, the Central African Republic to the south, Cameroon to the southwest, Nigeria to the southwest, and Niger to the west. Chad has a population of 20\u00a0million, of which 1.6\u00a0million live in the capital and largest city of N'Djamena.",
+ "url": "https://en.wikipedia.org/wiki/Chad",
+ "qid": "Q657",
+ "p31": [
+  "Q3624078",
+  "Q123480",
+  "Q6256"
+ ],
+ "capitals": [
+  "N'Djamena"
+ ]
+}

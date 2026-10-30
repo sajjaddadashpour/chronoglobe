@@ -1,0 +1,18 @@
+{
+ "name": "Madagascar",
+ "found": true,
+ "title": "Madagascar",
+ "description": "African island country in the Indian Ocean",
+ "extract": "Madagascar, officially the Republic of Madagascar, is an island country in the Indian Ocean that includes the island of Madagascar and numerous smaller peripheral islands. Lying off the southeastern coast of Africa, it is the world's fourth-largest island, the second-largest island country, and the 46th-largest country overall. Its capital and largest city is Antananarivo.",
+ "url": "https://en.wikipedia.org/wiki/Madagascar",
+ "qid": "Q1019",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q179164",
+  "Q6256"
+ ],
+ "capitals": [
+  "Antananarivo"
+ ]
+}

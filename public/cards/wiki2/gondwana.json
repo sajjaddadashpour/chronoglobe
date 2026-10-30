@@ -1,0 +1,14 @@
+{
+ "name": "Gondwana",
+ "found": true,
+ "title": "Gondwana",
+ "description": "Neoproterozoic to Cretaceous landmass",
+ "extract": "Gondwana ( gon-DWAHN-\u0259; Sanskrit: \u0917\u094b\u0923\u094d\u0921\u0935\u0928, romanized:\u00a0G\u014d\u1e47\u1e0davana, lit. 'forest of the Gonds', pronounced [go\u02d0\u0273\u0256\u0250\u028b\u0250n\u0250], commonly called Gondwanaland, was a supercontinent. The remnants of Gondwana make up around two-thirds of today's continental area, including South America, Africa, Antarctica, Australia, Zealandia, Arabia, and the Indian subcontinent.",
+ "url": "https://en.wikipedia.org/wiki/Gondwana",
+ "qid": "Q80583",
+ "p31": [
+  "Q55833",
+  "Q2284298"
+ ],
+ "capitals": []
+}

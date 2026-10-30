@@ -1,0 +1,18 @@
+{
+ "name": "Iceland",
+ "found": true,
+ "title": "Iceland",
+ "description": "Island country in the Atlantic Ocean",
+ "extract": "Iceland is a Nordic island country between the Arctic Ocean and the North Atlantic Ocean, located on the Mid-Atlantic Ridge between Europe and North America. It is Europe's westernmost and most sparsely populated country. Its capital and largest city is Reykjav\u00edk, which is home to about 35% of the country's roughly 395,000 residents. The official language of the country is Icelandic.",
+ "url": "https://en.wikipedia.org/wiki/Iceland",
+ "qid": "Q189",
+ "p31": [
+  "Q112099",
+  "Q3624078",
+  "Q6256",
+  "Q140892892"
+ ],
+ "capitals": [
+  "Reykjav\u00edk"
+ ]
+}

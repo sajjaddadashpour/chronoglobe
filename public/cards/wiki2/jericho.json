@@ -1,0 +1,14 @@
+{
+ "name": "Jericho",
+ "found": true,
+ "title": "Jericho",
+ "description": "Palestinian city in the West Bank",
+ "extract": "Jericho is a city in the West Bank, Palestine, and the capital of the Jericho Governorate. The city is located in the Jordan Valley, with the Jordan River to the east and Jerusalem to the west.",
+ "url": "https://en.wikipedia.org/wiki/Jericho",
+ "qid": "Q5687",
+ "p31": [
+  "Q515",
+  "Q755017"
+ ],
+ "capitals": []
+}

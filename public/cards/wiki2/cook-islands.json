@@ -1,0 +1,17 @@
+{
+ "name": "Cook Islands",
+ "found": true,
+ "title": "Cook Islands",
+ "description": "Country in the South Pacific Ocean",
+ "extract": "The Cook Islands is an island country in Polynesia, part of Oceania, in the South Pacific Ocean. While self-governing, the country is in free association with New Zealand. It consists of 15 islands whose total land area is approximately 236.7 square kilometres (91\u00a0sq\u00a0mi). The Cook Islands Exclusive Economic Zone (EEZ) covers 1,960,027 square kilometres (756,771\u00a0sq\u00a0mi) of ocean. The capital is Avarua, located on the island of Rarotonga.",
+ "url": "https://en.wikipedia.org/wiki/Cook_Islands",
+ "qid": "Q26988",
+ "p31": [
+  "Q1138279",
+  "Q112099",
+  "Q6256"
+ ],
+ "capitals": [
+  "Avarua"
+ ]
+}

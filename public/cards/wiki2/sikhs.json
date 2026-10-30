@@ -1,0 +1,13 @@
+{
+ "name": "Sikhs",
+ "found": true,
+ "title": "Sikhs",
+ "description": "Religious group",
+ "extract": "Sikhs are followers of Sikhism, a religion that originated in the late 15th century in the Punjab region of the Indian subcontinent, based on the teachings of Guru Nanak. The term Sikh has its origin in the Sanskrit word \u015bi\u1e63ya, meaning 'seeker', 'disciple' or 'student'.",
+ "url": "https://en.wikipedia.org/wiki/Sikhs",
+ "qid": "Q582779",
+ "p31": [
+  "Q11197007"
+ ],
+ "capitals": []
+}

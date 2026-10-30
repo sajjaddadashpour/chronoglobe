@@ -1,0 +1,16 @@
+{
+ "name": "Chandellas",
+ "found": true,
+ "title": "Chandela Empire",
+ "description": "Late medieval Hindu dynasty of India (831\u20131315)",
+ "extract": "The Chandela Empire was an Indian dynasty in Central India. The Chandelas ruled much of the Bundelkhand region between the 9th and the 13th centuries. They belonged to the Chandel clan of the Rajputs.",
+ "url": "https://en.wikipedia.org/wiki/Chandela_Empire",
+ "qid": "Q2039087",
+ "p31": [
+  "Q164950",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Khajuraho"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Point Peninsula",
+ "found": true,
+ "title": "Hut Point Peninsula",
+ "description": "Landform on Ross Island, Antarctica",
+ "extract": "Hut Point Peninsula is a long, narrow peninsula from 2 to 3 nautical miles wide and 15 nautical miles long, projecting south-west from the slopes of Mount Erebus on Ross Island, Antarctica. McMurdo Station (US) and Scott Base (NZ) are Antarctic research stations located on the Hut Point Peninsula.",
+ "url": "https://en.wikipedia.org/wiki/Hut_Point_Peninsula",
+ "qid": "Q1372609",
+ "p31": [
+  "Q34763"
+ ],
+ "capitals": []
+}

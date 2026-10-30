@@ -1,0 +1,15 @@
+{
+ "name": "Austrian Netherlands",
+ "found": true,
+ "title": "Austrian Netherlands",
+ "description": "Austrian territory (1714\u20131797)",
+ "extract": "The Austrian Netherlands were the territory of the Burgundian Circle of the Holy Roman Empire between 1714 and 1797. The period began with the acquisition by the Austrian Habsburg monarchy of the former Spanish Netherlands under the Treaty of Rastatt in 1714. It lasted until Revolutionary France annexed the territory after the Battle of Sprimont in 1794 and the Peace of Basel in 1795. Austria relinquished its claim on the province in 1797 through the Treaty of Campo Formio.",
+ "url": "https://en.wikipedia.org/wiki/Austrian_Netherlands",
+ "qid": "Q700283",
+ "p31": [
+  "Q26830017"
+ ],
+ "capitals": [
+  "Coop of Brussels"
+ ]
+}

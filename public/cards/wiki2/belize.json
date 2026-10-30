@@ -1,0 +1,17 @@
+{
+ "name": "Belize",
+ "found": true,
+ "title": "Belize",
+ "description": "Country in Central America",
+ "extract": "Belize is a country on the north-eastern coast of Central America. It is bordered by Mexico to the north, the Caribbean Sea to the east, and Guatemala to the west and south. It also shares a maritime boundary with Honduras to the southeast. Part of the Caribbean region, Belize is a member of the Caribbean Community (CARICOM) and the Commonwealth Caribbean, the historical British West Indies.",
+ "url": "https://en.wikipedia.org/wiki/Belize",
+ "qid": "Q242",
+ "p31": [
+  "Q202686",
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Belmopan"
+ ]
+}

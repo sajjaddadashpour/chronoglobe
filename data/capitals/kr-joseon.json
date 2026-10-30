@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "kr-joseon",
+ "label": "Joseon",
+ "records": [
+  {
+   "name": "Gaegyeong (Kaesong)",
+   "start": 1392,
+   "end": 1394,
+   "source_url": "https://en.wikipedia.org/wiki/Kaesong",
+   "source_name": "Wikipedia: Kaesong",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Hanseong (Seoul)",
+   "start": 1394,
+   "end": 1897,
+   "source_url": "https://en.wikipedia.org/wiki/Hanseong",
+   "source_name": "Wikipedia: Hanseong",
+   "confidence": "curated-verified"
+  }
+ ]
+}

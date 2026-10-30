@@ -1,0 +1,14 @@
+{
+ "name": "Maori",
+ "found": true,
+ "title": "M\u0101ori people",
+ "description": "Indigenous Polynesian people of New Zealand",
+ "extract": "M\u0101ori are the indigenous Polynesian people of mainland New Zealand. M\u0101ori are descended from East Polynesian settlers who arrived in New Zealand in several waves of canoe voyages between roughly 1320 and 1350. Over several centuries in isolation, these settlers developed a distinct culture, whose language, mythology, crafts, and performing arts evolved independently from those of other eastern Polynesian cultures.",
+ "url": "https://en.wikipedia.org/wiki/M%C4%81ori_people",
+ "qid": "Q6122670",
+ "p31": [
+  "Q103817",
+  "Q41710"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,16 @@
+{
+ "name": "W\u00fcrttemberg",
+ "found": true,
+ "title": "W\u00fcrttemberg",
+ "description": "Historical German territory",
+ "extract": "W\u00fcrttemberg is a historical German territory roughly corresponding to the cultural and linguistic region of Swabia. The main town of the region is Stuttgart.",
+ "url": "https://en.wikipedia.org/wiki/W%C3%BCrttemberg",
+ "qid": "Q159626",
+ "p31": [
+  "Q26830017",
+  "Q1620908"
+ ],
+ "capitals": [
+  "Stuttgart"
+ ]
+}

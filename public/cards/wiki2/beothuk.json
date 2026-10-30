@@ -1,0 +1,13 @@
+{
+ "name": "Beothuk",
+ "found": true,
+ "title": "Beothuk",
+ "description": "Historical Indigenous people of Newfoundland",
+ "extract": "The Beothuk were a group of Indigenous people who lived on the island of Newfoundland. They were declared extinct in 1829.",
+ "url": "https://en.wikipedia.org/wiki/Beothuk",
+ "qid": "Q661423",
+ "p31": [
+  "Q41710"
+ ],
+ "capitals": []
+}

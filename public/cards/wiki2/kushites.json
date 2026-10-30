@@ -1,0 +1,17 @@
+{
+ "name": "Kushites",
+ "found": true,
+ "title": "Kingdom of Kush",
+ "description": "Ancient kingdom in Nubia, Africa",
+ "extract": "The Kingdom of Kush, also known as the Kushite Empire, or simply Kush, was an ancient kingdom in Nubia, centered along the Nile Valley in what is now northern Sudan and southern Egypt.",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kush",
+ "qid": "Q241790",
+ "p31": [
+  "Q417175",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Napata",
+  "Mero\u00eb"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Tokugawa shogunate",
+ "found": true,
+ "title": "Tokugawa shogunate",
+ "description": "Military government of Japan (1603\u20131868)",
+ "extract": "The Tokugawa shogunate, also known as the Edo shogunate, was the military government of Japan during the Edo period from 1603 to 1868.",
+ "url": "https://en.wikipedia.org/wiki/Tokugawa_shogunate",
+ "qid": "Q205662",
+ "p31": [
+  "Q1074150",
+  "Q3024240",
+  "Q327333"
+ ],
+ "capitals": [
+  "Edo"
+ ]
+}

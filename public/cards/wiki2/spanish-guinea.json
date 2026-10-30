@@ -1,0 +1,15 @@
+{
+ "name": "Spanish Guinea",
+ "found": true,
+ "title": "Spanish Guinea",
+ "description": "Former Spanish colony in West Africa",
+ "extract": "Spanish Guinea was a set of insular and continental territories controlled by Spain from 1778 in the Gulf of Guinea and on the Bight of Bonny, in Central Africa. It gained independence in 1968 as Equatorial Guinea.",
+ "url": "https://en.wikipedia.org/wiki/Spanish_Guinea",
+ "qid": "Q1232509",
+ "p31": [
+  "Q133156"
+ ],
+ "capitals": [
+  "Malabo"
+ ]
+}

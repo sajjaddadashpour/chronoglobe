@@ -1,0 +1,15 @@
+{
+ "name": "Sardinia",
+ "found": true,
+ "title": "Sardinia",
+ "description": "Island in the Mediterranean and region of Italy",
+ "extract": "Sardinia, officially the Autonomous Region of Sardinia, is the second largest island in the Mediterranean Sea after Sicily, and one of the twenty regions of Italy. It is located 200 kilometres west of the Italian Peninsula, 200\u00a0km (110\u00a0nmi) north of Tunisia, and 16.5\u00a0km (9\u00a0nmi) south of the French island of Corsica. Sardinia is one of five Italian regions with statutory domestic autonomy. It is divided into six provinces and two metropolitan cities.",
+ "url": "https://en.wikipedia.org/wiki/Sardinia",
+ "qid": "Q1462",
+ "p31": [
+  "Q1710033"
+ ],
+ "capitals": [
+  "Cagliari"
+ ]
+}

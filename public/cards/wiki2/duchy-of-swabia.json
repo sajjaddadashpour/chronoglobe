@@ -1,0 +1,14 @@
+{
+ "name": "Duchy of Swabia",
+ "found": true,
+ "title": "Duchy of Swabia",
+ "description": "Part of Holy Roman Empire, East Francia",
+ "extract": "The Duchy of Swabia was one of the five stem duchies of the medieval German Kingdom. It arose in the 10th century in the southwestern area that had been settled by Alemanni tribes in Late Antiquity.",
+ "url": "https://en.wikipedia.org/wiki/Duchy_of_Swabia",
+ "qid": "Q693980",
+ "p31": [
+  "Q3024240",
+  "Q154547"
+ ],
+ "capitals": []
+}

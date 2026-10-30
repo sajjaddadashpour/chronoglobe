@@ -1,0 +1,18 @@
+{
+ "name": "Somaliland",
+ "found": true,
+ "title": "Somaliland",
+ "description": "Partially recognised state in the Horn of Africa",
+ "extract": "Somaliland, officially the Republic of Somaliland, is a partially recognised state in the Horn of Africa. It is located on the southern coast of the Gulf of Aden and bordered by Djibouti to the northwest, Ethiopia to the south and west, and Somalia to the east. Its claimed territory has an area of 176,120 square kilometres (68,000\u00a0sq\u00a0mi), with approximately 6.2\u00a0million people as of 2024. The capital and largest city is Hargeisa.",
+ "url": "https://en.wikipedia.org/wiki/Somaliland",
+ "qid": "Q34754",
+ "p31": [
+  "Q10711424",
+  "Q7270",
+  "Q6256",
+  "Q1179466"
+ ],
+ "capitals": [
+  "Hargeisa"
+ ]
+}

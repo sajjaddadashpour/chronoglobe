@@ -1,0 +1,14 @@
+{
+ "name": "Lake Vygozero",
+ "found": true,
+ "title": "Lake Vygozero",
+ "description": "Lake in Karelia, Russia",
+ "extract": "Lake Vygozero is a large freshwater lake in the Republic of Karelia, in the northwestern part of Russia. It has an area of 1,250\u00a0km2 (480\u00a0sq\u00a0mi), and is part of the Vyg drainage in the White Sea basin.",
+ "url": "https://en.wikipedia.org/wiki/Lake_Vygozero",
+ "qid": "Q1315765",
+ "p31": [
+  "Q23397",
+  "Q131681"
+ ],
+ "capitals": []
+}

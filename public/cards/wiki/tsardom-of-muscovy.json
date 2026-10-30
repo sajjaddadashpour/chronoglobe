@@ -1,0 +1,13 @@
+{
+ "name": "Tsardom of Muscovy",
+ "found": true,
+ "title": "Tsardom of Russia",
+ "description": "Russian state from 1547 to 1721",
+ "extract": "The Tsardom of Russia, also known as the Tsardom of Moscow, was the centralized Russian state from the assumption of the title of tsar by Ivan IV in 1547 until the foundation of the Russian Empire by Peter the Great in 1721. It is generally regarded as the first phase of Tsarist Russia.",
+ "url": "https://en.wikipedia.org/wiki/Tsardom_of_Russia",
+ "qid": "Q186096",
+ "capitals": [
+  "Moscow",
+  "Saint Petersburg"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "New France",
+ "found": true,
+ "title": "New France",
+ "description": "Area colonized by France in North America",
+ "extract": "New France was the territory colonized by France in mainland North America, beginning with the exploration of the Gulf of Saint Lawrence by Jacques Cartier in 1534 and ending with the cession of New France to Great Britain and Spain in 1763 under the Treaty of Paris.",
+ "url": "https://en.wikipedia.org/wiki/New_France",
+ "qid": "Q170604",
+ "p31": [
+  "Q133156",
+  "Q12356456"
+ ],
+ "capitals": [
+  "Quebec City"
+ ]
+}

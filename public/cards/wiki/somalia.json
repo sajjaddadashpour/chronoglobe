@@ -1,0 +1,12 @@
+{
+ "name": "Somalia",
+ "found": true,
+ "title": "Somalia",
+ "description": "Country in East Africa",
+ "extract": "Somalia, officially the Federal Republic of Somalia, is the easternmost country in continental Africa. Stretching across the Horn of Africa, it borders Ethiopia to the west, Djibouti to the northwest, Kenya to the southwest, the Gulf of Aden to the north, and the Indian Ocean to the east. Somalia has the longest coastline on Africa's mainland. Somalia has an estimated population over 19 million, of which 2.7 million live in the capital and largest city, Mogadishu.",
+ "url": "https://en.wikipedia.org/wiki/Somalia",
+ "qid": "Q1045",
+ "capitals": [
+  "Mogadishu"
+ ]
+}

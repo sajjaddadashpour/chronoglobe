@@ -1,0 +1,16 @@
+{
+ "name": "Muscat and Oman",
+ "found": true,
+ "title": "Muscat and Oman",
+ "description": "Arabian state from 1856 to 1970",
+ "extract": "Muscat and Oman, officially known as the Sultanate of Muscat and Oman, also known briefly as the State of Muscat and Oman during the rule of Taimur bin Faisal, was a state that was under de facto British protection which existed in the second half of the 19th century and 20th century. It encompassed the present-day Sultanate of Oman and parts of present-day United Arab Emirates and Pakistan.",
+ "url": "https://en.wikipedia.org/wiki/Muscat_and_Oman",
+ "qid": "Q157734",
+ "p31": [
+  "Q3024240",
+  "Q12759805",
+  "Q21479969",
+  "Q6256"
+ ],
+ "capitals": []
+}

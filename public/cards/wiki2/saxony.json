@@ -1,0 +1,15 @@
+{
+ "name": "Saxony",
+ "found": true,
+ "title": "Saxony",
+ "description": "State in Germany",
+ "extract": "Saxony, officially the Free State of Saxony, is a landlocked state of Germany, bordering the states of Brandenburg, Saxony-Anhalt, Thuringia, and Bavaria, as well as the countries of the Czechia and Poland. Its capital is Dresden, and its largest city is Leipzig. Saxony is the tenth largest of Germany's sixteen states, with an area of 18,450 square kilometres (7,124\u00a0sq\u00a0mi), and the seventh most populous, with more than 4\u00a0million inhabitants.",
+ "url": "https://en.wikipedia.org/wiki/Saxony",
+ "qid": "Q1202",
+ "p31": [
+  "Q1221156"
+ ],
+ "capitals": [
+  "Dresden"
+ ]
+}

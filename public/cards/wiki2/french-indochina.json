@@ -1,0 +1,18 @@
+{
+ "name": "French Indochina",
+ "found": true,
+ "title": "French Indochina",
+ "description": "1887\u20131954 French territories in Southeast Asia",
+ "extract": "French Indochina, officially known as the Indochinese Union and after 1941 as the Indochinese Federation, was a group of French-dependent territories in Southeast Asia from 1887 to 1954. It was initially a federation of French colonies (1887\u20131949), later a confederation of French associated states (1949\u20131954). It comprised Cambodia, Laos, Guangzhouwan of China (1898\u20131945), and the Vietnamese regions of Tonkin, Annam and Cochinchina.",
+ "url": "https://en.wikipedia.org/wiki/French_Indochina",
+ "qid": "Q185682",
+ "p31": [
+  "Q43702",
+  "Q3024240",
+  "Q133156"
+ ],
+ "capitals": [
+  "Saigon",
+  "Hanoi"
+ ]
+}

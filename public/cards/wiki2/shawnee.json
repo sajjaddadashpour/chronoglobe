@@ -1,0 +1,15 @@
+{
+ "name": "Shawnee",
+ "found": true,
+ "title": "Shawnee",
+ "description": "Indigenous peoples of the Midwestern United States",
+ "extract": "The Shawnee are a Native American people of the Northeastern Woodlands. Their language, Shawnee, is an Algonquian language.",
+ "url": "https://en.wikipedia.org/wiki/Shawnee",
+ "qid": "Q253436",
+ "p31": [
+  "Q3117863",
+  "Q41710",
+  "Q7840353"
+ ],
+ "capitals": []
+}

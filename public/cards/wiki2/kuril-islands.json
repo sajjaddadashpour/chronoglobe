@@ -1,0 +1,14 @@
+{
+ "name": "Kuril Islands",
+ "found": true,
+ "title": "Kuril Islands",
+ "description": "Island chain in Northeast Asia",
+ "extract": "The Kuril Islands or Kurile Islands are a volcanic archipelago administered as part of Sakhalin Oblast in the Russian Far East. The islands stretch approximately 1,300\u00a0km (810\u00a0mi) northeast from Hokkaido in Japan to Kamchatka Peninsula in Russia, separating the Sea of Okhotsk from the north Pacific Ocean. There are 56 islands and many minor islets. The Kuril Islands consist of the Greater Kuril Chain and, at the southwest end, the parallel Lesser Kuril Chain.",
+ "url": "https://en.wikipedia.org/wiki/Kuril_Islands",
+ "qid": "Q80389",
+ "p31": [
+  "Q33837",
+  "Q15239622"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Kansa",
+ "found": true,
+ "title": "Kaw people",
+ "description": "Federally recognized Native American tribe",
+ "extract": "The Kaw Nation, also known as the Kanza or Kansa, is a federally recognized Native American tribe in Oklahoma and parts of Kansas. The Kaw people historically lived in the central Midwestern United States. They have also been called the \"People of the South Wind\", \"People of Water\", Kansa, Kaza, Konza, Conza, Quans, Kosa, and Kasa. Their language is Kansa, classified as a Siouan-Catawban language.",
+ "url": "https://en.wikipedia.org/wiki/Kaw_people",
+ "qid": "Q1723904",
+ "p31": [
+  "Q12885585",
+  "Q133311",
+  "Q7840353"
+ ],
+ "capitals": []
+}

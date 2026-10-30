@@ -1,0 +1,15 @@
+{
+ "name": "Pasargadae",
+ "found": true,
+ "title": "Pasargadae",
+ "description": "Archaeological site in Fars province, Iran",
+ "extract": "Pasargadae was the capital of the Achaemenid Empire under Cyrus the Great, located just north of the town of Madar-e-Soleyman and about 90 kilometres (56\u00a0mi) to the northeast of the city of Shiraz. It is one of Iran's UNESCO World Heritage Sites. It is considered to be the location of the Tomb of Cyrus, a tomb previously attributed to Madar-e-Soleyman, the \"Mother of Solomon\".",
+ "url": "https://en.wikipedia.org/wiki/Pasargadae",
+ "qid": "Q230025",
+ "p31": [
+  "Q15661340",
+  "Q839954",
+  "Q2065736"
+ ],
+ "capitals": []
+}

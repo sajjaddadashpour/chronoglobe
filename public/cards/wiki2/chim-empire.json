@@ -1,0 +1,16 @@
+{
+ "name": "Chim\u00fa Empire",
+ "found": true,
+ "title": "Chimor",
+ "description": "Political grouping of the Chim\u00fa culture in early Peru",
+ "extract": "Chimor was the political grouping of the Chim\u00fa culture. The culture arose about 900 CE, succeeding the Moche culture, and was later conquered by the Inca emperor Topa Inca Yupanqui around 1470, fifty years before the arrival of the Spanish in the region. Chimor was the largest kingdom in the Late Intermediate Period, encompassing 1,000 kilometres of modern-day Peruvian coastline.",
+ "url": "https://en.wikipedia.org/wiki/Chimor",
+ "qid": "Q581741",
+ "p31": [
+  "Q3024240",
+  "Q465299"
+ ],
+ "capitals": [
+  "Chan Chan"
+ ]
+}

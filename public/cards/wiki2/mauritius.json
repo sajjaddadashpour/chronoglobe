@@ -1,0 +1,18 @@
+{
+ "name": "Mauritius",
+ "found": true,
+ "title": "Mauritius",
+ "description": "Island country in the Indian Ocean",
+ "extract": "Mauritius, officially the Republic of Mauritius, is an island country in the Indian Ocean, located about 1,100 nautical miles off the southeastern coast of Africa, east of Madagascar. It includes the main island, as well as Rodrigues, Agal\u00e9ga, and St. Brandon. The islands of Mauritius and Rodrigues, along with nearby R\u00e9union, are part of the Mascarene Islands. The main island of Mauritius, where the population is concentrated, hosts the capital and largest city, Port Louis.",
+ "url": "https://en.wikipedia.org/wiki/Mauritius",
+ "qid": "Q1027",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q11815167",
+  "Q6256"
+ ],
+ "capitals": [
+  "Port Louis"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Republic of Krak\u00f3w",
+ "found": true,
+ "title": "Free City of Cracow",
+ "description": "Polish city state (1815\u20131846)",
+ "extract": "The Free City of Cracow, also known as the Republic of Cracow, and officially the Free, Independent, and Strictly Neutral City of Cracow and its District, was a nominally independent city-state that existed from 1815 to 1846. It was established by the Congress of Vienna using territory from the former Duchy of Warsaw, which had been divided among the Russian, Prussian and Austrian empires after the Congress in 1815.",
+ "url": "https://en.wikipedia.org/wiki/Free_City_of_Cracow",
+ "qid": "Q501303",
+ "p31": [
+  "Q3024240",
+  "Q164142"
+ ],
+ "capitals": [
+  "Krak\u00f3w"
+ ]
+}

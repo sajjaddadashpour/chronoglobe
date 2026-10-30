@@ -1,0 +1,19 @@
+{
+ "name": "The Bahamas",
+ "found": true,
+ "title": "The Bahamas",
+ "description": "Country of islands in the Caribbean",
+ "extract": "The Bahamas, officially the Commonwealth of The Bahamas, is an archipelagic country in the Caribbean located within the Lucayan Archipelago in the Atlantic Ocean. The country comprises 700 islands, and more than 2,500 cays in the Atlantic Ocean, located north of Cuba and north-west of the island of Hispaniola and the Turks and Caicos Islands, southeast of the US state of Florida and east of the Florida Keys.",
+ "url": "https://en.wikipedia.org/wiki/The_Bahamas",
+ "qid": "Q778",
+ "p31": [
+  "Q202686",
+  "Q3624078",
+  "Q11815167",
+  "Q56061",
+  "Q6256"
+ ],
+ "capitals": [
+  "Nassau"
+ ]
+}

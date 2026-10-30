@@ -1,0 +1,15 @@
+{
+ "name": "Principality of Wallachia",
+ "found": true,
+ "title": "Wallachia",
+ "description": "Principality of Romania from 1330 to 1862",
+ "extract": "Wallachia is a geographical region of modern-day Romania, as well as one of the two historical Romanian principalities that laid the foundation for the establishment of the modern Romanian state. It is situated north of the Lower Danube and south of the Southern Carpathians. Wallachia was traditionally divided into two sections, Muntenia and Oltenia. Dobruja could sometimes be considered a third section due to its proximity and brief rule over it.",
+ "url": "https://en.wikipedia.org/wiki/Wallachia",
+ "qid": "Q171393",
+ "p31": [
+  "Q1620908"
+ ],
+ "capitals": [
+  "C\u00e2mpulung"
+ ]
+}

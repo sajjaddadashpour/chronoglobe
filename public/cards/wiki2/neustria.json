@@ -1,0 +1,15 @@
+{
+ "name": "Neustria",
+ "found": true,
+ "title": "Neustria",
+ "description": "Western part of the kingdom of the Franks",
+ "extract": "Neustria was the western part of the Kingdom of the Franks during the Early Middle Ages, in contrast to the eastern Frankish sub-kingdom, Austrasia. It initially included land between the Loire and the Silva Carbonaria, in the north of present-day France, with Paris, Orl\u00e9ans, Tours, Soissons as its main cities.",
+ "url": "https://en.wikipedia.org/wiki/Neustria",
+ "qid": "Q106577",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Soissons"
+ ]
+}

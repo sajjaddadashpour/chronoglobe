@@ -1,0 +1,15 @@
+{
+ "name": "Buganda",
+ "found": true,
+ "title": "Buganda",
+ "description": "Bantu kingdom within Uganda",
+ "extract": "Buganda is a Bantu kingdom within Uganda. The kingdom of the Baganda people, Buganda is the largest of the traditional kingdoms in present-day East Africa, consisting of Uganda's Central Region, including the Ugandan capital Kampala. The 14 million Baganda make up the largest Ugandan region, representing approximately 16% of Uganda's population.",
+ "url": "https://en.wikipedia.org/wiki/Buganda",
+ "qid": "Q473748",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Kampala"
+ ]
+}

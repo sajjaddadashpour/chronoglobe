@@ -1,0 +1,15 @@
+{
+ "name": "Pyu state",
+ "found": true,
+ "title": "Pyu city-states",
+ "description": "Group of city-states in present-day Myanmar",
+ "extract": "The Pyu city-states were a group of city-states that existed from about the 2nd century BCE to the mid-11th century in present-day Upper Myanmar. These city-states were founded as part of the migration of the Pyu people from Tibet to Mainland Southeast Asia by the Tibeto-Burman-speaking Pyu settlers, the earliest inhabitants of Burma of whom records are extant.",
+ "url": "https://en.wikipedia.org/wiki/Pyu_city-states",
+ "qid": "Q1627675",
+ "p31": [
+  "Q8432",
+  "Q2472587",
+  "Q3024240"
+ ],
+ "capitals": []
+}

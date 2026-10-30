@@ -1,0 +1,13 @@
+{
+ "name": "Yavapai",
+ "found": true,
+ "title": "Yavapai",
+ "description": "Indigenous people from Arizona",
+ "extract": "The Yavapai are a Native American tribe in Arizona. Their Yavapai language belongs to the Upland Yuman branch of the proposed Hokan language family.",
+ "url": "https://en.wikipedia.org/wiki/Yavapai",
+ "qid": "Q1894736",
+ "p31": [
+  "Q12885585"
+ ],
+ "capitals": []
+}

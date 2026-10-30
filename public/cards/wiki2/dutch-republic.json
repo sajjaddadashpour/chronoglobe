@@ -1,0 +1,18 @@
+{
+ "name": "Dutch Republic",
+ "found": true,
+ "title": "Dutch Republic",
+ "description": "Predecessor state of the Netherlands (1581\u20131795)",
+ "extract": "The Republic of the Seven United Netherlands, also known as the United Provinces, and referred to in historiography as the Dutch Republic, was a confederation and great power that existed from 1588 until the Batavian Revolution in 1795. It was a predecessor state of the present-day Netherlands and the first independent Dutch nation state.",
+ "url": "https://en.wikipedia.org/wiki/Dutch_Republic",
+ "qid": "Q170072",
+ "p31": [
+  "Q3624078",
+  "Q3024240",
+  "Q20181813",
+  "Q170156"
+ ],
+ "capitals": [
+  "The Hague"
+ ]
+}

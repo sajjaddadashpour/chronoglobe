@@ -1,0 +1,14 @@
+{
+ "name": "Judea",
+ "found": true,
+ "title": "Judea",
+ "description": "Region in the Levant",
+ "extract": "Judea or Judaea is a mountainous region of the Levant. Traditionally dominated by the city of Jerusalem, it is now part of Israel and the West Bank. The name is derived from the Hebrew name Yehudah, and was used during the Babylonian, Persian, Hellenistic, and Roman periods. Under the Hasmoneans, the Herodians, and the Romans, the term was applied to an area larger than the Judea of earlier periods.",
+ "url": "https://en.wikipedia.org/wiki/Judea",
+ "qid": "Q104028",
+ "p31": [
+  "Q3024240",
+  "Q56061"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Portuguese Guinea",
+ "found": true,
+ "title": "Portuguese Guinea",
+ "description": "1588\u20131974 Portuguese colony in West Africa",
+ "extract": "Portuguese Guinea, called the Overseas Province of Guinea from 1951 until 1972 and then State of Guinea from 1972 until 1974, was a Portuguese overseas province in West Africa from 1588 until 10 September 1974, when it gained independence as Guinea-Bissau.",
+ "url": "https://en.wikipedia.org/wiki/Portuguese_Guinea",
+ "qid": "Q2002279",
+ "p31": [
+  "Q133156",
+  "Q333542",
+  "Q19953632"
+ ],
+ "capitals": [
+  "Bissau"
+ ]
+}

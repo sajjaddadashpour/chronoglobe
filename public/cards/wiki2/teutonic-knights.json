@@ -1,0 +1,14 @@
+{
+ "name": "Teutonic Knights",
+ "found": true,
+ "title": "Teutonic Order",
+ "description": "Medieval military order",
+ "extract": "The Teutonic Order is a Catholic religious institution founded as a military society c. 1190 in Acre, Kingdom of Jerusalem. The Order of Brothers of the German House of Saint Mary in Jerusalem was formed to aid Christians on their pilgrimages to the Holy Land and to establish hospitals.",
+ "url": "https://en.wikipedia.org/wiki/Teutonic_Order",
+ "qid": "Q48189",
+ "p31": [
+  "Q474717",
+  "Q2311325"
+ ],
+ "capitals": []
+}

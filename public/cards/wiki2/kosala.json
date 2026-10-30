@@ -1,0 +1,16 @@
+{
+ "name": "Kosala",
+ "found": true,
+ "title": "Kosala",
+ "description": "One of the Mahajanapadas",
+ "extract": "Kosala (IPA: [ko\u02d0\u0255\u0250l\u0250], Sanskrit: \u0915\u094b\u0936\u0932, sometimes referred to as Uttara Kosala was one of the Mahajanapadas of ancient India. It emerged as a small state during the Late Vedic period and became one of the earliest states to transition from a lineage-based society to a monarchy. By the 6th century BCE, it had consolidated into one of the four great powers of ancient northern India, along with Magadha, Vatsa, and Avanti.",
+ "url": "https://en.wikipedia.org/wiki/Kosala",
+ "qid": "Q756854",
+ "p31": [
+  "Q3024240",
+  "Q846025"
+ ],
+ "capitals": [
+  "Shravasti"
+ ]
+}

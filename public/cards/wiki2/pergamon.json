@@ -1,0 +1,15 @@
+{
+ "name": "Pergamon",
+ "found": true,
+ "title": "Pergamon",
+ "description": "Ancient Greek city in Anatolia",
+ "extract": "Pergamon or Pergamum, also referred to by its modern Greek form Pergamos (\u03a0\u03ad\u03c1\u03b3\u03b1\u03bc\u03bf\u03c2), was a rich and powerful ancient Greek city in Aeolis. It is located 26 kilometres (16\u00a0mi) from the modern coastline of the Aegean Sea on a promontory on the north side of the river Caicus and northwest of the modern city of Bergama, Turkey.",
+ "url": "https://en.wikipedia.org/wiki/Pergamon",
+ "qid": "Q18986",
+ "p31": [
+  "Q15661340",
+  "Q93342462",
+  "Q148837"
+ ],
+ "capitals": []
+}

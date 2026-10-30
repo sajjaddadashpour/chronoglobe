@@ -1,0 +1,15 @@
+{
+ "name": "Kazembe",
+ "found": true,
+ "title": "Kazembe",
+ "description": "Traditional kingdom in present-day Zambia",
+ "extract": "Kazembe is a traditional kingdom in modern-day Zambia, and southeastern Congo. For more than 250 years, Kazembe has been an influential kingdom of the Kiluba-Chibemba, speaking the language of the Eastern Luba-Lunda people of south-central Africa.",
+ "url": "https://en.wikipedia.org/wiki/Kazembe",
+ "qid": "Q5675285",
+ "p31": [
+  "Q1250464",
+  "Q3024240",
+  "Q1642488"
+ ],
+ "capitals": []
+}

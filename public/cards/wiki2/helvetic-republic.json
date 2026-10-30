@@ -1,0 +1,18 @@
+{
+ "name": "Helvetic Republic",
+ "found": true,
+ "title": "Helvetic Republic",
+ "description": "1798\u20131803 sister republic of France in Switzerland",
+ "extract": "The Helvetic Republic was a sister republic of France that existed between 1798 and 1803, during the French Revolutionary Wars. It was created following the French invasion and the consequent dissolution of the Old Swiss Confederacy, marking the end of the ancien r\u00e9gime in Switzerland. Throughout its existence, the republic incorporated most of the territory of modern Switzerland, excluding the cantons of Geneva and Neuch\u00e2tel and the old Prince-Bishopric of Basel.",
+ "url": "https://en.wikipedia.org/wiki/Helvetic_Republic",
+ "qid": "Q206696",
+ "p31": [
+  "Q3024240",
+  "Q472538"
+ ],
+ "capitals": [
+  "Aarau",
+  "Lucerne",
+  "Bern"
+ ]
+}

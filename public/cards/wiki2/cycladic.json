@@ -1,0 +1,13 @@
+{
+ "name": "Cycladic",
+ "found": true,
+ "title": "Cyclades",
+ "description": "Greek island group in the Aegean Sea",
+ "extract": "The Cyclades is an archipelago in the Aegean Sea, southeast of the Greek mainland and a former administrative prefecture of Greece. The archipelago is one of Greece's island groups which constitute the Aegean archipelago. One of the group's constituent islands Delos is significant and was sacred to Ancient Greek religion, thus the islands surrounding it take after it.",
+ "url": "https://en.wikipedia.org/wiki/Cyclades",
+ "qid": "Q171132",
+ "p31": [
+  "Q33837"
+ ],
+ "capitals": []
+}

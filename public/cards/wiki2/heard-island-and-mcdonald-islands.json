@@ -1,0 +1,15 @@
+{
+ "name": "Heard Island and McDonald Islands",
+ "found": true,
+ "title": "Heard Island and McDonald Islands",
+ "description": "External territory of Australia",
+ "extract": "The Territory of Heard Island and McDonald Islands is an Australian external territory in the southern Indian Ocean. Discovered in the mid-19th century, the territory is a group of sub-Antarctic volcanic islands that lie on the Kerguelen Plateau. It is about 4000 kilometres (2500\u00a0mi) south-west of the Australian mainland and 1700 kilometres (1100\u00a0mi) north of Antarctica.",
+ "url": "https://en.wikipedia.org/wiki/Heard_Island_and_McDonald_Islands",
+ "qid": "Q131198",
+ "p31": [
+  "Q11687019",
+  "Q33837",
+  "Q38048753"
+ ],
+ "capitals": []
+}

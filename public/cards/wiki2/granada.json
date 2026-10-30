@@ -1,0 +1,15 @@
+{
+ "name": "Granada",
+ "found": true,
+ "title": "Granada",
+ "description": "Municipality in Andalusia, Spain",
+ "extract": "Granada is the capital city of the province of Granada, in the autonomous community of Andalusia, Spain. Granada is located at the foot of the Sierra Nevada mountains, at the confluence of four rivers, the Darro, the Genil, the Monachil and the Beiro. Ascribed to the Vega de Granada comarca, the city sits at an average elevation of 738\u00a0m (2,421\u00a0ft) above sea level 50 km from the Mediterranean coast, the Costa Tropical.",
+ "url": "https://en.wikipedia.org/wiki/Granada",
+ "qid": "Q8810",
+ "p31": [
+  "Q2074737"
+ ],
+ "capitals": [
+  "Granada city"
+ ]
+}

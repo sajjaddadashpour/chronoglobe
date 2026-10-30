@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "kr-usamgik",
+ "label": "United States Army Military Government in Korea",
+ "records": [
+  {
+   "name": "Seoul",
+   "start": 1945,
+   "end": 1948,
+   "source_url": "https://en.wikipedia.org/wiki/United_States_Army_Military_Government_in_Korea",
+   "source_name": "Wikipedia: United States Army Military Government in Korea (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

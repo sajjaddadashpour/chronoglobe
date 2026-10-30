@@ -1,0 +1,12 @@
+{
+ "name": "Mexico",
+ "found": true,
+ "title": "Mexico",
+ "description": "Country in North America",
+ "extract": "Mexico, officially the United Mexican States, is a country in North America. It is the northernmost country in Latin America, bordering the United States of America to the north and Guatemala and Belize to the southeast, while having maritime boundaries with the Pacific Ocean to the west, the Caribbean Sea to the southeast, and the Gulf of Mexico to the east. Mexico covers 1,972,550\u00a0km2, and is the thirteenth-largest country in the world by land area.",
+ "url": "https://en.wikipedia.org/wiki/Mexico",
+ "qid": "Q96",
+ "capitals": [
+  "Mexico City"
+ ]
+}

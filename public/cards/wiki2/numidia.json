@@ -1,0 +1,16 @@
+{
+ "name": "Numidia",
+ "found": true,
+ "title": "Numidia",
+ "description": "Kingdom in North Africa, 202 to 25 BC",
+ "extract": "Numidia was the ancient Libyan kingdom of the indigenous Numidian Berbers in Northwest Africa during the Hellenistic period. Initially comprising the northern part of what is now Algeria, Numidia expanded into western modern Tunisia and Libya. The polity was originally divided between the Massylii state in the east, with its capital at Cirta, and the Masaesyli state in the west, with its capital at Siga.",
+ "url": "https://en.wikipedia.org/wiki/Numidia",
+ "qid": "Q102679",
+ "p31": [
+  "Q3024240",
+  "Q417175"
+ ],
+ "capitals": [
+  "Cirta"
+ ]
+}

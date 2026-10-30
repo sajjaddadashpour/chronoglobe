@@ -1,0 +1,12 @@
+{
+ "name": "Denmark",
+ "found": true,
+ "title": "Denmark",
+ "description": "Country in Northern Europe",
+ "extract": "Denmark is a Nordic country in Northern Europe. It is the metropole and most populous constituent of the Kingdom of Denmark, also known as the Danish Realm, a constitutionally unitary state that includes the autonomous territories of the Faroe Islands and Greenland in the north Atlantic Ocean. Metropolitan Denmark, also called \"continental Denmark\" or \"Denmark proper\", consists of the northern Jutland peninsula and an archipelago of 406 islands.",
+ "url": "https://en.wikipedia.org/wiki/Denmark",
+ "qid": "Q35",
+ "capitals": [
+  "Copenhagen"
+ ]
+}

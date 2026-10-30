@@ -1,0 +1,14 @@
+{
+ "name": "Crow people",
+ "found": true,
+ "title": "Crow people",
+ "description": "Indigenous ethnic group in North America",
+ "extract": "The Crow, whose autonym is Aps\u00e1alooke, are Native Americans living primarily in southern Montana. Today, the Crow people have a federally recognized tribe, the Crow Tribe of Montana, with an Indian reservation, the Crow Indian Reservation, located in the south-central part of the state.",
+ "url": "https://en.wikipedia.org/wiki/Crow_people",
+ "qid": "Q331789",
+ "p31": [
+  "Q41710",
+  "Q7840353"
+ ],
+ "capitals": []
+}

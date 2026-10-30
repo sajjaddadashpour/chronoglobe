@@ -1,0 +1,14 @@
+{
+ "name": "Menomini",
+ "found": true,
+ "title": "Menominee",
+ "description": "Federally-recognized indigenous people of the United States",
+ "extract": "The Menominee are a federally recognized tribe of Native Americans officially known as the Menominee Indian Tribe of Wisconsin. Their land base is the Menominee Indian Reservation in Wisconsin. Their historic territory originally included an estimated 10\u00a0million acres (40,000\u00a0km2) in present-day Wisconsin and the Upper Peninsula of Michigan. The tribe currently has about 8,700 members.",
+ "url": "https://en.wikipedia.org/wiki/Menominee",
+ "qid": "Q2447438",
+ "p31": [
+  "Q41710",
+  "Q7840353"
+ ],
+ "capitals": []
+}

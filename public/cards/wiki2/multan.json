@@ -1,0 +1,14 @@
+{
+ "name": "Multan",
+ "found": true,
+ "title": "Multan",
+ "description": "City in Punjab, Pakistan",
+ "extract": "Multan is a city in the Punjab province of Pakistan. Located along the eastern bank of the Chenab River, it is the sixth-largest city in the country; and serves as the administrative headquarters of its eponymous division and district. A major cultural, religious and economic centre of the Punjab region, Multan is one of the oldest continuously inhabited cities in Asia, with a history stretching deep into antiquity.",
+ "url": "https://en.wikipedia.org/wiki/Multan",
+ "qid": "Q185453",
+ "p31": [
+  "Q515",
+  "Q1549591"
+ ],
+ "capitals": []
+}

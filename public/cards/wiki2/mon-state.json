@@ -1,0 +1,17 @@
+{
+ "name": "Mon state",
+ "found": true,
+ "title": "Mon State",
+ "description": "Administrative division of Myanmar",
+ "extract": "Mon State is an administrative division of Myanmar. It lies between Kayin State to the east, the Andaman Sea to the west, Bago Region to the north and Tanintharyi Region to the south, also having a short border with Thailand's Kanchanaburi Province at its south-eastern tip. The land area is 12,155\u00a0km2 (4,693\u00a0sq\u00a0mi). The Dawna Range, running along the eastern side of the state in a NNW\u2013SSE direction, forms a natural border with Kayin State.",
+ "url": "https://en.wikipedia.org/wiki/Mon_State",
+ "qid": "Q818742",
+ "p31": [
+  "Q17315624",
+  "Q3024240",
+  "Q486972"
+ ],
+ "capitals": [
+  "Mawlamyine"
+ ]
+}

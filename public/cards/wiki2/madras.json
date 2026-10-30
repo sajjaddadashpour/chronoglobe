@@ -1,0 +1,16 @@
+{
+ "name": "Madras",
+ "found": true,
+ "title": "Chennai",
+ "description": "Capital of Tamil Nadu, India",
+ "extract": "Chennai, also known as Madras, is the capital and largest city of Tamil Nadu, the southernmost state of India. It is located on the Coromandel Coast of the Bay of Bengal. As per the 2011 Indian census, Chennai is the sixth-most-populous city in India and forms the fourth-most-populous urban agglomeration.",
+ "url": "https://en.wikipedia.org/wiki/Chennai",
+ "qid": "Q1352",
+ "p31": [
+  "Q51929311",
+  "Q11271835",
+  "Q745456",
+  "Q56061"
+ ],
+ "capitals": []
+}

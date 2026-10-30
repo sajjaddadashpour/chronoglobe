@@ -1,0 +1,15 @@
+{
+ "name": "Ryazan",
+ "found": true,
+ "title": "Ryazan",
+ "description": "City in Ryazan Oblast, Russia",
+ "extract": "Ryazan is the largest city and the administrative center of Ryazan Oblast, Russia. The city is located on the banks of the Oka River in Central Russia, 196\u00a0km (122\u00a0mi) southeast of Moscow. As of the 2010 Census, Ryazan had a population of 524,927, making it the 33rd most populated city in Russia, and the fourth most populated in Central Russia after Moscow, Voronezh, and Yaroslavl.",
+ "url": "https://en.wikipedia.org/wiki/Ryazan",
+ "qid": "Q2746",
+ "p31": [
+  "Q192287",
+  "Q1549591",
+  "Q7930989"
+ ],
+ "capitals": []
+}

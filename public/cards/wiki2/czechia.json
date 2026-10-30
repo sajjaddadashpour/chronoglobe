@@ -1,0 +1,19 @@
+{
+ "name": "Czechia",
+ "found": true,
+ "title": "Czech Republic",
+ "description": "Country in Central Europe",
+ "extract": "The Czech Republic, also known as Czechia and historically known as Bohemia, is a landlocked country in Central Europe. The country is bordered by Austria to the south, Germany to the west, Poland to the northeast, and Slovakia to the southeast. The Czech Republic has a hilly landscape that covers an area of 78,871 square kilometers (30,452\u00a0sq\u00a0mi) with a mostly temperate continental and oceanic climate.",
+ "url": "https://en.wikipedia.org/wiki/Czech_Republic",
+ "qid": "Q213",
+ "p31": [
+  "Q6256",
+  "Q3624078",
+  "Q123480",
+  "Q7270",
+  "Q127693126"
+ ],
+ "capitals": [
+  "Prague"
+ ]
+}

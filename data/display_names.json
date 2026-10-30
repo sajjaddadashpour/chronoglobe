@@ -147,5 +147,105 @@
    "name": "Levantine and Syrian states",
    "source": "https://en.wikipedia.org/wiki/Syro-Hittite_states"
   }
+ ],
+ "Koguryo": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Goguryeo",
+   "source": "https://en.wikipedia.org/wiki/Goguryeo"
+  }
+ ],
+ "Paekche": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Baekje",
+   "source": "https://en.wikipedia.org/wiki/Baekje"
+  }
+ ],
+ "Parhae": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Balhae",
+   "source": "https://en.wikipedia.org/wiki/Balhae"
+  }
+ ],
+ "Silia": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Unified Silla",
+   "source": "https://en.wikipedia.org/wiki/Unified_Silla"
+  }
+ ],
+ "Silla": [
+  {
+   "from": 668,
+   "to": 935,
+   "name": "Unified Silla",
+   "source": "https://en.wikipedia.org/wiki/Unified_Silla"
+  }
+ ],
+ "Korea": [
+  {
+   "from": 900,
+   "to": 1391,
+   "name": "Goryeo",
+   "source": "https://en.wikipedia.org/wiki/Goryeo"
+  },
+  {
+   "from": 1392,
+   "to": 1896,
+   "name": "Joseon",
+   "source": "https://en.wikipedia.org/wiki/Joseon"
+  },
+  {
+   "from": 1897,
+   "to": 1910,
+   "name": "Korean Empire",
+   "source": "https://en.wikipedia.org/wiki/Korean_Empire"
+  }
+ ],
+ "Korea (USSR)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Soviet-occupied Korea",
+   "source": "https://en.wikipedia.org/wiki/Soviet_Civil_Administration"
+  }
+ ],
+ "Korea (USA)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "US-occupied Korea",
+   "source": "https://en.wikipedia.org/wiki/United_States_Army_Military_Government_in_Korea"
+  }
+ ],
+ "Korea, Republic of": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "South Korea",
+   "source": "https://en.wikipedia.org/wiki/South_Korea"
+  }
+ ],
+ "Paleo-Koreans": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Early Korean peninsula cultures (Jeulmun–Mumun)",
+   "source": "https://en.wikipedia.org/wiki/Mumun_pottery_period"
+  }
+ ],
+ "Koreans": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Early Korean peninsula cultures (Jeulmun)",
+   "source": "https://en.wikipedia.org/wiki/Jeulmun_pottery_period"
+  }
  ]
 }

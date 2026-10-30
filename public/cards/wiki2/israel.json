@@ -1,0 +1,17 @@
+{
+ "name": "Israel",
+ "found": true,
+ "title": "Israel",
+ "description": "Country in West Asia",
+ "extract": "Israel, officially the State of Israel, is a country in the Southern Levant region of West Asia. It is bordered by Lebanon to the north, Syria to the northeast, Jordan to the east, and Egypt to the southwest. Israel's western coast lies on the Mediterranean Sea, its southern tip reaches the Red Sea, and to the east is Earth's lowest point near the Dead Sea.",
+ "url": "https://en.wikipedia.org/wiki/Israel",
+ "qid": "Q801",
+ "p31": [
+  "Q51576574",
+  "Q6256",
+  "Q82794",
+  "Q3624078",
+  "Q10711424"
+ ],
+ "capitals": []
+}

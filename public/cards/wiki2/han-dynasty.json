@@ -1,0 +1,20 @@
+{
+ "name": "Han dynasty",
+ "found": true,
+ "title": "Han dynasty",
+ "description": "Imperial dynasty in China (202 BC \u2013 220 AD)",
+ "extract": "The Han dynasty was an imperial dynasty of China established by Liu Bang, and preceded by the short-lived Qin dynasty (221\u2013206\u00a0BC) and the interregnum known as the Chu\u2013Han Contention (206\u2013202\u00a0BC). It was succeeded by the Three Kingdoms period (220\u2013280\u00a0AD) and also briefly interrupted by the Xin dynasty (9\u201323\u00a0AD) established by the usurping regent Wang Mang. It is thus separated into two periods\u2014the Western Han and the Eastern Han (25\u2013220\u00a0AD).",
+ "url": "https://en.wikipedia.org/wiki/Han_dynasty",
+ "qid": "Q7209",
+ "p31": [
+  "Q12857432",
+  "Q50068795",
+  "Q11514315",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Chang'an",
+  "Luoyang",
+  "Xuchang"
+ ]
+}

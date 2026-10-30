@@ -1,0 +1,16 @@
+{
+ "name": "Nobatia",
+ "found": true,
+ "title": "Nobatia",
+ "description": "Medieval kingdom in Lower Nubia",
+ "extract": "Nobatia or Nobadia was a late antique kingdom in Lower Nubia, modern day southern Egypt. Together with the two other Coptic-Nubian kingdoms, Makuria and Alodia, it succeeded the kingdom of Kush. After its establishment in around 400, Nobadia gradually expanded by defeating the Blemmyes in the north and incorporating the territory between the second and third Nile cataract in the south. In 543, it converted to Coptic Christianity.",
+ "url": "https://en.wikipedia.org/wiki/Nobatia",
+ "qid": "Q568523",
+ "p31": [
+  "Q3024240",
+  "Q417175"
+ ],
+ "capitals": [
+  "Faras"
+ ]
+}

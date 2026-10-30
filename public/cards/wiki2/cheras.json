@@ -1,0 +1,16 @@
+{
+ "name": "Cheras",
+ "found": true,
+ "title": "Chera dynasty",
+ "description": "Dynasty in ancient South India",
+ "extract": "The Chera dynasty, also known as Keralaputra, Kedalaputho, from the early historic or the Sangam period in southern India, ruled over parts of present-day states Kerala and Tamil Nadu. The Cheras, known as one of the mu-ventar of Tamilakam alongside the Cholas and Pandyas, have been documented as early as the third century BCE.",
+ "url": "https://en.wikipedia.org/wiki/Chera_dynasty",
+ "qid": "Q877155",
+ "p31": [
+  "Q164950",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Karur"
+ ]
+}

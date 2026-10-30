@@ -1,0 +1,17 @@
+{
+ "name": "Cuxhaven",
+ "found": true,
+ "title": "Cuxhaven",
+ "description": "Town in Lower Saxony, Germany",
+ "extract": "Cuxhaven is a port town and seat of the Cuxhaven district, in Lower Saxony, Germany. The town includes the northernmost point of Lower Saxony. The city serves as a gateway to the nearby Heligoland islands, a tax free zone off the coast of Germany. Cuxhaven is situated on the shore of the North Sea at the mouth of the Elbe River. Cuxhaven has a footprint of 14 kilometres (east\u2013west) by 7\u00a0km (4\u00a0mi) (north\u2013south).",
+ "url": "https://en.wikipedia.org/wiki/Cuxhaven",
+ "qid": "Q4197",
+ "p31": [
+  "Q1548525",
+  "Q42744322",
+  "Q134626",
+  "Q2264955",
+  "Q133997300"
+ ],
+ "capitals": []
+}

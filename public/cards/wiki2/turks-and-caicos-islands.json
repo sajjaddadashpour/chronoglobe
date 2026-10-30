@@ -1,0 +1,16 @@
+{
+ "name": "Turks and Caicos Islands",
+ "found": true,
+ "title": "Turks and Caicos Islands",
+ "description": "British Overseas Territory in the North Atlantic Ocean",
+ "extract": "Turks and Caicos Islands is a British Overseas Territory consisting of the larger Caicos Islands and smaller Turks Islands, two groups of tropical islands in the Lucayan Archipelago of the Atlantic Ocean and northern West Indies. They are known primarily for tourism and as an offshore financial centre. In 2025, the estimate population by the Statistics Authority was 52,299, making it the third-largest of the British overseas territories by population.",
+ "url": "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands",
+ "qid": "Q18221",
+ "p31": [
+  "Q46395",
+  "Q56061"
+ ],
+ "capitals": [
+  "Cockburn Town"
+ ]
+}

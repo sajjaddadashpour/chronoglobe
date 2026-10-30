@@ -1,0 +1,17 @@
+{
+ "name": "Northern Rhodesia",
+ "found": true,
+ "title": "Northern Rhodesia",
+ "description": "1911\u20131964 British protectorate in Southern Africa",
+ "extract": "Northern Rhodesia was a British protectorate in Southern Africa, now the independent country of Zambia. It was formed in 1911 by amalgamating the two earlier protectorates of Barotziland-North-Western Rhodesia and North-Eastern Rhodesia. It was initially administered, as were the two earlier protectorates, by the British South Africa Company (BSAC), a chartered company, on behalf of the British Government.",
+ "url": "https://en.wikipedia.org/wiki/Northern_Rhodesia",
+ "qid": "Q953903",
+ "p31": [
+  "Q164142",
+  "Q21479969"
+ ],
+ "capitals": [
+  "Lusaka",
+  "Livingstone"
+ ]
+}

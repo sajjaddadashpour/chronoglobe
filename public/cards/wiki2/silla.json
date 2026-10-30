@@ -1,0 +1,16 @@
+{
+ "name": "Silla",
+ "found": true,
+ "title": "Silla",
+ "description": "Korean kingdom (57 BCE\u2013935 CE)",
+ "extract": "Silla was a Korean kingdom that existed between 57 BCE and 935 CE and was located on the southern and central parts of the Korean Peninsula. Silla, along with Paekche and Goguryeo, formed the Three Kingdoms of Korea. Silla had the lowest population of the three, approximately 850,000 people, significantly smaller than those of Paekche and Goguryeo and was considered less developed and weaker compared to both Goguryeo and Paekche.",
+ "url": "https://en.wikipedia.org/wiki/Silla",
+ "qid": "Q28456",
+ "p31": [
+  "Q3024240",
+  "Q1250464"
+ ],
+ "capitals": [
+  "Gyeongju"
+ ]
+}

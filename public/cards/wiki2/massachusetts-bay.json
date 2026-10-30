@@ -1,0 +1,13 @@
+{
+ "name": "Massachusetts Bay",
+ "found": true,
+ "title": "Massachusetts Bay",
+ "description": "Bay on the Atlantic Ocean",
+ "extract": "Massachusetts Bay is a bay on the Gulf of Maine that forms part of the central coastline of Massachusetts, United States.",
+ "url": "https://en.wikipedia.org/wiki/Massachusetts_Bay",
+ "qid": "Q959127",
+ "p31": [
+  "Q39594"
+ ],
+ "capitals": []
+}

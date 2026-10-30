@@ -1,0 +1,17 @@
+{
+ "name": "Martinique",
+ "found": true,
+ "title": "Martinique",
+ "description": "Overseas department and region of France",
+ "extract": "Martinique is an island in the Lesser Antilles of the West Indies, in the eastern Caribbean Sea. A part of the French West Indies (Antilles), Martinique is an overseas department and region and a single territorial collectivity of France.",
+ "url": "https://en.wikipedia.org/wiki/Martinique",
+ "qid": "Q17054",
+ "p31": [
+  "Q36784",
+  "Q202216",
+  "Q161243"
+ ],
+ "capitals": [
+  "Fort-de-France"
+ ]
+}

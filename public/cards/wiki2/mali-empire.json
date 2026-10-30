@@ -1,0 +1,16 @@
+{
+ "name": "Mali Empire",
+ "found": true,
+ "title": "Mali Empire",
+ "description": "Empire in West Africa from c. 1235 to 1610",
+ "extract": "The Mali Empire was an empire in West Africa from c. 1235 to 1610. The empire was founded by Sundiata Keita and became renowned for the wealth of its monarchs, especially Mansa Musa. At its peak, Mali was the largest empire in West Africa, widely influencing the culture of the region through the spread of its language, laws, and customs.",
+ "url": "https://en.wikipedia.org/wiki/Mali_Empire",
+ "qid": "Q184536",
+ "p31": [
+  "Q3024240",
+  "Q48349"
+ ],
+ "capitals": [
+  "Kangaba"
+ ]
+}

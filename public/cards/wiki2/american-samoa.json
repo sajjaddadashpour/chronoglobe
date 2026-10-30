@@ -1,0 +1,18 @@
+{
+ "name": "American Samoa",
+ "found": true,
+ "title": "American Samoa",
+ "description": "American territory in Polynesia",
+ "extract": "American Samoa is a self-governing, unincorporated and unorganized territory of the United States located in the south Pacific Ocean, within the Polynesia subregion of Oceania. It is 40 miles (64\u00a0km) southeast of the island country of Samoa, east of the International Date Line and the French territory of Wallis and Futuna, west of the Cook Islands, north of Tonga, and some 310 miles (500\u00a0km) south of Tokelau.",
+ "url": "https://en.wikipedia.org/wiki/American_Samoa",
+ "qid": "Q16641",
+ "p31": [
+  "Q783733",
+  "Q1048835",
+  "Q462778",
+  "Q1352230"
+ ],
+ "capitals": [
+  "Pago Pago"
+ ]
+}

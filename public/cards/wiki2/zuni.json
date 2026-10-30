@@ -1,0 +1,14 @@
+{
+ "name": "Zuni",
+ "found": true,
+ "title": "Zuni people",
+ "description": "Native American Pueblo peoples native to the Zuni River valley",
+ "extract": "The Zuni are a Native American Pueblo people indigenous to the Zuni River valley. The Zuni people today are federally recognized as the Zuni Tribe of the Zuni Reservation, New Mexico, and most live in the Pueblo of Zuni on the Zuni River, a tributary of the Little Colorado River, in western New Mexico, United States.",
+ "url": "https://en.wikipedia.org/wiki/Zuni_people",
+ "qid": "Q231317",
+ "p31": [
+  "Q7840353",
+  "Q41710"
+ ],
+ "capitals": []
+}

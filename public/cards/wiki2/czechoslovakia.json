@@ -1,0 +1,16 @@
+{
+ "name": "Czechoslovakia",
+ "found": true,
+ "title": "Czechoslovakia",
+ "description": "1918\u20131992 country in Central Europe",
+ "extract": "Czechoslovakia was a country in Central Europe. The country was bordered by Austria and Hungary to the south, Germany to the west and northwest, Poland to the northeast, and Ukraine to the southeast. Czechoslovakia had a hilly and mostly mountainous landscape that covered an area of 127,906 square kilometers (49,385\u00a0sq\u00a0mi) with a mostly temperate continental and oceanic climate.",
+ "url": "https://en.wikipedia.org/wiki/Czechoslovakia",
+ "qid": "Q33946",
+ "p31": [
+  "Q3624078",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Prague"
+ ]
+}

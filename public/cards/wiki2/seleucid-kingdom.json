@@ -1,0 +1,21 @@
+{
+ "name": "Seleucid Kingdom",
+ "found": true,
+ "title": "Seleucid Empire",
+ "description": "Hellenistic state in West Asia (312\u201363 BC)",
+ "extract": "The Seleucid Empire was a Greek state in West Asia during the Hellenistic period. It was founded by the Macedonian general Seleucus I Nicator in 312\u00a0BC, following the division of Alexander the Great's Empire, and was ruled by the Seleucid dynasty from Seleucia and later Antioch until its annexation by the Roman Republic under Pompey in 63\u00a0BC.",
+ "url": "https://en.wikipedia.org/wiki/Seleucid_Empire",
+ "qid": "Q93180",
+ "p31": [
+  "Q3932025",
+  "Q48349",
+  "Q1088391",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Seleucia",
+  "Babylon",
+  "Antioch",
+  "Lysimachia"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Norfolk Island",
+ "found": true,
+ "title": "Norfolk Island",
+ "description": "External territory of Australia",
+ "extract": "Norfolk Island is an external territory of Australia located in the Pacific Ocean between New Zealand and New Caledonia, 1,412 kilometres (877\u00a0mi) directly east of Australia's Evans Head and about 900 kilometres (560\u00a0mi) from Lord Howe Island. Together with the neighbouring Phillip Island and Nepean Island, the three islands collectively form the Territory of Norfolk Island. At the 2021 census, it had 2,188 inhabitants living on a total area of about 35\u00a0km2 (14\u00a0sq\u00a0mi).",
+ "url": "https://en.wikipedia.org/wiki/Norfolk_Island",
+ "qid": "Q31057",
+ "p31": [
+  "Q11687019",
+  "Q14192199"
+ ],
+ "capitals": [
+  "Kingston"
+ ]
+}

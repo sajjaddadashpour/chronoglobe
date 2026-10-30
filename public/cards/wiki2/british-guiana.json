@@ -1,0 +1,15 @@
+{
+ "name": "British Guiana",
+ "found": true,
+ "title": "British Guiana",
+ "description": "British colony from 1814 to 1966",
+ "extract": "British Guiana was a British colony located on the northern coast of South America. Since 1966 it has been known as the independent nation of Guyana.",
+ "url": "https://en.wikipedia.org/wiki/British_Guiana",
+ "qid": "Q918126",
+ "p31": [
+  "Q1351282"
+ ],
+ "capitals": [
+  "Georgetown"
+ ]
+}

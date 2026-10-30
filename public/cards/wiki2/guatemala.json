@@ -1,0 +1,18 @@
+{
+ "name": "Guatemala",
+ "found": true,
+ "title": "Guatemala",
+ "description": "Country in Central America",
+ "extract": "Guatemala, officially the Republic of Guatemala, is a country in northern Central America. It is bordered to the north and west by Mexico, to the northeast by Belize, to the east by Honduras, and to the southeast by El Salvador. It is bounded by the Pacific Ocean to the south and the Gulf of Honduras to the northeast.",
+ "url": "https://en.wikipedia.org/wiki/Guatemala",
+ "qid": "Q774",
+ "p31": [
+  "Q3624078",
+  "Q7270",
+  "Q6256",
+  "Q171751"
+ ],
+ "capitals": [
+  "Guatemala City"
+ ]
+}

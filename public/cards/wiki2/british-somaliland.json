@@ -1,0 +1,17 @@
+{
+ "name": "British Somaliland",
+ "found": true,
+ "title": "British Somaliland",
+ "description": "British protectorate from 1884 to 1960",
+ "extract": "British Somaliland, officially the Somaliland Protectorate, was a protectorate of the United Kingdom in the territory of modern Somaliland. It was bordered by Italian Somalia, French Somali Coast, and the Ethiopian Empire.",
+ "url": "https://en.wikipedia.org/wiki/British_Somaliland",
+ "qid": "Q662653",
+ "p31": [
+  "Q3024240",
+  "Q164142"
+ ],
+ "capitals": [
+  "Berbera",
+  "Hargeisa"
+ ]
+}

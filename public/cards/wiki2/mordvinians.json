@@ -1,0 +1,13 @@
+{
+ "name": "Mordvinians",
+ "found": true,
+ "title": "Mordvins",
+ "description": "Official common term for Erzyas and Mokshas",
+ "extract": "Mordvins is an official term used in Russia and the Soviet Union to refer both to Erzyas and Mokshas since 1928.",
+ "url": "https://en.wikipedia.org/wiki/Mordvins",
+ "qid": "Q33543",
+ "p31": [
+  "Q41710"
+ ],
+ "capitals": []
+}

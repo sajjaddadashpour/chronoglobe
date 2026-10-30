@@ -1,0 +1,16 @@
+{
+ "name": "Wessex",
+ "found": true,
+ "title": "Wessex",
+ "description": "Anglo-Saxon kingdom in the south of Great Britain",
+ "extract": "The Kingdom of the West Saxons, also known as the Kingdom of Wessex, was an Anglo-Saxon kingdom in the south of Great Britain, from around 519 until around 927. In about 886, Alfred the Great adopted the title 'King of the Anglo-Saxons' as the ruler of all Anglo-Saxons not under Danish rule.",
+ "url": "https://en.wikipedia.org/wiki/Wessex",
+ "qid": "Q105313",
+ "p31": [
+  "Q3024240",
+  "Q417175"
+ ],
+ "capitals": [
+  "Winchester"
+ ]
+}

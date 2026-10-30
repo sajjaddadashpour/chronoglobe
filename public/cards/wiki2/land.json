@@ -1,0 +1,20 @@
+{
+ "name": "\u00c5land",
+ "found": true,
+ "title": "\u00c5land",
+ "description": "Autonomous region of Finland",
+ "extract": "\u00c5land is an autonomous and demilitarised region of Finland. Receiving its autonomy in 1920, it is the smallest region of Finland by both area and population (30,654), constituting 0.51% of Finland's land area and 0.54% of its population. Its official language is Swedish and the capital city is Mariehamn.",
+ "url": "https://en.wikipedia.org/wiki/%C3%85land",
+ "qid": "Q5689",
+ "p31": [
+  "Q193512",
+  "Q782614",
+  "Q41691",
+  "Q15212617",
+  "Q406957",
+  "Q853697"
+ ],
+ "capitals": [
+  "Mariehamn"
+ ]
+}

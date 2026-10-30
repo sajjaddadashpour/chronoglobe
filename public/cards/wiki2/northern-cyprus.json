@@ -1,0 +1,20 @@
+{
+ "name": "Northern Cyprus",
+ "found": true,
+ "title": "Northern Cyprus",
+ "description": "De facto state in West Asia and the Mediterranean Sea",
+ "extract": "Northern Cyprus, officially the Turkish Republic of Northern Cyprus (TRNC), is a de facto state comprising the northern third of the island of Cyprus. It is recognised only by Turkey, with the international community considering it territory of the Republic of Cyprus under Turkish military occupation.",
+ "url": "https://en.wikipedia.org/wiki/Northern_Cyprus",
+ "qid": "Q23681",
+ "p31": [
+  "Q10711424",
+  "Q112099",
+  "Q15239622",
+  "Q208164",
+  "Q6256",
+  "Q1179466"
+ ],
+ "capitals": [
+  "North Nicosia"
+ ]
+}

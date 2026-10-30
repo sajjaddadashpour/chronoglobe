@@ -1,0 +1,19 @@
+{
+ "name": "Serbia",
+ "found": true,
+ "title": "Serbia",
+ "description": "Country in Southeastern and Central Europe",
+ "extract": "Serbia, officially the Republic of Serbia, is a landlocked country in Southeastern and Central Europe. It is bordered by Hungary to the north, Romania to the northeast, Bulgaria to the southeast, North Macedonia to the south, Croatia to the northwest, Bosnia and Herzegovina to the west, Montenegro to the southwest, and it also claims a border with Albania through the disputed territory of Kosovo.",
+ "url": "https://en.wikipedia.org/wiki/Serbia",
+ "qid": "Q403",
+ "p31": [
+  "Q3624078",
+  "Q7270",
+  "Q123480",
+  "Q6256",
+  "Q127693126"
+ ],
+ "capitals": [
+  "Belgrade"
+ ]
+}

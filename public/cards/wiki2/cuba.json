@@ -1,0 +1,19 @@
+{
+ "name": "Cuba",
+ "found": true,
+ "title": "Cuba",
+ "description": "Country in the Caribbean",
+ "extract": "Cuba, officially the Republic of Cuba, is an island country in the Caribbean. It comprises the eponymous main island as well as 4,195 islands, islets, and cays. Situated at the convergence of the Caribbean Sea, Gulf of Mexico, and Atlantic Ocean, Cuba is located east of the Yucat\u00e1n Peninsula, south of both Florida and the Bahamas, west of Hispaniola, and north of Jamaica and the Cayman Islands.",
+ "url": "https://en.wikipedia.org/wiki/Cuba",
+ "qid": "Q241",
+ "p31": [
+  "Q112099",
+  "Q3624078",
+  "Q179164",
+  "Q849866",
+  "Q6256"
+ ],
+ "capitals": [
+  "Havana"
+ ]
+}

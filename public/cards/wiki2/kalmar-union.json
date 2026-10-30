@@ -1,0 +1,17 @@
+{
+ "name": "Kalmar Union",
+ "found": true,
+ "title": "Kalmar Union",
+ "description": "Personal union in Scandinavia",
+ "extract": "The Kalmar Union was a personal union in Scandinavia, agreed upon at Kalmar in Sweden as designed by Queen Margaret I of Denmark. From 1397 to 1523, it joined under a single monarch the three kingdoms of Denmark, Sweden, and Norway, together with Norway's maritime colonies.",
+ "url": "https://en.wikipedia.org/wiki/Kalmar_Union",
+ "qid": "Q62623",
+ "p31": [
+  "Q3024240",
+  "Q188800",
+  "Q417175",
+  "Q170156",
+  "Q1102202"
+ ],
+ "capitals": []
+}

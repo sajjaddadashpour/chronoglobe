@@ -1,0 +1,14 @@
+{
+ "name": "Yinggarda",
+ "found": true,
+ "title": "Yinggarda language",
+ "description": "Aboriginal language of Western Australia",
+ "extract": "The Yinggarda language is an Australian Aboriginal language. It is an endangered language, but efforts at language revival are being made.",
+ "url": "https://en.wikipedia.org/wiki/Yinggarda_language",
+ "qid": "Q3913777",
+ "p31": [
+  "Q34770",
+  "Q1288568"
+ ],
+ "capitals": []
+}

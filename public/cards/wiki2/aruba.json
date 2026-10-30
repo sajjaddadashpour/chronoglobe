@@ -1,0 +1,18 @@
+{
+ "name": "Aruba",
+ "found": true,
+ "title": "Aruba",
+ "description": "Country of the Kingdom of the Netherlands",
+ "extract": "Aruba, officially the Country of Aruba, is an island constituent country within the Kingdom of the Netherlands, in the southern Caribbean Sea 29 kilometres (18\u00a0mi) north of the Venezuelan peninsula of Paraguan\u00e1 and 80 kilometres (50\u00a0mi) north-west of Cura\u00e7ao. In 1986, Aruba became a constituent country within the Kingdom of the Netherlands and acquired the official name.",
+ "url": "https://en.wikipedia.org/wiki/Aruba",
+ "qid": "Q21203",
+ "p31": [
+  "Q15304003",
+  "Q112099",
+  "Q107390",
+  "Q6256"
+ ],
+ "capitals": [
+  "Oranjestad"
+ ]
+}

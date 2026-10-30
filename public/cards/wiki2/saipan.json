@@ -1,0 +1,14 @@
+{
+ "name": "Saipan",
+ "found": true,
+ "title": "Saipan, Northern Mariana Islands",
+ "description": "Largest island and capital of the Northern Mariana Islands",
+ "extract": "Saipan is the largest island and capital of the Northern Mariana Islands, an unincorporated territory of the United States in the western Pacific Ocean. According to 2020 estimates by the United States Census Bureau, the population of Saipan was 43,385. Its people have been United States citizens since the 1980s. Saipan is one of the main homes of the Chamorro and the Carolinians, the indigenous people of the Mariana Islands.",
+ "url": "https://en.wikipedia.org/wiki/Saipan%2C_Northern_Mariana_Islands",
+ "qid": "Q51679",
+ "p31": [
+  "Q23442",
+  "Q56061"
+ ],
+ "capitals": []
+}

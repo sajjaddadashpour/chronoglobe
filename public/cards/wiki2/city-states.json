@@ -1,0 +1,11 @@
+{
+ "name": "city-states",
+ "found": true,
+ "title": "City-state",
+ "description": "Sovereign state consisting primarily of a city and its territory",
+ "extract": "A city-state is an independent city that encompasses the totality of its sovereign territory. This concept stands in contrast to that of a regular state or country, which typically encompasses a capital city and additional urban centers, in addition to the countryside.",
+ "url": "https://en.wikipedia.org/wiki/City-state",
+ "qid": "Q133442",
+ "p31": [],
+ "capitals": []
+}

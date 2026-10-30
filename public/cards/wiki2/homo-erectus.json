@@ -1,0 +1,13 @@
+{
+ "name": "Homo erectus",
+ "found": true,
+ "title": "Homo erectus",
+ "description": "Extinct species of archaic human",
+ "extract": "Homo erectus is an extinct species of archaic human from the Pleistocene, spanning nearly 2 million years. It is the first human species to evolve a humanlike body plan and gait, to leave Africa and colonize Asia and Europe, and to wield fire. Some populations of H. erectus were ancestors of later human species, including H. heidelbergensis\u2014the last common ancestor of modern humans, Neanderthals, and Denisovans.",
+ "url": "https://en.wikipedia.org/wiki/Homo_erectus",
+ "qid": "Q101362",
+ "p31": [
+  "Q23038290"
+ ],
+ "capitals": []
+}

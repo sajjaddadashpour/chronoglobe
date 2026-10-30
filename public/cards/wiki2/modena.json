@@ -1,0 +1,15 @@
+{
+ "name": "Modena",
+ "found": true,
+ "title": "Modena",
+ "description": "City in Emilia-Romagna, Italy",
+ "extract": "Modena is a city and comune (municipality) on the south side of the Po Valley, in the Province of Modena, in the region of Emilia-Romagna in northern Italy. With a population of 184,361 as of 2026, it is the 20th-largest city in Italy.",
+ "url": "https://en.wikipedia.org/wiki/Modena",
+ "qid": "Q279",
+ "p31": [
+  "Q515",
+  "Q747074",
+  "Q1549591"
+ ],
+ "capitals": []
+}

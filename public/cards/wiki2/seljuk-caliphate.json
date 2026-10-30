@@ -1,0 +1,20 @@
+{
+ "name": "Seljuk Caliphate",
+ "found": true,
+ "title": "Seljuk Empire",
+ "description": "Turco-Persianate empire (1037\u20131194)",
+ "extract": "The Seljuk Empire, or the Great Seljuk Empire, was a high medieval, culturally Turco-Persian empire established and ruled by the Q\u00efn\u00efq branch of Oghuz Turks. The empire spanned a total area of 3.9\u00a0million square kilometres from Anatolia and the Levant in the west to the Hindu Kush in the east, and from Central Asia in the north to the Persian Gulf in the south, and covered the time period 1037\u20131308, though Seljuk rule beyond the Anatolian peninsula ended in 1194.",
+ "url": "https://en.wikipedia.org/wiki/Seljuk_Empire",
+ "qid": "Q3708094",
+ "p31": [
+  "Q3024240",
+  "Q48349"
+ ],
+ "capitals": [
+  "Nishapur",
+  "Ray",
+  "Isfahan",
+  "Hamadan",
+  "Merv"
+ ]
+}

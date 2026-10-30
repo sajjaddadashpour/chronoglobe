@@ -1,0 +1,16 @@
+{
+ "name": "Dumnonia",
+ "found": true,
+ "title": "Dumnonia",
+ "description": "Historic kingdom in Sub-Roman Britain",
+ "extract": "Dumnonia, a Latinised name, was a Brythonic kingdom that existed in Sub-Roman Britain between the 6th century CE and the 7th century CE in the more westerly parts of present-day South West England.",
+ "url": "https://en.wikipedia.org/wiki/Dumnonia",
+ "qid": "Q313136",
+ "p31": [
+  "Q3024240",
+  "Q17362920"
+ ],
+ "capitals": [
+  "Isca Dumnoniorum"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Cappadocia",
+ "found": true,
+ "title": "Cappadocia",
+ "description": "Historical region in Central Anatolia, Turkey",
+ "extract": "Cappadocia is a historical region in Central Anatolia region, Turkey. It is largely in the provinces of Nev\u015fehir, Kayseri, Aksaray, K\u0131r\u015fehir, Sivas and Ni\u011fde. Today, the touristic Cappadocia Region is located in Nev\u015fehir province.",
+ "url": "https://en.wikipedia.org/wiki/Cappadocia",
+ "qid": "Q217265",
+ "p31": [
+  "Q82794",
+  "Q1620908"
+ ],
+ "capitals": []
+}

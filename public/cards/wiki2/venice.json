@@ -1,0 +1,18 @@
+{
+ "name": "Venice",
+ "found": true,
+ "title": "Venice",
+ "description": "City in Veneto, Italy",
+ "extract": "Venice is a coastal city in northeastern Italy and the capital of the region of Veneto, as well as the Metropolitan City of Venice. It is built on a group of 126 islands that are separated by expanses of open water and by canals; portions of the city are linked by 472 bridges.",
+ "url": "https://en.wikipedia.org/wiki/Venice",
+ "qid": "Q641",
+ "p31": [
+  "Q747074",
+  "Q581830",
+  "Q2264924",
+  "Q515",
+  "Q1549591",
+  "Q4115680"
+ ],
+ "capitals": []
+}

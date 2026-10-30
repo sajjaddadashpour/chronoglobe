@@ -1,0 +1,16 @@
+{
+ "name": "Mercia",
+ "found": true,
+ "title": "Mercia",
+ "description": "Early English kingdom (527\u2013918)",
+ "extract": "Mercia was an early medieval Anglo-Saxon kingdom, one of the seven kingdoms of the Anglo-Saxon period. It was centred on the River Trent and its tributaries, in a region now known as the Midlands of England.",
+ "url": "https://en.wikipedia.org/wiki/Mercia",
+ "qid": "Q105092",
+ "p31": [
+  "Q3024240",
+  "Q1151405"
+ ],
+ "capitals": [
+  "Tamworth"
+ ]
+}

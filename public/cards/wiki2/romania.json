@@ -1,0 +1,17 @@
+{
+ "name": "Romania",
+ "found": true,
+ "title": "Romania",
+ "description": "Country in Southeastern and Central Europe",
+ "extract": "Romania is a country in Central and Southeastern Europe. It lies on the lower course of the Danube, north of the Balkan Peninsula, and on the northwestern shore of the Black Sea. It borders Ukraine to the north and east, Hungary to the west, Serbia to the southwest, Bulgaria to the south, Moldova to the east, and the Black Sea to the southeast.",
+ "url": "https://en.wikipedia.org/wiki/Romania",
+ "qid": "Q218",
+ "p31": [
+  "Q3624078",
+  "Q6256",
+  "Q179671"
+ ],
+ "capitals": [
+  "Bucharest"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Bashkirs",
+ "found": true,
+ "title": "Bashkirs",
+ "description": "Turkic ethnic group",
+ "extract": "The Bashkirs or Bashkorts are a Turkic ethnic group indigenous to Russia. They are concentrated in Bashkortostan, a republic of the Russian Federation and in the broader historical region of Badzhgard, which spans both sides of the Ural Mountains, where Eastern Europe meets North Asia.",
+ "url": "https://en.wikipedia.org/wiki/Bashkirs",
+ "qid": "Q485348",
+ "p31": [
+  "Q41710",
+  "Q2472587"
+ ],
+ "capitals": []
+}

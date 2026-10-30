@@ -1,0 +1,14 @@
+{
+ "name": "Slavs",
+ "found": true,
+ "title": "Slavs",
+ "description": "Grouping of people",
+ "extract": "The Slavs or Slavic people are groups of people who speak Slavic languages. Slavs are geographically distributed throughout regions of Eurasia; they predominantly inhabit Central Europe, Eastern Europe, Southeastern Europe, and Northern Asia, though there is a large Slavic minority scattered across the Baltic states and Central Asia, and a substantial Slavic diaspora in the Americas, Western Europe, and Northern Europe.",
+ "url": "https://en.wikipedia.org/wiki/Slavs",
+ "qid": "Q40477",
+ "p31": [
+  "Q719642",
+  "Q103817"
+ ],
+ "capitals": []
+}

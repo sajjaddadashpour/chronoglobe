@@ -1,0 +1,14 @@
+{
+ "name": "Pima",
+ "found": true,
+ "title": "Akimel O\u02bcodham",
+ "description": "Indigenous people in the US and Mexico",
+ "extract": "The Akimel O\u02bcodham or Akimel O\u02bcotham are an Indigenous people of the Americas living in the United States in central and southern Arizona and Northwestern Mexico in the states of Sonora and Chihuahua. The majority population of the two current bands of the Akimel O\u02bcodham in the United States is based in two reservations: the Keli Akimel O\u02bcotham on the Gila River Indian Community (GRIC) and the On\u02bck Akimel O\u02bcodham on the Salt River Pima-Maricopa Indian Community (SRPMIC).",
+ "url": "https://en.wikipedia.org/wiki/Akimel_O%CA%BCodham",
+ "qid": "Q209148",
+ "p31": [
+  "Q2472587",
+  "Q41710"
+ ],
+ "capitals": []
+}

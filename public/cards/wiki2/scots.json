@@ -1,0 +1,14 @@
+{
+ "name": "Scots",
+ "found": true,
+ "title": "Scots language",
+ "description": "West Germanic language",
+ "extract": "Scots is an Anglic language variety of West Germanic origin descended from Early Middle English. Thus, Modern Scots is a sister language of Modern English. Scots is classified as an official language of Scotland, a regional or minority language of Europe, and a vulnerable language by UNESCO. In a Scottish census from 2022, over 1.5\u00a0million people in Scotland reported being able to speak Scots.",
+ "url": "https://en.wikipedia.org/wiki/Scots_language",
+ "qid": "Q14549",
+ "p31": [
+  "Q33742",
+  "Q1288568"
+ ],
+ "capitals": []
+}

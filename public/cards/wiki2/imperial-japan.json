@@ -1,0 +1,17 @@
+{
+ "name": "Imperial Japan",
+ "found": true,
+ "title": "Empire of Japan",
+ "description": "Japanese nation state from 1868 to 1947",
+ "extract": "The Empire of Japan , also known as\u00a0the Japanese Empire or Imperial Japan, was the period of Japanese history spanning 79 years, starting with the Meiji Restoration on 3 January 1868, and ending with ratification of the Constitution of Japan on 3 May 1947. From August 1910 to September 1945, it included mainland Japan, Okinawa, the Kurils, Karafuto, Korea, and Taiwan.",
+ "url": "https://en.wikipedia.org/wiki/Empire_of_Japan",
+ "qid": "Q188712",
+ "p31": [
+  "Q3024240",
+  "Q48349"
+ ],
+ "capitals": [
+  "Tokyo City",
+  "Tokyo"
+ ]
+}

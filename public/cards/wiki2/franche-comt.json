@@ -1,0 +1,16 @@
+{
+ "name": "Franche-Comt\u00e9",
+ "found": true,
+ "title": "Franche-Comt\u00e9",
+ "description": "Region of France",
+ "extract": "Franche-Comt\u00e9 is a cultural and historical region of northeastern France. It is composed of the modern departments of Doubs, Jura, Haute-Sa\u00f4ne and the Territoire de Belfort. In 2021, its population was 1,179,601.",
+ "url": "https://en.wikipedia.org/wiki/Franche-Comt%C3%A9",
+ "qid": "Q16394",
+ "p31": [
+  "Q3502482",
+  "Q36784"
+ ],
+ "capitals": [
+  "Besan\u00e7on"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "German Empire",
+ "found": true,
+ "title": "German Empire",
+ "description": "German state from 1871 to 1918",
+ "extract": "The German Empire, also referred to as Imperial Germany or the Second Reich, was the period of the German Reich from the unification of Germany in 1871 until the November revolution in 1918, when Germany changed its form of government to a republic. The German Empire consisted of 25 states, each with its own nobility: four constituent kingdoms, six grand duchies, five duchies, seven principalities, three free Hanseatic cities, and one imperial territory.",
+ "url": "https://en.wikipedia.org/wiki/German_Empire",
+ "qid": "Q43287",
+ "p31": [
+  "Q11514315",
+  "Q3024240",
+  "Q3624078",
+  "Q48349"
+ ],
+ "capitals": [
+  "Berlin"
+ ]
+}

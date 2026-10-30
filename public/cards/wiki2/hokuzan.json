@@ -1,0 +1,16 @@
+{
+ "name": "Hokuzan",
+ "found": true,
+ "title": "Hokuzan",
+ "description": "One of three political entities which controlled Okinawa during Sanzan period",
+ "extract": "Hokuzan , also known as Sanhoku  before the 18th century, located in the north of Okinawa Island, was one of three independent political entities which controlled Okinawa in the 14th century during Sanzan period. The political entity was identified as a tiny country, a kingdom, or a principality by modern historians, however the rulers of Hokuzan were in fact not \"kings\" at all, but petty lords with their own retainers owing their direct service, and their own estates.",
+ "url": "https://en.wikipedia.org/wiki/Hokuzan",
+ "qid": "Q55523",
+ "p31": [
+  "Q3024240",
+  "Q417175"
+ ],
+ "capitals": [
+  "Nakijin"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Niue",
+ "found": true,
+ "title": "Niue",
+ "description": "Country in the South Pacific Ocean",
+ "extract": "Niue is a self-governing island country in the South Pacific Ocean, in Polynesia, part of Oceania. Like the neighbouring Cook Islands, it is in free association with New Zealand. Its population is predominantly Polynesian. As one of the world's largest coral islands, Niue is nicknamed \"The Rock\", which comes from the traditional name \"Rock of Polynesia\".",
+ "url": "https://en.wikipedia.org/wiki/Niue",
+ "qid": "Q34020",
+ "p31": [
+  "Q1138279",
+  "Q112099",
+  "Q6256"
+ ],
+ "capitals": [
+  "Alofi"
+ ]
+}

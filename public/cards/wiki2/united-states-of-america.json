@@ -1,0 +1,22 @@
+{
+ "name": "United States of America",
+ "found": true,
+ "title": "United States",
+ "description": "Country primarily in North America",
+ "extract": "The United States of America (USA), also known as the United States (U.S.) or America, is a country primarily located in North America. It is a federal republic consisting of 50 states and a federal capital district, Washington, D.C. The 48 contiguous states border Canada to the north and Mexico to the south, with the semi-exclave of Alaska in the northwest and the archipelago of Hawaii in the Pacific Ocean.",
+ "url": "https://en.wikipedia.org/wiki/United_States",
+ "qid": "Q30",
+ "p31": [
+  "Q3624078",
+  "Q1489259",
+  "Q6256",
+  "Q99541706",
+  "Q1520223",
+  "Q5035794"
+ ],
+ "capitals": [
+  "Washington, D.C.",
+  "Philadelphia",
+  "New York City"
+ ]
+}

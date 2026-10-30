@@ -1,0 +1,19 @@
+{
+ "name": "Tripolitania",
+ "found": true,
+ "title": "Tripolitania",
+ "description": "Historic region of Libya",
+ "extract": "Tripolitania, historically known as the Tripoli region, is a historic region and former province of Libya.",
+ "url": "https://en.wikipedia.org/wiki/Tripolitania",
+ "qid": "Q192435",
+ "p31": [
+  "Q82794",
+  "Q7252591",
+  "Q2113720",
+  "Q3502482",
+  "Q1620908"
+ ],
+ "capitals": [
+  "Tripoli"
+ ]
+}

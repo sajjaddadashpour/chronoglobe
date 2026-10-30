@@ -1,0 +1,18 @@
+{
+ "name": "Bahmani Kingdom",
+ "found": true,
+ "title": "Bahmani Kingdom",
+ "description": "Kingdom in the Deccan (1347\u20131527)",
+ "extract": "The Bahmani Kingdom, or the Bahmani Sultanate, was a late medieval Persianate kingdom that ruled the Deccan Plateau in India. The first independent Muslim sultanate of the Deccan, the Bahmani Kingdom came to power in 1347 during the rebellion of Ismail Mukh against Muhammad bin Tughlaq, the Sultan of Delhi. Ismail Mukh then abdicated in favour of Zafar Khan, who established the Bahmani Sultanate.",
+ "url": "https://en.wikipedia.org/wiki/Bahmani_Kingdom",
+ "qid": "Q374521",
+ "p31": [
+  "Q3024240",
+  "Q12759805",
+  "Q164950"
+ ],
+ "capitals": [
+  "Kalaburagi",
+  "Bidar"
+ ]
+}

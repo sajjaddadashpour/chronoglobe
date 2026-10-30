@@ -1,0 +1,18 @@
+{
+ "name": "Bahrain",
+ "found": true,
+ "title": "Bahrain",
+ "description": "Country in West Asia",
+ "extract": "Bahrain, officially the Kingdom of Bahrain, is an island country in the eastern part of Arabian Peninsula in West Asia. Situated near the western shore of the Persian Gulf, the country comprises a small archipelago of 33 natural islands and an additional 50 artificial islands, centred on Bahrain Island, which makes up around 80 percent of the country's landmass.",
+ "url": "https://en.wikipedia.org/wiki/Bahrain",
+ "qid": "Q398",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q6256",
+  "Q33837"
+ ],
+ "capitals": [
+  "Manama"
+ ]
+}

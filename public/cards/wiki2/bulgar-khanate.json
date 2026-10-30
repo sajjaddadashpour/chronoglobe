@@ -1,0 +1,20 @@
+{
+ "name": "Bulgar Khanate",
+ "found": true,
+ "title": "First Bulgarian Empire",
+ "description": "681\u20131018 state in Southeast Europe",
+ "extract": "The First Bulgarian Empire was a medieval state that existed in Southeastern and southeastern Central Europe between the 7th and 11th centuries AD. It was founded in 680\u2013681 after a group of Bulgars, led by Asparuh, moved south to the northeastern Balkans, and secured Byzantine recognition and their right to settle south of the Danube by defeating\u00a0\u2013\u00a0possibly with the help of local South Slavic tribes\u00a0\u2013\u00a0the Byzantine army led by Constantine IV.",
+ "url": "https://en.wikipedia.org/wiki/First_Bulgarian_Empire",
+ "qid": "Q203817",
+ "p31": [
+  "Q48349",
+  "Q3024240",
+  "Q2067184"
+ ],
+ "capitals": [
+  "Pliska",
+  "Veliki Preslav",
+  "Skopje",
+  "Ohrid"
+ ]
+}

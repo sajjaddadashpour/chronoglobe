@@ -1,0 +1,14 @@
+{
+ "name": "New Amsterdam",
+ "found": true,
+ "title": "New Amsterdam",
+ "description": "Dutch settlement (1624\u20131664)",
+ "extract": "New Amsterdam was a 17th-century Dutch settlement established at the southern tip of Manhattan Island that served as the seat of the colonial government in New Netherland. The initial trading factory gave rise to the settlement around Fort Amsterdam. The fort was situated on the strategic southern tip of the island of Manhattan and was meant to defend the fur trade operations of the Dutch West India Company in the North River.",
+ "url": "https://en.wikipedia.org/wiki/New_Amsterdam",
+ "qid": "Q223308",
+ "p31": [
+  "Q22674925",
+  "Q677678"
+ ],
+ "capitals": []
+}

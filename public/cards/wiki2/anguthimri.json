@@ -1,0 +1,15 @@
+{
+ "name": "Anguthimri",
+ "found": true,
+ "title": "Anguthimri language",
+ "description": "Extinct Australian Aboriginal language",
+ "extract": "Anguthimri is an extinct Paman language formerly spoken on the Cape York Peninsula of Queensland, Australia, by the Anguthimri people who lived in the area from the mouth of the Mission River north to Pennefather River and west to Duyfken Point. It is unknown when it became extinct.",
+ "url": "https://en.wikipedia.org/wiki/Anguthimri_language",
+ "qid": "Q4764288",
+ "p31": [
+  "Q34770",
+  "Q45762",
+  "Q38058796"
+ ],
+ "capitals": []
+}

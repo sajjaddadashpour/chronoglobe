@@ -1,0 +1,20 @@
+{
+ "name": "Malta",
+ "found": true,
+ "title": "Malta",
+ "description": "Mediterranean island country",
+ "extract": "Malta, officially the Republic of Malta, is an island country located in the central Mediterranean Sea. It consists of a number of islands, of which Malta and Gozo are the two main ones\u2014south of Italy, east of Tunisia, and north of Libya. Valletta is the country's capital. Malta is the world's tenth-smallest country by area, ninth-most densely populated, and 166th most populated. It consists of a single urban region, because of which it is often described as a city-state.",
+ "url": "https://en.wikipedia.org/wiki/Malta",
+ "qid": "Q233",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q179164",
+  "Q6256",
+  "Q51576574",
+  "Q140892892"
+ ],
+ "capitals": [
+  "Valletta"
+ ]
+}

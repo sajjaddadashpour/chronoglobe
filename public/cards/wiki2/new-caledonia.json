@@ -1,0 +1,16 @@
+{
+ "name": "New Caledonia",
+ "found": true,
+ "title": "New Caledonia",
+ "description": "French territory in the southwest Pacific Ocean",
+ "extract": "New Caledonia is a French territory consisting of a group of islands in the southwest Pacific Ocean, 220\u00a0km (140\u00a0mi) southwest of Vanuatu and 1,210\u00a0km (750\u00a0mi) east of Australia. Located 16,100\u00a0km (10,000\u00a0mi) from Metropolitan France, it forms a sui generis collectivity of the French Republic, having a unique legal status enshrined in a dedicated chapter of the French Constitution.",
+ "url": "https://en.wikipedia.org/wiki/New_Caledonia",
+ "qid": "Q33788",
+ "p31": [
+  "Q161243",
+  "Q719487"
+ ],
+ "capitals": [
+  "Noum\u00e9a"
+ ]
+}

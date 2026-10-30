@@ -1,0 +1,17 @@
+{
+ "name": "Rashtrakuta",
+ "found": true,
+ "title": "Rashtrakuta Empire",
+ "description": "Early medieval Indian dynasty (753\u2013982)",
+ "extract": "The Rashtrakuta Empire was an early medieval Indian empire ruling large parts of the Indian subcontinent between the 6th and 10th centuries. At their peak the Rashtrakutas of Manyakheta ruled a vast empire stretching from the Ganges River and Yamuna River doab in the north to Kanyakumari in the south, a fruitful time of political expansion, architectural achievements and famous literary contributions.",
+ "url": "https://en.wikipedia.org/wiki/Rashtrakuta_Empire",
+ "qid": "Q856691",
+ "p31": [
+  "Q164950",
+  "Q3024240",
+  "Q48349"
+ ],
+ "capitals": [
+  "Manyakheta"
+ ]
+}

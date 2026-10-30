@@ -1,0 +1,15 @@
+{
+ "name": "Trebizond",
+ "found": true,
+ "title": "Trabzon",
+ "description": "City in Turkey",
+ "extract": "Trabzon is a city on the Black Sea coast of northeastern Turkey and the capital of Trabzon Province. Historically known as Trebizond, the city was founded in 756 BC as Trapezous by Greeks originating from Miletus. It was added into the Achaemenid Empire by Cyrus the Great and was later part of the independent Kingdom of Pontus that challenged Rome until 68 BC.",
+ "url": "https://en.wikipedia.org/wiki/Trabzon",
+ "qid": "Q45301",
+ "p31": [
+  "Q2716259",
+  "Q1549591",
+  "Q515"
+ ],
+ "capitals": []
+}

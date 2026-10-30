@@ -1,0 +1,14 @@
+{
+ "name": "Kenya",
+ "found": true,
+ "title": "Kenya",
+ "description": "Country in East Africa",
+ "extract": "Kenya, officially the Republic of Kenya, is a country located in East Africa. With an estimated population of more than 54.2\u00a0million as of mid-2026, it is the 26th-most populous country in the world and the seventh-most populous in Africa. Kenya's capital and largest city is Nairobi. The second-largest and oldest city is Mombasa, a port city located on Mombasa Island. Other major cities within the country include Kisumu, Nakuru and Eldoret.",
+ "url": "https://en.wikipedia.org/wiki/Kenya",
+ "qid": "Q114",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": []
+}

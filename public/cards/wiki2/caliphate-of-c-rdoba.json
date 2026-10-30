@@ -1,0 +1,16 @@
+{
+ "name": "Caliphate of C\u00f3rdoba",
+ "found": true,
+ "title": "Umayyad state of C\u00f3rdoba",
+ "description": "State in Islamic Iberia (756\u20131031 CE)",
+ "extract": "The Emirate of C\u00f3rdoba, and from 929, the Caliphate of C\u00f3rdoba, was an Arab Islamic state ruled by the Umayyad dynasty from 756 to 1031. Its territory comprised most of the Iberian Peninsula, the Balearic Islands, and parts of North Africa, with its capital in C\u00f3rdoba. From 756 it was ruled as an independent emirate until Abd al-Rahman III proclaimed himself as caliph in 929.",
+ "url": "https://en.wikipedia.org/wiki/Umayyad_state_of_C%C3%B3rdoba",
+ "qid": "Q1337854",
+ "p31": [
+  "Q189898",
+  "Q3024240"
+ ],
+ "capitals": [
+  "C\u00f3rdoba"
+ ]
+}

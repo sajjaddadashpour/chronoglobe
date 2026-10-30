@@ -1,0 +1,14 @@
+{
+ "name": "Mysore",
+ "found": true,
+ "title": "Mysore",
+ "description": "City in Karnataka, India",
+ "extract": "Mysore, officially Mysuru, is a city in the southern Indian state of Karnataka. It is the administrative headquarters of Mysore district and Mysore division. As the traditional seat of the Wadiyar dynasty, the city functioned as the capital of the Kingdom of Mysore for almost six centuries. Known for its heritage structures, palaces, and its culture, Mysore has been called the \"City of Palaces\", the \"Heritage City\", and the \"Cultural capital of Karnataka\".",
+ "url": "https://en.wikipedia.org/wiki/Mysore",
+ "qid": "Q10086",
+ "p31": [
+  "Q515",
+  "Q1549591"
+ ],
+ "capitals": []
+}

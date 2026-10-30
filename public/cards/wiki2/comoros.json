@@ -1,0 +1,18 @@
+{
+ "name": "Comoros",
+ "found": true,
+ "title": "Comoros",
+ "description": "African island country in the Indian Ocean",
+ "extract": "The Comoros, officially the Union of the Comoros, is an archipelagic country made up of three islands in Southeast Africa, located at the northern end of the Mozambique Channel in the Indian Ocean. Its capital and largest city is Moroni. The predominant religion of the population\u2014and the official state religion\u2014is Islam. Comoros proclaimed its independence from France on 6 July 1975. The country has three official languages: Comorian, French and Arabic.",
+ "url": "https://en.wikipedia.org/wiki/Comoros",
+ "qid": "Q970",
+ "p31": [
+  "Q6256",
+  "Q3624078",
+  "Q112099",
+  "Q11815167"
+ ],
+ "capitals": [
+  "Moroni"
+ ]
+}

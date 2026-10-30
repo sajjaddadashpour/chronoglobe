@@ -1,0 +1,17 @@
+{
+ "name": "Sultanate of Zanzibar",
+ "found": true,
+ "title": "Sultanate of Zanzibar",
+ "description": "1856\u20131964 East African Muslim state",
+ "extract": "The Sultanate of Zanzibar, also known as the Zanzibar Sultanate, was an East African Muslim state controlled by the Sultan of Zanzibar, in existence between 1856 and 1964.",
+ "url": "https://en.wikipedia.org/wiki/Sultanate_of_Zanzibar",
+ "qid": "Q157904",
+ "p31": [
+  "Q3024240",
+  "Q12759805",
+  "Q48349"
+ ],
+ "capitals": [
+  "Zanzibar City"
+ ]
+}

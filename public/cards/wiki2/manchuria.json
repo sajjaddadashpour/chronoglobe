@@ -1,0 +1,13 @@
+{
+ "name": "Manchuria",
+ "found": true,
+ "title": "Manchuria",
+ "description": "Geographical region in Northeast Asia",
+ "extract": "Manchuria is a historical region in Northeast Asia encompassing the entirety of present-day Northeast China and parts of the modern-day Russian Far East south of the Uda River and the Tukuringra-Dzhagdy ranges.",
+ "url": "https://en.wikipedia.org/wiki/Manchuria",
+ "qid": "Q81126",
+ "p31": [
+  "Q1620908"
+ ],
+ "capitals": []
+}

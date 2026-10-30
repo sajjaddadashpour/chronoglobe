@@ -1,0 +1,17 @@
+{
+ "name": "Basutoland",
+ "found": true,
+ "title": "Basutoland",
+ "description": "British Colony from 1884 to 1966",
+ "extract": "Basutoland was a British Crown colony that existed from 1884 to 1966 in present-day Lesotho, bordered with the Cape Colony, Natal Colony and Orange River Colony until 1910 and completely surrounded by South Africa from 1910. Though the Basotho and their territory had been under British control starting in 1868, the rule by Cape Colony was unpopular and unable to control the territory.",
+ "url": "https://en.wikipedia.org/wiki/Basutoland",
+ "qid": "Q2340665",
+ "p31": [
+  "Q3024240",
+  "Q133156",
+  "Q1351282"
+ ],
+ "capitals": [
+  "Maseru"
+ ]
+}

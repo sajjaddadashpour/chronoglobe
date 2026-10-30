@@ -1,0 +1,18 @@
+{
+ "name": "Travancore",
+ "found": true,
+ "title": "Travancore",
+ "description": "Kingdom in southern India from 1729 to 1949",
+ "extract": "The Kingdom of Travancore, also known as the Thiruvithamkoor Kingdom and Travancore State, was a princely state in the Indian subcontinent that lasted from c. 1729 until 1949. It was ruled by the Travancore royal family from Padmanabhapuram, and later Thiruvananthapuram.",
+ "url": "https://en.wikipedia.org/wiki/Travancore",
+ "qid": "Q150058",
+ "p31": [
+  "Q3024240",
+  "Q1336152",
+  "Q1336152"
+ ],
+ "capitals": [
+  "Padmanabhapuram",
+  "Thiruvananthapuram"
+ ]
+}

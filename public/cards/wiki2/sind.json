@@ -1,0 +1,15 @@
+{
+ "name": "Sind",
+ "found": true,
+ "title": "Sindh",
+ "description": "Province of Pakistan",
+ "extract": "Sindh is a province of Pakistan, located in the southeastern region of the country. It is the third-largest Pakistani province by land area and second-largest by population. It is bounded by the Arabian Sea to the south and borders the provinces of Balochistan to the west and Punjab to the north; in addition to sharing an international border with the Indian states of Gujarat and Rajasthan to the east.",
+ "url": "https://en.wikipedia.org/wiki/Sindh",
+ "qid": "Q37211",
+ "p31": [
+  "Q15058985"
+ ],
+ "capitals": [
+  "Karachi"
+ ]
+}

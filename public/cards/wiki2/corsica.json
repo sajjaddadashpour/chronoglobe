@@ -1,0 +1,17 @@
+{
+ "name": "Corsica",
+ "found": true,
+ "title": "Corsica",
+ "description": "Island and administrative region of France",
+ "extract": "Corsica is an island in the Mediterranean Sea and one of the 18 regions of France. It is the fourth-largest island in the Mediterranean and lies southeast of the French mainland, west of the Italian Peninsula and immediately north of the Italian island of Sardinia, the nearest land mass. A single chain of mountains makes up two-thirds of the island. As of January 2026, it had a population of 365,636.",
+ "url": "https://en.wikipedia.org/wiki/Corsica",
+ "qid": "Q14112",
+ "p31": [
+  "Q36784",
+  "Q22923920",
+  "Q3502482"
+ ],
+ "capitals": [
+  "Ajaccio"
+ ]
+}

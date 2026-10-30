@@ -1,0 +1,15 @@
+{
+ "name": "Saxons",
+ "found": true,
+ "title": "Saxons",
+ "description": "Medieval cultural group from what is now Northern Germany",
+ "extract": "The Saxons, sometimes called the Old Saxons or Continental Saxons, were a Germanic people of early medieval \"Old\" Saxony which became a Carolingian \"stem duchy\" in 804, in what is now northern Germany.",
+ "url": "https://en.wikipedia.org/wiki/Saxons",
+ "qid": "Q101985",
+ "p31": [
+  "Q4204501",
+  "Q41710",
+  "Q133311"
+ ],
+ "capitals": []
+}

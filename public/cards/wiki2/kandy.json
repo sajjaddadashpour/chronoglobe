@@ -1,0 +1,14 @@
+{
+ "name": "Kandy",
+ "found": true,
+ "title": "Kandy",
+ "description": "Second largest city in Sri Lanka",
+ "extract": "Kandy is a major city located in the Central Province of Sri Lanka. It was the last capital of the Sinhalese monarchy from 1469 to 1818, under the Kingdom of Kandy. The city is situated in the midst of hills in the Kandy plateau. Kandy is the administrative capital of the Central Province, and considered as the cultural capital of Sri Lanka, due to its architectural heritage.",
+ "url": "https://en.wikipedia.org/wiki/Kandy",
+ "qid": "Q203197",
+ "p31": [
+  "Q515",
+  "Q486972"
+ ],
+ "capitals": []
+}

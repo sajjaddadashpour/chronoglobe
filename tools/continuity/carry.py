@@ -33,6 +33,13 @@ def load(f):
     o=os.path.join(D,'detail',f.replace('.geojson','.orig.geojson'))
     if not os.path.exists(o):os.makedirs(os.path.dirname(o),exist_ok=True);json.dump(json.load(open(os.path.join(D,f))),open(o,'w'),separators=(',',':'),ensure_ascii=False)
     return json.load(open(o))
+# CARVE: polities the basemap swallowed into a bigger neighbour; the earlier/later map's own shape is cut out of the victim(s).
+CARVE=[ # new name, from file, source NAME, to files, victims, source article
+ ('Gojoseon','world_bc300.geojson','Gojoseon',['world_bc200.geojson'],['Tungus'],'Gojoseon'),
+ ('Goryeo','world_1200.geojson','Goryeo',['world_1279.geojson','world_1300.geojson'],['Great Khanate'],'Goryeo'),
+ ('Korea','world_1492.geojson','Korea',['world_1400.geojson'],['Great Khanate'],'Joseon'),
+ ('Korea under Japanese rule','world_1900.geojson','Korea',['world_1914.geojson','world_1920.geojson','world_1930.geojson','world_1938.geojson'],['Empire of Japan'],'Korea_under_Japanese_rule'),
+]
 cur={};log=[]
 for n,src,tos,art in CARRY:
     sg=load(src) if src not in cur else cur[src]
@@ -47,5 +54,22 @@ for n,src,tos,art in CARRY:
         if not geom or geom.area<1:log.append(('no free room',n,t));continue
         g['features'].append({'type':'Feature','properties':{'NAME':n,'BORDERPRECISION':1,'CARRIED_FROM':src.replace('world_','').replace('.geojson',''),'SOURCE':W+art,'CONFIDENCE':'carried-forward'},'geometry':mapping(geom)})
         log.append(('carried',n,src,'->',t,round(geom.area,1)))
+for n,src,sn,tos,vic,art in CARVE:
+    sg=cur.get(src) or load(src)
+    S=unary_union([shape(f['geometry']).buffer(0) for f in sg['features'] if f.get('geometry') and f['properties'].get('NAME')==sn])
+    for t in tos:
+        if t not in cur:cur[t]=load(t)
+        g=cur[t]
+        if any(f['properties'].get('NAME')==n for f in g['features'] if f.get('geometry')):continue
+        others=unary_union([shape(f['geometry']).buffer(0) for f in g['features'] if f.get('geometry') and f['properties'].get('NAME') and f['properties'].get('NAME') not in vic])
+        geom=S.difference(others)
+        for f in g['features']:
+            if f.get('geometry') and f['properties'].get('NAME') in vic:
+                r=cw(shape(f['geometry']).buffer(0).difference(geom))
+                if r:f['geometry']=mapping(r)
+        geom=cw(geom)
+        if not geom:log.append(('no room',n,t));continue
+        g['features'].append({'type':'Feature','properties':{'NAME':n,'BORDERPRECISION':1,'CARRIED_FROM':src.replace('world_','').replace('.geojson',''),'SOURCE':W+art,'CONFIDENCE':'carried-forward'},'geometry':mapping(geom)})
+        log.append(('carved',n,'->',t,round(geom.area,1)))
 for t,g in cur.items():json.dump(g,open(os.path.join(D,t),'w'),separators=(',',':'),ensure_ascii=False)
 for l in log:print(*l)

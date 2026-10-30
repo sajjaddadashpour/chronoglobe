@@ -1,0 +1,16 @@
+{
+ "name": "Saint Barth\u00e9lemy",
+ "found": true,
+ "title": "Saint Barth\u00e9lemy",
+ "description": "Overseas collectivity of France",
+ "extract": "Saint Barth\u00e9lemy, officially the Territorial Collectivity of Saint Barth\u00e9lemy, also known as St. Barts and St. Barths (English) or St. Barth (French), is an overseas collectivity of France in the Caribbean. The island lies about 30 kilometres (19\u00a0mi) southeast of the island of Saint Martin. It is northeast of the Dutch islands of Saba and Sint Eustatius, and north of the independent country of Saint Kitts and Nevis.",
+ "url": "https://en.wikipedia.org/wiki/Saint_Barth%C3%A9lemy",
+ "qid": "Q25362",
+ "p31": [
+  "Q719487",
+  "Q23442"
+ ],
+ "capitals": [
+  "Gustavia"
+ ]
+}

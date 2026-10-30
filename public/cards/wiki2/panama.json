@@ -1,0 +1,17 @@
+{
+ "name": "Panama",
+ "found": true,
+ "title": "Panama",
+ "description": "Country in Central America",
+ "extract": "Panama, officially the Republic of Panama, is a country located at the southern end of Central America in North America, bordering South America. It is bordered by Costa Rica to the west, Colombia to the southeast, the Caribbean Sea to the north, and the Pacific Ocean to the south. Its capital and largest city is Panama City, whose metropolitan area is home to nearly half of the country's over 4\u00a0million inhabitants.",
+ "url": "https://en.wikipedia.org/wiki/Panama",
+ "qid": "Q804",
+ "p31": [
+  "Q3624078",
+  "Q7270",
+  "Q6256"
+ ],
+ "capitals": [
+  "Panama City"
+ ]
+}

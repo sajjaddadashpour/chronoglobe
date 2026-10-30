@@ -1,0 +1,15 @@
+{
+ "name": "Khazars",
+ "found": true,
+ "title": "Khazars",
+ "description": "Historical semi-nomadic Turkic ethnic group",
+ "extract": "The Khazars were a semi-nomadic Turkic people who established a major commercial empire in the late 6th century CE spanning the south of modern European Russia, southern Ukraine, and western Kazakhstan. It was the most powerful polity to emerge from the break-up of the Western Turkic Khaganate.",
+ "url": "https://en.wikipedia.org/wiki/Khazars",
+ "qid": "Q173282",
+ "p31": [
+  "Q4204501"
+ ],
+ "capitals": [
+  "Balanjar"
+ ]
+}

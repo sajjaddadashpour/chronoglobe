@@ -1,0 +1,13 @@
+{
+ "name": "Hispaniola (Spain)",
+ "found": true,
+ "title": "Hispaniola",
+ "description": "Caribbean island shared by the Dominican Republic and Haiti",
+ "extract": "Hispaniola is an island in the Greater Antilles of the Caribbean, located between Cuba and Puerto Rico. It is the most populous island in the West Indies and the second-largest by land area, after Cuba. Covering an area of 76,192-square-kilometre (29,418\u00a0sq\u00a0mi), it is divided into two separate sovereign countries: the Spanish\u2013speaking Dominican Republic to the east and the French and Haitian Creole\u2013speaking Haiti to the west.",
+ "url": "https://en.wikipedia.org/wiki/Hispaniola",
+ "qid": "Q25277",
+ "p31": [
+  "Q23442"
+ ],
+ "capitals": []
+}

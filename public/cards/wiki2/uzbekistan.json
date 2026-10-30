@@ -1,0 +1,17 @@
+{
+ "name": "Uzbekistan",
+ "found": true,
+ "title": "Uzbekistan",
+ "description": "Country in Central Asia",
+ "extract": "Uzbekistan, officially the Republic of Uzbekistan, formerly known as Uzbekia, is a sovereign, doubly landlocked country located in Central Asia. It is bordered by Kazakhstan to the north, Kyrgyzstan to the northeast, Tajikistan to the southeast, Afghanistan to the south, and Turkmenistan to the south-west. It is one of only two doubly landlocked countries in the world, the other being Liechtenstein.",
+ "url": "https://en.wikipedia.org/wiki/Uzbekistan",
+ "qid": "Q265",
+ "p31": [
+  "Q3624078",
+  "Q136361597",
+  "Q6256"
+ ],
+ "capitals": [
+  "Tashkent"
+ ]
+}

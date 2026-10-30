@@ -1,0 +1,14 @@
+{
+ "name": "Hadramaut",
+ "found": true,
+ "title": "Hadhramaut",
+ "description": "Region in southern Arabia",
+ "extract": "Hadhramaut is a geographic region in the southern part of the Arabian Peninsula which includes the Yemeni governorates of Hadhramaut, Shabwah and Mahrah, Dhofar in southwestern Oman, and Sharurah in the Najran Province of Saudi Arabia, and sometimes the Aden, Abyan and Lahij governorates of Yemen at a more stretched historical definition. The region's people are known as the Hadharem.",
+ "url": "https://en.wikipedia.org/wiki/Hadhramaut",
+ "qid": "Q1517159",
+ "p31": [
+  "Q82794",
+  "Q1620908"
+ ],
+ "capitals": []
+}

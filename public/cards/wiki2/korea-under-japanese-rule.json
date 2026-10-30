@@ -1,0 +1,17 @@
+{
+ "name": "Korea under Japanese rule",
+ "found": true,
+ "title": "Korea under Japanese rule",
+ "description": "1910\u20131945 colony of the Empire of Japan",
+ "extract": "From 1910 to 1945, Korea was ruled by the Empire of Japan as a colony under the name Ch\u014dsen (\u671d\u9bae), the Japanese reading of \"Joseon\".",
+ "url": "https://en.wikipedia.org/wiki/Korea_under_Japanese_rule",
+ "qid": "Q503585",
+ "p31": [
+  "Q133156",
+  "Q19953632",
+  "Q1048835"
+ ],
+ "capitals": [
+  "Keij\u014d"
+ ]
+}

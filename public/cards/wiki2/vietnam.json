@@ -1,0 +1,17 @@
+{
+ "name": "Vietnam",
+ "found": true,
+ "title": "Vietnam",
+ "description": "Country in Southeast Asia",
+ "extract": "Vietnam, officially the Socialist Republic of Viet Nam (SRV), is a country at the eastern edge of Mainland Southeast Asia. With an area of about 331,000 square kilometres and a population of over 102\u00a0million, it is the world's 16th-most populous country.",
+ "url": "https://en.wikipedia.org/wiki/Vietnam",
+ "qid": "Q881",
+ "p31": [
+  "Q3624078",
+  "Q849866",
+  "Q6256"
+ ],
+ "capitals": [
+  "Hanoi"
+ ]
+}

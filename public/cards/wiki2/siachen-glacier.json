@@ -1,0 +1,14 @@
+{
+ "name": "Siachen Glacier",
+ "found": true,
+ "title": "Siachen Glacier",
+ "description": "Glacier in the Karakoram range in the Himalayas",
+ "extract": "The Siachen Glacier is a glacier located in the eastern Karakoram range of the Himalayas, in Indian-administered Ladakh. It is situated just northeast of the terminal point NJ9842 of the Line of Control between India and Pakistan, and to the south of the Line of Actual Control between India and China, in the disputed Kashmir region. At 76\u00a0km (47\u00a0mi) long, it is the longest glacier in the Karakoram and second-longest in the world's non-polar areas.",
+ "url": "https://en.wikipedia.org/wiki/Siachen_Glacier",
+ "qid": "Q333946",
+ "p31": [
+  "Q35666",
+  "Q15239622"
+ ],
+ "capitals": []
+}

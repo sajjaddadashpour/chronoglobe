@@ -1,0 +1,17 @@
+{
+ "name": "Wetzlar",
+ "found": true,
+ "title": "Wetzlar",
+ "description": "City in Hesse, Germany",
+ "extract": "Wetzlar is a city in the state of Hesse, Germany. It is the twelfth largest city in Hesse with currently 55,371 inhabitants at the beginning of 2019. As an important cultural, industrial and commercial centre, the university town is one of the ten regional centres in the state of Hesse. A former free imperial city, it gained much of its fame as the seat of the Imperial Supreme Court (Reichskammergericht) of the Holy Roman Empire.",
+ "url": "https://en.wikipedia.org/wiki/Wetzlar",
+ "qid": "Q4178",
+ "p31": [
+  "Q134626",
+  "Q57318",
+  "Q26879763",
+  "Q3678424",
+  "Q42744322"
+ ],
+ "capitals": []
+}

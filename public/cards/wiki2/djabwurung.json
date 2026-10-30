@@ -1,0 +1,14 @@
+{
+ "name": "Djabwurung",
+ "found": true,
+ "title": "Djabwurrung language",
+ "description": "Extinct Aboriginal Australian language",
+ "extract": "Djab Wurrung is the extinct Aboriginal Australian language of the Djab Wurrung people of central Victoria.",
+ "url": "https://en.wikipedia.org/wiki/Djabwurrung_language",
+ "qid": "Q5285187",
+ "p31": [
+  "Q34770",
+  "Q1288568"
+ ],
+ "capitals": []
+}

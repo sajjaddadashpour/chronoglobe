@@ -1,0 +1,20 @@
+{
+ "name": "Jamaica",
+ "found": true,
+ "title": "Jamaica",
+ "description": "Caribbean nation",
+ "extract": "Jamaica is an island country in the Caribbean, covering 10,991 square kilometres (4,244\u00a0sq\u00a0mi). It is the third-largest island in the Greater Antilles and the Caribbean, after Cuba and Hispaniola. Jamaica lies about 145\u00a0km (78\u00a0nmi) south of Cuba, 191\u00a0km (103\u00a0nmi) west of Hispaniola, and 215\u00a0km (116\u00a0nmi) southeast of the Cayman Islands.",
+ "url": "https://en.wikipedia.org/wiki/Jamaica",
+ "qid": "Q766",
+ "p31": [
+  "Q202686",
+  "Q918240",
+  "Q112099",
+  "Q6256",
+  "Q3624078",
+  "Q11815167"
+ ],
+ "capitals": [
+  "Kingston"
+ ]
+}

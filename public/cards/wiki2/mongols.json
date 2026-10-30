@@ -1,0 +1,13 @@
+{
+ "name": "Mongols",
+ "found": true,
+ "title": "Mongols",
+ "description": "East Asian ethnic group",
+ "extract": "The Mongols are an East Asian ethnic group native to Mongolia and China, as well as parts of southern Siberia. The Mongols are the principal member of the large family of Mongolic peoples. The Oirats and the Buryats are classified either as distinct ethno-linguistic groups or as subgroups of Mongols.",
+ "url": "https://en.wikipedia.org/wiki/Mongols",
+ "qid": "Q41975",
+ "p31": [
+  "Q41710"
+ ],
+ "capitals": []
+}

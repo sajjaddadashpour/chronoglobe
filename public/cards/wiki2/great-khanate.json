@@ -1,0 +1,23 @@
+{
+ "name": "Great Khanate",
+ "found": true,
+ "title": "Yuan dynasty",
+ "description": "Mongol-led dynasty of China (1271\u20131368)",
+ "extract": "The Yuan dynasty, officially the Great Yuan, was a Mongol-led imperial dynasty of China and a successor state to the Mongol Empire after its division. It was established by Kublai, the fifth khagan-emperor of the Mongol Empire from the Borjigin clan, and lasted from 1271 to 1368 CE. In Chinese history, the Yuan dynasty followed the Song dynasty and preceded the Ming dynasty.",
+ "url": "https://en.wikipedia.org/wiki/Yuan_dynasty",
+ "qid": "Q7313",
+ "p31": [
+  "Q26883974",
+  "Q331644",
+  "Q50068795",
+  "Q1089515",
+  "Q11042",
+  "Q1292119",
+  "Q11514315",
+  "Q3624078",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Khanbaliq"
+ ]
+}

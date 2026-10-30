@@ -1,0 +1,15 @@
+{
+ "name": "Wallis and Futuna Islands",
+ "found": true,
+ "title": "Wallis and Futuna",
+ "description": "Overseas collectivity of France",
+ "extract": "Wallis and Futuna, officially the Territory of the Wallis and Futuna Islands, is a French island collectivity in the South Pacific, situated between Tuvalu to the northwest, Fiji to the southwest, Tonga to the southeast, Samoa to the east, and Tokelau to the northeast.",
+ "url": "https://en.wikipedia.org/wiki/Wallis_and_Futuna",
+ "qid": "Q35555",
+ "p31": [
+  "Q719487"
+ ],
+ "capitals": [
+  "Mata-Utu"
+ ]
+}

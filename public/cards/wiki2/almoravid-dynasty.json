@@ -1,0 +1,18 @@
+{
+ "name": "Almoravid dynasty",
+ "found": true,
+ "title": "Almoravid dynasty",
+ "description": "1040\u20131147 Berber dynasty in west Africa and Iberia",
+ "extract": "The Almoravid dynasty was a Berber Muslim dynasty centered in the territory of present-day Morocco. It established an empire that stretched over the western Maghreb and al-Andalus, starting in the 1050s and lasting until its fall to the Almohads in 1147.",
+ "url": "https://en.wikipedia.org/wiki/Almoravid_dynasty",
+ "qid": "Q75613",
+ "p31": [
+  "Q164950",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Azougui",
+  "Aghmat",
+  "Marrakech"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "Bulgaria",
+ "found": true,
+ "title": "Bulgaria",
+ "description": "Country in Southeastern Europe",
+ "extract": "Bulgaria, officially the Republic of Bulgaria, is a country in Southeastern Europe. It is situated on the eastern portion of the Balkans directly south of the Danube river and west of the Black Sea. Bulgaria is bordered by Greece and Turkey to the south, Serbia and North Macedonia to the west, and Romania across the Danube river to the north.",
+ "url": "https://en.wikipedia.org/wiki/Bulgaria",
+ "qid": "Q219",
+ "capitals": [
+  "Sofia"
+ ]
+}

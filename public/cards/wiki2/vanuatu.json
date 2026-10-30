@@ -1,0 +1,18 @@
+{
+ "name": "Vanuatu",
+ "found": true,
+ "title": "Vanuatu",
+ "description": "Country in Oceania",
+ "extract": "Vanuatu, officially the Republic of Vanuatu, is an archipelagic country in Melanesia located in the South Pacific Ocean. The archipelago, which is of volcanic origin, is 1,750\u00a0km (1,090\u00a0mi) east of northern Australia, 540\u00a0km (340\u00a0mi) northeast of New Caledonia, east of New Guinea, southeast of Solomon Islands, and west of Fiji.",
+ "url": "https://en.wikipedia.org/wiki/Vanuatu",
+ "qid": "Q686",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q6256",
+  "Q11815167"
+ ],
+ "capitals": [
+  "Port Vila"
+ ]
+}

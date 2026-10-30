@@ -1,0 +1,17 @@
+{
+ "name": "German South-West Africa",
+ "found": true,
+ "title": "German South West Africa",
+ "description": "Colony of the German Empire",
+ "extract": "German South West Africa officially known as the German South West Africa Protectorate, was a colony of the German Empire from 1884 until 1915, when it was captured by the Western Allies during World War I. However, Germany did not officially cede this territory until the 1919 Treaty of Versailles.",
+ "url": "https://en.wikipedia.org/wiki/German_South_West_Africa",
+ "qid": "Q153665",
+ "p31": [
+  "Q133156",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Otjimbingwe",
+  "Windhoek"
+ ]
+}

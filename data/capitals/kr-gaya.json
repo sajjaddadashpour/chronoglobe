@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "kr-gaya",
+ "label": "Gaya confederacy",
+ "records": [
+  {
+   "name": "Gimhae (Geumgwan Gaya)",
+   "start": 42,
+   "end": 532,
+   "source_url": "https://en.wikipedia.org/wiki/Gaya_confederacy",
+   "source_name": "Wikipedia: Gaya confederacy",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Goryeong (Daegaya)",
+   "start": 532,
+   "end": 562,
+   "source_url": "https://en.wikipedia.org/wiki/Gaya_confederacy",
+   "source_name": "Wikipedia: Gaya confederacy",
+   "confidence": "curated-verified"
+  }
+ ]
+}

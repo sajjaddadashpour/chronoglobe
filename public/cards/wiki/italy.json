@@ -1,0 +1,14 @@
+{
+ "name": "Italy",
+ "found": true,
+ "title": "Italy",
+ "description": "Country in Southern and Western Europe",
+ "extract": "Italy, officially the Italian Republic, is a country in Southern and Western Europe. It consists of a peninsula, which extends into the Mediterranean Sea, with the Alps on its northern land border, as well as nearly 800 islands, notably Sicily and Sardinia. Italy shares land borders with France to the west; Switzerland and Austria to the north; Slovenia to the east; and the two enclaves of Vatican City and San Marino.",
+ "url": "https://en.wikipedia.org/wiki/Italy",
+ "qid": "Q38",
+ "capitals": [
+  "Rome",
+  "Florence",
+  "Turin"
+ ]
+}

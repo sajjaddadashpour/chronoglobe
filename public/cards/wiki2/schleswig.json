@@ -1,0 +1,16 @@
+{
+ "name": "Schleswig",
+ "found": true,
+ "title": "Duchy of Schleswig",
+ "description": "Danish Duchy from 1058 to 1864",
+ "extract": "The Duchy of Schleswig was a duchy in Southern Jutland covering the area between about 60\u00a0km north and 70\u00a0km (45\u00a0mi) south of the current border between Germany and Denmark. The territory has been divided between the two countries since 1920, with Northern Schleswig in Denmark and Southern Schleswig in Germany. The region is also called Sleswick in English.",
+ "url": "https://en.wikipedia.org/wiki/Duchy_of_Schleswig",
+ "qid": "Q26167",
+ "p31": [
+  "Q1620908",
+  "Q154547"
+ ],
+ "capitals": [
+  "Schleswig"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Rajputs",
+ "found": true,
+ "title": "Rajput",
+ "description": "Social community of South Asia",
+ "extract": "R\u0101jp\u016bt, also called Th\u0101kur, is a large multi-component cluster of castes, kin bodies, and local groups, sharing social status and ideology of genealogical descent originating from the northern part of the Indian subcontinent. However, the derivation from r\u0101japutra is misleading because although many Rajputs belonged to some ruling clans, the majority of the Rajput community were common agricultural laborers whose main source of income was farming.",
+ "url": "https://en.wikipedia.org/wiki/Rajput",
+ "qid": "Q337487",
+ "p31": [
+  "Q41710",
+  "Q484416",
+  "Q1313923"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Pandya state",
+ "found": true,
+ "title": "Pandya dynasty",
+ "description": "Ancient Tamil dynasty of South India",
+ "extract": "The Pandya dynasty, also referred to as the Pandyas of Madurai, was an ancient Tamil dynasty of South India, and among the four great kingdoms of Tamilakam, the other three being the Pallavas, the Cholas and the Cheras. Existing since at least the 4th to 3rd centuries BCE, the dynasty passed through two periods of imperial dominance, the 6th to 10th centuries CE, and under the 'Later Pandyas'.",
+ "url": "https://en.wikipedia.org/wiki/Pandya_dynasty",
+ "qid": "Q844910",
+ "p31": [
+  "Q164950",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Madurai"
+ ]
+}

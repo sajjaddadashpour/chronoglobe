@@ -1,0 +1,19 @@
+{
+ "name": "Kara Khitai Khaganate",
+ "found": true,
+ "title": "Kara-Khanid Khanate",
+ "description": "Turkic state in Central Asia from 840 to 1212",
+ "extract": "The Kara-Khanid Khanate, also known as the Karakhanids, Qarakhanids, Ilek Khanids or the Afrasiabids, was a Karluk Turkic khanate that ruled Central Asia from the 9th to the early 13th century. The dynastic names of Karakhanids and Ilek Khanids refer to royal titles with Kara Khagan being the most important Turkic title up until the end of the dynasty.",
+ "url": "https://en.wikipedia.org/wiki/Kara-Khanid_Khanate",
+ "qid": "Q494354",
+ "p31": [
+  "Q3024240",
+  "Q26883974",
+  "Q331644",
+  "Q8436"
+ ],
+ "capitals": [
+  "Balasagun",
+  "Kashgar"
+ ]
+}

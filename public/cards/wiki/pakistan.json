@@ -1,0 +1,13 @@
+{
+ "name": "Pakistan",
+ "found": true,
+ "title": "Pakistan",
+ "description": "Country in South Asia",
+ "extract": "Pakistan, officially the Islamic Republic of Pakistan, is a country in South Asia. It is the fifth-most populous country, with a population of over 241.5 million, having the second-largest Muslim population in the world as of 2023. Islamabad is the nation's capital, while Karachi is its largest city and financial centre. Pakistan is the 33rd-largest country by area.",
+ "url": "https://en.wikipedia.org/wiki/Pakistan",
+ "qid": "Q843",
+ "capitals": [
+  "Islamabad",
+  "Rawalpindi"
+ ]
+}

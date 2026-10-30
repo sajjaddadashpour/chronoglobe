@@ -1,0 +1,19 @@
+{
+ "name": "Visigothic Kingdom",
+ "found": true,
+ "title": "Visigothic Kingdom",
+ "description": "418\u2013720 kingdom in Iberia",
+ "extract": "The Visigothic Kingdom, Visigothic Spain or Kingdom of the Goths was a barbarian kingdom that occupied what is now southwestern France and the Iberian Peninsula from the 5th to the 8th century. One of the Germanic successor states to the Western Roman Empire, it was originally created by the settlement of the Visigoths under King Wallia in the province of Gallia Aquitania in southwest Gaul by the Roman government and then extended by conquest over all of Hispania.",
+ "url": "https://en.wikipedia.org/wiki/Visigothic_Kingdom",
+ "qid": "Q126936",
+ "p31": [
+  "Q3024240",
+  "Q1250464",
+  "Q3446291"
+ ],
+ "capitals": [
+  "Toulouse",
+  "Toledo",
+  "Barcelona"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Dominion of Newfoundland",
+ "found": true,
+ "title": "Dominion of Newfoundland",
+ "description": "British dominion in North America from 1907 to 1949",
+ "extract": "The Dominion of Newfoundland, or simply Newfoundland, was a British Dominion in eastern North America, today the modern Canadian province of Newfoundland and Labrador. It included the island of Newfoundland, and Labrador on the continental mainland. Newfoundland was one of the original dominions under the Balfour Declaration of 1926, and accordingly enjoyed a constitutional status equivalent to the other dominions of the time.",
+ "url": "https://en.wikipedia.org/wiki/Dominion_of_Newfoundland",
+ "qid": "Q38610",
+ "p31": [
+  "Q223832",
+  "Q3024240"
+ ],
+ "capitals": [
+  "St. John's"
+ ]
+}

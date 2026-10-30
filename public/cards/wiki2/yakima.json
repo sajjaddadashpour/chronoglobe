@@ -1,0 +1,14 @@
+{
+ "name": "Yakima",
+ "found": true,
+ "title": "Yakima, Washington",
+ "description": "City in Washington, United States",
+ "extract": "Yakima is a city in and the county seat of Yakima County, Washington, United States, and the state's 11th most populous city. As of the 2020 census, the city had a total population of 96,968 and a metropolitan population of 256,728. The unincorporated suburban areas of West Valley and Terrace Heights are considered a part of greater Yakima.",
+ "url": "https://en.wikipedia.org/wiki/Yakima%2C_Washington",
+ "qid": "Q499203",
+ "p31": [
+  "Q1093829",
+  "Q62049"
+ ],
+ "capitals": []
+}

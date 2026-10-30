@@ -1,0 +1,19 @@
+{
+ "name": "Marshall Islands",
+ "found": true,
+ "title": "Marshall Islands",
+ "description": "Island country in the Pacific Ocean",
+ "extract": "The Marshall Islands, officially the Republic of the Marshall Islands, is an archipelagic country in Oceania. The sovereign state lies west of the International Date Line and north of the equator in the Micronesia region of the Northwestern Pacific Ocean.",
+ "url": "https://en.wikipedia.org/wiki/Marshall_Islands",
+ "qid": "Q709",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q985073",
+  "Q11815167",
+  "Q6256"
+ ],
+ "capitals": [
+  "Majuro"
+ ]
+}

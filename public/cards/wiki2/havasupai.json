@@ -1,0 +1,14 @@
+{
+ "name": "Havasupai",
+ "found": true,
+ "title": "Havasupai",
+ "description": "Indigenous ethnic group of Arizona, US",
+ "extract": "The Havasupai people are a Native American people and tribe who have lived in the Grand Canyon for at least the past 800 years. Their name means \"people of the blue-green water\", referring to Havasu Creek, a tributary of the Colorado.",
+ "url": "https://en.wikipedia.org/wiki/Havasupai",
+ "qid": "Q1500686",
+ "p31": [
+  "Q6024707",
+  "Q7840353"
+ ],
+ "capitals": []
+}

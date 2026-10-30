@@ -1,0 +1,15 @@
+{
+ "name": "Harapunchai",
+ "found": true,
+ "title": "Haripu\u00f1jaya",
+ "description": "Mon kingdom",
+ "extract": "Haripu\u00f1jaya, also spelled Haribhu\u00f1jaya, was an ancient Mon kingdom in what is now Northern Thailand, existing from the 7th or 8th to 13th century CE. Its capital was at Lamphun, which at the time was also called Haripu\u00f1jaya. In 1292 the city was besieged and captured by Mangrai of the Tai kingdom of Lan Na.",
+ "url": "https://en.wikipedia.org/wiki/Haripu%C3%B1jaya",
+ "qid": "Q255931",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Lamphun"
+ ]
+}

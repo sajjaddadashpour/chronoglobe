@@ -1,0 +1,14 @@
+{
+ "name": "Blackfoot Confederacy",
+ "found": true,
+ "title": "Blackfoot Confederacy",
+ "description": "Name of a linguistically related group",
+ "extract": "The Blackfoot Confederacy, Niits\u00edtapi, or Siksik\u00e1\u00ed'tsitapi, is a historic collective name for linguistically related groups that make up the Blackfoot or Blackfeet people: the Siksika (\"Blackfoot\"), the Kainai or Blood, and two sections of the Peigan or Piegan or Piikani \u2013 the Northern Piikani (Aap\u00e1tohsipik\u00e1ni) and the Southern Piikani.",
+ "url": "https://en.wikipedia.org/wiki/Blackfoot_Confederacy",
+ "qid": "Q388264",
+ "p31": [
+  "Q41710",
+  "Q7840289"
+ ],
+ "capitals": []
+}

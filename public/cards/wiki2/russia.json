@@ -1,0 +1,20 @@
+{
+ "name": "Russia",
+ "found": true,
+ "title": "Russia",
+ "description": "Country in Eastern Europe and North Asia",
+ "extract": "Russia, or the Russian Federation, is a country in Eastern Europe and North Asia. It is the largest country in the world, spanning eleven time zones and sharing land borders with fourteen countries. With a population of over 140 million, Russia is the most populous country in Europe and the ninth-most populous in the world. It is a highly urbanised country, with three-fourths of its population living in urban areas.",
+ "url": "https://en.wikipedia.org/wiki/Russia",
+ "qid": "Q159",
+ "p31": [
+  "Q3624078",
+  "Q859563",
+  "Q6256",
+  "Q1323642",
+  "Q127693126"
+ ],
+ "capitals": [
+  "Moscow",
+  "Saint Petersburg"
+ ]
+}

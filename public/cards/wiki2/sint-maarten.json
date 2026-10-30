@@ -1,0 +1,17 @@
+{
+ "name": "Sint Maarten",
+ "found": true,
+ "title": "Sint Maarten",
+ "description": "Island country within the Kingdom of the Netherlands",
+ "extract": "Sint Maarten, officially the Country of Sint Maarten, is a constituent country of the Kingdom of the Netherlands located in the Caribbean region of North America. With a population of 58,477 as of June 2023 on an area of 34\u00a0km2 (13\u00a0sq\u00a0mi), it encompasses the southern 44% of the divided island of Saint Martin, while the northern 56% of the island constitutes the French overseas collectivity of Saint Martin. Sint Maarten's capital is Philipsburg.",
+ "url": "https://en.wikipedia.org/wiki/Sint_Maarten",
+ "qid": "Q26273",
+ "p31": [
+  "Q112099",
+  "Q15304003",
+  "Q6256"
+ ],
+ "capitals": [
+  "Philipsburg"
+ ]
+}

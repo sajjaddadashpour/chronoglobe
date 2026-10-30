@@ -1,0 +1,13 @@
+{
+ "name": "Frisians",
+ "found": true,
+ "title": "Frisians",
+ "description": "Ethnic group native to Germany and the Netherlands",
+ "extract": "The Frisians are an ethnic group indigenous to Northwestern Europe on the coastal regions of northern Netherlands, north-western Germany and southwestern Denmark. They inhabit an area known as Frisia and are concentrated in the Dutch province of Friesland and, in Germany, East Frisia and North Frisia.",
+ "url": "https://en.wikipedia.org/wiki/Frisians",
+ "qid": "Q106416",
+ "p31": [
+  "Q41710"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Apache",
+ "found": true,
+ "title": "Apache",
+ "description": "Indigenous peoples of the United States",
+ "extract": "The Apache are several Southern Athabaskan language-speaking peoples of the Southwest, the Southern Plains and Northern Mexico. They are linguistically related to the Navajo. They migrated from the Athabascan homelands in the north into the Southwest between 1000 and 1500 CE.",
+ "url": "https://en.wikipedia.org/wiki/Apache",
+ "qid": "Q102090",
+ "p31": [
+  "Q103817",
+  "Q41710"
+ ],
+ "capitals": []
+}

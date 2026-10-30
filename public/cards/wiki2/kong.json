@@ -1,0 +1,16 @@
+{
+ "name": "Kong",
+ "found": true,
+ "title": "Kong Empire",
+ "description": "Historical Islamic West African trading empire",
+ "extract": "The Kong Empire (1710\u20131898), also known as the Wattara Empire or Ouattara Empire for its founder Seku Watara, was a pre-colonial state centered in what is now northeastern Ivory Coast that also encompassed much of present-day Burkina Faso and parts of Mali and Ghana. It established a largely decentralized commercial empire based upon linkages between merchant houses, protecting trade routes throughout the region.",
+ "url": "https://en.wikipedia.org/wiki/Kong_Empire",
+ "qid": "Q1587244",
+ "p31": [
+  "Q3024240",
+  "Q7275"
+ ],
+ "capitals": [
+  "Kong"
+ ]
+}

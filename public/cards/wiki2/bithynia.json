@@ -1,0 +1,16 @@
+{
+ "name": "Bithynia",
+ "found": true,
+ "title": "Bithynia",
+ "description": "Region in Anatolia",
+ "extract": "Bithynia is a geographical region of northwestern Asia Minor, adjoining the Sea of Marmara, the Bosporus, and the Black Sea. It borders Mysia to the southwest, Paphlagonia to the northeast along the Black Sea coast, and Phrygia to the southeast towards the interior of Asia Minor.",
+ "url": "https://en.wikipedia.org/wiki/Bithynia",
+ "qid": "Q373189",
+ "p31": [
+  "Q34876",
+  "Q3024240",
+  "Q1414991",
+  "Q1620908"
+ ],
+ "capitals": []
+}

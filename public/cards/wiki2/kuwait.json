@@ -1,0 +1,17 @@
+{
+ "name": "Kuwait",
+ "found": true,
+ "title": "Kuwait",
+ "description": "Country in West Asia",
+ "extract": "Kuwait, officially the State of Kuwait, is a country in West Asia. With a coastline of approximately 500\u00a0km (311\u00a0mi), it is situated at the head of the Persian Gulf in the northeastern edge of the Arabian Peninsula, bordering Iraq to the north and Saudi Arabia to the south. Kuwait is geographically the second closest Gulf country to mainland Iran after Iraq.",
+ "url": "https://en.wikipedia.org/wiki/Kuwait",
+ "qid": "Q817",
+ "p31": [
+  "Q6256",
+  "Q3624078",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Kuwait City"
+ ]
+}

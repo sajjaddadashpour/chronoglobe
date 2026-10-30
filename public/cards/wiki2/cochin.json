@@ -1,0 +1,14 @@
+{
+ "name": "Cochin",
+ "found": true,
+ "title": "Kochi",
+ "description": "Metropolis in Kerala, India",
+ "extract": "Kochi, formerly known as Cochin, is a major port city along the Malabar Coast of India bordering the Laccadive Sea. It is part of the district of Ernakulam in the state of Kerala and is the financial, industrial and commercial capital of the state. The city is also commonly referred to as Ernakulam, which is its central business district.",
+ "url": "https://en.wikipedia.org/wiki/Kochi",
+ "qid": "Q1800",
+ "p31": [
+  "Q515",
+  "Q1549591"
+ ],
+ "capitals": []
+}

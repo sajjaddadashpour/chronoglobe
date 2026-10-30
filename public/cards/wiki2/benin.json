@@ -1,0 +1,17 @@
+{
+ "name": "Benin",
+ "found": true,
+ "title": "Benin",
+ "description": "Country in West Africa",
+ "extract": "Benin, officially the Republic of Benin, formerly known as Dahomey, is a country in West Africa. It is bordered by Togo to the west, Nigeria to the east, Burkina Faso to the northwest, and Niger to the northeast. The majority of its population lives on the southern coastline of the Bight of Benin, part of the Gulf of Guinea in the northernmost tropical portion of the Atlantic Ocean.",
+ "url": "https://en.wikipedia.org/wiki/Benin",
+ "qid": "Q962",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Porto-Novo",
+  "Cotonou"
+ ]
+}

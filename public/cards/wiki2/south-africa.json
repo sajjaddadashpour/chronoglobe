@@ -1,0 +1,18 @@
+{
+ "name": "South Africa",
+ "found": true,
+ "title": "South Africa",
+ "description": "Country in Southern Africa",
+ "extract": "South Africa, officially the Republic of South Africa (RSA), is the southernmost country in Africa. The country consists of nine provinces, and is bounded to the south by 2,798 kilometres of coastline that stretches along the South Atlantic and Indian Ocean; to the north by the neighbouring countries of Namibia, Botswana, and Zimbabwe; and to the east and northeast by Mozambique and Eswatini. South Africa also encloses Lesotho.",
+ "url": "https://en.wikipedia.org/wiki/South_Africa",
+ "qid": "Q258",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Pretoria",
+  "Bloemfontein",
+  "Cape Town"
+ ]
+}

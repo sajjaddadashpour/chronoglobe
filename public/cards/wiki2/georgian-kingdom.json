@@ -1,0 +1,17 @@
+{
+ "name": "Georgian Kingdom",
+ "found": true,
+ "title": "Kingdom of Georgia",
+ "description": "State in the Caucasus from 1008 to 1490",
+ "extract": "The Kingdom of Georgia, also known as the Georgian Empire, was a medieval Eurasian monarchy that was founded in c. 1008 AD. It reached its Golden Age of political and economic strength during the reign of King David IV and Queen Tamar the Great from the 11th to 13th centuries. Georgia became one of the pre-eminent nations of the Christian East, and its pan-Caucasian empire and network of tributaries stretched from Eastern Europe to Anatolia and northern frontiers of Iran.",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_Georgia",
+ "qid": "Q154667",
+ "p31": [
+  "Q3024240",
+  "Q417175"
+ ],
+ "capitals": [
+  "Kutaisi",
+  "Tbilisi"
+ ]
+}

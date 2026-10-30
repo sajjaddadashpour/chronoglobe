@@ -1,0 +1,15 @@
+{
+ "name": "Anguilla",
+ "found": true,
+ "title": "Anguilla",
+ "description": "British Overseas Territory in the Leeward Islands",
+ "extract": "Anguilla is a British Overseas Territory of the Caribbean region in the North Atlantic Ocean. It is one of the most northerly of the Leeward Islands in the Lesser Antilles, lying east of Puerto Rico and the Virgin Islands and directly north of Saint Martin. The territory consists of the main island of Anguilla, approximately 16 miles long by 3 miles (5\u00a0km) wide at its widest point, together with a number of much smaller islands and cays with no permanent population.",
+ "url": "https://en.wikipedia.org/wiki/Anguilla",
+ "qid": "Q25228",
+ "p31": [
+  "Q46395"
+ ],
+ "capitals": [
+  "The Valley"
+ ]
+}

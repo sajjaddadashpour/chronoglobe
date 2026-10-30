@@ -1,0 +1,18 @@
+{
+ "name": "Union of South Africa",
+ "found": true,
+ "title": "Union of South Africa",
+ "description": "British dominion in southern Africa from 1910 to 1961",
+ "extract": "The Union of South Africa was a British Dominion and, later, a Commonwealth realm in southern Africa from 1910 to 1961. It was the historical predecessor to the present-day Republic of South Africa. It came into existence on 31 May 1910 with the unification of the Cape, Natal, Transvaal, and Orange River colonies. It included the territories that were formerly part of the South African Republic and the Orange Free State.",
+ "url": "https://en.wikipedia.org/wiki/Union_of_South_Africa",
+ "qid": "Q193619",
+ "p31": [
+  "Q223832",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Cape Town",
+  "Bloemfontein",
+  "Pretoria"
+ ]
+}

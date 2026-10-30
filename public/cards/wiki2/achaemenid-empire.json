@@ -1,0 +1,16 @@
+{
+ "name": "Achaemenid Empire",
+ "found": true,
+ "title": "Achaemenid Empire",
+ "description": "Ancient Iranian empire, 550\u2013330 BC",
+ "extract": "The Achaemenid Empire was an ancient Iranian empire founded by Cyrus the Great of the Achaemenid dynasty in 550 BC. At peak, its territorial extent was roughly 5.5\u00a0million square kilometres, making it the largest empire of its time.",
+ "url": "https://en.wikipedia.org/wiki/Achaemenid_Empire",
+ "qid": "Q389688",
+ "capitals": [
+  "Babylon",
+  "Pasargadae",
+  "Persepolis",
+  "Susa",
+  "Ecbatana"
+ ]
+}

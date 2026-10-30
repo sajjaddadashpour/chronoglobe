@@ -1,0 +1,16 @@
+{
+ "name": "United Arab Emirates",
+ "found": true,
+ "title": "United Arab Emirates",
+ "description": "Country in West Asia",
+ "extract": "The United Arab Emirates (UAE), also known simply as the Emirates, is a country in West Asia, situated at the eastern end of the Arabian Peninsula. It is a federal semi-constitutional monarchy made up of seven emirates, with Abu Dhabi serving as its national capital. The UAE borders Oman to the east and northeast, and Saudi Arabia to the south and southwest. It shares maritime borders with Saudi Arabia, Qatar, and Iran in the Persian Gulf, and with Oman in the Gulf of Oman.",
+ "url": "https://en.wikipedia.org/wiki/United_Arab_Emirates",
+ "qid": "Q878",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Abu Dhabi"
+ ]
+}

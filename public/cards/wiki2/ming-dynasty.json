@@ -1,0 +1,21 @@
+{
+ "name": "Ming dynasty",
+ "found": true,
+ "title": "Ming dynasty",
+ "description": "Imperial dynasty of China (1368\u20131644)",
+ "extract": "The Ming dynasty, officially the Great Ming, was an imperial dynasty of China that ruled from 1368 to 1644, following the collapse of the Mongol-led Yuan dynasty. The Ming was the last imperial dynasty of China ruled by the Han people, the majority ethnic group in China.",
+ "url": "https://en.wikipedia.org/wiki/Ming_dynasty",
+ "qid": "Q9903",
+ "p31": [
+  "Q50068795",
+  "Q3624078",
+  "Q11042",
+  "Q11514315",
+  "Q1292119"
+ ],
+ "capitals": [
+  "Yingtian Fu",
+  "Shuntian Fu",
+  "Nanjing"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Lozi",
+ "found": true,
+ "title": "Lozi language",
+ "description": "Bantu language spoken in southern Africa",
+ "extract": "Lozi, also known as Silozi and Rozi, is a Bantu language of the Niger\u2013Congo language family within the Sotho\u2013Tswana branch of Zone S (S.30), that is spoken by the Lozi people, primarily in southwestern Zambia and in Namibia. The language is most closely related to Northern Sotho, Tswana (Setswana), Kgalagari (SheKgalagari) and Sotho. Lozi is sometimes written as Rotse. Silozi is the endonym.",
+ "url": "https://en.wikipedia.org/wiki/Lozi_language",
+ "qid": "Q33628",
+ "p31": [
+  "Q34770",
+  "Q1288568"
+ ],
+ "capitals": []
+}

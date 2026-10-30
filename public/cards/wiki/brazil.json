@@ -1,0 +1,13 @@
+{
+ "name": "Brazil",
+ "found": true,
+ "title": "Brazil",
+ "description": "Country in South America",
+ "extract": "Brazil, officially the Federative Republic of Brazil, is the largest country in South America. It is also the world's fifth-largest country by area and the seventh-largest by population, with over 214 million people. Brazil is a federation composed of 26 states and a Federal District, which hosts the capital, Bras\u00edlia. Its most populous city is S\u00e3o Paulo, followed by Rio de Janeiro.",
+ "url": "https://en.wikipedia.org/wiki/Brazil",
+ "qid": "Q155",
+ "capitals": [
+  "Rio de Janeiro",
+  "Bras\u00edlia"
+ ]
+}

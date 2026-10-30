@@ -1,0 +1,15 @@
+{
+ "name": "Bularnu",
+ "found": true,
+ "title": "Yindjilandji",
+ "description": "Indigenous Australian people",
+ "extract": "The Yindjilandji are an Indigenous Australian people of the Northern Territory.",
+ "url": "https://en.wikipedia.org/wiki/Yindjilandji",
+ "qid": "Q10723541",
+ "p31": [
+  "Q34770",
+  "Q45762",
+  "Q38058796"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Segu",
+ "found": true,
+ "title": "S\u00e9gou Empire",
+ "description": "West African state from 1712 to 1861",
+ "extract": "The S\u00e9gou Empire was one of the largest states of West Africa in the 18th century. Along with Kaarta it was one of the most important successors of the Songhai Empire. Based on an earlier kingdom established in 1640, it grew into a powerful empire in the early 18th century under Bit\u00f2n Coulibaly. The empire existed as a centralized state from 1712 until the 1861 invasion by the Toucouleur conqueror El Hadj Umar Tall.",
+ "url": "https://en.wikipedia.org/wiki/S%C3%A9gou_Empire",
+ "qid": "Q762084",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "S\u00e9gou"
+ ]
+}

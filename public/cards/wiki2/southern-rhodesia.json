@@ -1,0 +1,16 @@
+{
+ "name": "Southern Rhodesia",
+ "found": true,
+ "title": "Southern Rhodesia",
+ "description": "British colony in Africa (1923\u20131980)",
+ "extract": "Southern Rhodesia was a landlocked, self-governing colony of the British Empire in what is today the country of Zimbabwe. The colony's territory was initially conquered and administered by the British South Africa Company (BSAC), which was founded in 1888 by Cecil Rhodes for the purpose of occupying and settling the region.",
+ "url": "https://en.wikipedia.org/wiki/Southern_Rhodesia",
+ "qid": "Q750583",
+ "p31": [
+  "Q1351282",
+  "Q133156"
+ ],
+ "capitals": [
+  "Harare"
+ ]
+}

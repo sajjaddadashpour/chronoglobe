@@ -1,0 +1,18 @@
+{
+ "name": "Slovenia",
+ "found": true,
+ "title": "Slovenia",
+ "description": "Country in Central Europe",
+ "extract": "Slovenia, officially the Republic of Slovenia, is a country in Central Europe. It borders Italy to its west, Austria to its north, Hungary to its northeast, and Croatia to its south and southeast; its southwestern boundary consists of a 46.6-kilometre (29.0\u00a0mi) coastline on the Adriatic Sea. The country is mostly mountainous and forested, covering 20,271 square kilometres (7,827\u00a0sq\u00a0mi). Its population is approximately 2.1\u00a0million people. Slovene is the official language.",
+ "url": "https://en.wikipedia.org/wiki/Slovenia",
+ "qid": "Q215",
+ "p31": [
+  "Q3624078",
+  "Q51576574",
+  "Q6256",
+  "Q22909549"
+ ],
+ "capitals": [
+  "Ljubljana"
+ ]
+}

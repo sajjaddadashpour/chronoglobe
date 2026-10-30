@@ -1,0 +1,14 @@
+{
+ "name": "Wathaurong",
+ "found": true,
+ "title": "Wadawurrung",
+ "description": "Aboriginal Australian people in Victoria",
+ "extract": "The Wadawurrung nation, also called the Wathaurong, or Wathaurung, are an Aboriginal Australian people living in the area near Melbourne, Geelong, and the Bellarine Peninsula in the state of Victoria. They are part of the Kulin alliance. The Wathaurong language was spoken by 25 clans south of the Werribee River and the Bellarine Peninsula to Streatham. The area they inhabit has been occupied for at least the last 25,000 years.",
+ "url": "https://en.wikipedia.org/wiki/Wadawurrung",
+ "qid": "Q1241391",
+ "p31": [
+  "Q41710",
+  "Q170355"
+ ],
+ "capitals": []
+}

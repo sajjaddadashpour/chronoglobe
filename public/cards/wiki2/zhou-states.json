@@ -1,0 +1,15 @@
+{
+ "name": "Zhou states",
+ "found": true,
+ "title": "Zhou dynasty",
+ "description": "Chinese dynasty from c. 1046 to 256 BC",
+ "extract": "The Zhou dynasty was a royal dynasty of China that existed for 790 years from c. 1046\u00a0BC until 256\u00a0BC, the longest span of any dynasty in Chinese history. During the Western Zhou period, the royal house, surnamed Ji, had military control over territories centered on the Wei River valley and North China Plain.",
+ "url": "https://en.wikipedia.org/wiki/Zhou_dynasty",
+ "qid": "Q35216",
+ "p31": [
+  "Q12857432",
+  "Q836688",
+  "Q11514315"
+ ],
+ "capitals": []
+}

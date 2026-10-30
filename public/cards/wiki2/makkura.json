@@ -1,0 +1,16 @@
+{
+ "name": "Makkura",
+ "found": true,
+ "title": "Makuria",
+ "description": "Medieval kingdom in Lower Nubia",
+ "extract": "Makuria was a medieval Nubian kingdom in what is today northern Sudan and southern Egypt. Its capital was Dongola in the fertile Dongola Reach, about halfway between the 3rd and 4th Nile cataract.",
+ "url": "https://en.wikipedia.org/wiki/Makuria",
+ "qid": "Q829356",
+ "p31": [
+  "Q3024240",
+  "Q417175"
+ ],
+ "capitals": [
+  "Old Dongola"
+ ]
+}

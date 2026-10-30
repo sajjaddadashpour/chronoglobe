@@ -1,0 +1,17 @@
+{
+ "name": "Syria",
+ "found": true,
+ "title": "Syria",
+ "description": "Country in West Asia",
+ "extract": "Syria, officially the Syrian Arab Republic, is a country in West Asia located in the Eastern Mediterranean and the Levant. It borders the Mediterranean Sea to the west, Turkey to the north and northwest, Iraq to the east and southeast, Jordan to the south, and Israel and Lebanon to the southwest. It is a republic under a provisional government and comprises 14 governorates. Damascus is Syria's capital and largest city.",
+ "url": "https://en.wikipedia.org/wiki/Syria",
+ "qid": "Q858",
+ "p31": [
+  "Q6256",
+  "Q3624078",
+  "Q51576574"
+ ],
+ "capitals": [
+  "Damascus"
+ ]
+}

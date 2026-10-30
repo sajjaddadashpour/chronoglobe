@@ -1,0 +1,16 @@
+{
+ "name": "Portuguese Brazil",
+ "found": true,
+ "title": "Colonial Brazil",
+ "description": "1500\u20131815 Portuguese possession in South America",
+ "extract": "Colonial Brazil, sometimes referred to as Portuguese America, comprises the period from 1500, with the arrival of the Portuguese, until 1815, when Brazil was elevated to a kingdom in union with Portugal. During the 300 years of Brazilian colonial history, the main economic activities of the territory were based first on brazilwood extraction, which gave the territory its name; sugar production ; and finally on gold and diamond mining.",
+ "url": "https://en.wikipedia.org/wiki/Colonial_Brazil",
+ "qid": "Q2088324",
+ "p31": [
+  "Q133156"
+ ],
+ "capitals": [
+  "Salvador",
+  "Rio de Janeiro"
+ ]
+}

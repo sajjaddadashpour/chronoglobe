@@ -1,0 +1,16 @@
+{
+ "name": "Dutch Brazil",
+ "found": true,
+ "title": "Dutch Brazil",
+ "description": "Dutch possession in South America between 1630\u20131654",
+ "extract": "Dutch Brazil, also known as New Holland, was a colony of the Dutch Republic in the northeastern portion of modern-day Brazil, controlled from 1630 to 1654 during Dutch colonization of the Americas. The main cities of the colony were the capital Mauritsstad, Frederikstadt, Nieuw Amsterdam (Natal), Saint Louis, S\u00e3o Crist\u00f3v\u00e3o, Fort Schoonenborch (Fortaleza), Sirinha\u00e9m, and Olinda.",
+ "url": "https://en.wikipedia.org/wiki/Dutch_Brazil",
+ "qid": "Q221357",
+ "p31": [
+  "Q133156",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Mauritsstad"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Netherlands",
+ "found": true,
+ "title": "Netherlands",
+ "description": "Country in Northwestern Europe and the Caribbean",
+ "extract": "The Netherlands, also informally known as Holland, is a country in Northwestern Europe, with overseas territories in the Caribbean. It is the largest of the four constituent countries of the Kingdom of the Netherlands. The Netherlands consists of twelve provinces and three overseas special municipalities. European Netherlands has land borders with Germany to the east and with Belgium to the south, and a coastline to the north and west.",
+ "url": "https://en.wikipedia.org/wiki/Netherlands",
+ "qid": "Q55",
+ "p31": [
+  "Q15304003",
+  "Q6256",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Amsterdam",
+  "The Hague"
+ ]
+}

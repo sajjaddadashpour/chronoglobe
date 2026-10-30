@@ -1,0 +1,19 @@
+{
+ "name": "Lithuania",
+ "found": true,
+ "title": "Lithuania",
+ "description": "Country in Northern Europe",
+ "extract": "Lithuania, officially the Republic of Lithuania, is a country in the Baltic region of Europe. It is one of three Baltic states and lies on the eastern shore of the Baltic Sea, bordered by Latvia to the north, Belarus to the east and south, Poland to the south, and the Russian semi-exclave of Kaliningrad Oblast to the southwest, with a maritime border with Sweden to the west. Lithuania covers an area of 65,300\u00a0km2 (25,200\u00a0sq\u00a0mi), and has a population of 2.9 million.",
+ "url": "https://en.wikipedia.org/wiki/Lithuania",
+ "qid": "Q37",
+ "p31": [
+  "Q3624078",
+  "Q179164",
+  "Q63791824",
+  "Q6256"
+ ],
+ "capitals": [
+  "Vilnius",
+  "Kaunas"
+ ]
+}

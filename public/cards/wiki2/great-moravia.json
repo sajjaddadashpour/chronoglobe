@@ -1,0 +1,17 @@
+{
+ "name": "Great Moravia",
+ "found": true,
+ "title": "Great Moravia",
+ "description": "9th-century Slavic state",
+ "extract": "Great Moravia, or simply Moravia, was the first major state that was predominantly West Slavic to emerge in the area of Central Europe, possibly including territories which are today part of the Czech Republic, Slovakia, Hungary, Austria, Germany, Poland, Romania, Croatia, Serbia, Ukraine and Slovenia. The formations preceding it in these territories were Samo's tribal union (631\u2013658) and the Pannonian Avar state (567\u2013822).",
+ "url": "https://en.wikipedia.org/wiki/Great_Moravia",
+ "qid": "Q193152",
+ "p31": [
+  "Q3024240",
+  "Q3624078",
+  "Q208500"
+ ],
+ "capitals": [
+  "Veligrad"
+ ]
+}

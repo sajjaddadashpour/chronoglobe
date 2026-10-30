@@ -1,0 +1,15 @@
+{
+ "name": "Air",
+ "found": true,
+ "title": "Atmosphere of Earth",
+ "description": "Gas layer surrounding Earth",
+ "extract": "The atmosphere of Earth consists of a multi-layered gas mixture surrounding the Earth's planetary surface, which is retained by gravity. Like the atmospheres of other planets, Earth's atmosphere also contains variable quantities of suspended aerosols and particulates that create weather features such as clouds and hazes.",
+ "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+ "qid": "Q3230",
+ "p31": [
+  "Q2627400",
+  "Q241284",
+  "Q19704068"
+ ],
+ "capitals": []
+}

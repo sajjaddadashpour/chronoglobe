@@ -1,0 +1,17 @@
+{
+ "name": "Chalukyas",
+ "found": true,
+ "title": "Chalukya dynasty",
+ "description": "Classical Indian dynasty (543\u2013753)",
+ "extract": "The Chalukya dynasty was a Classical Indian dynasty that ruled large parts of southern and central India between the 6th and the 12th centuries. During this period, they ruled as three related yet individual dynasties. The earliest dynasty, known as the \"Badami Chalukyas\", ruled from Vatapi from the middle of the 6th century.",
+ "url": "https://en.wikipedia.org/wiki/Chalukya_dynasty",
+ "qid": "Q1395011",
+ "p31": [
+  "Q164950",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Manyakheta",
+  "Basavakalyan"
+ ]
+}

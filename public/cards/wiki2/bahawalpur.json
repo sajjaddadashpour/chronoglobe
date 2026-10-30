@@ -1,0 +1,15 @@
+{
+ "name": "Bahawalpur",
+ "found": true,
+ "title": "Bahawalpur",
+ "description": "City in Punjab, Pakistan",
+ "extract": "Bahawalpur is a city in Punjab, Pakistan. It is the 13th most populous city of Pakistan and 8th most populous of Punjab. Bahawalpur is the capital of Bahawalpur Division.",
+ "url": "https://en.wikipedia.org/wiki/Bahawalpur",
+ "qid": "Q318156",
+ "p31": [
+  "Q515",
+  "Q1549591",
+  "Q56061"
+ ],
+ "capitals": []
+}

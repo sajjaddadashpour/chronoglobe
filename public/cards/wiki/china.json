@@ -1,0 +1,12 @@
+{
+ "name": "China",
+ "found": true,
+ "title": "China",
+ "description": "Country in East Asia",
+ "extract": "China, officially the People's Republic of China (PRC), is a country in East Asia. It is divided into 33 province-level divisions, including two special administrative regions. Beijing is the capital, while Shanghai is the most populous city by urban area. Its geography features the Central Plain, major rivers such as the Yangtze and Yellow River, deserts, subtropical and temperate forests, plateaus, and mountain ranges such as the Himalayas.",
+ "url": "https://en.wikipedia.org/wiki/China",
+ "qid": "Q148",
+ "capitals": [
+  "Beijing"
+ ]
+}

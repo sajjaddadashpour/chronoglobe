@@ -1,0 +1,13 @@
+{
+ "name": "French West Africa",
+ "found": true,
+ "title": "French West Africa",
+ "description": "Colonial federation from 1895 to 1958",
+ "extract": "French West Africa was a federation of eight French colonial territories in West Africa: Mauritania, Senegal, French Sudan, French Guinea, Ivory Coast, Upper Volta, Dahomey, and Niger. The federation existed from 1895 until 1958. Its capital was Saint-Louis in Senegal until 1902, and then Dakar until the federation's collapse in 1960.",
+ "url": "https://en.wikipedia.org/wiki/French_West_Africa",
+ "qid": "Q210682",
+ "capitals": [
+  "Dakar",
+  "Saint-Louis"
+ ]
+}

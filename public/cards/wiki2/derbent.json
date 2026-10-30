@@ -1,0 +1,15 @@
+{
+ "name": "Derbent",
+ "found": true,
+ "title": "Derbent",
+ "description": "City in the Republic of Dagestan, Russia",
+ "extract": "Derbent, known as Albana until the 3rd century, as Chor until the 6th century, as Bab al-Abwab until the 12th century, and also as Darband, or Derbend, is a city in Dagestan, Russia. It is the southernmost city in Russia, occupying the narrow gateway between the Caspian Sea and the Caucasus Mountains, and connecting the Eurasian Steppe to the north and the Iranian Plateau to the south.",
+ "url": "https://en.wikipedia.org/wiki/Derbent",
+ "qid": "Q131416",
+ "p31": [
+  "Q192287",
+  "Q7930989",
+  "Q1549591"
+ ],
+ "capitals": []
+}

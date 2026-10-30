@@ -1,0 +1,16 @@
+{
+ "name": "Tibet",
+ "found": true,
+ "title": "Tibet",
+ "description": "Ethno-cultural region in Asia",
+ "extract": "Tibet is a region in the western part of East Asia, covering much of the Tibetan Plateau. It is the homeland of the Tibetans. Other ethnic groups also reside on the plateau, including Mongols, the Lhoba, Monpa, Qiang, Sherpa, and since the 20th century, Han and Hui peoples. Tibet is the highest region on Earth, with an average elevation of 4,380\u00a0m (14,000\u00a0ft).",
+ "url": "https://en.wikipedia.org/wiki/Tibet",
+ "qid": "Q17252",
+ "p31": [
+  "Q82794",
+  "Q878223",
+  "Q3502482",
+  "Q15239622"
+ ],
+ "capitals": []
+}

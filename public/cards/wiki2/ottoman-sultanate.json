@@ -1,0 +1,21 @@
+{
+ "name": "Ottoman Sultanate",
+ "found": true,
+ "title": "Ottoman Empire",
+ "description": "Former empire (c. 1299\u20131922)",
+ "extract": "The Ottoman Empire, also known historically as Turkey or the Turkish Empire, was a state that spanned much of Southeastern Europe, West Asia, and North Africa from the 14th\u00a0century to the early 20th\u00a0century, centred in modern-day Turkey. It also controlled parts of southeastern Central Europe between the early 16th and early 18th\u00a0centuries.",
+ "url": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+ "qid": "Q12560",
+ "p31": [
+  "Q48349",
+  "Q3024240",
+  "Q12759805"
+ ],
+ "capitals": [
+  "S\u00f6\u011f\u00fct",
+  "Bursa",
+  "Edirne",
+  "Constantinople",
+  "Didymoteicho"
+ ]
+}

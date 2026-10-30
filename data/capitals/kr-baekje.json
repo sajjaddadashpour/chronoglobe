@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "kr-baekje",
+ "label": "Baekje",
+ "records": [
+  {
+   "name": "Wiryeseong (Seoul area)",
+   "start": -18,
+   "end": 475,
+   "source_url": "https://en.wikipedia.org/wiki/Wiryeseong",
+   "source_name": "Wikipedia: Wiryeseong",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Ungjin (Gongju)",
+   "start": 475,
+   "end": 538,
+   "source_url": "https://en.wikipedia.org/wiki/Gongju",
+   "source_name": "Wikipedia: Gongju",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Sabi (Buyeo)",
+   "start": 538,
+   "end": 660,
+   "source_url": "https://en.wikipedia.org/wiki/Buyeo_County",
+   "source_name": "Wikipedia: Buyeo County",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Pur\u00e9pecha Empire",
+ "found": true,
+ "title": "Pur\u00e9pecha Empire",
+ "description": "State in central Mexico (c. 1300\u20131530)",
+ "extract": "The Pur\u00e9pecha Empire, also known as the Kingdom of Tzintzuntzan, was a polity in pre-Columbian Mexico. Its territory roughly covered the geographic area of the present-day Mexican state of Michoac\u00e1n, as well as eastern Jalisco, southern Guanajuato, and western Guerrero. At the time of the Spanish conquest, it was the second-largest state in Mesoamerica. The state is also colloquially known as the Tarascan Empire.",
+ "url": "https://en.wikipedia.org/wiki/Pur%C3%A9pecha_Empire",
+ "qid": "Q2605410",
+ "p31": [
+  "Q48349",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Tzintzuntzan"
+ ]
+}

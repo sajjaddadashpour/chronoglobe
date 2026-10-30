@@ -1,0 +1,20 @@
+{
+ "name": "Nizam's Dominions",
+ "found": true,
+ "title": "Hyderabad State",
+ "description": "Princely state in southern India (1724\u20131948)",
+ "extract": "Hyderabad State, also referred to as the Nizamate of Hyderabad, was a princely state in the Deccan region of south-central India with its capital at the city of Hyderabad. It is now divided into the present-day state of Telangana, the Kalyana-Karnataka region of Karnataka, and the Marathwada region of Maharashtra in the Republic of India.",
+ "url": "https://en.wikipedia.org/wiki/Hyderabad_State",
+ "qid": "Q1240096",
+ "p31": [
+  "Q1336152",
+  "Q10711424",
+  "Q7275",
+  "Q19953632",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Hyderabad",
+  "Aurangabad"
+ ]
+}

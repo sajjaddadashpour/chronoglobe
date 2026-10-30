@@ -1,0 +1,14 @@
+{
+ "name": "Cayenne",
+ "found": true,
+ "title": "Cayenne",
+ "description": "Capital city of French Guiana",
+ "extract": "Cayenne is the capital, prefecture, and largest city of French Guiana, an overseas region and department of France located in South America. The city stands on a former island at the mouth of the Cayenne River on the Atlantic coast. The city's motto is \"fert aurum industria\", which means \"work brings wealth\". Cayenne is the largest Francophone city of the South American continent.",
+ "url": "https://en.wikipedia.org/wiki/Cayenne",
+ "qid": "Q44401",
+ "p31": [
+  "Q484170",
+  "Q515"
+ ],
+ "capitals": []
+}

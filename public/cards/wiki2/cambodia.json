@@ -1,0 +1,17 @@
+{
+ "name": "Cambodia",
+ "found": true,
+ "title": "Cambodia",
+ "description": "Country in Southeast Asia",
+ "extract": "Cambodia, officially the Kingdom of Cambodia, is a country in Mainland Southeast Asia. It is bordered by Thailand to the northwest, Laos to the north, and Vietnam to the east, and has a coastline along the Gulf of Thailand in the southwest. It spans an area of about 181,035\u00a0km2 (69,898\u00a0sq\u00a0mi), dominated by a low-lying plain and the confluence of the Mekong river and Tonl\u00e9 Sap, Southeast Asia's largest lake. It is dominated by a tropical climate.",
+ "url": "https://en.wikipedia.org/wiki/Cambodia",
+ "qid": "Q424",
+ "p31": [
+  "Q3624078",
+  "Q6256",
+  "Q1250464"
+ ],
+ "capitals": [
+  "Phnom Penh"
+ ]
+}

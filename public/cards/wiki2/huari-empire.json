@@ -1,0 +1,15 @@
+{
+ "name": "Huari Empire",
+ "found": true,
+ "title": "Wari Empire",
+ "description": "Pre-columbian state in Peru (6th\u201311th centuries)",
+ "extract": "The Wari Empire or Huari Empire was a political formation that emerged in around 600 CE in Peru's Ayacucho Basin and grew to cover much of coastal and highland Peru. The empire lasted for about 500 years, until 1100 CE. It existed during the same era as the Tiwanaku culture, and at one time, was thought to have been derived from it.",
+ "url": "https://en.wikipedia.org/wiki/Wari_Empire",
+ "qid": "Q923516",
+ "p31": [
+  "Q48349"
+ ],
+ "capitals": [
+  "Huari"
+ ]
+}

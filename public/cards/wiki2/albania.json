@@ -1,0 +1,19 @@
+{
+ "name": "Albania",
+ "found": true,
+ "title": "Albania",
+ "description": "Country in Southeastern Europe",
+ "extract": "Albania, officially the Republic of Albania, is a country in Southeastern Europe. It is located in the Balkans, on the Adriatic and Ionian Seas within the Mediterranean Sea, and shares land borders with Montenegro to the northwest, Kosovo to the northeast, North Macedonia to the east and Greece to the south. With an area of 28,748\u00a0km2 (11,100\u00a0sq\u00a0mi), it has a varied range of climatic, geological, hydrological and morphological conditions.",
+ "url": "https://en.wikipedia.org/wiki/Albania",
+ "qid": "Q222",
+ "p31": [
+  "Q3624078",
+  "Q179164",
+  "Q7270",
+  "Q51576574",
+  "Q6256"
+ ],
+ "capitals": [
+  "Tirana"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Kingdom of the Two Sicilies",
+ "found": true,
+ "title": "Kingdom of the Two Sicilies",
+ "description": "Kingdom in southern Italy (1815\u20131861)",
+ "extract": "The Kingdom of the Two Sicilies was a kingdom in Southern Italy from 1816 to 1861 under the control of the House of Bourbon-Two Sicilies, a cadet branch of the Bourbons. The kingdom was the largest sovereign state by population and land area in Italy before the Italian unification, comprising Sicily and most of the area of today's Mezzogiorno and covering virtually all of the Italian peninsula south of the Papal States.",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_the_Two_Sicilies",
+ "qid": "Q180393",
+ "p31": [
+  "Q3024240",
+  "Q3624078",
+  "Q29431432"
+ ],
+ "capitals": [
+  "Naples",
+  "Palermo"
+ ]
+}

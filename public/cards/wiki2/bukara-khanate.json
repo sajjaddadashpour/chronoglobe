@@ -1,0 +1,16 @@
+{
+ "name": "Bukara Khanate",
+ "found": true,
+ "title": "Kara-Kyrgyz Khanate",
+ "description": "Former feudal state of the Kyrgyz people",
+ "extract": "The Kyrgyz Khanate, also the Kara-Kyrgyz Khanate or the Ormon Khanate, was a khanate of the Kyrgyz people established in the northern part of the territory of present-day Kyrgyzstan that existed from 1841 to 1867. The khanate was proclaimed as a result of the confederation of a number of northern Kyrgyz tribes at the initiative of Ormon Khan in 1841, who became the first ruler of the khanate.",
+ "url": "https://en.wikipedia.org/wiki/Kara-Kyrgyz_Khanate",
+ "qid": "Q56314483",
+ "p31": [
+  "Q3024240",
+  "Q331644"
+ ],
+ "capitals": [
+  "Kochkor"
+ ]
+}

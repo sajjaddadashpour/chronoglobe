@@ -1,0 +1,13 @@
+{
+ "name": "Armorica",
+ "found": true,
+ "title": "Armorica",
+ "description": "Region of Gaul between the Seine and Loire rivers",
+ "extract": "In ancient times, Armorica or Aremorica was a region of Gaul between the Seine and the Loire that includes the Brittany Peninsula, and much of historical Normandy.",
+ "url": "https://en.wikipedia.org/wiki/Armorica",
+ "qid": "Q641203",
+ "p31": [
+  "Q82794"
+ ],
+ "capitals": []
+}

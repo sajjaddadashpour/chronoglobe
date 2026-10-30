@@ -1,0 +1,18 @@
+{
+ "name": "Kyrgyzstan",
+ "found": true,
+ "title": "Kyrgyzstan",
+ "description": "Country in Central Asia",
+ "extract": "Kyrgyzstan, officially the Kyrgyz Republic, formerly known as Kirghizia, is a landlocked country located in Central Asia, lying in the Tian Shan and Pamir mountain ranges. It is bordered by Kazakhstan to the north, Uzbekistan to the west, Tajikistan to the south, and China to the east and southeast. The capital and largest city is Bishkek which lies on the northern border with Kazakhstan.",
+ "url": "https://en.wikipedia.org/wiki/Kyrgyzstan",
+ "qid": "Q813",
+ "p31": [
+  "Q3624078",
+  "Q123480",
+  "Q7270",
+  "Q6256"
+ ],
+ "capitals": [
+  "Bishkek"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Batavian Republic",
+ "found": true,
+ "title": "Batavian Republic",
+ "description": "Sister republic of France (1795\u20131806)",
+ "extract": "The Batavian Republic was the successor state to the Republic of the Seven United Netherlands. It was proclaimed on 19 January 1795 after the Batavian Revolution and ended on 5 June 1806, with the accession of Louis Bonaparte to the Dutch throne. From October 1801 onward, it was known as the Batavian Commonwealth. Both names refer to the Germanic tribe of the Batavi, representing both the Dutch ancestry and their ancient quest for liberty in their nationalist lore.",
+ "url": "https://en.wikipedia.org/wiki/Batavian_Republic",
+ "qid": "Q188553",
+ "p31": [
+  "Q3024240",
+  "Q472538",
+  "Q20181813"
+ ],
+ "capitals": [
+  "The Hague"
+ ]
+}

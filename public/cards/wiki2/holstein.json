@@ -1,0 +1,13 @@
+{
+ "name": "Holstein",
+ "found": true,
+ "title": "Holstein",
+ "description": "Historical region of Germany",
+ "extract": "Holstein is the region between the rivers Elbe and Eider. It is the southern half of Schleswig-Holstein, the northernmost state of Germany.",
+ "url": "https://en.wikipedia.org/wiki/Holstein",
+ "qid": "Q111224",
+ "p31": [
+  "Q82794"
+ ],
+ "capitals": []
+}

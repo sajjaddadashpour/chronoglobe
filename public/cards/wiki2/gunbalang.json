@@ -1,0 +1,14 @@
+{
+ "name": "Gunbalang",
+ "found": true,
+ "title": "Gunbarlang language",
+ "description": "Australian Aboriginal language of northern Australia",
+ "extract": "Gunbarlang, or Kunbarlang, is an Australian Aboriginal language in northern Australia with multiple dialects. Other names are Gungalang and Warlang. Speakers are multilingual in Kunwinjku and Mawng. Most of the Gunbarlang people now speak Kunwinjku.",
+ "url": "https://en.wikipedia.org/wiki/Gunbarlang_language",
+ "qid": "Q5618523",
+ "p31": [
+  "Q34770",
+  "Q1288568"
+ ],
+ "capitals": []
+}

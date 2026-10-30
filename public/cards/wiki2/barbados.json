@@ -1,0 +1,18 @@
+{
+ "name": "Barbados",
+ "found": true,
+ "title": "Barbados",
+ "description": "Island nation in the Atlantic Ocean",
+ "extract": "Barbados is an island nation in the Caribbean Sea. It is part of the Lesser Antilles of the West Indies and is the southernmost and easternmost island of the Caribbean region. It lies on the boundary of the South American and Caribbean tectonic plates. Its capital and largest city is Bridgetown.",
+ "url": "https://en.wikipedia.org/wiki/Barbados",
+ "qid": "Q244",
+ "p31": [
+  "Q202686",
+  "Q3624078",
+  "Q112099",
+  "Q6256"
+ ],
+ "capitals": [
+  "Bridgetown"
+ ]
+}

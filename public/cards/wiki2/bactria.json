@@ -1,0 +1,16 @@
+{
+ "name": "Bactria",
+ "found": true,
+ "title": "Bactria",
+ "description": "Historical region in Central Asia",
+ "extract": "Bactria, or Bactriana, was an ancient civilization in Central Asia, located in the area south of the Oxus River and north of the Hindu Kush mountains, within modern-day Afghanistan, Tajikistan and Uzbekistan. Bactria was strategically located south of Sogdia and west of the Pamir Mountains.",
+ "url": "https://en.wikipedia.org/wiki/Bactria",
+ "qid": "Q132646",
+ "p31": [
+  "Q82794",
+  "Q1620908"
+ ],
+ "capitals": [
+  "Balkh"
+ ]
+}

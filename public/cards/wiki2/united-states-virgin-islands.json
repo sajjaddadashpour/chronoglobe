@@ -1,0 +1,19 @@
+{
+ "name": "United States Virgin Islands",
+ "found": true,
+ "title": "United States Virgin Islands",
+ "description": "U.S. territory in the Caribbean",
+ "extract": "The United States Virgin Islands, officially the Virgin Islands of the United States, is a Caribbean unincorporated territory of the United States. The islands are geographically part of the Virgin Islands archipelago and are located in the Leeward Islands of the Lesser Antilles. The islands have a tropical climate.",
+ "url": "https://en.wikipedia.org/wiki/United_States_Virgin_Islands",
+ "qid": "Q11703",
+ "p31": [
+  "Q783733",
+  "Q462778",
+  "Q1048835",
+  "Q3337001",
+  "Q1352230"
+ ],
+ "capitals": [
+  "Charlotte Amalie"
+ ]
+}

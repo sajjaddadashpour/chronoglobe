@@ -1,0 +1,16 @@
+{
+ "name": "Iraq",
+ "found": true,
+ "title": "Iraq",
+ "description": "Country in West Asia",
+ "extract": "Iraq, officially the Republic of Iraq, is a country in West Asia. Located within the Middle East, it is bordered by Saudi Arabia to the south, Turkey to the north, Iran to the east, the Persian Gulf and Kuwait to the southeast, Jordan to the southwest, and Syria to the west. The country covers an area of 438,317 square kilometres (169,235\u00a0sq\u00a0mi) and has a population of over 46 million, making it the 58th largest country by area and the 31st most populous in the world.",
+ "url": "https://en.wikipedia.org/wiki/Iraq",
+ "qid": "Q796",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "Baghdad"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "name": "Qing Empire",
+ "found": true,
+ "title": "Qing dynasty",
+ "description": "Manchu-led dynasty of China (1644\u20131912)",
+ "extract": "The Qing dynasty, officially the Great Qing, also known as the Qing Empire or Qing China, was a Manchu-led imperial dynasty of China and an early modern empire in East Asia which existed from 1636/1644 to 1912. The last imperial dynasty in Chinese history, the Qing dynasty was preceded by the Ming dynasty and succeeded by the Republic of China.",
+ "url": "https://en.wikipedia.org/wiki/Qing_dynasty",
+ "qid": "Q8733",
+ "p31": [
+  "Q3624078",
+  "Q50068795",
+  "Q1089515",
+  "Q11042",
+  "Q1292119",
+  "Q11514315",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Shuntian Fu",
+  "Fengtian Fu"
+ ]
+}

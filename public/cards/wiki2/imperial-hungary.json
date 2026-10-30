@@ -1,0 +1,20 @@
+{
+ "name": "Imperial Hungary",
+ "found": true,
+ "title": "Austria-Hungary",
+ "description": "1867\u20131918 dual monarchy in Central Europe",
+ "extract": "Austria-Hungary, also referred to as the Austro-Hungarian Empire and officially as the Austro-Hungarian Monarchy, was a multi-national empire in Central Europe under a constitutional dual monarchy that existed between 1867 and 1918. A military and diplomatic real union, it consisted of two largely self governing states with a single monarch who was titled both the Emperor of Austria and the Apostolic King of Hungary.",
+ "url": "https://en.wikipedia.org/wiki/Austria-Hungary",
+ "qid": "Q28513",
+ "p31": [
+  "Q3624078",
+  "Q3024240",
+  "Q48349",
+  "Q1093720",
+  "Q6256"
+ ],
+ "capitals": [
+  "Vienna",
+  "Budapest"
+ ]
+}

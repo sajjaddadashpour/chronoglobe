@@ -1,0 +1,13 @@
+{
+ "name": "Swabia",
+ "found": true,
+ "title": "Swabia",
+ "description": "Cultural, historic, and linguistic region of Germany",
+ "extract": "Swabia is a cultural, historical and linguistic region in southwestern Germany. The name is ultimately derived from the medieval Duchy of Swabia, one of the German stem duchies, representing the historic settlement area of the Germanic tribe alliances named Alemanni and Suebi.",
+ "url": "https://en.wikipedia.org/wiki/Swabia",
+ "qid": "Q11812551",
+ "p31": [
+  "Q1620908"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,23 @@
+{
+ "name": "Islamic and Hindu states",
+ "found": true,
+ "title": "Islamic State",
+ "description": "Salafi jihadist militant organisation",
+ "extract": "The Islamic State (IS), also known as the Islamic State of Iraq and the Levant (ISIL), the Islamic State of Iraq and Syria (ISIS), and by its Arabic acronym Da'esh, is a transnational Salafi jihadist militant organisation and internationally unrecognised quasi-state. IS occupied a significant amount of territory in Syria during the Syrian civil war and in Iraq when U.S. troops withdrew after the Iraq war.",
+ "url": "https://en.wikipedia.org/wiki/Islamic_State",
+ "qid": "Q2429253",
+ "p31": [
+  "Q131401",
+  "Q17149090",
+  "Q4204060",
+  "Q21512251",
+  "Q23037160"
+ ],
+ "capitals": [
+  "Raqqa",
+  "Mayadin",
+  "Al-Qa'im",
+  "Abu Kamal",
+  "Rawa"
+ ]
+}

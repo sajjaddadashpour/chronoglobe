@@ -1,0 +1,14 @@
+{
+ "name": "Bengal",
+ "found": true,
+ "title": "Bengal",
+ "description": "Region in the eastern Indian subcontinent",
+ "extract": "Bengal is a geographical, ethnolinguistic, historically geopolitical region in South Asia north of the Bay of Bengal. It is politically divided between the sovereign state of Bangladesh, the Indian state of West Bengal, and Karimganj district in the Indian state of Assam.",
+ "url": "https://en.wikipedia.org/wiki/Bengal",
+ "qid": "Q80338",
+ "p31": [
+  "Q1620908",
+  "Q82794"
+ ],
+ "capitals": []
+}

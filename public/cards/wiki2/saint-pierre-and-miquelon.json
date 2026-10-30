@@ -1,0 +1,20 @@
+{
+ "name": "Saint Pierre and Miquelon",
+ "found": true,
+ "title": "Saint Pierre and Miquelon",
+ "description": "Overseas collectivity of France",
+ "extract": "Saint Pierre and Miquelon, officially the Territorial Collectivity of Saint Pierre and Miquelon, is a self-governing territorial overseas collectivity of France in the northwestern Atlantic Ocean, located off the Canadian island of Newfoundland. Saint Pierre and Miquelon is an archipelago of eight islands, covering 242\u00a0km2 (93\u00a0sq\u00a0mi) of land.",
+ "url": "https://en.wikipedia.org/wiki/Saint_Pierre_and_Miquelon",
+ "qid": "Q34617",
+ "p31": [
+  "Q719487",
+  "Q171441",
+  "Q933394",
+  "Q2327385",
+  "Q583865",
+  "Q33837"
+ ],
+ "capitals": [
+  "Saint-Pierre"
+ ]
+}

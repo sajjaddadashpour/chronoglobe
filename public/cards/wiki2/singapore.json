@@ -1,0 +1,23 @@
+{
+ "name": "Singapore",
+ "found": true,
+ "title": "Singapore",
+ "description": "Island country in Southeast Asia",
+ "extract": "Singapore, officially the Republic of Singapore, is an island country and city-state in Southeast Asia. Its territory comprises a main island, over 60 satellite islands and islets, and one outlying islet.",
+ "url": "https://en.wikipedia.org/wiki/Singapore",
+ "qid": "Q334",
+ "p31": [
+  "Q3624078",
+  "Q133442",
+  "Q112099",
+  "Q2264924",
+  "Q1549591",
+  "Q902814",
+  "Q6256",
+  "Q208511",
+  "Q108178728"
+ ],
+ "capitals": [
+  "Singapore"
+ ]
+}

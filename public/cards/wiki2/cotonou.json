@@ -1,0 +1,16 @@
+{
+ "name": "Cotonou",
+ "found": true,
+ "title": "Cotonou",
+ "description": "Largest city in Benin",
+ "extract": "Cotonou is the seat of government and largest city of Benin. The official city proper population was 679,012 in 2012; however, over two million people live in the larger urban area. The urban area continues to expand, notably toward the west. The city lies in the southeast of the country, between the Atlantic Ocean and Lake Nokou\u00e9.",
+ "url": "https://en.wikipedia.org/wiki/Cotonou",
+ "qid": "Q43595",
+ "p31": [
+  "Q1780506",
+  "Q515",
+  "Q1549591",
+  "Q200250"
+ ],
+ "capitals": []
+}

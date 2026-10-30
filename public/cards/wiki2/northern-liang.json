@@ -1,0 +1,16 @@
+{
+ "name": "Northern Liang",
+ "found": true,
+ "title": "Northern Liang",
+ "description": "Chinese Sixteen Kingdoms state (397\u2013439)",
+ "extract": "The Northern Liang was a dynastic state of China and one of the Sixteen Kingdoms in Chinese history. It was ruled by the Juqu (\u6cae\u6e20) family of Lushuihu ethnicity, though they are sometimes categorized as Xiongnu in some historiographies. Although Duan Ye of Han ethnicity was initially enthroned as the Northern Liang ruler with support from the Juqu clan, Duan was subsequently overthrown in 401 and Juqu Mengxun was proclaimed monarch.",
+ "url": "https://en.wikipedia.org/wiki/Northern_Liang",
+ "qid": "Q1539360",
+ "p31": [
+  "Q1371288",
+  "Q50068795"
+ ],
+ "capitals": [
+  "Zhangye"
+ ]
+}

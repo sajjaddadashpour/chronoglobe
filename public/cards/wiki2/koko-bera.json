@@ -1,0 +1,14 @@
+{
+ "name": "Koko-bera",
+ "found": true,
+ "title": "Koko-Bera language",
+ "description": "Australian Aboriginal language",
+ "extract": "Gugubera, or Kok-Kaper, is a Paman language of the Cape York Peninsula, Queensland, in Australia.",
+ "url": "https://en.wikipedia.org/wiki/Koko-Bera_language",
+ "qid": "Q6426699",
+ "p31": [
+  "Q34770",
+  "Q1288568"
+ ],
+ "capitals": []
+}

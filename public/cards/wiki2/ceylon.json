@@ -1,0 +1,18 @@
+{
+ "name": "Ceylon",
+ "found": true,
+ "title": "Sri Lanka",
+ "description": "Country in South Asia",
+ "extract": "Sri Lanka, officially the Democratic Socialist Republic of Sri Lanka, formerly known as Ceylon, is an island country in South Asia. It is located in the Indian Ocean, southwest of the Bay of Bengal, and is separated from India by the Gulf of Mannar and the Palk Strait.",
+ "url": "https://en.wikipedia.org/wiki/Sri_Lanka",
+ "qid": "Q854",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q6256"
+ ],
+ "capitals": [
+  "Sri Jayawardenepura Kotte",
+  "Colombo"
+ ]
+}

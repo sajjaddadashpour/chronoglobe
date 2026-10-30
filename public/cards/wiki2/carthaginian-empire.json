@@ -1,0 +1,18 @@
+{
+ "name": "Carthaginian Empire",
+ "found": true,
+ "title": "Ancient Carthage",
+ "description": "Phoenician city-state",
+ "extract": "Ancient Carthage was an ancient civilization based in North Africa. It grew from a small settlement in present-day Tunisia into the Carthaginian Empire, a major power that dominated the western half of the Mediterranean Sea.",
+ "url": "https://en.wikipedia.org/wiki/Ancient_Carthage",
+ "qid": "Q2429397",
+ "p31": [
+  "Q3024240",
+  "Q28171280",
+  "Q133442",
+  "Q48349"
+ ],
+ "capitals": [
+  "Carthage"
+ ]
+}

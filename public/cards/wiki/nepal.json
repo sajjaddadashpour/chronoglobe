@@ -1,0 +1,12 @@
+{
+ "name": "Nepal",
+ "found": true,
+ "title": "Nepal",
+ "description": "Country in South Asia",
+ "extract": "Nepal is a landlocked country in South Asia. It is mainly situated in the Himalayas, but also includes parts of the Indo-Gangetic Plain. It borders the Tibet Autonomous Region of China to the north, and India to the south, east, and west, while it is narrowly separated from Bangladesh by the Siliguri Corridor, and from Bhutan by the Indian state of Sikkim.",
+ "url": "https://en.wikipedia.org/wiki/Nepal",
+ "qid": "Q837",
+ "capitals": [
+  "Kathmandu"
+ ]
+}

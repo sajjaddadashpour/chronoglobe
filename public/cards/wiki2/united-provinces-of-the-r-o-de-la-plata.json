@@ -1,0 +1,16 @@
+{
+ "name": "United Provinces of the R\u00edo de la Plata",
+ "found": true,
+ "title": "United Provinces of the R\u00edo de la Plata",
+ "description": "South American provinces (1810\u20131831)",
+ "extract": "The United Provinces of the R\u00edo de la Plata or United Provinces of the River Plate, along with United Provinces in South America, are names used to refer to the emerging state that succeeded the Viceroyalty of the R\u00edo de la Plata after the May Revolution, from 1810 to 1831, encompassing the Argentine War of Independence, the Cisplatine War and the beginning of the Argentine Civil Wars. The aforementioned state is now the Argentine Republic.",
+ "url": "https://en.wikipedia.org/wiki/United_Provinces_of_the_R%C3%ADo_de_la_Plata",
+ "qid": "Q738144",
+ "p31": [
+  "Q3624078",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Buenos Aires"
+ ]
+}

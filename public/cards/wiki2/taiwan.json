@@ -1,0 +1,24 @@
+{
+ "name": "Taiwan",
+ "found": true,
+ "title": "Taiwan",
+ "description": "Country in East Asia",
+ "extract": "Taiwan, officially the Republic of China (ROC), is a country in East Asia. The main island of Taiwan, formerly known as Formosa, lies between the East and South China Seas in the northwestern Pacific Ocean, with the People's Republic of China (PRC) to the northwest, Japan to the northeast, and the Philippines to the south.",
+ "url": "https://en.wikipedia.org/wiki/Taiwan",
+ "qid": "Q865",
+ "p31": [
+  "Q112099",
+  "Q6501447",
+  "Q3624078",
+  "Q10711424",
+  "Q16562419",
+  "Q25449457"
+ ],
+ "capitals": [
+  "Taipei",
+  "Kuang-chou",
+  "Ch'ung-ch'ing",
+  "Nan-ching",
+  "Chengdu"
+ ]
+}

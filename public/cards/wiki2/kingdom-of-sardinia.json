@@ -1,0 +1,17 @@
+{
+ "name": "Kingdom of Sardinia",
+ "found": true,
+ "title": "Kingdom of Sardinia",
+ "description": "State in Southern Europe from 1324 to 1861",
+ "extract": "The Kingdom of Sardinia, also referred to as the Kingdom of Sardinia and Corsica among other names, was a kingdom in Southern Europe from the late 13th until the mid-19th century. The kingdom's history can be divided into two distinct phases, one as part of the Aragonese and Spanish crowns (1324\u20131720) and one as a possession of the Savoyard state (1720\u20131861).",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_Sardinia",
+ "qid": "Q165154",
+ "p31": [
+  "Q3024240",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Turin",
+  "Cagliari"
+ ]
+}

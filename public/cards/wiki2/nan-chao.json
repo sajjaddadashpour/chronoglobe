@@ -1,0 +1,15 @@
+{
+ "name": "Nan Chao",
+ "found": true,
+ "title": "Nanzhao",
+ "description": "Kingdom in southern China (738\u2013902)",
+ "extract": "Nanzhao, also spelled Nanchao, was a dynastic kingdom that flourished in what is now southwestern China and northern Southeast Asia during the 8th and 9th centuries, during the mid/late Tang dynasty. It was centered on present-day Yunnan in China, with its capitals in modern-day Dali City. The kingdom was officially called Dameng (\u5927\u8499) from 738 to 859 AD, Dali (\u5927\u79ae) from 859 to 877 and Dafengmin (\u5927\u5c01\u6c11) from 877 to 902.",
+ "url": "https://en.wikipedia.org/wiki/Nanzhao",
+ "qid": "Q1045322",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Dali"
+ ]
+}

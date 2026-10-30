@@ -1,0 +1,15 @@
+{
+ "name": "Goa",
+ "found": true,
+ "title": "Goa",
+ "description": "State in Southwest India",
+ "extract": "Goa is a state on the southwestern coast of India within the Konkan region. It is geographically separated from the Deccan highlands by the Western Ghats. It is bordered by the Indian states of Maharashtra to the north and Karnataka to the east and south, with the Arabian Sea forming its western coastline. It was the capital of the eastern Portuguese empire until 1961. It is India's smallest state by area and fourth-smallest by population.",
+ "url": "https://en.wikipedia.org/wiki/Goa",
+ "qid": "Q1171",
+ "p31": [
+  "Q12443800"
+ ],
+ "capitals": [
+  "Panaji"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "West Germany",
+ "found": true,
+ "title": "West Germany",
+ "description": "Federal Republic of Germany (1949\u20131990)",
+ "extract": "West Germany was the common English name for the Federal Republic of Germany (FRG) from its formation on 23 May 1949 until its reunification with East Germany on 3 October 1990. It was sometimes known as the Bonn Republic after its capital city of Bonn, or as the Second German Republic. During the Cold War, the western portion of Germany and the associated territory of West Berlin were parts of the Western Bloc.",
+ "url": "https://en.wikipedia.org/wiki/West_Germany",
+ "qid": "Q713750",
+ "p31": [
+  "Q7275",
+  "Q11514315",
+  "Q3024240",
+  "Q3624078"
+ ],
+ "capitals": [
+  "Bonn"
+ ]
+}

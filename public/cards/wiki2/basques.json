@@ -1,0 +1,14 @@
+{
+ "name": "Basques",
+ "found": true,
+ "title": "Basques",
+ "description": "Ethnic group native to the Basque Country",
+ "extract": "Basques are a Southwestern European ethnic group, characterised by the Basque language, a common culture, shared genetic ancestry to the ancient Vascones and Aquitanians, and are considered among the last remaining direct descendants of Neolithic European populations in Europe.",
+ "url": "https://en.wikipedia.org/wiki/Basques",
+ "qid": "Q126756",
+ "p31": [
+  "Q33829",
+  "Q41710"
+ ],
+ "capitals": []
+}

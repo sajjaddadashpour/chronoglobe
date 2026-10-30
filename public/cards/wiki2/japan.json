@@ -1,0 +1,15 @@
+{
+ "name": "Japan",
+ "found": true,
+ "title": "Japan",
+ "description": "Country in East Asia",
+ "extract": "Japan is an island country in East Asia. Located in the Pacific Ocean off the northeast coast of the Asian mainland, it is bordered to the west by the Sea of Japan, the Sea of Okhotsk in the north, and the East China Sea in the south. The Japanese archipelago consists of four major islands alongside over 14,000 smaller islands.",
+ "url": "https://en.wikipedia.org/wiki/Japan",
+ "qid": "Q17",
+ "p31": [
+  "Q3624078",
+  "Q112099",
+  "Q6256"
+ ],
+ "capitals": []
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Goguryeo",
+ "found": true,
+ "title": "Goguryeo",
+ "description": "Korean kingdom (37 BC\u2013668 AD)",
+ "extract": "Goguryeo, also later known as Goryeo, was a Korean kingdom which was located on the northern and central parts of the Korean Peninsula and the southern and central parts of modern-day Northeast China (Manchuria). At its peak of power, Goguryeo encompassed most of the Korean Peninsula and large parts of Manchuria, along with parts of modern-day Russia. Archaeological evidence suggests it may have extended as far west as modern-day eastern Mongolia.",
+ "url": "https://en.wikipedia.org/wiki/Goguryeo",
+ "qid": "Q28370",
+ "p31": [
+  "Q1250464",
+  "Q3024240"
+ ],
+ "capitals": [
+  "Jolbon",
+  "Gungnae",
+  "Pyongyang"
+ ]
+}

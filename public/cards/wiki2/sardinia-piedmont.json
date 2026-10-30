@@ -1,0 +1,15 @@
+{
+ "name": "Sardinia-Piedmont",
+ "found": true,
+ "title": "Kingdom of Sardinia (1720\u20131861)",
+ "description": "Italian monarchy ruled by the House of Savoy (1720\u20131861)",
+ "extract": "The term Kingdom of Sardinia denotes the Savoyard state from 1720 to 1861. From 1720 to 1847, only the island of Sardinia proper was part of the Kingdom of Sardinia, while the other mainland possessions were held by the House of Savoy in their own right, hence forming a composite monarchy and a personal union, which was formally referred to as the \"States of His Majesty the King of Sardinia\".",
+ "url": "https://en.wikipedia.org/wiki/Kingdom_of_Sardinia_(1720%E2%80%931861)",
+ "qid": "Q2577303",
+ "p31": [
+  "Q3024240",
+  "Q1250464",
+  "Q3591895"
+ ],
+ "capitals": []
+}

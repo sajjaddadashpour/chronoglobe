@@ -1,0 +1,17 @@
+{
+ "name": "Bosnia and Herzegovina",
+ "found": true,
+ "title": "Bosnia and Herzegovina",
+ "description": "Country in Southeastern Europe",
+ "extract": "Bosnia and Herzegovina, often referred to as Bosnia-Herzegovina or simply Bosnia, is a country in Southeastern Europe. Situated on the Balkan Peninsula, it borders Serbia to the east, Montenegro to the southeast, and Croatia to the north and southwest, with a 20-kilometre-long (12-mile) coast on the Adriatic Sea in the south. Bosnia has a moderate continental climate with hot summers and cold, snowy winters.",
+ "url": "https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina",
+ "qid": "Q225",
+ "p31": [
+  "Q3624078",
+  "Q51576574",
+  "Q6256"
+ ],
+ "capitals": [
+  "Sarajevo"
+ ]
+}

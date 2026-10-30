@@ -1,0 +1,16 @@
+{
+ "name": "New Hebrides",
+ "found": true,
+ "title": "New Hebrides",
+ "description": "1906\u20131980 Anglo-French condominium in the South Pacific",
+ "extract": "New Hebrides, named after the Hebrides in Scotland by Captain James Cook in 1774, was the colonial name for the island group in the South Pacific Ocean that is now Vanuatu. The New Hebrides Condominium, which followed the governance of the islands under the Anglo-French Joint Naval Commission, lasted from 1906 until 1980, when New Hebrides gained its independence as the Republic of Vanuatu.",
+ "url": "https://en.wikipedia.org/wiki/New_Hebrides",
+ "qid": "Q752431",
+ "p31": [
+  "Q3024240",
+  "Q734818"
+ ],
+ "capitals": [
+  "Port Vila"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "New South Wales",
+ "found": true,
+ "title": "New South Wales",
+ "description": "State of Australia",
+ "extract": "New South Wales is a state on the east coast of Australia. It borders Queensland to the north, Victoria to the south, and South Australia to the west. Its coast borders the Coral and Tasman Seas to the east. The Australian Capital Territory and Jervis Bay Territory are enclaves within the state. New South Wales' state capital is Sydney, which is also Australia's most populous city.",
+ "url": "https://en.wikipedia.org/wiki/New_South_Wales",
+ "qid": "Q3224",
+ "p31": [
+  "Q5852411"
+ ],
+ "capitals": [
+  "Sydney"
+ ]
+}

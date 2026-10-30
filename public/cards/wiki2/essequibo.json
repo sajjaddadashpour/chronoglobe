@@ -1,0 +1,14 @@
+{
+ "name": "Essequibo",
+ "found": true,
+ "title": "Essequibo River",
+ "description": "Major river in Guyana",
+ "extract": "The Essequibo River is the largest river in Guyana, and the largest river between the Orinoco and Amazon. Rising in the Acarai Mountains near the Brazil\u2013Guyana border, the Essequibo flows to the north for 1,014\u00a0km (630\u00a0mi) through forest and savanna into the Atlantic Ocean. It has a total drainage basin of 156,828\u00a0km2 (60,552\u00a0mi2) and an average discharge of 154 to 178\u00a0km\u00b3/year.",
+ "url": "https://en.wikipedia.org/wiki/Essequibo_River",
+ "qid": "Q589911",
+ "p31": [
+  "Q4022",
+  "Q15239622"
+ ],
+ "capitals": []
+}

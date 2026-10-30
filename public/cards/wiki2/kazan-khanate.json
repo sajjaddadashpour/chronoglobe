@@ -1,0 +1,15 @@
+{
+ "name": "Kazan Khanate",
+ "found": true,
+ "title": "Khanate of Kazan",
+ "description": "Tatar state on the Volga (1438\u20131552)",
+ "extract": "The Khanate of Kazan, also called the Kazan Khanate, was a Tatar state on the Middle Volga, in the territory of the former Volga Bulgaria, from the mid-15th century until 1552. It covered present-day Tatarstan, Mari El, Chuvashia, Mordovia, and parts of Udmurtia and Bashkortostan; its capital was Kazan.",
+ "url": "https://en.wikipedia.org/wiki/Khanate_of_Kazan",
+ "qid": "Q186537",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Kazan"
+ ]
+}

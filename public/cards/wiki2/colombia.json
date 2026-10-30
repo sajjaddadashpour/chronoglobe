@@ -1,0 +1,19 @@
+{
+ "name": "Colombia",
+ "found": true,
+ "title": "Colombia",
+ "description": "Country in South America",
+ "extract": "Colombia, officially the Republic of Colombia, is a country located in South America, with insular regions in North America. Colombia's mainland is bordered by the Caribbean Sea to the north, Venezuela to the east, Brazil to the southeast, Peru and Ecuador to the south and southwest, the Pacific Ocean to the west, and Panama to the northwest. Colombia is divided into 32 departments.",
+ "url": "https://en.wikipedia.org/wiki/Colombia",
+ "qid": "Q739",
+ "p31": [
+  "Q3624078",
+  "Q7270",
+  "Q859563",
+  "Q6256",
+  "Q140892892"
+ ],
+ "capitals": [
+  "Bogot\u00e1"
+ ]
+}

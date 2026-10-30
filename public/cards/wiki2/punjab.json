@@ -1,0 +1,14 @@
+{
+ "name": "Punjab",
+ "found": true,
+ "title": "Punjab",
+ "description": "Geographical region in South Asia",
+ "extract": "Punjab is a geographical, ethnolinguistic, and historical region in South Asia, located in its northwestern part, comprising areas of modern-day Pakistan and northwestern India. Lahore is its largest city and historic capital, with other major cities including Faisalabad, Rawalpindi, Gujranwala, Multan, and Sialkot in Pakistan; alongside Ludhiana, Amritsar, Chandigarh, Jalandhar, and Patiala in India.",
+ "url": "https://en.wikipedia.org/wiki/Punjab",
+ "qid": "Q169132",
+ "p31": [
+  "Q82794",
+  "Q3502482"
+ ],
+ "capitals": []
+}

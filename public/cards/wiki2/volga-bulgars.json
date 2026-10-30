@@ -1,0 +1,19 @@
+{
+ "name": "Volga Bulgars",
+ "found": true,
+ "title": "Volga Bulgaria",
+ "description": "Medieval Bulgar state on the Volga River",
+ "extract": "Volga Bulgaria or Volga\u2013Kama Bulgaria was a historical Bulgar state that existed between the 9th and 13th centuries around the confluence of the Volga and Kama River, in what is now European Russia. Volga Bulgaria was a multi-ethnic state with large numbers of Bulgars, Finno-Ugrians, Varangians, and East Slavs. Its strategic position allowed it to create a local trade monopoly with Norse, Cumans, and Pannonian Avars.",
+ "url": "https://en.wikipedia.org/wiki/Volga_Bulgaria",
+ "qid": "Q185488",
+ "p31": [
+  "Q3024240",
+  "Q3624078",
+  "Q2067184"
+ ],
+ "capitals": [
+  "Bolghar Gord",
+  "Bil\u00e4r",
+  "Bolgar"
+ ]
+}

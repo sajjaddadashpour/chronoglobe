@@ -1,0 +1,12 @@
+{
+ "name": "Argentina",
+ "found": true,
+ "title": "Argentina",
+ "description": "Country in South America",
+ "extract": "Argentina, officially the Argentine Republic, is a country in the far south of South America. It covers an area of 2,780,085\u00a0km2 (1,073,397\u00a0mi2), making it the second-largest country in South America, after Brazil, the fourth-largest country in the Americas, and the eighth-largest country in the world.",
+ "url": "https://en.wikipedia.org/wiki/Argentina",
+ "qid": "Q414",
+ "capitals": [
+  "Buenos Aires"
+ ]
+}

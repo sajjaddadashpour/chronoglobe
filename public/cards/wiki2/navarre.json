@@ -1,0 +1,15 @@
+{
+ "name": "Navarre",
+ "found": true,
+ "title": "Navarre",
+ "description": "Autonomous community and province of Spain",
+ "extract": "Navarre, officially the Chartered Community of Navarre, is a landlocked foral autonomous community and province in northern Spain, bordering the Basque Autonomous Community, La Rioja, and Aragon in Spain and Nouvelle-Aquitaine in France. The capital city is Pamplona.",
+ "url": "https://en.wikipedia.org/wiki/Navarre",
+ "qid": "Q4018",
+ "p31": [
+  "Q3297051"
+ ],
+ "capitals": [
+  "Pamplona"
+ ]
+}

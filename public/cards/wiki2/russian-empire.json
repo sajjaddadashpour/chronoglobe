@@ -1,0 +1,20 @@
+{
+ "name": "Russian Empire",
+ "found": true,
+ "title": "Russian Empire",
+ "description": "Russian state from 1721 to 1917",
+ "extract": "The Russian Empire was an empire that extended across northern Eurasia from 1721 until the proclamation of the Russian Republic in 1917, forming the final era of Tsarist Russia and the wider Russian monarchy. At its height in the late 19th century, it covered about 22,800,000\u00a0km2 (8,800,000\u00a0sq\u00a0mi), roughly one-sixth of the world's landmass, making it the third-largest empire in history, behind only the British and Mongol empires.",
+ "url": "https://en.wikipedia.org/wiki/Russian_Empire",
+ "qid": "Q34266",
+ "p31": [
+  "Q48349",
+  "Q3624078",
+  "Q3024240",
+  "Q1323642",
+  "Q6256"
+ ],
+ "capitals": [
+  "Saint Petersburg",
+  "Moscow"
+ ]
+}

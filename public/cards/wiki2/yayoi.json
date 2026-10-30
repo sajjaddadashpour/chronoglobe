@@ -1,0 +1,14 @@
+{
+ "name": "Yayoi",
+ "found": true,
+ "title": "Yayoi period",
+ "description": "Japanese historical period from 300 BC to AD 300",
+ "extract": "The Yayoi period  is one of the major historical periods of the Japanese archipelago. It is generally defined as the era between the beginning of food production in Japan and the emergence of keyhole-shaped burial mounds . Chronologically, it spans from around the 10th century BC or 9th\u20138th century BC to the mid-3rd century AD.",
+ "url": "https://en.wikipedia.org/wiki/Yayoi_period",
+ "qid": "Q207858",
+ "p31": [
+  "Q465299",
+  "Q15401633"
+ ],
+ "capitals": []
+}

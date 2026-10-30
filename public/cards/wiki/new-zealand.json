@@ -1,0 +1,14 @@
+{
+ "name": "New Zealand",
+ "found": true,
+ "title": "New Zealand",
+ "description": "Island country in the Pacific Ocean",
+ "extract": "New Zealand is an island country in the southwestern Pacific Ocean. It comprises two main landmasses\u2014the North Island and the South Island \u2014and over 700 smaller islands. It is the sixth-largest island country by area and lies east of Australia across the Tasman Sea and south of the islands of New Caledonia, Fiji, and Tonga. The country's varied topography and sharp mountain peaks, including the Southern Alps, owe much to tectonic uplift and volcanic eruptions.",
+ "url": "https://en.wikipedia.org/wiki/New_Zealand",
+ "qid": "Q664",
+ "capitals": [
+  "Wellington",
+  "Auckland",
+  "Okiato"
+ ]
+}

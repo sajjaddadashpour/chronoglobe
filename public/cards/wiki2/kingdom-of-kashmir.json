@@ -1,0 +1,14 @@
+{
+ "name": "Kingdom of Kashmir",
+ "found": true,
+ "title": "Kashmir",
+ "description": "Region in South Asia",
+ "extract": "Kashmir is the northernmost geographical region of the Indian subcontinent. Until the mid-19th century, the term Kashmir denoted only the Kashmir Valley between the Great Himalayas and the Pir Panjal Range.",
+ "url": "https://en.wikipedia.org/wiki/Kashmir",
+ "qid": "Q43100",
+ "p31": [
+  "Q15239622",
+  "Q5284036"
+ ],
+ "capitals": []
+}

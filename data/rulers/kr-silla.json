@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "polity_id": "kr-silla",
+ "label": "Silla",
+ "start": -57,
+ "end": 668,
+ "records": [
+  {
+   "name": "Hyeokgeose",
+   "title": "King/Queen of Silla",
+   "start": -57,
+   "end": 4,
+   "article": "https://en.wikipedia.org/wiki/Hyeokgeose_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Hyeokgeose_of_Silla",
+   "polity_id": "kr-silla"
+  },
+  {
+   "name": "Beopheung",
+   "title": "King/Queen of Silla",
+   "start": 514,
+   "end": 540,
+   "article": "https://en.wikipedia.org/wiki/Beopheung_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Beopheung_of_Silla",
+   "polity_id": "kr-silla"
+  },
+  {
+   "name": "Jinheung",
+   "title": "King/Queen of Silla",
+   "start": 540,
+   "end": 576,
+   "article": "https://en.wikipedia.org/wiki/Jinheung_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Jinheung_of_Silla",
+   "polity_id": "kr-silla"
+  },
+  {
+   "name": "Seondeok",
+   "title": "King/Queen of Silla",
+   "start": 632,
+   "end": 647,
+   "article": "https://en.wikipedia.org/wiki/Queen_Seondeok_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Queen_Seondeok_of_Silla",
+   "polity_id": "kr-silla"
+  },
+  {
+   "name": "Jindeok",
+   "title": "King/Queen of Silla",
+   "start": 647,
+   "end": 654,
+   "article": "https://en.wikipedia.org/wiki/Queen_Jindeok_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Queen_Jindeok_of_Silla",
+   "polity_id": "kr-silla"
+  },
+  {
+   "name": "Muyeol",
+   "title": "King/Queen of Silla",
+   "start": 654,
+   "end": 661,
+   "article": "https://en.wikipedia.org/wiki/Muyeol_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Muyeol_of_Silla",
+   "polity_id": "kr-silla"
+  },
+  {
+   "name": "Munmu",
+   "title": "King/Queen of Silla",
+   "start": 661,
+   "end": 668,
+   "article": "https://en.wikipedia.org/wiki/Munmu_of_Silla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Munmu_of_Silla",
+   "polity_id": "kr-silla"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "West Francia",
+ "found": true,
+ "title": "West Francia",
+ "description": "Predecessor of France from 843 to 987",
+ "extract": "In medieval historiography, West Francia or the Kingdom of the West Franks constitutes the initial stage of the Kingdom of France and extends from the Treaty of Verdun in 843 to 987, the beginning of the Capetian dynasty. It was created from the division of the Carolingian Empire following the death of Louis the Pious, with its neighbor East Francia eventually evolving into the Kingdom of Germany.",
+ "url": "https://en.wikipedia.org/wiki/West_Francia",
+ "qid": "Q46370",
+ "p31": [
+  "Q3024240"
+ ],
+ "capitals": [
+  "Paris"
+ ]
+}

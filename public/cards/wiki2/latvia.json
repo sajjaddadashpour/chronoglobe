@@ -1,0 +1,17 @@
+{
+ "name": "Latvia",
+ "found": true,
+ "title": "Latvia",
+ "description": "Country in Northern Europe",
+ "extract": "Latvia, officially the Republic of Latvia, is a country in the Baltic region of northern Europe. It is one of the three Baltic states, along with Estonia to the north and Lithuania to the south. It borders Russia to the east and Belarus to the southeast and shares a maritime border with Sweden to the west. Latvia covers an area of 64,573\u00a0km2 (24,932\u00a0sq\u00a0mi), with a population of 1.83\u00a0million. The country has a temperate seasonal climate. Its capital and largest city is Riga.",
+ "url": "https://en.wikipedia.org/wiki/Latvia",
+ "qid": "Q211",
+ "p31": [
+  "Q3624078",
+  "Q63791824",
+  "Q6256"
+ ],
+ "capitals": [
+  "Riga"
+ ]
+}

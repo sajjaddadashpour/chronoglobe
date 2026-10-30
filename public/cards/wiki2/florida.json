@@ -1,0 +1,15 @@
+{
+ "name": "Florida",
+ "found": true,
+ "title": "Florida",
+ "description": "U.S. state",
+ "extract": "Florida is a state in the Southeastern and South Atlantic\nregions of the United States. It borders the Gulf of Mexico to the west, Alabama to the northwest, Georgia to the north, the Atlantic Ocean to the east, the Straits of Florida to the south, and The Bahamas to the southeast. About two-thirds of Florida occupies a peninsula between the Gulf of Mexico and the Atlantic Ocean.",
+ "url": "https://en.wikipedia.org/wiki/Florida",
+ "qid": "Q812",
+ "p31": [
+  "Q35657"
+ ],
+ "capitals": [
+  "Tallahassee"
+ ]
+}

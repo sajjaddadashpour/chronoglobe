@@ -1,0 +1,13 @@
+{
+ "name": "Hunnic Empire",
+ "found": true,
+ "title": "Huns",
+ "description": "Extinct nomadic people in Eurasia (4th\u20136th centuries)",
+ "extract": "The Huns were a nomadic people who lived in Central Asia, the Caucasus, and Eastern Europe between the 4th and 6th centuries CE. According to European tradition, they were first reported living east of the Volga River, in an area that was part of Scythia at the time. By 370 CE, the Huns had arrived on the Volga, causing the westward movement of Goths and Alans. By 430, they had established a vast, but short-lived, empire on the Danubian frontier of the Roman empire in Europe.",
+ "url": "https://en.wikipedia.org/wiki/Huns",
+ "qid": "Q45813",
+ "p31": [
+  "Q4204501"
+ ],
+ "capitals": []
+}

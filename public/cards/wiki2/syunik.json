@@ -1,0 +1,15 @@
+{
+ "name": "Syunik",
+ "found": true,
+ "title": "Syunik Province",
+ "description": "Province of Armenia",
+ "extract": "Syunik is the southernmost province of Armenia. It is bordered by the Vayots Dzor Province to the north, Azerbaijan's Nakhchivan Autonomous Republic exclave to the west, Azerbaijan to the east, and Iran to the south. Its capital and largest city is the town of Kapan. The Statistical Committee of Armenia reported its population was 114,488 in the 2022 census, down from 141,771 at the 2011 census and 152,684 at the 2001 census.",
+ "url": "https://en.wikipedia.org/wiki/Syunik_Province",
+ "qid": "Q2523428",
+ "p31": [
+  "Q514860"
+ ],
+ "capitals": [
+  "Kapan"
+ ]
+}

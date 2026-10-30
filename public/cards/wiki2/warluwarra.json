@@ -1,0 +1,15 @@
+{
+ "name": "Warluwarra",
+ "found": true,
+ "title": "Warluwarra language",
+ "description": "Extinct Australian Aboriginal language",
+ "extract": "Warluwarra is an extinct Australian Aboriginal language of Queensland. Waluwarra is the traditional language region in the local government area of Shire of Boulia, including Walgra Station and Wolga, from Roxborough Downs north to Carandotta Station and Urandangi on the Georgina River, on Moonah Creek to Rochedale, south-east of Pituri Creek.",
+ "url": "https://en.wikipedia.org/wiki/Warluwarra_language",
+ "qid": "Q3913761",
+ "p31": [
+  "Q34770",
+  "Q45762",
+  "Q38058796"
+ ],
+ "capitals": []
+}

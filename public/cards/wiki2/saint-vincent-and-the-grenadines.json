@@ -1,0 +1,19 @@
+{
+ "name": "Saint Vincent and the Grenadines",
+ "found": true,
+ "title": "Saint Vincent and the Grenadines",
+ "description": "Archipelagic country in the Caribbean",
+ "extract": "Saint Vincent and the Grenadines, sometimes known simply as Saint Vincent, is an archipelagic country in the eastern Caribbean. It is located in the southeast Windward Islands of the Lesser Antilles, which lie in the West Indies, at the southern end of the eastern border between the Caribbean Sea and the Atlantic Ocean. To the north lies Saint Lucia, to the east is Barbados and Grenada lies to the south.",
+ "url": "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines",
+ "qid": "Q757",
+ "p31": [
+  "Q202686",
+  "Q112099",
+  "Q3624078",
+  "Q6256",
+  "Q11815167"
+ ],
+ "capitals": [
+  "Kingstown"
+ ]
+}

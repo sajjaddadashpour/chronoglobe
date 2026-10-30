@@ -1,0 +1,14 @@
+{
+ "name": "Yanyuwa",
+ "found": true,
+ "title": "Yanyuwa language",
+ "description": "Pama\u2013Nyungan language of northern Australia",
+ "extract": "Yanyuwa is the language of the Yanyuwa people of the Sir Edward Pellew Group of Islands in the Gulf of Carpentaria outside Borroloola in the Northern Territory, Australia.",
+ "url": "https://en.wikipedia.org/wiki/Yanyuwa_language",
+ "qid": "Q34241",
+ "p31": [
+  "Q34770",
+  "Q1288568"
+ ],
+ "capitals": []
+}

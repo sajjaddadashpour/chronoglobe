@@ -1,0 +1,16 @@
+{
+ "name": "Dutch Formosa",
+ "found": true,
+ "title": "Dutch Formosa",
+ "description": "Colony in Taiwan (1624\u20131662, 1664\u20131668)",
+ "extract": "The island of Taiwan, also commonly known as Formosa, was partly under colonial rule by the Dutch Republic from 1624 to 1662. In the context of the Age of Discovery, the Dutch East India Company established its presence on Formosa to trade with neighboring Ming China and Tokugawa Japan, and to interdict Portuguese and Spanish trade and colonial activities in East Asia.",
+ "url": "https://en.wikipedia.org/wiki/Dutch_Formosa",
+ "qid": "Q699446",
+ "p31": [
+  "Q133156",
+  "Q11514315"
+ ],
+ "capitals": [
+  "Fort Zeelandia"
+ ]
+}

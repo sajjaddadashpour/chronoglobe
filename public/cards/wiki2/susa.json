@@ -1,0 +1,15 @@
+{
+ "name": "Susa",
+ "found": true,
+ "title": "Susa",
+ "description": "Ancient city in Iran",
+ "extract": "Susa was an ancient city in the lower Zagros Mountains about 250\u00a0km (160\u00a0mi) east of the Tigris, between the Karkheh and Dez Rivers in Iran. It represents the current city of Shush, located on the site of ancient Susa. One of the most important cities of the Ancient Near East, Susa served as the capital of Elam and the winter capital of the Achaemenid Empire, and remained a strategic centre during the Parthian and Sasanian periods.",
+ "url": "https://en.wikipedia.org/wiki/Susa",
+ "qid": "Q180773",
+ "p31": [
+  "Q15661340",
+  "Q839954",
+  "Q2319498"
+ ],
+ "capitals": []
+}

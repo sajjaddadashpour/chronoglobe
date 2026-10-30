@@ -1,0 +1,14 @@
+{
+ "name": "Dendi Kingdom",
+ "found": true,
+ "title": "Dendi (province)",
+ "description": "Historic African state",
+ "extract": "The Dendi was a former province of the Songhai Empire. It survived the fall of the Empire as a kingdom until 1901, when it was conquered by France and incorporated into French West Africa. Its centers today are the cities of Gaya in Niger, Kamba in Nigeria and Malanville in Benin.",
+ "url": "https://en.wikipedia.org/wiki/Dendi_(province)",
+ "qid": "Q761103",
+ "p31": [
+  "Q34876",
+  "Q3024240"
+ ],
+ "capitals": []
+}

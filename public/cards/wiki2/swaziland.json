@@ -1,0 +1,19 @@
+{
+ "name": "Swaziland",
+ "found": true,
+ "title": "Eswatini",
+ "description": "Country in Southern Africa",
+ "extract": "Eswatini, formally the Kingdom of Eswatini, also known by its former official names Swaziland and the Kingdom of Swaziland, is a landlocked country in Southern Africa. It is bordered by South Africa on all sides except the east, where it shares a border with Mozambique. At no more than 200\u00a0km (120\u00a0mi) north to south and 130\u00a0km (81\u00a0mi) east to west, Eswatini is the second smallest country in continental Africa.",
+ "url": "https://en.wikipedia.org/wiki/Eswatini",
+ "qid": "Q1050",
+ "p31": [
+  "Q3624078",
+  "Q123480",
+  "Q417175",
+  "Q6256"
+ ],
+ "capitals": [
+  "Lobamba",
+  "Mbabane"
+ ]
+}

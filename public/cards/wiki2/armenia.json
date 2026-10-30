@@ -1,0 +1,18 @@
+{
+ "name": "Armenia",
+ "found": true,
+ "title": "Armenia",
+ "description": "Country in West Asia",
+ "extract": "Armenia, officially the Republic of Armenia, is a landlocked country in the Armenian highlands of West Asia. It is a part of the Caucasus region and is bordered by Turkey to the west, Georgia to the north, Azerbaijan to the east, and Iran and the Azerbaijani exclave of Nakhchivan to the south. Yerevan is the capital, largest city and financial center.",
+ "url": "https://en.wikipedia.org/wiki/Armenia",
+ "qid": "Q399",
+ "p31": [
+  "Q3624078",
+  "Q123480",
+  "Q6256",
+  "Q140892892"
+ ],
+ "capitals": [
+  "Yerevan"
+ ]
+}

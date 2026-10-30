@@ -1,0 +1,14 @@
+{
+ "name": "Patwin",
+ "found": true,
+ "title": "Patwin",
+ "description": "Indigenous people in Northern California",
+ "extract": "The Patwin are a band of Wintun people in Northern California. The Patwin comprise the southern branch of the Wintun group, Native inhabitants of California since approximately 500.",
+ "url": "https://en.wikipedia.org/wiki/Patwin",
+ "qid": "Q56534",
+ "p31": [
+  "Q41710",
+  "Q744299"
+ ],
+ "capitals": []
+}

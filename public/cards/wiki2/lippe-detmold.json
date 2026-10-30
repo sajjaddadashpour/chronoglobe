@@ -1,0 +1,18 @@
+{
+ "name": "Lippe-Detmold",
+ "found": true,
+ "title": "Principality of Lippe",
+ "description": "German principality (1789\u20131918)",
+ "extract": "Lippe was a state in Germany, ruled by the House of Lippe. It was located between the Weser river and the southeast part of the Teutoburg Forest. It originated as a state during the Holy Roman Empire, and was promoted to the status of principality in 1789. During this period the ruling house split into a number of branches, with the main line residing at Detmold. During the Reformation, Lippe had converted to Lutheranism in 1538 and then to Calvinism in 1604.",
+ "url": "https://en.wikipedia.org/wiki/Principality_of_Lippe",
+ "qid": "Q14551680",
+ "p31": [
+  "Q208500",
+  "Q26879769",
+  "Q19953632",
+  "Q113136497"
+ ],
+ "capitals": [
+  "Detmold"
+ ]
+}

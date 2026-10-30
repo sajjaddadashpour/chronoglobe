@@ -1,0 +1,14 @@
+{
+ "name": "Yuma",
+ "found": true,
+ "title": "Quechan",
+ "description": "Ethnic group and federally-recognized tribe in Arizona, United States",
+ "extract": "The Quechan, or Yuma, are a Native American tribe who live on the Fort Yuma Indian Reservation on the lower Colorado River in Arizona and California just north of the Mexican border. Despite their name, they are not related to the Quechua people of the Andes. Members are enrolled in the Quechan Tribe of the Fort Yuma Indian Reservation. The federally recognized Quechan tribe's main office is located in Winterhaven, California.",
+ "url": "https://en.wikipedia.org/wiki/Quechan",
+ "qid": "Q1754503",
+ "p31": [
+  "Q7840353",
+  "Q133311"
+ ],
+ "capitals": []
+}

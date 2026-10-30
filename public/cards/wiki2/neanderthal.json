@@ -1,0 +1,13 @@
+{
+ "name": "Neanderthal",
+ "found": true,
+ "title": "Neanderthal",
+ "description": "Extinct species of human",
+ "extract": "Neanderthals are an extinct group of archaic humans who inhabited Europe and Western and Central Asia during the Middle to Late Pleistocene. The timeline of Neanderthal extinction is uncertain, but generally considered to be complete in Asia and most of Europe by 40,000 years ago, perhaps because early modern humans came to Europe. Neanderthals seem to have survived longer in some parts of the Iberian Peninsula.",
+ "url": "https://en.wikipedia.org/wiki/Neanderthal",
+ "qid": "Q40171",
+ "p31": [
+  "Q23038290"
+ ],
+ "capitals": []
+}

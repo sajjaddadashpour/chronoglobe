@@ -1,0 +1,13 @@
+{
+ "name": "Greek city-states",
+ "found": true,
+ "title": "Polis",
+ "description": "Ancient Greek social and political organisation",
+ "extract": "Polis is a term used to refer to Ancient Greek city-states. About 1,500 such states are known to have existed. Primarily located in Greece & Asia Minor, Greek poleis were founded throughout the Mediterranean and Black Sea regions.",
+ "url": "https://en.wikipedia.org/wiki/Polis",
+ "qid": "Q148837",
+ "p31": [
+  "Q15617994"
+ ],
+ "capitals": []
+}

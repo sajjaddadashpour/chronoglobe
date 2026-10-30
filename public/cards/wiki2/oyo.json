@@ -1,0 +1,18 @@
+{
+ "name": "Oyo",
+ "found": true,
+ "title": "Oyo Empire",
+ "description": "Former empire in present day Nigeria and Benin Republic",
+ "extract": "The Oyo Empire was a Yoruba empire in West Africa. It was located in present-day western Nigeria and Benin. It grew to become the largest Yoruba-speaking state through the organizational and administrative efforts of the Yoruba people, trade, as well as the military use of cavalry.",
+ "url": "https://en.wikipedia.org/wiki/Oyo_Empire",
+ "qid": "Q849623",
+ "p31": [
+  "Q3024240",
+  "Q18920569",
+  "Q48349",
+  "Q16242623"
+ ],
+ "capitals": [
+  "Oyo-Ile"
+ ]
+}

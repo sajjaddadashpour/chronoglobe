@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "polity_id": "kr-goguryeo",
+ "label": "Goguryeo",
+ "start": -37,
+ "end": 668,
+ "records": [
+  {
+   "name": "Dongmyeong (Jumong)",
+   "title": "King of Goguryeo",
+   "start": -37,
+   "end": -19,
+   "article": "https://en.wikipedia.org/wiki/Dongmyeong_of_Goguryeo",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Dongmyeong_of_Goguryeo",
+   "polity_id": "kr-goguryeo"
+  },
+  {
+   "name": "Sosurim",
+   "title": "King of Goguryeo",
+   "start": 371,
+   "end": 384,
+   "article": "https://en.wikipedia.org/wiki/Sosurim_of_Goguryeo",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Sosurim_of_Goguryeo",
+   "polity_id": "kr-goguryeo"
+  },
+  {
+   "name": "Gwanggaeto the Great",
+   "title": "King of Goguryeo",
+   "start": 391,
+   "end": 413,
+   "article": "https://en.wikipedia.org/wiki/Gwanggaeto_the_Great",
+   "source_url": "https://en.wikipedia.org/wiki/Goguryeo",
+   "source_name": "Wikipedia: Goguryeo",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Gwanggaeto_the_Great",
+   "polity_id": "kr-goguryeo"
+  },
+  {
+   "name": "Jangsu",
+   "title": "King of Goguryeo",
+   "start": 413,
+   "end": 491,
+   "article": "https://en.wikipedia.org/wiki/Jangsu_of_Goguryeo",
+   "source_url": "https://en.wikipedia.org/wiki/Goguryeo",
+   "source_name": "Wikipedia: Goguryeo",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Jangsu_of_Goguryeo",
+   "polity_id": "kr-goguryeo"
+  },
+  {
+   "name": "Yeongyang",
+   "title": "King of Goguryeo",
+   "start": 590,
+   "end": 618,
+   "article": "https://en.wikipedia.org/wiki/Yeongyang_of_Goguryeo",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Yeongyang_of_Goguryeo",
+   "polity_id": "kr-goguryeo"
+  },
+  {
+   "name": "Yeongnyu",
+   "title": "King of Goguryeo",
+   "start": 618,
+   "end": 642,
+   "article": "https://en.wikipedia.org/wiki/Yeongnyu_of_Goguryeo",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Yeongnyu_of_Goguryeo",
+   "polity_id": "kr-goguryeo"
+  },
+  {
+   "name": "Bojang",
+   "title": "King of Goguryeo",
+   "start": 642,
+   "end": 668,
+   "article": "https://en.wikipedia.org/wiki/Bojang_of_Goguryeo",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Korea",
+   "source_name": "Wikipedia: List of monarchs of Korea",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Bojang_of_Goguryeo",
+   "polity_id": "kr-goguryeo"
+  }
+ ]
+}

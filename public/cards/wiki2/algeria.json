@@ -1,0 +1,17 @@
+{
+ "name": "Algeria",
+ "found": true,
+ "title": "Algeria",
+ "description": "Country in North Africa",
+ "extract": "Algeria, officially the People's Democratic Republic of Algeria, is a country in North Africa. It is bordered to the northeast by Tunisia; to the east by Libya; to the southeast by Niger; to the southwest by Mali, Mauritania, and Western Sahara; to the west by Morocco; and to the north by the Mediterranean Sea. Its capital and largest city is Algiers.",
+ "url": "https://en.wikipedia.org/wiki/Algeria",
+ "qid": "Q262",
+ "p31": [
+  "Q3624078",
+  "Q51576574",
+  "Q6256"
+ ],
+ "capitals": [
+  "Algiers"
+ ]
+}

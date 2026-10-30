@@ -1,0 +1,15 @@
+{
+ "name": "Spokane",
+ "found": true,
+ "title": "Spokane, Washington",
+ "description": "City in Washington State",
+ "extract": "Spokane is a city in and the county seat of Spokane County in the U.S. state of Washington. It lies along the Spokane River, adjacent to the Selkirk Mountains and west of the Rocky Mountain foothills, 110 miles (180\u00a0km) south of the Canadian border, twenty miles (30\u00a0km) west of the Idaho state line, 279 miles (449\u00a0km) southwest of Calgary, and 280 miles (450\u00a0km) east of Seattle, via I-90.",
+ "url": "https://en.wikipedia.org/wiki/Spokane%2C_Washington",
+ "qid": "Q187805",
+ "p31": [
+  "Q1093829",
+  "Q1549591",
+  "Q62049"
+ ],
+ "capitals": []
+}

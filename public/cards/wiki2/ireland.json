@@ -1,0 +1,14 @@
+{
+ "name": "Ireland",
+ "found": true,
+ "title": "Ireland",
+ "description": "Island in the North Atlantic Ocean",
+ "extract": "Ireland is an island in the North Atlantic Ocean, in Northwestern Europe. Geopolitically, the island is divided between the Republic of Ireland and Northern Ireland. It is separated from Great Britain to its east by the North Channel, the Irish Sea, and St George's Channel. Ireland is the second-largest island of the British Isles, the third-largest in Europe, and the twentieth-largest in the world.",
+ "url": "https://en.wikipedia.org/wiki/Ireland",
+ "qid": "Q22890",
+ "p31": [
+  "Q23442",
+  "Q3502482"
+ ],
+ "capitals": []
+}

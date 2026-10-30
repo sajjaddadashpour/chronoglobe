@@ -1,0 +1,16 @@
+{
+ "name": "Costa Rica",
+ "found": true,
+ "title": "Costa Rica",
+ "description": "Country in Central America",
+ "extract": "Costa Rica, officially the Republic of Costa Rica, is a country in Central America. It borders Nicaragua to the north, the Caribbean Sea to the northeast, Panama to the southeast, and the Pacific Ocean to the southwest, sharing a maritime border with Ecuador to the south of Cocos Island.",
+ "url": "https://en.wikipedia.org/wiki/Costa_Rica",
+ "qid": "Q800",
+ "p31": [
+  "Q3624078",
+  "Q6256"
+ ],
+ "capitals": [
+  "San Jos\u00e9"
+ ]
+}

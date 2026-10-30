@@ -1,0 +1,15 @@
+{
+ "name": "Caddo",
+ "found": true,
+ "title": "Caddo",
+ "description": "Native American tribe in Oklahoma",
+ "extract": "The Caddo people comprise the Caddo Nation of Oklahoma, a federally recognized tribe headquartered in Binger, Oklahoma. They formerly spoke the Caddo language.",
+ "url": "https://en.wikipedia.org/wiki/Caddo",
+ "qid": "Q35170",
+ "p31": [
+  "Q133311",
+  "Q26883974",
+  "Q7840353"
+ ],
+ "capitals": []
+}

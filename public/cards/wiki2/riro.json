@@ -1,0 +1,15 @@
+{
+ "name": "Riro",
+ "found": true,
+ "title": "Efo riro",
+ "description": "Spinach stew from Nigerian cuisine",
+ "extract": "Efo riro is a vegetable soup and a native food of the Yoruba people of South West Nigeria and other parts of Yorubaland. The two vegetables most commonly used to prepare the soup are Celosia argentea and Amaranthus hybridus. The history of Efo riro is deeply rooted in the Yoruba culture. It was traditionally prepared with the locally grown vegetables, meat, fish, and a mixture of spices.",
+ "url": "https://en.wikipedia.org/wiki/Efo_riro",
+ "qid": "Q25043246",
+ "p31": [
+  "Q746549",
+  "Q8195619",
+  "Q11004"
+ ],
+ "capitals": []
+}

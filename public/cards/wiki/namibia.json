@@ -1,0 +1,12 @@
+{
+ "name": "Namibia",
+ "found": true,
+ "title": "Namibia",
+ "description": "Country in Southern Africa",
+ "extract": "Namibia, officially the Republic of Namibia, is a country in Southern Africa. It borders the Atlantic Ocean to the west, Zambia and Angola to the north, Botswana to the east, and South Africa to the south; in the northeast, approximating a quadripoint, Zimbabwe lies less than 200 metres (660\u00a0ft) away along the Zambezi river near Kazungula, Zambia. Namibia's capital and largest city is Windhoek.",
+ "url": "https://en.wikipedia.org/wiki/Namibia",
+ "qid": "Q1030",
+ "capitals": [
+  "Windhoek"
+ ]
+}

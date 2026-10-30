@@ -1,0 +1,19 @@
+{
+ "name": "Grenada",
+ "found": true,
+ "title": "Grenada",
+ "description": "Country in the Caribbean",
+ "extract": "Grenada is an archipelagic country of the West Indies in the eastern Caribbean Sea. The southernmost of the Windward Islands, Grenada is directly south of Saint Vincent and the Grenadines and about 160 kilometres north of Trinidad and the South American mainland.",
+ "url": "https://en.wikipedia.org/wiki/Grenada",
+ "qid": "Q769",
+ "p31": [
+  "Q202686",
+  "Q112099",
+  "Q3624078",
+  "Q6256",
+  "Q11815167"
+ ],
+ "capitals": [
+  "St. George's"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Danes",
+ "found": true,
+ "title": "Danes",
+ "description": "Ethnic group native to Denmark",
+ "extract": "Danes, or Danish people, are an ethnic group and nationality native to Denmark and a modern nation identified with the country of Denmark. This connection may be ancestral, legal, historical, or cultural.",
+ "url": "https://en.wikipedia.org/wiki/Danes",
+ "qid": "Q164714",
+ "p31": [
+  "Q33829",
+  "Q6266",
+  "Q41710"
+ ],
+ "capitals": []
+}

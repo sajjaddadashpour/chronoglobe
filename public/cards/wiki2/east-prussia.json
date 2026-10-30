@@ -1,0 +1,15 @@
+{
+ "name": "East Prussia",
+ "found": true,
+ "title": "East Prussia",
+ "description": "Province of Prussia (1772\u20131829, 1878\u20131945)",
+ "extract": "East Prussia was a province of the Kingdom of Prussia from 1772 to 1829 and again from 1878, with the Kingdom itself being part of the German Empire from 1871; following World War I, it formed part of the Weimar Republic's Free State of Prussia until 1945. Its capital city was K\u00f6nigsberg. East Prussia was the main part of the region of Prussia along the southeastern Baltic Coast.",
+ "url": "https://en.wikipedia.org/wiki/East_Prussia",
+ "qid": "Q103801",
+ "p31": [
+  "Q574299"
+ ],
+ "capitals": [
+  "K\u00f6nigsberg"
+ ]
+}

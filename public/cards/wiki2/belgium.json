@@ -1,0 +1,18 @@
+{
+ "name": "Belgium",
+ "found": true,
+ "title": "Belgium",
+ "description": "Country in Northwestern Europe",
+ "extract": "Belgium, officially the Kingdom of Belgium, is a country in Northwestern Europe. Situated in a coastal lowland region known as the Low Countries, it is bordered by the Netherlands to the north, Germany to the east, Luxembourg to the southeast, France to the south, and the North Sea to the west.",
+ "url": "https://en.wikipedia.org/wiki/Belgium",
+ "qid": "Q31",
+ "p31": [
+  "Q3624078",
+  "Q6256",
+  "Q20181813",
+  "Q1250464"
+ ],
+ "capitals": [
+  "Brussels"
+ ]
+}

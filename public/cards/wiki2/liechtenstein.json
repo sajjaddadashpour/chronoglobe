@@ -1,0 +1,21 @@
+{
+ "name": "Liechtenstein",
+ "found": true,
+ "title": "Liechtenstein",
+ "description": "Microstate in Central Europe",
+ "extract": "Liechtenstein, officially the Principality of Liechtenstein, is a doubly landlocked country in the Central European Alps. A microstate, it is located between Austria to the east and north-east and Switzerland to the north-west, west and south.",
+ "url": "https://en.wikipedia.org/wiki/Liechtenstein",
+ "qid": "Q347",
+ "p31": [
+  "Q3624078",
+  "Q208500",
+  "Q179164",
+  "Q136361597",
+  "Q26879769",
+  "Q244381",
+  "Q6256"
+ ],
+ "capitals": [
+  "Vaduz"
+ ]
+}

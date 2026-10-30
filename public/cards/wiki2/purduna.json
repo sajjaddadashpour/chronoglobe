@@ -1,0 +1,14 @@
+{
+ "name": "Purduna",
+ "found": true,
+ "title": "Burduna language",
+ "description": "Aboriginal language of Western Australia",
+ "extract": "Burduna (Purduna) is an Aboriginal language that was traditionally spoken in the region between the Ashburton and Gascoyne Rivers in the Pilbara region of Western Australia. It belongs to the Kanyara group of languages, which also includes Binigura/Pinikura, Thalanyji, and Bayungu.",
+ "url": "https://en.wikipedia.org/wiki/Burduna_language",
+ "qid": "Q4998313",
+ "p31": [
+  "Q34770",
+  "Q1288568"
+ ],
+ "capitals": []
+}

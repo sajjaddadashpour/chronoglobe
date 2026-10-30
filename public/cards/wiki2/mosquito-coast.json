@@ -1,0 +1,20 @@
+{
+ "name": "Mosquito Coast",
+ "found": true,
+ "title": "Mosquito Coast",
+ "description": "Coastline in Central America",
+ "extract": "The Mosquito Coast is an area along the coast of eastern Nicaragua and southeastern Honduras. It was named after the local Miskito nation and was long dominated by British interests and known as the Mosquito Kingdom or Moskito Kingdom.",
+ "url": "https://en.wikipedia.org/wiki/Mosquito_Coast",
+ "qid": "Q1165546",
+ "p31": [
+  "Q4835091",
+  "Q82794",
+  "Q1620908",
+  "Q3624078",
+  "Q21479969",
+  "Q6256"
+ ],
+ "capitals": [
+  "Bluefields"
+ ]
+}

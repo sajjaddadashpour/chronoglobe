@@ -1,0 +1,21 @@
+{
+ "name": "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
+ "found": true,
+ "title": "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
+ "description": "Island country in Central Africa",
+ "extract": "S\u00e3o Tom\u00e9 and Pr\u00edncipe, officially the Democratic Republic of Sao Tome and Principe, is an island country in the Gulf of Guinea, off the western equatorial coast of Central Africa. It consists of two archipelagos around the two main islands of S\u00e3o Tom\u00e9 and Pr\u00edncipe, about 81 nautical miles apart and about 135 and 121 nautical miles off the northwestern coast of Gabon.",
+ "url": "https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe",
+ "qid": "Q1039",
+ "p31": [
+  "Q7270",
+  "Q3624078",
+  "Q112099",
+  "Q6256",
+  "Q11815167",
+  "Q4198907",
+  "Q158454"
+ ],
+ "capitals": [
+  "S\u00e3o Tom\u00e9"
+ ]
+}
