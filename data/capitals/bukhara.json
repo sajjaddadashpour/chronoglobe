@@ -5,11 +5,11 @@
  "records": [
   {
    "name": "Bukhara",
-   "start": 1562,
-   "end": 1562,
+   "start": 1500,
+   "end": 1785,
    "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
-   "source_name": "Wikipedia: Khanate of Bukhara (infobox)",
-   "confidence": "parsed-infobox"
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "curated-verified"
   }
  ]
 }

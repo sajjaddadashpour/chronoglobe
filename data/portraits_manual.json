@@ -1,0 +1,20 @@
+{
+ "https://en.wikipedia.org/wiki/Vologases_I": {
+  "src": "portraits/206d5572a767.jpg",
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Vologases_I_wearing_a_tiara.jpg",
+  "file": "File:Coin of Vologases I wearing a tiara.jpg",
+  "via": "hand-picked on Commons",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Vologases I wearing a tiara."
+ },
+ "https://en.wikipedia.org/wiki/Adur_Narseh": {
+  "src": "portraits/214f9575e6a5.jpg",
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Adur_Narseh_Unfinished_Rock_Lelief.jpg",
+  "file": "File:Adur Narseh Unfinished Rock Lelief.jpg",
+  "via": "hand-picked on Commons",
+  "artist": "Abtin3rJ",
+  "license": "CC BY-SA 4.0",
+  "what": "سنگ نگاره نیمه تمام آذر نرسه"
+ }
+}

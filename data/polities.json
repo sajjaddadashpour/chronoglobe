@@ -3463,7 +3463,21 @@
    "start": 1500,
    "end": 1785,
    "article": "Khanate_of_Bukhara",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_li",
+     "page": "Khanate_of_Bukhara",
+     "title": "Khan"
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Bukhara",
+     "start": 1500,
+     "end": 1785,
+     "page": "Khanate_of_Bukhara"
+    }
+   ]
   },
   {
    "id": "bukhara-emirate",
@@ -3501,7 +3515,13 @@
    "start": 1511,
    "end": 1920,
    "article": "Khanate_of_Khiva",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_li",
+     "page": "Khanate_of_Khiva",
+     "title": "Khan"
+    }
+   ]
   }
  ],
  "snapshots": {
@@ -3961,6 +3981,9 @@
   ],
   "Khiva Khanate": [
    "khiva"
+  ],
+  "Bokhara Khanate": [
+   "bukhara-emirate"
   ]
  },
  "lineages": {

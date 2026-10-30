@@ -4,5 +4,248 @@
  "label": "Khanate of Bukhara",
  "start": 1500,
  "end": 1785,
- "records": []
+ "records": [
+  {
+   "name": "Shah Bakht Muhammad Shaybani ibn Shah Budaq ibn Abu'l-Khayr Khan",
+   "title": "Khan",
+   "start": 1501,
+   "end": 1510,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_Shaybani",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Suyunchuk Khwaja ibn Abu'l-Khayr Khan",
+   "title": "Khan",
+   "start": 1511,
+   "end": 1512,
+   "article": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Kuchkunchi Muhammad ibn Abu'l-Khayr Khan",
+   "title": "Khan",
+   "start": 1512,
+   "end": 1530,
+   "article": "https://en.wikipedia.org/wiki/Kuchkunji_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Abu Sa'id Khan ibn Kuchkunchi Muhammad",
+   "title": "Khan",
+   "start": 1530,
+   "end": 1533,
+   "article": "https://en.wikipedia.org/wiki/Abu_Sa'id_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Ubaydallah ibn Mahmud Shah ibn Shah Budaq ibn Abu'l-Khayr Khan",
+   "title": "Khan",
+   "start": 1533,
+   "end": 1540,
+   "article": "https://en.wikipedia.org/wiki/Ubaydullah_Sultan",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Abdul-Latif ibn Kuchkunchi Muhammad",
+   "title": "Khan",
+   "start": 1540,
+   "end": 1552,
+   "article": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Pir Muhammad I ibn Jani Beg ibn Khwaja Muhammad ibn Abu'l-Khayr Khan",
+   "title": "Khan",
+   "start": 1556,
+   "end": 1561,
+   "article": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Iskandar ibn Jani Beg",
+   "title": "Khan",
+   "start": 1561,
+   "end": 1583,
+   "article": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Abdullah II ibn Iskandar",
+   "title": "Khan",
+   "start": 1583,
+   "end": 1598,
+   "article": "https://en.wikipedia.org/wiki/Abdullah_Khan_II",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Pir Muhammad II ibn Sulayman ibn Jani Beg",
+   "title": "Khan",
+   "start": 1598,
+   "end": 1599,
+   "article": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Yar Muhammad Khan",
+   "title": "Khan",
+   "start": 1599,
+   "end": 1600,
+   "article": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Jani Muhammad Khan",
+   "title": "Khan",
+   "start": 1600,
+   "end": 1603,
+   "article": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Baqi Muhammad Khan",
+   "title": "Khan",
+   "start": 1600,
+   "end": 1606,
+   "article": "https://en.wikipedia.org/wiki/Baqi_Muhammad_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Vali Muhammad Khan",
+   "title": "Khan",
+   "start": 1606,
+   "end": 1611,
+   "article": "https://en.wikipedia.org/wiki/Vali_Muhammad_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Imam Quli Khan",
+   "title": "Khan",
+   "start": 1611,
+   "end": 1641,
+   "article": "https://en.wikipedia.org/wiki/Imam_Quli_Khan_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Nadr Muhammad Khan",
+   "title": "Khan",
+   "start": 1642,
+   "end": 1645,
+   "article": "https://en.wikipedia.org/wiki/Nadr_Muhammad_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Abd al-Aziz Khan",
+   "title": "Khan",
+   "start": 1645,
+   "end": 1681,
+   "article": "https://en.wikipedia.org/wiki/Abd_al-Aziz_Khan_(Bukhara)",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Subhan Quli Khan",
+   "title": "Khan",
+   "start": 1681,
+   "end": 1702,
+   "article": "https://en.wikipedia.org/wiki/Subhan_Quli_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Abu al-Fayz Khan",
+   "title": "Khan",
+   "start": 1711,
+   "end": 1747,
+   "article": "https://en.wikipedia.org/wiki/Abu_al-Fayz_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Muhammad Abd al-Mumin",
+   "title": "Khan",
+   "start": 1747,
+   "end": 1750,
+   "article": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Muhammad Ubaidullah II",
+   "title": "Khan",
+   "start": 1750,
+   "end": 1753,
+   "article": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  },
+  {
+   "name": "Abu'l-Ghazi Khan",
+   "title": "Khan",
+   "start": 1758,
+   "end": 1785,
+   "article": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Bukhara",
+   "source_name": "Wikipedia: Khanate of Bukhara",
+   "confidence": "parsed-list",
+   "polity_id": "bukhara"
+  }
+ ]
 }

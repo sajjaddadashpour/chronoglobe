@@ -1,2 +1,22 @@
-{"_doc":"Map NAME -> Wikipedia article when the plain search finds the wrong thing. Checked by hand.",
- "Senas":"Sena dynasty","Aragón":"Crown of Aragon","Aragon":"Crown of Aragon","Pegu":"Hanthawaddy kingdom","Naquada I":"Naqada culture","Naqada I":"Naqada culture","Cycladic":"Cycladic culture"}
+{
+ "_doc": "Map NAME -> Wikipedia article when the plain search finds the wrong thing. Checked by hand.",
+ "Senas": "Sena dynasty",
+ "Aragón": "Crown of Aragon",
+ "Aragon": "Crown of Aragon",
+ "Pegu": "Hanthawaddy kingdom",
+ "Naquada I": "Naqada culture",
+ "Naqada I": "Naqada culture",
+ "Cycladic": "Cycladic culture",
+ "Qin": "Qin (state)",
+ "Yue": "Yue (state)",
+ "Liao": "Liao dynasty",
+ "Jin": "Jin dynasty (266–420)",
+ "Annam": "Đại Việt",
+ "Karkhanids": "Kara-Khanid Khanate",
+ "Ghaznavid Emirate": "Ghaznavids",
+ "Sukhothai": "Sukhothai Kingdom",
+ "Kingdom of Sukhotai": "Sukhothai Kingdom",
+ "Merinides": "Marinid Sultanate",
+ "Zulu": "Zulu Kingdom",
+ "Wu": "Wu (state)"
+}

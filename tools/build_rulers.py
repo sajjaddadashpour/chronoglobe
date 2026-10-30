@@ -58,6 +58,28 @@ def from_wd(polity,src):
         out.append({'name':nm,'title':src['title'],'start':s,'end':e,'article':art or 'https://www.wikidata.org/wiki/'+pid,'wikidata':pid,
                     'source_url':'https://www.wikidata.org/wiki/'+src['qid'],'source_name':'Wikidata: '+(wd_label(src['qid']) or src['qid'])+' (P39 position held)','confidence':'structured'})
     return out
+def from_li(polity,src):
+    """Bulleted ruler lists inside an article: '<Name> (YYYY–YYYY) ...'."""
+    from bs4 import BeautifulSoup
+    def go():
+        soup=BeautifulSoup(wikilist.html(src['page']),'lxml');out=[]
+        for li in soup.find_all('li'):
+            t=li.get_text(' ',strip=True)
+            if len(t)>400 or re.match(r'^[\u2191^]',t):continue
+            m=re.match(r'^([^():\d\[]{2,70}?)\s*(?:\([^)]*?\)\s*)?[(:]\s*(?:ru:\s*)?(1[0-9]\d\d)\s*[–-]\s*(1[0-9]\d\d)',t)
+            if not m:continue
+            a=li.find('a',href=re.compile(r'^\./[^#?]+$'))
+            href=a['href'] if a and a.get_text(strip=True) and a.get_text(strip=True) in m[1] else None
+            out.append({'name':m[1].strip(' ,;'),'start':int(m[2]),'end':int(m[3]),'href':href})
+        return out
+    url='https://en.wikipedia.org/wiki/'+src['page'];res=[]
+    lo,hi=polity['start'],polity['end'] if polity['end'] is not None else 9999
+    for r in cached('li:'+src['page'],go):
+        if re.match(r'^(None|Vassal|Russian|Independent|Protectorate|Part of)',r['name']):continue
+        if r['end']<r['start'] or r['end']<lo or r['start']>hi or r['end']-r['start']>80:continue
+        art='https://en.wikipedia.org/wiki/'+r['href'][2:] if r['href'] else url
+        res.append({'name':r['name'],'title':src['title'],'start':r['start'],'end':r['end'],'article':art,'source_url':url,'source_name':'Wikipedia: '+src['page'].replace('_',' '),'confidence':'parsed-list'})
+    return res
 def page_text(page):
     from bs4 import BeautifulSoup
     return cached('txt:'+page,lambda:BeautifulSoup(wikilist.html(page),'lxml').get_text(' '))
@@ -130,7 +152,7 @@ def main(only=None):
         if only and p['id'] not in only:continue
         recs=[]
         for src in p['sources']:
-            try:recs+={'wikipedia_list':from_list,'wikidata_position':from_wd,'manual':from_manual,'wikidata_country':from_country}[src['type']](p,src)
+            try:recs+={'wikipedia_list':from_list,'wikidata_position':from_wd,'manual':from_manual,'wikidata_country':from_country,'wikipedia_li':from_li}[src['type']](p,src)
             except Exception as ex:print('  !',p['id'],src,ex)
         hi=p['end'] if p['end'] is not None else 9999
         recs=[r for r in recs if r['start']<hi or r['start']==p['start']]

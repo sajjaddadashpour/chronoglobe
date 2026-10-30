@@ -11,7 +11,7 @@ def _load(kind):
 RUL=_load('rulers');CAP=_load('capitals')
 def _j(f,dflt):
     f=os.path.join(D,f);return json.load(open(f)) if os.path.exists(f) else dflt
-PORT={**_j('portraits_p18.json',{}),**_j('portraits.json',{})};DESC=_j('descriptions.json',{})
+PORT={**_j('portraits_p18.json',{}),**_j('portraits.json',{}),**_j('portraits_manual.json',{})};DESC=_j('descriptions.json',{})
 def _pic(r):
     p=PORT.get(r['article']);return {**r,'portrait':p} if p else r
 def _in(s,e,y,open_end=9999):
