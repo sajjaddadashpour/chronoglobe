@@ -1,0 +1,26 @@
+// UI smoke + screenshots. BASE=https://chronoglobe.si node tools/qa/ui.cjs
+const {chromium}=require('playwright');const B=process.env.BASE||'http://localhost:8080';const P=process.env.PFX||'v11';
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const errs=[];
+const ready=async p=>{await p.waitForFunction(()=>window.__shown!==undefined,{timeout:120000});await p.waitForTimeout(9000)};
+const p=await b.newPage({viewport:{width:1440,height:900}});p.on('pageerror',e=>errs.push(e.message));
+await p.goto(B+'/?year=1453&lat=40&lng=25&alt=1.8');await ready(p);
+console.log('shown:',await p.textContent('#shown'),'ticks:',await p.$$eval('#ticks i',x=>x.length));
+await p.screenshot({path:`shots/${P}-nearest-1453.png`,timeout:120000});
+await p.evaluate(()=>window.__search('Shah Abbas'));await p.waitForTimeout(1500);console.log('search:',(await p.textContent('#sres')).slice(0,200));
+await p.screenshot({path:`shots/${P}-search.png`,timeout:120000});
+await p.keyboard.press('Escape');await p.click('#q');await p.keyboard.press('Enter');await p.waitForTimeout(10000);
+console.log('after pick:',await p.textContent('#shown'),'|',(await p.textContent('#card')).slice(0,120),'| url',p.url());
+await p.screenshot({path:`shots/${P}-search-picked.png`,timeout:120000});
+await p.evaluate(()=>closeCard());await p.click('#legend summary');await p.goto(B+'/?year=1500&lat=48&lng=12&alt=0.9');await ready(p);
+await p.click('#legend summary');await p.waitForTimeout(500);
+const vis=await p.$$eval('.lbl',ls=>{const r=ls.filter(l=>getComputedStyle(l).visibility!=='hidden'&&l.style.opacity!=='0').map(l=>l.getBoundingClientRect());let o=0;for(let i=0;i<r.length;i++)for(let j=i+1;j<r.length;j++){const a=r[i],c=r[j];if(a.left<c.right&&a.right>c.left&&a.top<c.bottom&&a.bottom>c.top)o++}return [r.length,o]});console.log('europe1500 visible labels, overlaps:',vis);
+await p.screenshot({path:`shots/${P}-europe-1500-legend.png`,timeout:120000});
+await p.click('text=Fall of Rome 476');await p.waitForTimeout(9000);console.log('preset:',await p.textContent('#shown'));
+await p.screenshot({path:`shots/${P}-preset-476.png`,timeout:120000});
+await p.goto(B+'/?year=400&lat=33&lng=50&alt=1.4&card=Sasanian%20Empire');await ready(p);await p.waitForTimeout(4000);console.log('400 card:',(await p.textContent('#card')).slice(0,160));
+await p.screenshot({path:`shots/${P}-share-400-card.png`,timeout:120000});
+const m=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});m.on('pageerror',e=>errs.push('m:'+e.message));
+const t0=Date.now();await m.goto(B+'/?intro=1');await m.click('#enter');await ready(m);console.log('mobile ready ms',Date.now()-t0-9000);
+await m.screenshot({path:`shots/${P}-mobile.png`,timeout:120000});
+await m.goto(B+'/?year=1930&card=Iran');await ready(m);await m.waitForTimeout(3000);await m.screenshot({path:`shots/${P}-mobile-card.png`,timeout:120000});
+console.log('errors:',errs);await b.close()})();

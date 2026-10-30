@@ -44,14 +44,32 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 #card .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;margin:6px 0 10px}#card .facts b{color:#d9c79c;font-weight:600}
 #card h3{font:600 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#9a8f76;margin:14px 0 6px}
 #card .rul{background:#151a24;border:1px solid #232a38}
+#shown .near{display:inline-block;margin-top:3px;font:600 12px system-ui;color:#1a1408;background:#e8c27a;border-radius:10px;padding:2px 9px}
+#sw{flex:1;position:relative;display:flex;flex-direction:column}#slider{width:100%;margin:0}
+#ticks{position:relative;height:10px;margin:0 8px}#ticks i{position:absolute;top:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#e8c27a88}#ticks i.on{background:#fff;width:6px;height:6px;margin-left:-3px;top:1px}
+#row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}#row2 .pre{background:#1b2130!important;color:#e8dcc0;border:1px solid #3a3424!important;font-weight:500!important}#row2 .pre:hover{border-color:#e8c27a!important}
+#ui button:focus-visible,#ui input:focus-visible,#search input:focus-visible,#legend summary:focus-visible,.x:focus-visible,#hint button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#search{position:fixed;top:60px;left:22px;z-index:1002;width:300px}#search input{width:100%;box-sizing:border-box;background:#0d1118ee;color:#f3e6c4;border:1px solid #4a4230;border-radius:18px;padding:8px 14px;font:14px system-ui}
+#sres{margin:4px 0 0;padding:0;list-style:none;background:#0d1118f5;border:1px solid #3a3424;border-radius:10px;max-height:340px;overflow:auto;display:none}#sres li{padding:7px 12px;cursor:pointer;border-bottom:1px solid #1d2230}#sres li small{display:block;color:#a89f88;font-size:11.5px}#sres li[aria-selected=true],#sres li:hover{background:#1f2636}
+#legend{position:fixed;left:22px;bottom:150px;z-index:1001;background:#0d1118e8;border:1px solid #3a3424;border-radius:10px;font-size:12.5px;max-width:260px}#legend summary{cursor:pointer;padding:6px 12px;color:#e8c27a;font-weight:600}#legend div{padding:0 12px 10px;line-height:1.7}
+.sw{display:inline-block;width:14px;height:10px;vertical-align:middle;margin-right:6px;border:1px solid #fff4d6}
+#hint{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:1003;background:#0d1118f2;border:1px solid #e8c27a88;border-radius:12px;padding:10px 14px;font-size:13px;max-width:min(92vw,520px);display:flex;gap:12px;align-items:center}#hint button{background:#e8c27a;border:0;border-radius:12px;padding:4px 12px;font-weight:600;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:160px;transform:translateX(-50%);background:#e8c27a;color:#1a1408;padding:6px 14px;border-radius:14px;font-weight:600;z-index:3000;display:none}
+#card .x{background:none;border:0}
+@media (max-width:700px){#ui{padding:10px 12px}#row{flex-wrap:wrap;gap:8px}#shown{font-size:22px;min-width:0;width:100%}#sw{flex-basis:100%}#note{display:none}#search{left:12px;right:12px;width:auto;top:54px}#top{padding:0 12px}.brand{font-size:18px}#top nav a{margin-left:10px;font-size:11px}
+ #card{left:8px;right:8px;width:auto!important;top:auto;bottom:8px;max-height:58vh;z-index:1004}#legend{left:12px;bottom:auto;top:100px;max-width:70vw}#hint{top:auto;bottom:200px}#row2 .pre{padding:4px 9px!important;font-size:12px!important}#ui label{font-size:12px}}
 </style></head><body>
 <div id="top"><a class="brand" href="#" onclick="intro(true);return false"><img src="logo.svg" alt=""><span>Chrono<b>globe</b></span></a><nav><a href="about.html">About</a><a href="submit.html">Submit a map</a></nav></div>
 <div id="intro"><div class="hero"><img src="logo.svg" alt=""><h1>Chrono<b>globe</b></h1><p class="tag">Turn back time on Earth.</p>
 <p class="lede">Drag the slider or type a year to watch borders shift from 123,000 BC to today. Click any name for its rulers, capital and story, all drawn from open sources and cited.</p>
 <button id="enter">Explore the globe</button><p class="fine2">Borders are approximate · <a href="about.html">About &amp; credits</a></p></div></div>
-<div id="status"></div><div id="globe"></div><div id="card"></div>
-<div id="ui"><div id="row"><div id="shown">…</div><input id="slider" type="range" min="0" step="1">
-<label>Year <input id="yearbox" type="number" placeholder="-500 = 500 BC"></label><button id="go">Go</button><label><input type="checkbox" id="ruins" checked> ruins</label><label><input type="checkbox" id="natl" checked> Indigenous homelands</label></div>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="search" role="search"><input id="q" type="search" placeholder="Search a country, empire or ruler…" aria-label="Search polities and rulers" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sres"><ul id="sres" role="listbox" aria-label="Search results"></ul></div>
+<details id="legend"><summary>Legend</summary><div><span class="sw" style="background:hsla(30,70%,55%,.5)"></span>Polity territory (colour only tells neighbours apart)<br><span class="sw" style="background:hsla(0,0%,72%,.45)"></span>Disputed territory (grey, marked "disputed")<br><span class="mk" style="display:inline-flex;transform:none"><span class="dot"></span></span> Archaeological site (occupied then)<br><span class="mk ruin" style="display:inline-flex;transform:none;opacity:.8"><span class="dot"></span></span> Ruins (site after its end date)<br><span class="mk nat" style="display:inline-flex;transform:none"><span class="dot"></span></span> Indigenous homeland marker (approx. location, not a border)<br><span style="opacity:.7">Borders are approximate snapshots, not exact lines.</span></div></details>
+<div id="toast" role="status"></div><div id="globe"></div><div id="card"></div>
+<div id="ui"><div id="row"><div id="shown" aria-live="polite">…</div><div id="sw"><input id="slider" type="range" min="0" step="1" aria-label="Map snapshot year"><div id="ticks" aria-hidden="true"></div></div>
+<label for="yearbox">Year</label> <input id="yearbox" aria-describedby="note" type="number" placeholder="-500 = 500 BC"><button id="go">Go</button><label><input type="checkbox" id="ruins" checked> ruins</label><label><input type="checkbox" id="natl" checked> Indigenous homelands</label></div>
+<div id="row2"><button id="play" aria-label="Play through snapshots">▶ Play</button><button id="share" aria-label="Copy link to this view">🔗 Copy link</button><span style="opacity:.6;font-size:12px;margin-left:6px">Jump to:</span></div>
 <div id="note">Borders are approximate, especially for older eras; the map jumps to the nearest available snapshot. Click a name or region for a card.
 Data: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> (GPL-3.0) · Imagery: NASA Blue Marble (public domain) · Facts: <a href="https://en.wikipedia.org">Wikipedia</a> · Orange dots: archaeological sites (dates approx.) · Green squares: Indigenous homeland markers (approx. location, not borders) (CC BY-SA) &amp; Wikidata (CC0) · <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT)</div></div>
 <script src="vendor/globe.gl.min.js"></script>
@@ -95,14 +113,15 @@ function labels(features){
   for(const l of L){if(out.length>=110)break;if(l.area<2.5&&!FAMOUS.has(l.name)&&!l.disp)continue;l.size=Math.max(FAMOUS.has(l.name)?0.75:0.28,Math.min(1.5,Math.sqrt(l.area)/14));
     const cw=o=>Math.max(2.5,o.size*Math.min(o.name.length,18)*0.6);const k=FAMOUS.has(l.name)?0.55:1.2;if(out.every(o=>ang(o,l)>(cw(o)+cw(l))/2*k))out.push(l)}
   return out}
-async function load(i){const my=++req,e=idx[i];document.getElementById('status').textContent='loading '+fmt(e.year)+'…';
-  if(!cache[e.file])cache[e.file]=fetch('data/'+e.file).then(r=>r.json()).then(gj=>{gj.features=gj.features.filter(f=>f.geometry);gj.labels=labels(gj.features);return gj});
+async function load(i){if(!idx[i])return;const my=++req,e=idx[i];document.getElementById('status').textContent='loading '+fmt(e.year)+'…';
+  if(!cache[e.file])cache[e.file]=snap(e.file);
   const gj=await cache[e.file];if(my!==req)return;curYear=e.year;prefetch(i);
   g.polygonsData(gj.features);lastLabels=gj.labels;window.__labels=gj.labels;if(!exactYear)siteYear=e.year;exactYear=null;refresh();
-  document.getElementById('shown').textContent=fmt(e.year);document.getElementById('status').textContent='';document.getElementById('slider').value=i;window.__shown=e.year;if(siteYear!==e.year)document.getElementById('shown').innerHTML=fmt(siteYear)+`<div style="font:12px system-ui;opacity:.7">borders: nearest map ${fmt(e.year)}</div>`;}
-function prefetch(i){setTimeout(()=>{for(const j of [i-1,i+1]){const e=idx[j];if(e&&!cache[e.file])cache[e.file]=fetch('data/'+e.file).then(r=>r.json()).then(gj=>{gj.features=gj.features.filter(f=>f.geometry);gj.labels=labels(gj.features);return gj})}},400)}
+  document.getElementById('shown').textContent=fmt(e.year);document.getElementById('status').textContent='';document.getElementById('slider').value=i;window.__shown=e.year;if(siteYear!==e.year)document.getElementById('shown').innerHTML=fmt(siteYear)+`<div class="near" title="No border map exists for this exact year; the nearest available snapshot is shown">Showing ${fmt(e.year)} map for ${fmt(siteYear)}</div>`;
+  document.querySelectorAll('#ticks i').forEach((t,k)=>t.classList.toggle('on',k===i));document.getElementById('slider').setAttribute('aria-valuetext',fmt(e.year)+' map');saveURL();}
+function prefetch(i){setTimeout(()=>{for(const j of [i-1,i+1]){const e=idx[j];if(e&&!cache[e.file])cache[e.file]=snap(e.file)}},400)}
 function nearest(y){let b=0;idx.forEach((e,i)=>{if(Math.abs(e.year-y)<Math.abs(idx[b].year-y))b=i});return b}
-let exactYear=null;function jump(y){if(!isNaN(y)){exactYear=y;siteYear=y;load(nearest(y))}}
+let exactYear=null;function jump(y){if(!isNaN(y)){exactYear=y;siteYear=y;return load(nearest(y))}return Promise.resolve()}
 function mk(m){const e=document.createElement('div');e.className='mk '+m.kind+(m.ruin?' ruin':'');
  e.innerHTML=`<span class="dot"></span><span class="t">${esc(m.name)}</span>`;e.title=m.kind==='site'?(m.ruin?'ruins · ':'')+'archaeological site':'homeland (approx.)';
  e.onclick=ev=>{ev.stopPropagation();m.kind==='site'?siteCard(m.s):openCard(m.name)};m.__el=e;return e}
@@ -119,16 +138,16 @@ function layout(){const pov=g.pointOfView(),placed=[];const LIMB=pov.altitude>1.
  for(const l of items){const el=l.__el;if(!el)continue;const far=ang(pov,l)>LIMB;let ok=!far;
   if(ok){const c=g.getScreenCoords(l.lat,l.lng,0.01),w=el.offsetWidth||40,h=el.offsetHeight||14,isL=!l.kind;
    const r=isL?{x0:c.x-w/2,x1:c.x+w/2,y0:c.y-h/2,y1:c.y+h/2}:l.ruin?{x0:c.x-5,x1:c.x+5,y0:c.y-5,y1:c.y+5}:{x0:c.x-5,x1:c.x-5+w,y0:c.y-5,y1:c.y-5+h};
-   ok=!placed.some(p=>r.x0<p.x1+3&&r.x1>p.x0-3&&r.y0<p.y1+1&&r.y1>p.y0-1);if(ok)placed.push(r)}
+   if(isL&&pov.altitude>1.4&&l.size<0.34&&!l.disp&&!FAMOUS.has(l.name))ok=false;else ok=!placed.some(p=>r.x0<p.x1+(isL?6:3)&&r.x1>p.x0-(isL?6:3)&&r.y0<p.y1+(isL?3:1)&&r.y1>p.y0-(isL?3:1));if(ok)placed.push(r)}
   el.style.visibility=ok?'':'hidden'}}
 function budget(){const a=g.pointOfView().altitude;return a>2.2?40:a>1.6?60:a>1.0?90:110}
-let lastB=0;g.onZoom(()=>{schedLayout();const b=budget(),far=g.pointOfView().altitude>1.5;document.body.classList.toggle('far',far);if(b!==lastB){lastB=b;refresh()}});
+let lastB=0;g.onZoom(()=>{schedLayout();saveURL();const b=budget(),far=g.pointOfView().altitude>1.5;document.body.classList.toggle('far',far);if(b!==lastB){lastB=b;refresh()}});
 function timeline(title){const n=NAT.nations.find(n=>n.title===title);if(!n)return '';
  return `<div class="tl"><b>Timeline</b> <span class="fine">(well-documented events; dates per Wikipedia)</span><ul>${n.events.map(e=>`<li><b>${e[0]<0?-e[0]+' BC':e[0]}</b> ${esc(e[1])} <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(e[2].replace(/ /g,'_'))}" target="_blank">[src]</a></li>`).join('')}</ul></div>`}
 async function siteCard(s){const el=document.getElementById('card');el.style.display='block';el.innerHTML='<div class="b">loading…</div>';
  let c={};try{c=await (await fetch('/api/card?name='+encodeURIComponent(s.title)+'&year=99999')).json()}catch(e){}
  const f=s.img?`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.img)}?width=640`:null;
- el.innerHTML=`<span class="x" onclick="this.parentNode.style.display='none'">×</span>${f?`<div class="imgw"><img src="${f}" alt=""><a class="badge" style="color:#cde" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.img)}" target="_blank">Photo: Wikimedia Commons (author/license)</a></div>`:'<div class="ph">No photo on Wikidata</div>'}
+ el.innerHTML=`<button class="x" aria-label="Close card" onclick="closeCard()">×</button>${f?`<div class="imgw"><img src="${f}" alt=""><a class="badge" style="color:#cde" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.img)}" target="_blank">Photo: Wikimedia Commons (author/license)</a></div>`:'<div class="ph">No photo on Wikidata</div>'}
  <div class="b"><h2>${esc(s.title)}</h2><div class="sub">Archaeological site · occupied c. ${yr(s.start)}–${yr(s.end)} <b>(approximate)</b>${siteYear>s.end?' · ruins in '+fmt(siteYear):''}</div>
  <p>${esc(c.extract||s.desc||'')}</p><a href="${esc(s.url)}" target="_blank">Source: Wikipedia — ${esc(s.title)}</a>
  <div class="fine">Coordinates & photo: Wikidata/Commons. Dates curated from Wikipedia, rounded; scholarly estimates vary.</div></div>`}
@@ -149,24 +168,79 @@ function silhouette(name){const F=(g.polygonsData()||[]).filter(f=>f.properties.
  if(x1-x0>300)return '';const k=Math.cos((y0+y1)/2*Math.PI/180),W=(x1-x0)*k||1,H=(y1-y0)||1;
  const d=rings.map(r=>'M'+r.map(([x,y])=>((x-x0)*k).toFixed(2)+','+(y1-y).toFixed(2)).join('L')+'Z').join('');
  return `<svg viewBox="${-W*.05} ${-H*.05} ${W*1.1} ${H*1.1}" preserveAspectRatio="xMidYMid meet"><path d="${d}" fill="hsla(${hue(name)},65%,55%,.75)" stroke="#ffe9b8" stroke-width="${Math.max(W,H)/180}" stroke-linejoin="round"/></svg>`}
-async function openCard(name){const el=document.getElementById('card');el.style.display='block';
+async function openCard(name){curCard=name;saveURL();const el=document.getElementById('card');el.style.display='block';
   el.innerHTML=`<div class="b"><h2>${esc(dn(name))}</h2><div class="sub">in ${fmt(curYear)} · loading facts…</div></div>`;
   let c;try{c=await (await fetch(`/api/card?name=${encodeURIComponent(name)}&year=${curYear}`)).json()}catch(e){c={found:false}}
   const title=`<h2>${esc(c.source==='data'&&c.era?c.era:dn(name))}</h2>`;
   const hero=c.image?`<div class="hero"><img src="${c.image}" alt="AI illustration of the capital"><span class="badge">AI ILLUSTRATION · not a real image</span>${title}</div>`
    :`<div class="hero sil">${silhouette(name)||'<div style="font:64px Georgia;color:#3a4558">◍</div>'}<span class="nb">Territory in ${fmt(curYear)} · no illustration yet</span>${title}</div>`;
   const caps=c.capitals&&c.capitals.length?c.capitals.map(esc).join(', '):'not recorded';
-  el.innerHTML=`<span class="x" onclick="this.parentNode.style.display='none'">×</span>${hero}<div class="b">
+  el.innerHTML=`<button class="x" aria-label="Close card" onclick="closeCard()">×</button>${hero}<div class="b">
    <div class="sub">as shown in the ${fmt(curYear)} snapshot${c.title&&c.title!==name?` · Wikipedia: ${esc(c.title)}`:''}</div>
    ${c.found?`<div class="facts"><b>Capital${c.capitals&&c.capitals.length>1?'s':''}</b><span>${caps} <span class="fine">${c.capital_records&&c.capital_records.length?`(in ${fmt(curYear)}; <a href="${esc(c.capital_records[0].source_url)}" target="_blank">source</a>)`:'(Wikidata; may differ in this period)'}</span></span>${c.era?`<b>Era</b><span>${esc(c.era)}</span>`:''}${c.description?`<b>What</b><span>${esc(c.description)}</span>`:''}</div>
    <p>${esc(c.extract)}</p><h3>Ruler in ${fmt(curYear)}</h3>${rul(c)}${dynasty(c)}${timeline(c.title)}${sources(c)}
    <div class="fine">${c.source==='data'?'Summary describes this dynasty/era.':'Summary describes the polity overall, not only this year.'} Text CC BY-SA from Wikipedia.${c.image?' Picture is an AI-generated impression of the capital, not historically exact.':' Shape: the map snapshot shown.'}</div>`
    :'<p>No reliable source yet for this name.</p>'}</div>`}
-fetch('data/index.json').then(r=>r.json()).then(x=>{idx=x;const s=document.getElementById('slider');s.max=idx.length-1;let pend=null;s.oninput=()=>{document.getElementById('shown').textContent=fmt(idx[+s.value].year);if(pend===null)requestAnimationFrame(()=>{const v=pend;pend=null;load(v)});pend=+s.value};
+fetch('data/index.json').then(r=>r.json()).then(x=>{idx=x;const s=document.getElementById('slider');s.max=idx.length-1;let pend=null;s.oninput=()=>{siteYear=idx[+s.value].year;document.getElementById('shown').textContent=fmt(idx[+s.value].year);if(pend===null)requestAnimationFrame(()=>{const v=pend;pend=null;load(v)});pend=+s.value};
  const go=()=>jump(parseInt(document.getElementById('yearbox').value));document.getElementById('go').onclick=go;document.getElementById('yearbox').onkeydown=e=>e.key==='Enter'&&go();
  document.getElementById('ruins').onchange=refresh;document.getElementById('natl').onchange=refresh;
- const q=new URLSearchParams(location.search);jump(q.get('year')!==null?+q.get('year'):1914);if(q.get('card'))setTimeout(()=>openCard(q.get('card')),1500);if(q.get('site'))setTimeout(()=>siteCard(SITES.find(s=>s.title===q.get('site'))),2500);if(q.get('lat'))g.pointOfView({lat:+q.get('lat'),lng:+q.get('lng'),altitude:+(q.get('alt')||1.6)})});
+ buildTicks();buildPresets();const q=new URLSearchParams(location.search);booting=true;jump(q.get('year')!==null?+q.get('year'):1914).then(()=>{booting=false;if(q.get('card'))openCard(q.get('card'))});if(q.get('site'))setTimeout(()=>siteCard(SITES.find(s=>s.title===q.get('site'))),2500);if(q.get('lat'))g.pointOfView({lat:+q.get('lat'),lng:+q.get('lng'),altitude:+(q.get('alt')||1.6)})});
 window.jump=jump;
+// ---- shared state, URL, search, presets, play, hint ----
+const MOBILE=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches;
+function thin(r,k){if(r.length<=24)return r;const o=r.filter((_,i)=>i%k===0);if(o[o.length-1]!==r[r.length-1])o.push(r[r.length-1]);return o.length>=4?o:r}
+function snap(file){return fetch('data/'+file).then(r=>r.json()).then(gj=>{gj.features=gj.features.filter(f=>f.geometry);
+  if(MOBILE)for(const f of gj.features){const G=f.geometry;if(G.type==='Polygon')G.coordinates=G.coordinates.map(r=>thin(r,3));else if(G.type==='MultiPolygon')G.coordinates=G.coordinates.map(p=>p.map(r=>thin(r,3)))}
+  gj.labels=labels(gj.features);return gj})}
+if(MOBILE){g.renderer().setPixelRatio(1);g.atmosphereAltitude(0.1);g.bumpImageUrl(null);g.pointOfView({lat:32,lng:30,altitude:2.6})}
+let curCard=null,booting=false,urlT=null;
+function closeCard(){document.getElementById('card').style.display='none';curCard=null;saveURL()}window.closeCard=closeCard;
+function viewURL(){const p=g.pointOfView(),u=new URLSearchParams();u.set('year',siteYear);u.set('lat',p.lat.toFixed(2));u.set('lng',p.lng.toFixed(2));u.set('alt',p.altitude.toFixed(2));if(curCard)u.set('card',curCard);return location.origin+location.pathname+'?'+u}
+function saveURL(){if(booting)return;clearTimeout(urlT);urlT=setTimeout(()=>{try{history.replaceState(null,'',viewURL())}catch(e){}},300)}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2000)}
+document.getElementById('share').onclick=async()=>{const u=viewURL();try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){prompt('Copy this link:',u)}};
+function buildTicks(){const t=document.getElementById('ticks');t.innerHTML=idx.map((e,i)=>`<i style="left:${(i/(idx.length-1)*100).toFixed(2)}%" title="${fmt(e.year)}"></i>`).join('');
+  const s=document.getElementById('slider');s.title=idx.length+' border maps available, from '+fmt(idx[0].year)+' to '+fmt(idx[idx.length-1].year)}
+const PRESETS=[['Fall of Rome',476],['Fall of Constantinople',1453],['Columbus',1492],['Peace of Westphalia',1648],['1914',1914],['1945',1945],['1991',1991]];
+function buildPresets(){const r=document.getElementById('row2');for(const [n,y] of PRESETS){const b=document.createElement('button');b.className='pre';b.textContent=n+(String(y)===n?'':' '+y);const ny=idx[nearest(y)].year;b.title=ny===y?`Map for ${fmt(y)}`:`No map for ${fmt(y)} exactly: shows nearest snapshot ${fmt(ny)}`;b.onclick=()=>{stopPlay();jump(y)};r.appendChild(b)}}
+let playT=null;function stopPlay(){clearInterval(playT);playT=null;const b=document.getElementById('play');b.textContent='▶ Play';b.setAttribute('aria-label','Play through snapshots')}
+document.getElementById('play').onclick=()=>{if(playT)return stopPlay();const b=document.getElementById('play');b.textContent='❚❚ Pause';b.setAttribute('aria-label','Pause');
+  let i=nearest(siteYear);if(i>=idx.length-1)i=-1;const step=()=>{i++;if(i>=idx.length){stopPlay();return}siteYear=idx[i].year;load(i)};step();playT=setInterval(step,1800)};
+// search
+let SX=null;const qEl=document.getElementById('q'),rEl=document.getElementById('sres');let hits=[],sel=-1;
+function sx(){return SX||(SX=fetch('data/search.json').then(r=>r.json()))}
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+qEl.addEventListener('focus',sx);
+qEl.addEventListener('input',async()=>{const raw=qEl.value.trim();const d=await sx();if(raw!==qEl.value.trim())return;hits=[];sel=-1;
+  if(raw){let m=raw.match(/^(.*?)[\s,]*(-?\d{1,6})\s*(bc|bce|ad|ce)?$/i),txt=raw,yr=null;if(m){yr=+m[2];if(m[3]&&/^bc/i.test(m[3]))yr=-Math.abs(yr);txt=m[1].trim()}
+   const t=norm(txt);
+   if(!t&&yr!==null)hits.push({kind:'year',label:'Go to '+fmt(yr),sub:idx[nearest(yr)].year===yr?'Map available':'Shows nearest map, '+fmt(idx[nearest(yr)].year),year:yr});
+   if(t.length>=2){
+    for(const [n,ys] of d.polities){const k=norm(n).indexOf(t);if(k<0)continue;const years=ys.map(i=>d.years[i]);let y=yr!==null?years.reduce((a,b)=>Math.abs(b-yr)<Math.abs(a-yr)?b:a):years[Math.floor(years.length/2)];
+      hits.push({kind:'pol',score:(k===0?0:1)+(norm(n)===t?-1:0),label:n,sub:`On ${years.length} map${years.length>1?'s':''}, ${fmt(years[0])} – ${fmt(years[years.length-1])}`,year:y,names:[n]})}
+    const toks=t.split(/\s+/);for(const [n,a,b,pid,ti] of d.rulers){const nn=norm(n),hay=nn+' '+norm(ti||'')+' '+norm(d.pol[pid][0]);if(!toks.every(w=>hay.includes(w)))continue;const k=toks.some(w=>nn.includes(w))?nn.indexOf(toks.find(w=>nn.includes(w))):-1;if(k<0)continue;if(yr!==null&&(yr<a-1||yr>b+1))continue;const P=d.pol[pid];
+      hits.push({kind:'rul',score:(k===0?0.5:1.5),label:n,sub:`${ti?ti+', ':''}${P[0]} · ${yr_(a)}–${yr_(b)}`,year:Math.round((a+b)/2),names:P[1]})}
+    hits.sort((x,y)=>x.score-y.score||x.label.length-y.label.length);hits=hits.slice(0,30)}}
+  rEl.innerHTML=hits.map((h,i)=>`<li role="option" id="sr${i}" aria-selected="false"><b>${esc(h.label)}</b> <span style="opacity:.6;font-size:11px">${h.kind==='rul'?'ruler':h.kind==='pol'?'polity':''}</span><small>${esc(h.sub)}</small></li>`).join('')||(raw?'<li aria-disabled="true"><small>No match in our maps or ruler records</small></li>':'');
+  rEl.style.display=raw?'block':'none';qEl.setAttribute('aria-expanded',raw?'true':'false');
+  [...rEl.children].forEach((li,i)=>li.onclick=()=>pick(i))});
+const yr_=y=>y<0?`${-y} BC`:`${y}`;
+qEl.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(hits.length-1,sel+(e.key==='ArrowDown'?1:-1)));[...rEl.children].forEach((li,i)=>li.setAttribute('aria-selected',i===sel));qEl.setAttribute('aria-activedescendant','sr'+sel);rEl.children[sel]&&rEl.children[sel].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){pick(sel<0?0:sel)}else if(e.key==='Escape'){rEl.style.display='none';qEl.setAttribute('aria-expanded','false')}});
+document.addEventListener('click',e=>{if(!document.getElementById('search').contains(e.target))rEl.style.display='none'});
+async function pick(i){const h=hits[i];if(!h)return;rEl.style.display='none';qEl.setAttribute('aria-expanded','false');stopPlay();intro(false);
+  await jump(h.year);if(h.kind==='year')return;
+  const L=(g.polygonsData()||[]);let name=h.names.find(n=>L.some(f=>f.properties.NAME===n));
+  if(!name){toast('Not drawn on the '+fmt(curYear)+' map');return}
+  const f=L.filter(f=>f.properties.NAME===name).map(stats).filter(Boolean).sort((a,b)=>b.area-a.area)[0];
+  if(f)g.pointOfView({lat:f.lat,lng:f.lng,altitude:Math.max(0.7,Math.min(2,Math.sqrt(f.area)/18))},1200);
+  openCard(name)}
+window.__search=(t)=>{qEl.value=t;qEl.dispatchEvent(new Event('input'))};
+// onboarding hint
+(()=>{try{if(localStorage.cg_hint)return}catch(e){}const h=document.createElement('div');h.id='hint';h.setAttribute('role','note');
+ h.innerHTML=`<span>${MOBILE?'Drag to rotate · pinch to zoom · two-finger drag to pan · tap a name for its card':'Left-drag to rotate · scroll to zoom · right-drag to pan · click a name for its card'}</span><button aria-label="Dismiss controls hint">Got it</button>`;
+ h.querySelector('button').onclick=()=>{h.remove();try{localStorage.cg_hint=1}catch(e){}};document.body.appendChild(h)})();
+
 function intro(show){document.getElementById('intro').classList.toggle('hide',!show)}
 document.getElementById('enter').onclick=()=>{intro(false);try{localStorage.cg_seen=1}catch(e){}};
 if(new URLSearchParams(location.search).toString()&&!new URLSearchParams(location.search).has('intro')||(()=>{try{return localStorage.cg_seen}catch(e){}})())intro(false);window.openCard=openCard;
