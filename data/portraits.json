@@ -2254,5 +2254,365 @@
   "license": "CC BY-SA 4.0",
   "what": "سکه ضرب شده توسط اشرف شاه هوتکی که بعدها به اشرفی معروف شد",
   "src": "portraits/c1f588cbd1ac.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_Washington": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg",
+  "file": "File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg",
+  "artist": "Gilbert Stuart",
+  "license": "Public domain",
+  "what": "Portrait of George Washington (1732–99)",
+  "src": "portraits/6c7a49750688.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_Adams": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart,_John_Adams,_c._1800-1815,_NGA_42933.jpg",
+  "file": "File:Gilbert_Stuart,_John_Adams,_c._1800-1815,_NGA_42933.jpg",
+  "artist": "Gilbert Stuart",
+  "license": "CC0",
+  "what": "",
+  "src": "portraits/d8f818806fa0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Thomas_Jefferson": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Official_Presidential_portrait_of_Thomas_Jefferson_(by_Rembrandt_Peale,_1800).jpg",
+  "file": "File:Official_Presidential_portrait_of_Thomas_Jefferson_(by_Rembrandt_Peale,_1800).jpg",
+  "artist": "Rembrandt Peale",
+  "license": "Public domain",
+  "what": "Official Presidential portrait of Thomas Jefferson",
+  "src": "portraits/b9ec42a13965.jpg"
+ },
+ "https://en.wikipedia.org/wiki/James_Madison": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:James_Madison.jpg",
+  "file": "File:James_Madison.jpg",
+  "artist": "John Vanderlyn",
+  "license": "Public domain",
+  "what": "Portrait of James Madison, one of the authors of the Federalist Papers, and the fourth President of the United States",
+  "src": "portraits/ce097295f7b6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/James_Monroe": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:James_Monroe_White_House_portrait_1819_(cropped)(2).jpg",
+  "file": "File:James_Monroe_White_House_portrait_1819_(cropped)(2).jpg",
+  "artist": "Samuel Finley Breese Morse",
+  "license": "Public domain",
+  "what": "Portrait of James Monroe, The White House Historical Association",
+  "src": "portraits/6e65f89d0faa.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_Quincy_Adams": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:JQA_Photo_Crop_(cropped).jpg",
+  "file": "File:JQA_Photo_Crop_(cropped).jpg",
+  "artist": "Mathew Brady",
+  "license": "Public domain",
+  "what": "A Daguerreotype of John Quincy Adams by Mathew Brady.",
+  "src": "portraits/d35ecc61e4cc.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Andrew_Jackson": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Andrew_jackson_head_(cropped).jpg",
+  "file": "File:Andrew_jackson_head_(cropped).jpg",
+  "artist": "Ralph Eleaser Whiteside Earl",
+  "license": "Public domain",
+  "what": "Portrait of Andrew Jackson, the seventh president of the United States",
+  "src": "portraits/fb24323180d9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Martin_Van_Buren": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Martin_Van_Buren_by_Mathew_Brady_c1855-58-(4).jpg",
+  "file": "File:Martin_Van_Buren_by_Mathew_Brady_c1855-58-(4).jpg",
+  "artist": "Mathew Benjamin Brady",
+  "license": "Public domain",
+  "what": "Imperial print of Martin Van Buren Salted paper print from glass negative height: 48.3 cm (19 in); width: 39.7 cm (15.6 in)dimensions QS:P2048,48.3U174728dimensions QS:P2049,39.7U174728 Provenance fro",
+  "src": "portraits/040ef147e8e8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Henry_Harrison": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:William_Henry_Harrison_crop.jpg",
+  "file": "File:William_Henry_Harrison_crop.jpg",
+  "artist": "Albert Gallatin Hoit",
+  "license": "Public domain",
+  "what": "William Henry Harrison, in March 1841 the ninth President of the United States, painted by Albert Gallatin Hoit",
+  "src": "portraits/cbf70c048b57.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_Tyler": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tyler,_John,_by_Healy_(1842,_NPG_2019_13)_(cropped).jpg",
+  "file": "File:Tyler,_John,_by_Healy_(1842,_NPG_2019_13)_(cropped).jpg",
+  "artist": "George Peter Alexander Healy",
+  "license": "Public domain",
+  "what": "John Tyler, huile sur toile, 76.5 x 63.8 cm, Washington, National Portrait Gallery, Inv. NPG.2019.13.",
+  "src": "portraits/7c827f76fb2c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/James_K._Polk": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:James_K._Polk_restored_(3x4_cropped).jpg",
+  "file": "File:James_K._Polk_restored_(3x4_cropped).jpg",
+  "artist": "James_Polk.jpg: Brady, Mathew B., 1823 (ca.)-1896, photographer. derivative work: Superwikifan (talk)",
+  "license": "Public domain",
+  "what": "United States president James Knox Polk, three-quarter length portrait, three-quarters to the right, seated. Daguerrotype",
+  "src": "portraits/2861d80c600a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Zachary_Taylor": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Zachary_Taylor_restored_and_cropped_(3.5x4.5_cropped)_(2).jpg",
+  "file": "File:Zachary_Taylor_restored_and_cropped_(3.5x4.5_cropped)_(2).jpg",
+  "artist": "Zachary_Taylor_half_plate_daguerreotype_c1843-45.png: unknown, possibly Maguire of New Orleans derivative work: Beao",
+  "license": "Public domain",
+  "what": "Half-Plate Daguerreotype of Zachary Taylor, cropped 8x10 to remove framing.",
+  "src": "portraits/4a1160ebd02d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Millard_Fillmore": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Millard_Fillmore_Better_Crop_(cropped).jpg",
+  "file": "File:Millard_Fillmore_Better_Crop_(cropped).jpg",
+  "artist": "Mathew Benjamin Brady",
+  "license": "Public domain",
+  "what": "Cropped Photo Of Millard Fillmore (13th president of the United States). Image Taken by Mathew B. Brady circa 1855-1865, and forms part of the Library of Congress Brady-Handy photograph collection",
+  "src": "portraits/a7e84fc6aa36.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Franklin_Pierce": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mathew_Brady_-_Franklin_Pierce_-_alternate_crop_(cropped)(2).jpg",
+  "file": "File:Mathew_Brady_-_Franklin_Pierce_-_alternate_crop_(cropped)(2).jpg",
+  "artist": "Mathew Benjamin Brady / Adam Cuerden",
+  "license": "Public domain",
+  "what": "Portrait of Franklin Pierce (1804–1869) by Mathew Brady. The LoC describes this as \"Copy neg. from original ink by Brady after Daguerreotype\".",
+  "src": "portraits/f31b4ae7e291.jpg"
+ },
+ "https://en.wikipedia.org/wiki/James_Buchanan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:James_Buchanan_(cropped).jpg",
+  "file": "File:James_Buchanan_(cropped).jpg",
+  "artist": "From Brady daguerreotype (Mathew Brady) (1822-1896)",
+  "license": "Public domain",
+  "what": "James Buchanan (cropped from the original image)",
+  "src": "portraits/7d1f07faccd3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abraham_Lincoln": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+  "file": "File:Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+  "artist": "Alexander Gardner",
+  "license": "Public domain",
+  "what": "Scholars and enthusiasts alike believe this portrait of Abraham Lincoln, taken on November 8, 1863, eleven days before his famed Gettysburg Address, to be the best photograph of him ever taken. Lincol",
+  "src": "portraits/2f7cfa603df2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Andrew_Johnson": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Andrew_Johnson_photo_portrait_head_and_shoulders,_c1870-1880-Edit1.jpg",
+  "file": "File:Andrew_Johnson_photo_portrait_head_and_shoulders,_c1870-1880-Edit1.jpg",
+  "artist": "Mathew Benjamin Brady",
+  "license": "Public domain",
+  "what": "Photograph of President Johnson, by Mathew Brady, circa 1870date QS:P,+1870-80-00T00:00:00Z/10,P1480,Q5727902",
+  "src": "portraits/98fb5a9d1ecf.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ulysses_S._Grant": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ulysses_S._Grant_1870-1880_(cropped).jpg",
+  "file": "File:Ulysses_S._Grant_1870-1880_(cropped).jpg",
+  "artist": "Brady-Handy Photograph Collection, Library of Congress",
+  "license": "Public domain",
+  "what": "The 18th President of the United States Ulysses S. Grant.",
+  "src": "portraits/3fb7ace0a0b9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Rutherford_B._Hayes": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:President_Rutherford_Hayes_1870_-_1880_Restored.jpg",
+  "file": "File:President_Rutherford_Hayes_1870_-_1880_Restored.jpg",
+  "artist": "Mathew Benjamin Brady",
+  "license": "Public domain",
+  "what": "Rutherford B. Hayes (October 4, 1822—January 17, 1893), 19th President of the United States and 29th and 32nd Governor of Ohio",
+  "src": "portraits/8329cf15cc96.jpg"
+ },
+ "https://en.wikipedia.org/wiki/James_A._Garfield": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:James_Abram_Garfield,_photo_portrait_seated.jpg",
+  "file": "File:James_Abram_Garfield,_photo_portrait_seated.jpg",
+  "artist": "Unknown; part of Brady-Handy Photograph Collection.",
+  "license": "Public domain",
+  "what": "Pres. James Garfield",
+  "src": "portraits/9a9585c87925.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Chester_A._Arthur": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Chester_A._Arthur_by_Abraham_Bogardus_(cropped)_(2).jpg",
+  "file": "File:Chester_A._Arthur_by_Abraham_Bogardus_(cropped)_(2).jpg",
+  "artist": "Abraham Bogardus / Adam Cuerden",
+  "license": "Public domain",
+  "what": "Chester A. Arthur in an albumen silver print of a photograph by Abraham Bogardus. Dimensions Image/Sheet 15.1 × 10.3 cm (5 15/16 × 4 1/16\") Mount (not shown) 16.6 × 10.7 cm (6 9/16 × 4 3/16\"",
+  "src": "portraits/eee92a27ddc3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Grover_Cleveland": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:StephenGroverCleveland.jpg",
+  "file": "File:StephenGroverCleveland.jpg",
+  "artist": "Napoleon Sarony",
+  "license": "Public domain",
+  "what": "Hon. Grover Cleveland, head-and-shoulders portrait, facing right.",
+  "src": "portraits/7d79af256170.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Benjamin_Harrison": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Pach_Brothers_-_Benjamin_Harrison_(cropped)_(cropped).jpg",
+  "file": "File:Pach_Brothers_-_Benjamin_Harrison_(cropped)_(cropped).jpg",
+  "artist": "Adam Cuerden",
+  "license": "Public domain",
+  "what": "1896 Pach Brothers studio photograph of United States President Benjamin Harrison.",
+  "src": "portraits/4ccfec8c5d26.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_McKinley": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:McKinley_(cropped).jpg",
+  "file": "File:McKinley_(cropped).jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Photograph of William McKinley, 25th President of the United States. Image cropped by Emiya1980 using Photo Editor at https://www.befunky.com/create/. Deutsch: William McKinley, Präsident der Vereinig",
+  "src": "portraits/10177d1003e0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Theodore_Roosevelt": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_by_the_Pach_Bros_(4x5_cropped)_(3).jpg",
+  "file": "File:Theodore_Roosevelt_by_the_Pach_Bros_(4x5_cropped)_(3).jpg",
+  "artist": "Adam Cuerden",
+  "license": "Public domain",
+  "what": "Photograph of Theodore Roosevelt showing head and shoulders, facing slightly left. No information on size of the photo given. Restoration notes Lots of scratches, which I carefully removed. Mainly jus",
+  "src": "portraits/7f57a06930a9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/William_Howard_Taft": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:William_Howard_Taft_by_Pach_Brothers_(3x4_ropped)_(cropped).jpg",
+  "file": "File:William_Howard_Taft_by_Pach_Brothers_(3x4_ropped)_(cropped).jpg",
+  "artist": "Pach Brothers, restored by Adam Cuerden",
+  "license": "Public domain",
+  "what": "Cabinet card of William Howard Taft. Gelatin silver print. Dimensions Image/Sheet: 14.5 × 10.2 cm (5 11/16 × 4\") Mount: 16.5 × 10.8 cm (6 1/2 × 4 1/4\") Mat: 45.7 × 35.6 cm (18 × 14\")",
+  "src": "portraits/55ff2e457673.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Woodrow_Wilson": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:President_Woodrow_Wilson_Harris_%26_Ewing_(3x4_cropped_b).jpg",
+  "file": "File:President_Woodrow_Wilson_Harris_&_Ewing_(3x4_cropped_b).jpg",
+  "artist": "Harris &amp; Ewing, photographer",
+  "license": "Public domain",
+  "what": "1914 portrait photograph of Woodrow Wilson by Harris &amp; Ewing",
+  "src": "portraits/14023424f97d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Warren_G._Harding": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Warren_G._Harding_1920s_portrait_(3x4_cropped).jpg",
+  "file": "File:Warren_G._Harding_1920s_portrait_(3x4_cropped).jpg",
+  "artist": "Harris &amp; Ewing, photographer",
+  "license": "Public domain",
+  "what": "Title: HARDING, WARREN G. HONORABLE Abstract/medium: 1 negative : glass ; 8 x 10 in. or smaller",
+  "src": "portraits/51ba92c1a5a3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Calvin_Coolidge": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:President_Calvin_Coolidge,_1924_portrait_photograph_(3x4_cropped_2).jpeg",
+  "file": "File:President_Calvin_Coolidge,_1924_portrait_photograph_(3x4_cropped_2).jpeg",
+  "artist": "Harris &amp; Ewing",
+  "license": "Public domain",
+  "what": "Portrait photograph of president Calvin Coolidge in 1924",
+  "src": "portraits/9ae91b0c2821.jpeg"
+ },
+ "https://en.wikipedia.org/wiki/Herbert_Hoover": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:President_Hoover_portrait.jpg",
+  "file": "File:President_Hoover_portrait.jpg",
+  "artist": "Underwood &amp; Underwood",
+  "license": "Public domain",
+  "what": "US President Herbert C. Hoover in 1928",
+  "src": "portraits/66e285357abc.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:FDR-1944-Campaign-Portrait_(3x4_retouched,_cropped).jpg",
+  "file": "File:FDR-1944-Campaign-Portrait_(3x4_retouched,_cropped).jpg",
+  "artist": "Leon Perskie",
+  "license": "CC BY 2.0",
+  "what": "Original color transparency taken at 1944 Official Campaign Portrait session.",
+  "src": "portraits/b58a5e433601.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Harry_S._Truman": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:TRUMAN_58-766-06_(cropped).jpg",
+  "file": "File:TRUMAN_58-766-06_(cropped).jpg",
+  "artist": "National Archives and Records Administration. Office of Presidential Libraries. Harry S. Truman Library.",
+  "license": "Public domain",
+  "what": "Portrait of President Harry S. Truman (ca. 1947).",
+  "src": "portraits/42d5a759e97d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Dwight_D._Eisenhower": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Dwight_D._Eisenhower,_official_photo_portrait,_May_29,_1959_(cropped)(3).jpg",
+  "file": "File:Dwight_D._Eisenhower,_official_photo_portrait,_May_29,_1959_(cropped)(3).jpg",
+  "artist": "White House",
+  "license": "Public domain",
+  "what": "An official portrait of Dwight D. Eisenhower",
+  "src": "portraits/40a2f5375fdb.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_F._Kennedy": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+  "file": "File:John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+  "artist": "Cecil W. Stoughton",
+  "license": "Public domain",
+  "what": "John F. Kennedy, photograph in the Oval Office.",
+  "src": "portraits/d82ce5962d9e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Lyndon_B._Johnson": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Lyndon_B._Johnson,_photo_portrait,_color_(3x4_cropped)(2).jpg",
+  "file": "File:Lyndon_B._Johnson,_photo_portrait,_color_(3x4_cropped)(2).jpg",
+  "artist": "Arnold Newman",
+  "license": "Public domain",
+  "what": "Photo portrait of President Lyndon B. Johnson in the Oval Office, leaning on a chair.",
+  "src": "portraits/3011158d201b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Richard_Nixon": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Richard_Nixon_presidential_portrait_(2).jpg",
+  "file": "File:Richard_Nixon_presidential_portrait_(2).jpg",
+  "artist": "Department of Defense. Department of the Army. Office of the Deputy Chief of Staff for Operations. U.S. Army Audiovisual",
+  "license": "Public domain",
+  "what": "Richard Nixon's presidential portrait. Retouch has not been completed yet.",
+  "src": "portraits/0d4401c9534b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Gerald_Ford": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gerald_Ford_presidential_portrait_(cropped).jpg",
+  "file": "File:Gerald_Ford_presidential_portrait_(cropped).jpg",
+  "artist": "David Hume Kennerly",
+  "license": "Public domain",
+  "what": "Gerald Ford's presidential portrait",
+  "src": "portraits/50952bef714c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jimmy_Carter": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jimmy_Carter_Official_Portrait2_(3x4_cropped).jpg",
+  "file": "File:Jimmy_Carter_Official_Portrait2_(3x4_cropped).jpg",
+  "artist": "Department of Defense. Department of the Navy. Naval Photographic Center",
+  "license": "Public domain",
+  "what": "Jimmy Carter's presidential portrait",
+  "src": "portraits/1e90118e685f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ronald_Reagan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_President_Reagan_1981.jpg",
+  "file": "File:Official_Portrait_of_President_Reagan_1981.jpg",
+  "artist": "Michael Evans",
+  "license": "Public domain",
+  "what": "Official portrait photograph of Ronald Reagan, 1981",
+  "src": "portraits/9ce3af3e42d1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_H._W._Bush": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:George_H._W._Bush_presidential_portrait_(cropped)_(2).jpg",
+  "file": "File:George_H._W._Bush_presidential_portrait_(cropped)_(2).jpg",
+  "artist": "David Valdez",
+  "license": "Public domain",
+  "what": "George H. W. Bush's presidential portrait",
+  "src": "portraits/da908628e52f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Bill_Clinton": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Bill_Clinton.jpg",
+  "file": "File:Bill_Clinton.jpg",
+  "artist": "Bob McNeely, The White House[1]",
+  "license": "Public domain",
+  "what": "Official White House photo of President Bill Clinton, President of the United States.",
+  "src": "portraits/a7ff9e853d93.jpg"
+ },
+ "https://en.wikipedia.org/wiki/George_W._Bush": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:George-W-Bush.jpeg",
+  "file": "File:George-W-Bush.jpeg",
+  "artist": "Eric Draper",
+  "license": "Public domain",
+  "what": "Official photograph portrait of U.S. President George W. Bush.",
+  "src": "portraits/35e2c58aced8.jpeg"
+ },
+ "https://en.wikipedia.org/wiki/Barack_Obama": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
+  "file": "File:President_Barack_Obama.jpg",
+  "artist": "Official White House Photo by Pete Souza",
+  "license": "Public domain",
+  "what": "U.S. President Barack Obama's official photograph in the Oval Office on December 6, 2012.",
+  "src": "portraits/efa52b69d7f7.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Donald_Trump": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg",
+  "file": "File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg",
+  "artist": "Daniel Torok",
+  "license": "Public domain",
+  "what": "Official Presidential Portrait of President Donald J. Trump in his second term",
+  "src": "portraits/c3ea9c496b8d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Joe_Biden": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Joe_Biden_presidential_portrait.jpg",
+  "file": "File:Joe_Biden_presidential_portrait.jpg",
+  "artist": "Adam Schultz",
+  "license": "Public domain",
+  "what": "U.S. President Joe Biden's official portrait, 2021",
+  "src": "portraits/abfba24f6460.jpg"
  }
 }
