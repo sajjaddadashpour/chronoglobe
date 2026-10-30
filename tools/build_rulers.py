@@ -170,6 +170,12 @@ def main(only=None):
         for r in recs:D2.setdefault((r['name'],r['title'],r['start']),r)
         recs=list(D2.values())
         recs.sort(key=lambda r:(r['title'],r['start']))
+        # one person, one title, back-to-back spans (e.g. Cyrus: King of Anshan 559-550 then 550-530 BC) -> one entry
+        M=[]
+        for r in recs:
+            if M and M[-1]['title']==r['title'] and M[-1]['name']==r['name'] and M[-1]['end'] is not None and M[-1]['end']==r['start']:M[-1]['end']=r['end'];continue
+            M.append(r)
+        recs=M
         # sole holder ends when next begins, if end missing
         for a,b in zip(recs,recs[1:]):
             if a['title']==b['title'] and a['end'] is None and b['start']>=a['start']:a['end']=b['start'] if b['start']-a['start']<=60 else a['start']

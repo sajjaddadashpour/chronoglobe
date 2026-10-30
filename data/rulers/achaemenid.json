@@ -9,17 +9,6 @@
    "name": "Cyrus the Great",
    "title": "King of Kings",
    "start": -559,
-   "end": -550,
-   "article": "https://en.wikipedia.org/wiki/Cyrus_the_Great",
-   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
-   "source_name": "Wikipedia: List of monarchs of Persia",
-   "confidence": "parsed-list",
-   "polity_id": "achaemenid"
-  },
-  {
-   "name": "Cyrus the Great",
-   "title": "King of Kings",
-   "start": -550,
    "end": -530,
    "article": "https://en.wikipedia.org/wiki/Cyrus_the_Great",
    "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
