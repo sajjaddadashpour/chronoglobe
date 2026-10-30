@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-teutonic-knights",
+ "label": "State of the Teutonic Order",
+ "records": [
+  {
+   "name": "Marienburg",
+   "start": 1309,
+   "end": 1457,
+   "source_url": "https://en.wikipedia.org/wiki/State_of_the_Teutonic_Order",
+   "source_name": "Wikipedia: State of the Teutonic Order",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-poland",
+ "label": "Poland (Piast)",
+ "records": [
+  {
+   "name": "Gniezno",
+   "start": 992,
+   "end": 1025,
+   "source_url": "https://en.wikipedia.org/wiki/Civitas_Schinesghe",
+   "source_name": "Wikipedia: Civitas Schinesghe (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

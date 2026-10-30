@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-austrian-empire",
+ "label": "Habsburg Monarchy",
+ "records": [
+  {
+   "name": "Vienna",
+   "start": 1658,
+   "end": 1740,
+   "source_url": "https://en.wikipedia.org/wiki/Habsburg_monarchy",
+   "source_name": "Wikipedia: Habsburg monarchy (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

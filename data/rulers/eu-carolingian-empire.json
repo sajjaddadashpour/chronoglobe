@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "eu-carolingian-empire",
+ "label": "Carolingian Empire",
+ "start": 768,
+ "end": 843,
+ "records": [
+  {
+   "name": "Charlemagne",
+   "title": "King of the Franks / Emperor",
+   "start": 768,
+   "end": 814,
+   "article": "https://en.wikipedia.org/wiki/Charlemagne",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
+   "source_name": "Wikipedia: List of French monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charlemagne",
+   "polity_id": "eu-carolingian-empire"
+  },
+  {
+   "name": "Louis the Pious",
+   "title": "King of the Franks / Emperor",
+   "start": 814,
+   "end": 840,
+   "article": "https://en.wikipedia.org/wiki/Louis_the_Pious",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
+   "source_name": "Wikipedia: List of French monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Louis_the_Pious",
+   "polity_id": "eu-carolingian-empire"
+  }
+ ]
+}

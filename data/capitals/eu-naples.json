@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-naples",
+ "label": "Kingdom of Naples",
+ "records": [
+  {
+   "name": "Naples",
+   "start": 1282,
+   "end": 1816,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Naples",
+   "source_name": "Wikipedia: Kingdom of Naples",
+   "confidence": "curated-verified"
+  }
+ ]
+}

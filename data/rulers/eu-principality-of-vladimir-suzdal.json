@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-principality-of-vladimir-suzdal",
+ "label": "Vladimir-Suzdal",
+ "start": 1157,
+ "end": 1331,
+ "records": [
+  {
+   "name": "Vsevolod the Big Nest",
+   "title": "Grand Prince of Vladimir",
+   "start": 1176,
+   "end": 1212,
+   "article": "https://en.wikipedia.org/wiki/Vsevolod_the_Big_Nest",
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Prince_of_Vladimir",
+   "source_name": "Wikipedia: Grand Prince of Vladimir",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Vsevolod_the_Big_Nest",
+   "polity_id": "eu-principality-of-vladimir-suzdal"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-poland",
+ "label": "Poland (Piast)",
+ "start": 992,
+ "end": 1025,
+ "records": [
+  {
+   "name": "Bolesław I the Brave",
+   "title": "Duke/King of Poland",
+   "start": 992,
+   "end": 1025,
+   "article": "https://en.wikipedia.org/wiki/Boles%C5%82aw_I_the_Brave",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Polish_monarchs",
+   "source_name": "Wikipedia: List of Polish monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Boles%C5%82aw_I_the_Brave",
+   "polity_id": "eu-poland"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-greece",
+ "label": "Kingdom of Greece",
+ "start": 1834,
+ "end": 1924,
+ "records": [
+  {
+   "name": "George I",
+   "title": "King of the Hellenes",
+   "start": 1863,
+   "end": 1913,
+   "article": "https://en.wikipedia.org/wiki/George_I_of_Greece",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Greece",
+   "source_name": "Wikipedia: List of kings of Greece",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/George_I_of_Greece",
+   "polity_id": "eu-greece"
+  }
+ ]
+}

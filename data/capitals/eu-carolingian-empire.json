@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-carolingian-empire",
+ "label": "Carolingian Empire",
+ "records": [
+  {
+   "name": "Aachen",
+   "start": 794,
+   "end": 843,
+   "source_url": "https://en.wikipedia.org/wiki/Carolingian_Empire",
+   "source_name": "Wikipedia: Carolingian Empire",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "eu-holy-roman-empire",
+ "label": "Holy Roman Empire",
+ "start": 1198,
+ "end": 1519,
+ "records": [
+  {
+   "name": "Philip of Swabia",
+   "title": "King of the Romans / Emperor",
+   "start": 1198,
+   "end": 1208,
+   "article": "https://en.wikipedia.org/wiki/Philip_of_Swabia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_German_monarchs",
+   "source_name": "Wikipedia: List of German monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Philip_of_Swabia",
+   "polity_id": "eu-holy-roman-empire"
+  },
+  {
+   "name": "Rupert",
+   "title": "King of the Romans / Emperor",
+   "start": 1400,
+   "end": 1410,
+   "article": "https://en.wikipedia.org/wiki/Rupert_of_Germany",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_German_monarchs",
+   "source_name": "Wikipedia: List of German monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Rupert_of_Germany",
+   "polity_id": "eu-holy-roman-empire"
+  },
+  {
+   "name": "Maximilian I",
+   "title": "King of the Romans / Emperor",
+   "start": 1493,
+   "end": 1519,
+   "article": "https://en.wikipedia.org/wiki/Maximilian_I%2C_Holy_Roman_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_German_monarchs",
+   "source_name": "Wikipedia: List of German monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Maximilian_I%2C_Holy_Roman_Emperor",
+   "polity_id": "eu-holy-roman-empire"
+  }
+ ]
+}

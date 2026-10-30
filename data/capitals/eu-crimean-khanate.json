@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-crimean-khanate",
+ "label": "Crimean Khanate",
+ "records": [
+  {
+   "name": "Bakhchysarai",
+   "start": 1532,
+   "end": 1783,
+   "source_url": "https://en.wikipedia.org/wiki/Crimean_Khanate",
+   "source_name": "Wikipedia: Crimean Khanate",
+   "confidence": "curated-verified"
+  }
+ ]
+}

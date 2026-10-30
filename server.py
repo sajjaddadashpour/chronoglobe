@@ -147,7 +147,8 @@ class H(http.server.SimpleHTTPRequestHandler):
             y=int((q.get('year') or ['0'])[0] or 0);c=dict(card(n,y));im=pick_img(slug(c.get('title') or n),y)
             c['image']=im;db=rulers_db.lookup(n,y)
             if db:  # sourced data layer (data/, see data/SCHEMA.md) wins over live Wikidata guesses
-                c['image']=next((x for x in (pick_img(sl,y) for sl in db['image_slugs']) if x),None)  # era-correct: never the alias's image
+                c['image']=next((x for x in (pick_img(sl,y) for sl in db['image_slugs']) if x),None)
+                if not c['image'] and not rulers_db.is_lineage(n):c['image']=im  # same-name illustration is fine outside era lineages  # era-correct: never the alias's image
                 for r in db['rulers']:
                     if r.get('portrait'):r['img']=r['portrait']['src']
                 c.update(found=True,rulers=db['rulers'],capitals=db['capitals'],capital_records=db['capital_records'],era=db['polity'],

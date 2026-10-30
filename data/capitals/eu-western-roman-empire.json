@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "eu-western-roman-empire",
+ "label": "Western Roman Empire",
+ "records": [
+  {
+   "name": "Ravenna",
+   "start": 402,
+   "end": 476,
+   "source_url": "https://en.wikipedia.org/wiki/Western_Roman_Empire",
+   "source_name": "Wikipedia: Western Roman Empire",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Mediolanum (Milan)",
+   "start": 286,
+   "end": 402,
+   "source_url": "https://en.wikipedia.org/wiki/Western_Roman_Empire",
+   "source_name": "Wikipedia: Western Roman Empire",
+   "confidence": "curated-verified"
+  }
+ ]
+}

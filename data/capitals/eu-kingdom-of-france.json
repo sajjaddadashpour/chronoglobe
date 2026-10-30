@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-kingdom-of-france",
+ "label": "Kingdom of France (Capetian)",
+ "records": [
+  {
+   "name": "Paris",
+   "start": 987,
+   "end": 1100,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_France",
+   "source_name": "Wikipedia: Kingdom of France",
+   "confidence": "curated-verified"
+  }
+ ]
+}

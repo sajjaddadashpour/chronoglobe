@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-castile",
+ "label": "Crown of Castile",
+ "start": 1390,
+ "end": 1406,
+ "records": [
+  {
+   "name": "Henry III",
+   "title": "King of Castile",
+   "start": 1390,
+   "end": 1406,
+   "article": "https://en.wikipedia.org/wiki/Henry_III_of_Castile",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Castilian_monarchs",
+   "source_name": "Wikipedia: List of Castilian monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Henry_III_of_Castile",
+   "polity_id": "eu-castile"
+  }
+ ]
+}

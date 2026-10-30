@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "eu-kingdom-of-france",
+ "label": "Kingdom of France (Capetian)",
+ "start": 987,
+ "end": 1100,
+ "records": [
+  {
+   "name": "Hugh Capet",
+   "title": "King of France",
+   "start": 987,
+   "end": 996,
+   "article": "https://en.wikipedia.org/wiki/Hugh_Capet",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
+   "source_name": "Wikipedia: List of French monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Hugh_Capet",
+   "polity_id": "eu-kingdom-of-france"
+  },
+  {
+   "name": "Robert II",
+   "title": "King of France",
+   "start": 996,
+   "end": 1031,
+   "article": "https://en.wikipedia.org/wiki/Robert_II_of_France",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
+   "source_name": "Wikipedia: List of French monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Robert_II_of_France",
+   "polity_id": "eu-kingdom-of-france"
+  },
+  {
+   "name": "Henry I",
+   "title": "King of France",
+   "start": 1031,
+   "end": 1060,
+   "article": "https://en.wikipedia.org/wiki/Henry_I_of_France",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
+   "source_name": "Wikipedia: List of French monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Henry_I_of_France",
+   "polity_id": "eu-kingdom-of-france"
+  }
+ ]
+}

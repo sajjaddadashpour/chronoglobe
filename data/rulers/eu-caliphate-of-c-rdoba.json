@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-caliphate-of-c-rdoba",
+ "label": "Caliphate of Córdoba",
+ "start": 976,
+ "end": 1009,
+ "records": [
+  {
+   "name": "Hisham II",
+   "title": "Caliph of Córdoba",
+   "start": 976,
+   "end": 1009,
+   "article": "https://en.wikipedia.org/wiki/Hisham_II",
+   "source_url": "https://en.wikipedia.org/wiki/Caliphate_of_C%C3%B3rdoba",
+   "source_name": "Wikipedia: Caliphate of Córdoba",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Hisham_II",
+   "polity_id": "eu-caliphate-of-c-rdoba"
+  }
+ ]
+}

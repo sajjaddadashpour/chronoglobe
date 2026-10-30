@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "eu-teutonic-knights",
+ "label": "State of the Teutonic Order",
+ "start": 1309,
+ "end": 1525,
+ "records": [
+  {
+   "name": "Konrad von Jungingen",
+   "title": "Grand Master of the Teutonic Order",
+   "start": 1393,
+   "end": 1407,
+   "article": "https://en.wikipedia.org/wiki/Konrad_von_Jungingen",
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Master_of_the_Teutonic_Order",
+   "source_name": "Wikipedia: Grand Master of the Teutonic Order",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Konrad_von_Jungingen",
+   "polity_id": "eu-teutonic-knights"
+  },
+  {
+   "name": "Frederick of Saxony",
+   "title": "Grand Master of the Teutonic Order",
+   "start": 1498,
+   "end": 1510,
+   "article": "https://en.wikipedia.org/wiki/Frederick_of_Saxony_%28Teutonic_Knight%29",
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Master_of_the_Teutonic_Order",
+   "source_name": "Wikipedia: Grand Master of the Teutonic Order",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_of_Saxony_%28Teutonic_Knight%29",
+   "polity_id": "eu-teutonic-knights"
+  }
+ ]
+}

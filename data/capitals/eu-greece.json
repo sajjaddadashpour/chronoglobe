@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-greece",
+ "label": "Kingdom of Greece",
+ "records": [
+  {
+   "name": "Athens",
+   "start": 1834,
+   "end": 1924,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Greece",
+   "source_name": "Wikipedia: Kingdom of Greece",
+   "confidence": "curated-verified"
+  }
+ ]
+}

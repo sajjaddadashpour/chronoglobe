@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-kingdom-of-the-two-sicilies",
+ "label": "Kingdoms of Naples and Sicily",
+ "start": 1759,
+ "end": 1816,
+ "records": [
+  {
+   "name": "Ferdinand IV/III",
+   "title": "King of Naples and Sicily",
+   "start": 1759,
+   "end": 1816,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_I_of_the_Two_Sicilies",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Naples",
+   "source_name": "Wikipedia: List of monarchs of Naples",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ferdinand_I_of_the_Two_Sicilies",
+   "polity_id": "eu-kingdom-of-the-two-sicilies"
+  }
+ ]
+}

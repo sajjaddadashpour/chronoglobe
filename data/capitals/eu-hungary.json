@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-hungary",
+ "label": "Kingdom of Hungary (Árpád)",
+ "records": [
+  {
+   "name": "Esztergom",
+   "start": 1000,
+   "end": 1256,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Hungary_%281000%E2%80%931301%29",
+   "source_name": "Wikipedia: Kingdom of Hungary (1000–1301)",
+   "confidence": "curated-verified"
+  }
+ ]
+}

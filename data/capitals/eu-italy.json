@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-italy",
+ "label": "Kingdom of Italy",
+ "records": [
+  {
+   "name": "Rome",
+   "start": 1871,
+   "end": 1946,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Italy",
+   "source_name": "Wikipedia: Kingdom of Italy",
+   "confidence": "curated-verified"
+  }
+ ]
+}

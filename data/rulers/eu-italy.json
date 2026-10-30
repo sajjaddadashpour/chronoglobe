@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "eu-italy",
+ "label": "Kingdom of Italy",
+ "start": 1871,
+ "end": 1946,
+ "records": [
+  {
+   "name": "Umberto I",
+   "title": "King of Italy",
+   "start": 1878,
+   "end": 1900,
+   "article": "https://en.wikipedia.org/wiki/Umberto_I_of_Italy",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Italy",
+   "source_name": "Wikipedia: List of monarchs of Italy",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Umberto_I_of_Italy",
+   "polity_id": "eu-italy"
+  },
+  {
+   "name": "Victor Emmanuel III",
+   "title": "King of Italy",
+   "start": 1900,
+   "end": 1946,
+   "article": "https://en.wikipedia.org/wiki/Victor_Emmanuel_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Italy",
+   "source_name": "Wikipedia: List of monarchs of Italy",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Victor_Emmanuel_III",
+   "polity_id": "eu-italy"
+  }
+ ]
+}

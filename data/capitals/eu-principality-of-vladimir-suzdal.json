@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-principality-of-vladimir-suzdal",
+ "label": "Vladimir-Suzdal",
+ "records": [
+  {
+   "name": "Vladimir",
+   "start": 1157,
+   "end": 1331,
+   "source_url": "https://en.wikipedia.org/wiki/Vladimir-Suzdal",
+   "source_name": "Wikipedia: Vladimir-Suzdal",
+   "confidence": "curated-verified"
+  }
+ ]
+}

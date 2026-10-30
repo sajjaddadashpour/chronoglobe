@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "eu-kyivan-rus",
+ "label": "Kievan Rus'",
+ "start": 882,
+ "end": 1240,
+ "records": [
+  {
+   "name": "Vladimir the Great",
+   "title": "Grand Prince of Kiev",
+   "start": 980,
+   "end": 1015,
+   "article": "https://en.wikipedia.org/wiki/Vladimir_the_Great",
+   "source_url": "https://en.wikipedia.org/wiki/Kievan_Rus%27",
+   "source_name": "Wikipedia: Kievan Rus'",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Vladimir_the_Great",
+   "polity_id": "eu-kyivan-rus"
+  },
+  {
+   "name": "Yaroslav the Wise",
+   "title": "Grand Prince of Kiev",
+   "start": 1019,
+   "end": 1054,
+   "article": "https://en.wikipedia.org/wiki/Yaroslav_the_Wise",
+   "source_url": "https://en.wikipedia.org/wiki/Kievan_Rus%27",
+   "source_name": "Wikipedia: Kievan Rus'",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Yaroslav_the_Wise",
+   "polity_id": "eu-kyivan-rus"
+  }
+ ]
+}

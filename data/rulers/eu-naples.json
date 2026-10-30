@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "eu-naples",
+ "label": "Kingdom of Naples",
+ "start": 1282,
+ "end": 1816,
+ "records": [
+  {
+   "name": "Philip II of Spain",
+   "title": "King of Naples",
+   "start": 1554,
+   "end": 1598,
+   "article": "https://en.wikipedia.org/wiki/Philip_II_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Naples",
+   "source_name": "Wikipedia: List of monarchs of Naples",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Philip_II_of_Spain",
+   "polity_id": "eu-naples"
+  },
+  {
+   "name": "Philip III of Spain",
+   "title": "King of Naples",
+   "start": 1598,
+   "end": 1621,
+   "article": "https://en.wikipedia.org/wiki/Philip_III_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Naples",
+   "source_name": "Wikipedia: List of monarchs of Naples",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Philip_III_of_Spain",
+   "polity_id": "eu-naples"
+  },
+  {
+   "name": "Charles II of Spain",
+   "title": "King of Naples",
+   "start": 1665,
+   "end": 1700,
+   "article": "https://en.wikipedia.org/wiki/Charles_II_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Naples",
+   "source_name": "Wikipedia: List of monarchs of Naples",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_II_of_Spain",
+   "polity_id": "eu-naples"
+  }
+ ]
+}

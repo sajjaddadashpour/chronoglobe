@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-sweden-norway",
+ "label": "Sweden–Norway",
+ "records": [
+  {
+   "name": "Stockholm and Christiania",
+   "start": 1872,
+   "end": 1907,
+   "source_url": "https://en.wikipedia.org/wiki/Union_between_Sweden_and_Norway",
+   "source_name": "Wikipedia: Union between Sweden and Norway (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

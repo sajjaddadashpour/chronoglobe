@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "eu-angevin-empire",
+ "label": "Angevin Empire",
+ "start": 1189,
+ "end": 1216,
+ "records": [
+  {
+   "name": "Richard I",
+   "title": "King of England (Angevin)",
+   "start": 1189,
+   "end": 1199,
+   "article": "https://en.wikipedia.org/wiki/Richard_I_of_England",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Richard_I_of_England",
+   "polity_id": "eu-angevin-empire"
+  },
+  {
+   "name": "John",
+   "title": "King of England (Angevin)",
+   "start": 1199,
+   "end": 1216,
+   "article": "https://en.wikipedia.org/wiki/John%2C_King_of_England",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/John%2C_King_of_England",
+   "polity_id": "eu-angevin-empire"
+  }
+ ]
+}

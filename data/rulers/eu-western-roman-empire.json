@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "eu-western-roman-empire",
+ "label": "Western Roman Empire",
+ "start": 286,
+ "end": 476,
+ "records": [
+  {
+   "name": "Honorius",
+   "title": "Roman emperor (West)",
+   "start": 395,
+   "end": 423,
+   "article": "https://en.wikipedia.org/wiki/Honorius_%28emperor%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Roman_emperors",
+   "source_name": "Wikipedia: List of Roman emperors",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Honorius_%28emperor%29",
+   "polity_id": "eu-western-roman-empire"
+  },
+  {
+   "name": "Valentinian III",
+   "title": "Roman emperor (West)",
+   "start": 425,
+   "end": 455,
+   "article": "https://en.wikipedia.org/wiki/Valentinian_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Roman_emperors",
+   "source_name": "Wikipedia: List of Roman emperors",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Valentinian_III",
+   "polity_id": "eu-western-roman-empire"
+  }
+ ]
+}

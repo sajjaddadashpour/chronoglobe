@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-kingdom-of-the-two-sicilies",
+ "label": "Kingdoms of Naples and Sicily",
+ "records": [
+  {
+   "name": "Naples",
+   "start": 1759,
+   "end": 1816,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Naples",
+   "source_name": "Wikipedia: Kingdom of Naples (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

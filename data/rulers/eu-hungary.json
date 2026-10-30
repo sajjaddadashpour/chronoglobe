@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "eu-hungary",
+ "label": "Kingdom of Hungary (Árpád)",
+ "start": 1000,
+ "end": 1204,
+ "records": [
+  {
+   "name": "Béla III",
+   "title": "King of Hungary",
+   "start": 1172,
+   "end": 1196,
+   "article": "https://en.wikipedia.org/wiki/B%C3%A9la_III_of_Hungary",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Hungarian_monarchs",
+   "source_name": "Wikipedia: List of Hungarian monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/B%C3%A9la_III_of_Hungary",
+   "polity_id": "eu-hungary"
+  },
+  {
+   "name": "Emeric",
+   "title": "King of Hungary",
+   "start": 1196,
+   "end": 1204,
+   "article": "https://en.wikipedia.org/wiki/Emeric%2C_King_of_Hungary",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Hungarian_monarchs",
+   "source_name": "Wikipedia: List of Hungarian monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Emeric%2C_King_of_Hungary",
+   "polity_id": "eu-hungary"
+  }
+ ]
+}

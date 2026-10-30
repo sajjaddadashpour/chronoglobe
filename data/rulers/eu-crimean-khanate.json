@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-crimean-khanate",
+ "label": "Crimean Khanate",
+ "start": 1478,
+ "end": 1607,
+ "records": [
+  {
+   "name": "Ğazı II Giray",
+   "title": "Khan of Crimea",
+   "start": 1588,
+   "end": 1607,
+   "article": "https://en.wikipedia.org/wiki/%C4%9Eaz%C4%B1_II_Giray",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Crimean_khans",
+   "source_name": "Wikipedia: List of Crimean khans",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/%C4%9Eaz%C4%B1_II_Giray",
+   "polity_id": "eu-crimean-khanate"
+  }
+ ]
+}

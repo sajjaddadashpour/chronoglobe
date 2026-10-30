@@ -52,6 +52,7 @@ def lookup(name,year):
     for x in rul+caps:src.setdefault(x['source_url'],{'name':x['source_name'],'url':x['source_url']})
     import re as _re
     slugs=p.get('image_slugs') or [_re.sub(r'[^a-z0-9]+','-',p['article'].lower().replace('_',' ')).strip('-')]
+    if not rul and not caps and not p.get('government') and not is_lineage(name):return None  # sparse curated polity: let the live card speak rather than claim 'unknown'
     ctx=REG.get('contexts',{}).get(p.get('context'));ctx=ctx if ctx and _in(ctx['start'],ctx['end'],year) else None
     return {'context':ctx,'government':p.get('government'),'image_slugs':slugs,'polity':p['label'],'polity_id':p['id'],'article':'https://en.wikipedia.org/wiki/'+p['article'],'rulers':rul,
             'capitals':[c['name'] for c in caps],'dynasty_title':main,'dynasty_list':dyn,'description':desc,'capital_records':caps,'sources':list(src.values())}

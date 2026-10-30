@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "van-diemens-land",
+ "label": "Van Diemen's Land",
+ "start": 1803,
+ "end": 1856,
+ "records": [
+  {
+   "name": "William Sorell",
+   "title": "Lieutenant-Governor of Van Diemen's Land",
+   "start": 1817,
+   "end": 1824,
+   "article": "https://en.wikipedia.org/wiki/William_Sorell",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_Tasmania",
+   "source_name": "Wikipedia: List of governors of Tasmania",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/William_Sorell",
+   "polity_id": "van-diemens-land"
+  },
+  {
+   "name": "George Arthur",
+   "title": "Lieutenant-Governor of Van Diemen's Land",
+   "start": 1824,
+   "end": 1836,
+   "article": "https://en.wikipedia.org/wiki/George_Arthur",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_Tasmania",
+   "source_name": "Wikipedia: List of governors of Tasmania",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/George_Arthur",
+   "polity_id": "van-diemens-land"
+  }
+ ]
+}

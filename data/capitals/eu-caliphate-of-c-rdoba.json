@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-caliphate-of-c-rdoba",
+ "label": "Caliphate of Córdoba",
+ "records": [
+  {
+   "name": "Córdoba",
+   "start": 976,
+   "end": 1009,
+   "source_url": "https://en.wikipedia.org/wiki/Caliphate_of_C%C3%B3rdoba",
+   "source_name": "Wikipedia: Caliphate of Córdoba (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

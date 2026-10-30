@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-sweden-norway",
+ "label": "Sweden–Norway",
+ "start": 1872,
+ "end": 1907,
+ "records": [
+  {
+   "name": "Oscar II",
+   "title": "King of Sweden and Norway",
+   "start": 1872,
+   "end": 1907,
+   "article": "https://en.wikipedia.org/wiki/Oscar_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Swedish_monarchs",
+   "source_name": "Wikipedia: List of Swedish monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Oscar_II",
+   "polity_id": "eu-sweden-norway"
+  }
+ ]
+}

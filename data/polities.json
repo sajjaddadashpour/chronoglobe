@@ -5493,6 +5493,961 @@
      ]
     }
    ]
+  },
+  {
+   "id": "van-diemens-land",
+   "label": "Van Diemen's Land",
+   "start": 1803,
+   "end": 1856,
+   "article": "Van_Diemen's_Land",
+   "capitals_manual": [
+    {
+     "name": "Hobart Town",
+     "start": 1804,
+     "end": 1856,
+     "page": "Van_Diemen's_Land"
+    }
+   ],
+   "government": {
+    "text": "British settlement of Tasmania (lutruwita) began in 1803; it was administered as part of New South Wales by a lieutenant-governor until it became a separate colony in 1825.",
+    "source_url": "https://en.wikipedia.org/wiki/Van_Diemen's_Land"
+   },
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Lieutenant-Governor of Van Diemen's Land",
+     "records": [
+      {
+       "name": "David Collins",
+       "page": "David_Collins_(colonial_administrator)",
+       "start": 1804,
+       "end": 1810,
+       "title": "Lieutenant-Governor of Van Diemen's Land",
+       "verify": "List_of_governors_of_Tasmania",
+       "verify_also": "David_Collins_(colonial_administrator)"
+      },
+      {
+       "name": "Thomas Davey",
+       "page": "Thomas_Davey",
+       "start": 1813,
+       "end": 1817,
+       "title": "Lieutenant-Governor of Van Diemen's Land",
+       "verify": "List_of_governors_of_Tasmania",
+       "verify_also": "Thomas_Davey"
+      },
+      {
+       "name": "William Sorell",
+       "page": "William_Sorell",
+       "start": 1817,
+       "end": 1824,
+       "title": "Lieutenant-Governor of Van Diemen's Land",
+       "verify": "List_of_governors_of_Tasmania",
+       "verify_also": "William_Sorell"
+      },
+      {
+       "name": "George Arthur",
+       "page": "George_Arthur",
+       "start": 1824,
+       "end": 1836,
+       "title": "Lieutenant-Governor of Van Diemen's Land",
+       "verify": "List_of_governors_of_Tasmania",
+       "verify_also": "George_Arthur"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eu-western-roman-empire",
+   "label": "Western Roman Empire",
+   "start": 286,
+   "end": 476,
+   "article": "Western_Roman_Empire",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Roman emperor (West)",
+     "records": [
+      {
+       "name": "Honorius",
+       "page": "Honorius_(emperor)",
+       "start": 395,
+       "end": 423,
+       "title": "Roman emperor (West)",
+       "verify": "List_of_Roman_emperors",
+       "verify_also": "Honorius_(emperor)"
+      },
+      {
+       "name": "Valentinian III",
+       "page": "Valentinian_III",
+       "start": 425,
+       "end": 455,
+       "title": "Roman emperor (West)",
+       "verify": "List_of_Roman_emperors",
+       "verify_also": "Valentinian_III"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Ravenna",
+     "start": 402,
+     "end": 476,
+     "page": "Western_Roman_Empire"
+    },
+    {
+     "name": "Mediolanum (Milan)",
+     "start": 286,
+     "end": 402,
+     "page": "Western_Roman_Empire"
+    }
+   ]
+  },
+  {
+   "id": "eu-carolingian-empire",
+   "label": "Carolingian Empire",
+   "start": 768,
+   "end": 843,
+   "article": "Carolingian_Empire",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of the Franks / Emperor",
+     "records": [
+      {
+       "name": "Charlemagne",
+       "page": "Charlemagne",
+       "start": 768,
+       "end": 814,
+       "title": "King of the Franks / Emperor",
+       "verify": "List_of_French_monarchs",
+       "verify_also": "Charlemagne"
+      },
+      {
+       "name": "Louis the Pious",
+       "page": "Louis_the_Pious",
+       "start": 814,
+       "end": 840,
+       "title": "King of the Franks / Emperor",
+       "verify": "List_of_French_monarchs",
+       "verify_also": "Louis_the_Pious"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Aachen",
+     "start": 794,
+     "end": 843,
+     "page": "Carolingian_Empire"
+    }
+   ]
+  },
+  {
+   "id": "eu-kingdom-of-france",
+   "label": "Kingdom of France (Capetian)",
+   "start": 987,
+   "end": 1100,
+   "article": "Kingdom_of_France",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of France",
+     "records": [
+      {
+       "name": "Hugh Capet",
+       "page": "Hugh_Capet",
+       "start": 987,
+       "end": 996,
+       "title": "King of France",
+       "verify": "List_of_French_monarchs",
+       "verify_also": "Hugh_Capet"
+      },
+      {
+       "name": "Robert II",
+       "page": "Robert_II_of_France",
+       "start": 996,
+       "end": 1031,
+       "title": "King of France",
+       "verify": "List_of_French_monarchs",
+       "verify_also": "Robert_II_of_France"
+      },
+      {
+       "name": "Henry I",
+       "page": "Henry_I_of_France",
+       "start": 1031,
+       "end": 1060,
+       "title": "King of France",
+       "verify": "List_of_French_monarchs",
+       "verify_also": "Henry_I_of_France"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Paris",
+     "start": 987,
+     "end": 1100,
+     "page": "Kingdom_of_France"
+    }
+   ]
+  },
+  {
+   "id": "eu-kyivan-rus",
+   "label": "Kievan Rus'",
+   "start": 882,
+   "end": 1240,
+   "article": "Kievan_Rus'",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Grand Prince of Kiev",
+     "records": [
+      {
+       "name": "Vladimir the Great",
+       "page": "Vladimir_the_Great",
+       "start": 980,
+       "end": 1015,
+       "title": "Grand Prince of Kiev",
+       "verify": "Kievan_Rus'",
+       "verify_also": "Vladimir_the_Great"
+      },
+      {
+       "name": "Yaroslav the Wise",
+       "page": "Yaroslav_the_Wise",
+       "start": 1019,
+       "end": 1054,
+       "title": "Grand Prince of Kiev",
+       "verify": "Kievan_Rus'",
+       "verify_also": "Yaroslav_the_Wise"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Kyiv",
+     "start": 882,
+     "end": 1240,
+     "page": "Kievan_Rus'"
+    }
+   ]
+  },
+  {
+   "id": "eu-caliphate-of-c-rdoba",
+   "label": "Caliphate of Córdoba",
+   "start": 976,
+   "end": 1009,
+   "article": "Caliphate_of_Córdoba",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Caliph of Córdoba",
+     "records": [
+      {
+       "name": "Hisham II",
+       "page": "Hisham_II",
+       "start": 976,
+       "end": 1009,
+       "title": "Caliph of Córdoba",
+       "verify": "Caliphate_of_Córdoba",
+       "verify_also": "Hisham_II"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": []
+  },
+  {
+   "id": "eu-poland",
+   "label": "Poland (Piast)",
+   "start": 992,
+   "end": 1025,
+   "article": "Civitas_Schinesghe",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Duke/King of Poland",
+     "records": [
+      {
+       "name": "Bolesław I the Brave",
+       "page": "Bolesław_I_the_Brave",
+       "start": 992,
+       "end": 1025,
+       "title": "Duke/King of Poland",
+       "verify": "List_of_Polish_monarchs",
+       "verify_also": "Bolesław_I_the_Brave"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": []
+  },
+  {
+   "id": "eu-hungary",
+   "label": "Kingdom of Hungary (Árpád)",
+   "start": 1000,
+   "end": 1204,
+   "article": "Kingdom_of_Hungary_(1000–1301)",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Hungary",
+     "records": [
+      {
+       "name": "Béla III",
+       "page": "Béla_III_of_Hungary",
+       "start": 1172,
+       "end": 1196,
+       "title": "King of Hungary",
+       "verify": "List_of_Hungarian_monarchs",
+       "verify_also": "Béla_III_of_Hungary"
+      },
+      {
+       "name": "Emeric",
+       "page": "Emeric,_King_of_Hungary",
+       "start": 1196,
+       "end": 1204,
+       "title": "King of Hungary",
+       "verify": "List_of_Hungarian_monarchs",
+       "verify_also": "Emeric,_King_of_Hungary"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Esztergom",
+     "start": 1000,
+     "end": 1256,
+     "page": "Kingdom_of_Hungary_(1000–1301)"
+    }
+   ]
+  },
+  {
+   "id": "eu-holy-roman-empire",
+   "label": "Holy Roman Empire",
+   "start": 1198,
+   "end": 1519,
+   "article": "Holy_Roman_Empire",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of the Romans / Emperor",
+     "records": [
+      {
+       "name": "Philip of Swabia",
+       "page": "Philip_of_Swabia",
+       "start": 1198,
+       "end": 1208,
+       "title": "King of the Romans / Emperor",
+       "verify": "List_of_German_monarchs",
+       "verify_also": "Philip_of_Swabia"
+      },
+      {
+       "name": "Rupert",
+       "page": "Rupert_of_Germany",
+       "start": 1400,
+       "end": 1410,
+       "title": "King of the Romans / Emperor",
+       "verify": "List_of_German_monarchs",
+       "verify_also": "Rupert_of_Germany"
+      },
+      {
+       "name": "Maximilian I",
+       "page": "Maximilian_I,_Holy_Roman_Emperor",
+       "start": 1493,
+       "end": 1519,
+       "title": "King of the Romans / Emperor",
+       "verify": "List_of_German_monarchs",
+       "verify_also": "Maximilian_I,_Holy_Roman_Emperor"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": []
+  },
+  {
+   "id": "eu-portugal",
+   "label": "Kingdom of Portugal",
+   "start": 1255,
+   "end": 1910,
+   "article": "Kingdom_of_Portugal",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King/Queen of Portugal",
+     "records": [
+      {
+       "name": "Manuel I",
+       "page": "Manuel_I_of_Portugal",
+       "start": 1495,
+       "end": 1521,
+       "title": "King/Queen of Portugal",
+       "verify": "List_of_Portuguese_monarchs",
+       "verify_also": "Manuel_I_of_Portugal"
+      },
+      {
+       "name": "Philip II (III of Spain)",
+       "page": "Philip_III_of_Spain",
+       "start": 1598,
+       "end": 1621,
+       "title": "King/Queen of Portugal",
+       "verify": "List_of_Portuguese_monarchs",
+       "verify_also": "Philip_III_of_Spain"
+      },
+      {
+       "name": "Peter II",
+       "page": "Peter_II_of_Portugal",
+       "start": 1683,
+       "end": 1706,
+       "title": "King/Queen of Portugal",
+       "verify": "List_of_Portuguese_monarchs",
+       "verify_also": "Peter_II_of_Portugal"
+      },
+      {
+       "name": "Maria I",
+       "page": "Maria_I_of_Portugal",
+       "start": 1777,
+       "end": 1816,
+       "title": "King/Queen of Portugal",
+       "verify": "List_of_Portuguese_monarchs",
+       "verify_also": "Maria_I_of_Portugal"
+      },
+      {
+       "name": "Carlos I",
+       "page": "Carlos_I_of_Portugal",
+       "start": 1889,
+       "end": 1908,
+       "title": "King/Queen of Portugal",
+       "verify": "List_of_Portuguese_monarchs",
+       "verify_also": "Carlos_I_of_Portugal"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Lisbon",
+     "start": 1255,
+     "end": 1910,
+     "page": "Kingdom_of_Portugal"
+    }
+   ]
+  },
+  {
+   "id": "eu-castile",
+   "label": "Crown of Castile",
+   "start": 1390,
+   "end": 1406,
+   "article": "Crown_of_Castile",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Castile",
+     "records": [
+      {
+       "name": "Henry III",
+       "page": "Henry_III_of_Castile",
+       "start": 1390,
+       "end": 1406,
+       "title": "King of Castile",
+       "verify": "List_of_Castilian_monarchs",
+       "verify_also": "Henry_III_of_Castile"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": []
+  },
+  {
+   "id": "eu-scotland",
+   "label": "Kingdom of Scotland",
+   "start": 1567,
+   "end": 1702,
+   "article": "Kingdom_of_Scotland",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Scots",
+     "records": [
+      {
+       "name": "James VI",
+       "page": "James_VI_and_I",
+       "start": 1567,
+       "end": 1625,
+       "title": "King of Scots",
+       "verify": "List_of_Scottish_monarchs",
+       "verify_also": "James_VI_and_I"
+      },
+      {
+       "name": "William II (III of England)",
+       "page": "William_III_of_England",
+       "start": 1689,
+       "end": 1702,
+       "title": "King of Scots",
+       "verify": "List_of_Scottish_monarchs",
+       "verify_also": "William_III_of_England"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Edinburgh",
+     "start": 1567,
+     "end": 1707,
+     "page": "Kingdom_of_Scotland"
+    }
+   ]
+  },
+  {
+   "id": "eu-crimean-khanate",
+   "label": "Crimean Khanate",
+   "start": 1478,
+   "end": 1607,
+   "article": "Crimean_Khanate",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Khan of Crimea",
+     "records": [
+      {
+       "name": "Meñli I Giray",
+       "page": "Meñli_I_Giray",
+       "start": 1478,
+       "end": 1515,
+       "title": "Khan of Crimea",
+       "verify": "List_of_Crimean_khans",
+       "verify_also": "Meñli_I_Giray"
+      },
+      {
+       "name": "Ğazı II Giray",
+       "page": "Ğazı_II_Giray",
+       "start": 1588,
+       "end": 1607,
+       "title": "Khan of Crimea",
+       "verify": "List_of_Crimean_khans",
+       "verify_also": "Ğazı_II_Giray"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Bakhchysarai",
+     "start": 1532,
+     "end": 1783,
+     "page": "Crimean_Khanate"
+    }
+   ]
+  },
+  {
+   "id": "eu-teutonic-knights",
+   "label": "State of the Teutonic Order",
+   "start": 1309,
+   "end": 1525,
+   "article": "State_of_the_Teutonic_Order",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Grand Master of the Teutonic Order",
+     "records": [
+      {
+       "name": "Konrad von Jungingen",
+       "page": "Konrad_von_Jungingen",
+       "start": 1393,
+       "end": 1407,
+       "title": "Grand Master of the Teutonic Order",
+       "verify": "Grand_Master_of_the_Teutonic_Order",
+       "verify_also": "Konrad_von_Jungingen"
+      },
+      {
+       "name": "Frederick of Saxony",
+       "page": "Frederick_of_Saxony_(Teutonic_Knight)",
+       "start": 1498,
+       "end": 1510,
+       "title": "Grand Master of the Teutonic Order",
+       "verify": "Grand_Master_of_the_Teutonic_Order",
+       "verify_also": "Frederick_of_Saxony_(Teutonic_Knight)"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Marienburg",
+     "start": 1309,
+     "end": 1457,
+     "page": "State_of_the_Teutonic_Order"
+    },
+    {
+     "name": "Königsberg",
+     "start": 1457,
+     "end": 1525,
+     "page": "State_of_the_Teutonic_Order"
+    }
+   ]
+  },
+  {
+   "id": "eu-austrian-empire",
+   "label": "Habsburg Monarchy",
+   "start": 1658,
+   "end": 1740,
+   "article": "Habsburg_monarchy",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Habsburg ruler (Archduke of Austria)",
+     "records": [
+      {
+       "name": "Leopold I",
+       "page": "Leopold_I,_Holy_Roman_Emperor",
+       "start": 1658,
+       "end": 1705,
+       "title": "Habsburg ruler (Archduke of Austria)",
+       "verify": "List_of_rulers_of_Austria",
+       "verify_also": "Leopold_I,_Holy_Roman_Emperor"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Vienna",
+     "start": 1658,
+     "end": 1740,
+     "page": "Habsburg_monarchy"
+    }
+   ]
+  },
+  {
+   "id": "eu-naples",
+   "label": "Kingdom of Naples",
+   "start": 1282,
+   "end": 1816,
+   "article": "Kingdom_of_Naples",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Naples",
+     "records": [
+      {
+       "name": "Philip II of Spain",
+       "page": "Philip_II_of_Spain",
+       "start": 1554,
+       "end": 1598,
+       "title": "King of Naples",
+       "verify": "List_of_monarchs_of_Naples",
+       "verify_also": "Philip_II_of_Spain"
+      },
+      {
+       "name": "Philip III of Spain",
+       "page": "Philip_III_of_Spain",
+       "start": 1598,
+       "end": 1621,
+       "title": "King of Naples",
+       "verify": "List_of_monarchs_of_Naples",
+       "verify_also": "Philip_III_of_Spain"
+      },
+      {
+       "name": "Charles II of Spain",
+       "page": "Charles_II_of_Spain",
+       "start": 1665,
+       "end": 1700,
+       "title": "King of Naples",
+       "verify": "List_of_monarchs_of_Naples",
+       "verify_also": "Charles_II_of_Spain"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Naples",
+     "start": 1282,
+     "end": 1816,
+     "page": "Kingdom_of_Naples"
+    }
+   ]
+  },
+  {
+   "id": "eu-kingdom-of-the-two-sicilies",
+   "label": "Kingdoms of Naples and Sicily",
+   "start": 1759,
+   "end": 1816,
+   "article": "Kingdom_of_Naples",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Naples and Sicily",
+     "records": [
+      {
+       "name": "Ferdinand IV/III",
+       "page": "Ferdinand_I_of_the_Two_Sicilies",
+       "start": 1759,
+       "end": 1816,
+       "title": "King of Naples and Sicily",
+       "verify": "List_of_monarchs_of_Naples",
+       "verify_also": "Ferdinand_I_of_the_Two_Sicilies"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": []
+  },
+  {
+   "id": "eu-sweden-norway",
+   "label": "Sweden–Norway",
+   "start": 1872,
+   "end": 1907,
+   "article": "Union_between_Sweden_and_Norway",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Sweden and Norway",
+     "records": [
+      {
+       "name": "Oscar II",
+       "page": "Oscar_II",
+       "start": 1872,
+       "end": 1907,
+       "title": "King of Sweden and Norway",
+       "verify": "List_of_Swedish_monarchs",
+       "verify_also": "Oscar_II"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": []
+  },
+  {
+   "id": "eu-italy",
+   "label": "Kingdom of Italy",
+   "start": 1871,
+   "end": 1946,
+   "article": "Kingdom_of_Italy",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Italy",
+     "records": [
+      {
+       "name": "Umberto I",
+       "page": "Umberto_I_of_Italy",
+       "start": 1878,
+       "end": 1900,
+       "title": "King of Italy",
+       "verify": "List_of_monarchs_of_Italy",
+       "verify_also": "Umberto_I_of_Italy"
+      },
+      {
+       "name": "Victor Emmanuel III",
+       "page": "Victor_Emmanuel_III",
+       "start": 1900,
+       "end": 1946,
+       "title": "King of Italy",
+       "verify": "List_of_monarchs_of_Italy",
+       "verify_also": "Victor_Emmanuel_III"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Rome",
+     "start": 1871,
+     "end": 1946,
+     "page": "Kingdom_of_Italy"
+    }
+   ]
+  },
+  {
+   "id": "eu-england-and-ireland",
+   "label": "Kingdom of England (and Ireland)",
+   "start": 1558,
+   "end": 1707,
+   "article": "Kingdom_of_England",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Monarch of England and Ireland",
+     "records": [
+      {
+       "name": "Elizabeth I",
+       "page": "Elizabeth_I",
+       "start": 1558,
+       "end": 1603,
+       "title": "Monarch of England and Ireland",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Elizabeth_I"
+      },
+      {
+       "name": "James I",
+       "page": "James_VI_and_I",
+       "start": 1603,
+       "end": 1625,
+       "title": "Monarch of England and Ireland",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "James_VI_and_I"
+      },
+      {
+       "name": "Charles I",
+       "page": "Charles_I_of_England",
+       "start": 1625,
+       "end": 1649,
+       "title": "Monarch of England and Ireland",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Charles_I_of_England"
+      },
+      {
+       "name": "Charles II",
+       "page": "Charles_II_of_England",
+       "start": 1660,
+       "end": 1685,
+       "title": "Monarch of England and Ireland",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Charles_II_of_England"
+      },
+      {
+       "name": "James II",
+       "page": "James_II_of_England",
+       "start": 1685,
+       "end": 1688,
+       "title": "Monarch of England and Ireland",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "James_II_of_England"
+      },
+      {
+       "name": "William III and Mary II",
+       "page": "William_III_of_England",
+       "start": 1689,
+       "end": 1702,
+       "title": "Monarch of England and Ireland",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "William_III_of_England"
+      },
+      {
+       "name": "Anne",
+       "page": "Anne,_Queen_of_Great_Britain",
+       "start": 1702,
+       "end": 1707,
+       "title": "Monarch of England and Ireland",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Anne,_Queen_of_Great_Britain"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "London",
+     "start": 1558,
+     "end": 1707,
+     "page": "Kingdom_of_England"
+    }
+   ]
+  },
+  {
+   "id": "eu-angevin-empire",
+   "label": "Angevin Empire",
+   "start": 1189,
+   "end": 1216,
+   "article": "Angevin_Empire",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of England (Angevin)",
+     "records": [
+      {
+       "name": "Richard I",
+       "page": "Richard_I_of_England",
+       "start": 1189,
+       "end": 1199,
+       "title": "King of England (Angevin)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "Richard_I_of_England"
+      },
+      {
+       "name": "John",
+       "page": "John,_King_of_England",
+       "start": 1199,
+       "end": 1216,
+       "title": "King of England (Angevin)",
+       "verify": "List_of_English_monarchs",
+       "verify_also": "John,_King_of_England"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": []
+  },
+  {
+   "id": "eu-principality-of-vladimir-suzdal",
+   "label": "Vladimir-Suzdal",
+   "start": 1157,
+   "end": 1331,
+   "article": "Vladimir-Suzdal",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Grand Prince of Vladimir",
+     "records": [
+      {
+       "name": "Vsevolod the Big Nest",
+       "page": "Vsevolod_the_Big_Nest",
+       "start": 1176,
+       "end": 1212,
+       "title": "Grand Prince of Vladimir",
+       "verify": "Grand_Prince_of_Vladimir",
+       "verify_also": "Vsevolod_the_Big_Nest"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Vladimir",
+     "start": 1157,
+     "end": 1331,
+     "page": "Vladimir-Suzdal"
+    }
+   ]
+  },
+  {
+   "id": "eu-greece",
+   "label": "Kingdom of Greece",
+   "start": 1834,
+   "end": 1924,
+   "article": "Kingdom_of_Greece",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of the Hellenes",
+     "records": [
+      {
+       "name": "George I",
+       "page": "George_I_of_Greece",
+       "start": 1863,
+       "end": 1913,
+       "title": "King of the Hellenes",
+       "verify": "List_of_kings_of_Greece",
+       "verify_also": "George_I_of_Greece"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Athens",
+     "start": 1834,
+     "end": 1924,
+     "page": "Kingdom_of_Greece"
+    }
+   ]
   }
  ],
  "snapshots": {
@@ -5538,7 +6493,8 @@
    "britain"
   ],
   "England and Ireland": [
-   "england"
+   "england",
+   "eu-england-and-ireland"
   ],
   "France": [
    "france-monarchy",
@@ -5768,7 +6724,8 @@
    "c-iraq"
   ],
   "Poland": [
-   "c-poland"
+   "c-poland",
+   "eu-poland"
   ],
   "Ukraine": [
    "c-ukraine"
@@ -5783,7 +6740,8 @@
    "c-finland"
   ],
   "Italy": [
-   "c-italy"
+   "c-italy",
+   "eu-italy"
   ],
   "Tanzania": [
    "c-tanzania"
@@ -5960,7 +6918,8 @@
    "prussia-k"
   ],
   "Austrian Empire": [
-   "habsburg-late"
+   "habsburg-late",
+   "eu-austrian-empire"
   ],
   "Bavaria": [
    "bavaria-late"
@@ -6069,6 +7028,63 @@
   "New Amsterdam": [
    "new-netherland",
    "province-new-york"
+  ],
+  "Van Diemen's Land": [
+   "van-diemens-land"
+  ],
+  "Western Roman Empire": [
+   "eu-western-roman-empire"
+  ],
+  "Carolingian Empire": [
+   "eu-carolingian-empire"
+  ],
+  "Kingdom of France": [
+   "eu-kingdom-of-france"
+  ],
+  "Kyivan Rus": [
+   "eu-kyivan-rus"
+  ],
+  "Caliphate of Córdoba": [
+   "eu-caliphate-of-c-rdoba"
+  ],
+  "Hungary": [
+   "eu-hungary"
+  ],
+  "Holy Roman Empire": [
+   "eu-holy-roman-empire"
+  ],
+  "Portugal": [
+   "eu-portugal"
+  ],
+  "Castile": [
+   "eu-castile"
+  ],
+  "Scotland": [
+   "eu-scotland"
+  ],
+  "Crimean Khanate": [
+   "eu-crimean-khanate"
+  ],
+  "Teutonic Knights": [
+   "eu-teutonic-knights"
+  ],
+  "Naples": [
+   "eu-naples"
+  ],
+  "Kingdom of the Two Sicilies": [
+   "eu-kingdom-of-the-two-sicilies"
+  ],
+  "Sweden–Norway": [
+   "eu-sweden-norway"
+  ],
+  "Angevin Empire": [
+   "eu-angevin-empire"
+  ],
+  "Principality of Vladimir-Suzdal": [
+   "eu-principality-of-vladimir-suzdal"
+  ],
+  "Greece": [
+   "eu-greece"
   ]
  },
  "lineages": {

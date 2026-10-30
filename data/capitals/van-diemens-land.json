@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "van-diemens-land",
+ "label": "Van Diemen's Land",
+ "records": [
+  {
+   "name": "Hobart Town",
+   "start": 1804,
+   "end": 1856,
+   "source_url": "https://en.wikipedia.org/wiki/Van_Diemen%27s_Land",
+   "source_name": "Wikipedia: Van Diemen's Land",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-england-and-ireland",
+ "label": "Kingdom of England (and Ireland)",
+ "records": [
+  {
+   "name": "London",
+   "start": 1558,
+   "end": 1707,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_England",
+   "source_name": "Wikipedia: Kingdom of England",
+   "confidence": "curated-verified"
+  }
+ ]
+}

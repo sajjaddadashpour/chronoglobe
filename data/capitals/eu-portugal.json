@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-portugal",
+ "label": "Kingdom of Portugal",
+ "records": [
+  {
+   "name": "Lisbon",
+   "start": 1255,
+   "end": 1910,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Portugal",
+   "source_name": "Wikipedia: Kingdom of Portugal",
+   "confidence": "curated-verified"
+  }
+ ]
+}

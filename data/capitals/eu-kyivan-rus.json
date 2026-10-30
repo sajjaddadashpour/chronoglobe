@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-kyivan-rus",
+ "label": "Kievan Rus'",
+ "records": [
+  {
+   "name": "Kyiv",
+   "start": 882,
+   "end": 1240,
+   "source_url": "https://en.wikipedia.org/wiki/Kievan_Rus%27",
+   "source_name": "Wikipedia: Kievan Rus'",
+   "confidence": "curated-verified"
+  }
+ ]
+}

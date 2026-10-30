@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "polity_id": "eu-england-and-ireland",
+ "label": "Kingdom of England (and Ireland)",
+ "start": 1558,
+ "end": 1707,
+ "records": [
+  {
+   "name": "Elizabeth I",
+   "title": "Monarch of England and Ireland",
+   "start": 1558,
+   "end": 1603,
+   "article": "https://en.wikipedia.org/wiki/Elizabeth_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Elizabeth_I",
+   "polity_id": "eu-england-and-ireland"
+  },
+  {
+   "name": "James I",
+   "title": "Monarch of England and Ireland",
+   "start": 1603,
+   "end": 1625,
+   "article": "https://en.wikipedia.org/wiki/James_VI_and_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/James_VI_and_I",
+   "polity_id": "eu-england-and-ireland"
+  },
+  {
+   "name": "Charles I",
+   "title": "Monarch of England and Ireland",
+   "start": 1625,
+   "end": 1649,
+   "article": "https://en.wikipedia.org/wiki/Charles_I_of_England",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_I_of_England",
+   "polity_id": "eu-england-and-ireland"
+  },
+  {
+   "name": "Charles II",
+   "title": "Monarch of England and Ireland",
+   "start": 1660,
+   "end": 1685,
+   "article": "https://en.wikipedia.org/wiki/Charles_II_of_England",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_II_of_England",
+   "polity_id": "eu-england-and-ireland"
+  },
+  {
+   "name": "James II",
+   "title": "Monarch of England and Ireland",
+   "start": 1685,
+   "end": 1688,
+   "article": "https://en.wikipedia.org/wiki/James_II_of_England",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/James_II_of_England",
+   "polity_id": "eu-england-and-ireland"
+  },
+  {
+   "name": "William III and Mary II",
+   "title": "Monarch of England and Ireland",
+   "start": 1689,
+   "end": 1702,
+   "article": "https://en.wikipedia.org/wiki/William_III_of_England",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/William_III_of_England",
+   "polity_id": "eu-england-and-ireland"
+  },
+  {
+   "name": "Anne",
+   "title": "Monarch of England and Ireland",
+   "start": 1702,
+   "end": 1707,
+   "article": "https://en.wikipedia.org/wiki/Anne%2C_Queen_of_Great_Britain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+   "source_name": "Wikipedia: List of English monarchs",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Anne%2C_Queen_of_Great_Britain",
+   "polity_id": "eu-england-and-ireland"
+  }
+ ]
+}
