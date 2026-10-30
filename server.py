@@ -40,6 +40,14 @@ def card(name,year=0):
         if c.get('found') or time.time()-os.path.getmtime(cp)<3600:return c
         cp=os.path.join(CACHE,'wiki2',slug(name)+'.json')
     s=summary(name)
+    if not s or s.get('type')!='standard' or card_guard.BAD_DESC.search(s.get('description') or ''):
+        # disambiguation or wrong kind of page: try the polity/people/culture forms of the name before free-text search
+        base=name.strip()
+        s=None
+        for v in [] if '(' in name else (base+' dynasty',base+' Empire','Kingdom of '+base,base+' people',base+' peoples',base+' culture',base+' state',base):
+            if not base.strip() or v==name:continue
+            x=summary(v)
+            if x and x.get('type')=='standard' and not card_guard.BAD_DESC.search(x.get('description') or ''):s=x;break
     if not s or s.get('type')!='standard':
         try:
             h=get('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=1&srsearch='+urllib.parse.quote(name))['query']['search']
