@@ -1,0 +1,47 @@
+{
+ "https://en.wikipedia.org/wiki/Mohammad-Ali_Khan_Zand": {
+  "src": "portraits/6b28c647746a.png",
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Lion_and_Sun_Emblem_of_Persia.svg",
+  "file": "File:Lion and Sun Emblem of Persia.svg",
+  "via": "Wikidata P94",
+  "artist": "Sodacan",
+  "license": "CC BY-SA 3.0",
+  "what": "Imperial Emblem of Persia (Pahlavi Dynasty) (Gold)"
+ },
+ "https://en.wikipedia.org/wiki/Abol-Fath_Khan_Zand": {
+  "src": "portraits/e8d38cbf5da4.png",
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Lion_and_Sun_Emblem_of_Persia.svg",
+  "file": "File:Lion and Sun Emblem of Persia.svg",
+  "via": "Wikidata P94",
+  "artist": "Sodacan",
+  "license": "CC BY-SA 3.0",
+  "what": "Imperial Emblem of Persia (Pahlavi Dynasty) (Gold)"
+ },
+ "https://en.wikipedia.org/wiki/Peroz_II": {
+  "src": "portraits/e8de3dd03572.jpg",
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Dinar_of_Peroz_II_LACMA_M.77.56.22_(2_of_2).jpg",
+  "file": "File:Dinar of Peroz II LACMA M.77.56.22 (2 of 2).jpg",
+  "via": "Wikidata P18",
+  "artist": "",
+  "license": "Public domain",
+  "what": "India, circa 325-330 Tools and Equipment; coins Gold Gift of Dr. and Mrs. A. J. Montanari (M.77.56.22) South and Southeast Asian Art"
+ },
+ "https://en.wikipedia.org/wiki/Tughril_II": {
+  "src": "portraits/ecca61d74441.jpg",
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Possible_depiction_of_Tughril_Beg_II._Decorated_bowl._Late_12th_century,_Kashan,_Iran_(Asian_Civilisations_Museum,_2011-01938).jpg",
+  "file": "File:Possible depiction of Tughril Beg II. Decorated bowl. Late 12th century, Kashan, Iran (Asian Civilisations Museum, 2011-01938).jpg",
+  "via": "Wikidata P18",
+  "artist": "Jesse",
+  "license": "CC BY-SA 4.0",
+  "what": "Possible depiction of Tughril Beg II. Decorated bowl. Late 12th century, Kashan, Iran (Asian Civilisations Museum, 2011-01938) \"Of rounded form on short foot, the interior turquoise ground painted wit"
+ },
+ "https://en.wikipedia.org/wiki/Pir_Muhammad_%28son_of_Jahangir%29": {
+  "src": "portraits/7eb9ebd3f71a.jpg",
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Pir_Muhammad_b._Jahangir,_in_Timur_Feasts_at_the_Occasion_of_the_Marriage_of_His_Grandsons._Habib_al-siyar,_1579-1580_(Arthur_M._Sackler_Gallery,_S86.0047).jpg",
+  "file": "File:Pir Muhammad b. Jahangir, in Timur Feasts at the Occasion of the Marriage of His Grandsons. Habib al-siyar, 1579-1580 (Arthur M. Sackler Gallery, S86.0047).jpg",
+  "via": "Wikidata P18",
+  "artist": "Habib al-siyar, Volume 3 of Ghiyathuddin b. Humamuddin Muhammad Khwandamir made for Mirza Abu-Talib b. Mirza Ala'uddawla",
+  "license": "Public domain",
+  "what": "Timur Feasts at the Occasion of the Marriage of His Grandsons. Habib al-siyar, 1579-1580 (Vever Collection, S86.004). \"In 1404, shortly before his death, Timur decided to hold a quriltay (festive gath"
+ }
+}
