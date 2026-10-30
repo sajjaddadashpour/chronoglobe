@@ -263,5 +263,29 @@
    "name": "Trucial States",
    "source": "https://en.wikipedia.org/wiki/Trucial_States"
   }
+ ],
+ "British Protectorate": [
+  {
+   "from": 1900,
+   "to": 1930,
+   "name": "Muscat and Oman",
+   "source": "https://en.wikipedia.org/wiki/Muscat_and_Oman"
+  }
+ ],
+ "Oman": [
+  {
+   "from": 1820,
+   "to": 1970,
+   "name": "Muscat and Oman",
+   "source": "https://en.wikipedia.org/wiki/Muscat_and_Oman"
+  }
+ ],
+ "Yemen (UK)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Aden Colony and Protectorate",
+   "source": "https://en.wikipedia.org/wiki/Aden_Protectorate"
+  }
  ]
 }

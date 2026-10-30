@@ -83,7 +83,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const g=Globe({rendererConfig:{antialias:true,logarithmicDepthBuffer:true}})(document.getElementById('globe'))
  .globeImageUrl('img/earth-blue-marble.jpg').bumpImageUrl('img/earth-topology.png').backgroundImageUrl('img/night-sky.png')
  .showAtmosphere(true).atmosphereColor('#7fb2ff').atmosphereAltitude(0.18)
- .polygonCapColor(d=>d.properties.CULTURE?`rgba(232,194,122,${d===hov?0.28:0.14})`:d.properties.DISPUTED?`hsla(0,0%,72%,${d===hov?0.5:0.3})`:d.properties.NAME?`hsla(${hue(d.properties.NAME)},70%,55%,${d===hov?0.55:0.32})`:'rgba(0,0,0,0)')
+ .polygonCapColor(d=>d.properties.CULTURE?`rgba(232,194,122,${d===hov?0.28:0.14})`:d.properties.DISPUTED?`hsla(0,0%,72%,${d===hov?0.5:0.3})`:d.properties.NAME?`hsla(${hue(d.properties.NAME)},70%,55%,${d.properties.GULF_ISLAND?(d===hov?0.95:0.8):d===hov?0.55:0.32})`:'rgba(0,0,0,0)')
  .polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(d=>d.properties.CULTURE?'rgba(232,194,122,0.5)':'rgba(255,244,214,0.85)').polygonAltitude(0.004)
  .polygonLabel(d=>`<div style="background:#000c;padding:4px 8px;border-radius:4px"><b>${esc(dn(d.properties.NAME)||'(unnamed)')}</b>${d.properties.CULTURE?`<div style="font-size:11px;opacity:.8">cultural zone, approximate (not a state)</div>`:''}${d.properties.DISPUTED?`<div style="font-size:11px;opacity:.8">disputed: ${esc(d.properties.DISPUTED)}</div>`:''}</div>`)
  .onPolygonHover(h=>{hov=h;g.polygonCapColor(g.polygonCapColor())})

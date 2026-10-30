@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "muscat-oman",
+ "label": "Sultanate of Muscat and Oman",
+ "records": [
+  {
+   "name": "Muscat",
+   "start": 1820,
+   "end": 1970,
+   "source_url": "https://en.wikipedia.org/wiki/Muscat_and_Oman",
+   "source_name": "Wikipedia: Muscat and Oman",
+   "confidence": "curated-verified"
+  }
+ ]
+}

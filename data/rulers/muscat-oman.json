@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "polity_id": "muscat-oman",
+ "label": "Sultanate of Muscat and Oman",
+ "start": 1820,
+ "end": 1970,
+ "records": [
+  {
+   "name": "Said bin Sultan",
+   "title": "Sultan of Muscat and Oman",
+   "start": 1806,
+   "end": 1856,
+   "article": "https://en.wikipedia.org/wiki/Said_bin_Sultan",
+   "source_url": "https://en.wikipedia.org/wiki/Sultan_of_Oman",
+   "source_name": "Wikipedia: Sultan of Oman",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Said_bin_Sultan",
+   "polity_id": "muscat-oman"
+  },
+  {
+   "name": "Thuwaini bin Said",
+   "title": "Sultan of Muscat and Oman",
+   "start": 1856,
+   "end": 1866,
+   "article": "https://en.wikipedia.org/wiki/Thuwaini_bin_Said",
+   "source_url": "https://en.wikipedia.org/wiki/Sultan_of_Oman",
+   "source_name": "Wikipedia: Sultan of Oman",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Thuwaini_bin_Said",
+   "polity_id": "muscat-oman"
+  },
+  {
+   "name": "Turki bin Said",
+   "title": "Sultan of Muscat and Oman",
+   "start": 1871,
+   "end": 1888,
+   "article": "https://en.wikipedia.org/wiki/Turki_bin_Said",
+   "source_url": "https://en.wikipedia.org/wiki/Sultan_of_Oman",
+   "source_name": "Wikipedia: Sultan of Oman",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Turki_bin_Said",
+   "polity_id": "muscat-oman"
+  },
+  {
+   "name": "Taimur bin Feisal",
+   "title": "Sultan of Muscat and Oman",
+   "start": 1913,
+   "end": 1932,
+   "article": "https://en.wikipedia.org/wiki/Taimur_bin_Feisal",
+   "source_url": "https://en.wikipedia.org/wiki/Sultan_of_Oman",
+   "source_name": "Wikipedia: Sultan of Oman",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Taimur_bin_Feisal",
+   "polity_id": "muscat-oman"
+  },
+  {
+   "name": "Said bin Taimur",
+   "title": "Sultan of Muscat and Oman",
+   "start": 1932,
+   "end": 1970,
+   "article": "https://en.wikipedia.org/wiki/Said_bin_Taimur",
+   "source_url": "https://en.wikipedia.org/wiki/Sultan_of_Oman",
+   "source_name": "Wikipedia: Sultan of Oman",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Said_bin_Taimur",
+   "polity_id": "muscat-oman"
+  }
+ ]
+}

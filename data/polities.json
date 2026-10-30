@@ -7585,6 +7585,110 @@
    "article": "Kingdom_of_Ormus",
    "government": "Island trading kingdom at Hormuz, a Portuguese vassal from 1507/1515 until Safavid Persia and the English East India Company took Hormuz in 1622.",
    "sources": []
+  },
+  {
+   "id": "muscat-oman",
+   "label": "Sultanate of Muscat and Oman",
+   "start": 1820,
+   "end": 1970,
+   "article": "Muscat_and_Oman",
+   "capitals_manual": [
+    {
+     "name": "Muscat",
+     "start": 1820,
+     "end": 1970,
+     "page": "Muscat_and_Oman"
+    }
+   ],
+   "government": "Independent sultanate ruled by the Al Said dynasty, under strong British influence through treaties (1798 onward) but never part of British India. Renamed the Sultanate of Oman in 1970.",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sultan of Muscat and Oman",
+     "records": [
+      {
+       "name": "Said bin Sultan",
+       "page": "Said_bin_Sultan",
+       "start": 1806,
+       "end": 1856,
+       "title": "Sultan of Muscat and Oman",
+       "verify": "Sultan_of_Oman",
+       "verify_also": "Said_bin_Sultan"
+      },
+      {
+       "name": "Thuwaini bin Said",
+       "page": "Thuwaini_bin_Said",
+       "start": 1856,
+       "end": 1866,
+       "title": "Sultan of Muscat and Oman",
+       "verify": "Sultan_of_Oman",
+       "verify_also": "Thuwaini_bin_Said"
+      },
+      {
+       "name": "Turki bin Said",
+       "page": "Turki_bin_Said",
+       "start": 1871,
+       "end": 1888,
+       "title": "Sultan of Muscat and Oman",
+       "verify": "Sultan_of_Oman",
+       "verify_also": "Turki_bin_Said"
+      },
+      {
+       "name": "Faisal bin Turki",
+       "page": "Faisal_bin_Turki",
+       "start": 1888,
+       "end": 1913,
+       "title": "Sultan of Muscat and Oman",
+       "verify": "Sultan_of_Oman",
+       "verify_also": "Faisal_bin_Turki"
+      },
+      {
+       "name": "Taimur bin Feisal",
+       "page": "Taimur_bin_Feisal",
+       "start": 1913,
+       "end": 1932,
+       "title": "Sultan of Muscat and Oman",
+       "verify": "Sultan_of_Oman",
+       "verify_also": "Taimur_bin_Feisal"
+      },
+      {
+       "name": "Said bin Taimur",
+       "page": "Said_bin_Taimur",
+       "start": 1932,
+       "end": 1970,
+       "title": "Sultan of Muscat and Oman",
+       "verify": "Sultan_of_Oman",
+       "verify_also": "Said_bin_Taimur"
+      },
+      {
+       "name": "Qaboos bin Said",
+       "page": "Qaboos_bin_Said",
+       "start": 1970,
+       "end": 2020,
+       "title": "Sultan of Muscat and Oman",
+       "verify": "Sultan_of_Oman",
+       "verify_also": "Qaboos_bin_Said"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aden-british",
+   "label": "Aden Colony and Protectorate",
+   "start": 1839,
+   "end": 1967,
+   "article": "Aden_Protectorate",
+   "capitals_manual": [
+    {
+     "name": "Aden",
+     "start": 1839,
+     "end": 1967,
+     "page": "Colony_of_Aden"
+    }
+   ],
+   "government": "Aden was taken by Britain in 1839 and governed from British India until 1937, when it became the Crown colony of Aden; the hinterland sheikhdoms formed the Aden Protectorate. Independent as South Yemen in 1967.",
+   "sources": []
   }
  ],
  "snapshots": {
@@ -7929,6 +8033,7 @@
    "c-yemen"
   ],
   "Oman": [
+   "muscat-oman",
    "c-oman"
   ],
   "Burma": [
@@ -8304,6 +8409,18 @@
   ],
   "Kingdom of Ormus": [
    "kingdom-ormus"
+  ],
+  "Muscat and Oman": [
+   "muscat-oman"
+  ],
+  "Oman (British Raj)": [
+   "muscat-oman"
+  ],
+  "British Protectorate": [
+   "muscat-oman"
+  ],
+  "Yemen (UK)": [
+   "aden-british"
   ]
  },
  "lineages": {

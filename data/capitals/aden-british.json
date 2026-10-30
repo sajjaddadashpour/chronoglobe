@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "aden-british",
+ "label": "Aden Colony and Protectorate",
+ "records": [
+  {
+   "name": "Aden",
+   "start": 1839,
+   "end": 1967,
+   "source_url": "https://en.wikipedia.org/wiki/Colony_of_Aden",
+   "source_name": "Wikipedia: Colony of Aden",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -138,6 +138,9 @@ def for_year(qid,y,title=''):
     return res
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k):super().__init__(*a,directory=PUB,**k)
+    def end_headers(s):
+        if not s.path.startswith('/api/'):s.send_header('Cache-Control','no-cache')  # revalidate data/*.geojson etc. so users get fresh maps
+        super().end_headers()
     def j(s,c,o):b=json.dumps(o).encode();s.send_response(c);s.send_header('Content-Type','application/json');s.send_header('Content-Length',len(b));s.end_headers();s.wfile.write(b)
     def do_GET(s):
         if s.path=='/healthz':return s.j(200,{'ok':True,'sites':os.path.exists(os.path.join(PUB,'data','sites.json'))})
