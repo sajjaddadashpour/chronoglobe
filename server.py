@@ -102,6 +102,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k):super().__init__(*a,directory=PUB,**k)
     def j(s,c,o):b=json.dumps(o).encode();s.send_response(c);s.send_header('Content-Type','application/json');s.send_header('Content-Length',len(b));s.end_headers();s.wfile.write(b)
     def do_GET(s):
+        if s.path=='/healthz':return s.j(200,{'ok':True,'sites':os.path.exists(os.path.join(PUB,'data','sites.json'))})
         if s.path.startswith('/api/card'):
             q=urllib.parse.parse_qs(urllib.parse.urlparse(s.path).query);n=(q.get('name') or [''])[0][:120]
             if not n:return s.j(400,{'error':'name required'})

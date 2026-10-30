@@ -59,7 +59,7 @@ const g=Globe({rendererConfig:{antialias:true,logarithmicDepthBuffer:true}})(doc
  .onPolygonHover(h=>{hov=h;g.polygonCapColor(g.polygonCapColor())})
  .onPolygonClick(d=>d.properties.NAME&&openCard(d.properties.NAME))
  .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01)
- .htmlElement(l=>{if(l.kind)return mk(l);const e=document.createElement('div');e.className='lbl';e.textContent=dn(l.name);e.style.fontSize=(9+l.size*9)+'px';e.onclick=()=>openCard(l.name);return e})
+ .htmlElement(l=>{if(l.kind)return mk(l);const e=document.createElement('div');e.className='lbl';e.textContent=dn(l.name);e.style.fontSize=(9+l.size*9)+'px';e.onclick=()=>openCard(l.name);l.__el=e;return e})
  .htmlElementVisibilityModifier((el,v)=>{el.style.opacity=v?1:0;el.style.pointerEvents=v?'auto':'none'});
 let hov=null;
 
@@ -93,15 +93,24 @@ function nearest(y){let b=0;idx.forEach((e,i)=>{if(Math.abs(e.year-y)<Math.abs(i
 let exactYear=null;function jump(y){if(!isNaN(y)){exactYear=y;siteYear=y;load(nearest(y))}}
 function mk(m){const e=document.createElement('div');e.className='mk '+m.kind+(m.ruin?' ruin':'');
  e.innerHTML=`<span class="dot"></span><span class="t">${esc(m.name)}</span>`;e.title=m.kind==='site'?(m.ruin?'ruins · ':'')+'archaeological site':'homeland (approx.)';
- e.onclick=ev=>{ev.stopPropagation();m.kind==='site'?siteCard(m.s):openCard(m.name)};return e}
+ e.onclick=ev=>{ev.stopPropagation();m.kind==='site'?siteCard(m.s):openCard(m.name)};m.__el=e;return e}
 function refresh(){const Y=siteYear;const ms=[];
  for(const s of SITES){if(Y>=s.start&&Y<=s.end)ms.push({kind:'site',name:s.title,lat:s.lat,lng:s.lng,s});
    else if(Y>s.end&&document.getElementById('ruins').checked)ms.push({kind:'site',ruin:true,name:s.title,lat:s.lat,lng:s.lng,s})}
  if(document.getElementById('natl').checked){const shown=new Set(lastLabels.map(l=>NAT.alias[l.name]||l.name));
    for(const n of NAT.nations)if(!shown.has(n.title)&&Y>=(n.from??1000)&&Y<=(n.to??99999))ms.push({kind:'nat',name:n.title,lat:n.lat,lng:n.lng})}
- g.htmlElementsData([...lastLabels.slice(0,budget()),...ms])}
+ curMs=ms;g.htmlElementsData([...lastLabels.slice(0,budget()),...ms]);schedLayout()}
+let curMs=[],lq=false;
+function schedLayout(){if(lq)return;lq=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{lq=false;layout()}))}
+function layout(){const pov=g.pointOfView(),placed=[];const LIMB=pov.altitude>1.5?62:pov.altitude>0.8?50:38;
+ const items=[...lastLabels.slice(0,budget()),...curMs.filter(m=>m.kind==='nat'||!m.ruin)];
+ for(const l of items){const el=l.__el;if(!el)continue;const far=ang(pov,l)>LIMB;let ok=!far;
+  if(ok){const c=g.getScreenCoords(l.lat,l.lng,0.01),w=el.offsetWidth||40,h=el.offsetHeight||14,isL=!l.kind;
+   const r=isL?{x0:c.x-w/2,x1:c.x+w/2,y0:c.y-h/2,y1:c.y+h/2}:{x0:c.x-5,x1:c.x-5+w,y0:c.y-5,y1:c.y-5+h};
+   ok=!placed.some(p=>r.x0<p.x1+3&&r.x1>p.x0-3&&r.y0<p.y1+1&&r.y1>p.y0-1);if(ok)placed.push(r)}
+  el.style.visibility=ok?'':'hidden'}}
 function budget(){const a=g.pointOfView().altitude;return a>2.2?40:a>1.6?60:a>1.0?90:110}
-let lastB=0;g.onZoom(()=>{const b=budget(),far=g.pointOfView().altitude>1.5;document.body.classList.toggle('far',far);if(b!==lastB){lastB=b;refresh()}});
+let lastB=0;g.onZoom(()=>{schedLayout();const b=budget(),far=g.pointOfView().altitude>1.5;document.body.classList.toggle('far',far);if(b!==lastB){lastB=b;refresh()}});
 function timeline(title){const n=NAT.nations.find(n=>n.title===title);if(!n)return '';
  return `<div class="tl"><b>Timeline</b> <span class="fine">(well-documented events; dates per Wikipedia)</span><ul>${n.events.map(e=>`<li><b>${e[0]<0?-e[0]+' BC':e[0]}</b> ${esc(e[1])} <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(e[2].replace(/ /g,'_'))}" target="_blank">[src]</a></li>`).join('')}</ul></div>`}
 async function siteCard(s){const el=document.getElementById('card');el.style.display='block';el.innerHTML='<div class="b">loading…</div>';

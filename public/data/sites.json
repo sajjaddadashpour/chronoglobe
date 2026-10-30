@@ -9,7 +9,8 @@
 "approx": true,
 "img": "کاخ سوخته شهر سوحته.jpg",
 "url": "https://en.wikipedia.org/wiki/Shahr-e_Sukhteh",
-"desc": "Archaeological site in Sistan and Baluchistan Province, Iran"
+"desc": "Archaeological site in Sistan and Baluchistan Province, Iran",
+"curated": "Shahr-e Sukhteh"
 },
 {
 "title": "Jiroft culture",
@@ -21,7 +22,8 @@
 "approx": true,
 "img": "شهر قدیم جیرفت 2.jpg",
 "url": "https://en.wikipedia.org/wiki/Jiroft_culture",
-"desc": "Proposed early Bronze Age culture in Iran"
+"desc": "Proposed early Bronze Age culture in Iran",
+"curated": "Jiroft culture"
 },
 {
 "title": "Konar Sandal",
@@ -33,7 +35,8 @@
 "approx": true,
 "img": "تپه کنار صندل جنوبی.jpg",
 "url": "https://en.wikipedia.org/wiki/Konar_Sandal",
-"desc": "Archaeological site situated in Kermān Province, Iran"
+"desc": "Archaeological site situated in Kermān Province, Iran",
+"curated": "Konar Sandal"
 },
 {
 "title": "Susa",
@@ -45,7 +48,8 @@
 "approx": true,
 "img": "The Apadana, a large hypostyle room of 36 columns in the Palace of Darius, Susa, capital of Elam and of the Achaemenid Empire, Iran (46950284624).jpg",
 "url": "https://en.wikipedia.org/wiki/Susa",
-"desc": "Ancient city in Iran"
+"desc": "Ancient city in Iran",
+"curated": "Susa"
 },
 {
 "title": "Tepe Sialk",
@@ -57,7 +61,8 @@
 "approx": true,
 "img": "Sialk slide.jpg",
 "url": "https://en.wikipedia.org/wiki/Tepe_Sialk",
-"desc": "Archaeological site in Kashan, Isfahan province, Iran"
+"desc": "Archaeological site in Kashan, Isfahan province, Iran",
+"curated": "Tepe Sialk"
 },
 {
 "title": "Chogha Zanbil",
@@ -69,7 +74,8 @@
 "approx": true,
 "img": "Choghazanbil2.jpg",
 "url": "https://en.wikipedia.org/wiki/Chogha_Zanbil",
-"desc": "Ancient Elamite complex in Khuzestan Province, Iran"
+"desc": "Ancient Elamite complex in Khuzestan Province, Iran",
+"curated": "Chogha Zanbil"
 },
 {
 "title": "Persepolis",
@@ -81,7 +87,8 @@
 "approx": true,
 "img": "Gate of All Nations, Persepolis.jpg",
 "url": "https://en.wikipedia.org/wiki/Persepolis",
-"desc": "Ceremonial capital of the Achaemenid Empire"
+"desc": "Ceremonial capital of the Achaemenid Empire",
+"curated": "Persepolis"
 },
 {
 "title": "Pasargadae",
@@ -93,7 +100,8 @@
 "approx": true,
 "img": "Pasargadae, Marv Dasht, near Shiraz - 4-8-2013.jpg",
 "url": "https://en.wikipedia.org/wiki/Pasargadae",
-"desc": "Archaeological site in Fars province, Iran"
+"desc": "Archaeological site in Fars province, Iran",
+"curated": "Pasargadae"
 },
 {
 "title": "Ganj Dareh",
@@ -105,7 +113,8 @@
 "approx": true,
 "img": "Ganj Dareh site.jpg",
 "url": "https://en.wikipedia.org/wiki/Ganj_Dareh",
-"desc": "Iranian settlement, 8200-7600 BCE"
+"desc": "Iranian settlement, 8200-7600 BCE",
+"curated": "Ganj Dareh"
 },
 {
 "title": "Chogha Mish",
@@ -117,7 +126,8 @@
 "approx": true,
 "img": "Choghamish.jpg",
 "url": "https://en.wikipedia.org/wiki/Chogha_Mish",
-"desc": "Archaeological site in Iran"
+"desc": "Archaeological site in Iran",
+"curated": "Chogha Mish"
 },
 {
 "title": "Tepe Yahya",
@@ -129,7 +139,8 @@
 "approx": true,
 "img": "Placa de piedra con águila grabada - MARQ.jpg",
 "url": "https://en.wikipedia.org/wiki/Tepe_Yahya",
-"desc": "Bronze Age archaeological site in Iran"
+"desc": "Bronze Age archaeological site in Iran",
+"curated": "Tepe Yahya"
 },
 {
 "title": "Godin Tepe",
@@ -141,7 +152,8 @@
 "approx": true,
 "img": null,
 "url": "https://en.wikipedia.org/wiki/Godin_Tepe",
-"desc": "Archaeological site in Iran"
+"desc": "Archaeological site in Iran",
+"curated": "Godin Tepe"
 },
 {
 "title": "Teppe Hasanlu",
@@ -153,7 +165,8 @@
 "approx": true,
 "img": "Iran bastan - 25.jpg",
 "url": "https://en.wikipedia.org/wiki/Teppe_Hasanlu",
-"desc": "Archaeological site in Iran"
+"desc": "Archaeological site in Iran",
+"curated": "Teppe Hasanlu"
 },
 {
 "title": "Arg-e Bam",
@@ -165,7 +178,8 @@
 "approx": true,
 "img": "Arge Bam Arad edit.jpg",
 "url": "https://en.wikipedia.org/wiki/Arg-e_Bam",
-"desc": "Ancient fortress and largest adobe building in the world, Iran"
+"desc": "Ancient fortress and largest adobe building in the world, Iran",
+"curated": "Bam Citadel"
 },
 {
 "title": "Göbekli Tepe",
@@ -177,7 +191,8 @@
 "approx": true,
 "img": "Göbekli Tepe, Urfa.jpg",
 "url": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe",
-"desc": "Neolithic archaeological site in Turkey"
+"desc": "Neolithic archaeological site in Turkey",
+"curated": "Göbekli Tepe"
 },
 {
 "title": "Çatalhöyük",
@@ -189,7 +204,8 @@
 "approx": true,
 "img": "CatalHoyukSouthArea.JPG",
 "url": "https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk",
-"desc": "Archaeological site in Turkey"
+"desc": "Archaeological site in Turkey",
+"curated": "Çatalhöyük"
 },
 {
 "title": "Jericho",
@@ -201,7 +217,8 @@
 "approx": true,
 "img": "Jerycho-panorama.jpg",
 "url": "https://en.wikipedia.org/wiki/Jericho",
-"desc": "Palestinian city in the West Bank"
+"desc": "Palestinian city in the West Bank",
+"curated": "Jericho"
 },
 {
 "title": "Ur",
@@ -213,7 +230,8 @@
 "approx": true,
 "img": "Ur-Nassiriyah.jpg",
 "url": "https://en.wikipedia.org/wiki/Ur",
-"desc": "Ancient Mesopotamian city-state"
+"desc": "Ancient Mesopotamian city-state",
+"curated": "Ur"
 },
 {
 "title": "Uruk",
@@ -225,7 +243,8 @@
 "approx": true,
 "img": "Uruk Archaeological site at Warka.jpg",
 "url": "https://en.wikipedia.org/wiki/Uruk",
-"desc": "Ancient city of Sumer and Babylonia"
+"desc": "Ancient city of Sumer and Babylonia",
+"curated": "Uruk"
 },
 {
 "title": "Eridu",
@@ -237,7 +256,8 @@
 "approx": true,
 "img": null,
 "url": "https://en.wikipedia.org/wiki/Eridu",
-"desc": "Archaeological site in Iraq"
+"desc": "Archaeological site in Iraq",
+"curated": "Eridu"
 },
 {
 "title": "Babylon",
@@ -249,7 +269,8 @@
 "approx": true,
 "img": "DSC 0658-Recovered.jpg",
 "url": "https://en.wikipedia.org/wiki/Babylon",
-"desc": "Ancient Mesopotamian city in Iraq"
+"desc": "Ancient Mesopotamian city in Iraq",
+"curated": "Babylon"
 },
 {
 "title": "Nineveh",
@@ -261,7 +282,8 @@
 "approx": true,
 "img": "Nineveh mashki gate from west.JPG",
 "url": "https://en.wikipedia.org/wiki/Nineveh",
-"desc": "Ancient Assyrian city"
+"desc": "Ancient Assyrian city",
+"curated": "Nineveh"
 },
 {
 "title": "Troy",
@@ -273,7 +295,8 @@
 "approx": true,
 "img": "Troy1.jpg",
 "url": "https://en.wikipedia.org/wiki/Troy",
-"desc": "Ancient city in northwest Asia Minor"
+"desc": "Ancient city in northwest Asia Minor",
+"curated": "Troy"
 },
 {
 "title": "Hattusa",
@@ -285,7 +308,8 @@
 "approx": true,
 "img": "Lion Gate, Hattusa 13 (cropped).jpg",
 "url": "https://en.wikipedia.org/wiki/Hattusa",
-"desc": "Capital of the Hittite Empire"
+"desc": "Capital of the Hittite Empire",
+"curated": "Hattusa"
 },
 {
 "title": "Mari, Syria",
@@ -297,7 +321,8 @@
 "approx": true,
 "img": "Mari-Zimri Lim Palace.jpg",
 "url": "https://en.wikipedia.org/wiki/Mari%2C_Syria",
-"desc": "Ancient Sumerian and Amorite city"
+"desc": "Ancient Sumerian and Amorite city",
+"curated": "Mari, Syria"
 },
 {
 "title": "Ebla",
@@ -309,7 +334,8 @@
 "approx": true,
 "img": "Ebla.jpg",
 "url": "https://en.wikipedia.org/wiki/Ebla",
-"desc": "Ancient Syrian city"
+"desc": "Ancient Syrian city",
+"curated": "Ebla"
 },
 {
 "title": "Mohenjo-daro",
@@ -321,7 +347,8 @@
 "approx": true,
 "img": "Mohenjodaro Sindh.jpeg",
 "url": "https://en.wikipedia.org/wiki/Mohenjo-daro",
-"desc": "Archaeological site in Sindh, Pakistan"
+"desc": "Archaeological site in Sindh, Pakistan",
+"curated": "Mohenjo-daro"
 },
 {
 "title": "Harappa",
@@ -333,7 +360,8 @@
 "approx": true,
 "img": "WellAndBathingPlatforms-Harappa.jpg",
 "url": "https://en.wikipedia.org/wiki/Harappa",
-"desc": "Archaeological site in Punjab, Pakistan"
+"desc": "Archaeological site in Punjab, Pakistan",
+"curated": "Harappa"
 },
 {
 "title": "Mehrgarh",
@@ -345,7 +373,8 @@
 "approx": true,
 "img": "Mehrgarh pakistan rel96.JPG",
 "url": "https://en.wikipedia.org/wiki/Mehrgarh",
-"desc": "Neolithic archaeological site in Balochistan, Pakistan"
+"desc": "Neolithic archaeological site in Balochistan, Pakistan",
+"curated": "Mehrgarh"
 },
 {
 "title": "Dholavira",
@@ -357,7 +386,8 @@
 "approx": true,
 "img": "Dholavira gujarat.jpg",
 "url": "https://en.wikipedia.org/wiki/Dholavira",
-"desc": "Indus Valley Civilisation site in Gujarat, India"
+"desc": "Indus Valley Civilisation site in Gujarat, India",
+"curated": "Dholavira"
 },
 {
 "title": "Lothal",
@@ -369,7 +399,8 @@
 "approx": true,
 "img": "Archeological Remains at the Lower Town of Lothal.jpg",
 "url": "https://en.wikipedia.org/wiki/Lothal",
-"desc": "Prominent city of the ancient Indus valley civilization (present-day Gujarat, India)"
+"desc": "Prominent city of the ancient Indus valley civilization (present-day Gujarat, India)",
+"curated": "Lothal"
 },
 {
 "title": "Caral",
@@ -381,7 +412,8 @@
 "approx": true,
 "img": "PeruCaral01.jpg",
 "url": "https://en.wikipedia.org/wiki/Caral",
-"desc": "Archaeological site in Peru"
+"desc": "Archaeological site in Peru",
+"curated": "Caral"
 },
 {
 "title": "Chavín de Huántar",
@@ -393,7 +425,8 @@
 "approx": true,
 "img": "Chavin - Août 2007.jpg",
 "url": "https://en.wikipedia.org/wiki/Chav%C3%ADn_de_Hu%C3%A1ntar",
-"desc": "Archaeological site in Peru"
+"desc": "Archaeological site in Peru",
+"curated": "Chavín de Huántar"
 },
 {
 "title": "Teotihuacan",
@@ -405,7 +438,8 @@
 "approx": true,
 "img": "ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg",
 "url": "https://en.wikipedia.org/wiki/Teotihuacan",
-"desc": "Ancient Mesoamerican city"
+"desc": "Ancient Mesoamerican city",
+"curated": "Teotihuacan"
 },
 {
 "title": "Monte Albán",
@@ -417,7 +451,8 @@
 "approx": true,
 "img": "Monte Albán archeological site, Oaxaca.jpg",
 "url": "https://en.wikipedia.org/wiki/Monte_Alb%C3%A1n",
-"desc": "Pre-Columbian archaeological site in Mexico"
+"desc": "Pre-Columbian archaeological site in Mexico",
+"curated": "Monte Albán"
 },
 {
 "title": "Tikal",
@@ -429,7 +464,8 @@
 "approx": true,
 "img": "Tikal 3.jpg",
 "url": "https://en.wikipedia.org/wiki/Tikal",
-"desc": "Ruins of major ancient Maya city"
+"desc": "Ruins of major ancient Maya city",
+"curated": "Tikal"
 },
 {
 "title": "Chichen Itza",
@@ -441,7 +477,8 @@
 "approx": true,
 "img": "Chichen Itza 3.jpg",
 "url": "https://en.wikipedia.org/wiki/Chichen_Itza",
-"desc": "Pre-Columbian Maya city in Mexico"
+"desc": "Pre-Columbian Maya city in Mexico",
+"curated": "Chichen Itza"
 },
 {
 "title": "Cahokia",
@@ -453,7 +490,8 @@
 "approx": true,
 "img": "Monks Mound in July.JPG",
 "url": "https://en.wikipedia.org/wiki/Cahokia",
-"desc": "Archaeological site in southwestern Illinois, US"
+"desc": "Archaeological site in southwestern Illinois, US",
+"curated": "Cahokia"
 },
 {
 "title": "Mesa Verde National Park",
@@ -465,7 +503,8 @@
 "approx": true,
 "img": "Mesa Verde.jpg",
 "url": "https://en.wikipedia.org/wiki/Mesa_Verde_National_Park",
-"desc": "U.S. national park in Colorado"
+"desc": "U.S. national park in Colorado",
+"curated": "Mesa Verde National Park"
 },
 {
 "title": "Machu Picchu",
@@ -477,7 +516,8 @@
 "approx": true,
 "img": "80 - Machu Picchu - Juin 2009 - edit.jpg",
 "url": "https://en.wikipedia.org/wiki/Machu_Picchu",
-"desc": "15th-century Inca citadel in Peru"
+"desc": "15th-century Inca citadel in Peru",
+"curated": "Machu Picchu"
 },
 {
 "title": "Tiwanaku",
@@ -489,7 +529,8 @@
 "approx": true,
 "img": "Zonnepoort tiwanaku.jpg",
 "url": "https://en.wikipedia.org/wiki/Tiwanaku",
-"desc": "Archaeological site in Bolivia"
+"desc": "Archaeological site in Bolivia",
+"curated": "Tiwanaku"
 },
 {
 "title": "Skara Brae",
@@ -501,7 +542,8 @@
 "approx": true,
 "img": "Orkney Skara Brae.jpg",
 "url": "https://en.wikipedia.org/wiki/Skara_Brae",
-"desc": "Neolithic archaeological site in Scotland"
+"desc": "Neolithic archaeological site in Scotland",
+"curated": "Skara Brae"
 },
 {
 "title": "Stonehenge",
@@ -513,7 +555,8 @@
 "approx": true,
 "img": "Stonehenge Total.jpg",
 "url": "https://en.wikipedia.org/wiki/Stonehenge",
-"desc": "Prehistoric monument in England"
+"desc": "Prehistoric monument in England",
+"curated": "Stonehenge"
 },
 {
 "title": "Newgrange",
@@ -525,7 +568,8 @@
 "approx": true,
 "img": "Irelands history.jpg",
 "url": "https://en.wikipedia.org/wiki/Newgrange",
-"desc": "Neolithic monument in County Meath, Ireland"
+"desc": "Neolithic monument in County Meath, Ireland",
+"curated": "Newgrange"
 },
 {
 "title": "Knossos",
@@ -537,7 +581,8 @@
 "approx": true,
 "img": "Knossos - North Portico 02.jpg",
 "url": "https://en.wikipedia.org/wiki/Knossos",
-"desc": "Archaeological site and Minoan palace complex in Heraklion, Crete"
+"desc": "Archaeological site and Minoan palace complex in Heraklion, Crete",
+"curated": "Knossos"
 },
 {
 "title": "Mycenae",
@@ -549,7 +594,8 @@
 "approx": true,
 "img": "Lions-Gate-Mycenae.jpg",
 "url": "https://en.wikipedia.org/wiki/Mycenae",
-"desc": "Archaeological site in Greece"
+"desc": "Archaeological site in Greece",
+"curated": "Mycenae"
 },
 {
 "title": "Pompeii",
@@ -561,7 +607,8 @@
 "approx": true,
 "img": "Pompeii (4873744179).jpg",
 "url": "https://en.wikipedia.org/wiki/Pompeii",
-"desc": "Ancient city near modern Naples, Italy"
+"desc": "Ancient city near modern Naples, Italy",
+"curated": "Pompeii"
 },
 {
 "title": "Carnac stones",
@@ -573,7 +620,8 @@
 "approx": true,
 "img": "France-Carnac-Alignement de Kermario.jpg",
 "url": "https://en.wikipedia.org/wiki/Carnac_stones",
-"desc": "Set of megalithic sites in Brittany, France"
+"desc": "Set of megalithic sites in Brittany, France",
+"curated": "Carnac stones"
 },
 {
 "title": "Jiahu",
@@ -585,7 +633,8 @@
 "approx": true,
 "img": "Neolithic bone flute.jpg",
 "url": "https://en.wikipedia.org/wiki/Jiahu",
-"desc": "Neolithic culture in China"
+"desc": "Neolithic culture in China",
+"curated": "Jiahu"
 },
 {
 "title": "Banpo",
@@ -597,7 +646,8 @@
 "approx": true,
 "img": "Banpo.jpg",
 "url": "https://en.wikipedia.org/wiki/Banpo",
-"desc": "Archaeological site in Shaanxi, China"
+"desc": "Archaeological site in Shaanxi, China",
+"curated": "Banpo"
 },
 {
 "title": "Yinxu",
@@ -609,7 +659,8 @@
 "approx": true,
 "img": "26120-Anyang (49086436522).jpg",
 "url": "https://en.wikipedia.org/wiki/Yinxu",
-"desc": "Site of the last capital of the Shang dynasty"
+"desc": "Site of the last capital of the Shang dynasty",
+"curated": "Yinxu"
 },
 {
 "title": "Erlitou culture",
@@ -621,7 +672,8 @@
 "approx": true,
 "img": "CMOC Treasures of Ancient China exhibit - bronze jue.jpg",
 "url": "https://en.wikipedia.org/wiki/Erlitou_culture",
-"desc": "Bronze Age culture in China"
+"desc": "Bronze Age culture in China",
+"curated": "Erlitou culture"
 },
 {
 "title": "Sanxingdui",
@@ -633,7 +685,8 @@
 "approx": true,
 "img": "Sichuan Ancient Cultural Relics 02.jpg",
 "url": "https://en.wikipedia.org/wiki/Sanxingdui",
-"desc": "Bronze Age culture in Sichuan, China"
+"desc": "Bronze Age culture in Sichuan, China",
+"curated": "Sanxingdui"
 },
 {
 "title": "Giza pyramid complex",
@@ -645,7 +698,8 @@
 "approx": true,
 "img": "Pyramids of the Giza Necropolis.jpg",
 "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
-"desc": "Archaeological site near Cairo, Egypt"
+"desc": "Archaeological site near Cairo, Egypt",
+"curated": "Giza pyramid complex"
 },
 {
 "title": "Amarna",
@@ -657,7 +711,8 @@
 "approx": true,
 "img": "Small aten temple.jpg",
 "url": "https://en.wikipedia.org/wiki/Amarna",
-"desc": "Akhenaten's capital of Egypt, 1346–1332 BC"
+"desc": "Akhenaten's capital of Egypt, 1346–1332 BC",
+"curated": "Amarna"
 },
 {
 "title": "Meroë",
@@ -669,7 +724,8 @@
 "approx": true,
 "img": "Sudan Meroe Pyramids 2001.JPG",
 "url": "https://en.wikipedia.org/wiki/Mero%C3%AB",
-"desc": "Ancient city along the eastern bank of the Nile River in Northern Sudan"
+"desc": "Ancient city along the eastern bank of the Nile River in Northern Sudan",
+"curated": "Meroë"
 },
 {
 "title": "Great Zimbabwe",
@@ -681,7 +737,8 @@
 "approx": true,
 "img": "Great-Zimbabwe-6.jpg",
 "url": "https://en.wikipedia.org/wiki/Great_Zimbabwe",
-"desc": "Ruins of an ancient/medieval city in southeast Zimbabwe"
+"desc": "Ruins of an ancient/medieval city in southeast Zimbabwe",
+"curated": "Great Zimbabwe"
 },
 {
 "title": "Axum",
@@ -693,7 +750,8 @@
 "approx": true,
 "img": "ET Axum asv2018-01 img34 view from hill.jpg",
 "url": "https://en.wikipedia.org/wiki/Axum",
-"desc": "Town in Tigray Region, Ethiopia"
+"desc": "Town in Tigray Region, Ethiopia",
+"curated": "Aksum"
 },
 {
 "title": "Carthage",
@@ -705,7 +763,8 @@
 "approx": true,
 "img": "Tunisie Carthage Ruines 08.JPG",
 "url": "https://en.wikipedia.org/wiki/Carthage",
-"desc": "Ancient city in Tunisia"
+"desc": "Ancient city in Tunisia",
+"curated": "Carthage"
 },
 {
 "title": "Lalibela",
@@ -717,7 +776,8 @@
 "approx": true,
 "img": "Bete Giyorgis 01.jpg",
 "url": "https://en.wikipedia.org/wiki/Lalibela",
-"desc": "Town in Amhara Region, Ethiopia"
+"desc": "Town in Amhara Region, Ethiopia",
+"curated": "Lalibela"
 },
 {
 "title": "Angkor",
@@ -729,7 +789,8 @@
 "approx": true,
 "img": "Angkor Wat W-Seite.jpg",
 "url": "https://en.wikipedia.org/wiki/Angkor",
-"desc": "Capital city of the Khmer Empire"
+"desc": "Capital city of the Khmer Empire",
+"curated": "Angkor"
 },
 {
 "title": "Ban Chiang",
@@ -741,7 +802,8 @@
 "approx": true,
 "img": "Museum für Indische Kunst Dahlem Berlin Mai 2006 056.jpg",
 "url": "https://en.wikipedia.org/wiki/Ban_Chiang",
-"desc": "Archaeological site in Udon Thani province, Thailand"
+"desc": "Archaeological site in Udon Thani province, Thailand",
+"curated": "Ban Chiang"
 },
 {
 "title": "Sannai-Maruyama Site",
@@ -753,7 +815,8 @@
 "approx": true,
 "img": "140913 Sannai-Maruyama site Aomori Japan01bs6bs6.jpg",
 "url": "https://en.wikipedia.org/wiki/Sannai-Maruyama_Site",
-"desc": "Jōmon period archaeological site and museum"
+"desc": "Jōmon period archaeological site and museum",
+"curated": "Sannai-Maruyama site"
 },
 {
 "title": "Borobudur",
@@ -765,7 +828,8 @@
 "approx": true,
 "img": "Borobudur-Nothwest-view.jpg",
 "url": "https://en.wikipedia.org/wiki/Borobudur",
-"desc": "9th-century Buddhist temple in Java, Indonesia"
+"desc": "9th-century Buddhist temple in Java, Indonesia",
+"curated": "Borobudur"
 },
 {
 "title": "Petra",
@@ -777,7 +841,8 @@
 "approx": true,
 "img": "The Treasury, Petra, Jordan5.jpg",
 "url": "https://en.wikipedia.org/wiki/Petra",
-"desc": "Ancient rock-cut historical city in Jordan"
+"desc": "Ancient rock-cut historical city in Jordan",
+"curated": "Petra"
 },
 {
 "title": "Taxila",
@@ -789,7 +854,8 @@
 "approx": true,
 "img": "Double-Headed Eagle Stupa at Sirkap 08.jpg",
 "url": "https://en.wikipedia.org/wiki/Taxila",
-"desc": "City in Punjab, Pakistan"
+"desc": "City in Punjab, Pakistan",
+"curated": "Taxila"
 },
 {
 "title": "Nan Madol",
@@ -801,7 +867,8 @@
 "approx": true,
 "img": "Nan madol.jpg",
 "url": "https://en.wikipedia.org/wiki/Nan_Madol",
-"desc": "Ruined ancient city in the Federated States of Micronesia"
+"desc": "Ruined ancient city in the Federated States of Micronesia",
+"curated": "Nan Madol"
 },
 {
 "title": "Chaco Culture National Historical Park",
@@ -813,7 +880,8 @@
 "approx": true,
 "img": "Chaco Canyon Chetro Ketl great kiva plaza NPS.jpg",
 "url": "https://en.wikipedia.org/wiki/Chaco_Culture_National_Historical_Park",
-"desc": "U.S. national park in New Mexico"
+"desc": "U.S. national park in New Mexico",
+"curated": "Chaco Culture National Historical Park"
 },
 {
 "title": "Poverty Point",
@@ -825,7 +893,8 @@
 "approx": true,
 "img": "PovertyPoint.jpg",
 "url": "https://en.wikipedia.org/wiki/Poverty_Point",
-"desc": "Prehistoric site in Louisiana, US"
+"desc": "Prehistoric site in Louisiana, US",
+"curated": "Poverty Point"
 },
 {
 "title": "Serpent Mound",
@@ -837,7 +906,8 @@
 "approx": true,
 "img": "26 of 'A School History of the United States ...Serpent Mound in Ohio\"' no cap (11303842305) (cropped).jpg",
 "url": "https://en.wikipedia.org/wiki/Serpent_Mound",
-"desc": "Precontact effigy mound in Ohio, United States"
+"desc": "Precontact effigy mound in Ohio, United States",
+"curated": "Serpent Mound"
 },
 {
 "title": "L'Anse aux Meadows",
@@ -849,7 +919,8 @@
 "approx": true,
 "img": "Authentic Viking recreation.jpg",
 "url": "https://en.wikipedia.org/wiki/L'Anse_aux_Meadows",
-"desc": "Norse archaeological site in Newfoundland, Canada"
+"desc": "Norse archaeological site in Newfoundland, Canada",
+"curated": "L'Anse aux Meadows"
 },
 {
 "title": "Tenochtitlan",
@@ -861,7 +932,8 @@
 "approx": true,
 "img": "Vista completa de Tenochtitlán.jpg",
 "url": "https://en.wikipedia.org/wiki/Tenochtitlan",
-"desc": "Former city-state in the Valley of Mexico"
+"desc": "Former city-state in the Valley of Mexico",
+"curated": "Tenochtitlan"
 },
 {
 "title": "La Venta",
@@ -873,7 +945,8 @@
 "approx": true,
 "img": "La Venta Pirámide cara norte.jpg",
 "url": "https://en.wikipedia.org/wiki/La_Venta",
-"desc": "Archaeological site of the Olmec civilization located in Tabasco, Mexico"
+"desc": "Archaeological site of the Olmec civilization located in Tabasco, Mexico",
+"curated": "La Venta"
 },
 {
 "title": "Chan Chan",
@@ -885,7 +958,8 @@
 "approx": true,
 "img": "Chan Chan, 2023 (32).jpg",
 "url": "https://en.wikipedia.org/wiki/Chan_Chan",
-"desc": "Pre-Columbian city in South America"
+"desc": "Pre-Columbian city in South America",
+"curated": "Chan Chan"
 },
 {
 "title": "Archaeological ruins of Liangzhu City",
@@ -897,7 +971,8 @@
 "approx": true,
 "img": "Liangzhu Ancient City Site, 2016-06-18 12.jpg",
 "url": "https://en.wikipedia.org/wiki/Archaeological_ruins_of_Liangzhu_City",
-"desc": "Settlement in Hangzhou, China"
+"desc": "Settlement in Hangzhou, China",
+"curated": "Archaeological ruins of Liangzhu City"
 },
 {
 "title": "Watson Brake",
@@ -909,7 +984,8 @@
 "approx": true,
 "img": "Watson Brake - Map.png",
 "url": "https://en.wikipedia.org/wiki/Watson_Brake",
-"desc": "Archaeological site in Louisiana, US"
+"desc": "Archaeological site in Louisiana, US",
+"curated": "Watson Brake"
 },
 {
 "title": "Moundville Archaeological Site",
@@ -921,7 +997,8 @@
 "approx": true,
 "img": "Moundville Archaeological Park 03.JPG",
 "url": "https://en.wikipedia.org/wiki/Moundville_Archaeological_Site",
-"desc": "Archaeological site in Alabama, United States"
+"desc": "Archaeological site in Alabama, United States",
+"curated": "Moundville Archaeological Site"
 },
 {
 "title": "Head-Smashed-In Buffalo Jump",
@@ -933,7 +1010,8 @@
 "approx": true,
 "img": "Head-Smashed-In Buffalo Jump-27527-2.jpg",
 "url": "https://en.wikipedia.org/wiki/Head-Smashed-In_Buffalo_Jump",
-"desc": "Historic site in Alberta, Canada"
+"desc": "Historic site in Alberta, Canada",
+"curated": "Head-Smashed-In Buffalo Jump"
 },
 {
 "title": "Djenné-Djenno",
@@ -945,7 +1023,8 @@
 "approx": true,
 "img": "Djenné Moschee.jpg",
 "url": "https://en.wikipedia.org/wiki/Djenn%C3%A9-Djenno",
-"desc": "Historic site in Djenné Cercle, Mali"
+"desc": "Historic site in Djenné Cercle, Mali",
+"curated": "Djenné-Djenno"
 },
 {
 "title": "Lepenski Vir",
@@ -957,7 +1036,8 @@
 "approx": true,
 "img": "Lepenski Vir (2).JPG",
 "url": "https://en.wikipedia.org/wiki/Lepenski_Vir",
-"desc": "Archaeological site in Serbia"
+"desc": "Archaeological site in Serbia",
+"curated": "Lepenski Vir"
 },
 {
 "title": "Taosi",
@@ -969,6 +1049,7 @@
 "approx": true,
 "img": "Shanxi Museum - a painted pottery jar.JPG",
 "url": "https://en.wikipedia.org/wiki/Taosi",
-"desc": "Archaeological site in Xiangfen County, Shanxi, China"
+"desc": "Archaeological site in Xiangfen County, Shanxi, China",
+"curated": "Taosi"
 }
 ]

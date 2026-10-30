@@ -1,0 +1,1 @@
+{"$schema":"https://railway.com/railway.schema.json","deploy":{"healthcheckPath":"/healthz","healthcheckTimeout":120,"overlapSeconds":20,"drainingSeconds":10}}
