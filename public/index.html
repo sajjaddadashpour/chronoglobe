@@ -29,7 +29,7 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 #card .rul{display:flex;gap:10px;margin:10px 0;padding:8px;background:#171c26;border-radius:8px;align-items:flex-start}#card .por{width:56px;height:70px;object-fit:cover;border-radius:4px;border-radius:4px}
 .mk{cursor:pointer;display:flex;align-items:center;gap:4px;transform:translate(-5px,-5px);font:600 11px system-ui;color:#ffe9b0;text-shadow:0 0 3px #000,0 0 5px #000;white-space:nowrap}
 .mk{padding:4px;margin:-4px}.mk .dot{width:9px;height:9px;border-radius:50%;background:#ff9d3b;border:1.5px solid #fff;box-shadow:0 0 6px #ff9d3b}
-.mk.ruin{opacity:.55}.mk.ruin .t,body.far .mk .t{display:none}.mk:hover .t{display:inline!important}.mk:hover{z-index:5}.mk.ruin .dot{background:#8a7a66;box-shadow:none}.mk.nat .dot{background:#5fd39a;border-radius:2px;box-shadow:0 0 6px #5fd39a}.mk.nat{color:#c9f5dd}
+.mk.ruin{opacity:.55}.mk.later{opacity:.35}.mk.later .dot{background:transparent;border-style:dashed}.mk.ruin .t,body.far .mk .t{display:none}.mk:hover .t{display:inline!important}.mk:hover{z-index:5}.mk.ruin .dot{background:#8a7a66;box-shadow:none}.mk.nat .dot{background:#5fd39a;border-radius:2px;box-shadow:0 0 6px #5fd39a}.mk.nat{color:#c9f5dd}
 #card .tl ul{margin:4px 0 0 0;padding-left:16px}#card .tl li{margin:3px 0;font-size:12.5px}
 #card .fine{font-size:11px;opacity:.6;margin-top:8px}
 #card{width:370px}
@@ -65,7 +65,7 @@ body{margin:0;background:#000;color:#ece8dc;font:14px system-ui,sans-serif;overf
 <button id="enter">Explore the globe</button><p class="fine2">Borders are approximate · <a href="about.html">About &amp; credits</a></p></div></div>
 <div id="status" role="status" aria-live="polite"></div>
 <div id="search" role="search"><input id="q" type="search" placeholder="Search a country, empire or ruler…" aria-label="Search polities and rulers" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sres"><ul id="sres" role="listbox" aria-label="Search results"></ul></div>
-<details id="legend"><summary>Legend</summary><div><span class="sw" style="background:hsla(30,70%,55%,.5)"></span>Polity territory (colour only tells neighbours apart)<br><span class="sw" style="background:rgba(232,194,122,.25)"></span><i>Cultural zone</i> (approximate area of an archaeological culture, not a state)<br><span class="sw" style="background:hsla(0,0%,72%,.45)"></span>Disputed territory (grey, marked "disputed")<br><span class="mk" style="display:inline-flex;transform:none"><span class="dot"></span></span> Archaeological site (occupied then)<br><span class="mk ruin" style="display:inline-flex;transform:none;opacity:.8"><span class="dot"></span></span> Ruins (site after its end date)<br><span class="mk nat" style="display:inline-flex;transform:none"><span class="dot"></span></span> Indigenous homeland marker (approx. location, not a border)<br><span style="opacity:.7">Borders are approximate snapshots, not exact lines.</span></div></details>
+<details id="legend"><summary>Legend</summary><div><span class="sw" style="background:hsla(30,70%,55%,.5)"></span>Polity territory (colour only tells neighbours apart)<br><span class="sw" style="background:rgba(232,194,122,.25)"></span><i>Cultural zone</i> (approximate area of an archaeological culture, not a state)<br><span class="sw" style="background:hsla(0,0%,72%,.45)"></span>Disputed territory (grey, marked "disputed")<br><span class="mk" style="display:inline-flex;transform:none"><span class="dot"></span></span> Archaeological site (occupied then)<br><span class="mk ruin" style="display:inline-flex;transform:none;opacity:.8"><span class="dot"></span></span> Ruins (site after its end date; faint dashed = not built yet)<br><span class="mk nat" style="display:inline-flex;transform:none"><span class="dot"></span></span> Indigenous homeland marker (approx. location, not a border)<br><span style="opacity:.7">Borders are approximate snapshots, not exact lines.</span></div></details>
 <div id="toast" role="status"></div><div id="globe"></div><div id="card"></div>
 <div id="ui"><div id="row"><div id="shown" aria-live="polite">…</div><div id="sw"><input id="slider" type="range" min="0" step="1" aria-label="Map snapshot year"><div id="ticks" aria-hidden="true"></div></div>
 <label for="yearbox">Year</label> <input id="yearbox" aria-describedby="note" type="number" placeholder="-500 = 500 BC"><button id="go">Go</button><label><input type="checkbox" id="ruins" checked> ruins</label><label><input type="checkbox" id="natl" checked> Indigenous homelands</label></div>
@@ -122,12 +122,12 @@ async function load(i){if(!idx[i])return;const my=++req,e=idx[i];document.getEle
 function prefetch(i){setTimeout(()=>{for(const j of [i-1,i+1]){const e=idx[j];if(e&&!cache[e.file])cache[e.file]=snap(e.file)}},400)}
 function nearest(y){let b=0;idx.forEach((e,i)=>{if(Math.abs(e.year-y)<Math.abs(idx[b].year-y))b=i});return b}
 let exactYear=null;function jump(y){if(!isNaN(y)){exactYear=y;siteYear=y;return load(nearest(y))}return Promise.resolve()}
-function mk(m){const e=document.createElement('div');e.className='mk '+m.kind+(m.ruin?' ruin':'');
- e.innerHTML=`<span class="dot"></span><span class="t">${esc(m.name)}</span>`;e.title=m.kind==='site'?(m.ruin?'ruins · ':'')+'archaeological site':'homeland (approx.)';
+function mk(m){const e=document.createElement('div');e.className='mk '+m.kind+(m.ruin?' ruin':'')+(m.later?' later':'');
+ e.innerHTML=`<span class="dot"></span><span class="t">${esc(m.name)}</span>`;e.title=m.kind==='site'?(m.later?'not yet built (c. '+yr(m.s.start)+') · ':m.ruin?'ruins · ':'')+'archaeological site':'homeland (approx.)';
  e.onclick=ev=>{ev.stopPropagation();m.kind==='site'?siteCard(m.s):natCard(m.name)};e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label',m.name);e.onkeydown=ev=>ev.key==='Enter'&&e.onclick(ev);m.__el=e;return e}
 function refresh(){const Y=siteYear;const ms=[];
  for(const s of SITES){if(Y>=s.start&&Y<=s.end)ms.push({kind:'site',name:s.title,lat:s.lat,lng:s.lng,s});
-   else if(Y>s.end&&document.getElementById('ruins').checked)ms.push({kind:'site',ruin:true,name:s.title,lat:s.lat,lng:s.lng,s})}
+   else if(document.getElementById('ruins').checked)ms.push({kind:'site',ruin:true,later:Y<s.start,name:s.title,lat:s.lat,lng:s.lng,s})}
  if(document.getElementById('natl').checked){const shown=new Set(lastLabels.map(l=>NAT.alias[l.name]||l.name));
    for(const n of NAT.nations)if(!shown.has(n.title)&&Y>=(n.from??1000)&&Y<=(n.to??99999))ms.push({kind:'nat',name:n.title,lat:n.lat,lng:n.lng})}
  if(document.getElementById('natl').checked)for(const n of (AUP[curYear]||[]))ms.push({kind:'nat',au:true,name:n.name,lat:n.lat,lng:n.lng});curMs=ms;g.htmlElementsData([...lastLabels.slice(0,budget()),...ms]);schedLayout()}
@@ -150,7 +150,7 @@ async function siteCard(s,c){if(!s)return;const el=document.getElementById('card
  const f=s.img?`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.img)}?width=640`:null;
  el.innerHTML=`<button class="x" aria-label="Close card" onclick="closeCard()">×</button>${f?`<div class="imgw"><img src="${f}" alt=""><a class="badge" style="color:#cde" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.img)}" target="_blank">Photo: Wikimedia Commons (author/license)</a></div>`:'<div class="ph">No photo on Wikidata</div>'}
  <div class="b"><h2>${esc(s.title)}</h2><div class="sub">Archaeological site · occupied c. ${yr(s.start)}–${yr(s.end)} <b>(approximate)</b>${siteYear>s.end?' · ruins in '+fmt(siteYear):''}</div>
- <p>${esc(c.extract||s.desc||'')}</p><a href="${esc(s.url)}" target="_blank">Source: Wikipedia — ${esc(s.title)}</a>
+ <div class="facts"><b>Built</b><span>c. ${yr(s.start)} <span class="fine">(approximate)</span></span><b>Used until</b><span>c. ${yr(s.end)}</span></div><button class="gobuilt" style="background:#e8c27a;border:0;border-radius:12px;padding:5px 12px;font-weight:600;cursor:pointer;margin:2px 0 8px" onclick="goBuilt('${esc(s.title).replace(/'/g,'&#39;')}')">Go to when it was built (${yr(s.start)})</button><p>${esc(c.extract||s.desc||'')}</p><a href="${esc(s.url)}" target="_blank">Source: Wikipedia — ${esc(s.title)}</a>
  <div class="fine">Coordinates & photo: Wikidata/Commons. Dates curated from Wikipedia, rounded; scholarly estimates vary.</div></div>`}
 const yr=y=>y==null?'?':(y<0?`${-y} BC`:`${y}`);
 function rul(c){const R=c.rulers||[];if(!R.length&&c.government)return `<div class="rul"><div>${esc(c.government.text)} <a href="${esc(c.government.source_url)}" target="_blank">[src]</a></div></div>`;if(!R.length)return '<div class="rul"><b>Ruler:</b> unknown for this year <span class="fine">(no dated record in Wikidata)</span></div>';
@@ -186,6 +186,13 @@ fetch('data/index.json').then(r=>r.json()).then(x=>{idx=x;const s=document.getEl
  const go=()=>jump(parseInt(document.getElementById('yearbox').value));document.getElementById('go').onclick=go;document.getElementById('yearbox').onkeydown=e=>e.key==='Enter'&&go();
  document.getElementById('ruins').onchange=refresh;document.getElementById('natl').onchange=refresh;
  buildTicks();buildPresets();const q=new URLSearchParams(location.search);booting=true;jump(q.get('year')!==null?+q.get('year'):1914).then(()=>{booting=false;if(q.get('card'))openCard(q.get('card'))});if(q.get('site'))setTimeout(()=>siteCard(SITES.find(s=>s.title===q.get('site'))),2500);if(q.get('lat'))g.pointOfView({lat:+q.get('lat'),lng:+q.get('lng'),altitude:+(q.get('alt')||1.6)})});
+
+function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function polyAt(lat,lng){for(const f of g.polygonsData()||[]){const G=f.geometry,P=G.type==='Polygon'?[G.coordinates]:G.coordinates;if(f.properties.NAME&&P.some(p=>inRing(lng,lat,p[0])&&!p.slice(1).some(h=>inRing(lng,lat,h))))return f.properties.NAME}return null}
+async function goBuilt(title){const s=SITES.find(x=>x.title===title);if(!s)return;await jump(s.start);g.pointOfView({lat:s.lat,lng:s.lng,altitude:1.0},1200);
+ const n=polyAt(s.lat,s.lng);if(n){await openCard(n);const el=document.querySelector('#card .b');if(el)el.insertAdjacentHTML('afterbegin',`<div class="fine" style="margin-bottom:6px">Who held this area when <b>${esc(s.title)}</b> was built (c. ${yr(s.start)}), per the ${fmt(curYear)} map. Builders: see the site's <a href="${esc(s.url)}" target="_blank">Wikipedia article</a>.</div>`)}
+ else{siteCard(s);toast('No polity drawn here on the '+fmt(curYear)+' map')}}
+window.goBuilt=goBuilt;
 window.jump=jump;window.__g=g;
 // ---- shared state, URL, search, presets, play, hint ----
 const MOBILE=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches;
