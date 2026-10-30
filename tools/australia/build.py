@@ -25,7 +25,7 @@ peoples={}
 _d=os.path.join(D,'detail','world_1815_australia_detail.geojson')
 _src=json.load(open(_d))['features'] if os.path.exists(_d) else json.load(open(os.path.join(D,'world_1815.geojson')))['features']
 NSW_1815=next(f for f in _src if (f.get('properties') or {}).get('NAME')=='New South Wales')
-for y in [1700,1715,1783,1800,1815]:
+for y in [1600,1650,1700,1715,1783,1800,1815]:
     p=os.path.join(D,f'world_{y}.geojson');det=os.path.join(D,'detail',f'world_{y}_australia_detail.geojson')
     cur=json.load(open(p))
     if not os.path.exists(det):
