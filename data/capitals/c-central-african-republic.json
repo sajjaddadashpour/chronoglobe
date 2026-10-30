@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-central-african-republic",
+ "label": "Central African Republic",
+ "records": [
+  {
+   "name": "Bangui",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Central_African_Republic",
+   "source_name": "Wikipedia: Central African Republic (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

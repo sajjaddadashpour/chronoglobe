@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-angola",
+ "label": "Angola",
+ "records": [
+  {
+   "name": "Luanda",
+   "start": 1975,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Angola",
+   "source_name": "Wikipedia: Angola (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

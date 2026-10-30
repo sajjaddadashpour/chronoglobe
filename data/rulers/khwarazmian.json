@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "polity_id": "khwarazmian",
+ "label": "Khwarazmian Empire",
+ "start": 1194,
+ "end": 1221,
+ "records": [
+  {
+   "name": "Ala al-Din Tekish",
+   "title": "Shah",
+   "start": 1172,
+   "end": 1200,
+   "article": "https://en.wikipedia.org/wiki/Ala_al-Din_Tekish",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "khwarazmian"
+  },
+  {
+   "name": "Muhammad II of Khwarazm",
+   "title": "Shah",
+   "start": 1200,
+   "end": 1221,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_II_of_Khwarazm",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "khwarazmian"
+  },
+  {
+   "name": "Jalal al-Din Mangburni",
+   "title": "Shah",
+   "start": 1220,
+   "end": 1221,
+   "article": "https://en.wikipedia.org/wiki/Jalal_al-Din_Mangburni",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "khwarazmian"
+  }
+ ]
+}

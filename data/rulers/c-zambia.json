@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "polity_id": "c-zambia",
+ "label": "Zambia",
+ "start": 1964,
+ "end": null,
+ "records": [
+  {
+   "name": "Kenneth Kaunda",
+   "title": "President of Zambia",
+   "start": 1964,
+   "end": 1991,
+   "article": "https://en.wikipedia.org/wiki/Kenneth_Kaunda",
+   "wikidata": "Q105480",
+   "source_url": "https://www.wikidata.org/wiki/Q18985034",
+   "source_name": "Wikidata: President of Zambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zambia"
+  },
+  {
+   "name": "Frederick Chiluba",
+   "title": "President of Zambia",
+   "start": 1991,
+   "end": 2002,
+   "article": "https://en.wikipedia.org/wiki/Frederick_Chiluba",
+   "wikidata": "Q297057",
+   "source_url": "https://www.wikidata.org/wiki/Q18985034",
+   "source_name": "Wikidata: President of Zambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zambia"
+  },
+  {
+   "name": "Levy Mwanawasa",
+   "title": "President of Zambia",
+   "start": 2002,
+   "end": 2008,
+   "article": "https://en.wikipedia.org/wiki/Levy_Mwanawasa",
+   "wikidata": "Q212058",
+   "source_url": "https://www.wikidata.org/wiki/Q18985034",
+   "source_name": "Wikidata: President of Zambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zambia"
+  },
+  {
+   "name": "Rupiah Banda",
+   "title": "President of Zambia",
+   "start": 2008,
+   "end": 2011,
+   "article": "https://en.wikipedia.org/wiki/Rupiah_Banda",
+   "wikidata": "Q217500",
+   "source_url": "https://www.wikidata.org/wiki/Q18985034",
+   "source_name": "Wikidata: President of Zambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zambia"
+  },
+  {
+   "name": "Michael Sata",
+   "title": "President of Zambia",
+   "start": 2011,
+   "end": 2014,
+   "article": "https://en.wikipedia.org/wiki/Michael_Sata",
+   "wikidata": "Q299173",
+   "source_url": "https://www.wikidata.org/wiki/Q18985034",
+   "source_name": "Wikidata: President of Zambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zambia"
+  },
+  {
+   "name": "Guy Scott",
+   "title": "President of Zambia",
+   "start": 2014,
+   "end": 2015,
+   "article": "https://en.wikipedia.org/wiki/Guy_Scott",
+   "wikidata": "Q153986",
+   "source_url": "https://www.wikidata.org/wiki/Q18985034",
+   "source_name": "Wikidata: President of Zambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zambia"
+  },
+  {
+   "name": "Edgar Lungu",
+   "title": "President of Zambia",
+   "start": 2015,
+   "end": 2021,
+   "article": "https://en.wikipedia.org/wiki/Edgar_Lungu",
+   "wikidata": "Q18352991",
+   "source_url": "https://www.wikidata.org/wiki/Q18985034",
+   "source_name": "Wikidata: President of Zambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zambia"
+  },
+  {
+   "name": "Hakainde Hichilema",
+   "title": "President of Zambia",
+   "start": 2021,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Hakainde_Hichilema",
+   "wikidata": "Q717185",
+   "source_url": "https://www.wikidata.org/wiki/Q18985034",
+   "source_name": "Wikidata: President of Zambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zambia"
+  }
+ ]
+}

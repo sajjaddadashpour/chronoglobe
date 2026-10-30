@@ -12,7 +12,7 @@ def cpath(kind,f):
     b=os.path.join(CARDS,kind,f)
     return b if os.path.exists(b) else w
 import threading,time
-import rulers_db
+import rulers_db,card_guard
 RL={};RLK=threading.Lock()
 def limited(ip,n=5,win=3600):
     now=time.time()
@@ -35,6 +35,7 @@ def card(name,year=0):
     if os.path.exists(cp):
         c=json.load(open(cp))
         # a 'not found' may be a transient Wikipedia error/rate limit: only trust it for 1h, then ask again
+        if c.get('found') and card_guard.bad(c):return {'name':name,'found':False,'rejected':c.get('title'),'reason':card_guard.bad(c)}
         if c.get('found') or time.time()-os.path.getmtime(cp)<3600:return c
         cp=os.path.join(CACHE,'wiki2',slug(name)+'.json')
     s=summary(name)
@@ -57,12 +58,15 @@ def card(name,year=0):
         caps=[]
         try:
             e=get(f"https://www.wikidata.org/wiki/Special:EntityData/{c['qid']}.json")['entities'][c['qid']]
+            c['p31']=[x['mainsnak']['datavalue']['value']['id'] for x in e['claims'].get('P31',[]) if 'datavalue' in x['mainsnak']]
             ids=[x['mainsnak']['datavalue']['value']['id'] for x in e['claims'].get('P36',[]) if 'datavalue' in x['mainsnak']]
             if ids:
                 L=get('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids='+'|'.join(ids[:5]))['entities']
                 caps=[L[i]['labels'].get('en',{}).get('value') for i in ids[:5] if L[i].get('labels',{}).get('en')]
         except Exception:pass
         c['capitals']=list(dict.fromkeys(x for x in caps if x))
+        why=card_guard.bad(c)
+        if why:c={'name':name,'found':False,'rejected':c['title'],'reason':why}
     os.makedirs(os.path.dirname(cp),exist_ok=True);json.dump(c,open(cp,'w'),indent=1);return c
 IMGD=os.path.join(PUB,'cards','img')
 def pick_img(sl,year):
@@ -134,12 +138,15 @@ class H(http.server.SimpleHTTPRequestHandler):
             y=int((q.get('year') or ['0'])[0] or 0);c=dict(card(n,y));im=pick_img(slug(c.get('title') or n),y)
             c['image']=im;db=rulers_db.lookup(n,y)
             if db:  # sourced data layer (data/, see data/SCHEMA.md) wins over live Wikidata guesses
+                c['image']=next((x for x in (pick_img(sl,y) for sl in db['image_slugs']) if x),None)  # era-correct: never the alias's image
                 for r in db['rulers']:
                     if r.get('portrait'):r['img']=r['portrait']['src']
                 c.update(found=True,rulers=db['rulers'],capitals=db['capitals'],capital_records=db['capital_records'],era=db['polity'],
                          dynasty_title=db['dynasty_title'],dynasty_list=db['dynasty_list'],data_sources=db['sources'],source='data')
                 if db['description']:c.update(extract=db['description']['text'],url=db['description']['source_url'],title=db['description']['source_name'].split(': ',1)[1].replace(' (CC BY-SA)',''))
                 c.setdefault('url',db['article'])
+            elif rulers_db.is_lineage(n):  # known lineage but no sourced polity for this year: never borrow another era's article/image
+                c={'name':n,'found':False,'rulers':[],'image':None,'source':'none','reason':'no reliable source yet for this year'}
             else:
                 c['rulers']=for_year(c['qid'],y,c.get('title','')) if c.get('qid') else [];c['source']='wikidata-live'
             return s.j(200,c)

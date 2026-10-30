@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-sweden",
+ "label": "Sweden",
+ "records": [
+  {
+   "name": "Stockholm",
+   "start": 1809,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Sweden",
+   "source_name": "Wikipedia: Sweden (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

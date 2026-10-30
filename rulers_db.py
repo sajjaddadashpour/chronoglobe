@@ -26,13 +26,17 @@ def polity_for(name,year):
     hit=[p for p in c if _in(p['start'],p['end'],year)]
     if hit:return hit[-1] if year>=hit[-1]['start'] else hit[0]
     return None
+def is_lineage(name):
+    m=REG['snapshots'].get(name);return isinstance(m,str)
 def lookup(name,year):
     p=polity_for(name,year)
     if not p:return None
     R=RUL.get(p['id'],[]);cur=[r for r in R if _in(r['start'],r['end'],year)]
     # prefer one holder per title; a reign ending exactly at year loses to the one starting then
     by={}
+    order=[x.get('title') for x in p['sources']]
     for r in sorted(cur,key=lambda r:r['start']):by[r['title']]=r
+    by=dict(sorted(by.items(),key=lambda kv:order.index(kv[0]) if kv[0] in order else 99))
     rul=[]
     for t,r in list(by.items())[:3]:
         same=[x for x in R if x['title']==t]
@@ -45,5 +49,7 @@ def lookup(name,year):
     src={}
     if desc:src[desc['source_url']]={'name':desc['source_name'],'url':desc['source_url']}
     for x in rul+caps:src.setdefault(x['source_url'],{'name':x['source_name'],'url':x['source_url']})
-    return {'polity':p['label'],'polity_id':p['id'],'article':'https://en.wikipedia.org/wiki/'+p['article'],'rulers':rul,
+    import re as _re
+    slugs=p.get('image_slugs') or [_re.sub(r'[^a-z0-9]+','-',p['article'].lower().replace('_',' ')).strip('-')]
+    return {'image_slugs':slugs,'polity':p['label'],'polity_id':p['id'],'article':'https://en.wikipedia.org/wiki/'+p['article'],'rulers':rul,
             'capitals':[c['name'] for c in caps],'dynasty_title':main,'dynasty_list':dyn,'description':desc,'capital_records':caps,'sources':list(src.values())}

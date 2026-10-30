@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-namibia",
+ "label": "Namibia",
+ "records": [
+  {
+   "name": "Windhoek",
+   "start": 1990,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Namibia",
+   "source_name": "Wikipedia: Namibia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

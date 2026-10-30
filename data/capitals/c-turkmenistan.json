@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-turkmenistan",
+ "label": "Turkmenistan",
+ "records": [
+  {
+   "name": "Ashgabat",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Turkmenistan",
+   "source_name": "Wikipedia: Turkmenistan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-paraguay",
+ "label": "Paraguay",
+ "records": [
+  {
+   "name": "Asunción",
+   "start": 1811,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Paraguay",
+   "source_name": "Wikipedia: Paraguay (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "polity_id": "c-south-africa",
+ "label": "South Africa",
+ "start": 1910,
+ "end": null,
+ "records": [
+  {
+   "name": "Nelson Mandela",
+   "title": "President of South Africa",
+   "start": 1994,
+   "end": 1999,
+   "article": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+   "wikidata": "Q8023",
+   "source_url": "https://www.wikidata.org/wiki/Q273884",
+   "source_name": "Wikidata: President of South Africa (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-south-africa"
+  },
+  {
+   "name": "Thabo Mbeki",
+   "title": "President of South Africa",
+   "start": 1999,
+   "end": 2008,
+   "article": "https://en.wikipedia.org/wiki/Thabo_Mbeki",
+   "wikidata": "Q101547",
+   "source_url": "https://www.wikidata.org/wiki/Q273884",
+   "source_name": "Wikidata: President of South Africa (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-south-africa"
+  },
+  {
+   "name": "Ivy Matsepe-Casaburri",
+   "title": "President of South Africa",
+   "start": 2005,
+   "end": 2005,
+   "article": "https://en.wikipedia.org/wiki/Ivy_Matsepe-Casaburri",
+   "wikidata": "Q467838",
+   "source_url": "https://www.wikidata.org/wiki/Q273884",
+   "source_name": "Wikidata: President of South Africa (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-south-africa"
+  },
+  {
+   "name": "Kgalema Motlanthe",
+   "title": "President of South Africa",
+   "start": 2008,
+   "end": 2009,
+   "article": "https://en.wikipedia.org/wiki/Kgalema_Motlanthe",
+   "wikidata": "Q152327",
+   "source_url": "https://www.wikidata.org/wiki/Q273884",
+   "source_name": "Wikidata: President of South Africa (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-south-africa"
+  },
+  {
+   "name": "Ivy Matsepe-Casaburri",
+   "title": "President of South Africa",
+   "start": 2008,
+   "end": 2008,
+   "article": "https://en.wikipedia.org/wiki/Ivy_Matsepe-Casaburri",
+   "wikidata": "Q467838",
+   "source_url": "https://www.wikidata.org/wiki/Q273884",
+   "source_name": "Wikidata: President of South Africa (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-south-africa"
+  },
+  {
+   "name": "Jacob Zuma",
+   "title": "President of South Africa",
+   "start": 2009,
+   "end": 2018,
+   "article": "https://en.wikipedia.org/wiki/Jacob_Zuma",
+   "wikidata": "Q57282",
+   "source_url": "https://www.wikidata.org/wiki/Q273884",
+   "source_name": "Wikidata: President of South Africa (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-south-africa"
+  },
+  {
+   "name": "Cyril Ramaphosa",
+   "title": "President of South Africa",
+   "start": 2018,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Cyril_Ramaphosa",
+   "wikidata": "Q1148669",
+   "source_url": "https://www.wikidata.org/wiki/Q273884",
+   "source_name": "Wikidata: President of South Africa (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-south-africa"
+  }
+ ]
+}

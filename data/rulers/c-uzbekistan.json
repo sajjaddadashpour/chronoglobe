@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "polity_id": "c-uzbekistan",
+ "label": "Uzbekistan",
+ "start": 1991,
+ "end": null,
+ "records": [
+  {
+   "name": "Islam Karimov",
+   "title": "President of Uzbekistan",
+   "start": 1991,
+   "end": 2016,
+   "article": "https://en.wikipedia.org/wiki/Islam_Karimov",
+   "wikidata": "Q57558",
+   "source_url": "https://www.wikidata.org/wiki/Q7466263",
+   "source_name": "Wikidata: President of Uzbekistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-uzbekistan"
+  },
+  {
+   "name": "Nigmatilla Yuldashev",
+   "title": "President of Uzbekistan",
+   "start": 2016,
+   "end": 2016,
+   "article": "https://en.wikipedia.org/wiki/Nigmatilla_Yuldashev",
+   "wikidata": "Q20533811",
+   "source_url": "https://www.wikidata.org/wiki/Q7466263",
+   "source_name": "Wikidata: President of Uzbekistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-uzbekistan"
+  },
+  {
+   "name": "Shavkat Mirziyoyev",
+   "title": "President of Uzbekistan",
+   "start": 2016,
+   "end": 2016,
+   "article": "https://en.wikipedia.org/wiki/Shavkat_Mirziyoyev",
+   "wikidata": "Q57808",
+   "source_url": "https://www.wikidata.org/wiki/Q7466263",
+   "source_name": "Wikidata: President of Uzbekistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-uzbekistan"
+  },
+  {
+   "name": "Abdulhashim Mutalov",
+   "title": "Prime Minister of Uzbekistan",
+   "start": 1992,
+   "end": 1995,
+   "article": "https://en.wikipedia.org/wiki/Abdulhashim_Mutalov",
+   "wikidata": "Q317879",
+   "source_url": "https://www.wikidata.org/wiki/Q1348717",
+   "source_name": "Wikidata: Prime Minister of Uzbekistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-uzbekistan"
+  },
+  {
+   "name": "Utkir Tukhtamurodovich Sultonov",
+   "title": "Prime Minister of Uzbekistan",
+   "start": 1995,
+   "end": 2003,
+   "article": "https://en.wikipedia.org/wiki/O%CA%BBtkir_To%CA%BBxtamurodovich_Sultonov",
+   "wikidata": "Q1062393",
+   "source_url": "https://www.wikidata.org/wiki/Q1348717",
+   "source_name": "Wikidata: Prime Minister of Uzbekistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-uzbekistan"
+  },
+  {
+   "name": "Shavkat Mirziyoyev",
+   "title": "Prime Minister of Uzbekistan",
+   "start": 2003,
+   "end": 2016,
+   "article": "https://en.wikipedia.org/wiki/Shavkat_Mirziyoyev",
+   "wikidata": "Q57808",
+   "source_url": "https://www.wikidata.org/wiki/Q1348717",
+   "source_name": "Wikidata: Prime Minister of Uzbekistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-uzbekistan"
+  },
+  {
+   "name": "Abdulla Aripov",
+   "title": "Prime Minister of Uzbekistan",
+   "start": 2016,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Abdulla_Aripov",
+   "wikidata": "Q28002959",
+   "source_url": "https://www.wikidata.org/wiki/Q1348717",
+   "source_name": "Wikidata: Prime Minister of Uzbekistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-uzbekistan"
+  }
+ ]
+}

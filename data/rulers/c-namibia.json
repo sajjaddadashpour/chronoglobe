@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "polity_id": "c-namibia",
+ "label": "Namibia",
+ "start": 1990,
+ "end": null,
+ "records": [
+  {
+   "name": "Sam Nujoma",
+   "title": "President of the Republic of Namibia",
+   "start": 1990,
+   "end": 2005,
+   "article": "https://en.wikipedia.org/wiki/Sam_Nujoma",
+   "wikidata": "Q154104",
+   "source_url": "https://www.wikidata.org/wiki/Q647198",
+   "source_name": "Wikidata: President of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  },
+  {
+   "name": "Hifikepunye Pohamba",
+   "title": "President of the Republic of Namibia",
+   "start": 2005,
+   "end": 2015,
+   "article": "https://en.wikipedia.org/wiki/Hifikepunye_Pohamba",
+   "wikidata": "Q57469",
+   "source_url": "https://www.wikidata.org/wiki/Q647198",
+   "source_name": "Wikidata: President of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  },
+  {
+   "name": "Hage Geingob",
+   "title": "President of the Republic of Namibia",
+   "start": 2015,
+   "end": 2024,
+   "article": "https://en.wikipedia.org/wiki/Hage_Geingob",
+   "wikidata": "Q1568274",
+   "source_url": "https://www.wikidata.org/wiki/Q647198",
+   "source_name": "Wikidata: President of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  },
+  {
+   "name": "Nangolo Mbumba",
+   "title": "President of the Republic of Namibia",
+   "start": 2024,
+   "end": 2025,
+   "article": "https://en.wikipedia.org/wiki/Nangolo_Mbumba",
+   "wikidata": "Q287100",
+   "source_url": "https://www.wikidata.org/wiki/Q647198",
+   "source_name": "Wikidata: President of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  },
+  {
+   "name": "Netumbo Nandi-Ndaitwah",
+   "title": "President of the Republic of Namibia",
+   "start": 2025,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Netumbo_Nandi-Ndaitwah",
+   "wikidata": "Q527020",
+   "source_url": "https://www.wikidata.org/wiki/Q647198",
+   "source_name": "Wikidata: President of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  },
+  {
+   "name": "Hage Geingob",
+   "title": "Prime Minister of the Republic of Namibia",
+   "start": 1990,
+   "end": 2002,
+   "article": "https://en.wikipedia.org/wiki/Hage_Geingob",
+   "wikidata": "Q1568274",
+   "source_url": "https://www.wikidata.org/wiki/Q1333976",
+   "source_name": "Wikidata: Prime Minister of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  },
+  {
+   "name": "Theo-Ben Gurirab",
+   "title": "Prime Minister of the Republic of Namibia",
+   "start": 2002,
+   "end": 2005,
+   "article": "https://en.wikipedia.org/wiki/Theo-Ben_Gurirab",
+   "wikidata": "Q654433",
+   "source_url": "https://www.wikidata.org/wiki/Q1333976",
+   "source_name": "Wikidata: Prime Minister of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  },
+  {
+   "name": "Nahas Angula",
+   "title": "Prime Minister of the Republic of Namibia",
+   "start": 2005,
+   "end": 2012,
+   "article": "https://en.wikipedia.org/wiki/Nahas_Angula",
+   "wikidata": "Q57834",
+   "source_url": "https://www.wikidata.org/wiki/Q1333976",
+   "source_name": "Wikidata: Prime Minister of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  },
+  {
+   "name": "Hage Geingob",
+   "title": "Prime Minister of the Republic of Namibia",
+   "start": 2012,
+   "end": 2015,
+   "article": "https://en.wikipedia.org/wiki/Hage_Geingob",
+   "wikidata": "Q1568274",
+   "source_url": "https://www.wikidata.org/wiki/Q1333976",
+   "source_name": "Wikidata: Prime Minister of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  },
+  {
+   "name": "Saara Kuugongelwa",
+   "title": "Prime Minister of the Republic of Namibia",
+   "start": 2015,
+   "end": 2025,
+   "article": "https://en.wikipedia.org/wiki/Saara_Kuugongelwa",
+   "wikidata": "Q7395683",
+   "source_url": "https://www.wikidata.org/wiki/Q1333976",
+   "source_name": "Wikidata: Prime Minister of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  },
+  {
+   "name": "Elijah Ngurare",
+   "title": "Prime Minister of the Republic of Namibia",
+   "start": 2025,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Elijah_Ngurare",
+   "wikidata": "Q5360975",
+   "source_url": "https://www.wikidata.org/wiki/Q1333976",
+   "source_name": "Wikidata: Prime Minister of the Republic of Namibia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-namibia"
+  }
+ ]
+}

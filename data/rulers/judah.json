@@ -1,0 +1,229 @@
+{
+ "schema": 1,
+ "polity_id": "judah",
+ "label": "Kingdom of Judah",
+ "start": -722,
+ "end": -587,
+ "records": [
+  {
+   "name": "Rehoboam",
+   "title": "King of Judah",
+   "start": -931,
+   "end": -913,
+   "article": "https://en.wikipedia.org/wiki/Rehoboam",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Abijah of Judah",
+   "title": "King of Judah",
+   "start": -913,
+   "end": -911,
+   "article": "https://en.wikipedia.org/wiki/Abijah_of_Judah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Asa of Judah",
+   "title": "King of Judah",
+   "start": -911,
+   "end": -870,
+   "article": "https://en.wikipedia.org/wiki/Asa_of_Judah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Jehoshaphat",
+   "title": "King of Judah",
+   "start": -870,
+   "end": -848,
+   "article": "https://en.wikipedia.org/wiki/Jehoshaphat",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Jehoram of Judah",
+   "title": "King of Judah",
+   "start": -848,
+   "end": -841,
+   "article": "https://en.wikipedia.org/wiki/Jehoram_of_Judah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Ahaziah of Judah",
+   "title": "King of Judah",
+   "start": -841,
+   "end": -841,
+   "article": "https://en.wikipedia.org/wiki/Ahaziah_of_Judah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Athaliah",
+   "title": "King of Judah",
+   "start": -841,
+   "end": -835,
+   "article": "https://en.wikipedia.org/wiki/Athaliah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Jehoash of Judah",
+   "title": "King of Judah",
+   "start": -835,
+   "end": -796,
+   "article": "https://en.wikipedia.org/wiki/Jehoash_of_Judah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Amaziah of Judah",
+   "title": "King of Judah",
+   "start": -796,
+   "end": -767,
+   "article": "https://en.wikipedia.org/wiki/Amaziah_of_Judah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Uzziah",
+   "title": "King of Judah",
+   "start": -767,
+   "end": -740,
+   "article": "https://en.wikipedia.org/wiki/Uzziah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Jotham of Judah",
+   "title": "King of Judah",
+   "start": -740,
+   "end": -732,
+   "article": "https://en.wikipedia.org/wiki/Jotham_of_Judah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Ahaz",
+   "title": "King of Judah",
+   "start": -732,
+   "end": -716,
+   "article": "https://en.wikipedia.org/wiki/Ahaz",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Hezekiah",
+   "title": "King of Judah",
+   "start": -716,
+   "end": -687,
+   "article": "https://en.wikipedia.org/wiki/Hezekiah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Manasseh of Judah",
+   "title": "King of Judah",
+   "start": -687,
+   "end": -643,
+   "article": "https://en.wikipedia.org/wiki/Manasseh_of_Judah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Amon of Judah",
+   "title": "King of Judah",
+   "start": -643,
+   "end": -641,
+   "article": "https://en.wikipedia.org/wiki/Amon_of_Judah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Josiah",
+   "title": "King of Judah",
+   "start": -641,
+   "end": -609,
+   "article": "https://en.wikipedia.org/wiki/Josiah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Jehoahaz of Judah",
+   "title": "King of Judah",
+   "start": -609,
+   "end": -609,
+   "article": "https://en.wikipedia.org/wiki/Jehoahaz_of_Judah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Jehoiakim",
+   "title": "King of Judah",
+   "start": -609,
+   "end": -598,
+   "article": "https://en.wikipedia.org/wiki/Jehoiakim",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Jeconiah",
+   "title": "King of Judah",
+   "start": -598,
+   "end": -597,
+   "article": "https://en.wikipedia.org/wiki/Jeconiah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  },
+  {
+   "name": "Zedekiah",
+   "title": "King of Judah",
+   "start": -597,
+   "end": -587,
+   "article": "https://en.wikipedia.org/wiki/Zedekiah",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "judah"
+  }
+ ]
+}

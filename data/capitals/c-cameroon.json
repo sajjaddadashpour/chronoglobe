@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-cameroon",
+ "label": "Cameroon",
+ "records": [
+  {
+   "name": "Yaoundé",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cameroon",
+   "source_name": "Wikipedia: Cameroon (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

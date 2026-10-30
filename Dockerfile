@@ -1,6 +1,6 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY server.py rulers_db.py ./
+COPY server.py rulers_db.py card_guard.py ./
 COPY data ./data
 COPY public ./public
 RUN mkdir -p /app/queue

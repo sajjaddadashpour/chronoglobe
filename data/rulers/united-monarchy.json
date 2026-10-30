@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "polity_id": "united-monarchy",
+ "label": "United Monarchy of Israel (scale debated by historians)",
+ "start": -1050,
+ "end": -931,
+ "records": [
+  {
+   "name": "Saul",
+   "title": "King",
+   "start": -1050,
+   "end": -1010,
+   "article": "https://en.wikipedia.org/wiki/Saul",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "united-monarchy"
+  },
+  {
+   "name": "David",
+   "title": "King",
+   "start": -1010,
+   "end": -970,
+   "article": "https://en.wikipedia.org/wiki/David",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "united-monarchy"
+  },
+  {
+   "name": "Solomon",
+   "title": "King",
+   "start": -970,
+   "end": -931,
+   "article": "https://en.wikipedia.org/wiki/Solomon",
+   "source_url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "source_name": "Wikipedia: Kings of Israel and Judah",
+   "confidence": "curated-verified",
+   "polity_id": "united-monarchy"
+  }
+ ]
+}

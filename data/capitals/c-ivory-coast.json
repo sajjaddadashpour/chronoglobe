@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-ivory-coast",
+ "label": "Ivory Coast",
+ "records": [
+  {
+   "name": "Yamoussoukro",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Ivory_Coast",
+   "source_name": "Wikipedia: Ivory Coast (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

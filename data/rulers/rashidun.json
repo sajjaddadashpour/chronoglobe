@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "rashidun",
+ "label": "Rashidun Caliphate (Iran)",
+ "start": 651,
+ "end": 661,
+ "records": [
+  {
+   "name": "Uthman",
+   "title": "Caliph",
+   "start": 644,
+   "end": 656,
+   "article": "https://en.wikipedia.org/wiki/Uthman",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "rashidun"
+  },
+  {
+   "name": "Ali",
+   "title": "Caliph",
+   "start": 656,
+   "end": 661,
+   "article": "https://en.wikipedia.org/wiki/Ali",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "rashidun"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-finland",
+ "label": "Finland",
+ "records": [
+  {
+   "name": "Helsinki",
+   "start": 1917,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Finland",
+   "source_name": "Wikipedia: Finland (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

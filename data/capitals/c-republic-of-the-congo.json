@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-republic-of-the-congo",
+ "label": "Republic of the Congo",
+ "records": [
+  {
+   "name": "Brazzaville",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_the_Congo",
+   "source_name": "Wikipedia: Republic of the Congo (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

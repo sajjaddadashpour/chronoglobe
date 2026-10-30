@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-south-korea",
+ "label": "South Korea",
+ "records": [
+  {
+   "name": "Seoul",
+   "start": 1948,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/South_Korea",
+   "source_name": "Wikipedia: South Korea (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

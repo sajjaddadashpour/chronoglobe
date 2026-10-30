@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-ukraine",
+ "label": "Ukraine",
+ "records": [
+  {
+   "name": "Kyiv",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Ukraine",
+   "source_name": "Wikipedia: Ukraine (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

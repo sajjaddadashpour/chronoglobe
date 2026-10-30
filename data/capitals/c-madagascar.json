@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-madagascar",
+ "label": "Madagascar",
+ "records": [
+  {
+   "name": "Antananarivo",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Madagascar",
+   "source_name": "Wikipedia: Madagascar (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

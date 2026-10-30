@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "c-botswana",
+ "label": "Botswana",
+ "start": 1966,
+ "end": null,
+ "records": [
+  {
+   "name": "Seretse Khama",
+   "title": "President of Botswana",
+   "start": 1966,
+   "end": 1980,
+   "article": "https://en.wikipedia.org/wiki/Seretse_Khama",
+   "wikidata": "Q219962",
+   "source_url": "https://www.wikidata.org/wiki/Q866725",
+   "source_name": "Wikidata: President of Botswana (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-botswana"
+  },
+  {
+   "name": "Quett Masire",
+   "title": "President of Botswana",
+   "start": 1980,
+   "end": 1998,
+   "article": "https://en.wikipedia.org/wiki/Quett_Masire",
+   "wikidata": "Q310574",
+   "source_url": "https://www.wikidata.org/wiki/Q866725",
+   "source_name": "Wikidata: President of Botswana (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-botswana"
+  },
+  {
+   "name": "Festus Mogae",
+   "title": "President of Botswana",
+   "start": 1998,
+   "end": 2008,
+   "article": "https://en.wikipedia.org/wiki/Festus_Mogae",
+   "wikidata": "Q193238",
+   "source_url": "https://www.wikidata.org/wiki/Q866725",
+   "source_name": "Wikidata: President of Botswana (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-botswana"
+  },
+  {
+   "name": "Seretse Khama Ian Khama",
+   "title": "President of Botswana",
+   "start": 2008,
+   "end": 2018,
+   "article": "https://en.wikipedia.org/wiki/Ian_Khama",
+   "wikidata": "Q57449",
+   "source_url": "https://www.wikidata.org/wiki/Q866725",
+   "source_name": "Wikidata: President of Botswana (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-botswana"
+  },
+  {
+   "name": "Mokgweetsi Masisi",
+   "title": "President of Botswana",
+   "start": 2018,
+   "end": 2024,
+   "article": "https://en.wikipedia.org/wiki/Mokgweetsi_Masisi",
+   "wikidata": "Q18618891",
+   "source_url": "https://www.wikidata.org/wiki/Q866725",
+   "source_name": "Wikidata: President of Botswana (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-botswana"
+  },
+  {
+   "name": "Duma Boko",
+   "title": "President of Botswana",
+   "start": 2024,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Duma_Boko",
+   "wikidata": "Q18618881",
+   "source_url": "https://www.wikidata.org/wiki/Q866725",
+   "source_name": "Wikidata: President of Botswana (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-botswana"
+  }
+ ]
+}

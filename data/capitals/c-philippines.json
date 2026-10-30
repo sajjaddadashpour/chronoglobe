@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-philippines",
+ "label": "Philippines",
+ "records": [
+  {
+   "name": "Manila",
+   "start": 1946,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Philippines",
+   "source_name": "Wikipedia: Philippines (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

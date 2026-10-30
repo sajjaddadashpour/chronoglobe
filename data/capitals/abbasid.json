@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "abbasid",
+ "label": "Abbasid Caliphate (Iran)",
+ "records": [
+  {
+   "name": "Kufa",
+   "start": 750,
+   "end": 762,
+   "source_url": "https://en.wikipedia.org/wiki/Abbasid_Caliphate",
+   "source_name": "Wikipedia: Abbasid Caliphate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Baghdad",
+   "start": 762,
+   "end": 836,
+   "source_url": "https://en.wikipedia.org/wiki/Abbasid_Caliphate",
+   "source_name": "Wikipedia: Abbasid Caliphate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Samarra",
+   "start": 836,
+   "end": 892,
+   "source_url": "https://en.wikipedia.org/wiki/Abbasid_Caliphate",
+   "source_name": "Wikipedia: Abbasid Caliphate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

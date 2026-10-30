@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-yemen",
+ "label": "Yemen",
+ "records": [
+  {
+   "name": "Sanaa",
+   "start": 1990,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Yemen",
+   "source_name": "Wikipedia: Yemen (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

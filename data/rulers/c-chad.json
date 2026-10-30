@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "c-chad",
+ "label": "Chad",
+ "start": 1960,
+ "end": null,
+ "records": [
+  {
+   "name": "François Tombalbaye",
+   "title": "President of Chad",
+   "start": 1960,
+   "end": 1975,
+   "article": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Tombalbaye",
+   "wikidata": "Q297812",
+   "source_url": "https://www.wikidata.org/wiki/Q28003132",
+   "source_name": "Wikidata: President of Chad (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-chad"
+  },
+  {
+   "name": "Lol Mahamat Choua",
+   "title": "President of Chad",
+   "start": 1979,
+   "end": 1979,
+   "article": "https://en.wikipedia.org/wiki/Lol_Mahamat_Choua",
+   "wikidata": "Q500374",
+   "source_url": "https://www.wikidata.org/wiki/Q28003132",
+   "source_name": "Wikidata: President of Chad (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-chad"
+  },
+  {
+   "name": "Goukouni Oueddei",
+   "title": "President of Chad",
+   "start": 1979,
+   "end": 1982,
+   "article": "https://en.wikipedia.org/wiki/Goukouni_Oueddei",
+   "wikidata": "Q548636",
+   "source_url": "https://www.wikidata.org/wiki/Q28003132",
+   "source_name": "Wikidata: President of Chad (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-chad"
+  },
+  {
+   "name": "Hissène Habré",
+   "title": "President of Chad",
+   "start": 1982,
+   "end": 1990,
+   "article": "https://en.wikipedia.org/wiki/Hiss%C3%A8ne_Habr%C3%A9",
+   "wikidata": "Q310886",
+   "source_url": "https://www.wikidata.org/wiki/Q28003132",
+   "source_name": "Wikidata: President of Chad (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-chad"
+  },
+  {
+   "name": "Idriss Déby",
+   "title": "President of Chad",
+   "start": 1990,
+   "end": 2021,
+   "article": "https://en.wikipedia.org/wiki/Idriss_D%C3%A9by",
+   "wikidata": "Q57350",
+   "source_url": "https://www.wikidata.org/wiki/Q28003132",
+   "source_name": "Wikidata: President of Chad (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-chad"
+  },
+  {
+   "name": "Mahamat Déby",
+   "title": "President of Chad",
+   "start": 2021,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Mahamat_D%C3%A9by",
+   "wikidata": "Q16206405",
+   "source_url": "https://www.wikidata.org/wiki/Q28003132",
+   "source_name": "Wikidata: President of Chad (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-chad"
+  }
+ ]
+}

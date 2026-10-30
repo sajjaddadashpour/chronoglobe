@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-vietnam",
+ "label": "Vietnam",
+ "records": [
+  {
+   "name": "Hanoi",
+   "start": 1976,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Vietnam",
+   "source_name": "Wikipedia: Vietnam (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

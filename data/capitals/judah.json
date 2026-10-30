@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "judah",
+ "label": "Kingdom of Judah",
+ "records": [
+  {
+   "name": "Jerusalem",
+   "start": -722,
+   "end": -587,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Judah",
+   "source_name": "Wikipedia: Kingdom of Judah",
+   "confidence": "curated-verified"
+  }
+ ]
+}

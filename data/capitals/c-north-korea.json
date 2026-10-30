@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-north-korea",
+ "label": "North Korea",
+ "records": [
+  {
+   "name": "Pyongyang",
+   "start": 1948,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/North_Korea",
+   "source_name": "Wikipedia: North Korea (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "alexander",
+ "label": "Empire of Alexander the Great",
+ "records": [
+  {
+   "name": "Babylon",
+   "start": -331,
+   "end": -312,
+   "source_url": "https://en.wikipedia.org/wiki/Babylon",
+   "source_name": "Wikipedia: Babylon",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-algeria",
+ "label": "Algeria",
+ "records": [
+  {
+   "name": "Algiers",
+   "start": 1962,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Algeria",
+   "source_name": "Wikipedia: Algeria (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "israel-and-judah",
+ "label": "Kingdoms of Israel (Samaria) and Judah (Jerusalem)",
+ "records": [
+  {
+   "name": "Jerusalem (Judah)",
+   "start": -931,
+   "end": -722,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Judah",
+   "source_name": "Wikipedia: Kingdom of Judah",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Samaria (Israel)",
+   "start": -880,
+   "end": -722,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Israel_%28Samaria%29",
+   "source_name": "Wikipedia: Kingdom of Israel (Samaria)",
+   "confidence": "curated-verified"
+  }
+ ]
+}

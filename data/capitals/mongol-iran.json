@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "mongol-iran",
+ "label": "Mongol Empire (Iran)",
+ "records": [
+  {
+   "name": "Avarga",
+   "start": 1206,
+   "end": 1235,
+   "source_url": "https://en.wikipedia.org/wiki/Mongol_Empire",
+   "source_name": "Wikipedia: Mongol Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Karakorum",
+   "start": 1235,
+   "end": 1271,
+   "source_url": "https://en.wikipedia.org/wiki/Mongol_Empire",
+   "source_name": "Wikipedia: Mongol Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

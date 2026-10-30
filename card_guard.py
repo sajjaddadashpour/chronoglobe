@@ -1,0 +1,11 @@
+"""Semantic guard for polity cards: accept only states, peoples, cultures, dynasties, places and periods."""
+import re
+BAD_DESC=re.compile(r'\b(film|movie|television|TV series|sitcom|episode|album|song|single by|novel|book|video game|band|musical|opera|play by|fictional|character|comic|manga|anime|actor|actress|singer|rapper|footballer|politician|businessman|company|software|magazine|newspaper|board game|painting|poem|short story|documentary|racehorse|ship|aircraft|given name|surname|disambiguation)\b',re.I)
+BAD_P31={'Q11424','Q5398426','Q482994','Q134556','Q7366','Q7725634','Q571','Q8261','Q7889','Q215380','Q5','Q95074','Q15416','Q21191270','Q1004','Q4830453','Q202444','Q101352','Q4167410','Q24862','Q105543609','Q47461344','Q24856','Q1667921','Q5741069'}
+def bad(c):
+    """Return a reason string if this card's article is not a polity/people/place/period, else None."""
+    d=c.get('description') or ''
+    if BAD_DESC.search(d):return 'description: '+d
+    hit=BAD_P31.intersection(c.get('p31') or [])
+    if hit:return 'instance of '+','.join(sorted(hit))
+    return None

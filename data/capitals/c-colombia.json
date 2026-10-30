@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-colombia",
+ "label": "Colombia",
+ "records": [
+  {
+   "name": "Bogotá",
+   "start": 1819,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Colombia",
+   "source_name": "Wikipedia: Colombia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

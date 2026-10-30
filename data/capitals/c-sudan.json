@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-sudan",
+ "label": "Sudan",
+ "records": [
+  {
+   "name": "Khartoum",
+   "start": 1956,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Sudan",
+   "source_name": "Wikipedia: Sudan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

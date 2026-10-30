@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-ecuador",
+ "label": "Ecuador",
+ "records": [
+  {
+   "name": "Quito",
+   "start": 1830,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Ecuador",
+   "source_name": "Wikipedia: Ecuador (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-chile",
+ "label": "Chile",
+ "records": [
+  {
+   "name": "Santiago",
+   "start": 1818,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Chile",
+   "source_name": "Wikipedia: Chile (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

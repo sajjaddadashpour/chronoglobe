@@ -113,7 +113,10 @@
      "title": "Prime Minister"
     }
    ],
-   "article": "Pahlavi_Iran"
+   "article": "Pahlavi_Iran",
+   "image_slugs": [
+    "pahlavi-iran"
+   ]
   },
   {
    "id": "islamic-republic-iran",
@@ -355,6 +358,9 @@
      "end": 1822,
      "page": "United_Kingdom_of_Portugal,_Brazil_and_the_Algarves"
     }
+   ],
+   "image_slugs": [
+    "kingdom-of-brazil"
    ]
   },
   {
@@ -370,7 +376,11 @@
      "title": "Emperor"
     }
    ],
-   "article": "Empire_of_Brazil"
+   "article": "Empire_of_Brazil",
+   "image_slugs": [
+    "empire-of-brazil",
+    "kingdom-of-brazil"
+   ]
   },
   {
    "id": "brazil",
@@ -1253,6 +1263,1429 @@
      "title": "Shah"
     }
    ]
+  },
+  {
+   "id": "c-bolivia",
+   "label": "Bolivia",
+   "start": 1825,
+   "end": null,
+   "article": "Bolivia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q750"
+    }
+   ]
+  },
+  {
+   "id": "c-colombia",
+   "label": "Colombia",
+   "start": 1819,
+   "end": null,
+   "article": "Colombia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q739"
+    }
+   ]
+  },
+  {
+   "id": "c-peru",
+   "label": "Peru",
+   "start": 1821,
+   "end": null,
+   "article": "Peru",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q419"
+    }
+   ]
+  },
+  {
+   "id": "c-mongolia",
+   "label": "Mongolia",
+   "start": 1911,
+   "end": null,
+   "article": "Mongolia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q711"
+    }
+   ]
+  },
+  {
+   "id": "c-algeria",
+   "label": "Algeria",
+   "start": 1962,
+   "end": null,
+   "article": "Algeria",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q262"
+    }
+   ]
+  },
+  {
+   "id": "c-sudan",
+   "label": "Sudan",
+   "start": 1956,
+   "end": null,
+   "article": "Sudan",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1049"
+    }
+   ]
+  },
+  {
+   "id": "c-angola",
+   "label": "Angola",
+   "start": 1975,
+   "end": null,
+   "article": "Angola",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q916"
+    }
+   ]
+  },
+  {
+   "id": "c-south-africa",
+   "label": "South Africa",
+   "start": 1910,
+   "end": null,
+   "article": "South_Africa",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q258"
+    }
+   ]
+  },
+  {
+   "id": "c-libya",
+   "label": "Libya",
+   "start": 1951,
+   "end": null,
+   "article": "Libya",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1016"
+    }
+   ]
+  },
+  {
+   "id": "c-niger",
+   "label": "Niger",
+   "start": 1960,
+   "end": null,
+   "article": "Niger",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1032"
+    }
+   ]
+  },
+  {
+   "id": "c-mauritania",
+   "label": "Mauritania",
+   "start": 1960,
+   "end": null,
+   "article": "Mauritania",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1025"
+    }
+   ]
+  },
+  {
+   "id": "c-mali",
+   "label": "Mali",
+   "start": 1960,
+   "end": null,
+   "article": "Mali",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q912"
+    }
+   ]
+  },
+  {
+   "id": "c-chad",
+   "label": "Chad",
+   "start": 1960,
+   "end": null,
+   "article": "Chad",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q657"
+    }
+   ]
+  },
+  {
+   "id": "c-venezuela",
+   "label": "Venezuela",
+   "start": 1811,
+   "end": null,
+   "article": "Venezuela",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q717"
+    }
+   ]
+  },
+  {
+   "id": "c-democratic-republic-of-the-congo",
+   "label": "Democratic Republic of the Congo",
+   "start": 1960,
+   "end": null,
+   "article": "Democratic_Republic_of_the_Congo",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q974"
+    }
+   ]
+  },
+  {
+   "id": "c-denmark",
+   "label": "Denmark",
+   "start": 1849,
+   "end": null,
+   "article": "Denmark",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q35"
+    }
+   ]
+  },
+  {
+   "id": "c-afghanistan",
+   "label": "Afghanistan",
+   "start": 1926,
+   "end": null,
+   "article": "Afghanistan",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q889"
+    }
+   ]
+  },
+  {
+   "id": "c-morocco",
+   "label": "Morocco",
+   "start": 1956,
+   "end": null,
+   "article": "Morocco",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1028"
+    }
+   ]
+  },
+  {
+   "id": "c-chile",
+   "label": "Chile",
+   "start": 1818,
+   "end": null,
+   "article": "Chile",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q298"
+    }
+   ]
+  },
+  {
+   "id": "c-pakistan",
+   "label": "Pakistan",
+   "start": 1947,
+   "end": null,
+   "article": "Pakistan",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q843"
+    }
+   ]
+  },
+  {
+   "id": "c-nigeria",
+   "label": "Nigeria",
+   "start": 1960,
+   "end": null,
+   "article": "Nigeria",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1033"
+    }
+   ]
+  },
+  {
+   "id": "c-thailand",
+   "label": "Thailand",
+   "start": 1932,
+   "end": null,
+   "article": "Thailand",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q869"
+    }
+   ]
+  },
+  {
+   "id": "c-iraq",
+   "label": "Iraq",
+   "start": 1921,
+   "end": null,
+   "article": "Iraq",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q796"
+    }
+   ]
+  },
+  {
+   "id": "c-poland",
+   "label": "Poland",
+   "start": 1918,
+   "end": null,
+   "article": "Poland",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q36"
+    }
+   ]
+  },
+  {
+   "id": "c-ukraine",
+   "label": "Ukraine",
+   "start": 1991,
+   "end": null,
+   "article": "Ukraine",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q212"
+    }
+   ]
+  },
+  {
+   "id": "c-sweden",
+   "label": "Sweden",
+   "start": 1809,
+   "end": null,
+   "article": "Sweden",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q34"
+    }
+   ]
+  },
+  {
+   "id": "c-norway",
+   "label": "Norway",
+   "start": 1905,
+   "end": null,
+   "article": "Norway",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q20"
+    }
+   ]
+  },
+  {
+   "id": "c-finland",
+   "label": "Finland",
+   "start": 1917,
+   "end": null,
+   "article": "Finland",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q33"
+    }
+   ]
+  },
+  {
+   "id": "c-italy",
+   "label": "Italy",
+   "start": 1861,
+   "end": null,
+   "article": "Italy",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q38"
+    }
+   ]
+  },
+  {
+   "id": "c-tanzania",
+   "label": "Tanzania",
+   "start": 1961,
+   "end": null,
+   "article": "Tanzania",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q924"
+    }
+   ]
+  },
+  {
+   "id": "c-kenya",
+   "label": "Kenya",
+   "start": 1963,
+   "end": null,
+   "article": "Kenya",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q114"
+    }
+   ]
+  },
+  {
+   "id": "c-somalia",
+   "label": "Somalia",
+   "start": 1960,
+   "end": null,
+   "article": "Somalia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1045"
+    }
+   ]
+  },
+  {
+   "id": "c-mozambique",
+   "label": "Mozambique",
+   "start": 1975,
+   "end": null,
+   "article": "Mozambique",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1029"
+    }
+   ]
+  },
+  {
+   "id": "c-zambia",
+   "label": "Zambia",
+   "start": 1964,
+   "end": null,
+   "article": "Zambia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q953"
+    }
+   ]
+  },
+  {
+   "id": "c-namibia",
+   "label": "Namibia",
+   "start": 1990,
+   "end": null,
+   "article": "Namibia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1030"
+    }
+   ]
+  },
+  {
+   "id": "c-botswana",
+   "label": "Botswana",
+   "start": 1966,
+   "end": null,
+   "article": "Botswana",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q963"
+    }
+   ]
+  },
+  {
+   "id": "c-madagascar",
+   "label": "Madagascar",
+   "start": 1960,
+   "end": null,
+   "article": "Madagascar",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1019"
+    }
+   ]
+  },
+  {
+   "id": "c-ivory-coast",
+   "label": "Ivory Coast",
+   "start": 1960,
+   "end": null,
+   "article": "Ivory_Coast",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1008"
+    }
+   ]
+  },
+  {
+   "id": "c-cameroon",
+   "label": "Cameroon",
+   "start": 1960,
+   "end": null,
+   "article": "Cameroon",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1009"
+    }
+   ]
+  },
+  {
+   "id": "c-central-african-republic",
+   "label": "Central African Republic",
+   "start": 1960,
+   "end": null,
+   "article": "Central_African_Republic",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q929"
+    }
+   ]
+  },
+  {
+   "id": "c-republic-of-the-congo",
+   "label": "Republic of the Congo",
+   "start": 1960,
+   "end": null,
+   "article": "Republic_of_the_Congo",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q971"
+    }
+   ]
+  },
+  {
+   "id": "c-zimbabwe",
+   "label": "Zimbabwe",
+   "start": 1980,
+   "end": null,
+   "article": "Zimbabwe",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q954"
+    }
+   ]
+  },
+  {
+   "id": "c-paraguay",
+   "label": "Paraguay",
+   "start": 1811,
+   "end": null,
+   "article": "Paraguay",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q733"
+    }
+   ]
+  },
+  {
+   "id": "c-ecuador",
+   "label": "Ecuador",
+   "start": 1830,
+   "end": null,
+   "article": "Ecuador",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q736"
+    }
+   ]
+  },
+  {
+   "id": "c-yemen",
+   "label": "Yemen",
+   "start": 1990,
+   "end": null,
+   "article": "Yemen",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q805"
+    }
+   ]
+  },
+  {
+   "id": "c-oman",
+   "label": "Oman",
+   "start": 1970,
+   "end": null,
+   "article": "Oman",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q842"
+    }
+   ]
+  },
+  {
+   "id": "c-burma",
+   "label": "Burma",
+   "start": 1948,
+   "end": null,
+   "article": "Burma",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q836"
+    }
+   ]
+  },
+  {
+   "id": "c-vietnam",
+   "label": "Vietnam",
+   "start": 1976,
+   "end": null,
+   "article": "Vietnam",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q881"
+    }
+   ]
+  },
+  {
+   "id": "c-malaysia",
+   "label": "Malaysia",
+   "start": 1957,
+   "end": null,
+   "article": "Malaysia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q833"
+    }
+   ]
+  },
+  {
+   "id": "c-turkmenistan",
+   "label": "Turkmenistan",
+   "start": 1991,
+   "end": null,
+   "article": "Turkmenistan",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q874"
+    }
+   ]
+  },
+  {
+   "id": "c-uzbekistan",
+   "label": "Uzbekistan",
+   "start": 1991,
+   "end": null,
+   "article": "Uzbekistan",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q265"
+    }
+   ]
+  },
+  {
+   "id": "c-south-korea",
+   "label": "South Korea",
+   "start": 1948,
+   "end": null,
+   "article": "South_Korea",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q884"
+    }
+   ]
+  },
+  {
+   "id": "c-north-korea",
+   "label": "North Korea",
+   "start": 1948,
+   "end": null,
+   "article": "North_Korea",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q423"
+    }
+   ]
+  },
+  {
+   "id": "c-philippines",
+   "label": "Philippines",
+   "start": 1946,
+   "end": null,
+   "article": "Philippines",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q928"
+    }
+   ]
+  },
+  {
+   "id": "united-monarchy",
+   "label": "United Monarchy of Israel (scale debated by historians)",
+   "start": -1050,
+   "end": -931,
+   "article": "Kingdom_of_Israel_(united_monarchy)",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King",
+     "records": [
+      {
+       "name": "Saul",
+       "title": "King",
+       "start": -1050,
+       "end": -1010,
+       "page": "Saul",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "David",
+       "title": "King",
+       "start": -1010,
+       "end": -970,
+       "page": "David",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Solomon",
+       "title": "King",
+       "start": -970,
+       "end": -931,
+       "page": "Solomon",
+       "verify": "Kings_of_Israel_and_Judah"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Jerusalem",
+     "start": -1010,
+     "end": -931,
+     "page": "Kingdom_of_Israel_(united_monarchy)"
+    }
+   ]
+  },
+  {
+   "id": "israel-and-judah",
+   "label": "Kingdoms of Israel (Samaria) and Judah (Jerusalem)",
+   "start": -931,
+   "end": -722,
+   "article": "Kingdom_of_Israel_(Samaria)",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Judah",
+     "records": [
+      {
+       "name": "Rehoboam",
+       "title": "King of Judah",
+       "start": -931,
+       "end": -913,
+       "page": "Rehoboam",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Abijah of Judah",
+       "title": "King of Judah",
+       "start": -913,
+       "end": -911,
+       "page": "Abijah_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Asa of Judah",
+       "title": "King of Judah",
+       "start": -911,
+       "end": -870,
+       "page": "Asa_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoshaphat",
+       "title": "King of Judah",
+       "start": -870,
+       "end": -848,
+       "page": "Jehoshaphat",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoram of Judah",
+       "title": "King of Judah",
+       "start": -848,
+       "end": -841,
+       "page": "Jehoram_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Ahaziah of Judah",
+       "title": "King of Judah",
+       "start": -841,
+       "end": -841,
+       "page": "Ahaziah_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Athaliah",
+       "title": "King of Judah",
+       "start": -841,
+       "end": -835,
+       "page": "Athaliah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoash of Judah",
+       "title": "King of Judah",
+       "start": -835,
+       "end": -796,
+       "page": "Jehoash_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Amaziah of Judah",
+       "title": "King of Judah",
+       "start": -796,
+       "end": -767,
+       "page": "Amaziah_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Uzziah",
+       "title": "King of Judah",
+       "start": -767,
+       "end": -740,
+       "page": "Uzziah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jotham of Judah",
+       "title": "King of Judah",
+       "start": -740,
+       "end": -732,
+       "page": "Jotham_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Ahaz",
+       "title": "King of Judah",
+       "start": -732,
+       "end": -716,
+       "page": "Ahaz",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Hezekiah",
+       "title": "King of Judah",
+       "start": -716,
+       "end": -687,
+       "page": "Hezekiah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Manasseh of Judah",
+       "title": "King of Judah",
+       "start": -687,
+       "end": -643,
+       "page": "Manasseh_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Amon of Judah",
+       "title": "King of Judah",
+       "start": -643,
+       "end": -641,
+       "page": "Amon_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Josiah",
+       "title": "King of Judah",
+       "start": -641,
+       "end": -609,
+       "page": "Josiah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoahaz of Judah",
+       "title": "King of Judah",
+       "start": -609,
+       "end": -609,
+       "page": "Jehoahaz_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoiakim",
+       "title": "King of Judah",
+       "start": -609,
+       "end": -598,
+       "page": "Jehoiakim",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jeconiah",
+       "title": "King of Judah",
+       "start": -598,
+       "end": -597,
+       "page": "Jeconiah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Zedekiah",
+       "title": "King of Judah",
+       "start": -597,
+       "end": -587,
+       "page": "Zedekiah",
+       "verify": "Kings_of_Israel_and_Judah"
+      }
+     ]
+    },
+    {
+     "type": "manual",
+     "title": "King of Israel",
+     "records": [
+      {
+       "name": "Jeroboam I",
+       "title": "King of Israel",
+       "start": -931,
+       "end": -910,
+       "page": "Jeroboam_I",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Nadab of Israel",
+       "title": "King of Israel",
+       "start": -910,
+       "end": -909,
+       "page": "Nadab_of_Israel",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Baasha of Israel",
+       "title": "King of Israel",
+       "start": -909,
+       "end": -886,
+       "page": "Baasha_of_Israel",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Elah of Israel",
+       "title": "King of Israel",
+       "start": -886,
+       "end": -885,
+       "page": "Elah_of_Israel",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Zimri (king)",
+       "title": "King of Israel",
+       "start": -885,
+       "end": -885,
+       "page": "Zimri_(king)",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Omri",
+       "title": "King of Israel",
+       "start": -885,
+       "end": -874,
+       "page": "Omri",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Ahab",
+       "title": "King of Israel",
+       "start": -874,
+       "end": -853,
+       "page": "Ahab",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Ahaziah of Israel",
+       "title": "King of Israel",
+       "start": -853,
+       "end": -852,
+       "page": "Ahaziah_of_Israel",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoram of Israel",
+       "title": "King of Israel",
+       "start": -852,
+       "end": -841,
+       "page": "Jehoram_of_Israel",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehu",
+       "title": "King of Israel",
+       "start": -841,
+       "end": -814,
+       "page": "Jehu",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoahaz of Israel",
+       "title": "King of Israel",
+       "start": -814,
+       "end": -798,
+       "page": "Jehoahaz_of_Israel",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoash of Israel",
+       "title": "King of Israel",
+       "start": -798,
+       "end": -782,
+       "page": "Jehoash_of_Israel",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jeroboam II",
+       "title": "King of Israel",
+       "start": -782,
+       "end": -753,
+       "page": "Jeroboam_II",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Zechariah of Israel",
+       "title": "King of Israel",
+       "start": -753,
+       "end": -752,
+       "page": "Zechariah_of_Israel",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Shallum of Israel",
+       "title": "King of Israel",
+       "start": -752,
+       "end": -752,
+       "page": "Shallum_of_Israel",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Menahem",
+       "title": "King of Israel",
+       "start": -752,
+       "end": -742,
+       "page": "Menahem",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Pekahiah",
+       "title": "King of Israel",
+       "start": -742,
+       "end": -740,
+       "page": "Pekahiah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Pekah",
+       "title": "King of Israel",
+       "start": -740,
+       "end": -732,
+       "page": "Pekah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Hoshea",
+       "title": "King of Israel",
+       "start": -732,
+       "end": -722,
+       "page": "Hoshea",
+       "verify": "Kings_of_Israel_and_Judah"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Jerusalem (Judah)",
+     "start": -931,
+     "end": -722,
+     "page": "Kingdom_of_Judah"
+    },
+    {
+     "name": "Samaria (Israel)",
+     "start": -880,
+     "end": -722,
+     "page": "Kingdom_of_Israel_(Samaria)"
+    }
+   ]
+  },
+  {
+   "id": "judah",
+   "label": "Kingdom of Judah",
+   "start": -722,
+   "end": -587,
+   "article": "Kingdom_of_Judah",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Judah",
+     "records": [
+      {
+       "name": "Rehoboam",
+       "title": "King of Judah",
+       "start": -931,
+       "end": -913,
+       "page": "Rehoboam",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Abijah of Judah",
+       "title": "King of Judah",
+       "start": -913,
+       "end": -911,
+       "page": "Abijah_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Asa of Judah",
+       "title": "King of Judah",
+       "start": -911,
+       "end": -870,
+       "page": "Asa_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoshaphat",
+       "title": "King of Judah",
+       "start": -870,
+       "end": -848,
+       "page": "Jehoshaphat",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoram of Judah",
+       "title": "King of Judah",
+       "start": -848,
+       "end": -841,
+       "page": "Jehoram_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Ahaziah of Judah",
+       "title": "King of Judah",
+       "start": -841,
+       "end": -841,
+       "page": "Ahaziah_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Athaliah",
+       "title": "King of Judah",
+       "start": -841,
+       "end": -835,
+       "page": "Athaliah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoash of Judah",
+       "title": "King of Judah",
+       "start": -835,
+       "end": -796,
+       "page": "Jehoash_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Amaziah of Judah",
+       "title": "King of Judah",
+       "start": -796,
+       "end": -767,
+       "page": "Amaziah_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Uzziah",
+       "title": "King of Judah",
+       "start": -767,
+       "end": -740,
+       "page": "Uzziah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jotham of Judah",
+       "title": "King of Judah",
+       "start": -740,
+       "end": -732,
+       "page": "Jotham_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Ahaz",
+       "title": "King of Judah",
+       "start": -732,
+       "end": -716,
+       "page": "Ahaz",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Hezekiah",
+       "title": "King of Judah",
+       "start": -716,
+       "end": -687,
+       "page": "Hezekiah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Manasseh of Judah",
+       "title": "King of Judah",
+       "start": -687,
+       "end": -643,
+       "page": "Manasseh_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Amon of Judah",
+       "title": "King of Judah",
+       "start": -643,
+       "end": -641,
+       "page": "Amon_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Josiah",
+       "title": "King of Judah",
+       "start": -641,
+       "end": -609,
+       "page": "Josiah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoahaz of Judah",
+       "title": "King of Judah",
+       "start": -609,
+       "end": -609,
+       "page": "Jehoahaz_of_Judah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jehoiakim",
+       "title": "King of Judah",
+       "start": -609,
+       "end": -598,
+       "page": "Jehoiakim",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Jeconiah",
+       "title": "King of Judah",
+       "start": -598,
+       "end": -597,
+       "page": "Jeconiah",
+       "verify": "Kings_of_Israel_and_Judah"
+      },
+      {
+       "name": "Zedekiah",
+       "title": "King of Judah",
+       "start": -597,
+       "end": -587,
+       "page": "Zedekiah",
+       "verify": "Kings_of_Israel_and_Judah"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Jerusalem",
+     "start": -722,
+     "end": -587,
+     "page": "Kingdom_of_Judah"
+    }
+   ]
+  },
+  {
+   "id": "medes",
+   "label": "Median Empire",
+   "start": -727,
+   "end": -550,
+   "article": "Medes",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Medes",
+     "title": "King"
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Ecbatana",
+     "start": -727,
+     "end": -550,
+     "page": "Ecbatana"
+    }
+   ]
+  },
+  {
+   "id": "alexander",
+   "label": "Empire of Alexander the Great",
+   "start": -331,
+   "end": -312,
+   "article": "Macedonian_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Alexander",
+     "title": "King"
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Babylon",
+     "start": -331,
+     "end": -312,
+     "page": "Babylon"
+    }
+   ]
+  },
+  {
+   "id": "rashidun",
+   "label": "Rashidun Caliphate (Iran)",
+   "start": 651,
+   "end": 661,
+   "article": "Rashidun_Caliphate",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Rashidun",
+     "title": "Caliph"
+    }
+   ]
+  },
+  {
+   "id": "umayyad",
+   "label": "Umayyad Caliphate (Iran)",
+   "start": 661,
+   "end": 750,
+   "article": "Umayyad_Caliphate",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Umayyad",
+     "title": "Caliph"
+    }
+   ]
+  },
+  {
+   "id": "abbasid",
+   "label": "Abbasid Caliphate (Iran)",
+   "start": 750,
+   "end": 875,
+   "article": "Abbasid_Caliphate",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Abbasid",
+     "title": "Caliph"
+    }
+   ]
+  },
+  {
+   "id": "khwarazmian",
+   "label": "Khwarazmian Empire",
+   "start": 1194,
+   "end": 1221,
+   "article": "Khwarazmian_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Khwarazm",
+     "title": "Shah"
+    }
+   ]
+  },
+  {
+   "id": "mongol-iran",
+   "label": "Mongol Empire (Iran)",
+   "start": 1221,
+   "end": 1256,
+   "article": "Mongol_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Mongol Empire",
+     "title": "Great Khan"
+    }
+   ]
+  },
+  {
+   "id": "aq-qoyunlu",
+   "label": "Aq Qoyunlu",
+   "start": 1469,
+   "end": 1501,
+   "article": "Aq_Qoyunlu",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Aq Qoyunlu",
+     "title": "Sultan"
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Tabriz",
+     "start": 1469,
+     "end": 1501,
+     "page": "Aq_Qoyunlu"
+    }
+   ]
   }
  ],
  "snapshots": {
@@ -1456,19 +2889,219 @@
   "Parthia": "lineage:iran",
   "Sasanian dependencies": "lineage:iran",
   "Buyid Emirate": "lineage:iran",
-  "Buyid dynasty": "lineage:iran"
+  "Buyid dynasty": "lineage:iran",
+  "Bolivia": [
+   "c-bolivia"
+  ],
+  "Colombia": [
+   "c-colombia"
+  ],
+  "Peru": [
+   "c-peru"
+  ],
+  "Mongolia": [
+   "c-mongolia"
+  ],
+  "Algeria": [
+   "c-algeria"
+  ],
+  "Sudan": [
+   "c-sudan"
+  ],
+  "Angola": [
+   "c-angola"
+  ],
+  "South Africa": [
+   "c-south-africa"
+  ],
+  "Libya": [
+   "c-libya"
+  ],
+  "Niger": [
+   "c-niger"
+  ],
+  "Mauritania": [
+   "c-mauritania"
+  ],
+  "Mali": [
+   "c-mali"
+  ],
+  "Chad": [
+   "c-chad"
+  ],
+  "Venezuela": [
+   "c-venezuela"
+  ],
+  "Democratic Republic of the Congo": [
+   "c-democratic-republic-of-the-congo"
+  ],
+  "Denmark": [
+   "c-denmark"
+  ],
+  "Afghanistan": [
+   "c-afghanistan"
+  ],
+  "Morocco": [
+   "c-morocco"
+  ],
+  "Chile": [
+   "c-chile"
+  ],
+  "Pakistan": [
+   "c-pakistan"
+  ],
+  "Nigeria": [
+   "c-nigeria"
+  ],
+  "Thailand": [
+   "c-thailand"
+  ],
+  "Iraq": [
+   "c-iraq"
+  ],
+  "Poland": [
+   "c-poland"
+  ],
+  "Ukraine": [
+   "c-ukraine"
+  ],
+  "Sweden": [
+   "c-sweden"
+  ],
+  "Norway": [
+   "c-norway"
+  ],
+  "Finland": [
+   "c-finland"
+  ],
+  "Italy": [
+   "c-italy"
+  ],
+  "Tanzania": [
+   "c-tanzania"
+  ],
+  "Kenya": [
+   "c-kenya"
+  ],
+  "Somalia": [
+   "c-somalia"
+  ],
+  "Mozambique": [
+   "c-mozambique"
+  ],
+  "Zambia": [
+   "c-zambia"
+  ],
+  "Namibia": [
+   "c-namibia"
+  ],
+  "Botswana": [
+   "c-botswana"
+  ],
+  "Madagascar": [
+   "c-madagascar"
+  ],
+  "Ivory Coast": [
+   "c-ivory-coast"
+  ],
+  "Cameroon": [
+   "c-cameroon"
+  ],
+  "Central African Republic": [
+   "c-central-african-republic"
+  ],
+  "Republic of the Congo": [
+   "c-republic-of-the-congo"
+  ],
+  "Zimbabwe": [
+   "c-zimbabwe"
+  ],
+  "Paraguay": [
+   "c-paraguay"
+  ],
+  "Ecuador": [
+   "c-ecuador"
+  ],
+  "Yemen": [
+   "c-yemen"
+  ],
+  "Oman": [
+   "c-oman"
+  ],
+  "Burma": [
+   "c-burma"
+  ],
+  "Vietnam": [
+   "c-vietnam"
+  ],
+  "Malaysia": [
+   "c-malaysia"
+  ],
+  "Turkmenistan": [
+   "c-turkmenistan"
+  ],
+  "Uzbekistan": [
+   "c-uzbekistan"
+  ],
+  "South Korea": [
+   "c-south-korea"
+  ],
+  "North Korea": [
+   "c-north-korea"
+  ],
+  "Philippines": [
+   "c-philippines"
+  ],
+  "Zaire": [
+   "c-democratic-republic-of-the-congo"
+  ],
+  "Korea, Republic of": [
+   "c-south-korea"
+  ],
+  "Korea, Democratic People's Republic of": [
+   "c-north-korea"
+  ],
+  "Tanzania, United Republic of": [
+   "c-tanzania"
+  ],
+  "Siam": [
+   "c-thailand"
+  ],
+  "Myanmar": [
+   "c-burma"
+  ],
+  "Viet Nam": [
+   "c-vietnam"
+  ],
+  "Union of South Africa": [
+   "c-south-africa"
+  ],
+  "Kingdom of David and Solomon": "lineage:israel",
+  "Israel": "lineage:israel",
+  "Judah": "lineage:israel",
+  "Kingdom of Judah": "lineage:israel",
+  "Kingdom of Israel": "lineage:israel",
+  "Israel and Judah": "lineage:israel"
  },
  "lineages": {
   "iran": [
+   "medes",
    "achaemenid",
+   "alexander",
    "seleucid",
    "parthian",
    "sasanian",
+   "rashidun",
+   "umayyad",
+   "abbasid",
    "samanid",
    "buyid",
    "seljuk",
+   "khwarazmian",
+   "mongol-iran",
    "ilkhanate",
    "timurid",
+   "aq-qoyunlu",
    "safavid-iran",
    "hotaki",
    "afsharid-iran",
@@ -1476,6 +3109,11 @@
    "qajar-iran",
    "pahlavi-iran",
    "islamic-republic-iran"
+  ],
+  "israel": [
+   "united-monarchy",
+   "israel-and-judah",
+   "judah"
   ]
  }
 }

@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "c-angola",
+ "label": "Angola",
+ "start": 1975,
+ "end": null,
+ "records": [
+  {
+   "name": "Agostinho Neto",
+   "title": "President of Angola",
+   "start": 1975,
+   "end": 1979,
+   "article": "https://en.wikipedia.org/wiki/Agostinho_Neto",
+   "wikidata": "Q181665",
+   "source_url": "https://www.wikidata.org/wiki/Q846091",
+   "source_name": "Wikidata: President of Angola (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-angola"
+  },
+  {
+   "name": "José Eduardo dos Santos",
+   "title": "President of Angola",
+   "start": 1979,
+   "end": 2017,
+   "article": "https://en.wikipedia.org/wiki/Jos%C3%A9_Eduardo_dos_Santos",
+   "wikidata": "Q57313",
+   "source_url": "https://www.wikidata.org/wiki/Q846091",
+   "source_name": "Wikidata: President of Angola (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-angola"
+  },
+  {
+   "name": "Lúcio Lara",
+   "title": "President of Angola",
+   "start": 1979,
+   "end": 1979,
+   "article": "https://en.wikipedia.org/wiki/L%C3%BAcio_Lara",
+   "wikidata": "Q1479462",
+   "source_url": "https://www.wikidata.org/wiki/Q846091",
+   "source_name": "Wikidata: President of Angola (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-angola"
+  },
+  {
+   "name": "João Lourenço",
+   "title": "President of Angola",
+   "start": 2017,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Louren%C3%A7o",
+   "wikidata": "Q28650390",
+   "source_url": "https://www.wikidata.org/wiki/Q846091",
+   "source_name": "Wikidata: President of Angola (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-angola"
+  }
+ ]
+}

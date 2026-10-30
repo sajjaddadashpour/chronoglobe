@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-venezuela",
+ "label": "Venezuela",
+ "records": [
+  {
+   "name": "Caracas",
+   "start": 1811,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Venezuela",
+   "source_name": "Wikipedia: Venezuela (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

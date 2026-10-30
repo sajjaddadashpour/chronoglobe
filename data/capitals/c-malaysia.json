@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-malaysia",
+ "label": "Malaysia",
+ "records": [
+  {
+   "name": "Kuala Lumpur",
+   "start": 1957,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Malaysia",
+   "source_name": "Wikipedia: Malaysia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

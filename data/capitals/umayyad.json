@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "umayyad",
+ "label": "Umayyad Caliphate (Iran)",
+ "records": [
+  {
+   "name": "Damascus",
+   "start": 661,
+   "end": 744,
+   "source_url": "https://en.wikipedia.org/wiki/Umayyad_Caliphate",
+   "source_name": "Wikipedia: Umayyad Caliphate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Harran",
+   "start": 744,
+   "end": 750,
+   "source_url": "https://en.wikipedia.org/wiki/Umayyad_Caliphate",
+   "source_name": "Wikipedia: Umayyad Caliphate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

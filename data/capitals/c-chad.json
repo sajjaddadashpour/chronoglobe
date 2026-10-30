@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-chad",
+ "label": "Chad",
+ "records": [
+  {
+   "name": "N'Djamena",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Chad",
+   "source_name": "Wikipedia: Chad (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "polity_id": "alexander",
+ "label": "Empire of Alexander the Great",
+ "start": -331,
+ "end": -312,
+ "records": [
+  {
+   "name": "Alexander the Great",
+   "title": "King",
+   "start": -331,
+   "end": -323,
+   "article": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "alexander"
+  },
+  {
+   "name": "Philip III of Macedon",
+   "title": "King",
+   "start": -323,
+   "end": -317,
+   "article": "https://en.wikipedia.org/wiki/Philip_III_of_Macedon",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "alexander"
+  },
+  {
+   "name": "Alexander IV of Macedon",
+   "title": "King",
+   "start": -323,
+   "end": -312,
+   "article": "https://en.wikipedia.org/wiki/Alexander_IV_of_Macedon",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "alexander"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-kenya",
+ "label": "Kenya",
+ "records": [
+  {
+   "name": "Nairobi",
+   "start": 1963,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Kenya",
+   "source_name": "Wikipedia: Kenya (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

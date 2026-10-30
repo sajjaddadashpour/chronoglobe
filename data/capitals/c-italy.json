@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-italy",
+ "label": "Italy",
+ "records": [
+  {
+   "name": "Rome",
+   "start": 1861,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Italy",
+   "source_name": "Wikipedia: Italy (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

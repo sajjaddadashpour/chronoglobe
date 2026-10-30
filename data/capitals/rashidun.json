@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "rashidun",
+ "label": "Rashidun Caliphate (Iran)",
+ "records": [
+  {
+   "name": "Medina",
+   "start": 632,
+   "end": 656,
+   "source_url": "https://en.wikipedia.org/wiki/Rashidun_Caliphate",
+   "source_name": "Wikipedia: Rashidun Caliphate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Kufa",
+   "start": 656,
+   "end": 661,
+   "source_url": "https://en.wikipedia.org/wiki/Rashidun_Caliphate",
+   "source_name": "Wikipedia: Rashidun Caliphate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

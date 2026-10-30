@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "c-oman",
+ "label": "Oman",
+ "start": 1970,
+ "end": null,
+ "records": [
+  {
+   "name": "Said bin Taimur Al Said",
+   "title": "Sultan of Oman",
+   "start": 1932,
+   "end": 1970,
+   "article": "https://en.wikipedia.org/wiki/Said_bin_Taimur",
+   "wikidata": "Q879869",
+   "source_url": "https://www.wikidata.org/wiki/Q28478447",
+   "source_name": "Wikidata: Sultan of Oman (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-oman"
+  },
+  {
+   "name": "Qaboos bin Said Al Said",
+   "title": "Sultan of Oman",
+   "start": 1970,
+   "end": 2020,
+   "article": "https://en.wikipedia.org/wiki/Qaboos_bin_Said",
+   "wikidata": "Q57331",
+   "source_url": "https://www.wikidata.org/wiki/Q28478447",
+   "source_name": "Wikidata: Sultan of Oman (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-oman"
+  },
+  {
+   "name": "Haitham bin Tarik Al Said",
+   "title": "Sultan of Oman",
+   "start": 2020,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Haitham_bin_Tariq",
+   "wikidata": "Q12250314",
+   "source_url": "https://www.wikidata.org/wiki/Q28478447",
+   "source_name": "Wikidata: Sultan of Oman (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-oman"
+  }
+ ]
+}

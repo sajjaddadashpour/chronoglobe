@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-zambia",
+ "label": "Zambia",
+ "records": [
+  {
+   "name": "Lusaka",
+   "start": 1964,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Zambia",
+   "source_name": "Wikipedia: Zambia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

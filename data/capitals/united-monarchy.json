@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "united-monarchy",
+ "label": "United Monarchy of Israel (scale debated by historians)",
+ "records": [
+  {
+   "name": "Jerusalem",
+   "start": -1010,
+   "end": -931,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Israel_%28united_monarchy%29",
+   "source_name": "Wikipedia: Kingdom of Israel (united monarchy)",
+   "confidence": "curated-verified"
+  }
+ ]
+}

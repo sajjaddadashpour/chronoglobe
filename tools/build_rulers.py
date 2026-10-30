@@ -62,10 +62,10 @@ def from_manual(polity,src):
     """Hand-entered records; kept only if the cited Wikipedia article text contains both years (checked at build time)."""
     out=[]
     for m in src['records']:
-        t=page_text(m['page']);ok=str(abs(m['start'])) in t and (m['end'] is None or str(abs(m['end'])) in t)
+        t=page_text(m.get('verify',m['page']));ok=str(abs(m['start'])) in t and (m['end'] is None or str(abs(m['end'])) in t)
         if not ok:print('  ! manual record not verified, dropped:',m);continue
         u='https://en.wikipedia.org/wiki/'+urllib.parse.quote(m['page'])
-        out.append({'name':m['name'],'title':m['title'],'start':m['start'],'end':m['end'],'article':u,'source_url':u,'source_name':'Wikipedia: '+m['page'].replace('_',' '),'confidence':'curated-verified'})
+        out.append({'name':m['name'],'title':m['title'],'start':m['start'],'end':m['end'],'article':u,'source_url':'https://en.wikipedia.org/wiki/'+urllib.parse.quote(m.get('verify',m['page'])),'source_name':'Wikipedia: '+m.get('verify',m['page']).replace('_',' '),'confidence':'curated-verified'})
     return out
 def yrs(s):
     out=[]
@@ -111,13 +111,23 @@ def _infobox(p,art):
         for a,b in rs:
           if (b if b is not None else 9999)>=a0 and a<=b0:out.append({'name':name,'start':a,'end':b,'source_url':url,'source_name':'Wikipedia: '+art.replace('_',' ')+' (infobox)','confidence':'parsed-infobox'})
     return out
+def from_country(polity,src):
+    """Head-of-state (P1906) and head-of-government (P1313) offices of a Wikidata country item, then their P39 holders."""
+    q=f'SELECT ?pos WHERE {{ wd:{src["qid"]} wdt:P1906|wdt:P1313 ?pos }}'
+    def go():
+        r=S.get('https://query.wikidata.org/sparql',params={'format':'json','query':q},timeout=90);r.raise_for_status();return r.json()['results']['bindings']
+    out=[]
+    for x in cached('wdc:'+src['qid'],go):
+        pq=x['pos']['value'].rsplit('/',1)[1];lab=wd_label(pq) or 'Head of state'
+        out+=from_wd(polity,{'qid':pq,'title':lab[0].upper()+lab[1:]})
+    return out
 def main(only=None):
     reg=json.load(open(os.path.join(D,'polities.json')))
     for p in reg['polities']:
         if only and p['id'] not in only:continue
         recs=[]
         for src in p['sources']:
-            try:recs+={'wikipedia_list':from_list,'wikidata_position':from_wd,'manual':from_manual}[src['type']](p,src)
+            try:recs+={'wikipedia_list':from_list,'wikidata_position':from_wd,'manual':from_manual,'wikidata_country':from_country}[src['type']](p,src)
             except Exception as ex:print('  !',p['id'],src,ex)
         hi=p['end'] if p['end'] is not None else 9999
         recs=[r for r in recs if r['start']<hi or r['start']==p['start']]

@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "polity_id": "abbasid",
+ "label": "Abbasid Caliphate (Iran)",
+ "start": 750,
+ "end": 875,
+ "records": [
+  {
+   "name": "Al-Saffah",
+   "title": "Caliph",
+   "start": 749,
+   "end": 754,
+   "article": "https://en.wikipedia.org/wiki/Al-Saffah",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "abbasid"
+  },
+  {
+   "name": "Al-Mansur",
+   "title": "Caliph",
+   "start": 754,
+   "end": 775,
+   "article": "https://en.wikipedia.org/wiki/Al-Mansur",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "abbasid"
+  },
+  {
+   "name": "Al-Mahdi",
+   "title": "Caliph",
+   "start": 775,
+   "end": 785,
+   "article": "https://en.wikipedia.org/wiki/Al-Mahdi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "abbasid"
+  },
+  {
+   "name": "Al-Hadi",
+   "title": "Caliph",
+   "start": 785,
+   "end": 786,
+   "article": "https://en.wikipedia.org/wiki/Al-Hadi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "abbasid"
+  },
+  {
+   "name": "Harun al-Rashid",
+   "title": "Caliph",
+   "start": 786,
+   "end": 809,
+   "article": "https://en.wikipedia.org/wiki/Harun_al-Rashid",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "abbasid"
+  },
+  {
+   "name": "Al-Amin",
+   "title": "Caliph",
+   "start": 809,
+   "end": 813,
+   "article": "https://en.wikipedia.org/wiki/Al-Amin",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "abbasid"
+  },
+  {
+   "name": "Al-Ma'mun",
+   "title": "Caliph",
+   "start": 813,
+   "end": 833,
+   "article": "https://en.wikipedia.org/wiki/Al-Ma%27mun",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "abbasid"
+  },
+  {
+   "name": "Al-Mu'tasim",
+   "title": "Caliph",
+   "start": 833,
+   "end": 842,
+   "article": "https://en.wikipedia.org/wiki/Al-Mu%27tasim",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "abbasid"
+  },
+  {
+   "name": "Al-Wathiq",
+   "title": "Caliph",
+   "start": 842,
+   "end": 847,
+   "article": "https://en.wikipedia.org/wiki/Al-Wathiq",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "abbasid"
+  },
+  {
+   "name": "Al-Mutawakkil",
+   "title": "Caliph",
+   "start": 847,
+   "end": 861,
+   "article": "https://en.wikipedia.org/wiki/Al-Mutawakkil",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "abbasid"
+  }
+ ]
+}

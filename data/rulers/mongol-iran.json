@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "polity_id": "mongol-iran",
+ "label": "Mongol Empire (Iran)",
+ "start": 1221,
+ "end": 1256,
+ "records": [
+  {
+   "name": "Genghis Khan",
+   "title": "Great Khan",
+   "start": 1220,
+   "end": 1227,
+   "article": "https://en.wikipedia.org/wiki/Genghis_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "mongol-iran"
+  },
+  {
+   "name": "Ögedei Khan",
+   "title": "Great Khan",
+   "start": 1229,
+   "end": 1241,
+   "article": "https://en.wikipedia.org/wiki/%C3%96gedei_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "mongol-iran"
+  },
+  {
+   "name": "Güyük Khan",
+   "title": "Great Khan",
+   "start": 1246,
+   "end": 1248,
+   "article": "https://en.wikipedia.org/wiki/G%C3%BCy%C3%BCk_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "mongol-iran"
+  },
+  {
+   "name": "Möngke Khan",
+   "title": "Great Khan",
+   "start": 1252,
+   "end": 1256,
+   "article": "https://en.wikipedia.org/wiki/M%C3%B6ngke_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "mongol-iran"
+  }
+ ]
+}

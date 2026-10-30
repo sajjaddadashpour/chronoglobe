@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-thailand",
+ "label": "Thailand",
+ "records": [
+  {
+   "name": "Bangkok",
+   "start": 1932,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Thailand",
+   "source_name": "Wikipedia: Thailand (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-zimbabwe",
+ "label": "Zimbabwe",
+ "records": [
+  {
+   "name": "Harare",
+   "start": 1980,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Zimbabwe",
+   "source_name": "Wikipedia: Zimbabwe (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

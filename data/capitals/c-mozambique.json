@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-mozambique",
+ "label": "Mozambique",
+ "records": [
+  {
+   "name": "Maputo",
+   "start": 1975,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Mozambique",
+   "source_name": "Wikipedia: Mozambique (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

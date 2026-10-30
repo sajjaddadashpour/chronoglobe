@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-mauritania",
+ "label": "Mauritania",
+ "records": [
+  {
+   "name": "Nouakchott",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Mauritania",
+   "source_name": "Wikipedia: Mauritania (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

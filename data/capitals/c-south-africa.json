@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-south-africa",
+ "label": "South Africa",
+ "records": [
+  {
+   "name": "Pretoria Cape Town Bloemfontein",
+   "start": 1910,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/South_Africa",
+   "source_name": "Wikipedia: South Africa (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

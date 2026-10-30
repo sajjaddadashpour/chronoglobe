@@ -902,5 +902,1045 @@
   "license": "CC BY-SA 3.0",
   "what": "Coin of the Sasanian king Yazdegerd III, 651 mint.",
   "src": "portraits/b2dabe4e1d9b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Arsaces_I_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Arsaces_I_(1),_Nisa_mint.jpg",
+  "file": "File:Coin_of_Arsaces_I_(1),_Nisa_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Arsaces I, Nisa mint.",
+  "src": "portraits/580a237107e6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Arsaces_II_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Arsaces_II,_Ray_mint.jpg",
+  "file": "File:Coin_of_Arsaces_II,_Ray_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Arsaces II, Ray mint.",
+  "src": "portraits/0b6de6b13cc9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Priapatius": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Priapatius,_Hekatompylos_mint.jpg",
+  "file": "File:Coin_of_Priapatius,_Hekatompylos_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Priapatius, Hekatompylos mint.",
+  "src": "portraits/8698c886caff.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Phraates_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Phraates_I_coin.png",
+  "file": "File:Phraates_I_coin.png",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of a Parthian ruler, minted between 185-132 BC.",
+  "src": "portraits/45306b72b8c4.png"
+ },
+ "https://en.wikipedia.org/wiki/Mithridates_I_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Mithradates_I_of_Parthia,_Seleucia_mint.jpg",
+  "file": "File:Coin_of_Mithradates_I_of_Parthia,_Seleucia_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin (tetradrachm) of Mithradates I of Parthia.jpg, minted at Seleucia in c. 148 BC.",
+  "src": "portraits/141a4bbe2bfd.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Phraates_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tetradrachm_of_Phraates_II,_minted_at_Seleucia_(2).jpg",
+  "file": "File:Tetradrachm_of_Phraates_II,_minted_at_Seleucia_(2).jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Tetradrachm of Phraates II, Seleucia mint.",
+  "src": "portraits/8e91fdce20a9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Artabanus_I_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Artabanus_I,_minted_in_126_BC_at_Seleucia.jpg",
+  "file": "File:Coin_of_Artabanus_I,_minted_in_126_BC_at_Seleucia.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "KINGS of PARTHIA. Artabanos I. 127-126 BC. AR Tetradrachm (32mm, 16.21 g, 1h). Seleukeia on the Tigris mint. Dated SE 187 (126 BC). Diademed head right / Demeter seated left, holding cornucopia and Ni",
+  "src": "portraits/3cc36f3d4cd8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mithridates_II_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Mithridates_II_of_Parthia,_Ray_mint.jpg",
+  "file": "File:Coin_of_Mithridates_II_of_Parthia,_Ray_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Mithridates II of Parthia, Rhages mint.",
+  "src": "portraits/74ff2029e819.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Gotarzes_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Gotarzes_I_(2,_cropped),_Ectbatana_mint.jpg",
+  "file": "File:Coin_of_Gotarzes_I_(2,_cropped),_Ectbatana_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Gotarzes I (cropped), Ecbatana mint.",
+  "src": "portraits/6b4be514e203.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Orodes_I_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tetradrachm_of_the_Parthian_monarch_Orodes_I,_Seleucia_mint.jpg",
+  "file": "File:Tetradrachm_of_the_Parthian_monarch_Orodes_I,_Seleucia_mint.jpg",
+  "artist": "American Numismatic Society",
+  "license": "CC0",
+  "what": "Tetradrachm of the Parthian monarch Orodes I, Seleucia mint. Obverse.",
+  "src": "portraits/f2956229bd92.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Sinatruces_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Sinatruces,_Ray_mint_(2).jpg",
+  "file": "File:Coin_of_Sinatruces,_Ray_mint_(2).jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of the Arsacid king Sinatruces, Ray mint.",
+  "src": "portraits/5376f29e0c71.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Phraates_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Drachm_of_Phraates_III,_Ecbatana_mint.jpg",
+  "file": "File:Drachm_of_Phraates_III,_Ecbatana_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Drachm of Phraates III, Ecbatana mint.",
+  "src": "portraits/b99aeb1c4afb.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mithridates_III_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Mithridates_III_of_Parthia,_Ray_mint.jpg",
+  "file": "File:Coin_of_Mithridates_III_of_Parthia,_Ray_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Mithridates III of Parthia, Ray mint.",
+  "src": "portraits/3ddff6e9f213.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Orodes_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Orodes_II,_Mithradatkert_(Nisa)_mint.jpg",
+  "file": "File:Coin_of_Orodes_II,_Mithradatkert_(Nisa)_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Orodes II, Mithradatkert (Nisa) mint",
+  "src": "portraits/db14f05e01be.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Phraates_IV": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Drachm_of_Phraates_IV,_Mithradatkirt_mint.jpg",
+  "file": "File:Drachm_of_Phraates_IV,_Mithradatkirt_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Drachm of Phraates IV, Mithradatkirt mint.",
+  "src": "portraits/abdd92790a04.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Phraates_V": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Phraatakes_(Phraates_V),_Seleucia_mint_(cropped).jpg",
+  "file": "File:Coin_of_Phraatakes_(Phraates_V),_Seleucia_mint_(cropped).jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Phraatakes (Phraates V), cropped.",
+  "src": "portraits/133db41ef08b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Orodes_III_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Orodes_III_coin.png",
+  "file": "File:Orodes_III_coin.png",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Orodes III.",
+  "src": "portraits/cf9f18746d9e.png"
+ },
+ "https://en.wikipedia.org/wiki/Vonones_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tetradrachm_of_Vonones_I,_Seleucia_mint.jpg",
+  "file": "File:Tetradrachm_of_Vonones_I,_Seleucia_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Tetradrachm of Vonones I, Seleucia mint.",
+  "src": "portraits/f99efa979a23.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Artabanus_II_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tetradrachm_of_Artabanus_II,_Seleucia_mint.jpg",
+  "file": "File:Tetradrachm_of_Artabanus_II,_Seleucia_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Tetradrachm of Artabanus II, Seleucia mint.",
+  "src": "portraits/651dc4f50e1c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Vardanes_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Vardanes_I_(cropped,_2),_Seleucia_mint.jpg",
+  "file": "File:Coin_of_Vardanes_I_(cropped,_2),_Seleucia_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Vardanes I, Seleucia mint.",
+  "src": "portraits/f69449787c56.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Gotarzes_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tetradrachm_of_Gotarzes_II,_minted_in_49.jpg",
+  "file": "File:Tetradrachm_of_Gotarzes_II,_minted_in_49.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Tetradrachm of Gotarzes II, minted in 49.",
+  "src": "portraits/e953aae899b9.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Pacorus_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Pacorus_II_(cropped),_Seleucia_mint.jpg",
+  "file": "File:Coin_of_Pacorus_II_(cropped),_Seleucia_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Pacorus II (cropped), Seleucia mint.",
+  "src": "portraits/876afc5d3814.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Vologases_III_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Vologases_III_(cropped),_Seleucia_mint.jpg",
+  "file": "File:Coin_of_Vologases_III_(cropped),_Seleucia_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Vologases III.",
+  "src": "portraits/6862aa7d44f8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Parthamaspates_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Parthamaspates.jpg",
+  "file": "File:Parthamaspates.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Parthamaspates, a Parthian ruler.",
+  "src": "portraits/8de24b05acd8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Osroes_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Osroes_I_(cropped),_Ecbatana_mint.jpg",
+  "file": "File:Coin_of_Osroes_I_(cropped),_Ecbatana_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Osroes I, Ecbatana mint.",
+  "src": "portraits/30317cdf4fee.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mithridates_V_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Mithridates_V_of_Parthia,_Ecbatana_mint.jpg",
+  "file": "File:Coin_of_Mithridates_V_of_Parthia,_Ecbatana_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Mithridates V of Parthia, Ecbatana mint.",
+  "src": "portraits/de5fd156f33d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Vologases_IV": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Tetradrachm_of_Vologases_IV,_minted_at_Seleucia_in_153.jpg",
+  "file": "File:Tetradrachm_of_Vologases_IV,_minted_at_Seleucia_in_153.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Tetradrachm of Vologases IV, minted at Seleucia in 153.",
+  "src": "portraits/bc8c2867bf5f.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Vologases_V": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Vologases_V_(cutted_out),_Hamadan_mint.jpg",
+  "file": "File:Coin_of_Vologases_V_(cutted_out),_Hamadan_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Vologases V (cropped), Hamadan mint.",
+  "src": "portraits/1912a42e4806.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Vologases_VI": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Vologases_VI_of_Parthia_(cropped),_Ecbatana_mint.jpg",
+  "file": "File:Coin_of_Vologases_VI_of_Parthia_(cropped),_Ecbatana_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Vologases VI of Parthia, Ecbatana mint",
+  "src": "portraits/b0a42ff891dd.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Artabanus_IV_of_Parthia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Drachm_of_Artabanus_IV_(2),_Hamadan_mint.jpg",
+  "file": "File:Drachm_of_Artabanus_IV_(2),_Hamadan_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Drachm of Artabanus IV, Hamadan mint.",
+  "src": "portraits/52ebe8ca6520.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Cyrus_the_Great": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Cyrus_II_(The_Great)_(cropped).jpg",
+  "file": "File:Cyrus_II_(The_Great)_(cropped).jpg",
+  "artist": "Surenae",
+  "license": "CC BY-SA 4.0",
+  "what": "Winged genius relief in Pasargadae",
+  "src": "portraits/b2ca64155ed8.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Cambyses_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Stela_Cambyses_Apis_closeup.jpg",
+  "file": "File:Stela_Cambyses_Apis_closeup.jpg",
+  "artist": "Jona Lendering",
+  "license": "Public domain",
+  "what": "Apis stele dated to the regnal year 6 of Cambyses (524 BCE), and depicting the king (kneeling, left) as an Egyptian pharaoh, while worshiping a dead Apis bull (right).[1] Later Greek traditions depict",
+  "src": "portraits/b4acc9f89bf1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Bardiya": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gaumata_portrait_on_the_Behistun_inscription.jpg",
+  "file": "File:Gaumata_portrait_on_the_Behistun_inscription.jpg",
+  "artist": "Leen van Dorp",
+  "license": "CC0",
+  "what": "Gaumata portrait on the Behistun inscription",
+  "src": "portraits/6b38a7a365a6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Darius_the_Great": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Darius_I.jpg",
+  "file": "File:Darius_I.jpg",
+  "artist": "Rumlu",
+  "license": "Public domain",
+  "what": "The face of Darius I on Mount Bistun in Iran",
+  "src": "portraits/a068f91705d2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Xerxes_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Iran_Darafsh_(785).JPG",
+  "file": "File:National_Museum_of_Iran_Darafsh_(785).JPG",
+  "artist": "Darafsh",
+  "license": "CC BY 3.0",
+  "what": "National Museum of Iran",
+  "src": "portraits/99cc5920cce2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Artaxerxes_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Relief_of_Artaxerxes_I,_from_his_tomb_in_Naqsh-e_Rustam.jpg",
+  "file": "File:Relief_of_Artaxerxes_I,_from_his_tomb_in_Naqsh-e_Rustam.jpg",
+  "artist": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "what": "Artaxerxes I at Naqsh-e Rostam",
+  "src": "portraits/2bdac270f59a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Xerxes_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Achaemenid_Empire_(Xerxes_II_to_Artaxerxes_II)_(Cropped).jpg",
+  "file": "File:Coin_of_Achaemenid_Empire_(Xerxes_II_to_Artaxerxes_II)_(Cropped).jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "PERSIA, Achaemenid Empire. temp. Xerxes II to Artaxerxes II. Circa 420-375 BC. AR Siglos (14mm, 5.43 g). Sardes mint. Persian king or hero, wearing kidaris and kandys, quiver over shoulder, in kneelin",
+  "src": "portraits/f85f60c54cb6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Sogdianus": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Daric_coin_of_the_Achaemenid_Empire_(Xerxes_II_to_Artaxerxes_II)_(Cropped).jpg",
+  "file": "File:Daric_coin_of_the_Achaemenid_Empire_(Xerxes_II_to_Artaxerxes_II)_(Cropped).jpg",
+  "artist": "AR VLD",
+  "license": "CC BY-SA 4.0",
+  "what": "Iranshar",
+  "src": "portraits/9b6bf49f7db7.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Darius_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Darius_II_(reduced_shadow).jpg",
+  "file": "File:Darius_II_(reduced_shadow).jpg",
+  "artist": "Diego Delso",
+  "license": "CC BY 4.0",
+  "what": "Darius II (reduced shadow)",
+  "src": "portraits/f19f129ae6ee.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Artaxerxes_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Artaxerxes_II_relief_detail.jpg",
+  "file": "File:Artaxerxes_II_relief_detail.jpg",
+  "artist": "Bruce Allardice",
+  "license": "CC BY-SA 2.0",
+  "what": "Artaxerxes II relief detail",
+  "src": "portraits/1c9237b810b3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Artaxerxes_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Rock_relief_of_Artaxerxes_III_in_Persepolis.jpg",
+  "file": "File:Rock_relief_of_Artaxerxes_III_in_Persepolis.jpg",
+  "artist": "AR VLD",
+  "license": "CC BY-SA 4.0",
+  "what": "Rock relief of Artaxerxes III in Persepolis",
+  "src": "portraits/645ea9589020.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Arses_of_Persia": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Artaxerxes_IV_Arses.jpg",
+  "file": "File:Artaxerxes_IV_Arses.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Achaemenid portrait on a coin, most likely of Artaxerxes IV Arses.",
+  "src": "portraits/01232c59bd09.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Darius_III": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Darius_III_mosaic.jpg",
+  "file": "File:Darius_III_mosaic.jpg",
+  "artist": "Carole Raddato from FRANKFURT, Germany",
+  "license": "CC BY-SA 2.0",
+  "what": "The Alexander Mosaic, dating from circa 100 BC, is a Roman floor mosaic originally from the House of the Faun in Pompeii. It depicts a battle between the armies of Alexander the Great and Darius III o",
+  "src": "portraits/c3d90e14d1ff.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Manuel_I_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Statue_of_King_Manuel_I_of_Portugal_by_Nicolau_Chanterene.jpg",
+  "file": "File:Statue_of_King_Manuel_I_of_Portugal_by_Nicolau_Chanterene.jpg",
+  "artist": "Gilles Messian from Paris, France",
+  "license": "CC BY 2.0",
+  "what": "Mosteiro dos Jerónimos, Monastère gothique tardif de style manuélin",
+  "src": "portraits/7527f15b22aa.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_III_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:D._Jo%C3%A3o_III_-_Crist%C3%B3v%C3%A3o_Lopes_(attrib).png",
+  "file": "File:D._João_III_-_Cristóvão_Lopes_(attrib).png",
+  "artist": "Attributed to Cristóvão Lopes",
+  "license": "Public domain",
+  "what": "Portrait of King John III of Portugal in the Museu de São Roque (St. Roch Museum). This painting represents John III (1502-1557), King of Portugal between 1521 and 1557. John is portrayed with short h",
+  "src": "portraits/894a8c4c17eb.png"
+ },
+ "https://en.wikipedia.org/wiki/Sebastian_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sebasti%C3%A3o_de_Portugal,_c._1571-1574_-_Crist%C3%B3v%C3%A3o_de_Morais_(Google_Art_Project).jpg",
+  "file": "File:Sebastião_de_Portugal,_c._1571-1574_-_Cristóvão_de_Morais_(Google_Art_Project).jpg",
+  "artist": "Cristóvão de Morais",
+  "license": "Public domain",
+  "what": "Portrait of Sebastian of Portugal (1554-1578), son of João Manuel, Prince of Portugal (1537-1554).",
+  "src": "portraits/8381d8b277f1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Henry%2C_King_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Bildnis_des_Kardinalk%C3%B6nigs_Enrico_I_von_Portugal.png",
+  "file": "File:Bildnis_des_Kardinalkönigs_Enrico_I_von_Portugal.png",
+  "artist": "Domenico Tintoretto",
+  "license": "Public domain",
+  "what": "Portrait of Cardinal Henry, King of Portugal at age 62 (1579), by Domenico Robusti Tintoretto.",
+  "src": "portraits/9639e8a50dc0.png"
+ },
+ "https://en.wikipedia.org/wiki/Ant%C3%B3nio%2C_Prior_of_Crato": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Anthony_I_of_Portugal.jpg",
+  "file": "File:Anthony_I_of_Portugal.jpg",
+  "artist": "Christiaan Hagen",
+  "license": "Public domain",
+  "what": "Anthony I of Portugal",
+  "src": "portraits/28c60a1055ed.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_II_of_Spain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Philip_II_of_Spain_by_Sofonisba_Anguissola_-_002b.jpg",
+  "file": "File:Portrait_of_Philip_II_of_Spain_by_Sofonisba_Anguissola_-_002b.jpg",
+  "artist": "Sofonisba Anguissola",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/147202b8b9c1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_III_of_Spain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Felipe_III_de_Espa%C3%B1a.jpg",
+  "file": "File:Felipe_III_de_España.jpg",
+  "artist": "Andrés López Polanco",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/47e8ffbb3c26.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Philip_IV_of_Spain": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Philip_IV_of_Spain_-_Vel%C3%A1zquez_1644.jpg",
+  "file": "File:Philip_IV_of_Spain_-_Velázquez_1644.jpg",
+  "artist": "Diego Velázquez",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/1670f8508beb.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_IV_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_John,_Duke_of_Braganza_c._1630_(The_Royal_Castle_in_Warsaw).png",
+  "file": "File:Portrait_of_John,_Duke_of_Braganza_c._1630_(The_Royal_Castle_in_Warsaw).png",
+  "artist": "Workshop of Peter Paul Rubens",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/c10cd9c1d0f9.png"
+ },
+ "https://en.wikipedia.org/wiki/Afonso_VI_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:AfonsoVIpt.jpg",
+  "file": "File:AfonsoVIpt.jpg",
+  "artist": "Unidentified painter",
+  "license": "Public domain",
+  "what": "King Afonso VI of Portugal (1643-1683)",
+  "src": "portraits/d90bd1debfc3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Peter_II_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:D._Pedro_II,_Rei_de_Portugal.JPG",
+  "file": "File:D._Pedro_II,_Rei_de_Portugal.JPG",
+  "artist": "Domenico Duprà",
+  "license": "Public domain",
+  "what": "Portrait painting of King Peter II of Portugal, made by Domenico Duprà in circa 1729, located at the Room of the Tudescos (Sala dos Tudescos) in the Ducal Palace of Vila Viçosa (Paço Ducal de Vila Viç",
+  "src": "portraits/502ac8f19235.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_V_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:D._Jo%C3%A3o_V_(1689-1750)_Hd.jpg",
+  "file": "File:D._João_V_(1689-1750)_Hd.jpg",
+  "artist": "Jean Ranc",
+  "license": "Public domain",
+  "what": "John V of Portugal (1689-1750) Hd",
+  "src": "portraits/93fe863659fa.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Joseph_I_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Joseph_Emanuel,_King_of_Portugal_(1773)_-_Miguel_Ant%C3%B3nio_do_Amaral.png",
+  "file": "File:Portrait_of_Joseph_Emanuel,_King_of_Portugal_(1773)_-_Miguel_António_do_Amaral.png",
+  "artist": "Miguel António do Amaral",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/d9ca486dfa4f.png"
+ },
+ "https://en.wikipedia.org/wiki/Maria_I_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Maria_I,_Queen_of_Portugal_-_Giuseppe_Troni,_atribu%C3%ADdo_(Turim,_1739-Lisboa,_1810)_-_Google_Cultural_Institute.jpg",
+  "file": "File:Maria_I,_Queen_of_Portugal_-_Giuseppe_Troni,_atribuído_(Turim,_1739-Lisboa,_1810)_-_Google_Cultural_Institute.jpg",
+  "artist": "Attributed to Giuseppe Troni",
+  "license": "Public domain",
+  "what": "Maria I, Queen of Portugal. Thomas Hickey or Giuseppe Troni (attributed). Oil on canvas. 122 x 94 cm. NATIONAL PALACE OF QUELUZ. Via Google Cultural Institute",
+  "src": "portraits/4004c1b28110.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Peter_III_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%BF%D0%BE%D1%80%D1%82%D1%83%D0%B3%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BA%D0%BE%D1%80%D0%BE%D0%BB%D1%8F_%D0%9F%D0%B5%D0%B4%D1%80%D0%BE_III.jpg",
+  "file": "File:Портрет_португальского_короля_Педро_III.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/cfcb1d746c63.jpg"
+ },
+ "https://en.wikipedia.org/wiki/John_VI_of_Portugal": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Retrato_de_D._Joao_VI_-_Gregorius,_Albertus_Jacob_Frans.jpg",
+  "file": "File:Retrato_de_D._Joao_VI_-_Gregorius,_Albertus_Jacob_Frans.jpg",
+  "artist": "Albert Gregorius",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/a9bdafdc22eb.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Pedro_I_of_Brazil": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:DpedroI-brasil-full_(cropped).jpg",
+  "file": "File:DpedroI-brasil-full_(cropped).jpg",
+  "artist": "Simplício Rodrigues de Sá",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/a5fe63a11d78.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Pedro_II_of_Brazil": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Pedro_II_of_Brazil_-_Brady-Handy.jpg",
+  "file": "File:Pedro_II_of_Brazil_-_Brady-Handy.jpg",
+  "artist": "Mathew Benjamin Brady / Levin Corbin Handy",
+  "license": "Public domain",
+  "what": "Pedro II of Brazil. Library of Congress description: \"Pedro, D. of Brazil (1876)\".",
+  "src": "portraits/cb014cb31f34.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Deodoro_da_Fonseca": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Deodoro_da_Fonseca_(1889).jpg",
+  "file": "File:Deodoro_da_Fonseca_(1889).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Deodoro da Fonseca, presidente do Brasil entre 1889 e 1891.",
+  "src": "portraits/2ea27fcf46a5.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Floriano_Peixoto": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Floriano_Peixoto_(1891).jpg",
+  "file": "File:Floriano_Peixoto_(1891).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Floriano Peixoto, presidente do Brasil entre 1891 e 1894.",
+  "src": "portraits/20ffefa9699a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Prudente_de_Morais": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Prudentedemorais.jpg",
+  "file": "File:Prudentedemorais.jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Prudente de Morais, presidente do Brasil entre 1894 e 1898.",
+  "src": "portraits/0f79e4a51e9d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Campos_Sales": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Campos_Sales.jpg",
+  "file": "File:Campos_Sales.jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Campos Sales, presidente do Brasil entre 1898 e 1902.",
+  "src": "portraits/14213e4a30d4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Rodrigues_Alves": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Rodrigues_Alves_3.jpg",
+  "file": "File:Rodrigues_Alves_3.jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Rodrigues Alves, presidente do Brasil entre 1902 e 1906.",
+  "src": "portraits/599d0416ef7b.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Afonso_Pena": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Afonso_Pena_(3x4_cropped).jpg",
+  "file": "File:Afonso_Pena_(3x4_cropped).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Afonso Pena, presidente do Brasil entre 1906 e 1909.",
+  "src": "portraits/f67125b345e5.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Nilo_Pe%C3%A7anha": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Nilo_Pe%C3%A7anha_02.jpg",
+  "file": "File:Nilo_Peçanha_02.jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Nilo Peçanha, presidente do Brasil entre 1909 e 1910.",
+  "src": "portraits/1f99ddff4ffc.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Hermes_da_Fonseca": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Hermes_da_Fonseca_(1910).jpg",
+  "file": "File:Hermes_da_Fonseca_(1910).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Hermes da Fonseca , presidente do Brasil entre 1910 e 1914.",
+  "src": "portraits/a9544a7f2f01.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Venceslau_Br%C3%A1s": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Venceslau_Br%C3%A1s.jpg",
+  "file": "File:Venceslau_Brás.jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Venceslau Brás, presidente do Brasil entre 1914 e 1918.",
+  "src": "portraits/91a28a815312.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Delfim_Moreira": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Delfim_Moreira_(1918).jpg",
+  "file": "File:Delfim_Moreira_(1918).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Delfim Moreira, presidente do Brasil entre 1918 e 1919.",
+  "src": "portraits/cb5e1ba3238a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Epit%C3%A1cio_Pessoa": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Epitacio_Pessoa_(1919).jpg",
+  "file": "File:Epitacio_Pessoa_(1919).jpg",
+  "artist": "Governo do Brasil/Musso",
+  "license": "Public domain",
+  "what": "Foto oficial de Epitácio Pessoa, presidente do Brasil entre 1919 e 1922.",
+  "src": "portraits/5cb06afc54e6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Artur_Bernardes": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Artur_Bernardes_(1922).jpg",
+  "file": "File:Artur_Bernardes_(1922).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Artur Bernardes, presidente do Brasil entre 1922 e 1926.",
+  "src": "portraits/0bdbf9ae6d44.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Washington_Lu%C3%ADs": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Washington_Lu%C3%ADs_(foto).jpg",
+  "file": "File:Washington_Luís_(foto).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Washington Luís, presidente do Brasil entre 1926 e 1930.",
+  "src": "portraits/4fe7b0dd0f8c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Get%C3%BAlio_Vargas": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Getulio_Vargas_(1930).jpg",
+  "file": "File:Getulio_Vargas_(1930).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Getúlio Vargas, presidente do Brasil entre 1930 e 1945 e entre 1951 e 1954.",
+  "src": "portraits/220ff75feb3c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Brazilian_military_junta_of_1930": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Junta_de_1930.jpg",
+  "file": "File:Junta_de_1930.jpg",
+  "artist": "Assembleia Legislativa do Estado de São Paulo",
+  "license": "CC BY 4.0",
+  "what": "Junta Pacificadora de 1930.",
+  "src": "portraits/13485ae92f11.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jos%C3%A9_Linhares": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Linhares_TSE.jpg",
+  "file": "File:José_Linhares_TSE.jpg",
+  "artist": "Tribunal Superior Eleitoral",
+  "license": "Public domain",
+  "what": "José Linhares, presidente of Brazil, as president of the Tribunal Superior Eleitoral (TSE)",
+  "src": "portraits/d0b8d032c2b6.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Eurico_Gaspar_Dutra": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:GASPARDUTRA.jpg",
+  "file": "File:GASPARDUTRA.jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Eurico Gaspar Dutra, presidente do Brasil entre 1946 e 1951.",
+  "src": "portraits/da70e20f5384.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Caf%C3%A9_Filho": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Filho.jpg",
+  "file": "File:Café_Filho.jpg",
+  "artist": "Presidência da República",
+  "license": "Public domain",
+  "what": "João Café Filho, presidente do Brasil (1954-1955).",
+  "src": "portraits/c2e0475a9c21.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Carlos_Luz": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:CarlosLuz.jpg",
+  "file": "File:CarlosLuz.jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Carlos Luz, presidente do Brasil em 1955.",
+  "src": "portraits/c7e50c01a767.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Nereu_Ramos": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Presidente_Nereu_Ramos.jpg",
+  "file": "File:Presidente_Nereu_Ramos.jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Nereu Ramos, presidente do Brasil entre 1955 e 1956.",
+  "src": "portraits/b5b179cabd7c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Juscelino_Kubitschek": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Juscelino_Kubitschek_in_1956.jpg",
+  "file": "File:Juscelino_Kubitschek_in_1956.jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Official photograph of Juscelino Kubitschek, president of Brazil between 1956 and 1961.",
+  "src": "portraits/c2c831a94b63.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jo%C3%A3o_Goulart": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_%E2%80%9CJango%E2%80%9D_Goulart,_Presidente_do_Brasil,_foto_oficial,_1961.jpg",
+  "file": "File:João_“Jango”_Goulart,_Presidente_do_Brasil,_foto_oficial,_1961.jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de João Goulart, presidente do Brasil entre 1961 e 1964.",
+  "src": "portraits/075761f88541.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ranieri_Mazzilli": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Pascoal_Ranieri_Mazzilli,_presidente_da_Rep%C3%BAblica._(cropped_-_3x4).tif",
+  "file": "File:Pascoal_Ranieri_Mazzilli,_presidente_da_República._(cropped_-_3x4).tif",
+  "artist": "UnknownUnknown",
+  "license": "Public domain",
+  "what": "Fundo Agência Nacional.",
+  "src": "portraits/7250edd37526.jpg"
+ },
+ "https://en.wikipedia.org/wiki/J%C3%A2nio_Quadros": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:J%C3%A2nio_Quadros,_presidente_do_Brasil_em_1961_(foto_oficial).jpg",
+  "file": "File:Jânio_Quadros,_presidente_do_Brasil_em_1961_(foto_oficial).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Jânio Quadros, presidente do Brasil em 1961.",
+  "src": "portraits/6682a3f1e9da.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Humberto_de_Alencar_Castelo_Branco": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Humberto_Castelo_Branco,_presidente_do_Brasil,_1964_(cropped_2).jpg",
+  "file": "File:Humberto_Castelo_Branco,_presidente_do_Brasil,_1964_(cropped_2).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Foto oficial de Humberto de Alencar Castelo Branco, presidente do Brasil entre 1964 e 1967.",
+  "src": "portraits/587637cf550e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Artur_da_Costa_e_Silva": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Costa_e_Silva_(cropped)(2).jpg",
+  "file": "File:Costa_e_Silva_(cropped)(2).jpg",
+  "artist": "Governo do Brasil",
+  "license": "Public domain",
+  "what": "Artur da Costa e Silva oficial picture (brazilian president between 1967 and 1969).",
+  "src": "portraits/18401a7b2124.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Brazilian_military_junta_of_1969": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Aur%C3%A9lio_de_Lira_Tavares,_General,_Ministro_do_Ex%C3%A9rcito..tif",
+  "file": "File:Aurélio_de_Lira_Tavares,_General,_Ministro_do_Exército..tif",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Fundo Agência Nacional.",
+  "src": "portraits/d6d82c60f30e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Em%C3%ADlio_Garrastazu_M%C3%A9dici": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Em%C3%ADlio_Garrastazu_M%C3%A9dici,_presidente_da_Rep%C3%BAblica._(cropped)(2).tif",
+  "file": "File:Emílio_Garrastazu_Médici,_presidente_da_República._(cropped)(2).tif",
+  "artist": "UnknownUnknown",
+  "license": "Public domain",
+  "what": "Fundo Agência Nacional.",
+  "src": "portraits/2abb7a6827ab.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ernesto_Geisel": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Foto_oficial_de_Ernesto_Geisel_(corre%C3%A7%C3%A3o_de_cor)_(cropped).png",
+  "file": "File:Foto_oficial_de_Ernesto_Geisel_(correção_de_cor)_(cropped).png",
+  "artist": "Federal Government of Brazil",
+  "license": "Public domain",
+  "what": "Fotografia oficial de Ernesto Geisel, 29.º presidente do Brasil",
+  "src": "portraits/70d55fdd9ede.png"
+ },
+ "https://en.wikipedia.org/wiki/Jo%C3%A3o_Figueiredo": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Figueiredo,_presidente_do_Brasil,_1979_(vers%C3%A3o_colorida).jpg",
+  "file": "File:João_Figueiredo,_presidente_do_Brasil,_1979_(versão_colorida).jpg",
+  "artist": "Governo do Brasil Original image uploader Sfs90",
+  "license": "Public domain",
+  "what": "Foto oficial de João Figueiredo, presidente do Brasil entre 1979 e 1985.",
+  "src": "portraits/0160327cf190.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jos%C3%A9_Sarney": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Sarney_(cropped).jpg",
+  "file": "File:José_Sarney_(cropped).jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY 3.0 br",
+  "what": "Foto Oficial presidente José Sarney.",
+  "src": "portraits/6d33cb8be299.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Fernando_Collor_de_Mello": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Foto_oficial_do_presidente_Fernando_Collor_de_Melo._(38405801411).jpg",
+  "file": "File:Foto_oficial_do_presidente_Fernando_Collor_de_Melo._(38405801411).jpg",
+  "artist": "Ubirajara Dettimar/Presidência da República",
+  "license": "CC BY-SA 2.0",
+  "what": "Foto oficial do presidente Fernando Collor de Melo.",
+  "src": "portraits/93eef5a905ee.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Itamar_Franco": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Itamar_Franco_Faixa_Presidencial_(3x4).jpg",
+  "file": "File:Itamar_Franco_Faixa_Presidencial_(3x4).jpg",
+  "artist": "Getúlio Gurgel",
+  "license": "Public domain",
+  "what": "Imagem oficial do Presidente da República Federativa do Brasil, Itamar Franco.",
+  "src": "portraits/40bc7fb3ce44.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Fernando_Henrique_Cardoso": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Fernando_Henrique_Cardoso_(1999).jpg",
+  "file": "File:Fernando_Henrique_Cardoso_(1999).jpg",
+  "artist": "Agência Brasil",
+  "license": "CC BY 3.0 br",
+  "what": "Fernando Henrique Cardoso, presidente do Brasil.",
+  "src": "portraits/9e797a3d9619.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Luiz_In%C3%A1cio_Lula_da_Silva": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_(mais_estreita).jpg",
+  "file": "File:Foto_oficial_de_Luiz_Inácio_Lula_da_Silva_(mais_estreita).jpg",
+  "artist": "Palácio do Planalto from Brasilia, Brasil",
+  "license": "CC BY 2.0",
+  "what": "Retrato oficial do Presidente da República, Luiz Inácio Lula da Silva. Foto: Ricardo Stuckert",
+  "src": "portraits/38ced13f63fe.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Dilma_Rousseff": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Dilma_Rousseff_-_foto_oficial_2011-01-09.jpg",
+  "file": "File:Dilma_Rousseff_-_foto_oficial_2011-01-09.jpg",
+  "artist": "Roberto Stuckert Filho/Presidência da República",
+  "license": "Attribution",
+  "what": "Official photo of President Rousseff, taken by official photographer, at Alvorada Palace on January 9th, 2011.",
+  "src": "portraits/e6fb749ad89c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Michel_Temer": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Michel_Temer_(foto_oficial)_(cropped_2).jpg",
+  "file": "File:Michel_Temer_(foto_oficial)_(cropped_2).jpg",
+  "artist": "Beto Barata/PR",
+  "license": "CC BY 2.0",
+  "what": "Foto oficial do Presidente Michel Temer",
+  "src": "portraits/fc8626ca05b4.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Jair_Bolsonaro": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Jair_Bolsonaro_em_24_de_abril_de_2019_(1)_(3x4).jpg",
+  "file": "File:Jair_Bolsonaro_em_24_de_abril_de_2019_(1)_(3x4).jpg",
+  "artist": "Isac Nóbrega/PR",
+  "license": "CC BY 2.0",
+  "what": "(Brasília - DF, 24/04/2019) Pronunciamento do Presidente da República, Jair Bolsonaro.",
+  "src": "portraits/24b3c04fa534.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Seleucus_I_Nicator": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Seleukos_I_Nikator_Bronze_Roman_100BCE-100CE_Museo_Archeologico_Nazionale_Naples_AN_5590_1.jpg",
+  "file": "File:Seleukos_I_Nikator_Bronze_Roman_100BCE-100CE_Museo_Archeologico_Nazionale_Naples_AN_5590_1.jpg",
+  "artist": "Allan Gluck",
+  "license": "CC BY 4.0",
+  "what": "Bust of Seleukos I Nikator, Bronze, Roman, 100BCE-100CE at the Museo Archeologico Nazionale Naples AN 5590.",
+  "src": "portraits/d92f35f1074c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Antiochus_I_Soter": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Antiochos_I_Soter_tetradrachm_obverse.jpg",
+  "file": "File:Antiochos_I_Soter_tetradrachm_obverse.jpg",
+  "artist": "CNG Coins",
+  "license": "CC BY-SA 2.5",
+  "what": "SELEUKID KINGS of SYRIA. Antiochos I Soter. 281-261 BC. AR Tetradrachm (29mm, 16.62 g, 12h). Magnesia on Mt. Sipylus mint. Struck circa 263-261 BC. Diademed head of Antiochos I. SC 318c; WSM 1456 var.",
+  "src": "portraits/4e68e227a89c.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Antiochus_II_Theos": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Antiochos_II_Theos_portrait.jpg",
+  "file": "File:Antiochos_II_Theos_portrait.jpg",
+  "artist": "CNG Coins",
+  "license": "CC BY-SA 2.5",
+  "what": "SELEUKID KINGS of SYRIA. Antiochos II Theos. 261-246 BC. AR Tetradrachm (28mm, 17.17 g, 1h). Tarsos mint. Diademed head of Antiochos II, right. SC 561; WSM 1307; CSE 454 (same obv. die); SNG Spaer –; ",
+  "src": "portraits/b97fe3182a4e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Seleucus_II_Callinicus": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Seleucus_II_Callinicus_(cropped),_Antioch_mint.jpg",
+  "file": "File:Coin_of_Seleucus_II_Callinicus_(cropped),_Antioch_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Seleucus II Callinicus, Antioch mint.",
+  "src": "portraits/d707c4f322fa.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Seleucus_III_Ceraunus": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Seleukos_III_Keraunos,_Tetradrachm,_226-223_BC,_HGC_3-414c_Obverse.jpg",
+  "file": "File:Seleukos_III_Keraunos,_Tetradrachm,_226-223_BC,_HGC_3-414c_Obverse.jpg",
+  "artist": "CNG Coins",
+  "license": "CC BY-SA 2.5",
+  "what": "SELEUKID KINGS of SYRIA. Seleukos III Soter (Keraunos). 226-223 BC. AR Tetradrachm (16.95 g, 12h). Antioch mint. Diademed head right (obvserse only). SC 921.1; Le Rider, Antioche 31-79 (obv. die A3); ",
+  "src": "portraits/ace32d620235.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Antiochus_III_the_Great": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Male_head_wearing_a_head-band_resembling_king_of_Syria_Antiochus_III_(223%E2%80%93187_BC),_late_1st_century_BC%E2%80%93early_1st_century_AD,_Louvre_Museum_(7462828632).jpg",
+  "file": "File:Male_head_wearing_a_head-band_resembling_king_of_Syria_Antiochus_III_(223–187_BC),_late_1st_century_BC–early_1st_century_AD,_Louvre_Museum_(7462828632).jpg",
+  "artist": "Carole Raddato from FRANKFURT, Germany",
+  "license": "CC BY-SA 2.0",
+  "what": "This head bears a resemblance to profiles of the king of Syria Antiochus III (223–187 BC) found on coins and is thought to have been modelled on an equestrian statue of that monarch executed in bronze",
+  "src": "portraits/ee32c2508e30.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Seleucus_IV_Philopator": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Seleukos_IV_tetradrachm_obverse.jpg",
+  "file": "File:Seleukos_IV_tetradrachm_obverse.jpg",
+  "artist": "CNG Coins",
+  "license": "CC BY-SA 2.5",
+  "what": "Seleukos IV Philopator. 187-175 BC. AR Tetradrachm (30mm, 16.58 g, 12h). Ptolemaïs (Ake) mint. Struck circa 180-175 BC. Diademed head right / BAΣIΛEΩΣ ΣE-ΛEYKOY, Apollo Delphios, testing arrow held in",
+  "src": "portraits/6bbdf38cb136.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Antiochus_IV_Epiphanes_-_Altes_Museum_-_Berlin_-_Germany_2017.jpg",
+  "file": "File:Antiochus_IV_Epiphanes_-_Altes_Museum_-_Berlin_-_Germany_2017.jpg",
+  "artist": "José Luiz",
+  "license": "CC BY-SA 4.0",
+  "what": "Altes Museum - Berlin - Germany",
+  "src": "portraits/7bc285b713e1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Antiochus_V_Eupator": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Antiochos_V_Eupator_tetradrachm_obverse.jpg",
+  "file": "File:Antiochos_V_Eupator_tetradrachm_obverse.jpg",
+  "artist": "CNG Coins",
+  "license": "CC BY-SA 2.5",
+  "what": "SELEUKID EMPIRE. Antiochos V Eupator. 164-162 BC. AR Tetradrachm (31mm, 16.74 g, 1h). Antioch on the Orontes mint. Diademed head right. SC 1575.11",
+  "src": "portraits/947195c5cc88.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Demetrius_I_Soter": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Demetrios_I_Soter,_Tetradrachm,_162-150_BC,_SC_1611.3_Obverse.jpg",
+  "file": "File:Demetrios_I_Soter,_Tetradrachm,_162-150_BC,_SC_1611.3_Obverse.jpg",
+  "artist": "CNG",
+  "license": "CC BY-SA 2.5",
+  "what": "SELEUKID KINGS of SYRIA. Demetrios I Soter. 162-150 BC. Tetradrachm (Silver, 16.68 g 12), Soloi. Diademed head of Demetrios I to right; around, laurel wreath. CSE 527 = A. Houghton, “The Royal Seleuci",
+  "src": "portraits/723ac876a1ad.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Alexander_Balas": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Alexander_I_Balas,_Antioch_mint_(2).jpg",
+  "file": "File:Coin_of_Alexander_I_Balas,_Antioch_mint_(2).jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Alexander I Balas.",
+  "src": "portraits/758093cb5999.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Demetrius_II_Nicator": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Demetrius_II_Nicator_(cropped),_Ptolemais_in_Phoenicia_mint.jpg",
+  "file": "File:Coin_of_Demetrius_II_Nicator_(cropped),_Ptolemais_in_Phoenicia_mint.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Demetrius II Nicator (cropped)",
+  "src": "portraits/6dc273ed6310.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Antiochus_VI_Dionysus": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Antiochos_VI_Dionysos,_Tetradrachm,_144-143_BC,_HGC_9-1032.jpg",
+  "file": "File:Antiochos_VI_Dionysos,_Tetradrachm,_144-143_BC,_HGC_9-1032.jpg",
+  "artist": "CNG",
+  "license": "CC BY-SA 2.5",
+  "what": "SELEUKID EMPIRE. Antiochos VI Dionysos. 144-142 BC. AR Tetradrachm (27.5mm, 16.94 g, 1h). Apameia on the Orontes mint. Dated SE 169 (144/3 BC). Radiate and diademed head right; star to left / The Dios",
+  "src": "portraits/07d2cb86d22a.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Antiochus_VII_Sidetes": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Antiochus_VII_Euergetes.jpg",
+  "file": "File:Coin_of_Antiochus_VII_Euergetes.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "what": "Coin of Antiochos VII Euergetes (Sidetes). 138-129 BC. AR Tetradrachm (32mm, 16.49 g, 2h). Antioch on the Orontes mint. Diademed head right / Athena Nikephoros standing left, resting hand on shield, a",
+  "src": "portraits/1ed613df2455.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ismail_Samani": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Modern_Center_of_Dushanbe,_Tajikistan_(43804970971).jpg",
+  "file": "File:Modern_Center_of_Dushanbe,_Tajikistan_(43804970971).jpg",
+  "artist": "Ninara from Helsinki, Finland",
+  "license": "CC BY 2.0",
+  "what": "Ismoili Somoni Statue Abū Ibrāhīm Ismā'īl ibn Aḥmad (Persian: ابو ابراهیم اسماعیل بن احمد سامانی‎; May 849 – November 907), better simply known as Isma'il ibn Ahmad (اسماعیل بن احمد), and also known a",
+  "src": "portraits/f00d600be6f3.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ahmad_Samani": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ruler_A%E1%B8%A5mad_S%C4%81m%C4%81n%C4%AB_from_the_genealogy_(silsilan%C4%81ma),_Cream_of_Histories_(Z%C3%BCbdet-%C3%BCt_Tevarih,_1598).jpg",
+  "file": "File:Ruler_Aḥmad_Sāmānī_from_the_genealogy_(silsilanāma),_Cream_of_Histories_(Zübdet-üt_Tevarih,_1598).jpg",
+  "artist": "1598 author",
+  "license": "Public domain",
+  "what": "Ruler Aḥmad Sāmānī from the genealogy (silsilanāma), Cream of Histories (Zübdet-üt Tevarih, 1598)",
+  "src": "portraits/ebbc82dff09d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Nasr_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:NasrIISamanidCoinHistoryofIran.jpg",
+  "file": "File:NasrIISamanidCoinHistoryofIran.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Nasr II, an Samanid Emir.",
+  "src": "portraits/dcbba9e05236.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Nuh_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Coin_of_the_Samanid_ruler_Nuh_I,_minted_at_Nishapur_in_948_or_949.jpg",
+  "file": "File:Coin_of_the_Samanid_ruler_Nuh_I,_minted_at_Nishapur_in_948_or_949.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Nuh I, an Samanid Emir.",
+  "src": "portraits/6a587401383e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abd_al-Malik_I_%28Samanid_emir%29": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Gold_coin_of_the_Samanid_ruler_Abd_al-Malik_I,_minted_at_Nishapur_in_955_or_956.jpg",
+  "file": "File:Gold_coin_of_the_Samanid_ruler_Abd_al-Malik_I,_minted_at_Nishapur_in_955_or_956.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Abd al-Malik I, an Samanid Emir.",
+  "src": "portraits/c93f18585240.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mansur_I": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:MansurISamanidPaintingHistoryofIran.jpg",
+  "file": "File:MansurISamanidPaintingHistoryofIran.jpg",
+  "artist": "Rashid-al-Din Hamadani",
+  "license": "Public domain",
+  "what": "Painting of Mansur I, an Samanid Emir.",
+  "src": "portraits/737868f1c3d1.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Nuh_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Nuh,_son_of_Mansur_suppressing_rebels,_from_a_Manuscript_of_Hafiz-i_Abru%E2%80%99s_Majma%E2%80%99_al-tawarikh_(cropped).jpg",
+  "file": "File:Nuh,_son_of_Mansur_suppressing_rebels,_from_a_Manuscript_of_Hafiz-i_Abru’s_Majma’_al-tawarikh_(cropped).jpg",
+  "artist": "anonymous",
+  "license": "Public domain",
+  "what": "",
+  "src": "portraits/b445fea8d48e.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mansur_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ghaznavid_coin_citing_the_Samanid_ruler_Mansur_II_as_overlord.jpg",
+  "file": "File:Ghaznavid_coin_citing_the_Samanid_ruler_Mansur_II_as_overlord.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Ghaznavid coin citing the Samanid ruler Mansur II as overlord.",
+  "src": "portraits/7e99d8b98c93.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Imad_al-Dawla": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Imad_al-Dawla_coin.jpg",
+  "file": "File:Imad_al-Dawla_coin.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of the Buyid ruler Imad-Dawla.",
+  "src": "portraits/8e608f0f5201.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Mu%27izz_al-Dawla": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Mu%27izz_al-Dawla_coin.jpg",
+  "file": "File:Mu'izz_al-Dawla_coin.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "ISLAMIC, Persia (Pre-Seljuq). Buwayhids (Buyids). Mu'izz al-Dawla. As Ahmad ibn Buya, AH 328-334 / AD 939-946. AR Dirham (28mm, 4.20 g, 1h). Tustar min al-Ahwaz (Ahvaz) mint. Dated AH 334 (AD 946). Tr",
+  "src": "portraits/71de2bdc6419.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Rukn_al-Dawla": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Buwayhids_(Buyids)._Rukn_al-Dawla_Abu_%27Ali_al-Hasan._AH_338-366_(949-977)._AR_Portrait_Dirham_(33mm,_5.69_g,_12h)._Al-Muhammadiya_mint._Dated_AH_351_(AD_962-3)_Obverse.jpg",
+  "file": "File:Buwayhids_(Buyids)._Rukn_al-Dawla_Abu_'Ali_al-Hasan._AH_338-366_(949-977)._AR_Portrait_Dirham_(33mm,_5.69_g,_12h)._Al-Muhammadiya_mint._Dated_AH_351_(AD_962-3)_Obverse.jpg",
+  "artist": "949-977 work, CNG photograph",
+  "license": "CC BY-SA 2.5",
+  "what": "Buwayhids (Buyids). Rukn al-Dawla Abu 'Ali al-Hasan. AH 338-366 (949-977). AR Portrait Dirham (33mm, 5.69 g, 12h). Al-Muhammadiya mint. Dated AH 351 (AD 962-3) Obverse",
+  "src": "portraits/cb5baa88d04d.jpg"
+ },
+ "https://en.wikipedia.org/wiki/%27Adud_al-Dawla": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Adud_al-Dawla_medallion.jpg",
+  "file": "File:Adud_al-Dawla_medallion.jpg",
+  "artist": "Smithsonian",
+  "license": "CC BY-SA 4.0",
+  "what": "Medallion of the Buyid ruler Adud al-Dawla.",
+  "src": "portraits/a480b8ef0d71.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Sharaf_al-Dawla": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sharaf_al-Dawla.jpg",
+  "file": "File:Sharaf_al-Dawla.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of the Buyid ruler Sharaf al-Dawla.",
+  "src": "portraits/8b351b3ecad0.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Samsam_al-Dawla": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Samsam_al-Dawla.jpg",
+  "file": "File:Samsam_al-Dawla.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of the Buyid ruler Samsam al-Dawla.",
+  "src": "portraits/7ef7986c96ac.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Baha_al-Dawla": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Baha%27_al-DawlaBuyidCoinHistoryofIran.jpg",
+  "file": "File:Baha'_al-DawlaBuyidCoinHistoryofIran.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "ISLAMIC, Persia (Pre-Seljuq). Buwayhids (Buyids). Baha' al-Dawla Abu Nasr Firuz Kharshah. AH 379-403 / AD 989-1012. AV Dinar (25mm, 4.43 g, 7h). Suq al-Ahwaz mint. Dated AH 398 (AD 1007/8). Kalima in ",
+  "src": "portraits/8f7263125e11.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Sultan_al-Dawla": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Sultan_al-Dawla_coin.jpg",
+  "file": "File:Sultan_al-Dawla_coin.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of the Buyid ruler Sultan al-Dawla.",
+  "src": "portraits/547ef7def120.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abu_Kalijar": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:AbuKalijarBuyidCoinHistoryofIran.jpg",
+  "file": "File:AbuKalijarBuyidCoinHistoryofIran.jpg",
+  "artist": "Classical Numismatic Group; [1]",
+  "license": "CC BY-SA 3.0",
+  "what": "Coin of Abu Kalijar, an Buyid Emir.",
+  "src": "portraits/2d06c3ad4605.jpg"
  }
 }

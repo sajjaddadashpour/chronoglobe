@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-norway",
+ "label": "Norway",
+ "records": [
+  {
+   "name": "Oslo",
+   "start": 1905,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Norway",
+   "source_name": "Wikipedia: Norway (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

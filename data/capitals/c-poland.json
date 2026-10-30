@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-poland",
+ "label": "Poland",
+ "records": [
+  {
+   "name": "Warsaw",
+   "start": 1918,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Poland",
+   "source_name": "Wikipedia: Poland (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

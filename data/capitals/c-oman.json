@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-oman",
+ "label": "Oman",
+ "records": [
+  {
+   "name": "Muscat",
+   "start": 1970,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Oman",
+   "source_name": "Wikipedia: Oman (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "aq-qoyunlu",
+ "label": "Aq Qoyunlu",
+ "records": [
+  {
+   "name": "Tabriz",
+   "start": 1469,
+   "end": 1501,
+   "source_url": "https://en.wikipedia.org/wiki/Aq_Qoyunlu",
+   "source_name": "Wikipedia: Aq Qoyunlu",
+   "confidence": "curated-verified"
+  }
+ ]
+}

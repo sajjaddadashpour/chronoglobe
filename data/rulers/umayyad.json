@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "polity_id": "umayyad",
+ "label": "Umayyad Caliphate (Iran)",
+ "start": 661,
+ "end": 750,
+ "records": [
+  {
+   "name": "Mu'awiya I",
+   "title": "Caliph",
+   "start": 661,
+   "end": 680,
+   "article": "https://en.wikipedia.org/wiki/Mu%27awiya_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Yazid I",
+   "title": "Caliph",
+   "start": 680,
+   "end": 683,
+   "article": "https://en.wikipedia.org/wiki/Yazid_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Mu'awiya II",
+   "title": "Caliph",
+   "start": 683,
+   "end": 684,
+   "article": "https://en.wikipedia.org/wiki/Mu%27awiya_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Marwan I",
+   "title": "Caliph",
+   "start": 684,
+   "end": 685,
+   "article": "https://en.wikipedia.org/wiki/Marwan_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Abd al-Malik ibn Marwan",
+   "title": "Caliph",
+   "start": 685,
+   "end": 705,
+   "article": "https://en.wikipedia.org/wiki/Abd_al-Malik_ibn_Marwan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Al-Walid I",
+   "title": "Caliph",
+   "start": 705,
+   "end": 715,
+   "article": "https://en.wikipedia.org/wiki/Al-Walid_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Sulayman ibn Abd al-Malik",
+   "title": "Caliph",
+   "start": 715,
+   "end": 717,
+   "article": "https://en.wikipedia.org/wiki/Sulayman_ibn_Abd_al-Malik",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Umar ibn Abd al-Aziz",
+   "title": "Caliph",
+   "start": 717,
+   "end": 720,
+   "article": "https://en.wikipedia.org/wiki/Umar_ibn_Abd_al-Aziz",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Yazid II",
+   "title": "Caliph",
+   "start": 720,
+   "end": 724,
+   "article": "https://en.wikipedia.org/wiki/Yazid_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Hisham ibn Abd al-Malik",
+   "title": "Caliph",
+   "start": 724,
+   "end": 743,
+   "article": "https://en.wikipedia.org/wiki/Hisham_ibn_Abd_al-Malik",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Al-Walid II",
+   "title": "Caliph",
+   "start": 743,
+   "end": 744,
+   "article": "https://en.wikipedia.org/wiki/Al-Walid_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Yazid III",
+   "title": "Caliph",
+   "start": 744,
+   "end": 744,
+   "article": "https://en.wikipedia.org/wiki/Yazid_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Ibrahim ibn al-Walid",
+   "title": "Caliph",
+   "start": 744,
+   "end": 744,
+   "article": "https://en.wikipedia.org/wiki/Ibrahim_ibn_al-Walid",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  },
+  {
+   "name": "Marwan II",
+   "title": "Caliph",
+   "start": 744,
+   "end": 750,
+   "article": "https://en.wikipedia.org/wiki/Marwan_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "umayyad"
+  }
+ ]
+}

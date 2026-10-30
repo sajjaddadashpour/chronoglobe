@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-somalia",
+ "label": "Somalia",
+ "records": [
+  {
+   "name": "Mogadishu",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Somalia",
+   "source_name": "Wikipedia: Somalia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "c-tanzania",
+ "label": "Tanzania",
+ "start": 1961,
+ "end": null,
+ "records": [
+  {
+   "name": "Julius Nyerere",
+   "title": "President of Tanzania",
+   "start": 1964,
+   "end": 1985,
+   "article": "https://en.wikipedia.org/wiki/Julius_Nyerere",
+   "wikidata": "Q186525",
+   "source_url": "https://www.wikidata.org/wiki/Q7241291",
+   "source_name": "Wikidata: President of Tanzania (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tanzania"
+  },
+  {
+   "name": "Ali Hassan Mwinyi",
+   "title": "President of Tanzania",
+   "start": 1985,
+   "end": 1995,
+   "article": "https://en.wikipedia.org/wiki/Ali_Hassan_Mwinyi",
+   "wikidata": "Q361581",
+   "source_url": "https://www.wikidata.org/wiki/Q7241291",
+   "source_name": "Wikidata: President of Tanzania (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tanzania"
+  },
+  {
+   "name": "Benjamin Mkapa",
+   "title": "President of Tanzania",
+   "start": 1995,
+   "end": 2005,
+   "article": "https://en.wikipedia.org/wiki/Benjamin_Mkapa",
+   "wikidata": "Q320156",
+   "source_url": "https://www.wikidata.org/wiki/Q7241291",
+   "source_name": "Wikidata: President of Tanzania (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tanzania"
+  },
+  {
+   "name": "Jakaya Mrisho Kikwete",
+   "title": "President of Tanzania",
+   "start": 2005,
+   "end": 2015,
+   "article": "https://en.wikipedia.org/wiki/Jakaya_Kikwete",
+   "wikidata": "Q57488",
+   "source_url": "https://www.wikidata.org/wiki/Q7241291",
+   "source_name": "Wikidata: President of Tanzania (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tanzania"
+  },
+  {
+   "name": "John Magufuli",
+   "title": "President of Tanzania",
+   "start": 2015,
+   "end": 2021,
+   "article": "https://en.wikipedia.org/wiki/John_Magufuli",
+   "wikidata": "Q5018756",
+   "source_url": "https://www.wikidata.org/wiki/Q7241291",
+   "source_name": "Wikidata: President of Tanzania (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tanzania"
+  },
+  {
+   "name": "Samia Suluhu Hassan",
+   "title": "President of Tanzania",
+   "start": 2021,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Samia_Suluhu_Hassan",
+   "wikidata": "Q16193885",
+   "source_url": "https://www.wikidata.org/wiki/Q7241291",
+   "source_name": "Wikidata: President of Tanzania (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tanzania"
+  }
+ ]
+}

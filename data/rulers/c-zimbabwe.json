@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "c-zimbabwe",
+ "label": "Zimbabwe",
+ "start": 1980,
+ "end": null,
+ "records": [
+  {
+   "name": "Canaan Banana",
+   "title": "President of Zimbabwe",
+   "start": 1980,
+   "end": 1987,
+   "article": "https://en.wikipedia.org/wiki/Canaan_Banana",
+   "wikidata": "Q313711",
+   "source_url": "https://www.wikidata.org/wiki/Q19056184",
+   "source_name": "Wikidata: President of Zimbabwe (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zimbabwe"
+  },
+  {
+   "name": "Robert Mugabe",
+   "title": "President of Zimbabwe",
+   "start": 1987,
+   "end": 2017,
+   "article": "https://en.wikipedia.org/wiki/Robert_Mugabe",
+   "wikidata": "Q10707",
+   "source_url": "https://www.wikidata.org/wiki/Q19056184",
+   "source_name": "Wikidata: President of Zimbabwe (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zimbabwe"
+  },
+  {
+   "name": "Emmerson Mnangagwa",
+   "title": "President of Zimbabwe",
+   "start": 2017,
+   "end": 2017,
+   "article": "https://en.wikipedia.org/wiki/Emmerson_Mnangagwa",
+   "wikidata": "Q510523",
+   "source_url": "https://www.wikidata.org/wiki/Q19056184",
+   "source_name": "Wikidata: President of Zimbabwe (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zimbabwe"
+  },
+  {
+   "name": "Phelekezela Mphoko",
+   "title": "President of Zimbabwe",
+   "start": 2017,
+   "end": 2017,
+   "article": "https://en.wikipedia.org/wiki/Phelekezela_Mphoko",
+   "wikidata": "Q7181212",
+   "source_url": "https://www.wikidata.org/wiki/Q19056184",
+   "source_name": "Wikidata: President of Zimbabwe (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-zimbabwe"
+  }
+ ]
+}

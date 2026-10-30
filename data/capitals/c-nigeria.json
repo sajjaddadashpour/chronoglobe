@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-nigeria",
+ "label": "Nigeria",
+ "records": [
+  {
+   "name": "Abuja",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Nigeria",
+   "source_name": "Wikipedia: Nigeria (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

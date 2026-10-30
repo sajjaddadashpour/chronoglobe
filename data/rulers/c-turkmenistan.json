@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "c-turkmenistan",
+ "label": "Turkmenistan",
+ "start": 1991,
+ "end": null,
+ "records": [
+  {
+   "name": "Saparmyrat Nyýazow",
+   "title": "President of Turkmenistan",
+   "start": 1990,
+   "end": 2006,
+   "article": "https://en.wikipedia.org/wiki/Saparmurat_Niyazov",
+   "wikidata": "Q82918",
+   "source_url": "https://www.wikidata.org/wiki/Q1155759",
+   "source_name": "Wikidata: President of Turkmenistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-turkmenistan"
+  },
+  {
+   "name": "Gurbanguly Berdimuhamedow",
+   "title": "President of Turkmenistan",
+   "start": 2006,
+   "end": 2007,
+   "article": "https://en.wikipedia.org/wiki/Gurbanguly_Berdimuhamedow",
+   "wikidata": "Q57530",
+   "source_url": "https://www.wikidata.org/wiki/Q1155759",
+   "source_name": "Wikidata: President of Turkmenistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-turkmenistan"
+  },
+  {
+   "name": "Gurbanguly Berdimuhamedow",
+   "title": "President of Turkmenistan",
+   "start": 2007,
+   "end": 2022,
+   "article": "https://en.wikipedia.org/wiki/Gurbanguly_Berdimuhamedow",
+   "wikidata": "Q57530",
+   "source_url": "https://www.wikidata.org/wiki/Q1155759",
+   "source_name": "Wikidata: President of Turkmenistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-turkmenistan"
+  },
+  {
+   "name": "Serdar Berdimuhamedow",
+   "title": "President of Turkmenistan",
+   "start": 2022,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Serdar_Berdimuhamedow",
+   "wikidata": "Q51874548",
+   "source_url": "https://www.wikidata.org/wiki/Q1155759",
+   "source_name": "Wikidata: President of Turkmenistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-turkmenistan"
+  }
+ ]
+}

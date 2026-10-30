@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-pakistan",
+ "label": "Pakistan",
+ "records": [
+  {
+   "name": "Islamabad",
+   "start": 1947,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Pakistan",
+   "source_name": "Wikipedia: Pakistan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

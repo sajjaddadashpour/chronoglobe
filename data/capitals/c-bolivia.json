@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-bolivia",
+ "label": "Bolivia",
+ "records": [
+  {
+   "name": "Sucre",
+   "start": 1825,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Bolivia",
+   "source_name": "Wikipedia: Bolivia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

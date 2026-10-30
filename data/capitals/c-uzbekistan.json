@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-uzbekistan",
+ "label": "Uzbekistan",
+ "records": [
+  {
+   "name": "Tashkent",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Uzbekistan",
+   "source_name": "Wikipedia: Uzbekistan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

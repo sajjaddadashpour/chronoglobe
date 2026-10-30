@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-mongolia",
+ "label": "Mongolia",
+ "records": [
+  {
+   "name": "Ulaanbaatar",
+   "start": 1911,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Mongolia",
+   "source_name": "Wikipedia: Mongolia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

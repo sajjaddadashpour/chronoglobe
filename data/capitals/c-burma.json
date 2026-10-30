@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-burma",
+ "label": "Burma",
+ "records": [
+  {
+   "name": "Naypyidaw",
+   "start": 1948,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Burma",
+   "source_name": "Wikipedia: Burma (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

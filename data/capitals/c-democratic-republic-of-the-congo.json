@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-democratic-republic-of-the-congo",
+ "label": "Democratic Republic of the Congo",
+ "records": [
+  {
+   "name": "Kinshasa",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo",
+   "source_name": "Wikipedia: Democratic Republic of the Congo (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

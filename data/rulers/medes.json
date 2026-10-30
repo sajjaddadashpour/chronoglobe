@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "polity_id": "medes",
+ "label": "Median Empire",
+ "start": -727,
+ "end": -550,
+ "records": [
+  {
+   "name": "Deioces",
+   "title": "King",
+   "start": -727,
+   "end": -675,
+   "article": "https://en.wikipedia.org/wiki/Deioces",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "medes"
+  },
+  {
+   "name": "Phraortes",
+   "title": "King",
+   "start": -674,
+   "end": -653,
+   "article": "https://en.wikipedia.org/wiki/Phraortes",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "medes"
+  },
+  {
+   "name": "Cyaxares",
+   "title": "King",
+   "start": -624,
+   "end": -585,
+   "article": "https://en.wikipedia.org/wiki/Cyaxares",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "medes"
+  },
+  {
+   "name": "Astyages",
+   "title": "King",
+   "start": -584,
+   "end": -550,
+   "article": "https://en.wikipedia.org/wiki/Astyages",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "medes"
+  }
+ ]
+}

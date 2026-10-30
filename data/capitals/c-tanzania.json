@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-tanzania",
+ "label": "Tanzania",
+ "records": [
+  {
+   "name": "Dodoma",
+   "start": 1961,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Tanzania",
+   "source_name": "Wikipedia: Tanzania (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

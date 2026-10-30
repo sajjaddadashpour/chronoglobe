@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-niger",
+ "label": "Niger",
+ "records": [
+  {
+   "name": "Niamey",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Niger",
+   "source_name": "Wikipedia: Niger (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

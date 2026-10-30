@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-peru",
+ "label": "Peru",
+ "records": [
+  {
+   "name": "Lima",
+   "start": 1821,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Peru",
+   "source_name": "Wikipedia: Peru (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

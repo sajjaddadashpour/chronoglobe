@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-libya",
+ "label": "Libya",
+ "records": [
+  {
+   "name": "Tripoli",
+   "start": 1951,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Libya",
+   "source_name": "Wikipedia: Libya (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

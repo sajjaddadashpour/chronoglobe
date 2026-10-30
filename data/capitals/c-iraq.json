@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-iraq",
+ "label": "Iraq",
+ "records": [
+  {
+   "name": "Baghdad",
+   "start": 1921,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Iraq",
+   "source_name": "Wikipedia: Iraq (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

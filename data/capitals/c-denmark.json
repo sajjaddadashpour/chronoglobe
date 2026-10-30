@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-denmark",
+ "label": "Denmark",
+ "records": [
+  {
+   "name": "Copenhagen",
+   "start": 1849,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Denmark",
+   "source_name": "Wikipedia: Denmark (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

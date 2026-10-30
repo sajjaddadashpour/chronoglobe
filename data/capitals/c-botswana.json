@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-botswana",
+ "label": "Botswana",
+ "records": [
+  {
+   "name": "Gaborone",
+   "start": 1966,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Botswana",
+   "source_name": "Wikipedia: Botswana (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}
