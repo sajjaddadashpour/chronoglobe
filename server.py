@@ -3,7 +3,7 @@
 import urllib.request,urllib.parse,hashlib,http.server,json,os,uuid,datetime,re,email.parser,email.policy
 ROOT=os.path.dirname(os.path.abspath(__file__));PUB=os.path.join(ROOT,'public');Q=os.environ.get('QUEUE_DIR',os.path.join(ROOT,'queue'))
 MAX=15*1024*1024
-UA={'User-Agent':'HistoryGlobe/0.2 (local educational project)'}
+UA={'User-Agent':'Chronoglobe/1.0 (https://chronoglobe.si; sajjaddadashpour@users.noreply.github.com)'}
 CARDS=os.path.join(PUB,'cards')  # baked cache shipped with the image (read-only fallback)
 CACHE=os.environ.get('CACHE_DIR',CARDS)  # writable cache; on Railway this lives on the volume
 def cpath(kind,f):
@@ -31,7 +31,11 @@ MODERN={'Mali':1900,'Persia':1700}
 def card(name,year=0):
     if name in ALIAS and year<MODERN.get(name,99999):name=ALIAS[name]
     cp=cpath('wiki2',slug(name)+'.json')
-    if os.path.exists(cp):return json.load(open(cp))
+    if os.path.exists(cp):
+        c=json.load(open(cp))
+        # a 'not found' may be a transient Wikipedia error/rate limit: only trust it for 1h, then ask again
+        if c.get('found') or time.time()-os.path.getmtime(cp)<3600:return c
+        cp=os.path.join(CACHE,'wiki2',slug(name)+'.json')
     s=summary(name)
     if not s or s.get('type')!='standard':
         try:
