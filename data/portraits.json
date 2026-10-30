@@ -10062,5 +10062,69 @@
   "license": "Public domain",
   "what": "Портрет Кенесары Касымова, автор Абылхан Кастеев.",
   "src": "portraits/09c33b9290bc.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Muhammad_Shaybani": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Muhammad_Shaybani.jpg",
+  "file": "File:Muhammad_Shaybani.jpg",
+  "artist": "Kamāl ud-Dīn Behzād",
+  "license": "Public domain",
+  "what": "Portrait of Muhammad Shaybani",
+  "src": "portraits/fd606c995765.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Ubaydullah_Sultan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Ubaid_Khan_Uzbek._Battle_near_Sarikamish_on_24_September_1524._16th_century_miniature.jpg",
+  "file": "File:Ubaid_Khan_Uzbek._Battle_near_Sarikamish_on_24_September_1524._16th_century_miniature.jpg",
+  "artist": "16th century artist",
+  "license": "Public domain",
+  "what": "Ubaid Khan Uzbek. Battle near Sarikamish on 24 September 1524. 16th century miniature",
+  "src": "portraits/621dbf2364bf.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abdullah_Khan_II": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Abdullah_Khan_Uzbek_II_slicing_melons.jpg",
+  "file": "File:Abdullah_Khan_Uzbek_II_slicing_melons.jpg",
+  "artist": "Bukhara School",
+  "license": "Public domain",
+  "what": "Description Painting of ʿAbdullah Khan Uzbek II slicing melons while seated, cross-legged. No text. Opaque watercolour on paper. School/style Bukhara School Culture/period Shaybanid dynasty Date 1590 ",
+  "src": "portraits/491b3d6bd2f7.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Vali_Muhammad_Khan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Vali_Muhammad_Khan,_Chehel_Sotoun_Palace,_painted_circa_1647.jpg",
+  "file": "File:Vali_Muhammad_Khan,_Chehel_Sotoun_Palace,_painted_circa_1647.jpg",
+  "artist": "1647 artist",
+  "license": "Public domain",
+  "what": "Vali Muhammad Khan, Chehel Sotoun Palace, painted circa 1647",
+  "src": "portraits/41e912bb9423.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Imam_Quli_Khan_of_Bukhara": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Imamquli-khan.jpg",
+  "file": "File:Imamquli-khan.jpg",
+  "artist": "Musavvir",
+  "license": "Public domain",
+  "what": "portrait of Imamquli-khan painted during his stay in Safawid Iran by Muhammad Musawwir. It is the only surviving picture of him. 12,7 x 16,3 cm. Museum of Oriental Art, Moscow",
+  "src": "portraits/e1915565e013.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Nadr_Muhammad_Khan": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Nadar_Mohammad_Khan_(in_a_meeting_with_Shah_Abbas_II,_circa_1647)_Chehel_Sotoun_frescoe,_dated_circa_1650.jpg",
+  "file": "File:Nadar_Mohammad_Khan_(in_a_meeting_with_Shah_Abbas_II,_circa_1647)_Chehel_Sotoun_frescoe,_dated_circa_1650.jpg",
+  "artist": "Circa 1650, Isfahan",
+  "license": "Public domain",
+  "what": "Nadar Mohammad Khan (in a meeting with Shah Abbas II, circa 1647) Chehel Sotoun frescoe, dated circa 1650 \"Nadar Mohammad Khan , King of Turkestan. This picture is directly opposite that of Shah Abbas",
+  "src": "portraits/253fa944f6a2.jpg"
+ },
+ "https://en.wikipedia.org/wiki/Abd_al-Aziz_Khan_(Bukhara)": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Titulyarnik_-_Abdullaziz_Khan.png",
+  "file": "File:Titulyarnik_-_Abdullaziz_Khan.png",
+  "artist": "collective",
+  "license": "Public domain",
+  "what": "عبد العزيز خان بن نظر مُحمَّد خان",
+  "src": "portraits/69de41d7c7b3.png"
+ },
+ "https://en.wikipedia.org/wiki/Khanate_of_Khiva": {
+  "commons_url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Khanate_of_Khiva.svg",
+  "file": "File:Flag_of_the_Khanate_of_Khiva.svg",
+  "artist": "Samhanin",
+  "license": "CC0",
+  "what": "Flag of the Khanate of Khiva, \"The museum of Khiva displays (vertically) the flag used by the khanate of Khiva during the civil war (1917-1922). The khanate, which had been annexed by Russia in 1873, ",
+  "src": "portraits/17cf0362d166.png"
  }
 }
