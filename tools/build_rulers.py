@@ -51,8 +51,11 @@ def from_wd(polity,src):
         if (e if e is not None else 9999)<lo or s>hi:continue
         pid=x['p']['value'].rsplit('/',1)[1];k=(pid,s)
         if k in seen:continue
-        seen.add(k);art=x.get('a',{}).get('value')
-        out.append({'name':x['pl']['value'],'title':src['title'],'start':s,'end':e,'article':art or 'https://www.wikidata.org/wiki/'+pid,'wikidata':pid,
+        seen.add(k);art=x.get('a',{}).get('value');nm=x['pl']['value']
+        if re.match(r'^Q\d+$',nm):
+            if not art:continue
+            nm=urllib.parse.unquote(art.rsplit('/',1)[1]).replace('_',' ')
+        out.append({'name':nm,'title':src['title'],'start':s,'end':e,'article':art or 'https://www.wikidata.org/wiki/'+pid,'wikidata':pid,
                     'source_url':'https://www.wikidata.org/wiki/'+src['qid'],'source_name':'Wikidata: '+(wd_label(src['qid']) or src['qid'])+' (P39 position held)','confidence':'structured'})
     return out
 def page_text(page):

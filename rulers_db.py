@@ -36,6 +36,7 @@ def lookup(name,year):
     by={}
     order=[x.get('title') for x in p['sources']]
     for r in sorted(cur,key=lambda r:r['start']):by[r['title']]=r
+    seenp=set();by={t:r for t,r in by.items() if not (r['name'] in seenp or seenp.add(r['name']))}
     by=dict(sorted(by.items(),key=lambda kv:order.index(kv[0]) if kv[0] in order else 99))
     rul=[]
     for t,r in list(by.items())[:3]:

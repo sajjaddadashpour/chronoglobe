@@ -7,33 +7,25 @@
    "name": "Paris",
    "start": 987,
    "end": 1682,
-   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_France",
-   "source_name": "Wikipedia: Kingdom of France (infobox)",
-   "confidence": "parsed-infobox"
-  },
-  {
-   "name": "Paris",
-   "start": 1789,
-   "end": 1792,
-   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_France",
-   "source_name": "Wikipedia: Kingdom of France (infobox)",
-   "confidence": "parsed-infobox"
-  },
-  {
-   "name": "Paris",
-   "start": 1814,
-   "end": 1848,
-   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_France",
-   "source_name": "Wikipedia: Kingdom of France (infobox)",
-   "confidence": "parsed-infobox"
+   "source_url": "https://en.wikipedia.org/wiki/Paris",
+   "source_name": "Wikipedia: Paris",
+   "confidence": "curated-verified"
   },
   {
    "name": "Versailles",
    "start": 1682,
    "end": 1789,
-   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_France",
-   "source_name": "Wikipedia: Kingdom of France (infobox)",
-   "confidence": "parsed-infobox"
+   "source_url": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
+   "source_name": "Wikipedia: Palace of Versailles",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Paris",
+   "start": 1789,
+   "end": 1870,
+   "source_url": "https://en.wikipedia.org/wiki/Paris",
+   "source_name": "Wikipedia: Paris",
+   "confidence": "curated-verified"
   }
  ]
 }

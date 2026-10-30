@@ -6,6 +6,28 @@
  "end": 1870,
  "records": [
   {
+   "name": "Napoleon",
+   "title": "First Consul / Emperor",
+   "start": 1799,
+   "end": 1814,
+   "article": "https://en.wikipedia.org/wiki/Napoleon",
+   "source_url": "https://en.wikipedia.org/wiki/Napoleon",
+   "source_name": "Wikipedia: Napoleon",
+   "confidence": "curated-verified",
+   "polity_id": "france-monarchy"
+  },
+  {
+   "name": "Napoleon III",
+   "title": "First Consul / Emperor",
+   "start": 1848,
+   "end": 1870,
+   "article": "https://en.wikipedia.org/wiki/Napoleon_III",
+   "source_url": "https://en.wikipedia.org/wiki/Napoleon_III",
+   "source_name": "Wikipedia: Napoleon III",
+   "confidence": "curated-verified",
+   "polity_id": "france-monarchy"
+  },
+  {
    "name": "Charles the Bald",
    "title": "King / Emperor",
    "start": 843,
@@ -655,17 +677,6 @@
    "polity_id": "france-monarchy"
   },
   {
-   "name": "Napoleon",
-   "title": "King / Emperor",
-   "start": 1804,
-   "end": 1814,
-   "article": "https://en.wikipedia.org/wiki/Napoleon",
-   "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
-   "source_name": "Wikipedia: List of French monarchs",
-   "confidence": "parsed-list",
-   "polity_id": "france-monarchy"
-  },
-  {
    "name": "Napoleon II",
    "title": "King / Emperor",
    "start": 1814,
@@ -682,17 +693,6 @@
    "start": 1814,
    "end": 1815,
    "article": "https://en.wikipedia.org/wiki/Louis_XVIII",
-   "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
-   "source_name": "Wikipedia: List of French monarchs",
-   "confidence": "parsed-list",
-   "polity_id": "france-monarchy"
-  },
-  {
-   "name": "Napoleon",
-   "title": "King / Emperor",
-   "start": 1815,
-   "end": 1815,
-   "article": "https://en.wikipedia.org/wiki/Napoleon",
    "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
    "source_name": "Wikipedia: List of French monarchs",
    "confidence": "parsed-list",
@@ -768,19 +768,8 @@
    "name": "Louis Philippe II",
    "title": "King / Emperor",
    "start": 1848,
-   "end": 1852,
+   "end": null,
    "article": "https://en.wikipedia.org/wiki/Louis_Philippe_II",
-   "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
-   "source_name": "Wikipedia: List of French monarchs",
-   "confidence": "parsed-list",
-   "polity_id": "france-monarchy"
-  },
-  {
-   "name": "Napoleon III",
-   "title": "King / Emperor",
-   "start": 1852,
-   "end": 1870,
-   "article": "https://en.wikipedia.org/wiki/Napoleon_III",
    "source_url": "https://en.wikipedia.org/wiki/List_of_French_monarchs",
    "source_name": "Wikipedia: List of French monarchs",
    "confidence": "parsed-list",

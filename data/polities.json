@@ -490,9 +490,49 @@
      "page": "List_of_French_monarchs",
      "section": ".",
      "title": "King / Emperor"
+    },
+    {
+     "type": "manual",
+     "title": "First Consul / Emperor",
+     "records": [
+      {
+       "name": "Napoleon",
+       "title": "First Consul / Emperor",
+       "start": 1799,
+       "end": 1814,
+       "page": "Napoleon"
+      },
+      {
+       "name": "Napoleon III",
+       "title": "First Consul / Emperor",
+       "start": 1848,
+       "end": 1870,
+       "page": "Napoleon_III"
+      }
+     ]
     }
    ],
-   "article": "Kingdom_of_France"
+   "article": "Kingdom_of_France",
+   "capitals_manual": [
+    {
+     "name": "Paris",
+     "start": 987,
+     "end": 1682,
+     "page": "Paris"
+    },
+    {
+     "name": "Versailles",
+     "start": 1682,
+     "end": 1789,
+     "page": "Palace_of_Versailles"
+    },
+    {
+     "name": "Paris",
+     "start": 1789,
+     "end": 1870,
+     "page": "Paris"
+    }
+   ]
   },
   {
    "id": "france-republic",
