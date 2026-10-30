@@ -1,0 +1,48 @@
+{
+ "gaps": [
+  {
+   "name": "Hindu kingdoms",
+   "present": -300,
+   "missing": -200,
+   "back": -100,
+   "area": 12.8
+  }
+ ],
+ "jumps": [
+  {
+   "name": "Magadha",
+   "from": -500,
+   "to": -400,
+   "a": 16.4,
+   "b": 56.9
+  },
+  {
+   "name": "Proto-Altaic pastoralists",
+   "from": -500,
+   "to": -400,
+   "a": 605.2,
+   "b": 95.7
+  },
+  {
+   "name": "Hindu kingdoms",
+   "from": -400,
+   "to": -323,
+   "a": 211.5,
+   "b": 12.8
+  },
+  {
+   "name": "Scythians",
+   "from": -300,
+   "to": -200,
+   "a": 153.1,
+   "b": 643.2
+  },
+  {
+   "name": "Scythians",
+   "from": -200,
+   "to": -100,
+   "a": 643.2,
+   "b": 158.1
+  }
+ ]
+}

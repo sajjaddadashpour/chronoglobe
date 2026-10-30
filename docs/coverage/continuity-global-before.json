@@ -1,0 +1,1259 @@
+{
+ "gaps": [
+  {
+   "name": "Hunters-gatherers",
+   "present": -8000,
+   "missing": -5000,
+   "back": -4000,
+   "area": 52.1
+  },
+  {
+   "name": "Kush",
+   "present": -700,
+   "missing": -500,
+   "back": -400,
+   "area": 28.5
+  },
+  {
+   "name": "Austro-Asiatic rice cultures",
+   "present": -700,
+   "missing": -500,
+   "back": -400,
+   "area": 187.8
+  },
+  {
+   "name": "Saba",
+   "present": -500,
+   "missing": -400,
+   "back": -323,
+   "area": 8.8
+  },
+  {
+   "name": "Meroe",
+   "present": -500,
+   "missing": -400,
+   "back": -323,
+   "area": 26.6
+  },
+  {
+   "name": "Rome",
+   "present": -500,
+   "missing": -400,
+   "back": -323,
+   "area": 0.1
+  },
+  {
+   "name": "Roman Republic",
+   "present": -400,
+   "missing": -323,
+   "back": -300,
+   "area": 0.8
+  },
+  {
+   "name": "Rome",
+   "present": -323,
+   "missing": -300,
+   "back": -200,
+   "area": 1.9
+  },
+  {
+   "name": "Tasmanian hunter-gatherers",
+   "present": -323,
+   "missing": -300,
+   "back": -200,
+   "area": 6.5
+  },
+  {
+   "name": "Hindu kingdoms",
+   "present": -300,
+   "missing": -200,
+   "back": -100,
+   "area": 12.8
+  },
+  {
+   "name": "Roman Republic",
+   "present": -300,
+   "missing": -200,
+   "back": -100,
+   "area": 4.1
+  },
+  {
+   "name": "Scythians",
+   "present": -100,
+   "missing": -1,
+   "back": 100,
+   "area": 158.1
+  },
+  {
+   "name": "Kushan Empire",
+   "present": -100,
+   "missing": -1,
+   "back": 100,
+   "area": 265.2
+  },
+  {
+   "name": "Hindu kingdoms",
+   "present": 100,
+   "missing": 200,
+   "back": 300,
+   "area": 104.5
+  },
+  {
+   "name": "Saami",
+   "present": 100,
+   "missing": 200,
+   "back": 300,
+   "area": 129.2
+  },
+  {
+   "name": "Hindu kingdoms",
+   "present": 400,
+   "missing": 500,
+   "back": 600,
+   "area": 17.2
+  },
+  {
+   "name": "Pandyas",
+   "present": 500,
+   "missing": 600,
+   "back": 700,
+   "area": 1.1
+  },
+  {
+   "name": "Cheras",
+   "present": 500,
+   "missing": 600,
+   "back": 700,
+   "area": 1.4
+  },
+  {
+   "name": "Western Gangas",
+   "present": 500,
+   "missing": 600,
+   "back": 700,
+   "area": 4.2
+  },
+  {
+   "name": "Cholas",
+   "present": 500,
+   "missing": 600,
+   "back": 700,
+   "area": 1.6
+  },
+  {
+   "name": "Yamato",
+   "present": 700,
+   "missing": 800,
+   "back": 900,
+   "area": 22.8
+  },
+  {
+   "name": "Karluks",
+   "present": 700,
+   "missing": 800,
+   "back": 900,
+   "area": 50.2
+  },
+  {
+   "name": "Cholas",
+   "present": 700,
+   "missing": 800,
+   "back": 900,
+   "area": 2.9
+  },
+  {
+   "name": "Silla",
+   "present": 700,
+   "missing": 800,
+   "back": 900,
+   "area": 8.3
+  },
+  {
+   "name": "Dvaravati",
+   "present": 800,
+   "missing": 900,
+   "back": 1000,
+   "area": 5.2
+  },
+  {
+   "name": "Karelians",
+   "present": 800,
+   "missing": 900,
+   "back": 1000,
+   "area": 22.4
+  },
+  {
+   "name": "Cholas",
+   "present": 900,
+   "missing": 1000,
+   "back": 1100,
+   "area": 3.1
+  },
+  {
+   "name": "Chola Empire",
+   "present": 1000,
+   "missing": 1100,
+   "back": 1200,
+   "area": 26.4
+  },
+  {
+   "name": "Georgia",
+   "present": 1000,
+   "missing": 1100,
+   "back": 1200,
+   "area": 0.0
+  },
+  {
+   "name": "Buwayhid Emirates",
+   "present": 1000,
+   "missing": 1100,
+   "back": 1200,
+   "area": 199.0
+  },
+  {
+   "name": "Rajput kingdoms",
+   "present": 1000,
+   "missing": 1100,
+   "back": 1200,
+   "area": 147.9
+  },
+  {
+   "name": "Champa",
+   "present": 1100,
+   "missing": 1200,
+   "back": 1279,
+   "area": 8.9
+  },
+  {
+   "name": "Serbia",
+   "present": 1100,
+   "missing": 1200,
+   "back": 1279,
+   "area": 4.3
+  },
+  {
+   "name": "Sámi",
+   "present": 1279,
+   "missing": 1300,
+   "back": 1400,
+   "area": 102.2
+  },
+  {
+   "name": "Ryazan",
+   "present": 1300,
+   "missing": 1400,
+   "back": 1492,
+   "area": 180.6
+  },
+  {
+   "name": "Grand Duchy of Moscow",
+   "present": 1300,
+   "missing": 1400,
+   "back": 1492,
+   "area": 0.8
+  },
+  {
+   "name": "Sweden",
+   "present": 1300,
+   "missing": 1400,
+   "back": 1492,
+   "area": 35.1
+  },
+  {
+   "name": "Kalmar Union",
+   "present": 1400,
+   "missing": 1492,
+   "back": 1500,
+   "area": 745.9
+  },
+  {
+   "name": "Sweden",
+   "present": 1492,
+   "missing": 1500,
+   "back": 1530,
+   "area": 77.6
+  },
+  {
+   "name": "Algiers",
+   "present": 1650,
+   "missing": 1700,
+   "back": 1715,
+   "area": 0.0
+  },
+  {
+   "name": "Tunis",
+   "present": 1650,
+   "missing": 1700,
+   "back": 1715,
+   "area": 0.0
+  },
+  {
+   "name": "Assam",
+   "present": 1783,
+   "missing": 1800,
+   "back": 1815,
+   "area": 4.3
+  },
+  {
+   "name": "Madagascar",
+   "present": 1800,
+   "missing": 1815,
+   "back": 1878,
+   "area": 36.9
+  },
+  {
+   "name": "Papua New Guinea",
+   "present": 1800,
+   "missing": 1815,
+   "back": 1878,
+   "area": 34.4
+  },
+  {
+   "name": "British Guiana",
+   "present": 1800,
+   "missing": 1815,
+   "back": 1878,
+   "area": 16.7
+  },
+  {
+   "name": "Kong Empire",
+   "present": 1800,
+   "missing": 1815,
+   "back": 1878,
+   "area": 7.9
+  },
+  {
+   "name": "Dahomey",
+   "present": 1800,
+   "missing": 1815,
+   "back": 1878,
+   "area": 6.8
+  },
+  {
+   "name": "Luba",
+   "present": 1800,
+   "missing": 1815,
+   "back": 1878,
+   "area": 28.8
+  },
+  {
+   "name": "United States of America",
+   "present": 1800,
+   "missing": 1815,
+   "back": 1878,
+   "area": 239.3
+  },
+  {
+   "name": "Mozambique",
+   "present": 1880,
+   "missing": 1900,
+   "back": 1914,
+   "area": 27.5
+  },
+  {
+   "name": "Burundi",
+   "present": 1900,
+   "missing": 1914,
+   "back": 1920,
+   "area": 1.4
+  },
+  {
+   "name": "Trucial Oman",
+   "present": 1900,
+   "missing": 1914,
+   "back": 1920,
+   "area": 4.7
+  },
+  {
+   "name": "Ethiopia",
+   "present": 1900,
+   "missing": 1914,
+   "back": 1920,
+   "area": 22.8
+  },
+  {
+   "name": "Italy",
+   "present": 1900,
+   "missing": 1914,
+   "back": 1920,
+   "area": 32.7
+  },
+  {
+   "name": "Germany",
+   "present": 1900,
+   "missing": 1914,
+   "back": 1920,
+   "area": 65.5
+  },
+  {
+   "name": "USSR",
+   "present": 1920,
+   "missing": 1930,
+   "back": 1938,
+   "area": 3141.3
+  },
+  {
+   "name": "Manchuria",
+   "present": 1930,
+   "missing": 1938,
+   "back": 1945,
+   "area": 132.4
+  },
+  {
+   "name": "Annam",
+   "present": 1930,
+   "missing": 1938,
+   "back": 1945,
+   "area": 21.8
+  },
+  {
+   "name": "Ethiopia",
+   "present": 1930,
+   "missing": 1938,
+   "back": 1945,
+   "area": 93.0
+  },
+  {
+   "name": "Eritrea",
+   "present": 1930,
+   "missing": 1938,
+   "back": 1945,
+   "area": 10.8
+  },
+  {
+   "name": "Austria",
+   "present": 1930,
+   "missing": 1938,
+   "back": 1945,
+   "area": 10.1
+  },
+  {
+   "name": "Papua New Guinea",
+   "present": 1930,
+   "missing": 1938,
+   "back": 1945,
+   "area": 34.4
+  },
+  {
+   "name": "Morocco",
+   "present": 1930,
+   "missing": 1938,
+   "back": 1945,
+   "area": 39.2
+  },
+  {
+   "name": "Algeria",
+   "present": 1930,
+   "missing": 1938,
+   "back": 1945,
+   "area": 212.4
+  },
+  {
+   "name": "Iceland",
+   "present": 1930,
+   "missing": 1938,
+   "back": 1945,
+   "area": 19.2
+  },
+  {
+   "name": "Jamaica",
+   "present": 1938,
+   "missing": 1945,
+   "back": 1960,
+   "area": 0.8
+  },
+  {
+   "name": "Malawi",
+   "present": 1938,
+   "missing": 1945,
+   "back": 1960,
+   "area": 9.2
+  },
+  {
+   "name": "Libya",
+   "present": 1938,
+   "missing": 1945,
+   "back": 1960,
+   "area": 147.1
+  },
+  {
+   "name": "Guinea-Bissau",
+   "present": 1938,
+   "missing": 1945,
+   "back": 1960,
+   "area": 2.3
+  },
+  {
+   "name": "Bangladesh",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 11.7
+  },
+  {
+   "name": "Antigua and Barbuda",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.0
+  },
+  {
+   "name": "Barbados",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.0
+  },
+  {
+   "name": "Dominica",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.1
+  },
+  {
+   "name": "Grenada",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.0
+  },
+  {
+   "name": "Montserrat",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.0
+  },
+  {
+   "name": "Anguilla",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.0
+  },
+  {
+   "name": "Saint Kitts and Nevis",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.0
+  },
+  {
+   "name": "Saint Lucia",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.1
+  },
+  {
+   "name": "Saint Vincent and the Grenadines",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.0
+  },
+  {
+   "name": "United States Virgin Islands",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.0
+  },
+  {
+   "name": "Guadeloupe",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.1
+  },
+  {
+   "name": "Netherlands Antilles",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.1
+  },
+  {
+   "name": "Saint Martin",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.0
+  },
+  {
+   "name": "Saint Barthelemy",
+   "present": 1945,
+   "missing": 1960,
+   "back": 1994,
+   "area": 0.0
+  }
+ ],
+ "jumps": [
+  {
+   "name": "Hunters-gatherers",
+   "from": -3000,
+   "to": -2000,
+   "a": 52.1,
+   "b": 2.3
+  },
+  {
+   "name": "Dravidians",
+   "from": -2000,
+   "to": -1500,
+   "a": 25.3,
+   "b": 245.2
+  },
+  {
+   "name": "Magadha",
+   "from": -500,
+   "to": -400,
+   "a": 16.4,
+   "b": 56.9
+  },
+  {
+   "name": "Proto-Altaic pastoralists",
+   "from": -500,
+   "to": -400,
+   "a": 605.2,
+   "b": 95.7
+  },
+  {
+   "name": "Hindu kingdoms",
+   "from": -400,
+   "to": -323,
+   "a": 211.5,
+   "b": 12.8
+  },
+  {
+   "name": "Scythians",
+   "from": -200,
+   "to": -100,
+   "a": 643.2,
+   "b": 158.1
+  },
+  {
+   "name": "Hindu kingdoms",
+   "from": -100,
+   "to": -1,
+   "a": 12.8,
+   "b": 104.5
+  },
+  {
+   "name": "Axum",
+   "from": 400,
+   "to": 500,
+   "a": 7.4,
+   "b": 86.0
+  },
+  {
+   "name": "Visigoths",
+   "from": 400,
+   "to": 500,
+   "a": 5.7,
+   "b": 62.8
+  },
+  {
+   "name": "Western Roman Empire",
+   "from": 400,
+   "to": 500,
+   "a": 261.8,
+   "b": 8.0
+  },
+  {
+   "name": "Ostrogoths",
+   "from": 400,
+   "to": 500,
+   "a": 5.2,
+   "b": 63.7
+  },
+  {
+   "name": "Moche",
+   "from": 500,
+   "to": 600,
+   "a": 8.0,
+   "b": 1.4
+  },
+  {
+   "name": "Axum",
+   "from": 500,
+   "to": 600,
+   "a": 86.0,
+   "b": 7.4
+  },
+  {
+   "name": "Ostrogoths",
+   "from": 500,
+   "to": 600,
+   "a": 63.7,
+   "b": 3.8
+  },
+  {
+   "name": "Pallavas",
+   "from": 500,
+   "to": 600,
+   "a": 5.3,
+   "b": 19.8
+  },
+  {
+   "name": "Visigothic Kingdom",
+   "from": 600,
+   "to": 700,
+   "a": 51.2,
+   "b": 6.3
+  },
+  {
+   "name": "Axum",
+   "from": 600,
+   "to": 700,
+   "a": 7.4,
+   "b": 45.1
+  },
+  {
+   "name": "Hindu states",
+   "from": 700,
+   "to": 800,
+   "a": 14.0,
+   "b": 77.9
+  },
+  {
+   "name": "Desert hunter-gatherers",
+   "from": 700,
+   "to": 800,
+   "a": 229.2,
+   "b": 45.8
+  },
+  {
+   "name": "Khoisan",
+   "from": 700,
+   "to": 800,
+   "a": 937.2,
+   "b": 238.3
+  },
+  {
+   "name": "Uyghurs",
+   "from": 700,
+   "to": 800,
+   "a": 58.4,
+   "b": 438.2
+  },
+  {
+   "name": "Khazars",
+   "from": 700,
+   "to": 800,
+   "a": 23.6,
+   "b": 189.9
+  },
+  {
+   "name": "Hindu states",
+   "from": 800,
+   "to": 900,
+   "a": 77.9,
+   "b": 0.0
+  },
+  {
+   "name": "minor Hindu and Buddhist states",
+   "from": 800,
+   "to": 900,
+   "a": 19.6,
+   "b": 4.5
+  },
+  {
+   "name": "West African cereal farmers",
+   "from": 800,
+   "to": 900,
+   "a": 418.7,
+   "b": 0.0
+  },
+  {
+   "name": "Chuds",
+   "from": 900,
+   "to": 1000,
+   "a": 7.1,
+   "b": 1.7
+  },
+  {
+   "name": "Khazars",
+   "from": 900,
+   "to": 1000,
+   "a": 277.9,
+   "b": 39.2
+  },
+  {
+   "name": "minor Hindu and Buddhist states",
+   "from": 1100,
+   "to": 1200,
+   "a": 44.3,
+   "b": 12.7
+  },
+  {
+   "name": "Chola Empire",
+   "from": 1200,
+   "to": 1279,
+   "a": 26.4,
+   "b": 8.0
+  },
+  {
+   "name": "Mali",
+   "from": 1200,
+   "to": 1279,
+   "a": 10.4,
+   "b": 146.2
+  },
+  {
+   "name": "Dorset",
+   "from": 1200,
+   "to": 1279,
+   "a": 458.9,
+   "b": 76.0
+  },
+  {
+   "name": "Thule",
+   "from": 1200,
+   "to": 1279,
+   "a": 95.3,
+   "b": 561.2
+  },
+  {
+   "name": "Byzantine Empire",
+   "from": 1300,
+   "to": 1400,
+   "a": 45.3,
+   "b": 13.3
+  },
+  {
+   "name": "Alwa",
+   "from": 1400,
+   "to": 1492,
+   "a": 13.6,
+   "b": 3.7
+  },
+  {
+   "name": "Champa",
+   "from": 1400,
+   "to": 1492,
+   "a": 8.4,
+   "b": 2.6
+  },
+  {
+   "name": "Hafsid Caliphate",
+   "from": 1400,
+   "to": 1492,
+   "a": 66.9,
+   "b": 22.2
+  },
+  {
+   "name": "Aceh",
+   "from": 1400,
+   "to": 1492,
+   "a": 7.2,
+   "b": 1.3
+  },
+  {
+   "name": "Chagatai Khanate",
+   "from": 1400,
+   "to": 1492,
+   "a": 246.4,
+   "b": 981.9
+  },
+  {
+   "name": "Sultanate of Delhi",
+   "from": 1400,
+   "to": 1492,
+   "a": 259.9,
+   "b": 62.9
+  },
+  {
+   "name": "Ayutthaya",
+   "from": 1400,
+   "to": 1492,
+   "a": 21.3,
+   "b": 65.1
+  },
+  {
+   "name": "Denmark-Norway",
+   "from": 1492,
+   "to": 1500,
+   "a": 110.1,
+   "b": 20.7
+  },
+  {
+   "name": "Ryazan",
+   "from": 1492,
+   "to": 1500,
+   "a": 20.5,
+   "b": 2.7
+  },
+  {
+   "name": "Denmark-Norway",
+   "from": 1500,
+   "to": 1530,
+   "a": 20.7,
+   "b": 105.2
+  },
+  {
+   "name": "Bengal",
+   "from": 1500,
+   "to": 1530,
+   "a": 39.6,
+   "b": 12.6
+  },
+  {
+   "name": "Burmese kingdoms",
+   "from": 1500,
+   "to": 1530,
+   "a": 62.0,
+   "b": 17.1
+  },
+  {
+   "name": "Cherokee",
+   "from": 1500,
+   "to": 1530,
+   "a": 41.1,
+   "b": 6.5
+  },
+  {
+   "name": "Natchez",
+   "from": 1500,
+   "to": 1530,
+   "a": 58.8,
+   "b": 2.4
+  },
+  {
+   "name": "Delaware",
+   "from": 1500,
+   "to": 1530,
+   "a": 35.8,
+   "b": 5.6
+  },
+  {
+   "name": "Pomo",
+   "from": 1500,
+   "to": 1530,
+   "a": 46.7,
+   "b": 1.1
+  },
+  {
+   "name": "Subarctic forest hunter-gatherers",
+   "from": 1500,
+   "to": 1530,
+   "a": 308.8,
+   "b": 73.9
+  },
+  {
+   "name": "Ottoman Empire",
+   "from": 1500,
+   "to": 1530,
+   "a": 116.2,
+   "b": 522.9
+  },
+  {
+   "name": "central Asian khanates",
+   "from": 1530,
+   "to": 1600,
+   "a": 13.0,
+   "b": 1750.3
+  },
+  {
+   "name": "Australian aboriginal hunter-gatherers",
+   "from": 1530,
+   "to": 1600,
+   "a": 686.1,
+   "b": 13.2
+  },
+  {
+   "name": "Subarctic forest hunter-gatherers",
+   "from": 1530,
+   "to": 1600,
+   "a": 73.9,
+   "b": 272.7
+  },
+  {
+   "name": "Nogai Horde",
+   "from": 1530,
+   "to": 1600,
+   "a": 232.5,
+   "b": 43.9
+  },
+  {
+   "name": "Senegal",
+   "from": 1600,
+   "to": 1650,
+   "a": 27.1,
+   "b": 1.4
+  },
+  {
+   "name": "Songhai",
+   "from": 1600,
+   "to": 1650,
+   "a": 60.8,
+   "b": 8.1
+  },
+  {
+   "name": "Islamic and Hindu states",
+   "from": 1600,
+   "to": 1650,
+   "a": 178.3,
+   "b": 44.7
+  },
+  {
+   "name": "Catawba",
+   "from": 1600,
+   "to": 1650,
+   "a": 12.6,
+   "b": 0.4
+  },
+  {
+   "name": "Subarctic forest hunter-gatherers",
+   "from": 1600,
+   "to": 1650,
+   "a": 272.7,
+   "b": 73.2
+  },
+  {
+   "name": "Caribbean hunter-gatherers",
+   "from": 1600,
+   "to": 1650,
+   "a": 12.2,
+   "b": 2.7
+  },
+  {
+   "name": "Luxembourg",
+   "from": 1700,
+   "to": 1715,
+   "a": 7.3,
+   "b": 0.3
+  },
+  {
+   "name": "T'atsaot'ine",
+   "from": 1700,
+   "to": 1715,
+   "a": 345.0,
+   "b": 109.0
+  },
+  {
+   "name": "Segu",
+   "from": 1715,
+   "to": 1783,
+   "a": 6.3,
+   "b": 36.5
+  },
+  {
+   "name": "Viceroyalty of Brazil",
+   "from": 1715,
+   "to": 1783,
+   "a": 196.3,
+   "b": 674.4
+  },
+  {
+   "name": "Rupert's Land",
+   "from": 1715,
+   "to": 1783,
+   "a": 130.1,
+   "b": 1209.9
+  },
+  {
+   "name": "Eyaq",
+   "from": 1715,
+   "to": 1783,
+   "a": 43.9,
+   "b": 9.0
+  },
+  {
+   "name": "Athabascan",
+   "from": 1715,
+   "to": 1783,
+   "a": 283.9,
+   "b": 85.7
+  },
+  {
+   "name": "Savanna hunter-gatherers",
+   "from": 1715,
+   "to": 1783,
+   "a": 122.9,
+   "b": 0.0
+  },
+  {
+   "name": "Andean hunter-gatherers",
+   "from": 1715,
+   "to": 1783,
+   "a": 9.2,
+   "b": 0.0
+  },
+  {
+   "name": "Amazon hunter-gatherers",
+   "from": 1715,
+   "to": 1783,
+   "a": 555.9,
+   "b": 1.6
+  },
+  {
+   "name": "Denmark-Norway",
+   "from": 1715,
+   "to": 1783,
+   "a": 82.8,
+   "b": 746.3
+  },
+  {
+   "name": "Bavaria",
+   "from": 1783,
+   "to": 1800,
+   "a": 15.0,
+   "b": 4.4
+  },
+  {
+   "name": "United Kingdom",
+   "from": 1800,
+   "to": 1815,
+   "a": 31.8,
+   "b": 4.6
+  },
+  {
+   "name": "Dutch East Indies",
+   "from": 1800,
+   "to": 1815,
+   "a": 137.6,
+   "b": 13.7
+  },
+  {
+   "name": "Kanem-Bornu",
+   "from": 1800,
+   "to": 1815,
+   "a": 33.7,
+   "b": 9.5
+  },
+  {
+   "name": "Lunda",
+   "from": 1800,
+   "to": 1815,
+   "a": 22.6,
+   "b": 4.3
+  },
+  {
+   "name": "Lozi",
+   "from": 1800,
+   "to": 1815,
+   "a": 6.6,
+   "b": 27.5
+  },
+  {
+   "name": "Portuguese East Africa",
+   "from": 1800,
+   "to": 1815,
+   "a": 5.1,
+   "b": 19.2
+  },
+  {
+   "name": "Mecklenburg-Strelitz",
+   "from": 1800,
+   "to": 1815,
+   "a": 5.4,
+   "b": 0.6
+  },
+  {
+   "name": "central Asian khanates",
+   "from": 1800,
+   "to": 1815,
+   "a": 405.4,
+   "b": 125.2
+  },
+  {
+   "name": "central Asian khanates",
+   "from": 1815,
+   "to": 1878,
+   "a": 125.2,
+   "b": 6.4
+  },
+  {
+   "name": "Rwanda",
+   "from": 1815,
+   "to": 1878,
+   "a": 17.8,
+   "b": 2.0
+  },
+  {
+   "name": "Burundi",
+   "from": 1815,
+   "to": 1878,
+   "a": 16.3,
+   "b": 1.4
+  },
+  {
+   "name": "Cape Colony",
+   "from": 1815,
+   "to": 1878,
+   "a": 7.7,
+   "b": 53.0
+  },
+  {
+   "name": "Asante",
+   "from": 1815,
+   "to": 1878,
+   "a": 14.5,
+   "b": 4.2
+  },
+  {
+   "name": "Denmark",
+   "from": 1815,
+   "to": 1878,
+   "a": 668.1,
+   "b": 6.3
+  },
+  {
+   "name": "central Asian khanates",
+   "from": 1880,
+   "to": 1900,
+   "a": 6.4,
+   "b": 24.7
+  },
+  {
+   "name": "French Indochina",
+   "from": 1880,
+   "to": 1900,
+   "a": 18.1,
+   "b": 63.1
+  },
+  {
+   "name": "Angola",
+   "from": 1900,
+   "to": 1914,
+   "a": 6.1,
+   "b": 102.4
+  },
+  {
+   "name": "Algeria",
+   "from": 1900,
+   "to": 1914,
+   "a": 41.4,
+   "b": 226.1
+  },
+  {
+   "name": "Denmark",
+   "from": 1900,
+   "to": 1914,
+   "a": 6.3,
+   "b": 649.5
+  },
+  {
+   "name": "French Equatorial Africa",
+   "from": 1914,
+   "to": 1920,
+   "a": 34.4,
+   "b": 205.4
+  },
+  {
+   "name": "White Russia",
+   "from": 1920,
+   "to": 1930,
+   "a": 17.6,
+   "b": 3177.7
+  },
+  {
+   "name": "Denmark",
+   "from": 1945,
+   "to": 1960,
+   "a": 648.1,
+   "b": 4.7
+  }
+ ]
+}
