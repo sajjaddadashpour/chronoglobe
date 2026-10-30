@@ -1,0 +1,20 @@
+{
+ "name": "History of Bahrain (1783\u20131971)",
+ "found": true,
+ "title": "Bahrain and its Dependencies",
+ "description": "",
+ "extract": "Bahrain and its Dependencies covers the history of Bahrain from the Bani Utbah invasion\u2014led by Al Khalifa\u2014in 1783 until the nation's independence from the British Empire in 1971. The term \"Dependencies\" historically referred to the shifting territorial governance of the ruling family over the Bahraini archipelago and portions of the Qatar peninsula.",
+ "url": "https://en.wikipedia.org/wiki/Bahrain_and_its_Dependencies",
+ "qid": "Q17061755",
+ "p31": [
+  "Q17524420",
+  "Q3024240",
+  "Q417175",
+  "Q164142",
+  "Q161243"
+ ],
+ "capitals": [
+  "Al-Muharraq",
+  "Manama"
+ ]
+}

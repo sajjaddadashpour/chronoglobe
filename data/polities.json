@@ -7548,6 +7548,43 @@
    "context": "korea",
    "government": "US occupation of Korea south of the 38th parallel; the Republic of Korea was proclaimed in August 1948.",
    "sources": []
+  },
+  {
+   "id": "trucial-states",
+   "label": "Trucial States",
+   "start": 1820,
+   "end": 1971,
+   "article": "Trucial_States",
+   "capitals_manual": [],
+   "government": "Sheikhdoms of the southern Gulf coast (Abu Dhabi, Dubai, Sharjah, Ajman, Umm al-Quwain, Ras al-Khaimah, Fujairah) bound to Britain by the General Maritime Treaty of 1820 and the Perpetual Maritime Truce of 1853, under British protection until 1971, when they formed the United Arab Emirates (Ras al-Khaimah joined in 1972).",
+   "sources": []
+  },
+  {
+   "id": "bahrain-al-khalifa",
+   "label": "Bahrain (Al Khalifa)",
+   "start": 1783,
+   "end": 1971,
+   "article": "History_of_Bahrain_(1783–1971)",
+   "government": "Ruled by the Al Khalifa since they took the islands from Persian-appointed rulers in 1783; a British protectorate from 1861 (formal treaty 1880/1892) until 1971. Iran maintained a claim to Bahrain until 1970, when it accepted a UN-supervised survey showing Bahrainis wanted independence.",
+   "sources": []
+  },
+  {
+   "id": "portuguese-bahrain",
+   "label": "Portuguese Bahrain",
+   "start": 1521,
+   "end": 1602,
+   "article": "Portuguese_Bahrain",
+   "government": "Held by the Portuguese (through the Kingdom of Ormus) from 1521 until Safavid Persia took it in 1602; Persian rule (Safavid, Afsharid, Zand) lasted until 1783.",
+   "sources": []
+  },
+  {
+   "id": "kingdom-ormus",
+   "label": "Kingdom of Ormus (Portuguese vassal)",
+   "start": 1507,
+   "end": 1622,
+   "article": "Kingdom_of_Ormus",
+   "government": "Island trading kingdom at Hormuz, a Portuguese vassal from 1507/1515 until Safavid Persia and the English East India Company took Hormuz in 1622.",
+   "sources": []
   }
  ],
  "snapshots": {
@@ -8249,6 +8286,24 @@
   ],
   "Samhan": [
    "kr-samhan"
+  ],
+  "United Arab Emirates": [
+   "trucial-states"
+  ],
+  "Trucial Oman": [
+   "trucial-states"
+  ],
+  "Trucial States": [
+   "trucial-states"
+  ],
+  "Bahrain": [
+   "bahrain-al-khalifa"
+  ],
+  "Portuguese Bahrain": [
+   "portuguese-bahrain"
+  ],
+  "Kingdom of Ormus": [
+   "kingdom-ormus"
   ]
  },
  "lineages": {

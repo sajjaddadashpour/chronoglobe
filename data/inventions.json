@@ -1,5 +1,5 @@
 {
- "_doc": "Hand-curated inventions & discoveries. year = representative year; from/to = uncertainty range; approx=true when the date is uncertain. Each has a source URL + confidence.",
+ "_doc": "Hand-curated inventions & discoveries. year = representative year; from/to = uncertainty range; approx=true when the date is uncertain. Each has a source URL + confidence. Inventions with several independent or near-simultaneous origins list them in origins[] (primary first); markers are drawn at each origin.",
  "items": [
   {
    "title": "Control of fire",
@@ -22,10 +22,48 @@
    "lat": 36.0,
    "lng": 38.5,
    "place": "Fertile Crescent",
-   "summary": "Wheat, barley and legumes were first domesticated in the Fertile Crescent; farming arose independently in several other regions later.",
+   "summary": "Farming began independently in at least seven to eleven regions: the Fertile Crescent (c. 9500 BC), the Yangtze and Yellow River valleys of China (c. 7500–7000 BC), New Guinea (c. 7000 BC), Mesoamerica (maize, c. 7000–5000 BC), the Andes, Sub-Saharan Africa and eastern North America.",
    "source": "https://en.wikipedia.org/wiki/Neolithic_Revolution",
    "confidence": "high",
-   "from": -10000
+   "from": -10000,
+   "origins": [
+    {
+     "place": "Fertile Crescent",
+     "lat": 36.0,
+     "lng": 38.5,
+     "primary": true
+    },
+    {
+     "place": "Yangtze / Yellow River, China",
+     "lat": 30.5,
+     "lng": 112.0
+    },
+    {
+     "place": "Kuk Swamp, New Guinea",
+     "lat": -5.78,
+     "lng": 144.33
+    },
+    {
+     "place": "Balsas valley, Mexico",
+     "lat": 18.0,
+     "lng": -100.0
+    },
+    {
+     "place": "Andes",
+     "lat": -13.5,
+     "lng": -72.0
+    },
+    {
+     "place": "Sahel, Africa",
+     "lat": 13.0,
+     "lng": 5.0
+    },
+    {
+     "place": "Eastern North America",
+     "lat": 37.0,
+     "lng": -87.0
+    }
+   ]
   },
   {
    "title": "Pottery",
@@ -35,10 +73,33 @@
    "lat": 28.7,
    "lng": 117.0,
    "place": "Xianrendong Cave, China",
-   "summary": "Pottery shards from Xianrendong Cave are dated to about 20,000–19,000 years ago, the oldest known.",
+   "summary": "Pottery arose independently in East Asia (Xianrendong, China, c. 18,000 BC; Jōmon Japan c. 14,000 BC), North Africa/Sahara (c. 9,400 BC) and South America (c. 5,000 BC).",
    "source": "https://en.wikipedia.org/wiki/Xianrendong_Cave",
    "confidence": "high",
-   "from": -20000
+   "from": -20000,
+   "origins": [
+    {
+     "place": "Xianrendong, China",
+     "lat": 28.7,
+     "lng": 117.0,
+     "primary": true
+    },
+    {
+     "place": "Jōmon Japan",
+     "lat": 40.0,
+     "lng": 140.5
+    },
+    {
+     "place": "Central Sahara",
+     "lat": 22.0,
+     "lng": 8.0
+    },
+    {
+     "place": "Amazon (Taperinha)",
+     "lat": -2.4,
+     "lng": -54.3
+    }
+   ]
   },
   {
    "title": "Copper smelting",
@@ -48,36 +109,97 @@
    "lat": 44.3,
    "lng": 20.5,
    "place": "Belovode, Serbia",
-   "summary": "Slag from Belovode is among the earliest securely dated evidence of copper smelting.",
+   "summary": "Copper smelting appears c. 5000 BC in the Balkans (Belovode, Serbia) and the Iranian plateau (Tal-i Iblis) at roughly the same time; whether these were independent is debated.",
    "source": "https://en.wikipedia.org/wiki/Copper_Age",
    "confidence": "medium",
-   "from": -5500
+   "from": -5500,
+   "origins": [
+    {
+     "place": "Belovode, Serbia",
+     "lat": 44.3,
+     "lng": 20.5,
+     "primary": true
+    },
+    {
+     "place": "Tal-i Iblis, Iran",
+     "lat": 29.9,
+     "lng": 56.6
+    }
+   ]
   },
   {
    "title": "Wheel",
    "year": -3500,
    "to": -3300,
    "approx": true,
-   "lat": 46.0,
-   "lng": 14.5,
-   "place": "Ljubljana Marshes / Mesopotamia",
-   "summary": "The Ljubljana Marshes Wheel (c. 3150 BC) and Mesopotamian depictions show wheels appearing in the mid-4th millennium BC.",
+   "lat": 31.32,
+   "lng": 45.64,
+   "place": "Mesopotamia (Uruk), primary",
+   "summary": "The wheel appears almost simultaneously c. 3500–3000 BC across a wide area: Mesopotamia (Uruk pictographs of wheeled vehicles), the North Caucasus (Maykop culture), Central Europe (Bronocice pot, c. 3500 BC, the oldest depiction of a wheeled wagon) and the Ljubljana Marshes Wheel (c. 3150 BC, the oldest surviving wooden wheel). Which came first is unresolved.",
    "source": "https://en.wikipedia.org/wiki/Wheel",
    "confidence": "medium",
-   "from": -3800
+   "from": -3800,
+   "origins": [
+    {
+     "place": "Uruk, Mesopotamia",
+     "lat": 31.32,
+     "lng": 45.64,
+     "primary": true
+    },
+    {
+     "place": "Maykop culture, North Caucasus",
+     "lat": 44.6,
+     "lng": 40.1
+    },
+    {
+     "place": "Bronocice, Poland (pot depiction)",
+     "lat": 50.33,
+     "lng": 20.5,
+     "source": "https://en.wikipedia.org/wiki/Bronocice_pot"
+    },
+    {
+     "place": "Ljubljana Marshes, Slovenia (oldest wooden wheel)",
+     "lat": 45.98,
+     "lng": 14.5,
+     "source": "https://en.wikipedia.org/wiki/Ljubljana_Marshes_Wheel"
+    }
+   ]
   },
   {
-   "title": "Writing (cuneiform)",
+   "title": "Writing",
    "year": -3200,
    "to": -3100,
    "approx": true,
    "lat": 31.32,
    "lng": 45.64,
    "place": "Uruk, Mesopotamia",
-   "summary": "Proto-cuneiform tablets from Uruk are the earliest known writing; Egyptian hieroglyphs appear around the same time.",
-   "source": "https://en.wikipedia.org/wiki/Cuneiform",
+   "summary": "Writing was invented independently several times: cuneiform in Mesopotamia (Uruk, c. 3400–3100 BC) and Egyptian hieroglyphs (c. 3250 BC) almost simultaneously, later Chinese oracle-bone script (c. 1250 BC) and Mesoamerican scripts (by c. 600 BC).",
+   "source": "https://en.wikipedia.org/wiki/History_of_writing",
    "confidence": "high",
-   "from": -3400
+   "from": -3400,
+   "origins": [
+    {
+     "place": "Uruk, Mesopotamia",
+     "lat": 31.32,
+     "lng": 45.64,
+     "primary": true
+    },
+    {
+     "place": "Abydos, Egypt",
+     "lat": 26.18,
+     "lng": 31.92
+    },
+    {
+     "place": "Anyang, Shang China",
+     "lat": 36.1,
+     "lng": 114.35
+    },
+    {
+     "place": "Oaxaca/Olmec region, Mesoamerica",
+     "lat": 17.05,
+     "lng": -96.7
+    }
+   ]
   },
   {
    "title": "Bronze",
@@ -87,10 +209,28 @@
    "lat": 33.0,
    "lng": 44.0,
    "place": "Near East",
-   "summary": "Bronze Age metallurgy (copper alloyed with arsenic, later tin) spread across the Near East from around 3300 BC.",
+   "summary": "Arsenical then tin bronze spread from c. 3300 BC in the Near East (Mesopotamia, Iran, Anatolia); China developed bronze casting on a large scale by c. 2000 BC, and the Andes independently later.",
    "source": "https://en.wikipedia.org/wiki/Bronze_Age",
    "confidence": "medium",
-   "from": -3500
+   "from": -3500,
+   "origins": [
+    {
+     "place": "Near East",
+     "lat": 33.0,
+     "lng": 44.0,
+     "primary": true
+    },
+    {
+     "place": "Erlitou, China",
+     "lat": 34.7,
+     "lng": 112.7
+    },
+    {
+     "place": "Andes",
+     "lat": -16.5,
+     "lng": -68.7
+    }
+   ]
   },
   {
    "title": "Alphabet",
@@ -113,10 +253,23 @@
    "lat": 39.0,
    "lng": 34.0,
    "place": "Anatolia",
-   "summary": "Iron working became widespread after about 1200 BC, beginning the Iron Age.",
+   "summary": "Iron working spread across Anatolia and the Near East after c. 1200 BC; West Africa (Nok, Taruga) developed iron smelting by c. 800–500 BC, possibly independently.",
    "source": "https://en.wikipedia.org/wiki/Iron_Age",
    "confidence": "medium",
-   "from": -1500
+   "from": -1500,
+   "origins": [
+    {
+     "place": "Anatolia",
+     "lat": 39.0,
+     "lng": 34.0,
+     "primary": true
+    },
+    {
+     "place": "Nok/Taruga, Nigeria",
+     "lat": 9.5,
+     "lng": 7.9
+    }
+   ]
   },
   {
    "title": "Paper",
@@ -181,7 +334,20 @@
    "summary": "Hans Lipperhey applied for a patent on the telescope in 1608; Galileo turned it to the sky in 1609.",
    "source": "https://en.wikipedia.org/wiki/Telescope",
    "confidence": "high",
-   "from": 1608
+   "from": 1608,
+   "origins": [
+    {
+     "place": "Middelburg (Lipperhey)",
+     "lat": 51.5,
+     "lng": 3.6,
+     "primary": true
+    },
+    {
+     "place": "Padua (Galileo, 1609)",
+     "lat": 45.4,
+     "lng": 11.88
+    }
+   ]
   },
   {
    "title": "Steam engine (Watt)",
@@ -194,7 +360,20 @@
    "summary": "James Watt's separate-condenser steam engine (patented 1769, first installed 1776) powered the Industrial Revolution; Newcomen's engine came first, in 1712.",
    "source": "https://en.wikipedia.org/wiki/Watt_steam_engine",
    "confidence": "high",
-   "from": 1765
+   "from": 1765,
+   "origins": [
+    {
+     "place": "Glasgow/Birmingham (Watt)",
+     "lat": 55.86,
+     "lng": -4.25,
+     "primary": true
+    },
+    {
+     "place": "Dudley (Newcomen, 1712)",
+     "lat": 52.51,
+     "lng": -2.08
+    }
+   ]
   },
   {
    "title": "Electric battery",
@@ -217,10 +396,23 @@
    "lat": 42.36,
    "lng": -71.06,
    "place": "Boston",
-   "summary": "Alexander Graham Bell received the first US patent for the telephone in 1876.",
+   "summary": "Alexander Graham Bell received the first US telephone patent in 1876; Antonio Meucci (1850s–60s) and Elisha Gray (1876) developed similar devices, and credit has long been disputed.",
    "source": "https://en.wikipedia.org/wiki/Telephone",
    "confidence": "high",
-   "from": 1876
+   "from": 1876,
+   "origins": [
+    {
+     "place": "Boston (Bell)",
+     "lat": 42.36,
+     "lng": -71.06,
+     "primary": true
+    },
+    {
+     "place": "New York (Meucci)",
+     "lat": 40.6,
+     "lng": -74.1
+    }
+   ]
   },
   {
    "title": "Powered flight",
@@ -256,10 +448,28 @@
    "lat": 39.95,
    "lng": -75.19,
    "place": "Philadelphia",
-   "summary": "ENIAC, completed in 1945, was the first programmable general-purpose electronic digital computer; Colossus (1943) came earlier but was special-purpose.",
+   "summary": "Several machines claim 'first computer': Zuse's Z3 (Berlin, 1941, electromechanical programmable), Colossus (Bletchley Park, 1943–44, electronic but special-purpose), the Atanasoff–Berry Computer (Iowa, 1942) and ENIAC (Philadelphia, 1945, first general-purpose electronic).",
    "source": "https://en.wikipedia.org/wiki/ENIAC",
    "confidence": "high",
-   "from": 1943
+   "from": 1943,
+   "origins": [
+    {
+     "place": "Philadelphia (ENIAC)",
+     "lat": 39.95,
+     "lng": -75.19,
+     "primary": true
+    },
+    {
+     "place": "Berlin (Z3)",
+     "lat": 52.52,
+     "lng": 13.4
+    },
+    {
+     "place": "Bletchley Park (Colossus)",
+     "lat": 52.0,
+     "lng": -0.74
+    }
+   ]
   },
   {
    "title": "Spaceflight (Sputnik 1)",

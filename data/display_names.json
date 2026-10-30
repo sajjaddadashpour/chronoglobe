@@ -247,5 +247,21 @@
    "name": "Early Korean peninsula cultures (Jeulmun)",
    "source": "https://en.wikipedia.org/wiki/Jeulmun_pottery_period"
   }
+ ],
+ "United Arab Emirates": [
+  {
+   "from": -99999,
+   "to": 1970,
+   "name": "Trucial States",
+   "source": "https://en.wikipedia.org/wiki/Trucial_States"
+  }
+ ],
+ "Trucial Oman": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Trucial States",
+   "source": "https://en.wikipedia.org/wiki/Trucial_States"
+  }
  ]
 }
