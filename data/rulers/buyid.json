@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "polity_id": "buyid",
+ "label": "Buyid dynasty",
+ "start": 934,
+ "end": 1062,
+ "records": [
+  {
+   "name": "Imad al-Dawla",
+   "title": "Amir",
+   "start": 933,
+   "end": 950,
+   "article": "https://en.wikipedia.org/wiki/Imad_al-Dawla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "buyid"
+  },
+  {
+   "name": "Mu'izz al-Dawla",
+   "title": "Amir",
+   "start": 935,
+   "end": 950,
+   "article": "https://en.wikipedia.org/wiki/Mu%27izz_al-Dawla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "buyid"
+  },
+  {
+   "name": "Rukn al-Dawla",
+   "title": "Amir",
+   "start": 946,
+   "end": 976,
+   "article": "https://en.wikipedia.org/wiki/Rukn_al-Dawla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "buyid"
+  },
+  {
+   "name": "'Adud al-Dawla",
+   "title": "Amir",
+   "start": 949,
+   "end": 983,
+   "article": "https://en.wikipedia.org/wiki/%27Adud_al-Dawla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "buyid"
+  },
+  {
+   "name": "Sharaf al-Dawla",
+   "title": "Amir",
+   "start": 983,
+   "end": 989,
+   "article": "https://en.wikipedia.org/wiki/Sharaf_al-Dawla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "buyid"
+  },
+  {
+   "name": "Samsam al-Dawla",
+   "title": "Amir",
+   "start": 989,
+   "end": 998,
+   "article": "https://en.wikipedia.org/wiki/Samsam_al-Dawla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "buyid"
+  },
+  {
+   "name": "Baha al-Dawla",
+   "title": "Amir",
+   "start": 998,
+   "end": 1012,
+   "article": "https://en.wikipedia.org/wiki/Baha_al-Dawla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "buyid"
+  },
+  {
+   "name": "Sultan al-Dawla",
+   "title": "Amir",
+   "start": 1012,
+   "end": 1024,
+   "article": "https://en.wikipedia.org/wiki/Sultan_al-Dawla",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "buyid"
+  },
+  {
+   "name": "Abu Kalijar",
+   "title": "Amir",
+   "start": 1024,
+   "end": 1048,
+   "article": "https://en.wikipedia.org/wiki/Abu_Kalijar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "buyid"
+  },
+  {
+   "name": "Abu Mansur Fulad Sutun",
+   "title": "Amir",
+   "start": 1048,
+   "end": 1062,
+   "article": "https://en.wikipedia.org/wiki/Abu_Mansur_Fulad_Sutun",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "buyid"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "islamic-republic-iran",
+ "label": "Islamic Republic of Iran",
+ "records": [
+  {
+   "name": "Tehran",
+   "start": 1979,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Iran",
+   "source_name": "Wikipedia: Iran (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

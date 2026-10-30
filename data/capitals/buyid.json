@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "buyid",
+ "label": "Buyid dynasty",
+ "records": [
+  {
+   "name": "Shiraz",
+   "start": 934,
+   "end": 1062,
+   "source_url": "https://en.wikipedia.org/wiki/Buyid_dynasty",
+   "source_name": "Wikipedia: Buyid dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ray",
+   "start": 943,
+   "end": 1029,
+   "source_url": "https://en.wikipedia.org/wiki/Buyid_dynasty",
+   "source_name": "Wikipedia: Buyid dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Baghdad",
+   "start": 945,
+   "end": 1055,
+   "source_url": "https://en.wikipedia.org/wiki/Buyid_dynasty",
+   "source_name": "Wikipedia: Buyid dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

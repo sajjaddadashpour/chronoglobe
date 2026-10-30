@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "qing",
+ "label": "Qing dynasty",
+ "records": [
+  {
+   "name": "Beijing",
+   "start": 1636,
+   "end": 1912,
+   "source_url": "https://en.wikipedia.org/wiki/Qing_dynasty",
+   "source_name": "Wikipedia: Qing dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "rio-de-la-plata",
+ "label": "Viceroyalty of the Río de la Plata",
+ "records": [
+  {
+   "name": "Buenos Aires",
+   "start": 1776,
+   "end": 1811,
+   "source_url": "https://en.wikipedia.org/wiki/Viceroyalty_of_the_R%C3%ADo_de_la_Plata",
+   "source_name": "Wikipedia: Viceroyalty of the Río de la Plata (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Córdoba",
+   "start": 1806,
+   "end": 1806,
+   "source_url": "https://en.wikipedia.org/wiki/Viceroyalty_of_the_R%C3%ADo_de_la_Plata",
+   "source_name": "Wikipedia: Viceroyalty of the Río de la Plata (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Montevideo",
+   "start": 1811,
+   "end": 1814,
+   "source_url": "https://en.wikipedia.org/wiki/Viceroyalty_of_the_R%C3%ADo_de_la_Plata",
+   "source_name": "Wikipedia: Viceroyalty of the Río de la Plata (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "empire-brazil",
+ "label": "Empire of Brazil",
+ "start": 1822,
+ "end": 1889,
+ "records": [
+  {
+   "name": "Pedro I of Brazil",
+   "title": "Emperor",
+   "start": 1822,
+   "end": 1831,
+   "article": "https://en.wikipedia.org/wiki/Pedro_I_of_Brazil",
+   "source_url": "https://en.wikipedia.org/wiki/Emperor_of_Brazil",
+   "source_name": "Wikipedia: Emperor of Brazil",
+   "confidence": "parsed-list",
+   "polity_id": "empire-brazil"
+  },
+  {
+   "name": "Pedro II of Brazil",
+   "title": "Emperor",
+   "start": 1831,
+   "end": 1889,
+   "article": "https://en.wikipedia.org/wiki/Pedro_II_of_Brazil",
+   "source_url": "https://en.wikipedia.org/wiki/Emperor_of_Brazil",
+   "source_name": "Wikipedia: Emperor of Brazil",
+   "confidence": "parsed-list",
+   "polity_id": "empire-brazil"
+  }
+ ]
+}

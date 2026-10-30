@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "polity_id": "portuguese-brazil",
+ "label": "Colonial Brazil (Portugal)",
+ "start": 1500,
+ "end": 1815,
+ "records": [
+  {
+   "name": "Manuel I of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1495,
+   "end": 1521,
+   "article": "https://en.wikipedia.org/wiki/Manuel_I_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "John III of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1521,
+   "end": 1557,
+   "article": "https://en.wikipedia.org/wiki/John_III_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Sebastian of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1557,
+   "end": 1578,
+   "article": "https://en.wikipedia.org/wiki/Sebastian_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Henry, King of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1578,
+   "end": 1580,
+   "article": "https://en.wikipedia.org/wiki/Henry%2C_King_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "António, Prior of Crato",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1580,
+   "end": 1583,
+   "article": "https://en.wikipedia.org/wiki/Ant%C3%B3nio%2C_Prior_of_Crato",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Philip II of Spain",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1580,
+   "end": 1598,
+   "article": "https://en.wikipedia.org/wiki/Philip_II_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Philip II of Spain",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1581,
+   "end": 1598,
+   "article": "https://en.wikipedia.org/wiki/Philip_II_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Philip III of Spain",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1598,
+   "end": 1621,
+   "article": "https://en.wikipedia.org/wiki/Philip_III_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Philip IV of Spain",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1621,
+   "end": 1640,
+   "article": "https://en.wikipedia.org/wiki/Philip_IV_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "John IV of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1640,
+   "end": 1656,
+   "article": "https://en.wikipedia.org/wiki/John_IV_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Afonso VI of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1656,
+   "end": 1683,
+   "article": "https://en.wikipedia.org/wiki/Afonso_VI_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Peter II of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1683,
+   "end": 1706,
+   "article": "https://en.wikipedia.org/wiki/Peter_II_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "John V of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1706,
+   "end": 1750,
+   "article": "https://en.wikipedia.org/wiki/John_V_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Joseph I of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1750,
+   "end": 1777,
+   "article": "https://en.wikipedia.org/wiki/Joseph_I_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Maria I of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1777,
+   "end": 1815,
+   "article": "https://en.wikipedia.org/wiki/Maria_I_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  },
+  {
+   "name": "Peter III of Portugal",
+   "title": "Sovereign (King of Portugal)",
+   "start": 1777,
+   "end": 1786,
+   "article": "https://en.wikipedia.org/wiki/Peter_III_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Portuguese_monarchs",
+   "source_name": "Wikipedia: List of Portuguese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "portuguese-brazil"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "kingdom-brazil",
+ "label": "United Kingdom of Portugal, Brazil and the Algarves",
+ "start": 1815,
+ "end": 1822,
+ "records": [
+  {
+   "name": "Maria I of Portugal",
+   "title": "Monarch",
+   "start": 1815,
+   "end": 1816,
+   "article": "https://en.wikipedia.org/wiki/Maria_I_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/Emperor_of_Brazil",
+   "source_name": "Wikipedia: Emperor of Brazil",
+   "confidence": "parsed-list",
+   "polity_id": "kingdom-brazil"
+  },
+  {
+   "name": "John VI of Portugal",
+   "title": "Monarch",
+   "start": 1816,
+   "end": 1822,
+   "article": "https://en.wikipedia.org/wiki/John_VI_of_Portugal",
+   "source_url": "https://en.wikipedia.org/wiki/Emperor_of_Brazil",
+   "source_name": "Wikipedia: Emperor of Brazil",
+   "confidence": "parsed-list",
+   "polity_id": "kingdom-brazil"
+  }
+ ]
+}

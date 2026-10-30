@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "polity_id": "qing",
+ "label": "Qing dynasty",
+ "start": 1636,
+ "end": 1912,
+ "records": [
+  {
+   "name": "Shunzhi Emperor",
+   "title": "Emperor",
+   "start": 1644,
+   "end": 1661,
+   "article": "https://en.wikipedia.org/wiki/Shunzhi_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "qing"
+  },
+  {
+   "name": "Kangxi Emperor",
+   "title": "Emperor",
+   "start": 1661,
+   "end": 1722,
+   "article": "https://en.wikipedia.org/wiki/Kangxi_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "qing"
+  },
+  {
+   "name": "Yongzheng Emperor",
+   "title": "Emperor",
+   "start": 1722,
+   "end": 1735,
+   "article": "https://en.wikipedia.org/wiki/Yongzheng_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "qing"
+  },
+  {
+   "name": "Qianlong Emperor",
+   "title": "Emperor",
+   "start": 1735,
+   "end": 1796,
+   "article": "https://en.wikipedia.org/wiki/Qianlong_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "qing"
+  },
+  {
+   "name": "Jiaqing Emperor",
+   "title": "Emperor",
+   "start": 1796,
+   "end": 1820,
+   "article": "https://en.wikipedia.org/wiki/Jiaqing_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "qing"
+  },
+  {
+   "name": "Daoguang Emperor",
+   "title": "Emperor",
+   "start": 1820,
+   "end": 1850,
+   "article": "https://en.wikipedia.org/wiki/Daoguang_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "qing"
+  },
+  {
+   "name": "Xianfeng Emperor",
+   "title": "Emperor",
+   "start": 1850,
+   "end": 1861,
+   "article": "https://en.wikipedia.org/wiki/Xianfeng_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "qing"
+  },
+  {
+   "name": "Tongzhi Emperor",
+   "title": "Emperor",
+   "start": 1861,
+   "end": 1875,
+   "article": "https://en.wikipedia.org/wiki/Tongzhi_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "qing"
+  },
+  {
+   "name": "Guangxu Emperor",
+   "title": "Emperor",
+   "start": 1875,
+   "end": 1908,
+   "article": "https://en.wikipedia.org/wiki/Guangxu_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "qing"
+  },
+  {
+   "name": "Xuantong Emperor",
+   "title": "Emperor",
+   "start": 1908,
+   "end": 1912,
+   "article": "https://en.wikipedia.org/wiki/Xuantong_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "qing"
+  }
+ ]
+}

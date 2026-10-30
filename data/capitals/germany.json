@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "germany",
+ "label": "Germany",
+ "records": [
+  {
+   "name": "Berlin",
+   "start": 1871,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Germany",
+   "source_name": "Wikipedia: Germany (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "polity_id": "new-granada",
+ "label": "Viceroyalty of New Granada",
+ "start": 1717,
+ "end": 1819,
+ "records": [
+  {
+   "name": "Philip V of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1700,
+   "end": 1724,
+   "article": "https://en.wikipedia.org/wiki/Philip_V_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "new-granada"
+  },
+  {
+   "name": "Louis I of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1724,
+   "end": 1724,
+   "article": "https://en.wikipedia.org/wiki/Louis_I_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "new-granada"
+  },
+  {
+   "name": "Philip V of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1724,
+   "end": 1746,
+   "article": "https://en.wikipedia.org/wiki/Philip_V_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "new-granada"
+  },
+  {
+   "name": "Ferdinand VI",
+   "title": "Sovereign (King of Spain)",
+   "start": 1746,
+   "end": 1759,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_VI",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "new-granada"
+  },
+  {
+   "name": "Charles III of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1759,
+   "end": 1788,
+   "article": "https://en.wikipedia.org/wiki/Charles_III_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "new-granada"
+  },
+  {
+   "name": "Charles IV of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1788,
+   "end": 1808,
+   "article": "https://en.wikipedia.org/wiki/Charles_IV_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "new-granada"
+  },
+  {
+   "name": "Ferdinand VII",
+   "title": "Sovereign (King of Spain)",
+   "start": 1808,
+   "end": 1808,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_VII",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "new-granada"
+  },
+  {
+   "name": "Joseph Bonaparte",
+   "title": "Sovereign (King of Spain)",
+   "start": 1808,
+   "end": 1813,
+   "article": "https://en.wikipedia.org/wiki/Joseph_Bonaparte",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "new-granada"
+  },
+  {
+   "name": "Ferdinand VII",
+   "title": "Sovereign (King of Spain)",
+   "start": 1813,
+   "end": 1819,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_VII",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "new-granada"
+  }
+ ]
+}

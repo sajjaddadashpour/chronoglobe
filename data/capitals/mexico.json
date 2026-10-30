@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "mexico",
+ "label": "Mexico",
+ "records": [
+  {
+   "name": "Mexico City",
+   "start": 1821,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Mexico",
+   "source_name": "Wikipedia: Mexico (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

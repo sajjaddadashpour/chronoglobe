@@ -1,0 +1,64 @@
+{
+ "schema": 1,
+ "polity_id": "afsharid-iran",
+ "label": "Afsharid Iran",
+ "start": 1736,
+ "end": 1796,
+ "records": [
+  {
+   "name": "Nader Shah",
+   "title": "Shah",
+   "start": 1736,
+   "end": 1747,
+   "article": "https://en.wikipedia.org/wiki/Nader_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "afsharid-iran"
+  },
+  {
+   "name": "Adel Shah",
+   "title": "Shah",
+   "start": 1747,
+   "end": 1748,
+   "article": "https://en.wikipedia.org/wiki/Adel_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "afsharid-iran"
+  },
+  {
+   "name": "Shahrokh Shah",
+   "title": "Shah",
+   "start": 1748,
+   "end": 1750,
+   "article": "https://en.wikipedia.org/wiki/Shahrokh_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "afsharid-iran"
+  },
+  {
+   "name": "Ebrahim Afshar",
+   "title": "Shah",
+   "start": 1748,
+   "end": 1749,
+   "article": "https://en.wikipedia.org/wiki/Ebrahim_Afshar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "afsharid-iran"
+  },
+  {
+   "name": "Shahrokh Shah",
+   "title": "Shah",
+   "start": 1750,
+   "end": 1796,
+   "article": "https://en.wikipedia.org/wiki/Shahrokh_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "afsharid-iran"
+  }
+ ]
+}

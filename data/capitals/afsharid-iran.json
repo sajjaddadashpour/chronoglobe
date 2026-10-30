@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "afsharid-iran",
+ "label": "Afsharid Iran",
+ "records": [
+  {
+   "name": "Mashhad",
+   "start": 1736,
+   "end": 1796,
+   "source_url": "https://en.wikipedia.org/wiki/Afsharid_Iran",
+   "source_name": "Wikipedia: Afsharid Iran (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

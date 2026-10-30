@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "egypt-modern",
+ "label": "Egypt",
+ "records": [
+  {
+   "name": "Cairo",
+   "start": 1805,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Egypt",
+   "source_name": "Wikipedia: Egypt (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

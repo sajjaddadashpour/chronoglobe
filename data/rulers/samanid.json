@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "polity_id": "samanid",
+ "label": "Samanid Empire",
+ "start": 819,
+ "end": 999,
+ "records": [
+  {
+   "name": "Nasr I",
+   "title": "Amir",
+   "start": 875,
+   "end": 892,
+   "article": "https://en.wikipedia.org/wiki/Nasr_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "samanid"
+  },
+  {
+   "name": "Ismail Samani",
+   "title": "Amir",
+   "start": 892,
+   "end": 907,
+   "article": "https://en.wikipedia.org/wiki/Ismail_Samani",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "samanid"
+  },
+  {
+   "name": "Ahmad Samani",
+   "title": "Amir",
+   "start": 907,
+   "end": 914,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_Samani",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "samanid"
+  },
+  {
+   "name": "Nasr II",
+   "title": "Amir",
+   "start": 914,
+   "end": 943,
+   "article": "https://en.wikipedia.org/wiki/Nasr_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "samanid"
+  },
+  {
+   "name": "Nuh I",
+   "title": "Amir",
+   "start": 943,
+   "end": 955,
+   "article": "https://en.wikipedia.org/wiki/Nuh_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "samanid"
+  },
+  {
+   "name": "Abd al-Malik I (Samanid emir)",
+   "title": "Amir",
+   "start": 954,
+   "end": 962,
+   "article": "https://en.wikipedia.org/wiki/Abd_al-Malik_I_%28Samanid_emir%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "samanid"
+  },
+  {
+   "name": "Mansur I",
+   "title": "Amir",
+   "start": 961,
+   "end": 977,
+   "article": "https://en.wikipedia.org/wiki/Mansur_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "samanid"
+  },
+  {
+   "name": "Nuh II",
+   "title": "Amir",
+   "start": 976,
+   "end": 997,
+   "article": "https://en.wikipedia.org/wiki/Nuh_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "samanid"
+  },
+  {
+   "name": "Mansur II",
+   "title": "Amir",
+   "start": 997,
+   "end": 999,
+   "article": "https://en.wikipedia.org/wiki/Mansur_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "samanid"
+  }
+ ]
+}

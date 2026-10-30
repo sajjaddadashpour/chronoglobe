@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "portuguese-brazil",
+ "label": "Colonial Brazil (Portugal)",
+ "records": [
+  {
+   "name": "Salvador",
+   "start": 1549,
+   "end": 1763,
+   "source_url": "https://en.wikipedia.org/wiki/Colonial_Brazil",
+   "source_name": "Wikipedia: Colonial Brazil (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Rio de Janeiro",
+   "start": 1763,
+   "end": 1815,
+   "source_url": "https://en.wikipedia.org/wiki/Colonial_Brazil",
+   "source_name": "Wikipedia: Colonial Brazil (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

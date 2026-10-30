@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "ming",
+ "label": "Ming dynasty",
+ "records": [
+  {
+   "name": "Nanjing",
+   "start": 1368,
+   "end": 1644,
+   "source_url": "https://en.wikipedia.org/wiki/Ming_dynasty",
+   "source_name": "Wikipedia: Ming dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Beijing",
+   "start": 1403,
+   "end": 1644,
+   "source_url": "https://en.wikipedia.org/wiki/Ming_dynasty",
+   "source_name": "Wikipedia: Ming dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

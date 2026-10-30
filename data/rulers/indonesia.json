@@ -1,0 +1,129 @@
+{
+ "schema": 1,
+ "polity_id": "indonesia",
+ "label": "Indonesia",
+ "start": 1945,
+ "end": null,
+ "records": [
+  {
+   "name": "Sukarno",
+   "title": "President",
+   "start": 1945,
+   "end": 1967,
+   "article": "https://en.wikipedia.org/wiki/Sukarno",
+   "wikidata": "Q76127",
+   "source_url": "https://www.wikidata.org/wiki/Q11755916",
+   "source_name": "Wikidata: President of Indonesia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "indonesia"
+  },
+  {
+   "name": "Sjafruddin Prawiranegara",
+   "title": "President",
+   "start": 1948,
+   "end": 1949,
+   "article": "https://en.wikipedia.org/wiki/Sjafruddin_Prawiranegara",
+   "wikidata": "Q4201482",
+   "source_url": "https://www.wikidata.org/wiki/Q11755916",
+   "source_name": "Wikidata: President of Indonesia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "indonesia"
+  },
+  {
+   "name": "Assaat",
+   "title": "President",
+   "start": 1949,
+   "end": 1950,
+   "article": "https://en.wikipedia.org/wiki/Assaat",
+   "wikidata": "Q4808308",
+   "source_url": "https://www.wikidata.org/wiki/Q11755916",
+   "source_name": "Wikidata: President of Indonesia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "indonesia"
+  },
+  {
+   "name": "Suharto",
+   "title": "President",
+   "start": 1967,
+   "end": 1998,
+   "article": "https://en.wikipedia.org/wiki/Suharto",
+   "wikidata": "Q44819",
+   "source_url": "https://www.wikidata.org/wiki/Q11755916",
+   "source_name": "Wikidata: President of Indonesia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "indonesia"
+  },
+  {
+   "name": "B. J. Habibie",
+   "title": "President",
+   "start": 1998,
+   "end": 1999,
+   "article": "https://en.wikipedia.org/wiki/B._J._Habibie",
+   "wikidata": "Q76156",
+   "source_url": "https://www.wikidata.org/wiki/Q11755916",
+   "source_name": "Wikidata: President of Indonesia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "indonesia"
+  },
+  {
+   "name": "Abdurrahman Wahid",
+   "title": "President",
+   "start": 1999,
+   "end": 2001,
+   "article": "https://en.wikipedia.org/wiki/Abdurrahman_Wahid",
+   "wikidata": "Q76167",
+   "source_url": "https://www.wikidata.org/wiki/Q11755916",
+   "source_name": "Wikidata: President of Indonesia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "indonesia"
+  },
+  {
+   "name": "Megawati Soekarnoputri",
+   "title": "President",
+   "start": 2001,
+   "end": 2004,
+   "article": "https://en.wikipedia.org/wiki/Megawati_Sukarnoputri",
+   "wikidata": "Q76179",
+   "source_url": "https://www.wikidata.org/wiki/Q11755916",
+   "source_name": "Wikidata: President of Indonesia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "indonesia"
+  },
+  {
+   "name": "Susilo Bambang Yudhoyono",
+   "title": "President",
+   "start": 2004,
+   "end": 2014,
+   "article": "https://en.wikipedia.org/wiki/Susilo_Bambang_Yudhoyono",
+   "wikidata": "Q57405",
+   "source_url": "https://www.wikidata.org/wiki/Q11755916",
+   "source_name": "Wikidata: President of Indonesia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "indonesia"
+  },
+  {
+   "name": "Joko Widodo",
+   "title": "President",
+   "start": 2014,
+   "end": 2024,
+   "article": "https://en.wikipedia.org/wiki/Joko_Widodo",
+   "wikidata": "Q3318231",
+   "source_url": "https://www.wikidata.org/wiki/Q11755916",
+   "source_name": "Wikidata: President of Indonesia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "indonesia"
+  },
+  {
+   "name": "Prabowo Subianto",
+   "title": "President",
+   "start": 2024,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Prabowo_Subianto",
+   "wikidata": "Q2107268",
+   "source_url": "https://www.wikidata.org/wiki/Q11755916",
+   "source_name": "Wikidata: President of Indonesia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "indonesia"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "polity_id": "russia-monarchy",
+ "label": "Russia (Tsardom / Empire)",
+ "records": [
+  {
+   "name": "Moscow",
+   "start": 1547,
+   "end": 1712,
+   "source_url": "https://en.wikipedia.org/wiki/Tsardom_of_Russia",
+   "source_name": "Wikipedia: Tsardom of Russia (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Saint Petersburg",
+   "start": 1712,
+   "end": 1721,
+   "source_url": "https://en.wikipedia.org/wiki/Tsardom_of_Russia",
+   "source_name": "Wikipedia: Tsardom of Russia (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Saint Petersburg",
+   "start": 1721,
+   "end": 1726,
+   "source_url": "https://en.wikipedia.org/wiki/Russian_Empire",
+   "source_name": "Wikipedia: Russian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Saint Petersburg",
+   "start": 1732,
+   "end": 1917,
+   "source_url": "https://en.wikipedia.org/wiki/Russian_Empire",
+   "source_name": "Wikipedia: Russian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Moscow",
+   "start": 1727,
+   "end": 1732,
+   "source_url": "https://en.wikipedia.org/wiki/Russian_Empire",
+   "source_name": "Wikipedia: Russian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

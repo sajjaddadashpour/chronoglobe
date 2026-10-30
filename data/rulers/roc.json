@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "roc",
+ "label": "Republic of China",
+ "start": 1912,
+ "end": 1949,
+ "records": [
+  {
+   "name": "Feng Guozhang",
+   "title": "President",
+   "start": 1917,
+   "end": 1918,
+   "article": "https://en.wikipedia.org/wiki/Feng_Guozhang",
+   "wikidata": "Q700576",
+   "source_url": "https://www.wikidata.org/wiki/Q887003",
+   "source_name": "Wikidata: President of the Republic of China (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "roc"
+  },
+  {
+   "name": "Hsu Shih-chang",
+   "title": "President",
+   "start": 1918,
+   "end": 1922,
+   "article": "https://en.wikipedia.org/wiki/Xu_Shichang",
+   "wikidata": "Q702428",
+   "source_url": "https://www.wikidata.org/wiki/Q887003",
+   "source_name": "Wikidata: President of the Republic of China (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "roc"
+  },
+  {
+   "name": "Cao Kun",
+   "title": "President",
+   "start": 1923,
+   "end": 1924,
+   "article": "https://en.wikipedia.org/wiki/Cao_Kun",
+   "wikidata": "Q699591",
+   "source_url": "https://www.wikidata.org/wiki/Q887003",
+   "source_name": "Wikidata: President of the Republic of China (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "roc"
+  },
+  {
+   "name": "Zhang Zuolin",
+   "title": "President",
+   "start": 1927,
+   "end": 1928,
+   "article": "https://en.wikipedia.org/wiki/Zhang_Zuolin",
+   "wikidata": "Q197358",
+   "source_url": "https://www.wikidata.org/wiki/Q887003",
+   "source_name": "Wikidata: President of the Republic of China (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "roc"
+  },
+  {
+   "name": "Wang Jingwei",
+   "title": "President",
+   "start": 1940,
+   "end": 1944,
+   "article": "https://en.wikipedia.org/wiki/Wang_Jingwei",
+   "wikidata": "Q22303",
+   "source_url": "https://www.wikidata.org/wiki/Q887003",
+   "source_name": "Wikidata: President of the Republic of China (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "roc"
+  },
+  {
+   "name": "Chiang Kai-shek",
+   "title": "President",
+   "start": 1948,
+   "end": 1949,
+   "article": "https://en.wikipedia.org/wiki/Chiang_Kai-shek",
+   "wikidata": "Q16574",
+   "source_url": "https://www.wikidata.org/wiki/Q887003",
+   "source_name": "Wikidata: President of the Republic of China (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "roc"
+  }
+ ]
+}

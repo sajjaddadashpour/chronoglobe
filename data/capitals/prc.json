@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "prc",
+ "label": "People's Republic of China",
+ "records": [
+  {
+   "name": "Beijing",
+   "start": 1949,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/China",
+   "source_name": "Wikipedia: China (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

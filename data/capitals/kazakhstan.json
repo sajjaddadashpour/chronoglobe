@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "kazakhstan",
+ "label": "Kazakhstan",
+ "records": [
+  {
+   "name": "Astana",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Kazakhstan",
+   "source_name": "Wikipedia: Kazakhstan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

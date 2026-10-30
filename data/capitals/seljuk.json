@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "polity_id": "seljuk",
+ "label": "Seljuk Empire",
+ "records": [
+  {
+   "name": "Nishapur",
+   "start": 1037,
+   "end": 1043,
+   "source_url": "https://en.wikipedia.org/wiki/Seljuk_Empire",
+   "source_name": "Wikipedia: Seljuk Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ray",
+   "start": 1043,
+   "end": 1051,
+   "source_url": "https://en.wikipedia.org/wiki/Seljuk_Empire",
+   "source_name": "Wikipedia: Seljuk Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Isfahan",
+   "start": 1051,
+   "end": 1118,
+   "source_url": "https://en.wikipedia.org/wiki/Seljuk_Empire",
+   "source_name": "Wikipedia: Seljuk Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Merv",
+   "start": 1118,
+   "end": 1153,
+   "source_url": "https://en.wikipedia.org/wiki/Seljuk_Empire",
+   "source_name": "Wikipedia: Seljuk Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Hamadan",
+   "start": 1118,
+   "end": 1194,
+   "source_url": "https://en.wikipedia.org/wiki/Seljuk_Empire",
+   "source_name": "Wikipedia: Seljuk Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

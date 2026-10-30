@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "polity_id": "russia",
+ "label": "Russian Federation",
+ "start": 1991,
+ "end": null,
+ "records": [
+  {
+   "name": "Boris Yeltsin",
+   "title": "President",
+   "start": 1991,
+   "end": 1999,
+   "article": "https://en.wikipedia.org/wiki/Boris_Yeltsin",
+   "wikidata": "Q34453",
+   "source_url": "https://www.wikidata.org/wiki/Q218295",
+   "source_name": "Wikidata: President of Russia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "russia"
+  },
+  {
+   "name": "Victor Chernomyrdin",
+   "title": "President",
+   "start": 1996,
+   "end": 1996,
+   "article": "https://en.wikipedia.org/wiki/Viktor_Chernomyrdin",
+   "wikidata": "Q190884",
+   "source_url": "https://www.wikidata.org/wiki/Q218295",
+   "source_name": "Wikidata: President of Russia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "russia"
+  },
+  {
+   "name": "Vladimir Putin",
+   "title": "President",
+   "start": 2000,
+   "end": 2008,
+   "article": "https://en.wikipedia.org/wiki/Vladimir_Putin",
+   "wikidata": "Q7747",
+   "source_url": "https://www.wikidata.org/wiki/Q218295",
+   "source_name": "Wikidata: President of Russia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "russia"
+  },
+  {
+   "name": "Dmitry Medvedev",
+   "title": "President",
+   "start": 2008,
+   "end": 2012,
+   "article": "https://en.wikipedia.org/wiki/Dmitry_Medvedev",
+   "wikidata": "Q23530",
+   "source_url": "https://www.wikidata.org/wiki/Q218295",
+   "source_name": "Wikidata: President of Russia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "russia"
+  },
+  {
+   "name": "Vladimir Putin",
+   "title": "President",
+   "start": 2012,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Vladimir_Putin",
+   "wikidata": "Q7747",
+   "source_url": "https://www.wikidata.org/wiki/Q218295",
+   "source_name": "Wikidata: President of Russia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "russia"
+  }
+ ]
+}

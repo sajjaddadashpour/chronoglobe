@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "new-spain",
+ "label": "Viceroyalty of New Spain",
+ "records": [
+  {
+   "name": "Mexico City",
+   "start": 1516,
+   "end": 1821,
+   "source_url": "https://en.wikipedia.org/wiki/New_Spain",
+   "source_name": "Wikipedia: New Spain (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

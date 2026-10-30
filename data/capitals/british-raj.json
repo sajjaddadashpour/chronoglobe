@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "british-raj",
+ "label": "British India",
+ "records": [
+  {
+   "name": "Calcutta",
+   "start": 1858,
+   "end": 1911,
+   "source_url": "https://en.wikipedia.org/wiki/British_Raj",
+   "source_name": "Wikipedia: British Raj (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "New Delhi",
+   "start": 1911,
+   "end": 1947,
+   "source_url": "https://en.wikipedia.org/wiki/British_Raj",
+   "source_name": "Wikipedia: British Raj (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

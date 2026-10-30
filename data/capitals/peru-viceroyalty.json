@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "peru-viceroyalty",
+ "label": "Viceroyalty of Peru",
+ "records": [
+  {
+   "name": "Lima",
+   "start": 1535,
+   "end": 1821,
+   "source_url": "https://en.wikipedia.org/wiki/Viceroyalty_of_Peru",
+   "source_name": "Wikipedia: Viceroyalty of Peru (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Cusco",
+   "start": 1821,
+   "end": 1824,
+   "source_url": "https://en.wikipedia.org/wiki/Viceroyalty_of_Peru",
+   "source_name": "Wikipedia: Viceroyalty of Peru (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

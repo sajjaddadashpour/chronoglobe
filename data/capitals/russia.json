@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "russia",
+ "label": "Russian Federation",
+ "records": [
+  {
+   "name": "Moscow",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Russia",
+   "source_name": "Wikipedia: Russia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "england",
+ "label": "Kingdom of England",
+ "records": [
+  {
+   "name": "Winchester",
+   "start": 927,
+   "end": 1066,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_England",
+   "source_name": "Wikipedia: Kingdom of England (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "London",
+   "start": 1066,
+   "end": 1707,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_England",
+   "source_name": "Wikipedia: Kingdom of England (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -12,6 +12,7 @@ def cpath(kind,f):
     b=os.path.join(CARDS,kind,f)
     return b if os.path.exists(b) else w
 import threading,time
+import rulers_db
 RL={};RLK=threading.Lock()
 def limited(ip,n=5,win=3600):
     now=time.time()
@@ -131,7 +132,16 @@ class H(http.server.SimpleHTTPRequestHandler):
             q=urllib.parse.parse_qs(urllib.parse.urlparse(s.path).query);n=(q.get('name') or [''])[0][:120]
             if not n:return s.j(400,{'error':'name required'})
             y=int((q.get('year') or ['0'])[0] or 0);c=dict(card(n,y));im=pick_img(slug(c.get('title') or n),y)
-            c['rulers']=for_year(c['qid'],y,c.get('title','')) if c.get('qid') else [];c['image']=im
+            c['image']=im;db=rulers_db.lookup(n,y)
+            if db:  # sourced data layer (data/, see data/SCHEMA.md) wins over live Wikidata guesses
+                for r in db['rulers']:
+                    if r.get('portrait'):r['img']=r['portrait']['src']
+                c.update(found=True,rulers=db['rulers'],capitals=db['capitals'],capital_records=db['capital_records'],era=db['polity'],
+                         dynasty_title=db['dynasty_title'],dynasty_list=db['dynasty_list'],data_sources=db['sources'],source='data')
+                if db['description']:c.update(extract=db['description']['text'],url=db['description']['source_url'],title=db['description']['source_name'].split(': ',1)[1].replace(' (CC BY-SA)',''))
+                c.setdefault('url',db['article'])
+            else:
+                c['rulers']=for_year(c['qid'],y,c.get('title','')) if c.get('qid') else [];c['source']='wikidata-live'
             return s.j(200,c)
         return super().do_GET()
     def do_POST(s):

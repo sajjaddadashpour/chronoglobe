@@ -1,0 +1,196 @@
+{
+ "schema": 1,
+ "polity_id": "ilkhanate",
+ "label": "Ilkhanate",
+ "start": 1256,
+ "end": 1357,
+ "records": [
+  {
+   "name": "Hulegu Khan",
+   "title": "Ilkhan",
+   "start": 1256,
+   "end": 1265,
+   "article": "https://en.wikipedia.org/wiki/Hulegu_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Abaqa Khan",
+   "title": "Ilkhan",
+   "start": 1265,
+   "end": 1282,
+   "article": "https://en.wikipedia.org/wiki/Abaqa_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Tekuder",
+   "title": "Ilkhan",
+   "start": 1282,
+   "end": 1284,
+   "article": "https://en.wikipedia.org/wiki/Tekuder",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Arghun",
+   "title": "Ilkhan",
+   "start": 1284,
+   "end": 1291,
+   "article": "https://en.wikipedia.org/wiki/Arghun",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Gaykhatu",
+   "title": "Ilkhan",
+   "start": 1291,
+   "end": 1295,
+   "article": "https://en.wikipedia.org/wiki/Gaykhatu",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Baydu",
+   "title": "Ilkhan",
+   "start": 1295,
+   "end": 1295,
+   "article": "https://en.wikipedia.org/wiki/Baydu",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Ghazan",
+   "title": "Ilkhan",
+   "start": 1295,
+   "end": 1304,
+   "article": "https://en.wikipedia.org/wiki/Ghazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Öljaitü",
+   "title": "Ilkhan",
+   "start": 1304,
+   "end": 1316,
+   "article": "https://en.wikipedia.org/wiki/%C3%96ljait%C3%BC",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Abu Sa'id Bahadur Khan",
+   "title": "Ilkhan",
+   "start": 1316,
+   "end": 1335,
+   "article": "https://en.wikipedia.org/wiki/Abu_Sa%27id_Bahadur_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Arpa Ke'un",
+   "title": "Ilkhan",
+   "start": 1335,
+   "end": 1336,
+   "article": "https://en.wikipedia.org/wiki/Arpa_Ke%27un",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Muhammad Khan (Ilkhan)",
+   "title": "Ilkhan",
+   "start": 1336,
+   "end": 1338,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_Khan_%28Ilkhan%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Togha Temür",
+   "title": "Ilkhan",
+   "start": 1337,
+   "end": 1353,
+   "article": "https://en.wikipedia.org/wiki/Togha_Tem%C3%BCr",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Jahan Temür",
+   "title": "Ilkhan",
+   "start": 1338,
+   "end": 1341,
+   "article": "https://en.wikipedia.org/wiki/Jahan_Tem%C3%BCr",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Sati Beg",
+   "title": "Ilkhan",
+   "start": 1338,
+   "end": 1340,
+   "article": "https://en.wikipedia.org/wiki/Sati_Beg",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Suleiman Khan",
+   "title": "Ilkhan",
+   "start": 1339,
+   "end": 1344,
+   "article": "https://en.wikipedia.org/wiki/Suleiman_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Anushirwan",
+   "title": "Ilkhan",
+   "start": 1344,
+   "end": 1356,
+   "article": "https://en.wikipedia.org/wiki/Anushirwan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  },
+  {
+   "name": "Ghazan II",
+   "title": "Ilkhan",
+   "start": 1356,
+   "end": 1357,
+   "article": "https://en.wikipedia.org/wiki/Ghazan_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "ilkhanate"
+  }
+ ]
+}

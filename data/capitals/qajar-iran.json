@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "qajar-iran",
+ "label": "Qajar Iran",
+ "records": [
+  {
+   "name": "Tehran",
+   "start": 1789,
+   "end": 1925,
+   "source_url": "https://en.wikipedia.org/wiki/Qajar_Iran",
+   "source_name": "Wikipedia: Qajar Iran",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "kazakhstan",
+ "label": "Kazakhstan",
+ "start": 1991,
+ "end": null,
+ "records": [
+  {
+   "name": "Nursultan Nazarbayev",
+   "title": "President",
+   "start": 1991,
+   "end": 2019,
+   "article": "https://en.wikipedia.org/wiki/Nursultan_Nazarbayev",
+   "wikidata": "Q57394",
+   "source_url": "https://www.wikidata.org/wiki/Q5256775",
+   "source_name": "Wikidata: President of Kazakhstan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "kazakhstan"
+  },
+  {
+   "name": "Kassym-Jomart Tokayev",
+   "title": "President",
+   "start": 2019,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Kassym-Jomart_Tokayev",
+   "wikidata": "Q200881",
+   "source_url": "https://www.wikidata.org/wiki/Q5256775",
+   "source_name": "Wikidata: President of Kazakhstan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "kazakhstan"
+  }
+ ]
+}

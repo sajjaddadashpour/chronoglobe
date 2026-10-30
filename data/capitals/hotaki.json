@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "hotaki",
+ "label": "Hotak dynasty (in Iran)",
+ "records": [
+  {
+   "name": "Kandahar",
+   "start": 1709,
+   "end": 1722,
+   "source_url": "https://en.wikipedia.org/wiki/Hotak_dynasty",
+   "source_name": "Wikipedia: Hotak dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Isfahan",
+   "start": 1722,
+   "end": 1729,
+   "source_url": "https://en.wikipedia.org/wiki/Hotak_dynasty",
+   "source_name": "Wikipedia: Hotak dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

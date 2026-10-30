@@ -1,0 +1,97 @@
+{
+ "schema": 1,
+ "polity_id": "zand-iran",
+ "label": "Zand Iran",
+ "start": 1751,
+ "end": 1794,
+ "records": [
+  {
+   "name": "Karim Khan Zand",
+   "title": "Shah / Vakil",
+   "start": 1751,
+   "end": 1779,
+   "article": "https://en.wikipedia.org/wiki/Karim_Khan_Zand",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "zand-iran"
+  },
+  {
+   "name": "Mohammad-Ali Khan Zand",
+   "title": "Shah / Vakil",
+   "start": 1779,
+   "end": 1779,
+   "article": "https://en.wikipedia.org/wiki/Mohammad-Ali_Khan_Zand",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "zand-iran"
+  },
+  {
+   "name": "Abol-Fath Khan Zand",
+   "title": "Shah / Vakil",
+   "start": 1779,
+   "end": 1779,
+   "article": "https://en.wikipedia.org/wiki/Abol-Fath_Khan_Zand",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "zand-iran"
+  },
+  {
+   "name": "Sadeq Khan Zand",
+   "title": "Shah / Vakil",
+   "start": 1779,
+   "end": 1781,
+   "article": "https://en.wikipedia.org/wiki/Sadeq_Khan_Zand",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "zand-iran"
+  },
+  {
+   "name": "Ali-Morad Khan Zand",
+   "title": "Shah / Vakil",
+   "start": 1781,
+   "end": 1785,
+   "article": "https://en.wikipedia.org/wiki/Ali-Morad_Khan_Zand",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "zand-iran"
+  },
+  {
+   "name": "Jafar Khan",
+   "title": "Shah / Vakil",
+   "start": 1785,
+   "end": 1789,
+   "article": "https://en.wikipedia.org/wiki/Jafar_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "zand-iran"
+  },
+  {
+   "name": "Sayed Morad Khan",
+   "title": "Shah / Vakil",
+   "start": 1789,
+   "end": 1789,
+   "article": "https://en.wikipedia.org/wiki/Sayed_Morad_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "zand-iran"
+  },
+  {
+   "name": "Lotf Ali Khan",
+   "title": "Shah / Vakil",
+   "start": 1789,
+   "end": 1794,
+   "article": "https://en.wikipedia.org/wiki/Lotf_Ali_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "zand-iran"
+  }
+ ]
+}

@@ -1,0 +1,1481 @@
+{
+ "_doc": "Polity registry. See data/SCHEMA.md. sources: wikipedia_list {page, section (regex on table's heading), title} | wikidata_position {qid, title}. 'snapshots' maps historical-basemaps NAME values to candidate polities; loader picks those whose [start,end] contains the year. A snapshot value 'lineage:<id>' means: pick from lineages[<id>] the polity whose span covers the year (latest start wins on overlap), because snapshot labels lag the shown year.",
+ "polities": [
+  {
+   "id": "safavid-iran",
+   "label": "Safavid Iran",
+   "start": 1501,
+   "end": 1736,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Safavid",
+     "title": "Shah"
+    },
+    {
+     "type": "manual",
+     "title": "Shah",
+     "records": [
+      {
+       "name": "Suleiman I of Persia",
+       "title": "Shah",
+       "start": 1666,
+       "end": 1694,
+       "page": "Suleiman_I_of_Persia"
+      }
+     ]
+    }
+   ],
+   "article": "Safavid_Iran"
+  },
+  {
+   "id": "afsharid-iran",
+   "label": "Afsharid Iran",
+   "start": 1736,
+   "end": 1796,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Afshar",
+     "title": "Shah"
+    }
+   ],
+   "article": "Afsharid_Iran"
+  },
+  {
+   "id": "zand-iran",
+   "label": "Zand Iran",
+   "start": 1751,
+   "end": 1794,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Zand",
+     "title": "Shah / Vakil"
+    }
+   ],
+   "article": "Zand_dynasty",
+   "capitals_manual": [
+    {
+     "name": "Shiraz",
+     "start": 1765,
+     "end": 1794,
+     "page": "Zand_dynasty"
+    }
+   ]
+  },
+  {
+   "id": "qajar-iran",
+   "label": "Qajar Iran",
+   "start": 1789,
+   "end": 1925,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Qajar",
+     "title": "Shah"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q13561063",
+     "title": "Prime Minister"
+    }
+   ],
+   "article": "Qajar_Iran",
+   "capitals_manual": [
+    {
+     "name": "Tehran",
+     "start": 1789,
+     "end": 1925,
+     "page": "Qajar_Iran"
+    }
+   ]
+  },
+  {
+   "id": "pahlavi-iran",
+   "label": "Pahlavi Iran",
+   "start": 1925,
+   "end": 1979,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Pahlavi",
+     "title": "Shah"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q13561063",
+     "title": "Prime Minister"
+    }
+   ],
+   "article": "Pahlavi_Iran"
+  },
+  {
+   "id": "islamic-republic-iran",
+   "label": "Islamic Republic of Iran",
+   "start": 1979,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q332486",
+     "title": "Supreme Leader"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q838380",
+     "title": "President"
+    }
+   ],
+   "article": "Iran"
+  },
+  {
+   "id": "sasanian",
+   "label": "Sasanian Empire",
+   "start": 224,
+   "end": 651,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Sasanian",
+     "title": "Shahanshah"
+    }
+   ],
+   "article": "Sasanian_Empire"
+  },
+  {
+   "id": "parthian",
+   "label": "Parthian Empire",
+   "start": -247,
+   "end": 224,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Parthian",
+     "title": "King of Kings"
+    },
+    {
+     "type": "manual",
+     "title": "King of Kings",
+     "records": [
+      {
+       "name": "Mithridates II of Parthia",
+       "title": "King of Kings",
+       "start": -124,
+       "end": -91,
+       "page": "Mithridates_II_of_Parthia"
+      },
+      {
+       "name": "Gotarzes I",
+       "title": "King of Kings",
+       "start": -91,
+       "end": -80,
+       "page": "Gotarzes_I"
+      },
+      {
+       "name": "Orodes I of Parthia",
+       "title": "King of Kings",
+       "start": -80,
+       "end": -75,
+       "page": "Orodes_I_of_Parthia"
+      },
+      {
+       "name": "Sinatruces of Parthia",
+       "title": "King of Kings",
+       "start": -75,
+       "end": -69,
+       "page": "Sinatruces_of_Parthia"
+      },
+      {
+       "name": "Phraates III",
+       "title": "King of Kings",
+       "start": -69,
+       "end": -57,
+       "page": "Phraates_III"
+      },
+      {
+       "name": "Mithridates III of Parthia",
+       "title": "King of Kings",
+       "start": -57,
+       "end": -54,
+       "page": "Mithridates_III_of_Parthia"
+      },
+      {
+       "name": "Orodes II",
+       "title": "King of Kings",
+       "start": -57,
+       "end": -37,
+       "page": "Orodes_II"
+      },
+      {
+       "name": "Phraates IV",
+       "title": "King of Kings",
+       "start": -37,
+       "end": -2,
+       "page": "Phraates_IV"
+      },
+      {
+       "name": "Phraates V",
+       "title": "King of Kings",
+       "start": -2,
+       "end": 4,
+       "page": "Phraates_V"
+      },
+      {
+       "name": "Orodes III of Parthia",
+       "title": "King of Kings",
+       "start": 4,
+       "end": 6,
+       "page": "Orodes_III_of_Parthia"
+      },
+      {
+       "name": "Vonones I",
+       "title": "King of Kings",
+       "start": 8,
+       "end": 12,
+       "page": "Vonones_I"
+      },
+      {
+       "name": "Artabanus II of Parthia",
+       "title": "King of Kings",
+       "start": 12,
+       "end": 38,
+       "page": "Artabanus_II_of_Parthia"
+      },
+      {
+       "name": "Vardanes I",
+       "title": "King of Kings",
+       "start": 40,
+       "end": 46,
+       "page": "Vardanes_I"
+      },
+      {
+       "name": "Gotarzes II",
+       "title": "King of Kings",
+       "start": 40,
+       "end": 51,
+       "page": "Gotarzes_II"
+      },
+      {
+       "name": "Vologases I",
+       "title": "King of Kings",
+       "start": 51,
+       "end": 78,
+       "page": "Vologases_I"
+      },
+      {
+       "name": "Pacorus II",
+       "title": "King of Kings",
+       "start": 78,
+       "end": 110,
+       "page": "Pacorus_II"
+      }
+     ]
+    }
+   ],
+   "article": "Parthian_Empire",
+   "capitals_manual": [
+    {
+     "name": "Ctesiphon",
+     "start": -129,
+     "end": 224,
+     "page": "Parthian_Empire"
+    }
+   ]
+  },
+  {
+   "id": "achaemenid",
+   "label": "Achaemenid Empire",
+   "start": -550,
+   "end": -330,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Achaemenid",
+     "title": "King of Kings"
+    }
+   ],
+   "article": "Achaemenid_Empire",
+   "capitals_manual": [
+    {
+     "name": "Pasargadae",
+     "start": -550,
+     "end": -518,
+     "page": "Pasargadae"
+    },
+    {
+     "name": "Persepolis (ceremonial), Susa, Ecbatana, Babylon",
+     "start": -518,
+     "end": -330,
+     "page": "Persepolis"
+    }
+   ]
+  },
+  {
+   "id": "portuguese-brazil",
+   "label": "Colonial Brazil (Portugal)",
+   "start": 1500,
+   "end": 1815,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Portuguese_monarchs",
+     "section": ".",
+     "title": "Sovereign (King of Portugal)"
+    }
+   ],
+   "article": "Colonial_Brazil"
+  },
+  {
+   "id": "kingdom-brazil",
+   "label": "United Kingdom of Portugal, Brazil and the Algarves",
+   "start": 1815,
+   "end": 1822,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Emperor_of_Brazil",
+     "section": "Kingdom of Brazil",
+     "title": "Monarch"
+    }
+   ],
+   "article": "United_Kingdom_of_Portugal,_Brazil_and_the_Algarves",
+   "capitals_manual": [
+    {
+     "name": "Rio de Janeiro",
+     "start": 1815,
+     "end": 1822,
+     "page": "United_Kingdom_of_Portugal,_Brazil_and_the_Algarves"
+    }
+   ]
+  },
+  {
+   "id": "empire-brazil",
+   "label": "Empire of Brazil",
+   "start": 1822,
+   "end": 1889,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Emperor_of_Brazil",
+     "section": "Empire of Brazil",
+     "title": "Emperor"
+    }
+   ],
+   "article": "Empire_of_Brazil"
+  },
+  {
+   "id": "brazil",
+   "label": "Brazil (Republic)",
+   "start": 1889,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q5176750",
+     "title": "President"
+    }
+   ],
+   "article": "Brazil",
+   "capitals_manual": [
+    {
+     "name": "Rio de Janeiro",
+     "start": 1889,
+     "end": 1960,
+     "page": "Rio_de_Janeiro"
+    },
+    {
+     "name": "Brasília",
+     "start": 1960,
+     "end": null,
+     "page": "Brasília"
+    }
+   ]
+  },
+  {
+   "id": "usa",
+   "label": "United States",
+   "start": 1789,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q11696",
+     "title": "President"
+    }
+   ],
+   "article": "United_States",
+   "capitals_manual": [
+    {
+     "name": "New York City",
+     "start": 1789,
+     "end": 1790,
+     "page": "Federal_Hall"
+    },
+    {
+     "name": "Philadelphia",
+     "start": 1790,
+     "end": 1800,
+     "page": "Philadelphia"
+    },
+    {
+     "name": "Washington, D.C.",
+     "start": 1800,
+     "end": null,
+     "page": "Washington,_D.C."
+    }
+   ]
+  },
+  {
+   "id": "britain",
+   "label": "United Kingdom",
+   "start": 1707,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_British_monarchs",
+     "section": ".",
+     "title": "Monarch"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q14211",
+     "title": "Prime Minister"
+    }
+   ],
+   "article": "United_Kingdom"
+  },
+  {
+   "id": "england",
+   "label": "Kingdom of England",
+   "start": 927,
+   "end": 1707,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_English_monarchs",
+     "section": ".",
+     "title": "Monarch"
+    }
+   ],
+   "article": "Kingdom_of_England"
+  },
+  {
+   "id": "france-monarchy",
+   "label": "Kingdom of France",
+   "start": 843,
+   "end": 1870,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_French_monarchs",
+     "section": ".",
+     "title": "King / Emperor"
+    }
+   ],
+   "article": "Kingdom_of_France"
+  },
+  {
+   "id": "france-republic",
+   "label": "France (Republic)",
+   "start": 1870,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q191954",
+     "title": "President"
+    }
+   ],
+   "article": "France"
+  },
+  {
+   "id": "russia-monarchy",
+   "label": "Russia (Tsardom / Empire)",
+   "start": 1462,
+   "end": 1917,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Russian_monarchs",
+     "section": "Moscow|Tsars|Emperors",
+     "title": "Tsar / Emperor"
+    },
+    {
+     "type": "manual",
+     "title": "",
+     "records": [
+      {
+       "name": "Nicholas II of Russia",
+       "title": "Emperor",
+       "start": 1894,
+       "end": 1917,
+       "page": "Nicholas_II"
+      }
+     ]
+    }
+   ],
+   "article": "Tsardom_of_Russia",
+   "capital_articles": [
+    "Tsardom_of_Russia",
+    "Russian_Empire"
+   ]
+  },
+  {
+   "id": "ussr",
+   "label": "Soviet Union",
+   "start": 1922,
+   "end": 1991,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q1048744",
+     "title": "Leader of the Soviet Union"
+    }
+   ],
+   "article": "Soviet_Union"
+  },
+  {
+   "id": "russia",
+   "label": "Russian Federation",
+   "start": 1991,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q218295",
+     "title": "President"
+    }
+   ],
+   "article": "Russia"
+  },
+  {
+   "id": "ottoman",
+   "label": "Ottoman Empire",
+   "start": 1299,
+   "end": 1922,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_sultans_of_the_Ottoman_Empire",
+     "section": ".",
+     "title": "Sultan"
+    },
+    {
+     "type": "manual",
+     "title": "",
+     "records": [
+      {
+       "name": "Murad II",
+       "title": "Sultan",
+       "start": 1446,
+       "end": 1451,
+       "page": "Murad_II"
+      },
+      {
+       "name": "Mehmed II",
+       "title": "Sultan",
+       "start": 1451,
+       "end": 1481,
+       "page": "Mehmed_II"
+      },
+      {
+       "name": "Mehmed V",
+       "title": "Sultan",
+       "start": 1909,
+       "end": 1918,
+       "page": "Mehmed_V"
+      },
+      {
+       "name": "Mehmed VI",
+       "title": "Sultan",
+       "start": 1918,
+       "end": 1922,
+       "page": "Mehmed_VI"
+      },
+      {
+       "name": "Suleiman II",
+       "title": "Sultan",
+       "start": 1687,
+       "end": 1691,
+       "page": "Suleiman_II"
+      }
+     ]
+    }
+   ],
+   "article": "Ottoman_Empire"
+  },
+  {
+   "id": "turkey",
+   "label": "Turkey",
+   "start": 1923,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q1922067",
+     "title": "President"
+    }
+   ],
+   "article": "Turkey",
+   "capitals_manual": [
+    {
+     "name": "Ankara",
+     "start": 1923,
+     "end": null,
+     "page": "Ankara"
+    }
+   ]
+  },
+  {
+   "id": "ming",
+   "label": "Ming dynasty",
+   "start": 1368,
+   "end": 1644,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Chinese_monarchs",
+     "section": "Ming",
+     "title": "Emperor"
+    }
+   ],
+   "article": "Ming_dynasty"
+  },
+  {
+   "id": "qing",
+   "label": "Qing dynasty",
+   "start": 1636,
+   "end": 1912,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Chinese_monarchs",
+     "section": "Qing",
+     "title": "Emperor"
+    }
+   ],
+   "article": "Qing_dynasty"
+  },
+  {
+   "id": "roc",
+   "label": "Republic of China",
+   "start": 1912,
+   "end": 1949,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q887003",
+     "title": "President"
+    }
+   ],
+   "article": "Republic_of_China_(1912–1949)"
+  },
+  {
+   "id": "prc",
+   "label": "People's Republic of China",
+   "start": 1949,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q2708520",
+     "title": "Chairman of the CCP"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q849418",
+     "title": "General Secretary of the CCP"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q655407",
+     "title": "President"
+    }
+   ],
+   "article": "China"
+  },
+  {
+   "id": "japan",
+   "label": "Japan",
+   "start": -660,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_emperors_of_Japan",
+     "section": ".",
+     "title": "Emperor"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q274948",
+     "title": "Prime Minister"
+    }
+   ],
+   "article": "Japan",
+   "capitals_manual": [
+    {
+     "name": "Kyoto (Heian-kyō)",
+     "start": 794,
+     "end": 1869,
+     "page": "Kyoto"
+    },
+    {
+     "name": "Tokyo",
+     "start": 1869,
+     "end": null,
+     "page": "Tokyo"
+    }
+   ]
+  },
+  {
+   "id": "mughal",
+   "label": "Mughal Empire",
+   "start": 1526,
+   "end": 1857,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_emperors_of_the_Mughal_Empire",
+     "section": ".",
+     "title": "Emperor"
+    }
+   ],
+   "article": "Mughal_Empire"
+  },
+  {
+   "id": "british-raj",
+   "label": "British India",
+   "start": 1858,
+   "end": 1947,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_British_monarchs",
+     "section": ".",
+     "title": "Emperor of India (British monarch)"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q641589",
+     "title": "Viceroy"
+    }
+   ],
+   "article": "British_Raj"
+  },
+  {
+   "id": "india",
+   "label": "India",
+   "start": 1947,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q192711",
+     "title": "Prime Minister"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q313383",
+     "title": "President"
+    }
+   ],
+   "article": "India"
+  },
+  {
+   "id": "new-spain",
+   "label": "Viceroyalty of New Spain",
+   "start": 1516,
+   "end": 1821,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Spanish_monarchs",
+     "section": ".",
+     "title": "Sovereign (King of Spain)"
+    }
+   ],
+   "article": "New_Spain"
+  },
+  {
+   "id": "spain",
+   "label": "Spain",
+   "start": 1479,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Spanish_monarchs",
+     "section": ".",
+     "title": "Monarch"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q844587",
+     "title": "Prime Minister"
+    }
+   ],
+   "article": "Spain",
+   "capitals_manual": [
+    {
+     "name": "Madrid",
+     "start": 1561,
+     "end": null,
+     "page": "Madrid"
+    }
+   ]
+  },
+  {
+   "id": "mexico",
+   "label": "Mexico",
+   "start": 1821,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q628004",
+     "title": "President"
+    }
+   ],
+   "article": "Mexico"
+  },
+  {
+   "id": "egypt-modern",
+   "label": "Egypt",
+   "start": 1805,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_the_Muhammad_Ali_dynasty",
+     "section": ".",
+     "title": "Wali / Khedive / Sultan / King"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q15618993",
+     "title": "President"
+    },
+    {
+     "type": "manual",
+     "title": "",
+     "records": [
+      {
+       "name": "Muhammad Ali of Egypt",
+       "title": "Wali",
+       "start": 1805,
+       "end": 1848,
+       "page": "Muhammad_Ali_of_Egypt"
+      },
+      {
+       "name": "Abbas I of Egypt",
+       "title": "Wali",
+       "start": 1848,
+       "end": 1854,
+       "page": "Abbas_I_of_Egypt"
+      },
+      {
+       "name": "Sa'id of Egypt",
+       "title": "Wali",
+       "start": 1854,
+       "end": 1863,
+       "page": "Sa'id_of_Egypt"
+      },
+      {
+       "name": "Isma'il Pasha",
+       "title": "Khedive",
+       "start": 1863,
+       "end": 1879,
+       "page": "Isma'il_Pasha"
+      },
+      {
+       "name": "Tewfik Pasha",
+       "title": "Khedive",
+       "start": 1879,
+       "end": 1892,
+       "page": "Tewfik_Pasha"
+      },
+      {
+       "name": "Abbas II of Egypt",
+       "title": "Khedive",
+       "start": 1892,
+       "end": 1914,
+       "page": "Abbas_II_of_Egypt"
+      },
+      {
+       "name": "Hussein Kamel of Egypt",
+       "title": "Sultan",
+       "start": 1914,
+       "end": 1917,
+       "page": "Hussein_Kamel_of_Egypt"
+      },
+      {
+       "name": "Fuad I of Egypt",
+       "title": "Sultan / King",
+       "start": 1917,
+       "end": 1936,
+       "page": "Fuad_I_of_Egypt"
+      },
+      {
+       "name": "Farouk of Egypt",
+       "title": "King",
+       "start": 1936,
+       "end": 1952,
+       "page": "Farouk_of_Egypt"
+      }
+     ]
+    }
+   ],
+   "article": "Egypt"
+  },
+  {
+   "id": "germany",
+   "label": "Germany",
+   "start": 1871,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "German_Emperor",
+     "section": ".",
+     "title": "Emperor"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q4970706",
+     "title": "Chancellor"
+    }
+   ],
+   "article": "Germany"
+  },
+  {
+   "id": "canada",
+   "label": "Canada",
+   "start": 1867,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q839078",
+     "title": "Prime Minister"
+    }
+   ],
+   "article": "Canada"
+  },
+  {
+   "id": "australia",
+   "label": "Australia",
+   "start": 1901,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q319145",
+     "title": "Prime Minister"
+    }
+   ],
+   "article": "Australia"
+  },
+  {
+   "id": "argentina",
+   "label": "Argentina",
+   "start": 1826,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q12969145",
+     "title": "President"
+    }
+   ],
+   "article": "Argentina"
+  },
+  {
+   "id": "saudi-arabia",
+   "label": "Saudi Arabia",
+   "start": 1932,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "King_of_Saudi_Arabia",
+     "section": ".",
+     "title": "King"
+    }
+   ],
+   "article": "Saudi_Arabia"
+  },
+  {
+   "id": "ethiopia",
+   "label": "Ethiopia",
+   "start": 1270,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_emperors_of_Ethiopia",
+     "section": ".",
+     "title": "Emperor"
+    },
+    {
+     "type": "wikidata_position",
+     "qid": "Q1788970",
+     "title": "Prime Minister"
+    }
+   ],
+   "article": "Ethiopian_Empire"
+  },
+  {
+   "id": "indonesia",
+   "label": "Indonesia",
+   "start": 1945,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q11755916",
+     "title": "President"
+    }
+   ],
+   "article": "Indonesia"
+  },
+  {
+   "id": "kazakhstan",
+   "label": "Kazakhstan",
+   "start": 1991,
+   "end": null,
+   "sources": [
+    {
+     "type": "wikidata_position",
+     "qid": "Q5256775",
+     "title": "President"
+    }
+   ],
+   "article": "Kazakhstan"
+  },
+  {
+   "id": "peru-viceroyalty",
+   "label": "Viceroyalty of Peru",
+   "start": 1542,
+   "end": 1824,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Spanish_monarchs",
+     "section": ".",
+     "title": "Sovereign (King of Spain)"
+    }
+   ],
+   "article": "Viceroyalty_of_Peru"
+  },
+  {
+   "id": "new-granada",
+   "label": "Viceroyalty of New Granada",
+   "start": 1717,
+   "end": 1819,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Spanish_monarchs",
+     "section": ".",
+     "title": "Sovereign (King of Spain)"
+    }
+   ],
+   "article": "Viceroyalty_of_New_Granada"
+  },
+  {
+   "id": "rio-de-la-plata",
+   "label": "Viceroyalty of the Río de la Plata",
+   "start": 1776,
+   "end": 1814,
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Spanish_monarchs",
+     "section": ".",
+     "title": "Sovereign (King of Spain)"
+    }
+   ],
+   "article": "Viceroyalty_of_the_Río_de_la_Plata"
+  },
+  {
+   "id": "seleucid",
+   "label": "Seleucid Empire",
+   "start": -312,
+   "end": -63,
+   "article": "Seleucid_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Seleucid",
+     "title": "King"
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Seleucia",
+     "start": -305,
+     "end": -240,
+     "page": "Seleucid_Empire"
+    },
+    {
+     "name": "Antioch",
+     "start": -240,
+     "end": -63,
+     "page": "Seleucid_Empire"
+    }
+   ]
+  },
+  {
+   "id": "samanid",
+   "label": "Samanid Empire",
+   "start": 819,
+   "end": 999,
+   "article": "Samanid_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Samanid",
+     "title": "Amir"
+    }
+   ]
+  },
+  {
+   "id": "buyid",
+   "label": "Buyid dynasty",
+   "start": 934,
+   "end": 1062,
+   "article": "Buyid_dynasty",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Buyid",
+     "title": "Amir"
+    }
+   ]
+  },
+  {
+   "id": "seljuk",
+   "label": "Seljuk Empire",
+   "start": 1037,
+   "end": 1194,
+   "article": "Seljuk_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Seljuk",
+     "title": "Sultan"
+    }
+   ]
+  },
+  {
+   "id": "ilkhanate",
+   "label": "Ilkhanate",
+   "start": 1256,
+   "end": 1357,
+   "article": "Ilkhanate",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Ilkhan",
+     "title": "Ilkhan"
+    }
+   ]
+  },
+  {
+   "id": "timurid",
+   "label": "Timurid Empire",
+   "start": 1370,
+   "end": 1507,
+   "article": "Timurid_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Timurid",
+     "title": "Amir / Sultan"
+    },
+    {
+     "type": "manual",
+     "title": "Amir / Sultan",
+     "records": [
+      {
+       "name": "Abu Sa'id Mirza",
+       "title": "Amir / Sultan",
+       "start": 1451,
+       "end": 1469,
+       "page": "Abu_Sa'id_Mirza"
+      },
+      {
+       "name": "Sultan Husayn Bayqara",
+       "title": "Amir / Sultan",
+       "start": 1469,
+       "end": 1506,
+       "page": "Sultan_Husayn_Bayqara"
+      },
+      {
+       "name": "Badi' al-Zaman Mirza",
+       "title": "Amir / Sultan",
+       "start": 1506,
+       "end": 1507,
+       "page": "Badi'_al-Zaman_Mirza"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hotaki",
+   "label": "Hotak dynasty (in Iran)",
+   "start": 1722,
+   "end": 1729,
+   "article": "Hotak_dynasty",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Persia",
+     "section": "Hotak",
+     "title": "Shah"
+    }
+   ]
+  }
+ ],
+ "snapshots": {
+  "Persia": "lineage:iran",
+  "Iran": "lineage:iran",
+  "Safavid Empire": "lineage:iran",
+  "Sasanian Empire": "lineage:iran",
+  "Parthian Empire": "lineage:iran",
+  "Achaemenid Empire": "lineage:iran",
+  "Viceroyalty of Brazil": [
+   "portuguese-brazil"
+  ],
+  "Portuguese Brazil": [
+   "portuguese-brazil"
+  ],
+  "Kingdom of Brazil": [
+   "kingdom-brazil",
+   "empire-brazil",
+   "brazil"
+  ],
+  "Brazil": [
+   "kingdom-brazil",
+   "empire-brazil",
+   "brazil"
+  ],
+  "United States": [
+   "usa"
+  ],
+  "United States of America": [
+   "usa"
+  ],
+  "United Kingdom of Great Britain and Ireland": [
+   "britain"
+  ],
+  "United Kingdom": [
+   "britain"
+  ],
+  "Great Britain": [
+   "britain"
+  ],
+  "England": [
+   "england",
+   "britain"
+  ],
+  "England and Ireland": [
+   "england"
+  ],
+  "France": [
+   "france-monarchy",
+   "france-republic"
+  ],
+  "Russian Empire": [
+   "russia-monarchy"
+  ],
+  "Tsardom of Muscovy": [
+   "russia-monarchy"
+  ],
+  "Grand Duchy of Moscow": [
+   "russia-monarchy"
+  ],
+  "USSR": [
+   "ussr"
+  ],
+  "White Russia": [
+   "ussr"
+  ],
+  "Russia": [
+   "russia"
+  ],
+  "Ottoman Empire": [
+   "ottoman"
+  ],
+  "Ottoman Sultanate": [
+   "ottoman"
+  ],
+  "Turkey": [
+   "turkey"
+  ],
+  "Republic of Turkey": [
+   "turkey"
+  ],
+  "Ming Chinese Empire": [
+   "ming"
+  ],
+  "Ming Empire": [
+   "ming"
+  ],
+  "Manchu Empire": [
+   "qing"
+  ],
+  "Qing Empire": [
+   "qing"
+  ],
+  "China": [
+   "roc",
+   "prc"
+  ],
+  "Chinese Warlords": [
+   "roc"
+  ],
+  "Chinese warlords": [
+   "roc"
+  ],
+  "Japan": [
+   "japan"
+  ],
+  "Imperial Japan": [
+   "japan"
+  ],
+  "Empire of Japan": [
+   "japan"
+  ],
+  "Tokugawa shogunate": [
+   "japan"
+  ],
+  "Japan (USA)": [
+   "japan"
+  ],
+  "Mughal Empire": [
+   "mughal"
+  ],
+  "British Raj": [
+   "british-raj"
+  ],
+  "India": [
+   "india"
+  ],
+  "Viceroyalty of New Spain": [
+   "new-spain"
+  ],
+  "Viceroyalty of Peru": [
+   "peru-viceroyalty"
+  ],
+  "Viceroyalty of New Granada": [
+   "new-granada"
+  ],
+  "Viceroyalty of the Río de la Plata": [
+   "rio-de-la-plata"
+  ],
+  "Spain": [
+   "spain"
+  ],
+  "Castille": [
+   "spain"
+  ],
+  "Mexico": [
+   "mexico"
+  ],
+  "Egypt": [
+   "egypt-modern"
+  ],
+  "Germany": [
+   "germany"
+  ],
+  "German Empire": [
+   "germany"
+  ],
+  "Canada": [
+   "canada"
+  ],
+  "Australia": [
+   "australia"
+  ],
+  "Argentina": [
+   "argentina"
+  ],
+  "Saudi Arabia": [
+   "saudi-arabia"
+  ],
+  "Ethiopia": [
+   "ethiopia"
+  ],
+  "Abyssinia": [
+   "ethiopia"
+  ],
+  "Indonesia": [
+   "indonesia"
+  ],
+  "Kazakhstan": [
+   "kazakhstan"
+  ],
+  "Seleucid Kingdom": "lineage:iran",
+  "Seleucid Empire": [
+   "seleucid"
+  ],
+  "Samanid Empire": "lineage:iran",
+  "Buwayhid Emirates": "lineage:iran",
+  "Seljuk Empire": "lineage:iran",
+  "Great Seljuk Empire": [
+   "seljuk"
+  ],
+  "Ilkhanate": "lineage:iran",
+  "Timurid Empire": "lineage:iran",
+  "Timurid Emirates": "lineage:iran",
+  "Afsharid Empire": [
+   "afsharid-iran"
+  ],
+  "Zand Dynasty": [
+   "zand-iran"
+  ],
+  "Parthia": "lineage:iran",
+  "Sasanian dependencies": "lineage:iran",
+  "Buyid Emirate": "lineage:iran",
+  "Buyid dynasty": "lineage:iran"
+ },
+ "lineages": {
+  "iran": [
+   "achaemenid",
+   "seleucid",
+   "parthian",
+   "sasanian",
+   "samanid",
+   "buyid",
+   "seljuk",
+   "ilkhanate",
+   "timurid",
+   "safavid-iran",
+   "hotaki",
+   "afsharid-iran",
+   "zand-iran",
+   "qajar-iran",
+   "pahlavi-iran",
+   "islamic-republic-iran"
+  ]
+ }
+}

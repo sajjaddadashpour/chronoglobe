@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "brazil",
+ "label": "Brazil (Republic)",
+ "records": [
+  {
+   "name": "Rio de Janeiro",
+   "start": 1889,
+   "end": 1960,
+   "source_url": "https://en.wikipedia.org/wiki/Rio_de_Janeiro",
+   "source_name": "Wikipedia: Rio de Janeiro",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Brasília",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+   "source_name": "Wikipedia: Brasília",
+   "confidence": "curated-verified"
+  }
+ ]
+}

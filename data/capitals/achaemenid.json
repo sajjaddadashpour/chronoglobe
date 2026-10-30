@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "achaemenid",
+ "label": "Achaemenid Empire",
+ "records": [
+  {
+   "name": "Pasargadae",
+   "start": -550,
+   "end": -518,
+   "source_url": "https://en.wikipedia.org/wiki/Pasargadae",
+   "source_name": "Wikipedia: Pasargadae",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Persepolis (ceremonial), Susa, Ecbatana, Babylon",
+   "start": -518,
+   "end": -330,
+   "source_url": "https://en.wikipedia.org/wiki/Persepolis",
+   "source_name": "Wikipedia: Persepolis",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "sasanian",
+ "label": "Sasanian Empire",
+ "records": [
+  {
+   "name": "Istakhr",
+   "start": 224,
+   "end": 226,
+   "source_url": "https://en.wikipedia.org/wiki/Sasanian_Empire",
+   "source_name": "Wikipedia: Sasanian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ctesiphon",
+   "start": 226,
+   "end": 637,
+   "source_url": "https://en.wikipedia.org/wiki/Sasanian_Empire",
+   "source_name": "Wikipedia: Sasanian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

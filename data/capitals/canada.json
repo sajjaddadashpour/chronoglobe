@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "canada",
+ "label": "Canada",
+ "records": [
+  {
+   "name": "Ottawa",
+   "start": 1867,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Canada",
+   "source_name": "Wikipedia: Canada (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

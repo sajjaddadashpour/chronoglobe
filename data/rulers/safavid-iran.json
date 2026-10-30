@@ -1,0 +1,130 @@
+{
+ "schema": 1,
+ "polity_id": "safavid-iran",
+ "label": "Safavid Iran",
+ "start": 1501,
+ "end": 1736,
+ "records": [
+  {
+   "name": "Ismail I",
+   "title": "Shah",
+   "start": 1502,
+   "end": 1524,
+   "article": "https://en.wikipedia.org/wiki/Ismail_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "safavid-iran"
+  },
+  {
+   "name": "Tahmasp I",
+   "title": "Shah",
+   "start": 1524,
+   "end": 1576,
+   "article": "https://en.wikipedia.org/wiki/Tahmasp_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "safavid-iran"
+  },
+  {
+   "name": "Ismail II",
+   "title": "Shah",
+   "start": 1576,
+   "end": 1578,
+   "article": "https://en.wikipedia.org/wiki/Ismail_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "safavid-iran"
+  },
+  {
+   "name": "Mohammad Khodabanda",
+   "title": "Shah",
+   "start": 1578,
+   "end": 1587,
+   "article": "https://en.wikipedia.org/wiki/Mohammad_Khodabanda",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "safavid-iran"
+  },
+  {
+   "name": "Abbas the Great",
+   "title": "Shah",
+   "start": 1587,
+   "end": 1629,
+   "article": "https://en.wikipedia.org/wiki/Abbas_the_Great",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "safavid-iran"
+  },
+  {
+   "name": "Safi of Persia",
+   "title": "Shah",
+   "start": 1629,
+   "end": 1642,
+   "article": "https://en.wikipedia.org/wiki/Safi_of_Persia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "safavid-iran"
+  },
+  {
+   "name": "Abbas II of Persia",
+   "title": "Shah",
+   "start": 1642,
+   "end": 1667,
+   "article": "https://en.wikipedia.org/wiki/Abbas_II_of_Persia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "safavid-iran"
+  },
+  {
+   "name": "Suleiman I of Persia",
+   "title": "Shah",
+   "start": 1666,
+   "end": 1694,
+   "article": "https://en.wikipedia.org/wiki/Suleiman_I_of_Persia",
+   "source_url": "https://en.wikipedia.org/wiki/Suleiman_I_of_Persia",
+   "source_name": "Wikipedia: Suleiman I of Persia",
+   "confidence": "curated-verified",
+   "polity_id": "safavid-iran"
+  },
+  {
+   "name": "Soltan Hoseyn",
+   "title": "Shah",
+   "start": 1694,
+   "end": 1722,
+   "article": "https://en.wikipedia.org/wiki/Soltan_Hoseyn",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "safavid-iran"
+  },
+  {
+   "name": "Tahmasp II",
+   "title": "Shah",
+   "start": 1722,
+   "end": 1732,
+   "article": "https://en.wikipedia.org/wiki/Tahmasp_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "safavid-iran"
+  },
+  {
+   "name": "Abbas III",
+   "title": "Shah",
+   "start": 1732,
+   "end": 1736,
+   "article": "https://en.wikipedia.org/wiki/Abbas_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "safavid-iran"
+  }
+ ]
+}

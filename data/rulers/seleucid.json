@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "polity_id": "seleucid",
+ "label": "Seleucid Empire",
+ "start": -312,
+ "end": -63,
+ "records": [
+  {
+   "name": "Seleucus I Nicator",
+   "title": "King",
+   "start": -305,
+   "end": -280,
+   "article": "https://en.wikipedia.org/wiki/Seleucus_I_Nicator",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Antiochus I Soter",
+   "title": "King",
+   "start": -280,
+   "end": -261,
+   "article": "https://en.wikipedia.org/wiki/Antiochus_I_Soter",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Antiochus II Theos",
+   "title": "King",
+   "start": -261,
+   "end": -246,
+   "article": "https://en.wikipedia.org/wiki/Antiochus_II_Theos",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Seleucus II Callinicus",
+   "title": "King",
+   "start": -246,
+   "end": -226,
+   "article": "https://en.wikipedia.org/wiki/Seleucus_II_Callinicus",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Seleucus III Ceraunus",
+   "title": "King",
+   "start": -226,
+   "end": -223,
+   "article": "https://en.wikipedia.org/wiki/Seleucus_III_Ceraunus",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Antiochus III the Great",
+   "title": "King",
+   "start": -223,
+   "end": -187,
+   "article": "https://en.wikipedia.org/wiki/Antiochus_III_the_Great",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Seleucus IV Philopator",
+   "title": "King",
+   "start": -187,
+   "end": -175,
+   "article": "https://en.wikipedia.org/wiki/Seleucus_IV_Philopator",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Antiochus IV Epiphanes",
+   "title": "King",
+   "start": -175,
+   "end": -164,
+   "article": "https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Antiochus V Eupator",
+   "title": "King",
+   "start": -164,
+   "end": -162,
+   "article": "https://en.wikipedia.org/wiki/Antiochus_V_Eupator",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Demetrius I Soter",
+   "title": "King",
+   "start": -162,
+   "end": -150,
+   "article": "https://en.wikipedia.org/wiki/Demetrius_I_Soter",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Alexander Balas",
+   "title": "King",
+   "start": -152,
+   "end": -145,
+   "article": "https://en.wikipedia.org/wiki/Alexander_Balas",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Demetrius II Nicator",
+   "title": "King",
+   "start": -147,
+   "end": -139,
+   "article": "https://en.wikipedia.org/wiki/Demetrius_II_Nicator",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Antiochus VI Dionysus",
+   "title": "King",
+   "start": -145,
+   "end": -142,
+   "article": "https://en.wikipedia.org/wiki/Antiochus_VI_Dionysus",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  },
+  {
+   "name": "Antiochus VII Sidetes",
+   "title": "King",
+   "start": -139,
+   "end": -129,
+   "article": "https://en.wikipedia.org/wiki/Antiochus_VII_Sidetes",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seleucid"
+  }
+ ]
+}

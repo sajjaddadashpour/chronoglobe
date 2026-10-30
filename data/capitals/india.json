@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "india",
+ "label": "India",
+ "records": [
+  {
+   "name": "New Delhi",
+   "start": 1947,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/India",
+   "source_name": "Wikipedia: India (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

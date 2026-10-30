@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "zand-iran",
+ "label": "Zand Iran",
+ "records": [
+  {
+   "name": "Shiraz",
+   "start": 1765,
+   "end": 1794,
+   "source_url": "https://en.wikipedia.org/wiki/Zand_dynasty",
+   "source_name": "Wikipedia: Zand dynasty",
+   "confidence": "curated-verified"
+  }
+ ]
+}

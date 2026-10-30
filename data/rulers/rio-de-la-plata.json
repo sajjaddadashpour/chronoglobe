@@ -1,0 +1,64 @@
+{
+ "schema": 1,
+ "polity_id": "rio-de-la-plata",
+ "label": "Viceroyalty of the Río de la Plata",
+ "start": 1776,
+ "end": 1814,
+ "records": [
+  {
+   "name": "Charles III of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1759,
+   "end": 1788,
+   "article": "https://en.wikipedia.org/wiki/Charles_III_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "rio-de-la-plata"
+  },
+  {
+   "name": "Charles IV of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1788,
+   "end": 1808,
+   "article": "https://en.wikipedia.org/wiki/Charles_IV_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "rio-de-la-plata"
+  },
+  {
+   "name": "Ferdinand VII",
+   "title": "Sovereign (King of Spain)",
+   "start": 1808,
+   "end": 1808,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_VII",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "rio-de-la-plata"
+  },
+  {
+   "name": "Joseph Bonaparte",
+   "title": "Sovereign (King of Spain)",
+   "start": 1808,
+   "end": 1813,
+   "article": "https://en.wikipedia.org/wiki/Joseph_Bonaparte",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "rio-de-la-plata"
+  },
+  {
+   "name": "Ferdinand VII",
+   "title": "Sovereign (King of Spain)",
+   "start": 1813,
+   "end": 1814,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_VII",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "rio-de-la-plata"
+  }
+ ]
+}

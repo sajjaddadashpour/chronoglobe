@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "turkey",
+ "label": "Turkey",
+ "records": [
+  {
+   "name": "Ankara",
+   "start": 1923,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Ankara",
+   "source_name": "Wikipedia: Ankara",
+   "confidence": "curated-verified"
+  }
+ ]
+}

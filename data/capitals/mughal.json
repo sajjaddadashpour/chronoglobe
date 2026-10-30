@@ -1,0 +1,63 @@
+{
+ "schema": 1,
+ "polity_id": "mughal",
+ "label": "Mughal Empire",
+ "records": [
+  {
+   "name": "Agra",
+   "start": 1526,
+   "end": 1530,
+   "source_url": "https://en.wikipedia.org/wiki/Mughal_Empire",
+   "source_name": "Wikipedia: Mughal Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Agra",
+   "start": 1560,
+   "end": 1571,
+   "source_url": "https://en.wikipedia.org/wiki/Mughal_Empire",
+   "source_name": "Wikipedia: Mughal Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Agra",
+   "start": 1598,
+   "end": 1648,
+   "source_url": "https://en.wikipedia.org/wiki/Mughal_Empire",
+   "source_name": "Wikipedia: Mughal Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Delhi",
+   "start": 1530,
+   "end": 1540,
+   "source_url": "https://en.wikipedia.org/wiki/Mughal_Empire",
+   "source_name": "Wikipedia: Mughal Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Delhi",
+   "start": 1639,
+   "end": 1857,
+   "source_url": "https://en.wikipedia.org/wiki/Mughal_Empire",
+   "source_name": "Wikipedia: Mughal Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Fatehpur Sikri",
+   "start": 1571,
+   "end": 1585,
+   "source_url": "https://en.wikipedia.org/wiki/Mughal_Empire",
+   "source_name": "Wikipedia: Mughal Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Lahore",
+   "start": 1586,
+   "end": 1598,
+   "source_url": "https://en.wikipedia.org/wiki/Mughal_Empire",
+   "source_name": "Wikipedia: Mughal Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

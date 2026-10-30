@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "polity_id": "timurid",
+ "label": "Timurid Empire",
+ "records": [
+  {
+   "name": "Samarkand",
+   "start": 1370,
+   "end": 1405,
+   "source_url": "https://en.wikipedia.org/wiki/Timurid_Empire",
+   "source_name": "Wikipedia: Timurid Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Samarkand",
+   "start": 1447,
+   "end": 1459,
+   "source_url": "https://en.wikipedia.org/wiki/Timurid_Empire",
+   "source_name": "Wikipedia: Timurid Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Herat",
+   "start": 1405,
+   "end": 1447,
+   "source_url": "https://en.wikipedia.org/wiki/Timurid_Empire",
+   "source_name": "Wikipedia: Timurid Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Herat",
+   "start": 1459,
+   "end": 1507,
+   "source_url": "https://en.wikipedia.org/wiki/Timurid_Empire",
+   "source_name": "Wikipedia: Timurid Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

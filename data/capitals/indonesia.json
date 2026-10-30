@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "indonesia",
+ "label": "Indonesia",
+ "records": [
+  {
+   "name": "Jakarta",
+   "start": 1945,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Indonesia",
+   "source_name": "Wikipedia: Indonesia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

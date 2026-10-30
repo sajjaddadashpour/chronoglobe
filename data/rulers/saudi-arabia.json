@@ -1,0 +1,86 @@
+{
+ "schema": 1,
+ "polity_id": "saudi-arabia",
+ "label": "Saudi Arabia",
+ "start": 1932,
+ "end": null,
+ "records": [
+  {
+   "name": "Ibn Saud",
+   "title": "King",
+   "start": 1932,
+   "end": 1953,
+   "article": "https://en.wikipedia.org/wiki/Ibn_Saud",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Saudi_Arabia",
+   "source_name": "Wikipedia: King of Saudi Arabia",
+   "confidence": "parsed-list",
+   "polity_id": "saudi-arabia"
+  },
+  {
+   "name": "Saud of Saudi Arabia",
+   "title": "King",
+   "start": 1953,
+   "end": 1964,
+   "article": "https://en.wikipedia.org/wiki/Saud_of_Saudi_Arabia",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Saudi_Arabia",
+   "source_name": "Wikipedia: King of Saudi Arabia",
+   "confidence": "parsed-list",
+   "polity_id": "saudi-arabia"
+  },
+  {
+   "name": "Faisal of Saudi Arabia",
+   "title": "King",
+   "start": 1964,
+   "end": 1975,
+   "article": "https://en.wikipedia.org/wiki/Faisal_of_Saudi_Arabia",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Saudi_Arabia",
+   "source_name": "Wikipedia: King of Saudi Arabia",
+   "confidence": "parsed-list",
+   "polity_id": "saudi-arabia"
+  },
+  {
+   "name": "Khalid of Saudi Arabia",
+   "title": "King",
+   "start": 1975,
+   "end": 1982,
+   "article": "https://en.wikipedia.org/wiki/Khalid_of_Saudi_Arabia",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Saudi_Arabia",
+   "source_name": "Wikipedia: King of Saudi Arabia",
+   "confidence": "parsed-list",
+   "polity_id": "saudi-arabia"
+  },
+  {
+   "name": "Fahd of Saudi Arabia",
+   "title": "King",
+   "start": 1982,
+   "end": 2005,
+   "article": "https://en.wikipedia.org/wiki/Fahd_of_Saudi_Arabia",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Saudi_Arabia",
+   "source_name": "Wikipedia: King of Saudi Arabia",
+   "confidence": "parsed-list",
+   "polity_id": "saudi-arabia"
+  },
+  {
+   "name": "Abdullah of Saudi Arabia",
+   "title": "King",
+   "start": 2005,
+   "end": 2015,
+   "article": "https://en.wikipedia.org/wiki/Abdullah_of_Saudi_Arabia",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Saudi_Arabia",
+   "source_name": "Wikipedia: King of Saudi Arabia",
+   "confidence": "parsed-list",
+   "polity_id": "saudi-arabia"
+  },
+  {
+   "name": "Salman of Saudi Arabia",
+   "title": "King",
+   "start": 2015,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Salman_of_Saudi_Arabia",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Saudi_Arabia",
+   "source_name": "Wikipedia: King of Saudi Arabia",
+   "confidence": "parsed-list",
+   "polity_id": "saudi-arabia"
+  }
+ ]
+}

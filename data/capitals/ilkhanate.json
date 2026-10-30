@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "ilkhanate",
+ "label": "Ilkhanate",
+ "records": [
+  {
+   "name": "Maragheh",
+   "start": 1258,
+   "end": 1265,
+   "source_url": "https://en.wikipedia.org/wiki/Ilkhanate",
+   "source_name": "Wikipedia: Ilkhanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Tabriz",
+   "start": 1265,
+   "end": 1307,
+   "source_url": "https://en.wikipedia.org/wiki/Ilkhanate",
+   "source_name": "Wikipedia: Ilkhanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Soltaniyeh",
+   "start": 1306,
+   "end": 1335,
+   "source_url": "https://en.wikipedia.org/wiki/Ilkhanate",
+   "source_name": "Wikipedia: Ilkhanate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "empire-brazil",
+ "label": "Empire of Brazil",
+ "records": [
+  {
+   "name": "Rio de Janeiro",
+   "start": 1822,
+   "end": 1889,
+   "source_url": "https://en.wikipedia.org/wiki/Empire_of_Brazil",
+   "source_name": "Wikipedia: Empire of Brazil (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

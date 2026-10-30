@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "polity_id": "peru-viceroyalty",
+ "label": "Viceroyalty of Peru",
+ "start": 1542,
+ "end": 1824,
+ "records": [
+  {
+   "name": "Joanna of Castile",
+   "title": "Sovereign (King of Spain)",
+   "start": 1504,
+   "end": 1555,
+   "article": "https://en.wikipedia.org/wiki/Joanna_of_Castile",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Charles V, Holy Roman Emperor",
+   "title": "Sovereign (King of Spain)",
+   "start": 1516,
+   "end": 1556,
+   "article": "https://en.wikipedia.org/wiki/Charles_V%2C_Holy_Roman_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Philip II of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1556,
+   "end": 1598,
+   "article": "https://en.wikipedia.org/wiki/Philip_II_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Philip III of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1598,
+   "end": 1621,
+   "article": "https://en.wikipedia.org/wiki/Philip_III_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Philip IV of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1621,
+   "end": 1665,
+   "article": "https://en.wikipedia.org/wiki/Philip_IV_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Charles II of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1665,
+   "end": 1700,
+   "article": "https://en.wikipedia.org/wiki/Charles_II_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Philip V of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1700,
+   "end": 1724,
+   "article": "https://en.wikipedia.org/wiki/Philip_V_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Charles VI, Holy Roman Emperor",
+   "title": "Sovereign (King of Spain)",
+   "start": 1703,
+   "end": 1715,
+   "article": "https://en.wikipedia.org/wiki/Charles_VI%2C_Holy_Roman_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Louis I of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1724,
+   "end": 1724,
+   "article": "https://en.wikipedia.org/wiki/Louis_I_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Philip V of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1724,
+   "end": 1746,
+   "article": "https://en.wikipedia.org/wiki/Philip_V_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Ferdinand VI",
+   "title": "Sovereign (King of Spain)",
+   "start": 1746,
+   "end": 1759,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_VI",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Charles III of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1759,
+   "end": 1788,
+   "article": "https://en.wikipedia.org/wiki/Charles_III_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Charles IV of Spain",
+   "title": "Sovereign (King of Spain)",
+   "start": 1788,
+   "end": 1808,
+   "article": "https://en.wikipedia.org/wiki/Charles_IV_of_Spain",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Ferdinand VII",
+   "title": "Sovereign (King of Spain)",
+   "start": 1808,
+   "end": 1808,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_VII",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Joseph Bonaparte",
+   "title": "Sovereign (King of Spain)",
+   "start": 1808,
+   "end": 1813,
+   "article": "https://en.wikipedia.org/wiki/Joseph_Bonaparte",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  },
+  {
+   "name": "Ferdinand VII",
+   "title": "Sovereign (King of Spain)",
+   "start": 1813,
+   "end": 1824,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_VII",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spanish_monarchs",
+   "source_name": "Wikipedia: List of Spanish monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "peru-viceroyalty"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "new-granada",
+ "label": "Viceroyalty of New Granada",
+ "records": [
+  {
+   "name": "Santa Fe de Bogotá",
+   "start": 1717,
+   "end": 1819,
+   "source_url": "https://en.wikipedia.org/wiki/Viceroyalty_of_New_Granada",
+   "source_name": "Wikipedia: Viceroyalty of New Granada (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

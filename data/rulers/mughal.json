@@ -1,0 +1,251 @@
+{
+ "schema": 1,
+ "polity_id": "mughal",
+ "label": "Mughal Empire",
+ "start": 1526,
+ "end": 1857,
+ "records": [
+  {
+   "name": "Babur",
+   "title": "Emperor",
+   "start": 1526,
+   "end": 1530,
+   "article": "https://en.wikipedia.org/wiki/Babur",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Humayun",
+   "title": "Emperor",
+   "start": 1530,
+   "end": 1540,
+   "article": "https://en.wikipedia.org/wiki/Humayun",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Humayun",
+   "title": "Emperor",
+   "start": 1555,
+   "end": 1556,
+   "article": "https://en.wikipedia.org/wiki/Humayun",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Akbar I",
+   "title": "Emperor",
+   "start": 1556,
+   "end": 1605,
+   "article": "https://en.wikipedia.org/wiki/Akbar_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Jahangir",
+   "title": "Emperor",
+   "start": 1605,
+   "end": 1627,
+   "article": "https://en.wikipedia.org/wiki/Jahangir",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Shah Jahan I",
+   "title": "Emperor",
+   "start": 1628,
+   "end": 1658,
+   "article": "https://en.wikipedia.org/wiki/Shah_Jahan_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Aurangzeb",
+   "title": "Emperor",
+   "start": 1658,
+   "end": 1707,
+   "article": "https://en.wikipedia.org/wiki/Aurangzeb",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Azam Shah",
+   "title": "Emperor",
+   "start": 1707,
+   "end": 1707,
+   "article": "https://en.wikipedia.org/wiki/Azam_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Bahadur Shah I",
+   "title": "Emperor",
+   "start": 1707,
+   "end": 1712,
+   "article": "https://en.wikipedia.org/wiki/Bahadur_Shah_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Jahandar Shah",
+   "title": "Emperor",
+   "start": 1712,
+   "end": 1713,
+   "article": "https://en.wikipedia.org/wiki/Jahandar_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Farrukhsiyar",
+   "title": "Emperor",
+   "start": 1713,
+   "end": 1719,
+   "article": "https://en.wikipedia.org/wiki/Farrukhsiyar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Rafi ud-Darajat",
+   "title": "Emperor",
+   "start": 1719,
+   "end": 1719,
+   "article": "https://en.wikipedia.org/wiki/Rafi_ud-Darajat",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Shah Jahan II",
+   "title": "Emperor",
+   "start": 1719,
+   "end": 1719,
+   "article": "https://en.wikipedia.org/wiki/Shah_Jahan_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Muhammad Shah",
+   "title": "Emperor",
+   "start": 1719,
+   "end": 1748,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Ahmad Shah Bahadur",
+   "title": "Emperor",
+   "start": 1748,
+   "end": 1754,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_Shah_Bahadur",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Alamgir II",
+   "title": "Emperor",
+   "start": 1754,
+   "end": 1759,
+   "article": "https://en.wikipedia.org/wiki/Alamgir_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Shah Jahan III",
+   "title": "Emperor",
+   "start": 1759,
+   "end": 1760,
+   "article": "https://en.wikipedia.org/wiki/Shah_Jahan_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Shah Alam II",
+   "title": "Emperor",
+   "start": 1760,
+   "end": 1788,
+   "article": "https://en.wikipedia.org/wiki/Shah_Alam_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Mahmud Shah Bahadur",
+   "title": "Emperor",
+   "start": 1788,
+   "end": 1788,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_Shah_Bahadur",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Shah Alam II",
+   "title": "Emperor",
+   "start": 1788,
+   "end": 1806,
+   "article": "https://en.wikipedia.org/wiki/Shah_Alam_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Akbar II",
+   "title": "Emperor",
+   "start": 1806,
+   "end": 1837,
+   "article": "https://en.wikipedia.org/wiki/Akbar_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  },
+  {
+   "name": "Bahadur Shah II",
+   "title": "Emperor",
+   "start": 1837,
+   "end": 1857,
+   "article": "https://en.wikipedia.org/wiki/Bahadur_Shah_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_the_Mughal_Empire",
+   "source_name": "Wikipedia: List of emperors of the Mughal Empire",
+   "confidence": "parsed-list",
+   "polity_id": "mughal"
+  }
+ ]
+}

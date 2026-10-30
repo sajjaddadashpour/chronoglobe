@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "australia",
+ "label": "Australia",
+ "records": [
+  {
+   "name": "Canberra",
+   "start": 1901,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Australia",
+   "source_name": "Wikipedia: Australia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

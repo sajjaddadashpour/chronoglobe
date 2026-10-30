@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "kingdom-brazil",
+ "label": "United Kingdom of Portugal, Brazil and the Algarves",
+ "records": [
+  {
+   "name": "Rio de Janeiro",
+   "start": 1815,
+   "end": 1822,
+   "source_url": "https://en.wikipedia.org/wiki/United_Kingdom_of_Portugal%2C_Brazil_and_the_Algarves",
+   "source_name": "Wikipedia: United Kingdom of Portugal, Brazil and the Algarves",
+   "confidence": "curated-verified"
+  }
+ ]
+}

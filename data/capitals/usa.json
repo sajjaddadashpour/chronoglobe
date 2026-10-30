@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "usa",
+ "label": "United States",
+ "records": [
+  {
+   "name": "New York City",
+   "start": 1789,
+   "end": 1790,
+   "source_url": "https://en.wikipedia.org/wiki/Federal_Hall",
+   "source_name": "Wikipedia: Federal Hall",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Philadelphia",
+   "start": 1790,
+   "end": 1800,
+   "source_url": "https://en.wikipedia.org/wiki/Philadelphia",
+   "source_name": "Wikipedia: Philadelphia",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Washington, D.C.",
+   "start": 1800,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Washington%2C_D.C.",
+   "source_name": "Wikipedia: Washington, D.C.",
+   "confidence": "curated-verified"
+  }
+ ]
+}

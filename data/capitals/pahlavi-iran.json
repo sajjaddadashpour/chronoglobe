@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "pahlavi-iran",
+ "label": "Pahlavi Iran",
+ "records": [
+  {
+   "name": "Tehran",
+   "start": 1925,
+   "end": 1979,
+   "source_url": "https://en.wikipedia.org/wiki/Pahlavi_Iran",
+   "source_name": "Wikipedia: Pahlavi Iran (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

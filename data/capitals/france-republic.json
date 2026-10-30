@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "france-republic",
+ "label": "France (Republic)",
+ "records": [
+  {
+   "name": "Paris",
+   "start": 1870,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/France",
+   "source_name": "Wikipedia: France (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

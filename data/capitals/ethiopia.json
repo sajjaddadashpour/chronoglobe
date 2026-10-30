@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "polity_id": "ethiopia",
+ "label": "Ethiopia",
+ "records": [
+  {
+   "name": "Gondar",
+   "start": 1635,
+   "end": 1855,
+   "source_url": "https://en.wikipedia.org/wiki/Ethiopian_Empire",
+   "source_name": "Wikipedia: Ethiopian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Debre Tabor",
+   "start": 1855,
+   "end": 1881,
+   "source_url": "https://en.wikipedia.org/wiki/Ethiopian_Empire",
+   "source_name": "Wikipedia: Ethiopian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Mekelle",
+   "start": 1881,
+   "end": 1889,
+   "source_url": "https://en.wikipedia.org/wiki/Ethiopian_Empire",
+   "source_name": "Wikipedia: Ethiopian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Addis Ababa",
+   "start": 1889,
+   "end": 1974,
+   "source_url": "https://en.wikipedia.org/wiki/Ethiopian_Empire",
+   "source_name": "Wikipedia: Ethiopian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

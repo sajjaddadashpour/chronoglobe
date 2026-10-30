@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "japan",
+ "label": "Japan",
+ "records": [
+  {
+   "name": "Kyoto (Heian-kyō)",
+   "start": 794,
+   "end": 1869,
+   "source_url": "https://en.wikipedia.org/wiki/Kyoto",
+   "source_name": "Wikipedia: Kyoto",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Tokyo",
+   "start": 1869,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Tokyo",
+   "source_name": "Wikipedia: Tokyo",
+   "confidence": "curated-verified"
+  }
+ ]
+}

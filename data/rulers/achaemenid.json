@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "polity_id": "achaemenid",
+ "label": "Achaemenid Empire",
+ "start": -550,
+ "end": -330,
+ "records": [
+  {
+   "name": "Cyrus the Great",
+   "title": "King of Kings",
+   "start": -559,
+   "end": -550,
+   "article": "https://en.wikipedia.org/wiki/Cyrus_the_Great",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Cyrus the Great",
+   "title": "King of Kings",
+   "start": -550,
+   "end": -530,
+   "article": "https://en.wikipedia.org/wiki/Cyrus_the_Great",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Cambyses II",
+   "title": "King of Kings",
+   "start": -530,
+   "end": -522,
+   "article": "https://en.wikipedia.org/wiki/Cambyses_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Bardiya",
+   "title": "King of Kings",
+   "start": -522,
+   "end": -522,
+   "article": "https://en.wikipedia.org/wiki/Bardiya",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Darius the Great",
+   "title": "King of Kings",
+   "start": -522,
+   "end": -486,
+   "article": "https://en.wikipedia.org/wiki/Darius_the_Great",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Xerxes I",
+   "title": "King of Kings",
+   "start": -486,
+   "end": -465,
+   "article": "https://en.wikipedia.org/wiki/Xerxes_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Artaxerxes I",
+   "title": "King of Kings",
+   "start": -465,
+   "end": -424,
+   "article": "https://en.wikipedia.org/wiki/Artaxerxes_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Xerxes II",
+   "title": "King of Kings",
+   "start": -424,
+   "end": -423,
+   "article": "https://en.wikipedia.org/wiki/Xerxes_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Sogdianus",
+   "title": "King of Kings",
+   "start": -423,
+   "end": -423,
+   "article": "https://en.wikipedia.org/wiki/Sogdianus",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Darius II",
+   "title": "King of Kings",
+   "start": -423,
+   "end": -404,
+   "article": "https://en.wikipedia.org/wiki/Darius_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Artaxerxes II",
+   "title": "King of Kings",
+   "start": -404,
+   "end": -358,
+   "article": "https://en.wikipedia.org/wiki/Artaxerxes_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Artaxerxes III",
+   "title": "King of Kings",
+   "start": -358,
+   "end": -338,
+   "article": "https://en.wikipedia.org/wiki/Artaxerxes_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Arses of Persia",
+   "title": "King of Kings",
+   "start": -338,
+   "end": -336,
+   "article": "https://en.wikipedia.org/wiki/Arses_of_Persia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  },
+  {
+   "name": "Darius III",
+   "title": "King of Kings",
+   "start": -336,
+   "end": -330,
+   "article": "https://en.wikipedia.org/wiki/Darius_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "achaemenid"
+  }
+ ]
+}

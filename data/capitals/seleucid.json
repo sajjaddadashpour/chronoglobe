@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "seleucid",
+ "label": "Seleucid Empire",
+ "records": [
+  {
+   "name": "Seleucia",
+   "start": -305,
+   "end": -240,
+   "source_url": "https://en.wikipedia.org/wiki/Seleucid_Empire",
+   "source_name": "Wikipedia: Seleucid Empire",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Antioch",
+   "start": -240,
+   "end": -63,
+   "source_url": "https://en.wikipedia.org/wiki/Seleucid_Empire",
+   "source_name": "Wikipedia: Seleucid Empire",
+   "confidence": "curated-verified"
+  }
+ ]
+}

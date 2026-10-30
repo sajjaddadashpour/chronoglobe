@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "saudi-arabia",
+ "label": "Saudi Arabia",
+ "records": [
+  {
+   "name": "Riyadh",
+   "start": 1932,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Saudi_Arabia",
+   "source_name": "Wikipedia: Saudi Arabia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

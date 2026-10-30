@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "britain",
+ "label": "United Kingdom",
+ "records": [
+  {
+   "name": "London",
+   "start": 1707,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/United_Kingdom",
+   "source_name": "Wikipedia: United Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

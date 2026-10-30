@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "polity_id": "seljuk",
+ "label": "Seljuk Empire",
+ "start": 1037,
+ "end": 1194,
+ "records": [
+  {
+   "name": "Tughril I",
+   "title": "Sultan",
+   "start": 1038,
+   "end": 1063,
+   "article": "https://en.wikipedia.org/wiki/Tughril_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Alp Arslan",
+   "title": "Sultan",
+   "start": 1063,
+   "end": 1072,
+   "article": "https://en.wikipedia.org/wiki/Alp_Arslan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Malik-Shah I",
+   "title": "Sultan",
+   "start": 1072,
+   "end": 1092,
+   "article": "https://en.wikipedia.org/wiki/Malik-Shah_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Mahmud I (Seljuk sultan)",
+   "title": "Sultan",
+   "start": 1092,
+   "end": 1093,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_I_%28Seljuk_sultan%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Berkyaruq",
+   "title": "Sultan",
+   "start": 1092,
+   "end": 1104,
+   "article": "https://en.wikipedia.org/wiki/Berkyaruq",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Malik-Shah II",
+   "title": "Sultan",
+   "start": 1104,
+   "end": 1105,
+   "article": "https://en.wikipedia.org/wiki/Malik-Shah_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Muhammad I Tapar",
+   "title": "Sultan",
+   "start": 1105,
+   "end": 1118,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_I_Tapar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Mahmud II (Seljuk sultan)",
+   "title": "Sultan",
+   "start": 1118,
+   "end": 1131,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_II_%28Seljuk_sultan%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Ahmad Sanjar",
+   "title": "Sultan",
+   "start": 1118,
+   "end": 1157,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_Sanjar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Dawud (Seljuk sultan)",
+   "title": "Sultan",
+   "start": 1132,
+   "end": 1133,
+   "article": "https://en.wikipedia.org/wiki/Dawud_%28Seljuk_sultan%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Tughril II",
+   "title": "Sultan",
+   "start": 1132,
+   "end": 1134,
+   "article": "https://en.wikipedia.org/wiki/Tughril_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Ghiyath ad-Din Mas'ud",
+   "title": "Sultan",
+   "start": 1134,
+   "end": 1152,
+   "article": "https://en.wikipedia.org/wiki/Ghiyath_ad-Din_Mas%27ud",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Malik-Shah III",
+   "title": "Sultan",
+   "start": 1152,
+   "end": 1153,
+   "article": "https://en.wikipedia.org/wiki/Malik-Shah_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Muhammad II ibn Mahmud",
+   "title": "Sultan",
+   "start": 1152,
+   "end": 1160,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_II_ibn_Mahmud",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Arslan-Shah (Seljuk sultan)",
+   "title": "Sultan",
+   "start": 1160,
+   "end": 1176,
+   "article": "https://en.wikipedia.org/wiki/Arslan-Shah_%28Seljuk_sultan%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  },
+  {
+   "name": "Toghrul III",
+   "title": "Sultan",
+   "start": 1176,
+   "end": 1194,
+   "article": "https://en.wikipedia.org/wiki/Toghrul_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "seljuk"
+  }
+ ]
+}

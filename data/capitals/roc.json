@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "polity_id": "roc",
+ "label": "Republic of China",
+ "records": [
+  {
+   "name": "De jure: Beijing",
+   "start": 1912,
+   "end": 1928,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_China_%281912%E2%80%931949%29",
+   "source_name": "Wikipedia: Republic of China (1912–1949) (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Nanjing",
+   "start": 1928,
+   "end": 1949,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_China_%281912%E2%80%931949%29",
+   "source_name": "Wikipedia: Republic of China (1912–1949) (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "De facto: Wuhan",
+   "start": 1937,
+   "end": 1938,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_China_%281912%E2%80%931949%29",
+   "source_name": "Wikipedia: Republic of China (1912–1949) (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Chongqing",
+   "start": 1938,
+   "end": 1946,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_China_%281912%E2%80%931949%29",
+   "source_name": "Wikipedia: Republic of China (1912–1949) (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

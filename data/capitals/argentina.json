@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "argentina",
+ "label": "Argentina",
+ "records": [
+  {
+   "name": "Buenos Aires",
+   "start": 1826,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Argentina",
+   "source_name": "Wikipedia: Argentina (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

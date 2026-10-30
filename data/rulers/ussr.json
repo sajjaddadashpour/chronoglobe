@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "ussr",
+ "label": "Soviet Union",
+ "start": 1922,
+ "end": 1991,
+ "records": [
+  {
+   "name": "Joseph Stalin",
+   "title": "Leader of the Soviet Union",
+   "start": 1922,
+   "end": 1934,
+   "article": "https://en.wikipedia.org/wiki/Joseph_Stalin",
+   "wikidata": "Q855",
+   "source_url": "https://www.wikidata.org/wiki/Q1048744",
+   "source_name": "Wikidata: General Secretary of the Communist Party of the Soviet Union (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "ussr"
+  },
+  {
+   "name": "Nikita Khrushchev",
+   "title": "Leader of the Soviet Union",
+   "start": 1953,
+   "end": 1964,
+   "article": "https://en.wikipedia.org/wiki/Nikita_Khrushchev",
+   "wikidata": "Q35314",
+   "source_url": "https://www.wikidata.org/wiki/Q1048744",
+   "source_name": "Wikidata: General Secretary of the Communist Party of the Soviet Union (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "ussr"
+  },
+  {
+   "name": "Leonid Brezhnev",
+   "title": "Leader of the Soviet Union",
+   "start": 1964,
+   "end": 1982,
+   "article": "https://en.wikipedia.org/wiki/Leonid_Brezhnev",
+   "wikidata": "Q765165",
+   "source_url": "https://www.wikidata.org/wiki/Q1048744",
+   "source_name": "Wikidata: General Secretary of the Communist Party of the Soviet Union (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "ussr"
+  },
+  {
+   "name": "Yuri Andropov",
+   "title": "Leader of the Soviet Union",
+   "start": 1982,
+   "end": 1984,
+   "article": "https://en.wikipedia.org/wiki/Yuri_Andropov",
+   "wikidata": "Q44071",
+   "source_url": "https://www.wikidata.org/wiki/Q1048744",
+   "source_name": "Wikidata: General Secretary of the Communist Party of the Soviet Union (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "ussr"
+  },
+  {
+   "name": "Konstantin Chernenko",
+   "title": "Leader of the Soviet Union",
+   "start": 1984,
+   "end": 1985,
+   "article": "https://en.wikipedia.org/wiki/Konstantin_Chernenko",
+   "wikidata": "Q127442",
+   "source_url": "https://www.wikidata.org/wiki/Q1048744",
+   "source_name": "Wikidata: General Secretary of the Communist Party of the Soviet Union (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "ussr"
+  },
+  {
+   "name": "Mikhail Gorbachev",
+   "title": "Leader of the Soviet Union",
+   "start": 1985,
+   "end": 1991,
+   "article": "https://en.wikipedia.org/wiki/Mikhail_Gorbachev",
+   "wikidata": "Q30487",
+   "source_url": "https://www.wikidata.org/wiki/Q1048744",
+   "source_name": "Wikidata: General Secretary of the Communist Party of the Soviet Union (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "ussr"
+  }
+ ]
+}

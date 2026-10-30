@@ -1,0 +1,196 @@
+{
+ "schema": 1,
+ "polity_id": "ming",
+ "label": "Ming dynasty",
+ "start": 1368,
+ "end": 1644,
+ "records": [
+  {
+   "name": "Hongwu Emperor",
+   "title": "Emperor",
+   "start": 1368,
+   "end": 1398,
+   "article": "https://en.wikipedia.org/wiki/Hongwu_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Jianwen Emperor",
+   "title": "Emperor",
+   "start": 1398,
+   "end": 1402,
+   "article": "https://en.wikipedia.org/wiki/Jianwen_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Yongle Emperor",
+   "title": "Emperor",
+   "start": 1402,
+   "end": 1425,
+   "article": "https://en.wikipedia.org/wiki/Yongle_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Hongxi Emperor",
+   "title": "Emperor",
+   "start": 1424,
+   "end": 1426,
+   "article": "https://en.wikipedia.org/wiki/Hongxi_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Xuande Emperor",
+   "title": "Emperor",
+   "start": 1425,
+   "end": 1436,
+   "article": "https://en.wikipedia.org/wiki/Xuande_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Emperor Yingzong of Ming",
+   "title": "Emperor",
+   "start": 1435,
+   "end": 1450,
+   "article": "https://en.wikipedia.org/wiki/Emperor_Yingzong_of_Ming",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Jingtai Emperor",
+   "title": "Emperor",
+   "start": 1449,
+   "end": 1457,
+   "article": "https://en.wikipedia.org/wiki/Jingtai_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Emperor Yingzong of Ming",
+   "title": "Emperor",
+   "start": 1457,
+   "end": 1465,
+   "article": "https://en.wikipedia.org/wiki/Emperor_Yingzong_of_Ming",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Chenghua Emperor",
+   "title": "Emperor",
+   "start": 1464,
+   "end": 1487,
+   "article": "https://en.wikipedia.org/wiki/Chenghua_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Hongzhi Emperor",
+   "title": "Emperor",
+   "start": 1487,
+   "end": 1506,
+   "article": "https://en.wikipedia.org/wiki/Hongzhi_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Zhengde Emperor",
+   "title": "Emperor",
+   "start": 1505,
+   "end": 1521,
+   "article": "https://en.wikipedia.org/wiki/Zhengde_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Jiajing Emperor",
+   "title": "Emperor",
+   "start": 1521,
+   "end": 1567,
+   "article": "https://en.wikipedia.org/wiki/Jiajing_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Longqing Emperor",
+   "title": "Emperor",
+   "start": 1567,
+   "end": 1572,
+   "article": "https://en.wikipedia.org/wiki/Longqing_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Wanli Emperor",
+   "title": "Emperor",
+   "start": 1572,
+   "end": 1620,
+   "article": "https://en.wikipedia.org/wiki/Wanli_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Taichang Emperor",
+   "title": "Emperor",
+   "start": 1620,
+   "end": 1620,
+   "article": "https://en.wikipedia.org/wiki/Taichang_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Tianqi Emperor",
+   "title": "Emperor",
+   "start": 1620,
+   "end": 1627,
+   "article": "https://en.wikipedia.org/wiki/Tianqi_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  },
+  {
+   "name": "Chongzhen Emperor",
+   "title": "Emperor",
+   "start": 1627,
+   "end": 1644,
+   "article": "https://en.wikipedia.org/wiki/Chongzhen_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Chinese_monarchs",
+   "source_name": "Wikipedia: List of Chinese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "ming"
+  }
+ ]
+}

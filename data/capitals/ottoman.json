@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "polity_id": "ottoman",
+ "label": "Ottoman Empire",
+ "records": [
+  {
+   "name": "Nicaea",
+   "start": 1331,
+   "end": 1335,
+   "source_url": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+   "source_name": "Wikipedia: Ottoman Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Prousa",
+   "start": 1335,
+   "end": 1360,
+   "source_url": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+   "source_name": "Wikipedia: Ottoman Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Adrianople",
+   "start": 1360,
+   "end": 1453,
+   "source_url": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+   "source_name": "Wikipedia: Ottoman Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Constantinople",
+   "start": 1453,
+   "end": 1922,
+   "source_url": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+   "source_name": "Wikipedia: Ottoman Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

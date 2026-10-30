@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "hotaki",
+ "label": "Hotak dynasty (in Iran)",
+ "start": 1722,
+ "end": 1729,
+ "records": [
+  {
+   "name": "Mahmud Hotak",
+   "title": "Shah",
+   "start": 1722,
+   "end": 1725,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_Hotak",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "hotaki"
+  },
+  {
+   "name": "Ashraf Hotak",
+   "title": "Shah",
+   "start": 1725,
+   "end": 1729,
+   "article": "https://en.wikipedia.org/wiki/Ashraf_Hotak",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Persia",
+   "source_name": "Wikipedia: List of monarchs of Persia",
+   "confidence": "parsed-list",
+   "polity_id": "hotaki"
+  }
+ ]
+}

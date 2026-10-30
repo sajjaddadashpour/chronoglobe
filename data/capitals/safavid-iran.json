@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "safavid-iran",
+ "label": "Safavid Iran",
+ "records": [
+  {
+   "name": "Tabriz",
+   "start": 1501,
+   "end": 1555,
+   "source_url": "https://en.wikipedia.org/wiki/Safavid_Iran",
+   "source_name": "Wikipedia: Safavid Iran (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Qazvin",
+   "start": 1555,
+   "end": 1598,
+   "source_url": "https://en.wikipedia.org/wiki/Safavid_Iran",
+   "source_name": "Wikipedia: Safavid Iran (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Isfahan",
+   "start": 1598,
+   "end": 1736,
+   "source_url": "https://en.wikipedia.org/wiki/Safavid_Iran",
+   "source_name": "Wikipedia: Safavid Iran (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}
