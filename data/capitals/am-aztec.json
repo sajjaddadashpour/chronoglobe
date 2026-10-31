@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-aztec",
+ "label": "Aztec Empire",
+ "records": [
+  {
+   "name": "Mexico-Tenochtitlan",
+   "start": 1428,
+   "end": 1521,
+   "source_url": "https://en.wikipedia.org/wiki/Aztec_Empire",
+   "source_name": "Wikipedia: Aztec Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-dutch-brazil",
+ "label": "Dutch Brazil",
+ "records": [
+  {
+   "name": "Mauritsstad",
+   "start": 1630,
+   "end": 1654,
+   "source_url": "https://en.wikipedia.org/wiki/Dutch_Brazil",
+   "source_name": "Wikipedia: Dutch Brazil (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

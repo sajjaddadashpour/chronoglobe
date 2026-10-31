@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-honduras",
+ "label": "Honduras",
+ "records": [
+  {
+   "name": "Tegucigalpa",
+   "start": 1838,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Honduras",
+   "source_name": "Wikipedia: Honduras (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

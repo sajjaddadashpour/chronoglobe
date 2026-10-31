@@ -12175,6 +12175,581 @@
      "qid": "Q822"
     }
    ]
+  },
+  {
+   "id": "am-aztec",
+   "label": "Aztec Empire",
+   "start": 1428,
+   "end": 1521,
+   "article": "Aztec_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_tlatoque_of_Tenochtitlan",
+     "section": ".",
+     "title": "Huey tlatoani of Tenochtitlan"
+    }
+   ]
+  },
+  {
+   "id": "am-purepecha",
+   "label": "Purépecha Empire",
+   "start": 1350,
+   "end": 1530,
+   "article": "Purépecha_Empire",
+   "sources": []
+  },
+  {
+   "id": "am-mixtec",
+   "label": "Mixtec civilization",
+   "start": -1500,
+   "end": 1523,
+   "article": "Mixtecs",
+   "sources": []
+  },
+  {
+   "id": "am-zapotec",
+   "label": "Zapotec civilization",
+   "start": -700,
+   "end": 1521,
+   "article": "Zapotec_civilization",
+   "sources": []
+  },
+  {
+   "id": "am-monte-alban",
+   "label": "Monte Albán",
+   "start": -500,
+   "end": 750,
+   "article": "Monte_Albán",
+   "sources": []
+  },
+  {
+   "id": "am-toltec",
+   "label": "Toltec",
+   "start": 900,
+   "end": 1168,
+   "article": "Toltec",
+   "sources": []
+  },
+  {
+   "id": "am-teotihuacan",
+   "label": "Teotihuacan",
+   "start": -100,
+   "end": 550,
+   "article": "Teotihuacan",
+   "sources": []
+  },
+  {
+   "id": "am-maya",
+   "label": "Maya civilization",
+   "start": -2000,
+   "end": 1697,
+   "article": "Maya_civilization",
+   "sources": []
+  },
+  {
+   "id": "am-olmec",
+   "label": "Olmecs",
+   "start": -1600,
+   "end": -350,
+   "article": "Olmecs",
+   "sources": []
+  },
+  {
+   "id": "am-veracruz",
+   "label": "Classic Veracruz culture",
+   "start": 100,
+   "end": 1000,
+   "article": "Classic_Veracruz_culture",
+   "sources": []
+  },
+  {
+   "id": "am-chimu",
+   "label": "Chimú culture",
+   "start": 900,
+   "end": 1470,
+   "article": "Chimú_culture",
+   "sources": []
+  },
+  {
+   "id": "am-wari",
+   "label": "Wari Empire",
+   "start": 500,
+   "end": 1000,
+   "article": "Wari_culture",
+   "sources": []
+  },
+  {
+   "id": "am-tiwanaku",
+   "label": "Tiwanaku",
+   "start": 500,
+   "end": 1000,
+   "article": "Tiwanaku",
+   "sources": []
+  },
+  {
+   "id": "am-moche",
+   "label": "Moche culture",
+   "start": 100,
+   "end": 800,
+   "article": "Moche_culture",
+   "sources": []
+  },
+  {
+   "id": "am-nazca",
+   "label": "Nazca culture",
+   "start": -100,
+   "end": 800,
+   "article": "Nazca_culture",
+   "sources": []
+  },
+  {
+   "id": "am-chavin",
+   "label": "Chavín culture",
+   "start": -900,
+   "end": -200,
+   "article": "Chavín_culture",
+   "sources": []
+  },
+  {
+   "id": "am-paracas",
+   "label": "Paracas culture",
+   "start": -800,
+   "end": 100,
+   "article": "Paracas_culture",
+   "sources": []
+  },
+  {
+   "id": "am-norte-chico",
+   "label": "Norte Chico civilization",
+   "start": -3500,
+   "end": -1800,
+   "article": "Norte_Chico_civilization",
+   "sources": []
+  },
+  {
+   "id": "am-valdivia",
+   "label": "Valdivia culture",
+   "start": -3500,
+   "end": -1800,
+   "article": "Valdivia_culture",
+   "sources": []
+  },
+  {
+   "id": "am-dutch-brazil",
+   "label": "Dutch Brazil",
+   "start": 1630,
+   "end": 1654,
+   "article": "Dutch_Brazil",
+   "sources": []
+  },
+  {
+   "id": "am-surinam-colony",
+   "label": "Surinam (Dutch colony)",
+   "start": 1667,
+   "end": 1975,
+   "article": "Surinam_(Dutch_colony)",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_colonial_governors_of_Suriname",
+     "section": ".",
+     "title": "Governor of Surinam"
+    }
+   ]
+  },
+  {
+   "id": "am-british-guiana",
+   "label": "British Guiana",
+   "start": 1814,
+   "end": 1966,
+   "article": "British_Guiana",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_governors_of_British_Guiana",
+     "section": ".",
+     "title": "Governor of British Guiana"
+    }
+   ]
+  },
+  {
+   "id": "am-ruperts-land",
+   "label": "Rupert's Land",
+   "start": 1670,
+   "end": 1870,
+   "article": "Rupert's_Land",
+   "sources": []
+  },
+  {
+   "id": "am-newfoundland",
+   "label": "Dominion of Newfoundland",
+   "start": 1907,
+   "end": 1949,
+   "article": "Dominion_of_Newfoundland",
+   "sources": []
+  },
+  {
+   "id": "am-rio-de-la-plata",
+   "label": "United Provinces of the Río de la Plata",
+   "start": 1810,
+   "end": 1831,
+   "article": "United_Provinces_of_the_Río_de_la_Plata",
+   "sources": []
+  },
+  {
+   "id": "am-mosquito-coast",
+   "label": "Mosquito Coast",
+   "start": 1638,
+   "end": 1894,
+   "article": "Mosquito_Coast",
+   "sources": []
+  },
+  {
+   "id": "am-cuba-spain",
+   "label": "Captaincy General of Cuba",
+   "start": 1607,
+   "end": 1898,
+   "article": "Captaincy_General_of_Cuba",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_colonial_governors_of_Cuba",
+     "section": ".",
+     "title": "Governor of Cuba"
+    }
+   ]
+  },
+  {
+   "id": "am-santo-domingo",
+   "label": "Captaincy General of Santo Domingo",
+   "start": 1535,
+   "end": 1821,
+   "article": "Captaincy_General_of_Santo_Domingo",
+   "sources": []
+  },
+  {
+   "id": "am-jamaica-colony",
+   "label": "Colony of Jamaica",
+   "start": 1655,
+   "end": 1962,
+   "article": "Colony_of_Jamaica",
+   "sources": []
+  },
+  {
+   "id": "c-belize",
+   "label": "Belize",
+   "start": 1981,
+   "end": null,
+   "article": "Belize",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q242"
+    }
+   ]
+  },
+  {
+   "id": "c-costa-rica",
+   "label": "Costa Rica",
+   "start": 1821,
+   "end": null,
+   "article": "Costa_Rica",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q800"
+    }
+   ]
+  },
+  {
+   "id": "c-cuba",
+   "label": "Cuba",
+   "start": 1902,
+   "end": null,
+   "article": "Cuba",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q241"
+    }
+   ]
+  },
+  {
+   "id": "c-dominican-republic",
+   "label": "Dominican Republic",
+   "start": 1844,
+   "end": null,
+   "article": "Dominican_Republic",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q786"
+    }
+   ]
+  },
+  {
+   "id": "c-el-salvador",
+   "label": "El Salvador",
+   "start": 1841,
+   "end": null,
+   "article": "El_Salvador",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q792"
+    }
+   ]
+  },
+  {
+   "id": "c-guatemala",
+   "label": "Guatemala",
+   "start": 1821,
+   "end": null,
+   "article": "Guatemala",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q774"
+    }
+   ]
+  },
+  {
+   "id": "c-haiti",
+   "label": "Haiti",
+   "start": 1804,
+   "end": null,
+   "article": "Haiti",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q790"
+    }
+   ]
+  },
+  {
+   "id": "c-honduras",
+   "label": "Honduras",
+   "start": 1838,
+   "end": null,
+   "article": "Honduras",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q783"
+    }
+   ]
+  },
+  {
+   "id": "c-jamaica",
+   "label": "Jamaica",
+   "start": 1962,
+   "end": null,
+   "article": "Jamaica",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q766"
+    }
+   ]
+  },
+  {
+   "id": "c-nicaragua",
+   "label": "Nicaragua",
+   "start": 1838,
+   "end": null,
+   "article": "Nicaragua",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q811"
+    }
+   ]
+  },
+  {
+   "id": "c-panama",
+   "label": "Panama",
+   "start": 1903,
+   "end": null,
+   "article": "Panama",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q804"
+    }
+   ]
+  },
+  {
+   "id": "c-uruguay",
+   "label": "Uruguay",
+   "start": 1828,
+   "end": null,
+   "article": "Uruguay",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q77"
+    }
+   ]
+  },
+  {
+   "id": "c-guyana",
+   "label": "Guyana",
+   "start": 1966,
+   "end": null,
+   "article": "Guyana",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q734"
+    }
+   ]
+  },
+  {
+   "id": "c-suriname",
+   "label": "Suriname",
+   "start": 1975,
+   "end": null,
+   "article": "Suriname",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q730"
+    }
+   ]
+  },
+  {
+   "id": "c-bahamas",
+   "label": "The Bahamas",
+   "start": 1973,
+   "end": null,
+   "article": "The_Bahamas",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q778"
+    }
+   ]
+  },
+  {
+   "id": "c-barbados",
+   "label": "Barbados",
+   "start": 1966,
+   "end": null,
+   "article": "Barbados",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q244"
+    }
+   ]
+  },
+  {
+   "id": "c-trinidad",
+   "label": "Trinidad and Tobago",
+   "start": 1962,
+   "end": null,
+   "article": "Trinidad_and_Tobago",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q754"
+    }
+   ]
+  },
+  {
+   "id": "c-grenada",
+   "label": "Grenada",
+   "start": 1974,
+   "end": null,
+   "article": "Grenada",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q769"
+    }
+   ]
+  },
+  {
+   "id": "c-dominica",
+   "label": "Dominica",
+   "start": 1978,
+   "end": null,
+   "article": "Dominica",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q784"
+    }
+   ]
+  },
+  {
+   "id": "c-saint-lucia",
+   "label": "Saint Lucia",
+   "start": 1979,
+   "end": null,
+   "article": "Saint_Lucia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q760"
+    }
+   ]
+  },
+  {
+   "id": "c-saint-kitts",
+   "label": "Saint Kitts and Nevis",
+   "start": 1983,
+   "end": null,
+   "article": "Saint_Kitts_and_Nevis",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q763"
+    }
+   ]
+  },
+  {
+   "id": "c-saint-vincent",
+   "label": "Saint Vincent and the Grenadines",
+   "start": 1979,
+   "end": null,
+   "article": "Saint_Vincent_and_the_Grenadines",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q757"
+    }
+   ]
+  },
+  {
+   "id": "c-antigua",
+   "label": "Antigua and Barbuda",
+   "start": 1981,
+   "end": null,
+   "article": "Antigua_and_Barbuda",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q781"
+    }
+   ]
+  },
+  {
+   "id": "c-puerto-rico",
+   "label": "Puerto Rico",
+   "start": 1898,
+   "end": null,
+   "article": "Puerto_Rico",
+   "sources": []
+  },
+  {
+   "id": "c-greenland",
+   "label": "Greenland",
+   "start": 1979,
+   "end": null,
+   "article": "Greenland",
+   "sources": []
   }
  ],
  "snapshots": {
@@ -13536,6 +14111,195 @@
   ],
   "Lebanon": [
    "c-lebanon"
+  ],
+  "Aztec Empire": [
+   "am-aztec"
+  ],
+  "Purépecha Empire": [
+   "am-purepecha"
+  ],
+  "Mixtec Empire": [
+   "am-mixtec"
+  ],
+  "Mixtecs": [
+   "am-mixtec"
+  ],
+  "Zapotec": [
+   "am-zapotec"
+  ],
+  "Zapotec Empire": [
+   "am-zapotec"
+  ],
+  "Monte Albán": [
+   "am-monte-alban"
+  ],
+  "Toltec Empire": [
+   "am-toltec"
+  ],
+  "Teotihuacan": [
+   "am-teotihuacan"
+  ],
+  "Maya city-states": [
+   "am-maya"
+  ],
+  "Maya states": [
+   "am-maya"
+  ],
+  "Maya chiefdoms and states": [
+   "am-maya"
+  ],
+  "Mayas": [
+   "am-maya"
+  ],
+  "Olmec": [
+   "am-olmec"
+  ],
+  "Veracruz civilization": [
+   "am-veracruz"
+  ],
+  "Chimú Empire": [
+   "am-chimu"
+  ],
+  "Huari Empire": [
+   "am-wari"
+  ],
+  "Tiahuanaco Empire": [
+   "am-tiwanaku"
+  ],
+  "Moche": [
+   "am-moche"
+  ],
+  "Nazca": [
+   "am-nazca"
+  ],
+  "Chavin": [
+   "am-chavin"
+  ],
+  "Paracas": [
+   "am-paracas"
+  ],
+  "Norte Chico": [
+   "am-norte-chico"
+  ],
+  "Valdivia": [
+   "am-valdivia"
+  ],
+  "Dutch Brazil": [
+   "am-dutch-brazil"
+  ],
+  "Dutch Guiana": [
+   "am-surinam-colony"
+  ],
+  "Guyana (Netherlands)": [
+   "am-surinam-colony"
+  ],
+  "Surinam": [
+   "am-surinam-colony"
+  ],
+  "British Guiana": [
+   "am-british-guiana"
+  ],
+  "Rupert's Land": [
+   "am-ruperts-land"
+  ],
+  "Dominion of Newfoundland": [
+   "am-newfoundland"
+  ],
+  "United Provinces of the Río de la Plata": [
+   "am-rio-de-la-plata"
+  ],
+  "Mosquito Coast": [
+   "am-mosquito-coast"
+  ],
+  "Cuba (Spain)": [
+   "am-cuba-spain"
+  ],
+  "Santo Domingo (Spain)": [
+   "am-santo-domingo"
+  ],
+  "Hispaniola (Spain)": [
+   "am-santo-domingo"
+  ],
+  "Jamaica (UK)": [
+   "am-jamaica-colony"
+  ],
+  "Belize": [
+   "c-belize"
+  ],
+  "Costa Rica": [
+   "c-costa-rica"
+  ],
+  "Cuba": [
+   "c-cuba"
+  ],
+  "Dominican Republic": [
+   "c-dominican-republic"
+  ],
+  "El Salvador": [
+   "c-el-salvador"
+  ],
+  "Guatemala": [
+   "c-guatemala"
+  ],
+  "Haiti": [
+   "c-haiti"
+  ],
+  "Honduras": [
+   "c-honduras"
+  ],
+  "Jamaica": [
+   "c-jamaica"
+  ],
+  "Nicaragua": [
+   "c-nicaragua"
+  ],
+  "Panama": [
+   "c-panama"
+  ],
+  "Uruguay": [
+   "c-uruguay"
+  ],
+  "Guyana": [
+   "c-guyana"
+  ],
+  "Suriname": [
+   "c-suriname"
+  ],
+  "Bahamas": [
+   "c-bahamas"
+  ],
+  "The Bahamas": [
+   "c-bahamas"
+  ],
+  "Barbados": [
+   "c-barbados"
+  ],
+  "Trinidad and Tobago": [
+   "c-trinidad"
+  ],
+  "Grenada": [
+   "c-grenada"
+  ],
+  "Dominica": [
+   "c-dominica"
+  ],
+  "Saint Lucia": [
+   "c-saint-lucia"
+  ],
+  "Saint Kitts and Nevis": [
+   "c-saint-kitts"
+  ],
+  "Saint Vincent and the Grenadines": [
+   "c-saint-vincent"
+  ],
+  "Antigua and Barbuda": [
+   "c-antigua"
+  ],
+  "Puerto Rico": [
+   "c-puerto-rico"
+  ],
+  "Greenland": [
+   "c-greenland"
   ]
  },
  "lineages": {

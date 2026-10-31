@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-dominican-republic",
+ "label": "Dominican Republic",
+ "records": [
+  {
+   "name": "Santo Domingo",
+   "start": 1844,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Dominican_Republic",
+   "source_name": "Wikipedia: Dominican Republic (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

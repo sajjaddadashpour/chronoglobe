@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-santo-domingo",
+ "label": "Captaincy General of Santo Domingo",
+ "records": [
+  {
+   "name": "Santo Domingo",
+   "start": 1535,
+   "end": 1821,
+   "source_url": "https://en.wikipedia.org/wiki/Captaincy_General_of_Santo_Domingo",
+   "source_name": "Wikipedia: Captaincy General of Santo Domingo (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

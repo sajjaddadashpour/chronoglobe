@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-jamaica",
+ "label": "Jamaica",
+ "records": [
+  {
+   "name": "Kingston",
+   "start": 1962,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Jamaica",
+   "source_name": "Wikipedia: Jamaica (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

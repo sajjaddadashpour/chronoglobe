@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "polity_id": "c-bahamas",
+ "label": "The Bahamas",
+ "start": 1973,
+ "end": null,
+ "records": [
+  {
+   "name": "Elizabeth II",
+   "title": "Monarch of the Bahamas",
+   "start": 1973,
+   "end": 2022,
+   "article": "https://en.wikipedia.org/wiki/Elizabeth_II",
+   "wikidata": "Q9682",
+   "source_url": "https://www.wikidata.org/wiki/Q26869642",
+   "source_name": "Wikidata: monarch of the Bahamas (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-bahamas"
+  },
+  {
+   "name": "Charles III",
+   "title": "Monarch of the Bahamas",
+   "start": 2022,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Charles_III",
+   "wikidata": "Q43274",
+   "source_url": "https://www.wikidata.org/wiki/Q26869642",
+   "source_name": "Wikidata: monarch of the Bahamas (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-bahamas"
+  },
+  {
+   "name": "Lynden Pindling",
+   "title": "Prime Minister of the Bahamas",
+   "start": 1973,
+   "end": 1992,
+   "article": "https://en.wikipedia.org/wiki/Lynden_Pindling",
+   "wikidata": "Q920953",
+   "source_url": "https://www.wikidata.org/wiki/Q565424",
+   "source_name": "Wikidata: Prime Minister of the Bahamas (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-bahamas"
+  },
+  {
+   "name": "Hubert Ingraham",
+   "title": "Prime Minister of the Bahamas",
+   "start": 1992,
+   "end": 2002,
+   "article": "https://en.wikipedia.org/wiki/Hubert_Ingraham",
+   "wikidata": "Q317664",
+   "source_url": "https://www.wikidata.org/wiki/Q565424",
+   "source_name": "Wikidata: Prime Minister of the Bahamas (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-bahamas"
+  },
+  {
+   "name": "Perry Christie",
+   "title": "Prime Minister of the Bahamas",
+   "start": 2002,
+   "end": 2007,
+   "article": "https://en.wikipedia.org/wiki/Perry_Christie",
+   "wikidata": "Q57705",
+   "source_url": "https://www.wikidata.org/wiki/Q565424",
+   "source_name": "Wikidata: Prime Minister of the Bahamas (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-bahamas"
+  },
+  {
+   "name": "Hubert Ingraham",
+   "title": "Prime Minister of the Bahamas",
+   "start": 2007,
+   "end": 2012,
+   "article": "https://en.wikipedia.org/wiki/Hubert_Ingraham",
+   "wikidata": "Q317664",
+   "source_url": "https://www.wikidata.org/wiki/Q565424",
+   "source_name": "Wikidata: Prime Minister of the Bahamas (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-bahamas"
+  },
+  {
+   "name": "Perry Christie",
+   "title": "Prime Minister of the Bahamas",
+   "start": 2012,
+   "end": 2017,
+   "article": "https://en.wikipedia.org/wiki/Perry_Christie",
+   "wikidata": "Q57705",
+   "source_url": "https://www.wikidata.org/wiki/Q565424",
+   "source_name": "Wikidata: Prime Minister of the Bahamas (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-bahamas"
+  },
+  {
+   "name": "Hubert Minnis",
+   "title": "Prime Minister of the Bahamas",
+   "start": 2017,
+   "end": 2021,
+   "article": "https://en.wikipedia.org/wiki/Hubert_Minnis",
+   "wikidata": "Q16732648",
+   "source_url": "https://www.wikidata.org/wiki/Q565424",
+   "source_name": "Wikidata: Prime Minister of the Bahamas (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-bahamas"
+  },
+  {
+   "name": "Philip \"Brave\" Davis",
+   "title": "Prime Minister of the Bahamas",
+   "start": 2021,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Philip_Davis_(Bahamian_politician)",
+   "wikidata": "Q7183082",
+   "source_url": "https://www.wikidata.org/wiki/Q565424",
+   "source_name": "Wikidata: Prime Minister of the Bahamas (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-bahamas"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "am-jamaica-colony",
+ "label": "Colony of Jamaica",
+ "records": [
+  {
+   "name": "Spanish Town",
+   "start": 1655,
+   "end": 1872,
+   "source_url": "https://en.wikipedia.org/wiki/Colony_of_Jamaica",
+   "source_name": "Wikipedia: Colony of Jamaica (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Port Royal",
+   "start": 1655,
+   "end": 1692,
+   "source_url": "https://en.wikipedia.org/wiki/Colony_of_Jamaica",
+   "source_name": "Wikipedia: Colony of Jamaica (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Kingston",
+   "start": 1872,
+   "end": 1962,
+   "source_url": "https://en.wikipedia.org/wiki/Colony_of_Jamaica",
+   "source_name": "Wikipedia: Colony of Jamaica (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

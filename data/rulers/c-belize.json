@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "polity_id": "c-belize",
+ "label": "Belize",
+ "start": 1981,
+ "end": null,
+ "records": [
+  {
+   "name": "Elizabeth II",
+   "title": "Monarch of Belize",
+   "start": 1981,
+   "end": 2022,
+   "article": "https://en.wikipedia.org/wiki/Elizabeth_II",
+   "wikidata": "Q9682",
+   "source_url": "https://www.wikidata.org/wiki/Q34517433",
+   "source_name": "Wikidata: monarch of Belize (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belize"
+  },
+  {
+   "name": "Charles III",
+   "title": "Monarch of Belize",
+   "start": 2022,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Charles_III",
+   "wikidata": "Q43274",
+   "source_url": "https://www.wikidata.org/wiki/Q34517433",
+   "source_name": "Wikidata: monarch of Belize (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belize"
+  },
+  {
+   "name": "Manuel Esquivel",
+   "title": "Prime Minister of Belize",
+   "start": 1984,
+   "end": 1989,
+   "article": "https://en.wikipedia.org/wiki/Manuel_Esquivel",
+   "wikidata": "Q951969",
+   "source_url": "https://www.wikidata.org/wiki/Q862638",
+   "source_name": "Wikidata: Prime Minister of Belize (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belize"
+  },
+  {
+   "name": "George Cadle Price",
+   "title": "Prime Minister of Belize",
+   "start": 1989,
+   "end": 1993,
+   "article": "https://en.wikipedia.org/wiki/George_Cadle_Price",
+   "wikidata": "Q542559",
+   "source_url": "https://www.wikidata.org/wiki/Q862638",
+   "source_name": "Wikidata: Prime Minister of Belize (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belize"
+  },
+  {
+   "name": "Manuel Esquivel",
+   "title": "Prime Minister of Belize",
+   "start": 1993,
+   "end": 1998,
+   "article": "https://en.wikipedia.org/wiki/Manuel_Esquivel",
+   "wikidata": "Q951969",
+   "source_url": "https://www.wikidata.org/wiki/Q862638",
+   "source_name": "Wikidata: Prime Minister of Belize (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belize"
+  },
+  {
+   "name": "Said Musa",
+   "title": "Prime Minister of Belize",
+   "start": 1998,
+   "end": 2008,
+   "article": "https://en.wikipedia.org/wiki/Said_Musa",
+   "wikidata": "Q335215",
+   "source_url": "https://www.wikidata.org/wiki/Q862638",
+   "source_name": "Wikidata: Prime Minister of Belize (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belize"
+  },
+  {
+   "name": "Dean Barrow",
+   "title": "Prime Minister of Belize",
+   "start": 2008,
+   "end": 2020,
+   "article": "https://en.wikipedia.org/wiki/Dean_Barrow",
+   "wikidata": "Q57701",
+   "source_url": "https://www.wikidata.org/wiki/Q862638",
+   "source_name": "Wikidata: Prime Minister of Belize (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belize"
+  },
+  {
+   "name": "Johnny Briceño",
+   "title": "Prime Minister of Belize",
+   "start": 2020,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Johnny_Brice%C3%B1o",
+   "wikidata": "Q6266369",
+   "source_url": "https://www.wikidata.org/wiki/Q862638",
+   "source_name": "Wikidata: Prime Minister of Belize (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belize"
+  }
+ ]
+}

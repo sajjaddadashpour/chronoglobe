@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-suriname",
+ "label": "Suriname",
+ "records": [
+  {
+   "name": "Paramaribo",
+   "start": 1975,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Suriname",
+   "source_name": "Wikipedia: Suriname (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-purepecha",
+ "label": "Purépecha Empire",
+ "records": [
+  {
+   "name": "Tzintzuntzan",
+   "start": 1350,
+   "end": 1530,
+   "source_url": "https://en.wikipedia.org/wiki/Pur%C3%A9pecha_Empire",
+   "source_name": "Wikipedia: Purépecha Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

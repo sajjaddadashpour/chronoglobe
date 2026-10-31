@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "polity_id": "am-aztec",
+ "label": "Aztec Empire",
+ "start": 1428,
+ "end": 1521,
+ "records": [
+  {
+   "name": "Itzcoatl",
+   "title": "Huey tlatoani of Tenochtitlan",
+   "start": 1427,
+   "end": 1440,
+   "article": "https://en.wikipedia.org/wiki/Itzcoatl",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan",
+   "source_name": "Wikipedia: List of tlatoque of Tenochtitlan",
+   "confidence": "parsed-list",
+   "polity_id": "am-aztec"
+  },
+  {
+   "name": "Moctezuma I",
+   "title": "Huey tlatoani of Tenochtitlan",
+   "start": 1440,
+   "end": 1466,
+   "article": "https://en.wikipedia.org/wiki/Moctezuma_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan",
+   "source_name": "Wikipedia: List of tlatoque of Tenochtitlan",
+   "confidence": "parsed-list",
+   "polity_id": "am-aztec"
+  },
+  {
+   "name": "Atotoztli II",
+   "title": "Huey tlatoani of Tenochtitlan",
+   "start": 1466,
+   "end": 1472,
+   "article": "https://en.wikipedia.org/wiki/Atotoztli_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan",
+   "source_name": "Wikipedia: List of tlatoque of Tenochtitlan",
+   "confidence": "parsed-list",
+   "polity_id": "am-aztec"
+  },
+  {
+   "name": "Axayacatl",
+   "title": "Huey tlatoani of Tenochtitlan",
+   "start": 1472,
+   "end": 1481,
+   "article": "https://en.wikipedia.org/wiki/Axayacatl",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan",
+   "source_name": "Wikipedia: List of tlatoque of Tenochtitlan",
+   "confidence": "parsed-list",
+   "polity_id": "am-aztec"
+  },
+  {
+   "name": "Tizoc",
+   "title": "Huey tlatoani of Tenochtitlan",
+   "start": 1481,
+   "end": 1486,
+   "article": "https://en.wikipedia.org/wiki/Tizoc",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan",
+   "source_name": "Wikipedia: List of tlatoque of Tenochtitlan",
+   "confidence": "parsed-list",
+   "polity_id": "am-aztec"
+  },
+  {
+   "name": "Ahuitzotl",
+   "title": "Huey tlatoani of Tenochtitlan",
+   "start": 1486,
+   "end": 1502,
+   "article": "https://en.wikipedia.org/wiki/Ahuitzotl",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan",
+   "source_name": "Wikipedia: List of tlatoque of Tenochtitlan",
+   "confidence": "parsed-list",
+   "polity_id": "am-aztec"
+  },
+  {
+   "name": "Moctezuma II",
+   "title": "Huey tlatoani of Tenochtitlan",
+   "start": 1502,
+   "end": 1520,
+   "article": "https://en.wikipedia.org/wiki/Moctezuma_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan",
+   "source_name": "Wikipedia: List of tlatoque of Tenochtitlan",
+   "confidence": "parsed-list",
+   "polity_id": "am-aztec"
+  },
+  {
+   "name": "Cuitláhuac",
+   "title": "Huey tlatoani of Tenochtitlan",
+   "start": 1520,
+   "end": 1520,
+   "article": "https://en.wikipedia.org/wiki/Cuitl%C3%A1huac",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan",
+   "source_name": "Wikipedia: List of tlatoque of Tenochtitlan",
+   "confidence": "parsed-list",
+   "polity_id": "am-aztec"
+  },
+  {
+   "name": "Cuauhtémoc",
+   "title": "Huey tlatoani of Tenochtitlan",
+   "start": 1520,
+   "end": 1521,
+   "article": "https://en.wikipedia.org/wiki/Cuauht%C3%A9moc",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan",
+   "source_name": "Wikipedia: List of tlatoque of Tenochtitlan",
+   "confidence": "parsed-list",
+   "polity_id": "am-aztec"
+  }
+ ]
+}

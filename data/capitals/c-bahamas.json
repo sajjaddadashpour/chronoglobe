@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-bahamas",
+ "label": "The Bahamas",
+ "records": [
+  {
+   "name": "Nassau",
+   "start": 1973,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/The_Bahamas",
+   "source_name": "Wikipedia: The Bahamas (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

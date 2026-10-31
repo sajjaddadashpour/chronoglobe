@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "c-saint-vincent",
+ "label": "Saint Vincent and the Grenadines",
+ "start": 1979,
+ "end": null,
+ "records": [
+  {
+   "name": "Elizabeth II",
+   "title": "Monarch of Saint Vincent and the Grenadines",
+   "start": 1979,
+   "end": 2022,
+   "article": "https://en.wikipedia.org/wiki/Elizabeth_II",
+   "wikidata": "Q9682",
+   "source_url": "https://www.wikidata.org/wiki/Q26869653",
+   "source_name": "Wikidata: monarch of Saint Vincent and the Grenadines (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-saint-vincent"
+  },
+  {
+   "name": "Charles III",
+   "title": "Monarch of Saint Vincent and the Grenadines",
+   "start": 2022,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Charles_III",
+   "wikidata": "Q43274",
+   "source_url": "https://www.wikidata.org/wiki/Q26869653",
+   "source_name": "Wikidata: monarch of Saint Vincent and the Grenadines (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-saint-vincent"
+  },
+  {
+   "name": "Milton Cato",
+   "title": "Prime Minister of Saint Vincent and the Grenadines",
+   "start": 1979,
+   "end": 1984,
+   "article": "https://en.wikipedia.org/wiki/Milton_Cato",
+   "wikidata": "Q165402",
+   "source_url": "https://www.wikidata.org/wiki/Q30101507",
+   "source_name": "Wikidata: Prime Minister of Saint Vincent and the Grenadines (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-saint-vincent"
+  },
+  {
+   "name": "James Fitz-Allen Mitchell",
+   "title": "Prime Minister of Saint Vincent and the Grenadines",
+   "start": 1984,
+   "end": 2000,
+   "article": "https://en.wikipedia.org/wiki/James_Fitz-Allen_Mitchell",
+   "wikidata": "Q1281056",
+   "source_url": "https://www.wikidata.org/wiki/Q30101507",
+   "source_name": "Wikidata: Prime Minister of Saint Vincent and the Grenadines (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-saint-vincent"
+  },
+  {
+   "name": "Arnhim Eustace",
+   "title": "Prime Minister of Saint Vincent and the Grenadines",
+   "start": 2000,
+   "end": 2001,
+   "article": "https://en.wikipedia.org/wiki/Arnhim_Eustace",
+   "wikidata": "Q1268324",
+   "source_url": "https://www.wikidata.org/wiki/Q30101507",
+   "source_name": "Wikidata: Prime Minister of Saint Vincent and the Grenadines (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-saint-vincent"
+  },
+  {
+   "name": "Ralph Gonsalves",
+   "title": "Prime Minister of Saint Vincent and the Grenadines",
+   "start": 2001,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Ralph_Gonsalves",
+   "wikidata": "Q57800",
+   "source_url": "https://www.wikidata.org/wiki/Q30101507",
+   "source_name": "Wikidata: Prime Minister of Saint Vincent and the Grenadines (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-saint-vincent"
+  }
+ ]
+}

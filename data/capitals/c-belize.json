@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-belize",
+ "label": "Belize",
+ "records": [
+  {
+   "name": "Belmopan",
+   "start": 1981,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Belize",
+   "source_name": "Wikipedia: Belize (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-saint-lucia",
+ "label": "Saint Lucia",
+ "records": [
+  {
+   "name": "Castries",
+   "start": 1979,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Saint_Lucia",
+   "source_name": "Wikipedia: Saint Lucia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

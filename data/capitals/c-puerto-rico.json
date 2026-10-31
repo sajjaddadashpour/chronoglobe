@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-puerto-rico",
+ "label": "Puerto Rico",
+ "records": [
+  {
+   "name": "San Juan",
+   "start": 1898,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Puerto_Rico",
+   "source_name": "Wikipedia: Puerto Rico (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

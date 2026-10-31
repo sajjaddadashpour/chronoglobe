@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-barbados",
+ "label": "Barbados",
+ "records": [
+  {
+   "name": "Bridgetown",
+   "start": 1966,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Barbados",
+   "source_name": "Wikipedia: Barbados (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-moche",
+ "label": "Moche culture",
+ "records": [
+  {
+   "name": "Moche",
+   "start": 100,
+   "end": 800,
+   "source_url": "https://en.wikipedia.org/wiki/Moche_culture",
+   "source_name": "Wikipedia: Moche culture (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

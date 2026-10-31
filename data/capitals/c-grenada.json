@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-grenada",
+ "label": "Grenada",
+ "records": [
+  {
+   "name": "St. George's",
+   "start": 1974,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Grenada",
+   "source_name": "Wikipedia: Grenada (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

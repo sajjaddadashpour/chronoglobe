@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-trinidad",
+ "label": "Trinidad and Tobago",
+ "records": [
+  {
+   "name": "Port of Spain",
+   "start": 1962,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Trinidad_and_Tobago",
+   "source_name": "Wikipedia: Trinidad and Tobago (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

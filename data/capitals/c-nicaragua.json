@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-nicaragua",
+ "label": "Nicaragua",
+ "records": [
+  {
+   "name": "Managua",
+   "start": 1838,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Nicaragua",
+   "source_name": "Wikipedia: Nicaragua (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

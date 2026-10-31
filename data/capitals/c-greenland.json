@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-greenland",
+ "label": "Greenland",
+ "records": [
+  {
+   "name": "Nuuk",
+   "start": 1979,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Greenland",
+   "source_name": "Wikipedia: Greenland (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

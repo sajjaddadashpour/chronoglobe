@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "polity_id": "c-antigua",
+ "label": "Antigua and Barbuda",
+ "start": 1981,
+ "end": null,
+ "records": [
+  {
+   "name": "James Carlisle",
+   "title": "Governor-General of Antigua and Barbuda",
+   "start": 1993,
+   "end": 2007,
+   "article": "https://en.wikipedia.org/wiki/James_Carlisle",
+   "wikidata": "Q431167",
+   "source_url": "https://www.wikidata.org/wiki/Q602280",
+   "source_name": "Wikidata: Governor-General of Antigua and Barbuda (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-antigua"
+  },
+  {
+   "name": "Louise Lake-Tack",
+   "title": "Governor-General of Antigua and Barbuda",
+   "start": 2007,
+   "end": 2014,
+   "article": "https://en.wikipedia.org/wiki/Louise_Lake-Tack",
+   "wikidata": "Q232610",
+   "source_url": "https://www.wikidata.org/wiki/Q602280",
+   "source_name": "Wikidata: Governor-General of Antigua and Barbuda (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-antigua"
+  },
+  {
+   "name": "Rodney Williams",
+   "title": "Governor-General of Antigua and Barbuda",
+   "start": 2014,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Rodney_Williams",
+   "wikidata": "Q17566330",
+   "source_url": "https://www.wikidata.org/wiki/Q602280",
+   "source_name": "Wikidata: Governor-General of Antigua and Barbuda (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-antigua"
+  },
+  {
+   "name": "Elizabeth II",
+   "title": "Monarch of Antigua and Barbuda",
+   "start": 1981,
+   "end": 2022,
+   "article": "https://en.wikipedia.org/wiki/Elizabeth_II",
+   "wikidata": "Q9682",
+   "source_url": "https://www.wikidata.org/wiki/Q26869636",
+   "source_name": "Wikidata: monarch of Antigua and Barbuda (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-antigua"
+  },
+  {
+   "name": "Charles III",
+   "title": "Monarch of Antigua and Barbuda",
+   "start": 2022,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Charles_III",
+   "wikidata": "Q43274",
+   "source_url": "https://www.wikidata.org/wiki/Q26869636",
+   "source_name": "Wikidata: monarch of Antigua and Barbuda (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-antigua"
+  },
+  {
+   "name": "Vere Bird",
+   "title": "Prime Minister of Antigua and Barbuda",
+   "start": 1981,
+   "end": 1994,
+   "article": "https://en.wikipedia.org/wiki/Vere_Bird",
+   "wikidata": "Q561911",
+   "source_url": "https://www.wikidata.org/wiki/Q20682527",
+   "source_name": "Wikidata: Prime Minister of Antigua and Barbuda (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-antigua"
+  },
+  {
+   "name": "Lester Bird",
+   "title": "Prime Minister of Antigua and Barbuda",
+   "start": 1994,
+   "end": 2004,
+   "article": "https://en.wikipedia.org/wiki/Lester_Bird",
+   "wikidata": "Q365451",
+   "source_url": "https://www.wikidata.org/wiki/Q20682527",
+   "source_name": "Wikidata: Prime Minister of Antigua and Barbuda (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-antigua"
+  },
+  {
+   "name": "Baldwin Spencer",
+   "title": "Prime Minister of Antigua and Barbuda",
+   "start": 2004,
+   "end": 2014,
+   "article": "https://en.wikipedia.org/wiki/Baldwin_Spencer",
+   "wikidata": "Q57602",
+   "source_url": "https://www.wikidata.org/wiki/Q20682527",
+   "source_name": "Wikidata: Prime Minister of Antigua and Barbuda (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-antigua"
+  },
+  {
+   "name": "Gaston Browne",
+   "title": "Prime Minister of Antigua and Barbuda",
+   "start": 2014,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Gaston_Browne",
+   "wikidata": "Q17177542",
+   "source_url": "https://www.wikidata.org/wiki/Q20682527",
+   "source_name": "Wikidata: Prime Minister of Antigua and Barbuda (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-antigua"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-cuba-spain",
+ "label": "Captaincy General of Cuba",
+ "records": [
+  {
+   "name": "Havana",
+   "start": 1607,
+   "end": 1898,
+   "source_url": "https://en.wikipedia.org/wiki/Captaincy_General_of_Cuba",
+   "source_name": "Wikipedia: Captaincy General of Cuba (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

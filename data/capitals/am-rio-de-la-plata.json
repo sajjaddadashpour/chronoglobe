@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-rio-de-la-plata",
+ "label": "United Provinces of the Río de la Plata",
+ "records": [
+  {
+   "name": "Buenos Aires",
+   "start": 1810,
+   "end": 1831,
+   "source_url": "https://en.wikipedia.org/wiki/United_Provinces_of_the_R%C3%ADo_de_la_Plata",
+   "source_name": "Wikipedia: United Provinces of the Río de la Plata (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

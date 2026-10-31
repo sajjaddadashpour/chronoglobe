@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-costa-rica",
+ "label": "Costa Rica",
+ "records": [
+  {
+   "name": "San José",
+   "start": 1821,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Costa_Rica",
+   "source_name": "Wikipedia: Costa Rica (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

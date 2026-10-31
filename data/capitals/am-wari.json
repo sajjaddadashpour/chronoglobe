@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-wari",
+ "label": "Wari Empire",
+ "records": [
+  {
+   "name": "Huari",
+   "start": 500,
+   "end": 1000,
+   "source_url": "https://en.wikipedia.org/wiki/Wari_culture",
+   "source_name": "Wikipedia: Wari culture (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

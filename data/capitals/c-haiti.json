@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-haiti",
+ "label": "Haiti",
+ "records": [
+  {
+   "name": "Port-au-Prince",
+   "start": 1804,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Haiti",
+   "source_name": "Wikipedia: Haiti (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

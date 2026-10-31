@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-uruguay",
+ "label": "Uruguay",
+ "records": [
+  {
+   "name": "Montevideo",
+   "start": 1828,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Uruguay",
+   "source_name": "Wikipedia: Uruguay (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

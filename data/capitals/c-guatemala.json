@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-guatemala",
+ "label": "Guatemala",
+ "records": [
+  {
+   "name": "Guatemala City",
+   "start": 1821,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Guatemala",
+   "source_name": "Wikipedia: Guatemala (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

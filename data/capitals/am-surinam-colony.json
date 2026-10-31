@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-surinam-colony",
+ "label": "Surinam (Dutch colony)",
+ "records": [
+  {
+   "name": "Paramaribo",
+   "start": 1667,
+   "end": 1975,
+   "source_url": "https://en.wikipedia.org/wiki/Surinam_%28Dutch_colony%29",
+   "source_name": "Wikipedia: Surinam (Dutch colony) (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

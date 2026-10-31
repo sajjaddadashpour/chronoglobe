@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-el-salvador",
+ "label": "El Salvador",
+ "records": [
+  {
+   "name": "San Salvador",
+   "start": 1841,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/El_Salvador",
+   "source_name": "Wikipedia: El Salvador (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

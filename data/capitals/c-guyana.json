@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-guyana",
+ "label": "Guyana",
+ "records": [
+  {
+   "name": "Georgetown",
+   "start": 1966,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Guyana",
+   "source_name": "Wikipedia: Guyana (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

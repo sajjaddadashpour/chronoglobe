@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-panama",
+ "label": "Panama",
+ "records": [
+  {
+   "name": "Panama City",
+   "start": 1903,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Panama",
+   "source_name": "Wikipedia: Panama (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

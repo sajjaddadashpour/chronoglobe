@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-saint-kitts",
+ "label": "Saint Kitts and Nevis",
+ "records": [
+  {
+   "name": "Basseterre",
+   "start": 1983,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis",
+   "source_name": "Wikipedia: Saint Kitts and Nevis (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

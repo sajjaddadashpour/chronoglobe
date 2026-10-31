@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "polity_id": "c-suriname",
+ "label": "Suriname",
+ "start": 1975,
+ "end": null,
+ "records": [
+  {
+   "name": "Johan Ferrier",
+   "title": "President of Suriname",
+   "start": 1975,
+   "end": 1980,
+   "article": "https://en.wikipedia.org/wiki/Johan_Ferrier",
+   "wikidata": "Q333129",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  },
+  {
+   "name": "Henk Chin A Sen",
+   "title": "President of Suriname",
+   "start": 1980,
+   "end": 1982,
+   "article": "https://en.wikipedia.org/wiki/Henk_Chin_A_Sen",
+   "wikidata": "Q584322",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  },
+  {
+   "name": "Fred Ramdat Misier",
+   "title": "President of Suriname",
+   "start": 1982,
+   "end": 1988,
+   "article": "https://en.wikipedia.org/wiki/Fred_Ramdat_Misier",
+   "wikidata": "Q887828",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  },
+  {
+   "name": "Ramsewak Shankar",
+   "title": "President of Suriname",
+   "start": 1988,
+   "end": 1990,
+   "article": "https://en.wikipedia.org/wiki/Ramsewak_Shankar",
+   "wikidata": "Q730036",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  },
+  {
+   "name": "Johan Kraag",
+   "title": "President of Suriname",
+   "start": 1990,
+   "end": 1991,
+   "article": "https://en.wikipedia.org/wiki/Johan_Kraag",
+   "wikidata": "Q739964",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  },
+  {
+   "name": "Ronald Venetiaan",
+   "title": "President of Suriname",
+   "start": 1991,
+   "end": 1996,
+   "article": "https://en.wikipedia.org/wiki/Ronald_Venetiaan",
+   "wikidata": "Q299020",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  },
+  {
+   "name": "Jules Wijdenbosch",
+   "title": "President of Suriname",
+   "start": 1996,
+   "end": 2000,
+   "article": "https://en.wikipedia.org/wiki/Jules_Wijdenbosch",
+   "wikidata": "Q380734",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  },
+  {
+   "name": "Ronald Venetiaan",
+   "title": "President of Suriname",
+   "start": 2000,
+   "end": 2010,
+   "article": "https://en.wikipedia.org/wiki/Ronald_Venetiaan",
+   "wikidata": "Q299020",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  },
+  {
+   "name": "Desi Bouterse",
+   "title": "President of Suriname",
+   "start": 2010,
+   "end": 2020,
+   "article": "https://en.wikipedia.org/wiki/D%C3%A9si_Bouterse",
+   "wikidata": "Q57667",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  },
+  {
+   "name": "Chan Santokhi",
+   "title": "President of Suriname",
+   "start": 2020,
+   "end": 2025,
+   "article": "https://en.wikipedia.org/wiki/Chan_Santokhi",
+   "wikidata": "Q333135",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  },
+  {
+   "name": "Jennifer Geerlings-Simons",
+   "title": "President of Suriname",
+   "start": 2025,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Jennifer_Geerlings-Simons",
+   "wikidata": "Q440403",
+   "source_url": "https://www.wikidata.org/wiki/Q878254",
+   "source_name": "Wikidata: President of Suriname (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-suriname"
+  }
+ ]
+}

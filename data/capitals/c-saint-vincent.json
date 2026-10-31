@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-saint-vincent",
+ "label": "Saint Vincent and the Grenadines",
+ "records": [
+  {
+   "name": "Kingstown",
+   "start": 1979,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines",
+   "source_name": "Wikipedia: Saint Vincent and the Grenadines (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

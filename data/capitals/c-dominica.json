@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-dominica",
+ "label": "Dominica",
+ "records": [
+  {
+   "name": "Roseau",
+   "start": 1978,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Dominica",
+   "source_name": "Wikipedia: Dominica (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

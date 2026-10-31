@@ -1,0 +1,129 @@
+{
+ "schema": 1,
+ "polity_id": "c-barbados",
+ "label": "Barbados",
+ "start": 1966,
+ "end": null,
+ "records": [
+  {
+   "name": "Sandra Mason",
+   "title": "President of Barbados",
+   "start": 2021,
+   "end": 2025,
+   "article": "https://en.wikipedia.org/wiki/Sandra_Mason",
+   "wikidata": "Q9333540",
+   "source_url": "https://www.wikidata.org/wiki/Q108857904",
+   "source_name": "Wikidata: President of Barbados (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-barbados"
+  },
+  {
+   "name": "Jeffrey Bostic",
+   "title": "President of Barbados",
+   "start": 2025,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Jeffrey_Bostic",
+   "wikidata": "Q107718230",
+   "source_url": "https://www.wikidata.org/wiki/Q108857904",
+   "source_name": "Wikidata: President of Barbados (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-barbados"
+  },
+  {
+   "name": "Errol Barrow",
+   "title": "Prime Minister of Barbados",
+   "start": 1966,
+   "end": 1976,
+   "article": "https://en.wikipedia.org/wiki/Errol_Barrow",
+   "wikidata": "Q1361644",
+   "source_url": "https://www.wikidata.org/wiki/Q15921525",
+   "source_name": "Wikidata: Prime Minister of Barbados (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-barbados"
+  },
+  {
+   "name": "Tom Adams",
+   "title": "Prime Minister of Barbados",
+   "start": 1976,
+   "end": 1985,
+   "article": "https://en.wikipedia.org/wiki/Tom_Adams_(politician)",
+   "wikidata": "Q259189",
+   "source_url": "https://www.wikidata.org/wiki/Q15921525",
+   "source_name": "Wikidata: Prime Minister of Barbados (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-barbados"
+  },
+  {
+   "name": "Errol Barrow",
+   "title": "Prime Minister of Barbados",
+   "start": 1986,
+   "end": 1987,
+   "article": "https://en.wikipedia.org/wiki/Errol_Barrow",
+   "wikidata": "Q1361644",
+   "source_url": "https://www.wikidata.org/wiki/Q15921525",
+   "source_name": "Wikidata: Prime Minister of Barbados (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-barbados"
+  },
+  {
+   "name": "Lloyd Erskine Sandiford",
+   "title": "Prime Minister of Barbados",
+   "start": 1987,
+   "end": 1994,
+   "article": "https://en.wikipedia.org/wiki/Lloyd_Erskine_Sandiford",
+   "wikidata": "Q114622",
+   "source_url": "https://www.wikidata.org/wiki/Q15921525",
+   "source_name": "Wikidata: Prime Minister of Barbados (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-barbados"
+  },
+  {
+   "name": "Owen Arthur",
+   "title": "Prime Minister of Barbados",
+   "start": 1994,
+   "end": 2008,
+   "article": "https://en.wikipedia.org/wiki/Owen_Arthur",
+   "wikidata": "Q356389",
+   "source_url": "https://www.wikidata.org/wiki/Q15921525",
+   "source_name": "Wikidata: Prime Minister of Barbados (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-barbados"
+  },
+  {
+   "name": "David Thompson",
+   "title": "Prime Minister of Barbados",
+   "start": 2008,
+   "end": 2010,
+   "article": "https://en.wikipedia.org/wiki/David_Thompson_(Barbadian_politician)",
+   "wikidata": "Q310082",
+   "source_url": "https://www.wikidata.org/wiki/Q15921525",
+   "source_name": "Wikidata: Prime Minister of Barbados (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-barbados"
+  },
+  {
+   "name": "Freundel Stuart",
+   "title": "Prime Minister of Barbados",
+   "start": 2010,
+   "end": 2018,
+   "article": "https://en.wikipedia.org/wiki/Freundel_Stuart",
+   "wikidata": "Q57709",
+   "source_url": "https://www.wikidata.org/wiki/Q15921525",
+   "source_name": "Wikidata: Prime Minister of Barbados (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-barbados"
+  },
+  {
+   "name": "Mia Mottley",
+   "title": "Prime Minister of Barbados",
+   "start": 2018,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Mia_Mottley",
+   "wikidata": "Q6827147",
+   "source_url": "https://www.wikidata.org/wiki/Q15921525",
+   "source_name": "Wikidata: Prime Minister of Barbados (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-barbados"
+  }
+ ]
+}

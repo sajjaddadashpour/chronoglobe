@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-british-guiana",
+ "label": "British Guiana",
+ "records": [
+  {
+   "name": "Georgetown",
+   "start": 1814,
+   "end": 1966,
+   "source_url": "https://en.wikipedia.org/wiki/British_Guiana",
+   "source_name": "Wikipedia: British Guiana (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

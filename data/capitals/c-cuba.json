@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-cuba",
+ "label": "Cuba",
+ "records": [
+  {
+   "name": "Havana",
+   "start": 1902,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cuba",
+   "source_name": "Wikipedia: Cuba (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}
