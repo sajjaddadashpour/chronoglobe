@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "in-gajapati",
+ "label": "Gajapati Empire",
+ "start": 1434,
+ "end": 1541,
+ "records": [
+  {
+   "name": "Kapilendra Deva",
+   "title": "Gajapati",
+   "start": 1434,
+   "end": 1467,
+   "article": "https://en.wikipedia.org/wiki/Kapilendra_Deva",
+   "source_url": "https://en.wikipedia.org/wiki/Gajapati_Empire",
+   "source_name": "Wikipedia: Gajapati Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kapilendra_Deva",
+   "polity_id": "in-gajapati"
+  },
+  {
+   "name": "Purushottama Deva",
+   "title": "Gajapati",
+   "start": 1467,
+   "end": 1497,
+   "article": "https://en.wikipedia.org/wiki/Purushottama_Deva",
+   "source_url": "https://en.wikipedia.org/wiki/Gajapati_Empire",
+   "source_name": "Wikipedia: Gajapati Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Purushottama_Deva",
+   "polity_id": "in-gajapati"
+  },
+  {
+   "name": "Prataparudra Deva",
+   "title": "Gajapati",
+   "start": 1497,
+   "end": 1540,
+   "article": "https://en.wikipedia.org/wiki/Prataparudra_Deva",
+   "source_url": "https://en.wikipedia.org/wiki/Gajapati_Empire",
+   "source_name": "Wikipedia: Gajapati Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Prataparudra_Deva",
+   "polity_id": "in-gajapati"
+  }
+ ]
+}

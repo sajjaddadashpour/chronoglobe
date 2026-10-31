@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-bangladesh",
+ "label": "Bangladesh",
+ "records": [
+  {
+   "name": "Dhaka",
+   "start": 1971,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Dhaka",
+   "source_name": "Wikipedia: Dhaka",
+   "confidence": "curated-verified"
+  }
+ ]
+}

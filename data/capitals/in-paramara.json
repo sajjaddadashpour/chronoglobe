@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-paramara",
+ "label": "Paramara dynasty",
+ "records": [
+  {
+   "name": "Dhara",
+   "start": 800,
+   "end": 1305,
+   "source_url": "https://en.wikipedia.org/wiki/Paramara_dynasty",
+   "source_name": "Wikipedia: Paramara dynasty",
+   "confidence": "curated-verified"
+  }
+ ]
+}

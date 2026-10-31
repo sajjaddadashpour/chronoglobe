@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-pushyabhuti",
+ "label": "Pushyabhuti dynasty (Harsha)",
+ "start": 500,
+ "end": 647,
+ "records": [
+  {
+   "name": "Harsha",
+   "title": "Emperor",
+   "start": 606,
+   "end": 647,
+   "article": "https://en.wikipedia.org/wiki/Harsha",
+   "source_url": "https://en.wikipedia.org/wiki/Pushyabhuti_dynasty",
+   "source_name": "Wikipedia: Pushyabhuti dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Harsha",
+   "polity_id": "in-pushyabhuti"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-berar",
+ "label": "Berar Sultanate",
+ "records": [
+  {
+   "name": "Ellichpur",
+   "start": 1490,
+   "end": 1574,
+   "source_url": "https://en.wikipedia.org/wiki/Berar_Sultanate",
+   "source_name": "Wikipedia: Berar Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

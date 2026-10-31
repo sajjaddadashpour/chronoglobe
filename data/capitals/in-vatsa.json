@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-vatsa",
+ "label": "Vatsa",
+ "records": [
+  {
+   "name": "Kauśāmbī , Prayāga",
+   "start": -700,
+   "end": -300,
+   "source_url": "https://en.wikipedia.org/wiki/Vatsa",
+   "source_name": "Wikipedia: Vatsa (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

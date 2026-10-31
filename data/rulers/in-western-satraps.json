@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-western-satraps",
+ "label": "Western Satraps",
+ "start": 35,
+ "end": 415,
+ "records": [
+  {
+   "name": "Rudradaman I",
+   "title": "Satrap",
+   "start": 130,
+   "end": 150,
+   "article": "https://en.wikipedia.org/wiki/Rudradaman_I",
+   "source_url": "https://en.wikipedia.org/wiki/Western_Satraps",
+   "source_name": "Wikipedia: Western Satraps",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Rudradaman_I",
+   "polity_id": "in-western-satraps"
+  }
+ ]
+}

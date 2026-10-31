@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-bijapur",
+ "label": "Bijapur Sultanate",
+ "records": [
+  {
+   "name": "Bijapur",
+   "start": 1490,
+   "end": 1686,
+   "source_url": "https://en.wikipedia.org/wiki/Bijapur",
+   "source_name": "Wikipedia: Bijapur",
+   "confidence": "curated-verified"
+  }
+ ]
+}

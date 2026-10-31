@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-mysore",
+ "label": "Kingdom of Mysore",
+ "records": [
+  {
+   "name": "Srirangapatna",
+   "start": 1610,
+   "end": 1799,
+   "source_url": "https://en.wikipedia.org/wiki/Srirangapatna",
+   "source_name": "Wikipedia: Srirangapatna",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Mysore",
+   "start": 1799,
+   "end": 1950,
+   "source_url": "https://en.wikipedia.org/wiki/Mysore",
+   "source_name": "Wikipedia: Mysore",
+   "confidence": "curated-verified"
+  }
+ ]
+}

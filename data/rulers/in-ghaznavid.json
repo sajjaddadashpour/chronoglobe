@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-ghaznavid",
+ "label": "Ghaznavid Empire",
+ "start": 977,
+ "end": 1186,
+ "records": [
+  {
+   "name": "Sabuktigin",
+   "title": "Sultan",
+   "start": 977,
+   "end": 997,
+   "article": "https://en.wikipedia.org/wiki/Sabuktigin",
+   "source_url": "https://en.wikipedia.org/wiki/Ghaznavids",
+   "source_name": "Wikipedia: Ghaznavids",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Sabuktigin",
+   "polity_id": "in-ghaznavid"
+  },
+  {
+   "name": "Mahmud of Ghazni",
+   "title": "Sultan",
+   "start": 998,
+   "end": 1030,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_of_Ghazni",
+   "source_url": "https://en.wikipedia.org/wiki/Ghaznavids",
+   "source_name": "Wikipedia: Ghaznavids",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mahmud_of_Ghazni",
+   "polity_id": "in-ghaznavid"
+  }
+ ]
+}

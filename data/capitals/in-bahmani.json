@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-bahmani",
+ "label": "Bahmani Sultanate",
+ "records": [
+  {
+   "name": "Gulbarga",
+   "start": 1347,
+   "end": 1425,
+   "source_url": "https://en.wikipedia.org/wiki/Kalaburagi",
+   "source_name": "Wikipedia: Kalaburagi",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Bidar",
+   "start": 1425,
+   "end": 1527,
+   "source_url": "https://en.wikipedia.org/wiki/Bahmani_Sultanate",
+   "source_name": "Wikipedia: Bahmani Sultanate",
+   "confidence": "curated-verified"
+  }
+ ]
+}

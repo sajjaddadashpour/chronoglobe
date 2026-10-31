@@ -8,16 +8,16 @@
    "start": 1858,
    "end": 1911,
    "source_url": "https://en.wikipedia.org/wiki/British_Raj",
-   "source_name": "Wikipedia: British Raj (infobox)",
-   "confidence": "parsed-infobox"
+   "source_name": "Wikipedia: British Raj",
+   "confidence": "curated-verified"
   },
   {
    "name": "New Delhi",
    "start": 1911,
    "end": 1947,
-   "source_url": "https://en.wikipedia.org/wiki/British_Raj",
-   "source_name": "Wikipedia: British Raj (infobox)",
-   "confidence": "parsed-infobox"
+   "source_url": "https://en.wikipedia.org/wiki/New_Delhi",
+   "source_name": "Wikipedia: New Delhi",
+   "confidence": "curated-verified"
   }
  ]
 }

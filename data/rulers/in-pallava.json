@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "in-pallava",
+ "label": "Pallava dynasty",
+ "start": 275,
+ "end": 897,
+ "records": [
+  {
+   "name": "Mahendravarman I",
+   "title": "Pallava king",
+   "start": 600,
+   "end": 630,
+   "article": "https://en.wikipedia.org/wiki/Mahendravarman_I",
+   "source_url": "https://en.wikipedia.org/wiki/Pallava_dynasty",
+   "source_name": "Wikipedia: Pallava dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mahendravarman_I",
+   "polity_id": "in-pallava"
+  },
+  {
+   "name": "Narasimhavarman I",
+   "title": "Pallava king",
+   "start": 630,
+   "end": 668,
+   "article": "https://en.wikipedia.org/wiki/Narasimhavarman_I",
+   "source_url": "https://en.wikipedia.org/wiki/Pallava_dynasty",
+   "source_name": "Wikipedia: Pallava dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Narasimhavarman_I",
+   "polity_id": "in-pallava"
+  },
+  {
+   "name": "Nandivarman II",
+   "title": "Pallava king",
+   "start": 731,
+   "end": 795,
+   "article": "https://en.wikipedia.org/wiki/Nandivarman_II",
+   "source_url": "https://en.wikipedia.org/wiki/Pallava_dynasty",
+   "source_name": "Wikipedia: Pallava dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Nandivarman_II",
+   "polity_id": "in-pallava"
+  }
+ ]
+}

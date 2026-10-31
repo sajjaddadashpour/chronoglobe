@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-shunga",
+ "label": "Shunga Empire",
+ "records": [
+  {
+   "name": "Pataliputra",
+   "start": -185,
+   "end": -73,
+   "source_url": "https://en.wikipedia.org/wiki/Pataliputra",
+   "source_name": "Wikipedia: Pataliputra",
+   "confidence": "curated-verified"
+  }
+ ]
+}

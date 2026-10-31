@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-satavahana",
+ "label": "Satavahana dynasty",
+ "start": -100,
+ "end": 225,
+ "records": [
+  {
+   "name": "Gautamiputra Satakarni",
+   "title": "Satavahana king",
+   "start": 106,
+   "end": 130,
+   "article": "https://en.wikipedia.org/wiki/Gautamiputra_Satakarni",
+   "source_url": "https://en.wikipedia.org/wiki/Satavahana_dynasty",
+   "source_name": "Wikipedia: Satavahana dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Gautamiputra_Satakarni",
+   "polity_id": "in-satavahana"
+  }
+ ]
+}

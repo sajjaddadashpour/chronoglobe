@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "in-chaulukya",
+ "label": "Chaulukya dynasty (Solanki)",
+ "start": 940,
+ "end": 1244,
+ "records": [
+  {
+   "name": "Mularaja",
+   "title": "Chaulukya king",
+   "start": 941,
+   "end": 996,
+   "article": "https://en.wikipedia.org/wiki/Mularaja",
+   "source_url": "https://en.wikipedia.org/wiki/Chaulukya_dynasty",
+   "source_name": "Wikipedia: Chaulukya dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mularaja",
+   "polity_id": "in-chaulukya"
+  },
+  {
+   "name": "Jayasimha Siddharaja",
+   "title": "Chaulukya king",
+   "start": 1092,
+   "end": 1142,
+   "article": "https://en.wikipedia.org/wiki/Jayasimha_Siddharaja",
+   "source_url": "https://en.wikipedia.org/wiki/Chaulukya_dynasty",
+   "source_name": "Wikipedia: Chaulukya dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Jayasimha_Siddharaja",
+   "polity_id": "in-chaulukya"
+  },
+  {
+   "name": "Kumarapala",
+   "title": "Chaulukya king",
+   "start": 1143,
+   "end": 1172,
+   "article": "https://en.wikipedia.org/wiki/Kumarapala_%28Chaulukya_dynasty%29",
+   "source_url": "https://en.wikipedia.org/wiki/Chaulukya_dynasty",
+   "source_name": "Wikipedia: Chaulukya dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kumarapala_%28Chaulukya_dynasty%29",
+   "polity_id": "in-chaulukya"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-pandya",
+ "label": "Pandya dynasty",
+ "records": [
+  {
+   "name": "Madurai",
+   "start": -300,
+   "end": 1345,
+   "source_url": "https://en.wikipedia.org/wiki/Madurai",
+   "source_name": "Wikipedia: Madurai",
+   "confidence": "curated-verified"
+  }
+ ]
+}

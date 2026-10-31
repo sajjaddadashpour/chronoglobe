@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-gauda",
+ "label": "Gauda Kingdom (Shashanka)",
+ "records": [
+  {
+   "name": "Karnasuvarna",
+   "start": 590,
+   "end": 626,
+   "source_url": "https://en.wikipedia.org/wiki/Gauda_Kingdom",
+   "source_name": "Wikipedia: Gauda Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

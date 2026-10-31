@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-pushyabhuti",
+ "label": "Pushyabhuti dynasty (Harsha)",
+ "records": [
+  {
+   "name": "Thanesar",
+   "start": 500,
+   "end": 606,
+   "source_url": "https://en.wikipedia.org/wiki/Thanesar",
+   "source_name": "Wikipedia: Thanesar",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Kannauj",
+   "start": 606,
+   "end": 647,
+   "source_url": "https://en.wikipedia.org/wiki/Kannauj",
+   "source_name": "Wikipedia: Kannauj",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "polity_id": "in-bengal-sultanate",
+ "label": "Bengal Sultanate",
+ "records": [
+  {
+   "name": "Pandua",
+   "start": 1352,
+   "end": 1390,
+   "source_url": "https://en.wikipedia.org/wiki/Bengal_Sultanate",
+   "source_name": "Wikipedia: Bengal Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Pandua",
+   "start": 1410,
+   "end": 1433,
+   "source_url": "https://en.wikipedia.org/wiki/Bengal_Sultanate",
+   "source_name": "Wikipedia: Bengal Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Sonargaon",
+   "start": 1390,
+   "end": 1410,
+   "source_url": "https://en.wikipedia.org/wiki/Bengal_Sultanate",
+   "source_name": "Wikipedia: Bengal Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Gaur",
+   "start": 1433,
+   "end": 1565,
+   "source_url": "https://en.wikipedia.org/wiki/Bengal_Sultanate",
+   "source_name": "Wikipedia: Bengal Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Tanda",
+   "start": 1565,
+   "end": 1576,
+   "source_url": "https://en.wikipedia.org/wiki/Bengal_Sultanate",
+   "source_name": "Wikipedia: Bengal Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

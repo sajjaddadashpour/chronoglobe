@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-carnatic",
+ "label": "Carnatic Sultanate (Nawabs of Arcot)",
+ "records": [
+  {
+   "name": "Arcot",
+   "start": 1692,
+   "end": 1768,
+   "source_url": "https://en.wikipedia.org/wiki/Carnatic_Sultanate",
+   "source_name": "Wikipedia: Carnatic Sultanate",
+   "confidence": "curated-verified"
+  }
+ ]
+}

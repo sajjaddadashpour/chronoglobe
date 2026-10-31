@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-western-ganga",
+ "label": "Western Ganga dynasty",
+ "records": [
+  {
+   "name": "Kolar Talakad Channapatna Manne",
+   "start": 350,
+   "end": 1000,
+   "source_url": "https://en.wikipedia.org/wiki/Western_Ganga_dynasty",
+   "source_name": "Wikipedia: Western Ganga dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

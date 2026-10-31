@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-sindh-brahmin",
+ "label": "Brahmin dynasty of Sindh",
+ "records": [
+  {
+   "name": "Aror",
+   "start": 632,
+   "end": 712,
+   "source_url": "https://en.wikipedia.org/wiki/Brahmin_dynasty_of_Sindh",
+   "source_name": "Wikipedia: Brahmin dynasty of Sindh",
+   "confidence": "curated-verified"
+  }
+ ]
+}

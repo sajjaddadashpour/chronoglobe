@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-vishnukundina",
+ "label": "Vishnukundina dynasty",
+ "records": [
+  {
+   "name": "Denduluru Amaravati",
+   "start": 420,
+   "end": 624,
+   "source_url": "https://en.wikipedia.org/wiki/Vishnukundina_dynasty",
+   "source_name": "Wikipedia: Vishnukundina dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

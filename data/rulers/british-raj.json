@@ -217,18 +217,6 @@
    "polity_id": "british-raj"
   },
   {
-   "name": "Q12451642",
-   "title": "Viceroy",
-   "start": 1904,
-   "end": 1905,
-   "article": "https://www.wikidata.org/wiki/Q12451642",
-   "wikidata": "Q12451642",
-   "source_url": "https://www.wikidata.org/wiki/Q641589",
-   "source_name": "Wikidata: Governor-General of India (P39 position held)",
-   "confidence": "structured",
-   "polity_id": "british-raj"
-  },
-  {
    "name": "Gilbert Elliot-Murray-Kynynmound, 4th Earl of Minto",
    "title": "Viceroy",
    "start": 1905,

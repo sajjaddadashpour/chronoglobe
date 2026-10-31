@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-sindh-brahmin",
+ "label": "Brahmin dynasty of Sindh",
+ "start": 632,
+ "end": 712,
+ "records": [
+  {
+   "name": "Raja Dahir",
+   "title": "King of Sindh",
+   "start": 695,
+   "end": 712,
+   "article": "https://en.wikipedia.org/wiki/Raja_Dahir",
+   "source_url": "https://en.wikipedia.org/wiki/Brahmin_dynasty_of_Sindh",
+   "source_name": "Wikipedia: Brahmin dynasty of Sindh",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Raja_Dahir",
+   "polity_id": "in-sindh-brahmin"
+  }
+ ]
+}

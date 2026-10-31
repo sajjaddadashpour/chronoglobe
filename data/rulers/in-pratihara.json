@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "in-pratihara",
+ "label": "Gurjara-Pratihara dynasty",
+ "start": 730,
+ "end": 1036,
+ "records": [
+  {
+   "name": "Nagabhata I",
+   "title": "Pratihara king",
+   "start": 730,
+   "end": 760,
+   "article": "https://en.wikipedia.org/wiki/Nagabhata_I",
+   "source_url": "https://en.wikipedia.org/wiki/Gurjara-Pratihara_dynasty",
+   "source_name": "Wikipedia: Gurjara-Pratihara dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Nagabhata_I",
+   "polity_id": "in-pratihara"
+  },
+  {
+   "name": "Mihira Bhoja",
+   "title": "Pratihara king",
+   "start": 836,
+   "end": 885,
+   "article": "https://en.wikipedia.org/wiki/Mihira_Bhoja",
+   "source_url": "https://en.wikipedia.org/wiki/Gurjara-Pratihara_dynasty",
+   "source_name": "Wikipedia: Gurjara-Pratihara dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mihira_Bhoja",
+   "polity_id": "in-pratihara"
+  },
+  {
+   "name": "Mahendrapala I",
+   "title": "Pratihara king",
+   "start": 885,
+   "end": 910,
+   "article": "https://en.wikipedia.org/wiki/Mahendrapala_I",
+   "source_url": "https://en.wikipedia.org/wiki/Gurjara-Pratihara_dynasty",
+   "source_name": "Wikipedia: Gurjara-Pratihara dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mahendrapala_I",
+   "polity_id": "in-pratihara"
+  }
+ ]
+}

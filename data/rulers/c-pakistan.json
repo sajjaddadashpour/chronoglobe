@@ -390,24 +390,24 @@
    "polity_id": "c-pakistan"
   },
   {
-   "name": "Shujaat Hussain",
-   "title": "Prime Minister of Pakistan",
-   "start": 2004,
-   "end": 2004,
-   "article": "https://en.wikipedia.org/wiki/Shujaat_Hussain",
-   "wikidata": "Q2265796",
-   "source_url": "https://www.wikidata.org/wiki/Q735575",
-   "source_name": "Wikidata: Prime Minister of Pakistan (P39 position held)",
-   "confidence": "structured",
-   "polity_id": "c-pakistan"
-  },
-  {
    "name": "Shaukat Aziz",
    "title": "Prime Minister of Pakistan",
    "start": 2004,
    "end": 2007,
    "article": "https://en.wikipedia.org/wiki/Shaukat_Aziz",
    "wikidata": "Q223555",
+   "source_url": "https://www.wikidata.org/wiki/Q735575",
+   "source_name": "Wikidata: Prime Minister of Pakistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-pakistan"
+  },
+  {
+   "name": "Shujaat Hussain",
+   "title": "Prime Minister of Pakistan",
+   "start": 2004,
+   "end": 2004,
+   "article": "https://en.wikipedia.org/wiki/Shujaat_Hussain",
+   "wikidata": "Q2265796",
    "source_url": "https://www.wikidata.org/wiki/Q735575",
    "source_name": "Wikidata: Prime Minister of Pakistan (P39 position held)",
    "confidence": "structured",
@@ -462,7 +462,7 @@
    "polity_id": "c-pakistan"
   },
   {
-   "name": "Q155164",
+   "name": "Imran Khan",
    "title": "Prime Minister of Pakistan",
    "start": 2018,
    "end": 2022,

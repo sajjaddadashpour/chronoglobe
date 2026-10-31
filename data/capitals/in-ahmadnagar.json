@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-ahmadnagar",
+ "label": "Ahmadnagar Sultanate",
+ "records": [
+  {
+   "name": "Ahmadnagar",
+   "start": 1490,
+   "end": 1636,
+   "source_url": "https://en.wikipedia.org/wiki/Ahmednagar",
+   "source_name": "Wikipedia: Ahmednagar",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-vakataka",
+ "label": "Vakataka dynasty",
+ "records": [
+  {
+   "name": "Vatsagulma",
+   "start": 250,
+   "end": 500,
+   "source_url": "https://en.wikipedia.org/wiki/Vakataka_dynasty",
+   "source_name": "Wikipedia: Vakataka dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

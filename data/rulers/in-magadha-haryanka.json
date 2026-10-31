@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-magadha-haryanka",
+ "label": "Magadha (Haryanka dynasty)",
+ "start": -544,
+ "end": -413,
+ "records": [
+  {
+   "name": "Bimbisara",
+   "title": "King of Magadha",
+   "start": -544,
+   "end": -492,
+   "article": "https://en.wikipedia.org/wiki/Bimbisara",
+   "source_url": "https://en.wikipedia.org/wiki/Haryanka_dynasty",
+   "source_name": "Wikipedia: Haryanka dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Bimbisara",
+   "polity_id": "in-magadha-haryanka"
+  },
+  {
+   "name": "Ajatashatru",
+   "title": "King of Magadha",
+   "start": -492,
+   "end": -460,
+   "article": "https://en.wikipedia.org/wiki/Ajatashatru",
+   "source_url": "https://en.wikipedia.org/wiki/Haryanka_dynasty",
+   "source_name": "Wikipedia: Haryanka dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ajatashatru",
+   "polity_id": "in-magadha-haryanka"
+  }
+ ]
+}

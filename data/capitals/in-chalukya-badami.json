@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-chalukya-badami",
+ "label": "Chalukya dynasty (Badami)",
+ "records": [
+  {
+   "name": "Vatapi (Badami)",
+   "start": 543,
+   "end": 753,
+   "source_url": "https://en.wikipedia.org/wiki/Badami",
+   "source_name": "Wikipedia: Badami",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-avanti",
+ "label": "Avanti",
+ "records": [
+  {
+   "name": "Ujjayini",
+   "start": -700,
+   "end": -300,
+   "source_url": "https://en.wikipedia.org/wiki/Avanti_%28India%29",
+   "source_name": "Wikipedia: Avanti (India) (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

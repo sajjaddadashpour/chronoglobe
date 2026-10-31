@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-chahamana",
+ "label": "Chahamanas of Shakambhari",
+ "start": 551,
+ "end": 1194,
+ "records": [
+  {
+   "name": "Prithviraj Chauhan",
+   "title": "King",
+   "start": 1178,
+   "end": 1192,
+   "article": "https://en.wikipedia.org/wiki/Prithviraj_Chauhan",
+   "source_url": "https://en.wikipedia.org/wiki/Chahamanas_of_Shakambhari",
+   "source_name": "Wikipedia: Chahamanas of Shakambhari",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Prithviraj_Chauhan",
+   "polity_id": "in-chahamana"
+  }
+ ]
+}

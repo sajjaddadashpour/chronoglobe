@@ -1048,7 +1048,40 @@
      "title": "Emperor"
     }
    ],
-   "article": "Mughal_Empire"
+   "article": "Mughal_Empire",
+   "capitals_manual": [
+    {
+     "name": "Agra",
+     "start": 1526,
+     "end": 1571,
+     "page": "Agra"
+    },
+    {
+     "name": "Fatehpur Sikri",
+     "start": 1571,
+     "end": 1585,
+     "page": "Fatehpur_Sikri"
+    },
+    {
+     "name": "Lahore",
+     "start": 1586,
+     "end": 1598,
+     "page": "Lahore"
+    },
+    {
+     "name": "Agra",
+     "start": 1598,
+     "end": 1648,
+     "page": "Mughal_Empire"
+    },
+    {
+     "name": "Shahjahanabad (Delhi)",
+     "start": 1648,
+     "end": 1857,
+     "page": "Shahjahanabad"
+    }
+   ],
+   "context": "south-asia"
   },
   {
    "id": "british-raj",
@@ -1068,7 +1101,22 @@
      "title": "Viceroy"
     }
    ],
-   "article": "British_Raj"
+   "article": "British_Raj",
+   "capitals_manual": [
+    {
+     "name": "Calcutta",
+     "start": 1858,
+     "end": 1911,
+     "page": "British_Raj"
+    },
+    {
+     "name": "New Delhi",
+     "start": 1911,
+     "end": 1947,
+     "page": "New_Delhi"
+    }
+   ],
+   "context": "south-asia"
   },
   {
    "id": "india",
@@ -1087,7 +1135,8 @@
      "title": "President"
     }
    ],
-   "article": "India"
+   "article": "India",
+   "context": "south-asia"
   },
   {
    "id": "new-spain",
@@ -1829,7 +1878,8 @@
      "end": null,
      "page": "Islamabad"
     }
-   ]
+   ],
+   "context": "south-asia"
   },
   {
    "id": "c-nigeria",
@@ -3320,7 +3370,8 @@
      "section": ".",
      "title": "Chhatrapati"
     }
-   ]
+   ],
+   "context": "south-asia"
   },
   {
    "id": "denmark-monarchy",
@@ -7689,6 +7740,2733 @@
    ],
    "government": "Aden was taken by Britain in 1839 and governed from British India until 1937, when it became the Crown colony of Aden; the hinterland sheikhdoms formed the Aden Protectorate. Independent as South Yemen in 1967.",
    "sources": []
+  },
+  {
+   "id": "in-indus",
+   "label": "Indus Valley Civilisation",
+   "start": -3300,
+   "end": -1300,
+   "article": "Indus_Valley_Civilisation",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-vedic",
+   "label": "Vedic period",
+   "start": -1500,
+   "end": -500,
+   "article": "Vedic_period",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-magadha-haryanka",
+   "label": "Magadha (Haryanka dynasty)",
+   "start": -544,
+   "end": -413,
+   "article": "Haryanka_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Magadha",
+     "records": [
+      {
+       "name": "Bimbisara",
+       "page": "Bimbisara",
+       "start": -544,
+       "end": -492,
+       "title": "King of Magadha",
+       "verify": "Haryanka_dynasty",
+       "verify_also": "Bimbisara"
+      },
+      {
+       "name": "Ajatashatru",
+       "page": "Ajatashatru",
+       "start": -492,
+       "end": -460,
+       "title": "King of Magadha",
+       "verify": "Haryanka_dynasty",
+       "verify_also": "Ajatashatru"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Rajagriha",
+     "start": -544,
+     "end": -460,
+     "page": "Haryanka_dynasty"
+    },
+    {
+     "name": "Pataliputra",
+     "start": -460,
+     "end": -413,
+     "page": "Pataliputra"
+    }
+   ]
+  },
+  {
+   "id": "in-magadha-shishunaga",
+   "label": "Magadha (Shishunaga dynasty)",
+   "start": -413,
+   "end": -345,
+   "article": "Shaishunaga_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Magadha",
+     "records": [
+      {
+       "name": "Shishunaga",
+       "page": "Shishunaga",
+       "start": -413,
+       "end": -395,
+       "title": "King of Magadha",
+       "verify": "Shaishunaga_dynasty",
+       "verify_also": "Shishunaga"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-nanda",
+   "label": "Nanda Empire",
+   "start": -345,
+   "end": -322,
+   "article": "Nanda_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Magadha",
+     "records": [
+      {
+       "name": "Mahapadma Nanda",
+       "page": "Mahapadma_Nanda",
+       "start": -345,
+       "end": -329,
+       "title": "King of Magadha",
+       "verify": "Nanda_Empire",
+       "verify_also": "Mahapadma_Nanda"
+      },
+      {
+       "name": "Dhana Nanda",
+       "page": "Dhana_Nanda",
+       "start": -329,
+       "end": -322,
+       "title": "King of Magadha",
+       "verify": "Nanda_Empire",
+       "verify_also": "Dhana_Nanda"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Pataliputra",
+     "start": -345,
+     "end": -322,
+     "page": "Pataliputra"
+    }
+   ]
+  },
+  {
+   "id": "in-kosala",
+   "label": "Kosala",
+   "start": -700,
+   "end": -345,
+   "article": "Kosala_kingdom",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-kasi",
+   "label": "Kashi (Kasi)",
+   "start": -700,
+   "end": -450,
+   "article": "Kashi_Kingdom",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-kuru",
+   "label": "Kuru",
+   "start": -1200,
+   "end": -345,
+   "article": "Kuru_kingdom",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-panchala",
+   "label": "Panchala",
+   "start": -1100,
+   "end": -350,
+   "article": "Panchala",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-avanti",
+   "label": "Avanti",
+   "start": -700,
+   "end": -300,
+   "article": "Avanti_(India)",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-vatsa",
+   "label": "Vatsa",
+   "start": -700,
+   "end": -300,
+   "article": "Vatsa",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-malla",
+   "label": "Malla (Mahajanapada)",
+   "start": -600,
+   "end": -300,
+   "article": "Malla_(tribe)",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-surasena",
+   "label": "Shurasena",
+   "start": -700,
+   "end": -300,
+   "article": "Shurasena",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-gandhara",
+   "label": "Gandhara",
+   "start": -1500,
+   "end": -330,
+   "article": "Gandhara",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-maurya",
+   "label": "Maurya Empire",
+   "start": -322,
+   "end": -185,
+   "article": "Maurya_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Mauryan emperor",
+     "records": [
+      {
+       "name": "Chandragupta Maurya",
+       "page": "Chandragupta_Maurya",
+       "start": -322,
+       "end": -297,
+       "title": "Mauryan emperor",
+       "verify": "Maurya_Empire",
+       "verify_also": "Chandragupta_Maurya"
+      },
+      {
+       "name": "Bindusara",
+       "page": "Bindusara",
+       "start": -297,
+       "end": -273,
+       "title": "Mauryan emperor",
+       "verify": "Maurya_Empire",
+       "verify_also": "Bindusara"
+      },
+      {
+       "name": "Ashoka",
+       "page": "Ashoka",
+       "start": -268,
+       "end": -232,
+       "title": "Mauryan emperor",
+       "verify": "Maurya_Empire",
+       "verify_also": "Ashoka"
+      },
+      {
+       "name": "Dasharatha",
+       "page": "Dasharatha_Maurya",
+       "start": -232,
+       "end": -224,
+       "title": "Mauryan emperor",
+       "verify": "Maurya_Empire",
+       "verify_also": "Dasharatha_Maurya"
+      },
+      {
+       "name": "Samprati",
+       "page": "Samprati",
+       "start": -224,
+       "end": -215,
+       "title": "Mauryan emperor",
+       "verify": "Maurya_Empire",
+       "verify_also": "Samprati"
+      },
+      {
+       "name": "Brihadratha",
+       "page": "Brihadratha_Maurya",
+       "start": -187,
+       "end": -185,
+       "title": "Mauryan emperor",
+       "verify": "Maurya_Empire",
+       "verify_also": "Brihadratha_Maurya"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Pataliputra",
+     "start": -322,
+     "end": -185,
+     "page": "Pataliputra"
+    }
+   ]
+  },
+  {
+   "id": "in-shunga",
+   "label": "Shunga Empire",
+   "start": -185,
+   "end": -73,
+   "article": "Shunga_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Shunga emperor",
+     "records": [
+      {
+       "name": "Pushyamitra Shunga",
+       "page": "Pushyamitra_Shunga",
+       "start": -185,
+       "end": -149,
+       "title": "Shunga emperor",
+       "verify": "Shunga_Empire",
+       "verify_also": "Pushyamitra_Shunga"
+      },
+      {
+       "name": "Agnimitra",
+       "page": "Agnimitra",
+       "start": -149,
+       "end": -141,
+       "title": "Shunga emperor",
+       "verify": "Shunga_Empire",
+       "verify_also": "Agnimitra"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Pataliputra",
+     "start": -185,
+     "end": -73,
+     "page": "Pataliputra"
+    }
+   ]
+  },
+  {
+   "id": "in-kushan",
+   "label": "Kushan Empire",
+   "start": 30,
+   "end": 375,
+   "article": "Kushan_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Kushan emperor",
+     "records": [
+      {
+       "name": "Kujula Kadphises",
+       "page": "Kujula_Kadphises",
+       "start": 30,
+       "end": 80,
+       "title": "Kushan emperor",
+       "verify": "Kushan_Empire",
+       "verify_also": "Kujula_Kadphises"
+      },
+      {
+       "name": "Kanishka I",
+       "page": "Kanishka",
+       "start": 127,
+       "end": 150,
+       "title": "Kushan emperor",
+       "verify": "Kushan_Empire",
+       "verify_also": "Kanishka"
+      },
+      {
+       "name": "Huvishka",
+       "page": "Huvishka",
+       "start": 150,
+       "end": 190,
+       "title": "Kushan emperor",
+       "verify": "Kushan_Empire",
+       "verify_also": "Huvishka"
+      },
+      {
+       "name": "Vasudeva I",
+       "page": "Vasudeva_I",
+       "start": 190,
+       "end": 230,
+       "title": "Kushan emperor",
+       "verify": "Kushan_Empire",
+       "verify_also": "Vasudeva_I"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-satavahana",
+   "label": "Satavahana dynasty",
+   "start": -100,
+   "end": 225,
+   "article": "Satavahana_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Satavahana king",
+     "records": [
+      {
+       "name": "Gautamiputra Satakarni",
+       "page": "Gautamiputra_Satakarni",
+       "start": 106,
+       "end": 130,
+       "title": "Satavahana king",
+       "verify": "Satavahana_dynasty",
+       "verify_also": "Gautamiputra_Satakarni"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-western-satraps",
+   "label": "Western Satraps",
+   "start": 35,
+   "end": 415,
+   "article": "Western_Satraps",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Satrap",
+     "records": [
+      {
+       "name": "Rudradaman I",
+       "page": "Rudradaman_I",
+       "start": 130,
+       "end": 150,
+       "title": "Satrap",
+       "verify": "Western_Satraps",
+       "verify_also": "Rudradaman_I"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-indo-parthian",
+   "label": "Indo-Parthian Kingdom",
+   "start": 19,
+   "end": 226,
+   "article": "Indo-Parthian_Kingdom",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King",
+     "records": [
+      {
+       "name": "Gondophares I",
+       "page": "Gondophares",
+       "start": 19,
+       "end": 46,
+       "title": "King",
+       "verify": "Indo-Parthian_Kingdom",
+       "verify_also": "Gondophares"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-kalinga-mahameghavahana",
+   "label": "Kalinga (Mahameghavahana)",
+   "start": -250,
+   "end": 350,
+   "article": "Mahameghavahana_dynasty",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-gupta",
+   "label": "Gupta Empire",
+   "start": 240,
+   "end": 550,
+   "article": "Gupta_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Gupta emperor",
+     "records": [
+      {
+       "name": "Chandragupta I",
+       "page": "Chandragupta_I",
+       "start": 319,
+       "end": 335,
+       "title": "Gupta emperor",
+       "verify": "Gupta_Empire",
+       "verify_also": "Chandragupta_I"
+      },
+      {
+       "name": "Samudragupta",
+       "page": "Samudragupta",
+       "start": 335,
+       "end": 375,
+       "title": "Gupta emperor",
+       "verify": "Gupta_Empire",
+       "verify_also": "Samudragupta"
+      },
+      {
+       "name": "Chandragupta II",
+       "page": "Chandragupta_II",
+       "start": 375,
+       "end": 415,
+       "title": "Gupta emperor",
+       "verify": "Gupta_Empire",
+       "verify_also": "Chandragupta_II"
+      },
+      {
+       "name": "Kumaragupta I",
+       "page": "Kumaragupta_I",
+       "start": 415,
+       "end": 455,
+       "title": "Gupta emperor",
+       "verify": "Gupta_Empire",
+       "verify_also": "Kumaragupta_I"
+      },
+      {
+       "name": "Skandagupta",
+       "page": "Skandagupta",
+       "start": 455,
+       "end": 467,
+       "title": "Gupta emperor",
+       "verify": "Gupta_Empire",
+       "verify_also": "Skandagupta"
+      },
+      {
+       "name": "Budhagupta",
+       "page": "Budhagupta",
+       "start": 476,
+       "end": 495,
+       "title": "Gupta emperor",
+       "verify": "Gupta_Empire",
+       "verify_also": "Budhagupta"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Pataliputra",
+     "start": 240,
+     "end": 550,
+     "page": "Gupta_Empire"
+    }
+   ],
+   "capital_articles": []
+  },
+  {
+   "id": "in-vakataka",
+   "label": "Vakataka dynasty",
+   "start": 250,
+   "end": 500,
+   "article": "Vakataka_dynasty",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-pallava",
+   "label": "Pallava dynasty",
+   "start": 275,
+   "end": 897,
+   "article": "Pallava_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Pallava king",
+     "records": [
+      {
+       "name": "Mahendravarman I",
+       "page": "Mahendravarman_I",
+       "start": 600,
+       "end": 630,
+       "title": "Pallava king",
+       "verify": "Pallava_dynasty",
+       "verify_also": "Mahendravarman_I"
+      },
+      {
+       "name": "Narasimhavarman I",
+       "page": "Narasimhavarman_I",
+       "start": 630,
+       "end": 668,
+       "title": "Pallava king",
+       "verify": "Pallava_dynasty",
+       "verify_also": "Narasimhavarman_I"
+      },
+      {
+       "name": "Narasimhavarman II (Rajasimha)",
+       "page": "Narasimhavarman_II",
+       "start": 690,
+       "end": 728,
+       "title": "Pallava king",
+       "verify": "Pallava_dynasty",
+       "verify_also": "Narasimhavarman_II"
+      },
+      {
+       "name": "Nandivarman II",
+       "page": "Nandivarman_II",
+       "start": 731,
+       "end": 795,
+       "title": "Pallava king",
+       "verify": "Pallava_dynasty",
+       "verify_also": "Nandivarman_II"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Kanchipuram",
+     "start": 275,
+     "end": 897,
+     "page": "Kanchipuram"
+    }
+   ]
+  },
+  {
+   "id": "in-chalukya-badami",
+   "label": "Chalukya dynasty (Badami)",
+   "start": 543,
+   "end": 753,
+   "article": "Chalukya_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Chalukya king",
+     "records": [
+      {
+       "name": "Pulakeshin I",
+       "page": "Pulakeshin_I",
+       "start": 543,
+       "end": 566,
+       "title": "Chalukya king",
+       "verify": "Chalukya_dynasty",
+       "verify_also": "Pulakeshin_I"
+      },
+      {
+       "name": "Kirtivarman I",
+       "page": "Kirtivarman_I",
+       "start": 566,
+       "end": 597,
+       "title": "Chalukya king",
+       "verify": "Chalukya_dynasty",
+       "verify_also": "Kirtivarman_I"
+      },
+      {
+       "name": "Pulakeshin II",
+       "page": "Pulakeshin_II",
+       "start": 610,
+       "end": 642,
+       "title": "Chalukya king",
+       "verify": "Chalukya_dynasty",
+       "verify_also": "Pulakeshin_II"
+      },
+      {
+       "name": "Vikramaditya I",
+       "page": "Vikramaditya_I",
+       "start": 655,
+       "end": 680,
+       "title": "Chalukya king",
+       "verify": "Chalukya_dynasty",
+       "verify_also": "Vikramaditya_I"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Vatapi (Badami)",
+     "start": 543,
+     "end": 753,
+     "page": "Badami"
+    }
+   ]
+  },
+  {
+   "id": "in-western-chalukya",
+   "label": "Western Chalukya Empire",
+   "start": 973,
+   "end": 1189,
+   "article": "Western_Chalukya_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Western Chalukya king",
+     "records": [
+      {
+       "name": "Tailapa II",
+       "page": "Tailapa_II",
+       "start": 973,
+       "end": 997,
+       "title": "Western Chalukya king",
+       "verify": "Western_Chalukya_Empire",
+       "verify_also": "Tailapa_II"
+      },
+      {
+       "name": "Someshvara I",
+       "page": "Someshvara_I",
+       "start": 1042,
+       "end": 1068,
+       "title": "Western Chalukya king",
+       "verify": "Western_Chalukya_Empire",
+       "verify_also": "Someshvara_I"
+      },
+      {
+       "name": "Vikramaditya VI",
+       "page": "Vikramaditya_VI",
+       "start": 1076,
+       "end": 1126,
+       "title": "Western Chalukya king",
+       "verify": "Western_Chalukya_Empire",
+       "verify_also": "Vikramaditya_VI"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-chola-early",
+   "label": "Early Cholas",
+   "start": -300,
+   "end": 300,
+   "article": "Early_Cholas",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-chola",
+   "label": "Chola Empire",
+   "start": 848,
+   "end": 1279,
+   "article": "Chola_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Chola emperor",
+     "records": [
+      {
+       "name": "Vijayalaya Chola",
+       "page": "Vijayalaya_Chola",
+       "start": 848,
+       "end": 871,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Vijayalaya_Chola"
+      },
+      {
+       "name": "Aditya I",
+       "page": "Aditya_I",
+       "start": 871,
+       "end": 907,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Aditya_I"
+      },
+      {
+       "name": "Parantaka I",
+       "page": "Parantaka_I",
+       "start": 907,
+       "end": 955,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Parantaka_I"
+      },
+      {
+       "name": "Rajaraja I",
+       "page": "Rajaraja_I",
+       "start": 985,
+       "end": 1014,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Rajaraja_I"
+      },
+      {
+       "name": "Rajendra I",
+       "page": "Rajendra_I",
+       "start": 1014,
+       "end": 1044,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Rajendra_I"
+      },
+      {
+       "name": "Rajadhiraja I",
+       "page": "Rajadhiraja_Chola",
+       "start": 1044,
+       "end": 1054,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Rajadhiraja_Chola"
+      },
+      {
+       "name": "Rajendra II",
+       "page": "Rajendra_Chola_II",
+       "start": 1054,
+       "end": 1063,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Rajendra_Chola_II"
+      },
+      {
+       "name": "Virarajendra",
+       "page": "Virarajendra_Chola",
+       "start": 1063,
+       "end": 1070,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Virarajendra_Chola"
+      },
+      {
+       "name": "Kulothunga I",
+       "page": "Kulothunga_I",
+       "start": 1070,
+       "end": 1120,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Kulothunga_I"
+      },
+      {
+       "name": "Kulothunga III",
+       "page": "Kulothunga_III",
+       "start": 1178,
+       "end": 1218,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Kulothunga_III"
+      },
+      {
+       "name": "Rajendra III",
+       "page": "Rajendra_Chola_III",
+       "start": 1246,
+       "end": 1279,
+       "title": "Chola emperor",
+       "verify": "Chola_dynasty",
+       "verify_also": "Rajendra_Chola_III"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Thanjavur",
+     "start": 848,
+     "end": 1025,
+     "page": "Chola_dynasty"
+    },
+    {
+     "name": "Gangaikonda Cholapuram",
+     "start": 1025,
+     "end": 1279,
+     "page": "Gangaikonda_Cholapuram"
+    }
+   ]
+  },
+  {
+   "id": "in-pandya",
+   "label": "Pandya dynasty",
+   "start": -300,
+   "end": 1345,
+   "article": "Pandya_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Pandya king",
+     "records": [
+      {
+       "name": "Kadungon",
+       "page": "Kadungon",
+       "start": 590,
+       "end": 620,
+       "title": "Pandya king",
+       "verify": "Pandya_dynasty",
+       "verify_also": "Kadungon"
+      },
+      {
+       "name": "Jatavarman Sundara Pandyan I",
+       "page": "Jatavarman_Sundara_Pandyan",
+       "start": 1251,
+       "end": 1268,
+       "title": "Pandya king",
+       "verify": "Pandya_dynasty",
+       "verify_also": "Jatavarman_Sundara_Pandyan"
+      },
+      {
+       "name": "Maravarman Kulasekara Pandyan I",
+       "page": "Maravarman_Kulasekara_Pandyan_I",
+       "start": 1268,
+       "end": 1310,
+       "title": "Pandya king",
+       "verify": "Pandya_dynasty",
+       "verify_also": "Maravarman_Kulasekara_Pandyan_I"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Madurai",
+     "start": -300,
+     "end": 1345,
+     "page": "Madurai"
+    }
+   ]
+  },
+  {
+   "id": "in-chera",
+   "label": "Chera dynasty",
+   "start": -300,
+   "end": 1124,
+   "article": "Chera_dynasty",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-kadamba",
+   "label": "Kadamba dynasty",
+   "start": 345,
+   "end": 540,
+   "article": "Kadamba_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Kadamba king",
+     "records": [
+      {
+       "name": "Mayurasharma",
+       "page": "Mayurasharma",
+       "start": 345,
+       "end": 365,
+       "title": "Kadamba king",
+       "verify": "Kadamba_dynasty",
+       "verify_also": "Mayurasharma"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Banavasi",
+     "start": 345,
+     "end": 540,
+     "page": "Banavasi"
+    }
+   ]
+  },
+  {
+   "id": "in-western-ganga",
+   "label": "Western Ganga dynasty",
+   "start": 350,
+   "end": 1000,
+   "article": "Western_Ganga_dynasty",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-vishnukundina",
+   "label": "Vishnukundina dynasty",
+   "start": 420,
+   "end": 624,
+   "article": "Vishnukundina_dynasty",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-kamarupa",
+   "label": "Kamarupa",
+   "start": 350,
+   "end": 1140,
+   "article": "Kamarupa",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Kamarupa",
+     "records": [
+      {
+       "name": "Bhaskaravarman",
+       "page": "Bhaskaravarman",
+       "start": 600,
+       "end": 650,
+       "title": "King of Kamarupa",
+       "verify": "Kamarupa",
+       "verify_also": "Bhaskaravarman"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-pushyabhuti",
+   "label": "Pushyabhuti dynasty (Harsha)",
+   "start": 500,
+   "end": 647,
+   "article": "Pushyabhuti_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Emperor",
+     "records": [
+      {
+       "name": "Harsha",
+       "page": "Harsha",
+       "start": 606,
+       "end": 647,
+       "title": "Emperor",
+       "verify": "Pushyabhuti_dynasty",
+       "verify_also": "Harsha"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Thanesar",
+     "start": 500,
+     "end": 606,
+     "page": "Thanesar"
+    },
+    {
+     "name": "Kannauj",
+     "start": 606,
+     "end": 647,
+     "page": "Kannauj"
+    }
+   ]
+  },
+  {
+   "id": "in-gauda",
+   "label": "Gauda Kingdom (Shashanka)",
+   "start": 590,
+   "end": 626,
+   "article": "Gauda_Kingdom",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Gauda",
+     "records": [
+      {
+       "name": "Shashanka",
+       "page": "Shashanka",
+       "start": 590,
+       "end": 625,
+       "title": "King of Gauda",
+       "verify": "Gauda_Kingdom",
+       "verify_also": "Shashanka"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Karnasuvarna",
+     "start": 590,
+     "end": 626,
+     "page": "Gauda_Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "in-maitraka",
+   "label": "Maitraka dynasty",
+   "start": 475,
+   "end": 776,
+   "article": "Maitraka_dynasty",
+   "context": "south-asia",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Valabhi",
+     "start": 475,
+     "end": 776,
+     "page": "Maitraka_dynasty"
+    }
+   ]
+  },
+  {
+   "id": "in-pala",
+   "label": "Pala Empire",
+   "start": 750,
+   "end": 1161,
+   "article": "Pala_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Pala emperor",
+     "records": [
+      {
+       "name": "Gopala",
+       "page": "Gopala_I",
+       "start": 750,
+       "end": 770,
+       "title": "Pala emperor",
+       "verify": "Pala_Empire",
+       "verify_also": "Gopala_I"
+      },
+      {
+       "name": "Dharmapala",
+       "page": "Dharmapala_(emperor)",
+       "start": 770,
+       "end": 810,
+       "title": "Pala emperor",
+       "verify": "Pala_Empire",
+       "verify_also": "Dharmapala_(emperor)"
+      },
+      {
+       "name": "Devapala",
+       "page": "Devapala_(Pala_dynasty)",
+       "start": 810,
+       "end": 850,
+       "title": "Pala emperor",
+       "verify": "Pala_Empire",
+       "verify_also": "Devapala_(Pala_dynasty)"
+      },
+      {
+       "name": "Mahipala I",
+       "page": "Mahipala_I",
+       "start": 988,
+       "end": 1038,
+       "title": "Pala emperor",
+       "verify": "Pala_Empire",
+       "verify_also": "Mahipala_I"
+      },
+      {
+       "name": "Ramapala",
+       "page": "Ramapala",
+       "start": 1077,
+       "end": 1130,
+       "title": "Pala emperor",
+       "verify": "Pala_Empire",
+       "verify_also": "Ramapala"
+      }
+     ]
+    }
+   ],
+   "capital_articles": []
+  },
+  {
+   "id": "in-rashtrakuta",
+   "label": "Rashtrakuta dynasty",
+   "start": 753,
+   "end": 982,
+   "article": "Rashtrakuta_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Rashtrakuta emperor",
+     "records": [
+      {
+       "name": "Dantidurga",
+       "page": "Dantidurga",
+       "start": 735,
+       "end": 756,
+       "title": "Rashtrakuta emperor",
+       "verify": "Rashtrakuta_dynasty",
+       "verify_also": "Dantidurga"
+      },
+      {
+       "name": "Govinda III",
+       "page": "Govinda_III",
+       "start": 793,
+       "end": 814,
+       "title": "Rashtrakuta emperor",
+       "verify": "Rashtrakuta_dynasty",
+       "verify_also": "Govinda_III"
+      },
+      {
+       "name": "Amoghavarsha I",
+       "page": "Amoghavarsha",
+       "start": 814,
+       "end": 878,
+       "title": "Rashtrakuta emperor",
+       "verify": "Rashtrakuta_dynasty",
+       "verify_also": "Amoghavarsha"
+      },
+      {
+       "name": "Krishna III",
+       "page": "Krishna_III",
+       "start": 939,
+       "end": 967,
+       "title": "Rashtrakuta emperor",
+       "verify": "Rashtrakuta_dynasty",
+       "verify_also": "Krishna_III"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Manyakheta",
+     "start": 818,
+     "end": 982,
+     "page": "Rashtrakuta_dynasty"
+    }
+   ]
+  },
+  {
+   "id": "in-pratihara",
+   "label": "Gurjara-Pratihara dynasty",
+   "start": 730,
+   "end": 1036,
+   "article": "Gurjara-Pratihara_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Pratihara king",
+     "records": [
+      {
+       "name": "Nagabhata I",
+       "page": "Nagabhata_I",
+       "start": 730,
+       "end": 760,
+       "title": "Pratihara king",
+       "verify": "Gurjara-Pratihara_dynasty",
+       "verify_also": "Nagabhata_I"
+      },
+      {
+       "name": "Nagabhata II",
+       "page": "Nagabhata_II",
+       "start": 805,
+       "end": 833,
+       "title": "Pratihara king",
+       "verify": "Gurjara-Pratihara_dynasty",
+       "verify_also": "Nagabhata_II"
+      },
+      {
+       "name": "Mihira Bhoja",
+       "page": "Mihira_Bhoja",
+       "start": 836,
+       "end": 885,
+       "title": "Pratihara king",
+       "verify": "Gurjara-Pratihara_dynasty",
+       "verify_also": "Mihira_Bhoja"
+      },
+      {
+       "name": "Mahendrapala I",
+       "page": "Mahendrapala_I",
+       "start": 885,
+       "end": 910,
+       "title": "Pratihara king",
+       "verify": "Gurjara-Pratihara_dynasty",
+       "verify_also": "Mahendrapala_I"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Kannauj",
+     "start": 810,
+     "end": 1036,
+     "page": "Gurjara-Pratihara_dynasty"
+    }
+   ]
+  },
+  {
+   "id": "in-chahamana",
+   "label": "Chahamanas of Shakambhari",
+   "start": 551,
+   "end": 1194,
+   "article": "Chahamanas_of_Shakambhari",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King",
+     "records": [
+      {
+       "name": "Prithviraj Chauhan",
+       "page": "Prithviraj_Chauhan",
+       "start": 1178,
+       "end": 1192,
+       "title": "King",
+       "verify": "Chahamanas_of_Shakambhari",
+       "verify_also": "Prithviraj_Chauhan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-karkota",
+   "label": "Karkota dynasty (Kashmir)",
+   "start": 625,
+   "end": 855,
+   "article": "Karkota_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Kashmir",
+     "records": [
+      {
+       "name": "Lalitaditya Muktapida",
+       "page": "Lalitaditya_Muktapida",
+       "start": 724,
+       "end": 760,
+       "title": "King of Kashmir",
+       "verify": "Karkota_dynasty",
+       "verify_also": "Lalitaditya_Muktapida"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-sindh-brahmin",
+   "label": "Brahmin dynasty of Sindh",
+   "start": 632,
+   "end": 712,
+   "article": "Brahmin_dynasty_of_Sindh",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King of Sindh",
+     "records": [
+      {
+       "name": "Raja Dahir",
+       "page": "Raja_Dahir",
+       "start": 695,
+       "end": 712,
+       "title": "King of Sindh",
+       "verify": "Brahmin_dynasty_of_Sindh",
+       "verify_also": "Raja_Dahir"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Aror",
+     "start": 632,
+     "end": 712,
+     "page": "Brahmin_dynasty_of_Sindh"
+    }
+   ]
+  },
+  {
+   "id": "in-hindu-shahi",
+   "label": "Hindu Shahis",
+   "start": 822,
+   "end": 1026,
+   "article": "Hindu_Shahis",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Shahi king",
+     "records": [
+      {
+       "name": "Jayapala",
+       "page": "Jayapala",
+       "start": 964,
+       "end": 1001,
+       "title": "Shahi king",
+       "verify": "Hindu_Shahis",
+       "verify_also": "Jayapala"
+      },
+      {
+       "name": "Anandapala",
+       "page": "Anandapala",
+       "start": 1001,
+       "end": 1010,
+       "title": "Shahi king",
+       "verify": "Hindu_Shahis",
+       "verify_also": "Anandapala"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-ghaznavid",
+   "label": "Ghaznavid Empire",
+   "start": 977,
+   "end": 1186,
+   "article": "Ghaznavids",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sultan",
+     "records": [
+      {
+       "name": "Sabuktigin",
+       "page": "Sabuktigin",
+       "start": 977,
+       "end": 997,
+       "title": "Sultan",
+       "verify": "Ghaznavids",
+       "verify_also": "Sabuktigin"
+      },
+      {
+       "name": "Mahmud of Ghazni",
+       "page": "Mahmud_of_Ghazni",
+       "start": 998,
+       "end": 1030,
+       "title": "Sultan",
+       "verify": "Ghaznavids",
+       "verify_also": "Mahmud_of_Ghazni"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Ghazni",
+     "start": 977,
+     "end": 1163,
+     "page": "Ghazni"
+    },
+    {
+     "name": "Lahore",
+     "start": 1163,
+     "end": 1186,
+     "page": "Lahore"
+    }
+   ]
+  },
+  {
+   "id": "in-sena",
+   "label": "Sena dynasty",
+   "start": 1070,
+   "end": 1230,
+   "article": "Sena_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sena king",
+     "records": [
+      {
+       "name": "Vijaya Sena",
+       "page": "Vijaya_Sena",
+       "start": 1096,
+       "end": 1159,
+       "title": "Sena king",
+       "verify": "Sena_dynasty",
+       "verify_also": "Vijaya_Sena"
+      },
+      {
+       "name": "Ballala Sena",
+       "page": "Ballala_Sena",
+       "start": 1159,
+       "end": 1179,
+       "title": "Sena king",
+       "verify": "Sena_dynasty",
+       "verify_also": "Ballala_Sena"
+      },
+      {
+       "name": "Lakshmana Sena",
+       "page": "Lakshmana_Sena",
+       "start": 1179,
+       "end": 1206,
+       "title": "Sena king",
+       "verify": "Sena_dynasty",
+       "verify_also": "Lakshmana_Sena"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-chandela",
+   "label": "Chandelas of Jejakabhukti",
+   "start": 831,
+   "end": 1315,
+   "article": "Chandelas_of_Jejakabhukti",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Chandela king",
+     "records": [
+      {
+       "name": "Yashovarman",
+       "page": "Yashovarman_(Chandela_dynasty)",
+       "start": 925,
+       "end": 950,
+       "title": "Chandela king",
+       "verify": "Chandelas_of_Jejakabhukti",
+       "verify_also": "Yashovarman_(Chandela_dynasty)"
+      },
+      {
+       "name": "Dhanga",
+       "page": "Dhanga",
+       "start": 950,
+       "end": 999,
+       "title": "Chandela king",
+       "verify": "Chandelas_of_Jejakabhukti",
+       "verify_also": "Dhanga"
+      },
+      {
+       "name": "Vidyadhara",
+       "page": "Vidyadhara_(Chandela_ruler)",
+       "start": 1003,
+       "end": 1035,
+       "title": "Chandela king",
+       "verify": "Chandelas_of_Jejakabhukti",
+       "verify_also": "Vidyadhara_(Chandela_ruler)"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Khajuraho",
+     "start": 831,
+     "end": 1315,
+     "page": "Chandelas_of_Jejakabhukti"
+    }
+   ]
+  },
+  {
+   "id": "in-paramara",
+   "label": "Paramara dynasty",
+   "start": 800,
+   "end": 1305,
+   "article": "Paramara_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Paramara king",
+     "records": [
+      {
+       "name": "Bhoja",
+       "page": "Bhoja",
+       "start": 1010,
+       "end": 1055,
+       "title": "Paramara king",
+       "verify": "Paramara_dynasty",
+       "verify_also": "Bhoja"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Dhara",
+     "start": 800,
+     "end": 1305,
+     "page": "Paramara_dynasty"
+    }
+   ]
+  },
+  {
+   "id": "in-chaulukya",
+   "label": "Chaulukya dynasty (Solanki)",
+   "start": 940,
+   "end": 1244,
+   "article": "Chaulukya_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Chaulukya king",
+     "records": [
+      {
+       "name": "Mularaja",
+       "page": "Mularaja",
+       "start": 941,
+       "end": 996,
+       "title": "Chaulukya king",
+       "verify": "Chaulukya_dynasty",
+       "verify_also": "Mularaja"
+      },
+      {
+       "name": "Jayasimha Siddharaja",
+       "page": "Jayasimha_Siddharaja",
+       "start": 1092,
+       "end": 1142,
+       "title": "Chaulukya king",
+       "verify": "Chaulukya_dynasty",
+       "verify_also": "Jayasimha_Siddharaja"
+      },
+      {
+       "name": "Kumarapala",
+       "page": "Kumarapala_(Chaulukya_dynasty)",
+       "start": 1143,
+       "end": 1172,
+       "title": "Chaulukya king",
+       "verify": "Chaulukya_dynasty",
+       "verify_also": "Kumarapala_(Chaulukya_dynasty)"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Anahilapataka (Patan)",
+     "start": 940,
+     "end": 1244,
+     "page": "Chaulukya_dynasty"
+    }
+   ]
+  },
+  {
+   "id": "in-kalachuri-tripuri",
+   "label": "Kalachuris of Tripuri",
+   "start": 675,
+   "end": 1212,
+   "article": "Kalachuris_of_Tripuri",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Kalachuri king",
+     "records": [
+      {
+       "name": "Lakshmikarna",
+       "page": "Lakshmikarna",
+       "start": 1041,
+       "end": 1073,
+       "title": "Kalachuri king",
+       "verify": "Kalachuris_of_Tripuri",
+       "verify_also": "Lakshmikarna"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Tripuri",
+     "start": 675,
+     "end": 1212,
+     "page": "Kalachuris_of_Tripuri"
+    }
+   ]
+  },
+  {
+   "id": "in-eastern-ganga",
+   "label": "Eastern Ganga dynasty",
+   "start": 1078,
+   "end": 1434,
+   "article": "Eastern_Ganga_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Ganga king",
+     "records": [
+      {
+       "name": "Anantavarman Chodaganga",
+       "page": "Anantavarman_Chodaganga",
+       "start": 1078,
+       "end": 1147,
+       "title": "Ganga king",
+       "verify": "Eastern_Ganga_dynasty",
+       "verify_also": "Anantavarman_Chodaganga"
+      },
+      {
+       "name": "Narasimhadeva I",
+       "page": "Narasimhadeva_I",
+       "start": 1238,
+       "end": 1264,
+       "title": "Ganga king",
+       "verify": "Eastern_Ganga_dynasty",
+       "verify_also": "Narasimhadeva_I"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-gajapati",
+   "label": "Gajapati Empire",
+   "start": 1434,
+   "end": 1541,
+   "article": "Gajapati_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Gajapati",
+     "records": [
+      {
+       "name": "Kapilendra Deva",
+       "page": "Kapilendra_Deva",
+       "start": 1434,
+       "end": 1467,
+       "title": "Gajapati",
+       "verify": "Gajapati_Empire",
+       "verify_also": "Kapilendra_Deva"
+      },
+      {
+       "name": "Purushottama Deva",
+       "page": "Purushottama_Deva",
+       "start": 1467,
+       "end": 1497,
+       "title": "Gajapati",
+       "verify": "Gajapati_Empire",
+       "verify_also": "Purushottama_Deva"
+      },
+      {
+       "name": "Prataparudra Deva",
+       "page": "Prataparudra_Deva",
+       "start": 1497,
+       "end": 1540,
+       "title": "Gajapati",
+       "verify": "Gajapati_Empire",
+       "verify_also": "Prataparudra_Deva"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Cuttack",
+     "start": 1434,
+     "end": 1541,
+     "page": "Cuttack"
+    }
+   ]
+  },
+  {
+   "id": "in-delhi-sultanate",
+   "label": "Delhi Sultanate",
+   "start": 1206,
+   "end": 1526,
+   "article": "Delhi_Sultanate",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sultan of Delhi",
+     "records": [
+      {
+       "name": "Qutb ud-Din Aibak",
+       "page": "Qutb_ud-Din_Aibak",
+       "start": 1206,
+       "end": 1210,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Qutb_ud-Din_Aibak"
+      },
+      {
+       "name": "Iltutmish",
+       "page": "Iltutmish",
+       "start": 1211,
+       "end": 1236,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Iltutmish"
+      },
+      {
+       "name": "Razia Sultan",
+       "page": "Razia_Sultan",
+       "start": 1236,
+       "end": 1240,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Razia_Sultan"
+      },
+      {
+       "name": "Ghiyas ud-Din Balban",
+       "page": "Ghiyas_ud_din_Balban",
+       "start": 1266,
+       "end": 1287,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Ghiyas_ud_din_Balban"
+      },
+      {
+       "name": "Jalal-ud-din Khalji",
+       "page": "Jalal-ud-din_Khalji",
+       "start": 1290,
+       "end": 1296,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Jalal-ud-din_Khalji"
+      },
+      {
+       "name": "Alauddin Khalji",
+       "page": "Alauddin_Khalji",
+       "start": 1296,
+       "end": 1316,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Alauddin_Khalji"
+      },
+      {
+       "name": "Ghiyath al-Din Tughluq",
+       "page": "Ghiyath_al-Din_Tughluq",
+       "start": 1320,
+       "end": 1325,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Ghiyath_al-Din_Tughluq"
+      },
+      {
+       "name": "Muhammad bin Tughluq",
+       "page": "Muhammad_bin_Tughluq",
+       "start": 1325,
+       "end": 1351,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Muhammad_bin_Tughluq"
+      },
+      {
+       "name": "Firuz Shah Tughlaq",
+       "page": "Firuz_Shah_Tughlaq",
+       "start": 1351,
+       "end": 1388,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Firuz_Shah_Tughlaq"
+      },
+      {
+       "name": "Khizr Khan",
+       "page": "Khizr_Khan",
+       "start": 1414,
+       "end": 1421,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Khizr_Khan"
+      },
+      {
+       "name": "Bahlul Lodi",
+       "page": "Bahlul_Lodi",
+       "start": 1451,
+       "end": 1489,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Bahlul_Lodi"
+      },
+      {
+       "name": "Sikandar Lodi",
+       "page": "Sikandar_Lodi",
+       "start": 1489,
+       "end": 1517,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Sikandar_Lodi"
+      },
+      {
+       "name": "Ibrahim Lodi",
+       "page": "Ibrahim_Lodi",
+       "start": 1517,
+       "end": 1526,
+       "title": "Sultan of Delhi",
+       "verify": "Delhi_Sultanate",
+       "verify_also": "Ibrahim_Lodi"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Lahore",
+     "start": 1206,
+     "end": 1210,
+     "page": "Lahore"
+    },
+    {
+     "name": "Badaun",
+     "start": 1210,
+     "end": 1214,
+     "page": "Budaun"
+    },
+    {
+     "name": "Delhi",
+     "start": 1214,
+     "end": 1327,
+     "page": "Delhi"
+    },
+    {
+     "name": "Daulatabad",
+     "start": 1327,
+     "end": 1335,
+     "page": "Daulatabad,_Maharashtra"
+    },
+    {
+     "name": "Delhi",
+     "start": 1335,
+     "end": 1506,
+     "page": "Delhi_Sultanate"
+    },
+    {
+     "name": "Agra",
+     "start": 1506,
+     "end": 1526,
+     "page": "Delhi_Sultanate"
+    }
+   ]
+  },
+  {
+   "id": "in-bahmani",
+   "label": "Bahmani Sultanate",
+   "start": 1347,
+   "end": 1527,
+   "article": "Bahmani_Sultanate",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sultan",
+     "records": [
+      {
+       "name": "Ala-ud-Din Bahman Shah",
+       "page": "Ala-ud-Din_Bahman_Shah",
+       "start": 1347,
+       "end": 1358,
+       "title": "Sultan",
+       "verify": "Bahmani_Sultanate",
+       "verify_also": "Ala-ud-Din_Bahman_Shah"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Gulbarga",
+     "start": 1347,
+     "end": 1425,
+     "page": "Kalaburagi"
+    },
+    {
+     "name": "Bidar",
+     "start": 1425,
+     "end": 1527,
+     "page": "Bahmani_Sultanate"
+    }
+   ]
+  },
+  {
+   "id": "in-ahmadnagar",
+   "label": "Ahmadnagar Sultanate",
+   "start": 1490,
+   "end": 1636,
+   "article": "Ahmadnagar_Sultanate",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sultan",
+     "records": [
+      {
+       "name": "Malik Ahmad Nizam Shah I",
+       "page": "Ahmad_Nizam_Shah_I",
+       "start": 1490,
+       "end": 1510,
+       "title": "Sultan",
+       "verify": "Ahmadnagar_Sultanate",
+       "verify_also": "Ahmad_Nizam_Shah_I"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Ahmadnagar",
+     "start": 1490,
+     "end": 1636,
+     "page": "Ahmednagar"
+    }
+   ]
+  },
+  {
+   "id": "in-bijapur",
+   "label": "Bijapur Sultanate",
+   "start": 1490,
+   "end": 1686,
+   "article": "Bijapur_Sultanate",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sultan",
+     "records": [
+      {
+       "name": "Yusuf Adil Shah",
+       "page": "Yusuf_Adil_Shah",
+       "start": 1490,
+       "end": 1510,
+       "title": "Sultan",
+       "verify": "Bijapur_Sultanate",
+       "verify_also": "Yusuf_Adil_Shah"
+      },
+      {
+       "name": "Ibrahim Adil Shah II",
+       "page": "Ibrahim_Adil_Shah_II",
+       "start": 1580,
+       "end": 1627,
+       "title": "Sultan",
+       "verify": "Bijapur_Sultanate",
+       "verify_also": "Ibrahim_Adil_Shah_II"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Bijapur",
+     "start": 1490,
+     "end": 1686,
+     "page": "Bijapur"
+    }
+   ]
+  },
+  {
+   "id": "in-golconda",
+   "label": "Golconda Sultanate",
+   "start": 1518,
+   "end": 1687,
+   "article": "Qutb_Shahi_dynasty",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sultan",
+     "records": [
+      {
+       "name": "Quli Qutb Mulk",
+       "page": "Quli_Qutb_Mulk",
+       "start": 1518,
+       "end": 1543,
+       "title": "Sultan",
+       "verify": "Qutb_Shahi_dynasty",
+       "verify_also": "Quli_Qutb_Mulk"
+      },
+      {
+       "name": "Muhammad Quli Qutb Shah",
+       "page": "Muhammad_Quli_Qutb_Shah",
+       "start": 1580,
+       "end": 1612,
+       "title": "Sultan",
+       "verify": "Qutb_Shahi_dynasty",
+       "verify_also": "Muhammad_Quli_Qutb_Shah"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Golconda",
+     "start": 1518,
+     "end": 1591,
+     "page": "Golconda"
+    },
+    {
+     "name": "Hyderabad",
+     "start": 1591,
+     "end": 1687,
+     "page": "Hyderabad"
+    }
+   ]
+  },
+  {
+   "id": "in-bidar",
+   "label": "Bidar Sultanate",
+   "start": 1492,
+   "end": 1619,
+   "article": "Bidar_Sultanate",
+   "context": "south-asia",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Bidar",
+     "start": 1492,
+     "end": 1619,
+     "page": "Bidar_Sultanate"
+    }
+   ]
+  },
+  {
+   "id": "in-berar",
+   "label": "Berar Sultanate",
+   "start": 1490,
+   "end": 1574,
+   "article": "Berar_Sultanate",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-vijayanagara",
+   "label": "Vijayanagara Empire",
+   "start": 1336,
+   "end": 1646,
+   "article": "Vijayanagara_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Emperor",
+     "records": [
+      {
+       "name": "Harihara I",
+       "page": "Harihara_I",
+       "start": 1336,
+       "end": 1356,
+       "title": "Emperor",
+       "verify": "Vijayanagara_Empire",
+       "verify_also": "Harihara_I"
+      },
+      {
+       "name": "Bukka Raya I",
+       "page": "Bukka_Raya_I",
+       "start": 1356,
+       "end": 1377,
+       "title": "Emperor",
+       "verify": "Vijayanagara_Empire",
+       "verify_also": "Bukka_Raya_I"
+      },
+      {
+       "name": "Harihara II",
+       "page": "Harihara_II",
+       "start": 1377,
+       "end": 1404,
+       "title": "Emperor",
+       "verify": "Vijayanagara_Empire",
+       "verify_also": "Harihara_II"
+      },
+      {
+       "name": "Deva Raya II",
+       "page": "Deva_Raya_II",
+       "start": 1424,
+       "end": 1446,
+       "title": "Emperor",
+       "verify": "Vijayanagara_Empire",
+       "verify_also": "Deva_Raya_II"
+      },
+      {
+       "name": "Krishnadevaraya",
+       "page": "Krishnadevaraya",
+       "start": 1509,
+       "end": 1529,
+       "title": "Emperor",
+       "verify": "Vijayanagara_Empire",
+       "verify_also": "Krishnadevaraya"
+      },
+      {
+       "name": "Achyuta Deva Raya",
+       "page": "Achyuta_Deva_Raya",
+       "start": 1529,
+       "end": 1542,
+       "title": "Emperor",
+       "verify": "Vijayanagara_Empire",
+       "verify_also": "Achyuta_Deva_Raya"
+      },
+      {
+       "name": "Sadasiva Raya",
+       "page": "Sadasiva_Raya",
+       "start": 1542,
+       "end": 1570,
+       "title": "Emperor",
+       "verify": "Vijayanagara_Empire",
+       "verify_also": "Sadasiva_Raya"
+      },
+      {
+       "name": "Venkatapati Raya",
+       "page": "Venkatapati_Raya",
+       "start": 1585,
+       "end": 1614,
+       "title": "Emperor",
+       "verify": "Vijayanagara_Empire",
+       "verify_also": "Venkatapati_Raya"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Vijayanagara (Hampi)",
+     "start": 1336,
+     "end": 1565,
+     "page": "Vijayanagara_Empire"
+    },
+    {
+     "name": "Penukonda",
+     "start": 1565,
+     "end": 1592,
+     "page": "Penukonda"
+    },
+    {
+     "name": "Chandragiri",
+     "start": 1592,
+     "end": 1604,
+     "page": "Vijayanagara_Empire"
+    },
+    {
+     "name": "Vellore",
+     "start": 1604,
+     "end": 1646,
+     "page": "Vijayanagara_Empire"
+    }
+   ]
+  },
+  {
+   "id": "in-bengal-sultanate",
+   "label": "Bengal Sultanate",
+   "start": 1352,
+   "end": 1576,
+   "article": "Bengal_Sultanate",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sultan of Bengal",
+     "records": [
+      {
+       "name": "Shamsuddin Ilyas Shah",
+       "page": "Shamsuddin_Ilyas_Shah",
+       "start": 1342,
+       "end": 1358,
+       "title": "Sultan of Bengal",
+       "verify": "Bengal_Sultanate",
+       "verify_also": "Shamsuddin_Ilyas_Shah"
+      },
+      {
+       "name": "Alauddin Husain Shah",
+       "page": "Alauddin_Husain_Shah",
+       "start": 1494,
+       "end": 1519,
+       "title": "Sultan of Bengal",
+       "verify": "Bengal_Sultanate",
+       "verify_also": "Alauddin_Husain_Shah"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-gujarat-sultanate",
+   "label": "Gujarat Sultanate",
+   "start": 1407,
+   "end": 1573,
+   "article": "Gujarat_Sultanate",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sultan of Gujarat",
+     "records": [
+      {
+       "name": "Ahmad Shah I",
+       "page": "Ahmad_Shah_I",
+       "start": 1411,
+       "end": 1442,
+       "title": "Sultan of Gujarat",
+       "verify": "Gujarat_Sultanate",
+       "verify_also": "Ahmad_Shah_I"
+      },
+      {
+       "name": "Mahmud Begada",
+       "page": "Mahmud_Begada",
+       "start": 1458,
+       "end": 1511,
+       "title": "Sultan of Gujarat",
+       "verify": "Gujarat_Sultanate",
+       "verify_also": "Mahmud_Begada"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Ahmedabad",
+     "start": 1411,
+     "end": 1573,
+     "page": "Ahmedabad"
+    }
+   ]
+  },
+  {
+   "id": "in-sur",
+   "label": "Sur Empire",
+   "start": 1540,
+   "end": 1556,
+   "article": "Sur_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Sultan",
+     "records": [
+      {
+       "name": "Sher Shah Suri",
+       "page": "Sher_Shah_Suri",
+       "start": 1540,
+       "end": 1545,
+       "title": "Sultan",
+       "verify": "Sur_Empire",
+       "verify_also": "Sher_Shah_Suri"
+      },
+      {
+       "name": "Islam Shah Suri",
+       "page": "Islam_Shah_Suri",
+       "start": 1545,
+       "end": 1554,
+       "title": "Sultan",
+       "verify": "Sur_Empire",
+       "verify_also": "Islam_Shah_Suri"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in-sikh-empire",
+   "label": "Sikh Empire",
+   "start": 1799,
+   "end": 1849,
+   "article": "Sikh_Empire",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Maharaja",
+     "records": [
+      {
+       "name": "Ranjit Singh",
+       "page": "Ranjit_Singh",
+       "start": 1801,
+       "end": 1839,
+       "title": "Maharaja",
+       "verify": "Sikh_Empire",
+       "verify_also": "Ranjit_Singh"
+      },
+      {
+       "name": "Kharak Singh",
+       "page": "Kharak_Singh",
+       "start": 1839,
+       "end": 1840,
+       "title": "Maharaja",
+       "verify": "Sikh_Empire",
+       "verify_also": "Kharak_Singh"
+      },
+      {
+       "name": "Sher Singh",
+       "page": "Sher_Singh",
+       "start": 1841,
+       "end": 1843,
+       "title": "Maharaja",
+       "verify": "Sikh_Empire",
+       "verify_also": "Sher_Singh"
+      },
+      {
+       "name": "Duleep Singh",
+       "page": "Duleep_Singh",
+       "start": 1843,
+       "end": 1849,
+       "title": "Maharaja",
+       "verify": "Sikh_Empire",
+       "verify_also": "Duleep_Singh"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Lahore",
+     "start": 1799,
+     "end": 1849,
+     "page": "Lahore"
+    }
+   ]
+  },
+  {
+   "id": "in-sikh-misls",
+   "label": "Sikh Confederacy (Misls)",
+   "start": 1707,
+   "end": 1799,
+   "article": "Sikh_Confederacy",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-mysore",
+   "label": "Kingdom of Mysore",
+   "start": 1399,
+   "end": 1950,
+   "article": "Kingdom_of_Mysore",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Ruler of Mysore",
+     "records": [
+      {
+       "name": "Hyder Ali",
+       "page": "Hyder_Ali",
+       "start": 1761,
+       "end": 1782,
+       "title": "Ruler of Mysore",
+       "verify": "Kingdom_of_Mysore",
+       "verify_also": "Hyder_Ali"
+      },
+      {
+       "name": "Tipu Sultan",
+       "page": "Tipu_Sultan",
+       "start": 1782,
+       "end": 1799,
+       "title": "Ruler of Mysore",
+       "verify": "Kingdom_of_Mysore",
+       "verify_also": "Tipu_Sultan"
+      },
+      {
+       "name": "Krishnaraja Wadiyar III",
+       "page": "Krishnaraja_Wadiyar_III",
+       "start": 1799,
+       "end": 1868,
+       "title": "Ruler of Mysore",
+       "verify": "Kingdom_of_Mysore",
+       "verify_also": "Krishnaraja_Wadiyar_III"
+      },
+      {
+       "name": "Jayachamarajendra Wadiyar",
+       "page": "Jayachamarajendra_Wadiyar",
+       "start": 1940,
+       "end": 1950,
+       "title": "Ruler of Mysore",
+       "verify": "Kingdom_of_Mysore",
+       "verify_also": "Jayachamarajendra_Wadiyar"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Srirangapatna",
+     "start": 1610,
+     "end": 1799,
+     "page": "Srirangapatna"
+    },
+    {
+     "name": "Mysore",
+     "start": 1799,
+     "end": 1950,
+     "page": "Mysore"
+    }
+   ]
+  },
+  {
+   "id": "in-hyderabad",
+   "label": "Hyderabad State",
+   "start": 1724,
+   "end": 1948,
+   "article": "Hyderabad_State",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Nizam",
+     "records": [
+      {
+       "name": "Asaf Jah I",
+       "page": "Asaf_Jah_I",
+       "start": 1724,
+       "end": 1748,
+       "title": "Nizam",
+       "verify": "Hyderabad_State",
+       "verify_also": "Asaf_Jah_I"
+      },
+      {
+       "name": "Mir Osman Ali Khan",
+       "page": "Mir_Osman_Ali_Khan",
+       "start": 1911,
+       "end": 1948,
+       "title": "Nizam",
+       "verify": "Hyderabad_State",
+       "verify_also": "Mir_Osman_Ali_Khan"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Aurangabad",
+     "start": 1724,
+     "end": 1763,
+     "page": "Aurangabad"
+    },
+    {
+     "name": "Hyderabad",
+     "start": 1763,
+     "end": 1948,
+     "page": "Hyderabad_State"
+    }
+   ]
+  },
+  {
+   "id": "in-awadh",
+   "label": "Awadh (Oudh)",
+   "start": 1722,
+   "end": 1858,
+   "article": "Oudh_State",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Nawab",
+     "records": [
+      {
+       "name": "Saadat Ali Khan I",
+       "page": "Saadat_Ali_Khan_I",
+       "start": 1722,
+       "end": 1739,
+       "title": "Nawab",
+       "verify": "Oudh_State",
+       "verify_also": "Saadat_Ali_Khan_I"
+      },
+      {
+       "name": "Shuja-ud-Daula",
+       "page": "Shuja-ud-Daula",
+       "start": 1754,
+       "end": 1775,
+       "title": "Nawab",
+       "verify": "Oudh_State",
+       "verify_also": "Shuja-ud-Daula"
+      },
+      {
+       "name": "Wajid Ali Shah",
+       "page": "Wajid_Ali_Shah",
+       "start": 1847,
+       "end": 1856,
+       "title": "Nawab",
+       "verify": "Oudh_State",
+       "verify_also": "Wajid_Ali_Shah"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Faizabad",
+     "start": 1722,
+     "end": 1775,
+     "page": "Oudh_State"
+    },
+    {
+     "name": "Lucknow",
+     "start": 1775,
+     "end": 1856,
+     "page": "Lucknow"
+    }
+   ]
+  },
+  {
+   "id": "in-travancore",
+   "label": "Travancore",
+   "start": 1729,
+   "end": 1949,
+   "article": "Kingdom_of_Travancore",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Maharaja",
+     "records": [
+      {
+       "name": "Marthanda Varma",
+       "page": "Marthanda_Varma",
+       "start": 1729,
+       "end": 1758,
+       "title": "Maharaja",
+       "verify": "Kingdom_of_Travancore",
+       "verify_also": "Marthanda_Varma"
+      },
+      {
+       "name": "Chithira Thirunal",
+       "page": "Chithira_Thirunal_Balarama_Varma",
+       "start": 1924,
+       "end": 1949,
+       "title": "Maharaja",
+       "verify": "Kingdom_of_Travancore",
+       "verify_also": "Chithira_Thirunal_Balarama_Varma"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Padmanabhapuram",
+     "start": 1729,
+     "end": 1795,
+     "page": "Kingdom_of_Travancore"
+    },
+    {
+     "name": "Thiruvananthapuram",
+     "start": 1795,
+     "end": 1949,
+     "page": "Thiruvananthapuram"
+    }
+   ]
+  },
+  {
+   "id": "in-cochin",
+   "label": "Kingdom of Cochin",
+   "start": 1100,
+   "end": 1949,
+   "article": "Kingdom_of_Cochin",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-carnatic",
+   "label": "Carnatic Sultanate (Nawabs of Arcot)",
+   "start": 1692,
+   "end": 1855,
+   "article": "Carnatic_Sultanate",
+   "context": "south-asia",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Arcot",
+     "start": 1692,
+     "end": 1768,
+     "page": "Carnatic_Sultanate"
+    }
+   ]
+  },
+  {
+   "id": "in-eic",
+   "label": "Company rule in India",
+   "start": 1757,
+   "end": 1858,
+   "article": "Company_rule_in_India",
+   "context": "south-asia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Governor-General",
+     "records": [
+      {
+       "name": "Warren Hastings",
+       "page": "Warren_Hastings",
+       "start": 1773,
+       "end": 1785,
+       "title": "Governor-General",
+       "verify": "List_of_governors-general_of_India",
+       "verify_also": "Warren_Hastings"
+      },
+      {
+       "name": "Charles Cornwallis",
+       "page": "Charles_Cornwallis,_1st_Marquess_Cornwallis",
+       "start": 1786,
+       "end": 1793,
+       "title": "Governor-General",
+       "verify": "List_of_governors-general_of_India",
+       "verify_also": "Charles_Cornwallis,_1st_Marquess_Cornwallis"
+      },
+      {
+       "name": "Richard Wellesley",
+       "page": "Richard_Wellesley,_1st_Marquess_Wellesley",
+       "start": 1798,
+       "end": 1805,
+       "title": "Governor-General",
+       "verify": "List_of_governors-general_of_India",
+       "verify_also": "Richard_Wellesley,_1st_Marquess_Wellesley"
+      },
+      {
+       "name": "Lord Dalhousie",
+       "page": "James_Broun-Ramsay,_1st_Marquess_of_Dalhousie",
+       "start": 1848,
+       "end": 1856,
+       "title": "Governor-General",
+       "verify": "List_of_governors-general_of_India",
+       "verify_also": "James_Broun-Ramsay,_1st_Marquess_of_Dalhousie"
+      },
+      {
+       "name": "Charles Canning",
+       "page": "Charles_Canning,_1st_Earl_Canning",
+       "start": 1856,
+       "end": 1858,
+       "title": "Governor-General",
+       "verify": "List_of_governors-general_of_India",
+       "verify_also": "Charles_Canning,_1st_Earl_Canning"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Calcutta",
+     "start": 1772,
+     "end": 1858,
+     "page": "Company_rule_in_India"
+    }
+   ]
+  },
+  {
+   "id": "in-east-pakistan",
+   "label": "East Pakistan",
+   "start": 1947,
+   "end": 1971,
+   "article": "East_Pakistan",
+   "context": "south-asia",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Dacca (Dhaka)",
+     "start": 1947,
+     "end": 1971,
+     "page": "Dhaka"
+    }
+   ]
+  },
+  {
+   "id": "c-bangladesh",
+   "label": "Bangladesh",
+   "start": 1971,
+   "end": null,
+   "article": "Bangladesh",
+   "context": "south-asia",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Dhaka",
+     "start": 1971,
+     "end": null,
+     "page": "Dhaka"
+    }
+   ]
   }
  ],
  "snapshots": {
@@ -8421,6 +11199,224 @@
   ],
   "Yemen (UK)": [
    "aden-british"
+  ],
+  "Indus valley civilization": [
+   "in-indus"
+  ],
+  "Vedic Aryans": [
+   "in-vedic"
+  ],
+  "Magadha": "lineage:magadha",
+  "Kosala": [
+   "in-kosala"
+  ],
+  "Kasi": [
+   "in-kasi"
+  ],
+  "Kuru": [
+   "in-kuru"
+  ],
+  "Pancala": [
+   "in-panchala"
+  ],
+  "Avanti": [
+   "in-avanti"
+  ],
+  "Vatsa": [
+   "in-vatsa"
+  ],
+  "Malla": [
+   "in-malla"
+  ],
+  "Surasena": [
+   "in-surasena"
+  ],
+  "Gandhāra": [
+   "in-gandhara"
+  ],
+  "Mauryan Empire": "lineage:magadha",
+  "Kushan Empire": [
+   "in-kushan"
+  ],
+  "Satavahanihara": [
+   "in-satavahana"
+  ],
+  "Saka Kingdom": [
+   "in-western-satraps"
+  ],
+  "Suren Kingdom": [
+   "in-indo-parthian"
+  ],
+  "Kalinga": "lineage:kalinga",
+  "Gupta Empire": [
+   "in-gupta"
+  ],
+  "Vakataka": [
+   "in-vakataka"
+  ],
+  "Pallavas": [
+   "in-pallava"
+  ],
+  "Pallava state": [
+   "in-pallava"
+  ],
+  "Pallava": [
+   "in-pallava"
+  ],
+  "Chalukyas": [
+   "in-chalukya-badami"
+  ],
+  "Chalukya Empire": [
+   "in-western-chalukya"
+  ],
+  "Western Chalukyas": [
+   "in-western-chalukya"
+  ],
+  "Chola": [
+   "in-chola-early"
+  ],
+  "Cholas": "lineage:chola",
+  "Chola Empire": "lineage:tamil",
+  "Pandyas": [
+   "in-pandya"
+  ],
+  "Pandya state": "lineage:pandya",
+  "Cheras": [
+   "in-chera"
+  ],
+  "Kadambas": [
+   "in-kadamba"
+  ],
+  "Western Gangas": [
+   "in-western-ganga"
+  ],
+  "Vishnu-Kundins": [
+   "in-vishnukundina"
+  ],
+  "Kamarupa": [
+   "in-kamarupa"
+  ],
+  "Kanauj": "lineage:kanauj",
+  "Shaskanka": [
+   "in-gauda"
+  ],
+  "Maitraka Kingdom": [
+   "in-maitraka"
+  ],
+  "Vallabhi": [
+   "in-maitraka"
+  ],
+  "Palas": [
+   "in-pala"
+  ],
+  "Rashtrakuta state": [
+   "in-rashtrakuta"
+  ],
+  "Rashtrakuta": [
+   "in-rashtrakuta"
+  ],
+  "Gurjara Pratihara": [
+   "in-pratihara"
+  ],
+  "Pratiharas": [
+   "in-pratihara"
+  ],
+  "Chauhans": [
+   "in-chahamana"
+  ],
+  "Kingdom of Kashmir": [
+   "in-karkota"
+  ],
+  "Kingdom of Sind": [
+   "in-sindh-brahmin"
+  ],
+  "Hindu Shahis": [
+   "in-hindu-shahi"
+  ],
+  "Ghaznavid Emirate": [
+   "in-ghaznavid"
+  ],
+  "Senas": [
+   "in-sena"
+  ],
+  "Chandellas": [
+   "in-chandela"
+  ],
+  "Paramas": [
+   "in-paramara"
+  ],
+  "Solankis": [
+   "in-chaulukya"
+  ],
+  "Klachuris": [
+   "in-kalachuri-tripuri"
+  ],
+  "Orissa": "lineage:orissa",
+  "Sultanate of Delhi": [
+   "in-delhi-sultanate"
+  ],
+  "Bahmani Kingdom": [
+   "in-bahmani"
+  ],
+  "Ahmadnagar": [
+   "in-ahmadnagar"
+  ],
+  "Bijapur": [
+   "in-bijapur"
+  ],
+  "Golkonda": [
+   "in-golconda"
+  ],
+  "Golconda": [
+   "in-golconda",
+   "in-hyderabad"
+  ],
+  "Bidar": [
+   "in-bidar"
+  ],
+  "Berar": [
+   "in-berar"
+  ],
+  "Vijayanagara": [
+   "in-vijayanagara"
+  ],
+  "Gujarat": [
+   "in-gujarat-sultanate"
+  ],
+  "Sikhs": [
+   "in-sikh-misls",
+   "in-sikh-empire"
+  ],
+  "Lahore": [
+   "in-sikh-misls"
+  ],
+  "Mysore": [
+   "in-mysore"
+  ],
+  "Mysore (Indian princely state)": [
+   "in-mysore"
+  ],
+  "Nizam's Dominions": [
+   "in-hyderabad"
+  ],
+  "Oudh": [
+   "in-awadh"
+  ],
+  "Travancore": [
+   "in-travancore"
+  ],
+  "Cochin": [
+   "in-cochin"
+  ],
+  "Carnatic": [
+   "in-carnatic"
+  ],
+  "British East India Company": [
+   "in-eic"
+  ],
+  "Bangladesh": [
+   "in-east-pakistan",
+   "c-bangladesh"
   ]
  },
  "lineages": {
@@ -8454,6 +11450,39 @@
    "united-monarchy",
    "israel-and-judah",
    "judah"
+  ],
+  "magadha": [
+   "in-magadha-haryanka",
+   "in-magadha-shishunaga",
+   "in-nanda",
+   "in-maurya",
+   "in-shunga",
+   "in-gupta"
+  ],
+  "kalinga": [
+   "in-kalinga-mahameghavahana",
+   "in-eastern-ganga"
+  ],
+  "chola": [
+   "in-chola-early",
+   "in-chola"
+  ],
+  "tamil": [
+   "in-chola",
+   "in-pandya",
+   "in-vijayanagara"
+  ],
+  "pandya": [
+   "in-pandya",
+   "in-vijayanagara"
+  ],
+  "kanauj": [
+   "in-pushyabhuti",
+   "in-pratihara"
+  ],
+  "orissa": [
+   "in-eastern-ganga",
+   "in-gajapati"
   ]
  },
  "contexts": {
@@ -8532,6 +11561,13 @@
    "title": "Korea through time",
    "text": "The Korean peninsula passed from Gojoseon through the Proto–Three Kingdoms (Samhan) to the Three Kingdoms of Goguryeo, Baekje and Silla (with Gaya), then Unified Silla alongside Balhae, Goryeo (918–1392), Joseon (1392–1897), the short Korean Empire, Japanese rule (1910–45), and division into North and South in 1945–48.",
    "source": "https://en.wikipedia.org/wiki/History_of_Korea"
+  },
+  "south-asia": {
+   "start": -3300,
+   "end": 1971,
+   "title": "South Asia through time",
+   "text": "South Asia's history runs from the Indus Valley Civilisation (c. 3300–1300 BC) through the Vedic period and the Mahajanapadas, the Maurya and Gupta empires, regional powers such as the Pallavas, Chalukyas, Rashtrakutas, Palas and Cholas, the Delhi Sultanate (1206–1526) and Vijayanagara (1336–1646), the Mughal Empire, the Marathas and the Sikh Empire, Company rule and the British Raj with its hundreds of princely states, and the 1947 partition into India and Pakistan (and, in 1971, Bangladesh). Borders on this map are simplified; many states overlapped or shared overlordship.",
+   "source": "https://en.wikipedia.org/wiki/History_of_the_Indian_subcontinent"
   }
  }
 }

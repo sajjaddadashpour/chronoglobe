@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-shunga",
+ "label": "Shunga Empire",
+ "start": -185,
+ "end": -73,
+ "records": [
+  {
+   "name": "Pushyamitra Shunga",
+   "title": "Shunga emperor",
+   "start": -185,
+   "end": -149,
+   "article": "https://en.wikipedia.org/wiki/Pushyamitra_Shunga",
+   "source_url": "https://en.wikipedia.org/wiki/Shunga_Empire",
+   "source_name": "Wikipedia: Shunga Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Pushyamitra_Shunga",
+   "polity_id": "in-shunga"
+  },
+  {
+   "name": "Agnimitra",
+   "title": "Shunga emperor",
+   "start": -149,
+   "end": -141,
+   "article": "https://en.wikipedia.org/wiki/Agnimitra",
+   "source_url": "https://en.wikipedia.org/wiki/Shunga_Empire",
+   "source_name": "Wikipedia: Shunga Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Agnimitra",
+   "polity_id": "in-shunga"
+  }
+ ]
+}

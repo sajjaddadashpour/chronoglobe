@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-bidar",
+ "label": "Bidar Sultanate",
+ "records": [
+  {
+   "name": "Bidar",
+   "start": 1492,
+   "end": 1619,
+   "source_url": "https://en.wikipedia.org/wiki/Bidar_Sultanate",
+   "source_name": "Wikipedia: Bidar Sultanate",
+   "confidence": "curated-verified"
+  }
+ ]
+}

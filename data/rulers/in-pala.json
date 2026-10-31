@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "in-pala",
+ "label": "Pala Empire",
+ "start": 750,
+ "end": 1161,
+ "records": [
+  {
+   "name": "Gopala",
+   "title": "Pala emperor",
+   "start": 750,
+   "end": 770,
+   "article": "https://en.wikipedia.org/wiki/Gopala_I",
+   "source_url": "https://en.wikipedia.org/wiki/Pala_Empire",
+   "source_name": "Wikipedia: Pala Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Gopala_I",
+   "polity_id": "in-pala"
+  },
+  {
+   "name": "Dharmapala",
+   "title": "Pala emperor",
+   "start": 770,
+   "end": 810,
+   "article": "https://en.wikipedia.org/wiki/Dharmapala_%28emperor%29",
+   "source_url": "https://en.wikipedia.org/wiki/Pala_Empire",
+   "source_name": "Wikipedia: Pala Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Dharmapala_%28emperor%29",
+   "polity_id": "in-pala"
+  },
+  {
+   "name": "Devapala",
+   "title": "Pala emperor",
+   "start": 810,
+   "end": 850,
+   "article": "https://en.wikipedia.org/wiki/Devapala_%28Pala_dynasty%29",
+   "source_url": "https://en.wikipedia.org/wiki/Pala_Empire",
+   "source_name": "Wikipedia: Pala Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Devapala_%28Pala_dynasty%29",
+   "polity_id": "in-pala"
+  },
+  {
+   "name": "Ramapala",
+   "title": "Pala emperor",
+   "start": 1077,
+   "end": 1130,
+   "article": "https://en.wikipedia.org/wiki/Ramapala",
+   "source_url": "https://en.wikipedia.org/wiki/Pala_Empire",
+   "source_name": "Wikipedia: Pala Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ramapala",
+   "polity_id": "in-pala"
+  }
+ ]
+}

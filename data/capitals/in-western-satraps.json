@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-western-satraps",
+ "label": "Western Satraps",
+ "records": [
+  {
+   "name": "Ujjain Bharuch Minnagara",
+   "start": 35,
+   "end": 415,
+   "source_url": "https://en.wikipedia.org/wiki/Western_Satraps",
+   "source_name": "Wikipedia: Western Satraps (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

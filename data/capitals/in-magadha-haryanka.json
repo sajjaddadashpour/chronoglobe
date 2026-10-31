@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-magadha-haryanka",
+ "label": "Magadha (Haryanka dynasty)",
+ "records": [
+  {
+   "name": "Rajagriha",
+   "start": -544,
+   "end": -460,
+   "source_url": "https://en.wikipedia.org/wiki/Haryanka_dynasty",
+   "source_name": "Wikipedia: Haryanka dynasty",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Pataliputra",
+   "start": -460,
+   "end": -413,
+   "source_url": "https://en.wikipedia.org/wiki/Pataliputra",
+   "source_name": "Wikipedia: Pataliputra",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-indo-parthian",
+ "label": "Indo-Parthian Kingdom",
+ "records": [
+  {
+   "name": "Taxila",
+   "start": 19,
+   "end": 226,
+   "source_url": "https://en.wikipedia.org/wiki/Indo-Parthian_Kingdom",
+   "source_name": "Wikipedia: Indo-Parthian Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

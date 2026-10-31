@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-magadha-shishunaga",
+ "label": "Magadha (Shishunaga dynasty)",
+ "records": [
+  {
+   "name": "Rajgir Vaishali later Pataliputra",
+   "start": -413,
+   "end": -345,
+   "source_url": "https://en.wikipedia.org/wiki/Shaishunaga_dynasty",
+   "source_name": "Wikipedia: Shaishunaga dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

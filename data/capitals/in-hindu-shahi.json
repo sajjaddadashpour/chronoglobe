@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "polity_id": "in-hindu-shahi",
+ "label": "Hindu Shahis",
+ "records": [
+  {
+   "name": "Kabul",
+   "start": 822,
+   "end": 870,
+   "source_url": "https://en.wikipedia.org/wiki/Hindu_Shahis",
+   "source_name": "Wikipedia: Hindu Shahis (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Udabhandapura",
+   "start": 870,
+   "end": 1001,
+   "source_url": "https://en.wikipedia.org/wiki/Hindu_Shahis",
+   "source_name": "Wikipedia: Hindu Shahis (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Nandana",
+   "start": 1002,
+   "end": 1014,
+   "source_url": "https://en.wikipedia.org/wiki/Hindu_Shahis",
+   "source_name": "Wikipedia: Hindu Shahis (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Lahore",
+   "start": 1015,
+   "end": 1021,
+   "source_url": "https://en.wikipedia.org/wiki/Hindu_Shahis",
+   "source_name": "Wikipedia: Hindu Shahis (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Nagarkot",
+   "start": 1021,
+   "end": 1026,
+   "source_url": "https://en.wikipedia.org/wiki/Hindu_Shahis",
+   "source_name": "Wikipedia: Hindu Shahis (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

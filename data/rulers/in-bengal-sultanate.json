@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-bengal-sultanate",
+ "label": "Bengal Sultanate",
+ "start": 1352,
+ "end": 1576,
+ "records": [
+  {
+   "name": "Shamsuddin Ilyas Shah",
+   "title": "Sultan of Bengal",
+   "start": 1342,
+   "end": 1358,
+   "article": "https://en.wikipedia.org/wiki/Shamsuddin_Ilyas_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/Bengal_Sultanate",
+   "source_name": "Wikipedia: Bengal Sultanate",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Shamsuddin_Ilyas_Shah",
+   "polity_id": "in-bengal-sultanate"
+  },
+  {
+   "name": "Alauddin Husain Shah",
+   "title": "Sultan of Bengal",
+   "start": 1494,
+   "end": 1519,
+   "article": "https://en.wikipedia.org/wiki/Alauddin_Husain_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/Bengal_Sultanate",
+   "source_name": "Wikipedia: Bengal Sultanate",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Alauddin_Husain_Shah",
+   "polity_id": "in-bengal-sultanate"
+  }
+ ]
+}

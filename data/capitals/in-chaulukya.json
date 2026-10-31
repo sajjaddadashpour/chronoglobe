@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-chaulukya",
+ "label": "Chaulukya dynasty (Solanki)",
+ "records": [
+  {
+   "name": "Anahilapataka (Patan)",
+   "start": 940,
+   "end": 1244,
+   "source_url": "https://en.wikipedia.org/wiki/Chaulukya_dynasty",
+   "source_name": "Wikipedia: Chaulukya dynasty",
+   "confidence": "curated-verified"
+  }
+ ]
+}

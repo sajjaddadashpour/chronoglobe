@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-malla",
+ "label": "Malla (Mahajanapada)",
+ "records": [
+  {
+   "name": "Kusinārā Pāvā",
+   "start": -600,
+   "end": -300,
+   "source_url": "https://en.wikipedia.org/wiki/Malla_%28tribe%29",
+   "source_name": "Wikipedia: Malla (tribe) (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

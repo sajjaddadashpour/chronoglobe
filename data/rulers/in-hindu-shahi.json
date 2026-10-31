@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-hindu-shahi",
+ "label": "Hindu Shahis",
+ "start": 822,
+ "end": 1026,
+ "records": [
+  {
+   "name": "Jayapala",
+   "title": "Shahi king",
+   "start": 964,
+   "end": 1001,
+   "article": "https://en.wikipedia.org/wiki/Jayapala",
+   "source_url": "https://en.wikipedia.org/wiki/Hindu_Shahis",
+   "source_name": "Wikipedia: Hindu Shahis",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Jayapala",
+   "polity_id": "in-hindu-shahi"
+  },
+  {
+   "name": "Anandapala",
+   "title": "Shahi king",
+   "start": 1001,
+   "end": 1010,
+   "article": "https://en.wikipedia.org/wiki/Anandapala",
+   "source_url": "https://en.wikipedia.org/wiki/Hindu_Shahis",
+   "source_name": "Wikipedia: Hindu Shahis",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Anandapala",
+   "polity_id": "in-hindu-shahi"
+  }
+ ]
+}

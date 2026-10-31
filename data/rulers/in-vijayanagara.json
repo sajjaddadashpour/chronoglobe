@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "polity_id": "in-vijayanagara",
+ "label": "Vijayanagara Empire",
+ "start": 1336,
+ "end": 1646,
+ "records": [
+  {
+   "name": "Harihara I",
+   "title": "Emperor",
+   "start": 1336,
+   "end": 1356,
+   "article": "https://en.wikipedia.org/wiki/Harihara_I",
+   "source_url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "source_name": "Wikipedia: Vijayanagara Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Harihara_I",
+   "polity_id": "in-vijayanagara"
+  },
+  {
+   "name": "Bukka Raya I",
+   "title": "Emperor",
+   "start": 1356,
+   "end": 1377,
+   "article": "https://en.wikipedia.org/wiki/Bukka_Raya_I",
+   "source_url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "source_name": "Wikipedia: Vijayanagara Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Bukka_Raya_I",
+   "polity_id": "in-vijayanagara"
+  },
+  {
+   "name": "Harihara II",
+   "title": "Emperor",
+   "start": 1377,
+   "end": 1404,
+   "article": "https://en.wikipedia.org/wiki/Harihara_II",
+   "source_url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "source_name": "Wikipedia: Vijayanagara Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Harihara_II",
+   "polity_id": "in-vijayanagara"
+  },
+  {
+   "name": "Deva Raya II",
+   "title": "Emperor",
+   "start": 1424,
+   "end": 1446,
+   "article": "https://en.wikipedia.org/wiki/Deva_Raya_II",
+   "source_url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "source_name": "Wikipedia: Vijayanagara Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Deva_Raya_II",
+   "polity_id": "in-vijayanagara"
+  },
+  {
+   "name": "Krishnadevaraya",
+   "title": "Emperor",
+   "start": 1509,
+   "end": 1529,
+   "article": "https://en.wikipedia.org/wiki/Krishnadevaraya",
+   "source_url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "source_name": "Wikipedia: Vijayanagara Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Krishnadevaraya",
+   "polity_id": "in-vijayanagara"
+  },
+  {
+   "name": "Achyuta Deva Raya",
+   "title": "Emperor",
+   "start": 1529,
+   "end": 1542,
+   "article": "https://en.wikipedia.org/wiki/Achyuta_Deva_Raya",
+   "source_url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "source_name": "Wikipedia: Vijayanagara Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Achyuta_Deva_Raya",
+   "polity_id": "in-vijayanagara"
+  },
+  {
+   "name": "Sadasiva Raya",
+   "title": "Emperor",
+   "start": 1542,
+   "end": 1570,
+   "article": "https://en.wikipedia.org/wiki/Sadasiva_Raya",
+   "source_url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "source_name": "Wikipedia: Vijayanagara Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Sadasiva_Raya",
+   "polity_id": "in-vijayanagara"
+  }
+ ]
+}

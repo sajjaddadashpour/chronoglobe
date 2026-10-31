@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-bijapur",
+ "label": "Bijapur Sultanate",
+ "start": 1490,
+ "end": 1686,
+ "records": [
+  {
+   "name": "Yusuf Adil Shah",
+   "title": "Sultan",
+   "start": 1490,
+   "end": 1510,
+   "article": "https://en.wikipedia.org/wiki/Yusuf_Adil_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/Bijapur_Sultanate",
+   "source_name": "Wikipedia: Bijapur Sultanate",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Yusuf_Adil_Shah",
+   "polity_id": "in-bijapur"
+  },
+  {
+   "name": "Ibrahim Adil Shah II",
+   "title": "Sultan",
+   "start": 1580,
+   "end": 1627,
+   "article": "https://en.wikipedia.org/wiki/Ibrahim_Adil_Shah_II",
+   "source_url": "https://en.wikipedia.org/wiki/Bijapur_Sultanate",
+   "source_name": "Wikipedia: Bijapur Sultanate",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ibrahim_Adil_Shah_II",
+   "polity_id": "in-bijapur"
+  }
+ ]
+}

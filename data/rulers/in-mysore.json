@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "in-mysore",
+ "label": "Kingdom of Mysore",
+ "start": 1399,
+ "end": 1950,
+ "records": [
+  {
+   "name": "Hyder Ali",
+   "title": "Ruler of Mysore",
+   "start": 1761,
+   "end": 1782,
+   "article": "https://en.wikipedia.org/wiki/Hyder_Ali",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+   "source_name": "Wikipedia: Kingdom of Mysore",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Hyder_Ali",
+   "polity_id": "in-mysore"
+  },
+  {
+   "name": "Tipu Sultan",
+   "title": "Ruler of Mysore",
+   "start": 1782,
+   "end": 1799,
+   "article": "https://en.wikipedia.org/wiki/Tipu_Sultan",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+   "source_name": "Wikipedia: Kingdom of Mysore",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Tipu_Sultan",
+   "polity_id": "in-mysore"
+  },
+  {
+   "name": "Krishnaraja Wadiyar III",
+   "title": "Ruler of Mysore",
+   "start": 1799,
+   "end": 1868,
+   "article": "https://en.wikipedia.org/wiki/Krishnaraja_Wadiyar_III",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+   "source_name": "Wikipedia: Kingdom of Mysore",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Krishnaraja_Wadiyar_III",
+   "polity_id": "in-mysore"
+  },
+  {
+   "name": "Jayachamarajendra Wadiyar",
+   "title": "Ruler of Mysore",
+   "start": 1940,
+   "end": 1950,
+   "article": "https://en.wikipedia.org/wiki/Jayachamarajendra_Wadiyar",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+   "source_name": "Wikipedia: Kingdom of Mysore",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Jayachamarajendra_Wadiyar",
+   "polity_id": "in-mysore"
+  }
+ ]
+}

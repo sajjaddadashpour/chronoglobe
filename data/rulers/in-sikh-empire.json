@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "in-sikh-empire",
+ "label": "Sikh Empire",
+ "start": 1799,
+ "end": 1849,
+ "records": [
+  {
+   "name": "Ranjit Singh",
+   "title": "Maharaja",
+   "start": 1801,
+   "end": 1839,
+   "article": "https://en.wikipedia.org/wiki/Ranjit_Singh",
+   "source_url": "https://en.wikipedia.org/wiki/Sikh_Empire",
+   "source_name": "Wikipedia: Sikh Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ranjit_Singh",
+   "polity_id": "in-sikh-empire"
+  },
+  {
+   "name": "Kharak Singh",
+   "title": "Maharaja",
+   "start": 1839,
+   "end": 1840,
+   "article": "https://en.wikipedia.org/wiki/Kharak_Singh",
+   "source_url": "https://en.wikipedia.org/wiki/Sikh_Empire",
+   "source_name": "Wikipedia: Sikh Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kharak_Singh",
+   "polity_id": "in-sikh-empire"
+  },
+  {
+   "name": "Sher Singh",
+   "title": "Maharaja",
+   "start": 1841,
+   "end": 1843,
+   "article": "https://en.wikipedia.org/wiki/Sher_Singh",
+   "source_url": "https://en.wikipedia.org/wiki/Sikh_Empire",
+   "source_name": "Wikipedia: Sikh Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Sher_Singh",
+   "polity_id": "in-sikh-empire"
+  },
+  {
+   "name": "Duleep Singh",
+   "title": "Maharaja",
+   "start": 1843,
+   "end": 1849,
+   "article": "https://en.wikipedia.org/wiki/Duleep_Singh",
+   "source_url": "https://en.wikipedia.org/wiki/Sikh_Empire",
+   "source_name": "Wikipedia: Sikh Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Duleep_Singh",
+   "polity_id": "in-sikh-empire"
+  }
+ ]
+}

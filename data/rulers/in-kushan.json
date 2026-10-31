@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "in-kushan",
+ "label": "Kushan Empire",
+ "start": 30,
+ "end": 375,
+ "records": [
+  {
+   "name": "Kujula Kadphises",
+   "title": "Kushan emperor",
+   "start": 30,
+   "end": 80,
+   "article": "https://en.wikipedia.org/wiki/Kujula_Kadphises",
+   "source_url": "https://en.wikipedia.org/wiki/Kushan_Empire",
+   "source_name": "Wikipedia: Kushan Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kujula_Kadphises",
+   "polity_id": "in-kushan"
+  },
+  {
+   "name": "Kanishka I",
+   "title": "Kushan emperor",
+   "start": 127,
+   "end": 150,
+   "article": "https://en.wikipedia.org/wiki/Kanishka",
+   "source_url": "https://en.wikipedia.org/wiki/Kushan_Empire",
+   "source_name": "Wikipedia: Kushan Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kanishka",
+   "polity_id": "in-kushan"
+  },
+  {
+   "name": "Huvishka",
+   "title": "Kushan emperor",
+   "start": 150,
+   "end": 190,
+   "article": "https://en.wikipedia.org/wiki/Huvishka",
+   "source_url": "https://en.wikipedia.org/wiki/Kushan_Empire",
+   "source_name": "Wikipedia: Kushan Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Huvishka",
+   "polity_id": "in-kushan"
+  },
+  {
+   "name": "Vasudeva I",
+   "title": "Kushan emperor",
+   "start": 190,
+   "end": 230,
+   "article": "https://en.wikipedia.org/wiki/Vasudeva_I",
+   "source_url": "https://en.wikipedia.org/wiki/Kushan_Empire",
+   "source_name": "Wikipedia: Kushan Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Vasudeva_I",
+   "polity_id": "in-kushan"
+  }
+ ]
+}

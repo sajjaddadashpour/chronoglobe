@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-karkota",
+ "label": "Karkota dynasty (Kashmir)",
+ "start": 625,
+ "end": 855,
+ "records": [
+  {
+   "name": "Lalitaditya Muktapida",
+   "title": "King of Kashmir",
+   "start": 724,
+   "end": 760,
+   "article": "https://en.wikipedia.org/wiki/Lalitaditya_Muktapida",
+   "source_url": "https://en.wikipedia.org/wiki/Karkota_dynasty",
+   "source_name": "Wikipedia: Karkota dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Lalitaditya_Muktapida",
+   "polity_id": "in-karkota"
+  }
+ ]
+}

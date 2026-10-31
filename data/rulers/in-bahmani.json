@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-bahmani",
+ "label": "Bahmani Sultanate",
+ "start": 1347,
+ "end": 1527,
+ "records": [
+  {
+   "name": "Ala-ud-Din Bahman Shah",
+   "title": "Sultan",
+   "start": 1347,
+   "end": 1358,
+   "article": "https://en.wikipedia.org/wiki/Ala-ud-Din_Bahman_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/Bahmani_Sultanate",
+   "source_name": "Wikipedia: Bahmani Sultanate",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ala-ud-Din_Bahman_Shah",
+   "polity_id": "in-bahmani"
+  }
+ ]
+}

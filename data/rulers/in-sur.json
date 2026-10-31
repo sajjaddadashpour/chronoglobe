@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-sur",
+ "label": "Sur Empire",
+ "start": 1540,
+ "end": 1556,
+ "records": [
+  {
+   "name": "Sher Shah Suri",
+   "title": "Sultan",
+   "start": 1540,
+   "end": 1545,
+   "article": "https://en.wikipedia.org/wiki/Sher_Shah_Suri",
+   "source_url": "https://en.wikipedia.org/wiki/Sur_Empire",
+   "source_name": "Wikipedia: Sur Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Sher_Shah_Suri",
+   "polity_id": "in-sur"
+  },
+  {
+   "name": "Islam Shah Suri",
+   "title": "Sultan",
+   "start": 1545,
+   "end": 1554,
+   "article": "https://en.wikipedia.org/wiki/Islam_Shah_Suri",
+   "source_url": "https://en.wikipedia.org/wiki/Sur_Empire",
+   "source_name": "Wikipedia: Sur Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Islam_Shah_Suri",
+   "polity_id": "in-sur"
+  }
+ ]
+}

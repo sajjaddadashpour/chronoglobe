@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-nanda",
+ "label": "Nanda Empire",
+ "records": [
+  {
+   "name": "Pataliputra",
+   "start": -345,
+   "end": -322,
+   "source_url": "https://en.wikipedia.org/wiki/Pataliputra",
+   "source_name": "Wikipedia: Pataliputra",
+   "confidence": "curated-verified"
+  }
+ ]
+}

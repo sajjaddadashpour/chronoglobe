@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-hyderabad",
+ "label": "Hyderabad State",
+ "records": [
+  {
+   "name": "Aurangabad",
+   "start": 1724,
+   "end": 1763,
+   "source_url": "https://en.wikipedia.org/wiki/Aurangabad",
+   "source_name": "Wikipedia: Aurangabad",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Hyderabad",
+   "start": 1763,
+   "end": 1948,
+   "source_url": "https://en.wikipedia.org/wiki/Hyderabad_State",
+   "source_name": "Wikipedia: Hyderabad State",
+   "confidence": "curated-verified"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-travancore",
+ "label": "Travancore",
+ "start": 1729,
+ "end": 1949,
+ "records": [
+  {
+   "name": "Marthanda Varma",
+   "title": "Maharaja",
+   "start": 1729,
+   "end": 1758,
+   "article": "https://en.wikipedia.org/wiki/Marthanda_Varma",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Travancore",
+   "source_name": "Wikipedia: Kingdom of Travancore",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Marthanda_Varma",
+   "polity_id": "in-travancore"
+  },
+  {
+   "name": "Chithira Thirunal",
+   "title": "Maharaja",
+   "start": 1924,
+   "end": 1949,
+   "article": "https://en.wikipedia.org/wiki/Chithira_Thirunal_Balarama_Varma",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Travancore",
+   "source_name": "Wikipedia: Kingdom of Travancore",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Chithira_Thirunal_Balarama_Varma",
+   "polity_id": "in-travancore"
+  }
+ ]
+}

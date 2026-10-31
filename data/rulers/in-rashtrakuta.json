@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "in-rashtrakuta",
+ "label": "Rashtrakuta dynasty",
+ "start": 753,
+ "end": 982,
+ "records": [
+  {
+   "name": "Govinda III",
+   "title": "Rashtrakuta emperor",
+   "start": 793,
+   "end": 814,
+   "article": "https://en.wikipedia.org/wiki/Govinda_III",
+   "source_url": "https://en.wikipedia.org/wiki/Rashtrakuta_dynasty",
+   "source_name": "Wikipedia: Rashtrakuta dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Govinda_III",
+   "polity_id": "in-rashtrakuta"
+  },
+  {
+   "name": "Amoghavarsha I",
+   "title": "Rashtrakuta emperor",
+   "start": 814,
+   "end": 878,
+   "article": "https://en.wikipedia.org/wiki/Amoghavarsha",
+   "source_url": "https://en.wikipedia.org/wiki/Rashtrakuta_dynasty",
+   "source_name": "Wikipedia: Rashtrakuta dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Amoghavarsha",
+   "polity_id": "in-rashtrakuta"
+  },
+  {
+   "name": "Krishna III",
+   "title": "Rashtrakuta emperor",
+   "start": 939,
+   "end": 967,
+   "article": "https://en.wikipedia.org/wiki/Krishna_III",
+   "source_url": "https://en.wikipedia.org/wiki/Rashtrakuta_dynasty",
+   "source_name": "Wikipedia: Rashtrakuta dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Krishna_III",
+   "polity_id": "in-rashtrakuta"
+  }
+ ]
+}

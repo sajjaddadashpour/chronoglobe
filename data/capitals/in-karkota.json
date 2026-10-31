@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-karkota",
+ "label": "Karkota dynasty (Kashmir)",
+ "records": [
+  {
+   "name": "Parihaspur",
+   "start": 625,
+   "end": 855,
+   "source_url": "https://en.wikipedia.org/wiki/Karkota_dynasty",
+   "source_name": "Wikipedia: Karkota dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

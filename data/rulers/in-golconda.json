@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-golconda",
+ "label": "Golconda Sultanate",
+ "start": 1518,
+ "end": 1687,
+ "records": [
+  {
+   "name": "Quli Qutb Mulk",
+   "title": "Sultan",
+   "start": 1518,
+   "end": 1543,
+   "article": "https://en.wikipedia.org/wiki/Quli_Qutb_Mulk",
+   "source_url": "https://en.wikipedia.org/wiki/Qutb_Shahi_dynasty",
+   "source_name": "Wikipedia: Qutb Shahi dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Quli_Qutb_Mulk",
+   "polity_id": "in-golconda"
+  },
+  {
+   "name": "Muhammad Quli Qutb Shah",
+   "title": "Sultan",
+   "start": 1580,
+   "end": 1612,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_Quli_Qutb_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/Qutb_Shahi_dynasty",
+   "source_name": "Wikipedia: Qutb Shahi dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Muhammad_Quli_Qutb_Shah",
+   "polity_id": "in-golconda"
+  }
+ ]
+}

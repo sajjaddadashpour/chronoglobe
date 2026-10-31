@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-sikh-empire",
+ "label": "Sikh Empire",
+ "records": [
+  {
+   "name": "Lahore",
+   "start": 1799,
+   "end": 1849,
+   "source_url": "https://en.wikipedia.org/wiki/Lahore",
+   "source_name": "Wikipedia: Lahore",
+   "confidence": "curated-verified"
+  }
+ ]
+}

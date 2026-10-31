@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-kamarupa",
+ "label": "Kamarupa",
+ "records": [
+  {
+   "name": "Pragjyotishpura Haruppeswara Durjaya",
+   "start": 350,
+   "end": 1140,
+   "source_url": "https://en.wikipedia.org/wiki/Kamarupa",
+   "source_name": "Wikipedia: Kamarupa (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-gujarat-sultanate",
+ "label": "Gujarat Sultanate",
+ "records": [
+  {
+   "name": "Ahmedabad",
+   "start": 1411,
+   "end": 1573,
+   "source_url": "https://en.wikipedia.org/wiki/Ahmedabad",
+   "source_name": "Wikipedia: Ahmedabad",
+   "confidence": "curated-verified"
+  }
+ ]
+}

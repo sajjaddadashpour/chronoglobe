@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-indo-parthian",
+ "label": "Indo-Parthian Kingdom",
+ "start": 19,
+ "end": 226,
+ "records": [
+  {
+   "name": "Gondophares I",
+   "title": "King",
+   "start": 19,
+   "end": 46,
+   "article": "https://en.wikipedia.org/wiki/Gondophares",
+   "source_url": "https://en.wikipedia.org/wiki/Indo-Parthian_Kingdom",
+   "source_name": "Wikipedia: Indo-Parthian Kingdom",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Gondophares",
+   "polity_id": "in-indo-parthian"
+  }
+ ]
+}

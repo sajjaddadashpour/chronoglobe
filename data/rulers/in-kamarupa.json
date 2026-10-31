@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-kamarupa",
+ "label": "Kamarupa",
+ "start": 350,
+ "end": 1140,
+ "records": [
+  {
+   "name": "Bhaskaravarman",
+   "title": "King of Kamarupa",
+   "start": 600,
+   "end": 650,
+   "article": "https://en.wikipedia.org/wiki/Bhaskaravarman",
+   "source_url": "https://en.wikipedia.org/wiki/Kamarupa",
+   "source_name": "Wikipedia: Kamarupa",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Bhaskaravarman",
+   "polity_id": "in-kamarupa"
+  }
+ ]
+}

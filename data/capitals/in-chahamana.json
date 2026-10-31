@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-chahamana",
+ "label": "Chahamanas of Shakambhari",
+ "records": [
+  {
+   "name": "Shakambhari later Ajayameru",
+   "start": 551,
+   "end": 1194,
+   "source_url": "https://en.wikipedia.org/wiki/Chahamanas_of_Shakambhari",
+   "source_name": "Wikipedia: Chahamanas of Shakambhari (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-kalinga-mahameghavahana",
+ "label": "Kalinga (Mahameghavahana)",
+ "records": [
+  {
+   "name": "Toshali Kalinganagara",
+   "start": -250,
+   "end": 350,
+   "source_url": "https://en.wikipedia.org/wiki/Mahameghavahana_dynasty",
+   "source_name": "Wikipedia: Mahameghavahana dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

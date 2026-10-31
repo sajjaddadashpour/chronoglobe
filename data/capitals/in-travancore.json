@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-travancore",
+ "label": "Travancore",
+ "records": [
+  {
+   "name": "Padmanabhapuram",
+   "start": 1729,
+   "end": 1795,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Travancore",
+   "source_name": "Wikipedia: Kingdom of Travancore",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Thiruvananthapuram",
+   "start": 1795,
+   "end": 1949,
+   "source_url": "https://en.wikipedia.org/wiki/Thiruvananthapuram",
+   "source_name": "Wikipedia: Thiruvananthapuram",
+   "confidence": "curated-verified"
+  }
+ ]
+}

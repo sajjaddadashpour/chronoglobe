@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-hyderabad",
+ "label": "Hyderabad State",
+ "start": 1724,
+ "end": 1948,
+ "records": [
+  {
+   "name": "Asaf Jah I",
+   "title": "Nizam",
+   "start": 1724,
+   "end": 1748,
+   "article": "https://en.wikipedia.org/wiki/Asaf_Jah_I",
+   "source_url": "https://en.wikipedia.org/wiki/Hyderabad_State",
+   "source_name": "Wikipedia: Hyderabad State",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Asaf_Jah_I",
+   "polity_id": "in-hyderabad"
+  },
+  {
+   "name": "Mir Osman Ali Khan",
+   "title": "Nizam",
+   "start": 1911,
+   "end": 1948,
+   "article": "https://en.wikipedia.org/wiki/Mir_Osman_Ali_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Hyderabad_State",
+   "source_name": "Wikipedia: Hyderabad State",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mir_Osman_Ali_Khan",
+   "polity_id": "in-hyderabad"
+  }
+ ]
+}

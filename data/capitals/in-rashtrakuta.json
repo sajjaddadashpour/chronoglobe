@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-rashtrakuta",
+ "label": "Rashtrakuta dynasty",
+ "records": [
+  {
+   "name": "Manyakheta",
+   "start": 818,
+   "end": 982,
+   "source_url": "https://en.wikipedia.org/wiki/Rashtrakuta_dynasty",
+   "source_name": "Wikipedia: Rashtrakuta dynasty",
+   "confidence": "curated-verified"
+  }
+ ]
+}

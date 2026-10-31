@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "polity_id": "in-chola",
+ "label": "Chola Empire",
+ "start": 848,
+ "end": 1279,
+ "records": [
+  {
+   "name": "Vijayalaya Chola",
+   "title": "Chola emperor",
+   "start": 848,
+   "end": 871,
+   "article": "https://en.wikipedia.org/wiki/Vijayalaya_Chola",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Vijayalaya_Chola",
+   "polity_id": "in-chola"
+  },
+  {
+   "name": "Aditya I",
+   "title": "Chola emperor",
+   "start": 871,
+   "end": 907,
+   "article": "https://en.wikipedia.org/wiki/Aditya_I",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Aditya_I",
+   "polity_id": "in-chola"
+  },
+  {
+   "name": "Parantaka I",
+   "title": "Chola emperor",
+   "start": 907,
+   "end": 955,
+   "article": "https://en.wikipedia.org/wiki/Parantaka_I",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Parantaka_I",
+   "polity_id": "in-chola"
+  },
+  {
+   "name": "Rajaraja I",
+   "title": "Chola emperor",
+   "start": 985,
+   "end": 1014,
+   "article": "https://en.wikipedia.org/wiki/Rajaraja_I",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Rajaraja_I",
+   "polity_id": "in-chola"
+  },
+  {
+   "name": "Rajendra I",
+   "title": "Chola emperor",
+   "start": 1014,
+   "end": 1044,
+   "article": "https://en.wikipedia.org/wiki/Rajendra_I",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Rajendra_I",
+   "polity_id": "in-chola"
+  },
+  {
+   "name": "Rajadhiraja I",
+   "title": "Chola emperor",
+   "start": 1044,
+   "end": 1054,
+   "article": "https://en.wikipedia.org/wiki/Rajadhiraja_Chola",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Rajadhiraja_Chola",
+   "polity_id": "in-chola"
+  },
+  {
+   "name": "Rajendra II",
+   "title": "Chola emperor",
+   "start": 1054,
+   "end": 1063,
+   "article": "https://en.wikipedia.org/wiki/Rajendra_Chola_II",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Rajendra_Chola_II",
+   "polity_id": "in-chola"
+  },
+  {
+   "name": "Virarajendra",
+   "title": "Chola emperor",
+   "start": 1063,
+   "end": 1070,
+   "article": "https://en.wikipedia.org/wiki/Virarajendra_Chola",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Virarajendra_Chola",
+   "polity_id": "in-chola"
+  },
+  {
+   "name": "Kulothunga I",
+   "title": "Chola emperor",
+   "start": 1070,
+   "end": 1120,
+   "article": "https://en.wikipedia.org/wiki/Kulothunga_I",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kulothunga_I",
+   "polity_id": "in-chola"
+  },
+  {
+   "name": "Kulothunga III",
+   "title": "Chola emperor",
+   "start": 1178,
+   "end": 1218,
+   "article": "https://en.wikipedia.org/wiki/Kulothunga_III",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kulothunga_III",
+   "polity_id": "in-chola"
+  },
+  {
+   "name": "Rajendra III",
+   "title": "Chola emperor",
+   "start": 1246,
+   "end": 1279,
+   "article": "https://en.wikipedia.org/wiki/Rajendra_Chola_III",
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Rajendra_Chola_III",
+   "polity_id": "in-chola"
+  }
+ ]
+}

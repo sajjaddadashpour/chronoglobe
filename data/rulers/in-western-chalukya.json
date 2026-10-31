@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "in-western-chalukya",
+ "label": "Western Chalukya Empire",
+ "start": 973,
+ "end": 1189,
+ "records": [
+  {
+   "name": "Tailapa II",
+   "title": "Western Chalukya king",
+   "start": 973,
+   "end": 997,
+   "article": "https://en.wikipedia.org/wiki/Tailapa_II",
+   "source_url": "https://en.wikipedia.org/wiki/Western_Chalukya_Empire",
+   "source_name": "Wikipedia: Western Chalukya Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Tailapa_II",
+   "polity_id": "in-western-chalukya"
+  },
+  {
+   "name": "Someshvara I",
+   "title": "Western Chalukya king",
+   "start": 1042,
+   "end": 1068,
+   "article": "https://en.wikipedia.org/wiki/Someshvara_I",
+   "source_url": "https://en.wikipedia.org/wiki/Western_Chalukya_Empire",
+   "source_name": "Wikipedia: Western Chalukya Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Someshvara_I",
+   "polity_id": "in-western-chalukya"
+  },
+  {
+   "name": "Vikramaditya VI",
+   "title": "Western Chalukya king",
+   "start": 1076,
+   "end": 1126,
+   "article": "https://en.wikipedia.org/wiki/Vikramaditya_VI",
+   "source_url": "https://en.wikipedia.org/wiki/Western_Chalukya_Empire",
+   "source_name": "Wikipedia: Western Chalukya Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Vikramaditya_VI",
+   "polity_id": "in-western-chalukya"
+  }
+ ]
+}

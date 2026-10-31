@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-paramara",
+ "label": "Paramara dynasty",
+ "start": 800,
+ "end": 1305,
+ "records": [
+  {
+   "name": "Bhoja",
+   "title": "Paramara king",
+   "start": 1010,
+   "end": 1055,
+   "article": "https://en.wikipedia.org/wiki/Bhoja",
+   "source_url": "https://en.wikipedia.org/wiki/Paramara_dynasty",
+   "source_name": "Wikipedia: Paramara dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Bhoja",
+   "polity_id": "in-paramara"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-gajapati",
+ "label": "Gajapati Empire",
+ "records": [
+  {
+   "name": "Cuttack",
+   "start": 1434,
+   "end": 1541,
+   "source_url": "https://en.wikipedia.org/wiki/Cuttack",
+   "source_name": "Wikipedia: Cuttack",
+   "confidence": "curated-verified"
+  }
+ ]
+}

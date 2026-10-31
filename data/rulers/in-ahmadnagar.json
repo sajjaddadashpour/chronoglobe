@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-ahmadnagar",
+ "label": "Ahmadnagar Sultanate",
+ "start": 1490,
+ "end": 1636,
+ "records": [
+  {
+   "name": "Malik Ahmad Nizam Shah I",
+   "title": "Sultan",
+   "start": 1490,
+   "end": 1510,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_Nizam_Shah_I",
+   "source_url": "https://en.wikipedia.org/wiki/Ahmadnagar_Sultanate",
+   "source_name": "Wikipedia: Ahmadnagar Sultanate",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ahmad_Nizam_Shah_I",
+   "polity_id": "in-ahmadnagar"
+  }
+ ]
+}

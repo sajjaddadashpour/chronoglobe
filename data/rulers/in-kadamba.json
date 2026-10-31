@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-kadamba",
+ "label": "Kadamba dynasty",
+ "start": 345,
+ "end": 540,
+ "records": [
+  {
+   "name": "Mayurasharma",
+   "title": "Kadamba king",
+   "start": 345,
+   "end": 365,
+   "article": "https://en.wikipedia.org/wiki/Mayurasharma",
+   "source_url": "https://en.wikipedia.org/wiki/Kadamba_dynasty",
+   "source_name": "Wikipedia: Kadamba dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mayurasharma",
+   "polity_id": "in-kadamba"
+  }
+ ]
+}

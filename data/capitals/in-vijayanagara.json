@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "polity_id": "in-vijayanagara",
+ "label": "Vijayanagara Empire",
+ "records": [
+  {
+   "name": "Vijayanagara (Hampi)",
+   "start": 1336,
+   "end": 1565,
+   "source_url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "source_name": "Wikipedia: Vijayanagara Empire",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Penukonda",
+   "start": 1565,
+   "end": 1592,
+   "source_url": "https://en.wikipedia.org/wiki/Penukonda",
+   "source_name": "Wikipedia: Penukonda",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Chandragiri",
+   "start": 1592,
+   "end": 1604,
+   "source_url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "source_name": "Wikipedia: Vijayanagara Empire",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Vellore",
+   "start": 1604,
+   "end": 1646,
+   "source_url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "source_name": "Wikipedia: Vijayanagara Empire",
+   "confidence": "curated-verified"
+  }
+ ]
+}

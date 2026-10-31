@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-golconda",
+ "label": "Golconda Sultanate",
+ "records": [
+  {
+   "name": "Golconda",
+   "start": 1518,
+   "end": 1591,
+   "source_url": "https://en.wikipedia.org/wiki/Golconda",
+   "source_name": "Wikipedia: Golconda",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Hyderabad",
+   "start": 1591,
+   "end": 1687,
+   "source_url": "https://en.wikipedia.org/wiki/Hyderabad",
+   "source_name": "Wikipedia: Hyderabad",
+   "confidence": "curated-verified"
+  }
+ ]
+}

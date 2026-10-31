@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-maitraka",
+ "label": "Maitraka dynasty",
+ "records": [
+  {
+   "name": "Valabhi",
+   "start": 475,
+   "end": 776,
+   "source_url": "https://en.wikipedia.org/wiki/Maitraka_dynasty",
+   "source_name": "Wikipedia: Maitraka dynasty",
+   "confidence": "curated-verified"
+  }
+ ]
+}

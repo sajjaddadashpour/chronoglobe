@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-western-chalukya",
+ "label": "Western Chalukya Empire",
+ "records": [
+  {
+   "name": "Manyakheta Basavakalyan",
+   "start": 973,
+   "end": 1189,
+   "source_url": "https://en.wikipedia.org/wiki/Western_Chalukya_Empire",
+   "source_name": "Wikipedia: Western Chalukya Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

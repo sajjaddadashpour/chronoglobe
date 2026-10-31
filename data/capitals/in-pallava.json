@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-pallava",
+ "label": "Pallava dynasty",
+ "records": [
+  {
+   "name": "Kanchipuram",
+   "start": 275,
+   "end": 897,
+   "source_url": "https://en.wikipedia.org/wiki/Kanchipuram",
+   "source_name": "Wikipedia: Kanchipuram",
+   "confidence": "curated-verified"
+  }
+ ]
+}

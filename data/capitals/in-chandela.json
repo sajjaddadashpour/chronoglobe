@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-chandela",
+ "label": "Chandelas of Jejakabhukti",
+ "records": [
+  {
+   "name": "Khajuraho",
+   "start": 831,
+   "end": 1315,
+   "source_url": "https://en.wikipedia.org/wiki/Chandelas_of_Jejakabhukti",
+   "source_name": "Wikipedia: Chandelas of Jejakabhukti",
+   "confidence": "curated-verified"
+  }
+ ]
+}

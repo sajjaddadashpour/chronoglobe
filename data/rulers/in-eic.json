@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "polity_id": "in-eic",
+ "label": "Company rule in India",
+ "start": 1757,
+ "end": 1858,
+ "records": [
+  {
+   "name": "Warren Hastings",
+   "title": "Governor-General",
+   "start": 1773,
+   "end": 1785,
+   "article": "https://en.wikipedia.org/wiki/Warren_Hastings",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors-general_of_India",
+   "source_name": "Wikipedia: List of governors-general of India",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Warren_Hastings",
+   "polity_id": "in-eic"
+  },
+  {
+   "name": "Charles Cornwallis",
+   "title": "Governor-General",
+   "start": 1786,
+   "end": 1793,
+   "article": "https://en.wikipedia.org/wiki/Charles_Cornwallis%2C_1st_Marquess_Cornwallis",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors-general_of_India",
+   "source_name": "Wikipedia: List of governors-general of India",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_Cornwallis%2C_1st_Marquess_Cornwallis",
+   "polity_id": "in-eic"
+  },
+  {
+   "name": "Richard Wellesley",
+   "title": "Governor-General",
+   "start": 1798,
+   "end": 1805,
+   "article": "https://en.wikipedia.org/wiki/Richard_Wellesley%2C_1st_Marquess_Wellesley",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors-general_of_India",
+   "source_name": "Wikipedia: List of governors-general of India",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Richard_Wellesley%2C_1st_Marquess_Wellesley",
+   "polity_id": "in-eic"
+  },
+  {
+   "name": "Lord Dalhousie",
+   "title": "Governor-General",
+   "start": 1848,
+   "end": 1856,
+   "article": "https://en.wikipedia.org/wiki/James_Broun-Ramsay%2C_1st_Marquess_of_Dalhousie",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors-general_of_India",
+   "source_name": "Wikipedia: List of governors-general of India",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/James_Broun-Ramsay%2C_1st_Marquess_of_Dalhousie",
+   "polity_id": "in-eic"
+  },
+  {
+   "name": "Charles Canning",
+   "title": "Governor-General",
+   "start": 1856,
+   "end": 1858,
+   "article": "https://en.wikipedia.org/wiki/Charles_Canning%2C_1st_Earl_Canning",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors-general_of_India",
+   "source_name": "Wikipedia: List of governors-general of India",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Charles_Canning%2C_1st_Earl_Canning",
+   "polity_id": "in-eic"
+  }
+ ]
+}

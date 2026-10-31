@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-ghaznavid",
+ "label": "Ghaznavid Empire",
+ "records": [
+  {
+   "name": "Ghazni",
+   "start": 977,
+   "end": 1163,
+   "source_url": "https://en.wikipedia.org/wiki/Ghazni",
+   "source_name": "Wikipedia: Ghazni",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Lahore",
+   "start": 1163,
+   "end": 1186,
+   "source_url": "https://en.wikipedia.org/wiki/Lahore",
+   "source_name": "Wikipedia: Lahore",
+   "confidence": "curated-verified"
+  }
+ ]
+}

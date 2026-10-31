@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-sena",
+ "label": "Sena dynasty",
+ "start": 1070,
+ "end": 1230,
+ "records": [
+  {
+   "name": "Ballala Sena",
+   "title": "Sena king",
+   "start": 1159,
+   "end": 1179,
+   "article": "https://en.wikipedia.org/wiki/Ballala_Sena",
+   "source_url": "https://en.wikipedia.org/wiki/Sena_dynasty",
+   "source_name": "Wikipedia: Sena dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ballala_Sena",
+   "polity_id": "in-sena"
+  },
+  {
+   "name": "Lakshmana Sena",
+   "title": "Sena king",
+   "start": 1179,
+   "end": 1206,
+   "article": "https://en.wikipedia.org/wiki/Lakshmana_Sena",
+   "source_url": "https://en.wikipedia.org/wiki/Sena_dynasty",
+   "source_name": "Wikipedia: Sena dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Lakshmana_Sena",
+   "polity_id": "in-sena"
+  }
+ ]
+}

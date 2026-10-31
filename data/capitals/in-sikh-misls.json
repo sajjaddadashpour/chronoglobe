@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-sikh-misls",
+ "label": "Sikh Confederacy (Misls)",
+ "records": [
+  {
+   "name": "Amritsar",
+   "start": 1707,
+   "end": 1799,
+   "source_url": "https://en.wikipedia.org/wiki/Sikh_Confederacy",
+   "source_name": "Wikipedia: Sikh Confederacy (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

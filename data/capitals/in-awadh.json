@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-awadh",
+ "label": "Awadh (Oudh)",
+ "records": [
+  {
+   "name": "Faizabad",
+   "start": 1722,
+   "end": 1775,
+   "source_url": "https://en.wikipedia.org/wiki/Oudh_State",
+   "source_name": "Wikipedia: Oudh State",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Lucknow",
+   "start": 1775,
+   "end": 1856,
+   "source_url": "https://en.wikipedia.org/wiki/Lucknow",
+   "source_name": "Wikipedia: Lucknow",
+   "confidence": "curated-verified"
+  }
+ ]
+}

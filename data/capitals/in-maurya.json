@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-maurya",
+ "label": "Maurya Empire",
+ "records": [
+  {
+   "name": "Pataliputra",
+   "start": -322,
+   "end": -185,
+   "source_url": "https://en.wikipedia.org/wiki/Pataliputra",
+   "source_name": "Wikipedia: Pataliputra",
+   "confidence": "curated-verified"
+  }
+ ]
+}

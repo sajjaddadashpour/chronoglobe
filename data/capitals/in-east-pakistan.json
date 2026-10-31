@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-east-pakistan",
+ "label": "East Pakistan",
+ "records": [
+  {
+   "name": "Dacca (Dhaka)",
+   "start": 1947,
+   "end": 1971,
+   "source_url": "https://en.wikipedia.org/wiki/Dhaka",
+   "source_name": "Wikipedia: Dhaka",
+   "confidence": "curated-verified"
+  }
+ ]
+}

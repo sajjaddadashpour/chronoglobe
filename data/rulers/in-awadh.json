@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "in-awadh",
+ "label": "Awadh (Oudh)",
+ "start": 1722,
+ "end": 1858,
+ "records": [
+  {
+   "name": "Saadat Ali Khan I",
+   "title": "Nawab",
+   "start": 1722,
+   "end": 1739,
+   "article": "https://en.wikipedia.org/wiki/Saadat_Ali_Khan_I",
+   "source_url": "https://en.wikipedia.org/wiki/Oudh_State",
+   "source_name": "Wikipedia: Oudh State",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Saadat_Ali_Khan_I",
+   "polity_id": "in-awadh"
+  },
+  {
+   "name": "Shuja-ud-Daula",
+   "title": "Nawab",
+   "start": 1754,
+   "end": 1775,
+   "article": "https://en.wikipedia.org/wiki/Shuja-ud-Daula",
+   "source_url": "https://en.wikipedia.org/wiki/Oudh_State",
+   "source_name": "Wikipedia: Oudh State",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Shuja-ud-Daula",
+   "polity_id": "in-awadh"
+  },
+  {
+   "name": "Wajid Ali Shah",
+   "title": "Nawab",
+   "start": 1847,
+   "end": 1856,
+   "article": "https://en.wikipedia.org/wiki/Wajid_Ali_Shah",
+   "source_url": "https://en.wikipedia.org/wiki/Oudh_State",
+   "source_name": "Wikipedia: Oudh State",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Wajid_Ali_Shah",
+   "polity_id": "in-awadh"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "in-pandya",
+ "label": "Pandya dynasty",
+ "start": -300,
+ "end": 1345,
+ "records": [
+  {
+   "name": "Kadungon",
+   "title": "Pandya king",
+   "start": 590,
+   "end": 620,
+   "article": "https://en.wikipedia.org/wiki/Kadungon",
+   "source_url": "https://en.wikipedia.org/wiki/Pandya_dynasty",
+   "source_name": "Wikipedia: Pandya dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kadungon",
+   "polity_id": "in-pandya"
+  },
+  {
+   "name": "Jatavarman Sundara Pandyan I",
+   "title": "Pandya king",
+   "start": 1251,
+   "end": 1268,
+   "article": "https://en.wikipedia.org/wiki/Jatavarman_Sundara_Pandyan",
+   "source_url": "https://en.wikipedia.org/wiki/Pandya_dynasty",
+   "source_name": "Wikipedia: Pandya dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Jatavarman_Sundara_Pandyan",
+   "polity_id": "in-pandya"
+  },
+  {
+   "name": "Maravarman Kulasekara Pandyan I",
+   "title": "Pandya king",
+   "start": 1268,
+   "end": 1310,
+   "article": "https://en.wikipedia.org/wiki/Maravarman_Kulasekara_Pandyan_I",
+   "source_url": "https://en.wikipedia.org/wiki/Pandya_dynasty",
+   "source_name": "Wikipedia: Pandya dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Maravarman_Kulasekara_Pandyan_I",
+   "polity_id": "in-pandya"
+  }
+ ]
+}

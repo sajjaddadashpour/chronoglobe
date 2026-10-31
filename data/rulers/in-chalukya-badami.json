@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "in-chalukya-badami",
+ "label": "Chalukya dynasty (Badami)",
+ "start": 543,
+ "end": 753,
+ "records": [
+  {
+   "name": "Pulakeshin I",
+   "title": "Chalukya king",
+   "start": 543,
+   "end": 566,
+   "article": "https://en.wikipedia.org/wiki/Pulakeshin_I",
+   "source_url": "https://en.wikipedia.org/wiki/Chalukya_dynasty",
+   "source_name": "Wikipedia: Chalukya dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Pulakeshin_I",
+   "polity_id": "in-chalukya-badami"
+  },
+  {
+   "name": "Kirtivarman I",
+   "title": "Chalukya king",
+   "start": 566,
+   "end": 597,
+   "article": "https://en.wikipedia.org/wiki/Kirtivarman_I",
+   "source_url": "https://en.wikipedia.org/wiki/Chalukya_dynasty",
+   "source_name": "Wikipedia: Chalukya dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kirtivarman_I",
+   "polity_id": "in-chalukya-badami"
+  },
+  {
+   "name": "Vikramaditya I",
+   "title": "Chalukya king",
+   "start": 655,
+   "end": 680,
+   "article": "https://en.wikipedia.org/wiki/Vikramaditya_I",
+   "source_url": "https://en.wikipedia.org/wiki/Chalukya_dynasty",
+   "source_name": "Wikipedia: Chalukya dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Vikramaditya_I",
+   "polity_id": "in-chalukya-badami"
+  }
+ ]
+}

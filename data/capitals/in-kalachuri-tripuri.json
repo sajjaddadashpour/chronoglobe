@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-kalachuri-tripuri",
+ "label": "Kalachuris of Tripuri",
+ "records": [
+  {
+   "name": "Tripuri",
+   "start": 675,
+   "end": 1212,
+   "source_url": "https://en.wikipedia.org/wiki/Kalachuris_of_Tripuri",
+   "source_name": "Wikipedia: Kalachuris of Tripuri",
+   "confidence": "curated-verified"
+  }
+ ]
+}

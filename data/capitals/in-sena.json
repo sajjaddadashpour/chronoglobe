@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-sena",
+ "label": "Sena dynasty",
+ "records": [
+  {
+   "name": "Gauda , Bikrampur , Nabadwip , Lakhnauti",
+   "start": 1070,
+   "end": 1230,
+   "source_url": "https://en.wikipedia.org/wiki/Sena_dynasty",
+   "source_name": "Wikipedia: Sena dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-chera",
+ "label": "Chera dynasty",
+ "records": [
+  {
+   "name": "Vanchi Muchiri Thondi",
+   "start": -300,
+   "end": 1124,
+   "source_url": "https://en.wikipedia.org/wiki/Chera_dynasty",
+   "source_name": "Wikipedia: Chera dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

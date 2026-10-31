@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-eic",
+ "label": "Company rule in India",
+ "records": [
+  {
+   "name": "Calcutta",
+   "start": 1772,
+   "end": 1858,
+   "source_url": "https://en.wikipedia.org/wiki/Company_rule_in_India",
+   "source_name": "Wikipedia: Company rule in India",
+   "confidence": "curated-verified"
+  }
+ ]
+}

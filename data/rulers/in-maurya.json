@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "in-maurya",
+ "label": "Maurya Empire",
+ "start": -322,
+ "end": -185,
+ "records": [
+  {
+   "name": "Chandragupta Maurya",
+   "title": "Mauryan emperor",
+   "start": -322,
+   "end": -297,
+   "article": "https://en.wikipedia.org/wiki/Chandragupta_Maurya",
+   "source_url": "https://en.wikipedia.org/wiki/Maurya_Empire",
+   "source_name": "Wikipedia: Maurya Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Chandragupta_Maurya",
+   "polity_id": "in-maurya"
+  },
+  {
+   "name": "Bindusara",
+   "title": "Mauryan emperor",
+   "start": -297,
+   "end": -273,
+   "article": "https://en.wikipedia.org/wiki/Bindusara",
+   "source_url": "https://en.wikipedia.org/wiki/Maurya_Empire",
+   "source_name": "Wikipedia: Maurya Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Bindusara",
+   "polity_id": "in-maurya"
+  },
+  {
+   "name": "Ashoka",
+   "title": "Mauryan emperor",
+   "start": -268,
+   "end": -232,
+   "article": "https://en.wikipedia.org/wiki/Ashoka",
+   "source_url": "https://en.wikipedia.org/wiki/Maurya_Empire",
+   "source_name": "Wikipedia: Maurya Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ashoka",
+   "polity_id": "in-maurya"
+  },
+  {
+   "name": "Dasharatha",
+   "title": "Mauryan emperor",
+   "start": -232,
+   "end": -224,
+   "article": "https://en.wikipedia.org/wiki/Dasharatha_Maurya",
+   "source_url": "https://en.wikipedia.org/wiki/Maurya_Empire",
+   "source_name": "Wikipedia: Maurya Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Dasharatha_Maurya",
+   "polity_id": "in-maurya"
+  },
+  {
+   "name": "Samprati",
+   "title": "Mauryan emperor",
+   "start": -224,
+   "end": -215,
+   "article": "https://en.wikipedia.org/wiki/Samprati",
+   "source_url": "https://en.wikipedia.org/wiki/Maurya_Empire",
+   "source_name": "Wikipedia: Maurya Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Samprati",
+   "polity_id": "in-maurya"
+  },
+  {
+   "name": "Brihadratha",
+   "title": "Mauryan emperor",
+   "start": -187,
+   "end": -185,
+   "article": "https://en.wikipedia.org/wiki/Brihadratha_Maurya",
+   "source_url": "https://en.wikipedia.org/wiki/Maurya_Empire",
+   "source_name": "Wikipedia: Maurya Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Brihadratha_Maurya",
+   "polity_id": "in-maurya"
+  }
+ ]
+}

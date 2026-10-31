@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-satavahana",
+ "label": "Satavahana dynasty",
+ "records": [
+  {
+   "name": "Pratishthana Amaravati Pauni Junnar",
+   "start": -100,
+   "end": 225,
+   "source_url": "https://en.wikipedia.org/wiki/Satavahana_dynasty",
+   "source_name": "Wikipedia: Satavahana dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

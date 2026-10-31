@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-kalachuri-tripuri",
+ "label": "Kalachuris of Tripuri",
+ "start": 675,
+ "end": 1212,
+ "records": [
+  {
+   "name": "Lakshmikarna",
+   "title": "Kalachuri king",
+   "start": 1041,
+   "end": 1073,
+   "article": "https://en.wikipedia.org/wiki/Lakshmikarna",
+   "source_url": "https://en.wikipedia.org/wiki/Kalachuris_of_Tripuri",
+   "source_name": "Wikipedia: Kalachuris of Tripuri",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Lakshmikarna",
+   "polity_id": "in-kalachuri-tripuri"
+  }
+ ]
+}

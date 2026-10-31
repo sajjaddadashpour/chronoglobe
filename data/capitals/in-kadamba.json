@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-kadamba",
+ "label": "Kadamba dynasty",
+ "records": [
+  {
+   "name": "Banavasi",
+   "start": 345,
+   "end": 540,
+   "source_url": "https://en.wikipedia.org/wiki/Banavasi",
+   "source_name": "Wikipedia: Banavasi",
+   "confidence": "curated-verified"
+  }
+ ]
+}

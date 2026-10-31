@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-panchala",
+ "label": "Panchala",
+ "records": [
+  {
+   "name": "Ahichatra , Kampila",
+   "start": -1100,
+   "end": -350,
+   "source_url": "https://en.wikipedia.org/wiki/Panchala",
+   "source_name": "Wikipedia: Panchala (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

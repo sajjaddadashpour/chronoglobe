@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-magadha-shishunaga",
+ "label": "Magadha (Shishunaga dynasty)",
+ "start": -413,
+ "end": -345,
+ "records": [
+  {
+   "name": "Shishunaga",
+   "title": "King of Magadha",
+   "start": -413,
+   "end": -395,
+   "article": "https://en.wikipedia.org/wiki/Shishunaga",
+   "source_url": "https://en.wikipedia.org/wiki/Shaishunaga_dynasty",
+   "source_name": "Wikipedia: Shaishunaga dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Shishunaga",
+   "polity_id": "in-magadha-shishunaga"
+  }
+ ]
+}

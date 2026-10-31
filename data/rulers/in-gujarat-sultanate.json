@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "polity_id": "in-gujarat-sultanate",
+ "label": "Gujarat Sultanate",
+ "start": 1407,
+ "end": 1573,
+ "records": [
+  {
+   "name": "Ahmad Shah I",
+   "title": "Sultan of Gujarat",
+   "start": 1411,
+   "end": 1442,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_Shah_I",
+   "source_url": "https://en.wikipedia.org/wiki/Gujarat_Sultanate",
+   "source_name": "Wikipedia: Gujarat Sultanate",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ahmad_Shah_I",
+   "polity_id": "in-gujarat-sultanate"
+  },
+  {
+   "name": "Mahmud Begada",
+   "title": "Sultan of Gujarat",
+   "start": 1458,
+   "end": 1511,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_Begada",
+   "source_url": "https://en.wikipedia.org/wiki/Gujarat_Sultanate",
+   "source_name": "Wikipedia: Gujarat Sultanate",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mahmud_Begada",
+   "polity_id": "in-gujarat-sultanate"
+  }
+ ]
+}

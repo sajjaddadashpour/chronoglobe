@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-chola",
+ "label": "Chola Empire",
+ "records": [
+  {
+   "name": "Thanjavur",
+   "start": 848,
+   "end": 1025,
+   "source_url": "https://en.wikipedia.org/wiki/Chola_dynasty",
+   "source_name": "Wikipedia: Chola dynasty",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Gangaikonda Cholapuram",
+   "start": 1025,
+   "end": 1279,
+   "source_url": "https://en.wikipedia.org/wiki/Gangaikonda_Cholapuram",
+   "source_name": "Wikipedia: Gangaikonda Cholapuram",
+   "confidence": "curated-verified"
+  }
+ ]
+}

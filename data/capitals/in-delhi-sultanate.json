@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "polity_id": "in-delhi-sultanate",
+ "label": "Delhi Sultanate",
+ "records": [
+  {
+   "name": "Lahore",
+   "start": 1206,
+   "end": 1210,
+   "source_url": "https://en.wikipedia.org/wiki/Lahore",
+   "source_name": "Wikipedia: Lahore",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Badaun",
+   "start": 1210,
+   "end": 1214,
+   "source_url": "https://en.wikipedia.org/wiki/Budaun",
+   "source_name": "Wikipedia: Budaun",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Delhi",
+   "start": 1214,
+   "end": 1327,
+   "source_url": "https://en.wikipedia.org/wiki/Delhi",
+   "source_name": "Wikipedia: Delhi",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Daulatabad",
+   "start": 1327,
+   "end": 1335,
+   "source_url": "https://en.wikipedia.org/wiki/Daulatabad%2C_Maharashtra",
+   "source_name": "Wikipedia: Daulatabad, Maharashtra",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Delhi",
+   "start": 1335,
+   "end": 1506,
+   "source_url": "https://en.wikipedia.org/wiki/Delhi_Sultanate",
+   "source_name": "Wikipedia: Delhi Sultanate",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Agra",
+   "start": 1506,
+   "end": 1526,
+   "source_url": "https://en.wikipedia.org/wiki/Delhi_Sultanate",
+   "source_name": "Wikipedia: Delhi Sultanate",
+   "confidence": "curated-verified"
+  }
+ ]
+}

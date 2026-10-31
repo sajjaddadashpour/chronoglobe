@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "in-eastern-ganga",
+ "label": "Eastern Ganga dynasty",
+ "start": 1078,
+ "end": 1434,
+ "records": [
+  {
+   "name": "Narasimhadeva I",
+   "title": "Ganga king",
+   "start": 1238,
+   "end": 1264,
+   "article": "https://en.wikipedia.org/wiki/Narasimhadeva_I",
+   "source_url": "https://en.wikipedia.org/wiki/Eastern_Ganga_dynasty",
+   "source_name": "Wikipedia: Eastern Ganga dynasty",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Narasimhadeva_I",
+   "polity_id": "in-eastern-ganga"
+  }
+ ]
+}

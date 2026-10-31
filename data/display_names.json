@@ -287,5 +287,111 @@
    "name": "Aden Colony and Protectorate",
    "source": "https://en.wikipedia.org/wiki/Aden_Protectorate"
   }
+ ],
+ "Chola Empire": [
+  {
+   "from": 1280,
+   "to": 1345,
+   "name": "Pandya dynasty",
+   "source": "https://en.wikipedia.org/wiki/Pandya_dynasty"
+  },
+  {
+   "from": 1346,
+   "to": 1646,
+   "name": "Vijayanagara Empire",
+   "source": "https://en.wikipedia.org/wiki/Vijayanagara_Empire"
+  }
+ ],
+ "Mauryan Empire": [
+  {
+   "from": -184,
+   "to": -73,
+   "name": "Shunga Empire",
+   "source": "https://en.wikipedia.org/wiki/Shunga_Empire"
+  }
+ ],
+ "Bangladesh": [
+  {
+   "from": 1947,
+   "to": 1954,
+   "name": "East Bengal (Pakistan)",
+   "source": "https://en.wikipedia.org/wiki/East_Bengal"
+  },
+  {
+   "from": 1955,
+   "to": 1970,
+   "name": "East Pakistan",
+   "source": "https://en.wikipedia.org/wiki/East_Pakistan"
+  }
+ ],
+ "Satavahanihara": [
+  {
+   "from": -99999,
+   "to": 225,
+   "name": "Satavahana dynasty",
+   "source": "https://en.wikipedia.org/wiki/Satavahana_dynasty"
+  }
+ ],
+ "Paramas": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Paramara dynasty",
+   "source": "https://en.wikipedia.org/wiki/Paramara_dynasty"
+  }
+ ],
+ "Klachuris": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Kalachuris of Tripuri",
+   "source": "https://en.wikipedia.org/wiki/Kalachuris_of_Tripuri"
+  }
+ ],
+ "Shaskanka": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Gauda Kingdom (Shashanka)",
+   "source": "https://en.wikipedia.org/wiki/Gauda_Kingdom"
+  }
+ ],
+ "Saka Kingdom": [
+  {
+   "from": 35,
+   "to": 415,
+   "name": "Western Satraps (Saka)",
+   "source": "https://en.wikipedia.org/wiki/Western_Satraps"
+  }
+ ],
+ "Indus valley civilization": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Indus Valley Civilisation",
+   "source": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation"
+  }
+ ],
+ "Sikhs": [
+  {
+   "from": 1799,
+   "to": 1849,
+   "name": "Sikh Empire",
+   "source": "https://en.wikipedia.org/wiki/Sikh_Empire"
+  },
+  {
+   "from": 1707,
+   "to": 1798,
+   "name": "Sikh Confederacy (Misls)",
+   "source": "https://en.wikipedia.org/wiki/Sikh_Confederacy"
+  }
+ ],
+ "Nizam's Dominions": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Hyderabad State (Nizam's Dominions)",
+   "source": "https://en.wikipedia.org/wiki/Hyderabad_State"
+  }
  ]
 }

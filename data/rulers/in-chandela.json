@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "in-chandela",
+ "label": "Chandelas of Jejakabhukti",
+ "start": 831,
+ "end": 1315,
+ "records": [
+  {
+   "name": "Yashovarman",
+   "title": "Chandela king",
+   "start": 925,
+   "end": 950,
+   "article": "https://en.wikipedia.org/wiki/Yashovarman_%28Chandela_dynasty%29",
+   "source_url": "https://en.wikipedia.org/wiki/Chandelas_of_Jejakabhukti",
+   "source_name": "Wikipedia: Chandelas of Jejakabhukti",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Yashovarman_%28Chandela_dynasty%29",
+   "polity_id": "in-chandela"
+  },
+  {
+   "name": "Dhanga",
+   "title": "Chandela king",
+   "start": 950,
+   "end": 999,
+   "article": "https://en.wikipedia.org/wiki/Dhanga",
+   "source_url": "https://en.wikipedia.org/wiki/Chandelas_of_Jejakabhukti",
+   "source_name": "Wikipedia: Chandelas of Jejakabhukti",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Dhanga",
+   "polity_id": "in-chandela"
+  },
+  {
+   "name": "Vidyadhara",
+   "title": "Chandela king",
+   "start": 1003,
+   "end": 1035,
+   "article": "https://en.wikipedia.org/wiki/Vidyadhara_%28Chandela_ruler%29",
+   "source_url": "https://en.wikipedia.org/wiki/Chandelas_of_Jejakabhukti",
+   "source_name": "Wikipedia: Chandelas of Jejakabhukti",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Vidyadhara_%28Chandela_ruler%29",
+   "polity_id": "in-chandela"
+  }
+ ]
+}

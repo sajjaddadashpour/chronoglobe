@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-pratihara",
+ "label": "Gurjara-Pratihara dynasty",
+ "records": [
+  {
+   "name": "Kannauj",
+   "start": 810,
+   "end": 1036,
+   "source_url": "https://en.wikipedia.org/wiki/Gurjara-Pratihara_dynasty",
+   "source_name": "Wikipedia: Gurjara-Pratihara dynasty",
+   "confidence": "curated-verified"
+  }
+ ]
+}

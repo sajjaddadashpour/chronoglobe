@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "in-gupta",
+ "label": "Gupta Empire",
+ "start": 240,
+ "end": 550,
+ "records": [
+  {
+   "name": "Chandragupta I",
+   "title": "Gupta emperor",
+   "start": 319,
+   "end": 335,
+   "article": "https://en.wikipedia.org/wiki/Chandragupta_I",
+   "source_url": "https://en.wikipedia.org/wiki/Gupta_Empire",
+   "source_name": "Wikipedia: Gupta Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Chandragupta_I",
+   "polity_id": "in-gupta"
+  },
+  {
+   "name": "Samudragupta",
+   "title": "Gupta emperor",
+   "start": 335,
+   "end": 375,
+   "article": "https://en.wikipedia.org/wiki/Samudragupta",
+   "source_url": "https://en.wikipedia.org/wiki/Gupta_Empire",
+   "source_name": "Wikipedia: Gupta Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Samudragupta",
+   "polity_id": "in-gupta"
+  },
+  {
+   "name": "Chandragupta II",
+   "title": "Gupta emperor",
+   "start": 375,
+   "end": 415,
+   "article": "https://en.wikipedia.org/wiki/Chandragupta_II",
+   "source_url": "https://en.wikipedia.org/wiki/Gupta_Empire",
+   "source_name": "Wikipedia: Gupta Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Chandragupta_II",
+   "polity_id": "in-gupta"
+  },
+  {
+   "name": "Kumaragupta I",
+   "title": "Gupta emperor",
+   "start": 415,
+   "end": 455,
+   "article": "https://en.wikipedia.org/wiki/Kumaragupta_I",
+   "source_url": "https://en.wikipedia.org/wiki/Gupta_Empire",
+   "source_name": "Wikipedia: Gupta Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Kumaragupta_I",
+   "polity_id": "in-gupta"
+  },
+  {
+   "name": "Skandagupta",
+   "title": "Gupta emperor",
+   "start": 455,
+   "end": 467,
+   "article": "https://en.wikipedia.org/wiki/Skandagupta",
+   "source_url": "https://en.wikipedia.org/wiki/Gupta_Empire",
+   "source_name": "Wikipedia: Gupta Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Skandagupta",
+   "polity_id": "in-gupta"
+  },
+  {
+   "name": "Budhagupta",
+   "title": "Gupta emperor",
+   "start": 476,
+   "end": 495,
+   "article": "https://en.wikipedia.org/wiki/Budhagupta",
+   "source_url": "https://en.wikipedia.org/wiki/Gupta_Empire",
+   "source_name": "Wikipedia: Gupta Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Budhagupta",
+   "polity_id": "in-gupta"
+  }
+ ]
+}

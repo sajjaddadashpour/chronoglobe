@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-sur",
+ "label": "Sur Empire",
+ "records": [
+  {
+   "name": "Sasaram Delhi",
+   "start": 1540,
+   "end": 1556,
+   "source_url": "https://en.wikipedia.org/wiki/Sur_Empire",
+   "source_name": "Wikipedia: Sur Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}
