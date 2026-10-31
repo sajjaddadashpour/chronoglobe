@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "polity_id": "c-qatar",
+ "label": "Qatar",
+ "start": 1971,
+ "end": null,
+ "records": [
+  {
+   "name": "Ahmad bin Ali Al Thani",
+   "title": "Emir of the State of Qatar",
+   "start": 1960,
+   "end": 1972,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_bin_Ali_Al_Thani",
+   "wikidata": "Q2827460",
+   "source_url": "https://www.wikidata.org/wiki/Q25711499",
+   "source_name": "Wikidata: Emir of the State of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  },
+  {
+   "name": "Khalifa bin Hamad Al Thani",
+   "title": "Emir of the State of Qatar",
+   "start": 1972,
+   "end": 1995,
+   "article": "https://en.wikipedia.org/wiki/Khalifa_bin_Hamad_Al_Thani",
+   "wikidata": "Q2072385",
+   "source_url": "https://www.wikidata.org/wiki/Q25711499",
+   "source_name": "Wikidata: Emir of the State of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  },
+  {
+   "name": "Hamad bin Khalifa Al Thani",
+   "title": "Emir of the State of Qatar",
+   "start": 1995,
+   "end": 2013,
+   "article": "https://en.wikipedia.org/wiki/Hamad_bin_Khalifa_Al_Thani",
+   "wikidata": "Q57360",
+   "source_url": "https://www.wikidata.org/wiki/Q25711499",
+   "source_name": "Wikidata: Emir of the State of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  },
+  {
+   "name": "Tamim bin Hamad Al Thani",
+   "title": "Emir of the State of Qatar",
+   "start": 2013,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Tamim_bin_Hamad_Al_Thani",
+   "wikidata": "Q1855372",
+   "source_url": "https://www.wikidata.org/wiki/Q25711499",
+   "source_name": "Wikidata: Emir of the State of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  },
+  {
+   "name": "Khalifa bin Hamad Al Thani",
+   "title": "Prime Minister of Qatar",
+   "start": 1970,
+   "end": 1995,
+   "article": "https://en.wikipedia.org/wiki/Khalifa_bin_Hamad_Al_Thani",
+   "wikidata": "Q2072385",
+   "source_url": "https://www.wikidata.org/wiki/Q30100647",
+   "source_name": "Wikidata: Prime Minister of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  },
+  {
+   "name": "Hamad bin Khalifa Al Thani",
+   "title": "Prime Minister of Qatar",
+   "start": 1995,
+   "end": 1996,
+   "article": "https://en.wikipedia.org/wiki/Hamad_bin_Khalifa_Al_Thani",
+   "wikidata": "Q57360",
+   "source_url": "https://www.wikidata.org/wiki/Q30100647",
+   "source_name": "Wikidata: Prime Minister of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  },
+  {
+   "name": "Abdullah bin Khalifa Al Thani",
+   "title": "Prime Minister of Qatar",
+   "start": 1996,
+   "end": 2007,
+   "article": "https://en.wikipedia.org/wiki/Abdullah_bin_Khalifa_Al_Thani",
+   "wikidata": "Q317771",
+   "source_url": "https://www.wikidata.org/wiki/Q30100647",
+   "source_name": "Wikidata: Prime Minister of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  },
+  {
+   "name": "Hamad bin Jassim bin Jaber Al Thani",
+   "title": "Prime Minister of Qatar",
+   "start": 2007,
+   "end": 2013,
+   "article": "https://en.wikipedia.org/wiki/Hamad_bin_Jassim_bin_Jaber_Al_Thani",
+   "wikidata": "Q57734",
+   "source_url": "https://www.wikidata.org/wiki/Q30100647",
+   "source_name": "Wikidata: Prime Minister of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  },
+  {
+   "name": "Abdullah bin Nasser bin Khalifa Al Thani",
+   "title": "Prime Minister of Qatar",
+   "start": 2013,
+   "end": 2020,
+   "article": "https://en.wikipedia.org/wiki/Abdullah_bin_Nasser_Al_Thani_(prime_minister)",
+   "wikidata": "Q4666105",
+   "source_url": "https://www.wikidata.org/wiki/Q30100647",
+   "source_name": "Wikidata: Prime Minister of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  },
+  {
+   "name": "Khalid bin Khalifa bin Abdul Aziz Al Thani",
+   "title": "Prime Minister of Qatar",
+   "start": 2020,
+   "end": 2023,
+   "article": "https://en.wikipedia.org/wiki/Khalid_bin_Khalifa_bin_Abdul_Aziz_Al_Thani",
+   "wikidata": "Q83849153",
+   "source_url": "https://www.wikidata.org/wiki/Q30100647",
+   "source_name": "Wikidata: Prime Minister of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  },
+  {
+   "name": "Mohammed bin Abdulrahman Al Thani",
+   "title": "Prime Minister of Qatar",
+   "start": 2023,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Mohammed_bin_Abdulrahman_bin_Jassim_Al_Thani",
+   "wikidata": "Q23020336",
+   "source_url": "https://www.wikidata.org/wiki/Q30100647",
+   "source_name": "Wikidata: Prime Minister of Qatar (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-qatar"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "polity_id": "c-gambia",
+ "label": "The Gambia",
+ "start": 1965,
+ "end": null,
+ "records": [
+  {
+   "name": "Dawda Kairaba Jawara",
+   "title": "President of the Gambia",
+   "start": 1970,
+   "end": 1994,
+   "article": "https://en.wikipedia.org/wiki/Dawda_Jawara",
+   "wikidata": "Q312716",
+   "source_url": "https://www.wikidata.org/wiki/Q15921518",
+   "source_name": "Wikidata: President of the Gambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-gambia"
+  },
+  {
+   "name": "Yahya Jammeh",
+   "title": "President of the Gambia",
+   "start": 1996,
+   "end": 2017,
+   "article": "https://en.wikipedia.org/wiki/Yahya_Jammeh",
+   "wikidata": "Q57356",
+   "source_url": "https://www.wikidata.org/wiki/Q15921518",
+   "source_name": "Wikidata: President of the Gambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-gambia"
+  },
+  {
+   "name": "Adama Barrow",
+   "title": "President of the Gambia",
+   "start": 2017,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Adama_Barrow",
+   "wikidata": "Q27917049",
+   "source_url": "https://www.wikidata.org/wiki/Q15921518",
+   "source_name": "Wikidata: President of the Gambia (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-gambia"
+  }
+ ]
+}

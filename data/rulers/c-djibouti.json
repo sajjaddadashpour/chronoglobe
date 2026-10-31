@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "polity_id": "c-djibouti",
+ "label": "Djibouti",
+ "start": 1977,
+ "end": null,
+ "records": [
+  {
+   "name": "Hassan Gouled Aptidon",
+   "title": "President of Djibouti",
+   "start": 1977,
+   "end": 1999,
+   "article": "https://en.wikipedia.org/wiki/Hassan_Gouled_Aptidon",
+   "wikidata": "Q297667",
+   "source_url": "https://www.wikidata.org/wiki/Q19058485",
+   "source_name": "Wikidata: President of Djibouti (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-djibouti"
+  },
+  {
+   "name": "Ismail Omar Guelleh",
+   "title": "President of Djibouti",
+   "start": 1999,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Isma%C3%AFl_Omar_Guelleh",
+   "wikidata": "Q57390",
+   "source_url": "https://www.wikidata.org/wiki/Q19058485",
+   "source_name": "Wikidata: President of Djibouti (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-djibouti"
+  },
+  {
+   "name": "Hassan Gouled Aptidon",
+   "title": "Prime Minister of Djibouti",
+   "start": 1977,
+   "end": 1977,
+   "article": "https://en.wikipedia.org/wiki/Hassan_Gouled_Aptidon",
+   "wikidata": "Q297667",
+   "source_url": "https://www.wikidata.org/wiki/Q30100591",
+   "source_name": "Wikidata: Prime Minister of Djibouti (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-djibouti"
+  },
+  {
+   "name": "Ahmed Dini Ahmed",
+   "title": "Prime Minister of Djibouti",
+   "start": 1977,
+   "end": 1978,
+   "article": "https://en.wikipedia.org/wiki/Ahmed_Dini_Ahmed",
+   "wikidata": "Q401214",
+   "source_url": "https://www.wikidata.org/wiki/Q30100591",
+   "source_name": "Wikidata: Prime Minister of Djibouti (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-djibouti"
+  },
+  {
+   "name": "Abdallah Mohamed Kamil",
+   "title": "Prime Minister of Djibouti",
+   "start": 1978,
+   "end": 1978,
+   "article": "https://en.wikipedia.org/wiki/Abdallah_Mohamed_Kamil",
+   "wikidata": "Q2820935",
+   "source_url": "https://www.wikidata.org/wiki/Q30100591",
+   "source_name": "Wikidata: Prime Minister of Djibouti (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-djibouti"
+  },
+  {
+   "name": "Barkat Gourad Hamadou",
+   "title": "Prime Minister of Djibouti",
+   "start": 1978,
+   "end": 2001,
+   "article": "https://en.wikipedia.org/wiki/Barkat_Gourad_Hamadou",
+   "wikidata": "Q727071",
+   "source_url": "https://www.wikidata.org/wiki/Q30100591",
+   "source_name": "Wikidata: Prime Minister of Djibouti (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-djibouti"
+  },
+  {
+   "name": "Dileita Mohamed Dileita",
+   "title": "Prime Minister of Djibouti",
+   "start": 2001,
+   "end": 2013,
+   "article": "https://en.wikipedia.org/wiki/Dileita_Mohamed_Dileita",
+   "wikidata": "Q57683",
+   "source_url": "https://www.wikidata.org/wiki/Q30100591",
+   "source_name": "Wikidata: Prime Minister of Djibouti (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-djibouti"
+  },
+  {
+   "name": "Abdoulkader Kamil Mohamed",
+   "title": "Prime Minister of Djibouti",
+   "start": 2013,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Abdoulkader_Kamil_Mohamed",
+   "wikidata": "Q10522744",
+   "source_url": "https://www.wikidata.org/wiki/Q30100591",
+   "source_name": "Wikidata: Prime Minister of Djibouti (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-djibouti"
+  }
+ ]
+}

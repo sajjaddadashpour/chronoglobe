@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-buganda",
+ "label": "Buganda",
+ "records": [
+  {
+   "name": "Mengo",
+   "start": 1300,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Buganda",
+   "source_name": "Wikipedia: Buganda (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

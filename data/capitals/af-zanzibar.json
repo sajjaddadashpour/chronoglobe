@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-zanzibar",
+ "label": "Sultanate of Zanzibar",
+ "records": [
+  {
+   "name": "Stone Town",
+   "start": 1698,
+   "end": 1964,
+   "source_url": "https://en.wikipedia.org/wiki/Sultanate_of_Zanzibar",
+   "source_name": "Wikipedia: Sultanate of Zanzibar (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

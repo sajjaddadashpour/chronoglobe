@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-songhai",
+ "label": "Songhai Empire",
+ "records": [
+  {
+   "name": "Gao",
+   "start": 1430,
+   "end": 1591,
+   "source_url": "https://en.wikipedia.org/wiki/Songhai_Empire",
+   "source_name": "Wikipedia: Songhai Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

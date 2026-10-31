@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "af-portuguese-guinea",
+ "label": "Portuguese Guinea",
+ "records": [
+  {
+   "name": "Bolama",
+   "start": 1852,
+   "end": 1942,
+   "source_url": "https://en.wikipedia.org/wiki/Portuguese_Guinea",
+   "source_name": "Wikipedia: Portuguese Guinea (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Bissau",
+   "start": 1942,
+   "end": 1974,
+   "source_url": "https://en.wikipedia.org/wiki/Portuguese_Guinea",
+   "source_name": "Wikipedia: Portuguese Guinea (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

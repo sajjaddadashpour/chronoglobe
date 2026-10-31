@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "polity_id": "af-kanem-bornu",
+ "label": "Kanem–Bornu Empire",
+ "records": [
+  {
+   "name": "Njimi",
+   "start": 700,
+   "end": 1380,
+   "source_url": "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire",
+   "source_name": "Wikipedia: Kanem–Bornu Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ngazargamu",
+   "start": 1472,
+   "end": 1809,
+   "source_url": "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire",
+   "source_name": "Wikipedia: Kanem–Bornu Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Kafela",
+   "start": 1813,
+   "end": 1846,
+   "source_url": "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire",
+   "source_name": "Wikipedia: Kanem–Bornu Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Kukawa",
+   "start": 1846,
+   "end": 1893,
+   "source_url": "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire",
+   "source_name": "Wikipedia: Kanem–Bornu Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Dikwa",
+   "start": 1893,
+   "end": 1902,
+   "source_url": "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire",
+   "source_name": "Wikipedia: Kanem–Bornu Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

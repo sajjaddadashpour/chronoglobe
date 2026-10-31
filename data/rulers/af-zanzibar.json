@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "polity_id": "af-zanzibar",
+ "label": "Sultanate of Zanzibar",
+ "start": 1698,
+ "end": 1964,
+ "records": [
+  {
+   "name": "Majid bin Said of Zanzibar",
+   "title": "Sultan of Zanzibar",
+   "start": 1870,
+   "end": 1888,
+   "article": "https://en.wikipedia.org/wiki/Majid_bin_Said_of_Zanzibar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Zanzibar",
+   "source_name": "Wikipedia: List of sultans of Zanzibar",
+   "confidence": "parsed-list",
+   "polity_id": "af-zanzibar"
+  },
+  {
+   "name": "Barghash bin Said of Zanzibar",
+   "title": "Sultan of Zanzibar",
+   "start": 1888,
+   "end": 1890,
+   "article": "https://en.wikipedia.org/wiki/Barghash_bin_Said_of_Zanzibar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Zanzibar",
+   "source_name": "Wikipedia: List of sultans of Zanzibar",
+   "confidence": "parsed-list",
+   "polity_id": "af-zanzibar"
+  },
+  {
+   "name": "Khalifah bin Said of Zanzibar",
+   "title": "Sultan of Zanzibar",
+   "start": 1890,
+   "end": 1893,
+   "article": "https://en.wikipedia.org/wiki/Khalifah_bin_Said_of_Zanzibar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Zanzibar",
+   "source_name": "Wikipedia: List of sultans of Zanzibar",
+   "confidence": "parsed-list",
+   "polity_id": "af-zanzibar"
+  },
+  {
+   "name": "Ali bin Said of Zanzibar",
+   "title": "Sultan of Zanzibar",
+   "start": 1893,
+   "end": 1896,
+   "article": "https://en.wikipedia.org/wiki/Ali_bin_Said_of_Zanzibar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Zanzibar",
+   "source_name": "Wikipedia: List of sultans of Zanzibar",
+   "confidence": "parsed-list",
+   "polity_id": "af-zanzibar"
+  },
+  {
+   "name": "Hamad bin Thuwaini of Zanzibar",
+   "title": "Sultan of Zanzibar",
+   "start": 1896,
+   "end": 1896,
+   "article": "https://en.wikipedia.org/wiki/Hamad_bin_Thuwaini_of_Zanzibar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Zanzibar",
+   "source_name": "Wikipedia: List of sultans of Zanzibar",
+   "confidence": "parsed-list",
+   "polity_id": "af-zanzibar"
+  },
+  {
+   "name": "Khalid bin Barghash of Zanzibar",
+   "title": "Sultan of Zanzibar",
+   "start": 1896,
+   "end": 1902,
+   "article": "https://en.wikipedia.org/wiki/Khalid_bin_Barghash_of_Zanzibar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Zanzibar",
+   "source_name": "Wikipedia: List of sultans of Zanzibar",
+   "confidence": "parsed-list",
+   "polity_id": "af-zanzibar"
+  },
+  {
+   "name": "Hamoud bin Mohammed of Zanzibar",
+   "title": "Sultan of Zanzibar",
+   "start": 1902,
+   "end": 1911,
+   "article": "https://en.wikipedia.org/wiki/Hamoud_bin_Mohammed_of_Zanzibar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Zanzibar",
+   "source_name": "Wikipedia: List of sultans of Zanzibar",
+   "confidence": "parsed-list",
+   "polity_id": "af-zanzibar"
+  },
+  {
+   "name": "Ali bin Hamud of Zanzibar",
+   "title": "Sultan of Zanzibar",
+   "start": 1911,
+   "end": 1960,
+   "article": "https://en.wikipedia.org/wiki/Ali_bin_Hamud_of_Zanzibar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Zanzibar",
+   "source_name": "Wikipedia: List of sultans of Zanzibar",
+   "confidence": "parsed-list",
+   "polity_id": "af-zanzibar"
+  },
+  {
+   "name": "Khalifa bin Harub of Zanzibar",
+   "title": "Sultan of Zanzibar",
+   "start": 1960,
+   "end": 1963,
+   "article": "https://en.wikipedia.org/wiki/Khalifa_bin_Harub_of_Zanzibar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Zanzibar",
+   "source_name": "Wikipedia: List of sultans of Zanzibar",
+   "confidence": "parsed-list",
+   "polity_id": "af-zanzibar"
+  },
+  {
+   "name": "Abdullah bin Khalifa of Zanzibar",
+   "title": "Sultan of Zanzibar",
+   "start": 1963,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Abdullah_bin_Khalifa_of_Zanzibar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Zanzibar",
+   "source_name": "Wikipedia: List of sultans of Zanzibar",
+   "confidence": "parsed-list",
+   "polity_id": "af-zanzibar"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-uganda",
+ "label": "Uganda",
+ "records": [
+  {
+   "name": "Kampala",
+   "start": 1962,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Uganda",
+   "source_name": "Wikipedia: Uganda (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

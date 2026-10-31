@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-tunis",
+ "label": "Ottoman Tunisia (Beylik of Tunis)",
+ "records": [
+  {
+   "name": "Tunis",
+   "start": 1574,
+   "end": 1881,
+   "source_url": "https://en.wikipedia.org/wiki/Beylik_of_Tunis",
+   "source_name": "Wikipedia: Beylik of Tunis (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

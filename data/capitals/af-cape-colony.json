@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-cape-colony",
+ "label": "Cape Colony",
+ "records": [
+  {
+   "name": "Cape Town",
+   "start": 1652,
+   "end": 1910,
+   "source_url": "https://en.wikipedia.org/wiki/Cape_Colony",
+   "source_name": "Wikipedia: Cape Colony (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

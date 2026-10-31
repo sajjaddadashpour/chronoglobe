@@ -1,0 +1,251 @@
+{
+ "schema": 1,
+ "polity_id": "af-aksum",
+ "label": "Kingdom of Aksum",
+ "start": -150,
+ "end": 960,
+ "records": [
+  {
+   "name": "Sembrouthes",
+   "title": "King of Aksum",
+   "start": 250,
+   "end": 295,
+   "article": "https://en.wikipedia.org/wiki/Sembrouthes",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Endybis",
+   "title": "King of Aksum",
+   "start": 295,
+   "end": 310,
+   "article": "https://en.wikipedia.org/wiki/Endybis",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Aphilas",
+   "title": "King of Aksum",
+   "start": 310,
+   "end": 320,
+   "article": "https://en.wikipedia.org/wiki/Aphilas",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Ousanas",
+   "title": "King of Aksum",
+   "start": 320,
+   "end": 340,
+   "article": "https://en.wikipedia.org/wiki/Ousanas",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Wazeba of Axum",
+   "title": "King of Aksum",
+   "start": 330,
+   "end": 340,
+   "article": "https://en.wikipedia.org/wiki/Wazeba_of_Axum",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Sofya of Axum",
+   "title": "King of Aksum",
+   "start": 340,
+   "end": 340,
+   "article": "https://en.wikipedia.org/wiki/Sofya_of_Axum",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Ezana of Axum",
+   "title": "King of Aksum",
+   "start": 340,
+   "end": 380,
+   "article": "https://en.wikipedia.org/wiki/Ezana_of_Axum",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "MHDYS",
+   "title": "King of Aksum",
+   "start": 430,
+   "end": 430,
+   "article": "https://en.wikipedia.org/wiki/MHDYS",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Kaleb of Axum",
+   "title": "King of Aksum",
+   "start": 510,
+   "end": 530,
+   "article": "https://en.wikipedia.org/wiki/Kaleb_of_Axum",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Alla Amidas",
+   "title": "King of Aksum",
+   "start": 530,
+   "end": 550,
+   "article": "https://en.wikipedia.org/wiki/Alla_Amidas",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Gebre Meskel",
+   "title": "King of Aksum",
+   "start": 534,
+   "end": 548,
+   "article": "https://en.wikipedia.org/wiki/Gebre_Meskel",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Israel of Axum",
+   "title": "King of Aksum",
+   "start": 550,
+   "end": 570,
+   "article": "https://en.wikipedia.org/wiki/Israel_of_Axum",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Wazena of Axum",
+   "title": "King of Aksum",
+   "start": 550,
+   "end": 560,
+   "article": "https://en.wikipedia.org/wiki/Wazena_of_Axum",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Saifu",
+   "title": "King of Aksum",
+   "start": 577,
+   "end": 580,
+   "article": "https://en.wikipedia.org/wiki/Saifu",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Gersem of Axum",
+   "title": "King of Aksum",
+   "start": 580,
+   "end": 590,
+   "article": "https://en.wikipedia.org/wiki/Gersem_of_Axum",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Ioel",
+   "title": "King of Aksum",
+   "start": 590,
+   "end": 600,
+   "article": "https://en.wikipedia.org/wiki/Ioel",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Hataz",
+   "title": "King of Aksum",
+   "start": 590,
+   "end": 620,
+   "article": "https://en.wikipedia.org/wiki/Hataz",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Najashi",
+   "title": "King of Aksum",
+   "start": 614,
+   "end": 630,
+   "article": "https://en.wikipedia.org/wiki/Najashi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Ayzur",
+   "title": "King of Aksum",
+   "start": 775,
+   "end": 825,
+   "article": "https://en.wikipedia.org/wiki/Ayzur",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Degna Djan",
+   "title": "King of Aksum",
+   "start": 825,
+   "end": 845,
+   "article": "https://en.wikipedia.org/wiki/Degna_Djan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Gudit",
+   "title": "King of Aksum",
+   "start": 845,
+   "end": 885,
+   "article": "https://en.wikipedia.org/wiki/Gudit",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  },
+  {
+   "name": "Dil Na'od",
+   "title": "King of Aksum",
+   "start": 905,
+   "end": 915,
+   "article": "https://en.wikipedia.org/wiki/Dil_Na%27od",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_kings_of_Axum",
+   "source_name": "Wikipedia: List of kings of Axum",
+   "confidence": "parsed-list",
+   "polity_id": "af-aksum"
+  }
+ ]
+}

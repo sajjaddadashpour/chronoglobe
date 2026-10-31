@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-burkina-faso",
+ "label": "Burkina Faso",
+ "records": [
+  {
+   "name": "Ouagadougou",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Burkina_Faso",
+   "source_name": "Wikipedia: Burkina Faso (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

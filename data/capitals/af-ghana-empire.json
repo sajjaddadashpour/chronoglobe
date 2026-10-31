@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-ghana-empire",
+ "label": "Ghana Empire",
+ "records": [
+  {
+   "name": "Koumbi Saleh",
+   "start": 300,
+   "end": 1200,
+   "source_url": "https://en.wikipedia.org/wiki/Ghana_Empire",
+   "source_name": "Wikipedia: Ghana Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-dahomey",
+ "label": "Kingdom of Dahomey",
+ "records": [
+  {
+   "name": "Abomey",
+   "start": 1600,
+   "end": 1904,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

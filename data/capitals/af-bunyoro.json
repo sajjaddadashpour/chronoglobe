@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-bunyoro",
+ "label": "Bunyoro-Kitara",
+ "records": [
+  {
+   "name": "Masindi",
+   "start": 1300,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Bunyoro",
+   "source_name": "Wikipedia: Bunyoro (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

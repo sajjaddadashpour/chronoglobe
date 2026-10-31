@@ -1,0 +1,129 @@
+{
+ "schema": 1,
+ "polity_id": "c-sierra-leone",
+ "label": "Sierra Leone",
+ "start": 1961,
+ "end": null,
+ "records": [
+  {
+   "name": "David J. Francis",
+   "title": "Chief Minister of Sierra Leone",
+   "start": 2018,
+   "end": 2021,
+   "article": "https://en.wikipedia.org/wiki/David_J._Francis_(politician)",
+   "wikidata": "Q53863493",
+   "source_url": "https://www.wikidata.org/wiki/Q56295070",
+   "source_name": "Wikidata: Chief Minister of Sierra Leone (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-sierra-leone"
+  },
+  {
+   "name": "Jacob Jusu Saffa",
+   "title": "Chief Minister of Sierra Leone",
+   "start": 2021,
+   "end": 2023,
+   "article": "https://en.wikipedia.org/wiki/Jacob_Jusu_Saffa",
+   "wikidata": "Q107067181",
+   "source_url": "https://www.wikidata.org/wiki/Q56295070",
+   "source_name": "Wikidata: Chief Minister of Sierra Leone (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-sierra-leone"
+  },
+  {
+   "name": "Siaka Stevens",
+   "title": "President of Sierra Leone",
+   "start": 1971,
+   "end": 1985,
+   "article": "https://en.wikipedia.org/wiki/Siaka_Stevens",
+   "wikidata": "Q515657",
+   "source_url": "https://www.wikidata.org/wiki/Q890010",
+   "source_name": "Wikidata: President of Sierra Leone (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-sierra-leone"
+  },
+  {
+   "name": "Joseph Saidu Momoh",
+   "title": "President of Sierra Leone",
+   "start": 1985,
+   "end": 1992,
+   "article": "https://en.wikipedia.org/wiki/Joseph_Saidu_Momoh",
+   "wikidata": "Q887812",
+   "source_url": "https://www.wikidata.org/wiki/Q890010",
+   "source_name": "Wikidata: President of Sierra Leone (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-sierra-leone"
+  },
+  {
+   "name": "Valentine Strasser",
+   "title": "President of Sierra Leone",
+   "start": 1992,
+   "end": 1996,
+   "article": "https://en.wikipedia.org/wiki/Valentine_Strasser",
+   "wikidata": "Q887565",
+   "source_url": "https://www.wikidata.org/wiki/Q890010",
+   "source_name": "Wikidata: President of Sierra Leone (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-sierra-leone"
+  },
+  {
+   "name": "Ahmed Tejan Kabbah",
+   "title": "President of Sierra Leone",
+   "start": 1996,
+   "end": 1998,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_Tejan_Kabbah",
+   "wikidata": "Q336297",
+   "source_url": "https://www.wikidata.org/wiki/Q890010",
+   "source_name": "Wikidata: President of Sierra Leone (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-sierra-leone"
+  },
+  {
+   "name": "Johnny Paul Koroma",
+   "title": "President of Sierra Leone",
+   "start": 1997,
+   "end": 1998,
+   "article": "https://en.wikipedia.org/wiki/Johnny_Paul_Koroma",
+   "wikidata": "Q888792",
+   "source_url": "https://www.wikidata.org/wiki/Q890010",
+   "source_name": "Wikidata: President of Sierra Leone (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-sierra-leone"
+  },
+  {
+   "name": "Ahmed Tejan Kabbah",
+   "title": "President of Sierra Leone",
+   "start": 1998,
+   "end": 2007,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_Tejan_Kabbah",
+   "wikidata": "Q336297",
+   "source_url": "https://www.wikidata.org/wiki/Q890010",
+   "source_name": "Wikidata: President of Sierra Leone (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-sierra-leone"
+  },
+  {
+   "name": "Ernest Bai Koroma",
+   "title": "President of Sierra Leone",
+   "start": 2007,
+   "end": 2018,
+   "article": "https://en.wikipedia.org/wiki/Ernest_Bai_Koroma",
+   "wikidata": "Q57460",
+   "source_url": "https://www.wikidata.org/wiki/Q890010",
+   "source_name": "Wikidata: President of Sierra Leone (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-sierra-leone"
+  },
+  {
+   "name": "Julius Maada Bio",
+   "title": "President of Sierra Leone",
+   "start": 2018,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Julius_Maada_Bio",
+   "wikidata": "Q283829",
+   "source_url": "https://www.wikidata.org/wiki/Q890010",
+   "source_name": "Wikidata: President of Sierra Leone (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-sierra-leone"
+  }
+ ]
+}

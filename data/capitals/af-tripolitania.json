@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-tripolitania",
+ "label": "Ottoman Tripolitania",
+ "records": [
+  {
+   "name": "Tripoli",
+   "start": 1551,
+   "end": 1912,
+   "source_url": "https://en.wikipedia.org/wiki/Ottoman_Tripolitania",
+   "source_name": "Wikipedia: Ottoman Tripolitania (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-togo",
+ "label": "Togo",
+ "records": [
+  {
+   "name": "Lomé",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Togo",
+   "source_name": "Wikipedia: Togo (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

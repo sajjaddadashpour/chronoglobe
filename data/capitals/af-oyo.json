@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "af-oyo",
+ "label": "Oyo Empire",
+ "records": [
+  {
+   "name": "Oyo-Igboho",
+   "start": 1550,
+   "end": 1615,
+   "source_url": "https://en.wikipedia.org/wiki/Oyo_Empire",
+   "source_name": "Wikipedia: Oyo Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Oyo-Ile",
+   "start": 1300,
+   "end": 1835,
+   "source_url": "https://en.wikipedia.org/wiki/Oyo_Empire",
+   "source_name": "Wikipedia: Oyo Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "polity_id": "af-asante",
+ "label": "Ashanti Empire",
+ "start": 1670,
+ "end": 1902,
+ "records": [
+  {
+   "name": "Osei Kofi Tutu I",
+   "title": "Asantehene",
+   "start": 1680,
+   "end": 1695,
+   "article": "https://en.wikipedia.org/wiki/Osei_Kofi_Tutu_I",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Opoku Ware I",
+   "title": "Asantehene",
+   "start": 1720,
+   "end": 1750,
+   "article": "https://en.wikipedia.org/wiki/Opoku_Ware_I",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Kusi Obodom",
+   "title": "Asantehene",
+   "start": 1750,
+   "end": 1764,
+   "article": "https://en.wikipedia.org/wiki/Kusi_Obodom",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Osei Kwadwo",
+   "title": "Asantehene",
+   "start": 1764,
+   "end": 1777,
+   "article": "https://en.wikipedia.org/wiki/Osei_Kwadwo",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Osei Kwame Panyin",
+   "title": "Asantehene",
+   "start": 1777,
+   "end": 1803,
+   "article": "https://en.wikipedia.org/wiki/Osei_Kwame_Panyin",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Osei Bonsu",
+   "title": "Asantehene",
+   "start": 1804,
+   "end": 1824,
+   "article": "https://en.wikipedia.org/wiki/Osei_Bonsu",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Osei Yaw Akoto",
+   "title": "Asantehene",
+   "start": 1824,
+   "end": 1834,
+   "article": "https://en.wikipedia.org/wiki/Osei_Yaw_Akoto",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Kwaku Dua I",
+   "title": "Asantehene",
+   "start": 1834,
+   "end": 1867,
+   "article": "https://en.wikipedia.org/wiki/Kwaku_Dua_I",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Kofi Karikari",
+   "title": "Asantehene",
+   "start": 1867,
+   "end": 1874,
+   "article": "https://en.wikipedia.org/wiki/Kofi_Karikari",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Mensa Bonsu",
+   "title": "Asantehene",
+   "start": 1874,
+   "end": 1883,
+   "article": "https://en.wikipedia.org/wiki/Mensa_Bonsu",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Kwaku Dua II",
+   "title": "Asantehene",
+   "start": 1884,
+   "end": 1884,
+   "article": "https://en.wikipedia.org/wiki/Kwaku_Dua_II",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  },
+  {
+   "name": "Prempeh I",
+   "title": "Asantehene",
+   "start": 1888,
+   "end": 1895,
+   "article": "https://en.wikipedia.org/wiki/Prempeh_I",
+   "source_url": "https://en.wikipedia.org/wiki/Asantehene",
+   "source_name": "Wikipedia: Asantehene",
+   "confidence": "parsed-list",
+   "polity_id": "af-asante"
+  }
+ ]
+}

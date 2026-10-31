@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-lesotho",
+ "label": "Lesotho",
+ "records": [
+  {
+   "name": "Maseru",
+   "start": 1966,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Lesotho",
+   "source_name": "Wikipedia: Lesotho (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

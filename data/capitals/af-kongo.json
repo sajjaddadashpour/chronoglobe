@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-kongo",
+ "label": "Kingdom of Kongo",
+ "records": [
+  {
+   "name": "São Salvador",
+   "start": 1390,
+   "end": 1914,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Kongo",
+   "source_name": "Wikipedia: Kingdom of Kongo (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

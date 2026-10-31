@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-burundi",
+ "label": "Burundi",
+ "records": [
+  {
+   "name": "Gitega Bujumbura",
+   "start": 1962,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Burundi",
+   "source_name": "Wikipedia: Burundi (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

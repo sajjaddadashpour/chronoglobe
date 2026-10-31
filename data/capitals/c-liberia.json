@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-liberia",
+ "label": "Liberia",
+ "records": [
+  {
+   "name": "Monrovia",
+   "start": 1847,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Liberia",
+   "source_name": "Wikipedia: Liberia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

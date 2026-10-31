@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-algiers",
+ "label": "Regency of Algiers",
+ "records": [
+  {
+   "name": "Algiers",
+   "start": 1516,
+   "end": 1830,
+   "source_url": "https://en.wikipedia.org/wiki/Regency_of_Algiers",
+   "source_name": "Wikipedia: Regency of Algiers (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

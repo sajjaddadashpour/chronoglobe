@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "polity_id": "c-senegal",
+ "label": "Senegal",
+ "start": 1960,
+ "end": null,
+ "records": [
+  {
+   "name": "Léopold Sédar Senghor",
+   "title": "President of Senegal",
+   "start": 1960,
+   "end": 1980,
+   "article": "https://en.wikipedia.org/wiki/L%C3%A9opold_S%C3%A9dar_Senghor",
+   "wikidata": "Q154545",
+   "source_url": "https://www.wikidata.org/wiki/Q19116034",
+   "source_name": "Wikidata: President of Senegal (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-senegal"
+  },
+  {
+   "name": "Abdou Diouf",
+   "title": "President of Senegal",
+   "start": 1981,
+   "end": 2000,
+   "article": "https://en.wikipedia.org/wiki/Abdou_Diouf",
+   "wikidata": "Q219728",
+   "source_url": "https://www.wikidata.org/wiki/Q19116034",
+   "source_name": "Wikidata: President of Senegal (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-senegal"
+  },
+  {
+   "name": "Abdoulaye Wade",
+   "title": "President of Senegal",
+   "start": 2000,
+   "end": 2012,
+   "article": "https://en.wikipedia.org/wiki/Abdoulaye_Wade",
+   "wikidata": "Q106963",
+   "source_url": "https://www.wikidata.org/wiki/Q19116034",
+   "source_name": "Wikidata: President of Senegal (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-senegal"
+  },
+  {
+   "name": "Macky Sall",
+   "title": "President of Senegal",
+   "start": 2012,
+   "end": 2024,
+   "article": "https://en.wikipedia.org/wiki/Macky_Sall",
+   "wikidata": "Q57438",
+   "source_url": "https://www.wikidata.org/wiki/Q19116034",
+   "source_name": "Wikidata: President of Senegal (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-senegal"
+  },
+  {
+   "name": "Bassirou Diomaye Faye",
+   "title": "President of Senegal",
+   "start": 2024,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Bassirou_Diomaye_Faye",
+   "wikidata": "Q124382437",
+   "source_url": "https://www.wikidata.org/wiki/Q19116034",
+   "source_name": "Wikidata: President of Senegal (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-senegal"
+  }
+ ]
+}

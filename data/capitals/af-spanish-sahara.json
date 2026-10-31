@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "af-spanish-sahara",
+ "label": "Spanish Sahara",
+ "records": [
+  {
+   "name": "Villa Cisneros",
+   "start": 1884,
+   "end": 1940,
+   "source_url": "https://en.wikipedia.org/wiki/Spanish_Sahara",
+   "source_name": "Wikipedia: Spanish Sahara (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "El Aaiún",
+   "start": 1940,
+   "end": 1976,
+   "source_url": "https://en.wikipedia.org/wiki/Spanish_Sahara",
+   "source_name": "Wikipedia: Spanish Sahara (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

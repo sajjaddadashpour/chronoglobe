@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-equatorial-guinea",
+ "label": "Equatorial Guinea",
+ "records": [
+  {
+   "name": "Malabo",
+   "start": 1968,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Equatorial_Guinea",
+   "source_name": "Wikipedia: Equatorial Guinea (infobox) (administrative capital)",
+   "confidence": "manual-checked"
+  }
+ ]
+}

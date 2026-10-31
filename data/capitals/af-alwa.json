@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-alwa",
+ "label": "Alodia (Alwa)",
+ "records": [
+  {
+   "name": "Soba",
+   "start": 500,
+   "end": 1504,
+   "source_url": "https://en.wikipedia.org/wiki/Alodia",
+   "source_name": "Wikipedia: Alodia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-south-sudan",
+ "label": "South Sudan",
+ "records": [
+  {
+   "name": "Juba",
+   "start": 2011,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/South_Sudan",
+   "source_name": "Wikipedia: South Sudan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-gabon",
+ "label": "Gabon",
+ "records": [
+  {
+   "name": "Libreville",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Gabon",
+   "source_name": "Wikipedia: Gabon (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

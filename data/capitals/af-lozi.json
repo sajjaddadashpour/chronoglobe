@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-lozi",
+ "label": "Barotseland (Lozi)",
+ "records": [
+  {
+   "name": "Limulunga",
+   "start": 1933,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Barotseland",
+   "source_name": "Wikipedia: Barotseland (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

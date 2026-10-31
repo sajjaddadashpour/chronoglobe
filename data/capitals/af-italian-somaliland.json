@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-italian-somaliland",
+ "label": "Italian Somaliland",
+ "records": [
+  {
+   "name": "Mogadiscio",
+   "start": 1889,
+   "end": 1960,
+   "source_url": "https://en.wikipedia.org/wiki/Italian_Somaliland",
+   "source_name": "Wikipedia: Italian Somaliland (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

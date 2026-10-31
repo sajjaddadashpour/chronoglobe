@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-benin",
+ "label": "Benin",
+ "records": [
+  {
+   "name": "Porto-Novo",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Benin",
+   "source_name": "Wikipedia: Benin (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-hafsid",
+ "label": "Hafsid dynasty",
+ "records": [
+  {
+   "name": "Tunis",
+   "start": 1229,
+   "end": 1574,
+   "source_url": "https://en.wikipedia.org/wiki/Hafsid_dynasty",
+   "source_name": "Wikipedia: Hafsid dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

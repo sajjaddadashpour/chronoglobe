@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "af-bagirmi",
+ "label": "Kingdom of Baguirmi",
+ "records": [
+  {
+   "name": "Massenya",
+   "start": 1522,
+   "end": 1893,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Baguirmi",
+   "source_name": "Wikipedia: Kingdom of Baguirmi (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Chekna",
+   "start": 1893,
+   "end": 1897,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Baguirmi",
+   "source_name": "Wikipedia: Kingdom of Baguirmi (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

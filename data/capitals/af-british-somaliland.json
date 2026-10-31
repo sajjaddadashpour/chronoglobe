@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "af-british-somaliland",
+ "label": "British Somaliland",
+ "records": [
+  {
+   "name": "Berbera",
+   "start": 1941,
+   "end": 1941,
+   "source_url": "https://en.wikipedia.org/wiki/British_Somaliland",
+   "source_name": "Wikipedia: British Somaliland (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Hargeisa",
+   "start": 1941,
+   "end": 1941,
+   "source_url": "https://en.wikipedia.org/wiki/British_Somaliland",
+   "source_name": "Wikipedia: British Somaliland (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

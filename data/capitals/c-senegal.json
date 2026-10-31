@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-senegal",
+ "label": "Senegal",
+ "records": [
+  {
+   "name": "Dakar",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Senegal",
+   "source_name": "Wikipedia: Senegal (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-ghana",
+ "label": "Ghana",
+ "records": [
+  {
+   "name": "Accra",
+   "start": 1957,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Ghana",
+   "source_name": "Wikipedia: Ghana (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

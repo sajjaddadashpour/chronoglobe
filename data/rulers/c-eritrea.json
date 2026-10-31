@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "c-eritrea",
+ "label": "Eritrea",
+ "start": 1993,
+ "end": null,
+ "records": [
+  {
+   "name": "Isaias Afwerki",
+   "title": "President of Eritrea",
+   "start": 1993,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Isaias_Afwerki",
+   "wikidata": "Q57348",
+   "source_url": "https://www.wikidata.org/wiki/Q19108193",
+   "source_name": "Wikidata: President of Eritrea (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-eritrea"
+  }
+ ]
+}

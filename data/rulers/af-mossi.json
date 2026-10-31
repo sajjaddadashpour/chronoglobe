@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "polity_id": "af-mossi",
+ "label": "Mossi Kingdoms",
+ "start": 1300,
+ "end": 1896,
+ "records": [
+  {
+   "name": "Goabga",
+   "title": "Mogho Naba",
+   "start": 1599,
+   "end": 1599,
+   "article": "https://en.wikipedia.org/wiki/Goabga",
+   "source_url": "https://en.wikipedia.org/wiki/Mogho_Naba",
+   "source_name": "Wikipedia: Mogho Naba",
+   "confidence": "parsed-list",
+   "polity_id": "af-mossi"
+  },
+  {
+   "name": "Zombré",
+   "title": "Mogho Naba",
+   "start": 1744,
+   "end": 1744,
+   "article": "https://en.wikipedia.org/wiki/Zombr%C3%A9",
+   "source_url": "https://en.wikipedia.org/wiki/Mogho_Naba",
+   "source_name": "Wikipedia: Mogho Naba",
+   "confidence": "parsed-list",
+   "polity_id": "af-mossi"
+  },
+  {
+   "name": "Sawadogo",
+   "title": "Mogho Naba",
+   "start": 1834,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Sawadogo",
+   "source_url": "https://en.wikipedia.org/wiki/Mogho_Naba",
+   "source_name": "Wikipedia: Mogho Naba",
+   "confidence": "parsed-list",
+   "polity_id": "af-mossi"
+  }
+ ]
+}

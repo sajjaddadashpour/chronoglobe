@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "c-benin",
+ "label": "Benin",
+ "start": 1960,
+ "end": null,
+ "records": [
+  {
+   "name": "Mathieu Kérékou",
+   "title": "President of the Republic of Benin",
+   "start": 1980,
+   "end": 1991,
+   "article": "https://en.wikipedia.org/wiki/Mathieu_K%C3%A9r%C3%A9kou",
+   "wikidata": "Q206719",
+   "source_url": "https://www.wikidata.org/wiki/Q2407810",
+   "source_name": "Wikidata: President of the Republic of Benin (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-benin"
+  },
+  {
+   "name": "Nicéphore Soglo",
+   "title": "President of the Republic of Benin",
+   "start": 1991,
+   "end": 1996,
+   "article": "https://en.wikipedia.org/wiki/Nic%C3%A9phore_Soglo",
+   "wikidata": "Q336218",
+   "source_url": "https://www.wikidata.org/wiki/Q2407810",
+   "source_name": "Wikidata: President of the Republic of Benin (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-benin"
+  },
+  {
+   "name": "Mathieu Kérékou",
+   "title": "President of the Republic of Benin",
+   "start": 1996,
+   "end": 2006,
+   "article": "https://en.wikipedia.org/wiki/Mathieu_K%C3%A9r%C3%A9kou",
+   "wikidata": "Q206719",
+   "source_url": "https://www.wikidata.org/wiki/Q2407810",
+   "source_name": "Wikidata: President of the Republic of Benin (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-benin"
+  },
+  {
+   "name": "Thomas Boni Yayi",
+   "title": "President of the Republic of Benin",
+   "start": 2006,
+   "end": 2016,
+   "article": "https://en.wikipedia.org/wiki/Thomas_Boni_Yayi",
+   "wikidata": "Q29196",
+   "source_url": "https://www.wikidata.org/wiki/Q2407810",
+   "source_name": "Wikidata: President of the Republic of Benin (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-benin"
+  },
+  {
+   "name": "Patrice Talon",
+   "title": "President of the Republic of Benin",
+   "start": 2016,
+   "end": 2026,
+   "article": "https://en.wikipedia.org/wiki/Patrice_Talon",
+   "wikidata": "Q16669148",
+   "source_url": "https://www.wikidata.org/wiki/Q2407810",
+   "source_name": "Wikidata: President of the Republic of Benin (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-benin"
+  },
+  {
+   "name": "Romuald Wadagni",
+   "title": "President of the Republic of Benin",
+   "start": 2026,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Romuald_Wadagni",
+   "wikidata": "Q24951128",
+   "source_url": "https://www.wikidata.org/wiki/Q2407810",
+   "source_name": "Wikidata: President of the Republic of Benin (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-benin"
+  }
+ ]
+}

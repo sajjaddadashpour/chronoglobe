@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-lebanon",
+ "label": "Lebanon",
+ "records": [
+  {
+   "name": "Beirut",
+   "start": 1943,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Lebanon",
+   "source_name": "Wikipedia: Lebanon (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

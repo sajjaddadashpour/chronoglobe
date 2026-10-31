@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-asante",
+ "label": "Ashanti Empire",
+ "records": [
+  {
+   "name": "Kumasi",
+   "start": 1670,
+   "end": 1902,
+   "source_url": "https://en.wikipedia.org/wiki/Ashanti_Empire",
+   "source_name": "Wikipedia: Ashanti Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

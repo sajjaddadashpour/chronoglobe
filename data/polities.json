@@ -11366,6 +11366,815 @@
    "end": 1400,
    "article": "Corsica",
    "sources": []
+  },
+  {
+   "id": "af-benin",
+   "label": "Kingdom of Benin",
+   "start": 1180,
+   "end": 1897,
+   "article": "Kingdom_of_Benin",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Oba_of_Benin",
+     "section": ".",
+     "title": "Oba of Benin"
+    }
+   ]
+  },
+  {
+   "id": "c-benin",
+   "label": "Benin",
+   "start": 1960,
+   "end": null,
+   "article": "Benin",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q962"
+    }
+   ]
+  },
+  {
+   "id": "af-kanem-bornu",
+   "label": "Kanem–Bornu Empire",
+   "start": 700,
+   "end": 1900,
+   "article": "Kanem–Bornu_Empire",
+   "sources": []
+  },
+  {
+   "id": "af-merina",
+   "label": "Merina Kingdom",
+   "start": 1540,
+   "end": 1897,
+   "article": "Merina_Kingdom",
+   "sources": []
+  },
+  {
+   "id": "af-kongo",
+   "label": "Kingdom of Kongo",
+   "start": 1390,
+   "end": 1914,
+   "article": "Kingdom_of_Kongo",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Kongo",
+     "section": ".",
+     "title": "Manikongo"
+    }
+   ]
+  },
+  {
+   "id": "af-ghana-empire",
+   "label": "Ghana Empire",
+   "start": 300,
+   "end": 1200,
+   "article": "Ghana_Empire",
+   "sources": []
+  },
+  {
+   "id": "c-ghana",
+   "label": "Ghana",
+   "start": 1957,
+   "end": null,
+   "article": "Ghana",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q117"
+    }
+   ]
+  },
+  {
+   "id": "af-mossi",
+   "label": "Mossi Kingdoms",
+   "start": 1300,
+   "end": 1896,
+   "article": "Mossi_Kingdoms",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Mogho_Naba",
+     "section": ".",
+     "title": "Mogho Naba"
+    }
+   ]
+  },
+  {
+   "id": "af-oyo",
+   "label": "Oyo Empire",
+   "start": 1300,
+   "end": 1896,
+   "article": "Oyo_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Alaafin_of_Oyo",
+     "section": ".",
+     "title": "Alaafin of Oyo"
+    }
+   ]
+  },
+  {
+   "id": "af-alwa",
+   "label": "Alodia (Alwa)",
+   "start": 500,
+   "end": 1504,
+   "article": "Alodia",
+   "sources": []
+  },
+  {
+   "id": "af-makuria",
+   "label": "Makuria",
+   "start": 500,
+   "end": 1450,
+   "article": "Makuria",
+   "sources": []
+  },
+  {
+   "id": "af-lunda",
+   "label": "Lunda Empire",
+   "start": 1665,
+   "end": 1887,
+   "article": "Lunda_Empire",
+   "sources": []
+  },
+  {
+   "id": "af-luba",
+   "label": "Luba Empire",
+   "start": 1585,
+   "end": 1889,
+   "article": "Luba_Empire",
+   "sources": []
+  },
+  {
+   "id": "af-meroe",
+   "label": "Kingdom of Kush (Meroë)",
+   "start": -1070,
+   "end": 350,
+   "article": "Kingdom_of_Kush",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Kush",
+     "section": ".",
+     "title": "King of Kush"
+    }
+   ]
+  },
+  {
+   "id": "af-aksum",
+   "label": "Kingdom of Aksum",
+   "start": -150,
+   "end": 960,
+   "article": "Kingdom_of_Aksum",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_kings_of_Axum",
+     "section": ".",
+     "title": "King of Aksum"
+    }
+   ]
+  },
+  {
+   "id": "af-hausa",
+   "label": "Hausa Kingdoms",
+   "start": 1000,
+   "end": 1808,
+   "article": "Hausa_Kingdoms",
+   "sources": []
+  },
+  {
+   "id": "af-songhai",
+   "label": "Songhai Empire",
+   "start": 1430,
+   "end": 1591,
+   "article": "Songhai_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Songhai_Empire",
+     "section": ".",
+     "title": "Askia/Sonni of Songhai"
+    }
+   ]
+  },
+  {
+   "id": "af-lozi",
+   "label": "Barotseland (Lozi)",
+   "start": 1700,
+   "end": 1964,
+   "article": "Barotseland",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Litunga",
+     "section": ".",
+     "title": "Litunga"
+    }
+   ]
+  },
+  {
+   "id": "af-wadai",
+   "label": "Wadai Sultanate",
+   "start": 1635,
+   "end": 1912,
+   "article": "Wadai_Sultanate",
+   "sources": []
+  },
+  {
+   "id": "af-darfur",
+   "label": "Sultanate of Darfur",
+   "start": 1603,
+   "end": 1916,
+   "article": "Sultanate_of_Darfur",
+   "sources": []
+  },
+  {
+   "id": "af-cape-colony",
+   "label": "Cape Colony",
+   "start": 1652,
+   "end": 1910,
+   "article": "Cape_Colony",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_governors_of_the_Cape_Colony",
+     "section": ".",
+     "title": "Governor of the Cape"
+    }
+   ]
+  },
+  {
+   "id": "af-asante",
+   "label": "Ashanti Empire",
+   "start": 1670,
+   "end": 1902,
+   "article": "Ashanti_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Asantehene",
+     "section": ".",
+     "title": "Asantehene"
+    }
+   ]
+  },
+  {
+   "id": "af-great-zimbabwe",
+   "label": "Kingdom of Zimbabwe",
+   "start": 1220,
+   "end": 1450,
+   "article": "Kingdom_of_Zimbabwe",
+   "sources": []
+  },
+  {
+   "id": "af-rozvi",
+   "label": "Rozvi Empire",
+   "start": 1660,
+   "end": 1866,
+   "article": "Rozvi_Empire",
+   "sources": []
+  },
+  {
+   "id": "af-hafsid",
+   "label": "Hafsid dynasty",
+   "start": 1229,
+   "end": 1574,
+   "article": "Hafsid_dynasty",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Hafsid_dynasty",
+     "section": ".",
+     "title": "Hafsid sultan"
+    }
+   ]
+  },
+  {
+   "id": "af-bagirmi",
+   "label": "Kingdom of Baguirmi",
+   "start": 1480,
+   "end": 1897,
+   "article": "Kingdom_of_Baguirmi",
+   "sources": []
+  },
+  {
+   "id": "af-dahomey",
+   "label": "Kingdom of Dahomey",
+   "start": 1600,
+   "end": 1904,
+   "article": "Kingdom_of_Dahomey",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Kingdom_of_Dahomey",
+     "section": ".",
+     "title": "King of Dahomey"
+    }
+   ]
+  },
+  {
+   "id": "af-buganda",
+   "label": "Buganda",
+   "start": 1300,
+   "end": null,
+   "article": "Buganda",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Kabaka_of_Buganda",
+     "section": ".",
+     "title": "Kabaka of Buganda"
+    }
+   ]
+  },
+  {
+   "id": "af-bunyoro",
+   "label": "Bunyoro-Kitara",
+   "start": 1300,
+   "end": null,
+   "article": "Bunyoro",
+   "sources": []
+  },
+  {
+   "id": "af-zanzibar",
+   "label": "Sultanate of Zanzibar",
+   "start": 1698,
+   "end": 1964,
+   "article": "Sultanate_of_Zanzibar",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_sultans_of_Zanzibar",
+     "section": ".",
+     "title": "Sultan of Zanzibar"
+    }
+   ]
+  },
+  {
+   "id": "af-algiers",
+   "label": "Regency of Algiers",
+   "start": 1516,
+   "end": 1830,
+   "article": "Regency_of_Algiers",
+   "sources": []
+  },
+  {
+   "id": "af-tunis",
+   "label": "Ottoman Tunisia (Beylik of Tunis)",
+   "start": 1574,
+   "end": 1881,
+   "article": "Beylik_of_Tunis",
+   "sources": []
+  },
+  {
+   "id": "af-tripolitania",
+   "label": "Ottoman Tripolitania",
+   "start": 1551,
+   "end": 1912,
+   "article": "Ottoman_Tripolitania",
+   "sources": []
+  },
+  {
+   "id": "af-blemmyes",
+   "label": "Blemmyes",
+   "start": -600,
+   "end": 700,
+   "article": "Blemmyes",
+   "sources": []
+  },
+  {
+   "id": "af-guanches",
+   "label": "Guanches",
+   "start": -1000,
+   "end": 1496,
+   "article": "Guanches",
+   "sources": []
+  },
+  {
+   "id": "af-portuguese-guinea",
+   "label": "Portuguese Guinea",
+   "start": 1588,
+   "end": 1974,
+   "article": "Portuguese_Guinea",
+   "sources": []
+  },
+  {
+   "id": "af-portuguese-east-africa",
+   "label": "Portuguese Mozambique",
+   "start": 1498,
+   "end": 1975,
+   "article": "Portuguese_Mozambique",
+   "sources": []
+  },
+  {
+   "id": "af-french-west-africa",
+   "label": "French West Africa",
+   "start": 1895,
+   "end": 1958,
+   "article": "French_West_Africa",
+   "sources": []
+  },
+  {
+   "id": "af-french-equatorial-africa",
+   "label": "French Equatorial Africa",
+   "start": 1910,
+   "end": 1958,
+   "article": "French_Equatorial_Africa",
+   "sources": []
+  },
+  {
+   "id": "af-british-somaliland",
+   "label": "British Somaliland",
+   "start": 1884,
+   "end": 1960,
+   "article": "British_Somaliland",
+   "sources": []
+  },
+  {
+   "id": "af-italian-somaliland",
+   "label": "Italian Somaliland",
+   "start": 1889,
+   "end": 1960,
+   "article": "Italian_Somaliland",
+   "sources": []
+  },
+  {
+   "id": "af-spanish-sahara",
+   "label": "Spanish Sahara",
+   "start": 1884,
+   "end": 1976,
+   "article": "Spanish_Sahara",
+   "sources": []
+  },
+  {
+   "id": "c-senegal",
+   "label": "Senegal",
+   "start": 1960,
+   "end": null,
+   "article": "Senegal",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1041"
+    }
+   ]
+  },
+  {
+   "id": "c-sierra-leone",
+   "label": "Sierra Leone",
+   "start": 1961,
+   "end": null,
+   "article": "Sierra_Leone",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1044"
+    }
+   ]
+  },
+  {
+   "id": "c-liberia",
+   "label": "Liberia",
+   "start": 1847,
+   "end": null,
+   "article": "Liberia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1014"
+    }
+   ]
+  },
+  {
+   "id": "c-burundi",
+   "label": "Burundi",
+   "start": 1962,
+   "end": null,
+   "article": "Burundi",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q967"
+    }
+   ]
+  },
+  {
+   "id": "c-tunisia",
+   "label": "Tunisia",
+   "start": 1956,
+   "end": null,
+   "article": "Tunisia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q948"
+    }
+   ]
+  },
+  {
+   "id": "c-eswatini",
+   "label": "Eswatini",
+   "start": 1968,
+   "end": null,
+   "article": "Eswatini",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1050"
+    }
+   ],
+   "capitals_manual": [
+    [
+     "Mbabane",
+     1968,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "c-lesotho",
+   "label": "Lesotho",
+   "start": 1966,
+   "end": null,
+   "article": "Lesotho",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1013"
+    }
+   ]
+  },
+  {
+   "id": "c-equatorial-guinea",
+   "label": "Equatorial Guinea",
+   "start": 1968,
+   "end": null,
+   "article": "Equatorial_Guinea",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q983"
+    }
+   ],
+   "capitals_manual": [
+    [
+     "Malabo",
+     1968,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "c-uganda",
+   "label": "Uganda",
+   "start": 1962,
+   "end": null,
+   "article": "Uganda",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1036"
+    }
+   ]
+  },
+  {
+   "id": "c-rwanda",
+   "label": "Rwanda",
+   "start": 1962,
+   "end": null,
+   "article": "Rwanda",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1037"
+    }
+   ]
+  },
+  {
+   "id": "c-malawi",
+   "label": "Malawi",
+   "start": 1964,
+   "end": null,
+   "article": "Malawi",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1020"
+    }
+   ]
+  },
+  {
+   "id": "c-eritrea",
+   "label": "Eritrea",
+   "start": 1993,
+   "end": null,
+   "article": "Eritrea",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q986"
+    }
+   ]
+  },
+  {
+   "id": "c-togo",
+   "label": "Togo",
+   "start": 1960,
+   "end": null,
+   "article": "Togo",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q945"
+    }
+   ]
+  },
+  {
+   "id": "c-gabon",
+   "label": "Gabon",
+   "start": 1960,
+   "end": null,
+   "article": "Gabon",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1000"
+    }
+   ]
+  },
+  {
+   "id": "c-guinea-bissau",
+   "label": "Guinea-Bissau",
+   "start": 1973,
+   "end": null,
+   "article": "Guinea-Bissau",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1007"
+    }
+   ]
+  },
+  {
+   "id": "c-djibouti",
+   "label": "Djibouti",
+   "start": 1977,
+   "end": null,
+   "article": "Djibouti",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q977"
+    }
+   ]
+  },
+  {
+   "id": "c-gambia",
+   "label": "The Gambia",
+   "start": 1965,
+   "end": null,
+   "article": "The_Gambia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1005"
+    }
+   ]
+  },
+  {
+   "id": "c-guinea",
+   "label": "Guinea",
+   "start": 1958,
+   "end": null,
+   "article": "Guinea",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1006"
+    }
+   ]
+  },
+  {
+   "id": "c-burkina-faso",
+   "label": "Burkina Faso",
+   "start": 1960,
+   "end": null,
+   "article": "Burkina_Faso",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q965"
+    }
+   ]
+  },
+  {
+   "id": "c-south-sudan",
+   "label": "South Sudan",
+   "start": 2011,
+   "end": null,
+   "article": "South_Sudan",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q958"
+    }
+   ]
+  },
+  {
+   "id": "c-sao-tome",
+   "label": "São Tomé and Príncipe",
+   "start": 1975,
+   "end": null,
+   "article": "São_Tomé_and_Príncipe",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1039"
+    }
+   ]
+  },
+  {
+   "id": "c-comoros",
+   "label": "Comoros",
+   "start": 1975,
+   "end": null,
+   "article": "Comoros",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q970"
+    }
+   ]
+  },
+  {
+   "id": "c-qatar",
+   "label": "Qatar",
+   "start": 1971,
+   "end": null,
+   "article": "Qatar",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q846"
+    }
+   ]
+  },
+  {
+   "id": "c-kuwait",
+   "label": "Kuwait",
+   "start": 1961,
+   "end": null,
+   "article": "Kuwait",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q817"
+    }
+   ]
+  },
+  {
+   "id": "c-jordan",
+   "label": "Jordan",
+   "start": 1946,
+   "end": null,
+   "article": "Jordan",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q810"
+    }
+   ]
+  },
+  {
+   "id": "c-syria",
+   "label": "Syria",
+   "start": 1946,
+   "end": null,
+   "article": "Syria",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q858"
+    }
+   ]
+  },
+  {
+   "id": "c-lebanon",
+   "label": "Lebanon",
+   "start": 1943,
+   "end": null,
+   "article": "Lebanon",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q822"
+    }
+   ]
   }
  ],
  "snapshots": {
@@ -12509,6 +13318,224 @@
   ],
   "Corsica": [
    "eu-corsica"
+  ],
+  "Benin": [
+   "af-benin",
+   "c-benin"
+  ],
+  "Kanem-Bornu": [
+   "af-kanem-bornu"
+  ],
+  "Kanem": [
+   "af-kanem-bornu"
+  ],
+  "Merina Kingdom": [
+   "af-merina"
+  ],
+  "Congo": [
+   "af-kongo"
+  ],
+  "Ghana": [
+   "af-ghana-empire",
+   "c-ghana"
+  ],
+  "Empire of Ghana": [
+   "af-ghana-empire"
+  ],
+  "Mossi States": [
+   "af-mossi"
+  ],
+  "Oyo": [
+   "af-oyo"
+  ],
+  "Alwa": [
+   "af-alwa"
+  ],
+  "Makkura": [
+   "af-makuria"
+  ],
+  "Lunda": [
+   "af-lunda"
+  ],
+  "Luba": [
+   "af-luba"
+  ],
+  "Meroe": [
+   "af-meroe"
+  ],
+  "Kush": [
+   "af-meroe"
+  ],
+  "Axum": [
+   "af-aksum"
+  ],
+  "Hausa States": [
+   "af-hausa"
+  ],
+  "Songhai": [
+   "af-songhai"
+  ],
+  "Lozi": [
+   "af-lozi"
+  ],
+  "Wadai": [
+   "af-wadai"
+  ],
+  "Darfur": [
+   "af-darfur"
+  ],
+  "Cape Colony": [
+   "af-cape-colony"
+  ],
+  "Asante": [
+   "af-asante"
+  ],
+  "Great Zimbabwe": [
+   "af-great-zimbabwe"
+  ],
+  "Rozwi": [
+   "af-rozvi"
+  ],
+  "Hafsid Caliphate": [
+   "af-hafsid"
+  ],
+  "Bagirmi": [
+   "af-bagirmi"
+  ],
+  "Dahomey": [
+   "af-dahomey"
+  ],
+  "Buganda": [
+   "af-buganda"
+  ],
+  "Bunyoro": [
+   "af-bunyoro"
+  ],
+  "Zanzibar": [
+   "af-zanzibar"
+  ],
+  "Algiers": [
+   "af-algiers"
+  ],
+  "Tunis": [
+   "af-tunis"
+  ],
+  "Tripolitania": [
+   "af-tripolitania"
+  ],
+  "Blemmyes": [
+   "af-blemmyes"
+  ],
+  "Guanches": [
+   "af-guanches"
+  ],
+  "Portuguese Guinea": [
+   "af-portuguese-guinea"
+  ],
+  "Portuguese East Africa": [
+   "af-portuguese-east-africa"
+  ],
+  "French West Africa": [
+   "af-french-west-africa"
+  ],
+  "French Equatorial Africa": [
+   "af-french-equatorial-africa"
+  ],
+  "British Somaliland": [
+   "af-british-somaliland"
+  ],
+  "Italian Somaliland": [
+   "af-italian-somaliland"
+  ],
+  "Spanish Sahara": [
+   "af-spanish-sahara"
+  ],
+  "Rio De Oro": [
+   "af-spanish-sahara"
+  ],
+  "Senegal": [
+   "c-senegal"
+  ],
+  "Sierra Leone": [
+   "c-sierra-leone"
+  ],
+  "Liberia": [
+   "c-liberia"
+  ],
+  "Burundi": [
+   "c-burundi"
+  ],
+  "Tunisia": [
+   "c-tunisia"
+  ],
+  "Swaziland": [
+   "c-eswatini"
+  ],
+  "Lesotho": [
+   "c-lesotho"
+  ],
+  "Equatorial Guinea": [
+   "c-equatorial-guinea"
+  ],
+  "Uganda": [
+   "c-uganda"
+  ],
+  "Rwanda": [
+   "c-rwanda"
+  ],
+  "Malawi": [
+   "c-malawi"
+  ],
+  "Eritrea": [
+   "c-eritrea"
+  ],
+  "Togo": [
+   "c-togo"
+  ],
+  "Gabon": [
+   "c-gabon"
+  ],
+  "Guinea-Bissau": [
+   "c-guinea-bissau"
+  ],
+  "Djibouti": [
+   "c-djibouti"
+  ],
+  "Gambia, The": [
+   "c-gambia"
+  ],
+  "The Gambia": [
+   "c-gambia"
+  ],
+  "Guinea": [
+   "c-guinea"
+  ],
+  "Burkina Faso": [
+   "c-burkina-faso"
+  ],
+  "South Sudan": [
+   "c-south-sudan"
+  ],
+  "São Tomé and Príncipe": [
+   "c-sao-tome"
+  ],
+  "Comoros": [
+   "c-comoros"
+  ],
+  "Qatar": [
+   "c-qatar"
+  ],
+  "Kuwait": [
+   "c-kuwait"
+  ],
+  "Jordan": [
+   "c-jordan"
+  ],
+  "Syria": [
+   "c-syria"
+  ],
+  "Lebanon": [
+   "c-lebanon"
   ]
  },
  "lineages": {

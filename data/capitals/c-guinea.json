@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-guinea",
+ "label": "Guinea",
+ "records": [
+  {
+   "name": "Conakry",
+   "start": 1958,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Guinea",
+   "source_name": "Wikipedia: Guinea (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

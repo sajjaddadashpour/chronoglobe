@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-syria",
+ "label": "Syria",
+ "records": [
+  {
+   "name": "Damascus",
+   "start": 1946,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Syria",
+   "source_name": "Wikipedia: Syria (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

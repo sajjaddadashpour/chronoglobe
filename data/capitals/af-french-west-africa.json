@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "af-french-west-africa",
+ "label": "French West Africa",
+ "records": [
+  {
+   "name": "Saint Louis",
+   "start": 1895,
+   "end": 1902,
+   "source_url": "https://en.wikipedia.org/wiki/French_West_Africa",
+   "source_name": "Wikipedia: French West Africa (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Dakar",
+   "start": 1902,
+   "end": 1960,
+   "source_url": "https://en.wikipedia.org/wiki/French_West_Africa",
+   "source_name": "Wikipedia: French West Africa (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

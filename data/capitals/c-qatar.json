@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-qatar",
+ "label": "Qatar",
+ "records": [
+  {
+   "name": "Doha",
+   "start": 1971,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Qatar",
+   "source_name": "Wikipedia: Qatar (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

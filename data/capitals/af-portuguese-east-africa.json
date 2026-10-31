@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "af-portuguese-east-africa",
+ "label": "Portuguese Mozambique",
+ "records": [
+  {
+   "name": "Cidade de Pedra",
+   "start": 1507,
+   "end": 1898,
+   "source_url": "https://en.wikipedia.org/wiki/Portuguese_Mozambique",
+   "source_name": "Wikipedia: Portuguese Mozambique (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Lourenço Marques",
+   "start": 1898,
+   "end": 1975,
+   "source_url": "https://en.wikipedia.org/wiki/Portuguese_Mozambique",
+   "source_name": "Wikipedia: Portuguese Mozambique (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-aksum",
+ "label": "Kingdom of Aksum",
+ "records": [
+  {
+   "name": "Axum Kubar",
+   "start": 800,
+   "end": 800,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum",
+   "source_name": "Wikipedia: Kingdom of Aksum (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

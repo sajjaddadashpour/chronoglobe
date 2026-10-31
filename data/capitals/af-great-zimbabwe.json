@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-great-zimbabwe",
+ "label": "Kingdom of Zimbabwe",
+ "records": [
+  {
+   "name": "Great Zimbabwe",
+   "start": 1220,
+   "end": 1450,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Zimbabwe",
+   "source_name": "Wikipedia: Kingdom of Zimbabwe (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

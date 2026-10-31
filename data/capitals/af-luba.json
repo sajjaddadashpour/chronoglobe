@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-luba",
+ "label": "Luba Empire",
+ "records": [
+  {
+   "name": "Mwibele",
+   "start": 1585,
+   "end": 1889,
+   "source_url": "https://en.wikipedia.org/wiki/Luba_Empire",
+   "source_name": "Wikipedia: Luba Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

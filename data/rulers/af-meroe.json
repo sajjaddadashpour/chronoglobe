@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "polity_id": "af-meroe",
+ "label": "Kingdom of Kush (Meroë)",
+ "start": -1070,
+ "end": 350,
+ "records": [
+  {
+   "name": "Alara of Kush",
+   "title": "King of Kush",
+   "start": -780,
+   "end": -760,
+   "article": "https://en.wikipedia.org/wiki/Alara_of_Kush",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Kashta",
+   "title": "King of Kush",
+   "start": -760,
+   "end": -747,
+   "article": "https://en.wikipedia.org/wiki/Kashta",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Piye",
+   "title": "King of Kush",
+   "start": -747,
+   "end": -716,
+   "article": "https://en.wikipedia.org/wiki/Piye",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Shebitku",
+   "title": "King of Kush",
+   "start": -716,
+   "end": -702,
+   "article": "https://en.wikipedia.org/wiki/Shebitku",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Shabaka",
+   "title": "King of Kush",
+   "start": -702,
+   "end": -690,
+   "article": "https://en.wikipedia.org/wiki/Shabaka",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Taharqa",
+   "title": "King of Kush",
+   "start": -690,
+   "end": -664,
+   "article": "https://en.wikipedia.org/wiki/Taharqa",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Tantamani",
+   "title": "King of Kush",
+   "start": -664,
+   "end": -656,
+   "article": "https://en.wikipedia.org/wiki/Tantamani",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Harsiotef",
+   "title": "King of Kush",
+   "start": -400,
+   "end": -360,
+   "article": "https://en.wikipedia.org/wiki/Harsiotef",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Akhraten",
+   "title": "King of Kush",
+   "start": -340,
+   "end": -325,
+   "article": "https://en.wikipedia.org/wiki/Akhraten",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Nastasen",
+   "title": "King of Kush",
+   "start": -325,
+   "end": -270,
+   "article": "https://en.wikipedia.org/wiki/Nastasen",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Arakamani",
+   "title": "King of Kush",
+   "start": -270,
+   "end": -240,
+   "article": "https://en.wikipedia.org/wiki/Arakamani",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  },
+  {
+   "name": "Arnekhamani",
+   "title": "King of Kush",
+   "start": -240,
+   "end": -215,
+   "article": "https://en.wikipedia.org/wiki/Arnekhamani",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Kush",
+   "source_name": "Wikipedia: List of monarchs of Kush",
+   "confidence": "parsed-list",
+   "polity_id": "af-meroe"
+  }
+ ]
+}

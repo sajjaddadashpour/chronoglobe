@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-sao-tome",
+ "label": "São Tomé and Príncipe",
+ "records": [
+  {
+   "name": "São Tomé",
+   "start": 1975,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe",
+   "source_name": "Wikipedia: São Tomé and Príncipe (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

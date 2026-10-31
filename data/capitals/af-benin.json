@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-benin",
+ "label": "Kingdom of Benin",
+ "records": [
+  {
+   "name": "Edo",
+   "start": 1180,
+   "end": 1897,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Benin",
+   "source_name": "Wikipedia: Kingdom of Benin (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

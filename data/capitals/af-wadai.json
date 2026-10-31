@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "af-wadai",
+ "label": "Wadai Sultanate",
+ "records": [
+  {
+   "name": "Ouara",
+   "start": 1635,
+   "end": 1850,
+   "source_url": "https://en.wikipedia.org/wiki/Wadai_Sultanate",
+   "source_name": "Wikipedia: Wadai Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Abeche",
+   "start": 1850,
+   "end": 1911,
+   "source_url": "https://en.wikipedia.org/wiki/Wadai_Sultanate",
+   "source_name": "Wikipedia: Wadai Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-eswatini",
+ "label": "Eswatini",
+ "records": [
+  {
+   "name": "Mbabane",
+   "start": 1968,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Eswatini",
+   "source_name": "Wikipedia: Eswatini (infobox) (administrative capital)",
+   "confidence": "manual-checked"
+  }
+ ]
+}

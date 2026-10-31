@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-meroe",
+ "label": "Kingdom of Kush (Meroë)",
+ "records": [
+  {
+   "name": "Kerma Napata Meroë",
+   "start": -1070,
+   "end": 350,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Kush",
+   "source_name": "Wikipedia: Kingdom of Kush (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

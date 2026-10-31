@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-rwanda",
+ "label": "Rwanda",
+ "records": [
+  {
+   "name": "Kigali",
+   "start": 1962,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Rwanda",
+   "source_name": "Wikipedia: Rwanda (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

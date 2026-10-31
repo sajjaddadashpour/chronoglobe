@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-french-equatorial-africa",
+ "label": "French Equatorial Africa",
+ "records": [
+  {
+   "name": "Brazzaville",
+   "start": 1910,
+   "end": 1958,
+   "source_url": "https://en.wikipedia.org/wiki/French_Equatorial_Africa",
+   "source_name": "Wikipedia: French Equatorial Africa (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

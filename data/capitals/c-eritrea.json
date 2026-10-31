@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-eritrea",
+ "label": "Eritrea",
+ "records": [
+  {
+   "name": "Asmara",
+   "start": 1993,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Eritrea",
+   "source_name": "Wikipedia: Eritrea (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

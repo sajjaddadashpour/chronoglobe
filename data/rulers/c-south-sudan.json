@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "c-south-sudan",
+ "label": "South Sudan",
+ "start": 2011,
+ "end": null,
+ "records": [
+  {
+   "name": "Salva Kiir Mayardit",
+   "title": "President of South Sudan",
+   "start": 2011,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Salva_Kiir",
+   "wikidata": "Q57315",
+   "source_url": "https://www.wikidata.org/wiki/Q19362922",
+   "source_name": "Wikidata: President of South Sudan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-south-sudan"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-jordan",
+ "label": "Jordan",
+ "records": [
+  {
+   "name": "Amman",
+   "start": 1946,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Jordan",
+   "source_name": "Wikipedia: Jordan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

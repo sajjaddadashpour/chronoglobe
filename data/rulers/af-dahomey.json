@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "polity_id": "af-dahomey",
+ "label": "Kingdom of Dahomey",
+ "start": 1600,
+ "end": 1904,
+ "records": [
+  {
+   "name": "Do-Aklin",
+   "title": "King of Dahomey",
+   "start": 1600,
+   "end": 1620,
+   "article": "https://en.wikipedia.org/wiki/Do-Aklin",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Dakodonou",
+   "title": "King of Dahomey",
+   "start": 1620,
+   "end": 1645,
+   "article": "https://en.wikipedia.org/wiki/Dakodonou",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Houegbadja",
+   "title": "King of Dahomey",
+   "start": 1645,
+   "end": 1680,
+   "article": "https://en.wikipedia.org/wiki/Houegbadja",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Akaba of Dahomey",
+   "title": "King of Dahomey",
+   "start": 1680,
+   "end": 1708,
+   "article": "https://en.wikipedia.org/wiki/Akaba_of_Dahomey",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Agaja",
+   "title": "King of Dahomey",
+   "start": 1708,
+   "end": 1740,
+   "article": "https://en.wikipedia.org/wiki/Agaja",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Tegbessou",
+   "title": "King of Dahomey",
+   "start": 1740,
+   "end": 1774,
+   "article": "https://en.wikipedia.org/wiki/Tegbessou",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Kpengla",
+   "title": "King of Dahomey",
+   "start": 1774,
+   "end": 1789,
+   "article": "https://en.wikipedia.org/wiki/Kpengla",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Agonglo",
+   "title": "King of Dahomey",
+   "start": 1790,
+   "end": 1797,
+   "article": "https://en.wikipedia.org/wiki/Agonglo",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Adandozan",
+   "title": "King of Dahomey",
+   "start": 1797,
+   "end": 1818,
+   "article": "https://en.wikipedia.org/wiki/Adandozan",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Ghezo",
+   "title": "King of Dahomey",
+   "start": 1818,
+   "end": 1858,
+   "article": "https://en.wikipedia.org/wiki/Ghezo",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Béhanzin",
+   "title": "King of Dahomey",
+   "start": 1889,
+   "end": 1894,
+   "article": "https://en.wikipedia.org/wiki/B%C3%A9hanzin",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  },
+  {
+   "name": "Agoli-agbo",
+   "title": "King of Dahomey",
+   "start": 1894,
+   "end": 1900,
+   "article": "https://en.wikipedia.org/wiki/Agoli-agbo",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+   "source_name": "Wikipedia: Kingdom of Dahomey",
+   "confidence": "parsed-list",
+   "polity_id": "af-dahomey"
+  }
+ ]
+}

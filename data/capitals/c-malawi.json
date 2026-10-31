@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-malawi",
+ "label": "Malawi",
+ "records": [
+  {
+   "name": "Lilongwe",
+   "start": 1964,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Malawi",
+   "source_name": "Wikipedia: Malawi (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

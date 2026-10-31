@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-djibouti",
+ "label": "Djibouti",
+ "records": [
+  {
+   "name": "Djibouti City",
+   "start": 1977,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Djibouti",
+   "source_name": "Wikipedia: Djibouti (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

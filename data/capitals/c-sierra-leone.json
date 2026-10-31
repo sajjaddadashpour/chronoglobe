@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-sierra-leone",
+ "label": "Sierra Leone",
+ "records": [
+  {
+   "name": "Freetown",
+   "start": 1961,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Sierra_Leone",
+   "source_name": "Wikipedia: Sierra Leone (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

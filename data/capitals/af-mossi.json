@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-mossi",
+ "label": "Mossi Kingdoms",
+ "records": [
+  {
+   "name": "Multiple capitals",
+   "start": 1300,
+   "end": 1896,
+   "source_url": "https://en.wikipedia.org/wiki/Mossi_Kingdoms",
+   "source_name": "Wikipedia: Mossi Kingdoms (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

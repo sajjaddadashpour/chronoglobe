@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-guinea-bissau",
+ "label": "Guinea-Bissau",
+ "records": [
+  {
+   "name": "Bissau",
+   "start": 1973,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Guinea-Bissau",
+   "source_name": "Wikipedia: Guinea-Bissau (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

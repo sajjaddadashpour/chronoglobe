@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "polity_id": "c-malawi",
+ "label": "Malawi",
+ "start": 1964,
+ "end": null,
+ "records": [
+  {
+   "name": "Hastings Banda",
+   "title": "President of Malawi",
+   "start": 1966,
+   "end": 1994,
+   "article": "https://en.wikipedia.org/wiki/Hastings_Banda",
+   "wikidata": "Q184945",
+   "source_url": "https://www.wikidata.org/wiki/Q15921529",
+   "source_name": "Wikidata: President of Malawi (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-malawi"
+  },
+  {
+   "name": "Bakili Muluzi",
+   "title": "President of Malawi",
+   "start": 1994,
+   "end": 2004,
+   "article": "https://en.wikipedia.org/wiki/Bakili_Muluzi",
+   "wikidata": "Q317107",
+   "source_url": "https://www.wikidata.org/wiki/Q15921529",
+   "source_name": "Wikidata: President of Malawi (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-malawi"
+  },
+  {
+   "name": "Bingu wa Mutharika",
+   "title": "President of Malawi",
+   "start": 2004,
+   "end": 2012,
+   "article": "https://en.wikipedia.org/wiki/Bingu_wa_Mutharika",
+   "wikidata": "Q181586",
+   "source_url": "https://www.wikidata.org/wiki/Q15921529",
+   "source_name": "Wikidata: President of Malawi (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-malawi"
+  },
+  {
+   "name": "Joyce Banda",
+   "title": "President of Malawi",
+   "start": 2012,
+   "end": 2014,
+   "article": "https://en.wikipedia.org/wiki/Joyce_Banda",
+   "wikidata": "Q57388",
+   "source_url": "https://www.wikidata.org/wiki/Q15921529",
+   "source_name": "Wikidata: President of Malawi (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-malawi"
+  },
+  {
+   "name": "Peter Mutharika",
+   "title": "President of Malawi",
+   "start": 2014,
+   "end": 2020,
+   "article": "https://en.wikipedia.org/wiki/Peter_Mutharika",
+   "wikidata": "Q7176020",
+   "source_url": "https://www.wikidata.org/wiki/Q15921529",
+   "source_name": "Wikidata: President of Malawi (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-malawi"
+  },
+  {
+   "name": "Lazarus Chakwera",
+   "title": "President of Malawi",
+   "start": 2020,
+   "end": 2025,
+   "article": "https://en.wikipedia.org/wiki/Lazarus_Chakwera",
+   "wikidata": "Q16202782",
+   "source_url": "https://www.wikidata.org/wiki/Q15921529",
+   "source_name": "Wikidata: President of Malawi (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-malawi"
+  },
+  {
+   "name": "Peter Mutharika",
+   "title": "President of Malawi",
+   "start": 2025,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Peter_Mutharika",
+   "wikidata": "Q7176020",
+   "source_url": "https://www.wikidata.org/wiki/Q15921529",
+   "source_name": "Wikidata: President of Malawi (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-malawi"
+  }
+ ]
+}

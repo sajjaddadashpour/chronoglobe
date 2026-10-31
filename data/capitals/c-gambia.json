@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-gambia",
+ "label": "The Gambia",
+ "records": [
+  {
+   "name": "Banjul",
+   "start": 1965,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+   "source_name": "Wikipedia: The Gambia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

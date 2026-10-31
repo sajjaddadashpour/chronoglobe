@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-kuwait",
+ "label": "Kuwait",
+ "records": [
+  {
+   "name": "Kuwait City",
+   "start": 1961,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Kuwait",
+   "source_name": "Wikipedia: Kuwait (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}
