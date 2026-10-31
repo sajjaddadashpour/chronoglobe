@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-somavamshi",
+ "label": "Somavamshi dynasty",
+ "records": [
+  {
+   "name": "Yayatinagara ; Abhinava-Yayatinagara",
+   "start": 882,
+   "end": 1110,
+   "source_url": "https://en.wikipedia.org/wiki/Somavamshi_dynasty",
+   "source_name": "Wikipedia: Somavamshi dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

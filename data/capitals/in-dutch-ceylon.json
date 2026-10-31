@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "in-dutch-ceylon",
+ "label": "Dutch Ceylon",
+ "records": [
+  {
+   "name": "Galle",
+   "start": 1640,
+   "end": 1658,
+   "source_url": "https://en.wikipedia.org/wiki/Dutch_Ceylon",
+   "source_name": "Wikipedia: Dutch Ceylon (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Colombo",
+   "start": 1658,
+   "end": 1796,
+   "source_url": "https://en.wikipedia.org/wiki/Dutch_Ceylon",
+   "source_name": "Wikipedia: Dutch Ceylon (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

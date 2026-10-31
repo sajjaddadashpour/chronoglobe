@@ -120,6 +120,10 @@ SPEC=[
  [("Calcutta","Kolkata",1772,1858)]),
 ("in-east-pakistan","East Pakistan",1947,1971,"East_Pakistan",None,None,[],[("Dacca (Dhaka)","Dhaka",1947,1971)]),
 ("c-bangladesh","Bangladesh",1971,None,"Bangladesh",None,None,[],[("Dhaka","Dhaka",1971,None)]),
+("in-dutch-ceylon","Dutch Ceylon",1640,1796,"Dutch_Ceylon",None,None,[],[]),
+("in-sikkim","Kingdom of Sikkim",1642,1975,"Kingdom_of_Sikkim",None,None,[],[("Yuksom","Kingdom_of_Sikkim",1642,1670),("Rabdentse","Kingdom_of_Sikkim",1670,1793),("Tumlong","Kingdom_of_Sikkim",1793,1894),("Gangtok","Kingdom_of_Sikkim",1894,1975)]),
+("in-mrauk-u","Kingdom of Mrauk U (Arakan)",1429,1785,"Kingdom_of_Mrauk_U",None,None,[],[]),
+("in-somavamshi","Somavamshi dynasty",882,1110,"Somavamshi_dynasty",None,None,[],[]),
 ]
 SNAP={
 "Indus valley civilization":["in-indus"],"Vedic Aryans":["in-vedic"],"Magadha":"lineage:magadha",
@@ -132,7 +136,7 @@ SNAP={
 "Maitraka Kingdom":["in-maitraka"],"Vallabhi":["in-maitraka"],"Palas":["in-pala"],"Rashtrakuta state":["in-rashtrakuta"],"Rashtrakuta":["in-rashtrakuta"],
 "Gurjara Pratihara":["in-pratihara"],"Pratiharas":["in-pratihara"],"Chauhans":["in-chahamana"],"Kingdom of Kashmir":["in-karkota"],"Kingdom of Sind":["in-sindh-brahmin"],
 "Hindu Shahis":["in-hindu-shahi"],"Ghaznavid Emirate":["in-ghaznavid"],"Senas":["in-sena"],"Chandellas":["in-chandela"],"Paramas":["in-paramara"],"Solankis":["in-chaulukya"],"Klachuris":["in-kalachuri-tripuri"],
-"Orissa":"lineage:orissa","Sultanate of Delhi":["in-delhi-sultanate"],"Bahmani Kingdom":["in-bahmani"],"Ahmadnagar":["in-ahmadnagar"],"Bijapur":["in-bijapur"],"Golkonda":["in-golconda"],"Golconda":["in-golconda","in-hyderabad"],
+"Orissa":"lineage:orissa","Somvamsis":["in-somavamshi"],"Ceylon (Dutch)":["in-dutch-ceylon"],"Sikkim (Indian princely state)":["in-sikkim"],"Arakan (Indian princely state)":["in-mrauk-u"],"Sultanate of Delhi":["in-delhi-sultanate"],"Bahmani Kingdom":["in-bahmani"],"Ahmadnagar":["in-ahmadnagar"],"Bijapur":["in-bijapur"],"Golkonda":["in-golconda"],"Golconda":["in-golconda","in-hyderabad"],
 "Bidar":["in-bidar"],"Berar":["in-berar"],"Vijayanagara":["in-vijayanagara"],"Gujarat":["in-gujarat-sultanate"],"Sikhs":["in-sikh-misls","in-sikh-empire"],"Lahore":["in-sikh-misls"],
 "Mysore":["in-mysore"],"Mysore (Indian princely state)":["in-mysore"],"Nizam's Dominions":["in-hyderabad"],"Oudh":["in-awadh"],"Travancore":["in-travancore"],"Cochin":["in-cochin"],"Carnatic":["in-carnatic"],
 "British East India Company":["in-eic"],"Bangladesh":["in-east-pakistan","c-bangladesh"],
@@ -140,11 +144,11 @@ SNAP={
 LIN={"magadha":["in-magadha-haryanka","in-magadha-shishunaga","in-nanda","in-maurya","in-shunga","in-gupta"],
 "kalinga":["in-kalinga-mahameghavahana","in-eastern-ganga"],"chola":["in-chola-early","in-chola"],
 "tamil":["in-chola","in-pandya","in-vijayanagara"],"pandya":["in-pandya","in-vijayanagara"],"kanauj":["in-pushyabhuti","in-pratihara"],
-"orissa":["in-eastern-ganga","in-gajapati"]}
+"orissa":["in-somavamshi","in-eastern-ganga","in-gajapati"]}
 # fix tamil lineage: Pandya ruled the far south after the Chola collapse (1279); restricted span handled by lineage latest-start rule
 EXTRA_CAPS={"mughal":[("Agra","Agra",1526,1571),("Fatehpur Sikri","Fatehpur_Sikri",1571,1585),("Lahore","Lahore",1586,1598),("Agra","Agra",1598,1648),("Shahjahanabad (Delhi)","Shahjahanabad",1648,1857)],
 "british-raj":[("Calcutta","Kolkata",1858,1911),("New Delhi","New_Delhi",1911,1947)]}
-CTX={"start":-3300,"end":1971,"title":"South Asia through time","text":"South Asia's history runs from the Indus Valley Civilisation (c. 3300–1300 BC) through the Vedic period and the Mahajanapadas, the Maurya and Gupta empires, regional powers such as the Pallavas, Chalukyas, Rashtrakutas, Palas and Cholas, the Delhi Sultanate (1206–1526) and Vijayanagara (1336–1646), the Mughal Empire, the Marathas and the Sikh Empire, Company rule and the British Raj with its hundreds of princely states, and the 1947 partition into India and Pakistan (and, in 1971, Bangladesh). Borders on this map are simplified; many states overlapped or shared overlordship.","source":"https://en.wikipedia.org/wiki/History_of_the_Indian_subcontinent"}
+CTX={"start":-3300,"end":1971,"title":"South Asia through time","text":"South Asia's history runs from the Indus Valley Civilisation (c. 3300–1300 BC) through the Vedic period and the Mahajanapadas, the Maurya and Gupta empires, regional powers such as the Pallavas, Chalukyas, Rashtrakutas, Palas and Cholas, the Delhi Sultanate (1206–1526) and Vijayanagara (1336–1646), the Mughal Empire, the Marathas and the Sikh Empire, Company rule and the British Raj with its hundreds of princely states, and the 1947 partition into India and Pakistan (and, in 1971, Bangladesh). Borders on this map are simplified; many states overlapped or shared overlordship.","source":"https://en.wikipedia.org/wiki/History_of_the_Indian_subcontinent","sources":[{"name":"Wikipedia: History of the Indian subcontinent","url":"https://en.wikipedia.org/wiki/History_of_the_Indian_subcontinent"}]}
 RETRY={('Calcutta', '1772'), ('Khajuraho', '831'), ('Manyakheta', '818'), ('Faizabad', '1722'), ('Chandragiri', '1592'), ('Bidar', '1425'), ('Vellore', '1604'), ('Tripuri', '675'), ('Delhi', '1335'), ('Calcutta', '1858'), ('Dhara', '800'), ('Agra', '1598'), ('Vijayanagara (Hampi)', '1336'), ('Kannauj', '810'), ('Padmanabhapuram', '1729'), ('Valabhi', '475'), ('Rajagriha', '-544'), ('Thanjavur', '848'), ('Anahilapataka (Patan)', '940'), ('Karnasuvarna', '590'), ('Arcot', '1692'), ('Aror', '632'), ('Bidar', '1492'), ('Hyderabad', '1763'), ('Agra', '1506')}
 d=json.load(open(P));pol={p['id']:p for p in d['polities']}
 ids=[]
@@ -152,7 +156,7 @@ for i,l,s,e,a,t,v,R,C in SPEC:
     p={"id":i,"label":l,"start":s,"end":e,"article":a,"context":"south-asia","sources":[]}
     if R:p["sources"]=[{"type":"manual","title":t,"records":[{"name":n,"page":pg,"start":rs,"end":re,"title":t,"verify":v,"verify_also":pg} for n,pg,rs,re in R]}]
     if C:p["capitals_manual"]=[{"name":n,"start":cs,"end":ce,"page":pg} for n,pg,cs,ce in C]
-    if i=="in-pala":p["capital_articles"]=[]  # infobox capital row is free text ('Various'), not parseable
+    if i in("in-pala","in-sikkim"):p["capital_articles"]=[]  # infobox capital row is free text ('Various'), not parseable
     if i=="in-gupta":p["capitals_manual"]=[{"name":"Pataliputra","start":240,"end":550,"page":"Gupta_Empire"}];p["capital_articles"]=[]
     for c in p.get("capitals_manual",[]):
         if (c["name"],str(c["start"])) in RETRY:c["page"]=a  # town article lacks the years; cite the polity article that states them

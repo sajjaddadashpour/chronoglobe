@@ -10467,6 +10467,69 @@
      "page": "Dhaka"
     }
    ]
+  },
+  {
+   "id": "in-dutch-ceylon",
+   "label": "Dutch Ceylon",
+   "start": 1640,
+   "end": 1796,
+   "article": "Dutch_Ceylon",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-sikkim",
+   "label": "Kingdom of Sikkim",
+   "start": 1642,
+   "end": 1975,
+   "article": "Kingdom_of_Sikkim",
+   "context": "south-asia",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Yuksom",
+     "start": 1642,
+     "end": 1670,
+     "page": "Kingdom_of_Sikkim"
+    },
+    {
+     "name": "Rabdentse",
+     "start": 1670,
+     "end": 1793,
+     "page": "Kingdom_of_Sikkim"
+    },
+    {
+     "name": "Tumlong",
+     "start": 1793,
+     "end": 1894,
+     "page": "Kingdom_of_Sikkim"
+    },
+    {
+     "name": "Gangtok",
+     "start": 1894,
+     "end": 1975,
+     "page": "Kingdom_of_Sikkim"
+    }
+   ],
+   "capital_articles": []
+  },
+  {
+   "id": "in-mrauk-u",
+   "label": "Kingdom of Mrauk U (Arakan)",
+   "start": 1429,
+   "end": 1785,
+   "article": "Kingdom_of_Mrauk_U",
+   "context": "south-asia",
+   "sources": []
+  },
+  {
+   "id": "in-somavamshi",
+   "label": "Somavamshi dynasty",
+   "start": 882,
+   "end": 1110,
+   "article": "Somavamshi_dynasty",
+   "context": "south-asia",
+   "sources": []
   }
  ],
  "snapshots": {
@@ -11417,6 +11480,18 @@
   "Bangladesh": [
    "in-east-pakistan",
    "c-bangladesh"
+  ],
+  "Somvamsis": [
+   "in-somavamshi"
+  ],
+  "Ceylon (Dutch)": [
+   "in-dutch-ceylon"
+  ],
+  "Sikkim (Indian princely state)": [
+   "in-sikkim"
+  ],
+  "Arakan (Indian princely state)": [
+   "in-mrauk-u"
   ]
  },
  "lineages": {
@@ -11481,6 +11556,7 @@
    "in-pratihara"
   ],
   "orissa": [
+   "in-somavamshi",
    "in-eastern-ganga",
    "in-gajapati"
   ]
@@ -11560,14 +11636,26 @@
    "end": 1948,
    "title": "Korea through time",
    "text": "The Korean peninsula passed from Gojoseon through the Proto–Three Kingdoms (Samhan) to the Three Kingdoms of Goguryeo, Baekje and Silla (with Gaya), then Unified Silla alongside Balhae, Goryeo (918–1392), Joseon (1392–1897), the short Korean Empire, Japanese rule (1910–45), and division into North and South in 1945–48.",
-   "source": "https://en.wikipedia.org/wiki/History_of_Korea"
+   "source": "https://en.wikipedia.org/wiki/History_of_Korea",
+   "sources": [
+    {
+     "name": "Wikipedia: History of Korea",
+     "url": "https://en.wikipedia.org/wiki/History_of_Korea"
+    }
+   ]
   },
   "south-asia": {
    "start": -3300,
    "end": 1971,
    "title": "South Asia through time",
    "text": "South Asia's history runs from the Indus Valley Civilisation (c. 3300–1300 BC) through the Vedic period and the Mahajanapadas, the Maurya and Gupta empires, regional powers such as the Pallavas, Chalukyas, Rashtrakutas, Palas and Cholas, the Delhi Sultanate (1206–1526) and Vijayanagara (1336–1646), the Mughal Empire, the Marathas and the Sikh Empire, Company rule and the British Raj with its hundreds of princely states, and the 1947 partition into India and Pakistan (and, in 1971, Bangladesh). Borders on this map are simplified; many states overlapped or shared overlordship.",
-   "source": "https://en.wikipedia.org/wiki/History_of_the_Indian_subcontinent"
+   "source": "https://en.wikipedia.org/wiki/History_of_the_Indian_subcontinent",
+   "sources": [
+    {
+     "name": "Wikipedia: History of the Indian subcontinent",
+     "url": "https://en.wikipedia.org/wiki/History_of_the_Indian_subcontinent"
+    }
+   ]
   }
  }
 }

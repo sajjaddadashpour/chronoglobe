@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "polity_id": "in-sikkim",
+ "label": "Kingdom of Sikkim",
+ "records": [
+  {
+   "name": "Yuksom",
+   "start": 1642,
+   "end": 1670,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Sikkim",
+   "source_name": "Wikipedia: Kingdom of Sikkim",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Rabdentse",
+   "start": 1670,
+   "end": 1793,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Sikkim",
+   "source_name": "Wikipedia: Kingdom of Sikkim",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Tumlong",
+   "start": 1793,
+   "end": 1894,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Sikkim",
+   "source_name": "Wikipedia: Kingdom of Sikkim",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Gangtok",
+   "start": 1894,
+   "end": 1975,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Sikkim",
+   "source_name": "Wikipedia: Kingdom of Sikkim",
+   "confidence": "curated-verified"
+  }
+ ]
+}
