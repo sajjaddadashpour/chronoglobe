@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-kara-khitai",
+ "label": "Qara Khitai",
+ "records": [
+  {
+   "name": "Balasagun",
+   "start": 1124,
+   "end": 1218,
+   "source_url": "https://en.wikipedia.org/wiki/Qara_Khitai",
+   "source_name": "Wikipedia: Qara Khitai (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

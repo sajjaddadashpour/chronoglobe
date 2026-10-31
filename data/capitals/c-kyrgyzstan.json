@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-kyrgyzstan",
+ "label": "Kyrgyzstan",
+ "records": [
+  {
+   "name": "Bishkek",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Kyrgyzstan",
+   "source_name": "Wikipedia: Kyrgyzstan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -4,5 +4,83 @@
  "label": "Sukhothai Kingdom",
  "start": 1238,
  "end": 1438,
- "records": []
+ "records": [
+  {
+   "name": "Si Inthrathit",
+   "title": "King of Sukhothai",
+   "start": 1238,
+   "end": 1270,
+   "article": "https://en.wikipedia.org/wiki/Si_Inthrathit",
+   "source_url": "https://en.wikipedia.org/wiki/Si_Inthrathit",
+   "source_name": "Wikipedia: Si Inthrathit",
+   "confidence": "curated-verified",
+   "polity_id": "sea-sukhothai"
+  },
+  {
+   "name": "Ram Khamhaeng",
+   "title": "King of Sukhothai",
+   "start": 1279,
+   "end": 1298,
+   "article": "https://en.wikipedia.org/wiki/Ram_Khamhaeng",
+   "source_url": "https://en.wikipedia.org/wiki/Ram_Khamhaeng",
+   "source_name": "Wikipedia: Ram Khamhaeng",
+   "confidence": "curated-verified",
+   "polity_id": "sea-sukhothai"
+  },
+  {
+   "name": "Loe Thai",
+   "title": "King of Sukhothai",
+   "start": 1298,
+   "end": 1323,
+   "article": "https://en.wikipedia.org/wiki/Loe_Thai",
+   "source_url": "https://en.wikipedia.org/wiki/Loe_Thai",
+   "source_name": "Wikipedia: Loe Thai",
+   "confidence": "curated-verified",
+   "polity_id": "sea-sukhothai"
+  },
+  {
+   "name": "Maha Thammaracha I",
+   "title": "King of Sukhothai",
+   "start": 1347,
+   "end": 1368,
+   "article": "https://en.wikipedia.org/wiki/Maha_Thammaracha_I",
+   "source_url": "https://en.wikipedia.org/wiki/Maha_Thammaracha_I",
+   "source_name": "Wikipedia: Maha Thammaracha I",
+   "confidence": "curated-verified",
+   "polity_id": "sea-sukhothai"
+  },
+  {
+   "name": "Maha Thammaracha II",
+   "title": "King of Sukhothai",
+   "start": 1368,
+   "end": 1399,
+   "article": "https://en.wikipedia.org/wiki/Maha_Thammaracha_II",
+   "source_url": "https://en.wikipedia.org/wiki/Maha_Thammaracha_II",
+   "source_name": "Wikipedia: Maha Thammaracha II",
+   "confidence": "curated-verified",
+   "polity_id": "sea-sukhothai"
+  },
+  {
+   "name": "Maha Thammaracha III",
+   "title": "King of Sukhothai",
+   "start": 1399,
+   "end": 1419,
+   "article": "https://en.wikipedia.org/wiki/Maha_Thammaracha_III",
+   "source_url": "https://en.wikipedia.org/wiki/Maha_Thammaracha_III",
+   "source_name": "Wikipedia: Maha Thammaracha III",
+   "confidence": "curated-verified",
+   "polity_id": "sea-sukhothai"
+  },
+  {
+   "name": "Maha Thammaracha IV",
+   "title": "King of Sukhothai",
+   "start": 1419,
+   "end": 1438,
+   "article": "https://en.wikipedia.org/wiki/Maha_Thammaracha_IV",
+   "source_url": "https://en.wikipedia.org/wiki/Maha_Thammaracha_IV",
+   "source_name": "Wikipedia: Maha Thammaracha IV",
+   "confidence": "curated-verified",
+   "polity_id": "sea-sukhothai"
+  }
+ ]
 }

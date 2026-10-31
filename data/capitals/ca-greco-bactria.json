@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-greco-bactria",
+ "label": "Greco-Bactrian Kingdom",
+ "records": [
+  {
+   "name": "Bactra",
+   "start": -256,
+   "end": -120,
+   "source_url": "https://en.wikipedia.org/wiki/Greco-Bactrian_Kingdom",
+   "source_name": "Wikipedia: Greco-Bactrian Kingdom",
+   "confidence": "curated-verified"
+  }
+ ]
+}

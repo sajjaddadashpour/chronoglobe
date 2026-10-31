@@ -1,0 +1,251 @@
+{
+ "schema": 1,
+ "polity_id": "ca-golden-horde",
+ "label": "Golden Horde",
+ "start": 1242,
+ "end": 1502,
+ "records": [
+  {
+   "name": "Batu Khan",
+   "title": "Khan of the Golden Horde",
+   "start": 1227,
+   "end": 1255,
+   "article": "https://en.wikipedia.org/wiki/Batu_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Sartaq Khan",
+   "title": "Khan of the Golden Horde",
+   "start": 1256,
+   "end": 1257,
+   "article": "https://en.wikipedia.org/wiki/Sartaq_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Ulaghchi",
+   "title": "Khan of the Golden Horde",
+   "start": 1257,
+   "end": 1257,
+   "article": "https://en.wikipedia.org/wiki/Ulaghchi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Berke Khan",
+   "title": "Khan of the Golden Horde",
+   "start": 1257,
+   "end": 1266,
+   "article": "https://en.wikipedia.org/wiki/Berke_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Mengu-Timur",
+   "title": "Khan of the Golden Horde",
+   "start": 1266,
+   "end": 1280,
+   "article": "https://en.wikipedia.org/wiki/Mengu-Timur",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Tode Mongke",
+   "title": "Khan of the Golden Horde",
+   "start": 1280,
+   "end": 1287,
+   "article": "https://en.wikipedia.org/wiki/Tode_Mongke",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Talabuga",
+   "title": "Khan of the Golden Horde",
+   "start": 1287,
+   "end": 1291,
+   "article": "https://en.wikipedia.org/wiki/Talabuga",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Toqta",
+   "title": "Khan of the Golden Horde",
+   "start": 1291,
+   "end": 1312,
+   "article": "https://en.wikipedia.org/wiki/Toqta",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Özbeg Khan",
+   "title": "Khan of the Golden Horde",
+   "start": 1313,
+   "end": 1341,
+   "article": "https://en.wikipedia.org/wiki/%C3%96zbeg_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Tini Beg",
+   "title": "Khan of the Golden Horde",
+   "start": 1341,
+   "end": 1342,
+   "article": "https://en.wikipedia.org/wiki/Tini_Beg",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Jani Beg",
+   "title": "Khan of the Golden Horde",
+   "start": 1342,
+   "end": 1357,
+   "article": "https://en.wikipedia.org/wiki/Jani_Beg",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Berdi Beg",
+   "title": "Khan of the Golden Horde",
+   "start": 1357,
+   "end": 1359,
+   "article": "https://en.wikipedia.org/wiki/Berdi_Beg",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Qulpa",
+   "title": "Khan of the Golden Horde",
+   "start": 1359,
+   "end": 1360,
+   "article": "https://en.wikipedia.org/wiki/Qulpa",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Nawruz Beg",
+   "title": "Khan of the Golden Horde",
+   "start": 1360,
+   "end": 1360,
+   "article": "https://en.wikipedia.org/wiki/Nawruz_Beg",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Khiḍr Khan",
+   "title": "Khan of the Golden Horde",
+   "start": 1360,
+   "end": 1361,
+   "article": "https://en.wikipedia.org/wiki/Khi%E1%B8%8Dr_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Timur Khwaja",
+   "title": "Khan of the Golden Horde",
+   "start": 1361,
+   "end": 1361,
+   "article": "https://en.wikipedia.org/wiki/Timur_Khwaja",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Ordu Malik",
+   "title": "Khan of the Golden Horde",
+   "start": 1361,
+   "end": 1361,
+   "article": "https://en.wikipedia.org/wiki/Ordu_Malik",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Kildi Beg",
+   "title": "Khan of the Golden Horde",
+   "start": 1361,
+   "end": 1362,
+   "article": "https://en.wikipedia.org/wiki/Kildi_Beg",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Abdallāh (Golden Horde)",
+   "title": "Khan of the Golden Horde",
+   "start": 1361,
+   "end": 1370,
+   "article": "https://en.wikipedia.org/wiki/Abdall%C4%81h_%28Golden_Horde%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Tulun Beg Khanum",
+   "title": "Khan of the Golden Horde",
+   "start": 1370,
+   "end": 1371,
+   "article": "https://en.wikipedia.org/wiki/Tulun_Beg_Khanum",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Muhammad Sultan (Golden Horde)",
+   "title": "Khan of the Golden Horde",
+   "start": 1370,
+   "end": 1379,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_Sultan_%28Golden_Horde%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  },
+  {
+   "name": "Tulak (Golden Horde)",
+   "title": "Khan of the Golden Horde",
+   "start": 1379,
+   "end": 1380,
+   "article": "https://en.wikipedia.org/wiki/Tulak_%28Golden_Horde%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-golden-horde"
+  }
+ ]
+}

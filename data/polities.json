@@ -12831,10 +12831,72 @@
    "article": "Sukhothai_Kingdom",
    "sources": [
     {
-     "type": "wikipedia_list",
-     "page": "Sukhothai_Kingdom",
-     "section": ".",
-     "title": "King of Sukhothai"
+     "type": "manual",
+     "records": [
+      {
+       "name": "Si Inthrathit",
+       "title": "King of Sukhothai",
+       "start": 1238,
+       "end": 1270,
+       "page": "Si_Inthrathit"
+      },
+      {
+       "name": "Ban Mueang",
+       "title": "King of Sukhothai",
+       "start": 1270,
+       "end": 1279,
+       "page": "Ban_Mueang"
+      },
+      {
+       "name": "Ram Khamhaeng",
+       "title": "King of Sukhothai",
+       "start": 1279,
+       "end": 1298,
+       "page": "Ram_Khamhaeng"
+      },
+      {
+       "name": "Loe Thai",
+       "title": "King of Sukhothai",
+       "start": 1298,
+       "end": 1323,
+       "page": "Loe_Thai"
+      },
+      {
+       "name": "Ngua Nam Thom",
+       "title": "King of Sukhothai",
+       "start": 1323,
+       "end": 1347,
+       "page": "Ngua_Nam_Thom"
+      },
+      {
+       "name": "Maha Thammaracha I",
+       "title": "King of Sukhothai",
+       "start": 1347,
+       "end": 1368,
+       "page": "Maha_Thammaracha_I"
+      },
+      {
+       "name": "Maha Thammaracha II",
+       "title": "King of Sukhothai",
+       "start": 1368,
+       "end": 1399,
+       "page": "Maha_Thammaracha_II"
+      },
+      {
+       "name": "Maha Thammaracha III",
+       "title": "King of Sukhothai",
+       "start": 1399,
+       "end": 1419,
+       "page": "Maha_Thammaracha_III"
+      },
+      {
+       "name": "Maha Thammaracha IV",
+       "title": "King of Sukhothai",
+       "start": 1419,
+       "end": 1438,
+       "page": "Maha_Thammaracha_IV"
+      }
+     ]
     }
    ]
   },
@@ -12844,7 +12906,230 @@
    "start": 1351,
    "end": 1767,
    "article": "Ayutthaya_Kingdom",
-   "sources": []
+   "sources": [
+    {
+     "type": "manual",
+     "records": [
+      {
+       "name": "Uthong",
+       "title": "King of Ayutthaya",
+       "start": 1351,
+       "end": 1369,
+       "page": "Uthong"
+      },
+      {
+       "name": "Ramesuan",
+       "title": "King of Ayutthaya",
+       "start": 1369,
+       "end": 1370,
+       "page": "Ramesuan"
+      },
+      {
+       "name": "Borommarachathirat I",
+       "title": "King of Ayutthaya",
+       "start": 1370,
+       "end": 1388,
+       "page": "Borommarachathirat_I"
+      },
+      {
+       "name": "Thong Lan",
+       "title": "King of Ayutthaya",
+       "start": 1388,
+       "end": 1388,
+       "page": "Thong_Lan"
+      },
+      {
+       "name": "Ramesuan",
+       "title": "King of Ayutthaya",
+       "start": 1388,
+       "end": 1395,
+       "page": "Ramesuan"
+      },
+      {
+       "name": "Ramaratcha",
+       "title": "King of Ayutthaya",
+       "start": 1395,
+       "end": 1409,
+       "page": "Ramaratcha"
+      },
+      {
+       "name": "Intharacha",
+       "title": "King of Ayutthaya",
+       "start": 1409,
+       "end": 1424,
+       "page": "Intharacha_(king_of_Ayutthaya)"
+      },
+      {
+       "name": "Borommarachathirat II",
+       "title": "King of Ayutthaya",
+       "start": 1424,
+       "end": 1448,
+       "page": "Borommarachathirat_II"
+      },
+      {
+       "name": "Borommatrailokkanat",
+       "title": "King of Ayutthaya",
+       "start": 1448,
+       "end": 1488,
+       "page": "Borommatrailokkanat"
+      },
+      {
+       "name": "Borommarachathirat III",
+       "title": "King of Ayutthaya",
+       "start": 1488,
+       "end": 1491,
+       "page": "Borommarachathirat_III"
+      },
+      {
+       "name": "Ramathibodi II",
+       "title": "King of Ayutthaya",
+       "start": 1491,
+       "end": 1529,
+       "page": "Ramathibodi_II"
+      },
+      {
+       "name": "Borommarachathirat IV",
+       "title": "King of Ayutthaya",
+       "start": 1529,
+       "end": 1533,
+       "page": "Borommarachathirat_IV"
+      },
+      {
+       "name": "Ratsadathirat",
+       "title": "King of Ayutthaya",
+       "start": 1533,
+       "end": 1534,
+       "page": "Ratsadathirat"
+      },
+      {
+       "name": "Chairachathirat",
+       "title": "King of Ayutthaya",
+       "start": 1534,
+       "end": 1546,
+       "page": "Chairachathirat"
+      },
+      {
+       "name": "Yotfa",
+       "title": "King of Ayutthaya",
+       "start": 1546,
+       "end": 1548,
+       "page": "Yotfa"
+      },
+      {
+       "name": "Maha Chakkraphat",
+       "title": "King of Ayutthaya",
+       "start": 1548,
+       "end": 1564,
+       "page": "Maha_Chakkraphat"
+      },
+      {
+       "name": "Mahinthrathirat",
+       "title": "King of Ayutthaya",
+       "start": 1564,
+       "end": 1568,
+       "page": "Mahinthrathirat"
+      },
+      {
+       "name": "Maha Thammarachathirat",
+       "title": "King of Ayutthaya",
+       "start": 1569,
+       "end": 1590,
+       "page": "Maha_Thammarachathirat"
+      },
+      {
+       "name": "Naresuan",
+       "title": "King of Ayutthaya",
+       "start": 1590,
+       "end": 1605,
+       "page": "Naresuan"
+      },
+      {
+       "name": "Ekathotsarot",
+       "title": "King of Ayutthaya",
+       "start": 1605,
+       "end": 1610,
+       "page": "Ekathotsarot"
+      },
+      {
+       "name": "Songtham",
+       "title": "King of Ayutthaya",
+       "start": 1611,
+       "end": 1628,
+       "page": "Songtham"
+      },
+      {
+       "name": "Chetthathirat",
+       "title": "King of Ayutthaya",
+       "start": 1628,
+       "end": 1629,
+       "page": "Chetthathirat"
+      },
+      {
+       "name": "Athittayawong",
+       "title": "King of Ayutthaya",
+       "start": 1629,
+       "end": 1629,
+       "page": "Athittayawong"
+      },
+      {
+       "name": "Prasat Thong",
+       "title": "King of Ayutthaya",
+       "start": 1629,
+       "end": 1656,
+       "page": "Prasat_Thong"
+      },
+      {
+       "name": "Narai",
+       "title": "King of Ayutthaya",
+       "start": 1656,
+       "end": 1688,
+       "page": "Narai"
+      },
+      {
+       "name": "Phetracha",
+       "title": "King of Ayutthaya",
+       "start": 1688,
+       "end": 1703,
+       "page": "Phetracha"
+      },
+      {
+       "name": "Suriyenthrathibodi",
+       "title": "King of Ayutthaya",
+       "start": 1703,
+       "end": 1709,
+       "page": "Suriyenthrathibodi"
+      },
+      {
+       "name": "Thai Sa",
+       "title": "King of Ayutthaya",
+       "start": 1709,
+       "end": 1733,
+       "page": "Thai_Sa"
+      },
+      {
+       "name": "Borommakot",
+       "title": "King of Ayutthaya",
+       "start": 1733,
+       "end": 1758,
+       "page": "Borommakot"
+      },
+      {
+       "name": "Uthumphon",
+       "title": "King of Ayutthaya",
+       "start": 1758,
+       "end": 1758,
+       "page": "Uthumphon"
+      },
+      {
+       "name": "Ekkathat",
+       "title": "King of Ayutthaya",
+       "start": 1758,
+       "end": 1767,
+       "page": "Ekkathat"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "sea-rattanakosin",
@@ -12852,7 +13137,14 @@
    "start": 1782,
    "end": 1932,
    "article": "Rattanakosin_Kingdom",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Chakri_dynasty",
+     "section": "^Monarchs$",
+     "title": "King of Siam"
+    }
+   ]
   },
   {
    "id": "sea-lanna",
@@ -13029,10 +13321,385 @@
    "article": "Dutch_East_Indies",
    "sources": [
     {
-     "type": "wikipedia_list",
-     "page": "List_of_governors_of_the_Dutch_East_Indies",
-     "section": "^Dutch government",
-     "title": "Governor-General of the Dutch East Indies"
+     "type": "manual",
+     "records": [
+      {
+       "name": "Pieter Gerardus van Overstraten",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1796,
+       "end": 1801,
+       "page": "Pieter_Gerardus_van_Overstraten",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Johannes Siberg",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1801,
+       "end": 1804,
+       "page": "Johannes_Siberg",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Albertus Henricus Wiese",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1804,
+       "end": 1806,
+       "page": "Albertus_Henricus_Wiese",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Albertus Henricus Wiese",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1806,
+       "end": 1808,
+       "page": "Albertus_Henricus_Wiese",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Herman Willem Daendels",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1808,
+       "end": 1811,
+       "page": "Herman_Willem_Daendels",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Herman Willem Daendels",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1808,
+       "end": 1811,
+       "page": "Herman_Willem_Daendels",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Jan Willem Janssens",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1811,
+       "end": 1811,
+       "page": "Jan_Willem_Janssens",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Robert Rollo Gillespie",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1811,
+       "end": 1811,
+       "page": "Robert_Rollo_Gillespie",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Stamford Raffles",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1811,
+       "end": 1816,
+       "page": "Stamford_Raffles",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "John Fendall",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1816,
+       "end": 1816,
+       "page": "John_Fendall",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Cornelis Theodorus Elout",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1816,
+       "end": 1819,
+       "page": "Cornelis_Theodorus_Elout",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Godert van der Capellen",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1816,
+       "end": 1819,
+       "page": "Godert_van_der_Capellen",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Arnold Adriaan Buyskes",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1816,
+       "end": 1819,
+       "page": "Arnold_Adriaan_Buyskes",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Godert van der Capellen",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1819,
+       "end": 1826,
+       "page": "Godert_van_der_Capellen",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Leonard du Bus de Gisignies",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1826,
+       "end": 1830,
+       "page": "Leonard_du_Bus_de_Gisignies",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Hendrik Merkus de Kock",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1826,
+       "end": 1830,
+       "page": "Hendrik_Merkus_de_Kock",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Johannes van den Bosch",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1830,
+       "end": 1833,
+       "page": "Johannes_van_den_Bosch",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Jean Chrétien Baud",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1833,
+       "end": 1836,
+       "page": "Jean_Chrétien_Baud",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Dominique Jacques de Eerens",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1836,
+       "end": 1840,
+       "page": "Dominique_Jacques_de_Eerens",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Carel van Hogendorp",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1840,
+       "end": 1841,
+       "page": "Carel_van_Hogendorp",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Pieter Merkus",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1841,
+       "end": 1844,
+       "page": "Pieter_Merkus",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Joan Cornelis Reynst",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1844,
+       "end": 1845,
+       "page": "Joan_Cornelis_Reynst",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Jan Jacob Rochussen",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1845,
+       "end": 1851,
+       "page": "Jan_Jacob_Rochussen",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Albertus Duymaer van Twist",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1851,
+       "end": 1856,
+       "page": "Albertus_Duymaer_van_Twist",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Charles Ferdinand Pahud",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1856,
+       "end": 1861,
+       "page": "Charles_Ferdinand_Pahud",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Ary Prins",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1861,
+       "end": 1861,
+       "page": "Ary_Prins",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Ludolph Sloet van de Beele",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1861,
+       "end": 1866,
+       "page": "Ludolph_Sloet_van_de_Beele",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Ary Prins",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1866,
+       "end": 1866,
+       "page": "Ary_Prins",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Pieter Mijer",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1866,
+       "end": 1872,
+       "page": "Pieter_Mijer",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "James Loudon",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1872,
+       "end": 1875,
+       "page": "James_Loudon",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Johan Wilhelm van Lansberge",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1875,
+       "end": 1881,
+       "page": "Johan_Wilhelm_van_Lansberge",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Frederik s'Jacob",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1881,
+       "end": 1884,
+       "page": "Frederik_s'Jacob",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Otto van Rees",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1884,
+       "end": 1888,
+       "page": "Otto_van_Rees",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Cornelis Pijnacker Hordijk",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1888,
+       "end": 1893,
+       "page": "Cornelis_Pijnacker_Hordijk",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Carel Aart van der Wijck",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1893,
+       "end": 1899,
+       "page": "Carel_Aart_van_der_Wijck",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Willem Rooseboom",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1899,
+       "end": 1904,
+       "page": "Willem_Rooseboom",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Johannes van Heutsz",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1904,
+       "end": 1909,
+       "page": "Johannes_van_Heutsz",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Alexander Idenburg",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1909,
+       "end": 1916,
+       "page": "Alexander_Idenburg",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Johan Paul van Limburg Stirum",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1916,
+       "end": 1921,
+       "page": "Johan_Paul_van_Limburg_Stirum",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Dirk Fock",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1921,
+       "end": 1926,
+       "page": "Dirk_Fock",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Andries Cornelis Dirk de Graeff",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1926,
+       "end": 1931,
+       "page": "Andries_Cornelis_Dirk_de_Graeff",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Bonifacius Cornelis de Jonge",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1931,
+       "end": 1936,
+       "page": "Bonifacius_Cornelis_de_Jonge",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Alidius Tjarda van Starkenborgh",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1936,
+       "end": 1942,
+       "page": "Alidius_Tjarda_van_Starkenborgh",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Hubertus Johannes van Mook",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1942,
+       "end": 1948,
+       "page": "Hubertus_Johannes_van_Mook",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Louis Joseph Maria Beel",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1948,
+       "end": 1949,
+       "page": "Louis_Joseph_Maria_Beel",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Antonius Hermanus Lovink",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1949,
+       "end": 1949,
+       "page": "Antonius_Hermanus_Lovink",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Petrus Johannes Idenburg",
+       "title": "Governor-General of the Dutch East Indies",
+       "start": 1949,
+       "end": 1956,
+       "page": "Petrus_Johannes_Idenburg",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      }
+     ]
     }
    ]
   },
@@ -13122,6 +13789,643 @@
     {
      "type": "wikidata_country",
      "qid": "Q574"
+    }
+   ]
+  },
+  {
+   "id": "sea-voc",
+   "label": "Dutch East India Company (VOC)",
+   "start": 1602,
+   "end": 1799,
+   "article": "Dutch_East_India_Company",
+   "sources": [
+    {
+     "type": "manual",
+     "records": [
+      {
+       "name": "Pieter Both",
+       "title": "Governor-General (VOC)",
+       "start": 1610,
+       "end": 1614,
+       "page": "Pieter_Both",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Gerard Reynst",
+       "title": "Governor-General (VOC)",
+       "start": 1614,
+       "end": 1615,
+       "page": "Gerard_Reynst",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Laurens Reael",
+       "title": "Governor-General (VOC)",
+       "start": 1615,
+       "end": 1619,
+       "page": "Laurens_Reael",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Jan Pieterszoon Coen",
+       "title": "Governor-General (VOC)",
+       "start": 1618,
+       "end": 1623,
+       "page": "Jan_Pieterszoon_Coen",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Pieter de Carpentier",
+       "title": "Governor-General (VOC)",
+       "start": 1623,
+       "end": 1627,
+       "page": "Pieter_de_Carpentier",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Jan Pieterszoon Coen",
+       "title": "Governor-General (VOC)",
+       "start": 1627,
+       "end": 1629,
+       "page": "Jan_Pieterszoon_Coen",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Jacques Specx",
+       "title": "Governor-General (VOC)",
+       "start": 1629,
+       "end": 1632,
+       "page": "Jacques_Specx",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Hendrik Brouwer",
+       "title": "Governor-General (VOC)",
+       "start": 1632,
+       "end": 1636,
+       "page": "Hendrik_Brouwer",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Anthony van Diemen",
+       "title": "Governor-General (VOC)",
+       "start": 1636,
+       "end": 1645,
+       "page": "Anthony_van_Diemen",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Cornelis van der Lijn",
+       "title": "Governor-General (VOC)",
+       "start": 1645,
+       "end": 1650,
+       "page": "Cornelis_van_der_Lijn",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Carel Reyniersz",
+       "title": "Governor-General (VOC)",
+       "start": 1650,
+       "end": 1653,
+       "page": "Carel_Reyniersz",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Joan Maetsuycker",
+       "title": "Governor-General (VOC)",
+       "start": 1653,
+       "end": 1678,
+       "page": "Joan_Maetsuycker",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Rijckloff van Goens",
+       "title": "Governor-General (VOC)",
+       "start": 1678,
+       "end": 1681,
+       "page": "Rijckloff_van_Goens",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Cornelis Speelman",
+       "title": "Governor-General (VOC)",
+       "start": 1681,
+       "end": 1684,
+       "page": "Cornelis_Speelman",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Johannes Camphuys",
+       "title": "Governor-General (VOC)",
+       "start": 1684,
+       "end": 1691,
+       "page": "Johannes_Camphuys",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Willem van Outhoorn",
+       "title": "Governor-General (VOC)",
+       "start": 1691,
+       "end": 1704,
+       "page": "Willem_van_Outhoorn",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Joan van Hoorn",
+       "title": "Governor-General (VOC)",
+       "start": 1704,
+       "end": 1709,
+       "page": "Joan_van_Hoorn",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Abraham van Riebeeck",
+       "title": "Governor-General (VOC)",
+       "start": 1709,
+       "end": 1713,
+       "page": "Abraham_van_Riebeeck",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Christoffel van Swoll",
+       "title": "Governor-General (VOC)",
+       "start": 1713,
+       "end": 1718,
+       "page": "Christoffel_van_Swoll",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Hendrick Zwaardecroon",
+       "title": "Governor-General (VOC)",
+       "start": 1718,
+       "end": 1725,
+       "page": "Hendrick_Zwaardecroon",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Mattheus de Haan",
+       "title": "Governor-General (VOC)",
+       "start": 1725,
+       "end": 1729,
+       "page": "Mattheus_de_Haan",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Diederik Durven",
+       "title": "Governor-General (VOC)",
+       "start": 1729,
+       "end": 1732,
+       "page": "Diederik_Durven",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Dirck van Cloon",
+       "title": "Governor-General (VOC)",
+       "start": 1732,
+       "end": 1735,
+       "page": "Dirck_van_Cloon",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Abraham Patras",
+       "title": "Governor-General (VOC)",
+       "start": 1735,
+       "end": 1737,
+       "page": "Abraham_Patras",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Adriaan Valckenier",
+       "title": "Governor-General (VOC)",
+       "start": 1737,
+       "end": 1741,
+       "page": "Adriaan_Valckenier",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Johannes Thedens",
+       "title": "Governor-General (VOC)",
+       "start": 1741,
+       "end": 1743,
+       "page": "Johannes_Thedens",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Gustaaf Willem van Imhoff",
+       "title": "Governor-General (VOC)",
+       "start": 1743,
+       "end": 1750,
+       "page": "Gustaaf_Willem_van_Imhoff",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Jacob Mossel",
+       "title": "Governor-General (VOC)",
+       "start": 1750,
+       "end": 1761,
+       "page": "Jacob_Mossel",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Petrus Albertus van der Parra",
+       "title": "Governor-General (VOC)",
+       "start": 1761,
+       "end": 1775,
+       "page": "Petrus_Albertus_van_der_Parra",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Jeremias van Riemsdijk",
+       "title": "Governor-General (VOC)",
+       "start": 1775,
+       "end": 1777,
+       "page": "Jeremias_van_Riemsdijk",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Reynier de Klerck",
+       "title": "Governor-General (VOC)",
+       "start": 1777,
+       "end": 1780,
+       "page": "Reynier_de_Klerck",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      },
+      {
+       "name": "Willem Arnold Alting",
+       "title": "Governor-General (VOC)",
+       "start": 1780,
+       "end": 1797,
+       "page": "Willem_Arnold_Alting",
+       "verify_also": "List_of_governors_of_the_Dutch_East_Indies"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Batavia",
+     "start": 1619,
+     "end": 1799,
+     "page": "Batavia,_Dutch_East_Indies"
+    }
+   ]
+  },
+  {
+   "id": "ca-xiongnu",
+   "label": "Xiongnu",
+   "start": -209,
+   "end": 91,
+   "article": "Xiongnu",
+   "sources": []
+  },
+  {
+   "id": "ca-yuezhi",
+   "label": "Yuezhi",
+   "start": -500,
+   "end": 30,
+   "article": "Yuezhi",
+   "sources": []
+  },
+  {
+   "id": "ca-saka",
+   "label": "Saka",
+   "start": -900,
+   "end": 400,
+   "article": "Saka",
+   "sources": []
+  },
+  {
+   "id": "ca-scythians",
+   "label": "Scythians",
+   "start": -900,
+   "end": 300,
+   "article": "Scythians",
+   "sources": [],
+   "capitals_skip": true
+  },
+  {
+   "id": "ca-sarmatians",
+   "label": "Sarmatians",
+   "start": -500,
+   "end": 400,
+   "article": "Sarmatians",
+   "sources": []
+  },
+  {
+   "id": "ca-greco-bactria",
+   "label": "Greco-Bactrian Kingdom",
+   "start": -256,
+   "end": -120,
+   "article": "Greco-Bactrian_Kingdom",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Bactra",
+     "start": -256,
+     "end": -120,
+     "page": "Greco-Bactrian_Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "ca-rouran",
+   "label": "Rouran Khaganate",
+   "start": 330,
+   "end": 555,
+   "article": "Rouran_Khaganate",
+   "sources": [],
+   "capitals_skip": true
+  },
+  {
+   "id": "ca-huns",
+   "label": "Huns",
+   "start": 370,
+   "end": 469,
+   "article": "Huns",
+   "sources": []
+  },
+  {
+   "id": "ca-gokturks",
+   "label": "First Turkic Khaganate",
+   "start": 552,
+   "end": 603,
+   "article": "First_Turkic_Khaganate",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Ötüken",
+     "start": 552,
+     "end": 603,
+     "page": "First_Turkic_Khaganate"
+    }
+   ]
+  },
+  {
+   "id": "ca-western-turks",
+   "label": "Western Turkic Khaganate",
+   "start": 581,
+   "end": 742,
+   "article": "Western_Turkic_Khaganate",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Suyab",
+     "start": 581,
+     "end": 742,
+     "page": "Western_Turkic_Khaganate"
+    }
+   ]
+  },
+  {
+   "id": "ca-uyghur",
+   "label": "Uyghur Khaganate",
+   "start": 744,
+   "end": 840,
+   "article": "Uyghur_Khaganate",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Ordu-Baliq",
+     "start": 744,
+     "end": 840,
+     "page": "Uyghur_Khaganate"
+    }
+   ]
+  },
+  {
+   "id": "ca-karluks",
+   "label": "Karluks",
+   "start": 600,
+   "end": 1200,
+   "article": "Karluks",
+   "sources": []
+  },
+  {
+   "id": "ca-oghuz",
+   "label": "Oghuz Yabgu State",
+   "start": 750,
+   "end": 1055,
+   "article": "Oghuz_Yabgu_State",
+   "sources": []
+  },
+  {
+   "id": "ca-kimek",
+   "label": "Kimek–Kipchak confederation",
+   "start": 743,
+   "end": 1050,
+   "article": "Kimek–Kipchak_confederation",
+   "sources": [],
+   "capitals_skip": true
+  },
+  {
+   "id": "ca-cuman",
+   "label": "Cumania",
+   "start": 1060,
+   "end": 1241,
+   "article": "Cumania",
+   "sources": []
+  },
+  {
+   "id": "ca-karakhanid",
+   "label": "Kara-Khanid Khanate",
+   "start": 840,
+   "end": 1212,
+   "article": "Kara-Khanid_Khanate",
+   "sources": []
+  },
+  {
+   "id": "ca-kara-khitai",
+   "label": "Qara Khitai",
+   "start": 1124,
+   "end": 1218,
+   "article": "Qara_Khitai",
+   "sources": []
+  },
+  {
+   "id": "ca-khwarazm",
+   "label": "Khwarazmian Empire",
+   "start": 1077,
+   "end": 1231,
+   "article": "Khwarazmian_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Khwarazmian_Empire",
+     "section": ".",
+     "title": "Khwarazmshah"
+    }
+   ]
+  },
+  {
+   "id": "ca-mongol-empire",
+   "label": "Mongol Empire",
+   "start": 1206,
+   "end": 1368,
+   "article": "Mongol_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Mongol_rulers",
+     "section": "^Great Khans",
+     "title": "Great Khan of the Mongols"
+    }
+   ]
+  },
+  {
+   "id": "ca-golden-horde",
+   "label": "Golden Horde",
+   "start": 1242,
+   "end": 1502,
+   "article": "Golden_Horde",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Mongol_rulers",
+     "section": "Blue Horde",
+     "title": "Khan of the Golden Horde"
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Sarai",
+     "start": 1242,
+     "end": 1502,
+     "page": "Golden_Horde"
+    }
+   ]
+  },
+  {
+   "id": "ca-chagatai",
+   "label": "Chagatai Khanate",
+   "start": 1225,
+   "end": 1680,
+   "article": "Chagatai_Khanate",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Chagatai_khans",
+     "section": "^Khans of the Chagatai",
+     "title": "Khan of the Chagatai Khanate"
+    }
+   ],
+   "capitals_skip": true
+  },
+  {
+   "id": "ca-oirat",
+   "label": "Four Oirat",
+   "start": 1399,
+   "end": 1634,
+   "article": "Four_Oirat",
+   "sources": []
+  },
+  {
+   "id": "ca-nogai",
+   "label": "Nogai Horde",
+   "start": 1440,
+   "end": 1634,
+   "article": "Nogai_Horde",
+   "sources": []
+  },
+  {
+   "id": "ca-kazan",
+   "label": "Khanate of Kazan",
+   "start": 1438,
+   "end": 1552,
+   "article": "Khanate_of_Kazan",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Kazan_khans",
+     "section": ".",
+     "title": "Khan of Kazan"
+    }
+   ]
+  },
+  {
+   "id": "ca-astrakhan",
+   "label": "Astrakhan Khanate",
+   "start": 1466,
+   "end": 1556,
+   "article": "Astrakhan_Khanate",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Astrakhan_khans",
+     "section": ".",
+     "title": "Khan of Astrakhan"
+    }
+   ]
+  },
+  {
+   "id": "ca-sibir",
+   "label": "Khanate of Sibir",
+   "start": 1490,
+   "end": 1598,
+   "article": "Khanate_of_Sibir",
+   "sources": [],
+   "capitals_skip": true
+  },
+  {
+   "id": "ca-saffarid",
+   "label": "Saffarid dynasty",
+   "start": 861,
+   "end": 1003,
+   "article": "Saffarid_dynasty",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Saffarid_dynasty",
+     "section": ".",
+     "title": "Saffarid emir"
+    }
+   ]
+  },
+  {
+   "id": "ca-tibetan-empire",
+   "label": "Tibetan Empire",
+   "start": 618,
+   "end": 842,
+   "article": "Tibetan_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_emperors_of_Tibet",
+     "section": ".",
+     "title": "Tsenpo of Tibet"
+    }
+   ]
+  },
+  {
+   "id": "ca-zhangzhung",
+   "label": "Zhangzhung",
+   "start": -500,
+   "end": 625,
+   "article": "Zhangzhung",
+   "sources": []
+  },
+  {
+   "id": "c-kyrgyzstan",
+   "label": "Kyrgyzstan",
+   "start": 1991,
+   "end": null,
+   "article": "Kyrgyzstan",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q813"
+    }
+   ]
+  },
+  {
+   "id": "c-tajikistan",
+   "label": "Tajikistan",
+   "start": 1991,
+   "end": null,
+   "article": "Tajikistan",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q863"
     }
    ]
   }
@@ -14767,9 +16071,11 @@
    "c-brunei"
   ],
   "Dutch East Indies": [
+   "sea-voc",
    "sea-dutch-east-indies"
   ],
   "Netherlands Indies": [
+   "sea-voc",
    "sea-dutch-east-indies"
   ],
   "Malaya": [
@@ -14792,6 +16098,135 @@
   ],
   "East Timor": [
    "c-east-timor"
+  ],
+  "Xiongnu": [
+   "ca-xiongnu"
+  ],
+  "Southern Xiongnu": [
+   "ca-xiongnu"
+  ],
+  "Yuezhi": [
+   "ca-yuezhi"
+  ],
+  "Saces": [
+   "ca-saka"
+  ],
+  "Scythians": [
+   "ca-scythians"
+  ],
+  "Sarmates": [
+   "ca-sarmatians"
+  ],
+  "Bactria": [
+   "ca-greco-bactria"
+  ],
+  "Ruanruan": [
+   "ca-rouran"
+  ],
+  "Hunnic Empire": [
+   "ca-huns"
+  ],
+  "Huns": [
+   "ca-huns"
+  ],
+  "Göktürks": [
+   "ca-gokturks"
+  ],
+  "Western Gokturk Khaganate": [
+   "ca-western-turks"
+  ],
+  "Uyghurs": [
+   "ca-uyghur"
+  ],
+  "Karluks": [
+   "ca-karluks"
+  ],
+  "Oghuz": [
+   "ca-oghuz"
+  ],
+  "Oghuz Turks": [
+   "ca-oghuz"
+  ],
+  "Kimek-Kipchak khaganate": [
+   "ca-kimek"
+  ],
+  "Cuman-Kipchak confederation": [
+   "ca-cuman"
+  ],
+  "Cuman Khanates": [
+   "ca-cuman"
+  ],
+  "Karkhanids": [
+   "ca-karakhanid"
+  ],
+  "Kara Khitai Khaganate": [
+   "ca-kara-khitai"
+  ],
+  "Khwarazmian dynasty": [
+   "ca-khwarazm"
+  ],
+  "Kwarezm": [
+   "ca-khwarazm"
+  ],
+  "Kwarazm": [
+   "ca-khwarazm"
+  ],
+  "Mongol Empire": [
+   "ca-mongol-empire"
+  ],
+  "Great Khanate": [
+   "ca-mongol-empire"
+  ],
+  "Mongols": [
+   "ca-mongol-empire"
+  ],
+  "Golden Horde": [
+   "ca-golden-horde"
+  ],
+  "Khanate of the Golden Horde": [
+   "ca-golden-horde"
+  ],
+  "Blue Horde": [
+   "ca-golden-horde"
+  ],
+  "White Horde": [
+   "ca-golden-horde"
+  ],
+  "Chagatai Khanate": [
+   "ca-chagatai"
+  ],
+  "Oirat Confederation": [
+   "ca-oirat"
+  ],
+  "Nogai Horde": [
+   "ca-nogai"
+  ],
+  "Kazan Khanate": [
+   "ca-kazan"
+  ],
+  "Astrakhan Khanate": [
+   "ca-astrakhan"
+  ],
+  "Khanate of Sibir": [
+   "ca-sibir"
+  ],
+  "Saffarids": [
+   "ca-saffarid"
+  ],
+  "Tibetan Empire": [
+   "ca-tibetan-empire"
+  ],
+  "Tufan Empire": [
+   "ca-tibetan-empire"
+  ],
+  "Zhangzhung Kingdom": [
+   "ca-zhangzhung"
+  ],
+  "Kyrgyzstan": [
+   "c-kyrgyzstan"
+  ],
+  "Tajikistan": [
+   "c-tajikistan"
   ]
  },
  "lineages": {

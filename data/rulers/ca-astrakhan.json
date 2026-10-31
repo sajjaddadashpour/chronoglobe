@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "polity_id": "ca-astrakhan",
+ "label": "Astrakhan Khanate",
+ "start": 1466,
+ "end": 1556,
+ "records": [
+  {
+   "name": "Mahmud bin Küchük",
+   "title": "Khan of Astrakhan",
+   "start": 1465,
+   "end": 1466,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_bin_K%C3%BCch%C3%BCk",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Astrakhan_khans",
+   "source_name": "Wikipedia: List of Astrakhan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-astrakhan"
+  },
+  {
+   "name": "Qasim I of Astrakhan",
+   "title": "Khan of Astrakhan",
+   "start": 1466,
+   "end": 1490,
+   "article": "https://en.wikipedia.org/wiki/Qasim_I_of_Astrakhan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Astrakhan_khans",
+   "source_name": "Wikipedia: List of Astrakhan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-astrakhan"
+  },
+  {
+   "name": "Abdal-Karim Khan Astrakhani",
+   "title": "Khan of Astrakhan",
+   "start": 1490,
+   "end": 1504,
+   "article": "https://en.wikipedia.org/wiki/Abdal-Karim_Khan_Astrakhani",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Astrakhan_khans",
+   "source_name": "Wikipedia: List of Astrakhan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-astrakhan"
+  },
+  {
+   "name": "Qasim II of Astrakhan",
+   "title": "Khan of Astrakhan",
+   "start": 1504,
+   "end": 1532,
+   "article": "https://en.wikipedia.org/wiki/Qasim_II_of_Astrakhan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Astrakhan_khans",
+   "source_name": "Wikipedia: List of Astrakhan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-astrakhan"
+  },
+  {
+   "name": "Aq Kubek of Astrakhan",
+   "title": "Khan of Astrakhan",
+   "start": 1532,
+   "end": 1534,
+   "article": "https://en.wikipedia.org/wiki/Aq_Kubek_of_Astrakhan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Astrakhan_khans",
+   "source_name": "Wikipedia: List of Astrakhan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-astrakhan"
+  },
+  {
+   "name": "Abdur Rahman Astrakhani",
+   "title": "Khan of Astrakhan",
+   "start": 1534,
+   "end": 1538,
+   "article": "https://en.wikipedia.org/wiki/Abdur_Rahman_Astrakhani",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Astrakhan_khans",
+   "source_name": "Wikipedia: List of Astrakhan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-astrakhan"
+  },
+  {
+   "name": "Sheikh Haydar Astrakhani",
+   "title": "Khan of Astrakhan",
+   "start": 1538,
+   "end": 1541,
+   "article": "https://en.wikipedia.org/wiki/Sheikh_Haydar_Astrakhani",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Astrakhan_khans",
+   "source_name": "Wikipedia: List of Astrakhan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-astrakhan"
+  },
+  {
+   "name": "Aq Kubek of Astrakhan",
+   "title": "Khan of Astrakhan",
+   "start": 1541,
+   "end": 1544,
+   "article": "https://en.wikipedia.org/wiki/Aq_Kubek_of_Astrakhan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Astrakhan_khans",
+   "source_name": "Wikipedia: List of Astrakhan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-astrakhan"
+  },
+  {
+   "name": "Yamghurchi of Astrakhan",
+   "title": "Khan of Astrakhan",
+   "start": 1544,
+   "end": 1554,
+   "article": "https://en.wikipedia.org/wiki/Yamghurchi_of_Astrakhan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Astrakhan_khans",
+   "source_name": "Wikipedia: List of Astrakhan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-astrakhan"
+  },
+  {
+   "name": "Dervish Ali Astrakhani",
+   "title": "Khan of Astrakhan",
+   "start": 1554,
+   "end": 1556,
+   "article": "https://en.wikipedia.org/wiki/Dervish_Ali_Astrakhani",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Astrakhan_khans",
+   "source_name": "Wikipedia: List of Astrakhan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-astrakhan"
+  }
+ ]
+}

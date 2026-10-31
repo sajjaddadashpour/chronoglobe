@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-nogai",
+ "label": "Nogai Horde",
+ "records": [
+  {
+   "name": "Saray-Jük",
+   "start": 1440,
+   "end": 1634,
+   "source_url": "https://en.wikipedia.org/wiki/Nogai_Horde",
+   "source_name": "Wikipedia: Nogai Horde (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

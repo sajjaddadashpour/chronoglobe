@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-oghuz",
+ "label": "Oghuz Yabgu State",
+ "records": [
+  {
+   "name": "Yangikent",
+   "start": 750,
+   "end": 1055,
+   "source_url": "https://en.wikipedia.org/wiki/Oghuz_Yabgu_State",
+   "source_name": "Wikipedia: Oghuz Yabgu State (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

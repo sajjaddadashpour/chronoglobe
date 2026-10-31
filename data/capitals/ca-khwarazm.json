@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "polity_id": "ca-khwarazm",
+ "label": "Khwarazmian Empire",
+ "records": [
+  {
+   "name": "Gurganj",
+   "start": 1077,
+   "end": 1212,
+   "source_url": "https://en.wikipedia.org/wiki/Khwarazmian_Empire",
+   "source_name": "Wikipedia: Khwarazmian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Samarkand",
+   "start": 1212,
+   "end": 1220,
+   "source_url": "https://en.wikipedia.org/wiki/Khwarazmian_Empire",
+   "source_name": "Wikipedia: Khwarazmian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ghazni",
+   "start": 1220,
+   "end": 1221,
+   "source_url": "https://en.wikipedia.org/wiki/Khwarazmian_Empire",
+   "source_name": "Wikipedia: Khwarazmian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Tabriz",
+   "start": 1225,
+   "end": 1231,
+   "source_url": "https://en.wikipedia.org/wiki/Khwarazmian_Empire",
+   "source_name": "Wikipedia: Khwarazmian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

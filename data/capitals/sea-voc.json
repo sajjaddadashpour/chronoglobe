@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-voc",
+ "label": "Dutch East India Company (VOC)",
+ "records": [
+  {
+   "name": "Batavia",
+   "start": 1619,
+   "end": 1799,
+   "source_url": "https://en.wikipedia.org/wiki/Batavia%2C_Dutch_East_Indies",
+   "source_name": "Wikipedia: Batavia, Dutch East Indies",
+   "confidence": "curated-verified"
+  }
+ ]
+}

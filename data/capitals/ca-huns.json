@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-huns",
+ "label": "Huns",
+ "records": [
+  {
+   "name": "Attila's Court",
+   "start": 434,
+   "end": 453,
+   "source_url": "https://en.wikipedia.org/wiki/Huns",
+   "source_name": "Wikipedia: Huns (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

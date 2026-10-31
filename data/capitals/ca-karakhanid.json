@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "ca-karakhanid",
+ "label": "Kara-Khanid Khanate",
+ "records": [
+  {
+   "name": "Balasagun",
+   "start": 942,
+   "end": 1130,
+   "source_url": "https://en.wikipedia.org/wiki/Kara-Khanid_Khanate",
+   "source_name": "Wikipedia: Kara-Khanid Khanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Kashgar",
+   "start": 1130,
+   "end": 1211,
+   "source_url": "https://en.wikipedia.org/wiki/Kara-Khanid_Khanate",
+   "source_name": "Wikipedia: Kara-Khanid Khanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Samarkand",
+   "start": 1040,
+   "end": 1212,
+   "source_url": "https://en.wikipedia.org/wiki/Kara-Khanid_Khanate",
+   "source_name": "Wikipedia: Kara-Khanid Khanate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

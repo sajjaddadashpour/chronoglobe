@@ -4,5 +4,83 @@
  "label": "Rattanakosin Kingdom",
  "start": 1782,
  "end": 1932,
- "records": []
+ "records": [
+  {
+   "name": "Rama I",
+   "title": "King of Siam",
+   "start": 1782,
+   "end": 1809,
+   "article": "https://en.wikipedia.org/wiki/Rama_I",
+   "source_url": "https://en.wikipedia.org/wiki/Chakri_dynasty",
+   "source_name": "Wikipedia: Chakri dynasty",
+   "confidence": "parsed-list",
+   "polity_id": "sea-rattanakosin"
+  },
+  {
+   "name": "Rama II",
+   "title": "King of Siam",
+   "start": 1809,
+   "end": 1824,
+   "article": "https://en.wikipedia.org/wiki/Rama_II",
+   "source_url": "https://en.wikipedia.org/wiki/Chakri_dynasty",
+   "source_name": "Wikipedia: Chakri dynasty",
+   "confidence": "parsed-list",
+   "polity_id": "sea-rattanakosin"
+  },
+  {
+   "name": "Rama III",
+   "title": "King of Siam",
+   "start": 1824,
+   "end": 1851,
+   "article": "https://en.wikipedia.org/wiki/Rama_III",
+   "source_url": "https://en.wikipedia.org/wiki/Chakri_dynasty",
+   "source_name": "Wikipedia: Chakri dynasty",
+   "confidence": "parsed-list",
+   "polity_id": "sea-rattanakosin"
+  },
+  {
+   "name": "Mongkut",
+   "title": "King of Siam",
+   "start": 1851,
+   "end": 1868,
+   "article": "https://en.wikipedia.org/wiki/Mongkut",
+   "source_url": "https://en.wikipedia.org/wiki/Chakri_dynasty",
+   "source_name": "Wikipedia: Chakri dynasty",
+   "confidence": "parsed-list",
+   "polity_id": "sea-rattanakosin"
+  },
+  {
+   "name": "Chulalongkorn",
+   "title": "King of Siam",
+   "start": 1868,
+   "end": 1910,
+   "article": "https://en.wikipedia.org/wiki/Chulalongkorn",
+   "source_url": "https://en.wikipedia.org/wiki/Chakri_dynasty",
+   "source_name": "Wikipedia: Chakri dynasty",
+   "confidence": "parsed-list",
+   "polity_id": "sea-rattanakosin"
+  },
+  {
+   "name": "Vajiravudh",
+   "title": "King of Siam",
+   "start": 1910,
+   "end": 1925,
+   "article": "https://en.wikipedia.org/wiki/Vajiravudh",
+   "source_url": "https://en.wikipedia.org/wiki/Chakri_dynasty",
+   "source_name": "Wikipedia: Chakri dynasty",
+   "confidence": "parsed-list",
+   "polity_id": "sea-rattanakosin"
+  },
+  {
+   "name": "Prajadhipok",
+   "title": "King of Siam",
+   "start": 1925,
+   "end": 1932,
+   "article": "https://en.wikipedia.org/wiki/Prajadhipok",
+   "source_url": "https://en.wikipedia.org/wiki/Chakri_dynasty",
+   "source_name": "Wikipedia: Chakri dynasty",
+   "confidence": "parsed-list",
+   "polity_id": "sea-rattanakosin"
+  }
+ ]
 }

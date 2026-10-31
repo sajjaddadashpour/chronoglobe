@@ -1,0 +1,130 @@
+{
+ "schema": 1,
+ "polity_id": "ca-tibetan-empire",
+ "label": "Tibetan Empire",
+ "start": 618,
+ "end": 842,
+ "records": [
+  {
+   "name": "Namri Songtsen",
+   "title": "Tsenpo of Tibet",
+   "start": 570,
+   "end": 618,
+   "article": "https://en.wikipedia.org/wiki/Namri_Songtsen",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  },
+  {
+   "name": "Songtsen Gampo",
+   "title": "Tsenpo of Tibet",
+   "start": 614,
+   "end": 660,
+   "article": "https://en.wikipedia.org/wiki/Songtsen_Gampo",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  },
+  {
+   "name": "Gungsong Gungtsen",
+   "title": "Tsenpo of Tibet",
+   "start": 649,
+   "end": 655,
+   "article": "https://en.wikipedia.org/wiki/Gungsong_Gungtsen",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  },
+  {
+   "name": "Mangsong Mangtsen",
+   "title": "Tsenpo of Tibet",
+   "start": 660,
+   "end": 676,
+   "article": "https://en.wikipedia.org/wiki/Mangsong_Mangtsen",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  },
+  {
+   "name": "Tridu Songtsen",
+   "title": "Tsenpo of Tibet",
+   "start": 676,
+   "end": 704,
+   "article": "https://en.wikipedia.org/wiki/Tridu_Songtsen",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  },
+  {
+   "name": "Mé Aktsom",
+   "title": "Tsenpo of Tibet",
+   "start": 705,
+   "end": 755,
+   "article": "https://en.wikipedia.org/wiki/M%C3%A9_Aktsom",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  },
+  {
+   "name": "Trisong Detsen",
+   "title": "Tsenpo of Tibet",
+   "start": 755,
+   "end": 797,
+   "article": "https://en.wikipedia.org/wiki/Trisong_Detsen",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  },
+  {
+   "name": "Muné Tsenpo",
+   "title": "Tsenpo of Tibet",
+   "start": 797,
+   "end": 799,
+   "article": "https://en.wikipedia.org/wiki/Mun%C3%A9_Tsenpo",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  },
+  {
+   "name": "Sadnalegs",
+   "title": "Tsenpo of Tibet",
+   "start": 800,
+   "end": 815,
+   "article": "https://en.wikipedia.org/wiki/Sadnalegs",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  },
+  {
+   "name": "Ralpachen",
+   "title": "Tsenpo of Tibet",
+   "start": 815,
+   "end": 838,
+   "article": "https://en.wikipedia.org/wiki/Ralpachen",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  },
+  {
+   "name": "Langdarma",
+   "title": "Tsenpo of Tibet",
+   "start": 841,
+   "end": 842,
+   "article": "https://en.wikipedia.org/wiki/Langdarma",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_emperors_of_Tibet",
+   "source_name": "Wikipedia: List of emperors of Tibet",
+   "confidence": "parsed-list",
+   "polity_id": "ca-tibetan-empire"
+  }
+ ]
+}

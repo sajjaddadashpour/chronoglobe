@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-western-turks",
+ "label": "Western Turkic Khaganate",
+ "records": [
+  {
+   "name": "Suyab",
+   "start": 581,
+   "end": 742,
+   "source_url": "https://en.wikipedia.org/wiki/Western_Turkic_Khaganate",
+   "source_name": "Wikipedia: Western Turkic Khaganate",
+   "confidence": "curated-verified"
+  }
+ ]
+}

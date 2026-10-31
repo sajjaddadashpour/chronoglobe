@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-tajikistan",
+ "label": "Tajikistan",
+ "records": [
+  {
+   "name": "Dushanbe",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Tajikistan",
+   "source_name": "Wikipedia: Tajikistan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

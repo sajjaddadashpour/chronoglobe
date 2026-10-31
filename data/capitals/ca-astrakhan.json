@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-astrakhan",
+ "label": "Astrakhan Khanate",
+ "records": [
+  {
+   "name": "Astrakhan",
+   "start": 1466,
+   "end": 1556,
+   "source_url": "https://en.wikipedia.org/wiki/Astrakhan_Khanate",
+   "source_name": "Wikipedia: Astrakhan Khanate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

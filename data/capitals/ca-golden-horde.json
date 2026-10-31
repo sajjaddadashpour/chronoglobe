@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-golden-horde",
+ "label": "Golden Horde",
+ "records": [
+  {
+   "name": "Sarai",
+   "start": 1242,
+   "end": 1502,
+   "source_url": "https://en.wikipedia.org/wiki/Golden_Horde",
+   "source_name": "Wikipedia: Golden Horde",
+   "confidence": "curated-verified"
+  }
+ ]
+}

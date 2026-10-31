@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-uyghur",
+ "label": "Uyghur Khaganate",
+ "records": [
+  {
+   "name": "Ordu-Baliq",
+   "start": 744,
+   "end": 840,
+   "source_url": "https://en.wikipedia.org/wiki/Uyghur_Khaganate",
+   "source_name": "Wikipedia: Uyghur Khaganate",
+   "confidence": "curated-verified"
+  }
+ ]
+}

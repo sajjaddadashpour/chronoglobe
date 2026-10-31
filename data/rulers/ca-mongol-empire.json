@@ -1,0 +1,207 @@
+{
+ "schema": 1,
+ "polity_id": "ca-mongol-empire",
+ "label": "Mongol Empire",
+ "start": 1206,
+ "end": 1368,
+ "records": [
+  {
+   "name": "Genghis Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1206,
+   "end": 1227,
+   "article": "https://en.wikipedia.org/wiki/Genghis_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Tolui",
+   "title": "Great Khan of the Mongols",
+   "start": 1227,
+   "end": 1229,
+   "article": "https://en.wikipedia.org/wiki/Tolui",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Ögedei Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1229,
+   "end": 1241,
+   "article": "https://en.wikipedia.org/wiki/%C3%96gedei_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Töregene Khatun",
+   "title": "Great Khan of the Mongols",
+   "start": 1242,
+   "end": 1246,
+   "article": "https://en.wikipedia.org/wiki/T%C3%B6regene_Khatun",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Güyük Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1246,
+   "end": 1248,
+   "article": "https://en.wikipedia.org/wiki/G%C3%BCy%C3%BCk_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Oghul Qaimish",
+   "title": "Great Khan of the Mongols",
+   "start": 1248,
+   "end": 1251,
+   "article": "https://en.wikipedia.org/wiki/Oghul_Qaimish",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Möngke Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1251,
+   "end": 1259,
+   "article": "https://en.wikipedia.org/wiki/M%C3%B6ngke_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Ariq Böke",
+   "title": "Great Khan of the Mongols",
+   "start": 1259,
+   "end": 1264,
+   "article": "https://en.wikipedia.org/wiki/Ariq_B%C3%B6ke",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Kublai Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1271,
+   "end": 1294,
+   "article": "https://en.wikipedia.org/wiki/Kublai_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Temür Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1294,
+   "end": 1307,
+   "article": "https://en.wikipedia.org/wiki/Tem%C3%BCr_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Külüg Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1307,
+   "end": 1311,
+   "article": "https://en.wikipedia.org/wiki/K%C3%BCl%C3%BCg_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Ayurbarwada Buyantu Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1311,
+   "end": 1320,
+   "article": "https://en.wikipedia.org/wiki/Ayurbarwada_Buyantu_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Gegeen Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1320,
+   "end": 1323,
+   "article": "https://en.wikipedia.org/wiki/Gegeen_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Ragibagh Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1328,
+   "end": 1328,
+   "article": "https://en.wikipedia.org/wiki/Ragibagh_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Jayaatu Khan Tugh Temür",
+   "title": "Great Khan of the Mongols",
+   "start": 1328,
+   "end": 1332,
+   "article": "https://en.wikipedia.org/wiki/Jayaatu_Khan_Tugh_Tem%C3%BCr",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Khutughtu Khan Kusala",
+   "title": "Great Khan of the Mongols",
+   "start": 1329,
+   "end": 1329,
+   "article": "https://en.wikipedia.org/wiki/Khutughtu_Khan_Kusala",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Rinchinbal Khan",
+   "title": "Great Khan of the Mongols",
+   "start": 1332,
+   "end": 1332,
+   "article": "https://en.wikipedia.org/wiki/Rinchinbal_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  },
+  {
+   "name": "Toghon Temür",
+   "title": "Great Khan of the Mongols",
+   "start": 1333,
+   "end": 1368,
+   "article": "https://en.wikipedia.org/wiki/Toghon_Tem%C3%BCr",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Mongol_rulers",
+   "source_name": "Wikipedia: List of Mongol rulers",
+   "confidence": "parsed-list",
+   "polity_id": "ca-mongol-empire"
+  }
+ ]
+}

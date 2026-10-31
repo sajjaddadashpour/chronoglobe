@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "polity_id": "c-tajikistan",
+ "label": "Tajikistan",
+ "start": 1991,
+ "end": null,
+ "records": [
+  {
+   "name": "Qahhor Mahkamov",
+   "title": "President of Tajikistan",
+   "start": 1990,
+   "end": 1991,
+   "article": "https://en.wikipedia.org/wiki/Qahhor_Mahkamov",
+   "wikidata": "Q1188596",
+   "source_url": "https://www.wikidata.org/wiki/Q1044136",
+   "source_name": "Wikidata: president of Tajikistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tajikistan"
+  },
+  {
+   "name": "Rahmon Nabiyev",
+   "title": "President of Tajikistan",
+   "start": 1991,
+   "end": 1991,
+   "article": "https://en.wikipedia.org/wiki/Rahmon_Nabiyev",
+   "wikidata": "Q558515",
+   "source_url": "https://www.wikidata.org/wiki/Q1044136",
+   "source_name": "Wikidata: president of Tajikistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tajikistan"
+  },
+  {
+   "name": "Akbarsho Iskandrov",
+   "title": "President of Tajikistan",
+   "start": 1991,
+   "end": 1991,
+   "article": "https://en.wikipedia.org/wiki/Akbarsho_Iskandarov",
+   "wikidata": "Q2828958",
+   "source_url": "https://www.wikidata.org/wiki/Q1044136",
+   "source_name": "Wikidata: president of Tajikistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tajikistan"
+  },
+  {
+   "name": "Qadriddin Aslonov",
+   "title": "President of Tajikistan",
+   "start": 1991,
+   "end": 1991,
+   "article": "https://en.wikipedia.org/wiki/Qadriddin_Aslonov",
+   "wikidata": "Q4071361",
+   "source_url": "https://www.wikidata.org/wiki/Q1044136",
+   "source_name": "Wikidata: president of Tajikistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tajikistan"
+  },
+  {
+   "name": "Akbarsho Iskandrov",
+   "title": "President of Tajikistan",
+   "start": 1992,
+   "end": 1992,
+   "article": "https://en.wikipedia.org/wiki/Akbarsho_Iskandarov",
+   "wikidata": "Q2828958",
+   "source_url": "https://www.wikidata.org/wiki/Q1044136",
+   "source_name": "Wikidata: president of Tajikistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tajikistan"
+  },
+  {
+   "name": "Emomali Rahmon",
+   "title": "President of Tajikistan",
+   "start": 1994,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Emomali_Rahmon",
+   "wikidata": "Q57366",
+   "source_url": "https://www.wikidata.org/wiki/Q1044136",
+   "source_name": "Wikidata: president of Tajikistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tajikistan"
+  },
+  {
+   "name": "Yahyo Azimov",
+   "title": "Prime Minister of Tajikistan",
+   "start": 1996,
+   "end": 1999,
+   "article": "https://en.wikipedia.org/wiki/Yahyo_Azimov",
+   "wikidata": "Q4058350",
+   "source_url": "https://www.wikidata.org/wiki/Q2734978",
+   "source_name": "Wikidata: Prime Minister of Tajikistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tajikistan"
+  },
+  {
+   "name": "Oqil Oqilov",
+   "title": "Prime Minister of Tajikistan",
+   "start": 1999,
+   "end": 2013,
+   "article": "https://en.wikipedia.org/wiki/Oqil_Oqilov",
+   "wikidata": "Q57754",
+   "source_url": "https://www.wikidata.org/wiki/Q2734978",
+   "source_name": "Wikidata: Prime Minister of Tajikistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tajikistan"
+  },
+  {
+   "name": "Kokhir Rasulzoda",
+   "title": "Prime Minister of Tajikistan",
+   "start": 2013,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Qohir_Rasulzoda",
+   "wikidata": "Q15222839",
+   "source_url": "https://www.wikidata.org/wiki/Q2734978",
+   "source_name": "Wikidata: Prime Minister of Tajikistan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-tajikistan"
+  }
+ ]
+}

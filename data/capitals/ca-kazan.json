@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-kazan",
+ "label": "Khanate of Kazan",
+ "records": [
+  {
+   "name": "Kazan",
+   "start": 1438,
+   "end": 1552,
+   "source_url": "https://en.wikipedia.org/wiki/Khanate_of_Kazan",
+   "source_name": "Wikipedia: Khanate of Kazan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

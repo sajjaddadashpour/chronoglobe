@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-cuman",
+ "label": "Cumania",
+ "records": [
+  {
+   "name": "Sarai",
+   "start": 1060,
+   "end": 1241,
+   "source_url": "https://en.wikipedia.org/wiki/Cumania",
+   "source_name": "Wikipedia: Cumania (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-zhangzhung",
+ "label": "Zhangzhung",
+ "records": [
+  {
+   "name": "Kyunglung",
+   "start": -500,
+   "end": 625,
+   "source_url": "https://en.wikipedia.org/wiki/Zhangzhung",
+   "source_name": "Wikipedia: Zhangzhung (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-xiongnu",
+ "label": "Xiongnu",
+ "records": [
+  {
+   "name": "Longcheng",
+   "start": -209,
+   "end": 91,
+   "source_url": "https://en.wikipedia.org/wiki/Xiongnu",
+   "source_name": "Wikipedia: Xiongnu (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

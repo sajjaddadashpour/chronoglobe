@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-tibetan-empire",
+ "label": "Tibetan Empire",
+ "records": [
+  {
+   "name": "Lhasa",
+   "start": 618,
+   "end": 842,
+   "source_url": "https://en.wikipedia.org/wiki/Tibetan_Empire",
+   "source_name": "Wikipedia: Tibetan Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

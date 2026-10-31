@@ -116,6 +116,7 @@ def infobox_capitals(page):
                 td=tr.find('td');return td.get_text(' ',strip=True) if td else None
     return cached('cap:'+page,go)
 def capitals(p):
+    if p.get('capitals_skip'):return []  # infobox capital text unparseable for this polity; show none rather than a garbled name
     url='https://en.wikipedia.org/wiki/'+urllib.parse.quote(p['article'])
     out=[]
     for m in p.get('capitals_manual',[]):

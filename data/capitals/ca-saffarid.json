@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "ca-saffarid",
+ "label": "Saffarid dynasty",
+ "records": [
+  {
+   "name": "Zaranj",
+   "start": 861,
+   "end": 1003,
+   "source_url": "https://en.wikipedia.org/wiki/Saffarid_dynasty",
+   "source_name": "Wikipedia: Saffarid dynasty (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

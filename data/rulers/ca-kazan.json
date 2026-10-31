@@ -1,0 +1,240 @@
+{
+ "schema": 1,
+ "polity_id": "ca-kazan",
+ "label": "Khanate of Kazan",
+ "start": 1438,
+ "end": 1552,
+ "records": [
+  {
+   "name": "Olugh Mokhammad of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1438,
+   "end": 1446,
+   "article": "https://en.wikipedia.org/wiki/Olugh_Mokhammad_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Mäxmüd of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1445,
+   "end": 1466,
+   "article": "https://en.wikipedia.org/wiki/M%C3%A4xm%C3%BCd_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Xälil of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1466,
+   "end": 1467,
+   "article": "https://en.wikipedia.org/wiki/X%C3%A4lil_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Ibrahim of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1467,
+   "end": 1479,
+   "article": "https://en.wikipedia.org/wiki/Ibrahim_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Ilham Ghali of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1479,
+   "end": 1484,
+   "article": "https://en.wikipedia.org/wiki/Ilham_Ghali_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Möxämmädämin of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1484,
+   "end": 1485,
+   "article": "https://en.wikipedia.org/wiki/M%C3%B6x%C3%A4mm%C3%A4d%C3%A4min_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Ilham Ghali of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1485,
+   "end": 1487,
+   "article": "https://en.wikipedia.org/wiki/Ilham_Ghali_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Möxämmädämin of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1487,
+   "end": 1495,
+   "article": "https://en.wikipedia.org/wiki/M%C3%B6x%C3%A4mm%C3%A4d%C3%A4min_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Mamuq of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1495,
+   "end": 1496,
+   "article": "https://en.wikipedia.org/wiki/Mamuq_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Ghabdellatif of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1496,
+   "end": 1502,
+   "article": "https://en.wikipedia.org/wiki/Ghabdellatif_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Möxämmädämin of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1502,
+   "end": 1518,
+   "article": "https://en.wikipedia.org/wiki/M%C3%B6x%C3%A4mm%C3%A4d%C3%A4min_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Shahghali",
+   "title": "Khan of Kazan",
+   "start": 1518,
+   "end": 1521,
+   "article": "https://en.wikipedia.org/wiki/Shahghali",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Sahib I Giray",
+   "title": "Khan of Kazan",
+   "start": 1521,
+   "end": 1525,
+   "article": "https://en.wikipedia.org/wiki/Sahib_I_Giray",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Safa Giray of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1525,
+   "end": 1532,
+   "article": "https://en.wikipedia.org/wiki/Safa_Giray_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Canghali of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1532,
+   "end": 1535,
+   "article": "https://en.wikipedia.org/wiki/Canghali_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Safa Giray of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1535,
+   "end": 1546,
+   "article": "https://en.wikipedia.org/wiki/Safa_Giray_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Shahghali",
+   "title": "Khan of Kazan",
+   "start": 1546,
+   "end": 1546,
+   "article": "https://en.wikipedia.org/wiki/Shahghali",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Safa Giray of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1546,
+   "end": 1549,
+   "article": "https://en.wikipedia.org/wiki/Safa_Giray_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Devlet I Giray",
+   "title": "Khan of Kazan",
+   "start": 1549,
+   "end": 1551,
+   "article": "https://en.wikipedia.org/wiki/Devlet_I_Giray",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Utameshgaray of Kazan",
+   "title": "Khan of Kazan",
+   "start": 1549,
+   "end": 1551,
+   "article": "https://en.wikipedia.org/wiki/Utameshgaray_of_Kazan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  },
+  {
+   "name": "Shahghali",
+   "title": "Khan of Kazan",
+   "start": 1551,
+   "end": 1552,
+   "article": "https://en.wikipedia.org/wiki/Shahghali",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Kazan_khans",
+   "source_name": "Wikipedia: List of Kazan khans",
+   "confidence": "parsed-list",
+   "polity_id": "ca-kazan"
+  }
+ ]
+}
