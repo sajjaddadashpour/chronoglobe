@@ -136,10 +136,38 @@ def for_year(qid,y,title=''):
         prev=[x for x in same if x['start']<r['start']];nxt=[x for x in same if x['start']>r['start']]
         res.append({**r,'prev':prev[-1] if prev else None,'next':nxt[0] if nxt else None})
     return res
+import gzip as _gz,re as _re2,threading as _th
+_ZC={};_ZL=_th.Lock()
+_ZT={'.geojson':'application/geo+json','.json':'application/json','.js':'application/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml'}
+def _q3(o):  # quantise coordinates to 4 decimals (~11 m; 3 decimals broke triangulation of big shapes)
+    if o and isinstance(o[0],(int,float)):return [round(o[0],4),round(o[1],4)]
+    if o and isinstance(o[0],list) and o[0] and isinstance(o[0][0],(int,float)):  # a ring: drop points that collapse onto their neighbour
+        r=[];
+        for pt in o:
+            q=[round(pt[0],4),round(pt[1],4)]
+            if not r or q!=r[-1]:r.append(q)
+        return r if len(r)>=4 else [[round(pt[0],4),round(pt[1],4)] for pt in o]
+    return [_q3(x) for x in o]
+def _zbody(fp,ext):
+    st=os.stat(fp);k=(fp,st.st_mtime_ns,st.st_size)
+    with _ZL:
+        if _ZC.get(fp,(None,))[0]==k:return _ZC[fp][1:]
+    raw=open(fp,'rb').read()
+    if ext=='.geojson' and os.environ.get('QUANT','1')=='1':
+        try:
+            g=json.loads(raw)
+            for f in g.get('features',[]):
+                if f.get('geometry'):f['geometry']['coordinates']=_q3(f['geometry']['coordinates'])
+            raw=json.dumps(g,separators=(',',':'),ensure_ascii=False).encode()
+        except Exception:pass
+    z=_gz.compress(raw,6);et='"%x-%x"'%(st.st_mtime_ns,st.st_size)
+    with _ZL:_ZC[fp]=(k,z,et)
+    return z,et
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k):super().__init__(*a,directory=PUB,**k)
     def end_headers(s):
-        if not s.path.startswith('/api/'):s.send_header('Cache-Control','no-cache')  # revalidate data/*.geojson etc. so users get fresh maps
+        if s.path.startswith(('/img/','/vendor/','/portraits/','/cards/img')):s.send_header('Cache-Control','public, max-age=604800')
+        elif not s.path.startswith('/api/'):s.send_header('Cache-Control','no-cache')  # revalidate data/*.geojson etc. so users get fresh maps
         super().end_headers()
     def j(s,c,o):b=json.dumps(o).encode();s.send_response(c);s.send_header('Content-Type','application/json');s.send_header('Content-Length',len(b));s.end_headers();s.wfile.write(b)
     def do_GET(s):
@@ -174,6 +202,14 @@ class H(http.server.SimpleHTTPRequestHandler):
                 else:
                     c['rulers']=for_year(c['qid'],y,c.get('title','')) if c.get('qid') else [];c['source']='wikidata-live'
             return s.j(200,c)
+        pth=urllib.parse.unquote(urllib.parse.urlparse(s.path).path)
+        ext=os.path.splitext(pth)[1].lower()
+        if pth=='/':pth,ext='/index.html','.html'
+        fp=os.path.realpath(os.path.join(PUB,pth.lstrip('/')))
+        if ext in _ZT and fp.startswith(os.path.realpath(PUB)+os.sep) and os.path.isfile(fp) and 'gzip' in (s.headers.get('Accept-Encoding') or ''):
+            z,et=_zbody(fp,ext)
+            if s.headers.get('If-None-Match')==et:s.send_response(304);s.send_header('ETag',et);s.end_headers();return
+            s.send_response(200);s.send_header('Content-Type',_ZT[ext]);s.send_header('Content-Encoding','gzip');s.send_header('Vary','Accept-Encoding');s.send_header('ETag',et);s.send_header('Content-Length',len(z));s.end_headers();s.wfile.write(z);return
         return super().do_GET()
     def do_POST(s):
         if s.path!='/api/submit':return s.j(404,{'error':'not found'})
