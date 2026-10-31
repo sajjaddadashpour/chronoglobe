@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "eu-papal-states",
+ "label": "Papal States",
+ "records": [
+  {
+   "name": "Rome",
+   "start": 756,
+   "end": 1308,
+   "source_url": "https://en.wikipedia.org/wiki/Papal_States",
+   "source_name": "Wikipedia: Papal States (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Rome",
+   "start": 1376,
+   "end": 1870,
+   "source_url": "https://en.wikipedia.org/wiki/Papal_States",
+   "source_name": "Wikipedia: Papal States (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Avignon",
+   "start": 1309,
+   "end": 1376,
+   "source_url": "https://en.wikipedia.org/wiki/Papal_States",
+   "source_name": "Wikipedia: Papal States (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

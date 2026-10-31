@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "polity_id": "eu-bulgaria-kingdom",
+ "label": "Bulgaria (principality and tsardom)",
+ "start": 1878,
+ "end": 1946,
+ "records": [
+  {
+   "name": "Alexander of Battenberg",
+   "title": "Prince/Tsar of Bulgaria",
+   "start": 1879,
+   "end": 1886,
+   "article": "https://en.wikipedia.org/wiki/Alexander_of_Battenberg",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Bulgarian_monarchs",
+   "source_name": "Wikipedia: List of Bulgarian monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "eu-bulgaria-kingdom"
+  },
+  {
+   "name": "Ferdinand I of Bulgaria",
+   "title": "Prince/Tsar of Bulgaria",
+   "start": 1887,
+   "end": 1918,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_I_of_Bulgaria",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Bulgarian_monarchs",
+   "source_name": "Wikipedia: List of Bulgarian monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "eu-bulgaria-kingdom"
+  },
+  {
+   "name": "Boris III of Bulgaria",
+   "title": "Prince/Tsar of Bulgaria",
+   "start": 1918,
+   "end": 1943,
+   "article": "https://en.wikipedia.org/wiki/Boris_III_of_Bulgaria",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Bulgarian_monarchs",
+   "source_name": "Wikipedia: List of Bulgarian monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "eu-bulgaria-kingdom"
+  },
+  {
+   "name": "Simeon Saxe-Coburg-Gotha",
+   "title": "Prince/Tsar of Bulgaria",
+   "start": 1943,
+   "end": 1946,
+   "article": "https://en.wikipedia.org/wiki/Simeon_Saxe-Coburg-Gotha",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Bulgarian_monarchs",
+   "source_name": "Wikipedia: List of Bulgarian monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "eu-bulgaria-kingdom"
+  }
+ ]
+}

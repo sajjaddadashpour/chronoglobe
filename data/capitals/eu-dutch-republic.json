@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-dutch-republic",
+ "label": "Dutch Republic",
+ "records": [
+  {
+   "name": "None The Hague",
+   "start": 1579,
+   "end": 1795,
+   "source_url": "https://en.wikipedia.org/wiki/Dutch_Republic",
+   "source_name": "Wikipedia: Dutch Republic (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

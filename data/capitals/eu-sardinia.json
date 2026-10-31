@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-sardinia",
+ "label": "Kingdom of Sardinia",
+ "records": [
+  {
+   "name": "Cagliari",
+   "start": 1324,
+   "end": 1861,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Sardinia",
+   "source_name": "Wikipedia: Kingdom of Sardinia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

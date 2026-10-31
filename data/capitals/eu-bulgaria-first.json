@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "polity_id": "eu-bulgaria-first",
+ "label": "First Bulgarian Empire",
+ "records": [
+  {
+   "name": "Pliska",
+   "start": 681,
+   "end": 893,
+   "source_url": "https://en.wikipedia.org/wiki/First_Bulgarian_Empire",
+   "source_name": "Wikipedia: First Bulgarian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Preslav",
+   "start": 893,
+   "end": 972,
+   "source_url": "https://en.wikipedia.org/wiki/First_Bulgarian_Empire",
+   "source_name": "Wikipedia: First Bulgarian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Skopje",
+   "start": 972,
+   "end": 992,
+   "source_url": "https://en.wikipedia.org/wiki/First_Bulgarian_Empire",
+   "source_name": "Wikipedia: First Bulgarian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ohrid",
+   "start": 992,
+   "end": 1015,
+   "source_url": "https://en.wikipedia.org/wiki/First_Bulgarian_Empire",
+   "source_name": "Wikipedia: First Bulgarian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Bitola",
+   "start": 1015,
+   "end": 1018,
+   "source_url": "https://en.wikipedia.org/wiki/First_Bulgarian_Empire",
+   "source_name": "Wikipedia: First Bulgarian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

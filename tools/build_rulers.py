@@ -15,7 +15,7 @@ def cached(key,fn):
             if e.response.status_code in(429,503):time.sleep(5*(i+1));continue
             raise
     json.dump(v,open(p,'w'));time.sleep(1);return v
-BAD=re.compile(r'(Canonization|Empire|dynasty|Dynasty|period|Interregnum|^List of|Party|Republic|House of|Kingdom|Restoration|Revolution|Monarchy|Caliphate|Sultanate|Regency)',re.I)
+BAD=re.compile(r'(Canonization|Empire|dynasty|Dynasty|period|Interregnum|^List of|Party|Republic|House of|Kingdom|Restoration|Revolution|Monarchy|Caliphate|Sultanate|Regency|Eteria|Council of|Occupation|War\b|Treaty|Battle|Uprising|Principality|Duchy|Union)',re.I)
 def title_of(href):
     t=urllib.parse.unquote(href[2:].split('#')[0]).replace('_',' ')
     return re.sub(r'^(First |Second |Third )?[Pp]residency of ','',t)

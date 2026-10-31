@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-cyprus",
+ "label": "Cyprus",
+ "records": [
+  {
+   "name": "Nicosia",
+   "start": 1960,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cyprus",
+   "source_name": "Wikipedia: Cyprus (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

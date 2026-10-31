@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-netherlands",
+ "label": "Netherlands",
+ "records": [
+  {
+   "name": "Amsterdam",
+   "start": 1815,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Netherlands",
+   "source_name": "Wikipedia: Netherlands (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

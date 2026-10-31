@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-estonia",
+ "label": "Estonia",
+ "records": [
+  {
+   "name": "Tallinn",
+   "start": 1918,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Estonia",
+   "source_name": "Wikipedia: Estonia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

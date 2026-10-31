@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-georgia",
+ "label": "Georgia",
+ "records": [
+  {
+   "name": "Tbilisi",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Georgia_%28country%29",
+   "source_name": "Wikipedia: Georgia (country) (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

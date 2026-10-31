@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "eu-ostrogoths",
+ "label": "Ostrogothic Kingdom",
+ "records": [
+  {
+   "name": "Ravenna",
+   "start": 493,
+   "end": 540,
+   "source_url": "https://en.wikipedia.org/wiki/Ostrogothic_Kingdom",
+   "source_name": "Wikipedia: Ostrogothic Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Pavia",
+   "start": 540,
+   "end": 553,
+   "source_url": "https://en.wikipedia.org/wiki/Ostrogothic_Kingdom",
+   "source_name": "Wikipedia: Ostrogothic Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

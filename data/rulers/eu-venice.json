@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "polity_id": "eu-venice",
+ "label": "Republic of Venice",
+ "start": 697,
+ "end": 1797,
+ "records": [
+  {
+   "name": "Paolo Lucio Anafesto",
+   "title": "Doge of Venice",
+   "start": 697,
+   "end": 717,
+   "article": "https://en.wikipedia.org/wiki/Paolo_Lucio_Anafesto",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_doges_of_Venice",
+   "source_name": "Wikipedia: List of doges of Venice",
+   "confidence": "parsed-list",
+   "polity_id": "eu-venice"
+  },
+  {
+   "name": "Marcello Tegalliano",
+   "title": "Doge of Venice",
+   "start": 717,
+   "end": 726,
+   "article": "https://en.wikipedia.org/wiki/Marcello_Tegalliano",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_doges_of_Venice",
+   "source_name": "Wikipedia: List of doges of Venice",
+   "confidence": "parsed-list",
+   "polity_id": "eu-venice"
+  },
+  {
+   "name": "Narentines",
+   "title": "Doge of Venice",
+   "start": 887,
+   "end": 887,
+   "article": "https://en.wikipedia.org/wiki/Narentines",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_doges_of_Venice",
+   "source_name": "Wikipedia: List of doges of Venice",
+   "confidence": "parsed-list",
+   "polity_id": "eu-venice"
+  },
+  {
+   "name": "Doge's Palace",
+   "title": "Doge of Venice",
+   "start": 959,
+   "end": 976,
+   "article": "https://en.wikipedia.org/wiki/Doge%27s_Palace",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_doges_of_Venice",
+   "source_name": "Wikipedia: List of doges of Venice",
+   "confidence": "parsed-list",
+   "polity_id": "eu-venice"
+  },
+  {
+   "name": "Benedictines",
+   "title": "Doge of Venice",
+   "start": 976,
+   "end": 978,
+   "article": "https://en.wikipedia.org/wiki/Benedictines",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_doges_of_Venice",
+   "source_name": "Wikipedia: List of doges of Venice",
+   "confidence": "parsed-list",
+   "polity_id": "eu-venice"
+  },
+  {
+   "name": "Constantinople",
+   "title": "Doge of Venice",
+   "start": 1009,
+   "end": 1026,
+   "article": "https://en.wikipedia.org/wiki/Constantinople",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_doges_of_Venice",
+   "source_name": "Wikipedia: List of doges of Venice",
+   "confidence": "parsed-list",
+   "polity_id": "eu-venice"
+  },
+  {
+   "name": "Orseolo",
+   "title": "Doge of Venice",
+   "start": 1026,
+   "end": 1030,
+   "article": "https://en.wikipedia.org/wiki/Orseolo",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_doges_of_Venice",
+   "source_name": "Wikipedia: List of doges of Venice",
+   "confidence": "parsed-list",
+   "polity_id": "eu-venice"
+  },
+  {
+   "name": "Patriarch of Grado",
+   "title": "Doge of Venice",
+   "start": 1030,
+   "end": 1032,
+   "article": "https://en.wikipedia.org/wiki/Patriarch_of_Grado",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_doges_of_Venice",
+   "source_name": "Wikipedia: List of doges of Venice",
+   "confidence": "parsed-list",
+   "polity_id": "eu-venice"
+  },
+  {
+   "name": "Ravenna",
+   "title": "Doge of Venice",
+   "start": 1032,
+   "end": 1032,
+   "article": "https://en.wikipedia.org/wiki/Ravenna",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_doges_of_Venice",
+   "source_name": "Wikipedia: List of doges of Venice",
+   "confidence": "parsed-list",
+   "polity_id": "eu-venice"
+  },
+  {
+   "name": "Damnatio memoriae",
+   "title": "Doge of Venice",
+   "start": 1354,
+   "end": 1355,
+   "article": "https://en.wikipedia.org/wiki/Damnatio_memoriae",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_doges_of_Venice",
+   "source_name": "Wikipedia: List of doges of Venice",
+   "confidence": "parsed-list",
+   "polity_id": "eu-venice"
+  }
+ ]
+}

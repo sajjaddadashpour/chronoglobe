@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-moldova",
+ "label": "Moldova",
+ "records": [
+  {
+   "name": "Chișinău",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Moldova",
+   "source_name": "Wikipedia: Moldova (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

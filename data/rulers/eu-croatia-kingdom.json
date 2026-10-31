@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "polity_id": "eu-croatia-kingdom",
+ "label": "Kingdom of Croatia",
+ "start": 925,
+ "end": 1102,
+ "records": [
+  {
+   "name": "Tomislav of Croatia",
+   "title": "King of Croatia",
+   "start": 910,
+   "end": 928,
+   "article": "https://en.wikipedia.org/wiki/Tomislav_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Trpimir II of Croatia",
+   "title": "King of Croatia",
+   "start": 928,
+   "end": 935,
+   "article": "https://en.wikipedia.org/wiki/Trpimir_II_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Krešimir I of Croatia",
+   "title": "King of Croatia",
+   "start": 935,
+   "end": 945,
+   "article": "https://en.wikipedia.org/wiki/Kre%C5%A1imir_I_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Miroslav of Croatia",
+   "title": "King of Croatia",
+   "start": 945,
+   "end": 949,
+   "article": "https://en.wikipedia.org/wiki/Miroslav_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Michael Krešimir II of Croatia",
+   "title": "King of Croatia",
+   "start": 949,
+   "end": 969,
+   "article": "https://en.wikipedia.org/wiki/Michael_Kre%C5%A1imir_II_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Helen of Zadar",
+   "title": "King of Croatia",
+   "start": 969,
+   "end": 976,
+   "article": "https://en.wikipedia.org/wiki/Helen_of_Zadar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Stephen Držislav of Croatia",
+   "title": "King of Croatia",
+   "start": 969,
+   "end": 997,
+   "article": "https://en.wikipedia.org/wiki/Stephen_Dr%C5%BEislav_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Svetoslav Suronja",
+   "title": "King of Croatia",
+   "start": 997,
+   "end": 1000,
+   "article": "https://en.wikipedia.org/wiki/Svetoslav_Suronja",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Gojslav of Croatia",
+   "title": "King of Croatia",
+   "start": 1000,
+   "end": 1020,
+   "article": "https://en.wikipedia.org/wiki/Gojslav_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Krešimir III of Croatia",
+   "title": "King of Croatia",
+   "start": 1000,
+   "end": 1030,
+   "article": "https://en.wikipedia.org/wiki/Kre%C5%A1imir_III_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Stephen I of Croatia",
+   "title": "King of Croatia",
+   "start": 1030,
+   "end": 1058,
+   "article": "https://en.wikipedia.org/wiki/Stephen_I_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Peter Krešimir IV of Croatia",
+   "title": "King of Croatia",
+   "start": 1058,
+   "end": 1074,
+   "article": "https://en.wikipedia.org/wiki/Peter_Kre%C5%A1imir_IV_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Demetrius Zvonimir of Croatia",
+   "title": "King of Croatia",
+   "start": 1075,
+   "end": 1089,
+   "article": "https://en.wikipedia.org/wiki/Demetrius_Zvonimir_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Stephen II of Croatia",
+   "title": "King of Croatia",
+   "start": 1089,
+   "end": 1090,
+   "article": "https://en.wikipedia.org/wiki/Stephen_II_of_Croatia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Ladislaus I of Hungary",
+   "title": "King of Croatia",
+   "start": 1091,
+   "end": 1095,
+   "article": "https://en.wikipedia.org/wiki/Ladislaus_I_of_Hungary",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  },
+  {
+   "name": "Petar Snačić",
+   "title": "King of Croatia",
+   "start": 1093,
+   "end": 1097,
+   "article": "https://en.wikipedia.org/wiki/Petar_Sna%C4%8Di%C4%87",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Croatia",
+   "source_name": "Wikipedia: List of rulers of Croatia",
+   "confidence": "parsed-list",
+   "polity_id": "eu-croatia-kingdom"
+  }
+ ]
+}

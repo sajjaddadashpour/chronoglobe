@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-milan",
+ "label": "Duchy of Milan",
+ "records": [
+  {
+   "name": "Milan",
+   "start": 1395,
+   "end": 1797,
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Milan",
+   "source_name": "Wikipedia: Duchy of Milan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

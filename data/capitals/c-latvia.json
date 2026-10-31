@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-latvia",
+ "label": "Latvia",
+ "records": [
+  {
+   "name": "Riga",
+   "start": 1918,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Latvia",
+   "source_name": "Wikipedia: Latvia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-parma",
+ "label": "Duchy of Parma",
+ "records": [
+  {
+   "name": "Parma Piacenza",
+   "start": 1545,
+   "end": 1859,
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Parma_and_Piacenza",
+   "source_name": "Wikipedia: Duchy of Parma and Piacenza (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

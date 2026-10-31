@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-serbia",
+ "label": "Serbia",
+ "records": [
+  {
+   "name": "Belgrade",
+   "start": 2006,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Serbia",
+   "source_name": "Wikipedia: Serbia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

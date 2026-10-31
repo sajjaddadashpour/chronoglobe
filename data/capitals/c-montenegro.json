@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-montenegro",
+ "label": "Montenegro",
+ "records": [
+  {
+   "name": "Podgorica",
+   "start": 2006,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Montenegro",
+   "source_name": "Wikipedia: Montenegro (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-slovakia",
+ "label": "Slovakia",
+ "records": [
+  {
+   "name": "Bratislava",
+   "start": 1993,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Slovakia",
+   "source_name": "Wikipedia: Slovakia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

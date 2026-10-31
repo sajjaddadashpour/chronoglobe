@@ -1,0 +1,174 @@
+{
+ "schema": 1,
+ "polity_id": "eu-tuscany",
+ "label": "Grand Duchy of Tuscany",
+ "start": 1569,
+ "end": 1859,
+ "records": [
+  {
+   "name": "Cosimo I de' Medici",
+   "title": "Grand Duke of Tuscany",
+   "start": 1569,
+   "end": 1574,
+   "article": "https://en.wikipedia.org/wiki/Cosimo_I_de%27_Medici",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Francesco I de' Medici",
+   "title": "Grand Duke of Tuscany",
+   "start": 1574,
+   "end": 1587,
+   "article": "https://en.wikipedia.org/wiki/Francesco_I_de%27_Medici",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Ferdinando I de' Medici",
+   "title": "Grand Duke of Tuscany",
+   "start": 1587,
+   "end": 1609,
+   "article": "https://en.wikipedia.org/wiki/Ferdinando_I_de%27_Medici",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Cosimo II de' Medici",
+   "title": "Grand Duke of Tuscany",
+   "start": 1609,
+   "end": 1621,
+   "article": "https://en.wikipedia.org/wiki/Cosimo_II_de%27_Medici",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Ferdinando II de' Medici",
+   "title": "Grand Duke of Tuscany",
+   "start": 1621,
+   "end": 1670,
+   "article": "https://en.wikipedia.org/wiki/Ferdinando_II_de%27_Medici",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Cosimo III de' Medici",
+   "title": "Grand Duke of Tuscany",
+   "start": 1670,
+   "end": 1723,
+   "article": "https://en.wikipedia.org/wiki/Cosimo_III_de%27_Medici",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Gian Gastone de' Medici",
+   "title": "Grand Duke of Tuscany",
+   "start": 1723,
+   "end": 1737,
+   "article": "https://en.wikipedia.org/wiki/Gian_Gastone_de%27_Medici",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Francis I, Holy Roman Emperor",
+   "title": "Grand Duke of Tuscany",
+   "start": 1737,
+   "end": 1765,
+   "article": "https://en.wikipedia.org/wiki/Francis_I%2C_Holy_Roman_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Leopold II, Holy Roman Emperor",
+   "title": "Grand Duke of Tuscany",
+   "start": 1765,
+   "end": 1790,
+   "article": "https://en.wikipedia.org/wiki/Leopold_II%2C_Holy_Roman_Emperor",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Ferdinand III, Grand Duke of Tuscany",
+   "title": "Grand Duke of Tuscany",
+   "start": 1790,
+   "end": 1801,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_III%2C_Grand_Duke_of_Tuscany",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Louis I of Etruria",
+   "title": "Grand Duke of Tuscany",
+   "start": 1801,
+   "end": 1803,
+   "article": "https://en.wikipedia.org/wiki/Louis_I_of_Etruria",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Charles II, Duke of Parma",
+   "title": "Grand Duke of Tuscany",
+   "start": 1803,
+   "end": 1807,
+   "article": "https://en.wikipedia.org/wiki/Charles_II%2C_Duke_of_Parma",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Elisa Bonaparte",
+   "title": "Grand Duke of Tuscany",
+   "start": 1809,
+   "end": 1814,
+   "article": "https://en.wikipedia.org/wiki/Elisa_Bonaparte",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Ferdinand III, Grand Duke of Tuscany",
+   "title": "Grand Duke of Tuscany",
+   "start": 1814,
+   "end": 1824,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_III%2C_Grand_Duke_of_Tuscany",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  },
+  {
+   "name": "Leopold II, Grand Duke of Tuscany",
+   "title": "Grand Duke of Tuscany",
+   "start": 1824,
+   "end": 1859,
+   "article": "https://en.wikipedia.org/wiki/Leopold_II%2C_Grand_Duke_of_Tuscany",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_grand_dukes_of_Tuscany",
+   "source_name": "Wikipedia: List of grand dukes of Tuscany",
+   "confidence": "parsed-list",
+   "polity_id": "eu-tuscany"
+  }
+ ]
+}

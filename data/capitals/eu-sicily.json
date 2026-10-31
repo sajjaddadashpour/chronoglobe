@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-sicily",
+ "label": "Kingdom of Sicily",
+ "records": [
+  {
+   "name": "Palermo",
+   "start": 1130,
+   "end": 1816,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Sicily",
+   "source_name": "Wikipedia: Kingdom of Sicily (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-bulgaria",
+ "label": "Bulgaria",
+ "records": [
+  {
+   "name": "Sofia",
+   "start": 1946,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Bulgaria",
+   "source_name": "Wikipedia: Bulgaria (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-austria",
+ "label": "Austria",
+ "records": [
+  {
+   "name": "Vienna",
+   "start": 1918,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Austria",
+   "source_name": "Wikipedia: Austria (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

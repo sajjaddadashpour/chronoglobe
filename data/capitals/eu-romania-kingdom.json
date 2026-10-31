@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "eu-romania-kingdom",
+ "label": "Romania (principality and kingdom)",
+ "records": [
+  {
+   "name": "Bucharest",
+   "start": 1881,
+   "end": 1916,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Romania",
+   "source_name": "Wikipedia: Kingdom of Romania (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Bucharest",
+   "start": 1918,
+   "end": 1947,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Romania",
+   "source_name": "Wikipedia: Kingdom of Romania (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

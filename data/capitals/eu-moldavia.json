@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "eu-moldavia",
+ "label": "Principality of Moldavia",
+ "records": [
+  {
+   "name": "Baia / Siret",
+   "start": 1343,
+   "end": 1388,
+   "source_url": "https://en.wikipedia.org/wiki/Moldavia",
+   "source_name": "Wikipedia: Moldavia (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Suceava",
+   "start": 1388,
+   "end": 1564,
+   "source_url": "https://en.wikipedia.org/wiki/Moldavia",
+   "source_name": "Wikipedia: Moldavia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

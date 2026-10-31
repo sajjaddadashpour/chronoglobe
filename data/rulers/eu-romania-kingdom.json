@@ -1,0 +1,86 @@
+{
+ "schema": 1,
+ "polity_id": "eu-romania-kingdom",
+ "label": "Romania (principality and kingdom)",
+ "start": 1859,
+ "end": 1947,
+ "records": [
+  {
+   "name": "Carol I of Romania",
+   "title": "Monarch of Romania",
+   "start": 1881,
+   "end": 1914,
+   "article": "https://en.wikipedia.org/wiki/Carol_I_of_Romania",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Romania",
+   "source_name": "Wikipedia: List of monarchs of Romania",
+   "confidence": "parsed-list",
+   "polity_id": "eu-romania-kingdom"
+  },
+  {
+   "name": "Elisabeth of Wied",
+   "title": "Monarch of Romania",
+   "start": 1881,
+   "end": 1914,
+   "article": "https://en.wikipedia.org/wiki/Elisabeth_of_Wied",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Romania",
+   "source_name": "Wikipedia: List of monarchs of Romania",
+   "confidence": "parsed-list",
+   "polity_id": "eu-romania-kingdom"
+  },
+  {
+   "name": "Ferdinand I of Romania",
+   "title": "Monarch of Romania",
+   "start": 1914,
+   "end": 1927,
+   "article": "https://en.wikipedia.org/wiki/Ferdinand_I_of_Romania",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Romania",
+   "source_name": "Wikipedia: List of monarchs of Romania",
+   "confidence": "parsed-list",
+   "polity_id": "eu-romania-kingdom"
+  },
+  {
+   "name": "Marie of Romania",
+   "title": "Monarch of Romania",
+   "start": 1914,
+   "end": 1927,
+   "article": "https://en.wikipedia.org/wiki/Marie_of_Romania",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Romania",
+   "source_name": "Wikipedia: List of monarchs of Romania",
+   "confidence": "parsed-list",
+   "polity_id": "eu-romania-kingdom"
+  },
+  {
+   "name": "Michael I of Romania",
+   "title": "Monarch of Romania",
+   "start": 1927,
+   "end": 1930,
+   "article": "https://en.wikipedia.org/wiki/Michael_I_of_Romania",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Romania",
+   "source_name": "Wikipedia: List of monarchs of Romania",
+   "confidence": "parsed-list",
+   "polity_id": "eu-romania-kingdom"
+  },
+  {
+   "name": "Carol II of Romania",
+   "title": "Monarch of Romania",
+   "start": 1930,
+   "end": 1940,
+   "article": "https://en.wikipedia.org/wiki/Carol_II_of_Romania",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Romania",
+   "source_name": "Wikipedia: List of monarchs of Romania",
+   "confidence": "parsed-list",
+   "polity_id": "eu-romania-kingdom"
+  },
+  {
+   "name": "Michael I of Romania",
+   "title": "Monarch of Romania",
+   "start": 1940,
+   "end": 1947,
+   "article": "https://en.wikipedia.org/wiki/Michael_I_of_Romania",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_monarchs_of_Romania",
+   "source_name": "Wikipedia: List of monarchs of Romania",
+   "confidence": "parsed-list",
+   "polity_id": "eu-romania-kingdom"
+  }
+ ]
+}

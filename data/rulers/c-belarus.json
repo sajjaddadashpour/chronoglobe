@@ -1,0 +1,153 @@
+{
+ "schema": 1,
+ "polity_id": "c-belarus",
+ "label": "Belarus",
+ "start": 1991,
+ "end": null,
+ "records": [
+  {
+   "name": "Alexander Lukashenka",
+   "title": "President of Belarus",
+   "start": 1994,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Alexander_Lukashenko",
+   "wikidata": "Q2866",
+   "source_url": "https://www.wikidata.org/wiki/Q1049659",
+   "source_name": "Wikidata: President of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Viačasław Kiebič",
+   "title": "Prime Minister of Belarus",
+   "start": 1991,
+   "end": 1994,
+   "article": "https://en.wikipedia.org/wiki/Vyacheslav_Kebich",
+   "wikidata": "Q1361912",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Mikhail Chyhir",
+   "title": "Prime Minister of Belarus",
+   "start": 1994,
+   "end": 1996,
+   "article": "https://en.wikipedia.org/wiki/Mikhail_Chyhir",
+   "wikidata": "Q983965",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Syarhei Linh",
+   "title": "Prime Minister of Belarus",
+   "start": 1996,
+   "end": 2000,
+   "article": "https://en.wikipedia.org/wiki/Sergey_Ling",
+   "wikidata": "Q631311",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Uladzimier Yarmoshyn",
+   "title": "Prime Minister of Belarus",
+   "start": 2000,
+   "end": 2001,
+   "article": "https://en.wikipedia.org/wiki/Vladimir_Yermoshin",
+   "wikidata": "Q712434",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Hyenadz Navitski",
+   "title": "Prime Minister of Belarus",
+   "start": 2001,
+   "end": 2003,
+   "article": "https://en.wikipedia.org/wiki/Gennady_Novitsky",
+   "wikidata": "Q185483",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Syarhiey Sidorski",
+   "title": "Prime Minister of Belarus",
+   "start": 2003,
+   "end": 2010,
+   "article": "https://en.wikipedia.org/wiki/Sergei_Sidorsky",
+   "wikidata": "Q212953",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Mikhail Myasnikovich",
+   "title": "Prime Minister of Belarus",
+   "start": 2010,
+   "end": 2014,
+   "article": "https://en.wikipedia.org/wiki/Mikhail_Myasnikovich",
+   "wikidata": "Q45076",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Andrei Kobyakow",
+   "title": "Prime Minister of Belarus",
+   "start": 2014,
+   "end": 2018,
+   "article": "https://en.wikipedia.org/wiki/Andrei_Kobyakov",
+   "wikidata": "Q502864",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Syarhei Rumas",
+   "title": "Prime Minister of Belarus",
+   "start": 2018,
+   "end": 2020,
+   "article": "https://en.wikipedia.org/wiki/Syarhey_Rumas",
+   "wikidata": "Q3813861",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Raman Halowchanka",
+   "title": "Prime Minister of Belarus",
+   "start": 2020,
+   "end": 2025,
+   "article": "https://en.wikipedia.org/wiki/Roman_Golovchenko",
+   "wikidata": "Q27043179",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  },
+  {
+   "name": "Alexander Turchyn",
+   "title": "Prime Minister of Belarus",
+   "start": 2025,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Alexander_Turchin",
+   "wikidata": "Q56235580",
+   "source_url": "https://www.wikidata.org/wiki/Q12379704",
+   "source_name": "Wikidata: Prime Minister of Belarus (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-belarus"
+  }
+ ]
+}

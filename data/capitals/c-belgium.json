@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-belgium",
+ "label": "Belgium",
+ "records": [
+  {
+   "name": "City of Brussels",
+   "start": 1830,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Belgium",
+   "source_name": "Wikipedia: Belgium (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

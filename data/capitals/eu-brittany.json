@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-brittany",
+ "label": "Duchy of Brittany",
+ "records": [
+  {
+   "name": "Nantes Rennes Vannes and other cities",
+   "start": 939,
+   "end": 1547,
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Brittany",
+   "source_name": "Wikipedia: Duchy of Brittany (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

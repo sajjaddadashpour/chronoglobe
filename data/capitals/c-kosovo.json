@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-kosovo",
+ "label": "Kosovo",
+ "records": [
+  {
+   "name": "Pristina",
+   "start": 2008,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Kosovo",
+   "source_name": "Wikipedia: Kosovo (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-switzerland",
+ "label": "Switzerland",
+ "records": [
+  {
+   "name": "None ; Bern",
+   "start": 1848,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Switzerland",
+   "source_name": "Wikipedia: Switzerland (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

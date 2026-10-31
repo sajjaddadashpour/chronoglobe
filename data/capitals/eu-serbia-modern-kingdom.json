@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-serbia-modern-kingdom",
+ "label": "Principality and Kingdom of Serbia",
+ "records": [
+  {
+   "name": "Belgrade",
+   "start": 1815,
+   "end": 1918,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Serbia",
+   "source_name": "Wikipedia: Kingdom of Serbia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

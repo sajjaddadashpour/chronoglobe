@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "polity_id": "c-cyprus",
+ "label": "Cyprus",
+ "start": 1960,
+ "end": null,
+ "records": [
+  {
+   "name": "Makarios III",
+   "title": "Padre y esposo Coughlan",
+   "start": 1960,
+   "end": 1977,
+   "article": "https://en.wikipedia.org/wiki/Makarios_III",
+   "wikidata": "Q153509",
+   "source_url": "https://www.wikidata.org/wiki/Q841760",
+   "source_name": "Wikidata: Padre y esposo Coughlan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-cyprus"
+  },
+  {
+   "name": "Spiros Cyprianou",
+   "title": "Padre y esposo Coughlan",
+   "start": 1977,
+   "end": 1988,
+   "article": "https://en.wikipedia.org/wiki/Spyros_Kyprianou",
+   "wikidata": "Q552389",
+   "source_url": "https://www.wikidata.org/wiki/Q841760",
+   "source_name": "Wikidata: Padre y esposo Coughlan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-cyprus"
+  },
+  {
+   "name": "Giorgos Vasiliou",
+   "title": "Padre y esposo Coughlan",
+   "start": 1988,
+   "end": 1993,
+   "article": "https://en.wikipedia.org/wiki/George_Vassiliou",
+   "wikidata": "Q39180",
+   "source_url": "https://www.wikidata.org/wiki/Q841760",
+   "source_name": "Wikidata: Padre y esposo Coughlan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-cyprus"
+  },
+  {
+   "name": "Glafcos Clerides",
+   "title": "Padre y esposo Coughlan",
+   "start": 1993,
+   "end": 2003,
+   "article": "https://en.wikipedia.org/wiki/Glafcos_Clerides",
+   "wikidata": "Q317648",
+   "source_url": "https://www.wikidata.org/wiki/Q841760",
+   "source_name": "Wikidata: Padre y esposo Coughlan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-cyprus"
+  },
+  {
+   "name": "Tassos Papadopoulos",
+   "title": "Padre y esposo Coughlan",
+   "start": 2003,
+   "end": 2008,
+   "article": "https://en.wikipedia.org/wiki/Tassos_Papadopoulos",
+   "wikidata": "Q200776",
+   "source_url": "https://www.wikidata.org/wiki/Q841760",
+   "source_name": "Wikidata: Padre y esposo Coughlan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-cyprus"
+  },
+  {
+   "name": "Dimitris Christofias",
+   "title": "Padre y esposo Coughlan",
+   "start": 2008,
+   "end": 2013,
+   "article": "https://en.wikipedia.org/wiki/Demetris_Christofias",
+   "wikidata": "Q57334",
+   "source_url": "https://www.wikidata.org/wiki/Q841760",
+   "source_name": "Wikidata: Padre y esposo Coughlan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-cyprus"
+  },
+  {
+   "name": "Nikos Anastasiades",
+   "title": "Padre y esposo Coughlan",
+   "start": 2013,
+   "end": 2023,
+   "article": "https://en.wikipedia.org/wiki/Nicos_Anastasiades",
+   "wikidata": "Q2112764",
+   "source_url": "https://www.wikidata.org/wiki/Q841760",
+   "source_name": "Wikidata: Padre y esposo Coughlan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-cyprus"
+  },
+  {
+   "name": "Nicos Christodoulides",
+   "title": "Padre y esposo Coughlan",
+   "start": 2023,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Nikos_Christodoulides",
+   "wikidata": "Q48905549",
+   "source_url": "https://www.wikidata.org/wiki/Q841760",
+   "source_name": "Wikidata: Padre y esposo Coughlan (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-cyprus"
+  }
+ ]
+}

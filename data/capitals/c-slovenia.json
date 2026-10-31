@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-slovenia",
+ "label": "Slovenia",
+ "records": [
+  {
+   "name": "Ljubljana",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Slovenia",
+   "source_name": "Wikipedia: Slovenia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-modena",
+ "label": "Duchy of Modena and Reggio",
+ "records": [
+  {
+   "name": "Modena",
+   "start": 1452,
+   "end": 1859,
+   "source_url": "https://en.wikipedia.org/wiki/Duchy_of_Modena_and_Reggio",
+   "source_name": "Wikipedia: Duchy of Modena and Reggio (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

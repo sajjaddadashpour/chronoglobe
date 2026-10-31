@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-lucca",
+ "label": "Republic of Lucca",
+ "records": [
+  {
+   "name": "Lucca",
+   "start": 1160,
+   "end": 1805,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Lucca",
+   "source_name": "Wikipedia: Republic of Lucca (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-montenegro-old",
+ "label": "Montenegro (prince-bishopric to kingdom)",
+ "records": [
+  {
+   "name": "Cetinje",
+   "start": 1696,
+   "end": 1918,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Montenegro",
+   "source_name": "Wikipedia: Kingdom of Montenegro (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

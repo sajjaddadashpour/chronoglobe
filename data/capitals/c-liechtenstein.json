@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-liechtenstein",
+ "label": "Liechtenstein",
+ "records": [
+  {
+   "name": "Vaduz",
+   "start": 1719,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Liechtenstein",
+   "source_name": "Wikipedia: Liechtenstein (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

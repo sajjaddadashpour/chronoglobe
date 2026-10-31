@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-malta",
+ "label": "Malta",
+ "records": [
+  {
+   "name": "Valletta",
+   "start": 1964,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Malta",
+   "source_name": "Wikipedia: Malta (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

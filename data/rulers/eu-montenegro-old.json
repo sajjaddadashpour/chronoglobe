@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "polity_id": "eu-montenegro-old",
+ "label": "Montenegro (prince-bishopric to kingdom)",
+ "start": 1696,
+ "end": 1918,
+ "records": [
+  {
+   "name": "Plamenac",
+   "title": "Ruler of Montenegro",
+   "start": 1781,
+   "end": 1784,
+   "article": "https://en.wikipedia.org/wiki/Plamenac",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Montenegro",
+   "source_name": "Wikipedia: List of rulers of Montenegro",
+   "confidence": "parsed-list",
+   "polity_id": "eu-montenegro-old"
+  }
+ ]
+}

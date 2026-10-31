@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-romania",
+ "label": "Romania",
+ "records": [
+  {
+   "name": "Bucharest",
+   "start": 1947,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Romania",
+   "source_name": "Wikipedia: Romania (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

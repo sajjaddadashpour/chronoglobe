@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "eu-venice",
+ "label": "Republic of Venice",
+ "records": [
+  {
+   "name": "Eraclea",
+   "start": 697,
+   "end": 742,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Venice",
+   "source_name": "Wikipedia: Republic of Venice (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Malamocco",
+   "start": 742,
+   "end": 810,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Venice",
+   "source_name": "Wikipedia: Republic of Venice (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Venice",
+   "start": 810,
+   "end": 1797,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Venice",
+   "source_name": "Wikipedia: Republic of Venice (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

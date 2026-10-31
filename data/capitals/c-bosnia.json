@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-bosnia",
+ "label": "Bosnia and Herzegovina",
+ "records": [
+  {
+   "name": "Sarajevo",
+   "start": 1992,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina",
+   "source_name": "Wikipedia: Bosnia and Herzegovina (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

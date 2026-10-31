@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-monaco",
+ "label": "Monaco",
+ "records": [
+  {
+   "name": "Monaco",
+   "start": 1297,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Monaco",
+   "source_name": "Wikipedia: Monaco (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-byzantine",
+ "label": "Byzantine Empire",
+ "records": [
+  {
+   "name": "Constantinople",
+   "start": 395,
+   "end": 1453,
+   "source_url": "https://en.wikipedia.org/wiki/Byzantine_Empire",
+   "source_name": "Wikipedia: Byzantine Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

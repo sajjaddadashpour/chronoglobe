@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-tuscany",
+ "label": "Grand Duchy of Tuscany",
+ "records": [
+  {
+   "name": "Florence",
+   "start": 1569,
+   "end": 1859,
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Duchy_of_Tuscany",
+   "source_name": "Wikipedia: Grand Duchy of Tuscany (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

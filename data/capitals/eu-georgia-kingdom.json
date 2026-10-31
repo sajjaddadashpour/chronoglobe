@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "eu-georgia-kingdom",
+ "label": "Kingdom of Georgia",
+ "records": [
+  {
+   "name": "Kutaisi",
+   "start": 1008,
+   "end": 1122,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Georgia",
+   "source_name": "Wikipedia: Kingdom of Georgia (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Tbilisi",
+   "start": 1122,
+   "end": 1490,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Georgia",
+   "source_name": "Wikipedia: Kingdom of Georgia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-bosporan",
+ "label": "Bosporan Kingdom",
+ "records": [
+  {
+   "name": "Panticapaeum",
+   "start": -438,
+   "end": 370,
+   "source_url": "https://en.wikipedia.org/wiki/Bosporan_Kingdom",
+   "source_name": "Wikipedia: Bosporan Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

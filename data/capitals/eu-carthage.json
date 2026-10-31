@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-carthage",
+ "label": "Carthage",
+ "records": [
+  {
+   "name": "Carthage",
+   "start": -814,
+   "end": -146,
+   "source_url": "https://en.wikipedia.org/wiki/Ancient_Carthage",
+   "source_name": "Wikipedia: Ancient Carthage (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

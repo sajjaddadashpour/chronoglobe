@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "eu-bulgaria-second",
+ "label": "Second Bulgarian Empire",
+ "records": [
+  {
+   "name": "Tarnovo",
+   "start": 1185,
+   "end": 1393,
+   "source_url": "https://en.wikipedia.org/wiki/Second_Bulgarian_Empire",
+   "source_name": "Wikipedia: Second Bulgarian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Nikopol",
+   "start": 1393,
+   "end": 1395,
+   "source_url": "https://en.wikipedia.org/wiki/Second_Bulgarian_Empire",
+   "source_name": "Wikipedia: Second Bulgarian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Vidin",
+   "start": 1356,
+   "end": 1396,
+   "source_url": "https://en.wikipedia.org/wiki/Second_Bulgarian_Empire",
+   "source_name": "Wikipedia: Second Bulgarian Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

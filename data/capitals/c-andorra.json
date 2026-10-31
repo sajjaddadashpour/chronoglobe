@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-andorra",
+ "label": "Andorra",
+ "records": [
+  {
+   "name": "Andorra la Vella",
+   "start": 1278,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Andorra",
+   "source_name": "Wikipedia: Andorra (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

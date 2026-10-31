@@ -55,7 +55,8 @@ def main(only):
             json.dump(DS,open(os.path.join(D,'descriptions.json'),'w'),indent=1,ensure_ascii=False);continue
         recs=json.load(open(os.path.join(D,'rulers',p['id']+'.json')))['records']
         n=0
-        for r in recs:
+        cap=int(os.environ.get('PORTRAIT_MAX','0') or 0)  # limit network work for very long office-holder lists
+        for r in (recs[-cap:] if cap else recs):
             if r['article'] in P:continue
             try:x=portrait(r['article'])
             except Exception as e:print('  !',r['name'],e);continue

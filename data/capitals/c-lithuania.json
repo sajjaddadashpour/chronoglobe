@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-lithuania",
+ "label": "Lithuania",
+ "records": [
+  {
+   "name": "Vilnius",
+   "start": 1918,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Lithuania",
+   "source_name": "Wikipedia: Lithuania (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

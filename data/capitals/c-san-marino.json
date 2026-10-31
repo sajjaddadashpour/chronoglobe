@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-san-marino",
+ "label": "San Marino",
+ "records": [
+  {
+   "name": "City of San Marino",
+   "start": 301,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/San_Marino",
+   "source_name": "Wikipedia: San Marino (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

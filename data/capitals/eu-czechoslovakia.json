@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-czechoslovakia",
+ "label": "Czechoslovakia",
+ "records": [
+  {
+   "name": "Prague",
+   "start": 1918,
+   "end": 1992,
+   "source_url": "https://en.wikipedia.org/wiki/Czechoslovakia",
+   "source_name": "Wikipedia: Czechoslovakia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

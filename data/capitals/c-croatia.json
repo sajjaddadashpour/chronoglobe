@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-croatia",
+ "label": "Croatia",
+ "records": [
+  {
+   "name": "Zagreb",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Croatia",
+   "source_name": "Wikipedia: Croatia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

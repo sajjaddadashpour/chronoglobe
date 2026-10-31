@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "polity_id": "eu-serbia-modern-kingdom",
+ "label": "Principality and Kingdom of Serbia",
+ "start": 1815,
+ "end": 1918,
+ "records": [
+  {
+   "name": "Serbian Vojvodina",
+   "title": "Prince/King of Serbia",
+   "start": 1848,
+   "end": 1848,
+   "article": "https://en.wikipedia.org/wiki/Serbian_Vojvodina",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Serbian_monarchs",
+   "source_name": "Wikipedia: List of Serbian monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "eu-serbia-modern-kingdom"
+  }
+ ]
+}

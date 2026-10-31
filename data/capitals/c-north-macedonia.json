@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-north-macedonia",
+ "label": "North Macedonia",
+ "records": [
+  {
+   "name": "Skopje",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/North_Macedonia",
+   "source_name": "Wikipedia: North Macedonia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

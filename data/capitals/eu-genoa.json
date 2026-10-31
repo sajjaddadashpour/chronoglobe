@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-genoa",
+ "label": "Republic of Genoa",
+ "records": [
+  {
+   "name": "Genoa",
+   "start": 1005,
+   "end": 1797,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Genoa",
+   "source_name": "Wikipedia: Republic of Genoa (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -10530,6 +10530,842 @@
    "article": "Somavamshi_dynasty",
    "context": "south-asia",
    "sources": []
+  },
+  {
+   "id": "eu-papal-states",
+   "label": "Papal States",
+   "start": 756,
+   "end": 1870,
+   "article": "Papal_States",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_popes",
+     "section": ".",
+     "title": "Pope"
+    }
+   ]
+  },
+  {
+   "id": "eu-venice",
+   "label": "Republic of Venice",
+   "start": 697,
+   "end": 1797,
+   "article": "Republic_of_Venice",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_doges_of_Venice",
+     "section": ".",
+     "title": "Doge of Venice"
+    }
+   ]
+  },
+  {
+   "id": "eu-genoa",
+   "label": "Republic of Genoa",
+   "start": 1005,
+   "end": 1797,
+   "article": "Republic_of_Genoa",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Doge_of_Genoa",
+     "section": ".",
+     "title": "Doge of Genoa"
+    }
+   ]
+  },
+  {
+   "id": "eu-byzantine",
+   "label": "Byzantine Empire",
+   "start": 395,
+   "end": 1453,
+   "article": "Byzantine_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Byzantine_emperors",
+     "section": ".",
+     "title": "Byzantine emperor"
+    }
+   ]
+  },
+  {
+   "id": "eu-navarre",
+   "label": "Kingdom of Navarre",
+   "start": 824,
+   "end": 1620,
+   "article": "Kingdom_of_Navarre",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Navarrese_monarchs",
+     "section": ".",
+     "title": "King of Navarre"
+    }
+   ]
+  },
+  {
+   "id": "eu-aragon",
+   "label": "Crown of Aragon",
+   "start": 1035,
+   "end": 1716,
+   "article": "Crown_of_Aragon",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Aragonese_monarchs",
+     "section": ".",
+     "title": "King of Aragon"
+    }
+   ]
+  },
+  {
+   "id": "eu-sicily",
+   "label": "Kingdom of Sicily",
+   "start": 1130,
+   "end": 1816,
+   "article": "Kingdom_of_Sicily",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Sicily",
+     "section": ".",
+     "title": "King of Sicily"
+    }
+   ]
+  },
+  {
+   "id": "eu-sardinia",
+   "label": "Kingdom of Sardinia",
+   "start": 1324,
+   "end": 1861,
+   "article": "Kingdom_of_Sardinia",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Sardinia",
+     "section": ".",
+     "title": "King of Sardinia"
+    }
+   ]
+  },
+  {
+   "id": "eu-tuscany",
+   "label": "Grand Duchy of Tuscany",
+   "start": 1569,
+   "end": 1859,
+   "article": "Grand_Duchy_of_Tuscany",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_grand_dukes_of_Tuscany",
+     "section": ".",
+     "title": "Grand Duke of Tuscany"
+    }
+   ]
+  },
+  {
+   "id": "eu-milan",
+   "label": "Duchy of Milan",
+   "start": 1395,
+   "end": 1797,
+   "article": "Duchy_of_Milan",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Milan",
+     "section": ".",
+     "title": "Duke of Milan"
+    }
+   ]
+  },
+  {
+   "id": "eu-modena",
+   "label": "Duchy of Modena and Reggio",
+   "start": 1452,
+   "end": 1859,
+   "article": "Duchy_of_Modena_and_Reggio",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Modena",
+     "section": ".",
+     "title": "Duke of Modena"
+    }
+   ]
+  },
+  {
+   "id": "eu-parma",
+   "label": "Duchy of Parma",
+   "start": 1545,
+   "end": 1859,
+   "article": "Duchy_of_Parma_and_Piacenza",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Parma",
+     "section": ".",
+     "title": "Duke of Parma"
+    }
+   ]
+  },
+  {
+   "id": "eu-lucca",
+   "label": "Republic of Lucca",
+   "start": 1160,
+   "end": 1805,
+   "article": "Republic_of_Lucca",
+   "sources": []
+  },
+  {
+   "id": "eu-swiss-old",
+   "label": "Old Swiss Confederacy",
+   "start": 1291,
+   "end": 1798,
+   "article": "Old_Swiss_Confederacy",
+   "sources": []
+  },
+  {
+   "id": "c-switzerland",
+   "label": "Switzerland",
+   "start": 1848,
+   "end": null,
+   "article": "Switzerland",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q39"
+    }
+   ]
+  },
+  {
+   "id": "eu-dutch-republic",
+   "label": "Dutch Republic",
+   "start": 1579,
+   "end": 1795,
+   "article": "Dutch_Republic",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Stadtholder",
+     "section": ".",
+     "title": "Stadtholder"
+    }
+   ]
+  },
+  {
+   "id": "c-netherlands",
+   "label": "Netherlands",
+   "start": 1815,
+   "end": null,
+   "article": "Netherlands",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_the_Netherlands",
+     "section": ".",
+     "title": "Monarch of the Netherlands"
+    },
+    {
+     "type": "wikidata_country",
+     "qid": "Q55"
+    }
+   ]
+  },
+  {
+   "id": "c-belgium",
+   "label": "Belgium",
+   "start": 1830,
+   "end": null,
+   "article": "Belgium",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Monarchy_of_Belgium",
+     "section": ".",
+     "title": "King of the Belgians"
+    },
+    {
+     "type": "wikidata_country",
+     "qid": "Q31"
+    }
+   ]
+  },
+  {
+   "id": "eu-romania-kingdom",
+   "label": "Romania (principality and kingdom)",
+   "start": 1859,
+   "end": 1947,
+   "article": "Kingdom_of_Romania",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Romania",
+     "section": ".",
+     "title": "Monarch of Romania"
+    }
+   ]
+  },
+  {
+   "id": "c-romania",
+   "label": "Romania",
+   "start": 1947,
+   "end": null,
+   "article": "Romania",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q218"
+    }
+   ]
+  },
+  {
+   "id": "eu-bulgaria-first",
+   "label": "First Bulgarian Empire",
+   "start": 681,
+   "end": 1018,
+   "article": "First_Bulgarian_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Bulgarian_monarchs",
+     "section": ".",
+     "title": "Ruler of Bulgaria"
+    }
+   ]
+  },
+  {
+   "id": "eu-bulgaria-second",
+   "label": "Second Bulgarian Empire",
+   "start": 1185,
+   "end": 1396,
+   "article": "Second_Bulgarian_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Bulgarian_monarchs",
+     "section": ".",
+     "title": "Tsar of Bulgaria"
+    }
+   ]
+  },
+  {
+   "id": "eu-bulgaria-kingdom",
+   "label": "Bulgaria (principality and tsardom)",
+   "start": 1878,
+   "end": 1946,
+   "article": "Tsardom_of_Bulgaria",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Bulgarian_monarchs",
+     "section": ".",
+     "title": "Prince/Tsar of Bulgaria"
+    }
+   ]
+  },
+  {
+   "id": "c-bulgaria",
+   "label": "Bulgaria",
+   "start": 1946,
+   "end": null,
+   "article": "Bulgaria",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q219"
+    }
+   ]
+  },
+  {
+   "id": "eu-serbia-medieval",
+   "label": "Medieval Serbia",
+   "start": 780,
+   "end": 1540,
+   "article": "Medieval_Serbian_state",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Serbian_monarchs",
+     "section": ".",
+     "title": "Ruler of Serbia"
+    }
+   ]
+  },
+  {
+   "id": "eu-serbia-modern-kingdom",
+   "label": "Principality and Kingdom of Serbia",
+   "start": 1815,
+   "end": 1918,
+   "article": "Kingdom_of_Serbia",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Serbian_monarchs",
+     "section": ".",
+     "title": "Prince/King of Serbia"
+    }
+   ]
+  },
+  {
+   "id": "c-serbia",
+   "label": "Serbia",
+   "start": 2006,
+   "end": null,
+   "article": "Serbia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q403"
+    }
+   ]
+  },
+  {
+   "id": "eu-yugoslavia",
+   "label": "Yugoslavia",
+   "start": 1918,
+   "end": 1992,
+   "article": "Yugoslavia",
+   "sources": []
+  },
+  {
+   "id": "eu-czechoslovakia",
+   "label": "Czechoslovakia",
+   "start": 1918,
+   "end": 1992,
+   "article": "Czechoslovakia",
+   "sources": []
+  },
+  {
+   "id": "c-albania",
+   "label": "Albania",
+   "start": 1912,
+   "end": null,
+   "article": "Albania",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q222"
+    }
+   ]
+  },
+  {
+   "id": "eu-montenegro-old",
+   "label": "Montenegro (prince-bishopric to kingdom)",
+   "start": 1696,
+   "end": 1918,
+   "article": "Kingdom_of_Montenegro",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Montenegro",
+     "section": ".",
+     "title": "Ruler of Montenegro"
+    }
+   ]
+  },
+  {
+   "id": "c-montenegro",
+   "label": "Montenegro",
+   "start": 2006,
+   "end": null,
+   "article": "Montenegro",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q236"
+    }
+   ]
+  },
+  {
+   "id": "eu-lithuania-gd",
+   "label": "Grand Duchy of Lithuania",
+   "start": 1236,
+   "end": 1795,
+   "article": "Grand_Duchy_of_Lithuania",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Lithuanian_monarchs",
+     "section": ".",
+     "title": "Grand Duke of Lithuania"
+    }
+   ]
+  },
+  {
+   "id": "c-lithuania",
+   "label": "Lithuania",
+   "start": 1918,
+   "end": null,
+   "article": "Lithuania",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q37"
+    }
+   ]
+  },
+  {
+   "id": "c-malta",
+   "label": "Malta",
+   "start": 1964,
+   "end": null,
+   "article": "Malta",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q233"
+    }
+   ]
+  },
+  {
+   "id": "c-austria",
+   "label": "Austria",
+   "start": 1918,
+   "end": null,
+   "article": "Austria",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q40"
+    }
+   ]
+  },
+  {
+   "id": "c-latvia",
+   "label": "Latvia",
+   "start": 1918,
+   "end": null,
+   "article": "Latvia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q211"
+    }
+   ]
+  },
+  {
+   "id": "c-ireland",
+   "label": "Ireland",
+   "start": 1922,
+   "end": null,
+   "article": "Republic_of_Ireland",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q27"
+    }
+   ]
+  },
+  {
+   "id": "c-estonia",
+   "label": "Estonia",
+   "start": 1918,
+   "end": null,
+   "article": "Estonia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q191"
+    }
+   ]
+  },
+  {
+   "id": "eu-croatia-kingdom",
+   "label": "Kingdom of Croatia",
+   "start": 925,
+   "end": 1102,
+   "article": "Kingdom_of_Croatia_(925–1102)",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Croatia",
+     "section": ".",
+     "title": "King of Croatia"
+    }
+   ]
+  },
+  {
+   "id": "c-croatia",
+   "label": "Croatia",
+   "start": 1991,
+   "end": null,
+   "article": "Croatia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q224"
+    }
+   ]
+  },
+  {
+   "id": "c-andorra",
+   "label": "Andorra",
+   "start": 1278,
+   "end": null,
+   "article": "Andorra",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q228"
+    }
+   ]
+  },
+  {
+   "id": "eu-moldavia",
+   "label": "Principality of Moldavia",
+   "start": 1346,
+   "end": 1859,
+   "article": "Moldavia",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Moldavia",
+     "section": ".",
+     "title": "Prince of Moldavia"
+    }
+   ]
+  },
+  {
+   "id": "c-moldova",
+   "label": "Moldova",
+   "start": 1991,
+   "end": null,
+   "article": "Moldova",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q217"
+    }
+   ]
+  },
+  {
+   "id": "c-slovakia",
+   "label": "Slovakia",
+   "start": 1993,
+   "end": null,
+   "article": "Slovakia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q214"
+    }
+   ]
+  },
+  {
+   "id": "c-slovenia",
+   "label": "Slovenia",
+   "start": 1991,
+   "end": null,
+   "article": "Slovenia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q215"
+    }
+   ]
+  },
+  {
+   "id": "c-liechtenstein",
+   "label": "Liechtenstein",
+   "start": 1719,
+   "end": null,
+   "article": "Liechtenstein",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q347"
+    }
+   ]
+  },
+  {
+   "id": "c-bosnia",
+   "label": "Bosnia and Herzegovina",
+   "start": 1992,
+   "end": null,
+   "article": "Bosnia_and_Herzegovina",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q225"
+    }
+   ]
+  },
+  {
+   "id": "c-san-marino",
+   "label": "San Marino",
+   "start": 301,
+   "end": null,
+   "article": "San_Marino",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q238"
+    }
+   ]
+  },
+  {
+   "id": "c-belarus",
+   "label": "Belarus",
+   "start": 1991,
+   "end": null,
+   "article": "Belarus",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q184"
+    }
+   ]
+  },
+  {
+   "id": "c-monaco",
+   "label": "Monaco",
+   "start": 1297,
+   "end": null,
+   "article": "Monaco",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q235"
+    }
+   ]
+  },
+  {
+   "id": "c-kosovo",
+   "label": "Kosovo",
+   "start": 2008,
+   "end": null,
+   "article": "Kosovo",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q1246"
+    }
+   ]
+  },
+  {
+   "id": "c-north-macedonia",
+   "label": "North Macedonia",
+   "start": 1991,
+   "end": null,
+   "article": "North_Macedonia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q221"
+    }
+   ]
+  },
+  {
+   "id": "c-cyprus",
+   "label": "Cyprus",
+   "start": 1960,
+   "end": null,
+   "article": "Cyprus",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q229"
+    }
+   ]
+  },
+  {
+   "id": "eu-georgia-kingdom",
+   "label": "Kingdom of Georgia",
+   "start": 1008,
+   "end": 1490,
+   "article": "Kingdom_of_Georgia",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Georgia",
+     "section": ".",
+     "title": "King of Georgia"
+    }
+   ]
+  },
+  {
+   "id": "c-georgia",
+   "label": "Georgia",
+   "start": 1991,
+   "end": null,
+   "article": "Georgia_(country)",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q230"
+    }
+   ]
+  },
+  {
+   "id": "c-armenia",
+   "label": "Armenia",
+   "start": 1991,
+   "end": null,
+   "article": "Armenia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q399"
+    }
+   ]
+  },
+  {
+   "id": "eu-roman-republic",
+   "label": "Roman Republic",
+   "start": -509,
+   "end": -27,
+   "article": "Roman_Republic",
+   "sources": []
+  },
+  {
+   "id": "eu-carthage",
+   "label": "Carthage",
+   "start": -814,
+   "end": -146,
+   "article": "Ancient_Carthage",
+   "sources": []
+  },
+  {
+   "id": "eu-bosporan",
+   "label": "Bosporan Kingdom",
+   "start": -438,
+   "end": 370,
+   "article": "Bosporan_Kingdom",
+   "sources": []
+  },
+  {
+   "id": "eu-ostrogoths",
+   "label": "Ostrogothic Kingdom",
+   "start": 493,
+   "end": 553,
+   "article": "Ostrogothic_Kingdom",
+   "sources": []
+  },
+  {
+   "id": "eu-brittany",
+   "label": "Duchy of Brittany",
+   "start": 939,
+   "end": 1547,
+   "article": "Duchy_of_Brittany",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Brittany",
+     "section": ".",
+     "title": "Duke of Brittany"
+    }
+   ]
+  },
+  {
+   "id": "eu-corsica",
+   "label": "Corsica",
+   "start": 1000,
+   "end": 1400,
+   "article": "Corsica",
+   "sources": []
   }
  ],
  "snapshots": {
@@ -11492,6 +12328,187 @@
   ],
   "Arakan (Indian princely state)": [
    "in-mrauk-u"
+  ],
+  "Papal States": [
+   "eu-papal-states"
+  ],
+  "Venice": [
+   "eu-venice"
+  ],
+  "Genoa": [
+   "eu-genoa"
+  ],
+  "Byzantine Empire": [
+   "eu-byzantine"
+  ],
+  "Navarre": [
+   "eu-navarre"
+  ],
+  "Aragón": [
+   "eu-aragon"
+  ],
+  "Sicily": [
+   "eu-sicily"
+  ],
+  "Sardinia": [
+   "eu-sardinia"
+  ],
+  "Kingdom of Sardinia": [
+   "eu-sardinia"
+  ],
+  "Tuscany": [
+   "eu-tuscany"
+  ],
+  "Milan": [
+   "eu-milan"
+  ],
+  "Lombardy": [
+   "eu-milan"
+  ],
+  "Modena": [
+   "eu-modena"
+  ],
+  "Parma": [
+   "eu-parma"
+  ],
+  "Lucca": [
+   "eu-lucca"
+  ],
+  "Swiss Confederation": [
+   "eu-swiss-old"
+  ],
+  "Switzerland": [
+   "c-switzerland"
+  ],
+  "Dutch Republic": [
+   "eu-dutch-republic"
+  ],
+  "Netherlands": [
+   "c-netherlands"
+  ],
+  "Belgium": [
+   "c-belgium"
+  ],
+  "Romania": [
+   "eu-romania-kingdom",
+   "c-romania"
+  ],
+  "Bulgar Khanate": [
+   "eu-bulgaria-first",
+   "eu-bulgaria-second"
+  ],
+  "Bulgaria": [
+   "eu-bulgaria-kingdom",
+   "c-bulgaria"
+  ],
+  "Serbia": [
+   "eu-serbia-medieval",
+   "eu-serbia-modern-kingdom",
+   "c-serbia"
+  ],
+  "Yugoslavia": [
+   "eu-yugoslavia"
+  ],
+  "Czechoslovakia": [
+   "eu-czechoslovakia"
+  ],
+  "Albania": [
+   "c-albania"
+  ],
+  "Montenegro": [
+   "eu-montenegro-old",
+   "c-montenegro"
+  ],
+  "Lithuania": [
+   "eu-lithuania-gd",
+   "c-lithuania"
+  ],
+  "Poland-Lithuania": [
+   "eu-lithuania-gd"
+  ],
+  "Malta": [
+   "c-malta"
+  ],
+  "Austria": [
+   "c-austria"
+  ],
+  "Latvia": [
+   "c-latvia"
+  ],
+  "Ireland": [
+   "c-ireland"
+  ],
+  "Estonia": [
+   "c-estonia"
+  ],
+  "Croatia": [
+   "eu-croatia-kingdom",
+   "c-croatia"
+  ],
+  "Andorra": [
+   "c-andorra"
+  ],
+  "Moldova": [
+   "eu-moldavia",
+   "c-moldova"
+  ],
+  "Slovakia": [
+   "c-slovakia"
+  ],
+  "Slovenia": [
+   "c-slovenia"
+  ],
+  "Liechtenstein": [
+   "c-liechtenstein"
+  ],
+  "Bosnia and Herzegovina": [
+   "c-bosnia"
+  ],
+  "San Marino": [
+   "c-san-marino"
+  ],
+  "Belarus": [
+   "c-belarus"
+  ],
+  "Monaco": [
+   "c-monaco"
+  ],
+  "Kosovo": [
+   "c-kosovo"
+  ],
+  "Macedonia": [
+   "c-north-macedonia"
+  ],
+  "North Macedonia": [
+   "c-north-macedonia"
+  ],
+  "Cyprus": [
+   "c-cyprus"
+  ],
+  "Georgia": [
+   "eu-georgia-kingdom",
+   "c-georgia"
+  ],
+  "Armenia": [
+   "c-armenia"
+  ],
+  "Roman Republic": [
+   "eu-roman-republic"
+  ],
+  "Carthaginian Empire": [
+   "eu-carthage"
+  ],
+  "Bosporan Kingdom": [
+   "eu-bosporan"
+  ],
+  "Ostrogoths": [
+   "eu-ostrogoths"
+  ],
+  "Britany": [
+   "eu-brittany"
+  ],
+  "Corsica": [
+   "eu-corsica"
   ]
  },
  "lineages": {

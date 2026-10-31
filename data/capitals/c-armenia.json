@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-armenia",
+ "label": "Armenia",
+ "records": [
+  {
+   "name": "Yerevan",
+   "start": 1991,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Armenia",
+   "source_name": "Wikipedia: Armenia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

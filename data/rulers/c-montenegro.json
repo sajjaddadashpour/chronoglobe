@@ -1,0 +1,153 @@
+{
+ "schema": 1,
+ "polity_id": "c-montenegro",
+ "label": "Montenegro",
+ "start": 2006,
+ "end": null,
+ "records": [
+  {
+   "name": "Filip Vujanović",
+   "title": "President of Montenegro",
+   "start": 2003,
+   "end": 2018,
+   "article": "https://en.wikipedia.org/wiki/Filip_Vujanovi%C4%87",
+   "wikidata": "Q57542",
+   "source_url": "https://www.wikidata.org/wiki/Q1149153",
+   "source_name": "Wikidata: President of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Milo Đukanović",
+   "title": "President of Montenegro",
+   "start": 2018,
+   "end": 2023,
+   "article": "https://en.wikipedia.org/wiki/Milo_%C4%90ukanovi%C4%87",
+   "wikidata": "Q200305",
+   "source_url": "https://www.wikidata.org/wiki/Q1149153",
+   "source_name": "Wikidata: President of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Jakov Milatović",
+   "title": "President of Montenegro",
+   "start": 2023,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Jakov_Milatovi%C4%87",
+   "wikidata": "Q104417661",
+   "source_url": "https://www.wikidata.org/wiki/Q1149153",
+   "source_name": "Wikidata: President of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Milo Đukanović",
+   "title": "Prime Minister of Montenegro",
+   "start": 2003,
+   "end": 2006,
+   "article": "https://en.wikipedia.org/wiki/Milo_%C4%90ukanovi%C4%87",
+   "wikidata": "Q200305",
+   "source_url": "https://www.wikidata.org/wiki/Q2353252",
+   "source_name": "Wikidata: Prime Minister of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Željko Šturanović",
+   "title": "Prime Minister of Montenegro",
+   "start": 2006,
+   "end": 2008,
+   "article": "https://en.wikipedia.org/wiki/%C5%BDeljko_%C5%A0turanovi%C4%87",
+   "wikidata": "Q356556",
+   "source_url": "https://www.wikidata.org/wiki/Q2353252",
+   "source_name": "Wikidata: Prime Minister of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Milo Đukanović",
+   "title": "Prime Minister of Montenegro",
+   "start": 2008,
+   "end": 2010,
+   "article": "https://en.wikipedia.org/wiki/Milo_%C4%90ukanovi%C4%87",
+   "wikidata": "Q200305",
+   "source_url": "https://www.wikidata.org/wiki/Q2353252",
+   "source_name": "Wikidata: Prime Minister of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Igor Lukšić",
+   "title": "Prime Minister of Montenegro",
+   "start": 2010,
+   "end": 2012,
+   "article": "https://en.wikipedia.org/wiki/Igor_Luk%C5%A1i%C4%87",
+   "wikidata": "Q57746",
+   "source_url": "https://www.wikidata.org/wiki/Q2353252",
+   "source_name": "Wikidata: Prime Minister of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Milo Đukanović",
+   "title": "Prime Minister of Montenegro",
+   "start": 2012,
+   "end": 2016,
+   "article": "https://en.wikipedia.org/wiki/Milo_%C4%90ukanovi%C4%87",
+   "wikidata": "Q200305",
+   "source_url": "https://www.wikidata.org/wiki/Q2353252",
+   "source_name": "Wikidata: Prime Minister of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Duško Marković",
+   "title": "Prime Minister of Montenegro",
+   "start": 2016,
+   "end": 2020,
+   "article": "https://en.wikipedia.org/wiki/Du%C5%A1ko_Markovi%C4%87",
+   "wikidata": "Q27941657",
+   "source_url": "https://www.wikidata.org/wiki/Q2353252",
+   "source_name": "Wikidata: Prime Minister of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Zdravko Krivokapić",
+   "title": "Prime Minister of Montenegro",
+   "start": 2020,
+   "end": 2022,
+   "article": "https://en.wikipedia.org/wiki/Zdravko_Krivokapi%C4%87",
+   "wikidata": "Q97999161",
+   "source_url": "https://www.wikidata.org/wiki/Q2353252",
+   "source_name": "Wikidata: Prime Minister of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Dritan Abazović",
+   "title": "Prime Minister of Montenegro",
+   "start": 2022,
+   "end": 2023,
+   "article": "https://en.wikipedia.org/wiki/Dritan_Abazovi%C4%87",
+   "wikidata": "Q16353146",
+   "source_url": "https://www.wikidata.org/wiki/Q2353252",
+   "source_name": "Wikidata: Prime Minister of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  },
+  {
+   "name": "Milojko Spajić",
+   "title": "Prime Minister of Montenegro",
+   "start": 2023,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Milojko_Spaji%C4%87",
+   "wikidata": "Q101225458",
+   "source_url": "https://www.wikidata.org/wiki/Q2353252",
+   "source_name": "Wikidata: Prime Minister of Montenegro (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-montenegro"
+  }
+ ]
+}

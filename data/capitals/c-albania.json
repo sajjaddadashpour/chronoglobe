@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-albania",
+ "label": "Albania",
+ "records": [
+  {
+   "name": "Tirana",
+   "start": 1912,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Albania",
+   "source_name": "Wikipedia: Albania (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

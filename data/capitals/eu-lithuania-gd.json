@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "eu-lithuania-gd",
+ "label": "Grand Duchy of Lithuania",
+ "records": [
+  {
+   "name": "Kernavė",
+   "start": 1279,
+   "end": 1321,
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Duchy_of_Lithuania",
+   "source_name": "Wikipedia: Grand Duchy of Lithuania (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Trakai",
+   "start": 1316,
+   "end": 1323,
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Duchy_of_Lithuania",
+   "source_name": "Wikipedia: Grand Duchy of Lithuania (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Vilnius",
+   "start": 1323,
+   "end": 1323,
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Duchy_of_Lithuania",
+   "source_name": "Wikipedia: Grand Duchy of Lithuania (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

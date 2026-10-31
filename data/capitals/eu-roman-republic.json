@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-roman-republic",
+ "label": "Roman Republic",
+ "records": [
+  {
+   "name": "Rome",
+   "start": -509,
+   "end": -27,
+   "source_url": "https://en.wikipedia.org/wiki/Roman_Republic",
+   "source_name": "Wikipedia: Roman Republic (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

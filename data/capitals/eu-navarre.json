@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-navarre",
+ "label": "Kingdom of Navarre",
+ "records": [
+  {
+   "name": "Pamplona",
+   "start": 824,
+   "end": 1620,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Navarre",
+   "source_name": "Wikipedia: Kingdom of Navarre (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

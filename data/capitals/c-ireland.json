@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-ireland",
+ "label": "Ireland",
+ "records": [
+  {
+   "name": "Dublin",
+   "start": 1922,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Ireland",
+   "source_name": "Wikipedia: Republic of Ireland (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}
