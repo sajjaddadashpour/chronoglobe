@@ -139,14 +139,19 @@ def for_year(qid,y,title=''):
 import gzip as _gz,re as _re2,threading as _th
 _ZC={};_ZL=_th.Lock()
 _ZT={'.geojson':'application/geo+json','.json':'application/json','.js':'application/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml'}
-def _q3(o):  # quantise coordinates to 4 decimals (~11 m; 3 decimals broke triangulation of big shapes)
+def _sa(r):  # planar signed area of a ring
+    return sum(r[k][0]*r[k+1][1]-r[k+1][0]*r[k][1] for k in range(len(r)-1))/2
+def _q3(o):  # quantise to 4 decimals (~11 m); a ring whose orientation or size changes keeps its original points,
+    # because a flipped ring makes globe.gl paint the polygon over the whole globe (seen: Palas 1100 with 3 decimals)
     if o and isinstance(o[0],(int,float)):return [round(o[0],4),round(o[1],4)]
-    if o and isinstance(o[0],list) and o[0] and isinstance(o[0][0],(int,float)):  # a ring: drop points that collapse onto their neighbour
-        r=[];
+    if o and isinstance(o[0],list) and o[0] and isinstance(o[0][0],(int,float)):
+        r=[]
         for pt in o:
             q=[round(pt[0],4),round(pt[1],4)]
             if not r or q!=r[-1]:r.append(q)
-        return r if len(r)>=4 else [[round(pt[0],4),round(pt[1],4)] for pt in o]
+        a0,a1=_sa(o),_sa(r) if len(r)>=4 else 0
+        if len(r)<4 or a0*a1<=0 or abs(a1)<abs(a0)*0.9 or abs(a1)>abs(a0)*1.1:return o
+        return r
     return [_q3(x) for x in o]
 def _zbody(fp,ext):
     st=os.stat(fp);k=(fp,st.st_mtime_ns,st.st_size)
