@@ -139,6 +139,16 @@ def for_year(qid,y,title=''):
 import gzip as _gz,re as _re2,threading as _th
 _ZC={};_ZL=_th.Lock()
 _ZT={'.geojson':'application/geo+json','.json':'application/json','.js':'application/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml'}
+import math as _m
+def _garea(c):  # signed spherical area (sum over rings), same orientation sense as the source; used only to compare
+    if c and isinstance(c[0],(int,float)):return 0
+    if c and isinstance(c[0],list) and c[0] and isinstance(c[0][0],(int,float)):
+        t=0
+        for k in range(len(c)-1):
+            l1,p1=_m.radians(c[k][0]),_m.radians(c[k][1]);l2,p2=_m.radians(c[k+1][0]),_m.radians(c[k+1][1])
+            t+=(l2-l1)*(2+_m.sin(p1)+_m.sin(p2))
+        return t/2
+    return sum(_garea(x) for x in c)
 def _sa(r):  # planar signed area of a ring
     return sum(r[k][0]*r[k+1][1]-r[k+1][0]*r[k][1] for k in range(len(r)-1))/2
 def _q3(o):  # quantise to 4 decimals (~11 m); a ring whose orientation or size changes keeps its original points,
@@ -162,7 +172,9 @@ def _zbody(fp,ext):
         try:
             g=json.loads(raw)
             for f in g.get('features',[]):
-                if f.get('geometry'):f['geometry']['coordinates']=_q3(f['geometry']['coordinates'])
+                if f.get('geometry'):
+                    o=f['geometry']['coordinates'];q=_q3(o)
+                    if abs(_garea(q)-_garea(o))<=0.02*abs(_garea(o))+1e-9:f['geometry']['coordinates']=q  # guard: never ship a shape whose sphere area changed (flipped)
             raw=json.dumps(g,separators=(',',':'),ensure_ascii=False).encode()
         except Exception:pass
     z=_gz.compress(raw,6);et='"%x-%x"'%(st.st_mtime_ns,st.st_size)

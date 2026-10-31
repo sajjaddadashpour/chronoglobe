@@ -1,0 +1,16 @@
+name: geometry
+on: [push, pull_request]
+jobs:
+  geom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: npm i --no-save d3-geo
+      - name: raw maps (desktop + mobile thinning) - no shape may cover more than a hemisphere
+        run: node tools/qa/geom_check.cjs
+      - name: maps as served (gzip + quantised)
+        run: sh tools/qa/served_check.sh
