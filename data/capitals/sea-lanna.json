@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-lanna",
+ "label": "Lan Na",
+ "records": [
+  {
+   "name": "Chiang Mai",
+   "start": 1296,
+   "end": 1775,
+   "source_url": "https://en.wikipedia.org/wiki/Lan_Na",
+   "source_name": "Wikipedia: Lan Na (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

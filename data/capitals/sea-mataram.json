@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "polity_id": "sea-mataram",
+ "label": "Mataram Sultanate",
+ "records": [
+  {
+   "name": "Kota Gede",
+   "start": 1587,
+   "end": 1613,
+   "source_url": "https://en.wikipedia.org/wiki/Mataram_Sultanate",
+   "source_name": "Wikipedia: Mataram Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Karta",
+   "start": 1613,
+   "end": 1645,
+   "source_url": "https://en.wikipedia.org/wiki/Mataram_Sultanate",
+   "source_name": "Wikipedia: Mataram Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Plered",
+   "start": 1646,
+   "end": 1680,
+   "source_url": "https://en.wikipedia.org/wiki/Mataram_Sultanate",
+   "source_name": "Wikipedia: Mataram Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Kartosuro",
+   "start": 1680,
+   "end": 1745,
+   "source_url": "https://en.wikipedia.org/wiki/Mataram_Sultanate",
+   "source_name": "Wikipedia: Mataram Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Surakarta",
+   "start": 1745,
+   "end": 1755,
+   "source_url": "https://en.wikipedia.org/wiki/Mataram_Sultanate",
+   "source_name": "Wikipedia: Mataram Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

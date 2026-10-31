@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-rattanakosin",
+ "label": "Rattanakosin Kingdom",
+ "records": [
+  {
+   "name": "Bangkok",
+   "start": 1782,
+   "end": 1932,
+   "source_url": "https://en.wikipedia.org/wiki/Rattanakosin_Kingdom",
+   "source_name": "Wikipedia: Rattanakosin Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

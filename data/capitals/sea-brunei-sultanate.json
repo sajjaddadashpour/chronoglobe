@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "sea-brunei-sultanate",
+ "label": "Bruneian Sultanate",
+ "records": [
+  {
+   "name": "Kota Batu",
+   "start": 1368,
+   "end": 1660,
+   "source_url": "https://en.wikipedia.org/wiki/Bruneian_Empire",
+   "source_name": "Wikipedia: Bruneian Empire",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Kampong Ayer",
+   "start": 1660,
+   "end": 1888,
+   "source_url": "https://en.wikipedia.org/wiki/Bruneian_Empire",
+   "source_name": "Wikipedia: Bruneian Empire",
+   "confidence": "curated-verified"
+  }
+ ]
+}

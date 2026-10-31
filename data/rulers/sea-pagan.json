@@ -1,0 +1,207 @@
+{
+ "schema": 1,
+ "polity_id": "sea-pagan",
+ "label": "Pagan Kingdom",
+ "start": 849,
+ "end": 1297,
+ "records": [
+  {
+   "name": "Pyinbya",
+   "title": "King of Pagan",
+   "start": 846,
+   "end": 878,
+   "article": "https://en.wikipedia.org/wiki/Pyinbya",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Tannet of Pagan",
+   "title": "King of Pagan",
+   "start": 886,
+   "end": 906,
+   "article": "https://en.wikipedia.org/wiki/Tannet_of_Pagan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Sale Ngahkwe",
+   "title": "King of Pagan",
+   "start": 904,
+   "end": 915,
+   "article": "https://en.wikipedia.org/wiki/Sale_Ngahkwe",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Nyaung-u Sawrahan",
+   "title": "King of Pagan",
+   "start": 956,
+   "end": 964,
+   "article": "https://en.wikipedia.org/wiki/Nyaung-u_Sawrahan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Anawrahta",
+   "title": "King of Pagan",
+   "start": 1044,
+   "end": 1077,
+   "article": "https://en.wikipedia.org/wiki/Anawrahta",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Saw Lu",
+   "title": "King of Pagan",
+   "start": 1077,
+   "end": 1084,
+   "article": "https://en.wikipedia.org/wiki/Saw_Lu",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Kyansittha",
+   "title": "King of Pagan",
+   "start": 1084,
+   "end": 1112,
+   "article": "https://en.wikipedia.org/wiki/Kyansittha",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Alaungsithu",
+   "title": "King of Pagan",
+   "start": 1112,
+   "end": 1167,
+   "article": "https://en.wikipedia.org/wiki/Alaungsithu",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Min Shin Saw",
+   "title": "King of Pagan",
+   "start": 1167,
+   "end": 1167,
+   "article": "https://en.wikipedia.org/wiki/Min_Shin_Saw",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Narathu",
+   "title": "King of Pagan",
+   "start": 1167,
+   "end": 1171,
+   "article": "https://en.wikipedia.org/wiki/Narathu",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Naratheinkha",
+   "title": "King of Pagan",
+   "start": 1171,
+   "end": 1174,
+   "article": "https://en.wikipedia.org/wiki/Naratheinkha",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Narapatisithu",
+   "title": "King of Pagan",
+   "start": 1174,
+   "end": 1211,
+   "article": "https://en.wikipedia.org/wiki/Narapatisithu",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Htilominlo",
+   "title": "King of Pagan",
+   "start": 1211,
+   "end": 1235,
+   "article": "https://en.wikipedia.org/wiki/Htilominlo",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Naratheinga Uzana",
+   "title": "King of Pagan",
+   "start": 1231,
+   "end": 1235,
+   "article": "https://en.wikipedia.org/wiki/Naratheinga_Uzana",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Kyaswa",
+   "title": "King of Pagan",
+   "start": 1235,
+   "end": 1251,
+   "article": "https://en.wikipedia.org/wiki/Kyaswa",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Uzana of Pagan",
+   "title": "King of Pagan",
+   "start": 1251,
+   "end": 1256,
+   "article": "https://en.wikipedia.org/wiki/Uzana_of_Pagan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Narathihapate",
+   "title": "King of Pagan",
+   "start": 1256,
+   "end": 1287,
+   "article": "https://en.wikipedia.org/wiki/Narathihapate",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  },
+  {
+   "name": "Kyawswa of Pagan",
+   "title": "King of Pagan",
+   "start": 1289,
+   "end": 1297,
+   "article": "https://en.wikipedia.org/wiki/Kyawswa_of_Pagan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-pagan"
+  }
+ ]
+}

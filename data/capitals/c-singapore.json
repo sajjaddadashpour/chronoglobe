@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-singapore",
+ "label": "Singapore",
+ "records": [
+  {
+   "name": "Singapore",
+   "start": 1965,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Singapore",
+   "source_name": "Wikipedia: Singapore (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

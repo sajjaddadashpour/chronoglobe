@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "polity_id": "sea-champa",
+ "label": "Champa",
+ "start": 192,
+ "end": 1832,
+ "records": [
+  {
+   "name": "Khu Liên",
+   "title": "King of Champa",
+   "start": 192,
+   "end": 220,
+   "article": "https://en.wikipedia.org/wiki/Khu_Li%C3%AAn",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Champa",
+   "source_name": "Wikipedia: King of Champa",
+   "confidence": "parsed-list",
+   "polity_id": "sea-champa"
+  },
+  {
+   "name": "Fan Hsiung",
+   "title": "King of Champa",
+   "start": 220,
+   "end": 230,
+   "article": "https://en.wikipedia.org/wiki/Fan_Hsiung",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Champa",
+   "source_name": "Wikipedia: King of Champa",
+   "confidence": "parsed-list",
+   "polity_id": "sea-champa"
+  },
+  {
+   "name": "Fan Yang Mai I",
+   "title": "King of Champa",
+   "start": 421,
+   "end": 431,
+   "article": "https://en.wikipedia.org/wiki/Fan_Yang_Mai_I",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Champa",
+   "source_name": "Wikipedia: King of Champa",
+   "confidence": "parsed-list",
+   "polity_id": "sea-champa"
+  },
+  {
+   "name": "Fan Yang Mai II",
+   "title": "King of Champa",
+   "start": 431,
+   "end": 446,
+   "article": "https://en.wikipedia.org/wiki/Fan_Yang_Mai_II",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Champa",
+   "source_name": "Wikipedia: King of Champa",
+   "confidence": "parsed-list",
+   "polity_id": "sea-champa"
+  },
+  {
+   "name": "Devavarman (Champa)",
+   "title": "King of Champa",
+   "start": 510,
+   "end": 526,
+   "article": "https://en.wikipedia.org/wiki/Devavarman_%28Champa%29",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Champa",
+   "source_name": "Wikipedia: King of Champa",
+   "confidence": "parsed-list",
+   "polity_id": "sea-champa"
+  },
+  {
+   "name": "Lưu Kế Tông",
+   "title": "King of Champa",
+   "start": 986,
+   "end": 988,
+   "article": "https://en.wikipedia.org/wiki/L%C6%B0u_K%E1%BA%BF_T%C3%B4ng",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Champa",
+   "source_name": "Wikipedia: King of Champa",
+   "confidence": "parsed-list",
+   "polity_id": "sea-champa"
+  },
+  {
+   "name": "Chế A Nan",
+   "title": "King of Champa",
+   "start": 1318,
+   "end": 1342,
+   "article": "https://en.wikipedia.org/wiki/Ch%E1%BA%BF_A_Nan",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Champa",
+   "source_name": "Wikipedia: King of Champa",
+   "confidence": "parsed-list",
+   "polity_id": "sea-champa"
+  },
+  {
+   "name": "Chế Bồng Nga",
+   "title": "King of Champa",
+   "start": 1360,
+   "end": 1390,
+   "article": "https://en.wikipedia.org/wiki/Ch%E1%BA%BF_B%E1%BB%93ng_Nga",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Champa",
+   "source_name": "Wikipedia: King of Champa",
+   "confidence": "parsed-list",
+   "polity_id": "sea-champa"
+  },
+  {
+   "name": "Maha Vijaya",
+   "title": "King of Champa",
+   "start": 1441,
+   "end": 1446,
+   "article": "https://en.wikipedia.org/wiki/Maha_Vijaya",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Champa",
+   "source_name": "Wikipedia: King of Champa",
+   "confidence": "parsed-list",
+   "polity_id": "sea-champa"
+  },
+  {
+   "name": "P'an-Lo T'ou-Ts'iuan",
+   "title": "King of Champa",
+   "start": 1460,
+   "end": 1471,
+   "article": "https://en.wikipedia.org/wiki/P%27an-Lo_T%27ou-Ts%27iuan",
+   "source_url": "https://en.wikipedia.org/wiki/King_of_Champa",
+   "source_name": "Wikipedia: King of Champa",
+   "confidence": "parsed-list",
+   "polity_id": "sea-champa"
+  }
+ ]
+}

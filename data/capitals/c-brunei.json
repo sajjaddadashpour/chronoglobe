@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-brunei",
+ "label": "Brunei",
+ "records": [
+  {
+   "name": "Bandar Seri Begawan",
+   "start": 1984,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Brunei",
+   "source_name": "Wikipedia: Brunei (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

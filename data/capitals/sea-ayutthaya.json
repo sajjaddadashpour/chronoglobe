@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "polity_id": "sea-ayutthaya",
+ "label": "Ayutthaya Kingdom",
+ "records": [
+  {
+   "name": "Ayutthaya",
+   "start": 1351,
+   "end": 1463,
+   "source_url": "https://en.wikipedia.org/wiki/Ayutthaya_Kingdom",
+   "source_name": "Wikipedia: Ayutthaya Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ayutthaya",
+   "start": 1488,
+   "end": 1680,
+   "source_url": "https://en.wikipedia.org/wiki/Ayutthaya_Kingdom",
+   "source_name": "Wikipedia: Ayutthaya Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Ayutthaya",
+   "start": 1688,
+   "end": 1767,
+   "source_url": "https://en.wikipedia.org/wiki/Ayutthaya_Kingdom",
+   "source_name": "Wikipedia: Ayutthaya Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Phitsanulok",
+   "start": 1463,
+   "end": 1488,
+   "source_url": "https://en.wikipedia.org/wiki/Ayutthaya_Kingdom",
+   "source_name": "Wikipedia: Ayutthaya Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Phitsanulok",
+   "start": 1590,
+   "end": 1590,
+   "source_url": "https://en.wikipedia.org/wiki/Ayutthaya_Kingdom",
+   "source_name": "Wikipedia: Ayutthaya Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Lopburi",
+   "start": 1680,
+   "end": 1688,
+   "source_url": "https://en.wikipedia.org/wiki/Ayutthaya_Kingdom",
+   "source_name": "Wikipedia: Ayutthaya Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

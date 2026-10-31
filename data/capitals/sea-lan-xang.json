@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "sea-lan-xang",
+ "label": "Lan Xang",
+ "records": [
+  {
+   "name": "Luang Prabang",
+   "start": 1353,
+   "end": 1560,
+   "source_url": "https://en.wikipedia.org/wiki/Lan_Xang",
+   "source_name": "Wikipedia: Lan Xang (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Vientiane",
+   "start": 1560,
+   "end": 1707,
+   "source_url": "https://en.wikipedia.org/wiki/Lan_Xang",
+   "source_name": "Wikipedia: Lan Xang (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "sea-lanna",
+ "label": "Lan Na",
+ "start": 1292,
+ "end": 1775,
+ "records": [
+  {
+   "name": "Thipchang",
+   "title": "King of Lan Na",
+   "start": 1732,
+   "end": 1759,
+   "article": "https://en.wikipedia.org/wiki/Thipchang",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Lan_Na",
+   "source_name": "Wikipedia: List of rulers of Lan Na",
+   "confidence": "parsed-list",
+   "polity_id": "sea-lanna"
+  },
+  {
+   "name": "Kawila",
+   "title": "King of Lan Na",
+   "start": 1774,
+   "end": 1775,
+   "article": "https://en.wikipedia.org/wiki/Kawila",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_rulers_of_Lan_Na",
+   "source_name": "Wikipedia: List of rulers of Lan Na",
+   "confidence": "parsed-list",
+   "polity_id": "sea-lanna"
+  }
+ ]
+}

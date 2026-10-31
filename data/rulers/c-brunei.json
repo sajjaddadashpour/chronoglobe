@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "c-brunei",
+ "label": "Brunei",
+ "start": 1984,
+ "end": null,
+ "records": [
+  {
+   "name": "Hassanal Bolkiah I of Brunei",
+   "title": "Sultan of Brunei Darussalam",
+   "start": 1967,
+   "end": null,
+   "article": "https://en.wikipedia.org/wiki/Hassanal_Bolkiah",
+   "wikidata": "Q57327",
+   "source_url": "https://www.wikidata.org/wiki/Q889927",
+   "source_name": "Wikidata: Sultan of Brunei Darussalam (P39 position held)",
+   "confidence": "structured",
+   "polity_id": "c-brunei"
+  }
+ ]
+}

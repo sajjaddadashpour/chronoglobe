@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-kediri",
+ "label": "Kediri Kingdom",
+ "records": [
+  {
+   "name": "Dahanapūra",
+   "start": 1042,
+   "end": 1222,
+   "source_url": "https://en.wikipedia.org/wiki/Kediri_Kingdom",
+   "source_name": "Wikipedia: Kediri Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

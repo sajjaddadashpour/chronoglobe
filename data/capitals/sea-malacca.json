@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "sea-malacca",
+ "label": "Malacca Sultanate",
+ "records": [
+  {
+   "name": "Malacca",
+   "start": 1400,
+   "end": 1511,
+   "source_url": "https://en.wikipedia.org/wiki/Malacca_Sultanate",
+   "source_name": "Wikipedia: Malacca Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Bintan",
+   "start": 1511,
+   "end": 1526,
+   "source_url": "https://en.wikipedia.org/wiki/Malacca_Sultanate",
+   "source_name": "Wikipedia: Malacca Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

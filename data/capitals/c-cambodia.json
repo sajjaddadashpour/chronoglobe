@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-cambodia",
+ "label": "Cambodia",
+ "records": [
+  {
+   "name": "Phnom Penh",
+   "start": 1953,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cambodia",
+   "source_name": "Wikipedia: Cambodia (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

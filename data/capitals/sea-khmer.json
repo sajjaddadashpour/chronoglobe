@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "polity_id": "sea-khmer",
+ "label": "Khmer Empire",
+ "records": [
+  {
+   "name": "Yasodharapura",
+   "start": 928,
+   "end": 928,
+   "source_url": "https://en.wikipedia.org/wiki/Khmer_Empire",
+   "source_name": "Wikipedia: Khmer Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Lingapura",
+   "start": 928,
+   "end": 944,
+   "source_url": "https://en.wikipedia.org/wiki/Khmer_Empire",
+   "source_name": "Wikipedia: Khmer Empire (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Yasodharapura",
+   "start": 944,
+   "end": 1431,
+   "source_url": "https://en.wikipedia.org/wiki/Khmer_Empire",
+   "source_name": "Wikipedia: Khmer Empire (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

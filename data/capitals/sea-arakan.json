@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "sea-arakan",
+ "label": "Kingdom of Mrauk U",
+ "records": [
+  {
+   "name": "Launggyet",
+   "start": 1429,
+   "end": 1430,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Mrauk_U",
+   "source_name": "Wikipedia: Kingdom of Mrauk U (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Mrauk U",
+   "start": 1430,
+   "end": 1785,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Mrauk_U",
+   "source_name": "Wikipedia: Kingdom of Mrauk U (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

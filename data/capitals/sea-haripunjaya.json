@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-haripunjaya",
+ "label": "Hariphunchai",
+ "records": [
+  {
+   "name": "Haripuñjaya",
+   "start": 629,
+   "end": 1292,
+   "source_url": "https://en.wikipedia.org/wiki/Hariphunchai",
+   "source_name": "Wikipedia: Hariphunchai (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-pagan",
+ "label": "Pagan Kingdom",
+ "records": [
+  {
+   "name": "Pagan",
+   "start": 849,
+   "end": 1287,
+   "source_url": "https://en.wikipedia.org/wiki/Pagan_Kingdom",
+   "source_name": "Wikipedia: Pagan Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

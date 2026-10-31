@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-east-timor",
+ "label": "Timor-Leste",
+ "records": [
+  {
+   "name": "Dili",
+   "start": 2002,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/East_Timor",
+   "source_name": "Wikipedia: East Timor (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

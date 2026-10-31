@@ -11889,11 +11889,12 @@
     }
    ],
    "capitals_manual": [
-    [
-     "Mbabane",
-     1968,
-     null
-    ]
+    {
+     "name": "Mbabane",
+     "start": 1968,
+     "end": null,
+     "page": "Eswatini"
+    }
    ]
   },
   {
@@ -11922,11 +11923,12 @@
     }
    ],
    "capitals_manual": [
-    [
-     "Malabo",
-     1968,
-     null
-    ]
+    {
+     "name": "Malabo",
+     "start": 1968,
+     "end": null,
+     "page": "Equatorial_Guinea"
+    }
    ]
   },
   {
@@ -12750,6 +12752,378 @@
    "end": null,
    "article": "Greenland",
    "sources": []
+  },
+  {
+   "id": "sea-funan",
+   "label": "Funan",
+   "start": 50,
+   "end": 627,
+   "article": "Funan",
+   "sources": []
+  },
+  {
+   "id": "sea-chenla",
+   "label": "Chenla",
+   "start": 550,
+   "end": 802,
+   "article": "Chenla",
+   "sources": []
+  },
+  {
+   "id": "sea-khmer",
+   "label": "Khmer Empire",
+   "start": 802,
+   "end": 1431,
+   "article": "Khmer_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_monarchs_of_Cambodia",
+     "section": ".",
+     "title": "Khmer king"
+    }
+   ]
+  },
+  {
+   "id": "sea-champa",
+   "label": "Champa",
+   "start": 192,
+   "end": 1832,
+   "article": "Champa",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "King_of_Champa",
+     "section": ".",
+     "title": "King of Champa"
+    }
+   ]
+  },
+  {
+   "id": "sea-dvaravati",
+   "label": "Dvaravati",
+   "start": 600,
+   "end": 1100,
+   "article": "Dvaravati",
+   "sources": []
+  },
+  {
+   "id": "sea-lavo",
+   "label": "Lavo Kingdom",
+   "start": 648,
+   "end": 1388,
+   "article": "Lavo_Kingdom",
+   "sources": []
+  },
+  {
+   "id": "sea-haripunjaya",
+   "label": "Hariphunchai",
+   "start": 629,
+   "end": 1292,
+   "article": "Hariphunchai",
+   "sources": []
+  },
+  {
+   "id": "sea-sukhothai",
+   "label": "Sukhothai Kingdom",
+   "start": 1238,
+   "end": 1438,
+   "article": "Sukhothai_Kingdom",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Sukhothai_Kingdom",
+     "section": ".",
+     "title": "King of Sukhothai"
+    }
+   ]
+  },
+  {
+   "id": "sea-ayutthaya",
+   "label": "Ayutthaya Kingdom",
+   "start": 1351,
+   "end": 1767,
+   "article": "Ayutthaya_Kingdom",
+   "sources": []
+  },
+  {
+   "id": "sea-rattanakosin",
+   "label": "Rattanakosin Kingdom",
+   "start": 1782,
+   "end": 1932,
+   "article": "Rattanakosin_Kingdom",
+   "sources": []
+  },
+  {
+   "id": "sea-lanna",
+   "label": "Lan Na",
+   "start": 1292,
+   "end": 1775,
+   "article": "Lan_Na",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Lan_Na",
+     "section": ".",
+     "title": "King of Lan Na"
+    }
+   ]
+  },
+  {
+   "id": "sea-pyu",
+   "label": "Pyu city-states",
+   "start": -200,
+   "end": 1050,
+   "article": "Pyu_city-states",
+   "sources": []
+  },
+  {
+   "id": "sea-pagan",
+   "label": "Pagan Kingdom",
+   "start": 849,
+   "end": 1297,
+   "article": "Pagan_Kingdom",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Burmese_monarchs",
+     "section": "^(Pagan Empire|Early Pagan)",
+     "title": "King of Pagan"
+    }
+   ]
+  },
+  {
+   "id": "sea-mon",
+   "label": "Hanthawaddy kingdom",
+   "start": 1287,
+   "end": 1552,
+   "article": "Hanthawaddy_kingdom",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Burmese_monarchs",
+     "section": "^Hanthawaddy",
+     "title": "King of Hanthawaddy"
+    }
+   ]
+  },
+  {
+   "id": "sea-arakan",
+   "label": "Kingdom of Mrauk U",
+   "start": 1429,
+   "end": 1785,
+   "article": "Kingdom_of_Mrauk_U",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Burmese_monarchs",
+     "section": "^Mrauk-U",
+     "title": "King of Mrauk-U"
+    }
+   ]
+  },
+  {
+   "id": "sea-shan",
+   "label": "Shan States",
+   "start": 1215,
+   "end": 1948,
+   "article": "Shan_States",
+   "sources": []
+  },
+  {
+   "id": "sea-srivijaya",
+   "label": "Srivijaya",
+   "start": 650,
+   "end": 1288,
+   "article": "Srivijaya",
+   "sources": [],
+   "capitals_manual": [
+    {
+     "name": "Palembang",
+     "start": 650,
+     "end": 1288,
+     "page": "Srivijaya"
+    }
+   ]
+  },
+  {
+   "id": "sea-kediri",
+   "label": "Kediri Kingdom",
+   "start": 1042,
+   "end": 1222,
+   "article": "Kediri_Kingdom",
+   "sources": []
+  },
+  {
+   "id": "sea-mataram",
+   "label": "Mataram Sultanate",
+   "start": 1587,
+   "end": 1755,
+   "article": "Mataram_Sultanate",
+   "sources": []
+  },
+  {
+   "id": "sea-malacca",
+   "label": "Malacca Sultanate",
+   "start": 1400,
+   "end": 1511,
+   "article": "Malacca_Sultanate",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Malacca_Sultanate",
+     "section": ".",
+     "title": "Sultan of Malacca"
+    }
+   ]
+  },
+  {
+   "id": "sea-aceh",
+   "label": "Aceh Sultanate",
+   "start": 1496,
+   "end": 1903,
+   "article": "Aceh_Sultanate",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Sultan_of_Aceh",
+     "section": ".",
+     "title": "Sultan of Aceh"
+    }
+   ]
+  },
+  {
+   "id": "sea-brunei-sultanate",
+   "label": "Bruneian Sultanate",
+   "start": 1368,
+   "end": 1888,
+   "article": "Bruneian_Empire",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Sultan_of_Brunei",
+     "section": ".",
+     "title": "Sultan of Brunei"
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Kota Batu",
+     "start": 1368,
+     "end": 1660,
+     "page": "Bruneian_Empire"
+    },
+    {
+     "name": "Kampong Ayer",
+     "start": 1660,
+     "end": 1888,
+     "page": "Bruneian_Empire"
+    }
+   ]
+  },
+  {
+   "id": "sea-dutch-east-indies",
+   "label": "Dutch East Indies",
+   "start": 1800,
+   "end": 1949,
+   "article": "Dutch_East_Indies",
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_governors_of_the_Dutch_East_Indies",
+     "section": "^Dutch government",
+     "title": "Governor-General of the Dutch East Indies"
+    }
+   ]
+  },
+  {
+   "id": "sea-malaya",
+   "label": "British Malaya",
+   "start": 1826,
+   "end": 1957,
+   "article": "British_Malaya",
+   "sources": []
+  },
+  {
+   "id": "sea-tonkin",
+   "label": "Tonkin (French protectorate)",
+   "start": 1883,
+   "end": 1945,
+   "article": "Tonkin_(French_protectorate)",
+   "sources": []
+  },
+  {
+   "id": "sea-lan-xang",
+   "label": "Lan Xang",
+   "start": 1353,
+   "end": 1707,
+   "article": "Lan_Xang",
+   "sources": []
+  },
+  {
+   "id": "c-brunei",
+   "label": "Brunei",
+   "start": 1984,
+   "end": null,
+   "article": "Brunei",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q921"
+    }
+   ]
+  },
+  {
+   "id": "c-cambodia",
+   "label": "Cambodia",
+   "start": 1953,
+   "end": null,
+   "article": "Cambodia",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q424"
+    }
+   ]
+  },
+  {
+   "id": "c-laos",
+   "label": "Laos",
+   "start": 1953,
+   "end": null,
+   "article": "Laos",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q819"
+    }
+   ]
+  },
+  {
+   "id": "c-singapore",
+   "label": "Singapore",
+   "start": 1965,
+   "end": null,
+   "article": "Singapore",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q334"
+    }
+   ]
+  },
+  {
+   "id": "c-east-timor",
+   "label": "Timor-Leste",
+   "start": 2002,
+   "end": null,
+   "article": "East_Timor",
+   "sources": [
+    {
+     "type": "wikidata_country",
+     "qid": "Q574"
+    }
+   ]
   }
  ],
  "snapshots": {
@@ -14300,6 +14674,124 @@
   ],
   "Greenland": [
    "c-greenland"
+  ],
+  "Funan": [
+   "sea-funan"
+  ],
+  "Chen-La": [
+   "sea-chenla"
+  ],
+  "Khmer Empire": [
+   "sea-khmer"
+  ],
+  "Champa": [
+   "sea-champa"
+  ],
+  "Champa City States": [
+   "sea-champa"
+  ],
+  "Dvaravati": [
+   "sea-dvaravati"
+  ],
+  "Lavo": [
+   "sea-lavo"
+  ],
+  "Lopburi Kingdom": [
+   "sea-lavo"
+  ],
+  "Harapunchai": [
+   "sea-haripunjaya"
+  ],
+  "Haripunjaya": [
+   "sea-haripunjaya"
+  ],
+  "Sukhothai": [
+   "sea-sukhothai"
+  ],
+  "Kingdom of Sukhotai": [
+   "sea-sukhothai"
+  ],
+  "Ayutthaya": [
+   "sea-ayutthaya"
+  ],
+  "Rattanakosin Kingdom": [
+   "sea-rattanakosin"
+  ],
+  "Lan Na": [
+   "sea-lanna"
+  ],
+  "Pyu state": [
+   "sea-pyu"
+  ],
+  "Bagan": [
+   "sea-pagan"
+  ],
+  "Pagan": [
+   "sea-pagan"
+  ],
+  "Kingdom of Pagan": [
+   "sea-pagan"
+  ],
+  "Pegu": [
+   "sea-mon"
+  ],
+  "Mon States": [
+   "sea-mon"
+  ],
+  "Mon state": [
+   "sea-mon"
+  ],
+  "Arakan": [
+   "sea-arakan"
+  ],
+  "Shan states": [
+   "sea-shan"
+  ],
+  "Srivijaya Empire": [
+   "sea-srivijaya"
+  ],
+  "Kediri": [
+   "sea-kediri"
+  ],
+  "Mataram": [
+   "sea-mataram"
+  ],
+  "Malacca": [
+   "sea-malacca"
+  ],
+  "Aceh": [
+   "sea-aceh"
+  ],
+  "Brunei": [
+   "sea-brunei-sultanate",
+   "c-brunei"
+  ],
+  "Dutch East Indies": [
+   "sea-dutch-east-indies"
+  ],
+  "Netherlands Indies": [
+   "sea-dutch-east-indies"
+  ],
+  "Malaya": [
+   "sea-malaya"
+  ],
+  "Tonkin": [
+   "sea-tonkin"
+  ],
+  "Laotian states": [
+   "sea-lan-xang"
+  ],
+  "Cambodia": [
+   "c-cambodia"
+  ],
+  "Laos": [
+   "c-laos"
+  ],
+  "Singapore": [
+   "c-singapore"
+  ],
+  "East Timor": [
+   "c-east-timor"
   ]
  },
  "lineages": {

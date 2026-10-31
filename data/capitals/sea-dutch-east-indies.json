@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-dutch-east-indies",
+ "label": "Dutch East Indies",
+ "records": [
+  {
+   "name": "Batavia",
+   "start": 1800,
+   "end": 1949,
+   "source_url": "https://en.wikipedia.org/wiki/Dutch_East_Indies",
+   "source_name": "Wikipedia: Dutch East Indies (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

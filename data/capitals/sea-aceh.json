@@ -1,0 +1,63 @@
+{
+ "schema": 1,
+ "polity_id": "sea-aceh",
+ "label": "Aceh Sultanate",
+ "records": [
+  {
+   "name": "Kutaraja or Bandar Aceh Darussalam",
+   "start": 1496,
+   "end": 1874,
+   "source_url": "https://en.wikipedia.org/wiki/Aceh_Sultanate",
+   "source_name": "Wikipedia: Aceh Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Pagar Ayer",
+   "start": 1875,
+   "end": 1878,
+   "source_url": "https://en.wikipedia.org/wiki/Aceh_Sultanate",
+   "source_name": "Wikipedia: Aceh Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Indrapuri",
+   "start": 1878,
+   "end": 1879,
+   "source_url": "https://en.wikipedia.org/wiki/Aceh_Sultanate",
+   "source_name": "Wikipedia: Aceh Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Keumala",
+   "start": 1879,
+   "end": 1898,
+   "source_url": "https://en.wikipedia.org/wiki/Aceh_Sultanate",
+   "source_name": "Wikipedia: Aceh Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Kuta Sawang",
+   "start": 1898,
+   "end": 1898,
+   "source_url": "https://en.wikipedia.org/wiki/Aceh_Sultanate",
+   "source_name": "Wikipedia: Aceh Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Batee Illiek-Samalanga",
+   "start": 1898,
+   "end": 1901,
+   "source_url": "https://en.wikipedia.org/wiki/Aceh_Sultanate",
+   "source_name": "Wikipedia: Aceh Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Loyang Sekam-Laut",
+   "start": 1901,
+   "end": 1903,
+   "source_url": "https://en.wikipedia.org/wiki/Aceh_Sultanate",
+   "source_name": "Wikipedia: Aceh Sultanate (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "schema": 1,
+ "polity_id": "sea-mon",
+ "label": "Hanthawaddy kingdom",
+ "start": 1287,
+ "end": 1552,
+ "records": [
+  {
+   "name": "Wareru",
+   "title": "King of Hanthawaddy",
+   "start": 1287,
+   "end": 1307,
+   "article": "https://en.wikipedia.org/wiki/Wareru",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Hkun Law",
+   "title": "King of Hanthawaddy",
+   "start": 1307,
+   "end": 1311,
+   "article": "https://en.wikipedia.org/wiki/Hkun_Law",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Saw O",
+   "title": "King of Hanthawaddy",
+   "start": 1311,
+   "end": 1323,
+   "article": "https://en.wikipedia.org/wiki/Saw_O",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Saw Zein",
+   "title": "King of Hanthawaddy",
+   "start": 1323,
+   "end": 1330,
+   "article": "https://en.wikipedia.org/wiki/Saw_Zein",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Zein Pun",
+   "title": "King of Hanthawaddy",
+   "start": 1330,
+   "end": 1330,
+   "article": "https://en.wikipedia.org/wiki/Zein_Pun",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Saw E",
+   "title": "King of Hanthawaddy",
+   "start": 1330,
+   "end": 1330,
+   "article": "https://en.wikipedia.org/wiki/Saw_E",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Binnya E Law",
+   "title": "King of Hanthawaddy",
+   "start": 1330,
+   "end": 1348,
+   "article": "https://en.wikipedia.org/wiki/Binnya_E_Law",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Binnya U",
+   "title": "King of Hanthawaddy",
+   "start": 1348,
+   "end": 1384,
+   "article": "https://en.wikipedia.org/wiki/Binnya_U",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Maha Dewi of Hanthawaddy",
+   "title": "King of Hanthawaddy",
+   "start": 1383,
+   "end": 1384,
+   "article": "https://en.wikipedia.org/wiki/Maha_Dewi_of_Hanthawaddy",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Razadarit",
+   "title": "King of Hanthawaddy",
+   "start": 1384,
+   "end": 1421,
+   "article": "https://en.wikipedia.org/wiki/Razadarit",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Binnya Dhammaraza",
+   "title": "King of Hanthawaddy",
+   "start": 1421,
+   "end": 1424,
+   "article": "https://en.wikipedia.org/wiki/Binnya_Dhammaraza",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Binnya Ran I",
+   "title": "King of Hanthawaddy",
+   "start": 1424,
+   "end": 1446,
+   "article": "https://en.wikipedia.org/wiki/Binnya_Ran_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Binnya Waru",
+   "title": "King of Hanthawaddy",
+   "start": 1446,
+   "end": 1451,
+   "article": "https://en.wikipedia.org/wiki/Binnya_Waru",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Binnya Kyan",
+   "title": "King of Hanthawaddy",
+   "start": 1451,
+   "end": 1453,
+   "article": "https://en.wikipedia.org/wiki/Binnya_Kyan",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Leik Munhtaw",
+   "title": "King of Hanthawaddy",
+   "start": 1453,
+   "end": 1454,
+   "article": "https://en.wikipedia.org/wiki/Leik_Munhtaw",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Shin Sawbu",
+   "title": "King of Hanthawaddy",
+   "start": 1454,
+   "end": 1471,
+   "article": "https://en.wikipedia.org/wiki/Shin_Sawbu",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Dhammazedi",
+   "title": "King of Hanthawaddy",
+   "start": 1471,
+   "end": 1492,
+   "article": "https://en.wikipedia.org/wiki/Dhammazedi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Binnya Ran II",
+   "title": "King of Hanthawaddy",
+   "start": 1492,
+   "end": 1526,
+   "article": "https://en.wikipedia.org/wiki/Binnya_Ran_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Takayutpi",
+   "title": "King of Hanthawaddy",
+   "start": 1526,
+   "end": 1539,
+   "article": "https://en.wikipedia.org/wiki/Takayutpi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Smim Sawhtut",
+   "title": "King of Hanthawaddy",
+   "start": 1550,
+   "end": 1550,
+   "article": "https://en.wikipedia.org/wiki/Smim_Sawhtut",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  },
+  {
+   "name": "Smim Htaw",
+   "title": "King of Hanthawaddy",
+   "start": 1550,
+   "end": 1552,
+   "article": "https://en.wikipedia.org/wiki/Smim_Htaw",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Burmese_monarchs",
+   "source_name": "Wikipedia: List of Burmese monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "sea-mon"
+  }
+ ]
+}

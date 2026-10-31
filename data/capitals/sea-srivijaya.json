@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-srivijaya",
+ "label": "Srivijaya",
+ "records": [
+  {
+   "name": "Palembang",
+   "start": 650,
+   "end": 1288,
+   "source_url": "https://en.wikipedia.org/wiki/Srivijaya",
+   "source_name": "Wikipedia: Srivijaya",
+   "confidence": "curated-verified"
+  }
+ ]
+}

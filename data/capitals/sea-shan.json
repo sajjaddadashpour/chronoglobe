@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-shan",
+ "label": "Shan States",
+ "records": [
+  {
+   "name": "Taunggyi",
+   "start": 1215,
+   "end": 1948,
+   "source_url": "https://en.wikipedia.org/wiki/Shan_States",
+   "source_name": "Wikipedia: Shan States (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

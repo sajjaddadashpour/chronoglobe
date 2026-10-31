@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-funan",
+ "label": "Funan",
+ "records": [
+  {
+   "name": "Vyadhapura",
+   "start": 50,
+   "end": 627,
+   "source_url": "https://en.wikipedia.org/wiki/Funan",
+   "source_name": "Wikipedia: Funan (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

@@ -9,6 +9,9 @@ def _load(kind):
         d=json.load(open(f));o[d['polity_id']]=d['records']
     return o
 RUL=_load('rulers');CAP=_load('capitals')
+import re as _re0
+for _rs in RUL.values():  # display names: drop Wikipedia disambiguation brackets, e.g. "Philip Wodehouse (colonial administrator)"; the article link keeps the full title
+    for _r in _rs:_r["name"]=_re0.sub(r"\s*\((?![^)]*\d)[^)]*\)\s*$","",_r["name"]) or _r["name"]
 def _j(f,dflt):
     f=os.path.join(D,f);return json.load(open(f)) if os.path.exists(f) else dflt
 PORT={**_j('portraits_p18.json',{}),**_j('portraits.json',{}),**_j('portraits_manual.json',{})};DESC=_j('descriptions.json',{})

@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "polity_id": "sea-mon",
+ "label": "Hanthawaddy kingdom",
+ "records": [
+  {
+   "name": "Martaban",
+   "start": 1287,
+   "end": 1364,
+   "source_url": "https://en.wikipedia.org/wiki/Hanthawaddy_kingdom",
+   "source_name": "Wikipedia: Hanthawaddy kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Donwun",
+   "start": 1364,
+   "end": 1369,
+   "source_url": "https://en.wikipedia.org/wiki/Hanthawaddy_kingdom",
+   "source_name": "Wikipedia: Hanthawaddy kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Pegu",
+   "start": 1369,
+   "end": 1538,
+   "source_url": "https://en.wikipedia.org/wiki/Hanthawaddy_kingdom",
+   "source_name": "Wikipedia: Hanthawaddy kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Pegu",
+   "start": 1550,
+   "end": 1552,
+   "source_url": "https://en.wikipedia.org/wiki/Hanthawaddy_kingdom",
+   "source_name": "Wikipedia: Hanthawaddy kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

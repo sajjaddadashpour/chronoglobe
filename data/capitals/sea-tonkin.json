@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "sea-tonkin",
+ "label": "Tonkin (French protectorate)",
+ "records": [
+  {
+   "name": "Hanoi",
+   "start": 1883,
+   "end": 1945,
+   "source_url": "https://en.wikipedia.org/wiki/Tonkin_%28French_protectorate%29",
+   "source_name": "Wikipedia: Tonkin (French protectorate) (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

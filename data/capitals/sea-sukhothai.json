@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "sea-sukhothai",
+ "label": "Sukhothai Kingdom",
+ "records": [
+  {
+   "name": "Sukhothai",
+   "start": 1238,
+   "end": 1347,
+   "source_url": "https://en.wikipedia.org/wiki/Sukhothai_Kingdom",
+   "source_name": "Wikipedia: Sukhothai Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Song Khwae",
+   "start": 1347,
+   "end": 1438,
+   "source_url": "https://en.wikipedia.org/wiki/Sukhothai_Kingdom",
+   "source_name": "Wikipedia: Sukhothai Kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

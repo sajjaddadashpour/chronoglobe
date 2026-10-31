@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "c-laos",
+ "label": "Laos",
+ "records": [
+  {
+   "name": "Vientiane",
+   "start": 1953,
+   "end": null,
+   "source_url": "https://en.wikipedia.org/wiki/Laos",
+   "source_name": "Wikipedia: Laos (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}
