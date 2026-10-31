@@ -2,22 +2,5 @@
  "schema": 1,
  "polity_id": "af-darfur",
  "label": "Sultanate of Darfur",
- "records": [
-  {
-   "name": "Turra Various",
-   "start": 1790,
-   "end": 1790,
-   "source_url": "https://en.wikipedia.org/wiki/Sultanate_of_Darfur",
-   "source_name": "Wikipedia: Sultanate of Darfur (infobox)",
-   "confidence": "parsed-infobox"
-  },
-  {
-   "name": "al-Fashir",
-   "start": 1790,
-   "end": 1790,
-   "source_url": "https://en.wikipedia.org/wiki/Sultanate_of_Darfur",
-   "source_name": "Wikipedia: Sultanate of Darfur (infobox)",
-   "confidence": "parsed-infobox"
-  }
- ]
+ "records": []
 }

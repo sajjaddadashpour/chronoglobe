@@ -4,5 +4,83 @@
  "label": "Portuguese Guinea",
  "start": 1588,
  "end": 1974,
- "records": []
+ "records": [
+  {
+   "name": "Manuel Maria Coelho",
+   "title": "Governor of Portuguese Guinea",
+   "start": 1917,
+   "end": 1917,
+   "article": "https://en.wikipedia.org/wiki/Manuel_Maria_Coelho",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_Portuguese_Guinea",
+   "source_name": "Wikipedia: List of governors of Portuguese Guinea",
+   "confidence": "parsed-list",
+   "polity_id": "af-portuguese-guinea"
+  },
+  {
+   "name": "José Alves Ferreira",
+   "title": "Governor of Portuguese Guinea",
+   "start": 1929,
+   "end": 1929,
+   "article": "https://en.wikipedia.org/wiki/Jos%C3%A9_Alves_Ferreira",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_Portuguese_Guinea",
+   "source_name": "Wikipedia: List of governors of Portuguese Guinea",
+   "confidence": "parsed-list",
+   "polity_id": "af-portuguese-guinea"
+  },
+  {
+   "name": "José Alves Ferreira",
+   "title": "Governor of Portuguese Guinea",
+   "start": 1931,
+   "end": 1931,
+   "article": "https://en.wikipedia.org/wiki/Jos%C3%A9_Alves_Ferreira",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_Portuguese_Guinea",
+   "source_name": "Wikipedia: List of governors of Portuguese Guinea",
+   "confidence": "parsed-list",
+   "polity_id": "af-portuguese-guinea"
+  },
+  {
+   "name": "Sarmento Rodrigues",
+   "title": "Governor of Portuguese Guinea",
+   "start": 1945,
+   "end": 1949,
+   "article": "https://en.wikipedia.org/wiki/Sarmento_Rodrigues",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_Portuguese_Guinea",
+   "source_name": "Wikipedia: List of governors of Portuguese Guinea",
+   "confidence": "parsed-list",
+   "polity_id": "af-portuguese-guinea"
+  },
+  {
+   "name": "Diogo António José Leite Pereira de Melo e Alvim",
+   "title": "Governor of Portuguese Guinea",
+   "start": 1954,
+   "end": 1956,
+   "article": "https://en.wikipedia.org/wiki/Diogo_Ant%C3%B3nio_Jos%C3%A9_Leite_Pereira_de_Melo_e_Alvim",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_Portuguese_Guinea",
+   "source_name": "Wikipedia: List of governors of Portuguese Guinea",
+   "confidence": "parsed-list",
+   "polity_id": "af-portuguese-guinea"
+  },
+  {
+   "name": "António Augusto Peixoto Correia",
+   "title": "Governor of Portuguese Guinea",
+   "start": 1958,
+   "end": 1962,
+   "article": "https://en.wikipedia.org/wiki/Ant%C3%B3nio_Augusto_Peixoto_Correia",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_Portuguese_Guinea",
+   "source_name": "Wikipedia: List of governors of Portuguese Guinea",
+   "confidence": "parsed-list",
+   "polity_id": "af-portuguese-guinea"
+  },
+  {
+   "name": "António de Spínola",
+   "title": "Governor of Portuguese Guinea",
+   "start": 1968,
+   "end": 1973,
+   "article": "https://en.wikipedia.org/wiki/Ant%C3%B3nio_de_Sp%C3%ADnola",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_governors_of_Portuguese_Guinea",
+   "source_name": "Wikipedia: List of governors of Portuguese Guinea",
+   "confidence": "parsed-list",
+   "polity_id": "af-portuguese-guinea"
+  }
+ ]
 }

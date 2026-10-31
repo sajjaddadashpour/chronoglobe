@@ -61,6 +61,17 @@
    "polity_id": "sea-ayutthaya"
   },
   {
+   "name": "Ramrachathirat",
+   "title": "King of Ayutthaya",
+   "start": 1395,
+   "end": 1409,
+   "article": "https://en.wikipedia.org/wiki/Ramrachathirat",
+   "source_url": "https://en.wikipedia.org/wiki/Ramrachathirat",
+   "source_name": "Wikipedia: Ramrachathirat",
+   "confidence": "curated-verified",
+   "polity_id": "sea-ayutthaya"
+  },
+  {
    "name": "Intharacha",
    "title": "King of Ayutthaya",
    "start": 1409,
@@ -178,6 +189,17 @@
    "article": "https://en.wikipedia.org/wiki/Mahinthrathirat",
    "source_url": "https://en.wikipedia.org/wiki/Mahinthrathirat",
    "source_name": "Wikipedia: Mahinthrathirat",
+   "confidence": "curated-verified",
+   "polity_id": "sea-ayutthaya"
+  },
+  {
+   "name": "Maha Thammarachathirat",
+   "title": "King of Ayutthaya",
+   "start": 1569,
+   "end": 1590,
+   "article": "https://en.wikipedia.org/wiki/Maha_Thammaracha_%28king_of_Ayutthaya%29",
+   "source_url": "https://en.wikipedia.org/wiki/Maha_Thammaracha_%28king_of_Ayutthaya%29",
+   "source_name": "Wikipedia: Maha Thammaracha (king of Ayutthaya)",
    "confidence": "curated-verified",
    "polity_id": "sea-ayutthaya"
   },

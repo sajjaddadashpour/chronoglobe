@@ -11401,7 +11401,14 @@
    "start": 700,
    "end": 1900,
    "article": "Kanem–Bornu_Empire",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_mais_of_Kanem–Bornu",
+     "section": ".",
+     "title": "Mai of Kanem–Bornu"
+    }
+   ]
   },
   {
    "id": "af-merina",
@@ -11409,7 +11416,14 @@
    "start": 1540,
    "end": 1897,
    "article": "Merina_Kingdom",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_Imerina_monarchs",
+     "section": ".",
+     "title": "Monarch of Imerina"
+    }
+   ]
   },
   {
    "id": "af-kongo",
@@ -11474,6 +11488,12 @@
      "page": "Alaafin_of_Oyo",
      "section": ".",
      "title": "Alaafin of Oyo"
+    },
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_the_Yoruba_state_of_Oyo",
+     "section": ".",
+     "title": "Alaafin of Oyo"
     }
    ]
   },
@@ -11491,7 +11511,15 @@
    "start": 500,
    "end": 1450,
    "article": "Makuria",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Makuria",
+     "section": ".",
+     "title": "King of Makuria"
+    }
+   ],
+   "capitals_skip": true
   },
   {
    "id": "af-lunda",
@@ -11499,7 +11527,14 @@
    "start": 1665,
    "end": 1887,
    "article": "Lunda_Empire",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_the_Lunda_Empire",
+     "section": ".",
+     "title": "Mwata Yamvo"
+    }
+   ]
   },
   {
    "id": "af-luba",
@@ -11507,7 +11542,14 @@
    "start": 1585,
    "end": 1889,
    "article": "Luba_Empire",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Luba",
+     "section": ".",
+     "title": "Mulopwe of Luba"
+    }
+   ]
   },
   {
    "id": "af-meroe",
@@ -11583,7 +11625,14 @@
    "start": 1635,
    "end": 1912,
    "article": "Wadai_Sultanate",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_rulers_of_Wadai",
+     "section": ".",
+     "title": "Kolak of Wadai"
+    }
+   ]
   },
   {
    "id": "af-darfur",
@@ -11591,7 +11640,15 @@
    "start": 1603,
    "end": 1916,
    "article": "Sultanate_of_Darfur",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_sultans_of_Darfur",
+     "section": ".",
+     "title": "Sultan of Darfur"
+    }
+   ],
+   "capitals_skip": true
   },
   {
    "id": "af-cape-colony",
@@ -11602,8 +11659,8 @@
    "sources": [
     {
      "type": "wikipedia_list",
-     "page": "List_of_governors_of_the_Cape_Colony",
-     "section": ".",
+     "page": "List_of_governors_of_British_South_African_colonies",
+     "section": "^Governors$",
      "title": "Governor of the Cape"
     }
    ]
@@ -11721,7 +11778,14 @@
    "start": 1516,
    "end": 1830,
    "article": "Regency_of_Algiers",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_governors_and_rulers_of_the_Regency_of_Algiers",
+     "section": ".",
+     "title": "Ruler of Algiers"
+    }
+   ]
   },
   {
    "id": "af-tunis",
@@ -11729,7 +11793,14 @@
    "start": 1574,
    "end": 1881,
    "article": "Beylik_of_Tunis",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_beys_of_Tunis",
+     "section": ".",
+     "title": "Bey of Tunis"
+    }
+   ]
   },
   {
    "id": "af-tripolitania",
@@ -11737,7 +11808,14 @@
    "start": 1551,
    "end": 1912,
    "article": "Ottoman_Tripolitania",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "Pasha_of_Tripoli",
+     "section": ".",
+     "title": "Pasha of Tripoli"
+    }
+   ]
   },
   {
    "id": "af-blemmyes",
@@ -11761,7 +11839,14 @@
    "start": 1588,
    "end": 1974,
    "article": "Portuguese_Guinea",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_governors_of_Portuguese_Guinea",
+     "section": ".",
+     "title": "Governor of Portuguese Guinea"
+    }
+   ]
   },
   {
    "id": "af-portuguese-east-africa",
@@ -11777,7 +11862,14 @@
    "start": 1895,
    "end": 1958,
    "article": "French_West_Africa",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_colonial_administrators_of_French_West_Africa",
+     "section": ".",
+     "title": "Governor-General of French West Africa"
+    }
+   ]
   },
   {
    "id": "af-french-equatorial-africa",
@@ -11793,7 +11885,15 @@
    "start": 1884,
    "end": 1960,
    "article": "British_Somaliland",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_colonial_governors_of_British_Somaliland",
+     "section": ".",
+     "title": "Governor of British Somaliland"
+    }
+   ],
+   "capitals_skip": true
   },
   {
    "id": "af-italian-somaliland",
@@ -11801,7 +11901,14 @@
    "start": 1889,
    "end": 1960,
    "article": "Italian_Somaliland",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_colonial_governors_of_Italian_Somaliland",
+     "section": ".",
+     "title": "Governor of Italian Somaliland"
+    }
+   ]
   },
   {
    "id": "af-spanish-sahara",
@@ -11809,7 +11916,14 @@
    "start": 1884,
    "end": 1976,
    "article": "Spanish_Sahara",
-   "sources": []
+   "sources": [
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_colonial_governors_of_Spanish_Sahara",
+     "section": ".",
+     "title": "Governor of Spanish Sahara"
+    }
+   ]
   },
   {
    "id": "c-senegal",
@@ -12097,6 +12211,12 @@
     {
      "type": "wikidata_country",
      "qid": "Q1039"
+    },
+    {
+     "type": "wikipedia_list",
+     "page": "List_of_presidents_of_São_Tomé_and_Príncipe",
+     "section": ".",
+     "title": "President of São Tomé and Príncipe"
     }
    ]
   },
@@ -12862,11 +12982,11 @@
        "page": "Loe_Thai"
       },
       {
-       "name": "Ngua Nam Thom",
+       "name": "Ngua Nam Thum",
        "title": "King of Sukhothai",
        "start": 1323,
        "end": 1347,
-       "page": "Ngua_Nam_Thom"
+       "page": "Ngua_Nam_Thum"
       },
       {
        "name": "Maha Thammaracha I",
@@ -12946,11 +13066,11 @@
        "page": "Ramesuan"
       },
       {
-       "name": "Ramaratcha",
+       "name": "Ramrachathirat",
        "title": "King of Ayutthaya",
        "start": 1395,
        "end": 1409,
-       "page": "Ramaratcha"
+       "page": "Ramrachathirat"
       },
       {
        "name": "Intharacha",
@@ -13034,7 +13154,7 @@
        "title": "King of Ayutthaya",
        "start": 1569,
        "end": 1590,
-       "page": "Maha_Thammarachathirat"
+       "page": "Maha_Thammaracha_(king_of_Ayutthaya)"
       },
       {
        "name": "Naresuan",

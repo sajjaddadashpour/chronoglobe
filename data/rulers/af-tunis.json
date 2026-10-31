@@ -4,5 +4,215 @@
  "label": "Ottoman Tunisia (Beylik of Tunis)",
  "start": 1574,
  "end": 1881,
- "records": []
+ "records": [
+  {
+   "name": "Murad I Bey",
+   "title": "Bey of Tunis",
+   "start": 1613,
+   "end": 1631,
+   "article": "https://en.wikipedia.org/wiki/Murad_I_Bey",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Hammuda Pasha Bey",
+   "title": "Bey of Tunis",
+   "start": 1631,
+   "end": 1666,
+   "article": "https://en.wikipedia.org/wiki/Hammuda_Pasha_Bey",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Murad II Bey",
+   "title": "Bey of Tunis",
+   "start": 1666,
+   "end": 1675,
+   "article": "https://en.wikipedia.org/wiki/Murad_II_Bey",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Mohamed Bey El Mouradi",
+   "title": "Bey of Tunis",
+   "start": 1675,
+   "end": 1696,
+   "article": "https://en.wikipedia.org/wiki/Mohamed_Bey_El_Mouradi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Ramadan Bey",
+   "title": "Bey of Tunis",
+   "start": 1696,
+   "end": 1699,
+   "article": "https://en.wikipedia.org/wiki/Ramadan_Bey",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Murad III Bey",
+   "title": "Bey of Tunis",
+   "start": 1699,
+   "end": 1702,
+   "article": "https://en.wikipedia.org/wiki/Murad_III_Bey",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Ibrahim Sharif of Tunis",
+   "title": "Bey of Tunis",
+   "start": 1702,
+   "end": 1705,
+   "article": "https://en.wikipedia.org/wiki/Ibrahim_Sharif_of_Tunis",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Al-Husayn I ibn Ali",
+   "title": "Bey of Tunis",
+   "start": 1705,
+   "end": 1735,
+   "article": "https://en.wikipedia.org/wiki/Al-Husayn_I_ibn_Ali",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Abu l-Hasan Ali I",
+   "title": "Bey of Tunis",
+   "start": 1735,
+   "end": 1756,
+   "article": "https://en.wikipedia.org/wiki/Abu_l-Hasan_Ali_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Muhammad I ar-Rashid",
+   "title": "Bey of Tunis",
+   "start": 1756,
+   "end": 1759,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_I_ar-Rashid",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Ali II ibn Hussein",
+   "title": "Bey of Tunis",
+   "start": 1759,
+   "end": 1782,
+   "article": "https://en.wikipedia.org/wiki/Ali_II_ibn_Hussein",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Hammuda ibn Ali",
+   "title": "Bey of Tunis",
+   "start": 1782,
+   "end": 1814,
+   "article": "https://en.wikipedia.org/wiki/Hammuda_ibn_Ali",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Uthman ibn Ali (bey of Tunis)",
+   "title": "Bey of Tunis",
+   "start": 1814,
+   "end": 1814,
+   "article": "https://en.wikipedia.org/wiki/Uthman_ibn_Ali_%28bey_of_Tunis%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Mahmud ibn Muhammad",
+   "title": "Bey of Tunis",
+   "start": 1814,
+   "end": 1824,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_ibn_Muhammad",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Al-Husayn II ibn Mahmud",
+   "title": "Bey of Tunis",
+   "start": 1824,
+   "end": 1835,
+   "article": "https://en.wikipedia.org/wiki/Al-Husayn_II_ibn_Mahmud",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Mustafa ibn Mahmud",
+   "title": "Bey of Tunis",
+   "start": 1835,
+   "end": 1837,
+   "article": "https://en.wikipedia.org/wiki/Mustafa_ibn_Mahmud",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Ahmad I ibn Mustafa",
+   "title": "Bey of Tunis",
+   "start": 1837,
+   "end": 1855,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_I_ibn_Mustafa",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Muhammad II ibn al-Husayn",
+   "title": "Bey of Tunis",
+   "start": 1855,
+   "end": 1859,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_II_ibn_al-Husayn",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  },
+  {
+   "name": "Muhammad III as-Sadiq",
+   "title": "Bey of Tunis",
+   "start": 1859,
+   "end": 1881,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_III_as-Sadiq",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_beys_of_Tunis",
+   "source_name": "Wikipedia: List of beys of Tunis",
+   "confidence": "parsed-list",
+   "polity_id": "af-tunis"
+  }
+ ]
 }

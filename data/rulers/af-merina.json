@@ -4,5 +4,72 @@
  "label": "Merina Kingdom",
  "start": 1540,
  "end": 1897,
- "records": []
+ "records": [
+  {
+   "name": "Radama I",
+   "title": "Monarch of Imerina",
+   "start": 1810,
+   "end": 1828,
+   "article": "https://en.wikipedia.org/wiki/Radama_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Imerina_monarchs",
+   "source_name": "Wikipedia: List of Imerina monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "af-merina"
+  },
+  {
+   "name": "Ranavalona I",
+   "title": "Monarch of Imerina",
+   "start": 1828,
+   "end": 1861,
+   "article": "https://en.wikipedia.org/wiki/Ranavalona_I",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Imerina_monarchs",
+   "source_name": "Wikipedia: List of Imerina monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "af-merina"
+  },
+  {
+   "name": "Radama II",
+   "title": "Monarch of Imerina",
+   "start": 1861,
+   "end": 1863,
+   "article": "https://en.wikipedia.org/wiki/Radama_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Imerina_monarchs",
+   "source_name": "Wikipedia: List of Imerina monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "af-merina"
+  },
+  {
+   "name": "Rasoherina",
+   "title": "Monarch of Imerina",
+   "start": 1863,
+   "end": 1868,
+   "article": "https://en.wikipedia.org/wiki/Rasoherina",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Imerina_monarchs",
+   "source_name": "Wikipedia: List of Imerina monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "af-merina"
+  },
+  {
+   "name": "Ranavalona II",
+   "title": "Monarch of Imerina",
+   "start": 1868,
+   "end": 1883,
+   "article": "https://en.wikipedia.org/wiki/Ranavalona_II",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Imerina_monarchs",
+   "source_name": "Wikipedia: List of Imerina monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "af-merina"
+  },
+  {
+   "name": "Ranavalona III",
+   "title": "Monarch of Imerina",
+   "start": 1883,
+   "end": 1897,
+   "article": "https://en.wikipedia.org/wiki/Ranavalona_III",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Imerina_monarchs",
+   "source_name": "Wikipedia: List of Imerina monarchs",
+   "confidence": "parsed-list",
+   "polity_id": "af-merina"
+  }
+ ]
 }

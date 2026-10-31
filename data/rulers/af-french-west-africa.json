@@ -4,5 +4,292 @@
  "label": "French West Africa",
  "start": 1895,
  "end": 1958,
- "records": []
+ "records": [
+  {
+   "name": "Jean-Baptiste Chaudié",
+   "title": "Governor-General of French West Africa",
+   "start": 1895,
+   "end": 1900,
+   "article": "https://en.wikipedia.org/wiki/Jean-Baptiste_Chaudi%C3%A9",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Noël Ballay",
+   "title": "Governor-General of French West Africa",
+   "start": 1897,
+   "end": 1897,
+   "article": "https://en.wikipedia.org/wiki/No%C3%ABl_Ballay",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Noël Ballay",
+   "title": "Governor-General of French West Africa",
+   "start": 1898,
+   "end": 1898,
+   "article": "https://en.wikipedia.org/wiki/No%C3%ABl_Ballay",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Noël Ballay",
+   "title": "Governor-General of French West Africa",
+   "start": 1900,
+   "end": 1902,
+   "article": "https://en.wikipedia.org/wiki/No%C3%ABl_Ballay",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Ernest Roume",
+   "title": "Governor-General of French West Africa",
+   "start": 1902,
+   "end": 1907,
+   "article": "https://en.wikipedia.org/wiki/Ernest_Roume",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Victor Liotard",
+   "title": "Governor-General of French West Africa",
+   "start": 1902,
+   "end": 1902,
+   "article": "https://en.wikipedia.org/wiki/Victor_Liotard",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Martial Henri Merlin",
+   "title": "Governor-General of French West Africa",
+   "start": 1903,
+   "end": 1903,
+   "article": "https://en.wikipedia.org/wiki/Martial_Henri_Merlin",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Martial Henri Merlin",
+   "title": "Governor-General of French West Africa",
+   "start": 1904,
+   "end": 1904,
+   "article": "https://en.wikipedia.org/wiki/Martial_Henri_Merlin",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Martial Henri Merlin",
+   "title": "Governor-General of French West Africa",
+   "start": 1905,
+   "end": 1905,
+   "article": "https://en.wikipedia.org/wiki/Martial_Henri_Merlin",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Martial Henri Merlin",
+   "title": "Governor-General of French West Africa",
+   "start": 1907,
+   "end": 1908,
+   "article": "https://en.wikipedia.org/wiki/Martial_Henri_Merlin",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "William Merlaud-Ponty",
+   "title": "Governor-General of French West Africa",
+   "start": 1908,
+   "end": 1915,
+   "article": "https://en.wikipedia.org/wiki/William_Merlaud-Ponty",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "François Joseph Clozel",
+   "title": "Governor-General of French West Africa",
+   "start": 1912,
+   "end": 1912,
+   "article": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Joseph_Clozel",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "François Joseph Clozel",
+   "title": "Governor-General of French West Africa",
+   "start": 1915,
+   "end": 1917,
+   "article": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Joseph_Clozel",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Joost van Vollenhoven",
+   "title": "Governor-General of French West Africa",
+   "start": 1917,
+   "end": 1918,
+   "article": "https://en.wikipedia.org/wiki/Joost_van_Vollenhoven",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Gabriel Louis Angoulvant",
+   "title": "Governor-General of French West Africa",
+   "start": 1918,
+   "end": 1919,
+   "article": "https://en.wikipedia.org/wiki/Gabriel_Louis_Angoulvant",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Martial Henri Merlin",
+   "title": "Governor-General of French West Africa",
+   "start": 1919,
+   "end": 1923,
+   "article": "https://en.wikipedia.org/wiki/Martial_Henri_Merlin",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Jules Carde",
+   "title": "Governor-General of French West Africa",
+   "start": 1923,
+   "end": 1930,
+   "article": "https://en.wikipedia.org/wiki/Jules_Carde",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Joseph Jules Brévié",
+   "title": "Governor-General of French West Africa",
+   "start": 1930,
+   "end": 1936,
+   "article": "https://en.wikipedia.org/wiki/Joseph_Jules_Br%C3%A9vi%C3%A9",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Pierre Boisson",
+   "title": "Governor-General of French West Africa",
+   "start": 1935,
+   "end": 1935,
+   "article": "https://en.wikipedia.org/wiki/Pierre_Boisson",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Jules Marcel de Coppet",
+   "title": "Governor-General of French West Africa",
+   "start": 1936,
+   "end": 1938,
+   "article": "https://en.wikipedia.org/wiki/Jules_Marcel_de_Coppet",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Léon Geismar",
+   "title": "Governor-General of French West Africa",
+   "start": 1938,
+   "end": 1938,
+   "article": "https://en.wikipedia.org/wiki/L%C3%A9on_Geismar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Pierre Boisson",
+   "title": "Governor-General of French West Africa",
+   "start": 1938,
+   "end": 1939,
+   "article": "https://en.wikipedia.org/wiki/Pierre_Boisson",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Pierre Boisson",
+   "title": "Governor-General of French West Africa",
+   "start": 1940,
+   "end": 1943,
+   "article": "https://en.wikipedia.org/wiki/Pierre_Boisson",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "René Victor Marie Barthes",
+   "title": "Governor-General of French West Africa",
+   "start": 1946,
+   "end": 1948,
+   "article": "https://en.wikipedia.org/wiki/Ren%C3%A9_Victor_Marie_Barthes",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Paul Béchard",
+   "title": "Governor-General of French West Africa",
+   "start": 1948,
+   "end": 1951,
+   "article": "https://en.wikipedia.org/wiki/Paul_B%C3%A9chard",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  },
+  {
+   "name": "Bernard Cornut-Gentille",
+   "title": "Governor-General of French West Africa",
+   "start": 1952,
+   "end": 1956,
+   "article": "https://en.wikipedia.org/wiki/Bernard_Cornut-Gentille",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_administrators_of_French_West_Africa",
+   "source_name": "Wikipedia: List of colonial administrators of French West Africa",
+   "confidence": "parsed-list",
+   "polity_id": "af-french-west-africa"
+  }
+ ]
 }

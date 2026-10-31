@@ -4,5 +4,215 @@
  "label": "British Somaliland",
  "start": 1884,
  "end": 1960,
- "records": []
+ "records": [
+  {
+   "name": "Frederick Mercer Hunter",
+   "title": "Governor of British Somaliland",
+   "start": 1884,
+   "end": 1888,
+   "article": "https://en.wikipedia.org/wiki/Frederick_Mercer_Hunter",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "James Hayes Sadler (colonial administrator)",
+   "title": "Governor of British Somaliland",
+   "start": 1897,
+   "end": 1901,
+   "article": "https://en.wikipedia.org/wiki/James_Hayes_Sadler_%28colonial_administrator%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Harry Cordeaux",
+   "title": "Governor of British Somaliland",
+   "start": 1901,
+   "end": 1902,
+   "article": "https://en.wikipedia.org/wiki/Harry_Cordeaux",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Eric John Eagles Swayne",
+   "title": "Governor of British Somaliland",
+   "start": 1902,
+   "end": 1905,
+   "article": "https://en.wikipedia.org/wiki/Eric_John_Eagles_Swayne",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Harry Cordeaux",
+   "title": "Governor of British Somaliland",
+   "start": 1906,
+   "end": 1909,
+   "article": "https://en.wikipedia.org/wiki/Harry_Cordeaux",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "William Manning (colonial administrator)",
+   "title": "Governor of British Somaliland",
+   "start": 1910,
+   "end": 1911,
+   "article": "https://en.wikipedia.org/wiki/William_Manning_%28colonial_administrator%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Horace Byatt",
+   "title": "Governor of British Somaliland",
+   "start": 1911,
+   "end": 1914,
+   "article": "https://en.wikipedia.org/wiki/Horace_Byatt",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Geoffrey Archer (colonial administrator)",
+   "title": "Governor of British Somaliland",
+   "start": 1914,
+   "end": 1922,
+   "article": "https://en.wikipedia.org/wiki/Geoffrey_Archer_%28colonial_administrator%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Gerald Henry Summers",
+   "title": "Governor of British Somaliland",
+   "start": 1922,
+   "end": 1925,
+   "article": "https://en.wikipedia.org/wiki/Gerald_Henry_Summers",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Harold Baxter Kittermaster",
+   "title": "Governor of British Somaliland",
+   "start": 1925,
+   "end": 1932,
+   "article": "https://en.wikipedia.org/wiki/Harold_Baxter_Kittermaster",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Arthur Salisbury Lawrance",
+   "title": "Governor of British Somaliland",
+   "start": 1932,
+   "end": 1939,
+   "article": "https://en.wikipedia.org/wiki/Arthur_Salisbury_Lawrance",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Vincent Glenday",
+   "title": "Governor of British Somaliland",
+   "start": 1939,
+   "end": 1940,
+   "article": "https://en.wikipedia.org/wiki/Vincent_Glenday",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Guglielmo Nasi",
+   "title": "Governor of British Somaliland",
+   "start": 1940,
+   "end": 1940,
+   "article": "https://en.wikipedia.org/wiki/Guglielmo_Nasi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Carlo De Simone",
+   "title": "Governor of British Somaliland",
+   "start": 1940,
+   "end": 1941,
+   "article": "https://en.wikipedia.org/wiki/Carlo_De_Simone",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Arthur Reginald Chater",
+   "title": "Governor of British Somaliland",
+   "start": 1941,
+   "end": 1943,
+   "article": "https://en.wikipedia.org/wiki/Arthur_Reginald_Chater",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Gerald Thomas Fisher",
+   "title": "Governor of British Somaliland",
+   "start": 1943,
+   "end": 1948,
+   "article": "https://en.wikipedia.org/wiki/Gerald_Thomas_Fisher",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Gerald Reece",
+   "title": "Governor of British Somaliland",
+   "start": 1948,
+   "end": 1954,
+   "article": "https://en.wikipedia.org/wiki/Gerald_Reece",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Theodore Pike",
+   "title": "Governor of British Somaliland",
+   "start": 1954,
+   "end": 1959,
+   "article": "https://en.wikipedia.org/wiki/Theodore_Pike",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  },
+  {
+   "name": "Douglas Hall, 14th Baronet",
+   "title": "Governor of British Somaliland",
+   "start": 1959,
+   "end": 1960,
+   "article": "https://en.wikipedia.org/wiki/Douglas_Hall%2C_14th_Baronet",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_British_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of British Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-british-somaliland"
+  }
+ ]
 }

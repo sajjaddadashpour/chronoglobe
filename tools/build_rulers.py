@@ -27,8 +27,15 @@ def from_list(polity,src):
         s,e=r['start'],r['end']
         if e is not None and s>e and s>0 and e>0:s,e=-s,-e   # BC reigns parsed without suffix
         if e is not None and (e<s or e-s>80):continue
-        if not r['href'] or 'redlink' in r['href'] or '?action' in r['href']:continue
-        art=title_of(r['href'])
+        if r['href'] and ('redlink' in r['href'] or '?action' in r['href']):continue
+        if r['href']:art=title_of(r['href'])
+        else:  # table cell without a link: accept only if a Wikipedia article of that exact name exists and carries the reign years
+            nm=re.sub(r'\s+',' ',re.split(r'[\[\(\n]',r['name'])[0]).strip()
+            if not nm or len(nm)>60 or BAD.search(nm):continue
+            try:t=page_text(nm.replace(' ','_'))
+            except Exception:continue
+            if str(abs(s)) not in t or (e is not None and str(abs(e)) not in t):continue
+            art=nm
         if BAD.search(art):continue
         lo,hi=polity['start'],polity['end'] if polity['end'] is not None else 9999
         if (e if e is not None else s)<lo or s>hi:continue

@@ -4,5 +4,127 @@
  "label": "Ottoman Tripolitania",
  "start": 1551,
  "end": 1912,
- "records": []
+ "records": [
+  {
+   "name": "Murad Agha",
+   "title": "Pasha of Tripoli",
+   "start": 1551,
+   "end": 1556,
+   "article": "https://en.wikipedia.org/wiki/Murad_Agha",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  },
+  {
+   "name": "Dragut",
+   "title": "Pasha of Tripoli",
+   "start": 1556,
+   "end": 1565,
+   "article": "https://en.wikipedia.org/wiki/Dragut",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  },
+  {
+   "name": "Occhiali",
+   "title": "Pasha of Tripoli",
+   "start": 1565,
+   "end": 1568,
+   "article": "https://en.wikipedia.org/wiki/Occhiali",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  },
+  {
+   "name": "Mehmed Saqizli",
+   "title": "Pasha of Tripoli",
+   "start": 1626,
+   "end": 1631,
+   "article": "https://en.wikipedia.org/wiki/Mehmed_Saqizli",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  },
+  {
+   "name": "Osman Saqizli",
+   "title": "Pasha of Tripoli",
+   "start": 1631,
+   "end": 1672,
+   "article": "https://en.wikipedia.org/wiki/Osman_Saqizli",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  },
+  {
+   "name": "Ahmed Karamanli",
+   "title": "Pasha of Tripoli",
+   "start": 1711,
+   "end": 1745,
+   "article": "https://en.wikipedia.org/wiki/Ahmed_Karamanli",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  },
+  {
+   "name": "Yusuf Karamanli",
+   "title": "Pasha of Tripoli",
+   "start": 1796,
+   "end": 1832,
+   "article": "https://en.wikipedia.org/wiki/Yusuf_Karamanli",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  },
+  {
+   "name": "Izzet Ahmed Pasha",
+   "title": "Pasha of Tripoli",
+   "start": 1849,
+   "end": 1852,
+   "article": "https://en.wikipedia.org/wiki/Izzet_Ahmed_Pasha",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  },
+  {
+   "name": "Mahmud Nedim Pasha",
+   "title": "Pasha of Tripoli",
+   "start": 1860,
+   "end": 1867,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_Nedim_Pasha",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  },
+  {
+   "name": "Hafiz Mehmed Pasha",
+   "title": "Pasha of Tripoli",
+   "start": 1900,
+   "end": 1903,
+   "article": "https://en.wikipedia.org/wiki/Hafiz_Mehmed_Pasha",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  },
+  {
+   "name": "Rexhep Pasha Mati",
+   "title": "Pasha of Tripoli",
+   "start": 1904,
+   "end": 1908,
+   "article": "https://en.wikipedia.org/wiki/Rexhep_Pasha_Mati",
+   "source_url": "https://en.wikipedia.org/wiki/Pasha_of_Tripoli",
+   "source_name": "Wikipedia: Pasha of Tripoli",
+   "confidence": "parsed-list",
+   "polity_id": "af-tripolitania"
+  }
+ ]
 }

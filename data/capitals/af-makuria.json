@@ -2,22 +2,5 @@
  "schema": 1,
  "polity_id": "af-makuria",
  "label": "Makuria",
- "records": [
-  {
-   "name": "Dongola",
-   "start": 1365,
-   "end": 1365,
-   "source_url": "https://en.wikipedia.org/wiki/Makuria",
-   "source_name": "Wikipedia: Makuria (infobox)",
-   "confidence": "parsed-infobox"
-  },
-  {
-   "name": "Gebel Adda",
-   "start": 1365,
-   "end": 1365,
-   "source_url": "https://en.wikipedia.org/wiki/Makuria",
-   "source_name": "Wikipedia: Makuria (infobox)",
-   "confidence": "parsed-infobox"
-  }
- ]
+ "records": []
 }

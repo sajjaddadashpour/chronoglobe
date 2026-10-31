@@ -4,5 +4,116 @@
  "label": "Spanish Sahara",
  "start": 1884,
  "end": 1976,
- "records": []
+ "records": [
+  {
+   "name": "Emilio Bonelli",
+   "title": "Governor of Spanish Sahara",
+   "start": 1884,
+   "end": 1902,
+   "article": "https://en.wikipedia.org/wiki/Emilio_Bonelli",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Spanish_Sahara",
+   "source_name": "Wikipedia: List of colonial governors of Spanish Sahara",
+   "confidence": "parsed-list",
+   "polity_id": "af-spanish-sahara"
+  },
+  {
+   "name": "Carlos Pedemonte Sabín",
+   "title": "Governor of Spanish Sahara",
+   "start": 1936,
+   "end": 1936,
+   "article": "https://en.wikipedia.org/wiki/Carlos_Pedemonte_Sab%C3%ADn",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Spanish_Sahara",
+   "source_name": "Wikipedia: List of colonial governors of Spanish Sahara",
+   "confidence": "parsed-list",
+   "polity_id": "af-spanish-sahara"
+  },
+  {
+   "name": "Antonio de Oro",
+   "title": "Governor of Spanish Sahara",
+   "start": 1937,
+   "end": 1940,
+   "article": "https://en.wikipedia.org/wiki/Antonio_de_Oro",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Spanish_Sahara",
+   "source_name": "Wikipedia: List of colonial governors of Spanish Sahara",
+   "confidence": "parsed-list",
+   "polity_id": "af-spanish-sahara"
+  },
+  {
+   "name": "José Bermejo López",
+   "title": "Governor of Spanish Sahara",
+   "start": 1940,
+   "end": 1949,
+   "article": "https://en.wikipedia.org/wiki/Jos%C3%A9_Bermejo_L%C3%B3pez",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Spanish_Sahara",
+   "source_name": "Wikipedia: List of colonial governors of Spanish Sahara",
+   "confidence": "parsed-list",
+   "polity_id": "af-spanish-sahara"
+  },
+  {
+   "name": "Mariano Gómez-Zamalloa y Quirce",
+   "title": "Governor of Spanish Sahara",
+   "start": 1957,
+   "end": 1958,
+   "article": "https://en.wikipedia.org/wiki/Mariano_G%C3%B3mez-Zamalloa_y_Quirce",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Spanish_Sahara",
+   "source_name": "Wikipedia: List of colonial governors of Spanish Sahara",
+   "confidence": "parsed-list",
+   "polity_id": "af-spanish-sahara"
+  },
+  {
+   "name": "José Héctor Vázquez",
+   "title": "Governor of Spanish Sahara",
+   "start": 1958,
+   "end": 1958,
+   "article": "https://en.wikipedia.org/wiki/Jos%C3%A9_H%C3%A9ctor_V%C3%A1zquez",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Spanish_Sahara",
+   "source_name": "Wikipedia: List of colonial governors of Spanish Sahara",
+   "confidence": "parsed-list",
+   "polity_id": "af-spanish-sahara"
+  },
+  {
+   "name": "Mariano Alonso Alonso",
+   "title": "Governor of Spanish Sahara",
+   "start": 1958,
+   "end": 1961,
+   "article": "https://en.wikipedia.org/wiki/Mariano_Alonso_Alonso",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Spanish_Sahara",
+   "source_name": "Wikipedia: List of colonial governors of Spanish Sahara",
+   "confidence": "parsed-list",
+   "polity_id": "af-spanish-sahara"
+  },
+  {
+   "name": "José María Pérez de Lema",
+   "title": "Governor of Spanish Sahara",
+   "start": 1967,
+   "end": 1971,
+   "article": "https://en.wikipedia.org/wiki/Jos%C3%A9_Mar%C3%ADa_P%C3%A9rez_de_Lema",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Spanish_Sahara",
+   "source_name": "Wikipedia: List of colonial governors of Spanish Sahara",
+   "confidence": "parsed-list",
+   "polity_id": "af-spanish-sahara"
+  },
+  {
+   "name": "Fernando de Santiago",
+   "title": "Governor of Spanish Sahara",
+   "start": 1971,
+   "end": 1974,
+   "article": "https://en.wikipedia.org/wiki/Fernando_de_Santiago",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Spanish_Sahara",
+   "source_name": "Wikipedia: List of colonial governors of Spanish Sahara",
+   "confidence": "parsed-list",
+   "polity_id": "af-spanish-sahara"
+  },
+  {
+   "name": "Federico Gómez de Salazar",
+   "title": "Governor of Spanish Sahara",
+   "start": 1974,
+   "end": 1976,
+   "article": "https://en.wikipedia.org/wiki/Federico_G%C3%B3mez_de_Salazar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Spanish_Sahara",
+   "source_name": "Wikipedia: List of colonial governors of Spanish Sahara",
+   "confidence": "parsed-list",
+   "polity_id": "af-spanish-sahara"
+  }
+ ]
 }

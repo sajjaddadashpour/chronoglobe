@@ -39,6 +39,17 @@
    "polity_id": "sea-sukhothai"
   },
   {
+   "name": "Ngua Nam Thum",
+   "title": "King of Sukhothai",
+   "start": 1323,
+   "end": 1347,
+   "article": "https://en.wikipedia.org/wiki/Ngua_Nam_Thum",
+   "source_url": "https://en.wikipedia.org/wiki/Ngua_Nam_Thum",
+   "source_name": "Wikipedia: Ngua Nam Thum",
+   "confidence": "curated-verified",
+   "polity_id": "sea-sukhothai"
+  },
+  {
    "name": "Maha Thammaracha I",
    "title": "King of Sukhothai",
    "start": 1347,

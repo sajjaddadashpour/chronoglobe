@@ -4,5 +4,215 @@
  "label": "Italian Somaliland",
  "start": 1889,
  "end": 1960,
- "records": []
+ "records": [
+  {
+   "name": "Vincenzo Filonardi",
+   "title": "Governor of Italian Somaliland",
+   "start": 1889,
+   "end": 1893,
+   "article": "https://en.wikipedia.org/wiki/Vincenzo_Filonardi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Vincenzo Filonardi",
+   "title": "Governor of Italian Somaliland",
+   "start": 1896,
+   "end": 1897,
+   "article": "https://en.wikipedia.org/wiki/Vincenzo_Filonardi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Emilio Dulio",
+   "title": "Governor of Italian Somaliland",
+   "start": 1897,
+   "end": 1898,
+   "article": "https://en.wikipedia.org/wiki/Emilio_Dulio",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Emilio Dulio",
+   "title": "Governor of Italian Somaliland",
+   "start": 1898,
+   "end": 1905,
+   "article": "https://en.wikipedia.org/wiki/Emilio_Dulio",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Luigi Mercatelli",
+   "title": "Governor of Italian Somaliland",
+   "start": 1905,
+   "end": 1906,
+   "article": "https://en.wikipedia.org/wiki/Luigi_Mercatelli",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Giuseppe Salvago Raggi",
+   "title": "Governor of Italian Somaliland",
+   "start": 1906,
+   "end": 1907,
+   "article": "https://en.wikipedia.org/wiki/Giuseppe_Salvago_Raggi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Tommaso Carletti",
+   "title": "Governor of Italian Somaliland",
+   "start": 1907,
+   "end": 1910,
+   "article": "https://en.wikipedia.org/wiki/Tommaso_Carletti",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Giacomo De Martino (governor)",
+   "title": "Governor of Italian Somaliland",
+   "start": 1910,
+   "end": 1916,
+   "article": "https://en.wikipedia.org/wiki/Giacomo_De_Martino_%28governor%29",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Giovanni Cerrina Feroni",
+   "title": "Governor of Italian Somaliland",
+   "start": 1916,
+   "end": 1919,
+   "article": "https://en.wikipedia.org/wiki/Giovanni_Cerrina_Feroni",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Cesare Maria De Vecchi",
+   "title": "Governor of Italian Somaliland",
+   "start": 1923,
+   "end": 1928,
+   "article": "https://en.wikipedia.org/wiki/Cesare_Maria_De_Vecchi",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Guido Corni",
+   "title": "Governor of Italian Somaliland",
+   "start": 1928,
+   "end": 1931,
+   "article": "https://en.wikipedia.org/wiki/Guido_Corni",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Maurizio Rava",
+   "title": "Governor of Italian Somaliland",
+   "start": 1931,
+   "end": 1935,
+   "article": "https://en.wikipedia.org/wiki/Maurizio_Rava",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Rodolfo Graziani",
+   "title": "Governor of Italian Somaliland",
+   "start": 1935,
+   "end": 1936,
+   "article": "https://en.wikipedia.org/wiki/Rodolfo_Graziani",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Ruggiero Santini",
+   "title": "Governor of Italian Somaliland",
+   "start": 1936,
+   "end": 1937,
+   "article": "https://en.wikipedia.org/wiki/Ruggiero_Santini",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Gustavo Pesenti",
+   "title": "Governor of Italian Somaliland",
+   "start": 1940,
+   "end": 1940,
+   "article": "https://en.wikipedia.org/wiki/Gustavo_Pesenti",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Carlo De Simone",
+   "title": "Governor of Italian Somaliland",
+   "start": 1940,
+   "end": 1941,
+   "article": "https://en.wikipedia.org/wiki/Carlo_De_Simone",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Alan Cunningham",
+   "title": "Governor of Italian Somaliland",
+   "start": 1941,
+   "end": 1941,
+   "article": "https://en.wikipedia.org/wiki/Alan_Cunningham",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Eric Armar Vully de Candole",
+   "title": "Governor of Italian Somaliland",
+   "start": 1948,
+   "end": 1950,
+   "article": "https://en.wikipedia.org/wiki/Eric_Armar_Vully_de_Candole",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  },
+  {
+   "name": "Giovanni Fornari",
+   "title": "Governor of Italian Somaliland",
+   "start": 1950,
+   "end": 1953,
+   "article": "https://en.wikipedia.org/wiki/Giovanni_Fornari",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_colonial_governors_of_Italian_Somaliland",
+   "source_name": "Wikipedia: List of colonial governors of Italian Somaliland",
+   "confidence": "parsed-list",
+   "polity_id": "af-italian-somaliland"
+  }
+ ]
 }

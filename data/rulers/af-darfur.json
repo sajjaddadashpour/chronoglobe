@@ -4,5 +4,50 @@
  "label": "Sultanate of Darfur",
  "start": 1603,
  "end": 1916,
- "records": []
+ "records": [
+  {
+   "name": "Sulayman Solong",
+   "title": "Sultan of Darfur",
+   "start": 1603,
+   "end": 1637,
+   "article": "https://en.wikipedia.org/wiki/Sulayman_Solong",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Darfur",
+   "source_name": "Wikipedia: List of sultans of Darfur",
+   "confidence": "parsed-list",
+   "polity_id": "af-darfur"
+  },
+  {
+   "name": "Muhammad Tayrab",
+   "title": "Sultan of Darfur",
+   "start": 1756,
+   "end": 1787,
+   "article": "https://en.wikipedia.org/wiki/Muhammad_Tayrab",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Darfur",
+   "source_name": "Wikipedia: List of sultans of Darfur",
+   "confidence": "parsed-list",
+   "polity_id": "af-darfur"
+  },
+  {
+   "name": "Rudolf Carl von Slatin",
+   "title": "Sultan of Darfur",
+   "start": 1881,
+   "end": 1883,
+   "article": "https://en.wikipedia.org/wiki/Rudolf_Carl_von_Slatin",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Darfur",
+   "source_name": "Wikipedia: List of sultans of Darfur",
+   "confidence": "parsed-list",
+   "polity_id": "af-darfur"
+  },
+  {
+   "name": "Ali Dinar",
+   "title": "Sultan of Darfur",
+   "start": 1898,
+   "end": 1916,
+   "article": "https://en.wikipedia.org/wiki/Ali_Dinar",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_sultans_of_Darfur",
+   "source_name": "Wikipedia: List of sultans of Darfur",
+   "confidence": "parsed-list",
+   "polity_id": "af-darfur"
+  }
+ ]
 }

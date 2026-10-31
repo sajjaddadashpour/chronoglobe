@@ -29,14 +29,21 @@ def parse(page,base=None):
             if isinstance(c,tuple) and c and isinstance(c[0],tuple):return ' '.join(str(x[0]) for x in c if x and x[0])
             return str(c[0]) if isinstance(c,tuple) else str(c)
         H=[hn(c) for c in cols]
-        tcols=[i for i,x in enumerate(H) if TIMEH.search(x) and not SKIPH.search(x)]
-        ncols=[i for i,x in enumerate(H) if NAMEH.search(x) and not SKIPH.search(x) and i not in tcols]
-        if not tcols:continue
+        Hs=[re.sub(r'\([^)]*\)','',x) for x in H]  # 'Name (Birth–Death)' is still a name column
+        tcols=[i for i,x in enumerate(Hs) if TIMEH.search(x) and not SKIPH.search(x)]
+        ncols=[i for i,x in enumerate(Hs) if NAMEH.search(x) and not SKIPH.search(x) and i not in tcols]
+        inname=False
+        if not tcols:  # reign years printed inside the Name cell (e.g. 'Grand Duke Vytenis 1295 – 1316')
+            if not ncols:continue
+            tcols=[ncols[0]];inname=True
         for _,row in df.iterrows():
             cells=[(v if isinstance(v,tuple) else (str(v),None)) for v in row.values]
             name=None;href=None
-            for i in (ncols or [j for j in range(len(cells)) if not SKIPH.search(H[j])]):
+            for i in (ncols or [j for j in range(len(cells)) if not SKIPH.search(Hs[j])]):
                 t,lk=cells[i];t=str(t)
+                if inname and lk and lk.startswith('./') and not re.search(r'File:|cite_note',lk):
+                    name=re.split(r'\d',re.sub(r'\[[^\]]*\]','',t))[0].strip(' ,;–-');href=lk;break
+                t=re.sub(r'\([^)]*\d[^)]*\)','',t) if i in ncols else t  # drop '(c. 1102 – 1172)' life dates from a name cell
                 if lk and lk.startswith('./') and not re.search(r'File:|^\./\d|cite_note',lk) and re.search(r'[a-z]{2}',t) and not years(t):
                     name=re.sub(r'\[[^\]]*\]','',t).strip();href=lk;break
             if not name and ncols:
