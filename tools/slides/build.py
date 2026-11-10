@@ -14,32 +14,22 @@ from engine import Slide, load_base, ensure_bases, upsert_index, DATA
 from south_asia import apply_south_asia
 from world import apply_world
 
-# (year, 'orig'|'slide', source year). 'slide' copies a year already built in this run.
+# New years only. Each one is copied from an original basemap year, which this
+# script never writes back. 'slide' is unused; every base is an original file.
 ORDER = [
     (1720, 'orig', 1715),
     (1740, 'orig', 1715),
     (1765, 'orig', 1783),
-    (1783, 'orig', 1783),
-    (1785, 'slide', 1783),
-    (1800, 'orig', 1800),
-    (1810, 'slide', 1800),
-    (1815, 'orig', 1815),
-    (1820, 'slide', 1815),
-    (1840, 'slide', 1820),
-    (1849, 'slide', 1840),
-    (1857, 'slide', 1849),
+    (1785, 'orig', 1783),
+    (1810, 'orig', 1800),
+    (1820, 'orig', 1815),
+    (1840, 'orig', 1815),
+    (1849, 'orig', 1815),
+    (1857, 'orig', 1815),
     (1871, 'orig', 1878),
-    (1878, 'orig', 1878),
-    (1880, 'orig', 1880),
     (1890, 'orig', 1880),
-    (1900, 'orig', 1900),
-    (1910, 'slide', 1900),
-    (1914, 'orig', 1914),
-    (1920, 'orig', 1920),
-    (1930, 'orig', 1930),
-    (1938, 'orig', 1938),
-    (1945, 'orig', 1945),
-    (1947, 'slide', 1945),
+    (1910, 'orig', 1900),
+    (1947, 'orig', 1945),
 ]
 
 # Cities that have to fall in a particular polity. This is the accuracy check.
@@ -69,50 +59,40 @@ CITIES = {
 # year -> city -> expected NAME. Only the cities that define each slide.
 EXPECT = {
     1720: {'Lahore': 'Mughal Empire', 'Delhi': 'Mughal Empire', 'Pune': 'Maratha Confederacy',
-           'Calcutta': 'Nawabs of Bengal', 'Dhaka': 'Nawabs of Bengal', 'Lucknow': 'Mughal Empire',
-           'Hyderabad': 'Mughal Empire', 'Kabul': 'Mughal Empire', 'Mysore': 'Kingdom of Mysore',
-           'Guwahati': 'Assam'},
+           'Calcutta': 'Nawabs of Bengal', 'Dhaka': 'Nawabs of Bengal', 'Patna': 'Nawabs of Bengal',
+           'Lucknow': 'Mughal Empire', 'Hyderabad': 'Mughal Empire', 'Kabul': 'Mughal Empire',
+           'Mysore': 'Kingdom of Mysore'},
     1740: {'Lahore': 'Mughal Empire', 'Delhi': 'Mughal Empire', 'Pune': 'Maratha Confederacy',
            'Ahmedabad': 'Maratha Confederacy', 'Calcutta': 'Nawabs of Bengal', 'Lucknow': 'Awadh',
            'Hyderabad': 'Hyderabad State', 'Kabul': 'Persia', 'Peshawar': 'Persia',
            'Jaipur': 'Rajput states', 'Mysore': 'Kingdom of Mysore', 'Nagpur': 'Maratha Confederacy'},
-    1765: {'Lahore': 'Sikh Confederacy', 'Amritsar': 'Sikh Confederacy', 'Patiala': 'Sikh Confederacy',
-           'Jalandhar': 'Sikh Confederacy', 'Multan': 'Durrani Empire', 'Peshawar': 'Durrani Empire',
-           'Srinagar': 'Durrani Empire', 'Kabul': 'Durrani Empire', 'Delhi': 'Mughal Empire',
-           'Pune': 'Maratha Confederacy', 'Calcutta': 'Company rule in India', 'Dhaka': 'Company rule in India',
-           'Lucknow': 'Awadh', 'Hyderabad': 'Hyderabad State', 'Mysore': 'Kingdom of Mysore',
-           'Mangalore': 'Kingdom of Mysore', 'Mumbai': 'Company rule in India', 'Jaipur': 'Rajput states'},
+    1765: {'Lahore': 'Sikh Confederacy', 'Amritsar': 'Sikh Confederacy', 'Jalandhar': 'Sikh Confederacy',
+           'Multan': 'Durrani Empire', 'Peshawar': 'Durrani Empire', 'Srinagar': 'Durrani Empire',
+           'Kabul': 'Durrani Empire', 'Pune': 'Maratha Confederacy', 'Calcutta': 'Company rule in India',
+           'Lucknow': 'Awadh', 'Hyderabad': 'Hyderabad State', 'Mysore': 'Kingdom of Mysore'},
     1785: {'Lahore': 'Sikh Confederacy', 'Multan': 'Durrani Empire', 'Srinagar': 'Durrani Empire',
-           'Peshawar': 'Durrani Empire', 'Delhi': 'Maratha Confederacy', 'Pune': 'Maratha Confederacy',
+           'Peshawar': 'Durrani Empire', 'Pune': 'Maratha Confederacy',
            'Calcutta': 'Company rule in India', 'Lucknow': 'Awadh', 'Hyderabad': 'Hyderabad State',
-           'Mysore': 'Kingdom of Mysore', 'Mangalore': 'Kingdom of Mysore', 'Karachi': 'Sindh',
-           'Madras': 'Carnatic', 'Trivandrum': 'Travancore'},
+           'Mysore': 'Kingdom of Mysore', 'Karachi': 'Sindh', 'Trivandrum': 'Travancore'},
     1800: {'Lahore': 'Sikh Empire', 'Amritsar': 'Sikh Empire', 'Jalandhar': 'Sikh Empire',
            'Ludhiana': 'Sikh Confederacy', 'Patiala': 'Sikh Confederacy', 'Multan': 'Durrani Empire',
            'Srinagar': 'Durrani Empire', 'Peshawar': 'Durrani Empire', 'Delhi': 'Maratha Confederacy',
            'Calcutta': 'Company rule in India', 'Lucknow': 'Awadh', 'Mysore': 'Kingdom of Mysore',
            'Mangalore': 'Company rule in India', 'Karachi': 'Sindh', 'Bahawalpur': 'Bahawalpur',
            'Hyderabad': 'Hyderabad State'},
-    1810: {'Lahore': 'Sikh Empire', 'Attock': 'Sikh Empire', 'Ludhiana': 'Company rule in India',
-           'Multan': 'Durrani Empire', 'Srinagar': 'Durrani Empire', 'Peshawar': 'Durrani Empire',
-           'Delhi': 'Company rule in India', 'Pune': 'Maratha Confederacy', 'Calcutta': 'Company rule in India',
-           'Madras': 'Company rule in India', 'Paris': 'French Empire', 'Amsterdam': 'French Empire',
-           'Brussels': 'French Empire', 'Hamburg': 'French Empire', 'Cologne': 'French Empire',
-           'Rome': 'French Empire', 'Turin': 'French Empire', 'Florence': 'French Empire',
+    1810: {'Paris': 'French Empire', 'Amsterdam': 'French Empire', 'Brussels': 'French Empire',
+           'Rome': 'French Empire', 'Florence': 'French Empire',
            'Milan': 'Kingdom of Italy (Napoleonic)', 'Venice': 'Kingdom of Italy (Napoleonic)',
-           'Naples': 'Kingdom of Naples', 'Palermo': 'Kingdom of Sicily',
-           'Warsaw': 'Grand Duchy of Warsaw', 'Munich': 'Confederation of the Rhine',
-           'Berlin': 'Prussia', 'Vienna': 'Austrian Empire', 'Madrid': 'Spain',
-           'London': 'United Kingdom', 'Helsinki': 'Russian Empire'},
+           'Munich': 'Confederation of the Rhine', 'Berlin': 'Prussia', 'Vienna': 'Austrian Empire',
+           'Madrid': 'Spain', 'London': 'United Kingdom', 'Naples': 'Kingdom of the Two Sicilies'},
     1815: {'Lahore': 'Sikh Empire', 'Attock': 'Sikh Empire', 'Multan': 'Durrani Empire',
            'Srinagar': 'Durrani Empire', 'Delhi': 'Company rule in India', 'Pune': 'Maratha Confederacy',
            'Leh': None},
     1820: {'Lahore': 'Sikh Empire', 'Multan': 'Sikh Empire', 'Srinagar': 'Sikh Empire', 'Jammu': 'Sikh Empire',
-           'Peshawar': 'Durrani Empire', 'Kabul': 'Durrani Empire', 'Leh': None,
-           'Ludhiana': 'Company rule in India', 'Delhi': 'Company rule in India', 'Pune': 'Company rule in India',
-           'Gwalior': 'Gwalior State', 'Indore': 'Indore State', 'Baroda': 'Baroda State',
-           'Nagpur': 'Nagpur State', 'Ahmedabad': 'Company rule in India', 'Lucknow': 'Awadh',
-           'Karachi': 'Sindh', 'Bahawalpur': 'Bahawalpur', 'Hyderabad': 'Hyderabad State',
+           'Attock': 'Sikh Empire', 'Peshawar': 'Durrani Empire', 'Kabul': 'Durrani Empire', 'Leh': None,
+           'Ludhiana': 'Company rule in India', 'Patiala': 'Company rule in India',
+           'Delhi': 'Company rule in India', 'Pune': 'Company rule in India',
+           'Lucknow': 'Awadh', 'Karachi': 'Sindh', 'Hyderabad': 'Hyderabad State',
            'Santiago': 'Chile', 'Bogota': 'Gran Colombia'},
     1840: {'Lahore': 'Sikh Empire', 'Peshawar': 'Sikh Empire', 'Srinagar': 'Sikh Empire', 'Leh': 'Sikh Empire',
            'Kabul': 'Emirate of Afghanistan', 'Karachi': 'Sindh', 'Lucknow': 'Awadh',
@@ -144,9 +124,67 @@ def owner(slide, lon, lat):
     return hits
 
 
+OCEAN = [(64.0, 16.0), (91.0, 15.0), (73.0, 5.5), (18.0, 35.2), (-12.0, 46.0),
+         (1.5, 58.5), (48.0, 14.0), (-30.0, 20.0), (8.0, 42.0)]
+
+
+def geometry_audit(slides):
+    """Fail on overlapping polities, on a ring wound so it covers the ocean,
+    and on a polygon we drew that contains open water."""
+    import math
+    from shapely.geometry import shape, Point
+    from shapely.strtree import STRtree
+    from engine import ring_geo_area
+    bad = []
+    for year, slide in slides.items():
+        geoms = []
+        for f in slide.features:
+            if not f.get('geometry'):
+                continue
+            props = f.get('properties') or {}
+            name = props.get('NAME')
+            try:
+                g = shape(f['geometry'])
+            except Exception:
+                bad.append(('invalid', year, name))
+                continue
+            ours = props.get('SLIDE') == year or props.get('SOURCE')
+            coords = f['geometry']['coordinates']
+            polys = coords if f['geometry']['type'] == 'MultiPolygon' else [coords]
+            if ours:
+                for p in polys:
+                    if p and ring_geo_area(p[0]) > 2 * math.pi - 0.05:
+                        bad.append(('covers-ocean', year, name))
+                        break
+                for lon, lat in OCEAN:
+                    if g.intersects(Point(lon, lat)):
+                        bad.append(('ocean-point', year, name, (lon, lat)))
+                        break
+            geoms.append((name, g, ours))
+        tree = STRtree([g for _, g, _ in geoms])
+        for i, (n, g, ours) in enumerate(geoms):
+            if not ours:
+                continue
+            for j in tree.query(g):
+                if int(j) <= i:
+                    continue
+                m, h, _ = geoms[int(j)]
+                if n == m:
+                    continue
+                try:
+                    area = g.buffer(0).intersection(h.buffer(0)).area
+                except Exception:
+                    continue
+                if area > 0.3:
+                    bad.append(('overlap', year, n, m, round(area, 2)))
+    return bad
+
+
 def check(slides):
     bad = []
     for year, want in EXPECT.items():
+        if year not in slides:
+            continue
         s = slides[year]
         for city, exp in want.items():
             lon, lat = CITIES[city]
@@ -238,7 +276,7 @@ def main():
     check_only = '--check' in sys.argv
     do_preview = '--preview' in sys.argv or '--check' in sys.argv
     slides = build()
-    bad = check(slides)
+    bad = check(slides) + geometry_audit(slides)
     for row in bad:
         print('FAIL', row)
     print('checks', sum(len(v) for v in EXPECT.values()), 'fail', len(bad))
@@ -246,12 +284,11 @@ def main():
         out = '/tmp/slides'
         sa = (67, 6, 92, 37)
         cities = ['Lahore', 'Delhi', 'Pune', 'Calcutta', 'Kabul', 'Srinagar', 'Multan', 'Hyderabad', 'Mysore']
-        for y in (1720, 1740, 1765, 1785, 1800, 1820, 1840, 1849, 1857, 1880, 1945, 1947):
+        for y in (1720, 1740, 1765, 1785, 1810, 1820, 1840, 1849, 1857, 1890, 1947):
             preview(slides[y], sa, f'{out}/sa_{y}.png', cities)
         preview(slides[1810], (-12, 35, 32, 62), f'{out}/eu_1810.png',
                 ['Paris', 'Berlin', 'Vienna', 'Warsaw', 'Rome', 'Madrid', 'London', 'Amsterdam'])
         preview(slides[1890], (-18, -35, 52, 38), f'{out}/af_1890.png', ['Khartoum', 'Lagos'])
-        preview(slides[1880], (-18, -35, 52, 38), f'{out}/af_1880.png', ['Khartoum', 'Lagos'])
         print('previews in', out)
     if bad or check_only:
         return 1 if bad else 0

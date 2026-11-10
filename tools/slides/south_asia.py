@@ -1,244 +1,219 @@
-"""South Asia partitions, 1720–1947.
+"""South Asia by cutting the basemap's own polygons.
 
-Rings are approximate (BORDERPRECISION 1): they follow the frontiers described
-in the cited Wikipedia articles and are clipped to the basemap coastline.
-Where two claims overlap, the earlier one wins, so small states are listed first.
+A new polity is a slice of a polygon the historical basemap already drew.
+Rivers (Natural Earth) and two short mountain lines do the cutting, so the
+coast and the uncut borders stay as they were. Nothing here is a hand-drawn hull.
 """
-import json, os
+import os, json
+from shapely.geometry import shape
 from shapely.ops import unary_union
-from engine import W, poly, unite, geom_of, BASE
-
-# --- rings (lon, lat). Clockwise or not does not matter; shapely closes them. ---
-
-MYSORE_SMALL = [(75.6,13.6),(76.7,13.9),(77.7,13.5),(77.9,12.3),(77.2,11.6),(76.1,11.6),(75.5,12.2),(75.4,13.0)]
-MYSORE_TIPU = [(74.5,14.8),(75.6,15.2),(77.0,14.9),(78.4,13.6),(78.5,11.8),(78.1,10.5),(77.0,10.5),(76.2,11.0),(75.2,11.5),(74.6,12.4),(74.4,13.6)]
-HYDERABAD = [(74.9,19.9),(76.6,20.5),(78.8,20.1),(81.1,19.0),(81.0,16.8),(80.0,15.7),(78.0,15.6),(76.6,16.3),(75.4,17.4),(74.7,18.8)]
-AWADH_FULL = [(79.5,28.2),(81.2,28.5),(83.8,27.3),(84.2,25.8),(82.6,24.9),(80.4,25.2),(79.2,26.4),(79.2,27.4)]
-AWADH_LATE = [(79.8,28.2),(81.3,28.3),(83.3,27.5),(83.0,26.3),(81.6,25.9),(80.0,25.9),(79.5,26.8)]
-BENGAL = [(84.0,25.5),(86.0,26.6),(88.4,26.4),(90.0,26.0),(92.2,24.6),(92.3,22.0),(90.6,21.3),(88.6,21.4),(86.8,21.5),(85.4,20.2),(84.4,21.8),(83.6,24.2)]
-RAJPUT = [(69.6,28.0),(72.4,29.3),(75.4,29.0),(77.0,27.9),(77.0,26.2),(75.6,24.2),(73.2,23.5),(71.0,23.8),(69.4,24.6),(69.0,26.6)]
-MARATHA_1720 = [(72.7,20.4),(74.8,20.6),(75.4,18.4),(74.8,16.0),(73.2,15.8),(73.0,17.4),(72.6,19.0)]
-MARATHA_1740 = [(68.8,24.0),(72.6,24.6),(75.2,23.6),(77.4,22.4),(80.4,21.6),(79.6,19.4),(75.4,16.0),(73.2,15.6),(72.4,18.2),(70.6,20.6),(69.2,22.2)]
-MARATHA_1785 = [(68.8,24.2),(73.0,24.8),(76.4,25.2),(77.6,28.8),(78.8,29.0),(79.2,27.2),(80.2,25.2),(80.8,21.4),(79.2,19.2),(75.2,16.0),(73.0,15.6),(72.2,18.6),(70.4,21.0),(69.0,22.4)]
-MARATHA_1810 = [(69.0,23.6),(73.2,24.0),(76.6,23.4),(78.4,22.2),(80.6,21.2),(79.4,19.0),(75.2,16.0),(73.0,15.8),(72.4,18.4),(70.4,20.8),(69.2,22.2)]
-# Sikh frontiers. The southeast edge is the Sutlej after the 1809 Treaty of Amritsar.
-SIKH_MISL = [(72.2,33.2),(74.4,33.4),(75.8,32.7),(77.2,32.0),(77.5,30.5),(76.4,29.5),(74.8,29.4),(73.0,30.0),(71.8,31.0),(71.8,32.4)]
-SIKH_CIS = [(74.6,30.75),(76.4,31.15),(77.6,30.5),(77.4,29.3),(75.6,29.4),(74.4,30.15)]
-SIKH_1800 = [(72.4,33.0),(74.4,33.2),(75.8,32.3),(76.8,31.7),(76.4,31.12),(75.5,30.95),(74.5,30.85),(73.6,30.6),(72.6,31.2),(72.2,32.4)]
-SIKH_1815 = [(72.15,33.95),(73.6,33.7),(75.4,32.7),(76.8,31.7),(76.3,31.12),(75.4,30.95),(74.4,30.75),(73.2,30.7),(71.8,31.4),(71.6,32.6),(71.9,33.5)]
-SIKH_1820 = [(72.3,34.3),(73.8,34.9),(75.2,34.6),(76.2,33.6),(77.0,32.4),(76.4,31.12),(75.4,30.95),(74.4,30.6),(73.2,29.9),(71.6,29.45),(70.7,30.2),(70.8,32.0),(71.5,33.3),(72.0,33.9)]
-SIKH_1840 = [(71.05,34.4),(71.8,35.4),(74.0,36.0),(76.4,35.2),(78.6,34.8),(79.2,33.8),(77.6,32.5),(76.5,31.15),(75.4,30.95),(74.2,30.4),(72.6,29.5),(70.6,29.5),(70.3,31.4),(70.6,33.2),(70.9,34.1)]
-KASHMIR_VALLEY = [(73.3,34.9),(74.8,35.3),(76.0,34.6),(76.2,33.6),(75.2,32.9),(74.0,33.0),(73.2,33.8)]
-KASHMIR = [(73.2,35.9),(75.6,36.1),(78.2,35.3),(79.4,34.6),(79.0,33.2),(77.2,32.5),(75.4,32.4),(73.8,32.9),(73.0,34.4)]
-PESHAWAR = [(70.9,34.5),(72.3,34.5),(72.4,33.7),(71.4,33.5),(70.6,33.6),(70.7,34.1)]
-MULTAN = [(70.4,30.9),(72.2,31.0),(72.6,29.7),(71.2,29.5),(70.3,29.9)]
-SINDH = [(66.6,26.4),(68.6,28.3),(70.4,28.5),(70.8,26.6),(69.2,23.7),(67.0,23.6),(66.4,24.8)]
-BAHAWALPUR = [(70.2,29.3),(72.2,29.55),(73.5,29.5),(73.6,28.0),(71.4,27.7),(70.0,28.2)]
-# Afghanistan and Balochistan, stopping west of Peshawar. The Peshawar ring is added only while the Durranis held it.
-AFGHAN = [(63.6,37.2),(71.15,36.8),(71.2,34.7),(70.85,34.2),(70.4,33.0),(69.8,31.0),(69.4,29.0),(67.2,25.0),(63.6,25.0)]
-GWALIOR = [(76.6,26.7),(78.8,26.9),(79.2,25.4),(78.2,24.5),(76.8,24.8),(76.2,25.8)]
-INDORE = [(74.4,23.8),(76.6,23.9),(76.9,22.2),(75.6,21.5),(74.2,21.8),(74.0,22.9)]
-BARODA = [(71.8,22.8),(73.6,23.3),(74.0,21.7),(73.0,21.5),(72.2,21.7),(71.6,22.2)]
-NAGPUR = [(77.4,22.3),(80.4,22.5),(80.8,20.4),(78.8,19.7),(77.2,20.4),(77.0,21.4)]
-TRAVANCORE = [(76.2,10.1),(77.3,9.9),(77.6,8.6),(77.0,8.1),(76.1,8.2),(75.9,9.2)]
-COCHIN = [(76.05,10.25),(76.55,10.25),(76.65,9.65),(76.15,9.55),(76.0,9.9)]
-CARNATIC = [(78.4,13.7),(80.5,13.9),(80.3,11.0),(79.0,10.2),(77.9,11.4),(78.0,12.8)]
-BOMBAY = [(72.5,19.45),(73.05,19.5),(73.15,18.85),(72.75,18.75),(72.45,19.05)]
-KANARA = [(74.4,14.4),(75.5,14.5),(75.7,12.2),(74.9,11.6),(74.3,12.4)]
-CIS = [(74.3,30.85),(76.6,31.2),(77.8,30.5),(77.5,29.2),(75.0,29.3),(74.2,30.15)]
-CIRCARS = [(83.6,19.4),(85.8,19.6),(87.0,20.4),(85.4,17.0),(83.6,16.2),(81.6,16.6),(82.4,18.0)]
-BENARES = [(82.2,26.2),(84.0,26.0),(84.0,24.8),(82.6,24.6),(81.6,25.2)]
-DOAB = [(76.6,29.7),(78.6,29.9),(79.4,28.2),(78.6,26.8),(77.2,26.8),(76.4,28.0)]
-ASSAM = [(90.2,27.4),(93.6,27.6),(94.0,25.6),(92.6,24.4),(91.2,25.0),(90.4,26.2)]
-DELHI_RUMP = [(76.6,29.3),(78.4,29.5),(78.6,28.0),(77.2,27.2),(76.2,27.8),(76.2,28.6)]
-
-SA_BOX = (63.5, 6.0, 92.6, 37.3)
+from engine import W, BASE, as_polys, make_valid
+from cut import river, part_with, part_without, CREST, HILLS, BENGAL_EDGE
 
 
-def _protect(year):
-    keys = ['tibet', 'nepal', 'bhutan', 'ceylon', 'sri lanka', 'kandy', 'sikkim',
-            'pondicherry', 'goa', 'portuguese', 'khanate', 'khiva', 'bukhara', 'bokhara',
-            'qing', 'manchu', 'china', 'xinjiang']
-    if year < 1784:
-        keys.append('arakan')
-    # 1947 repartitions the Raj but must not redraw Afghanistan, which was already set.
-    if year >= 1947:
-        keys += ['afghanistan', 'durrani', 'emirate', 'persia', 'iran']
-
-    def fn(f):
-        n = ((f.get('properties') or {}).get('NAME') or '').lower()
-        if any(k in n for k in keys):
-            return True
-        return False
-    return fn
+def _base_geom(year, name):
+    g = json.load(open(os.path.join(BASE, f'world_{year}.geojson')))
+    parts = [make_valid(shape(f['geometry'])) for f in g['features']
+             if f.get('geometry') and (f.get('properties') or {}).get('NAME') == name]
+    return unary_union(parts) if parts else None
 
 
-def _add(claims, name, rings, source, extra=None):
-    g = unite([poly(r) if not hasattr(r, 'geom_type') else r for r in rings])
-    if g is None:
+def _stamp(slide, donor, parents, new_name, source):
+    """Lay a polygon from another basemap year onto parents. The outline is the
+    donor's, clipped to land the parents actually hold."""
+    if donor is None:
         return
-    claims.append({'name': name, 'geom': g, 'source': source, 'extra': extra or {}})
+    slide.give(parents, donor, new_name, source)
 
 
-def claims_for(year):
-    """Return (claims, leftover_name, leftover_source) for one snapshot year."""
-    C = []
-    A = lambda n, rings, art, extra=None: _add(C, n, rings if isinstance(rings, list) and rings and isinstance(rings[0], tuple) else rings, W + art, extra)
-    # _add expects a list of rings. A single ring is a list of pairs, so detect that.
-    def add(name, rings, article, extra=None):
-        if rings and isinstance(rings[0], tuple):
-            rings = [rings]
-        _add(C, name, rings, W + article, extra)
+def _punjab(maratha, include_peshawar, include_ladakh):
+    """North of the Sutlej and (usually) east of the Indus, from the Maratha or
+    Mughal blob. The Sutlej and the Indus are the Natural Earth centerlines."""
+    north = part_with(maratha, river('Sutlej'), (74.36, 31.52))  # Lahore
+    if north is None:
+        return None, None, None
+    east = part_with(north, river('Indus'), (74.36, 31.52))
+    west = part_without(north, river('Indus'), (74.36, 31.52))  # Peshawar
+    if east is None:
+        return None, west, None
+    plains = part_without(east, CREST, (77.58, 34.16))  # drop Leh
+    ladakh = part_with(east, CREST, (77.58, 34.16))
+    body = east if include_ladakh else plains
+    if include_peshawar and west is not None and body is not None:
+        body = unary_union([body, west])
+        west = None
+    return body, west, ladakh
 
-    # small states first
-    if 1720 <= year <= 1946:
-        add('Travancore', TRAVANCORE, 'Kingdom_of_Travancore')
-        add('Cochin', COCHIN, 'Kingdom_of_Cochin')
-    if year < 1826:
-        add('Assam', ASSAM, 'Ahom_kingdom')
-    if 1765 <= year <= 1946:
-        add('Bahawalpur', BAHAWALPUR, 'Bahawalpur_(princely_state)')
-    if 1740 <= year <= 1842 and year != 1765:
-        add('Sindh', SINDH, 'History_of_Sindh')
-    if 1740 <= year <= 1946:
-        add('Rajput states', RAJPUT, 'Rajputana')
-    if 1740 <= year <= 1946:
-        add('Hyderabad State', HYDERABAD, 'Hyderabad_State')
-    # Mysore
-    if year >= 1761 and year < 1799:
-        add('Kingdom of Mysore', MYSORE_TIPU, 'Kingdom_of_Mysore')
-    elif 1720 <= year <= 1946:
-        add('Kingdom of Mysore', MYSORE_SMALL, 'Kingdom_of_Mysore')
-    # Awadh until annexation, Feb 1856
-    if 1740 <= year <= 1855:
-        add('Awadh', AWADH_LATE if year >= 1775 else AWADH_FULL, 'Oudh_State')
-    # successor states of the confederacy after 1818; before that they are inside it
-    if year >= 1818:
-        add('Gwalior State', GWALIOR, 'Gwalior_State')
-        add('Indore State', INDORE, 'Indore_State')
-        add('Baroda State', BARODA, 'Baroda_State')
-    if 1818 <= year < 1854:
-        add('Nagpur State', NAGPUR, 'Nagpur_kingdom')
-    if year >= 1846 and year < 1947:
-        add('Jammu and Kashmir', KASHMIR, 'Jammu_and_Kashmir_(princely_state)')
-    # Carnatic until the Company assumed it in 1801
-    if 1720 <= year <= 1800:
-        add('Carnatic', CARNATIC, 'Carnatic_Sultanate')
-    # Independent nawabs until the 1765 diwani
-    if 1720 <= year < 1757:
-        add('Nawabs of Bengal', BENGAL, 'Nawabs_of_Bengal')
 
-    # Sikh polities. 1800 shows both: Ranjit's kingdom and the remaining cis-Sutlej misls.
-    if 1765 <= year <= 1799:
-        add('Sikh Confederacy', SIKH_MISL, 'Sikh_Confederacy')
-    elif year == 1800:
-        add('Sikh Empire', SIKH_1800, 'Sikh_Empire')
-        add('Sikh Confederacy', SIKH_CIS, 'Sikh_Confederacy')
-    elif year in (1810, 1815):
-        add('Sikh Empire', SIKH_1815, 'Sikh_Empire')
-    elif year == 1820:
-        add('Sikh Empire', SIKH_1820, 'Sikh_Empire')
-    elif year == 1840:
-        add('Sikh Empire', SIKH_1840, 'Sikh_Empire')
-
-    # Afghanistan / Durrani / Persia, after the Sikh claim so the Sutlej and Indus edges stick
-    afghan = [AFGHAN]
-    if year == 1740:
-        afghan.append(PESHAWAR)
-        add('Persia', afghan, 'Afsharid_dynasty')
-    elif 1747 <= year <= 1820:
-        if year < 1818:
-            afghan.append(MULTAN)
-        if year < 1819:
-            afghan.append(KASHMIR_VALLEY)
-        if year < 1834:
-            afghan.append(PESHAWAR)
-        if year == 1765:
-            afghan.append(SINDH)
-        add('Durrani Empire', afghan, 'Durrani_Empire')
-    elif 1826 <= year < 1926:
-        add('Emirate of Afghanistan', AFGHAN, 'Emirate_of_Afghanistan')
-    elif year >= 1926:
-        add('Afghanistan', AFGHAN, 'Kingdom_of_Afghanistan')
-
-    # Company lands before the Maratha claim, so a coastal presidency is not swallowed.
-    company = []
-    if 1757 <= year < 1858:
-        company.append(BENGAL)
-        company.append(BOMBAY)
-    if 1766 <= year < 1858:
-        company.append(CIRCARS)
-    if 1775 <= year < 1858:
-        company.append(BENARES)
-    if 1799 <= year < 1858:
-        company.append(KANARA)
-    if 1803 <= year < 1858:
-        company.append(DOAB)
-    if 1801 <= year < 1858:
-        company.append(CARNATIC)
-    if 1809 <= year < 1858:
-        company.append(CIS)
-    if company and year < 1818:
-        add('Company rule in India', company, 'Company_rule_in_India')
-
-    # Maratha Confederacy before it was broken up in 1818
-    if year == 1720:
-        add('Maratha Confederacy', MARATHA_1720, 'Maratha_Confederacy')
-    elif year == 1740:
-        add('Maratha Confederacy', MARATHA_1740, 'Maratha_Confederacy')
-    elif year in (1765,):
-        add('Maratha Confederacy', MARATHA_1740, 'Maratha_Confederacy')
-        add('Mughal Empire', DELHI_RUMP, 'Mughal_Empire')
-    elif year in (1783, 1785, 1800):
-        add('Maratha Confederacy', MARATHA_1785, 'Maratha_Confederacy')
-    elif year in (1810, 1815):
-        add('Maratha Confederacy', MARATHA_1810, 'Maratha_Confederacy')
-
-    if year >= 1858:
-        left, art = 'British Raj', 'British_Raj'
-    elif year >= 1818:
-        left, art = 'Company rule in India', 'Company_rule_in_India'
-    elif year in (1783, 1785, 1800, 1810, 1815):
-        left, art = 'Maratha Confederacy', 'Maratha_Confederacy'
+def from_1815(slide, year):
+    """1820, 1840, 1849, 1857. The 1815 Maratha polygon swallowed the Punjab;
+    the Sutlej and the Indus give it back."""
+    src = W + 'Sikh_Empire'
+    mar = slide.named('Maratha Confederacy')
+    if mar is None:
+        return
+    include_peshawar = year == 1840
+    include_ladakh = year == 1840
+    body, peshawar, ladakh = _punjab(mar, include_peshawar, include_ladakh)
+    kashmir = None
+    if year in (1849, 1857) and body is not None:
+        # 1846: the hills become Jammu and Kashmir; the plains are annexed in 1849.
+        kashmir = part_with(body, HILLS, (74.8, 34.08))
+        plains = part_without(body, HILLS, (74.8, 34.08))
+        if kashmir is not None and ladakh is not None:
+            kashmir = unary_union([kashmir, ladakh])
+        elif ladakh is not None:
+            kashmir = ladakh
+        body = plains
+    if year in (1820, 1840) and body is not None:
+        slide.give(['Maratha Confederacy'], body, 'Sikh Empire', src)
+    elif year in (1849, 1857) and body is not None:
+        slide.give(['Maratha Confederacy'], body, 'British East India Company', W + 'Second_Anglo-Sikh_War')
+    if kashmir is not None:
+        slide.give(['Maratha Confederacy'], kashmir, 'Jammu and Kashmir', W + 'Jammu_and_Kashmir_(princely_state)')
+    if peshawar is not None:
+        who = 'Durrani Empire' if year == 1820 else 'British East India Company'
+        art = 'Durrani_Empire' if year == 1820 else 'Second_Anglo-Sikh_War'
+        slide.give(['Maratha Confederacy'], peshawar, who, W + art)
+    if ladakh is not None and year == 1820:
+        slide.give(['Maratha Confederacy'], ladakh, 'Durrani Empire', W + 'Durrani_Empire')
+    # Princely shapes taken from earlier basemap years, not redrawn.
+    for donor_year, donor_name, new_name, art in (
+        (1800, "Nizam's Dominions", 'Hyderabad State', 'Hyderabad_State'),
+        (1800, 'Rajputs', 'Rajput states', 'Rajputana'),
+        (1800, 'Bahawalpur', 'Bahawalpur', 'Bahawalpur_(princely_state)'),
+        (1800, 'Sindh', 'Sindh', 'History_of_Sindh'),
+    ):
+        if new_name == 'Sindh' and year >= 1843:
+            continue  # annexed 1843
+        _stamp(slide, _base_geom(donor_year, donor_name), ['Maratha Confederacy'], new_name, W + art)
+    if year >= 1856:
+        slide.absorb(['Oudh'], 'British East India Company', W + 'Indian_Rebellion_of_1857')
+    slide.absorb(['Maratha Confederacy', 'British East India Company'], 'Company rule in India', W + 'Company_rule_in_India')
+    slide.rename('Mysore (Indian princely state)', 'Kingdom of Mysore', W + 'Kingdom_of_Mysore')
+    slide.rename('Oudh', 'Awadh', W + 'Oudh_State')
+    if year <= 1820:
+        slide.rename('Afghanistan', 'Durrani Empire', W + 'Durrani_Empire')
     else:
-        left, art = 'Mughal Empire', 'Mughal_Empire'
-    return C, left, W + art
+        slide.rename('Afghanistan', 'Emirate of Afghanistan', W + 'Emirate_of_Afghanistan')
+
+
+def from_1783(slide, year):
+    """1765 and 1785. The 1783 map is already divided; trim only the Lahore polygon,
+    which the basemap ran out to Peshawar and Ladakh."""
+    lah = slide.named('Lahore')
+    if lah is not None:
+        peshawar = part_with(lah, river('Indus'), (71.52, 34.01))
+        east = part_with(lah, river('Indus'), (74.36, 31.52))
+        if peshawar is not None:
+            slide.give(['Lahore'], peshawar, 'Durrani Empire', W + 'Durrani_Empire')
+        if east is not None:
+            kashmir = part_with(east, HILLS, (74.8, 34.08))
+            plains = part_without(east, HILLS, (74.8, 34.08))
+            if kashmir is not None:
+                slide.give(['Lahore'], kashmir, 'Durrani Empire', W + 'Durrani_Empire')
+            if plains is not None:
+                slide.give(['Lahore'], plains, 'Sikh Confederacy', W + 'Sikh_Confederacy')
+    slide.absorb(['Multan', 'Afghanistan', 'Durrani Empire'], 'Durrani Empire', W + 'Durrani_Empire')
+    slide.rename('Bengal', 'Company rule in India', W + 'Company_rule_in_India')
+    slide.rename('Golconda', 'Hyderabad State', W + 'Hyderabad_State')
+    slide.rename('Oudh', 'Awadh', W + 'Oudh_State')
+    slide.rename('Mysore', 'Kingdom of Mysore', W + 'Kingdom_of_Mysore')
+    slide.rename('Mahratta states', 'Maratha Confederacy', W + 'Maratha_Confederacy')
+    slide.rename('Sind', 'Sindh', W + 'History_of_Sindh')
+    # year is unused beyond the shared 1783 picture; 1785 is the same decade.
+
+
+def from_1715(slide, year):
+    """1720 and 1740. One Mughal polygon. Bengal is cut off along the delta edge;
+    1740 also returns Kabul to Persia along the Indus and stamps Awadh and Hyderabad
+    from the shapes those states already have in the 1783 basemap."""
+    mug = slide.named('Mughal Empire')
+    if mug is None:
+        return
+    bengal = part_with(mug, BENGAL_EDGE, (88.36, 22.57))
+    if bengal is not None:
+        name = 'Nawabs of Bengal' if year < 1757 else 'Company rule in India'
+        art = 'Nawabs_of_Bengal' if year < 1757 else 'Company_rule_in_India'
+        slide.give(['Mughal Empire'], bengal, name, W + art)
+    if year >= 1740:
+        west = part_with(slide.named('Mughal Empire'), river('Indus'), (69.17, 34.53))
+        if west is not None:
+            slide.give(['Mughal Empire'], west, 'Persia', W + 'Afsharid_dynasty')
+        # The 1783 basemap already draws these states. Lay those outlines on.
+        _stamp(slide, _base_geom(1783, 'Maratha Confederacy'), ['Mughal Empire'], 'Maratha', W + 'Maratha_Confederacy')
+        _stamp(slide, _base_geom(1783, 'Oudh'), ['Mughal Empire'], 'Awadh', W + 'Oudh_State')
+        _stamp(slide, _base_geom(1783, 'Golconda'), ['Mughal Empire'], 'Hyderabad State', W + 'Hyderabad_State')
+        _stamp(slide, _base_geom(1783, 'Mysore'), ['Mughal Empire', 'Hindu kingdoms'], 'Kingdom of Mysore', W + 'Kingdom_of_Mysore')
+        _stamp(slide, _base_geom(1800, 'Rajputs'), ['Mughal Empire'], 'Rajput states', W + 'Rajputana')
+    else:
+        _stamp(slide, _base_geom(1783, 'Mysore'), ['Mughal Empire', 'Hindu kingdoms'], 'Kingdom of Mysore', W + 'Kingdom_of_Mysore')
+    slide.rename('Maratha', 'Maratha Confederacy', W + 'Maratha_Confederacy')
+
+
+def from_raj(slide, year):
+    """1871, 1890, 1910. The Raj is one polygon. Princely states are the shapes
+    the basemap already drew for them in 1800, cut back out of the Raj."""
+    parent = 'British Raj'
+    if slide.named(parent) is None:
+        return
+    for donor_year, donor_name, new_name, art in (
+        (1800, "Nizam's Dominions", 'Hyderabad State', 'Hyderabad_State'),
+        (1800, 'Mysore', 'Kingdom of Mysore', 'Kingdom_of_Mysore'),
+        (1800, 'Rajputs', 'Rajput states', 'Rajputana'),
+    ):
+        _stamp(slide, _base_geom(donor_year, donor_name), [parent], new_name, W + art)
+    hills = part_with(slide.named(parent), HILLS, (74.8, 34.08))
+    if hills is not None:
+        slide.give([parent], hills, 'Jammu and Kashmir', W + 'Jammu_and_Kashmir_(princely_state)')
+
+
+def from_1947(slide):
+    """Use the 1960 country outlines (the same basemap family) and cut Hyderabad
+    back out with its 1800 shape. East Bengal is the part of Pakistan east of 87°E."""
+    from shapely.geometry import box as sbox
+    india = _base_geom(1960, 'India')
+    pak = _base_geom(1960, 'Pakistan')
+    bang = _base_geom(1960, 'Bangladesh')
+    if pak is not None and bang is None:
+        bang = pak.intersection(sbox(87.5, 20.5, 93.5, 27.2))
+        pak = pak.difference(sbox(87.5, 20.5, 93.5, 27.2))
+    # Replace the 1945 subcontinent polygons with these outlines.
+    parents = ['India', 'Pakistan', 'Bangladesh', 'British Raj', 'Hyderabad State']
+    land = slide.named(*[n for n in parents if slide.named(n) is not None]) if False else None
+    # Subtract nothing from outside: give() clips each outline to whatever of
+    # these names is actually on this map.
+    present = [n for n in ('India', 'Pakistan', 'Bangladesh', 'British Raj') if slide.named(n) is not None]
+    if india is not None:
+        slide.give(present, india, 'India', W + 'Dominion_of_India')
+    if pak is not None:
+        slide.give(present, pak, 'Pakistan', W + 'Dominion_of_Pakistan')
+    if bang is not None:
+        slide.give(present, bang, 'East Bengal', W + 'East_Bengal')
+    niz = _base_geom(1800, "Nizam's Dominions")
+    if niz is not None:
+        slide.give(['India'], niz, 'Hyderabad State', W + 'Hyderabad_State')
+    hills = part_with(slide.named('India'), HILLS, (74.8, 34.08)) if slide.named('India') is not None else None
+    if hills is not None:
+        slide.give(['India', 'Pakistan'], hills, 'Jammu and Kashmir', W + 'Jammu_and_Kashmir_(princely_state)',
+                   {'DISPUTED': 'India / Pakistan (accession, 1947)'})
 
 
 def apply_south_asia(slide, year):
-    if year == 1947:
-        return apply_partition(slide)
-    if year < 1720 or (year > 1946 and year != 1947):
-        return 0
-    claims, left, src = claims_for(year)
-    return slide.repool(SA_BOX, claims, left, src, _protect(year))
-
-
-def apply_partition(slide):
-    """15 August 1947: India, Pakistan and East Bengal, with Hyderabad still separate
-    and Jammu and Kashmir disputed. Coastlines come from the 1960 basemap, which at
-    this scale matches the Radcliffe line."""
-    path = os.path.join(BASE, 'world_1960.geojson')
-    feats = json.load(open(path))['features']
-    india = geom_of(feats, 'India')
-    pak = geom_of(feats, 'Pakistan')
-    bang = geom_of(feats, 'Bangladesh', 'East Pakistan')
-    if pak is not None and bang is None:
-        from shapely.geometry import box as sbox
-        east_box = sbox(87.5, 20.4, 93.2, 27.0)
-        bang = pak.intersection(east_box)
-        pak = pak.difference(east_box)
-    claims = []
-    def add(name, geom, article, extra=None):
-        if geom is None:
-            return
-        claims.append({'name': name, 'geom': geom, 'source': W + article, 'extra': extra or {'BORDERPRECISION': 2}})
-    add('Hyderabad State', poly(HYDERABAD), 'Hyderabad_State')
-    add('Jammu and Kashmir', poly(KASHMIR), 'Jammu_and_Kashmir_(princely_state)',
-        {'DISPUTED': 'India / Pakistan (accession, 1947)', 'BORDERPRECISION': 1})
-    # The Khyber fringe sits between the protected Afghanistan shape and the 1960 Pakistan outline.
-    add('Pakistan', poly([(70.4,35.0),(72.4,35.1),(72.2,33.6),(70.5,33.7),(70.2,34.3)]), 'Dominion_of_Pakistan')
-    add('East Bengal', bang, 'East_Bengal')
-    add('Pakistan', pak, 'Dominion_of_Pakistan')
-    add('India', india, 'Dominion_of_India')
-    return slide.repool(SA_BOX, claims, 'India', W + 'Dominion_of_India', _protect(1947))
+    if year in (1720, 1740):
+        from_1715(slide, year)
+    elif year in (1765, 1785):
+        from_1783(slide, year)
+    elif year in (1820, 1840, 1849, 1857):
+        from_1815(slide, year)
+    elif year in (1871, 1890, 1910):
+        from_raj(slide, year)
+    elif year == 1947:
+        from_1947(slide)
+    elif year == 1810:
+        # Keep the 1800 basemap shapes. Only the name changes, and only where
+        # the Sikhs' own polygon is the one the basemap drew.
+        slide.rename('Sikhs', 'Sikh Empire', W + 'Sikh_Empire')
+        slide.rename("Nizam's Dominions", 'Hyderabad State', W + 'Hyderabad_State')
+        slide.rename('Mysore', 'Kingdom of Mysore', W + 'Kingdom_of_Mysore')
+        slide.rename('Oudh', 'Awadh', W + 'Oudh_State')

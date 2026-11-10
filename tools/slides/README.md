@@ -2,10 +2,12 @@
 
 `python3 tools/slides/build.py` rebuilds the snapshots and refuses to write them if the city checks fail.
 
-The historical-basemaps years are the base. For each new or patched year the script copies that base, then:
+The historical-basemaps years are the base and are never rewritten. A new year is a copy of the nearest original snapshot. A polity is added by cutting that snapshot's own polygons:
 
-- **South Asia** is dissolved inside a box and reassigned from rings in `south_asia.py`. The first claim that covers a place wins, and what remains goes to the Mughal Empire, the Marathas, Company rule, or the British Raj. Rings are approximate (`BORDERPRECISION` 1) and clipped to the basemap coastline. Each new feature stores a Wikipedia `SOURCE`.
-- **Other regions** are carved, not redrawn: Napoleonic Europe in 1810, Latin American independence, the United States growing west, the scramble for Africa in 1890 and 1900, Outer Manchuria returned to Qing control before 1860, Burma independent until 1885.
+- along a Natural Earth river (the Sutlej and the Indus for the Sikh Empire), or a short mountain line
+- or by laying in another basemap polygon (the 1783 Mysore shape, the 1914 colonial shapes, the 1878 countries)
+
+The coast and every border that was not cut stay as the basemap drew them. Each new feature stores a Wikipedia `SOURCE`. The build refuses to write if two polities overlap by more than a sliver, if a new ring is wound so it would paint the ocean, or if a new polygon contains an open-ocean point.
 
 A fresh run is safe on maps this script already wrote: the same claims produce the same borders. `public/data/detail/slides_base/` is a local cache of the pre-slide files and is gitignored.
 

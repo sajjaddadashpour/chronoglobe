@@ -4,10 +4,9 @@ New shapes are clipped to land already in the snapshot, so coastlines stay the
 basemap's. Every new feature records SOURCE and SLIDE. Re-runnable: bases are
 copied once into public/data/detail/slides_base and never overwritten.
 """
-import os, json, shutil
-from shapely.geometry import shape, mapping, Polygon, MultiPolygon, box, Point
-from shapely.geometry.polygon import orient
-from shapely.ops import unary_union
+import math, os, json, shutil
+from shapely.geometry import shape, mapping, Polygon, MultiPolygon, box, Point, LineString
+from shapely.ops import unary_union, split, linemerge
 from shapely.validation import make_valid
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -48,7 +47,49 @@ def unite(geoms):
     return geoms[0] if len(geoms) == 1 else unary_union(geoms)
 
 
+def ring_geo_area(ring):
+    """Spherical area in steradians, same convention as d3.geoArea for one ring.
+    A ring that traces the long way around the globe returns more than 2π, which
+    globe.gl paints as a wedge covering the ocean."""
+    if not ring or len(ring) < 4:
+        return 0.0
+    rad = math.pi / 180
+    qpi = math.pi / 4
+    tau = 2 * math.pi
+    pts = [(c[0], c[1]) for c in ring]
+    if pts[0] != pts[-1]:
+        pts = pts + [pts[0]]
+    lam = pts[0][0] * rad
+    phi = pts[0][1] * rad / 2 + qpi
+    lam0, cos0, sin0 = lam, math.cos(phi), math.sin(phi)
+    total = 0.0
+    for lon, lat in pts[1:]:  # (lon, lat); a third elevation value is ignored above
+        lam = lon * rad
+        phi = lat * rad / 2 + qpi
+        dlam = lam - lam0
+        sd = 1 if dlam >= 0 else -1
+        ad = sd * dlam
+        cosp, sinp = math.cos(phi), math.sin(phi)
+        k = sin0 * sinp
+        u = cos0 * cosp + k * math.cos(ad)
+        v = k * sd * math.sin(ad)
+        total += math.atan2(v, u)
+        lam0, cos0, sin0 = lam, cosp, sinp
+    if total < 0:
+        total += tau
+    return total
+
+
+def _orient_ring(coords):
+    if ring_geo_area(coords) > 2 * math.pi - 1e-6:
+        return list(coords)[::-1]
+    return list(coords)
+
+
 def as_polys(g, min_area=0.02):
+    """Keep land polygons and wind each ring the way the basemaps do, so the
+    globe paints the country and not the ocean around it. No simplification:
+    the coastline has to survive."""
     if g is None or getattr(g, 'is_empty', True):
         return None
     g = make_valid(g)
@@ -56,19 +97,18 @@ def as_polys(g, min_area=0.02):
     bag = [g] if g.geom_type == 'Polygon' else list(getattr(g, 'geoms', []))
     for p in bag:
         if p.geom_type == 'MultiPolygon':
-            bag.extend(p.geoms)
+            bag.extend(list(p.geoms))
             continue
-        if p.geom_type == 'Polygon' and p.area >= min_area and len(p.exterior.coords) >= 4:
-            parts.append(orient(p, 1.0))
+        if p.geom_type != 'Polygon' or p.area < min_area or len(p.exterior.coords) < 4:
+            continue
+        ext = _orient_ring(list(p.exterior.coords))
+        holes = [_orient_ring(list(h.coords)) for h in p.interiors if len(h.coords) >= 4]
+        parts.append(Polygon(ext, holes))
     return MultiPolygon(parts) if parts else None
 
 
-def clean(g, tol=0.012):
-    g = as_polys(g)
-    if g is None:
-        return None
-    g = g.simplify(tol, preserve_topology=True)
-    return as_polys(make_valid(g), 0.015)
+def clean(g, tol=0):
+    return as_polys(g)
 
 
 def rnd(c):
@@ -237,6 +277,87 @@ class Slide:
             rp = pool.representative_point()
             self.log.append((f'leftover:{leftover}', round(left, 1), round(rp.x, 2), round(rp.y, 2)))
         return left
+
+    def named(self, *names):
+        want = set(names)
+        parts = []
+        for f in self.features:
+            if f.get('geometry') and (f.get('properties') or {}).get('NAME') in want:
+                try:
+                    parts.append(make_valid(shape(f['geometry'])))
+                except Exception:
+                    pass
+        return unite(parts) if parts else None
+
+    def drop_named(self, names):
+        want = set(names)
+        self.features = [f for f in self.features if (f.get('properties') or {}).get('NAME') not in want]
+        self.fc['features'] = self.features
+
+    def subtract_from(self, names, piece):
+        """Cut piece out of every feature with one of these names. Emptied features go away."""
+        if piece is None or piece.is_empty:
+            return
+        piece = make_valid(piece)
+        want = set(names)
+        kept = []
+        for f in self.features:
+            p = f.get('properties') or {}
+            if p.get('NAME') not in want or not f.get('geometry') or p.get('GULF_ISLAND'):
+                kept.append(f)
+                continue
+            try:
+                g = make_valid(shape(f['geometry']))
+            except Exception:
+                kept.append(f)
+                continue
+            if g.is_empty or not g.intersects(piece):
+                kept.append(f)
+                continue
+            rest = as_polys(g.difference(piece), 0.03)
+            if rest is None:
+                continue
+            f = json.loads(json.dumps(f))
+            gi = rest.__geo_interface__
+            f['geometry'] = {'type': gi['type'], 'coordinates': rnd(gi['coordinates'])}
+            p2 = f.setdefault('properties', {})
+            p2['SLIDE'] = self.year
+            kept.append(f)
+        self.features = kept
+        self.fc['features'] = kept
+
+    def give(self, names, piece, new_name, source, extra=None):
+        """Move the part of `names` that lies in `piece` over to `new_name`."""
+        if piece is None:
+            return 0
+        land = self.named(*names) if names else None
+        if land is None:
+            return 0
+        chunk = as_polys(make_valid(piece).intersection(land), 0.05)
+        if chunk is None:
+            return 0
+        self.subtract_from(names, chunk)
+        return self._add(chunk, new_name, source, extra)
+
+    def absorb(self, names, new_name, source, extra=None):
+        """Merge whole existing polygons (their own coastlines) under one name."""
+        geoms = []
+        kept = []
+        want = set(names)
+        for f in self.features:
+            p = f.get('properties') or {}
+            if p.get('NAME') in want and f.get('geometry') and not p.get('GULF_ISLAND'):
+                try:
+                    geoms.append(make_valid(shape(f['geometry'])))
+                except Exception:
+                    kept.append(f)
+            else:
+                kept.append(f)
+        self.features = kept
+        self.fc['features'] = kept
+        if not geoms:
+            return 0
+        return self._add(unite(geoms), new_name, source, extra)
 
     def at(self, lon, lat):
         pt = Point(lon, lat)
