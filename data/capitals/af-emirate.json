@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-emirate",
+ "label": "Emirate of Afghanistan",
+ "records": [
+  {
+   "name": "Kabul",
+   "start": 1823,
+   "end": 1926,
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Afghanistan",
+   "source_name": "Wikipedia: Emirate of Afghanistan",
+   "confidence": "curated-verified"
+  }
+ ]
+}

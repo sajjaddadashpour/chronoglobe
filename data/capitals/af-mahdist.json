@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "af-mahdist",
+ "label": "Mahdist State",
+ "records": [
+  {
+   "name": "Omdurman",
+   "start": 1885,
+   "end": 1898,
+   "source_url": "https://en.wikipedia.org/wiki/Mahdist_State",
+   "source_name": "Wikipedia: Mahdist State (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

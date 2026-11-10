@@ -1085,7 +1085,7 @@
   },
   {
    "id": "british-raj",
-   "label": "British India",
+   "label": "British Raj",
    "start": 1858,
    "end": 1947,
    "sources": [
@@ -10082,6 +10082,15 @@
        "verify_also": "Kharak_Singh"
       },
       {
+       "name": "Nau Nihal Singh",
+       "page": "Nau_Nihal_Singh",
+       "start": 1840,
+       "end": 1840,
+       "title": "Maharaja",
+       "verify": "Sikh_Empire",
+       "verify_also": "Nau_Nihal_Singh"
+      },
+      {
        "name": "Sher Singh",
        "page": "Sher_Singh",
        "start": 1841,
@@ -10115,10 +10124,14 @@
    "id": "in-sikh-misls",
    "label": "Sikh Confederacy (Misls)",
    "start": 1707,
-   "end": 1799,
+   "end": 1809,
    "article": "Sikh_Confederacy",
    "context": "south-asia",
-   "sources": []
+   "sources": [],
+   "government": {
+    "text": "Twelve sovereign misls in the Dal Khalsa. No single king: sardars decided war and peace together at the Sarbat Khalsa in Amritsar. Maharaja Ranjit Singh absorbed the trans-Sutlej misls into the Sikh Empire; the cis-Sutlej states passed under British protection in 1809.",
+    "source_url": "https://en.wikipedia.org/wiki/Sikh_Confederacy"
+   }
   },
   {
    "id": "in-mysore",
@@ -14548,6 +14561,621 @@
      "qid": "Q863"
     }
    ]
+  },
+  {
+   "id": "af-durrani",
+   "label": "Durrani Empire",
+   "start": 1747,
+   "end": 1823,
+   "article": "Durrani_Empire",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Shah",
+     "records": [
+      {
+       "name": "Ahmad Shah Durrani",
+       "page": "Ahmad_Shah_Durrani",
+       "start": 1747,
+       "end": 1772,
+       "title": "Shah",
+       "verify": "Durrani_Empire",
+       "verify_also": "Ahmad_Shah_Durrani"
+      },
+      {
+       "name": "Timur Shah Durrani",
+       "page": "Timur_Shah_Durrani",
+       "start": 1772,
+       "end": 1793,
+       "title": "Shah",
+       "verify": "Durrani_Empire",
+       "verify_also": "Timur_Shah_Durrani"
+      },
+      {
+       "name": "Zaman Shah Durrani",
+       "page": "Zaman_Shah_Durrani",
+       "start": 1793,
+       "end": 1801,
+       "title": "Shah",
+       "verify": "Durrani_Empire",
+       "verify_also": "Zaman_Shah_Durrani"
+      },
+      {
+       "name": "Mahmud Shah Durrani",
+       "page": "Mahmud_Shah_Durrani",
+       "start": 1801,
+       "end": 1803,
+       "title": "Shah",
+       "verify": "Durrani_Empire",
+       "verify_also": "Mahmud_Shah_Durrani"
+      },
+      {
+       "name": "Shah Shuja Durrani",
+       "page": "Shah_Shuja_Durrani",
+       "start": 1803,
+       "end": 1809,
+       "title": "Shah",
+       "verify": "Durrani_Empire",
+       "verify_also": "Shah_Shuja_Durrani"
+      },
+      {
+       "name": "Mahmud Shah Durrani",
+       "page": "Mahmud_Shah_Durrani",
+       "start": 1809,
+       "end": 1818,
+       "title": "Shah",
+       "verify": "Durrani_Empire",
+       "verify_also": "Mahmud_Shah_Durrani"
+      }
+     ]
+    }
+   ],
+   "context": "south-asia",
+   "capitals_manual": [
+    {
+     "name": "Kandahar",
+     "start": 1747,
+     "end": 1776,
+     "page": "Durrani_Empire"
+    },
+    {
+     "name": "Kabul",
+     "start": 1776,
+     "end": 1823,
+     "page": "Durrani_Empire"
+    }
+   ]
+  },
+  {
+   "id": "af-emirate",
+   "label": "Emirate of Afghanistan",
+   "start": 1823,
+   "end": 1926,
+   "article": "Emirate_of_Afghanistan",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Emir",
+     "records": [
+      {
+       "name": "Dost Mohammad Khan",
+       "page": "Dost_Mohammad_Khan",
+       "start": 1826,
+       "end": 1839,
+       "title": "Emir",
+       "verify": "Emirate_of_Afghanistan",
+       "verify_also": "Dost_Mohammad_Khan"
+      },
+      {
+       "name": "Shah Shuja Durrani",
+       "page": "Shah_Shuja_Durrani",
+       "start": 1839,
+       "end": 1842,
+       "title": "Emir",
+       "verify": "Emirate_of_Afghanistan",
+       "verify_also": "Shah_Shuja_Durrani"
+      },
+      {
+       "name": "Dost Mohammad Khan",
+       "page": "Dost_Mohammad_Khan",
+       "start": 1843,
+       "end": 1863,
+       "title": "Emir",
+       "verify": "Emirate_of_Afghanistan",
+       "verify_also": "Dost_Mohammad_Khan"
+      },
+      {
+       "name": "Sher Ali Khan",
+       "page": "Sher_Ali_Khan",
+       "start": 1863,
+       "end": 1879,
+       "title": "Emir",
+       "verify": "Emirate_of_Afghanistan",
+       "verify_also": "Sher_Ali_Khan"
+      },
+      {
+       "name": "Abdur Rahman Khan",
+       "page": "Abdur_Rahman_Khan",
+       "start": 1880,
+       "end": 1901,
+       "title": "Emir",
+       "verify": "Emirate_of_Afghanistan",
+       "verify_also": "Abdur_Rahman_Khan"
+      },
+      {
+       "name": "Habibullah Khan",
+       "page": "Habibullah_Khan",
+       "start": 1901,
+       "end": 1919,
+       "title": "Emir",
+       "verify": "Emirate_of_Afghanistan",
+       "verify_also": "Habibullah_Khan"
+      },
+      {
+       "name": "Amanullah Khan",
+       "page": "Amanullah_Khan",
+       "start": 1919,
+       "end": 1926,
+       "title": "Emir",
+       "verify": "Emirate_of_Afghanistan",
+       "verify_also": "Amanullah_Khan"
+      }
+     ]
+    }
+   ],
+   "context": "south-asia",
+   "capitals_manual": [
+    {
+     "name": "Kabul",
+     "start": 1823,
+     "end": 1926,
+     "page": "Emirate_of_Afghanistan"
+    }
+   ]
+  },
+  {
+   "id": "in-bengal-nawabs",
+   "label": "Nawabs of Bengal",
+   "start": 1717,
+   "end": 1765,
+   "article": "Nawabs_of_Bengal",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Nawab",
+     "records": [
+      {
+       "name": "Murshid Quli Khan",
+       "page": "Murshid_Quli_Khan",
+       "start": 1717,
+       "end": 1727,
+       "title": "Nawab",
+       "verify": "Nawabs_of_Bengal",
+       "verify_also": "Murshid_Quli_Khan"
+      },
+      {
+       "name": "Shuja-ud-Din Muhammad Khan",
+       "page": "Shuja-ud-Din_Muhammad_Khan",
+       "start": 1727,
+       "end": 1739,
+       "title": "Nawab",
+       "verify": "Nawabs_of_Bengal",
+       "verify_also": "Shuja-ud-Din_Muhammad_Khan"
+      },
+      {
+       "name": "Alivardi Khan",
+       "page": "Alivardi_Khan",
+       "start": 1740,
+       "end": 1756,
+       "title": "Nawab",
+       "verify": "Nawabs_of_Bengal",
+       "verify_also": "Alivardi_Khan"
+      },
+      {
+       "name": "Siraj ud-Daulah",
+       "page": "Siraj_ud-Daulah",
+       "start": 1756,
+       "end": 1757,
+       "title": "Nawab",
+       "verify": "Nawabs_of_Bengal",
+       "verify_also": "Siraj_ud-Daulah"
+      }
+     ]
+    }
+   ],
+   "context": "south-asia",
+   "capitals_manual": [
+    {
+     "name": "Murshidabad",
+     "start": 1717,
+     "end": 1765,
+     "page": "Nawabs_of_Bengal"
+    }
+   ]
+  },
+  {
+   "id": "in-kashmir",
+   "label": "Jammu and Kashmir",
+   "start": 1846,
+   "end": 1947,
+   "article": "Jammu_and_Kashmir_(princely_state)",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Maharaja",
+     "records": [
+      {
+       "name": "Gulab Singh",
+       "page": "Gulab_Singh",
+       "start": 1846,
+       "end": 1857,
+       "title": "Maharaja",
+       "verify": "Jammu_and_Kashmir_(princely_state)",
+       "verify_also": "Gulab_Singh"
+      },
+      {
+       "name": "Ranbir Singh",
+       "page": "Ranbir_Singh_of_Jammu_and_Kashmir",
+       "start": 1856,
+       "end": 1885,
+       "title": "Maharaja",
+       "verify": "Ranbir_Singh_of_Jammu_and_Kashmir"
+      },
+      {
+       "name": "Pratap Singh",
+       "page": "Pratap_Singh_of_Jammu_and_Kashmir",
+       "start": 1885,
+       "end": 1925,
+       "title": "Maharaja",
+       "verify": "Pratap_Singh_of_Jammu_and_Kashmir"
+      },
+      {
+       "name": "Hari Singh",
+       "page": "Hari_Singh",
+       "start": 1925,
+       "end": 1947,
+       "title": "Maharaja",
+       "verify": "Jammu_and_Kashmir_(princely_state)",
+       "verify_also": "Hari_Singh"
+      }
+     ]
+    }
+   ],
+   "context": "south-asia",
+   "capitals_manual": [
+    {
+     "name": "Jammu / Srinagar",
+     "start": 1846,
+     "end": 1947,
+     "page": "Jammu_and_Kashmir_(princely_state)"
+    }
+   ]
+  },
+  {
+   "id": "in-rajputana",
+   "label": "Rajput states",
+   "start": 1700,
+   "end": 1947,
+   "article": "Rajputana",
+   "sources": [],
+   "context": "south-asia",
+   "government": {
+    "text": "Rajputana was a group of princely states (Jaipur, Jodhpur, Udaipur, Bikaner and others) under their own rulers, later supervised by the Rajputana Agency. Not one kingdom.",
+    "source_url": "https://en.wikipedia.org/wiki/Rajputana"
+   }
+  },
+  {
+   "id": "in-gwalior",
+   "label": "Gwalior State",
+   "start": 1761,
+   "end": 1948,
+   "article": "Gwalior_State",
+   "sources": [],
+   "context": "south-asia",
+   "government": {
+    "text": "Gwalior was the Scindia dynasty's princely state, one of the successor states of the Maratha Confederacy.",
+    "source_url": "https://en.wikipedia.org/wiki/Gwalior_State"
+   },
+   "capitals_manual": [
+    {
+     "name": "Gwalior",
+     "start": 1761,
+     "end": 1948,
+     "page": "Gwalior_State"
+    }
+   ]
+  },
+  {
+   "id": "in-indore",
+   "label": "Indore State",
+   "start": 1728,
+   "end": 1948,
+   "article": "Indore_State",
+   "sources": [],
+   "context": "south-asia",
+   "government": {
+    "text": "Indore was the Holkar dynasty's princely state in Malwa.",
+    "source_url": "https://en.wikipedia.org/wiki/Indore_State"
+   },
+   "capitals_manual": [
+    {
+     "name": "Indore",
+     "start": 1728,
+     "end": 1948,
+     "page": "Indore_State"
+    }
+   ]
+  },
+  {
+   "id": "in-baroda",
+   "label": "Baroda State",
+   "start": 1721,
+   "end": 1949,
+   "article": "Baroda_State",
+   "sources": [],
+   "context": "south-asia",
+   "government": {
+    "text": "Baroda was the Gaekwad dynasty's princely state in Gujarat.",
+    "source_url": "https://en.wikipedia.org/wiki/Baroda_State"
+   },
+   "capitals_manual": [
+    {
+     "name": "Baroda",
+     "start": 1721,
+     "end": 1949,
+     "page": "Baroda_State"
+    }
+   ]
+  },
+  {
+   "id": "in-nagpur",
+   "label": "Nagpur State",
+   "start": 1743,
+   "end": 1853,
+   "article": "Nagpur_kingdom",
+   "sources": [],
+   "context": "south-asia",
+   "government": {
+    "text": "Nagpur was ruled by the Bhonsle family until the doctrine of lapse annexed it in 1853.",
+    "source_url": "https://en.wikipedia.org/wiki/Nagpur_kingdom"
+   }
+  },
+  {
+   "id": "in-bahawalpur",
+   "label": "Bahawalpur",
+   "start": 1748,
+   "end": 1947,
+   "article": "Bahawalpur_(princely_state)",
+   "sources": [],
+   "context": "south-asia",
+   "government": {
+    "text": "Bahawalpur was a princely state south of the Sutlej, between the Sikh Empire and Sindh. It acceded to Pakistan in 1947.",
+    "source_url": "https://en.wikipedia.org/wiki/Bahawalpur_(princely_state)"
+   }
+  },
+  {
+   "id": "in-sindh",
+   "label": "Sindh",
+   "start": 1701,
+   "end": 1843,
+   "article": "History_of_Sindh",
+   "sources": [],
+   "context": "south-asia",
+   "government": {
+    "text": "Sindh was ruled by the Kalhora dynasty and, from 1783, the Talpur mirs, until British annexation in 1843.",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Sindh"
+   },
+   "capitals_manual": [
+    {
+     "name": "Hyderabad",
+     "start": 1783,
+     "end": 1843,
+     "page": "History_of_Sindh"
+    }
+   ]
+  },
+  {
+   "id": "in-ahom",
+   "label": "Ahom kingdom",
+   "start": 1228,
+   "end": 1826,
+   "article": "Ahom_kingdom",
+   "sources": [],
+   "context": "south-asia",
+   "government": {
+    "text": "The Ahom kingdom ruled the Brahmaputra valley until the 1826 Treaty of Yandabo ceded Assam to the Company.",
+    "source_url": "https://en.wikipedia.org/wiki/Ahom_kingdom"
+   }
+  },
+  {
+   "id": "eu-italy-napoleonic",
+   "label": "Kingdom of Italy (Napoleonic)",
+   "start": 1805,
+   "end": 1814,
+   "article": "Kingdom_of_Italy_(Napoleonic)",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King",
+     "records": [
+      {
+       "name": "Napoleon",
+       "page": "Napoleon",
+       "start": 1805,
+       "end": 1814,
+       "title": "King",
+       "verify": "Kingdom_of_Italy_(Napoleonic)",
+       "verify_also": "Napoleon"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Milan",
+     "start": 1805,
+     "end": 1814,
+     "page": "Kingdom_of_Italy_(Napoleonic)"
+    }
+   ]
+  },
+  {
+   "id": "eu-rhine",
+   "label": "Confederation of the Rhine",
+   "start": 1806,
+   "end": 1813,
+   "article": "Confederation_of_the_Rhine",
+   "sources": [],
+   "government": {
+    "text": "A confederation of German states under Napoleon's protection, formed in 1806 when Francis II dissolved the Holy Roman Empire. It was not one kingdom; the map draws the member states as a single area.",
+    "source_url": "https://en.wikipedia.org/wiki/Confederation_of_the_Rhine"
+   }
+  },
+  {
+   "id": "eu-warsaw",
+   "label": "Grand Duchy of Warsaw",
+   "start": 1807,
+   "end": 1815,
+   "article": "Grand_Duchy_of_Warsaw",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "Duke",
+     "records": [
+      {
+       "name": "Frederick Augustus I of Saxony",
+       "page": "Frederick_Augustus_I_of_Saxony",
+       "start": 1807,
+       "end": 1815,
+       "title": "Duke",
+       "verify": "Grand_Duchy_of_Warsaw",
+       "verify_also": "Frederick_Augustus_I_of_Saxony"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Warsaw",
+     "start": 1807,
+     "end": 1815,
+     "page": "Grand_Duchy_of_Warsaw"
+    }
+   ]
+  },
+  {
+   "id": "eu-naples-murat",
+   "label": "Kingdom of Naples (Napoleonic)",
+   "start": 1806,
+   "end": 1815,
+   "article": "Kingdom_of_Naples_(Napoleonic)",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "King",
+     "records": [
+      {
+       "name": "Joachim Murat",
+       "page": "Joachim_Murat",
+       "start": 1808,
+       "end": 1815,
+       "title": "King",
+       "verify": "Kingdom_of_Naples_(Napoleonic)",
+       "verify_also": "Joachim_Murat"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Naples",
+     "start": 1806,
+     "end": 1815,
+     "page": "Kingdom_of_Naples_(Napoleonic)"
+    }
+   ]
+  },
+  {
+   "id": "am-gran-colombia",
+   "label": "Gran Colombia",
+   "start": 1819,
+   "end": 1831,
+   "article": "Gran_Colombia",
+   "sources": [
+    {
+     "type": "manual",
+     "title": "President",
+     "records": [
+      {
+       "name": "Simón Bolívar",
+       "page": "Simón_Bolívar",
+       "start": 1819,
+       "end": 1830,
+       "title": "President",
+       "verify": "Gran_Colombia",
+       "verify_also": "Simón_Bolívar"
+      }
+     ]
+    }
+   ],
+   "capitals_manual": [
+    {
+     "name": "Bogotá",
+     "start": 1819,
+     "end": 1831,
+     "page": "Gran_Colombia"
+    }
+   ]
+  },
+  {
+   "id": "am-texas",
+   "label": "Republic of Texas",
+   "start": 1836,
+   "end": 1845,
+   "article": "Republic_of_Texas",
+   "sources": [],
+   "government": {
+    "text": "Independent republic from 1836 until annexation by the United States in 1845. Its presidents included Sam Houston and Mirabeau B. Lamar.",
+    "source_url": "https://en.wikipedia.org/wiki/Republic_of_Texas"
+   }
+  },
+  {
+   "id": "am-oregon",
+   "label": "Oregon Country",
+   "start": 1818,
+   "end": 1846,
+   "article": "Oregon_Country",
+   "sources": [],
+   "government": {
+    "text": "Jointly occupied by the United States and Britain from 1818 until the Oregon Treaty of 1846 set the border at the 49th parallel.",
+    "source_url": "https://en.wikipedia.org/wiki/Oregon_Country"
+   }
+  },
+  {
+   "id": "af-mahdist",
+   "label": "Mahdist State",
+   "start": 1885,
+   "end": 1898,
+   "article": "Mahdist_State",
+   "sources": [],
+   "context": "south-asia",
+   "government": {
+    "text": "The Mahdist State, founded by Muhammad Ahmad (the Mahdi) and then ruled by Abdallahi ibn Muhammad, held Sudan from 1885 until the Anglo-Egyptian reconquest of 1898.",
+    "source_url": "https://en.wikipedia.org/wiki/Mahdist_State"
+   }
+  },
+  {
+   "id": "af-congo",
+   "label": "Congo Free State",
+   "start": 1885,
+   "end": 1908,
+   "article": "Congo_Free_State",
+   "sources": [],
+   "context": "south-asia",
+   "government": {
+    "text": "The Congo Free State was the personal colony of Leopold II of Belgium from 1885 until Belgium annexed it in 1908.",
+    "source_url": "https://en.wikipedia.org/wiki/Congo_Free_State"
+   }
   }
  ],
  "snapshots": {
@@ -15809,7 +16437,8 @@
    "af-portuguese-east-africa"
   ],
   "French West Africa": [
-   "af-french-west-africa"
+   "france-monarchy",
+   "france-republic"
   ],
   "French Equatorial Africa": [
    "af-french-equatorial-africa"
@@ -15830,7 +16459,7 @@
    "c-senegal"
   ],
   "Sierra Leone": [
-   "c-sierra-leone"
+   "britain"
   ],
   "Liberia": [
    "c-liberia"
@@ -16347,6 +16976,156 @@
   ],
   "Tajikistan": [
    "c-tajikistan"
+  ],
+  "Sikh Empire": [
+   "in-sikh-empire"
+  ],
+  "Sikh Confederacy": [
+   "in-sikh-misls"
+  ],
+  "Durrani Empire": [
+   "af-durrani"
+  ],
+  "Emirate of Afghanistan": [
+   "af-emirate"
+  ],
+  "Nawabs of Bengal": [
+   "in-bengal-nawabs"
+  ],
+  "Company rule in India": [
+   "in-eic"
+  ],
+  "Hyderabad State": [
+   "in-hyderabad"
+  ],
+  "Kingdom of Mysore": [
+   "in-mysore"
+  ],
+  "Awadh": [
+   "in-awadh"
+  ],
+  "Rajput states": [
+   "in-rajputana"
+  ],
+  "Sindh": [
+   "in-sindh"
+  ],
+  "Bahawalpur": [
+   "in-bahawalpur"
+  ],
+  "Jammu and Kashmir": [
+   "in-kashmir"
+  ],
+  "Gwalior State": [
+   "in-gwalior"
+  ],
+  "Indore State": [
+   "in-indore"
+  ],
+  "Baroda State": [
+   "in-baroda"
+  ],
+  "Nagpur State": [
+   "in-nagpur"
+  ],
+  "Assam": [
+   "in-ahom"
+  ],
+  "East Bengal": [
+   "in-east-pakistan"
+  ],
+  "French Empire": [
+   "france-monarchy"
+  ],
+  "Kingdom of Italy (Napoleonic)": [
+   "eu-italy-napoleonic"
+  ],
+  "Confederation of the Rhine": [
+   "eu-rhine"
+  ],
+  "Grand Duchy of Warsaw": [
+   "eu-warsaw"
+  ],
+  "Kingdom of Naples": [
+   "eu-naples-murat"
+  ],
+  "Kingdom of Sicily": [
+   "eu-sicily"
+  ],
+  "British North America": [
+   "britain"
+  ],
+  "Gran Colombia": [
+   "am-gran-colombia"
+  ],
+  "Republic of Texas": [
+   "am-texas"
+  ],
+  "Empire of Brazil": [
+   "empire-brazil"
+  ],
+  "Republic of New Granada": [
+   "c-colombia"
+  ],
+  "Argentine Confederation": [
+   "argentina"
+  ],
+  "Oregon Country": [
+   "am-oregon"
+  ],
+  "Spanish Florida": [
+   "spain"
+  ],
+  "Mahdist State": [
+   "af-mahdist"
+  ],
+  "Congo Free State": [
+   "af-congo"
+  ],
+  "Belgian Congo": [
+   "af-congo"
+  ],
+  "French Algeria": [
+   "france-monarchy",
+   "france-republic"
+  ],
+  "French Tunisia": [
+   "france-monarchy",
+   "france-republic"
+  ],
+  "German South-West Africa": [
+   "germany"
+  ],
+  "German East Africa": [
+   "germany"
+  ],
+  "German Kamerun": [
+   "germany"
+  ],
+  "German Togoland": [
+   "germany"
+  ],
+  "French Madagascar": [
+   "france-monarchy",
+   "france-republic"
+  ],
+  "Portuguese Angola": [
+   "eu-portugal"
+  ],
+  "Portuguese Mozambique": [
+   "eu-portugal"
+  ],
+  "Lagos Colony": [
+   "britain"
+  ],
+  "Southern Nigeria Protectorate": [
+   "britain"
+  ],
+  "Anglo-Egyptian Sudan": [
+   "britain"
+  ],
+  "Gold Coast": [
+   "britain"
   ]
  },
  "lineages": {

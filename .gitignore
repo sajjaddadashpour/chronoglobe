@@ -6,3 +6,4 @@ __pycache__/
 tools/geofix/node_modules/
 tools/.cache/
 tools/modern/.cache/
+public/data/detail/slides_base/

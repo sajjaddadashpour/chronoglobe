@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-indore",
+ "label": "Indore State",
+ "records": [
+  {
+   "name": "Indore",
+   "start": 1728,
+   "end": 1948,
+   "source_url": "https://en.wikipedia.org/wiki/Indore_State",
+   "source_name": "Wikipedia: Indore State (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

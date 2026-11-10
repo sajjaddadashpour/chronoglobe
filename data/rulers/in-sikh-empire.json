@@ -30,6 +30,18 @@
    "polity_id": "in-sikh-empire"
   },
   {
+   "name": "Nau Nihal Singh",
+   "title": "Maharaja",
+   "start": 1840,
+   "end": 1840,
+   "article": "https://en.wikipedia.org/wiki/Nau_Nihal_Singh",
+   "source_url": "https://en.wikipedia.org/wiki/Sikh_Empire",
+   "source_name": "Wikipedia: Sikh Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Nau_Nihal_Singh",
+   "polity_id": "in-sikh-empire"
+  },
+  {
    "name": "Sher Singh",
    "title": "Maharaja",
    "start": 1841,

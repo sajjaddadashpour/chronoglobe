@@ -1,0 +1,63 @@
+{
+ "schema": 1,
+ "polity_id": "am-texas",
+ "label": "Republic of Texas",
+ "records": [
+  {
+   "name": "Washington-on-the-Brazos",
+   "start": 1836,
+   "end": 1836,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Texas",
+   "source_name": "Wikipedia: Republic of Texas (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Harrisburg",
+   "start": 1836,
+   "end": 1836,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Texas",
+   "source_name": "Wikipedia: Republic of Texas (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Galveston",
+   "start": 1836,
+   "end": 1836,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Texas",
+   "source_name": "Wikipedia: Republic of Texas (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Velasco",
+   "start": 1836,
+   "end": 1836,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Texas",
+   "source_name": "Wikipedia: Republic of Texas (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Columbia",
+   "start": 1836,
+   "end": 1837,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Texas",
+   "source_name": "Wikipedia: Republic of Texas (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Houston",
+   "start": 1837,
+   "end": 1839,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Texas",
+   "source_name": "Wikipedia: Republic of Texas (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Austin",
+   "start": 1839,
+   "end": 1846,
+   "source_url": "https://en.wikipedia.org/wiki/Republic_of_Texas",
+   "source_name": "Wikipedia: Republic of Texas (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

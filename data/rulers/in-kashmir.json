@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "polity_id": "in-kashmir",
+ "label": "Jammu and Kashmir",
+ "start": 1846,
+ "end": 1947,
+ "records": [
+  {
+   "name": "Gulab Singh",
+   "title": "Maharaja",
+   "start": 1846,
+   "end": 1857,
+   "article": "https://en.wikipedia.org/wiki/Gulab_Singh",
+   "source_url": "https://en.wikipedia.org/wiki/Jammu_and_Kashmir_%28princely_state%29",
+   "source_name": "Wikipedia: Jammu and Kashmir (princely state)",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Gulab_Singh",
+   "polity_id": "in-kashmir"
+  },
+  {
+   "name": "Ranbir Singh",
+   "title": "Maharaja",
+   "start": 1856,
+   "end": 1885,
+   "article": "https://en.wikipedia.org/wiki/Ranbir_Singh_of_Jammu_and_Kashmir",
+   "source_url": "https://en.wikipedia.org/wiki/Ranbir_Singh_of_Jammu_and_Kashmir",
+   "source_name": "Wikipedia: Ranbir Singh of Jammu and Kashmir",
+   "confidence": "curated-verified",
+   "polity_id": "in-kashmir"
+  },
+  {
+   "name": "Pratap Singh",
+   "title": "Maharaja",
+   "start": 1885,
+   "end": 1925,
+   "article": "https://en.wikipedia.org/wiki/Pratap_Singh_of_Jammu_and_Kashmir",
+   "source_url": "https://en.wikipedia.org/wiki/Pratap_Singh_of_Jammu_and_Kashmir",
+   "source_name": "Wikipedia: Pratap Singh of Jammu and Kashmir",
+   "confidence": "curated-verified",
+   "polity_id": "in-kashmir"
+  },
+  {
+   "name": "Hari Singh",
+   "title": "Maharaja",
+   "start": 1925,
+   "end": 1947,
+   "article": "https://en.wikipedia.org/wiki/Hari_Singh",
+   "source_url": "https://en.wikipedia.org/wiki/Jammu_and_Kashmir_%28princely_state%29",
+   "source_name": "Wikipedia: Jammu and Kashmir (princely state)",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Hari_Singh",
+   "polity_id": "in-kashmir"
+  }
+ ]
+}

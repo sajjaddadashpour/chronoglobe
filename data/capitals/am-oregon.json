@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-oregon",
+ "label": "Oregon Country",
+ "records": [
+  {
+   "name": "Oregon City Fort Vancouver",
+   "start": 1818,
+   "end": 1846,
+   "source_url": "https://en.wikipedia.org/wiki/Oregon_Country",
+   "source_name": "Wikipedia: Oregon Country (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

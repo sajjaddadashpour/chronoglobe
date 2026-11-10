@@ -156,16 +156,56 @@
 "file": "world_1715.geojson"
 },
 {
+"year": 1720,
+"file": "world_1720.geojson"
+},
+{
+"year": 1740,
+"file": "world_1740.geojson"
+},
+{
+"year": 1765,
+"file": "world_1765.geojson"
+},
+{
 "year": 1783,
 "file": "world_1783.geojson"
+},
+{
+"year": 1785,
+"file": "world_1785.geojson"
 },
 {
 "year": 1800,
 "file": "world_1800.geojson"
 },
 {
+"year": 1810,
+"file": "world_1810.geojson"
+},
+{
 "year": 1815,
 "file": "world_1815.geojson"
+},
+{
+"year": 1820,
+"file": "world_1820.geojson"
+},
+{
+"year": 1840,
+"file": "world_1840.geojson"
+},
+{
+"year": 1849,
+"file": "world_1849.geojson"
+},
+{
+"year": 1857,
+"file": "world_1857.geojson"
+},
+{
+"year": 1871,
+"file": "world_1871.geojson"
 },
 {
 "year": 1878,
@@ -176,8 +216,16 @@
 "file": "world_1880.geojson"
 },
 {
+"year": 1890,
+"file": "world_1890.geojson"
+},
+{
 "year": 1900,
 "file": "world_1900.geojson"
+},
+{
+"year": 1910,
+"file": "world_1910.geojson"
 },
 {
 "year": 1914,
@@ -198,6 +246,10 @@
 {
 "year": 1945,
 "file": "world_1945.geojson"
+},
+{
+"year": 1947,
+"file": "world_1947.geojson"
 },
 {
 "year": 1960,

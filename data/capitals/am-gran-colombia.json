@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "am-gran-colombia",
+ "label": "Gran Colombia",
+ "records": [
+  {
+   "name": "Bogotá",
+   "start": 1819,
+   "end": 1831,
+   "source_url": "https://en.wikipedia.org/wiki/Gran_Colombia",
+   "source_name": "Wikipedia: Gran Colombia",
+   "confidence": "curated-verified"
+  }
+ ]
+}

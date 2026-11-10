@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-italy-napoleonic",
+ "label": "Kingdom of Italy (Napoleonic)",
+ "records": [
+  {
+   "name": "Milan",
+   "start": 1805,
+   "end": 1814,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Italy_%28Napoleonic%29",
+   "source_name": "Wikipedia: Kingdom of Italy (Napoleonic)",
+   "confidence": "curated-verified"
+  }
+ ]
+}

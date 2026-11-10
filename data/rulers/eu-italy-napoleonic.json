@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-italy-napoleonic",
+ "label": "Kingdom of Italy (Napoleonic)",
+ "start": 1805,
+ "end": 1814,
+ "records": [
+  {
+   "name": "Napoleon",
+   "title": "King",
+   "start": 1805,
+   "end": 1814,
+   "article": "https://en.wikipedia.org/wiki/Napoleon",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Italy_%28Napoleonic%29",
+   "source_name": "Wikipedia: Kingdom of Italy (Napoleonic)",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Napoleon",
+   "polity_id": "eu-italy-napoleonic"
+  }
+ ]
+}

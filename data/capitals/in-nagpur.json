@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-nagpur",
+ "label": "Nagpur State",
+ "records": [
+  {
+   "name": "Nagpur",
+   "start": 1743,
+   "end": 1853,
+   "source_url": "https://en.wikipedia.org/wiki/Nagpur_kingdom",
+   "source_name": "Wikipedia: Nagpur kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

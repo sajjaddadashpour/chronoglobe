@@ -1,0 +1,81 @@
+{
+ "schema": 1,
+ "polity_id": "af-durrani",
+ "label": "Durrani Empire",
+ "start": 1747,
+ "end": 1823,
+ "records": [
+  {
+   "name": "Ahmad Shah Durrani",
+   "title": "Shah",
+   "start": 1747,
+   "end": 1772,
+   "article": "https://en.wikipedia.org/wiki/Ahmad_Shah_Durrani",
+   "source_url": "https://en.wikipedia.org/wiki/Durrani_Empire",
+   "source_name": "Wikipedia: Durrani Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Ahmad_Shah_Durrani",
+   "polity_id": "af-durrani"
+  },
+  {
+   "name": "Timur Shah Durrani",
+   "title": "Shah",
+   "start": 1772,
+   "end": 1793,
+   "article": "https://en.wikipedia.org/wiki/Timur_Shah_Durrani",
+   "source_url": "https://en.wikipedia.org/wiki/Durrani_Empire",
+   "source_name": "Wikipedia: Durrani Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Timur_Shah_Durrani",
+   "polity_id": "af-durrani"
+  },
+  {
+   "name": "Zaman Shah Durrani",
+   "title": "Shah",
+   "start": 1793,
+   "end": 1801,
+   "article": "https://en.wikipedia.org/wiki/Zaman_Shah_Durrani",
+   "source_url": "https://en.wikipedia.org/wiki/Durrani_Empire",
+   "source_name": "Wikipedia: Durrani Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Zaman_Shah_Durrani",
+   "polity_id": "af-durrani"
+  },
+  {
+   "name": "Mahmud Shah Durrani",
+   "title": "Shah",
+   "start": 1801,
+   "end": 1803,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_Shah_Durrani",
+   "source_url": "https://en.wikipedia.org/wiki/Durrani_Empire",
+   "source_name": "Wikipedia: Durrani Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mahmud_Shah_Durrani",
+   "polity_id": "af-durrani"
+  },
+  {
+   "name": "Shah Shuja Durrani",
+   "title": "Shah",
+   "start": 1803,
+   "end": 1809,
+   "article": "https://en.wikipedia.org/wiki/Shah_Shuja_Durrani",
+   "source_url": "https://en.wikipedia.org/wiki/Durrani_Empire",
+   "source_name": "Wikipedia: Durrani Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Shah_Shuja_Durrani",
+   "polity_id": "af-durrani"
+  },
+  {
+   "name": "Mahmud Shah Durrani",
+   "title": "Shah",
+   "start": 1809,
+   "end": 1818,
+   "article": "https://en.wikipedia.org/wiki/Mahmud_Shah_Durrani",
+   "source_url": "https://en.wikipedia.org/wiki/Durrani_Empire",
+   "source_name": "Wikipedia: Durrani Empire",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Mahmud_Shah_Durrani",
+   "polity_id": "af-durrani"
+  }
+ ]
+}

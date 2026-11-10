@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-rhine",
+ "label": "Confederation of the Rhine",
+ "records": [
+  {
+   "name": "Free City of Frankfurt",
+   "start": 1806,
+   "end": 1813,
+   "source_url": "https://en.wikipedia.org/wiki/Confederation_of_the_Rhine",
+   "source_name": "Wikipedia: Confederation of the Rhine (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}
