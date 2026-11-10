@@ -2,7 +2,7 @@
 
 Formerly "History Globe". Landing overlay, about page (`about.html`), logo/favicon (`logo.svg`, `favicon.svg`) and social preview (`og.png`, generated from `tools/og.html`).
 
-An interactive 3D globe of the world's polities that you can move through time. Drag the slider to scrub through the 54 snapshots (123,000 BC to 2010 AD), or type a year (negative = BC) to jump to the nearest snapshot. Hover over a polity to see its name. Snapshots load lazily, one GeoJSON file per year, and are cached once fetched.
+An interactive 3D globe of the world's polities that you can move through time. Drag the slider to scrub through the 71 snapshots (123,000 BC to 2026 AD), or type a year (negative = BC) to jump to the nearest snapshot. Hover over a polity to see its name. Snapshots load lazily, one GeoJSON file per year, and are cached once fetched. From 1700 to 1950, extra slides fill the gaps to roughly 15–25 years (`python3 tools/slides/build.py`).
 
 ## Run
     python3 server.py          # http://localhost:8080  (PORT env to change)

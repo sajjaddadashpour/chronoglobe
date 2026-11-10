@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-warsaw",
+ "label": "Grand Duchy of Warsaw",
+ "records": [
+  {
+   "name": "Warsaw",
+   "start": 1807,
+   "end": 1815,
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Duchy_of_Warsaw",
+   "source_name": "Wikipedia: Grand Duchy of Warsaw",
+   "confidence": "curated-verified"
+  }
+ ]
+}

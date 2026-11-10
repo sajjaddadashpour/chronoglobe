@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "polity_id": "in-bengal-nawabs",
+ "label": "Nawabs of Bengal",
+ "start": 1717,
+ "end": 1765,
+ "records": [
+  {
+   "name": "Murshid Quli Khan",
+   "title": "Nawab",
+   "start": 1717,
+   "end": 1727,
+   "article": "https://en.wikipedia.org/wiki/Murshid_Quli_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Nawabs_of_Bengal",
+   "source_name": "Wikipedia: Nawabs of Bengal",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Murshid_Quli_Khan",
+   "polity_id": "in-bengal-nawabs"
+  },
+  {
+   "name": "Shuja-ud-Din Muhammad Khan",
+   "title": "Nawab",
+   "start": 1727,
+   "end": 1739,
+   "article": "https://en.wikipedia.org/wiki/Shuja-ud-Din_Muhammad_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Nawabs_of_Bengal",
+   "source_name": "Wikipedia: Nawabs of Bengal",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Shuja-ud-Din_Muhammad_Khan",
+   "polity_id": "in-bengal-nawabs"
+  },
+  {
+   "name": "Alivardi Khan",
+   "title": "Nawab",
+   "start": 1740,
+   "end": 1756,
+   "article": "https://en.wikipedia.org/wiki/Alivardi_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Nawabs_of_Bengal",
+   "source_name": "Wikipedia: Nawabs of Bengal",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Alivardi_Khan",
+   "polity_id": "in-bengal-nawabs"
+  },
+  {
+   "name": "Siraj ud-Daulah",
+   "title": "Nawab",
+   "start": 1756,
+   "end": 1757,
+   "article": "https://en.wikipedia.org/wiki/Siraj_ud-Daulah",
+   "source_url": "https://en.wikipedia.org/wiki/Nawabs_of_Bengal",
+   "source_name": "Wikipedia: Nawabs of Bengal",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Siraj_ud-Daulah",
+   "polity_id": "in-bengal-nawabs"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-kashmir",
+ "label": "Jammu and Kashmir",
+ "records": [
+  {
+   "name": "Jammu / Srinagar",
+   "start": 1846,
+   "end": 1947,
+   "source_url": "https://en.wikipedia.org/wiki/Jammu_and_Kashmir_%28princely_state%29",
+   "source_name": "Wikipedia: Jammu and Kashmir (princely state)",
+   "confidence": "curated-verified"
+  }
+ ]
+}

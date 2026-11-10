@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-bengal-nawabs",
+ "label": "Nawabs of Bengal",
+ "records": [
+  {
+   "name": "Murshidabad",
+   "start": 1717,
+   "end": 1765,
+   "source_url": "https://en.wikipedia.org/wiki/Nawabs_of_Bengal",
+   "source_name": "Wikipedia: Nawabs of Bengal",
+   "confidence": "curated-verified"
+  }
+ ]
+}

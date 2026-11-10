@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "polity_id": "in-ahom",
+ "label": "Ahom kingdom",
+ "records": [
+  {
+   "name": "Charaideo",
+   "start": 1253,
+   "end": 1397,
+   "source_url": "https://en.wikipedia.org/wiki/Ahom_kingdom",
+   "source_name": "Wikipedia: Ahom kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Charagua",
+   "start": 1397,
+   "end": 1397,
+   "source_url": "https://en.wikipedia.org/wiki/Ahom_kingdom",
+   "source_name": "Wikipedia: Ahom kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Bakata Garhgaon",
+   "start": 1540,
+   "end": 1707,
+   "source_url": "https://en.wikipedia.org/wiki/Ahom_kingdom",
+   "source_name": "Wikipedia: Ahom kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Rangpur",
+   "start": 1707,
+   "end": 1794,
+   "source_url": "https://en.wikipedia.org/wiki/Ahom_kingdom",
+   "source_name": "Wikipedia: Ahom kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Jorhat",
+   "start": 1794,
+   "end": 1826,
+   "source_url": "https://en.wikipedia.org/wiki/Ahom_kingdom",
+   "source_name": "Wikipedia: Ahom kingdom (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

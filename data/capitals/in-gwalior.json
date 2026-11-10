@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-gwalior",
+ "label": "Gwalior State",
+ "records": [
+  {
+   "name": "Gwalior",
+   "start": 1761,
+   "end": 1948,
+   "source_url": "https://en.wikipedia.org/wiki/Gwalior_State",
+   "source_name": "Wikipedia: Gwalior State",
+   "confidence": "curated-verified"
+  }
+ ]
+}

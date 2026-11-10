@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "af-durrani",
+ "label": "Durrani Empire",
+ "records": [
+  {
+   "name": "Kandahar",
+   "start": 1747,
+   "end": 1776,
+   "source_url": "https://en.wikipedia.org/wiki/Durrani_Empire",
+   "source_name": "Wikipedia: Durrani Empire",
+   "confidence": "curated-verified"
+  },
+  {
+   "name": "Kabul",
+   "start": 1776,
+   "end": 1823,
+   "source_url": "https://en.wikipedia.org/wiki/Durrani_Empire",
+   "source_name": "Wikipedia: Durrani Empire",
+   "confidence": "curated-verified"
+  }
+ ]
+}

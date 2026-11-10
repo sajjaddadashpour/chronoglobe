@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "eu-naples-murat",
+ "label": "Kingdom of Naples (Napoleonic)",
+ "records": [
+  {
+   "name": "Naples",
+   "start": 1806,
+   "end": 1815,
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Naples_%28Napoleonic%29",
+   "source_name": "Wikipedia: Kingdom of Naples (Napoleonic)",
+   "confidence": "curated-verified"
+  }
+ ]
+}

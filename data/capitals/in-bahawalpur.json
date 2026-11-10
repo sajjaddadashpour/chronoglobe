@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-bahawalpur",
+ "label": "Bahawalpur",
+ "records": [
+  {
+   "name": "Bahawalpur",
+   "start": 1748,
+   "end": 1947,
+   "source_url": "https://en.wikipedia.org/wiki/Bahawalpur_%28princely_state%29",
+   "source_name": "Wikipedia: Bahawalpur (princely state) (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

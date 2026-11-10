@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-naples-murat",
+ "label": "Kingdom of Naples (Napoleonic)",
+ "start": 1806,
+ "end": 1815,
+ "records": [
+  {
+   "name": "Joachim Murat",
+   "title": "King",
+   "start": 1808,
+   "end": 1815,
+   "article": "https://en.wikipedia.org/wiki/Joachim_Murat",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Naples_%28Napoleonic%29",
+   "source_name": "Wikipedia: Kingdom of Naples (Napoleonic)",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Joachim_Murat",
+   "polity_id": "eu-naples-murat"
+  }
+ ]
+}

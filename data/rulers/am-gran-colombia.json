@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "am-gran-colombia",
+ "label": "Gran Colombia",
+ "start": 1819,
+ "end": 1831,
+ "records": [
+  {
+   "name": "Simón Bolívar",
+   "title": "President",
+   "start": 1819,
+   "end": 1830,
+   "article": "https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar",
+   "source_url": "https://en.wikipedia.org/wiki/Gran_Colombia",
+   "source_name": "Wikipedia: Gran Colombia",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar",
+   "polity_id": "am-gran-colombia"
+  }
+ ]
+}

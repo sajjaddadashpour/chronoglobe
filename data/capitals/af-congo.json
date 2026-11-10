@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "polity_id": "af-congo",
+ "label": "Congo Free State",
+ "records": [
+  {
+   "name": "Vivi",
+   "start": 1885,
+   "end": 1886,
+   "source_url": "https://en.wikipedia.org/wiki/Congo_Free_State",
+   "source_name": "Wikipedia: Congo Free State (infobox)",
+   "confidence": "parsed-infobox"
+  },
+  {
+   "name": "Boma",
+   "start": 1886,
+   "end": 1908,
+   "source_url": "https://en.wikipedia.org/wiki/Congo_Free_State",
+   "source_name": "Wikipedia: Congo Free State (infobox)",
+   "confidence": "parsed-infobox"
+  }
+ ]
+}

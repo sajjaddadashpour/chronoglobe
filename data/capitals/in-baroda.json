@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-baroda",
+ "label": "Baroda State",
+ "records": [
+  {
+   "name": "Baroda",
+   "start": 1721,
+   "end": 1949,
+   "source_url": "https://en.wikipedia.org/wiki/Baroda_State",
+   "source_name": "Wikipedia: Baroda State",
+   "confidence": "curated-verified"
+  }
+ ]
+}

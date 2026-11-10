@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "polity_id": "eu-warsaw",
+ "label": "Grand Duchy of Warsaw",
+ "start": 1807,
+ "end": 1815,
+ "records": [
+  {
+   "name": "Frederick Augustus I of Saxony",
+   "title": "Duke",
+   "start": 1807,
+   "end": 1815,
+   "article": "https://en.wikipedia.org/wiki/Frederick_Augustus_I_of_Saxony",
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Duchy_of_Warsaw",
+   "source_name": "Wikipedia: Grand Duchy of Warsaw",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Frederick_Augustus_I_of_Saxony",
+   "polity_id": "eu-warsaw"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "polity_id": "af-emirate",
+ "label": "Emirate of Afghanistan",
+ "start": 1823,
+ "end": 1926,
+ "records": [
+  {
+   "name": "Dost Mohammad Khan",
+   "title": "Emir",
+   "start": 1826,
+   "end": 1839,
+   "article": "https://en.wikipedia.org/wiki/Dost_Mohammad_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Afghanistan",
+   "source_name": "Wikipedia: Emirate of Afghanistan",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Dost_Mohammad_Khan",
+   "polity_id": "af-emirate"
+  },
+  {
+   "name": "Shah Shuja Durrani",
+   "title": "Emir",
+   "start": 1839,
+   "end": 1842,
+   "article": "https://en.wikipedia.org/wiki/Shah_Shuja_Durrani",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Afghanistan",
+   "source_name": "Wikipedia: Emirate of Afghanistan",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Shah_Shuja_Durrani",
+   "polity_id": "af-emirate"
+  },
+  {
+   "name": "Dost Mohammad Khan",
+   "title": "Emir",
+   "start": 1843,
+   "end": 1863,
+   "article": "https://en.wikipedia.org/wiki/Dost_Mohammad_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Afghanistan",
+   "source_name": "Wikipedia: Emirate of Afghanistan",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Dost_Mohammad_Khan",
+   "polity_id": "af-emirate"
+  },
+  {
+   "name": "Sher Ali Khan",
+   "title": "Emir",
+   "start": 1863,
+   "end": 1879,
+   "article": "https://en.wikipedia.org/wiki/Sher_Ali_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Afghanistan",
+   "source_name": "Wikipedia: Emirate of Afghanistan",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Sher_Ali_Khan",
+   "polity_id": "af-emirate"
+  },
+  {
+   "name": "Abdur Rahman Khan",
+   "title": "Emir",
+   "start": 1880,
+   "end": 1901,
+   "article": "https://en.wikipedia.org/wiki/Abdur_Rahman_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Afghanistan",
+   "source_name": "Wikipedia: Emirate of Afghanistan",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Abdur_Rahman_Khan",
+   "polity_id": "af-emirate"
+  },
+  {
+   "name": "Habibullah Khan",
+   "title": "Emir",
+   "start": 1901,
+   "end": 1919,
+   "article": "https://en.wikipedia.org/wiki/Habibullah_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Afghanistan",
+   "source_name": "Wikipedia: Emirate of Afghanistan",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Habibullah_Khan",
+   "polity_id": "af-emirate"
+  },
+  {
+   "name": "Amanullah Khan",
+   "title": "Emir",
+   "start": 1919,
+   "end": 1926,
+   "article": "https://en.wikipedia.org/wiki/Amanullah_Khan",
+   "source_url": "https://en.wikipedia.org/wiki/Emirate_of_Afghanistan",
+   "source_name": "Wikipedia: Emirate of Afghanistan",
+   "confidence": "curated-verified",
+   "also_verified_in": "https://en.wikipedia.org/wiki/Amanullah_Khan",
+   "polity_id": "af-emirate"
+  }
+ ]
+}

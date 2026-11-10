@@ -1,0 +1,16 @@
+{
+ "name": "Sikh Empire",
+ "found": true,
+ "title": "Sikh Empire",
+ "description": "Empire on the Indian subcontinent, 1799\u20131849",
+ "extract": "The Sikh Empire was a regional power based in the Punjab region of South Asia. It existed from 1799, when Maharaja Ranjit Singh captured Lahore, to 1849, when it was defeated and annexed by the British East India Company following the Second Anglo-Sikh War.",
+ "url": "https://en.wikipedia.org/wiki/Sikh_Empire",
+ "qid": "Q83572",
+ "p31": [
+  "Q48349"
+ ],
+ "capitals": [
+  "Lahore",
+  "Gujranwala"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "polity_id": "in-sindh",
+ "label": "Sindh",
+ "records": [
+  {
+   "name": "Hyderabad",
+   "start": 1783,
+   "end": 1843,
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Sindh",
+   "source_name": "Wikipedia: History of Sindh",
+   "confidence": "curated-verified"
+  }
+ ]
+}
