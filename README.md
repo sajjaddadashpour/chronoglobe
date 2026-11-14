@@ -18,6 +18,9 @@ Screenshots: `npm install && npx playwright install chromium && node shoot.js` (
 - Click a label or a region to open a card. `GET /api/card?name=&year=` resolves the name to a Wikipedia article (REST summary API, falling back to search). A small alias table handles ambiguous names such as Mali before 1900 → Mali Empire, and Ming Chinese Empire → Ming dynasty. The card shows a short extract (about 480 characters), the source link and the capital(s) from Wikidata P36. If Wikidata has no capital, the card says "unknown". Results are cached in `public/cards/wiki/`.
 - Capital pictures are **AI illustrations** that were pre-generated for 20 major polities and stored as `public/cards/img/<wikipedia-title-slug>.jpg`. They are badged "AI ILLUSTRATION · not a real image". Any other polity shows a "No illustration yet" placeholder. To add one, drop a jpg with the right slug into that folder.
 
+## Atlas passes
+Iran cards read the [Chronoglobe Atlas](https://github.com/sajjaddadashpour/chronoglobe-atlas) (CC BY 4.0 for the data). A pinned commit is compiled to small per-polity JSON and loaded when a card opens. How to bring in the next pass (Korea) is `docs/atlas.md`. Borders are not changed by that pipeline.
+
 ## Data & licenses
 - Borders: [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps), **GPL-3.0** (copy in `public/data/LICENSE-historical-basemaps.txt`, commit in `SOURCE_COMMIT.txt`). If you redistribute the data, keep the license and credit, and share any changes under GPL-3.0. Borders are approximate, and the dataset includes a BORDERPRECISION field.
 - Card text: Wikipedia (CC BY-SA 4.0, attributed with a link on each card). Capitals: Wikidata (CC0).
