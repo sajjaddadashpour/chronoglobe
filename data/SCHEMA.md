@@ -28,5 +28,6 @@ Years are integers, BC negative (no year 0 handling beyond source). `end: null` 
 - New source or dataset = new `sources[]` entry (new type in the builder), never edits to built files.
 - Raw downloads are cached in `tools/.cache/` (gitignored) so rebuilds are reproducible offline.
 - The server (`rulers_db.py`) only reads these files; if no polity matches, the card falls back to live Wikidata and says so.
+- Where `public/atlas/` has a polity for the same map name and year, that pinned Chronoglobe Atlas chunk supersedes these files. See `docs/atlas.md`. Borders are not part of that swap.
 
 Rebuild: `python3 tools/build_rulers.py [ids...] && python3 tools/build_media.py [ids...]`; audit: `python3 tools/audit_rulers.py`.

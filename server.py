@@ -12,7 +12,7 @@ def cpath(kind,f):
     b=os.path.join(CARDS,kind,f)
     return b if os.path.exists(b) else w
 import threading,time
-import rulers_db,card_guard
+import rulers_db,card_guard,atlas_db
 RL={};RLK=threading.Lock()
 def limited(ip,n=5,win=3600):
     now=time.time()
@@ -192,7 +192,14 @@ class H(http.server.SimpleHTTPRequestHandler):
         if s.path.startswith('/api/card'):
             q=urllib.parse.parse_qs(urllib.parse.urlparse(s.path).query);n=(q.get('name') or [''])[0][:120]
             if not n:return s.j(400,{'error':'name required'})
-            y=int((q.get('year') or ['0'])[0] or 0);c=dict(card(n,y));im=pick_img(slug(c.get('title') or n),y)
+            y=int((q.get('year') or ['0'])[0] or 0)
+            aid=atlas_db.resolve(n,y)
+            if aid:  # pinned atlas chunk supersedes the ad-hoc rulers/capitals for this polity
+                c={'name':n,'found':True,'source':'atlas','atlas_id':aid,'atlas_url':atlas_db.chunk_url(aid),'image':None}
+                db=rulers_db.lookup(n,y)
+                if db:c['image']=next((x for x in (pick_img(sl,y) for sl in db['image_slugs']) if x), None)
+                return s.j(200,c)
+            c=dict(card(n,y));im=pick_img(slug(c.get('title') or n),y)
             c['image']=im;db=rulers_db.lookup(n,y)
             if db:  # sourced data layer (data/, see data/SCHEMA.md) wins over live Wikidata guesses
                 c['image']=next((x for x in (pick_img(sl,y) for sl in db['image_slugs']) if x),None)
