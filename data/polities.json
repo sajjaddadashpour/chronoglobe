@@ -1601,18 +1601,6 @@
    ]
   },
   {
-   "id": "hotaki-kandahar",
-   "label": "Hotaki Kandahar",
-   "start": 1709,
-   "end": 1738,
-   "article": "Hotak_dynasty",
-   "sources": [],
-   "government": {
-    "text": "In 1709 Mir Ways, a Hotak chief of the Ghilzay, overthrew Safavid rule in Kandahar and declared independence. The last independent Ghilzay ruler of Kandahar, Shah Hosayn Hotak, was defeated by Nader Shah in 1738.",
-    "source_url": "https://www.iranicaonline.org/articles/gilzi/"
-   }
-  },
-  {
    "id": "c-bolivia",
    "label": "Bolivia",
    "start": 1825,
@@ -15389,17 +15377,8 @@
   "Afsharid Iran": [
    "afsharid-iran"
   ],
-  "Afsharid Khorasan": [
-   "afsharid-iran"
-  ],
   "Zand Dynasty": [
    "zand-iran"
-  ],
-  "Zand Iran": [
-   "zand-iran"
-  ],
-  "Hotaki Kandahar": [
-   "hotaki-kandahar"
   ],
   "Parthia": "lineage:iran",
   "Sasanian dependencies": "lineage:iran",
