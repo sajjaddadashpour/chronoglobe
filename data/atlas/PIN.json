@@ -1,12 +1,12 @@
 {
   "repo": "https://github.com/sajjaddadashpour/chronoglobe-atlas.git",
-  "commit": "0f0fdb735e27ac327257d7efb4eb5542a8e2176c",
+  "commit": "dbbdc44f2256e631713d84593500a5e97df47f5f",
   "expect": {
-    "polities": 38,
-    "rulers": 383,
-    "capitals": 86,
-    "governance": 77,
-    "sources": 131
+    "polities": 65,
+    "rulers": 648,
+    "capitals": 123,
+    "governance": 112,
+    "sources": 393
   },
-  "note": "The site serves only the JSON emitted by tools/atlas/build.py from this commit. Bump the commit (and expect, when the pass grows) and rerun the build. Do not edit public/atlas by hand."
+  "note": "The site serves only the JSON emitted by tools/atlas/build.py from this commit. Bump the commit (and expect, when the pass grows) and rerun the build. Do not edit public/atlas by hand. This pin is atlas main f628a76 (Korea pass merged) plus docs commit dbbdc44, which adds docs/korea/POLITIES.md and ID_MAP.md needed for the site crosswalk."
 }

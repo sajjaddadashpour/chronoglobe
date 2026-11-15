@@ -99,6 +99,12 @@ class BuiltIndex(unittest.TestCase):
         cls.islamic = json.load(open(path, encoding='utf-8'))
         cls.achaemenid = json.load(open(os.path.join(ROOT, 'public', 'atlas', 'p', 'achaemenid.json'), encoding='utf-8'))
         cls.abbasid = json.load(open(os.path.join(ROOT, 'public', 'atlas', 'p', 'abbasid.json'), encoding='utf-8'))
+        korea = ('goguryeo', 'joseon', 'south-korea', 'balhae', 'unified-silla')
+        for pid in korea:
+            path = os.path.join(ROOT, 'public', 'atlas', 'p', f'{pid}.json')
+            if not os.path.isfile(path):
+                raise unittest.SkipTest(f'public/atlas is missing {pid}')
+            setattr(cls, pid.replace('-', '_'), json.load(open(path, encoding='utf-8')))
 
     def test_ongoing_records_display_present_and_deaths_keep_2026(self):
         polity = self.islamic['polity']
@@ -142,6 +148,45 @@ class BuiltIndex(unittest.TestCase):
         self.assertIsNone(atlas_db.resolve('France', 1800))
         # A different basemap shape keeps its own card.
         self.assertIsNone(atlas_db.resolve('Empire of Alexander', -330))
+        # Korea pass: old site ids and snapshot names, including typo variants.
+        self.assertEqual(atlas_db.resolve('Goguryeo', 400), 'goguryeo')
+        self.assertEqual(atlas_db.resolve('Koguryo', 400), 'goguryeo')
+        self.assertEqual(atlas_db.resolve('Joseon', 1600), 'joseon')
+        self.assertEqual(atlas_db.resolve('Korea', 1600), 'joseon')
+        self.assertEqual(atlas_db.resolve('South Korea', 2020), 'south-korea')
+        self.assertEqual(atlas_db.resolve('Korea, Republic of', 2000), 'south-korea')
+        self.assertEqual(atlas_db.resolve('Balhae', 900), 'balhae')
+        self.assertEqual(atlas_db.resolve('Parhae', 800), 'balhae')
+        self.assertEqual(atlas_db.resolve('Unified Silla', 800), 'unified-silla')
+        self.assertEqual(atlas_db.resolve('Silia', 800), 'unified-silla')
+        self.assertEqual(atlas_db.resolve('Silla', 800), 'unified-silla')
+        self.assertEqual(atlas_db.resolve('Silla', 400), 'silla')
+        self.assertEqual(atlas_db.resolve('Gaya', 200), 'gaya')
+        self.assertEqual(atlas_db.resolve('Gojoseon', -300), 'gojoseon')
+        self.assertEqual(atlas_db.resolve('kr-joseon', 1600), 'joseon')
+        self.assertEqual(atlas_db.resolve('c-south-korea', 2020), 'south-korea')
+        self.assertEqual(atlas_db.resolve('polity/joseon', 1600), 'joseon')
+        self.assertEqual(atlas_db.resolve('polity/goguryeo', 400), 'goguryeo')
+        # Culture labels and Chinese Jin stay on the old card.
+        self.assertIsNone(atlas_db.resolve('Paleo-Koreans', -1000))
+        self.assertIsNone(atlas_db.resolve('Koreans', -2000))
+        self.assertIsNone(atlas_db.resolve('Jin', 300))
+
+    def test_korea_chunks_have_rulers_and_sources(self):
+        self.assertGreaterEqual(len(self.goguryeo['rulers']), 28)
+        self.assertGreaterEqual(len(self.joseon['rulers']), 26)
+        self.assertTrue(self.south_korea['rulers'])
+        self.assertGreaterEqual(len(self.balhae['rulers']), 15)
+        self.assertGreaterEqual(len(self.unified_silla['rulers']), 27)
+        self.assertEqual(self.south_korea['polity']['end_display'], 'present')
+        self.assertTrue(self.south_korea['polity']['ongoing'])
+        for chunk in (self.goguryeo, self.joseon, self.south_korea, self.balhae, self.unified_silla):
+            self.assertTrue(chunk['rulers'])
+            self.assertTrue(chunk['sources'])
+            for ruler in chunk['rulers']:
+                for sid in ruler['sources']:
+                    self.assertIn(sid, chunk['sources'])
+                    self.assertTrue(chunk['sources'][sid]['url'].startswith('http'))
 
     def test_credit_is_on_the_chunk(self):
         credit = self.achaemenid['attribution']
