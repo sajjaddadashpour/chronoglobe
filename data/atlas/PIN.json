@@ -1,12 +1,12 @@
 {
   "repo": "https://github.com/sajjaddadashpour/chronoglobe-atlas.git",
-  "commit": "dbbdc44f2256e631713d84593500a5e97df47f5f",
+  "commit": "4d33ac19bd03041bb31437dfebf26655549c26e8",
   "expect": {
     "polities": 65,
-    "rulers": 648,
+    "rulers": 728,
     "capitals": 123,
     "governance": 112,
-    "sources": 393
+    "sources": 395
   },
-  "note": "The site serves only the JSON emitted by tools/atlas/build.py from this commit. Bump the commit (and expect, when the pass grows) and rerun the build. Do not edit public/atlas by hand. This pin is atlas main f628a76 (Korea pass merged) plus docs commit dbbdc44, which adds docs/korea/POLITIES.md and ID_MAP.md needed for the site crosswalk."
+  "note": "The site serves only the JSON emitted by tools/atlas/build.py from this commit. Bump the commit (and expect, when the pass grows) and rerun the build. Do not edit public/atlas by hand. This pin is atlas main 4d33ac1, the merge commit of Iran pass 2 (PR #4: Lane-Poole, Zambaur and Potts). It includes the earlier Korea pass and the docs crosswalk (docs/iran and docs/korea POLITIES.md and ID_MAP.md)."
 }
