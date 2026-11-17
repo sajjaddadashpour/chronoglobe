@@ -1588,8 +1588,8 @@
   {
    "id": "hotaki",
    "label": "Hotak dynasty (in Iran)",
-   "start": 1722,
-   "end": 1729,
+   "start": 1709,
+   "end": 1738,
    "article": "Hotak_dynasty",
    "sources": [
     {
@@ -15181,7 +15181,9 @@
  "snapshots": {
   "Persia": "lineage:iran",
   "Iran": "lineage:iran",
-  "Safavid Empire": "lineage:iran",
+  "Safavid Empire": [
+   "safavid-iran"
+  ],
   "Sasanian Empire": "lineage:iran",
   "Parthian Empire": "lineage:iran",
   "Achaemenid Empire": "lineage:iran",
@@ -15377,8 +15379,17 @@
   "Afsharid Iran": [
    "afsharid-iran"
   ],
+  "Afsharid Khorasan": [
+   "afsharid-iran"
+  ],
   "Zand Dynasty": [
    "zand-iran"
+  ],
+  "Zand Iran": [
+   "zand-iran"
+  ],
+  "Hotaki Kandahar": [
+   "hotaki"
   ],
   "Parthia": "lineage:iran",
   "Sasanian dependencies": "lineage:iran",
