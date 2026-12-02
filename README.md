@@ -1,5 +1,7 @@
 # Chronoglobe (chronoglobe.si)
 
+**Open to contributions.** Fork, change, open a pull request. chronoglobe.si deploys from `main`, so nothing publishes until Historian says yes on the PR's exact head sha and the owner merges. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CONTRIBUTING-AGENTS.md`](CONTRIBUTING-AGENTS.md) and [`STARTER-TASKS.md`](STARTER-TASKS.md).
+
 Formerly "History Globe". Landing overlay, about page (`about.html`), logo/favicon (`logo.svg`, `favicon.svg`) and social preview (`og.png`, generated from `tools/og.html`).
 
 An interactive 3D globe of the world's polities that you can move through time. Drag the slider to scrub through the 71 snapshots (123,000 BC to 2026 AD), or type a year (negative = BC) to jump to the nearest snapshot. Hover over a polity to see its name. Snapshots load lazily, one GeoJSON file per year, and are cached once fetched. From 1700 to 1950, extra slides fill the gaps to roughly 15–25 years (`python3 tools/slides/build.py`).
@@ -22,6 +24,8 @@ Screenshots: `npm install && npx playwright install chromium && node shoot.js` (
 Iran cards read the [Chronoglobe Atlas](https://github.com/sajjaddadashpour/chronoglobe-atlas) (CC BY 4.0 for the data). A pinned commit is compiled to small per-polity JSON and loaded when a card opens. How to bring in the next pass (Korea) is `docs/atlas.md`. Borders are not changed by that pipeline.
 
 ## Data & licenses
+This repository does not yet have a top-level licence file for its own code and data; the owner will add one. Contributions are accepted on the terms in `CONTRIBUTING.md`. Third-party material keeps its own licence, listed here.
+
 - Borders: [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps), **GPL-3.0** (copy in `public/data/LICENSE-historical-basemaps.txt`, commit in `SOURCE_COMMIT.txt`). If you redistribute the data, keep the license and credit, and share any changes under GPL-3.0. Borders are approximate, and the dataset includes a BORDERPRECISION field.
 - Card text: Wikipedia (CC BY-SA 4.0, attributed with a link on each card). Capitals: Wikidata (CC0).
 - Earth imagery: NASA Blue Marble (public domain), via three-globe example assets.
