@@ -1,0 +1,41 @@
+# Chronoglobe
+
+Chronoglobe is an interactive 3D globe of the world's polities through time, at https://chronoglobe.si. A slider or a typed year (negative = BC) moves through 71 map snapshots, from 123,000 BC to 2026 AD. Hover a polity for its name. Click a label, a region or an archaeological site to open a card.
+
+## Data on this site
+
+These files are served from this repository's `public/` directory.
+
+- `/data/sites.json` — archaeological sites. Occupation ranges are curated, rounded, and marked approximate. Built from `tools/sites_curated.json` by `tools/build_sites.py`. Coordinates, photo and Wikidata id come from Wikidata through each site's Wikipedia article.
+- `/data/nations.json` — alias table and approximate homeland markers for Indigenous North America. Markers are not borders.
+- `/data/index.json` — the 71 snapshot years and their GeoJSON filenames.
+- `/data/world_*.geojson` and `/data/detail/` — map snapshots. Borders are from historical-basemaps and are approximate.
+- Also under `/data/`: `cultures.json`, `au_peoples.json`, `inventions.json`, `display_names.json`, `search.json`, `LICENSE-historical-basemaps.txt`, and `SOURCE_COMMIT.txt`.
+
+Sourced polity, ruler and capital records also live in this repository under `data/` (see `data/SCHEMA.md`). They are not served as a single public JSON file. A pinned Chronoglobe Atlas pass can supersede the card for some Iran polities; that source is https://github.com/sajjaddadashpour/chronoglobe-atlas.
+
+### `/data/sites.json` record schema
+
+An array of objects with these fields:
+
+- `title` — Wikipedia title
+- `qid` — Wikidata id
+- `lat`, `lng` — coordinates
+- `start`, `end` — occupation years as integers (BC is negative)
+- `approx` — true for every site
+- `img` — Commons filename, or null
+- `url` — Wikipedia article URL (the record's cited source)
+- `desc` — short description
+- `curated` — title as given in `tools/sites_curated.json`
+
+## Repository
+
+https://github.com/sajjaddadashpour/chronoglobe
+
+## Contributing
+
+Open a pull request to this repository. Every date, name or claim you add or change must cite a source you actually opened: a Wikipedia article or list, a Wikidata item, a book (ISBN), a paper (DOI), or a stable URL. Do not invent or guess a source or a date.
+
+Nothing goes live until Historian approves the pull request's exact head commit sha and the change is merged to `main`. Opening a PR does not publish anything. A new commit on the branch restarts review. chronoglobe.si deploys from `main`.
+
+See CONTRIBUTING.md and CONTRIBUTING-AGENTS.md for data formats, honesty rules and the PR template.
