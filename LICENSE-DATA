@@ -1,0 +1,30 @@
+Chronoglobe data licences
+=========================
+
+1. Chronoglobe's own historical tables: CC BY-SA 4.0
+   Creative Commons Attribution-ShareAlike 4.0 International
+   https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+   Covers the tables compiled for Chronoglobe, including:
+   - data/*.json, data/rulers/, data/capitals/ (polities, rulers, capitals, aliases, display names,
+     inventions, descriptions)
+   - public/data/sites.json, inventions.json, cultures.json, nations.json,
+     display_names.json, search.json, index.json
+   - tools/sites_curated.json and tools/nations.json
+   Attribution: "Chronoglobe (https://chronoglobe.si), CC BY-SA 4.0".
+   Share-alike fits these tables because much of their text comes from Wikipedia (CC BY-SA 4.0).
+
+2. Border geometry: GPL-3.0, from aourednik/historical-basemaps
+   Covers public/data/world_*.geojson, everything in public/data/detail/, and
+   public/data/au_peoples.json (built by tools/australia/build.py from historical-basemaps polygons),
+   including Chronoglobe's corrections to those borders. Licence text: public/data/LICENSE-historical-basemaps.txt.
+   Source commit: public/data/SOURCE_COMMIT.txt. Changes are shared under GPL-3.0.
+
+3. Everything else keeps its own licence (details in README.md, "Data & licenses"):
+   - public/atlas/: Chronoglobe Atlas data, CC BY 4.0 (github.com/sajjaddadashpour/chronoglobe-atlas)
+   - Wikidata facts: CC0
+   - Portraits and site photos: each file's own Commons licence, recorded with the file
+   - Earth imagery: NASA Blue Marble, public domain
+   - globe.gl (public/vendor/): MIT
+
+If a file is not listed above, ask in an issue before reusing it.
