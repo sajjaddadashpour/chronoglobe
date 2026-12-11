@@ -298,6 +298,15 @@ def markdown(a: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+def to_json(a: dict) -> str:
+    """One line per row, so a data change shows as a small diff."""
+    def rows(items):
+        return "[\n" + ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in items) + "\n ]"
+    parts = [f" {json.dumps(k)}: " + (rows(v) if isinstance(v, list) and v and isinstance(v[0], dict)
+                                       else json.dumps(v, ensure_ascii=False)) for k, v in a.items()]
+    return "{\n" + ",\n".join(parts) + "\n}\n"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Chronoglobe gap audit by region and era")
     ap.add_argument("--root", type=Path, default=ROOT)
@@ -305,7 +314,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     a = audit(args.root.resolve())
     md = markdown(a)
-    js = json.dumps(a, indent=1, ensure_ascii=False) + "\n"
+    js = to_json(a)
     out = args.root.resolve() / "docs" / "coverage"
     if args.check:
         same = (out / "GAPS.md").is_file() and (out / "GAPS.md").read_text(encoding="utf-8") == md \
