@@ -1,0 +1,812 @@
+{
+ "_doc": "Chronoglobe leads register: finds made or advanced by remote sensing (lidar, satellite, declassified CORONA/HEXAGON, drone, AI-assisted search) and other overlooked or unconfirmed discoveries. Hand-curated; every source is free to read and was opened on the 'checked' date. Coordinates are deliberately coarse (see docs/leads.md). CC BY-SA 4.0.",
+ "labels": {
+  "confirmed": "ground-checked (excavation, survey or field visit) and published in a peer-reviewed venue or by the responsible heritage authority",
+  "debated": "published, but scholars openly dispute the date, the interpretation or whether it is a site at all",
+  "unconfirmed lead": "spotted remotely and published or announced, not yet ground-checked"
+ },
+ "precision": {
+  "site": "the coordinate printed in the source, rounded to 0.1 degree",
+  "area": "the area the source names, rounded to 0.1 degree",
+  "region": "the nearest town, district or basin the source names, rounded to 0.5 degree; never a derived site location"
+ },
+ "items": [
+  {
+   "id": "gawri-wall-sar-pol-e-zahab",
+   "title": "Gawri Wall",
+   "region": "Iran",
+   "country": "Iran",
+   "lat": 34.5,
+   "lng": 46.0,
+   "precision": "region",
+   "period": "possibly Parthian or Sasanian (3rd century BCE to 7th century CE); the author calls the date tentative",
+   "start": -247,
+   "end": 651,
+   "method": [
+    "survey"
+   ],
+   "found": 2019,
+   "label": "confirmed",
+   "why_label": "A field survey traced the wall on the ground and published it in Antiquity, but its date and builder are still unknown, and the author says the Partho-Sasanian date is speculative.",
+   "summary": "A survey in Sar Pol-e Zahab County, Kermanshah, followed a dry-stone wall for more than 100 km along the western Zagros foothills near the Iraq border. Pottery along its line points to a Parthian or Sasanian origin, though an Ottoman-era frontier work has not been ruled out.",
+   "sources": [
+    {
+     "title": "The Gawri Wall: a possible Partho-Sasanian structure in the western foothills of the Zagros Mountains",
+     "publisher": "Antiquity (Project Gallery), vol. 93, issue 370",
+     "year": 2019,
+     "url": "https://www.cambridge.org/core/product/C0BAF0AB27D9349C3DAD4D9F33F5324C/core-reader",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "gorgan-wall-hinterland-qaleh-kharabeh",
+   "title": "Great Wall of Gorgan hinterland: Qaleh Kharabeh and relict canals",
+   "region": "Iran",
+   "country": "Iran",
+   "lat": 37.1,
+   "lng": 54.4,
+   "precision": "site",
+   "period": "Sasanian, c. 5th to early 7th century CE (settlements north of the Wall mainly Parthian or earlier)",
+   "start": 420,
+   "end": 650,
+   "method": [
+    "corona",
+    "satellite",
+    "survey"
+   ],
+   "found": 2008,
+   "label": "confirmed",
+   "why_label": "Features picked out on declassified CORONA and GAMBIT images were visited, surveyed by magnetometer and excavated, and the results appeared in the peer-reviewed journal Iran.",
+   "summary": "Cold War spy-satellite photos guided fieldwork along the Sasanian Great Wall of Gorgan, leading to large square campaign bases such as Qaleh Kharabeh, canals feeding the wall zone and older settlements north of it. Excavation and geophysics then checked many of these features on the ground.",
+   "sources": [
+    {
+     "title": "Sasanian Walls, Hinterland Fortresses and Abandoned Ancient Irrigated Landscapes: The 2007 Season on the Great Wall of Gorgan and the Wall of Tammishe",
+     "publisher": "Iran (British Institute of Persian Studies), vol. 46; author copy in University of Edinburgh repository",
+     "year": 2008,
+     "url": "https://www.pure.ed.ac.uk/ws/files/11872987/Sasanian_walls_hinterland_fortresses_and_abandoned_ancient_irrigated_landscapes.pdf",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "keshit-lut-desert",
+   "title": "Keshit, Bronze Age urban centre on the Lut Desert edge",
+   "region": "Iran",
+   "country": "Iran",
+   "lat": 30.5,
+   "lng": 57.5,
+   "precision": "region",
+   "period": "late 4th and 3rd millennium BCE (Early Bronze Age)",
+   "start": -3200,
+   "end": -2000,
+   "method": [
+    "survey",
+    "satellite"
+   ],
+   "found": 2014,
+   "label": "confirmed",
+   "why_label": "A reconnaissance team visited the site and collected surface pottery, and the find was published in Antiquity's Project Gallery, though the survey is described as preliminary.",
+   "summary": "A survey of the western edge of the Lut Desert recorded a sand-covered site of about 400 ha south of Shahdad, with dense pottery, metal objects, slag and kiln waste. Its size and layout were outlined from Google Earth imagery together with the surface survey.",
+   "sources": [
+    {
+     "title": "Keshit: an early Bronze Age urban centre on the western edge of the Lut Desert, south-eastern Iran",
+     "publisher": "Antiquity (Project Gallery), vol. 88, issue 341",
+     "year": 2014,
+     "url": "https://www.cambridge.org/core/product/E22865F9CFDDC4B6184FADF9B976E157/core-reader",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "gorgan-plain-qanats-ai",
+   "title": "Qanat networks detected by AI in HEXAGON and CORONA imagery (Gorgan Plain)",
+   "region": "Iran",
+   "country": "Iran",
+   "lat": 37.0,
+   "lng": 54.5,
+   "precision": "region",
+   "period": "undated historic underground irrigation visible on 1971 imagery",
+   "start": null,
+   "end": null,
+   "method": [
+    "ai-assisted",
+    "corona",
+    "satellite"
+   ],
+   "found": 2024,
+   "label": "unconfirmed lead",
+   "why_label": "The qanat shafts were detected automatically on declassified images, and the paper reports no field checks of the detections.",
+   "summary": "A YOLO deep-learning model trained on 1971 HEXAGON spy-satellite images picked out qanat shafts on Iran's Gorgan Plain and in Afghanistan and Morocco, and was also tested on CORONA images of the Gorgan Plain. It found most shafts with high precision, giving a fast first map of irrigation systems that are disappearing.",
+   "sources": [
+    {
+     "title": "Deep learning-based detection of qanat underground water distribution systems using HEXAGON spy satellite imagery",
+     "publisher": "Journal of Archaeological Science, vol. 171 (repository record)",
+     "year": 2024,
+     "url": "https://www.recercat.cat/handle/2072/537837?show=full",
+     "access": "open"
+    },
+    {
+     "title": "News item on the qanat AI model (UnderTheSands project)",
+     "publisher": "Catalan Institute of Classical Archaeology (ICAC)",
+     "year": 2024,
+     "url": "https://icac.cat/en/actualitat/noticies/2024/qanats-ai-giap/?pdf=96008",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "sistan-eamena-remote-inventory",
+   "title": "Sistan historical landscape: remote inventory of 1,641 heritage places",
+   "region": "Iran",
+   "country": "Iran; Afghanistan",
+   "lat": 31.0,
+   "lng": 61.5,
+   "precision": "region",
+   "period": "mixed; of places with a period, most are Islamic-era, with a few Chalcolithic, Bronze Age, Iron Age and pre-Islamic places; 944 places undated",
+   "start": 650,
+   "end": 1900,
+   "method": [
+    "satellite"
+   ],
+   "found": 2024,
+   "label": "unconfirmed lead",
+   "why_label": "All places were recorded from Google Earth imagery only, and the authors note that periods are hard to judge without fieldwork.",
+   "summary": "The EAMENA project scanned about 16,875 km² of satellite imagery around Zabol and recorded 1,641 settlements, buildings and irrigation works across the Iran-Afghanistan border. The open dataset is meant to track damage from drought, farming and building.",
+   "sources": [
+    {
+     "title": "Historical Landscape of Sistan in Iran and Afghanistan: EAMENA Dataset for Assessing Environmental Impact on Cultural Heritage",
+     "publisher": "Journal of Open Archaeology Data",
+     "year": 2024,
+     "url": "https://storage.googleapis.com/jnl-up-j-joad-files/journals/1/articles/123/65e5cffd47bac.pdf",
+     "access": "open"
+    },
+    {
+     "title": "DOAJ record for the article",
+     "publisher": "Directory of Open Access Journals",
+     "year": 2024,
+     "url": "https://doaj.org/article/9e02fb21a0214121a2f509eede2a9f58",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "seseong-mountain-fortress-lidar",
+   "title": "Seseong Mountain Fortress (Cheonan)",
+   "region": "Korea",
+   "country": "South Korea",
+   "lat": 37.0,
+   "lng": 127.0,
+   "precision": "region",
+   "period": "Three Kingdoms period (Three Kingdoms earthenware found at the site)",
+   "start": -57,
+   "end": 668,
+   "method": [
+    "lidar"
+   ],
+   "found": 2023,
+   "label": "confirmed",
+   "why_label": "The fortress is known from a 2017 field survey and Three Kingdoms pottery, and the lidar wall outline matches that survey; the lidar study itself did no new ground checks.",
+   "summary": "Lidar filters traced the forest-hidden wall line of a hilltop fortress in Seongnam-myeon, Cheonan, and showed its east, west and south walls in detail where air photos and ground walks could not. The outline differs from the officially protected area but fits the earlier field survey.",
+   "sources": [
+    {
+     "title": "Case Study of a Korean Archaeological Survey using LiDAR",
+     "publisher": "International Journal of Korean History, vol. 28 no. 1",
+     "year": 2023,
+     "url": "https://ijkh.khistory.org/journal/view.php?doi=10.22372%2Fijkh.2023.28.1.99",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "yesan-mountain-fortress-lidar",
+   "title": "Yesan Mountain Fortress",
+   "region": "Korea",
+   "country": "South Korea",
+   "lat": 36.5,
+   "lng": 127.0,
+   "precision": "region",
+   "period": "not stated in the abstract; fortress known from earlier excavation reports",
+   "start": null,
+   "end": null,
+   "method": [
+    "lidar"
+   ],
+   "found": 2023,
+   "label": "confirmed",
+   "why_label": "The fortress has been excavated before, and the lidar results were checked against those excavation reports, but the new lidar mapping was not separately ground-checked.",
+   "summary": "Lidar visualisation and GIS were used to map the whole of a large forested mountain fortress in Yesan County, South Chungcheong, giving an overall view that ground survey alone could not. The authors present it as a model for lidar work in Korea's wooded hills.",
+   "sources": [
+    {
+     "title": "Archaeological Survey and Image Visualization Study of Yesan Mountain Fortress Using LiDAR Technology",
+     "publisher": "The Journal of Korean Field Archaeology, no. 46",
+     "year": 2023,
+     "url": "https://www.earticle.net/Article/A427167",
+     "access": "abstract only"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "gyeongju-tomb-groups-lidar",
+   "title": "Jangsan and Chunghyo-dong tomb groups (Gyeongju) mapped by lidar",
+   "region": "Korea",
+   "country": "South Korea",
+   "lat": 36.0,
+   "lng": 129.0,
+   "precision": "region",
+   "period": "Three Kingdoms to Unified Silla",
+   "start": -57,
+   "end": 935,
+   "method": [
+    "lidar"
+   ],
+   "found": 2023,
+   "label": "unconfirmed lead",
+   "why_label": "The tomb groups are known, but the lidar relocation of colonial-era excavated tombs and the mapping of unsurveyed mounds are not reported as field-checked in the abstract.",
+   "summary": "A lidar survey by the Gyeongju National Research Institute of Cultural Heritage mapped two hillside tomb groups in Seoak-dong, relocating ten tombs dug during the Japanese colonial period and recording the state of mounds never surveyed. The study argues lidar should come before field survey on steep, wooded tomb sites.",
+   "sources": [
+    {
+     "title": "Survey on the distribution of ancient tombs using LiDAR measurement method",
+     "publisher": "Korean Journal of Heritage: History & Science, vol. 56 no. 4",
+     "year": 2023,
+     "url": "https://koreascience.kr/article/JAKO202344743274903.page?lang=en",
+     "access": "abstract only"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "kaesong-joseon-royal-tombs-remote",
+   "title": "Je-reung and Hu-reung, Joseon royal tombs in North Korea",
+   "region": "Korea",
+   "country": "North Korea",
+   "lat": 38.0,
+   "lng": 126.5,
+   "precision": "region",
+   "period": "early Joseon dynasty (late 14th to early 15th century)",
+   "start": 1392,
+   "end": 1450,
+   "method": [
+    "satellite"
+   ],
+   "found": 2025,
+   "label": "unconfirmed lead",
+   "why_label": "Their condition was judged only from Google Earth images because fieldwork in North Korea is not possible, and the author calls for ground checks.",
+   "summary": "Free high-resolution satellite images of two royal tombs near Kaesong, left out of the South Korean World Heritage listing, show mounds, terraces and some stone figures still in place. Hu-reung has lost its shrine and stele pavilion, but both tombs appear largely intact.",
+   "sources": [
+    {
+     "title": "Utilizing Remote Sensing for the Investigation of North Korean Cultural Heritage: A Case of Unregistered Royal Tombs of the Joseon Dynasty in North Korea",
+     "publisher": "ISPRS Archives, vol. XLVIII-M-9-2025 (CIPA Symposium)",
+     "year": 2025,
+     "url": "https://isprs-archives.copernicus.org/articles/XLVIII-M-9-2025/687/2025/",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "northwest-india-historical-map-mounds",
+   "title": "Mounds from old Survey of India maps, Haryana and Punjab",
+   "region": "South Asia",
+   "country": "India",
+   "lat": 29.5,
+   "lng": 76.0,
+   "precision": "region",
+   "period": "mainly proto-historic (Indus and Painted Grey Ware), some later",
+   "start": -3300,
+   "end": -600,
+   "method": [
+    "other",
+    "survey"
+   ],
+   "found": 2019,
+   "label": "confirmed",
+   "why_label": "The team visited 779 mapped mound features on the ground and published the results in an open peer-reviewed journal.",
+   "summary": "Mound symbols on early 20th-century Survey of India maps were checked in the field around Sirsa, Tohana and Jind, and 199 matched surviving archaeological sites, 169 of them not reported before. The work suggests many sites on the plains are still unrecorded.",
+   "sources": [
+    {
+     "title": "Re-Discovering Ancient Landscapes: Archaeological Survey of Mound Features from Historical Maps in Northwest India",
+     "publisher": "Remote Sensing (MDPI), vol. 11 no. 18",
+     "year": 2019,
+     "url": "https://www.mdpi.com/2072-4292/11/18/2089",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tilaurakot-kapilavastu-city-plan",
+   "title": "Tilaurakot-Kapilavastu city plan",
+   "region": "South Asia",
+   "country": "Nepal",
+   "lat": 27.5,
+   "lng": 83.0,
+   "precision": "region",
+   "period": "c. 8th century BCE to the first half of the 1st millennium CE",
+   "start": -800,
+   "end": 500,
+   "method": [
+    "other",
+    "drone"
+   ],
+   "found": 2018,
+   "label": "confirmed",
+   "why_label": "Geophysical and drone mapping were followed by targeted excavation that confirmed the layout, reported by Durham University's project.",
+   "summary": "Geophysical survey with drone mapping revealed a grid-planned Early Historic city with streets, houses, gateways, a central walled complex and a large tank, plus a monastery outside. Excavation confirmed parts of the plan, including a northern gate.",
+   "sources": [
+    {
+     "title": "Tilaurakot (research project page)",
+     "publisher": "Durham University, Department of Archaeology",
+     "year": 2018,
+     "url": "https://dur.ac.uk/departments/academic/archaeology/research/archaeology-research-projects/tilaurakot/",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "cholistan-mounds-machine-learning",
+   "title": "Cholistan Desert mounds detected by machine learning",
+   "region": "South Asia",
+   "country": "Pakistan",
+   "lat": 28.5,
+   "lng": 71.5,
+   "precision": "region",
+   "period": "Indus Civilisation, c. 3300-1500 BCE (and later)",
+   "start": -3300,
+   "end": -1500,
+   "method": [
+    "satellite",
+    "ai-assisted"
+   ],
+   "found": 2020,
+   "label": "unconfirmed lead",
+   "why_label": "Mound-like signatures were mapped from radar and multispectral satellite data, and the sources do not report field checks of the new detections.",
+   "summary": "A classifier run in Google Earth Engine on radar and multispectral satellite data mapped mound-like features across about 36,000 km² of the Cholistan Desert. It suggests far more Indus-era mounds than recorded, reaching further south and east into the desert.",
+   "sources": [
+    {
+     "title": "Automated detection of archaeological mounds using machine-learning classification of multisensor and multitemporal satellite data (PNAS)",
+     "publisher": "University of Cambridge repository",
+     "year": 2020,
+     "url": "https://www.repository.cam.ac.uk/handle/1810/307675",
+     "access": "abstract only"
+    },
+    {
+     "title": "Cloud computing and machine learning are identifying archaeological sites from space",
+     "publisher": "University of Cambridge, Department of Archaeology",
+     "year": 2020,
+     "url": "https://www.arch.cam.ac.uk/news/cloud-computing-and-machine-learning-are-identifying-archaeological-sites-space",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "indus-historical-maps-mask-rcnn",
+   "title": "Nearly 6,000 mound candidates from historical maps of India and Pakistan",
+   "region": "South Asia",
+   "country": "India; Pakistan",
+   "lat": 28.0,
+   "lng": 70.0,
+   "precision": "region",
+   "period": "undated; maps made c. 1898-1954",
+   "start": null,
+   "end": null,
+   "method": [
+    "ai-assisted",
+    "other"
+   ],
+   "found": 2023,
+   "label": "unconfirmed lead",
+   "why_label": "The 5,947 mound features were detected automatically on old maps, and the authors say they still need checking by imagery, archives and ground survey.",
+   "summary": "A Mask R-CNN model trained with curriculum learning scanned Survey of India sheets covering about 470,500 km², mostly in the Indus basin, and flagged 5,947 mound symbols. Many may mark sites that have since been flattened.",
+   "sources": [
+    {
+     "title": "Curriculum learning-based strategy for low-density archaeological mound detection from historical maps in India and Pakistan",
+     "publisher": "Scientific Reports, vol. 13",
+     "year": 2023,
+     "url": "https://www.nature.com/articles/s41598-023-38190-x",
+     "access": "open"
+    },
+    {
+     "title": "PubMed Central copy",
+     "publisher": "PubMed Central",
+     "year": 2023,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10338521",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "spin-boldak-remote-survey",
+   "title": "Spin Boldak remote survey: karez, forts and caravanserais",
+   "region": "South Asia",
+   "country": "Afghanistan",
+   "lat": 31.0,
+   "lng": 66.5,
+   "precision": "region",
+   "period": "mixed: forts possibly 10th-12th century CE, caravanserais possibly 16th-17th century CE, many features modern",
+   "start": 900,
+   "end": 1700,
+   "method": [
+    "satellite",
+    "corona"
+   ],
+   "found": 2018,
+   "label": "unconfirmed lead",
+   "why_label": "The 2,683 features were mapped from imagery only because fieldwork in this conflict zone was not feasible, and dates rest on comparison with other sites.",
+   "summary": "Using CORONA, modern satellite and aerial images, a team mapped a 30 x 50 km block of Kandahar province, recording karez shafts, reservoirs, forts, mounds, campsites and two standard-plan caravanserais. The caravanserais seem to belong to a chain along the northern rim of the Registan desert.",
+   "sources": [
+    {
+     "title": "Untangling Palimpsest Landscapes in Conflict Zones: A 'Remote Survey' in Spin Boldak, Southeast Afghanistan",
+     "publisher": "Journal of Field Archaeology (author copy, ISAC, University of Chicago)",
+     "year": 2018,
+     "url": "https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/Research/Franklin%20and%20Hammer2018%20copy.pdf",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tugunbulak-tashbulak",
+   "title": "Tugunbulak and Tashbulak",
+   "region": "Central Asia",
+   "country": "Uzbekistan",
+   "lat": 39.5,
+   "lng": 68.0,
+   "precision": "region",
+   "period": "6th-11th century CE",
+   "start": 500,
+   "end": 1100,
+   "method": [
+    "lidar",
+    "drone"
+   ],
+   "found": 2024,
+   "label": "confirmed",
+   "why_label": "Both towns were found by foot survey in 2011-2015 and partly excavated, and the drone-lidar maps were published in Nature.",
+   "summary": "Drone lidar mapped two medieval Silk Road towns at about 2,000-2,200 m in the mountains of south-eastern Uzbekistan, showing walls, plazas, roads and houses. Tugunbulak covers about 120 ha, and a fortified building there may have been a steel workshop.",
+   "sources": [
+    {
+     "title": "High-res lidar exposes large, high-elevation cities along Asia's Silk Roads",
+     "publisher": "Washington University in St. Louis, Arts & Sciences",
+     "year": 2024,
+     "url": "https://artsci.washu.edu/node/27790",
+     "access": "open"
+    },
+    {
+     "title": "Large-scale medieval urbanism traced by UAV-lidar in highland Central Asia (Nature 634)",
+     "publisher": "RePEc/IDEAS record",
+     "year": 2024,
+     "url": "https://ideas.repec.org/a/nat/nature/v634y2024i8036d10.1038_s41586-024-08086-5.html",
+     "access": "abstract only"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "mustatils-northwest-arabia",
+   "title": "Mustatils of north-western Arabia",
+   "region": "West Asia",
+   "country": "Saudi Arabia",
+   "lat": 26.5,
+   "lng": 38.0,
+   "precision": "region",
+   "period": "Late Neolithic, 6th millennium BCE",
+   "start": -6000,
+   "end": -5000,
+   "method": [
+    "satellite",
+    "survey"
+   ],
+   "found": 2021,
+   "label": "confirmed",
+   "why_label": "Hundreds were spotted on satellite imagery, then 39 were ground-surveyed and one was excavated and radiocarbon dated, and the work was published in Antiquity.",
+   "summary": "More than 1,000 long rectangular stone enclosures are known across north-western Saudi Arabia, 641 of them found on public satellite imagery. An excavated example east of AlUla held cattle remains dated to the sixth millennium BCE, pointing to ritual use.",
+   "sources": [
+    {
+     "title": "The mustatils: cult and monumentality in Neolithic north-western Arabia",
+     "publisher": "Antiquity, vol. 95 (381)",
+     "year": 2021,
+     "url": "https://www.cambridge.org/core/product/80E2AD8B538C268E7CA5C3C29CB4EC52",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "roman-frontier-forts-corona",
+   "title": "396 fort-like buildings on Rome's eastern frontier seen in spy-satellite images",
+   "region": "West Asia",
+   "country": "Syria; Iraq",
+   "lat": 36.0,
+   "lng": 39.0,
+   "precision": "region",
+   "period": "hypothesised Roman and late Roman, c. 2nd-6th century CE",
+   "start": 100,
+   "end": 600,
+   "method": [
+    "corona"
+   ],
+   "found": 2023,
+   "label": "unconfirmed lead",
+   "why_label": "The forts were identified on CORONA and HEXAGON images only, with no ground checks or direct dating reported.",
+   "summary": "A study of declassified 1960s-70s satellite images found 396 previously undocumented forts across the northern Fertile Crescent from western Syria to Mosul. Their spread east to west suggests they guarded trade and travel routes rather than forming a north-south defensive wall.",
+   "sources": [
+    {
+     "title": "A wall or a road? A remote sensing-based investigation of fortifications on Rome's eastern frontier",
+     "publisher": "Antiquity, vol. 97 (396)",
+     "year": 2023,
+     "url": "https://www.cambridge.org/core/journals/antiquity/article/wall-or-a-road-a-remote-sensingbased-investigation-of-fortifications-on-romes-eastern-frontier/8FE59FB0D5476EA329614EEC6DC414FD",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "mahendraparvata-phnom-kulen",
+   "title": "Mahendraparvata, Phnom Kulen",
+   "region": "Southeast Asia",
+   "country": "Cambodia",
+   "lat": 13.5,
+   "lng": 104.0,
+   "precision": "region",
+   "period": "8th-9th century CE (palace radiocarbon dates c. 770-835 CE); mound fields c. 10th century",
+   "start": 770,
+   "end": 1000,
+   "method": [
+    "lidar",
+    "survey"
+   ],
+   "found": 2019,
+   "label": "confirmed",
+   "why_label": "Researchers visited 598 lidar features and excavated in 2013, 2014 and 2016, and published in Antiquity.",
+   "summary": "Airborne lidar in 2012 and 2015 mapped a planned early Angkorian city on the Kulen plateau, about 30 km from Angkor Wat, with a grid of embankments, temples and a palace. Ground visits and excavation dated it to the reign of Jayavarman II.",
+   "sources": [
+    {
+     "title": "Mahendraparvata: an early Angkor-period capital defined through airborne laser scanning at Phnom Kulen",
+     "publisher": "Antiquity, vol. 93 (371)",
+     "year": 2019,
+     "url": "https://core-prod.cambridgecore.org/core/services/aop-cambridge-core/content/view/CAC3E93D6046CC27D862C1E333FD0713/S0003598X19001339a.pdf/mahendraparvata_an_early_angkorperiod_capital_defined_through_airborne_laser_scanning_at_phnom_kulen.pdf",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "gunung-padang",
+   "title": "Gunung Padang",
+   "region": "Southeast Asia",
+   "country": "Indonesia",
+   "lat": -7.0,
+   "lng": 107.0,
+   "precision": "region",
+   "period": "disputed: the retracted 2023 paper claimed building phases back to the late Ice Age; the megalithic terraces themselves are not securely dated",
+   "start": null,
+   "end": null,
+   "method": [
+    "other"
+   ],
+   "found": 2023,
+   "label": "debated",
+   "why_label": "A 2023 paper claimed the hill is a man-made pyramid many thousands of years old, but the publisher retracted it in 2024 because the dated soil was not linked to any human-made feature.",
+   "summary": "Using seismic tomography, resistivity, ground-penetrating radar and cores, an Indonesian team argued that the megalithic site in West Java sits on a hill built in stages from the late Ice Age. Critics and the journal rejected that reading, and the paper was retracted over the authors' objections.",
+   "sources": [
+    {
+     "title": "News report on the authors' 2023 claims (paper in Archaeological Prospection)",
+     "publisher": "Phys.org",
+     "year": 2023,
+     "url": "https://phys.org/news/2023-11-evidence-strongly-indonesia-gunung-padang.pdf",
+     "access": "open"
+    },
+    {
+     "title": "Controversial pyramid paper retracted when authors turn out to have radiocarbon-dated nearby dirt",
+     "publisher": "Retraction Watch",
+     "year": 2024,
+     "url": "https://retractionwatch.com/2024/03/20/controversial-pyramid-paper-retracted-when-authors-turn-out-to-have-radiocarbon-dated-nearby-dirt",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "casarabe-culture-llanos-de-mojos",
+   "title": "Casarabe culture settlements (Cotoca, Salvatierra)",
+   "region": "Americas",
+   "country": "Bolivia",
+   "lat": -15.0,
+   "lng": -65.0,
+   "precision": "region",
+   "period": "c. 500-1400 CE",
+   "start": 500,
+   "end": 1400,
+   "method": [
+    "lidar"
+   ],
+   "found": 2022,
+   "label": "confirmed",
+   "why_label": "The sites had been excavated for two decades before the lidar survey, and the results were published in Nature.",
+   "summary": "Lidar over about 200 km² of the Llanos de Mojos showed two very large Casarabe settlements with stepped platforms, pyramids, causeways, canals and reservoirs in a four-tier network. The authors describe it as low-density urbanism new to Amazonia.",
+   "sources": [
+    {
+     "title": "News release on 'Lidar reveals pre-Hispanic low-density urbanism in the Bolivian Amazon'",
+     "publisher": "University of Bonn",
+     "year": 2022,
+     "url": "https://www.uni-bonn.de/en/news/110-2022",
+     "access": "open"
+    },
+    {
+     "title": "Lidar reveals pre-Hispanic low-density urbanism in the Bolivian Amazon (Nature 606)",
+     "publisher": "PubMed",
+     "year": 2022,
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35614221/",
+     "access": "abstract only"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "nazca-figurative-geoglyphs-ai",
+   "title": "303 new Nazca figurative geoglyphs found with AI",
+   "region": "Americas",
+   "country": "Peru",
+   "lat": -15.0,
+   "lng": -75.0,
+   "precision": "region",
+   "period": "mostly Nasca period, c. 100 BCE-650 CE (relief type c. 100 BCE-50 CE or earlier)",
+   "start": -100,
+   "end": 650,
+   "method": [
+    "ai-assisted",
+    "survey"
+   ],
+   "found": 2024,
+   "label": "confirmed",
+   "why_label": "All 303 new geoglyphs were confirmed in a field survey in 2022/23 and published in PNAS; nearly 1,000 further AI candidates are still unchecked.",
+   "summary": "A deep-learning model scanned 10 cm aerial images of the Nazca Pampa and flagged candidates, which a six-month field survey turned into 303 new figurative geoglyphs, nearly doubling the known number. Most are small relief figures beside footpaths.",
+   "sources": [
+    {
+     "title": "AI-accelerated Nazca survey nearly doubles the number of known figurative geoglyphs and sheds light on their purpose",
+     "publisher": "PNAS, vol. 121 no. 40 (PubMed Central copy)",
+     "year": 2024,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11459208",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "ocomtun-campeche",
+   "title": "Ocomtún",
+   "region": "Americas",
+   "country": "Mexico",
+   "lat": 18.5,
+   "lng": -89.5,
+   "precision": "region",
+   "period": "Classic Maya, c. 250-1000 CE, mostly Late Classic 600-800 CE",
+   "start": 250,
+   "end": 1000,
+   "method": [
+    "lidar",
+    "survey"
+   ],
+   "found": 2023,
+   "label": "confirmed",
+   "why_label": "Mexico's heritage authority INAH reports that field inspections in May and June 2023 confirmed the structures seen in the lidar data.",
+   "summary": "Airborne lidar flown in 2023 over the Balamkú reserve in southern Campeche revealed a Maya centre of more than 50 ha with pyramids, plazas and an acropolis. A team led by Ivan Šprajc then reached it on foot and confirmed the remains.",
+   "sources": [
+    {
+     "title": "Boletín 384 (Ocomtún)",
+     "publisher": "Instituto Nacional de Antropología e Historia (INAH)",
+     "year": 2023,
+     "url": "https://www.inah.gob.mx/images/boletines/2023/384/Boletin%20384.pdf",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "upano-valley-garden-cities",
+   "title": "Upano Valley settlements",
+   "region": "Americas",
+   "country": "Ecuador",
+   "lat": -2.5,
+   "lng": -78.0,
+   "precision": "region",
+   "period": "c. 500 BCE to 400-600 CE",
+   "start": -500,
+   "end": 600,
+   "method": [
+    "lidar",
+    "survey"
+   ],
+   "found": 2024,
+   "label": "confirmed",
+   "why_label": "Lidar features were tested by large-scale excavations at sites such as Sangay, and the study was published in Science.",
+   "summary": "A lidar survey of about 600 km² in Ecuador's Amazonian foothills revealed thousands of earthen platforms laid out in planned settlements linked by wide straight roads, with drained fields and terraces. Excavations dated the occupation to roughly a thousand years from about 500 BCE.",
+   "sources": [
+    {
+     "title": "News release on 'Two thousand years of garden urbanism in the Upper Amazon' (Science, 2024)",
+     "publisher": "CNRS News",
+     "year": 2024,
+     "url": "https://news.cnrs.fr/node/2043",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "amazon-hidden-earthworks",
+   "title": "24 new Amazonian earthworks and a forecast of 10,000 more",
+   "region": "Americas",
+   "country": "Brazil",
+   "lat": -3.5,
+   "lng": -62.0,
+   "precision": "region",
+   "period": "mostly c. 1500-500 years before present",
+   "start": 450,
+   "end": 1450,
+   "method": [
+    "lidar"
+   ],
+   "found": 2023,
+   "label": "unconfirmed lead",
+   "why_label": "The 24 new earthworks were spotted on lidar transects and judged human-made by experts, but no field checks are described, and the 10,000+ figure is a model prediction.",
+   "summary": "Visual search of about 5,300 km² of lidar transects across the Amazon found 24 unreported earthworks, including a fortified plaza town in the Upper Xingu and geoglyphs in Acre. A model built on these and known sites predicts at least 10,000 more earthworks still hidden under forest.",
+   "sources": [
+    {
+     "title": "More than 10,000 pre-Columbian earthworks are still hidden throughout Amazonia (Science 382)",
+     "publisher": "White Rose eprints (author copy)",
+     "year": 2023,
+     "url": "https://eprints.whiterose.ac.uk/203912/1/ade2541_CombinedPDF.pdf",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "valeriana-campeche",
+   "title": "Valeriana",
+   "region": "Americas",
+   "country": "Mexico",
+   "lat": 18.5,
+   "lng": -89.5,
+   "precision": "region",
+   "period": "Classic Maya (250-900 CE), possibly founded before 150 CE",
+   "start": 150,
+   "end": 900,
+   "method": [
+    "lidar"
+   ],
+   "found": 2024,
+   "label": "unconfirmed lead",
+   "why_label": "The authors state that no field validation has taken place, and INAH says field surveys should come next.",
+   "summary": "Lidar collected in 2013 for forest monitoring showed a dense, previously unknown Maya urban area in Campeche, with two monumental hubs, a causeway, temple pyramids, a ballcourt and a reservoir. It is part of a 122 km² survey that recorded more than 6,700 structures.",
+   "sources": [
+    {
+     "title": "Running out of empty space: environmental lidar and the crowded ancient landscape of Campeche, Mexico",
+     "publisher": "Antiquity, vol. 98 (401)",
+     "year": 2024,
+     "url": "https://core-prod.cambridgecore.org/core/services/aop-cambridge-core/content/view/FFDB435047017853F26CFC5D8804B08D/S0003598X24001480a.pdf/running-out-of-empty-space-environmental-lidar-and-the-crowded-ancient-landscape-of-campeche-mexico.pdf",
+     "access": "open"
+    },
+    {
+     "title": "Boletín 676 (Valeriana)",
+     "publisher": "Instituto Nacional de Antropología e Historia (INAH)",
+     "year": 2024,
+     "url": "https://inah.gob.mx/images/boletines/2024/676/Boletin%20676.pdf",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-11"
+  }
+ ]
+}

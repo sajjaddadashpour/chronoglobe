@@ -23,6 +23,8 @@ Screenshots: `npm install && npx playwright install chromium && node shoot.js` (
 ## Atlas passes
 Iran cards read the [Chronoglobe Atlas](https://github.com/sajjaddadashpour/chronoglobe-atlas) (CC BY 4.0 for the data). A pinned commit is compiled to small per-polity JSON and loaded when a card opens. How to bring in the next pass (Korea) is `docs/atlas.md`. Borders are not changed by that pipeline.
 
+The leads register (satellite and lidar finds, each with its confidence label, shown as hollow rings) is explained in `docs/leads.md`.
+
 ## Data & licenses
 - **Code**: MIT (`LICENSE`).
 - **Chronoglobe's own historical tables** (polities, rulers, capitals, sites, inventions and similar): CC BY-SA 4.0 (`LICENSE-DATA`).
