@@ -19,14 +19,20 @@ The checker reports consistency, never accuracy.
   failing the run. Fix a record, then remove its line from the baseline. Never add a line just to
   make a run pass.
 - **Possible:** may be fine, may not. A year 0 (Chronoglobe counts BC as negative years with no
-  year 0), or a map name whose registry polities do not cover a snapshot year, so its card falls
-  back to Wikipedia.
+  year 0), a map name whose registry polities do not cover a snapshot year, so its card falls
+  back to Wikipedia, or a reign with no end given under a polity that has ended.
 - **Needs a label:** a legal historical state the data cannot name yet. A ruler or capital outside
-  its polity's span (a founder before the conventional start, a king in exile, a titular ruler), or
-  two holders of one title at once (co-rule, regency, rival claimants, a council). Grouped by polity
-  and title.
+  its polity's span (proclaimed before the conventional start, an office in a predecessor state, in
+  exile, titular, or the record belongs to another polity), or two holders of one title at once
+  (co-rule, regency, an acting or interim holder, rival claimants, a council, approximate dates).
+  Overlaps are grouped by polity and title. A date that is not a whole year is listed here too,
+  because it cannot be checked.
 - **Registry and atlas differ:** where this site's hand-curated registry and the pinned Chronoglobe
   Atlas give a polity different dates, both are shown. Iran-lineage slices may differ on purpose.
+
+A missing end is open: for a polity it means ongoing ("to present"), for a ruler or capital it means
+the end is not given. Neither is ever read as an end. Years have no year 0, so -1 to 1 is one year
+apart.
 
 Chronoglobe's own records give one start and one end, so every date here is a point. Ranges,
 confidence labels and per-reading sources live in Chronoglobe Atlas, whose own checker

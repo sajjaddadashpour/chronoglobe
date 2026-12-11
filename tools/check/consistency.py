@@ -9,10 +9,17 @@ Three outcomes, as the Board review of the roadmap asked:
 
 - contradiction: a record that cannot be true as written (it ends before it starts). Fails the run
   unless listed in tools/check/consistency-baseline.json.
-- possible: may be fine, may not (a year 0; a map name the registry cannot match that year).
+- possible: may be fine, may not (a year 0; a map name the registry cannot match that year; a reign
+  with no end given, under a polity that ended).
 - needs a label: a legal historical state the data cannot name yet (a ruler or capital outside
-  its polity's span: a founder before the conventional start, a king in exile, a titular ruler;
-  two holders of one title at once: co-rule, regency, rival claimants).
+  its polity's span: proclaimed before the conventional start, an office in a predecessor state, in
+  exile, titular, or the record belongs to another polity; two holders of one title at once: co-rule,
+  regency, an acting or interim holder, rival claimants, approximate dates), or a date that is not a
+  whole year and so cannot be checked.
+
+A missing end means open. For a polity it means ongoing ("to present"). For a ruler or capital it means
+the end is not given; it is never read as ending in its start year. Years use historical numbering,
+with no year 0, so -1 to 1 is one year apart.
 
 And one report: where this site's registry and the pinned Chronoglobe Atlas give a polity different
 dates, both are shown with where they come from, so a disagreement is never picked silently.
@@ -58,9 +65,29 @@ def _int(v: object) -> int | None:
     return None
 
 
+ROLE_HINT = ("a label would say why: proclaimed before the conventional start, an office in a predecessor "
+             "state, in exile, titular, or the record belongs to another polity")
+
+
+def bad_year(v: object) -> bool:
+    """A date that is given but is not a whole year (a string, a fraction)."""
+    return v is not None and _int(v) is None
+
+
+def years_between(a: int, b: int) -> int:
+    """b - a in historical numbering, which has no year 0 (-1 is followed by 1)."""
+    gap = b - a
+    if a < 0 < b:
+        gap -= 1
+    elif b < 0 < a:
+        gap += 1
+    return gap
+
+
 def covers(p: dict | None, year: int) -> bool:
-    """Does a registry polity's span contain the year? A missing end means ongoing."""
-    if not p:
+    """Does a registry polity's span contain the year? A missing end means ongoing; an end that is
+    not a whole year cannot be read, so it covers nothing (and is reported on its own)."""
+    if not p or bad_year(p.get("end")):
         return False
     s, e = _int(p.get("start")), _int(p.get("end"))
     return s is not None and s <= year and (e is None or year <= e)
@@ -70,8 +97,8 @@ def _load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _span(start, end) -> str:
-    return f"{start} to {end if end is not None else 'unknown'}"
+def _span(start, end, open_word: str = "present") -> str:
+    return f"{start} to {end if end is not None else open_word}"
 
 
 def check(root: Path, maps: bool = True) -> list[Finding]:
@@ -80,6 +107,11 @@ def check(root: Path, maps: bool = True) -> list[Finding]:
     polities = {p["id"]: p for p in reg["polities"]}
 
     def dated(where: str, key: str, name: str, start, end) -> None:
+        for label, v in (("start", start), ("end", end)):
+            if bad_year(v):
+                out.append(Finding("bad-year", "label-needed", where,
+                                   f"{name} has a {label} of {v!r}, which is not a whole year, so it cannot be checked",
+                                   f"bad-year:{label}:{key}"))
         s, e = _int(start), _int(end)
         if s is not None and e is not None and e < s:
             out.append(Finding("start-after-end", "contradiction", where,
@@ -108,26 +140,42 @@ def check(root: Path, maps: bool = True) -> list[Finding]:
                     continue
                 s, e = _int(r.get("start")), _int(r.get("end"))
                 ps, pe = _int(pol.get("start")), _int(pol.get("end"))
-                if s is None or ps is None:
-                    continue
-                if pe is None:
-                    pe = 10**6  # ongoing polity
-                e_eff = e if e is not None else s
-                if e_eff < s:
+                if s is None or ps is None or bad_year(r.get("end")) or bad_year(pol.get("end")):
+                    continue  # reported as bad-year above
+                ongoing = pol.get("end") is None
+                if ongoing:
+                    pe = 10**6
+                if e is not None and e < s:
                     continue  # already a contradiction
-                if s < ps or e_eff > pe:
-                    overlap = min(e_eff, pe) - max(s, ps)
-                    how = "partly outside" if overlap >= 0 else "wholly outside"
-                    out.append(Finding(
-                        f"{kind[:-1]}-outside-polity", "label-needed", where,
-                        f"{name} ({_span(s, e)}) is {how} {pid} ({_span(ps, pol.get('end'))}); a role label "
-                        "(founder before the start, in exile, titular) would say why",
-                        f"outside:{key}"))
+                pspan = _span(ps, pol.get("end"))
+                if e is None:
+                    # The end is not given: open, never "ended the year it started".
+                    if s < ps or s > pe:
+                        how = "starts outside"
+                    elif not ongoing:
+                        out.append(Finding(
+                            f"{kind[:-1]}-open-end", "possible", where,
+                            f"{name} ({_span(s, None, 'end not given')}) starts inside {pid} ({pspan}) but has no "
+                            f"end, so it may run past the polity's end in {pe}",
+                            f"open-end:{key}"))
+                        continue
+                    else:
+                        continue
+                elif s < ps or e > pe:
+                    how = "partly outside" if min(e, pe) >= max(s, ps) else "wholly outside"
+                else:
+                    continue
+                out.append(Finding(
+                    f"{kind[:-1]}-outside-polity", "label-needed", where,
+                    f"{name} ({_span(s, e, 'end not given')}) {'is ' if how != 'starts outside' else ''}{how} "
+                    f"{pid} ({pspan}); {ROLE_HINT}",
+                    f"outside:{key}"))
             # two holders of one title at once
             by_title: dict[str, list[dict]] = {}
             if kind == "rulers":
                 for r in records:
                     if _int(r.get("start")) is not None and _int(r.get("end")) is not None and r.get("title"):
+                        r = dict(r, start=_int(r["start"]), end=_int(r["end"]))
                         by_title.setdefault(r["title"], []).append(r)
             for title, group in by_title.items():
                 group.sort(key=lambda r: (r["start"], r.get("name", "")))
@@ -136,16 +184,17 @@ def check(root: Path, maps: bool = True) -> list[Finding]:
                     for b in group[i + 1:]:
                         if b["start"] > a["end"]:
                             break
-                        years = min(a["end"], b["end"]) - max(a["start"], b["start"])
+                        years = years_between(max(a["start"], b["start"]), min(a["end"], b["end"]))
                         if years > 1 and a["end"] >= a["start"] and b["end"] >= b["start"]:
                             pairs.append(f"{a.get('name')} and {b.get('name')} ({years} years)")
                 if pairs:
                     eg = "; ".join(pairs[:3]) + ("; ..." if len(pairs) > 3 else "")
                     out.append(Finding(
                         "reign-overlap", "label-needed", where,
-                        f"{len(pairs)} pairs of holders of '{title}' of {pid} overlap by more than a year "
-                        f"(co-rule, regency, rival claimants or a council with several members, or a parsing "
-                        f"slip). For example: {eg}",
+                        f"{len(pairs)} {'pair' if len(pairs) == 1 else 'pairs'} of holders of '{title}' of {pid} "
+                        f"overlap by more than a year (co-rule, regency, an acting or interim holder, rival "
+                        f"claimants, a council with several members, approximate dates, or a parsing slip). "
+                        f"For example: {eg}",
                         f"overlap:{pid}:{title}"))
 
     sites = _load(root / "public" / "data" / "sites.json")
@@ -180,13 +229,14 @@ def check(root: Path, maps: bool = True) -> list[Finding]:
             p, a = polities.get(old), idx.get("polities", {}).get(new)
             if not p or not a:
                 continue
-            if (p.get("start"), p.get("end")) != (a.get("earliest"), a.get("latest")):
+            a_end = None if a.get("ongoing") else a.get("latest")  # 2026 is the atlas's placeholder for ongoing
+            if (p.get("start"), p.get("end")) != (a.get("earliest"), a_end):
                 slice_note = (" This registry entry is an Iran-lineage slice, so a narrower span may be on purpose."
                               if old in lineage_members else "")
                 end_a = "present" if a.get("ongoing") else a.get("latest")
                 out.append(Finding(
                     "source-agreement", "report", "data/polities.json",
-                    f"{old}: site registry {p.get('start')} to {p.get('end')} (hand-curated in this repo); "
+                    f"{old}: site registry {_span(p.get('start'), p.get('end'))} (hand-curated in this repo); "
                     f"Chronoglobe Atlas {new} {a.get('earliest')} to {end_a} (pinned {commit}, sourced in the atlas)."
                     + slice_note,
                     f"source-agreement:{old}"))

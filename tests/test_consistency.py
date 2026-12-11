@@ -14,11 +14,11 @@ sys.modules["consistency"] = consistency
 spec.loader.exec_module(consistency)
 
 
-def tree(root: Path, rulers=None, capitals=None, sites=None, snapshots=None, maps=None) -> None:
+def tree(root: Path, rulers=None, capitals=None, sites=None, snapshots=None, maps=None, polity_end=200) -> None:
     (root / "data" / "rulers").mkdir(parents=True)
     (root / "data" / "capitals").mkdir(parents=True)
     (root / "public" / "data").mkdir(parents=True)
-    reg = {"polities": [{"id": "p", "label": "P", "start": 100, "end": 200, "sources": []}],
+    reg = {"polities": [{"id": "p", "label": "P", "start": 100, "end": polity_end, "sources": []}],
            "snapshots": snapshots or {}, "lineages": {}}
     (root / "data" / "polities.json").write_text(json.dumps(reg))
     (root / "data" / "rulers" / "p.json").write_text(json.dumps({"polity_id": "p", "records": rulers or []}))
@@ -44,6 +44,46 @@ class Consistency(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             tree(Path(d), **kw)
             return consistency.check(Path(d))
+
+    def test_ongoing_polity_with_later_ruler_capital_and_map_year(self):
+        f = self.run_check(polity_end=None, rulers=[ruler("now", 2020, 2030)],
+                           capitals=[{"name": "c", "start": 100, "end": 3000}],
+                           snapshots={"P": ["p"]}, maps={3000: ["P"]})
+        self.assertEqual(f, [])
+
+    def test_ongoing_polity_prints_present(self):
+        f = self.run_check(polity_end=None, rulers=[ruler("early", 50, 120)])
+        self.assertIn("(100 to present)", f[0].message)
+
+    def test_end_of_zero_is_flagged_once_as_year_zero(self):
+        f = self.run_check(rulers=[ruler("z", -5, 0)])
+        self.assertIn(("year-zero", "possible"), [(x.check, x.outcome) for x in f])
+        self.assertNotIn("contradiction", [x.outcome for x in f])
+
+    def test_open_ruler_end_is_not_read_as_ended(self):
+        f = self.run_check(rulers=[ruler("open", 150, None)])
+        self.assertEqual([(x.check, x.outcome) for x in f], [("ruler-open-end", "possible")])
+        self.assertEqual(self.run_check(polity_end=None, rulers=[ruler("open", 150, None)]), [])
+
+    def test_open_ruler_end_starting_outside_needs_a_label(self):
+        f = self.run_check(rulers=[ruler("late", 250, None)])
+        self.assertEqual([(x.check, x.outcome) for x in f], [("ruler-outside-polity", "label-needed")])
+
+    def test_non_integer_end_is_a_finding_not_ongoing(self):
+        f = self.run_check(polity_end="1990", snapshots={"P": ["p"]}, maps={150: ["P"]})
+        checks = [(x.check, x.outcome) for x in f]
+        self.assertIn(("bad-year", "label-needed"), checks)
+        self.assertIn(("map-registry", "possible"), checks)
+        f = self.run_check(rulers=[ruler("r", 150, 160.5)])
+        self.assertEqual([(x.check, x.outcome) for x in f], [("bad-year", "label-needed")])
+
+    def test_overlap_across_era_boundary_has_no_year_zero(self):
+        f = self.run_check(polity_end=None, rulers=[ruler("a", -2, 1), ruler("b", -1, 3)])
+        self.assertEqual([x for x in f if x.check == "reign-overlap"], [])
+
+    def test_one_overlapping_pair_reads_pair(self):
+        f = self.run_check(rulers=[ruler("a", 110, 150), ruler("b", 120, 160)])
+        self.assertIn("1 pair of holders", f[0].message)
 
     def test_clean_tree_has_no_findings(self):
         self.assertEqual(self.run_check(rulers=[ruler("a", 110, 150), ruler("b", 150, 190)]), [])
