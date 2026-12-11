@@ -7,6 +7,11 @@ not reached it yet. Regions follow the order set for growing the data: Iran, Kor
 then the rest. How each polity was placed is in `gaps.json` (`placed_by`); the region boxes are
 coarse, and the method is at the top of `tools/coverage/gaps.py`.
 
+Region notes: Afghanistan (Durrani Empire, Emirate, the modern state) counts under South Asia and
+the Caucasus under West Asia; both are borderland choices. Central Asia includes the steppe peoples.
+Tibet and Burma are set by hand to East Asia and Southeast Asia. Iran-lineage slices of larger
+empires (Rashidun, Umayyad, Abbasid) are counted once each, under Iran.
+
 560 polities in `data/polities.json`.
 
 ## By region
@@ -15,14 +20,14 @@ coarse, and the method is at the top of `tools/coverage/gaps.py`.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Iran | 28 | 1 | 2 | 2 | 25 | 14 | 0 |
 | Korea | 16 | 4 | 4 | 2 | 16 | 0 | 0 |
-| South Asia | 108 | 41 | 44 | 13 | 1 | 6 | 0 |
-| Central Asia | 21 | 10 | 10 | 6 | 0 | 0 | 1 |
+| South Asia | 95 | 36 | 38 | 13 | 1 | 6 | 0 |
+| Central Asia | 35 | 20 | 21 | 10 | 0 | 0 | 1 |
 | West Asia | 26 | 6 | 6 | 4 | 0 | 14 | 6 |
-| Europe | 121 | 17 | 28 | 14 | 0 | 7 | 7 |
+| Europe | 117 | 14 | 25 | 13 | 0 | 7 | 7 |
 | Africa | 96 | 14 | 21 | 7 | 0 | 8 | 1 |
-| East Asia | 12 | 4 | 4 | 2 | 0 | 8 | 4 |
-| Southeast Asia | 33 | 11 | 12 | 4 | 0 | 3 | 0 |
-| North Asia | 6 | 2 | 2 | 2 | 0 | 0 | 0 |
+| East Asia | 9 | 1 | 1 | 0 | 0 | 8 | 4 |
+| Southeast Asia | 42 | 14 | 15 | 5 | 0 | 3 | 0 |
+| North Asia | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Americas | 90 | 29 | 31 | 17 | 0 | 20 | 3 |
 | Oceania | 3 | 0 | 0 | 0 | 0 | 1 | 0 |
 | Not placed | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -30,7 +35,8 @@ coarse, and the method is at the top of `tools/coverage/gaps.py`.
 - **No source:** the registry entry has an empty `sources` list, so no ruler list was built from it.
 - **No rulers / No capitals:** the generated file has no records.
 - **From Chronoglobe Atlas:** cards for this polity read the pinned atlas (sourced, with confidence labels).
-- **Sites / Inventions:** markers on the globe whose coordinates fall in the region.
+- **Sites / Inventions:** markers on the globe whose coordinates fall in the region. 0 means no
+  marker in this data yet, not none in history.
 
 ## Polities by region and era
 
@@ -40,14 +46,14 @@ Each cell: polities active in that era / of those, with no source. A polity coun
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Iran | 0 | 0 | 6 / 0 | 2 / 0 | 7 / 0 | 9 / 0 | 5 / 1 | 5 / 0 | 1 / 0 | 3 / 0 |
 | Korea | 0 | 0 | 5 / 1 | 5 / 2 | 7 / 1 | 2 / 0 | 1 / 0 | 1 / 0 | 2 / 0 | 6 / 2 |
-| South Asia | 1 / 1 | 5 / 5 | 23 / 16 | 17 / 9 | 32 / 8 | 38 / 10 | 26 / 9 | 29 / 15 | 27 / 13 | 21 / 10 |
-| Central Asia | 0 | 0 | 3 / 3 | 4 / 3 | 5 / 5 | 8 / 6 | 4 / 0 | 4 / 0 | 3 / 0 | 7 / 0 |
+| South Asia | 1 / 1 | 5 / 5 | 20 / 13 | 16 / 7 | 28 / 6 | 31 / 7 | 20 / 7 | 23 / 13 | 24 / 12 | 18 / 9 |
+| Central Asia | 0 | 0 | 6 / 6 | 7 / 7 | 8 / 8 | 16 / 9 | 10 / 3 | 4 / 0 | 3 / 0 | 7 / 0 |
 | West Asia | 1 / 1 | 3 / 2 | 3 / 0 | 1 / 0 | 1 / 0 | 3 / 0 | 2 / 1 | 2 / 1 | 5 / 3 | 18 / 3 |
-| Europe | 0 | 0 | 3 / 3 | 6 / 4 | 15 / 1 | 39 / 4 | 35 / 3 | 53 / 7 | 59 / 7 | 45 / 2 |
+| Europe | 0 | 0 | 2 / 2 | 4 / 2 | 15 / 1 | 37 / 3 | 33 / 2 | 53 / 7 | 59 / 7 | 45 / 2 |
 | Africa | 0 | 1 / 0 | 5 / 3 | 5 / 3 | 8 / 4 | 20 / 8 | 29 / 6 | 27 / 5 | 35 / 7 | 72 / 4 |
-| East Asia | 0 | 0 | 2 / 1 | 3 / 2 | 4 / 3 | 4 / 0 | 4 / 0 | 2 / 0 | 2 / 0 | 5 / 0 |
-| Southeast Asia | 0 | 0 | 0 | 2 / 1 | 8 / 6 | 14 / 6 | 9 / 2 | 9 / 2 | 8 / 2 | 16 / 2 |
-| North Asia | 0 | 0 | 0 | 0 | 0 | 4 / 2 | 4 / 2 | 1 / 0 | 1 / 0 | 3 / 0 |
+| East Asia | 0 | 0 | 2 / 1 | 2 / 1 | 3 / 1 | 2 / 0 | 4 / 0 | 3 / 0 | 3 / 0 | 6 / 0 |
+| Southeast Asia | 0 | 0 | 1 / 1 | 3 / 2 | 10 / 7 | 20 / 9 | 14 / 4 | 14 / 4 | 10 / 3 | 18 / 3 |
+| North Asia | 0 | 0 | 0 | 0 | 0 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 3 / 0 |
 | Americas | 2 / 2 | 5 / 5 | 9 / 9 | 9 / 9 | 12 / 12 | 11 / 9 | 25 / 9 | 23 / 4 | 42 / 8 | 42 / 4 |
 | Oceania | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 / 0 | 2 / 0 | 2 / 0 |
 | Not placed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -70,6 +76,8 @@ Each cell: polities active in that era / of those, with no source. A polity coun
 | Oceania | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Not placed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
+0 means no site in this data yet, not none in history.
+
 ## Polities with no source, by region
 
 These cards fall back to Wikipedia and have no ruler list. Fixing them is the most direct way to
@@ -77,15 +85,24 @@ close a gap.
 
 - **Iran (1):** Kingdom of Ormus (Portuguese vassal) (`kingdom-ormus`)
 - **Korea (4):** Gaya confederacy (`kr-gaya`); Samhan (Mahan, Jinhan, Byeonhan) (`kr-samhan`); Soviet Civil Administration in North Korea (`kr-soviet-admin`); United States Army Military Government in Korea (`kr-usamgik`)
-- **South Asia (41):** Bangladesh (`c-bangladesh`); Greco-Bactrian Kingdom (`ca-greco-bactria`); Zhangzhung (`ca-zhangzhung`); Ahom kingdom (`in-ahom`); Avanti (`in-avanti`); Bahawalpur (`in-bahawalpur`); Baroda State (`in-baroda`); Berar Sultanate (`in-berar`); Bidar Sultanate (`in-bidar`); Carnatic Sultanate (Nawabs of Arcot) (`in-carnatic`); Chera dynasty (`in-chera`); Early Cholas (`in-chola-early`); Kingdom of Cochin (`in-cochin`); Dutch Ceylon (`in-dutch-ceylon`); East Pakistan (`in-east-pakistan`); Gandhara (`in-gandhara`); Gwalior State (`in-gwalior`); Indore State (`in-indore`); Indus Valley Civilisation (`in-indus`); Kalinga (Mahameghavahana) (`in-kalinga-mahameghavahana`); Kashi (Kasi) (`in-kasi`); Kosala (`in-kosala`); Kuru (`in-kuru`); Maitraka dynasty (`in-maitraka`); Malla (Mahajanapada) (`in-malla`); Kingdom of Mrauk U (Arakan) (`in-mrauk-u`); Nagpur State (`in-nagpur`); Panchala (`in-panchala`); Rajput states (`in-rajputana`); Sikh Confederacy (Misls) (`in-sikh-misls`); Kingdom of Sikkim (`in-sikkim`); Sindh (`in-sindh`); Somavamshi dynasty (`in-somavamshi`); Shurasena (`in-surasena`); Vakataka dynasty (`in-vakataka`); Vatsa (`in-vatsa`); Vedic period (`in-vedic`); Vishnukundina dynasty (`in-vishnukundina`); Western Ganga dynasty (`in-western-ganga`); Pyu city-states (`sea-pyu`); Shan States (`sea-shan`)
-- **Central Asia (10):** Cumania (`ca-cuman`); Qara Khitai (`ca-kara-khitai`); Kara-Khanid Khanate (`ca-karakhanid`); Karluks (`ca-karluks`); Kimek–Kipchak confederation (`ca-kimek`); Oghuz Yabgu State (`ca-oghuz`); Saka (`ca-saka`); Scythians (`ca-scythians`); Western Turkic Khaganate (`ca-western-turks`); Yuezhi (`ca-yuezhi`)
-- **West Asia (6):** Aden Colony and Protectorate (`aden-british`); Bahrain (Al Khalifa) (`bahrain-al-khalifa`); Mesopotamian city-states (Isin–Larsa period) (`mesopotamia-isin-larsa`); Portuguese Bahrain (`portuguese-bahrain`); Sumerian city-states (`sumer-city-states`); Trucial States (`trucial-states`)
-- **Europe (17):** Free Imperial City of Bremen (`bremen-free`); Huns (`ca-huns`); Nogai Horde (`ca-nogai`); Sarmatians (`ca-sarmatians`); Bosporan Kingdom (`eu-bosporan`); Corsica (`eu-corsica`); Czechoslovakia (`eu-czechoslovakia`); Republic of Lucca (`eu-lucca`); Ostrogothic Kingdom (`eu-ostrogoths`); Confederation of the Rhine (`eu-rhine`); Roman Republic (`eu-roman-republic`); Old Swiss Confederacy (`eu-swiss-old`); Yugoslavia (`eu-yugoslavia`); Free Imperial City of Hamburg (`hamburg-free`); Free Imperial City of Lübeck (`lubeck-free`); Luxembourg (French département of Forêts) (`luxembourg-french`); Swabian Circle (`swabia-circle`)
+- **South Asia (36):** Bangladesh (`c-bangladesh`); Ahom kingdom (`in-ahom`); Avanti (`in-avanti`); Bahawalpur (`in-bahawalpur`); Baroda State (`in-baroda`); Berar Sultanate (`in-berar`); Bidar Sultanate (`in-bidar`); Carnatic Sultanate (Nawabs of Arcot) (`in-carnatic`); Chera dynasty (`in-chera`); Early Cholas (`in-chola-early`); Kingdom of Cochin (`in-cochin`); Dutch Ceylon (`in-dutch-ceylon`); East Pakistan (`in-east-pakistan`); Gandhara (`in-gandhara`); Gwalior State (`in-gwalior`); Indore State (`in-indore`); Indus Valley Civilisation (`in-indus`, not a single state); Kalinga (Mahameghavahana) (`in-kalinga-mahameghavahana`); Kashi (Kasi) (`in-kasi`); Kosala (`in-kosala`); Kuru (`in-kuru`); Maitraka dynasty (`in-maitraka`); Malla (Mahajanapada) (`in-malla`); Nagpur State (`in-nagpur`); Panchala (`in-panchala`); Rajput states (`in-rajputana`); Sikh Confederacy (Misls) (`in-sikh-misls`); Kingdom of Sikkim (`in-sikkim`); Sindh (`in-sindh`); Somavamshi dynasty (`in-somavamshi`); Shurasena (`in-surasena`); Vakataka dynasty (`in-vakataka`); Vatsa (`in-vatsa`); Vedic period (`in-vedic`, not a single state); Vishnukundina dynasty (`in-vishnukundina`); Western Ganga dynasty (`in-western-ganga`)
+- **Central Asia (20):** Cumania (`ca-cuman`); First Turkic Khaganate (`ca-gokturks`); Greco-Bactrian Kingdom (`ca-greco-bactria`); Huns (`ca-huns`); Qara Khitai (`ca-kara-khitai`); Kara-Khanid Khanate (`ca-karakhanid`); Karluks (`ca-karluks`); Kimek–Kipchak confederation (`ca-kimek`); Nogai Horde (`ca-nogai`); Oghuz Yabgu State (`ca-oghuz`); Four Oirat (`ca-oirat`); Rouran Khaganate (`ca-rouran`); Saka (`ca-saka`); Sarmatians (`ca-sarmatians`); Scythians (`ca-scythians`); Khanate of Sibir (`ca-sibir`); Uyghur Khaganate (`ca-uyghur`); Western Turkic Khaganate (`ca-western-turks`); Xiongnu (`ca-xiongnu`); Yuezhi (`ca-yuezhi`)
+- **West Asia (6):** Aden Colony and Protectorate (`aden-british`); Bahrain (Al Khalifa) (`bahrain-al-khalifa`); Mesopotamian city-states (Isin–Larsa period) (`mesopotamia-isin-larsa`, not a single state); Portuguese Bahrain (`portuguese-bahrain`); Sumerian city-states (`sumer-city-states`, not a single state); Trucial States (`trucial-states`)
+- **Europe (14):** Free Imperial City of Bremen (`bremen-free`); Bosporan Kingdom (`eu-bosporan`); Corsica (`eu-corsica`); Czechoslovakia (`eu-czechoslovakia`); Republic of Lucca (`eu-lucca`); Ostrogothic Kingdom (`eu-ostrogoths`); Confederation of the Rhine (`eu-rhine`); Roman Republic (`eu-roman-republic`); Old Swiss Confederacy (`eu-swiss-old`); Yugoslavia (`eu-yugoslavia`); Free Imperial City of Hamburg (`hamburg-free`); Free Imperial City of Lübeck (`lubeck-free`); Luxembourg (French département of Forêts) (`luxembourg-french`); Swabian Circle (`swabia-circle`)
 - **Africa (14):** Alodia (Alwa) (`af-alwa`); Kingdom of Baguirmi (`af-bagirmi`); Blemmyes (`af-blemmyes`); Bunyoro-Kitara (`af-bunyoro`); Congo Free State (`af-congo`); French Equatorial Africa (`af-french-equatorial-africa`); Ghana Empire (`af-ghana-empire`); Kingdom of Zimbabwe (`af-great-zimbabwe`); Guanches (`af-guanches`); Hausa Kingdoms (`af-hausa`); Mahdist State (`af-mahdist`); Portuguese Mozambique (`af-portuguese-east-africa`); Rozvi Empire (`af-rozvi`); Carthage (`eu-carthage`)
-- **East Asia (4):** First Turkic Khaganate (`ca-gokturks`); Rouran Khaganate (`ca-rouran`); Uyghur Khaganate (`ca-uyghur`); Xiongnu (`ca-xiongnu`)
-- **Southeast Asia (11):** Chenla (`sea-chenla`); Dvaravati (`sea-dvaravati`); Funan (`sea-funan`); Hariphunchai (`sea-haripunjaya`); Kediri Kingdom (`sea-kediri`); Lan Xang (`sea-lan-xang`); Lavo Kingdom (`sea-lavo`); British Malaya (`sea-malaya`); Mataram Sultanate (`sea-mataram`); Srivijaya (`sea-srivijaya`); Tonkin (French protectorate) (`sea-tonkin`)
-- **North Asia (2):** Four Oirat (`ca-oirat`); Khanate of Sibir (`ca-sibir`)
-- **Americas (29):** Chavín culture (`am-chavin`); Chimú culture (`am-chimu`); Dutch Brazil (`am-dutch-brazil`); Colony of Jamaica (`am-jamaica-colony`); Maya civilization (`am-maya`); Mixtec civilization (`am-mixtec`); Moche culture (`am-moche`); Monte Albán (`am-monte-alban`); Mosquito Coast (`am-mosquito-coast`); Nazca culture (`am-nazca`); Dominion of Newfoundland (`am-newfoundland`); Norte Chico civilization (`am-norte-chico`); Olmecs (`am-olmec`); Oregon Country (`am-oregon`); Paracas culture (`am-paracas`); Purépecha Empire (`am-purepecha`); United Provinces of the Río de la Plata (`am-rio-de-la-plata`); Rupert's Land (`am-ruperts-land`); Captaincy General of Santo Domingo (`am-santo-domingo`); Teotihuacan (`am-teotihuacan`); Republic of Texas (`am-texas`); Tiwanaku (`am-tiwanaku`); Toltec (`am-toltec`); Valdivia culture (`am-valdivia`); Classic Veracruz culture (`am-veracruz`); Wari Empire (`am-wari`); Zapotec civilization (`am-zapotec`); Greenland (`c-greenland`); Puerto Rico (`c-puerto-rico`)
+- **East Asia (1):** Zhangzhung (`ca-zhangzhung`)
+- **Southeast Asia (14):** Kingdom of Mrauk U (Arakan) (`in-mrauk-u`); Chenla (`sea-chenla`); Dvaravati (`sea-dvaravati`); Funan (`sea-funan`); Hariphunchai (`sea-haripunjaya`); Kediri Kingdom (`sea-kediri`); Lan Xang (`sea-lan-xang`); Lavo Kingdom (`sea-lavo`); British Malaya (`sea-malaya`); Mataram Sultanate (`sea-mataram`); Pyu city-states (`sea-pyu`, not a single state); Shan States (`sea-shan`); Srivijaya (`sea-srivijaya`); Tonkin (French protectorate) (`sea-tonkin`)
+- **Americas (29):** Chavín culture (`am-chavin`, not a single state); Chimú culture (`am-chimu`, not a single state); Dutch Brazil (`am-dutch-brazil`); Colony of Jamaica (`am-jamaica-colony`); Maya civilization (`am-maya`, not a single state); Mixtec civilization (`am-mixtec`, not a single state); Moche culture (`am-moche`, not a single state); Monte Albán (`am-monte-alban`); Mosquito Coast (`am-mosquito-coast`); Nazca culture (`am-nazca`, not a single state); Dominion of Newfoundland (`am-newfoundland`); Norte Chico civilization (`am-norte-chico`, not a single state); Olmecs (`am-olmec`); Oregon Country (`am-oregon`); Paracas culture (`am-paracas`, not a single state); Purépecha Empire (`am-purepecha`); United Provinces of the Río de la Plata (`am-rio-de-la-plata`); Rupert's Land (`am-ruperts-land`); Captaincy General of Santo Domingo (`am-santo-domingo`); Teotihuacan (`am-teotihuacan`); Republic of Texas (`am-texas`); Tiwanaku (`am-tiwanaku`); Toltec (`am-toltec`); Valdivia culture (`am-valdivia`, not a single state); Classic Veracruz culture (`am-veracruz`, not a single state); Wari Empire (`am-wari`); Zapotec civilization (`am-zapotec`, not a single state); Greenland (`c-greenland`); Puerto Rico (`c-puerto-rico`)
+
+Entries marked "not a single state" are a civilisation, culture, period or group of city-states,
+so a missing ruler list there is not a missing line of kings.
+
+## Possible duplicates
+
+These registry entries look like the same polity. Both are counted above, so the audit shows
+the duplicate rather than hiding it.
+
+- Khwarazmian Empire (`ca-khwarazm`, 1077 to 1231, Central Asia) and Khwarazmian Empire (`khwarazmian`, 1194 to 1221, Iran)
 
 ## Map snapshots by era
 

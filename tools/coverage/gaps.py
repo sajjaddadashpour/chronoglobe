@@ -6,11 +6,15 @@ this repository's coverage, not history: a region with few polities here may sim
 has not reached yet. Regions are listed in the order Sajjad set for growing the data: Iran, Korea,
 South Asia, then the rest.
 
-How a polity gets a region: the area-weighted centre of all its map polygons, over every snapshot
-year inside its span, placed with coarse outlines and boxes (below). An empire that spans several
-regions lands where most of its drawn area lies. Polities in the Iran lineage are Iran.
-A polity never drawn on the map falls back to its id prefix (in-, kr-, eu-, af-, am-, ca-, sea-),
-and otherwise counts as "not placed". A few are set by hand in BY_HAND, each with its reason. The boxes are rough on purpose; borderlands such as
+How a polity gets a region, in this order:
+1. set by hand in BY_HAND, each with its reason;
+2. a member of the Iran lineage is Iran (Rashidun, Umayyad and Abbasid entries there are Iran slices,
+   each counted once);
+3. the id prefix sea-, ca-, kr- or in- (Southeast Asia, Central Asia, Korea, South Asia); ca- ids
+   include the steppe peoples, so the Central Asia row means Central Asia and the steppe;
+4. the area-weighted centre of all its map polygons, over every snapshot year inside its span,
+   placed with coarse outlines and boxes (below), so an empire lands where most of its drawn area lies;
+5. the other id prefixes (eu-, af-, am-), and otherwise "not placed". The boxes are rough on purpose; borderlands such as
 Afghanistan land in South Asia and the Caucasus in West Asia.
 
 Usage: python3 tools/coverage/gaps.py [--check]   (--check fails if the committed files are stale)
@@ -20,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -37,6 +42,14 @@ ERAS = [
 ]
 # Set by hand where the map gives no answer or a misleading one; each with its reason.
 BY_HAND = {
+    "c-burma": ("Southeast Asia", "Burma, drawn mostly inside the South Asia box"),
+    "burma-konbaung": ("Southeast Asia", "Burma, drawn mostly inside the South Asia box"),
+    "burma-toungoo": ("Southeast Asia", "Burma, drawn mostly inside the South Asia box"),
+    "in-mrauk-u": ("Southeast Asia", "Arakan; its in- id would say South Asia"),
+    "ca-tibetan-empire": ("East Asia", "Tibet; its ca- id would say Central Asia"),
+    "ca-zhangzhung": ("East Asia", "Tibet; its ca- id would say Central Asia"),
+    "tibet-ganden": ("East Asia", "Tibet, drawn mostly inside the South Asia box"),
+    "ca-saffarid": ("Iran", "Sistan; its ca- id would say Central Asia"),
     "france-republic": ("Europe", "drawn area is mostly its colonial empire in Africa"),
     "denmark-monarchy": ("Europe", "drawn area is mostly Greenland"),
     "bukhara": ("Central Asia", "drawn under the shared 'central Asian khanates' shape"),
@@ -44,8 +57,11 @@ BY_HAND = {
     "c-sierra-leone": ("Africa", "not drawn on any snapshot"),
     "israel-and-judah": ("West Asia", "not drawn on any snapshot"),
 }
-PREFIX = {"in": "South Asia", "kr": "Korea", "eu": "Europe", "af": "Africa", "am": "Americas",
-          "ca": "Central Asia", "sea": "Southeast Asia"}
+STRONG_PREFIX = {"sea": "Southeast Asia", "ca": "Central Asia", "kr": "Korea", "in": "South Asia"}
+PREFIX = dict(STRONG_PREFIX, eu="Europe", af="Africa", am="Americas")
+# Two registry entries that look like one empire; both are kept and shown so the duplicate is not hidden.
+POSSIBLE_DUPLICATES = [("ca-khwarazm", "khwarazmian")]
+NOT_A_STATE = re.compile(r"civili[sz]ation|culture|\bperiod\b|city-states", re.I)
 
 
 def in_iran(lon: float, lat: float) -> bool:
@@ -177,6 +193,8 @@ def audit(root: Path) -> dict:
             region, how = BY_HAND[pid][0], "by hand: " + BY_HAND[pid][1]
         elif pid in iran:
             region, how = "Iran", "Iran lineage"
+        elif pid.split("-")[0] in STRONG_PREFIX:
+            region, how = STRONG_PREFIX[pid.split("-")[0]], "id prefix"
         elif weight.get(pid, [0])[0] > 0:
             w = weight[pid]
             region, how = region_of(w[1] / w[0], w[2] / w[0]), "map polygons"
@@ -184,7 +202,8 @@ def audit(root: Path) -> dict:
             region = PREFIX.get(pid.split("-")[0], "Not placed")
             how = "id prefix" if region != "Not placed" else "none"
         rows.append({
-            "id": pid, "label": p.get("label", pid), "region": region, "placed_by": how, "start": p.get("start"), "end": p.get("end"),
+            "id": pid, "label": p.get("label", pid), "region": region,
+            "not_a_single_state": bool(NOT_A_STATE.search(p.get("label", ""))), "placed_by": how, "start": p.get("start"), "end": p.get("end"),
             "no_sources": not p.get("sources"), "rulers_empty": empty("rulers", pid),
             "capitals_empty": empty("capitals", pid), "atlas": pid in atlas_ids,
         })
@@ -238,6 +257,8 @@ def audit(root: Path) -> dict:
         "regions_in_order": REGIONS, "eras": [e[0] for e in ERAS],
         "by_region": by_region, "by_region_and_era": grid, "snapshots_by_era": snap_eras,
         "largest_snapshot_gaps": [{"from": a, "to": b, "years": n} for n, a, b in gaps],
+        "possible_duplicates": [list(pair) for pair in POSSIBLE_DUPLICATES
+                                if all(x in polities for x in pair)],
         "polities": sorted(rows, key=lambda x: (REGIONS.index(x["region"]), x["id"])),
     }
 
@@ -258,6 +279,11 @@ def markdown(a: dict) -> str:
         "then the rest. How each polity was placed is in `gaps.json` (`placed_by`); the region boxes are",
         "coarse, and the method is at the top of `tools/coverage/gaps.py`.",
         "",
+        "Region notes: Afghanistan (Durrani Empire, Emirate, the modern state) counts under South Asia and",
+        "the Caucasus under West Asia; both are borderland choices. Central Asia includes the steppe peoples.",
+        "Tibet and Burma are set by hand to East Asia and Southeast Asia. Iran-lineage slices of larger",
+        "empires (Rashidun, Umayyad, Abbasid) are counted once each, under Iran.",
+        "",
         f"{total} polities in `data/polities.json`.",
         "",
         "## By region",
@@ -271,7 +297,8 @@ def markdown(a: dict) -> str:
     L += ["", "- **No source:** the registry entry has an empty `sources` list, so no ruler list was built from it.",
           "- **No rulers / No capitals:** the generated file has no records.",
           "- **From Chronoglobe Atlas:** cards for this polity read the pinned atlas (sourced, with confidence labels).",
-          "- **Sites / Inventions:** markers on the globe whose coordinates fall in the region.",
+          "- **Sites / Inventions:** markers on the globe whose coordinates fall in the region. 0 means no",
+          "  marker in this data yet, not none in history.",
           "", "## Polities by region and era", "",
           "Each cell: polities active in that era / of those, with no source. A polity counts in every era its span touches.",
           "", "| Region | " + " | ".join(a["eras"]) + " |", "|---|" + "---:|" * len(a["eras"])]
@@ -282,13 +309,27 @@ def markdown(a: dict) -> str:
           "| Region | " + " | ".join(a["eras"]) + " |", "|---|" + "---:|" * len(a["eras"])]
     for row in a["by_region_and_era"]:
         L.append(f"| {row['region']} | " + " | ".join(str(c["sites"]) for c in row["eras"]) + " |")
-    L += ["", "## Polities with no source, by region", "",
+    L += ["", "0 means no site in this data yet, not none in history.",
+          "", "## Polities with no source, by region", "",
           "These cards fall back to Wikipedia and have no ruler list. Fixing them is the most direct way to",
           "close a gap.", ""]
     for r in a["regions_in_order"]:
         ps = [x for x in a["polities"] if x["region"] == r and x["no_sources"]]
         if ps:
-            L.append(f"- **{r} ({len(ps)}):** " + "; ".join(f"{x['label']} (`{x['id']}`)" for x in ps))
+            L.append(f"- **{r} ({len(ps)}):** " + "; ".join(
+                f"{x['label']} (`{x['id']}`{', not a single state' if x['not_a_single_state'] else ''})"
+                for x in ps))
+    L += ["", "Entries marked \"not a single state\" are a civilisation, culture, period or group of city-states,",
+          "so a missing ruler list there is not a missing line of kings."]
+    if a["possible_duplicates"]:
+        L += ["", "## Possible duplicates", "",
+              "These registry entries look like the same polity. Both are counted above, so the audit shows",
+              "the duplicate rather than hiding it.", ""]
+        by_id = {x["id"]: x for x in a["polities"]}
+        for pair in a["possible_duplicates"]:
+            L.append("- " + " and ".join(
+                f"{by_id[i]['label']} (`{i}`, {by_id[i]['start']} to {by_id[i]['end']}, {by_id[i]['region']})"
+                for i in pair))
     L += ["", "## Map snapshots by era", "", "| Era | Snapshots |", "|---|---:|"]
     for s in a["snapshots_by_era"]:
         L.append(f"| {s['era']} | {s['snapshots']} |")
