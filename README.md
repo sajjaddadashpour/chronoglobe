@@ -24,7 +24,11 @@ Screenshots: `npm install && npx playwright install chromium && node shoot.js` (
 Iran cards read the [Chronoglobe Atlas](https://github.com/sajjaddadashpour/chronoglobe-atlas) (CC BY 4.0 for the data). A pinned commit is compiled to small per-polity JSON and loaded when a card opens. How to bring in the next pass (Korea) is `docs/atlas.md`. Borders are not changed by that pipeline.
 
 ## Data & licenses
-This repository does not yet have a top-level licence file for its own code and data; the owner will add one. Contributions are accepted on the terms in `CONTRIBUTING.md`. Third-party material keeps its own licence, listed here.
+- **Code**: MIT (`LICENSE`).
+- **Chronoglobe's own historical tables** (polities, rulers, capitals, sites, inventions and similar): CC BY-SA 4.0 (`LICENSE-DATA`).
+- **Border geometry**: GPL-3.0, from historical-basemaps (below).
+
+`LICENSE-DATA` lists which files fall under which licence. Third-party material keeps its own licence, listed here.
 
 - Borders: [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps), **GPL-3.0** (copy in `public/data/LICENSE-historical-basemaps.txt`, commit in `SOURCE_COMMIT.txt`). If you redistribute the data, keep the license and credit, and share any changes under GPL-3.0. Borders are approximate, and the dataset includes a BORDERPRECISION field.
 - Card text: Wikipedia (CC BY-SA 4.0, attributed with a link on each card). Capitals: Wikidata (CC0).

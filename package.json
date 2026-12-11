@@ -1,5 +1,5 @@
 {
-  "name": "history-globe",
+  "name": "chronoglobe",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -8,7 +8,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "globe.gl": "^2.46.2",
