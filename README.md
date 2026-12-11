@@ -42,6 +42,7 @@ Iran cards read the [Chronoglobe Atlas](https://github.com/sajjaddadashpour/chro
 - Cards need internet access on the server the first time each one is loaded.
 - Images are not generated on demand, because the server has no image API. Only 20 have been pre-generated.
 - Label decluttering works in globe degrees, not screen pixels, so small overlaps remain in dense regions such as Europe.
+- Coverage is uneven by region and era. [`docs/coverage/GAPS.md`](docs/coverage/GAPS.md) counts what is here and what is missing (regenerate with `python3 tools/coverage/gaps.py`).
 Only snapshot years are available, not every year. The nearest snapshot to 1 AD is 1 BC. Ancient borders are coarse. Colors come from the polity name, so they stay the same across years.
 
 ## v3: rulers on cards
