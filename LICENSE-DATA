@@ -8,15 +8,16 @@ Chronoglobe data licences
    Covers the tables compiled for Chronoglobe, including:
    - data/*.json, data/rulers/, data/capitals/ (polities, rulers, capitals, aliases, display names,
      inventions, descriptions)
-   - public/data/sites.json, inventions.json, cultures.json, nations.json, au_peoples.json,
+   - public/data/sites.json, inventions.json, cultures.json, nations.json,
      display_names.json, search.json, index.json
    - tools/sites_curated.json and tools/nations.json
    Attribution: "Chronoglobe (https://chronoglobe.si), CC BY-SA 4.0".
    Share-alike fits these tables because much of their text comes from Wikipedia (CC BY-SA 4.0).
 
 2. Border geometry: GPL-3.0, from aourednik/historical-basemaps
-   Covers public/data/world_*.geojson and everything in public/data/detail/, including Chronoglobe's
-   corrections to those borders. Licence text: public/data/LICENSE-historical-basemaps.txt.
+   Covers public/data/world_*.geojson, everything in public/data/detail/, and
+   public/data/au_peoples.json (built by tools/australia/build.py from historical-basemaps polygons),
+   including Chronoglobe's corrections to those borders. Licence text: public/data/LICENSE-historical-basemaps.txt.
    Source commit: public/data/SOURCE_COMMIT.txt. Changes are shared under GPL-3.0.
 
 3. Everything else keeps its own licence (details in README.md, "Data & licenses"):
