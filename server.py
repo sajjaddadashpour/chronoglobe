@@ -20,6 +20,31 @@ def limited(ip,n=5,win=3600):
         h=[t for t in RL.get(ip,[]) if now-t<win];full=len(h)>=n
         if not full:h.append(now)
         RL[ip]=h;return full
+def client_ip(h):
+    # Railway's edge overwrites X-Real-IP on every request, so a client cannot forge it. The old code took the
+    # first X-Forwarded-For entry, which a client can set to anything to dodge the per-address limit.
+    if os.environ.get('TRUST_X_REAL_IP','1')=='1' and h.headers.get('X-Real-IP'):return h.headers['X-Real-IP'].strip()[:64]
+    return h.client_address[0]
+SUBMIT_DAILY_MAX=int(os.environ.get('SUBMIT_DAILY_MAX','50'))          # all submissions, all addresses, per UTC day
+SUBMIT_QUEUE_MAX=int(os.environ.get('SUBMIT_QUEUE_MAX_MB','500'))*1024*1024  # total size of queue/uploads
+SUB={'day':'','n':0};SUBK=threading.Lock()
+def queue_has_room(n):
+    # A per-address limit alone can be beaten by many addresses; these global caps keep the volume from filling up.
+    day=datetime.datetime.utcnow().strftime('%Y-%m-%d')
+    up=os.path.join(Q,'uploads')
+    used=sum(e.stat().st_size for e in os.scandir(up) if e.is_file()) if os.path.isdir(up) else 0
+    with SUBK:
+        if SUB['day']!=day:SUB.update(day=day,n=0)
+        return SUB['n']<SUBMIT_DAILY_MAX and used+n<=SUBMIT_QUEUE_MAX
+def note_submission():
+    with SUBK:SUB['n']+=1
+def image_ext(b):
+    if b[:3]==b'\xff\xd8\xff':return '.jpg'
+    if b[:8]==b'\x89PNG\r\n\x1a\n':return '.png'
+    if b[:4]==b'RIFF' and b[8:12]==b'WEBP':return '.webp'
+    if b[:6] in (b'GIF87a',b'GIF89a'):return '.gif'
+    if b[:4] in (b'II*\x00',b'MM\x00*'):return '.tif'
+    return None
 def slug(n):return re.sub(r'[^a-z0-9]+','-',n.lower()).strip('-')[:60] or hashlib.md5(n.encode()).hexdigest()[:10]
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=15) as r:return json.load(r)
@@ -237,8 +262,13 @@ class H(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
     def do_POST(s):
         if s.path!='/api/submit':return s.j(404,{'error':'not found'})
-        n=int(s.headers.get('Content-Length',0))
-        if n>MAX:return s.j(413,{'error':'file too large (15 MB max)'})
+        if os.environ.get('SUBMIT_DISABLED')=='1':return s.j(503,{'error':'map submissions are paused; please try again later'})
+        try:n=int(s.headers.get('Content-Length',0))
+        except ValueError:return s.j(400,{'error':'bad request'})
+        if n<=0 or n>MAX:return s.j(413,{'error':'file too large (15 MB max)'})
+        ip=client_ip(s)
+        if limited(ip):return s.j(429,{'error':'too many submissions from your address; please try again in an hour'})
+        if not queue_has_room(n):return s.j(503,{'error':'the review queue is full for today; please try again tomorrow'})
         raw=b'Content-Type: '+s.headers['Content-Type'].encode()+b'\r\n\r\n'+s.rfile.read(n)
         msg=email.parser.BytesParser(policy=email.policy.default).parsebytes(raw)
         f={};img=None
@@ -247,17 +277,17 @@ class H(http.server.SimpleHTTPRequestHandler):
             if name=='image':img=(p.get_filename() or 'upload',p.get_payload(decode=True))
             else:f[name]=p.get_content().strip()
         if f.get('website'):return s.j(200,{'id':'ok','status':'pending'})  # honeypot: bots fill hidden field; pretend success, store nothing
-        ip=(s.headers.get('X-Forwarded-For') or s.client_address[0]).split(',')[0].strip()
-        if limited(ip):return s.j(429,{'error':'too many submissions from your address; please try again in an hour'})
         try:year=int(f.get('year',''))
         except ValueError:return s.j(400,{'error':'year must be a whole number'})
         if not img or not img[1] or not f.get('region') or not f.get('source'):return s.j(400,{'error':'image, region and source are required'})
+        ext=image_ext(img[1])  # trust the file's own bytes, never its name
+        if not ext:return s.j(415,{'error':'please upload a JPEG, PNG, WebP, GIF or TIFF image'})
         sid=datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:6]
-        ext=re.sub(r'[^a-z0-9.]','',os.path.splitext(img[0])[1].lower())[:6] or '.bin'
         os.makedirs(os.path.join(Q,'uploads'),exist_ok=True)
-        open(os.path.join(Q,'uploads',sid+ext),'wb').write(img[1])
+        with open(os.path.join(Q,'uploads',sid+ext),'wb') as o:o.write(img[1])
         rec={'id':sid,'status':'pending','year':year,'region':f['region'][:200],'source':f['source'][:2000],'notes':f.get('notes','')[:2000],'image':'uploads/'+sid+ext,'original_filename':img[0][:200],'received_utc':datetime.datetime.utcnow().isoformat()+'Z'}
         with open(os.path.join(Q,'submissions.jsonl'),'a') as o:o.write(json.dumps(rec)+'\n')
+        note_submission()
         s.j(200,{'id':sid,'status':'pending'})
 if __name__=='__main__':
     port=int(os.environ.get('PORT',8080));print(f'listening on 0.0.0.0:{port}',flush=True)
