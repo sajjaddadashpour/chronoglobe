@@ -1,0 +1,42 @@
+name: checks
+
+# Runs on every pull request and on main. main deploys to chronoglobe.si through Railway, so these
+# checks are the first thing that sees a change before it can go live.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests-and-consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Unit tests (submit form, consistency checker)
+        run: python3 -m unittest discover -s tests -v
+      - name: Consistency (fails only on a contradiction not in the baseline)
+        run: python3 tools/check/consistency.py --report consistency-report.md
+      - name: Consistency report in the run summary
+        if: always()
+        run: test -f consistency-report.md && cat consistency-report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consistency-report
+          path: consistency-report.md
+          if-no-files-found: ignore
+
+  geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm i --no-save --no-package-lock d3-geo@3
+      - name: No shape covers more than a hemisphere; cultural zones stay in the Americas
+        run: node tools/qa/geom_check.cjs

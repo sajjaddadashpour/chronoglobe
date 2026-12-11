@@ -7,3 +7,4 @@ tools/geofix/node_modules/
 tools/.cache/
 tools/modern/.cache/
 public/data/detail/slides_base/
+consistency-report.md
