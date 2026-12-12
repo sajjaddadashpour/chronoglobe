@@ -1,9 +1,10 @@
 {
  "_doc": "Chronoglobe leads register: finds made or advanced by remote sensing (lidar, satellite, declassified CORONA/HEXAGON, drone, AI-assisted search) and other overlooked or unconfirmed discoveries. Hand-curated; every source is free to read and was opened on the 'checked' date. Coordinates are deliberately coarse (see docs/leads.md). CC BY-SA 4.0.",
  "labels": {
-  "confirmed": "ground-checked (excavation, survey or field visit) and published in a peer-reviewed venue or by the responsible heritage authority",
+  "confirmed": "the place is checked on the ground (excavation, field survey or site visit) and published in a peer-reviewed venue or by the responsible heritage authority; the card says separately whether the remote mapping itself was checked",
   "debated": "published, but scholars openly dispute the date, the interpretation or whether it is a site at all",
-  "unconfirmed lead": "spotted remotely and published or announced, not yet ground-checked"
+  "unconfirmed lead": "a new find spotted remotely and published or announced, with no published ground check yet; not a site, and never used for a place already recorded as a site",
+  "retracted claim": "a claim that was published and then withdrawn by its publisher; the card names the retraction"
  },
  "precision": {
   "site": "the coordinate printed in the source, rounded to 0.1 degree",
@@ -19,9 +20,9 @@
    "lat": 34.5,
    "lng": 46.0,
    "precision": "region",
-   "period": "possibly Parthian or Sasanian (3rd century BCE to 7th century CE); the author calls the date tentative",
-   "start": -247,
-   "end": 651,
+   "period": "date unknown: pottery suggests Parthian or Sasanian (3rd century BCE to 7th century CE), but the author calls this speculative and an Ottoman-era frontier work is not ruled out",
+   "start": null,
+   "end": null,
    "method": [
     "survey"
    ],
@@ -38,7 +39,24 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "dates set to null: the date is a guess (Board 0037 round 1)"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": true,
+   "checked_by": "claude"
   },
   {
    "id": "gorgan-wall-hinterland-qaleh-kharabeh",
@@ -69,7 +87,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": true,
+   "checked_by": "claude"
   },
   {
    "id": "keshit-lut-desert",
@@ -99,7 +128,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": true,
+   "checked_by": "claude"
   },
   {
    "id": "gorgan-plain-qanats-ai",
@@ -137,7 +177,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "sistan-eamena-remote-inventory",
@@ -173,7 +224,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "seseong-mountain-fortress-lidar",
@@ -191,7 +253,7 @@
    ],
    "found": 2023,
    "label": "confirmed",
-   "why_label": "The fortress is known from a 2017 field survey and Three Kingdoms pottery, and the lidar wall outline matches that survey; the lidar study itself did no new ground checks.",
+   "why_label": "The fortress is a recorded site, known from a 2017 field survey and Three Kingdoms pottery; the lidar wall outline matches that survey, but the lidar study itself did no new ground checks, so only the place, not the new outline, is confirmed.",
    "summary": "Lidar filters traced the forest-hidden wall line of a hilltop fortress in Seongnam-myeon, Cheonan, and showed its east, west and south walls in detail where air photos and ground walks could not. The outline differs from the officially protected area but fits the earlier field survey.",
    "sources": [
     {
@@ -202,7 +264,24 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "wording: the label covers the place, not the lidar outline"
+    }
+   ],
+   "known_before": true,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "yesan-mountain-fortress-lidar",
@@ -220,7 +299,7 @@
    ],
    "found": 2023,
    "label": "confirmed",
-   "why_label": "The fortress has been excavated before, and the lidar results were checked against those excavation reports, but the new lidar mapping was not separately ground-checked.",
+   "why_label": "The abstract says the fortress was excavated before and that the lidar results were compared with those excavation reports; the new lidar mapping was not separately checked on the ground, so only the place is confirmed. This entry rests on the abstract alone.",
    "summary": "Lidar visualisation and GIS were used to map the whole of a large forested mountain fortress in Yesan County, South Chungcheong, giving an overall view that ground survey alone could not. The authors present it as a model for lidar work in Korea's wooded hills.",
    "sources": [
     {
@@ -231,7 +310,24 @@
      "access": "abstract only"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "wording: the label covers the place, not the lidar mapping"
+    }
+   ],
+   "known_before": true,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "gyeongju-tomb-groups-lidar",
@@ -248,8 +344,8 @@
     "lidar"
    ],
    "found": 2023,
-   "label": "unconfirmed lead",
-   "why_label": "The tomb groups are known, but the lidar relocation of colonial-era excavated tombs and the mapping of unsurveyed mounds are not reported as field-checked in the abstract.",
+   "label": "confirmed",
+   "why_label": "The two tomb groups are long-recorded sites, ten of their tombs dug in the colonial period; the lidar relocation and the mapping of unsurveyed mounds are not reported as field-checked in the abstract, so only the place, not the new mapping, is confirmed.",
    "summary": "A lidar survey by the Gyeongju National Research Institute of Cultural Heritage mapped two hillside tomb groups in Seoak-dong, relocating ten tombs dug during the Japanese colonial period and recording the state of mounds never surveyed. The study argues lidar should come before field survey on steep, wooded tomb sites.",
    "sources": [
     {
@@ -260,7 +356,24 @@
      "access": "abstract only"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "known tomb groups, not a doubtful find (Board 0037 round 1)"
+    }
+   ],
+   "known_before": true,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "kaesong-joseon-royal-tombs-remote",
@@ -270,15 +383,15 @@
    "lat": 38.0,
    "lng": 126.5,
    "precision": "region",
-   "period": "early Joseon dynasty (late 14th to early 15th century)",
-   "start": 1392,
+   "period": "early Joseon dynasty: Je-reung is the tomb of Queen Sinui (died 1391, before the dynasty began in 1392); Hu-reung is early 15th century",
+   "start": 1391,
    "end": 1450,
    "method": [
     "satellite"
    ],
    "found": 2025,
-   "label": "unconfirmed lead",
-   "why_label": "Their condition was judged only from Google Earth images because fieldwork in North Korea is not possible, and the author calls for ground checks.",
+   "label": "confirmed",
+   "why_label": "Je-reung and Hu-reung are recorded royal tombs of the Joseon dynasty, named and described in the cited paper; what is unchecked is only their present condition, judged from Google Earth images because fieldwork in North Korea is not possible, and the author calls for ground checks.",
    "summary": "Free high-resolution satellite images of two royal tombs near Kaesong, left out of the South Korean World Heritage listing, show mounds, terraces and some stone figures still in place. Hu-reung has lost its shrine and stele pavilion, but both tombs appear largely intact.",
    "sources": [
     {
@@ -289,7 +402,24 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "royal tombs are known monuments, not a doubtful find (Board 0037 round 1)"
+    }
+   ],
+   "known_before": true,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "northwest-india-historical-map-mounds",
@@ -319,11 +449,22 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": true,
+   "checked_by": "claude"
   },
   {
    "id": "tilaurakot-kapilavastu-city-plan",
-   "title": "Tilaurakot-Kapilavastu city plan",
+   "title": "Tilaurakot (Kapilavastu: identification debated)",
    "region": "South Asia",
    "country": "Nepal",
    "lat": 27.5,
@@ -338,8 +479,8 @@
    ],
    "found": 2018,
    "label": "confirmed",
-   "why_label": "Geophysical and drone mapping were followed by targeted excavation that confirmed the layout, reported by Durham University's project.",
-   "summary": "Geophysical survey with drone mapping revealed a grid-planned Early Historic city with streets, houses, gateways, a central walled complex and a large tank, plus a monastery outside. Excavation confirmed parts of the plan, including a northern gate.",
+   "why_label": "The place is excavated: geophysical and drone mapping were followed by targeted excavation that confirmed the layout. The excavation reports are published in Ancient Nepal, the journal of Nepal's Department of Archaeology (2011-2018), but were not read for this entry; the label rests on Durham University's project page. Its identification with ancient Kapilavastu is contested: Piprahwa in Uttar Pradesh, India, is the rival candidate, and the Durham team argues for Tilaurakot. The label confirms the excavated city, not the name.",
+   "summary": "Geophysical survey with drone mapping revealed a grid-planned Early Historic city with streets, houses, gateways, a central walled complex and a large tank, plus a monastery outside. Excavation confirmed parts of the plan, including a northern gate. The project names the site Tilaurakot-Kapilavastu; whether it was the Kapilavastu of the Buddha's youth is debated.",
    "sources": [
     {
      "title": "Tilaurakot (research project page)",
@@ -349,7 +490,24 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "retitled: Kapilavastu identification debated (Piprahwa); stated that the reports were not read"
+    }
+   ],
+   "known_before": true,
+   "mapping_checked": true,
+   "checked_by": "claude"
   },
   {
    "id": "cholistan-mounds-machine-learning",
@@ -386,7 +544,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "indus-historical-maps-mask-rcnn",
@@ -423,7 +592,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "spin-boldak-remote-survey",
@@ -453,7 +633,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "tugunbulak-tashbulak",
@@ -472,7 +663,7 @@
    ],
    "found": 2024,
    "label": "confirmed",
-   "why_label": "Both towns were found by foot survey in 2011-2015 and partly excavated, and the drone-lidar maps were published in Nature.",
+   "why_label": "Both towns are recorded sites, found by foot survey in 2011-2015 and partly excavated, as the university news release reports; the drone-lidar maps were published in Nature. Only the news release and the paper's abstract were read, and neither reports a ground check of the new lidar features, so the label covers the towns, not the new maps.",
    "summary": "Drone lidar mapped two medieval Silk Road towns at about 2,000-2,200 m in the mountains of south-eastern Uzbekistan, showing walls, plazas, roads and houses. Tugunbulak covers about 120 ha, and a fortified building there may have been a steel workshop.",
    "sources": [
     {
@@ -488,9 +679,33 @@
      "year": 2024,
      "url": "https://ideas.repec.org/a/nat/nature/v634y2024i8036d10.1038_s41586-024-08086-5.html",
      "access": "abstract only"
+    },
+    {
+     "title": "Large-scale medieval urbanism traced by UAV-lidar in highland Central Asia (Nature 634, DOI 10.1038/s41586-024-08086-5)",
+     "publisher": "Nature",
+     "year": 2024,
+     "url": "https://doi.org/10.1038/s41586-024-08086-5",
+     "access": "abstract only"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "linked the Nature paper; stated what was read"
+    }
+   ],
+   "known_before": true,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "mustatils-northwest-arabia",
@@ -500,8 +715,8 @@
    "lat": 26.5,
    "lng": 38.0,
    "precision": "region",
-   "period": "Late Neolithic, 6th millennium BCE",
-   "start": -6000,
+   "period": "Late Neolithic: radiocarbon dates cluster c. 5300-5000 BCE",
+   "start": -5300,
    "end": -5000,
    "method": [
     "satellite",
@@ -520,7 +735,24 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "range narrowed to the radiocarbon cluster"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": true,
+   "checked_by": "claude"
   },
   {
    "id": "roman-frontier-forts-corona",
@@ -549,7 +781,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "mahendraparvata-phnom-kulen",
@@ -579,11 +822,22 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": true,
+   "checked_by": "claude"
   },
   {
    "id": "gunung-padang",
-   "title": "Gunung Padang",
+   "title": "Gunung Padang: retracted Ice-Age pyramid claim",
    "region": "Southeast Asia",
    "country": "Indonesia",
    "lat": -7.0,
@@ -596,10 +850,17 @@
     "other"
    ],
    "found": 2023,
-   "label": "debated",
-   "why_label": "A 2023 paper claimed the hill is a man-made pyramid many thousands of years old, but the publisher retracted it in 2024 because the dated soil was not linked to any human-made feature.",
+   "label": "retracted claim",
+   "why_label": "A 2023 paper in Archaeological Prospection claimed the hill under the megalithic site is a man-made pyramid built from the late Ice Age; the publisher (Wiley) retracted it in 2024 because the radiocarbon-dated soil was not linked to any human-made feature. The megalithic terraces themselves are real but loosely dated; the label is about the claim, not the site.",
    "summary": "Using seismic tomography, resistivity, ground-penetrating radar and cores, an Indonesian team argued that the megalithic site in West Java sits on a hill built in stages from the late Ice Age. Critics and the journal rejected that reading, and the paper was retracted over the authors' objections.",
    "sources": [
+    {
+     "title": "RETRACTED: Geo-archaeological prospecting of Gunung Padang buried prehistoric pyramid in West Java, Indonesia (DOI 10.1002/arp.1912; the publisher's record carries the retraction)",
+     "publisher": "Archaeological Prospection (Wiley), vol. 31 no. 2",
+     "year": 2024,
+     "url": "https://doi.org/10.1002/arp.1912",
+     "access": "abstract only"
+    },
     {
      "title": "News report on the authors' 2023 claims (paper in Archaeological Prospection)",
      "publisher": "Phys.org",
@@ -615,7 +876,24 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "debated",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "retracted claim",
+     "by": "claude",
+     "note": "a retracted claim is not a debate (Board 0037 round 1)"
+    }
+   ],
+   "known_before": true,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "casarabe-culture-llanos-de-mojos",
@@ -633,7 +911,7 @@
    ],
    "found": 2022,
    "label": "confirmed",
-   "why_label": "The sites had been excavated for two decades before the lidar survey, and the results were published in Nature.",
+   "why_label": "Casarabe sites had been excavated for two decades before the lidar survey, as the University of Bonn release reports, and the results appeared in Nature (open access). Only the release, the abstract and the repository record were read; they do not report a ground check of the new lidar features, so the label covers the sites, not the new maps.",
    "summary": "Lidar over about 200 km² of the Llanos de Mojos showed two very large Casarabe settlements with stepped platforms, pyramids, causeways, canals and reservoirs in a four-tier network. The authors describe it as low-density urbanism new to Amazonia.",
    "sources": [
     {
@@ -649,9 +927,33 @@
      "year": 2022,
      "url": "https://pubmed.ncbi.nlm.nih.gov/35614221/",
      "access": "abstract only"
+    },
+    {
+     "title": "Lidar reveals pre-Hispanic low-density urbanism in the Bolivian Amazon (Nature 606, DOI 10.1038/s41586-022-04780-4; CC BY 4.0, repository record)",
+     "publisher": "University of Exeter repository",
+     "year": 2022,
+     "url": "https://ore.exeter.ac.uk/repository/handle/10871/129943",
+     "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "linked the Nature paper; stated what was read"
+    }
+   ],
+   "known_before": true,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "nazca-figurative-geoglyphs-ai",
@@ -681,7 +983,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": true,
+   "checked_by": "claude"
   },
   {
    "id": "ocomtun-campeche",
@@ -711,7 +1024,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": true,
+   "checked_by": "claude"
   },
   {
    "id": "upano-valley-garden-cities",
@@ -730,7 +1054,7 @@
    ],
    "found": 2024,
    "label": "confirmed",
-   "why_label": "Lidar features were tested by large-scale excavations at sites such as Sangay, and the study was published in Science.",
+   "why_label": "Lidar features were tested by large-scale excavations at sites such as Sangay, as the CNRS release on the Science paper reports; the paper itself (Science, 2024, paywalled) was not read.",
    "summary": "A lidar survey of about 600 km² in Ecuador's Amazonian foothills revealed thousands of earthen platforms laid out in planned settlements linked by wide straight roads, with drained fields and terraces. Excavations dated the occupation to roughly a thousand years from about 500 BCE.",
    "sources": [
     {
@@ -741,7 +1065,24 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "confirmed",
+     "by": "claude",
+     "note": "stated that the label rests on the release, not the paper"
+    }
+   ],
+   "known_before": true,
+   "mapping_checked": true,
+   "checked_by": "claude"
   },
   {
    "id": "amazon-hidden-earthworks",
@@ -770,7 +1111,18 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": false,
+   "checked_by": "claude"
   },
   {
    "id": "valeriana-campeche",
@@ -780,9 +1132,9 @@
    "lat": 18.5,
    "lng": -89.5,
    "precision": "region",
-   "period": "Classic Maya (250-900 CE), possibly founded before 150 CE",
-   "start": 150,
-   "end": 900,
+   "period": "Classic Maya (250-900 CE) occupation, founded before 150 CE (Late Preclassic); the founding date is open, so no range is drawn",
+   "start": null,
+   "end": null,
    "method": [
     "lidar"
    ],
@@ -806,7 +1158,30 @@
      "access": "open"
     }
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "dates set to null: founding is open earlier than 150 CE"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": false,
+   "checked_by": "claude"
   }
- ]
+ ],
+ "fields": {
+  "known_before": "true when the place was a recorded site before the remote study, which then mapped it anew",
+  "mapping_checked": "true when a source reports that the remote result itself was checked on the ground",
+  "history": "every label the entry has had, oldest first, with date, who set it and why; the last one is the current label",
+  "checked_by": "the seat or person who last checked the entry against its sources"
+ }
 }
