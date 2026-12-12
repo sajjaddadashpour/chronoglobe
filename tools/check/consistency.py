@@ -21,6 +21,11 @@ A missing end means open. For a polity it means ongoing ("to present"). For a ru
 the end is not given; it is never read as ending in its start year. Years use historical numbering,
 with no year 0, so -1 to 1 is one year apart.
 
+A check that cannot see its own inputs fails closed: a missing or empty data/rulers or data/capitals
+folder, a ruler or capital file without a "records" list, a map index or registry snapshot mapping that
+is empty, snapshots in which no feature has a NAME, or a pinned atlas index without its "polities" and
+"old_ids" mappings is an input problem, and any input problem fails the run (exit 1), baseline or not.
+
 And one report: where this site's registry and the pinned Chronoglobe Atlas give a polity different
 dates, both are shown with where they come from, so a disagreement is never picked silently.
 
@@ -49,7 +54,7 @@ BASELINE = Path(__file__).resolve().parent / "consistency-baseline.json"
 @dataclass
 class Finding:
     check: str
-    outcome: str  # contradiction | possible | label-needed | report
+    outcome: str  # input | contradiction | possible | label-needed | report
     where: str
     message: str
     key: str
@@ -106,6 +111,9 @@ def check(root: Path, maps: bool = True) -> list[Finding]:
     reg = _load(root / "data" / "polities.json")
     polities = {p["id"]: p for p in reg["polities"]}
 
+    def broken(where: str, message: str) -> None:
+        out.append(Finding("input", "input", where, message, f"input:{where}:{message}"))
+
     def dated(where: str, key: str, name: str, start, end) -> None:
         for label, v in (("start", start), ("end", end)):
             if bad_year(v):
@@ -126,16 +134,30 @@ def check(root: Path, maps: bool = True) -> list[Finding]:
 
     for kind in ("rulers", "capitals"):
         folder = root / "data" / kind
-        for path in sorted(folder.glob("*.json")):
+        paths = sorted(folder.glob("*.json")) if folder.is_dir() else []
+        if not paths:
+            broken(f"data/{kind}/", f"data/{kind}/ is missing or holds no .json files, so none of its "
+                                    "records can be checked")
+        for path in paths:
             doc = _load(path)
+            where = f"data/{kind}/{path.name}"
+            records = doc.get("records") if isinstance(doc, dict) else None
+            if not isinstance(records, list):
+                broken(where, f"{where} has no \"records\" list, so its records cannot be checked")
+                continue
             pid = doc.get("polity_id") or path.stem
             pol = polities.get(pid)
-            records = doc.get("records") or []
-            where = f"data/{kind}/{path.name}"
             for i, r in enumerate(records):
+                if not isinstance(r, dict):
+                    broken(where, f"{where} record {i} is not an object")
+                    continue
                 name = r.get("name", f"record {i}")
                 key = f"{kind}:{pid}:{name}:{r.get('start')}:{r.get('end')}"
                 dated(where, key, f"{name} ({kind[:-1]} of {pid})", r.get("start"), r.get("end"))
+                if r.get("start") is None:
+                    out.append(Finding("no-start", "label-needed", where,
+                                       f"{name} ({kind[:-1]} of {pid}) has no start, so it cannot be checked",
+                                       f"no-start:{key}"))
                 if pol is None:
                     continue
                 s, e = _int(r.get("start")), _int(r.get("end"))
@@ -174,7 +196,7 @@ def check(root: Path, maps: bool = True) -> list[Finding]:
             by_title: dict[str, list[dict]] = {}
             if kind == "rulers":
                 for r in records:
-                    if _int(r.get("start")) is not None and _int(r.get("end")) is not None and r.get("title"):
+                    if isinstance(r, dict) and _int(r.get("start")) is not None and _int(r.get("end")) is not None and r.get("title"):
                         r = dict(r, start=_int(r["start"]), end=_int(r["end"]))
                         by_title.setdefault(r["title"], []).append(r)
             for title, group in by_title.items():
@@ -223,6 +245,11 @@ def check(root: Path, maps: bool = True) -> list[Finding]:
     atlas_index = root / "public" / "atlas" / "index.json"
     if atlas_index.is_file():
         idx = _load(atlas_index)
+        if not isinstance(idx, dict) or not isinstance(idx.get("polities"), dict) \
+                or not isinstance(idx.get("old_ids"), dict):
+            broken("public/atlas/index.json", "public/atlas/index.json has no \"polities\" or \"old_ids\" "
+                                              "mapping, so the registry/atlas comparison cannot run")
+            idx = {}
         lineage_members = {m for ms in reg.get("lineages", {}).values() for m in ms}
         commit = str(idx.get("commit", ""))[:7]
         for old, new in sorted(idx.get("old_ids", {}).items()):
@@ -242,19 +269,32 @@ def check(root: Path, maps: bool = True) -> list[Finding]:
                     f"source-agreement:{old}"))
 
     if maps:
-        snaps = reg.get("snapshots", {})
+        snaps = reg.get("snapshots")
         idx = _load(root / "public" / "data" / "index.json")
+        if not isinstance(snaps, dict) or not snaps:
+            broken("data/polities.json", "the registry's \"snapshots\" mapping is missing or empty, so no map "
+                                         "name can be matched")
+            snaps = {}
+        if not isinstance(idx, list) or not idx:
+            broken("public/data/index.json", "public/data/index.json lists no snapshots, so no map was read")
+            idx = []
         missing: dict[str, list[int]] = {}
+        named = 0
         for e in idx:
             year = e["year"]
             gj = _load(root / "public" / "data" / e["file"])
             for ft in gj.get("features", []):
                 name = (ft.get("properties") or {}).get("NAME")
+                if name is not None:
+                    named += 1
                 cands = snaps.get(name)
                 if not isinstance(cands, list) or not cands:
                     continue
                 if not any(covers(polities.get(c), year) for c in cands):
                     missing.setdefault(name, []).append(year)
+        if idx and not named:
+            broken("public/data/index.json", f"no feature in the {len(idx)} snapshots has a NAME, so no map "
+                                             "name was checked")
         for name, years in sorted(missing.items()):
             ys = sorted(set(years))
             out.append(Finding(
@@ -272,6 +312,7 @@ def load_baseline(path: Path) -> set[str]:
 
 
 TITLES = {
+    "input": "Input problems (the check cannot see data it claims to check; always fails)",
     "contradiction": "Contradictions (a record that cannot be true as written)",
     "possible": "Possible problems",
     "label-needed": "Needs a label (legal states the data cannot name yet)",
@@ -312,12 +353,15 @@ def main(argv: list[str] | None = None) -> int:
         a.json.write_text(json.dumps([asdict(f) for f in findings], indent=1, ensure_ascii=False) + "\n",
                           encoding="utf-8")
     c = {k: sum(1 for f in findings if f.outcome == k) for k in TITLES}
-    print(f"consistency: {c['contradiction']} contradictions, {c['possible']} possible, "
+    for f in findings:
+        if f.outcome == "input":
+            print(f"INPUT PROBLEM {f.where}: {f.message}")
+    print(f"consistency: {c['input']} input problems, {c['contradiction']} contradictions, {c['possible']} possible, "
           f"{c['label-needed']} to label, {c['report']} registry/atlas date differences")
     new = [f for f in findings if f.outcome == "contradiction" and f.key not in base]
     for f in new:
         print(f"NEW CONTRADICTION {f.where}: {f.message}")
-    return 1 if new else 0
+    return 1 if new or c["input"] else 0
 
 
 if __name__ == "__main__":

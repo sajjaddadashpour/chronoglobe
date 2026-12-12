@@ -18,8 +18,12 @@ def tree(root: Path, rulers=None, capitals=None, sites=None, snapshots=None, map
     (root / "data" / "rulers").mkdir(parents=True)
     (root / "data" / "capitals").mkdir(parents=True)
     (root / "public" / "data").mkdir(parents=True)
+    # One named map feature by default, so the map checks have something to read (they fail closed
+    # on an empty index, an empty snapshot mapping, or snapshots with no NAME at all).
+    snapshots = snapshots or {"P": ["p"]}
+    maps = maps or {150: ["P"]}
     reg = {"polities": [{"id": "p", "label": "P", "start": 100, "end": polity_end, "sources": []}],
-           "snapshots": snapshots or {}, "lineages": {}}
+           "snapshots": snapshots, "lineages": {}}
     (root / "data" / "polities.json").write_text(json.dumps(reg))
     (root / "data" / "rulers" / "p.json").write_text(json.dumps({"polity_id": "p", "records": rulers or []}))
     (root / "data" / "capitals" / "p.json").write_text(json.dumps({"polity_id": "p", "records": capitals or []}))
@@ -128,6 +132,68 @@ class Consistency(unittest.TestCase):
             known = root / "known.json"
             known.write_text(json.dumps({"contradictions": [{"key": key}]}))
             self.assertEqual(consistency.main(["--root", d, "--baseline", str(known)]), 0)
+
+    # Fail closed: a check that cannot see its own inputs must fail, not report "0 contradictions".
+    def broken_tree(self, change):
+        d = tempfile.mkdtemp()
+        root = Path(d)
+        tree(root, rulers=[ruler("ok", 110, 150)])
+        change(root)
+        return root
+
+    def assert_input_problem(self, root, where):
+        f = consistency.check(root)
+        self.assertIn(("input", where), [(x.outcome, x.where) for x in f])
+        self.assertEqual(consistency.main(["--root", str(root)]), 1)
+
+    def test_missing_rulers_folder_fails(self):
+        import shutil
+        root = self.broken_tree(lambda r: shutil.rmtree(r / "data" / "rulers"))
+        self.assert_input_problem(root, "data/rulers/")
+
+    def test_renamed_capitals_folder_fails(self):
+        root = self.broken_tree(lambda r: (r / "data" / "capitals").rename(r / "data" / "capital"))
+        self.assert_input_problem(root, "data/capitals/")
+
+    def test_empty_rulers_folder_fails(self):
+        root = self.broken_tree(lambda r: (r / "data" / "rulers" / "p.json").unlink())
+        self.assert_input_problem(root, "data/rulers/")
+
+    def test_records_renamed_fails(self):
+        root = self.broken_tree(lambda r: (r / "data" / "rulers" / "p.json").write_text(
+            json.dumps({"polity_id": "p", "entries": [ruler("broken", 180, 150)]})))
+        self.assert_input_problem(root, "data/rulers/p.json")
+
+    def test_records_null_fails(self):
+        root = self.broken_tree(lambda r: (r / "data" / "capitals" / "p.json").write_text(
+            json.dumps({"polity_id": "p", "records": None})))
+        self.assert_input_problem(root, "data/capitals/p.json")
+
+    def test_snapshot_name_renamed_fails(self):
+        root = self.broken_tree(lambda r: (r / "public" / "data" / "world_150.geojson").write_text(
+            json.dumps({"features": [{"type": "Feature", "properties": {"name": "P"}, "geometry": None}]})))
+        self.assert_input_problem(root, "public/data/index.json")
+
+    def test_empty_map_index_fails(self):
+        root = self.broken_tree(lambda r: (r / "public" / "data" / "index.json").write_text("[]"))
+        self.assert_input_problem(root, "public/data/index.json")
+
+    def test_empty_snapshot_mapping_fails(self):
+        def change(r):
+            reg = json.loads((r / "data" / "polities.json").read_text())
+            reg["snapshots"] = {}
+            (r / "data" / "polities.json").write_text(json.dumps(reg))
+        self.assert_input_problem(self.broken_tree(change), "data/polities.json")
+
+    def test_atlas_index_without_polities_fails(self):
+        def change(r):
+            (r / "public" / "atlas").mkdir(parents=True)
+            (r / "public" / "atlas" / "index.json").write_text(json.dumps({"commit": "x", "old_ids": {}}))
+        self.assert_input_problem(self.broken_tree(change), "public/atlas/index.json")
+
+    def test_ruler_with_no_start_needs_a_label(self):
+        f = self.run_check(rulers=[{"name": "nameless start", "title": "King", "end": 150}])
+        self.assertEqual([(x.check, x.outcome) for x in f], [("no-start", "label-needed")])
 
     def test_repository_has_no_new_contradictions(self):
         self.assertEqual(consistency.main(["--root", str(ROOT)]), 0)

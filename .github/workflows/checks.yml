@@ -37,6 +37,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 20}
-      - run: npm i --no-save --no-package-lock d3-geo@3
+      - run: npm i --no-save --no-package-lock d3-geo@3.1.1
+      - name: The geometry check fails closed (missing index, unlisted snapshot, renamed CULTURE)
+        run: node tools/qa/test_geom_check.cjs
       - name: No shape covers more than a hemisphere; cultural zones stay in the Americas
         run: node tools/qa/geom_check.cjs
