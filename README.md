@@ -11,6 +11,8 @@ An interactive 3D globe of the world's polities that you can move through time. 
 Python 3 stdlib only. `index.html?year=1500` deep-links a year.
 Screenshots: `npm install && npx playwright install chromium && node shoot.js` (server running) -> shots/*.png
 
+Checks: every pull request runs the unit tests, the consistency checker (`python3 tools/check/consistency.py`) and the geometry check. See [`docs/ci.md`](docs/ci.md).
+
 ## Submit a map
 `/submit.html` collects an image, year, region, source citation and notes. `POST /api/submit` stores the image in `queue/uploads/` and appends a `status: "pending"` record to `queue/submissions.jsonl`. Nothing is published automatically; a reviewer must cross-check each one and turn it into GeoJSON by hand. Protection: 15 MB per file; only real JPEG, PNG, WebP, GIF or TIFF images are accepted (checked by their bytes, and saved under the matching extension); a hidden honeypot field; 5 submissions per address per hour, keyed on `X-Real-IP`, which Railway's edge sets and clients cannot forge; and global caps of `SUBMIT_DAILY_MAX` submissions a day (default 50) and `SUBMIT_QUEUE_MAX_MB` of stored uploads (default 500). Set `SUBMIT_DISABLED=1` to pause the form. There is still no sign-in. Tests: `python3 -m unittest -v tests/test_submit.py`.
 

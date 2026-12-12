@@ -1,0 +1,41 @@
+{
+ "note": "Contradictions known when the checker was added. Each is reported but does not fail the run; any contradiction not listed here fails it. Fix a record, then remove its line. Never add a line just to make a run pass.",
+ "contradictions": [
+  {
+   "key": "start-after-end:rulers:c-albania:Iliaz Vrioni:1924:1921",
+   "where": "data/rulers/c-albania.json",
+   "what": "Iliaz Vrioni (ruler of c-albania) ends before it starts (1924 to 1921)",
+   "why_known": "Listed in STARTER-TASKS.md as task C01 (Wikidata records with end before start); fix the record, then remove this line."
+  },
+  {
+   "key": "start-after-end:rulers:c-san-marino:Mule Acatolli di Piandavello:1325:1320",
+   "where": "data/rulers/c-san-marino.json",
+   "what": "Mule Acatolli di Piandavello (ruler of c-san-marino) ends before it starts (1325 to 1320)",
+   "why_known": "Listed in STARTER-TASKS.md as task C01 (Wikidata records with end before start); fix the record, then remove this line."
+  },
+  {
+   "key": "start-after-end:rulers:c-san-marino:Ser Bonanni Notaio:1325:1320",
+   "where": "data/rulers/c-san-marino.json",
+   "what": "Ser Bonanni Notaio (ruler of c-san-marino) ends before it starts (1325 to 1320)",
+   "why_known": "Listed in STARTER-TASKS.md as task C01 (Wikidata records with end before start); fix the record, then remove this line."
+  },
+  {
+   "key": "start-after-end:rulers:c-san-marino:Muzolo da Bauti:1336:1330",
+   "where": "data/rulers/c-san-marino.json",
+   "what": "Muzolo da Bauti (ruler of c-san-marino) ends before it starts (1336 to 1330)",
+   "why_known": "Listed in STARTER-TASKS.md as task C01 (Wikidata records with end before start); fix the record, then remove this line."
+  },
+  {
+   "key": "start-after-end:rulers:c-san-marino:Venturuzzo di Franceschino:1336:1330",
+   "where": "data/rulers/c-san-marino.json",
+   "what": "Venturuzzo di Franceschino (ruler of c-san-marino) ends before it starts (1336 to 1330)",
+   "why_known": "Listed in STARTER-TASKS.md as task C01 (Wikidata records with end before start); fix the record, then remove this line."
+  },
+  {
+   "key": "start-after-end:rulers:c-san-marino:Cecco di Chillo:1343:1340",
+   "where": "data/rulers/c-san-marino.json",
+   "what": "Cecco di Chillo (ruler of c-san-marino) ends before it starts (1343 to 1340)",
+   "why_known": "Listed in STARTER-TASKS.md as task C01 (Wikidata records with end before start); fix the record, then remove this line."
+  }
+ ]
+}
