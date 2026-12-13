@@ -40,5 +40,18 @@ class RegionTests(unittest.TestCase):
         self.assertEqual(a["regions_in_order"][:3], ["Iran", "Korea", "South Asia"])
 
 
+class FlagAndPrefixTests(unittest.TestCase):
+    def test_chimor_is_one_state_moche_stays_flagged(self):
+        self.assertFalse(gaps.not_a_single_state("am-chimu", "Chimú culture"))
+        self.assertTrue(gaps.not_a_single_state("am-moche", "Moche culture"))
+        self.assertTrue(gaps.not_a_single_state("x-indus", "Indus civilisation"))
+
+    def test_afghanistan_ids_never_fall_back_to_africa(self):
+        for pid in gaps.AFGHANISTAN:
+            with self.subTest(pid=pid):
+                self.assertEqual(gaps.place(pid, set(), {})[0], "South Asia")
+        self.assertEqual(gaps.place("af-benin", set(), {})[0], "Africa")
+
+
 if __name__ == "__main__":
     unittest.main()

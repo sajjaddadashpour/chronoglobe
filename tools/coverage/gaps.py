@@ -14,7 +14,8 @@ How a polity gets a region, in this order:
    include the steppe peoples, so the Central Asia row means Central Asia and the steppe;
 4. the area-weighted centre of all its map polygons, over every snapshot year inside its span,
    placed with coarse outlines and boxes (below), so an empire lands where most of its drawn area lies;
-5. the other id prefixes (eu-, af-, am-), and otherwise "not placed". The boxes are rough on purpose; borderlands such as
+5. the other id prefixes (eu-, af-, am-; af- is Africa except the Afghanistan ids in AFGHANISTAN), and
+   otherwise "not placed". The boxes are rough on purpose; borderlands such as
 Afghanistan land in South Asia and the Caucasus in West Asia.
 
 Usage: python3 tools/coverage/gaps.py [--check]   (--check fails if the committed files are stale)
@@ -61,7 +62,36 @@ STRONG_PREFIX = {"sea": "Southeast Asia", "ca": "Central Asia", "kr": "Korea", "
 PREFIX = dict(STRONG_PREFIX, eu="Europe", af="Africa", am="Americas")
 # Two registry entries that look like one empire; both are kept and shown so the duplicate is not hidden.
 POSSIBLE_DUPLICATES = [("ca-khwarazm", "khwarazmian")]
+# af- is used for Afghanistan as well as Africa. These Afghanistan ids never fall back to Africa.
+AFGHANISTAN = {"af-durrani", "af-emirate"}
 NOT_A_STATE = re.compile(r"civili[sz]ation|culture|\bperiod\b|city-states", re.I)
+# Labelled as a culture, but one kingdom with a remembered line of rulers, so a missing ruler list is a
+# real gap. Moche keeps the flag: whether it was one polity or two is debated.
+ONE_STATE = {
+    "am-chimu": "Chimor, one kingdom whose rulers run from Taycanamo to Minchançaman until the Inca conquest c. 1470, per Rowe 1948",
+}
+
+
+def not_a_single_state(pid: str, label: str) -> bool:
+    return pid not in ONE_STATE and bool(NOT_A_STATE.search(label))
+
+
+def place(pid: str, iran: set, weight: dict) -> tuple[str, str]:
+    """Region and how it was chosen, in the order given in the module notes."""
+    prefix = pid.split("-")[0]
+    if pid in BY_HAND:
+        return BY_HAND[pid][0], "by hand: " + BY_HAND[pid][1]
+    if pid in iran:
+        return "Iran", "Iran lineage"
+    if prefix in STRONG_PREFIX:
+        return STRONG_PREFIX[prefix], "id prefix"
+    if weight.get(pid, [0])[0] > 0:
+        w = weight[pid]
+        return region_of(w[1] / w[0], w[2] / w[0]), "map polygons"
+    if pid in AFGHANISTAN:
+        return "South Asia", "id prefix (af- here means Afghanistan)"
+    region = PREFIX.get(prefix, "Not placed")
+    return region, "id prefix" if region != "Not placed" else "none"
 
 
 def in_iran(lon: float, lat: float) -> bool:
@@ -189,21 +219,10 @@ def audit(root: Path) -> dict:
 
     rows = []
     for pid, p in polities.items():
-        if pid in BY_HAND:
-            region, how = BY_HAND[pid][0], "by hand: " + BY_HAND[pid][1]
-        elif pid in iran:
-            region, how = "Iran", "Iran lineage"
-        elif pid.split("-")[0] in STRONG_PREFIX:
-            region, how = STRONG_PREFIX[pid.split("-")[0]], "id prefix"
-        elif weight.get(pid, [0])[0] > 0:
-            w = weight[pid]
-            region, how = region_of(w[1] / w[0], w[2] / w[0]), "map polygons"
-        else:
-            region = PREFIX.get(pid.split("-")[0], "Not placed")
-            how = "id prefix" if region != "Not placed" else "none"
+        region, how = place(pid, iran, weight)
         rows.append({
             "id": pid, "label": p.get("label", pid), "region": region,
-            "not_a_single_state": bool(NOT_A_STATE.search(p.get("label", ""))), "placed_by": how, "start": p.get("start"), "end": p.get("end"),
+            "not_a_single_state": not_a_single_state(pid, p.get("label", "")), "placed_by": how, "start": p.get("start"), "end": p.get("end"),
             "no_sources": not p.get("sources"), "rulers_empty": empty("rulers", pid),
             "capitals_empty": empty("capitals", pid), "atlas": pid in atlas_ids,
         })
@@ -320,7 +339,9 @@ def markdown(a: dict) -> str:
                 f"{x['label']} (`{x['id']}`{', not a single state' if x['not_a_single_state'] else ''})"
                 for x in ps))
     L += ["", "Entries marked \"not a single state\" are a civilisation, culture, period or group of city-states,",
-          "so a missing ruler list there is not a missing line of kings."]
+          "so a missing ruler list there is not a missing line of kings.",
+          "The flag reads the label, with exceptions made by hand: "
+          + "; ".join(f"`{k}` ({v})" for k, v in sorted(ONE_STATE.items())) + "."]
     if a["possible_duplicates"]:
         L += ["", "## Possible duplicates", "",
               "These registry entries look like the same polity. Both are counted above, so the audit shows",
