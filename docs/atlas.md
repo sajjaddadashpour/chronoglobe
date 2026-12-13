@@ -23,6 +23,10 @@ That fetches the pinned commit, runs `python3 -m verify` inside it, and replaces
 
 Commit the pin and `public/atlas/` together. The Docker image copies those files; deploy does not fetch the atlas.
 
+## Confidence labels
+
+The build also carries each source's `tier` and `consulted` (read from its note) and writes a public `label` onto the polity and every ruler, capital and governance row, using `public/data/labels.json`. A change to that file means rerunning the build. See `docs/labels.md`.
+
 ## What the browser loads
 
 The globe's startup requests are unchanged. `atlas-card.js` and `public/atlas/p/<id>.json` are fetched only when a card resolves to an atlas polity. `public/atlas/index.json` stays on the server.

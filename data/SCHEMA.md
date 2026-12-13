@@ -18,6 +18,8 @@ Years are integers, BC negative (no year 0 handling beyond source). `end: null` 
 `{name, start, end, source_url, source_name, confidence}`
 
 ## Confidence values
+These say where a record came from (its provenance). The public confidence label a visitor sees (confirmed, debated, unconfirmed lead, retracted claim, or not yet checked) is assigned from them by `labels.py` and `public/data/labels.json`; today every record below is **not yet checked**. See `docs/labels.md`.
+
 - `structured` - Wikidata P39 (position held) with P580/P582 qualifiers.
 - `parsed-list` - parsed from a Wikipedia list table (page given in `source_url`).
 - `parsed-infobox` - parsed from the polity article's infobox "Capital" row.

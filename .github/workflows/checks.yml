@@ -17,10 +17,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - name: Unit tests (submit form, consistency checker)
+      - name: Unit tests (submit form, consistency checker, labels)
         run: python3 -m unittest discover -s tests -v
       - name: Consistency (fails only on a contradiction not in the baseline)
         run: python3 tools/check/consistency.py --report consistency-report.md
+      - name: Confidence labels (fails if any record has no label rule, or atlas labels are stale)
+        run: python3 tools/labels/report.py --markdown labels-report.md
+      - name: Label counts in the run summary
+        if: always()
+        run: test -f labels-report.md && cat labels-report.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Consistency report in the run summary
         if: always()
         run: test -f consistency-report.md && cat consistency-report.md >> "$GITHUB_STEP_SUMMARY" || true

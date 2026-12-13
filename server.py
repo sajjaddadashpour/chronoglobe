@@ -12,7 +12,7 @@ def cpath(kind,f):
     b=os.path.join(CARDS,kind,f)
     return b if os.path.exists(b) else w
 import threading,time
-import rulers_db,card_guard,atlas_db
+import rulers_db,card_guard,atlas_db,labels
 RL={};RLK=threading.Lock()
 def limited(ip,n=5,win=3600):
     now=time.time()
@@ -231,7 +231,7 @@ class H(http.server.SimpleHTTPRequestHandler):
                 if not c['image'] and not rulers_db.is_lineage(n):c['image']=im  # same-name illustration is fine outside era lineages  # era-correct: never the alias's image
                 for r in db['rulers']:
                     if r.get('portrait'):r['img']=r['portrait']['src']
-                c.update(found=True,rulers=db['rulers'],capitals=db['capitals'],capital_records=db['capital_records'],era=db['polity'],
+                c.update(found=True,rulers=db['rulers'],capitals=db['capitals'],capital_records=db['capital_records'],era=db['polity'],label=db['label'],
                          dynasty_title=db['dynasty_title'],dynasty_list=db['dynasty_list'],data_sources=db['sources'],source='data',context=db['context'],government=db['government'])
                 if not db['description']:  # fall back to the polity's own article summary, never an empty card
                     pc=card(db['article'].rsplit('/wiki/',1)[1].replace('_',' '),y)
@@ -250,6 +250,9 @@ class H(http.server.SimpleHTTPRequestHandler):
                     c={'name':n,'found':False,'rulers':[],'image':None,'source':'none','reason':'only a modern place of this name was found ('+(c.get('description') or '')+'); not shown for '+str(y)}
                 else:
                     c['rulers']=for_year(c['qid'],y,c.get('title','')) if c.get('qid') else [];c['source']='wikidata-live'
+                    if c.get('found'):  # one label system (docs/labels.md): a live Wikipedia/Wikidata card is not yet checked
+                        c['label']=labels.site_label('polity','wikipedia-live')
+                        for r in c['rulers']:r['label']=labels.site_label('ruler','wikidata-live')
             return s.j(200,c)
         pth=urllib.parse.unquote(urllib.parse.urlparse(s.path).path)
         ext=os.path.splitext(pth)[1].lower()
