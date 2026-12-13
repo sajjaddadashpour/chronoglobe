@@ -1,7 +1,10 @@
 /* Renders one Chronoglobe Atlas polity chunk. Loaded only when a card needs it. */
 (function () {
-  const chip = (conf) => {
-    const c = conf || '';
+  // One label per record (docs/labels.md); the atlas confidence stays visible as its basis.
+  const chip = (rec) => {
+    const c = (rec && rec.confidence) || '';
+    const basis = c ? ` <span class="fine">${esc(c.replace(/-/g, ' '))}</span>` : '';
+    if (rec && rec.label && typeof lab === 'function') return lab(rec.label) + basis;
     const cls = c === 'contested' || c === 'legendary' ? ' contested' : (c === 'estimate' || c === 'reconstructed' ? ' estimate' : '');
     const mark = c === 'contested' ? '⚑ ' : '';
     return `<span class="conf${cls}">${mark}${esc(c.replace(/-/g, ' '))}</span>`;
@@ -26,7 +29,7 @@
     const who = r.name || r.place || r.form || r.id;
     const link = r.file_url ? `<a href="${esc(r.file_url)}" target="_blank" rel="noopener">${esc(who)}</a>` : esc(who);
     const date = r.display || bounds(r);
-    return `<li class="${on ? 'on' : ''}">${on ? '▶ ' : ''}${r.title ? `<span class="fine">${esc(r.title)}</span> ` : ''}${link}${r.role ? ` <span class="fine">(${esc(r.role)})</span>` : ''} <span class="fine">${esc(date)}</span> ${chip(r.confidence)}<div class="factsrc">${srcs(a, r.sources)}</div>${readings(a, r)}</li>`;
+    return `<li class="${on ? 'on' : ''}">${on ? '▶ ' : ''}${r.title ? `<span class="fine">${esc(r.title)}</span> ` : ''}${link}${r.role ? ` <span class="fine">(${esc(r.role)})</span>` : ''} <span class="fine">${esc(date)}</span> ${chip(r)}<div class="factsrc">${srcs(a, r.sources)}</div>${readings(a, r)}</li>`;
   }
   function list(a, rows, year, summary) {
     if (!rows || !rows.length) return '';
@@ -60,7 +63,7 @@
       ${borderNote(mapName)}
       <div class="sub">in ${when}${label}</div>
       ${credit}
-      <div class="facts"><b>Span</b><span>${esc(p.display || bounds(p))} ${chip(p.confidence)}</span><b>Bounds</b><span>${esc(bounds(p))}</span>${p.kind_detail ? `<b>Rule</b><span>${esc(p.kind_detail)}</span>` : ''}</div>
+      <div class="facts"><b>Span</b><span>${esc(p.display || bounds(p))} ${chip(p)}${p.label && p.label.why && typeof labWhy === 'function' ? `<div class="fine lblwhy">${esc(p.label.why)}</div>` : ''}</span><b>Bounds</b><span>${esc(bounds(p))}</span>${p.kind_detail ? `<b>Rule</b><span>${esc(p.kind_detail)}</span>` : ''}</div>
       ${readings(a, p)}
       <h3>In ${fmt(year)}</h3>
       <div class="fine">Rulers</div>${block(hereR, 'No ruler in the atlas covers this year.')}

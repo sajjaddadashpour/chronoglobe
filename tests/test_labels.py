@@ -145,5 +145,36 @@ class EveryRecord(unittest.TestCase):
             self.assertIn(r['label']['key'], labels.KEYS)
 
 
+class Display(unittest.TestCase):
+    """The site shows the label, from the same vocabulary, with its own legend section."""
+
+    INDEX = (ROOT / 'public' / 'index.html').read_text(encoding='utf-8')
+    ATLAS_CARD = (ROOT / 'public' / 'atlas-card.js').read_text(encoding='utf-8')
+
+    def test_vocabulary_loaded_from_one_file(self):
+        self.assertIn("fetch('data/labels.json')", self.INDEX)
+
+    def test_every_label_has_a_style_and_a_legend_entry(self):
+        legend = self.INDEX[self.INDEX.index('id="lbllegend"'):]
+        legend = legend[:legend.index('</div>')]
+        for entry in SPEC['labels']:
+            self.assertIn('.lbl-%s{' % entry['key'], self.INDEX, entry['key'])
+            self.assertIn('lbl-%s">%s</span>' % (entry['key'], entry['name']), legend, entry['key'])
+
+    def test_legend_is_its_own_section(self):
+        self.assertIn('class="lblsec" id="lbllegend"', self.INDEX)
+
+    def test_cards_use_the_label(self):
+        for needle in ("lab(r.label)", "lab(c.label)", "siteLab('site'", "siteLab('invention'",
+                       "siteLab('lead'", "capital_records[0].label"):
+            self.assertIn(needle, self.INDEX, needle)
+        self.assertIn('rec.label', self.ATLAS_CARD)
+        self.assertNotIn('chip(r.confidence)', self.ATLAS_CARD)
+
+    def test_site_kinds_shown_on_cards_exist_in_the_spec(self):
+        for kind in ('site', 'invention', 'lead'):
+            self.assertIn(kind, SPEC['site'])
+
+
 if __name__ == '__main__':
     unittest.main()
