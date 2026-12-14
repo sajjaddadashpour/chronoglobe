@@ -107,6 +107,11 @@
         "label": "unchecked",
         "basis": "Wikipedia article",
         "why": "Hand-entered and checked against the Wikipedia article only."
+      },
+      "wikidata-live": {
+        "label": "unchecked",
+        "basis": "Wikidata (live)",
+        "why": "Looked up live in Wikidata; may differ in this period."
       }
     },
     "polity": {

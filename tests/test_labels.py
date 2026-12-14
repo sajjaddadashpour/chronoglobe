@@ -124,7 +124,7 @@ class SourceTiers(unittest.TestCase):
 class SiteRules(unittest.TestCase):
     def test_wikipedia_and_wikidata_records_are_not_yet_checked(self):
         cases = [('ruler', 'structured'), ('ruler', 'parsed-list'), ('ruler', 'curated-verified'), ('ruler', 'wikidata-live'),
-                 ('capital', 'parsed-infobox'), ('capital', 'curated-verified'), ('polity', 'registry'),
+                 ('capital', 'parsed-infobox'), ('capital', 'curated-verified'), ('capital', 'wikidata-live'), ('polity', 'registry'),
                  ('polity', 'wikipedia-live'), ('site', 'approximate'), ('invention', 'high'), ('invention', 'medium'),
                  ('culture', 'approximate-zone'), ('homeland', 'approximate')]
         for kind, word in cases:
@@ -189,6 +189,43 @@ class EveryRecord(unittest.TestCase):
         self.assertTrue(db['rulers'])
         for r in db['rulers'] + db['capital_records'] + db['dynasty_list']:
             self.assertIn(r['label']['key'], labels.KEYS)
+
+
+class Display(unittest.TestCase):
+    """The site shows the label, from the same vocabulary, with its own legend section."""
+
+    INDEX = (ROOT / 'public' / 'index.html').read_text(encoding='utf-8')
+    ATLAS_CARD = (ROOT / 'public' / 'atlas-card.js').read_text(encoding='utf-8')
+
+    def test_vocabulary_loaded_from_one_file(self):
+        self.assertIn("fetch('data/labels.json')", self.INDEX)
+
+    def test_every_label_has_a_style_and_a_legend_entry(self):
+        legend = self.INDEX[self.INDEX.index('id="lbllegend"'):]
+        legend = legend[:legend.index('</div>')]
+        for entry in SPEC['labels']:
+            self.assertIn('.clab-%s{' % entry['key'], self.INDEX, entry['key'])
+            self.assertIn('clab-%s">%s</span>' % (entry['key'], entry['name']), legend, entry['key'])
+
+    def test_chip_class_does_not_clash_with_the_map_labels(self):
+        # .lbl styles the country names on the globe; the confidence chip must not reuse it.
+        self.assertEqual(self.INDEX.count('.lbl{'), 1)
+        self.assertNotIn('class="lbl ', self.INDEX)
+        self.assertNotIn('lbl lbl-', self.ATLAS_CARD)
+
+    def test_legend_is_its_own_section(self):
+        self.assertIn('class="lblsec" id="lbllegend"', self.INDEX)
+
+    def test_cards_use_the_label(self):
+        for needle in ("lab(r.label)", "lab(c.label)", "siteLab('site'", "siteLab('invention'",
+                       "siteLab('lead'", "siteLab('homeland'", "siteLab('capital','wikidata-live')"):
+            self.assertIn(needle, self.INDEX, needle)
+        self.assertIn('rec.label', self.ATLAS_CARD)
+        self.assertNotIn('chip(r.confidence)', self.ATLAS_CARD)
+
+    def test_site_kinds_shown_on_cards_exist_in_the_spec(self):
+        for kind in ('site', 'invention', 'lead'):
+            self.assertIn(kind, SPEC['site'])
 
 
 if __name__ == '__main__':
