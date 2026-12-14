@@ -122,7 +122,7 @@ class SourceTiers(unittest.TestCase):
 class SiteRules(unittest.TestCase):
     def test_wikipedia_and_wikidata_records_are_not_yet_checked(self):
         cases = [('ruler', 'structured'), ('ruler', 'parsed-list'), ('ruler', 'curated-verified'), ('ruler', 'wikidata-live'),
-                 ('capital', 'parsed-infobox'), ('capital', 'curated-verified'), ('polity', 'registry'),
+                 ('capital', 'parsed-infobox'), ('capital', 'curated-verified'), ('capital', 'wikidata-live'), ('polity', 'registry'),
                  ('polity', 'wikipedia-live'), ('site', 'approximate'), ('invention', 'high'), ('invention', 'medium'),
                  ('culture', 'approximate-zone'), ('homeland', 'approximate')]
         for kind, word in cases:
@@ -202,15 +202,21 @@ class Display(unittest.TestCase):
         legend = self.INDEX[self.INDEX.index('id="lbllegend"'):]
         legend = legend[:legend.index('</div>')]
         for entry in SPEC['labels']:
-            self.assertIn('.lbl-%s{' % entry['key'], self.INDEX, entry['key'])
-            self.assertIn('lbl-%s">%s</span>' % (entry['key'], entry['name']), legend, entry['key'])
+            self.assertIn('.clab-%s{' % entry['key'], self.INDEX, entry['key'])
+            self.assertIn('clab-%s">%s</span>' % (entry['key'], entry['name']), legend, entry['key'])
+
+    def test_chip_class_does_not_clash_with_the_map_labels(self):
+        # .lbl styles the country names on the globe; the confidence chip must not reuse it.
+        self.assertEqual(self.INDEX.count('.lbl{'), 1)
+        self.assertNotIn('class="lbl ', self.INDEX)
+        self.assertNotIn('lbl lbl-', self.ATLAS_CARD)
 
     def test_legend_is_its_own_section(self):
         self.assertIn('class="lblsec" id="lbllegend"', self.INDEX)
 
     def test_cards_use_the_label(self):
         for needle in ("lab(r.label)", "lab(c.label)", "siteLab('site'", "siteLab('invention'",
-                       "siteLab('lead'", "capital_records[0].label"):
+                       "siteLab('lead'", "siteLab('homeland'", "siteLab('capital','wikidata-live')"):
             self.assertIn(needle, self.INDEX, needle)
         self.assertIn('rec.label', self.ATLAS_CARD)
         self.assertNotIn('chip(r.confidence)', self.ATLAS_CARD)
