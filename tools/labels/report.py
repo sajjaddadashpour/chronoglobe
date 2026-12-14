@@ -46,6 +46,14 @@ def records():
     for f in _json('public', 'data', 'cultures.json')['features']:
         props = f.get('properties') or {}
         yield 'culture', props.get('NAME'), labels.site_label('culture', props.get('confidence'))
+    for n in _json('public', 'data', 'nations.json')['nations']:
+        yield 'homeland', n['title'], labels.site_label('homeland', 'approximate')
+    seen = set()
+    for year, points in sorted(_json('public', 'data', 'au_peoples.json')['years'].items()):
+        for n in points:
+            if n['name'] not in seen:
+                seen.add(n['name'])
+                yield 'homeland', n['name'], labels.site_label('homeland', 'approximate')
     for e in _json('public', 'data', 'leads.json')['items']:
         yield 'lead', e['id'], labels.site_label('lead', e.get('label'))
     for path in sorted(glob.glob(os.path.join(ROOT, 'public', 'atlas', 'p', '*.json'))):
@@ -54,7 +62,7 @@ def records():
         rows = [('atlas polity', chunk['polity'])]
         rows += [(f'atlas {k[:-1] if k != "governance" else k}', r) for k in ('rulers', 'capitals', 'governance') for r in chunk[k]]
         for kind, r in rows:
-            want = labels.atlas_label(r.get('confidence'), r.get('sources'), chunk['sources'])
+            want = labels.atlas_label(r.get('confidence'), r.get('sources'), chunk['sources'], r.get('contested'))
             if r.get('label') != want:
                 raise labels.UnknownLabel(f'{pid}: {r.get("id")} carries {r.get("label")!r}, labels.json gives {want!r}; rerun tools/atlas/build.py')
             yield kind, r.get('id'), r['label']

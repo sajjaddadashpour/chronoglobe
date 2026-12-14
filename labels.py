@@ -25,9 +25,13 @@ SPEC = _load()
 NAMES = {x['key']: x['name'] for x in SPEC['labels']}
 KEYS = tuple(NAMES)
 
-# Atlas source notes start "Tier: <tier>. Consulted: <yes|no|landing|abstract>".
-_TIER = re.compile(r'Tier:\s*([^.]+)\.')
-_CONSULTED = re.compile(r'Consulted:\s*([A-Za-z]+)')
+# Atlas source notes start "Tier: <tier>. Consulted: <yes|no|landing|abstract>[ - via <how>]".
+# The tier may itself contain full stops ("superseded by C. E. Bosworth"), so read up to ". Consulted:".
+_TIER = re.compile(r'Tier:\s*(.+?)\.\s*Consulted:', re.S)
+_TIER_ALONE = re.compile(r'Tier:\s*([^.]+)\.')
+_CONSULTED = re.compile(r'Consulted:\s*([A-Za-z]+)([^\n]{0,120})')
+# "yes - via web search result text" means only a snippet was seen: not an opened source.
+_WEAK_VIA = re.compile(r'^\s*[-–]\s*via\b[^.;]*?(web search|search result|snippet|abstract|landing)', re.I)
 
 
 class UnknownLabel(ValueError):
@@ -50,36 +54,46 @@ def _make(key, basis=None, why=None, dates=None):
 def source_check(note):
     """(tier, consulted) read from an atlas source note; empty strings when absent."""
     note = note or ''
-    t = _TIER.search(note)
+    t = _TIER.search(note) or _TIER_ALONE.search(note)
     c = _CONSULTED.search(note)
-    return (t.group(1).strip().lower() if t else '', c.group(1).strip().lower() if c else '')
+    tier = ' '.join(t.group(1).split()).lower() if t else ''
+    consulted = c.group(1).strip().lower() if c else ''
+    if consulted == 'yes' and _WEAK_VIA.search(c.group(2)):
+        consulted = 'snippet'
+    return tier, consulted
 
 
 def is_checking_source(tier, consulted):
     """True when a source we opened is scholarly or primary enough to stand behind a label.
 
     Fails closed: an unknown tier, a source we did not open, or one we saw only as a landing
-    page or an abstract does not count.
+    page, an abstract or a search snippet does not count. A tier counts when it is a checking
+    tier exactly, or that tier with a note in brackets that does not point at Wikipedia.
     """
     if consulted != 'yes':
         return False
     tier = (tier or '').lower()
-    return any(tier == t or tier.startswith(t + ' ') or tier.startswith(t + '(')
-               for t in SPEC['atlas']['checking_tiers'])
+    if 'wikipedia' in tier:
+        return False
+    return any(tier == t or tier.startswith(t + ' (') for t in SPEC['atlas']['checking_tiers'])
 
 
-def atlas_label(confidence, source_ids, sources):
+def atlas_label(confidence, source_ids, sources, contested=False):
     """Public label for one Chronoglobe Atlas record.
 
     confidence: the record's atlas label (attested, scholarly-consensus, estimate,
     reconstructed, contested, legendary). source_ids: the ids it cites. sources: id ->
-    {"tier", "consulted"} as carried in the built chunk.
+    {"tier", "consulted"} as carried in the built chunk. contested: the build marks a record
+    contested when it carries alternative readings even if its atlas label is not "contested".
     """
     rules = SPEC['atlas']
     rule = rules['rules'].get(confidence) if isinstance(confidence, str) else None
     if not isinstance(rule, dict) or 'label' not in rule:
         raise UnknownLabel(f'atlas label {confidence!r} has no rule in labels.json')
     basis = 'Chronoglobe Atlas: ' + confidence.replace('-', ' ')
+    if contested and rule['label'] == 'confirmed':
+        alt = rules['with_alternatives']
+        return _make(alt['label'], basis, alt.get('why'), rule.get('dates'))
     if rule.get('needs_checking_source'):
         ok = any(is_checking_source((sources.get(s) or {}).get('tier'), (sources.get(s) or {}).get('consulted'))
                  for s in source_ids or ())
@@ -98,7 +112,7 @@ def site_label(kind, value):
     table = SPEC['site'].get(kind)
     if not isinstance(table, dict) or kind.startswith('_'):
         raise UnknownLabel(f'no site record kind {kind!r} in labels.json')
-    rule = table.get(value)
+    rule = table.get(value) if isinstance(value, str) else None
     if not isinstance(rule, dict):
         raise UnknownLabel(f'{kind} confidence {value!r} has no rule in labels.json')
     return _make(rule['label'], rule.get('basis'), rule.get('why'))

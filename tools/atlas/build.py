@@ -394,10 +394,10 @@ def compile_atlas(root: Path, pin: dict) -> tuple[dict, dict[str, dict]]:
             packed = []
             for row in sorted(rows, key=lambda r: (r.get('earliest') if isinstance(r.get('earliest'), int) else 10**9, str(r.get('id')))):
                 cited.update(row.pop('_cited', ()))
-                row['label'] = labels.atlas_label(row.get('confidence'), row.get('sources'), sources)
+                row['label'] = labels.atlas_label(row.get('confidence'), row.get('sources'), sources, row.get('contested'))
                 packed.append(row)
             return packed
-        body['label'] = labels.atlas_label(body.get('confidence'), body.get('sources'), sources)
+        body['label'] = labels.atlas_label(body.get('confidence'), body.get('sources'), sources, body.get('contested'))
         chunk = {
             'format': 'chronoglobe-atlas-polity',
             'format_version': 1,
