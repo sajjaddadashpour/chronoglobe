@@ -30,8 +30,9 @@ KEYS = tuple(NAMES)
 _TIER = re.compile(r'Tier:\s*(.+?)\.\s*Consulted:', re.S)
 _TIER_ALONE = re.compile(r'Tier:\s*([^.]+)\.')
 _CONSULTED = re.compile(r'Consulted:\s*([A-Za-z]+)([^\n]{0,120})')
-# "yes - via web search result text" means only a snippet was seen: not an opened source.
-_WEAK_VIA = re.compile(r'^\s*[-–]\s*via\b[^.;]*?(web search|search result|snippet|abstract|landing)', re.I)
+# "yes - via web search result text" (or any note after "yes" naming a snippet, search result,
+# abstract or landing page) means only that was seen: not an opened source. Fails closed.
+_WEAK_VIA = re.compile(r'web search|search result|snippet|abstract|landing', re.I)
 
 
 class UnknownLabel(ValueError):

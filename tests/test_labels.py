@@ -99,9 +99,11 @@ class SourceTiers(unittest.TestCase):
         self.assertEqual(labels.source_check(note), ('scholarly (older manual, superseded by c. e. bosworth, 1996)', 'yes'))
 
     def test_a_search_snippet_is_not_an_opened_source(self):
-        for how in ('web search result text', 'search results', 'a snippet', 'the abstract', 'landing page'):
-            note = f'Tier: primary (official statement). Consulted: yes - via {how}. Partisan source.'
-            self.assertEqual(labels.source_check(note)[1], 'snippet', how)
+        for tail in ('- via web search result text', '- via search results', '- via a snippet', '- via the abstract',
+                     '- via landing page', '— via web search result text', '(via web search snippet)',
+                     ', search result snippet only', '- snippet only', '- via Google Books p. 12 snippet view'):
+            note = f'Tier: primary (official statement). Consulted: yes {tail}. Partisan source.'
+            self.assertEqual(labels.source_check(note)[1], 'snippet', tail)
         scan = 'Tier: scholarly. Consulted: yes - via transcription of archive.org page images.'
         self.assertEqual(labels.source_check(scan)[1], 'yes')
 
