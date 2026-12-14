@@ -39,10 +39,14 @@ from the sources the record cites:
 | contested | debated |
 | legendary | unconfirmed lead (known only from later tradition) |
 | attested, scholarly-consensus, estimate, reconstructed | confirmed, **if** at least one cited source counts as a checking source; otherwise not yet checked |
+| any of those four, with alternative readings recorded | debated (the build already marks such a record contested) |
 
 A source counts as a checking source when its atlas note says `Consulted: yes` and its tier is
 scholarly, primary, reference or translation. A Wikipedia cross-check, a news report, a source we
-did not open, or one we saw only as a landing page or an abstract does not count. This is the
+did not open, or one we saw only as a landing page, an abstract or a search snippet
+(`Consulted: yes - via web search result text`) does not count. A tier counts when it is one of
+those words exactly, or that word followed by a note in brackets that does not point to Wikipedia;
+the tier is read up to `. Consulted:`, so full stops inside it are kept. This is the
 consulted-source rule of schema v0.2 proposal 12 (marked yes on 13 December 2026), applied to the
 public label now; the atlas itself enforces it for new records when v0.2 lands.
 
@@ -64,6 +68,7 @@ yet checked**, with its basis:
 | archaeological site | `approx: true` | Wikipedia |
 | invention | `high` / `medium` | Wikipedia |
 | cultural zone | `approximate-zone` | Wikipedia |
+| Indigenous homeland marker | none | historical-basemaps |
 | lead | its register label | the register's own sources |
 
 The old fields stay in the data; they say where a record came from, not how well it is supported.

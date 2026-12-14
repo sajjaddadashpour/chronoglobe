@@ -72,6 +72,13 @@ class AtlasRules(unittest.TestCase):
         self.assertEqual(labels.atlas_label('scholarly-consensus', ['eir-x'], SCHOLARLY)['basis'],
                          'Chronoglobe Atlas: scholarly consensus')
 
+    def test_alternative_readings_make_a_record_debated(self):
+        lab = labels.atlas_label('attested', ['eir-x'], SCHOLARLY, contested=True)
+        self.assertEqual(lab['key'], 'debated')
+        # Same as an atlas "contested" record: the disagreement is shown whatever the sources.
+        self.assertEqual(labels.atlas_label('attested', ['wp-x'], WIKI, contested=True)['key'], 'debated')
+        self.assertEqual(labels.atlas_label('legendary', ['eir-x'], SCHOLARLY, contested=True)['key'], 'unconfirmed-lead')
+
     def test_unknown_atlas_label_is_refused(self):
         for bad in (None, '', 'probable', 'no_checking_source', '_doc', 'checking_tiers', 'rules'):
             with self.subTest(bad=bad), self.assertRaises(labels.UnknownLabel):
@@ -87,12 +94,25 @@ class SourceTiers(unittest.TestCase):
                          ('primary (official statement)', 'yes'))
         self.assertEqual(labels.source_check(None), ('', ''))
 
+    def test_a_full_stop_inside_the_tier_is_kept(self):
+        note = 'Tier: scholarly (older manual, superseded by C. E. Bosworth, 1996). Consulted: yes - via scan.'
+        self.assertEqual(labels.source_check(note), ('scholarly (older manual, superseded by c. e. bosworth, 1996)', 'yes'))
+
+    def test_a_search_snippet_is_not_an_opened_source(self):
+        for how in ('web search result text', 'search results', 'a snippet', 'the abstract', 'landing page'):
+            note = f'Tier: primary (official statement). Consulted: yes - via {how}. Partisan source.'
+            self.assertEqual(labels.source_check(note)[1], 'snippet', how)
+        scan = 'Tier: scholarly. Consulted: yes - via transcription of archive.org page images.'
+        self.assertEqual(labels.source_check(scan)[1], 'yes')
+
     def test_which_sources_count(self):
         ok = [('scholarly', 'yes'), ('primary', 'yes'), ('primary (official statement)', 'yes'), ('reference', 'yes'),
-              ('translation (public domain, 1916)', 'yes'), ('scholarly edition and translation', 'yes')]
+              ('translation (public domain, 1916)', 'yes'),
+              ('scholarly (older manual, superseded by c. e. bosworth, 1996)', 'yes')]
         no = [('scholarly', 'no'), ('scholarly', 'landing'), ('scholarly', 'abstract'), ('primary', 'no'),
               ('secondary cross-check only', 'yes'), ('news', 'yes'), ('', 'yes'), ('scholarlyish', 'yes'),
-              ('secondary web summary quoting a reference work', 'yes')]
+              ('secondary web summary quoting a reference work', 'yes'), ('scholarly edition and translation', 'yes'),
+              ('reference (wikipedia)', 'yes'), ('primary', 'snippet')]
         for t, c in ok:
             self.assertTrue(labels.is_checking_source(t, c), (t, c))
         for t, c in no:
@@ -104,7 +124,7 @@ class SiteRules(unittest.TestCase):
         cases = [('ruler', 'structured'), ('ruler', 'parsed-list'), ('ruler', 'curated-verified'), ('ruler', 'wikidata-live'),
                  ('capital', 'parsed-infobox'), ('capital', 'curated-verified'), ('polity', 'registry'),
                  ('polity', 'wikipedia-live'), ('site', 'approximate'), ('invention', 'high'), ('invention', 'medium'),
-                 ('culture', 'approximate-zone')]
+                 ('culture', 'approximate-zone'), ('homeland', 'approximate')]
         for kind, word in cases:
             with self.subTest(kind=kind, word=word):
                 lab = labels.site_label(kind, word)
@@ -112,9 +132,33 @@ class SiteRules(unittest.TestCase):
                 self.assertTrue(lab['basis'] and lab['why'])
 
     def test_unknown_site_value_is_refused(self):
-        for kind, word in (('ruler', 'guess'), ('ruler', None), ('nope', 'structured'), ('_doc', 'x'), ('lead', 'likely')):
+        for kind, word in (('ruler', 'guess'), ('ruler', None), ('nope', 'structured'), ('_doc', 'x'), ('lead', 'likely'),
+                           ('ruler', ['structured']), ('ruler', {'a': 1})):
             with self.subTest(kind=kind, word=word), self.assertRaises(labels.UnknownLabel):
                 labels.site_label(kind, word)
+
+
+class Deploy(unittest.TestCase):
+    def test_image_carries_every_local_module_the_server_imports(self):
+        import ast
+        local = {p.stem for p in ROOT.glob('*.py')}
+        copied = set()
+        for line in (ROOT / 'Dockerfile').read_text(encoding='utf-8').splitlines():
+            parts = line.split()
+            if parts[:1] == ['COPY']:
+                copied.update(Path(x).stem for x in parts[1:-1] if x.endswith('.py'))
+        todo, seen = ['server'], set()
+        while todo:
+            mod = todo.pop()
+            if mod in seen:
+                continue
+            seen.add(mod)
+            tree = ast.parse((ROOT / f'{mod}.py').read_text(encoding='utf-8'))
+            for node in ast.walk(tree):
+                names = [a.name for a in node.names] if isinstance(node, ast.Import) else \
+                    [node.module] if isinstance(node, ast.ImportFrom) and node.module else []
+                todo += [n.split('.')[0] for n in names if n.split('.')[0] in local]
+        self.assertFalse(seen - copied, f'Dockerfile does not copy {sorted(seen - copied)}')
 
 
 class EveryRecord(unittest.TestCase):
@@ -122,7 +166,7 @@ class EveryRecord(unittest.TestCase):
         rows = list(report.records())  # raises on any value without a rule, or a stale atlas label
         self.assertGreater(len(rows), 10000)
         kinds = {kind for kind, _, _ in rows}
-        self.assertEqual(kinds, {'ruler', 'capital', 'polity', 'site', 'invention', 'culture', 'lead',
+        self.assertEqual(kinds, {'ruler', 'capital', 'polity', 'site', 'invention', 'culture', 'homeland', 'lead',
                                  'atlas polity', 'atlas ruler', 'atlas capital', 'atlas governance'})
         for kind, rid, lab in rows:
             self.assertIn(lab['key'], labels.KEYS, (kind, rid))
