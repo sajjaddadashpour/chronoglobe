@@ -63,6 +63,7 @@ yet checked**, with its basis:
 | ruler | `structured` / `parsed-list` / `curated-verified` | Wikidata / Wikipedia list / Wikipedia article |
 | ruler, looked up live | none | Wikidata (live) |
 | capital | `parsed-infobox` / `curated-verified` | Wikipedia infobox / Wikipedia article |
+| capital, looked up live | none | Wikidata (live) |
 | polity in `data/polities.json` | none | Wikipedia |
 | polity card looked up live | none | Wikipedia (live) |
 | archaeological site | `approx: true` | Wikipedia |
@@ -75,7 +76,7 @@ The old fields stay in the data; they say where a record came from, not how well
 
 ## How the site shows it
 
-- Every card row carries one small label chip: ruler rows, the capital line, the polity line under the card title, site, invention and lead cards, and every row of an atlas card. Hovering the chip shows its basis and why.
+- Each sourced fact on a card carries one small label chip: ruler rows, the capital line, the polity line under the card title, site, invention and lead cards, and every row of an atlas card. Hovering the chip shows its basis and why.
 - A dynasty list whose rulers all share one label shows it once at the top, with how many rows come from each basis; a mixed list shows a chip on every row.
 - On atlas cards the atlas wording (attested, contested, estimate and so on) stays beside the chip as the basis.
 - The legend has a separate "Confidence labels" section with the five meanings, read from `public/data/labels.json`. The map-symbol part of the legend is unchanged.
