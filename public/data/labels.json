@@ -1,0 +1,172 @@
+{
+  "_doc": "Chronoglobe's one confidence label system. Every state, ruler, capital, site, invention, cultural zone and lead shown on the site carries exactly one of these labels. This file is the single source: the server (labels.py), the atlas build (tools/atlas/build.py) and the page all read it. See docs/labels.md. Hand-edited.",
+  "format": "chronoglobe-labels",
+  "format_version": 1,
+  "labels": [
+    {
+      "key": "confirmed",
+      "name": "confirmed",
+      "meaning": "A scholarly or primary source that we opened supports this, and specialists do not dispute it."
+    },
+    {
+      "key": "debated",
+      "name": "debated",
+      "meaning": "Published, but specialists or sources disagree about it. Every reading is kept, each with its sources."
+    },
+    {
+      "key": "unconfirmed-lead",
+      "name": "unconfirmed lead",
+      "meaning": "Not independently checked yet: a find seen only in imagery, maps or a model, or a figure known only from later tradition."
+    },
+    {
+      "key": "retracted",
+      "name": "retracted claim",
+      "meaning": "Published, then withdrawn by its publisher. Kept so the withdrawal is on record."
+    },
+    {
+      "key": "unchecked",
+      "name": "not yet checked",
+      "meaning": "We have not yet read a scholarly or primary source for this. It comes from Wikipedia or Wikidata, so we do not give it a label we cannot stand behind."
+    }
+  ],
+  "atlas": {
+    "_doc": "Chronoglobe Atlas records keep their own detailed label (the basis). The public label follows from it and from the sources the record cites. A source counts only when its note says it was consulted (yes) and its tier is one of checking_tiers.",
+    "checking_tiers": [
+      "scholarly",
+      "primary",
+      "reference",
+      "translation"
+    ],
+    "rules": {
+      "contested": {
+        "label": "debated"
+      },
+      "legendary": {
+        "label": "unconfirmed-lead",
+        "why": "Known only from later tradition."
+      },
+      "attested": {
+        "label": "confirmed",
+        "needs_checking_source": true
+      },
+      "scholarly-consensus": {
+        "label": "confirmed",
+        "needs_checking_source": true
+      },
+      "estimate": {
+        "label": "confirmed",
+        "needs_checking_source": true,
+        "dates": "estimated"
+      },
+      "reconstructed": {
+        "label": "confirmed",
+        "needs_checking_source": true,
+        "dates": "reconstructed"
+      }
+    },
+    "no_checking_source": {
+      "label": "unchecked",
+      "why": "Only a Wikipedia cross-check, a search snippet or an unopened source is cited."
+    },
+    "with_alternatives": {
+      "label": "debated",
+      "why": "The atlas records other readings of this fact."
+    }
+  },
+  "site": {
+    "_doc": "Records from the site's own data layer (data/, public/data/). None of these has a source we opened beyond Wikipedia or Wikidata yet, so all are not yet checked. The basis says where the record comes from.",
+    "ruler": {
+      "structured": {
+        "label": "unchecked",
+        "basis": "Wikidata",
+        "why": "Taken from Wikidata (position held, with dates)."
+      },
+      "parsed-list": {
+        "label": "unchecked",
+        "basis": "Wikipedia list",
+        "why": "Read from a Wikipedia list of rulers."
+      },
+      "curated-verified": {
+        "label": "unchecked",
+        "basis": "Wikipedia article",
+        "why": "Hand-entered and checked against the Wikipedia article only."
+      },
+      "wikidata-live": {
+        "label": "unchecked",
+        "basis": "Wikidata (live)",
+        "why": "Looked up live in Wikidata; no sourced record yet."
+      }
+    },
+    "capital": {
+      "parsed-infobox": {
+        "label": "unchecked",
+        "basis": "Wikipedia infobox",
+        "why": "Read from the polity's Wikipedia infobox."
+      },
+      "curated-verified": {
+        "label": "unchecked",
+        "basis": "Wikipedia article",
+        "why": "Hand-entered and checked against the Wikipedia article only."
+      }
+    },
+    "polity": {
+      "registry": {
+        "label": "unchecked",
+        "basis": "Wikipedia",
+        "why": "Dates and summary come from Wikipedia."
+      },
+      "wikipedia-live": {
+        "label": "unchecked",
+        "basis": "Wikipedia (live)",
+        "why": "Summary looked up live in Wikipedia; no sourced record yet."
+      }
+    },
+    "site": {
+      "approximate": {
+        "label": "unchecked",
+        "basis": "Wikipedia",
+        "why": "Place and dates come from Wikipedia; dates are approximate."
+      }
+    },
+    "invention": {
+      "high": {
+        "label": "unchecked",
+        "basis": "Wikipedia",
+        "why": "From Wikipedia; the date is well agreed there."
+      },
+      "medium": {
+        "label": "unchecked",
+        "basis": "Wikipedia",
+        "why": "From Wikipedia; the date is less certain there."
+      }
+    },
+    "culture": {
+      "approximate-zone": {
+        "label": "unchecked",
+        "basis": "Wikipedia",
+        "why": "A rough zone around the area a Wikipedia article names; not a border."
+      }
+    },
+    "lead": {
+      "confirmed": {
+        "label": "confirmed"
+      },
+      "debated": {
+        "label": "debated"
+      },
+      "unconfirmed lead": {
+        "label": "unconfirmed-lead"
+      },
+      "retracted claim": {
+        "label": "retracted"
+      }
+    },
+    "homeland": {
+      "approximate": {
+        "label": "unchecked",
+        "basis": "historical-basemaps",
+        "why": "An approximate location from a historical basemap; not a border."
+      }
+    }
+  }
+}

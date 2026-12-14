@@ -1,5 +1,6 @@
 """Read-only loader for Chronoglobe's sourced data layer (data/polities.json, data/rulers/*.json, data/capitals/*.json). See data/SCHEMA.md."""
 import json,os,glob
+import labels  # the one label system, public/data/labels.json (docs/labels.md)
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'data')
 REG=json.load(open(os.path.join(D,'polities.json')))
 POL={p['id']:p for p in REG['polities']}
@@ -45,10 +46,10 @@ def lookup(name,year):
     for t,r in list(by.items())[:3]:
         same=[x for x in R if x['title']==t]
         i=same.index(r)
-        rul.append({**_pic(r),'url':r['article'],'prev':same[i-1] if i>0 else None,'next':same[i+1] if i+1<len(same) else None})
-    caps=[c for c in CAP.get(p['id'],[]) if _in(c['start'] if c['start'] is not None else -99999,c['end'],year)]
+        rul.append({**_pic(r),'url':r['article'],'prev':same[i-1] if i>0 else None,'next':same[i+1] if i+1<len(same) else None,'label':labels.site_label('ruler',r['confidence'])})
+    caps=[{**c,'label':labels.site_label('capital',c['confidence'])} for c in CAP.get(p['id'],[]) if _in(c['start'] if c['start'] is not None else -99999,c['end'],year)]
     main=rul[0]['title'] if rul else None
-    dyn=[{'name':x['name'],'start':x['start'],'end':x['end'],'url':x['article'],'current':x in cur,'portrait':PORT.get(x['article'])} for x in R if x['title']==main]
+    dyn=[{'name':x['name'],'start':x['start'],'end':x['end'],'url':x['article'],'current':x in cur,'portrait':PORT.get(x['article']),'label':labels.site_label('ruler',x['confidence'])} for x in R if x['title']==main]
     desc=next((v for k,v in DESC.items() if k.startswith(p['id']+'@') and _in(v['start'],v['end'],year)),None) or DESC.get(p['id'])
     src={}
     if desc:src[desc['source_url']]={'name':desc['source_name'],'url':desc['source_url']}
@@ -57,5 +58,5 @@ def lookup(name,year):
     slugs=p.get('image_slugs') or [_re.sub(r'[^a-z0-9]+','-',p['article'].lower().replace('_',' ')).strip('-')]
     if not rul and not caps and not p.get('government') and not desc and not is_lineage(name):return None  # a matched polity with its own sourced summary still gets its card (never a same-name stranger, e.g. 'Palas' -> German castle hall)  # sparse curated polity: let the live card speak rather than claim 'unknown'
     ctx=REG.get('contexts',{}).get(p.get('context'));ctx=ctx if ctx and _in(ctx['start'],ctx['end'],year) else None
-    return {'context':ctx,'government':p.get('government'),'image_slugs':slugs,'polity':p['label'],'polity_id':p['id'],'article':'https://en.wikipedia.org/wiki/'+p['article'],'rulers':rul,
+    return {'context':ctx,'government':p.get('government'),'image_slugs':slugs,'polity':p['label'],'polity_id':p['id'],'label':labels.site_label('polity','registry'),'article':'https://en.wikipedia.org/wiki/'+p['article'],'rulers':rul,
             'capitals':[c['name'] for c in caps],'dynasty_title':main,'dynasty_list':dyn,'description':desc,'capital_records':caps,'sources':list(src.values())}

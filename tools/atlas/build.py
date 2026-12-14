@@ -26,6 +26,8 @@ except ImportError:
              'Install ruamel.yaml, then rerun this build.')
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+import labels  # noqa: E402  public/data/labels.json, the one label system (docs/labels.md)
 PIN_PATH = ROOT / 'data' / 'atlas' / 'PIN.json'
 OUT = ROOT / 'public' / 'atlas'
 SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -320,6 +322,11 @@ def compile_atlas(root: Path, pin: dict) -> tuple[dict, dict[str, dict]]:
         }
         if doc.get('publisher'):
             sources[sid]['publisher'] = doc['publisher']
+        # The pass writes "Tier: ... Consulted: ..." at the start of each source note. The public
+        # label of a record depends on it (labels.atlas_label), so the chunk carries both.
+        tier, consulted = labels.source_check(doc.get('note'))
+        sources[sid]['tier'] = tier
+        sources[sid]['consulted'] = consulted
 
     rulers: dict[str, list] = {}
     capitals: dict[str, list] = {}
@@ -387,8 +394,10 @@ def compile_atlas(root: Path, pin: dict) -> tuple[dict, dict[str, dict]]:
             packed = []
             for row in sorted(rows, key=lambda r: (r.get('earliest') if isinstance(r.get('earliest'), int) else 10**9, str(r.get('id')))):
                 cited.update(row.pop('_cited', ()))
+                row['label'] = labels.atlas_label(row.get('confidence'), row.get('sources'), sources, row.get('contested'))
                 packed.append(row)
             return packed
+        body['label'] = labels.atlas_label(body.get('confidence'), body.get('sources'), sources, body.get('contested'))
         chunk = {
             'format': 'chronoglobe-atlas-polity',
             'format_version': 1,

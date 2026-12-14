@@ -8,6 +8,7 @@ review of sources; they catch records that disagree with each other.
 |---|---|---|
 | Unit tests | `python3 -m unittest discover -s tests` | a test fails |
 | Consistency | `python3 tools/check/consistency.py --report consistency-report.md` | a contradiction appears that is not in `tools/check/consistency-baseline.json` |
+| Confidence labels | `python3 tools/labels/report.py --markdown labels-report.md` | a record carries a confidence value with no rule in `public/data/labels.json`, or an atlas chunk's labels are stale (see `docs/labels.md`) |
 | Geometry | `node tools/qa/geom_check.cjs` (needs `d3-geo`) | a shape covers more than a hemisphere, or a cultural zone leaves the Americas |
 
 ## Consistency outcomes
