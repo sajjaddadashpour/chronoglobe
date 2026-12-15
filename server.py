@@ -12,7 +12,7 @@ def cpath(kind,f):
     b=os.path.join(CARDS,kind,f)
     return b if os.path.exists(b) else w
 import threading,time
-import rulers_db,card_guard,atlas_db,labels
+import rulers_db,card_guard,atlas_db,labels,cite
 RL={};RLK=threading.Lock()
 def limited(ip,n=5,win=3600):
     now=time.time()
@@ -254,6 +254,11 @@ class H(http.server.SimpleHTTPRequestHandler):
                         c['label']=labels.site_label('polity','wikipedia-live')
                         for r in c['rulers']:r['label']=labels.site_label('ruler','wikidata-live')
             return s.j(200,c)
+        u=urllib.parse.urlparse(s.path);r=cite.route(u.path,u.query)  # permanent place/year pages, change log, sitemap (docs/citing.md)
+        if r:
+            code,ct,body=r
+            if ct=='location':s.send_response(code);s.send_header('Location',body);s.send_header('Content-Length','0');s.end_headers();return
+            b=body.encode();s.send_response(code);s.send_header('Content-Type',ct+'; charset=utf-8');s.send_header('Content-Length',len(b));s.end_headers();s.wfile.write(b);return
         pth=urllib.parse.unquote(urllib.parse.urlparse(s.path).path)
         ext=os.path.splitext(pth)[1].lower()
         if pth=='/':pth,ext='/index.html','.html'
