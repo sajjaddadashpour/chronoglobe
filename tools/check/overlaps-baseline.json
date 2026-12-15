@@ -1,0 +1,275 @@
+{
+ "note": "Overlaps known when tools/check/overlaps.py was added (2026-12-15). Each is reported but does not fail the run; any overlap not listed here fails it. Fix a shape, then remove its line. Never add a line just to make a run pass. kind says what the overlap is believed to be; details and sources are in the 2026-12-15 clash report.",
+ "overlaps": [
+  {
+   "key": "-2000|Afanasevo|Andronovo",
+   "area": 123.84,
+   "kind": "confirmed error: Afanasevo (c. 3300-2500 BCE) still drawn in 2000 BCE"
+  },
+  {
+   "key": "-2000|Afanasevo|Paleo-Siberian hunter-gatherers",
+   "area": 1.11,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "-2000|Andronovo|Catacomb culture",
+   "area": 0.05,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "-1000|Chavin|El Paraiso",
+   "area": 4.22,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "-1000|Chavin|Manioc farmers",
+   "area": 2.59,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "-700|Chavin|El Paraiso",
+   "area": 4.22,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "-700|Chavin|Manioc farmers",
+   "area": 2.59,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "-500|Chavin|El Paraiso",
+   "area": 4.22,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "-500|Chavin|Manioc farmers",
+   "area": 2.59,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "700|Bulgars|Magyars",
+   "area": 5.94,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "800|Avars|Bulgars",
+   "area": 8.04,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "800|Avars|Khazars",
+   "area": 4.92,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "800|Avars|Magyars",
+   "area": 12.93,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "800|Avars|Slavonic tribes",
+   "area": 51.98,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "800|Bulgars|Magyars",
+   "area": 1.72,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "800|Bulgars|Slavonic tribes",
+   "area": 4.3,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "800|Byzantine Empire|Slavonic tribes",
+   "area": 4.35,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "800|Carolingian Empire|Slavonic tribes",
+   "area": 10.32,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "800|Khazars|Magyars",
+   "area": 13.57,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "800|Khazars|Slavonic tribes",
+   "area": 2.01,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "900|Avars|Bulgars",
+   "area": 1.74,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "900|Avars|Magyars",
+   "area": 0.68,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "900|Avars|Serbia",
+   "area": 2.05,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "900|Bulgars|Magyars",
+   "area": 1.14,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "900|Croatian kingdom|East Francia",
+   "area": 0.09,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "900|Croatian kingdom|Serbia",
+   "area": 0.21,
+   "kind": "border slip: neighbours digitised separately"
+  },
+  {
+   "key": "900|East Francia|Slavic tribes",
+   "area": 8.95,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "900|Khazars|Kyivan Rus",
+   "area": 7.08,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "900|Khazars|Magyars",
+   "area": 11.51,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "900|Khazars|Volga Bulgars",
+   "area": 15.14,
+   "kind": "fuzzy frontier zone: needs a debated label"
+  },
+  {
+   "key": "1000|Palas|Pratiharas",
+   "area": 0.33,
+   "kind": "border slip: neighbours digitised separately"
+  },
+  {
+   "key": "1000|Pratiharas|Rajput kingdoms",
+   "area": 24.55,
+   "kind": "nested shape: a smaller polity drawn inside a wider grouping"
+  },
+  {
+   "key": "1765|Amazon hunter-gatherers|British Guiana",
+   "area": 1.59,
+   "kind": "confirmed error: British Guiana drawn while the colonies were Dutch"
+  },
+  {
+   "key": "1783|Amazon hunter-gatherers|British Guiana",
+   "area": 1.59,
+   "kind": "confirmed error: British Guiana drawn while the colonies were Dutch"
+  },
+  {
+   "key": "1785|Amazon hunter-gatherers|British Guiana",
+   "area": 1.59,
+   "kind": "confirmed error: British Guiana drawn while the colonies were Dutch"
+  },
+  {
+   "key": "1871|Ottoman Empire|Romania",
+   "area": 0.66,
+   "kind": "border slip: neighbours digitised separately"
+  },
+  {
+   "key": "1871|Russian Empire|United States of America",
+   "area": 5.05,
+   "kind": "confirmed error: Russia still holds part of Alaska after the 1867 transfer"
+  },
+  {
+   "key": "1878|Bulgaria|Romania",
+   "area": 0.66,
+   "kind": "border slip: neighbours digitised separately"
+  },
+  {
+   "key": "1878|Russian Empire|United States of America",
+   "area": 5.05,
+   "kind": "confirmed error: Russia still holds part of Alaska after the 1867 transfer"
+  },
+  {
+   "key": "1880|Bulgaria|Romania",
+   "area": 0.66,
+   "kind": "border slip: neighbours digitised separately"
+  },
+  {
+   "key": "1880|Russian Empire|United States of America",
+   "area": 5.05,
+   "kind": "confirmed error: Russia still holds part of Alaska after the 1867 transfer"
+  },
+  {
+   "key": "1890|Bulgaria|Romania",
+   "area": 0.66,
+   "kind": "border slip: neighbours digitised separately"
+  },
+  {
+   "key": "1890|Russian Empire|United States of America",
+   "area": 5.05,
+   "kind": "confirmed error: Russia still holds part of Alaska after the 1867 transfer"
+  },
+  {
+   "key": "1914|British East Africa|British Somaliland",
+   "area": 8.64,
+   "kind": "confirmed error: British Somaliland drawn over Jubaland, then part of British East Africa"
+  },
+  {
+   "key": "1938|Ecuador|Peru",
+   "area": 15.42,
+   "kind": "real dispute: needs a debated label (Maynas, settled by the Rio Protocol 1942)"
+  },
+  {
+   "key": "1938|Emirate of Bin Shal'an|Saudi Arabia",
+   "area": 100.01,
+   "kind": "likely error: duplicate or stale shape, needs a source"
+  },
+  {
+   "key": "1938|France|Switzerland",
+   "area": 0.17,
+   "kind": "border slip: neighbours digitised separately"
+  },
+  {
+   "key": "1938|Hail|Saudi Arabia",
+   "area": 10.26,
+   "kind": "confirmed error: stale or anachronistic shape on top (see the 2026-12-15 clash report)"
+  },
+  {
+   "key": "1938|Hejaz|Saudi Arabia",
+   "area": 38.45,
+   "kind": "confirmed error: stale or anachronistic shape on top (see the 2026-12-15 clash report)"
+  },
+  {
+   "key": "1938|Israel|Mandatory Palestine (GB)",
+   "area": 2.95,
+   "kind": "confirmed error: stale or anachronistic shape on top (see the 2026-12-15 clash report)"
+  },
+  {
+   "key": "1938|Yemen|Yemen (UK)",
+   "area": 24.71,
+   "kind": "likely error: duplicate or stale shape, needs a source"
+  },
+  {
+   "key": "1945|France|Switzerland",
+   "area": 0.17,
+   "kind": "border slip: neighbours digitised separately"
+  },
+  {
+   "key": "1947|France|Switzerland",
+   "area": 0.17,
+   "kind": "border slip: neighbours digitised separately"
+  },
+  {
+   "key": "1960|France|Switzerland",
+   "area": 0.17,
+   "kind": "border slip: neighbours digitised separately"
+  }
+ ]
+}
