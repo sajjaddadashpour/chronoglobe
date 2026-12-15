@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Border overlap check: do two differently named shapes claim the same land in one map snapshot?
+
+This reports consistency, never accuracy. It reads every snapshot listed in public/data/index.json and
+compares each pair of features with different NAME values. An overlap larger than --min-area square
+degrees is a finding. It never edits the snapshots.
+
+An overlap is not always wrong. Real disputes (Peru and Ecuador before 1942), fuzzy frontier zones
+(steppe peoples around 800) and nested shapes all overlap on purpose. Those need a "debated" label,
+which the map data cannot carry yet. Others are mistakes: a stale shape left on top of the state that
+absorbed it, or a sliver where two neighbours were digitised separately.
+
+Overlaps known when the check was added are listed in tools/check/overlaps-baseline.json with a note on
+what each one is. Each is reported without failing the run; any overlap not listed there fails it. Fix
+a shape, then remove its line. Never add a line just to make a run pass.
+
+Areas are in square degrees of longitude and latitude, which shrink towards the poles. They are for
+ranking and thresholds, not for quoting as land area.
+
+A check that cannot see its inputs fails closed: a missing or empty index, a listed snapshot that is
+missing, or snapshots in which no feature has a NAME and a geometry.
+
+Needs shapely (pip install shapely).
+
+Usage:
+    python3 tools/check/overlaps.py                    # summary; exit 1 on a new overlap
+    python3 tools/check/overlaps.py --report r.md      # also write the full Markdown report
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+from shapely.geometry import shape
+from shapely.ops import unary_union
+from shapely.strtree import STRtree
+from shapely.validation import make_valid
+
+ROOT = Path(__file__).resolve().parents[2]
+BASELINE = Path(__file__).resolve().parent / "overlaps-baseline.json"
+MIN_AREA = 0.05
+
+
+@dataclass
+class Overlap:
+    year: int
+    file: str
+    a: str
+    b: str
+    area: float  # square degrees
+    share: float  # overlap as a share of the smaller shape
+
+    @property
+    def key(self) -> str:
+        return f"{self.year}|{self.a}|{self.b}"
+
+
+class InputProblem(Exception):
+    pass
+
+
+def _shapes(features: list) -> dict[str, object]:
+    """One merged, valid geometry per NAME. Features without a NAME or geometry are skipped."""
+    parts: dict[str, list] = {}
+    for f in features:
+        props = f.get("properties") or {}
+        name, geom = props.get("NAME"), f.get("geometry")
+        if not name or not geom:
+            continue
+        g = make_valid(shape(geom))
+        if not g.is_empty:
+            parts.setdefault(name, []).append(g)
+    return {n: (gs[0] if len(gs) == 1 else unary_union(gs)) for n, gs in parts.items()}
+
+
+def snapshot_overlaps(year: int, file: str, features: list, min_area: float = MIN_AREA) -> list[Overlap]:
+    shapes = _shapes(features)
+    names = sorted(shapes)
+    geoms = [shapes[n] for n in names]
+    tree = STRtree(geoms)
+    out = []
+    for i, g in enumerate(geoms):
+        for j in tree.query(g):
+            j = int(j)
+            if j <= i:
+                continue
+            area = g.intersection(geoms[j]).area
+            if area < min_area:
+                continue
+            smaller = min(g.area, geoms[j].area)
+            out.append(Overlap(year, file, names[i], names[j], round(area, 2),
+                               round(area / smaller, 3) if smaller else 0.0))
+    return out
+
+
+def check(root: Path, min_area: float = MIN_AREA) -> list[Overlap]:
+    data = root / "public" / "data"
+    index_path = data / "index.json"
+    if not index_path.is_file():
+        raise InputProblem("public/data/index.json is missing, so no snapshot can be checked")
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    if not index:
+        raise InputProblem("public/data/index.json lists no snapshots")
+    out, named = [], 0
+    for e in index:
+        path = data / e["file"]
+        if not path.is_file():
+            raise InputProblem(f"public/data/{e['file']} is listed in index.json but missing")
+        feats = json.loads(path.read_text(encoding="utf-8")).get("features") or []
+        named += len(_shapes(feats))
+        out.extend(snapshot_overlaps(e["year"], e["file"], feats, min_area))
+    if not named:
+        raise InputProblem("no snapshot feature has both a NAME and a geometry")
+    return out
+
+
+def load_baseline(path: Path) -> dict[str, str]:
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {o["key"]: o.get("kind", "") for o in data.get("overlaps", [])}
+
+
+def markdown(found: list[Overlap], baseline: dict[str, str]) -> str:
+    new = [o for o in found if o.key not in baseline]
+    lines = ["# Chronoglobe border overlap report", "",
+             "Generated by `python3 tools/check/overlaps.py`. It reports shapes with different names that "
+             "claim the same land in one snapshot, never whether a border is accurate. Areas are in square "
+             "degrees.", "",
+             f"New overlaps (fail the run): {len(new)}. Known, in the baseline: {len(found) - len(new)}.", "",
+             "| Year | Shape | Shape | Overlap (sq. deg.) | Share of smaller | Status |",
+             "|---:|---|---|---:|---:|---|"]
+    for o in sorted(found, key=lambda o: (o.key in baseline, -o.area)):
+        status = f"known: {baseline[o.key]}" if o.key in baseline else "**new**"
+        lines.append(f"| {o.year} | {o.a} | {o.b} | {o.area} | {o.share:.0%} | {status} |")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Chronoglobe border overlap check (consistency, never accuracy)")
+    ap.add_argument("--root", type=Path, default=ROOT)
+    ap.add_argument("--baseline", type=Path, default=BASELINE)
+    ap.add_argument("--min-area", type=float, default=MIN_AREA)
+    ap.add_argument("--report", type=Path)
+    a = ap.parse_args(argv)
+    try:
+        found = check(a.root, a.min_area)
+    except InputProblem as exc:
+        print(f"overlaps: input problem: {exc}", file=sys.stderr)
+        return 1
+    base = load_baseline(a.baseline)
+    new = [o for o in found if o.key not in base]
+    gone = sorted(set(base) - {o.key for o in found})
+    if a.report:
+        a.report.write_text(markdown(found, base), encoding="utf-8")
+    print(f"overlaps: {len(found)} found, {len(new)} new, {len(gone)} baseline lines no longer seen")
+    for o in new:
+        print(f"  new: {o.year} {o.a} x {o.b}: {o.area} sq. deg. ({o.share:.0%} of the smaller shape)")
+    for k in gone:
+        print(f"  fixed? {k} is in the baseline but no longer overlaps; remove its line")
+    return 1 if new else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -8,6 +8,7 @@ review of sources; they catch records that disagree with each other.
 |---|---|---|
 | Unit tests | `python3 -m unittest discover -s tests` | a test fails |
 | Consistency | `python3 tools/check/consistency.py --report consistency-report.md` | a contradiction appears that is not in `tools/check/consistency-baseline.json` |
+| Border overlaps | `python3 tools/check/overlaps.py --report overlaps-report.md` (needs `shapely`) | two differently named shapes in one snapshot share more than 0.05 square degrees and the pair is not in `tools/check/overlaps-baseline.json` |
 | Confidence labels | `python3 tools/labels/report.py --markdown labels-report.md` | a record carries a confidence value with no rule in `public/data/labels.json`, or an atlas chunk's labels are stale (see `docs/labels.md`) |
 | Change log | `python3 tools/cite/changelog_check.py --base origin/main` | a pull request changes data without adding a dated entry to `data/changelog.json`, removes an entry or a permanent page address, or a map name has no address (see `docs/citing.md`) |
 | Geometry | `node tools/qa/geom_check.cjs` (needs `d3-geo`) | a shape covers more than a hemisphere, or a cultural zone leaves the Americas |
@@ -40,9 +41,18 @@ Chronoglobe's own records give one start and one end, so every date here is a po
 confidence labels and per-reading sources live in Chronoglobe Atlas, whose own checker
 (`python3 -m verify.consistency` there) reads dates as intervals.
 
+## Border overlaps
+
+Every pair of differently named shapes in one snapshot is compared. An overlap can be a mistake (a
+stale shape left on top of the state that absorbed it, a sliver where neighbours were digitised
+separately) or a legal state the map cannot label yet (a real dispute, a fuzzy frontier zone, a
+smaller polity drawn inside a wider grouping). Each baseline line says which it is believed to be.
+Fix a shape, then remove its line; the run lists baseline lines it no longer sees. Never add a line
+just to make a run pass. Areas are square degrees, for ranking only.
+
 ## Not yet checked
 
-Overlapping polities without a contested label, borders over open sea, and a capital inside its
+A contested label on overlapping polities, borders over open sea, and a capital inside its
 polity's border that year. These need capital coordinates and a land mask, which the data does not
 have yet. `tools/qa/ci-geometry.yml` was an earlier, inactive copy of the geometry job;
 `tools/qa/served_check.sh` and the browser checks need a running server and stay local.
