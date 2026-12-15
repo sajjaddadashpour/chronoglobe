@@ -45,6 +45,22 @@ jobs:
             overlaps-report.md
           if-no-files-found: ignore
 
+  changelog:
+    # Permanent page addresses and the dated change log (docs/citing.md). Needs the base branch to
+    # compare against, so this job fetches the full history.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: A data change needs a dated change-log entry; addresses and entries are never removed
+        if: github.event_name == 'pull_request'
+        run: python3 tools/cite/changelog_check.py --base "origin/${{ github.base_ref }}"
+      - name: Change log is well formed and every map name has a permanent address
+        if: github.event_name != 'pull_request'
+        run: python3 tools/cite/changelog_check.py
+
   geometry:
     runs-on: ubuntu-latest
     steps:
