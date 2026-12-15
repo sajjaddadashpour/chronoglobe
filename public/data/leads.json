@@ -606,6 +606,48 @@
    "checked_by": "claude"
   },
   {
+   "id": "bari-doab-historical-map-mounds",
+   "title": "646 mound candidates in the Bari Doab, Pakistani Punjab, from old maps and satellite data",
+   "region": "South Asia",
+   "country": "Pakistan",
+   "lat": 30.5,
+   "lng": 72.0,
+   "precision": "region",
+   "period": "undated; maps made 1907-1944, and the authors expect Indus to Mughal-period sites but give no new dates",
+   "start": null,
+   "end": null,
+   "method": [
+    "ai-assisted",
+    "other",
+    "satellite"
+   ],
+   "found": 2023,
+   "label": "unconfirmed lead",
+   "why_label": "The mounds were found on Survey of India maps by a U-Net model, then revised by hand and compared with relief and vegetation indices from TanDEM-X, Landsat 5 and Sentinel-2. The authors say field validation has not been attempted and still needs to be done. About half of the Punjab Archaeological Survey sites with coordinates in the area (123 of 240) match a mapped mound, so the remainder are candidates only.",
+   "summary": "A study of the Bari Doab between the Ravi, Beas-Sutlej and Chenab (Multan, Lodhran, Khanewal, Vehari, Sahiwal and Pakpattan districts) georeferenced 49 Survey of India sheets and flagged 646 mounds larger than 2 ha as possible ancient settlements, plus 186 other features such as forts and abandoned villages, and traced about 6,974 km of old river channels. The 2 ha threshold comes from ground checks in Haryana, India, where larger map mounds more often proved to be sites.",
+   "sources": [
+    {
+     "title": "Reconstructing long-term settlement histories on complex alluvial floodplains by integrating historical map analysis and remote-sensing: an archaeological analysis of the landscape of the Indus River Basin",
+     "publisher": "Heritage Science, vol. 11, article 141 (Garcia-Molsosa, Orengo and Petrie)",
+     "year": 2023,
+     "url": "https://heritagesciencejournal.springeropen.com/articles/10.1186/s40494-023-00985-6",
+     "access": "open"
+    }
+   ],
+   "checked": "2026-12-15",
+   "history": [
+    {
+     "date": "2026-12-15",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "first entry"
+    }
+   ],
+   "known_before": false,
+   "mapping_checked": false,
+   "checked_by": "claude"
+  },
+  {
    "id": "spin-boldak-remote-survey",
    "title": "Spin Boldak remote survey: karez, forts and caravanserais",
    "region": "South Asia",
