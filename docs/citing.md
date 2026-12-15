@@ -45,7 +45,7 @@ The site does not serve `/f/` yet; that is separate work, and the atlas has no D
 
 ## The change log
 
-`data/changelog.json`, hand-edited, oldest first. One entry per change that went live:
+`data/changelog.json`, hand-edited. Order does not matter; pages sort by date. One entry per change that went live:
 
 ```json
 {
@@ -63,17 +63,23 @@ The site does not serve `/f/` yet; that is separate work, and the atlas has no D
 
 - `id` is the permanent anchor: the date, then a short name. `date` is the UTC day the change merged.
 - `kind` is `correction`, `addition` or `removal`.
-- Name at least one place, year or site, so the entry shows on those pages.
+- Name the places, years and sites it changed, so the entry shows on those pages. A site-wide change may name none; it then shows only at `/changes/`.
 - Entries are never removed or rewritten after the fact, except to fix a typo. A later change gets
   its own entry.
-- **Every pull request that changes data must add an entry.** "Data" is anything under `data/`,
-  `public/data/` or `public/atlas/`, and `tools/sites_curated.json` and `tools/nations.json`, except
-  the change log and `data/cite/places.json`. CI runs `python3 tools/cite/changelog_check.py --base
-  origin/main` and fails otherwise. Write the entry with the merge date you expect; fix the date if
-  the merge slips.
+- **Every pull request that changes the history the site shows must add an entry.** CI runs
+  `python3 tools/cite/changelog_check.py --base origin/main` and fails otherwise. Watched: anything
+  under `data/` (except the change log and `data/cite/places.json`) and `public/atlas/`; in
+  `public/data/` the map snapshots (`world_*.geojson`, `detail/`), `sites.json`, `nations.json`,
+  `inventions.json`, `cultures.json` and `au_peoples.json`; and `tools/sites_curated.json` and
+  `tools/nations.json`. Not watched: the leads register, the label system (`labels.json`),
+  derived indexes such as `search.json`, docs, tools and tests.
+- Write the entry with the merge date you expect. The check does not compare dates with today or
+  with each other, so a merge that lands late or out of order never fails a later pull request;
+  fix the date afterwards if you like.
 
-The log starts on 2026-11-14 with the corrections merged since then (pull requests 3, 6 and 8).
-Earlier changes are only in the git history.
+The log is backfilled with **corrections only**: pull requests 3, 6 and 8, merged since 2026-11-14.
+The additions merged in that time (atlas passes and pins in 2, 4 and 5, the leads register in 13,
+the confidence labels in 15 and 16) and everything earlier are only in the git history.
 
 ## Checks
 

@@ -1,6 +1,5 @@
 """Tests for the citable pages (cite.py), permanent addresses (tools/cite/slugs.py) and the change-log
 check (tools/cite/changelog_check.py). Run: python3 -m unittest -v tests/test_cite.py (stdlib only, no network)."""
-import datetime
 import http.client
 import importlib.util
 import json
@@ -125,8 +124,7 @@ class ChangeLog(unittest.TestCase):
         return e
 
     def errs(self, *entries):
-        return check.validate({'entries': list(entries)}, self.PLACES, self.YEARS, self.SITES,
-                              today=datetime.date(2026, 12, 15))
+        return check.validate({'entries': list(entries)}, self.PLACES, self.YEARS, self.SITES)
 
     def test_good(self):
         self.assertEqual(self.errs(self.entry()), [])
@@ -134,23 +132,28 @@ class ChangeLog(unittest.TestCase):
     def test_bad(self):
         cases = {
             'id must look like': self.entry(id='Zand'),
-            'in the future': self.entry(id='2027-01-01-zand', date='2027-01-01'),
-            'start with its date': self.entry(id='2026-11-18-zand'),
             'kind must be': self.entry(kind='fix'),
+            'date must be': self.entry(date='17 Nov 2026'),
             'summary is missing': self.entry(summary=''),
             'not a map name': self.entry(places=['Atlantis']),
             'not a snapshot year': self.entry(years=[1766]),
             'not in public/data/sites.json': self.entry(sites=['Nowhere']),
             'sources must be': self.entry(sources='a string'),
             'pr must be': self.entry(pr='six'),
-            'at least one place': self.entry(places=[], years=[], sites=[]),
         }
         for want, e in cases.items():
             with self.subTest(want=want):
                 self.assertTrue(any(want in x for x in self.errs(e)), self.errs(e))
         self.assertTrue(any('used twice' in x for x in self.errs(self.entry(), self.entry())))
-        self.assertTrue(any('date order' in x for x in self.errs(
-            self.entry(), self.entry(id='2026-11-01-zand', date='2026-11-01'))))
+
+    def test_late_or_out_of_order_merges_pass(self):
+        # A pull request may merge after its planned date, or after a later one: never a failure.
+        self.assertEqual(self.errs(self.entry(id='2026-12-20-zand', date='2026-12-20'),
+                                   self.entry(id='2026-11-01-zand', date='2026-11-01'),
+                                   self.entry(id='2099-01-01-zand', date='2099-01-01')), [])
+
+    def test_entry_may_name_no_place(self):
+        self.assertEqual(self.errs(self.entry(places=[], years=[], sites=[])), [])
 
     def test_committed_log_is_valid(self):
         log = check._read('data/changelog.json')
@@ -161,7 +164,9 @@ class ChangeLog(unittest.TestCase):
         for f in ('data/polities.json', 'public/data/world_1500.geojson', 'public/data/detail/x.geojson',
                   'public/atlas/p/x.json', 'tools/sites_curated.json'):
             self.assertTrue(check.is_data(f), f)
-        for f in ('data/changelog.json', 'data/cite/places.json', 'public/index.html', 'server.py', 'docs/citing.md'):
+        for f in ('data/changelog.json', 'data/cite/places.json', 'public/index.html', 'server.py', 'docs/citing.md',
+                  'public/data/leads.json', 'public/data/labels.json', 'public/data/search.json', 'docs/leads.md',
+                  'tools/check/overlaps-baseline.json'):
             self.assertFalse(check.is_data(f), f)
 
 
@@ -178,9 +183,9 @@ class Server(unittest.TestCase):
     def tearDownClass(cls):
         cls.srv.shutdown()
 
-    def get(self, path):
+    def get(self, path, method='GET'):
         c = http.client.HTTPConnection('127.0.0.1', self.srv.server_address[1], timeout=10)
-        c.request('GET', path)
+        c.request(method, path)
         r = c.getresponse()
         return r.status, dict(r.getheaders()), r.read()
 
@@ -196,6 +201,18 @@ class Server(unittest.TestCase):
         self.assertTrue(re.search(rb'<loc>https://chronoglobe\.si/year/500-bc/</loc>', b))
         self.assertEqual(self.get('/index.html')[0], 200)  # static files still served
         self.assertEqual(self.get('/robots.txt')[0], 200)
+
+    def test_head(self):
+        _, gh, gb = self.get('/place/zand-iran/')
+        st, h, b = self.get('/place/zand-iran/', 'HEAD')
+        self.assertEqual((st, b), (200, b''))
+        self.assertEqual(h['Content-Length'], gh['Content-Length'])
+        self.assertTrue(h['Content-Type'].startswith('text/html'))
+        for path, code in (('/year/500-bc/', 200), ('/changes/', 200), ('/sitemap.xml', 200), ('/place/zand-iran', 301),
+                           ('/place/no-such-place/', 404), ('/index.html', 200)):
+            with self.subTest(path=path):
+                st, _, b = self.get(path, 'HEAD')
+                self.assertEqual((st, b), (code, b''))
 
 
 if __name__ == '__main__':

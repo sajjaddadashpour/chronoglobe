@@ -2,8 +2,10 @@
 """Check the dated change log and the permanent page addresses.
 
 Always:
-  - data/changelog.json is well formed: unique ids, real dates (not in the future), a known kind,
-    a summary, places that have a page, snapshot years, site titles that exist, sources as strings.
+  - data/changelog.json is well formed: unique ids, real dates, a known kind, a summary, and any
+    places, years and sites it names exist. An entry may name none (a site-wide change). Dates are
+    not checked against today or against each other, so a merge that lands late or out of order
+    never breaks a later pull request.
   - every map name has a permanent address in data/cite/places.json (tools/cite/slugs.py).
 
 With --base <git ref> (CI passes the pull request's base branch):
@@ -29,9 +31,12 @@ LOG = 'data/changelog.json'
 PLACES = 'data/cite/places.json'
 KINDS = ('correction', 'addition', 'removal')
 ID = re.compile(r'^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$')
-# Files whose change alters what the site shows as history. The change log and the address
-# registry themselves are not data.
-DATA = ('data/*', 'public/data/*', 'public/atlas/*', 'tools/sites_curated.json', 'tools/nations.json')
+# Files that hold the history the site shows: borders, polity/ruler/capital records, sites, nations,
+# inventions, cultures and the pinned atlas. Leads (public/data/leads.json), the label system
+# (public/data/labels.json), derived indexes and docs are not watched and need no entry.
+DATA = ('data/*', 'public/data/world_*.geojson', 'public/data/detail/*', 'public/data/sites.json',
+        'public/data/nations.json', 'public/data/inventions.json', 'public/data/cultures.json',
+        'public/data/au_peoples.json', 'public/atlas/*', 'tools/sites_curated.json', 'tools/nations.json')
 NOT_DATA = (LOG, PLACES)
 
 
@@ -40,10 +45,9 @@ def _read(path):
         return json.load(fh)
 
 
-def validate(log, places, years, sites, today=None):
-    today = today or datetime.datetime.now(datetime.timezone.utc).date()
+def validate(log, places, years, sites):
     names = set(places.values())
-    errs, seen, prev = [], set(), ''
+    errs, seen = [], set()
     entries = log.get('entries')
     if not isinstance(entries, list):
         return ['changelog: "entries" must be a list']
@@ -56,14 +60,7 @@ def validate(log, places, years, sites, today=None):
         else:
             seen.add(e['id'])
         try:
-            d = datetime.date.fromisoformat(e.get('date', ''))
-            if d > today:
-                errs.append(f'{where}: date {d} is in the future')
-            if isinstance(e.get('id'), str) and not e['id'].startswith(e['date']):
-                errs.append(f'{where}: id must start with its date')
-            if e['date'] < prev:
-                errs.append(f'{where}: entries must be in date order, oldest first')
-            prev = e['date']
+            datetime.date.fromisoformat(e.get('date', ''))
         except (TypeError, ValueError):
             errs.append(f'{where}: date must be YYYY-MM-DD')
         if e.get('kind') not in KINDS:
@@ -84,8 +81,6 @@ def validate(log, places, years, sites, today=None):
             errs.append(f'{where}: sources must be a list of the sources the pull request cited')
         if 'pr' in e and e['pr'] is not None and not (isinstance(e['pr'], int) and e['pr'] > 0):
             errs.append(f'{where}: pr must be a pull request number')
-        if not (e.get('places') or e.get('years') or e.get('sites')):
-            errs.append(f'{where}: name at least one place, year or site it changed')
     return errs
 
 

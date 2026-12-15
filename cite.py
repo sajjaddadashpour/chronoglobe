@@ -139,8 +139,8 @@ def cite_block(title, url, updated):
     return (f'<h2 id="cite">Cite this page</h2><div class="cite">{E(c["Chicago"])}</div>'
             f'<details><summary class="fine">APA</summary><div class="cite">{E(c["APA"])}</div></details>'
             f'<details><summary class="fine">BibTeX</summary><pre>{E(c["BibTeX"])}</pre></details>'
-            '<p class="fine">This address is permanent. The page may be corrected; every correction is dated in the '
-            '<a href="/changes/">change log</a>, so give the date you read it. To cite a single sourced fact from the '
+            '<p class="fine">This address is permanent. The page may be corrected (corrections are dated in the '
+            '<a href="/changes/">change log</a>), so give the date you read it. To cite a single sourced fact from the '
             '<a href="https://github.com/sajjaddadashpour/chronoglobe-atlas/blob/main/docs/CITING.md">Chronoglobe Atlas</a>, '
             'use its fact id and release instead. Data licences: borders GPL-3.0 (historical-basemaps), Chronoglobe '
             'tables CC BY-SA 4.0, atlas data CC BY 4.0, card text from Wikipedia CC BY-SA 4.0.</p>')
@@ -149,7 +149,7 @@ def cite_block(title, url, updated):
 def change_list(entries, pages=None):
     """HTML for change-log entries, newest first. pages(entry) may add a line of links under each."""
     if not entries:
-        return '<p class="fine">No corrections recorded for this page since the change log began on 2026-11-14.</p>'
+        return '<p class="fine">No corrections recorded for this page since 2026-11-14.</p>'
     out = []
     for c in sorted(entries, key=lambda c: (c['date'], c['id']), reverse=True):
         src = '; '.join(E(s) for s in c.get('sources', []))
@@ -272,10 +272,13 @@ def changes_page():
         links += [f'<a href="/year/{year_slug(y)}/">{E(fmt_year(y))}</a>' for y in c.get('years', []) if y in YEARS]
         links += [f'<a href="/?{E(urllib.parse.urlencode({"site": s}))}">{E(s)}</a>' for s in c.get('sites', [])]
         return f'<div class="fine">Pages: {" · ".join(links)}</div>' if links else ''
-    body = ('<h1>Change log</h1><p>Every correction and addition to Chronoglobe\'s data, dated by the day it went live, with '
-            'the sources its pull request cited. Entries are never edited after the fact except to fix a typo; a later '
-            'change gets its own entry. The log starts on 2026-11-14; earlier changes are only in the '
-            f'<a href="{REPO}/commits/main">git history</a>.</p>' + change_list(CHANGES, pages)
+    body = ('<h1>Change log</h1><p>Changes to Chronoglobe\'s data, dated by the day each went live, with the sources its '
+            'pull request cited. Entries are never edited after the fact except to fix a typo; a later change gets its own entry.</p>'
+            '<p>What is listed so far: the <b>corrections</b> merged since 2026-11-14 (pull requests 3, 6 and 8). The additions '
+            'merged in that time are not listed here: the atlas passes and pins (pull requests 2, 4 and 5), the leads register '
+            '(13) and the confidence labels (15 and 16). They, and everything before 2026-11-14, are only in the '
+            f'<a href="{REPO}/commits/main">git history</a>. From now on, every pull request that changes the history the site '
+            'shows adds an entry here.</p>' + change_list(CHANGES, pages)
             + f'<p class="fine">Machine-readable: <a href="{REPO}/blob/main/data/changelog.json">data/changelog.json</a>.</p>')
     return page('Change log', url, body, [('citation_title', 'Chronoglobe change log')])
 
