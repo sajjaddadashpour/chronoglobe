@@ -623,7 +623,7 @@
    ],
    "found": 2023,
    "label": "unconfirmed lead",
-   "why_label": "The mounds were found on Survey of India maps by a U-Net model, then revised by hand and compared with relief and vegetation indices from TanDEM-X, Landsat 5 and Sentinel-2. The authors say field validation has not been attempted and still needs to be done. About half of the Punjab Archaeological Survey sites with coordinates in the area (123 of 240) match a mapped mound, so the remainder are candidates only.",
+   "why_label": "The mounds were found on Survey of India maps by a U-Net model, then revised by hand and compared with relief and vegetation indices from TanDEM-X, Landsat 5 and Sentinel-2. No field check was made: the authors write that \"fieldwork validation is still required\". Of the Punjab Archaeological Survey sites with coordinates, 123 matched a mapped mound, which the authors put at 51% of those sites; the other mounds are candidates only.",
    "summary": "A study of the Bari Doab between the Ravi, Beas-Sutlej and Chenab (Multan, Lodhran, Khanewal, Vehari, Sahiwal and Pakpattan districts) georeferenced 49 Survey of India sheets and flagged 646 mounds larger than 2 ha as possible ancient settlements, plus 186 other features such as forts and abandoned villages, and traced about 6,974 km of old river channels. The 2 ha threshold comes from ground checks in Haryana, India, where larger map mounds more often proved to be sites.",
    "sources": [
     {
@@ -641,6 +641,12 @@
      "label": "unconfirmed lead",
      "by": "claude",
      "note": "first entry"
+    },
+    {
+     "date": "2026-12-15",
+     "label": "unconfirmed lead",
+     "by": "claude",
+     "note": "review: quoted the authors on fieldwork; replaced a derived '123 of 240' with the paper's 123 matches and 51%"
     }
    ],
    "known_before": false,
