@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -12,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 try:
     import shapely  # noqa: F401
     HAVE_SHAPELY = True
-except ImportError:  # CI installs it; a local run without it skips these tests
+except ImportError:  # CI installs it and must not skip; a local run without it skips these tests
+    if os.environ.get("CI"):
+        raise
     HAVE_SHAPELY = False
 
 if HAVE_SHAPELY:
