@@ -33,6 +33,17 @@
    "sites": ["Ganj Dareh"],
    "sources": ["English Wikipedia, \"Ganj Dareh\", opened 2026-12-05: https://en.wikipedia.org/wiki/Ganj_Dareh"],
    "pr": 8
+  },
+  {
+   "id": "2026-12-16-colonial-display-names",
+   "date": "2026-12-16",
+   "kind": "correction",
+   "summary": "Labels now use the names of the time: Belgian Congo for 1908-1959, Upper Volta (and former Upper Volta while it was divided, 1932-1947) up to 1983, and, from 1939 to 1946, East Bengal as part of Bengal Province in British India rather than Bangladesh. Borders are unchanged.",
+   "places": ["Bangladesh", "Zaire", "Burkina Faso"],
+   "years": [],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Belgian Congo\", \"French Upper Volta\", \"Republic of Upper Volta\" and \"Bengal Province\", opened 2026-12-16"],
+   "pr": 20
   }
  ]
 }
