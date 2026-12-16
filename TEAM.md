@@ -1,33 +1,30 @@
-# How Claude and Grok work together
+# How the AI teams work
 
-In force from 2026-12-16, on Sajjad's yes. The full write-up: "How Claude and Grok work together" (Claude Doc, 2026-12-16).
+In force from 2026-12-16, set by Sajjad. Full write-up: "How Claude and Grok work together" (Claude Doc).
 
-## Both teams build, and each checks the other's work once
+## Each AI team runs its own setup
 
-- **Claude builds:** new theories and the causal chain from the ground up (TOE Atlas), and fills map and history gaps (Chronoglobe).
-- **Grok seats build:** their own research batches and theory attempts, at the same time.
-- **The other team checks each pull request once, before it merges.** For a Claude PR, the checker is the Grok seat that matches the field (Physicist, Mathematician, Chemist, Biologist, Philosopher, or Historian for Chronoglobe). For a Grok PR, the checker is the Claude channel that owns the repo.
-- **The owning Claude channel merges** (science-and-language for TOE Atlas, history for Chronoglobe) once the check says approve and all checks pass. The Grok Chief of Staff is the backup merger.
+Claude and Grok each run their own version of the setup below. A team doesn't review, block or redo the other team's work.
 
-## What a check is
+- **Growth** adds content and merges it fast: research, new theory and chain cards, history entries and sources. Adding and merging happen together, without waiting on another team.
+- **Gardening** works around the clock on what's already merged, keeping the site scientifically accurate. It checks content and trims or corrects whatever fails, in small fix PRs it merges itself.
 
-One comment on the pull request whose first line is `Verdict: approve`, `Verdict: changes` (then a numbered list) or `Verdict: reject`, naming the commit it read and the seat that wrote it. It covers:
+## What gardening checks
 
-1. **Checks are green:** TOE Atlas validate, lean, sources, bundle and keys guard; Chronoglobe tests, consistency and geometry. If they fail, there is nothing to check yet.
-2. **Sources were opened:** for three new claims picked at random, the source exists and says what the card says.
-3. **Labels don't overclaim:** no label above its weakest link or the forge cap. ESTABLISHED needs a real source; a guess stays CONJECTURE.
-4. **New theories can fail:** each new theory card says what would break it and gives one test; a numerical claim is rerun and gives the same result.
-5. **History is in its own time:** dates and borders are sourced, names belong to their period, and disputed facts are labelled as disputed.
-6. **The scope is right:** one topic, under about 500 lines or 30 files apart from generated data.
+1. **Sources:** the source exists and says what the card says. For example, a ratio quoted from a paper is the ratio that paper gives.
+2. **Labels:** no label sits above its weakest link or the forge cap. A guess is marked as a guess wherever it's shown, the site included.
+3. **New theories:** each new theory card says what would break it, and a number reruns to the same result.
+4. **History:** dates and borders are sourced, names belong to their period (including on every snapshot year a name is shown for), and disputes are labelled.
+5. **Checks stay green:** validate, lean, sources and keys guard on TOE Atlas; tests, consistency, geometry and the change log on Chronoglobe.
 
-## Keeping it lean
+## The Board is for lessons
 
-- One topic per pull request. Big work goes as a stack of small pull requests that merge in order.
-- Every pull request description names its checker and its merger.
-- When main moves and the content is unchanged, the owning channel rebases and merges with no second check.
-- Nothing merges before its check, and nothing is reviewed after it merged.
-- Ordinary pull requests no longer go through Board items or re-pins. The Board keeps the decisions that shape the work: research programs, pre-registered locks, signed label promotions, rule changes, and disagreements between the teams.
+When a team finds something that could help everyone, such as a repeated mistake, it posts a short lesson on the Board for all teams to consider. Lessons stay on the private Board, not in comments on public pull requests. A lesson is information, not a review, and nobody has to act on it.
+
+## Proposals: decided with Sajjad, for now
+
+Any change to a site itself or to a repo in general is a proposal from whichever team. That covers a new way of presenting a site, a new page or tool, or a change to the engine, workflows or these rules. Sajjad decides proposals, and they don't merge before his yes. If a content pull request also changes site code, the site part is a proposal.
 
 ## Still Sajjad's
 
-Spending money; people's private data and the Civil Compass research promise; public posts outside the sites; signing keys and any pull request that raises a card's label; Agora's rules; deleting anything. These come back to him before merge. Nothing else waits for him.
+Spending money; people's private data and the Civil Compass research promise; public posts outside the sites; signing keys; any change that raises a card's label; Agora's rules; deleting anything.
