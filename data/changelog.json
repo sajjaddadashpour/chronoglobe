@@ -44,6 +44,41 @@
    "sites": [],
    "sources": ["English Wikipedia, \"Belgian Congo\", \"French Upper Volta\", \"Republic of Upper Volta\" and \"Bengal Province\", opened 2026-12-16"],
    "pr": 20
+  },
+  {
+   "id": "2026-12-16-period-display-names-site-dates",
+   "date": "2026-12-16",
+   "kind": "correction",
+   "summary": "Draft from the Chemist garden check (local branch, not merged). Display names now use the names of the time: Saint-Domingue for Haiti on the 1715-1740 maps; British Honduras for Belize up to 1972; Belgian Congo for Zaire (Belgium) in 1920 and 1930; Republic of the Congo (Leopoldville) for Zaire in 1960-1963 and Democratic Republic of the Congo in 1964-1970 and in 1998-2012; Ceylon for Sri Lanka in 1945-1971; Tanganyika Territory, then Tanganyika, for Tanzania up to 1963; Southern Rhodesia or Rhodesia, Northern Rhodesia, Nyasaland, Bechuanaland Protectorate, Basutoland, Dahomey, Gold Coast, South West Africa and British Guiana for the later country names in the colonial years; Mandatory Palestine for Israel in 1938-1947; Emirate of Transjordan for Jordan in 1938-1945; British India for Pakistan in 1945. Site dates: Catalhoyuk end moved from 5950 BC to 5600 BC, Teotihuacan end from AD 550 to AD 750, per the cited Wikipedia articles. Borders are unchanged.",
+   "places": [
+    "Haiti",
+    "Belize",
+    "Zaire",
+    "Zaire (Belgium)",
+    "Sri Lanka",
+    "Tanzania, United Republic of",
+    "Zimbabwe",
+    "Zambia",
+    "Malawi",
+    "Botswana",
+    "Lesotho",
+    "Benin",
+    "Ghana",
+    "Namibia",
+    "Guyana",
+    "Israel",
+    "Jordan",
+    "Pakistan"
+   ],
+   "years": [],
+   "sites": [
+    "Çatalhöyük",
+    "Teotihuacan"
+   ],
+   "sources": [
+    "English Wikipedia articles named in data/display_names.json, plus \"Çatalhöyük\" and \"Teotihuacan\"; opened 2026-12-16"
+   ],
+   "pr": null
   }
  ]
 }

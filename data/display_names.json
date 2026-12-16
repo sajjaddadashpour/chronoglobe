@@ -406,6 +406,24 @@
    "to": 1959,
    "name": "Belgian Congo",
    "source": "https://en.wikipedia.org/wiki/Belgian_Congo"
+  },
+  {
+   "from": 1960,
+   "to": 1963,
+   "name": "Republic of the Congo (Léopoldville)",
+   "source": "https://en.wikipedia.org/wiki/Republic_of_the_Congo_(L%C3%A9opoldville)"
+  },
+  {
+   "from": 1964,
+   "to": 1970,
+   "name": "Democratic Republic of the Congo",
+   "source": "https://en.wikipedia.org/wiki/Zaire"
+  },
+  {
+   "from": 1998,
+   "to": 2012,
+   "name": "Democratic Republic of the Congo",
+   "source": "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo"
   }
  ],
  "Burkina Faso": [
@@ -426,6 +444,178 @@
    "to": 1983,
    "name": "Upper Volta",
    "source": "https://en.wikipedia.org/wiki/Republic_of_Upper_Volta"
+  }
+ ],
+ "Zaire (Belgium)": [
+  {
+   "from": 1918,
+   "to": 1934,
+   "name": "Belgian Congo",
+   "source": "https://en.wikipedia.org/wiki/Belgian_Congo"
+  }
+ ],
+ "Sri Lanka": [
+  {
+   "from": 1942,
+   "to": 1971,
+   "name": "Ceylon",
+   "source": "https://en.wikipedia.org/wiki/Sri_Lanka"
+  }
+ ],
+ "Tanzania, United Republic of": [
+  {
+   "from": 1918,
+   "to": 1960,
+   "name": "Tanganyika Territory",
+   "source": "https://en.wikipedia.org/wiki/Tanganyika_Territory"
+  },
+  {
+   "from": 1961,
+   "to": 1963,
+   "name": "Tanganyika",
+   "source": "https://en.wikipedia.org/wiki/Tanganyika_(1961%E2%80%931964)"
+  }
+ ],
+ "Zimbabwe": [
+  {
+   "from": 1918,
+   "to": 1934,
+   "name": "Southern Rhodesia",
+   "source": "https://en.wikipedia.org/wiki/Southern_Rhodesia"
+  },
+  {
+   "from": 1954,
+   "to": 1964,
+   "name": "Southern Rhodesia",
+   "source": "https://en.wikipedia.org/wiki/Southern_Rhodesia"
+  },
+  {
+   "from": 1965,
+   "to": 1977,
+   "name": "Rhodesia",
+   "source": "https://en.wikipedia.org/wiki/Rhodesia"
+  }
+ ],
+ "Zambia": [
+  {
+   "from": 1918,
+   "to": 1934,
+   "name": "Northern Rhodesia",
+   "source": "https://en.wikipedia.org/wiki/Northern_Rhodesia"
+  },
+  {
+   "from": 1954,
+   "to": 1963,
+   "name": "Northern Rhodesia",
+   "source": "https://en.wikipedia.org/wiki/Northern_Rhodesia"
+  }
+ ],
+ "Malawi": [
+  {
+   "from": 1913,
+   "to": 1941,
+   "name": "Nyasaland",
+   "source": "https://en.wikipedia.org/wiki/Nyasaland"
+  },
+  {
+   "from": 1954,
+   "to": 1963,
+   "name": "Nyasaland",
+   "source": "https://en.wikipedia.org/wiki/Nyasaland"
+  }
+ ],
+ "Botswana": [
+  {
+   "from": 1913,
+   "to": 1965,
+   "name": "Bechuanaland Protectorate",
+   "source": "https://en.wikipedia.org/wiki/Bechuanaland_Protectorate"
+  }
+ ],
+ "Lesotho": [
+  {
+   "from": 1913,
+   "to": 1965,
+   "name": "Basutoland",
+   "source": "https://en.wikipedia.org/wiki/Basutoland"
+  }
+ ],
+ "Benin": [
+  {
+   "from": 1942,
+   "to": 1957,
+   "name": "French Dahomey",
+   "source": "https://en.wikipedia.org/wiki/French_Dahomey"
+  },
+  {
+   "from": 1958,
+   "to": 1975,
+   "name": "Republic of Dahomey",
+   "source": "https://en.wikipedia.org/wiki/Republic_of_Dahomey"
+  }
+ ],
+ "Ghana": [
+  {
+   "from": 1918,
+   "to": 1934,
+   "name": "Gold Coast",
+   "source": "https://en.wikipedia.org/wiki/Gold_Coast_(British_colony)"
+  }
+ ],
+ "Israel": [
+  {
+   "from": 1935,
+   "to": 1947,
+   "name": "Mandatory Palestine",
+   "source": "https://en.wikipedia.org/wiki/Mandatory_Palestine"
+  }
+ ],
+ "Jordan": [
+  {
+   "from": 1935,
+   "to": 1945,
+   "name": "Emirate of Transjordan",
+   "source": "https://en.wikipedia.org/wiki/Emirate_of_Transjordan"
+  }
+ ],
+ "Pakistan": [
+  {
+   "from": 1942,
+   "to": 1946,
+   "name": "British India (future Pakistan)",
+   "source": "https://en.wikipedia.org/wiki/Dominion_of_Pakistan"
+  }
+ ],
+ "Belize": [
+  {
+   "from": 1865,
+   "to": 1972,
+   "name": "British Honduras",
+   "source": "https://en.wikipedia.org/wiki/British_Honduras"
+  }
+ ],
+ "Namibia": [
+  {
+   "from": 1942,
+   "to": 1989,
+   "name": "South West Africa",
+   "source": "https://en.wikipedia.org/wiki/South_West_Africa"
+  }
+ ],
+ "Guyana": [
+  {
+   "from": 1913,
+   "to": 1965,
+   "name": "British Guiana",
+   "source": "https://en.wikipedia.org/wiki/British_Guiana"
+  }
+ ],
+ "Haiti": [
+  {
+   "from": 1708,
+   "to": 1752,
+   "name": "Saint-Domingue (French colony)",
+   "source": "https://en.wikipedia.org/wiki/Saint-Domingue"
   }
  ]
 }
