@@ -10,6 +10,7 @@ review of sources; they catch records that disagree with each other.
 | Consistency | `python3 tools/check/consistency.py --report consistency-report.md` | a contradiction appears that is not in `tools/check/consistency-baseline.json` |
 | Border overlaps | `python3 tools/check/overlaps.py --report overlaps-report.md` (needs `shapely`) | two differently named shapes in one snapshot share more than 0.05 square degrees and the pair is not in `tools/check/overlaps-baseline.json` |
 | Confidence labels | `python3 tools/labels/report.py --markdown labels-report.md` | a record carries a confidence value with no rule in `public/data/labels.json`, or an atlas chunk's labels are stale (see `docs/labels.md`) |
+| Change log | `python3 tools/cite/changelog_check.py --base origin/main` | a pull request changes the history data (borders, records, sites, atlas; not leads, labels or docs) without adding a dated entry to `data/changelog.json`, removes an entry or a permanent page address, or a map name has no address (see `docs/citing.md`) |
 | Geometry | `node tools/qa/geom_check.cjs` (needs `d3-geo`) | a shape covers more than a hemisphere, or a cultural zone leaves the Americas |
 
 ## Consistency outcomes

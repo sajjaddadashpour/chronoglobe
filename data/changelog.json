@@ -1,0 +1,38 @@
+{
+ "_doc": "Dated change log of Chronoglobe's data. Hand-edited; order does not matter (pages sort by date). Each entry: id (permanent anchor, YYYY-MM-DD-short-name), date (UTC day the change merged), kind (correction | addition | removal), summary, places (map names exactly as on the map), years (snapshot years), sites (site titles), sources (as cited in the pull request), pr (pull request number). Shown at /changes and on each place and year page. Every pull request that changes the history the site shows must add an entry (tools/cite/changelog_check.py). Backfilled with corrections only: PRs 3, 6 and 8, merged since 2026-11-14. The additions merged in that time (PRs 2, 4, 5, 13, 15, 16) and everything earlier are only in the git history. See docs/citing.md.",
+ "entries": [
+  {
+   "id": "2026-11-17-afsharid-1740-durrani-1783",
+   "date": "2026-11-17",
+   "kind": "correction",
+   "summary": "1740: the separate Safavid and Afsharid shapes were merged into one Afsharid state from the Caucasus to the Indus, because Nader Shah ended Safavid rule in 1736. The border is labelled an estimate. 1783: the Durrani state now carries the same name as in the other years (it was 'Afghanistan').",
+   "places": ["Afsharid Iran", "Durrani Empire"],
+   "years": [1740, 1783],
+   "sites": [],
+   "sources": ["Encyclopaedia Iranica, \"Nader Shah\""],
+   "pr": 3
+  },
+  {
+   "id": "2026-11-17-hotaki-afsharid-khorasan-zand",
+   "date": "2026-11-17",
+   "kind": "correction",
+   "summary": "1715 and 1720: Hotaki Kandahar redrawn as the Kandahar, Helmand, Zabul and Uruzgan provinces, with Herat and Farah left Safavid. 1765, 1783 and 1785: Afsharid Khorasan redrawn as one shape around Mashhad, the rest of Persia as Zand Iran, and Herat left Durrani. The shapes follow modern province lines as a stand-in and are labelled estimates until a scholarly redraw.",
+   "places": ["Hotaki Kandahar", "Safavid Empire", "Afsharid Khorasan", "Zand Iran", "Durrani Empire"],
+   "years": [1715, 1720, 1765, 1783, 1785],
+   "sites": [],
+   "sources": ["Perry, Encyclopaedia Iranica (cited for the 1785 simplification of Zand losses in the north)"],
+   "pr": 6
+  },
+  {
+   "id": "2026-12-05-ganj-dareh-start",
+   "date": "2026-12-05",
+   "kind": "correction",
+   "summary": "Ganj Dareh: occupation start corrected from 8000 BC to 8200 BC. The end stays 6900 BC, and the description now gives 8200-6900 BC to match.",
+   "places": [],
+   "years": [],
+   "sites": ["Ganj Dareh"],
+   "sources": ["English Wikipedia, \"Ganj Dareh\", opened 2026-12-05: https://en.wikipedia.org/wiki/Ganj_Dareh"],
+   "pr": 8
+  }
+ ]
+}

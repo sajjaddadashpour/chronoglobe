@@ -2,6 +2,15 @@
 
 Chronoglobe is an interactive 3D globe of the world's polities through time, at https://chronoglobe.si. A slider or a typed year (negative = BC) moves through 71 map snapshots, from 123,000 BC to 2026 AD. Hover a polity for its name. Click a label, a region or an archaeological site to open a card.
 
+## Pages to cite
+
+- `/place/<slug>/` — a permanent page for each name on the map (e.g. `/place/zand-iran/`); `/place?name=<map name>` redirects to it. Slugs never change.
+- `/year/<year>/` — a permanent page for each snapshot year (`/year/1500/`, `/year/500-bc/`).
+- `/changes/` — dated change log: corrections since 2026-11-14 and every data change from now on, with the sources each cited.
+- `/sitemap.xml` — every page above.
+
+Each page has a "cite this" block. Give the date you read it; the page may be corrected later.
+
 ## Data on this site
 
 These files are served from this repository's `public/` directory.
