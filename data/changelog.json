@@ -46,10 +46,10 @@
    "pr": 20
   },
   {
-   "id": "2026-12-16-period-display-names-site-dates",
+   "id": "2026-12-16-period-display-names-catalhoyuk",
    "date": "2026-12-16",
    "kind": "correction",
-   "summary": "Draft from the Chemist garden check (local branch, not merged). Display names now use the names of the time: Saint-Domingue for Haiti on the 1715-1740 maps; British Honduras for Belize up to 1972; Belgian Congo for Zaire (Belgium) in 1920 and 1930; Republic of the Congo (Leopoldville) for Zaire in 1960-1963 and Democratic Republic of the Congo in 1964-1970 and in 1998-2012; Ceylon for Sri Lanka in 1945-1971; Tanganyika Territory, then Tanganyika, for Tanzania up to 1963; Southern Rhodesia or Rhodesia, Northern Rhodesia, Nyasaland, Bechuanaland Protectorate, Basutoland, Dahomey, Gold Coast, South West Africa and British Guiana for the later country names in the colonial years; Mandatory Palestine for Israel in 1938-1947; Emirate of Transjordan for Jordan in 1938-1945; British India for Pakistan in 1945. Site dates: Catalhoyuk end moved from 5950 BC to 5600 BC, Teotihuacan end from AD 550 to AD 750, per the cited Wikipedia articles. Borders are unchanged.",
+   "summary": "Labels now use the names of the time. Haiti on the 1715, 1720 and 1740 maps is shown as Saint-Domingue. Belize from 1871 to 1960 is shown as British Honduras. Zaire (Belgium) on the 1920 and 1930 maps is shown as Belgian Congo. Zaire is shown as the Republic of the Congo (Léopoldville) for 1960-1963, as the Democratic Republic of the Congo for 1964-1970, and as the Democratic Republic of the Congo on the 2000 and 2010 maps. Sri Lanka from 1945 to 1971 is shown as Ceylon. Tanzania, United Republic of is shown as Tanganyika Territory up to 1960 and as Tanganyika for 1961-1963. Zimbabwe, Zambia and Malawi are shown as Southern Rhodesia, Northern Rhodesia and Nyasaland in their colonial years, and Rhodesia on the 1945 and 1947 maps is shown as Southern Rhodesia. Botswana, Lesotho, Ghana, Benin, Namibia and Guyana are shown as Bechuanaland Protectorate, Basutoland, Gold Coast, Dahomey, South West Africa and British Guiana in their colonial years. Israel on the 1938, 1945 and 1947 maps is shown as Mandatory Palestine, Jordan on the 1938 and 1945 maps as the Emirate of Transjordan, and Pakistan on the 1945 map as British India (future Pakistan). Çatalhöyük: end moved from 5950 BC to 5200 BC, the end of the Chalcolithic occupation of the West Mound given by UNESCO. Borders are unchanged.",
    "places": [
     "Haiti",
     "Belize",
@@ -60,10 +60,11 @@
     "Zimbabwe",
     "Zambia",
     "Malawi",
+    "Rhodesia",
     "Botswana",
     "Lesotho",
-    "Benin",
     "Ghana",
+    "Benin",
     "Namibia",
     "Guyana",
     "Israel",
@@ -72,11 +73,27 @@
    ],
    "years": [],
    "sites": [
-    "Çatalhöyük",
-    "Teotihuacan"
+    "Çatalhöyük"
    ],
    "sources": [
-    "English Wikipedia articles named in data/display_names.json, plus \"Çatalhöyük\" and \"Teotihuacan\"; opened 2026-12-16"
+    "English Wikipedia: Saint-Domingue, British Honduras, Belgian Congo, First Congolese Republic, Zaire, Democratic Republic of the Congo, Sri Lanka, Tanganyika Territory, Tanganyika (1961-1964), Southern Rhodesia, Rhodesia, Northern Rhodesia, Nyasaland, Bechuanaland Protectorate, Basutoland, French Dahomey, Republic of Dahomey, Gold Coast (British colony), South West Africa, British Guiana, Mandatory Palestine, Emirate of Transjordan, Dominion of Pakistan; opened 2026-12-16",
+    "UNESCO World Heritage Centre, \"Neolithic Site of Çatalhöyük\": https://whc.unesco.org/en/list/1405/"
+   ],
+   "pr": null
+  },
+  {
+   "id": "2026-12-16-ganj-dareh-changelog-correction",
+   "date": "2026-12-16",
+   "kind": "correction",
+   "summary": "Change-log correction: the 2026-12-05 entry for Ganj Dareh says \"The end stays 6900 BC, and the description now gives 8200-6900 BC to match.\" That is wrong. The site data and commit 1b1a996 give the end as 7600 BC, and the description reads 8200-7600 BCE, matching the cited Wikipedia article. The site itself was not changed.",
+   "places": [],
+   "years": [],
+   "sites": [
+    "Ganj Dareh"
+   ],
+   "sources": [
+    "English Wikipedia, \"Ganj Dareh\": https://en.wikipedia.org/wiki/Ganj_Dareh",
+    "Commit 1b1a996, \"Ganj Dareh: end -7600 and desc 8200-7600 BCE per cited article\""
    ],
    "pr": null
   }
