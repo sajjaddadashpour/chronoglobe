@@ -55,6 +55,7 @@ def from_wd(polity,src):
     for x in rows:
         s=yr(x.get('s',{}).get('value'));e=yr(x.get('e',{}).get('value'))
         if s is None:continue
+        if e is not None and e<s:continue  # an end before the start is bad Wikidata data (as from_list and from_li already drop)
         if (e if e is not None else 9999)<lo or s>hi:continue
         pid=x['p']['value'].rsplit('/',1)[1];k=(pid,s)
         if k in seen:continue
