@@ -96,6 +96,17 @@
     "Commit 1b1a996, \"Ganj Dareh: end -7600 and desc 8200-7600 BCE per cited article\""
    ],
    "pr": null
+  },
+  {
+   "id": "2026-12-17-transjordan-benin-names",
+   "date": "2026-12-17",
+   "kind": "correction",
+   "summary": "Labels now use the names of the time in two places. 1947: the state east of the Jordan shows as the Hashemite Kingdom of Transjordan (independent in 1946; renamed Jordan in 1949 or 1950, the cited article gives both), not Jordan. 1900 and 1910: the shape in the Benin City area shows as the former Kingdom of Benin under British rule, since Britain conquered it in 1897. Borders are unchanged.",
+   "places": ["Jordan", "Benin"],
+   "years": [1900, 1910, 1947],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Emirate of Transjordan\", opened 2026-12-17: https://en.wikipedia.org/wiki/Emirate_of_Transjordan", "English Wikipedia, \"Kingdom of Benin\", infobox, opened 2026-12-17: https://en.wikipedia.org/wiki/Kingdom_of_Benin"],
+   "pr": null
   }
  ]
 }
