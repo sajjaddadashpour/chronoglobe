@@ -98,6 +98,17 @@
    "pr": null
   },
   {
+   "id": "2026-12-17-wikidata-end-before-start",
+   "date": "2026-12-17",
+   "kind": "correction",
+   "summary": "Six ruler rows that ended before they started are gone: Iliaz Vrioni as Prime Minister of Albania 1924 to 1921, and five Captains Regent of San Marino (Mule Acatolli di Piandavello and Ser Bonanni Notaio 1325 to 1320, Muzolo da Bauti and Venturuzzo di Franceschino 1336 to 1330, Cecco di Chillo 1343 to 1340). They came from Wikidata, and the ruler builder now drops any Wikidata reign that ends before it starts. Wikipedia gives Vrioni's later terms as May to June 1924 and December 1924 to January 1925, and lists each of the five captains for a single term in 1325, 1336 or 1343; those terms are not on the cards yet. Vrioni's 1920 to 1921 term and Cecco di Chillo's 1364 term stay.",
+   "places": ["Albania", "San Marino"],
+   "years": [],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Ilias Vrioni\", infobox, opened 2026-12-17: https://en.wikipedia.org/wiki/Ilias_Vrioni", "English Wikipedia, \"List of captains regent of San Marino, 1243-1500\", opened 2026-12-17: https://en.wikipedia.org/wiki/List_of_captains_regent_of_San_Marino,_1243%E2%80%931500"],
+   "pr": null
+  },
+  {
    "id": "2026-12-17-transjordan-benin-names",
    "date": "2026-12-17",
    "kind": "correction",

@@ -318,18 +318,6 @@
    "polity_id": "c-albania"
   },
   {
-   "name": "Iliaz Vrioni",
-   "title": "Prime Minister of Albania",
-   "start": 1924,
-   "end": 1921,
-   "article": "https://en.wikipedia.org/wiki/Ilias_Vrioni",
-   "wikidata": "Q731356",
-   "source_url": "https://www.wikidata.org/wiki/Q16009376",
-   "source_name": "Wikidata: Prime Minister of Albania (P39 position held)",
-   "confidence": "structured",
-   "polity_id": "c-albania"
-  },
-  {
    "name": "Zog I of Albania",
    "title": "Prime Minister of Albania",
    "start": 1925,
