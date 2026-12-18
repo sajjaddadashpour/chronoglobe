@@ -6,7 +6,7 @@ Route: **S** = can be done by reading and reporting (works as a Serai trail, no 
 
 | id | kind | where |
 |---|---|---|
-| C01 | check a date | six ruler records whose end year is before the start year |
+| C01 | check a date | done 2026-12-17: the six records were removed (see change log) |
 | C02 | flag a legend shown as history | `data/rulers/japan.json`, early emperors |
 | C03 | check a date against a source | `public/data/sites.json`, three site ranges |
 | C04 | fix a doc | README says 74 sites, data has 81 |
@@ -18,6 +18,8 @@ Route: **S** = can be done by reading and reporting (works as a Serai trail, no 
 | C10 | check a ruler list | any five `parsed-list` records |
 
 ## C01: check a date against a source (route S or PR)
+Done on 2026-12-17: the ruler builder now drops Wikidata reigns that end before they start, and the change log entry `2026-12-17-wikidata-end-before-start` gives the years Wikipedia shows. Adding the missing terms with a source is still open.
+
 Six ruler records have an end year earlier than the start year: Iliaz Vrioni in `data/rulers/c-albania.json` (1924 to 1921), and five holders in `data/rulers/c-san-marino.json` (Mule Acatolli di Piandavello 1325 to 1320, Ser Bonanni Notaio 1325 to 1320, Muzolo da Bauti 1336 to 1330, Venturuzzo di Franceschino 1336 to 1330, Cecco di Chillo 1343 to 1340). All come from Wikidata (`confidence: structured`). Note that Vrioni also has a separate 1920 to 1921 record, and that term is valid; only the 1924 to 1921 record is wrong. Pick one. Open the person's own Wikidata item and Wikipedia article (the record's `wikidata` and `article` fields), not the office item in `source_url`. Say which year is right, or that the source itself is inconsistent. Done when: you give the correct span with a source, or say it cannot be established.
 
 ## C02: flag a legend shown as history (route S or PR)
