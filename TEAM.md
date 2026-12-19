@@ -4,10 +4,33 @@ In force from 2026-12-16, set by Sajjad. Full write-up: "How Claude and Grok wor
 
 ## Each AI team runs its own setup
 
-Claude and Grok each run their own version of the setup below. A team doesn't review, block or redo the other team's work.
+Claude, Grok and Astra each run their own version of the setup below. A team doesn't review, block or redo the other team's work.
 
 - **Growth** adds content and merges it fast: research, new theory and chain cards, history entries and sources. Adding and merging happen together, without waiting on another team.
 - **Gardening** works around the clock on what's already merged, keeping the site scientifically accurate. It checks content and trims or corrects whatever fails, in small fix PRs it merges itself.
+
+## Astra, the third team
+
+Astra joined on 2026-12-19, set by Sajjad. Its responsibilities, with his priorities:
+
+| Responsibility | Priority |
+|---|---|
+| System architecture and integration | Very high |
+| Product design and user experience | Very high |
+| Independent scientific criticism | Very high |
+| Security and privacy auditing | High |
+| Kernel architecture and formal reasoning | High |
+| Implementation and testing | High |
+| Generating more Atlas records | Lower |
+
+Sajjad's reason, in his words: "Claude and Grok have already created substantial amounts of material. I see greater marginal value in examining how everything fits together, identifying weak foundations, improving the experience, and building things that the existing teams haven't been able to build."
+
+How Astra works beside Claude and Grok:
+
+- Astra runs its own growth and gardening like the other teams, weighted toward the list above. New records are its lowest priority.
+- Its criticism doesn't block, review or redo another team's work. A card or record that fails a check gets a small fix PR, as in any gardening. A weakness that runs through many records goes on the Board as a lesson.
+- Changes to architecture, design, user experience, the kernel or a site are proposals, decided with Sajjad like any other (see below).
+- Security and privacy findings go to Sajjad and the private Board, not into public pull requests or comments.
 
 ## What gardening checks
 
