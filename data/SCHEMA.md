@@ -33,3 +33,16 @@ These say where a record came from (its provenance). The public confidence label
 - Where `public/atlas/` has a polity for the same map name and year, that pinned Chronoglobe Atlas chunk supersedes these files. See `docs/atlas.md`. Borders are not part of that swap.
 
 Rebuild: `python3 tools/build_rulers.py [ids...] && python3 tools/build_media.py [ids...]`; audit: `python3 tools/audit_rulers.py`.
+
+## Earth history (public/data/earth-history.json)
+
+Hand-authored format 1. Each event has a permanent id used by ?earth=id, title,
+place, story, source_name, source_url, accessed (edition consulted), and confidence
+(public label key unchecked until independently checked). The source applies to
+the entire slide. Each view is a rounded modern regional camera target [lat, lng]
+or null for a wide view. Never use it as a findspot or historic coastline.
+
+older and younger are positive years ago as reported, independent of map years.
+For age_type approximate, equal endpoints mean one estimate. For minimum,
+repeat the lower bound and display "at least". Sort by descending midpoint
+for navigation only. Overlapping intervals do not establish a sequence.

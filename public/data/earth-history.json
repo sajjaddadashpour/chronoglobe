@@ -1,0 +1,670 @@
+{
+  "format": 1,
+  "events": [
+    {
+      "id": "a-clock-inside-a-meteorite",
+      "older": 4620000000,
+      "younger": 4480000000,
+      "age_type": "approximate",
+      "title": "A clock inside a meteorite",
+      "place": "Earth",
+      "story": "Clair Patterson used lead isotopes in a fragment of the Canyon Diablo meteorite to estimate Earth’s age. His result was 4.55 billion years, give or take 70 million.",
+      "view": null,
+      "source_name": "US Geological Survey",
+      "source_url": "https://www.usgs.gov/media/images/a-200-kilogram-440-pound-fragment-canyon-diablo-meteorite-was-found-meteor-crater",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "debris-becomes-a-moon",
+      "older": 4500000000,
+      "younger": 4500000000,
+      "age_type": "approximate",
+      "title": "Debris becomes a moon",
+      "place": "Earth and Moon",
+      "story": "A leading explanation starts with a collision or several impacts. Material thrown into orbit around the young Earth gathered into the Moon. The details are still debated.",
+      "view": null,
+      "source_name": "NASA",
+      "source_url": "https://science.nasa.gov/moon/formation/",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "mounds-built-by-microbes",
+      "older": 1500000000,
+      "younger": 1500000000,
+      "age_type": "approximate",
+      "title": "Mounds built by microbes",
+      "place": "Glacier National Park, Montana",
+      "story": "Beds of stromatolites sit in limestone and dolomite near Apikuni Falls. Look at the shape of the rock itself. It records growth by communities of tiny organisms.",
+      "view": [
+        48,
+        -114
+      ],
+      "source_name": "National Park Service",
+      "source_url": "https://home.nps.gov/glac/learn/nature/fossils.htm",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-seafloor-caught-in-time",
+      "older": 580000000,
+      "younger": 560000000,
+      "age_type": "approximate",
+      "title": "A seafloor caught in time",
+      "place": "Mistaken Point, Newfoundland",
+      "story": "Soft bodies usually leave little behind. Here, material from volcanic eruptions buried communities on the ocean floor and preserved their outlines.",
+      "view": [
+        47,
+        -53
+      ],
+      "source_name": "Parks Canada",
+      "source_url": "https://parks.canada.ca/culture/spm-whs/sites-canada/sec02r",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "life-beyond-shells",
+      "older": 508000000,
+      "younger": 508000000,
+      "age_type": "approximate",
+      "title": "Life beyond shells",
+      "place": "Burgess Shale, Canadian Rockies",
+      "story": "A shell or a skeleton tells only part of the story. These rocks preserve soft marine bodies too, revealing creatures that would usually disappear.",
+      "view": [
+        51,
+        -116
+      ],
+      "source_name": "Parks Canada",
+      "source_url": "https://parks.canada.ca/pn-np/bc/kootenay/gestion-mgmt/plandirecteur-mgmtplan/~/media/91e3caa0e19b40dbb2a56f26b53ba99f.ashx#page=26",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-fish-with-limb-like-bones",
+      "older": 375000000,
+      "younger": 375000000,
+      "age_type": "approximate",
+      "title": "A fish with limb-like bones",
+      "place": "Arctic",
+      "story": "Tiktaalik had fins with bones arranged much like the bones of our limbs. They could help it move through shallow water. How far onto land it ventured is less certain.",
+      "view": [
+        77,
+        -90
+      ],
+      "source_name": "University of Chicago",
+      "source_url": "https://news.uchicago.edu/explainer/missing-links-evolution-explained",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "two-trails-across-a-dune",
+      "older": 313000000,
+      "younger": 313000000,
+      "age_type": "approximate",
+      "title": "Two trails across a dune",
+      "place": "Grand Canyon, Arizona",
+      "story": "Two animals crossed sloping sand. The order of the impressions lets researchers work out how the feet on each side moved in sequence.",
+      "view": [
+        36,
+        -112
+      ],
+      "source_name": "National Park Service",
+      "source_url": "https://www.nps.gov/grca/learn/news/cliff-collapse-reveals-313-million-year-old-fossil-footprints-in-grand-canyon-national-park.htm",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "the-great-dying",
+      "older": 252000000,
+      "younger": 252000000,
+      "age_type": "approximate",
+      "title": "The Great Dying",
+      "place": "Global",
+      "story": "Rapid warming at the close of the Permian accompanied the largest mass extinction known from the fossil record. Dinosaurs had yet to appear.",
+      "view": null,
+      "source_name": "National Park Service",
+      "source_url": "https://www.nps.gov/dino/learn/nature/climatechange.htm",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "small-beginnings-for-dinosaurs",
+      "older": 235000000,
+      "younger": 235000000,
+      "age_type": "approximate",
+      "title": "Small beginnings for dinosaurs",
+      "place": "Global",
+      "story": "The earliest dinosaurs may have walked on two legs and eaten meat or a mixture of foods. The National Park Service compares their likely build with Eoraptor.",
+      "view": null,
+      "source_name": "National Park Service",
+      "source_url": "https://www.nps.gov/subjects/fossils/major-groups-of-dinosaurs.htm",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-forest-in-the-desert",
+      "older": 227000000,
+      "younger": 205000000,
+      "age_type": "approximate",
+      "title": "A forest in the desert",
+      "place": "Petrified Forest, Arizona",
+      "story": "Replace the present landscape in your imagination with a low plain threaded by rivers. Trees and ferns grew along the channels.",
+      "view": [
+        35,
+        -110
+      ],
+      "source_name": "National Park Service",
+      "source_url": "https://www.nps.gov/pefo/learn/nature/paleoenviro.htm",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "where-dinosaur-bones-collect",
+      "older": 163500000,
+      "younger": 145000000,
+      "age_type": "approximate",
+      "title": "Where dinosaur bones collect",
+      "place": "Morrison Formation, western United States",
+      "story": "At Dinosaur National Monument, ancient river channels are especially rich in dinosaur bones. Among the predators represented here is Allosaurus.",
+      "view": [
+        40,
+        -109
+      ],
+      "source_name": "National Park Service",
+      "source_url": "https://www.nps.gov/dino/learn/nature/morrison-formation.htm",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "dinosaurs-on-a-canadian-coast",
+      "older": 75000000,
+      "younger": 75000000,
+      "age_type": "approximate",
+      "title": "Dinosaurs on a Canadian coast",
+      "place": "Dinosaur Provincial Park, Alberta",
+      "story": "A shallow sea bordered a warm coastal plain in what is now eastern Alberta. Dinosaurs shared the lowlands with fish, amphibians, birds and mammals.",
+      "view": [
+        51,
+        -112
+      ],
+      "source_name": "Parks Canada",
+      "source_url": "https://parks.canada.ca/culture/spm-whs/sites-canada/sec02c",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "an-impact-recorded-far-away",
+      "older": 66000000,
+      "younger": 66000000,
+      "age_type": "approximate",
+      "title": "An impact recorded far away",
+      "place": "Gulf of Mexico",
+      "story": "The Chicxulub impact marks the end of the Cretaceous. Seismic profiles show disruption in sediment layers as far away as the platform west of Florida.",
+      "view": [
+        24,
+        -88
+      ],
+      "source_name": "US Geological Survey",
+      "source_url": "https://www.usgs.gov/publications/bolide-impact-effects-west-florida-platform-gulf-mexico-end-cretaceous-and-late-eocene",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-lake-high-in-the-rock",
+      "older": 52000000,
+      "younger": 52000000,
+      "age_type": "approximate",
+      "title": "A lake high in the rock",
+      "place": "Fossil Butte, Wyoming",
+      "story": "Near the top of a ridge lie the remains of plants and animals from a freshwater lake. A walk uphill today takes you into a lake bed.",
+      "view": [
+        42,
+        -111
+      ],
+      "source_name": "National Park Service",
+      "source_url": "https://www.nps.gov/fobu/learn/nature/fossils.htm?cmp=17-37-1225",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "an-echo-beneath-the-sea",
+      "older": 35000000,
+      "younger": 35000000,
+      "age_type": "approximate",
+      "title": "An echo beneath the sea",
+      "place": "Chesapeake Bay, United States",
+      "story": "Another impact struck the region of Chesapeake Bay. Far to the south, researchers identified disturbances in the layers beneath the sea west of Florida.",
+      "view": [
+        37,
+        -76
+      ],
+      "source_name": "US Geological Survey",
+      "source_url": "https://www.usgs.gov/publications/bolide-impact-effects-west-florida-platform-gulf-mexico-end-cretaceous-and-late-eocene",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-walk-through-wet-ash",
+      "older": 3600000,
+      "younger": 3600000,
+      "age_type": "approximate",
+      "title": "A walk through wet ash",
+      "place": "Laetoli, Tanzania",
+      "story": "Three early humans crossed volcanic ash. Later deposits protected the prints. Their big toes lined up with the others, a clue to how they walked.",
+      "view": [
+        -3,
+        35
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/behavior/footprints/laetoli-footprint-trails",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "lucys-two-ways-of-moving",
+      "older": 3200000,
+      "younger": 3200000,
+      "age_type": "approximate",
+      "title": "Lucy’s two ways of moving",
+      "place": "Hadar, Ethiopia",
+      "story": "Lucy’s pelvis and thigh bones helped her balance upright. Strong upper arms also suggest an ability to climb trees.",
+      "view": [
+        11,
+        41
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/al-288-1",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "shaping-a-handaxe",
+      "older": 1760000,
+      "younger": 1760000,
+      "age_type": "approximate",
+      "title": "Shaping a handaxe",
+      "place": "Early stone technology",
+      "story": "Stoneworkers struck large flakes, then removed smaller pieces around their edges. The finished tools include handaxes.",
+      "view": null,
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/behavior/stone-tools/early-stone-age-tools?correlationId=null",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "fire-leaves-a-trace",
+      "older": 790000,
+      "younger": 790000,
+      "age_type": "approximate",
+      "title": "Fire leaves a trace",
+      "place": "Gesher Benot Ya’aqov",
+      "story": "Stone tools altered by heat provide evidence of early humans gathering around fires. What they talked about, if anything, remains out of reach.",
+      "view": [
+        33,
+        36
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/behavior/hearths-shelters/fire-altered-stone-tools",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "an-unexpected-combination",
+      "older": 300000,
+      "younger": 300000,
+      "age_type": "approximate",
+      "title": "An unexpected combination",
+      "place": "Jebel Irhoud, Morocco",
+      "story": "Fossils attributed to Homo sapiens combine a long braincase with a face and jaw more like those of people today.",
+      "view": [
+        32,
+        -9
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-lake-in-the-nefud",
+      "older": 120000,
+      "younger": 120000,
+      "age_type": "approximate",
+      "title": "A lake in the Nefud",
+      "place": "Northern Arabia",
+      "story": "Human tracks and animal prints survive in the bed of a vanished lake. A patch of desert preserves a brief meeting of paths at the water’s edge.",
+      "view": [
+        28,
+        41
+      ],
+      "source_name": "Max Planck Society",
+      "source_url": "https://www.shh.mpg.de/1863669/ancient-human-footprints-in-saudi-arabia?c=1606725",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "shells-with-holes",
+      "older": 120000,
+      "younger": 115000,
+      "age_type": "approximate",
+      "title": "Shells with holes",
+      "place": "Cueva de los Aviones, Spain",
+      "story": "Perforated shells came from sediments dated to this interval. Researchers interpret them as evidence of symbolic behavior by Neanderthals.",
+      "view": [
+        38,
+        -1
+      ],
+      "source_name": "Max Planck Society",
+      "source_url": "https://www.eva.mpg.de/press/news/2018/2018-02-22-neanderthals-thought-like-we-do/",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "red-ocher-beside-the-dead",
+      "older": 100000,
+      "younger": 100000,
+      "age_type": "approximate",
+      "title": "Red ocher beside the dead",
+      "place": "Qafzeh Cave",
+      "story": "Researchers found human remains near red ocher and stained tools. The arrangement raises a question about ritual, but it cannot tell us exactly what the mourners believed.",
+      "view": [
+        33,
+        35
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/behavior/burial/qafzeh-oldest-intentional-burial",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-face-with-a-heavy-brow",
+      "older": 120000,
+      "younger": 80000,
+      "age_type": "approximate",
+      "title": "A face with a heavy brow",
+      "place": "Skhūl Cave, Mount Carmel",
+      "story": "Skhūl V combines a prominent brow ridge with a high forehead. Nine other adults and children were found in the same cave.",
+      "view": [
+        33,
+        35
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/skh%C5%ABl-v",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "fishing-with-a-barbed-point",
+      "older": 90000,
+      "younger": 80000,
+      "age_type": "approximate",
+      "title": "Fishing with a barbed point",
+      "place": "Katanda, DR Congo",
+      "story": "A bone point with a row of barbs helped fishers catch large catfish. A small tool opens a window on a prehistoric meal.",
+      "view": [
+        -1,
+        30
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/behavior/getting-food/katanda-bone-harpoon-point",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "shells-travel-inland",
+      "older": 82000,
+      "younger": 82000,
+      "age_type": "approximate",
+      "title": "Shells travel inland",
+      "place": "Taforalt, Morocco",
+      "story": "Marine shells turned into beads were found more than 40 kilometres from their Mediterranean origin. The distance reveals movement even when the route is lost.",
+      "view": [
+        35,
+        -2
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/behavior/art-music/jewelry/ancient-shell-beads",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-different-human-on-flores",
+      "older": 100000,
+      "younger": 60000,
+      "age_type": "approximate",
+      "title": "A different human on Flores",
+      "place": "Flores, Indonesia",
+      "story": "Bones attributed to Homo floresiensis span this interval. Stone tools on the island cover a wider stretch of time than the bones themselves.",
+      "view": [
+        -8,
+        121
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-floresiensis",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-pattern-cut-into-ocher",
+      "older": 77000,
+      "younger": 75000,
+      "age_type": "approximate",
+      "title": "A pattern cut into ocher",
+      "place": "Blombos Cave, South Africa",
+      "story": "The marks form an organized pattern. Were they decoration, a way to count, or a way to keep information? The pattern survives. Its meaning is uncertain.",
+      "view": [
+        -34,
+        21
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/behavior/recording-information/blombos-ocher-plaque",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-gigantic-eruption",
+      "older": 74000,
+      "younger": 74000,
+      "age_type": "approximate",
+      "title": "A gigantic eruption",
+      "place": "Toba, Sumatra",
+      "story": "The US Geological Survey ranks Toba as the largest eruption of the last two million years. The scale of the eruption alone cannot tell us how people survived it.",
+      "view": [
+        3,
+        99
+      ],
+      "source_name": "US Geological Survey",
+      "source_url": "https://www.usgs.gov/faqs/how-do-giant-eruptions-yellowstone-national-park-region-compare-other-large-historic-eruptions?items_per_page=6&page=1&qt-news_science_products=7",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-piece-of-used-ochre",
+      "older": 59000,
+      "younger": 53000,
+      "age_type": "approximate",
+      "title": "A piece of used ochre",
+      "place": "Kakadu, Australia",
+      "story": "A piece of ochre bears evidence of use in what is now Kakadu National Park. Its age dates this object, not the first arrival of people in Australia.",
+      "view": [
+        -13,
+        133
+      ],
+      "source_name": "National Museum of Australia",
+      "source_url": "https://www.nma.gov.au/defining-moments/resources/evidence-of-first-peoples",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-pig-and-three-figures",
+      "older": 51200,
+      "younger": 51200,
+      "age_type": "minimum",
+      "title": "A pig and three figures",
+      "place": "Leang Karampuang, Sulawesi",
+      "story": "Three human-like figures appear beside a wild pig. Researchers dated material over the painting, placing a lower limit on the age of the scene.",
+      "view": [
+        -5,
+        119
+      ],
+      "source_name": "Griffith University",
+      "source_url": "https://news.griffith.edu.au/2024/07/04/cave-painting-in-indonesia-is-the-oldest-known-picture-story/",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-face-from-the-cave",
+      "older": 41500,
+      "younger": 39500,
+      "age_type": "approximate",
+      "title": "A face from the cave",
+      "place": "Peștera cu Oase, Romania",
+      "story": "The skull known as Oase 2 belonged to an early European Homo sapiens. Its estimated age spans two millennia. That uncertainty matters when comparing nearby finds.",
+      "view": [
+        45,
+        22
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/oase-2",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-rib-that-began-to-heal",
+      "older": 45000,
+      "younger": 35000,
+      "age_type": "approximate",
+      "title": "A rib that began to heal",
+      "place": "Shanidar Cave, Iraq",
+      "story": "A Neanderthal known as Shanidar 3 had a deep cut on a rib. Partial healing shows that he survived the injury for a time. The wound alone cannot identify who caused it.",
+      "view": [
+        37,
+        44
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/human-fossils/shanidar-3-neanderthal-skeleton",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-figure-between-species",
+      "older": 35000,
+      "younger": 35000,
+      "age_type": "approximate",
+      "title": "A figure between species",
+      "place": "Hohlenstein-Stadel, Germany",
+      "story": "Someone carved a body with both human and feline features from mammoth ivory. The familiar nickname Lion-Man leaves open questions about whom it represents.",
+      "view": [
+        49,
+        10
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/behavior/art-music/figurines/lion-man-figurine",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "music-from-mammoth-ivory",
+      "older": 35000,
+      "younger": 35000,
+      "age_type": "approximate",
+      "title": "Music from mammoth ivory",
+      "place": "Geissenklösterle, Germany",
+      "story": "The maker hollowed out two pieces of ivory and sealed them together. At least three finger holes turned the tube into a flute.",
+      "view": [
+        48,
+        10
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/behavior/art-music/musical-instruments/ancient-flute",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-face-called-cro-magnon",
+      "older": 30000,
+      "younger": 30000,
+      "age_type": "approximate",
+      "title": "A face called Cro-Magnon",
+      "place": "Cro-Magnon, France",
+      "story": "This skull belonged to a man found with other skeletons at a rock shelter. The name Cro-Magnon comes from a fossil site. These people were Homo sapiens.",
+      "view": [
+        45,
+        1
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/cro-magnon-1",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "clothing-made-to-fit",
+      "older": 30000,
+      "younger": 23000,
+      "age_type": "approximate",
+      "title": "Clothing made to fit",
+      "place": "Xiaogushan, China",
+      "story": "Needles made of bone and ivory gave people a way to sew garments close to the body and keep warm.",
+      "view": [
+        41,
+        123
+      ],
+      "source_name": "Smithsonian Human Origins",
+      "source_url": "https://humanorigins.si.edu/evidence/behavior/making-clothing/bone-and-ivory-needles",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "a-wetland-under-white-sand",
+      "older": 23000,
+      "younger": 21000,
+      "age_type": "approximate",
+      "title": "A wetland under white sand",
+      "place": "White Sands, New Mexico",
+      "story": "The National Park Service dates these tracks to a time when Lake Otero supported wetlands. People, mammoths and American lions left impressions in the mud.",
+      "view": [
+        33,
+        -106
+      ],
+      "source_name": "National Park Service",
+      "source_url": "https://www.nps.gov/thingstodo/hiking-the-ice-age-trail.htm",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "when-an-ice-dam-broke",
+      "older": 18000,
+      "younger": 15000,
+      "age_type": "approximate",
+      "title": "When an ice dam broke",
+      "place": "Pacific Northwest",
+      "story": "Ice in northern Idaho held back Lake Missoula. When the dam failed, water surged across Washington and followed the Columbia River toward the Pacific.",
+      "view": [
+        47,
+        -117
+      ],
+      "source_name": "National Park Service",
+      "source_url": "https://www.nps.gov/iafl/index.htm?pubDate=20260801",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    },
+    {
+      "id": "stone-points-and-giant-animals",
+      "older": 13325,
+      "younger": 12975,
+      "age_type": "approximate",
+      "title": "Stone points and giant animals",
+      "place": "Southwestern North America",
+      "story": "Clovis sites in Arizona and New Mexico preserve evidence of people alongside remains of large animals. The interval shown uses calendar years rather than raw radiocarbon ages.",
+      "view": [
+        33,
+        -109
+      ],
+      "source_name": "National Park Service",
+      "source_url": "https://www.nps.gov/subjects/swscience/paleoindian.htm",
+      "accessed": "2026-12-20",
+      "confidence": "unchecked"
+    }
+  ]
+}
