@@ -14,23 +14,30 @@ for (const e of events) {
   assert(!e.view || Math.abs(e.view[0]) <= 90 && Math.abs(e.view[1]) <= 180);
   assert(e.story && e.place && e.title && e.confidence);
 }
+let points, offset=[0,0], rect={width:385,right:420,top:240};
 const nodes = {};
 for (const [, id] of read('index.html').matchAll(/id="(earth[^"]*)"/g)) {
-  nodes[id] = {hidden:true, focus(){}, add(){}, setAttribute(){}};
+  nodes[id] = {hidden:true, focus(){}, options:[], add(o){this.options.push(o);},
+    replaceChildren(){this.options=[];}, style:{setProperty(){}}, setAttribute(){},
+    getBoundingClientRect:()=>rect};
 }
 let tick, year, polygons, labels, url, camera = {lat:10,lng:30,altitude:2};
 const g = {
+  pointsTransitionDuration(){return g;},pointAltitude(){return g;},pointRadius(){return g;},
+  pointColor(fn){assert.match(fn(),/^#[0-9a-f]{6}$/); return g;},
+  pointsData(v){ points=v; return g; },
+  globeOffset(v){if(!v)return offset;offset=v;return g;},
   pointOfView(v){ if (v) camera = v; return camera; },
   polygonsData(v){ polygons = v; return g; },
   htmlElementsData(v){ labels = v; return g; },
 };
 const noop = () => {};
 const context = {
-  g, idx:[{}], siteYear:-123000, window:{earthGlobeReady:true}, URLSearchParams,
+  g, idx:[{}], siteYear:-123000, window:{earthGlobeReady:true,innerWidth:1200,innerHeight:800,addEventListener:noop}, URLSearchParams,
   document:{getElementById:id => nodes[id], addEventListener:noop,
     body:{classList:{add:noop,remove:noop}}},
   location:{search:'',href:'/'}, history:{replaceState(a,b,v){url=v;}},
-  fetch:async () => ({ok:true,json:async()=>data}), Option:class {},
+  fetch:async () => ({ok:true,json:async()=>data}), Option:class {constructor(label,value){this.value=value;}},
   matchMedia:()=>({matches:false}), setInterval:f=>tick=f, clearInterval:()=>tick=null,
   stopPlay:noop, clearTimeout:noop, urlT:null, closePicker:noop, closeCard:noop,
   intro:noop, jump:y=>year=y
@@ -41,6 +48,32 @@ vm.runInNewContext(read('earth-history.js'),context);
   await button('open').onclick();
   assert.equal(url,'?earth=a-lake-in-the-nefud');
   assert(!polygons.length && !labels.length);
+  assert.equal(offset[0],210);
+  assert.equal(button('topic').options.length,5);
+  const visited = new Set();
+  for (const {value} of button('topic').options.slice(1)) {
+    button('topic').value=value;
+    button('topic').onchange();
+    const subset=events.filter(e=>e.topic===value);
+    assert.equal(button('list').options.length,subset.length);
+    assert.equal(button('range').max,subset.length-1);
+    subset.forEach((e,i)=>{
+      if(i) button('next').onclick();
+      assert.equal(url,'?earth='+e.id+'&topic='+value);
+      assert.equal(button('title').textContent,e.title);
+      assert.equal(points.length,e.view?1:0);
+      assert.equal(button('continue').hidden,e!==events.at(-1));
+      visited.add(e.id);
+    });
+    assert(button('next').disabled);
+  }
+  assert.equal(visited.size,events.length);
+  context.window.innerWidth=375;
+  rect={width:360,top:340,right:367};
+  button('topic').value='all';
+  button('topic').onchange();
+  assert.equal(button('title').textContent,events.filter(e=>e.topic==='culture').at(-1).title);
+  assert.equal(offset[1],-230);
   button('prev').onclick();
   button('ice').onclick();
   assert.equal(url,'?earth=a-lake-in-the-nefud');
@@ -58,6 +91,8 @@ vm.runInNewContext(read('earth-history.js'),context);
   assert.equal(tick,null);
   button('back').onclick();
   assert.equal(year,-123000);
+  assert.equal(points.length,0);
+  assert.equal(offset[1],0);
   assert.equal(camera.lat,10);
   await button('open').onclick();
   button('list').selectedIndex=events.length-1;
@@ -65,5 +100,13 @@ vm.runInNewContext(read('earth-history.js'),context);
   assert.equal(button('continue').hidden,false);
   button('continue').onclick();
   assert.equal(year,-10000);
+  context.location.search='?earth='+events[2].id+'&topic=life';
+  vm.runInNewContext(read('earth-history.js'),context);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(button('topic').value,'life');
+  assert.equal(button('title').textContent,events[2].title);
+  button('ice').onclick();
+  assert.equal(button('topic').value,'all');
+  button('back').onclick();
   console.log(events.length+' Earth history stops OK');
 })().catch(err=>{console.error(err);process.exitCode=1});

@@ -94,7 +94,10 @@ body.deep-time :is(#ui,#search,#hint,#card,#legend,#status,#top,#intro,#toast,#m
 #earth header,#earth footer{display:flex;align-items:center;gap:8px;justify-content:space-between}
 #earth button,#earth select{font:600 13px system-ui;color:#f4efe2;border:1px solid #47536a;border-radius:10px;background:#182438;cursor:pointer;padding:9px}
 #earth button:disabled{opacity:.42;cursor:default}
-#earth select{width:100%;margin:12px 0}
+#earth select{box-sizing:border-box;width:100%;margin:6px 0 10px}
+#earth #earth-topic{margin:10px 0 0;color:#9fe1db}
+#earth #earth-where{margin-top:5px}
+#earth #earth-where::before{content:"";display:inline-block;background:var(--region,transparent);border-radius:50%;width:9px;height:9px;margin-right:5px}
 #earth-age{font:24px Georgia,serif;color:#ffda94}
 #earth h2{margin:7px 0 0;font:27px/1.1 Georgia,serif}
 #earth p{margin:8px 0 12px}
@@ -120,13 +123,15 @@ body.deep-time :is(#ui,#search,#hint,#card,#legend,#status,#top,#intro,#toast,#m
 <div id="toast" role="status"></div><div id="globe"></div><div id="card"></div>
 <aside id="earth" hidden aria-label="Earth history">
   <header><button id="earth-back">← Maps</button><strong>Earth history</strong><button id="earth-ice">Ice Age ↓</button></header>
+  <select id="earth-topic" aria-label="Filter stories by topic"></select>
   <select aria-label="Choose a story" id="earth-list"></select>
   <section aria-live="polite" aria-atomic="true">
     <div id="earth-age"></div><small id="earth-place"></small>
     <h2 id="earth-title"></h2><p id="earth-story"></p>
     <small><a id="earth-source" target="_blank" rel="noopener noreferrer"></a> · <span id="earth-check"></span></small>
   </section>
-  <small>Modern geography for orientation. Age estimates may overlap.</small>
+  <small id="earth-where"></small>
+  <small>Age estimates may overlap.</small>
   <button id="earth-continue" hidden>Continue to the 10,000 BCE map →</button>
   <input id="earth-range" aria-label="Earth history stop" type="range" min="0" step="1">
   <footer><button id="earth-prev">← Prev</button><button id="earth-play">Play</button><span id="earth-count"></span><button id="earth-next">Next →</button></footer>

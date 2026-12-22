@@ -13,7 +13,8 @@
       "source_name": "US Geological Survey",
       "source_url": "https://www.usgs.gov/media/images/a-200-kilogram-440-pound-fragment-canyon-diablo-meteorite-was-found-meteor-crater",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "planet"
     },
     {
       "id": "debris-becomes-a-moon",
@@ -27,7 +28,8 @@
       "source_name": "NASA",
       "source_url": "https://science.nasa.gov/moon/formation/",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "planet"
     },
     {
       "id": "mounds-built-by-microbes",
@@ -44,7 +46,8 @@
       "source_name": "National Park Service",
       "source_url": "https://home.nps.gov/glac/learn/nature/fossils.htm",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "life"
     },
     {
       "id": "a-seafloor-caught-in-time",
@@ -61,7 +64,8 @@
       "source_name": "Parks Canada",
       "source_url": "https://parks.canada.ca/culture/spm-whs/sites-canada/sec02r",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "life"
     },
     {
       "id": "life-beyond-shells",
@@ -78,7 +82,8 @@
       "source_name": "Parks Canada",
       "source_url": "https://parks.canada.ca/pn-np/bc/kootenay/gestion-mgmt/plandirecteur-mgmtplan/~/media/91e3caa0e19b40dbb2a56f26b53ba99f.ashx#page=26",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "life"
     },
     {
       "id": "a-fish-with-limb-like-bones",
@@ -95,7 +100,8 @@
       "source_name": "University of Chicago",
       "source_url": "https://news.uchicago.edu/explainer/missing-links-evolution-explained",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "life"
     },
     {
       "id": "two-trails-across-a-dune",
@@ -112,7 +118,8 @@
       "source_name": "National Park Service",
       "source_url": "https://www.nps.gov/grca/learn/news/cliff-collapse-reveals-313-million-year-old-fossil-footprints-in-grand-canyon-national-park.htm",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "life"
     },
     {
       "id": "the-great-dying",
@@ -126,7 +133,8 @@
       "source_name": "National Park Service",
       "source_url": "https://www.nps.gov/dino/learn/nature/climatechange.htm",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "planet"
     },
     {
       "id": "small-beginnings-for-dinosaurs",
@@ -140,7 +148,8 @@
       "source_name": "National Park Service",
       "source_url": "https://www.nps.gov/subjects/fossils/major-groups-of-dinosaurs.htm",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "life"
     },
     {
       "id": "a-forest-in-the-desert",
@@ -157,7 +166,8 @@
       "source_name": "National Park Service",
       "source_url": "https://www.nps.gov/pefo/learn/nature/paleoenviro.htm",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "life"
     },
     {
       "id": "where-dinosaur-bones-collect",
@@ -174,7 +184,8 @@
       "source_name": "National Park Service",
       "source_url": "https://www.nps.gov/dino/learn/nature/morrison-formation.htm",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "life"
     },
     {
       "id": "dinosaurs-on-a-canadian-coast",
@@ -191,7 +202,8 @@
       "source_name": "Parks Canada",
       "source_url": "https://parks.canada.ca/culture/spm-whs/sites-canada/sec02c",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "life"
     },
     {
       "id": "an-impact-recorded-far-away",
@@ -208,7 +220,8 @@
       "source_name": "US Geological Survey",
       "source_url": "https://www.usgs.gov/publications/bolide-impact-effects-west-florida-platform-gulf-mexico-end-cretaceous-and-late-eocene",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "planet"
     },
     {
       "id": "a-lake-high-in-the-rock",
@@ -225,7 +238,8 @@
       "source_name": "National Park Service",
       "source_url": "https://www.nps.gov/fobu/learn/nature/fossils.htm?cmp=17-37-1225",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "life"
     },
     {
       "id": "an-echo-beneath-the-sea",
@@ -242,7 +256,8 @@
       "source_name": "US Geological Survey",
       "source_url": "https://www.usgs.gov/publications/bolide-impact-effects-west-florida-platform-gulf-mexico-end-cretaceous-and-late-eocene",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "planet"
     },
     {
       "id": "a-walk-through-wet-ash",
@@ -259,7 +274,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/behavior/footprints/laetoli-footprint-trails",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     },
     {
       "id": "lucys-two-ways-of-moving",
@@ -276,7 +292,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/al-288-1",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     },
     {
       "id": "shaping-a-handaxe",
@@ -290,7 +307,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/behavior/stone-tools/early-stone-age-tools?correlationId=null",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "fire-leaves-a-trace",
@@ -307,7 +325,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/behavior/hearths-shelters/fire-altered-stone-tools",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "an-unexpected-combination",
@@ -324,7 +343,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     },
     {
       "id": "a-lake-in-the-nefud",
@@ -341,7 +361,8 @@
       "source_name": "Max Planck Society",
       "source_url": "https://www.shh.mpg.de/1863669/ancient-human-footprints-in-saudi-arabia?c=1606725",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     },
     {
       "id": "shells-with-holes",
@@ -358,7 +379,8 @@
       "source_name": "Max Planck Society",
       "source_url": "https://www.eva.mpg.de/press/news/2018/2018-02-22-neanderthals-thought-like-we-do/",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "red-ocher-beside-the-dead",
@@ -375,7 +397,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/behavior/burial/qafzeh-oldest-intentional-burial",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "a-face-with-a-heavy-brow",
@@ -392,7 +415,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/skh%C5%ABl-v",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     },
     {
       "id": "fishing-with-a-barbed-point",
@@ -409,7 +433,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/behavior/getting-food/katanda-bone-harpoon-point",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "shells-travel-inland",
@@ -426,7 +451,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/behavior/art-music/jewelry/ancient-shell-beads",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "a-different-human-on-flores",
@@ -443,7 +469,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-floresiensis",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     },
     {
       "id": "a-pattern-cut-into-ocher",
@@ -460,7 +487,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/behavior/recording-information/blombos-ocher-plaque",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "a-gigantic-eruption",
@@ -477,7 +505,8 @@
       "source_name": "US Geological Survey",
       "source_url": "https://www.usgs.gov/faqs/how-do-giant-eruptions-yellowstone-national-park-region-compare-other-large-historic-eruptions?items_per_page=6&page=1&qt-news_science_products=7",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "planet"
     },
     {
       "id": "a-piece-of-used-ochre",
@@ -494,7 +523,8 @@
       "source_name": "National Museum of Australia",
       "source_url": "https://www.nma.gov.au/defining-moments/resources/evidence-of-first-peoples",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "a-pig-and-three-figures",
@@ -511,7 +541,8 @@
       "source_name": "Griffith University",
       "source_url": "https://news.griffith.edu.au/2024/07/04/cave-painting-in-indonesia-is-the-oldest-known-picture-story/",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "a-face-from-the-cave",
@@ -528,7 +559,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/oase-2",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     },
     {
       "id": "a-rib-that-began-to-heal",
@@ -545,7 +577,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/human-fossils/shanidar-3-neanderthal-skeleton",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     },
     {
       "id": "a-figure-between-species",
@@ -562,7 +595,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/behavior/art-music/figurines/lion-man-figurine",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "music-from-mammoth-ivory",
@@ -579,7 +613,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/behavior/art-music/musical-instruments/ancient-flute",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "a-face-called-cro-magnon",
@@ -596,7 +631,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/cro-magnon-1",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     },
     {
       "id": "clothing-made-to-fit",
@@ -613,7 +649,8 @@
       "source_name": "Smithsonian Human Origins",
       "source_url": "https://humanorigins.si.edu/evidence/behavior/making-clothing/bone-and-ivory-needles",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "culture"
     },
     {
       "id": "a-wetland-under-white-sand",
@@ -630,7 +667,8 @@
       "source_name": "National Park Service",
       "source_url": "https://www.nps.gov/thingstodo/hiking-the-ice-age-trail.htm",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     },
     {
       "id": "when-an-ice-dam-broke",
@@ -647,7 +685,8 @@
       "source_name": "National Park Service",
       "source_url": "https://www.nps.gov/iafl/index.htm?pubDate=20260801",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "planet"
     },
     {
       "id": "stone-points-and-giant-animals",
@@ -664,7 +703,8 @@
       "source_name": "National Park Service",
       "source_url": "https://www.nps.gov/subjects/swscience/paleoindian.htm",
       "accessed": "2026-12-20",
-      "confidence": "unchecked"
+      "confidence": "unchecked",
+      "topic": "people"
     }
   ]
 }
