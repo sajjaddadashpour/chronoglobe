@@ -630,7 +630,8 @@
    "assumed": [
     "Their number and places.",
     "Colours and harness.",
-    "Doves and ducks: the tablets speak of poultry, without naming these birds in what we read."
+    "Doves and ducks: the tablets speak of poultry, without naming these birds in what we read.",
+    "Their calls. A computer makes them, in the manner of the living animals; they are not recordings."
    ],
    "sources": [
     {
@@ -2083,6 +2084,39 @@
    }
   },
   {
+   "id": "voice-hall",
+   "building": "apadana",
+   "name": "Voice in the Apadana: Darius' tablets in Old Persian",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The words are engraved on gold and silver tablets that Darius had buried under this hall. How they sounded is worked out by scholars, and some sounds are still uncertain.",
+   "what": "With the sound on, a voice reads from Darius' foundation tablets (DPh) while you stand in this hall. In English: \"Says Darius the king: This is the kingdom that I hold, from the Scythians who are beyond Sogdia to Kush, from Sind to Sardis, which Ahuramazda, the greatest of gods, bestowed on me. May Ahuramazda protect me and my house.\"",
+   "assumed": [
+    "A computer speaks here, with a free voice made from recordings of a modern Farsi speaker. No person recorded these words.",
+    "The titles of the king at the start are left out.",
+    "Which syllable carried the stress. The script does not show it, so that is our guess.",
+    "The sound written ç. We say it as a kind of s.",
+    "That anyone read the text aloud here. The tablets were buried."
+   ],
+   "sources": [
+    {
+     "id": "livius-dph",
+     "says": "The Old Persian text, a translation, and where the tablets were found."
+    },
+    {
+     "id": "devaan2011",
+     "says": "What sound each sign most likely stood for, and which sounds are uncertain."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
    "id": "voice-gate",
    "building": "gate",
    "name": "Voice at the gate: Xerxes' inscription in Old Persian",
@@ -2122,20 +2156,21 @@
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "Illustration: no everyday conversation in Old Persian has come down to us.",
-   "what": "With the sound on, a murmur of many people in the court. They speak words from the royal inscriptions, because those are almost all the Old Persian that survives.",
+   "what": "With the sound on, many people talk at once in the court and at the foot of the stairs, as in a market. You cannot follow them, and there is nothing to follow: the syllables come from the royal inscriptions, but we shuffled them, so that it has the sound of Old Persian without any meaning.",
    "assumed": [
     "A computer speaks here, with a free voice made from recordings of a modern Farsi speaker. No person recorded these words.",
-    "That a crowd stood here, how large it was, and what it said.",
+    "That a crowd stood here, how large it was, and that it sounded like a market.",
+    "How people spoke in daily life. The melody of the voices is modern Farsi.",
     "That everyone spoke Old Persian. People of many languages came here, and the clerks of Persepolis wrote mostly Elamite, some Aramaic, and Old Persian on one known tablet."
    ],
    "sources": [
     {
      "id": "livius-xpa",
-     "says": "Words of the gate inscription."
+     "says": "Words of the gate inscription, from which the syllables come."
     },
     {
      "id": "ut-oldpersian",
-     "says": "Words of another inscription of Xerxes (XPh), with their meaning."
+     "says": "Words of another inscription of Xerxes (XPh), from which more syllables come."
     },
     {
      "id": "iranica-fortification",
@@ -2620,6 +2655,27 @@
  ],
  "voices": [
   {
+   "file": "voice-hall.mp3",
+   "element": "voice-hall",
+   "at": [
+    6.5,
+    1.75
+   ],
+   "inside": [
+    -23.8,
+    36.8,
+    -28.5,
+    33
+   ],
+   "reach": 32,
+   "volume": 0.6,
+   "pause": 16,
+   "phases": [
+    "complete"
+   ],
+   "text": "Old Persian, from Darius' tablets found under this hall: “This is the kingdom that I hold, from the Scythians beyond Sogdia to Kush, from Sind to Sardis…” A computer voice. The pronunciation is reconstructed."
+  },
+  {
    "file": "voice-gate.mp3",
    "element": "voice-gate",
    "at": [
@@ -2632,17 +2688,29 @@
    "phases": [
     "complete"
    ],
-   "text": "Old Persian, from the inscription on this gate: “A great god is Ahuramazda, who created this earth…” A computer voice. The pronunciation is reconstructed."
+   "text": "Old Persian, from the inscription on this gate: “A great god is Ahuramazda, who created this earth…” A computer voice. The pronunciation is reconstructed.",
+   "inside": [
+    -17.9,
+    6.9,
+    113.1,
+    137.9
+   ]
   },
   {
    "file": "voice-court.mp3",
    "element": "voice-court",
    "at": [
-    -7,
-    90
+    [
+     -7,
+     90
+    ],
+    [
+     -78,
+     134
+    ]
    ],
    "reach": 60,
-   "volume": 0.22,
+   "volume": 0.4,
    "pause": -1.6,
    "phases": [
     "complete"
@@ -3784,6 +3852,13 @@
    "opened": "yes",
    "cite": "Livius, \"XPa\", Achaemenid royal inscriptions",
    "url": "https://livius.org/sources/content/achaemenid-royal-inscriptions/xpa"
+  },
+  {
+   "id": "livius-dph",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Livius, \"DPh\", Achaemenid royal inscriptions",
+   "url": "https://livius.org/sources/content/achaemenid-royal-inscriptions/dph"
   },
   {
    "id": "devaan2011",

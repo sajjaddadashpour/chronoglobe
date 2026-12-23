@@ -123,18 +123,22 @@ function draw(busy = false) { eye = eye === null || Math.abs(me.z - eye) > 2.5 ?
 function frame(t) {
   requestAnimationFrame(frame); const gap = t - last, dt = Math.min(.05, gap / 1000); last = t; if (!phase || document.hidden || window.__hold) return; dirty = false; step(dt); lens(dt); const busy = dirty; if (busy) settle = 0; else settle++;
   if (busy && gap < 400) { slow = slow * .93 + gap * .07; if (slow > 36 && ratio > .55 * top()) { ratio = Math.max(.5 * top(), ratio * .86); slow = 24; size(false); } } // keep walking smooth; full sharpness comes back on standing still
-  else if (settle === 14 && ratio < top()) { ratio = top(); size(false); } draw(busy); hear(dt);
+  else if (settle === 14 && ratio < top()) { ratio = top(); size(false); } draw(busy); hear();
 }
 const top = () => Math.min(devicePixelRatio || 1, touch ? 2 : 2);
 function size(fresh = true) { if (fresh) ratio = top(); view.size(innerWidth, innerHeight, ratio); dirty = true; } addEventListener('resize', () => size());
 
 // ---------- sound ----------
 let ear = null, been = null, since = 0;
-function hear(dt) { // what is near, ten times a second
-  since += dt; if (!ear?.on || since < .1) return; const { nav, hot, walkers } = models[phase.id].userData, box = L => L.reduce((m, q) => { const x = Math.max(q[0] - me.x, 0, me.x - q[1]), y = Math.max(q[2] - me.y, 0, me.y - q[3]), d = Math.hypot(x, y); return d < m[0] ? [d, Math.atan2((q[0] + q[1]) / 2 - me.x, (q[2] + q[3]) / 2 - me.y)] : m; }, [1e9, 0]); let flame = [1e9, 0];
+let clock = 0;
+function hear() { // what is near, ten times a second, by the clock and not by the pictures drawn
+  const t = performance.now() / 1000; since = Math.min(1, since + t - clock); clock = t; if (!ear?.on || since < .1) return; const { nav, hot, walkers } = models[phase.id].userData, box = L => L.reduce((m, q) => { const x = Math.max(q[0] - me.x, 0, me.x - q[1]), y = Math.max(q[2] - me.y, 0, me.y - q[3]), d = Math.hypot(x, y); return d < m[0] ? [d, Math.atan2((q[0] + q[1]) / 2 - me.x, (q[2] + q[3]) / 2 - me.y)] : m; }, [1e9, 0]); let flame = [1e9, 0];
   for (let i = 0; i < hot.length; i += 3) { const x = hot[i] - me.x, y = -hot[i + 2] - me.y, d = Math.hypot(x, y, hot[i + 1] - me.z); if (d < flame[0]) flame = [d, Math.atan2(x, y)]; }
-  const voices = (place.voices || []).filter(v => !v.phases || v.phases.includes(phase.id)).map(v => ({ ...v, file: stamp(base + v.file), d: Math.hypot(v.at[0] - me.x, v.at[1] - me.y), bearing: Math.atan2(v.at[0] - me.x, v.at[1] - me.y) }));
-  const time = performance.now() / 1000 % 3600, walked = been ? Math.min(2, Math.hypot(me.x - been.x, me.y - been.y)) : 0; been = { ...me }; ear.update({ dt: since, time, open: view.open(me.x, me.y, me.z + 2.4), yaw, walked, stone: walk.near(me.x, me.y).floors.some(f => me.x > f.b[0] && me.x < f.b[1] && me.y > f.b[2] && me.y < f.b[3] && Math.abs((f.z ?? me.z) - me.z) < .6), water: box(nav.wet), green: box(nav.lawns), flame, walkers: still ? [] : walkers?.heard(time, me.x, me.y) || [], voices }); since = 0; heard(voices.find(v => v.text && v.d < v.reach * .8)?.text);
+  const ears = models[phase.id].userData.ears ||= { trees: models[phase.id].userData.parts.filter(m => m.userData.material === 'bark' && m.userData.M).flatMap(({ userData: { M, all } }) => Array.from({ length: all }, (_, i) => [M[i * 16 + 12], -M[i * 16 + 14]])), beasts: (models[phase.id].userData.props || []).filter(p => ['camel', 'horse', 'ram', 'bull', 'duck'].includes(p.shape)).flatMap(p => p.at.map(([x, y]) => ({ kind: p.shape, x, y }))) }, from = (x, y) => ({ d: Math.hypot(x - me.x, y - me.y), bearing: Math.atan2(x - me.x, y - me.y) });
+  let tree = [1e9, 0]; for (const [x, y] of ears.trees) if (Math.hypot(x - me.x, y - me.y) < tree[0]) { const t = from(x, y); tree = [t.d, t.bearing]; }
+  const voices = (place.voices || []).filter(v => !v.phases || v.phases.includes(phase.id)).map(v => { // `inside`: heard at one strength within a room, and nowhere else
+    const q = v.inside, spot = q ? { d: me.x > q[0] && me.x < q[1] && me.y > q[2] && me.y < q[3] ? 0 : v.reach * 2, bearing: yaw } : [].concat(Array.isArray(v.at[0]) ? v.at : [v.at]).map(a => from(...a)).sort((a, b) => a.d - b.d)[0]; return { ...v, file: stamp(base + v.file), ...spot }; });
+  const time = performance.now() / 1000 % 3600, walked = been ? Math.min(2, Math.hypot(me.x - been.x, me.y - been.y)) : 0; been = { ...me }; const steps = still ? [] : walkers?.heard(time, me.x, me.y) || []; ear.update({ dt: since, time, open: view.open(me.x, me.y, me.z + 2.4), yaw, walked, stone: walk.near(me.x, me.y).floors.some(f => me.x > f.b[0] && me.x < f.b[1] && me.y > f.b[2] && me.y < f.b[3] && Math.abs((f.z ?? me.z) - me.z) < .6), water: box(nav.wet), trees: tree, flame, walkers: steps, beasts: [...ears.beasts.map(b => ({ kind: b.kind, ...from(b.x, b.y) })), ...steps.filter(w => w.hoof)], voices }); since = 0; heard(voices.find(v => v.text && v.d < v.reach * .8)?.text);
 }
 const heard = (t = '') => { if ($('heard').textContent === t) return; $('heard').textContent = t; $('heard').hidden = !t; }; // what a recorded voice says, and what made it
 $('ear').onclick = () => { try { ear ||= new Sound(); } catch { $('ear').textContent = 'No sound here'; $('ear').disabled = true; return; } ear.set(!ear.on); if (!ear.on) heard(); for (const k of ['ear', 'hark']) $(k).setAttribute('aria-pressed', ear.on); $('ear').textContent = ear.on ? 'Sound on' : 'Sound off'; $('hark').textContent = ear.on ? 'Turn sound off' : 'Turn sound on'; };
