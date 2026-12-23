@@ -1,9 +1,10 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/persepolis/place.json": "959c0c3b44d5c27d8a92f16e14f983b6901a067d34165926da41a090cc26c58d",
-  "tools/places/lib.mjs": "16b59e4aea7f003c2e091bfdfc6ba82ab60de19f68209508814d1b100e53f42f",
-  "tools/places/persepolis/model.mjs": "27c0b7166462995327636e38cab6b76555657d094da8c9333e25931077a1d134",
+  "public/places/persepolis/place.json": "5c5cba0bffb992a48ea4217d121bc50ca552d8d632c41ad44a333c59b2d1f4b3",
+  "tools/places/lib.mjs": "6e3c996342bb4447c46f19958840d47658b2e9571111227fc0a1f2bb52d6a5e8",
+  "tools/places/persepolis/model.mjs": "2640ba1dcfd70e1b24301a12cd6fb6c2e179766ce544936b9d8abbbd018e8f6a",
+  "tools/places/persepolis/garden.mjs": "9b4ffb8a6b3744016ebbde49599d5e63ffde57f9e7e1ac9d9590ae51bf84acea",
   "tools/places/persepolis/terrain.json": "a6658b2f601c1d6275bdf6eb9c6c75c8143b1393a6b9aba162b09f33a5c5e42b",
   "public/places/persepolis/reliefs.json": "efe1e3efa664f0a81ef937b7196afe7766587d9160eee54c098697009e733073"
  },
@@ -13,11 +14,11 @@
     "ground",
     "plants"
    ],
-   "triangles": 478220,
-   "bytes": 772568,
+   "triangles": 399184,
+   "bytes": 768724,
    "files": {
-    "model-before.glb": "ee4cb8e9314289200e02fbc0e2d2e6c08cd9a923afe07395d824e440c09869fe",
-    "walk-before.json": "1191d595bcdde845043b4eed37c5647a1d693c29ccc18f09e4084cb7a5ccb6b6"
+    "model-before.glb": "a5e9f11a73420cf669e1c8b0e53ea1f5be3d9fdc988eff61b130d4c749c9a058",
+    "walk-before.json": "f4f04ceff157de56e39eb33d192f0ea414758e015f2cdb824e65e8d3ac495dea"
    }
   },
   "building": {
@@ -25,6 +26,9 @@
     "apadana-columns",
     "apadana-podium",
     "apadana-walls",
+    "canal",
+    "cistern",
+    "garden-plain",
     "ground",
     "people",
     "plants",
@@ -39,15 +43,16 @@
     "treasury",
     "tripylon-base"
    ],
-   "triangles": 1768444,
-   "bytes": 3526096,
+   "triangles": 5690986,
+   "bytes": 5034152,
    "files": {
-    "model-building.glb": "3262050a6c05598fbbdfa2b4068b795fdc260db21e04eedac532fbe11b57e830",
-    "walk-building.json": "30e123b0ce6878e63852ee96cbc4644ee9c6268cfc6280e11de4da85bfb43af4"
+    "model-building.glb": "2d85603ba538fa474ab6feff066800109ea5ff6e7585f5e7edcdcf3433130f86",
+    "walk-building.json": "b792982373b2b7e34cb8ae563e6713702394c0aae06c121385badd2dc91024a9"
    }
   },
   "complete": {
    "elements": [
+    "animals",
     "apadana-capitals",
     "apadana-columns",
     "apadana-doors",
@@ -58,8 +63,15 @@
     "apadana-walls",
     "army-street",
     "battlement",
+    "canal",
+    "cistern",
+    "court-trees",
     "east-wall",
     "furnishings",
+    "garden-harem",
+    "garden-palace",
+    "garden-plain",
+    "garden-south",
     "gate-columns",
     "gate-doors",
     "gate-roof",
@@ -94,11 +106,11 @@
     "tripylon-frames",
     "tripylon-walls"
    ],
-   "triangles": 6145646,
-   "bytes": 10226784,
+   "triangles": 11402996,
+   "bytes": 11910844,
    "files": {
-    "model-complete.glb": "a61349dcf9249d98f4191130449e9d7664a7ac07c7d003c3974665b5dcdd68fa",
-    "walk-complete.json": "26d2c48ea2d5063de91ef0d006f91c6d603f96c53caa0f55722596822560ce00"
+    "model-complete.glb": "55066846874fbf9f76286a39f32fde611b979c74dcb0b91921589e82eba62ccd",
+    "walk-complete.json": "d04685d211b33541447e864533ddfd3dc4e1bf16bf1766e6935c8efe04d82e93"
    }
   },
   "burned": {
@@ -110,8 +122,11 @@
     "apadana-walls",
     "army-street",
     "ash",
+    "canal",
+    "cistern",
     "court-rooms",
     "east-wall",
+    "garden-plain",
     "gate-columns",
     "gate-doors",
     "gate-tank",
@@ -139,11 +154,11 @@
     "tripylon-walls",
     "unfinished-gate"
    ],
-   "triangles": 2674972,
-   "bytes": 6549724,
+   "triangles": 6597514,
+   "bytes": 8048528,
    "files": {
-    "model-burned.glb": "79f2a03a3c5eb971ad4cefa05cc3da72fa0197e2b33bff45fde20883b4478386",
-    "walk-burned.json": "3c0a74c7bfd115a913e21a91e8a112633bfb3cd98302920d25cace5dcd26352d"
+    "model-burned.glb": "0de650a7dce20a3ede8bed699eae2bb44603a9180c1b57e03d5918c464bd92b4",
+    "walk-burned.json": "ef1af81ebbfa4f0b4aa1903c9556d6f88ee8148a74abb6a86e79f1a41c6bd037"
    }
   }
  }

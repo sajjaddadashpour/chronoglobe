@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The statues and animal capitals of the Persepolis model, sculpted in code.
+"""The statues, animal capitals and animals of the Persepolis model, sculpted in code.
 
     python3 -m pip install numpy scikit-image fast-simplification embreex
     python3 tools/places/persepolis/sculptures.py [name ...]     # writes public/places/persepolis/sculptures.glb
@@ -276,6 +276,121 @@ def mastiff(G):
     return [(trunk, STONE, .05), (leg, STONE, .04), (hind, STONE, .04), (neck, STONE, .05), (head, STONE, .03), (ear, STONE, .015), (tail, STONE, .02), (collar, GOLD, .005)]
 
 
+# ---------- animals led and kept: horse, two-humped camel, humped bull, ram, duck, dove ----------
+BAY, DUN, SAND, RUST, WOOL, FACE, GREY, SLATE, HOOF, LEATHER = (122, 74, 44), (166, 126, 84), (178, 138, 92), (138, 84, 52), (206, 190, 160), (92, 70, 54), (128, 122, 116), (92, 100, 116), (48, 42, 38), (112, 44, 36)
+
+
+def four(M, fore, hind, y, r):
+    """Fore and hind legs: x of shoulder and hip, height of the belly line, and thickness."""
+    (xs, zs), (xh, zh) = fore, hind
+    a = chain(M, [(xs, y, zs, r * 2.0), (xs + .02, y, zs * .56, r * 1.0), (xs + .02, y, zs * .50, r * 1.08), (xs, y, zs * .17, r * .62), (xs + .02, y, zs * .11, r * .8), (xs + .06, y, .05, r * .72)], k=.04)
+    b = chain(M, [(xh, y, zh, r * 2.7), (xh + .08, y, zh * .68, r * 1.7), (xh - .13, y, zh * .47, r * .95), (xh - .10, y, zh * .17, r * .66), (xh - .06, y, zh * .11, r * .84), (xh - .02, y, .05, r * .74)], k=.05)
+    hoof = np.minimum(turned(moved(M, (xs + .07, y, 0)), [(0, r * 1.25), (.09, r * .95)]), turned(moved(M, (xh - .01, y, 0)), [(0, r * 1.25), (.09, r * .95)]))
+    return a, b, hoof
+
+
+def shorter(G, k):  # the same animal, k times as long
+    g = moved(G)
+    g.x = g.x / k
+    return g
+
+
+def horse(G):
+    G = shorter(G, .9)
+    M = mirror(G)
+    trunk = join(egg(G, (.38, 0, 1.12), (.42, .27, .36)), egg(G, (-.12, 0, 1.12), (.62, .29, .33)), .12)
+    trunk = join(trunk, egg(G, (-.56, 0, 1.18), (.40, .29, .34)), .12)
+    a, b, hoof = four(M, (.46, .98), (-.62, 1.05), .16, .062)
+    neck = chain(G, [(.5, 0, 1.24, .25), (.78, 0, 1.56, .175), (.95, 0, 1.80, .125)], .62, k=.08)
+    head = chain(G, [(.94, 0, 1.84, .135), (1.12, 0, 1.70, .118), (1.36, 0, 1.47, .072)], .74, k=.05)
+    head = join(head, egg(G, (1.40, 0, 1.45), (.075, .062, .07)), .03)
+    ear = egg(moved(M, (.93, .065, 2.0), pitch=20), (0, 0, 0), (.028, .022, .085))
+    eye = egg(M, (1.09, .088, 1.79), (.026, .014, .02))
+    mane = chain(G, [(.44, 0, 1.50, .05), (.66, 0, 1.74, .055), (.86, 0, 1.97, .05), (1.02, 0, 1.96, .035)], .5) - .012 * ridges(G.x + G.z, .05)
+    tail = chain(G, [(-.92, 0, 1.36, .05), (-1.06, 0, 1.18, .07), (-1.10, 0, .85, .085), (-1.07, 0, .52, .04)]) - .008 * ridges(G.y + G.x * .3, .03)
+    band = lambda d, c, n, w: np.maximum(np.abs(d) - .012, np.abs((G.x - c[0]) * n[0] + (G.z - c[1]) * n[1]) - w)
+    strap = np.minimum(band(head, (1.26, 1.57), (.76, -.65), .014), band(head, (1.04, 1.77), (.76, -.65), .014))
+    chest = band(join(trunk, neck, .1), (.62, 1.22), (.85, -.52), .03)
+    cloth = np.maximum(np.maximum(np.abs(trunk) - .016, np.abs(G.x + .1) - .30), .98 - G.z)
+    fringe = np.maximum(cloth, G.z - 1.03)
+    return [(trunk, BAY, .06), (a, BAY, .07), (b, BAY, .09), (hoof, HOOF, .015), (neck, BAY, .12), (head, BAY, .05), (ear, BAY, .02), (eye, BLACK, .004), (mane, BLACK, .01), (tail, BLACK, .03), (strap, GOLD, .003), (chest, RED, .004), (cloth, RED, .004), (fringe, BLUE, .003, -.002)]
+
+
+def camel(G):
+    M = mirror(G)
+    trunk = join(egg(G, (.35, 0, 1.42), (.55, .34, .42)), egg(G, (-.45, 0, 1.44), (.62, .34, .38)), .16)
+    hump = join(egg(moved(G, (.30, 0, 1.92), pitch=-8), (0, 0, 0), (.24, .17, .33)), egg(moved(G, (-.48, 0, 1.92), pitch=8), (0, 0, 0), (.25, .17, .32)), .04) - .012 * ridges(G.x + G.y, .05)
+    a, b, hoof = four(M, (.62, 1.28), (-.82, 1.32), .17, .072)
+    neck = chain(G, [(.72, 0, 1.45, .24), (1.02, 0, 1.22, .17), (1.32, 0, 1.36, .13), (1.48, 0, 1.75, .115), (1.55, 0, 2.05, .10)], .8, k=.08)
+    head = chain(G, [(1.52, 0, 2.13, .115), (1.70, 0, 2.13, .10), (1.92, 0, 2.03, .07)], .8, k=.05)
+    ear = egg(M, (1.47, .09, 2.22), (.03, .022, .05))
+    eye = egg(M, (1.68, .078, 2.17), (.024, .014, .018))
+    wool = chain(G, [(.86, 0, 1.12, .11), (1.10, 0, 1.03, .10), (1.36, 0, 1.18, .08), (1.44, 0, 1.45, .06)], .7) - .016 * ridges(G.x * 1.3 + G.y, .05)
+    tail = chain(G, [(-1.02, 0, 1.5, .045), (-1.12, 0, 1.2, .035), (-1.1, 0, .9, .05)])
+    rope = np.maximum(np.abs(head) - .012, np.abs((G.x - 1.78) * .95 - (G.z - 2.1) * .3) - .014)
+    cloth = np.maximum(np.maximum(np.abs(join(trunk, hump, .08)) - .02, np.abs(G.x + .09) - .17), 1.36 - G.z)
+    return [(trunk, SAND, .06), (hump, RUST, .10), (a, SAND, .08), (b, SAND, .10), (hoof, HOOF, .02), (neck, SAND, .12), (head, SAND, .05), (ear, SAND, .02), (eye, BLACK, .004), (wool, RUST, .04), (tail, RUST, .03), (rope, RED, .003), (cloth, BLUE, .004)]
+
+
+def humped_bull(G):
+    G = shorter(G, .94)
+    M = mirror(G)
+    trunk = join(egg(G, (.34, 0, 1.0), (.48, .32, .40)), egg(G, (-.22, 0, 1.0), (.68, .32, .37)), .14)
+    trunk = join(trunk, egg(G, (-.66, 0, 1.06), (.36, .29, .34)), .12)
+    hump = egg(moved(G, (.36, 0, 1.46), pitch=-10), (0, 0, 0), (.21, .13, .20))
+    a, b, hoof = four(M, (.46, .86), (-.70, .94), .17, .07)
+    neck = chain(G, [(.56, 0, 1.16, .27), (.86, 0, 1.28, .19), (1.0, 0, 1.36, .16)], .7, k=.08)
+    lap = chain(G, [(.62, 0, .78, .13), (.82, 0, .82, .11), (1.0, 0, 1.06, .07)], .32)
+    head = chain(G, [(1.0, 0, 1.40, .15), (1.16, 0, 1.24, .125), (1.32, 0, 1.06, .085)], .8, k=.05)
+    muzzle = egg(G, (1.35, 0, 1.04), (.075, .08, .065))
+    horn = chain(M, [(1.0, .09, 1.52, .042), (1.0, .22, 1.60, .036), (1.05, .28, 1.74, .026), (1.09, .26, 1.86, .010)])
+    ear = egg(moved(M, (.98, .20, 1.44), roll=-20), (0, 0, 0), (.04, .10, .035))
+    eye = egg(M, (1.13, .108, 1.35), (.026, .014, .02))
+    tail = chain(G, [(-1.0, 0, 1.26, .035), (-1.08, 0, .95, .026), (-1.06, 0, .55, .05), (-1.06, 0, .42, .02)])
+    rope = np.maximum(np.abs(head) - .013, np.abs((G.x - 1.22) * .75 - (G.z - 1.18) * .66) - .013)
+    return [(trunk, GREY, .06), (hump, GREY, .08), (a, GREY, .08), (b, GREY, .10), (hoof, HOOF, .02), (neck, GREY, .12), (lap, GREY, .08), (head, GREY, .06), (muzzle, HOOF, .02), (horn, HOOF, .012), (ear, GREY, .02), (eye, BLACK, .004), (tail, HOOF, .02), (rope, RED, .003)]
+
+
+def ram(G):
+    M = mirror(G)
+    trunk = join(egg(G, (.18, 0, .60), (.32, .22, .25)), egg(G, (-.20, 0, .60), (.36, .23, .25)), .1)
+    trunk = trunk - .016 * curls(G.x + G.y * .6, G.z + G.y * .3, .07)
+    a, b, hoof = four(M, (.24, .46), (-.32, .50), .11, .034)
+    neck = chain(G, [(.32, 0, .70, .16), (.46, 0, .86, .115)], .85) - .012 * curls(G.x, G.z, .06)
+    head = chain(G, [(.48, 0, .93, .085), (.60, 0, .86, .07), (.69, 0, .78, .045)], .8, k=.03)
+    t = np.linspace(0, 1, 11)
+    horn = chain(M, [(.44 - .10 * np.sin(q * 5.0) - .02, .07 + .10 * q, .95 + .085 * np.cos(q * 5.0) - .045, .034 * (1 - .75 * q) + .004) for q in t])
+    ear = egg(moved(M, (.45, .11, .88), roll=-30), (0, 0, 0), (.022, .05, .016))
+    eye = egg(M, (.575, .058, .905), (.014, .008, .011))
+    tail = chain(G, [(-.52, 0, .66, .06), (-.58, 0, .50, .07), (-.58, 0, .34, .04)]) - .008 * curls(G.y, G.z, .05)
+    return [(trunk, WOOL, .03), (a, FACE, .04), (b, FACE, .04), (hoof, HOOF, .008), (neck, WOOL, .06), (head, FACE, .025), (horn, DUN, .006), (ear, FACE, .01), (eye, BLACK, .003), (tail, WOOL, .03)]
+
+
+def duck(G):  # a mallard drake, afloat: its foot is the water line
+    M = mirror(G)
+    body = join(egg(G, (0, 0, .045), (.20, .095, .085)), egg(G, (.10, 0, .05), (.11, .085, .08)), .03)
+    wing = egg(moved(M, (-.04, .062, .075), pitch=-6), (0, 0, 0), (.155, .04, .058)) - .002 * ridges(G.x + G.z, .022)
+    tail = egg(moved(G, (-.21, 0, .085), pitch=-24), (0, 0, 0), (.07, .045, .014))
+    neck = chain(G, [(.14, 0, .07, .04), (.165, 0, .15, .027), (.175, 0, .19, .03)])
+    head = egg(G, (.19, 0, .205), (.046, .035, .036))
+    bill = egg(G, (.25, 0, .195), (.034, .017, .009))
+    ring = np.maximum(np.abs(neck) - .003, np.abs(G.z - .135) - .006)
+    return [(body, GREY, .01), (wing, FACE, .008), (tail, BLACK, .01), (neck, (38, 74, 52), .02), (head, (38, 74, 52), .012), (bill, (196, 164, 52), .004), (ring, WHITE, .001), (egg(M, (.21, .031, .213), (.005, .004, .005)), BLACK, .001)]
+
+
+def dove(G):  # rock dove, standing
+    M = mirror(G)
+    body = join(egg(moved(G, (0, 0, .105), pitch=18), (0, 0, 0), (.105, .052, .055)), egg(G, (.055, 0, .125), (.048, .046, .05)), .02)
+    wing = egg(moved(M, (-.03, .04, .108), pitch=16), (0, 0, 0), (.10, .018, .036))
+    tail = egg(moved(G, (-.13, 0, .065), pitch=18), (0, 0, 0), (.065, .026, .007))
+    neck = chain(G, [(.07, 0, .14, .032), (.088, 0, .18, .022)])
+    head = egg(G, (.096, 0, .197), (.025, .019, .020))
+    bill = egg(G, (.125, 0, .192), (.013, .005, .005))
+    leg = chain(M, [(.0, .02, .07, .007), (.005, .02, .006, .004), (.03, .02, .004, .003)])
+    bar = np.maximum(np.abs(wing) - .001, np.abs(G.x + .075 + .3 * (G.z - .1)) - .006)
+    return [(body, SLATE, .01), (wing, GREY, .006), (tail, SLATE, .01), (neck, (72, 112, 98), .012), (head, SLATE, .008), (bill, HOOF, .002), (leg, (178, 78, 70), .003), (bar, BLACK, .001)]
+
+
 # name: parts, low corner, high corner, voxel, triangles (near, far)
 SHAPES = {
     'guardian_bull': (guardian_bull, (-4.0, -1.05, -.05), (1.6, 1.05, 5.2), .017, (78000, 6500)),
@@ -284,6 +399,12 @@ SHAPES = {
     'cap_man': (cap_man, (-1.95, -.75, -.03), (1.95, .75, 2.2), .015, (18000, 1700)),
     'cap_lion': (cap_lion, (-2.05, -.75, -.03), (2.05, .75, 2.12), .015, (15000, 1500)),
     'mastiff': (mastiff, (-.85, -.4, -.02), (.65, .4, 1.42), .01, (12000, 900)),
+    'horse': (horse, (-1.25, -.4, -.01), (1.55, .4, 2.15), .009, (9000, 700)),
+    'camel': (camel, (-1.3, -.45, -.01), (2.05, .45, 2.35), .010, (9000, 700)),
+    'bull': (humped_bull, (-1.2, -.45, -.01), (1.5, .45, 1.95), .009, (9000, 700)),
+    'ram': (ram, (-.7, -.33, -.01), (.8, .33, 1.15), .006, (7000, 450)),
+    'duck': (duck, (-.3, -.14, -.05), (.31, .14, .27), .0028, (2200, 160)),
+    'dove': (dove, (-.22, -.09, -.004), (.16, .09, .24), .0019, (1600, 120)),
 }
 
 

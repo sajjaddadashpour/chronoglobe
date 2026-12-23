@@ -367,11 +367,11 @@
   {
    "id": "plants",
    "building": "site",
-   "name": "Trees, scrub and orchards",
+   "name": "Trees along the avenue, and scrub",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "Illustration: the kinds of plants are known, their places are not.",
-   "what": "Planted cypresses and orchards near the terrace, thin scrub on the hill and dry grass on the plain.",
+   "what": "Cypress, pine and plane along the way to the stairs, and thin pistachio and almond scrub on the hill.",
    "assumed": [
     "Where every tree stands. No garden has been found at these exact places.",
     "Size and shape of the trees."
@@ -379,11 +379,7 @@
    "sources": [
     {
      "id": "pollen2020",
-     "says": "Lake pollen from the region: scattered pistachio and almond scrub with some oak, wormwood steppe, and planted trees in the Achaemenid period."
-    },
-    {
-     "id": "achaemenica-garden",
-     "says": "A tablet from the Persepolis archive counts seedlings for the royal gardens: 114 apple, 22 mulberry, 54 olive, 80 date and 57 pear."
+     "says": "Lake pollen from the region: scattered pistachio and almond scrub with some oak, wormwood steppe, and planted trees in the Achaemenid period. Cypress and plane pollen rise in that time."
     }
    ],
    "phases": {
@@ -391,6 +387,266 @@
     "building": "standing",
     "complete": "standing",
     "burned": "standing"
+   }
+  },
+  {
+   "id": "garden-palace",
+   "building": "tachara",
+   "name": "Palace garden",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the excavator was sure that the terrace had gardens, but no bed has been found at this spot.",
+   "what": "An open court between three palaces, planted as a garden: two beds framed by a stone water channel, with a lotus pool in the middle.",
+   "assumed": [
+    "That this court was a garden in the 400s BCE. Palace G was built here later.",
+    "The plan of the beds and the channel, taken from Pasargadae.",
+    "Which plants stand where, and that it is early summer. Nobody knows which flowers grew here.",
+    "How the water reached it."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "Schmidt, who dug here, wrote that workmen must have looked after \"the gardens which undoubtedly existed at all feasible spots on the Terrace and in the vicinity\" (p. 42)."
+    },
+    {
+     "id": "met-pasargadae",
+     "says": "Measured model for the water: the garden of Pasargadae had limestone channels 25 cm wide with a square basin every 13 to 14 m."
+    },
+    {
+     "id": "plants2023",
+     "says": "Carvings at Persepolis show lotus, date palm and pine, and rosettes; pollen near Persepolis supports pomegranate growing."
+    },
+    {
+     "id": "livius",
+     "says": "Dates Palace G after the 400s BCE, so this court was open."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "garden-harem",
+   "building": "harem",
+   "name": "Garden courts by the Harem",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the plan leaves open whether these were plain courtyards or gardens.",
+   "what": "Shaded courts between the Harem and the terrace wall, with plane trees, pomegranates, date palms and a channel.",
+   "assumed": [
+    "That the courts were planted.",
+    "The beds, the channel and every plant."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "The west wing of the Harem had two exits \"to courtyards or gardens confined by the Terrace fortification and the walls of the Harem\" (p. 255)."
+    },
+    {
+     "id": "met-pasargadae",
+     "says": "Measured model for the water: the garden of Pasargadae had limestone channels 25 cm wide with a square basin every 13 to 14 m."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "court-trees",
+   "building": "site",
+   "name": "Trees in the north court",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: no tree pit has been recorded here.",
+   "what": "Cypress, pine and date palm in stone-edged pits along the walls of the great court. The carved stairways show the same trees standing between the visitors.",
+   "assumed": [
+    "That trees stood in this court, their number and their places.",
+    "The stone edges."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "Schmidt, who dug here, wrote that workmen must have looked after \"the gardens which undoubtedly existed at all feasible spots on the Terrace and in the vicinity\" (p. 42). Cypress trees divide the groups on the Apadana stairways (pp. 83-84)."
+    },
+    {
+     "id": "iranica",
+     "says": "Rows of cypress and palm trees are carved on the Apadana stairway."
+    },
+    {
+     "id": "plants2023",
+     "says": "Identifies pine and date palm among the carvings."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "garden-plain",
+   "building": "site",
+   "name": "Gardens and orchards on the plain",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "A magnetic survey found a grid of ditches here. That they watered gardens is the surveyors' reading.",
+   "what": "Large plots parted by water ditches: fruit orchards, vines, pomegranates, date palms and groves. The grid runs along the lines of the terrace.",
+   "assumed": [
+    "Where each ditch runs. The survey gives the kind of grid, the direction and plots from half a hectare to several hectares; we drew our own lines.",
+    "What grew in each plot, and that it is early summer.",
+    "The width and depth of the ditches.",
+    "That the grid was in use in every year shown."
+   ],
+   "sources": [
+    {
+     "id": "boucharlat2012",
+     "says": "West and north-west of the terrace the ground holds a coherent grid of straight ditches, double from north to south and single from east to west, parallel to the terrace. The plots must have been used as gardens or orchards, or have held light buildings."
+    },
+    {
+     "id": "garrison2017",
+     "says": "Small groups of buildings and open parks or gardens stretched 4 to 5 km to the west; nothing seems to have been built in the first 100 m (p. 26)."
+    },
+    {
+     "id": "achaemenica-garden",
+     "says": "A tablet from the Persepolis archive counts seedlings for the royal gardens: 114 apple, 22 mulberry, 54 olive, 80 date and 57 pear."
+    },
+    {
+     "id": "iranica-tablets",
+     "says": "The tablets name \"paradises\", walled plantations with fruit orchards and stores."
+    },
+    {
+     "id": "pollen2020",
+     "says": "Pomegranate, vine, plane and cypress pollen in the Achaemenid period."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "garden-south",
+   "building": "site",
+   "name": "Pool garden south of the terrace",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Proposed by a specialist for this ground. We know of the proposal only through a later book.",
+   "what": "A large pool with trees around it, between the foot of the terrace and the great houses to the south.",
+   "assumed": [
+    "The size and place of the pool.",
+    "Every tree and flower."
+   ],
+   "sources": [
+    {
+     "id": "garrison2017",
+     "says": "\"A garden area with a large pool, as well as a moat, has been postulated\" between the foot of the terrace and the houses to the south, citing Mousavi 1992 (p. 27)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "canal",
+   "building": "site",
+   "name": "Canal along the hill",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Parts of the canal survive. Its date, its spring and where it ended are not settled.",
+   "what": "A narrow canal, partly cut in the rock and partly built, that brought water along the foot of the hill from the north. Here it feeds the ditches of the gardens.",
+   "assumed": [
+    "Its exact line, which we drew along one level of the ground.",
+    "That it ended in the garden ditches.",
+    "The height of its sides."
+   ],
+   "sources": [
+    {
+     "id": "boucharlat2012",
+     "says": "The canal ran from Estakhr along the foot of the hill, about 50 cm wide or more, falling 2 in 1000. 800 m north of the terrace it lay too low to water the terrace itself."
+    },
+    {
+     "id": "iranica",
+     "says": "Canals cut in the hill brought drinking water from a spring some miles to the north-west."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "cistern",
+   "building": "site",
+   "name": "Rock-cut cistern",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A square shaft 4.15 m wide, cut into the hill above the terrace to catch the winter rain. The excavators dug 24 m down and did not reach the bottom.",
+   "assumed": [
+    "How the planks lay. The cuts for their beams survive.",
+    "That it was ready by 500 BCE: Schmidt dates it only as early, presumably, as Darius I."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "The cistern, its low wall and the cuttings for a cover (p. 212, figs. 21 and 89)."
+    },
+    {
+     "id": "iranica",
+     "says": "A well 26 m deep in the hill, perhaps to keep water for the summer."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "animals",
+   "building": "site",
+   "name": "Animals and birds",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: these animals belong to the place, but these scenes are ours.",
+   "what": "Horses, camels, a humped bull and rams brought by visitors, as on the Apadana stairway, with ducks on the pools and doves in the courts.",
+   "assumed": [
+    "Their number and places.",
+    "Colours and harness.",
+    "Doves and ducks: the tablets speak of poultry, without naming these birds in what we read."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "The groups on the Apadana stairway lead horses, camels, bulls and rams (pp. 85-90)."
+    },
+    {
+     "id": "iranica-tablets",
+     "says": "The archive records sheep and goats, cattle, horses and poultry, and feed for them."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
    }
   },
   {
@@ -1843,10 +2099,54 @@
    "sources": [
     "livius"
    ]
+  },
+  {
+   "name": "Rock-cut drains under the floors",
+   "why": "Tunnels up to 2 m high carry the winter rain away beneath the palaces. They still work, but they lie out of sight.",
+   "sources": [
+    "schmidt1953",
+    "iranica"
+   ]
+  },
+  {
+   "name": "Qanats",
+   "why": "Underground channels that lead water from the hills are one of ancient Iran's great works, and Polybius tells how the Persian kings rewarded those who dug them. Where they began is debated, and none is proven at Persepolis.",
+   "sources": [
+    "charbonnier-qanat",
+    "polybius"
+   ]
   }
  ],
  "path": {
   "complete": [
+   {
+    "title": "Water and gardens",
+    "at": [
+     -250,
+     143.2
+    ],
+    "look": [
+     -100,
+     156,
+     -9
+    ],
+    "via": [
+     [
+      -96,
+      125.5
+     ],
+     [
+      -244.5,
+      125.5
+     ]
+    ],
+    "text": "Ditches parted this plain into orchards and gardens, and a canal brought water along the foot of the hill. The plots follow a magnetic survey; the plants are our guess.",
+    "elements": [
+     "garden-plain",
+     "canal",
+     "plants"
+    ]
+   },
    {
     "title": "The great stairway",
     "at": [
@@ -1858,7 +2158,12 @@
      125.5,
      2
     ],
-    "via": [],
+    "via": [
+     [
+      -244.5,
+      125.5
+     ]
+    ],
     "text": "Two mirrored flights climb about 12 m from the plain. The steps are only 10 cm high, so a crowd in long robes could climb them slowly.",
     "elements": [
      "grand-stair",
@@ -2155,6 +2460,37 @@
     ]
    },
    {
+    "title": "The palace garden",
+    "at": [
+     28,
+     -83.9
+    ],
+    "look": [
+     28,
+     -66,
+     3.4
+    ],
+    "via": [
+     [
+      81.2,
+      -79.8
+     ],
+     [
+      73.4,
+      -87
+     ],
+     [
+      28,
+      -87
+     ]
+    ],
+    "text": "The excavator was sure the terrace had gardens. This one is our guess, laid out like the royal garden at Pasargadae, with plants from the carvings and the garden tablet.",
+    "elements": [
+     "garden-palace",
+     "animals"
+    ]
+   },
+   {
     "title": "Palace of Darius",
     "at": [
      -20.8,
@@ -2167,12 +2503,8 @@
     ],
     "via": [
      [
-      81.2,
-      -79.8
-     ],
-     [
-      73.4,
-      -87
+      28,
+      -88
      ],
      [
       -14.2,
@@ -2264,9 +2596,9 @@
      -171.6
     ],
     "look": [
-     70,
-     -235,
-     5
+     42,
+     -232,
+     3.5
     ],
     "via": [
      [
@@ -2286,10 +2618,11 @@
       -171.4
      ]
     ],
-    "text": "From here you look over the roofs of the long rows of apartments. Two walled stairs lead down to them.",
+    "text": "From here you look over the roofs of the long rows of apartments, to the trees of a court that may have been a garden. Two walled stairs lead down to them.",
     "elements": [
      "hadish-platform",
-     "harem-west"
+     "harem-west",
+     "garden-harem"
     ]
    },
    {
@@ -2883,6 +3216,59 @@
    "cite": "Heracleides of Cumae, Persian Matters, in Athenaeus 12.514, translated by Philip Harland",
    "url": "https://www.philipharland.com/Blog/2024/03/persians-and-medes-klearchos-of-soloi-herakleides-of-kyme-athenaios-and-others-on-royal-banquets-fourth-century-bce-and-on/",
    "note": "A Greek account of the Persian court in the 300s BCE. It does not name Persepolis."
+  },
+  {
+   "id": "garrison2017",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Mark B. Garrison, The Ritual Landscape at Persepolis: Glyptic Imagery from the Persepolis Fortification and Treasury Archives, SAOC 72, 2017",
+   "url": "https://isac-assets.s3.amazonaws.com/isac-publications/saoc72.pdf",
+   "note": "The pages on the surroundings of the terrace were read (pp. 26-27)."
+  },
+  {
+   "id": "boucharlat2012",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "R. Boucharlat, T. De Schacht and S. Gondet, \"Surface Reconnaissance in the Persepolis Plain (2005-2008): New Data on the City Organisation and Landscape Management\"",
+   "url": "https://www.academia.edu/3283540/Surface_Reconnaissance_in_the_Persepolis_Plain_2005_2008_New_Data_on_the_City_Organisation_and_Landscape_Management",
+   "note": "Read with a web reader that returns summaries and short quotes; its year and volume were not checked."
+  },
+  {
+   "id": "met-pasargadae",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, \"Ideas of Empire: The Royal Garden at Pasargadae\"",
+   "url": "https://www.metmuseum.org/en/perspectives/pasargadae"
+  },
+  {
+   "id": "plants2023",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "\"Plants as Symbols of Power in the Achaemenid Iconography of Ancient Persian Monuments\", Plants 12(23), 3991, 2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10707779"
+  },
+  {
+   "id": "charbonnier-qanat",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Julien Charbonnier and Kristen Hopper, \"The Qanat: A multidisciplinary and diachronic approach to the study of groundwater catchment systems in archaeology\", Water History",
+   "url": "https://durham-repository.worktribe.com/OutputFile/1310253",
+   "note": "An overview of how old qanats are and where they began, which is still debated."
+  },
+  {
+   "id": "polybius",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Polybius, Histories 10.28, Loeb translation",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/10*.html",
+   "note": "Written in the 100s BCE about the desert of northern Iran. It does not name Persepolis."
+  },
+  {
+   "id": "iranica-tablets",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Persepolis Administrative Archives\", Encyclopaedia Iranica",
+   "url": "https://iranicaonline.org/articles/persepolis-admin-archive"
   }
  ]
 }

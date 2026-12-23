@@ -44,7 +44,7 @@ are sculpted here, and their faces are nobody's portrait. The tools download bot
 ## Size and speed
 
 Opening one phase stays under 25 MB as sent (the server compresses models), the place's own files taken
-together; the test counts it. Flames keep moving while a visitor stands still, unless their device asks for
+together; the test counts it. Flames and birds keep moving while a visitor stands still, unless their device asks for
 less motion. Phones get shorter shadows,
 smaller surfaces, fewer blades of grass and simpler shapes sooner. The viewer lowers its resolution
 when frames get slow. `?tier=1` shows the phone version on a computer, `?tier=2` the full one. While a
@@ -91,4 +91,11 @@ the exact position. Where buildings stand is labelled once for the whole place, 
   Persepolis* (SAOC 72, 2017). The buildings on the plain and the garrison quarter are not modelled.
 - The sculptures and reliefs are our own, in the manner of the originals. A comparison with museum
   photographs by a specialist would improve them.
+- Gardens and water (`tools/places/persepolis/garden.mjs`): no garden bed has been found on the terrace.
+  Schmidt was sure that gardens existed there (p. 42) and leaves open whether the courts by the Harem were
+  gardens (p. 255). Their stone channels copy the garden of Pasargadae. On the plain, the ditch grid follows the
+  magnetic survey by Boucharlat, De Schacht and Gondet in kind, direction and plot size, not line by line. Plants come
+  from the carvings, the seedling tablet PFa 33 and lake pollen. To check: Mousavi 1992 on the pool garden
+  south of the terrace, read only through Garrison 2017, and which birds the tablets name.
+- No qanat is shown, because none is proven at Persepolis. The place file says so under `not_shown`.
 - Wall heights, the high windows and most colours are estimates. Each is listed under `assumed`.

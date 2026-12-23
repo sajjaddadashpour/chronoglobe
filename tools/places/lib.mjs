@@ -1,6 +1,8 @@
 // Geometry helpers for 3D places: plan measurements in, glTF binary and a walking map out. No dependencies.
 // Plan axes: x = plan east, y = plan north, z = up, in metres. glTF is y-up, so (x, y, z) is written as (x, z, -y).
 
+import { createHash } from 'node:crypto';
+
 export class Geo {
   constructor() { this.p = []; this.n = []; this.i = []; this.t = null; }
   vert(x, y, z, nx, ny, nz) { this.p.push(x, z, -y); this.n.push(nx, nz, -ny); return this.p.length / 3 - 1; }
@@ -134,7 +136,7 @@ export function random(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B
 export class Scene {
   constructor(place, phase, materials) {
     this.place = place; this.phase = phase; this.materials = materials; this.meshes = new Map(); this.inst = new Map();
-    this.nav = { floors: [], solids: [], posts: [], courts: [], fields: [] }; this.props = new Map(); this.reading = null; this.states = Object.fromEntries(place.elements.map(e => [e.id, e.phases[phase]]));
+    this.nav = { floors: [], solids: [], posts: [], courts: [], fields: [], lawns: [], wet: [] }; this.flocks = []; this.props = new Map(); this.reading = null; this.states = Object.fromEntries(place.elements.map(e => [e.id, e.phases[phase]]));
   }
   state(id) { const s = this.states[id]; if (!s) throw new Error(`${id} is not an element of ${this.place.slug}`); return s; }
   has(id) { return this.state(id) !== 'absent'; }
@@ -152,20 +154,23 @@ export class Scene {
 }
 
 export function glb(scene, extras) {
-  const chunks = [], views = [], acc = [], meshes = [], nodes = [], mats = Object.keys(scene.materials), used = new Set(); let off = 0;
+  const same = new Map(), chunks = [], views = [], acc = [], meshes = [], nodes = [], mats = Object.keys(scene.materials), used = new Set(); let off = 0;
   const push = (arr, target) => { const b = Buffer.from(arr.buffer, arr.byteOffset, arr.byteLength), pad = (4 - b.length % 4) % 4; chunks.push(b, Buffer.alloc(pad)); views.push({ buffer: 0, byteOffset: off, byteLength: b.length, ...(target ? { target } : {}) }); off += b.length + pad; return views.length - 1; };
   const accessor = o => { acc.push(o); return acc.length - 1; };
   const emit = (key, g, at, lod) => {
     const [el, mat, reading] = key.split('|'), n = g.p.length / 3; if (!n) return;
     const P = new Float32Array(g.p), N = new Int8Array(n * 4), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
     for (let j = 0; j < n; j++) for (let k = 0; k < 3; k++) { N[j * 4 + k] = Math.round(Math.max(-1, Math.min(1, g.n[j * 3 + k])) * 127); lo[k] = Math.min(lo[k], P[j * 3 + k]); hi[k] = Math.max(hi[k], P[j * 3 + k]); }
-    const nv = push(N, 34962); views[nv].byteStride = 4;
-    const I = n > 65535 ? new Uint32Array(g.i) : new Uint16Array(g.i);
-    meshes.push({ name: key, primitives: [{ material: mats.indexOf(mat), attributes: {
-      POSITION: accessor({ bufferView: push(P, 34962), componentType: 5126, count: n, type: 'VEC3', min: lo, max: hi }),
-      NORMAL: accessor({ bufferView: nv, componentType: 5120, normalized: true, count: n, type: 'VEC3' }),
-      ...(g.t ? { TEXCOORD_0: accessor({ bufferView: push(new Float32Array(g.t), 34962), componentType: 5126, count: n, type: 'VEC2' }) } : {}) },
-      indices: accessor({ bufferView: push(I, 34963), componentType: n > 65535 ? 5125 : 5123, count: g.i.length, type: 'SCALAR' }) }] });
+    const I = n > 65535 ? new Uint32Array(g.i) : new Uint16Array(g.i), t = g.t && new Float32Array(g.t), id = createHash('sha1').update(mat); for (const a of [P, N, I, t]) if (a) id.update(Buffer.from(a.buffer)); const twin = id.digest('hex');
+    if (!same.has(twin)) { // a shape used by several elements is stored once
+      const nv = push(N, 34962); views[nv].byteStride = 4;
+      same.set(twin, { material: mats.indexOf(mat), attributes: {
+        POSITION: accessor({ bufferView: push(P, 34962), componentType: 5126, count: n, type: 'VEC3', min: lo, max: hi }),
+        NORMAL: accessor({ bufferView: nv, componentType: 5120, normalized: true, count: n, type: 'VEC3' }),
+        ...(t ? { TEXCOORD_0: accessor({ bufferView: push(t, 34962), componentType: 5126, count: n, type: 'VEC2' }) } : {}) },
+        indices: accessor({ bufferView: push(I, 34963), componentType: n > 65535 ? 5125 : 5123, count: g.i.length, type: 'SCALAR' }) });
+    }
+    meshes.push({ name: key, primitives: [same.get(twin)] });
     const node = { name: key, mesh: meshes.length - 1, extras: { element: el, material: mat, ...(reading ? { reading } : {}), ...lod } };
     if (at) {
       const T = new Float32Array(at.length * 3), R = new Float32Array(at.length * 4), S = new Float32Array(at.length * 3);
@@ -180,7 +185,7 @@ export function glb(scene, extras) {
   for (const p of scene.props.values()) used.add(p.element);
   const lin = c => { c /= 255; return +(c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).toFixed(4); };
   const json = { asset: { version: '2.0', generator: 'Chronoglobe tools/places', copyright: 'Chronoglobe, CC BY-SA 4.0; terrain from Copernicus DEM', extras },
-    extensionsUsed: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], extensionsRequired: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], scene: 0, scenes: [{ name: `${scene.place.slug} ${scene.phase}`, extras: { props: [...scene.props.values()] }, nodes: nodes.map((_, i) => i) }], nodes, meshes,
+    extensionsUsed: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], extensionsRequired: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], scene: 0, scenes: [{ name: `${scene.place.slug} ${scene.phase}`, extras: { props: [...scene.props.values()], ...(scene.flocks.length ? { flocks: scene.flocks } : {}) }, nodes: nodes.map((_, i) => i) }], nodes, meshes,
     materials: mats.map(m => { const { colour, rough = .9, metal = 0, ...extras } = scene.materials[m]; return { name: m, pbrMetallicRoughness: { baseColorFactor: [...colour.match(/\w\w/g).map(h => lin(parseInt(h, 16))), 1], metallicFactor: metal, roughnessFactor: rough }, extras }; }),
     accessors: acc, bufferViews: views, buffers: [{ byteLength: off }] };
   let J = Buffer.from(JSON.stringify(json)); J = Buffer.concat([J, Buffer.alloc((4 - J.length % 4) % 4, 32)]);

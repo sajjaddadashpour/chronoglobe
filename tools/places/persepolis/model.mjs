@@ -3,6 +3,7 @@
 // the terrace plan 1:1000 in Schmidt, Persepolis I (1953), fig. 21, turned so that its walls run along the axes.
 import { readFileSync } from 'node:fs';
 import { Geo, carve, random } from '../lib.mjs';
+import { gardens, materials as garden } from './garden.mjs';
 
 // surface: the layer of surfaces/ it is drawn with. tile: metres for one repeat, if not the surface's own.
 export const materials = {
@@ -13,7 +14,7 @@ export const materials = {
   relief: { colour: 'd9d3c8', surface: 'limestone', rough: .66, picture: 'carved' }, darkrelief: { colour: 'b9b6b0', surface: 'polished', rough: .34, picture: 'carved' }, glaze: { colour: 'ffffff', surface: 'polished', rough: .16, picture: 'flat' }, painted: { colour: 'ffffff', surface: 'plaster', rough: .7, picture: 'flat' }, textile: { colour: 'ffffff', surface: 'cloth', rough: .95, picture: 'flat' }, bronze: { colour: 'ffffff', surface: 'polished', rough: .34, metal: .85, picture: 'flat' },
   flame: { colour: 'ffb060', surface: 'polished', rough: 1, glow: 3 },
   gold: { colour: 'e0ad4c', surface: 'polished', rough: .28, metal: .95 }, ash: { colour: '4a4340', surface: 'earth', rough: 1 }, charcoal: { colour: '2a2523', surface: 'cedar', rough: 1 }, person: { colour: 'ffffff', surface: 'cloth', rough: .9 },
-  cypress: { colour: '3a4a2c', surface: 'cloth', rough: .8, leaf: 2 }, leaf: { colour: '56683a', surface: 'cloth', rough: .85, leaf: 1 }, bark: { colour: '96897a', surface: 'limestone', rough: .95 }, water: { colour: '34504c', surface: 'polished', rough: .06 },
+  ...garden,
 };
 
 const read = f => JSON.parse(readFileSync(new URL(f, import.meta.url)));
@@ -194,7 +195,7 @@ export function build(S, place) {
   }
 
   // ---------- the place ----------
-  ground(); if (S.has('plants')) plants(); if (phase === 'before') return;
+  ground(); gardens(S, { terrain, phase, PLAIN, LOW, FLOOR, HIGH, person }); if (phase === 'before') return;
 
   // The platform: the low south court, the north court, and the palace level, each with its own edge.
   const north = [...T.slice(0, 15), [-64.2, 62], [-62.3, -50.5], [102.5, -50.5], [102.5, -70], [236, -70], ...T.slice(T.findIndex(p => p[0] === 236 && p[1] === 154))];
@@ -458,18 +459,5 @@ g.box(x0 + 8.4, x1 - 8.4, W, y0, FLOOR - .1, z); S.floor(x0 + 6.5, x1 - 6.5, W, 
       ['mede', -62, 118, PLAIN, 0], ['bearer', -64, 131, PLAIN, .1], ['bearer2', -66, 129.4, PLAIN, 0], ['bearer', -68.4, 131.4, PLAIN, 0], ['mede', -70, 129.6, PLAIN, 0],
     ] : [['mede', 24, -205, LOW, 1], ['bearer', 25.4, -204, LOW, 3.6], ['mede', 10, -190, LOW, 0], ['bearer2', 88, 6, 0, 2], ['mede', 89.5, 7, 0, 3.8], ['bearer', 90, -20, 0, 1], ['mede', -20, 70, 0, 0], ['bearer', -18, 71, 0, 3], ['noble', -30, -110, FLOOR, 1], ['mede', 90, -40, 0, 2], ['guard', 13, -243, PLAIN, -pi / 2], ['guard2', 23, -243, PLAIN, -pi / 2], ['noble2', -22, -101, FLOOR, 1.4], ['bearer2', 14, 14, FLOOR, 2], ['mede', 20, -4, FLOOR, 1]];
     for (const [n, x, y, z, a] of at) person(x, y, z, n, a);
-  }
-
-  // ---------- plants ----------
-  // Cypress and plane rows on the plain, and the pistachio and almond scrub of the slopes. Where each one stands is a guess.
-  function plants() {
-    const { xs, ys, cut, bare } = terrain, h = phase === 'before' ? bare : cut, at = (x, y) => { const f = (a, v) => { let i = 0; while (i < a.length - 2 && a[i + 1] <= v) i++; return [i, (v - a[i]) / (a[i + 1] - a[i])]; }, [i, u] = f(xs, x), [j, v] = f(ys, y); return lerp(lerp(h[j][i], h[j][i + 1], u), lerp(h[j + 1][i], h[j + 1][i + 1], u), v); };
-    const sprays = (n, seed, place) => () => { const g = new Geo(), q = random(seed); g.t = []; for (let i = 0; i < n; i++) { const { p, d, s, w = .4 } = place(q, i / n), a = q() * 6.28, u = [Math.cos(a), Math.sin(a), .3 - .6 * q()], c = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]], l = Math.hypot(...c) || 1, e = c.map(v => v / l * s * w), k = d.map(v => v * s), A = [p[0] - e[0], p[1] - e[1], p[2] - e[2]], B = [p[0] + e[0], p[1] + e[1], p[2] + e[2]], m = Math.hypot(p[0], p[1], .35) || 1, N = [p[0] / m, p[1] / m, .35 / m], nl = Math.hypot(...N); const id = [A, B, B.map((v, i) => v + k[i]), A.map((v, i) => v + k[i])].map(v => g.vert(...v, N[0] / nl, N[1] / nl, N[2] / nl)); g.t.push(0, 0, 1, 0, 1, 1, 0, 1); g.i.push(id[0], id[1], id[2], id[0], id[2], id[3]); } return g; };
-    const cy = n => sprays(n, 5, (q, t) => { const z = .5 + 10.5 * t ** .9, r = 1.05 * Math.sin(Math.min(1, (t * 1.02) ** .62) * Math.PI) ** .75 * (.72 + .36 * q()), a = q() * 6.28, L = Math.hypot(.4, 1); return { p: [Math.cos(a) * r, Math.sin(a) * r, z], d: [Math.cos(a) * .4 / L, Math.sin(a) * .4 / L, 1 / L], s: (n < 900 ? 1.0 : .46) * (.7 + .5 * q()), w: .30 }; });
-    const blob = (n, B, s) => sprays(n, 9, q => { const [cx, cy, cz, r] = B[Math.floor(q() * B.length)], a = q() * 6.28, b = Math.acos(1 - 1.75 * q()), k = r * (.8 + .25 * q()), d = [Math.cos(a) * Math.sin(b), Math.sin(a) * Math.sin(b), Math.cos(b)]; return { p: [cx + d[0] * k, cy + d[1] * k, cz + d[2] * k * .8], d, s: s * 1.35 * (.7 + .6 * q()), w: .5 }; });
-    const trunk = (H, r) => () => new Geo().bar([[0, 0, -.3], [.03 * H, 0, H * .4], [0, .04 * H, H]], [r * 1.25, r * .8, r * .4], 7), put = (kind, x, y, s, near, far, tr) => { const z = at(x, y) - .05, o = { x, y, z, rot: rnd() * 6, s }; S.put('plants', kind === 'cypress' ? 'cypress' : 'leaf', kind, near, o, far, 60); if (tr) S.put('plants', 'bark', kind + 't', tr, o); };
-    const plane = [[0, 0, 6.4, 2.3], [1.7, .4, 5.2, 1.8], [-1.6, .8, 5.4, 1.8], [.3, -1.8, 5, 1.7], [-.4, 1.9, 5.8, 1.7]], shrub = [[0, 0, .8, .75], [.6, .2, .6, .6], [-.5, -.3, .65, .6]];
-    if (phase !== 'before') { for (let i = 0; i < 26; i++) for (const s of [-1, 1]) { const x = -96 - i * 9, y = 125.5 + s * 11; put(i % 3 === 1 ? 'plane' : 'cypress', x, y, .8 + rnd() * .35, i % 3 === 1 ? blob(4200, plane, .27) : cy(5200), i % 3 === 1 ? blob(420, plane, .9) : cy(520), i % 3 === 1 ? trunk(5, .24) : trunk(2, .16)); S.nav.posts.push({ c: [x, y, .3], z: -20, h: 5 }); } for (let i = 0; i < 90; i++) { const x = -110 - (i % 15) * 7.5, y = -120 + Math.floor(i / 15) * 8 + (i % 2) * 2; put('orchard', x, y, .55 + rnd() * .25, blob(2600, plane.map(([a, b, c, r]) => [a, b, c - 1.4, r]), .32), blob(240, plane.map(([a, b, c, r]) => [a, b, c - 1.4, r]), 1.1), trunk(3.6, .2)); } }
-    for (let i = 0; i < 900; i++) { const far = rnd(), a = rnd() * 6.283, d = 90 + far * far * 900, x = Math.cos(a) * d + 90, y = Math.sin(a) * d; if (x > -70 && x < 240 && y > -250 && y < 240) continue; if (y > 105 && y < 146 && x < -50) continue; const z = at(x, y), hill = z > 6; if (!hill && rnd() < .45) continue; hill && rnd() < .16 ? put('almond', x, y, .32 + rnd() * .22, blob(1100, plane, .5), blob(240, plane, 1.1), trunk(5, .24)) : put('shrub', x, y, .6 + rnd() * .9, blob(420, shrub, .3), blob(90, shrub, .7)); }
   }
 }
