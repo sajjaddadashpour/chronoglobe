@@ -2123,6 +2123,433 @@
    ]
   }
  ],
+ "marks": [
+  {
+   "name": "Gate of All Lands",
+   "elements": [
+    "gate-walls",
+    "gate-doors",
+    "gate-columns",
+    "gate-roof",
+    "gate-tank"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -24.2,
+     106.7
+    ],
+    [
+     13.2,
+     106.7
+    ],
+    [
+     13.2,
+     144.2
+    ],
+    [
+     -24.2,
+     144.2
+    ]
+   ]
+  },
+  {
+   "name": "Unfinished gate",
+   "elements": [
+    "unfinished-gate"
+   ],
+   "found": true,
+   "phases": [
+    "burned"
+   ],
+   "outline": [
+    [
+     113.1,
+     80.6
+    ],
+    [
+     175.15,
+     80.6
+    ],
+    [
+     175.15,
+     126.4
+    ],
+    [
+     113.1,
+     126.4
+    ]
+   ]
+  },
+  {
+   "name": "Apadana",
+   "elements": [
+    "apadana-podium",
+    "apadana-stairs",
+    "apadana-figures",
+    "apadana-walls",
+    "apadana-doors",
+    "apadana-columns",
+    "apadana-capitals",
+    "apadana-roof"
+   ],
+   "found": true,
+   "phases": [
+    "building",
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -50.65,
+     -52.55
+    ],
+    [
+     63.65,
+     -52.55
+    ],
+    [
+     63.65,
+     -38.75
+    ],
+    [
+     73.3,
+     -38.75
+    ],
+    [
+     73.3,
+     43.95
+    ],
+    [
+     63.65,
+     43.95
+    ],
+    [
+     63.65,
+     57.6
+    ],
+    [
+     46.95,
+     57.6
+    ],
+    [
+     46.95,
+     67.8
+    ],
+    [
+     -35.75,
+     67.8
+    ],
+    [
+     -35.75,
+     57.6
+    ],
+    [
+     -50.65,
+     57.6
+    ]
+   ]
+  },
+  {
+   "name": "Palace of Darius",
+   "elements": [
+    "tachara-platform",
+    "tachara-frames",
+    "tachara-walls",
+    "tachara-columns",
+    "tachara-floor",
+    "tachara-roof"
+   ],
+   "found": true,
+   "phases": [
+    "building",
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -35.48,
+     -97.42
+    ],
+    [
+     -7.02,
+     -97.42
+    ],
+    [
+     -7.02,
+     -55.12
+    ],
+    [
+     -35.48,
+     -55.12
+    ]
+   ]
+  },
+  {
+   "name": "Central Palace",
+   "elements": [
+    "tripylon-base",
+    "tripylon-frames",
+    "tripylon-walls"
+   ],
+   "found": true,
+   "phases": [
+    "building",
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     64.7,
+     -86.4
+    ],
+    [
+     99.2,
+     -86.4
+    ],
+    [
+     99.2,
+     -43.62
+    ],
+    [
+     64.7,
+     -43.62
+    ]
+   ]
+  },
+  {
+   "name": "Hundred Column Hall",
+   "elements": [
+    "hundred-walls",
+    "hundred-frames",
+    "hundred-columns",
+    "hundred-capitals",
+    "hundred-roof"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     101.8,
+     -70.4
+    ],
+    [
+     190.8,
+     -70.4
+    ],
+    [
+     190.8,
+     27.8
+    ],
+    [
+     101.8,
+     27.8
+    ]
+   ]
+  },
+  {
+   "name": "Palace of Xerxes",
+   "elements": [
+    "hadish-platform",
+    "hadish-frames",
+    "hadish-walls",
+    "hadish-columns",
+    "hadish-roof"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -8.42,
+     -173.15
+    ],
+    [
+     53.22,
+     -173.15
+    ],
+    [
+     53.22,
+     -100.54
+    ],
+    [
+     -8.42,
+     -100.54
+    ]
+   ]
+  },
+  {
+   "name": "Palace H",
+   "elements": [
+    "palace-h"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -51.0,
+     -172.0
+    ],
+    [
+     -8.8,
+     -172.0
+    ],
+    [
+     -8.8,
+     -133.6
+    ],
+    [
+     -51.0,
+     -133.6
+    ]
+   ]
+  },
+  {
+   "name": "Main wing of the Harem",
+   "elements": [
+    "harem-main"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     95.4,
+     -199.6
+    ],
+    [
+     133.7,
+     -199.6
+    ],
+    [
+     133.7,
+     -72.6
+    ],
+    [
+     95.4,
+     -72.6
+    ]
+   ]
+  },
+  {
+   "name": "West wing of the Harem",
+   "elements": [
+    "harem-west"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -8.4,
+     -204.6
+    ],
+    [
+     41.6,
+     -204.6
+    ],
+    [
+     41.6,
+     -217.4
+    ],
+    [
+     99,
+     -217.4
+    ],
+    [
+     99,
+     -172.4
+    ],
+    [
+     -8.4,
+     -172.4
+    ]
+   ]
+  },
+  {
+   "name": "Treasury",
+   "elements": [
+    "treasury"
+   ],
+   "found": true,
+   "phases": [
+    "building"
+   ],
+   "outline": [
+    [
+     138.8,
+     -209.8
+    ],
+    [
+     216.2,
+     -209.8
+    ],
+    [
+     216.2,
+     -147.2
+    ],
+    [
+     138.8,
+     -147.2
+    ]
+   ]
+  },
+  {
+   "name": "Treasury",
+   "elements": [
+    "treasury"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     138.8,
+     -209.8
+    ],
+    [
+     216.2,
+     -209.8
+    ],
+    [
+     216.2,
+     -75.4
+    ],
+    [
+     138.8,
+     -75.4
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "garden-palace",
+  "garden-harem",
+  "garden-south",
+  "court-trees",
+  "plants",
+  "furnishings",
+  "people",
+  "animals"
+ ],
  "path": {
   "complete": [
    {

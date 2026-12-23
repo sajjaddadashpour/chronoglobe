@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { View } from './render.mjs';
 import { Walk, inPoly } from './walk.mjs';
 import { Sound } from './sound.mjs';
+import { Marks } from './marks.mjs';
 
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = document.body.dataset.place, base = `/places/${slug}/`, Q = new URLSearchParams(location.search);
@@ -18,6 +19,7 @@ const reading = {}, models = {}, byId = {};
 // ---------- drawing ----------
 const canvas = $('view'); let view;
 try { view = new View(canvas, { touch, tier: Q.has('tier') ? +Q.get('tier') : undefined }); } catch (e) { fail('This browser cannot draw 3D here. The list of buildings and sources still works.'); throw e; }
+const marks = new Marks(); view.over = (...a) => marks.draw(...a); // lines on the ground round buildings that stood right here
 const camera = view.camera, tint = Object.fromEntries(Object.entries(LABEL).map(([k, v]) => [k, new THREE.Color(v).toArray()]));
 function look(m) { // how one part is dressed: natural, or by what is known of it
   const e = byId[m.userData.element], bare = chosen(e.id) === 'bare', o = { paint: bare ? 0 : 1, seeThrough: 1 }; if (!evidence || m.userData.material === 'ground') return o;
@@ -41,6 +43,7 @@ async function enter(id, keep) {
   let g; try { g = await model(id); } catch (e) { console.error(e); if (no === loadNo) fail('The 3D model did not load. Check your connection and reload the page.'); return; } if (no !== loadNo) return;
   phase = next; view.show(g); walk = new Walk(g.userData.nav); dress(); view.grassAt = null; view.height = (x, y) => { if (view.land.bare.some(q => x > q[0] && x < q[1] && y > q[2] && y < q[3]) || walk.near(x, y).floors.some(f => x > f.b[0] - .5 && x < f.b[1] + .5 && y > f.b[2] - .5 && y < f.b[3] + .5)) return null; const c = walk.nav.courts.filter(c => inPoly(c.poly, x, y)); const inside = q => x > q[0] && x < q[1] && y > q[2] && y < q[3]; if (walk.nav.wet.some(inside)) return null; const lawn = walk.nav.lawns.some(inside); return c.length ? [Math.max(...c.map(q => q.z)), false, lawn] : [walk.ground(x, y), !lawn, lawn]; };
   const spot = keep && walk.start(me.x, me.y, me.z + 2); if (spot && spot.z !== null && Math.abs(spot.z - me.z) < 4 && !walk.blocked(spot.x, spot.y, spot.z)) me = spot; else { me = walk.start(...phase.start.at); face(phase.start.look); }
+  const lie = (x, y) => { const z = Math.max(walk.ground(x, y), ...walk.nav.courts.filter(c => inPoly(c.poly, x, y)).map(c => c.z)); return walk.floor(x, y, z) ?? z; }; marks.set((place.marks || []).filter(m => m.phases.includes(id)), lie); $('lines').hidden = $('key').hidden = !marks.mesh;
   $('load').hidden = true; $('phase').textContent = `${phase.name}, ${phase.date}`; document.querySelectorAll('#years button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)); $('tour').hidden = !(place.path[id] || []).length;
   $('card').hidden = true; if (!$('evid').hidden) showEvidence(); say(`${phase.name}, ${phase.date}. ${phase.text}`); dirty = true; window.__place = { phase: id };
 }
@@ -57,9 +60,11 @@ function fail(t) { $('intro').hidden = true; $('load').innerHTML = `${esc(t)} <b
 // ---------- cards ----------
 const src = id => place.sources.find(s => s.id === id), chip = e => `<span class="chip k-${esc(e.label)}">${esc(labels.labels.find(l => l.key === e.label).name)}</span>`;
 const picks = e => `<h3>Readings</h3>${e.readings.map(r => `<label class="pick"><input type="radio" name="r-${esc(e.id)}" data-el="${esc(e.id)}" value="${esc(r.id)}"${chosen(e.id) === r.id ? ' checked' : ''}>${esc(r.name)}<br><span class="soft">${esc(r.says)}</span></label>`).join('')}`;
+// what the line on the ground says about this part
+const stood = e => { const m = (place.marks || []).find(m => m.elements.includes(e.id) && m.phases.includes(phase.id)); return m ? `<p><b>${esc(m.name)}</b> ${m.found ? 'stood in this exact place. The unbroken line on the ground follows its remains. What rises above them is our reconstruction.' : 'stood about here. The broken line shows a place that was worked out, not dug.'}</p>` : (place.guessed || []).includes(e.id) ? '<p><b>An educated guess.</b> There is no line round it, because its exact place and form are our own choice.</p>' : ''; };
 function showElement(id) {
   const e = byId[id], L = labels.labels.find(l => l.key === e.label); $('evid').hidden = true; $('card').hidden = false;
-  $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(e.name)}</h2><p>${chip(e)} ${esc(place.evidence_kinds[e.evidence])}</p><p>${esc(e.what)}</p>
+  $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(e.name)}</h2><p>${chip(e)} ${esc(place.evidence_kinds[e.evidence])}</p><p>${esc(e.what)}</p>${stood(e)}
    <p class="soft">${esc(e.why || L.meaning)}</p>${e.readings ? picks(e) : ''}<h3>Sources</h3><ul>${e.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>
    ${e.assumed ? `<h3>Our estimate, not from a source</h3><ul>${e.assumed.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}`;
   $('card').scrollTop = 0; $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; }; hide(touch || innerWidth <= 900);
@@ -142,7 +147,7 @@ try { await view.load(base); size(); } catch (e) { fail('The 3D model did not lo
 const back = (Q.get('from') || '').split(',').map(Number), O = place.frame.origin, first = parseInt(Q.get('year')) || place.phases.find(p => p.id === 'complete')?.year || place.phases[0].year;
 const [lat, lng, alt, gy] = back.length === 4 && back.every(Number.isFinite) ? back : [O.lat, O.lng, 1.2, first]; $('back').href = '/?' + new URLSearchParams({ year: gy, lat, lng, alt, site: place.site });
 $('years').innerHTML = place.phases.map(p => `<button type="button" data-id="${esc(p.id)}" aria-pressed="false">${esc(p.date)}</button>`).join(''); $('years').querySelectorAll('button').forEach(b => { b.onclick = () => { const p = place.phases.find(q => q.id === b.dataset.id); setYear(p.year); enter(p.id, true); }; });
-$('tour').onclick = () => tour ? stopTour() : startTour(); $('evb').onclick = () => setEvidence(!evidence); $('info').onclick = () => $('about').showModal(); $('free').onclick = () => { $('intro').hidden = true; canvas.focus(); }; $('guide').onclick = startTour; $('about').querySelector('.close').onclick = () => $('about').close();
+$('tour').onclick = () => tour ? stopTour() : startTour(); $('evb').onclick = () => setEvidence(!evidence); $('lines').onclick = () => { marks.show = 1 - marks.show; $('lines').setAttribute('aria-pressed', !!marks.show); view.reset(); dirty = true; }; $('info').onclick = () => $('about').showModal(); $('free').onclick = () => { $('intro').hidden = true; canvas.focus(); }; $('guide').onclick = startTour; $('about').querySelector('.close').onclick = () => $('about').close();
 $('guide').disabled = $('free').disabled = true; const film = (place.stories || []).find(s => s.phase === phaseFor(first).id && /^(https:\/\/|\/)/.test(s.url || '')); if (film) $('intro').querySelector('.row').insertAdjacentHTML('beforeend', `<a class="btn" href="${esc(film.url)}">Watch the story</a>`);
 await enter(phaseFor(first).id); if (phase) { $('when').textContent = `${phase.date[0].toUpperCase()}${phase.date.slice(1)}: ${phase.text}${first > 0 ? ` This is not how the ruins look in ${fmt(first)}.` : ''}`; $('guide').hidden = !(place.path[phase.id] || []).length; $('guide').disabled = $('free').disabled = false; $('intro').hidden = false; requestAnimationFrame(frame); }
 // For checks: hold the clock, stand somewhere, look somewhere, draw n frames of the finish.
