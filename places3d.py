@@ -3,6 +3,7 @@
 Everything shown comes from public/places/<slug>/place.json. The page works without 3D too: the full list of
 elements, labels and sources, and the "cite this" block, are plain HTML in it.
 """
+import hashlib
 import html
 import json
 import os
@@ -24,6 +25,22 @@ def _read(*p):
 
 INDEX = _read('index.json')['places']
 SLUGS = [p['slug'] for p in INDEX]
+
+
+STAMPS = {}
+
+
+def stamp(folder):
+    """A short sum of what the files in a folder hold. It is part of their address, so browsers may keep them (server.py)."""
+    if folder not in STAMPS:
+        h = hashlib.sha1()
+        for at, inner, names in os.walk(os.path.join(DIR, folder)):
+            inner.sort()
+            for n in sorted(names):
+                with open(os.path.join(at, n), 'rb') as fh:
+                    h.update(n.encode() + hashlib.sha1(fh.read()).digest())
+        STAMPS[folder] = h.hexdigest()[:10]
+    return STAMPS[folder]
 
 
 def about(p, url):
@@ -55,7 +72,7 @@ def page(slug):
             f'<meta name="citation_title" content="{E(title)}"><meta name="citation_public_url" content="{E(url)}">'
             f'<link rel="stylesheet" href="/places/viewer.css"><script type="importmap">{json.dumps(IMPORTS)}</script>'
             '<noscript><style>body{overflow:auto}#about{display:block;position:static;max-height:none;margin:24px auto}.js{display:none!important}</style></noscript></head>'
-            f'<body data-place="{E(slug)}"><canvas id="view" class="js" tabindex="0" aria-label="3D view of {E(p["name"])}. Arrow keys walk and turn."></canvas>'
+            f'<body data-place="{E(slug)}" data-files="{stamp(slug)}" data-surfaces="{stamp("surfaces")}"><canvas id="view" class="js" tabindex="0" aria-label="3D view of {E(p["name"])}. Arrow keys walk and turn."></canvas>'
             f'<header id="head" class="sheet js"><a id="back" href="/">Back to the globe</a><h1>{E(p["name"])}</h1><p id="phase"></p></header>'
             '<div id="tools" class="js"><button id="tour" class="btn" type="button" aria-pressed="false">Guided path</button>'
             '<button id="evb" class="btn" type="button" aria-pressed="false">Evidence view</button>'

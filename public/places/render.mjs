@@ -2,10 +2,14 @@
 // photographic-style layers, carved reliefs, sky, haze, and a finish that sharpens while the visitor stands still.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/three/libs/meshopt_decoder.mjs';
 import { GAIT, Walkers } from './walkers.mjs';
 
 const V3 = (x, y, z) => new THREE.Vector3(x, z, -y), G = THREE.GLSL3; // plan metres to three.js
-const get = async (u, how) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return how ? r[how]() : r; };
+// Files carry their version in the address, so that a browser keeps them for good and fetches only what changed.
+export const stamp = u => { const v = globalThis.document?.body.dataset[u.startsWith('/places/surfaces/') ? 'surfaces' : 'files']; return v ? `${u}?v=${v}` : u; };
+const shape = u => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(stamp(u));
+const get = async (u, how) => { const r = await fetch(stamp(u)); if (!r.ok) throw new Error(`${u}: ${r.status}`); return how ? r[how]() : r; };
 const pixels = async (u, w, h) => { // decoded without colour conversion
   const b = await createImageBitmap(await get(u, 'blob'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), W = w || b.width, H = h || b.height, c = new OffscreenCanvas(W, H), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, W, H); b.close(); return x.getImageData(0, 0, W, H);
 };
@@ -288,10 +292,10 @@ export class View {
     this.finish = pass(FINISH, { tIn: null, tBloom: null, tDepth: null, tFlag: null, tFire: null, tFolk: null, uMood: new THREE.Vector4(0, 1.34, 1.38, 0), uPx: px(), uExp: 1, uInk: 0, uSeed: 0, uNF: px() }); this.ao = pass(AO, { uCam: new THREE.Matrix4(), tDepth: null, tIn: null, uPx: px(), uNF: px(), uTan: px(), uSeed: 0 }, { defines: taps }); this.down = pass(DOWN, { tIn: null, uPx: px() }); this.up = pass(UP, { tIn: null, tLow: null, uPx: px() }); this.copy = pass(COPY, { tIn: null, uAlpha: 1 }, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.ZeroFactor });
   }
   async load(base) {
-    const g = this.gl, small = this.touch ? 2 : 1, aniso = Math.min(this.touch ? 4 : 8, g.capabilities.getMaxAnisotropy());
-    const [info, light, carved, sculpt, folk] = await Promise.all([get('/places/surfaces/surfaces.json', 'json'), get(base + 'light.json', 'json'), get(base + 'reliefs.json', 'json'), new GLTFLoader().loadAsync(base + 'sculptures.glb'), new GLTFLoader().loadAsync(base + 'people.glb')]);
+    const g = this.gl, small = this.touch ? 2 : 1, half = this.touch ? 'small/' : '', aniso = Math.min(this.touch ? 4 : 8, g.capabilities.getMaxAnisotropy());
+    const [info, light, carved, sculpt, folk] = await Promise.all([get('/places/surfaces/surfaces.json', 'json'), get(base + 'light.json', 'json'), get(base + 'reliefs.json', 'json'), shape(base + 'sculptures.glb'), shape(base + 'people.glb')]);
     this.light = light; this.layers = info.layers; const n = info.layers.length, s = info.px / small, [cw, ch] = carved.size.map(v => v / small);
-    const pw = 4096 / small, ph = 2048 / small, [c, sx, sy, ho, pc, pf, st, mc, mf] = await Promise.all([...['colour', 'slope-x', 'slope-y', 'hollow'].map(k => pixels(`/places/surfaces/${k}.webp`, s, s * n)), pixels(base + 'relief-colour.webp', cw, ch), pixels(base + 'relief-form.webp', cw, ch * 3), pixels('/places/surfaces/stones.webp'), pixels(base + 'people-colour.webp', pw, ph), pixels(base + 'people-form.webp', pw, ph)]);
+    const pw = 4096 / small, ph = 2048 / small, [c, sx, sy, ho, pc, pf, st, mc, mf] = await Promise.all([...['colour', 'slope-x', 'slope-y', 'hollow'].map(k => pixels(`/places/surfaces/${half}${k}.webp`, s, s * n)), pixels(base + half + 'relief-colour.webp', cw, ch), pixels(base + half + 'relief-form.webp', cw, ch * 3), pixels('/places/surfaces/stones.webp'), pixels(base + half + 'people-colour.webp', pw, ph), pixels(base + half + 'people-form.webp', pw, ph)]);
     const f = new Uint8Array(s * s * n * 4); for (let l = 0; l < n; l++) for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) { const o = ((l * s + s - 1 - y) * s + x) * 4, i = ((l * s + y) * s + x) * 4; f[o] = sx.data[i]; f[o + 1] = sy.data[i]; f[o + 2] = ho.data[i]; f[o + 3] = l === 2 || l === 3 ? st.data[(((l - 2) * info.px + y * small) * info.px + x * small) * 4] : 255; } // first row at the bottom
     const flip = (img, w, H, count) => { const o = new Uint8Array(w * H * count * 4); for (let l = 0; l < count; l++) for (let y = 0; y < H; y++) o.set(img.subarray((l * H + H - 1 - y) * w * 4, (l * H + H - y) * w * 4), (l * H + y) * w * 4); return o; };
     const stack = (d, srgb) => { const t = new THREE.DataArrayTexture(d, s, s, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
@@ -312,7 +316,8 @@ export class View {
   }
   // One phase: the model's nodes, the sculptures placed in it, and its traced light.
   async model(base, id) {
-    const [gltf, zip] = await Promise.all([new GLTFLoader().loadAsync(`${base}model-${id}.glb`), get(`${base}light-${id}.bin.gz`)]), raw = new Uint8Array(await new Response(zip.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), box = this.light.phases[id], [nx, ny, nz] = box.size, N = nx * ny * nz, root = gltf.scene, parts = [];
+    const [gltf, zip] = await Promise.all([shape(`${base}model-${id}.glb`), get(`${base}light-${id}.bin.gz`)]), raw = new Uint8Array(await new Response(zip.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), box = this.light.phases[id], [nx, ny, nz] = box.size, N = nx * ny * nz, root = gltf.scene, parts = [];
+    if (this.light.folded) { const F = nx * ny; for (let k = 0; k < 7; k++) for (let i = k * N + F, e = k * N + N; i < e; i++) raw[i] += raw[i - F]; for (let i = 0; i < N; i++) { raw[i] += raw[N + i]; raw[2 * N + i] += raw[N + i]; } } // see fold() in bake.py
     const vol = planes => { const d = new Uint8Array(N * 4).fill(255); planes.forEach((o, k) => { for (let i = 0; i < N; i++) d[i * 4 + k] = raw[o + i]; }); const t = new THREE.Data3DTexture(d, nx, ny, nz); t.format = THREE.RGBAFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
     const light = { a: vol([0, N, 2 * N, 3 * N]), b: vol([4 * N, 5 * N, 6 * N]), box }; const list = [], group = new THREE.Group(); root.updateMatrixWorld(true); root.traverse(o => { if (o.isMesh) list.push(o); });
     const spec = Object.fromEntries(gltf.parser.json.materials.map(m => [m.name, m]));

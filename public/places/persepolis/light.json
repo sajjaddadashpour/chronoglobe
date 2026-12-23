@@ -2,6 +2,7 @@
  "_doc": "Written by tools/places/bake.py. Do not edit.",
  "step": 2.0,
  "scale": 1.6,
+ "folded": true,
  "sun": [
   -0.7657,
   0.5926,

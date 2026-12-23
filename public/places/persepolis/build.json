@@ -15,9 +15,10 @@
     "plants"
    ],
    "triangles": 399184,
-   "bytes": 768724,
+   "bytes": 243808,
+   "shape": "a5e9f11a73420cf669e1c8b0e53ea1f5be3d9fdc988eff61b130d4c749c9a058",
    "files": {
-    "model-before.glb": "a5e9f11a73420cf669e1c8b0e53ea1f5be3d9fdc988eff61b130d4c749c9a058",
+    "model-before.glb": "6a67d58690a2eacf10e1c5b5e4b21546873369219e02adcc2dbac0b459b73f84",
     "walk-before.json": "f4f04ceff157de56e39eb33d192f0ea414758e015f2cdb824e65e8d3ac495dea"
    }
   },
@@ -44,9 +45,10 @@
     "tripylon-base"
    ],
    "triangles": 5691002,
-   "bytes": 5035016,
+   "bytes": 1684988,
+   "shape": "8ab463b2e40170aa6df7cd2f89400b77e287f264d4ad6089ec6b916dc15e6319",
    "files": {
-    "model-building.glb": "8ab463b2e40170aa6df7cd2f89400b77e287f264d4ad6089ec6b916dc15e6319",
+    "model-building.glb": "b48870a9812fb0f77537fdc704650bd828da7e3717d5909a0207d974853bfd20",
     "walk-building.json": "b792982373b2b7e34cb8ae563e6713702394c0aae06c121385badd2dc91024a9"
    }
   },
@@ -107,9 +109,10 @@
     "tripylon-walls"
    ],
    "triangles": 11403298,
-   "bytes": 11928404,
+   "bytes": 3747816,
+   "shape": "cee9712b35497b41dd77ccd911bc1981fbd2e714b2de0ad92209a3ef39a865ed",
    "files": {
-    "model-complete.glb": "cee9712b35497b41dd77ccd911bc1981fbd2e714b2de0ad92209a3ef39a865ed",
+    "model-complete.glb": "5039c047a0fc2d0f107ad32d0b492787c9682fb80c452e78807f1c3941d3aa07",
     "walk-complete.json": "105a3c8cfe97c7c4d868fdf743d45affb375a54e7a73de053defd7d58fec9272"
    }
   },
@@ -155,9 +158,10 @@
     "unfinished-gate"
    ],
    "triangles": 6597816,
-   "bytes": 8064836,
+   "bytes": 2669808,
+   "shape": "09e1e3d020b4848869b02b085fefa80096c8325229e539346bb9fdf87dd989dd",
    "files": {
-    "model-burned.glb": "09e1e3d020b4848869b02b085fefa80096c8325229e539346bb9fdf87dd989dd",
+    "model-burned.glb": "e3865906565b755efa6c144050aa48321ebf6c4e53c6fb1edf78547275b7fdc2",
     "walk-burned.json": "ef1af81ebbfa4f0b4aa1903c9556d6f88ee8148a74abb6a86e79f1a41c6bd037"
    }
   }

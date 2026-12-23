@@ -1,6 +1,6 @@
 // The 3D place viewer: walk freely or follow the path, tap anything for its source and label. See docs/places.md.
 import * as THREE from 'three';
-import { View } from './render.mjs';
+import { View, stamp } from './render.mjs';
 import { Walk, inPoly } from './walk.mjs';
 import { Sound } from './sound.mjs';
 import { Marks } from './marks.mjs';
@@ -8,7 +8,7 @@ import { Marks } from './marks.mjs';
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = document.body.dataset.place, base = `/places/${slug}/`, Q = new URLSearchParams(location.search);
 const touch = matchMedia('(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const json = async u => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
+const json = async u => { const r = await fetch(stamp(u)); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const EYE = 1.62;
 const LABEL = { confirmed: 0xb8861f, debated: 0xc25a35, 'unconfirmed-lead': 0x7a68bd, unchecked: 0x7d8794, retracted: 0x8d8d8d };
 const fmt = y => y < 0 ? `${-y} BCE` : `${y} CE`;
@@ -133,7 +133,7 @@ let ear = null, been = null, since = 0;
 function hear(dt) { // what is near, ten times a second
   since += dt; if (!ear?.on || since < .1) return; const { nav, hot, walkers } = models[phase.id].userData, box = L => L.reduce((m, q) => { const x = Math.max(q[0] - me.x, 0, me.x - q[1]), y = Math.max(q[2] - me.y, 0, me.y - q[3]), d = Math.hypot(x, y); return d < m[0] ? [d, Math.atan2((q[0] + q[1]) / 2 - me.x, (q[2] + q[3]) / 2 - me.y)] : m; }, [1e9, 0]); let flame = [1e9, 0];
   for (let i = 0; i < hot.length; i += 3) { const x = hot[i] - me.x, y = -hot[i + 2] - me.y, d = Math.hypot(x, y, hot[i + 1] - me.z); if (d < flame[0]) flame = [d, Math.atan2(x, y)]; }
-  const voices = (place.voices || []).filter(v => !v.phases || v.phases.includes(phase.id)).map(v => ({ ...v, file: base + v.file, d: Math.hypot(v.at[0] - me.x, v.at[1] - me.y), bearing: Math.atan2(v.at[0] - me.x, v.at[1] - me.y) }));
+  const voices = (place.voices || []).filter(v => !v.phases || v.phases.includes(phase.id)).map(v => ({ ...v, file: stamp(base + v.file), d: Math.hypot(v.at[0] - me.x, v.at[1] - me.y), bearing: Math.atan2(v.at[0] - me.x, v.at[1] - me.y) }));
   const time = performance.now() / 1000 % 3600, walked = been ? Math.min(2, Math.hypot(me.x - been.x, me.y - been.y)) : 0; been = { ...me }; ear.update({ dt: since, time, open: view.open(me.x, me.y, me.z + 2.4), yaw, walked, stone: walk.near(me.x, me.y).floors.some(f => me.x > f.b[0] && me.x < f.b[1] && me.y > f.b[2] && me.y < f.b[3] && Math.abs((f.z ?? me.z) - me.z) < .6), water: box(nav.wet), green: box(nav.lawns), flame, walkers: still ? [] : walkers?.heard(time, me.x, me.y) || [], voices }); since = 0;
 }
 $('ear').onclick = () => { try { ear ||= new Sound(); } catch { $('ear').textContent = 'No sound here'; $('ear').disabled = true; return; } ear.set(!ear.on); for (const k of ['ear', 'hark']) $(k).setAttribute('aria-pressed', ear.on); $('ear').textContent = ear.on ? 'Sound on' : 'Sound off'; $('hark').textContent = ear.on ? 'Turn sound off' : 'Turn sound on'; };

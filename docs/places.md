@@ -25,13 +25,18 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/walkers.mjs` | people and animals that walk along a line, listed in the building code with `S.troupes.push` |
 | `public/places/sound.mjs` | wind, birds, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
 | `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
+| `public/places/marks.mjs` | the glowing line on the ground round buildings that stood right there |
+| `public/places/<slug>/small/`, `surfaces/small/` | the same pictures at half size, for phones. Made by `tools/places/phones.py` |
+| `tools/places/pack.mjs` | packs a model for download, and unpacks it again |
 | `places3d.py` | the page, with the list of parts and sources as plain HTML |
 
-After changing `place.json` or the building code:
+After changing `place.json` or the building code (`build.mjs` packs the models itself):
 
     node tools/places/build.mjs persepolis     # Node 18 or later, no packages, no network
     node tools/places/check.mjs persepolis     # walks the guided path with the visitor's own rules
     python3 tools/places/bake.py persepolis complete   # only if a model changed; once for each phase
+    node tools/places/pack.mjs public/places/persepolis/people.glb   # only after people.py or sculptures.py wrote the file anew
+    python3 tools/places/phones.py surfaces persepolis   # only if a .webp changed; needs pillow
     python3 -m unittest -v tests/test_places.py
 
 The baking, texture, sculpture and relief tools need numpy, and some of them pillow, scipy, trimesh or
@@ -46,8 +51,18 @@ are sculpted here, and their faces are nobody's portrait. The tools download bot
 
 ## Size and speed
 
-Opening one phase stays under 25 MB as sent (the server compresses models), the place's own files taken
-together; the test counts it. Flames, birds and walkers keep moving while a visitor stands still, unless their device
+A place costs the globe nothing: its files are fetched when a visitor opens it. Opening one phase stays under
+19 MB on a computer and 11 MB on a phone as sent, the place's own files taken together; the test counts it. Four things
+keep it small:
+
+- Models are packed with meshopt (`EXT_meshopt_compression`, MIT), in steps of about 1 mm. The scene's extras and every
+  extra vertex attribute are kept. `build.json` records the hash of the unpacked shape, so packing never asks for a new bake.
+- The baked light is stored as differences between layers (`fold()` in `bake.py`), without loss.
+- Phones get the pictures at half size, from `small/`.
+- Every file is asked for with a stamp of its folder's content (`?v=...`), and the server lets browsers keep it for a year.
+  A second visit downloads almost nothing, and a changed file gets a new address.
+
+ Flames, birds and walkers keep moving while a visitor stands still, unless their device
 asks for less motion. Sound is off until the visitor turns it on. Phones get shorter shadows,
 smaller surfaces, fewer blades of grass and simpler shapes sooner. The viewer lowers its resolution
 when frames get slow. `?tier=1` shows the phone version on a computer, `?tier=2` the full one. While a
@@ -70,9 +85,14 @@ phases and sources from it, so a correction shows in both.
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
   view at a stop, like a longer lens.
+- `marks` (optional): the line on the ground. Each has a `name`, an `outline` in plan metres, the `elements` it stands for,
+  `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
+  one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
+  and their cards say so.
 - `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
-  (plan metres), `reach` (metres), and may have `volume` (.5), `pause` (12 seconds between plays) and `phases`. A
-  file is fetched the first time the visitor comes within its reach.
+  (plan metres), `reach` (metres) and `element`, the record that gives its sources, its label and, for a synthetic voice,
+  says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
+  and `text`, shown while the visitor is near. A file is fetched the first time the visitor comes within its reach.
 - `stories`: videos about a phase, as `{"phase": "complete", "url": "..."}`. The start card then
   offers **Watch the story**. Link to a phase from a story with the permanent address.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
@@ -114,4 +134,7 @@ the exact position. Where buildings stand is labelled once for the whole place, 
   from the carvings, the seedling tablet PFa 33 and lake pollen. To check: Mousavi 1992 on the pool garden
   south of the terrace, read only through Garrison 2017, and which birds the tablets name.
 - No qanat is shown, because none is proven at Persepolis. The place file says so under `not_shown`.
+- The voices: the text of Xerxes' gate inscription (XPa) follows Livius, and its sounds follow de Vaan and Lubotsky (2011),
+  typed in phonetic script and spoken by Piper with the voice `fa_IR-ganji` (trained on CC0 recordings). Stress is our guess.
+  A scholar of Old Iranian should listen to it before we call it more than an attempt. The crowd is an illustration.
 - Wall heights, the high windows and most colours are estimates. Each is listed under `assumed`.

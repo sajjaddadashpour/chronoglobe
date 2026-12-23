@@ -107,19 +107,41 @@ class Models(unittest.TestCase):
             self.assertEqual(set(b['phases']), {x['id'] for x in p['phases']})
             baked = load(s, 'light.json')['made_from']
             for ph, r in b['phases'].items():
-                self.assertEqual(baked[ph], r['files'][f'model-{ph}.glb'], f'light-{ph} is old: run python3 tools/places/bake.py {s} {ph}')
+                self.assertEqual(baked[ph], r['shape'], f'light-{ph} is old: run python3 tools/places/bake.py {s} {ph}')
 
-    def test_one_phase_opens_with_less_than_25_mb(self):
+    def test_one_phase_opens_light(self):
         for s in places3d.SLUGS:
-            def size(*a):  # as server.py sends it: models and lists travel compressed
-                with open(os.path.join(PLACES, *a), 'rb') as fh:
+            def size(f):  # as server.py sends it: models and lists travel compressed
+                with open(f, 'rb') as fh:
                     b = fh.read()
-                return len(gzip.compress(b, 6)) if a[-1].endswith(('.glb', '.json')) else len(b)
-            shared = sum(size('surfaces', f) for f in os.listdir(os.path.join(PLACES, 'surfaces')))
-            shared += sum(size(s, f) for f in os.listdir(os.path.join(PLACES, s)) if not f.startswith(('model-', 'light-', 'walk-')))
+                return len(gzip.compress(b, 6)) if f.endswith(('.glb', '.json')) else len(b)
+
+            def folder(d):
+                return {f: size(os.path.join(PLACES, d, f)) for f in os.listdir(os.path.join(PLACES, d)) if os.path.isfile(os.path.join(PLACES, d, f))}
+            large, small = {**folder('surfaces'), **folder(s)}, {**folder('surfaces/small'), **folder(f'{s}/small')}
+            self.assertEqual(set(small), {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
+            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
             for ph in load(s)['phases']:
-                own = sum(size(s, f) for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json'))
-                self.assertLess(shared + own, 25e6, ph['id'])
+                own = sum(large[f] for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json'))
+                full, phone = own + sum(shared.values()), own + sum({**shared, **small}.values())
+                self.assertLess(full, 19e6, ph['id'])
+                self.assertLess(phone, 11e6, ph['id'])
+                if ph['id'] == 'complete':
+                    print(f'{s}: {full / 1e6:.1f} MB, on a phone {phone / 1e6:.1f} MB')
+            self.assertLess(sum(n for f, n in large.items() if f.endswith('.mp3')), 1.5e6)
+
+    def test_lines_on_the_ground(self):
+        for s in places3d.SLUGS:
+            p = load(s)
+            state = {e['id']: e['phases'] for e in p['elements']}
+            marks = p.get('marks', [])
+            for m in marks:
+                self.assertGreater(len(m['outline']), 2, m['name'])
+                self.assertIsInstance(m['found'], bool)
+                for ph in m['phases']:
+                    self.assertTrue(any(state[e][ph] != 'absent' for e in m['elements']), (m['name'], ph))
+            self.assertFalse({e for m in marks for e in m['elements']} & set(p.get('guessed', [])))
+            self.assertLessEqual(set(p.get('guessed', [])), set(state))
 
     def test_every_shape_names_its_element(self):
         for s in places3d.SLUGS:
