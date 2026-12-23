@@ -1,21 +1,23 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/persepolis/place.json": "6277c784d56394ebfe8ba9467c398d5516a79a4ce31c2b49c98d6abb069a3776",
-  "tools/places/lib.mjs": "841a0513a5ba33c77807755c545a0da575122b1d538e708f244f77fa8454d8cc",
-  "tools/places/persepolis/model.mjs": "f2507173884cc6fcc3e49f082ac816a77216fc6cfc92c30fbddf40052b3dc462",
-  "tools/places/persepolis/terrain.json": "c555c5db2f596476c6ca7ae8af1da78e06753ccdc15fdbf58e289527260f99e6"
+  "public/places/persepolis/place.json": "2933c7d8aadf52489e6be9fe142062410bb770aae7abf827ca3037f972cc098e",
+  "tools/places/lib.mjs": "16b59e4aea7f003c2e091bfdfc6ba82ab60de19f68209508814d1b100e53f42f",
+  "tools/places/persepolis/model.mjs": "cc381196e15d1208b79887f2f414d0b1f1305f17f67cde2f23d52bb91379fec6",
+  "tools/places/persepolis/terrain.json": "a6658b2f601c1d6275bdf6eb9c6c75c8143b1393a6b9aba162b09f33a5c5e42b",
+  "public/places/persepolis/reliefs.json": "efe1e3efa664f0a81ef937b7196afe7766587d9160eee54c098697009e733073"
  },
  "phases": {
   "before": {
    "elements": [
-    "ground"
+    "ground",
+    "plants"
    ],
-   "triangles": 12800,
-   "bytes": 185356,
+   "triangles": 258320,
+   "bytes": 672080,
    "files": {
-    "model-before.glb": "62956e97c001027da6351eea1fe86a6faf8b683cae8746537830ed355931da16",
-    "walk-before.json": "e2d7d09506dd38d816fc990533b5c25e8b7a93f1306b904405073b46e25e67a9"
+    "model-before.glb": "1d1f54500f33f162ba28445c138ee67eff7c90ea42d1a716b99be2ec9df9de17",
+    "walk-before.json": "1191d595bcdde845043b4eed37c5647a1d693c29ccc18f09e4084cb7a5ccb6b6"
    }
   },
   "building": {
@@ -25,6 +27,7 @@
     "apadana-walls",
     "ground",
     "people",
+    "plants",
     "south-stair",
     "tachara-columns",
     "tachara-floor",
@@ -36,11 +39,11 @@
     "treasury",
     "tripylon-base"
    ],
-   "triangles": 89164,
-   "bytes": 588108,
+   "triangles": 1070944,
+   "bytes": 2708800,
    "files": {
-    "model-building.glb": "ce7343d736f99ff0f11fd1662ab1028fe23142cba1b9d65c94875be7780e0dab",
-    "walk-building.json": "759169a9573dc9bc44f44fa9a324ee03e9224b42f64f323c11ddc9320fc98bc7"
+    "model-building.glb": "e64fdf37ff633eaf3348ff5708bae309929e9490295ddadf91cf2b72fe3341b1",
+    "walk-building.json": "30e123b0ce6878e63852ee96cbc4644ee9c6268cfc6280e11de4da85bfb43af4"
    }
   },
   "complete": {
@@ -56,9 +59,11 @@
     "army-street",
     "battlement",
     "east-wall",
+    "furnishings",
     "gate-columns",
     "gate-doors",
     "gate-roof",
+    "gate-tank",
     "gate-walls",
     "grand-stair",
     "ground",
@@ -76,6 +81,7 @@
     "hundred-walls",
     "palace-h",
     "people",
+    "plants",
     "tachara-columns",
     "tachara-floor",
     "tachara-frames",
@@ -88,11 +94,11 @@
     "tripylon-frames",
     "tripylon-walls"
    ],
-   "triangles": 690916,
-   "bytes": 1852368,
+   "triangles": 5494542,
+   "bytes": 9304580,
    "files": {
-    "model-complete.glb": "45a93f1136c7cb245c5ad9386b49774a3320cd96840675aca551e286ba8fd9bc",
-    "walk-complete.json": "d85ea870253c2afeaeff606de27aca0736283ee891e9b39b90a7d7b073cbf785"
+    "model-complete.glb": "a51e87139e85effc04cc0df2fb86fa7224bcf56c6ee6ebed8bd1312a2ed0d3a5",
+    "walk-complete.json": "26d2c48ea2d5063de91ef0d006f91c6d603f96c53caa0f55722596822560ce00"
    }
   },
   "burned": {
@@ -104,9 +110,11 @@
     "apadana-walls",
     "army-street",
     "ash",
+    "court-rooms",
     "east-wall",
     "gate-columns",
     "gate-doors",
+    "gate-tank",
     "gate-walls",
     "grand-stair",
     "ground",
@@ -119,6 +127,7 @@
     "hundred-frames",
     "hundred-walls",
     "palace-h",
+    "plants",
     "tachara-floor",
     "tachara-frames",
     "tachara-platform",
@@ -127,13 +136,14 @@
     "treasury",
     "tripylon-base",
     "tripylon-frames",
-    "tripylon-walls"
+    "tripylon-walls",
+    "unfinished-gate"
    ],
-   "triangles": 234992,
-   "bytes": 1624276,
+   "triangles": 1961572,
+   "bytes": 5649520,
    "files": {
-    "model-burned.glb": "65d4a62000bb33f6eb4831e99377ca7b15ac20cffeafb30e47bf6d812d0fd2ed",
-    "walk-burned.json": "98dbdad9083eaf7190df0c2629ef1beb766f678431d4be2af56edd2df745b593"
+    "model-burned.glb": "161703952fe84fe17137cef4bb6fa46735ec69dc75cff0407cd0f0d7b2d765c7",
+    "walk-burned.json": "3c0a74c7bfd115a913e21a91e8a112633bfb3cd98302920d25cace5dcd26352d"
    }
   }
  }

@@ -21,8 +21,8 @@ Chronoglobe data licences
    Source commit: public/data/SOURCE_COMMIT.txt. Changes are shared under GPL-3.0.
 
 3. Everything else keeps its own licence (details in README.md, "Data & licenses"):
-   - public/places/: text and labels CC BY-SA 4.0. Building positions in the 3D models follow OpenStreetMap
-     outlines (c) OpenStreetMap contributors, ODbL 1.0 (through Overture Maps). Ground heights: Copernicus DEM
+   - public/places/: text, labels, models, drawn surfaces and reliefs CC BY-SA 4.0. The position of a place on the
+     map: (c) OpenStreetMap contributors, ODbL 1.0 (through Overture Maps). Ground heights: Copernicus DEM
      GLO-30, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS
      by the European Union and ESA; all rights reserved.
    - public/atlas/: Chronoglobe Atlas data, CC BY 4.0 (github.com/sajjaddadashpour/chronoglobe-atlas)

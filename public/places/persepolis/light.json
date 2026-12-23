@@ -1,0 +1,86 @@
+{
+ "_doc": "Written by tools/places/bake.py. Do not edit.",
+ "step": 2.0,
+ "scale": 1.6,
+ "sun": [
+  -0.7574,
+  0.4696,
+  0.454
+ ],
+ "sun_colour": [
+  3.55,
+  2.95,
+  2.2
+ ],
+ "zenith": [
+  0.2,
+  0.36,
+  0.72
+ ],
+ "horizon": [
+  0.74,
+  0.76,
+  0.76
+ ],
+ "ground": [
+  0.3,
+  0.25,
+  0.19
+ ],
+ "phases": {
+  "burned": {
+   "origin": [
+    -88.2,
+    -267.0,
+    -14.0
+   ],
+   "size": [
+    176,
+    265,
+    22
+   ]
+  },
+  "complete": {
+   "origin": [
+    -88.2,
+    -267.0,
+    -14.0
+   ],
+   "size": [
+    176,
+    265,
+    22
+   ]
+  },
+  "building": {
+   "origin": [
+    -88.2,
+    -267.0,
+    -14.0
+   ],
+   "size": [
+    176,
+    265,
+    22
+   ]
+  },
+  "before": {
+   "origin": [
+    -88.2,
+    -267.0,
+    -14.0
+   ],
+   "size": [
+    176,
+    265,
+    22
+   ]
+  }
+ },
+ "made_from": {
+  "burned": "161703952fe84fe17137cef4bb6fa46735ec69dc75cff0407cd0f0d7b2d765c7",
+  "complete": "a51e87139e85effc04cc0df2fb86fa7224bcf56c6ee6ebed8bd1312a2ed0d3a5",
+  "building": "e64fdf37ff633eaf3348ff5708bae309929e9490295ddadf91cf2b72fe3341b1",
+  "before": "1d1f54500f33f162ba28445c138ee67eff7c90ea42d1a716b99be2ec9df9de17"
+ }
+}

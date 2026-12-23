@@ -13,16 +13,33 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/<slug>/model-<phase>.glb` | the model of one phase, glTF binary. Built |
 | `public/places/<slug>/walk-<phase>.json` | floors and walls, for walking. Built |
 | `public/places/<slug>/build.json` | what was built from what. Built |
+| `public/places/<slug>/light-<phase>.bin.gz`, `light.json` | the light in every corner: sky, bounce and lamps. Built by `bake.py` |
+| `public/places/<slug>/sculptures.glb` | animals, people and plants, each in a near and a far version. Built by `sculptures.py` |
+| `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Drawn by `reliefs.py` |
+| `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Drawn by `tools/places/textures.py` |
 | `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out |
 | `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
 | `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
+| `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
 | `places3d.py` | the page, with the list of parts and sources as plain HTML |
 
 After changing `place.json` or the building code:
 
     node tools/places/build.mjs persepolis     # Node 18 or later, no packages, no network
     node tools/places/check.mjs persepolis     # walks the guided path with the visitor's own rules
+    python3 tools/places/bake.py persepolis complete   # only if a model changed; once for each phase
     python3 -m unittest -v tests/test_places.py
+
+The baking, texture, sculpture and relief tools need numpy, and some of them pillow, scipy, trimesh or
+embreex. The head of each file says which. Nothing is copied from a photograph or a published plate:
+surfaces, sculptures and reliefs are drawn by code from measurements and descriptions.
+
+## Size and speed
+
+Opening one phase stays under 25 MB, the place's own files taken together. Phones get shorter shadows,
+smaller surfaces, fewer blades of grass and simpler shapes sooner. The viewer lowers its resolution
+when frames get slow. `?tier=1` shows the phone version on a computer, `?tier=2` the full one. While a
+visitor stands still, the picture is refined over about 20 frames.
 
 ## The place file
 
@@ -57,8 +74,12 @@ phases and sources from it, so a correction shows in both.
 `confirmed` says that the part existed as described. It does not cover the points under `assumed`, or
 the exact position. Where buildings stand is labelled once for the whole place, in `frame.placement`.
 
-## Persepolis: what still needs checking
+## Persepolis: sources and what still needs checking
 
-- Schmidt, *Persepolis I* (1953), the excavation report, could not be opened when this was built.
-  Sizes come from Encyclopaedia Iranica. Positions come from OpenStreetMap outlines.
-- Rooms inside the Treasury and the west wing of the harem are left closed until that plan is read.
+- The plan, sizes and carvings follow Schmidt, *Persepolis I* (1953), which its publisher offers free
+  as a PDF (CC BY-NC-ND). We read and measure it. We do not copy its pictures.
+- Read, but not yet used room by room: *Persepolis II* and *III*, and *The Ritual Landscape at
+  Persepolis* (SAOC 72, 2017). The buildings on the plain and the garrison quarter are not modelled.
+- The sculptures and reliefs are our own, in the manner of the originals. A comparison with museum
+  photographs by a specialist would improve them.
+- Wall heights, the high windows and most colours are estimates. Each is listed under `assumed`.

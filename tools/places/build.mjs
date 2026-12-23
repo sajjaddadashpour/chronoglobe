@@ -9,7 +9,7 @@ import { Scene, glb } from './lib.mjs';
 const slug = process.argv[2];
 if (!/^[a-z0-9-]+$/.test(slug || '')) { console.error('usage: node tools/places/build.mjs <slug>'); process.exit(2); }
 const root = new URL('../../', import.meta.url), out = new URL(`public/places/${slug}/`, root);
-const inputs = [`public/places/${slug}/place.json`, 'tools/places/lib.mjs', `tools/places/${slug}/model.mjs`, `tools/places/${slug}/terrain.json`];
+const inputs = [`public/places/${slug}/place.json`, 'tools/places/lib.mjs', `tools/places/${slug}/model.mjs`, `tools/places/${slug}/terrain.json`, `public/places/${slug}/reliefs.json`];
 const place = JSON.parse(readFileSync(new URL(inputs[0], root)));
 const { build, materials } = await import(`./${slug}/model.mjs`);
 const sha = f => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex');

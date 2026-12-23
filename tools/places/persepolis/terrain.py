@@ -16,19 +16,23 @@ import os
 
 import numpy as np
 import rasterio
-from rasterio.windows import from_bounds
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLACE = json.load(open(os.path.join(HERE, '..', '..', '..', 'public', 'places', 'persepolis', 'place.json'), encoding='utf-8'))
-URL = ('/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_E052_00_DEM/'
-       'Copernicus_DSM_COG_10_N29_00_E052_00_DEM.tif')
+URL = '/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/{0}/{0}.tif'
+TILES = [(n, e) for n in (29, 30) for e in (52, 53)]
 COURT = 1625.0  # DEM height of the terrace court, metres
 
 
 def axis():
-    near = np.arange(-360, 361, 12.0)
-    far = [420, 500, 600, 720, 860, 1020, 1200, 1400, 1650, 1950]
-    return np.array([-v for v in reversed(far)] + list(near) + far)
+    """Every 12 m near the terrace, then ever wider steps out to the mountains round the plain."""
+    near, far, step = list(np.arange(-360, 361, 12.0)), [], 14.0
+    v = 360.0
+    while v < 26000:
+        step *= 1.16
+        v += step
+        far.append(round(v))
+    return np.array([-v for v in reversed(far)] + near + far, float)
 
 
 def inside(poly, x, y):
@@ -55,19 +59,28 @@ def main():
     rot = math.radians(fr['plan_north_west_of_true_north_deg'])
     kx, ky = 111320 * math.cos(math.radians(lat0)), 110860
     xs = ys = axis()
-    with rasterio.open(URL) as d:
-        w = from_bounds(lng0 - .035, lat0 - .03, lng0 + .035, lat0 + .03, d.transform)
-        dem, t = d.read(1, window=w).astype(float), d.window_transform(w)
-    flat = blur(dem, 40)
-    dem = np.where(dem < COURT - 6, np.minimum(flat, COURT - 6), dem)
+    dem = np.zeros((7200, 7200))  # the four 1 degree tiles, 1 arc second, north at the top
+    for n, e in TILES:
+        name = f'Copernicus_DSM_COG_10_N{n:02d}_00_E{e:03d}_00_DEM'
+        with rasterio.open(URL.format(name)) as d:
+            dem[(30 - n) * 3600:(31 - n) * 3600, (e - 52) * 3600:(e - 51) * 3600] = d.read(1)
+    low = [dem]  # the same ground, averaged over ever larger squares, for the distant steps
+    while low[-1].shape[0] > 450:
+        a = low[-1]
+        low.append(a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).mean((1, 3)))
+    r0, c0 = int((31 - lat0) * 3600) - 110, int((lng0 - 52) * 3600) - 110
+    part = dem[r0:r0 + 220, c0:c0 + 220]
+    dem[r0:r0 + 220, c0:c0 + 220] = np.where(part < COURT - 6, np.minimum(blur(part, 40), COURT - 6), part)
 
     def sample(x, y):  # plan metres -> DEM height
         e, n = x * math.cos(rot) - y * math.sin(rot), x * math.sin(rot) + y * math.cos(rot)
-        c, r = ~t * (lng0 + e / kx, lat0 + n / ky)
-        c, r = min(max(c - .5, 0), dem.shape[1] - 2), min(max(r - .5, 0), dem.shape[0] - 2)
+        k = int(max(0, min(len(low) - 1, math.log2(max(1, math.hypot(x, y) * .16 / 60)))))
+        a, f = low[k], 2 ** k
+        c, r = (lng0 + e / kx - 52) * 3600 / f - .5, (31 - lat0 - n / ky) * 3600 / f - .5
+        c, r = min(max(c, 0), a.shape[1] - 2), min(max(r, 0), a.shape[0] - 2)
         i, j = int(r), int(c)
         u, v = c - j, r - i
-        return ((dem[i, j] * (1 - u) + dem[i, j + 1] * u) * (1 - v) + (dem[i + 1, j] * (1 - u) + dem[i + 1, j + 1] * u) * v) - COURT
+        return ((a[i, j] * (1 - u) + a[i, j + 1] * u) * (1 - v) + (a[i + 1, j] * (1 - u) + a[i + 1, j + 1] * u) * v) - COURT
 
     h = np.array([[sample(x, y) for x in xs] for y in ys])
     poly = PLACE['terrace_outline']

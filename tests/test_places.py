@@ -82,7 +82,7 @@ class PlaceFiles(unittest.TestCase):
         self.assertIn('no source', broken(lambda e, p: e['terrace'].update(sources=[])))
         self.assertIn('no known label', broken(lambda e, p: e['terrace'].pop('label')))
         self.assertIn('not allowed', broken(lambda e, p: e['apadana-roof'].update(label='confirmed')))
-        self.assertIn('nobody opened', broken(lambda e, p: e['terrace']['sources'].append({'id': 'schmidt1953', 'says': 'x'})))
+        self.assertIn('nobody opened', broken(lambda e, p: e['terrace']['sources'].append({'id': 'unread', 'says': 'x'}) or p['sources'].append({'id': 'unread', 'tier': 'scholarly', 'opened': 'no'})))
         self.assertIn('confirmed without', broken(lambda e, p: e['terrace'].update(sources=[{'id': 'livius', 'says': 'x'}])))
         self.assertIn('gap', broken(lambda e, p: p['phases'][1].update(to=-480)))
 
@@ -104,7 +104,18 @@ class Models(unittest.TestCase):
                 with open(os.path.join(ROOT, f), 'rb') as fh:
                     self.assertEqual(hashlib.sha256(fh.read()).hexdigest(), h, f'{f} changed: run node tools/places/build.mjs {s}')
             self.assertEqual(set(b['phases']), {x['id'] for x in p['phases']})
-            self.assertLess(sum(ph['bytes'] for ph in b['phases'].values()), 25e6, 'a place stays under 25 MB')
+            baked = load(s, 'light.json')['made_from']
+            for ph, r in b['phases'].items():
+                self.assertEqual(baked[ph], r['files'][f'model-{ph}.glb'], f'light-{ph} is old: run python3 tools/places/bake.py {s} {ph}')
+
+    def test_one_phase_opens_with_less_than_25_mb(self):
+        for s in places3d.SLUGS:
+            size = lambda *a: os.path.getsize(os.path.join(PLACES, *a))  # noqa: E731
+            shared = sum(size('surfaces', f) for f in os.listdir(os.path.join(PLACES, 'surfaces')))
+            shared += sum(size(s, f) for f in ('place.json', 'sculptures.glb', 'reliefs.json', 'relief-colour.webp', 'relief-form.webp'))
+            for ph in load(s)['phases']:
+                own = sum(size(s, f) for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json'))
+                self.assertLess(shared + own, 25e6, ph['id'])
 
     def test_every_shape_names_its_element(self):
         for s in places3d.SLUGS:
@@ -115,7 +126,8 @@ class Models(unittest.TestCase):
                 self.assertEqual((b[:4], struct.unpack_from('<I', b, 8)[0]), (b'glTF', len(b)))
                 g = json.loads(b[20:20 + struct.unpack_from('<I', b, 12)[0]])
                 there = {e['id'] for e in p['elements'] if e['phases'][ph['id']] != 'absent'}
-                self.assertEqual({n['extras']['element'] for n in g['nodes']}, there, ph['id'])
+                seen = {n['extras']['element'] for n in g['nodes']} | {q['element'] for q in g['scenes'][0]['extras']['props']}
+                self.assertEqual(seen, there, ph['id'])
 
     @unittest.skipUnless(shutil.which('node'), 'needs Node')
     def test_the_guided_path_can_be_walked(self):
@@ -128,13 +140,13 @@ class Models(unittest.TestCase):
         code = ("import{readFileSync as r}from'node:fs';import{Walk}from'./public/places/walk.mjs';"
                 "const w=new Walk(JSON.parse(r('public/places/persepolis/walk-complete.json')));"
                 "const go=(x,y,dx,dy,n)=>{let p=w.start(x,y);for(let i=0;i<n;i++)p=w.move(p,dx,dy);return p};"
-                "console.log(JSON.stringify([go(-40,60,.1,0,400),go(0,52,0,.1,400),go(-120,0,.1,0,1200),go(0.9,16,.1,0,400)]))")
+                "console.log(JSON.stringify([go(82,30,0,.1,300),go(57,1.9,.1,0,400),go(-120,0,.1,0,1200),go(6.5,1.8,.1,.1,600)]))")
         out = subprocess.run(['node', '--input-type=module', '-e', code], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         court, podium, plain, column = json.loads(out)
-        self.assertLess(court['x'], 0.1)                      # walks 40 m along the open court
-        self.assertAlmostEqual(podium['z'], 3, 1)             # stays on the podium, never drops off its edge
-        self.assertLess(plain['x'], -65)                      # the terrace wall cannot be walked through
-        self.assertLess(column['x'], 32)                      # stopped by the hall wall or a column
+        self.assertGreater(court['y'], 59)                    # walks 30 m along the open court
+        self.assertAlmostEqual(podium['z'], 2.7, 1)           # stays on the stair landing, never drops off its edge
+        self.assertLess(plain['x'], -62)                      # the terrace wall cannot be walked through
+        self.assertLess(column['x'], 11)                      # stopped by the first column
 
 
 class Pages(unittest.TestCase):
