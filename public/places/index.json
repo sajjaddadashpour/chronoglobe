@@ -1,6 +1,7 @@
 {
  "_doc": "Places with a 3D model. site is the title in public/data/sites.json whose card gets the Enter in 3D button. See docs/places.md.",
  "places": [
-  {"slug": "persepolis", "site": "Persepolis"}
+  {"slug": "persepolis", "site": "Persepolis"},
+  {"slug": "ugarit", "site": "Ugarit"}
  ]
 }

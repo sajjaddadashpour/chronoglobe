@@ -1,0 +1,146 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/ugarit/place.json": "9b488900beb96a1db416738122b00385388933b26cacf0baf4bb3935a29d45bb",
+  "tools/places/lib.mjs": "6e3c996342bb4447c46f19958840d47658b2e9571111227fc0a1f2bb52d6a5e8",
+  "tools/places/ugarit/model.mjs": "0a2555d34fd5f94ce2ecae2d02bef2ebb1bf93077535a968b8f3d5826eb8ccb4",
+  "tools/places/ugarit/terrain.json": "b7fd8e81983c2282629ef067b92e588637097c4e47d1386136b70593ba604b82",
+  "public/places/ugarit/reliefs.json": "bac5981e927a90c510f2f6f13ccba2ac5ea04b6625a32220043f9fef31b08631",
+  "tools/places/plants.mjs": "bb47d9d260c1a9937d6bc33cf0231be1e42ff07319cf51378404b4163fb4d570",
+  "tools/places/ugarit/city.json": "e1889e27110d20ea68c1297df4f9fae3da734d446401089b1de582d9fd5339d8",
+  "tools/places/ugarit/city.mjs": "18200e1f0f86260a2d19f174c78bcac24e1ce765bc3de3fa8d39b13b11c5d671"
+ },
+ "phases": {
+  "before": {
+   "elements": [
+    "ground",
+    "sapan",
+    "scrub",
+    "sea"
+   ],
+   "triangles": 5079458,
+   "bytes": 3075936,
+   "files": {
+    "model-before.glb": "ba1a54c85e087d416b4d1f65cfa51150fb1235847ea1493a150f1908b1e2c336",
+    "walk-before.json": "b94c60561810f1008cf0e6be795ea437fbd31f917d69ce678cd322884bd337e0"
+   }
+  },
+  "first": {
+   "elements": [
+    "altar",
+    "anchors",
+    "animals",
+    "annexe-east",
+    "annexe-west",
+    "fields",
+    "furnishings",
+    "gate",
+    "ground",
+    "houses",
+    "mamy",
+    "market",
+    "palace",
+    "people",
+    "porch",
+    "precinct",
+    "priest-house",
+    "rampart",
+    "rear-gate",
+    "royal-statue",
+    "sapan",
+    "sea",
+    "ships",
+    "square",
+    "stelae",
+    "tablets",
+    "temple-base",
+    "temple-east",
+    "temple-hall",
+    "temple-top",
+    "temple-walls",
+    "town-trees",
+    "west-stairs"
+   ],
+   "triangles": 78325785,
+   "bytes": 17686052,
+   "files": {
+    "model-first.glb": "296075eb813137ca6f75c7b00f2811c4f4e25788ce6bb085184ae86a191817df",
+    "walk-first.json": "df2ba4f5afbfdf41bc705388fc08d7217cdfbe9d2019aa3fb17c65e60c18401c"
+   }
+  },
+  "complete": {
+   "elements": [
+    "altar",
+    "anchors",
+    "animals",
+    "annexe-east",
+    "annexe-west",
+    "fields",
+    "furnishings",
+    "gate",
+    "ground",
+    "houses",
+    "mamy",
+    "market",
+    "palace",
+    "people",
+    "platform",
+    "porch",
+    "precinct",
+    "priest-house",
+    "rampart",
+    "rear-gate",
+    "royal-statue",
+    "sapan",
+    "sea",
+    "ships",
+    "square",
+    "stelae",
+    "stelae-dagan",
+    "tablets",
+    "temple-base",
+    "temple-hall",
+    "temple-top",
+    "temple-walls",
+    "town-trees",
+    "west-stairs"
+   ],
+   "triangles": 78321392,
+   "bytes": 17644652,
+   "files": {
+    "model-complete.glb": "c416e49acf478f8d08b56642726fcf4925c699c733a0a3fc1b88a4dd75b7876d",
+    "walk-complete.json": "cb6a1f61b2e610ab6a83449d55376172cd186d161ae6f26c1a6812417431c402"
+   }
+  },
+  "ruin": {
+   "elements": [
+    "altar",
+    "anchors",
+    "annexe-east",
+    "annexe-west",
+    "gate",
+    "ground",
+    "houses",
+    "palace",
+    "platform",
+    "precinct",
+    "priest-house",
+    "rampart",
+    "rear-gate",
+    "sapan",
+    "scrub",
+    "sea",
+    "square",
+    "temple-base",
+    "temple-walls",
+    "west-stairs"
+   ],
+   "triangles": 2178036,
+   "bytes": 9019832,
+   "files": {
+    "model-ruin.glb": "3f5b89e53eccde152450081cbde83a1d3d88b13470d3ccd06ca57226972517c2",
+    "walk-ruin.json": "61687a8f573474f3831b8b0e338f4edd6c2b67518381a83e76a0662a13c90d04"
+   }
+  }
+ }
+}

@@ -1,0 +1,2001 @@
+{
+ "_doc": "Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs ugarit after a change.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "ugarit",
+ "name": "Ugarit",
+ "site": "Ugarit",
+ "qid": "Q191369",
+ "summary": "Port city of the Bronze Age on the Syrian coast, with the tower temple of the storm god Baal on its highest point. Destroyed about 1190 BCE and never rebuilt.",
+ "reviewed": "2026-12-23",
+ "frame": {
+  "_doc": "Plan axes in metres: x to plan east, y to plan north, z up from the floor of the temple porch. The origin is the middle of the porch.",
+  "origin": {
+   "lat": 35.6035,
+   "lng": 35.7859
+  },
+  "plan_north_west_of_true_north_deg": 9,
+  "placement": {
+   "label": "debated",
+   "why": "The temple plan is measured from the open model to a few centimetres. The town plan is fitted to the outline of the mound in height data, so everything together can be off by about 30 m. The sun shows about four in the afternoon in late September, the season of the new wine. That is our choice.",
+   "sources": [
+    "valek2025",
+    "copernicus"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "Before the temple",
+   "from": null,
+   "to": -1901,
+   "year": -2000,
+   "date": "before c. 1900 BCE",
+   "text": "People had lived on this hill for thousands of years. We cannot show their town, so you see only the hill, the coast and Mount Sapan.",
+   "start": {
+    "at": [
+     -2,
+     -12
+    ],
+    "look": [
+     -200,
+     -100,
+     -12
+    ]
+   },
+   "sources": [
+    "wiki",
+    "copernicus"
+   ]
+  },
+  {
+   "id": "first",
+   "name": "Two towers",
+   "from": -1900,
+   "to": -1251,
+   "year": -1300,
+   "date": "c. 1300 BCE",
+   "text": "Two temple towers stand above the town. About 1250 BCE both collapse, perhaps in an earthquake.",
+   "start": {
+    "at": [
+     -44,
+     -14.5
+    ],
+    "look": [
+     -15,
+     -10,
+     1.6
+    ]
+   },
+   "sources": [
+    "gilibert2021",
+    "valek2025"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "Last great days",
+   "from": -1250,
+   "to": -1190,
+   "year": -1200,
+   "date": "c. 1200 BCE",
+   "text": "The temple of Baal stands again. Merchants, scribes and sailors fill the town, two generations before its end.",
+   "start": {
+    "at": [
+     -44,
+     -14.5
+    ],
+    "look": [
+     -15,
+     -10,
+     1.6
+    ]
+   },
+   "sources": [
+    "gilibert2021",
+    "valek2025"
+   ]
+  },
+  {
+   "id": "ruin",
+   "name": "After the fall",
+   "from": -1189,
+   "to": null,
+   "year": -1150,
+   "date": "after c. 1190 BCE",
+   "text": "The town burned about 1190 BCE and was left. The walls fell and the earth covered them until a farmer struck a tomb in 1928.",
+   "start": {
+    "at": [
+     -44,
+     -14.5
+    ],
+    "look": [
+     -15,
+     -10,
+     -0.4
+    ]
+   },
+   "sources": [
+    "kaniewski2011",
+    "wiki"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "Land and sea",
+  "town": "The town",
+  "square": "Square with the Stairway",
+  "precinct": "Sacred precinct",
+  "temple": "Temple of Baal",
+  "priest": "House of the High Priest",
+  "second": "The second temple",
+  "life": "Daily life"
+ },
+ "elements": [
+  {
+   "id": "ground",
+   "building": "land",
+   "name": "The hill and its country",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "The mound of Ras Shamra and the land round it, from satellite height data.",
+   "assumed": [
+    "Today's surface stands in for the ancient one. Streets are levelled by hand, and the dug trenches of the palace are smoothed.",
+    "Grass, soil and scrub are drawn, not surveyed.",
+    "The plan is fitted to the outline of the mound to within about 30 m."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Heights every 30 m, cut to the plan. The mound is 28 hectares and about 20 m high (Wikipedia agrees)."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "standing"
+   }
+  },
+  {
+   "id": "sapan",
+   "building": "land",
+   "name": "Mount Sapan",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "The home of the storm god Baal in the myths of Ugarit, today Jebel Aqra, 1,700 m high, on the northern skyline.",
+   "assumed": [
+    "Its distance follows from coordinates, about 42 km. Wikipedia's article on Ugarit says 30 km."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "The shape of the mountain."
+    },
+    {
+     "id": "teba2024",
+     "says": "The temple stood on the highest point of the hill and was a landmark. The link between the two high places is widely discussed."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "standing"
+   }
+  },
+  {
+   "id": "sea",
+   "building": "land",
+   "name": "The Mediterranean",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The sea lies a little over two kilometres to the west. The harbour of Minet el-Beida is the white bay.",
+   "assumed": [
+    "The coast of the Bronze Age ran a little differently, but how is not shown."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "The coastline today."
+    },
+    {
+     "id": "anchors2024",
+     "says": "Ships made for the harbour of Minet el-Beida, and the temple tower could guide them."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "standing"
+   }
+  },
+  {
+   "id": "scrub",
+   "building": "land",
+   "name": "Wild plants",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: no source records what grew on the mound before the first temple or after the fall.",
+   "what": "Bushes, wild olive and pine on ground that nobody farms.",
+   "assumed": [
+    "Every plant and its place."
+   ],
+   "sources": [
+    {
+     "id": "watson2004",
+     "says": "Pine, oak, terebinth, olive and other trees are named in the texts of Ugarit."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "first": "absent",
+    "complete": "absent",
+    "ruin": "standing"
+   }
+  },
+  {
+   "id": "fields",
+   "building": "land",
+   "name": "Olive groves and vineyards",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the crops are recorded, the plots are not.",
+   "what": "Olives, vines, figs, almonds and a few date palms on small plots round the town, a week or two into the grape harvest.",
+   "assumed": [
+    "The plots, their size and every plant."
+   ],
+   "sources": [
+    {
+     "id": "pollen2024",
+     "says": "Vines and olives were grown in the country of Ugarit."
+    },
+    {
+     "id": "watson2004",
+     "says": "The texts name olive, grape, fig, almond, pomegranate and date palm."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "ships",
+   "building": "land",
+   "name": "Ships off the harbour",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the trade is certain, these ships are drawn from general knowledge.",
+   "what": "Round-hulled traders with one square sail, at anchor and under way.",
+   "assumed": [
+    "Their number, place and shape."
+   ],
+   "sources": [
+    {
+     "id": "anchors2024",
+     "says": "Sailors who used the harbour gave stone anchors to the temple."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "rampart",
+   "building": "town",
+   "name": "Town wall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A stone wall on the edge of the mound.",
+   "assumed": [
+    "Its line along the whole edge, its height of 4.6 m and its width. Only a stretch in the west was dug, and we have not read that report."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "The plan gives the outline of the mound."
+    },
+    {
+     "id": "wiki",
+     "says": "Describes a fortified city."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "houses",
+   "building": "town",
+   "name": "Houses and lanes",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Houses of stone and timber with flat roofs, pressed together round small yards. The lanes are laid out in kind, not wall by wall.",
+   "assumed": [
+    "The place of every single house, door and window.",
+    "Storey height of 3 m, and which houses have a second floor.",
+    "The colours of the plaster, the roof shelters, washing lines and drying fruit."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "Streets 1.5 to 3 m wide, winding and shaded. Houses of several storeys with flat roofs round small courtyards, about 130 to 140 square metres on the ground floor, modest ones 50 to 90. Some 6,000 to 8,000 people."
+    },
+    {
+     "id": "valek2025",
+     "says": "The way the walls run in each quarter is measured from the plan."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "town-trees",
+   "building": "town",
+   "name": "Trees in the yards",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: gardens are recorded, not what grew in which yard.",
+   "what": "Figs, pomegranates, almonds and vines on trellises.",
+   "assumed": [
+    "Every plant and its place."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "There were gardens inside some blocks of houses."
+    },
+    {
+     "id": "watson2004",
+     "says": "Names fig, pomegranate, almond and grape."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "palace",
+   "building": "town",
+   "name": "Royal palace",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "The palace of the kings, near the western edge: large rooms and open courts.",
+   "assumed": [
+    "The rooms inside the outline are laid out by rule.",
+    "A height of one and two storeys."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "The outline on the plan."
+    },
+    {
+     "id": "met",
+     "says": "The royal palace was one of the grandest of its time."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "square",
+   "building": "square",
+   "name": "Square with the Stairway",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "An open place below the temple, on the way up from the town.",
+   "assumed": [
+    "Its exact outline and its surface of beaten earth."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "A square of at least 500 square metres at the foot of the stairway, worked out from the slope and the finds and not excavated."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "west-stairs",
+   "building": "square",
+   "name": "Stairway to the temple",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Twelve broad steps from the square to the gate.",
+   "assumed": [
+    "The number of steps and the low walls beside the landing.",
+    "The foot of the stairs is set to our level for the square."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "Measured from this open 3D model, which follows the drawings and argument of Olivier Callot (2011)."
+    },
+    {
+     "id": "gilibert2021",
+     "says": "A stairway led up from the west to the sacred precinct."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "stelae",
+   "building": "square",
+   "name": "Four stelae of the gods",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "why": "The stones survive in museums. Where each one stood is a reconstruction.",
+   "what": "Carved stones that everyone could see: Baal with the thunderbolt, Baal with the cartouche, a winged goddess and a god with a plumed crown.",
+   "assumed": [
+    "Which stone stood in which place, and their bases.",
+    "The carvings are our own drawings after descriptions, not copies. The three smaller stones are simplified.",
+    "Traces of colour."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "Four relief stelae were set up outside the gate, in view of all (RS 4.427, 4.429+, 2.038 and 2.037)."
+    },
+    {
+     "id": "louvre-baal",
+     "says": "Baal with the thunderbolt is limestone, 144 cm high and 57.5 cm wide, found west of the temple in 1932."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "market",
+   "building": "square",
+   "name": "Stalls on the square",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: nothing like this can be dug up.",
+   "what": "Awnings, baskets of fruit and storage jars.",
+   "assumed": [
+    "Everything."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "Describes open squares as places of market and meeting. The market is recorded for the Central Square, not for this one."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "precinct",
+   "building": "precinct",
+   "name": "Precinct wall and court",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A walled court round the temple.",
+   "assumed": [
+    "The wall's height of about 4 m.",
+    "The court is levelled at 0.9 m below the porch."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "Measured from this open 3D model, which follows the drawings and argument of Olivier Callot (2011)."
+    },
+    {
+     "id": "gilibert2021",
+     "says": "The temple stood in a precinct with a court and an altar."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "gate",
+   "building": "precinct",
+   "name": "Main gate",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The way in from the west, with a passage and steps up to the court.",
+   "assumed": [
+    "Its height and the open doors."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "Measured from this open 3D model, which follows the drawings and argument of Olivier Callot (2011)."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "altar",
+   "building": "precinct",
+   "name": "Altar in the court",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A stepped stone altar in front of the temple. Sheep, goats and cattle were offered here.",
+   "assumed": [
+    "Three small steps on the south side.",
+    "A shallow basin on the top."
+   ],
+   "sources": [
+    {
+     "id": "teba2024",
+     "says": "The altar measures 2.2 by 2.2 m."
+    },
+    {
+     "id": "gilibert2021",
+     "says": "A stepped altar stood in the court."
+    },
+    {
+     "id": "valek2025",
+     "says": "Measured from this open 3D model, which follows the drawings and argument of Olivier Callot (2011)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "annexe-west",
+   "building": "precinct",
+   "name": "North-west annexe",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A side building against the temple.",
+   "assumed": [
+    "Its height, door and roof. The inside is not shown."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "Measured from this open 3D model, which follows the drawings and argument of Olivier Callot (2011)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "annexe-east",
+   "building": "precinct",
+   "name": "South-east annexe",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A side building in the corner of the court, perhaps for the priests' work.",
+   "assumed": [
+    "Its height, doors and roof. The inside is not shown."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "Measured from this open 3D model, which follows the drawings and argument of Olivier Callot (2011)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "rear-gate",
+   "building": "precinct",
+   "name": "Rear entrance",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A back way from the street of the High Priest's house, screened by a low wall.",
+   "assumed": [
+    "The steps down to the street and the screen's opening."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "Measured from this open 3D model, which follows the drawings and argument of Olivier Callot (2011)."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "royal-statue",
+   "building": "precinct",
+   "name": "Statue of a king",
+   "evidence": "excavated",
+   "label": "debated",
+   "why": "That the statue existed is recorded. Its look is our drawing.",
+   "what": "A stone king facing the altar.",
+   "assumed": [
+    "Its look, size and place. Only that there was such a statue is recorded in what we read."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "A statue of a king of Ugarit stood in the court."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "temple-base",
+   "building": "temple",
+   "name": "Foundations and front steps",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Massive foundations of large cut blocks. They still stand on the mound.",
+   "assumed": [
+    "The number of steps.",
+    "The plan is drawn square. The real walls turn by up to one degree."
+   ],
+   "sources": [
+    {
+     "id": "teba2024",
+     "says": "Describes the remains on the highest point of the hill."
+    },
+    {
+     "id": "valek2025",
+     "says": "Measured from this open 3D model, which follows the drawings and argument of Olivier Callot (2011)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "temple-walls",
+   "building": "temple",
+   "name": "Walls of the temple",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "why": "Only the lowest courses were found. The height is worked out.",
+   "what": "A hall and a larger room behind it, with stone below, plaster above and beam ends in rows.",
+   "assumed": [
+    "All heights above the lowest courses.",
+    "White plaster above a skin of cut stone.",
+    "Doors, slit windows and beam ends as in the open model."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "Follows Callot: a tower temple 18 to 20 m high, an estimate from the thickness of the walls and the stairs."
+    },
+    {
+     "id": "gilibert2021",
+     "says": "Two temple towers rose above the town."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "porch",
+   "building": "temple",
+   "name": "Porch columns",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Two wooden columns on stone bases in the entrance.",
+   "assumed": [
+    "Their shape and that they were wood."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "Measured from this open 3D model, which follows the drawings and argument of Olivier Callot (2011)."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "temple-hall",
+   "building": "temple",
+   "name": "Great hall, stairs and upper floors",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Pillars, a stone stair, a gallery and the way up to the roof.",
+   "assumed": [
+    "The run of the upper stairs, the gallery and the rails are ours, planned so that a person can climb to the top.",
+    "The floor of lime plaster."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "Follows Callot: a massive stair in the main room led to the roof."
+    },
+    {
+     "id": "teba2024",
+     "says": "The temple had three levels."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "temple-top",
+   "building": "temple",
+   "name": "Top of the tower",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "why": "No part of it survives. The model sets it where the thick walls and the texts allow it.",
+   "what": "An upper room with a tall window over the front, and an altar on the roof.",
+   "assumed": [
+    "Everything above the main roof, including the outside stair.",
+    "That the roof altar stood here."
+   ],
+   "sources": [
+    {
+     "id": "valek2025",
+     "says": "Measured from this open 3D model, which follows the drawings and argument of Olivier Callot (2011)."
+    },
+    {
+     "id": "gilibert2021",
+     "says": "In the festival of the first wine the king offered a ram on a roof."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "anchors",
+   "building": "temple",
+   "name": "Stone anchors",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Ship's anchors of stone, given to the god by sailors. Some weigh a few kilograms, one about half a ton.",
+   "assumed": [
+    "Which one lay where, and their number here."
+   ],
+   "sources": [
+    {
+     "id": "anchors2024",
+     "says": "Anchors of a few kilograms to about half a ton lay in the main room and in the walls, and two in the court."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "standing"
+   }
+  },
+  {
+   "id": "mamy",
+   "building": "temple",
+   "name": "Stela of Mamy",
+   "evidence": "excavated",
+   "label": "debated",
+   "why": "The stone is real and was found in the temple. Where it stood is a guess.",
+   "what": "A small red stone, set up by an Egyptian official for Baal of Sapan.",
+   "assumed": [
+    "Its place in the hall.",
+    "The carving is our own simple drawing."
+   ],
+   "sources": [
+    {
+     "id": "louvre-mamy",
+     "says": "Dark red sandstone, 40 by 25 cm, found in the temple."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "furnishings",
+   "building": "temple",
+   "name": "Braziers, jars, benches and a curtain",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the furniture of the temple is not recorded.",
+   "what": "Things a working temple needs.",
+   "assumed": [
+    "Everything here."
+   ],
+   "sources": [
+    {
+     "id": "anchors2024",
+     "says": "Describes the finds of the main room, mostly anchors and weights."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "priest-house",
+   "building": "priest",
+   "name": "House of the High Priest",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A large house between the two temples, where scribes learned and copied. The myths of Baal were found here on clay tablets.",
+   "assumed": [
+    "The rooms, doors and upper floor are ours. Only the outline is measured.",
+    "That it already stood while both towers did."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "The High Priest's house stood between the two temples."
+    },
+    {
+     "id": "valek2025",
+     "says": "The outline on the plan."
+    },
+    {
+     "id": "met",
+     "says": "The tablets of Ugarit hold the myths of Baal and an alphabet of thirty signs."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "tablets",
+   "building": "priest",
+   "name": "Tablets on the shelves",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the tablets are real, their shelves are a guess.",
+   "what": "Clay tablets put away on wooden shelves.",
+   "assumed": [
+    "The shelves, and how the tablets were kept."
+   ],
+   "sources": [
+    {
+     "id": "met",
+     "says": "Thousands of tablets were found in the city."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "temple-east",
+   "building": "second",
+   "name": "Second temple tower",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A twin of the temple of Baal, 60 m to the south-east. It is often called the temple of Dagan.",
+   "assumed": [
+    "Its upper parts are copied from the temple of Baal."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "Two temple towers stood until about 1250 BCE, when they collapsed. Only one was built again."
+    },
+    {
+     "id": "valek2025",
+     "says": "Its place on the plan."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "absent",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "platform",
+   "building": "second",
+   "name": "Platform of the fallen temple",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "After the collapse the second temple was levelled into an open platform.",
+   "assumed": [
+    "Its height of about one metre, its steps and the loose stones."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "The ruin was made into a platform with two inscribed stelae."
+    }
+   ],
+   "dates": "reconstructed",
+   "phases": {
+    "before": "absent",
+    "first": "absent",
+    "complete": "standing",
+    "ruin": "ruin"
+   }
+  },
+  {
+   "id": "stelae-dagan",
+   "building": "second",
+   "name": "Two inscribed stelae",
+   "evidence": "excavated",
+   "label": "debated",
+   "why": "The stones are real. Their places here are a guess.",
+   "what": "Two stones that record offerings to the god Dagan.",
+   "assumed": [
+    "Where they stood, their shape and their sizes here.",
+    "The signs on them are suggested and cannot be read."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "RS 6.021 and RS 6.028 stood at the platform."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "absent",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the clothes follow pictures of Syrians by their neighbours.",
+   "what": "Priests, scribes, porters and townspeople in long fringed robes or short kilts.",
+   "assumed": [
+    "Every person, face and gesture. The women's dress is the least certain."
+   ],
+   "sources": [
+    {
+     "id": "bm-sobekhotep",
+     "says": "Syrian envoys in an Egyptian tomb painting of about 1400 BCE wear long white robes with coloured hems, and pointed beards."
+    },
+    {
+     "id": "gilibert2021",
+     "says": "Between 6,000 and 8,000 people lived here."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Animals",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the kinds are recorded, these animals are not.",
+   "what": "Laden donkeys, rams and an ox for the altar, goats and pigeons.",
+   "assumed": [
+    "Every animal and its place."
+   ],
+   "sources": [
+    {
+     "id": "gilibert2021",
+     "says": "Donkeys carried goods through the lanes. Sheep, goats and cattle were offered, once seven bulls and seven rams."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "Statue of the god in the hall",
+   "why": "No source we opened describes one, so the hall has none.",
+   "sources": [
+    "valek2025"
+   ]
+  },
+  {
+   "name": "The town before 1900 BCE",
+   "why": "People lived here since the Stone Age, but we found no plan we could use.",
+   "sources": [
+    "wiki"
+   ]
+  },
+  {
+   "name": "Houses of the harbour",
+   "why": "The harbour town at Minet el-Beida was dug, but we have not opened a plan of it.",
+   "sources": [
+    "anchors2024"
+   ]
+  },
+  {
+   "name": "Fire and destruction",
+   "why": "The end about 1190 BCE is dated from tablets and radiocarbon. We show the quiet ruin, not the attack.",
+   "sources": [
+    "kaniewski2011"
+   ]
+  }
+ ],
+ "path": {
+  "before": [
+   {
+    "title": "An empty hill, for us",
+    "at": [
+     -14,
+     -40
+    ],
+    "look": [
+     -2400,
+     -330,
+     -60
+    ],
+    "via": [],
+    "text": "The sea lies a little over two kilometres to the west. The hill is a mound of older towns, one on top of the other.",
+    "elements": [
+     "ground",
+     "sea"
+    ]
+   },
+   {
+    "title": "Mount Sapan",
+    "at": [
+     -10,
+     -60
+    ],
+    "look": [
+     22600,
+     35400,
+     1100
+    ],
+    "via": [],
+    "text": "The peak in the north is the highest on this coast. Later stories made it the home of the storm god.",
+    "elements": [
+     "sapan"
+    ]
+   }
+  ],
+  "first": [
+   {
+    "title": "Square with the Stairway",
+    "at": [
+     -33,
+     -17.4
+    ],
+    "look": [
+     -8,
+     -7,
+     5
+    ],
+    "via": [],
+    "text": "Lanes from the whole town end below the temple. Nobody has dug this square. It is worked out from the slope and from what was found at its edge.",
+    "elements": [
+     "square",
+     "west-stairs",
+     "houses"
+    ]
+   },
+   {
+    "title": "First altar court",
+    "at": [
+     -5.2,
+     -9.4
+    ],
+    "look": [
+     0.6,
+     -4,
+     3.4
+    ],
+    "via": [
+     [
+      -21.6,
+      -12.5
+     ],
+     [
+      -12.05,
+      -12.5
+     ],
+     [
+      -11.55,
+      -10.2
+     ],
+     [
+      -11.4,
+      -8.4
+     ]
+    ],
+    "text": "The court with its stepped altar belonged to the temple of Baal.",
+    "elements": [
+     "altar",
+     "royal-statue",
+     "gate",
+     "precinct"
+    ]
+   },
+   {
+    "title": "The twin tower",
+    "at": [
+     4.4,
+     0.2
+    ],
+    "look": [
+     66,
+     -32,
+     7
+    ],
+    "via": [
+     [
+      -1.62,
+      -9.7
+     ],
+     [
+      -1.62,
+      -4.9
+     ],
+     [
+      0.35,
+      -4.5
+     ],
+     [
+      0.35,
+      4
+     ],
+     [
+      0,
+      8.2
+     ],
+     [
+      0,
+      9.8
+     ],
+     [
+      2.4,
+      9.85
+     ],
+     [
+      6.2,
+      9.85
+     ],
+     [
+      6.2,
+      16.7
+     ],
+     [
+      4.2,
+      16.7
+     ],
+     [
+      4.2,
+      10
+     ],
+     [
+      4.77,
+      9.8
+     ],
+     [
+      4.77,
+      6.6
+     ]
+    ],
+    "text": "A second temple rose to the south-east. We copied its upper parts from the temple of Baal, because the two are described as twins.",
+    "elements": [
+     "temple-east",
+     "houses"
+    ]
+   }
+  ],
+  "complete": [
+   {
+    "title": "Square with the Stairway",
+    "at": [
+     -33,
+     -17.4
+    ],
+    "look": [
+     -8,
+     -7,
+     5
+    ],
+    "via": [],
+    "text": "Lanes from the whole town end below the temple. Nobody has dug this square. It is worked out from the slope and from what was found at its edge.",
+    "elements": [
+     "square",
+     "west-stairs",
+     "houses"
+    ]
+   },
+   {
+    "title": "Gods in stone",
+    "at": [
+     -13.6,
+     -12.5
+    ],
+    "look": [
+     -11,
+     -11.6,
+     -0.9
+    ],
+    "via": [
+     [
+      -21.6,
+      -12.5
+     ]
+    ],
+    "text": "Carved stones faced the town, so that people who might not go in could still see the gods. The tallest shows Baal with a club and a thunderbolt that turns into a plant.",
+    "elements": [
+     "stelae",
+     "west-stairs"
+    ]
+   },
+   {
+    "title": "Court and altar",
+    "at": [
+     -5.2,
+     -9.4
+    ],
+    "look": [
+     0.6,
+     -4,
+     3.4
+    ],
+    "via": [
+     [
+      -12.05,
+      -12.5
+     ],
+     [
+      -11.55,
+      -10.2
+     ],
+     [
+      -11.4,
+      -8.4
+     ]
+    ],
+    "text": "Sheep, goats and cattle were offered on the stepped altar, in the open air before the tower. A king in stone looks on.",
+    "elements": [
+     "altar",
+     "royal-statue",
+     "gate",
+     "precinct"
+    ]
+   },
+   {
+    "title": "The tower from below",
+    "at": [
+     0.35,
+     -13.4
+    ],
+    "look": [
+     0.35,
+     7,
+     9.5
+    ],
+    "via": [
+     [
+      -1.6,
+      -10.6
+     ]
+    ],
+    "text": "The front is about 18 m high in this reconstruction. The builders set it on the highest point of the hill, where the whole town and every ship could see it.",
+    "elements": [
+     "temple-walls",
+     "temple-top",
+     "porch"
+    ]
+   },
+   {
+    "title": "Great hall",
+    "at": [
+     0.2,
+     15.7
+    ],
+    "look": [
+     0.9,
+     7.5,
+     8.2
+    ],
+    "via": [
+     [
+      -1.62,
+      -9.7
+     ],
+     [
+      -1.62,
+      -4.9
+     ],
+     [
+      0.35,
+      -4.5
+     ],
+     [
+      0.35,
+      4
+     ],
+     [
+      0,
+      8.2
+     ],
+     [
+      -0.2,
+      10.2
+     ],
+     [
+      -0.2,
+      13
+     ]
+    ],
+    "text": "Light falls from the tall window high above the door. The pillars and the thick walls carried floors, stairs and a roof that people used.",
+    "elements": [
+     "temple-hall",
+     "temple-walls"
+    ]
+   },
+   {
+    "title": "Gifts of the sailors",
+    "at": [
+     -3.7,
+     12.9
+    ],
+    "look": [
+     -5.8,
+     15,
+     0.7
+    ],
+    "via": [
+     [
+      -0.2,
+      13.05
+     ],
+     [
+      -1,
+      13.05
+     ]
+    ],
+    "text": "Sailors gave stone anchors to Baal, who ruled the storms. The largest found here weighs about half a ton.",
+    "elements": [
+     "anchors",
+     "mamy"
+    ]
+   },
+   {
+    "title": "First terrace",
+    "at": [
+     -3.6,
+     0.2
+    ],
+    "look": [
+     -60,
+     -30,
+     -4
+    ],
+    "via": [
+     [
+      -1,
+      13.05
+     ],
+     [
+      -0.2,
+      13
+     ],
+     [
+      -0.2,
+      10.3
+     ],
+     [
+      2.4,
+      9.85
+     ],
+     [
+      6.2,
+      9.85
+     ],
+     [
+      6.2,
+      16.7
+     ],
+     [
+      4.2,
+      16.7
+     ],
+     [
+      4.2,
+      10
+     ],
+     [
+      4.77,
+      9.8
+     ],
+     [
+      4.77,
+      6.6
+     ]
+    ],
+    "text": "The stair climbs in the thickness of the building and comes out over the porch. Below lies the town, with the palace near its far edge.",
+    "elements": [
+     "temple-hall",
+     "houses",
+     "palace"
+    ]
+   },
+   {
+    "title": "Harbour in sight",
+    "at": [
+     -6.7,
+     13
+    ],
+    "look": [
+     -2400,
+     -330,
+     -60
+    ],
+    "via": [
+     [
+      4.77,
+      6.6
+     ],
+     [
+      4.77,
+      9.8
+     ],
+     [
+      4.8,
+      12
+     ],
+     [
+      6.2,
+      12
+     ],
+     [
+      6.2,
+      16.7
+     ],
+     [
+      1.5,
+      16.7
+     ]
+    ],
+    "text": "From the main roof you see the bay of Minet el-Beida, where the ships of Ugarit lay. Steering for the tower brought a crew home.",
+    "elements": [
+     "sea",
+     "ships",
+     "fields"
+    ]
+   },
+   {
+    "title": "Facing Mount Sapan",
+    "at": [
+     -2.4,
+     9.4
+    ],
+    "look": [
+     22600,
+     35400,
+     1100
+    ],
+    "via": [
+     [
+      1,
+      14.6
+     ],
+     [
+      4.7,
+      14.6
+     ],
+     [
+      4.7,
+      13.35
+     ],
+     [
+      -0.95,
+      13.35
+     ],
+     [
+      -0.95,
+      11.8
+     ]
+    ],
+    "text": "The peak on the horizon was the home of Baal in the myths. In the festival of the first wine the king offered a ram on a roof under the open sky.",
+    "elements": [
+     "sapan",
+     "temple-top"
+    ]
+   },
+   {
+    "title": "The street behind",
+    "at": [
+     20,
+     -8.7
+    ],
+    "look": [
+     44,
+     -8.4,
+     -1.4
+    ],
+    "via": [
+     [
+      -0.95,
+      11.8
+     ],
+     [
+      -0.95,
+      13.35
+     ],
+     [
+      4.7,
+      13.35
+     ],
+     [
+      4.7,
+      14.6
+     ],
+     [
+      1.4,
+      14.6
+     ],
+     [
+      1.4,
+      16.7
+     ],
+     [
+      6.2,
+      16.7
+     ],
+     [
+      6.2,
+      12
+     ],
+     [
+      4.8,
+      12
+     ],
+     [
+      4.2,
+      12.6
+     ],
+     [
+      4.2,
+      16.7
+     ],
+     [
+      6.2,
+      16.7
+     ],
+     [
+      6.2,
+      9.85
+     ],
+     [
+      2.4,
+      9.85
+     ],
+     [
+      0,
+      9.7
+     ],
+     [
+      0,
+      8.2
+     ],
+     [
+      0.35,
+      4
+     ],
+     [
+      0.35,
+      -4.5
+     ],
+     [
+      5.2,
+      -4.45
+     ],
+     [
+      5.2,
+      -2.6
+     ],
+     [
+      7.3,
+      -2.6
+     ],
+     [
+      7.3,
+      -6.8
+     ],
+     [
+      17.4,
+      -6.8
+     ]
+    ],
+    "text": "A back door led from the court to the street. Lanes here were 1.5 to 3 m wide, shaded by tall houses, and worked by porters and donkeys.",
+    "elements": [
+     "rear-gate",
+     "houses",
+     "people",
+     "animals"
+    ]
+   },
+   {
+    "title": "House of the High Priest",
+    "at": [
+     47.2,
+     1
+    ],
+    "look": [
+     52,
+     1.2,
+     -1.5
+    ],
+    "via": [
+     [
+      21.6,
+      -10
+     ],
+     [
+      30,
+      -9.4
+     ],
+     [
+      42.5,
+      -9
+     ],
+     [
+      42.5,
+      1
+     ],
+     [
+      45.4,
+      1
+     ]
+    ],
+    "text": "In a house on this spot scribes wrote the myths of Baal in an alphabet of thirty signs. The tablets were found here. The shelves are our guess.",
+    "elements": [
+     "priest-house",
+     "tablets"
+    ]
+   },
+   {
+    "title": "The tower that was not rebuilt",
+    "at": [
+     65.6,
+     -10.8
+    ],
+    "look": [
+     64.2,
+     -17,
+     -1.5
+    ],
+    "via": [
+     [
+      45.4,
+      1
+     ],
+     [
+      42.5,
+      1
+     ],
+     [
+      42.5,
+      -10
+     ],
+     [
+      57,
+      -10.4
+     ]
+    ],
+    "text": "A second tower stood here until about 1250 BCE, when both collapsed. The town built only one again, and left this place as a platform with two inscribed stones.",
+    "elements": [
+     "platform",
+     "stelae-dagan"
+    ]
+   }
+  ],
+  "ruin": [
+   {
+    "title": "The stairway, left alone",
+    "at": [
+     -33,
+     -17.4
+    ],
+    "look": [
+     -8,
+     -7,
+     0
+    ],
+    "via": [],
+    "text": "Nobody built a great town here again. Walls of stone and earth slowly sank into mounds.",
+    "elements": [
+     "square",
+     "houses"
+    ]
+   },
+   {
+    "title": "What the diggers found",
+    "at": [
+     -5.2,
+     -9.4
+    ],
+    "look": [
+     0.6,
+     4,
+     0
+    ],
+    "via": [
+     [
+      -21.6,
+      -12.5
+     ],
+     [
+      -12.05,
+      -12.5
+     ],
+     [
+      -11.55,
+      -10.2
+     ],
+     [
+      -11.4,
+      -8.4
+     ]
+    ],
+    "text": "The altar, the massive foundations and the lowest courses of the walls are what is certain about this temple.",
+    "elements": [
+     "altar",
+     "temple-base",
+     "temple-walls"
+    ]
+   },
+   {
+    "title": "Anchors in the ruin",
+    "at": [
+     0.2,
+     15.7
+    ],
+    "look": [
+     -5.7,
+     14.6,
+     0.5
+    ],
+    "via": [
+     [
+      -1.62,
+      -9.7
+     ],
+     [
+      -1.62,
+      -4.9
+     ],
+     [
+      0.35,
+      -4.5
+     ],
+     [
+      0.35,
+      4
+     ],
+     [
+      0,
+      8.2
+     ],
+     [
+      -0.2,
+      10.2
+     ],
+     [
+      -0.2,
+      13
+     ]
+    ],
+    "text": "The stone anchors were still in the hall. They told the diggers that sailors had come here to thank Baal.",
+    "elements": [
+     "anchors",
+     "temple-walls"
+    ]
+   }
+  ]
+ },
+ "stories": [],
+ "sources": [
+  {
+   "id": "valek2025",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "František Válek (University of Pardubice), Digital Religion of Ugarit: 3D reconstruction of the Temple of Baal, model and notes, after Olivier Callot, Les sanctuaires de l'acropole d'Ougarit, RSO XIX, 2011",
+   "url": "https://github.com/valekfrantisek/DigitalReligion-Ugarit/tree/main/3DTempleOfBaal",
+   "note": "Dedicated to the public domain (CC0); the project page asks for credit under CC BY 4.0, which we give here. We measured the model and rebuilt it in code. Callot's book itself was not opened."
+  },
+  {
+   "id": "gilibert2021",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Alessandra Gilibert, \"Urban Squares in Late Bronze Age Ugarit\", Journal of Near Eastern Studies 80(2), 2021",
+   "url": "https://www.journals.uchicago.edu/doi/10.1086/716076",
+   "note": "Read for the most part. Main source for the town, the stelae, the festivals and the second temple."
+  },
+  {
+   "id": "anchors2024",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Study of the stone anchors of Ugarit and Kition, Journal of Archaeological Method and Theory, 2024",
+   "url": "https://doi.org/10.1007/s10816-024-09642-z"
+  },
+  {
+   "id": "teba2024",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Teba, on the temple of Baal at Ugarit, 2024",
+   "url": "https://doi.org/10.36922/ac.3132"
+  },
+  {
+   "id": "louvre-baal",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Musée du Louvre, Stela of Baal with the thunderbolt, AO 15775",
+   "url": "https://collections.louvre.fr/en/ark:/53355/cl010140542"
+  },
+  {
+   "id": "louvre-mamy",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Musée du Louvre, Stela of Mamy, AO 13176",
+   "url": "https://collections.louvre.fr/en/ark:/53355/cl010137899"
+  },
+  {
+   "id": "met",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, \"Ugarit\", Heilbrunn Timeline of Art History",
+   "url": "https://www.metmuseum.org/essays/ugarit"
+  },
+  {
+   "id": "kaniewski2011",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "David Kaniewski and others, \"The Sea Peoples, from Cuneiform Tablets to Carbon Dating\", PLoS ONE 6(6), 2011",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3110627/"
+  },
+  {
+   "id": "pollen2024",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Study of vines and olives in the Levant, 2024 (PMC11189204)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11189204/"
+  },
+  {
+   "id": "watson2004",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Wilfred G. E. Watson, \"A Botanical Snapshot of Ugarit\", Aula Orientalis 22, 2004",
+   "url": "https://www.ub.edu/ipoa/wp-content/uploads/2021/06/20041AuOrWatson.pdf",
+   "note": "Read for the most part: the plants named in the texts."
+  },
+  {
+   "id": "bm-sobekhotep",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "British Museum EA 37991, wall painting from the tomb of Sobekhotep, about 1400 BCE, seen through a description at egypt-museum.com",
+   "url": "https://www.britishmuseum.org/collection/object/Y_EA37991"
+  },
+  {
+   "id": "wiki",
+   "tier": "reference (Wikipedia)",
+   "opened": "yes",
+   "cite": "Wikipedia, \"Ugarit\"",
+   "url": "https://en.wikipedia.org/wiki/Ugarit"
+  },
+  {
+   "id": "copernicus",
+   "tier": "measured data",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+   "url": "https://registry.opendata.aws/copernicus-dem/"
+  }
+ ]
+}

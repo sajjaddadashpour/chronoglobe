@@ -129,6 +129,24 @@
    "sites": ["Persepolis"],
    "sources": ["Erich F. Schmidt, Persepolis I (OIP 68), 1953", "A. Shapur Shahbazi, Encyclopaedia Iranica, \"Persepolis\"", "Every source, part by part: https://chronoglobe.si/place/persepolis/3d/"],
    "pr": null
+  },
+  {
+   "id": "2026-12-23-ugarit-3d",
+   "date": "2026-12-23",
+   "kind": "addition",
+   "summary": "Ugarit is a new site on the map (about 6000 to 1190 BCE), and can be walked in 3D from its card or at /place/ugarit/3d/, in four phases: before the first temple, about 1300 BCE with two temple towers, about 1200 BCE, and after the fall of the city about 1190 BCE. The temple of Baal is rebuilt from the measurements of an open model by František Válek, which follows Olivier Callot's publication. Its upper parts, stairs and height are reconstructions. The town is laid out in kind from its plan and published house sizes, not wall by wall. People, animals, planting and furnishings are illustrations. Each part names its sources and carries its own label.",
+   "places": [],
+   "years": [],
+   "sites": [
+    "Ugarit"
+   ],
+   "sources": [
+    "František Válek, Digital Religion of Ugarit, 3D model of the Temple of Baal (CC0), opened 2026-12-23: https://github.com/valekfrantisek/DigitalReligion-Ugarit/tree/main/3DTempleOfBaal",
+    "Alessandra Gilibert, \"Urban Squares in Late Bronze Age Ugarit\", JNES 80(2), 2021, opened 2026-12-23: https://www.journals.uchicago.edu/doi/10.1086/716076",
+    "David Kaniewski and others, \"The Sea Peoples, from Cuneiform Tablets to Carbon Dating\", PLoS ONE 6(6), 2011, opened 2026-12-23: https://pmc.ncbi.nlm.nih.gov/articles/PMC3110627/",
+    "English Wikipedia, \"Ugarit\", opened 2026-12-23: https://en.wikipedia.org/wiki/Ugarit"
+   ],
+   "pr": null
   }
  ]
 }
