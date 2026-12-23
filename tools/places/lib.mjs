@@ -136,7 +136,7 @@ export function random(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B
 export class Scene {
   constructor(place, phase, materials) {
     this.place = place; this.phase = phase; this.materials = materials; this.meshes = new Map(); this.inst = new Map();
-    this.nav = { floors: [], solids: [], posts: [], courts: [], fields: [], lawns: [], wet: [] }; this.flocks = []; this.props = new Map(); this.reading = null; this.states = Object.fromEntries(place.elements.map(e => [e.id, e.phases[phase]]));
+    this.nav = { floors: [], solids: [], posts: [], courts: [], fields: [], lawns: [], wet: [] }; this.flocks = []; this.troupes = []; this.props = new Map(); this.reading = null; this.states = Object.fromEntries(place.elements.map(e => [e.id, e.phases[phase]]));
   }
   state(id) { const s = this.states[id]; if (!s) throw new Error(`${id} is not an element of ${this.place.slug}`); return s; }
   has(id) { return this.state(id) !== 'absent'; }
@@ -185,7 +185,7 @@ export function glb(scene, extras) {
   for (const p of scene.props.values()) used.add(p.element);
   const lin = c => { c /= 255; return +(c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).toFixed(4); };
   const json = { asset: { version: '2.0', generator: 'Chronoglobe tools/places', copyright: 'Chronoglobe, CC BY-SA 4.0; terrain from Copernicus DEM', extras },
-    extensionsUsed: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], extensionsRequired: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], scene: 0, scenes: [{ name: `${scene.place.slug} ${scene.phase}`, extras: { props: [...scene.props.values()], ...(scene.flocks.length ? { flocks: scene.flocks } : {}) }, nodes: nodes.map((_, i) => i) }], nodes, meshes,
+    extensionsUsed: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], extensionsRequired: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], scene: 0, scenes: [{ name: `${scene.place.slug} ${scene.phase}`, extras: { props: [...scene.props.values()], ...(scene.flocks.length ? { flocks: scene.flocks } : {}), ...(scene.troupes.length ? { troupes: scene.troupes } : {}) }, nodes: nodes.map((_, i) => i) }], nodes, meshes,
     materials: mats.map(m => { const { colour, rough = .9, metal = 0, ...extras } = scene.materials[m]; return { name: m, pbrMetallicRoughness: { baseColorFactor: [...colour.match(/\w\w/g).map(h => lin(parseInt(h, 16))), 1], metallicFactor: metal, roughnessFactor: rough }, extras }; }),
     accessors: acc, bufferViews: views, buffers: [{ byteLength: off }] };
   let J = Buffer.from(JSON.stringify(json)); J = Buffer.concat([J, Buffer.alloc((4 - J.length % 4) % 4, 32)]);

@@ -522,6 +522,13 @@ def build(name, who):
         e = i // n * n + (i + 1) % n
         rgb = np.where((np.abs(np.abs(v[:, 1] - g[1]) - .12) < .012)[:, None], (214, 178, 92), (146, 44, 40)).astype(float)
         parts.append(dict(v=v, t=tris(np.stack([i, e, e + n, i + n], 1)), rgb=rgb))
+    elif who.get('carry') == 'vase':
+        g = (grip('L') + grip('R')) / 2 + [.02, 0, -.02]
+        pr = [(.001, 0), (.045, .004), (.082, .06), (.092, .11), (.070, .17), (.040, .20), (.036, .24), (.062, .275), (.056, .276), (.001, .25)]
+        q = [(.085, .13), (.135, .19), (.12, .26), (.06, .262)]
+        v, f = shell(pr, 120, lambda a: .006 * np.cos(a * 20))
+        for v, t in [(v + g, tris(f)), *(rod(g + [k * a, 0, b], g + [k * c, 0, d], .010, .010) for k in (-1, 1) for (a, b), (c, d) in zip(q, q[1:]))]:
+            parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), (214, 168, 74), float)))
     elif who.get('carry') == 'staff':
         g = grip('R')
         v, t = rod((g[0], g[1], .01), (g[0], g[1], 1.36), .012, .013)
@@ -735,6 +742,7 @@ PEOPLE = {
     'mede': dict(BASE, age=.3, face={'nose/nose-hump-incr': .4, 'head/head-oval': .5}, dress='tunic', hair=(62, 44, 33), cloth=((92, 104, 122), (150, 60, 46), (214, 186, 120)), trim=(178, 142, 74), legs=(138, 66, 50), hat='dome', arms=DOWN, grip={'L': .3, 'R': .3}, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, curls=False, beard=.035, tall=1.71, seed=2, step=.05),
     'bearer': dict(BASE, age=.45, face={'nose/nose-scale-vert-incr': .5, 'head/head-rectangular': .5}, dress='tunic', cloth=((172, 134, 84), (120, 70, 46), (226, 206, 158)), trim=(120, 60, 44), legs=(86, 92, 74), hat='dome', arms=HOLD, grip={'L': .35, 'R': .35}, palm=UPTURNED, carry='bowl', curls=False, beard=.05, tall=1.68, seed=6, step=.04, tan=(.80, .70, .61)),
     'bearer2': dict(BASE, age=.2, face={'nose/nose-curve-concave': .2, 'head/head-round': .4}, dress='tunic', cloth=((118, 72, 86), (196, 166, 110), (60, 44, 60)), trim=(200, 166, 96), legs=(188, 170, 132), hat='fillet', arms=HOLD, grip={'L': .1, 'R': .1}, palm=UPTURNED, carry='cloth', beard=.025, tall=1.66, seed=9, step=.03, tan=(.74, .63, .54)),
+    'bearer3': dict(BASE, age=.55, face={'nose/nose-hump-incr': .5, 'head/head-oval': .5, 'chin/chin-prominent-incr': .2}, dress='tunic', cloth=((164, 78, 58), (226, 200, 140), (90, 40, 36)), trim=(206, 170, 100), legs=(196, 178, 140), hat='dome', arms=HOLD, grip={'L': .35, 'R': .35}, palm=UPTURNED, carry='vase', curls=False, beard=.045, tall=1.70, seed=12, step=.04, tan=(.76, .65, .56)),
 }
 
 
@@ -776,7 +784,7 @@ def main(names):
             q['uv'] = np.stack([(np.clip(u[:, 0], 0, 1) + c) / cols, (1 - np.clip(u[:, 1], 0, 1) + r) / rows], 1)
             shapes[name + tag] = q
     Image.fromarray((np.clip(colour, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'people-colour.webp'), quality=84, method=6)
-    Image.fromarray((np.clip(form, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'people-form.webp'), quality=86, method=6)
+    Image.fromarray((np.clip(form, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'people-form.webp'), quality=76, method=6)
     write(os.path.join(OUT, 'people.glb'), shapes, 'Chronoglobe, CC BY-SA 4.0; bodies from the MakeHuman base mesh, CC0')
 
 

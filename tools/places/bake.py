@@ -4,6 +4,7 @@ Run it after build.mjs. The sun and the sky never move, so everything the light 
 once: rays are traced from a grid of points through the finished model, and light is passed from surface to surface.
 Writes light-<phase>.bin.gz beside each model and light.json (grid, sun and sky). The viewer draws direct sun itself.
 """
+import fcntl
 import gzip
 import hashlib
 import json
@@ -24,6 +25,20 @@ LIGHT = {
 }
 STEP, LOW, HIGH, RAYS, FINE, BOUNCES = 2.0, -14.0, 28.0, 80, 640, 4
 SCALE = 1.6  # brightest value that fits
+
+
+SITE = {}  # tools/places/<slug>/site.json, where a place sets its own hour, grid and view
+
+
+def settings(slug):
+    global STEP, LOW, HIGH
+    f = f'{ROOT}/tools/places/{slug}/site.json'
+    if os.path.exists(f):
+        SITE.update(json.load(open(f, encoding='utf-8')))
+        s = SITE['light']
+        LIGHT.update({k: s[k] for k in LIGHT})
+        STEP, LOW, HIGH = s['step'], s['low'], s['high']
+        LAMP[:] *= s.get('lamp', 1.)
 
 
 def glb(path):
@@ -96,7 +111,7 @@ def sky(d):
     up = np.clip(d[..., 2:3], 0, 1) ** .55
     z, h, g = (np.array(LIGHT[k]) for k in ('zenith', 'horizon', 'ground'))
     glow = np.clip(d @ np.array(LIGHT['sun']), 0, 1)[..., None] ** 6
-    return np.where(d[..., 2:3] < 0, g, h + (z - h) * up + glow * np.array([.55, .42, .25])).astype(np.float32)
+    return np.where(d[..., 2:3] < 0, g, h + (z - h) * up + glow * np.array(SITE.get('view', {}).get('glow', [.55, .42, .25]))).astype(np.float32)
 
 
 G = {}
@@ -129,7 +144,7 @@ def trace(job):
     if len(k):
         lit[k] = cos[k] * (G['scene'].run(at[k] + nm[k] * .03, np.broadcast_to(sun, (len(k), 3)).copy(), query='OCCLUDED') < 0)
     # where to look up the light of the last round, half a cell off the surface
-    q = (at + nm * 1.0 - G['lo']) / STEP
+    q = (at + nm * STEP * .5 - G['lo']) / STEP
     ijk = np.clip(np.rint(q), 0, np.array(G['dim']) - 1).astype(np.int32)
     cell = np.where(hit, ijk[:, 0] + G['dim'][0] * (ijk[:, 1] + G['dim'][1] * ijk[:, 2]), -1).astype(np.int32)
     return (cell.reshape(n, -1), np.round(np.where(hit[:, None], C[prim], 0) * 255).astype(np.uint8).reshape(n, -1, 3), np.round(lit * 255).astype(np.uint8).reshape(n, -1),
@@ -163,9 +178,9 @@ def lamplight(job):
 
 def bake(folder, phase, place):
     P, C, lamps = triangles(folder, phase)
-    ring = np.array(place['terrace_outline'])
-    lo = np.array([ring[:, 0].min() - 24, ring[:, 1].min() - 24, LOW])
-    dim = [int(np.ceil((ring[:, k].max() + 24 - lo[k]) / STEP)) + 1 for k in (0, 1)] + [int((HIGH - LOW) / STEP) + 1]
+    ring, room = (np.array(SITE['light']['box'], float).reshape(2, 2).T, 0) if SITE else (np.array(place['terrace_outline']), 24)
+    lo = np.array([ring[:, 0].min() - room, ring[:, 1].min() - room, LOW])
+    dim = [int(np.ceil((ring[:, k].max() + room - lo[k]) / STEP)) + 1 for k in (0, 1)] + [int((HIGH - LOW) / STEP) + 1]
     near = (np.abs(P[:, :, :2] - (lo[:2] + np.array(dim[:2]) * STEP / 2)).max(1) < 900).all(1)
     P, C = P[near], C[near]
     N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
@@ -228,14 +243,23 @@ def bake(folder, phase, place):
 def main(slug, only):
     folder = f'{ROOT}/public/places/{slug}'
     place = json.load(open(f'{folder}/place.json'))
-    out = {'_doc': 'Written by tools/places/bake.py. Do not edit.', 'step': STEP, 'scale': SCALE, **LIGHT, 'phases': {}, 'made_from': {}}
-    if only and os.path.exists(f'{folder}/light.json'):
-        out.update({k: json.load(open(f'{folder}/light.json'))[k] for k in ('phases', 'made_from')})
+    settings(slug)
+    out = {'_doc': 'Written by tools/places/bake.py. Do not edit.', 'step': STEP, 'scale': SCALE, **LIGHT, **({'view': SITE['view']} if SITE else {}), 'phases': {}, 'made_from': {}}
     for p in place['phases']:
         if only in (None, p['id']):
             out['phases'][p['id']] = bake(folder, p['id'], place)
             out['made_from'][p['id']] = hashlib.sha256(open(f'{folder}/model-{p["id"]}.glb', 'rb').read()).hexdigest()
-    json.dump(out, open(f'{folder}/light.json', 'w'), indent=1)
+    with open(f'{folder}/light.json', 'a+', encoding='utf-8') as fh:  # phases may be baked side by side: one writes at a time
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        fh.seek(0)
+        old = fh.read()
+        if only and old:
+            old = json.loads(old)
+            for k in ('phases', 'made_from'):
+                out[k] = {p['id']: {**old[k], **out[k]}[p['id']] for p in place['phases'] if p['id'] in {**old[k], **out[k]}}
+        fh.seek(0)
+        fh.truncate()
+        json.dump(out, fh, indent=1)
 
 
 if __name__ == '__main__':

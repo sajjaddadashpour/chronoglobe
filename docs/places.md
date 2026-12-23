@@ -16,11 +16,14 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/<slug>/light-<phase>.bin.gz`, `light.json` | the light in every corner: sky, bounce and lamps. Built by `bake.py` |
 | `public/places/<slug>/sculptures.glb` | guardians, capitals and other statues, each in a near and a far version. Built by `sculptures.py` |
 | `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
-| `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Drawn by `reliefs.py` |
+| `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
 | `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out |
 | `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
+| `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json` |
 | `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
+| `public/places/walkers.mjs` | people and animals that walk along a line, listed in the building code with `S.troupes.push` |
+| `public/places/sound.mjs` | wind, birds, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
 | `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
 | `places3d.py` | the page, with the list of parts and sources as plain HTML |
 
@@ -44,8 +47,8 @@ are sculpted here, and their faces are nobody's portrait. The tools download bot
 ## Size and speed
 
 Opening one phase stays under 25 MB as sent (the server compresses models), the place's own files taken
-together; the test counts it. Flames and birds keep moving while a visitor stands still, unless their device asks for
-less motion. Phones get shorter shadows,
+together; the test counts it. Flames, birds and walkers keep moving while a visitor stands still, unless their device
+asks for less motion. Sound is off until the visitor turns it on. Phones get shorter shadows,
 smaller surfaces, fewer blades of grass and simpler shapes sooner. The viewer lowers its resolution
 when frames get slow. `?tier=1` shows the phone version on a computer, `?tier=2` the full one. While a
 visitor stands still, the picture is refined over about 20 frames.
@@ -65,7 +68,11 @@ phases and sources from it, so a correction shows in both.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
-- `path`: guided stops for each phase. `via` points are the way there, in plan metres.
+- `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
+  view at a stop, like a longer lens.
+- `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
+  (plan metres), `reach` (metres), and may have `volume` (.5), `pause` (12 seconds between plays) and `phases`. A
+  file is fetched the first time the visitor comes within its reach.
 - `stories`: videos about a phase, as `{"phase": "complete", "url": "..."}`. The start card then
   offers **Watch the story**. Link to a phase from a story with the permanent address.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
@@ -91,6 +98,15 @@ the exact position. Where buildings stand is labelled once for the whole place, 
   Persepolis* (SAOC 72, 2017). The buildings on the plain and the garrison quarter are not modelled.
 - The sculptures and reliefs are our own, in the manner of the originals. A comparison with museum
   photographs by a specialist would improve them.
+- Colour of the carvings: Schmidt (p. 82) left the background open; Ebbinghaus and others (2024) read Egyptian blue on
+  the Apadana and the Palace of Darius, and no paint on the background of the doors of the Hundred Column Hall. We
+  follow that. Other reconstructions, such as the Getty's *Persepolis Reimagined*, also paint the columns; we found no
+  statement for that in what we read, so ours stay plain.
+- The heads of the gate's bulls are lost. Ours follow the bull heads that survive on capitals and at other doors.
+- The hour is our choice: a summer evening, about a quarter to six, with the sun placed by the site's latitude. The
+  carvings give no hour.
+- The procession with gifts is an illustration. Dress, gifts and animals follow the Apadana stairway (Schmidt,
+  pp. 85-90). Its way, pace and size are ours.
 - Gardens and water (`tools/places/persepolis/garden.mjs`): no garden bed has been found on the terrace.
   Schmidt was sure that gardens existed there (p. 42) and leaves open whether the courts by the Harem were
   gardens (p. 255). Their stone channels copy the garden of Pasargadae. On the plain, the ditch grid follows the

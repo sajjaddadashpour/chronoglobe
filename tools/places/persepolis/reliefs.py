@@ -1,25 +1,39 @@
 #!/usr/bin/env python3
 """Draw the carved reliefs and painted bands of the Persepolis model.
 
-    python3 -m pip install numpy pillow scipy
-    python3 tools/places/persepolis/reliefs.py      # writes reliefs.json, relief-colour.webp, relief-form.webp
+    python3 -m pip install numpy pillow scipy scikit-image fast-simplification embreex
+    python3.13 tools/places/persepolis/relief_people.py   # once: the people, as 3D figures (Blender)
+    python3 tools/places/persepolis/reliefs.py            # writes reliefs.json, relief-colour.webp, relief-form.webp
 
-Every figure is drawn here from outlines and rules, after the arrangement that Schmidt, Persepolis I (1953),
-describes and measures: who stands where, what they wear, what they bring. They are drawings in the manner of the
-carvings, not copies of them. relief-form.webp holds, one below the other, the slope across, the slope up and the
+People and animals are full 3D figures, seen from the side and pressed flat (press.py); ornaments are drawn from
+outlines and rules. All follow the arrangement that Schmidt, Persepolis I (1953), describes and measures: who stands
+where, what they wear, what they bring. They are made in the manner of the carvings and are not copies of them. relief-form.webp holds, one below the other, the slope across, the slope up and the
 height of the carving; relief-colour.webp holds the paint, with the shadow that settles in the carving in its
 fourth channel.
 """
 import json
 import os
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
+from skimage.measure import marching_cubes
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, '..')]
+from press import point_normals, press, side  # noqa: E402
+from relief_beasts import GROUPS  # noqa: E402
+from sculpt import Grid, Points  # noqa: E402
+from sculptures import SHAPES, Shape  # noqa: E402
+
+CAST = os.path.join(os.environ.get('PEOPLE_WORK') or os.path.join(os.path.expanduser('~'), '.cache', 'chronoglobe-places', 'people'), '..', 'relief-people')
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'places', 'persepolis')
-W, H, SS, FINE = 4096, 2048, 2, 1.32
-SKIN, HAIR, BLUE, RED, GOLD, WHITE, GREEN, PURPLE, OCHRE, BROWN, SKY = (198, 142, 104), (52, 78, 132), (44, 86, 156), (178, 52, 40), (216, 164, 62), (236, 228, 208), (70, 134, 98), (112, 52, 92), (204, 148, 72), (124, 76, 48), (96, 160, 176)
+W, H, SS, FINE = 4096, 4096, 2, 1.32
+BLUE, RED, GOLD, WHITE, GREEN, OCHRE, BROWN, SKY = (70, 100, 134), (164, 56, 42), (216, 164, 62), (236, 228, 208), (76, 116, 82), (204, 148, 72), (124, 76, 48), (96, 160, 176)
+BARE = (206, 198, 182)  # no paint was found on the ground of the door carvings of the Hundred Column Hall
+MAN = 1.72  # height of the 3D figures
 
 
 def curve(pts, closed=True, n=10):
@@ -42,6 +56,8 @@ def curve(pts, closed=True, n=10):
 
 class Panel:
     """A piece of carving w by h metres. x runs right from the left edge, y up from the foot."""
+    worn = 0
+
     def __init__(self, w, h, px, ground=BLUE, lift=0.0):
         px = px * FINE
         self.w, self.h, self.k = w, h, px * SS
@@ -138,129 +154,50 @@ class Panel:
             g = nd.gaussian_filter(z, r * self.k)
             sh *= np.clip(1 - k * np.clip((g - z) / (r * .55 + .004), 0, 1), .15, 1)
         gy, gx = np.gradient(z, 1 / self.k)
+        # paint is lighter on worn ridges, where the stone shows through, and deeper in the folds
+        ridge = z - nd.gaussian_filter(z, .008 * self.k)
+        rng = np.random.default_rng(7)
+        patch = nd.gaussian_filter(rng.standard_normal(z.shape), .012 * self.k, mode='wrap') * .012 * self.k * 3.5
+        bare = (np.clip(ridge / .003, 0, 1) * .34 + .10 * np.clip(patch, 0, 1))[..., None] * self.worn
+        self.c = (self.c * (1 + .30 * np.clip(ridge / .004, -1, .5))[..., None]) * (1 - bare) + np.array(BARE) * bare
         f = lambda a: a.reshape(a.shape[0] // SS, SS, a.shape[1] // SS, SS, *a.shape[2:]).mean((1, 3))
         return f(z), f(self.c), f(sh), f(gx), f(-gy)
 
 
-# ---------- people in profile, facing right; 1 unit = full height without the hat ----------
-def head(P, hat, hair=HAIR, beard=True, y=.0, x=0.0):
-    o = lambda *q: [(a + x, b + y, *c) for a, b, *c in q]
-    P.limb(o((0, .8), (.004, .87)), .06, SKIN, .01)
-    P.part(o((-.035, .955), (.02, .965), (.05, .95), (.057, .93), (.068, .908), (.06, .9), (.06, .885), (.054, .87), (.03, .85), (-.02, .86), (-.045, .9)), SKIN, .016, .03)
-    P.oval(.036 + x, .921 + y, .011, .0045, WHITE, .003).oval(.037 + x, .921 + y, .004, .004, (30, 26, 30), .002)
-    P.groove(o((.018, .936), (.036, .94), (.054, .933)), .004, -.003, (40, 36, 40))
-    P.oval(.055 + x, .905 + y, .009, .007, SKIN, .003)
-    if beard:
-        P.curls(o((-.015, .915), (.012, .895), (.05, .893), (.062, .885), (.066, .85), (.062, .8), (.03, .785), (.005, .81), (-.01, .86)), hair, .0125, .012)
-        P.groove(o((.045, .886), (.06, .887)), .003, .003, (150, 80, 70))
-    P.curls(o((-.04, .955), (-.005, .94), (-.012, .9), (-.02, .855), (-.05, .83), (-.088, .845), (-.095, .88), (-.075, .925)), hair, .0145, .02)
-    P.oval(-.004 + x, .912 + y, .008, .014, SKIN, .006)
-    if hat == 'fluted':
-        P.part(o((-.052, .945, 1), (.052, .952, 1), (.066, 1.045, 1), (-.062, 1.045, 1)), WHITE, .022, .012)
-        for i in range(9):
-            a = -.046 + i * .0118
-            P.groove(o((a, .95), (a * 1.16, 1.036)), .0035, .005)
-        P.part(o((-.066, 1.035, 1), (.069, 1.035, 1), (.069, 1.05, 1), (-.066, 1.05, 1)), GOLD, .004, .005)
-    elif hat == 'dome':
-        P.part(o((-.052, .935), (.056, .945), (.05, .99), (.015, 1.025), (-.035, 1.015), (-.06, .975)), OCHRE, .02, .03)
-        P.limb(o((-.045, .95), (-.075, .9), (-.082, .84)), (.02, .016, .012), OCHRE, .012)
-        P.groove(o((-.05, .95), (.055, .955)), .005, .004, RED)
-    elif hat == 'pointed':
-        P.part(o((-.055, .93), (.05, .95), (.04, .99), (.005, 1.06), (-.045, 1.14, 1), (-.04, 1.04), (-.062, .97)), OCHRE, .02, .03)
-        P.limb(o((-.03, .92), (.0, .87), (.03, .84)), .018, OCHRE, .012)
-    elif hat == 'turban':
-        P.part(o((-.06, .935), (.052, .945), (.058, .975), (.03, 1.0), (-.03, 1.005), (-.065, .975)), RED, .022, .025)
-        for i in range(4):
-            P.groove(o((-.06, .945 + i * .014), (0, .955 + i * .014), (.055, .95 + i * .013)), .003, .004)
-    elif hat == 'fillet':
-        P.curls(o((-.05, .945), (.05, .948), (.04, .985), (0, 1.0), (-.045, .985)), hair, .0145, .018)
-        P.groove(o((-.052, .95), (.052, .953)), .011, -.005, GOLD)
+# ---------- full figures, pressed flat ----------
+def solid(name):
+    """Points, triangles, corner colours, point directions and the box (x0, z0, width, height) of a figure."""
+    if name in GROUPS or name in SHAPES:
+        fn, lo, hi, st = (GROUPS.get(name) or SHAPES[name])[:4]
+        G, S = Grid(lo, hi, st * (1 if name in GROUPS else .75)), Shape(fn)
+        v, t, _, _ = marching_cubes(np.broadcast_to(S.dist(G), G.shape).astype(np.float32), 0, spacing=(G.step,) * 3)
+        v, n = v + G.lo, point_normals(v, t)
+        n = n if ((v - v.mean(0)) * n).sum() > 0 else -n
+        c = np.clip(S.paint(Points(v), None), 0, 255)
+        return v, t, c[t], n, (lo[0], lo[2], hi[0] - lo[0], hi[2] - lo[2])
+    q = np.load(os.path.join(CAST, name + '.npz'))
+    v, t = q['v'], q['t']
+    return v, t, q['c'].astype(float), point_normals(v, t), (-.75, -.01, 1.55, 2.12)
 
 
-def feet(P, colour, x=0.0):
-    for a in (-.085, .02):
-        P.part([(a - .02 + x, .0, 1), (a + .105 + x, .0, 1), (a + .095 + x, .018), (a + .04 + x, .035), (a - .015 + x, .05, 1)], colour, .012, .012)
+SOLID = {}
 
 
-def robe(P, cloth, trim, hold=None, hat='fluted', spear=False):
-    feet(P, (196, 156, 72))
-    P.part([(-.1, .045, 1), (.0, .03), (.095, .055, 1), (.085, .3), (.075, .52, 1), (-.075, .52, 1), (-.09, .3)], cloth, .018, .035)
-    for i in range(7):  # bundle of straight folds
-        a = -.022 + i * .009
-        P.groove([(a * .9, .5), (a, .3), (a * 1.1, .045)], .0035, .007)
-    for s in (-1, 1):
-        for i in range(5):
-            P.groove([(s * .012, .49 - i * .02), (s * (.03 + i * .004), .33 - i * .05), (s * (.078 + .004 * i), .17 - i * .025)], .0035, .006)
-    P.groove([(-.098, .06), (0, .043), (.093, .067)], .009, -.003, trim)
-    P.part([(-.085, .5), (-.105, .66), (-.1, .765), (-.05, .805), (.045, .8), (.095, .755), (.1, .64), (.08, .5)], cloth, .024, .05)
-    P.part([(-.078, .495, 1), (.078, .495, 1), (.078, .54, 1), (-.078, .54, 1)], trim, .006, .008)
-    # wide sleeves fall in curved folds from both arms
-    P.part([(-.1, .76), (-.045, .74), (.0, .66), (.06, .625), (.11, .635), (.1, .55), (.06, .47), (.0, .43), (-.055, .46), (-.09, .56)], cloth, .014, .03)
-    for i in range(6):
-        t = i / 5
-        P.groove([(-.085 + .03 * t, .73 - .02 * t), (-.05 + .05 * t, .6 - .03 * t), (.02 + .06 * t, .49 + .055 * t)], .0035, .006)
-    P.groove([(-.055, .462), (.0, .433), (.06, .472), (.1, .552), (.11, .632)], .008, -.003, trim)
-    if spear:
-        P.limb([(.155, .0), (.155, 1.1)], .013, BROWN, .012)
-        P.part([(.147, 1.09, 1), (.155, 1.08), (.163, 1.09, 1), (.17, 1.115), (.155, 1.17, 1), (.14, 1.115)], (190, 190, 180), .014, .012)
-        P.oval(.155, .012, .013, .013, GOLD, .014)
-        P.limb([(.06, .655), (.115, .665), (.155, .69)], (.045, .036, .03), SKIN, .012).oval(.156, .69, .02, .016, SKIN, .012)
-        P.limb([(.075, .6), (.12, .595), (.153, .6)], (.04, .034, .03), SKIN, .012).oval(.156, .6, .02, .016, SKIN, .012)
-    else:
-        P.limb([(.06, .64), (.11, .655), (.15, .71)], (.045, .036, .028), SKIN, .012).oval(.153, .72, .018, .02, SKIN, .012)
-        if hold == 'flower':
-            P.limb([(.155, .69), (.16, .76)], .007, GREEN, .008).oval(.163, .775, .014, .02, SKY, .012)
-        if hold == 'staff':
-            P.limb([(.15, .0), (.155, .98)], .012, BROWN, .012).oval(.155, .99, .016, .016, GOLD, .012)
-    head(P, hat)
-
-
-def tunic(P, coat, legs, hat='dome', spear=False, hold=None, sword=True, bare=False, long=False):
-    if long:
-        feet(P, BROWN)
-        P.part([(-.085, .05, 1), (.09, .05, 1), (.085, .3), (.07, .52, 1), (-.07, .52, 1), (-.085, .3)], coat, .016, .035)
-        for i in range(6):
-            P.groove([(-.06 + i * .024, .5), (-.075 + i * .03, .06)], .0035, .005)
-    else:
-        for a, b in ((-.05, -.085), (.035, .02)):
-            P.limb([(a, .42), (a + .012, .27), (b + .008, .16), (b + .01, .04)], (.1, .066, .062, .038), SKIN if bare else legs, .014)
-        feet(P, (150, 96, 60))
-        P.part([(-.105, .32, 1), (.0, .305), (.1, .325, 1), (.085, .43), (.075, .52, 1), (-.075, .52, 1), (-.09, .43)], coat, .02, .035)
-        P.groove([(-.1, .335), (.0, .32), (.096, .34)], .007, -.003, OCHRE)
-    P.part([(-.08, .5), (-.1, .66), (-.1, .765), (-.05, .805), (.045, .8), (.095, .755), (.095, .64), (.078, .5)], coat, .024, .05)
-    P.part([(-.08, .495, 1), (.08, .495, 1), (.08, .525, 1), (-.08, .525, 1)], BROWN, .006, .008)
-    if sword:
-        P.part([(-.005, .53, 1), (.03, .55, 1), (.075, .36, 1), (.05, .335, 1), (.03, .35, 1)], GOLD, .012, .012).limb([(.01, .54), (-.005, .6)], .018, GOLD, .012)
-    P.limb([(-.065, .74), (-.06, .63), (.02, .585), (.09, .6)], (.07, .058, .048, .036), coat, .016)
-    if spear:
-        P.limb([(.155, .0), (.155, 1.1)], .013, BROWN, .012)
-        P.part([(.147, 1.09, 1), (.155, 1.08), (.163, 1.09, 1), (.17, 1.115), (.155, 1.17, 1), (.14, 1.115)], (190, 190, 180), .014, .012).oval(.155, .012, .013, .013, GOLD, .014)
-        P.limb([(.075, .71), (.12, .68), (.153, .69)], (.05, .04, .03), coat, .013).oval(.156, .69, .02, .016, SKIN, .012).oval(.15, .605, .022, .016, SKIN, .012)
-    elif hold == 'bowls':
-        P.limb([(.07, .69), (.11, .65), (.15, .665)], (.05, .038, .028), coat, .013)
-        for y in (.69, .61):
-            P.part([(.115, y + .04, 1), (.215, y + .04, 1), (.2, y + .01), (.165, y - .008), (.13, y + .01)], GOLD, .016, .02).oval(.15, y - .004, .022, .012, SKIN, .012)
-    elif hold == 'vase':
-        P.limb([(.07, .69), (.11, .65), (.15, .665)], (.05, .038, .028), coat, .013)
-        P.part([(.13, .76, 1), (.195, .76, 1), (.18, .73), (.205, .68), (.19, .63), (.163, .612), (.135, .63), (.12, .68), (.145, .73)], GOLD, .018, .025)
-        P.groove([(.125, .69), (.2, .69)], .003, .004).groove([(.13, .665), (.198, .665)], .003, .004)
-        P.limb([(.2, .75), (.228, .72), (.205, .675)], .008, GOLD, .01).oval(.15, .628, .024, .013, SKIN, .012)
-    elif hold == 'cloth':
-        P.limb([(.07, .69), (.11, .65), (.15, .665)], (.05, .038, .028), coat, .013)
-        P.part([(.1, .66, 1), (.22, .67, 1), (.225, .56), (.21, .44, 1), (.12, .43, 1), (.105, .56)], RED, .016, .03)
-        for i in range(5):
-            P.groove([(.12 + i * .022, .655), (.125 + i * .021, .445)], .0035, .005)
-    elif hold == 'rings':
-        P.limb([(.07, .69), (.11, .65), (.15, .665)], (.05, .038, .028), coat, .013)
-        for y in (.72, .61):
-            P.oval(.175, y, .04, .04, GOLD, .012).oval(.175, y, .024, .024, BLUE, -.012).oval(.15, y - .035, .02, .014, SKIN, .012)
-    elif hold == 'lead':
-        P.limb([(.07, .7), (.13, .62), (.2, .6)], (.055, .04, .03), coat, .013).oval(.21, .6, .02, .016, SKIN, .012)
-        P.limb([(-.08, .71), (-.13, .62), (-.19, .59)], (.055, .04, .03), coat, .013).oval(-.2, .588, .02, .016, SKIN, .012)
-        P.limb([(.215, .1), (.205, .85)], .011, BROWN, .01)
-    else:
-        P.limb([(.07, .69), (.1, .62), (.05, .57)], (.055, .042, .03), coat, .013).oval(.04, .57, .02, .015, SKIN, .012)
-    head(P, hat, hair=(60, 48, 46) if hat in ('pointed', 'turban') else HAIR)
+def stamp(P, name, x, y, s, flip=False, yaw=-25, deep=.03, edge=.009, soft=.55, reach=.06):
+    """Carve a figure into a panel: its zero point at (x, y) metres, s times its own size."""
+    v, t, c, n, (x0, z0, w, h) = SOLID[name] if name in SOLID else SOLID.setdefault(name, solid(name))
+    k = P.k
+    d, gx, gy, col, m = side(v, t, c, n, k * s, (x0, z0, w, h), yaw)
+    z = nd.gaussian_filter(press(d * s, gx, gy, m, k, deep, soft, edge, reach), .8)
+    if flip:
+        z, col, m, x0 = z[:, ::-1], col[:, ::-1], m[:, ::-1], -(x0 + w)
+    a, b = int(round((x + x0 * s) * k)), P.n[0] - int(round((y + (z0 + h) * s) * k))
+    H1, W1 = m.shape
+    r = slice(max(0, b), min(P.n[0], b + H1)), slice(max(0, a), min(P.n[1], a + W1))
+    q = slice(r[0].start - b, r[0].stop - b), slice(r[1].start - a, r[1].stop - a)
+    P.z[r] = np.where(m[q], np.maximum(P.z[r] * .5, 0) + z[q], P.z[r])
+    P.c[r] = np.where(m[q][..., None], col[q] * .97 + 6, P.c[r])
+    return P
 
 
 def shield(P):
@@ -389,128 +326,6 @@ def winged_disk(P, x, y, w, h, ring=True):
         P.oval(x, y + .12 * h, .215 * h, .215 * h, BLUE, -.014, rim=.03 * h).oval(x, y + .12 * h, .13 * h, .13 * h, GOLD, .014)
 
 
-def sphinx(P, s=1.0):  # seated, facing right, one paw raised
-    P.part([(-.42, .05), (-.5, .28), (-.36, .52), (-.02, .66), (.18, .62), (.22, .36), (.05, .2), (-.12, .04)], OCHRE, .026, .12)
-    P.limb([(-.4, .16), (-.14, .06), (.02, .035)], (.22, .1, .07), OCHRE, .02).limb([(.12, .5), (.2, .28), (.2, .04), (.29, .03)], (.18, .09, .07, .07), OCHRE, .02).limb([(.17, .52), (.32, .46), (.42, .6)], (.14, .08, .07), OCHRE, .02)
-    P.limb([(-.46, .12), (-.62, .2), (-.6, .5), (-.7, .62)], (.05, .04, .04, .07), OCHRE, .014)
-    for i in range(9):
-        a = np.radians(168 - i * 8)
-        L = .62 - i * .03
-        P.limb([(.0, .5 + i * .012), (np.cos(a) * L * .7, .5 + np.sin(a) * L), (np.cos(a) * L * .8 + .06, .56 + np.sin(a) * L * 1.45)], (.06, .055, .03), (GREEN, RED, BLUE)[i // 3], .014)
-    P.at(P.ox + P.f * .17 * P.s, P.oy + P.s * (-.35), P.s * 1.18)
-    head(P, 'fluted')
-
-
-def lion_and_bull(P):
-    """The lion sinks its teeth into a rearing bull; about 4.6 m long, 2.3 m high, drawn at full size."""
-    T, B = (206, 156, 84), (112, 128, 150)
-    for k in ([(3.0, .95), (2.98, .62), (2.86, .38), (2.96, .1)], [(3.35, .95), (3.5, .62), (3.62, .4), (3.72, .1)]):  # bull hind legs
-        P.limb(k, (.42, .24, .14, .12), B, .05)
-        x = k[3][0]
-        P.part([(x - .1, 0, 1), (x + .16, 0, 1), (x + .1, .13), (x - .06, .15)], (70, 74, 84), .045, .05)
-    P.limb([(2.9, .92), (3.05, .62), (3.18, .34), (3.22, .06)], (.05, .05, .1, .09), (70, 78, 96), .04)
-    P.part([(2.75, .85), (2.85, 1.15), (3.2, 1.35), (3.6, 1.55), (3.95, 1.62), (4.15, 1.42), (4.1, 1.15), (3.85, .95), (3.5, .82), (3.1, .7)], B, .08, .3)
-    for i in range(6):
-        P.groove([(3.42 + i * .085, 1.36 + i * .012), (3.5 + i * .085, 1.18 + i * .01), (3.46 + i * .085, 1.0 + i * .01)], .02, .014)
-    P.curls([(3.2, .98), (3.7, .93), (4.02, 1.1), (3.98, 1.2), (3.66, 1.04), (3.24, 1.08)], HAIR, .055, .03)
-    P.limb([(4.0, 1.25), (4.3, 1.32), (4.42, 1.02), (4.3, .8)], (.3, .19, .12, .1), B, .055).part([(4.2, .82), (4.36, .86), (4.36, .68, 1), (4.22, .64, 1)], (70, 74, 84), .045, .05)
-    P.limb([(4.02, 1.45), (4.32, 1.6), (4.36, 1.92), (4.4, 2.1)], (.28, .16, .12, .1), B, .05)
-    P.limb([(3.86, 1.42), (4.02, 1.78), (3.86, 2.06), (3.7, 2.1)], (.62, .5, .38, .3), B, .075)
-    P.curls([(3.92, 2.2), (4.12, 2.08), (4.22, 1.8), (4.16, 1.52), (4.06, 1.54), (4.08, 1.82), (3.98, 2.02), (3.84, 2.1)], HAIR, .06, .035)
-    P.curls([(3.62, 1.52), (3.86, 1.42), (3.98, 1.56), (3.9, 1.7), (3.72, 1.66)], HAIR, .06, .03)
-    P.limb([(3.72, 2.14), (3.6, 1.94), (3.62, 1.68)], (.34, .26, .17), B, .075).oval(3.62, 1.62, .1, .075, B, .02).groove([(3.54, 1.6), (3.66, 1.575)], .012, .012)
-    P.oval(3.6, 1.98, .05, .034, WHITE, .02).oval(3.6, 1.98, .02, .024, (30, 26, 28), .006).groove([(3.52, 2.02), (3.6, 2.05), (3.68, 2.01)], .014, -.01)
-    P.part([(3.8, 2.12), (3.82, 2.32), (3.92, 2.36), (3.94, 2.14)], B, .05, .05)
-    P.limb([(3.6, 2.2), (3.38, 2.16), (3.22, 2.2), (3.14, 2.32)], (.13, .11, .08, .02), GOLD, .05)
-    P.groove([(3.12, 1.24), (3.3, 1.34), (3.52, 1.2), (3.56, .98)], .016, .014).groove([(3.7, 1.42), (3.72, 1.2), (3.86, 1.08), (4.06, 1.12)], .016, .014)
-    # lion
-    M, D = (164, 106, 56), (122, 78, 44)
-    P.limb([(1.35, 1.12), (1.06, .98), (.96, .62), (.76, .3), (.5, .22), (.38, .36)], (.13, .1, .085, .08, .08, .07), T, .05)
-    for t in (-.09, 0, .09):  # tuft of the tail
-        P.limb([(.39, .32), (.36 + t * .6, .46), (.36 + t, .62)], (.07, .08, .008), D, .035)
-    for n, k in enumerate(([(1.5, .98), (1.3, .66), (1.1, .42), (1.14, .1)], [(1.72, .92), (1.86, .6), (1.74, .38), (1.88, .1)])):
-        c = T if n else (186, 138, 72)
-        P.limb(k, (.42, .3, .14, .13), c, .05)
-        x = k[3][0]
-        P.part([(x - .1, .0, 1), (x + .3, .0, 1), (x + .31, .07), (x + .2, .14), (x + .06, .17), (x - .07, .15)], c, .045, .06)
-        for i in range(3):
-            P.oval(x + .1 + i * .075, .055, .045, .05, c, .018).limb([(x + .13 + i * .075, .05), (x + .16 + i * .075, .015)], (.022, .006), WHITE, .014)
-        P.groove([(k[1][0] - .08, k[1][1] - .04), (k[2][0] - .01, k[2][1]), (k[2][0] - .02, .2)], .012, .012)
-    P.part([(1.2, 1.12), (1.42, 1.29), (1.8, 1.28), (2.2, 1.36), (2.6, 1.6), (2.95, 1.6), (3.02, 1.2), (2.7, .92), (2.25, .9), (1.85, .86), (1.5, .84), (1.26, .92)], T, .085, .26)
-    P.oval(1.5, 1.04, .27, .24, T, .016, rim=.23)  # haunch, ribs and shoulder
-    P.groove([(1.62, 1.28), (1.78, 1.12), (1.74, .92), (1.6, .8)], .018, .016).groove([(1.36, 1.06), (1.5, 1.12), (1.62, 1.02)], .014, .01)
-    for i in range(6):
-        P.groove([(1.94 + i * .095, 1.24 + i * .022), (2.02 + i * .095, 1.1 + i * .012), (1.97 + i * .095, .98 + i * .008)], .014, .01)
-    for i in range(9):
-        P.limb([(1.86 + i * .09, .92 + i * .006), (1.83 + i * .09, .85 + i * .006), (1.78 + i * .09, .8 + i * .006)], (.075, .06, .008), M, .022)
-    P.limb([(2.62, 1.26), (2.66, 1.02), (2.92, .9), (3.24, .95)], (.4, .32, .21, .17), T, .055).oval(2.63, 1.28, .22, .24, T, .03, 15, rim=.2)
-    P.groove([(2.5, 1.12), (2.62, 1.02), (2.8, 1.04)], .016, .014).groove([(2.78, .98), (3.0, .9), (3.16, .9)], .012, .01)
-    P.part([(3.12, .88), (3.2, 1.05), (3.36, 1.1), (3.48, 1.04), (3.46, .88), (3.3, .8)], T, .045, .07)
-    for i in range(4):
-        P.oval(3.42, 1.05 - i * .06, .055, .032, T, .02, -8).limb([(3.45, 1.05 - i * .06), (3.51, 1.045 - i * .063), (3.55, 1.015 - i * .066)], (.028, .02, .005), WHITE, .022)
-    hx, hy = 3.1, 1.42
-    for r, n, w, c in ((.62, 17, .15, D), (.5, 15, .14, M), (.38, 13, .13, D), (.29, 12, .12, M)):  # mane: rows of pointed locks swept back
-        for i in range(n):
-            a = np.radians(52 + i * (190 / (n - 1)))
-            u, v = np.cos(a), np.sin(a)
-            bend = .1 * r / .5
-            P.limb([(hx + .16 * u, hy + .16 * v), (hx + r * .72 * u, hy + r * .72 * v * .82), (hx + r * u - bend * .7, hy + r * v * .8 - bend * .55)], (w * .8, w, .012), c, .03)
-    P.oval(2.98, 1.66, .062, .075, T, .045, 24).oval(3.27, 1.63, .055, .07, T, .045, -28).oval(2.985, 1.665, .03, .042, D, -.006, 24).oval(3.268, 1.635, .026, .038, D, -.006, -28)
-    P.part([(2.94, 1.56), (3.03, 1.62), (3.13, 1.625), (3.24, 1.6), (3.31, 1.52), (3.29, 1.4), (3.24, 1.27), (3.13, 1.2), (3.02, 1.24), (2.95, 1.35), (2.91, 1.47)], T, .06, .12)
-    P.part([(2.99, 1.27), (3.12, 1.29), (3.25, 1.3), (3.27, 1.2), (3.2, 1.14), (3.06, 1.13)], (112, 38, 34), .004, .03)  # jaws in the flesh
-    for i, x in enumerate((3.03, 3.08, 3.13, 3.18, 3.23)):
-        P.limb([(x, 1.27), (x + .004, 1.21 - .025 * (i in (0, 4)))], (.034, .006), WHITE, .02)
-    for q in (-1, 1):
-        P.part([(3.115, 1.38), (3.115 + q * .09, 1.4), (3.115 + q * .165, 1.34), (3.115 + q * .15, 1.26), (3.115 + q * .06, 1.25), (3.115, 1.29)], T, .03, .05)
-        for i in range(3):  # snarling folds beside the nose
-            P.groove([(3.115 + q * .05, 1.44 + i * .022), (3.115 + q * .11, 1.425 + i * .024), (3.115 + q * .15, 1.385 + i * .028)], .009, .011)
-            for w in range(3):
-                P.oval(3.115 + q * (.065 + w * .032), 1.35 - i * .026, .006, .006, D, -.004)
-        P.part([(3.115 + q * .045, 1.495), (3.115 + q * .09, 1.53), (3.115 + q * .16, 1.525), (3.115 + q * .1, 1.485)], (236, 214, 150), .012, .02).oval(3.115 + q * .095, 1.508, .017, .018, (30, 24, 22), .005)
-        P.limb([(3.115 + q * .03, 1.525), (3.115 + q * .1, 1.57), (3.115 + q * .185, 1.54)], (.03, .035, .012), T, .024)
-    P.part([(3.07, 1.54), (3.115, 1.57), (3.16, 1.54), (3.165, 1.4), (3.115, 1.36), (3.065, 1.4)], T, .028, .04).part([(3.05, 1.405), (3.18, 1.405), (3.115, 1.345)], (84, 46, 40), .014, .02)
-
-
-def king(P):  # seated on a high throne, feet on a stool, staff and lotus in his hands
-    for x in (-.3, .02):
-        P.limb([(x, .06), (x, .62)], .04, BLUE, .014)
-        for y in (.12, .2, .46, .54):
-            P.oval(x, y, .034, .018, GOLD, .014)
-        P.part([(x - .035, 0, 1), (x + .045, 0, 1), (x + .03, .07), (x - .025, .07)], GOLD, .014, .02)
-    P.part([(-.34, .58, 1), (.06, .58, 1), (.06, .64, 1), (-.34, .64, 1)], RED, .016, .02).part([(-.36, .58, 1), (-.31, .58, 1), (-.33, 1.12), (-.39, 1.12)], RED, .014, .02)
-    P.part([(.18, 0, 1), (.46, 0, 1), (.44, .13, 1), (.2, .13, 1)], GOLD, .014, .02)
-    P.part([(-.26, .64), (-.1, .72), (.12, .7), (.24, .62), (.3, .4), (.34, .17, 1), (.2, .15, 1), (.14, .4), (-.02, .56), (-.24, .56)], PURPLE, .026, .06)
-    for i in range(6):
-        P.groove([(-.1 + i * .05, .68 - i * .01), (.12 + i * .025, .52), (.2 + i * .022, .19)], .006, .008)
-    P.part([(.2, .13, 1), (.42, .13, 1), (.4, .16), (.3, .19), (.21, .2, 1)], BLUE, .014, .015)
-    P.part([(-.24, .6), (-.26, .82), (-.2, .98), (-.08, 1.02), (.04, .96), (.06, .78), (.02, .62)], PURPLE, .03, .07)
-    P.part([(-.22, .94), (-.08, .92), (.04, .84), (.16, .86), (.14, .74), (.02, .64), (-.14, .68)], PURPLE, .016, .04)
-    P.limb([(.1, .84), (.22, .86), (.3, .92)], (.05, .04, .032), SKIN, .014).limb([(.32, .16), (.3, 1.3)], .016, GOLD, .014)
-    P.limb([(-.02, .78), (.1, .72), (.2, .74)], (.06, .045, .034), SKIN, .014).limb([(.2, .7), (.21, .86)], .009, GREEN, .008).oval(.215, .89, .018, .028, SKY, .012)
-    P.at(P.ox + P.f * P.s * -.06, P.oy + P.s * .0, P.s * 1.18)
-    head(P, 'fluted', y=.045)
-
-
-def hero(P):  # the royal hero stabs a rearing horned lion
-    P.at(.62, .0, 1.62)
-    robe(P, PURPLE, BLUE, None, 'fillet')
-    P.at(.0, .0, 1.0)
-    T = (206, 156, 84)
-    for k in ([(1.75, .95), (1.98, .7), (1.84, .4), (2.0, .08)], [(1.6, .85), (1.62, .6), (1.44, .36), (1.52, .06)]):
-        P.limb(k, (.42, .26, .15, .13), T, .04)
-        P.part([(k[3][0] - .22, 0, 1), (k[3][0] + .08, 0, 1), (k[3][0] + .06, .13), (k[3][0] - .12, .12)], T, .034, .04)
-    P.limb([(1.88, .82), (2.12, .7), (2.16, .3), (2.08, .16)], (.08, .07, .06, .1), T, .03)
-    P.part([(1.42, .78), (1.4, 1.1), (1.36, 1.42), (1.52, 1.62), (1.78, 1.56), (1.94, 1.2), (2.0, .86), (1.8, .7)], T, .055, .2)
-    P.limb([(1.46, 1.4), (1.2, 1.38), (1.02, 1.24)], (.24, .15, .12), T, .04).limb([(1.42, 1.0), (1.18, .94), (.98, .78)], (.24, .14, .12), T, .04)
-    P.curls([(1.36, 1.5), (1.44, 1.84), (1.62, 1.96), (1.82, 1.8), (1.86, 1.48), (1.6, 1.4)], (150, 98, 54), .06, .035)
-    P.part([(1.5, 1.92), (1.3, 1.94), (1.12, 1.86), (1.14, 1.78), (1.26, 1.76), (1.16, 1.68), (1.3, 1.62), (1.48, 1.68)], T, .04, .08).oval(1.36, 1.86, .03, .02, WHITE, .012)
-    P.limb([(1.46, 1.94), (1.56, 2.08), (1.72, 2.06), (1.72, 1.94)], (.05, .05, .045, .02), GOLD, .03)
-    for i in range(8):
-        P.limb([(1.62, 1.42 - i * .02), (1.95 + .02 * i, 1.55 - i * .05), (2.16 - .01 * i, 1.72 - i * .1)], (.07, .06, .03), (GREEN, RED, BLUE)[i // 3], .02)
-    P.limb([(.7, 1.22), (.98, 1.42), (1.24, 1.98)], (.1, .08, .06), PURPLE, .03).oval(1.26, 2.02, .045, .045, SKIN, .024)
-    P.limb([(.72, 1.06), (.96, .98), (1.16, 1.08)], (.1, .08, .06), PURPLE, .03).oval(1.17, 1.09, .045, .04, SKIN, .024).limb([(1.18, 1.1), (1.46, 1.18)], .04, (200, 200, 196), .02)
-
-
 def cuneiform(P, rows, seed=3, back=(74, 118, 150), ink=GOLD):
     rng = np.random.default_rng(seed)
     P.c[:] = back
@@ -536,51 +351,35 @@ def cuneiform(P, rows, seed=3, back=(74, 118, 150), ink=GOLD):
 def make():
     T = {}
 
-    def fig(name, fn, *a, w=.5, h=1.06, s=.82, x=.23, back=BLUE, px=300, **k):
-        P = Panel(w, h, px, back).at(x, .012, s)
-        fn(P, *a, **k)
-        T[name] = P
+    def fig(name, who=None, w=.37, x=.145, s=.87 / MAN, px=480, ground=BLUE, **k):
+        T[name] = stamp(Panel(w, 1.06, px, ground), who or name, x, .012, s, **k)
 
-    fig('persian', robe, (206, 160, 84), PURPLE, spear=True, w=.44, x=.2)
-    fig('mede', tunic, (110, 64, 80), (176, 136, 72), spear=True, w=.44, x=.2)
-    fig('susian', robe, (226, 206, 160), GREEN, hat='fillet', spear=True, w=.44, x=.2)
-    fig('lord', robe, RED, BLUE, 'flower', w=.44, x=.2)
-    fig('lord2', tunic, (70, 110, 120), (176, 60, 46), w=.44, x=.2)
-    fig('usher', tunic, (126, 82, 54), (90, 110, 130), hold='lead', w=.56, x=.27)
-    fig('usher2', robe, (150, 60, 90), GOLD, 'staff', w=.5, x=.22)
-    fig('bowls', tunic, (190, 150, 96), GREEN, 'turban', hold='bowls', sword=False, long=True)
-    fig('vase', tunic, (170, 74, 54), (200, 180, 140), 'dome', hold='vase', sword=False)
-    fig('cloth', tunic, (92, 124, 104), (150, 100, 60), 'pointed', hold='cloth')
-    fig('rings', tunic, (196, 170, 112), (120, 60, 50), 'pointed', hold='rings')
-    fig('bare', tunic, (222, 208, 176), SKIN, 'fillet', hold='bowls', sword=False, bare=True)
-    fig('cypress', cypress, w=.32, x=.16, s=1.0)
-    for n, c, k, w, x, s in (('horse', (150, 104, 74), 'horse', 1.42, .64, .69), ('bull', (150, 140, 128), 'bull', 1.42, .64, .69), ('camel', (190, 150, 100), 'camel', 1.6, .64, .72), ('ram', (222, 210, 186), 'ram', 1.24, .56, .66)):
-        fig(n, beast, c, k, w=w, x=x, s=s)
-    fig('chariot', chariot, w=1.1, x=.52, s=.86)
-
-    def guard(name, fn, *a, sh=False, **k):  # the tall guards beside the inscription, 2 m
-        P = Panel(.86, 2.14, 200, BLUE).at(.4, .02, 1.72)
-        fn(P, *a, **k)
-        if sh:
-            P.at(.4, .02, 1.72)
-            shield(P)
-        T[name] = P
-    guard('tall_persian', robe, (206, 160, 84), PURPLE, spear=True)
-    guard('tall_mede', tunic, (110, 64, 80), (176, 136, 72), spear=True)
-    guard('tall_shield', robe, (206, 160, 84), PURPLE, spear=True, sh=True)
-
-    P = Panel(4.6, 2.5, 200, BLUE).at(0, .02)
-    lion_and_bull(P)
-    T['lionbull'] = P
+    for n in ('persian', 'mede', 'susian', 'lord2'):
+        fig(n, w=.33, x=.155)
+        if n != 'lord2':
+            fig(n + '_bare', n, w=.33, x=.155, px=230, ground=BARE)  # in the doorways of the Hundred Column Hall
+    for n in ('lord', 'usher2', 'bowls', 'vase', 'cloth', 'rings', 'bare'):
+        fig(n)
+    fig('usher', w=.44, x=.225)
+    for n, w, x in (('horse', 1.2, .6), ('bull', 1.18, .64), ('camel', 1.34, .55), ('ram', .8, .39)):
+        fig(n, None, w, x, {'ram': .55, 'camel': .40}.get(n, .477), yaw=0, deep=.034, edge=.014, reach=.09)
+    P = T['cypress'] = Panel(.32, 1.06, 400).at(.16, .012, 1)
+    cypress(P)
+    P = T['chariot'] = Panel(1.1, 1.06, 400).at(.52, .012, .86)
+    chariot(P)
+    for n, who in (('tall_persian', 'persian'), ('tall_mede', 'mede'), ('tall_shield', 'susian')):  # the tall guards beside the inscription, 2 m
+        P = T[n] = stamp(Panel(.69, 2.14, 330), who, .33, .02, 1.0, deep=.045, edge=.014)
+        if n == 'tall_shield':
+            shield(P.at(.33, .02, 1.72))
+    T['lionbull'] = stamp(Panel(4.6, 2.5, 300), 'lionbull', -.04, .02, 1.0, yaw=0, deep=.085, edge=.03, reach=.14)
     P = Panel(.36, 2.5, 200, BLUE).at(.18, .0)
     palm(P, 2.45)
     T['palm'] = P
-    P = Panel(6.2, .95, 200, BLUE)
+    P = Panel(6.2, .95, 260, BLUE)
     P.at(0, 0)
     winged_disk(P, 3.1, .42, 2.9, .84)
     for f in (False, True):
-        P.at(4.42 + .5 if f else 1.28, .02, .74, f)
-        sphinx(P)
+        stamp(P, 'sphinx', 4.92 if f else 1.28, .02, .76, f, yaw=0, deep=.045, edge=.012, reach=.08)
         P.at(0, 0)
         for i in range(4):
             x = .2 + i * .2
@@ -595,25 +394,22 @@ def make():
     P = Panel(2.0, 2.5, 200)
     cuneiform(P, 22)
     T['inscription'] = P
-    P = Panel(2.0, 2.9, 170, BLUE).at(.82, .02, 1.9)
-    king(P)
+    P = stamp(Panel(2.0, 2.9, 300, BARE), 'king', .92, .03, 1.27, yaw=0, deep=.05, edge=.014, reach=.09)
     for y, c in ((2.62, RED), (2.76, GOLD)):
         P.at(0, 0).part([(0, y, 1), (2, y, 1), (2, y + .1, 1), (0, y + .1, 1)], c, .03, .02, smooth=False)
     for i in range(20):
         P.limb([(.05 + i * .1, 2.62), (.05 + i * .1, 2.5)], (.02, .035), GOLD, .02)
     T['king'] = P
-    P = Panel(2.4, 2.3, 190, BLUE)
-    hero(P)
-    T['hero'] = P
-    P = Panel(2.7, 1.3, 170, BLUE)
-    for i, (c, l, h) in enumerate((((190, 150, 96), GREEN, 'turban'), ((92, 124, 104), OCHRE, 'pointed'), (RED, (90, 110, 130), 'dome'), ((222, 208, 176), SKIN, 'fillet'), ((150, 60, 90), GOLD, 'dome'))):
-        P.at(.3 + i * .53, .0, 1.02)
-        tunic(P, c, l, h, sword=False)
-        for s in (-1, 1):
-            P.limb([(s * .085, .74), (s * .19, .82), (s * .22, 1.1)], (.06, .045, .034), c, .02)
+    P = stamp(Panel(2.4, 2.3, 300, BARE), 'griffin', .13, .02, .95, yaw=0, deep=.055, edge=.018, reach=.10)
+    T['hero'] = stamp(P, 'hero', .50, .02, .96, deep=.045, edge=.014)
+    P = Panel(2.7, 1.3, 280, BARE)
+    for i in range(5):
+        stamp(P, 'atlas', .29 + i * .53, .0, 1.12 / 1.83, i % 2 == 1, yaw=-62, deep=.034)
     P.at(0, 0).part([(0, 1.14, 1), (2.7, 1.14, 1), (2.7, 1.28, 1), (0, 1.28, 1)], GOLD, .03, .02, smooth=False)
     T['bearers'] = P
 
+    for P in T.values():  # carved stone; what follows is brick, cloth, wood and bronze
+        P.worn = 1
     # flat colour: glazed brick, painted plaster and textiles
     P = Panel(1.6, .8, 200, (72, 150, 158))
     P.at(0, 0)
@@ -690,7 +486,7 @@ def main():
     with ThreadPool(4) as pool:
         D = dict(zip(T, pool.map(lambda P: P.done(), T.values())))
     col, form = np.zeros((H, W, 4), np.uint8), np.full((3 * H, W), 128, np.uint8)
-    pad, x, y, row, info = 6, 0, 0, 0, {}
+    pad, x, y, row, info = 12, 0, 0, 0, {}
     for n in sorted(D, key=lambda k: (-D[k][0].shape[0], -D[k][0].shape[1])):
         z, c, s, gx, gy = D[n]
         h, w = z.shape
@@ -708,7 +504,7 @@ def main():
         x += w + 2 * pad
         row = max(row, h + 2 * pad)
     print('used', y + row, 'of', H)
-    Image.fromarray(col).save(os.path.join(OUT, 'relief-colour.webp'), quality=84, alpha_quality=80, method=4, exact=True)
+    Image.fromarray(col).save(os.path.join(OUT, 'relief-colour.webp'), quality=72, alpha_quality=70, method=4, exact=True)
     Image.fromarray(form).save(os.path.join(OUT, 'relief-form.webp'), quality=82, method=4)
     with open(os.path.join(OUT, 'reliefs.json'), 'w', encoding='utf-8') as fh:
         json.dump({'_doc': 'Written by tools/places/persepolis/reliefs.py. Do not edit.', 'size': [W, H], 'slope': 1.5, 'low': -.03, 'span': .2, 'panels': {k: {'uv': [round(v, 6) for v in i['uv']], 'm': i['m']} for k, i in sorted(info.items())}}, fh, indent=1)
