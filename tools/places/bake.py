@@ -119,7 +119,8 @@ def trace(job):
     hit = prim >= 0
     at = O + D * np.where(hit, t, 0)[:, None]
     nm = N[prim]
-    back = hit & ((nm * D).sum(1) > 0) & ~G['thin'][prim]
+    behind = hit & ((nm * D).sum(1) > 0)
+    back = behind & ~G['thin'][prim]
     nm = np.where(((nm * D).sum(1) > 0)[:, None], -nm, nm)
     sun = np.array(LIGHT['sun'], np.float32)
     cos = np.where(hit, np.clip(nm @ sun, 0, 1), 0)
@@ -132,7 +133,7 @@ def trace(job):
     ijk = np.clip(np.rint(q), 0, np.array(G['dim']) - 1).astype(np.int32)
     cell = np.where(hit, ijk[:, 0] + G['dim'][0] * (ijk[:, 1] + G['dim'][1] * ijk[:, 2]), -1).astype(np.int32)
     return (cell.reshape(n, -1), np.round(np.where(hit[:, None], C[prim], 0) * 255).astype(np.uint8).reshape(n, -1, 3), np.round(lit * 255).astype(np.uint8).reshape(n, -1),
-            np.round(nm * 100).astype(np.int8).reshape(n, -1, 3), back.reshape(n, -1).mean(1).astype(np.float32))
+            np.round(nm * 100).astype(np.int8).reshape(n, -1, 3), np.maximum(back.reshape(n, -1).mean(1), behind.reshape(n, -1).mean(1) > .85).astype(np.float32))  # the second: inside a slim column
 
 
 def directions(n):

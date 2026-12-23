@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""The statues, animal capitals and people of the Persepolis model, sculpted in code.
+"""The statues and animal capitals of the Persepolis model, sculpted in code.
 
     python3 -m pip install numpy scikit-image fast-simplification embreex
     python3 tools/places/persepolis/sculptures.py [name ...]     # writes public/places/persepolis/sculptures.glb
 
 Overall sizes follow Schmidt, Persepolis I (1953): guardians 5.05 m high on their pedestals, capitals 3.75 m long
-and 2.05 m high. Poses, curls, crowns and dress follow the surviving carvings as described there. Every
+and 2.05 m high. Poses, curls, and crowns follow the surviving carvings as described there. Every
 surface is our own drawing: nothing is scanned or copied from a photograph.
 """
 import os
@@ -14,7 +14,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from sculpt import Grid, both, bone, box, carve, chain, curls, cut, egg, join, mirror, moved, near, ridges, tube, turned, write  # noqa: E402
+from sculpt import Grid, both, bone, box, carve, chain, curls, cut, egg, join, mirror, moved, near, ridges, turned, write  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'places', 'persepolis', 'sculptures.glb')
 STONE, BLUE, RED, GOLD, WHITE, BLACK, GREEN = (255, 255, 255), (58, 98, 158), (176, 58, 42), (214, 160, 62), (240, 234, 220), (46, 42, 44), (74, 132, 98)
@@ -45,19 +45,25 @@ def side(G):  # sideways angle around the animal, for curls that wrap over the b
 # ---------- the guardians of the gate ----------
 def bull_body(G, M):
     """Body, legs and tail of a standing colossal bull; M is the same grid folded at the middle plane."""
-    trunk = join(egg(G, (-.2, 0, 2.75), (.98, .8, 1.02)), egg(G, (-1.65, 0, 2.72), (1.75, .72, .8)), .25)
-    trunk = join(trunk, egg(G, (-2.75, 0, 2.95), (.86, .74, .86)), .25)
-    ribs = .022 * near(np.abs(G.x + 1.55) - .75, .3) * near(np.abs(G.z - 2.75) - .45, .3) * np.cos((G.x + .25 * G.z) * 30)
-    trunk = trunk - ribs
-    fore = chain(M, [(-.1, .4, 2.75, .46), (.05, .42, 2.1, .33), (.12, .42, 1.62, .235), (.17, .42, 1.3, .215), (.12, .42, 1.05, .165), (.1, .42, .55, .15), (.16, .42, .36, .185)], k=.08)
-    fore = join(fore, box(moved(M, (.17, .42, .15), pitch=-6), (0, 0, 0), (.25, .2, .16), .09), .05)
-    fore = join(fore, egg(M, (.26, .42, 1.33), (.12, .16, .15)), .06)  # knee cap
-    hind = chain(M, [(-2.75, .36, 2.75, .62), (-2.62, .4, 2.05, .4), (-3.05, .42, 1.5, .235), (-3.22, .42, 1.22, .2), (-3.1, .42, .9, .15), (-2.98, .42, .5, .15), (-2.9, .42, .34, .18)], k=.1)
-    hind = join(hind, box(moved(M, (-2.86, .42, .15), pitch=-6), (0, 0, 0), (.25, .2, .16), .09), .05)
+    trunk = join(egg(G, (-.2, 0, 2.72), (1.02, .86, 1.14)), egg(G, (-1.6, 0, 2.66), (1.85, .80, .98)), .3)
+    trunk = join(trunk, egg(G, (-2.72, 0, 2.86), (.95, .80, 1.0)), .3)
+    trunk = join(trunk, bone(G, (-2.9, 0, 3.55), (-.2, 0, 3.52), .3, .36, 1.1), .3)  # the line of the back
+    ribs = .010 * near(np.abs(G.x + 1.6) - .55, .3) * near(np.abs(G.z - 2.75) - .35, .3) * np.abs(np.cos((G.x + .32 * G.z) * 11))
+    flank = .035 * near(np.abs(np.hypot(G.x + 2.35, G.z - 2.35) - .95) - .02, .07) * near(G.x + 1.7, .15)  # fold in front of the thigh
+    shoulder = .03 * near(np.abs(np.hypot(G.x - .0, G.z - 2.5) - .92) - .02, .06) * near(G.x - .1, .2)
+    trunk = trunk - ribs - flank - shoulder
+    fore = chain(M, [(-.1, .42, 2.75, .52), (.05, .43, 2.1, .40), (.12, .43, 1.62, .285), (.17, .43, 1.3, .255), (.12, .43, 1.05, .20), (.1, .43, .55, .185), (.16, .43, .36, .22)], k=.08)
+    fore = join(fore, box(moved(M, (.17, .43, .15), pitch=-6), (0, 0, 0), (.27, .24, .17), .08), .05)
+    fore = join(fore, egg(M, (.29, .43, 1.33), (.14, .19, .18)), .06)  # knee cap
+    hind = chain(M, [(-2.75, .36, 2.75, .70), (-2.62, .4, 2.05, .49), (-3.05, .42, 1.5, .29), (-3.22, .42, 1.22, .24), (-3.1, .42, .9, .19), (-2.98, .42, .5, .185), (-2.9, .42, .34, .22)], k=.1)
+    hind = join(hind, box(moved(M, (-2.86, .43, .15), pitch=-6), (0, 0, 0), (.27, .24, .17), .08), .05)
     sinew = .02 * near(np.abs(M.y - .5) - .12, .1) * near(np.abs(G.z - 1.9) - .5, .3) * np.cos(G.x * 34 + G.z * 7)
     tail = chain(G, [(-3.4, .3, 3.35, .15), (-3.68, .34, 2.8, .11), (-3.72, .36, 1.9, .1), (-3.66, .38, 1.35, .13), (-3.6, .38, .85, .2), (-3.6, .38, .42, .12)], k=.05)
     tail = tail - .035 * near(np.abs(G.z - .85) - .45, .1) * curls(np.arctan2(G.y - .38, G.x + 3.62) * .2, G.z, .13)
-    return trunk, join(fore, hind, .02) - sinew, tail
+    legs = join(fore, hind, .02) - sinew
+    cleft = near(np.abs(M.y - .43) - .012, .012) * near(G.z - .27, .02) * near(-(np.abs(G.x - .3) - .3) * 0 + np.minimum(np.abs(G.x - .42), np.abs(G.x + 2.62)) - .14, .04)
+    veins = .014 * near(np.abs(np.mod(M.y * 7 + .5 * np.sin(G.z * 5), 1) - .5) - .06, .05) * near(np.abs(G.z - .78) - .28, .08)
+    return trunk, legs + .03 * cleft - veins, tail
 
 
 def body_curls(G, d):
@@ -78,16 +84,19 @@ def guardian_bull(G):
     mane = near(np.abs(G.z - 3.75) - .62, .1) * near(np.abs(G.y) - .56, .08)
     trunk = trunk - .055 * mane * curls(np.arctan2(G.y, G.x + .4) * .75, G.z, .15)
     H = moved(M, (.62, 0, 4.36), pitch=-46)
-    head = join(egg(H, (0, 0, 0), (.42, .34, .36)), bone(H, (.1, 0, 0), (.72, 0, -.02), .29, .2, .95), .1)
-    head = join(head, egg(H, (.78, 0, -.02), (.19, .215, .19)), .06)
-    head = join(head, bone(H, (.02, .2, .19), (.26, .25, .12), .075, .05), .05)  # brow
-    head = cut(head, egg(H, (.9, .1, .06), (.05, .045, .035)), .02)
-    head = cut(head, box(H, (.86, 0, -.1), (.2, .3, .012)), .02)
+    head = join(egg(H, (0, 0, 0), (.44, .40, .40)), bone(H, (.1, 0, 0), (.58, 0, -.02), .35, .255, .95), .1)
+    head = join(head, egg(H, (.0, .24, -.14), (.24, .15, .22)), .08)  # jaw muscle
+    head = join(head, egg(H, (.64, 0, -.03), (.20, .27, .215)), .06)
+    head = join(head, bone(H, (.0, .24, .21), (.25, .30, .12), .085, .06), .04)  # brow
+    head = join(head, bone(H, (.28, .24, .02), (.52, .2, .07), .035, .03), .04)  # cheek line
+    head = head + .016 * near(np.abs(np.mod(H.x * 11 + 1.2 * H.y, 1) - .5) - .12, .08) * near(np.abs(H.x - .42) - .10, .03) * near(.12 - H.z, .04)  # folds over the muzzle
+    head = cut(head, egg(H, (.79, .125, .055), (.055, .055, .042)), .02)
+    head = cut(head, box(H, (.72, 0, -.12), (.2, .4, .013)), .02)
     fore = near(np.abs(G.z - 4.66) - .24, .06) * near(.55 - G.x, .1) * near(np.abs(G.y) - .27, .05)
     head = head - .045 * fore * curls(G.y, G.z, .11)
-    eye = egg(H, (.17, .285, .1), (.085, .06, .065))
-    ear = cut(egg(moved(M, (.5, .56, 4.58), yaw=78, pitch=-8), (0, 0, 0), (.3, .07, .125)), egg(moved(M, (.56, .57, 4.58), yaw=78, pitch=-8), (.03, .0, 0), (.22, .05, .07)), .02)
-    horn = chain(M, [(.52, .24, 4.7, .115), (.55, .44, 4.76, .1), (.64, .56, 4.88, .075), (.74, .52, 5.03, .03)], k=.02)
+    eye = egg(H, (.17, .335, .085), (.10, .055, .062))
+    ear = cut(egg(moved(M, (.5, .56, 4.58), yaw=78, pitch=-8), (0, 0, 0), (.25, .07, .11)), egg(moved(M, (.56, .57, 4.58), yaw=78, pitch=-8), (.03, .0, 0), (.18, .05, .06)), .02)
+    horn = chain(M, [(.46, .24, 4.70, .125), (.50, .46, 4.74, .11), (.66, .58, 4.84, .082), (.82, .52, 4.98, .03)], k=.02)
     return [(trunk, STONE, .1), (legs, STONE, .1), (tail, (70, 78, 96), .05), (head, STONE, .08), (ear, STONE, .04), (horn, GOLD, .03), (eye, WHITE, .015)]
 
 
@@ -267,99 +276,14 @@ def mastiff(G):
     return [(trunk, STONE, .05), (leg, STONE, .04), (hind, STONE, .04), (neck, STONE, .05), (head, STONE, .03), (ear, STONE, .015), (tail, STONE, .02), (collar, GOLD, .005)]
 
 
-# ---------- people, 1.70 m ----------
-SKIN = (196, 146, 108)
-
-
-def person_head(G, M, z, hat, hair=BLACK):
-    g, m = moved(G, (.02, 0, z)), moved(M, (.02, 0, z))
-    skull = egg(g, (0, 0, .02), (.098, .078, .115))
-    face = join(skull, egg(g, (.035, 0, -.04), (.065, .058, .075)), .02)
-    face = join(face, chain(g, [(.092, 0, .02, .01), (.112, 0, -.018, .014)]), .012)
-    face = cut(face, egg(m, (.095, .032, .012), (.02, .02, .011)), .01)
-    eye = egg(m, (.082, .032, .012), (.012, .017, .008))
-    neck = tube(g, (-.01, 0, -.13), .052, .08)
-    beard = join(egg(g, (.06, 0, -.1), (.055, .058, .075)), chain(m, [(.035, .062, -.02, .018), (.06, .045, -.07, .03)]), .015) - .004 * np.cos(g.z * 190) * np.cos(g.y * 170)
-    curl = egg(g, (-.06, 0, -.035), (.075, .092, .085)) - .006 * curls(np.arctan2(g.y, g.x) * .09, g.z, .024)
-    out = [(face, SKIN, .01), (neck, SKIN, .015), (eye, (40, 32, 30), .002), (beard, hair, .006), (curl, hair, .006)]
-    a = np.arctan2(g.y, g.x)
-    if hat == 'fluted':
-        out.append((turned(g, [(.035, .1), (.06, .104), (.2, .118), (.215, .122)], sx=1.03, sy=.9) - .004 * np.cos(a * 24), (222, 208, 176), .004))
-    elif hat == 'dome':
-        out.append((join(egg(g, (-.01, 0, .07), (.112, .093, .12)), bone(g, (-.1, 0, .03), (-.14, 0, -.12), .035, .02), .02), (206, 176, 128), .004))
-        out.append((both(np.abs(g.z - .045) - .008, egg(g, (-.005, 0, .06), (.122, .102, .13))), RED, .002))
-    elif hat == 'fillet':
-        out.append((both(np.abs(g.z - .055) - .013, egg(g, (0, 0, .03), (.108, .092, .125))), GOLD, .003))
-        out.append((egg(g, (-.012, 0, .05), (.104, .09, .095)) - .005 * curls(a * .09, g.z, .024), hair, .004))
-    return out
-
-
-def persian(robe, trim, hat='fluted', spear=True):
-    """Court robe: a pleated skirt with a bundle of folds in front and wide sleeves falling from the arms."""
-    def parts(G):
-        M = mirror(G)
-        a = np.arctan2(G.y, G.x)
-        skirt = turned(G, [(.045, .235), (.3, .22), (.7, .185), (.95, .165), (1.05, .15)], sx=.92, sy=1.0)
-        front = near(np.abs(G.y) - .05, .02) * near(-G.x, .05)
-        drape = np.cos(a * 9 + 6 * np.abs(a) * (1 - G.z))
-        skirt = skirt - (.009 * drape * (1 - front) + .012 * front * np.cos(G.y * 190)) * near(G.z - .97, .06)
-        chest = join(egg(G, (0, 0, 1.2), (.125, .185, .22)), egg(G, (0, 0, 1.36), (.09, .2, .075)), .05)
-        fold = near(np.abs(G.z - 1.15) - .18, .05)
-        chest = chest - .006 * fold * np.cos((G.z * 1.0 + np.abs(G.y) * 1.3) * 95)
-        belt = both(np.abs(G.z - 1.02) - .035, turned(G, [(.9, .172), (1.15, .165)], sx=.95))
-        arm = chain(M, [(0, .19, 1.36, .068), (.04, .235, 1.13, .058), (.21, .1, 1.1, .038)], k=.02) if spear else chain(M, [(0, .19, 1.36, .068), (.0, .24, 1.1, .056), (.16, .16, .98, .038)], k=.02)
-        # the sleeve hangs as a wide curtain from forearm to thigh
-        sl = np.maximum(np.maximum(bone(M, (.0, .215, 1.28), (.1, .2, .84), .075, .1, .55), G.z - 1.34), .74 + .25 * (G.x - .1) - G.z)
-        sl = sl - .007 * np.cos((G.x + .18 * G.z) * 120)
-        hem = both(np.abs(G.z - .085) - .03, turned(G, [(.0, .245), (.3, .23)], sx=.92))
-        shoe = box(M, (.13, .085, .035), (.12, .045, .035), .03)
-        hand = egg(M, (.245, .06 if spear else .13, 1.105 if spear else .97), (.045, .034, .04))
-        out = [(skirt, robe, .02), (chest, robe, .03), (sl, robe, .02), (arm, robe, .02), (belt, trim, .004), (hem, trim, .003), (shoe, (196, 152, 62), .004), (hand, SKIN, .008)]
-        if spear:
-            out += [(tube(G, (.27, 0, 1.0), .014, 1.0), (120, 78, 46), .002), (turned(G, [(1.98, .02), (2.03, .032), (2.2, .003)], (.27, 0), 1, .5), (196, 196, 190), .002), (egg(G, (.27, 0, .025), (.03, .03, .035)), GOLD, .002)]
-        return out + person_head(G, M, 1.545, hat)
-    return parts
-
-
-def mede(coat, trousers, hat='dome', carry=None):
-    """Riding dress: a belted tunic to the knee, trousers and a felt cap; a short sword at the right hip."""
-    def parts(G):
-        M = mirror(G)
-        a = np.arctan2(G.y, G.x)
-        tunic = turned(G, [(.5, .2), (.62, .195), (.95, .155), (1.05, .15)], sx=.88, sy=1.0) - .004 * np.cos(a * 14) * near(G.z - .9, .1)
-        chest = join(egg(G, (0, 0, 1.2), (.12, .175, .23)), egg(G, (0, 0, 1.36), (.088, .195, .075)), .05)
-        belt = both(np.abs(G.z - 1.0) - .018, turned(G, [(.9, .172), (1.15, .165)], sx=.9))
-        leg = chain(M, [(0, .09, .62, .09), (.01, .095, .4, .062), (-.01, .1, .28, .062), (0, .1, .09, .042)], k=.03)
-        shoe = join(box(M, (.05, .1, .035), (.115, .042, .035), .03), egg(M, (.16, .1, .055), (.03, .02, .03)), .02)
-        if carry:
-            arm = chain(M, [(0, .19, 1.36, .062), (.05, .235, 1.12, .05), (.24, .14, 1.12, .036)], k=.02)
-        else:
-            arm = chain(M, [(0, .19, 1.36, .062), (-.01, .245, 1.1, .05), (.1, .2, .88, .036)], k=.02)
-        hand = egg(M, (.275, .12, 1.125) if carry else (.115, .195, .84), (.042, .034, .036))
-        sword = join(box(moved(G, (.06, -.2, .82), pitch=-70), (0, 0, 0), (.16, .015, .035), .01), box(moved(G, (.12, -.2, .99), pitch=-70), (0, 0, 0), (.055, .018, .02), .01), .01)
-        out = [(leg, trousers, .02), (tunic, coat, .02), (chest, coat, .03), (arm, coat, .02), (belt, (92, 58, 38), .003), (shoe, (110, 66, 40), .004), (hand, SKIN, .008), (sword, GOLD, .003)]
-        if carry == 'bowl':
-            out.append((cut(egg(G, (.3, 0, 1.2), (.15, .15, .09)), egg(G, (.3, 0, 1.26), (.135, .135, .09)), .004), (214, 176, 88), .002))
-        if carry == 'cloth':
-            out.append((box(G, (.3, 0, 1.19), (.1, .2, .06), .04) - .004 * np.cos(G.z * 160), (170, 60, 48), .002))
-        return out + person_head(G, M, 1.545, hat)
-    return parts
-
-
 # name: parts, low corner, high corner, voxel, triangles (near, far)
 SHAPES = {
-    'guardian_bull': (guardian_bull, (-4.0, -1.05, -.05), (1.6, 1.05, 5.2), .024, (52000, 6000)),
-    'guardian_man': (guardian_man, (-4.0, -1.05, -.05), (1.35, 1.05, 5.75), .024, (64000, 7000)),
+    'guardian_bull': (guardian_bull, (-4.0, -1.05, -.05), (1.6, 1.05, 5.2), .017, (78000, 6500)),
+    'guardian_man': (guardian_man, (-4.0, -1.05, -.05), (1.35, 1.05, 5.75), .017, (88000, 7500)),
     'cap_bull': (cap_bull, (-1.95, -.75, -.03), (1.95, .75, 2.12), .015, (15000, 1500)),
     'cap_man': (cap_man, (-1.95, -.75, -.03), (1.95, .75, 2.2), .015, (18000, 1700)),
     'cap_lion': (cap_lion, (-2.05, -.75, -.03), (2.05, .75, 2.12), .015, (15000, 1500)),
     'mastiff': (mastiff, (-.85, -.4, -.02), (.65, .4, 1.42), .01, (12000, 900)),
-    'guard': (persian((206, 162, 74), (112, 60, 110), 'fillet'), (-.32, -.34, -.02), (.36, .34, 2.24), .0075, (13000, 1100)),
-    'noble': (persian((150, 48, 44), (52, 84, 140), 'fluted', False), (-.32, -.34, -.02), (.36, .34, 1.82), .0075, (12000, 1000)),
-    'noble2': (persian((226, 214, 186), (150, 48, 44), 'fluted', False), (-.32, -.34, -.02), (.36, .34, 1.82), .0075, (12000, 1000)),
-    'mede': (mede((92, 112, 132), (152, 66, 50)), (-.32, -.34, -.02), (.36, .34, 1.82), .0075, (11000, 1000)),
-    'bearer': (mede((186, 142, 84), (84, 96, 78), 'dome', 'bowl'), (-.32, -.34, -.02), (.5, .34, 1.82), .0075, (12000, 1000)),
-    'bearer2': (mede((126, 76, 92), (196, 176, 130), 'fillet', 'cloth'), (-.32, -.34, -.02), (.5, .34, 1.82), .0075, (12000, 1000)),
 }
 
 

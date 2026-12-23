@@ -28,19 +28,7 @@
   0.19
  ],
  "phases": {
-  "burned": {
-   "origin": [
-    -88.2,
-    -267.0,
-    -14.0
-   ],
-   "size": [
-    176,
-    265,
-    22
-   ]
-  },
-  "complete": {
+  "before": {
    "origin": [
     -88.2,
     -267.0,
@@ -64,7 +52,19 @@
     22
    ]
   },
-  "before": {
+  "complete": {
+   "origin": [
+    -88.2,
+    -267.0,
+    -14.0
+   ],
+   "size": [
+    176,
+    265,
+    22
+   ]
+  },
+  "burned": {
    "origin": [
     -88.2,
     -267.0,
@@ -78,9 +78,9 @@
   }
  },
  "made_from": {
-  "burned": "0f286fa89dc6fb02779ecc61de4a82f56977c85e5a31bc61fac9f1731d891285",
-  "complete": "a51e87139e85effc04cc0df2fb86fa7224bcf56c6ee6ebed8bd1312a2ed0d3a5",
-  "building": "9928122aca4cc484114d861b48cad22d71e6f4c0c0ad4ade977823f50d8dfbf8",
-  "before": "1d1f54500f33f162ba28445c138ee67eff7c90ea42d1a716b99be2ec9df9de17"
+  "before": "ee4cb8e9314289200e02fbc0e2d2e6c08cd9a923afe07395d824e440c09869fe",
+  "building": "3262050a6c05598fbbdfa2b4068b795fdc260db21e04eedac532fbe11b57e830",
+  "complete": "a61349dcf9249d98f4191130449e9d7664a7ac07c7d003c3974665b5dcdd68fa",
+  "burned": "79f2a03a3c5eb971ad4cefa05cc3da72fa0197e2b33bff45fde20883b4478386"
  }
 }

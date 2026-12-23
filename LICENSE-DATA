@@ -24,7 +24,9 @@ Chronoglobe data licences
    - public/places/: text, labels, models, drawn surfaces and reliefs CC BY-SA 4.0. The position of a place on the
      map: (c) OpenStreetMap contributors, ODbL 1.0 (through Overture Maps). Ground heights: Copernicus DEM
      GLO-30, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS
-     by the European Union and ESA; all rights reserved.
+     by the European Union and ESA; all rights reserved. The grain of surfaces/ comes from CC0 scans by Poly Haven
+     (rock_05, sandstone_cracks, forrest_ground_03, aerial_grass_rock) and ambientCG (Wood027). The bodies in
+     people.glb start from the MakeHuman base mesh and skins, CC0 (Data Collection AB, Joel Palmius, Jonas Hauquier).
    - public/atlas/: Chronoglobe Atlas data, CC BY 4.0 (github.com/sajjaddadashpour/chronoglobe-atlas)
    - Wikidata facts: CC0
    - Portraits and site photos: each file's own Commons licence, recorded with the file

@@ -7,11 +7,15 @@ Needs numpy, scikit-image, fast-simplification and embreex. See persepolis/sculp
 import json
 import struct
 
-import fast_simplification
 import numpy as np
-from embreex import rtcore_scene as rtcs
-from embreex.mesh_construction import TriangleMesh
-from skimage.measure import marching_cubes
+
+try:
+    import fast_simplification
+    from embreex import rtcore_scene as rtcs
+    from embreex.mesh_construction import TriangleMesh
+    from skimage.measure import marching_cubes
+except ImportError:  # people.py runs in Blender's Python and only uses write()
+    pass
 
 F = np.float32
 
@@ -191,7 +195,7 @@ def compact(v, f):
 
 
 def write(path, shapes, note):
-    """All shapes in one glTF binary: 16-bit positions, 8-bit normals, colour with the occlusion in alpha."""
+    """All shapes in one glTF binary: 16-bit positions, 8-bit normals, and either colour with the occlusion in alpha (rgb, ao) or places in a picture (uv)."""
     js = {'asset': {'version': '2.0', 'generator': 'Chronoglobe tools/places/sculpt.py', 'copyright': note}, 'extensionsUsed': ['KHR_mesh_quantization'],
           'extensionsRequired': ['KHR_mesh_quantization'], 'scene': 0, 'scenes': [{'nodes': []}], 'nodes': [], 'meshes': [], 'accessors': [], 'bufferViews': [], 'buffers': []}
     blob = bytearray()
@@ -215,11 +219,14 @@ def write(path, shapes, note):
         P[:, :3] = q
         N = np.zeros((n, 4), np.int8)
         N[:, :3] = np.round(gl(m['n']) * 127)
-        C = np.concatenate([m['rgb'], np.round(m['ao'][:, None] * 255).astype(np.uint8)], 1)
+        if 'uv' in m:
+            extra = {'TEXCOORD_0': acc(bufferView=view(np.round(m['uv'] * 65535).astype(np.uint16), 34962, 4), componentType=5123, normalized=True, count=n, type='VEC2')}
+        else:
+            C = np.concatenate([m['rgb'], np.round(m['ao'][:, None] * 255).astype(np.uint8)], 1)
+            extra = {'COLOR_0': acc(bufferView=view(C, 34962, 4), componentType=5121, normalized=True, count=n, type='VEC4')}
         idx = m['f'].astype(np.uint16 if n < 65536 else np.uint32)
         a = {'POSITION': acc(bufferView=view(P, 34962, 8), componentType=5122, normalized=True, count=n, type='VEC3', min=q.min(0).tolist(), max=q.max(0).tolist()),
-             'NORMAL': acc(bufferView=view(N, 34962, 4), componentType=5120, normalized=True, count=n, type='VEC3'),
-             'COLOR_0': acc(bufferView=view(C, 34962, 4), componentType=5121, normalized=True, count=n, type='VEC4')}
+             'NORMAL': acc(bufferView=view(N, 34962, 4), componentType=5120, normalized=True, count=n, type='VEC3'), **extra}
         i = acc(bufferView=view(idx, 34963), componentType=5123 if n < 65536 else 5125, count=int(idx.size), type='SCALAR')
         js['meshes'].append({'name': name, 'primitives': [{'attributes': a, 'indices': i}]})
         js['nodes'].append({'name': name, 'mesh': len(js['meshes']) - 1, 'translation': [round(float(t), 5) for t in (mid[0], mid[2], -mid[1])], 'scale': [round(half, 6)] * 3})

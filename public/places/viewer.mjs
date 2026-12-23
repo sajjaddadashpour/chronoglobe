@@ -38,7 +38,7 @@ const phaseFor = y => place.phases.find(p => (p.from === null || y >= p.from) &&
 async function enter(id, keep) {
   const no = ++loadNo, next = place.phases.find(p => p.id === id); stopTour(); $('load').textContent = `Opening ${place.name}, ${next.date}`; $('load').hidden = false;
   let g; try { g = await model(id); } catch (e) { console.error(e); if (no === loadNo) fail('The 3D model did not load. Check your connection and reload the page.'); return; } if (no !== loadNo) return;
-  phase = next; view.show(g); walk = new Walk(g.userData.nav); dress(); view.grassAt = null; view.height = (x, y) => walk.nav.courts.some(c => inPoly(c.poly, x, y)) || (y > 118.5 && y < 132.5 && x < -40) || walk.near(x, y).floors.some(f => x > f.b[0] - .5 && x < f.b[1] + .5 && y > f.b[2] - .5 && y < f.b[3] + .5) ? null : walk.ground(x, y);
+  phase = next; view.show(g); walk = new Walk(g.userData.nav); dress(); view.grassAt = null; view.height = (x, y) => { if ((y > 118.5 && y < 132.5 && x < -40) || walk.near(x, y).floors.some(f => x > f.b[0] - .5 && x < f.b[1] + .5 && y > f.b[2] - .5 && y < f.b[3] + .5)) return null; const c = walk.nav.courts.filter(c => inPoly(c.poly, x, y)); return c.length ? [Math.max(...c.map(q => q.z)), false] : [walk.ground(x, y), true]; };
   const spot = keep && walk.start(me.x, me.y, me.z + 2); if (spot && spot.z !== null && Math.abs(spot.z - me.z) < 4 && !walk.blocked(spot.x, spot.y, spot.z)) me = spot; else { me = walk.start(...phase.start.at); face(phase.start.look); }
   $('load').hidden = true; $('phase').textContent = `${phase.name}, ${phase.date}`; document.querySelectorAll('#years button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)); $('tour').hidden = !(place.path[id] || []).length;
   $('card').hidden = true; if (!$('evid').hidden) showEvidence(); say(`${phase.name}, ${phase.date}. ${phase.text}`); dirty = true; window.__place = { phase: id };
@@ -106,7 +106,7 @@ function step(dt) {
   const v = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 9 : 4.2) * dt, n = Math.ceil(v / .15), dx = (Math.sin(yaw) * f + Math.cos(yaw) * s) * v / n, dy = (Math.cos(yaw) * f - Math.sin(yaw) * s) * v / n; for (let i = 0; i < n; i++) me = walk.move(me, dx, dy); dirty = true;
 }
 let last = 0, eye = null, ratio = 1, slow = 0, settle = 0;
-function draw(busy = false) { eye = eye === null || Math.abs(me.z - eye) > 2.5 ? me.z : eye + (me.z - eye) * .3; if (Math.abs(me.z - eye) > .004) busy = true; const more = view.draw({ x: me.x, y: me.y, z: eye + EYE, yaw, pitch, moving: busy, ink: evidence ? .8 : 0 }); return busy || more; }
+function draw(busy = false) { eye = eye === null || Math.abs(me.z - eye) > 2.5 ? me.z : eye + (me.z - eye) * .3; if (Math.abs(me.z - eye) > .004) busy = true; const more = view.draw({ x: me.x, y: me.y, z: eye + EYE, yaw, pitch, moving: busy, ink: evidence ? .8 : 0, time: still ? 7 : performance.now() / 1000 % 3600 }); return busy || more; }
 function frame(t) {
   requestAnimationFrame(frame); const gap = t - last, dt = Math.min(.05, gap / 1000); last = t; if (!phase || document.hidden || window.__hold) return; dirty = false; step(dt); const busy = dirty; if (busy) settle = 0; else settle++;
   if (busy && gap < 400) { slow = slow * .93 + gap * .07; if (slow > 36 && ratio > .55 * top()) { ratio = Math.max(.5 * top(), ratio * .86); slow = 24; size(false); } } // keep walking smooth; full sharpness comes back on standing still

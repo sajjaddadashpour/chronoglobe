@@ -1,5 +1,6 @@
 """3D places: the rules for a place file, that the models match it, and the pages. Run:
 python3 -m unittest -v tests/test_places.py (stdlib only; the walking check needs Node and is skipped without it)."""
+import gzip
 import hashlib
 import json
 import os
@@ -110,9 +111,12 @@ class Models(unittest.TestCase):
 
     def test_one_phase_opens_with_less_than_25_mb(self):
         for s in places3d.SLUGS:
-            size = lambda *a: os.path.getsize(os.path.join(PLACES, *a))  # noqa: E731
+            def size(*a):  # as server.py sends it: models and lists travel compressed
+                with open(os.path.join(PLACES, *a), 'rb') as fh:
+                    b = fh.read()
+                return len(gzip.compress(b, 6)) if a[-1].endswith(('.glb', '.json')) else len(b)
             shared = sum(size('surfaces', f) for f in os.listdir(os.path.join(PLACES, 'surfaces')))
-            shared += sum(size(s, f) for f in ('place.json', 'sculptures.glb', 'reliefs.json', 'relief-colour.webp', 'relief-form.webp'))
+            shared += sum(size(s, f) for f in os.listdir(os.path.join(PLACES, s)) if not f.startswith(('model-', 'light-', 'walk-')))
             for ph in load(s)['phases']:
                 own = sum(size(s, f) for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json'))
                 self.assertLess(shared + own, 25e6, ph['id'])
