@@ -6,7 +6,6 @@ Writes light-<phase>.bin.gz beside each model and light.json (grid, sun and sky)
 """
 import fcntl
 import gzip
-import hashlib
 import json
 import multiprocessing as mp
 import os
@@ -250,7 +249,7 @@ def bake(folder, phase, place):
     a = np.concatenate([np.clip(E / SCALE, 0, 1) ** .25, np.clip(vis * 1.7, 0, 1)[:, None]], 1)
     b = np.concatenate([np.clip(L1 / 2 * .5 + .5, 0, 1), bad[:, None] * 0 + 1.], 1)[:, :3]
     raw = np.concatenate([np.round(a * 255).astype(np.uint8).T.reshape(-1), np.round(b * 255).astype(np.uint8).T.reshape(-1)])
-    open(f'{folder}/light-{phase}.bin.gz', 'wb').write(gzip.compress(fold(raw).tobytes(), 9, mtime=0))
+    open(f'{folder}/light-{phase}.bin.gz', 'wb').write(gzip.compress(fold(raw.reshape(7, *dim[::-1])).tobytes(), 9, mtime=0))
     print(phase, dim, f'{len(P)} triangles, {bad.mean():.0%} inside walls, mean light {E[~bad].mean(0).round(3)}')
     return {'origin': [round(float(v), 3) for v in lo], 'size': dim}
 
