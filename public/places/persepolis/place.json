@@ -2081,6 +2081,73 @@
     "complete": "standing",
     "burned": "absent"
    }
+  },
+  {
+   "id": "voice-gate",
+   "building": "gate",
+   "name": "Voice at the gate: Xerxes' inscription in Old Persian",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The words are carved on the gate. How they sounded is worked out by scholars, and some sounds are still uncertain.",
+   "what": "With the sound on, a voice reads the first part of the inscription (XPa) that Xerxes had carved on this gate, in Old Persian. In English: \"A great god is Ahuramazda, who created this earth, who created yonder sky, who created man, who created happiness for man. I am Xerxes, great king, king of kings, king of lands, son of king Darius, an Achaemenid. Says Xerxes the king: By the favour of Ahuramazda I built this Gate of All Nations.\" It ends with a prayer for protection.",
+   "assumed": [
+    "A computer speaks here, with a free voice made from recordings of a modern Farsi speaker. No person recorded these words.",
+    "The text is shortened.",
+    "Which syllable carried the stress. The script does not show it, so that is our guess.",
+    "The sound written ç. We say it as a kind of s.",
+    "That anyone read the text aloud here."
+   ],
+   "sources": [
+    {
+     "id": "livius-xpa",
+     "says": "The Old Persian text of the inscription, with a translation."
+    },
+    {
+     "id": "devaan2011",
+     "says": "What sound each sign most likely stood for, and which sounds are uncertain."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "voice-court",
+   "building": "apadana",
+   "name": "Voices of the crowd",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: no everyday conversation in Old Persian has come down to us.",
+   "what": "With the sound on, a murmur of many people in the court. They speak words from the royal inscriptions, because those are almost all the Old Persian that survives.",
+   "assumed": [
+    "A computer speaks here, with a free voice made from recordings of a modern Farsi speaker. No person recorded these words.",
+    "That a crowd stood here, how large it was, and what it said.",
+    "That everyone spoke Old Persian. People of many languages came here, and the clerks of Persepolis wrote mostly Elamite, some Aramaic, and Old Persian on one known tablet."
+   ],
+   "sources": [
+    {
+     "id": "livius-xpa",
+     "says": "Words of the gate inscription."
+    },
+    {
+     "id": "ut-oldpersian",
+     "says": "Words of another inscription of Xerxes (XPh), with their meaning."
+    },
+    {
+     "id": "iranica-fortification",
+     "says": "Languages of the tablets found at Persepolis."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
   }
  ],
  "not_shown": [
@@ -2548,7 +2615,39 @@
   "plants",
   "furnishings",
   "people",
-  "animals"
+  "animals",
+  "voice-court"
+ ],
+ "voices": [
+  {
+   "file": "voice-gate.mp3",
+   "element": "voice-gate",
+   "at": [
+    -5.5,
+    125.5
+   ],
+   "reach": 32,
+   "volume": 0.6,
+   "pause": 14,
+   "phases": [
+    "complete"
+   ],
+   "text": "Old Persian, from the inscription on this gate: “A great god is Ahuramazda, who created this earth…” A computer voice. The pronunciation is reconstructed."
+  },
+  {
+   "file": "voice-court.mp3",
+   "element": "voice-court",
+   "at": [
+    -7,
+    90
+   ],
+   "reach": 60,
+   "volume": 0.22,
+   "pause": -1.6,
+   "phases": [
+    "complete"
+   ]
+  }
  ],
  "path": {
   "complete": [
@@ -3678,6 +3777,34 @@
    "opened": "yes",
    "cite": "\"Persepolis Administrative Archives\", Encyclopaedia Iranica",
    "url": "https://iranicaonline.org/articles/persepolis-admin-archive"
+  },
+  {
+   "id": "livius-xpa",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Livius, \"XPa\", Achaemenid royal inscriptions",
+   "url": "https://livius.org/sources/content/achaemenid-royal-inscriptions/xpa"
+  },
+  {
+   "id": "devaan2011",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Michiel de Vaan and Alexander Lubotsky, \"Old Persian\", 2011",
+   "url": "https://scholarlypublications.universiteitleiden.nl/access/item%3A2883713/view"
+  },
+  {
+   "id": "ut-oldpersian",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Linguistics Research Center, University of Texas at Austin, Old Iranian Online, Old Persian lesson on XPh",
+   "url": "https://lrc.la.utexas.edu/eieol/aveol/100"
+  },
+  {
+   "id": "iranica-fortification",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Persepolis Administrative Archives\", Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/?p=65087"
   }
  ]
 }

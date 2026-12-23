@@ -81,6 +81,7 @@ def page(slug):
             '<button id="info" class="btn" type="button">Sources and citation</button></div>'
             '<div id="years" class="sheet js" role="group" aria-label="Phase"></div>'
             '<section id="card" class="sheet js" aria-label="About this part" hidden></section><section id="evid" class="sheet js" aria-label="Evidence" hidden></section>'
+            '<p id="heard" class="js" hidden></p>'
             '<section id="stop" class="sheet js" aria-label="Guided path" hidden></section>'
             f'<section id="intro" class="sheet js" hidden><h2>Walk through {E(p["name"])}</h2><p id="when"></p>'
             '<dl><dt>Walk</dt><dd>W A S D or arrow keys, Shift to run. On a phone, slide your left thumb.</dd><dt>Look</dt><dd>Drag. On a phone, slide your right thumb.</dd>'

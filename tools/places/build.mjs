@@ -22,7 +22,7 @@ let bad = 0;
 for (const { id } of place.phases) {
   const S = new Scene(place, id, materials); build(S, place);
   const m = glb(S, { place: slug, phase: id, element_records: 'place.json' });
-  const want = place.elements.filter(e => e.phases[id] !== 'absent').map(e => e.id).sort(), missing = want.filter(e => !m.elements.includes(e));
+  const want = place.elements.filter(e => e.phases[id] !== 'absent' && !place.voices?.some(v => v.element === e.id)).map(e => e.id).sort(), missing = want.filter(e => !m.elements.includes(e));
   if (missing.length) { bad++; console.error(`${id}: no shape for ${missing.join(', ')}`); }
   const small = pack(m.bytes); writeFileSync(new URL(`model-${id}.glb`, out), small); writeFileSync(new URL(`walk-${id}.json`, out), JSON.stringify(round(S.nav)) + '\n');
   report.phases[id] = { elements: m.elements, triangles: m.triangles, bytes: small.length, shape: createHash('sha256').update(m.bytes).digest('hex'), files: Object.fromEntries([`model-${id}.glb`, `walk-${id}.json`].map(f => [f, sha(`public/places/${slug}/${f}`)])) };
