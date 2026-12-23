@@ -1049,9 +1049,10 @@
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "Illustration: the clothes follow pictures of Syrians by their neighbours.",
-   "what": "Priests, scribes, porters and townspeople in long fringed robes or short kilts.",
+   "what": "Priests, scribes, porters and townspeople in long fringed robes or short kilts. Some carry gifts up to the temple, others pass through the street behind it.",
    "assumed": [
-    "Every person, face and gesture. The women's dress is the least certain."
+    "Every person, face and gesture. The women's dress is the least certain.",
+    "Who walks where, how many they are and their pace."
    ],
    "sources": [
     {
@@ -1079,7 +1080,8 @@
    "why": "Illustration: the kinds are recorded, these animals are not.",
    "what": "Laden donkeys, rams and an ox for the altar, goats and pigeons.",
    "assumed": [
-    "Every animal and its place."
+    "Every animal and its place.",
+    "The animals that walk, and their pace."
    ],
    "sources": [
     {
@@ -1997,5 +1999,588 @@
    "cite": "Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
    "url": "https://registry.opendata.aws/copernicus-dem/"
   }
+ ],
+ "marks": [
+  {
+   "name": "Temple of Baal",
+   "elements": [
+    "temple-base"
+   ],
+   "found": true,
+   "phases": [
+    "first",
+    "complete",
+    "ruin"
+   ],
+   "outline": [
+    [
+     -4.3,
+     -4.28
+    ],
+    [
+     5.13,
+     -4.28
+    ],
+    [
+     5.13,
+     -1.71
+    ],
+    [
+     6.7,
+     -1.71
+    ],
+    [
+     6.7,
+     7.09
+    ],
+    [
+     8.95,
+     7.09
+    ],
+    [
+     8.95,
+     19.55
+    ],
+    [
+     -8.35,
+     19.55
+    ],
+    [
+     -8.35,
+     7.09
+    ],
+    [
+     -5.85,
+     7.09
+    ],
+    [
+     -5.85,
+     -1.71
+    ],
+    [
+     -4.3,
+     -1.71
+    ]
+   ]
+  },
+  {
+   "name": "Precinct wall",
+   "elements": [
+    "precinct"
+   ],
+   "found": true,
+   "phases": [
+    "first",
+    "complete",
+    "ruin"
+   ],
+   "outline": [
+    [
+     -10.75,
+     -17.15
+    ],
+    [
+     13.95,
+     -17.15
+    ],
+    [
+     13.95,
+     23.15
+    ],
+    [
+     -10.75,
+     23.15
+    ]
+   ]
+  },
+  {
+   "name": "Altar",
+   "elements": [
+    "altar"
+   ],
+   "found": true,
+   "phases": [
+    "first",
+    "complete",
+    "ruin"
+   ],
+   "outline": [
+    [
+     -1.18,
+     -8.46
+    ],
+    [
+     1.6,
+     -8.46
+    ],
+    [
+     1.6,
+     -5.85
+    ],
+    [
+     -1.18,
+     -5.85
+    ]
+   ]
+  },
+  {
+   "name": "House of the High Priest",
+   "elements": [
+    "priest-house"
+   ],
+   "found": true,
+   "phases": [
+    "first",
+    "complete",
+    "ruin"
+   ],
+   "outline": [
+    [
+     31.65,
+     -6.85
+    ],
+    [
+     53.35,
+     -6.85
+    ],
+    [
+     53.35,
+     13.35
+    ],
+    [
+     31.65,
+     13.35
+    ]
+   ]
+  },
+  {
+   "name": "Second temple tower",
+   "elements": [
+    "temple-east"
+   ],
+   "found": true,
+   "phases": [
+    "first"
+   ],
+   "outline": [
+    [
+     61.7,
+     -38.28
+    ],
+    [
+     71.13,
+     -38.28
+    ],
+    [
+     71.13,
+     -35.71
+    ],
+    [
+     72.7,
+     -35.71
+    ],
+    [
+     72.7,
+     -26.91
+    ],
+    [
+     74.95,
+     -26.91
+    ],
+    [
+     74.95,
+     -14.45
+    ],
+    [
+     57.65,
+     -14.45
+    ],
+    [
+     57.65,
+     -26.91
+    ],
+    [
+     60.15,
+     -26.91
+    ],
+    [
+     60.15,
+     -35.71
+    ],
+    [
+     61.7,
+     -35.71
+    ]
+   ]
+  },
+  {
+   "name": "Platform of the fallen temple",
+   "elements": [
+    "platform"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "ruin"
+   ],
+   "outline": [
+    [
+     57.45,
+     -42.35
+    ],
+    [
+     75.15,
+     -42.35
+    ],
+    [
+     75.15,
+     -14.85
+    ],
+    [
+     57.45,
+     -14.85
+    ]
+   ]
+  },
+  {
+   "name": "Royal palace",
+   "elements": [
+    "palace"
+   ],
+   "found": true,
+   "phases": [
+    "first",
+    "complete",
+    "ruin"
+   ],
+   "outline": [
+    [
+     -320.4,
+     -81.7
+    ],
+    [
+     -247.8,
+     -96.6
+    ],
+    [
+     -249.3,
+     -111.3
+    ],
+    [
+     -227.0,
+     -120.7
+    ],
+    [
+     -233.2,
+     -148.9
+    ],
+    [
+     -252.8,
+     -172.9
+    ],
+    [
+     -264.5,
+     -162.7
+    ],
+    [
+     -317.3,
+     -154.3
+    ],
+    [
+     -335.0,
+     -107.8
+    ],
+    [
+     -333.6,
+     -98.8
+    ],
+    [
+     -319.2,
+     -100.3
+    ]
+   ]
+  },
+  {
+   "name": "Stairway to the temple",
+   "elements": [
+    "west-stairs"
+   ],
+   "found": false,
+   "phases": [
+    "first",
+    "complete",
+    "ruin"
+   ],
+   "outline": [
+    [
+     -19.8,
+     -15.4
+    ],
+    [
+     -12.2,
+     -15.4
+    ],
+    [
+     -12.2,
+     -9.6
+    ],
+    [
+     -19.8,
+     -9.6
+    ]
+   ]
+  },
+  {
+   "name": "Square with the Stairway",
+   "elements": [
+    "square"
+   ],
+   "found": false,
+   "phases": [
+    "first",
+    "complete",
+    "ruin"
+   ],
+   "outline": [
+    [
+     -49,
+     -28
+    ],
+    [
+     -13,
+     -29.5
+    ],
+    [
+     -12.4,
+     -4.2
+    ],
+    [
+     -31,
+     -3.2
+    ],
+    [
+     -48,
+     -8
+    ]
+   ]
+  },
+  {
+   "name": "Town wall",
+   "elements": [
+    "rampart"
+   ],
+   "found": false,
+   "phases": [
+    "first",
+    "complete",
+    "ruin"
+   ],
+   "outline": [
+    [
+     -355.1,
+     -40.0
+    ],
+    [
+     -333.1,
+     -43.5
+    ],
+    [
+     -311.1,
+     -9.5
+    ],
+    [
+     -281.6,
+     5.4
+    ],
+    [
+     -241.1,
+     11.5
+    ],
+    [
+     -194.4,
+     16.6
+    ],
+    [
+     -178.4,
+     25.8
+    ],
+    [
+     -162.6,
+     33.7
+    ],
+    [
+     -131.3,
+     33.7
+    ],
+    [
+     -118.4,
+     49.6
+    ],
+    [
+     -72.9,
+     73.6
+    ],
+    [
+     -29.2,
+     86.3
+    ],
+    [
+     13.8,
+     95.3
+    ],
+    [
+     46.9,
+     106.7
+    ],
+    [
+     74.0,
+     106.6
+    ],
+    [
+     106.2,
+     99.4
+    ],
+    [
+     137.1,
+     84.1
+    ],
+    [
+     158.2,
+     59.9
+    ],
+    [
+     167.3,
+     25.2
+    ],
+    [
+     166.3,
+     -20.5
+    ],
+    [
+     177.7,
+     -41.1
+    ],
+    [
+     177.6,
+     -59.8
+    ],
+    [
+     167.5,
+     -79.0
+    ],
+    [
+     159.8,
+     -127.8
+    ],
+    [
+     158.7,
+     -161.0
+    ],
+    [
+     150.9,
+     -209.7
+    ],
+    [
+     146.0,
+     -267.3
+    ],
+    [
+     155.2,
+     -314.6
+    ],
+    [
+     161.7,
+     -365.6
+    ],
+    [
+     164.1,
+     -416.0
+    ],
+    [
+     154.1,
+     -439.4
+    ],
+    [
+     136.3,
+     -447.0
+    ],
+    [
+     74.3,
+     -443.4
+    ],
+    [
+     1.5,
+     -429.8
+    ],
+    [
+     -28.1,
+     -406.4
+    ],
+    [
+     -71.5,
+     -391.2
+    ],
+    [
+     -93.3,
+     -371.0
+    ],
+    [
+     -180.2,
+     -340.6
+    ],
+    [
+     -257.9,
+     -305.4
+    ],
+    [
+     -306.9,
+     -312.2
+    ],
+    [
+     -334.1,
+     -299.6
+    ],
+    [
+     -344.5,
+     -272.9
+    ],
+    [
+     -346.2,
+     -231.0
+    ],
+    [
+     -344.6,
+     -189.6
+    ],
+    [
+     -340.3,
+     -154.8
+    ],
+    [
+     -351.3,
+     -144.8
+    ],
+    [
+     -343.9,
+     -106.4
+    ],
+    [
+     -342.0,
+     -73.3
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "houses",
+  "town-trees",
+  "fields",
+  "scrub",
+  "market",
+  "ships",
+  "furnishings",
+  "people",
+  "animals",
+  "tablets"
  ]
 }

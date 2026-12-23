@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Scene, glb } from './lib.mjs';
+import { pack } from './pack.mjs';
 
 const slug = process.argv[2];
 if (!/^[a-z0-9-]+$/.test(slug || '')) { console.error('usage: node tools/places/build.mjs <slug>'); process.exit(2); }
@@ -21,11 +22,11 @@ let bad = 0;
 for (const { id } of place.phases) {
   const S = new Scene(place, id, materials); build(S, place);
   const m = glb(S, { place: slug, phase: id, element_records: 'place.json' });
-  const want = place.elements.filter(e => e.phases[id] !== 'absent').map(e => e.id).sort(), missing = want.filter(e => !m.elements.includes(e));
+  const want = place.elements.filter(e => e.phases[id] !== 'absent' && !place.voices?.some(v => v.element === e.id)).map(e => e.id).sort(), missing = want.filter(e => !m.elements.includes(e));
   if (missing.length) { bad++; console.error(`${id}: no shape for ${missing.join(', ')}`); }
-  writeFileSync(new URL(`model-${id}.glb`, out), m.bytes); writeFileSync(new URL(`walk-${id}.json`, out), JSON.stringify(round(S.nav)) + '\n');
-  report.phases[id] = { elements: m.elements, triangles: m.triangles, bytes: m.bytes.length, files: Object.fromEntries([`model-${id}.glb`, `walk-${id}.json`].map(f => [f, sha(`public/places/${slug}/${f}`)])) };
-  console.log(id.padEnd(9), `${m.elements.length} elements`, `${m.triangles} triangles`, `${(m.bytes.length / 1e6).toFixed(2)} MB`);
+  const small = pack(m.bytes); writeFileSync(new URL(`model-${id}.glb`, out), small); writeFileSync(new URL(`walk-${id}.json`, out), JSON.stringify(round(S.nav)) + '\n');
+  report.phases[id] = { elements: m.elements, triangles: m.triangles, bytes: small.length, shape: createHash('sha256').update(m.bytes).digest('hex'), files: Object.fromEntries([`model-${id}.glb`, `walk-${id}.json`].map(f => [f, sha(`public/places/${slug}/${f}`)])) };
+  console.log(id.padEnd(9), `${m.elements.length} elements`, `${m.triangles} triangles`, `${(small.length / 1e6).toFixed(2)} MB`);
 }
 writeFileSync(new URL('build.json', out), JSON.stringify(report, null, 1) + '\n');
 process.exit(bad ? 1 : 0);

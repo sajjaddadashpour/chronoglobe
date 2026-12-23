@@ -6,12 +6,13 @@ Writes light-<phase>.bin.gz beside each model and light.json (grid, sun and sky)
 """
 import fcntl
 import gzip
-import hashlib
 import json
 import multiprocessing as mp
 import os
 import struct
+import subprocess
 import sys
+import tempfile
 
 import numpy as np
 from scipy import ndimage
@@ -41,8 +42,21 @@ def settings(slug):
         LAMP[:] *= s.get('lamp', 1.)
 
 
+def fold(raw):
+    """The same numbers, easier to compress: red and blue as differences from green, and each layer as its difference from the one
+    below. render.mjs unfolds them. Nothing is lost; bytes wrap round."""
+    a = raw.copy()
+    a[0] -= raw[1]
+    a[2] -= raw[1]
+    b = a.copy()
+    b[:, 1:] -= a[:, :-1]
+    return b
+
+
 def glb(path):
-    b = open(path, 'rb').read()
+    with tempfile.TemporaryDirectory() as t:  # models travel packed: pack.mjs opens them again
+        subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pack.mjs'), '--open', path, f'{t}/m.glb'], check=True)
+        b = open(f'{t}/m.glb', 'rb').read()
     n = struct.unpack('<I', b[12:16])[0]
     j, at = json.loads(b[20:20 + n]), 28 + n
     kind = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
@@ -111,7 +125,7 @@ def sky(d):
     up = np.clip(d[..., 2:3], 0, 1) ** .55
     z, h, g = (np.array(LIGHT[k]) for k in ('zenith', 'horizon', 'ground'))
     glow = np.clip(d @ np.array(LIGHT['sun']), 0, 1)[..., None] ** 6
-    return np.where(d[..., 2:3] < 0, g, h + (z - h) * up + glow * np.array([.55, .42, .25])).astype(np.float32)
+    return np.where(d[..., 2:3] < 0, g, h + (z - h) * up + glow * np.array(SITE.get('view', {}).get('glow', [.55, .42, .25]))).astype(np.float32)
 
 
 G = {}
@@ -235,7 +249,7 @@ def bake(folder, phase, place):
     a = np.concatenate([np.clip(E / SCALE, 0, 1) ** .25, np.clip(vis * 1.7, 0, 1)[:, None]], 1)
     b = np.concatenate([np.clip(L1 / 2 * .5 + .5, 0, 1), bad[:, None] * 0 + 1.], 1)[:, :3]
     raw = np.concatenate([np.round(a * 255).astype(np.uint8).T.reshape(-1), np.round(b * 255).astype(np.uint8).T.reshape(-1)])
-    open(f'{folder}/light-{phase}.bin.gz', 'wb').write(gzip.compress(raw.tobytes(), 9, mtime=0))
+    open(f'{folder}/light-{phase}.bin.gz', 'wb').write(gzip.compress(fold(raw.reshape(7, *dim[::-1])).tobytes(), 9, mtime=0))
     print(phase, dim, f'{len(P)} triangles, {bad.mean():.0%} inside walls, mean light {E[~bad].mean(0).round(3)}')
     return {'origin': [round(float(v), 3) for v in lo], 'size': dim}
 
@@ -244,11 +258,11 @@ def main(slug, only):
     folder = f'{ROOT}/public/places/{slug}'
     place = json.load(open(f'{folder}/place.json'))
     settings(slug)
-    out = {'_doc': 'Written by tools/places/bake.py. Do not edit.', 'step': STEP, 'scale': SCALE, **LIGHT, **({'view': SITE['view']} if SITE else {}), 'phases': {}, 'made_from': {}}
+    out = {'_doc': 'Written by tools/places/bake.py. Do not edit.', 'step': STEP, 'scale': SCALE, 'folded': True, **LIGHT, **({'view': SITE['view']} if SITE else {}), 'phases': {}, 'made_from': {}}
     for p in place['phases']:
         if only in (None, p['id']):
             out['phases'][p['id']] = bake(folder, p['id'], place)
-            out['made_from'][p['id']] = hashlib.sha256(open(f'{folder}/model-{p["id"]}.glb', 'rb').read()).hexdigest()
+            out['made_from'][p['id']] = json.load(open(f'{folder}/build.json'))['phases'][p['id']]['shape']
     with open(f'{folder}/light.json', 'a+', encoding='utf-8') as fh:  # phases may be baked side by side: one writes at a time
         fcntl.flock(fh, fcntl.LOCK_EX)
         fh.seek(0)

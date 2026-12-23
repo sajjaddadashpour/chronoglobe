@@ -274,13 +274,13 @@
    "text": "The terrace as it stood about 450 BCE, when the Hundred Column Hall was finished.",
    "start": {
     "at": [
-     -84,
-     125.5
+     -112,
+     132
     ],
     "look": [
-     -40,
-     125.5,
-     4
+     -52,
+     116,
+     -3
     ]
    },
    "sources": [
@@ -866,7 +866,7 @@
    "what": "Stone doorways guarded by colossal bulls on the west and winged man-headed bulls on the east.",
    "assumed": [
     "The guardians are modelled anew after the descriptions and measurements. They are not scans of the originals.",
-    "Their heads are lost. Face, horns and crown follow other sculptures of the site."
+    "Their heads are lost. Face, horns and crown are a reconstruction after other sculptures of the site."
    ],
    "sources": [
     {
@@ -1078,12 +1078,12 @@
    "name": "Apadana: carvings on the stairways",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "why": "Illustration: the arrangement follows the excavation report, the figures are our own drawings.",
+   "why": "Illustration: the arrangement follows the excavation report, the figures are our own.",
    "what": "Guards, nobles, and peoples of the empire bringing gifts, with a lion attacking a bull in each corner.",
    "assumed": [
-    "Every figure is drawn anew by us in the manner of the carvings. None is a copy of a real one.",
+    "Every figure is made anew by us in the manner of the carvings: people and animals are shaped in 3D and pressed into a low relief. None is a copy or a scan of a real one.",
     "The order of the delegations and the number of figures. The originals are far richer.",
-    "Most of the colours. Blue, red and gold are attested, their exact places mostly not."
+    "Most of the colours. Blue, red and gold are attested, their exact places mostly not. Schmidt left the colour of the background open; the later study reads it as Egyptian blue."
    ],
    "sources": [
     {
@@ -1584,7 +1584,8 @@
    "label": "confirmed",
    "what": "Stone frames carved with the enthroned king and with a hero fighting monsters, and two colossal bulls at the porch.",
    "assumed": [
-    "The door carvings are our own drawings. The bulls are modelled anew."
+    "The door carvings are our own work, shaped in 3D and pressed into relief. The bulls are modelled anew.",
+    "The background is left as bare stone: we read of no paint found on it."
    ],
    "sources": [
     {
@@ -2051,10 +2052,11 @@
    "name": "People",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "why": "Illustration for scale.",
-   "what": "Guards in Persian and Median dress and visitors, placed to show the size of the buildings.",
+   "why": "Illustration: dress and gifts follow the carvings, the scene is ours.",
+   "what": "Guards in Persian and Median dress and visitors, placed to show the size of the buildings, and a procession that brings gifts from the gate up the north stairway into the Apadana.",
    "assumed": [
     "Their number and places, and the colours of their dress.",
+    "The procession: its way through the court, its pace, how many people and animals it has, and that it happened in this form. The carvings show such groups but do not say when or where they walked.",
     "How the robe was cut: a wide cloth with a hole for the head, belted, over a pleated skirt.",
     "The patterns on the robes. We drew them in the manner of the glazed brick guards of Susa, and have not checked them against a source.",
     "Faces, bodies, hair and beards. They are nobody's portrait."
@@ -2067,11 +2069,82 @@
     {
      "id": "heracleides",
      "says": "Tells of guards with golden apples on the butts of their spears."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "Each delegation on the Apadana stairway is led by an usher, and its people carry vessels, cloth and ornaments and lead animals (pp. 85-90)."
     }
    ],
    "phases": {
     "before": "absent",
     "building": "standing",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "voice-gate",
+   "building": "gate",
+   "name": "Voice at the gate: Xerxes' inscription in Old Persian",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The words are carved on the gate. How they sounded is worked out by scholars, and some sounds are still uncertain.",
+   "what": "With the sound on, a voice reads the first part of the inscription (XPa) that Xerxes had carved on this gate, in Old Persian. In English: \"A great god is Ahuramazda, who created this earth, who created yonder sky, who created man, who created happiness for man. I am Xerxes, great king, king of kings, king of lands, son of king Darius, an Achaemenid. Says Xerxes the king: By the favour of Ahuramazda I built this Gate of All Nations.\" It ends with a prayer for protection.",
+   "assumed": [
+    "A computer speaks here, with a free voice made from recordings of a modern Farsi speaker. No person recorded these words.",
+    "The text is shortened.",
+    "Which syllable carried the stress. The script does not show it, so that is our guess.",
+    "The sound written ç. We say it as a kind of s.",
+    "That anyone read the text aloud here."
+   ],
+   "sources": [
+    {
+     "id": "livius-xpa",
+     "says": "The Old Persian text of the inscription, with a translation."
+    },
+    {
+     "id": "devaan2011",
+     "says": "What sound each sign most likely stood for, and which sounds are uncertain."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "voice-court",
+   "building": "apadana",
+   "name": "Voices of the crowd",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: no everyday conversation in Old Persian has come down to us.",
+   "what": "With the sound on, a murmur of many people in the court. They speak words from the royal inscriptions, because those are almost all the Old Persian that survives.",
+   "assumed": [
+    "A computer speaks here, with a free voice made from recordings of a modern Farsi speaker. No person recorded these words.",
+    "That a crowd stood here, how large it was, and what it said.",
+    "That everyone spoke Old Persian. People of many languages came here, and the clerks of Persepolis wrote mostly Elamite, some Aramaic, and Old Persian on one known tablet."
+   ],
+   "sources": [
+    {
+     "id": "livius-xpa",
+     "says": "Words of the gate inscription."
+    },
+    {
+     "id": "ut-oldpersian",
+     "says": "Words of another inscription of Xerxes (XPh), with their meaning."
+    },
+    {
+     "id": "iranica-fortification",
+     "says": "Languages of the tablets found at Persepolis."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
     "complete": "standing",
     "burned": "absent"
    }
@@ -2117,6 +2190,465 @@
    ]
   }
  ],
+ "marks": [
+  {
+   "name": "Gate of All Lands",
+   "elements": [
+    "gate-walls",
+    "gate-doors",
+    "gate-columns",
+    "gate-roof",
+    "gate-tank"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -24.2,
+     106.7
+    ],
+    [
+     13.2,
+     106.7
+    ],
+    [
+     13.2,
+     144.2
+    ],
+    [
+     -24.2,
+     144.2
+    ]
+   ]
+  },
+  {
+   "name": "Unfinished gate",
+   "elements": [
+    "unfinished-gate"
+   ],
+   "found": true,
+   "phases": [
+    "burned"
+   ],
+   "outline": [
+    [
+     113.1,
+     80.6
+    ],
+    [
+     175.15,
+     80.6
+    ],
+    [
+     175.15,
+     126.4
+    ],
+    [
+     113.1,
+     126.4
+    ]
+   ]
+  },
+  {
+   "name": "Apadana",
+   "elements": [
+    "apadana-podium",
+    "apadana-stairs",
+    "apadana-figures",
+    "apadana-walls",
+    "apadana-doors",
+    "apadana-columns",
+    "apadana-capitals",
+    "apadana-roof"
+   ],
+   "found": true,
+   "phases": [
+    "building",
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -50.65,
+     -52.55
+    ],
+    [
+     63.65,
+     -52.55
+    ],
+    [
+     63.65,
+     -38.75
+    ],
+    [
+     73.3,
+     -38.75
+    ],
+    [
+     73.3,
+     43.95
+    ],
+    [
+     63.65,
+     43.95
+    ],
+    [
+     63.65,
+     57.6
+    ],
+    [
+     46.95,
+     57.6
+    ],
+    [
+     46.95,
+     67.8
+    ],
+    [
+     -35.75,
+     67.8
+    ],
+    [
+     -35.75,
+     57.6
+    ],
+    [
+     -50.65,
+     57.6
+    ]
+   ]
+  },
+  {
+   "name": "Palace of Darius",
+   "elements": [
+    "tachara-platform",
+    "tachara-frames",
+    "tachara-walls",
+    "tachara-columns",
+    "tachara-floor",
+    "tachara-roof"
+   ],
+   "found": true,
+   "phases": [
+    "building",
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -35.48,
+     -97.42
+    ],
+    [
+     -7.02,
+     -97.42
+    ],
+    [
+     -7.02,
+     -55.12
+    ],
+    [
+     -35.48,
+     -55.12
+    ]
+   ]
+  },
+  {
+   "name": "Central Palace",
+   "elements": [
+    "tripylon-base",
+    "tripylon-frames",
+    "tripylon-walls"
+   ],
+   "found": true,
+   "phases": [
+    "building",
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     64.7,
+     -86.4
+    ],
+    [
+     99.2,
+     -86.4
+    ],
+    [
+     99.2,
+     -43.62
+    ],
+    [
+     64.7,
+     -43.62
+    ]
+   ]
+  },
+  {
+   "name": "Hundred Column Hall",
+   "elements": [
+    "hundred-walls",
+    "hundred-frames",
+    "hundred-columns",
+    "hundred-capitals",
+    "hundred-roof"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     101.8,
+     -70.4
+    ],
+    [
+     190.8,
+     -70.4
+    ],
+    [
+     190.8,
+     27.8
+    ],
+    [
+     101.8,
+     27.8
+    ]
+   ]
+  },
+  {
+   "name": "Palace of Xerxes",
+   "elements": [
+    "hadish-platform",
+    "hadish-frames",
+    "hadish-walls",
+    "hadish-columns",
+    "hadish-roof"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -8.42,
+     -173.15
+    ],
+    [
+     53.22,
+     -173.15
+    ],
+    [
+     53.22,
+     -100.54
+    ],
+    [
+     -8.42,
+     -100.54
+    ]
+   ]
+  },
+  {
+   "name": "Palace H",
+   "elements": [
+    "palace-h"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -51.0,
+     -172.0
+    ],
+    [
+     -8.8,
+     -172.0
+    ],
+    [
+     -8.8,
+     -133.6
+    ],
+    [
+     -51.0,
+     -133.6
+    ]
+   ]
+  },
+  {
+   "name": "Main wing of the Harem",
+   "elements": [
+    "harem-main"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     95.4,
+     -199.6
+    ],
+    [
+     133.7,
+     -199.6
+    ],
+    [
+     133.7,
+     -72.6
+    ],
+    [
+     95.4,
+     -72.6
+    ]
+   ]
+  },
+  {
+   "name": "West wing of the Harem",
+   "elements": [
+    "harem-west"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     -8.4,
+     -204.6
+    ],
+    [
+     41.6,
+     -204.6
+    ],
+    [
+     41.6,
+     -217.4
+    ],
+    [
+     99,
+     -217.4
+    ],
+    [
+     99,
+     -172.4
+    ],
+    [
+     -8.4,
+     -172.4
+    ]
+   ]
+  },
+  {
+   "name": "Treasury",
+   "elements": [
+    "treasury"
+   ],
+   "found": true,
+   "phases": [
+    "building"
+   ],
+   "outline": [
+    [
+     138.8,
+     -209.8
+    ],
+    [
+     216.2,
+     -209.8
+    ],
+    [
+     216.2,
+     -147.2
+    ],
+    [
+     138.8,
+     -147.2
+    ]
+   ]
+  },
+  {
+   "name": "Treasury",
+   "elements": [
+    "treasury"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "outline": [
+    [
+     138.8,
+     -209.8
+    ],
+    [
+     216.2,
+     -209.8
+    ],
+    [
+     216.2,
+     -75.4
+    ],
+    [
+     138.8,
+     -75.4
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "garden-palace",
+  "garden-harem",
+  "garden-south",
+  "court-trees",
+  "plants",
+  "furnishings",
+  "people",
+  "animals",
+  "voice-court"
+ ],
+ "voices": [
+  {
+   "file": "voice-gate.mp3",
+   "element": "voice-gate",
+   "at": [
+    -5.5,
+    125.5
+   ],
+   "reach": 32,
+   "volume": 0.6,
+   "pause": 14,
+   "phases": [
+    "complete"
+   ],
+   "text": "Old Persian, from the inscription on this gate: “A great god is Ahuramazda, who created this earth…” A computer voice. The pronunciation is reconstructed."
+  },
+  {
+   "file": "voice-court.mp3",
+   "element": "voice-court",
+   "at": [
+    -7,
+    90
+   ],
+   "reach": 60,
+   "volume": 0.22,
+   "pause": -1.6,
+   "phases": [
+    "complete"
+   ]
+  }
+ ],
  "path": {
   "complete": [
    {
@@ -2132,12 +2664,8 @@
     ],
     "via": [
      [
-      -96,
-      125.5
-     ],
-     [
-      -244.5,
-      125.5
+      -173.2,
+      143.4
      ]
     ],
     "text": "Ditches parted this plain into orchards and gardens, and a canal brought water along the foot of the hill. The plots follow a magnetic survey; the plants are our guess.",
@@ -2150,128 +2678,120 @@
    {
     "title": "The great stairway",
     "at": [
-     -72,
-     125.5
+     -88,
+     138
     ],
     "look": [
-     -40,
-     125.5,
-     2
+     -48,
+     118,
+     -4
     ],
-    "via": [
-     [
-      -244.5,
-      125.5
-     ]
-    ],
+    "via": [],
     "text": "Two mirrored flights climb about 12 m from the plain. The steps are only 10 cm high, so a crowd in long robes could climb them slowly.",
     "elements": [
      "grand-stair",
      "battlement"
-    ]
+    ],
+    "lens": 1.2
    },
    {
     "title": "Gate of All Lands",
     "at": [
-     -10,
-     125.5
+     -36,
+     117
     ],
     "look": [
-     12,
+     -21,
      125.5,
-     7
+     4.2
     ],
     "via": [
      [
-      -53.4,
-      129.7
+      -52.6,
+      120.6
      ],
      [
-      -47.4,
-      155.5
+      -47.2,
+      95.4
      ],
      [
-      -44.4,
-      153.7
+      -44.8,
+      97.2
      ],
      [
-      -40.2,
-      135.7
-     ],
-     [
-      -26.4,
-      126.1
+      -40,
+      115.2
      ]
     ],
-    "text": "Xerxes built this gate. Bulls guard the way in, winged bulls with human heads the way out, and four columns of 16.66 m stand between them.",
+    "text": "Xerxes built this gate. Bulls guard the way in, winged bulls with human heads the way out, and four columns of 16.66 m stand between them. The heads of these bulls are lost, so their faces are our reconstruction.",
     "elements": [
      "gate-doors",
      "gate-columns",
      "gate-walls"
-    ]
+    ],
+    "lens": 1.1
    },
    {
-    "title": "The carved stairway",
+    "title": "Gifts for the king",
     "at": [
-     6.5,
-     86
+     -7,
+     78.5
     ],
     "look": [
-     6.5,
-     56,
-     3
+     -14,
+     69,
+     1.4
     ],
-    "via": [
-     [
-      -6.4,
-      117.1
-     ],
-     [
-      -3.4,
-      105.1
-     ]
-    ],
-    "text": "On the right as you face it, peoples of the empire bring gifts. On the left stand guards and nobles. The figures are our drawings after the excavation report, in the colours that traces suggest.",
+    "via": [],
+    "text": "Peoples of the empire carry gifts past carvings of peoples of the empire carrying gifts. The walkers are our illustration: their dress, gifts and animals follow the stone figures behind them. What the ceremony was, and in which season, is still argued.",
     "elements": [
+     "people",
      "apadana-stairs",
+     "apadana-figures"
+    ],
+    "lens": 1.25
+   },
+   {
+    "title": "The carvings up close",
+    "at": [
+     -20,
+     65.5
+    ],
+    "look": [
+     -25,
+     61.9,
+     1.5
+    ],
+    "via": [],
+    "lens": 1.4,
+    "text": "An usher leads each group, and a cypress parts one group from the next. We carved every figure anew, in colours that traces suggest. A mirrored set on the east stairway lay buried for centuries, so its carving stayed sharp.",
+    "elements": [
      "apadana-figures"
     ]
    },
    {
     "title": "Inside the Apadana",
     "at": [
-     6.5,
-     1.8
+     -1.6,
+     28
     ],
     "look": [
-     -4,
-     -26,
-     9
+     3.5,
+     -10,
+     8
     ],
     "via": [
      [
-      20.3,
-      66.8
+      4,
+      62.5
      ],
      [
-      7.1,
-      62
+      3.4,
+      41.5
      ],
      [
-      11.3,
-      47.6
-     ],
-     [
-      12.5,
-      45.2
-     ],
-     [
-      13.7,
-      26
-     ],
-     [
-      12.5,
-      14
+      -0.8,
+      36.7
      ]
     ],
     "text": "Thirty-six columns, more than 19 m high, carry a cedar roof over a hall 60 m wide. Daylight came through a few deep windows and the tall doors.",
@@ -2286,14 +2806,31 @@
     "title": "East portico",
     "at": [
      57,
-     1.9
+     9.5
     ],
     "look": [
-     120,
-     -14,
-     5
+     62,
+     -16,
+     6
     ],
-    "via": [],
+    "via": [
+     [
+      12.8,
+      24.4
+     ],
+     [
+      34.4,
+      3.4
+     ],
+     [
+      44.6,
+      4
+     ],
+     [
+      51.8,
+      8.8
+     ]
+    ],
     "text": "Horned lions sit on the columns of this side. Below is the court, and beyond it the Hundred Column Hall.",
     "elements": [
      "apadana-capitals",
@@ -2301,51 +2838,36 @@
     ]
    },
    {
-    "title": "Gift-bearers on the east stairway",
+    "title": "Hundred Column Hall",
     "at": [
-     82,
-     -20
+     112,
+     40
     ],
     "look": [
-     68,
-     -12,
-     1.5
+     150,
+     14,
+     8
     ],
     "via": [
      [
       67.8,
-      0.7
+      4.1
      ],
      [
       72,
-      -11.9
-     ]
-    ],
-    "text": "This stairway mirrors the northern one. It lay buried for centuries, so its carving stayed sharp and paint could still be seen when it was dug out.",
-    "elements": [
-     "apadana-figures",
-     "apadana-stairs"
-    ]
-   },
-   {
-    "title": "Hundred Column Hall",
-    "at": [
-     145.5,
-     34
-    ],
-    "look": [
-     146,
-     10,
-     7
-    ],
-    "via": [
-     [
-      100,
-      42.4
+      17.3
      ],
      [
-      127.6,
-      42.4
+      97.8,
+      41.9
+     ],
+     [
+      104.4,
+      43.1
+     ],
+     [
+      111,
+      42.5
      ]
     ],
     "text": "Artaxerxes I finished this hall about 450 BCE. Man-headed bulls carry the porch, and two colossal bulls flank it.",
@@ -2353,7 +2875,8 @@
      "hundred-columns",
      "hundred-capitals",
      "hundred-frames"
-    ]
+    ],
+    "lens": 1.1
    },
    {
     "title": "Before the throne",
@@ -2368,16 +2891,20 @@
     ],
     "via": [
      [
-      134.6,
-      8.8
+      123.3,
+      20.3
      ],
      [
-      135.8,
-      -8.6
+      132.9,
+      10.1
      ],
      [
-      144.8,
-      -18.2
+      138.9,
+      0.5
+     ],
+     [
+      146.1,
+      -15.7
      ]
     ],
     "text": "Ten rows of ten columns. The throne, canopy and carpet follow the carvings on the doorways of this hall and a Greek account. No throne was found here.",
@@ -2462,26 +2989,22 @@
    {
     "title": "The palace garden",
     "at": [
-     28,
-     -83.9
+     22,
+     -85.5
     ],
     "look": [
-     28,
+     30,
      -66,
-     3.4
+     3
     ],
     "via": [
      [
       81.2,
-      -79.8
+      -79.6
      ],
      [
-      73.4,
-      -87
-     ],
-     [
-      28,
-      -87
+      74,
+      -86.8
      ]
     ],
     "text": "The excavator was sure the terrace had gardens. This one is our guess, laid out like the royal garden at Pasargadae, with plants from the carvings and the garden tablet.",
@@ -2503,24 +3026,16 @@
     ],
     "via": [
      [
-      28,
-      -88
+      -9.2,
+      -95.1
      ],
      [
-      -14.2,
-      -95.4
+      -17,
+      -94.5
      ],
      [
-      -14.8,
-      -94.8
-     ],
-     [
-      -16,
-      -91.8
-     ],
-     [
-      -20.8,
-      -86.4
+      -20.6,
+      -89.1
      ]
     ],
     "text": "Red floors, plastered wooden columns, and frames of dark stone polished until they shone.",
@@ -2592,30 +3107,26 @@
    {
     "title": "Balcony over the Harem",
     "at": [
-     30,
-     -171.6
+     26,
+     -171.4
     ],
     "look": [
-     42,
+     48,
      -232,
-     3.5
+     0
     ],
     "via": [
      [
-      21.2,
+      23.4,
       -156.2
      ],
      [
-      21.8,
-      -159.8
+      22.8,
+      -170.6
      ],
      [
-      21.8,
-      -168.2
-     ],
-     [
-      23.6,
-      -171.4
+      23.4,
+      -171.2
      ]
     ],
     "text": "From here you look over the roofs of the long rows of apartments, to the trees of a court that may have been a garden. Two walled stairs lead down to them.",
@@ -2623,7 +3134,8 @@
      "hadish-platform",
      "harem-west",
      "garden-harem"
-    ]
+    ],
+    "lens": 1.2
    },
    {
     "title": "Hall of the Harem",
@@ -2632,53 +3144,49 @@
      -143
     ],
     "look": [
-     115.1,
+     108,
      -128,
      0
     ],
     "via": [
      [
-      42.5,
-      -171.7
+      50,
+      -171.4
      ],
      [
-      51.5,
-      -172.3
+      88.4,
+      -92.8
      ],
      [
-      52.6,
-      -172
+      89,
+      -82.6
      ],
      [
-      89.2,
-      -82
-     ],
-     [
-      92.8,
+      93.2,
       -81.4
      ],
      [
-      95.2,
+      95.6,
       -74.8
      ],
      [
-      100.6,
+      100.4,
       -74.8
      ],
      [
-      103.6,
-      -86.8
+      103.9,
+      -87.4
      ],
      [
-      106.6,
+      107,
       -88
      ],
      [
-      109.6,
+      109.4,
       -94.6
      ],
      [
-      115,
+      114.8,
       -95.8
      ]
     ],
@@ -3269,6 +3777,34 @@
    "opened": "yes",
    "cite": "\"Persepolis Administrative Archives\", Encyclopaedia Iranica",
    "url": "https://iranicaonline.org/articles/persepolis-admin-archive"
+  },
+  {
+   "id": "livius-xpa",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Livius, \"XPa\", Achaemenid royal inscriptions",
+   "url": "https://livius.org/sources/content/achaemenid-royal-inscriptions/xpa"
+  },
+  {
+   "id": "devaan2011",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Michiel de Vaan and Alexander Lubotsky, \"Old Persian\", 2011",
+   "url": "https://scholarlypublications.universiteitleiden.nl/access/item%3A2883713/view"
+  },
+  {
+   "id": "ut-oldpersian",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Linguistics Research Center, University of Texas at Austin, Old Iranian Online, Old Persian lesson on XPh",
+   "url": "https://lrc.la.utexas.edu/eieol/aveol/100"
+  },
+  {
+   "id": "iranica-fortification",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Persepolis Administrative Archives\", Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/?p=65087"
   }
  ]
 }

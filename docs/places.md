@@ -17,22 +17,29 @@ To make another one, start with [How to make the next place](#how-to-make-the-ne
 | `public/places/<slug>/light-<phase>.bin.gz`, `light.json` | the light in every corner: sky, bounce and lamps. Built by `bake.py` |
 | `public/places/<slug>/sculptures.glb` | guardians, capitals and other statues, each in a near and a far version. Built by `sculptures.py` |
 | `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
-| `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Drawn by `reliefs.py` |
+| `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
 | `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out |
 | `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
-| `tools/places/<slug>/site.json` | the place's settings for `terrain.py` and `bake.py`: ground, hour, light and view. Persepolis is older and has none |
+| `tools/places/<slug>/site.json` | the place's settings: ground, hour, sun, sky, haze, colour, exposure. `terrain.py` and `bake.py` read it, and `bake.py` copies the light into `light.json` |
 | `tools/places/plants.mjs` | trees, vines and palms for any place |
 | `tools/places/ugarit/city.mjs`, `city.json` | rules that lay out a town, and what they follow from the plan |
 | `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
+| `public/places/walkers.mjs` | people and animals that walk along a line, listed in the building code with `S.troupes.push` |
+| `public/places/sound.mjs` | wind, birds, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
 | `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
+| `public/places/marks.mjs` | the glowing line on the ground round buildings that stood right there |
+| `public/places/<slug>/small/`, `surfaces/small/` | the same pictures at half size, for phones. Made by `tools/places/phones.py` |
+| `tools/places/pack.mjs` | packs a model for download, and unpacks it again |
 | `places3d.py` | the page, with the list of parts and sources as plain HTML |
 
-After changing `place.json` or the building code:
+After changing `place.json` or the building code (`build.mjs` packs the models itself):
 
     node tools/places/build.mjs persepolis     # Node 18 or later, no packages, no network
     node tools/places/check.mjs persepolis     # walks the guided path with the visitor's own rules
     python3 tools/places/bake.py persepolis complete   # only if a model changed; once for each phase
+    node tools/places/pack.mjs public/places/persepolis/people.glb   # only after people.py or sculptures.py wrote the file anew
+    python3 tools/places/phones.py surfaces persepolis   # only if a .webp changed; needs pillow
     python3 -m unittest -v tests/test_places.py
 
 The baking, texture, sculpture and relief tools need numpy, and some of them pillow, scipy, trimesh or
@@ -47,9 +54,19 @@ are sculpted here, and their faces are nobody's portrait. The tools download bot
 
 ## Size and speed
 
-Opening one phase stays under 25 MB as sent (the server compresses models), the place's own files taken
-together; the test counts it. Flames and birds keep moving while a visitor stands still, unless their device asks for
-less motion. Phones get shorter shadows,
+A place costs the globe nothing: its files are fetched when a visitor opens it. Opening one phase stays under
+19 MB on a computer and 11 MB on a phone as sent, the place's own files taken together; the test counts it. Four things
+keep it small:
+
+- Models are packed with meshopt (`EXT_meshopt_compression`, MIT), in steps of about 1 mm. The scene's extras and every
+  extra vertex attribute are kept. `build.json` records the hash of the unpacked shape, so packing never asks for a new bake.
+- The baked light is stored as differences between layers (`fold()` in `bake.py`), without loss.
+- Phones get the pictures at half size, from `small/`.
+- Every file is asked for with a stamp of its folder's content (`?v=...`), and the server lets browsers keep it for a year.
+  A second visit downloads almost nothing, and a changed file gets a new address.
+
+ Flames, birds and walkers keep moving while a visitor stands still, unless their device
+asks for less motion. Sound is off until the visitor turns it on. Phones get shorter shadows,
 smaller surfaces, fewer blades of grass and simpler shapes sooner. The viewer lowers its resolution
 when frames get slow. `?tier=1` shows the phone version on a computer, `?tier=2` the full one. While a
 visitor stands still, the picture is refined over about 20 frames.
@@ -69,7 +86,16 @@ phases and sources from it, so a correction shows in both.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
-- `path`: guided stops for each phase. `via` points are the way there, in plan metres.
+- `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
+  view at a stop, like a longer lens.
+- `marks` (optional): the line on the ground. Each has a `name`, an `outline` in plan metres, the `elements` it stands for,
+  `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
+  one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
+  and their cards say so.
+- `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
+  (plan metres), `reach` (metres) and `element`, the record that gives its sources, its label and, for a synthetic voice,
+  says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
+  and `text`, shown while the visitor is near. A file is fetched the first time the visitor comes within its reach.
 - `stories`: videos about a phase, as `{"phase": "complete", "url": "..."}`. The start card then
   offers **Watch the story**. Link to a phase from a story with the permanent address.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
@@ -148,6 +174,15 @@ brightens the fires.
   Persepolis* (SAOC 72, 2017). The buildings on the plain and the garrison quarter are not modelled.
 - The sculptures and reliefs are our own, in the manner of the originals. A comparison with museum
   photographs by a specialist would improve them.
+- Colour of the carvings: Schmidt (p. 82) left the background open; Ebbinghaus and others (2024) read Egyptian blue on
+  the Apadana and the Palace of Darius, and no paint on the background of the doors of the Hundred Column Hall. We
+  follow that. Other reconstructions, such as the Getty's *Persepolis Reimagined*, also paint the columns; we found no
+  statement for that in what we read, so ours stay plain.
+- The heads of the gate's bulls are lost. Ours follow the bull heads that survive on capitals and at other doors.
+- The hour is our choice: a summer evening, about a quarter to six, with the sun placed by the site's latitude. The
+  carvings give no hour.
+- The procession with gifts is an illustration. Dress, gifts and animals follow the Apadana stairway (Schmidt,
+  pp. 85-90). Its way, pace and size are ours.
 - Gardens and water (`tools/places/persepolis/garden.mjs`): no garden bed has been found on the terrace.
   Schmidt was sure that gardens existed there (p. 42) and leaves open whether the courts by the Harem were
   gardens (p. 255). Their stone channels copy the garden of Pasargadae. On the plain, the ditch grid follows the
@@ -155,4 +190,7 @@ brightens the fires.
   from the carvings, the seedling tablet PFa 33 and lake pollen. To check: Mousavi 1992 on the pool garden
   south of the terrace, read only through Garrison 2017, and which birds the tablets name.
 - No qanat is shown, because none is proven at Persepolis. The place file says so under `not_shown`.
+- The voices: the text of Xerxes' gate inscription (XPa) follows Livius, and its sounds follow de Vaan and Lubotsky (2011),
+  typed in phonetic script and spoken by Piper with the voice `fa_IR-ganji` (trained on CC0 recordings). Stress is our guess.
+  A scholar of Old Iranian should listen to it before we call it more than an attempt. The crowd is an illustration.
 - Wall heights, the high windows and most colours are estimates. Each is listed under `assumed`.

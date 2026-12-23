@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from sculpt import Grid, both, bone, box, carve, chain, curls, cut, egg, join, mirror, moved, near, ridges, turned, write  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'places', 'persepolis', 'sculptures.glb')
+LAPIS = (40, 64, 114)  # hair and beards
 STONE, BLUE, RED, GOLD, WHITE, BLACK, GREEN = (255, 255, 255), (58, 98, 158), (176, 58, 42), (214, 160, 62), (240, 234, 220), (46, 42, 44), (74, 132, 98)
 
 
@@ -45,59 +46,99 @@ def side(G):  # sideways angle around the animal, for curls that wrap over the b
 # ---------- the guardians of the gate ----------
 def bull_body(G, M):
     """Body, legs and tail of a standing colossal bull; M is the same grid folded at the middle plane."""
-    trunk = join(egg(G, (-.2, 0, 2.72), (1.02, .86, 1.14)), egg(G, (-1.6, 0, 2.66), (1.85, .80, .98)), .3)
-    trunk = join(trunk, egg(G, (-2.72, 0, 2.86), (.95, .80, 1.0)), .3)
-    trunk = join(trunk, bone(G, (-2.9, 0, 3.55), (-.2, 0, 3.52), .3, .36, 1.1), .3)  # the line of the back
-    ribs = .010 * near(np.abs(G.x + 1.6) - .55, .3) * near(np.abs(G.z - 2.75) - .35, .3) * np.abs(np.cos((G.x + .32 * G.z) * 11))
-    flank = .035 * near(np.abs(np.hypot(G.x + 2.35, G.z - 2.35) - .95) - .02, .07) * near(G.x + 1.7, .15)  # fold in front of the thigh
-    shoulder = .03 * near(np.abs(np.hypot(G.x - .0, G.z - 2.5) - .92) - .02, .06) * near(G.x - .1, .2)
+    trunk = join(egg(G, (-.22, 0, 2.78), (.92, .80, 1.10)), egg(G, (-1.6, 0, 2.74), (1.9, .73, .84)), .28)
+    trunk = join(trunk, egg(G, (-2.72, 0, 2.90), (.90, .77, .92)), .28)
+    trunk = join(trunk, bone(G, (-2.95, 0, 3.52), (-.35, 0, 3.58), .24, .32, 1.1), .3)  # the line of the back
+    rib = np.mod(G.x + .22 * (G.z - 2.7) ** 2 * 2, .27) - .135
+    ribs = .032 * near(np.abs(rib) - .035, .06) * near(np.abs(G.x + 1.42) - .56, .16) * near(np.abs(G.z - 2.72) - .42, .22)
+    ring = lambda x, z, r, w: near(np.abs(np.hypot(G.x - x, (G.z - z) * .8) - r) - w, .05)
+    flank = .045 * ring(-2.55, 2.35, .92, .035) * near(-1.95 - G.x, .12) + .045 * ring(-2.55, 2.35, .78, .02) * near(-2.0 - G.x, .12)  # fold in front of the thigh
+    shoulder = .045 * ring(-.05, 2.62, .74, .035) * near(G.x + .15, .2) + .035 * ring(-.05, 2.62, .60, .02) * near(G.x + .2, .2)
     trunk = trunk - ribs - flank - shoulder
-    fore = chain(M, [(-.1, .42, 2.75, .52), (.05, .43, 2.1, .40), (.12, .43, 1.62, .285), (.17, .43, 1.3, .255), (.12, .43, 1.05, .20), (.1, .43, .55, .185), (.16, .43, .36, .22)], k=.08)
-    fore = join(fore, box(moved(M, (.17, .43, .15), pitch=-6), (0, 0, 0), (.27, .24, .17), .08), .05)
-    fore = join(fore, egg(M, (.29, .43, 1.33), (.14, .19, .18)), .06)  # knee cap
-    hind = chain(M, [(-2.75, .36, 2.75, .70), (-2.62, .4, 2.05, .49), (-3.05, .42, 1.5, .29), (-3.22, .42, 1.22, .24), (-3.1, .42, .9, .19), (-2.98, .42, .5, .185), (-2.9, .42, .34, .22)], k=.1)
-    hind = join(hind, box(moved(M, (-2.86, .43, .15), pitch=-6), (0, 0, 0), (.27, .24, .17), .08), .05)
-    sinew = .02 * near(np.abs(M.y - .5) - .12, .1) * near(np.abs(G.z - 1.9) - .5, .3) * np.cos(G.x * 34 + G.z * 7)
-    tail = chain(G, [(-3.4, .3, 3.35, .15), (-3.68, .34, 2.8, .11), (-3.72, .36, 1.9, .1), (-3.66, .38, 1.35, .13), (-3.6, .38, .85, .2), (-3.6, .38, .42, .12)], k=.05)
-    tail = tail - .035 * near(np.abs(G.z - .85) - .45, .1) * curls(np.arctan2(G.y - .38, G.x + 3.62) * .2, G.z, .13)
-    legs = join(fore, hind, .02) - sinew
-    cleft = near(np.abs(M.y - .43) - .012, .012) * near(G.z - .27, .02) * near(-(np.abs(G.x - .3) - .3) * 0 + np.minimum(np.abs(G.x - .42), np.abs(G.x + 2.62)) - .14, .04)
-    veins = .014 * near(np.abs(np.mod(M.y * 7 + .5 * np.sin(G.z * 5), 1) - .5) - .06, .05) * near(np.abs(G.z - .78) - .28, .08)
-    return trunk, legs + .03 * cleft - veins, tail
+
+    def hoof(x, z=0.0):
+        """Two broad toes, a split between them, and the band of the foot above."""
+        h = moved(M, (x, .43, 0), pitch=0)
+        toe = lambda y, a: join(box(moved(h, (.07, y, .17), yaw=a, pitch=9), (0, 0, 0), (.30, .145, .15), .075), egg(moved(h, (.07, y, .17)), (.13, 0, -.02), (.21, .13, .15)), .08)
+        d = np.minimum(toe(.15, 5), toe(-.15, -5))
+        d = np.maximum(d, -G.z)
+        band = egg(h, (-.05, 0, .40), (.255, .285, .13))
+        claw = join(egg(h, (-.27, .11, .44), (.10, .075, .10)), egg(h, (-.27, -.11, .44), (.10, .075, .10)), .01)
+        return join(join(d, band, .03), claw, .03)
+    fore = chain(M, [(-.12, .42, 2.85, .56), (-.03, .43, 2.5, .52), (.04, .43, 2.15, .445), (.12, .43, 1.72, .335), (.16, .43, 1.42, .30), (.12, .43, 1.12, .245), (.11, .43, .62, .215), (.14, .43, .40, .25)], k=.16)
+    fore = join(fore, box(M, (.24, .43, 1.42), (.19, .23, .23), .13), .05)  # the square knee
+    fore = join(fore, hoof(.18), .03)
+    hind = chain(M, [(-2.72, .32, 2.85, .68), (-2.66, .36, 2.45, .63), (-2.68, .4, 2.08, .52), (-2.92, .42, 1.72, .375), (-3.20, .42, 1.32, .285), (-3.10, .42, .98, .235), (-3.0, .42, .56, .215), (-2.95, .42, .40, .25)], k=.2)
+    hind = join(hind, chain(M, [(-3.14, .42, 1.95, .16), (-3.36, .42, 1.55, .13), (-3.48, .42, 1.36, .12)], k=.05), .06)  # the point of the hock
+    hind = join(hind, hoof(-2.9), .03)
+    legs = join(fore, hind, .02)
+    a = np.arctan2(M.y - .43, G.x - np.where(G.x > -1.5, .12, -3.08))
+    shin = near(np.abs(G.z - .82) - .24, .16)  # tendons run down the shin in ridges
+    fold = near(np.abs(np.abs(G.z - 1.42) - .24) - .025, .04) * near(.24 - G.x, .12)  # folds over and under the knee
+    muscle = near(np.abs(G.z - 2.05) - .34, .25) * near(1.5 - G.z, .1)
+    legs = legs - .034 * shin * np.abs(np.cos(a * 3)) ** 2.2 - .03 * fold - .028 * muscle * np.abs(np.cos((G.x - .28 * (G.z - 2)) * 8.5)) ** 3
+    tail = chain(G, [(-3.4, .3, 3.35, .15), (-3.70, .34, 2.8, .115), (-3.76, .36, 1.9, .105), (-3.72, .38, 1.35, .14), (-3.68, .38, .85, .21), (-3.66, .38, .42, .12)], k=.05)
+    tail = tail - .045 * near(np.abs(G.z - .85) - .45, .06) * curls(np.arctan2(G.y - .38, G.x + 3.68) * .2, G.z, .10)
+    return trunk, legs, tail
 
 
 def body_curls(G, d):
-    """Bands of curls: chest and shoulders, along the back, under the belly and behind the thigh."""
-    s = .15
-    top = near(3.32 - G.z, .1) * near(G.x - .35, .1) * near(np.abs(G.y) - .3, .05)
-    belly = near(G.z - 2.13, .08) * near(np.abs(G.x + 1.45) - 1.0, .1) * near(1.7 - G.z, .1)
-    chest = near(.32 - G.x, .12) * near(np.abs(G.z - 2.75) - .8, .1) * near(np.abs(G.y) - .42, .1)
-    a = .05 * curls(G.x, G.y, s) * top + .05 * curls(G.x, np.abs(G.y) * .9, s) * belly + .06 * curls(G.y, G.z, s) * chest
-    return d - a
+    """Fields of curls with clean edges: the breast, along the back, along the belly and down the back of the thigh."""
+    s, w = .125, .025
+    y = np.abs(G.y)
+    a = np.arctan2(y, G.z - 2.75)
+    along_body = near(np.abs(G.x + 1.9) - 1.12, w)
+    top, belly = near(a - .56, w) * along_body, near(2.42 - a, w) * near(np.abs(G.x + 1.35) - .72, w)
+    r = np.arctan2(G.y, G.x + .55)
+    chest = near(np.abs(r) - (.62 + .10 * np.clip(G.z - 2.5, 0, 1)), w) * near(1.98 - G.z, w) * near(G.z - 3.55, .1)
+    back = -3.36 + .16 * (G.z - 2.7) ** 2
+    haunch = near(np.abs(G.x - back) - .17, w) * near(np.abs(G.z - 2.55) - .62, w)
+    lift = np.maximum(np.maximum(top, belly), np.maximum(chest, haunch))
+    q = top * curls(G.x, a * .82, s) + belly * curls(G.x, a * .8, s) + chest * curls(r * .98, G.z, s) + haunch * curls(G.z, G.x, s) * (1 - top)
+    return d - .022 * lift - .055 * np.clip(q, 0, 1)
+
+
+def neck_curls(G, d, top=4.6):
+    r = np.arctan2(G.y, G.x + .30 - .55 * np.clip(G.z - 3.5, 0, 1.2))
+    m = near(3.52 - G.z, .03) * near(G.z - top, .05) * near(np.abs(r) - 1.72, .03)
+    return d - .022 * m - .055 * m * curls(r * .66, G.z, .125)
 
 
 def guardian_bull(G):
+    """The heads of the bulls are lost or broken; this one follows the bull heads that survive on capitals and at other doors."""
     M = mirror(G)
     trunk, legs, tail = bull_body(G, M)
-    neck = join(bone(G, (-.05, 0, 3.05), (.42, 0, 4.0), .8, .56, .86), egg(G, (.4, 0, 3.35), (.46, .5, .8)), .2)
-    trunk = body_curls(G, join(trunk, neck, .22))
-    mane = near(np.abs(G.z - 3.75) - .62, .1) * near(np.abs(G.y) - .56, .08)
-    trunk = trunk - .055 * mane * curls(np.arctan2(G.y, G.x + .4) * .75, G.z, .15)
-    H = moved(M, (.62, 0, 4.36), pitch=-46)
-    head = join(egg(H, (0, 0, 0), (.44, .40, .40)), bone(H, (.1, 0, 0), (.58, 0, -.02), .35, .255, .95), .1)
-    head = join(head, egg(H, (.0, .24, -.14), (.24, .15, .22)), .08)  # jaw muscle
-    head = join(head, egg(H, (.64, 0, -.03), (.20, .27, .215)), .06)
-    head = join(head, bone(H, (.0, .24, .21), (.25, .30, .12), .085, .06), .04)  # brow
-    head = join(head, bone(H, (.28, .24, .02), (.52, .2, .07), .035, .03), .04)  # cheek line
-    head = head + .016 * near(np.abs(np.mod(H.x * 11 + 1.2 * H.y, 1) - .5) - .12, .08) * near(np.abs(H.x - .42) - .10, .03) * near(.12 - H.z, .04)  # folds over the muzzle
-    head = cut(head, egg(H, (.79, .125, .055), (.055, .055, .042)), .02)
-    head = cut(head, box(H, (.72, 0, -.12), (.2, .4, .013)), .02)
-    fore = near(np.abs(G.z - 4.66) - .24, .06) * near(.55 - G.x, .1) * near(np.abs(G.y) - .27, .05)
-    head = head - .045 * fore * curls(G.y, G.z, .11)
-    eye = egg(H, (.17, .335, .085), (.10, .055, .062))
-    ear = cut(egg(moved(M, (.5, .56, 4.58), yaw=78, pitch=-8), (0, 0, 0), (.25, .07, .11)), egg(moved(M, (.56, .57, 4.58), yaw=78, pitch=-8), (.03, .0, 0), (.18, .05, .06)), .02)
-    horn = chain(M, [(.46, .24, 4.70, .125), (.50, .46, 4.74, .11), (.66, .58, 4.84, .082), (.82, .52, 4.98, .03)], k=.02)
-    return [(trunk, STONE, .1), (legs, STONE, .1), (tail, (70, 78, 96), .05), (head, STONE, .08), (ear, STONE, .04), (horn, GOLD, .03), (eye, WHITE, .015)]
+    neck = bone(G, (-.42, 0, 3.22), (.22, 0, 4.36), .80, .47, .80)
+    neck = join(neck, egg(G, (.30, 0, 2.95), (.44, .52, .86)), .2)
+    trunk = neck_curls(G, body_curls(G, join(trunk, neck, .2)), 4.52)
+    H = moved(M, (.50, 0, 4.50), pitch=-47)
+    skull = join(egg(H, (0, 0, .0), (.38, .345, .37)), box(H, (.06, 0, .19), (.36, .25, .13), .10), .1)
+    jaw = bone(H, (-.02, 0, -.16), (.72, 0, -.10), .30, .17, .92)
+    head = join(skull, jaw, .1)
+    head = join(head, box(moved(H, (.46, 0, .15), pitch=-5), (0, 0, 0), (.46, .145, .125), .08), .10)  # the long flat nose
+    head = join(head, egg(H, (.06, .22, -.20), (.27, .13, .24)), .06)  # jaw muscle
+    muzzle = join(box(H, (.90, 0, .02), (.17, .225, .185), .125), egg(H, (.84, 0, -.17), (.17, .15, .10)), .05)
+    muzzle = join(muzzle, egg(H, (.98, .115, .09), (.10, .10, .085)), .04)
+    head = join(head, muzzle, .07)
+    head = join(head, chain(H, [(-.02, .27, .20, .06), (.16, .325, .245, .075), (.33, .26, .19, .05)], k=.05), .06)  # brow
+    head = join(head, chain(H, [(.32, .26, .02, .035), (.52, .20, .05, .03), (.72, .17, .10, .02)], k=.02), .09)  # cheek bone
+    for x, r in ((.40, .02), (.47, .018), (.54, .016)):  # folds across the nose
+        head = join(head, chain(H, [(x + .05, 0, .275 - .1 * (x - .4), r), (x, .10, .262 - .1 * (x - .4), r), (x - .07, .19, .16, r)], k=.01), .018)
+    head = cut(head, egg(moved(H, (1.055, .125, .075), yaw=-30, pitch=30), (0, 0, 0), (.075, .05, .036)), .015)
+    head = cut(head, box(moved(H, (.90, 0, -.085), pitch=7), (0, 0, 0), (.26, .5, .011), 0), .02)  # the mouth is straight
+    head = cut(head, egg(H, (.17, .345, .115), (.135, .07, .085)), .02)
+    lid = np.maximum(egg(H, (.17, .315, .115), (.135, .075, .092)), -egg(H, (.17, .345, .110), (.112, .09, .062)))
+    head = join(head, lid, .006)
+    fore = near(np.abs(H.x + .06) - .27, .03) * near(np.abs(G.y) - .20, .03) * near(.1 - H.z, .03)
+    head = head - .02 * fore - .045 * fore * curls(G.y, H.x, .105)
+    cheek = near(np.abs(H.x + .20) - .13, .03) * near(H.z - .06, .03)
+    head = head - .04 * cheek * curls(H.z, H.x, .11)
+    eye = egg(H, (.17, .310, .110), (.110, .062, .062))
+    pupil = egg(H, (.185, .350, .108), (.040, .032, .040))
+    e = moved(M, (.36, .52, 4.52), yaw=74, pitch=-14)
+    ear = join(cut(egg(e, (0, 0, 0), (.30, .085, .13)), egg(e, (.05, .055, 0), (.22, .05, .075)), .015), bone(M, (.34, .28, 4.56), (.36, .42, 4.54), .08, .07), .04)
+    horn = chain(M, [(.30, .20, 4.80, .135), (.34, .42, 4.84, .125), (.50, .60, 4.90, .10), (.74, .62, 5.02, .07), (.90, .54, 5.14, .025)], k=.03)
+    return [(trunk, STONE, .1), (legs, STONE, .1), (tail, (70, 78, 96), .05), (head, STONE, .05), (ear, STONE, .04), (horn, GOLD, .03), (eye, WHITE, .008), (pupil, BLACK, .003)]
 
 
 def man_head(G, M, at, s, crown=.8):
@@ -111,7 +152,11 @@ def man_head(G, M, at, s, crown=.8):
     face = join(face, egg(m, (.2, .115, -.07), (.09, .07, .07)), .04)  # cheek
     face = cut(face, egg(m, (.285, .105, .035), (.06, .062, .035)), .025)
     brow = chain(m, [(.285, .02, .085, .022), (.275, .11, .115, .024), (.2, .21, .085, .018)], k=.01)
-    eye = egg(m, (.25, .105, .035), (.04, .058, .03))
+    eye = egg(m, (.248, .105, .035), (.045, .058, .034))
+    pupil = egg(m, (.288, .100, .034), (.016, .021, .023))
+    for z, up in ((.066, 1), (.006, -1)):  # heavy lids, as on every Achaemenid face
+        face = join(face, chain(m, [(.285, .045, .035 + .012 * up, .010), (.293, .10, z, .013), (.262, .165, .035 + .010 * up, .010)], k=.008), .006)
+    face = join(face, egg(m, (.315, .036, -.052), (.03, .026, .026)), .015)  # nostrils
     lip = join(egg(g, (.285, 0, -.155), (.04, .07, .016)), egg(g, (.28, 0, -.18), (.04, .055, .017)), .008)
     ear = egg(m, (-.02, .262, -.01), (.05, .03, .08))
     beard = box(g, (.17, 0, -.47), (.135, .2, .31), .09)
@@ -121,7 +166,7 @@ def man_head(G, M, at, s, crown=.8):
     hair = egg(m, (-.13, .25, -.23), (.17, .13, .19))
     hair = join(hair, egg(g, (-.17, 0, -.05), (.21, .28, .3)), .05)
     hair = hair - .022 * curls(np.arctan2(g.y, g.x) * .3, g.z, .08)
-    parts = [(face, (222, 178, 142), .02), (brow, BLACK, .008), (eye, WHITE, .006), (lip, (170, 84, 70), .006), (ear, (222, 178, 142), .01), (hair, BLUE, .015), (beard, BLUE, .015)]
+    parts = [(face, (222, 178, 142), .02), (brow, BLACK, .008), (eye, WHITE, .004), (pupil, BLACK, .002), (lip, (170, 84, 70), .006), (ear, (222, 178, 142), .01), (hair, LAPIS, .015), (beard, LAPIS, .015)]
     if crown:
         a = np.arctan2(g.y, g.x)
         hat = turned(g, [(.16, .3), (.24, .315), (.27, .3), (.27 + crown * .7, .345), (.29 + crown * .72, .375), (.16 + crown, .385)], sx=1.02, sy=.94)
@@ -174,10 +219,10 @@ def wing(G, M, y0):
 def guardian_man(G):
     M = mirror(G)
     trunk, legs, tail = bull_body(G, M)
-    neck = bone(G, (-.05, 0, 3.05), (.3, 0, 4.1), .8, .46, .9)
+    neck = join(bone(G, (-.30, 0, 3.15), (.3, 0, 4.1), .8, .46, .86), egg(G, (.30, 0, 2.95), (.44, .52, .86)), .2)
     trunk = body_curls(G, join(trunk, neck, .2))
     w, t = wing(G, M, .76)
-    head = man_head(G, M, (.52, 0, 4.42), 1.24, .84)
+    head = man_head(G, M, (.52, 0, 4.36), 1.42, .74)
     return [(trunk, STONE, .1), (legs, STONE, .1), (tail, (70, 78, 96), .05), (w, (120, 150, 176), .03)] + head
 
 
@@ -393,8 +438,8 @@ def dove(G):  # rock dove, standing
 
 # name: parts, low corner, high corner, voxel, triangles (near, far)
 SHAPES = {
-    'guardian_bull': (guardian_bull, (-4.0, -1.05, -.05), (1.6, 1.05, 5.2), .017, (78000, 6500)),
-    'guardian_man': (guardian_man, (-4.0, -1.05, -.05), (1.35, 1.05, 5.75), .017, (88000, 7500)),
+    'guardian_bull': (guardian_bull, (-4.0, -1.15, -.05), (1.6, 1.15, 5.25), .0155, (92000, 6500)),
+    'guardian_man': (guardian_man, (-4.0, -1.15, -.05), (1.35, 1.15, 5.75), .0155, (92000, 6500)),
     'cap_bull': (cap_bull, (-1.95, -.75, -.03), (1.95, .75, 2.12), .015, (15000, 1500)),
     'cap_man': (cap_man, (-1.95, -.75, -.03), (1.95, .75, 2.2), .015, (18000, 1700)),
     'cap_lion': (cap_lion, (-2.05, -.75, -.03), (2.05, .75, 2.12), .015, (15000, 1500)),

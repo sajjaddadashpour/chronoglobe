@@ -3,6 +3,7 @@
 Everything shown comes from public/places/<slug>/place.json. The page works without 3D too: the full list of
 elements, labels and sources, and the "cite this" block, are plain HTML in it.
 """
+import hashlib
 import html
 import json
 import os
@@ -24,6 +25,22 @@ def _read(*p):
 
 INDEX = _read('index.json')['places']
 SLUGS = [p['slug'] for p in INDEX]
+
+
+STAMPS = {}
+
+
+def stamp(folder):
+    """A short sum of what the files in a folder hold. It is part of their address, so browsers may keep them (server.py)."""
+    if folder not in STAMPS:
+        h = hashlib.sha1()
+        for at, inner, names in os.walk(os.path.join(DIR, folder)):
+            inner.sort()
+            for n in sorted(names):
+                with open(os.path.join(at, n), 'rb') as fh:
+                    h.update(n.encode() + hashlib.sha1(fh.read()).digest())
+        STAMPS[folder] = h.hexdigest()[:10]
+    return STAMPS[folder]
 
 
 def about(p, url):
@@ -55,18 +72,22 @@ def page(slug):
             f'<meta name="citation_title" content="{E(title)}"><meta name="citation_public_url" content="{E(url)}">'
             f'<link rel="stylesheet" href="/places/viewer.css"><script type="importmap">{json.dumps(IMPORTS)}</script>'
             '<noscript><style>body{overflow:auto}#about{display:block;position:static;max-height:none;margin:24px auto}.js{display:none!important}</style></noscript></head>'
-            f'<body data-place="{E(slug)}"><canvas id="view" class="js" tabindex="0" aria-label="3D view of {E(p["name"])}. Arrow keys walk and turn."></canvas>'
+            f'<body data-place="{E(slug)}" data-files="{stamp(slug)}" data-surfaces="{stamp("surfaces")}"><canvas id="view" class="js" tabindex="0" aria-label="3D view of {E(p["name"])}. Arrow keys walk and turn."></canvas>'
             f'<header id="head" class="sheet js"><a id="back" href="/">Back to the globe</a><h1>{E(p["name"])}</h1><p id="phase"></p></header>'
             '<div id="tools" class="js"><button id="tour" class="btn" type="button" aria-pressed="false">Guided path</button>'
             '<button id="evb" class="btn" type="button" aria-pressed="false">Evidence view</button>'
+            '<button id="lines" class="btn" type="button" aria-pressed="true" hidden>Real places</button>'
+            '<button id="ear" class="btn" type="button" aria-pressed="false">Sound off</button>'
             '<button id="info" class="btn" type="button">Sources and citation</button></div>'
             '<div id="years" class="sheet js" role="group" aria-label="Phase"></div>'
             '<section id="card" class="sheet js" aria-label="About this part" hidden></section><section id="evid" class="sheet js" aria-label="Evidence" hidden></section>'
+            '<p id="heard" class="js" hidden></p>'
             '<section id="stop" class="sheet js" aria-label="Guided path" hidden></section>'
             f'<section id="intro" class="sheet js" hidden><h2>Walk through {E(p["name"])}</h2><p id="when"></p>'
             '<dl><dt>Walk</dt><dd>W A S D or arrow keys, Shift to run. On a phone, slide your left thumb.</dd><dt>Look</dt><dd>Drag. On a phone, slide your right thumb.</dd>'
-            '<dt>Ask</dt><dd>Tap any wall or column for its source and label.</dd></dl>'
-            '<div class="row"><button id="guide" class="btn main" type="button">Follow the guided path</button><button id="free" class="btn" type="button">Walk freely</button></div></section>'
+            '<dt>Ask</dt><dd>Tap any wall or column for its source and label.</dd>'
+            '<div id="key" hidden><dt>Lines</dt><dd>A glowing line on the ground: this building stood right here. No line: an educated guess.</dd></div></dl>'
+            '<div class="row"><button id="guide" class="btn main" type="button">Follow the guided path</button><button id="free" class="btn" type="button">Walk freely</button><button id="hark" class="btn" type="button" aria-pressed="false">Turn sound on</button></div></section>'
             '<div id="load" class="sheet js" role="status">Opening the place</div><div id="stick" class="js" hidden><i></i></div><div id="live" class="js" aria-live="polite" style="position:absolute;left:-9999px"></div>'
             f'<dialog id="about"><button class="btn close js" type="button">Close</button>{about(p, url)}</dialog>'
             '<script type="module" src="/places/viewer.mjs"></script></body></html>')
