@@ -12,7 +12,7 @@ def cpath(kind,f):
     b=os.path.join(CARDS,kind,f)
     return b if os.path.exists(b) else w
 import threading,time
-import rulers_db,card_guard,atlas_db,labels,cite
+import rulers_db,card_guard,atlas_db,labels,cite,places3d
 RL={};RLK=threading.Lock()
 def limited(ip,n=5,win=3600):
     now=time.time()
@@ -163,7 +163,7 @@ def for_year(qid,y,title=''):
     return res
 import gzip as _gz,re as _re2,threading as _th
 _ZC={};_ZL=_th.Lock()
-_ZT={'.geojson':'application/geo+json','.json':'application/json','.js':'application/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml'}
+_ZT={'.geojson':'application/geo+json','.json':'application/json','.js':'application/javascript','.mjs':'text/javascript','.glb':'model/gltf-binary','.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml'}
 import math as _m
 def _garea(c):  # signed spherical area (sum over rings), same orientation sense as the source; used only to compare
     if c and isinstance(c[0],(int,float)):return 0
@@ -213,7 +213,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
     def j(s,c,o):b=json.dumps(o).encode();s.send_response(c);s.send_header('Content-Type','application/json');s.send_header('Content-Length',len(b));s.end_headers();s.wfile.write(b)
     def cite(s,head=False):  # permanent place/year pages, change log, sitemap (docs/citing.md); True if it answered
-        u=urllib.parse.urlparse(s.path);r=cite.route(u.path,u.query)
+        u=urllib.parse.urlparse(s.path);r=places3d.route(u.path) or cite.route(u.path,u.query)
         if not r:return False
         code,ct,body=r
         if ct=='location':s.send_response(code);s.send_header('Location',body);s.send_header('Content-Length','0');s.end_headers();return True

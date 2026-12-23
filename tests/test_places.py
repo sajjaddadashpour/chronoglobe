@@ -1,0 +1,166 @@
+"""3D places: the rules for a place file, that the models match it, and the pages. Run:
+python3 -m unittest -v tests/test_places.py (stdlib only; the walking check needs Node and is skipped without it)."""
+import hashlib
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+import cite  # noqa: E402
+import labels  # noqa: E402
+import places3d  # noqa: E402
+
+PLACES = os.path.join(ROOT, 'public', 'places')
+ALLOWED = {'survives': {'confirmed', 'debated', 'unchecked'}, 'excavated': {'confirmed', 'debated', 'unchecked'},
+           'reconstructed': {'debated', 'unchecked'}, 'disagree': {'debated'}, 'illustration': {'unconfirmed-lead'}}
+STATES = {'absent', 'started', 'standing', 'ruin'}
+
+
+def problems(p):
+    """Everything wrong with a place file, as a list of sentences."""
+    out, src = [], {s['id']: s for s in p['sources']}
+    phases = [x['id'] for x in p['phases']]
+    for a, b in zip(p['phases'], p['phases'][1:]):
+        if b['from'] != (a['to'] + 1 or 1):
+            out.append(f'phases {a["id"]} and {b["id"]} leave a gap or overlap')
+    if p['phases'][0]['from'] is not None or p['phases'][-1]['to'] is not None:
+        out.append('the phases do not cover every year')
+    ids = [e['id'] for e in p['elements']]
+    if len(ids) != len(set(ids)):
+        out.append('two elements share an id')
+    for e in p['elements']:
+        i = e['id']
+        if not e.get('sources'):
+            out.append(f'{i}: no source')
+        if e.get('label') not in labels.KEYS:
+            out.append(f'{i}: no known label')
+        elif e['label'] not in ALLOWED.get(e.get('evidence'), ()):
+            out.append(f'{i}: {e["label"]} is not allowed for evidence {e.get("evidence")}')
+        cited = [src.get(s['id']) for s in e.get('sources', [])]
+        if None in cited or any(not s.get('says') for s in e.get('sources', [])):
+            out.append(f'{i}: a source is unknown or says nothing')
+        if any(s and s['opened'] == 'no' for s in cited):
+            out.append(f'{i}: rests on a source nobody opened')
+        if e.get('label') == 'confirmed' and not any(s and labels.is_checking_source(s['tier'], s['opened']) for s in cited):
+            out.append(f'{i}: confirmed without an opened scholarly, primary or reference source')
+        if e.get('evidence') == 'reconstructed' and e.get('dates') != 'reconstructed':
+            out.append(f'{i}: reconstructed but does not say so in dates')
+        r = e.get('readings', [])
+        if (e.get('evidence') == 'disagree' and len(r) < 2) or any(not x.get('sources') or set(x['sources']) - set(src) for x in r):
+            out.append(f'{i}: readings missing or unsourced')
+        if set(e['phases']) != set(phases) or set(e['phases'].values()) - STATES:
+            out.append(f'{i}: a phase has no state')
+    for ph, stops in p['path'].items():
+        for s in stops:
+            for x in s['elements']:
+                if x not in ids or next(e for e in p['elements'] if e['id'] == x)['phases'][ph] == 'absent':
+                    out.append(f'path {ph}: {s["title"]} names {x}, which is not there')
+    return out
+
+
+def load(slug, name='place.json'):
+    with open(os.path.join(PLACES, slug, name), encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+class PlaceFiles(unittest.TestCase):
+    def test_every_place_file_keeps_the_rules(self):
+        for s in places3d.SLUGS:
+            self.assertEqual(problems(load(s)), [], s)
+
+    def test_the_rules_catch_mistakes(self):
+        def broken(change):
+            p = load('persepolis')
+            change({e['id']: e for e in p['elements']}, p)
+            return ' '.join(problems(p))
+        self.assertIn('no source', broken(lambda e, p: e['terrace'].update(sources=[])))
+        self.assertIn('no known label', broken(lambda e, p: e['terrace'].pop('label')))
+        self.assertIn('not allowed', broken(lambda e, p: e['apadana-roof'].update(label='confirmed')))
+        self.assertIn('nobody opened', broken(lambda e, p: e['terrace']['sources'].append({'id': 'schmidt1953', 'says': 'x'})))
+        self.assertIn('confirmed without', broken(lambda e, p: e['terrace'].update(sources=[{'id': 'livius', 'says': 'x'}])))
+        self.assertIn('gap', broken(lambda e, p: p['phases'][1].update(to=-480)))
+
+    def test_site_card_exists(self):
+        with open(os.path.join(ROOT, 'public', 'data', 'sites.json'), encoding='utf-8') as fh:
+            titles = {s['title'] for s in json.load(fh)}
+        for p in places3d.INDEX:
+            self.assertIn(p['site'], titles)
+
+
+class Models(unittest.TestCase):
+    def test_models_were_built_from_these_files(self):
+        for s in places3d.SLUGS:
+            b, p = load(s, 'build.json'), load(s)
+            files = dict(b['inputs'])
+            for ph in b['phases'].values():
+                files.update({f'public/places/{s}/{f}': h for f, h in ph['files'].items()})
+            for f, h in files.items():
+                with open(os.path.join(ROOT, f), 'rb') as fh:
+                    self.assertEqual(hashlib.sha256(fh.read()).hexdigest(), h, f'{f} changed: run node tools/places/build.mjs {s}')
+            self.assertEqual(set(b['phases']), {x['id'] for x in p['phases']})
+            self.assertLess(sum(ph['bytes'] for ph in b['phases'].values()), 25e6, 'a place stays under 25 MB')
+
+    def test_every_shape_names_its_element(self):
+        for s in places3d.SLUGS:
+            p = load(s)
+            for ph in p['phases']:
+                with open(os.path.join(PLACES, s, f'model-{ph["id"]}.glb'), 'rb') as fh:
+                    b = fh.read()
+                self.assertEqual((b[:4], struct.unpack_from('<I', b, 8)[0]), (b'glTF', len(b)))
+                g = json.loads(b[20:20 + struct.unpack_from('<I', b, 12)[0]])
+                there = {e['id'] for e in p['elements'] if e['phases'][ph['id']] != 'absent'}
+                self.assertEqual({n['extras']['element'] for n in g['nodes']}, there, ph['id'])
+
+    @unittest.skipUnless(shutil.which('node'), 'needs Node')
+    def test_the_guided_path_can_be_walked(self):
+        for s in places3d.SLUGS:
+            r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'places', 'check.mjs'), s], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+    @unittest.skipUnless(shutil.which('node'), 'needs Node')
+    def test_walls_and_edges_stop_a_visitor(self):
+        code = ("import{readFileSync as r}from'node:fs';import{Walk}from'./public/places/walk.mjs';"
+                "const w=new Walk(JSON.parse(r('public/places/persepolis/walk-complete.json')));"
+                "const go=(x,y,dx,dy,n)=>{let p=w.start(x,y);for(let i=0;i<n;i++)p=w.move(p,dx,dy);return p};"
+                "console.log(JSON.stringify([go(-40,60,.1,0,400),go(0,52,0,.1,400),go(-120,0,.1,0,1200),go(0.9,16,.1,0,400)]))")
+        out = subprocess.run(['node', '--input-type=module', '-e', code], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        court, podium, plain, column = json.loads(out)
+        self.assertLess(court['x'], 0.1)                      # walks 40 m along the open court
+        self.assertAlmostEqual(podium['z'], 3, 1)             # stays on the podium, never drops off its edge
+        self.assertLess(plain['x'], -65)                      # the terrace wall cannot be walked through
+        self.assertLess(column['x'], 32)                      # stopped by the hall wall or a column
+
+
+class Pages(unittest.TestCase):
+    def test_routes(self):
+        self.assertEqual(places3d.route('/place/persepolis/3d'), (301, 'location', '/place/persepolis/3d/'))
+        self.assertEqual(places3d.route('/place/persepolis/3d/')[0], 200)
+        for p in ('/place/persepolis/', '/place/nowhere/3d/', '/place/../3d/'):
+            self.assertIsNone(places3d.route(p), p)
+
+    def test_the_page_lists_every_part_and_can_be_cited(self):
+        for s in places3d.SLUGS:
+            h, p = places3d.page(s), load(s)
+            self.assertIn('Cite this page', h)
+            self.assertIn(f'<link rel="canonical" href="{cite.SITE}/place/{s}/3d/">', h)
+            self.assertIn(f'/place/{s}/3d/', cite.sitemap())
+            for e in p['elements']:
+                self.assertIn(places3d.E(e['name']), h)
+            for f in re.findall(r'(?:src|href)="(/(?:places|vendor)/[^"]+)"', h):
+                self.assertTrue(os.path.isfile(os.path.join(ROOT, 'public', f.lstrip('/'))), f)
+
+    def test_every_label_has_a_style(self):
+        with open(os.path.join(PLACES, 'viewer.css'), encoding='utf-8') as fh:
+            css = fh.read()
+        for k in labels.KEYS:
+            self.assertIn(f'.k-{k}', css)
+
+
+if __name__ == '__main__':
+    unittest.main()

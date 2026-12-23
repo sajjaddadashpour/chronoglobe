@@ -1,0 +1,2022 @@
+{
+ "_doc": "Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs persepolis after a change.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "persepolis",
+ "name": "Persepolis",
+ "site": "Persepolis",
+ "qid": "Q129072",
+ "summary": "Ceremonial seat of the Achaemenid kings, begun by Darius I about 518 BCE and burned under Alexander in 330 BCE.",
+ "reviewed": "2026-12-23",
+ "frame": {
+  "_doc": "Plan axes in metres: x to plan east, y to plan north, z up from the terrace court. The plan is turned from true north.",
+  "origin": {
+   "lat": 29.935109,
+   "lng": 52.889512
+  },
+  "plan_north_west_of_true_north_deg": 18.8,
+  "court_above_plain_m": 12,
+  "placement": {
+   "label": "unchecked",
+   "why": "Buildings are placed from OpenStreetMap outlines. They have not been compared with the excavation plan (Schmidt 1953) yet.",
+   "sources": [
+    "osm"
+   ]
+  }
+ },
+ "terrace_outline": [
+  [
+   -49.5,
+   230
+  ],
+  [
+   -49.5,
+   166.1
+  ],
+  [
+   -35.6,
+   166.1
+  ],
+  [
+   -35.6,
+   81.9
+  ],
+  [
+   -49.5,
+   81.9
+  ],
+  [
+   -49.5,
+   66
+  ],
+  [
+   -65,
+   66
+  ],
+  [
+   -65,
+   -58
+  ],
+  [
+   -55,
+   -58
+  ],
+  [
+   -55,
+   -184
+  ],
+  [
+   -10,
+   -184
+  ],
+  [
+   -10,
+   -225
+  ],
+  [
+   235,
+   -225
+  ],
+  [
+   235,
+   230
+  ]
+ ],
+ "phases": [
+  {
+   "id": "before",
+   "name": "Before the terrace",
+   "from": null,
+   "to": -519,
+   "year": -550,
+   "date": "before c. 518 BCE",
+   "text": "The place had not been built yet. This is the bare slope, filled in as a guess from the ground around the terrace.",
+   "start": {
+    "at": [
+     -140,
+     40
+    ],
+    "look": [
+     60,
+     20,
+     4
+    ]
+   },
+   "sources": [
+    "copernicus",
+    "iranica"
+   ]
+  },
+  {
+   "id": "building",
+   "name": "Under construction",
+   "from": -518,
+   "to": -476,
+   "year": -500,
+   "date": "c. 500 BCE",
+   "text": "The terrace, the first treasury and the palace of Darius stand. The Apadana is still going up, and the way in is on the south.",
+   "start": {
+    "at": [
+     20,
+     -262
+    ],
+    "look": [
+     20,
+     -225,
+     -4
+    ]
+   },
+   "sources": [
+    "iranica",
+    "livius"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "Complete",
+   "from": -475,
+   "to": -331,
+   "year": -450,
+   "date": "400s BCE",
+   "text": "The terrace as it stood about 450 BCE, when the Hundred Column Hall was finished.",
+   "start": {
+    "at": [
+     -84,
+     124
+    ],
+    "look": [
+     -30,
+     124,
+     4
+    ]
+   },
+   "sources": [
+    "iranica",
+    "livius"
+   ]
+  },
+  {
+   "id": "burned",
+   "name": "Burned",
+   "from": -330,
+   "to": null,
+   "year": -330,
+   "date": "330 BCE and after",
+   "text": "After the fire: stone frames, bases and a few columns above mounds of fallen brick.",
+   "start": {
+    "at": [
+     -84,
+     124
+    ],
+    "look": [
+     -30,
+     124,
+     4
+    ]
+   },
+   "sources": [
+    "iranica",
+    "livius"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "site": "The site",
+  "terrace": "Terrace",
+  "gate": "Gate of All Lands",
+  "apadana": "Apadana",
+  "tachara": "Palace of Darius",
+  "tripylon": "Central Palace",
+  "hundred": "Hundred Column Hall",
+  "hadish": "Palace of Xerxes",
+  "palace-h": "Palace H",
+  "harem": "Harem",
+  "treasury": "Treasury"
+ },
+ "elements": [
+  {
+   "id": "ground",
+   "building": "site",
+   "name": "The ground and the hill",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The plain of Marvdasht and the slope of Kuh-e Rahmat, cut from a satellite height model.",
+   "assumed": [
+    "Modern trees and buildings are smoothed off the plain.",
+    "The slope under the terrace, seen only before 518 BCE, is filled in from the ground around it. It is a guess.",
+    "Ground colour and plants are not from a source."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Ground heights on a 30 m grid."
+    },
+    {
+     "id": "isac-terrace",
+     "says": "The ruins sit at the foot of Kuh-i-Rahmat in the Marv Dasht plain."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "terrace",
+   "building": "terrace",
+   "name": "Terrace platform",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A platform of large stone blocks laid without mortar and held by metal clamps, begun by Darius I.",
+   "assumed": [
+    "The exact line of the edge, fitted to the published size and to the building outlines.",
+    "One level for the whole court. The real terrace steps down to the south.",
+    "The surface of the courts, shown plain."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "About 300 x 455 m; north and west retaining walls about 12 m high; slabs joined by metal clamps without mortar."
+    },
+    {
+     "id": "livius",
+     "says": "About 450 x 300 m; the southern part is lower than the rest."
+    },
+    {
+     "id": "isac-terrace",
+     "says": "Darius I is assumed to have begun it between 518 and 516 BCE."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "battlement",
+   "building": "terrace",
+   "name": "Battlement on the north and west edge",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "A parapet with stepped teeth along the terrace edge.",
+   "assumed": [
+    "Size and spacing of the teeth."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "The retaining walls on the north and west had a battlement of multi-stepped crenellations."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "east-wall",
+   "building": "terrace",
+   "name": "Mud-brick wall with towers",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "A curtain wall that closed the other sides of the terrace.",
+   "assumed": [
+    "Wall thickness and the number and place of the towers.",
+    "Whether the 5 m of the towers is counted from the ground or from the wall top; here they rise above the wall."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "A mud-brick curtain wall about 7 m high with towers about 5 m high on the other sides."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "south-stair",
+   "building": "terrace",
+   "name": "First entrance, on the south",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "The way up to the terrace before the great stairway was built. It was later blocked.",
+   "assumed": [
+    "Where along the south wall it stood, and its width."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "The gate to the site was from the south, through a staircase some 14 m long, later blocked."
+    },
+    {
+     "id": "livius",
+     "says": "The original entrance was probably in the southern wall, where the inscriptions of Darius are."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "absent",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "grand-stair",
+   "building": "gate",
+   "name": "Great double stairway",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Two mirrored flights that rise from the plain, turn, and meet at the top in front of the gate.",
+   "assumed": [
+    "The parapet along the flights is simplified."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "63 steps to the first landing, then a turn and 48 more; each step about 6.70 m long, 10 cm high and 38 cm deep. Dated to Xerxes by its metal clamps."
+    },
+    {
+     "id": "mousavi2012",
+     "says": "111 steps, 63 to each landing and 48 to the terrace."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "gate-walls",
+   "building": "gate",
+   "name": "Gate of All Lands: walls",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "Thick mud-brick walls around one square room with stone benches.",
+   "assumed": [
+    "Wall height above the columns.",
+    "The pattern of the glazed tiles, shown here as plain bands."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "A square hall of about 612 sq m with three doorways; the mud-brick walls were faced with glazed tiles in green, blue, orange and other colours."
+    },
+    {
+     "id": "mousavi2012",
+     "says": "24.75 x 24.75 m inside."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "gate-doors",
+   "building": "gate",
+   "name": "Gate of All Lands: doorways and guardians",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Stone doorways guarded by colossal bulls on the west and winged man-headed bulls on the east.",
+   "assumed": [
+    "The guardians are simple stand-ins, not copies of the carvings.",
+    "Height and width of the doorways."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Three doorways: an entrance on the west, exits on the east and south; colossal winged figures flank the east doorway, heads and forequarters projecting."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "gate-columns",
+   "building": "gate",
+   "name": "Gate of All Lands: four columns",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Four fluted columns on bell-shaped bases, with double-bull capitals.",
+   "assumed": [
+    "Column thickness and position in the room.",
+    "How many stood after the fire. Two are shown."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Over 16.5 m high: bell-shaped base, torus, fluted shaft, and a capital of two kneeling bulls back to back."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "gate-roof",
+   "building": "gate",
+   "name": "Gate of All Lands: roof",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "A flat roof on cedar beams.",
+   "assumed": [
+    "Beam sizes, the roof layers and the parapet."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Cedar beams on the backs of the bulls supported the roof."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "army-street",
+   "building": "gate",
+   "name": "Army Street",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "A walled way from the east door of the gate towards the court of the Hundred Column Hall.",
+   "assumed": [
+    "Height and thickness of its walls."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "A passageway 92 m long and 9.70 m wide, called Army Street."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "apadana-podium",
+   "building": "apadana",
+   "name": "Apadana: podium",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The raised floor that carries the great audience hall.",
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "A podium 3 m higher than the open court to its north and east. The hall floor had a greenish-grey surface."
+    },
+    {
+     "id": "osm",
+     "says": "Outline of the building."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "apadana-stairs",
+   "building": "apadana",
+   "name": "Apadana: the two carved stairways",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Stairways on the north and east, carved with guards, nobles and 23 delegations bringing gifts.",
+   "assumed": [
+    "The layout of the inner and outer flights is simplified.",
+    "The even coat of blue; only traces were found."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Each stairway is about 81.67 m long in three equal parts, topped by four-stepped crenellations; the reliefs show 23 delegations."
+    },
+    {
+     "id": "ebbinghaus2024",
+     "says": "The background of sculptures on the Apadana parapet and staircase facades was painted with Egyptian blue."
+    }
+   ],
+   "readings": [
+    {
+     "id": "painted",
+     "name": "Painted blue behind the figures",
+     "says": "Traces of Egyptian blue were found on the background of the stairway reliefs.",
+     "sources": [
+      "ebbinghaus2024"
+     ]
+    },
+    {
+     "id": "bare",
+     "name": "Bare stone, as seen today",
+     "says": "The stone as it survives, without paint.",
+     "sources": [
+      "iranica"
+     ]
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "apadana-figures",
+   "building": "apadana",
+   "name": "Apadana: rows of relief figures",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration only: the real carvings are far richer.",
+   "what": "Plain figures that stand for the carved rows of guards and gift-bearers.",
+   "assumed": [
+    "Every figure here has the same simple shape. They mark where the carvings are and are not copies."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "The reliefs show guards, ushers, dignitaries and 23 gift-bearing delegations, each in its own dress."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "apadana-walls",
+   "building": "apadana",
+   "name": "Apadana: walls and corner towers",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "Mud-brick walls around the hall, with four corner towers and store rooms on the south.",
+   "assumed": [
+    "Window size and height, and the west and east doors.",
+    "The inside of the towers and store rooms is not modelled.",
+    "How far the walls had risen by 500 BCE."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Main hall 60 x 60 m; mud-brick walls 5.32 m thick; four corner towers; two doorways on the north; seventeen windows, six on the west, six on the east and five on the north; the building was nearly 22 m high."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "started",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "apadana-doors",
+   "building": "apadana",
+   "name": "Apadana: tall wooden doors",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "Doors about 15 m high, shown standing open.",
+   "assumed": [
+    "Colour and pattern of the doors."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Two-leaf wooden doors about 15 m high, probably covered with gold sheets."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "apadana-columns",
+   "building": "apadana",
+   "name": "Apadana: columns",
+   "evidence": "survives",
+   "label": "confirmed",
+   "why": "Livius gives 25 m for the height. The model follows Iranica (19.5 m).",
+   "what": "72 stone columns: 36 in the hall and 12 in each of three porticoes.",
+   "assumed": [
+    "Even spacing of the columns, and their thickness.",
+    "Which columns stood in 500 BCE, and which after the fire. The burned view keeps 13, the number that survive now; more stood then."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "36 columns in the hall and 12 in each portico, up to about 19.5 m high; the hall columns stand on square two-stepped bases. Only thirteen were still standing in 1977."
+    },
+    {
+     "id": "livius",
+     "says": "72 columns, each 25 m high; 13 still visible, 40 in the 16th century."
+    },
+    {
+     "id": "achaemenica",
+     "says": "72 columns about 19 m high."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "started",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "apadana-capitals",
+   "building": "apadana",
+   "name": "Apadana: animal capitals",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "Double-bull capitals in the hall and the north and west porticoes, lions on the east.",
+   "assumed": [
+    "The animals are simple stand-ins for the carvings.",
+    "That the hall used the same capitals as the north portico."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Bull capitals on the north like those of the gate; on the west the double-bull capitals rest directly on the shafts; the eastern portico had lion-headed capitals."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "apadana-roof",
+   "building": "apadana",
+   "name": "Apadana: roof",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "A flat roof on cedar beams.",
+   "assumed": [
+    "Beam sizes, the ceiling pattern, the roof layers and the stepped parapet."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "The vast roof rested on large heavy cedar beams supported by columns."
+    },
+    {
+     "id": "livius",
+     "says": "Excavators found a layer 30 to 60 cm thick of burnt cedar, ebony and teak."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "tachara-platform",
+   "building": "tachara",
+   "name": "Palace of Darius (Tachara): platform and stairs",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A small palace on its own platform, facing south.",
+   "assumed": [
+    "Shape of the stairs.",
+    "The western stairway of Artaxerxes III (after 358 BCE) is left out of the 400s view."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "About 40 x 30 m, on a platform 2.20 to 3.00 m higher, with a columned portico on the south. The south stairway shows servants, sphinxes and palms."
+    },
+    {
+     "id": "livius",
+     "says": "The south stairs show servants carrying animals and food."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "tachara-frames",
+   "building": "tachara",
+   "name": "Tachara: stone doors and windows",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Door and window frames of dark stone. They still stand.",
+   "assumed": [
+    "Size of each frame and which wall it is in.",
+    "The jamb carvings are not modelled."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Sixteen windows, each hewn from a single block of stone; carved door jambs show Darius with attendants and a hero fighting lions."
+    },
+    {
+     "id": "livius",
+     "says": "Built by Darius and completed by Xerxes; probably spared in 330 BCE."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "tachara-walls",
+   "building": "tachara",
+   "name": "Tachara: walls",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "Mud-brick walls between the stone frames.",
+   "assumed": [
+    "Wall height and thickness.",
+    "The northern rooms are closed and not modelled inside."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "A main hall with smaller columned rooms to the north and a portico to the south."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "tachara-columns",
+   "building": "tachara",
+   "name": "Tachara: wooden columns",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "Twelve plastered wooden columns in the hall.",
+   "assumed": [
+    "Column height and colour.",
+    "The number of columns in the south portico (eight shown)."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Twelve columns with wooden shafts coated in gypsum plaster, and double-headed bull capitals."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "tachara-floor",
+   "building": "tachara",
+   "name": "Tachara: red floor",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A red-surfaced floor, typical of the buildings of Darius.",
+   "assumed": [
+    "The exact shade."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Red-surfaced flooring, typical of buildings of Darius."
+    },
+    {
+     "id": "ebbinghaus2024",
+     "says": "Painted plaster floors had red hematite and cinnabar on a white ground."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "tachara-roof",
+   "building": "tachara",
+   "name": "Tachara: roof",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "dates": "reconstructed",
+   "why": "No opened source describes this roof.",
+   "what": "A flat roof, as on the other halls.",
+   "assumed": [
+    "The whole roof, by comparison with the Apadana."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "The page gives the columns and windows but no roof material for this building."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "tripylon-base",
+   "building": "tripylon",
+   "name": "Central Palace (Tripylon): platform and stairs",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A small building between the court and the private palaces. Its date is argued over.",
+   "assumed": [
+    "Shape of the stairs."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "About 2.6 m above the Apadana court; the north stairway shows processions of dignitaries. Despite an earlier dating, it must be attributed to Xerxes and Artaxerxes I."
+    }
+   ],
+   "readings": [
+    {
+     "id": "later",
+     "name": "Built under Xerxes and Artaxerxes I",
+     "says": "Iranica: the building must be attributed to Xerxes and Artaxerxes I, from its clamps, capitals and crowns.",
+     "sources": [
+      "iranica"
+     ]
+    },
+    {
+     "id": "early",
+     "name": "Already begun under Darius I",
+     "says": "Iranica records an earlier dating to the time of Darius and sets it aside.",
+     "sources": [
+      "iranica"
+     ]
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "tripylon-frames",
+   "building": "tripylon",
+   "name": "Tripylon: three stone doorways",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Three carved doorways. On the east one the king sits on a throne held up by 28 figures.",
+   "assumed": [
+    "Height and width of the doorways.",
+    "Which walls have the doorways, apart from the east."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Main hall 15.46 x 15.46 m, three doorways and four columns; the east doorway shows a throne carried by 28 figures."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "tripylon-walls",
+   "building": "tripylon",
+   "name": "Tripylon: walls, columns and roof",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "Brick walls, four columns inside and two in the north portico.",
+   "assumed": [
+    "Wall and column height, the south porch and the roof."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Sun-dried brick walls faced with glazed tiles or coloured gypsum; the north portico has two columns with human-headed bull capitals."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "hundred-walls",
+   "building": "hundred",
+   "name": "Hundred Column Hall: walls",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "Thick mud-brick walls around the second great hall, finished about 450 BCE.",
+   "assumed": [
+    "Wall height and thickness.",
+    "The southern and western vestibules and the eastern guardrooms are left out."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Hall 68.50 x 68.50 m, with two monumental doorways to the north portico and smaller pairs on the other sides. Built between 486 and 450 BCE."
+    },
+    {
+     "id": "livius",
+     "says": "Begun by Xerxes and finished by Artaxerxes I."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "hundred-frames",
+   "building": "hundred",
+   "name": "Hundred Column Hall: doors, windows and niches",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Stone frames, carved with the enthroned king and with a hero fighting monsters.",
+   "assumed": [
+    "Size and exact spacing of the frames.",
+    "The door carvings are not modelled."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Two doorways in each wall; five windows and two niches on the north, two windows and three niches on each of the other walls."
+    },
+    {
+     "id": "isac-hundred",
+     "says": "Eight stone doorways carved with reliefs, and two colossal stone bulls flanking the northern portico."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "hundred-columns",
+   "building": "hundred",
+   "name": "Hundred Column Hall: columns",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "why": "Heights of 13 m and nearly 14 m are both given. The model uses 14 m.",
+   "what": "Ten rows of ten columns, with sixteen more in the north portico.",
+   "assumed": [
+    "Even spacing and column thickness."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Ten rows of ten columns, each nearly 14 m high, on bell-shaped bases; a north portico with sixteen columns."
+    },
+    {
+     "id": "achaemenica",
+     "says": "About 13 m tall."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "hundred-capitals",
+   "building": "hundred",
+   "name": "Hundred Column Hall: capitals and porch bulls",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "Double bulls inside, man-headed bulls in the portico, and a colossal bull at each side of the porch.",
+   "assumed": [
+    "The animals are simple stand-ins."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Double-bull capitals in the hall and double-headed man-bull capitals in the portico; pillars with bull foreparts face north."
+    },
+    {
+     "id": "ebbinghaus2024",
+     "says": "Traces of blue paint survive on a bull of the northern portico."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "hundred-roof",
+   "building": "hundred",
+   "name": "Hundred Column Hall: roof",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "dates": "reconstructed",
+   "why": "No opened source describes this roof.",
+   "what": "A flat roof on beams.",
+   "assumed": [
+    "The whole roof, by comparison with the Apadana."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "The page gives the columns but does not describe this roof."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "hadish-platform",
+   "building": "hadish",
+   "name": "Palace of Xerxes (Hadish): platform",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The highest palace on the terrace, on a bedrock platform.",
+   "assumed": [
+    "Shape of the stairs."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "On a platform about 18 m above the plain, reached by stairs from courts on the west and the east."
+    },
+    {
+     "id": "osm",
+     "says": "Outline of the building."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "hadish-frames",
+   "building": "hadish",
+   "name": "Hadish: stone doors and windows",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Stone frames, badly burned in the fire of 330 BCE.",
+   "assumed": [
+    "Size and place of each frame."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Nineteen windows and four niches; the building was heavily burned in the fire."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "hadish-walls",
+   "building": "hadish",
+   "name": "Hadish: walls",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "A square hall with side rooms, a portico on the north and an open balcony on the south.",
+   "assumed": [
+    "Wall height and thickness.",
+    "The side rooms are closed and not modelled inside."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "A square hall with 36 columns, a twelve-columned portico on the north, two side apartments with a tower each, and a balcony on the south."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "hadish-columns",
+   "building": "hadish",
+   "name": "Hadish: columns",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "36 columns in the hall and 12 in the north portico.",
+   "assumed": [
+    "Column height, material and capitals."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "A thirty-six columned square hall and a twelve-columned portico on the north."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "hadish-roof",
+   "building": "hadish",
+   "name": "Hadish: roof",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "dates": "reconstructed",
+   "why": "No opened source describes this roof.",
+   "what": "A flat roof on beams.",
+   "assumed": [
+    "The whole roof, by comparison with the Apadana."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "The page gives the columns but does not describe this roof."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "palace-h",
+   "building": "palace-h",
+   "name": "Palace H (Artaxerxes I): platform",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A palace begun by Xerxes. Only its edge survives, so only the platform is shown.",
+   "assumed": [
+    "Everything above the platform is unknown and left empty.",
+    "Platform height."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Begun by Xerxes south of the court of the Tachara; only its western and southern battlements remain."
+    },
+    {
+     "id": "livius",
+     "says": "Calls it the Palace of Artaxerxes I, with a group of stone horns on the western edge whose meaning is unknown."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "harem-main",
+   "building": "harem",
+   "name": "Harem of Xerxes: main wing",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "A hall with a portico facing north. Its use as a harem is an interpretation.",
+   "assumed": [
+    "Wall and column height.",
+    "Which parts lie south of the hall."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "A portico with eight columns (2 x 4) and a main hall with twelve columns (3 x 4). The name harem is Schmidt’s reading."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "harem-west",
+   "building": "harem",
+   "name": "Harem of Xerxes: west wing",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "dates": "reconstructed",
+   "why": "The room plan has not been read yet.",
+   "what": "A row of apartments. Shown as a closed block.",
+   "assumed": [
+    "Height. The rooms inside are not modelled until the excavation plan has been read."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Two wings joined at the south-east angle, with apartments that have four-columned halls."
+    },
+    {
+     "id": "osm",
+     "says": "Outline of the building."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "treasury",
+   "building": "treasury",
+   "name": "Treasury",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Rebuilt from the evidence below. Its exact form is not certain.",
+   "what": "A closed, fortress-like building. Darius began it and Xerxes gave it its final form.",
+   "assumed": [
+    "Wall height.",
+    "Where the first building ended. The west end shown for 500 BCE lies under the later harem wing.",
+    "The halls inside are not modelled until the excavation plan has been read."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "Darius built it on a long west-east axis, 120 x 60 m, and enlarged it northwards; Xerxes gave it its final shape. Mud-brick walls, one entrance on the north-east."
+    },
+    {
+     "id": "achaemenica",
+     "says": "About 78 x 134 m, with two courtyards."
+    },
+    {
+     "id": "osm",
+     "says": "Outline of the final building, about 81 x 149 m."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "ruin"
+   }
+  },
+  {
+   "id": "ash",
+   "building": "site",
+   "name": "Burnt debris",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Ash and charred roof timber left by the fire of 330 BCE.",
+   "assumed": [
+    "Where each fallen beam and column drum lies.",
+    "That every hall had the same layer."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "The palaces were maintained until 330 BCE, when they were looted and burnt by Alexander."
+    },
+    {
+     "id": "livius",
+     "says": "A layer 30 to 60 cm thick of burnt cedar, ebony and teak in the Apadana."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "standing"
+   }
+  },
+  {
+   "id": "people",
+   "building": "site",
+   "name": "People",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration for scale only.",
+   "what": "Figures in long robes, here only to show the size of the buildings.",
+   "assumed": [
+    "Everything about them: number, place, dress and colour."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "The reliefs show guards, ushers and dignitaries."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "Palace G, the Hall of 32 Columns and the Unfinished Gate",
+   "why": "Livius dates them to 360-338 BCE, after the phase shown.",
+   "sources": [
+    "livius"
+   ]
+  },
+  {
+   "name": "Royal tombs on the hill",
+   "why": "Later than the 400s BCE.",
+   "sources": [
+    "livius",
+    "iranica"
+   ]
+  },
+  {
+   "name": "Southern buildings and the garrison quarter",
+   "why": "No plan of them has been read yet.",
+   "sources": [
+    "livius"
+   ]
+  }
+ ],
+ "path": {
+  "complete": [
+   {
+    "title": "The great stairway",
+    "at": [
+     -84,
+     124
+    ],
+    "look": [
+     -40,
+     124,
+     6
+    ],
+    "via": [],
+    "text": "Two mirrored flights climb about 12 m from the plain. The steps are only 10 cm high, so a crowd in long robes could climb them slowly.",
+    "elements": [
+     "grand-stair",
+     "battlement"
+    ]
+   },
+   {
+    "title": "Gate of All Lands",
+    "at": [
+     -27,
+     124
+    ],
+    "look": [
+     10,
+     125,
+     6
+    ],
+    "via": [
+     [
+      -54,
+      124
+     ],
+     [
+      -46.2,
+      127
+     ],
+     [
+      -46.2,
+      157
+     ],
+     [
+      -46.2,
+      160.5
+     ],
+     [
+      -39.2,
+      160.5
+     ],
+     [
+      -39.2,
+      157
+     ],
+     [
+      -39.2,
+      136
+     ],
+     [
+      -39.2,
+      124.5
+     ]
+    ],
+    "text": "Xerxes built this gate. Colossal bulls guard the west door, and the room behind them has four columns more than 16 m high.",
+    "elements": [
+     "gate-doors",
+     "gate-columns",
+     "gate-walls"
+    ]
+   },
+   {
+    "title": "Across the court to the Apadana",
+    "at": [
+     0,
+     84
+    ],
+    "look": [
+     0,
+     40,
+     10
+    ],
+    "via": [
+     [
+      -14,
+      125
+     ],
+     [
+      -1.5,
+      125
+     ],
+     [
+      -1.5,
+      104
+     ]
+    ],
+    "text": "The largest building on the terrace. Its floor lies 3 m above the court, and its columns rise about 19.5 m.",
+    "elements": [
+     "apadana-stairs",
+     "apadana-figures",
+     "apadana-podium"
+    ]
+   },
+   {
+    "title": "Inside the Apadana",
+    "at": [
+     0.9,
+     16
+    ],
+    "look": [
+     0.9,
+     -30,
+     8
+    ],
+    "via": [
+     [
+      22,
+      74
+     ],
+     [
+      19,
+      63
+     ],
+     [
+      5,
+      63
+     ],
+     [
+      0.9,
+      62
+     ],
+     [
+      0.9,
+      52
+     ],
+     [
+      -7.7,
+      52
+     ],
+     [
+      -7.7,
+      20.2
+     ],
+     [
+      0.9,
+      20.2
+     ]
+    ],
+    "text": "Thirty-six columns hold up a cedar roof over a hall 60 m wide. The roof, walls and capitals are reconstructed. The columns are not.",
+    "elements": [
+     "apadana-columns",
+     "apadana-capitals",
+     "apadana-roof",
+     "apadana-walls"
+    ]
+   },
+   {
+    "title": "East portico",
+    "at": [
+     56,
+     -5.5
+    ],
+    "look": [
+     120,
+     -20,
+     5
+    ],
+    "via": [
+     [
+      0.9,
+      -5.5
+     ],
+     [
+      40,
+      -5.5
+     ]
+    ],
+    "text": "Lion capitals stood on this side. Below is the court, and beyond it the Hundred Column Hall.",
+    "elements": [
+     "apadana-capitals",
+     "hundred-walls"
+    ]
+   },
+   {
+    "title": "Hundred Column Hall",
+    "at": [
+     145.4,
+     34
+    ],
+    "look": [
+     145.4,
+     0,
+     8
+    ],
+    "via": [
+     [
+      70.5,
+      -5.5
+     ],
+     [
+      70.5,
+      12
+     ],
+     [
+      84,
+      18
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "text": "Artaxerxes I finished this hall about 450 BCE. Sixteen columns with man-headed bulls carry the porch.",
+    "elements": [
+     "hundred-columns",
+     "hundred-capitals",
+     "hundred-frames"
+    ]
+   },
+   {
+    "title": "Among the hundred columns",
+    "at": [
+     145.4,
+     -8.4
+    ],
+    "look": [
+     145.4,
+     -50,
+     6
+    ],
+    "via": [
+     [
+      137.4,
+      30
+     ],
+     [
+      137.4,
+      13
+     ],
+     [
+      133,
+      12
+     ],
+     [
+      133,
+      -2.2
+     ],
+     [
+      145.4,
+      -2.2
+     ]
+    ],
+    "text": "Ten rows of ten columns. After the Apadana this is the largest room on the terrace.",
+    "elements": [
+     "hundred-columns",
+     "hundred-roof"
+    ]
+   }
+  ],
+  "building": [
+   {
+    "title": "The first way in",
+    "at": [
+     20,
+     -262
+    ],
+    "look": [
+     20,
+     -225,
+     -4
+    ],
+    "via": [],
+    "text": "Before Xerxes built the great stairway, people came up from the south. Where the stair stood along the wall is our guess.",
+    "elements": [
+     "south-stair",
+     "terrace"
+    ]
+   },
+   {
+    "title": "On the terrace",
+    "at": [
+     20,
+     -196
+    ],
+    "look": [
+     0,
+     -60,
+     6
+    ],
+    "via": [
+     [
+      20,
+      -240
+     ],
+     [
+      20,
+      -225
+     ]
+    ],
+    "text": "Most of the platform is still open ground. The first treasury is off to your right.",
+    "elements": [
+     "terrace",
+     "treasury"
+    ]
+   },
+   {
+    "title": "The palace of Darius",
+    "at": [
+     -22,
+     -122
+    ],
+    "look": [
+     -22,
+     -80,
+     6
+    ],
+    "via": [
+     [
+      0,
+      -180
+     ],
+     [
+      -22,
+      -150
+     ]
+    ],
+    "text": "A small palace with red floors and polished stone frames. Darius began it and Xerxes completed it.",
+    "elements": [
+     "tachara-frames",
+     "tachara-floor"
+    ]
+   },
+   {
+    "title": "The Apadana goes up",
+    "at": [
+     92,
+     -10
+    ],
+    "look": [
+     0,
+     -5,
+     8
+    ],
+    "via": [
+     [
+      22,
+      -126
+     ],
+     [
+      60,
+      -126
+     ],
+     [
+      60,
+      -108
+     ],
+     [
+      92,
+      -108
+     ]
+    ],
+    "text": "The great hall was begun by Darius and finished by Xerxes. How far it had risen by 500 BCE is not recorded.",
+    "elements": [
+     "apadana-walls",
+     "apadana-columns"
+    ]
+   }
+  ],
+  "burned": [
+   {
+    "title": "After the fire",
+    "at": [
+     -84,
+     124
+    ],
+    "look": [
+     -40,
+     124,
+     6
+    ],
+    "via": [],
+    "text": "In 330 BCE Alexander’s army looted Persepolis and the palaces burned.",
+    "elements": [
+     "grand-stair",
+     "gate-doors"
+    ]
+   },
+   {
+    "title": "The gate without its roof",
+    "at": [
+     -27,
+     124
+    ],
+    "look": [
+     10,
+     125,
+     6
+    ],
+    "via": [
+     [
+      -54,
+      124
+     ],
+     [
+      -46.2,
+      127
+     ],
+     [
+      -46.2,
+      157
+     ],
+     [
+      -46.2,
+      160.5
+     ],
+     [
+      -39.2,
+      160.5
+     ],
+     [
+      -39.2,
+      157
+     ],
+     [
+      -39.2,
+      136
+     ],
+     [
+      -39.2,
+      124.5
+     ]
+    ],
+    "text": "Brick walls weather away once the roof is gone. The stone guardians stay.",
+    "elements": [
+     "gate-doors",
+     "gate-columns"
+    ]
+   },
+   {
+    "title": "The Apadana in ruins",
+    "at": [
+     0,
+     84
+    ],
+    "look": [
+     0,
+     30,
+     8
+    ],
+    "via": [
+     [
+      -14,
+      125
+     ],
+     [
+      -1.5,
+      125
+     ],
+     [
+      -1.5,
+      104
+     ]
+    ],
+    "text": "Thirteen columns stood in modern times. More stood just after the fire, but no opened source says how many.",
+    "elements": [
+     "apadana-columns",
+     "ash"
+    ]
+   },
+   {
+    "title": "The Hundred Column Hall",
+    "at": [
+     145.4,
+     34
+    ],
+    "look": [
+     145.4,
+     -20,
+     3
+    ],
+    "via": [
+     [
+      80,
+      84
+     ],
+     [
+      92,
+      34
+     ]
+    ],
+    "text": "Only bases and stone frames are left among the ash.",
+    "elements": [
+     "hundred-columns",
+     "hundred-frames",
+     "ash"
+    ]
+   }
+  ]
+ },
+ "stories": [],
+ "sources": [
+  {
+   "id": "iranica",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "A. Shapur Shahbazi, \"Persepolis\", Encyclopaedia Iranica, 2009, updated 2016",
+   "url": "https://iranicaonline.org/articles/persepolis",
+   "note": "Read on 2026-12-23 with a web reader that returns summaries and short quotes. Main source for dates and sizes."
+  },
+  {
+   "id": "isac-terrace",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Institute for the Study of Ancient Cultures, University of Chicago, \"The Persepolis Terrace\" photo archive",
+   "url": "https://isac.uchicago.edu/node/2882"
+  },
+  {
+   "id": "isac-hundred",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Institute for the Study of Ancient Cultures, University of Chicago, \"The Throne Hall\" photo archive",
+   "url": "https://isac.uchicago.edu/node/2900"
+  },
+  {
+   "id": "ebbinghaus2024",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Ebbinghaus, Eremin, Lerner, Nagel and Chang, \"An Achaemenid God in Color\", Heritage 7(1), 2024, 1-49, doi:10.3390/heritage7010001",
+   "url": "https://www.mdpi.com/2571-9408/7/1/1"
+  },
+  {
+   "id": "mousavi2012",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Ali Mousavi, Persepolis: Discovery and Afterlife of a World Wonder, 2012",
+   "url": "https://www.academia.edu/25666888/Persepolis_discovery_and_afterlife_of_a_world_wonder",
+   "note": "Only part of the text was read."
+  },
+  {
+   "id": "livius",
+   "tier": "website",
+   "opened": "yes",
+   "cite": "Jona Lendering, \"Persepolis\" and its photo pages, Livius.org",
+   "url": "https://www.livius.org/articles/place/persepolis/"
+  },
+  {
+   "id": "achaemenica",
+   "tier": "website",
+   "opened": "yes",
+   "cite": "\"Persepolis\", Achaemenica",
+   "url": "https://achaemenica.org/articles/persepolis"
+  },
+  {
+   "id": "osm",
+   "tier": "map data",
+   "opened": "yes",
+   "cite": "Building outlines © OpenStreetMap contributors, ODbL, through Overture Maps release 2026-12-16.0",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  {
+   "id": "copernicus",
+   "tier": "measured data",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+   "url": "https://registry.opendata.aws/copernicus-dem/"
+  },
+  {
+   "id": "schmidt1953",
+   "tier": "scholarly",
+   "opened": "no",
+   "cite": "Erich F. Schmidt, Persepolis I: Structures, Reliefs, Inscriptions, OIP 68, 1953",
+   "url": "https://isac.uchicago.edu/node/3231",
+   "note": "The excavation report. It could not be opened yet, so no element rests on it."
+  }
+ ]
+}

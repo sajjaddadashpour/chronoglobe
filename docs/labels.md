@@ -74,6 +74,12 @@ yet checked**, with its basis:
 
 The old fields stay in the data; they say where a record came from, not how well it is supported.
 
+### Parts of a 3D place
+
+Each part in `public/places/<slug>/place.json` names its public label directly, with the kind of
+evidence behind it. `tests/test_places.py` refuses a label the evidence does not allow
+(see `docs/places.md`).
+
 ## How the site shows it
 
 - Each sourced fact on a card carries one small label chip: ruler rows, the capital line, the polity line under the card title, site, invention and lead cards, and every row of an atlas card. Hovering the chip shows its basis and why.

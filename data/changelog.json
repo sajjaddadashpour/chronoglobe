@@ -118,6 +118,17 @@
    "sites": [],
    "sources": ["English Wikipedia, \"Emirate of Transjordan\", opened 2026-12-17: https://en.wikipedia.org/wiki/Emirate_of_Transjordan", "English Wikipedia, \"Kingdom of Benin\", infobox, opened 2026-12-17: https://en.wikipedia.org/wiki/Kingdom_of_Benin"],
    "pr": null
+  },
+  {
+   "id": "2026-12-23-persepolis-3d",
+   "date": "2026-12-23",
+   "kind": "addition",
+   "summary": "Persepolis can be walked in 3D, from its card or at /place/persepolis/3d/, in four phases: before about 518 BCE, about 500 BCE, the 400s BCE, and 330 BCE and after. Each part names its sources and carries its own label. Building positions follow OpenStreetMap outlines and have not been compared with Schmidt's excavation plan (1953), which we could not open. Roofs, upper walls and doors are reconstructions. People and the carved figures are stand-ins.",
+   "places": [],
+   "years": [],
+   "sites": ["Persepolis"],
+   "sources": ["A. Shapur Shahbazi, Encyclopaedia Iranica, \"Persepolis\"", "Every source, part by part: https://chronoglobe.si/place/persepolis/3d/"],
+   "pr": null
   }
  ]
 }

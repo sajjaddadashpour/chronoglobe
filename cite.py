@@ -286,6 +286,7 @@ def changes_page():
 def sitemap():
     u = [f'{SITE}/', f'{SITE}/changes/'] + [f'{SITE}/year/{year_slug(y)}/' for y in YEARS]
     u += [f'{SITE}/place/{s}/' for s in sorted(PLACES)]
+    u += [f"{SITE}/place/{p['slug']}/3d/" for p in _json('public', 'places', 'index.json')['places']]   # places3d.py
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'<url><loc>{E(x)}</loc></url>\n' for x in u) + '</urlset>\n')
 

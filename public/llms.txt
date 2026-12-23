@@ -6,6 +6,7 @@ Chronoglobe is an interactive 3D globe of the world's polities through time, at 
 
 - `/place/<slug>/` — a permanent page for each name on the map (e.g. `/place/zand-iran/`); `/place?name=<map name>` redirects to it. Slugs never change.
 - `/year/<year>/` — a permanent page for each snapshot year (`/year/1500/`, `/year/500-bc/`).
+- `/place/<slug>/3d/` — a walkable 3D place, with every part's label and sources in the page (`/place/persepolis/3d/?year=-450`). Its data is `/places/<slug>/place.json`.
 - `/changes/` — dated change log: corrections since 2026-11-14 and every data change from now on, with the sources each cited.
 - `/sitemap.xml` — every page above.
 

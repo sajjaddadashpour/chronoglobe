@@ -1,0 +1,140 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/persepolis/place.json": "6277c784d56394ebfe8ba9467c398d5516a79a4ce31c2b49c98d6abb069a3776",
+  "tools/places/lib.mjs": "841a0513a5ba33c77807755c545a0da575122b1d538e708f244f77fa8454d8cc",
+  "tools/places/persepolis/model.mjs": "f2507173884cc6fcc3e49f082ac816a77216fc6cfc92c30fbddf40052b3dc462",
+  "tools/places/persepolis/terrain.json": "c555c5db2f596476c6ca7ae8af1da78e06753ccdc15fdbf58e289527260f99e6"
+ },
+ "phases": {
+  "before": {
+   "elements": [
+    "ground"
+   ],
+   "triangles": 12800,
+   "bytes": 185356,
+   "files": {
+    "model-before.glb": "62956e97c001027da6351eea1fe86a6faf8b683cae8746537830ed355931da16",
+    "walk-before.json": "e2d7d09506dd38d816fc990533b5c25e8b7a93f1306b904405073b46e25e67a9"
+   }
+  },
+  "building": {
+   "elements": [
+    "apadana-columns",
+    "apadana-podium",
+    "apadana-walls",
+    "ground",
+    "people",
+    "south-stair",
+    "tachara-columns",
+    "tachara-floor",
+    "tachara-frames",
+    "tachara-platform",
+    "tachara-roof",
+    "tachara-walls",
+    "terrace",
+    "treasury",
+    "tripylon-base"
+   ],
+   "triangles": 89164,
+   "bytes": 588108,
+   "files": {
+    "model-building.glb": "ce7343d736f99ff0f11fd1662ab1028fe23142cba1b9d65c94875be7780e0dab",
+    "walk-building.json": "759169a9573dc9bc44f44fa9a324ee03e9224b42f64f323c11ddc9320fc98bc7"
+   }
+  },
+  "complete": {
+   "elements": [
+    "apadana-capitals",
+    "apadana-columns",
+    "apadana-doors",
+    "apadana-figures",
+    "apadana-podium",
+    "apadana-roof",
+    "apadana-stairs",
+    "apadana-walls",
+    "army-street",
+    "battlement",
+    "east-wall",
+    "gate-columns",
+    "gate-doors",
+    "gate-roof",
+    "gate-walls",
+    "grand-stair",
+    "ground",
+    "hadish-columns",
+    "hadish-frames",
+    "hadish-platform",
+    "hadish-roof",
+    "hadish-walls",
+    "harem-main",
+    "harem-west",
+    "hundred-capitals",
+    "hundred-columns",
+    "hundred-frames",
+    "hundred-roof",
+    "hundred-walls",
+    "palace-h",
+    "people",
+    "tachara-columns",
+    "tachara-floor",
+    "tachara-frames",
+    "tachara-platform",
+    "tachara-roof",
+    "tachara-walls",
+    "terrace",
+    "treasury",
+    "tripylon-base",
+    "tripylon-frames",
+    "tripylon-walls"
+   ],
+   "triangles": 690916,
+   "bytes": 1852368,
+   "files": {
+    "model-complete.glb": "45a93f1136c7cb245c5ad9386b49774a3320cd96840675aca551e286ba8fd9bc",
+    "walk-complete.json": "d85ea870253c2afeaeff606de27aca0736283ee891e9b39b90a7d7b073cbf785"
+   }
+  },
+  "burned": {
+   "elements": [
+    "apadana-columns",
+    "apadana-figures",
+    "apadana-podium",
+    "apadana-stairs",
+    "apadana-walls",
+    "army-street",
+    "ash",
+    "east-wall",
+    "gate-columns",
+    "gate-doors",
+    "gate-walls",
+    "grand-stair",
+    "ground",
+    "hadish-frames",
+    "hadish-platform",
+    "hadish-walls",
+    "harem-main",
+    "harem-west",
+    "hundred-columns",
+    "hundred-frames",
+    "hundred-walls",
+    "palace-h",
+    "tachara-floor",
+    "tachara-frames",
+    "tachara-platform",
+    "tachara-walls",
+    "terrace",
+    "treasury",
+    "tripylon-base",
+    "tripylon-frames",
+    "tripylon-walls"
+   ],
+   "triangles": 234992,
+   "bytes": 1624276,
+   "files": {
+    "model-burned.glb": "65d4a62000bb33f6eb4831e99377ca7b15ac20cffeafb30e47bf6d812d0fd2ed",
+    "walk-burned.json": "98dbdad9083eaf7190df0c2629ef1beb766f678431d4be2af56edd2df745b593"
+   }
+  }
+ }
+}
