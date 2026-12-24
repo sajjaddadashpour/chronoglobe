@@ -2668,7 +2668,7 @@
     33
    ],
    "reach": 32,
-   "volume": 0.6,
+   "volume": 0.32,
    "pause": 16,
    "phases": [
     "complete"
@@ -2683,7 +2683,7 @@
     125.5
    ],
    "reach": 32,
-   "volume": 0.6,
+   "volume": 0.32,
    "pause": 14,
    "phases": [
     "complete"
@@ -2710,7 +2710,7 @@
     ]
    ],
    "reach": 60,
-   "volume": 0.4,
+   "volume": 0.06,
    "pause": -1.6,
    "phases": [
     "complete"
