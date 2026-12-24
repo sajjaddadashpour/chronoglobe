@@ -1,0 +1,166 @@
+{
+ "_doc": "Written by tools/places/bake.py. Do not edit.",
+ "step": 0.4,
+ "scale": 1.6,
+ "folded": true,
+ "sun": [
+  0.315,
+  -0.591,
+  0.743
+ ],
+ "sun_colour": [
+  3.7,
+  3.3,
+  2.75
+ ],
+ "zenith": [
+  0.16,
+  0.33,
+  0.72
+ ],
+ "horizon": [
+  0.66,
+  0.76,
+  0.84
+ ],
+ "ground": [
+  0.3,
+  0.26,
+  0.2
+ ],
+ "view": {
+  "shadow": {
+   "at": [
+    -6,
+    0
+   ],
+   "r": 90
+  },
+  "air": 0.55,
+  "exposure": 1.14,
+  "far": 36000,
+  "volcano": [
+   -944,
+   9050
+  ],
+  "ground": {
+   "worn": [
+    -6,
+    0,
+    120,
+    1.0,
+    0.7
+   ],
+   "fields": [
+    420,
+    700
+   ],
+   "wooded": 1,
+   "bare": [
+    [
+     -24,
+     11,
+     -21,
+     19
+    ]
+   ]
+  }
+ },
+ "phases": {
+  "before": {
+   "origin": [
+    -31.0,
+    -28.0,
+    -1.4
+   ],
+   "size": [
+    134,
+    141,
+    32
+   ]
+  },
+  "complete": {
+   "origin": [
+    -31.0,
+    -28.0,
+    -1.4
+   ],
+   "size": [
+    134,
+    141,
+    32
+   ]
+  },
+  "eruption": {
+   "origin": [
+    -31.0,
+    -28.0,
+    -1.4
+   ],
+   "size": [
+    134,
+    141,
+    32
+   ]
+  },
+  "ruin": {
+   "origin": [
+    -31.0,
+    -28.0,
+    -1.4
+   ],
+   "size": [
+    134,
+    141,
+    32
+   ]
+  }
+ },
+ "made_from": {
+  "before": "ed361ea06433634f6458629321bc1b0ce88ffe27a8ad5d8b8f6e3f656d5258ea",
+  "complete": "1312f0c212b164fe7b0c09febb3b3e883e9e39305f1a7a3208bc1fb2b8fbc91f",
+  "eruption": "aa3259010ac70473cc8e895271a590ed94482e75bfdaf7e1a730e9cd682f434f",
+  "ruin": "cdecc536a470bc531ef97dabe8bc10c3b5722e7f7ffc4c728c102fd61276f47a"
+ },
+ "hours": {
+  "eruption": {
+   "sun_colour": [
+    0.02,
+    0.013,
+    0.008
+   ],
+   "zenith": [
+    0.02,
+    0.018,
+    0.018
+   ],
+   "horizon": [
+    0.15,
+    0.095,
+    0.062
+   ],
+   "ground": [
+    0.03,
+    0.026,
+    0.024
+   ],
+   "view": {
+    "ash": 1,
+    "air": 9,
+    "glow": [
+     0.05,
+     0.02,
+     0.008
+    ],
+    "exposure": 0.62,
+    "adapt": 0.62,
+    "mood": [
+     0,
+     1.3,
+     1.1,
+     0
+    ]
+   }
+  }
+ }
+}

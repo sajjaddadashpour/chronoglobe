@@ -18,7 +18,8 @@ import numpy as np
 from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LAMP, REACH = np.array([1.0, .56, .24], np.float32) * .42, 17.  # a bowl of burning oil or charcoal
+BOWL, REACH = np.array([1.0, .56, .24], np.float32) * .42, 17.  # a bowl of burning oil or charcoal
+LAMP = BOWL.copy()
 LIGHT = {
     # Our choice: about 4.45 pm at midsummer, when low sun rakes across the north stairway of the Apadana.
     'sun': [-0.7574, 0.4696, 0.4540], 'sun_colour': [3.55, 2.95, 2.2],
@@ -31,7 +32,8 @@ SCALE = 1.6  # brightest value that fits
 SITE = {}  # tools/places/<slug>/site.json, where a place sets its own hour, grid and view
 
 
-def settings(slug):
+def settings(slug, phase=None):
+    """The place's own light. A phase may have its own hour: site.json, light.phases.<phase>, with only what differs."""
     global STEP, LOW, HIGH
     f = f'{ROOT}/tools/places/{slug}/site.json'
     if os.path.exists(f):
@@ -39,7 +41,11 @@ def settings(slug):
         s = SITE['light']
         LIGHT.update({k: s[k] for k in LIGHT})
         STEP, LOW, HIGH = s['step'], s['low'], s['high']
-        LAMP[:] *= s.get('lamp', 1.)
+        own = s.get('phases', {}).get(phase, {})
+        LIGHT.update({k: v for k, v in own.items() if k in LIGHT})
+        LAMP[:] = BOWL * own.get('lamp', s.get('lamp', 1.))
+        SITE['glow'] = {**SITE.get('view', {}), **own.get('view', {})}.get('glow')
+        return {k: v for k, v in own.items() if k in LIGHT or k == 'view'}
 
 
 def fold(raw):
@@ -66,7 +72,8 @@ def glb(path):
         a = j['accessors'][i]
         v, t, w = j['bufferViews'][a['bufferView']], np.dtype(kind[a['componentType']]), wide[a['type']]
         s, o = v.get('byteStride') or t.itemsize * w, at + v.get('byteOffset', 0) + a.get('byteOffset', 0)
-        return np.ndarray((a['count'], w), t, b, o, (s, t.itemsize)).copy()
+        out = np.ndarray((a['count'], w), t, b, o, (s, t.itemsize)).copy()
+        return out.astype(np.float32) / np.iinfo(t).max if a.get('normalized') else out  # sculptures keep their points as whole numbers
     return j, read
 
 
@@ -125,7 +132,7 @@ def sky(d):
     up = np.clip(d[..., 2:3], 0, 1) ** .55
     z, h, g = (np.array(LIGHT[k]) for k in ('zenith', 'horizon', 'ground'))
     glow = np.clip(d @ np.array(LIGHT['sun']), 0, 1)[..., None] ** 6
-    return np.where(d[..., 2:3] < 0, g, h + (z - h) * up + glow * np.array(SITE.get('view', {}).get('glow', [.55, .42, .25]))).astype(np.float32)
+    return np.where(d[..., 2:3] < 0, g, h + (z - h) * up + glow * np.array(SITE.get('glow') or [.55, .42, .25])).astype(np.float32)
 
 
 G = {}
@@ -259,8 +266,12 @@ def main(slug, only):
     place = json.load(open(f'{folder}/place.json'))
     settings(slug)
     out = {'_doc': 'Written by tools/places/bake.py. Do not edit.', 'step': STEP, 'scale': SCALE, 'folded': True, **LIGHT, **({'view': SITE['view']} if SITE else {}), 'phases': {}, 'made_from': {}}
+    hours = {p['id']: settings(slug, p['id']) for p in place['phases']}
+    if any(hours.values()):
+        out['hours'] = {k: v for k, v in hours.items() if v}  # phases that stand in another light
     for p in place['phases']:
         if only in (None, p['id']):
+            settings(slug, p['id'])
             out['phases'][p['id']] = bake(folder, p['id'], place)
             out['made_from'][p['id']] = json.load(open(f'{folder}/build.json'))['phases'][p['id']]['shape']
     with open(f'{folder}/light.json', 'a+', encoding='utf-8') as fh:  # phases may be baked side by side: one writes at a time

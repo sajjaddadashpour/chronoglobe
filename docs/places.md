@@ -105,7 +105,7 @@ phases and sources from it, so a correction shows in both.
   mark looks, so that it is not seen through its wall), `reach` in metres, `phases`, `text` and `sources`. A museum piece has
   `museum`: what it is, its date, holder, number, credit line, rights, page and picture. Use only pictures the museum gives away
   free. If the picture does not load, the card links to the museum. A text to read has `kind: "text"` and `lines`, pairs of the
-  original and its translation.
+  original and its translation, and `lang`, the language of the original (`peo-Latn` if left out).
 - A phase with `bare: true` shows the carvings without paint.
 - `stories`: videos about a phase, as `{"phase": "complete", "url": "..."}`. The start card then
   offers **Watch the story**. Link to a phase from a story with the permanent address.
@@ -151,7 +151,10 @@ the order that worked.
    - a flat lid left inside a hall by a skin that was not cut through: stand in every room;
    - black blots in the sky: a point with no normal, where a round sheet closes to a point. Close ends with triangles;
    - blank house walls towards a square: ask which side is open, not which side is the edge of the block;
-   - cloth that blows off a head: start it in its final shape and pin the crown.
+   - cloth that blows off a head: start it in its final shape and pin the crown;
+   - a basin that shows sand instead of water: the solid under the floor has to be cut out too.
+8. **Check the numbers of the bake.** `bake.py` prints how much of the grid lies inside walls. Around 20% is right for a house;
+   half means that a shape was read at the wrong size.
 
 ### Walking on several floors and along slanting walls
 
@@ -164,7 +167,60 @@ stops on upper floors need the stairs in `via`.
 `light.view` in `site.json` sets how clear the air is (`air`, 1 is a hazy plain), how far one sees (`far`), where shadows
 are drawn (`shadow`), and the ground: `worn` (where grass is trodden), `fields` (where farmland starts), `wooded`
 (scrub on slopes), `bare` (no grass). A material with `water: 2` is open sea. `light.lamp` dims or
-brightens the fires.
+brightens the fires. `volcano` (x, y) says where the glow of an eruption stands.
+
+`light.phases.<phase>` gives one phase its own hour: any of `sun_colour`, `zenith`, `horizon`, `ground`, `lamp` and a `view`
+of its own. `bake.py` writes it to `light.json` as `hours`. With `view.ash: 1` the sky is a volcano's cloud, stones and ash fall
+wherever the sky is open, birds fall silent, and the mountain rumbles.
+
+A material with `clean: 1` loses the stains of the scanned surface: for fresh plaster and paint. An atlas of flat paintings
+needs no relief: `form` in the picture settings gives the size of a small form map.
+
+## The ruler: how good is a place?
+
+The House of the Vettii was built to be measured against. Few places have better records: one excavator wrote down
+nearly every room, height, painting and statue, and the house still stands. Use the same questions for every place.
+
+| Question | What to aim for | House of the Vettii |
+|---|---|---|
+| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 16 sources, 87 written assumptions |
+| Is it the right size? | rooms within half a metre of the best plan | rooms are read from the city map and set square, which moves a wall by up to half a metre |
+| How much is known, not guessed? | say it in numbers | 24 of 40 parts survive or were dug out, 4 are reconstructed, 1 is argued over, 11 are illustration |
+| Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the garden and the painted rooms come close; painted figures and faces do not |
+| Is there life? | people, plants, water, sound, a language | all five; the Latin is a computer voice |
+| Can one touch the real thing? | two or more museum pieces, and one text in the original | three pieces, two texts |
+| Can a child follow it? | a guided path of ten stops or fewer for the main date, in short sentences | ten stops |
+| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 13.6 MB, on a phone 6.2 MB |
+| Does it run well on a phone? | 30 pictures a second on a real phone | **not measured yet** |
+| Has someone who knows looked at it? | one specialist per place | **not yet** |
+
+What this place taught us:
+
+- **A written description by the excavator is worth more than photographs.** Mau's report gave sizes, colours and the order of
+  every wall. The photographs we could find were mostly not free, or could not be fetched by a program.
+- **The more a place is recorded, the more our own painting shows.** Architecture, light and plants can be brought close to
+  the best. Painted figures cannot, with code alone. The next big step in quality is a painter, or free scans of the walls.
+- **One phase may need its own weather.** The day of the eruption is the same house under another sky, and that was cheaper
+  than new models.
+- **Tell a tragedy by an empty room.** No bodies are shown. An eyewitness speaks instead.
+- **Check a tool on a second and a third place.** The bake had read packed statues far too large. Nobody
+  saw it before, but it spoiled every room here. It is fixed; Persepolis and Ugarit should be baked again.
+
+## House of the Vettii: sources and what still needs checking
+
+- Rooms, heights, roofs, paintings and statues follow August Mau's report of 1896, which we read as scanned text. **Sogliano's
+  full publication (1898) was not opened.**
+- The plan is measured from the map of the Pompeii Bibliography and Mapping Project. We drew our own and copied nothing, but
+  found no licence for the data. Ask before going live.
+- All paintings are ours, made by `tools/places/fresco.py` from the description. A specialist should compare them with the walls.
+- Italy has its own rules for commercial pictures of state monuments. We show no photograph of the house, but
+  someone should check before the site earns money with this place.
+- Our choices for a map that children visit: Cupids and child statues wear clothes, the Priapus by the door is covered, and the
+  erotic pictures in the cook's room are left out. The cards say so.
+- The neighbours, the furniture, the plants and all people are illustrations. Real plans of the neighbouring houses exist.
+- Vesuvius has today's shape. The pumice depth at this hour is an estimate; the final depth is measured.
+- The tune of Seikilos was written down from the usual modern reading, not checked sign by sign with the stone.
+- The Latin follows the restored classical pronunciation. The voice is Italian. A Latinist should listen.
 
 ## Ugarit: sources and what still needs checking
 

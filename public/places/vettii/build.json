@@ -1,0 +1,163 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/vettii/place.json": "0d27dd2291c06308834fb1687d4cfa54ff9f7298a59d52f7245cc3c44cec297c",
+  "tools/places/lib.mjs": "932f66b72badf903e993af074136333892e1ff3b9467029d598c0fbe05465bc6",
+  "tools/places/vettii/model.mjs": "3b1e6b907a1f36e61a8db9d0a7cb22ca0c6185aba0d5383abc031beaf94ab8e8",
+  "tools/places/vettii/garden.mjs": "6e4e0acd664c33b2f44563c90b153e5631ffd1c8efdaedf7ace688b925fc55e5",
+  "tools/places/vettii/terrain.json": "936a23a7539c56dba61d4410bdef05a90dc72adb876d679772db971667a3ec2f",
+  "public/places/vettii/reliefs.json": "625228a11a5970df04a8548156fa2e640360443792ca88926a76e969bdc51db8",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/vettii/plan.mjs": "7350516d9aeda7058c93072d186d018659885a3d6ab1e1829eeea573f60e5d8d",
+  "tools/places/vettii/town.mjs": "58837fa1737ee995ff934254b9ce4a264f16c7e6d9406d6450adb0eac2b415d8",
+  "tools/places/vettii/walls.mjs": "e0258bde2dd86abd1a231630acf1846881bba573334a1f900951671bf8e7c053"
+ },
+ "phases": {
+  "before": {
+   "elements": [
+    "countryside",
+    "ground",
+    "sea",
+    "streets",
+    "town",
+    "vesuvius"
+   ],
+   "triangles": 2636838,
+   "bytes": 854620,
+   "shape": "ed361ea06433634f6458629321bc1b0ce88ffe27a8ad5d8b8f6e3f656d5258ea",
+   "files": {
+    "model-before.glb": "da1335ef6d9b0231cf25eaa8f876433438b19abe8e3371cd3f014990da2dbdd5",
+    "walk-before.json": "cfdab6e653c608012b4c7055d638b1f28393093d91d46d2b4c4724dcf92effda"
+   }
+  },
+  "complete": {
+   "elements": [
+    "alae",
+    "atrium-paintings",
+    "chests",
+    "colonnade",
+    "countryside",
+    "cupids",
+    "floors",
+    "front-rooms",
+    "furniture",
+    "garden",
+    "garden-marbles",
+    "great-room",
+    "ground",
+    "impluvium",
+    "jets",
+    "kitchen",
+    "lamps",
+    "lararium",
+    "people",
+    "peristyle-paintings",
+    "planting",
+    "roofs",
+    "room-e",
+    "room-ixion",
+    "room-pentheus",
+    "room-r",
+    "sea",
+    "small-court",
+    "statuettes",
+    "street-front",
+    "streets",
+    "town",
+    "vesuvius",
+    "walls"
+   ],
+   "triangles": 3010555,
+   "bytes": 1960396,
+   "shape": "1312f0c212b164fe7b0c09febb3b3e883e9e39305f1a7a3208bc1fb2b8fbc91f",
+   "files": {
+    "model-complete.glb": "26b91c14097bfc9b9aa48ea472fe9ff67f3c5ef45dc1d96105e8a83bcec9583b",
+    "walk-complete.json": "3eec571e7f9c974ad3fc87b797a2cf9e2793f49bf7f037e1f6f6e3ffcde47faa"
+   }
+  },
+  "eruption": {
+   "elements": [
+    "alae",
+    "atrium-paintings",
+    "chests",
+    "colonnade",
+    "countryside",
+    "cupids",
+    "floors",
+    "front-rooms",
+    "furniture",
+    "garden",
+    "garden-marbles",
+    "great-room",
+    "ground",
+    "impluvium",
+    "kitchen",
+    "lamps",
+    "lararium",
+    "peristyle-paintings",
+    "planting",
+    "pumice",
+    "roofs",
+    "room-e",
+    "room-ixion",
+    "room-pentheus",
+    "room-r",
+    "sea",
+    "small-court",
+    "statuettes",
+    "street-front",
+    "streets",
+    "town",
+    "vesuvius",
+    "walls"
+   ],
+   "triangles": 4109047,
+   "bytes": 2442476,
+   "shape": "aa3259010ac70473cc8e895271a590ed94482e75bfdaf7e1a730e9cd682f434f",
+   "files": {
+    "model-eruption.glb": "5a5553876447612cbcfcc48f5ef6694b914298c96a64f95ad35f15be25bc9154",
+    "walk-eruption.json": "405fadb2b2a6da7b67d3c15a1a72850ca9d5d1cb0ba02098e7997fe0c0c53598"
+   }
+  },
+  "ruin": {
+   "elements": [
+    "alae",
+    "atrium-paintings",
+    "chests",
+    "colonnade",
+    "countryside",
+    "cupids",
+    "floors",
+    "front-rooms",
+    "garden",
+    "garden-marbles",
+    "great-room",
+    "ground",
+    "impluvium",
+    "kitchen",
+    "lararium",
+    "peristyle-paintings",
+    "planting",
+    "room-e",
+    "room-ixion",
+    "room-pentheus",
+    "room-r",
+    "sea",
+    "small-court",
+    "statuettes",
+    "street-front",
+    "streets",
+    "town",
+    "vesuvius",
+    "walls"
+   ],
+   "triangles": 2509350,
+   "bytes": 1229632,
+   "shape": "cdecc536a470bc531ef97dabe8bc10c3b5722e7f7ffc4c728c102fd61276f47a",
+   "files": {
+    "model-ruin.glb": "e29670eb4ea0ac658e65739a57121472dd2e410217a6f82e12d387798ec41a48",
+    "walk-ruin.json": "d1b9bffd7c63297473c9a34008b9f86db0226d8da1e2ccac5ff160f585a7d51b"
+   }
+  }
+ }
+}
