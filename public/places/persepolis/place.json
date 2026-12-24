@@ -1268,20 +1268,20 @@
    "why": "Rebuilt from the evidence below. Its exact form is not certain.",
    "what": "Double bulls in the hall and the north and west porticoes, horned lions on the east.",
    "assumed": [
-    "The animals are modelled anew after the measurements and are not scans.",
+    "The animals are modelled anew after the measurements and are not scans.", "After the fire: where the broken pieces lie, and how each one broke. Those inside the hall are ours; the report names pieces from the north, west and east.",
     "The paint. Every colour on the capitals is our guess, after the blue found on a stone bull and the red, blue and green found on carvings of the site. The menu can show bare stone instead."
    ],
    "sources": [
     {
      "id": "schmidt1953",
-     "says": "Bulls with leaves and scrolls below in the hall and north portico, bulls set straight on the shaft on the west, horned lions on the east. The tongue of a lion was painted red (pp. 79-84)."
+     "says": "Bulls with leaves and scrolls below in the hall and north portico, bulls set straight on the shaft on the west, horned lions on the east. A fallen bull capital was dug up in front of the north stairs, part of one is still in place on the west, and two pieces of the lions lay in the east portico, perhaps with a red-painted tongue (pp. 70, 79-81)."
     }
    ],
    "phases": {
     "before": "absent",
     "building": "absent",
     "complete": "standing",
-    "burned": "absent"
+    "burned": "ruin"
    }
   },
   {
@@ -4146,9 +4146,9 @@
       62.1
      ]
     ],
-    "text": "Thirteen columns stand here today. Travellers of the 1500s still counted about forty, so more stood after the fire than we show.",
+    "text": "Broken bulls lie where the roof beams once rested on their backs. Thirteen columns stand today; more stood after the fire than we show.",
     "elements": [
-     "apadana-columns",
+     "apadana-capitals", "apadana-columns",
      "ash"
     ]
    },

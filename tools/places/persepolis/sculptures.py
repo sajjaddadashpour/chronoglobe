@@ -332,6 +332,18 @@ def cap_lion(G, M):  # the horned lion of the east portico
     return [(trunk, TAWNY, .06), (leg, TAWNY, .06), (head, TAWNY, .05), (ear, TAWNY, .02), (horn, GOLD, .015), (fang, WHITE, .006), (tongue, RED, .004), (eye, WHITE, .008), over(trunk, lock, DEEP), over(leg, (M.x > 1.86) * (G.z < .22), GOLD, .01)]
 
 
+# ---------- after the fire: capitals broken at the saddle or the neck ----------
+def broken(fn, at, cuts, **turn):
+    """One forepart of a capital, broken off along rough planes. cuts: (nx, ny, nz, distance) in the capital's own frame; the part beyond is gone."""
+    def parts(G):
+        g = moved(G, at, **turn)
+        rough = .05 * np.sin(g.y * 5 + g.z * 3.1 + 1.7 * np.sin(g.z * 4)) + .03 * np.abs(np.sin(g.z * 6.3 - g.y * 8.7 + 2 * np.sin(g.y * 5 + g.x))) + .006 * np.sin(g.y * 53 + g.x * 23) * np.sin(g.z * 47)
+        gone = np.maximum.reduce([g.x * a + g.y * b + g.z * c - d for a, b, c, d in cuts]) + rough
+        P = [(np.maximum(p[0], gone), *p[1:]) for p in fn(g)]
+        return P + [(np.maximum(P[0][0], np.abs(gone) - .035), (222, 219, 210), 1e-4, -.09)]  # the fresh break shows bare stone
+    return parts
+
+
 # ---------- seated animals of the Apadana towers ----------
 def mastiff(G):
     M = mirror(G)
@@ -469,6 +481,9 @@ SHAPES = {
     'cap_bull': (cap_bull, (-1.95, -.75, -.03), (1.95, .75, 2.12), .015, (15000, 1500)),
     'cap_man': (cap_man, (-1.95, -.75, -.03), (1.95, .75, 2.2), .015, (18000, 1700)),
     'cap_lion': (cap_lion, (-2.05, -.75, -.03), (2.05, .75, 2.12), .015, (15000, 1500)),
+    'fallen_bull': (broken(cap_bull, (-.8, .9, .33), [(-1, 0, .25, -.12), (.55, 1, .8, 2.75)], roll=82, pitch=6), (-1.1, -1.75, -.03), (1.5, 1.3, 1.25), .015, (11000, 1100)),
+    'fallen_lion': (broken(cap_lion, (-1.0, 1.35, .28), [(-.8, 0, -.6, -1.35), (0, 0, -1, -.82)], roll=84, pitch=4), (-.75, -1.0, -.03), (1.25, 1.1, 1.25), .012, (9000, 900)),
+    'broken_bull': (broken(cap_bull, (0, 0, 0), [(-1, 0, .3, .35), (.2, .5, 1, 2.02)]), (-1.95, -.75, -.03), (1.95, .75, 2.12), .015, (12000, 1300)),
     'mastiff': (mastiff, (-.85, -.4, -.02), (.65, .4, 1.42), .01, (12000, 900)),
     'horse': (horse, (-1.25, -.4, -.01), (1.55, .4, 2.15), .009, (9000, 700)),
     'camel': (camel, (-1.3, -.45, -.01), (2.05, .45, 2.35), .010, (9000, 700)),
