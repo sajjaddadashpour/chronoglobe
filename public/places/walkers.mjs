@@ -35,7 +35,7 @@ export class Walkers {
   place(t, s) { let i = 1; while (i < t.at.length - 1 && t.at[i] < s) i++; const a = t.path[i - 1], b = t.path[i], k = Math.max(0, Math.min(1, (s - t.at[i - 1]) / (t.at[i] - t.at[i - 1] || 1))); return a.map((v, j) => v + (b[j] - v) * k); }
   // The few nearest walkers, for the ear: how far, in which direction, and the count of their steps.
   heard(time, x, y, reach = 26) {
-    const list = []; for (const w of this.all) { const { t } = w, s = (((time + 62) * t.speed - w.behind) % t.length + t.length) % t.length, p = this.place(t, s), d = Math.hypot(p[0] - x, p[1] - y); if (d > reach) continue; const [H, A] = STEP[HOW[w.shape] || 'tunic'], hoof = H !== STEP.tunic[0] && H !== STEP.robe[0]; list.push({ id: w, d, bearing: Math.atan2(p[0] - x, p[1] - y), hoof, beat: s / (2 * H * Math.sin(A)) * (hoof ? 2 : 1) + w.own * 2 }); }
+    const list = []; for (const w of this.all) { const { t } = w, s = (((time + 62) * t.speed - w.behind) % t.length + t.length) % t.length, p = this.place(t, s), d = Math.hypot(p[0] - x, p[1] - y); if (d > reach) continue; const [H, A] = STEP[HOW[w.shape] || 'tunic'], hoof = H !== STEP.tunic[0] && H !== STEP.robe[0]; list.push({ id: w, kind: w.shape, d, bearing: Math.atan2(p[0] - x, p[1] - y), hoof, beat: s / (2 * H * Math.sin(A)) * (hoof ? 2 : 1) + w.own * 2 }); }
     return list.sort((a, b) => a.d - b.d).slice(0, 7);
   }
   // Where everyone is at this moment. Returns how many can be seen.

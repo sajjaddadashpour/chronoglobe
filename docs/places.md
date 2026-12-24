@@ -26,7 +26,7 @@ To make another one, start with [How to make the next place](#how-to-make-the-ne
 | `tools/places/ugarit/city.mjs`, `city.json` | rules that lay out a town, and what they follow from the plan |
 | `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
 | `public/places/walkers.mjs` | people and animals that walk along a line, listed in the building code with `S.troupes.push` |
-| `public/places/sound.mjs` | wind, birds, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
+| `public/places/sound.mjs` | wind, leaves, birds, the animals of the place, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
 | `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
 | `public/places/marks.mjs` | the glowing line on the ground round buildings that stood right there |
 | `public/places/<slug>/small/`, `surfaces/small/` | the same pictures at half size, for phones. Made by `tools/places/phones.py` |
@@ -95,7 +95,8 @@ phases and sources from it, so a correction shows in both.
 - `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
   (plan metres), `reach` (metres) and `element`, the record that gives its sources, its label and, for a synthetic voice,
   says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
-  and `text`, shown while the visitor is near. A file is fetched the first time the visitor comes within its reach.
+  `inside` (`[x0, x1, y0, y1]`: heard only within that room, from the start each time the visitor steps in) and `text`, shown
+  while the visitor is near. `at` may be a list of points; the nearest counts. A file is fetched the first time the visitor comes within its reach.
 - `stories`: videos about a phase, as `{"phase": "complete", "url": "..."}`. The start card then
   offers **Watch the story**. Link to a phase from a story with the permanent address.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
@@ -190,7 +191,9 @@ brightens the fires.
   from the carvings, the seedling tablet PFa 33 and lake pollen. To check: Mousavi 1992 on the pool garden
   south of the terrace, read only through Garrison 2017, and which birds the tablets name.
 - No qanat is shown, because none is proven at Persepolis. The place file says so under `not_shown`.
-- The voices: the text of Xerxes' gate inscription (XPa) follows Livius, and its sounds follow de Vaan and Lubotsky (2011),
+- The voices (`tools/places/persepolis/voices.py`): the texts of Xerxes' gate inscription (XPa) and Darius' tablets from the
+  Apadana (DPh) follow Livius, and their sounds follow de Vaan and Lubotsky (2011),
   typed in phonetic script and spoken by Piper with the voice `fa_IR-ganji` (trained on CC0 recordings). Stress is our guess.
-  A scholar of Old Iranian should listen to it before we call it more than an attempt. The crowd is an illustration.
+  A scholar of Old Iranian should listen to it before we call it more than an attempt. The crowd is an
+  illustration: shuffled syllables of the inscriptions, with no meaning.
 - Wall heights, the high windows and most colours are estimates. Each is listed under `assumed`.
