@@ -63,7 +63,7 @@ export function gardens(S, { terrain, phase, PLAIN, LOW, FLOOR, HIGH, person }) 
 
   // ---------- the hill and the avenue ----------
   if (S.has('plants')) {
-    const el = 'plants'; if (phase !== 'before') for (let i = 0; i < 26; i++) for (const s of [-1, 1]) { const x = -96 - i * 9, kind = i % 3 === 1 ? 'plane' : i % 6 === 3 ? 'pine' : 'cypress'; if (Math.abs(((x + 156) % 96 + 96) % 96) < 5) continue; wild(el, kind, x, 125.5 + s * 11, .85 + rnd() * .3); }
+    const el = 'plants'; if (phase !== 'before') for (let i = 0; i < 26; i++) for (const s of [-1, 1]) { const x = -96 - i * 9, kind = i % 3 === 1 ? 'plane' : i % 6 === 3 ? 'pine' : 'cypress'; if (Math.abs(((x + 156) % 96 + 96) % 96) < 5) continue; if (done && s > 0 && x < -154 && x > -200) continue; if (done && x > -154 && x < -98) { if (Math.abs(x + 126) > 3 && (s < 0 || x > -122)) put(el, 'cypress', x, 125.5 + s * 10.6, PLAIN, .8); continue; } wild(el, kind, x, 125.5 + s * 11, .85 + rnd() * .3); }
     for (let i = 0; i < 900; i++) { const far = rnd(), a = rnd() * 6.283, d = 90 + far * far * 900, x = Math.cos(a) * d + 90, y = Math.sin(a) * d; if (x > -70 && x < 240 && y > -330 && y < 240) continue; if (x < -95 && x > -460 && y > -250 && y < 330) continue; const hill = at(x, y) > 6; if (!hill && rnd() < .45) continue; hill && rnd() < .16 ? wild(el, 'almond', x, y, .32 + rnd() * .22, false) : wild(el, 'shrub', x, y, .6 + rnd() * .9, false); }
   }
 
@@ -102,6 +102,19 @@ export function gardens(S, { terrain, phase, PLAIN, LOW, FLOOR, HIGH, person }) 
     for (const x of [-.4, 56.4]) for (let y = -82.5; y < -58; y += 4.9) put(el, 'cypress', x, y, z, .82); for (let i = 0; i < 12; i++) { const x = 3.6 + i * 4.5; if (Math.abs(x - 28) > 5) put(el, 'cypress', x, -58.4, z, .8 + .1 * (i % 2)); } for (const x of [4, 13, 43, 52]) put(el, 'pine', x, -83.4, z, .74);
   }
 
+  // ---------- the garden before the stairway: a long pool in the avenue, water and flowers along both sides ----------
+  if (S.has('garden-avenue')) {
+    const el = 'garden-avenue', z = PLAIN, Y = 125.5, X = [-152, -139, -126, -113, -100], x0 = -151, x1 = -101, mid = -126; basin(el, -125, Y, z, 14, 2.3, .55, .3); lotus(el, -135, Y, 3, 1.7, z + .21, 26); lotus(el, -115, Y, 2.6, 1.7, z + .21, 20);
+    for (const s of [-1, 1]) {
+      const y = d => Y + s * d; for (let i = 0; i + 1 < X.length; i++) channel(el, X[i] + .74, y(7.6), X[i + 1] - .74, y(7.6), z); for (const x of X) basin(el, x, y(7.6), z);
+      for (const [a, b] of [[x0, mid - 1.4], [mid + 1.4, x1]]) {
+        lawn(el, a, b, Math.min(y(9.4), y(20)), Math.max(y(9.4), y(20)), z); border(el, a, y(8.75), b, y(8.75), z, ['roses', 'irises', 'poppies', 'daisies'], .62, .3); border(el, a, y(20.5), b, y(20.5), z, ['roses', 'daisies', 'irises'], .9);
+        const m = (a + b) / 2; if (s < 0 || a > mid) put(el, 'plane', m, y(15.6), z, 1.1); for (const x of [a + 3, b - 3]) { put(el, 'pomegranate', x, y(12.6), z, 1.1); put(el, 'laden', x + 1, y(17.6), z, .72); } for (const x of [m - 4.4, m + 4.4]) put(el, 'roses', x, y(11.2), z, 1.7);
+      }
+      for (const x of [-142.6, -107.4]) put(el, 'palm', x, y(4.3), z, 1);
+    }
+  }
+
   // ---------- garden courts between the Harem's west wing and the wall ----------
   if (S.has('garden-harem')) {
     const el = 'garden-harem', z = LOW, y = -212.4; for (let i = 0; i < 3; i++) channel(el, -4 + i * 13.5 + .74, y, -4 + (i + 1) * 13.5 - .74, y, z); for (let i = 0; i < 4; i++) basin(el, -4 + i * 13.5, y, z); channel(el, -14.5, -177, -14.5, -200, z); basin(el, -14.5, -201, z, 1.4, 1.4, .4, .3);
@@ -123,7 +136,7 @@ export function gardens(S, { terrain, phase, PLAIN, LOW, FLOOR, HIGH, person }) 
   // ---------- animals, and people with them ----------
   if (S.has('animals')) {
     const el = 'animals', a = (name, x, y, z, rot, s = 1) => S.statue(el, 'hide', name, { x, y, z, rot, s: s * (.96 + rnd() * .08) }, name === 'duck' || name === 'dove' ? 12 : 30), solid = (x, y, z, r = .7) => S.nav.posts.push({ c: [x, y, r], z, h: z + 2 }), big = (n, x, y, z, rot, s) => { a(n, x, y, z, rot, s); solid(x, y, z); };
-    big('horse', -66.5, 134.6, PLAIN, .1); person(-65, 135.6, PLAIN, 'mede', -.2); big('horse', -69.6, 135.4, PLAIN, .15); big('camel', -96, 121.6, PLAIN, .05); person(-93.6, 122.6, PLAIN, 'bearer', 0); big('camel', -101, 122, PLAIN, -.05); big('bull', -112, 129.4, PLAIN, .1); person(-109.8, 130.4, PLAIN, 'bearer2', 0); big('ram', -84, 134, PLAIN, .2); big('ram', -85.6, 135, PLAIN, -.1); person(-86.8, 133.4, PLAIN, 'mede', .1);
+    big('horse', -66.5, 134.6, PLAIN, .1); person(-65, 135.6, PLAIN, 'mede', -.2); big('horse', -69.6, 135.4, PLAIN, .15); big('camel', -96, 121.6, PLAIN, .05); person(-93.6, 122.6, PLAIN, 'bearer', 0); big('camel', -101, 122, PLAIN, -.05); big('bull', -112, 129.4, PLAIN, .1); person(-109.8, 130.4, PLAIN, 'bearer2', 0); big('ram', -76, 141, PLAIN, .2); big('ram', -77.6, 142, PLAIN, -.1); person(-78.8, 140.4, PLAIN, 'mede', .1);
     big('horse', 86, 33, 0, 2.8); person(84.4, 34.4, 0, 'mede', 2.6); big('horse', 89.4, 32.2, 0, 2.7); big('ram', 18.6, 71.4, 0, 2.9); big('ram', 20.2, 72.2, 0, 3.1); person(21.8, 72.4, 0, 'mede', 3.0);
     for (const [x, y, r] of [[-190, 166, 0], [-193, 168, 1], [-189, 170, 2.2], [-196, 164, 4], [-199, 170, .4], [-186, 176, 5]]) big('ram', x, y, at(x, y), r, .92);
     for (const [x, y, r] of [[26.2, -70, .4], [26.9, -71.2, .9], [25.4, -71.6, 2.4], [27.6, -69.2, 5.1]]) a('duck', x, y, FLOOR + .23, r); for (let i = 0; i < 14; i++) a('duck', 50 + rnd() * 22, -297 + rnd() * 13, PLAIN + .27, rnd() * 6);

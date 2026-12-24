@@ -1,10 +1,11 @@
-"""The recorded voices of Persepolis: python3 tools/places/persepolis/voices.py <models> [hall] [crowd]
+"""The recorded voices of Persepolis: python3 tools/places/persepolis/voices.py <models> [hall] [darius] [xerxes] [crowd]
 
 <models> holds the Piper voices ganji, amir and ganji_adabi (fa_IR, trained on CC0 recordings), each unpacked in a
 folder of its name: github.com/k2-fsa/sherpa-onnx, release tts-models. With sherpa-onnx-whisper-small in it too, the
 clearest take of each phrase of the reading is picked by machine. Needs numpy, scipy, soundfile, onnxruntime, ffmpeg.
 
 hall   Darius on the tablets found in the Apadana (DPh), read by one voice
+darius, xerxes  what is carved in their palaces (DPa and XPe)
 crowd  a busy court: the syllables of the inscriptions, shuffled, so that it sounds like the language but says nothing
 """
 import difflib
@@ -14,6 +15,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 
 import numpy as np
 import onnxruntime as ort
@@ -21,7 +23,7 @@ import soundfile as sf
 from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'places', 'persepolis')
-RATE, MODELS, open_voices = 22050, sys.argv[1], {}
+RATE, MODELS, open_voices, takes = 22050, sys.argv[1], {}, {}
 
 # DPh in phonetic script, after de Vaan and Lubotsky 2011. Stress is our guess. Then plain letters, and the pause after it.
 HALL = [('θˈɑːti dˌɑːrajawˈaʊʃ xʃˈɑːjaθija.', 'thati darayawaush khshayathiya', .7),
@@ -34,6 +36,19 @@ HALL = [('θˈɑːti dˌɑːrajawˈaʊʃ xʃˈɑːjaθija.', 'thati darayawaush 
         ('hˈaja maθˈiʃta, baɡˈɑːnɑːm.', 'haya mathishta baganam', .9),
         ('mˈɑːm ˌahurɑmazdˈɑː pˈɑːtu.', 'mam ahuramazda patu', .4),
         ('utɑːmˈaj, wˈiθam.', 'utamai witham', .5)]
+# DPa, over the king on the doorways of the Palace of Darius, and XPe, from the Palace of Xerxes: whole texts
+DARIUS = [('dˌɑːrajawˈaʊʃ,', 'darayawaush', .45),
+          ('xʃˈɑːjaθija wˈazrɑka,', 'khshayathiya wazraka', .4),
+          ('xʃˈɑːjaθija xʃˌɑːjaθijˈɑːnɑːm,', 'khshayathiya khshayathiyanam', .4),
+          ('xʃˈɑːjaθija dahjˈuːnɑːm,', 'khshayathiya dahyunam', .5),
+          ('wiʃtˈɑːspahjɑː pˈusa,', 'wishtaspahya pusa', .35),
+          ('haxˈɑːmaniʃija,', 'hakhamanishiya', .8),
+          ('hˈaja imˈam tˈasaram akˈunaʊʃ.', 'haya imam tasaram akunaush', .5)]
+XERXES = [('xʃajˈɑːrʃɑː,', 'khshayarsha', .45),
+          ('xʃˈɑːjaθija wˈazrɑka,', 'khshayathiya wazraka', .4),
+          ('xʃˈɑːjaθija xʃˌɑːjaθijˈɑːnɑːm,', 'khshayathiya khshayathiyanam', .5),
+          ('dˌɑːrajawahˈaʊʃ xʃˈɑːjaθijahjɑː pˈusa,', 'darayawahaush khshayathiyahya pusa', .4),
+          ('haxˈɑːmaniʃija.', 'hakhamanishiya', .5)]
 OPEN = 'ba ɡa wa ka hu ra dɑː ha ja i bu ti ʃi xʃɑː θi ni pu sa pa hjɑː mɑː da rɑː mi kɑː xʃa tɑː ʃɑː ma wi ta nɑː fra θɑː ku'.split()
 SHUT = 'zər maz mɑːm wam jam tim nɑːm wiʃ tɑːs pɑːr mar dah jaʊʃ daj tuʃ xar num ɡɑːm baɪʃ'.split()
 
@@ -67,7 +82,7 @@ def listener():
 
 
 def plain(t):
-    t = re.sub('[^a-z]', '', t.lower())
+    t = re.sub('[^a-z]', '', unicodedata.normalize('NFKD', t).lower())
     for a, b in ('ksh', 'xsh'), ('kh', 'x'), ('ks', 'x'), ('th', 't'), ('sh', 's'), ('ch', 's'), ('w', 'v'), ('y', 'i'), ('j', 'i'), ('q', 'k'), ('c', 'k'), ('h', ''):
         t = t.replace(a, b)
     return t
@@ -88,19 +103,32 @@ def save(name, a, rate):
     print(name, round(len(a) / RATE, 1), 's', os.path.getsize(to), 'bytes')
 
 
-def hall():
+def reading(lines, name, ring=.9, wet=.3):
     hear, out = listener(), []
-    for sounds, letters, pause in HALL:
-        best = None
-        for slow, noise in ((1.35, .4), (1.2, .35), (1.45, .25), (1.35, .6), (1.5, .5), (1.4, .3), (1.6, .35), (1.3, .75)) if hear else ((1.35, .4),):
+    for sounds, letters, pause in lines:
+        best = takes.get(sounds)  # a phrase that two texts share keeps its best take
+        for slow, noise in () if best else ((1.35, .4), (1.2, .35), (1.45, .25), (1.35, .6), (1.5, .5), (1.4, .3), (1.6, .35), (1.3, .75)) if hear else ((1.35, .4),):
             a = say('ganji', sounds, slow, noise, .5)
             got = hear(a) if hear else ''
             fit = difflib.SequenceMatcher(None, plain(letters), plain(got)).ratio()
             if best is None or fit > best[0]:
                 best = fit, a, got
         print(round(best[0], 2), letters, '|', best[2])
+        takes[sounds] = best
         out += [best[1], np.zeros(int(RATE * pause))]
-    save('voice-hall.mp3', room(np.concatenate(out), .9, .3, 3), '40k')
+    save(name, room(np.concatenate(out), ring, wet, 3), '40k')
+
+
+def hall():
+    reading(HALL, 'voice-hall.mp3')
+
+
+def darius():
+    reading(DARIUS, 'voice-darius.mp3', .7, .24)
+
+
+def xerxes():
+    reading(XERXES, 'voice-xerxes.mp3', .8, .27)
 
 
 def crowd(seconds=30, people=34):
@@ -138,5 +166,5 @@ def crowd(seconds=30, people=34):
 
 
 if __name__ == '__main__':
-    for job in sys.argv[2:] or ['hall', 'crowd']:
-        {'hall': hall, 'crowd': crowd}[job]()
+    for job in sys.argv[2:] or ['hall', 'darius', 'xerxes', 'crowd']:
+        {'hall': hall, 'darius': darius, 'xerxes': xerxes, 'crowd': crowd}[job]()

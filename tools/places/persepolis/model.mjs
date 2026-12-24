@@ -9,8 +9,9 @@ import { gardens, materials as garden } from './garden.mjs';
 export const materials = {
   ground: { colour: 'cfcfd2', surface: 'steppe', rough: .98 }, court: { colour: 'c6c5c5', surface: 'earth', rough: .95, bump: .5 }, terrace: { colour: 'c3c8cc', surface: 'masonry', rough: .86 }, rock: { colour: 'ffffff', surface: 'rock', rough: .95 },
   limestone: { colour: 'e3e2de', surface: 'limestone', rough: .74 }, ashlar: { colour: 'e3e2de', surface: 'ashlar', rough: .74 }, darkstone: { colour: 'dedbd6', surface: 'polished', rough: .24 }, statue: { colour: 'd6d5d1', surface: 'limestone', rough: .66 },
+  cornice: { colour: 'dedbd6', surface: 'polished', rough: .5, coat: 1 }, leaves: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 2 }, scrolls: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 3 }, shaft: { colour: 'e3e2de', surface: 'limestone', rough: .74, coat: 4 }, bell: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 5 },
   plaster: { colour: 'e8e7e8', surface: 'plaster', rough: .9, bump: .5 }, mudbrick: { colour: 'cfcfd0', surface: 'mudbrick', rough: .97 }, cedar: { colour: 'f0e6dc', surface: 'cedar', rough: .62 },
-  greyfloor: { colour: 'c4cdc0', surface: 'plaster', rough: .42, bump: .22 }, redfloor: { colour: 'b0463a', surface: 'plaster', rough: .36, bump: .22 }, whitefloor: { colour: 'fffaf0', surface: 'plaster', rough: .45, bump: .25 },
+  greyfloor: { colour: 'e6ece2', surface: 'plaster', rough: .30, bump: .10 }, redfloor: { colour: 'b0463a', surface: 'plaster', rough: .36, bump: .22 }, whitefloor: { colour: 'fffaf0', surface: 'plaster', rough: .45, bump: .25 },
   relief: { colour: 'd9d3c8', surface: 'limestone', rough: .66, picture: 'carved' }, darkrelief: { colour: 'b9b6b0', surface: 'polished', rough: .34, picture: 'carved' }, glaze: { colour: 'ffffff', surface: 'polished', rough: .16, picture: 'flat' }, painted: { colour: 'ffffff', surface: 'plaster', rough: .7, picture: 'flat' }, textile: { colour: 'ffffff', surface: 'cloth', rough: .95, picture: 'flat' }, bronze: { colour: 'ffffff', surface: 'polished', rough: .34, metal: .85, picture: 'flat' },
   flame: { colour: 'ffb060', surface: 'polished', rough: 1, glow: 3 },
   gold: { colour: 'e0ad4c', surface: 'polished', rough: .28, metal: .95 }, ash: { colour: '4a4340', surface: 'earth', rough: 1 }, charcoal: { colour: '2a2523', surface: 'cedar', rough: 1 }, person: { colour: 'ffffff', surface: 'cloth', rough: .9 },
@@ -97,24 +98,32 @@ export function build(S, place) {
   // Lying picture (ceilings, carpets): dir -1 is seen from below.
   function spread(el, mat, name, x0, x1, y0, y1, z, size, dir = -1) { const nx = Math.max(1, Math.round((x1 - x0) / size)), ny = Math.max(1, Math.round((y1 - y0) / size)), g = S.mesh(el, mat); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const a = lerp(x0, x1, i / nx), b = lerp(x0, x1, (i + 1) / nx), c = lerp(y0, y1, j / ny), d = lerp(y0, y1, (j + 1) / ny); dir < 0 ? g.card([a, d, z], [b, d, z], [b, c, z], [a, c, z], sheet[name].uv) : g.card([a, c, z], [b, c, z], [b, d, z], [a, d, z], sheet[name].uv); } }
 
+  // Numbers for the painter in render.mjs: u counts the leaves, v runs from the foot of a leaf (0) to its tip (1).
+  const uvs = (nu, nv, n, at = v => v, first = 0) => { const t = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) t.push(first + i / nu * n, at(j / nv)); return t; };
+
   // ---------- stone door and window frames ----------
   // Three receding bands, a round moulding, and a hollow cornice with rows of upright leaves (Schmidt, figs. 27, 56, 62).
   function frameShape(w, h, d, j, kind, ch) {
     const g = new Geo(), k = [[1, .1], [.66, .05], [.33, 0]], y = d / 2;
     for (const [f, o] of k) { const a = w / 2 + j * (f - 1 / 3), b = w / 2 + j * f; g.box(a, b, -y - o, y + o, 0, h + j * f); g.box(-b, -a, -y - o, y + o, 0, h + j * f); g.box(-a, a, -y - o, y + o, h + j * (f - 1 / 3), h + j * f); }
     const top = h + j, W = w / 2 + j, n = Math.max(6, Math.round(W * 2 / (ch * .2)));
-    for (const s of [-1, 1]) {
-      g.bar([[-W, s * (y + .06), top + .09], [W, s * (y + .06), top + .09]], .1, 8);
-      const c = new Geo().sheet(n * 6, 10, (u, v) => { const lf = Math.abs(Math.sin(u * n * Math.PI)), tip = Math.max(0, 1 - ((v * 3) % 1) * 1.3) * (v > .02 ? 1 : 0), out = .02 + ch * .42 * (1 - Math.cos(v * Math.PI / 2)) + .035 * ch * lf ** .5 + .03 * ch * tip * lf; return [(u * 2 - 1) * W, -(y + out), top + .18 + v * ch]; });
-      s < 0 ? g.add(c) : g.add(c, { rot: Math.PI });
-    }
-    const e = ch * .44; g.box(-W - .02, W + .02, -y - e, y + e, top + .18 + ch, top + .18 + ch * 1.22); g.box(-W, W, -y, y, top, top + .18 + ch);
+    for (const s of [-1, 1]) g.bar([[-W, s * (y + .06), top + .09], [W, s * (y + .06), top + .09]], .1, 8);
+    const e = ch * .44; g.box(-W - .02, W + .02, -y - e, y + e, top + .18 + ch, top + .18 + ch * 1.22); g.box(-W, W, -y, y, top, top + .18 + ch); void n;
     if (kind !== 'door') { g.box(-W, W, -y - .1, y + .1, -.22, 0); } if (kind === 'niche') g.box(-w / 2, w / 2, -.12, .12, 0, h); return g;
   }
-  const frameFar = (w, h, d, j, kind, ch) => { const g = new Geo(), y = d / 2 + .05, W = w / 2 + j; g.box(w / 2, W, -y, y, 0, h + j).box(-W, -w / 2, -y, y, 0, h + j).box(-w / 2, w / 2, -y, y, h, h + j).box(-W, W, -y - ch * .2, y + ch * .2, h + j, h + j + ch * 1.25); if (kind === 'niche') g.box(-w / 2, w / 2, -.12, .12, 0, h); return g; };
+  function corniceShape(w, h, d, j, kind, ch, fine = true) {
+    const g = new Geo(), y = d / 2, top = h + j, W = w / 2 + j, n = Math.max(6, Math.round(W * 2 / (ch * .2))), nu = fine ? n * 6 : 2, nv = fine ? 10 : 3; g.t = [];
+    for (const s of [-1, 1]) {
+      const c = new Geo().sheet(nu, nv, (u, v) => { const lf = Math.abs(Math.sin(u * n * Math.PI)), tip = Math.max(0, 1 - ((v * 3) % 1) * 1.3) * (v > .02 ? 1 : 0), out = .02 + ch * .42 * (1 - Math.cos(v * Math.PI / 2)) + .035 * ch * lf ** .5 + .03 * ch * tip * lf; return [(u * 2 - 1) * W, -(y + out), top + .18 + v * ch]; }); c.t = uvs(nu, nv, n);
+      s < 0 ? g.add(c) : g.add(c, { rot: Math.PI });
+    }
+    return g;
+  }
+  const frameFar = (w, h, d, j, kind, ch) => { const g = new Geo(), y = d / 2 + .05, W = w / 2 + j; g.box(w / 2, W, -y, y, 0, h + j).box(-W, -w / 2, -y, y, 0, h + j).box(-w / 2, w / 2, -y, y, h, h + j).box(-W, W, -y, y, h + j, h + j + ch * 1.22); if (kind === 'niche') g.box(-w / 2, w / 2, -.12, .12, 0, h); return g; };
   function frame(el, axis, at, c, z, { w, h, d, j = .4, sill = 0, kind = 'door', ch = null, mat = 'darkstone' }) {
     if (!S.has(el)) return; const C = ch ?? clamp(w * .42, .3, 1.4), a = [w, h, d, j, kind, C], [x, y] = axis === 'x' ? [at, c] : [c, at];
     S.put(el, mat, 'frame' + a.join('_'), () => frameShape(...a), { x, y, z: z + sill, rot: axis === 'x' ? 0 : Math.PI / 2 }, () => frameFar(...a), 45);
+    S.put(el, 'cornice', 'cornice' + a.join('_'), () => corniceShape(...a), { x, y, z: z + sill, rot: axis === 'x' ? 0 : Math.PI / 2 }, () => corniceShape(...a, false), 45);
     if (burned && sill) S.mesh(el, mat).box(...(axis === 'x' ? [at - w / 2 - j, at + w / 2 + j, c - d / 2, c + d / 2] : [c - d / 2, c + d / 2, at - w / 2 - j, at + w / 2 + j]), z, z + sill - .2); // the stones the window stood on
     const R = (u0, u1) => axis === 'x' ? [at + u0, at + u1, c - d / 2, c + d / 2] : [c - d / 2, c + d / 2, at + u0, at + u1]; S.solid(...R(-w / 2 - j, -w / 2), z, z + 3); S.solid(...R(w / 2, w / 2 + j), z, z + 3); if (sill || kind === 'niche') S.solid(...(axis === 'x' ? [at - w / 2, at + w / 2, c - (sill ? d / 2 : .12), c + (sill ? d / 2 : .12)] : [c - (sill ? d / 2 : .12), c + (sill ? d / 2 : .12), at - w / 2, at + w / 2]), z, z + 3);
   }
@@ -129,24 +138,26 @@ export function build(S, place) {
   const shaft = (r0, r1, h) => () => { const g = new Geo(), n = FLUTES * 4, k = g.p.length; for (let j = 0; j <= 1; j++) for (let i = 0; i <= n; i++) { const f = (i % 4) / 4, a = i / n * Math.PI * 2, r = (j ? r1 : r0) * (1 - .034 * Math.sin(f * Math.PI)), t = a + Math.cos(f * Math.PI) * -.62 * (i % 4 ? 1 : 0); g.vert(Math.cos(a) * r, Math.sin(a) * r, j * h, Math.cos(t), Math.sin(t), 0); } for (let i = 0; i < n; i++) g.i.push(i, i + 1, i + n + 2, i, i + n + 2, i + n + 1); return g; };
   const round = (prof, seg, wave = null) => () => { const g = new Geo(), n = prof.length - 1; return g.sheet(seg, n, (u, v) => { const [r, z] = prof[Math.round(v * n)], a = u * Math.PI * 2, k = r * (wave ? 1 + wave(a, v) : 1); return [Math.cos(a) * k, Math.sin(a) * k, z]; }, true); };
   const petals = (n, d) => (a, v) => d * Math.abs(Math.sin(a * n / 2)) ** .6 * Math.sin(Math.min(1, v * 1.15) * Math.PI);
-  const bell = (R, h) => { const p = [[.965, 0], [1, .03], [.995, .1], [.965, .2], [.915, .32], [.845, .45], [.765, .58], [.7, .68], [.68, .73], [.735, .755], [.765, .8], [.77, .85], [.735, .905], [.685, .925], [.68, 1]].map(([r, z]) => [r * R, z * h]); return [round(p, 80, (a, v) => v < .55 ? petals(20, .035)(a, v / .55) : 0), round(p.filter((_, i) => i % 2 === 0), 16)]; };
+  const numbered = (make, seg, n, at) => () => { const g = make(); g.t = uvs(seg, g.p.length / 3 / (seg + 1) - 1, n, at); return g; };
+  const bell = (R, h) => { const p = [[.965, 0], [1, .03], [.995, .1], [.965, .2], [.915, .32], [.845, .45], [.765, .58], [.7, .68], [.68, .73], [.735, .755], [.765, .8], [.77, .85], [.735, .905], [.685, .925], [.68, 1]].map(([r, z]) => [r * R, z * h]); const q = p.filter((_, i) => i % 2 === 0), hi = l => v => l[Math.round(v * (l.length - 1))][1] / h; return [numbered(round(p, 80, (a, v) => v < .55 ? petals(20, .035)(a, v / .55) : 0), 80, 20, hi(p)), numbered(round(q, 16), 16, 20, hi(q))]; };
   const plinth = (R, h) => [() => new Geo().box(-R, R, -R, R, 0, h * .42).box(-R * .82, R * .82, -R * .82, R * .82, h * .42, h * .78).add(round([[R * .7, h * .78], [R * .76, h * .82], [R * .78, h * .89], [R * .76, h * .96], [R * .68, h]], 40)()), () => new Geo().box(-R, R, -R, R, 0, h * .42).box(-R * .82, R * .82, -R * .82, R * .82, h * .42, h * .9)];
   // Hanging leaves, rising leaves, then the tall fluted block with double scrolls on its four sides.
-  const palmShape = (r, a, b) => () => { const g = round([[r * .98, 0], [r * 1.42, .03 * a], [r * 1.5, .14 * a], [r * 1.42, .34 * a], [r * 1.24, .6 * a], [r * 1.06, .85 * a], [r * .98, a]], 96, (t, v) => v < .8 ? .05 * Math.abs(Math.sin(t * 8)) ** .5 : 0)(); return g.add(round([[r * .92, 0], [r * .95, .1 * b], [r * 1.02, .35 * b], [r * 1.12, .62 * b], [r * 1.3, .86 * b], [r * 1.42, .97 * b], [r * 1.36, b], [r * .7, b]], 96, (t, v) => .045 * Math.abs(Math.sin(t * 8)) ** .5 * v)(), { z: a }); };
-  const palmFar = (r, a, b) => round([[r * .98, 0], [r * 1.48, .1 * a], [r, a], [r * .95, a + .2 * b], [r * 1.42, a + b], [r * .7, a + b]], 14);
+  const palmShape = (r, a, b) => () => { const g = numbered(round([[r * .98, 0], [r * 1.42, .03 * a], [r * 1.5, .14 * a], [r * 1.42, .34 * a], [r * 1.24, .6 * a], [r * 1.06, .85 * a], [r * .98, a]], 96, (t, v) => v < .8 ? .05 * Math.abs(Math.sin(t * 8)) ** .5 : 0), 96, 16, v => [1, .97, .86, .66, .4, .15, 0][Math.round(v * 6)])(); return g.add(numbered(round([[r * .92, 0], [r * .95, .1 * b], [r * 1.02, .35 * b], [r * 1.12, .62 * b], [r * 1.3, .86 * b], [r * 1.42, .97 * b], [r * 1.36, b], [r * .7, b]], 96, (t, v) => .045 * Math.abs(Math.sin(t * 8)) ** .5 * v), 96, 16, v => 2 + [0, .1, .35, .62, .86, .97, 1, 1][Math.round(v * 7)])(), { z: a }); };
+  const palmFar = (r, a, b) => numbered(round([[r * .98, 0], [r * 1.48, .1 * a], [r, a], [r * .95, a + .01 * b], [r * 1.42, a + b], [r * .7, a + b]], 16), 16, 16, v => [1, .9, 0, 2, 3, 3][Math.round(v * 5)]);
+  const plainly = (g, u) => { g.t = Array.from({ length: g.p.length / 3 * 2 }, (_, i) => i % 2 ? 0 : u); return g; };
   const scrolls = (r, h) => () => {
-    const g = new Geo(), k = r * .78; g.sheet(96, 1, (u, v) => { const a = u * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), q = k / Math.max(Math.abs(c), Math.abs(s)) * (.97 + .03 * Math.abs(Math.sin(a * 16))); return [c * Math.min(q, k * 1.18), s * Math.min(q, k * 1.18), v * h]; }, true);
-    const one = new Geo(); for (const z of [.17, .83]) for (const y of [-1, 1]) { const R = h * .135, cy = y * R * 1.04, cz = z * h, dir = z < .5 ? -1 : 1, path = []; for (let i = 0; i <= 34; i++) { const t = i / 34, a = (Math.PI / 2 + t * Math.PI * 4.2) * dir * y, q = R * (.93 - .72 * t); path.push([k + .34 * r + .05 * r * t, cy + Math.cos(a) * q * -1, cz + Math.sin(a) * q * -1]); } one.bar(path, path.map((_, i) => r * (.085 - .035 * i / 34)), 6); const disc = new Geo().lathe([[.0001, 0], [R, 0], [R, .34 * r + r * .3], [.0001, .34 * r + r * .3]], 20), at = one.p.length / 3; for (let i = 0; i < disc.p.length; i += 3) { const X = disc.p[i], Y = -disc.p[i + 2], Z = disc.p[i + 1], nx = disc.n[i], ny = -disc.n[i + 2], nz = disc.n[i + 1]; one.vert(Z + k - r * .3, X + cy, Y + cz, nz, nx, ny); } one.i.push(...disc.i.map(v => v + at)); }
-    for (let i = 0; i < 4; i++) g.add(one, { rot: i * Math.PI / 2 }); return g.box(-k * 1.08, k * 1.08, -k * 1.08, k * 1.08, h * .985, h);
+    const g = new Geo(), k = r * .78; g.sheet(96, 1, (u, v) => { const a = u * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), q = k / Math.max(Math.abs(c), Math.abs(s)) * (.97 + .03 * Math.abs(Math.sin(a * 16))); return [c * Math.min(q, k * 1.18), s * Math.min(q, k * 1.18), v * h]; }, true); g.t = uvs(96, 1, 32);
+    const one = new Geo(); one.t = []; for (const z of [.17, .83]) for (const y of [-1, 1]) { const R = h * .135, cy = y * R * 1.04, cz = z * h, dir = z < .5 ? -1 : 1, path = []; for (let i = 0; i <= 34; i++) { const t = i / 34, a = (Math.PI / 2 + t * Math.PI * 4.2) * dir * y, q = R * (.93 - .72 * t); path.push([k + .34 * r + .05 * r * t, cy + Math.cos(a) * q * -1, cz + Math.sin(a) * q * -1]); } one.bar(path, path.map((_, i) => r * (.085 - .035 * i / 34)), 6); one.t.push(...uvs(6, 34, 0, v => v, 40)); const disc = new Geo().lathe([[.0001, 0], [R, 0], [R, .34 * r + r * .3], [.0001, .34 * r + r * .3]], 20), at = one.p.length / 3; for (let i = 0; i < disc.p.length; i += 3) { const X = disc.p[i], Y = -disc.p[i + 2], Z = disc.p[i + 1], nx = disc.n[i], ny = -disc.n[i + 2], nz = disc.n[i + 1]; one.vert(Z + k - r * .3, X + cy, Y + cz, nz, nx, ny); one.t.push(Math.abs(nz) > .5 ? 60 + X / R : 50 + (Z / (.34 * r + r * .3)) * 5, Math.abs(nz) > .5 ? Y / R : 0); } one.i.push(...disc.i.map(v => v + at)); }
+    for (let i = 0; i < 4; i++) g.add(one, { rot: i * Math.PI / 2 }); const at = g.p.length / 3; g.box(-k * 1.08, k * 1.08, -k * 1.08, k * 1.08, h * .985, h); for (let i = at; i < g.p.length / 3; i++) g.t.push(40, 0); return g;
   };
-  const scrollsFar = (r, h) => () => new Geo().box(-r * .8, r * .8, -r * .8, r * .8, 0, h).box(-r * 1.15, r * 1.15, -h * .25, h * .25, h * .04, h * .3).box(-h * .25, h * .25, -r * 1.15, r * 1.15, h * .04, h * .3).box(-r * 1.15, r * 1.15, -h * .25, h * .25, h * .7, h * .96).box(-h * .25, h * .25, -r * 1.15, r * 1.15, h * .7, h * .96);
+  const scrollsFar = (r, h) => () => plainly(new Geo().box(-r * .8, r * .8, -r * .8, r * .8, 0, h).box(-r * 1.15, r * 1.15, -h * .25, h * .25, h * .04, h * .3).box(-h * .25, h * .25, -r * 1.15, r * 1.15, h * .04, h * .3).box(-r * 1.15, r * 1.15, -h * .25, h * .25, h * .7, h * .96).box(-h * .25, h * .25, -r * 1.15, r * 1.15, h * .7, h * .96), 70);
   // o: total height H, lower diameter d, base height b, base kind, leaves [hanging, rising], scroll block v, animal a and its height ah
   function column(o, x, y, z, show = 'whole') {
-    const { H, d, b, el, capEl = el, mat = 'limestone', bmat = 'limestone', leaves = null, v = 0, ah = 0 } = o, k = [H, d, b, o.base].join('_'), r = d / 2, r1 = r * .87, over = ah + v + (leaves ? leaves[0] + leaves[1] : 0), sh = H - b - over;
+    const rich = !['unfinished-gate'].includes(o.el), { H, d, b, el, capEl = el, mat = rich ? 'shaft' : 'limestone', bmat = rich && o.base === 'bell' ? 'bell' : 'limestone', leaves = null, v = 0, ah = 0 } = o, k = [H, d, b, o.base].join('_'), r = d / 2, r1 = r * .87, over = ah + v + (leaves ? leaves[0] + leaves[1] : 0), sh = H - b - over;
     const [bn, bf] = o.base === 'bell' ? bell(d * .73, b) : plinth(d * .76, b); S.put(el, bmat, 'base' + k, bn, { x, y, z }, bf, 40); if (show === 'base') { S.put(el, 'limestone', `lid${d}`, () => new Geo().cap(Array.from({ length: 24 }, (_, i) => [Math.cos(i / 12 * Math.PI) * d * .54, Math.sin(i / 12 * Math.PI) * d * .54]), 0), { x, y, z: z + b - .004 }); S.post(x, y, .72 * d, z, z + b); return; }
     const part = typeof show === 'number' ? show : 1; S.post(x, y, .62 * d, z, z + H); if (sh > 0) S.put(el, mat, `shaft${k}${part}`, shaft(r * .98, lerp(r * .98, r1, part), sh * part), { x, y, z: z + b }, round([[r * .97, 0], [lerp(r, r1, part) * .97, sh * part]], 16), 55); if (part < 1) S.put(el, mat, `cut${k}`, () => new Geo().cap(Array.from({ length: 24 }, (_, i) => [Math.cos(i / 12 * Math.PI) * r * .95, Math.sin(i / 12 * Math.PI) * r * .95]), 0), { x, y, z: z + b + sh * part });
     if (show !== 'whole' || !S.has(capEl)) return; let q = z + b + sh; const rot = o.turn ? Math.PI / 2 : 0;
-    if (leaves) { S.put(capEl, mat, 'palm' + k, palmShape(r1, ...leaves), { x, y, z: q }, palmFar(r1, ...leaves), 45); q += leaves[0] + leaves[1]; } if (v) { S.put(capEl, mat, 'scroll' + k, scrolls(r1 * 1.02, v), { x, y, z: q, rot }, scrollsFar(r1 * 1.02, v), 45); q += v; }
+    if (leaves) { S.put(capEl, 'leaves', 'palm' + k, palmShape(r1, ...leaves), { x, y, z: q }, palmFar(r1, ...leaves), 45); q += leaves[0] + leaves[1]; } if (v) { S.put(capEl, 'scrolls', 'scroll' + k, scrolls(r1 * 1.02, v), { x, y, z: q, rot }, scrollsFar(r1 * 1.02, v), 45); q += v; }
     if (ah) S.statue(capEl, 'statue', 'cap_' + o.a, { x, y, z: q, rot, s: ah / 2.05 }, 45);
   }
   // Wooden column in painted plaster (Treasury, porches of the smaller palaces).
@@ -327,13 +338,14 @@ export function build(S, place) {
     const gifts = ['cypress', 'usher', 'bowls', 'cloth', 'vase', 'horse', 'rings', 'cypress', 'usher2', 'vase', 'bare', 'bull', 'bowls', 'cypress', 'usher', 'rings', 'cloth', 'camel', 'vase', 'cypress', 'usher2', 'bare', 'bowls', 'ram', 'cloth', 'cypress', 'usher', 'vase', 'rings', 'chariot', 'horse', 'bare'], court = ['persian', 'susian', 'persian', 'susian', 'persian', 'mede'], lords = ['lord', 'lord2', 'lord', 'lord2', 'cypress', 'lord2', 'lord'], H = .965;
     S.reading = null;
     for (const s of [-1, 1]) {
-      const a = B + .0, b = L - run, u0 = s > 0 ? a : -b, u1 = s > 0 ? b : -a, gift = side === 'n' ? s > 0 : s < 0; bands(f1, u0, u1, .04); let k = s > 0 ? 3 : 0;
+      const a = B + .0, b = L - run - 2.4, u0 = s > 0 ? a : -b, u1 = s > 0 ? b : -a, gift = side === 'n' ? s > 0 : s < 0; bands(f1, u0, u1, .04); let k = s > 0 ? 3 : 0;
       for (let i = 0; i < 3; i++) k = row(fig, f1, u0, u1, .2 + i * H, .88, gift ? gifts : i === 0 ? court : i === 1 ? lords : [...court, ...lords], s > 0, k); bands(f1, u0, u1, .2 + 3 * H);
+      if (s > 0 === (side === 'n')) for (const [n, zz] of [['xpb_foot', .2], ['xpb_top', 1.63]]) panel(fig, 'relief', n, f1, s > 0 ? b + .06 : -b - 2.34, zz, 1); // Xerxes' text; the other panels for writing stayed empty, or hold versions we have no signs for
       const tri = (at, i0, i1) => { const cut = slope(i0, i1), P = (n, u, w = {}) => panel(fig, 'relief', n, at, u, .2, 1, { roof: cut, ...w }); bands(at, s > 0 ? i0 : -i1, s > 0 ? i1 : -i0, .04); const lb = sheet.lionbull.m[0] * .9, near = i0 + .04; panel(fig, 'relief', 'lionbull', at, s > 0 ? near : -near - lb, .2, .9, { roof: cut, flip: s > 0 }); for (let i = 0, u = near + lb; u < i1 - .5; i++) { const w = i % 2 ? sheet.palm.m[0] : .5; P(i % 2 ? 'palm' : 'field', s > 0 ? u : -u - w, i % 2 ? {} : { w, h: 2.5 }); u += w; } };
       tri(f1, L - run, L); tri(f2, B - run, B);
     }
-    const m = B - run, w = .64, sc = .93; bands(f2, -m, m, .04); bands(f2, -m, m, 2.28); panel(fig, 'relief', 'disk', f2, -m, 2.42, 1, { w: 2 * m, h: .82 }); const mid = m - 3 * w * 1 - .02;
-    for (let i = 0; i < 3; i++) { panel(fig, 'relief', ['tall_mede', 'tall_persian', 'tall_mede'][i], f2, -m + i * w, .19, sc, { w }); panel(fig, 'relief', ['tall_shield', 'tall_mede', 'tall_shield'][i], f2, m - (i + 1) * w, .19, sc, { w, flip: true }); } panel(fig, 'relief', 'inscription', f2, -mid, .19, 1, { w: 2 * mid, h: 2.05 });
+    const m = B - run, w = .64, sc = .93; bands(f2, -m, m, .04); bands(f2, -m, m, 2.28); panel(fig, 'relief', 'disk', f2, -m, 2.42, 1, { w: 2 * m, h: .82 });
+    for (let i = 0; i < 3; i++) { panel(fig, 'relief', ['tall_mede', 'tall_persian', 'tall_mede'][i], f2, -m + i * w, .19, sc, { w }); panel(fig, 'relief', ['tall_shield', 'tall_mede', 'tall_shield'][i], f2, m - (i + 1) * w, .19, sc, { w, flip: true }); }
   }
 
   // Palace of Darius
@@ -464,7 +476,7 @@ g.box(x0 + 8.4, x1 - 8.4, W, y0, FLOOR - .1, z); S.floor(x0 + 6.5, x1 - 6.5, W, 
       const path = [[-5.5, 118, .03], [-5.5, 105, 0], [-7, 96, 0], [-11, 84, 0], [-14, 74, 0], [-14.2, 68, 0], [-12.6, 65.2, 0], [-8.1, 64.5, .02], [3.2, 64.5, FLOOR], [4.6, 63.4, FLOOR], [4.6, 59, FLOOR], [2, 54, FLOOR], [-2.1, 46, FLOOR], [-2.1, 34, FLOOR + .03], [-2.1, 8, FLOOR + .03], [-4.4, 3.2, FLOOR + .03], [-8, 1.75, FLOOR + .03], [-29, 1.75, FLOOR + .03]];
       const long = path.slice(1).reduce((d, p, i) => d + Math.hypot(...p.map((v, k) => v - path[i][k])), 0), room = { horse: 3, bull: 3, ram: 1.25 }, gangs = [['mede', 'bearer3', 'bearer', 'horse', 'bearer2', 'bearer'], ['guard', 'bearer2', 'bearer3', 'bearer', 'ram', 'ram', 'bearer2'], ['mede', 'bearer', 'bearer2', 'bull', 'bearer3', 'bearer'], ['guard2', 'bearer3', 'bearer2', 'bearer', 'horse', 'bearer'], ['mede', 'bearer2', 'bearer', 'bearer3', 'bearer2'], ['guard', 'bearer', 'bearer3', 'ram', 'ram', 'bearer2'], ['mede', 'bearer3', 'bearer2', 'bull', 'bearer'], ['guard2', 'bearer', 'bearer3', 'bearer2', 'bearer']];
       const need = gangs.flat().reduce((d, n) => d + (room[n] || 1.45), 0), gap = (long - need) / gangs.length, who = []; let d = 0; for (const gang of gangs) { for (const n of gang) { const w = room[n] || 1.45; who.push([n, +(d + w / 2).toFixed(2), +(n === 'ram' ? 0 : (rnd() - .5) * .3).toFixed(2)]); d += w; } d += gap; }
-      S.troupes.push({ speed: .82, who, path });
+      S.troupes.push({ speed: .82, who, path, stable: +path.slice(1, 13).reduce((d, p, i) => d + Math.hypot(...p.map((v, k) => v - path[i][k])), 0).toFixed(1) });
     }
   }
 }

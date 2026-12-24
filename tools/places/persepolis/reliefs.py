@@ -326,25 +326,50 @@ def winged_disk(P, x, y, w, h, ring=True):
         P.oval(x, y + .12 * h, .215 * h, .215 * h, BLUE, -.014, rim=.03 * h).oval(x, y + .12 * h, .13 * h, .13 * h, GOLD, .014)
 
 
-def cuneiform(P, rows, seed=3, back=(74, 118, 150), ink=GOLD):
-    rng = np.random.default_rng(seed)
-    P.c[:] = back
-    hh = P.h / rows
-    for r in range(rows):
-        P.groove([(0, r * hh), (P.w, r * hh)], .003, .003, smooth=False)
-        x, y = .03, r * hh + hh * .5
-        while x < P.w - .05:
-            for _ in range(rng.integers(2, 6)):
-                t, u, v = rng.integers(0, 3), x + rng.uniform(0, hh * .5), y + rng.uniform(-.26, .26) * hh
-                L = hh * rng.uniform(.3, .6)
-                if t == 0:
-                    q = [(u, v + hh * .09, 1), (u, v - hh * .09, 1), (u + L, v, 1)]
-                elif t == 1:
-                    q = [(u - hh * .09, y + L * .6, 1), (u + hh * .09, y + L * .6, 1), (u, y - L * .6, 1)]
-                else:
-                    q = [(u, v, 1), (u + hh * .2, v + hh * .22, 1), (u + hh * .1, v, 1), (u + hh * .2, v - hh * .22, 1)]
-                P.part(q, ink, -.008, hh * .06, smooth=False, base=0)
-            x += hh * rng.uniform(.75, 1.1)
+# Xerxes' text on the stairs of the Apadana (XPb), sign by sign. One sign to a syllable; ':' is the wedge between words.
+# The words follow Livius and Schmidt; they are spelled out by the usual rules of the script, and the lines break where ours are full.
+XPB = """b-g : v-z-r-k : a-u-r-m-z-d-a : h-y : i-m-a-m : b-u-mi-i-m : a-d-a : h-y : a-v-m : a-s-m-a-n-m : a-d-a : h-y : m-r-t-i-y-m : a-d-a :
+h-y : š-i-y-a-t-i-m : a-d-a : m-r-t-i-y-h-y-a : h-y : x-š-y-a-r-š-a-m : x-š-a-y-θ-i-y-m : a-ku-u-n-u-š : a-i-v-m : p-ru-u-v-n-a-m :
+x-š-a-y-θ-i-y-m : a-i-v-m : p-ru-u-v-n-a-m : f-r-m-a-t-a-r-m : a-d-m : x-š-y-a-r-š-a : x-š-a-y-θ-i-y : v-z-r-k : x-š-a-y-θ-i-y :
+x-š-a-y-θ-i-y-a-n-a-m : x-š-a-y-θ-i-y : d-h-y-u-n-a-m : p-ru-u-v : z-n-a-n-a-m : x-š-a-y-θ-i-y : a-h-y-a-y-a : b-u-mi-i-y-a :
+v-z-r-k-a-y-a : du-u-r-i-y : a-p-i-y : d-a-r-y-v-h-u-š : x-š-a-y-θ-i-y-h-y-a : p-u-ç : h-x-a-m-n-i-š-i-y : θ-a-t-i-y : x-š-y-a-r-š-a :
+x-š-a-y-θ-i-y : v-z-r-k : t-y : m-n-a : k-r-t-m : i-d-a : u-t-a : t-y-m-i-y : a-p-t-r-m : k-r-t-m : a-v : vi-i-s-m : v-š-n-a :
+a-u-r-m-z-d-a-h : a-ku-u-n-v-m : m-a-m : a-u-r-m-z-d-a : p-a-tu-u-v : h-d-a : b-g-i-b-i-š : u-t-a-m-i-y : x-š-ç-m : u-t-a : t-y-m-i-y : k-r-t-m"""
+SIGNS = {k: chr(0x103A0 + i) for i, k in enumerate('a i u k ku g gu x c j ji t tu d di du θ p b f n nu m mi mu y v vi r ru l s z š ç h'.split())} | {':': chr(0x103D0)}
+
+
+def inscription(rows=28, w=2.28, h=1.43, px=296):
+    """The carved text as two panels, upper and lower half: wedges cut into the stone and filled with blue."""
+    from PIL import ImageFont
+    text = [SIGNS[q] for word in XPB.replace('\n', ' ').split(' : ') for q in [*word.split('-'), ':']][:-1]
+    A, B = Panel(w, h, px, BARE), Panel(w, h, px, BARE)
+    high, wide = A.n[0] * 2, A.n[1]
+    side, step = int(.035 * A.k), high / (rows + .6)
+    font = ImageFont.truetype(os.path.join(HERE, 'old-persian.ttf'), int(step * .92))  # Noto Sans Old Persian, SIL Open Font License 1.1
+    size = [font.getlength(q) for q in text]
+    room, total = wide - 2 * side, sum(size)
+    im = Image.new('L', (wide, high))
+    d = ImageDraw.Draw(im)
+    i = 0
+    for r in range(rows):  # equal lines, each stretched to the full width
+        line, goal = [], total * (r + 1) / rows
+        while i < len(text) and (sum(size[:i]) + size[i] / 2 <= goal or r == rows - 1):
+            line.append(i)
+            i += 1
+        gap, x = (room - sum(size[j] for j in line)) / max(1, len(line) - 1), side
+        for j in line:
+            d.text((x, step * (r + .8)), text[j], 255, font, anchor='lm')
+            x += size[j] + gap
+    cut = np.asarray(im, np.float32) / 255
+    for P, part in ((A, cut[:high // 2]), (B, cut[high // 2:])):
+        P.z -= .006 * nd.gaussian_filter(part, 1.2)
+        P.c += (np.array((38, 74, 140), np.float32) - P.c) * np.clip(part * 1.3, 0, 1)[..., None]
+        for r in range(rows + 1):
+            y = int(step * (r + .3)) - (high // 2 if P is B else 0)
+            if 0 <= y < P.n[0] - 2:
+                P.z[y:y + 2] -= .003
+    print('XPb:', len(text), 'signs')
+    return A, B
 
 
 # ---------- the sheet ----------
@@ -391,9 +416,7 @@ def make():
     for i in range(8):
         rosette(P, .09 + i * .18, .09, .074)
     T['rosettes'] = P
-    P = Panel(2.0, 2.5, 200)
-    cuneiform(P, 22)
-    T['inscription'] = P
+    T['xpb_top'], T['xpb_foot'] = inscription()
     P = stamp(Panel(2.0, 2.9, 300, BARE), 'king', .92, .03, 1.27, yaw=0, deep=.05, edge=.014, reach=.09)
     for y, c in ((2.62, RED), (2.76, GOLD)):
         P.at(0, 0).part([(0, y, 1), (2, y, 1), (2, y + .1, 1), (0, y + .1, 1)], c, .03, .02, smooth=False)

@@ -94,8 +94,16 @@ phases and sources from it, so a correction shows in both.
   says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
   `inside` (`[x0, x1, y0, y1]`: heard only within that room, from the start each time the visitor steps in) and `text`, shown
   while the visitor is near. `at` may be a list of points; the nearest counts. A file is fetched the first time the visitor comes within its reach.
-- `music` (optional): one quiet piece under everything, as `{"file", "element", "volume", "phases"}`. It loops wherever the
-  visitor stands, and drops while a voice speaks in a room. Its record says what is known of the music and that ours is invented.
+- `music` (optional): a quiet piece under everything, as `{"file", "element", "volume", "phases", "where"}`, or a list of them.
+  `where` may be `indoors` or `outdoors`; one gives way to the other at the door. It loops, and drops while a voice speaks in a
+  room. Its record says what is known of the music and that ours is invented. Under a roof the wind, leaves, animals and the
+  crowd fall silent; footsteps, flames and the ring of the hall stay.
+- `finds` (optional): marks in the scene that open a card. Each has `name`, `at` (x, y, z in plan metres), `face` (the way the
+  mark looks, so that it is not seen through its wall), `reach` in metres, `phases`, `text` and `sources`. A museum piece has
+  `museum`: what it is, its date, holder, number, credit line, rights, page and picture. Use only pictures the museum gives away
+  free. If the picture does not load, the card links to the museum. A text to read has `kind: "text"` and `lines`, pairs of the
+  original and its translation.
+- A phase with `bare: true` shows the carvings without paint.
 - `stories`: videos about a phase, as `{"phase": "complete", "url": "..."}`. The start card then
   offers **Watch the story**. Link to a phase from a story with the permanent address.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
@@ -123,8 +131,11 @@ the exact position. Where buildings stand is labelled once for the whole place, 
   photographs by a specialist would improve them.
 - Colour of the carvings: Schmidt (p. 82) left the background open; Ebbinghaus and others (2024) read Egyptian blue on
   the Apadana and the Palace of Darius, and no paint on the background of the doors of the Hundred Column Hall. We
-  follow that. Other reconstructions, such as the Getty's *Persepolis Reimagined*, also paint the columns; we found no
-  statement for that in what we read, so ours stay plain.
+  follow that. Blue paint is also known on a stone bull of the Hundred Column Hall. For columns, capitals, horns and cornices
+  we found no statement in what we read. They are painted here as a guess, their cards say so, and the menu can turn all paint off.
+- The text on the stairs of the Apadana (XPb) is the real one, in the signs of Noto Sans Old Persian (SIL Open Font License),
+  spelled out by the usual rules of the script. The breaks between lines are ours. A scholar should check the spelling.
+- The garden before the stairway is our own idea. Nothing has been dug up there.
 - The heads of the gate's bulls are lost. Ours follow the bull heads that survive on capitals and at other doors.
 - The hour is our choice: a summer evening, about a quarter to six, with the sun placed by the site's latitude. The
   carvings give no hour.

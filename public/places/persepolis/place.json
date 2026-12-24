@@ -274,13 +274,13 @@
    "text": "The terrace as it stood about 450 BCE, when the Hundred Column Hall was finished.",
    "start": {
     "at": [
-     -112,
-     132
+     -149,
+     125.5
     ],
     "look": [
-     -52,
-     116,
-     -3
+     -40,
+     125.5,
+     1
     ]
    },
    "sources": [
@@ -311,7 +311,8 @@
    "sources": [
     "iranica",
     "livius"
-   ]
+   ],
+   "bare": true
   }
  ],
  "evidence_kinds": {
@@ -532,6 +533,44 @@
     "building": "standing",
     "complete": "standing",
     "burned": "standing"
+   }
+  },
+  {
+   "id": "garden-avenue",
+   "building": "site",
+   "name": "Garden before the stairway",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: nothing has been dug up here. The ground in front of the terrace seems to have been left free of buildings.",
+   "what": "A long lotus pool in the middle of the avenue, stone water channels, lawns, flowers and shade trees, on the way to the great stairway.",
+   "assumed": [
+    "That there was a garden here at all, and its whole plan.",
+    "The channels and basins, taken from Pasargadae. The long pool is our own idea.",
+    "Every tree and flower, and that it is early summer."
+   ],
+   "sources": [
+    {
+     "id": "garrison2017",
+     "says": "Nothing seems to have been built in the first 100 m west of the terrace; parks and gardens stretched out beyond (p. 26)."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "Schmidt wrote of \"the gardens which undoubtedly existed at all feasible spots on the Terrace and in the vicinity\" (p. 42)."
+    },
+    {
+     "id": "met-pasargadae",
+     "says": "Measured model for the water: limestone channels 25 cm wide with a square basin every 13 to 14 m."
+    },
+    {
+     "id": "pollen2020",
+     "says": "Pomegranate, plane and cypress pollen in the Achaemenid period."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
    }
   },
   {
@@ -867,7 +906,8 @@
    "what": "Stone doorways guarded by colossal bulls on the west and winged man-headed bulls on the east.",
    "assumed": [
     "The guardians are modelled anew after the descriptions and measurements. They are not scans of the originals.",
-    "Their heads are lost. Face, horns and crown are a reconstruction after other sculptures of the site."
+    "Their heads are lost. Face, horns and crown are a reconstruction after other sculptures of the site.",
+    "The paint. Blue paint is known on a stone bull of the Hundred Column Hall, not on these. Where it lay, and the red and gold, are our guess. The menu can show bare stone instead."
    ],
    "sources": [
     {
@@ -894,7 +934,8 @@
    "label": "confirmed",
    "what": "Four fluted columns on bell-shaped bases, with double-bull capitals.",
    "assumed": [
-    "How many stood right after the fire. Three are shown."
+    "How many stood right after the fire. Three are shown.",
+    "The paint. We found no report of colour on these stone columns. Red shafts are a guess, after the plastered wooden columns of the Treasury, painted red, white and blue. The menu can show bare stone instead."
    ],
    "sources": [
     {
@@ -1080,11 +1121,12 @@
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "Illustration: the arrangement follows the excavation report, the figures are our own.",
-   "what": "Guards, nobles, and peoples of the empire bringing gifts, with a lion attacking a bull in each corner.",
+   "what": "Guards, nobles, and peoples of the empire bringing gifts, with a lion attacking a bull in each corner. On two panels stand the words of Xerxes, in Old Persian signs.",
    "assumed": [
     "Every figure is made anew by us in the manner of the carvings: people and animals are shaped in 3D and pressed into a low relief. None is a copy or a scan of a real one.",
     "The order of the delegations and the number of figures. The originals are far richer.",
-    "Most of the colours. Blue, red and gold are attested, their exact places mostly not. Schmidt left the colour of the background open; the later study reads it as Egyptian blue."
+    "Most of the colours. Blue, red and gold are attested, their exact places mostly not. Schmidt left the colour of the background open; the later study reads it as Egyptian blue.",
+    "The text is the real one (XPb), spelled out sign by sign by the usual rules of the script and set in our own lines. The blue in the signs is a guess."
    ],
    "sources": [
     {
@@ -1094,6 +1136,10 @@
     {
      "id": "ebbinghaus2024",
      "says": "The background of the sculptures was painted with Egyptian blue."
+    },
+    {
+     "id": "livius-xpb",
+     "says": "The Old Persian text of XPb and its place on the northern and eastern stairs."
     }
    ],
    "readings": [
@@ -1192,7 +1238,8 @@
    "what": "72 stone columns: 36 in the hall and 12 in each of three porticoes.",
    "assumed": [
     "Which columns were up in 500 BCE.",
-    "The burned view keeps 13, the number that stands now. More stood then."
+    "The burned view keeps 13, the number that stands now. More stood then.",
+    "The paint. We found no report of colour on these stone columns. Red shafts are a guess, after the plastered wooden columns of the Treasury, painted red, white and blue. The menu can show bare stone instead."
    ],
    "sources": [
     {
@@ -1221,7 +1268,8 @@
    "why": "Rebuilt from the evidence below. Its exact form is not certain.",
    "what": "Double bulls in the hall and the north and west porticoes, horned lions on the east.",
    "assumed": [
-    "The animals are modelled anew after the measurements and are not scans."
+    "The animals are modelled anew after the measurements and are not scans.",
+    "The paint. Every colour on the capitals is our guess, after the blue found on a stone bull and the red, blue and green found on carvings of the site. The menu can show bare stone instead."
    ],
    "sources": [
     {
@@ -1586,7 +1634,8 @@
    "what": "Stone frames carved with the enthroned king and with a hero fighting monsters, and two colossal bulls at the porch.",
    "assumed": [
     "The door carvings are our own work, shaped in 3D and pressed into relief. The bulls are modelled anew.",
-    "The background is left as bare stone: we read of no paint found on it."
+    "The ground behind the door carvings is left as bare stone: we read of no paint found on it.",
+    "The paint. Where the blue lay on the bulls, and the red and gold, are our guess. The menu can show bare stone instead."
    ],
    "sources": [
     {
@@ -1596,6 +1645,10 @@
     {
      "id": "isac-hundred",
      "says": "Eight stone doorways carved with reliefs, and two colossal stone bulls flanking the northern portico."
+    },
+    {
+     "id": "ebbinghaus2024",
+     "says": "The bull beside the northern portico still keeps extensive traces of blue paint."
     }
    ],
    "readings": [
@@ -1633,7 +1686,8 @@
    "why": "Heights from 13 m to nearly 14 m are given. The model follows Schmidt.",
    "what": "Ten rows of ten columns, with sixteen more in the north portico.",
    "assumed": [
-    "Which shafts still stood after the fire."
+    "Which shafts still stood after the fire.",
+    "The paint. We found no report of colour on these stone columns. Red shafts are a guess, after the plastered wooden columns of the Treasury, painted red, white and blue. The menu can show bare stone instead."
    ],
    "sources": [
     {
@@ -1662,7 +1716,8 @@
    "why": "Rebuilt from the evidence below. Its exact form is not certain.",
    "what": "Double bulls inside and man-headed bulls in the portico.",
    "assumed": [
-    "The animals are modelled anew and are not scans."
+    "The animals are modelled anew and are not scans.",
+    "The paint. Every colour on the capitals is our guess, after the blue found on a stone bull and the red, blue and green found on carvings of the site. The menu can show bare stone instead."
    ],
    "sources": [
     {
@@ -2150,6 +2205,70 @@
    }
   },
   {
+   "id": "voice-darius",
+   "building": "tachara",
+   "name": "Voice in the Palace of Darius",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The words are carved in this palace. How they sounded is worked out by scholars, and some sounds are still uncertain.",
+   "what": "With the sound on, a voice reads the inscription DPa inside this hall, in Old Persian. In English: \"Darius, the great king, king of kings, king of countries, Hystaspes' son, an Achaemenid, built this palace.\"",
+   "assumed": [
+    "A computer speaks here, with a free voice made from recordings of a modern Farsi speaker. No person recorded these words.",
+    "Which syllable carried the stress. The script does not show it, so that is our guess.",
+    "The sound written ç. We say it as a kind of s.",
+    "That anyone read the text aloud here."
+   ],
+   "sources": [
+    {
+     "id": "livius-dpa",
+     "says": "The Old Persian text, with a translation. It stands above carved figures of the king and his attendants."
+    },
+    {
+     "id": "devaan2011",
+     "says": "What sound each sign most likely stood for, and which sounds are uncertain."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "voice-xerxes",
+   "building": "hadish",
+   "name": "Voice in the Palace of Xerxes",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The words are carved in this palace. How they sounded is worked out by scholars, and some sounds are still uncertain.",
+   "what": "With the sound on, a voice reads the inscription XPe inside this hall, in Old Persian. In English: \"Xerxes, the great king, king of kings, son of king Darius, the Achaemenid.\"",
+   "assumed": [
+    "A computer speaks here, with a free voice made from recordings of a modern Farsi speaker. No person recorded these words.",
+    "Which syllable carried the stress. The script does not show it, so that is our guess.",
+    "The sound written ç. We say it as a kind of s.",
+    "That anyone read the text aloud here."
+   ],
+   "sources": [
+    {
+     "id": "livius-xpe",
+     "says": "The Old Persian text from the Palace of Xerxes, with a translation."
+    },
+    {
+     "id": "devaan2011",
+     "says": "What sound each sign most likely stood for, and which sounds are uncertain."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
    "id": "voice-court",
    "building": "apadana",
    "name": "Voices of the crowd",
@@ -2175,6 +2294,33 @@
     {
      "id": "iranica-fortification",
      "says": "Languages of the tablets found at Persepolis."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "music",
+   "building": "site",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: no tune, scale or notation of the Achaemenids has come down to us.",
+   "what": "With the sound on, soft music lies under the sounds of the court: harps, a pipe and a quiet drum. Inside the palaces a single harp plays the same melody.",
+   "assumed": [
+    "The whole piece. We composed the melody, and a computer plays every instrument.",
+    "The scale. It is Shur, a mode of classical Persian music that is much younger than Persepolis. We chose it because it sounds Persian to us today.",
+    "The instruments. Harps and double pipes are shown in older Elamite court scenes. No source we opened describes the instruments of Persepolis itself, and the drum is a guess.",
+    "That music was heard in this court."
+   ],
+   "sources": [
+    {
+     "id": "iranica-music",
+     "says": "Harps led the court ensembles of the Elamites, with double pipes and, on one bowl, a lute and a lyre. They probably shared a single melody. Greek authors tell of many singing women at the Persian court. There is little contemporary information on Achaemenid music."
     }
    ],
    "phases": {
@@ -2223,6 +2369,10 @@
     "charbonnier-qanat",
     "polybius"
    ]
+  },
+  {
+   "name": "The Elamite and Babylonian versions of the text on the east stairway",
+   "why": "We have no signs for them that we could check, so that panel is left empty. Three panels of the two stairways were never written on."
   }
  ],
  "marks": [
@@ -2643,6 +2793,7 @@
   }
  ],
  "guessed": [
+  "garden-avenue",
   "garden-palace",
   "garden-harem",
   "garden-south",
@@ -2697,6 +2848,48 @@
    ]
   },
   {
+   "file": "voice-darius.mp3",
+   "element": "voice-darius",
+   "at": [
+    -20.8,
+    -77.5
+   ],
+   "inside": [
+    -28.25,
+    -13.35,
+    -84.9,
+    -70
+   ],
+   "reach": 32,
+   "volume": 0.6,
+   "pause": 20,
+   "phases": [
+    "complete"
+   ],
+   "text": "Old Persian, from the doorways of this palace: “Darius, the great king, king of kings, king of countries… built this palace.” A computer voice. The pronunciation is reconstructed."
+  },
+  {
+   "file": "voice-xerxes.mp3",
+   "element": "voice-xerxes",
+   "at": [
+    22.4,
+    -155.5
+   ],
+   "inside": [
+    8.4,
+    36.4,
+    -169,
+    -141.9
+   ],
+   "reach": 32,
+   "volume": 0.6,
+   "pause": 20,
+   "phases": [
+    "complete"
+   ],
+   "text": "Old Persian, from this palace: “Xerxes, the great king, king of kings, son of king Darius, the Achaemenid.” A computer voice. The pronunciation is reconstructed."
+  },
+  {
    "file": "voice-court.mp3",
    "element": "voice-court",
    "at": [
@@ -2717,36 +2910,368 @@
    ]
   }
  ],
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.3,
+   "phases": [
+    "complete"
+   ],
+   "where": "outdoors"
+  },
+  {
+   "file": "music-hall.mp3",
+   "element": "music",
+   "volume": 0.3,
+   "phases": [
+    "complete"
+   ],
+   "where": "indoors"
+  }
+ ],
+ "finds": [
+  {
+   "id": "xpb-north",
+   "kind": "text",
+   "name": "The words of Xerxes",
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "lines": [
+    [
+     "baga vazraka Auramazdā, haya imām būmīm adā, haya avam asmānam adā",
+     "A great god is Ahuramazda, who made this earth, who made the sky above,"
+    ],
+    [
+     "haya martiyam adā, haya šiyātim adā martiyahyā",
+     "who made man, who made happiness for man,"
+    ],
+    [
+     "haya Xšayāršām xšāyaθiyam akunauš, aivam parūnām xšāyaθiyam, aivam parūnām framātāram",
+     "who made Xerxes king, one king over many, one commander over many."
+    ],
+    [
+     "adam Xšayāršā, xšāyaθiya vazraka, xšāyaθiya xšāyaθiyānām, xšāyaθiya dahyūnām paruv zanānām",
+     "I am Xerxes, great king, king of kings, king of lands of many peoples,"
+    ],
+    [
+     "xšāyaθiya ahyāyā būmiyā vazrakāyā dūraiy apiy, Dārayavahauš xšāyaθiyahyā puça, Haxāmanišiya",
+     "king of this great earth, even to far off, son of king Darius, an Achaemenid."
+    ],
+    [
+     "θātiy Xšayāršā xšāyaθiya vazraka: taya manā kartam idā utā tayamaiy apataram kartam, ava visam vašnā Auramazdāha akunavam",
+     "Says Xerxes the great king: what I made here, and what I made farther off, all of it I made by the favour of Ahuramazda."
+    ],
+    [
+     "mām Auramazdā pātuv hadā bagaibiš utāmaiy xšaçam utā tayamaiy kartam",
+     "May Ahuramazda with the gods protect me, and my kingdom, and what I have made."
+    ]
+   ],
+   "text": [
+    "The signs on the wall are the real text. Read them from left to right; the slanting wedge parts one word from the next.",
+    "The English is our own wording, checked against two translations."
+   ],
+   "sources": [
+    {
+     "id": "livius-xpb",
+     "says": "The text, called XPb by scholars, in Old Persian."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "The northern stairway has it on the western panel, the eastern stairway on its southern wing. The panels in the centre were never written on."
+    }
+   ],
+   "at": [
+    -22.8,
+    62.0,
+    1.9
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 24
+  },
+  {
+   "id": "xpb-east",
+   "kind": "text",
+   "name": "The words of Xerxes",
+   "phases": [
+    "complete",
+    "burned"
+   ],
+   "lines": [
+    [
+     "baga vazraka Auramazdā, haya imām būmīm adā, haya avam asmānam adā",
+     "A great god is Ahuramazda, who made this earth, who made the sky above,"
+    ],
+    [
+     "haya martiyam adā, haya šiyātim adā martiyahyā",
+     "who made man, who made happiness for man,"
+    ],
+    [
+     "haya Xšayāršām xšāyaθiyam akunauš, aivam parūnām xšāyaθiyam, aivam parūnām framātāram",
+     "who made Xerxes king, one king over many, one commander over many."
+    ],
+    [
+     "adam Xšayāršā, xšāyaθiya vazraka, xšāyaθiya xšāyaθiyānām, xšāyaθiya dahyūnām paruv zanānām",
+     "I am Xerxes, great king, king of kings, king of lands of many peoples,"
+    ],
+    [
+     "xšāyaθiya ahyāyā būmiyā vazrakāyā dūraiy apiy, Dārayavahauš xšāyaθiyahyā puça, Haxāmanišiya",
+     "king of this great earth, even to far off, son of king Darius, an Achaemenid."
+    ],
+    [
+     "θātiy Xšayāršā xšāyaθiya vazraka: taya manā kartam idā utā tayamaiy apataram kartam, ava visam vašnā Auramazdāha akunavam",
+     "Says Xerxes the great king: what I made here, and what I made farther off, all of it I made by the favour of Ahuramazda."
+    ],
+    [
+     "mām Auramazdā pātuv hadā bagaibiš utāmaiy xšaçam utā tayamaiy kartam",
+     "May Ahuramazda with the gods protect me, and my kingdom, and what I have made."
+    ]
+   ],
+   "text": [
+    "The signs on the wall are the real text. Read them from left to right; the slanting wedge parts one word from the next.",
+    "The English is our own wording, checked against two translations."
+   ],
+   "sources": [
+    {
+     "id": "livius-xpb",
+     "says": "The text, called XPb by scholars, in Old Persian."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "The northern stairway has it on the western panel, the eastern stairway on its southern wing. The panels in the centre were never written on."
+    }
+   ],
+   "at": [
+    67.5,
+    -25.8,
+    1.9
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 24
+  },
+  {
+   "id": "met-guard",
+   "name": "The head of a real guard",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    7.1,
+    67.4,
+    1.7
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 22,
+   "museum": {
+    "what": "Limestone relief",
+    "date": "about 486 to 465 BCE",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "55.121.3",
+    "credit": "Purchase, Joseph Pulitzer Bequest, 1955",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/324433",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/324433/1668703/main-image",
+    "alt": "Carved head of a bearded guard with a quiver on his shoulder"
+   },
+   "text": [
+    "A soldier from the time of Xerxes, with quiver and bow on his shoulder. The tip of the bow is a duck’s head.",
+    "The museum gives Persepolis as the place, not which wall. We show it beside the carved guards here."
+   ],
+   "sources": [
+    {
+     "id": "met-guard",
+     "says": "Title, date, material and what is shown."
+    }
+   ]
+  },
+  {
+   "id": "met-servants",
+   "name": "Real servants on a stair",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -32.6,
+    -97.2,
+    3.9
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 24,
+   "museum": {
+    "what": "Limestone relief",
+    "date": "about 358 to 338 BCE",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "34.158",
+    "credit": "Harris Brisbane Dick Fund, 1934",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/323178",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/323178/713618/main-image",
+    "alt": "Two carved servants climbing steps, one with a covered bowl, one with a wineskin"
+   },
+   "text": [
+    "Two servants climb a stair with food and drink. One is dressed as a Persian, the other as a Mede.",
+    "This piece is about a century younger than the year you are in. The museum thinks it came from the restored Palace of Darius or from another palace on this terrace."
+   ],
+   "sources": [
+    {
+     "id": "met-servants",
+     "says": "Title, date, material, and the two palaces it may come from."
+    }
+   ]
+  },
+  {
+   "id": "met-procession",
+   "name": "A real figure, led by the hand",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -9.9,
+    -97.2,
+    3.9
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 24,
+   "museum": {
+    "what": "Limestone relief",
+    "date": "about 405 to 359 BCE",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "39.133",
+    "credit": "Fletcher Fund, 1939",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/323723",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/323723/1668701/main-image",
+    "alt": "Carved man in a belted tunic and round felt cap, his hand held by the man before him"
+   },
+   "text": [
+    "A man in Median dress, with belted tunic and round felt cap. A Persian leads him by the hand.",
+    "It comes from a stairway on the west side of this palace, which was added after the year you are in."
+   ],
+   "sources": [
+    {
+     "id": "met-procession",
+     "says": "Title, date, material, and the stairway on the west side of the Palace of Darius."
+    }
+   ]
+  },
+  {
+   "id": "met-graffiti",
+   "name": "A sculptor’s secret drawing",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -28.1,
+    -81.6,
+    4.4
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 18,
+   "museum": {
+    "what": "Limestone fragment, 15 cm wide",
+    "date": "about the late 500s BCE",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "45.11.17",
+    "credit": "Rogers Fund, 1945",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/324014",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/324014/1668702/main-image",
+    "alt": "Small stone piece with fine scratched drawings of two bearded men and a lion"
+   },
+   "text": [
+    "Someone scratched two bearded men and a lion into the carving of king Darius, with a point as fine as a needle. The style is like that of Greek painted vases.",
+    "Reddish-purple paint was laid over the drawings, so nobody could see them any more. The paint also shows that these carvings were coloured."
+   ],
+   "sources": [
+    {
+     "id": "met-graffiti",
+     "says": "Found inside the western entrance of the Palace of Darius. The scratches lie under a layer of reddish-purple paint."
+    }
+   ]
+  },
+  {
+   "id": "cma-guard",
+   "name": "A real guard of Xerxes",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -8.1,
+    -114.5,
+    4.3
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 26,
+   "museum": {
+    "what": "Grey limestone relief",
+    "date": "486 to 465 BCE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1943.279",
+    "credit": "Purchase from the J. H. Wade Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://www.clevelandart.org/art/1943.279",
+    "image": "https://openaccess-cdn.clevelandart.org/1943.279/1943.279_web.jpg",
+    "alt": "Carved guard in a long pleated robe, seen from the side"
+   },
+   "text": [
+    "A guard from the palace of Xerxes, probably from its western stairway. The museum adds that it was probably once brightly painted."
+   ],
+   "sources": [
+    {
+     "id": "cma-guard",
+     "says": "Date, material, and the west stairway of the Palace of Xerxes as the probable place."
+    }
+   ]
+  }
+ ],
  "path": {
   "complete": [
    {
-    "title": "Water and gardens",
+    "title": "From the garden",
     "at": [
-     -250,
-     143.2
+     -149,
+     125.5
     ],
     "look": [
-     -100,
-     156,
-     -9
+     -40,
+     125.5,
+     1
     ],
-    "via": [
-     [
-      -173.2,
-      143.4
-     ]
-    ],
-    "text": "Ditches parted this plain into orchards and gardens, and a canal brought water along the foot of the hill. The plots follow a magnetic survey; the plants are our guess.",
+    "via": [],
+    "text": "Visitors came to Persepolis from the plain, through orchards and gardens. Ahead rise the great stairway and the Gate of All Lands. Ditches show that this plain was laid out in plots. This garden, with its pool, is our guess.",
     "elements": [
+     "garden-avenue",
      "garden-plain",
-     "canal",
      "plants"
     ]
    },
    {
     "title": "The great stairway",
     "at": [
-     -88,
+     -90,
      138
     ],
     "look": [
@@ -2754,7 +3279,24 @@
      118,
      -4
     ],
-    "via": [],
+    "via": [
+     [
+      -146,
+      120.3
+     ],
+     [
+      -106,
+      119.4
+     ],
+     [
+      -92,
+      118.7
+     ],
+     [
+      -91,
+      126
+     ]
+    ],
     "text": "Two mirrored flights climb about 12 m from the plain. The steps are only 10 cm high, so a crowd in long robes could climb them slowly.",
     "elements": [
      "grand-stair",
@@ -2822,17 +3364,35 @@
    {
     "title": "The carvings up close",
     "at": [
-     -20,
-     65.5
+     -12,
+     66.2
     ],
     "look": [
-     -25,
+     -16,
      61.9,
      1.5
     ],
     "via": [],
     "lens": 1.4,
     "text": "An usher leads each group, and a cypress parts one group from the next. We carved every figure anew, in colours that traces suggest. A mirrored set on the east stairway lay buried for centuries, so its carving stayed sharp.",
+    "elements": [
+     "apadana-figures"
+    ]
+   },
+   {
+    "title": "The words of Xerxes",
+    "text": "Xerxes had this carved here in Old Persian. It thanks Ahuramazda for earth, sky, man and happiness, and asks for protection. Tap the mark on the wall to read it line by line.",
+    "via": [],
+    "at": [
+     -21.6,
+     66.4
+    ],
+    "look": [
+     -22.8,
+     61.9,
+     1.7
+    ],
+    "lens": 1.3,
     "elements": [
      "apadana-figures"
     ]
@@ -3880,6 +4440,76 @@
    "opened": "yes",
    "cite": "\"Persepolis Administrative Archives\", Encyclopaedia Iranica",
    "url": "https://www.iranicaonline.org/?p=65087"
+  },
+  {
+   "id": "iranica-music",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Bo Lawergren, \"Music History i. Pre-Islamic Iran\", Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/articles/music-history-i",
+   "note": "Read on 2026-12-23 with a web reader that returns summaries and short quotes."
+  },
+  {
+   "id": "livius-dpa",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Livius, \"DPa\", Achaemenid royal inscriptions",
+   "url": "https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/"
+  },
+  {
+   "id": "livius-xpe",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Livius, \"XPe\", Achaemenid royal inscriptions",
+   "url": "https://www.livius.org/sources/content/achaemenid-royal-inscriptions?level=5.2.5"
+  },
+  {
+   "id": "livius-xpb",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Livius, \"XPb\", Achaemenid royal inscriptions",
+   "url": "https://livius.org/sources/content/achaemenid-royal-inscriptions/xpb",
+   "note": "Read on 2026-12-24 with a web reader that returns summaries and short quotes."
+  },
+  {
+   "id": "met-guard",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, \"Head of a Persian guard\", 55.121.3",
+   "url": "https://www.metmuseum.org/art/collection/search/324433",
+   "note": "Read on 2026-12-24 with a web reader that returns summaries and short quotes."
+  },
+  {
+   "id": "met-servants",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, \"Relief: two servants bearing food and drink\", 34.158",
+   "url": "https://www.metmuseum.org/art/collection/search/323178",
+   "note": "Read on 2026-12-24 with a web reader that returns summaries and short quotes."
+  },
+  {
+   "id": "met-procession",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, \"Relief: figure in a procession\", 39.133",
+   "url": "https://www.metmuseum.org/art/collection/search/323723",
+   "note": "Read on 2026-12-24 with a web reader that returns summaries and short quotes."
+  },
+  {
+   "id": "met-graffiti",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, \"Relief fragment with graffiti of two humans and animal heads\", 45.11.17",
+   "url": "https://www.metmuseum.org/art/collection/search/324014",
+   "note": "Read on 2026-12-24 with a web reader that returns summaries and short quotes."
+  },
+  {
+   "id": "cma-guard",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, \"Guardsman in Procession\", 1943.279",
+   "url": "https://www.clevelandart.org/art/1943.279",
+   "note": "Read on 2026-12-24 with a web reader that returns summaries and short quotes."
   }
  ]
 }

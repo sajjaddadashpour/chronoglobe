@@ -10,7 +10,7 @@ export class Sound {
     const room = c.createBuffer(2, c.sampleRate * 2.6, c.sampleRate); for (let k = 0; k < 2; k++) { const d = room.getChannelData(k); let l = 0; for (let i = 0; i < d.length; i++) { const t = i / c.sampleRate, a = .75 - .55 * Math.min(1, t); l += ((R() * 2 - 1) - l) * a; d[i] = l * Math.exp(-t * 2.7) * (t < .012 ? 0 : 1); } }
     this.hall = c.createConvolver(); this.hall.buffer = room; this.wet = c.createGain(); this.wet.gain.value = 0; this.dry.connect(this.hall); this.hall.connect(this.wet); this.wet.connect(this.out);
     const bed = (buffer, type, f, q) => { const s = c.createBufferSource(), k = c.createBiquadFilter(), g = c.createGain(), p = this.pan(); s.buffer = buffer; s.loop = true; s.loopEnd = buffer.end; k.type = type; k.frequency.value = f; k.Q.value = q; g.gain.value = 0; s.connect(k); k.connect(g); g.connect(p); p.connect(this.dry); s.start(0, R() * 3); return { g: g.gain, f: k.frequency, p: p.pan, on: 0 }; };
-    this.low = bed(this.brown, 'lowpass', 320, .4); this.high = bed(this.white, 'bandpass', 620, .8); this.leaf = bed(this.white, 'highpass', 2600, .3); this.pool = bed(this.white, 'bandpass', 1300, .5); this.fire = bed(this.brown, 'lowpass', 520, .5); this.next = { bird: 0, coo: 3, drop: 0, snap: 0, beast: 2, sigh: 0 }; this.feet = new Map(); this.said = new Map(); this.gone = 0;
+    this.low = bed(this.brown, 'lowpass', 320, .4); this.high = bed(this.white, 'bandpass', 620, .8); this.leaf = bed(this.white, 'highpass', 2600, .3); this.pool = bed(this.white, 'bandpass', 1300, .5); this.fire = bed(this.brown, 'lowpass', 520, .5); this.next = { bird: 0, coo: 3, drop: 0, snap: 0, beast: 2, sigh: 0 }; this.feet = new Map(); this.said = new Map(); this.tunes = new Map(); this.gone = 0;
   }
   pan(v = 0) { const p = this.c.createStereoPanner(); p.pan.value = v; return p; }
   set(on) { this.on = on; try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch {} if (on) this.c.resume(); this.out.gain.cancelScheduledValues(this.c.currentTime); this.out.gain.setTargetAtTime(on ? 1.6 : 0, this.c.currentTime, on ? .6 : .12); if (!on) setTimeout(() => this.on || this.c.suspend(), 700); }
@@ -29,10 +29,10 @@ export class Sound {
     for (const [hz, g] of mouth) { const m = c.createBiquadFilter(), v = c.createGain(); m.type = 'bandpass'; m.frequency.value = hz * size; m.Q.value = 5; v.gain.value = g * 4; shake.connect(m).connect(v).connect(out); }
     out.connect(p).connect(this.dry); for (const q of [o, n, wob]) { q.start(); q.stop(end); }
   }
-  // music under everything, the same wherever the visitor stands, and softer while a clear voice speaks
-  play(m, quiet) {
-    let a = this.tune; if (!a) { if (!m) return; const g = this.c.createGain(); g.gain.value = 0; g.connect(this.out); a = this.tune = { g }; fetch(m.file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => this.c.decodeAudioData(b)).then(b => { const s = this.c.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g); s.start(); }).catch(() => {}); }
-    a.g.gain.setTargetAtTime(m ? (m.volume ?? .1) * (quiet ? .25 : 1) : 0, this.c.currentTime, 1.2);
+  // music under everything, softer while a clear voice speaks. A piece may belong indoors or outdoors only; one gives way to the other at the door
+  play(m, share, quiet) {
+    let a = this.tunes.get(m.file); if (!a) { if (share < .02) return; const g = this.c.createGain(); g.gain.value = 0; g.connect(this.out); this.tunes.set(m.file, a = { g }); fetch(m.file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => this.c.decodeAudioData(b)).then(b => { const s = this.c.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g); s.start(); }).catch(() => {}); }
+    a.g.gain.setTargetAtTime((m.volume ?? .1) * share * (quiet ? .25 : 1), this.c.currentTime, 1.2);
   }
   // a recorded voice, fetched the first time the visitor comes within its reach and then repeated after a pause
   speak(v, dt, side) {
@@ -41,19 +41,20 @@ export class Sound {
     if (v.inside) { if (v.d) { a.wait = 1; if (a.now && (a.left = (a.left || 0) + dt) > 1.5) { a.now.stop(); a.now = null; } } else a.left = 0; } // it begins afresh each time the visitor steps in
     if (a.clip && a.wait < 0 && v.d < v.reach) { a.wait = a.clip.duration + (v.pause ?? 12); const s = a.now = this.c.createBufferSource(); s.buffer = a.clip; s.connect(a.g); s.start(); }
   }
-  // now: { dt, time, open (0 indoors to 1), yaw, x, y, walked (metres), stone, water, trees, flame: [distance, bearing], beasts: [{ kind, d, bearing }], walkers: [{ d, bearing, beat, hoof }], voices: [{ file, d, bearing, reach, volume, pause, inside }], music: { file, volume } }
+  // now: { dt, time, open (0 indoors to 1), yaw, x, y, walked (metres), stone, water, trees, flame: [distance, bearing], beasts: [{ kind, d, bearing }], walkers: [{ d, bearing, beat, hoof }], voices: [{ file, d, bearing, reach, volume, pause, inside }], music: [{ file, volume, on, where }] }
   update(now) {
     if (!this.on) return; const t = this.c.currentTime, to = (p, v, s = .4) => p.setTargetAtTime(v, t, s), side = a => Math.sin(a - now.yaw) * .8, gust = .5 + .32 * Math.sin(now.time * .19) + .22 * Math.sin(now.time * .47 + 1), out = now.open, n = this.next;
-    if ((n.sigh -= now.dt) < 0) { n.sigh = 1.2 + R() * 2.4; const v = near(now.trees[0], 34) * out * (.25 + gust); to(this.leaf.g, .12 * v * (.35 + R()), .7); to(this.leaf.f, 1900 + 1700 * R(), .9); to(this.leaf.p, side(now.trees[1])); } // the leaves stir in breaths of wind
-    to(this.low.g, .10 + .26 * out * gust); to(this.high.g, .005 + .06 * out * gust * gust); to(this.high.f, 480 + 420 * gust); to(this.wet.gain, .55 * (1 - out) ** 1.5); to(this.pool.g, .05 * near(now.water[0], 22)); to(this.pool.p, side(now.water[1])); to(this.fire.g, .5 * near(now.flame[0], 12)); to(this.fire.p, side(now.flame[1]));
-    const wet = near(now.water[0], 18), hot = near(now.flame[0], 11), leafy = near(now.trees[0], 60), shut = .25 + .75 * out; for (const k in n) if (k !== 'sigh') n[k] -= now.dt;
-    if (n.drop < 0) { n.drop = .03 + R() * .09; const f = 380 + 900 * R(); if (wet > .02) this.tone(.05 * wet * R(), side(now.water[1]) + R() * .3 - .15, f, f * (1.3 + R() * .5), 0, .03 + R() * .04); }
+    const wet = near(now.water[0], 18), hot = near(now.flame[0], 11), leafy = near(now.trees[0], 60), roof = Math.min(1, Math.max(0, (out - .10) / .40)), shut = roof * roof * (3 - 2 * roof); // under a roof the wind, the leaves, the animals and the crowd fall silent; steps, flames and the ring of the hall stay
+    if ((n.sigh -= now.dt) < 0) { n.sigh = 1.2 + R() * 2.4; const v = near(now.trees[0], 34) * shut * (.25 + gust); to(this.leaf.g, .12 * v * (.35 + R()), .7); to(this.leaf.f, 1900 + 1700 * R(), .9); to(this.leaf.p, side(now.trees[1])); } // the leaves stir in breaths of wind
+    to(this.low.g, .012 + .35 * shut * (.3 + .7 * gust)); to(this.high.g, .06 * shut * gust * gust); to(this.high.f, 480 + 420 * gust); to(this.wet.gain, .55 * (1 - out) ** 1.5); to(this.pool.g, .05 * near(now.water[0], 22) * shut); to(this.pool.p, side(now.water[1])); to(this.fire.g, .5 * near(now.flame[0], 12)); to(this.fire.p, side(now.flame[1]));
+    for (const k in n) if (k !== 'sigh') n[k] -= now.dt;
+    if (n.drop < 0) { n.drop = .03 + R() * .09; const f = 380 + 900 * R(); if (wet * shut > .02) this.tone(.05 * wet * shut * R(), side(now.water[1]) + R() * .3 - .15, f, f * (1.3 + R() * .5), 0, .03 + R() * .04); }
     if (n.snap < 0) { n.snap = R() < .3 ? .03 : .12 + R() * .5; if (hot > .02) this.tap(.22 * hot * R(), side(now.flame[1]), 'highpass', 1400 + 2200 * R(), .8, .012 + R() * .02); }
-    if (n.bird < 0) { n.bird = (1.4 + R() * 6) / (.4 + 1.6 * leafy); const v = (.016 + .034 * leafy) * out * (.4 + R()), p = R() * 1.6 - .8, f = 2900 + 1900 * R(), k = 2 + Math.floor(R() * 5), g = .09 + R() * .07, up = R() < .5; for (let i = 0; i < k; i++) this.tone(v, p, f * (up ? .82 : 1.16), f * (up ? 1.12 : .86), i * g + R() * .02, .045 + R() * .03); }
-    if (n.coo < 0) { n.coo = 7 + R() * 16; const v = .030 * out * (.5 + .7 * R()), p = R() * 1.4 - .7, f = 440 + 70 * R(); [[0, .16, 1], [.26, .16, 1.1], [.5, .34, 1.02], [.92, .2, .94], [1.18, .2, .9]].forEach(([a, l, k]) => this.tone(v, p, f * k, f * k * .95, a, l)); }
+    if (n.bird < 0) { n.bird = (1.4 + R() * 6) / (.4 + 1.6 * leafy); const v = (.016 + .034 * leafy) * shut * (.4 + R()), p = R() * 1.6 - .8, f = 2900 + 1900 * R(), k = 2 + Math.floor(R() * 5), g = .09 + R() * .07, up = R() < .5; for (let i = 0; i < k; i++) this.tone(v, p, f * (up ? .82 : 1.16), f * (up ? 1.12 : .86), i * g + R() * .02, .045 + R() * .03); }
+    if (n.coo < 0) { n.coo = 7 + R() * 16; const v = .030 * shut * (.5 + .7 * R()), p = R() * 1.4 - .7, f = 440 + 70 * R(); [[0, .16, 1], [.26, .16, 1.1], [.5, .34, 1.02], [.92, .2, .94], [1.18, .2, .9]].forEach(([a, l, k]) => this.tone(v, p, f * k, f * k * .95, a, l)); }
     if (n.beast < 0) { const l = now.beasts.filter(b => b.d < 48), b = l[Math.floor(R() * l.length)]; n.beast = b ? (2.5 + R() * 8) / Math.min(2, .6 + l.length * .2) : .5; if (b) this.cry(b.kind, { camel: .34, horse: .16, ram: .13, bull: .34, duck: .07 }[b.kind] * near(b.d, 52) * shut, side(b.bearing)); }
     for (const v of now.voices || []) this.speak(v.inside ? v : { ...v, volume: (v.volume ?? .5) * shut }, now.dt, side);
-    this.play(now.music, (now.voices || []).some(v => v.inside && !v.d));
+    for (const m of now.music) this.play(m, !m.on ? 0 : m.where === 'indoors' ? 1 - shut : m.where === 'outdoors' ? shut : 1, (now.voices || []).some(v => v.inside && !v.d));
     this.gone += now.walked; if (this.gone > .74) { this.gone = 0; this.step(.16, R() * .2 - .1, now.stone); }
     for (const w of now.walkers) { const b = Math.floor(w.beat), old = this.feet.get(w.id); this.feet.set(w.id, b); if (old === undefined || old === b) continue; const v = near(w.d, 26); if (w.hoof) this.tap(.26 * v, side(w.bearing), 'bandpass', 780 + 420 * R(), 2.4, .05); else this.step(.09 * v, side(w.bearing), now.stone); }
   }

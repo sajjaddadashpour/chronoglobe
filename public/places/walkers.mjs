@@ -1,5 +1,5 @@
 // People and animals that walk along a line, drawn over the finished view so that they can move while all else rests.
-// A place lists them in its building code: S.troupes.push({ path: [[x, y, z], …], speed, who: [[shape, metres behind the first, metres aside], …] }).
+// A place lists them in its building code: S.troupes.push({ path: [[x, y, z], …], speed, who: [[shape, metres behind the first, metres aside], …], stable }). Animals leave the line at `stable` metres: they do not come into the halls.
 // The legs move in the vertex shader (GAIT): no moving figures have to be loaded.
 import * as THREE from 'three';
 
@@ -35,17 +35,17 @@ export class Walkers {
   place(t, s) { let i = 1; while (i < t.at.length - 1 && t.at[i] < s) i++; const a = t.path[i - 1], b = t.path[i], k = Math.max(0, Math.min(1, (s - t.at[i - 1]) / (t.at[i] - t.at[i - 1] || 1))); return a.map((v, j) => v + (b[j] - v) * k); }
   // The few nearest walkers, for the ear: how far, in which direction, and the count of their steps.
   heard(time, x, y, reach = 26) {
-    const list = []; for (const w of this.all) { const { t } = w, s = (((time + 62) * t.speed - w.behind) % t.length + t.length) % t.length, p = this.place(t, s), d = Math.hypot(p[0] - x, p[1] - y); if (d > reach) continue; const [H, A] = STEP[HOW[w.shape] || 'tunic'], hoof = H !== STEP.tunic[0] && H !== STEP.robe[0]; list.push({ id: w, kind: w.shape, d, bearing: Math.atan2(p[0] - x, p[1] - y), hoof, beat: s / (2 * H * Math.sin(A)) * (hoof ? 2 : 1) + w.own * 2 }); }
+    const list = []; for (const w of this.all) { const { t } = w, s = (((time + 62) * t.speed - w.behind) % t.length + t.length) % t.length, p = this.place(t, s), d = Math.hypot(p[0] - x, p[1] - y); if (d > reach || (STEP[w.shape] && s > (t.stable ?? t.length))) continue; const [H, A] = STEP[HOW[w.shape] || 'tunic'], hoof = H !== STEP.tunic[0] && H !== STEP.robe[0]; list.push({ id: w, kind: w.shape, d, bearing: Math.atan2(p[0] - x, p[1] - y), hoof, beat: s / (2 * H * Math.sin(A)) * (hoof ? 2 : 1) + w.own * 2 }); }
     return list.sort((a, b) => a.d - b.d).slice(0, 7);
   }
   // Where everyone is at this moment. Returns how many can be seen.
   step(time, camera) {
     const f = new THREE.Frustum().setFromProjectionMatrix(this.m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)), ball = new THREE.Sphere(new THREE.Vector3(), 1.6), wide = new THREE.Sphere(new THREE.Vector3(), 5), near = this.view.touch ? 10 : 18; for (const s of this.sets) s.m.count = 0; for (const c of this.casts) c.m.count = 0; this.shown = 0; const M = new THREE.Matrix4(), one = new THREE.Vector3(), at = new THREE.Vector3(), sun = this.view.sky.uSun.value;
-    for (const w of this.all) {
-      const { t } = w, s = (((time + 62) * t.speed - w.behind) % t.length + t.length) % t.length, p = this.place(t, s), a = this.place(t, Math.max(0, s - .7)), b = this.place(t, Math.min(t.length, s + .7)), dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, x = p[0] - dy / d * w.aside, y = p[1] + dx / d * w.aside; at.set(x, p[2], -y); const far = at.distanceTo(camera.position); if (far > 160) continue;
+    for (const w of this.all) { // those who come close step round the visitor, and fade before they would fill the view
+      const { t } = w, s = (((time + 62) * t.speed - w.behind) % t.length + t.length) % t.length, p = this.place(t, s), a = this.place(t, Math.max(0, s - .7)), b = this.place(t, Math.min(t.length, s + .7)), dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, X = p[0] - dy / d * w.aside, Y = p[1] + dx / d * w.aside, ex = X - camera.position.x, ey = Y + camera.position.z, gap = Math.hypot(ex, ey) || .01, big = STEP[w.shape] ? 1.9 : 1.1, level = Math.abs(p[2] + 1.6 - camera.position.y) < 2.2, room = level ? big * Math.exp(-((gap / big) ** 2) * .5) : 0, x = X + ex / gap * room, y = Y + ey / gap * room; at.set(x, p[2], -y); const far = at.distanceTo(camera.position); if (far > 160 || (STEP[w.shape] && s > (t.stable ?? t.length))) continue;
       ball.center.copy(at).y += 1; wide.center.copy(at).addScaledVector(sun, -4); const seen = f.intersectsSphere(ball); if (!seen && !f.intersectsSphere(wide)) continue; this.shown++;
-      const turn = Math.atan2(dy, dx), fade = Math.min(1, s / 1.5, (t.length - s) / 1.5);
-      for (const q of [seen && this.sets.find(q => q.name === w.shape && q.far === far > near), far < 90 && this.casts.find(c => c.name === w.shape)]) { if (!q) continue; const set = q.shape ? q : this.sets.find(k => k.name === w.shape), i = q.m.count++; M.compose(at, this.q.setFromAxisAngle(this.up, turn), one.setScalar(w.size)).multiply(set.shape); q.m.setMatrixAt(i, M); q.seat.setXYZW(i, x, p[2], -y, turn); q.gait.setXYZW(i, s * Math.PI / (2 * set.H * Math.sin(set.A)) + w.own * 6.283, fade, 0, w.own); }
+      const turn = Math.atan2(dy, dx), fade = Math.min(1, s / 1.5, (t.length - s) / 1.5, STEP[w.shape] ? ((t.stable ?? t.length) - s) / 1.5 : 1, level ? Math.max(0, (gap - big * .35) / (big * .4)) : 1), plain = w.plain = far > near * (w.plain ? .85 : 1);
+      for (const q of [seen && this.sets.find(q => q.name === w.shape && q.far === plain), far < 90 && this.casts.find(c => c.name === w.shape)]) { if (!q) continue; const set = q.shape ? q : this.sets.find(k => k.name === w.shape), i = q.m.count++; M.compose(at, this.q.setFromAxisAngle(this.up, turn), one.setScalar(w.size)).multiply(set.shape); q.m.setMatrixAt(i, M); q.seat.setXYZW(i, x, p[2], -y, turn); q.gait.setXYZW(i, s * Math.PI / (2 * set.H * Math.sin(set.A)) + w.own * 6.283, fade, 0, w.own); }
     }
     for (const q of [...this.sets, ...this.casts]) { q.m.instanceMatrix.needsUpdate = q.seat.needsUpdate = q.gait.needsUpdate = true; q.m.visible = q.m.count > 0; } return this.shown;
   }
