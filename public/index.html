@@ -104,6 +104,8 @@ body.deep-time :is(#ui,#search,#hint,#card,#legend,#status,#top,#intro,#toast,#m
 #earth small{display:block;color:#c0c9d5;font-size:12px}
 #earth input{accent-color:#edc27f;width:100%;margin:14px 0;cursor:pointer}
 #earth #earth-continue{width:100%;margin-top:8px;color:#ffda94}
+#earth #earth-watch{display:block;margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#f1e6d2;color:#221b14;font:600 14px system-ui;text-align:center;text-decoration:none}
+#earth #earth-watch[hidden]{display:none}
 #earth #earth-play{background:#edc27f;color:#151821;min-width:64px}
 #earth :focus-visible{outline:2px solid #ffda94;outline-offset:2px}
 @media(max-width:760px){
@@ -128,6 +130,7 @@ body.deep-time :is(#ui,#search,#hint,#card,#legend,#status,#top,#intro,#toast,#m
   <section aria-live="polite" aria-atomic="true">
     <div id="earth-age"></div><small id="earth-place"></small>
     <h2 id="earth-title"></h2><p id="earth-story"></p>
+    <a id="earth-watch" hidden>▶ Watch this story</a>
     <small><a id="earth-source" target="_blank" rel="noopener noreferrer"></a> · <span id="earth-check"></span></small>
   </section>
   <small id="earth-where"></small>

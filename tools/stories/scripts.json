@@ -1,0 +1,474 @@
+{
+ "earth": {
+  "lead": 2.4,
+  "tail": 4.5,
+  "lines": [
+   {
+    "id": "old",
+    "text": "How old is the Earth?",
+    "pause": 1.5
+   },
+   {
+    "id": "just",
+    "text": "You can't just ask the Earth.",
+    "pause": 1.0
+   },
+   {
+    "id": "melt",
+    "text": "Its first rocks are gone.",
+    "pause": 0.7
+   },
+   {
+    "id": "made",
+    "text": "They were melted, buried, and made into new ones.",
+    "pause": 1.4
+   },
+   {
+    "id": "acasta",
+    "text": "The oldest rocks we have found, in the north of Canada, formed about 4 billion years ago.",
+    "pause": 0.7,
+    "say": "The oldest rocks we have found, in the north of Canada, formed about four billion years ago."
+   },
+   {
+    "id": "older",
+    "text": "So the Earth must be older still.",
+    "pause": 1.7
+   },
+   {
+    "id": "kelvin",
+    "text": "In the 1860s, the physicist Lord Kelvin pictured the Earth as a ball of melted rock, slowly cooling.",
+    "pause": 0.8,
+    "say": "In the eighteen sixties, the physicist Lord Kelvin pictured the Earth as a ball of melted rock, slowly cooling."
+   },
+   {
+    "id": "cool",
+    "text": "He gave it 400 million years, at most.",
+    "pause": 0.9,
+    "say": "He gave it four hundred million years, at most."
+   },
+   {
+    "id": "young",
+    "text": "It was far too young.",
+    "pause": 1.8
+   },
+   {
+    "id": "sky",
+    "text": "In the 1950s, Clair Patterson tried something else. He asked rocks that fell from the sky.",
+    "pause": 1.0,
+    "say": "In the nineteen fifties, Clare Patterson tried something else. He asked rocks that fell from the sky."
+   },
+   {
+    "id": "left",
+    "text": "Many of them are leftovers, from the time when the planets formed. Date them, and you date the Earth.",
+    "pause": 1.9
+   },
+   {
+    "id": "trick",
+    "text": "Inside a rock, there can be a clock. Uranium turns into lead, very slowly.",
+    "pause": 0.7
+   },
+   {
+    "id": "kinds",
+    "text": "And it comes in two kinds, that run at different speeds.",
+    "pause": 1.3
+   },
+   {
+    "id": "fast",
+    "text": "By now, the fast kind is nearly gone. The slow kind is only about half gone.",
+    "pause": 0.8
+   },
+   {
+    "id": "own",
+    "text": "And each one leaves behind its own kind of lead.",
+    "pause": 1.7
+   },
+   {
+    "id": "dust",
+    "text": "But when Patterson went to measure that lead, he found lead everywhere.",
+    "pause": 0.9
+   },
+   {
+    "id": "room",
+    "text": "So he built one of the first clean rooms, to keep the rest of the world out.",
+    "pause": 1.9
+   },
+   {
+    "id": "same",
+    "text": "Now, picture a handful of rocks. All born together, and all starting with the same lead.",
+    "pause": 1.1
+   },
+   {
+    "id": "drift",
+    "text": "The ones with more uranium drift further.",
+    "pause": 0.8
+   },
+   {
+    "id": "line",
+    "text": "But at any moment, they all sit on one straight line.",
+    "pause": 1.1
+   },
+   {
+    "id": "tilt",
+    "text": "And the tilt of that line depends on one thing. How long the clock has been running.",
+    "pause": 2.0
+   },
+   {
+    "id": "iron",
+    "text": "This is where the line begins, with a meteorite that struck Arizona, about 50,000 years ago.",
+    "pause": 0.9,
+    "say": "This is where the line begins, with a meteorite that struck Arizona, about fifty thousand years ago."
+   },
+   {
+    "id": "lump",
+    "text": "It's iron, with almost no uranium in it. So its lead has barely changed since the very beginning.",
+    "pause": 1.6
+   },
+   {
+    "id": "five",
+    "text": "Patterson plotted it with four other meteorites. They fell on a line.",
+    "pause": 1.6
+   },
+   {
+    "id": "mud",
+    "text": "Then he tried mud, from the bottom of the ocean. Lead from the Earth itself.",
+    "pause": 1.3
+   },
+   {
+    "id": "landed",
+    "text": "It landed on the same line.",
+    "pause": 2.2
+   },
+   {
+    "id": "age",
+    "text": "One line. One birthday.",
+    "pause": 1.1
+   },
+   {
+    "id": "num",
+    "text": "4.55 billion years ago, give or take 70 million.",
+    "pause": 2.2,
+    "say": "Four point five five billion years ago. Give or take seventy million."
+   },
+   {
+    "id": "lights",
+    "text": "And all that stray lead? Most of it was coming from gasoline.",
+    "pause": 0.8
+   },
+   {
+    "id": "fight",
+    "text": "Patterson spent years showing the world what it was doing. In time, it was taken out.",
+    "pause": 1.6
+   },
+   {
+    "id": "now",
+    "text": "His answer has barely moved. Today, our best figure is 4.54 billion years.",
+    "pause": 2.2,
+    "say": "His answer has barely moved. Today, our best figure is four point five four billion years."
+   },
+   {
+    "id": "turn",
+    "text": "Now you try. Turn the age, and see which line the rocks agree on.",
+    "pause": 0.2
+   }
+  ]
+ },
+ "moon": {
+  "lead": 2.4,
+  "tail": 4.5,
+  "lines": [
+   {
+    "id": "look",
+    "text": "Look at the Moon tonight, and you'll see two shades.",
+    "pause": 0.9
+   },
+   {
+    "id": "dark",
+    "text": "Dark. That's old lava.",
+    "pause": 1.1
+   },
+   {
+    "id": "pale",
+    "text": "And pale. That's older still.",
+    "pause": 1.0
+   },
+   {
+    "id": "what",
+    "text": "So what is the pale part made of?",
+    "pause": 1.7
+   },
+   {
+    "id": "go",
+    "text": "In the summer of 1971, two astronauts landed right where the two meet.",
+    "pause": 1.0,
+    "say": "In the summer of nineteen seventy-one, two astronauts landed right where the two meet."
+   },
+   {
+    "id": "train",
+    "text": "Dave Scott and Jim Irwin had spent months training with geologists. They hoped to bring home a piece of the Moon's first crust.",
+    "pause": 1.7
+   },
+   {
+    "id": "rock",
+    "text": "On the edge of a small crater, they saw something white.",
+    "pause": 1.2
+   },
+   {
+    "id": "guess",
+    "text": "Scott called home. “Guess what we just found. I think we found what we came for.”",
+    "pause": 1.9,
+    "say": "Scott called home. Guess what we just found! I think we found what we came for."
+   },
+   {
+    "id": "genesis",
+    "text": "People named it the Genesis Rock. It formed about 4 billion years ago.",
+    "pause": 1.4,
+    "say": "People named it the Genesis Rock. It formed about four billion years ago."
+   },
+   {
+    "id": "pure",
+    "text": "The strange thing was how pure it was. About 98 percent of it was one mineral, called plagioclase.",
+    "pause": 1.2,
+    "say": "The strange thing was how pure it was. About ninety-eight percent of it was one mineral, called plagiclase."
+   },
+   {
+    "id": "sort",
+    "text": "Most rocks are a mix. Something had sorted this one.",
+    "pause": 2.0
+   },
+   {
+    "id": "birth",
+    "text": "To see how, go back to the beginning. This is the idea most scientists hold.",
+    "pause": 1.2
+   },
+   {
+    "id": "theia",
+    "text": "About 4.5 billion years ago, something perhaps as big as Mars struck the young Earth.",
+    "pause": 1.9,
+    "say": "About four and a half billion years ago, something perhaps as big as Mars struck the young Earth."
+   },
+   {
+    "id": "ring",
+    "text": "The wreckage flew up around the Earth. And out of it came the Moon.",
+    "pause": 1.9
+   },
+   {
+    "id": "ocean",
+    "text": "The new Moon was so hot that it was covered in melted rock.",
+    "pause": 0.9
+   },
+   {
+    "id": "deep",
+    "text": "An ocean of it, hundreds of kilometers deep.",
+    "pause": 1.8
+   },
+   {
+    "id": "sink",
+    "text": "As it cooled, crystals began to grow. The heavy ones sank.",
+    "pause": 1.6
+   },
+   {
+    "id": "float",
+    "text": "But plagioclase is lighter than the melt around it. So it floated.",
+    "pause": 1.8,
+    "say": "But plagiclase is lighter than the melt around it. So it floated."
+   },
+   {
+    "id": "crust",
+    "text": "It gathered at the top, like ice on a lake. And it hardened, into the Moon's first crust.",
+    "pause": 2.0
+   },
+   {
+    "id": "hit",
+    "text": "Later, huge impacts punched holes in that crust.",
+    "pause": 1.2
+   },
+   {
+    "id": "fill",
+    "text": "And over a very long time, dark lava filled many of them in.",
+    "pause": 1.8
+   },
+   {
+    "id": "when",
+    "text": "How long all this took is still argued over.",
+    "pause": 0.9
+   },
+   {
+    "id": "dates",
+    "text": "Dates for rocks like this one spread across more than 200 million years.",
+    "pause": 1.9,
+    "say": "Dates for rocks like this one spread across more than two hundred million years."
+   },
+   {
+    "id": "end",
+    "text": "But the next time you see the Moon, look at the pale part.",
+    "pause": 0.9
+   },
+   {
+    "id": "shine",
+    "text": "You are looking at crystals, that once floated on an ocean of rock.",
+    "pause": 2.4
+   },
+   {
+    "id": "turn",
+    "text": "Now you try. Choose a mineral, and drop it in.",
+    "pause": 0.2
+   }
+  ]
+ },
+ "lucy": {
+  "lead": 2.4,
+  "tail": 4.5,
+  "lines": [
+   {
+    "id": "bone",
+    "text": "This is a piece of a forearm.",
+    "pause": 1.3
+   },
+   {
+    "id": "found",
+    "text": "It was lying on a dry slope at Hadar, in Ethiopia.",
+    "pause": 1.2
+   },
+   {
+    "id": "walk",
+    "text": "In November 1974, Donald Johanson and Tom Gray were walking back to their car, when Johanson noticed it.",
+    "pause": 1.0,
+    "say": "In November, nineteen seventy-four, Donald Johanson and Tom Gray were walking back to their car, when Johanson noticed it."
+   },
+   {
+    "id": "more",
+    "text": "Then they saw another piece. And another.",
+    "pause": 1.6
+   },
+   {
+    "id": "name",
+    "text": "That night, the camp celebrated, with a Beatles song playing. And by morning, they were calling her Lucy.",
+    "pause": 1.7
+   },
+   {
+    "id": "forty",
+    "text": "Two weeks later, they had several hundred fragments. About 40 percent of one skeleton.",
+    "pause": 1.4,
+    "say": "Two weeks later, they had several hundred fragments. About forty percent of one skeleton."
+   },
+   {
+    "id": "dink",
+    "text": "In Ethiopia, she has another name. Dinknesh. It means, you are marvelous.",
+    "pause": 2.0,
+    "say": "In Ethiopia, she has another name. Dinknesh. It means, you are marvelous."
+   },
+   {
+    "id": "lived",
+    "text": "She lived about 3.2 million years ago.",
+    "pause": 0.9,
+    "say": "She lived about three point two million years ago."
+   },
+   {
+    "id": "tall",
+    "text": "And she stood only about a meter tall.",
+    "pause": 1.9
+   },
+   {
+    "id": "pencil",
+    "text": "The bones in ink are parts that were found.",
+    "pause": 0.9
+   },
+   {
+    "id": "rest",
+    "text": "The rest, in pencil, we're filling in.",
+    "pause": 1.7
+   },
+   {
+    "id": "ask",
+    "text": "So how can you tell how someone walked, when all you have is bones?",
+    "pause": 2.0
+   },
+   {
+    "id": "chimp",
+    "text": "Start with the thigh. A chimpanzee's runs almost straight down, so its feet land wide apart.",
+    "pause": 0.9
+   },
+   {
+    "id": "sway",
+    "text": "To walk upright, it has to sway from side to side.",
+    "pause": 1.5
+   },
+   {
+    "id": "human",
+    "text": "Yours leans inward. Your knees sit close together, so each foot lands right under you.",
+    "pause": 1.6
+   },
+   {
+    "id": "hers",
+    "text": "And Lucy's? Hers leans inward too.",
+    "pause": 2.2
+   },
+   {
+    "id": "pelvis",
+    "text": "Her hips tell the same story. They're short and broad, a shape that helps hold a body upright.",
+    "pause": 2.0
+   },
+   {
+    "id": "prints",
+    "text": "And there is something even better than bones. Footprints.",
+    "pause": 1.3
+   },
+   {
+    "id": "ash",
+    "text": "At Laetoli, in Tanzania, volcanic ash fell, and rain made it wet. And a few of them walked across it.",
+    "pause": 1.1
+   },
+   {
+    "id": "still",
+    "text": "That was about 3.6 million years ago. Their footprints are still there.",
+    "pause": 1.1,
+    "say": "That was about three point six million years ago. Their footprints are still there."
+   },
+   {
+    "id": "kind",
+    "text": "They were most likely made by Lucy's own kind.",
+    "pause": 2.0
+   },
+   {
+    "id": "arm",
+    "text": "But now, look at her arms. Next to her legs, they were strong.",
+    "pause": 0.8
+   },
+   {
+    "id": "between",
+    "text": "The balance is closer to a chimp's than to ours.",
+    "pause": 1.2
+   },
+   {
+    "id": "climb",
+    "text": "Arms like that usually mean climbing.",
+    "pause": 1.7
+   },
+   {
+    "id": "both",
+    "text": "So Lucy walked, probably much the way we do. And she still went up into the trees.",
+    "pause": 1.0
+   },
+   {
+    "id": "often",
+    "text": "How often is something people are still working out.",
+    "pause": 1.6
+   },
+   {
+    "id": "brain",
+    "text": "Her brain was only about the size of a chimpanzee's.",
+    "pause": 1.0
+   },
+   {
+    "id": "first",
+    "text": "So the walking came first. The big brains came much later.",
+    "pause": 2.4
+   },
+   {
+    "id": "turn",
+    "text": "Now you try. Tilt the thigh bone, and watch where her feet land.",
+    "pause": 0.2
+   }
+  ]
+ }
+}

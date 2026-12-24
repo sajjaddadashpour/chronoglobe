@@ -14,7 +14,8 @@
       "source_url": "https://www.usgs.gov/media/images/a-200-kilogram-440-pound-fragment-canyon-diablo-meteorite-was-found-meteor-crater",
       "accessed": "2026-12-20",
       "confidence": "unchecked",
-      "topic": "planet"
+      "topic": "planet",
+      "plate": "earth"
     },
     {
       "id": "debris-becomes-a-moon",
@@ -30,6 +31,22 @@
       "accessed": "2026-12-20",
       "confidence": "unchecked",
       "topic": "planet"
+    },
+    {
+      "id": "an-ocean-of-rock",
+      "older": 4560000000,
+      "younger": 4290000000,
+      "age_type": "approximate",
+      "title": "An ocean of rock",
+      "place": "The Moon",
+      "story": "Apollo 15 brought back a white rock made almost entirely of one mineral. The leading explanation is that the young Moon was covered by melted rock, and that this light mineral floated up to form its pale crust. The dates are still debated.",
+      "view": null,
+      "source_name": "Charlier and others 2018",
+      "source_url": "https://orbi.uliege.be/bitstream/2268/240256/1/Charlier%20et%20al%202018%20LMO.pdf",
+      "accessed": "2026-12-24",
+      "confidence": "debated",
+      "topic": "planet",
+      "plate": "moon"
     },
     {
       "id": "mounds-built-by-microbes",
@@ -293,7 +310,8 @@
       "source_url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/al-288-1",
       "accessed": "2026-12-20",
       "confidence": "unchecked",
-      "topic": "people"
+      "topic": "people",
+      "plate": "lucy"
     },
     {
       "id": "shaping-a-handaxe",
