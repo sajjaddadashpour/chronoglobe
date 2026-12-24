@@ -26,7 +26,9 @@ Chronoglobe data licences
      GLO-30, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS
      by the European Union and ESA; all rights reserved. The grain of surfaces/ comes from CC0 scans by Poly Haven
      (rock_05, sandstone_cracks, forrest_ground_03, aerial_grass_rock) and ambientCG (Wood027). The voices (voice-*.mp3) were
-     made with Piper and its Farsi voice "ganji", trained on CC0 recordings (datacula). The bodies in
+     made with Piper and its Farsi voice "ganji", trained on CC0 recordings (datacula). The music
+     (music*.mp3) is our own, played by music.py. The signs of Xerxes' text come from Noto Sans Old Persian, SIL Open Font
+     License 1.1. Museum photos are not copied here: a card loads them from The Met (public domain) or Cleveland (CC0). The bodies in
      people.glb start from the MakeHuman base mesh and skins, CC0 (Data Collection AB, Joel Palmius, Jonas Hauquier).
      Ugarit: the sizes of the temple and the plan of the town are measured from Digital Religion of Ugarit by
      Frantisek Valek, University of Pardubice, CC0 (project page CC BY 4.0).

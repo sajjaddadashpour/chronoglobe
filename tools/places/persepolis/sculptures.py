@@ -19,6 +19,8 @@ from sculpt import Grid, both, bone, box, carve, chain, curls, cut, egg, join, m
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'places', 'persepolis', 'sculptures.glb')
 LAPIS = (40, 64, 114)  # hair and beards
 STONE, BLUE, RED, GOLD, WHITE, BLACK, GREEN = (255, 255, 255), (58, 98, 158), (176, 58, 42), (214, 160, 62), (240, 234, 220), (46, 42, 44), (74, 132, 98)
+AZURE, DEEP, TAWNY = (104, 142, 178), (46, 72, 122), (214, 158, 88)  # the painted bulls: a blue body and darker locks
+FAR = 9.
 
 
 class Shape:
@@ -37,6 +39,11 @@ class Shape:
         shape = np.broadcast_shapes(*[np.shape(p[0]) for p in P])
         D = np.stack([np.broadcast_to(p[0], shape) + (p[3] if len(p) > 3 else 0) for p in P])
         return np.array([p[1] for p in P], float)[D.argmin(0)]
+
+
+def over(d, where, colour, lift=.0):
+    """Colour for a part of a surface that is already there: no new shape, only paint. where: 0 to 1."""
+    return (d + FAR * (where < .5) + .0005, colour, 1e-4, -.02 - lift)
 
 
 def side(G):  # sideways angle around the animal, for curls that wrap over the body
@@ -94,6 +101,7 @@ def body_curls(G, d):
     back = -3.36 + .16 * (G.z - 2.7) ** 2
     haunch = near(np.abs(G.x - back) - .17, w) * near(np.abs(G.z - 2.55) - .62, w)
     lift = np.maximum(np.maximum(top, belly), np.maximum(chest, haunch))
+    G.locks = lift
     q = top * curls(G.x, a * .82, s) + belly * curls(G.x, a * .8, s) + chest * curls(r * .98, G.z, s) + haunch * curls(G.z, G.x, s) * (1 - top)
     return d - .022 * lift - .055 * np.clip(q, 0, 1)
 
@@ -101,6 +109,7 @@ def body_curls(G, d):
 def neck_curls(G, d, top=4.6):
     r = np.arctan2(G.y, G.x + .30 - .55 * np.clip(G.z - 3.5, 0, 1.2))
     m = near(3.52 - G.z, .03) * near(G.z - top, .05) * near(np.abs(r) - 1.72, .03)
+    G.locks = np.maximum(getattr(G, 'locks', 0), m)
     return d - .022 * m - .055 * m * curls(r * .66, G.z, .125)
 
 
@@ -138,7 +147,15 @@ def guardian_bull(G):
     e = moved(M, (.36, .52, 4.52), yaw=74, pitch=-14)
     ear = join(cut(egg(e, (0, 0, 0), (.30, .085, .13)), egg(e, (.05, .055, 0), (.22, .05, .075)), .015), bone(M, (.34, .28, 4.56), (.36, .42, 4.54), .08, .07), .04)
     horn = chain(M, [(.30, .20, 4.80, .135), (.34, .42, 4.84, .125), (.50, .60, 4.90, .10), (.74, .62, 5.02, .07), (.90, .54, 5.14, .025)], k=.03)
-    return [(trunk, STONE, .1), (legs, STONE, .1), (tail, (70, 78, 96), .05), (head, STONE, .05), (ear, STONE, .04), (horn, GOLD, .03), (eye, WHITE, .008), (pupil, BLACK, .003)]
+    locks = over(trunk, G.locks, DEEP)
+    hooves = over(legs, G.z < .30, GOLD)
+    front = over(head, np.maximum(fore, cheek), DEEP)
+    nose = over(head, near(.86 - H.x, .01), (96, 78, 74))
+    inner = over(ear, (e.y > .02) * (np.abs(e.z) < .085) * (np.abs(e.x) < .24), RED, .01)
+    band = np.abs(np.hypot(G.x + .32, G.z - 4.86) - 1.34)
+    belt = over(trunk, (band < .075) * (G.x > -.7) * (G.z > 3.2), RED, .01)
+    studs = over(trunk, (np.hypot(band, (np.mod(np.arctan2(G.y, G.x + .3) * .95, .13) - .065)) < .042) * (G.x > -.7) * (G.z > 3.2), GOLD, .02)
+    return [(trunk, (222, 206, 180), .1), (legs, (222, 206, 180), .1), (tail, DEEP, .05), (head, (222, 206, 180), .05), (ear, (222, 206, 180), .04), (horn, GOLD, .03), (eye, WHITE, .008), (pupil, BLACK, .003), locks, hooves, front, nose, inner, belt, studs]
 
 
 def man_head(G, M, at, s, crown=.8):
@@ -223,7 +240,9 @@ def guardian_man(G):
     trunk = body_curls(G, join(trunk, neck, .2))
     w, t = wing(G, M, .76)
     head = man_head(G, M, (.52, 0, 4.36), 1.42, .74)
-    return [(trunk, STONE, .1), (legs, STONE, .1), (tail, (70, 78, 96), .05), (w, (120, 150, 176), .03)] + head
+    feather = np.floor(t * 17) % 3
+    plumes = [over(w, (feather == k) * (t < .98), c, .005) for k, c in ((0, DEEP), (1, (176, 74, 52)), (2, (86, 128, 92)))]
+    return [(trunk, (222, 206, 180), .1), (legs, (222, 206, 180), .1), (tail, DEEP, .05), (w, GOLD, .03)] + head + [over(trunk, G.locks, DEEP), over(legs, G.z < .30, GOLD)] + plumes
 
 
 # ---------- capitals: two foreparts back to back ----------
@@ -271,7 +290,13 @@ def cap_bull(G, M):
     eye = egg(H, (.11, .185, .065), (.055, .04, .042))
     ear = egg(moved(M, (1.14, .34, 1.72), yaw=80, pitch=-5), (0, 0, 0), (.19, .045, .08))
     horn = chain(M, [(1.18, .14, 1.82, .07), (1.2, .28, 1.86, .06), (1.28, .35, 1.94, .042), (1.38, .32, 2.05, .018)], k=.01)
-    return [(trunk, STONE, .06), (leg, STONE, .06), (head, STONE, .05), (ear, STONE, .03), (horn, GOLD, .02), (eye, WHITE, .008)]
+    ring = np.abs(np.hypot(G.x - .72, (G.z - 1.62) * 1.0) - .60)
+    collar = (ring < .062) * (G.x > .60) * (G.z < 1.62)
+    stud = np.hypot(ring, np.mod(np.arctan2(G.y, G.x - .62) * .42, .11) - .055) < .036
+    pupil = egg(H, (.115, .212, .065), (.026, .022, .026))
+    return [(trunk, AZURE, .06), (leg, AZURE, .06), (head, AZURE, .05), (ear, AZURE, .03), (horn, GOLD, .02), (eye, (222, 150, 60), .008), (pupil, BLACK, .004),
+            over(trunk, near(1.74 - G.z, .02) * near(np.abs(G.y) - .13, .02) * near(1.12 - G.x, .05), DEEP), over(trunk, ruff * (np.abs(G.z - .98) < .3), DEEP), over(head, near(1.70 - G.z, .02) * near(np.abs(G.y) - .17, .02) * near(1.22 - G.x, .04), DEEP),
+            over(trunk, collar, RED, .01), over(trunk, collar * stud, GOLD, .02), over(leg, (M.x < 1.17) * (G.z < .24), GOLD, .01), over(trunk, (band < .07) * (np.abs(G.y) > .3) * (G.z < .75), GOLD, .005), over(ear, G.x > 1.15, RED, .01), over(head, H.x > .47, (92, 84, 104), .0)]
 
 
 @twin
@@ -279,7 +304,8 @@ def cap_man(G, M):
     trunk, leg = cap_body(G, M)
     trunk = join(trunk, bone(G, (.95, 0, .85), (1.05, 0, 1.35), .5, .3, .85), .1)
     trunk = trunk - .03 * near(np.abs(G.z - .85) - .4, .05) * near(1.2 - G.x, .06) * near(np.abs(G.y) - .32, .05) * curls(G.y, G.z, .095)
-    return [(trunk, STONE, .06), (leg, STONE, .06)] + man_head(G, M, (1.24, 0, 1.5), .8, .5)
+    chest = near(np.abs(G.z - .85) - .4, .05) * near(1.2 - G.x, .06) * near(np.abs(G.y) - .32, .05)
+    return [(trunk, AZURE, .06), (leg, AZURE, .06)] + man_head(G, M, (1.24, 0, 1.5), .8, .5) + [over(trunk, chest, DEEP), over(leg, (M.x < 1.17) * (G.z < .24), GOLD, .01)]
 
 
 @twin
@@ -303,7 +329,7 @@ def cap_lion(G, M):  # the horned lion of the east portico
     ear = egg(moved(M, (1.06, .27, 1.86), roll=-20), (0, 0, 0), (.05, .07, .13))
     horn = chain(M, [(1.2, .13, 1.85, .06), (1.05, .16, 1.98, .055), (.86, .18, 2.02, .048), (.76, .19, 1.9, .036), (.84, .19, 1.83, .02)], k=.01)
     horn = horn - .008 * np.cos(np.arctan2(G.z - 1.8, G.x - 1.0) * 34)
-    return [(trunk, STONE, .06), (leg, STONE, .06), (head, STONE, .05), (ear, STONE, .02), (horn, GOLD, .015), (fang, WHITE, .006), (tongue, RED, .004), (eye, WHITE, .008)]
+    return [(trunk, TAWNY, .06), (leg, TAWNY, .06), (head, TAWNY, .05), (ear, TAWNY, .02), (horn, GOLD, .015), (fang, WHITE, .006), (tongue, RED, .004), (eye, WHITE, .008), over(trunk, lock, DEEP), over(leg, (M.x > 1.86) * (G.z < .22), GOLD, .01)]
 
 
 # ---------- seated animals of the Apadana towers ----------
