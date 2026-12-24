@@ -29,6 +29,11 @@ export class Sound {
     for (const [hz, g] of mouth) { const m = c.createBiquadFilter(), v = c.createGain(); m.type = 'bandpass'; m.frequency.value = hz * size; m.Q.value = 5; v.gain.value = g * 4; shake.connect(m).connect(v).connect(out); }
     out.connect(p).connect(this.dry); for (const q of [o, n, wob]) { q.start(); q.stop(end); }
   }
+  // music under everything, the same wherever the visitor stands, and softer while a clear voice speaks
+  play(m, quiet) {
+    let a = this.tune; if (!a) { if (!m) return; const g = this.c.createGain(); g.gain.value = 0; g.connect(this.out); a = this.tune = { g }; fetch(m.file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => this.c.decodeAudioData(b)).then(b => { const s = this.c.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g); s.start(); }).catch(() => {}); }
+    a.g.gain.setTargetAtTime(m ? (m.volume ?? .1) * (quiet ? .25 : 1) : 0, this.c.currentTime, 1.2);
+  }
   // a recorded voice, fetched the first time the visitor comes within its reach and then repeated after a pause
   speak(v, dt, side) {
     let a = this.said.get(v.file); if (!a) { if (v.d > v.reach) return; const p = this.pan(), g = this.c.createGain(); g.gain.value = 0; g.connect(p).connect(this.dry); this.said.set(v.file, a = { g, p, wait: 0 }); fetch(v.file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => this.c.decodeAudioData(b)).then(b => { a.clip = b; }).catch(() => {}); }
@@ -36,7 +41,7 @@ export class Sound {
     if (v.inside) { if (v.d) { a.wait = 1; if (a.now && (a.left = (a.left || 0) + dt) > 1.5) { a.now.stop(); a.now = null; } } else a.left = 0; } // it begins afresh each time the visitor steps in
     if (a.clip && a.wait < 0 && v.d < v.reach) { a.wait = a.clip.duration + (v.pause ?? 12); const s = a.now = this.c.createBufferSource(); s.buffer = a.clip; s.connect(a.g); s.start(); }
   }
-  // now: { dt, time, open (0 indoors to 1), yaw, x, y, walked (metres), stone, water, trees, flame: [distance, bearing], beasts: [{ kind, d, bearing }], walkers: [{ d, bearing, beat, hoof }], voices: [{ file, d, bearing, reach, volume, pause, inside }] }
+  // now: { dt, time, open (0 indoors to 1), yaw, x, y, walked (metres), stone, water, trees, flame: [distance, bearing], beasts: [{ kind, d, bearing }], walkers: [{ d, bearing, beat, hoof }], voices: [{ file, d, bearing, reach, volume, pause, inside }], music: { file, volume } }
   update(now) {
     if (!this.on) return; const t = this.c.currentTime, to = (p, v, s = .4) => p.setTargetAtTime(v, t, s), side = a => Math.sin(a - now.yaw) * .8, gust = .5 + .32 * Math.sin(now.time * .19) + .22 * Math.sin(now.time * .47 + 1), out = now.open, n = this.next;
     if ((n.sigh -= now.dt) < 0) { n.sigh = 1.2 + R() * 2.4; const v = near(now.trees[0], 34) * out * (.25 + gust); to(this.leaf.g, .12 * v * (.35 + R()), .7); to(this.leaf.f, 1900 + 1700 * R(), .9); to(this.leaf.p, side(now.trees[1])); } // the leaves stir in breaths of wind
@@ -48,6 +53,7 @@ export class Sound {
     if (n.coo < 0) { n.coo = 7 + R() * 16; const v = .030 * out * (.5 + .7 * R()), p = R() * 1.4 - .7, f = 440 + 70 * R(); [[0, .16, 1], [.26, .16, 1.1], [.5, .34, 1.02], [.92, .2, .94], [1.18, .2, .9]].forEach(([a, l, k]) => this.tone(v, p, f * k, f * k * .95, a, l)); }
     if (n.beast < 0) { const l = now.beasts.filter(b => b.d < 48), b = l[Math.floor(R() * l.length)]; n.beast = b ? (2.5 + R() * 8) / Math.min(2, .6 + l.length * .2) : .5; if (b) this.cry(b.kind, { camel: .34, horse: .16, ram: .13, bull: .34, duck: .07 }[b.kind] * near(b.d, 52) * shut, side(b.bearing)); }
     for (const v of now.voices || []) this.speak(v.inside ? v : { ...v, volume: (v.volume ?? .5) * shut }, now.dt, side);
+    this.play(now.music, (now.voices || []).some(v => v.inside && !v.d));
     this.gone += now.walked; if (this.gone > .74) { this.gone = 0; this.step(.16, R() * .2 - .1, now.stone); }
     for (const w of now.walkers) { const b = Math.floor(w.beat), old = this.feet.get(w.id); this.feet.set(w.id, b); if (old === undefined || old === b) continue; const v = near(w.d, 26); if (w.hoof) this.tap(.26 * v, side(w.bearing), 'bandpass', 780 + 420 * R(), 2.4, .05); else this.step(.09 * v, side(w.bearing), now.stone); }
   }

@@ -147,10 +147,10 @@ class Models(unittest.TestCase):
         for s in places3d.SLUGS:
             p = load(s)
             state = {e['id']: e for e in p['elements']}
-            for v in p.get('voices', []):
+            for v in [*p.get('voices', []), *filter(None, [p.get('music')])]:
                 self.assertTrue(os.path.isfile(os.path.join(PLACES, s, v['file'])), v['file'])
                 e = state[v['element']]
-                self.assertTrue(any('computer' in a for a in e['assumed']), 'say that the voice is synthetic')
+                self.assertTrue(any('computer' in a for a in e['assumed']), 'say that a computer made it')
                 for ph in v.get('phases') or [q['id'] for q in p['phases']]:
                     self.assertNotEqual(e['phases'][ph], 'absent', (v['file'], ph))
 
@@ -162,7 +162,7 @@ class Models(unittest.TestCase):
                     b = fh.read()
                 self.assertEqual((b[:4], struct.unpack_from('<I', b, 8)[0]), (b'glTF', len(b)))
                 g = json.loads(b[20:20 + struct.unpack_from('<I', b, 12)[0]])
-                there = {e['id'] for e in p['elements'] if e['phases'][ph['id']] != 'absent'} - {v['element'] for v in p.get('voices', [])}  # a voice has a record but no shape
+                there = {e['id'] for e in p['elements'] if e['phases'][ph['id']] != 'absent'} - {v['element'] for v in [*p.get('voices', []), *filter(None, [p.get('music')])]}  # a sound has a record but no shape
                 seen = {n['extras']['element'] for n in g['nodes']} | {q['element'] for q in g['scenes'][0]['extras']['props']}
                 self.assertEqual(seen, there, ph['id'])
 

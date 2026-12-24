@@ -94,6 +94,8 @@ phases and sources from it, so a correction shows in both.
   says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
   `inside` (`[x0, x1, y0, y1]`: heard only within that room, from the start each time the visitor steps in) and `text`, shown
   while the visitor is near. `at` may be a list of points; the nearest counts. A file is fetched the first time the visitor comes within its reach.
+- `music` (optional): one quiet piece under everything, as `{"file", "element", "volume", "phases"}`. It loops wherever the
+  visitor stands, and drops while a voice speaks in a room. Its record says what is known of the music and that ours is invented.
 - `stories`: videos about a phase, as `{"phase": "complete", "url": "..."}`. The start card then
   offers **Watch the story**. Link to a phase from a story with the permanent address.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
