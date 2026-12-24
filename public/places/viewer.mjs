@@ -83,24 +83,35 @@ function setEvidence(on) { evidence = on; $('evb').setAttribute('aria-pressed', 
 // The guide and free walking change places at any time. The guide starts at the beginning the first time from the opening page; after that it
 // picks up at the stop nearest to the visitor and carries on in order from there.
 let seen = -1;
+const trail = () => tour?.list || place.path[phase.id]; // the stops being followed: the guide's, or those of a road
 const far = s => { const [x, y] = s.at, z = walk.start(...s.at).z ?? 0; return Math.hypot(x - me.x, y - me.y) + 3 * Math.abs(z - me.z); };
 const nearest = () => place.path[phase.id].reduce((m, s, i, L) => far(s) < far(L[m]) ? i : m, 0);
 function startTour() { closeMenu(); $('intro').hidden = true; tour = { i: -1 }; me = walk.start(...phase.start.at); go(0); }
-function resume(i = nearest()) { closeMenu(); $('intro').hidden = true; tour = { i }; go(i); }
-function stopTour() { tour = moving = null; $('stop').hidden = true; mode(); }
-function mode() { const on = !!tour && !tour.strayed; $('tour').setAttribute('aria-pressed', on); $('tour').textContent = on ? 'Walk freely' : seen < 0 ? 'Guided path' : 'Back to the guide'; }
-function go(i) {
-  const L = place.path[phase.id]; if (!L[i]) return; const back = i < seen && tour.i >= 0, s = L[i]; tour.i = seen = i; tour.strayed = false; $('card').hidden = $('evid').hidden = true; mode();
-  $('stop').hidden = false; $('stop').className = 'sheet js'; $('stop').innerHTML = `<h2>${esc(s.title)}</h2><p>${esc(s.text)}</p><div class="row"><button class="btn" type="button" data-go="${i - 1}"${i ? '' : ' disabled'}>Back</button>${L[i + 1] ? `<button class="btn main" type="button" data-go="${i + 1}">Next</button>` : '<button class="btn main" type="button" data-go="end">Walk on freely</button>'}<span class="soft">${i + 1} of ${L.length}</span></div>`;
-  $('stop').querySelectorAll('[data-go]').forEach(b => { b.onclick = () => { if (b.dataset.go === 'end') return stopTour(); if (moving?.pts.length) arrive(L[tour.i]); go(+b.dataset.go); }; }); say(`${s.title}. ${s.text}`);
-  const pts = still || (back && far(s) > 60) ? null : route(i); if (!pts) return arrive(s); let len = 0, p = [me.x, me.y]; for (const q of pts) { len += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } moving = { stop: s, pts, speed: Math.max(4, Math.min(11, len / 11)), looked: -9 };
+function resume(i) {
+  closeMenu(); $('intro').hidden = true; const L = tour?.list; if (!L) { i ??= nearest(); tour = { i }; return go(i); }
+  const here = L.map((s, n) => [s, n]).filter(([s]) => stopPhase(s) === phase.id); go(here.length ? here.reduce((m, q) => far(q[0]) < far(m[0]) ? q : m)[1] : 0); // on a road: its nearest stop
 }
-// A way on foot from where the visitor stands to stop i: straight there, or by the nearest point of the path that can be walked to. Null: there is none.
-function route(i) {
-  const L = place.path[phase.id], line = L.flatMap((s, n) => [...s.via, s.at].map(at => ({ at, n }))), end = line.findIndex(q => q.at === L[i].at), to = (p, a) => { const q = stride(p, ...a); return Math.hypot(q.x - a[0], q.y - a[1]) < .4 ? q : null; }, d = q => Math.hypot(q.at[0] - me.x, q.at[1] - me.y);
-  if (d(line[end]) < 40 && to(me, L[i].at)) return [L[i].at];
-  for (const k of line.map((_, k) => k).sort((a, b) => d(line[a]) - d(line[b])).slice(0, 10)) {
-    const way = (k <= end ? line.slice(k, end + 1) : line.slice(end, k + 1).reverse()).map(q => q.at); let p = me, len = d(line[k]); for (const [n, a] of way.entries()) { if (n) len += Math.hypot(a[0] - way[n - 1][0], a[1] - way[n - 1][1]); p = len < 420 && to(p, a); if (!p) break; } if (p) return way;
+function stopTour() { tour = moving = ringed = null; $('stop').hidden = true; mode(); }
+function mode() { const on = !!tour && !tour.strayed; $('tour').setAttribute('aria-pressed', on); $('tour').textContent = on ? 'Walk freely' : seen < 0 ? 'Guided path' : 'Back to the guide'; }
+const stopPhase = s => s.phase || tour?.road?.phase || phase.id;
+async function go(i) {
+  const L = trail(), s = L[i]; if (!s) return; const back = i < tour.i; ringed = null;
+  if (stopPhase(s) !== phase.id) { const same = tour, id = stopPhase(s); setYear(place.phases.find(p => p.id === id).year); await enter(id); if (phase.id !== id || tour) return; tour = same; moving = null; me = { x: 1e6, y: 1e6, z: 0 }; } // a road may lead through time
+  tour.i = i; if (!tour.list) seen = i; tour.strayed = false; $('card').hidden = $('evid').hidden = true; mode(); tour.road ? tell(i) : caption(s.title, `<p>${esc(s.text)}</p>`, i, L.length); say(`${s.title}. ${s.text}`);
+  const pts = still || (back && far(s) > 60) ? null : route(s); if (!pts) return arrive(s); let len = 0, p = [me.x, me.y]; for (const q of pts) { len += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } moving = { stop: s, pts, speed: Math.max(4, Math.min(11, len / 11)), looked: -9 };
+}
+// The one caption at the foot of the picture: the guide and the roads all speak through it.
+function caption(title, html, i, n, last = ['end', 'Walk on freely'], first = null) {
+  const b = $('stop'), btn = (go, name, main) => `<button class="btn${main ? ' main' : ''}" type="button" data-go="${go}">${esc(name)}</button>`; b.hidden = false; b.className = 'sheet js'; b.innerHTML = `<h2>${esc(title)}</h2>${html}<div class="row">${i ? btn(i - 1, 'Back') : first ? btn(...first) : '<button class="btn" type="button" disabled>Back</button>'}${i + 1 < n ? btn(i + 1, 'Next', true) : last ? btn(...last, true) : ''}<span class="soft">${i + 1} of ${n}</span></div>`; b.scrollTop = 0;
+  b.querySelectorAll('[data-go]').forEach(q => { q.onclick = () => { const to = q.dataset.go; if (to === 'end') return stopTour(); if (moving?.pts.length) arrive(trail()[tour.i]); to === 'roads' ? hub('roads') : go(+to); }; });
+}
+// A way on foot from where the visitor stands to a stop: straight there, or along the guided path, which leads everywhere. Null: there is none.
+function route(s) {
+  const L = place.path[phase.id] || [], line = L.flatMap(q => [...q.via, q.at]), to = (p, a) => { const q = stride(p, ...a); return Math.hypot(q.x - a[0], q.y - a[1]) < .4 ? q : null; }, d = (q, x, y) => Math.hypot(q[0] - x, q[1] - y);
+  if (d(s.at, me.x, me.y) < 40 && to(me, s.at)) return [s.at];
+  const by = (x, y, n) => line.map((_, k) => k).sort((a, b) => d(line[a], x, y) - d(line[b], x, y)).slice(0, n), own = line.indexOf(s.at), ends = own < 0 ? by(...s.at, 4).filter(k => d(line[k], ...s.at) < 40) : [own];
+  for (const end of ends) for (const k of by(me.x, me.y, own < 0 ? 5 : 10)) {
+    const way = k <= end ? line.slice(k, end + 1) : line.slice(end, k + 1).reverse(); if (own < 0) way.push(s.at); let p = me, len = d(line[k], me.x, me.y); for (const [n, a] of way.entries()) { if (n) len += d(a, ...way[n - 1]); p = len < 420 && to(p, a); if (!p) break; } if (p) return way;
   } return null;
 }
 // The visitor takes over: the guided walk stops where it is, and waits.
@@ -108,7 +119,7 @@ function stray() {
   if (!tour || tour.strayed) return; tour.strayed = true; moving = null; mode(); $('stop').className = 'sheet js small'; $('stop').innerHTML = '<div class="row"><span>You are walking freely.</span><button class="btn main" type="button">Back to the guide</button><button class="shut" type="button" aria-label="Close">×</button></div>';
   $('stop').querySelector('.main').onclick = () => resume(); $('stop').querySelector('.shut').onclick = stopTour;
 }
-function arrive(s) { let p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { for (const [x, y] of [...t.via, t.at]) p = stride(p, x, y); if (t === s) break; } me = p; moving = null; face(s.look); }
+function arrive(s) { if (!place.path[phase.id]?.includes(s)) { me = walk.start(...s.at); moving = null; return face(s.look); } let p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { for (const [x, y] of [...t.via, t.at]) p = stride(p, x, y); if (t === s) break; } me = p; moving = null; face(s.look); }
 function stride(p, x, y) { for (let n = 0; n < 9000; n++) { const d = Math.hypot(x - p.x, y - p.y); if (d < .06) break; const k = Math.min(.25, d) / d, q = walk.move(p, (x - p.x) * k, (y - p.y) * k); if (q === p) break; p = q; } return p; }
 const turnTo = (a, k) => { yaw += Math.atan2(Math.sin(a - yaw), Math.cos(a - yaw)) * k; };
 function glide(dt) {
@@ -118,6 +129,42 @@ function glide(dt) {
   if (!m.pts.length) return;
   let left = m.speed * dt; while (left > 0 && m.pts.length) { const [x, y] = m.pts[0], d = Math.hypot(x - me.x, y - me.y); if (d < .06) { m.pts.shift(); continue; } const k = Math.min(.12, left, d), q = walk.move(me, (x - me.x) / d * k, (y - me.y) / d * k); if (q === me) { m.pts.shift(); continue; } me = q; left -= k; }
   if (performance.now() / 1000 - m.looked < 2.5) return; const ahead = m.pts.find(([x, y]) => Math.hypot(x - me.x, y - me.y) > 3.5); if (ahead) turnTo(Math.atan2(ahead[0] - me.x, ahead[1] - me.y), ease); pitch += (.06 - pitch) * ease;
+}
+
+// ---------- roads ----------
+// A road starts from one question about one thing. It walks there, answers from the sources, and then the visitor chooses how to go on. See docs/places.md.
+let ringed = null; // the group of figures that was tapped
+const walked = new Set(), linkTo = s => `<a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a>`;
+const backing = s => `<details class="backing"><summary>${s.label ? chip(s) : ''}How we know</summary><ul>${s.sources.map(q => `<li>${esc(q.says)} ${linkTo(q)}</li>`).join('')}</ul></details>`;
+const paras = t => [].concat(t).map(q => `<p>${esc(q)}</p>`).join('');
+function takeRoad(r, there) { closeMenu(); $('intro').hidden = true; const list = [...r.lead, r.hub]; tour = { i: -1, road: r, list }; if (there) return go(list.length - 1); go(0); }
+function tell(i) { // the caption of stop i on a road
+  const { road: r, way, list } = tour, s = list[i]; if (s === r.hub) return hub();
+  caption(s.title, paras(s.text) + backing(s), i, list.length, way ? ['roads', 'Choose another road'] : null, way ? ['roads', 'Back'] : null);
+  if (way && i === list.length - 1) walked.add(way.id);
+}
+const ask = (what, name, more = '', cls = '') => `<button class="ask ${cls}" type="button" data-ask="${esc(what)}">${esc(name)}${more ? `<br><span class="soft">${esc(more)}</span>` : ''}</button>`;
+// At the thing itself. `at`: nothing for the questions, 'roads', the number of a question, or p and the number of a people.
+function hub(at = '') {
+  const r = tour?.road; if (!r) return; const h = r.hub; if (tour.way || stopPhase(h) !== phase.id || tour.list[tour.i] !== h) { tour = { i: -1, road: r, list: [...r.lead, h] }; return go(r.lead.length).then(() => at && hub(at)); }
+  const b = $('stop'), q = h.asks[at]; b.hidden = false; b.className = 'sheet js'; ringed = null; tour.strayed = false; mode();
+  if (at[0] === 'p') { const n = r.peoples.findIndex(p => p.d === +at.slice(1)), N = r.peoples.length, p = r.peoples[n]; ring(p.d); b.innerHTML = people(r, p) + `<div class="row">${ask('', 'Back', '', 'btn')}${ask(`p${r.peoples[(n + N - 1) % N].d}`, 'Previous', '', 'btn')}${ask(`p${r.peoples[(n + 1) % N].d}`, 'Next', '', 'btn')}</div>`; }
+  else if (at === 'roads') b.innerHTML = `<h2>${esc(r.choose)}</h2>${r.ways.map(w => ask(`w${w.id}`, w.name + (walked.has(w.id) ? ' (walked)' : ''), w.hint)).join('')}<div class="row">${ask('', 'Back', '', 'btn')}${ask('free', 'Walk freely', '', 'btn')}</div>`;
+  else if (q) b.innerHTML = `<h2>${esc(q.ask)}</h2>${paras(q.text)}${backing(q)}<div class="row">${ask('', 'Back', '', 'btn')}${h.asks[+at + 1] ? ask(`${+at + 1}`, h.asks[+at + 1].ask, '', 'btn main') : ask('roads', r.choose, '', 'btn main')}</div>`;
+  else b.innerHTML = `<h2>${esc(h.title)}</h2>${paras(h.text)}${h.asks.map((a, n) => ask(`${n}`, a.ask)).join('')}${ask('roads', r.choose, '', 'btn main wide')}`;
+  b.scrollTop = 0; b.querySelectorAll('[data-ask]').forEach(e => { e.onclick = () => { const to = e.dataset.ask; if (to === 'free') return stopTour(); const w = to[0] === 'w' && r.ways.find(w => `w${w.id}` === to); if (!w) return hub(to); tour = { i: -1, road: r, way: w, list: w.stops }; go(0); }; });
+  if (!moving?.pts.length) moving = { stop: { look: ringed ? ringed.look : h.look }, pts: [], looked: -9 }; dirty = true;
+}
+const people = (r, p) => `<h2>${esc(p.name)}</h2><p>${chip(p)} <span class="soft">Group ${p.d} of ${r.of}</span></p>${paras(p.text)}${backing({ sources: p.sources || r.peoples_sources.map(s => ({ ...s, says: s.says.replace('{pages}', p.page) })) })}`;
+function ring(d, near = me) { // marks one group on the wall it was tapped on, or on the nearer wall
+  const L = (walk.nav.groups || []).filter(g => g.d === d); if (!L.length) return; const g = L.reduce((m, q) => Math.hypot(q.a[0] - near.x, q.a[1] - near.y) < Math.hypot(m.a[0] - near.x, m.a[1] - near.y) ? q : m), [x, y, z] = g.a, [u, v, w] = g.b;
+  ringed = { at: [[x, y, z], [u, v, z], [u, v, w], [x, y, w]].map(([i, j, k]) => new THREE.Vector3(i, k, -j)), look: [(x + u) / 2, (y + v) / 2, (z + w) / 2] };
+}
+function tapped(p) { // a tap on the carving: which group stands there?
+  const x = p.x, y = -p.z, z = p.y, on = (a, b, v) => v > Math.min(a, b) - .12 && v < Math.max(a, b) + .12, g = (walk.nav.groups || []).find(g => on(g.a[0], g.b[0], x) && on(g.a[1], g.b[1], y) && z > g.a[2] - .02 && z < g.b[2] + .02), r = g && (place.roads || []).find(r => r.phase === phase.id && r.peoples?.some(p => p.d === g.d)); if (!r) return false;
+  if (tour?.road === r && !tour.way && tour.list[tour.i] === r.hub) { hub(`p${g.d}`); return true; }
+  ring(g.d, { x, y }); $('evid').hidden = true; $('card').hidden = false; $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button>${people(r, r.peoples.find(p => p.d === g.d))}<div class="row"><button class="btn main" type="button">${esc(r.mark.name)}</button></div>`;
+  $('card').scrollTop = 0; $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; ringed = null; if (tour) $('stop').hidden = false; }; $('card').querySelector('.main').onclick = () => takeRoad(r, true); hide(touch || innerWidth <= 900); dirty = true; return true;
 }
 
 // ---------- moving about ----------
@@ -130,14 +177,14 @@ canvas.addEventListener('pointermove', e => { const f = fingers.get(e.pointerId)
   if (moving) moving.looked = performance.now() / 1000; const k = (e.pointerType === 'touch' ? 1.5 : 1) * 1.15 / innerHeight; yaw -= dx * k; pitch = Math.max(-1.3, Math.min(1.3, pitch + dy * k)); dirty = true; });
 const up = e => { const f = fingers.get(e.pointerId); fingers.delete(e.pointerId); if (f?.stick) { stick = null; $('stick').hidden = true; } if (f && !f.far && e.type === 'pointerup' && performance.now() - f.t < 600) pick(e.clientX, e.clientY); };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-const ray = new THREE.Raycaster(); function pick(x, y) { if (!phase) return; ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera); const h = ray.intersectObjects(models[phase.id].userData.parts.filter(m => m.visible), false)[0]; h ? showElement(h.object.userData.element) : $('card').hidden = true; }
+const ray = new THREE.Raycaster(); function pick(x, y) { if (!phase) return; ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera); const h = ray.intersectObjects(models[phase.id].userData.parts.filter(m => m.visible), false)[0]; if (h && tapped(h.point)) return; ringed = null; dirty = true; h ? showElement(h.object.userData.element) : $('card').hidden = true; }
 function step(dt) {
   if (moving) { glide(dt); dirty = true; return; } const K = c => keys.has(c) ? 1 : 0, turn = K('ArrowRight') + K('KeyE') - K('ArrowLeft') - K('KeyQ'); if (turn) { yaw += turn * dt * 1.6; dirty = true; }
   let f = K('KeyW') + K('ArrowUp') - K('KeyS') - K('ArrowDown') - (stick?.dy || 0), s = K('KeyD') - K('KeyA') + (stick?.dx || 0); const l = Math.hypot(f, s); if (l < .08) return; if (l > 1) { f /= l; s /= l; }
   const v = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 9 : 4.2) * dt, n = Math.ceil(v / .15), dx = (Math.sin(yaw) * f + Math.cos(yaw) * s) * v / n, dy = (Math.cos(yaw) * f - Math.sin(yaw) * s) * v / n; for (let i = 0; i < n; i++) me = walk.move(me, dx, dy); dirty = true;
 }
 // Guided stops may ask for a longer lens; it eases in on arrival and out again as soon as the visitor moves on.
-function lens(dt) { const s = tour && !tour.strayed && !(moving && moving.pts.length) ? place.path[phase.id][tour.i] : null, goal = s?.lens && innerWidth > innerHeight ? s.lens : 1, d = goal - view.zoom; if (Math.abs(d) < .002) return; view.lens(Math.abs(d) < .006 || still ? goal : view.zoom + d * (1 - Math.exp(-dt * 2.2))); dirty = true; }
+function lens(dt) { const s = tour && !tour.strayed && !(moving && moving.pts.length) ? trail()[tour.i] : null, goal = s?.lens && innerWidth > innerHeight ? s.lens : 1, d = goal - view.zoom; if (Math.abs(d) < .002) return; view.lens(Math.abs(d) < .006 || still ? goal : view.zoom + d * (1 - Math.exp(-dt * 2.2))); dirty = true; }
 let last = 0, eye = null, ratio = 1, slow = 0, calm = 0, wide = 0, tall = 0, later = 0;
 function draw(busy = false, dt = 1 / 60) { eye = eye === null || Math.abs(me.z - eye) > 2.5 ? me.z : eye + (me.z - eye) * (1 - Math.exp(-dt * 20)); if (Math.abs(me.z - eye) > .004) busy = true; const more = view.draw({ x: me.x, y: me.y, z: eye + EYE, yaw, pitch, moving: busy, dt, ink: evidence ? .8 : 0, time: still ? 7 : performance.now() / 1000 % 3600 }); point(); return busy || more; }
 function frame(t) {
@@ -170,19 +217,22 @@ document.addEventListener('visibilitychange', () => { if (ear?.on) document.hidd
 
 // ---------- the menu ----------
 function closeMenu() { $('menu').hidden = true; $('more').setAttribute('aria-expanded', false); }
-$('more').onclick = () => { const on = $('menu').hidden; $('menu').hidden = !on; $('more').setAttribute('aria-expanded', on); if (on) { $('intro').hidden = $('card').hidden = $('evid').hidden = true; $('menu').scrollTop = 0; const n = (place.path[phase.id] || []).length ? nearest() : -1; $('goto').querySelectorAll('button').forEach((b, i) => { b.toggleAttribute('aria-current', i === n); }); } };
+$('more').onclick = () => { const on = $('menu').hidden; $('menu').hidden = !on; $('more').setAttribute('aria-expanded', on); if (on) { $('intro').hidden = $('card').hidden = $('evid').hidden = true; $('menu').scrollTop = 0; const n = (place.path[phase.id] || []).length ? nearest() : -1; $('goto').querySelectorAll('[data-i]').forEach((b, i) => { b.toggleAttribute('aria-current', i === n); }); } };
 $('menu').querySelector('.shut').onclick = closeMenu;
-function list() { const L = place.path[phase.id] || []; $('goto').innerHTML = L.length ? `<h3>Go to</h3>${L.map((s, i) => `<button type="button" data-i="${i}">${esc(s.title)}</button>`).join('')}` : ''; $('goto').querySelectorAll('button').forEach(b => { b.onclick = () => { closeMenu(); tour = { i: -1 }; const i = +b.dataset.i; arrive(place.path[phase.id][i]); go(i); }; }); }
+function list() { const L = place.path[phase.id] || [], R = (place.roads || []).filter(r => r.phase === phase.id); $('goto').innerHTML = R.map(r => `<h3>Follow a question</h3><button type="button" data-road="${esc(r.id)}">${esc(r.name)}</button>`).join('') + (L.length ? `<h3>Go to</h3>${L.map((s, i) => `<button type="button" data-i="${i}">${esc(s.title)}</button>`).join('')}` : ''); $('goto').querySelectorAll('[data-road]').forEach(b => { b.onclick = () => takeRoad(R.find(r => r.id === b.dataset.road), far(place.path[phase.id][0]) > 30); }); $('goto').querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { closeMenu(); tour = { i: -1 }; const i = +b.dataset.i; arrive(place.path[phase.id][i]); go(i); }; }); }
 $('paint').onclick = () => { painted = !painted; $('paint').setAttribute('aria-pressed', painted); dress(); };
 
 // ---------- finds: marks in the scene that open a museum piece or a text ----------
 let spots = [];
 function finds() {
   $('finds').replaceChildren(); spots = (place.finds || []).filter(f => f.phases.includes(phase.id)).map(f => { const b = document.createElement('button'); b.type = 'button'; b.hidden = true; b.className = f.kind === 'text' ? 'find text' : 'find'; b.setAttribute('aria-label', f.name); b.innerHTML = `<i></i><span>${esc(f.name)}</span>`; b.onclick = () => showFind(f); $('finds').append(b); return { f, b, at: new THREE.Vector3(f.at[0], f.at[2], -f.at[1]) }; });
+  for (const r of (place.roads || []).filter(r => r.phase === phase.id)) { const b = document.createElement('button'); b.type = 'button'; b.hidden = true; b.className = 'find question'; b.innerHTML = `<i>?</i><span>${esc(r.mark.name)}</span>`; b.setAttribute('aria-label', r.mark.name); b.onclick = () => takeRoad(r, true); $('finds').append(b); spots.push({ f: { ...r.mark, road: r }, b, at: new THREE.Vector3(r.mark.at[0], r.mark.at[2], -r.mark.at[1]) }); }
+  $('finds').insertAdjacentHTML('beforeend', '<svg id="ring" aria-hidden="true" hidden><polygon/></svg>');
 }
 const seat = new THREE.Vector3();
 function point() { // where each mark falls on the screen; seen only from the side it faces, within its reach
-  for (const { f, b, at } of spots) { const dx = me.x - f.at[0], dy = me.y - f.at[1], d = Math.hypot(dx, dy); let on = d < (f.reach || 26) && dx * f.face[0] + dy * f.face[1] > .12 * d; if (on) { seat.copy(at).project(camera); on = seat.z < 1 && Math.abs(seat.x) < 1.05 && Math.abs(seat.y) < 1.05; } if (b.hidden === on) b.hidden = !on; if (on) { b.style.transform = `translate(${((seat.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - seat.y) / 2 * innerHeight).toFixed(1)}px)`; b.classList.toggle('near', d < 11); } }
+  for (const { f, b, at } of spots) { const dx = me.x - f.at[0], dy = me.y - f.at[1], d = Math.hypot(dx, dy); let on = d < (f.reach || 26) && dx * f.face[0] + dy * f.face[1] > .12 * d && !(f.road && tour?.road === f.road); if (on) { seat.copy(at).project(camera); on = seat.z < 1 && Math.abs(seat.x) < 1.05 && Math.abs(seat.y) < 1.05; } if (b.hidden === on) b.hidden = !on; if (on) { b.style.transform = `translate(${((seat.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - seat.y) / 2 * innerHeight).toFixed(1)}px)`; b.classList.toggle('near', d < 11); } }
+  const svg = $('ring'), at = ringed?.at.map(p => seat.copy(p).project(camera).z < 1 && [(seat.x + 1) / 2 * innerWidth, (1 - seat.y) / 2 * innerHeight]), show = !!at && at.every(Boolean); svg.toggleAttribute('hidden', !show); if (show) svg.firstChild.setAttribute('points', at.map(p => p.map(v => v.toFixed(1)).join()).join(' '));
 }
 function showFind(f) {
   const m = f.museum; $('evid').hidden = true; $('card').hidden = false; closeMenu(); $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(f.name)}</h2>${m?.image ? `<a class="photo" href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.image)}" alt="${esc(m.alt)}" referrerpolicy="no-referrer"></a>` : ''}
@@ -201,7 +251,7 @@ const [lat, lng, alt, gy] = back.length === 4 && back.every(Number.isFinite) ? b
 $('years').innerHTML = place.phases.map(p => `<button type="button" data-id="${esc(p.id)}" aria-pressed="false">${esc(p.date)}</button>`).join(''); $('years').querySelectorAll('button').forEach(b => { b.onclick = () => { closeMenu(); const p = place.phases.find(q => q.id === b.dataset.id); setYear(p.year); enter(p.id, true); }; });
 $('tour').onclick = () => tour && !tour.strayed ? stopTour() : seen < 0 && far({ at: phase.start.at }) < 12 ? startTour() : resume(); $('evb').onclick = () => { closeMenu(); setEvidence(!evidence); }; $('lines').onclick = () => { marks.show = 1 - marks.show; $('lines').setAttribute('aria-pressed', !!marks.show); view.reset(); dirty = true; }; $('info').onclick = () => closeMenu() || $('about').showModal(); $('free').onclick = () => { $('intro').hidden = true; canvas.focus(); }; $('guide').onclick = startTour; $('about').querySelector('.close').onclick = () => $('about').close();
 $('guide').disabled = $('free').disabled = true; const film = (place.stories || []).find(s => s.phase === phaseFor(first).id && /^(https:\/\/|\/)/.test(s.url || '')); if (film) $('intro').querySelector('.row').insertAdjacentHTML('beforeend', `<a class="btn" href="${esc(film.url)}">Watch the story</a>`);
-await enter(phaseFor(first).id); if (phase) { $('when').textContent = `${phase.date[0].toUpperCase()}${phase.date.slice(1)}: ${phase.text}${first > 0 ? ` This is not how the ruins look in ${fmt(first)}.` : ''}`; $('guide').hidden = !(place.path[phase.id] || []).length; $('guide').disabled = $('free').disabled = false; $('intro').hidden = false; requestAnimationFrame(frame); }
+await enter(phaseFor(first).id); if (phase) { $('when').textContent = `${phase.date[0].toUpperCase()}${phase.date.slice(1)}: ${phase.text}${first > 0 ? ` This is not how the ruins look in ${fmt(first)}.` : ''}`; $('guide').hidden = !(place.path[phase.id] || []).length; $('guide').disabled = $('free').disabled = false; const way = (place.roads || []).find(r => r.id === Q.get('road') && r.phase === phase.id); way ? takeRoad(way) : $('intro').hidden = false; requestAnimationFrame(frame); }
 // For checks: hold the clock, stand somewhere, look somewhere, draw n frames of the finish.
 const shot = n => { view.expo = 0; view.reset(); eye = null; for (let i = 0; i < n; i++) draw(); return { ...me, calls: view.calls, triangles: view.tris, exposure: view.expo }; };
-window.__me = () => ({ ...me, yaw, pitch, tour: tour && { ...tour }, moving: !!moving, ratio, expo: view.expo }); window.__tick = (dt, { walk: k = 0, yaw: a = 0 }) => { yaw += a; if (k) me = walk.move(me, Math.sin(yaw) * k, Math.cos(yaw) * k); return draw(!!(k || a), dt); }; window.__put = (x, y) => { me = walk.start(x, y); }; window.__stand = (x, y, at, hide, n = 1, z, k = 1) => { view.lens(k); me = walk.start(x, y, z); face(at); moving = null; if (hide) $('intro').hidden = true; return shot(n); }; window.__go = (i, n = 1) => { if (!tour) { $('intro').hidden = true; tour = { i: -1 }; } go(i); arrive(place.path[phase.id][i]); seen = i; view.lens(place.path[phase.id][i].lens || 1); return shot(n); };
+window.__me = () => ({ ...me, yaw, pitch, tour: tour && { i: tour.i, strayed: tour.strayed, road: tour.road?.id, way: tour.way?.id }, moving: !!moving, ratio, expo: view.expo }); window.__run = secs => { let t = 0; for (; t < secs && moving; t += 1 / 30) { step(1 / 30); lens(1 / 30); } for (let i = 0; i < 90; i++) lens(1 / 30); return { still: !moving, took: Math.round(t) }; }; window.__tick = (dt, { walk: k = 0, yaw: a = 0 }) => { yaw += a; if (k) me = walk.move(me, Math.sin(yaw) * k, Math.cos(yaw) * k); return draw(!!(k || a), dt); }; window.__road = async (id, at = '', w = null, i = 0) => { const r = place.roads.find(r => r.id === id); $('intro').hidden = true; if (w) { tour = { i: -1, road: r, way: r.ways.find(q => q.id === w) }; tour.list = tour.way.stops; await go(i); } else { tour = { i: -1, road: r, list: [...r.lead, r.hub] }; await go(r.lead.length); } arrive(trail()[tour.i]); if (at) hub(at); if (ringed) face(ringed.look); return { ...me }; }; window.__put = (x, y) => { me = walk.start(x, y); }; window.__stand = (x, y, at, hide, n = 1, z, k = 1) => { view.lens(k); me = walk.start(x, y, z); face(at); moving = null; if (hide) $('intro').hidden = true; return shot(n); }; window.__go = (i, n = 1) => { if (!tour) { $('intro').hidden = true; tour = { i: -1 }; } go(i); arrive(place.path[phase.id][i]); seen = i; view.lens(place.path[phase.id][i].lens || 1); return shot(n); };

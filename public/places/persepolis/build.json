@@ -1,12 +1,12 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/persepolis/place.json": "4ca966b96f483a321bca7dae9d5b26937be0a5ac1ffe12546fddbd8721001384",
+  "public/places/persepolis/place.json": "6a0579d4693042b074dd8c8f427263de1c77d3a2cfd316b502ef224785882b6e",
   "tools/places/lib.mjs": "932f66b72badf903e993af074136333892e1ff3b9467029d598c0fbe05465bc6",
-  "tools/places/persepolis/model.mjs": "9fe3692f5264a07526d439149eab44f5fd25764430d1b8861c8ce89065e2da23",
+  "tools/places/persepolis/model.mjs": "6e0bd798313979666bf523a5d2ec1ddcac61817118c3c201734e354ac43d5cd2",
   "tools/places/persepolis/garden.mjs": "a03207cd89b70ca309bddd5e3fe453ec403596b6f52f14909d5f5e7751e0ca1c",
   "tools/places/persepolis/terrain.json": "a6658b2f601c1d6275bdf6eb9c6c75c8143b1393a6b9aba162b09f33a5c5e42b",
-  "public/places/persepolis/reliefs.json": "919adf9a51641a24b07c7d7b10ded9d6a8300b8a5b7571f6b3cbd7cc9e05cb1e"
+  "public/places/persepolis/reliefs.json": "22802bb8b1aebed51be580a797d106a897b70555dabf4737507558dfd39d4451"
  },
  "phases": {
   "before": {
@@ -14,12 +14,12 @@
     "ground",
     "plants"
    ],
-   "triangles": 399184,
-   "bytes": 244656,
-   "shape": "da1a4652818578b88db816af5a873f4d94f914ae109a7446699c7c206a5fa063",
+   "triangles": 401392,
+   "bytes": 255616,
+   "shape": "61f720d097088e7841dba2e492ae4592dd1e95f45f17dffe54a8d7204102c1ca",
    "files": {
-    "model-before.glb": "5fd98c7ebf8d65119f41b07c89597753b9d2f93a9149ff3389cdc9cd8a8d4ff5",
-    "walk-before.json": "f4f04ceff157de56e39eb33d192f0ea414758e015f2cdb824e65e8d3ac495dea"
+    "model-before.glb": "d6075a9bcb9b5a2fb5dc0d3fef51a1dddcb7609123f4d069e7686878c5a5f863",
+    "walk-before.json": "a565052fdfd56859405881bcf87663643f9db6f60eb38af472b1681a9e8d43ce"
    }
   },
   "building": {
@@ -33,6 +33,7 @@
     "ground",
     "people",
     "plants",
+    "quarry",
     "south-stair",
     "tachara-columns",
     "tachara-floor",
@@ -44,12 +45,12 @@
     "treasury",
     "tripylon-base"
    ],
-   "triangles": 5691002,
-   "bytes": 1733988,
-   "shape": "42b7299a4d93b7cf8f64054c64fa2a006f7f9fd02a62f8d4cfa61d896d97c484",
+   "triangles": 5696824,
+   "bytes": 1782920,
+   "shape": "f71288662a0237a5b6e022411ba9f2b16128064d06f2437836d46525e436849a",
    "files": {
-    "model-building.glb": "3d052a4e8728628b8e54bea2ba621e4c24a1764d7d8dc317a689bd1f42b12fae",
-    "walk-building.json": "b792982373b2b7e34cb8ae563e6713702394c0aae06c121385badd2dc91024a9"
+    "model-building.glb": "8fd04fbbc6f7ae8632cd7e072f4ca61681b4c113998c50b2065c6b243cc3d4ca",
+    "walk-building.json": "a1db85d0a474413d7ba8c81ee680d14e370dcf3ae5fb8c6cf28e2be9c576e1c1"
    }
   },
   "complete": {
@@ -97,6 +98,7 @@
     "palace-h",
     "people",
     "plants",
+    "quarry",
     "tachara-columns",
     "tachara-floor",
     "tachara-frames",
@@ -109,12 +111,12 @@
     "tripylon-frames",
     "tripylon-walls"
    ],
-   "triangles": 11592040,
-   "bytes": 4133860,
-   "shape": "43335feffcd583cc6f4d1cd26ba9fb8d75dec9ee90289d71d0e71daa048bdc23",
+   "triangles": 11597948,
+   "bytes": 4183920,
+   "shape": "be347757b272fcc79ef80fe2d8fab71194ed35db763df6ea7ab3c650f04b0640",
    "files": {
-    "model-complete.glb": "b5eb5d2c3c431e88238ac44c2e43023c436eed684d3b86ca901c955a5369b5ae",
-    "walk-complete.json": "708ca9b3389217e9c0b1df51a8583c576ab51f9343315bc03321135d51bcfa9c"
+    "model-complete.glb": "9cd82991b5881aef97bd3df31b4b8e234fbb1408972b56c2985fbaf440345120",
+    "walk-complete.json": "7d2b889245890ef8cb38b1926d8c8460a18bf105d8592e594c4099245b5145ed"
    }
   },
   "burned": {
@@ -148,6 +150,7 @@
     "hundred-walls",
     "palace-h",
     "plants",
+    "quarry",
     "tachara-floor",
     "tachara-frames",
     "tachara-platform",
@@ -159,12 +162,12 @@
     "tripylon-walls",
     "unfinished-gate"
    ],
-   "triangles": 6597628,
-   "bytes": 2844380,
-   "shape": "41b90c5e17d4372f0fdc6f7b3e097ee5bad93fd36af3a25fce65494b40d786fd",
+   "triangles": 6603428,
+   "bytes": 2887664,
+   "shape": "7223119d05cdd4793528e6b192a897de13e03f745de521df3792679135efc5ca",
    "files": {
-    "model-burned.glb": "2d81df137042c5ff2e8fe76b6a3e03430fb3954866fa9cfbdb344ce57e4e8ede",
-    "walk-burned.json": "b2131882055d3add298d779cbb6864cc4724b392f21610dc03389a35120ef3b9"
+    "model-burned.glb": "8baf2e4e8302fad84e53b1ab372eeecf103eac31a969c8acb0d250d3e8af5047",
+    "walk-burned.json": "ff8b5ea74923f088b2ade6573e134ffa33dcdd11222aeb78ed14ff155dd58cf8"
    }
   }
  }

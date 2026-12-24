@@ -383,8 +383,10 @@ def make():
         fig(n, w=.33, x=.155)
         if n != 'lord2':
             fig(n + '_bare', n, w=.33, x=.155, px=230, ground=BARE)  # in the doorways of the Hundred Column Hall
-    for n in ('lord', 'usher2', 'bowls', 'vase', 'cloth', 'rings', 'bare'):
+    for n in ('lord', 'usher2', 'bowls', 'vase', 'cloth', 'rings', 'saka'):
         fig(n)
+    fig('baskets', w=.52, x=.29, px=380)
+    fig('donkey', None, .92, .405, .405, px=380, yaw=0, deep=.034, edge=.014, reach=.09)
     fig('usher', w=.44, x=.225)
     for n, w, x in (('horse', 1.2, .6), ('bull', 1.18, .64), ('camel', 1.34, .55), ('ram', .8, .39)):
         fig(n, None, w, x, {'ram': .55, 'camel': .40}.get(n, .477), yaw=0, deep=.034, edge=.014, reach=.09)

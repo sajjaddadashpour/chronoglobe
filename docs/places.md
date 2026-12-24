@@ -103,6 +103,15 @@ phases and sources from it, so a correction shows in both.
   `museum`: what it is, its date, holder, number, credit line, rights, page and picture. Use only pictures the museum gives away
   free. If the picture does not load, the card links to the museum. A text to read has `kind: "text"` and `lines`, pairs of the
   original and its translation.
+- `roads` (optional): a walk that starts from one question about one thing. Each has `id`, `name`, `phase`, and
+  - `mark`: the question mark in the scene that opens it (`name`, `at`, `face`, `reach`);
+  - `lead`: the stops on the way there, written like those of `path`, each also with a `label` and `sources`;
+  - `hub`: the thing itself, with `asks`: questions a visitor may put to it, each with its answer (`text`), `label` and `sources`;
+  - `ways`: the roads onward, each with `name`, `hint` and its own stops. A stop may name another `phase`: the road then jumps in time;
+  - `peoples` (optional): the groups of figures on a carving, by their number `d`. The model gives their places as `groups` in
+    `walk-<phase>.json`, so a tap on the carving finds the group. `peoples_sources` is the source they share.
+  All of it speaks through the one caption at the foot of the picture; never add a second panel. The address
+  `/place/<slug>/3d/?year=<year>&road=<id>` opens the road at its first stop without the start card, so a film can end on that same view.
 - A phase with `bare: true` shows the carvings without paint.
 - `stories`: videos about a phase, as `{"phase": "complete", "url": "..."}`. The start card then
   offers **Watch the story**. Link to a phase from a story with the permanent address.
@@ -141,6 +150,11 @@ the exact position. Where buildings stand is labelled once for the whole place, 
   carvings give no hour.
 - The procession with gifts is an illustration. Dress, gifts and animals follow the Apadana stairway (Schmidt,
   pp. 85-90). Its way, pace and size are ours.
+- The gift-bearers: groups 4 to 18 of the 23 stand on the main wall in Schmidt's order (pp. 84-90), with fewer people than
+  the originals and without lances, shields and skins. Not made: groups 1 to 3 on the inner wall of the outer stair and 19 to
+  23 on the front of the inner stair. The quarry's place and shape are ours; how it was worked follows Schmidt p. 57.
+- To check: whether the unfinished double-bull capital that Schmidt saw northeast of the terrace is still there, and the
+  wages in tablet 24 against newer readings than Cameron's (1948).
 - Gardens and water (`tools/places/persepolis/garden.mjs`): no garden bed has been found on the terrace.
   Schmidt was sure that gardens existed there (p. 42) and leaves open whether the courts by the Harem were
   gardens (p. 255). Their stone channels copy the garden of Pasargadae. On the plain, the ditch grid follows the

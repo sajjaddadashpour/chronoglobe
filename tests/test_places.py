@@ -62,6 +62,18 @@ def problems(p):
             for x in s['elements']:
                 if x not in ids or next(e for e in p['elements'] if e['id'] == x)['phases'][ph] == 'absent':
                     out.append(f'path {ph}: {s["title"]} names {x}, which is not there')
+    for r in p.get('roads', []):
+        walk = r['lead'] + [r['hub']] + [s for w in r['ways'] for s in w['stops']]
+        for x in walk + r['hub']['asks'] + [{**q, 'sources': q.get('sources') or r['peoples_sources']} for q in r.get('peoples', [])]:
+            name, cited = x.get('title') or x.get('ask') or x['name'], [src.get(s['id']) for s in x.get('sources', [])]
+            if not cited or None in cited or any(s['opened'] == 'no' for s in cited):
+                out.append(f'road {r["id"]}: {name} has no opened source')
+            elif x.get('label') not in labels.KEYS or (x['label'] == 'confirmed' and not any(labels.is_checking_source(s['tier'], s['opened']) for s in cited)):
+                out.append(f'road {r["id"]}: {name} has no label its sources can carry')
+        for s in walk:
+            for x in s['elements']:
+                if x not in ids or next(e for e in p['elements'] if e['id'] == x)['phases'][s.get('phase') or r['phase']] == 'absent':
+                    out.append(f'road {r["id"]}: {s["title"]} names {x}, which is not there')
     for f in p.get('finds', []):
         m = f.get('museum')
         if not f.get('sources') or any(x['id'] not in src or src[x['id']]['opened'] == 'no' for x in f['sources']):
@@ -202,6 +214,13 @@ class Models(unittest.TestCase):
 
 
 class Pages(unittest.TestCase):
+    def test_a_road_names_the_carved_groups(self):
+        for s in places3d.SLUGS:
+            p = load(s)
+            for r in p.get('roads', []):
+                carved = {g['d'] for g in load(s, f'walk-{r["phase"]}.json').get('groups', [])}
+                self.assertEqual(carved, {q['d'] for q in r.get('peoples', [])}, 'every carved group can be asked about, and no other')
+
     def test_routes(self):
         self.assertEqual(places3d.route('/place/persepolis/3d'), (301, 'location', '/place/persepolis/3d/'))
         self.assertEqual(places3d.route('/place/persepolis/3d/')[0], 200)

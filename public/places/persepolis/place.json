@@ -1064,6 +1064,35 @@
    }
   },
   {
+   "id": "quarry",
+   "building": "site",
+   "name": "A quarry on the mountain",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: ancient quarries are known around Persepolis, but this one is ours.",
+   "what": "Benches of limestone cut back into the slope above the terrace. Narrow slots part the blocks, and a row of wooden wedges waits to split one off.",
+   "assumed": [
+    "This spot, its size and its shape. We placed it on the slope northeast of the terrace, where an abandoned capital was found.",
+    "How the blocks and the workers stand."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "Many ancient limestone quarries lie near Persepolis, marked by grids of parallel slots. Rows of hollows suggest that wooden wedges, which swell when wet, split off the slabs (p. 57). A roughly carved double-bull capital was left on the slope of the valley northeast of the terrace."
+    },
+    {
+     "id": "stoneworking",
+     "says": "Stone was cut in the mountains around the plain, up to about 40 km away."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "standing",
+    "complete": "standing",
+    "burned": "standing"
+   }
+  },
+  {
    "id": "apadana-podium",
    "building": "apadana",
    "name": "Apadana: podium",
@@ -1124,7 +1153,7 @@
    "what": "Guards, nobles, and peoples of the empire bringing gifts, with a lion attacking a bull in each corner. On two panels stand the words of Xerxes, in Old Persian signs.",
    "assumed": [
     "Every figure is made anew by us in the manner of the carvings: people and animals are shaped in 3D and pressed into a low relief. None is a copy or a scan of a real one.",
-    "The order of the delegations and the number of figures. The originals are far richer.",
+    "The number of figures. Fifteen of the 23 delegations are here, numbers 4 to 18 of the excavation report, in its order. They have fewer people than the originals, and no lances, shields or animal skins.",
     "Most of the colours. Blue, red and gold are attested, their exact places mostly not. Schmidt left the colour of the background open; the later study reads it as Egyptian blue.",
     "The text is the real one (XPb), spelled out sign by sign by the usual rules of the script and set in our own lines. The blue in the signs is a guess."
    ],
@@ -1268,7 +1297,8 @@
    "why": "Rebuilt from the evidence below. Its exact form is not certain.",
    "what": "Double bulls in the hall and the north and west porticoes, horned lions on the east.",
    "assumed": [
-    "The animals are modelled anew after the measurements and are not scans.", "After the fire: where the broken pieces lie, and how each one broke. Those inside the hall are ours; the report names pieces from the north, west and east.",
+    "The animals are modelled anew after the measurements and are not scans.",
+    "After the fire: where the broken pieces lie, and how each one broke. Those inside the hall are ours; the report names pieces from the north, west and east.",
     "The paint. Every colour on the capitals is our guess, after the blue found on a stone bull and the red, blue and green found on carvings of the site. The menu can show bare stone instead."
    ],
    "sources": [
@@ -4148,7 +4178,8 @@
     ],
     "text": "Broken bulls lie where the roof beams once rested on their backs. Thirteen columns stand today; more stood after the fire than we show.",
     "elements": [
-     "apadana-capitals", "apadana-columns",
+     "apadana-capitals",
+     "apadana-columns",
      "ash"
     ]
    },
@@ -4510,6 +4541,670 @@
    "cite": "The Cleveland Museum of Art, \"Guardsman in Procession\", 1943.279",
    "url": "https://www.clevelandart.org/art/1943.279",
    "note": "Read on 2026-12-24 with a web reader that returns summaries and short quotes."
+  },
+  {
+   "id": "stoneworking",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "\"Stoneworking Techniques at Persepolis from Quarry to the Terrace\", International Journal of the Society of Iranian Archaeologists",
+   "url": "https://ijas.usb.ac.ir/article_6863.html",
+   "note": "Read in summary."
+  },
+  {
+   "id": "cameron1948",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "George G. Cameron, Persepolis Treasury Tablets, OIP 65, 1948",
+   "url": "https://isac-assets.s3.amazonaws.com/isac-publications/oip65.pdf",
+   "note": "The wages paid in silver by the treasury, free from its publisher. Opened, and read for tablets 9 and 24."
+  },
+  {
+   "id": "hallock1969",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Richard T. Hallock, Persepolis Fortification Tablets, OIP 92, 1969",
+   "url": "https://isac-assets.s3.amazonaws.com/isac-publications/oip92.pdf",
+   "note": "The rations, herds and journeys, free from its publisher. Opened, and read for the camels and the sheep taken as tax."
+  },
+  {
+   "id": "iranica-satrapies",
+   "tier": "reference",
+   "opened": "excerpt",
+   "cite": "Bruno Jacobs, \"Achaemenid Satrapies\", Encyclopaedia Iranica",
+   "url": "https://iranicaonline.org/articles/achaemenid-satrapies",
+   "note": "Read with a web reader that returns summaries and short quotes."
+  },
+  {
+   "id": "atlas-persepolis",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Chronoglobe Atlas, \"Persepolis as a capital, 518-330 BCE\"",
+   "url": "https://github.com/sajjaddadashpour/chronoglobe-atlas/blob/4d33ac19bd03041bb31437dfebf26655549c26e8/capitals/achaemenid/achaemenid-capital-persepolis.yaml",
+   "note": "Our own open record, with its sources."
+  },
+  {
+   "id": "atlas-governance",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Chronoglobe Atlas, \"King of Kings; satrapal administration, 550-330 BCE\"",
+   "url": "https://github.com/sajjaddadashpour/chronoglobe-atlas/blob/4d33ac19bd03041bb31437dfebf26655549c26e8/layers/governance/achaemenid/achaemenid-governance-02.yaml",
+   "note": "Our own open record, with its sources."
+  }
+ ],
+ "roads": [
+  {
+   "id": "gifts",
+   "name": "Who had the gift-bearers carved?",
+   "phase": "complete",
+   "choose": "Choose your road",
+   "mark": {
+    "name": "Who had this carved?",
+    "at": [
+     -14.8,
+     62.05,
+     3.45
+    ],
+    "face": [
+     0,
+     1
+    ],
+    "reach": 22
+   },
+   "of": 23,
+   "lead": [
+    {
+     "title": "One question",
+     "at": [
+      -149,
+      125.5
+     ],
+     "look": [
+      -40,
+      125.5,
+      1
+     ],
+     "via": [],
+     "label": "unconfirmed-lead",
+     "text": "Somewhere behind those walls, 23 peoples carved in stone bring gifts to a king. Who had them carved, and how do we know? Let us walk in and ask. This garden is our guess at what stood outside.",
+     "elements": [
+      "garden-avenue"
+     ],
+     "sources": [
+      {
+       "id": "boucharlat2012",
+       "says": "Ditches show that the plain below the terrace was laid out in plots."
+      },
+      {
+       "id": "schmidt1953",
+       "says": "The 23 delegations on the Apadana stairways (pp. 84-90)."
+      }
+     ]
+    },
+    {
+     "title": "The great stairway",
+     "at": [
+      -90,
+      138
+     ],
+     "look": [
+      -48,
+      118,
+      -4
+     ],
+     "via": [],
+     "lens": 1.2,
+     "label": "confirmed",
+     "text": "The steps are only 10 cm high, so a crowd in long robes could climb them slowly. Nobody wrote down which way the gift-bearers came in. This is the grandest way.",
+     "elements": [
+      "grand-stair"
+     ],
+     "sources": [
+      {
+       "id": "schmidt1953",
+       "says": "Describes the stairway and its low steps."
+      }
+     ]
+    },
+    {
+     "title": "Gate of All Lands",
+     "at": [
+      -36,
+      117
+     ],
+     "look": [
+      -21,
+      125.5,
+      4.2
+     ],
+     "via": [],
+     "lens": 1.1,
+     "label": "confirmed",
+     "text": "Xerxes built this gate and wrote its name on it: Gate of All Lands. Keep that name in mind. The wall you are about to see says the same thing in pictures.",
+     "elements": [
+      "gate-doors"
+     ],
+     "sources": [
+      {
+       "id": "livius-xpa",
+       "says": "The inscription of Xerxes that names the gate."
+      }
+     ]
+    }
+   ],
+   "hub": {
+    "title": "The gift-bearers",
+    "at": [
+     -14.8,
+     67.3
+    ],
+    "look": [
+     -14.8,
+     61.9,
+     1.6
+    ],
+    "via": [],
+    "label": "confirmed",
+    "text": "The excavators counted 23 peoples here, walking towards the king with gifts. Fifteen of them stand on this stretch of wall. Tap any group to meet it, or ask the wall a question.",
+    "elements": [
+     "apadana-figures",
+     "apadana-stairs"
+    ],
+    "sources": [
+     {
+      "id": "schmidt1953",
+      "says": "A procession of 23 delegations on each of the two great stairways (pp. 82-90)."
+     }
+    ],
+    "asks": [
+     {
+      "ask": "Who had it carved?",
+      "label": "confirmed",
+      "text": [
+       "King Xerxes. He put his own name on the wall beside it, and he does not mention his father Darius, who had begun the hall behind.",
+       "Bricks from the hall tell it differently: there Xerxes stresses what his father built. So the excavator concluded that Darius began the hall, and that the stairs and their carvings belong to the reign of Xerxes, 486 to 465 BCE."
+      ],
+      "sources": [
+       {
+        "id": "livius-xpb",
+        "says": "The words of Xerxes on this wall."
+       },
+       {
+        "id": "schmidt1953",
+        "says": "The stairway texts leave out Darius, which \"leaves little doubt\" that the reliefs were made in the time of Xerxes (p. 82)."
+       },
+       {
+        "id": "atlas-persepolis",
+        "says": "Persepolis in our Atlas, with its dates and sources."
+       }
+      ]
+     },
+     {
+      "ask": "How do we know who they are?",
+      "label": "debated",
+      "text": [
+       "No names are written beside them. The kings' tombs near here show peoples of the empire too, and those have names. Excavators compared hats, coats and shoes.",
+       "The match is not always sure. The report puts a question mark after 14 of the 23.",
+       "The twin of this wall, on the east stairs, lay under fallen mud brick until 1932. That is why its carving stayed sharp, and why the report can describe the gifts so closely."
+      ],
+      "sources": [
+       {
+        "id": "schmidt1953",
+        "says": "Peoples identified by comparing them with the throne-bearers of the royal tombs, \"who are identified by inscriptions\" (pp. 84-90)."
+       },
+       {
+        "id": "schmidt1953",
+        "says": "The eastern stairway was found by Herzfeld in 1932, protected by a thick layer of mud-brick debris (p. 82)."
+       }
+      ]
+     },
+     {
+      "ask": "What is still not known?",
+      "label": "debated",
+      "text": [
+       "What day this is. The excavator thought of the New Year feast, but wrote \"presumably\", and it is still argued. Whether these are gifts or taxes is argued too.",
+       "What you see here is our own carving. We made 15 of the 23 groups, with fewer people than the original and without the lances, shields and animal skins. The colours are partly a guess."
+      ],
+      "sources": [
+       {
+        "id": "schmidt1953",
+        "says": "\"The reliefs presumably depict the Iranian New Year's festival\" (p. 82). Traces of paint were found on the buried carvings (p. 82, note 90)."
+       },
+       {
+        "id": "iranica",
+        "says": "Discusses the festival and the purpose of Persepolis."
+       }
+      ]
+     }
+    ]
+   },
+   "peoples": [
+    {
+     "d": 4,
+     "name": "Arians? From western Afghanistan",
+     "label": "debated",
+     "page": "85",
+     "text": [
+      "They bring two bowls, a two-humped camel and the skin of a big cat. We left out the skin.",
+      "The report puts a question mark after this name."
+     ]
+    },
+    {
+     "d": 5,
+     "name": "Babylonians, from southern Iraq",
+     "label": "confirmed",
+     "page": "85",
+     "text": [
+      "They bring bowls, a fringed cloth and a humped bull."
+     ]
+    },
+    {
+     "d": 6,
+     "name": "Syrians",
+     "label": "confirmed",
+     "page": "85",
+     "text": [
+      "They bring vessels, bowls, two gold-coloured rings and a chariot. On the real wall two stallions draw it."
+     ]
+    },
+    {
+     "d": 7,
+     "name": "Arachosians? From southern Afghanistan",
+     "label": "debated",
+     "page": "85-87",
+     "text": [
+      "They bring two bowls, a two-humped camel and the skin of a big cat. We left out the skin.",
+      "The report puts a question mark after this name."
+     ]
+    },
+    {
+     "d": 8,
+     "name": "Cilicians? From southern Turkey",
+     "label": "debated",
+     "page": "87",
+     "text": [
+      "They bring bowls, animal skins, a cloth and two rams. We show cloth in place of the skins.",
+      "The report puts a question mark after this name."
+     ]
+    },
+    {
+     "d": 9,
+     "name": "Cappadocians? From central Turkey",
+     "label": "debated",
+     "page": "87",
+     "text": [
+      "They bring a horse with a bell on its chest, a coat, an overcoat and trousers.",
+      "The report puts a question mark after this name."
+     ]
+    },
+    {
+     "d": 10,
+     "name": "Egyptians",
+     "label": "confirmed",
+     "page": "88",
+     "text": [
+      "They come barefoot, with folded cloth and a bull. On the east stairs their upper half is lost. Our bull has a hump; theirs is not described with one."
+     ]
+    },
+    {
+     "d": 11,
+     "name": "Pointed-hat Scythians, from the steppe of Central Asia",
+     "label": "confirmed",
+     "page": "88",
+     "text": [
+      "They bring a horse, two rings and clothes. Unlike most of the others, every one of them keeps a sword."
+     ]
+    },
+    {
+     "d": 12,
+     "name": "Ionians? Greeks from western Turkey",
+     "label": "debated",
+     "page": "88",
+     "text": [
+      "They bring cups, bowls, folded cloth and cones in thin wavy layers. The report does not say what the cones are. Others have taken them for Lydians, their neighbours.",
+      "The report puts a question mark after this name."
+     ]
+    },
+    {
+     "d": 13,
+     "name": "Parthians? From northeastern Iran",
+     "label": "debated",
+     "page": "88",
+     "text": [
+      "They bring two pairs of bowls and a two-humped camel.",
+      "The report puts a question mark after this name."
+     ]
+    },
+    {
+     "d": 14,
+     "name": "Gandarians? From northwestern Pakistan",
+     "label": "debated",
+     "page": "88",
+     "text": [
+      "They bring a humped bull, lances and a round shield. We left out the weapons.",
+      "The report puts a question mark after this name."
+     ]
+    },
+    {
+     "d": 15,
+     "name": "Bactrians? From northern Afghanistan",
+     "label": "debated",
+     "page": "88",
+     "text": [
+      "They bring bowls and the two-humped camel, which is still called the Bactrian camel today.",
+      "The report puts a question mark after this name."
+     ]
+    },
+    {
+     "d": 16,
+     "name": "Sagartians? From Iran",
+     "label": "debated",
+     "page": "88",
+     "text": [
+      "They bring a coat, an overcoat, trousers and a horse. Nobody is sure where they lived. The report argues for somewhere near Media, from their dress.",
+      "The report puts a question mark after this name."
+     ]
+    },
+    {
+     "d": 17,
+     "name": "Sogdians? From Uzbekistan and Tajikistan",
+     "label": "debated",
+     "page": "88-89",
+     "text": [
+      "They bring a sword, rings, two battle-axes and a horse, and keep their own weapons.",
+      "The report puts a question mark after this name."
+     ]
+    },
+    {
+     "d": 18,
+     "name": "Indians, from the Indus valley",
+     "label": "confirmed",
+     "page": "89",
+     "text": [
+      "One carries a pole with two baskets. The jars in them may be gold, or full of gold dust: the report asks but does not settle it. They also bring a donkey and battle-axes."
+     ]
+    }
+   ],
+   "peoples_sources": [
+    {
+     "id": "schmidt1953",
+     "says": "Describes this group on both stairways (p. {pages}). Where they lived is given in today's names, roughly."
+    }
+   ],
+   "ways": [
+    {
+     "id": "rule",
+     "name": "How the empire was governed",
+     "hint": "Ushers, governors and an office that wrote on clay",
+     "stops": [
+      {
+       "title": "One usher, one people",
+       "at": [
+        -10.6,
+        65.4
+       ],
+       "look": [
+        -12.6,
+        61.9,
+        1.5
+       ],
+       "via": [],
+       "lens": 1.3,
+       "label": "confirmed",
+       "text": "A Persian or a Median usher with a staff walks ahead of every people. The two take turns down the whole line. Most groups come without weapons, but the pointed-hat Scythians keep theirs. This is the empire as its king wished it to be seen: many peoples, each in its place.",
+       "elements": [
+        "apadana-figures"
+       ],
+       "sources": [
+        {
+         "id": "schmidt1953",
+         "says": "Each delegation is preceded by an usher, Persians and Medes alternating, with a staff of office (p. 84). \"Significantly, all members\" of the Scythian group are armed (p. 88)."
+        }
+       ]
+      },
+      {
+       "title": "King of many peoples",
+       "at": [
+        -21.6,
+        66.4
+       ],
+       "look": [
+        -22.8,
+        61.9,
+        1.7
+       ],
+       "via": [],
+       "lens": 1.3,
+       "label": "debated",
+       "text": "Beside the carving Xerxes calls himself \"king of lands of many peoples\". Governors, called satraps, ruled the lands for him and raised taxes and soldiers. The Greek writer Herodotus counted twenty provinces. Historians today doubt his list.",
+       "elements": [
+        "apadana-figures"
+       ],
+       "sources": [
+        {
+         "id": "livius-xpb",
+         "says": "\"King of lands of many peoples.\""
+        },
+        {
+         "id": "iranica-satrapies",
+         "says": "What satraps did, and why the list of Herodotus is judged unreliable."
+        },
+        {
+         "id": "atlas-governance",
+         "says": "The government of the empire in our Atlas."
+        }
+       ]
+      },
+      {
+       "title": "An office of clay",
+       "at": [
+        177,
+        -87.8
+       ],
+       "look": [
+        150,
+        -97,
+        -1
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Power also needed clerks. More than 20,000 clay tablets lay in a corner of the terrace, and close to 200 more in this Treasury. They note food, wages and journeys. A traveller on the king's business carried a sealed permit and drew food at stations along the road.",
+       "elements": [
+        "treasury"
+       ],
+       "sources": [
+        {
+         "id": "iranica-tablets",
+         "says": "The Fortification archive, 509-494 BCE, with 20,000 to 25,000 tablets, and the Treasury archive, 492-457 BCE; travellers with sealed authorisations."
+        },
+        {
+         "id": "hallock1969",
+         "says": "The travel rations, tablet by tablet."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stone",
+     "name": "How the stone was carved",
+     "hint": "A quarry, a carver's pay, and a gate that was never finished",
+     "stops": [
+      {
+       "title": "Water, wood and patience",
+       "at": [
+        306,
+        140.6
+       ],
+       "look": [
+        305,
+        124,
+        14
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Masons cut narrow slots round a block of limestone, then set a row of wooden wedges. Wet wood swells, and the block splits off. It was shaped roughly on the spot, which left less to carry. Real quarries lie all round Persepolis. This one is our picture of them.",
+       "elements": [
+        "quarry"
+       ],
+       "sources": [
+        {
+         "id": "schmidt1953",
+         "says": "Quarries marked by grids of slots; rows of hollows that suggest wooden wedges \"which increased in size when moistened\"; pieces roughly shaped before transport (p. 57)."
+        },
+        {
+         "id": "stoneworking",
+         "says": "Stone came from mountains up to about 40 km away."
+        }
+       ]
+      },
+      {
+       "title": "What a carver earned",
+       "at": [
+        -14.8,
+        64.9
+       ],
+       "look": [
+        -15.6,
+        61.9,
+        1.5
+       ],
+       "via": [],
+       "lens": 1.3,
+       "label": "confirmed",
+       "text": [
+        "A clay tablet from 479 BCE pays 28 people who made \"reliefs of stone and wood\" here. In a month 11 of them earned 1½ shekels of silver, 7 earned ¾, and 10 earned ½. They were paid in sheep, at 3 shekels a sheep.",
+        "Check the clerk's sum: that makes 26¾ shekels a month, or 53½ for two months. The tablet says 53½. The best paid carver earned one sheep in two months. We cannot say that they carved this very wall."
+       ],
+       "elements": [
+        "apadana-figures"
+       ],
+       "sources": [
+        {
+         "id": "cameron1948",
+         "says": "Tablet 24, year 7 of Xerxes, months 1 and 2: 5 karsha and 3½ shekels; a karsha is ten shekels (pp. 124-125). The sum per month and the sheep in two months are our arithmetic."
+        }
+       ]
+      },
+      {
+       "title": "The gate that stopped",
+       "phase": "burned",
+       "at": [
+        141,
+        103
+       ],
+       "look": [
+        148.8,
+        107.8,
+        3
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "We have jumped to 330 BCE, after the fire. This gate was never finished. Its column is smooth, on a base that is only half done: the grooves were to be cut after it was set up. Finished work hides how it was made. Unfinished work shows it.",
+       "elements": [
+        "unfinished-gate"
+       ],
+       "sources": [
+        {
+         "id": "schmidt1953",
+         "says": "\"Part of a plain column shaft, undoubtedly meant to be carved with flutes, stands on a partly finished base\" (p. 130)."
+        },
+        {
+         "id": "livius",
+         "says": "Dates the gate to 360-338 BCE."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "land",
+     "name": "What the gifts say about farming and animals",
+     "hint": "Camels, flocks and a garden list",
+     "stops": [
+      {
+       "title": "The best of each land",
+       "at": [
+        -17.4,
+        65.6
+       ],
+       "look": [
+        -16.6,
+        61.9,
+        1.8
+       ],
+       "via": [],
+       "lens": 1.2,
+       "label": "confirmed",
+       "text": "Look at the animals: horses, humped bulls, rams, a donkey, and camels with two humps. Further along, a group thought to be Arabians brings a camel with one hump. Each people is shown with what its own land raised, so the wall is also a map of herds.",
+       "elements": [
+        "apadana-figures"
+       ],
+       "sources": [
+        {
+         "id": "schmidt1953",
+         "says": "Lists the animals of every group: two-humped camels with groups 4, 7, 13 and 15, a one-humped camel with group 20 (pp. 85-89)."
+        },
+        {
+         "id": "iranica-tablets",
+         "says": "The archives record sheep and goats, cattle, horses and poultry."
+        }
+       ]
+      },
+      {
+       "title": "Thirty-three camels",
+       "at": [
+        -92,
+        128
+       ],
+       "look": [
+        -96,
+        121,
+        -10.4
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Carvings can flatter, so ask the clerks. In 500 BCE a man called Bawuksamira led 33 camels of the king to Susa, and a month later he brought all 33 back. A storehouse gave flour for them and wrote it down. Another tablet counts 382 sheep taken as tax. The camel here is our own.",
+       "elements": [
+        "animals"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "Tablets PF 1787 and PF 1786, year 22 of Darius, for the camels; PF 268 for the 382 sheep. The year 500 BCE is our reckoning from the king's 22nd year."
+        }
+       ]
+      },
+      {
+       "title": "Trees on a list",
+       "at": [
+        22,
+        -85.5
+       ],
+       "look": [
+        30,
+        -66,
+        3
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "The kings also planted. One tablet counts seedlings for the royal gardens: 114 apple, 22 mulberry, 54 olive, 80 date and 57 pear. That is 327 young trees. We planted this palace garden from what the sources name. Its place here is our guess.",
+       "elements": [
+        "garden-palace"
+       ],
+       "sources": [
+        {
+         "id": "achaemenica-garden",
+         "says": "The seedling tablet, PFa 33. The total is our sum."
+        },
+        {
+         "id": "schmidt1953",
+         "says": "Gardens \"undoubtedly existed at all feasible spots on the Terrace\" (p. 42)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

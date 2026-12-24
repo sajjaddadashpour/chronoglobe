@@ -290,7 +290,7 @@ def head_parts(b, P, who):
     ang = np.arctan2(q[:, 1], x + .065)
     long = who.get('beard', .06)
     bun = np.exp(-(((zz + .062) / .05) ** 2)) * step(-.06, -.10, x)
-    under = {'fluted': step(.030, .036, zz), 'dome': step(.030, .040, zz) * step(-.13, -.05, x)}.get(who['hat'], 0)
+    under = {'fluted': step(.030, .036, zz), 'pointed': step(.030, .040, zz), 'dome': step(.030, .040, zz) * step(-.13, -.05, x)}.get(who['hat'], 0)
     s1 = snails(ang * .105, zz, .0185) if who.get('curls', True) else .5 + .5 * np.sin(ang * 95 + 9 * smooth_noise(q, 9, 3))
     fine = smooth_noise(q * [1, 1, .25], 170, 5)
     up = hair * (1 - .8 * under) * (.010 + .034 * bun * who.get('bun', 1) + .0072 * s1 + .0007 * fine)
@@ -344,6 +344,12 @@ def cap(kind, E, k):
         v, f = shell([(.001, .138), (.095, .142), (.105, .144), (.1080, .138), (.1045, .12), (.1000, .085), (.0980, .058), (.0975, .034), (.092, .032), (.088, .05)][::-1], 240, lambda a: .022 * (np.abs(np.sin(a * 14)) ** .6 - .6))
         v = v * [1.12, .95, 1.0]
         col = np.full((len(v), 3), (214, 200, 168), float)
+    elif kind == 'pointed':  # the tall stiff cap of the pointed-hat Scythians, with three ribs
+        v, f = shell([(.001, .372), (.012, .362), (.034, .29), (.060, .215), (.086, .145), (.1025, .085), (.1065, .046), (.1065, .022), (.098, .020), (.092, .04)][::-1], 240, lambda a: .003 * np.abs(np.cos(a * 3)) ** 40)
+        v = v * [1.14, .96, 1.0]
+        v[:, 0] -= .32 * np.maximum(0, v[:, 2] - .08) ** 1.5
+        col = np.full((len(v), 3), (196, 168, 120), float)
+        col[np.abs(v[:, 2] - .040) < .010] = (150, 58, 44)
     elif kind == 'fillet':  # twisted cord round the hair, as worn by the guards
         a = np.linspace(0, 2 * np.pi, 200, endpoint=False)
         m = 14
