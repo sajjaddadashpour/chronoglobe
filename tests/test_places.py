@@ -169,6 +169,23 @@ class Models(unittest.TestCase):
                 for ph in v.get('phases') or [q['id'] for q in p['phases']]:
                     self.assertNotEqual(e['phases'][ph], 'absent', (v['file'], ph))
 
+    def test_the_spoken_guide_says_what_the_page_shows(self):
+        for slug in places3d.SLUGS:
+            p = places3d._read(slug, 'place.json')
+            if 'guide' not in p:
+                continue
+            g, here = p['guide'], os.path.join(places3d.DIR, slug, 'guide')
+            self.assertIn('computer voice', g['credit'])
+            clips = places3d._read(slug, 'guide', 'guide.json')
+            stops = {f'{ph}-{i}': s for ph, path in p['path'].items() for i, s in enumerate(path)}
+            self.assertEqual(sorted(clips), sorted(stops))
+            self.assertEqual(sorted(os.listdir(here)), sorted([f'{k}.mp3' for k in stops] + ['guide.json']))
+            for k, s in stops.items():
+                words = json.dumps([f'{s["text"]} {s["know"]}', g['voice'], g['pace'], g['respell']]).encode()
+                self.assertEqual(clips[k]['words'], hashlib.sha1(words).hexdigest()[:12], f'{slug} {k}: run tools/places/narrate.py again')
+                self.assertEqual(' '.join(line for _, line in clips[k]['at']), f'{s["text"]} {s["know"]}')
+                self.assertLess(os.path.getsize(os.path.join(here, f'{k}.mp3')), 150e3)  # fetched one at a time
+
     def test_every_shape_names_its_element(self):
         for s in places3d.SLUGS:
             p = load(s)

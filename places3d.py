@@ -54,7 +54,8 @@ def about(p, url):
     state = {'yes': '', 'excerpt': ' Read in part.', 'no': ' Not opened yet; nothing here rests on it.'}
     sources = ''.join(f'<li><a href="{E(s["url"])}">{E(s["cite"])}</a>.{state[s["opened"]]} <span class="fine">{E(s.get("note", ""))}</span></li>' for s in p['sources'])
     left = ''.join(f'<li>{E(x["name"])}: {E(x["why"])}</li>' for x in p['not_shown'])
-    phases = ''.join(f'<li><a href="?year={x["year"]}">{E(x["date"])}</a>: {E(x["text"])}</li>' for x in p['phases'])
+    phases = ''.join(f'<li><a href="?year={x["year"]}">{E(x["date"])}</a>: {E(x["text"])}'
+                     + ''.join(f' {E(r["title"])}: <a href="{E(r["url"])}">{E(r["name"])}</a>, {r["start"]} to {r["end"]} CE.' for r in x.get('rulers', [])) + '</li>' for x in p['phases'])
     return (f'<h1>{E(p["name"])} in 3D</h1><p>{E(p["summary"])}</p><p>{E(p["frame"]["placement"]["why"])}</p>'
             f'<h2>Phases</h2><ul>{phases}</ul><h2>Every part, its label and its sources</h2>'
             f'<table><tr><th>Part</th><th>Label</th><th>What the sources say</th></tr>{rows}</table>'
@@ -81,17 +82,18 @@ def page(slug):
             '<button id="paint" class="btn" type="button" aria-pressed="true">Painted stone</button>'
             '<button id="evb" class="btn" type="button" aria-pressed="false">Evidence view</button>'
             '<button id="lines" class="btn" type="button" aria-pressed="true" hidden>Real places</button>'
-            '<button id="info" class="btn" type="button">Sources and citation</button></div><div id="goto"></div></section>'
+            '<button id="info" class="btn" type="button">Sources and citation</button></div><p id="ties" class="soft"></p><div id="goto"></div></section>'
             '<div id="finds" class="js"></div>'
             '<div id="years" class="sheet js" role="group" aria-label="Phase"></div>'
             '<section id="card" class="sheet js" aria-label="About this part" hidden></section><section id="evid" class="sheet js" aria-label="Evidence" hidden></section>'
             '<p id="heard" class="js" hidden></p>'
             '<section id="stop" class="sheet js" aria-label="Guided path" hidden></section>'
             f'<section id="intro" class="sheet js" hidden><h2>Walk through {E(p["name"])}</h2><p id="when"></p>'
+            '<p id="says" class="soft" hidden></p><div class="row"><button id="guide" class="btn main" type="button">Follow the guided path</button><button id="free" class="btn" type="button">Walk freely</button><button id="hark" class="btn" type="button" aria-pressed="false">Turn sound on</button></div>'
             '<dl><dt>Walk</dt><dd>W A S D or arrow keys, Shift to run. On a phone, slide your left thumb.</dd><dt>Look</dt><dd>Drag. On a phone, slide your right thumb.</dd>'
             '<dt>Ask</dt><dd>Tap any wall or column for its source and label. Tap a round mark for the real piece in a museum, or a text to read.</dd>'
             '<div id="key" hidden><dt>Lines</dt><dd>A glowing line on the ground: this building stood right here. No line: an educated guess.</dd></div></dl>'
-            '<div class="row"><button id="guide" class="btn main" type="button">Follow the guided path</button><button id="free" class="btn" type="button">Walk freely</button><button id="hark" class="btn" type="button" aria-pressed="false">Turn sound on</button></div></section>'
+            '</section>'
             '<div id="load" class="sheet js" role="status">Opening the place</div><div id="stick" class="js" hidden><i></i></div><div id="live" class="js" aria-live="polite" style="position:absolute;left:-9999px"></div>'
             f'<dialog id="about"><button class="btn close js" type="button">Close</button>{about(p, url)}</dialog>'
             '<script type="module" src="/places/viewer.mjs"></script></body></html>')

@@ -2,7 +2,7 @@
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
   "public/places/ugarit/place.json": "ca78e56accc39a48d46d9b9e059064ec53f58ca80119814911d890950f537319",
-  "tools/places/lib.mjs": "932f66b72badf903e993af074136333892e1ff3b9467029d598c0fbe05465bc6",
+  "tools/places/lib.mjs": "f97c9a0955b79909f54aa2f43e796657a3f5849a76e0cf5541e9c36a021952fb",
   "tools/places/ugarit/model.mjs": "f5db5c956dad44dca5a9e2cdef7490853ee0045b59fda5467fc4f2368f9e9da2",
   "tools/places/ugarit/terrain.json": "b7fd8e81983c2282629ef067b92e588637097c4e47d1386136b70593ba604b82",
   "public/places/ugarit/reliefs.json": "bac5981e927a90c510f2f6f13ccba2ac5ea04b6625a32220043f9fef31b08631",

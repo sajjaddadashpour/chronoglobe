@@ -176,6 +176,23 @@ wherever the sky is open, birds fall silent, and the mountain rumbles.
 A material with `clean: 1` loses the stains of the scanned surface: for fresh plaster and paint. An atlas of flat paintings
 needs no relief: `form` in the picture settings gives the size of a small form map.
 
+### The spoken guide, people at work and moving water
+
+- **Guide.** Give every stop of `path` a `text` and a `know` (one or two sentences on how we know it). Then add
+  `guide: { voice, pace, credit, respell }` and run `python3 tools/places/narrate.py <models> <slug>`. It writes one clip per
+  stop and the second at which each sentence starts, for the captions. Run it again after a text changes; a test compares the
+  words with the clips. The guide speaks only after the visitor chose it, can be paused, and gives way to plain text when the
+  sound is off, when a clip does not load, or on "Read instead". With "reduced motion" set, it does not walk on by itself.
+- **People.** `S.troupes.push({ path, speed, who })` for those who walk; let a path begin and end in a room that visitors do not
+  enter, because people fade in and out there. With a single point it is someone who stays:
+  `{ path: [[x, y, z]], face, bow, who }`; `bow: 0` stands and shifts weight, `.7` bends and works. Add `S.post` for them.
+- **Water.** `S.jets.push([x, y, z, dx, dy, rise, level, width, ring])`: a thread of drops that flies from the mouth and falls into
+  water at `level`, with rings there. The viewer draws it, so it costs no file size.
+- **Three levels.** The evidence view shows *Found*, *Plausible* and *Imagined*. They follow from `evidence`: survives and excavated;
+  reconstructed and disagree; illustration. The label of the site (confirmed, debated, unchecked, lead) stays on each card.
+- **Rulers and time.** `phases[].rulers` and `civilization` put the moment into Chronoglobe: they show in the menu and on the
+  sources page, with a way back to the globe in that year.
+
 ## The ruler: how good is a place?
 
 The House of the Vettii was built to be measured against. Few places have better records: one excavator wrote down
@@ -183,21 +200,39 @@ nearly every room, height, painting and statue, and the house still stands. Use 
 
 | Question | What to aim for | House of the Vettii |
 |---|---|---|
-| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 16 sources, 87 written assumptions |
+| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 16 sources, 88 written assumptions |
 | Is it the right size? | rooms within half a metre of the best plan | rooms are read from the city map and set square, which moves a wall by up to half a metre |
 | How much is known, not guessed? | say it in numbers | 24 of 40 parts survive or were dug out, 4 are reconstructed, 1 is argued over, 11 are illustration |
 | Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the garden and the painted rooms come close; painted figures and faces do not |
 | Is there life? | people, plants, water, sound, a language | all five; the Latin is a computer voice |
 | Can one touch the real thing? | two or more museum pieces, and one text in the original | three pieces, two texts |
-| Can a child follow it? | a guided path of ten stops or fewer for the main date, in short sentences | ten stops |
+| Can a child follow it? | a guided path of ten stops or fewer for the main date, in short sentences, read aloud slowly | ten stops, each about 20 seconds |
 | Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 13.6 MB, on a phone 6.2 MB |
 | Does it run well on a phone? | 30 pictures a second on a real phone | **not measured yet** |
 | Has someone who knows looked at it? | one specialist per place | **not yet** |
+
+Then ask the last question alone: **would you send a student, a historian and a curious traveller there?** We took one small
+area, the garden court of the Vettii, and answered it part by part.
+
+| Part of the garden court | Verdict | Why |
+|---|---|---|
+| Plan, columns, basins, tables, statue places | ready | each piece now stands where Mau's list puts it (1896, pp. 36 to 41) |
+| Water | ready | thin threads from pipes of known width; the height of the jets is ours |
+| Planting | good, labelled as imagined | nobody knows which plants stood in which bed |
+| People | good at a few metres, not close by | faces and hands are simple, and clothes do not swing |
+| Spoken guide | ready after one person has listened to it | checked by machine only |
+| Statuettes | **not ready** | shaped after a text; the real nine can be compared in photographs |
+| Painted figures on the walls | **not ready** | ours, from a description; the real ones survive and are far better |
+| Speed on an ordinary computer and phone | **not measured** | we only have a machine without a graphics card |
 
 What this place taught us:
 
 - **A written description by the excavator is worth more than photographs.** Mau's report gave sizes, colours and the order of
   every wall. The photographs we could find were mostly not free, or could not be fetched by a program.
+- **Read the list again before calling a room finished.** The first version had the right statues at the wrong columns and six-armed
+  fountains that never existed. The positions were in the report all along.
+- **Movement does more than detail.** A lady walking past, a gardener who bends and a thread of falling water changed the court
+  more than any new surface.
 - **The more a place is recorded, the more our own painting shows.** Architecture, light and plants can be brought close to
   the best. Painted figures cannot, with code alone. The next big step in quality is a painter, or free scans of the walls.
 - **One phase may need its own weather.** The day of the eruption is the same house under another sky, and that was cheaper
