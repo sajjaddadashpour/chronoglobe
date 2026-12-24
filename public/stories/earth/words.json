@@ -1,0 +1,89 @@
+{
+ "duration": 81.132,
+ "lines": [
+  {
+   "id": "old",
+   "start": 1.2,
+   "end": 4.052,
+   "text": "How old is the Earth? You can't just ask the Earth."
+  },
+  {
+   "id": "melt",
+   "start": 4.652,
+   "end": 8.612,
+   "text": "Its first rocks are gone. They were melted, buried, and made into new ones."
+  },
+  {
+   "id": "sky",
+   "start": 9.312,
+   "end": 12.161,
+   "text": "So Clair Patterson asked rocks that fell from the sky."
+  },
+  {
+   "id": "trick",
+   "start": 13.061,
+   "end": 19.919,
+   "text": "Here's what he was counting on. Uranium turns into lead, very slowly, and it comes in two kinds that run at different speeds."
+  },
+  {
+   "id": "fast",
+   "start": 20.419,
+   "end": 27.549,
+   "text": "By now, the fast kind is nearly gone. The slow kind is only about half gone. And each one leaves behind its own kind of lead."
+  },
+  {
+   "id": "same",
+   "start": 28.349,
+   "end": 32.79,
+   "text": "Now picture a handful of rocks, all born together, all starting with the same lead."
+  },
+  {
+   "id": "drift",
+   "start": 33.29,
+   "end": 37.948,
+   "text": "The ones with more uranium drift further. But at any moment, they all sit on one straight line."
+  },
+  {
+   "id": "tilt",
+   "start": 38.548,
+   "end": 42.765,
+   "text": "And the tilt of that line depends on one thing. How long the clock has been running."
+  },
+  {
+   "id": "iron",
+   "start": 43.665,
+   "end": 51.157,
+   "text": "This is where it starts. An iron meteorite from Arizona, with almost no uranium in it. Its lead has barely changed since the beginning."
+  },
+  {
+   "id": "five",
+   "start": 51.857,
+   "end": 55.015,
+   "text": "Patterson plotted it with four others. They fell on a line."
+  },
+  {
+   "id": "mud",
+   "start": 55.815,
+   "end": 61.304,
+   "text": "Then he tried mud from the bottom of the ocean. Lead from the Earth itself. It landed on the same line."
+  },
+  {
+   "id": "age",
+   "start": 62.404,
+   "end": 68.076,
+   "text": "One line. One birthday. 4.55 billion years ago, give or take 70 million."
+  },
+  {
+   "id": "now",
+   "start": 68.976,
+   "end": 73.075,
+   "text": "That was 1956. Today's best figure is 4.54."
+  },
+  {
+   "id": "turn",
+   "start": 73.875,
+   "end": 77.532,
+   "text": "Now you try. Turn the age, and see which line the rocks agree on."
+  }
+ ]
+}

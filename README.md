@@ -41,6 +41,7 @@ The leads register (satellite and lidar finds, each with its confidence label, s
 - Card text: Wikipedia (CC BY-SA 4.0, attributed with a link on each card). Capitals: Wikidata (CC0).
 - Earth imagery: NASA Blue Marble (public domain), via three-globe example assets.
 - Globe: [globe.gl](https://github.com/vasturiano/globe.gl), MIT (vendored in `public/vendor/`).
+- Stories (`public/stories/`): bones from OpenSim (CC BY 3.0, changed), Moon map from USGS (public domain), photos by NASA (public domain) and Dave Pape (CC BY 2.0), voice from Kokoro (Apache 2.0), EB Garamond (OFL), three.js (MIT). Details in `public/stories/CREDITS.md`; how to make one in [`docs/stories.md`](docs/stories.md).
 - For precise borders from 1886 onward, consider adding [CShapes 2.0](https://icr.ethz.ch/data/cshapes/) (check its license).
 
 ## Limits

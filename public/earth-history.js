@@ -59,6 +59,8 @@
     el('source').textContent = e.source_name + ' ↗';
     el('source').href = e.source_url;
     el('source').title = 'Accessed ' + e.accessed;
+    el('watch').hidden = !e.plate;
+    if (e.plate) el('watch').href = 'stories/?s=' + e.plate;
     el('check').textContent = e.confidence === 'unchecked' ? 'Awaiting review' : e.confidence;
     el('prev').disabled = i === 0;
     el('next').disabled = i === events.length - 1;

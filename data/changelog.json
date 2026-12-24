@@ -169,6 +169,32 @@
     "National Park Service, opened 2026-12-20: https://www.nps.gov/subjects/swscience/paleoindian.htm"
    ],
    "pr": null
+  },
+  {
+   "id": "2026-12-24-stories-plates",
+   "date": "2026-12-24",
+   "kind": "addition",
+   "summary": "Three drawn stories open from the Earth history tour: the age of the Earth, the Moon's crust, and how Lucy walked. The tour gains a stop for the Moon's ocean of melted rock (about 4.56 to 4.29 billion years ago, debated).",
+   "places": [],
+   "years": [],
+   "sites": [],
+   "sources": [
+    "Patterson 1956, Age of meteorites and the earth, opened 2026-12-24: https://www.mantleplumes.org/WebDocuments/Patterson1956.pdf",
+    "US Geological Survey, Age of the Earth, opened 2026-12-24: https://pubs.usgs.gov/gip/geotime/age.html",
+    "NASA, Genesis Rock, opened 2026-12-24: https://science.nasa.gov/moon/moon-rocks/genesis-rock/",
+    "The Open University, Virtual Microscope: sample 15415, opened 2026-12-24: https://virtualmicroscope.org/node/141",
+    "Charlier and others 2018, on the lunar magma ocean, opened 2026-12-24: https://orbi.uliege.be/bitstream/2268/240256/1/Charlier%20et%20al%202018%20LMO.pdf",
+    "Wikipedia, Ferroan anorthosite, opened 2026-12-24: https://en.wikipedia.org/wiki/Ferroan_anorthosite",
+    "Wikipedia, Anorthite, opened 2026-12-24: https://en.wikipedia.org/wiki/Anorthite",
+    "Wikipedia, Enstatite, opened 2026-12-24: https://en.wikipedia.org/wiki/Enstatite",
+    "Wikipedia, Olivine, opened 2026-12-24: https://en.wikipedia.org/wiki/Olivine",
+    "Wikipedia, Ilmenite, opened 2026-12-24: https://en.wikipedia.org/wiki/Ilmenite",
+    "Institute of Human Origins, Lucy's Story, opened 2026-12-24: https://iho.asu.edu/node/15",
+    "Smithsonian Human Origins, AL 288-1, opened 2026-12-24: https://humanorigins.si.edu/evidence/human-fossils/fossils/al-288-1",
+    "Miller and DeSilva 2024, A review of the distal femur in Australopithecus, opened 2026-12-24: https://par.nsf.gov/servlets/purl/10556761",
+    "Ruff and others 2016, Limb bone structural proportions in A.L. 288-1, opened 2026-12-24: https://pmc.ncbi.nlm.nih.gov/articles/PMC5130205"
+   ],
+   "pr": null
   }
  ]
 }

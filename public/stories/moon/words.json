@@ -1,0 +1,89 @@
+{
+ "duration": 75.31,
+ "lines": [
+  {
+   "id": "look",
+   "start": 1.2,
+   "end": 4.883,
+   "text": "Look at the Moon tonight, and you'll see two shades. Dark, and pale."
+  },
+  {
+   "id": "dark",
+   "start": 5.483,
+   "end": 10.197,
+   "text": "The dark parts are old lava. The pale parts are older still. So what are they made of?"
+  },
+  {
+   "id": "go",
+   "start": 10.997,
+   "end": 14.81,
+   "text": "In 1971, two astronauts landed right where the two meet."
+  },
+  {
+   "id": "rock",
+   "start": 15.51,
+   "end": 21.92,
+   "text": "At the rim of a small crater, Dave Scott and Jim Irwin saw something white. Scott radioed home: \"Guess what we just found.\""
+  },
+  {
+   "id": "pure",
+   "start": 22.72,
+   "end": 28.529,
+   "text": "The strange thing was how pure it was. About 98 percent of it was one mineral, called plagioclase."
+  },
+  {
+   "id": "sort",
+   "start": 29.029,
+   "end": 31.974,
+   "text": "Most rocks are a mix. Something had sorted this one."
+  },
+  {
+   "id": "ocean",
+   "start": 32.874,
+   "end": 37.917,
+   "text": "Picture the young Moon, covered in melted rock. An ocean of it, hundreds of kilometers deep."
+  },
+  {
+   "id": "sink",
+   "start": 38.517,
+   "end": 41.866,
+   "text": "As it cooled, crystals began to grow. The heavy ones sank."
+  },
+  {
+   "id": "float",
+   "start": 42.366,
+   "end": 46.038,
+   "text": "But plagioclase is lighter than the melt around it. So it floated."
+  },
+  {
+   "id": "crust",
+   "start": 46.738,
+   "end": 50.966,
+   "text": "It gathered at the top, like ice on a lake, and hardened into the first crust."
+  },
+  {
+   "id": "hit",
+   "start": 51.766,
+   "end": 56.229,
+   "text": "Later, huge impacts punched holes in it, and dark lava filled many of them in."
+  },
+  {
+   "id": "when",
+   "start": 57.029,
+   "end": 63.29,
+   "text": "How long all this took is still argued over. Dates for rocks like this one spread across more than two hundred million years."
+  },
+  {
+   "id": "end",
+   "start": 64.09,
+   "end": 67.866,
+   "text": "But the pale Moon you see tonight is mostly crystals that once floated."
+  },
+  {
+   "id": "turn",
+   "start": 68.866,
+   "end": 71.71,
+   "text": "Now you try. Choose a mineral, and drop it in."
+  }
+ ]
+}

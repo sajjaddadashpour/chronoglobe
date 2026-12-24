@@ -1,0 +1,83 @@
+{
+ "duration": 73.894,
+ "lines": [
+  {
+   "id": "bone",
+   "start": 1.2,
+   "end": 2.822,
+   "text": "This is a piece of a forearm."
+  },
+  {
+   "id": "found",
+   "start": 3.522,
+   "end": 9.724,
+   "text": "Donald Johanson and Tom Gray spotted it on a slope at Hadar, in Ethiopia, in November 1974."
+  },
+  {
+   "id": "forty",
+   "start": 10.324,
+   "end": 15.483,
+   "text": "Once the digging was done, they had about forty percent of one skeleton. They called her Lucy."
+  },
+  {
+   "id": "pencil",
+   "start": 16.183,
+   "end": 23.122,
+   "text": "She lived about 3.2 million years ago. The bones in ink are parts that were found. The rest, in pencil, we're filling in."
+  },
+  {
+   "id": "ask",
+   "start": 24.022,
+   "end": 27.418,
+   "text": "So how can you tell how someone walked, when all you have is bones?"
+  },
+  {
+   "id": "chimp",
+   "start": 28.218,
+   "end": 35.976,
+   "text": "Start with the thigh. A chimpanzee's runs almost straight down, so its feet land wide apart. To walk upright, it has to sway from side to side."
+  },
+  {
+   "id": "human",
+   "start": 36.576,
+   "end": 41.14,
+   "text": "Yours leans inward. Your knees sit close together, so each foot lands right under you."
+  },
+  {
+   "id": "hers",
+   "start": 41.84,
+   "end": 43.565,
+   "text": "And Lucy's leans inward too."
+  },
+  {
+   "id": "pelvis",
+   "start": 44.865,
+   "end": 49.663,
+   "text": "Her hips tell the same story. They're short and broad, a shape that helps hold a body upright."
+  },
+  {
+   "id": "arm",
+   "start": 50.363,
+   "end": 55.922,
+   "text": "But look at her arms. Next to her legs, they were strong. The balance is closer to a chimp's than to ours."
+  },
+  {
+   "id": "climb",
+   "start": 56.522,
+   "end": 58.392,
+   "text": "Arms like that usually mean climbing."
+  },
+  {
+   "id": "both",
+   "start": 59.192,
+   "end": 66.336,
+   "text": "So Lucy walked, probably much the way we do. And she still went up into the trees. How often is something people are still working out."
+  },
+  {
+   "id": "turn",
+   "start": 67.136,
+   "end": 70.494,
+   "text": "Now you try. Tilt the thigh bone, and watch where her feet land."
+  }
+ ]
+}
