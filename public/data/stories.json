@@ -1,57 +1,242 @@
 {
- "_doc": "The Stories: each is a written card, a stop on the globe's Earth history tour, and a plate we draw ourselves (public/stories/). Labels are the ones in labels.json. How a story is made: docs/stories.md.",
- "stories": [
-  {
-   "id": "earth", "earth": "a-clock-inside-a-meteorite", "plate": "Plate 1", "title": "A clock inside a meteorite", "place": "Earth, and rocks from space", "when": "about 4.55 billion years ago",
-   "card": "Earth has melted and buried its first rocks, so its age cannot be read from them. In 1956 Clair Patterson read it from meteorites instead, using the slow change of uranium into lead.",
-   "tryit": "Turn the age until the line fits the five meteorites.",
-   "claims": [
-    { "text": "Five meteorites fall on one line, which gives an age of 4.55 billion years, give or take 70 million.", "label": "confirmed", "sources": ["patterson"], "why": "Patterson's own measurements. The chart is computed from his numbers." },
-    { "text": "Lead from ocean mud falls on the same line, so Earth and the meteorites share a beginning.", "label": "confirmed", "sources": ["patterson"], "why": "One sample of Pacific sediment. Our copy of the paper is a scan, and its second value for the mud is hard to read (15.5 or 15.8). Either fits." },
-    { "text": "Today's best age for Earth is 4.54 billion years, uncertain by less than one percent.", "label": "confirmed", "sources": ["usgs"] },
-    { "text": "The spinning rock and the moving points before the meteorites appear.", "label": "drawn", "sources": [], "why": "The rock's shape is imagined. The points are a simulation of five made-up rocks, run with the real decay rates." }
-   ]
-  },
-  {
-   "id": "moon", "earth": "an-ocean-of-rock", "plate": "Plate 2", "title": "An ocean of rock", "place": "Hadley Rille, the Moon", "when": "more than 4 billion years ago",
-   "card": "Apollo 15 brought back a white rock made almost entirely of one mineral. It is a clue that the young Moon was once covered by an ocean of melted rock, and that its pale crust floated to the top.",
-   "tryit": "Drop four minerals into melted rock and see which one floats.",
-   "claims": [
-    { "text": "Dave Scott and Jim Irwin found the Genesis Rock at Spur crater in 1971.", "label": "confirmed", "sources": ["nasa-genesis"] },
-    { "text": "About 98 percent of it is plagioclase.", "label": "confirmed", "sources": ["ou"] },
-    { "text": "The young Moon had an ocean of melted rock, and light crystals floated up to make its crust.", "label": "debated", "sources": ["charlier"], "why": "This is the leading explanation. How deep the ocean was is not settled: published estimates run from about 600 to 1,000 km." },
-    { "text": "Dates for this kind of rock run from 4.56 to 4.29 billion years.", "label": "debated", "sources": ["wiki-fan"], "why": "We read these ages in Wikipedia's summary, not yet in the original papers." },
-    { "text": "The densities in the drop test.", "label": "not yet checked", "sources": ["charlier", "wiki-anorthite", "wiki-enstatite", "wiki-olivine", "wiki-ilmenite"], "why": "The melt's density comes from the study. The minerals' come from Wikipedia." },
-    { "text": "The sinking and floating crystals, the impacts, and the mixed rock.", "label": "drawn", "sources": [], "why": "Imagined, and sped up enormously." }
-   ]
-  },
-  {
-   "id": "lucy", "earth": "lucys-two-ways-of-moving", "plate": "Plate 17", "title": "How Lucy walked", "place": "Hadar, Ethiopia", "when": "about 3.2 million years ago",
-   "card": "About forty percent of Lucy's skeleton was found. The lean of her thigh bone shows that she walked upright, while her strong arms suggest that she still climbed.",
-   "tryit": "Tilt the thigh bone and watch where her feet land.",
-   "claims": [
-    { "text": "Donald Johanson and Tom Gray found Lucy at Hadar in November 1974, starting with a piece of forearm. About 40 percent of the skeleton was recovered.", "label": "confirmed", "sources": ["iho", "si-lucy"] },
-    { "text": "Her thigh bone leans inward like ours, and so she walked upright.", "label": "confirmed", "sources": ["si-lucy", "miller"], "why": "The angle is about 12 degrees, and 9 to 15 in others of her species. People have about 8 to 11, chimpanzees about 1 to 4." },
-    { "text": "Next to her legs, her arms were strong, and closer to a chimpanzee's than to ours.", "label": "confirmed", "sources": ["ruff"] },
-    { "text": "She spent real time in the trees.", "label": "debated", "sources": ["ruff", "si-lucy"], "why": "The strength of her arms points to it. How often she climbed is still argued over." },
-    { "text": "Every bone's exact shape, and how she moves.", "label": "drawn", "sources": [], "why": "The bones are modern human models, changed to her proportions by eye. Ink marks the bones that were found, although some were found only in pieces. They are not scans of the fossil. The chimpanzee is drawn the same way." }
-   ]
+  "_doc": "The Stories: each is a written card, a stop on the globe's Earth history tour, and a plate we draw ourselves (public/stories/). Labels are the ones in labels.json. How a story is made: docs/stories.md.",
+  "stories": [
+    {
+      "id": "earth",
+      "earth": "a-clock-inside-a-meteorite",
+      "plate": "Plate 1",
+      "title": "A clock inside a meteorite",
+      "place": "Earth, and rocks from space",
+      "when": "about 4.55 billion years ago",
+      "card": "Earth has melted and buried its first rocks, so its age cannot be read from them. In 1956 Clair Patterson read it from meteorites instead, using the slow change of uranium into lead.",
+      "tryit": "Turn the age until the line fits the five meteorites.",
+      "claims": [
+        {
+          "text": "Five meteorites fall on one line, which gives an age of 4.55 billion years, give or take 70 million.",
+          "label": "confirmed",
+          "sources": [
+            "patterson"
+          ],
+          "why": "Patterson's own measurements. The chart is computed from his numbers."
+        },
+        {
+          "text": "Lead from ocean mud falls on the same line, so Earth and the meteorites share a beginning.",
+          "label": "confirmed",
+          "sources": [
+            "patterson"
+          ],
+          "why": "One sample of Pacific sediment. Our copy of the paper is a scan, and its second value for the mud is hard to read (15.5 or 15.8). Either fits."
+        },
+        {
+          "text": "Today's best age for Earth is 4.54 billion years, uncertain by less than one percent.",
+          "label": "confirmed",
+          "sources": [
+            "usgs"
+          ]
+        },
+        {
+          "text": "Meteor Crater in Arizona was made by a meteorite about 50,000 years ago.",
+          "label": "confirmed",
+          "sources": [
+            "nasa-crater"
+          ],
+          "why": "The Canyon Diablo iron in the film was found near it, as the museum label under the meteorite says."
+        },
+        {
+          "text": "The molten young Earth, the fireball over Arizona, the ocean floor, the young Solar System, and the moving points before the meteorites appear.",
+          "label": "drawn",
+          "sources": [],
+          "why": "These shots show the idea, not a record of what it looked like. The 200 atoms of each kind decay at their real rates. The points are a simulation of five made-up rocks, run with those rates."
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "earth": "an-ocean-of-rock",
+      "plate": "Plate 2",
+      "title": "An ocean of rock",
+      "place": "Hadley Rille, the Moon",
+      "when": "more than 4 billion years ago",
+      "card": "Apollo 15 brought back a white rock made almost entirely of one mineral. It is a clue that the young Moon was once covered by an ocean of melted rock, and that its pale crust floated to the top.",
+      "tryit": "Drop four minerals into melted rock and see which one floats.",
+      "claims": [
+        {
+          "text": "Dave Scott and Jim Irwin found the Genesis Rock at Spur crater in 1971.",
+          "label": "confirmed",
+          "sources": [
+            "nasa-genesis"
+          ]
+        },
+        {
+          "text": "About 98 percent of it is plagioclase.",
+          "label": "confirmed",
+          "sources": [
+            "ou"
+          ]
+        },
+        {
+          "text": "The young Moon had an ocean of melted rock, and light crystals floated up to make its crust.",
+          "label": "debated",
+          "sources": [
+            "charlier"
+          ],
+          "why": "This is the leading explanation. How deep the ocean was is not settled: published estimates run from about 600 to 1,000 km."
+        },
+        {
+          "text": "Dates for this kind of rock run from 4.56 to 4.29 billion years.",
+          "label": "debated",
+          "sources": [
+            "wiki-fan"
+          ],
+          "why": "We read these ages in Wikipedia's summary, not yet in the original papers."
+        },
+        {
+          "text": "The densities in the drop test.",
+          "label": "not yet checked",
+          "sources": [
+            "charlier",
+            "wiki-anorthite",
+            "wiki-enstatite",
+            "wiki-olivine",
+            "wiki-ilmenite"
+          ],
+          "why": "The melt's density comes from the study. The minerals' come from Wikipedia."
+        },
+        {
+          "text": "The molten young Moon, the crystals, the first crust, the impacts, the white rock on the ground, the crystal close-up, and the mixed rock.",
+          "label": "drawn",
+          "sources": [],
+          "why": "These shots show the idea, not a record of what it looked like. The melt is drawn to scale, about 800 km deep, and the lava appears where the dark plains are on the real map. The Genesis Rock on its stand is a real photograph."
+        }
+      ]
+    },
+    {
+      "id": "lucy",
+      "earth": "lucys-two-ways-of-moving",
+      "plate": "Plate 17",
+      "title": "How Lucy walked",
+      "place": "Hadar, Ethiopia",
+      "when": "about 3.2 million years ago",
+      "card": "About forty percent of Lucy's skeleton was found. The lean of her thigh bone shows that she walked upright, while her strong arms suggest that she still climbed.",
+      "tryit": "Tilt the thigh bone and watch where her feet land.",
+      "claims": [
+        {
+          "text": "Donald Johanson and Tom Gray found Lucy at Hadar in November 1974, starting with a piece of forearm. About 40 percent of the skeleton was recovered.",
+          "label": "confirmed",
+          "sources": [
+            "iho",
+            "si-lucy"
+          ]
+        },
+        {
+          "text": "Her thigh bone leans inward like ours, and so she walked upright.",
+          "label": "confirmed",
+          "sources": [
+            "si-lucy",
+            "miller"
+          ],
+          "why": "The angle is about 12 degrees, and 9 to 15 in others of her species. People have about 8 to 11, chimpanzees about 1 to 4."
+        },
+        {
+          "text": "Next to her legs, her arms were strong, and closer to a chimpanzee's than to ours.",
+          "label": "confirmed",
+          "sources": [
+            "ruff"
+          ]
+        },
+        {
+          "text": "She spent real time in the trees.",
+          "label": "debated",
+          "sources": [
+            "ruff",
+            "si-lucy"
+          ],
+          "why": "The strength of her arms points to it. How often she climbed is still argued over."
+        },
+        {
+          "text": "Lucy's face, hand and body, her valley, every bone's exact shape, and how she moves.",
+          "label": "drawn",
+          "sources": [],
+          "why": "The living scenes are an artist's reconstruction, made with AI. The bones in the film shots are modern human bones reshaped to her proportions, not the fossils."
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "patterson": {
+      "name": "Patterson 1956, Age of meteorites and the earth",
+      "url": "https://www.mantleplumes.org/WebDocuments/Patterson1956.pdf",
+      "opened": "2026-12-24"
+    },
+    "usgs": {
+      "name": "US Geological Survey, Age of the Earth",
+      "url": "https://pubs.usgs.gov/gip/geotime/age.html",
+      "opened": "2026-12-24"
+    },
+    "nasa-genesis": {
+      "name": "NASA, Genesis Rock",
+      "url": "https://science.nasa.gov/moon/moon-rocks/genesis-rock/",
+      "opened": "2026-12-24"
+    },
+    "ou": {
+      "name": "The Open University, Virtual Microscope: sample 15415",
+      "url": "https://virtualmicroscope.org/node/141",
+      "opened": "2026-12-24"
+    },
+    "charlier": {
+      "name": "Charlier and others 2018, on the lunar magma ocean",
+      "url": "https://orbi.uliege.be/bitstream/2268/240256/1/Charlier%20et%20al%202018%20LMO.pdf",
+      "opened": "2026-12-24"
+    },
+    "wiki-fan": {
+      "name": "Wikipedia, Ferroan anorthosite",
+      "url": "https://en.wikipedia.org/wiki/Ferroan_anorthosite",
+      "opened": "2026-12-24"
+    },
+    "wiki-anorthite": {
+      "name": "Wikipedia, Anorthite",
+      "url": "https://en.wikipedia.org/wiki/Anorthite",
+      "opened": "2026-12-24"
+    },
+    "wiki-enstatite": {
+      "name": "Wikipedia, Enstatite",
+      "url": "https://en.wikipedia.org/wiki/Enstatite",
+      "opened": "2026-12-24"
+    },
+    "wiki-olivine": {
+      "name": "Wikipedia, Olivine",
+      "url": "https://en.wikipedia.org/wiki/Olivine",
+      "opened": "2026-12-24"
+    },
+    "wiki-ilmenite": {
+      "name": "Wikipedia, Ilmenite",
+      "url": "https://en.wikipedia.org/wiki/Ilmenite",
+      "opened": "2026-12-24"
+    },
+    "iho": {
+      "name": "Institute of Human Origins, Lucy's Story",
+      "url": "https://iho.asu.edu/node/15",
+      "opened": "2026-12-24"
+    },
+    "si-lucy": {
+      "name": "Smithsonian Human Origins, AL 288-1",
+      "url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/al-288-1",
+      "opened": "2026-12-24"
+    },
+    "miller": {
+      "name": "Miller and DeSilva 2024, A review of the distal femur in Australopithecus",
+      "url": "https://par.nsf.gov/servlets/purl/10556761",
+      "opened": "2026-12-24"
+    },
+    "ruff": {
+      "name": "Ruff and others 2016, Limb bone structural proportions in A.L. 288-1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5130205",
+      "opened": "2026-12-24"
+    },
+    "nasa-crater": {
+      "name": "NASA, Meteor Crater from the Space Station",
+      "url": "https://images.nasa.gov/details/iss074e0208832",
+      "opened": "2026-12-24"
+    }
   }
- ],
- "sources": {
-  "patterson": { "name": "Patterson 1956, Age of meteorites and the earth", "url": "https://www.mantleplumes.org/WebDocuments/Patterson1956.pdf", "opened": "2026-12-24" },
-  "usgs": { "name": "US Geological Survey, Age of the Earth", "url": "https://pubs.usgs.gov/gip/geotime/age.html", "opened": "2026-12-24" },
-  "nasa-genesis": { "name": "NASA, Genesis Rock", "url": "https://science.nasa.gov/moon/moon-rocks/genesis-rock/", "opened": "2026-12-24" },
-  "ou": { "name": "The Open University, Virtual Microscope: sample 15415", "url": "https://virtualmicroscope.org/node/141", "opened": "2026-12-24" },
-  "charlier": { "name": "Charlier and others 2018, on the lunar magma ocean", "url": "https://orbi.uliege.be/bitstream/2268/240256/1/Charlier%20et%20al%202018%20LMO.pdf", "opened": "2026-12-24" },
-  "wiki-fan": { "name": "Wikipedia, Ferroan anorthosite", "url": "https://en.wikipedia.org/wiki/Ferroan_anorthosite", "opened": "2026-12-24" },
-  "wiki-anorthite": { "name": "Wikipedia, Anorthite", "url": "https://en.wikipedia.org/wiki/Anorthite", "opened": "2026-12-24" },
-  "wiki-enstatite": { "name": "Wikipedia, Enstatite", "url": "https://en.wikipedia.org/wiki/Enstatite", "opened": "2026-12-24" },
-  "wiki-olivine": { "name": "Wikipedia, Olivine", "url": "https://en.wikipedia.org/wiki/Olivine", "opened": "2026-12-24" },
-  "wiki-ilmenite": { "name": "Wikipedia, Ilmenite", "url": "https://en.wikipedia.org/wiki/Ilmenite", "opened": "2026-12-24" },
-  "iho": { "name": "Institute of Human Origins, Lucy's Story", "url": "https://iho.asu.edu/node/15", "opened": "2026-12-24" },
-  "si-lucy": { "name": "Smithsonian Human Origins, AL 288-1", "url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/al-288-1", "opened": "2026-12-24" },
-  "miller": { "name": "Miller and DeSilva 2024, A review of the distal femur in Australopithecus", "url": "https://par.nsf.gov/servlets/purl/10556761", "opened": "2026-12-24" },
-  "ruff": { "name": "Ruff and others 2016, Limb bone structural proportions in A.L. 288-1", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5130205", "opened": "2026-12-24" }
- }
 }

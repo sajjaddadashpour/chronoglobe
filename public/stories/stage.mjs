@@ -1,14 +1,28 @@
 // Plays a story: keeps drawing, narration and captions on one clock, and hands over to the viewer at the end.
 import { Ink, T } from './ink.mjs';
 import { Plate, clamp, on } from './plate.mjs';
+import { Real } from './real.mjs';
 const base = new URL('./', import.meta.url);
 export class Stage {
-  constructor(canvas, story) { this.P = new Plate(canvas); this.ink = new Ink(); this.story = story; this.cam = new T.OrthographicCamera(-1, 1, 1, -1, .01, 100); this.spin = { yaw: 0, pitch: 0 }; this.clock = 0; this.captions = true; this.json = p => fetch(new URL(p, base)).then(r => { if (!r.ok) throw Error(p + ' ' + r.status); return r.json(); }); this.bytes = p => fetch(new URL(p, base)).then(r => { if (!r.ok) throw Error(p + ' ' + r.status); return r.arrayBuffer(); }); this.at = id => this.line[id].start; this.end = id => this.line[id].end; }
+  constructor(canvas, story) { this.P = new Plate(canvas); this.ink = new Ink(); this.real = new Real(); this.story = story; this.cam = new T.OrthographicCamera(-1, 1, 1, -1, .01, 100); this.spin = { yaw: 0, pitch: 0 }; this.clock = 0; this.captions = true; this.json = p => fetch(new URL(p, base)).then(r => { if (!r.ok) throw Error(p + ' ' + r.status); return r.json(); }); this.bytes = p => fetch(new URL(p, base)).then(r => { if (!r.ok) throw Error(p + ' ' + r.status); return r.arrayBuffer(); }); this.at = id => this.line[id].start; this.end = id => this.line[id].end; }
   async load() {
     const f = ['normal', 'italic'].map(s => new FontFace('EB Garamond', `url(${new URL(`fonts/eb-garamond-latin-wght-${s}.woff2`, base)})`, { style: s, weight: '400 800' })); await Promise.all(f.map(x => x.load().then(y => document.fonts.add(y)).catch(() => { })));
-    this.talk = await this.json(`${this.story.id}/words.json`); this.duration = this.talk.duration; this.line = Object.fromEntries(this.talk.lines.map(l => [l.id, l])); await this.story.load(this); return this;
+    this.talk = await this.json(`${this.story.id}/words.json`); this.duration = this.talk.duration; this.line = Object.fromEntries(this.talk.lines.map(l => [l.id, l])); await this.story.load(this);
+    // Draw a tiny run-through first, so that every shot is compiled and every picture uploaded before anyone presses play.
+    for (let t = 1; t < this.duration; t += 1.5) { this.frame(t, 96, 54); await new Promise(r => setTimeout(r)); } return this;
   }
   image(p) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error(p)); i.src = new URL(p, base); }); }
+  // A picture for a film shot, with its depth if there is one (white is near).
+  async picture(p, deep = true, turn = false) {
+    const on_side = i => { if (!turn) return i; const c = document.createElement('canvas'); c.width = i.naturalHeight; c.height = i.naturalWidth; const x = c.getContext('2d'); x.translate(0, c.height); x.rotate(-Math.PI / 2); x.drawImage(i, 0, 0); return c; };
+    const [a, b] = (await Promise.all([this.image(p), deep ? this.image(p.replace(/\.jpg$/, '-depth.jpg')) : null])).map(i => i && on_side(i)), o = { flip: false }; return { pic: this.real.texture(a, o), deep: b && this.real.texture(b, o), w: a.naturalWidth ?? a.width, h: a.naturalHeight ?? a.height };
+  }
+  async map(p) { return this.real.texture(await this.image(p), { wrap: true }); }
+  // Film shots: light instead of ink. reveal (0 to 1) lets the shot eat its way through what is under it.
+  film(name, u, o = {}) { this.lens(); this.P.film(this.real.shot(name, u, o), Math.min(o.reveal ?? 1, o.fade ?? 1)); }
+  still(p, o = {}) { this.lens(); this.P.film(this.real.photo(p, o), Math.min(o.reveal ?? 1, o.fade ?? 1)); }
+  lens() { const k = this.detail ?? 1; this.real.size(Math.round(this.P.W * k), Math.round(this.P.H * k)); }
+  spot(v) { const q = v.clone().project(this.real.cam); return [(q.x + 1) / 2 * this.P.vw, (1 - q.y) / 2 * this.P.vh]; }
   async texture(p) { const t = new T.Texture(await this.image(p)); t.needsUpdate = true; t.wrapS = T.RepeatWrapping; t.anisotropy = 8; t.colorSpace = T.NoColorSpace; return t; }
   // Puts a point of the 3D scene at a point on the page, at a number of page units per scene unit.
   place(o) {

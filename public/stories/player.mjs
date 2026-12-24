@@ -2,18 +2,18 @@
 const main = document.getElementById('main'), id = new URLSearchParams(location.search).get('s');
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); for (const k of ['aria-label', 'aria-pressed']) if (k in props) n.setAttribute(k, props[k]); n.append(...kids.filter(k => k != null)); return n; };
 const get = p => fetch(new URL(p, import.meta.url)).then(r => { if (!r.ok) throw Error(`${p}: ${r.status}`); return r.json(); });
-const TAG = { drawn: ['drawn, not found', 'drawn'], 'not yet checked': ['not yet checked', 'unchecked'], confirmed: ['confirmed', 'confirmed'], debated: ['debated', 'debated'] };
+const TAG = { drawn: ['imagined', 'drawn'], 'not yet checked': ['not yet checked', 'unchecked'], confirmed: ['confirmed', 'confirmed'], debated: ['debated', 'debated'] };
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 function shelf(data) {
-  main.append(el('div', { className: 'intro' }, el('h1', { textContent: 'Stories' }), el('p', { textContent: 'Short plates that draw themselves while someone tells you the story. Ink is what was found or measured. Pencil is what we worked out. At the end, you get to try it.' })));
+  main.append(el('div', { className: 'intro' }, el('h1', { textContent: 'Stories' }), el('p', { textContent: 'Short films that end in your hands. Photographs are real. Anything imagined says so in the corner. When something needs explaining, it is drawn for you, and at the end you get to try it.' })));
   main.append(el('div', { className: 'shelf' }, ...data.stories.map(s => el('a', { href: `?s=${s.id}` }, el('img', { src: `${s.id}/poster.jpg`, alt: '', width: 960, height: 540 }), el('h2', { textContent: s.title }), el('p', { className: 'where', textContent: `${s.place}, ${s.when}` }), el('p', { textContent: s.card })))));
 }
 
 async function open(info, data) {
   document.title = `${info.title} · Chronoglobe`;
-  const canvas = el('canvas', { tabIndex: 0 }); canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `${info.title}. A drawn story. The full text is below.`);
-  const start = el('button', { className: 'start', type: 'button', disabled: true }, el('span', { textContent: 'Getting the ink ready' })), plate = el('div', { className: 'plate' }, canvas, start);
+  const canvas = el('canvas', { tabIndex: 0 }); canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `${info.title}. A narrated film. The full text is below.`);
+  const start = el('button', { className: 'start', type: 'button', disabled: true }, el('span', { textContent: 'Getting the story ready' })), plate = el('div', { className: 'plate' }, canvas, start);
   const play = el('button', { type: 'button', className: 'play', textContent: 'Play' }), seek = el('input', { type: 'range', min: 0, step: .1, value: 0, 'aria-label': 'Place in the story' }), time = el('span', { className: 'time' }), jump = el('button', { type: 'button', textContent: 'Try it yourself' }), sound = el('button', { type: 'button', textContent: 'Sound', 'aria-pressed': 'true' }), words = el('button', { type: 'button', textContent: 'Captions', 'aria-pressed': 'true' }), full = el('button', { type: 'button', textContent: 'Full screen' });
   const bar = el('div', { className: 'bar' }, play, seek, time, jump, sound, words, plate.requestFullscreen ? full : null), hands = el('div', { className: 'try', hidden: true }); hands.style.display = 'none';
   main.append(plate, bar, hands); about(info, data);
@@ -67,7 +67,7 @@ function about(info, data) {
   const claims = info.claims.map(c => { const from = c.sources.flatMap((k, i) => [i ? '; ' : 'Source: ', link(k)]); return el('li', {}, el('span', { className: `tag ${TAG[c.label][1]}`, textContent: TAG[c.label][0] }), el('p', { textContent: c.text }), c.why ? el('p', { className: 'why', textContent: c.why }) : null, from.length ? el('p', { className: 'from' }, ...from) : null); });
   main.append(el('article', { className: 'about' }, el('h1', { textContent: info.title }), el('p', { className: 'where', textContent: `${info.place}, ${info.when}` }), el('p', { className: 'card', textContent: info.card }), el('p', {}, el('a', { href: `../?earth=${info.earth}`, textContent: 'See this moment on the globe' })),
     el('h2', { textContent: 'How do we know?' }), el('ul', { className: 'claims' }, ...claims), el('details', {}, el('summary', { textContent: 'Read the story as text' }), el('div', { id: 'text' })),
-    el('p', { className: 'fine', textContent: 'Drawn live in your browser. The voice is a computer voice (Kokoro). The music and pen sounds are made in code. ' }, el('a', { href: 'CREDITS.md', textContent: 'Models, maps and licences' })),
+    el('p', { className: 'fine', textContent: 'The film is made live in your browser, from photographs, maps and drawings. The voice is a computer voice (Kokoro). The music and pen sounds are made in code. ' }, el('a', { href: 'CREDITS.md', textContent: 'Pictures, models, maps and licences' })),
     el('nav', { className: 'more', 'aria-label': 'More stories' }, ...data.stories.filter(s => s.id !== info.id).map(s => el('a', { href: `?s=${s.id}`, textContent: s.title })))));
 }
 
