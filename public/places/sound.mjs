@@ -3,7 +3,7 @@
 const R = Math.random, near = (d, r) => Math.max(0, 1 - d / r) ** 2;
 export class Sound {
   constructor() {
-    const c = this.c = new (window.AudioContext || window.webkitAudioContext)(); this.out = c.createGain(); this.out.gain.value = 0; const press = c.createDynamicsCompressor(); this.out.connect(press); press.connect(c.destination);
+    const c = this.c = new (window.AudioContext || window.webkitAudioContext)(); this.out = c.createGain(); this.out.gain.value = 0; const press = c.createDynamicsCompressor(); press.threshold.value = -14; press.ratio.value = 4; this.out.connect(press); press.connect(c.destination);
     const noise = (s, brown) => { const b = c.createBuffer(1, c.sampleRate * s, c.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = R() * 2 - 1; l = (l + .02 * w) / 1.02; d[i] = brown ? l * 3.5 : w; } const k = Math.min(4000, d.length >> 2); for (let i = 0; i < k; i++) d[i] = d[i] * i / k + d[d.length - k + i] * (1 - i / k); b.end = (d.length - k) / c.sampleRate; return b; };
     this.white = noise(4); this.brown = noise(9, true); this.dry = c.createGain(); this.dry.connect(this.out);
     // the ring of a large stone hall, about two and a half seconds
@@ -13,7 +13,7 @@ export class Sound {
     this.low = bed(this.brown, 'lowpass', 320, .4); this.high = bed(this.white, 'bandpass', 620, .8); this.leaf = bed(this.white, 'highpass', 2600, .3); this.pool = bed(this.white, 'bandpass', 1300, .5); this.fire = bed(this.brown, 'lowpass', 520, .5); this.next = { bird: 0, coo: 3, drop: 0, snap: 0, beast: 2, sigh: 0 }; this.feet = new Map(); this.said = new Map(); this.gone = 0;
   }
   pan(v = 0) { const p = this.c.createStereoPanner(); p.pan.value = v; return p; }
-  set(on) { this.on = on; if (on) this.c.resume(); this.out.gain.cancelScheduledValues(this.c.currentTime); this.out.gain.setTargetAtTime(on ? .8 : 0, this.c.currentTime, on ? .6 : .12); if (!on) setTimeout(() => this.on || this.c.suspend(), 700); }
+  set(on) { this.on = on; try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch {} if (on) this.c.resume(); this.out.gain.cancelScheduledValues(this.c.currentTime); this.out.gain.setTargetAtTime(on ? 1.6 : 0, this.c.currentTime, on ? .6 : .12); if (!on) setTimeout(() => this.on || this.c.suspend(), 700); }
   // one short piece of noise: a step, a spark, a hoof
   tap(vol, pan, type, f, q, len, buffer = this.white) { if (vol < .002) return; const c = this.c, t = c.currentTime + .01, s = c.createBufferSource(), k = c.createBiquadFilter(), g = c.createGain(), p = this.pan(pan); s.buffer = buffer; k.type = type; k.frequency.value = f; k.Q.value = q; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + len * .08); g.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(k).connect(g).connect(p).connect(this.dry); s.start(t, R() * 3, len + .05); }
   // one short tone that slides from f0 to f1
@@ -44,7 +44,7 @@ export class Sound {
     const wet = near(now.water[0], 18), hot = near(now.flame[0], 11), leafy = near(now.trees[0], 60), shut = .25 + .75 * out; for (const k in n) if (k !== 'sigh') n[k] -= now.dt;
     if (n.drop < 0) { n.drop = .03 + R() * .09; const f = 380 + 900 * R(); if (wet > .02) this.tone(.05 * wet * R(), side(now.water[1]) + R() * .3 - .15, f, f * (1.3 + R() * .5), 0, .03 + R() * .04); }
     if (n.snap < 0) { n.snap = R() < .3 ? .03 : .12 + R() * .5; if (hot > .02) this.tap(.22 * hot * R(), side(now.flame[1]), 'highpass', 1400 + 2200 * R(), .8, .012 + R() * .02); }
-    if (n.bird < 0) { n.bird = (1.4 + R() * 6) / (.4 + 1.6 * leafy); const v = (.010 + .028 * leafy) * out * (.4 + R()), p = R() * 1.6 - .8, f = 2900 + 1900 * R(), k = 2 + Math.floor(R() * 5), g = .09 + R() * .07, up = R() < .5; for (let i = 0; i < k; i++) this.tone(v, p, f * (up ? .82 : 1.16), f * (up ? 1.12 : .86), i * g + R() * .02, .045 + R() * .03); }
+    if (n.bird < 0) { n.bird = (1.4 + R() * 6) / (.4 + 1.6 * leafy); const v = (.016 + .034 * leafy) * out * (.4 + R()), p = R() * 1.6 - .8, f = 2900 + 1900 * R(), k = 2 + Math.floor(R() * 5), g = .09 + R() * .07, up = R() < .5; for (let i = 0; i < k; i++) this.tone(v, p, f * (up ? .82 : 1.16), f * (up ? 1.12 : .86), i * g + R() * .02, .045 + R() * .03); }
     if (n.coo < 0) { n.coo = 7 + R() * 16; const v = .030 * out * (.5 + .7 * R()), p = R() * 1.4 - .7, f = 440 + 70 * R(); [[0, .16, 1], [.26, .16, 1.1], [.5, .34, 1.02], [.92, .2, .94], [1.18, .2, .9]].forEach(([a, l, k]) => this.tone(v, p, f * k, f * k * .95, a, l)); }
     if (n.beast < 0) { const l = now.beasts.filter(b => b.d < 48), b = l[Math.floor(R() * l.length)]; n.beast = b ? (2.5 + R() * 8) / Math.min(2, .6 + l.length * .2) : .5; if (b) this.cry(b.kind, { camel: .34, horse: .16, ram: .13, bull: .34, duck: .07 }[b.kind] * near(b.d, 52) * shut, side(b.bearing)); }
     for (const v of now.voices || []) this.speak(v.inside ? v : { ...v, volume: (v.volume ?? .5) * shut }, now.dt, side);
