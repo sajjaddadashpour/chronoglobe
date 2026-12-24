@@ -14,36 +14,45 @@
         {
           "text": "Five meteorites fall on one line, which gives an age of 4.55 billion years, give or take 70 million.",
           "label": "confirmed",
-          "sources": [
-            "patterson"
-          ],
+          "sources": ["patterson"],
           "why": "Patterson's own measurements. The chart is computed from his numbers."
         },
         {
           "text": "Lead from ocean mud falls on the same line, so Earth and the meteorites share a beginning.",
           "label": "confirmed",
-          "sources": [
-            "patterson"
-          ],
+          "sources": ["patterson"],
           "why": "One sample of Pacific sediment. Our copy of the paper is a scan, and its second value for the mud is hard to read (15.5 or 15.8). Either fits."
         },
         {
           "text": "Today's best age for Earth is 4.54 billion years, uncertain by less than one percent.",
           "label": "confirmed",
-          "sources": [
-            "usgs"
-          ]
+          "sources": ["usgs"]
         },
         {
           "text": "Meteor Crater in Arizona was made by a meteorite about 50,000 years ago.",
           "label": "confirmed",
-          "sources": [
-            "nasa-crater"
-          ],
+          "sources": ["nasa-crater"],
           "why": "The Canyon Diablo iron in the film was found near it, as the museum label under the meteorite says."
         },
         {
-          "text": "The molten young Earth, the fireball over Arizona, the ocean floor, the young Solar System, and the moving points before the meteorites appear.",
+          "text": "The oldest rocks found so far, in northern Canada, are about 4 billion years old.",
+          "label": "confirmed",
+          "sources": ["usgs"],
+          "why": "The Acasta rocks, dated to 4.03 billion years. Single crystals from elsewhere are older, up to about 4.3 billion."
+        },
+        {
+          "text": "In the 1860s Lord Kelvin worked out from cooling that the Earth was no more than 400 million years old.",
+          "label": "confirmed",
+          "sources": ["amsci"],
+          "why": "He gave a range, from 24 to 400 million years."
+        },
+        {
+          "text": "Patterson kept finding stray lead, built one of the first clean rooms, and traced much of the lead to gasoline. He then argued for years to have it taken out.",
+          "label": "confirmed",
+          "sources": ["caltech-mag", "caltech-news"]
+        },
+        {
+          "text": "The molten young Earth, the fireball over Arizona, the laboratory, the ocean floor, the young Solar System, and the moving points before the meteorites appear.",
           "label": "drawn",
           "sources": [],
           "why": "These shots show the idea, not a record of what it looked like. The 200 atoms of each kind decay at their real rates. The points are a simulation of five made-up rocks, run with those rates."
@@ -61,49 +70,42 @@
       "tryit": "Drop four minerals into melted rock and see which one floats.",
       "claims": [
         {
-          "text": "Dave Scott and Jim Irwin found the Genesis Rock at Spur crater in 1971.",
+          "text": "Dave Scott and Jim Irwin, trained for months by geologists, found the Genesis Rock at Spur crater on August 1, 1971. It formed about 4 billion years ago.",
           "label": "confirmed",
-          "sources": [
-            "nasa-genesis"
-          ]
+          "sources": ["nasa-genesis"],
+          "why": "Their words over the radio are quoted from NASA."
         },
         {
           "text": "About 98 percent of it is plagioclase.",
           "label": "confirmed",
-          "sources": [
-            "ou"
-          ]
+          "sources": ["ou"]
+        },
+        {
+          "text": "The Moon came from the wreckage of a collision between the young Earth and another world, about 4.5 billion years ago.",
+          "label": "debated",
+          "sources": ["nasa-moon"],
+          "why": "This is the leading idea. How large the other world was, and how the pieces came together, is still being worked out."
         },
         {
           "text": "The young Moon had an ocean of melted rock, and light crystals floated up to make its crust.",
           "label": "debated",
-          "sources": [
-            "charlier"
-          ],
+          "sources": ["charlier"],
           "why": "This is the leading explanation. How deep the ocean was is not settled: published estimates run from about 600 to 1,000 km."
         },
         {
           "text": "Dates for this kind of rock run from 4.56 to 4.29 billion years.",
           "label": "debated",
-          "sources": [
-            "wiki-fan"
-          ],
+          "sources": ["wiki-fan"],
           "why": "We read these ages in Wikipedia's summary, not yet in the original papers."
         },
         {
           "text": "The densities in the drop test.",
           "label": "not yet checked",
-          "sources": [
-            "charlier",
-            "wiki-anorthite",
-            "wiki-enstatite",
-            "wiki-olivine",
-            "wiki-ilmenite"
-          ],
+          "sources": ["charlier", "wiki-anorthite", "wiki-enstatite", "wiki-olivine", "wiki-ilmenite"],
           "why": "The melt's density comes from the study. The minerals' come from Wikipedia."
         },
         {
-          "text": "The molten young Moon, the crystals, the first crust, the impacts, the white rock on the ground, the crystal close-up, and the mixed rock.",
+          "text": "The collision and its ring, the molten young Moon, the crystals, the first crust, the impacts, the white rock on the ground, the crystal close-up, and the mixed rock.",
           "label": "drawn",
           "sources": [],
           "why": "These shots show the idea, not a record of what it looked like. The melt is drawn to scale, about 800 km deep, and the lava appears where the dark plains are on the real map. The Genesis Rock on its stand is a real photograph."
@@ -121,43 +123,45 @@
       "tryit": "Tilt the thigh bone and watch where her feet land.",
       "claims": [
         {
-          "text": "Donald Johanson and Tom Gray found Lucy at Hadar in November 1974, starting with a piece of forearm. About 40 percent of the skeleton was recovered.",
+          "text": "Donald Johanson and Tom Gray found Lucy at Hadar in November 1974, starting with a piece of forearm. About 40 percent of the skeleton was recovered, and she was named that night, after a Beatles song.",
           "label": "confirmed",
-          "sources": [
-            "iho",
-            "si-lucy"
-          ]
+          "sources": ["iho", "si-lucy"],
+          "why": "Her Ethiopian name, Dinknesh, means “you are marvelous”. She stood about 3.5 feet tall, a little over 1 meter."
         },
         {
           "text": "Her thigh bone leans inward like ours, and so she walked upright.",
           "label": "confirmed",
-          "sources": [
-            "si-lucy",
-            "miller"
-          ],
+          "sources": ["si-lucy", "miller"],
           "why": "The angle is about 12 degrees, and 9 to 15 in others of her species. People have about 8 to 11, chimpanzees about 1 to 4."
         },
         {
           "text": "Next to her legs, her arms were strong, and closer to a chimpanzee's than to ours.",
           "label": "confirmed",
-          "sources": [
-            "ruff"
-          ]
+          "sources": ["ruff"]
+        },
+        {
+          "text": "About 3.6 million years ago, some of her relatives left footprints in wet volcanic ash at Laetoli, in Tanzania.",
+          "label": "confirmed",
+          "sources": ["laetoli", "nhm"],
+          "why": "About 70 footprints, over 27 meters. They were most likely made by her species, whose bones were found nearby."
+        },
+        {
+          "text": "Her species walked upright long before brains grew large.",
+          "label": "confirmed",
+          "sources": ["nhm"],
+          "why": "Their brains were about the size of a chimpanzee's."
         },
         {
           "text": "She spent real time in the trees.",
           "label": "debated",
-          "sources": [
-            "ruff",
-            "si-lucy"
-          ],
+          "sources": ["ruff", "si-lucy"],
           "why": "The strength of her arms points to it. How often she climbed is still argued over."
         },
         {
-          "text": "Lucy's face, hand and body, her valley, every bone's exact shape, and how she moves.",
+          "text": "Lucy's face, hand and body, her valley, the camp at night, the footprints in the film, every bone's exact shape, and how she moves.",
           "label": "drawn",
           "sources": [],
-          "why": "The living scenes are an artist's reconstruction, made with AI. The bones in the film shots are modern human bones reshaped to her proportions, not the fossils."
+          "why": "The living scenes are an artist's reconstruction, made with AI. The camp and the footprints are computer pictures: the prints follow the description of the Laetoli trail, not a scan of it. The bones in the film shots are modern human bones reshaped to her proportions, not the fossils."
         }
       ]
     }
@@ -236,6 +240,36 @@
     "nasa-crater": {
       "name": "NASA, Meteor Crater from the Space Station",
       "url": "https://images.nasa.gov/details/iss074e0208832",
+      "opened": "2026-12-24"
+    },
+    "caltech-mag": {
+      "name": "Caltech Magazine, on Clair Patterson and lead",
+      "url": "https://magazine.caltech.edu/post/clair-patterson-lead",
+      "opened": "2026-12-24"
+    },
+    "caltech-news": {
+      "name": "Caltech, Getting the Lead Out",
+      "url": "https://www.caltech.edu/news/getting-lead-out-47935",
+      "opened": "2026-12-24"
+    },
+    "amsci": {
+      "name": "American Scientist, Kelvin, Perry and the Age of the Earth",
+      "url": "https://www.americanscientist.org/node/1947",
+      "opened": "2026-12-24"
+    },
+    "nasa-moon": {
+      "name": "NASA, How the Moon formed",
+      "url": "https://science.nasa.gov/moon/formation",
+      "opened": "2026-12-24"
+    },
+    "laetoli": {
+      "name": "Smithsonian Human Origins, Laetoli Footprint Trails",
+      "url": "https://humanorigins.si.edu/evidence/behavior/footprints/laetoli-footprint-trails",
+      "opened": "2026-12-24"
+    },
+    "nhm": {
+      "name": "Natural History Museum, Australopithecus afarensis, Lucy's species",
+      "url": "https://nhm.ac.uk/discover/australopithecus-afarensis-lucy-species.html",
       "opened": "2026-12-24"
     }
   }

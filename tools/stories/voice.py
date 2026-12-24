@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Narrate a story with Kokoro (Apache 2.0) through sherpa-onnx: one take per line, one track, one timeline.
+"""Narrate a story with Kokoro (Apache 2.0) through sherpa-onnx: one take per sentence or two, one track, one timeline.
 
     python3 tools/stories/voice.py lucy MODEL_DIR lucy-voice.wav
 
 MODEL_DIR is kokoro-multi-lang-v1_0 from the sherpa-onnx releases on GitHub (tag tts-models).
+The rests are part of the script: "pause" is the silence after a line, about a second between thoughts and two
+where the picture changes. "say" is the spoken form of a line that is written differently, such as a number.
 Reads tools/stories/scripts.json and pronounce.txt. Writes the wav and public/stories/<id>/words.json.
 """
 import json
@@ -16,7 +18,7 @@ import sherpa_onnx
 import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
-RATE, HEART, SPEED = 24000, 3, .94
+RATE, HEART, SPEED = 24000, 3, .84
 
 
 def main():
@@ -32,7 +34,7 @@ def main():
         model=sherpa_onnx.OfflineTtsModelConfig(kokoro=kokoro, num_threads=2)))
     at, track, lines = script["lead"], [np.zeros(int(RATE * script["lead"]))], []
     for line in script["lines"]:
-        take = np.array(tts.generate(line.get("say", line["text"]), sid=HEART, speed=SPEED).samples)
+        take = np.array(tts.generate(line.get("say", line["text"]), sid=HEART, speed=line.get("speed", SPEED)).samples)
         loud = np.where(abs(take) > .006)[0]
         take = take[max(0, loud[0] - 600):loud[-1] + 1800]
         take[-900:] *= np.linspace(1, 0, len(take[-900:]))

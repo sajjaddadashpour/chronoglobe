@@ -41,12 +41,13 @@ class Stories(unittest.TestCase):
         scripts = json.loads((PUBLIC.parent / "tools/stories/scripts.json").read_text())
         for story in DATA["stories"]:
             folder = PUBLIC / "stories" / story["id"]
-            for name in ("story.mjs", "words.json", "sound.mp3", "poster.jpg"):
+            for name in ("story.mjs", "words.json", "film-wide.mp4", "film-tall.mp4", "poster.jpg", "poster-tall.jpg"):
                 self.assertTrue((folder / name).is_file(), f"{story['id']}/{name}")
             words, last = json.loads((folder / "words.json").read_text()), 0
             for line in words["lines"]:
                 self.assertTrue(last <= line["start"] < line["end"] <= words["duration"])
                 last = line["end"]
+            self.assertEqual(words["light"], sorted(words["light"]))
             self.assertEqual([x["text"] for x in words["lines"]], [x["text"] for x in scripts[story["id"]]["lines"]])
 
 

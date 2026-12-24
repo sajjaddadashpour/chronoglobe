@@ -6,6 +6,7 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a,
 export const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 export const on = (t, a, len = .6) => ease((t - a) / len);                 // 0 before a, 1 after a+len
 export const span = (t, a, b, i = .6, o = .6) => on(t, a, i) * (1 - on(t, b - o, o)); // shown from a to b
+export const go = (t, a, b, len) => clamp((t - a) / (b - a)) * len;           // from 0 to len between a and b, however long the shot is
 export const rand = s => { let a = s >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 
 let grain;
