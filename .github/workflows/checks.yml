@@ -25,6 +25,8 @@ jobs:
         run: python3 tools/check/consistency.py --report consistency-report.md
       - name: Border overlaps (fails only on an overlap not in the baseline)
         run: python3 tools/check/overlaps.py --report overlaps-report.md
+      - name: Border returns (fails only on land that goes back to an earlier name and is not in the baseline)
+        run: python3 tools/check/returns.py --report returns-report.md
       - name: Confidence labels (fails if any record has no label rule, or atlas labels are stale)
         run: python3 tools/labels/report.py --markdown labels-report.md
       - name: Label counts in the run summary
@@ -43,6 +45,7 @@ jobs:
           path: |
             consistency-report.md
             overlaps-report.md
+            returns-report.md
           if-no-files-found: ignore
 
   changelog:
