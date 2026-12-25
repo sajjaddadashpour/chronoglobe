@@ -334,12 +334,6 @@
  ],
  "Bangladesh": [
   {
-   "from": 1939,
-   "to": 1946,
-   "name": "East Bengal (part of Bengal Province, British India)",
-   "source": "https://en.wikipedia.org/wiki/Bengal_Province"
-  },
-  {
    "from": 1947,
    "to": 1954,
    "name": "East Bengal (Pakistan)",
@@ -610,14 +604,6 @@
    "to": 1948,
    "name": "Hashemite Kingdom of Transjordan",
    "source": "https://en.wikipedia.org/wiki/Emirate_of_Transjordan"
-  }
- ],
- "Pakistan": [
-  {
-   "from": 1942,
-   "to": 1946,
-   "name": "British India (future Pakistan)",
-   "source": "https://en.wikipedia.org/wiki/Dominion_of_Pakistan"
   }
  ],
  "Belize": [
@@ -1098,6 +1084,14 @@
    "to": 99999,
    "name": "Northern and Southern Nigeria (British)",
    "source": "https://en.wikipedia.org/wiki/Colonial_Nigeria"
+  }
+ ],
+ "Nepal": [
+  {
+   "from": 1482,
+   "to": 1767,
+   "name": "Nepal (hill kingdoms)",
+   "source": "https://countrystudies.us/nepal/8.htm"
   }
  ]
 }
