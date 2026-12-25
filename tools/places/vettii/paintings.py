@@ -15,6 +15,7 @@ import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy import ndimage as nd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[0] = os.path.join(HERE, '..')
@@ -28,6 +29,7 @@ SIZE = 4096
 CINNABAR, BLACK, YELLOW, WHITE, PURPLE, OCHRE = (178, 46, 26), (30, 26, 27), (222, 164, 58), (236, 226, 202), (112, 34, 34), (190, 128, 44)
 CREAM, GOLD, GREEN, BLUE, LILAC, SEA = (240, 226, 186), (228, 178, 72), (92, 122, 74), (84, 124, 150), (150, 110, 140), (120, 168, 164)
 PANELS = {}
+SEEN = []
 FINER = 1.15  # the sheet has room for a little more than the sizes written below
 
 
@@ -159,6 +161,20 @@ class Wall:
             self.dot(x, y, .018 * s, c, .011 * s).leaf(x, y, .5, .055 * s, .010 * s, c2).leaf(x, y, np.pi - .5, .055 * s, .010 * s, c2)
             if i % 2:
                 self.poly([(x - .034 * s, y + .03 * s), (x + .034 * s, y + .03 * s), (x + .012 * s, y + .01 * s), (x - .012 * s, y + .01 * s)], c)
+        return self
+
+    def seen(self, name, crop, x0, x1, y0, y1, ground=None, edge=.012):
+        """A painted building from a photograph of another wall of this house. crop: left, top, right, bottom, in shares; ground: the colour its white is turned to."""
+        im = Image.open(os.path.join(HERE, 'photos', name + '.webp')).convert('RGB')
+        im = im.crop([round(c * (im.width, im.height)[i % 2]) for i, c in enumerate(crop)])
+        (a, b), (e, f) = [tuple(round(v) for v in p) for p in self.P([(x0, y1), (x1, y0)])]
+        a_ = np.asarray(im.resize((e - a, f - b), Image.LANCZOS)).astype(float)
+        if ground:
+            a_ = a_ * np.clip(np.array(ground, float) / np.percentile(a_.reshape(-1, 3), 90, axis=0), .8, 1.3)
+        w, h, k = e - a, f - b, max(1, edge * self.k)
+        u, v = np.arange(w), np.arange(h)
+        soft = np.clip(np.minimum(np.minimum(u, w - 1 - u)[None], np.minimum(v, h - 1 - v)[:, None]) / k, 0, 1)
+        SEEN.append([v / self.over for v in (a, b, e, f)] + [a_, soft])  # laid on after our own paint has been aged: this one is old already
         return self
 
     def vista(self, x0, x1, y0, y1, sky, wall, trim, seed=1, deep=3):
@@ -549,10 +565,10 @@ def red_field():
     return W.done()
 
 
-@panel(1.60, 1.10, 230)
+@panel(1.60, 1.10, 320)
 def white_upper():
-    W = Wall(1.60, 1.10, 230, WHITE)
-    W.vista(.02, .50, .05, 1.05, (238, 230, 208), (216, 186, 120), (176, 66, 44), 5).vista(1.10, 1.58, .05, 1.05, (238, 230, 208), (216, 186, 120), (176, 66, 44), 6)
+    W = Wall(1.60, 1.10, 320, WHITE)
+    W.seen('p-up-e', (.268, .03, .420, .76), .02, .54, .06, 1.06, WHITE).seen('p-up-e', (.595, .03, .758, .76), 1.06, 1.58, .06, 1.06, WHITE)
     W.frame(.54, .08, 1.06, 1.02, .008, (176, 66, 44)).swag(.56, 1.04, .98, .12, .014, True, 5).bird(.80, .62, 1., (120, 150, 160), 1).swag(.62, .98, .42, .08, .012, True, 9)
     return W.rect(0, 0, 1.60, .035, (150, 48, 34)).tongues(0, 1.60, .035, .06, CREAM, (176, 110, 60)).rect(0, 1.06, 1.60, 1.10, (206, 160, 76)).done()
 
@@ -583,7 +599,7 @@ def atrium_frieze():
 
 def red_wall(centre):
     def f():
-        W = Wall(1.40, 2.05, 230, CINNABAR)
+        W = Wall(1.40, 2.05, 300, CINNABAR)
         if centre:
             W.frame(.10, .10, 1.30, 1.95, .008, GOLD).frame(.14, .14, 1.26, 1.91, .004, (232, 130, 84)).swag(.20, 1.20, 1.86, .16, .016, True, 3)
             W.rect(.44, .86, .96, 1.24, (96, 130, 140)).frame(.44, .86, .96, 1.24, .014, PURPLE).frame(.454, .874, .946, 1.226, .005, CREAM)
@@ -593,19 +609,19 @@ def red_wall(centre):
             for x in (.50, .55):
                 W.bird(x, .93, .5, (232, 224, 200), 1)
         else:
-            W.vista(.30, 1.10, .06, 1.98, (152, 40, 24), (222, 182, 104), (238, 214, 150), 11).candelabrum(.12, .08, 1.98, GOLD, GREEN, 1.1).candelabrum(1.28, .08, 1.98, GOLD, GREEN, 1.1)
+            W.frame(.27, .10, 1.13, .72, .008, GOLD).seen('p-vis-e', (.0, .03, 1., .70), .27, 1.13, .76, 1.99).candelabrum(.12, .08, 1.98, GOLD, GREEN, 1.1).candelabrum(1.28, .08, 1.98, GOLD, GREEN, 1.1)
         return W.rect(0, 0, 1.40, .02, BLACK).done()
     return f
 
 
-PANELS['red-field-picture'] = (1.40, 2.05, 230, red_wall(True))
-PANELS['red-field-vista'] = (1.40, 2.05, 230, red_wall(False))
+PANELS['red-field-picture'] = (1.40, 2.05, 300, red_wall(True))
+PANELS['red-field-vista'] = (1.40, 2.05, 300, red_wall(False))
 
 
-@panel(1.40, 1.20, 200)
+@panel(1.40, 1.20, 310)
 def red_upper():
-    W = Wall(1.40, 1.20, 200, (232, 218, 188)).tongues(0, 1.40, 0, .06, CREAM, (176, 110, 60)).rect(0, .06, 1.40, .09, (150, 48, 34))
-    W.vista(.08, .60, .12, 1.12, (228, 214, 184), (206, 160, 84), (170, 62, 44), 21, 2).frame(.70, .20, 1.32, 1.05, .010, (170, 62, 44)).swag(.72, 1.30, 1.0, .15, .016, True, 2).candelabrum(1.01, .24, .86, OCHRE, GREEN, 1.)
+    W = Wall(1.40, 1.20, 310, (232, 218, 188)).tongues(0, 1.40, 0, .06, CREAM, (176, 110, 60)).rect(0, .06, 1.40, .09, (150, 48, 34))
+    W.seen('p-up-e', (.268, .03, .420, .76), .05, .63, .10, 1.18, (232, 218, 188)).frame(.70, .20, 1.32, 1.05, .010, (170, 62, 44)).swag(.72, 1.30, 1.0, .15, .016, True, 2).candelabrum(1.01, .24, .86, OCHRE, GREEN, 1.)
     return W.done()
 
 
@@ -673,13 +689,13 @@ def yellow_field():
 
 @panel(.80, 2.10, 230)
 def yellow_vista():
-    return Wall(.80, 2.10, 230, WHITE).vista(.03, .77, .04, 2.06, (190, 206, 198), (232, 216, 176), (170, 64, 46), 41).frame(0, 0, .80, 2.10, .02, (150, 52, 36)).done()
+    return Wall(.80, 2.10, 230, WHITE).seen('court-vista', (.0, .0, 1., .64), .02, .78, .02, 2.08).frame(0, 0, .80, 2.10, .02, (150, 52, 36)).done()
 
 
-@panel(1.60, 1.60, 200)
+@panel(1.60, 1.60, 280)
 def yellow_upper():
-    W = Wall(1.60, 1.60, 200, (228, 180, 86)).tongues(0, 1.60, 0, .06, CREAM, (176, 110, 60))
-    return W.vista(.05, .75, .10, 1.52, (236, 206, 130), (246, 230, 186), (166, 60, 44), 43).vista(.85, 1.55, .10, 1.52, (236, 206, 130), (246, 230, 186), (166, 60, 44), 44).rect(0, 1.54, 1.60, 1.60, (150, 52, 36)).done()
+    W = Wall(1.60, 1.60, 280, (228, 180, 86)).tongues(0, 1.60, 0, .06, CREAM, (176, 110, 60))
+    return W.seen('n-vis-n', (.03, .14, .80, .77), .03, .77, .42, 1.50).seen('n-vis-e', (.05, .02, .99, .65), .83, 1.57, .42, 1.50).frame(.05, .10, .75, .36, .006, (150, 52, 36)).frame(.85, .10, 1.55, .36, .006, (150, 52, 36)).rect(0, 1.54, 1.60, 1.60, (150, 52, 36)).done()
 
 
 # ---------- small rooms ----------
@@ -689,9 +705,9 @@ def white_field():
     return W.candelabrum(.03, .02, 1.54, OCHRE, GREEN, .8).candelabrum(1.47, .02, 1.54, OCHRE, GREEN, .8).done()
 
 
-@panel(1.50, 1.45, 200)
+@panel(1.50, 1.45, 300)
 def white_high():
-    W = Wall(1.50, 1.45, 200, (240, 232, 212)).tongues(0, 1.50, 0, .06, CREAM, (190, 170, 130)).vista(.04, .56, .10, 1.38, (240, 232, 212), (206, 150, 76), (164, 60, 44), 61, 2)
+    W = Wall(1.50, 1.45, 300, (240, 232, 212)).tongues(0, 1.50, 0, .06, CREAM, (190, 170, 130)).seen('court-vista', (.0, .0, 1., .635), .02, .58, .07, 1.43, (240, 232, 212)).frame(.02, .07, .58, 1.43, .010, (164, 60, 44))
     return W.frame(.64, .22, 1.46, 1.24, .008, (164, 60, 44)).swag(.66, 1.44, 1.20, .18, .015, True, 15).bird(1.05, .55, 1.3, (196, 120, 80), -1).done()
 
 
@@ -798,14 +814,35 @@ def white_floor():
     return W.done(1)
 
 
+def plaster(h, w, px, n):
+    """The grain, hair cracks and worn spots of the real red wall of the great room, without its colour."""
+    a = np.asarray(Image.open(os.path.join(HERE, 'photos', 'q-field.webp')).convert('L')).astype(float)
+    a = a[int(a.shape[0] * .66):int(a.shape[0] * .97), int(a.shape[1] * .04):int(a.shape[1] * .96)]  # below its painted frame
+    a = a / nd.gaussian_filter(a, 40) - 1
+    k = px / 420
+    a = np.asarray(Image.fromarray(a.astype(np.float32)).resize((max(8, round(a.shape[1] * k)), max(8, round(a.shape[0] * k))), Image.LANCZOS))
+    q = np.random.default_rng(sum(map(ord, n)))
+    a = a[::q.choice((-1, 1)), ::q.choice((-1, 1))]
+    a = np.tile(np.block([[a, a[:, ::-1]], [a[::-1], a[::-1, ::-1]]]), (h // (2 * a.shape[0]) + 2, w // (2 * a.shape[1]) + 2))
+    y, x = q.integers(0, a.shape[0] - h), q.integers(0, a.shape[1] - w)
+    return a[y:y + h, x:x + w]
+
+
 def aged(im, n):
-    """Our own painting beside photographs of the real walls: quieter colours, stains and the grain of old plaster."""
+    """Our own painting beside photographs of the real walls: quieter colours, stains, and the grain of the real plaster."""
     im, h, w = im.astype(float), *im.shape[:2]
+    px = w / PANELS[n][0]
+    soft = nd.gaussian_filter(im, (.7, .7, 0))
+    q = np.random.default_rng(len(n) + 3)
+    worn = nd.gaussian_filter(q.standard_normal((h, w)), .012 * px)
+    worn = np.clip(worn / worn.std() - 1.2, 0, 1.2)[..., None]  # paint rubbed thin: the ground shows
+    ground = np.median(im.reshape(-1, 3), axis=0)
+    im = soft * (1 - .30 * worn) + (ground * .7 + 60) * .30 * worn
     grey = im.mean(2, keepdims=True)
-    im = (grey + (im - grey) * .74) * np.array((.93, .915, .89))
-    stain = R.grain(h, w, .55, len(n)) * 1.0
-    wear = R.grain(h, w, .035, len(n) + 9)
-    im = im * (1 + .10 * stain + .07 * wear)[..., None] + 7
+    im = (grey + (im - grey) * .80) * np.array((.95, .925, .885))
+    stain, cloud = R.grain(h, w, .55, len(n)), R.grain(h, w, .16, len(n) + 5)
+    g = plaster(h, w, px, n)
+    im = im * (1 + .09 * stain + .04 * cloud + (.34 if ground.sum() > 520 else .75) * g)[..., None] + np.array((9, 7, 5)) - np.array((0, 4, 9)) * np.clip(stain, 0, 1)[..., None]
     return np.clip(im, 0, 255).astype(np.uint8)
 
 
@@ -833,7 +870,16 @@ def pack(items):
 
 def one(n):
     w, h, px, f = PANELS[n]
-    im = f() if px is None or 'floor' in n else aged(f(), n)
+    SEEN.clear()
+    im = f()
+    if px and 'floor' not in n:
+        im = aged(im, n).astype(float)
+        for a, b, e, g, a_, soft in SEEN:
+            a, b, e, g = (round(v) for v in (a, b, e, g))
+            q, m = (np.asarray(Image.fromarray(v).resize((e - a, g - b), Image.LANCZOS)) for v in (np.clip(a_, 0, 255).astype(np.uint8), (soft * 255).astype(np.uint8)))
+            m = m[..., None] / 255
+            im[b:g, a:e] = im[b:g, a:e] * (1 - m) + q * m
+        im = im.astype(np.uint8)
     print(n, im.shape, flush=True)
     return n, im
 

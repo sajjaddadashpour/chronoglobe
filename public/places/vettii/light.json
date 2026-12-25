@@ -120,10 +120,10 @@
   }
  },
  "made_from": {
-  "before": "b61af942eb92e43b437d34200d058e3f3e8e59510196c9d30982e3c42df17976",
-  "complete": "d63f67263c8bd08f61a2188f3fb2e9eae0471445a6cb29067e239ccdcaa588c3",
-  "eruption": "0070bca7530507ae04bdc7d67c0408d524f1c742ddc2c4001a6f64bec0499c1e",
-  "ruin": "e6eab22a6a5f541c951e100b5f16ebaf3866ee0cb168eca38ccc35f41174063a"
+  "before": "e8ac8cfb3eb6f82e73e73177743152f2c064f4c4affde3ac4eac088c6a2c10d2",
+  "complete": "689e24750c5cb879cbef6480aafbfa9ecbaaa0d47251934cf906b0ba1aeeeab0",
+  "eruption": "5b89324d0f5d73deabc3f72614b10c95b864be352dbaa8e93e6f556a22fb0e82",
+  "ruin": "ccd1239c119eb5cb7cf1ae0121bf7c1df1bae465e2c10f9b608ae8e30fac114f"
  },
  "hours": {
   "eruption": {
@@ -167,8 +167,8 @@
   }
  },
  "fine": {
-  "complete": "d63f67263c8bd08f61a2188f3fb2e9eae0471445a6cb29067e239ccdcaa588c3",
-  "eruption": "0070bca7530507ae04bdc7d67c0408d524f1c742ddc2c4001a6f64bec0499c1e",
-  "ruin": "e6eab22a6a5f541c951e100b5f16ebaf3866ee0cb168eca38ccc35f41174063a"
+  "complete": "689e24750c5cb879cbef6480aafbfa9ecbaaa0d47251934cf906b0ba1aeeeab0",
+  "eruption": "5b89324d0f5d73deabc3f72614b10c95b864be352dbaa8e93e6f556a22fb0e82",
+  "ruin": "ccd1239c119eb5cb7cf1ae0121bf7c1df1bae465e2c10f9b608ae8e30fac114f"
  }
 }

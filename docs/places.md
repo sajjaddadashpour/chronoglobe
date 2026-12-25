@@ -247,14 +247,14 @@ nearly every room, height, painting and statue, and the house still stands. Use 
 
 | Question | What to aim for | House of the Vettii |
 |---|---|---|
-| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 20 sources, 97 written assumptions |
+| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 20 sources, 102 written assumptions |
 | Is it the right size? | rooms within half a metre of the best plan | rooms are read from the city map and set square, which moves a wall by up to half a metre |
 | How much is known, not guessed? | say it in numbers | 24 of 40 parts survive or were dug out, 4 are reconstructed, 1 is argued over, 11 are illustration |
 | Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the rooms with the real walls and the garden court stand beside it; people close by do not |
 | Is there life? | people, plants, water, sound, a language | all five; the Latin is a computer voice |
 | Can one touch the real thing? | two or more museum pieces, and one text in the original | three pieces, two texts |
 | Can a child follow it? | a guided path of ten stops or fewer for the main date, in short sentences, read aloud slowly | ten stops, each about 20 seconds |
-| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 18.5 MB, on a phone 8.0 MB |
+| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 18.9 MB, on a phone 8.0 MB |
 | Does it run well on a phone? | 30 pictures a second on a real phone | **not measured yet** |
 | Has someone who knows looked at it? | one specialist per place | **not yet** |
 
@@ -295,6 +295,11 @@ What this place taught us:
   more than any new surface.
 - **Beside a real wall, our own painting looks like a poster.** What we still paint ourselves is made quieter and stained
   (`aged` in `paintings.py`), so that the eye is not pulled to the invented parts.
+  It now also takes the grain of a photographed wall (`plaster`), and where a painted building is needed, one photographed in
+  another room of the same house stands in for our own drawing (`Wall.seen`). The card says so.
+- **Furniture counts as much as walls.** Plain couches made the best frescoed room look unfinished. The covers are laid by a
+  cloth solver once (`vettii/couches.py`) and cost about 0.1 MB; pots, tables and the hearth are smooth curves in `vettii/vessels.mjs`.
+  Read the excavator before drawing: Mau gives the raised ends of the outer couches and the one arched fuel store of this very hearth.
 - **One phase may need its own weather.** The day of the eruption is the same house under another sky, and that was cheaper
   than new models.
 - **Tell a tragedy by an empty room.** No bodies are shown. An eyewitness speaks instead.

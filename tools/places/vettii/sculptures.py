@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The statuettes of the garden and the double busts, light enough for every phase. film/ holds the fine ones they are thinned from.
+"""The statuettes of the garden, the double busts and the covers of the couches, light enough for every phase. film/ holds the fine ones they are thinned from.
 
     python3 -m pip install numpy pillow scipy scikit-image fast-simplification embreex
-    python3 tools/places/vettii/sculptures.py WORK      # WORK: where film/statues.py and film/boy.py wrote; writes public/places/vettii/sculptures.glb
+    python3 tools/places/vettii/sculptures.py WORK      # WORK: where film/statues.py, film/boy.py and couches.py wrote; writes public/places/vettii/sculptures.glb
 
 Every figure is clothed here, though most of the real ones are nude. The two heads are shaped here, on bodies from fresco.py.
 """
@@ -11,6 +11,7 @@ import sys
 
 import fast_simplification
 import numpy as np
+from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
@@ -88,8 +89,26 @@ def heads():
     return parts + [(v, f, n)]
 
 
+def cloth(work, name):
+    """The covers of a couch from couches.py: as laid close by, thinned with their colours for far away."""
+    d = np.load(os.path.join(work, name + '.npz'))
+    v, f, n, rgb = (d[k] for k in ('v', 'f', 'n', 'rgb'))
+    out = []
+    q, g = v, f
+    for want in (None, 1500):
+        if want:
+            w, h = weld(v.astype(float), f)
+            q, g, _ = light(w, h, None, want)
+        i = cKDTree(v).query(q)[1] if want else slice(None)
+        out.append({'v': q.astype(np.float32), 'n': n[i], 'f': g.astype(np.int32), 'ao': K.occlusion(v, f, q.astype(np.float32), n[i], .25), 'rgb': rgb[i]})
+    return out
+
+
 def main():
     shapes = {}
+    for name in ('couch', 'couch-short'):
+        shapes[name], shapes[name + '_far'] = cloth(sys.argv[1], name)
+        print(name, len(shapes[name]['f']), len(shapes[name + '_far']['f']), flush=True)
     for name, (file, mirrored) in FIGURES.items():
         d = np.load(os.path.join(sys.argv[1], file + '.npz'))
         v, f = d['v'].astype(float), d['f']
