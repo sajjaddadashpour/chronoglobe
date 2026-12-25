@@ -21,7 +21,7 @@ from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bake  # noqa: E402
 
-PAGE, RAYS = 2048, int(os.environ.get('FINE_RAYS', 64))  # rooms lit by small windows need more: 512
+PAGE, RAYS, QUALITY = 2048, 64, (92, 90)  # a place may ask for more in site.json: "spots": { "rays": 512, "quality": [99, 97] }
 Image.MAX_IMAGE_PIXELS = None
 W = {}
 
@@ -202,15 +202,18 @@ def store(folder, phase, L, ok):
     L = spill(L, ok)
     img = Image.fromarray(np.round(np.clip(L / bake.SCALE, 0, 1) ** .25 * 255).astype(np.uint8))
     os.makedirs(f'{folder}/small', exist_ok=True)
-    img.save(f'{folder}/fine-{phase}.webp', quality=int(os.environ.get('FINE_QUALITY', 92)), method=4)
-    img.resize((img.width // 2, img.height // 2), Image.BOX).save(f'{folder}/small/fine-{phase}.webp', quality=min(97, int(os.environ.get('FINE_QUALITY', 90))), method=4)
+    img.save(f'{folder}/fine-{phase}.webp', quality=QUALITY[0], method=4)
+    img.resize((img.width // 2, img.height // 2), Image.BOX).save(f'{folder}/small/fine-{phase}.webp', quality=QUALITY[1], method=4)
     print({f: round(os.path.getsize(f'{folder}/{f}fine-{phase}.webp') / 1e6, 2) for f in ('', 'small/')})
 
 
 def main(slug, phase, part=''):
+    global RAYS, QUALITY
     t0 = time.time()
     folder = f'{bake.ROOT}/public/places/{slug}'
     bake.settings(slug)
+    s = bake.SITE['light'].get('spots', {})
+    RAYS, QUALITY = s.get('rays', RAYS), s.get('quality', QUALITY)
     pages, x, y, at, nn = spots(folder, phase)
     print(phase, pages, 'pages', len(x), 'spots', round(time.time() - t0), 's', flush=True)
     if part:  # for trying things out: only spots inside x0,x1,y0,y1

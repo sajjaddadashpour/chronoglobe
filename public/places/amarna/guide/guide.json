@@ -1,0 +1,186 @@
+{
+ "complete-0": {
+  "at": [
+   [
+    0.0,
+    "You are in Akhetaten, a city built for King Akhenaten and lived in for only about a generation."
+   ],
+   [
+    6.65,
+    "This is the home of Nakht, his vizier."
+   ],
+   [
+    9.89,
+    "The garden is our guess."
+   ],
+   [
+    12.35,
+    "No garden is described for this house."
+   ],
+   [
+    15.28,
+    "This one follows a garden dug up at another great house in the city."
+   ]
+  ],
+  "seconds": 19.4,
+  "words": "cb15215dc7a7"
+ },
+ "complete-1": {
+  "at": [
+   [
+    0.0,
+    "Shallow steps climb along the wall to the front door."
+   ],
+   [
+    3.36,
+    "Its stone frame was painted yellow, and the signs cut into it were filled with bright blue."
+   ],
+   [
+    9.25,
+    "The great door jamb was found almost where it had stood, with Nakht's name and titles on it."
+   ]
+  ],
+  "seconds": 14.3,
+  "words": "93c262c0c427"
+ },
+ "complete-2": {
+  "at": [
+   [
+    0.0,
+    "Guests came first into this long, cool room."
+   ],
+   [
+    3.4,
+    "Eight wooden columns held up a brilliant blue ceiling."
+   ],
+   [
+    7.14,
+    "Along the top of the white walls ran blue lotus petals."
+   ],
+   [
+    11.65,
+    "The excavators found the column bases in place and traces of the paint."
+   ],
+   [
+    16.66,
+    "How high the room was is our estimate."
+   ]
+  ],
+  "seconds": 19.1,
+  "words": "d46204b03475"
+ },
+ "complete-3": {
+  "at": [
+   [
+    0.0,
+    "This was the heart of the house."
+   ],
+   [
+    2.43,
+    "The family and their favoured guests sat on the low platform by the east wall, with a dish of hot coals in front of them."
+   ],
+   [
+    10.72,
+    "The platform, the hollow for the coals and the four column bases were all found here."
+   ]
+  ],
+  "seconds": 15.7,
+  "words": "e7ff7e09783a"
+ },
+ "complete-4": {
+  "at": [
+   [
+    0.0,
+    "On this stone slab visitors washed, with water from a great jar."
+   ],
+   [
+    4.46,
+    "The red niche in the south wall once showed the king worshipping the Aten, the disk of the sun."
+   ],
+   [
+    10.93,
+    "The slab is measured: 2 metres by 1.33."
+   ],
+   [
+    14.76,
+    "Only the lower part of the niche was left."
+   ]
+  ],
+  "seconds": 17.2,
+  "words": "cfbdbe79442e"
+ },
+ "complete-5": {
+  "at": [
+   [
+    0.0,
+    "The afternoon sun reached this room, so it may have been the place to sit in winter."
+   ],
+   [
+    5.25,
+    "A hymn to the Aten was painted in one of its niches."
+   ],
+   [
+    9.54,
+    "Only a few words of the hymn survive, among them Aten, and thy beauty."
+   ]
+  ],
+  "seconds": 14.0,
+  "words": "85c69755d636"
+ },
+ "complete-6": {
+  "at": [
+   [
+    0.0,
+    "Behind the hall lay the private rooms."
+   ],
+   [
+    2.93,
+    "This one repeats the hall on a smaller scale, for the family alone."
+   ],
+   [
+    7.57,
+    "Bedrooms and storerooms open round it."
+   ],
+   [
+    10.98,
+    "Its hearth, divan and washing slab were found."
+   ],
+   [
+    14.23,
+    "That it was private is the excavators' reading."
+   ]
+  ],
+  "seconds": 16.9,
+  "words": "6f82e63d3f2f"
+ },
+ "complete-7": {
+  "at": [
+   [
+    0.0,
+    "Was there an upper floor?"
+   ],
+   [
+    2.14,
+    "Eleven spare column bases had fallen from somewhere."
+   ],
+   [
+    5.92,
+    "One part of the report calls that proof."
+   ],
+   [
+    8.71,
+    "Another part is not so sure."
+   ],
+   [
+    11.6,
+    "Both opinions stand in the same book of 1923."
+   ],
+   [
+    15.94,
+    "You can switch between them."
+   ]
+  ],
+  "seconds": 17.5,
+  "words": "0325e4f47188"
+ }
+}

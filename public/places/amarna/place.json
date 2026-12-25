@@ -1,0 +1,1565 @@
+{
+ "_doc": "DRAFT, not reviewed. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs amarna after a change.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "amarna",
+ "name": "Amarna: house of the vizier Nakht",
+ "site": "Amarna",
+ "summary": "The house of Nakht, vizier of Akhenaten, in the city of Akhetaten. The city was built, lived in and left within about a generation.",
+ "reviewed": null,
+ "frame": {
+  "_doc": "Plan axes in metres: x to plan east, y to plan north, z up from the ground outside. The origin is the middle of the Central Hall.",
+  "origin": {
+   "lat": 27.63,
+   "lng": 30.8875
+  },
+  "plan_north_west_of_true_north_deg": -36,
+  "placement": {
+   "label": "unchecked",
+   "why": "Inside the house every room stands where the 1923 plan puts it. Where the house itself stands on the map is NOT confirmed. We use a ruin marked only \"House\" on OpenStreetMap. It lies about 1.9 km south of the Small Aten Temple, and the Amarna Project says the South Suburb, with this house at its north-western end, starts 1.8 km along the Main City. But the marked outline is about 18 m square, smaller than this house. The turn from north is read from the arrow on plate III, to within a few degrees.",
+   "sources": [
+    "coa1",
+    "ap-maincity",
+    "osm"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "Empty desert",
+   "from": null,
+   "to": -1347,
+   "year": -1360,
+   "date": "before about 1346 BCE",
+   "text": "Bare sand beside the Nile. The king chose this place for his new city in the fifth year of his reign.",
+   "start": {
+    "at": [
+     24,
+     34
+    ],
+    "look": [
+     0,
+     0,
+     1.5
+    ]
+   },
+   "sources": [
+    "ap-history",
+    "wiki-amarna"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "Lived in",
+   "from": -1346,
+   "to": -1332,
+   "year": -1340,
+   "date": "about 1340 BCE",
+   "text": "The house in the last years of Akhenaten, when his vizier lived here. The years BCE are approximate. A radiocarbon study puts the start of his reign between 1370 and 1348 BCE.",
+   "start": {
+    "at": [
+     30,
+     34
+    ],
+    "look": [
+     2,
+     34,
+     1.5
+    ]
+   },
+   "sources": [
+    "coa1",
+    "ap-history",
+    "wiki-amarna",
+    "rcm",
+    "c14-2010"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Left to the sand",
+   "from": -1331,
+   "to": null,
+   "year": 1922,
+   "date": "as uncovered in 1922",
+   "text": "The city was given up soon after the king died. When the excavators uncovered this house in 1922 its walls stood about 1.5 m high, with the stone bases of its columns.",
+   "start": {
+    "at": [
+     1.5,
+     17.5
+    ],
+    "look": [
+     -6,
+     15.3,
+     1.5
+    ]
+   },
+   "sources": [
+    "coa1",
+    "ap-survey",
+    "ap-history"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "site": "The city",
+  "house": "House of Nakht",
+  "grounds": "Garden and yard"
+ },
+ "elements": [
+  {
+   "id": "ground",
+   "building": "site",
+   "name": "Desert plain and cliffs",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A sandy plain that rises gently to the east, closed in by the high desert 4 to 6 km away.",
+   "assumed": [
+    "That the ground by the house is level.",
+    "That the land looked then as it does today. Modern buildings are smoothed off.",
+    "Where exactly the house stands on it: our position is a likely match on the map, not a measurement.",
+    "The Nile and its fields, to the west, are not drawn."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Trees and plants had to be set in pits of Nile mud sunk into the sand (pp. 47-48)."
+    },
+    {
+     "id": "coa1",
+     "says": "A great sandy plain shut in between the Nile and the cliffs of the high desert (p. 1)."
+    },
+    {
+     "id": "copernicus",
+     "says": "Ground heights on a 30 m grid."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "platform",
+   "building": "house",
+   "name": "Platform and floors",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "The house stands on a platform 0.60 m high, filled in between the outer walls. All floors were large unbaked mud tiles.",
+   "assumed": [
+    "The size and pattern of the tiles."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Raised on a platform 0.60 m high; all the floors in this house were of large unbaked tiles (pp. 5-6)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "walls",
+   "building": "house",
+   "name": "Walls and rooms",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Thirty rooms inside a block of about 29 by 26 m. Walls are mud brick under mud plaster.",
+   "assumed": [
+    "Every height: the ceiling of the loggias and small rooms is set at 3.1 m.",
+    "The colour of the outside, left as bare mud plaster.",
+    "The report's text calls the Central Hall about 8 m square. Its own plan gives 9.6 by 8.6 m, and we follow the plan.",
+    "In the view of 1922: how high each stretch of wall stood, set between 1.0 and 1.55 m."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Plan on plate III; the house measured some 35 by 26 m over all with the porch (p. 5)."
+    },
+    {
+     "id": "ap-survey",
+     "says": "The walls still stood about 1.5 m high in 1922."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "porch",
+   "building": "house",
+   "name": "Front steps and porch",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Shallow steps run up along the north wall to a whitewashed lobby with two columns. The stone door frame was yellow, its signs filled with bright blue.",
+   "assumed": [
+    "The height and roof of the porch.",
+    "The number of steps.",
+    "The signs on the frame are not drawn yet."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "A flight of shallow steps against the north wall with a low balustrade; heavy limestone jambs painted yellow, the characters filled with bright blue paste; a lobby dignified by two columns with whitewashed walls (p. 5)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "side-steps",
+   "building": "house",
+   "name": "Side entrance",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A second way in from the west, up a few steps to a small lobby.",
+   "assumed": [
+    "The number of steps."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "The southern door of the West Loggia led through a lobby to the side entrance (p. 7); steps on plate III."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "doors",
+   "building": "house",
+   "name": "Doorways",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Where the doors were is known from the plan. How high they were is not.",
+   "what": "Doorways between the rooms, with yellow frames at the great double doors.",
+   "assumed": [
+    "Heights of 1.95 to 2.1 m, so that a visitor can pass. The report thinks doors were no higher than an average man.",
+    "Most widths."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Doors were no higher than the height of an average man; the one complete frame found, in another house, was 1.48 m high (p. 42). The Vizier's honours were repeated on the stone frame of the folding doors (p. 6)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "north-loggia",
+   "building": "house",
+   "name": "North Loggia: columns and colours",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Eight wooden columns on stone bases under a brilliant blue ceiling. The walls were white below, with a frieze of blue lotus petals on green and a red band above it.",
+   "assumed": [
+    "The colour of the columns.",
+    "The height of the frieze and the exact shape of its petals, which we drew from the description."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Brilliant blue ceiling, eight wooden columns on massive stone bases, walls white below, a frieze of blue lotus petals on a green ground, a red band above (pp. 5-6)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "loggia-windows",
+   "building": "house",
+   "name": "Windows of the loggias",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The excavators expected windows here. None was found standing.",
+   "what": "Wide windows to the north and to the west.",
+   "assumed": [
+    "Their number, size and height."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "The North Loggia's wall faces \"the window or windows\"; the West Loggia probably had large windows all down one side, taking the afternoon sun (pp. 6-7)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "hall",
+   "building": "house",
+   "name": "Central Hall: columns, divan, hearth and washing slab",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Four columns. A low brick divan along the east wall with a white edge and three openings, a hollow for a portable hearth in front of it, and a stone slab for washing by the west wall.",
+   "assumed": [
+    "The height of the divan's edge and of the slab's back screen.",
+    "The shape of the water jar and of the hearth."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Four columns; a divan slightly above the floor with a low whitewashed coping and three entrances; a circular depression for a portable hearth; a stone platform of 2 by 1.33 m with one step and a great water jar (p. 6)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "hall-roof",
+   "building": "house",
+   "name": "Central Hall: height and high windows",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The hall needs light from above, but its height is not preserved.",
+   "what": "The hall rises above the rooms round it and is lit by small barred windows under its roof. Its ceiling was blue.",
+   "assumed": [
+    "A ceiling 5.2 m above the floor.",
+    "Where the windows are, on the south and east.",
+    "The gratings, which copy the kind found in another house."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "The hall seems to have been lofty, rising above the rooms beside it, with windows set high under the roof; barred stone frames were found in a small house elsewhere (pp. 6-7). Only this house yielded evidence of a painted ceiling, a rich blue in the Central Hall (p. 44)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "hall-colour",
+   "building": "house",
+   "name": "Central Hall: column colour and garlands",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The pattern comes mostly from another house, that of Ranefer (N.49.18).",
+   "what": "Red-brown columns with green palm-shaped tops, and a painted band of garlands along the top of the walls.",
+   "assumed": [
+    "The column tops, which follow the 1923 colour restoration.",
+    "The pattern of the garlands, drawn by us from the description."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Paint marks on several bases show reddish-brown columns (p. 41); a fragment with blue and white lotus leaves found in this hall may come from festoons, but the site had been dug before (p. 7); the restoration rests on N.49.18 (p. 43)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "niches",
+   "building": "house",
+   "name": "Painted niches",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Tall shallow niches. The one in the hall was dark red with a yellow panel, where King Akhenaten worshipped the names of the Aten. Two more stood in the West Loggia and one in the inner room.",
+   "assumed": [
+    "Height of 2.1 m.",
+    "The exact place of the three smaller niches along their walls, and that they looked like the one in the hall.",
+    "The drawing of the king is ours. The writing is left out: its yellow strips and the name rings are empty."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Ground and frame bright dark red, yellow signs on the frame, a central yellow panel; 1.50 m up the king worshipping the cartouches of the Aten (p. 6). One niche was at least 2 m high (p. 43)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "west-loggia",
+   "building": "house",
+   "name": "West Loggia: columns and ceiling",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Six columns in two rows under a blue ceiling. The excavators imagined it as the winter sitting room.",
+   "assumed": [
+    "The colour of the columns."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Two rows of three columns supported the blue-painted ceiling (p. 7)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "inner-room",
+   "building": "house",
+   "name": "Inner room",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A smaller private version of the hall: one column, a bowl hearth, a divan with three openings and a stone washing slab.",
+   "assumed": [
+    "How it was lit."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "A single column, a circular bowl hearth with a hob, a railed-in divan by the west wall and a stone slab by the south wall (p. 7)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "bedrooms",
+   "building": "house",
+   "name": "Two rooms with a raised recess",
+   "evidence": "excavated",
+   "label": "debated",
+   "why": "The rooms are certain. That they were bedrooms is the usual reading, and the report itself calls it only possibly correct.",
+   "what": "Each has a low platform at one end, thought to hold a bed. One had a bathroom and lavatory beside it.",
+   "assumed": [
+    "The height of the platform.",
+    "Details of the bathroom: this corner was badly ruined."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Rooms 21 and 27 have the low dais in a slight recess (p. 7); on the meaning of such rooms, p. 45."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "shelves",
+   "building": "house",
+   "name": "Storerooms with shelves",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Small rooms with broad shelves on brick supports.",
+   "assumed": [
+    "Which wall the shelves stood against, their height and that they were wood."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Rooms 14, 15, 17 and 18 had shelves raised on brick supports that divided the space into three (p. 47)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "stairs",
+   "building": "house",
+   "name": "Stairs to the roof",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A broad stair opens off the hall and climbs east.",
+   "assumed": [
+    "That it ran straight to the roof. The plan shows the lower steps and a small room beyond, which we place under the stair."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "A door on the east led to the broad flight of stairs up to the first floor (p. 6)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "upper",
+   "building": "house",
+   "name": "Upper floor",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "Light columned galleries on top of the two loggias, or only an open roof.",
+   "assumed": [
+    "The height, walls and roof of the galleries."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Eleven spare column bases lay in the West Loggia and outside the north wall (pp. 8-9)."
+    }
+   ],
+   "readings": [
+    {
+     "id": "galleries",
+     "name": "Galleries upstairs",
+     "says": "The description of the house takes the eleven spare bases as proof of an upper storey, with lighter columns above the two loggias.",
+     "sources": [
+      "coa1"
+     ]
+    },
+    {
+     "id": "open",
+     "name": "Open roof",
+     "says": "The chapter on houses calls the evidence circumstantial, open to different judgements, and notes that no other large house showed a second storey.",
+     "sources": [
+      "coa1"
+     ]
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "enclosure",
+   "building": "grounds",
+   "name": "Garden wall and gate",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Large houses here had walled grounds. The walls round this one are not described.",
+   "what": "A high mud-brick wall with one narrow gate.",
+   "assumed": [
+    "Its whole course, its height and where the gate was."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "All large houses lie in their own grounds, surrounded by a high wall; the gate was just broad enough for a chariot (p. 47)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "garden",
+   "building": "grounds",
+   "name": "Garden trees",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "No garden is described for this house. We borrow the best garden found nearby, at the house of the Overseer of the Cattle (Q.46.1).",
+   "what": "A double row of trees leads from the gate to the well. Each tree stands in a pit of Nile mud with a ring of bricks.",
+   "assumed": [
+    "That Nakht had such a garden, and all of its layout.",
+    "The kinds of tree: date palm, fig, pomegranate and vine. They are named for a Theban garden about 150 years older, not for this house."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "At Q.46.1 a double row of trees formed an alley from the gate to the well, with the summer-house behind; round each mud pit was a circle of bricks (p. 48)."
+    },
+    {
+     "id": "ap-plants",
+     "says": "Plant remains at Amarna are studied from several areas; the page names no garden species."
+    },
+    {
+     "id": "nilescribes",
+     "says": "The tomb of Ineni at Thebes lists the trees of his garden, among them date palm, fig, pomegranate and vines."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "well",
+   "building": "grounds",
+   "name": "Garden well",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A wide stepped pit down to a platform, with a narrower shaft in its middle.",
+   "assumed": [
+    "That it stood here, and its size and depth."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Such pits were first taken for ponds. With water about 8 m down they proved to be wells (p. 48)."
+    },
+    {
+     "id": "ap-maincity",
+     "says": "Some wells lay in the private compounds of the officials."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "garden-house",
+   "building": "grounds",
+   "name": "Garden house",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A small room with a columned front and a ramp, beside the well. It may have been an outdoor shrine.",
+   "assumed": [
+    "That Nakht had one, and its size."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "The High Priest's garden had a small room with a columned fore-hall and a ramp, painted with the royal family before the Aten. The report warns that the picture does not prove a religious use (p. 48)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "yard",
+   "building": "grounds",
+   "name": "Granaries and ovens",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Round grain stores with domes, and a row of clay bread ovens about 1 m high.",
+   "assumed": [
+    "That they stood here, their number and size."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Great circular granaries, to be imagined with a brick dome; ovens were clay cylinders about 1 m high, as many as four side by side (pp. 49-50)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "furniture",
+   "building": "house",
+   "name": "Furniture and household things",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "The report lists no furniture of this house in place. The kinds come mostly from the workmen's village nearby, so a vizier surely owned finer things.",
+   "what": "Mats and cushions on the platforms, low stools, stone tables, jars on ring stands, baskets, saucer lamps, and beds strung with rush.",
+   "assumed": [
+    "Which things stood here, and where.",
+    "Their exact shapes and patterns, drawn by us.",
+    "The bread and fruit.",
+    "That lamps burn in the inner rooms by day, and where they stand."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "A divan would be spread with matting and perhaps rugs or cushions; stools were low, of wood with a cane or string seat, or of stone with three legs; tables were of stone; water jars stood in ring bases; lamps were saucers; the one wooden bed found was a frame with a rush mattress (pp. 62-63). Lamps stood on the floor, in niches about a metre up, or on small mud brackets (p. 63)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "neighbours",
+   "building": "site",
+   "name": "Neighbouring houses",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Houses stood all round, but we have not measured where each one stood from this house.",
+   "what": "Large and small houses of the same mud brick, across narrow lanes.",
+   "assumed": [
+    "The place, size and height of every one.",
+    "The palms between them."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Poorer people filled the spaces between the estates of the rich, and the cross streets were little more than passages between houses (p. 2). Plate III plans four houses near this one (K.51.1 to K.51.4), but not how far away they stood."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "people",
+   "building": "site",
+   "name": "People of the house",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "A house like this had a large household, but we know nobody in it except Nakht by name. Dress and hair follow finds from the city; the scene is ours.",
+   "what": "The master and the lady of the house, a steward, a doorman, a baker and gardeners, in plain wrapped linen.",
+   "assumed": [
+    "Who they are, how many, and where they stand.",
+    "Faces, heights, skin and bodies. They are nobody's portrait, and the master is not a likeness of Nakht.",
+    "The cut of each garment: a loose tunic, a wrapped kilt with a sash, a long dress and a shawl.",
+    "The cropped hair of the servants: our source for hair does not tell men from women.",
+    "What they carry."
+   ],
+   "sources": [
+    {
+     "id": "ap-textiles",
+     "says": "Thousands of pieces of cloth from the Workmen's Village. Barry Kemp concludes that relying on paintings misleads, and that people probably looked more wrapped up, in plain linen."
+    },
+    {
+     "id": "bos-hair",
+     "says": "Hair in the city's South Tombs Cemetery ran from very curly black to straight brown, often in narrow braids of three strands."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "music",
+   "building": "house",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: we found no tune, scale or tuning from this time, and no source for music in this house.",
+   "what": "With the sound on, soft music plays under the sounds of the house: a harp, a lute and double pipes.",
+   "assumed": [
+    "The whole piece. We composed the melody, and a computer plays every instrument.",
+    "The scale, a plain one of five notes.",
+    "The harp. The page we read shows it in Egypt long before Amarna, but marks that line as needing a source.",
+    "That music was heard in this house."
+   ],
+   "sources": [
+    {
+     "id": "wiki-music",
+     "says": "A painting from the tomb of Nebamun at Thebes, about 1350 BCE, shows players of the lute and the double pipes."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "voice-words",
+   "building": "house",
+   "name": "Three Egyptian words",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Clerks of this time spelled the words with vowels, in cuneiform. How exactly they sounded is still debated.",
+   "what": "With the sound on, a voice says three words in this hall: tasbu, the stool; pusbiu, the door; namsha, a kind of jar. Egyptian writing leaves out the vowels. Cuneiform, the script of the king’s letters abroad, has them.",
+   "assumed": [
+    "A computer speaks here, with a free voice made for English. No person recorded these words.",
+    "Which syllable carried the stress.",
+    "That each sign was said just as it is spelled. A foreign scribe may have written the list, and cuneiform cannot show every Egyptian sound.",
+    "That the words were said like this in this house."
+   ],
+   "sources": [
+    {
+     "id": "rendsburg2022",
+     "says": "The spellings: ta-as-bu and pu-us-bi-u on tablet EA 368, na-am-sha in letter EA 14."
+    },
+    {
+     "id": "mynarova2025",
+     "says": "EA 368 is an Egyptian and Akkadian word list, found in 1920-21 in Building O49.23 of this city. It may be the work of an Assyrian or Mittanian scribe."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "The writing on doors and niches",
+   "why": "Copying signs wrongly would be worse than leaving them out. They can be added once the published texts are checked.",
+   "sources": [
+    "coa1"
+   ]
+  },
+  {
+   "name": "Results of the new excavation, 2024-26",
+   "why": "The house was dug again. We have not been able to open those reports, and they may correct this plan.",
+   "sources": [
+    "jea2025",
+    "ap-survey"
+   ]
+  },
+  {
+   "name": "People talking in Egyptian",
+   "why": "We found the vowels of single words only, on a clay tablet and in letters. Whole sentences would be mostly guesswork.",
+   "sources": [
+    "wiki-egyptian",
+    "rendsburg2022"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "House of Nakht",
+   "elements": [
+    "platform",
+    "walls",
+    "hall",
+    "north-loggia",
+    "west-loggia",
+    "inner-room"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -13.05,
+     -15.14
+    ],
+    [
+     12.96,
+     -15.14
+    ],
+    [
+     12.96,
+     13.86
+    ],
+    [
+     -6.1,
+     13.86
+    ],
+    [
+     -6.1,
+     19.45
+    ],
+    [
+     -13.05,
+     19.45
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "ground",
+  "enclosure",
+  "garden",
+  "well",
+  "garden-house",
+  "yard",
+  "furniture",
+  "neighbours"
+ ],
+ "finds": [
+  {
+   "id": "blue-jar",
+   "name": "A real blue-painted jar",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    4.1,
+    -3.7,
+    2.0
+   ],
+   "face": [
+    -0.6,
+    0.8
+   ],
+   "reach": 9,
+   "museum": {
+    "what": "Nile clay, painted, 23 cm high",
+    "date": "1353-1337 BCE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1932.33",
+    "credit": "Gift of the Egypt Exploration Society",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1932.33",
+    "image": "https://openaccess-cdn.clevelandart.org/1932.33/1932.33_web.jpg",
+    "alt": "Tall clay jar with a pointed base, painted with bands of blue petals"
+   },
+   "text": [
+    "This jar was dug up in another house of this city, T.36.54, in 1930. Rings of long blue petals run round it.",
+    "We show it beside our own jars. It does not come from the house of Nakht."
+   ],
+   "sources": [
+    {
+     "id": "cma-jar",
+     "says": "Find place, date, material and size."
+    }
+   ]
+  },
+  {
+   "id": "broad-collar",
+   "name": "Beads of a broad collar",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -2.6,
+    -8,
+    2.0
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Faience beads",
+    "date": "about 1347-1330 BCE",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "31.114.2a",
+    "credit": "Gift of Mrs. John Hubbard and Egypt Exploration Society, 1931",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/549198",
+    "image": "https://images.metmuseum.org/CRDImages/eg/web-large/31.114.2a_EGDP019328.jpg",
+    "alt": "Rows of small bright beads shaped like petals, leaves, flowers and fruit"
+   },
+   "text": [
+    "Small glazed beads shaped like petals, leaves and fruit, made to be strung in rows round the neck.",
+    "They come from the excavations at Amarna of 1928 to 1931. The museum does not say in which building they were found."
+   ],
+   "sources": [
+    {
+     "id": "met-collar",
+     "says": "Title, material and the excavation seasons."
+    }
+   ]
+  },
+  {
+   "id": "cosmetic-dish",
+   "name": "A piece of a cosmetic dish",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -6.5,
+    -14.0,
+    1.9
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Travertine, 6.2 cm long",
+    "date": "about 1353-1337 BCE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1932.35",
+    "credit": "Gift of the Egypt Exploration Society",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1932.35",
+    "image": "https://openaccess-cdn.clevelandart.org/1932.35/1932.35_web.jpg",
+    "alt": "Broken piece of a pale stone dish with carved lines like a petal"
+   },
+   "text": [
+    "A broken piece of a small stone dish for cosmetics, found in house T.34.1 in the north of the city.",
+    "We show it by the bedrooms because such things were personal. That choice is ours."
+   ],
+   "sources": [
+    {
+     "id": "cma-dish",
+     "says": "Title, find place, date, material and size."
+    }
+   ]
+  },
+  {
+   "id": "word-list",
+   "kind": "text",
+   "name": "How they said “stool”",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    1.0,
+    1.25,
+    1.55
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 7,
+   "label": "debated",
+   "lines": [
+    [
+     "ta-as-bu",
+     "the stool",
+     "egy"
+    ],
+    [
+     "pu-us-bi-ú",
+     "the door",
+     "egy"
+    ],
+    [
+     "na-am-ša",
+     "a kind of jar",
+     "egy"
+    ],
+    [
+     "ú-ru-uš-ša",
+     "the headrest",
+     "egy"
+    ],
+    [
+     "šap-ḫa",
+     "seven",
+     "egy"
+    ],
+    [
+     "pi-si-it",
+     "nine",
+     "egy"
+    ]
+   ],
+   "text": [
+    "Egyptian writing leaves out the vowels. But in 1920-21 a clay tablet turned up in the rubbish of another house in this city, O49.23. It lists Egyptian words in cuneiform, a script that has vowels.",
+    "Stool, door and the numbers come from that tablet. Jar and headrest come from two of the Amarna letters, the king’s post in cuneiform. The tablet was not found in the house of Nakht."
+   ],
+   "sources": [
+    {
+     "id": "rendsburg2022",
+     "says": "The words, their spelling and their meaning."
+    },
+    {
+     "id": "mynarova2025",
+     "says": "What the tablet is and where it was found."
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "complete"
+   ]
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "It is a computer voice. The words are ours, from the sources on this page.",
+  "respell": {
+   "1.33": "one point three three",
+   "1923": "nineteen twenty three",
+   "2 metres": "two metres",
+   "Aten": "ahten",
+   "Akhenaten": "ahkenahten"
+  }
+ },
+ "path": {
+  "complete": [
+   {
+    "title": "Through the garden",
+    "at": [
+     14,
+     34
+    ],
+    "look": [
+     2,
+     34,
+     1.2
+    ],
+    "via": [],
+    "elements": [
+     "enclosure",
+     "garden",
+     "well"
+    ],
+    "text": "You are in Akhetaten, a city built for King Akhenaten and lived in for only about a generation. This is the home of Nakht, his vizier. The garden is our guess.",
+    "know": "No garden is described for this house. This one follows a garden dug up at another great house in the city."
+   },
+   {
+    "title": "The front steps",
+    "at": [
+     0.6,
+     17.5
+    ],
+    "look": [
+     -6,
+     15.3,
+     1.8
+    ],
+    "via": [
+     [
+      8.5,
+      31
+     ],
+     [
+      3,
+      20
+     ]
+    ],
+    "elements": [
+     "porch",
+     "platform"
+    ],
+    "text": "Shallow steps climb along the wall to the front door. Its stone frame was painted yellow, and the signs cut into it were filled with bright blue.",
+    "know": "The great door jamb was found almost where it had stood, with Nakht's name and titles on it."
+   },
+   {
+    "title": "The North Loggia",
+    "at": [
+     -5.4,
+     9.1
+    ],
+    "look": [
+     6,
+     9.1,
+     2.4
+    ],
+    "via": [
+     [
+      0.4,
+      15.35
+     ],
+     [
+      -6.4,
+      15.35
+     ],
+     [
+      -9.08,
+      15.3
+     ],
+     [
+      -9.08,
+      12.0
+     ],
+     [
+      -7.2,
+      11.99
+     ]
+    ],
+    "elements": [
+     "north-loggia",
+     "loggia-windows"
+    ],
+    "text": "Guests came first into this long, cool room. Eight wooden columns held up a brilliant blue ceiling. Along the top of the white walls ran blue lotus petals.",
+    "know": "The excavators found the column bases in place and traces of the paint. How high the room was is our estimate."
+   },
+   {
+    "title": "The Central Hall",
+    "at": [
+     0,
+     2.9
+    ],
+    "look": [
+     -1.5,
+     -4.3,
+     1.8
+    ],
+    "via": [
+     [
+      -2.85,
+      9.1
+     ],
+     [
+      -0.19,
+      9.1
+     ],
+     [
+      -0.19,
+      5.2
+     ]
+    ],
+    "elements": [
+     "hall",
+     "hall-roof",
+     "hall-colour",
+     "niches"
+    ],
+    "text": "This was the heart of the house. The family and their favoured guests sat on the low platform by the east wall, with a dish of hot coals in front of them.",
+    "know": "The platform, the hollow for the coals and the four column bases were all found here."
+   },
+   {
+    "title": "Water for the guests",
+    "at": [
+     -2.6,
+     0
+    ],
+    "look": [
+     -4.6,
+     0,
+     0.9
+    ],
+    "via": [
+     [
+      0,
+      0.1
+     ]
+    ],
+    "elements": [
+     "hall",
+     "niches"
+    ],
+    "text": "On this stone slab visitors washed, with water from a great jar. The red niche in the south wall once showed the king worshipping the Aten, the disk of the sun.",
+    "know": "The slab is measured: 2 metres by 1.33. Only the lower part of the niche was left."
+   },
+   {
+    "title": "The West Loggia",
+    "at": [
+     -6.6,
+     0.9
+    ],
+    "look": [
+     -12.2,
+     0.9,
+     2.0
+    ],
+    "via": [
+     [
+      -2.6,
+      1.9
+     ],
+     [
+      -3.0,
+      3.35
+     ],
+     [
+      -6.3,
+      3.35
+     ]
+    ],
+    "elements": [
+     "west-loggia",
+     "loggia-windows"
+    ],
+    "text": "The afternoon sun reached this room, so it may have been the place to sit in winter. A hymn to the Aten was painted in one of its niches.",
+    "know": "Only a few words of the hymn survive, among them Aten, and thy beauty."
+   },
+   {
+    "title": "The family's room",
+    "at": [
+     0.9,
+     -7.2
+    ],
+    "look": [
+     -3.3,
+     -8,
+     1.0
+    ],
+    "via": [
+     [
+      -6.3,
+      3.35
+     ],
+     [
+      -3.0,
+      3.35
+     ],
+     [
+      0,
+      2.9
+     ],
+     [
+      0,
+      -5.0
+     ]
+    ],
+    "elements": [
+     "inner-room",
+     "bedrooms",
+     "shelves"
+    ],
+    "text": "Behind the hall lay the private rooms. This one repeats the hall on a smaller scale, for the family alone. Bedrooms and storerooms open round it.",
+    "know": "Its hearth, divan and washing slab were found. That it was private is the excavators' reading."
+   },
+   {
+    "title": "Up to the roof",
+    "at": [
+     11.7,
+     6.5
+    ],
+    "look": [
+     0,
+     6,
+     6
+    ],
+    "via": [
+     [
+      0,
+      -5.0
+     ],
+     [
+      0,
+      0.6
+     ],
+     [
+      0.2,
+      3.27
+     ],
+     [
+      6.2,
+      3.27
+     ],
+     [
+      11.7,
+      3.4
+     ]
+    ],
+    "elements": [
+     "stairs",
+     "upper"
+    ],
+    "text": "Was there an upper floor? Eleven spare column bases had fallen from somewhere. One part of the report calls that proof. Another part is not so sure.",
+    "know": "Both opinions stand in the same book of 1923. You can switch between them."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "coa1",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "T. Eric Peet and C. Leonard Woolley, The City of Akhenaten, Part I: Excavations of 1921 and 1922 at el-'Amarneh, Egypt Exploration Society, 1923",
+   "url": "https://archive.org/details/EXCMEM38",
+   "note": "The excavation report, read as scanned text. Main source for the plan, rooms and colours. Its pictures are measured and described here, never copied."
+  },
+  {
+   "id": "ap-maincity",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Barry Kemp, \"Main City\", Amarna Project",
+   "url": "https://www.amarnaproject.com/amarna-the-place/main-city/",
+   "note": "Read with a web reader. No reuse licence is stated, so nothing is copied."
+  },
+  {
+   "id": "ap-survey",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "\"Housing Survey\", Amarna Project",
+   "url": "https://www.amarnaproject.com/our-work/excavation-and-survey/housing-survey/",
+   "note": "Read with a web reader. Tells of the new excavation of this house in 2024-26."
+  },
+  {
+   "id": "ap-history",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "\"Historical framework\", Amarna Project",
+   "url": "https://www.amarnaproject.com/amarna-the-place/",
+   "note": "Regnal years only, no years BCE. The exact page address is to be checked."
+  },
+  {
+   "id": "ap-plants",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Alan Clapham, \"Plant remains\", Amarna Project",
+   "url": "https://www.amarnaproject.com/our-work/biological-remains/archaeobotany/",
+   "note": "Read with a web reader."
+  },
+  {
+   "id": "jea2025",
+   "tier": "scholarly",
+   "opened": "no",
+   "cite": "Report on the 2024-25 fieldwork at Amarna, Journal of Egyptian Archaeology",
+   "url": "https://doi.org/10.1177/03075133251391817",
+   "note": "Not opened: the publisher refuses automated reading. Someone should read it in a browser."
+  },
+  {
+   "id": "wiki-amarna",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "\"Amarna\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Amarna",
+   "note": "Read 25 December 2026. City begun about 1346 BCE and abandoned shortly after 1332 BCE."
+  },
+  {
+   "id": "rcm",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "\"Akhetaton\", Rosicrucian Egyptian Museum",
+   "url": "https://egyptianmuseum.org/explore/new-kingdom-monuments-akhetaton",
+   "note": "Read 25 December 2026. Built 1348 to 1344 BCE, left shortly after about 1336 BCE."
+  },
+  {
+   "id": "nilescribes",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Thomas H. Greiner, \"Beautiful Trees and Vibrant Flowers: Visiting Ancient Egypt's Gardens\", Nile Scribes, 2021",
+   "url": "https://nilescribes.org/2021/05/01/ancient-egyptian-gardens/",
+   "note": "Read 25 December 2026. It gives no source for the tree list."
+  },
+  {
+   "id": "copernicus",
+   "tier": "measured data",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+   "url": "https://registry.opendata.aws/copernicus-dem/"
+  },
+  {
+   "id": "ap-textiles",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Barry Kemp, \"Workmen's Village textiles\", Amarna Project",
+   "url": "https://www.amarnaproject.com/resources/workmens-village-textiles/"
+  },
+  {
+   "id": "bos-hair",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "\"Hairstyles from Akhenaten's Ancient Egyptian City\", Archaeology Magazine, 17 September 2014, on the work of Jolanda Bos",
+   "url": "https://www.archaeology.org/news/2523-140917-egypt-armana-hair"
+  },
+  {
+   "id": "c14-2010",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Christopher Bronk Ramsey and others, \"Radiocarbon-Based Chronology for Dynastic Egypt\", Science 328, 2010, pp. 1554-1557",
+   "url": "https://doi.org/10.1126/science.1189395",
+   "note": "Read 25 December 2026, Table 1. First year of Amenhotep IV (Akhenaten): 1370-1348 BCE at 95%; of Tutankhamun: 1353-1331 BCE. The usual historical dates it compares are 1352 and 1336 BCE."
+  },
+  {
+   "id": "osm",
+   "tier": "map data",
+   "opened": "yes",
+   "cite": "© OpenStreetMap contributors, ODbL, way 126614281",
+   "url": "https://www.openstreetmap.org/way/126614281",
+   "note": "Marked as a ruin and described only as \"House\". Nothing on the map names Nakht."
+  },
+  {
+   "id": "cma-jar",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "Blue-Painted Jar, Cleveland Museum of Art, 1932.33",
+   "url": "https://clevelandart.org/art/1932.33",
+   "note": "Read in the museum's open data, which marks it CC0."
+  },
+  {
+   "id": "cma-dish",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "Fragment of a Cosmetic Dish, Cleveland Museum of Art, 1932.35",
+   "url": "https://clevelandart.org/art/1932.35",
+   "note": "Read in the museum's open data, which marks it CC0."
+  },
+  {
+   "id": "met-collar",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "Jewelry Elements for a Broad Collar, The Metropolitan Museum of Art, 31.114.2a",
+   "url": "https://www.metmuseum.org/art/collection/search/549198",
+   "note": "Read in the museum's open data, which marks it public domain."
+  },
+  {
+   "id": "wiki-music",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "\"Music of Egypt\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Music_of_Egypt",
+   "note": "Read 25 December 2026. The tomb is at Thebes, not Amarna."
+  },
+  {
+   "id": "wiki-egyptian",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "\"Egyptian language\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Egyptian_language",
+   "note": "Read 25 December 2026, the section on sounds."
+  },
+  {
+   "id": "rendsburg2022",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Gary A. Rendsburg and James K. Hoffmeier, \"Pithom and Rameses (Exodus 1:11): Historical, Archaeological, and Linguistic Issues (Part II)\", Journal of Ancient Egyptian Interconnections, 2022, p. 38",
+   "url": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Egypt-Libya/NileDelta/PithomRamesesTanis-Ho%EF%AC%80meier2022.pdf",
+   "note": "Read 25 December 2026: page 38 and its notes, for the Egyptian words spelled in cuneiform."
+  },
+  {
+   "id": "mynarova2025",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Jana Mynářová, \"Unveiling Materiality: Investigating Cuneiform Tablet Production Tradition in Egypt through Amarna Tablets\", Cambridge Archaeological Journal 35.2, 2025, pp. 347-363",
+   "url": "https://doi.org/10.1017/S0959774325000101",
+   "note": "Read 25 December 2026, for where tablet EA 368 was found and what it is made of. Open access, CC BY 4.0."
+  }
+ ],
+ "voices": [
+  {
+   "file": "voice-words.mp3",
+   "element": "voice-words",
+   "at": [
+    1.0,
+    1.25
+   ],
+   "inside": [
+    -4.78,
+    4.78,
+    -4.31,
+    4.31
+   ],
+   "reach": 12,
+   "volume": 0.5,
+   "pause": 45,
+   "phases": [
+    "complete"
+   ],
+   "text": "Egyptian, as clerks of this time spelled it: tasbu, the stool; pusbiu, the door; namsha, a jar. A computer voice. The exact sound is debated."
+  }
+ ]
+}
