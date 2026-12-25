@@ -84,7 +84,7 @@ The site does not serve `/f/` yet; that is separate work, and the atlas has no D
 - **Every pull request that changes the history the site shows must add an entry.** CI runs
   `python3 tools/cite/changelog_check.py --base origin/main` and fails otherwise. Watched: anything
   under `data/` (except the change log and `data/cite/places.json`) and `public/atlas/`; in
-  `public/data/` the map snapshots (`world_*.geojson`, `detail/`), `sites.json`, `nations.json`,
+  `public/data/` the map snapshots (`world_*.geojson`, `detail/`), `sites.json`, `site_periods.json`, `nations.json`,
   `inventions.json`, `cultures.json` and `au_peoples.json`; and `tools/sites_curated.json` and
   `tools/nations.json`. Not watched: the leads register, the label system (`labels.json`),
   derived indexes such as `search.json`, docs, tools and tests.

@@ -9,7 +9,8 @@ Route: **S** = can be done by reading and reporting (works as a Serai trail, no 
 | C01 | check a date | done 2026-12-17: the six records were removed (see change log) |
 | C02 | flag a legend shown as history | `data/rulers/japan.json`, early emperors |
 | C03 | check a date against a source | `public/data/sites.json`, three site ranges |
-| C04 | fix a doc | README says 74 sites, data has 81 |
+| C04 | fix a doc | done 2026-12-25: the README says 81 |
+| C11 | find a break | sites with no entry in `public/data/site_periods.json` |
 | C05 | add missing rulers | `ca-kara-khitai` in `data/polities.json` |
 | C06 | add a missing source | polities with `"sources": []` |
 | C07 | add a missing capital | polities with an empty capitals file |
@@ -28,9 +29,6 @@ Six ruler records have an end year earlier than the start year: Iliaz Vrioni in 
 ## C03: check a date against a source (route S or PR)
 `public/data/sites.json` (built from `tools/sites_curated.json`) gives occupation ranges, rounded: Shahr-e Sukhteh -3550 to -2300, Çatalhöyük -7100 to -5600, Göbekli Tepe -9500 to -8000. The README says the ranges were checked against Wikipedia summaries. For each, open the Wikipedia article and one scholarly or UNESCO source. Say whether the range is inside what they give. The answer depends on the source: for Shahr-e Sukhteh, UNESCO's listing gives about 3200 to 1800 BCE and Ascalone and Vecchio (2023) are cited for 3550 to 2300 (open both and confirm); Çatalhöyük's range covers both mounds since 2026-12-25 (the Neolithic East Mound alone is published as about 7100 to 5950 BC). State which source you used and its date. Done when: each is marked agrees, differs or unclear, with the source and the dates it gives.
 
-## C04: fix a doc (route PR)
-`README.md`, section "v4", says "74 sites". `public/data/sites.json` and `tools/sites_curated.json` each contain 81. Find out which is right (count the curated list, and check whether the other seven were added later), then correct the README number. Done when: the README matches the data, or you explain why they should differ.
-
 ## C05: add missing rulers (route PR)
 `ca-kara-khitai` ("Qara Khitai", 1124 to 1218) in `data/polities.json` has `"sources": []`, so its ruler file is empty. Add a `manual` source with the rulers and regnal years from a real list, backed by a scholarly source you also opened (a Wikipedia list alone is not enough), following `from_manual` in `tools/build_rulers.py`: both the Wikipedia list page and the ruler's own article must carry the years. Re-run `python3 tools/build_rulers.py ca-kara-khitai` and commit the output. Done when: the generated file has records, each with a source you opened.
 
@@ -48,3 +46,6 @@ Four polities in `data/polities.json` have a date range that contains none of th
 
 ## C10: check a ruler list (route S)
 Pick any five records with `confidence: parsed-list` in `data/rulers/` (these were parsed from Wikipedia list tables, so a mistake there is a parsing slip, not a source dispute). Open the cited `source_url` and compare name, title, start and end. Done when: each record is marked matches, differs or not found, with the page line.
+
+## C11: find a break (route S or PR)
+49 of the 81 sites have no entry in `public/data/site_periods.json`, so their pages say that nobody has checked. Pick one. Open its Wikipedia article and one other source, and look for three things: years when nobody lived there, people who came later, and which statement the map's two years come from. `data/SCHEMA.md` has the fields. If the sources disagree, use `disputed` and say who says what. Done when: the site has an entry with sources you opened, or your note says that you looked and found nothing.
