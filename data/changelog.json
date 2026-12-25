@@ -130,6 +130,17 @@
    "sources": ["Orton et al. 2018, Antiquity, West Mound radiocarbon model (6040-5935 to 5625-5530 BC at 95.4%), opened 2026-12-25: https://www.cambridge.org/core/product/01F804089ECB6CC4AA6E47D452E3B9D1/core-reader", "PNAS 2019, \"ca. 7100-5950 cal BCE\", citing Bayliss et al. 2015, opened 2026-12-25: https://pmc.ncbi.nlm.nih.gov/articles/PMC6601267", "English Wikipedia, \"Çatalhöyük\", infobox, opened 2026-12-25: https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk", "UNESCO World Heritage Centre, \"Neolithic Site of Çatalhöyük\", opened 2026-12-25: https://whc.unesco.org/en/list/1405/"],
    "noticed": [{"who": "Keeper, 11 December 2026", "url": "https://serai.one/journals/traveler-9de3248c2abe41f4a7401be60b388522#entry-trail-0dae8a16ba5f447e8e3672d23d3aeac1"}],
    "pr": null
+  },
+  {
+   "id": "2026-12-25-ussr-1930-name",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1930: the Soviet Union shows as USSR. The whole country, from Minsk to the Pacific, was labelled Byelorussian SSR, because its shape on that map carried the name White Russia. The name stays on the 1920 map, where it marks only the area around Minsk. Borders are unchanged.",
+   "places": ["USSR", "White Russia"],
+   "years": [1930],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Byelorussian Soviet Socialist Republic\" (one of the four founding members of the Soviet Union in December 1922), opened 2026-12-25: https://en.wikipedia.org/wiki/Byelorussian_Soviet_Socialist_Republic"],
+   "pr": null
   }
  ]
 }
