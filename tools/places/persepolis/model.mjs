@@ -10,7 +10,7 @@ export const materials = {
   ground: { colour: 'cfcfd2', surface: 'steppe', rough: .98 }, court: { colour: 'c6c5c5', surface: 'earth', rough: .95, bump: .5 }, terrace: { colour: 'b4b8bb', surface: 'masonry', rough: .86, stone: .85 }, rock: { colour: 'ffffff', surface: 'rock', rough: .95 },
   limestone: { colour: 'e3e2de', surface: 'limestone', rough: .74, stone: 1 }, blocks: { colour: 'e3e2de', surface: 'limestone', rough: .74, stone: 1, courses: 2.05 }, ashlar: { colour: 'e3e2de', surface: 'ashlar', rough: .74, stone: .88 }, darkstone: { colour: 'dedbd6', surface: 'polished', rough: .24, stone: .55, seat: 3 }, statue: { colour: 'd6d5d1', surface: 'limestone', rough: .66, stone: .9 },
   cornice: { colour: 'dedbd6', surface: 'polished', rough: .5, coat: 1, stone: .8 }, leaves: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 2, stone: .8 }, scrolls: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 3, stone: .8 }, shaft: { colour: 'e3e2de', surface: 'limestone', rough: .74, coat: 4, stone: .8, seat: 5 }, bell: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 5, stone: .8, seat: 5 },
-  plaster: { colour: 'ecdcd6', surface: 'plaster', rough: .9, bump: .5, lime: 1 }, mudbrick: { colour: 'cfcfd0', surface: 'mudbrick', rough: .97 }, cedar: { colour: 'f0e6dc', surface: 'cedar', rough: .62 },
+  plaster: { colour: 'ecdcd6', surface: 'plaster', rough: .9, bump: .5, lime: 1 }, mudbrick: { colour: 'cfcfd0', surface: 'mudbrick', rough: .97 }, rubble: { colour: 'd8cdbf', surface: 'earth', rough: .97 }, brickbat: { colour: 'e6d6c2', surface: 'earth', rough: .95 }, cedar: { colour: 'f0e6dc', surface: 'cedar', rough: .62 },
   greyfloor: { colour: 'e6ece2', surface: 'plaster', rough: .30, bump: .10 }, redfloor: { colour: 'b0463a', surface: 'plaster', rough: .36, bump: .22 }, whitefloor: { colour: 'fffaf0', surface: 'plaster', rough: .45, bump: .25 },
   relief: { colour: 'd9d3c8', surface: 'limestone', rough: .66, picture: 'carved', stone: .9 }, darkrelief: { colour: 'b9b6b0', surface: 'polished', rough: .34, picture: 'carved', stone: .55, seat: 3 }, glaze: { colour: 'ffffff', surface: 'polished', rough: .16, picture: 'flat' }, painted: { colour: 'ffffff', surface: 'plaster', rough: .7, picture: 'flat' }, textile: { colour: 'ffffff', surface: 'cloth', rough: .95, picture: 'flat' }, bronze: { colour: 'ffffff', surface: 'polished', rough: .34, metal: .85, picture: 'flat' },
   flame: { colour: 'ffb060', surface: 'polished', rough: 1, glow: 3 },
@@ -30,7 +30,7 @@ const terrain = (() => {
 const PLAIN = -12, LOW = -3, FLOOR = 2.7, HIGH = 6.1, FL = .38; // levels above the north court; FL: depth of a step
 
 // How finely light is stored for each part, in metres a point; 0 for the grid alone. Rooms and gates a visitor walks through come first.
-const STONE = new Set(['plaster', 'mudbrick', 'limestone', 'blocks', 'ashlar', 'darkstone', 'terrace', 'court', 'greyfloor', 'redfloor', 'whitefloor', 'cedar', 'painted', 'shaft', 'bell']);
+const STONE = new Set(['plaster', 'mudbrick', 'rubble', 'limestone', 'blocks', 'ashlar', 'darkstone', 'terrace', 'court', 'greyfloor', 'redfloor', 'whitefloor', 'cedar', 'painted', 'shaft', 'bell']);
 export const fine = phase => !['complete', 'burned'].includes(phase) ? null : (el, mat, copies) => {
   if (!STONE.has(mat) || /^(garden|plants|court-trees|furnishings|people|battlement)/.test(el)) return 0; if (copies) return copies > 80 || !['shaft', 'bell', 'limestone', 'blocks', 'darkstone', 'whitefloor'].includes(mat) ? 0 : .14;
   if (/^(quarry|canal|army-street|palace-h)/.test(el) || el === 'treasury' && mat === 'cedar') return 0; if (mat === 'court') return .4; if (/^gate/.test(el)) return .1;
@@ -61,13 +61,29 @@ export function build(S, place) {
     let list = solids; if (st === 'started') { mat = 'mudbrick'; list = solids.flatMap(([a, b, c, d, z0, z1]) => { const n = Math.ceil((b - a) / 4), m = Math.ceil((d - c) / 4), o = []; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const x = lerp(a, b, i / n), y = lerp(c, d, j / m); o.push([x, lerp(a, b, (i + 1) / n), y, lerp(c, d, (j + 1) / m), z0, z0 + Math.round((z1 - z0) * (.2 + .3 * noise(x / 13 + 7, y / 13)) / .16) * .16]); } return o; }); }
     const z = Math.min(...solids.map(b => b[4])), { geo, stops } = carve(list, holes, { lo: z + .3, hi: z + 1.9 }); S.mesh(el, mat).add(geo); for (const [a, b, c, d] of stops) S.solid(a, b, c, d, z, z + 3);
   }
+  // A handful of loose mud bricks, 33 cm square and 13 thick, most of them broken, lying at all angles.
+  const bricks = (kind, count) => () => {
+    const g = new Geo(), r = random(90 + kind);
+    for (let k = 0; k < count; k++) {
+      const [a, b, c] = [r() * 6.28, (r() - .5) * .6, (r() - .5) * .5], size = [.165 * (r() < .3 ? 1 : .3 + r() * .5), .165 * (.55 + r() * .45), .065], at = [(r() - .5) * 1.5, (r() - .5) * 1.5, r() * .05 - .01];
+      const P = (x, y, z) => { x *= size[0]; y *= size[1]; z *= size[2]; [y, z] = [y * Math.cos(b) - z * Math.sin(b), y * Math.sin(b) + z * Math.cos(b)]; [x, z] = [x * Math.cos(c) + z * Math.sin(c), z * Math.cos(c) - x * Math.sin(c)]; return [at[0] + x * Math.cos(a) - y * Math.sin(a), at[1] + x * Math.sin(a) + y * Math.cos(a), at[2] + z]; };
+      const chip = () => 1 - .06 - r() * .26, v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => [P(x, y, -1), P(x * chip(), y * chip(), 1)]);
+      g.quad(v[0][1], v[1][1], v[2][1], v[3][1]); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; g.quad(v[i][0], v[j][0], v[j][1], v[i][1]); }
+    }
+    return g;
+  };
   function mounds(el, solids, holes, top) {
     const d = 1.25, z = Math.min(...solids.map(b => b[4])), ext = [0, 2].flatMap(k => [Math.min(...solids.map(b => b[k])) - 5, Math.max(...solids.map(b => b[k + 1])) + 5]), w = Math.ceil((ext[1] - ext[0]) / d) + 1, n = Math.ceil((ext[3] - ext[2]) / d) + 1, tall = holes.filter(h => h[4] <= z + .5);
     let h = Array.from({ length: w * n }, (_, k) => { const x = ext[0] + (k % w) * d, y = ext[2] + Math.floor(k / w) * d, i = b => x > b[0] - .3 && x < b[1] + .3 && y > b[2] - .3 && y < b[3] + .3; return solids.some(i) && !tall.some(b => x > b[0] && x < b[1] && y > b[2] && y < b[3]) ? 1 : 0; });
     for (let t = 0; t < 3; t++) h = h.map((v, k) => { const i = k % w, j = Math.floor(k / w), q = (a, b) => h[clamp(b, 0, n - 1) * w + clamp(a, 0, w - 1)]; return (v * 2 + q(i - 1, j) + q(i + 1, j) + q(i, j - 1) + q(i, j + 1)) / 6; });
     h = h.map((v, k) => { const x = ext[0] + (k % w) * d, y = ext[2] + Math.floor(k / w) * d; return Math.max(-.12, v * top * (.55 + .9 * noise(x / 5, y / 5)) + (noise(x / 1.7, y / 1.7) - .5) * .22 * Math.min(1, v * 3) - .1); });
-    const g = S.mesh(el, 'mudbrick'), H = (i, j) => h[clamp(j, 0, n - 1) * w + clamp(i, 0, w - 1)], id = new Map(), v = (i, j) => { const k = j * w + i; if (!id.has(k)) { const dx = (H(i + 1, j) - H(i - 1, j)) / 2 / d, dy = (H(i, j + 1) - H(i, j - 1)) / 2 / d, l = Math.hypot(dx, dy, 1); id.set(k, g.vert(ext[0] + i * d, ext[2] + j * d, z + H(i, j), -dx / l, -dy / l, 1 / l)); } return id.get(k); };
+    const g = S.mesh(el, 'rubble'), H = (i, j) => h[clamp(j, 0, n - 1) * w + clamp(i, 0, w - 1)], id = new Map(), v = (i, j) => { const k = j * w + i; if (!id.has(k)) { const dx = (H(i + 1, j) - H(i - 1, j)) / 2 / d, dy = (H(i, j + 1) - H(i, j - 1)) / 2 / d, l = Math.hypot(dx, dy, 1); id.set(k, g.vert(ext[0] + i * d, ext[2] + j * d, z + H(i, j), -dx / l, -dy / l, 1 / l)); } return id.get(k); };
     for (let j = 0; j + 1 < n; j++) for (let i = 0; i + 1 < w; i++) if (Math.max(H(i, j), H(i + 1, j), H(i, j + 1), H(i + 1, j + 1)) > 0) g.i.push(v(i, j), v(i + 1, j), v(i + 1, j + 1), v(i, j), v(i + 1, j + 1), v(i, j + 1));
+    for (let j = 1; j + 2 < n; j++) for (let i = 1; i + 2 < w; i++) { // whole and broken bricks showing in the washed earth, in drifts
+      const q = H(i, j), drift = noise((ext[0] + i * d) / 6 + 3, (ext[2] + j * d) / 6); if (q < .3 || hash(i + .5, j + ext[0]) > .75 * clamp((drift - .38) * 3, .06, 1)) continue;
+      const u = hash(i, j + .3), v2 = hash(i + .7, j), k = Math.floor(hash(j, i) * 4), x = ext[0] + (i + u) * d, y = ext[2] + (j + v2) * d, zz = lerp(lerp(q, H(i + 1, j), u), lerp(H(i, j + 1), H(i + 1, j + 1), u), v2);
+      S.put(el, 'brickbat', 'bricks' + k, bricks(k, 9), { x, y, z: z + zz - .03, rot: u * 6.28 }, bricks(k, 3), 16);
+    }
     S.nav.fields.push(S.tag({ x: ext[0], y: ext[2], d, w, z, h: h.map(q => Math.max(0, Math.round(q * 100))) }));
   }
   // A building from its rooms: everything inside `out` that is not a room or a door is wall.
