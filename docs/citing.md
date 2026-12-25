@@ -9,6 +9,7 @@ is already in the repository (`cite.py`); they add no new facts.
 | Page | Address | Example |
 |---|---|---|
 | A place (a name on the map) | `/place/<slug>/` | `/place/zand-iran/` |
+| An archaeological site | `/site/<slug>/`; `/sites/` lists them, oldest first | `/site/catalhoyuk/` |
 | A snapshot year | `/year/<year>/`, BC as `<n>-bc` | `/year/1500/`, `/year/500-bc/` |
 | The change log | `/changes/`, one anchor per entry | `/changes/#2026-12-05-ganj-dareh-start` |
 | Find a place by its map name | `/place?name=<map name>` redirects to its page | `/place?name=Zand%20Iran` |
@@ -26,6 +27,16 @@ page stays and says the name is no longer on the map; add a change-log entry tha
 A new slug is the name in lower-case ASCII with accents folded and other runs of characters as `-`;
 if it is taken, `-2`, `-3` and so on are added. Names with no letter or digit (blank or `?` in the
 source map) get no page.
+
+Archaeological sites follow the same rule in `data/cite/sites.json`, keyed by Wikidata id. The same command
+adds a slug for a new site.
+
+## Keep this with your notes
+
+Site, place and year pages end with a few lines of plain text to copy: the page, the date it was read, the
+version of the site, what the page said, and blanks for what the source says, what the reader thinks and what
+is still open. It lets somebody else, or the same reader without their memory, open the same page and see what
+was seen. Nothing is sent or stored.
 
 ## Cite this
 

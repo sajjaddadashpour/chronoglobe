@@ -3,6 +3,8 @@ block on each, and the dated change log. Python 3 stdlib only. See docs/citing.m
 
     /place/<slug>/   one page per map name; slugs are permanent (data/cite/places.json)
     /place?name=N    redirects to the permanent page for map name N
+    /site/<slug>/    one page per archaeological site; slugs are permanent (data/cite/sites.json)
+    /sites/          every site page, oldest first
     /year/<y>/       one page per snapshot year: /year/1500/, /year/500-bc/
     /changes/        the dated change log (data/changelog.json)
     /sitemap.xml     every page above, for search engines
@@ -36,6 +38,11 @@ NAME_YEARS = {n: [YEARS[i] for i in ix] for n, ix in SEARCH['polities']}
 PLACES = _json('data', 'cite', 'places.json')['places']          # slug -> name
 SLUG_OF = {n: s for s, n in PLACES.items()}
 CHANGES = _json('data', 'changelog.json')['entries']
+SITES = {s['qid']: s for s in _json('public', 'data', 'sites.json')}
+SITE_SLUGS = _json('data', 'cite', 'sites.json')['sites']        # slug -> Wikidata id
+SITE_SLUG_OF = {q: s for s, q in SITE_SLUGS.items()}
+SITE_BY_TITLE = {s['title']: q for q, s in SITES.items()}
+FIELD_CHECKS = {'Q1025825': '/shahr-e-sukhteh.html'}              # sites with a longer page that compares their sources
 YEAR_BASES = {int(k): v for k, v in _json('data', 'year_bases.json').items() if not k.startswith('_')}  # copied map -> its source year
 DISPLAY = {k: v for k, v in _json('data', 'display_names.json').items() if not k.startswith('_')}
 
@@ -81,6 +88,10 @@ def changes_for_place(name):
 
 def changes_for_year(y):
     return [c for c in CHANGES if y in c.get('years', [])]
+
+
+def changes_for_site(title):
+    return [c for c in CHANGES if title in c.get('sites', [])]
 
 
 def last_changed(entries):
@@ -150,6 +161,20 @@ def cite_block(title, url, updated):
             '<a href="https://github.com/sajjaddadashpour/chronoglobe-atlas/blob/main/docs/CITING.md">Chronoglobe Atlas</a>, '
             'use its fact id and release instead. Data licences: borders GPL-3.0 (historical-basemaps), Chronoglobe '
             'tables CC BY-SA 4.0, atlas data CC BY 4.0, card text from Wikipedia CC BY-SA 4.0.</p>')
+
+
+VERSION = os.environ.get('RAILWAY_GIT_COMMIT_SHA', '')[:7]        # the commit being served, when the host tells us
+
+
+def keep_block(title, url, shown):
+    """Text a visitor can copy into their own notes, so that somebody without their memory can find this again.
+    Nothing is sent or stored: it is plain text. `shown` is what the page says today."""
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    note = (f'{title}\n{url}\nRead {today}' + (f', site version {VERSION}' if VERSION else '')
+            + f'\nThe page said: {shown}\nThe source says: \nWhat I think: \nStill open: ')
+    return ('<h2 id="keep">Keep this with your notes</h2><p class="fine">Copy it, fill it in, and whoever continues can open the same '
+            'page and see what you saw. Nothing here is sent or saved.</p>'
+            f'<pre>{E(note)}</pre>')
 
 
 def _noticed(c):
@@ -234,6 +259,8 @@ def place_page(slug):
                      f'<span class="lab" title="{E(lab.get("why", ""))}">{E(lab["name"])}</span></li>')
         b.append('</ul><p class="fine">Rulers, capitals and their sources for each year are on the globe card.</p>')
     b.append('<h2>Change log</h2>' + change_list(entries))
+    if years:
+        b.append(keep_block(title, url, f'on the map in {len(years)} years, {fmt_year(years[0])} to {fmt_year(years[-1])}'))
     b.append(cite_block(title, url, updated))
     meta = [('citation_title', title), ('citation_author', f'{AUTHOR[0]}, {AUTHOR[1]}'), ('citation_publisher', PUBLISHER), ('citation_public_url', url)]
     if updated:
@@ -254,6 +281,52 @@ def base_note(y):
     risk = ('may show here before it happened' if b > y else 'may be missing here')
     return (f'<p class="fine">This map is a copy of the <a href="/year/{year_slug(b)}/">{E(fmt_year(b))} map</a>, redrawn only in part. '
             f'Outside the redrawn places, a change between {E(fmt_year(min(b, y)))} and {E(fmt_year(max(b, y)))} {risk}.</p>')
+
+
+def site_page(slug):
+    s = SITES.get(SITE_SLUGS.get(slug))
+    if slug not in SITE_SLUGS:
+        return None
+    if s is None:   # a site that left the list keeps its address
+        return page('Site no longer listed', f'{SITE}/site/{slug}/', '<h1>This site is no longer on the map</h1>'
+                    '<p>Its address is kept so that citations keep working. See the <a href="/changes/">change log</a>.</p>')
+    url = f'{SITE}/site/{slug}/'
+    title = s['title']
+    entries = changes_for_site(title)
+    updated = last_changed(entries)
+    dates = f'c. {fmt_year(s["start"])} to c. {fmt_year(s["end"])}'
+    b = [f'<h1>{E(title)}</h1><p class="fine">{E(s.get("desc") or "Archaeological site")}</p>',
+         f'<p><b>Dates on the map: {E(dates)}</b>, approximate. '
+         f'<a href="/?{E(urllib.parse.urlencode({"year": s["start"], "site": title}))}">Open on the globe →</a></p>',
+         '<p>These are the site\'s main dates, rounded from the article below. They do not show whether it stood empty for part of '
+         'that time, or whether people lived here later.</p>']
+    if s['qid'] in FIELD_CHECKS:
+        b.append(f'<p><a href="{E(FIELD_CHECKS[s["qid"]])}">Compare what the sources say about these dates →</a></p>')
+    b.append(f'<h2>Where it comes from</h2><ul><li>Dates: curated from <a href="{E(s["url"])}">Wikipedia, {E(title)}</a></li>'
+             f'<li>Position: {s["lat"]:.4f}, {s["lng"]:.4f}, from <a href="https://www.wikidata.org/wiki/{E(s["qid"])}">Wikidata {E(s["qid"])}</a></li>'
+             f'<li>Record: <a href="/data/sites.json">data/sites.json</a>, "{E(title)}"</li></ul>')
+    b.append('<h2>Change log</h2>' + change_list(entries))
+    b.append(keep_block(title, url, f'{dates}, approximate'))
+    b.append(cite_block(title, url, updated))
+    b.append('<p class="fine"><a href="/sites/">All sites</a></p>')
+    meta = [('citation_title', title), ('citation_author', f'{AUTHOR[0]}, {AUTHOR[1]}'), ('citation_publisher', PUBLISHER), ('citation_public_url', url)]
+    ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url,
+          'publisher': {'@type': 'Organization', 'name': PUBLISHER, 'url': SITE},
+          'about': {'@type': 'Place', 'name': title, 'sameAs': f'https://www.wikidata.org/wiki/{s["qid"]}',
+                    'geo': {'@type': 'GeoCoordinates', 'latitude': s['lat'], 'longitude': s['lng']}}}
+    if updated:
+        meta.append(('citation_date', updated.replace('-', '/')))
+        ld['dateModified'] = updated
+    return page(title, url, ''.join(b), meta, ld)
+
+
+def sites_page():
+    url = f'{SITE}/sites/'
+    rows = ''.join(f'<li><a href="/site/{E(SITE_SLUG_OF[s["qid"]])}/">{E(s["title"])}</a> · {E(fmt_year(s["start"]))} to {E(fmt_year(s["end"]))}'
+                   f'<br><span class="fine">{E(s.get("desc") or "")}</span></li>'
+                   for s in sorted(SITES.values(), key=lambda s: (s['start'], s['title'])))
+    return page('Archaeological sites', url, f'<h1>Archaeological sites</h1><p>{len(SITES)} places from the globe, oldest first. Each has a page '
+                f'you can read without 3D. The dates are main dates, rounded.</p><ul>{rows}</ul>', [('citation_title', 'Chronoglobe archaeological sites')])
 
 
 def year_page(y):
@@ -278,6 +351,7 @@ def year_page(y):
          '<h2>Places on this map</h2><ul class="names">'
          + ''.join(f'<li><a href="/place/{E(SLUG_OF[n])}/">{E(dn(n, y))}</a></li>' for n in names) + '</ul>',
          '<h2>Change log</h2>' + change_list(entries),
+         keep_block(title, url, f'{len(names)} named places' + (f'; this map is a copy of the {fmt_year(YEAR_BASES[y])} map' if y in YEAR_BASES else '')),
          cite_block(title, url, updated)]
     meta = [('citation_title', title), ('citation_author', f'{AUTHOR[0]}, {AUTHOR[1]}'), ('citation_publisher', PUBLISHER), ('citation_public_url', url)]
     ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url,
@@ -293,7 +367,7 @@ def changes_page():
     def pages(c):
         links = [f'<a href="/place/{E(SLUG_OF[n])}/">{E(n)}</a>' for n in c.get('places', []) if n in SLUG_OF]
         links += [f'<a href="/year/{year_slug(y)}/">{E(fmt_year(y))}</a>' for y in c.get('years', []) if y in YEARS]
-        links += [f'<a href="/?{E(urllib.parse.urlencode({"site": s}))}">{E(s)}</a>' for s in c.get('sites', [])]
+        links += [f'<a href="/site/{E(SITE_SLUG_OF[SITE_BY_TITLE[s]])}/">{E(s)}</a>' for s in c.get('sites', []) if s in SITE_BY_TITLE]
         return f'<div class="fine">Pages: {" · ".join(links)}</div>' if links else ''
     body = ('<h1>Change log</h1><p>Changes to Chronoglobe\'s data, dated by the day each went live, with the sources its '
             'pull request cited. Entries are never edited after the fact except to fix a typo; a later change gets its own entry.</p>'
@@ -307,8 +381,9 @@ def changes_page():
 
 
 def sitemap():
-    u = [f'{SITE}/', f'{SITE}/changes/'] + [f'{SITE}/year/{year_slug(y)}/' for y in YEARS]
+    u = [f'{SITE}/', f'{SITE}/changes/', f'{SITE}/sites/'] + [f'{SITE}/year/{year_slug(y)}/' for y in YEARS]
     u += [f'{SITE}/place/{s}/' for s in sorted(PLACES)]
+    u += [f'{SITE}/site/{s}/' for s in sorted(SITE_SLUGS)]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'<url><loc>{E(x)}</loc></url>\n' for x in u) + '</urlset>\n')
 
@@ -324,7 +399,20 @@ def route(path, query=''):
         if not path.endswith('/'):
             return 301, 'location', path + '/'
         h = place_page(m.group(1))
+        if not h and m.group(1) in SITE_SLUGS:      # visitors guess /place/ for an archaeological site
+            return 302, 'location', f'/site/{m.group(1)}/'
         return (200, 'text/html', h) if h else (404, 'text/html', not_found('No place page at this address.'))
+    if path in ('/site', '/site/'):
+        q = SITE_BY_TITLE.get((urllib.parse.parse_qs(query).get('name') or [''])[0])
+        return (302, 'location', f'/site/{SITE_SLUG_OF[q]}/') if q else (302, 'location', '/sites/')
+    m = re.fullmatch(r'/site/([a-z0-9-]+)/?', path)
+    if m:
+        if not path.endswith('/'):
+            return 301, 'location', path + '/'
+        h = site_page(m.group(1))
+        return (200, 'text/html', h) if h else (404, 'text/html', not_found('No site page at this address. All of them are listed at <a href="/sites/">/sites/</a>.', raw=True))
+    if path in ('/sites', '/sites/'):
+        return (301, 'location', '/sites/') if path == '/sites' else (200, 'text/html', sites_page())
     m = re.fullmatch(r'/year/([A-Za-z0-9-]+)/?', path)
     if m:
         y = parse_year_slug(m.group(1))
@@ -348,4 +436,4 @@ def route(path, query=''):
 
 def not_found(msg, raw=False):
     return page('Not found', SITE + '/', f'<h1>Not found</h1><p>{msg if raw else E(msg)}</p>'
-                '<p><a href="/changes/">Change log</a> · <a href="/">Globe</a></p>')
+                '<p><a href="/sites/">Sites</a> · <a href="/changes/">Change log</a> · <a href="/">Globe</a></p>')
