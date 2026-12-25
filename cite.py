@@ -36,6 +36,7 @@ NAME_YEARS = {n: [YEARS[i] for i in ix] for n, ix in SEARCH['polities']}
 PLACES = _json('data', 'cite', 'places.json')['places']          # slug -> name
 SLUG_OF = {n: s for s, n in PLACES.items()}
 CHANGES = _json('data', 'changelog.json')['entries']
+YEAR_BASES = {int(k): v for k, v in _json('data', 'year_bases.json').items() if not k.startswith('_')}  # copied map -> its source year
 DISPLAY = {k: v for k, v in _json('data', 'display_names.json').items() if not k.startswith('_')}
 
 
@@ -245,6 +246,16 @@ def place_page(slug):
     return page(title, url, ''.join(b), meta, ld)
 
 
+def base_note(y):
+    """One line on the page of a year whose map was copied from another year (data/year_bases.json), else ''."""
+    b = YEAR_BASES.get(y)
+    if b is None:
+        return ''
+    risk = ('may show here before it happened' if b > y else 'may be missing here')
+    return (f'<p class="fine">This map is a copy of the <a href="/year/{year_slug(b)}/">{E(fmt_year(b))} map</a>, redrawn only in part. '
+            f'Outside the redrawn places, a change between {E(fmt_year(min(b, y)))} and {E(fmt_year(max(b, y)))} {risk}.</p>')
+
+
 def year_page(y):
     if y not in YEARS:
         return None
@@ -263,7 +274,7 @@ def year_page(y):
          f'<p>{len(names)} named places on the Chronoglobe map for {E(fmt_year(y))}. '
          f'<a href="{E(globe_link(y))}">Open this year on the globe →</a></p>',
          '<p class="fine">This is one map snapshot. Borders are approximate and come from historical-basemaps (GPL-3.0) '
-         'with later Chronoglobe corrections.</p>',
+         'with later Chronoglobe corrections.</p>' + base_note(y),
          '<h2>Places on this map</h2><ul class="names">'
          + ''.join(f'<li><a href="/place/{E(SLUG_OF[n])}/">{E(dn(n, y))}</a></li>' for n in names) + '</ul>',
          '<h2>Change log</h2>' + change_list(entries),

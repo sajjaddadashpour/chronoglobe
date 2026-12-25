@@ -79,6 +79,18 @@ class Routes(unittest.TestCase):
         for y in cite.YEARS:
             self.assertIn('Cite this page', cite.year_page(y), y)
 
+    def test_copied_years_say_so(self):
+        """A map year made by copying another year says which one, and the list matches the build script."""
+        import ast
+        with open(os.path.join(cite.ROOT, 'tools', 'slides', 'build.py'), encoding='utf-8') as fh:
+            order = next(ast.literal_eval(n.value) for n in ast.parse(fh.read()).body
+                         if isinstance(n, ast.Assign) and n.targets[0].id == 'ORDER')
+        self.assertEqual(cite.YEAR_BASES, {y: base for y, _, base in order})
+        for y in cite.YEARS:
+            self.assertEqual('This map is a copy of' in cite.year_page(y), y in cite.YEAR_BASES, y)
+        self.assertIn('may show here before it happened', cite.year_page(1765))
+        self.assertIn('may be missing here', cite.year_page(1910))
+
     def test_place_page_content(self):
         h = cite.place_page('zand-iran')
         self.assertIn('<title>Zand Iran · Chronoglobe</title>', h)  # map years are not put in the title as dates
