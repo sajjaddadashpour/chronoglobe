@@ -13,10 +13,12 @@ import point  # noqa: E402
 class Point(unittest.TestCase):
     def test_addresses(self):
         self.assertEqual(point.parse('33.312, 44.4'), (33.31, 44.4))
-        for bad in ('', '91,0', '0,181', 'a,b', '1;2', '33.3', '1e3,2'):
+        for bad in ('', '91,0', '0,181', 'a,b', '33.3', '1e3,2'):
             self.assertIsNone(point.parse(bad), bad)
         self.assertEqual(point.route('/at/33.312,44.4')[::2], (301, '/at/33.31,44.40/'))
         self.assertEqual(point.route('/at/', 'p=-13.52%2C+-71.97')[::2], (302, '/at/-13.52,-71.97/'))
+        self.assertEqual(point.route('/at/', 'lat=-13.52&lon=-71.97')[::2], (302, '/at/-13.52,-71.97/'))
+        self.assertEqual(point.parse('48.58 7.75'), (48.58, 7.75))
         self.assertEqual(point.route('/at/x,y/')[0], 404)
         self.assertEqual(point.route('/at/', 'p=here')[0], 400)
         self.assertIsNone(point.route('/year/1500/'))

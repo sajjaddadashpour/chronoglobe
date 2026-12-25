@@ -18,7 +18,8 @@ import threading
 import cite
 
 DATA = os.path.join(cite.ROOT, 'public', 'data')
-NEAR_KM = 50
+NEAR_KM = 50         # how far off a rough coast a point may lie
+EDGE_KM = 15         # closer than this to an edge, the neighbour may be the right answer
 TRY = (('Baghdad', 33.31, 44.37), ('Istanbul', 41.01, 28.96), ('Samarkand', 39.65, 66.96), ('Delhi', 28.65, 77.22),
        ('Kyiv', 50.45, 30.52), ('Jerusalem', 31.78, 35.22), ('Timbuktu', 16.77, -3.01), ('Cusco', -13.52, -71.97),
        ('Santa Fe', 35.69, -105.94), ('Seoul', 37.57, 126.98), ('Vilnius', 54.69, 25.28), ('Mandalay', 21.97, 96.08))
@@ -129,8 +130,8 @@ def spans(lat, lon):
         out[-1]['years'].append(year)
         if off:
             out[-1]['off'].append(round(km))
-        elif km is not None and km < NEAR_KM:
-            out[-1]['near'].append(year)
+        elif km is not None and km < EDGE_KM:
+            out[-1]['near'].append((year, max(1, round(km))))
     seen = {}
     for s in out:
         s['back'] = {n: seen[n] for n in s['shown'] if n and n in seen}
@@ -143,8 +144,8 @@ def label(lat, lon):
 
 
 def parse(text):
-    """'33.312, 44.4' -> (33.31, 44.4), or None."""
-    m = re.fullmatch(r'\s*([+-]?\d{1,3}(?:\.\d{1,12})?)\s*,\s*([+-]?\d{1,3}(?:\.\d{1,12})?)\s*', text)
+    """'33.312, 44.4' or '33.312 44.4' -> (33.31, 44.4), or None."""
+    m = re.fullmatch(r'\s*([+-]?\d{1,3}(?:\.\d{1,12})?)(?:\s*[,;]\s*|\s+)([+-]?\d{1,3}(?:\.\d{1,12})?)\s*', text)
     if not m:
         return None
     lat, lon = round(float(m.group(1)), 2) + 0.0, round(float(m.group(2)), 2) + 0.0
@@ -182,11 +183,13 @@ def _span_html(s):
             what += ' <span class="fine">(both are drawn here)</span>'
     notes = []
     for n, last in s['back'].items():
-        notes.append(f'back after {cite.fmt_year(last)}')
+        notes.append(f'also shown here on earlier maps, last in {cite.fmt_year(last)}')
     if s['off']:
         notes.append(f'the point lies just off the shape, up to {max(s["off"] + [1])} km' + ('' if len(s['off']) == len(years) else ' on some of these maps'))
     if s['near']:
-        notes.append(f'less than {NEAR_KM} km from an edge' + ('' if len(s['near']) == len(years) else ' in ' + ', '.join(cite.fmt_year(y) for y in s['near'])))
+        km = sorted({k for _, k in s['near']})
+        notes.append(f'only {km[0]}' + (f' to {km[-1]}' if len(km) > 1 else '') + ' km from the edge of this shape'
+                     + ('' if len(s['near']) == len(years) else ' in ' + ', '.join(cite.fmt_year(y) for y, _ in s['near'])) + ', so the neighbour may be right')
     globe = E(cite.globe_link(years[0], s['names'][0] if s['names'] and s['names'][0] else None))
     maps_ = '1 map' if len(years) == 1 else f'{len(years)} maps'
     return (f'<li><b>{when}</b> · {what}<br><span class="fine">{maps_} · <a href="{globe}">globe</a>'
@@ -205,6 +208,8 @@ def page(lat, lon):
          '<p class="fine">This is what the maps draw, not proof of who ruled. Borders and coasts are approximate, and a map stands for one year: a change can have come '
          'at any time between two of them.</p>',
          '<ul class="pt">' + ''.join(_span_html(s) for s in rows) + '</ul>',
+         '<p class="fine">Some maps were made by copying another year\'s and redrawing part of it, so they can carry its mistakes: '
+         + ', '.join(f'{cite.fmt_year(y)} from {cite.fmt_year(b)}' for y, b in sorted(cite.YEAR_BASES.items())) + '.</p>',
          f'<p class="fine"><a href="{address(lat, lon)[:-1]}.json">The same as data</a> · <a href="/at/">Another point</a></p>']
     if entries:
         b.append(f'<details><summary>Corrections that touch these places in these years ({len(entries)})</summary>{cite.change_list(entries)}</details>')
@@ -231,17 +236,19 @@ def route(path, query=''):
     if path == '/at':
         return 301, 'location', '/at/'
     if path == '/at/':
-        asked = (cite.urllib.parse.parse_qs(query).get('p') or [''])[0][:80]
+        q = cite.urllib.parse.parse_qs(query)
+        lon = q.get('lon') or q.get('lng')
+        asked = (q.get('p') or ([f'{q["lat"][0]}, {lon[0]}'] if q.get('lat') and lon else ['']))[0][:80]
         if not asked:
             return 200, 'text/html', form()
         at = parse(asked)
-        return (302, 'location', address(*at)) if at else (400, 'text/html', form('That is not a latitude and a longitude.'))
+        return (302, 'location', address(*at)) if at else (400, 'text/html', form('That is not a latitude and a longitude. This page takes numbers, not the name of a town.'))
     m = re.fullmatch(r'/at/([^/]{1,80}?)(\.json|/)?', path)
     if not m:
         return None
     at = parse(cite.urllib.parse.unquote(m.group(1)))
     if not at:
-        return 404, 'text/html', form('That is not a latitude and a longitude.')
+        return 404, 'text/html', form('That is not a latitude and a longitude. This page takes numbers, not the name of a town.')
     if m.group(2) == '.json':
         return 200, 'application/json', as_json(*at)
     if path != address(*at):
