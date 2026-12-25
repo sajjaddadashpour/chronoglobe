@@ -5,7 +5,7 @@
     python3 tools/places/persepolis/sculptures.py [name ...]     # writes public/places/persepolis/sculptures.glb
 
 Overall sizes follow Schmidt, Persepolis I (1953): guardians 5.05 m high on their pedestals, capitals 3.75 m long
-and 2.05 m high. Poses, curls, and crowns follow the surviving carvings as described there. Every
+and 2.05 m high. Poses, curls, and crowns follow the surviving carvings as described and shown there (the man-bulls: plates 9 and 11). Every
 surface is our own drawing: nothing is scanned or copied from a photograph.
 """
 import os
@@ -19,6 +19,7 @@ from sculpt import Grid, both, bone, box, carve, chain, curls, cut, egg, join, m
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'places', 'persepolis', 'sculptures.glb')
 LAPIS = (40, 64, 114)  # hair and beards
 STONE, BLUE, RED, GOLD, WHITE, BLACK, GREEN = (255, 255, 255), (58, 98, 158), (176, 58, 42), (214, 160, 62), (240, 234, 220), (46, 42, 44), (74, 132, 98)
+NIGHT = (36, 45, 64)  # hair and beard of the man-bulls
 AZURE, DEEP, TAWNY = (104, 142, 178), (46, 72, 122), (214, 158, 88)  # the painted bulls: a blue body and darker locks
 FAR = 9.
 
@@ -233,16 +234,101 @@ def wing(G, M, y0):
     return both(edge * .7, np.abs(M.y - y0) - .06 - h), t
 
 
+def squat(G, k):  # the same shape, k times as high
+    g = moved(G)
+    g.z = g.z / k
+    return g
+
+
+def great_wing(G, M, y0):
+    """The wide wing on the passage wall. It leaves the shoulder, runs back and sweeps up to a tip level with the crown; the feathers fan out behind."""
+    t, s = along(G.x, G.z, [(-.34, 3.60), (-.80, 3.66), (-1.26, 3.98), (-1.52, 4.56), (-1.40, 5.22)], 90)
+    W = np.interp(t, [0, .25, .5, .75, .92, 1], [1.42, 1.40, 1.34, 1.10, .74, .42]).astype(np.float32)
+    w = s / W
+    u = t * 23 - 3.4 * np.clip(w, 0, 1) ** 1.4 * (1 - .45 * t)  # each feather leans toward the tip
+    c = np.abs(np.mod(u, 1) - .5)  # 0 on the quill, .5 between two feathers
+    end = 1.0 - .075 * (2 * c) ** 2
+    edge = np.maximum(np.maximum(-s, (w - end) * W), np.maximum((.004 - t) * 3, (t - .992 + .05 * (2 * np.abs(np.mod(w * 5, 1) - .5)) ** 2) * 2.4))
+    vane = np.clip(1 - (2 * c) ** 3, 0, 1)
+    quill = near(c - .035, .03)
+    rows = [near(w - .30, .012), near(.30 - w, .012) * near(w - .60, .012), near(.60 - w, .012)]
+    q = w / .062
+    scale = np.clip(1 - np.hypot(np.mod(t * 30 + .5 * np.mod(np.floor(q), 2), 1) - .5, (np.mod(q, 1) - .35) * .8) * 1.7, 0, 1)
+    h = rows[0] * (.085 + .035 * scale) + rows[1] * (.055 + .034 * vane) + rows[2] * (.018 + .042 * vane) + .012 * quill * (w > .3)
+    h = h + .045 * near(s - .055, .03)  # the rounded front edge
+    edge = np.maximum(edge, G.x + .34)  # nothing in front of the shoulder
+    return both(edge * .75, np.abs(M.y - y0) - .03 - h), t, w, u, h * near(edge, .03)
+
+
+def great_head(G, M, at, s):
+    """Head of a man-bull: a tall drum crown with horns, a bunch of curls behind each ear and a long square beard. at: centre of the skull."""
+    P = [(d, (232, 206, 146) if c == WHITE else c, k) for d, c, k in man_head(G, M, at, s, 0)[:6]]  # face, brows, eyes, lips, ears; hair, beard and crown are larger here
+    z0, x0 = at[2], at[0]
+    a = np.arctan2(G.y, G.x - x0)
+    # hair: waves drawn back from the brow, then a heavy bunch of curls on the shoulder
+    wave = chain(M, [(x0 + .10, .40, z0 + .16, .10), (x0 - .10, .42, z0 + .02, .17), (x0 - .22, .43, z0 - .20, .22)], k=.08)
+    wave = join(wave, egg(G, (x0 - .22, 0, z0 - .06), (.36, .46, .46)), .1) - .020 * ridges(G.z - .35 * (G.x - x0), .062, .8)
+    bunch = join(egg(M, (x0 - .26, .44, z0 - .52), (.30, .24, .33)), egg(G, (x0 - .34, 0, z0 - .46), (.30, .50, .40)), .08)
+    bunch = bunch - .050 * curls(np.arctan2(M.y - .1, G.x - x0 + .26) * .40, G.z, .105)
+    # beard: a slab with a square end; bands of snail curls between bands of long wavy locks
+    front = .035 * (1 - (G.y / .36) ** 2)
+    slab = box(G, (x0 + .30, 0, z0 - 1.06), (.235, .345, .74), .07) - front
+    slab = join(slab, egg(M, (x0 + .22, .25, z0 - .33), (.25, .16, .24)), .07)
+    d = z0 - .28 - G.z  # down from the lip
+    lock = np.zeros(np.shape(d), np.float32)
+    for lo, hi in ((.0, .32), (.74, .96), (1.32, 1.60)):
+        lock = np.maximum(lock, near(lo - d, .015) * near(d - hi, .015))
+    round_ = np.where(np.abs(G.y) > .30, G.x * 1.0 + .3, G.y)
+    slab = slab - .050 * lock * curls(round_, G.z, .098) - .022 * (1 - lock) * near(-d, .02) * ridges(round_ + .012 * np.sin(G.z * 42), .058, .7)
+    lipbeard = chain(M, [(x0 + .315 * s, .02 * s, z0 - .125 * s, .032 * s), (x0 + .295 * s, .10 * s, z0 - .145 * s, .032 * s), (x0 + .24 * s, .175 * s, z0 - .22 * s, .034 * s)]) - .008 * ridges(M.y + G.z * .5, .035)
+    # crown: a smooth drum that widens upward, a rolled band below, a row of rosettes and a fringe of feathers above
+    b, H = z0 + .15 * s, .86
+    k = (G.z - b) / H
+    hat = turned(moved(G, (x0 - .02, 0, 0)), [(b, .475), (b + .05, .50), (b + .13, .50), (b + .15, .465), (b + .55, .475), (b + .60, .515), (b + H, .565)], sx=1.04, sy=.96)
+    fan = near(.70 - k, .015)
+    hat = hat - .022 * fan * ridges(a, 2 * np.pi / 40, .6) - .012 * near(np.abs(G.z - b - .09) - .04, .01) * (.5 + .5 * np.cos(a * 34))
+    z1 = b + .47
+    ros = np.hypot(np.mod(a, 2 * np.pi / 22) * .49 - .07, G.z - z1)
+    hat = hat - .016 * near(ros - .055, .012) * (.65 + .35 * np.cos(8 * np.arctan2(G.z - z1, np.mod(a, 2 * np.pi / 22) * .49 - .07)))
+    horn = None
+    for i in range(3):  # three pairs, one over the other, their tips turned up at the middle of the brow
+        q = b + .17 + i * .085
+        c = [(x0 - .02 + 1.04 * .485 * np.cos(g), .96 * .485 * np.sin(g), q + l, r) for g, l, r in ((2.1, .02, .030), (1.7, 0, .044), (1.25, -.012, .046), (.85, -.008, .042), (.5, .010, .034), (.24, .045, .026), (.10, .095, .012))]
+        e = chain(M, c, k=.012)
+        horn = e if horn is None else np.minimum(horn, e)
+    sash = over(hat, near(np.abs(G.z - b - .09) - .045, .005), RED)
+    rosette = over(hat, near(ros - .055, .005), GOLD, .01)
+    plume = [over(hat, fan * (np.mod(np.floor(np.mod(a, 2 * np.pi) / (2 * np.pi / 40)), 2) == i), c) for i, c in ((0, DEEP), (1, (170, 72, 52)))]
+    return P + [(wave, NIGHT, .02), (bunch, NIGHT, .02), (slab, NIGHT, .03), (lipbeard, NIGHT, .012), (hat, AZURE, .01), (horn, GOLD, .008), sash, rosette] + plume
+
+
 def guardian_man(G):
+    """Proportions after Schmidt, Persepolis I, plates 9 and 11: back at 0.56 of the full height, end of the beard at 0.5, wing tip level with the crown."""
+    K = .845
+    g = squat(G, K)
+    trunk, legs, tail = bull_body(g, mirror(g))
     M = mirror(G)
-    trunk, legs, tail = bull_body(G, M)
-    neck = join(bone(G, (-.30, 0, 3.15), (.3, 0, 4.1), .8, .46, .86), egg(G, (.30, 0, 2.95), (.44, .52, .86)), .2)
-    trunk = body_curls(G, join(trunk, neck, .2))
-    w, t = wing(G, M, .76)
-    head = man_head(G, M, (.52, 0, 4.36), 1.42, .74)
-    feather = np.floor(t * 17) % 3
-    plumes = [over(w, (feather == k) * (t < .98), c, .005) for k, c in ((0, DEEP), (1, (176, 74, 52)), (2, (86, 128, 92)))]
-    return [(trunk, (222, 206, 180), .1), (legs, (222, 206, 180), .1), (tail, DEEP, .05), (w, GOLD, .03)] + head + [over(trunk, G.locks, DEEP), over(legs, G.z < .30, GOLD)] + plumes
+    trunk = trunk - .030 * near(np.abs(np.abs(G.z - 2.0) - .20) - .012, .02) * near(G.x + .2, .1)
+    s, y = .118, np.abs(G.y)
+    a = np.arctan2(y, g.z - 2.75)
+    top = near(a - .60, .025) * near(np.abs(G.x + 2.25) - .95, .025)  # the cloth of curls on the back
+    belly = near(2.35 - a, .025) * near(np.abs(G.x + 1.45) - .85, .025)
+    haunch = near(np.abs(G.x + 3.36 - .16 * (g.z - 2.7) ** 2) - .17, .025) * near(np.abs(g.z - 2.5) - .62, .025)
+    breast = bone(G, (-.20, 0, 2.70), (.22, 0, 3.75), .74, .44, .92)
+    trunk = join(trunk, breast, .22)
+    r = np.arctan2(G.y, G.x + .55)
+    apron = near(np.abs(r) - .40, .02) * near(1.72 - G.z, .02) * near(G.z - 3.0, .05)
+    G.locks = np.maximum(np.maximum(top, belly), np.maximum(haunch, apron))
+    w, t, across, u, h = great_wing(G, M, .60)
+    trunk = trunk - .020 * G.locks - .052 * np.clip(top * curls(G.x, a * .82, s) + belly * curls(G.x, a * .8, s) + haunch * curls(G.z, G.x, s) * (1 - top) + apron * curls(r * .98, G.z, s), 0, 1) - .55 * h * (y > .3)
+    head = great_head(G, M, (.44, 0, 4.42), 1.5)
+    n = np.floor(u) % 3
+    on = (t > .006) * (across > 0) * (across < 1.02) * (np.abs(M.y) > .5)
+    long, mid = on * (across > .60), on * (across > .30) * (across <= .60)
+    skinned = np.minimum(w, trunk)  # the lower feathers lie over the shoulder and the ribs
+    plumes = [over(skinned, long * (n == k), c, .005) for k, c in ((0, DEEP), (1, (158, 68, 50)), (2, (82, 118, 90)))] + [over(skinned, mid * (n == k), c, .005) for k, c in ((0, (190, 156, 92)), (1, DEEP), (2, (158, 68, 50)))] + [over(skinned, on * (across <= .30), (172, 138, 88), .004)]
+    skin = (222, 206, 180)
+    return [(trunk, skin, .1), (legs * K, skin, .1), (tail * K, NIGHT, .05), (w, (172, 138, 88), .03)] + head + [over(trunk, G.locks, NIGHT), over(legs * K, G.z < .26, GOLD)] + plumes
 
 
 # ---------- capitals: two foreparts back to back ----------
@@ -477,7 +563,7 @@ def dove(G):  # rock dove, standing
 # name: parts, low corner, high corner, voxel, triangles (near, far)
 SHAPES = {
     'guardian_bull': (guardian_bull, (-4.0, -1.15, -.05), (1.6, 1.15, 5.25), .0155, (92000, 6500)),
-    'guardian_man': (guardian_man, (-4.0, -1.15, -.05), (1.35, 1.15, 5.75), .0155, (92000, 6500)),
+    'guardian_man': (guardian_man, (-4.0, -1.15, -.05), (1.35, 1.15, 5.65), .0135, (120000, 7500)),
     'cap_bull': (cap_bull, (-1.95, -.75, -.03), (1.95, .75, 2.12), .015, (15000, 1500)),
     'cap_man': (cap_man, (-1.95, -.75, -.03), (1.95, .75, 2.2), .015, (18000, 1700)),
     'cap_lion': (cap_lion, (-2.05, -.75, -.03), (2.05, .75, 2.12), .015, (15000, 1500)),

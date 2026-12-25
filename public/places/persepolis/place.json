@@ -906,7 +906,7 @@
    "what": "Stone doorways guarded by colossal bulls on the west and winged man-headed bulls on the east.",
    "assumed": [
     "The guardians are modelled anew after the descriptions and measurements. They are not scans of the originals.",
-    "Their heads are lost. Face, horns and crown are a reconstruction after other sculptures of the site.",
+    "The faces of the man-headed bulls are broken away; their crowns, hair and beards survive. The bulls on the west have lost their heads. Faces, bull heads, and the small ornament of the crowns are our reconstruction after other sculptures of the site.",
     "The paint. Blue paint is known on a stone bull of the Hundred Column Hall, not on these. Where it lay, and the red and gold, are our guess. The menu can show bare stone instead."
    ],
    "sources": [
@@ -917,6 +917,10 @@
     {
      "id": "iranica",
      "says": "Colossal winged figures flank the east doorway, heads and forequarters projecting."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "The photographs on plates 9 and 11 show what survives of the man-headed bulls: tall crowns, bunched hair, long square beards and one great wing on the passage side."
     }
    ],
    "phases": {
@@ -1268,7 +1272,8 @@
    "why": "Rebuilt from the evidence below. Its exact form is not certain.",
    "what": "Double bulls in the hall and the north and west porticoes, horned lions on the east.",
    "assumed": [
-    "The animals are modelled anew after the measurements and are not scans.", "After the fire: where the broken pieces lie, and how each one broke. Those inside the hall are ours; the report names pieces from the north, west and east.",
+    "The animals are modelled anew after the measurements and are not scans.",
+    "After the fire: where the broken pieces lie, and how each one broke. Those inside the hall are ours; the report names pieces from the north, west and east.",
     "The paint. Every colour on the capitals is our guess, after the blue found on a stone bull and the red, blue and green found on carvings of the site. The menu can show bare stone instead."
    ],
    "sources": [
@@ -3333,13 +3338,48 @@
       115.2
      ]
     ],
-    "text": "Xerxes built this gate. Bulls guard the way in, winged bulls with human heads the way out, and four columns of 16.66 m stand between them. The heads of these bulls are lost, so their faces are our reconstruction.",
+    "text": "Xerxes built this gate. Two stone bulls guard the way in, and four columns of 16.66 m hold up the roof inside. The heads of these bulls are lost, so theirs are our reconstruction. Walk through, and look back: other guards wait on the far side.",
     "elements": [
      "gate-doors",
      "gate-columns",
      "gate-walls"
     ],
     "lens": 1.1
+   },
+   {
+    "title": "The faces of the gate",
+    "at": [
+     22.3,
+     122.7
+    ],
+    "look": [
+     13.4,
+     127.6,
+     3.6
+    ],
+    "via": [
+     [
+      -28,
+      125.5
+     ],
+     [
+      -14,
+      125.5
+     ],
+     [
+      8,
+      125.5
+     ],
+     [
+      18.5,
+      125.4
+     ]
+    ],
+    "lens": 1,
+    "text": "Look back. These guards have the body of a bull, the wings of an eagle and the face of a man with a long curled beard. Assyrian kings had such figures at their gates before the Persians did. The crowns and beards still stand today, but the faces are broken, so the faces here are our reconstruction. So is the paint.",
+    "elements": [
+     "gate-doors"
+    ]
    },
    {
     "title": "Gifts for the king",
@@ -3352,7 +3392,28 @@
      69,
      1.4
     ],
-    "via": [],
+    "via": [
+     [
+      19,
+      125
+     ],
+     [
+      8,
+      125.5
+     ],
+     [
+      -5.5,
+      122
+     ],
+     [
+      -5.5,
+      104
+     ],
+     [
+      -6,
+      92
+     ]
+    ],
     "text": "Peoples of the empire carry gifts past carvings of peoples of the empire carrying gifts. The walkers are our illustration: their dress, gifts and animals follow the stone figures behind them. What the ceremony was, and in which season, is still argued.",
     "elements": [
      "people",
@@ -4148,7 +4209,8 @@
     ],
     "text": "Broken bulls lie where the roof beams once rested on their backs. Thirteen columns stand today; more stood after the fire than we show.",
     "elements": [
-     "apadana-capitals", "apadana-columns",
+     "apadana-capitals",
+     "apadana-columns",
      "ash"
     ]
    },
