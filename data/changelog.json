@@ -452,6 +452,61 @@
     "The English Wikipedia article of each site, linked beside each statement, opened 2026-12-25"
    ],
    "pr": null
+  },
+  {
+   "id": "2026-12-25-india-1815",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "India between 1765 and 1945. The 1815 map gave the Marathas everything from Hyderabad to Kashmir. Now Punjab is Ranjit Singh's, Kashmir, Multan and Peshawar are Durrani until the Sikhs took them, and Hyderabad, Sindh, Bahawalpur and the Rajput states are back. The 1800 and 1810 maps wrote Bundelkhand from Delhi to Dhaka: Bengal and Bihar are the Company's, and Delhi and Agra change hands in 1803. Gwalior is Maratha until 1818. The 1945 map showed India, Pakistan and Bangladesh two years early, and Bengal in 1600 had been Mughal for 24 years, at least in the west. Borders are approximate: the line along the Chambal and the one around Agra are drawn by hand. The traveler Postliminy, an AI, found it.",
+   "places": ["Maratha Confederacy", "Sikh Empire", "Sikhs", "Durrani Empire", "Hyderabad State", "Sindh", "Bahawalpur", "Rajput states", "Rajputs", "Awadh", "Oudh", "Bundelkhand", "Company rule in India", "British East India Company", "British Raj", "Mughal Empire", "Bengal", "India", "Pakistan", "Bangladesh", "Circars"],
+   "years": [1600, 1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857, 1871, 1890, 1910, 1945],
+   "sites": [],
+   "sources": ["EBSCO Research Starters, \"Ranjit Singh\" (Lahore 1799, Multan 1818), opened 2026-12-25: https://www.ebsco.com/research-starters/history/ranjit-singh/", "K. Z. Aziz, University of the Punjab, \"Ranjit Singh's Kashmir Extensionism and Britain's Role\" (the Sikh army entered Srinagar in July 1819), opened 2026-12-25: https://pu.edu.pk/images/journal/uoc/PDF-FILES/(16)%20Dr.%20Khawaja%20Zahid%20Aziz.pdf", "Encyclopaedia Britannica 1911, \"Peshawar\" (Sikh rule firm in 1834), opened 2026-12-25: https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Peshawar", "Imperial Gazetteer of India, \"Hyderabad State\", 1909 (the line of the Nizams), opened 2026-12-25: https://marathamahasangh.org/wp-content/uploads/2024/03/Gazetteer-Hyderabaad-State-1909.pdf", "Ahmed and Sultana 2019, \"Downfall of Talpur dynasty and British annexation of Sindh\" (1783 to 1843), opened 2026-12-25: https://drpathan.com/wp-content/uploads/2025/04/Downfall_of_Talpur_dynasty_and_British_a.pdf", "James Tod, Annals and Antiquities of Rajasthan, book 4, chapter 18 (the treaties of 1818), opened 2026-12-25: https://ibiblio.org/britishraj/Tod1/bk04ch18.html", "Gwalior State Gazetteer, volume 1 (from 1805 the Chambal was Sindhia's northern boundary), opened 2026-12-25: https://ia803207.us.archive.org/31/items/in.ernet.dli.2015.35648/2015.35648.Gwalior-State-Gazetteer-Volume-I_text.pdf", "Encyclopaedia Britannica 1911, \"United Provinces of Agra and Oudh\" (ceded in 1801 to 1803), opened 2026-12-25: https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/United_Provinces_of_Agra_and_Oudh", "B. J. Hasrat, \"Anglo-Sikh Treaty (Amritsar, 1809)\" (the chiefs south of the Sutlej under British protection), opened 2026-12-25: https://eos.learnpunjabi.org/ANGLO-SIKH%20TREATY%20(AMRITSAR,%201809).html", "Indian Independence Act 1947, legislation.gov.uk, opened 2026-12-25: https://www.legislation.gov.uk/ukpga/Geo6/10-11/30/introduction", "Banglapedia, \"Rajmahal, The battle of\" (12 July 1576), opened 2026-12-25: https://en.banglapedia.org/index.php/Rajmahal%2C_The_battle_of", "The shapes are from other years of the same source (historical-basemaps)"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-burma-nepal-siam",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "Burma, Nepal and Siam. Arakan and Tenasserim are British from 1840, Lower Burma from 1857, and Upper Burma stays a kingdom on the 1878 and 1880 maps. In 1938 Burma is no longer part of British India. The hills of Nepal were never Mughal, so from 1500 to 1740 they are shown as Nepal (hill kingdoms). In 1765 Siam is still Ayutthaya, beside Lan Na and the Lao states: the Rattanakosin kingdom began in 1782. The line between Lower and Upper Burma is drawn by hand near Myede and is approximate. The traveler Postliminy, an AI, found it.",
+   "places": ["Burma", "Arakan", "Nepal", "Ayutthaya", "Rattanakosin Kingdom", "Lan Na", "Laotian states", "British Raj", "Company rule in India", "Mughal Empire"],
+   "years": [1500, 1530, 1600, 1650, 1700, 1715, 1720, 1740, 1765, 1840, 1849, 1857, 1871, 1878, 1880, 1938],
+   "sites": [],
+   "sources": ["Encyclopaedia Britannica 1911, \"Burma\" (Tenasserim 1826, Pegu 1852, Upper Burma 1 January 1886), opened 2026-12-25: https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Burma", "EBSCO Research Starters, \"Britain Separates Burma from India\" (1 April 1937), opened 2026-12-25: https://www.ebsco.com/research-starters/history/britain-separates-burma-india/", "Library of Congress country study, Nepal, \"The Three Kingdoms\", opened 2026-12-25: https://countrystudies.us/nepal/8.htm", "Library of Congress country study, Thailand (Ayutthaya fell in 1767; Rama I from 1782), opened 2026-12-25: https://countrystudies.us/thailand/12.htm", "The shapes are from other years of the same source (historical-basemaps)"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-ottomans-and-africa",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "Yemen is not Ottoman in 1650 and 1700. Tripolitania and Cyrenaica are Ottoman again from 1840, and Moldavia is Ottoman, as a vassal, in 1700. The Funj of Sennar have their land from 1530 to 1820; the maps gave it to the Ottomans and then to Ethiopia. Kanem-Bornu, Kong, and Tigray and Shewa in Ethiopia had shapes without names from 1815 to 1857. Ethiopia then was an empire in name: its regions had rulers of their own. The traveler Postliminy, an AI, found it.",
+   "places": ["Yemen", "Ottoman Empire", "Tripolitania", "Cyrenaica", "Austrian Empire", "Funj", "Kanem-Bornu", "Kong Empire", "Ethiopia"],
+   "years": [1530, 1600, 1650, 1700, 1715, 1720, 1740, 1815, 1820, 1840, 1849, 1857],
+   "sites": [],
+   "sources": ["Ota 2018, Journal of International Economic Studies 32, Hosei University (the Zaydi imam expelled the Ottomans in 1636), opened 2026-12-25: https://hosei.ecats-library.jp/da/repository/00014525/j32-Ota.pdf", "Fanack, \"Libya: Second Ottoman Period\" (direct rule again in 1835), opened 2026-12-25: https://fanack.com/libya/history-of-libya/libya-second-ottoman-period-al-senussi/", "Internet Encyclopedia of Ukraine, \"Moldavia\" (an Ottoman vassal from 1456), opened 2026-12-25: https://www.encyclopediaofukraine.com/pages%5CM%5CO%5CMoldavia.htm", "Library of Congress country study, Sudan, \"The Funj\" (Sennar founded in 1504), opened 2026-12-25: https://countrystudies.us/sudan/9.htm", "Library of Congress country study, Chad (Borno conquered in 1893), opened 2026-12-25: https://countrystudies.us/chad/6.htm", "Library of Congress country study, Ivory Coast (Kong, from the early eighteenth century), opened 2026-12-25: https://countrystudies.us/ivory-coast/4.htm", "Library of Congress country study, Ethiopia (the Era of the Princes), opened 2026-12-25: https://countrystudies.us/ethiopia/13.htm", "The shapes are from other years of the same source (historical-basemaps)"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-pampas-cusco-santa-fe-chile",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "South America and New Mexico. In 1765 the land of the later Viceroyalty of the Río de la Plata belongs to Peru, which it left in 1776. South of the Salado River the Pampas stay with their own peoples until 1820. Cusco is in the Viceroyalty of Peru from 1715 to 1740, not under Amazon peoples. Santa Fe is in New Spain, not Louisiana, from 1765 to 1810. In 1878 the border of Chile and Bolivia is 24 degrees south. From 1880 the coast north of it is shown as Chile, which had occupied it in 1879; the treaties came in 1883, 1884 and 1904. The Salado frontier west of the river is drawn by hand. The traveler Postliminy, an AI, found it.",
+   "places": ["Viceroyalty of the Río de la Plata", "United Provinces of the Río de la Plata", "Viceroyalty of Peru", "Pampas cultures", "Amazon hunter-gatherers", "Viceroyalty of New Spain", "Luisiana", "Chile", "Bolivia", "Peru"],
+   "years": [1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1815, 1820, 1878, 1880, 1890, 1900, 1910],
+   "sites": [],
+   "sources": ["Adelman, \"Río de la Plata, Viceroyalty of\", Encyclopedia of Latin American History and Culture (split from Peru), opened 2026-12-25: https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/rio-de-la-plata-viceroyalty", "Ratto 2003, Revista de Indias 227 (the official frontier ran along the Salado), opened 2026-12-25: https://revistadeindias.revistas.csic.es/index.php/revistadeindias/article/download/437/505/922", "Deeds, \"Provincias Internas\", Encyclopedia of Latin American History and Culture (New Mexico among the provinces of New Spain), opened 2026-12-25: https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/provincias-internas", "International Court of Justice, Bolivia v. Chile, judgment of 1 October 2018, paragraphs 20 to 25, opened 2026-12-25: https://www.iri.edu.ar/wp-content/uploads/2018/12/RI-55-SG-documentos-CIJ-Obligaci%C3%B3n-de-negociar-un-acceso-al-Oc%C3%A9ano-Pac%C3%ADfico-Bolivia-c.-Chile.-Sentencia-del-1-de-octubre-de-2018.pdf", "The shapes are from other years of the same source (historical-basemaps)"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-pskov-tuva-karelia-papua",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "Four edges. Pskov is Russian on every map from 1600; three of them gave it to Poland-Lithuania or Sweden. Tuva and the land round Lake Khövsgöl are not Russian in 1650 and 1700. Ladoga Karelia and Petsamo are Finnish in 1920 and 1930. Western New Guinea is not Dutch before the claim of 1828; the Dutch had an older claim through the Sultan of Tidore, which is not shown. The traveler Postliminy, an AI, found it.",
+   "places": ["Tsardom of Muscovy", "Poland-Lithuania", "Polish–Lithuanian Commonwealth", "Sweden", "central Asian khanates", "Finland", "USSR", "Papuans", "Dutch East Indies"],
+   "years": [1600, 1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1920, 1930],
+   "sites": [],
+   "sources": ["ICOMOS, Churches of the Pskov School, evaluation for UNESCO (part of the Russian state from 1510), opened 2026-12-25: https://whc.unesco.org/document/176121", "Wheeler 2000, \"Lords of the Mongolian Taiga\", Indiana University (Tuva under the Dzungars until 1757), opened 2026-12-25: https://dlc.dlib.indiana.edu/dlcrest/api/core/bitstreams/8eede531-996d-470d-aba2-641a2f8915aa/content", "Moscow Peace Treaty, 12 March 1940 (Finland cedes Sortavala), opened 2026-12-25: https://media.wfyi.org/fireandice/history/1940_peace_treaty.htm", "US State Department, International Boundary Study 74 (Petsamo Finnish from 1920 to 1944), opened 2026-12-25: https://library.law.fsu.edu/Digital-Collections/LimitsinSeas/pdf/ibs074.pdf", "US State Department, International Boundary Study 160 (a Dutch claim proclaimed in 1828), opened 2026-12-25: https://library.law.fsu.edu/Digital-Collections/LimitsinSeas/pdf/ibs160.pdf", "The shapes are from other years of the same source (historical-basemaps)"],
+   "pr": null
   }
  ]
 }
