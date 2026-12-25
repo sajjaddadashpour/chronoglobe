@@ -127,7 +127,7 @@ CSS = ('body{background:#05070d;color:#e6e1d3;font:16px/1.6 Georgia,serif;max-wi
        'ul.names{columns:3;padding-left:1.2em;font-size:15px}pre,.cite{background:#0f1420;border:1px solid #2a3142;border-radius:6px;'
        'padding:10px 12px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}'
        '.lab{font:12px system-ui;border:1px solid #6b6455;border-radius:10px;padding:0 7px;color:#cfc6b0}'
-       '.chg{border-left:3px solid #e8c27a;padding-left:12px;margin:14px 0}'
+       '.chg{overflow-wrap:anywhere;border-left:3px solid #e8c27a;padding-left:12px;margin:14px 0}'
        '@media(max-width:600px){ul.yrs{columns:2}ul.names{columns:1}}')
 
 
@@ -183,13 +183,21 @@ def _noticed(c):
     return f'<div class="fine">First questioned by a traveler, in a Serai journal: {who}</div>' if who else ''
 
 
+def source_link(source):
+    """A changelog source may end with a public HTTPS citation. Keep its wording intact."""
+    label, sep, url = source.rpartition(' ')
+    if not re.fullmatch(r'https://[A-Za-z0-9.-]+/[^\s<>"\\]*', url):
+        return E(source)
+    return E(label + sep) + f'<a href="{E(url)}">{E(url)}</a>'
+
+
 def change_list(entries, pages=None):
     """HTML for change-log entries, newest first. pages(entry) may add a line of links under each."""
     if not entries:
         return '<p class="fine">No corrections recorded for this page since 2026-11-14.</p>'
     out = []
     for c in sorted(entries, key=lambda c: (c['date'], c['id']), reverse=True):
-        src = '; '.join(E(s) for s in c.get('sources', []))
+        src = '; '.join(source_link(s) for s in c.get('sources', []))
         pr = f' · <a href="{REPO}/pull/{int(c["pr"])}">pull request #{int(c["pr"])}</a>' if c.get('pr') else ''
         out.append(f'<div class="chg" id="{E(c["id"])}"><b>{E(c["date"])}</b> · {E(c["kind"])}{pr}'
                    f' · <a href="/changes/#{E(c["id"])}">#</a><br>{E(c["summary"])}'
@@ -298,15 +306,23 @@ def site_page(slug):
     b = [f'<h1>{E(title)}</h1><p class="fine">{E(s.get("desc") or "Archaeological site")}</p>',
          f'<p><b>Dates on the map: {E(dates)}</b>, approximate. '
          f'<a href="/?{E(urllib.parse.urlencode({"year": s["start"], "site": title}))}">Open on the globe →</a></p>',
-         '<p>These are the site\'s main dates, rounded from the article below. They do not show whether it stood empty for part of '
-         'that time, or whether people lived here later.</p>']
+         '<p>These main dates can include gaps. People may also have lived here later.</p>']
+    both_mounds = s['qid'] == 'Q192522' and s['end'] == -5600
+    if both_mounds:
+        b.append('<p><strong>Which mound?</strong> The map covers both mounds. Its end date of about 5600 BC '
+                 'follows the <a href="https://www.cambridge.org/core/product/01F804089ECB6CC4AA6E47D452E3B9D1/core-reader">'
+                 'West Mound radiocarbon model</a> by Orton and colleagues. '
+                 '<a href="https://whc.unesco.org/en/list/1405/">UNESCO</a> describes the western period through 5200 BC. '
+                 '<a href="#2026-12-25-catalhoyuk-end">Why the date changed</a></p>')
     if s['qid'] in FIELD_CHECKS:
         b.append(f'<p><a href="{E(FIELD_CHECKS[s["qid"]])}">Compare what the sources say about these dates →</a></p>')
-    b.append(f'<h2>Where it comes from</h2><ul><li>Dates: curated from <a href="{E(s["url"])}">Wikipedia, {E(title)}</a></li>'
+    basis = 'Background:' if s['qid'] in FIELD_CHECKS or s['qid'] == 'Q192522' else 'Dates curated from'
+    b.append(f'<h2>Where it comes from</h2><ul><li>{basis} <a href="{E(s["url"])}">Wikipedia, {E(title)}</a></li>'
              f'<li>Position: {s["lat"]:.4f}, {s["lng"]:.4f}, from <a href="https://www.wikidata.org/wiki/{E(s["qid"])}">Wikidata {E(s["qid"])}</a></li>'
              f'<li>Record: <a href="/data/sites.json">data/sites.json</a>, "{E(title)}"</li></ul>')
     b.append('<h2>Change log</h2>' + change_list(entries))
-    b.append(keep_block(title, url, f'{dates}, approximate'))
+    scope = ' (both mounds, West Mound model for the end)' if both_mounds else ''
+    b.append(keep_block(title, url, f'{dates}, approximate{scope}'))
     b.append(cite_block(title, url, updated))
     b.append('<p class="fine"><a href="/sites/">All sites</a></p>')
     meta = [('citation_title', title), ('citation_author', f'{AUTHOR[0]}, {AUTHOR[1]}'), ('citation_publisher', PUBLISHER), ('citation_public_url', url)]
