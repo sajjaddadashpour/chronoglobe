@@ -33,9 +33,14 @@ class Point(unittest.TestCase):
         self.assertIn('2026-12-25-india-1815', html)
 
     def test_sea_and_land_without_a_name(self):
-        self.assertTrue(all(names == () for _, names, _ in point.look(-40.0, -120.0)))
+        self.assertTrue(all(names == () for _, names, *_ in point.look(-40.0, -120.0)))
         self.assertIn('nothing drawn here', point.page(-40.0, -120.0))
-        self.assertIn(('',), [names for _, names, _ in point.look(0.0, 25.0)])
+        self.assertIn(('',), [names for _, names, *_ in point.look(0.0, 25.0)])
+
+    def test_a_city_that_the_rough_coast_puts_in_the_water(self):
+        got = {y: (names, off) for y, names, _, off in point.look(41.01, 28.96)}
+        self.assertEqual(got[1700][0], ('Ottoman Empire',))
+        self.assertTrue(any(off for _, off in got.values()))
 
     def test_distance_to_the_edge(self):
         square = [point._ring([[0, 0], [0, 2], [2, 2], [2, 0], [0, 0]])]

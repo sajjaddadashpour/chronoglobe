@@ -87,7 +87,10 @@ def _edge_km(polygon, x, y):
 
 @functools.lru_cache(maxsize=256)
 def look(lat, lon):
-    """[(year, names as the maps write them, km to the nearest edge or None)]. A name of '' is land with no name."""
+    """[(year, names as the maps write them, km to the nearest edge or None, off)]. A name of '' is land with no name.
+
+    The maps draw coasts roughly, so Istanbul lies in the water on some. When nothing covers the point, the nearest
+    shape within NEAR_KM is given, and `off` is True."""
     out = []
     for year, shapes in maps():
         names, km = [], None
@@ -100,19 +103,33 @@ def look(lat, lon):
                         names.append(name)
         if len(names) > 1 and '' in names:
             names.remove('')
-        out.append((year, tuple(names), km))
+        off = False
+        if not names:
+            reach, best = NEAR_KM / 111.2, None
+            wide = reach / max(0.05, math.cos(math.radians(lat)))
+            for name, polygons in shapes:
+                for p in polygons:
+                    if p and p[0][0] - wide <= lon <= p[0][2] + wide and p[0][1] - reach <= lat <= p[0][3] + reach:
+                        d = _edge_km(p[:1], lon, lat)
+                        if d < NEAR_KM and (best is None or (not best[1], best[0]) > (not name, d)):
+                            best = d, name
+            if best:
+                km, names, off = best[0], [best[1]], True
+        out.append((year, tuple(names), km, off))
     return out
 
 
 def spans(lat, lon):
     """Neighbouring maps that show the same thing, joined: {names, shown, years, near}."""
     out = []
-    for year, names, km in look(lat, lon):
+    for year, names, km, off in look(lat, lon):
         shown = tuple(dict.fromkeys(cite.dn(n, year) if n else '' for n in names))
         if not out or out[-1]['shown'] != shown:
-            out.append({'names': names, 'shown': shown, 'years': [], 'near': []})
+            out.append({'names': names, 'shown': shown, 'years': [], 'near': [], 'off': []})
         out[-1]['years'].append(year)
-        if km is not None and km < NEAR_KM:
+        if off:
+            out[-1]['off'].append(round(km))
+        elif km is not None and km < NEAR_KM:
             out[-1]['near'].append(year)
     seen = {}
     for s in out:
@@ -142,9 +159,10 @@ def as_json(lat, lon):
     return json.dumps({
         'lat': lat, 'lon': lon, 'page': cite.SITE + address(lat, lon),
         'note': 'What the map snapshots show, not proof of who ruled. Borders are approximate. An empty shows list is sea, or land the map leaves out. '
+                'off means that nothing covers the point and the nearest shape within 50 km is given, because coasts are drawn roughly. '
                 'An empty name is land the map leaves without a name. edge_km is the distance to the nearest edge of the shape.',
         'maps': [{'year': y, 'shows': [cite.dn(n, y) if n else '' for n in names], 'map_names': list(names),
-                  'edge_km': None if km is None else round(km)} for y, names, km in look(lat, lon)]}, ensure_ascii=False)
+                  'edge_km': None if km is None else round(km), 'off': off} for y, names, km, off in look(lat, lon)]}, ensure_ascii=False)
 
 
 def _span_html(s):
@@ -165,6 +183,8 @@ def _span_html(s):
     notes = []
     for n, last in s['back'].items():
         notes.append(f'back after {cite.fmt_year(last)}')
+    if s['off']:
+        notes.append(f'the point lies just off the shape, up to {max(s["off"] + [1])} km' + ('' if len(s['off']) == len(years) else ' on some of these maps'))
     if s['near']:
         notes.append(f'less than {NEAR_KM} km from an edge' + ('' if len(s['near']) == len(years) else ' in ' + ', '.join(cite.fmt_year(y) for y in s['near'])))
     globe = E(cite.globe_link(years[0], s['names'][0] if s['names'] and s['names'][0] else None))
@@ -182,7 +202,7 @@ def page(lat, lon):
     title = f'One place, every map: {where}'
     total = sum(len(s['years']) for s in rows)
     b = [f'<h1>{E(where)}</h1><p>What each of the {total} maps shows at this point, oldest first. Neighbouring maps that show the same are joined.</p>',
-         '<p class="fine">This is what the maps draw, not proof of who ruled. Borders are approximate, and a map stands for one year: a change can have come '
+         '<p class="fine">This is what the maps draw, not proof of who ruled. Borders and coasts are approximate, and a map stands for one year: a change can have come '
          'at any time between two of them.</p>',
          '<ul class="pt">' + ''.join(_span_html(s) for s in rows) + '</ul>',
          f'<p class="fine"><a href="{address(lat, lon)[:-1]}.json">The same as data</a> · <a href="/at/">Another point</a></p>']
