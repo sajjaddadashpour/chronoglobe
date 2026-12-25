@@ -39,6 +39,8 @@ class File(unittest.TestCase):
         self.assertIn('needs a sentence', self.bad(period(text='')))
         self.assertIn('needs both years', self.bad(period(to=None)))
         self.assertIn('starts before the main dates end', self.bad(period(kind='later')))
+        self.assertIn('unknown field', self.bad(period(lable='x')))
+        self.assertIn('still is for later', self.bad(period(still=True)))
         self.assertIn('https address', self.bad(period(sources=[{'title': 'x', 'url': 'javascript:1', 'opened': '2026-12-25'}])))
 
 
@@ -54,6 +56,16 @@ class Page(unittest.TestCase):
         self.assertIn('People later, c. 750 BC to c. 550 BC.', cite.site_page('godin-tepe'))
         self.assertIn('People later, from c. 1100 BC.', cite.site_page('knossos'))
         self.assertIn('People later.</b>', cite.site_page('hattusa'))
+
+    def test_living_towns_and_a_place_nobody_lived_at(self):
+        self.assertIn('People still live here, from c. 1900.', cite.site_page('jericho'))
+        self.assertIn('Nobody hunted here, c. 2150 BC', cite.site_page('head-smashed-in-buffalo-jump'))
+        self.assertIn('We have not looked for breaks', cite.site_page('skara-brae'))
+
+    def test_a_long_list_of_sources_is_folded(self):
+        page = cite.site_page('knossos')
+        self.assertRegex(page, r'<summary class="fine">\d+ sources</summary>')
+        self.assertIn('Sources as cited', cite.changes_page())
 
     def test_whose_dates_or_a_plain_we_do_not_know(self):
         self.assertIn('not of the town', cite.site_page('knossos'))

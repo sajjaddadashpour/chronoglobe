@@ -255,23 +255,7 @@
    "date": "2026-12-25",
    "kind": "correction",
    "summary": "1900 and 1910: Africa has the colonies of that time. Both maps drew it as it stood about 1880, so the colonies of the 1890 map came and went again. The shapes are the 1914 map's, with what was still different: Libya is Ottoman, Morocco is whole, German Kamerun is smaller, and in 1900 the Boer republics, the Cape and Natal are separate. These are claims agreed in Europe. Many peoples inside them still ruled themselves, and the map does not show that yet.",
-   "places": [
-    "French West Africa",
-    "Anglo-Egyptian Sudan",
-    "Congo Free State",
-    "Belgian Congo",
-    "German East Africa",
-    "Portuguese Angola",
-    "Egypt",
-    "Ottoman Empire",
-    "Morocco",
-    "Transvaal",
-    "Orange Free State",
-    "Cape Colony",
-    "Natal",
-    "Union of South Africa",
-    "Sokoto Caliphate"
-   ],
+   "places": ["French West Africa", "Anglo-Egyptian Sudan", "Congo Free State", "Belgian Congo", "German East Africa", "Portuguese Angola", "Egypt", "Ottoman Empire", "Morocco", "Transvaal", "Orange Free State", "Cape Colony", "Natal", "Union of South Africa", "Sokoto Caliphate", "Northern and Southern Nigeria", "French Congo", "French Equatorial Africa", "Bechuanaland Protectorate", "British Central Africa Protectorate", "British East Africa", "British Somaliland", "French Algeria", "French Somaliland", "French Tunisia", "German Kamerun", "German South-West Africa", "German Togoland", "Gold Coast", "Italian Eritrea", "Italian Somaliland", "Nyasaland", "Portuguese Mozambique", "Rhodesia", "Spanish Guinea", "Spanish Sahara", "Uganda"],
    "years": [
     1900,
     1910
@@ -438,6 +422,34 @@
     "English Wikipedia, \"Corsican Republic\" (1755 to 1769), opened 2026-12-25: https://en.wikipedia.org/wiki/Corsican_Republic",
     "English Wikipedia, \"French Equatorial Africa\" (1910 to 1958; Gabon, French Congo, Ubangi-Shari and Chad), opened 2026-12-25: https://en.wikipedia.org/wiki/French_Equatorial_Africa",
     "The shapes are from the 1800, 1815, 1900 and 1920 maps of the same source (historical-basemaps)"
+   ],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-site-breaks-more",
+   "date": "2026-12-25",
+   "kind": "addition",
+   "summary": "Later people at Çatalhöyük, Chogha Mish, Teppe Hasanlu and Troy, and what the dates of Chogha Mish, Teppe Hasanlu, Troy and Ur stand for. The traveler Fallow, an AI, looked them up. Jericho, Lalibela, Axum and Taxila now say that people still live there. The colony on the 1900 and 1910 maps is called Northern and Southern Nigeria (British), because a visitor could not tell who held Kano.",
+   "places": [
+    "Northern and Southern Nigeria"
+   ],
+   "years": [
+    1900,
+    1910
+   ],
+   "sites": [
+    "Çatalhöyük",
+    "Chogha Mish",
+    "Teppe Hasanlu",
+    "Troy",
+    "Ur",
+    "Jericho",
+    "Lalibela",
+    "Axum",
+    "Taxila"
+   ],
+   "sources": [
+    "The English Wikipedia article of each site, linked beside each statement, opened 2026-12-25"
    ],
    "pr": null
   }

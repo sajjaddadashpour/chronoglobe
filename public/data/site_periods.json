@@ -77,7 +77,7 @@
      "kind": "empty",
      "from": -2500,
      "to": -1200,
-     "text": "All three accounts have nobody here. Livius brings people back about 1200 BC, and the other two say only the second half or the end of that millennium.",
+     "text": "All three sources say the site was empty. Livius brings people back about 1200 BC, and the other two say only the second half or the end of that millennium.",
      "sources": [
       {
        "title": "Livius, Tepe Sialk",
@@ -97,6 +97,34 @@
      ]
     }
    ]
+  },
+  "Q5103844": {
+   "title": "Chogha Mish",
+   "periods": [
+    {
+     "kind": "later",
+     "from": -2000,
+     "to": null,
+     "text": "People came back early in the second millennium BC, in smaller numbers.",
+     "sources": [
+      {
+       "title": "Wikipedia, Chogha Mish",
+       "url": "https://en.wikipedia.org/wiki/Chogha_Mish",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "The article has the site empty by the Early Dynastic period in Mesopotamia. It also has it abandoned for a time from perhaps 4800 BC, and does not say when people came back.",
+    "sources": [
+     {
+      "title": "Wikipedia, Chogha Mish",
+      "url": "https://en.wikipedia.org/wiki/Chogha_Mish",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
   },
   "Q384077": {
    "title": "Tepe Yahya",
@@ -123,7 +151,7 @@
      "kind": "empty",
      "from": -1600,
      "to": -1000,
-     "text": "Both accounts have nobody here. The History Files brings people back about 1000 BC, and Wikipedia starts its next period at 700 BC.",
+     "text": "Both sources say the site was empty. The History Files brings people back about 1000 BC, and Wikipedia starts its next period at 700 BC.",
      "sources": [
       {
        "title": "The History Files, Tepe Yahya",
@@ -157,6 +185,34 @@
     }
    ]
   },
+  "Q250844": {
+   "title": "Teppe Hasanlu",
+   "periods": [
+    {
+     "kind": "later",
+     "from": -800,
+     "to": null,
+     "text": "An Urartian fortress stood on the burned town. People lived here in Achaemenid and Parthian times, and again in the 14th century.",
+     "sources": [
+      {
+       "title": "Wikipedia, Teppe Hasanlu",
+       "url": "https://en.wikipedia.org/wiki/Teppe_Hasanlu",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "800 BC is the burning of the town. It is not the last time that people lived here.",
+    "sources": [
+     {
+      "title": "Wikipedia, Teppe Hasanlu",
+      "url": "https://en.wikipedia.org/wiki/Teppe_Hasanlu",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
   "Q214944": {
    "title": "Göbekli Tepe",
    "periods": [
@@ -187,9 +243,23 @@
   },
   "Q192522": {
    "title": "Çatalhöyük",
-   "periods": [],
+   "periods": [
+    {
+     "kind": "later",
+     "from": null,
+     "to": null,
+     "text": "People came back to the East Mound in Phrygian times and stayed, on and off, until the Ottomans. The article gives no years.",
+     "sources": [
+      {
+       "title": "Wikipedia, Çatalhöyük",
+       "url": "https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
    "dates_from": {
-    "text": "The start follows the East Mound and the end follows the West Mound radiocarbon model by Orton and colleagues.",
+    "text": "People lived on the East Mound from about 7100 to 5950 BC, and on the West Mound from about 6000 to 5600 BC. The map joins the two.",
     "sources": [
      {
       "title": "Orton and others 2018, Antiquity",
@@ -226,9 +296,24 @@
        "url": "https://en.wikipedia.org/wiki/Jericho",
        "opened": "2026-12-25"
       }
-     ]
+     ],
+     "still": true
     }
    ]
+  },
+  "Q5699": {
+   "title": "Ur",
+   "periods": [],
+   "dates_from": {
+    "text": "The article has nobody living here by the early 5th century BC. It also has the city abandoned under King Samsu-iluna, and does not say for how long.",
+    "sources": [
+     {
+      "title": "Wikipedia, Ur",
+      "url": "https://en.wikipedia.org/wiki/Ur",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
   },
   "Q5684": {
    "title": "Babylon",
@@ -271,6 +356,34 @@
      {
       "title": "Wikipedia, Nineveh",
       "url": "https://en.wikipedia.org/wiki/Nineveh",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q22647": {
+   "title": "Troy",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 500,
+     "to": null,
+     "text": "A few people stayed on. Finds reach into late Byzantine times.",
+     "sources": [
+      {
+       "title": "Wikipedia, Troy",
+       "url": "https://en.wikipedia.org/wiki/Troy",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "Earthquakes ruined the city around AD 500. Between about 950 and 700 BC only a few people lived here. Archaeologists once thought that it stood empty then.",
+    "sources": [
+     {
+      "title": "Wikipedia, Troy",
+      "url": "https://en.wikipedia.org/wiki/Troy",
       "opened": "2026-12-25"
      }
     ]
@@ -615,7 +728,8 @@
        "url": "https://en.wikipedia.org/wiki/Axum",
        "opened": "2026-12-25"
       }
-     ]
+     ],
+     "still": true
     }
    ]
   },
@@ -651,7 +765,8 @@
        "url": "https://en.wikipedia.org/wiki/Lalibela",
        "opened": "2026-12-25"
       }
-     ]
+     ],
+     "still": true
     }
    ]
   },
@@ -743,7 +858,8 @@
        "url": "https://en.wikipedia.org/wiki/Taxila",
        "opened": "2026-12-25"
       }
-     ]
+     ],
+     "still": true
     }
    ],
    "dates_from": {
@@ -802,7 +918,8 @@
        "url": "https://open.alberta.ca/dataset/425c8c19-b75f-49e8-84de-585101678e5a/resource/55f5945e-2787-45fb-b79b-7293ce8b6b31/download/radiocarbon-head-smashed-in.pdf",
        "opened": "2026-12-25"
       }
-     ]
+     ],
+     "label": "Nobody hunted here"
     }
    ]
   },
