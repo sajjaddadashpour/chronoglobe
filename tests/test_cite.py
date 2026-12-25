@@ -137,6 +137,22 @@ class SitePages(unittest.TestCase):
                 self.assertIn('approximate', h)
                 self.assertIn('Keep this with your notes', h)
 
+    def test_changelog_sources_are_clickable_and_escaped(self):
+        link = 'https://example.org/a?x=1&y=2'
+        self.assertEqual(cite.source_link('A <title> ' + link),
+                         'A &lt;title&gt; <a href="https://example.org/a?x=1&amp;y=2">https://example.org/a?x=1&amp;y=2</a>')
+        for unsafe in ('no web address', 'javascript:alert(1)', 'https://a.org/foo"onload="x', 'https://a.org/a<b>'):
+            self.assertEqual(cite.source_link(unsafe), cite.E(unsafe))
+        page = cite.site_page('catalhoyuk')
+        for src in next(c for c in cite.CHANGES if c['id'] == '2026-12-25-catalhoyuk-end')['sources']:
+            href = 'href="' + cite.E(src.split()[-1]) + '"'
+            self.assertIn(href, page)
+            self.assertIn(href, cite.changes_page())
+        self.assertIn('West Mound radiocarbon model</a>', page.split('<h2>Change log')[0])
+        self.assertIn('both mounds', page.split('id="keep"')[1].split('</pre>')[0])
+        self.assertNotIn('both mounds', cite.site_page('knossos'))
+        self.assertIn('shahr-e-sukhteh.html', cite.site_page('shahr-e-sukhteh'))
+
     def test_a_correction_shows_on_the_site_and_links_back(self):
         self.assertIn('c. 5600 BC', cite.route('/site/catalhoyuk/')[2])
         self.assertIn('/changes/#', cite.route('/site/catalhoyuk/')[2])
