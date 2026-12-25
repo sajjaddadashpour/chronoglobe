@@ -121,7 +121,37 @@ class Routes(unittest.TestCase):
 
     def test_sitemap(self):
         x = cite.sitemap()
-        self.assertEqual(x.count('<loc>'), 2 + len(cite.YEARS) + len(cite.PLACES))
+        self.assertEqual(x.count('<loc>'), 3 + len(cite.YEARS) + len(cite.PLACES) + len(cite.SITE_SLUGS))
+
+
+class SitePages(unittest.TestCase):
+    def test_every_site_has_a_page_that_reads_without_3d(self):
+        self.assertEqual(set(cite.SITES), set(cite.SITE_SLUGS.values()) & set(cite.SITES))
+        for slug, qid in cite.SITE_SLUGS.items():
+            with self.subTest(slug=slug):
+                st, _, h = cite.route(f'/site/{slug}/')
+                self.assertEqual(st, 200)
+                s = cite.SITES[qid]
+                self.assertIn(cite.E(s['title']), h)
+                self.assertIn(cite.E(s['url']), h)
+                self.assertIn('approximate', h)
+                self.assertIn('Keep this with your notes', h)
+
+    def test_a_correction_shows_on_the_site_and_links_back(self):
+        self.assertIn('c. 5600 BC', cite.route('/site/catalhoyuk/')[2])
+        self.assertIn('/changes/#', cite.route('/site/catalhoyuk/')[2])
+        self.assertIn('/site/catalhoyuk/', cite.route('/changes/')[2])
+
+    def test_addresses(self):
+        self.assertEqual(cite.route('/site/knossos'), (301, 'location', '/site/knossos/'))
+        self.assertEqual(cite.route('/place/knossos/'), (302, 'location', '/site/knossos/'))
+        self.assertEqual(cite.route('/site', 'name=Knossos'), (302, 'location', '/site/knossos/'))
+        self.assertEqual(cite.route('/sites/')[0], 200)
+        self.assertEqual(cite.route('/site/no-such-site/')[0], 404)
+
+    def test_slugs_are_kept(self):
+        new, added = slugs.extend_sites({'old-name': 'Q1'}, [{'qid': 'Q1', 'title': 'New Name'}, {'qid': 'Q2', 'title': 'Old name'}])
+        self.assertEqual((new, added), ({'old-name': 'Q1', 'old-name-2': 'Q2'}, ['old-name-2']))
 
 
 class ChangeLog(unittest.TestCase):
