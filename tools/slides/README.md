@@ -9,7 +9,7 @@ The historical-basemaps years are the base and are never rewritten. A new year i
 
 The coast and every border that was not cut stay as the basemap drew them. Each new feature stores a Wikipedia `SOURCE`. The build refuses to write if two polities overlap by more than a sliver, if a new ring is wound so it would paint the ocean, or if a new polygon contains an open-ocean point.
 
-`latin_america.py` runs last. It gives 1849 and 1857 the independent states that 1840 has, cuts Mexico from Central America, and puts Marajó with Brazil. It needs no geometry library, so it also runs on its own: `python3 tools/slides/latin_america.py`.
+`latin_america.py` and `around_1910.py` run last. `around_1910.py` separates Panama and Norway in 1910, takes Cuba and Puerto Rico from Spain in 1900 and 1910, and names Switzerland on the last three maps. `latin_america.py` gives 1849 and 1857 the independent states that 1840 has, cuts Mexico from Central America, and puts Marajó with Brazil. Neither needs a geometry library, so each also runs on its own, such as `python3 tools/slides/latin_america.py`.
 
 A fresh run is safe on maps this script already wrote: the same claims produce the same borders. `public/data/detail/slides_base/` is a local cache of the pre-slide files and is gitignored.
 
