@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Narrate a story with Kokoro (Apache 2.0) through sherpa-onnx: one take per sentence or two, one track, one timeline.
 
-    python3 tools/stories/voice.py lucy MODEL_DIR lucy-voice.wav
+    python3 tools/stories/voice.py lucy MODEL_DIR lucy-voice.wav [FOLDER_OF_RECORDINGS]
 
 MODEL_DIR is kokoro-multi-lang-v1_0 from the sherpa-onnx releases on GitHub (tag tts-models).
 The rests are part of the script: "pause" is the silence after a line, about a second between thoughts and two
@@ -9,6 +9,7 @@ where the picture changes. "say" is the spoken form of a line that is written di
 Reads tools/stories/scripts.json and pronounce.txt. Writes the wav and public/stories/<id>/words.json.
 """
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -34,7 +35,14 @@ def main():
         model=sherpa_onnx.OfflineTtsModelConfig(kokoro=kokoro, num_threads=2)))
     at, track, lines = script["lead"], [np.zeros(int(RATE * script["lead"]))], []
     for line in script["lines"]:
-        take = np.array(tts.generate(line.get("say", line["text"]), sid=HEART, speed=line.get("speed", SPEED)).samples)
+        if "take" in line:  # a recording made elsewhere, such as Old Persian from the 3D place: "span" is the part to use
+            a, b = line["span"]
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", str(b - a), "-i", str(Path(sys.argv[4]) / line["take"]),
+                                  "-ac", "1", "-ar", str(RATE), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+            take = np.frombuffer(raw, np.float32).copy()
+            take *= .062 / np.sqrt(np.mean(take ** 2))  # about as loud as the narrator
+        else:
+            take = np.array(tts.generate(line.get("say", line["text"]), sid=HEART, speed=line.get("speed", SPEED)).samples)
         loud = np.where(abs(take) > .006)[0]
         take = take[max(0, loud[0] - 600):loud[-1] + 1800]
         take[-900:] *= np.linspace(1, 0, len(take[-900:]))

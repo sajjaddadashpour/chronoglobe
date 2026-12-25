@@ -13,6 +13,9 @@
 - **Lucy's world** (`lucy/dawn, sunset, face, hand, valley, walker.jpg`), **the white rock on the ground and the crystal close-up** (`moon/white-rock, crystal.jpg`), **the evening Moon** (`moon/dusk.jpg`) and **the Arizona evening** (`earth/arizona.jpg`): AI-made pictures from Sajjad's first Chronoglobe films, made with ChatGPT. The lettering was removed and they were enlarged with Real-ESRGAN (BSD 3-Clause). They are imagined, and the films say so.
 - **Bones in the film shots** (`lucy/bone, found, pelvis.jpg`): the same bone models as below, rendered in Blender by `tools/stories/render_bones.py`.
 - **The camp at night, the footprints and the laboratory** (`lucy/camp, prints.jpg`, `earth/lab.jpg`): modelled and rendered in Blender for Chronoglobe by `tools/stories/render_scenes.py`. Imagined. The footprints follow published descriptions of the Laetoli trail and are not a scan of it.
+- **Persepolis** (`persepolis/film-*.mp4`): filmed inside Chronoglobe's own walk through Persepolis (`public/places/persepolis`, credits there). The night of the fire uses the same model with our own flames and smoke.
+- **The gold tablet and the clay tablets** (`persepolis/gold, clay, grain-*.jpg`): modelled and rendered in Blender by `tools/stories/render_scenes.py`. Imagined. The Old Persian signs are set in Noto Sans Old Persian (SIL Open Font License 1.1).
+- **The voice of Darius and the music of the Persepolis film**: made for the walk, `tools/places/persepolis/voices.py` and `music.py`. The voice is a computer voice (Piper, "ganji", CC0 data).
 - **Depth for the camera moves** (`*-depth.jpg`): worked out from each picture with MiDaS 2.1 (MIT), or by Blender for the bones.
 - **Voice**: a computer voice, "Heart" from Kokoro 82M (Apache 2.0), run with sherpa-onnx (Apache 2.0).
 - **Molten worlds, the collision, the first crust, the young Solar System, the ocean floor, atoms and crystals**: computed by `real.mjs`, made for Chronoglobe.

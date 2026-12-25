@@ -1,0 +1,19 @@
+// Films shots inside the walk through Persepolis, as numbered pictures that stage.mjs plays (stage.roll).
+//   node tools/stories/walk.cjs public/stories/persepolis/shots 9 8080 steps:wide steps:tall ...
+// Needs the walk itself (public/places) served by server.py on that port. 9 is how many samples settle each picture. The
+// camera stands still: each shot is settled once, its depth is saved (light is near), and then people, animals, birds, fire
+// and smoke move at 24 frames a second. stage.mjs adds the slow camera moves from the depth. The cameras are in walk-shots.json:
+// eye and at in metres (east, plan north, up). About two minutes a shot without a graphics card; start one process per
+// shot if a long run hangs. Then run walk-depth.py on the folder. The pictures are large and are not kept in the repository.
+const {chromium}=require('playwright'),fs=require('fs');const [,,OUT,N,PORT,...want]=process.argv,HTML=require('fs').readFileSync(__dirname+'/walk.html','utf8'),S=require('./walk-shots.json');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.message)});
+await p.route('**/film-the-walk.html',r=>r.fulfill({contentType:'text/html',body:HTML}));await p.addInitScript(`window.TIER=2`);await p.goto(`http://localhost:${PORT}/film-the-walk.html`);await p.waitForFunction('window.ready&&window.night',null,{timeout:100000});let ph='';
+for(const id of want){const [name,sh]=id.split(':'),s=S[name],o=s[sh]??s.wide,dir=`${OUT}/${name}-${sh}`,t0=Date.now();fs.mkdirSync(dir,{recursive:true});const w=sh=='wide'?1600:900,h=sh=='wide'?900:1600;
+const key=s.phase+(s.bare?'b':'')+(s.night?'n':'');if(ph.endsWith('n')&&ph!==key){await p.reload();await p.waitForFunction('window.ready&&window.night',null,{timeout:100000});ph=''}
+await p.evaluate(([w,h])=>{view.still=0;view.size(w,h,1)},[w,h]);if(key!==ph){await p.evaluate(b=>{window.BARE=b},!!s.bare);await p.evaluate(([f,n])=>phase(f,n?['people','animals']:[]),[s.phase,s.night]);if(s.night)await p.evaluate(()=>{let r=5;const R=()=>(r=r*16807%2147483647)/2147483647,F=[];for(let i=0;i<34;i++)F.push([-26+R()*56,38+R()*20,2.9,2.5+R()*R()*10]);for(let i=0;i<46;i++)F.push([-36+R()*72,-30+R()*88,23+R()*1.5,6+R()*R()*14]);for(let i=0;i<16;i++)F.push([-50+R()*10,-22+R()*44,2.9,2.5+R()*8]);night(F,{})});ph=key}
+const T=s.time??20,n=+N;await p.evaluate(([o,T,ex])=>{for(let k=0;k<2;k++){view.expo=ex??0;shot(o.eye,o.at,{lens:o.lens??1,n:1,time:T,dt:9,expo:ex??null})}},[o,T,s.expo]);
+for(let i=0;i<n;i++)await p.evaluate(([o,T,i,ex])=>{const e=o.eye,a=o.at,dx=a[0]-e[0],dy=a[1]-e[1],dz=a[2]-e[2];if(ex)view.expo=ex;window.P={x:e[0],y:e[1],z:e[2],yaw:Math.atan2(dx,dy),pitch:Math.atan2(dz,Math.hypot(dx,dy))};if(!i)view.reset();view.draw({...P,moving:false,time:T,dt:1/24})},[o,T,i,s.expo]);
+const d=await p.evaluate(()=>deep());fs.writeFileSync(`${dir}/depth.jpg`,Buffer.from(d,'base64'));const settle=Date.now()-t0;const F=n<3?1:Math.round(s.secs*24);
+for(let i=0;i<F;i++){const j=await p.evaluate(([t,ex])=>{view.still=999;view.burning=true;view.burnt=-9;view.expo=ex||view.goal;view.draw({...P,moving:false,time:t,dt:1/24});return grab(.88)},[T+i/24,s.expo]);fs.writeFileSync(`${dir}/${String(i).padStart(4,'0')}.jpg`,Buffer.from(j,'base64'))}
+console.log(id,F,'frames',(settle/1000).toFixed(0)+'s +',((Date.now()-t0-settle)/1000).toFixed(0)+'s')}
+const all={};for(const d of fs.readdirSync(OUT).filter(d=>/-(wide|tall)$/.test(d))){const [n,sh]=[d.slice(0,-5),d.slice(-4)];(all[n]??={})[sh]=fs.readdirSync(`${OUT}/${d}`).filter(f=>/^\d+\.jpg$/.test(f)).length}fs.writeFileSync(`${OUT}/shots.json`,JSON.stringify(all));await b.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)})

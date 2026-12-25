@@ -35,7 +35,11 @@ class Stories(unittest.TestCase):
 
     def test_story_and_tour_point_at_each_other(self):
         plates = {e["plate"]: e["id"] for e in EVENTS.values() if e.get("plate")}
-        self.assertEqual(plates, {s["id"]: s["earth"] for s in DATA["stories"]})
+        self.assertEqual(plates, {s["id"]: s["earth"] for s in DATA["stories"] if "earth" in s})
+        for story in DATA["stories"]:  # a story belongs to the tour, or leads into a 3D place
+            self.assertNotEqual("earth" in story, "enter" in story)
+            if "enter" in story:
+                self.assertRegex(story["enter"], r"^/place/[a-z-]+/3d/")
 
     def test_files_and_timeline(self):
         scripts = json.loads((PUBLIC.parent / "tools/stories/scripts.json").read_text())

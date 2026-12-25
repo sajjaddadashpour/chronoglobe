@@ -2,6 +2,10 @@
 """Mix a story's narration with slow music and the sound of each place, all made here in code.
 
     python3 tools/stories/sound.py lucy lucy-voice.wav out.wav
+    python3 tools/stories/sound.py persepolis voice.wav out.wav FOLDER
+
+Persepolis uses the music of its walk, so that film and walk belong together. FOLDER holds court.wav and hall.wav, made by
+tools/places/persepolis/music.py, and court-murmur.wav, the murmur of the court (voice-court.mp3 at 48000 a second).
 
 The voice comes first: music and places step back while it speaks and fill the rests between the lines.
 """
@@ -21,24 +25,32 @@ CHORDS = {
     "earth": [[38, 57, 62, 65, 69], [34, 58, 62, 65, 70], [41, 57, 60, 65, 69], [36, 55, 60, 64, 67], [38, 57, 62, 65, 72], [43, 58, 62, 67, 70], [34, 58, 62, 65, 69], [45, 57, 61, 64, 69]],
     "moon": [[36, 55, 60, 64, 71], [38, 57, 62, 66, 69], [40, 55, 59, 64, 67], [35, 55, 59, 62, 67], [33, 57, 60, 64, 71], [38, 57, 62, 66, 74], [36, 55, 60, 64, 67], [43, 55, 59, 62, 66]],
     "lucy": [[43, 55, 59, 62, 69], [40, 55, 59, 64, 67], [36, 55, 60, 64, 71], [38, 57, 62, 66, 69], [43, 59, 62, 67, 71], [47, 59, 62, 66, 69], [36, 55, 60, 64, 67], [38, 54, 57, 62, 69]],
+    "persepolis": [[38, 50, 57, 62, 69], [38, 57, 62, 64, 69], [43, 55, 62, 67, 69], [38, 57, 60, 62, 69], [38, 50, 57, 62, 69], [43, 55, 60, 62, 67], [36, 55, 60, 62, 67], [38, 57, 62, 64, 69]],
+}
+# Ready-made pieces, laid over the strings: (line, seconds after it starts, piece, from second, to second, loudness).
+TUNES = {
+    "persepolis": [("step", -2.4, "court", 0, 87, 1), ("groups", 8.5, "hall", 0, 52, .9), ("roof", 2.0, "court", 42.5, 74, 1)],
 }
 # How full the music is, from 0 (a few notes) to 1 (all of it), at the start of a line.
 SWELL = {
     "earth": [("old", .5), ("melt", .8), ("acasta", .4), ("kelvin", .6), ("young", .3), ("sky", .9), ("trick", .4), ("dust", .3), ("same", .35), ("tilt", .55), ("iron", .7), ("five", .4), ("landed", .75), ("age", 1), ("lights", .5), ("now", .95), ("turn", .3)],
     "moon": [("look", .6), ("go", .5), ("rock", .35), ("guess", .7), ("pure", .4), ("birth", .5), ("theia", 1), ("ocean", .7), ("sink", .5), ("float", .75), ("crust", .7), ("hit", .8), ("when", .3), ("end", .8), ("shine", 1), ("turn", .3)],
     "lucy": [("bone", .45), ("found", .6), ("name", .7), ("forty", .5), ("dink", .8), ("lived", .8), ("pencil", .35), ("ask", .7), ("chimp", .3), ("hers", .6), ("pelvis", .5), ("prints", .7), ("ash", .8), ("arm", .4), ("both", .7), ("brain", .6), ("first", 1), ("turn", .3)],
+    "persepolis": [("step", .5), ("up", .8), ("hill", .3), ("chose", .7), ("gold", .5), ("king", .8), ("wide", .9), ("hall", .7), ("stairs", .5), ("why", .4), ("clay", .35), ("work", .55), ("fire", 1), ("roof", .4), ("eyes", .7), ("enter", 1)],
 }
 # What can be heard in each place: (from line, to line, sound, loudness in dB). The next line's start ends it.
 PLACES = {
     "earth": [("melt", "acasta", "lava", -31), ("kelvin", "sky", "lava", -33), ("sky", "trick", "wind", -35), ("dust", "same", "hum", -41), ("iron", "lump", "wind", -33), ("mud", "landed", "deep", -30), ("num", "lights", "space", -35), ("lights", "turn", "space", -37)],
     "moon": [("look", "dark", "crickets", -41), ("rock", "pure", "radio", -44), ("birth", "ocean", "space", -34), ("ocean", "crust", "lava", -30), ("crust", "hit", "lava", -33), ("hit", "when", "space", -36), ("end", "turn", "space", -37)],
     "lucy": [("found", "name", "wind", -35), ("name", "forty", "crickets", -38), ("lived", "pencil", "birds", -34), ("ask", "chimp", "wind", -37), ("prints", "arm", "wind", -33), ("climb", "both", "birds", -35), ("both", "often", "crickets", -41), ("often", "turn", "wind", -38)],
+    "persepolis": [("step", "hill", "wind", -36), ("step", "hill", "court", -38), ("hill", "chose", "wind", -30), ("chose", "gold", "chisel", -33), ("king", "hall", "deep", -38), ("hall", "stairs", "court", -42), ("stairs", "clay", "wind", -37), ("stairs", "women", "court", -37), ("clay", "work", "wind", -35), ("fire", "roof", "fire", -22), ("roof", "enter", "wind", -30), ("enter", None, "birds", -31)],
 }
 # Single events: (line, seconds after it starts, sound, loudness in dB). "end" counts from the end of the line.
 EVENTS = {
     "earth": [("sky", "end-2.0", "fall", -17), ("same", 0, "pen", -42), ("line", .4, "pen", -43), ("five", 1.6, "pen", -42), ("landed", .3, "bell", -28), ("num", 0, "bell", -26)],
     "moon": [("guess", -.55, "beep", -37), ("guess", "end+.35", "beep", -37), ("theia", "end-.55", "boom", -13), ("hit", .8, "boom", -18), ("hit", 1.9, "boom", -21), ("fill", .2, "boom", -23), ("float", "end+.1", "bell", -27), ("when", 0, "pen", -43), ("dates", .6, "pen", -43)],
     "lucy": [("found", -.4, "bell", -30), ("pencil", .1, "pen", -42), ("rest", .1, "pen", -42), ("chimp", 1.2, "pen", -43), ("human", .8, "pen", -43), ("hers", 1.0, "pen", -43), ("hers", "end+.1", "bell", -27), ("between", 0, "pen", -43), ("first", 0, "bell", -28)],
+    "persepolis": [("gold", .1, "bell", -30), ("work", .1, "pen", -42), ("work", 2.0, "pen", -43), ("work", 3.2, "pen", -43), ("mother", 0, "pen", -43), ("fire", "end-1.0", "boom", -19), ("roof", -.9, "fall", -18), ("eyes", -.6, "bell", -31)],
 }
 
 
@@ -123,9 +135,24 @@ def music(story, n, full, rng):
             bows[s:s + len(a)] += a
         at, i = at + step, i + 1
     keys, bows = keys[:n], bows[:n]
+    if story in TUNES:  # the harps and the pipe take the place of the piano
+        keys = tunes(story, n)
     bows = bows / rms(bows) * (full ** 1.3)[:, None]
     dry = keys / rms(keys) * (.55 + .45 * full)[:, None] + bows * .9
     return dry * .62 + room(dry, rng) * .6
+
+
+def tunes(story, n):
+    line = {x["id"]: x["start"] for x in json.loads((ROOT / f"public/stories/{story}/words.json").read_text())["lines"]}
+    out = np.zeros((n, 2))
+    for at, after, piece, a, b, loud in TUNES[story]:
+        x, rate = sf.read(Path(sys.argv[4]) / f"{piece}.wav")
+        x = resample_poly(x[int(a * rate):int(b * rate)], 160, 147, axis=0)  # 44100 to 48000
+        edge = np.minimum(1, np.minimum(np.arange(len(x)) / (1.2 * SR), np.arange(len(x))[::-1] / (4 * SR)))
+        s = int(max(0, line[at] + after) * SR)
+        x = (x * edge[:, None] * loud)[:n - s]
+        out[s:s + len(x)] += x
+    return out
 
 
 def place(kind, n, rng):
@@ -158,6 +185,26 @@ def place(kind, n, rng):
             trill = (np.sin(2 * np.pi * 27 * t + pan) > -.1) * (((t * rate + pan * 5) % 1) < .55)
             trill = low(trill.astype(float), 90) * (.4 + .6 * drift(n, rng, 5))
             out += (np.sin(2 * np.pi * f * t) * trill)[:, None] * [1 - pan, pan]
+    elif kind == "court":  # people a little way off: the murmur from the walk, looped
+        x = sf.read(Path(sys.argv[4]) / "court-murmur.wav")[0]
+        out = band(np.resize(x, (n, 2)), 150, 2600)
+    elif kind == "chisel":  # iron on stone, near and far
+        out = place("wind", n, rng) * .25
+        ring = np.arange(int(SR * .18)) / SR
+        for pan, beat, loud, f in [(.3, .62, 1, 2900), (.75, .81, .5, 3400), (.55, 1.13, .3, 2300)]:
+            at = rng.random() * beat
+            while at < n / SR - .3:
+                tap = (np.sin(2 * np.pi * f * ring) * np.exp(-ring * 55) + .8 * rng.normal(size=len(ring)) * np.exp(-ring * 160)) * loud * rng.uniform(.5, 1) * 6
+                s = int(at * SR)
+                out[s:s + len(tap)] += tap[:, None] * [1 - pan, pan]
+                at += beat * rng.uniform(.92, 1.08) * (1 if rng.random() > .12 else 3)
+        out = out + room(out, rng, 1.6) * .5
+    elif kind == "fire":  # a roar that breathes, and wood that cracks
+        out = low(noise, 160) * 4 * (.6 + .7 * drift(n, rng, .8))[:, None] + band(noise, 250, 1400) * (.25 + .5 * drift(n, rng, .5))[:, None]
+        for _ in range(int(n / SR * 16)):
+            d = int(SR * rng.uniform(.004, .03))
+            s, pan = rng.integers(0, max(1, n - d)), rng.random()
+            out[s:s + d] += (rng.normal(size=d) * np.exp(-np.linspace(0, 6, d)) * rng.uniform(.3, 1) ** 3 * 9)[:, None] * [1 - pan, pan]
     elif kind == "birds":
         out = place("wind", n, rng) * .8
         for _ in range(max(2, int(n / SR * .8))):
@@ -229,7 +276,7 @@ def main():
     bed = music(story, n, full, rng)
     mix += bed / rms(bed) * db(-29 - 6.5 * busy)[:, None]
     for first, last, kind, loud in PLACES[story]:
-        a, b = max(0, line[first]["start"] - 1.3), line[last]["start"] + .2
+        a, b = max(0, line[first]["start"] - 1.3), (line[last]["start"] + .2 if last else words["duration"])
         s, m = int(a * SR), int((b - a) * SR)
         edge = np.minimum(1, np.minimum(np.arange(m) / (1.3 * SR), np.arange(m)[::-1] / (1.3 * SR)))
         m = min(m, n - s)

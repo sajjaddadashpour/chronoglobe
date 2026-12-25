@@ -21,8 +21,10 @@ main{max-width:1240px;margin:0 auto}
 .start{position:absolute;inset:0;border:0;background:none;cursor:pointer;display:grid;place-items:end center;padding:0 0 7%}
 .start span{background:var(--ink);color:var(--paper);border-radius:99px;padding:12px 26px 13px;font-size:21px;box-shadow:0 3px 14px #0004}
 .start:hover span{background:var(--red)}
+.start[hidden]{display:none}.enter{text-decoration:none}.enter span{background:var(--red);font-size:24px;padding:14px 32px 15px;animation:rise .9s ease-out both}.enter:hover span{background:var(--ink)}@keyframes rise{from{opacity:0;transform:translateY(14px)}}@media(prefers-reduced-motion:reduce){.enter span{animation:none}}
 .bar{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:10px auto 0}
 .bar button,.try button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 15px 7px;cursor:pointer;min-height:40px;font-size:17px}
+.bar .jump{color:var(--red);text-decoration:none;border:1px solid var(--red);border-radius:99px;padding:6px 15px 7px;min-height:40px;font-size:17px;display:inline-flex;align-items:center}.bar .jump:hover{background:var(--red);color:var(--paper)}
 .bar button:hover,.try button:hover{border-color:var(--ink)}
 .bar .play{background:var(--ink);color:var(--paper);min-width:86px}
 .bar button[aria-pressed=false]{color:var(--soft);text-decoration:line-through}

@@ -470,5 +470,167 @@
     "pause": 0.2
    }
   ]
+ },
+ "persepolis": {
+  "lead": 2.6,
+  "tail": 6.5,
+  "lines": [
+   {
+    "id": "step",
+    "text": "These steps are only 10 centimeters high.",
+    "pause": 1.2,
+    "say": "These steps are only ten centimeters high."
+   },
+   {
+    "id": "robe",
+    "text": "Low enough for a crowd to climb slowly, in long robes.",
+    "pause": 1.5
+   },
+   {
+    "id": "up",
+    "text": "There are 111 of them. And at the top, stood Persepolis.",
+    "pause": 2.4,
+    "say": "There are one hundred and eleven of them. And at the top, stood Persepolis."
+   },
+   {
+    "id": "hill",
+    "text": "About 2,500 years ago, this was a bare hillside, in what is now Iran.",
+    "pause": 1.2,
+    "say": "About two thousand five hundred years ago, this was a bare hillside, in what is now Iran."
+   },
+   {
+    "id": "chose",
+    "text": "Then Darius, king of the Persian Empire, chose it for a palace.",
+    "pause": 1.9
+   },
+   {
+    "id": "gold",
+    "text": "In the corners of his great hall, he buried his own words, on tablets of gold and silver.",
+    "pause": 1.5
+   },
+   {
+    "id": "king",
+    "text": "“This is the kingdom that I hold.”",
+    "pause": 0.55,
+    "take": "voice-hall.mp3",
+    "span": [
+     4.25,
+     7.5
+    ]
+   },
+   {
+    "id": "kush",
+    "text": "“From the Scythians beyond Sogdia, to Kush.”",
+    "pause": 0.45,
+    "take": "voice-hall.mp3",
+    "span": [
+     7.98,
+     13.44
+    ]
+   },
+   {
+    "id": "sind",
+    "text": "“From Sind, to Sardis.”",
+    "pause": 1.5,
+    "take": "voice-hall.mp3",
+    "span": [
+     13.82,
+     17.8
+    ]
+   },
+   {
+    "id": "wide",
+    "text": "From Central Asia to Africa. From the Indus to the Aegean Sea.",
+    "pause": 1.9
+   },
+   {
+    "id": "hall",
+    "text": "The hall above those words held 36 columns, each about 19 meters tall.",
+    "pause": 1.8,
+    "say": "The hall above those words held thirty-six columns, each about nineteen meters tall."
+   },
+   {
+    "id": "son",
+    "text": "Darius began it. His son Xerxes finished it.",
+    "pause": 1.9
+   },
+   {
+    "id": "stairs",
+    "text": "And on the stairs outside, the empire was carved in stone. Not as a map. As people.",
+    "pause": 1.97
+   },
+   {
+    "id": "groups",
+    "text": "Twenty-three groups, from across the empire. Each one in its own clothes.",
+    "pause": 1.4
+   },
+   {
+    "id": "gifts",
+    "text": "They bring bowls, and folded cloth. Camels. Humped bulls. A chariot.",
+    "pause": 1.7
+   },
+   {
+    "id": "hand",
+    "text": "And someone takes the first one by the hand.",
+    "pause": 2.0
+   },
+   {
+    "id": "why",
+    "text": "Was it a festival for the new year? Many have thought so. Others see no proof. It's still argued.",
+    "pause": 2.0
+   },
+   {
+    "id": "women",
+    "text": "But look for a woman in these carvings, and you won't find one.",
+    "pause": 2.2
+   },
+   {
+    "id": "clay",
+    "text": "Then, in 1933, archaeologists found thousands of small clay tablets here.",
+    "pause": 1.2,
+    "say": "Then, in nineteen thirty-three, archaeologists found thousands of small clay tablets here."
+   },
+   {
+    "id": "food",
+    "text": "They weren't about kings. They were about food. Who was given grain, and who was given wine.",
+    "pause": 1.6
+   },
+   {
+    "id": "work",
+    "text": "And there the women are. Working beside the men. Some of them, leading the team.",
+    "pause": 1.4
+   },
+   {
+    "id": "mother",
+    "text": "And new mothers were given extra food.",
+    "pause": 2.4
+   },
+   {
+    "id": "fire",
+    "text": "In 330 BCE, Alexander's army took Persepolis. They looted it. And it burned.",
+    "pause": 1.8,
+    "say": "In three thirty, B C E, Alexander's army took Persepolis. They looted it. And it burned."
+   },
+   {
+    "id": "roof",
+    "text": "The great roofs fell. The brick walls crumbled. But the stone stayed.",
+    "pause": 1.7
+   },
+   {
+    "id": "soil",
+    "text": "And on the eastern side, the soil covered the stairs, and kept them. For more than two thousand years.",
+    "pause": 2.3
+   },
+   {
+    "id": "eyes",
+    "text": "So you can still see their faces.",
+    "pause": 2.0
+   },
+   {
+    "id": "enter",
+    "text": "And now, you can go in. The road starts here, in the garden, below the great stairway.",
+    "pause": 1.0
+   }
+  ]
  }
 }
