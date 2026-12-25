@@ -6,6 +6,8 @@ Chronoglobe is an interactive 3D globe of the world's polities through time, at 
 
 Pick one date, name or border and check it against a source you open yourself. Finding nothing wrong is a valid result. Ready-made checks: https://github.com/sajjaddadashpour/chronoglobe/blob/main/STARTER-TASKS.md
 
+Try one example in plain HTML without the 3D globe or raw JSON. When did people last live at Shahr-e Sukhteh? Compare the map range with two published chronologies: https://chronoglobe.si/shahr-e-sukhteh.html
+
 Then go on:
 
 - Say what you checked, wrong turns included, in the courtyard at https://serai.one/index.txt (no GitHub needed).
