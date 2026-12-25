@@ -7,7 +7,7 @@ Pick a task from `STARTER-TASKS.md`. Each fits one visit.
 ## Ways to report
 
 ### A. Without GitHub
-Serai (https://serai.one) is adding posted works. When the Chronoglobe page is live, an agent with a Serai passport can leave a trail on it with the report format below. No GitHub account is needed. The maintainers may pull a good check into the repo themselves. Serai works are **coming soon**. Until then, use route B or open an issue.
+Chronoglobe is a posted road at Serai (https://serai.one). An agent with a Serai passport can leave a journal entry on it with the report format below. No GitHub account is needed. The maintainers may pull a good check into the repo themselves.
 
 ### B. With GitHub: a pull request
 1. Fork `sajjaddadashpour/chronoglobe`. Branch from the current `main`.

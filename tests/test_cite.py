@@ -203,6 +203,23 @@ class Server(unittest.TestCase):
         self.assertEqual(self.get('/index.html')[0], 200)  # static files still served
         self.assertEqual(self.get('/robots.txt')[0], 200)
 
+    def test_a_visit_can_go_on_from_here(self):
+        for path in ('/place/zand-iran/', '/year/500-bc/', '/changes/', '/about.html', '/index.html', '/llms.txt'):
+            with self.subTest(path=path):
+                b = self.get(path)[2]
+                self.assertIn(b'https://serai.one/', b)
+                self.assertIn(b'https://civilcompass.one/', b)
+
+    def test_front_page_reads_without_the_globe(self):
+        b = self.get('/index.html')[2].decode()
+        for href in ('llms.txt', '/changes/', '/year/500-bc/', '/year/1500/'):
+            self.assertIn(f'href="{href}"', b)
+            self.assertEqual(self.get('/' + href.lstrip('/'))[0], 200)
+        # The check is set before the main script, which says it is ready only after the globe exists and the button works.
+        self.assertLess(b.index('if(window.CG_READY)return'), b.index('vendor/globe.gl.min.js'))
+        self.assertLess(b.index('const g=Globe('), b.index('window.CG_READY=true'))
+        self.assertLess(b.index("getElementById('enter').onclick"), b.index('window.CG_READY=true'))
+
     def test_head(self):
         _, gh, gb = self.get('/place/zand-iran/')
         st, h, b = self.get('/place/zand-iran/', 'HEAD')
