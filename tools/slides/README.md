@@ -9,6 +9,8 @@ The historical-basemaps years are the base and are never rewritten. A new year i
 
 The coast and every border that was not cut stay as the basemap drew them. Each new feature stores a Wikipedia `SOURCE`. The build refuses to write if two polities overlap by more than a sliver, if a new ring is wound so it would paint the ocean, or if a new polygon contains an open-ocean point.
 
+`latin_america.py` runs last. It gives 1849 and 1857 the independent states that 1840 has, cuts Mexico from Central America, and puts Marajó with Brazil. It needs no geometry library, so it also runs on its own: `python3 tools/slides/latin_america.py`.
+
 A fresh run is safe on maps this script already wrote: the same claims produce the same borders. `public/data/detail/slides_base/` is a local cache of the pre-slide files and is gitignored.
 
 Polities and their rulers live in `data/polities.json` (see `registry.py` and `tools/india/spec.py`). Rebuild cards with `python3 tools/build_rulers.py` and `python3 tools/build_media.py`, then `python3 tools/search/build.py`.
