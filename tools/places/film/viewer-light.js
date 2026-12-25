@@ -16,6 +16,14 @@ export async function applyLight(THREE, scene, film, light, load, { size = 'full
         if (g.store === 'light') {
           t.channel = o.geometry.attributes.uv1 ? 1 : 0;
           m = surface?.(old.name.replace(/^~/, ''), old) ?? new THREE.MeshBasicMaterial({ color: old.color });
+          const own = m.onBeforeCompile;
+          m.onBeforeCompile = (s, r) => {       // the picture holds the square root of the light, so that dark rooms keep their detail
+            own.call(m, s, r);
+            const at = 'vec4 lightMapTexel = texture2D( lightMap, vLightMapUv );';
+            s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps);     // for lit materials
+            if (!s.fragmentShader.includes(at)) throw new Error('three.js changed how it reads stored light; update viewer-light.js');
+            s.fragmentShader = s.fragmentShader.replace(at, at + ' lightMapTexel.rgb *= lightMapTexel.rgb;');
+          };
           m.lightMap = t; m.lightMapIntensity = g.top[light] * Math.PI;      // three divides stored light by pi, Blender already has
         } else m = new THREE.MeshBasicMaterial({ map: t, toneMapped: false });
         if (o.material !== old) o.material.dispose();

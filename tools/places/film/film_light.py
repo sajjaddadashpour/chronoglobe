@@ -18,15 +18,17 @@ import random
 import sys
 import time
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import surfaces  # noqa: E402
 from bake_part import charts  # noqa: E402
 from denoise import denoise  # noqa: E402
-from images import fit, read, save, write  # noqa: E402
+from images import fit, reached, read, save, spread, write  # noqa: E402
 
 A = argparse.ArgumentParser()
 A.add_argument('job'); A.add_argument('--only', default=''); A.add_argument('--samples', type=int, default=0); A.add_argument('--layout', action='store_true')
@@ -98,7 +100,102 @@ for o in meshes:
             new[k]['was'], new[k]['colour'] = k or 'none', colour
         s.material = new[k]
 
+# small flames: each becomes a lamp and its own shape goes, so that it does not shade itself (from the Amarna work)
+if J.get('lamps'):
+    q = J['lamps']
+    flames = [o for o in meshes if fits(o.name, q['objects'])]
+    for i, o in enumerate(flames):
+        v = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get('co', v)
+        lamp = bpy.data.objects.new(f'lamp{i}', bpy.data.lights.new(f'lamp{i}', 'POINT')); S.collection.objects.link(lamp)
+        lamp.location = v.reshape(-1, 3).mean(0).tolist()
+        lamp.data.energy, lamp.data.color, lamp.data.shadow_soft_size = q['power'], q['colour'], q.get('radius', .03)
+    meshes = [o for o in meshes if o not in flames]
+    bpy.data.batch_remove(flames)
+    say(len(flames), 'lamps')
+
+
+WAYS = [Vector((math.cos(a) * math.sqrt(1 - z * z), math.sin(a) * math.sqrt(1 - z * z), z)) for z, a in ((.95, 0), (.6, .4), (.6, 2.5), (.6, 4.6), (.25, 1.4), (.25, 3.5), (.25, 5.6))]
+
+
+def shut_in(tree, p, turn):
+    """From this spot, does all but one way out meet the back of a face first?"""
+    free = 0
+    for w in WAYS:
+        way = turn @ w
+        _, m, _, _ = tree.ray_cast(p, way)
+        if m is None or way.dot(m) <= 0:
+            free += 1
+            if free > 1:
+                return False
+    return True
+
+
+def buried(o, tree):
+    """Faces inside other solid parts, which nobody can see. One spot that looks out is enough to keep a face."""
+    me, gone = o.data, []
+    for f in me.polygons:
+        n, c = f.normal, f.center
+        turn = n.to_track_quat('Z', 'Y')
+        if not shut_in(tree, c + n * .004, turn):
+            continue
+        vs = [me.vertices[i].co for i in f.vertices]
+        vs += [(p + q) / 2 for p, q in zip(vs, vs[1:] + vs[:1])]       # a strip can show between two hidden corners
+        if all(shut_in(tree, c.lerp(v, k) + n * .004, turn) for v in vs for k in ((.99, .93, .5) if f.area > .05 else (.95, .6))):
+            gone.append(f.index)
+    return gone
+
+
+def solid(near):
+    """All shapes near the lit ones as one body for rays."""
+    v, f, base = [], [], 0
+    for o in near:
+        n = len(o.data.vertices)
+        co = np.empty(n * 3, np.float32); o.data.vertices.foreach_get('co', co)
+        v += co.reshape(-1, 3).tolist()
+        f += [[i + base for i in p.vertices] for p in o.data.polygons]
+        base += n
+    return BVHTree.FromPolygons(v, f)
+
+
+def unroll(o, name):
+    """A picture place for an upright round shaft: one sheet, in metres."""
+    me = o.data
+    co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
+    mid = (co.min(0) + co.max(0)) / 2
+    ang, r = np.arctan2(co[:, 1] - mid[1], co[:, 0] - mid[0]), float(np.hypot(co[:, 0] - mid[0], co[:, 1] - mid[1]).max())
+    if not me.uv_layers:       # the model's own places come first, the light's second
+        me.uv_layers.new(name='UVMap')
+    layer = me.uv_layers.new(name=name)
+    for f in me.polygons:
+        a0 = ang[f.vertices[0]]
+        for l, v in zip(f.loop_indices, f.vertices):
+            layer.data[l].uv = (r * (a0 + (ang[v] - a0 + math.pi) % (2 * math.pi) - math.pi), co[v, 2])
+
+
 # groups: one mesh and one picture each
+bpy.context.view_layer.update()
+lit_ones = [o for o in meshes if any(fits(o.name, g['objects']) and g.get('store') == 'light' for g in J['groups'])]
+if lit_ones and not J.get('keep_buried'):
+    lo, hi = (np.array([[f(c[i] for c in o.bound_box) for i in range(3)] for o in lit_ones]) for f in (min, max))
+    lo, hi = lo.min(0) - 1, hi.max(0) + 1
+    tree = solid([o for o in meshes if all(min(c[i] for c in o.bound_box) < hi[i] and max(c[i] for c in o.bound_box) > lo[i] for i in range(3))])
+    lost = {o: buried(o, tree) for o in lit_ones}
+    for o, gone in lost.items():
+        if gone:
+            b = bmesh.new(); b.from_mesh(o.data); b.faces.ensure_lookup_table()
+            bmesh.ops.delete(b, geom=[b.faces[i] for i in gone], context='FACES'); b.to_mesh(o.data); b.free()
+    say('removed', sum(map(len, lost.values())), 'buried faces', round(time.time() - START), 's')
+    meshes = [o for o in meshes if len(o.data.polygons)]
+# flat neighbours become one face, so that the light runs on across a wall without a seam (from the Amarna work)
+if J.get('join') or J.get('trim'):      # "trim" is the older word for it; hidden faces are removed further down in any case
+    joined = 0
+    for o in meshes:
+        if len(o.data.polygons) < 3000 and any(fits(o.name, g['objects']) for g in J['groups']):
+            b = bmesh.new(); b.from_mesh(o.data); before = len(b.faces)
+            bmesh.ops.remove_doubles(b, verts=b.verts[:], dist=.0005)
+            bmesh.ops.dissolve_limit(b, angle_limit=math.radians(.5), verts=b.verts[:], edges=b.edges[:], delimit={'MATERIAL', 'UV', 'NORMAL'})
+            joined += before - len(b.faces); b.to_mesh(o.data); b.free()
+    say('joined', joined, 'flat neighbours')
 targets = []
 for g in J['groups']:
     mine = [o for o in meshes if fits(o.name, g['objects'])]
@@ -111,6 +208,9 @@ for g in J['groups']:
             o.data.attributes.new(name, 'FLOAT', 'POINT').data.foreach_set('value', np.full(len(o.data.vertices), value, np.float32))
     for o in bpy.data.objects:
         o.select_set(o in mine)
+    if g.get('unwrap') == 'round':
+        for o in mine:
+            unroll(o, 'film')
     count, o = len(mine), mine[0]
     bpy.context.view_layer.objects.active = o
     if count > 1:
@@ -118,21 +218,26 @@ for g in J['groups']:
     o.name = g['name']
     faces = len(o.data.polygons)
     how = g.get('unwrap') or ('chunks' if faces > 20000 and g.get('store', 'film') == 'film' else 'flat')
-    old = next((u.name for u in o.data.uv_layers if u.active_render), None)
+    old = next((u.name for u in o.data.uv_layers if u.active_render and u.name != 'film'), None)
     if how == 'chunks':       # carved shapes: weld the split corners, then cut into a few large pieces
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
         bpy.ops.mesh.remove_doubles(threshold=.0004); bpy.ops.object.mode_set(mode='OBJECT')
+    if how == 'own' and not old:
+        raise SystemExit(f"group {g['name']} has no picture places of its own; choose another unwrap")
     if g.get('store') == 'light' and not old:       # the light always sits in the second set of picture places
         old = o.data.uv_layers.new(name='UVMap').name
-    o.data.uv_layers.new(name='film')
+    if how != 'round':
+        o.data.uv_layers.new(name='film')
     o.data.uv_layers.active = o.data.uv_layers['film']
+    if how == 'own':       # people and carvings that bring places of their own, without overlaps: the light uses the same (from the Teotihuacan work)
+        spots = np.empty(len(o.data.loops) * 2, np.float32); o.data.uv_layers[old].data.foreach_get('uv', spots); o.data.uv_layers['film'].data.foreach_set('uv', spots)
     if how == 'chunks':
         if charts(o, 'film') > 600:       # many small separate parts, such as carved leaves: large pieces do not exist
             how = 'flat'
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
     if how == 'flat':
         bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.0008, area_weight=0)
-    else:
+    elif how != 'own':
         bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale()
         bpy.ops.uv.pack_islands(margin=.0012, rotate=True, scale=True)
     bpy.ops.object.mode_set(mode='OBJECT')
@@ -175,12 +280,13 @@ for p, q in ((tc, mp), (mp, en), (en, bg), (bg, wo)):
 L = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); S.collection.objects.link(L); L.data.angle = math.radians(.55)
 C = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); S.collection.objects.link(C); S.camera = C
 S.render.engine = 'CYCLES'
-pr = bpy.context.preferences.addons['cycles'].preferences
-pr.compute_device_type = J.get('device', 'CUDA'); pr.get_devices()
-for dv in pr.devices:
-    dv.use = dv.type == pr.compute_device_type
+if J.get('device') != 'CPU':
+    pr = bpy.context.preferences.addons['cycles'].preferences
+    pr.compute_device_type = J.get('device', 'CUDA'); pr.get_devices()
+    for dv in pr.devices:
+        dv.use = dv.type == pr.compute_device_type
 y = S.cycles
-y.device = 'GPU'; y.adaptive_threshold = .012; y.use_denoising = True; y.max_bounces = 6; y.diffuse_bounces = 4; y.glossy_bounces = 2; y.sample_clamp_indirect = 8
+y.device = 'CPU' if J.get('device') == 'CPU' else 'GPU'; y.adaptive_threshold = .012; y.use_denoising = True; y.max_bounces = 6; y.diffuse_bounces = 4; y.glossy_bounces = 2; y.sample_clamp_indirect = 8
 S.render.use_persistent_data = True
 V = S.view_settings
 V.view_transform = 'AgX'; V.look = 'AgX - Medium High Contrast'; V.use_white_balance = True
@@ -225,7 +331,7 @@ for light, q in J['lights'].items():
             x.select_set(x is o)
         bpy.context.view_layer.objects.active = o
         store = g.get('store', 'film')
-        y.samples = O.samples or g.get('samples') or J.get('samples', 64) * (4 if store == 'light' else 1)
+        y.samples = O.samples or g.get('samples') or J.get('samples', 64) * (8 if store == 'light' else 1)
         if store == 'light':
             bumps = [(n.inputs['Strength'], n.inputs['Strength'].default_value) for m in mats for n in m.node_tree.nodes if n.type == 'BUMP']
             for s, _ in bumps:
@@ -239,11 +345,15 @@ for light, q in J['lights'].items():
         if (px.reshape(-1, 4)[:, :3].sum(1) > 0).mean() < .05:      # seen once on the gate: a bake that ends in seconds, nearly empty
             raise SystemExit(f'EMPTY {key}: run it again with --only {key}')
         if store == 'light':
-            px = denoise(px.reshape(size, size, 4), size, os.path.join(OUT, 'raw')).ravel()
+            px = px.reshape(size, size, 4)
+            good = reached(px[:, :, :3], px[:, :, 3] > 0)
+            say(key, f'{(px[:, :, 3] > 0).mean():.0%} covered, {good.mean():.0%} reached by light')
+            px[:, :, :3] = spread(px[:, :, :3], good); px[:, :, 3] = 1       # no black between the pieces, or the denoiser smears it inwards
+            px = denoise(px, size, os.path.join(OUT, 'raw')).ravel()
             # light over its brightest useful value, in sRGB steps; the viewer multiplies it back
             q3 = np.clip(px.reshape(size, size, 4)[::-1, :, :3], 0, None)
             top = float(np.percentile(q3.max(2)[q3.max(2) > 0], 99.5))
-            q3 = np.clip(q3 / top, 0, 1)
+            q3 = np.sqrt(np.clip(q3 / top, 0, 1))      # the root keeps many steps for dark rooms; the viewer squares it
             q3 = np.where(q3 <= .0031308, q3 * 12.92, 1.055 * q3 ** (1 / 2.4) - .055).astype(np.float32)
             write(q3, path)
             tops[key] = round(top, 4)

@@ -69,6 +69,26 @@ def box_quads(lo, hi, weight, skip=''):
     return [(c, weight) for k, c in F.items() if k not in skip.split()]
 
 
+def covered(pt, c, d, U, W, cell):
+    """Faces that would lie under another face of the same piece once the piece is laid flat."""
+    x, y, z = (np.einsum('ijk,ik->ij', pt, A) for A in (U, W, d))
+    x, y = x / cell, y / cell
+    keys, faces = [], []
+    side = int(max(np.ptp(x), np.ptp(y))) + 4
+    x, y = x - x.min(), y - y.min()
+    for k in range(len(pt)):
+        X, Y = np.meshgrid(np.arange(int(x[k].min()), int(x[k].max()) + 1) + .5, np.arange(int(y[k].min()), int(y[k].max()) + 1) + .5)
+        e = [(x[k, (i + 1) % 3] - x[k, i]) * (Y - y[k, i]) - (y[k, (i + 1) % 3] - y[k, i]) * (X - x[k, i]) for i in range(3)]
+        on = (np.minimum(np.minimum(e[0], e[1]), e[2]) > 1e-6) | (np.maximum(np.maximum(e[0], e[1]), e[2]) < -1e-6)
+        q = Y[on].astype(np.int64) * side + X[on].astype(np.int64)
+        keys.append(q + int(c[k]) * side * side); faces.append(np.full(len(q), k))
+    keys, faces = np.concatenate(keys), np.concatenate(faces)
+    order = np.lexsort((-z.mean(1)[faces], keys))        # the outermost face keeps the place
+    keys, faces = keys[order], faces[order]
+    under = np.zeros(len(pt), bool); under[faces[1:][keys[1:] == keys[:-1]]] = True
+    return under
+
+
 def charts(o, layer=None):
     """Cut the shape into a few large pieces by the way its smoothed surface faces, so the picture is not wasted on crumbs."""
     m = o.data
@@ -124,21 +144,41 @@ def charts(o, layer=None):
         lab = np.where(small & (w.max(1) > 0), new, lab)
         if _ > 30:
             break
-    c = parts()
-    ids, c = np.unique(c, return_inverse=True)
-    d = D[lab]
-    up = np.where(np.abs(d[:, 2:3]) > .9, [[1., 0, 0]], [[0, 0, 1.]])
-    U = np.cross(up, d); W = np.cross(d, U)
+    # a deep fold would land on top of its own piece: such faces are lifted out, turned the way they really face, and laid down apart
     pt = v[f]
+    true = np.cross(pt[:, 1] - pt[:, 0], pt[:, 2] - pt[:, 0]).astype(np.float64)
+    area = np.linalg.norm(true, axis=1, keepdims=True); true /= np.maximum(area, 1e-12)
+    cell, c, left, start = math.sqrt(area.sum() / 2) / 2500, np.zeros(k, np.int64), np.arange(k), 0
+    for turn in range(8):
+        if turn:
+            lab[left] = (true[left] @ D.T).argmax(1)
+        inside = np.zeros(k, bool); inside[left] = True
+        keep = p, q
+        on = inside[p] & inside[q]; p, q = p[on], q[on]
+        c[left] = np.unique(parts()[left], return_inverse=True)[1] + start
+        p, q = keep
+        d = D[lab]
+        up = np.where(np.abs(d[:, 2:3]) > .9, [[1., 0, 0]], [[0, 0, 1.]])
+        U = np.cross(up, d); W = np.cross(d, U)
+        away = np.einsum('ij,ij->i', true, d)[left] < .08
+        under = left[away | covered(pt[left], c[left] - start, d[left], U[left], W[left], cell)]
+        start = int(c.max()) + 1
+        if not turn:
+            large = start
+        print('folds', len(under), flush=True)
+        if not len(under):
+            break
+        left = under
+    ids, c = np.unique(c, return_inverse=True)
     uv = np.stack([np.einsum('ijk,ik->ij', pt, U), np.einsum('ijk,ik->ij', pt, W)], -1)
     uv[..., 0] += (c * 12.)[:, None]
     l = m.uv_layers[layer] if layer else m.uv_layers.new(name='uv') if not m.uv_layers else m.uv_layers[0]
     l.data.foreach_set('uv', uv.astype(np.float32).ravel())
-    print('pieces', len(ids), flush=True)
-    return len(ids)
+    print('pieces', len(ids), 'of which', large, 'large', flush=True)
+    return large
 
 
-def run(env, out, lights, samples, big=4096, mid=2048):
+def run(env, out, lights, samples, big=4096, mid=2048, surface=False):
     G = env
     S, raw, STONE = G['S'], G['raw'], G['STONE']
     yf, JT, JD, PED, DH, H0, o_, top = (G[k] for k in ('yf', 'JT', 'JD', 'PED', 'DH', 'H0', 'o_', 'top'))
@@ -215,7 +255,8 @@ def run(env, out, lights, samples, big=4096, mid=2048):
         near_ += box_quads((-1.9, lo_, 0), (0, hi_, H0), .8, away) + box_quads((-1.9, lo_, H0), (0, hi_, H0 + 1.75), .5, away)
         lo_, hi_ = sorted((s * yf, s * (yf + JT + .3)))
         near_ += box_quads((-1.2, lo_, H0 + 1.75), (0, hi_, H0 + 3.52), .4, away)
-    near_ += [([(1.5, -7, 0), (9.6, -7, 0), (9.6, 7, 0), (1.5, 7, 0)], .8), ([(-JD, -yf + .3, 0), (1.5, -yf + .3, 0), (1.5, yf - .3, 0), (-JD, yf - .3, 0)], .8)]
+    if not surface:       # the pavement; a walk has its own
+        near_ += [([(1.5, -7, 0), (9.6, -7, 0), (9.6, 7, 0), (1.5, 7, 0)], .8), ([(-JD, -yf + .3, 0), (1.5, -yf + .3, 0), (1.5, yf - .3, 0), (-JD, yf - .3, 0)], .8)]
     prof = [p for i, p in enumerate(G['prof']) if i < 5 or i % 5 == 0 or i > 30]
     yc = yf + JT + .3
     for p, q in zip(prof, prof[1:]):
@@ -240,7 +281,8 @@ def run(env, out, lights, samples, big=4096, mid=2048):
     far_ += [([(hx, -12.4, 0), (-JD, -12.4, 0), (-JD, 12.4, 0), (hx, 12.4, 0)], .3), ([(hx, -12.4, 0), (hx, -yf, 0), (hx, -yf, 16.3), (hx, -12.4, 16.3)][::1], .25), ([(hx, yf, 0), (hx, 12.4, 0), (hx, 12.4, 16.3), (hx, yf, 16.3)], .25),
              ([(hx, -yf, DH), (hx, yf, DH), (hx, yf, 16.3), (hx, -yf, 16.3)], .25)]
     targets.append((quads_object('door', near_, big, raw, baker('door', big)), rest, .12, .30))
-    targets.append((quads_object('walls', far_, mid, raw, baker('walls', mid)), rest, .25, .60))
+    if not surface:
+        targets.append((quads_object('walls', far_, mid, raw, baker('walls', mid)), rest, .25, .60))
     low = [t[0] for t in targets]
     for o in low:
         o.hide_render = True
@@ -252,6 +294,8 @@ def run(env, out, lights, samples, big=4096, mid=2048):
     b.use_pass_glossy = b.use_pass_transmission = False
     S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGB'
     layer = lambda o: o.data.uv_layers.active
+    if surface:
+        return store_surface(S, targets, out, samples)
     bpy.ops.object.select_all(action='DESELECT')
     if os.environ.get('LAYOUT'):
         for t in targets[:2]:
@@ -303,3 +347,65 @@ def run(env, out, lights, samples, big=4096, mid=2048):
         o.data.materials[0] = m
     bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'gate.glb'), use_selection=True, export_format='GLB', export_materials='EXPORT', export_normals=True, export_yup=True, export_animations=False)
     print('DONE bake', flush=True)
+
+
+def store_surface(S, targets, out, samples):
+    """<group>-colour.webp (stone colour, no light), <group>-normal.png (carving and grain, object space, in glTF axes: x, y up, z), model.glb and note.json."""
+    import time
+
+    from images import save, spread, write
+    import OpenImageIO as oiio
+    names = {'bullR': 'bull-north', 'bullL': 'bull-south', 'door': 'door'}
+    b, note = S.render.bake, {}
+    b.normal_space = 'OBJECT'; b.normal_r, b.normal_g, b.normal_b = 'POS_X', 'POS_Z', 'NEG_Y'
+    S.cycles.samples = samples
+    for o, src, ext, dist in targets:
+        t0 = time.time()
+        img = o.data.materials[0].node_tree.nodes.active.image
+        name, size = names.get(img.name, img.name), img.size[0]
+        for x in bpy.data.objects:
+            x.select_set(x in src or x is o)
+        o.hide_render = False
+        bpy.context.view_layer.objects.active = o
+        b.cage_extrusion = ext; b.max_ray_distance = dist + ext
+        for kind in ('colour', 'normal'):
+            if kind == 'colour':
+                bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, use_clear=True)
+            else:
+                bpy.ops.object.bake(type='NORMAL', use_clear=True)
+            px = np.empty(size * size * 4, np.float32); img.pixels.foreach_get(px)
+            a = px.reshape(size, size, 4)[::-1, :, :3]
+            good = a.sum(2) > .02
+            if good.mean() < .1:
+                raise SystemExit(f'EMPTY {name} {kind}')
+            a = spread(a, good)
+            if kind == 'colour':
+                a = np.clip(a, 0, 1)
+                a = np.where(a <= .0031308, a * 12.92, 1.055 * a ** (1 / 2.4) - .055).astype(np.float32)
+                write(a, os.path.join(out, name + '-colour.png'))
+                save(oiio.ImageBuf(os.path.join(out, name + '-colour.png')), os.path.join(out, name + '-colour.webp'), 92)
+            else:
+                n = a * 2 - 1
+                n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6)
+                write(n * .5 + .5, os.path.join(out, name + '-normal.png'))
+            print('BAKED', name, kind, f'{good.mean():.0%} filled', round(time.time() - t0), 's', flush=True)
+        o.hide_render = True
+        m = o.data
+        m.calc_loop_triangles()
+        uv = np.empty(len(m.loops) * 2, np.float32); m.uv_layers.active.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2)
+        t = np.empty(len(m.loop_triangles) * 3, np.int32); m.loop_triangles.foreach_get('loops', t); t = t.reshape(-1, 3)
+        q = np.empty(len(m.loop_triangles), np.float32); m.loop_triangles.foreach_get('area', q)
+        p, r = uv[t[:, 1]] - uv[t[:, 0]], uv[t[:, 2]] - uv[t[:, 0]]
+        w = np.abs(p[:, 0] * r[:, 1] - p[:, 1] * r[:, 0]) / 2
+        note[name] = dict(size=size, metres_per_pixel=round(float(np.sqrt(q.sum() / w.sum()) / size), 5), triangles=len(t), used=round(float(w.sum()), 3))
+    for x in bpy.data.objects:
+        x.select_set(False)
+    for o, *_ in targets:
+        n = o.data.materials[0].node_tree.nodes.active.image.name
+        n = names.get(n, n)
+        o.hide_render = False; o.select_set(True)
+        o.name = o.data.name = n
+        o.data.materials[0] = bpy.data.materials.new(n)
+    bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'model.glb'), use_selection=True, export_format='GLB', export_normals=True, export_yup=True, export_animations=False)
+    json.dump(note, open(os.path.join(out, 'note.json'), 'w'), indent=1)
+    print('DONE surface', note, flush=True)
