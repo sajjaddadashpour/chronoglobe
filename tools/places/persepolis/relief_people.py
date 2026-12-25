@@ -69,8 +69,8 @@ def held(end, kind):
         g = at('R')
         turn = np.array([np.cos(.42), np.sin(.42), 0])  # along the wall, for a figure that is half turned
         y = g + [0, 0, .02]
-        add(*P.rod(y - turn * .62, y + turn * .30, .013, .013), wood)
-        for q in (y - turn * .58, y + turn * .27):
+        add(*P.rod(y - turn * .62, y + turn * .23, .013, .013), wood)
+        for q in (y - turn * .58, y + turn * .20):
             low = q - [0, 0, .46]
             for e in (-.085, .085):
                 add(*P.rod(q, low + turn * e + [0, 0, .10], .004, .004), wood)
