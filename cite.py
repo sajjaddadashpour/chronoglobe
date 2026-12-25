@@ -338,7 +338,8 @@ def site_page(slug):
          f'<a href="/?{E(urllib.parse.urlencode({"year": s["start"], "site": title}))}">Open on the globe →</a></p>',
          '<p>One start and one end cannot say everything. '
          + ('Breaks and later people are listed below.' if SITE_PERIODS.get(s['qid'], {}).get('periods')
-            else 'We have not looked for breaks or later people at this site yet.') + '</p>']
+            else 'We have not looked for breaks or later people at this site yet.') + '</p>',
+         f'<p><a href="/at/{s["lat"]:.2f},{s["lng"]:.2f}/">What every map shows at this point →</a></p>']
     both_mounds = s['qid'] == 'Q192522' and s['end'] == -5600
     if both_mounds:
         b.append('<p><strong>Which mound?</strong> The map covers both. People lived on the East Mound from about 7100 to '
