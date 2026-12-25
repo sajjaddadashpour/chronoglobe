@@ -120,7 +120,17 @@ function lab(L){if(!L||!L.key)return '';const t=[L.basis,L.why].filter(Boolean).
 function labs(Ls){const seen=new Set();return Ls.filter(L=>L&&L.key&&!seen.has(L.key)&&seen.add(L.key)).map(lab).join(' ')}
 function labWhy(L){if(!L||!L.key)return '';const w=[L.why,L.basis?'Basis: '+L.basis+'.':''].filter(Boolean).join(' ');return w?`<div class="fine lblwhy">${esc(w)}</div>`:''}
 function siteLab(kind,val){const r=LBL&&LBL.site&&LBL.site[kind]&&LBL.site[kind][val];const d=r&&LBL.labels.find(x=>x.key===r.label);return d?{key:d.key,name:d.name,basis:r.basis,why:r.why}:null}
-const g=Globe({rendererConfig:{antialias:true,logarithmicDepthBuffer:true}})(document.getElementById('globe'))
+const MOBILE=matchMedia('(max-width:900px),(max-height:500px)').matches||matchMedia('(pointer:coarse)').matches;
+// Optional desktop quality request. The browser chooses the adapter.
+const highGraphics=!MOBILE && BOOTQ.get('graphics')==='high';
+function globeRatio(dpr,width,height,high){
+ const normal=Math.min(dpr,2);
+ if(!high)return normal;
+ // Only supersample when the extra pixels fit within a 4K frame.
+ const limit=Math.sqrt((3840*2160)/Math.max(1,width*height));
+ return Math.max(normal,Math.min(1.5,limit));
+}
+const g=Globe({rendererConfig:{antialias:true,logarithmicDepthBuffer:true,powerPreference:highGraphics?'high-performance':'default'}})(document.getElementById('globe'))
  .globeImageUrl('img/earth-blue-marble.jpg').bumpImageUrl('img/earth-topology.png').backgroundImageUrl('img/night-sky.jpg')
  .showAtmosphere(true).atmosphereColor('#7fb2ff').atmosphereAltitude(0.18)
  .polygonCapColor(d=>d.properties.CULTURE?`rgba(232,194,122,${d===hov?0.28:0.14})`:d.properties.DISPUTED?`hsla(0,0%,72%,${d===hov?0.5:0.3})`:d.properties.NAME?`hsla(${hue(d.properties.NAME)},70%,55%,${d.properties.GULF_ISLAND?(d===hov?0.95:0.8):d===hov?0.55:0.32})`:'rgba(0,0,0,0)')
@@ -133,7 +143,14 @@ const g=Globe({rendererConfig:{antialias:true,logarithmicDepthBuffer:true}})(doc
  .htmlElementVisibilityModifier((el,v)=>{el.style.opacity=v?1:0;el.style.pointerEvents=v?'auto':'none'});
 let hov=null;
 
-g.renderer().setPixelRatio(Math.min(devicePixelRatio,2));
+function setGlobeRatio(){
+ const renderer=g.renderer(),ratio=globeRatio(devicePixelRatio,innerWidth,innerHeight,highGraphics);
+ if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
+}
+if(highGraphics){
+ setGlobeRatio();
+ addEventListener('resize',setGlobeRatio);
+}else g.renderer().setPixelRatio(Math.min(devicePixelRatio,2));
 const sun=g.lights?null:null;
 g.pointOfView({lat:32,lng:30,altitude:2.0});document.body.classList.add('far');
 function stats(f){ // largest outer ring centroid + total area (deg^2, cos-lat weighted)
@@ -278,7 +295,6 @@ document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePicker()});
 window.jump=jump;window.__g=g;
 // ---- shared state, URL, search, presets, play, hint ----
-const MOBILE=matchMedia('(max-width:900px),(max-height:500px)').matches||matchMedia('(pointer:coarse)').matches;
 function thin(r,k){if(r.length<=24)return r;const o=r.filter((_,i)=>i%k===0);if(o[o.length-1]!==r[r.length-1])o.push(r[r.length-1]);return o.length>=4?o:r}
 function snap(file){return fetch('data/'+file).then(r=>r.json()).then(gj=>{gj.features=gj.features.filter(f=>f.geometry);
   if(MOBILE)for(const f of gj.features)CGThin.thinGeom(f.geometry,3);for(const f of gj.features)CGThin.clean(f.geometry);gj.features=gj.features.filter(f=>f.geometry.coordinates.length);
@@ -289,7 +305,7 @@ if(MOBILE){g.renderer().setPixelRatio(1);g.atmosphereAltitude(0.1);g.bumpImageUr
 let curCard=null,urlT=null;
 function closeCard(){document.getElementById('card').style.display='none';curCard=null;saveURL()}window.closeCard=closeCard;
 function viewURL(){const p=g.pointOfView(),u=new URLSearchParams();u.set('year',siteYear);u.set('lat',p.lat.toFixed(2));u.set('lng',p.lng.toFixed(2));u.set('alt',p.altitude.toFixed(2));if(curCard)u.set('card',curCard);return location.origin+location.pathname+'?'+u}
-function saveURL(){if(booting)return;clearTimeout(urlT);urlT=setTimeout(()=>{try{history.replaceState(null,'',viewURL())}catch(e){}},300)}
+function saveURL(){if(booting)return;clearTimeout(urlT);urlT=setTimeout(()=>{try{history.replaceState(null,'',viewURL()+(highGraphics?'&graphics=high':''))}catch(e){}},300)}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2000)}
 document.getElementById('share').onclick=async()=>{const u=viewURL();try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){prompt('Copy this link:',u)}};
 function buildTicks(){const t=document.getElementById('ticks');t.innerHTML=idx.map((e,i)=>`<i style="left:${(i/(idx.length-1)*100).toFixed(2)}%" title="${fmt(e.year)}"></i>`).join('');
