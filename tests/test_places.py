@@ -139,6 +139,8 @@ class Models(unittest.TestCase):
             baked = load(s, 'light.json')['made_from']
             for ph, r in b['phases'].items():
                 self.assertEqual(baked[ph], r['shape'], f'light-{ph} is old: run python3 tools/places/bake.py {s} {ph}')
+            for ph, h in load(s, 'light.json').get('fine', {}).items():
+                self.assertEqual(h, b['phases'][ph]['shape'], f'fine-{ph} is old: run python3 tools/places/fine.py {s} {ph}')
 
     def test_one_phase_opens_light(self):
         for s in places3d.SLUGS:
@@ -151,15 +153,21 @@ class Models(unittest.TestCase):
                 return {f: size(os.path.join(PLACES, d, f)) for f in os.listdir(os.path.join(PLACES, d)) if os.path.isfile(os.path.join(PLACES, d, f))}
             large, small = {**folder('surfaces'), **folder(s)}, {**folder('surfaces/small'), **folder(f'{s}/small')}
             self.assertEqual(set(small), {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
-            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
+            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'fine-', 'piece-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
+            small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-'))}
             for ph in load(s)['phases']:
+                fine = f'fine-{ph["id"]}.webp'
                 own = sum(large[f] for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json'))
-                full, phone = own + sum(shared.values()), own + sum({**shared, **small}.values())
+                full, phone = own + sum(shared.values()), own + small_own.get(fine, 0) + sum({**shared, **small}.values())
                 self.assertLess(full, 19e6, ph['id'])
+                self.assertLess(large.get(fine, 0), 2e6, ph['id'])  # the light for every spot follows once the visitor is inside
                 self.assertLess(phone, 11e6, ph['id'])
                 if ph['id'] == 'complete':
                     print(f'{s}: {full / 1e6:.1f} MB, on a phone {phone / 1e6:.1f} MB')
             self.assertLess(sum(n for f, n in large.items() if f.endswith('.mp3')), 1.5e6)
+            near = {f: n for f, n in large.items() if f.startswith('piece-')}  # showpieces come when a visitor walks up to them
+            self.assertLess(sum(near.values()), 8e6)
+            self.assertLess(sum({**near, **small_own}.get(f, 0) for f in near), 4e6)
 
     def test_lines_on_the_ground(self):
         for s in places3d.SLUGS:

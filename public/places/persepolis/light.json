@@ -41,13 +41,13 @@
    0.68
   ],
   "mood": [
-   0.8,
-   1.42,
-   1.34,
+   0.3,
+   1.4,
+   1.26,
    4
   ],
-  "exposure": 1.25,
-  "adapt": 0.88
+  "exposure": 0.95,
+  "adapt": 1.0
  },
  "phases": {
   "before": {
@@ -100,9 +100,13 @@
   }
  },
  "made_from": {
-  "before": "61f720d097088e7841dba2e492ae4592dd1e95f45f17dffe54a8d7204102c1ca",
-  "building": "f71288662a0237a5b6e022411ba9f2b16128064d06f2437836d46525e436849a",
-  "complete": "be347757b272fcc79ef80fe2d8fab71194ed35db763df6ea7ab3c650f04b0640",
-  "burned": "7223119d05cdd4793528e6b192a897de13e03f745de521df3792679135efc5ca"
+  "before": "fd575e2c92ea61ea994d98911bcb43a283baefaecc3a509747c6d7fceac299fa",
+  "building": "e292a8661b371fadf75b85a48c9c3587f214605b8c446618bbfecbd571a48265",
+  "complete": "98708a21d699101695f29838ed998faecf577f9537ad1ea6dd385cc706fd4ddb",
+  "burned": "da493f1e2642bbc9f06ec8c85c964928a7c33f20df143a7c30836dd90eb7c6c9"
+ },
+ "fine": {
+  "complete": "98708a21d699101695f29838ed998faecf577f9537ad1ea6dd385cc706fd4ddb",
+  "burned": "da493f1e2642bbc9f06ec8c85c964928a7c33f20df143a7c30836dd90eb7c6c9"
  }
 }

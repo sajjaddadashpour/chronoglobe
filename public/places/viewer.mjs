@@ -22,12 +22,12 @@ try { view = new View(canvas, { touch, tier: Q.has('tier') ? +Q.get('tier') : un
 const marks = new Marks(); view.over = (...a) => marks.draw(...a); // lines on the ground round buildings that stood right here
 const camera = view.camera, tint = Object.fromEntries(Object.entries(LABEL).map(([k, v]) => [k, new THREE.Color(v).toArray()]));
 function look(m) { // how one part is dressed: natural, or by what is known of it
-  const e = byId[m.userData.element], bare = !painted || phase.bare || chosen(e.id) === 'bare', o = { paint: bare ? 0 : 1, seeThrough: 1 }; if (!evidence || m.userData.material === 'ground') return o;
+  const e = byId[m.userData.element], bare = !painted || phase.bare || chosen(e.id) === 'bare' || !!e.bare?.includes(m.userData.material), o = { paint: bare ? 0 : 1, seeThrough: 1 }; if (!evidence || m.userData.material === 'ground') return o;
   return { ...o, colour: tint[e.label], strength: { survives: .55, excavated: .72, reconstructed: .8, disagree: .8, illustration: .8 }[e.evidence], seeThrough: { reconstructed: .5, illustration: .35 }[e.evidence] || 1, hatch: e.evidence === 'disagree' };
 }
 function dress() { // materials, and which readings are drawn
   const g = models[phase.id]; if (!g) return;
-  for (const m of g.userData.parts) { const r = m.userData.reading, l = look(m); m.material = view.skin(m, l); m.visible = !r || chosen(m.userData.element) === r; m.userData.solid = l.seeThrough === 1; }
+  for (const m of g.userData.parts) { const r = m.userData.reading, l = look(m); m.material = view.skin(m, l); m.visible = (!r || chosen(m.userData.element) === r) && !(m.userData.piece ? l.paint : m.userData.twin && !l.paint); /* the finest carving is bare stone; in colour our own painted statue stands there */ m.userData.solid = l.seeThrough === 1; }
   walk.set(Object.fromEntries(place.elements.filter(e => e.readings).map(e => [e.id, chosen(e.id)]))); view.stale = dirty = true; view.reset();
 }
 const chosen = id => reading[id] || byId[id].readings?.[0].id;
@@ -41,7 +41,7 @@ const phaseFor = y => place.phases.find(p => (p.from === null || y >= p.from) &&
 async function enter(id, keep) {
   const no = ++loadNo, next = place.phases.find(p => p.id === id); stopTour(); seen = -1; $('load').textContent = `Opening ${place.name}, ${next.date}`; $('load').hidden = false;
   let g; try { g = await model(id); } catch (e) { console.error(e); if (no === loadNo) fail('The 3D model did not load. Check your connection and reload the page.'); return; } if (no !== loadNo) return;
-  phase = next; calm = 0; view.show(g); walk = new Walk(g.userData.nav); dress(); view.grassAt = null; view.height = (x, y) => { if (view.land.bare.some(q => x > q[0] && x < q[1] && y > q[2] && y < q[3]) || walk.near(x, y).floors.some(f => x > f.b[0] - .5 && x < f.b[1] + .5 && y > f.b[2] - .5 && y < f.b[3] + .5)) return null; const c = walk.nav.courts.filter(c => inPoly(c.poly, x, y)); const inside = q => x > q[0] && x < q[1] && y > q[2] && y < q[3]; if (walk.nav.wet.some(inside)) return null; const lawn = walk.nav.lawns.some(inside); return c.length ? [Math.max(...c.map(q => q.z)), false, lawn] : [walk.ground(x, y), !lawn, lawn]; };
+  phase = next; calm = 0; view.dressed = () => models[phase.id] === view.group && dress(); view.show(g); view.fine(base, id, g).catch(e => console.warn(e.message)); walk = new Walk(g.userData.nav); dress(); view.grassAt = null; view.height = (x, y) => { if (view.land.bare.some(q => x > q[0] && x < q[1] && y > q[2] && y < q[3]) || walk.near(x, y).floors.some(f => x > f.b[0] - .5 && x < f.b[1] + .5 && y > f.b[2] - .5 && y < f.b[3] + .5)) return null; const c = walk.nav.courts.filter(c => inPoly(c.poly, x, y)); const inside = q => x > q[0] && x < q[1] && y > q[2] && y < q[3]; if (walk.nav.wet.some(inside)) return null; const lawn = walk.nav.lawns.some(inside); return c.length ? [Math.max(...c.map(q => q.z)), false, lawn] : [walk.ground(x, y), !lawn, lawn]; };
   const spot = keep && walk.start(me.x, me.y, me.z + 2); if (spot && spot.z !== null && Math.abs(spot.z - me.z) < 4 && !walk.blocked(spot.x, spot.y, spot.z)) me = spot; else { me = walk.start(...phase.start.at); face(phase.start.look); }
   const lie = (x, y) => { const z = Math.max(walk.ground(x, y), ...walk.nav.courts.filter(c => inPoly(c.poly, x, y)).map(c => c.z)); return walk.floor(x, y, z) ?? z; }; marks.set((place.marks || []).filter(m => m.phases.includes(id)), lie); $('lines').hidden = $('key').hidden = !marks.mesh;
   $('load').hidden = true; $('phase').textContent = `${phase.name}, ${phase.date}`; document.querySelectorAll('#years button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)); $('tour').hidden = !(place.path[id] || []).length; $('paint').hidden = !!phase.bare; list(); finds();

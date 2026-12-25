@@ -14,7 +14,9 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/<slug>/walk-<phase>.json` | floors and walls, for walking. Built |
 | `public/places/<slug>/build.json` | what was built from what. Built |
 | `public/places/<slug>/light-<phase>.bin.gz`, `light.json` | the light in every corner: sky, bounce and lamps. Built by `bake.py` |
+| `public/places/<slug>/fine-<phase>.webp` | the same light, stored for every spot on walls, floors and columns. Optional. Built by `fine.py` |
 | `public/places/<slug>/sculptures.glb` | guardians, capitals and other statues, each in a near and a far version. Built by `sculptures.py` |
+| `public/places/<slug>/piece-*` | showpieces sculpted finer than the rest. Optional. Built by `pieces.py` from `pieces.json` |
 | `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
 | `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
@@ -35,6 +37,7 @@ After changing `place.json` or the building code (`build.mjs` packs the models i
     node tools/places/build.mjs persepolis     # Node 18 or later, no packages, no network
     node tools/places/check.mjs persepolis     # walks the guided path with the visitor's own rules
     python3 tools/places/bake.py persepolis complete   # only if a model changed; once for each phase
+    python3 tools/places/fine.py persepolis complete   # after bake.py, for a place whose model.mjs exports `fine`; about 12 minutes
     node tools/places/pack.mjs public/places/persepolis/people.glb   # only after people.py or sculptures.py wrote the file anew
     python3 tools/places/phones.py surfaces persepolis   # only if a .webp changed; needs pillow
     python3 -m unittest -v tests/test_places.py
@@ -48,6 +51,27 @@ Two things come from outside, both given to the public domain (CC0). The grain o
 comes from scans by Poly Haven and ambientCG, recoloured to what the sources describe. The bodies of the
 people start from the MakeHuman base mesh. Their dress is cut and draped in Blender, their hair and beards
 are sculpted here, and their faces are nobody's portrait. The tools download both packs once and check them.
+
+
+### Light stored for every spot
+
+`bake.py` stores light on a grid of points two metres apart. That is too coarse for corners and doorways. A place can ask for more:
+its `model.mjs` exports `fine(phase)`, which answers, for each element and material, how many metres one stored point may cover
+(0: the grid is enough). `build.mjs` then lays those surfaces out flat (`spread.mjs`), and `fine.py` looks out from every spot and
+stores what light arrives there. No graphics card and no Blender are needed. The direct sun is not stored: the viewer draws it, so
+its edge stays sharp and people throw shadows. The picture loads after the model, so nobody waits for it, and a far copy of a shape
+falls back to the grid, which was worked out from the same sun and sky and so matches. `docs/film-light.md` is the other method,
+for a few showpieces that are looked at from close by.
+
+Showpieces, such as the man-headed bulls of the gate, are sculpted in Blender and come as a light shape with two pictures: the
+stone's own colour and the fine carving. `tools/places/<slug>/pieces.json` says where they stand and which of our own statues they
+stand in for; `pieces.py` packs them and stores their light. The viewer fetches them when a visitor comes near.
+They are bare stone only: where a part is painted (its material is not under `bare` in place.json), our own painted statue stands there
+while the visitor has colour switched on. The source folder for the gate's bulls is kept with the project
+(`persepolis-bulls-surface.zip`), because it is too large for the repository.
+
+A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
+joints of large blocks of that height, in metres.
 
 ## Size and speed
 
@@ -80,6 +104,7 @@ phases and sources from it, so a correction shows in both.
   - `label`: one key from `public/data/labels.json`
   - `what`, and `sources`: each source with what it says about this part
   - `assumed`: what the model had to choose that no source gives. Visitors see this list.
+  - `bare`: optional list of materials that stay unpainted on this part even when the visitor has colour switched on.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.

@@ -904,10 +904,10 @@
    "evidence": "survives",
    "label": "confirmed",
    "what": "Stone doorways guarded by colossal bulls on the west and winged man-headed bulls on the east.",
-   "assumed": [
+   "bare": ["statue"], "assumed": [
     "The guardians are modelled anew after the descriptions and measurements. They are not scans of the originals.",
     "The faces of the man-headed bulls are broken away; their crowns, hair and beards survive. The bulls on the west have lost their heads. Faces, bull heads, and the small ornament of the crowns are our reconstruction after other sculptures of the site.",
-    "The paint. Blue paint is known on a stone bull of the Hundred Column Hall, not on these. Where it lay, and the red and gold, are our guess. The menu can show bare stone instead.",
+    "The bulls stand in bare stone, because no paint is known on them. Blue paint is known on a stone bull of the Hundred Column Hall, so these may have been coloured too. The paint on the cornices is our guess, and the menu can take it away.", "The man-headed bulls are our own sculpture, made in Blender. The grain and colour of their stone come from free scans of other stone (Poly Haven, CC0).",
     "The blocks under the man-headed bulls are about 1.1 m high. We measured that from the photograph on plate 9; the report prints no figure, and how much of them showed above the ancient floor is not known."
    ],
    "sources": [

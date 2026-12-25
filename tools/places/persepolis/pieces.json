@@ -1,0 +1,6 @@
+{
+ "_doc": "Showpieces sculpted finer than the rest, for tools/places/pieces.py and the building code. at: plan x, y and z of the model's origin. instead: our own statue, which stands there until the piece has loaded and from afar.",
+ "pieces": [
+  { "name": "gate-bulls", "groups": ["bull-north", "bull-south"], "instead": "guardian_man", "element": "gate-doors", "material": "statue", "at": [14.475, 125.5, 0], "phases": ["complete", "burned"], "near": 60, "pixels": 2048 }
+ ]
+}

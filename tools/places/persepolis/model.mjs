@@ -7,12 +7,12 @@ import { gardens, materials as garden } from './garden.mjs';
 
 // surface: the layer of surfaces/ it is drawn with. tile: metres for one repeat, if not the surface's own.
 export const materials = {
-  ground: { colour: 'cfcfd2', surface: 'steppe', rough: .98 }, court: { colour: 'c6c5c5', surface: 'earth', rough: .95, bump: .5 }, terrace: { colour: 'c3c8cc', surface: 'masonry', rough: .86 }, rock: { colour: 'ffffff', surface: 'rock', rough: .95 },
-  limestone: { colour: 'e3e2de', surface: 'limestone', rough: .74 }, ashlar: { colour: 'e3e2de', surface: 'ashlar', rough: .74 }, darkstone: { colour: 'dedbd6', surface: 'polished', rough: .24 }, statue: { colour: 'd6d5d1', surface: 'limestone', rough: .66 },
-  cornice: { colour: 'dedbd6', surface: 'polished', rough: .5, coat: 1 }, leaves: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 2 }, scrolls: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 3 }, shaft: { colour: 'e3e2de', surface: 'limestone', rough: .74, coat: 4 }, bell: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 5 },
-  plaster: { colour: 'e8e7e8', surface: 'plaster', rough: .9, bump: .5 }, mudbrick: { colour: 'cfcfd0', surface: 'mudbrick', rough: .97 }, cedar: { colour: 'f0e6dc', surface: 'cedar', rough: .62 },
+  ground: { colour: 'cfcfd2', surface: 'steppe', rough: .98 }, court: { colour: 'c6c5c5', surface: 'earth', rough: .95, bump: .5 }, terrace: { colour: 'c3c8cc', surface: 'masonry', rough: .86, stone: .55 }, rock: { colour: 'ffffff', surface: 'rock', rough: .95 },
+  limestone: { colour: 'e3e2de', surface: 'limestone', rough: .74, stone: 1 }, blocks: { colour: 'e3e2de', surface: 'limestone', rough: .74, stone: 1, courses: 2.05 }, ashlar: { colour: 'e3e2de', surface: 'ashlar', rough: .74, stone: .7 }, darkstone: { colour: 'dedbd6', surface: 'polished', rough: .24, stone: .55, seat: 3 }, statue: { colour: 'd6d5d1', surface: 'limestone', rough: .66, stone: .9 },
+  cornice: { colour: 'dedbd6', surface: 'polished', rough: .5, coat: 1, stone: .8 }, leaves: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 2, stone: .8 }, scrolls: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 3, stone: .8 }, shaft: { colour: 'e3e2de', surface: 'limestone', rough: .74, coat: 4, stone: .8, seat: 5 }, bell: { colour: 'e3e2de', surface: 'limestone', rough: .72, coat: 5, stone: .8, seat: 5 },
+  plaster: { colour: 'ecdcd6', surface: 'plaster', rough: .9, bump: .5, lime: 1 }, mudbrick: { colour: 'cfcfd0', surface: 'mudbrick', rough: .97 }, cedar: { colour: 'f0e6dc', surface: 'cedar', rough: .62 },
   greyfloor: { colour: 'e6ece2', surface: 'plaster', rough: .30, bump: .10 }, redfloor: { colour: 'b0463a', surface: 'plaster', rough: .36, bump: .22 }, whitefloor: { colour: 'fffaf0', surface: 'plaster', rough: .45, bump: .25 },
-  relief: { colour: 'd9d3c8', surface: 'limestone', rough: .66, picture: 'carved' }, darkrelief: { colour: 'b9b6b0', surface: 'polished', rough: .34, picture: 'carved' }, glaze: { colour: 'ffffff', surface: 'polished', rough: .16, picture: 'flat' }, painted: { colour: 'ffffff', surface: 'plaster', rough: .7, picture: 'flat' }, textile: { colour: 'ffffff', surface: 'cloth', rough: .95, picture: 'flat' }, bronze: { colour: 'ffffff', surface: 'polished', rough: .34, metal: .85, picture: 'flat' },
+  relief: { colour: 'd9d3c8', surface: 'limestone', rough: .66, picture: 'carved', stone: .9 }, darkrelief: { colour: 'b9b6b0', surface: 'polished', rough: .34, picture: 'carved', stone: .55, seat: 3 }, glaze: { colour: 'ffffff', surface: 'polished', rough: .16, picture: 'flat' }, painted: { colour: 'ffffff', surface: 'plaster', rough: .7, picture: 'flat' }, textile: { colour: 'ffffff', surface: 'cloth', rough: .95, picture: 'flat' }, bronze: { colour: 'ffffff', surface: 'polished', rough: .34, metal: .85, picture: 'flat' },
   flame: { colour: 'ffb060', surface: 'polished', rough: 1, glow: 3 },
   gold: { colour: 'e0ad4c', surface: 'polished', rough: .28, metal: .95 }, ash: { colour: '4a4340', surface: 'earth', rough: 1 }, charcoal: { colour: '2a2523', surface: 'cedar', rough: 1 }, person: { colour: 'ffffff', surface: 'cloth', rough: .9 },
   ...garden,
@@ -28,6 +28,14 @@ const terrain = (() => {
   return { xs, ys, cut: ys.map(y => xs.map(x => inside(x, y) ? 5 : cut(x, y))), bare: ys.map(y => xs.map(x => bare(x, y))), natural: cut };
 })();
 const PLAIN = -12, LOW = -3, FLOOR = 2.7, HIGH = 6.1, FL = .38; // levels above the north court; FL: depth of a step
+
+// How finely light is stored for each part, in metres a point; 0 for the grid alone. Rooms and gates a visitor walks through come first.
+const STONE = new Set(['plaster', 'mudbrick', 'limestone', 'blocks', 'ashlar', 'darkstone', 'terrace', 'court', 'greyfloor', 'redfloor', 'whitefloor', 'cedar', 'painted', 'shaft', 'bell']);
+export const fine = phase => !['complete', 'burned'].includes(phase) ? null : (el, mat, copies) => {
+  if (!STONE.has(mat) || /^(garden|plants|court-trees|furnishings|people|battlement)/.test(el)) return 0; if (copies) return copies > 80 || !['shaft', 'bell', 'limestone', 'blocks', 'darkstone'].includes(mat) ? 0 : .14;
+  if (/^(quarry|canal|army-street|palace-h)/.test(el) || el === 'treasury' && mat === 'cedar') return 0; if (mat === 'court') return .4; if (/^gate/.test(el)) return .1;
+  return el === 'east-wall' ? .6 : /^(treasury|harem)/.test(el) || /-roof$/.test(el) && mat === 'plaster' ? .35 : mat === 'cedar' ? .24 : .17;
+};
 
 export function build(S, place) {
   const rnd = random(518), phase = S.phase, done = phase === 'complete', burned = phase === 'burned', lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -253,8 +261,9 @@ export function build(S, place) {
   } else { S.mesh('terrace', 'terrace').box(-54.5, -39.7, 90, 160.7, -18, -.3); S.mesh('terrace', 'court').box(-54.5, -39.7, 90, 160.7, -.3, 0); S.floor(-54.5, -39.7, 90, 160.7, 0); }
 
   // Gate of All Lands
+  S.pieces = read('./pieces.json').pieces.filter(p => p.phases.includes(phase)).map(({ name, groups, instead, element, material, at, near }) => ({ name, groups, instead, element, material, at, near }));
   if (S.has('gate-doors')) {
-    const x = -5.5, y = 125.5, r = 24.75 / 2, t = 5.4, o = r + t, H = 16.66, zt = H - .85, dw = 3.825, dh = 11.77, D = { w: dw, h: dh, d: 7.6, j: 1.62, ch: 1.5, mat: 'limestone' }, DS = { ...D, w: 5.125 };
+    const x = -5.5, y = 125.5, r = 24.75 / 2, t = 5.4, o = r + t, H = 16.66, zt = H - .85, dw = 3.825, dh = 11.77, D = { w: dw, h: dh, d: 7.6, j: 1.62, ch: 1.5, mat: 'blocks' }, DS = { ...D, w: 5.125 };
     walls('gate-walls', [box(x - o, x + o, y - o, y + o, 0, H + 2)], [box(x - r, x + r, y - r, y + r, 0, H + 3), slot('y', y, x - r - t / 2, t, 0, D, 2), slot('y', y, x + r + t / 2, t, 0, D, 2), slot('x', x, y - r - t / 2, t, 0, DS, 2), ...['x', 'y'].flatMap(a => [-1, 1].flatMap(s => { const c = a === 'x' ? x : y, f = (a === 'x' ? y : x) + s * o; return a === 'x' && s > 0 ? niches(a, f, s, c - o + 1, c + o - 1, 1.2, 13.5, 5.8, 2.4) : [...niches(a, f, s, c - o + 1, c - 5.2, 1.2, 13.5, 5.8, 2.4), ...niches(a, f, s, c + 5.2, c + o - 1, 1.2, 13.5, 5.8, 2.4)]; }))]);
     if (done) crown('gate-roof', x - o, x + o, y - o, y + o, H + 2);
     for (const s of [-1, 1]) { // the stone reveals reach out past the brick; the animals step out of them
