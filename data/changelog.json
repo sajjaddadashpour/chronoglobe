@@ -143,6 +143,17 @@
    "pr": null
   },
   {
+   "id": "2026-12-25-haida-name",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1492 and 1500: Haida Gwaii, off the coast of British Columbia, shows as Haida. It was labelled Bella, which is not the name of a people there; it may be a cut-off form of Bella Bella or Bella Coola, two mainland names. The shape covers only the northern part and is unchanged.",
+   "places": ["Bella"],
+   "years": [1492, 1500],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Haida people\" (traditional territory includes Haida Gwaii), opened 2026-12-25: https://en.wikipedia.org/wiki/Haida_people"],
+   "pr": null
+  },
+  {
    "id": "2026-12-25-latin-america-independent",
    "date": "2026-12-25",
    "kind": "correction",
@@ -161,7 +172,7 @@
    "places": ["Venezuela", "Viceroyalty of New Granada", "Gran Colombia", "Viceroyalty of Brazil", "Kingdom of Brazil", "Empire of Brazil"],
    "years": [1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857, 1871, 1878, 1880, 1890, 1900, 1910],
    "sites": [],
-   "sources": ["English Wikipedia, \"Marajó\", opened 2026-12-25: https://en.wikipedia.org/wiki/Maraj%C3%B3"],
+   "sources": ["English Wikipedia, \"Marajó\", opened 2026-12-25: https://en.wikipedia.org/wiki/Maraj%C3%B3", "Dias, Joel Santos 2016, thesis on Marajó under Portugal in the 17th and 18th centuries, Universidade Federal do Pará (abstract: under Pombal, its mission villages became towns), opened 2026-12-25: https://redenorte.ufam.edu.br/Record/ir-2011-7230/Details"],
    "pr": null
   }
  ]
