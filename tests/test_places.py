@@ -78,6 +78,8 @@ def problems(p):
         m = f.get('museum')
         if not f.get('sources') or any(x['id'] not in src or src[x['id']]['opened'] == 'no' for x in f['sources']):
             out.append(f'find {f["id"]}: no opened source')
+        elif 'label' in f and (f['label'] not in labels.KEYS or (f['label'] == 'confirmed' and not any(labels.is_checking_source(src[x['id']]['tier'], 'yes') for x in f['sources']))):
+            out.append(f'find {f["id"]}: no label its sources can carry')
         if not (f.get('lines') or m) or set(f['phases']) - set(phases):
             out.append(f'find {f["id"]}: nothing to show, or an unknown phase')
         if m and (set(m) != {'what', 'date', 'holder', 'number', 'credit', 'rights', 'url', 'image', 'alt'} or not all(m.values()) or not re.search('public domain|CC0', m['rights'])):

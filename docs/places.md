@@ -102,7 +102,8 @@ phases and sources from it, so a correction shows in both.
   mark looks, so that it is not seen through its wall), `reach` in metres, `phases`, `text` and `sources`. A museum piece has
   `museum`: what it is, its date, holder, number, credit line, rights, page and picture. Use only pictures the museum gives away
   free. If the picture does not load, the card links to the museum. A text to read has `kind: "text"` and `lines`, pairs of the
-  original and its translation.
+  original and its translation, with a language code as a third entry when it is not Old Persian (`fa`, `grc`). Give it a `label`
+  when it makes a claim that can be doubted.
 - `roads` (optional): a walk that starts from one question about one thing. Each has `id`, `name`, `phase`, and
   - `mark`: the question mark in the scene that opens it (`name`, `at`, `face`, `reach`);
   - `lead`: the stops on the way there, written like those of `path`, each also with a `label` and `sources`;

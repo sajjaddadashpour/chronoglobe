@@ -3275,6 +3275,70 @@
      "says": "Date, material, and the west stairway of the Palace of Xerxes as the probable place."
     }
    ]
+  },
+  {
+   "id": "word-paradise",
+   "kind": "text",
+   "name": "The word “paradise”",
+   "label": "confirmed",
+   "phases": [
+    "complete"
+   ],
+   "lines": [
+    [
+     "pairi-daēza",
+     "Avestan, an old Iranian language: a wall around, an enclosure",
+     "ae-Latn"
+    ],
+    [
+     "*paridaida",
+     "Old Persian. The star means that scholars worked the form out; no sure example survives.",
+     "peo-Latn"
+    ],
+    [
+     "παράδεισος, parádeisos",
+     "Greek: a walled park. From here it went through Latin into English.",
+     "grc"
+    ],
+    [
+     "پردیس, pardis",
+     "Persian today: a garden, a paradise",
+     "fa"
+    ]
+   ],
+   "text": [
+    "English took the word “paradise” from Iran. At first it meant nothing heavenly: only a garden, or other ground, with a wall around it.",
+    "Clerks at Persepolis, about 500 BCE, wrote of places called partetash, in the Elamite language, where fruit and grain were stored. Most likely it is the same word, but that has been argued.",
+    "This garden is our guess. The word is not."
+   ],
+   "sources": [
+    {
+     "id": "iranica-paradise",
+     "says": "The Old Iranian word for a garden or ground surrounded by walls, its Avestan and Old Persian forms, and the way through Greek and Latin."
+    },
+    {
+     "id": "achaemenica-garden",
+     "says": "Calls partetash \"the Elamite form of the same Old Iranian word\", and says it \"is disputed\" whether the word stands in any Old Persian inscription."
+    },
+    {
+     "id": "hallock1969",
+     "says": "Tablets PF 144 to 158 record fruit and grain kept at the partetash. Hallock doubted that such a storage place was a \"pleasure park\" (p. 15)."
+    },
+    {
+     "id": "dehkhoda",
+     "says": "The Persian dictionary: pardis means garden and orchard, and comes from the old word."
+    }
+   ],
+   "at": [
+    -138,
+    128.5,
+    -10.4
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 30
   }
  ],
  "path": {
@@ -4444,6 +4508,22 @@
    "opened": "yes",
    "cite": "\"Persepolis Administrative Archives\", Encyclopaedia Iranica",
    "url": "https://iranicaonline.org/articles/persepolis-admin-archive"
+  },
+  {
+   "id": "iranica-paradise",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Antonio Panaino, \"Paradise\", Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/articles/paradise/",
+   "note": "Read on 2026-12-25 with a web reader that returns summaries and short quotes. It names pālīz, a modest garden, as the word's Persian descendant and does not discuss pardis."
+  },
+  {
+   "id": "dehkhoda",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Dehkhoda Dictionary (Loghatnameh), \"پردیس\"",
+   "url": "http://www.vajehyab.com/dehkhoda/%D9%BE%D8%B1%D8%AF%DB%8C%D8%B3",
+   "note": "Read on 2026-12-25 with a web reader that returns summaries and short quotes. It traces the word to Median."
   },
   {
    "id": "livius-xpa",

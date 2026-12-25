@@ -16,7 +16,7 @@ a{color:var(--accent)}button{font:inherit;color:inherit;cursor:pointer}
 #finds{position:fixed;inset:0;pointer-events:none;overflow:hidden}.find{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;pointer-events:auto}
 .find i{position:absolute;left:11px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:6px solid var(--accent);box-shadow:0 0 0 2px var(--paper),0 1px 8px #0008}.find.text i{border-radius:3px}
 .find span{position:absolute;left:40px;top:8px;padding:4px 10px;background:var(--paper);border-radius:4px;font-size:14px;line-height:20px;white-space:nowrap;display:none;box-shadow:0 1px 8px #0005}.find.near span,.find:hover span,.find:focus-visible span{display:block}
-.photo img{display:block;width:100%;max-height:44vh;object-fit:contain;background:var(--paper2);border-radius:3px}.lines p{padding-left:12px;border-left:2px solid var(--line)}
+.photo img{display:block;width:100%;max-height:44vh;object-fit:contain;background:var(--paper2);border-radius:3px}.lines [lang=fa]{font-style:normal;font-size:19px}.lines p{padding-left:12px;border-left:2px solid var(--line)}
 #stop.small{width:auto;padding:8px 10px 8px 14px}#stop.small .shut{position:static}
 #years{right:16px;bottom:16px;display:flex;padding:0 6px;max-width:calc(100vw - 32px)}
 #years button{position:relative;background:none;border:0;padding:22px 16px 9px;font-size:15px;line-height:1.2;white-space:nowrap}
