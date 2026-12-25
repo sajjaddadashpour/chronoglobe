@@ -174,6 +174,28 @@
    "sites": [],
    "sources": ["English Wikipedia, \"Marajó\", opened 2026-12-25: https://en.wikipedia.org/wiki/Maraj%C3%B3", "Dias, Joel Santos 2016, thesis on Marajó under Portugal in the 17th and 18th centuries, Universidade Federal do Pará (abstract: under Pombal, its mission villages became towns), opened 2026-12-25: https://redenorte.ufam.edu.br/Record/ir-2011-7230/Details"],
    "pr": null
+  },
+  {
+   "id": "2026-12-25-around-1910",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1910: Panama is separate from Colombia, and Norway from Sweden. The map was a copy of 1900 and missed both. 1900 and 1910: Cuba and Puerto Rico are no longer Spain's. In 1900 Cuba was under United States occupation, which its label does not show. The shapes come from the 1914 map.",
+   "places": ["Panama", "Colombia", "Norway", "Sweden", "Sweden–Norway", "Cuba", "Puerto Rico", "Spain"],
+   "years": [1900, 1910],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Separation of Panama from Colombia\" (3 November 1903), opened 2026-12-25: https://en.wikipedia.org/wiki/Separation_of_Panama_from_Colombia", "English Wikipedia, \"Dissolution of the union between Norway and Sweden\" (1905), opened 2026-12-25: https://en.wikipedia.org/wiki/Dissolution_of_the_union_between_Norway_and_Sweden", "English Wikipedia, \"Treaty of Paris (1898)\" (in effect 11 April 1899), opened 2026-12-25: https://en.wikipedia.org/wiki/Treaty_of_Paris_(1898)"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-names-1765-switzerland",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1765: the land that became the United States shows as British America. The map was copied from 1783, so it named a country eleven years before it declared independence. 1994, 2000 and 2010: Switzerland has its name back. It had moved to a speck on the southern border and left the country blank. Borders are unchanged.",
+   "places": ["United States of America", "Switzerland"],
+   "years": [1765, 1994, 2000, 2010],
+   "sites": [],
+   "sources": ["English Wikipedia, \"British America\" (colonies of Great Britain until 1783), opened 2026-12-25: https://en.wikipedia.org/wiki/British_America"],
+   "pr": null
   }
  ]
 }

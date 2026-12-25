@@ -24,6 +24,14 @@
    "source": "https://en.wikipedia.org/wiki/Byelorussian_Soviet_Socialist_Republic"
   }
  ],
+ "United States of America": [
+  {
+   "from": -99999,
+   "to": 1775,
+   "name": "British America",
+   "source": "https://en.wikipedia.org/wiki/British_America"
+  }
+ ],
  "Bella": [
   {
    "from": -99999,

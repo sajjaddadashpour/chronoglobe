@@ -6,6 +6,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'slides'))
+import around_1910  # noqa: E402
 import latin_america as la  # noqa: E402
 
 
@@ -31,6 +32,11 @@ class LatinAmerica(unittest.TestCase):
         for y in (1765, 1783, 1815, 1820, 1857, 1878, 1900, 1910):
             with self.subTest(year=y):
                 self.assertEqual(la.at(load(y), *la.MARAJO), la.at(load(y), *la.BESIDE_MARAJO))
+
+    def test_what_changed_between_1898_and_1905(self):
+        for y in around_1910.YEARS:
+            with self.subTest(year=y):
+                self.assertEqual(around_1910.problems(y, load(y)), [])
 
 
 if __name__ == '__main__':
