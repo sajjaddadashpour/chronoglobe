@@ -239,7 +239,7 @@ area, the garden court of the Vettii, and answered it part by part.
 
 What this place taught us:
 
-- **Use the real thing where it survives.** We first painted every wall anew by code. Twenty free photographs of the real walls,
+- **Use the real thing where it survives.** We first painted every wall anew by code. Nineteen free photographs of the real walls,
   straightened by `photos.py`, did more for the house than all other work on it together.
 - **A written description and photographs check each other.** Mau's report gives the size and the order of every picture, and says
   which hand it is on; the photographs show how the wall was divided. Side by side they showed that we had hung Hercules, Dirce,
