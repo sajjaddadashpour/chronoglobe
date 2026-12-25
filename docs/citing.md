@@ -57,6 +57,7 @@ The site does not serve `/f/` yet; that is separate work, and the atlas has no D
   "years": [1740],
   "sites": ["site titles from public/data/sites.json"],
   "sources": ["the sources the pull request cited"],
+  "noticed": [{"who": "Name, 4 December 2026", "url": "https://serai.one/journals/traveler-<id>#entry-<id>"}],
   "pr": 8
 }
 ```
@@ -64,6 +65,9 @@ The site does not serve `/f/` yet; that is separate work, and the atlas has no D
 - `id` is the permanent anchor: the date, then a short name. `date` is the UTC day the change merged.
 - `kind` is `correction`, `addition` or `removal`.
 - Name the places, years and sites it changed, so the entry shows on those pages. A site-wide change may name none; it then shows only at `/changes/`.
+- `noticed` is optional: the traveler who first questioned the record, with the address of what they
+  wrote at Serai. The page links to it, so a visitor can see that a check changed something. Add it only
+  when the journal entry names this record and is older than the change. Only Serai journal addresses pass.
 - Entries are never removed or rewritten after the fact, except to fix a typo. A later change gets
   its own entry.
 - **Every pull request that changes the history the site shows must add an entry.** CI runs

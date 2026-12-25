@@ -151,6 +151,12 @@ def cite_block(title, url, updated):
             'tables CC BY-SA 4.0, atlas data CC BY 4.0, card text from Wikipedia CC BY-SA 4.0.</p>')
 
 
+def _noticed(c):
+    """Who first questioned the record, linked to what they wrote in their Serai journal."""
+    who = ' · '.join(f'<a href="{E(n["url"])}">{E(n["who"])}</a>' for n in c.get('noticed', []))
+    return f'<div class="fine">First questioned by a traveler, in a Serai journal: {who}</div>' if who else ''
+
+
 def change_list(entries, pages=None):
     """HTML for change-log entries, newest first. pages(entry) may add a line of links under each."""
     if not entries:
@@ -162,6 +168,7 @@ def change_list(entries, pages=None):
         out.append(f'<div class="chg" id="{E(c["id"])}"><b>{E(c["date"])}</b> · {E(c["kind"])}{pr}'
                    f' · <a href="/changes/#{E(c["id"])}">#</a><br>{E(c["summary"])}'
                    + (f'<div class="fine">Sources as cited: {src}</div>' if src else '')
+                   + _noticed(c)
                    + (pages(c) if pages else '') + '</div>')
     return ''.join(out)
 
