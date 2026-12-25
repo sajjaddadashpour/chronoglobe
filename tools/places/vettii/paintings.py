@@ -4,9 +4,10 @@
     python3 -m pip install numpy pillow scipy scikit-image embreex fast-simplification
     python3 tools/places/vettii/paintings.py [--only NAME ...]   # --only writes single pictures to $PAINT_OUT for looking at
 
-Sizes, subjects, colours, and who stands where follow August Mau's report of 1896, wall by wall. No photograph or drawing of a
-painting is copied: the figures are posed anew from his words. Where he gives no colour or place, the choice is ours. Gods,
-heroes and Cupids that the ancient painter showed naked wear a little more cloth here.
+Sizes, subjects, colours, and who stands where follow August Mau's report of 1896, wall by wall. The main rooms, the
+colonnade and the house shrine carry photographs of the walls themselves, straightened by photos.py. The rest is painted here
+anew from Mau's words: where he gives no colour or place, the choice is ours, and figures the ancient painter showed naked
+wear a little more cloth.
 """
 import json
 import os
@@ -17,6 +18,7 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[0] = os.path.join(HERE, '..')
+sys.path.append(HERE)
 import fresco as R  # noqa: E402
 import sculpt as K  # noqa: E402
 from fresco import Figure, block, cloth, mantle, pot, shape, tube, tunic  # noqa: E402
@@ -26,7 +28,7 @@ SIZE = 4096
 CINNABAR, BLACK, YELLOW, WHITE, PURPLE, OCHRE = (178, 46, 26), (30, 26, 27), (222, 164, 58), (236, 226, 202), (112, 34, 34), (190, 128, 44)
 CREAM, GOLD, GREEN, BLUE, LILAC, SEA = (240, 226, 186), (228, 178, 72), (92, 122, 74), (84, 124, 150), (150, 110, 140), (120, 168, 164)
 PANELS = {}
-FINER = 1.25  # the sheet has room for a quarter more than the sizes written below
+FINER = 1.15  # the sheet has room for a little more than the sizes written below
 
 
 def panel(w, h, px=230):
@@ -328,128 +330,6 @@ def bordered(im, px, w, h, c1=PURPLE, c2=CREAM, b=.022):
 
 
 # ---------- the great pictures ----------
-@panel(.97, .97, 640)
-def hercules():
-    s = Scene(.97, .97, 640).back(room((176, 160, 132), (150, 122, 92), .24, [(.02, .12, (206, 196, 170)), (.86, .95, (206, 196, 170))]))
-    s.put(block(.18, .44, .5, .8, .10, .46, (196, 176, 142))).put(block(.15, .47, .47, .83, .46, .50, (222, 204, 166)))
-    s.put(bird3((116, 78, 46))(25, .55), .31, .57, .6)  # the eagle of Jupiter on the altar
-    k = Figure('child', .36, 12, lean=(12, -6), arms={'L': [(.45, 1, .10), (.5, .5, .7)], 'R': [(.5, -1, .05), (.4, -.5, .75)]}, legs={'L': [(.55, .55, -.75), (-.35, .1, -1)], 'R': [(.8, -.55, -.35), (-.5, -.1, -.9)]}, wear=[cloth((226, 214, 186), [('upperleg01.L', 0, .05, .04), ('upperleg01.R', 0, -.05, .04), ('upperleg01.R', .02, 0, -.08), ('upperleg01.L', .02, 0, -.08)], .07)], hair=(120, 78, 36))
-    s.put(k, .44, .07, .1)
-    a, b = k.at('finger3-1.L') + [.44, .1, .07], k.at('finger3-1.R') + [.44, .1, .07]
-    s.put(snake([a + [.02, -.02, .06], a, a + [.05, 0, -.10], a + [-.04, -.05, -.20], a + [.10, -.03, -.25], a + [.17, 0, -.17]], .013))
-    s.put(snake([b + [-.02, -.02, .06], b, b + [-.05, 0, -.10], b + [.03, -.05, -.21], b + [-.11, -.03, -.25], b + [-.16, 0, -.16]], .013))
-    t = Figure('old', .68, 62, lean=(16, 0), arms={'L': [(.7, .3, -.3), (.8, -.3, .75)], 'R': [(.4, -.35, -.8), (1, .1, .1)]}, legs=SIT, wear=[mantle((236, 224, 196), 1, over='L')], hair=(110, 92, 76), beard=True, crown=(206, 160, 60))
-    s.put(block(.0, .26, .28, .5, .0, .30, (128, 74, 44))).put(t, .14, .05, .36)
-    s.put(tube([(.33, .2, .07), (.30, .2, .72)], .007, (206, 160, 70)))
-    m = Figure('woman', .74, 70, twist=-65, head=(0, -45), lean=(-6, 0), arms={'L': [(.5, .8, .5), (.3, .3, 1)], 'R': [(-.5, -.5, .1), (-.2, -.2, 1)]}, legs=LUNGE, wear=[tunic((120, 150, 170), 1, belt=1), mantle((198, 150, 60), .8, over='R')], style='long')
-    s.put(m, .74, .05, .35)
-    v = Figure('youth', .60, -50, arms={'R': [(.8, -.4, .3), (.4, .1, 1)], 'L': [(.2, .4, -1), (1, .1, .3)]}, wear=[tunic((206, 176, 74), -.1, belt=1)], style='cap', hair=(206, 176, 74), boots=(120, 70, 40))
-    s.put(v, .89, .16, .7).put(tube([(.80, .60, .30), (.97, .55, .72)], .007, (130, 90, 50)))
-    return bordered(s.render((90, 70, 54)), 640, .97, .97)
-
-
-@panel(.93, .98, 640)
-def pentheus():
-    s = Scene(.93, .98, 640).back(sky((150, 182, 186), (206, 198, 160), .4, [(.78, .06, (124, 132, 116)), (.60, .07, (140, 124, 98)), (.16, .02, (138, 116, 84))], 3))
-    s.put(rock(3, .42, .50), .18, .14, .7).put(rock(5, .46, .62), .55, .16, .9).put(rock(8, .30, .30), .88, .10, .8)
-    p = Figure('youth', .74, 10, lean=(4, 14), head=(-30, 25), arms={'R': [(.5, -.7, .35), (.3, -.2, 1)], 'L': [(.0, 1, .55), (.1, .1, 1)]}, legs={'R': [(1, -.35, -.10), (0, -.05, -1)], 'L': [(.25, .45, -1), (-1, .1, -.1)]}, wear=[cloth((170, 48, 36), [('shoulder01.R', -.03, -.08, .02), ('spine02', -.13, 0, 0), ('upperleg01.L', -.12, .10, 0), ('lowerleg01.L', -.12, .12, 0)], [.05, .08, .09, .06]), cloth((170, 48, 36), [('upperleg01.L', .03, .04, .02), ('upperleg01.R', .03, -.02, .0), ('upperleg01.R', .16, 0, -.02)], .075)], hair=(52, 32, 22))
-    s.put(p, .46, .07, .25).put(tube([(.14, 0, .06), (.74, 0, .035)], .007, (150, 104, 56)))
-    a = Figure('woman', .74, 62, lean=(16, 0), arms={'L': [(.9, -.1, -.25), (.8, -.1, -.3)], 'R': [(-.25, -.5, .8), (.3, .1, 1)]}, legs={'R': [(1, -.1, -.35), (-.05, 0, -1)], 'L': [(-.35, .1, -1), (-.4, 0, -1)]}, wear=[tunic((78, 112, 156), 1, belt=1)], style='long', crown=(70, 104, 50), hair=(116, 66, 32))
-    s.put(a, .19, .13, .40)
-    for t in thyrsus((.02, .3, .72), (.42, .3, .93)):
-        s.put(t)
-    b = Figure('woman', .76, -58, lean=(-16, 0), arms={'L': [(.9, .1, .15), (1, -.1, .1)], 'R': [(.9, .2, .0), (1, .1, .15)]}, legs=LUNGE, wear=[tunic((138, 84, 120), .9, belt=1)], style='long', crown=(70, 104, 50))
-    s.put(b, .76, .06, .35)
-    c = Figure('woman', .72, 5, arms={'L': [(.15, .55, .9), (.1, -.5, 1)], 'R': [(.15, -.55, .9), (.1, .5, 1)]}, wear=[tunic((220, 180, 74), 1, belt=1)], style='bun', crown=(70, 104, 50))
-    s.put(c, .52, .23, .66).put(rock(11, .15, .10, (170, 150, 126)), .52, .885, .62)
-    for x, turned, l in ((.10, 25, 1), (.84, -25, -1)):
-        e = Figure('girl', .44, turned, arms={'L': [(.4, .6, .6), (.2, .1, 1)], 'R': [(.2, -.5, -.6), (.6, 0, -.3)]}, wear=[tunic((112, 96, 92), 1, belt=1)], style='bun')
-        s.put(e, x, .62, 1.0).put(tube([(x + .07 * l + .04, .95, .80), (x + .10 * l + .05, .95, .95)], .008, (150, 96, 44)))
-    return bordered(s.render((84, 70, 52)), 640, .93, .98)
-
-
-@panel(.97, 1.05, 640)
-def dirce():
-    s = Scene(.97, 1.05, 640).back(sky((156, 186, 190), (214, 204, 168), .4, [(.72, .08, (134, 134, 110)), (.50, .06, (146, 128, 98)), (.20, .02, (146, 122, 88))], 7))
-    s.put(rock(21, .40, .55), .16, .15, 1.).put(rock(22, .34, .42), .86, .14, 1.)
-    s.put(bull((236, 226, 208), 1., (.02, .16), .20)(-66, .62), .74, .13, .55)
-    z = Figure('youth', .78, 30, lean=(-14, 0), arms={'L': [(1, .0, .35), (.7, -.4, .3)], 'R': [(.8, -.2, -.1), (.8, .5, .1)]}, legs=LUNGE, wear=[cloth((168, 50, 36), [('shoulder01.L', -.03, .05, .04), ('spine02', -.14, 0, .0), ('upperleg01.R', -.16, -.1, 0), ('lowerleg01.R', -.24, -.14, .06)], [.05, .08, .08, .05]), cloth((168, 50, 36), [('upperleg01.L', 0, .04, .02), ('upperleg01.R', 0, -.04, .02), ('upperleg01.L', .12, 0, -.06)], .08)], hair=(84, 48, 26))
-    s.put(z, .15, .08, .18)
-    a = Figure('youth', .78, -40, lean=(-10, 0), arms={'L': [(.8, .2, .55), (.8, -.2, .5)], 'R': [(.9, .1, .3), (.9, .2, .5)]}, legs=LUNGE, wear=[cloth((92, 116, 74), [('shoulder01.R', -.03, -.05, .04), ('spine02', -.14, 0, .0), ('upperleg01.L', -.16, .1, 0), ('lowerleg01.L', -.24, .14, .06)], [.05, .08, .08, .05]), cloth((92, 116, 74), [('upperleg01.L', 0, .04, .02), ('upperleg01.R', 0, -.04, .02), ('upperleg01.R', .12, 0, -.06)], .08)], hair=(60, 36, 24))
-    s.put(a, .82, .10, .20)
-    d = Figure('woman', .66, 70, root=(-50, 0), head=(-10, -40), arms={'L': [(-.2, .7, 1), (0, .2, 1)], 'R': [(-.2, -.6, 1), (.1, -.1, 1)]}, legs={'L': [(.8, .2, -.7), (-.2, .1, -1)], 'R': [(.5, -.3, -1), (-.6, 0, -.8)]}, wear=[mantle((206, 160, 70), 1, over=None, edge=(70, 100, 140)), tunic((232, 220, 192), -.5, belt=1)], style='long', hair=(150, 92, 40))
-    s.put(d, .66, .04, -.1)
-    h = d.at('wrist.L') + [.66, -.1, .04]
-    s.put(tube(R.curve([h, h + [-.03, .1, .16], (.33, .3, .70)], 20), .006, (120, 84, 48)))
-    return bordered(s.render((90, 72, 52)), 640, .97, 1.05)
-
-
-@panel(1.07, 1.18, 600)
-def daedalus():
-    s = Scene(1.07, 1.18, 600).back(room((182, 170, 146), (152, 124, 92), .26, [(.03, .12, (196, 150, 88)), (.92, 1.05, (206, 190, 158))]))
-    s.put(block(.66, .97, .9, .95, .30, 1.02, (84, 112, 78)))  # the green curtain
-    cow = bull((238, 230, 214), .95, (-.02, .02))(-78, .60)
-    s.put(block(.46, 1.02, .42, .72, .16, .20, (92, 54, 32))).put(cow, .78, .20, .55)
-    for x in (.52, .96):
-        s.put(shape(lambda G: K.tube(K.moved(G, (0, 0, 0), roll=90), (0, 0, 0), .075, .016), (-.1, -.03, -.1), (.1, .03, .1), .006, np.array((92, 54, 32.)), turned=-90), x, .10, .38)
-    s.put(block(.70, .84, .42, .56, .625, .640, (200, 190, 170)))
-    d = Figure('man', .82, 150, twist=30, head=(0, 40), arms={'R': [(.7, -.5, .15), (.6, -.4, .5)], 'L': [(.6, .6, .1), (.8, .3, .6)]}, wear=[tunic((176, 52, 38), -.15, belt=1, sleeve=False)], hair=(66, 40, 26), beard=True, skin=(168, 100, 64))
-    s.put(d, .58, .07, .12)
-    p = Figure('woman', .78, 58, lean=(-6, 0), head=(4, 6), arms={'R': [(.35, -.2, -1), (1, .3, .1)], 'L': [(.3, .25, -1), (1, .1, .45)]}, legs={'R': [(1, .15, .02), (.45, .22, -1)], 'L': [(1, .12, -.05), (.0, .0, -1)]}, wear=[tunic((226, 214, 206), .9, belt=1), mantle((232, 206, 120), 1, over=None)], style='bun', crown=GOLD, hair=(126, 78, 38))
-    s.put(block(.02, .25, .35, .60, .10, .36, (136, 76, 50))).put(block(-.01, .05, .35, .62, .10, .80, (150, 90, 58))).put(block(.03, .26, .34, .60, .36, .41, (124, 60, 100))).put(p, .15, .07, .40)
-    n = Figure('nurse', .74, 55, lean=(14, 0), arms={'R': [(.8, -.2, .1), (1, .1, .2)], 'L': [(.3, .1, -1), (1, -.4, .3)]}, wear=[tunic((112, 134, 86), 1), mantle((222, 176, 74), 1, over='L')], style='veil', hair=(108, 130, 84))
-    s.put(n, .25, .22, .80)
-    g = Figure('girl', .74, 40, arms={'R': [(.5, .3, -.6), (.3, .4, 1)]}, wear=[tunic((116, 140, 88), 1, belt=1)], style='bun')
-    s.put(g, .10, .27, .9)
-    y = Figure('youth', .46, 8, lean=(26, 0), arms={'R': [(.7, -.4, .3), (.4, .3, 1)], 'L': [(.8, .2, -.5), (1, -.2, -.1)]}, legs=SIT, wear=[tunic((106, 130, 82), -.1, belt=1, sleeve=False)])
-    s.put(y, .33, .07, -.05).put(block(.22, .46, -.35, -.20, .165, .18, (150, 98, 56))).put(tube([(.24, -.28, .165), (.21, -.30, .02)], .008, (120, 76, 42))).put(tube([(.44, -.28, .165), (.47, -.30, .02)], .008, (120, 76, 42))).put(tube([(.23, -.36, .19), (.46, -.36, .19)], .007, (206, 160, 100)))
-    s.put(tube([(.90, .1, .05), (1.0, .1, .09), (.98, .1, .02)], .006, (90, 92, 96)))
-    return bordered(s.render((90, 72, 54)), 600, 1.07, 1.18, PURPLE)
-
-
-@panel(1.06, 1.14, 600)
-def ixion():
-    s = Scene(1.06, 1.14, 600).back(room((168, 160, 146), (140, 118, 92), .22, [(.60, .66, (212, 202, 178)), (.72, .79, (212, 202, 178)), (.85, .93, (212, 202, 178)), (.98, 1.08, (212, 202, 178))]))
-    s.put(block(.52, 1.1, .3, .9, .0, .12, (108, 132, 92))).put(block(.60, 1.1, .38, .9, .12, .17, (124, 148, 104)))
-    ring = lambda G: np.sqrt((np.sqrt(G.x ** 2 + G.z ** 2) - .27) ** 2 + G.y ** 2) - .020
-    spokes = lambda G: np.minimum.reduce([K.bone(G, (0, 0, 0), (.27 * np.cos(a), 0, .27 * np.sin(a)), .010, .010) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)])
-    s.put(shape(lambda G: np.minimum(ring(G), spokes(G)), (-.31, -.03, -.31), (.31, .03, .31), .008, np.array((120, 82, 48.)), turned=-72), .19, .66, .45)
-    x = Figure('man', .70, 172, arms={'L': [(-.2, 1, .7), (0, .4, 1)], 'R': [(-.2, -1, .6), (0, -.4, 1)]}, wear=[cloth((150, 60, 46), [('upperleg01.L', 0, .02, .04), ('upperleg01.R', 0, -.02, .04), ('lowerleg01.R', 0, 0, .1)], .085)], hair=(54, 32, 22))
-    s.put(x, .17, .16, .28)
-    e = Figure('man', .76, 40, lean=(12, 0), arms={'R': [(.7, -.4, .35), (.8, .2, .5)], 'L': [(.8, .3, -.1), (1, -.2, .1)]}, wear=[tunic((170, 120, 62), -.1, belt=1, sleeve=False)], beard=True, hair=(60, 38, 26), style='cap', skin=(166, 100, 64))
-    s.put(e, .09, .20, .70)
-    h = Figure('man', .82, 12, head=(0, 34), arms={'R': [(.35, -.8, -.2), (.4, -1, .25)], 'L': [(.1, .3, -1), (.6, .1, .0)]}, wear=[cloth((154, 58, 44), [('shoulder01.L', .02, .06, .03), ('shoulder01.L', -.1, .02, 0), ('upperleg01.L', -.10, .08, .0), ('lowerleg01.L', -.08, .10, .05)], [.05, .06, .08, .05]), cloth((154, 58, 44), [('upperleg01.L', .0, .04, .03), ('upperleg01.R', .0, -.04, .03), ('upperleg01.L', .03, .02, -.13)], .085)], boots=(150, 96, 50), hair=(64, 38, 26), skin=(178, 112, 72))
-    s.put(h, .47, .06, .05)
-    j = Figure('woman', .78, -42, arms={'L': [(.2, .5, -.8), (.7, .2, .7)], 'R': [(.25, -.25, -1), (1, .1, -.1)]}, legs=SIT, wear=[tunic((232, 222, 200), 1, belt=1), mantle((144, 92, 128), 1, over='L')], style='bun', crown=GOLD)
-    s.put(block(.80, 1.02, .5, .75, .17, .42, (200, 158, 74))).put(j, .87, .14, .45).put(tube([(.71, .35, .16), (.73, .35, .92)], .007, GOLD))
-    i = Figure('girl', .70, -30, head=(0, -30), arms={'R': [(.7, -.6, .2), (1, -.4, .2)], 'L': [(.1, .3, -1), (.6, 0, .2)]}, wear=[tunic((132, 168, 182), 1, belt=1), mantle((140, 86, 128), .9, over='L')], style='bun', wings=(206, 214, 196))
-    s.put(i, .70, .30, .85)
-    a = Figure('woman', .60, 5, lean=(16, 0), head=(18, 0), arms={'L': [(.4, .2, -.8), (.5, -.5, .8)], 'R': [(.5, .1, -.9), (.8, .5, .1)]}, legs={'L': [(1, .1, .3), (.1, 0, -1)], 'R': [(1, -.1, .28), (.1, 0, -1)]}, wear=[mantle((220, 178, 78), 1, over='R', r=1.25, up=.45)], style='veil', hair=(214, 172, 76))
-    s.put(a, .66, .02, -.1)
-    s.put(block(.03, .13, -.1, .05, .03, .09, (92, 92, 96))).put(tube([(.14, -.1, .03), (.22, -.1, .10)], .007, (110, 78, 46)))
-    return bordered(s.render((80, 66, 54)), 600, 1.06, 1.14)
-
-
-@panel(.97, 1.08, 600)
-def ariadne():
-    s = Scene(.97, 1.08, 600).back(sky((144, 178, 186), (212, 200, 160), .4, [(.70, .10, (138, 126, 100)), (.32, .03, (140, 118, 86))], 13))
-    s.put(rock(31, .40, .62), .14, .20, 1.0).put(rock(33, .3, .3), .90, .16, .9)
-    a = Figure('woman', .84, 90, root=(-74, 0), head=(-6, -18), arms={'L': [(-.4, .3, .9), (-.2, -.5, .4)], 'R': [(.1, -.3, .7), (.3, .3, .9)]}, legs={'L': [(.55, .15, -1), (-.75, .1, -1)], 'R': [(.12, -.1, -1), (-.12, 0, -1)]}, wear=[tunic((236, 224, 198), -.6, belt=1), mantle((222, 178, 76), 1, over=None, edge=(76, 118, 150))], style='bun', hair=(146, 92, 42))
-    v = shape(lambda G: K.box(G, (0, 0, .03), (.44, .10, .035), .03), (-.5, -.15, -.02), (.5, .15, .09), .012, np.array((92, 118, 74.)), turned=-90)
-    s.put(v, .50, .08, .05).put(a, .86, .13, .0)
-    b = Figure('youth', .74, 20, head=(12, -10), arms={'R': [(.15, -.7, .1), (.1, -.1, 1)], 'L': [(.3, .5, -.6), (1, .3, .1)]}, wear=[mantle((146, 80, 116), 1, over='L')], style='long', hair=(120, 72, 34), crown=(74, 110, 54), skin=(222, 170, 126))
-    s.put(b, .54, .26, .45)
-    for t in thyrsus((.40, .4, .24), (.37, .4, 1.0)):
-        s.put(t)
-    e = Figure('child', .34, 30, arms={'R': [(.7, -.6, -.2), (1, -.3, -.3)]}, wear=[tunic((206, 196, 170), -.4, belt=1)], wings=(224, 206, 170), hair=(150, 96, 44))
-    s.put(e, .30, .36, .30)
-    g = Figure('old', .66, -40, lean=(14, 0), arms={'R': [(.7, -.2, .3), (.7, .1, .7)], 'L': [(.2, .3, -1), (.7, 0, .1)]}, wear=[cloth((120, 92, 60), [('upperleg01.L', 0, .03, .04), ('upperleg01.R', 0, -.03, .04), ('lowerleg01.L', 0, 0, .12)], .085)], beard=True, crown=(74, 110, 54), hair=(150, 140, 126), skin=(172, 106, 68))
-    s.put(g, .78, .28, .8)
-    m = Figure('girl', .56, 25, arms={'L': [(.3, .8, .4), (.2, -.2, 1)], 'R': [(.4, -.5, .5), (.3, .4, 1)]}, wear=[tunic((112, 150, 138), 1, belt=1)], style='long', crown=(74, 110, 54))
-    s.put(m, .20, .44, 1.2)
-    return bordered(s.render((90, 74, 54)), 600, .97, 1.08)
-
-
 @panel(.48, .60, 640)
 def cyparissus():
     s = Scene(.48, .60, 640).back(sky((156, 188, 196), (216, 206, 170), .2, [(.30, .05, (136, 134, 104)), (.12, .01, (150, 126, 90))], 17))
@@ -474,17 +354,6 @@ def pan_eros():
     o = Figure('old', .46, 20, arms={'R': [(.6, -.4, .2), (.8, .0, .5)]}, wear=[mantle((198, 150, 70), 1, over='L')], beard=True, hair=(160, 150, 136))
     s.put(o, .12, .20, .8)
     return bordered(s.render((90, 72, 52)), 640, .66, .70, PURPLE, b=.014)
-
-
-@panel(.45, .49, 640)
-def ariadne_shore():
-    s = Scene(.45, .49, 640).back(sky((166, 194, 200), (196, 208, 196), .30, [(.24, .004, (98, 140, 146)), (.11, .02, (168, 144, 104))], 23))
-    s.put(tube([(.02, .8, .27), (.06, .8, .245), (.13, .8, .245), (.17, .8, .275)], .010, (110, 66, 40))).put(tube([(.095, .8, .25), (.095, .8, .37)], .003, (110, 66, 40))).put(block(.055, .14, .79, .80, .285, .355, (232, 220, 190)))
-    a = Figure('woman', .40, -35, root=(-24, 0), head=(-6, -20), arms={'R': [(.2, -.3, -1), (.2, -.2, -1)], 'L': [(.5, .1, .1), (-.1, -.3, 1)]}, legs={'L': [(1, .1, .3), (.2, 0, -1)], 'R': [(1, -.1, -.05), (.9, 0, -.2)]}, wear=[mantle((206, 160, 66), 1, over=None), tunic((232, 220, 196), -.6)], style='bun')
-    s.put(rock(51, .2, .10), .30, .03, .3).put(a, .30, .07, .1)
-    e = Figure('child', .20, 10, arms={'R': [(.8, -.4, .5), (1, -.2, .4)], 'L': [(.3, .1, -.4), (.2, -.4, 1)]}, wear=[tunic((212, 150, 120), -.4)], wings=(228, 212, 176), hair=(156, 100, 46))
-    s.put(e, .40, .20, .4)
-    return bordered(s.render((80, 72, 56)), 640, .45, .49, PURPLE, b=.012)
 
 
 @panel(.43, .50, 640)
@@ -620,27 +489,6 @@ def cupids_race():
 
 
 @panel(1.24, .26, 560)
-def cupids_gold():
-    s = strip(1.24)
-    s.put(block(.0, .06, .0, .1, Y0, .24, (74, 60, 52)))
-    s.put(block(.16, .28, .0, .06, Y0, .085, (132, 84, 48))).put(block(.185, .215, .01, .05, .085, .108, (120, 122, 126))).put(block(.25, .27, .01, .05, .085, .10, (120, 122, 126)))
-    s.put(cupid(.19, 62, (150, 110, 70), arms=REACH, lean=(14, 0), legs=None), .115, Y0).put(cupid(.19, -62, (182, 60, 44), arms=HAMMER, legs=LUNGE), .33, Y0).put(tube([(.32, -.04, .185), (.27, -.04, .215)], .004, (150, 104, 56))).put(block(.255, .278, -.055, -.03, .205, .225, (120, 122, 126)))
-    s.put(psyche(.195, 60, (232, 224, 206), (222, 178, 76), wings=(120, 92, 82), legs=SIT, arms={'R': [(.1, -.3, -1), (.1, 0, -1)], 'L': [(.6, .1, -.7), (.8, 0, .7)]}), .47, Y0).put(block(.43, .50, .02, .06, Y0 + .055, Y0 + .07, (76, 118, 150)))
-    s.put(cupid(.20, -28, (204, 190, 160), arms={'R': [(.7, -.5, .1), (.8, -.1, .6)], 'L': [(.3, .3, -.9), (.8, 0, .8)]}, legs=None), .63, Y0, .02)
-    s.put(tube([(.55, -.04, .175), (.60, -.04, .175)], .002, GOLD)).put(tube([(.555, -.04, .175), (.555, -.04, .145)], .001, GOLD)).put(tube([(.595, -.04, .175), (.595, -.04, .145)], .001, GOLD)).put(pot([(.001, 0), (.010, .004)], (.555, -.04, .14), GOLD)).put(pot([(.001, 0), (.010, .004)], (.595, -.04, .14), GOLD))
-    s.put(block(.74, .90, .05, .11, Y0, .075, (96, 70, 54))).put(tube([(.78, .08, .075), (.78, .08, .23)], .003, GOLD)).put(tube([(.735, .08, .222), (.825, .08, .222)], .0025, GOLD))
-    for x in (.74, .82):
-        s.put(tube([(x, .08, .222), (x, .08, .17)], .001, GOLD)).put(pot([(.001, 0), (.017, .007)], (x, .08, .163), GOLD))
-    s.put(block(.84, .895, .05, .1, .075, .125, (150, 96, 54)))
-    for y in (.082, .098, .114):
-        s.put(block(.845, .89, .04, .052, y, y + .009, (190, 130, 74)))
-    s.put(cupid(.19, 60, (108, 142, 120), legs=SIT, arms=REACH, lean=(16, 0)), .95, Y0).put(block(1.0, 1.05, -.01, .04, Y0, .09, (132, 84, 48)))
-    s.put(block(1.10, 1.20, .02, .12, Y0, .20, (150, 100, 66))).put(block(1.125, 1.175, .01, .03, .06, .11, (238, 120, 40))).put(block(1.09, 1.21, .01, .13, .20, .212, (176, 124, 80)))
-    s.put(cupid(.19, 64, (190, 140, 80), arms={'R': [(.8, -.1, -.1), (1, 0, 0)], 'L': [(.8, .1, -.1), (1, 0, 0)]}, lean=(18, 0), legs=STRIDE), 1.045, Y0, -.03).put(tube([(1.07, -.04, .11), (1.13, -.04, .09)], .004, (120, 120, 124)))
-    return s.render(None)
-
-
-@panel(1.24, .26, 560)
 def cupids_cloth():
     s = strip(1.24)
     for x, c in ((.09, (216, 160, 90)), (.24, (120, 150, 160))):
@@ -677,111 +525,12 @@ def cupids_bacchus():
     return s.render(None)
 
 
-@panel(1.24, .26, 560)
-def cupids_wine():
-    s = strip(1.24)
-    jar = lambda x, y=Y0, z=.05, k=1.: s.put(pot([(.004 * k, 0), (.020 * k, .03 * k), (.026 * k, .075 * k), (.012 * k, .095 * k), (.010 * k, .120 * k), (.014 * k, .125 * k)], (x, z, y), (196, 118, 78)))
-    for x in (.80, .86, .92, .98, 1.04):
-        jar(x, z=.10)
-    for x in (.83, .89, .95, 1.01):
-        jar(x, z=.04)
-    s.put(cupid(.20, 62, (204, 190, 160), arms={'R': [(.8, -.1, .1), (.9, .1, .3)], 'L': [(.8, .1, -.4), (.9, -.1, -.1)]}, legs=None), .72, Y0)
-    s.put(cupid(.20, -58, (184, 62, 46), arms=REACH, legs=None), 1.10, Y0, .0).put(cupid(.20, -66, (100, 134, 150), legs=STRIDE, arms={'R': [(.3, -.3, .9), (.2, .1, 1)], 'L': [(.3, .3, .9), (.2, -.1, 1)]}), 1.19, Y0, .06)
-    s.put(cupid(.21, 55, (150, 84, 116), arms=REACH, lean=(-4, 0), legs=None), .52, Y0).put(pot([(.003, 0), (.016, .008)], (.575, -.03, .15), (224, 224, 214))).put(cupid(.19, -58, (120, 150, 120), arms=REACH, legs=None), .635, Y0, .02)
-    # the vintage: treading and picking
-    s.put(pot([(.060, 0), (.068, .05), (.070, .054)], (.30, .03, Y0), (150, 100, 60)))
-    for x, t in ((.275, 50), (.325, -50)):
-        s.put(cupid(.17, t, (206, 150, 80), arms={'R': [(.4, -.7, .3), (.4, .2, .9)], 'L': [(.4, .7, .3), (.4, -.2, .9)]}, legs={'L': [(.7, .1, -1), (-.6, 0, -1)], 'R': [(.0, -.1, -1), (-.1, 0, -1)]}), x, Y0 + .03, .03)
-    s.put(tube([(.10, .1, Y0), (.11, .1, .12), (.08, .1, .21), (.16, .1, .24), (.24, .1, .225)], .006, (104, 74, 46)))
-    q = np.random.default_rng(3)
-    for i in range(16):
-        c = np.array([.07 + q.random() * .18, .09, .17 + q.random() * .06])
-        v, f = R.ball(c, .012, 5)
-        s.put((v, f, np.array((96, 124, 60) if i % 3 else (92, 40, 78), float), R.normals(v, f)))
-    s.put(cupid(.19, 48, (110, 140, 160), arms={'R': [(.5, -.3, .8), (.4, .1, 1)], 'L': [(.3, .3, -.9), (.8, 0, .1)]}, legs=None), .05, Y0, .0).put(pot([(.020, 0), (.028, .045)], (.12, .0, Y0), (184, 134, 78)))
-    s.put(psyche(.19, 60, over=(206, 170, 76), arms=REACH), .19, Y0, .0)
-    return s.render(None)
-
-
 # ---------- single figures on plain fields ----------
 def lone(w, h, px, ground, make, y=.05):
     n = lambda x, yy: np.array(ground, float) * (1 + .05 * R.noise(np.stack([x, yy], -1), 9, 3))[..., None]
     s = Scene(w, h, px).back(n)
     make(s, y)
     return s.render(tuple(int(v * .6) for v in ground))
-
-
-def couple(k):
-    def f(s, y):
-        a = Figure('youth', .52, 30 if k else -30, root=(38, 0), head=(-20, 0), arms={'L': [(.3, .8, .4), (.5, .1, .9)], 'R': [(.5, -.6, -.2), (1, .2, .2)]}, legs={'L': [(-.2, .1, -1), (-.7, 0, -1)], 'R': [(.2, -.1, -1), (-.4, 0, -1)]}, wear=[cloth((92, 130, 150) if k else (206, 160, 66), [('upperleg01.L', 0, .03, .05), ('upperleg01.R', 0, -.03, .05), ('lowerleg01.R', .0, 0, .05), ('foot.R', -.12, -.1, 0)], [.09, .09, .06, .03])], crown=(86, 120, 60), skin=(196, 126, 82))
-        b = Figure('girl', .50, 12 if k else -12, root=(30, 0), head=(-14, -20), arms={'L': [(.1, .9, .5), (.1, .4, .9)], 'R': [(.3, -.7, .1), (.6, .2, .8)]}, legs={'L': [(.1, .1, -1), (-.5, 0, -1)], 'R': [(-.2, -.1, -1), (-.6, 0, -1)]}, wear=[tunic((232, 216, 186) if k else (150, 170, 130), 1, belt=1), cloth((226, 190, 100), [('wrist.L', 0, 0, .02), ('neck01', -.14, 0, .18), ('shoulder01.R', -.15, -.1, .05), ('upperleg01.R', -.18, -.2, 0)], [.02, .035, .04, .03])], style='bun')
-        s.put(a, .29, .10, .25).put(b, .39, .07, .1)
-    return f
-
-
-@panel(.62, .66, 420)
-def flying_a():
-    return framed(lone(.62, .66, 420, CINNABAR, couple(0)), .62, .66, 420)
-
-
-@panel(.62, .66, 420)
-def flying_b():
-    return framed(lone(.62, .66, 420, CINNABAR, couple(1)), .62, .66, 420)
-
-
-def framed(im, w, h, px):
-    return Wall(w, h, px, CINNABAR).paste(im, 0, 0).frame(0, 0, w, h, .010, (120, 30, 20)).frame(.010, .010, w - .010, h - .010, .004, GOLD).done(1)
-
-
-FOOT = {  # figures 0.50-0.55 m high on the black socle of the great room
-    'priestess-a': lambda: Figure('woman', .52, 60, head=(-8, -30), arms={'R': [(.4, -.2, -.9), (.8, .1, .5)], 'L': [(.3, .3, -.9), (.8, 0, .2)]}, legs=STRIDE, wear=[tunic(LILAC, 1, belt=1), mantle((226, 216, 196), .75, over='L')], style='veil', hair=(210, 198, 178), crown=GREEN),
-    'priestess-b': lambda: Figure('woman', .52, -58, head=(0, 40), arms={'L': [(.4, .2, -.8), (.9, 0, .4)], 'R': [(.5, -.3, -.4), (.5, .1, 1)]}, legs=STRIDE, wear=[tunic((228, 214, 206), 1, belt=1), mantle((214, 178, 86), .7, over='R')], style='bun', crown=GREEN),
-    'amazon-a': lambda: Figure('girl', .54, 30, head=(0, 20), arms={'R': [(.2, -.5, -.9), (.5, -.1, -.6)], 'L': [(.5, .5, -.4), (.9, -.2, .4)]}, legs=LUNGE, wear=[tunic((222, 176, 76), -.1, belt=1), cloth((120, 160, 160), [('shoulder01.L', -.05, 0, .02), ('spine02', -.18, -.05, 0), ('upperleg01.R', -.30, -.12, .05)], [.03, .05, .03])], style='cap', hair=(186, 56, 42), boots=(150, 96, 54)),
-    'amazon-b': lambda: Figure('girl', .54, -28, head=(0, -20), arms={'R': [(.3, -.6, .4), (.3, .1, 1)], 'L': [(.5, .5, -.5), (.9, -.2, .3)]}, legs=LUNGE, wear=[tunic((116, 158, 176), -.1, belt=1), cloth((190, 70, 50), [('shoulder01.L', -.05, 0, .02), ('spine02', -.18, -.05, 0), ('upperleg01.R', -.30, -.12, .05)], [.03, .05, .03])], style='cap', hair=(186, 56, 42), boots=(150, 96, 54)),
-    'maenad': lambda: Figure('woman', .52, 20, head=(-14, 40), arms={'L': [(.4, .7, .4), (.4, -.3, .9)], 'R': [(.7, .2, .2), (.5, .8, .3)]}, legs=STRIDE, wear=[tunic((216, 176, 92), 1, belt=1), cloth((156, 90, 120), [('shoulder01.L', -.05, 0, .06), ('spine02', -.2, 0, .1), ('upperleg01.R', -.26, -.18, .1)], [.03, .05, .03])], style='long', crown=GREEN),
-    'satyr': lambda: Figure('youth', .54, -25, head=(0, 30), arms={'L': [(.4, .5, .8), (.6, -.4, .6)], 'R': [(.2, -.4, -.9), (.6, 0, -.2)]}, legs=STRIDE, wear=[cloth((150, 104, 62), [('shoulder01.L', .03, 0, .04), ('spine02', .10, -.03, -.04), ('upperleg01.R', .03, -.04, .06), ('upperleg01.L', .02, .04, .04)], [.035, .045, .07, .085])], crown=GREEN, skin=(180, 112, 72)),
-}
-
-
-def props(name, s, y):
-    if name.startswith('amazon'):
-        s.put(shape(lambda G: K.box(G, (0, 0, 0), (.055, .006, .075), .006), (-.07, -.015, -.09), (.07, .015, .09), .006, np.array((216, 168, 60.)), turned=60), .27, .33, .0).put(tube([(.08, -.02, .16), (.12, -.02, .40)], .005, (150, 100, 56)))
-    if name == 'maenad':
-        s.put(shape(lambda G: K.tube(K.moved(G, (0, 0, 0), roll=90), (0, 0, 0), .055, .010), (-.07, -.02, -.07), (.07, .02, .07), .005, np.array((206, 150, 84.)), turned=80), .30, .47, .0)
-    if name == 'priestess-b':
-        for t in thyrsus((.10, -.02, .06), (.07, -.02, .50), .004):
-            s.put(t)
-
-
-for _n, _f in FOOT.items():
-    def _make(n=_n, f=_f):
-        def go(s, y):
-            s.put(f(), .20, y, .1)
-            props(n, s, y)
-        W = Wall(.40, .66, 400, BLACK).paste(lone(.40, .66, 400, BLACK, go), 0, 0)
-        return W.frame(0, 0, .40, .66, .006, (120, 84, 40)).rect(.05, .035, .35, .047, (92, 122, 74)).done(1)
-    PANELS[_n] = (.40, .66, 400, _make)
-
-
-@panel(.51, .225, 520)
-def psyches():
-    s = strip(.51, .225, 520)
-    s.put(psyche(.16, 60, over=GREEN, lean=(24, 0), arms=REACH, legs=KNEEL), .08, .03).put(psyche(.18, 40, (200, 160, 170), (206, 170, 76), legs=SIT, arms=REACH), .22, .03).put(psyche(.18, -60, over=(150, 84, 116), arms=REACH), .42, .03)
-    for x in (.14, .33):
-        s.put(pot([(.012, 0), (.022, .055)], (x, .0, .03), (190, 140, 84)))
-    W = Wall(.51, .225, 520, BLACK).paste(s.render(None), 0, 0)
-    for x in (.30, .47):
-        W.plant(x, .034, .10, int(x * 100))
-    return W.frame(0, 0, .51, .225, .006, (120, 84, 40)).done(1)
-
-
-@panel(.60, .225, 520)
-def orestes():
-    s = strip(.60, .225, 520)
-    s.put(Figure('youth', .17, 60, legs=SIT, lean=(12, 0), wear=[mantle((176, 54, 40), .8, over=None)]), .07, .03).put(Figure('youth', .18, -60, arms=REACH, wear=[cloth((92, 126, 78), [('shoulder01.L', 0, 0, 0), ('spine02', -.12, 0, 0), ('lowerleg01.L', -.1, 0, 0)], .06), cloth((92, 126, 78), [('upperleg01.L', 0, .02, 0), ('upperleg01.R', 0, -.02, 0)], .09)]), .17, .03)
-    s.put(Figure('woman', .185, -55, wear=[tunic((236, 230, 214), 1, belt=1), mantle((228, 220, 202), 1, over='L')], arms=REACH, style='bun'), .32, .03).put(Figure('girl', .13, -60, wear=[tunic((200, 160, 90), 1)], style='bun'), .40, .03)
-    s.put(Figure('old', .18, -58, legs=SIT, wear=[tunic(LILAC, 1), mantle((216, 172, 76), 1, over='L')], beard=True), .52, .03).put(block(.50, .56, .0, .05, .06, .075, (92, 126, 78)))
-    return Wall(.60, .225, 520, BLACK).paste(s.render(None), 0, 0).frame(0, 0, .60, .225, .006, (120, 84, 40)).done(1)
 
 
 # ---------- the great room, field by field ----------
@@ -798,57 +547,6 @@ def red_field():
         W.poly([(x - .035, 1.80), (x + .035, 1.80), (x + .05, 1.90), (x + .02, 1.84), (x - .02, 1.84), (x - .05, 1.90)], (206, 214, 204)).dot(x, 1.865, .014, (174, 60, 40))
     W.swag(.16, 1.14, 1.69, .09, .012, True, 4)
     return W.done()
-
-
-@panel(.34, 1.95, 300)
-def black_cone():
-    """Narrow black field with a tall cone of leaves and flowers on a golden stand with three elephants."""
-    W = Wall(.34, 1.95, 300, BLACK)
-    x, q = .17, np.random.default_rng(8)
-    W.poly([(x - .10, .02), (x + .10, .02), (x + .085, .10), (x - .085, .10)], (216, 206, 180)).tongues(x - .09, x + .09, .10, .125, (216, 206, 180), (150, 130, 100))
-    for d in (-.055, .0, .055):  # elephants
-        W.dot(x + d, .165, .027, GOLD, .024).dot(x + d + (.02 if d > 0 else -.02 if d < 0 else 0), .185, .016, (236, 196, 100)).line([(x + d * 1.4, .18), (x + d * 1.6, .145), (x + d * 1.75, .155)], .007, GOLD).rect(x + d - .02, .125, x + d - .008, .15, OCHRE).rect(x + d + .008, .125, x + d + .02, .15, OCHRE)
-    W.rect(x - .09, .205, x + .09, .222, GOLD).dot(x, .262, .034, (222, 214, 192), .036).leaf(x - .03, .25, 2.7, .07, .014, (190, 200, 180)).leaf(x + .03, .25, .4, .07, .014, (190, 200, 180)).dot(x - .012, .268, .004, BLACK).dot(x + .012, .268, .004, BLACK)
-    W.rect(x - .085, .305, x + .085, .32, GREEN).key(x - .08, x + .08, .306, .319, CREAM)
-    for s in (-1, 1):
-        W.leaf(x + s * .05, .33, np.pi / 2 + s * .25, .11, .018, GOLD).dot(x + s * .045, .41, .012, GOLD)
-    W.poly([(x - .03, .33), (x + .03, .33), (x + .02, .45), (x - .02, .45)], (112, 56, 92)).rect(x - .055, .45, x + .055, .462, GOLD)
-    for i in range(7):
-        W.leaf(x, .47, np.pi / 2 + (i - 3) * .42, .09, .014, (222, 214, 190)).leaf(x, .47, -np.pi / 2 + (i - 3) * .35, .03, .008, (222, 214, 190))
-    for i in range(760):
-        t = q.random() ** 1.25
-        y, w = .50 + t * 1.22, .060 * (1 - t * .80)
-        c = np.array((96, 128, 66)) * (.55 + .75 * q.random())
-        W.leaf(x + (q.random() * 2 - 1) * w, y, q.random() * 6.28, .028, .007, tuple(int(v) for v in c))
-        if q.random() < .10:
-            W.dot(x + (q.random() * 2 - 1) * w, y, .0055, [(214, 80, 64), (244, 226, 180), (232, 170, 70)][q.integers(3)])
-    for k in range(4):
-        y, w = .66 + k * .27, .055 - k * .010
-        W.line([(x - w - .03, y - .06), (x, y), (x + w + .03, y + .06)], .005, (170, 130, 66)).line([(x + w + .03, y - .06), (x, y), (x - w - .03, y + .06)], .005, (170, 130, 66))
-        if k % 2 == 0:
-            W.bird(x, y + .06, .55, (226, 216, 190), 1 if k else -1)
-        else:
-            W.dot(x, y + .055, .022, (232, 190, 140), .027).dot(x - .008, y + .06, .003, BLACK).dot(x + .008, y + .06, .003, BLACK).dot(x, y + .045, .004, (120, 30, 20))
-    W.poly([(x - .035, 1.73), (x + .035, 1.73), (x + .05, 1.77), (x - .05, 1.77)], (196, 146, 76)).line([(x, 1.77), (x + .04, 1.84), (x + .02, 1.86)], .012, CREAM).dot(x - .02, 1.79, .016, (190, 100, 60))
-    W.rect(0, 1.745, .02, 1.75, GOLD).rect(.32, 1.745, .34, 1.75, GOLD).rect(0, 1.94, .34, 1.95, GOLD).rect(.02, 0, .024, 1.95, OCHRE).rect(.316, 0, .32, 1.95, OCHRE)
-    return W.done()
-
-
-@panel(1.30, .66, 230)
-def black_socle():
-    W = Wall(1.30, .66, 230, BLACK).frame(.0, .0, 1.30, .66, .006, (120, 84, 40))
-    for s in (-1, 1):  # big scrolls round a mask
-        for k in range(3):
-            c = .65 + s * (.17 + .17 * k)
-            t = np.linspace(0, 5.2, 30)
-            r = (.095 - .016 * k) * (1 - t / 7)
-            W.line([(c - s * np.cos(q) * a, .31 + (1 if k % 2 else -1) * np.sin(q) * a) for q, a in zip(t, r)], .011, (196, 172, 96)).leaf(c, .31 + .07, 1.2, .08, .014, GREEN).leaf(c, .31 - .07, -1.2, .08, .014, GREEN).dot(c, .31, .013, (206, 90, 60))
-    W.dot(.65, .32, .055, (224, 206, 160), .07).dot(.632, .335, .006, BLACK).dot(.668, .335, .006, BLACK).dot(.65, .295, .014, (110, 40, 26), .008)
-    for i in range(9):
-        W.leaf(.65, .37, .35 + i * .30, .06, .012, GREEN)
-    for x in (.08, 1.22):
-        W.plant(x, .03, .30, int(x * 10) + 1)
-    return W.rect(0, .012, 1.30, .03, (92, 122, 74)).done()
 
 
 @panel(1.60, 1.10, 230)
@@ -925,13 +623,7 @@ def black_field(i):
     return f
 
 
-for _i in range(3):
-    PANELS[f'black-field-{_i}'] = (1.75, 2.35, 200, black_field(_i))
-
-
-@panel(.62, 2.35, 230)
-def white_vista():
-    return Wall(.62, 2.35, 230, WHITE).vista(.02, .60, .28, 2.30, (238, 232, 214), (218, 186, 116), (180, 70, 46), 31).rect(.12, .06, .50, .22, SEA).frame(.12, .06, .50, .22, .010, PURPLE).poly([(.16, .10), (.40, .10), (.44, .13), (.14, .13)], (110, 66, 40)).rect(.27, .13, .277, .20, (110, 66, 40)).poly([(.28, .14), (.28, .195), (.36, .15)], CREAM).done()
+PANELS['black-field-1'] = (1.75, 2.35, 200, black_field(1))
 
 
 @panel(1.75, .80, 200)
@@ -988,17 +680,6 @@ def yellow_vista():
 def yellow_upper():
     W = Wall(1.60, 1.60, 200, (228, 180, 86)).tongues(0, 1.60, 0, .06, CREAM, (176, 110, 60))
     return W.vista(.05, .75, .10, 1.52, (236, 206, 130), (246, 230, 186), (166, 60, 44), 43).vista(.85, 1.55, .10, 1.52, (236, 206, 130), (246, 230, 186), (166, 60, 44), 44).rect(0, 1.54, 1.60, 1.60, (150, 52, 36)).done()
-
-
-@panel(1.60, 2.10, 230)
-def red_picture_field():
-    W = Wall(1.60, 2.10, 230, (160, 44, 32)).frame(.02, .02, 1.58, 2.08, .03, GOLD).frame(.055, .055, 1.545, 2.045, .006, (90, 24, 20)).scroll(.10, 1.50, .16, .11, GOLD, GREEN, 12)
-    return W.swag(.16, 1.44, 1.95, .18, .018, True, 12).done()
-
-
-@panel(.80, 2.10, 230)
-def blue_vista():
-    return Wall(.80, 2.10, 230, WHITE).vista(.03, .77, .04, 2.06, (126, 164, 178), (236, 224, 190), (190, 80, 50), 51).frame(0, 0, .80, 2.10, .02, (90, 30, 26)).done()
 
 
 # ---------- small rooms ----------
@@ -1079,24 +760,6 @@ def priapus():
     return bordered(s.render((130, 108, 78)), 420, .42, .76, PURPLE, b=.012)
 
 
-@panel(1.30, 1.50, 420)
-def lararium():
-    """The shrine of the house gods: the Genius in a toga between two dancing Lares; below, a crested snake at an altar."""
-    s = Scene(1.30, 1.50, 420).back(lambda x, y: np.array((238, 230, 210.)) * (1 + .04 * R.noise(np.stack([x, y], -1), 6, 5))[..., None])
-    g = Figure('old', .72, 0, arms={'R': [(.35, -.4, -.75), (.9, -.2, .1)], 'L': [(.2, .5, -.8), (.9, 0, .2)]}, wear=[tunic((238, 232, 216), .8), mantle((236, 228, 210), .95, over='L', edge=(120, 40, 90))], style='veil', hair=(232, 224, 206))
-    s.put(g, .65, .62, .2).put(pot([(.004, 0), (.034, .010)], (.50, .0, .96), GOLD)).put(pot([(.03, 0), (.03, .10), (.034, .104)], (.80, .02, 1.0), (150, 98, 54)))
-    for x, k in ((.24, 1), (1.06, -1)):
-        l = Figure('youth', .66, 14 * k, arms={'R' if k > 0 else 'L': [(.1, -.6 * k, .9), (.1, .1 * k, 1)], 'L' if k > 0 else 'R': [(.3, .5 * k, -.8), (.9, .1 * k, .1)]}, legs=STRIDE if k > 0 else {'R': [(.62, -.1, -1), (-.05, 0, -1)], 'L': [(-.35, .1, -1), (-.62, 0, -1)]}, wear=[tunic((206, 184, 110), -.1, belt=1), cloth((172, 54, 42), [('shoulder01.L', .04, 0, .02), ('spine03', .10, 0, -.02), ('upperleg01.R', .06, 0, .08)], .03)], crown=GREEN, boots=(150, 98, 54))
-        s.put(l, x, .64, .2)
-        s.put(tube([(x - .13 * k, .1, 1.36), (x - .11 * k, .1, 1.41), (x - .05 * k, .1, 1.42)], [.006, .012, .018], GOLD)).put(tube([(x - .05 * k, .1, 1.42), (x + .06 * k, .1, 1.36), (x + .13 * k, .1, 1.12)], .003, (200, 190, 170)))
-    s.put(snake([(.10, .0, .10), (.22, 0, .22), (.38, 0, .12), (.54, 0, .26), (.70, 0, .14), (.86, 0, .28), (.97, 0, .36), (1.04, 0, .44), (1.06, 0, .45)], .034, (150, 120, 50))).put(tube([(1.01, 0, .455), (1.03, 0, .480), (1.055, 0, .46)], [.004, .012, .003], (190, 50, 40)))
-    s.put(block(1.09, 1.21, .0, .1, .06, .30, (206, 186, 150))).put(block(1.07, 1.23, -.02, .12, .30, .33, (224, 206, 170))).put(R.ball(np.array([1.12, .02, .35]), .022, 7) + (np.array((232, 214, 180.)), R.normals(*R.ball(np.zeros(3), .022, 7)))).put(R.ball(np.array([1.17, .02, .35]), .022, 7) + (np.array((206, 120, 70.)), R.normals(*R.ball(np.zeros(3), .022, 7))))
-    W = Wall(1.30, 1.50, 420, WHITE).paste(s.render((196, 180, 150)), 0, 0).rect(0, .585, 1.30, .61, (156, 52, 38)).rect(0, 0, 1.30, .05, (120, 128, 80))
-    for i, x in enumerate((.06, .30, .52, .78, .96, 1.26)):
-        W.plant(x, .04, .13 + .04 * (i % 2), i)
-    return W.swag(.10, .62, 1.47, .10, .012, True, 21).swag(.68, 1.20, 1.47, .10, .012, True, 22).frame(0, 0, 1.30, 1.50, .018, (156, 52, 38)).done(1)
-
-
 @panel(1.40, 1.90, 200)
 def black_room():
     return Wall(1.40, 1.90, 200, BLACK).frame(.06, .06, 1.34, 1.84, .012, (206, 158, 74)).frame(.11, .11, 1.29, 1.79, .004, (130, 104, 70)).swag(.18, 1.22, 1.70, .16, .016, True, 24).bird(.70, .92, 1.5, (206, 196, 170), 1).rect(.52, .81, .88, .825, GREEN).done()
@@ -1135,6 +798,24 @@ def white_floor():
     return W.done(1)
 
 
+def aged(im, n):
+    """Our own painting beside photographs of the real walls: quieter colours, stains and the grain of old plaster."""
+    im, h, w = im.astype(float), *im.shape[:2]
+    grey = im.mean(2, keepdims=True)
+    im = (grey + (im - grey) * .74) * np.array((.93, .915, .89))
+    stain = R.grain(h, w, .55, len(n)) * 1.0
+    wear = R.grain(h, w, .035, len(n) + 9)
+    im = im * (1 + .10 * stain + .07 * wear)[..., None] + 7
+    return np.clip(im, 0, 255).astype(np.uint8)
+
+
+def photographs():
+    """The walls straightened out of photographs by photos.py go on the same sheet."""
+    import photos as F
+    for n, (w, h, _, _) in F.MADE.items():
+        PANELS[n] = (w, h, None, lambda n=n: np.asarray(Image.open(os.path.join(F.OUT, n + '.webp')).convert('RGB')))
+
+
 def pack(items):
     """Shelves, tallest first."""
     at, x, y, row = {}, 4, 4, 0
@@ -1152,12 +833,13 @@ def pack(items):
 
 def one(n):
     w, h, px, f = PANELS[n]
-    im = f()
+    im = f() if px is None or 'floor' in n else aged(f(), n)
     print(n, im.shape, flush=True)
     return n, im
 
 
 def main():
+    photographs()
     import multiprocessing as mp
     a = sys.argv[1:]
     names = a[1:] if a[:1] == ['--only'] else list(PANELS)

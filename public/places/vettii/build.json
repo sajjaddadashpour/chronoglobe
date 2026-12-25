@@ -1,16 +1,16 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/vettii/place.json": "abcc871c5fc7ab5e4c0a1fcc5a61079d48f135cb4b894942d1ee19212b9dc4f0",
+  "public/places/vettii/place.json": "028fc13dfe3263bcb4cf6f416970fe0efecd4bc3f56b076f84ba18af6c7fc230",
   "tools/places/lib.mjs": "f97c9a0955b79909f54aa2f43e796657a3f5849a76e0cf5541e9c36a021952fb",
-  "tools/places/vettii/model.mjs": "0cd8acb6a64fb50c75a30b1880de5e30b7254e357ede3b9a6917c0426758db61",
+  "tools/places/vettii/model.mjs": "e04d514bbadc35a90e865b8df2e012cef66594676949b6a7b530eb96bf603bab",
   "tools/places/vettii/garden.mjs": "f6bc88831a6f493e1625de64b4623f80a75cac26355b7746d264b31ad3070e3e",
   "tools/places/vettii/terrain.json": "936a23a7539c56dba61d4410bdef05a90dc72adb876d679772db971667a3ec2f",
-  "public/places/vettii/reliefs.json": "625228a11a5970df04a8548156fa2e640360443792ca88926a76e969bdc51db8",
+  "public/places/vettii/reliefs.json": "8b1584435c88e4a078d6a86c87f16090f14eccc451248092faf3b21d32e94e26",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/vettii/plan.mjs": "7350516d9aeda7058c93072d186d018659885a3d6ab1e1829eeea573f60e5d8d",
   "tools/places/vettii/town.mjs": "58837fa1737ee995ff934254b9ce4a264f16c7e6d9406d6450adb0eac2b415d8",
-  "tools/places/vettii/walls.mjs": "e0258bde2dd86abd1a231630acf1846881bba573334a1f900951671bf8e7c053"
+  "tools/places/vettii/walls.mjs": "790273034c718f8cc003eaff1629de1d31c7d564da59f6d58bc28b1c34e43a5b"
  },
  "phases": {
   "before": {
@@ -67,12 +67,12 @@
     "vesuvius",
     "walls"
    ],
-   "triangles": 3128247,
-   "bytes": 2005552,
-   "shape": "8a79dcba0b7f4e0af2bf01228d5f6b7905b1ff3a4fd775ea97f5a76e2944c0dc",
+   "triangles": 3128797,
+   "bytes": 2005888,
+   "shape": "53bd178da30e6c45ac94f5af1b53ac452b0a0f6bd8eadff8c61819088acc308a",
    "files": {
-    "model-complete.glb": "74405358a648e3008a37ab6e5c08263b1a8bcc2875ff71f5cf952cca7b9cdbfa",
-    "walk-complete.json": "b827103271fa331147af40084cf339eda6b67ecf9884f56548b94d90e5799b29"
+    "model-complete.glb": "607ab5062a56b0b36737b898209cce575d0cda603782d6ae36aae52af78bb92e",
+    "walk-complete.json": "f0ec62628993bea04dd8fa7cf9b999929a4616f80748ab0ab337f5ba97806825"
    }
   },
   "eruption": {
@@ -111,12 +111,12 @@
     "vesuvius",
     "walls"
    ],
-   "triangles": 4228801,
-   "bytes": 2495484,
-   "shape": "a0de818795e845da9e2f1f405e8a98fc9a03d961a0355b61fea4fe517431a72d",
+   "triangles": 4229281,
+   "bytes": 2495844,
+   "shape": "6828a30ab7d0df5f5a006d70c5a553f93a65700646407cf46fd600f452437b29",
    "files": {
-    "model-eruption.glb": "6716a2d5d06113cde9e783ac466980feadc3d702b11769054cdbb40c2762bd7d",
-    "walk-eruption.json": "d5aab426d84aae40b7881cef5b4832c7cb451adcc8015caa84970d2fbaed8051"
+    "model-eruption.glb": "97a76cbf367f067d655dc644da9a6c3c1197d33f979dd84b6eb4763e4144dc41",
+    "walk-eruption.json": "38ce4c59287b1969718e156cea0b28578a0c4842ab84d2f248fb605d0e90f8fd"
    }
   },
   "ruin": {
@@ -151,11 +151,11 @@
     "vesuvius",
     "walls"
    ],
-   "triangles": 2612802,
-   "bytes": 1277396,
-   "shape": "f2d1fb84382f3e9c094a801fcc0199cbf40d834ca76a9ce0ef158c07c8b85e0a",
+   "triangles": 2612794,
+   "bytes": 1277328,
+   "shape": "88dacede50296e5fbf4f8bba05f07df2f332d4c9daddb4b28b63215e58163dd4",
    "files": {
-    "model-ruin.glb": "5df87e3795f49fd1bac0386846f34152b9a15e4b98ff106716a81b3b4630b9f6",
+    "model-ruin.glb": "22a443f9162b1246f0a292216e9de7f82be3621d2b845610c2f54b8c9a06f3d7",
     "walk-ruin.json": "f058e1f25f3e232dc074c0473f5312265d40d2583d53f0474157cc4e869dfb4f"
    }
   }

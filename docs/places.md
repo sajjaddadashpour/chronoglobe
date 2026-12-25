@@ -176,6 +176,18 @@ wherever the sky is open, birds fall silent, and the mountain rumbles.
 A material with `clean: 1` loses the stains of the scanned surface: for fresh plaster and paint. An atlas of flat paintings
 needs no relief: `form` in the picture settings gives the size of a small form map.
 
+### Walls from photographs
+
+Where a painted wall survives, use it (see `tools/places/vettii/photos.py`, which is short enough to copy):
+
+1. Pick photographs with a clear author and licence, taken straight on or at a mild angle, and evenly lit. Fetch each once, slowly.
+2. For every piece of wall write down its four corners in the photograph and its size in metres. A picture of known size on the
+   same wall gives the scale of the rest.
+3. Fill lost plaster: `twin` copies the mirror image, `clone` sound plaster nearby. Never invent a figure; leave it out and say so.
+4. `even` takes out sunlight and stains across a plain field, `tone` evens the colours between photographers.
+5. In `walls.mjs`, `by` names the panels of one wall from left to right (`~` mirrors, `*1.4` widens). Lay the framed picture
+   again on top from a closer photograph. Then credit everybody: in `sources`, on the cards, and in `photos/CREDITS.md`.
+
 ### The spoken guide, people at work and moving water
 
 - **Guide.** Give every stop of `path` a `text` and a `know` (one or two sentences on how we know it). Then add
@@ -200,14 +212,14 @@ nearly every room, height, painting and statue, and the house still stands. Use 
 
 | Question | What to aim for | House of the Vettii |
 |---|---|---|
-| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 16 sources, 88 written assumptions |
+| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 19 sources, 91 written assumptions |
 | Is it the right size? | rooms within half a metre of the best plan | rooms are read from the city map and set square, which moves a wall by up to half a metre |
 | How much is known, not guessed? | say it in numbers | 24 of 40 parts survive or were dug out, 4 are reconstructed, 1 is argued over, 11 are illustration |
-| Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the garden and the painted rooms come close; painted figures and faces do not |
+| Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the rooms with the real walls stand beside it; people close by do not |
 | Is there life? | people, plants, water, sound, a language | all five; the Latin is a computer voice |
 | Can one touch the real thing? | two or more museum pieces, and one text in the original | three pieces, two texts |
 | Can a child follow it? | a guided path of ten stops or fewer for the main date, in short sentences, read aloud slowly | ten stops, each about 20 seconds |
-| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 13.6 MB, on a phone 6.2 MB |
+| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 15.5 MB, on a phone 6.4 MB |
 | Does it run well on a phone? | 30 pictures a second on a real phone | **not measured yet** |
 | Has someone who knows looked at it? | one specialist per place | **not yet** |
 
@@ -221,20 +233,23 @@ area, the garden court of the Vettii, and answered it part by part.
 | Planting | good, labelled as imagined | nobody knows which plants stood in which bed |
 | People | good at a few metres, not close by | faces and hands are simple, and clothes do not swing |
 | Spoken guide | ready after one person has listened to it | checked by machine only |
+| Walls of the colonnade | ready after a specialist has looked | photographs of the real panels; one design repeats, and the plants below are ours |
 | Statuettes | **not ready** | shaped after a text; the real nine can be compared in photographs |
-| Painted figures on the walls | **not ready** | ours, from a description; the real ones survive and are far better |
 | Speed on an ordinary computer and phone | **not measured** | we only have a machine without a graphics card |
 
 What this place taught us:
 
-- **A written description by the excavator is worth more than photographs.** Mau's report gave sizes, colours and the order of
-  every wall. The photographs we could find were mostly not free, or could not be fetched by a program.
+- **Use the real thing where it survives.** We first painted every wall anew by code. Twenty free photographs of the real walls,
+  straightened by `photos.py`, did more for the house than all other work on it together.
+- **A written description and photographs check each other.** Mau's report gives the size and the order of every picture, and says
+  which hand it is on; the photographs show how the wall was divided. Side by side they showed that we had hung Hercules, Dirce,
+  Hero and Ariadne on each other's walls, and Cyparissus on the wrong one.
 - **Read the list again before calling a room finished.** The first version had the right statues at the wrong columns and six-armed
   fountains that never existed. The positions were in the report all along.
 - **Movement does more than detail.** A lady walking past, a gardener who bends and a thread of falling water changed the court
   more than any new surface.
-- **The more a place is recorded, the more our own painting shows.** Architecture, light and plants can be brought close to
-  the best. Painted figures cannot, with code alone. The next big step in quality is a painter, or free scans of the walls.
+- **Beside a real wall, our own painting looks like a poster.** What we still paint ourselves is made quieter and stained
+  (`aged` in `paintings.py`), so that the eye is not pulled to the invented parts.
 - **One phase may need its own weather.** The day of the eruption is the same house under another sky, and that was cheaper
   than new models.
 - **Tell a tragedy by an empty room.** No bodies are shown. An eyewitness speaks instead.
@@ -247,10 +262,16 @@ What this place taught us:
   full publication (1898) was not opened.**
 - The plan is measured from the map of the Pompeii Bibliography and Mapping Project. We drew our own and copied nothing, but
   found no licence for the data. Ask before going live.
-- All paintings are ours, made by `tools/places/fresco.py` from the description. A specialist should compare them with the walls.
-- Italy has its own rules for commercial pictures of state monuments. We show no photograph of the house, but
-  someone should check before the site earns money with this place.
-- Our choices for a map that children visit: Cupids and child statues wear clothes, the Priapus by the door is covered, and the
+- The walls of the yellow room, the room of Ixion, the great dining room (its lower part), the colonnade and the house shrine, and
+  the picture of Ariadne in room d, are photographs of the real walls by three people on Wikimedia Commons, all CC BY-SA 4.0:
+  see `tools/places/vettii/photos/CREDITS.md`. The sheet made from them, `relief-colour.webp`, is under the same licence. All
+  other paintings are ours, made by `tools/places/fresco.py` from the description.
+- Filled in by us: lost plaster (from the mirror image of the same wall), the lost sky above Dirce, the plain top of the shrine.
+  Left out: the other floating couples of the great room. A specialist should look at all of it.
+- **Italy has its own rules for commercial pictures of state monuments** (the code of cultural heritage). The photographers' licence
+  does not settle them. Someone should check, or ask the park, before this place goes live on a site that earns money.
+- Our choices for a map that children visit: the photographed walls are shown as they are, so gods, heroes and Cupids are nude as in
+  any museum. Cupids and child statues that we made ourselves wear clothes, the Priapus by the door is covered, and the
   erotic pictures in the cook's room are left out. The cards say so.
 - The neighbours, the furniture, the plants and all people are illustrations. Real plans of the neighbouring houses exist.
 - Vesuvius has today's shape. The pumice depth at this hour is an estimate; the final depth is measured.
