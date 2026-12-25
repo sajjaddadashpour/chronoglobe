@@ -249,6 +249,62 @@
     "Radiocarbon dating at Lepenski Vir, Scientific Reports 2018, opened 2026-12-25: https://pmc.ncbi.nlm.nih.gov/articles/PMC6155048"
    ],
    "pr": null
+  },
+  {
+   "id": "2026-12-25-africa-1900-1910",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1900 and 1910: Africa has the colonies of that time. Both maps drew it as it stood about 1880, so the colonies of the 1890 map came and went again. The shapes are the 1914 map's, with what was still different: Libya is Ottoman, Morocco is whole, German Kamerun is smaller, and in 1900 the Boer republics, the Cape and Natal are separate. These are claims agreed in Europe. Many peoples inside them still ruled themselves, and the map does not show that yet.",
+   "places": [
+    "French West Africa",
+    "Anglo-Egyptian Sudan",
+    "Congo Free State",
+    "Belgian Congo",
+    "German East Africa",
+    "Portuguese Angola",
+    "Egypt",
+    "Ottoman Empire",
+    "Morocco",
+    "Transvaal",
+    "Orange Free State",
+    "Cape Colony",
+    "Natal",
+    "Union of South Africa",
+    "Sokoto Caliphate"
+   ],
+   "years": [
+    1900,
+    1910
+   ],
+   "sites": [],
+   "sources": [
+    "English Wikipedia, \"Scramble for Africa\" (by the end of the 19th century Europe claimed nearly the whole continent), opened 2026-12-25: https://en.wikipedia.org/wiki/Scramble_for_Africa",
+    "English Wikipedia, \"Neukamerun\" (France gave this land to Germany on 4 November 1911), opened 2026-12-25: https://en.wikipedia.org/wiki/Neukamerun",
+    "English Wikipedia, \"Italian Libya\" (Ottoman until 1911), opened 2026-12-25: https://en.wikipedia.org/wiki/Italian_Libya",
+    "English Wikipedia, \"Union of South Africa\" (formed 31 May 1910), opened 2026-12-25: https://en.wikipedia.org/wiki/Union_of_South_Africa",
+    "English Wikipedia, \"Orange Free State\" (annexed 28 May 1900, ended 31 May 1902), opened 2026-12-25: https://en.wikipedia.org/wiki/Orange_Free_State"
+   ],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-somaliland-1914",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1914: British and Italian Somaliland have their own names back. They were the wrong way round. Jubaland belongs to British East Africa alone. Italy got it in 1924 and 1925.",
+   "places": [
+    "British Somaliland",
+    "Italian Somaliland",
+    "British East Africa"
+   ],
+   "years": [
+    1914
+   ],
+   "sites": [],
+   "sources": [
+    "English Wikipedia, \"Jubaland\", opened 2026-12-25: https://en.wikipedia.org/wiki/Jubaland",
+    "The 1920 map of the same source (historical-basemaps), which has the two names the right way round"
+   ],
+   "pr": null
   }
  ]
 }
