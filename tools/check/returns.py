@@ -5,7 +5,7 @@ It reads the map snapshots in order and asks, for every point of a one-degree gr
 When a name goes away and later comes back over the same land, that is a return. Some returns are history:
 Poland, or a province that changed hands twice. Others are a mistake with one cause. Several maps here were
 made by copying another year's map (data/year_bases.json), so an old border can come back with the copy. That
-is how Latin America went back to Spanish viceroyalties in 1849 (found by the travelers Lacuna and Tidings), and
+is how Latin America went back to Spanish viceroyalties in 1849 (found by the traveler Tidings), and
 Africa to the states of 1880 in 1900 (found by this check).
 
 The check knows no history, so it only asks. Every return known when it was added is in

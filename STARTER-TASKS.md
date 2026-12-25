@@ -10,6 +10,7 @@ Route: **S** = can be done by reading and reporting (works as a Serai trail, no 
 | C02 | flag a legend shown as history | `data/rulers/japan.json`, early emperors |
 | C03 | check a date against a source | `public/data/sites.json`, three site ranges |
 | C04 | fix a doc | done 2026-12-25: the README says 81 |
+| C12 | mend a map | lines that start "map is wrong" in `tools/check/returns-baseline.json` |
 | C11 | find a break | sites with no entry in `public/data/site_periods.json` |
 | C05 | add missing rulers | `ca-kara-khitai` in `data/polities.json` |
 | C06 | add a missing source | polities with `"sources": []` |
@@ -49,3 +50,6 @@ Pick any five records with `confidence: parsed-list` in `data/rulers/` (these we
 
 ## C11: find a break (route S or PR)
 49 of the 81 sites have no entry in `public/data/site_periods.json`, so their pages say that nobody has checked. Pick one. Open its Wikipedia article and one other source, and look for three things: years when nobody lived there, people who came later, and which statement the map's two years come from. `data/SCHEMA.md` has the fields. If the sources disagree, use `disputed` and say who says what. Done when: the site has an entry with sources you opened, or your note says that you looked and found nothing.
+
+## C12: mend a map (route PR)
+`tools/check/returns-baseline.json` lists land that goes back to an earlier holder. Lines that start "map is wrong" say which years are wrong and why. Pick one and open a second source, because the notes rest on Wikipedia alone. Then mend the shape. `tools/slides/africa_1900.py` and `tools/slides/lost_land.py` show how to do it with shapes that the maps already hold and without a geometry library. Biggest first: 1815 gives the Marathas land from Hyderabad to Kashmir, 1800 and 1810 write Bundelkhand from Delhi to Dhaka, and 1945 has India, Pakistan and Bangladesh two years early. Done when: the city tests pass, no named shapes overlap that did not before, the line is gone from the list, and the change log has an entry.

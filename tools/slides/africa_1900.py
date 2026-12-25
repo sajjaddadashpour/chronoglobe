@@ -210,18 +210,17 @@ def main():
     def load(p):
         with open(p, encoding='utf-8') as fh:
             return json.load(fh)
-    p, of_1920 = os.path.join(DATA, 'world_1914.geojson'), load(os.path.join(DATA, 'world_1920.geojson'))['features']
-    m = load(p)
-    of_1914, bad, todo = somaliland(m['features']), [], []
-    if of_1914 != m['features']:
-        todo.append((p, {**m, 'features': of_1914}))
-    for y in YEARS:
-        p = os.path.join(DATA, f'world_{y}.geojson')
-        m = load(p)
-        new = repair(y, m['features'], of_1914, of_1920)
-        bad += problems(y, new)
-        if new != m['features']:
-            todo.append((p, {**m, 'features': new}))
+    of_1914 = somaliland(load(os.path.join(DATA, 'world_1914.geojson'))['features'])
+    of_1920 = load(os.path.join(DATA, 'world_1920.geojson'))['features']
+    bad, todo = [], []
+    for y in YEARS + (1914,):
+        for p in (os.path.join(DATA, f'world_{y}.geojson'), os.path.join(DATA, 'detail', f'world_{y}.orig.geojson')):
+            if os.path.exists(p):
+                m = load(p)
+                new = somaliland(m['features']) if y == 1914 else repair(y, m['features'], of_1914, of_1920)
+                bad += problems(y, new) if y != 1914 else []
+                if new != m['features']:
+                    todo.append((p, {**m, 'features': new}))
     for b in bad:
         print('FAIL', b)
     if bad:
