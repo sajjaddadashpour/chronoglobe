@@ -1,9 +1,9 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/persepolis/place.json": "a5885101914d2c8dbc68b7544f839098846b6060464947ebb912788d87be7a88",
+  "public/places/persepolis/place.json": "2b4de9f7e1faabf21d66eac787c38e1b2b3a68786e88391570522da00726406a",
   "tools/places/lib.mjs": "932f66b72badf903e993af074136333892e1ff3b9467029d598c0fbe05465bc6",
-  "tools/places/persepolis/model.mjs": "6e0bd798313979666bf523a5d2ec1ddcac61817118c3c201734e354ac43d5cd2",
+  "tools/places/persepolis/model.mjs": "9bb4f1e7615a5f0f0f43857fd3b30e444262a18174fc03734c9c54e0d721ae32",
   "tools/places/persepolis/garden.mjs": "a03207cd89b70ca309bddd5e3fe453ec403596b6f52f14909d5f5e7751e0ca1c",
   "tools/places/persepolis/terrain.json": "a6658b2f601c1d6275bdf6eb9c6c75c8143b1393a6b9aba162b09f33a5c5e42b",
   "public/places/persepolis/reliefs.json": "22802bb8b1aebed51be580a797d106a897b70555dabf4737507558dfd39d4451"
@@ -112,10 +112,10 @@
     "tripylon-walls"
    ],
    "triangles": 11597948,
-   "bytes": 4183920,
-   "shape": "be347757b272fcc79ef80fe2d8fab71194ed35db763df6ea7ab3c650f04b0640",
+   "bytes": 4183968,
+   "shape": "2b5a11fa66f4742d4c4bed9530d4b818c576c268e776061de24b2f329e289a35",
    "files": {
-    "model-complete.glb": "9cd82991b5881aef97bd3df31b4b8e234fbb1408972b56c2985fbaf440345120",
+    "model-complete.glb": "c976c4793f440af2aaa156c78731973a841ffdfaa32cc5f68399f89702dc880a",
     "walk-complete.json": "7d2b889245890ef8cb38b1926d8c8460a18bf105d8592e594c4099245b5145ed"
    }
   },
@@ -163,10 +163,10 @@
     "unfinished-gate"
    ],
    "triangles": 6603428,
-   "bytes": 2887664,
-   "shape": "7223119d05cdd4793528e6b192a897de13e03f745de521df3792679135efc5ca",
+   "bytes": 2887712,
+   "shape": "660d9d3e25633b33870a0b1d223c683ffe5c365785634a3013b67d27c0e01387",
    "files": {
-    "model-burned.glb": "8baf2e4e8302fad84e53b1ab372eeecf103eac31a969c8acb0d250d3e8af5047",
+    "model-burned.glb": "2bd974211167553ef75223631607da5802d1676aff1bf5dfd7ab3e269fc33d22",
     "walk-burned.json": "ff8b5ea74923f088b2ade6573e134ffa33dcdd11222aeb78ed14ff155dd58cf8"
    }
   }
