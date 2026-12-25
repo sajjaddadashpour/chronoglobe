@@ -3343,8 +3343,312 @@
     0
    ],
    "reach": 30
+  },
+  {
+   "id": "gate-real",
+   "name": "The real guards today",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    13.4,
+    127.9,
+    4.6
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 26,
+   "museum": {
+    "what": "Stone guardian, still at its gate",
+    "date": "486 to 465 BCE",
+    "holder": "Persepolis, the Gate of All Lands",
+    "credit": "Built by King Xerxes",
+    "rights": "Photo: Marco Prins, Livius.org, CC0.",
+    "url": "https://www.livius.org/pictures/iran/persepolis/persepolis-gate-of-all-nations/persepolis-goan-lamassu",
+    "image": "https://www.livius.org/storage/9052/conversions/persepolis_gate_all_nations_26-default.jpg",
+    "alt": "Weathered stone bull with wings, a tall crown and a long curled beard; its face is broken"
+   },
+   "text": [
+    "The crown, the curled hair, the beard and the wings survive. The face does not."
+   ],
+   "sources": [
+    {
+     "id": "livius-gate",
+     "says": "Bulls with the head of a bearded man, which came from Babylonia and Assyria and \"warded off evil\"."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "Plates 9 and 11 show what survives."
+    }
+   ]
+  },
+  {
+   "id": "gold-plates",
+   "name": "Gold under the walls",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    35.2,
+    31.2,
+    2.4
+   ],
+   "face": [
+    -1,
+    -1
+   ],
+   "reach": 62,
+   "text": [
+    "Each of the two stone boxes, 45 cm wide, held one plate of gold and one of silver, 33 cm square. All four carry the same words, in Old Persian, Elamite and Babylonian.",
+    "Four coins of gold and two of silver lay under the box in this corner. Under the other lay four of gold and three of silver.",
+    "We have not found a free photo of the plates that we could check, so we show their words."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "Friedrich Krefter calculated where the lost corners had been, and found a box in each (pp. 70 and 79)."
+    },
+    {
+     "id": "livius-dph",
+     "says": "The text on the plates, called DPh by scholars."
+    }
+   ],
+   "kind": "text",
+   "label": "confirmed",
+   "lines": [
+    [
+     "θātiy Dārayavauš xšāyaθiya: ima xšaçam taya adam dārayāmiy",
+     "King Darius says: This is the kingdom that I hold,"
+    ],
+    [
+     "hacā Sakaibiš tayaiy para Sugdam, amata yātā ā Kūšā",
+     "from the Scythians beyond Sogdia to Kush,"
+    ],
+    [
+     "hacā Hiⁿdauv, amata yātā ā Spardā",
+     "from Sind to Sardis."
+    ]
+   ]
+  },
+  {
+   "id": "penelope",
+   "name": "A Greek statue in the storehouse",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    190,
+    -94.4,
+    -1.3
+   ],
+   "face": [
+    -1,
+    -0.2
+   ],
+   "reach": 24,
+   "museum": {
+    "what": "Marble statue of a seated woman",
+    "date": "400s BCE",
+    "holder": "National Museum of Iran, Tehran",
+    "credit": "Found in the Treasury of Persepolis",
+    "rights": "Photo: Marco Prins, Livius.org, CC0.",
+    "url": "https://www.livius.org/pictures/iran/persepolis/persepolis-treasury/penelope",
+    "image": "https://www.livius.org/storage/7730/conversions/penelope-default.jpg",
+    "alt": "Marble body of a seated woman in a finely folded dress, without its head"
+   },
+   "text": [
+    "Her body, broken in two, lay in a corridor of this building. A piece of her right hand lay near a large hall.",
+    "Scholars call the type “Penelope” after later copies. Whom she shows is not certain. The place of this mark is our choice."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1957",
+     "says": "The find-spots, the marble, and the open question whether the statue was \"booty of war, a gift or tribute, or an object of trade\" (pp. 66-67)."
+    },
+    {
+     "id": "livius-treasury",
+     "says": "It may have been taken from Greece in the war of 480 to 479 BCE, or it may have been a gift."
+    }
+   ]
+  },
+  {
+   "id": "treasury-tablet",
+   "name": "A clay tablet from the Treasury",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    166,
+    -93.6,
+    -1.6
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 24,
+   "museum": {
+    "what": "Clay tablet in the Elamite language",
+    "date": "400s BCE",
+    "holder": "Persepolis Museum",
+    "credit": "Found in the Treasury of Persepolis",
+    "rights": "Photo: Jona Lendering, Livius.org, CC0.",
+    "url": "https://www.livius.org/pictures/iran/persepolis/persepolis-treasury/a-persepolis-treasury-tablet/",
+    "image": "https://www.livius.org/site/assets/files/18143/persepolis_tablets1.jpg",
+    "alt": "Small clay tablet covered with rows of wedge-shaped signs"
+   },
+   "text": [
+    "Tablets like this one order the treasurer to pay silver to workers: stone carvers, woodworkers, goldsmiths. They were tied to a string and sealed.",
+    "The place of this mark is our choice."
+   ],
+   "sources": [
+    {
+     "id": "cameron1948",
+     "says": "More than 750 tablets and fragments. The baking \"was accidental in the holocaust that consumed so much at Persepolis\"."
+    }
+   ]
+  },
+  {
+   "id": "audience",
+   "name": "The king receives a guest",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    160,
+    -88,
+    -1.2
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 30,
+   "museum": {
+    "what": "Stone relief",
+    "date": "About 500 to 480 BCE",
+    "holder": "National Museum of Iran, Tehran",
+    "credit": "Found in the Treasury of Persepolis",
+    "rights": "Photo: Marco Prins, Livius.org, CC0.",
+    "url": "https://www.livius.org/pictures/iran/persepolis/persepolis-apadana/persepolis-apadana-north-stairs/persepolis-apadana-central-relief/proskynesis-relief",
+    "image": "https://www.livius.org/storage/1960/conversions/proskynesis-default.jpg",
+    "alt": "Carved king on a throne with a long staff, a prince behind him, and an official who greets him with a hand at his mouth"
+   },
+   "text": [
+    "A king sits on his throne, with the crown prince behind him. An official in Median dress greets him across two incense burners. The king is usually called Darius, but that is not certain.",
+    "One of the pair is in Tehran. The other was left in the Treasury. The place of this mark is our choice."
+   ],
+   "sources": [
+    {
+     "id": "livius-audience",
+     "says": "The two reliefs stood on the Apadana stairs first and were moved to the Treasury later. \"It is not known why these reliefs were removed.\""
+    },
+    {
+     "id": "schmidt1953",
+     "says": "Found them in a court of the Treasury and thought that they had been made for it (pp. 162-169)."
+    }
+   ]
+  },
+  {
+   "id": "stanley",
+   "name": "Stanley was here",
+   "phases": [
+    "burned"
+   ],
+   "at": [
+    -20.4,
+    122.7,
+    1.9
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 30,
+   "museum": {
+    "what": "A name cut into the gate",
+    "date": "1870 CE",
+    "holder": "Persepolis, the Gate of All Lands",
+    "credit": "Cut by Henry Morton Stanley",
+    "rights": "Photo: Jona Lendering, Livius.org, CC0.",
+    "url": "https://www.livius.org/pictures/iran/persepolis/persepolis-gate-of-all-nations/persepolis-goan-signature-of-stanley/",
+    "image": "https://www.livius.org/site/assets/files/18080/gate_all_nations_stanley.jpg",
+    "alt": "The name Stanley and the words New York Herald cut into grey stone"
+   },
+   "text": [
+    "Travellers cut their names into the palaces for centuries. Of some 222 foreign names on record, 158 are on this gate.",
+    "The place of this mark is our choice."
+   ],
+   "sources": [
+    {
+     "id": "iranica-graffiti",
+     "says": "The count of names, the oldest dated ones, and Stanley’s stop in 1870 on his way to East Africa."
+    },
+    {
+     "id": "livius-gate",
+     "says": "Names Stanley among those who wrote on the gate."
+    }
+   ]
   }
  ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "It is a computer voice. The words are ours, from the sources on this page.",
+  "respell": {
+   "330 BCE": "three thirty B C",
+   "465 BCE": "four sixty five B C",
+   "479 BCE": "four seventy nine B C",
+   "500 BCE": "five hundred B C",
+   "Xerxes, 486 to": "Xerxes, four eighty six to",
+   "In 311 CE": "In the year three eleven",
+   "1500s": "fifteen hundreds",
+   "1600s": "sixteen hundreds",
+   "1700s": "seventeen hundreds",
+   "1930s": "nineteen thirties",
+   "400s BCE": "four hundreds B C",
+   "1932": "nineteen thirty two",
+   "1870": "eighteen seventy",
+   "26¾": "twenty six and three quarters",
+   "53½": "fifty three and a half",
+   "1½": "one and a half",
+   "¾": "three quarters",
+   "½": "a half",
+   "10 cm": "ten centimetres",
+   "60 cm": "sixty centimetres",
+   "3,000": "three thousand",
+   "20,000": "twenty thousand",
+   "Thais": "Thaiis",
+   "3": "three",
+   "7": "seven",
+   "10": "ten",
+   "11": "eleven",
+   "12": "twelve",
+   "13": "thirteen",
+   "14": "fourteen",
+   "15": "fifteen",
+   "16": "sixteen",
+   "19": "nineteen",
+   "22": "twenty two",
+   "23": "twenty three",
+   "28": "twenty eight",
+   "33": "thirty three",
+   "36": "thirty six",
+   "40": "forty",
+   "54": "fifty four",
+   "57": "fifty seven",
+   "80": "eighty",
+   "111": "one hundred and eleven",
+   "114": "one hundred and fourteen",
+   "158": "one hundred and fifty eight",
+   "200": "two hundred",
+   "327": "three hundred and twenty seven",
+   "382": "three hundred and eighty two",
+   "750": "seven hundred and fifty"
+  }
+ },
  "path": {
   "complete": [
    {
@@ -3359,11 +3663,31 @@
      1
     ],
     "via": [],
-    "text": "Visitors came to Persepolis from the plain, through orchards and gardens. Ahead rise the great stairway and the Gate of All Lands. Ditches show that this plain was laid out in plots. This garden, with its pool, is our guess.",
+    "text": "Welcome. You stand below the palaces of the kings of Persia, in the middle of the 400s BCE. People came here from the plain, through orchards and gardens. The old Iranian word for ground with a wall around it was pairi-daeza. The Greeks took it over, and it became our word paradise. In Persian today, pardis still means a garden.",
     "elements": [
      "garden-avenue",
      "garden-plain",
      "plants"
+    ],
+    "know": "Ditches found on this plain show that it was laid out in plots. This garden, with its pool, is our guess.",
+    "shows": [
+     {
+      "on": "The old Iranian",
+      "find": "word-paradise",
+      "look": [
+       -138,
+       128.5,
+       -10.4
+      ]
+     },
+     {
+      "on": "Ditches found",
+      "look": [
+       -40,
+       125.5,
+       1
+      ]
+     }
     ]
    },
    {
@@ -3395,12 +3719,23 @@
       126
      ]
     ],
-    "text": "Two mirrored flights climb about 12 m from the plain. The steps are only 10 cm high, so a crowd in long robes could climb them slowly.",
+    "text": "The great stairway climbs about 12 metres, in two flights that mirror each other. Count the steps, and you reach 111. Each one is only 10 cm high, so a crowd in long robes could climb them slowly. Some travellers even wrote that horsemen could ride up.",
     "elements": [
      "grand-stair",
      "battlement"
     ],
-    "lens": 1.2
+    "lens": 1.2,
+    "know": "The excavator, Erich Schmidt, measured the steps. The toothed wall along the edge is rebuilt from traces on the stone.",
+    "shows": [
+     {
+      "on": "The toothed wall",
+      "look": [
+       -46,
+       134,
+       0.6
+      ]
+     }
+    ]
    },
    {
     "title": "Gate of All Lands",
@@ -3431,13 +3766,14 @@
       115.2
      ]
     ],
-    "text": "Xerxes built this gate. Two stone bulls guard the way in, and four columns of 16.66 m hold up the roof inside. The heads of these bulls are lost, so theirs are our reconstruction. Walk through, and look back: other guards wait on the far side.",
+    "text": "King Xerxes built this gate and had its name cut into the stone in three languages: Gate of All Lands. Two stone bulls guard the way in. Inside, four columns hold up the roof, each more than 16 metres high. Walk through, and look back: other guards wait on the far side.",
     "elements": [
      "gate-doors",
      "gate-columns",
      "gate-walls"
     ],
-    "lens": 1.1
+    "lens": 1.1,
+    "know": "The name still stands on the walls. The heads of these bulls are lost, so theirs are our reconstruction."
    },
    {
     "title": "The faces of the gate",
@@ -3469,9 +3805,16 @@
      ]
     ],
     "lens": 1,
-    "text": "Look back. These guards have the body of a bull, the wings of an eagle and the face of a man with a long curled beard. Assyrian kings had such figures at their gates before the Persians did. The crowns and beards still stand today, but the faces are broken, so the faces here are our reconstruction. So is the paint.",
+    "text": "Look back. These guards have the body of a bull, the wings of an eagle and the face of a man with a long curled beard. Assyrian kings had such figures at their gates before the Persians did. They were there to keep evil out.",
     "elements": [
      "gate-doors"
+    ],
+    "know": "The real guards still stand at Persepolis. Their crowns and curled beards survive, but the faces are broken, so the faces here are our reconstruction. So is the paint.",
+    "shows": [
+     {
+      "on": "The real guards",
+      "find": "gate-real"
+     }
     ]
    },
    {
@@ -3507,13 +3850,44 @@
       92
      ]
     ],
-    "text": "Peoples of the empire carry gifts past carvings of peoples of the empire carrying gifts. The walkers are our illustration: their dress, gifts and animals follow the stone figures behind them. What the ceremony was, and in which season, is still argued.",
+    "text": "This is the Apadana, the great hall where kings received their guests. Peoples of the empire walk past carvings of peoples of the empire, 23 of them, each bringing something from its own land. Stone soldiers watch beside the stairs. The head of one real soldier is now in New York. Look at the tip of the bow on his shoulder: it is the head of a duck.",
     "elements": [
      "people",
      "apadana-stairs",
      "apadana-figures"
     ],
-    "lens": 1.25
+    "lens": 1.25,
+    "know": "The walkers are our illustration. Their dress, gifts and animals follow the stone figures behind them. What the ceremony was, and in which season, is still argued.",
+    "shows": [
+     {
+      "on": "Stone soldiers",
+      "look": [
+       7.1,
+       67.4,
+       1.7
+      ],
+      "lens": 1.25
+     },
+     {
+      "on": "The head of one",
+      "find": "met-guard",
+      "look": [
+       7.1,
+       67.4,
+       1.7
+      ],
+      "lens": 1.25
+     },
+     {
+      "on": "The walkers",
+      "look": [
+       -14,
+       69,
+       1.4
+      ],
+      "lens": 1.25
+     }
+    ]
    },
    {
     "title": "The carvings up close",
@@ -3528,14 +3902,15 @@
     ],
     "via": [],
     "lens": 1.4,
-    "text": "An usher leads each group, and a cypress parts one group from the next. We carved every figure anew, in colours that traces suggest. A mirrored set on the east stairway lay buried for centuries, so its carving stayed sharp.",
+    "text": "An usher leads each group, and a cypress tree parts one people from the next. This wall has a twin on the east side of the hall. When the palace fell, mud brick from its walls covered the twin, and it lay hidden until 1932. That is why its carving stayed so sharp, down to the curls of a beard.",
     "elements": [
      "apadana-figures"
-    ]
+    ],
+    "know": "We carved every figure anew. Scientists have found traces of blue behind the figures on these stairs. The other colours are partly a guess."
    },
    {
     "title": "The words of Xerxes",
-    "text": "Xerxes had this carved here in Old Persian. It thanks Ahuramazda for earth, sky, man and happiness, and asks for protection. Tap the mark on the wall to read it line by line.",
+    "text": "These small wedges are writing. They spell Old Persian, from left to right. A great god is Ahuramazda, who made this earth, who made the sky, who made man, who made happiness for man. Then the king gives his own name: Xerxes, king of lands of many peoples.",
     "via": [],
     "at": [
      -21.6,
@@ -3549,16 +3924,23 @@
     "lens": 1.3,
     "elements": [
      "apadana-figures"
+    ],
+    "know": "The signs on this wall are the real text. Tap the mark to read it line by line.",
+    "shows": [
+     {
+      "on": "These small wedges",
+      "find": "xpb-north"
+     }
     ]
    },
    {
     "title": "Inside the Apadana",
     "at": [
-     -1.6,
-     28
+     4.4,
+     26.2
     ],
     "look": [
-     3.5,
+     9,
      -10,
      8
     ],
@@ -3574,14 +3956,39 @@
      [
       -0.8,
       36.7
+     ],
+     [
+      -1.6,
+      28
      ]
     ],
-    "text": "Thirty-six columns, more than 19 m high, carry a cedar roof over a hall 60 m wide. Daylight came through a few deep windows and the tall doors.",
+    "text": "36 columns, each more than 19 metres high, carry a roof of cedar. But the best story of this hall lay under its walls. In the 1930s an architect, Friedrich Krefter, worked out where two lost corners of the hall must have been, and dug there. In each corner he found a stone box. Inside lay one plate of gold and one of silver. Under the boxes lay coins of gold and silver.",
     "elements": [
      "apadana-columns",
      "apadana-capitals",
      "apadana-roof",
      "apadana-walls"
+    ],
+    "know": "On the plates King Darius says how far his kingdom reached: from Central Asia to the lands south of Egypt, and from India to the west of Turkey. So we know who began this hall.",
+    "shows": [
+     {
+      "on": "In the 1930s",
+      "find": "gold-plates",
+      "look": [
+       35,
+       31,
+       2.4
+      ],
+      "lens": 1.2
+     },
+     {
+      "on": "So we know",
+      "look": [
+       9,
+       -10,
+       8
+      ]
+     }
     ]
    },
    {
@@ -3613,10 +4020,21 @@
       8.8
      ]
     ],
-    "text": "Horned lions sit on the columns of this side. Below is the court, and beyond it the Hundred Column Hall.",
+    "text": "Look up at these columns. The beasts on them are not bulls. They are lions with horns. Many visitors look for the griffin, the one that Iranians call homa. Griffin heads were found on this terrace too, but nobody has shown that they ever stood on a building.",
     "elements": [
      "apadana-capitals",
      "hundred-walls"
+    ],
+    "know": "Two broken pieces of the horned lions were dug up in this very porch. Below you is the court, and beyond it the Hundred Column Hall.",
+    "shows": [
+     {
+      "on": "Below you",
+      "look": [
+       90,
+       -8,
+       3
+      ]
+     }
     ]
    },
    {
@@ -3652,13 +4070,14 @@
       42.5
      ]
     ],
-    "text": "Artaxerxes I finished this hall about 450 BCE. Man-headed bulls carry the porch, and two colossal bulls flank it.",
+    "text": "This is the Hundred Column Hall. Xerxes began it, and his son Artaxerxes finished it. We know this because the son left a stone in the ground that says so. Bulls with the heads of men carry the porch, and two giant bulls stand on either side.",
     "elements": [
      "hundred-columns",
      "hundred-capitals",
      "hundred-frames"
     ],
-    "lens": 1.1
+    "lens": 1.1,
+    "know": "The stone reads: Xerxes the king, my father, laid its foundations. I, Artaxerxes the king, built it and brought it to completion."
    },
    {
     "title": "Before the throne",
@@ -3689,12 +4108,13 @@
       -15.7
      ]
     ],
-    "text": "Ten rows of ten columns. The throne, canopy and carpet follow the carvings on the doorways of this hall and a Greek account. No throne was found here.",
+    "text": "Ten rows of ten columns. The throne stands under a canopy, as on the carvings in the doorways of this hall. A Greek writer tells of carpets from Sardis that only the king walked on.",
     "elements": [
      "hundred-columns",
      "furnishings",
      "hundred-roof"
-    ]
+    ],
+    "know": "No throne was found here. This one follows the carvings and the Greek account. Of the roof, the excavators found cedar wood burned to charcoal."
    },
    {
     "title": "Council Hall",
@@ -3761,12 +4181,13 @@
       -58.4
      ]
     ],
-    "text": "A small hall that links the public courts with the private palaces. On its doorways the king sits on a throne carried by the peoples of the empire.",
+    "text": "This small hall links the public courts with the private palaces. On its eastern doorway the king sits on his throne, with the crown prince behind him. 28 figures lift them both on their hands. They stand for the peoples of the empire.",
     "elements": [
      "tripylon-frames",
      "tripylon-walls",
      "tripylon-base"
-    ]
+    ],
+    "know": "In the last century a scholar still saw paint on this carving. The king’s robe was red with a blue hem, and his shoes were blue."
    },
    {
     "title": "The palace garden",
@@ -3789,10 +4210,21 @@
       -86.8
      ]
     ],
-    "text": "The excavator was sure the terrace had gardens. This one is our guess, laid out like the royal garden at Pasargadae, with plants from the carvings and the garden tablet.",
+    "text": "The kings planted trees, and their clerks counted them. One clay tablet lists young trees for the royal gardens. Among them are 114 apple trees, 22 mulberries, 54 olives, 80 date palms and 57 pears.",
     "elements": [
      "garden-palace",
      "animals"
+    ],
+    "know": "Schmidt was sure that this terrace had gardens. This one is our guess. The narrow stone channels follow the royal garden at Pasargadae.",
+    "shows": [
+     {
+      "on": "Among them",
+      "look": [
+       22,
+       -72,
+       1
+      ]
+     }
     ]
    },
    {
@@ -3820,11 +4252,28 @@
       -89.1
      ]
     ],
-    "text": "Red floors, plastered wooden columns, and frames of dark stone polished until they shone.",
+    "text": "This is the palace of Darius, with red floors, and frames of dark stone polished until they shone. Somebody who worked here had a secret. With a point as fine as a needle, he or she scratched two bearded men and a lion into the carving of the king. Then red paint was laid over the drawing, and it was gone.",
     "elements": [
      "tachara-frames",
      "tachara-floor",
      "tachara-columns"
+    ],
+    "know": "The paint is mostly lost now, so the drawing shows again. It looks like the pictures on Greek vases. The piece is in a museum in New York.",
+    "shows": [
+     {
+      "on": "Somebody who",
+      "find": "met-graffiti",
+      "look": [
+       -28.1,
+       -81.6,
+       4.4
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "The piece is",
+      "find": "met-graffiti"
+     }
     ]
    },
    {
@@ -3880,10 +4329,17 @@
       -149.2
      ]
     ],
-    "text": "The highest palace on the terrace. It burned fiercely in the fire of 330 BCE.",
+    "text": "This is the palace of Xerxes, the highest on the terrace. Guards like this one climbed its stairs in stone. He holds still for ever, in a long robe of many folds. Today he stands in Cleveland, in America.",
     "elements": [
      "hadish-columns",
      "hadish-frames"
+    ],
+    "know": "The museum thinks that he comes from the western stairway of this palace. It burned fiercely in the fire of 330 BCE.",
+    "shows": [
+     {
+      "on": "Guards like",
+      "find": "cma-guard"
+     }
     ]
    },
    {
@@ -3911,13 +4367,14 @@
       -171.2
      ]
     ],
-    "text": "From here you look over the roofs of the long rows of apartments, to the trees of a court that may have been a garden. Two walled stairs lead down to them.",
+    "text": "From this balcony you look over the roofs of long rows of apartments, to the trees of a court that may have been a garden. Two walled stairs lead down to them. Their steps are almost twice as high as those of the great stairway.",
     "elements": [
      "hadish-platform",
      "harem-west",
      "garden-harem"
     ],
-    "lens": 1.2
+    "lens": 1.2,
+    "know": "Schmidt measured both stairs. The great one was made for crowds. This one, we think, was made for the few who lived here."
    },
    {
     "title": "Hall of the Harem",
@@ -3972,21 +4429,22 @@
       -95.8
      ]
     ],
-    "text": "A hall with twelve columns behind a porch and a court. Schmidt called this wing a harem. That name is his reading, not a fact.",
+    "text": "Schmidt called this wing a harem. That name is his reading, not a fact. But we do know who lived here much later. In the early 1930s the excavators built this hall up again and made it their own house. Later it became the museum of Persepolis.",
     "elements": [
      "harem-main"
-    ]
+    ],
+    "know": "The stone doorways are ancient, and on them the king walks into the hall with his servants. The columns were of wood, and nothing of them was found."
    },
    {
     "title": "Treasury",
     "at": [
-     177,
-     -87.8
+     179.4,
+     -95
     ],
     "look": [
-     150,
-     -97,
-     -1
+     212,
+     -95.4,
+     -0.6
     ],
     "via": [
      [
@@ -4052,19 +4510,55 @@
      [
       181.2,
       -101
-     ],
-     [
-      179.4,
-      -95
-     ],
+     ]
+    ],
+    "text": "This was the storehouse of the kings. A Greek writer says that Alexander sent for 3,000 camels, and mules besides, to carry the treasure away. His men left behind what was too heavy. One such thing was a woman of white marble, carved by a Greek and broken into pieces. Many call her Penelope, the wife who waited for Odysseus.",
+    "elements": [
+     "treasury"
+    ],
+    "know": "Was she stolen in a war, or was she a gift? The excavators wrote that they did not know. She is now in Tehran.",
+    "shows": [
+     {
+      "on": "One such thing",
+      "find": "penelope"
+     },
+     {
+      "on": "Was she stolen",
+      "find": "penelope"
+     }
+    ]
+   },
+   {
+    "title": "What the fire kept",
+    "at": [
+     177,
+     -87.8
+    ],
+    "look": [
+     150,
+     -97,
+     -1
+    ],
+    "via": [
      [
       177.6,
       -92.6
      ]
     ],
-    "text": "The storehouse of the kings, with one guarded door. Its wooden columns were plastered and painted red, white and blue.",
+    "text": "The fire destroyed this house, but it also saved something. More than 750 small clay tablets and pieces lay in the ashes. They are lists of wages, so we know what a stonecutter earned. The clay had never been baked. The fire baked it hard, and so the words lasted. Two great carvings of the king on his throne were found here too. Many now think that they came from the stairs of the Apadana.",
+    "know": "The scholar who read the tablets found scorch marks on them. Why the carvings were moved is not known. Here our round ends. Walk on as you like, and ask any stone where it comes from.",
     "elements": [
      "treasury"
+    ],
+    "shows": [
+     {
+      "on": "More than 750",
+      "find": "treasury-tablet"
+     },
+     {
+      "on": "Two great carvings",
+      "find": "audience"
+     }
     ]
    }
   ],
@@ -4081,11 +4575,12 @@
      -4
     ],
     "via": [],
-    "text": "Before Xerxes built the great stairway, people may have come up from the south. Two sources say so. The excavator found no trace of a stair here.",
+    "text": "It is the year 500 BCE, and King Darius is building. The great stairway does not exist yet. People may have come up here, from the south. Darius had his words cut into this southern wall.",
     "elements": [
      "south-stair",
      "terrace"
-    ]
+    ],
+    "know": "Two sources tell of a way in on this side. The excavator found no trace of a stair here, so this is still open."
    },
    {
     "title": "On the terrace",
@@ -4099,12 +4594,13 @@
      6
     ],
     "via": [],
-    "text": "Most of the platform is still open ground. The first treasury is on your right. The earth ramp ahead is our guess.",
+    "text": "Most of the platform is still open ground. The first treasury is on your right. Clerks here kept count of food and wages for the workers, on small clay tablets.",
     "elements": [
      "terrace",
      "treasury",
      "south-stair"
-    ]
+    ],
+    "know": "Thousands of those tablets were found on this terrace. The earth ramp ahead is our guess."
    },
    {
     "title": "The palace of Darius",
@@ -4147,11 +4643,12 @@
       -86.6
      ]
     ],
-    "text": "A small palace with red floors and polished stone frames. Darius began it and Xerxes completed it.",
+    "text": "A small palace with red floors and polished stone frames. Darius began it, and his son Xerxes completed it.",
     "elements": [
      "tachara-frames",
      "tachara-floor"
-    ]
+    ],
+    "know": "Both kings say so, in writing cut into the stone of the palace itself."
    },
    {
     "title": "The Apadana goes up",
@@ -4198,11 +4695,12 @@
       -0.4
      ]
     ],
-    "text": "The great hall was begun by Darius and finished by Xerxes. How far it had risen by 500 BCE is not recorded.",
+    "text": "Here the great hall goes up. Darius began it, and he laid plates of gold and silver under its corners. Xerxes finished it.",
     "elements": [
      "apadana-walls",
      "apadana-columns"
-    ]
+    ],
+    "know": "The plates were found in the 1930s. How far the hall had risen by 500 BCE is not recorded, so what you see is our guess."
    }
   ],
   "burned": [
@@ -4218,11 +4716,12 @@
      2
     ],
     "via": [],
-    "text": "In 330 BCE Alexander’s army looted Persepolis and the palaces burned.",
+    "text": "It is 330 BCE. Alexander of Macedon has taken Persepolis, and the palaces have burned. A Greek writer tells of a feast, and of a woman called Thais. The king threw the first torch, he says, and she threw the second.",
     "elements": [
      "grand-stair",
      "gate-doors"
-    ]
+    ],
+    "know": "Was it wine, or was it a plan? The precious metal was taken out first, and nobody tried to put out the fire. So some historians think that it was done on purpose."
    },
    {
     "title": "The gate without its roof",
@@ -4257,10 +4756,17 @@
       129.1
      ]
     ],
-    "text": "Brick walls weather away once the roof is gone. The stone guardians stay.",
+    "text": "Brick walls weather away once the roof is gone. The stone guards stay, and visitors began to write on them. A study counted 158 names of foreign travellers on this gate. One is Stanley, of the New York Herald. He stopped here in 1870 on his way to Africa, where he found Doctor Livingstone.",
     "elements": [
      "gate-doors",
      "gate-columns"
+    ],
+    "know": "The names came long after the year you are in, so we do not show them on the stone. The oldest that carry a date are from the 1600s and 1700s.",
+    "shows": [
+     {
+      "on": "One is Stanley",
+      "find": "stanley"
+     }
     ]
    },
    {
@@ -4300,12 +4806,13 @@
       62.1
      ]
     ],
-    "text": "Broken bulls lie where the roof beams once rested on their backs. Thirteen columns stand today; more stood after the fire than we show.",
+    "text": "Broken bulls lie where the roof beams once rested on their backs. In the 1500s about 40 columns of this hall still stood. Today there are 13.",
     "elements": [
      "apadana-capitals",
      "apadana-columns",
      "ash"
-    ]
+    ],
+    "know": "Under the ruins lay burned cedar, ebony and teak, up to 60 cm deep. More columns stood after the fire than we show."
    },
    {
     "title": "The Hundred Column Hall",
@@ -4336,12 +4843,13 @@
       33
      ]
     ],
-    "text": "Bases and stone frames are left among the ash and the mounds of fallen brick.",
+    "text": "Bases and stone frames are left among the ash and the mounds of fallen brick. A hundred columns stood here, and the roof above them was wood.",
     "elements": [
      "hundred-columns",
      "hundred-frames",
      "ash"
-    ]
+    ],
+    "know": "The excavators found its cedar beams burned to charcoal."
    },
    {
     "title": "Palace of Darius",
@@ -4388,10 +4896,11 @@
       -86
      ]
     ],
-    "text": "The dark stone frames look much as they do today.",
+    "text": "The dark stone frames look much as they do today. People kept coming back to them. In 311 CE a Persian prince called Shapur stopped here, held rites for the gods, and had it written on the wall. Centuries later another king brought a Zoroastrian priest to read him the old writing.",
     "elements": [
      "tachara-frames"
-    ]
+    ],
+    "know": "Both men left their words on this palace. That is how we know that they came."
    }
   ]
  },
@@ -4737,6 +5246,57 @@
    "cite": "Chronoglobe Atlas, \"King of Kings; satrapal administration, 550-330 BCE\"",
    "url": "https://github.com/sajjaddadashpour/chronoglobe-atlas/blob/4d33ac19bd03041bb31437dfebf26655549c26e8/layers/governance/achaemenid/achaemenid-governance-02.yaml",
    "note": "Our own open record, with its sources."
+  },
+  {
+   "id": "schmidt1957",
+   "cite": "Erich F. Schmidt, Persepolis II: Contents of the Treasury and Other Discoveries, OIP 69, 1957",
+   "url": "https://isac-assets.s3.amazonaws.com/isac-publications/oip69.pdf",
+   "tier": "scholarly",
+   "opened": "yes"
+  },
+  {
+   "id": "livius-gate",
+   "cite": "Livius, \"Persepolis, Gate of All Nations\"",
+   "url": "https://www.livius.org/articles/place/persepolis/persepolis-photos/persepolis-gate-of-all-nations/",
+   "tier": "reference",
+   "opened": "yes"
+  },
+  {
+   "id": "livius-treasury",
+   "cite": "Livius, \"Persepolis, Treasury\"",
+   "url": "https://www.livius.org/articles/place/persepolis/persepolis-photos/persepolis-treasury/",
+   "tier": "reference",
+   "opened": "yes"
+  },
+  {
+   "id": "livius-audience",
+   "cite": "Livius, \"Persepolis, Apadana, North Stairs, Central Relief\"",
+   "url": "https://www.livius.org/articles/place/persepolis/persepolis-photos/persepolis-apadana-north-stairs-central-relief/",
+   "tier": "reference",
+   "opened": "yes"
+  },
+  {
+   "id": "iranica-graffiti",
+   "cite": "\"Persepolis Graffiti: Foreign Visitors\", Encyclopaedia Iranica",
+   "url": "https://iranicaonline.org/articles/persepolis-graffiti",
+   "tier": "scholarly",
+   "opened": "yes"
+  },
+  {
+   "id": "diodorus",
+   "cite": "Diodorus of Sicily, Library of History 17.70-72, translated by M. M. Austin, on Livius.org",
+   "url": "https://livius.org/sources/content/diodorus/alexander-sacks-persepolis",
+   "tier": "primary",
+   "opened": "yes",
+   "note": "The 3,000 camels, and Thais with the torch."
+  },
+  {
+   "id": "kokoro",
+   "cite": "Kokoro, a computer voice (Apache 2.0), through sherpa-onnx",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models",
+   "tier": "reference",
+   "opened": "yes",
+   "note": "It speaks the guide."
   }
  ],
  "roads": [

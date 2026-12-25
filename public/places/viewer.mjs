@@ -83,6 +83,32 @@ function setEvidence(on) { evidence = on; $('evb').setAttribute('aria-pressed', 
 // The guide and free walking change places at any time. The guide starts at the beginning the first time from the opening page; after that it
 // picks up at the stop nearest to the visitor and carries on in order from there.
 let seen = -1;
+// The guide speaks if the place has clips and the sound is on. On the guided path the words then show as captions; a road's cards keep their whole text.
+let clips = null, aloud = true, held = 0, rest = 0, looked = -9e3;
+const greeted = new Set(); // a road's meeting place says its words once, not on every return
+const speaks = () => !!(clips && aloud && ear?.on), clipFile = key => stamp(`${base}guide/${key}.mp3`);
+const voiced = (key, card) => { if (tour.clip !== key) { held = 0; ear?.hush(); tour.told = key?.endsWith('-hub') && greeted.has(key) ? key : null; tour.clip = key; if (speaks() && clips[key]) ear.clip(clipFile(key)); } tour.card = card; }; // what the card on show says, and how to draw it again
+const again = () => { if (tour && !tour.strayed) tour.card?.(); };
+function hearGuide(on) { aloud = on; held = 0; if (tour) tour.told = null; ear?.hush(); if (on && !ear?.on) $('ear').click(); again(); }
+function hold() { // held is 0, or 1 + the second to go on from
+  const key = tour.clip; if (held) { const from = held - 1; held = 0; if (from) { tour.told = key; ear.tell(clipFile(key), from); } else tour.told = null; } else held = 1 + (tour.told !== key ? 0 : ear.guide?.ended ? clips[key].seconds : ear.hush()); again();
+}
+const voiceRow = () => !clips ? '' : `<div class="voice">${speaks() ? `<button class="plain" type="button" data-do="hold" aria-pressed="${!!held}">${held ? 'Go on' : 'Pause'}</button><button class="plain" type="button" data-do="swap">Read instead</button>` : '<button class="plain" type="button" data-do="swap">Hear the guide</button>'}</div>`;
+function voiceKeys() { const on = speaks(), swap = $('stop').querySelector('[data-do=swap]'), stop = $('stop').querySelector('[data-do=hold]'); if (swap) swap.onclick = () => hearGuide(!on); if (stop) stop.onclick = hold; $('stop').querySelectorAll('[data-find]').forEach(b => { b.onclick = () => showFind(place.finds.find(f => f.id === b.dataset.find)); }); }
+const piece = id => { const f = place.finds.find(f => f.id === id), m = f.museum; return `<button class="shown" type="button" data-find="${esc(id)}">${m ? `<img src="${esc(m.image)}" alt="${esc(m.alt)}" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<span>${esc(f.name)}<br><span class="soft">${m ? esc(m.holder) : 'Tap to read it'}</span></span></button>`; };
+function showing(s) { // the guide turns to what it speaks of, and holds up the real piece
+  tour.show = s; for (const { f, b } of spots) b.classList.toggle('told', !!s && f.id === s.find); if (!s) return; if ($('piece') && s.find && $('piece').dataset.of !== s.find) { $('piece').dataset.of = s.find; $('piece').innerHTML = piece(s.find); voiceKeys(); }
+  if (s.look && performance.now() - looked > 4000) moving = { stop: { look: s.look }, pts: [], looked: -9 };
+}
+function guideOn(dt) {
+  if (!tour || tour.strayed || !speaks()) { if (ear?.guide) ear.hush(); return; } const key = tour.clip, c = clips[key], L = trail(), i = tour.i; if (!c || held || moving?.pts.length) return;
+  if (tour.told !== key) { tour.told = key; greeted.add(key); rest = 0; ear.tell(clipFile(key)); } const now = ear.told, line = c.at.filter(([at]) => at <= now + .1).pop()?.[1] ?? '';
+  if (tour.line !== line) { tour.line = line; const s = !tour.road && L[i].shows?.find(s => line.startsWith(s.on)); if (s) showing(s); } if ($('line') && $('line').textContent !== line) $('line').textContent = line;
+  if (ear.guide?.failed) { aloud = false; again(); return; } // no clip: the text takes over
+  if (!ear.guide?.ended || still || !L[i + 1] || !$('card').hidden || !$('evid').hidden || !$('menu').hidden) { rest = 0; return; }
+  const here = (place.voices || []).some(({ phases, inside: q }) => q && (!phases || phases.includes(phase.id)) && me.x > q[0] && me.x < q[1] && me.y > q[2] && me.y < q[3]); // someone reads aloud in this room: let them finish
+  rest = performance.now() - looked < 4000 ? 0 : rest + dt; if (rest > (here ? 17 : 3.5)) go(i + 1);
+}
 const trail = () => tour?.list || place.path[phase.id]; // the stops being followed: the guide's, or those of a road
 const far = s => { const [x, y] = s.at, z = walk.start(...s.at).z ?? 0; return Math.hypot(x - me.x, y - me.y) + 3 * Math.abs(z - me.z); };
 const nearest = () => place.path[phase.id].reduce((m, s, i, L) => far(s) < far(L[m]) ? i : m, 0);
@@ -91,18 +117,22 @@ function resume(i) {
   closeMenu(); $('intro').hidden = true; const L = tour?.list; if (!L) { i ??= nearest(); tour = { i }; return go(i); }
   const here = L.map((s, n) => [s, n]).filter(([s]) => stopPhase(s) === phase.id); go(here.length ? here.reduce((m, q) => far(q[0]) < far(m[0]) ? q : m)[1] : 0); // on a road: its nearest stop
 }
-function stopTour() { tour = moving = ringed = null; $('stop').hidden = true; mode(); }
+function stopTour() { if (tour) showing(null); tour = moving = ringed = null; held = 0; ear?.hush(); $('stop').hidden = true; mode(); }
 function mode() { const on = !!tour && !tour.strayed; $('tour').setAttribute('aria-pressed', on); $('tour').textContent = on ? 'Walk freely' : seen < 0 ? 'Guided path' : 'Back to the guide'; }
 const stopPhase = s => s.phase || tour?.road?.phase || phase.id;
 async function go(i) {
   const L = trail(), s = L[i]; if (!s) return; const back = i < tour.i; ringed = null;
   if (stopPhase(s) !== phase.id) { const same = tour, id = stopPhase(s); setYear(place.phases.find(p => p.id === id).year); await enter(id); if (phase.id !== id || tour) return; tour = same; moving = null; me = { x: 1e6, y: 1e6, z: 0 }; } // a road may lead through time
-  tour.i = i; if (!tour.list) seen = i; tour.strayed = false; $('card').hidden = $('evid').hidden = true; mode(); tour.road ? tell(i) : caption(s.title, `<p>${esc(s.text)}</p>`, i, L.length); say(`${s.title}. ${s.text}`);
+  tour.i = i; if (!tour.list) seen = i; tour.strayed = false; $('card').hidden = $('evid').hidden = true; mode(); showing(null); tour.line = null; tour.clip = null; tour.road ? tell(i) : stopCard(i); say(speaks() ? s.title : `${s.title}. ${s.text} ${s.know || ''}`);
   const pts = still || (back && far(s) > 60) ? null : route(s); if (!pts) return arrive(s); let len = 0, p = [me.x, me.y]; for (const q of pts) { len += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } moving = { stop: s, pts, speed: Math.max(4, Math.min(11, len / 11)), looked: -9 };
+}
+function stopCard(i) { // stop i of the guided path: captions while the guide speaks, else the whole text
+  const L = trail(), s = L[i]; voiced(`${phase.id}-${i}`, () => stopCard(i)); const on = speaks(), finds = [...new Set((s.shows || []).map(q => q.find).filter(Boolean))], now = tour.show?.find;
+  caption(s.title, on ? `<div id="piece" data-of="${esc(now || '')}">${now ? piece(now) : ''}</div><p id="line">${esc(tour.line || '')}</p>` : `<p>${esc(s.text)}</p>${s.know ? `<p class="soft">${esc(s.know)}</p>` : ''}${finds.map(piece).join('')}`, i, L.length); $('stop').classList.toggle('spoken', on);
 }
 // The one caption at the foot of the picture: the guide and the roads all speak through it.
 function caption(title, html, i, n, last = ['end', 'Walk on freely'], first = null) {
-  const b = $('stop'), btn = (go, name, main) => `<button class="btn${main ? ' main' : ''}" type="button" data-go="${go}">${esc(name)}</button>`; b.hidden = false; b.className = 'sheet js'; b.innerHTML = `<h2>${esc(title)}</h2>${html}<div class="row">${i ? btn(i - 1, 'Back') : first ? btn(...first) : '<button class="btn" type="button" disabled>Back</button>'}${i + 1 < n ? btn(i + 1, 'Next', true) : last ? btn(...last, true) : ''}<span class="soft">${i + 1} of ${n}</span></div>`; b.scrollTop = 0;
+  const b = $('stop'), btn = (go, name, main) => `<button class="btn${main ? ' main' : ''}" type="button" data-go="${go}">${esc(name)}</button>`; b.hidden = false; b.className = 'sheet js'; b.innerHTML = `<h2>${esc(title)}</h2>${html}<div class="row">${i ? btn(i - 1, 'Back') : first ? btn(...first) : '<button class="btn" type="button" disabled>Back</button>'}${i + 1 < n ? btn(i + 1, 'Next', true) : last ? btn(...last, true) : ''}<span class="soft">${i + 1} of ${n}</span></div>${voiceRow()}`; b.scrollTop = 0; voiceKeys();
   b.querySelectorAll('[data-go]').forEach(q => { q.onclick = () => { const to = q.dataset.go; if (to === 'end') return stopTour(); if (moving?.pts.length) arrive(trail()[tour.i]); to === 'roads' ? hub('roads') : go(+to); }; });
 }
 // A way on foot from where the visitor stands to a stop: straight there, or along the guided path, which leads everywhere. Null: there is none.
@@ -116,7 +146,7 @@ function route(s) {
 }
 // The visitor takes over: the guided walk stops where it is, and waits.
 function stray() {
-  if (!tour || tour.strayed) return; tour.strayed = true; moving = null; mode(); $('stop').className = 'sheet js small'; $('stop').innerHTML = '<div class="row"><span>You are walking freely.</span><button class="btn main" type="button">Back to the guide</button><button class="shut" type="button" aria-label="Close">×</button></div>';
+  if (!tour || tour.strayed) return; tour.strayed = true; moving = null; held = 0; ear?.hush(); showing(null); mode(); $('stop').className = 'sheet js small'; $('stop').innerHTML = '<div class="row"><span>You are walking freely.</span><button class="btn main" type="button">Back to the guide</button><button class="shut" type="button" aria-label="Close">×</button></div>';
   $('stop').querySelector('.main').onclick = () => resume(); $('stop').querySelector('.shut').onclick = stopTour;
 }
 function arrive(s) { if (!place.path[phase.id]?.includes(s)) { me = walk.start(...s.at); moving = null; return face(s.look); } let p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { for (const [x, y] of [...t.via, t.at]) p = stride(p, x, y); if (t === s) break; } me = p; moving = null; face(s.look); }
@@ -140,6 +170,7 @@ const paras = t => [].concat(t).map(q => `<p>${esc(q)}</p>`).join('');
 function takeRoad(r, there) { closeMenu(); $('intro').hidden = true; const list = [...r.lead, r.hub]; tour = { i: -1, road: r, list }; if (there) return go(list.length - 1); go(0); }
 function tell(i) { // the caption of stop i on a road
   const { road: r, way, list } = tour, s = list[i]; if (s === r.hub) return hub();
+  voiced(way ? `${r.id}-${way.id}-${i}` : `${r.id}-lead-${i}`, () => tell(i));
   caption(s.title, paras(s.text) + backing(s), i, list.length, way ? ['roads', 'Choose another road'] : null, way ? ['roads', 'Back'] : null);
   if (way && i === list.length - 1) walked.add(way.id);
 }
@@ -147,12 +178,12 @@ const ask = (what, name, more = '', cls = '') => `<button class="ask ${cls}" typ
 // At the thing itself. `at`: nothing for the questions, 'roads', the number of a question, or p and the number of a people.
 function hub(at = '') {
   const r = tour?.road; if (!r) return; const h = r.hub; if (tour.way || stopPhase(h) !== phase.id || tour.list[tour.i] !== h) { tour = { i: -1, road: r, list: [...r.lead, h] }; return go(r.lead.length).then(() => at && hub(at)); }
-  const b = $('stop'), q = h.asks[at]; b.hidden = false; b.className = 'sheet js'; ringed = null; tour.strayed = false; mode();
+  const b = $('stop'), q = h.asks[at]; b.hidden = false; b.className = 'sheet js'; ringed = null; tour.strayed = false; mode(); voiced(at === 'roads' ? null : `${r.id}-${at[0] === 'p' ? `people-${at.slice(1)}` : q ? `ask-${at}` : 'hub'}`, () => hub(at));
   if (at[0] === 'p') { const n = r.peoples.findIndex(p => p.d === +at.slice(1)), N = r.peoples.length, p = r.peoples[n]; ring(p.d); b.innerHTML = people(r, p) + `<div class="row">${ask('', 'Back', '', 'btn')}${ask(`p${r.peoples[(n + N - 1) % N].d}`, 'Previous', '', 'btn')}${ask(`p${r.peoples[(n + 1) % N].d}`, 'Next', '', 'btn')}</div>`; }
   else if (at === 'roads') b.innerHTML = `<h2>${esc(r.choose)}</h2>${r.ways.map(w => ask(`w${w.id}`, w.name + (walked.has(w.id) ? ' (walked)' : ''), w.hint)).join('')}<div class="row">${ask('', 'Back', '', 'btn')}${ask('free', 'Walk freely', '', 'btn')}</div>`;
   else if (q) b.innerHTML = `<h2>${esc(q.ask)}</h2>${paras(q.text)}${backing(q)}<div class="row">${ask('', 'Back', '', 'btn')}${h.asks[+at + 1] ? ask(`${+at + 1}`, h.asks[+at + 1].ask, '', 'btn main') : ask('roads', r.choose, '', 'btn main')}</div>`;
   else b.innerHTML = `<h2>${esc(h.title)}</h2>${paras(h.text)}${h.asks.map((a, n) => ask(`${n}`, a.ask)).join('')}${ask('roads', r.choose, '', 'btn main wide')}`;
-  b.scrollTop = 0; b.querySelectorAll('[data-ask]').forEach(e => { e.onclick = () => { const to = e.dataset.ask; if (to === 'free') return stopTour(); const w = to[0] === 'w' && r.ways.find(w => `w${w.id}` === to); if (!w) return hub(to); tour = { i: -1, road: r, way: w, list: w.stops }; go(0); }; });
+  if (at !== 'roads') b.insertAdjacentHTML('beforeend', voiceRow()); voiceKeys(); b.scrollTop = 0; b.querySelectorAll('[data-ask]').forEach(e => { e.onclick = () => { const to = e.dataset.ask; if (to === 'free') return stopTour(); const w = to[0] === 'w' && r.ways.find(w => `w${w.id}` === to); if (!w) return hub(to); tour = { i: -1, road: r, way: w, list: w.stops }; go(0); }; });
   if (!moving?.pts.length) moving = { stop: { look: ringed ? ringed.look : h.look }, pts: [], looked: -9 }; dirty = true;
 }
 const people = (r, p) => `<h2>${esc(p.name)}</h2><p>${chip(p)} <span class="soft">Group ${p.d} of ${r.of}</span></p>${paras(p.text)}${backing({ sources: p.sources || r.peoples_sources.map(s => ({ ...s, says: s.says.replace('{pages}', p.page) })) })}`;
@@ -174,7 +205,7 @@ addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', ()
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); const f = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, far: false, t: performance.now() }; fingers.set(e.pointerId, f); if (e.pointerType === 'touch' && !stick && e.clientX < innerWidth * .45 && e.clientY > innerHeight * .35) { f.stick = true; stick = { f, dx: 0, dy: 0 }; } });
 canvas.addEventListener('pointermove', e => { const f = fingers.get(e.pointerId); if (!f) return; const dx = e.clientX - f.x, dy = e.clientY - f.y; f.x = e.clientX; f.y = e.clientY; if (Math.hypot(f.x - f.x0, f.y - f.y0) > 7) f.far = true; if (!f.far) return; $('intro').hidden = true;
   if (f.stick) { stray(); const a = f.x - f.x0, b = f.y - f.y0, l = Math.max(1, Math.hypot(a, b) / 46); stick.dx = a / l / 46; stick.dy = b / l / 46; $('stick').hidden = false; $('stick').style.left = f.x0 + 'px'; $('stick').style.top = f.y0 + 'px'; $('stick').firstChild.style.transform = `translate(${a / l}px,${b / l}px)`; return; }
-  if (moving) moving.looked = performance.now() / 1000; const k = (e.pointerType === 'touch' ? 1.5 : 1) * 1.15 / innerHeight; yaw -= dx * k; pitch = Math.max(-1.3, Math.min(1.3, pitch + dy * k)); dirty = true; });
+  looked = performance.now(); if (moving) moving.looked = looked / 1000; const k = (e.pointerType === 'touch' ? 1.5 : 1) * 1.15 / innerHeight; yaw -= dx * k; pitch = Math.max(-1.3, Math.min(1.3, pitch + dy * k)); dirty = true; });
 const up = e => { const f = fingers.get(e.pointerId); fingers.delete(e.pointerId); if (f?.stick) { stick = null; $('stick').hidden = true; } if (f && !f.far && e.type === 'pointerup' && performance.now() - f.t < 600) pick(e.clientX, e.clientY); };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 const ray = new THREE.Raycaster(); function pick(x, y) { if (!phase) return; ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera); const h = ray.intersectObjects(models[phase.id].userData.parts.filter(m => m.visible), false)[0]; if (h && tapped(h.point)) return; ringed = null; dirty = true; h ? showElement(h.object.userData.element) : $('card').hidden = true; }
@@ -184,13 +215,13 @@ function step(dt) {
   const v = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 9 : 4.2) * dt, n = Math.ceil(v / .15), dx = (Math.sin(yaw) * f + Math.cos(yaw) * s) * v / n, dy = (Math.cos(yaw) * f - Math.sin(yaw) * s) * v / n; for (let i = 0; i < n; i++) me = walk.move(me, dx, dy); dirty = true;
 }
 // Guided stops may ask for a longer lens; it eases in on arrival and out again as soon as the visitor moves on.
-function lens(dt) { const s = tour && !tour.strayed && !(moving && moving.pts.length) ? trail()[tour.i] : null, goal = s?.lens && innerWidth > innerHeight ? s.lens : 1, d = goal - view.zoom; if (Math.abs(d) < .002) return; view.lens(Math.abs(d) < .006 || still ? goal : view.zoom + d * (1 - Math.exp(-dt * 2.2))); dirty = true; }
+function lens(dt) { const s = tour && !tour.strayed && !(moving && moving.pts.length) ? trail()[tour.i] : null, want = tour?.show?.lens || s?.lens, goal = s && want && innerWidth > innerHeight ? want : 1, d = goal - view.zoom; if (Math.abs(d) < .002) return; view.lens(Math.abs(d) < .006 || still ? goal : view.zoom + d * (1 - Math.exp(-dt * 2.2))); dirty = true; }
 let last = 0, eye = null, ratio = 1, slow = 0, calm = 0, wide = 0, tall = 0, later = 0;
 function draw(busy = false, dt = 1 / 60) { eye = eye === null || Math.abs(me.z - eye) > 2.5 ? me.z : eye + (me.z - eye) * (1 - Math.exp(-dt * 20)); if (Math.abs(me.z - eye) > .004) busy = true; const more = view.draw({ x: me.x, y: me.y, z: eye + EYE, yaw, pitch, moving: busy, dt, ink: evidence ? .8 : 0, time: still ? 7 : performance.now() / 1000 % 3600 }); point(); return busy || more; }
 function frame(t) {
   requestAnimationFrame(frame); const gap = t - last, dt = Math.min(.05, gap / 1000); last = t; if (!phase || document.hidden || window.__hold || lost) return; dirty = false; step(dt); lens(dt); const busy = dirty;
   // A slow device gets a slightly softer picture, once or twice, and keeps it. Going back and forth would show as a flash each time.
-  if (busy && gap < 250 && ++calm > 90) { slow = slow * .95 + gap * .05; if (slow > 42 && ratio > .56 * top()) { ratio *= .84; slow = 24; calm = 0; size(); } } draw(busy, dt); hear();
+  if (busy && gap < 250 && ++calm > 90) { slow = slow * .95 + gap * .05; if (slow > 42 && ratio > .56 * top()) { ratio *= .84; slow = 24; calm = 0; size(); } } draw(busy, dt); hear(); guideOn(gap / 1000);
 }
 const top = () => Math.min(devicePixelRatio || 1, 2);
 function size() { wide = innerWidth; tall = innerHeight; view.size(wide, tall, ratio); dirty = true; }
@@ -208,10 +239,10 @@ function hear() { // what is near, ten times a second, by the clock and not by t
   let tree = [1e9, 0]; for (const [x, y] of ears.trees) if (Math.hypot(x - me.x, y - me.y) < tree[0]) { const t = from(x, y); tree = [t.d, t.bearing]; }
   const voices = (place.voices || []).filter(v => !v.phases || v.phases.includes(phase.id)).map(v => { // `inside`: heard at one strength within a room, and nowhere else
     const q = v.inside, spot = q ? { d: me.x > q[0] && me.x < q[1] && me.y > q[2] && me.y < q[3] ? 0 : v.reach * 2, bearing: yaw } : [].concat(Array.isArray(v.at[0]) ? v.at : [v.at]).map(a => from(...a)).sort((a, b) => a.d - b.d)[0]; return { ...v, file: stamp(base + v.file), ...spot }; });
-  const time = performance.now() / 1000 % 3600, walked = been ? Math.min(2, Math.hypot(me.x - been.x, me.y - been.y)) : 0; been = { ...me }; const steps = still ? [] : walkers?.heard(time, me.x, me.y) || []; ear.update({ dt: since, time, open: view.open(me.x, me.y, me.z + 2.4), yaw, walked, stone: walk.near(me.x, me.y).floors.some(f => me.x > f.b[0] && me.x < f.b[1] && me.y > f.b[2] && me.y < f.b[3] && Math.abs((f.z ?? me.z) - me.z) < .6), water: box(nav.wet), trees: tree, flame, walkers: steps, beasts: [...ears.beasts.map(b => ({ kind: b.kind, ...from(b.x, b.y) })), ...steps.filter(w => w.hoof)], voices, music: [].concat(place.music || []).map(m => ({ ...m, on: !m.phases || m.phases.includes(phase.id), file: stamp(base + m.file) })) }); since = 0; heard(voices.find(v => v.text && v.d < v.reach * .8)?.text);
+  const time = performance.now() / 1000 % 3600, walked = been ? Math.min(2, Math.hypot(me.x - been.x, me.y - been.y)) : 0; been = { ...me }; const steps = still ? [] : walkers?.heard(time, me.x, me.y) || []; ear.update({ dt: since, time, open: view.open(me.x, me.y, me.z + 2.4), yaw, walked, stone: walk.near(me.x, me.y).floors.some(f => me.x > f.b[0] && me.x < f.b[1] && me.y > f.b[2] && me.y < f.b[3] && Math.abs((f.z ?? me.z) - me.z) < .6), water: box(nav.wet), trees: tree, flame, walkers: steps, beasts: [...ears.beasts.map(b => ({ kind: b.kind, ...from(b.x, b.y) })), ...steps.filter(w => w.hoof)], voices, music: [].concat(place.music || []).map(m => ({ ...m, on: !m.phases || m.phases.includes(phase.id), file: stamp(base + m.file) })) }); since = 0; heard(ear.telling ? '' : voices.find(v => v.text && v.d < v.reach * .8)?.text);
 }
 const heard = (t = '') => { if ($('heard').textContent === t) return; $('heard').textContent = t; $('heard').hidden = !t; }; // what a recorded voice says, and what made it
-$('ear').onclick = () => { try { ear ||= new Sound(); } catch { $('ear').textContent = 'No sound here'; $('ear').disabled = true; return; } ear.set(!ear.on); if (!ear.on) heard(); for (const k of ['ear', 'hark']) $(k).setAttribute('aria-pressed', ear.on); $('ear').textContent = ear.on ? 'Sound on' : 'Sound off'; $('hark').textContent = ear.on ? 'Turn sound off' : 'Turn sound on'; };
+$('ear').onclick = () => { try { ear ||= new Sound(); } catch { $('ear').textContent = 'No sound here'; $('ear').disabled = true; return; } ear.set(!ear.on); if (!ear.on) heard(); for (const k of ['ear', 'hark']) $(k).setAttribute('aria-pressed', ear.on); $('ear').textContent = ear.on ? 'Sound on' : 'Sound off'; $('hark').textContent = ear.on ? 'Turn sound off' : 'Turn sound on'; if (clips) again(); };
 $('hark').onclick = () => $('ear').click();
 document.addEventListener('visibilitychange', () => { if (ear?.on) document.hidden ? ear.c.suspend() : ear.c.resume(); });
 
@@ -236,7 +267,7 @@ function point() { // where each mark falls on the screen; seen only from the si
 }
 function showFind(f) {
   const m = f.museum; $('evid').hidden = true; $('card').hidden = false; closeMenu(); $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(f.name)}</h2>${m?.image ? `<a class="photo" href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.image)}" alt="${esc(m.alt)}" referrerpolicy="no-referrer"></a>` : ''}
-   ${m ? `<p class="soft">${esc(m.what)}, ${esc(m.date)}. ${esc(m.holder)}, ${esc(m.number)}. ${esc(m.credit)}. ${esc(m.rights)}</p>` : ''}${f.lines ? `<div class="lines">${f.lines.map(([a, b, lang = 'peo-Latn']) => `<p><i lang="${esc(lang)}">${esc(a)}</i><br>${esc(b)}</p>`).join('')}</div>` : ''}${f.text.map(t => `<p>${esc(t)}</p>`).join('')}
+   ${m ? `<p class="soft">${esc(m.what)}, ${esc(m.date)}. ${esc(m.holder)}${m.number ? `, ${esc(m.number)}` : ''}. ${esc(m.credit)}. ${esc(m.rights)}</p>` : ''}${f.lines ? `<div class="lines">${f.lines.map(([a, b, lang = 'peo-Latn']) => `<p><i lang="${esc(lang)}">${esc(a)}</i><br>${esc(b)}</p>`).join('')}</div>` : ''}${f.text.map(t => `<p>${esc(t)}</p>`).join('')}
    ${m ? `<p><a href="${esc(m.url)}" target="_blank" rel="noopener">See it at the museum</a></p>` : ''}${f.label ? `<p>${chip(f)}</p>` : ''}<h3>Sources</h3><ul>${f.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>`;
   const img = $('card').querySelector('img'); if (img) img.onerror = () => { img.closest('a').replaceWith(Object.assign(document.createElement('p'), { className: 'soft', textContent: 'The museum’s photo did not load here. Use the link below to see it.' })); };
   $('card').scrollTop = 0; $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; if (tour) $('stop').hidden = false; }; hide(touch || innerWidth <= 900);
@@ -245,11 +276,12 @@ function showFind(f) {
 // ---------- start ----------
 [place, labels] = await Promise.all([json(base + 'place.json'), json('/data/labels.json')]).catch(e => { fail('The place file did not load. Check your connection and reload the page.'); throw e; });
 for (const e of place.elements) byId[e.id] = e;
+if (place.guide) { clips = await json(base + 'guide/guide.json').catch(() => null); if (clips) { $('guide').textContent = 'Walk with the guide'; $('says').hidden = false; $('says').textContent = `The guide speaks and leads the way. You can pause, read instead, or walk off at any time. ${place.guide.credit}`; } }
 try { await view.load(base); ratio = top(); size(); } catch (e) { fail('The 3D model did not load. Check your connection and reload the page.'); throw e; }
 const back = (Q.get('from') || '').split(',').map(Number), O = place.frame.origin, first = parseInt(Q.get('year')) || place.phases.find(p => p.id === 'complete')?.year || place.phases[0].year;
 const [lat, lng, alt, gy] = back.length === 4 && back.every(Number.isFinite) ? back : [O.lat, O.lng, 1.2, first]; $('back').href = '/?' + new URLSearchParams({ year: gy, lat, lng, alt, site: place.site });
 $('years').innerHTML = place.phases.map(p => `<button type="button" data-id="${esc(p.id)}" aria-pressed="false">${esc(p.date)}</button>`).join(''); $('years').querySelectorAll('button').forEach(b => { b.onclick = () => { closeMenu(); const p = place.phases.find(q => q.id === b.dataset.id); setYear(p.year); enter(p.id, true); }; });
-$('tour').onclick = () => tour && !tour.strayed ? stopTour() : seen < 0 && far({ at: phase.start.at }) < 12 ? startTour() : resume(); $('evb').onclick = () => { closeMenu(); setEvidence(!evidence); }; $('lines').onclick = () => { marks.show = 1 - marks.show; $('lines').setAttribute('aria-pressed', !!marks.show); view.reset(); dirty = true; }; $('info').onclick = () => closeMenu() || $('about').showModal(); $('free').onclick = () => { $('intro').hidden = true; canvas.focus(); }; $('guide').onclick = startTour; $('about').querySelector('.close').onclick = () => $('about').close();
+$('tour').onclick = () => tour && !tour.strayed ? stopTour() : seen < 0 && far({ at: phase.start.at }) < 12 ? startTour() : resume(); $('evb').onclick = () => { closeMenu(); setEvidence(!evidence); }; $('lines').onclick = () => { marks.show = 1 - marks.show; $('lines').setAttribute('aria-pressed', !!marks.show); view.reset(); dirty = true; }; $('info').onclick = () => closeMenu() || $('about').showModal(); $('free').onclick = () => { $('intro').hidden = true; canvas.focus(); }; $('guide').onclick = () => { if (clips && aloud && !ear?.on) $('ear').click(); startTour(); }; $('about').querySelector('.close').onclick = () => $('about').close();
 $('guide').disabled = $('free').disabled = true; const film = (place.stories || []).find(s => s.phase === phaseFor(first).id && /^(https:\/\/|\/)/.test(s.url || '')); if (film) $('intro').querySelector('.row').insertAdjacentHTML('beforeend', `<a class="btn" href="${esc(film.url)}">Watch the story</a>`);
 await enter(phaseFor(first).id); if (phase) { $('when').textContent = `${phase.date[0].toUpperCase()}${phase.date.slice(1)}: ${phase.text}${first > 0 ? ` This is not how the ruins look in ${fmt(first)}.` : ''}`; $('guide').hidden = !(place.path[phase.id] || []).length; $('guide').disabled = $('free').disabled = false; const way = (place.roads || []).find(r => r.id === Q.get('road') && r.phase === phase.id); way ? takeRoad(way) : $('intro').hidden = false; requestAnimationFrame(frame); }
 // For checks: hold the clock, stand somewhere, look somewhere, draw n frames of the finish.

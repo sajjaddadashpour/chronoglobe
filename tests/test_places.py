@@ -13,7 +13,9 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'places'))
 import cite  # noqa: E402
+import guide  # noqa: E402
 import labels  # noqa: E402
 import places3d  # noqa: E402
 
@@ -82,7 +84,7 @@ def problems(p):
             out.append(f'find {f["id"]}: no label its sources can carry')
         if not (f.get('lines') or m) or set(f['phases']) - set(phases):
             out.append(f'find {f["id"]}: nothing to show, or an unknown phase')
-        if m and (set(m) != {'what', 'date', 'holder', 'number', 'credit', 'rights', 'url', 'image', 'alt'} or not all(m.values()) or not re.search('public domain|CC0', m['rights'])):
+        if m and (set(m) - {'number'} != {'what', 'date', 'holder', 'credit', 'rights', 'url', 'image', 'alt'} or not all(m.values()) or not re.search('public domain|CC0', m['rights'])):
             out.append(f'find {f["id"]}: say whose it is, and show only free pictures')
     return out
 
@@ -182,6 +184,26 @@ class Models(unittest.TestCase):
                 self.assertTrue(any('computer' in a for a in e['assumed']), 'say that a computer made it')
                 for ph in v.get('phases') or [q['id'] for q in p['phases']]:
                     self.assertNotEqual(e['phases'][ph], 'absent', (v['file'], ph))
+
+    def test_the_spoken_guide_says_what_the_page_shows(self):
+        for slug in places3d.SLUGS:
+            p = load(slug)
+            if 'guide' not in p:
+                continue
+            here, clips, said = os.path.join(PLACES, slug, 'guide'), load(slug, 'guide/guide.json'), guide.pieces(p)
+            self.assertIn('computer voice', p['guide']['credit'])
+            self.assertEqual(sorted(clips), sorted(said))
+            self.assertEqual(sorted(os.listdir(here)), sorted([f'{k}.mp3' for k in said] + ['guide.json']))
+            for k, piece in said.items():
+                self.assertEqual(clips[k]['words'], guide.stamp(piece, p['guide']), f'{slug} {k}: run tools/places/narrate.py again')
+                self.assertEqual(' '.join(line for _, line in clips[k]['at']), guide.words(piece))
+                self.assertLess(os.path.getsize(os.path.join(here, f'{k}.mp3')), 260e3, k)  # fetched one at a time
+            finds = {f['id']: f['phases'] for f in p['finds']}
+            for ph, stops in p['path'].items():
+                for i, s in enumerate(stops):
+                    for q in s.get('shows', []):  # each begins with one sentence of its stop
+                        self.assertEqual(sum(line.startswith(q['on']) for _, line in clips[f'{ph}-{i}']['at']), 1, (s['title'], q['on']))
+                        self.assertIn(ph, finds.get(q.get('find'), [ph]), (s['title'], q))
 
     def test_every_shape_names_its_element(self):
         for s in places3d.SLUGS:
