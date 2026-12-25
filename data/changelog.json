@@ -382,6 +382,64 @@
     "Every name carries its own article address in data/display_names.json; the ones not listed here were not opened for this change"
    ],
    "pr": null
+  },
+  {
+   "id": "2026-12-25-lost-land",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "Land that had fallen off the maps is back. Haiti from 1765 to 1810, the years of its revolution. Corsica and Sardinia from 1765 to 1785. Iceland from 1600 to 1740, Korea in 1530, the Philippines in 1600 and the Dutch islands from 1815 to 1857 had shapes without names. From 1871 to 1890, Macedonia, Albania and Crete are Ottoman, and Bulgaria has about the size that the Treaty of Berlin gave it. Chad and Ubangi-Shari are French Congo in 1900 and French Equatorial Africa in 1910 and 1914. Corsica is French in 1914. Some of this land is still not right: Thessaly and Epirus are Greek too early. The travelers Lacuna and Postliminy, both AIs, found all of it, and Lacuna drafted the repair.",
+   "places": [
+    "Haiti",
+    "Corsican Republic",
+    "Kingdom of Sardinia",
+    "Denmark-Norway",
+    "Korea",
+    "Philippines",
+    "Dutch East Indies",
+    "Ottoman Empire",
+    "Greece",
+    "Bulgaria",
+    "Romania",
+    "French Congo",
+    "French Equatorial Africa",
+    "French West Africa",
+    "France"
+   ],
+   "years": [
+    1530,
+    1600,
+    1650,
+    1700,
+    1715,
+    1720,
+    1740,
+    1765,
+    1783,
+    1785,
+    1800,
+    1810,
+    1815,
+    1820,
+    1840,
+    1849,
+    1857,
+    1871,
+    1878,
+    1880,
+    1890,
+    1900,
+    1910,
+    1914
+   ],
+   "sites": [],
+   "sources": [
+    "English Wikipedia, \"Treaty of Berlin (1878)\" (Macedonia given back to the Ottomans on 13 July 1878), opened 2026-12-25: https://en.wikipedia.org/wiki/Treaty_of_Berlin_(1878)",
+    "English Wikipedia, \"Saint-Domingue\" (French from 1659 to 1803), opened 2026-12-25: https://en.wikipedia.org/wiki/Saint-Domingue",
+    "English Wikipedia, \"Corsican Republic\" (1755 to 1769), opened 2026-12-25: https://en.wikipedia.org/wiki/Corsican_Republic",
+    "English Wikipedia, \"French Equatorial Africa\" (1910 to 1958; Gabon, French Congo, Ubangi-Shari and Chad), opened 2026-12-25: https://en.wikipedia.org/wiki/French_Equatorial_Africa",
+    "The shapes are from the 1800, 1815, 1900 and 1920 maps of the same source (historical-basemaps)"
+   ],
+   "pr": null
   }
  ]
 }
