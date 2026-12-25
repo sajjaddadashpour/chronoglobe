@@ -14,42 +14,57 @@
         {
           "text": "Five meteorites fall on one line, which gives an age of 4.55 billion years, give or take 70 million.",
           "label": "confirmed",
-          "sources": ["patterson"],
+          "sources": [
+            "patterson"
+          ],
           "why": "Patterson's own measurements. The chart is computed from his numbers."
         },
         {
           "text": "Lead from ocean mud falls on the same line, so Earth and the meteorites share a beginning.",
           "label": "confirmed",
-          "sources": ["patterson"],
+          "sources": [
+            "patterson"
+          ],
           "why": "One sample of Pacific sediment. Our copy of the paper is a scan, and its second value for the mud is hard to read (15.5 or 15.8). Either fits."
         },
         {
           "text": "Today's best age for Earth is 4.54 billion years, uncertain by less than one percent.",
           "label": "confirmed",
-          "sources": ["usgs"]
+          "sources": [
+            "usgs"
+          ]
         },
         {
           "text": "Meteor Crater in Arizona was made by a meteorite about 50,000 years ago.",
           "label": "confirmed",
-          "sources": ["nasa-crater"],
+          "sources": [
+            "nasa-crater"
+          ],
           "why": "The Canyon Diablo iron in the film was found near it, as the museum label under the meteorite says."
         },
         {
           "text": "The oldest rocks found so far, in northern Canada, are about 4 billion years old.",
           "label": "confirmed",
-          "sources": ["usgs"],
+          "sources": [
+            "usgs"
+          ],
           "why": "The Acasta rocks, dated to 4.03 billion years. Single crystals from elsewhere are older, up to about 4.3 billion."
         },
         {
           "text": "In the 1860s Lord Kelvin worked out from cooling that the Earth was no more than 400 million years old.",
           "label": "confirmed",
-          "sources": ["amsci"],
+          "sources": [
+            "amsci"
+          ],
           "why": "He gave a range, from 24 to 400 million years."
         },
         {
           "text": "Patterson kept finding stray lead, built one of the first clean rooms, and traced much of the lead to gasoline. He then argued for years to have it taken out.",
           "label": "confirmed",
-          "sources": ["caltech-mag", "caltech-news"]
+          "sources": [
+            "caltech-mag",
+            "caltech-news"
+          ]
         },
         {
           "text": "The molten young Earth, the fireball over Arizona, the laboratory, the ocean floor, the young Solar System, and the moving points before the meteorites appear.",
@@ -72,36 +87,52 @@
         {
           "text": "Dave Scott and Jim Irwin, trained for months by geologists, found the Genesis Rock at Spur crater on August 1, 1971. It formed about 4 billion years ago.",
           "label": "confirmed",
-          "sources": ["nasa-genesis"],
+          "sources": [
+            "nasa-genesis"
+          ],
           "why": "Their words over the radio are quoted from NASA."
         },
         {
           "text": "About 98 percent of it is plagioclase.",
           "label": "confirmed",
-          "sources": ["ou"]
+          "sources": [
+            "ou"
+          ]
         },
         {
           "text": "The Moon came from the wreckage of a collision between the young Earth and another world, about 4.5 billion years ago.",
           "label": "debated",
-          "sources": ["nasa-moon"],
+          "sources": [
+            "nasa-moon"
+          ],
           "why": "This is the leading idea. How large the other world was, and how the pieces came together, is still being worked out."
         },
         {
           "text": "The young Moon had an ocean of melted rock, and light crystals floated up to make its crust.",
           "label": "debated",
-          "sources": ["charlier"],
+          "sources": [
+            "charlier"
+          ],
           "why": "This is the leading explanation. How deep the ocean was is not settled: published estimates run from about 600 to 1,000 km."
         },
         {
           "text": "Dates for this kind of rock run from 4.56 to 4.29 billion years.",
           "label": "debated",
-          "sources": ["wiki-fan"],
+          "sources": [
+            "wiki-fan"
+          ],
           "why": "We read these ages in Wikipedia's summary, not yet in the original papers."
         },
         {
           "text": "The densities in the drop test.",
           "label": "not yet checked",
-          "sources": ["charlier", "wiki-anorthite", "wiki-enstatite", "wiki-olivine", "wiki-ilmenite"],
+          "sources": [
+            "charlier",
+            "wiki-anorthite",
+            "wiki-enstatite",
+            "wiki-olivine",
+            "wiki-ilmenite"
+          ],
           "why": "The melt's density comes from the study. The minerals' come from Wikipedia."
         },
         {
@@ -125,36 +156,52 @@
         {
           "text": "Donald Johanson and Tom Gray found Lucy at Hadar in November 1974, starting with a piece of forearm. About 40 percent of the skeleton was recovered, and she was named that night, after a Beatles song.",
           "label": "confirmed",
-          "sources": ["iho", "si-lucy"],
+          "sources": [
+            "iho",
+            "si-lucy"
+          ],
           "why": "Her Ethiopian name, Dinknesh, means “you are marvelous”. She stood about 3.5 feet tall, a little over 1 meter."
         },
         {
           "text": "Her thigh bone leans inward like ours, and so she walked upright.",
           "label": "confirmed",
-          "sources": ["si-lucy", "miller"],
+          "sources": [
+            "si-lucy",
+            "miller"
+          ],
           "why": "The angle is about 12 degrees, and 9 to 15 in others of her species. People have about 8 to 11, chimpanzees about 1 to 4."
         },
         {
           "text": "Next to her legs, her arms were strong, and closer to a chimpanzee's than to ours.",
           "label": "confirmed",
-          "sources": ["ruff"]
+          "sources": [
+            "ruff"
+          ]
         },
         {
           "text": "About 3.6 million years ago, some of her relatives left footprints in wet volcanic ash at Laetoli, in Tanzania.",
           "label": "confirmed",
-          "sources": ["laetoli", "nhm"],
+          "sources": [
+            "laetoli",
+            "nhm"
+          ],
           "why": "About 70 footprints, over 27 meters. They were most likely made by her species, whose bones were found nearby."
         },
         {
           "text": "Her species walked upright long before brains grew large.",
           "label": "confirmed",
-          "sources": ["nhm"],
+          "sources": [
+            "nhm"
+          ],
           "why": "Their brains were about the size of a chimpanzee's."
         },
         {
           "text": "She spent real time in the trees.",
           "label": "debated",
-          "sources": ["ruff", "si-lucy"],
+          "sources": [
+            "ruff",
+            "si-lucy"
+          ],
           "why": "The strength of her arms points to it. How often she climbed is still argued over."
         },
         {
@@ -162,6 +209,125 @@
           "label": "drawn",
           "sources": [],
           "why": "The living scenes are an artist's reconstruction, made with AI. The camp and the footprints are computer pictures: the prints follow the description of the Laetoli trail, not a scan of it. The bones in the film shots are modern human bones reshaped to her proportions, not the fossils."
+        }
+      ]
+    },
+    {
+      "id": "persepolis",
+      "enter": "/place/persepolis/3d/?year=-450&road=gifts",
+      "plate": "Plate 4",
+      "title": "The low steps of Persepolis",
+      "place": "Persepolis, Iran",
+      "when": "about 518 to 330 BCE",
+      "card": "Kings carved their empire on a stairway: 23 peoples bringing gifts, and not one woman. Then small clay tablets told what the carvings left out. At the end, you can walk in.",
+      "tryit": "Walk through the palace, from the garden to the carved stairs.",
+      "claims": [
+        {
+          "text": "The great stairway has 111 steps, about 10 centimeters high: 63 to a landing, then 48 more.",
+          "label": "confirmed",
+          "sources": [
+            "schmidt1953"
+          ],
+          "why": "That the low steps were made for a crowd in long robes is a likely reading, not something the builders wrote down."
+        },
+        {
+          "text": "Darius began Persepolis about 518 BCE, and his son Xerxes completed the great hall, the Apadana.",
+          "label": "confirmed",
+          "sources": [
+            "iranica-persepolis",
+            "schmidt1953"
+          ]
+        },
+        {
+          "text": "Darius buried tablets of gold and silver under the hall. They say how far his kingdom reached: from the Scythians beyond Sogdia to Kush, and from Sind to Sardis.",
+          "label": "confirmed",
+          "sources": [
+            "livius-dph"
+          ],
+          "why": "The film shows our own copy. The upper lines are the real Old Persian words, broken into lines by us. The signs below them only stand for the other two languages."
+        },
+        {
+          "text": "The hall had 36 columns inside, about 19 meters tall.",
+          "label": "confirmed",
+          "sources": [
+            "schmidt1953"
+          ]
+        },
+        {
+          "text": "Twenty-three groups are carved on each of the hall's great stairways, each in its own clothes and led by an usher.",
+          "label": "confirmed",
+          "sources": [
+            "schmidt1953",
+            "iranica-persepolis"
+          ],
+          "why": "We carved 15 of the 23, newly made, with fewer people than the original. The names Ionians and Parthians carry a question mark in the excavators' report."
+        },
+        {
+          "text": "Xerxes most likely had the carvings on these stairs made.",
+          "label": "debated",
+          "sources": [
+            "schmidt1953",
+            "achaemenica-reliefs"
+          ],
+          "why": "His own words stand beside them, and they call him the son of King Darius, but they do not say who ordered the carving. The design may go back to Darius, who began the hall."
+        },
+        {
+          "text": "Was it a New Year festival?",
+          "label": "debated",
+          "sources": [
+            "schmidt1953",
+            "iranica-persepolis"
+          ],
+          "why": "The excavator wrote that the carvings “presumably” show it. No text from Persepolis says so."
+        },
+        {
+          "text": "No woman appears in the carvings of the great hall, or in the other large carvings here.",
+          "label": "confirmed",
+          "sources": [
+            "schmidt1953"
+          ]
+        },
+        {
+          "text": "In March 1933 archaeologists found thousands of clay tablets here, most of them about food given out, from 509 to 493 BCE.",
+          "label": "confirmed",
+          "sources": [
+            "iranica-tablets"
+          ]
+        },
+        {
+          "text": "The tablets show women working beside men. Many groups were led by a woman, and such a leader received some of the highest rations. New mothers were given extra food, twice as much for a boy.",
+          "label": "confirmed",
+          "sources": [
+            "brosius"
+          ],
+          "why": "A leader's month: 50 quarts of grain, 30 quarts of wine and a third of a sheep. The liters are our conversion."
+        },
+        {
+          "text": "In 330 BCE Alexander's army took Persepolis. It was looted, and it burned.",
+          "label": "confirmed",
+          "sources": [
+            "iranica-persepolis"
+          ],
+          "why": "Whether the fire was planned is still argued, so the film does not say."
+        },
+        {
+          "text": "The eastern stairs lay under fallen earth until 1932, and that kept their carvings sharp.",
+          "label": "confirmed",
+          "sources": [
+            "schmidt1953"
+          ]
+        },
+        {
+          "text": "The palace, its people, the garden, the fire and the clay tablets in the film are our own pictures.",
+          "label": "drawn",
+          "sources": [],
+          "why": "The buildings follow the excavators' plans. Colors, people and garden are partly a guess, and the wedges on the clay only look like writing."
+        },
+        {
+          "text": "The voice of Darius is a computer voice.",
+          "label": "drawn",
+          "sources": [],
+          "why": "The words are his. How Old Persian sounded has been worked out by scholars; which syllables were stressed is our guess."
         }
       ]
     }
@@ -271,6 +437,36 @@
       "name": "Natural History Museum, Australopithecus afarensis, Lucy's species",
       "url": "https://nhm.ac.uk/discover/australopithecus-afarensis-lucy-species.html",
       "opened": "2026-12-24"
+    },
+    "schmidt1953": {
+      "name": "Schmidt 1953, Persepolis I (OIP 68)",
+      "url": "https://isac-assets.s3.amazonaws.com/isac-publications/oip68.pdf",
+      "opened": "2026-12-24"
+    },
+    "iranica-persepolis": {
+      "name": "Encyclopaedia Iranica, Persepolis",
+      "url": "https://www.iranicaonline.org/articles/persepolis",
+      "opened": "2026-12-24"
+    },
+    "livius-dph": {
+      "name": "Livius, DPh: the tablets of Darius",
+      "url": "https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dph/",
+      "opened": "2026-12-24"
+    },
+    "iranica-tablets": {
+      "name": "Encyclopaedia Iranica, Persepolis Elamite tablets",
+      "url": "https://www.iranicaonline.org/?p=65087",
+      "opened": "2026-12-24"
+    },
+    "brosius": {
+      "name": "Brosius, Women in pre-Islamic Persia, Encyclopaedia Iranica",
+      "url": "https://www.iranicaonline.org/?p=6598",
+      "opened": "2026-12-24"
+    },
+    "achaemenica-reliefs": {
+      "name": "Achaemenica, The Apadana Reliefs",
+      "url": "https://achaemenica.org/articles/the-apadana-reliefs",
+      "opened": "2026-12-25"
     }
   }
 }

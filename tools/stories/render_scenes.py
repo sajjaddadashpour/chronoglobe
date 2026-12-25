@@ -1,8 +1,10 @@
 """Render the imagined places for the film shots with Blender (pip install bpy, plus opencv-python).
 
-  python3 tools/stories/render_scenes.py lab|prints|camp WIDTH HEIGHT SAMPLES OUT.png [THREADS]
+  python3 tools/stories/render_scenes.py lab|prints|camp|gold|clay|grain WIDTH HEIGHT SAMPLES OUT.png [THREADS]
 
-lab: Patterson's bench. prints: a trail like the one at Laetoli. camp: Hadar at night. All three are imagined.
+lab: Patterson's bench. prints: a trail like the one at Laetoli. camp: Hadar at night. gold: the foundation
+tablets of Darius, after the finds in the Apadana (needs old-persian.ttf from tools/places/persepolis, set FONT). clay: tablets
+as they lay in the ground, grain: one of them close by. The wedges on the clay only look like Elamite. All are imagined.
 """
 import bpy,cv2,numpy as np,math,sys
 from mathutils import Vector,noise
@@ -191,6 +193,79 @@ if which=='camp':
         ob('lf',vv,ff,leaf,False)
     light('SUN',(-3,-4,6),(0,0,0),.09,(.55,.70,1.),.01)
     camera((.2,-1.6,1.55),(.35,7.,2.35),25,7.,4.)
+def written(m,wide,lines,font,size=None,seed=0): # a height picture of signs cut into a tablet: 1 is deepest
+    from PIL import Image,ImageDraw,ImageFont
+    hi=int(wide*m);im=Image.new('L',(wide,hi));d=ImageDraw.Draw(im);step=hi/(len(lines)+.5);f=ImageFont.truetype(font,int(step*.80));edge=wide*.045
+    for r,l in enumerate(lines):
+        L=[f.getlength(c) for c in l];gap=(wide-2*edge-sum(L))/(len(l)-1);x=edge
+        for c,w in zip(l,L):d.text((x,step*(r+.78)),c,255,f,anchor='lm');x+=w+gap
+        d.line([(edge*.6,step*(r+1.27)),(wide-edge*.6,step*(r+1.27))],fill=70,width=max(1,wide//700))
+    return np.asarray(im,np.float32)/255
+def wedges(h,w,rows,seed): # rows of pressed wedges that look like writing and say nothing
+    r=np.random.default_rng(seed);z=np.zeros((h,w),np.float32);step=h/(rows+.6);k=step/40
+    def wedge(x,y,a,L,s):
+        c,sn=math.cos(a),math.sin(a);p=[(0,-s),(0,s),(s*1.5,s*.28),(L,0),(s*1.5,-s*.28)];q=np.array([(x+u*c-v*sn,y+u*sn+v*c) for u,v in p]);t=np.zeros_like(z);cv2.fillPoly(t,[np.round(q*16).astype(np.int32)],1.,cv2.LINE_AA,4);np.maximum(z,t,out=z)
+    for i in range(rows):
+        y0=step*(i+.8);x=w*.05+r.random()*w*.02;end=w*(.95 if i<rows-1 else .55)
+        while x<end:
+            b=(14+r.random()*16)*k;n=r.integers(3,8)
+            for _ in range(n):
+                kind=r.random();px=x+r.random()*b*.7;py=y0+(r.random()-.5)*20*k
+                if kind<.45:wedge(px,py-8*k,math.pi/2,(17+r.random()*10)*k,3.4*k)
+                elif kind<.88:wedge(px-3*k,py,0,(14+r.random()*14)*k,3.4*k)
+                else:wedge(px,py,math.pi/4*(1 if r.random()<.5 else -1),9*k,5*k)
+            x+=b+5*k
+        if r.random()<.5:cv2.line(z,(int(w*.03),int(step*(i+1.3))),(int(w*.97),int(step*(i+1.3))),.35,max(1,int(k*1.2)))
+    return z
+def tray(n,X0,X1,Y0,Y1,scales,seed,hole=None): # earth, with a hole if asked
+    xs=np.linspace(X0,X1,n);ys=np.linspace(Y0,Y1,int(n*(Y1-Y0)/(X1-X0)));XX,YY=np.meshgrid(xs,ys);ZZ=fb(*XX.shape,scales,seed);return XX,YY,(hole(XX,YY)+ZZ if hole else ZZ)
+if which=='gold':
+    import os
+    G={k:chr(0x103A0+i) for i,k in enumerate('a i u k ku g gu x c j ji t tu d di du θ p b f n nu m mi mu y v vi r ru l s z š ç h'.split())}|{':':chr(0x103D0),'XŠ':chr(0x103CB)}
+    DPH=['d-a-r-y-v-u-š : XŠ : v-z-r-k : XŠ : XŠ-y-a-n-a-m : XŠ','d-h-y-u-v-n-a-m : vi-i-š-t-a-s-p-h-y-a : p-u-ç : h-x-a-m-n-i-š-i-y','θ-a-t-i-y : d-a-r-y-v-u-š : XŠ : i-m : x-š-ç-m : t-y : a-d-m','d-a-r-y-a-mi-i-y : h-c-a : s-k-i-b-i-š : t-y-i-y : p-r','s-u-gu-u-d-m : a-m-t : y-a-t-a : a : ku-u-š-a : h-c-a : h-i-d-u-v','a-m-t : y-a-t-a : a : s-p-r-d-a : t-y-m-i-y : a-u-r-m-z-d-a','f-r-a-b-r : h-y : m-θ-i-š-t : b-g-a-n-a-m : m-a-m','a-u-r-m-z-d-a : p-a-tu-u-v : u-t-a-m-i-y : vi-i-θ-m']
+    lines=[[G[q] for q in ' - : - '.join(l.split(' : ')).replace(' ','').split('-')] for l in DPH];z=written(.62,2600,lines,os.environ['FONT']);z=cv2.GaussianBlur(z,(0,0),1.6)
+    low=wedges(int(2600*.38),2600,5,3);z=np.vstack([z,cv2.GaussianBlur(low,(0,0),2)]);z=cv2.resize(z,(1700,1700),interpolation=cv2.INTER_AREA)
+    BG.inputs[0].default_value=(.30,.36,.46,1);BG.inputs[1].default_value=.10
+    gold=pr('gold',(1.,.68,.22),.24,1.);noisy(gold,(.93,.58,.16),(1.,.72,.27),14,.06,.0006);silver=noisy(pr('sil',(.78,.77,.74),.33,1.),(.42,.40,.37),(.82,.81,.78),9,.12,.0008)
+    def tablet(m,at,rot,S_=.33,T_=.015,zz=z):
+        n=zz.shape[0];t=np.linspace(-.5,.5,n);X,Y=np.meshgrid(t*S_,-t*S_);e=np.minimum(.5-np.abs(X/S_),.5-np.abs(Y/S_));Z=T_/2-zz*.0011-.004*np.exp(-e*S_/.0016)+fb(n,n,[(400,.0004),(120,.00015)],5);o=grid('tb',X,Y,Z,m);o.location=at;o.rotation_euler=rot
+        a=S_/2;v=[(-a,-a),(a,-a),(a,a),(-a,a)];q=ob('sd',[(x,y,T_/2-.0038) for x,y in v]+[(x,y,-T_/2) for x,y in v],[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(7,6,5,4)],m,False);q.location=at;q.rotation_euler=rot
+    stone=noisy(pr('st',(.2,.19,.18),.75),(.11,.105,.10),(.30,.285,.26),16,.45,.0018)
+    def slab(c,sz,rot=(0,0,0)):
+        bpy.ops.mesh.primitive_cube_add(size=1,location=c);o=bpy.context.object;o.scale=sz;o.rotation_euler=rot;bpy.ops.object.transform_apply(scale=True);b=o.modifiers.new('b','BEVEL');b.width=.004;b.segments=3;o.data.materials.append(stone)
+    for x in(-.225,.225):slab((x,0,-.03),(.055,.505,.16))
+    for y in(-.225,.225):slab((0,y,-.03),(.395,.055,.16))
+    slab((0,0,-.105),(.5,.5,.03));slab((.10,.47,.10),(.5,.07,.5),(-.32,.03,.10))
+    tablet(silver,(-.012,-.014,-.072),(0,0,.09));tablet(gold,(.012,.014,-.038),(.05,.02,-.07))
+    X,Y,Z=tray(1000,-1.6,1.6,-1.2,1.6,[(260,.035),(90,.014),(30,.006),(9,.002),(3,.0009)],7,lambda x,y:.02+.16*np.clip(np.maximum(np.abs(x),np.abs(y))-.36,0,.5)-.4*(np.maximum(np.abs(x),np.abs(y))<.255));grid('e',X,Y,Z-.02,noisy(pr('er',(.2,.14,.09),.95),(.10,.07,.045),(.25,.18,.115),7,.5,.006))
+    light('AREA',(-1.0,.75,.62),(0,0,-.03),26,(1.,.70,.38),.10);light('AREA',(.9,-.4,1.1),(0,0,0),3.2,(.55,.72,1.),.8);light('AREA',(.1,1.1,1.0),(0,0,0),5,(1.,.86,.66),.5)
+    camera((.05,-.50,.44),(.0,.0,-.035),44,.66,5.6) if W>H else camera((.03,-.52,.62),(.0,.02,-.03),46,.84,5.6)
+if which in('clay','grain'):
+    BG.inputs[0].default_value=(.34,.42,.55,1);BG.inputs[1].default_value=.35
+    clay=[noisy(pr('c%d'%i,(.3,.2,.13),.85),tuple(v*.62 for v in c),c,30,.35,.0004) for i,c in enumerate([(.40,.27,.17),(.47,.33,.215),(.33,.22,.15),(.44,.29,.17)])]
+    def piece(at,rot,Lx,Ly,T_,seed,rows,n=300,crack=0):
+        a=np.linspace(-1,1,n);b=np.linspace(-1,1,int(n*Ly/Lx));U,V=np.meshgrid(a,b);p=4.5;rr=(np.abs(U)**p+np.abs(V)**p)**(1/p);R=np.maximum(np.maximum(np.abs(U),np.abs(V)),1e-6);k=R/np.maximum(rr,1e-6) # square to a soft pillow
+        X=U*k*(1+.10*U*-1*0);Y=V*k*(1-.10*(U<0)*U*U);edge=R;dome=np.sqrt(np.clip(1-edge**9,0,1));z=wedges(int(len(b)*3),n*3,rows,seed);z=cv2.GaussianBlur(cv2.resize(z,(n,len(b)),interpolation=cv2.INTER_AREA),(0,0),max(.6,n/900))
+        zt=T_/2*dome-z*.0011*np.clip((1-edge)*20,0,1)+fb(len(b),n,[(n/3,.00055),(n/12,.00010),(n/60,.00003)],seed+5)*dome;m=clay[seed%4];o=grid('tab',X*Lx/2,Y*Ly/2*-1,zt,m);o.location=at;o.rotation_euler=rot;q=grid('tb2',X*Lx/2,Y*Ly/2,-T_/2*dome,m);q.location=at;q.rotation_euler=rot
+    soil=noisy(pr('soil',(.2,.14,.09),.96),(.105,.072,.046),(.26,.185,.12),40,.6,.002)
+    X,Y,Z=tray(1500,-.6,.6,-.35,1.1,[(300,.022),(120,.010),(40,.004),(14,.0017),(5,.0008),(2.2,.0004)],12);grid('s',X,Y,Z,soil)
+    hz=lambda x,y:Z[min(Z.shape[0]-1,max(0,int((y+.35)/1.45*Z.shape[0]))),min(Z.shape[1]-1,max(0,int((x+.6)/1.2*Z.shape[1])))]
+    put=[]
+    hero=(.0,.02) if which=='grain' else None
+    if hero:piece((*hero,hz(*hero)+.020),(.34,-.04,.07),.062,.046,.017,11,7,1000);put.append((*hero,.05))
+    tries=0
+    while len(put)<(78 if which=='clay' else 60) and tries<6000:
+        tries+=1;y=-.16+1.0*rng.random()**1.5;x=rng.normal()*(.16+.25*max(0,y+.1));L=.036+.030*rng.random();q=L*.62
+        if any(math.hypot(x-a,y-b)<(q+c)*.74 for a,b,c in put):continue
+        put.append((x,y,q));near=y<.25;piece((x,y,hz(x,y)+.004+.008*rng.random()),(.12+rng.normal()*.22,rng.normal()*.22,rng.normal()*.55),L,L*(.68+.12*rng.random()),.014+.006*rng.random(),int(rng.integers(1,9999)),int(rng.integers(4,8)),420 if near else 200)
+    for _ in range(900):
+        x,y=rng.uniform(-.5,.5),rng.uniform(-.3,1.0);r=.0012+.007*rng.random()**5
+        if any(math.hypot(x-a,y-b)<c*.8+r for a,b,c in put):continue
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=r,location=(x,y,hz(x,y)+r*.3));o=bpy.context.object;o.scale=(1,rng.uniform(.6,1),rng.uniform(.5,.9));o.rotation_euler=(0,0,rng.random()*6);o.data.materials.append(soil)
+        for v in o.data.vertices:v.co*=1+.25*noise.noise(v.co*250+Vector((x*50,0,0)))
+    light('SUN',(-3,1.1,1.5),(0,0,0),8.5,(1.,.80,.58),.012);S.view_settings.exposure=.45;light('AREA',(.6,-.5,.7),(0,0,0),2.0,(.6,.75,1.),.6)
+    if which=='clay':camera((.02,-.34,.29),(.0,.03,.0),42,.45,6.) if W>H else camera((.0,-.36,.38),(.0,.03,.0),40,.54,6.)
+    else:camera((.02,-.115,.135),(.012,.022,.016),62,.18,9.) if W>H else camera((.008,-.12,.17),(.001,.018,.014),58,.215,9.)
 S.view_layers[0].use_pass_z=True
 S.render.filepath=out;S.render.image_settings.file_format='PNG'
 bpy.ops.render.render(write_still=True)

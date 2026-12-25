@@ -23,6 +23,14 @@ export class Stage {
   // Film shots: light instead of ink. reveal (0 to 1) lets the shot eat its way through what is under it.
   film(name, u, o = {}) { this.lens(); this.P.film(this.real.shot(name, u, o), Math.min(o.reveal ?? 1, o.fade ?? 1)); }
   still(p, o = {}) { this.lens(); this.P.film(this.real.photo(p, o), Math.min(o.reveal ?? 1, o.fade ?? 1)); }
+  // A piece filmed inside a walk (tools/stories/walk.cjs), kept as numbered pictures in both shapes. Frames load as they are
+  // needed: the film maker draws again once those in `wanted` have arrived. s: seconds into the piece.
+  async reel(p) { return this.whole ? { path: p, count: (await this.json('persepolis/shots/shots.json'))[p.split('/').pop()] } : null; }
+  roll(c, s, o = {}) {
+    const d = this.P.wide ? 'wide' : 'tall', r = c[d] ??= { i: -1 }, i = clamp(Math.floor(s * 24 + .01), 0, c.count[d] - 1), at = n => `${c.path}-${d}/${n}.jpg`;
+    if (r.i !== i) (this.wanted ??= []).push((async () => { const [a, b] = await Promise.all([this.image(at(String(i).padStart(4, '0'))), r.deep ? null : this.image(at('depth'))]); if (b) Object.assign(r, { deep: this.real.texture(b, { flip: false }), pic: this.real.texture(a, { flip: false }), w: a.naturalWidth, h: a.naturalHeight }); r.pic.image = a; r.pic.needsUpdate = true; r.i = i; })());
+    if (r.pic) this.still(r, o);
+  }
   lens() { const k = this.shots ?? 1; this.real.size(Math.round(this.P.W * k), Math.round(this.P.H * k)); }
   spot(v) { const q = v.clone().project(this.real.cam); return [(q.x + 1) / 2 * this.P.vw, (1 - q.y) / 2 * this.P.vh]; }
   async texture(p) { const t = new T.Texture(await this.image(p)); t.needsUpdate = true; t.wrapS = T.RepeatWrapping; t.anisotropy = 8; t.colorSpace = T.NoColorSpace; return t; }
