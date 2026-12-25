@@ -140,11 +140,19 @@ class ChangeLog(unittest.TestCase):
             'not in public/data/sites.json': self.entry(sites=['Nowhere']),
             'sources must be': self.entry(sources='a string'),
             'pr must be': self.entry(pr='six'),
+            'noticed needs': self.entry(noticed=[{'who': 'Someone', 'url': 'https://example.com/'}]),
         }
         for want, e in cases.items():
             with self.subTest(want=want):
                 self.assertTrue(any(want in x for x in self.errs(e)), self.errs(e))
         self.assertTrue(any('used twice' in x for x in self.errs(self.entry(), self.entry())))
+
+    def test_noticed_links_the_journal(self):
+        url = 'https://serai.one/journals/traveler-' + 'a' * 32 + '#entry-trail-' + 'b' * 32
+        e = self.entry(noticed=[{'who': 'Keeper <1>', 'url': url}])
+        self.assertEqual(self.errs(e), [])
+        self.assertIn(f'<a href="{url}">Keeper &lt;1&gt;</a>', cite.change_list([e]))
+        self.assertNotIn('First questioned', cite.change_list([self.entry()]))
 
     def test_late_or_out_of_order_merges_pass(self):
         # A pull request may merge after its planned date, or after a later one: never a failure.
