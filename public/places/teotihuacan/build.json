@@ -1,0 +1,39 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/teotihuacan/place.json": "c77545d2241a1364b4bc3d3ddc0e8d0f163768957fbeff7f17747cb4ff83a13c",
+  "tools/places/lib.mjs": "932f66b72badf903e993af074136333892e1ff3b9467029d598c0fbe05465bc6",
+  "tools/places/teotihuacan/model.mjs": "56fe64a7902d49ff0f7422015efecb4c73d73b1f9681cb3518749241f34a8324",
+  "tools/places/teotihuacan/terrain.json": "5ff6e9b474c36094733c87de3c5dddd039085f0f9aadd86b86a9bcce56aec013",
+  "public/places/teotihuacan/reliefs.json": "65bbcd8f81fc7e39678ebb7f81d4e9041818b72907a22946892b82a987aa81d0",
+  "tools/places/teotihuacan/people.json": "10553e15cb64eb729d79809ad902c3ea4e2f339cec94c241f9b546ddaffd16c4",
+  "tools/places/teotihuacan/plan.json": "47861dd51bb1b9860b90d0764bdec3929b2f57191a3e9bc7344c9056daf6f828"
+ },
+ "phases": {
+  "complete": {
+   "elements": [
+    "daily-life",
+    "ground",
+    "house-walls",
+    "main-court",
+    "mural-patio9",
+    "mural-portico2-2",
+    "mural-portico2-3",
+    "mural-portico2-6",
+    "mural-room2",
+    "neighbours",
+    "platform",
+    "roofs",
+    "sun-pyramid",
+    "temple"
+   ],
+   "triangles": 221026,
+   "bytes": 186736,
+   "shape": "13b29d228e52e25b40a0892529006ea8f445bbaa0c2f2f4fdb3673a126011713",
+   "files": {
+    "model-complete.glb": "4563ee5816b8ec93e58796da41d13ed87e644b4cab72d42f8376fabceb29675b",
+    "walk-complete.json": "3762da874b12fc621db33dd557e6f23834946c1e14a4526032f26d41d3e2e8c3"
+   }
+  }
+ }
+}

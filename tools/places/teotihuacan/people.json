@@ -1,0 +1,11 @@
+{
+  "about": "Where the six people stand, in the model's metres: x east, y north, z up; turn is the way they face, in degrees from east towards north. All of it is illustration: no source says who stood where.",
+  "at": {
+    "speaker": [2.7, -4.35, 0, 20],
+    "elder": [3.85, -3.95, 0, 200],
+    "farmer": [2.2, 4.3, 0, 250],
+    "weaver": [-8.5, -4.0, 0.45, 25],
+    "mother": [-1.2, 8.1, 0.45, 280],
+    "grinder": [-10.522, 2.264, 0.462, 22.9]
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "groups": {
+  "mountain": {
+   "faces": 11,
+   "area": 14.3,
+   "used": 0.729,
+   "mm": 2.2,
+   "store": "film",
+   "top": {
+    "afternoon": null
+   },
+   "size": 2048,
+   "phone": 1536,
+   "mb": {
+    "full": {
+     "afternoon": 0.23
+    },
+    "phone": {
+     "afternoon": 0.13
+    }
+   },
+   "seconds": {
+    "afternoon": 81
+   }
+  }
+ },
+ "model_mb": 0.0,
+ "sources": [
+  "Ground and sky: Poly Haven, CC0",
+  "Wall paintings: see photos/CREDITS.md",
+  "Shape: our own model"
+ ],
+ "lights": {
+  "afternoon": {
+   "azimuth": 181.4,
+   "altitude": 41.3,
+   "sun": 4.6,
+   "colour": [
+    1,
+    0.87,
+    0.7
+   ],
+   "sky": 0.9,
+   "exposure": 3.5,
+   "white": 6500,
+   "tint": 10,
+   "toSun": [
+    -0.751,
+    0.66,
+    0.0184
+   ],
+   "sky_mb": 0.09
+  }
+ }
+}
