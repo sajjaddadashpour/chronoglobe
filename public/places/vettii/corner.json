@@ -1,0 +1,101 @@
+{
+ "_doc": "Written by tools/places/vettii/film/pack.py. Do not edit. instead: boxes in which the plain pieces are left out (x, x, y, y, z, z).",
+ "instead": [
+  [
+   -19.3,
+   -18.56,
+   -4.84,
+   -4.1,
+   -0.2,
+   4.585
+  ],
+  [
+   -19.3,
+   -18.56,
+   -1.76,
+   -1.02,
+   -0.2,
+   4.585
+  ],
+  [
+   -19.05,
+   -18.55,
+   -4.22,
+   -3.72,
+   -0.2,
+   1.75
+  ],
+  [
+   -19.05,
+   -18.55,
+   -2.14,
+   -1.64,
+   -0.2,
+   1.75
+  ],
+  [
+   -18.72,
+   -18.08,
+   -3.56,
+   -2.3,
+   -0.2,
+   0.85
+  ]
+ ],
+ "parts": [
+  {
+   "name": "corner-boys",
+   "element": "statuettes",
+   "picture": "corner-boys.webp",
+   "top": 1.7907
+  },
+  {
+   "name": "corner-columns",
+   "element": "colonnade",
+   "picture": "corner-columns.webp",
+   "top": 1.5075
+  },
+  {
+   "name": "corner-ground-colonnade",
+   "element": "colonnade",
+   "picture": "corner-ground.webp",
+   "top": 2.2676,
+   "fade": [
+    -6.0,
+    0.14,
+    0.55,
+    0
+   ]
+  },
+  {
+   "name": "corner-ground-garden",
+   "element": "garden",
+   "picture": "corner-ground.webp",
+   "top": 2.2676,
+   "fade": [
+    -6.0,
+    0.14,
+    0.55,
+    -17.36
+   ]
+  },
+  {
+   "name": "corner-ground-garden-marbles",
+   "element": "garden-marbles",
+   "picture": "corner-ground.webp",
+   "top": 1.7234
+  },
+  {
+   "name": "corner-wall",
+   "element": "peristyle-paintings",
+   "picture": "corner-wall.webp",
+   "top": 0.1685,
+   "fade": [
+    -6.0,
+    0.14,
+    0.55,
+    0
+   ]
+  }
+ ]
+}

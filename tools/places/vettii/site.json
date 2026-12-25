@@ -33,6 +33,7 @@
   }
  },
  "view": {
+  "film": {"complete": "corner"},
   "shadow": {"at": [-6, 0], "r": 90},
   "air": 0.55,
   "exposure": 1.14,

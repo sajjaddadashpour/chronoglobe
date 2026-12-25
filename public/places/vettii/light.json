@@ -29,6 +29,9 @@
   0.2
  ],
  "view": {
+  "film": {
+   "complete": "corner"
+  },
   "shadow": {
    "at": [
     -6,
@@ -118,9 +121,9 @@
  },
  "made_from": {
   "before": "7e3ceb64bee13f71d1386573a77a50ad6fdd649b30c81d08239014ef2f03d14b",
-  "complete": "53bd178da30e6c45ac94f5af1b53ac452b0a0f6bd8eadff8c61819088acc308a",
-  "eruption": "6828a30ab7d0df5f5a006d70c5a553f93a65700646407cf46fd600f452437b29",
-  "ruin": "88dacede50296e5fbf4f8bba05f07df2f332d4c9daddb4b28b63215e58163dd4"
+  "complete": "41855c4b832430d6beaa6ec2194bbe4ff4915c56fd7634a1145bef6dda053a14",
+  "eruption": "3be448373cbddce3f7abfff211b6f9674c62a5301f77c31a232ad30a77a6c77b",
+  "ruin": "b7c5b8113eaa7d1b9fa912ec7a11eb8d96edb071c0bcc8d2a28f140d02a0c431"
  },
  "hours": {
   "eruption": {

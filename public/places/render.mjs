@@ -332,6 +332,18 @@ const UP = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn
 const COPY = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform float uAlpha; void main(){ oC=vec4(texture(tIn,u).rgb,uAlpha); }';
 
 const FULL = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+// Pieces with film light: the picture holds the light that leaves the surface, so only air, evidence colours and the finish are added.
+const FILMFRAG = `precision highp float; in vec3 vP; in vec2 vT; out vec4 oC; uniform sampler2D tFilm; uniform float uTop, uPaint, uAge, uSeed; uniform vec4 uFade, uEvidence; ${SKY} ${NOISE}
+void main(){ vec3 col=texture(tFilm,vT).rgb*uTop; float l=dot(col,vec3(.3,.5,.2)); col*=1.+uLift*exp(-l*30.); // the eye opens in the shade, as on the surfaces around
+  if(uPaint<.5) col=mix(vec3(l)*vec3(1.05,1.,.92),col,.25);
+  if(uEvidence.a>0.) col=mix(col,(vec3(l)*.75+.12)*uEvidence.rgb*1.7,uEvidence.a);
+  if(uAge<1.&&fract(ign(gl_FragCoord.xy)+uSeed*.618)>uAge) discard;
+  float a=1.;
+  #ifdef OVER
+    a=smoothstep(uFade.x,uFade.x+uFade.z,-vP.z)*(1.-smoothstep(uFade.y-uFade.z,uFade.y,-vP.z))*(uFade.w<0.?1.-smoothstep(uFade.w-uFade.z,uFade.w,vP.x):1.); if(a<.004) discard;
+  #endif
+  oC=vec4(haze(col,cameraPosition,vP,.7),a); }`.replaceAll('uLift', '1.2');
+
 export class View {
   constructor(canvas, { touch, tier }) {
     this.gl = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false }); this.gl.autoClear = false; this.gl.toneMapping = THREE.NoToneMapping; this.gl.outputColorSpace = THREE.LinearSRGBColorSpace; this.gl.shadowMap.enabled = false; this.gl.info.autoReset = false;
@@ -380,6 +392,22 @@ export class View {
     const Y = new THREE.Vector3(0, 1, 0); for (const p of root.userData.props || []) for (const far of [false, true]) { const s = this.shapes[p.shape + (far ? '_far' : '')]; if (!s) throw new Error('no sculpture ' + p.shape); crowd(s.geometry, p.at.map(([x, y, z, r, k]) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromAxisAngle(Y, r), new THREE.Vector3(k, k, k)).multiply(s.matrix)), { element: p.element, material: p.material, reading: p.reading, spec: spec[p.material], painted: !!s.geometry.attributes.paint, kind: p.shape }, far ? undefined : p.near, far ? p.near : undefined, [p.element, p.material, p.reading, p.shape].join('|')); }
     group.userData = { parts, light, hot, props: root.userData.props, flocks: root.userData.flocks || [], troupes: root.userData.troupes || [], jets: root.userData.jets || [], spec, phase: id }; return group;
   }
+  // Film light: a few pieces whose finished light was computed beforehand, for places where visitors stand close (docs/places.md).
+  // They come after the rest of the model and then take the place of the plain pieces; without them the plain ones stay. False: none here.
+  async film(base, id, group) {
+    const name = this.light.view?.film?.[id]; if (!name) return false; const half = this.touch ? 'small/' : '', [info, gltf] = await Promise.all([get(`${base}${name}.json`, 'json'), shape(`${base}${name}.glb`)]), parts = group.userData.parts, meshes = {}; gltf.scene.updateMatrixWorld(true); gltf.scene.traverse(o => { if (o.isMesh) meshes[o.name] = o; });
+    const pics = Object.fromEntries(await Promise.all([...new Set(info.parts.map(p => p.picture))].map(async f => { const t = new THREE.Texture(await createImageBitmap(await get(base + half + f, 'blob'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = Math.min(this.touch ? 4 : 8, this.gl.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return [f, t]; })));
+    const gone = (x, y, z) => info.instead.some(b => x > b[0] && x < b[1] && y > b[2] && y < b[3] && z > b[4] && z < b[5]);
+    for (const m of parts) { const u = m.userData; if (!u.M) continue; const keep = []; for (let i = 0; i < u.all; i++) if (!gone(u.M[i * 16 + 12], -u.M[i * 16 + 14], u.M[i * 16 + 13])) keep.push(i); if (keep.length === u.all) continue; const S = new Float32Array(keep.length * 4), M = new Float32Array(keep.length * 16); keep.forEach((k, i) => { S.set(u.S.subarray(k * 4, k * 4 + 4), i * 4); M.set(u.M.subarray(k * 16, k * 16 + 16), i * 16); }); Object.assign(u, { S, M, all: keep.length }); if (u.close) u.close = new Uint8Array(keep.length); }
+    for (const p of info.parts) { const o = meshes[p.name], q = new THREE.Mesh(o.geometry, this.blank); q.applyMatrix4(o.matrixWorld); q.updateMatrixWorld(true); q.matrixAutoUpdate = false; q.userData = { element: p.element, material: 'film', kind: p.name, film: { picture: pics[p.picture], top: p.top, fade: p.fade } }; group.add(q); parts.push(q); }
+    this.cut = this.nearAt = this.topAt = null; this.stale = true; return true;
+  }
+  filmSkin(m, look) {
+    const f = m.userData.film, key = ['film', m.userData.kind, JSON.stringify(look)].join('|'); if (this.mats.has(key)) return this.mats.get(key); const over = !!f.fade;
+    const o = new THREE.ShaderMaterial({ glslVersion: G, vertexShader: 'out vec3 vP; out vec2 vT; void main(){ vT=uv; vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }', fragmentShader: FILMFRAG, defines: over ? { OVER: 1 } : {},
+      uniforms: { ...this.sky, tFilm: { value: f.picture }, uTop: { value: f.top }, uFade: { value: new THREE.Vector4(...(f.fade || [0, 0, 0, 0])) }, uEvidence: { value: new THREE.Vector4(...(look.colour || [0, 0, 0]), look.strength || 0) }, uPaint: { value: look.paint }, uAge: { value: look.seeThrough }, uSeed: this.shared.uSeed },
+      transparent: over, blending: over ? THREE.CustomBlending : THREE.NoBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, polygonOffset: over, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }); this.mats.set(key, o); return o;
+  }
   // Dry grass in patches and loose stones near the visitor. at(x, y) gives [height, open ground or not], or null where nothing lies.
   meadow(at) {
     if (!this.grass) {
@@ -399,6 +427,7 @@ export class View {
   }
   // material for one part. look: { label colour, strength, seeThrough, hatch, paint }
   skin(m, look) {
+    if (m.userData.film) return this.filmSkin(m, look);
     const s = m.userData.spec, x = s.extras, inst = m.isInstancedMesh, pic = !!m.geometry.attributes.uv && !!x.picture, key = [s.name, inst, pic, !!m.userData.painted, JSON.stringify(look)].join('|'); if (this.mats.has(key)) return this.mats.get(key);
     const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], d = { SOFT: this.touch ? 6 : 10 }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (inst) d.LOCAL = 1; if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (x.clean) d.CLEAN = 1; if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; }
     const p = s.pbrMetallicRoughness, u = { ...this.shared, uTint: { value: new THREE.Vector3(...p.baseColorFactor.slice(0, 3)) }, uLayer: { value: layer }, uSize: { value: x.tile || L.size }, uRough: { value: p.roughnessFactor ?? 1 }, uMetal: { value: p.metallicFactor ?? 1 }, uPaint: { value: look.paint }, uBumpPic: { value: this.slope }, uBump: { value: x.bump ?? 1 }, uGlow: { value: x.glow || 0 }, uEvidence: { value: new THREE.Vector4(...(look.colour || [0, 0, 0]), look.strength || 0) }, uKind: { value: person || s.name === 'hide' ? 2 : 0 }, uAge: { value: look.seeThrough }, ...(look.walk ? { uGait: { value: new THREE.Vector4(...look.walk.slice(0, 4)) }, uGait2: { value: new THREE.Vector2(...look.walk.slice(4)) }, ...this.behind } : {}) };

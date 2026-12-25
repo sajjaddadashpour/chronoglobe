@@ -35,7 +35,7 @@ function dress() { // materials, and which readings are drawn
 const chosen = id => reading[id] || byId[id].readings?.[0].id;
 async function model(id) {
   if (models[id]) return models[id]; const [g, nav] = await Promise.all([view.model(base, id), json(`${base}walk-${id}.json`)]);
-  if (g.userData.parts.some(m => !byId[m.userData.element])) throw new Error('the model and its place file do not match'); g.userData.nav = nav; return models[id] = g;
+  if (g.userData.parts.some(m => !byId[m.userData.element])) throw new Error('the model and its place file do not match'); g.userData.nav = nav; view.film(base, id, g).then(more => { if (more && phase?.id === id) dress(); }).catch(e => console.warn('The finer pieces did not load; the plain ones stay.', e)); return models[id] = g;
 }
 
 // ---------- phases ----------

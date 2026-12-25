@@ -188,6 +188,24 @@ Where a painted wall survives, use it (see `tools/places/vettii/photos.py`, whic
 5. In `walls.mjs`, `by` names the panels of one wall from left to right (`~` mirrors, `*1.4` widens). Lay the framed picture
    again on top from a closer photograph. Then credit everybody: in `sources`, on the cards, and in `photos/CREDITS.md`.
 
+### Film light for a corner
+
+Where visitors stand close, plain surfaces and the grid of light are not enough. A corner can carry finished light, computed by
+Blender (Cycles) from finely shaped pieces. In the House of the Vettii that is one bay of the colonnade, about 78 CE.
+
+- `tools/places/vettii/film/boy.py` and `column.py` shape the pieces; `stuff.py` holds the surfaces, written as formulas; `corner.py`
+  puts them in the built house, under the same sun and sky as the walk, and computes one picture for each group; `pack.py` writes
+  `corner.glb`, `corner-*.webp` and `corner.json`. Run them in that order, each with one work folder outside the repository:
+  `python3 boy.py W`, `python3 corner.py W bake columns 2048 16` (then `boys`, `ground`, `wall`), `python3 pack.py W`.
+  It needs `pip install bpy`, and no graphics card: a group takes about ten minutes on four cores.
+- The pictures hold the light that leaves the surface, not a finished photograph. The walk adds its own exposure and tone, so the
+  corner fits the rooms round it at any brightness.
+- `site.json`, `view.film`, names the corner for a phase. It loads after the rest and then takes the place of the plain pieces
+  in the boxes under `instead` in `corner.json`. If it does not load, the plain pieces stay.
+- Floor and wall lie as a thin sheet over the plain ones and fade out at their ends (`fade`), so that no edge shows.
+- Look at every scroll and leaf against the light: a shape built inside out comes out black, because the light is taken from its back.
+- Compute it again after any change of the house near the corner, of the sun, or of the shapes.
+
 ### The spoken guide, people at work and moving water
 
 - **Guide.** Give every stop of `path` a `text` and a `know` (one or two sentences on how we know it). Then add
@@ -212,14 +230,14 @@ nearly every room, height, painting and statue, and the house still stands. Use 
 
 | Question | What to aim for | House of the Vettii |
 |---|---|---|
-| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 19 sources, 91 written assumptions |
+| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 20 sources, 94 written assumptions |
 | Is it the right size? | rooms within half a metre of the best plan | rooms are read from the city map and set square, which moves a wall by up to half a metre |
 | How much is known, not guessed? | say it in numbers | 24 of 40 parts survive or were dug out, 4 are reconstructed, 1 is argued over, 11 are illustration |
 | Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the rooms with the real walls stand beside it; people close by do not |
 | Is there life? | people, plants, water, sound, a language | all five; the Latin is a computer voice |
 | Can one touch the real thing? | two or more museum pieces, and one text in the original | three pieces, two texts |
 | Can a child follow it? | a guided path of ten stops or fewer for the main date, in short sentences, read aloud slowly | ten stops, each about 20 seconds |
-| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 15.5 MB, on a phone 6.4 MB |
+| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 17.4 MB, on a phone 7.2 MB |
 | Does it run well on a phone? | 30 pictures a second on a real phone | **not measured yet** |
 | Has someone who knows looked at it? | one specialist per place | **not yet** |
 
@@ -234,11 +252,16 @@ area, the garden court of the Vettii, and answered it part by part.
 | People | good at a few metres, not close by | faces and hands are simple, and clothes do not swing |
 | Spoken guide | ready after one person has listened to it | checked by machine only |
 | Walls of the colonnade | ready after a specialist has looked | photographs of the real panels; one design repeats, and the plants below are ours |
-| Statuettes | **not ready** | shaped after a text; the real nine can be compared in photographs |
+| The west bay, with the two boys, a trough and two columns | ready after a specialist has looked | finely shaped, with film light; posts, troughs and the pose of the boys follow a photograph of about 1896. The real boys are nude; ours wear a tunic |
+| The other statuettes | **not ready** | shaped after a text, and plain beside the new corner |
 | Speed on an ordinary computer and phone | **not measured** | we only have a machine without a graphics card |
 
 What this place taught us:
 
+- **Look for the first photographs, not only today's.** Brogi photographed the court soon after it was dug out, with statues and troughs
+  in their places. His picture corrected us in minutes: our statues stood on round drums a little way off, the troughs were
+  boxes in the wrong place, the boys looked past each other, and the lower third of the columns was smooth. Commons keeps such pictures in
+  a category of historical images; browse categories there, because its search is often too busy.
 - **Use the real thing where it survives.** We first painted every wall anew by code. Nineteen free photographs of the real walls,
   straightened by `photos.py`, did more for the house than all other work on it together.
 - **A written description and photographs check each other.** Mau's report gives the size and the order of every picture, and says
@@ -264,7 +287,7 @@ What this place taught us:
   found no licence for the data. Ask before going live.
 - The walls of the yellow room, the room of Ixion, the great dining room (its lower part), the colonnade and the house shrine, and
   the picture of Ariadne in room d, are photographs of the real walls by three people on Wikimedia Commons, all CC BY-SA 4.0:
-  see `tools/places/vettii/photos/CREDITS.md`. The sheet made from them, `relief-colour.webp`, is under the same licence. All
+  see `tools/places/vettii/photos/CREDITS.md`. The pictures made from them, `relief-colour.webp` and `corner-wall.webp`, are under the same licence. All
   other paintings are ours, made by `tools/places/fresco.py` from the description.
 - Filled in by us: lost plaster (from the mirror image of the same wall), the lost sky above Dirce, the plain top of the shrine.
   Left out: the other floating couples of the great room. A specialist should look at all of it.
