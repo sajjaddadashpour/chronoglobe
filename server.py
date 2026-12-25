@@ -13,6 +13,7 @@ def cpath(kind,f):
     return b if os.path.exists(b) else w
 import threading,time
 import rulers_db,card_guard,atlas_db,labels,cite
+import point
 RL={};RLK=threading.Lock()
 def limited(ip,n=5,win=3600):
     now=time.time()
@@ -213,7 +214,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
     def j(s,c,o):b=json.dumps(o).encode();s.send_response(c);s.send_header('Content-Type','application/json');s.send_header('Content-Length',len(b));s.end_headers();s.wfile.write(b)
     def cite(s,head=False):  # permanent place/year pages, change log, sitemap (docs/citing.md); True if it answered
-        u=urllib.parse.urlparse(s.path);r=cite.route(u.path,u.query)
+        u=urllib.parse.urlparse(s.path);r=cite.route(u.path,u.query) or point.route(u.path,u.query)
         if not r:return False
         code,ct,body=r
         if ct=='location':s.send_response(code);s.send_header('Location',body);s.send_header('Content-Length','0');s.end_headers();return True
@@ -306,4 +307,5 @@ class H(http.server.SimpleHTTPRequestHandler):
         s.j(200,{'id':sid,'status':'pending'})
 if __name__=='__main__':
     port=int(os.environ.get('PORT',8080));print(f'listening on 0.0.0.0:{port}',flush=True)
+    point.warm()
     http.server.ThreadingHTTPServer(('0.0.0.0',port),H).serve_forever()

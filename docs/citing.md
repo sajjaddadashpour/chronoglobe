@@ -11,6 +11,7 @@ is already in the repository (`cite.py`); they add no new facts.
 | A place (a name on the map) | `/place/<slug>/` | `/place/zand-iran/` |
 | An archaeological site | `/site/<slug>/`; `/sites/` lists them, oldest first | `/site/catalhoyuk/` |
 | A snapshot year | `/year/<year>/`, BC as `<n>-bc` | `/year/1500/`, `/year/500-bc/` |
+| Every map at one point | `/at/<latitude>,<longitude>/`, two decimals; `.json` in place of the last `/` gives data | `/at/33.31,44.37/` |
 | The change log | `/changes/`, one anchor per entry | `/changes/#2026-12-05-ganj-dareh-start` |
 | Find a place by its map name | `/place?name=<map name>` redirects to its page | `/place?name=Zand%20Iran` |
 | Every page, for search engines | `/sitemap.xml` (listed in `/robots.txt`) | |
