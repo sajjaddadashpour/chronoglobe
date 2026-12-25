@@ -175,7 +175,7 @@ addEventListener('resize', () => { clearTimeout(later); later = setTimeout(() =>
 let lost = false; canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; }); canvas.addEventListener('webglcontextrestored', () => { lost = false; ratio = Math.max(.5 * top(), ratio * .7); if (phase) size(); }); // short of memory: come back with a smaller picture
 
 // ---------- sound ----------
-let ear = null, been = null, since = 0;
+let ear = null, been = null, since = 0, waited = 0;
 let clock = 0;
 function hear() { // what is near, ten times a second, by the clock and not by the pictures drawn
   const t = performance.now() / 1000; since = Math.min(1, since + t - clock); clock = t; if (!ear?.on || since < .1) return; const { nav, hot, walkers } = models[phase.id].userData, box = L => L.reduce((m, q) => { const x = Math.max(q[0] - me.x, 0, me.x - q[1]), y = Math.max(q[2] - me.y, 0, me.y - q[3]), d = Math.hypot(x, y); return d < m[0] ? [d, Math.atan2((q[0] + q[1]) / 2 - me.x, (q[2] + q[3]) / 2 - me.y)] : m; }, [1e9, 0]); let flame = [1e9, 0];
@@ -184,12 +184,13 @@ function hear() { // what is near, ten times a second, by the clock and not by t
   let tree = [1e9, 0]; for (const [x, y] of ears.trees) if (Math.hypot(x - me.x, y - me.y) < tree[0]) { const t = from(x, y); tree = [t.d, t.bearing]; }
   const voices = (place.voices || []).filter(v => !v.phases || v.phases.includes(phase.id)).map(v => { // `inside`: heard at one strength within a room, and nowhere else
     const q = v.inside, spot = q ? { d: me.x > q[0] && me.x < q[1] && me.y > q[2] && me.y < q[3] ? 0 : v.reach * 2, bearing: yaw } : [].concat(Array.isArray(v.at[0]) ? v.at : [v.at]).map(a => from(...a)).sort((a, b) => a.d - b.d)[0]; return { ...v, file: stamp(base + v.file), ...spot }; });
-  const time = performance.now() / 1000 % 3600, walked = been ? Math.min(2, Math.hypot(me.x - been.x, me.y - been.y)) : 0; been = { ...me }; const steps = still ? [] : walkers?.heard(time, me.x, me.y) || []; ear.update({ dt: since, time, open: view.open(me.x, me.y, me.z + 2.4), yaw, walked, ash: view.light?.hours?.[phase.id]?.view?.ash || 0, stone: walk.near(me.x, me.y).floors.some(f => me.x > f.b[0] && me.x < f.b[1] && me.y > f.b[2] && me.y < f.b[3] && Math.abs((f.z ?? me.z) - me.z) < .6), water: box(nav.wet), trees: tree, flame, walkers: steps, beasts: [...ears.beasts.map(b => ({ kind: b.kind, ...from(b.x, b.y) })), ...steps.filter(w => w.hoof)], voices, music: [].concat(place.music || []).map(m => ({ ...m, on: !m.phases || m.phases.includes(phase.id), file: stamp(base + m.file) })) }); since = 0; heard(voices.find(v => v.text && v.d < v.reach * .8)?.text);
+  const time = performance.now() / 1000 % 3600, walked = been ? Math.min(2, Math.hypot(me.x - been.x, me.y - been.y)) : 0; been = { ...me }; const steps = still ? [] : walkers?.heard(time, me.x, me.y) || []; ear.update({ dt: since, time, open: view.open(me.x, me.y, me.z + 2.4), yaw, walked, ash: view.light?.hours?.[phase.id]?.view?.ash || 0, stone: walk.near(me.x, me.y).floors.some(f => me.x > f.b[0] && me.x < f.b[1] && me.y > f.b[2] && me.y < f.b[3] && Math.abs((f.z ?? me.z) - me.z) < .6), water: box(nav.wet), trees: tree, flame, walkers: steps, beasts: [...ears.beasts.map(b => ({ kind: b.kind, ...from(b.x, b.y) })), ...steps.filter(w => w.hoof)], voices, music: [].concat(place.music || []).map(m => ({ ...m, on: !m.phases || m.phases.includes(phase.id), file: stamp(base + m.file) })) }); since = 0; waited = ear.stuck ? waited + 1 : 0; heard(waited > 12 ? 'The sound is paused. Tap anywhere to start it.' : voices.find(v => v.text && v.d < v.reach * .8)?.text);
 }
 const heard = (t = '') => { if ($('heard').textContent === t) return; $('heard').textContent = t; $('heard').hidden = !t; }; // what a recorded voice says, and what made it
 $('ear').onclick = () => { try { ear ||= new Sound(); } catch { $('ear').textContent = 'No sound here'; $('ear').disabled = true; return; } ear.set(!ear.on); if (!ear.on) heard(); for (const k of ['ear', 'hark']) $(k).setAttribute('aria-pressed', ear.on); $('ear').textContent = ear.on ? 'Sound on' : 'Sound off'; $('hark').textContent = ear.on ? 'Turn sound off' : 'Turn sound on'; if (clips && tour && !tour.strayed) stopCard(); };
 $('hark').onclick = () => $('ear').click();
-document.addEventListener('visibilitychange', () => { if (ear?.on) document.hidden ? ear.c.suspend() : ear.c.resume(); });
+document.addEventListener('visibilitychange', () => { if (ear?.on) document.hidden ? ear.c.suspend() : ear.wake(); });
+for (const k of ['pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(k, () => ear?.wake(), true);
 
 // ---------- the menu ----------
 function closeMenu() { $('menu').hidden = true; $('more').setAttribute('aria-expanded', false); }
