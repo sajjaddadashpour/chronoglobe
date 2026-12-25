@@ -141,6 +141,28 @@
    "sites": [],
    "sources": ["English Wikipedia, \"Byelorussian Soviet Socialist Republic\" (one of the four founding members of the Soviet Union in December 1922), opened 2026-12-25: https://en.wikipedia.org/wiki/Byelorussian_Soviet_Socialist_Republic"],
    "pr": null
+  },
+  {
+   "id": "2026-12-25-latin-america-independent",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1849 and 1857: Latin America is independent. Both maps still showed Spain's viceroyalties, a generation after they ended, because they were copied from the 1815 map. They now show Mexico, New Granada, Venezuela, Ecuador, Peru, Bolivia, Chile, the Argentine Confederation, Uruguay, Paraguay and the Empire of Brazil, as the 1840 map does. On all three maps the five Central American states are no longer part of Mexico, and land still marked as a viceroyalty takes the name it has on the 1878 map (British Guiana, Mapuche, Pampas cultures). Eastern Hispaniola is Haiti's in 1840 and the Dominican Republic after that. The borders come from the 1878 map, so they are approximate for these years.",
+   "places": ["Mexico", "Guatemala", "El Salvador", "Honduras", "Nicaragua", "Costa Rica", "Republic of New Granada", "Venezuela", "Ecuador", "Peru", "Bolivia", "Chile", "Argentine Confederation", "Uruguay", "Paraguay", "Empire of Brazil", "Dominican Republic", "Haiti", "British Guiana", "Mapuche", "Pampas cultures", "Viceroyalty of New Spain", "Viceroyalty of New Granada", "Viceroyalty of Peru", "Viceroyalty of Brazil"],
+   "years": [1840, 1849, 1857],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Spanish American wars of independence\" (Spain kept only Cuba and Puerto Rico, and renounced the mainland in 1836), opened 2026-12-25: https://en.wikipedia.org/wiki/Spanish_American_wars_of_independence", "English Wikipedia, \"Federal Republic of Central America\" (dissolved in 1839), opened 2026-12-25: https://en.wikipedia.org/wiki/Federal_Republic_of_Central_America", "English Wikipedia, \"Haitian occupation of Santo Domingo\" (1822 to 1844), opened 2026-12-25: https://en.wikipedia.org/wiki/Haitian_occupation_of_Santo_Domingo", "English Wikipedia, \"Empire of Brazil\" (1822 to 1889), opened 2026-12-25: https://en.wikipedia.org/wiki/Empire_of_Brazil"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-marajo",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1765 to 1910: Marajó, the large island in the mouth of the Amazon, is part of Brazil. The source map gave it to New Granada, and later to Venezuela.",
+   "places": ["Venezuela", "Viceroyalty of New Granada", "Gran Colombia", "Viceroyalty of Brazil", "Kingdom of Brazil", "Empire of Brazil"],
+   "years": [1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857, 1871, 1878, 1880, 1890, 1900, 1910],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Marajó\", opened 2026-12-25: https://en.wikipedia.org/wiki/Maraj%C3%B3"],
+   "pr": null
   }
  ]
 }
