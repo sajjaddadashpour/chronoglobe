@@ -386,7 +386,7 @@ def make():
     for n in ('lord', 'usher2', 'bowls', 'vase', 'cloth', 'rings', 'bare'):
         fig(n)
     fig('usher', w=.44, x=.225)
-    for n, w, x in (('horse', 1.2, .6), ('bull', 1.18, .64), ('camel', 1.34, .55), ('ram', .8, .39)):
+    for n, w, x in (('horse', 1.2, .545), ('bull', 1.18, .55), ('camel', 1.34, .5), ('ram', .8, .39)):
         fig(n, None, w, x, {'ram': .55, 'camel': .40}.get(n, .477), yaw=0, deep=.034, edge=.014, reach=.09)
     P = T['cypress'] = Panel(.32, 1.06, 400).at(.16, .012, 1)
     cypress(P)
