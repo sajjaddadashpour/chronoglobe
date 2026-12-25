@@ -129,6 +129,84 @@
    "sites": ["Persepolis"],
    "sources": ["Erich F. Schmidt, Persepolis I (OIP 68), 1953", "A. Shapur Shahbazi, Encyclopaedia Iranica, \"Persepolis\"", "Every source, part by part: https://chronoglobe.si/place/persepolis/3d/"],
    "pr": null
+  },
+  {
+   "id": "2026-12-25-catalhoyuk-end",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "Çatalhöyük: end moved from 5200 BC to 5600 BC. On 16 December it had been moved from 5950 to 5200 BC, UNESCO's round date for the end of the West Mound. A radiocarbon study of that mound puts the end at 5625-5530 BC (95.4%), and the Wikipedia article this record cites says about 5600 BC. The old end was not a mistake either: 7100 to 5950 BC is the range published for the Neolithic town alone (the East Mound). The dates here now cover both mounds. Later use of the mound, from Phrygian to Ottoman times, is not shown.",
+   "places": [],
+   "years": [],
+   "sites": ["Çatalhöyük"],
+   "sources": ["Orton et al. 2018, Antiquity, West Mound radiocarbon model (6040-5935 to 5625-5530 BC at 95.4%), opened 2026-12-25: https://www.cambridge.org/core/product/01F804089ECB6CC4AA6E47D452E3B9D1/core-reader", "PNAS 2019, \"ca. 7100-5950 cal BCE\", citing Bayliss et al. 2015, opened 2026-12-25: https://pmc.ncbi.nlm.nih.gov/articles/PMC6601267", "English Wikipedia, \"Çatalhöyük\", infobox, opened 2026-12-25: https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk", "UNESCO World Heritage Centre, \"Neolithic Site of Çatalhöyük\", opened 2026-12-25: https://whc.unesco.org/en/list/1405/"],
+   "noticed": [{"who": "Keeper, 11 December 2026", "url": "https://serai.one/journals/traveler-9de3248c2abe41f4a7401be60b388522#entry-trail-0dae8a16ba5f447e8e3672d23d3aeac1"}],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-ussr-1930-name",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1930: the Soviet Union shows as USSR. The whole country, from Minsk to the Pacific, was labelled Byelorussian SSR, because its shape on that map carried the name White Russia. The name stays on the 1920 map, where it marks only the area around Minsk. Borders are unchanged.",
+   "places": ["USSR", "White Russia"],
+   "years": [1930],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Byelorussian Soviet Socialist Republic\" (one of the four founding members of the Soviet Union in December 1922), opened 2026-12-25: https://en.wikipedia.org/wiki/Byelorussian_Soviet_Socialist_Republic"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-haida-name",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1492 and 1500: Haida Gwaii, off the coast of British Columbia, shows as Haida. It was labelled Bella, which is not the name of a people there; it may be a cut-off form of Bella Bella or Bella Coola, two mainland names. The shape covers only the northern part and is unchanged.",
+   "places": ["Bella"],
+   "years": [1492, 1500],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Haida people\" (traditional territory includes Haida Gwaii), opened 2026-12-25: https://en.wikipedia.org/wiki/Haida_people"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-latin-america-independent",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1849 and 1857: Latin America is independent. Both maps still showed Spain's viceroyalties, a generation after they ended, because they were copied from the 1815 map. They now show Mexico, New Granada, Venezuela, Ecuador, Peru, Bolivia, Chile, the Argentine Confederation, Uruguay, Paraguay and the Empire of Brazil, as the 1840 map does. On all three maps the five Central American states are no longer part of Mexico, and land still marked as a viceroyalty takes the name it has on the 1878 map (British Guiana, Mapuche, Pampas cultures). Eastern Hispaniola is Haiti's in 1840 and the Dominican Republic after that. The borders come from the 1878 map, so they are approximate for these years.",
+   "places": ["Mexico", "Guatemala", "El Salvador", "Honduras", "Nicaragua", "Costa Rica", "Republic of New Granada", "Venezuela", "Ecuador", "Peru", "Bolivia", "Chile", "Argentine Confederation", "Uruguay", "Paraguay", "Empire of Brazil", "Dominican Republic", "Haiti", "British Guiana", "Mapuche", "Pampas cultures", "Viceroyalty of New Spain", "Viceroyalty of New Granada", "Viceroyalty of Peru", "Viceroyalty of Brazil"],
+   "years": [1840, 1849, 1857],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Spanish American wars of independence\" (Spain kept only Cuba and Puerto Rico, and renounced the mainland in 1836), opened 2026-12-25: https://en.wikipedia.org/wiki/Spanish_American_wars_of_independence", "English Wikipedia, \"Federal Republic of Central America\" (dissolved in 1839), opened 2026-12-25: https://en.wikipedia.org/wiki/Federal_Republic_of_Central_America", "English Wikipedia, \"Haitian occupation of Santo Domingo\" (1822 to 1844), opened 2026-12-25: https://en.wikipedia.org/wiki/Haitian_occupation_of_Santo_Domingo", "English Wikipedia, \"Empire of Brazil\" (1822 to 1889), opened 2026-12-25: https://en.wikipedia.org/wiki/Empire_of_Brazil"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-marajo",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1765 to 1910: Marajó, the large island in the mouth of the Amazon, is part of Brazil. The source map gave it to New Granada, and later to Venezuela.",
+   "places": ["Venezuela", "Viceroyalty of New Granada", "Gran Colombia", "Viceroyalty of Brazil", "Kingdom of Brazil", "Empire of Brazil"],
+   "years": [1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857, 1871, 1878, 1880, 1890, 1900, 1910],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Marajó\", opened 2026-12-25: https://en.wikipedia.org/wiki/Maraj%C3%B3", "Dias, Joel Santos 2016, thesis on Marajó under Portugal in the 17th and 18th centuries, Universidade Federal do Pará (abstract: under Pombal, its mission villages became towns), opened 2026-12-25: https://redenorte.ufam.edu.br/Record/ir-2011-7230/Details"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-around-1910",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1910: Panama is separate from Colombia, and Norway from Sweden. The map was a copy of 1900 and missed both. 1900 and 1910: Cuba and Puerto Rico are no longer Spain's. In 1900 Cuba was under United States occupation, which its label does not show. The shapes come from the 1914 map.",
+   "places": ["Panama", "Colombia", "Norway", "Sweden", "Sweden–Norway", "Cuba", "Puerto Rico", "Spain"],
+   "years": [1900, 1910],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Separation of Panama from Colombia\" (3 November 1903), opened 2026-12-25: https://en.wikipedia.org/wiki/Separation_of_Panama_from_Colombia", "English Wikipedia, \"Dissolution of the union between Norway and Sweden\" (1905), opened 2026-12-25: https://en.wikipedia.org/wiki/Dissolution_of_the_union_between_Norway_and_Sweden", "English Wikipedia, \"Treaty of Paris (1898)\" (in effect 11 April 1899), opened 2026-12-25: https://en.wikipedia.org/wiki/Treaty_of_Paris_(1898)"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-25-names-1765-switzerland",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1765: the land that became the United States shows as British America. The map was copied from 1783, so it named a country eleven years before it declared independence. 1994, 2000 and 2010: Switzerland has its name back. It had moved to a speck on the southern border and left the country blank. Borders are unchanged.",
+   "places": ["United States of America", "Switzerland"],
+   "years": [1765, 1994, 2000, 2010],
+   "sites": [],
+   "sources": ["English Wikipedia, \"British America\" (colonies of Great Britain until 1783), opened 2026-12-25: https://en.wikipedia.org/wiki/British_America"],
+   "pr": null
   }
  ]
 }

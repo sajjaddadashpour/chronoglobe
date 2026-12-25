@@ -80,6 +80,18 @@ class Routes(unittest.TestCase):
         for y in cite.YEARS:
             self.assertIn('Cite this page', cite.year_page(y), y)
 
+    def test_copied_years_say_so(self):
+        """A map year made by copying another year says which one, and the list matches the build script."""
+        import ast
+        with open(os.path.join(cite.ROOT, 'tools', 'slides', 'build.py'), encoding='utf-8') as fh:
+            order = next(ast.literal_eval(n.value) for n in ast.parse(fh.read()).body
+                         if isinstance(n, ast.Assign) and n.targets[0].id == 'ORDER')
+        self.assertEqual(cite.YEAR_BASES, {y: base for y, _, base in order})
+        for y in cite.YEARS:
+            self.assertEqual('This map is a copy of' in cite.year_page(y), y in cite.YEAR_BASES, y)
+        self.assertIn('may show here before it happened', cite.year_page(1765))
+        self.assertIn('may be missing here', cite.year_page(1910))
+
     def test_place_page_content(self):
         h = cite.place_page('zand-iran')
         self.assertIn('<title>Zand Iran · Chronoglobe</title>', h)  # map years are not put in the title as dates
@@ -110,7 +122,53 @@ class Routes(unittest.TestCase):
 
     def test_sitemap(self):
         x = cite.sitemap()
-        self.assertEqual(x.count('<loc>'), 2 + len(cite.YEARS) + len(cite.PLACES) + len(places3d.INDEX))
+        self.assertEqual(x.count('<loc>'), 3 + len(cite.YEARS) + len(cite.PLACES) + len(cite.SITE_SLUGS) + len(places3d.INDEX))
+
+
+class SitePages(unittest.TestCase):
+    def test_every_site_has_a_page_that_reads_without_3d(self):
+        self.assertEqual(set(cite.SITES), set(cite.SITE_SLUGS.values()) & set(cite.SITES))
+        for slug, qid in cite.SITE_SLUGS.items():
+            with self.subTest(slug=slug):
+                st, _, h = cite.route(f'/site/{slug}/')
+                self.assertEqual(st, 200)
+                s = cite.SITES[qid]
+                self.assertIn(cite.E(s['title']), h)
+                self.assertIn(cite.E(s['url']), h)
+                self.assertIn('approximate', h)
+                self.assertIn('Keep this with your notes', h)
+
+    def test_changelog_sources_are_clickable_and_escaped(self):
+        link = 'https://example.org/a?x=1&y=2'
+        self.assertEqual(cite.source_link('A <title> ' + link),
+                         'A &lt;title&gt; <a href="https://example.org/a?x=1&amp;y=2">https://example.org/a?x=1&amp;y=2</a>')
+        for unsafe in ('no web address', 'javascript:alert(1)', 'https://a.org/foo"onload="x', 'https://a.org/a<b>'):
+            self.assertEqual(cite.source_link(unsafe), cite.E(unsafe))
+        page = cite.site_page('catalhoyuk')
+        for src in next(c for c in cite.CHANGES if c['id'] == '2026-12-25-catalhoyuk-end')['sources']:
+            href = 'href="' + cite.E(src.split()[-1]) + '"'
+            self.assertIn(href, page)
+            self.assertIn(href, cite.changes_page())
+        self.assertIn('West Mound radiocarbon model</a>', page.split('<h2>Change log')[0])
+        self.assertIn('both mounds', page.split('id="keep"')[1].split('</pre>')[0])
+        self.assertNotIn('both mounds', cite.site_page('knossos'))
+        self.assertIn('shahr-e-sukhteh.html', cite.site_page('shahr-e-sukhteh'))
+
+    def test_a_correction_shows_on_the_site_and_links_back(self):
+        self.assertIn('c. 5600 BC', cite.route('/site/catalhoyuk/')[2])
+        self.assertIn('/changes/#', cite.route('/site/catalhoyuk/')[2])
+        self.assertIn('/site/catalhoyuk/', cite.route('/changes/')[2])
+
+    def test_addresses(self):
+        self.assertEqual(cite.route('/site/knossos'), (301, 'location', '/site/knossos/'))
+        self.assertEqual(cite.route('/place/knossos/'), (302, 'location', '/site/knossos/'))
+        self.assertEqual(cite.route('/site', 'name=Knossos'), (302, 'location', '/site/knossos/'))
+        self.assertEqual(cite.route('/sites/')[0], 200)
+        self.assertEqual(cite.route('/site/no-such-site/')[0], 404)
+
+    def test_slugs_are_kept(self):
+        new, added = slugs.extend_sites({'old-name': 'Q1'}, [{'qid': 'Q1', 'title': 'New Name'}, {'qid': 'Q2', 'title': 'Old name'}])
+        self.assertEqual((new, added), ({'old-name': 'Q1', 'old-name-2': 'Q2'}, ['old-name-2']))
 
 
 class ChangeLog(unittest.TestCase):
@@ -141,11 +199,19 @@ class ChangeLog(unittest.TestCase):
             'not in public/data/sites.json': self.entry(sites=['Nowhere']),
             'sources must be': self.entry(sources='a string'),
             'pr must be': self.entry(pr='six'),
+            'noticed needs': self.entry(noticed=[{'who': 'Someone', 'url': 'https://example.com/'}]),
         }
         for want, e in cases.items():
             with self.subTest(want=want):
                 self.assertTrue(any(want in x for x in self.errs(e)), self.errs(e))
         self.assertTrue(any('used twice' in x for x in self.errs(self.entry(), self.entry())))
+
+    def test_noticed_links_the_journal(self):
+        url = 'https://serai.one/journals/traveler-' + 'a' * 32 + '#entry-trail-' + 'b' * 32
+        e = self.entry(noticed=[{'who': 'Keeper <1>', 'url': url}])
+        self.assertEqual(self.errs(e), [])
+        self.assertIn(f'<a href="{url}">Keeper &lt;1&gt;</a>', cite.change_list([e]))
+        self.assertNotIn('First questioned', cite.change_list([self.entry()]))
 
     def test_late_or_out_of_order_merges_pass(self):
         # A pull request may merge after its planned date, or after a later one: never a failure.
