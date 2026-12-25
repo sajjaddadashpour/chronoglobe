@@ -104,6 +104,8 @@ def main(slug, raw, only=''):
     bake.settings(slug)
     for piece in json.load(open(f'{bake.ROOT}/tools/places/{slug}/pieces.json', encoding='utf-8'))['pieces']:
         j, read = bake.glb(f'{raw}/model.glb')
+        if not {n['name'] for n in j['nodes']} & set(piece['groups']):
+            continue  # another piece's folder
         meshes = []
         for n in j['nodes']:
             if n['name'] not in piece['groups']:

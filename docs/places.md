@@ -60,15 +60,18 @@ its `model.mjs` exports `fine(phase)`, which answers, for each element and mater
 (0: the grid is enough). `build.mjs` then lays those surfaces out flat (`spread.mjs`), and `fine.py` looks out from every spot and
 stores what light arrives there. No graphics card and no Blender are needed. The direct sun is not stored: the viewer draws it, so
 its edge stays sharp and people throw shadows. The picture loads after the model, so nobody waits for it, and a far copy of a shape
-falls back to the grid, which was worked out from the same sun and sky and so matches. `docs/film-light.md` is the other method,
+falls back to the grid, which was worked out from the same sun and sky and so matches. Where a near copy hands over
+to its simple twin, the stored light fades out first and the two then share the picture's points for a stretch, so nothing jumps. For
+rooms lit by small windows, `FINE_RAYS=512` takes away streaks and gives fires soft shadows; it takes about eight times as long. `docs/film-light.md` is the other method,
 for a few showpieces that are looked at from close by.
 
 Showpieces, such as the man-headed bulls of the gate, are sculpted in Blender and come as a light shape with two pictures: the
 stone's own colour and the fine carving. `tools/places/<slug>/pieces.json` says where they stand and which of our own statues they
 stand in for; `pieces.py` packs them and stores their light. The viewer fetches them when a visitor comes near.
 They are bare stone only: where a part is painted (its material is not under `bare` in place.json), our own painted statue stands there
-while the visitor has colour switched on. The source folder for the gate's bulls is kept with the project
-(`persepolis-bulls-surface.zip`), because it is too large for the repository.
+while the visitor has colour switched on. The source folders for the gate's bulls are kept with the project
+(`persepolis-bulls-surface.zip`, `persepolis-west-bulls-surface.zip`), because they are too large for the repository; `pieces.py` takes one
+folder at a time and leaves the other pieces alone.
 
 A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
 joints of large blocks of that height, in metres.

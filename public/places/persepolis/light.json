@@ -100,13 +100,13 @@
   }
  },
  "made_from": {
-  "before": "fd575e2c92ea61ea994d98911bcb43a283baefaecc3a509747c6d7fceac299fa",
-  "building": "e292a8661b371fadf75b85a48c9c3587f214605b8c446618bbfecbd571a48265",
-  "complete": "98708a21d699101695f29838ed998faecf577f9537ad1ea6dd385cc706fd4ddb",
-  "burned": "da493f1e2642bbc9f06ec8c85c964928a7c33f20df143a7c30836dd90eb7c6c9"
+  "before": "8cc3fe39249e75fdcec46682bf025d551fbb031ea776e4c7366323f932f4c05f",
+  "building": "f9a86bd0c920cff92d2fd8e000a4cb8f262901eb3b4e272bd5dc1b7a6e1c6d98",
+  "complete": "c17a49b8db7042712ef1ce7e341f35d542c3dc6fa70fbefef57808db34fb6a06",
+  "burned": "ca330c07e394f9925e81b8e35eab44cc640053f248607d9a05cc4b615b08b51f"
  },
  "fine": {
-  "complete": "98708a21d699101695f29838ed998faecf577f9537ad1ea6dd385cc706fd4ddb",
-  "burned": "da493f1e2642bbc9f06ec8c85c964928a7c33f20df143a7c30836dd90eb7c6c9"
+  "complete": "c17a49b8db7042712ef1ce7e341f35d542c3dc6fa70fbefef57808db34fb6a06",
+  "burned": "ca330c07e394f9925e81b8e35eab44cc640053f248607d9a05cc4b615b08b51f"
  }
 }

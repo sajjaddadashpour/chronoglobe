@@ -15,7 +15,7 @@ def main(names):
         at = os.path.join(HOME, folder)
         os.makedirs(os.path.join(at, 'small'), exist_ok=True)
         for f in sorted(os.listdir(at)):
-            if not f.endswith('.webp') or f == 'stones.webp':
+            if not f.endswith('.webp') or f == 'stones.webp' or f.startswith(('fine-', 'piece-')):  # fine.py and pieces.py write their own
                 continue
             im = Image.open(os.path.join(at, f))
             to = os.path.join(at, 'small', f)

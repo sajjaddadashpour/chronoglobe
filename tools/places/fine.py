@@ -21,7 +21,7 @@ from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bake  # noqa: E402
 
-PAGE, RAYS = 2048, 64
+PAGE, RAYS = 2048, int(os.environ.get('FINE_RAYS', 64))  # rooms lit by small windows need more: 512
 Image.MAX_IMAGE_PIXELS = None
 W = {}
 
@@ -148,15 +148,19 @@ def look(job):
     hidden = np.zeros(len(o), bool)
     hidden[h] = behind & ~W['thin'][prim[h]] & (t[h] < 3)
     hidden, light = hidden.reshape(n, RAYS).mean(1) > .3, out.reshape(n, RAYS, 3).mean(1)
-    for p in W['lamps']:
-        w = p - at
+    # a fire has a width, so its shadows have soft edges: neighbouring spots look at different places in it
+    turn = which[:, None] * 2.4 + np.arange(4) * np.pi / 2 if RAYS > 64 else np.zeros((n, 1))
+    for p, k0 in ((p, k0) for p in W['lamps'] for k0 in range(turn.shape[1])):
+        share, size = 1 / turn.shape[1], 0 if turn.shape[1] == 1 else .22 if p[2] < 1.2 else .04
+        reach = size * np.sqrt((which + .5) / 16)
+        w = p + np.stack([np.cos(turn[:, k0]) * reach, np.sin(turn[:, k0]) * reach, np.zeros(n)], 1) - at
         far = np.linalg.norm(w, axis=1)
         k = np.flatnonzero((far < bake.REACH) & ((w * nn).sum(1) > 0))
         if len(k):
             way = (w[k] / far[k, None]).astype(np.float32)
             g = S.run(at[k] + nn[k] * .012, way, query='INTERSECT', output=1)
             free = (g['primID'].reshape(-1) < 0) | (g['tfar'].reshape(-1) > far[k] - .5)
-            light[k] += (free * 4 * np.clip((way * nn[k]).sum(1), 0, 1) / (far[k] ** 2 + 1) * np.clip(1 - (far[k] / bake.REACH) ** 4, 0, 1) ** 2)[:, None] * bake.LAMP
+            light[k] += (share * free * 4 * np.clip((way * nn[k]).sum(1), 0, 1) / (far[k] ** 2 + 1) * np.clip(1 - (far[k] / bake.REACH) ** 4, 0, 1) ** 2)[:, None] * bake.LAMP
     return light, hidden
 
 
@@ -198,8 +202,8 @@ def store(folder, phase, L, ok):
     L = spill(L, ok)
     img = Image.fromarray(np.round(np.clip(L / bake.SCALE, 0, 1) ** .25 * 255).astype(np.uint8))
     os.makedirs(f'{folder}/small', exist_ok=True)
-    img.save(f'{folder}/fine-{phase}.webp', quality=92, method=4)
-    img.resize((img.width // 2, img.height // 2), Image.BOX).save(f'{folder}/small/fine-{phase}.webp', quality=90, method=4)
+    img.save(f'{folder}/fine-{phase}.webp', quality=int(os.environ.get('FINE_QUALITY', 92)), method=4)
+    img.resize((img.width // 2, img.height // 2), Image.BOX).save(f'{folder}/small/fine-{phase}.webp', quality=min(97, int(os.environ.get('FINE_QUALITY', 90))), method=4)
     print({f: round(os.path.getsize(f'{folder}/{f}fine-{phase}.webp') / 1e6, 2) for f in ('', 'small/')})
 
 
@@ -221,8 +225,8 @@ def main(slug, phase, part=''):
     P = P[keep]
     order = np.lexsort((x // 64, y // 64))
     x, y, at, nn = x[order], y[order], at[order], nn[order]
-    which, B = (x % 4) + (y % 4) * 4, 6000
-    with mp.get_context('fork').Pool(4, bake.begin, (P,)) as pool:
+    which, B = (x % 4) + (y % 4) * 4, max(500, 6000 * 64 // RAYS)
+    with mp.get_context('fork').Pool(int(os.environ.get('FINE_WORKERS', 4)), bake.begin, (P,)) as pool:
         out = pool.map(look, [(at[k:k + B], nn[k:k + B], which[k:k + B]) for k in range(0, len(x), B)], chunksize=1)
     print('traced', round(time.time() - t0), 's', flush=True)
     light, bad = (np.concatenate([q[k] for q in out]) for k in range(2))

@@ -175,7 +175,8 @@ def directions(n):
 
 
 def lamplight(job):
-    """Light that comes straight from the lamps to a batch of grid points, and its mean direction."""
+    """Light that comes straight from the lamps to a batch of grid points, and its mean direction. Close to a lamp the direction turns within one step
+    of the grid, so there it counts for less: otherwise a column beside a fire is dark on the side that faces it."""
     o, lamps = job
     E, L = np.zeros((len(o), 3), np.float32), np.zeros((len(o), 3), np.float32)
     for q in lamps:
@@ -189,7 +190,7 @@ def lamplight(job):
         far = np.where(hit['primID'].reshape(-1) < 0, 1e9, hit['tfar'].reshape(-1))
         f = (far > r[k] - .5) / (r[k] ** 2 + 1.) * np.clip(1 - (r[k] / REACH) ** 4, 0, 1) ** 2
         E[k] += f[:, None] * LAMP
-        L[k] += f[:, None] * u * (LAMP @ np.array([.3, .5, .2], np.float32))
+        L[k] += (f * np.minimum(r[k] / (2 * STEP), 1))[:, None] * u * (LAMP @ np.array([.3, .5, .2], np.float32))
     return E, L
 
 
