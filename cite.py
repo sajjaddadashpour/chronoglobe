@@ -119,6 +119,11 @@ CSS = ('body{background:#05070d;color:#e6e1d3;font:16px/1.6 Georgia,serif;max-wi
        '@media(max-width:600px){ul.yrs{columns:2}ul.names{columns:1}}')
 
 
+# Where a visit can go next. On every place, year and change-log page.
+NEXT = ('<p class="fine" id="next">Checked something here? <a href="https://serai.one/">Tell the courtyard at Serai</a>. '
+        'Want to see what it changed in you? <a href="https://civilcompass.one/">Go to your compass</a>.</p>')
+
+
 def page(title, canonical, body, meta=None, jsonld=None):
     m = ''.join(f'<meta name="{E(k)}" content="{E(v)}">' for k, v in (meta or []))
     ld = ''
@@ -130,7 +135,7 @@ def page(title, canonical, body, meta=None, jsonld=None):
             f'<link rel="canonical" href="{E(canonical)}">{m}{ld}<style>{CSS}</style></head><body>'
             '<header><img src="/logo.svg" alt=""><a href="/">Chronoglobe</a> · <a href="/changes/">Change log</a>'
             ' · <a href="/about.html">About</a></header>'
-            f'{body}</body></html>')
+            f'{body}{NEXT}</body></html>')
 
 
 def cite_block(title, url, updated):
