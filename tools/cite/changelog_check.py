@@ -29,15 +29,19 @@ import slugs  # noqa: E402
 
 LOG = 'data/changelog.json'
 PLACES = 'data/cite/places.json'
+SITE_SLUGS = 'data/cite/sites.json'
+BASES = 'data/year_bases.json'   # which map years are copies: a note about the maps, not a change to them
 KINDS = ('correction', 'addition', 'removal')
 ID = re.compile(r'^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$')
+# A traveler's journal at Serai, optionally one entry in it. No other address is linked as a credit.
+JOURNAL = re.compile(r'^https://serai\.one/journals/traveler-[0-9a-f]{32}(?:#entry-(?:trail|page)-[0-9a-f]{32})?$')
 # Files that hold the history the site shows: borders, polity/ruler/capital records, sites, nations,
 # inventions, cultures and the pinned atlas. Leads (public/data/leads.json), the label system
 # (public/data/labels.json), derived indexes and docs are not watched and need no entry.
 DATA = ('data/*', 'public/data/world_*.geojson', 'public/data/detail/*', 'public/data/sites.json',
         'public/data/nations.json', 'public/data/inventions.json', 'public/data/cultures.json',
         'public/data/au_peoples.json', 'public/atlas/*', 'tools/sites_curated.json', 'tools/nations.json')
-NOT_DATA = (LOG, PLACES)
+NOT_DATA = (LOG, PLACES, BASES, SITE_SLUGS)
 
 
 def _read(path):
@@ -79,6 +83,10 @@ def validate(log, places, years, sites):
         src = e.get('sources')
         if not isinstance(src, list) or not all(isinstance(x, str) and x.strip() for x in src):
             errs.append(f'{where}: sources must be a list of the sources the pull request cited')
+        for n in e.get('noticed', []):
+            if not (isinstance(n, dict) and isinstance(n.get('who'), str) and n['who'].strip()
+                    and isinstance(n.get('url'), str) and JOURNAL.match(n['url'])):
+                errs.append(f'{where}: noticed needs who, and the url of a Serai journal')
         if 'pr' in e and e['pr'] is not None and not (isinstance(e['pr'], int) and e['pr'] > 0):
             errs.append(f'{where}: pr must be a pull request number')
     return errs

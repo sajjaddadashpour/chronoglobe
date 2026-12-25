@@ -24,6 +24,22 @@
    "source": "https://en.wikipedia.org/wiki/Byelorussian_Soviet_Socialist_Republic"
   }
  ],
+ "United States of America": [
+  {
+   "from": -99999,
+   "to": 1775,
+   "name": "British America",
+   "source": "https://en.wikipedia.org/wiki/British_America"
+  }
+ ],
+ "Bella": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Haida",
+   "source": "https://en.wikipedia.org/wiki/Haida_people"
+  }
+ ],
  "Korea, Democratic People's Republic of": [
   {
    "from": 1948,
