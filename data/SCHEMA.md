@@ -46,6 +46,9 @@ Each period has `kind`, `from`, `to`, `text` (one or two plain sentences) and `s
 - `sporadic`: people came now and then after the main dates. The marker is dotted.
 - `later`: people lived there after the main dates. `from` and `to` may be `null` when the source gives no year.
 
+Two fields are optional. `still: true` on a `later` period without an end says that people live there today.
+`label` replaces the first words when they do not fit, such as "Nobody hunted here" for a buffalo jump.
+
 `dates_from` has `text` and `sources`: what the two main years stand for, such as a kingdom, a building or a
 radiocarbon model. Draw the shorter break when sources differ, and say so in the text. Open every source you list.
 Check the file with `python3 tools/check/site_periods.py`. A change needs an entry in `data/changelog.json`.

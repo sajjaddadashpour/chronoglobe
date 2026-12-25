@@ -1091,5 +1091,13 @@
    "name": "Gambia",
    "source": "https://en.wikipedia.org/wiki/The_Gambia"
   }
+ ],
+ "Northern and Southern Nigeria": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Northern and Southern Nigeria (British)",
+   "source": "https://en.wikipedia.org/wiki/Colonial_Nigeria"
+  }
  ]
 }

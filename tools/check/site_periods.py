@@ -49,6 +49,10 @@ def validate(data, sites):
             if k not in KINDS:
                 errs.append(f'{where}: kind must be one of {", ".join(KINDS)}')
                 continue
+            if set(p) - {'kind', 'from', 'to', 'text', 'sources', 'label', 'still'}:
+                errs.append(f'{where}: unknown field')
+            if p.get('still') and (k != 'later' or b is not None):
+                errs.append(f'{where}: still is for later people with no end year')
             if not p.get('text'):
                 errs.append(f'{where}: needs a sentence')
             errs += _sources(where, p.get('sources'))

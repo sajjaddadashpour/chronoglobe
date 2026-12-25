@@ -199,10 +199,14 @@ def change_list(entries, pages=None):
     out = []
     for c in sorted(entries, key=lambda c: (c['date'], c['id']), reverse=True):
         src = '; '.join(source_link(s) for s in c.get('sources', []))
+        if src and len(c['sources']) > 3 and not pages:     # a long list would bury the entries under it
+            src = f'<details><summary class="fine">{len(c["sources"])} sources</summary><div class="fine">{src}</div></details>'
+        elif src:
+            src = f'<div class="fine">Sources as cited: {src}</div>'
         pr = f' · <a href="{REPO}/pull/{int(c["pr"])}">pull request #{int(c["pr"])}</a>' if c.get('pr') else ''
         out.append(f'<div class="chg" id="{E(c["id"])}"><b>{E(c["date"])}</b> · {E(c["kind"])}{pr}'
                    f' · <a href="/changes/#{E(c["id"])}">#</a><br>{E(c["summary"])}'
-                   + (f'<div class="fine">Sources as cited: {src}</div>' if src else '')
+                   + src
                    + _noticed(c)
                    + (pages(c) if pages else '') + '</div>')
     return ''.join(out)
@@ -292,7 +296,7 @@ def base_note(y):
             f'Outside the redrawn places, a change between {E(fmt_year(min(b, y)))} and {E(fmt_year(max(b, y)))} {risk}.</p>')
 
 
-PERIOD_WORDS = {'empty': 'Nobody lived here', 'disputed': 'Sources disagree', 'sporadic': 'Now and then', 'later': 'People later'}
+PERIOD_WORDS = {'empty': 'Nobody lived here', 'disputed': 'Sources disagree', 'sporadic': 'A few people, some of the time', 'later': 'People later'}
 
 
 def _refs(sources):
@@ -309,11 +313,11 @@ def periods_block(s):
     """Breaks and later people, in order of time. A site with none says that nobody has looked yet."""
     ps = SITE_PERIODS.get(s['qid'], {}).get('periods', [])
     if not ps:
-        return ('<h2>Breaks and later people</h2><p>None recorded here yet. That means nobody has checked, not that people '
-                'always lived here between these dates or left for good after them.</p>')
+        return ('<h2>Breaks and later people</h2><p>None recorded here yet. Nobody has checked. People may have left for a '
+                'while between these dates, or lived here after them.</p>')
     ps = sorted(ps, key=lambda p: (p['kind'] == 'later', p['from'] if p['from'] is not None else 9999))
     return ('<h2>Breaks and later people</h2><ul>' + ''.join(
-        f'<li><b>{E(PERIOD_WORDS[p["kind"]])}{E(period_years(p))}.</b> {E(p["text"])} <span class="fine">{_refs(p["sources"])}</span></li>'
+        f'<li><b>{E(p.get("label") or ("People still live here" if p.get("still") else PERIOD_WORDS[p["kind"]]))}{E(period_years(p))}.</b> {E(p["text"])} <span class="fine">{_refs(p["sources"])}</span></li>'
         for p in ps) + '</ul><p class="fine">There may be more breaks than the ones listed.</p>')
 
 
@@ -332,10 +336,13 @@ def site_page(slug):
     b = [f'<h1>{E(title)}</h1><p class="fine">{E(s.get("desc") or "Archaeological site")}</p>',
          f'<p><b>Dates on the map: {E(dates)}</b>, approximate. '
          f'<a href="/?{E(urllib.parse.urlencode({"year": s["start"], "site": title}))}">Open on the globe →</a></p>',
-         '<p>One start and one end cannot say everything. Breaks and later people are listed below.</p>']
+         '<p>One start and one end cannot say everything. '
+         + ('Breaks and later people are listed below.' if SITE_PERIODS.get(s['qid'], {}).get('periods')
+            else 'We have not looked for breaks or later people at this site yet.') + '</p>']
     both_mounds = s['qid'] == 'Q192522' and s['end'] == -5600
     if both_mounds:
-        b.append('<p><strong>Which mound?</strong> The map covers both mounds. Its end date of about 5600 BC '
+        b.append('<p><strong>Which mound?</strong> The map covers both. People lived on the East Mound from about 7100 to '
+                 '5950 BC, and on the West Mound from about 6000 to 5600 BC. The end date of about 5600 BC '
                  'follows the <a href="https://www.cambridge.org/core/product/01F804089ECB6CC4AA6E47D452E3B9D1/core-reader">'
                  'West Mound radiocarbon model</a> by Orton and colleagues. '
                  '<a href="https://whc.unesco.org/en/list/1405/">UNESCO</a> describes the western period through 5200 BC. '
