@@ -85,9 +85,12 @@ def _split(ea, eb, snap):
         for e in es:
             e = tuple(sorted(e))
             edges[e] = edges.get(e, 0) ^ bit
+    frame = _common(ea, eb)
     for _ in range(12):
         grid, cuts = {}, {}
         for e in edges:
+            if not _within(e, frame):       # an edge that cannot reach the other shape stays as it is
+                continue
             for c in _cells(*e):
                 grid.setdefault(c, []).append(e)
         done = set()
@@ -126,6 +129,17 @@ def _split(ea, eb, snap):
                     e = tuple(sorted(e))
                     edges[e] = edges.get(e, 0) ^ owner
     return edges
+
+
+def _common(ea, eb):
+    """The frame that both shapes share, a little wider: only there can they meet."""
+    f = [[g(q[i] for e in es for q in e) for g in (min, max) for i in (0, 1)] if es else [0, 0, 0, 0] for es in (ea, eb)]
+    return [max(f[0][i], f[1][i]) - 0.01 for i in (0, 1)] + [min(f[0][i], f[1][i]) + 0.01 for i in (2, 3)]
+
+
+def _within(e, frame):
+    (ax, ay), (bx, by) = e
+    return max(ax, bx) >= frame[0] and min(ax, bx) <= frame[2] and max(ay, by) >= frame[1] and min(ay, by) <= frame[3]
 
 
 def _on(p, a, b):

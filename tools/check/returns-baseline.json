@@ -27,7 +27,6 @@
   "Morocco|1930|1945": "wording: only the 1938 map names the French protectorate",
   "USSR|1930|1945": "drawing: The far end of Chukotka and part of Novaya Zemlya, which the 1938 map leaves out. Ladoga Karelia and Petsamo are Finnish from 1920 to 1938 since 2026-12-25.",
   "Japan|1500|1960": "wording: the shogunate, the empire and the occupation have their own names in between",
-  "Company rule in India|1785|1815": "map is wrong: The 1800 and 1810 maps write Bundelkhand across everything from Delhi to Dhaka and Calcutta. Bundelkhand is a district south of the Ganges plain; Bengal was the Company's.",
   "Papua and New Guinea (Australia)|1930|1945": "wording: Australia ran it throughout; the 1938 map just says Australia.",
   "Poland|1785|1920": "true: partitioned until 1918",
   "Russian Empire|1810|1871": "drawing: 18 cells are Novaya Zemlya, which the 1815–1857 maps do not draw at all. The other 12 are Altai land marked central Asian khanates in those years, see that line.",
@@ -61,8 +60,6 @@
   "Sindh|1492|1765": "true: Sindh was a Mughal province in between and came to its own rulers, the Kalhoras, in the 18th century.",
   "Ethiopia|1600|1900": "true: Lost in the Oromo expansions of the 16th and 17th centuries, taken again by Menelik in the 1880s and 1890s.",
   "Madagascar|1810|1960": "true: a French colony in between",
-  "Azerbaijan|1930|1994": "true: in the USSR until 1991",
-  "Georgia|1930|1994": "true: in the USSR until 1991",
   "Mali|1500|1945": "two states with one name, centuries apart",
   "Serbia|1914|1994": "true: in Yugoslavia in between",
   "Kingdom of Mysore|1810|1871": "cannot tell: Eight cells on the edges of the kingdom. The page says who ruled Mysore, not where its border ran in 1810 or 1871. (From 1831 to 1881 the British governed it directly.)",
@@ -84,6 +81,13 @@
   "Ottoman Empire|1700|1840": "true: The Karamanli family ruled Tripoli from 1711 until the Ottomans took it back in 1835 (Fanack; Sabanci University).",
   "Yemen|1500|1650": "true: The Ottomans held Yemen from the 1530s until the Zaydi imam drove them out in 1636 (Ota 2018, Hosei University).",
   "Ottoman Empire|1600|1871": "true: The Ottomans left Yemen in 1636 and came back to the highlands in 1872, so the 1871 map is a year early.",
-  "Ethiopia|1857|1900": "drawing: The 1871 to 1890 maps leave the south-eastern edge of Shewa without a name."
+  "Ethiopia|1857|1900": "drawing: The 1871 to 1890 maps leave the south-eastern edge of Shewa without a name.",
+  "Viceroyalty of Peru|1765|1810": "true: Upper Peru went to the new Viceroyalty of the Río de la Plata in 1776 and back under Peru in 1810, when Buenos Aires broke with Spain.",
+  "Florida (Spain)|1740|1783": "true: Britain held Florida from 1763 to 1783, then Spain had it back until 1821 (US Office of the Historian).",
+  "Poland|1765|1920": "true: Partitioned in 1772, 1793 and 1795; a state again from 1918.",
+  "Azerbaijan|1920|1994": "true: Independent from 1918 to 1920, Soviet until 1991.",
+  "Georgia|1920|1994": "true: Independent from 1918 to 1921, Soviet until 1991.",
+  "Yemen|1857|1920": "true: The Ottomans held the highlands from 1872 to 1918.",
+  "French Guiana|1800|1820": "true: Portugal occupied it from 1809 to 1817."
  }
 }

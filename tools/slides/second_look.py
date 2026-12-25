@@ -48,6 +48,17 @@ NEW_GUINEA = box(130.8, -9.5, 141.1, 0.6)
 PSKOV = box(27.2, 56.0, 33.2, 58.75)
 SOUTH_OF_24 = box(-72, -30, -66, -24)
 
+ARTA_TO_VOLOS = 39.08                          # the border of 1832, roughly a parallel
+EPIRUS = land((20.17, 39.72), (20.22, 39.5), (20.45, 39.2), (20.7, 38.93), (20.96, 39.12), (21.1, 39.4), (21.2, 39.8), (20.9, 40.3), (19.9, 40.3))
+MOSELLE = land((5.9, 49.6), (6.0, 49.0), (6.3, 48.85), (6.9, 48.62), (7.1, 48.4), (7.7, 48.6), (7.7, 49.2), (6.4, 49.6))   # Metz and its country
+AMUR = box(114.0, 42.0, 143.0, 57.0)
+PARANA = land((-57.2, -35.78), (-58.4, -35.8), (-59.8, -35.3), (-61.0, -34.6), (-62.2, -34.2), (-62.0, -31.2), (-60.4, -31.2), (-60.4, -32.8),
+              (-58.6, -34.0), (-57.2, -35.0))                                    # Santa Fe to Buenos Aires, west of the river
+GRANADA = land((-77.6, 8.6), (-75.6, 11.0), (-72.0, 12.4), (-71.8, 9.0), (-72.2, 6.6), (-73.2, 4.2), (-75.2, 2.0), (-76.6, 0.8), (-78.9, 1.4), (-77.4, 4.0))
+ACEH = box(94.8, 2.6, 98.2, 6.2)
+FLORIDA = box(-87.55, 24.3, -79.8, 30.75)
+BALTIC = box(21.0, 56.0, 31.6, 59.95)           # Livonia, Estonia and Ingria, without Finland
+
 RAJ, COMPANY = 'British Raj', 'Company rule in India'
 MUSCOVY, KHANATES = 'Tsardom of Muscovy', 'central Asian khanates'
 
@@ -109,6 +120,7 @@ STEPS = [
     ((1840, 1849, 1857), 'Ottoman Empire', 'Ottoman_Tripolitania', ALL, ('Tripolitania', 'Cyrenaica')),
     ((1700,), 'Ottoman Empire', 'Moldavia', (1715, 'Ottoman Empire'), ('Austrian Empire',)),
     ((1700,), 'Ottoman Empire', 'Moldavia', box(26.1, 47.0, 33.0, 49.5), ('Austrian Empire',)),
+    ((1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857), 'Yemen', 'Yemeni_Zaidi_State', (1492, 'Yemen'), (None,)),
     # Africa: states that the maps lost for a while.
     ((1530, 1600, 1650, 1700, 1715, 1720, 1740), 'Funj', 'Funj_Sultanate', (1765, 'Funj'), ('Ottoman Empire', 'Ethiopia')),
     ((1815, 1820), 'Funj', 'Funj_Sultanate', (1810, 'Funj'), (None,)),
@@ -128,6 +140,63 @@ STEPS = [
     ((1600,), MUSCOVY, 'Pskov', Shared([(1700, MUSCOVY), PSKOV]), ('Poland-Lithuania',)),
     ((1650, 1715, 1720, 1740), MUSCOVY, 'Pskov', Shared([(1700, MUSCOVY), PSKOV]), ('Sweden', 'Polish–Lithuanian Commonwealth')),
     ((1920, 1930), 'Finland', 'Finland', (1938, 'Finland'), ('USSR',)),
+
+    # The second round: places that Postliminy pinned with a page each (tools/check/anchors.json), and what traveler 18 found
+    # reading eight towns. Much of it is wrong for so long that returns.py cannot see it.
+    ((1914,), 'Russian Empire', 'Russian_Empire', ALL, ('Azerbaijan', 'Armenia', 'Georgia', 'Finland')),
+    ((1815, 1820), 'Russian Empire', 'Treaty_of_Gulistan', Less([(1920, 'Georgia', 'Azerbaijan'), box(43.0, 38.6, 45.9, 40.9)]), ('Persia',)),
+    ((1840, 1849, 1857, 1871, 1878, 1880, 1890, 1900, 1910), 'Russian Empire', 'Treaty_of_Turkmenchay', (2010, 'Georgia', 'Azerbaijan', 'Armenia'), ('Persia',)),
+    ((1890, 1900, 1910), 'Russian Empire', 'Transcaspian_Oblast', (2010, 'Turkmenistan'), (KHANATES, 'Bokhara Khanate')),
+    ((1815, 1820, 1840, 1849, 1857), 'Manchu Empire', 'Treaty_of_Nerchinsk', Shared([(1810, 'Qing Empire'), AMUR]), ('Russian Empire',)),
+    ((1765, 1783, 1785, 1800, 1810), 'Qing Empire', 'Xinjiang_under_Qing_rule', Shared([(1815, 'Manchu Empire'), box(73.0, 35.0, 82.0, 42.6)]), (KHANATES,)),
+    ((1815, 1820, 1840, 1849, 1857, 1871, 1878, 1880, 1890, 1900, 1910, 1914), 'Russian Empire', 'Bessarabia_Governorate', (2010, 'Moldova'),
+     ('Ottoman Empire', 'Romania')),
+    ((1740,), 'Tsardom of Muscovy', 'Treaty_of_Nystad', BALTIC, ('Sweden',)),
+    ((1765, 1783, 1785), 'Russian Empire', 'Livonia_Governorate', Shared([(1715, 'Sweden'), BALTIC]), ('Poland',)),
+    ((1765,), 'Poland', 'Polish–Lithuanian_Commonwealth', (1740, 'Polish–Lithuanian Commonwealth'), ('Austrian Empire', 'Prussia', 'Russian Empire')),
+    ((1871, 1878, 1880, 1890, 1900, 1910), 'Germany', 'Alsace–Lorraine', Shared([(1914, 'German Empire'), box(6.7, 47.3, 8.4, 49.2)]), ('France',)),
+    ((1871, 1878, 1880, 1890, 1900, 1910), 'Germany', 'Alsace–Lorraine', MOSELLE, ('France',)),
+    ((1914,), 'German Empire', 'Alsace–Lorraine', MOSELLE, ('France',)),
+    ((1815, 1820), 'Netherlands', 'United_Kingdom_of_the_Netherlands', (1871, 'Belgium'), ('Austrian Empire',)),
+    ((1840, 1849, 1857), 'Belgium', 'Belgium', (1871, 'Belgium'), ('Austrian Empire',)),
+    ((1815, 1820, 1840, 1849, 1857), 'Netherlands', 'Netherlands', ALL, ('       ',)),
+    ((1840, 1849, 1857), 'Greece', 'Kingdom_of_Greece', Shared([(1890, 'Greece'), box(20.4, 34.0, 28.0, ARTA_TO_VOLOS)]), ('Ottoman Empire',)),
+    ((1871, 1878, 1880), 'Ottoman Empire', 'Ottoman_Greece', box(20.17, ARTA_TO_VOLOS, 24.0, 41.0), ('Greece',)),
+    ((1890, 1900, 1910), 'Ottoman Empire', 'Janina_Vilayet', EPIRUS, ('Greece',)),
+    ((1914,), 'Ottoman Empire', 'Treaty_of_Constantinople_(1913)', (1945, 'Turkey'), ('Bulgaria',)),
+    ((1930,), 'Republic of Turkey', 'Treaty_of_Lausanne', (1945, 'Turkey'), ('Armenia', 'Syria (France)', 'Greece', 'Georgia', 'Azerbaijan')),
+    ((1938,), 'Turkey', 'Treaty_of_Lausanne', (1945, 'Turkey'), ('Armenia', 'Syria (France)', 'Greece', 'Georgia', 'Azerbaijan')),
+    ((1930,), 'USSR', 'Transcaucasian_Socialist_Federative_Soviet_Republic', ALL, ('Armenia', 'Azerbaijan', 'Georgia')),
+    ((1938,), 'USSR', 'Armenian_Soviet_Socialist_Republic', ALL, ('Armenia',)),
+    ((1930, 1938), 'Jordan', 'Emirate_of_Transjordan', (1945, 'Jordan'), ('Mesopotamia (GB)',)),
+    ((1938,), 'Mandatory Palestine (GB)', 'Mandatory_Palestine', ALL, ('Israel',)),
+    ((1920, 1930, 1938), 'Yemen', 'Kingdom_of_Yemen', (1945, 'Yemen'), ('Hejaz', 'Saudi Arabia', 'Hejaz/Saudi Arabia')),
+    ((1871, 1878, 1880, 1890, 1900, 1910, 1914), 'Portuguese Timor', 'Portuguese_Timor', (2026, 'East Timor'), ('Netherlands Indies',)),
+    ((1920, 1930, 1938, 1945, 1947, 1960), 'Portuguese Timor', 'Portuguese_Timor', (2026, 'East Timor'), ('Dutch East Indies', 'Indonesia')),
+    ((2010,), 'East Timor', 'East_Timor', (2026, 'East Timor'), ('Indonesia',)),
+    ((1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857), 'Aceh', 'Aceh_Sultanate', ACEH, ('Dutch East Indies',)),
+    ((1871,), 'Aceh', 'Aceh_Sultanate', ACEH, ('Netherlands Indies',)),
+    ((1849, 1857, 1871, 1878, 1880, 1890, 1900, 1910), 'New Zealand', 'Colony_of_New_Zealand', ALL, ('Maori', 'Māori', 'M?ori')),
+    ((1900, 1910), 'United States of America', 'Territory_of_Hawaii', ALL, ('Kingdom of Hawaii',)),
+    ((1871, 1878, 1880, 1890, 1900, 1910), 'Tasmania (UK)', 'Colony_of_Tasmania', Shared([(1914, 'Australia'), box(144.0, -44.0, 149.0, -39.5)]), (None,)),
+    ((1910,), 'Australia', 'Federation_of_Australia', ALL,
+     ('New South Wales (UK)', 'Queensland (UK)', 'South Australia (UK)', 'Victoria (UK)', 'Western Australia (UK)', 'Tasmania (UK)')),
+    ((1783, 1785, 1800, 1810, 1815, 1820), 'Florida (Spain)', 'Spanish_Florida', FLORIDA, ('United States of America', 'United States')),
+    ((1815, 1820, 1840, 1849, 1857), "Rupert's Land", 'Rupert%27s_Land', (1810, "Rupert's Land"), ('Canada',)),
+    ((1600,), 'Viceroyalty of Peru', 'Viceroyalty_of_Peru', ALL, ('Inca Empire',)),
+    ((1600, 1650, 1700, 1715, 1720, 1740), 'Viceroyalty of Peru', 'Governorate_of_the_Río_de_la_Plata', PARANA, ('Pampas cultures',)),
+    ((1600, 1650, 1700, 1715), 'Viceroyalty of Peru', 'New_Kingdom_of_Granada', GRANADA, (None, 'Amazon hunter-gatherers')),
+    ((1720, 1740), 'Viceroyalty of New Granada', 'Viceroyalty_of_New_Granada', GRANADA, (None, 'Amazon hunter-gatherers', 'Viceroyalty of Peru')),
+    ((1765,), 'Viceroyalty of Peru', 'Viceroyalty_of_Peru', ALL, ('Paraguay',)),
+    ((1783, 1785, 1800), 'Viceroyalty of the Río de la Plata', 'Upper_Peru', (1840, 'Bolivia'), ('Viceroyalty of Peru',)),
+    ((1783, 1785, 1800), 'Viceroyalty of the Río de la Plata', 'Intendency_of_Paraguay', ALL, ('Paraguay',)),
+    ((1910,), 'Brazil', 'Treaty_of_Petrópolis', (1914, 'Brazil'), ('Bolivia', 'Peru')),
+    ((1765, 1783, 1785, 1800), 'French Guiana', 'French_Guiana', (1871, 'French Guiana'), ('Viceroyalty of Brazil',)),
+    ((1820, 1840, 1849, 1857), 'French Guiana', 'French_Guiana', (1871, 'French Guiana'), ('Kingdom of Brazil', 'Empire of Brazil', 'Viceroyalty of Brazil')),
+    ((1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857), 'Benin', 'Kingdom_of_Benin', ALL, ('Sotho',)),
+    ((1715, 1720, 1740), 'Benin', 'Kingdom_of_Benin', (1650, 'Benin'), ('Oyo',)),
+    ((1871, 1878, 1880, 1890), 'Benin', 'Kingdom_of_Benin', (1857, 'Benin'), (None,)),
+    ((1650, 1700), 'Viceroyalty of New Spain', 'New_Mexico', Shared([(1715, 'Viceroyalty of New Spain'), box(-109.0, 31.4, -103.0, 37.2)]), (None,)),
 ]
 YEARS = sorted({y for s in STEPS for y in s[0]})
 
@@ -170,8 +239,10 @@ def step(year, features, new, article, shape, over, log=None):
     for g in gained[1:]:
         whole = join(whole, g)
     for i, f in enumerate(out):
-        if name(f) == new and any(both([p], whole, 0) or touches(p, whole) for p in polys(f['geometry'])):
-            out[i] = {**f, 'geometry': {'type': 'MultiPolygon', 'coordinates': join(polys(f['geometry']), whole)}}
+        if name(f) == new and any(meets(p, whole) and (touches(p, whole) or both([p], whole, 0)) for p in polys(f['geometry'])):
+            ps = polys(f['geometry'])
+            near = [p for p in ps if meets(p, whole)]
+            out[i] = {**f, 'geometry': {'type': 'MultiPolygon', 'coordinates': [p for p in ps if p not in near] + join(near, whole)}}
             return out
     return out + [feature(new, year, article, whole)]
 
@@ -239,6 +310,43 @@ CITIES = {
     'Riga': (24.5, 56.8, {1715: 'Sweden'}),
     'Sortavala': (30.7, 61.7, {1920: 'Finland', 1930: 'Finland', 1938: 'Finland', 1945: 'USSR'}),
 }
+
+
+CITIES.update({
+    'Baku': (49.6, 40.4, {1810: KHANATES, 1815: 'Russian Empire', 1910: 'Russian Empire', 1914: 'Russian Empire', 1930: 'USSR'}),
+    'Yerevan': (44.5, 40.2, {1820: 'Persia', 1840: 'Russian Empire', 1914: 'Russian Empire', 1930: 'USSR', 1938: 'USSR'}),
+    'Ashgabat': (58.4, 38.2, {1890: 'Russian Empire', 1910: 'Russian Empire'}),
+    'Blagoveshchensk': (127.5, 50.9, {1815: 'Manchu Empire', 1857: 'Manchu Empire', 1871: 'Russian Empire'}),
+    'Kashgar': (75.99, 39.47, {1740: KHANATES, 1765: 'Qing Empire', 1810: 'Qing Empire'}),
+    'Chisinau': (28.8, 47.0, {1810: 'Ottoman Empire', 1815: 'Russian Empire', 1914: 'Russian Empire', 1920: 'Romania'}),
+    'Riga (from 1721)': (24.5, 56.8, {1740: MUSCOVY, 1765: 'Russian Empire', 1785: 'Russian Empire'}),
+    'Lviv': (24.0, 49.8, {1765: 'Poland', 1783: 'Austrian Empire'}),
+    'Colmar': (7.36, 48.08, {1857: 'France', 1871: 'Germany', 1910: 'Germany', 1914: 'German Empire', 1920: 'France'}),
+    'Metz': (6.2, 49.1, {1857: 'France', 1871: 'Germany', 1914: 'German Empire', 1920: 'France'}),
+    'Nancy': (6.1, 48.65, {1871: 'France', 1914: 'France'}),
+    'Brussels': (4.4, 50.8, {1815: 'Netherlands', 1820: 'Netherlands', 1840: 'Belgium', 1857: 'Belgium'}),
+    'Utrecht': (5.2, 52.1, {1815: 'Netherlands', 1857: 'Netherlands'}),
+    'Athens': (23.6, 38.1, {1820: 'Ottoman Empire', 1840: 'Greece', 1857: 'Greece', 1871: 'Greece'}),
+    'Larissa': (22.4, 39.6, {1840: 'Ottoman Empire', 1880: 'Ottoman Empire', 1890: 'Greece'}),
+    'Ioannina': (20.85, 39.66, {1871: 'Ottoman Empire', 1910: 'Ottoman Empire', 1914: 'Greece'}),
+    'Corlu': (27.8, 41.2, {1910: 'Ottoman Empire', 1914: 'Ottoman Empire'}),
+    'Diyarbakir': (40.2, 37.9, {1930: 'Republic of Turkey', 1938: 'Turkey'}),
+    'Amman': (36.3, 31.9, {1930: 'Jordan', 1938: 'Jordan'}),
+    'Jerusalem': (35.1, 31.8, {1938: 'Mandatory Palestine (GB)'}),
+    'Dili': (125.6, -8.75, {1871: 'Portuguese Timor', 1960: 'Portuguese Timor', 2010: 'East Timor'}),
+    'Banda Aceh': (95.6, 5.3, {1650: 'Aceh', 1871: 'Aceh', 1878: 'Netherlands Indies'}),
+    'Hamilton': (175.3, -37.8, {1840: 'Maori', 1849: 'New Zealand', 1910: 'New Zealand'}),
+    'Hobart': (146.6, -42.2, {1871: 'Tasmania (UK)', 1910: 'Australia'}), 'Sydney': (150.6, -33.8, {1900: 'New South Wales (UK)', 1910: 'Australia'}),
+    'Tallahassee': (-84.2, 30.4, {1785: 'Florida (Spain)', 1820: 'Florida (Spain)', 1840: 'United States'}),
+    'Winnipeg': (-97.2, 49.9, {1815: "Rupert's Land", 1857: "Rupert's Land"}),
+    'Lima (1600)': (-76.5, -12.05, {1530: 'Inca Empire', 1600: 'Viceroyalty of Peru'}),
+    'Buenos Aires (from 1650)': (-59.0, -34.8, {1650: 'Viceroyalty of Peru', 1740: 'Viceroyalty of Peru'}),
+    'Bogota': (-74.0, 4.8, {1650: 'Viceroyalty of Peru', 1720: 'Viceroyalty of New Granada', 1740: 'Viceroyalty of New Granada'}),
+    'Sucre': (-65.3, -19.0, {1765: 'Viceroyalty of Peru', 1783: 'Viceroyalty of the Río de la Plata'}),
+    'Asuncion': (-57.4, -25.4, {1765: 'Viceroyalty of Peru', 1783: 'Viceroyalty of the Río de la Plata', 1810: 'Paraguay'}),
+    'Rio Branco': (-67.8, -10.0, {1900: 'Bolivia', 1910: 'Brazil'}), 'Cayenne': (-52.6, 4.5, {1765: 'French Guiana', 1810: 'Viceroyalty of Brazil', 1820: 'French Guiana'}),
+    'Benin City': (5.6, 6.3, {1715: 'Benin', 1880: 'Benin', 1765: 'Benin', 1857: 'Benin'}),
+})
 
 
 def problems(year, features):

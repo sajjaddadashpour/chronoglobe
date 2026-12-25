@@ -594,7 +594,7 @@
  ],
  "Jordan": [
   {
-   "from": 1935,
+   "from": 1921,
    "to": 1945,
    "name": "Emirate of Transjordan",
    "source": "https://en.wikipedia.org/wiki/Emirate_of_Transjordan"
@@ -1092,6 +1092,28 @@
    "to": 1767,
    "name": "Nepal (hill kingdoms)",
    "source": "https://countrystudies.us/nepal/8.htm"
+  }
+ ],
+ "New Zealand": [
+  {
+   "from": 1841,
+   "to": 1906,
+   "name": "New Zealand (British colony)",
+   "source": "https://en.wikipedia.org/wiki/Colony_of_New_Zealand"
+  }
+ ],
+ "Malaysia": [
+  {
+   "from": 1874,
+   "to": 1945,
+   "name": "British Malaya and Borneo",
+   "source": "https://en.wikipedia.org/wiki/British_Malaya"
+  },
+  {
+   "from": 1946,
+   "to": 1962,
+   "name": "Malaya and British Borneo",
+   "source": "https://en.wikipedia.org/wiki/Federation_of_Malaya"
   }
  ]
 }
