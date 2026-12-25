@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { View, stamp } from './render.mjs';
 import { Walk, inPoly } from './walk.mjs';
-import { Sound } from './sound.mjs';
+import { CALLS, Sound } from './sound.mjs';
 import { Marks } from './marks.mjs';
 
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -157,7 +157,7 @@ let clock = 0;
 function hear() { // what is near, ten times a second, by the clock and not by the pictures drawn
   const t = performance.now() / 1000; since = Math.min(1, since + t - clock); clock = t; if (!ear?.on || since < .1) return; const { nav, hot, walkers } = models[phase.id].userData, box = L => L.reduce((m, q) => { const x = Math.max(q[0] - me.x, 0, me.x - q[1]), y = Math.max(q[2] - me.y, 0, me.y - q[3]), d = Math.hypot(x, y); return d < m[0] ? [d, Math.atan2((q[0] + q[1]) / 2 - me.x, (q[2] + q[3]) / 2 - me.y)] : m; }, [1e9, 0]); let flame = [1e9, 0];
   for (let i = 0; i < hot.length; i += 3) { const x = hot[i] - me.x, y = -hot[i + 2] - me.y, d = Math.hypot(x, y, hot[i + 1] - me.z); if (d < flame[0]) flame = [d, Math.atan2(x, y)]; }
-  const ears = models[phase.id].userData.ears ||= { trees: models[phase.id].userData.parts.filter(m => m.userData.material === 'bark' && m.userData.M).flatMap(({ userData: { M, all } }) => Array.from({ length: all }, (_, i) => [M[i * 16 + 12], -M[i * 16 + 14]])), beasts: (models[phase.id].userData.props || []).filter(p => ['camel', 'horse', 'ram', 'bull', 'duck'].includes(p.shape)).flatMap(p => p.at.map(([x, y]) => ({ kind: p.shape, x, y }))) }, from = (x, y) => ({ d: Math.hypot(x - me.x, y - me.y), bearing: Math.atan2(x - me.x, y - me.y) });
+  const ears = models[phase.id].userData.ears ||= { trees: models[phase.id].userData.parts.filter(m => m.userData.material === 'bark' && m.userData.M).flatMap(({ userData: { M, all } }) => Array.from({ length: all }, (_, i) => [M[i * 16 + 12], -M[i * 16 + 14]])), beasts: (models[phase.id].userData.props || []).filter(p => p.shape in CALLS).flatMap(p => p.at.map(([x, y]) => ({ kind: p.shape, x, y }))) }, from = (x, y) => ({ d: Math.hypot(x - me.x, y - me.y), bearing: Math.atan2(x - me.x, y - me.y) });
   let tree = [1e9, 0]; for (const [x, y] of ears.trees) if (Math.hypot(x - me.x, y - me.y) < tree[0]) { const t = from(x, y); tree = [t.d, t.bearing]; }
   const voices = (place.voices || []).filter(v => !v.phases || v.phases.includes(phase.id)).map(v => { // `inside`: heard at one strength within a room, and nowhere else
     const q = v.inside, spot = q ? { d: me.x > q[0] && me.x < q[1] && me.y > q[2] && me.y < q[3] ? 0 : v.reach * 2, bearing: yaw } : [].concat(Array.isArray(v.at[0]) ? v.at : [v.at]).map(a => from(...a)).sort((a, b) => a.d - b.d)[0]; return { ...v, file: stamp(base + v.file), ...spot }; });

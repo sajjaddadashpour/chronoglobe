@@ -1,6 +1,10 @@
 // The sound of a place, made in the browser as it plays: wind, leaves, birds, animals, water, fire and footsteps. The only recordings are voices, if the place lists any.
 // It is off until the visitor turns it on. What is heard follows what stands near: open sky, pools, trees, flames, animals, walkers.
 const R = Math.random, near = (d, r) => Math.max(0, 1 - d / r) ** 2;
+// how loud each animal calls; the same call serves shapes of other names
+export const CALLS = { camel: .34, horse: .16, ram: .13, goat: .12, bull: .34, ox: .34, donkey: .17, donkey_bare: .17, duck: .07 };
+const SAME = { ox: 'bull', donkey_bare: 'donkey' };
+
 export class Sound {
   constructor() {
     const c = this.c = new (window.AudioContext || window.webkitAudioContext)(); this.out = c.createGain(); this.out.gain.value = 0; const press = c.createDynamicsCompressor(); press.threshold.value = -14; press.ratio.value = 4; this.out.connect(press); press.connect(c.destination);
@@ -21,11 +25,12 @@ export class Sound {
   step(vol, pan, stone) { this.tap(vol * (.8 + .4 * R()), pan, 'lowpass', stone ? 1500 + 500 * R() : 620 + 200 * R(), .7, stone ? .07 : .11); this.tone(vol * .5, pan, 105, 58, 0, .07); }
   // an animal's call: a rough tone pushed through the shape of a mouth. shape: seconds, pitch at start, middle and end, mouth [Hz, how much], flutter [Hz, depth], breath
   cry(kind, vol, pan) {
-    const K = { camel: [2.3, 78, 128, 66, [[330, 1], [760, .6], [1900, .16]], [17, .55], .30], horse: [1.7, 640, 940, 380, [[950, 1], [2100, .55], [3300, .2]], [11, .35], .12], ram: [.95, 245, 262, 218, [[620, 1], [1500, .7], [2700, .25]], [8.5, .6], .10], bull: [2.1, 92, 146, 100, [[290, 1], [620, .5], [1250, .12]], [5, .08], .10], duck: [.13, 250, 235, 190, [[1150, 1], [2300, .7]], [30, .3], .2] }[kind]; if (!K || vol < .003) return;
+    kind = SAME[kind] || kind;
+    const K = { camel: [2.3, 78, 128, 66, [[330, 1], [760, .6], [1900, .16]], [17, .55], .30], horse: [1.7, 640, 940, 380, [[950, 1], [2100, .55], [3300, .2]], [11, .35], .12], ram: [.95, 245, 262, 218, [[620, 1], [1500, .7], [2700, .25]], [8.5, .6], .10], bull: [2.1, 92, 146, 100, [[290, 1], [620, .5], [1250, .12]], [5, .08], .10], goat: [.75, 330, 372, 300, [[780, 1], [1750, .7], [3000, .25]], [10, .65], .10], donkey: [.62, 560, 640, 210, [[700, 1], [1450, .7], [2600, .3]], [26, .45], .25], duck: [.13, 250, 235, 190, [[1150, 1], [2300, .7]], [30, .3], .2] }[kind]; if (!K || vol < .003) return;
     if (kind === 'horse' && R() < .75) { for (let i = 0; i < 9; i++) setTimeout(() => this.on && this.tap(vol * 1.5 * (1 - i / 11), pan, 'lowpass', 900, .8, .05, this.brown), i * 46 + R() * 8); return; } // mostly it only snorts
-    const c = this.c, size = .9 + R() * .2, [len, a, b, z, mouth, [f, deep], breath] = K, L = len * (.8 + R() * .4), out = c.createGain(), p = this.pan(pan), o = c.createOscillator(), n = c.createBufferSource(), ng = c.createGain(), wob = c.createOscillator(), depth = c.createGain(), shake = c.createGain(); out.gain.value = 0;
-    for (let k = 0, t = c.currentTime + .02; k < (kind === 'duck' ? 2 + Math.floor(R() * 3) : 1); k++, t += L + .09) { o.frequency.setValueAtTime(a * size, t); o.frequency.exponentialRampToValueAtTime(b * size, t + L * .3); o.frequency.exponentialRampToValueAtTime(z * size, t + L); out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(vol, t + L * .16); out.gain.setValueAtTime(vol, t + L * .55); out.gain.linearRampToValueAtTime(0, t + L); }
-    const end = c.currentTime + .1 + (L + .09) * (kind === 'duck' ? 4 : 1); o.type = 'sawtooth'; n.buffer = this.white; n.loop = true; ng.gain.value = breath; wob.frequency.value = f; depth.gain.value = deep * .5; shake.gain.value = 1 - deep * .5; wob.connect(depth).connect(shake.gain); const sway = c.createGain(); sway.gain.value = a * deep * .16; wob.connect(sway).connect(o.frequency); o.connect(shake); n.connect(ng).connect(shake);
+    const c = this.c, size = .9 + R() * .2, [len, a, b, z, mouth, [f, deep], breath] = K, times = kind === 'duck' ? 2 + Math.floor(R() * 3) : kind === 'donkey' ? 4 + Math.floor(R() * 3) : 1, L = len * (.8 + R() * .4), out = c.createGain(), p = this.pan(pan), o = c.createOscillator(), n = c.createBufferSource(), ng = c.createGain(), wob = c.createOscillator(), depth = c.createGain(), shake = c.createGain(); out.gain.value = 0;
+    for (let k = 0, t = c.currentTime + .02; k < times; k++, t += L + .09) { o.frequency.setValueAtTime(a * size, t); o.frequency.exponentialRampToValueAtTime(b * size, t + L * .3); o.frequency.exponentialRampToValueAtTime(z * size, t + L); out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(vol, t + L * .16); out.gain.setValueAtTime(vol, t + L * .55); out.gain.linearRampToValueAtTime(0, t + L); }
+    const end = c.currentTime + .1 + (L + .09) * times; o.type = 'sawtooth'; n.buffer = this.white; n.loop = true; ng.gain.value = breath; wob.frequency.value = f; depth.gain.value = deep * .5; shake.gain.value = 1 - deep * .5; wob.connect(depth).connect(shake.gain); const sway = c.createGain(); sway.gain.value = a * deep * .16; wob.connect(sway).connect(o.frequency); o.connect(shake); n.connect(ng).connect(shake);
     for (const [hz, g] of mouth) { const m = c.createBiquadFilter(), v = c.createGain(); m.type = 'bandpass'; m.frequency.value = hz * size; m.Q.value = 5; v.gain.value = g * 4; shake.connect(m).connect(v).connect(out); }
     out.connect(p).connect(this.dry); for (const q of [o, n, wob]) { q.start(); q.stop(end); }
   }
@@ -52,7 +57,7 @@ export class Sound {
     if (n.snap < 0) { n.snap = R() < .3 ? .03 : .12 + R() * .5; if (hot > .02) this.tap(.22 * hot * R(), side(now.flame[1]), 'highpass', 1400 + 2200 * R(), .8, .012 + R() * .02); }
     if (n.bird < 0) { n.bird = (1.4 + R() * 6) / (.4 + 1.6 * leafy); const v = (.016 + .034 * leafy) * shut * (.4 + R()), p = R() * 1.6 - .8, f = 2900 + 1900 * R(), k = 2 + Math.floor(R() * 5), g = .09 + R() * .07, up = R() < .5; for (let i = 0; i < k; i++) this.tone(v, p, f * (up ? .82 : 1.16), f * (up ? 1.12 : .86), i * g + R() * .02, .045 + R() * .03); }
     if (n.coo < 0) { n.coo = 7 + R() * 16; const v = .030 * shut * (.5 + .7 * R()), p = R() * 1.4 - .7, f = 440 + 70 * R(); [[0, .16, 1], [.26, .16, 1.1], [.5, .34, 1.02], [.92, .2, .94], [1.18, .2, .9]].forEach(([a, l, k]) => this.tone(v, p, f * k, f * k * .95, a, l)); }
-    if (n.beast < 0) { const l = now.beasts.filter(b => b.d < 48), b = l[Math.floor(R() * l.length)]; n.beast = b ? (2.5 + R() * 8) / Math.min(2, .6 + l.length * .2) : .5; if (b) this.cry(b.kind, { camel: .34, horse: .16, ram: .13, bull: .34, duck: .07 }[b.kind] * near(b.d, 52) * shut, side(b.bearing)); }
+    if (n.beast < 0) { const l = now.beasts.filter(b => b.d < 48), b = l[Math.floor(R() * l.length)]; n.beast = b ? (2.5 + R() * 8) / Math.min(2, .6 + l.length * .2) : .5; if (b) this.cry(b.kind, (CALLS[b.kind] || 0) * near(b.d, 52) * shut, side(b.bearing)); }
     for (const v of now.voices || []) this.speak(v.inside ? v : { ...v, volume: (v.volume ?? .5) * shut }, now.dt, side);
     for (const m of now.music) this.play(m, !m.on ? 0 : m.where === 'indoors' ? 1 - shut : m.where === 'outdoors' ? shut : 1, (now.voices || []).some(v => v.inside && !v.d));
     this.gone += now.walked; if (this.gone > .74) { this.gone = 0; this.step(.16, R() * .2 - .1, now.stone); }

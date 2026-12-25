@@ -2,7 +2,8 @@
 
 A 3D place is a walkable model of a historical site. It opens from the site's card on the globe with
 **Enter in 3D**, at the phase that covers the slider year, and has a permanent address:
-`/place/<slug>/3d/?year=<year>`. The first place is Persepolis.
+`/place/<slug>/3d/?year=<year>`. The first place is Persepolis, the second is Ugarit.
+To make another one, start with [How to make the next place](#how-to-make-the-next-place).
 
 ## Files
 
@@ -20,7 +21,9 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
 | `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out |
 | `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
-| `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json` |
+| `tools/places/<slug>/site.json` | the place's settings: ground, hour, sun, sky, haze, colour, exposure. `terrain.py` and `bake.py` read it, and `bake.py` copies the light into `light.json` |
+| `tools/places/plants.mjs` | trees, vines and palms for any place |
+| `tools/places/ugarit/city.mjs`, `city.json` | rules that lay out a town, and what they follow from the plan |
 | `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
 | `public/places/walkers.mjs` | people and animals that walk along a line, listed in the building code with `S.troupes.push` |
 | `public/places/sound.mjs` | wind, leaves, birds, the animals of the place, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
@@ -120,6 +123,59 @@ phases and sources from it, so a correction shows in both.
 
 `confirmed` says that the part existed as described. It does not cover the points under `assumed`, or
 the exact position. Where buildings stand is labelled once for the whole place, in `frame.placement`.
+
+## How to make the next place
+
+Ugarit was a trial: could we start from somebody's open model, and what makes the next place quicker? This is
+the order that worked.
+
+1. **Look for an open plan or model first.** Check the licence on the file itself, not on the page around it. We
+   may reuse CC0, CC BY and CC BY-SA with credit; not NC or ND. An open model is worth most as a set of
+   measurements: read its corners, write them down in metres, and build again in `model.mjs`. That way each part gets
+   its own source and label, and it can be cut into phases. Loading the file as it is gives neither.
+2. **Read before building.** One article about the town told us more than the model did: who could enter, what
+   stood where, what was sold, which hour and season matter.
+3. **Decide what is exact and what is in kind.** The landmarks are built one by one. The rest of a town is laid
+   out by rules, and says so in its record. The rules take from the plan what it can give (outline, direction of the
+   walls, large buildings) and from the books what it cannot (width of lanes, size of houses, storeys). Rome Reborn
+   works the same way with its two classes of buildings. No model, picture or code of theirs is used here.
+4. **Write `site.json`**, then run `terrain.py <slug>`. Rings give fine ground near the visitor and coarse ground to the
+   horizon. `refine` adds lines round a far mountain, which would otherwise be a single triangle. `level`
+   flattens what people levelled; the ground before that is kept for the earliest phase.
+5. **Write `place.json` beside `model.mjs`**, part by part. The build stops when a part has no shape or a
+   shape has no part.
+6. **Reuse:** `lib.mjs` (walls with openings by `carve`), `plants.mjs`, `body.py`, `drape.py`, and the figures
+   and animals of the other places as a starting point.
+7. **Build, check, bake, look.** The four phases of Ugarit bake side by side in under a minute. Then look at every
+   stop in a browser. The tests cannot see these, and we met them all:
+   - a flat lid left inside a hall by a skin that was not cut through: stand in every room;
+   - black blots in the sky: a point with no normal, where a round sheet closes to a point. Close ends with triangles;
+   - blank house walls towards a square: ask which side is open, not which side is the edge of the block;
+   - cloth that blows off a head: start it in its final shape and pin the crown.
+
+### Walking on several floors and along slanting walls
+
+`S.nav.floors` entries may carry `u`, the thickness of the floor: a visitor can then walk below it. `S.nav.bars`
+are walls in any direction, `{ l: [x0, y0, x1, y1, r], z, h }`. A path stop is reached on foot from the start, so
+stops on upper floors need the stairs in `via`.
+
+### Settings of the view
+
+`light.view` in `site.json` sets how clear the air is (`air`, 1 is a hazy plain), how far one sees (`far`), where shadows
+are drawn (`shadow`), and the ground: `worn` (where grass is trodden), `fields` (where farmland starts), `wooded`
+(scrub on slopes), `bare` (no grass). A material with `water: 2` is open sea. `light.lamp` dims or
+brightens the fires.
+
+## Ugarit: sources and what still needs checking
+
+- The temple follows the open model by František Válek (CC0), which follows Olivier Callot (2011). **Callot's book
+  and Yon's guide (2006) were not opened.** Someone who has them should check the plan, the levels and the finds.
+- The town, the squares, the stelae and the second temple follow Gilibert (2021).
+- The plan is fitted to the mound by its outline, to about 30 m. A surveyed corner would fix it.
+- The upper stairs, the gallery and the way to the roof are ours. They show that a person could climb the tower,
+  not how it was done.
+- The women's dress has the weakest basis. The men's follows pictures of Syrians in Egyptian tombs.
+- Not shown, and why: see `not_shown` in the place file.
 
 ## Persepolis: sources and what still needs checking
 

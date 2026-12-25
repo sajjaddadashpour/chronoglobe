@@ -30,6 +30,8 @@ Chronoglobe data licences
      (music*.mp3) is our own, played by music.py. The signs of Xerxes' text come from Noto Sans Old Persian, SIL Open Font
      License 1.1. Museum photos are not copied here: a card loads them from The Met (public domain) or Cleveland (CC0). The bodies in
      people.glb start from the MakeHuman base mesh and skins, CC0 (Data Collection AB, Joel Palmius, Jonas Hauquier).
+     Ugarit: the sizes of the temple and the plan of the town are measured from Digital Religion of Ugarit by
+     Frantisek Valek, University of Pardubice, CC0 (project page CC BY 4.0).
    - public/atlas/: Chronoglobe Atlas data, CC BY 4.0 (github.com/sajjaddadashpour/chronoglobe-atlas)
    - Wikidata facts: CC0
    - Portraits and site photos: each file's own Commons licence, recorded with the file
