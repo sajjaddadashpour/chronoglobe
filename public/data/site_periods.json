@@ -1,0 +1,828 @@
+{
+ "about": "What one start and one end year cannot say about a site: when nobody lived there, when the sources disagree, who came later, and what the two years themselves mean. Keyed by Wikidata id. Rules and fields: data/SCHEMA.md.",
+ "sites": {
+  "Q1025825": {
+   "title": "Shahr-e Sukhteh",
+   "periods": [
+    {
+     "kind": "sporadic",
+     "from": -2100,
+     "to": -2000,
+     "text": "Ascalone and Vecchio (2023) report sporadic occupation after a gap. We do not know in which years people lived here.",
+     "sources": [
+      {
+       "title": "Our comparison of the sources",
+       "url": "/shahr-e-sukhteh.html",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q180773": {
+   "title": "Susa",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 1218,
+     "to": null,
+     "text": "The Mongols razed the city in 1218. Most of the people who were left moved to Dezful in the 15th century, and people live today in Shush, next to the ruins.",
+     "sources": [
+      {
+       "title": "Wikipedia, Susa",
+       "url": "https://en.wikipedia.org/wiki/Susa",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "The article has a settlement as early as 4200 BC. 1218 is the year the Mongols razed the city.",
+    "sources": [
+     {
+      "title": "Wikipedia, Susa",
+      "url": "https://en.wikipedia.org/wiki/Susa",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q1581555": {
+   "title": "Tepe Sialk",
+   "periods": [
+    {
+     "kind": "disputed",
+     "from": -3000,
+     "to": -2500,
+     "text": "Wikipedia and Encyclopaedia Iranica have the site abandoned around or soon after 3000 BC. Livius keeps the fourth settlement going to about 2500 BC.",
+     "sources": [
+      {
+       "title": "Wikipedia, Tepe Sialk",
+       "url": "https://en.wikipedia.org/wiki/Tepe_Sialk",
+       "opened": "2026-12-25"
+      },
+      {
+       "title": "Encyclopaedia Iranica, Bronze Age",
+       "url": "https://www.iranicaonline.org/articles/bronze-age/",
+       "opened": "2026-12-25"
+      },
+      {
+       "title": "Livius, Tepe Sialk",
+       "url": "https://www.livius.org/articles/place/tepe-sialk/",
+       "opened": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "kind": "empty",
+     "from": -2500,
+     "to": -1200,
+     "text": "All three accounts have nobody here. Livius brings people back about 1200 BC, and the other two say only the second half or the end of that millennium.",
+     "sources": [
+      {
+       "title": "Livius, Tepe Sialk",
+       "url": "https://www.livius.org/articles/place/tepe-sialk/",
+       "opened": "2026-12-25"
+      },
+      {
+       "title": "Wikipedia, Tepe Sialk",
+       "url": "https://en.wikipedia.org/wiki/Tepe_Sialk",
+       "opened": "2026-12-25"
+      },
+      {
+       "title": "Encyclopaedia Iranica, Bronze Age",
+       "url": "https://www.iranicaonline.org/articles/bronze-age/",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q384077": {
+   "title": "Tepe Yahya",
+   "periods": [
+    {
+     "kind": "disputed",
+     "from": -3400,
+     "to": -2500,
+     "text": "Wikipedia's list of periods marks two abandonments in these centuries. The History Files says that the first is a mistake and shows no break at the second.",
+     "sources": [
+      {
+       "title": "Wikipedia, Tepe Yahya",
+       "url": "https://en.wikipedia.org/wiki/Tepe_Yahya",
+       "opened": "2026-12-25"
+      },
+      {
+       "title": "The History Files, Tepe Yahya",
+       "url": "https://www.historyfiles.co.uk/KingListsMiddEast/EasternTepeYahya.htm",
+       "opened": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "kind": "empty",
+     "from": -1600,
+     "to": -1000,
+     "text": "Both accounts have nobody here. The History Files brings people back about 1000 BC, and Wikipedia starts its next period at 700 BC.",
+     "sources": [
+      {
+       "title": "The History Files, Tepe Yahya",
+       "url": "https://www.historyfiles.co.uk/KingListsMiddEast/EasternTepeYahya.htm",
+       "opened": "2026-12-25"
+      },
+      {
+       "title": "Wikipedia, Tepe Yahya",
+       "url": "https://en.wikipedia.org/wiki/Tepe_Yahya",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q774339": {
+   "title": "Godin Tepe",
+   "periods": [
+    {
+     "kind": "later",
+     "from": -750,
+     "to": -550,
+     "text": "Abandoned near 1400 BC, lived in again from about 750 BC, and left once more during the 6th century BC.",
+     "sources": [
+      {
+       "title": "Wikipedia, Godin Tepe",
+       "url": "https://en.wikipedia.org/wiki/Godin_Tepe",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q214944": {
+   "title": "Göbekli Tepe",
+   "periods": [
+    {
+     "kind": "later",
+     "from": null,
+     "to": null,
+     "text": "Smaller groups came back to live among the ruins. The article gives no years.",
+     "sources": [
+      {
+       "title": "Wikipedia, Göbekli Tepe",
+       "url": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "The article gives a settlement from around 9500 BC to at least 8000 BC. The end is a minimum.",
+    "sources": [
+     {
+      "title": "Wikipedia, Göbekli Tepe",
+      "url": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q192522": {
+   "title": "Çatalhöyük",
+   "periods": [],
+   "dates_from": {
+    "text": "The start follows the East Mound and the end follows the West Mound radiocarbon model by Orton and colleagues.",
+    "sources": [
+     {
+      "title": "Orton and others 2018, Antiquity",
+      "url": "https://www.cambridge.org/core/product/01F804089ECB6CC4AA6E47D452E3B9D1/core-reader",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q5687": {
+   "title": "Jericho",
+   "periods": [
+    {
+     "kind": "empty",
+     "from": -7300,
+     "to": -6800,
+     "text": "A break of about five centuries before a second settlement was founded about 6800 BC. The article describes later breaks too, without years for all of them.",
+     "sources": [
+      {
+       "title": "Wikipedia, Jericho",
+       "url": "https://en.wikipedia.org/wiki/Jericho",
+       "opened": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "kind": "later",
+     "from": 1900,
+     "to": null,
+     "text": "Jericho is a living city, with 20,907 people in 2017.",
+     "sources": [
+      {
+       "title": "Wikipedia, Jericho",
+       "url": "https://en.wikipedia.org/wiki/Jericho",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q5684": {
+   "title": "Babylon",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 140,
+     "to": 1000,
+     "text": "People stayed. The last known village here dates from the 11th century.",
+     "sources": [
+      {
+       "title": "Wikipedia, Babylon",
+       "url": "https://en.wikipedia.org/wiki/Babylon",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q5680": {
+   "title": "Nineveh",
+   "periods": [
+    {
+     "kind": "later",
+     "from": -612,
+     "to": 1300,
+     "text": "Not completely abandoned after 612 BC. It was mostly empty by the 14th century.",
+     "sources": [
+      {
+       "title": "Wikipedia, Nineveh",
+       "url": "https://en.wikipedia.org/wiki/Nineveh",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "The article has it founded as early as 6000 BC and sacked in 612 BC.",
+    "sources": [
+     {
+      "title": "Wikipedia, Nineveh",
+      "url": "https://en.wikipedia.org/wiki/Nineveh",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q181007": {
+   "title": "Hattusa",
+   "periods": [
+    {
+     "kind": "later",
+     "from": null,
+     "to": null,
+     "text": "Farming communities settled in the remains as early as the 12th century BC.",
+     "sources": [
+      {
+       "title": "Wikipedia, Hattusa",
+       "url": "https://en.wikipedia.org/wiki/Hattusa",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "Labarna moved the capital here around 1650 BC. The article ends the kingdom in the 12th century BC and the site about 1180 BC.",
+    "sources": [
+     {
+      "title": "Wikipedia, Hattusa",
+      "url": "https://en.wikipedia.org/wiki/Hattusa",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q244762": {
+   "title": "Mari, Syria",
+   "periods": [
+    {
+     "kind": "empty",
+     "from": -2550,
+     "to": -2500,
+     "text": "Abandoned about 2550 BC and rebuilt before 2500 BC. The article also has the city deserted for two generations under Akkadian rule, without exact years.",
+     "sources": [
+      {
+       "title": "Wikipedia, Mari, Syria",
+       "url": "https://en.wikipedia.org/wiki/Mari%2C_Syria",
+       "opened": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "kind": "later",
+     "from": -1759,
+     "to": null,
+     "text": "A small settlement carried on here until the Hellenistic period.",
+     "sources": [
+      {
+       "title": "Wikipedia, Mari, Syria",
+       "url": "https://en.wikipedia.org/wiki/Mari%2C_Syria",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q5743": {
+   "title": "Ebla",
+   "periods": [
+    {
+     "kind": "later",
+     "from": -1600,
+     "to": 650,
+     "text": "A small village followed the city, then rural settlements, until the 7th century AD.",
+     "sources": [
+      {
+       "title": "Wikipedia, Ebla",
+       "url": "https://en.wikipedia.org/wiki/Ebla",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "The article has it first settled around 3500 BC and destroyed about 1600 BC.",
+    "sources": [
+     {
+      "title": "Wikipedia, Ebla",
+      "url": "https://en.wikipedia.org/wiki/Ebla",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q9468": {
+   "title": "Dholavira",
+   "periods": [
+    {
+     "kind": "empty",
+     "from": -1900,
+     "to": -1850,
+     "text": "Listed as a period of desertion.",
+     "sources": [
+      {
+       "title": "Wikipedia, Dholavira",
+       "url": "https://en.wikipedia.org/wiki/Dholavira",
+       "opened": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "kind": "later",
+     "from": -1650,
+     "to": -1450,
+     "text": "Deserted again about 1750 BC, then lived in once more until about 1450 BC.",
+     "sources": [
+      {
+       "title": "Wikipedia, Dholavira",
+       "url": "https://en.wikipedia.org/wiki/Dholavira",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q732554": {
+   "title": "Chavín de Huántar",
+   "periods": [
+    {
+     "kind": "later",
+     "from": -500,
+     "to": null,
+     "text": "A small village replaced the plaza by 500 BC, and its floors show people living here through the 1940s.",
+     "sources": [
+      {
+       "title": "Wikipedia, Chavín de Huántar",
+       "url": "https://en.wikipedia.org/wiki/Chav%C3%ADn_de_Hu%C3%A1ntar",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "The dates are for the ceremonial centre: building began as early as 1200 BC, and ceremonies ended around 500 BC.",
+    "sources": [
+     {
+      "title": "Wikipedia, Chavín de Huántar",
+      "url": "https://en.wikipedia.org/wiki/Chav%C3%ADn_de_Hu%C3%A1ntar",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q172613": {
+   "title": "Teotihuacan",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 550,
+     "to": null,
+     "text": "People stayed in smaller numbers after the burning. Nahua migrants came in the 1200s.",
+     "sources": [
+      {
+       "title": "Wikipedia, Teotihuacan",
+       "url": "https://en.wikipedia.org/wiki/Teotihuacan",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "The article has the city begun around 100 BC. In 550 its main monuments were burned. People stayed.",
+    "sources": [
+     {
+      "title": "Wikipedia, Teotihuacan",
+      "url": "https://en.wikipedia.org/wiki/Teotihuacan",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q181172": {
+   "title": "Tikal",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 900,
+     "to": 1000,
+     "text": "A small group may have lived in huts among the ruins until the 10th or 11th century.",
+     "sources": [
+      {
+       "title": "Wikipedia, Tikal",
+       "url": "https://en.wikipedia.org/wiki/Tikal",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "Major building begins around 400 to 300 BC, and the article has the city abandoned about 900.",
+    "sources": [
+     {
+      "title": "Wikipedia, Tikal",
+      "url": "https://en.wikipedia.org/wiki/Tikal",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q333661": {
+   "title": "Cahokia",
+   "periods": [
+    {
+     "kind": "later",
+     "from": null,
+     "to": null,
+     "text": "A brief Oneota return is recorded about 1400. Native peoples moved back into the area in the 1600s, and Trappist monks lived here about 1809.",
+     "sources": [
+      {
+       "title": "Wikipedia, Cahokia",
+       "url": "https://en.wikipedia.org/wiki/Cahokia",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q173527": {
+   "title": "Knossos",
+   "periods": [
+    {
+     "kind": "disputed",
+     "from": -6400,
+     "to": -5500,
+     "text": "The first village and the next layer are 950 to 1,500 years apart in one series of dates. The authors weigh a real absence against a move nearby and mixed soil. The start year here is worked out from the ranges they give.",
+     "sources": [
+      {
+       "title": "Douka and others 2017, Dating Knossos",
+       "url": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Crete-Cyprus/KnossosNeolithic-Douka2017.pdf",
+       "opened": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "kind": "later",
+     "from": -1100,
+     "to": null,
+     "text": "People stayed after the palaces, into the first millennium AD.",
+     "sources": [
+      {
+       "title": "Wikipedia, Knossos",
+       "url": "https://en.wikipedia.org/wiki/Knossos",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "People first lived here about 7000 BC. 1100 BC is the end of the Bronze Age, not of the town.",
+    "sources": [
+     {
+      "title": "Wikipedia, Knossos",
+      "url": "https://en.wikipedia.org/wiki/Knossos",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q132564": {
+   "title": "Mycenae",
+   "periods": [
+    {
+     "kind": "later",
+     "from": -1100,
+     "to": null,
+     "text": "Partly rebuilt and thinly lived in. Argos drove the people out in 468 BC, and some came back for a while in the Hellenistic period.",
+     "sources": [
+      {
+       "title": "Wikipedia, Mycenae",
+       "url": "https://en.wikipedia.org/wiki/Mycenae",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "1600 to 1100 BC is the Mycenaean period, named after this place. It is not when people first or last lived here.",
+    "sources": [
+     {
+      "title": "Wikipedia, Mycenae",
+      "url": "https://en.wikipedia.org/wiki/Mycenae",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q43332": {
+   "title": "Pompeii",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 79,
+     "to": null,
+     "text": "Survivors came back and lived here in a small settlement until the fifth century.",
+     "sources": [
+      {
+       "title": "Wikipedia, Pompeii",
+       "url": "https://en.wikipedia.org/wiki/Pompeii",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q209217": {
+   "title": "Great Zimbabwe",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 1450,
+     "to": 1600,
+     "text": "People likely lived here into the 17th century.",
+     "sources": [
+      {
+       "title": "Wikipedia, Great Zimbabwe",
+       "url": "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q5832": {
+   "title": "Axum",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 1580,
+     "to": null,
+     "text": "Largely abandoned by the end of the 9th century and rebuilt in 1580. It is a living city, with 94,515 people in 2022.",
+     "sources": [
+      {
+       "title": "Wikipedia, Axum",
+       "url": "https://en.wikipedia.org/wiki/Axum",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q6343": {
+   "title": "Carthage",
+   "periods": [
+    {
+     "kind": "later",
+     "from": -44,
+     "to": 1200,
+     "text": "Julius Caesar built a new city on the same land between 49 and 44 BC. The place was still held as a fort in the 1200s.",
+     "sources": [
+      {
+       "title": "Wikipedia, Carthage",
+       "url": "https://en.wikipedia.org/wiki/Carthage",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q207590": {
+   "title": "Lalibela",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 1300,
+     "to": null,
+     "text": "Lalibela is a living town, with 17,367 people in the 2007 census.",
+     "sources": [
+      {
+       "title": "Wikipedia, Lalibela",
+       "url": "https://en.wikipedia.org/wiki/Lalibela",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q163607": {
+   "title": "Angkor",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 1431,
+     "to": null,
+     "text": "Angkor Wat was never abandoned and stayed a Buddhist shrine. Inscriptions show Khmer and Japanese living here in the 17th century.",
+     "sources": [
+      {
+       "title": "Wikipedia, Angkor",
+       "url": "https://en.wikipedia.org/wiki/Angkor",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "802 and 1431 are the start and end of the Angkorian period, a kingdom. They are not when people came or left.",
+    "sources": [
+     {
+      "title": "Wikipedia, Angkor",
+      "url": "https://en.wikipedia.org/wiki/Angkor",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q911970": {
+   "title": "Sannai-Maruyama Site",
+   "periods": [
+    {
+     "kind": "later",
+     "from": null,
+     "to": null,
+     "text": "New people settled on part of the site in the Heian period, and a fort stood here in the Muromachi period.",
+     "sources": [
+      {
+       "title": "Wikipedia, Sannai-Maruyama Site",
+       "url": "https://en.wikipedia.org/wiki/Sannai-Maruyama_Site",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "The article gives 3900 to 2200 BC. Another line in the same article ends it around 2300 BC.",
+    "sources": [
+     {
+      "title": "Wikipedia, Sannai-Maruyama Site",
+      "url": "https://en.wikipedia.org/wiki/Sannai-Maruyama_Site",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q5788": {
+   "title": "Petra",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 663,
+     "to": 1985,
+     "text": "A handful of nomads stayed. The Bedul Bedouin lived in the caves until the government moved them in 1985.",
+     "sources": [
+      {
+       "title": "Wikipedia, Petra",
+       "url": "https://en.wikipedia.org/wiki/Petra",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q156093": {
+   "title": "Taxila",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 500,
+     "to": null,
+     "text": "Taxila is a living city, with 136,900 people in the 2023 census.",
+     "sources": [
+      {
+       "title": "Wikipedia, Taxila",
+       "url": "https://en.wikipedia.org/wiki/Taxila",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "The article has the city founded around 1000 BC and ruined by Hunnic raids between about 470 and 540. The map rounds that to 500.",
+    "sources": [
+     {
+      "title": "Wikipedia, Taxila",
+      "url": "https://en.wikipedia.org/wiki/Taxila",
+      "opened": "2026-12-25"
+     }
+    ]
+   }
+  },
+  "Q968802": {
+   "title": "Serpent Mound",
+   "periods": [
+    {
+     "kind": "disputed",
+     "from": -300,
+     "to": 1070,
+     "text": "Two dates for the building compete. One team has it built about 300 BC and repaired about 1100. Others have it built about 1070. The map joins both with one line.",
+     "sources": [
+      {
+       "title": "Wikipedia, Serpent Mound",
+       "url": "https://en.wikipedia.org/wiki/Serpent_Mound",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q683110": {
+   "title": "Head-Smashed-In Buffalo Jump",
+   "periods": [
+    {
+     "kind": "disputed",
+     "from": -3150,
+     "to": -2150,
+     "text": "Two samples date the last hunt before the break. They disagree by a thousand years, and the paper calls the difference unexplained.",
+     "sources": [
+      {
+       "title": "Brink 2016, radiocarbon dates for Head-Smashed-In",
+       "url": "https://open.alberta.ca/dataset/425c8c19-b75f-49e8-84de-585101678e5a/resource/55f5945e-2787-45fb-b79b-7293ce8b6b31/download/radiocarbon-head-smashed-in.pdf",
+       "opened": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "kind": "empty",
+     "from": -2150,
+     "to": -1090,
+     "text": "No hunting on either reading. The years are uncalibrated radiocarbon years, so the true calendar dates are likely some centuries earlier.",
+     "sources": [
+      {
+       "title": "Brink 2016, radiocarbon dates for Head-Smashed-In",
+       "url": "https://open.alberta.ca/dataset/425c8c19-b75f-49e8-84de-585101678e5a/resource/55f5945e-2787-45fb-b79b-7293ce8b6b31/download/radiocarbon-head-smashed-in.pdf",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  "Q906669": {
+   "title": "Lepenski Vir",
+   "periods": [
+    {
+     "kind": "empty",
+     "from": -6860,
+     "to": -6170,
+     "text": "The radiocarbon paper finds a break of at least 700 years. These years are the inner edges of its widest ranges, so the break was probably longer.",
+     "sources": [
+      {
+       "title": "Radiocarbon dating at Lepenski Vir, Scientific Reports 2018",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6155048",
+       "opened": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
