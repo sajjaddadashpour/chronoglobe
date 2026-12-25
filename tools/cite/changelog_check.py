@@ -29,6 +29,7 @@ import slugs  # noqa: E402
 
 LOG = 'data/changelog.json'
 PLACES = 'data/cite/places.json'
+BASES = 'data/year_bases.json'   # which map years are copies: a note about the maps, not a change to them
 KINDS = ('correction', 'addition', 'removal')
 ID = re.compile(r'^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$')
 # A traveler's journal at Serai, optionally one entry in it. No other address is linked as a credit.
@@ -39,7 +40,7 @@ JOURNAL = re.compile(r'^https://serai\.one/journals/traveler-[0-9a-f]{32}(?:#ent
 DATA = ('data/*', 'public/data/world_*.geojson', 'public/data/detail/*', 'public/data/sites.json',
         'public/data/nations.json', 'public/data/inventions.json', 'public/data/cultures.json',
         'public/data/au_peoples.json', 'public/atlas/*', 'tools/sites_curated.json', 'tools/nations.json')
-NOT_DATA = (LOG, PLACES)
+NOT_DATA = (LOG, PLACES, BASES)
 
 
 def _read(path):
