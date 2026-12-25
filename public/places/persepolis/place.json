@@ -4333,6 +4333,14 @@
    "url": "https://achaemenica.org/articles/persepolis"
   },
   {
+   "id": "achaemenica-reliefs",
+   "tier": "website",
+   "opened": "yes",
+   "cite": "\"The Apadana Reliefs\", Achaemenica",
+   "url": "https://achaemenica.org/articles/the-apadana-reliefs",
+   "note": "Read on 2026-12-24 with a web reader that returns summaries and short quotes."
+  },
+  {
    "id": "osm",
    "tier": "map data",
    "opened": "yes",
@@ -4500,7 +4508,7 @@
    "opened": "yes",
    "cite": "Livius, \"XPb\", Achaemenid royal inscriptions",
    "url": "https://livius.org/sources/content/achaemenid-royal-inscriptions/xpb",
-   "note": "Read on 2026-12-24 with a web reader that returns summaries and short quotes."
+   "note": "Read on 2026-12-24 with a web reader that returns summaries and short quotes. A photo page of the same site (Persepolis, Apadana, East Stairs) words the last lines differently, with \"what has been done by my father\". The Old Persian text and Schmidt's translation (p. 82) do not have that, so we follow them."
   },
   {
    "id": "met-guard",
@@ -4718,19 +4726,23 @@
     "asks": [
      {
       "ask": "Who had it carved?",
-      "label": "confirmed",
+      "label": "debated",
       "text": [
-       "King Xerxes. He put his own name on the wall beside it, and he does not mention his father Darius, who had begun the hall behind.",
-       "Bricks from the hall tell it differently: there Xerxes stresses what his father built. So the excavator concluded that Darius began the hall, and that the stairs and their carvings belong to the reign of Xerxes, 486 to 465 BCE."
+       "Most likely King Xerxes, 486 to 465 BCE. The words beside the carving are his. He calls himself “son of King Darius” and says he built this by the favour of Ahuramazda. He does not say who ordered this carving.",
+       "His father Darius had begun the hall behind, and bricks from the hall say so. The words on these stairs do not mention that work, so the excavator dated the stairs and their carvings to Xerxes. Others think the design may go back to Darius."
       ],
       "sources": [
        {
         "id": "livius-xpb",
-        "says": "The words of Xerxes on this wall."
+        "says": "The words of Xerxes on this wall: \"the son of king Darius\", then \"What was done by me here, and was done by me farther off\"."
        },
        {
         "id": "schmidt1953",
-        "says": "The stairway texts leave out Darius, which \"leaves little doubt\" that the reliefs were made in the time of Xerxes (p. 82)."
+        "says": "The stairway texts omit \"any reference to Darius' building activities\". That \"suggests\" the stairs were built under Xerxes and \"leaves little doubt\" that the reliefs were made in his time (p. 82). The bricks are on p. 71."
+       },
+       {
+        "id": "achaemenica-reliefs",
+        "says": "\"The design may go back to Darius I, who began the hall.\" It reports that Margaret Root argues for a design late under Darius. We have not read her book itself."
        },
        {
         "id": "atlas-persepolis",
