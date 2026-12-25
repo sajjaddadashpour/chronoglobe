@@ -141,6 +141,17 @@
    "sites": [],
    "sources": ["English Wikipedia, \"Byelorussian Soviet Socialist Republic\" (one of the four founding members of the Soviet Union in December 1922), opened 2026-12-25: https://en.wikipedia.org/wiki/Byelorussian_Soviet_Socialist_Republic"],
    "pr": null
+  },
+  {
+   "id": "2026-12-25-haida-name",
+   "date": "2026-12-25",
+   "kind": "correction",
+   "summary": "1492 and 1500: Haida Gwaii, off the coast of British Columbia, shows as Haida. It was labelled Bella, which is not the name of a people there; it may be a cut-off form of Bella Bella or Bella Coola, two mainland names. The shape covers only the northern part and is unchanged.",
+   "places": ["Bella"],
+   "years": [1492, 1500],
+   "sites": [],
+   "sources": ["English Wikipedia, \"Haida people\" (traditional territory includes Haida Gwaii), opened 2026-12-25: https://en.wikipedia.org/wiki/Haida_people"],
+   "pr": null
   }
  ]
 }
