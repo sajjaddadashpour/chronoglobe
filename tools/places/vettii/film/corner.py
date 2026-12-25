@@ -33,6 +33,13 @@ TROUGH = (-18.40, -2.93)                                    # in the rain-water 
 H = .93                                                       # the posts
 SPAN = (-6.0, .14)                                           # along the wall
 GONE = [[x - .37, x + .37, y - .37, y + .37, -.2, 4.585] for x, y in COLUMNS] + [[x - .25, x + .25, y - .25, y + .25, -.2, 1.75] for x, y, _ in BOYS] + [[-18.72, -18.08, -3.56, -2.30, -.2, .85]]
+# the other sides of the garden: who stands where, turned which way (degrees from x), and where the water comes out (garden.mjs has the same places)
+S0, N0, W0, E0 = -14.1, 4.57, -18.58, -9.25
+COURT = [('bacchus', -13.01, -14.32, 90, (-13.1, -14.2, 1.2)), ('satyr-skin', -15.13, -14.32, 90, (-15.04, -14.2, 1.2)), ('boy-hare', W0, S0, 45, None), ('youth-kid', W0, N0, -45, (W0 + .1, N0 - .1, 1.28)),
+         ('boy-duck', -14.84, 4.79, 0, None), ('boy-duck', -12.55, 4.79, 180, None), ('satyr-jar', E0, N0, -135, (E0 - .1, N0 - .1, 1.28)), (None, E0, S0, 0, None), (None, -9.03, -2.24, 0, None), (None, -9.03, -4.33, 0, None)]
+TROUGHS = [(-14.07, -13.92, False), (-13.7, 4.39, False), (-9.43, -3.28, True)]
+GONE += [[x - .26, x + .26, y - .26, y + .26, -.2, 1.75] for _, x, y, _, _ in COURT]
+GONE += [[x - (.34 if t else .64), x + (.34 if t else .64), y - (.64 if t else .34), y + (.64 if t else .34), -.2, .85] for x, y, t in TROUGHS]
 START = time.time()
 json.dump([[round(q, 3) for q in b] for b in GONE], open(os.path.join(WORK, 'gone.json'), 'w'))
 
@@ -82,7 +89,7 @@ def trough():
            (-.034, .82), (-.042, .814), (-.046, .800), (-.085, .735), (-.110, .700), (-.135, .690)]
     slab = [(.040, -.155), (.040, -.105), (.034, -.095), (.018, -.078), (.012, -.060), (.004, -.040), (0, .02), (-.006, .30), (-.008, .560), (-.002, .580), (.008, .590), (.010, .604), (.018, .612), (.018, .631)]
     parts = [oblong(tub, .59, .29, .012)] + [moved(oblong(slab, .070, .185, .006), s * .34) for s in (-1, 1)]
-    return [moved(p, *TROUGH, turn=True) for p in parts]
+    return parts
 
 
 def pedestal():
@@ -90,11 +97,27 @@ def pedestal():
     return oblong([(-.004, .015), (0, .04), (.002, .2), (0, .5), (.001, .8), (-.001, .905), (-.006, .922), (-.016, .93)], .185, .185, .016)
 
 
+def spout(x, y, turn, tip):
+    """The lead pipe of the others: from the post behind the figure, past its side, to the mouth."""
+    f = np.array([math.cos(math.radians(turn)), math.sin(math.radians(turn)), 0])
+    tip = np.array(tip)
+    a = np.array([x, y, H]) - f * .13
+    side = tip - [x, y, 0]; side -= f * (side @ f); side[2] = 0
+    side = side / (np.linalg.norm(side) + 1e-9) if np.linalg.norm(side) > .02 else np.array([-f[1], f[0], 0])
+    b = np.array([x, y, tip[2] + .03]) - f * .10 + side * .11
+    t = np.linspace(0, 1, 18)[:, None]
+    return tubed((1 - t) ** 2 * a + 2 * t * (1 - t) * b + t ** 2 * tip)
+
+
 def pipe(x, y, way):
     """The lead pipe: up behind the statue and through between the arm and the side towards the trough. It lies on the side of the walk."""
     t = np.linspace(0, 1, 14)[:, None]
     a, b, c = np.array([x - .06, y - way * .125, H + .10]), np.array([x - .085, y - way * .115, H + .33]), np.array([x - .108, y + way * .075, H + .262])
     p = (1 - t) ** 2 * a + 2 * t * (1 - t) * b + t ** 2 * c
+    return tubed(p)
+
+
+def tubed(p):
     w = np.linspace(0, 2 * np.pi, 13)[:-1]
     d = np.gradient(p, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]
     u = np.cross(d, [0, 0, 1.]); u /= np.linalg.norm(u, axis=1)[:, None]
@@ -291,6 +314,21 @@ def boy(k, fine):
     return o
 
 
+def statue(k, name, x, y, turn, fine):
+    d = np.load(os.path.join(WORK, name + '.npz'))
+    v, f = d['v'].copy(), d['f']
+    if name == 'boy-duck' and turn == 180:                      # the two bronze boys mirror each other: each carries the duck on the side of the walk (Mau 1896, p. 38)
+        v[:, 1] *= -1; f = f[:, ::-1]
+    a = math.radians(turn)
+    v = np.stack([v[:, 0] * math.cos(a) - v[:, 1] * math.sin(a), v[:, 0] * math.sin(a) + v[:, 1] * math.cos(a), v[:, 2]], 1) + [x, y, H - .002]
+    o = big('statue%d%s' % (k, 'f' if fine else ''), v, f, MARBLE[2 if name == 'boy-duck' else 0])
+    if not fine:
+        m = o.modifiers.new('d', 'DECIMATE'); m.ratio = 11000 / (len(f) * (f.shape[1] - 2))
+        bpy.context.view_layer.objects.active = o; o.select_set(True)
+        bpy.ops.object.modifier_apply(modifier='d')
+    return o
+
+
 MARBLE = []
 
 
@@ -304,13 +342,31 @@ def build(which, fine):
             out.append(mesh('post', v + [x, y, 0], [f, t], STUCCO['base'], 32.))
             v, f = pipe(x, y, turn)
             out.append(big('pipe', v, f, STUCCO['lead']))
+    elif which == 'posts':
+        for _, x, y, _, _ in COURT:
+            v, f, t = pedestal()
+            out.append(mesh('post', v + [x, y, 0], [f, t], STUCCO['base'], 32.))
+        for x, y, t in TROUGHS:
+            for p in trough():
+                v, f, c = moved(p, x, y, turn=t)
+                out.append(mesh('trough', v, [f, c], MARBLE[1], 32.))
+    elif which == 'statues':
+        for k, (name, x, y, turn, tip) in enumerate(COURT):
+            if name:
+                out.append(statue(k, name, x, y, turn, fine))
+            else:                                                       # the statue was missing when the house was dug out; its plinth was there
+                v, f, t = oblong([(0, -.004), (.002, .004), (.002, .044), (-.004, .050)], .125, .115, .006)
+                out.append(mesh('plinth', v + [x, y, H], [f, t], MARBLE[0], 32.))
+            if tip:
+                v, f = spout(x, y, turn, tip)
+                out.append(big('pipe', v, f, STUCCO['lead']))
     elif which == 'columns':
         for x, y in COLUMNS:
             for n, (v, f) in column.parts(2. if fine else .8).items():
                 a = COLUMNS.index((x, y)) * .13                       # not the same side of the same drum twice
                 out.append(big('column-' + n, v + [x, y, .02], f, STUCCO[n]))
     elif which == 'ground':
-        for v, f, t in trough():
+        for v, f, t in (moved(p, *TROUGH, turn=True) for p in trough()):
             out.append(mesh('trough', v, [f, t], MARBLE[1], 32.))
         e = .004
         out.append(big('floor', *strip([(-22.385, e), (-20.8, e), (-19.25 - e, e)]), STUCCO['floor']))
@@ -325,7 +381,8 @@ def build(which, fine):
 
 
 STUCCO = {}
-GROUPS = ['boys', 'columns', 'ground', 'wall']
+GROUPS = ['boys', 'columns', 'ground', 'wall', 'statues', 'posts']
+SHARP = ['boys', 'columns', 'statues']                       # finer than the shape that travels: its light is carried over
 
 
 def unwrap(o, how):
@@ -337,8 +394,19 @@ def unwrap(o, how):
     for q in bpy.data.objects:
         q.select_set(q is o)
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.uv.smart_project(angle_limit=math.radians(how), island_margin=.0012, area_weight=.3)
-    bpy.ops.object.mode_set(mode='OBJECT')
+    if 'statues' in o.name:         # folds and curls: Blender cuts them into thousands of scraps, xatlas follows them and gets twice as much out of the picture
+        bpy.ops.mesh.quads_convert_to_tris(); bpy.ops.object.mode_set(mode='OBJECT')
+        import xatlas
+        co, vi = np.empty(len(o.data.vertices) * 3, np.float32), np.empty(len(o.data.loops), np.int32)
+        o.data.vertices.foreach_get('co', co); o.data.loops.foreach_get('vertex_index', vi)
+        a, p = xatlas.Atlas(), xatlas.PackOptions()
+        p.padding, p.resolution, p.bilinear = 3, 2048, True
+        a.add_mesh(co.reshape(-1, 3), vi.reshape(-1, 3).astype(np.uint32)); a.generate(xatlas.ChartOptions(), p)
+        _, ix, uv = a[0]
+        o.data.uv_layers['film'].data.foreach_set('uv', (uv[ix.reshape(-1)] * [a.width, a.height] / max(a.width, a.height)).astype(np.float32).ravel())
+    else:
+        bpy.ops.uv.smart_project(angle_limit=math.radians(how), island_margin=.0012, area_weight=.3)
+        bpy.ops.object.mode_set(mode='OBJECT')
     if 'column' in o.name:          # the shafts are rolled out in one piece
         m = o.data
         n = len(m.loops)
@@ -374,7 +442,7 @@ def scene(only=None):
     S.render.engine = 'CYCLES'; y = S.cycles
     y.device = 'CPU'; y.max_bounces = 6; y.diffuse_bounces = 4; y.glossy_bounces = 2; y.transparent_max_bounces = 12; y.sample_clamp_indirect = 6; y.use_adaptive_sampling = False
     y.caustics_reflective = y.caustics_refractive = False
-    MARBLE[:] = [stuff.marble('luna'), stuff.marble('trough', .79)]
+    MARBLE[:] = [stuff.marble('luna'), stuff.marble('trough', .79), stuff.bronze()]
     white = (.735, .69, .60)
     STUCCO.update(stucco=stuff.stucco('stucco', white), base=stuff.stucco('base', (.68, .63, .54), low=.45), leaves=stuff.stucco('leaves', (.76, .72, .64)), volutes=stuff.stucco('volutes', (.76, .72, .64)),
                   relief=stuff.stucco('relief', (.62, .36, .26), .55), red=stuff.stucco('red', (.36, .060, .040), .45), blue=stuff.stucco('blue', (.045, .105, .245), .40),
@@ -384,7 +452,7 @@ def scene(only=None):
     light()
     G = {}
     for g in GROUPS:
-        G[g] = join(g + '-fine', build(g, True)) if g in ('boys', 'columns') else join(g, build(g, True))
+        G[g] = join(g + '-fine', build(g, True)) if g in SHARP else join(g, build(g, True))
     say('scene ready')
     return G
 
@@ -414,11 +482,11 @@ if __name__ == '__main__':
     for g in GROUPS:           # the shape that travels, with its places on the picture
         if DO[0] == 'bake' and g != DO[1]:
             continue
-        if g in ('boys', 'columns'):
+        if g in SHARP:
             o = join(g, build(g, False))
         else:
             o = G[g]
-        unwrap(o, 60 if g == 'boys' else 66)
+        unwrap(o, 60 if g in ('boys', 'statues') else 66)
         m = o.data; m.calc_loop_triangles()
         n = len(m.loops)
         vi = np.empty(n, np.int32); m.loops.foreach_get('vertex_index', vi)
@@ -437,9 +505,9 @@ if __name__ == '__main__':
         B = S.render.bake
         B.margin = 10; B.margin_type = 'EXTEND'
         B.use_pass_direct = B.use_pass_indirect = B.use_pass_diffuse = B.use_pass_emit = True
-        B.use_pass_glossy = B.use_pass_transmission = False
-        hi = g in ('boys', 'columns')
-        B.use_selected_to_active = hi; B.cage_extrusion = .006 if g == 'boys' else .010; B.max_ray_distance = .02 if g == 'boys' else .03
+        B.use_pass_glossy = g == 'statues'; B.use_pass_transmission = False        # a little shine for the bronze
+        hi = g in SHARP
+        B.use_selected_to_active = hi; B.cage_extrusion = .006 if g != 'columns' else .010; B.max_ray_distance = .02 if g != 'columns' else .03
         for q in bpy.data.objects:
             q.select_set(q is o or (hi and q is G[g]))
         bpy.context.view_layer.objects.active = o

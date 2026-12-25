@@ -5,7 +5,7 @@
     python3.13 tools/places/vettii/people.py [name ...]  # writes people.glb, people-colour.webp, people-form.webp
 
 At home and at work Romans wore a belted tunic: to the knee for men, to the ankle for women, who laid a cloak over the head
-outdoors. Men of these years went shaven, with short hair. The colours are ours, taken from the clothes painted on the walls of
+outdoors and wore their hair in a knot. Men of these years went shaven, with short hair. The colours are ours, taken from the clothes painted on the walls of
 the house. No toga is shown, because we could not drape one well. Everyone here is an illustration and nobody's portrait.
 """
 import importlib.util
@@ -25,8 +25,8 @@ LINEN, WINE, SEA, GREEN, OCHRE = (232, 224, 204), (122, 42, 52), (92, 128, 146),
 READ = {'L': ((.03, .11, -.26), (.30, .055, 1.10)), 'R': ((.03, -.12, -.25), (.27, -.075, 1.16))}
 T.PEOPLE = {
     'host': dict(MAN, age=.45, length=.33, weave='stripe', cloth=(LINEN, WINE, WINE), trim=(214, 200, 170), belt=(110, 72, 44), arms=T.FOLDED, grip={'L': .25, 'R': .45}, palm={'L': (0, .3, 1), 'R': (0, -.3, 1)}, tall=1.68, seed=5, face={'nose/nose-hump-incr': .6, 'head/head-square': .4}),
-    'matron': dict(WOMAN, age=.3, dress='long', cloth=(SEA, (226, 214, 184), WINE), trim=(214, 176, 96), belt=(150, 58, 48), mantle=(176, 72, 58), edge=(222, 184, 100), arms=T.HOLD, grip={'L': .3, 'R': .3}, palm=T.UPTURNED, tall=1.57, seed=12),
-    'maid': dict(WOMAN, age=.1, dress='long', cloth=(OCHRE, (236, 220, 170), WINE), trim=(166, 96, 52), belt=(110, 72, 50), mantle=(226, 216, 190), edge=(166, 96, 52), arms=T.HOLD, grip={'L': .5, 'R': .5}, palm={'L': (0, 0, 1), 'R': (0, 0, 1)}, carry='jug', tall=1.55, seed=14, skin='skin_young_caucasian_female2.jpg'),
+    'matron': dict(WOMAN, age=.3, dress='long', cloth=(SEA, (226, 214, 184), WINE), trim=(214, 176, 96), belt=(150, 58, 48), bun=True, mantle=(176, 72, 58), mantle_long=.90, edge=(222, 184, 100), arms=T.HOLD, grip={'L': .3, 'R': .3}, palm=T.UPTURNED, tall=1.57, seed=12),
+    'maid': dict(WOMAN, age=.1, dress='long', cloth=(OCHRE, (236, 220, 170), WINE), trim=(166, 96, 52), belt=(110, 72, 50), bun=True, fillet=(166, 96, 52), arms=T.HOLD, grip={'L': .5, 'R': .5}, palm={'L': (0, 0, 1), 'R': (0, 0, 1)}, carry='jug', tall=1.55, seed=14, skin='skin_young_caucasian_female2.jpg'),
     'secretary': dict(MAN, age=.1, length=.34, cloth=(GREEN, (222, 206, 160), (222, 206, 160)), trim=(222, 206, 160), belt=(92, 60, 40), arms=READ, grip={'L': .35, 'R': .6}, palm={'L': (0, 1, .35), 'R': (.2, 0, 1)}, carry='tablet', nod=.22, tall=1.66, seed=7, face={'head/head-oval': .6}),
     'porter': dict(MAN, age=.2, length=.38, cloth=((186, 160, 120), (120, 80, 50), (120, 80, 50)), trim=(136, 100, 66), belt=(110, 74, 46), arms={'L': T.DOWN['L'], 'R': ((.08, -.25, -.06), (.17, -.25, 1.52))}, grip={'L': .35, 'R': .35}, palm={'L': (1, 0, .1), 'R': (0, -1, .35)}, carry='jar', step=.07, tall=1.67, seed=6, tan=(.76, .65, .56), face={'head/head-round': .4}),
     'cook': dict(MAN, age=.6, length=.36, cloth=((160, 78, 56), (214, 176, 120), (214, 176, 120)), trim=(214, 176, 120), belt=(226, 214, 184), arms=T.HOLD, grip={'L': .35, 'R': .35}, palm=T.UPTURNED, carry='bowl', hair=GREY, fillet=(222, 210, 180), skin='skin_old_caucasian_male.jpg', tall=1.63, seed=9, tan=(.80, .68, .58)),

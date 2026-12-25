@@ -9,18 +9,19 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..', '..')
 OUT = os.path.join(ROOT, 'public', 'places', 'vettii')
-GROUPS = ['boys', 'columns', 'ground', 'wall']
+GROUPS = ['boys', 'columns', 'ground', 'wall', 'statues', 'posts']
 # which card opens on a tap, by group and surface
-ELEMENT = {'boys': lambda m: 'statuettes', 'columns': lambda m: 'colonnade', 'wall': lambda m: 'peristyle-paintings',
+ELEMENT = {'boys': lambda m: 'statuettes', 'statues': lambda m: 'statuettes', 'posts': lambda m: 'garden-marbles' if m == 'trough' else 'statuettes', 'columns': lambda m: 'colonnade', 'wall': lambda m: 'peristyle-paintings',
            'ground': lambda m: 'garden-marbles' if m == 'trough' else 'garden' if m == 'soil' else 'colonnade'}
 LEN = .55
 # our choice: white pieces in full sun stand a little darker, or the walk's exposure would wash out their stains and folds
-GAIN = {'boys': .74, 'columns': .72, 'garden-marbles': .76}
+GAIN = {'boys': .74, 'columns': .72, 'statues': .74, 'posts': .74, 'garden-marbles': .76}
+DULL = {'statues': ('bronze', .5)}          # and wiped bronze would look like sand
 
 
 # on the capitals, light below this is a ray that met the back of a thin leaf, not shade: open air reaches every part of them
@@ -71,6 +72,15 @@ def main(work):
             print('no light yet for', g)
             continue
         a = fill(np.load(raw).astype(np.float32), MISSED.get(g, 0))
+        d = np.load(os.path.join(work, f'low-{g}.npz'))
+        names = [str(n).split('.')[0] for n in d['names']]
+        if g in DULL:
+            what, much = DULL[g]
+            n, mask = a.shape[0], Image.new('L', a.shape[:2])
+            draw = ImageDraw.Draw(mask)
+            for t in d['uv'][d['t'][d['m'] == names.index(what)]]:
+                draw.polygon([(float(u) * n, (1 - float(v)) * n) for u, v in t], fill=1, outline=1, width=3)
+            a = np.where(np.asarray(mask)[..., None] > 0, a * much, a)
         top = float(np.percentile(a.max(2), 99.8))
         q = np.clip(a / top, 0, 1)
         q = np.where(q <= .0031308, q * 12.92, 1.055 * q ** (1 / 2.4) - .055)
@@ -79,8 +89,6 @@ def main(work):
             f = os.path.join(to, f'corner-{g}.webp')
             (im if size == im.width else im.resize((size, size), Image.LANCZOS)).save(f, quality=quality, method=6)
             print(f'corner-{g}.webp', size, os.path.getsize(f) // 1000, 'KB, brightest', round(top, 2))
-        d = np.load(os.path.join(work, f'low-{g}.npz'))
-        names = [str(n).split('.')[0] for n in d['names']]
         own = np.array([ELEMENT[g](n) for n in names])[d['m']]
         for e in sorted(set(own)):
             t = d['t'][own == e].reshape(-1)

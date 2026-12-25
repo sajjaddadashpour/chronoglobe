@@ -194,6 +194,18 @@ def fresco(im, uv='UVMap'):
     return N.finish(c, .52, h, .0035, 1., .34)
 
 
+def bronze(name='bronze'):
+    """Bronze that is wiped now and then: brown and dull, bright on the heights, green in the folds and under the drip of the jet."""
+    N = Stuff(name)
+    P = N.start()
+    c = N.mix(N.ramp(N.noise(P, 7., 6, .6, .5), .34, .68), (.105, .062, .030), (.190, .112, .050))
+    c = N.mix(N.part(N.ramp(N.geo.outputs['Pointiness'], .515, .60), .75), c, (.46, .285, .115))
+    c = N.mix(N.part(N.hollow(.020, .30, .92), .70), c, (.060, .085, .062))
+    c = N.mix(N.part(N.ramp(N.streaks(18., 1.2), .56, .74), .40), c, (.13, .21, .155))
+    h = N.math('ADD', N.part(N.noise(P, 120., 6, .7), .5), N.part(N.noise(P, 520., 4, .7), .2))
+    return N.finish(c, .36, h, .0007, 1., .5)
+
+
 def flat(colour):
     N = Nodes('flat')
     b = N.n('ShaderNodeBsdfDiffuse', {'Color': (*colour, 1)})

@@ -152,23 +152,37 @@ def build(name, who):
     parts.append(dict(v=ev, t=T.tris(ef), uv=np.concatenate([euv[efu][:, [0, 1, 2]], euv[efu][:, [0, 2, 3]]]), img=np.asarray(face_image('eyes_darkbrown.png').convert('RGB')).astype(float), name='eyes'))
     if who.get('mantle'):  # a cloth laid over the head, held at the brow, falling on the shoulders
         mid = T.follow_head(end, B, np.array([[E[0] - .078 * k, 0, E[2] + .018 * k]]))[0]
-        N, M = 57, 40
-        u, h = np.linspace(-1, 1, N), np.linspace(0, .43, M)  # round the head from the back, and from the crown down
+        who = dict({'mantle_long': 0}, **who)
+        tall = who['mantle_long'] or .43
+        N, M = 57, int(tall * 93)
+        u, h = np.linspace(-1, 1, N), np.linspace(0, tall, M)  # round the head from the back, and from the crown down
         U, H = np.meshgrid(u, h, indexing='xy')
         el = np.clip(H / .17, .02, 1.) * np.pi / 2  # over the crown, then straight down
         fall = np.maximum(0, H - .17)
         go = np.interp(H, [0, .07, .17, .30, .62], [np.pi, np.pi * .97, np.pi * .64, np.pi * .60, np.pi * .62]) * U  # open in front, below the brow
         flare = 1 + np.interp(fall, [0, .06, .16, .45], [0, .02, .9, 1.35])  # out over the shoulders
         v = np.stack([mid[0] - np.cos(go) * np.sin(el) * .116 * (1 + (flare - 1) * .55), np.sin(go) * np.sin(el) * .098 * flare, mid[2] + .004 + np.cos(el) * .142 - fall * .92], 2).reshape(-1, 3)
+        if who['mantle_long']:  # a Roman palla: it sits on the crown, leaves the hair over the brow free, and hangs down the back to the hips
+            turn = np.radians(np.interp(H, [0, .17, .34], [30, 24, 0]))
+            q = v.reshape(M, N, 3) - mid
+            v = np.stack([q[..., 0] * np.cos(turn) - q[..., 2] * np.sin(turn) - .012, q[..., 1], q[..., 0] * np.sin(turn) + q[..., 2] * np.cos(turn)], 2).reshape(-1, 3) + mid
         f = np.array([(j * N + i, j * N + i + 1, (j + 1) * N + i + 1, (j + 1) * N + i) for j in range(M - 1) for i in range(N - 1)])
         flat = np.stack([U * .45, H], 2).reshape(-1, 2)
-        pin = [j * N + i for j in range(0, 18) for i in range(N)]
+        pin = [j * N + i for j in range(0, 15 if who['mantle_long'] else 18) for i in range(N)]
         under = np.concatenate([P, out + [0, 0, 0]])
         out2 = cloth('mantle', [under, under], np.concatenate([body]), v, f, pins=pin, frames=45, move=2, bend=.05, mass=.35, stiff=10, friction=8)
-        parts.append(dict(kind='cloth', surf=T.thick(out2, f, flat), sheet=T.thick(out2, f, flat, 0), img=weave(who['mantle'], who['trim'], who['trim'], 'plain'), name='mantle', hem=lambda q: np.maximum(step(.425, .43, np.abs(q[..., 0])), step(.405, .41, q[..., 1])), trim=np.array(who.get('edge', trim), float)))
+        parts.append(dict(kind='cloth', surf=T.thick(out2, f, flat), sheet=T.thick(out2, f, flat, 0), img=weave(who['mantle'], who['trim'], who['trim'], 'plain'), name='mantle', hem=lambda q: np.maximum(step(.425, .43, np.abs(q[..., 0])), step(tall - .025, tall - .02, q[..., 1])), trim=np.array(who.get('edge', trim), float)))
     else:
         cv, ct, _ = T.cap('fillet', E, k)
         parts.append(dict(v=T.follow_head(end, B, cv), t=ct, rgb=np.full((len(cv), 3), who.get('fillet', (226, 214, 188)), float), name='cap'))
+    if who.get('bun'):  # the hair wound into a knot at the back of the head
+        a, z = np.meshgrid(np.linspace(0, 2 * np.pi, 61)[:-1], np.linspace(-1, 1, 25))
+        wind = .0022 * np.sin(a * 2 + z * 26) + .0009 * np.sin(a * 5 + z * 90)
+        rr = np.sqrt(np.maximum(1 - z ** 2, .0004)) * (.034 + wind)
+        kv = np.stack([-z * .024 - .002, np.cos(a) * rr * 1.05, np.sin(a) * rr], 2).reshape(-1, 3)
+        kt = np.array([q for r in range(24) for i in range(60) for q in ((r * 60 + i, (r + 1) * 60 + i, r * 60 + (i + 1) % 60), (r * 60 + (i + 1) % 60, (r + 1) * 60 + i, (r + 1) * 60 + (i + 1) % 60))])
+        kv = T.follow_head(end, B, kv @ np.array([[.94, 0, -.34], [0, 1, 0], [.34, 0, .94]]) + [E[0] - .176 * k, 0, E[2] + .012 * k])
+        parts.append(dict(v=kv, t=kt, rgb=np.array(who['hair'], float) * (.75 + 190 * (wind + .0015).reshape(-1, 1)), name='cap'))
     mid = lambda j: (end.at(j + '.L') + end.at(j + '.R')) / 2
     c = who.get('carry')
     if c == 'jar':  # on the right shoulder, the right hand on its neck

@@ -86,8 +86,8 @@ def spin(q):
     return m
 
 
-def triangles(folder, phase):
-    """Every triangle of a phase in plan axes, and the colour it throws back."""
+def triangles(folder, phase, close=False, without=()):
+    """Every triangle of a phase in plan axes, and the colour it throws back. close: shapes that store their own light in full detail."""
     j, read = glb(f'{folder}/model-{phase}.glb')
     layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/../surfaces/surfaces.json'))['layers']}
     colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
@@ -101,9 +101,12 @@ def triangles(folder, phase):
     def place(p, f, c, t, r, s):
         q = np.einsum('nij,vj->nvi', r, p) * s[:, None] + t[:, None]
         add(q.reshape(-1, 3), (f[None] + (np.arange(len(t)) * len(p))[:, None, None]).reshape(-1), c)
+    exact = {n['name'] for n in j['nodes'] if close and 'TEXCOORD_1' in j['meshes'][n['mesh']]['primitives'][0]['attributes']}
     for n in j['nodes']:
+        if n['name'].removesuffix('|far') in exact and n['name'].endswith('|far'):
+            continue
         e, prim = n['extras'], j['meshes'][n['mesh']]['primitives'][0]
-        if 'near' in e or 'merlon' in n['name'] or 'brazier' in n['name'] or e['element'] == 'people' or e['material'] == 'flame' or j['materials'][prim['material']]['extras'].get('leaf'):
+        if 'near' in e and n['name'] not in exact or 'merlon' in n['name'] or 'brazier' in n['name'] or e['element'] == 'people' or e['material'] == 'flame' or j['materials'][prim['material']]['extras'].get('leaf'):
             continue  # leaves let light through; their shadows are drawn by the viewer
         p, f, c = read(prim['attributes']['POSITION']).astype(np.float32), read(prim['indices']).astype(np.int64).reshape(-1, 3), colour[prim['material']]
         i = n.get('extensions', {}).get('EXT_mesh_gpu_instancing')
@@ -116,7 +119,7 @@ def triangles(folder, phase):
     shapes = {n['name']: n for n in s['nodes']}
     mats = {m['name']: c for m, c in zip(j['materials'], colour)}
     for q in j['scenes'][0]['extras']['props']:
-        if q['element'] == 'people':
+        if q['element'] == 'people' or q['shape'] in without:
             continue
         n = shapes[q['shape'] + '_far']
         prim, a = s['meshes'][n['mesh']]['primitives'][0], np.array(q['at'], np.float32)
@@ -280,6 +283,7 @@ def main(slug, only):
         old = fh.read()
         if only and old:
             old = json.loads(old)
+            out['fine'] = old.get('fine', {})  # fine.py keeps its own note
             for k in ('phases', 'made_from'):
                 out[k] = {p['id']: {**old[k], **out[k]}[p['id']] for p in place['phases'] if p['id'] in {**old[k], **out[k]}}
         fh.seek(0)

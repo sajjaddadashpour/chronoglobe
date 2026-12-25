@@ -15,6 +15,7 @@ To make another one, start with [How to make the next place](#how-to-make-the-ne
 | `public/places/<slug>/walk-<phase>.json` | floors and walls, for walking. Built |
 | `public/places/<slug>/build.json` | what was built from what. Built |
 | `public/places/<slug>/light-<phase>.bin.gz`, `light.json` | the light in every corner: sky, bounce and lamps. Built by `bake.py` |
+| `public/places/<slug>/fine-<phase>.webp` | the same light, stored for every spot on walls, floors and columns. Optional. Built by `fine.py` |
 | `public/places/<slug>/sculptures.glb` | guardians, capitals and other statues, each in a near and a far version. Built by `sculptures.py` |
 | `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
 | `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
@@ -38,6 +39,7 @@ After changing `place.json` or the building code (`build.mjs` packs the models i
     node tools/places/build.mjs persepolis     # Node 18 or later, no packages, no network
     node tools/places/check.mjs persepolis     # walks the guided path with the visitor's own rules
     python3 tools/places/bake.py persepolis complete   # only if a model changed; once for each phase
+    python3 tools/places/fine.py persepolis complete   # after bake.py, for a place whose model.mjs exports `fine`; about 12 minutes
     node tools/places/pack.mjs public/places/persepolis/people.glb   # only after people.py or sculptures.py wrote the file anew
     python3 tools/places/phones.py surfaces persepolis   # only if a .webp changed; needs pillow
     python3 -m unittest -v tests/test_places.py
@@ -188,16 +190,31 @@ Where a painted wall survives, use it (see `tools/places/vettii/photos.py`, whic
 5. In `walls.mjs`, `by` names the panels of one wall from left to right (`~` mirrors, `*1.4` widens). Lay the framed picture
    again on top from a closer photograph. Then credit everybody: in `sources`, on the cards, and in `photos/CREDITS.md`.
 
+### Light stored for every spot
+
+`bake.py` stores light on a grid of points two metres apart. That is too coarse for corners and doorways. A place can ask for more:
+its `model.mjs` exports `fine(phase)`, which answers, for each element and material, how many metres one stored point may cover
+(0: the grid is enough). `build.mjs` then lays those surfaces out flat (`spread.mjs`), and `fine.py` looks out from every spot and
+stores what light arrives there. No graphics card and no Blender are needed. Rooms with small windows come out
+streaky with the usual 64 rays: use `FINE_RAYS=512 FINE_QUALITY=99` before the command for the version that is published. The direct sun is not stored: the viewer draws it, so
+its edge stays sharp and people throw shadows. The picture loads after the model, so nobody waits for it, and a far copy of a shape
+falls back to the grid, which was worked out from the same sun and sky and so matches. The next section is the other
+method, for what is looked at from close by.
+
+A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
+joints of large blocks of that height, in metres.
+
 ### Film light for a corner
 
 Where visitors stand close, plain surfaces and the grid of light are not enough. A corner can carry finished light, computed by
-Blender (Cycles) from finely shaped pieces. In the House of the Vettii that is one bay of the colonnade, about 78 CE.
+Blender (Cycles) from finely shaped pieces. In the House of the Vettii that is one bay of the
+colonnade, and every statuette, post and trough round the garden, about 78 CE.
 
-- `tools/places/vettii/film/boy.py` and `column.py` shape the pieces; `stuff.py` holds the surfaces, written as formulas; `corner.py`
+- `tools/places/vettii/film/boy.py`, `statues.py` and `column.py` shape the pieces; `stuff.py` holds the surfaces, written as formulas; `corner.py`
   puts them in the built house, under the same sun and sky as the walk, and computes one picture for each group; `pack.py` writes
   `corner.glb`, `corner-*.webp` and `corner.json`. Run them in that order, each with one work folder outside the repository:
-  `python3 boy.py W`, `python3 corner.py W bake columns 2048 16` (then `boys`, `ground`, `wall`), `python3 pack.py W`.
-  It needs `pip install bpy`, and no graphics card: a group takes about ten minutes on four cores.
+  `python3 boy.py W`, `python3 statues.py W`, `python3 corner.py W bake columns 2048 16` (then `boys`, `ground`, `wall`, `statues`,
+  `posts`), `python3 pack.py W`. It needs `pip install bpy xatlas`, and no graphics card: a group takes about ten minutes on four cores.
 - The pictures hold the light that leaves the surface, not a finished photograph. The walk adds its own exposure and tone, so the
   corner fits the rooms round it at any brightness.
 - `site.json`, `view.film`, names the corner for a phase. It loads after the rest and then takes the place of the plain pieces
@@ -230,14 +247,14 @@ nearly every room, height, painting and statue, and the house still stands. Use 
 
 | Question | What to aim for | House of the Vettii |
 |---|---|---|
-| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 20 sources, 94 written assumptions |
+| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 20 sources, 97 written assumptions |
 | Is it the right size? | rooms within half a metre of the best plan | rooms are read from the city map and set square, which moves a wall by up to half a metre |
 | How much is known, not guessed? | say it in numbers | 24 of 40 parts survive or were dug out, 4 are reconstructed, 1 is argued over, 11 are illustration |
-| Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the rooms with the real walls stand beside it; people close by do not |
+| Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the rooms with the real walls and the garden court stand beside it; people close by do not |
 | Is there life? | people, plants, water, sound, a language | all five; the Latin is a computer voice |
 | Can one touch the real thing? | two or more museum pieces, and one text in the original | three pieces, two texts |
 | Can a child follow it? | a guided path of ten stops or fewer for the main date, in short sentences, read aloud slowly | ten stops, each about 20 seconds |
-| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 17.4 MB, on a phone 7.2 MB |
+| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 18.5 MB, on a phone 8.0 MB |
 | Does it run well on a phone? | 30 pictures a second on a real phone | **not measured yet** |
 | Has someone who knows looked at it? | one specialist per place | **not yet** |
 
@@ -248,12 +265,13 @@ area, the garden court of the Vettii, and answered it part by part.
 |---|---|---|
 | Plan, columns, basins, tables, statue places | ready | each piece now stands where Mau's list puts it (1896, pp. 36 to 41) |
 | Water | ready | thin threads from pipes of known width; the height of the jets is ours |
-| Planting | good, labelled as imagined | nobody knows which plants stood in which bed |
-| People | good at a few metres, not close by | faces and hands are simple, and clothes do not swing |
+| Planting | good, labelled as imagined | shoots with single, veined leaves, drawn by rule; nobody knows which plants stood in which bed |
+| People | good at a few metres, not close by | faces and hands are simple, and clothes do not swing. The lady's cloak and the maid's knot of hair replaced two hoods |
 | Spoken guide | ready after one person has listened to it | checked by machine only |
 | Walls of the colonnade | ready after a specialist has looked | photographs of the real panels; one design repeats, and the plants below are ours |
 | The west bay, with the two boys, a trough and two columns | ready after a specialist has looked | finely shaped, with film light; posts, troughs and the pose of the boys follow a photograph of about 1896. The real boys are nude; ours wear a tunic |
-| The other statuettes | **not ready** | shaped after a text, and plain beside the new corner |
+| The other seven statuettes, all posts and troughs | ready after a specialist has looked | shaped after Mau's words, one by one, with film light like the west bay. Faces, folds and the stumps behind them are ours |
+| Round basins, tables, double busts | good | right size and place, simple shapes, plain light |
 | Speed on an ordinary computer and phone | **not measured** | we only have a machine without a graphics card |
 
 What this place taught us:
@@ -269,6 +287,10 @@ What this place taught us:
   Hero and Ariadne on each other's walls, and Cyparissus on the wrong one.
 - **Read the list again before calling a room finished.** The first version had the right statues at the wrong columns and six-armed
   fountains that never existed. The positions were in the report all along.
+- **Ten good pieces beside one very good piece look bad.** When one corner had film light, everything round it looked unfinished at once. Raise
+  a whole view together, and give the plain pieces the colour of the finished ones.
+- **Let nothing cut a leaf.** Our leaves looked like torn paper, because the pattern on each card changed at an invisible line in the
+  room. One number for each card, a stem, a midrib and a tilt for each leaf cured it, at no cost in file size.
 - **Movement does more than detail.** A lady walking past, a gardener who bends and a thread of falling water changed the court
   more than any new surface.
 - **Beside a real wall, our own painting looks like a poster.** What we still paint ourselves is made quieter and stained
