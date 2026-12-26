@@ -62,7 +62,7 @@ stores what light arrives there. No graphics card and no Blender are needed. The
 its edge stays sharp and people throw shadows. The picture loads after the model, so nobody waits for it, and a far copy of a shape
 falls back to the grid, which was worked out from the same sun and sky and so matches. Where a near copy hands over
 to its simple twin, the stored light fades out first and the two then share the picture's points for a stretch, so nothing jumps. For
-rooms lit by small windows, `FINE_RAYS=512` takes away streaks and gives fires soft shadows; it takes about eight times as long. `docs/film-light.md` is the other method,
+rooms lit by small windows, more rays (`spots` in `site.json`, such as 512) take away streaks and give fires soft shadows; the work takes about eight times as long. `docs/film-light.md` is the other method,
 for a few showpieces that are looked at from close by.
 
 Showpieces, such as the man-headed bulls of the gate, are sculpted in Blender and come as a light shape with two pictures: the
@@ -72,6 +72,12 @@ They are bare stone only: where a part is painted (its material is not under `ba
 while the visitor has colour switched on. The source folders for the gate's bulls are kept with the project
 (`persepolis-bulls-surface.zip`, `persepolis-west-bulls-surface.zip`), because they are too large for the repository; `pieces.py` takes one
 folder at a time and leaves the other pieces alone.
+
+A piece can also stand many times, like the column capitals: give `copies` (the name of one of our shapes) in place of `at`. One model
+in two sizes and one set of pictures then serve every copy, near and far, and the place's own light grid lights them. Such a piece
+can be painted: `paint` names a file beside `pieces.json` whose rules colour the shape by place (`capitals.py`), and the visitor can
+still switch to bare stone. `thin.mjs` takes away triangles whose detail is in the pictures anyway, but never moves the surface more
+than 4 cm. The sources are kept with the project (`persepolis-capital-bull.zip`, `-man.zip` and `-lion.zip`, each in two parts).
 
 A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
 joints of large blocks of that height, in metres.
