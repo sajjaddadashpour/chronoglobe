@@ -211,7 +211,7 @@ the exact position. Where buildings stand is labelled once for the whole place, 
   illustration: shuffled syllables of the inscriptions, with no meaning.
 - Wall heights, the high windows and most colours are estimates. Each is listed under `assumed`.
 
-A place may ask `fine.py` for more in the `light` part of its `site.json`: `"spots": {"rays": 512, "quality": [99, 97]}`. Rooms lit
+A place may ask `fine.py` for more in the `light` part of its `site.json`: `"spots": {"rays": 512, "quality": [100, 100]}`. Quality 100 packs the light without loss; below that, dim walls show faint coloured patches, because the viewer brightens them. Rooms lit
 only by small windows come out streaky at the usual 64 rays. Above 64, each fire also gets a width, so its shadows are soft.
 `FINE_WORKERS` (4) sets how many jobs run side by side. In the same part, `fine` is the number of rays `bake.py` sends from points
 indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 for a lamp).
