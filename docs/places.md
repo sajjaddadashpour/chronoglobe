@@ -46,7 +46,7 @@ After changing `place.json` or the building code (`build.mjs` packs the models i
     python3 -m unittest -v tests/test_places.py
 
 The baking, texture, sculpture and relief tools need numpy, and some of them pillow, scipy, trimesh or
-embreex. The head of each file says which. `people.py` needs Python 3.13 and Blender's own module (`bpy`).
+embreex. The head of each file says which. `people.py` needs Python 3.13 and Blender's own module (`bpy`). How to make people who hold up close by: [people.md](people.md).
 At Persepolis no published plate or photograph of the site is copied: sculptures and reliefs are drawn by code from
 measurements and descriptions. The carved wall of Angkor Wat is different, see below.
 

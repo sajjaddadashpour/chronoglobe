@@ -163,7 +163,6 @@ class Models(unittest.TestCase):
                 self.assertLess(full, 19e6, ph['id'])
                 self.assertLess(large.get(fine, 0), 2e6, ph['id'])  # the light for every spot follows once the visitor is inside
                 self.assertLess(phone, 11e6, ph['id'])
-                self.assertLess(large.get(fine, 0), 2e6, ph['id'])  # the light for every spot follows once the visitor is inside
                 if ph['id'] == 'complete':
                     print(f'{s}: {full / 1e6:.1f} MB, on a phone {phone / 1e6:.1f} MB')
             self.assertLess(sum(n for f, n in large.items() if f.endswith('.mp3')), 1.5e6)

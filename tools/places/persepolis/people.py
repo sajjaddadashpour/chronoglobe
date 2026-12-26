@@ -4,9 +4,9 @@
     python3.13 -m pip install bpy numpy pillow scipy        # Blender as a Python module
     python3.13 tools/places/persepolis/people.py [name ...]  # writes people.glb, people-colour.webp, people-form.webp
 
-Dress, hair, beards, headgear and what is
-carried follow the carvings of the Apadana stairs and the glazed guards of Susa. The robe is cut as a wide cloth with
-a hole for the head, open sleeves and a belt, which is how it is usually explained. Faces are nobody's portrait.
+Dress, hair, beards, headgear and what is carried follow the carvings of the Apadana stairs, as Schmidt describes them
+(Persepolis I, pp. 83-90 and 111), and the glazed guards of Susa. The robe is one wide cloth with a slit for the head and a
+belt, as Herzfeld explained it. Faces are nobody's portrait.
 """
 import os
 import sys
@@ -21,6 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 from body import Body, face_image, frame, turn  # noqa: E402
 from drape import fall, thing, wipe  # noqa: E402
+import dress as D  # noqa: E402
+import hair as H  # noqa: E402
 from sculpt import write  # noqa: E402
 
 OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'persepolis')
@@ -316,6 +318,112 @@ def head_parts(b, P, who):
     return (hv, ht, huv, hairy, col), (E, k)
 
 
+def groomed(b, P, who):
+    """Head of a man of the court: hair and beard in real curls, laid as on the carvings. Snail curls stand over the brow and in
+    a bunch at the nape; the beard is curled down from the ears. who['groom']: `tip` length of the beard below the chin, `wavy`
+    whether its end falls in waves (dignitaries) or is curled to the tip (guards), `size` of a curl, `bare` hair without beard.
+    Returns as head_parts(), and the smooth shape under the curls."""
+    g = dict(dict(tip=.03, wavy=False, size=.0070, bunch=1., top=.010, bare=False, thin=0.), **who['groom'])
+    rng = np.random.default_rng(who['seed'])
+    f, fuv, v0, k = b.faces, b.fuv, b.v, who['tall'] / 1.7356
+    E = (b.head[b.names.index('eye.L')] + b.head[b.names.index('eye.R')]) / 2
+    keep = (v0[f, 2].min(1) > E[2] - .30 * k) & (np.abs(v0[f, 1]).max(1) < .17) & (f < 13380).all(1)
+    hv, ht, huv = refine(P, f[keep], b.uv[fuv[keep]], 3)
+    rv, _, _ = refine(v0, f[keep], b.uv[fuv[keep]], 3)
+    turned = b.world()[0][b.names.index('head')]
+    q = (rv - E) / k
+    x, y, zz = q[:, 0], np.abs(q[:, 1]), q[:, 2]
+    N = normals(hv, ht)
+    fine, soft = smooth_noise(q, 170, 5), smooth_noise(q, 28, who['seed'])
+    # where hair grows
+    line = .056 - .010 * step(.030, .055, y) - np.maximum(0, .024 - x) * 1.45 + g['thin'] * np.exp(-((y - .032) / .014) ** 2)
+    line = np.maximum(line, -.004 + .02 * (x > -.03))
+    back = step(-.052, -.070, x)
+    hair = step(-.004, .004, zz - (line * (1 - back) - .098 * back) + .0010 * fine)
+    ear = np.exp(-(((x + .073) / .026) ** 2 + ((zz + .016) / .035) ** 2) ** 3) * step(.058, .066, y)
+    hair = hair * (1 - ear)
+    cheek = -.034 - .030 * step(-.058, .010, x) + .0016 * soft  # from the ear down to the corner of the mouth
+    lips = np.exp(-(((zz + .0635) / .0100) ** 4 + (y / .0250) ** 4)) * step(-.005, .005, x)
+    beard = step(.005, -.006, zz - cheek) * step(-.150, -.125, zz + .10 * np.maximum(0, .0 - x)) * step(-.082, -.070, x) * (1 - lips) * (1 - ear)
+    lip = np.exp(-(((zz + .0515 + .12 * np.maximum(0, y - .012)) / .0052) ** 4 + (np.maximum(0, y - .020) / .010) ** 4)) * step(.004, .014, x) * (1 - .8 * lips) * step(-.42, -.18, (N @ turned)[:, 2])  # not under the nose
+    if g['bare']:
+        beard, lip = 0 * beard, 0 * lip
+    crown = hair * step(.045, .075, zz)  # what a cap covers, or lies in long strands under a fillet
+    # the smooth shape: hair stands off the head, bunched at the nape; the beard hangs from the jaw
+    nape = np.exp(-(np.abs(zz + .052) / .046) ** 3.) * back * g['bunch']
+    out = N * (hair * (g['top'] * (1 - .55 * crown)) + beard * (.0045 + .3 * g['size']))[:, None]
+    away = np.stack([x + .045, .85 * q[:, 1], 0 * x - .012], 1)
+    away /= np.linalg.norm(away, axis=1, keepdims=True)
+    out = out + (away * (hair * nape * .036)[:, None]) @ turned.T
+    low = step(-.076, -.112, zz) * step(-.050, .004, x)
+    hang = beard * low * g['tip'] * (1 - .55 * step(.030, .070, y) ** 1.5)
+    out = out + np.stack([hang * .16, 0 * hang, -hang], 1)
+    ev = hv + out * k
+    en = normals(ev, ht)
+    # the locks
+    H_, dark = [], np.array(who['hair'], float) * 1.75  # black hair is painted lighter than it is, or its curls would not show
+    grey = who.get('grey', 0.)
+    down = np.array([0, 0, -1.])
+
+    def curls(mask, size, gap=1.32):
+        at = np.flatnonzero(mask)
+        s = size * (1 + .16 * smooth_noise(q[at], 14, 7))
+        i = at[H.spread(ev[at], s * gap * k, rng)]
+        z = size * (1 + .16 * smooth_noise(q[i], 14, 7)) * rng.uniform(.88, 1.14, len(i)) * k
+        H_.append(H.snails(ev[i], en[i], np.tile(down, (len(i), 1)), z, rng))
+    under = who['hat'] != 'fillet'
+    low_ = hair > .75
+    curls(low_ & (zz < (.056 if not under else .050) + .012 * (x > .0)) & ((x > -.05) | (zz > -.09)), g['size'])
+    if not under:  # combed from the crown down to the fillet
+        i = np.flatnonzero(low_ & (zz > .050))
+        i = i[H.spread(ev[i], .0052 * k, rng)]
+        top = P_at(b, E + np.array([-.105, 0, .14]) * k)
+        H_.append(H.strands(ev[i], lambda p: p - top, ev, en, .038 * k, .0030 * k, rng, wave=.0011, waves=1.4))
+    if not g['bare']:
+        tip = beard * low > .55
+        b_ = beard > .6
+        fringe = g['wavy'] & (ev[:, 2] < ev[b_, 2].min() + .55 * g['tip'] * k)
+        curls(b_ & ~fringe, g['size'] * .80, 1.28)
+        if g['wavy']:
+            i = np.flatnonzero(b_ & (ev[:, 2] < ev[b_, 2].min() + .72 * g['tip'] * k) & tip)
+            i = i[H.spread(ev[i], .0050 * k, rng)]
+            H_.append(H.strands(ev[i], lambda p: np.tile(down + np.array([.05, 0, 0]), (len(p), 1)), ev, en, .034 * k, .0032 * k, rng, wave=.0024, waves=1.8, lift=.0022))
+        i = np.flatnonzero((lip > .5) & (y > .0015))
+        i = i[H.spread(ev[i], .0024 * k, rng)]
+        side = np.sign(q[i, 1])[:, None]
+        H_.append(H.strands(ev[i], lambda p: (side * np.array([[0, 1., 0]]) + np.array([[-.1, 0, -.52]])) @ turned.T, ev, en, .017 * k, .0014 * k, rng, wave=.0004, lift=.0016))
+    # eyebrows: short hairs that lie outward
+    arch = .0150 + .0070 * np.sin(np.clip((y - .008) / .046, 0, 1) * np.pi) - .10 * np.maximum(0, y - .036)
+    heavy = who.get('brow', 1.)
+    brow = np.exp(-((zz - arch) / (.0036 * heavy)) ** 2) * step(.007, .013, y) * step(.054, .046, y) * step(-.02, .0, x)
+    i = np.flatnonzero(brow > .55)
+    i = i[H.spread(ev[i], .0017 * k, rng)]
+    side = np.sign(q[i, 1])[:, None]
+    H_.append(H.strands(ev[i], lambda p: (side * np.array([[0, 1., 0]]) + np.array([[-.25, 0, .22]])) @ turned.T, ev, en, .0085 * k, .00055 * k, rng, lift=.0006, steps=7))
+    # skin and locks together
+    root = np.maximum(np.maximum(hair, beard * .96), np.maximum(lip * .75, brow * .45))
+    V, T, S, n = [ev], [ht], [], len(ev)
+    for v, t, s in H_:
+        V.append(v)
+        T.append(t + n)
+        S.append(s)
+        n += len(v)
+    S = np.concatenate(S)
+    V = np.concatenate(V)
+    tone = np.tile(dark, (len(S), 1)) * S[:, None]
+    if grey:  # grey comes first at the temples and in the beard
+        w = np.clip(grey + .30 * smooth_noise(V[len(ev):], 30, 9), 0, 1)[:, None]
+        tone = tone * (1 - w) + np.array((150, 144, 136.)) * np.clip(S, .35, 1.4)[:, None] * w
+    col = np.concatenate([np.tile(dark * .36, (len(ev), 1)) * (1 - .5 * grey) + 84 * .5 * grey, tone])
+    uv = np.concatenate([huv, np.zeros((sum(len(t) for _, t, _ in H_), 3, 2)) + .5])
+    return (V, np.concatenate(T), uv, np.concatenate([root, np.ones(len(S))]), col), (E, k), (ev, ht, huv)
+
+
+def P_at(b, p):
+    """A point of the first pose, moved with the head."""
+    return follow_head(b, None, np.asarray(p, float)[None])[0]
+
+
 def follow_head(b, B, p):
     """Points given for the first pose of the head, taken along with its movement."""
     R, t = b.world()
@@ -388,6 +496,86 @@ def cap(kind, E, k):
     return v * k + c, tris(f), col
 
 
+def headgear(kind, E, k, hair):
+    """The felt caps of the men with groomed hair, fitted over it. `hair`: its smooth shape, in the first pose of the head.
+    'round': the domed cap of the Median dignitaries, with a ribbon behind. 'hood': the soft cap of the delegations, with flaps
+    over the ears and three knobs on top. Others as in cap()."""
+    if kind not in ('round', 'hood'):
+        v, t, c = cap(kind, E, k)
+        if kind == 'fluted':  # deeper flutes, darker in the grooves
+            p = v - [E[0] - .064 * k, 0, 0]
+            groove = 1 - np.abs(np.sin(np.arctan2(p[:, 1] / .95, p[:, 0] / 1.12) * 14)) ** .6
+            on = (step(E[2] + .036 * k, E[2] + .046 * k, v[:, 2]) * step(E[2] + .143 * k, E[2] + .136 * k, v[:, 2]) * groove)[:, None]
+            v, c = v - p * [1, 1, 0] * .035 * on, c * (.90 - .34 * on)
+        return v, t, c
+    hood = kind == 'hood'
+    q = (hair - np.array([E[0], 0, E[2]])) / k
+    n, m = 200, 90
+    a, h = np.linspace(-np.pi, np.pi, n), np.linspace(0, 1, m)  # columns from the nape round to the nape, rows from the top down
+    A, G = np.meshgrid(a, h, indexing='xy')
+    c = np.array([-.078, 0, 0])
+    if hood:
+        low = .050 - (.176 * step(1.12, 1.62, np.abs(A)) - .020 * step(2.2, 3.0, np.abs(A)))
+    else:
+        low = .044 - .034 * step(1.2, 2.4, np.abs(A)) + .004 * np.cos(A)
+    top = .152 if hood else .176
+    zt = top - .080 * (1 - np.sqrt(np.clip(1 - np.minimum(1, G / .42) ** 2, 0, 1))) - np.maximum(0, G - .30) / .70 * (top - .070 - low) * step(.30, .5, G)
+    zt = np.maximum(zt, low)
+    r = np.minimum(1, G / .42) ** .8
+    v = np.stack([c[0] + np.cos(A) * .112 * r, np.sin(A) * .092 * r, zt], 2)
+    free = int(m * .30)
+    p = D.around(v.reshape(-1, 3), (m, n), free, q, c[:2], gap=.0115 if hood else .0090).reshape(m, n, 3)
+    # felt: soft creases, a turned-up edge
+    wob = .0035 * np.sin(A * 5 + G * 7) * step(.1, .5, G) + .0024 * np.sin(G * 31 + 2.4 * np.sin(A * 2)) * step(.45, .7, G) * step(1.0, 1.6, np.abs(A)) if hood else .0010 * np.sin(A * 4 + 6 * G)
+    edge = .0026 * step(.93, .96, G) * hood
+    p[..., 0] += np.cos(A) * (wob + edge)
+    p[..., 1] += np.sin(A) * (wob + edge)
+    v = p.reshape(-1, 3)
+    i = (np.arange(m - 1)[:, None] * n + np.arange(n - 1)).ravel()
+    outer = np.stack([i, i + n, i + n + 1, i + 1], 1)
+    inner = v - np.stack([np.cos(A) * .004, np.sin(A) * .004, 0 * A + .003], 2).reshape(-1, 3)
+    rim = (m - 1) * n + np.arange(n - 1)
+    f = np.concatenate([outer, outer[:, ::-1] + n * m, np.stack([rim, rim + n * m, rim + n * m + 1, rim + 1], 1)])
+    base = (206, 186, 146) if hood else (176, 140, 92)
+    fz = 1 + .025 * smooth_noise(v, 40, 3) + .03 * smooth_noise(v, 150, 4)
+    col = np.array(base, float) * np.r_[fz, .7 * fz][:, None]
+    V, T, C = [np.concatenate([v, inner])], [tris(f)], [col]
+
+    def add(v, t, c):
+        T.append(np.asarray(t) + sum(len(x) for x in V))
+        V.append(v)
+        C.append(np.tile(np.array(c, float), (len(v), 1)))
+    if hood:
+        for x, y, z in ((.004, -.014, .138), (-.030, .016, .150), (-.068, -.006, .155)):
+            kv, kf = shell([(.0005, -.014), (.017, -.012), (.0165, .000), (.0175, .007), (.012, .014), (.0005, .016)], 10)
+            add(kv + [x, y, z], tris(kf), np.array(base) * .92)
+    else:  # the ribbon, knotted behind and hanging
+        s = np.linspace(0, 1, 24)
+        back = v[np.argmin(np.abs(v[:, 2] - .030) + 10 * np.abs(v[:, 1]) + 9 * np.maximum(0, v[:, 0] + .1))]
+        for y0, lean, long in ((-.006, -.10, .150), (.008, .13, .118)):
+            mid = np.stack([back[0] - .008 - .024 * np.sin(np.pi * np.minimum(1, s * 1.5)) + 0 * s, y0 + lean * s * long + .004 * np.sin(s * 7), back[2] + .010 - s * long], 1)
+            w = np.stack([.3 * np.sin(s * 5), np.ones(24), 0 * s], 1) * .0085
+            g = np.concatenate([mid - w, mid + w, mid + w + [-.0016, 0, 0], mid - w + [-.0016, 0, 0]])
+            j = np.arange(23)
+            add(g, np.concatenate([tris(np.stack([j + 24 * e, j + 1 + 24 * e, j + 1 + 24 * ((e + 1) % 4), j + 24 * ((e + 1) % 4)], 1)) for e in range(4)]), (150, 54, 44))
+        band = np.abs(G.ravel() - .90) < .055
+        C[0][:n * m][band] = (150, 54, 44)
+    return np.concatenate(V) * k + [E[0], 0, E[2]], np.concatenate(T), np.concatenate(C)
+
+
+def ring(c, r, thin, u, w, n=48, twist=0):
+    """A ring of gold wire round c, in the plane of u and w; r: one radius, or two."""
+    a, b = np.linspace(0, 2 * np.pi, n, endpoint=False), np.linspace(0, 2 * np.pi, 10, endpoint=False)
+    u, w, r = np.asarray(u, float), np.asarray(w, float), np.broadcast_to(r, 2)
+    x = np.cross(u, w)
+    A, B = np.meshgrid(a, b, indexing='ij')
+    t = thin * (1 + .22 * np.cos(twist * A + 2 * B) * (twist > 0))
+    v = np.asarray(c) + ((r[0] + t * np.cos(B)) * np.cos(A))[..., None] * u + ((r[1] + t * np.cos(B)) * np.sin(A))[..., None] * w + (t * np.sin(B))[..., None] * x
+    i = np.arange(n * 10)
+    up = i // 10 * 10 + (i + 1) % 10
+    return v.reshape(-1, 3), tris(np.stack([i, (i + 10) % (n * 10), (up + 10) % (n * 10), up], 1))
+
+
 def rod(a, b, ra, rb, n=20):
     a, b = np.array(a, float), np.array(b, float)
     d = (b - a) / np.linalg.norm(b - a)
@@ -417,6 +605,27 @@ def belt(z, w, high, n=140, knot=False):
     return v, tris(np.stack([i, e, e + n, i + n], 1))
 
 
+def skin_of(who):
+    return np.clip(np.asarray(face_image(who['skin']).convert('RGB')).astype(float) * np.array(who.get('tan', (.86, .78, .70))), 0, 255)
+
+
+def head_of(end, B, P, who, skin=None):
+    """Skin, hair, beard and eyes. Returns where the eyes are and the parts."""
+    tall = who.get('tall', 1.70)
+    who, under = dict(who, tall=tall), {}
+    if 'groom' in who:
+        (hv, ht, huv, hairy, col), (E, k), under['under'] = groomed(end, P, who)
+    else:
+        (hv, ht, huv, hairy, col), (E, k) = head_parts(end, P, who)
+    parts = [dict(v=hv, t=ht, uv=huv, img=skin_of(who) if skin is None else skin, over=(hairy, col), name='head', kind=.5, **under)]
+    ev, ef, efu, euv, ref, _ = B.worn('eyes_high-poly')
+    ball = ~((euv[efu][..., 0].mean(1) > .86) & (euv[efu][..., 1].mean(1) < .14))  # not the clear shell in front of the iris
+    ef, efu = ef[ball], efu[ball]
+    ev = end.follow(ev * (tall / (B.raw[np.unique(B.faces), 1].max() - B.low) / .1), ref)
+    parts.append(dict(v=ev, t=tris(ef), uv=np.concatenate([euv[efu][:, [0, 1, 2]], euv[efu][:, [0, 2, 3]]]), img=np.asarray(face_image('eyes_darkbrown.png').convert('RGB')).astype(float), name='eyes', kind=1.))
+    return (E, k), parts
+
+
 # ---------- one person ----------
 def build(name, who):
     """All parts of a person in full detail: list of dicts with v, t and either rgb per point, or uv and an image."""
@@ -442,7 +651,9 @@ def build(name, who):
         np.save(f, r)
         return r
 
-    if dress == 'robe':
+    if 'groom' in who:
+        parts += dressed(name, who, B, pts, cloth, img, trim, K, zb)
+    elif dress == 'robe':
         v, f, sew, pin, flat, n = poncho(K + .065, .72, .56, .37, .78, .655, zb, w)
         out = cloth('top', pts, body, v, f, sew, pins=pin, frames=130, move=60, pull=8, bend=.04, mass=.5, stiff=10, friction=8)[:n]
         parts.append(dict(kind='cloth', surf=thick(out, f, flat), sheet=thick(out, f, flat, 0), img=img, name='top', hem=lambda q: np.maximum(step(.675, .69, np.abs(q[..., 0])), 0), trim=trim))
@@ -476,7 +687,7 @@ def build(name, who):
     z = B.v[:, 2]
     m = (z[body].max(1) < .125) & (body < 13380).all(1)
     sv, st, _ = refine(P, body[m], B.uv[B.fuv[m]], 1)
-    for s in (1, -1):  # no toes: each foot is wrapped by its own hull
+    for s in (1, -1) if 'groom' not in who else ():  # no toes: each foot is wrapped by its own hull
         h = sv[np.sign(sv[:, 1]) == s]
         if len(h):
             hv, hf = hull(h)
@@ -485,26 +696,28 @@ def build(name, who):
             hv[:, 2] = np.maximum(hv[:, 2], .001)
             col = np.array(who['shoe'], float) * (1 - .5 * step(.018, .010, hv[:, 2]))[:, None]
             parts.append(dict(v=hv, t=hf, rgb=col))
-    skin = np.asarray(face_image(who['skin']).convert('RGB')).astype(float)
-    skin = np.clip(skin * np.array(who.get('tan', (.86, .78, .70))), 0, 255)
+    skin = skin_of(who)
     # hands
     z = B.v
     wrist = np.minimum(np.linalg.norm(z - B.head[B.names.index('wrist.L')], axis=1), np.linalg.norm(z - B.head[B.names.index('wrist.R')], axis=1))
     m = (np.abs(z[body, 1]).min(1) > .30) & (wrist[body].max(1) < .27) & (body < 13380).all(1)
     hv, ht, huv = refine(P, body[m], B.uv[B.fuv[m]], 1)
-    parts.append(dict(v=hv, t=ht, uv=huv, img=skin, name='hands'))
-    # head
-    (hv, ht, huv, hairy, col), (E, k) = head_parts(end, P, dict(who, tall=who.get('tall', 1.70)))
-    parts.append(dict(v=hv, t=ht, uv=huv, img=skin, over=(hairy, col), name='head'))
-    for ename, tex in (('eyes_high-poly', 'eyes_darkbrown.png'),):
-        ev, ef, efu, euv, ref, _ = B.worn(ename)
-        ball = ~((euv[efu][..., 0].mean(1) > .86) & (euv[efu][..., 1].mean(1) < .14))  # not the clear shell in front of the iris
-        ef, efu = ef[ball], efu[ball]
-        s = who.get('tall', 1.70) / (B.raw[np.unique(body), 1].max() - B.low) / .1
-        ev = end.follow(ev * s, ref)
-        parts.append(dict(v=ev, t=tris(ef), uv=np.concatenate([euv[efu][:, [0, 1, 2]], euv[efu][:, [0, 2, 3]]]), img=np.asarray(face_image(tex).convert('RGB')).astype(float), name='eyes'))
-    cv, ct, cc = cap(who['hat'], E, k)
-    parts.append(dict(v=follow_head(end, B, cv), t=ct, rgb=cc, name='cap'))
+    parts.append(dict(v=hv, t=ht, uv=huv, img=skin, name='hands', kind=.5))
+    (E, k), heads = head_of(end, B, P, who, skin)
+    parts += heads
+    if 'groom' in who:
+        R, at = (q[B.names.index('head')] for q in end.world())
+        cv, ct, cc = headgear(who['hat'], E, k, (heads[0]['under'][0] - at) @ R)
+        if who.get('gold'):
+            gold = (214, 168, 74)
+            for q in (1, -1):  # ear rings
+                v, t = ring(follow_head(end, B, (np.array([[-.070, q * .0785, -.046]]) * k + E * [1, 0, 1]))[0], .0085, .0014, R @ [1, 0, 0], R @ [0, 0, 1], 28)
+                parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), gold, float)))
+            v, t = ring(end.at('neck01') + [.012, 0, -.006], (.094, .092), .0052, [.93, 0, -.36], [0, 1, 0], 90, 34)
+            parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), gold, float), name='torque'))
+    else:
+        cv, ct, cc = cap(who['hat'], E, k)
+    parts.append(dict(v=follow_head(end, B, cv), t=ct, rgb=cc, name='hood' if who['hat'] == 'hood' else 'cap'))
     # what is carried
     grip = lambda s: (end.at('finger3-2.' + s) + end.at('finger3-3.' + s) + end.at('wrist.' + s) * .6 + end.at('finger2-2.' + s) * .8 + end.at('finger1-3.' + s) * .6) / 4.0
     if who.get('carry') == 'spear':
@@ -542,11 +755,125 @@ def build(name, who):
         g = grip('R')
         v, t = rod((g[0], g[1], .01), (g[0], g[1], 1.36), .012, .013)
         parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), (120, 80, 48), float)))
-    if dress != 'robe':  # the short sword at the right hip
+    if dress != 'robe' and who.get('sword', True):  # the short sword at the right hip
         for a, b, ra, rb, c in (((.05, -w[1] - .045, zb - .02), (.10, -w[1] - .06, zb - .33), .026, .020, (150, 104, 58)), ((.045, -w[1] - .043, zb + .01), (.03, -w[1] - .040, zb + .10), .012, .013, (208, 166, 78)), ((.025, -w[1] - .038, zb + .10), (.022, -w[1] - .038, zb + .125), .024, .020, (208, 166, 78)), ((.10, -w[1] - .06, zb - .33), (.105, -w[1] - .062, zb - .37), .027, .018, (208, 166, 78))):
             v, t = rod(a, b, ra, rb)
             v[:, 1] = v[:, 1].mean() + (v[:, 1] - v[:, 1].mean()) * .55
             parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), c, float)))
+    return parts
+
+
+def dressed(name, who, B, pts, cloth, img, trim, K, zb):
+    """The dress of the court, each garment cut in one piece: the Persian robe with its wide open sleeves, gathered by a cloth
+    belt; or the Median coat with long narrow sleeves, over trousers, with an overcoat hung on the shoulders of dignitaries."""
+    P, body, parts = pts[-1], B.faces, []
+    near = P[np.unique(body)]
+    near = near[(np.abs(near[:, 2] - zb) < .02) & (np.abs(near[:, 1]) < .20)]
+    mid, w = (near[:, 0].max() + near[:, 0].min()) / 2, (np.ptp(near[:, 0]) / 2 + .008, min(near[:, 1].max(), .185) + .008)
+    robe = who['dress'] == 'robe'
+    if robe:
+        cut = dict(half=.50, sleeve=.78, deep=.46, blouse=.050, folds=19, full=2.1, hem=(.205, .225), neck=(.078, .070, .016), d=.0165)
+        z0 = .056
+    else:
+        cut = dict(half=.265, sleeve=.35, deep=.135, blouse=.030, folds=11, full=1.1, hem=(.165, .205), neck=(.074, .066, .014), d=.0145)
+        z0 = K * who.get('length', .37)
+    v, f, sew, pin, flat, n = D.tunic(K + .050, zb, z0, w, **{**cut, 'mid': mid, 'seed': who['seed'], **who.get('cut', {})})
+    out = cloth('robe' if robe else 'coat', pts, body, v, f, sew, pins=pin, frames=150, move=55, wait=30, pull=8, bend=.025, mass=.5, stiff=11, friction=8, selfgap=.003, gap=.006 if robe else .015)[:n]
+    c = out[f].mean(1) - out.mean(0)
+    if (np.cross(out[f[:, 1]] - out[f[:, 0]], out[f[:, 3]] - out[f[:, 0]])[:, :2] * c[:, :2]).sum() < 0:
+        f = f[:, ::-1]
+    if not robe:  # cut out at the armhole, where the narrow sleeve is set in
+        q = np.abs(flat[f].mean(1))
+        f = f[(q[:, 0] < .170 + .05 * step(.06, cut['deep'], q[:, 1])) | (q[:, 1] > cut['deep'] + .010)]
+    end, arm = np.abs(flat[:, 1]).max(), np.abs(flat[:, 0]).max()
+    wide = .042 if robe else .022
+
+    def hem(q):
+        x, y = np.abs(q[..., 0]), np.abs(q[..., 1])
+        k = step(end - wide, end - wide + .004, y)
+        if robe:
+            k = np.maximum(k, step(arm - wide, arm - wide + .004, x))
+        if robe:  # the open edge of the sleeve as well
+            k = np.maximum(k, step(cut['deep'] - .026, cut['deep'] - .022, y) * step(cut['deep'] + .010, cut['deep'] + .006, y) * step(cut['half'] - .004, cut['half'], x))
+        elif who.get('front'):  # a border down the front of the coat
+            k = np.maximum(k, step(.017, .014, x) * (q[..., 1] > 0))
+        return np.maximum(k, step(1.20, 1.16, np.hypot(q[..., 0] / cut['neck'][0], (q[..., 1] - cut['neck'][2]) / cut['neck'][1])) * (0 if robe else 1))
+    parts.append(dict(kind='cloth', surf=thick(out, f, flat, .003), sheet=thick(out, f, flat, 0), img=img, name='tunic', hem=hem, trim=trim, cut=lambda q: 3. * (q[..., 1].mean(1) < 0)))
+    bv, bt, bs = D.girdle(out, zb, .050 if robe else .026, proud=.005)
+    parts.append(dict(v=bv, t=bt, rgb=np.array(who.get('belt', trim), float) * bs[:, None], name='girdle'))
+    front = bv[np.argmax(bv[:, 0] - 5 * np.abs(bv[:, 1]))]
+    if who.get('dagger'):  # tucked behind the belt in front
+        a = np.array([front[0] - .004, .050, zb + .018])
+        d = np.array([-.03, .62, .78])
+        for p, q, ra, rb, col in ((-.06, .05, .014, .013, (176, 120, 66)), (.05, .13, .0095, .0095, (216, 172, 84)), (.128, .150, .010, .019, (216, 172, 84)), (.046, .056, .021, .021, (216, 172, 84))):
+            v, t = rod(a + d * p, a + d * q, ra, rb)
+            v[:, 0] = a[0] + (v[:, 0] - a[0]) * .5
+            parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), col, float)))
+    z = B.v[:, 2]
+    worn, faces = [P, out], [body, f + len(P)]
+    if not robe:  # narrow sleeves: the arms themselves, wider, creased at the elbow and pushed up at the wrist
+        y = np.abs(B.v[:, 1])
+        shoulder, wrist = .150, np.abs(B.head[B.names.index('wrist.L'), 1])
+        m = ((y[body].min(1) > .10) | ((y[body].min(1) > .045) & (z[body].min(1) > K * .82))) & (z[body].max(1) < K * 1.03) & (y[body].max(1) < wrist + .035) & (z[body].min(1) > K * .74) & (body < 13380).all(1)  # and a shirt under the coat
+        av, at_, auv = refine(P, body[m], B.uv[B.fuv[m]], 3)
+        a0, _, _ = refine(B.v, body[m], B.uv[B.fuv[m]], 3)
+        N, l = normals(av, at_), np.abs(a0[:, 1])
+        on = l[at_].max(1) < wrist - .004
+        at_, auv = at_[on], auv[on]
+        u, elbow = (l - shoulder) / (wrist - shoulder), np.abs(B.head[B.names.index('lowerarm01.L'), 1])
+        soft = smooth_noise(av, 9, 5)
+        fold = np.sin(l * 150 + 2.4 * soft + 26 * (a0[:, 2] - a0[:, 2].mean()))
+        at = .30 + np.exp(-((l - elbow) / .045) ** 2) + .9 * step(.80, .95, u)
+        av = av + N * (.0050 + .0075 * step(-.05, .06, u) - .0055 * step(.55, .95, u) + .0022 * fold * at + .0022 * soft)[:, None]
+        cuff = step(.925, .935, u)
+        av = av + N * (.0012 * cuff)[:, None]
+        parts.append(dict(v=av, t=at_, uv=auv * 6, img=img, over=(cuff, np.tile(trim, (len(av), 1))), laid=auv, name='sleeves'))
+        faces.append(at_ + sum(len(q) for q in worn))
+        worn.append(av)
+    if not robe:  # trousers: the legs themselves, wider, lying in soft folds at knee and ankle
+        m = (z[body].max(1) < K * .46) & (z[body].min(1) > .050) & (body < 13380).all(1)
+        lv, lt, luv = refine(P, body[m], B.uv[B.fuv[m]], 3)
+        N, h = normals(lv, lt), lv[:, 2]
+        s = np.sign(lv[:, 1])
+        turn_ = np.arctan2(lv[:, 1] - s * .095, lv[:, 0] - np.where(s > 0, lv[s > 0, 0].mean(), lv[s < 0, 0].mean()))
+        soft = smooth_noise(lv, 6, 2)
+        folds = np.sin(h * 62 + 1.7 * np.sin(turn_ + s) + 2.2 * soft)
+        folds = np.sign(folds) * np.abs(folds) ** 1.5
+        at = .22 + np.exp(-((h - .47) / .07) ** 2) + 1.25 * np.exp(-((h - .135) / .055) ** 2)
+        long_ = np.sin(turn_ * 5 + 2 * soft) * .0016 * step(.12, .3, h)
+        lv = lv + N * (.0135 - .005 * step(.13, .075, h) + (.0009 + .0016 * (at > .5)) * folds * at + long_ + .0025 * soft)[:, None]
+        q = np.array(who['legs'], float) * (1 + .025 * smooth_noise(lv, 22, 3) + .04 * folds * at)[:, None]
+        if who.get('legband'):  # woven pattern on the trousers, as in the glazed bricks and later mosaics
+            ga, gb = np.modf(h * 13 + 40)[0] - .5, np.modf(turn_ * 1.27 + 9)[0] - .5
+            q = np.where((np.abs(np.abs(ga) + np.abs(gb) - .34) < .06)[:, None], np.array(who['legband'], float), q)
+        parts.append(dict(v=lv, t=lt, rgb=q, laid=luv, name='legs'))
+    m = (z[body].max(1) < .125) & (body < 13380).all(1)
+    sv, _, _ = refine(P, body[m], B.uv[B.fuv[m]], 1)
+    for s in (1, -1):
+        hv, hf = hull(sv[np.sign(sv[:, 1]) == s])
+        wipe()
+        o = thing('shoe', hv.mean(0) + (hv - hv.mean(0)) * [1.05, 1.10, 1.05], hf)
+        g = o.modifiers.new('g', 'REMESH')
+        g.mode, g.voxel_size = 'VOXEL', .0016
+        y = o.modifiers.new('y', 'SMOOTH')
+        y.factor, y.iterations = .5, 14
+        dv, dt, _ = grab(o)
+        dv, col = D.shoe(dv, 3 if robe or who['hat'] == 'hood' else 0, who['shoe'], who.get('strap', (96, 58, 34)), s)
+        parts.append(dict(v=dv, t=dt, rgb=col, name='shoe'))
+    if who.get('overcoat'):
+        c = np.array([mid - .012, 0.])
+        v, f2, flat2, grid, free = D.cape(np.array([c[0], 0]), K + .062, 1.17 * K / 1.46)
+        under = np.concatenate(worn)
+        for i in range(free * grid[1]):  # the part that rests on the shoulders
+            on = under[np.hypot(under[:, 0] - v[i, 0], under[:, 1] - v[i, 1]) < .022]
+            if len(on):
+                v[i, 2] = min(v[i, 2] + .03, on[:, 2].max() + .010)
+        v = D.around(v, grid, 14, np.concatenate([P[np.unique(body)], *worn[1:]]), c, .010)
+        out2 = cloth('overcoat', [under] * 2, np.concatenate([tris(q) for q in faces]), v, f2, pins=np.arange(free * grid[1]), frames=60, move=2, bend=.09, mass=.45, stiff=11, friction=9)
+        far, side = flat2[:, 1].max(), np.abs(flat2[:, 0]).max()
+        edge = lambda q: np.maximum(step(far - .032, far - .028, q[..., 1]), np.maximum(step(side - .032, side - .028, np.abs(q[..., 0])), step(.022, .018, q[..., 1])))
+        c1, c2, c3 = who['overcoat']
+        parts.append(dict(kind='cloth', surf=thick(out2, f2, flat2, .005), sheet=thick(out2, f2, flat2, 0), img=pattern('plain', c1, c2, c3), name='overcoat', hem=edge, trim=np.array(c2, float)))
     return parts
 
 
@@ -567,8 +894,8 @@ def hull(p):
 
 
 # ---------- from the full figure to a light one with its picture ----------
-LOW = {'tunic': 4400, 'girdle': 420, 'top': 2300, 'skirt': 1700, 'legs': 1000, 'head': 2600, 'hands': 1300, 'cap': 500, 'eyes': 120}
-FINE = {'head': 2.3, 'eyes': 2.0, 'hands': 1.35, 'cap': 1.4}  # more picture where people look
+LOW = {'overcoat': 1500, 'sleeves': 1100, 'shoe': 420, 'torque': 300, 'tunic': 4400, 'girdle': 420, 'top': 2300, 'skirt': 1700, 'legs': 1000, 'head': 2600, 'hands': 1300, 'cap': 500, 'hood': 1300, 'eyes': 120}
+FINE = {'head': 2.3, 'eyes': 2.0, 'hands': 1.35, 'cap': 1.4, 'hood': 1.1}  # more picture where people look
 
 
 def material(name, part, emit=False):
@@ -648,7 +975,7 @@ def light(name, parts):
         o, p = full(i, p)
         fulls.append(o)
         n = LOW.get(p.get('name'), 0) or min(len(p['t']), 420)
-        v, t, laid = p['sheet'] if 'sheet' in p else (p['v'], p['t'], p.get('laid', p.get('uv')))
+        v, t, laid = p.get('sheet') or p.get('under') or (p['v'], p['t'], p.get('laid', p.get('uv')))  # under: the smooth shape below fine work
         if 'sheet' in p:  # its face outward, away from the wearer
             c = v[t].mean(1) - v.mean(0)
             if (np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]])[:, :2] * c[:, :2]).sum() < 0:
@@ -761,16 +1088,20 @@ FOLDED = {'L': ((.03, .12, -.26), (.205, .055, 1.02)), 'R': ((.03, -.12, -.26), 
 DOWN = {'L': ((-.02, .075, -.28), (.10, .235, .885)), 'R': ((-.02, -.075, -.28), (.10, -.235, .885))}
 HOLD = {'L': ((.02, .085, -.27), (.262, .105, 1.105)), 'R': ((.02, -.085, -.27), (.262, -.105, 1.105))}
 UPTURNED = {'L': (0, 1, .35), 'R': (0, -1, .35)}
-F = lambda **k: {a.replace('__', '/').replace('_', '-').replace('/l-', '/l-'): b for a, b in k.items()}
+SQUINT = {'eyes/l-eye-height2-decr': .35, 'eyes/r-eye-height2-decr': .35}  # they stand in the sun
+FACE = lambda *cheek, **k: {**SQUINT, **{a.replace('__', '/').replace('_', '-'): v for a, v in k.items()}, **{f'{g}/{s}-{n}': v for g, n, v in cheek for s in 'lr'}}
 PEOPLE = {
-    'guard': dict(BASE, age=.35, face={'nose/nose-hump-incr': .5, 'nose/nose-scale-vert-incr': .3, 'head/head-rectangular': .5, 'chin/chin-prominent-incr': .3}, dress='robe', weave='rosette', cloth=((214, 172, 88), (240, 226, 190), (112, 62, 40)), trim=(98, 52, 88), hat='fillet', arms=SPEAR, carry='spear', beard=.045, tall=1.72, seed=3),
-    'guard2': dict(BASE, age=.15, face={'nose/nose-curve-convex': .6, 'head/head-oval': .6, 'cheek/l-cheek-bones-incr': .4, 'cheek/r-cheek-bones-incr': .4}, dress='robe', weave='castle', cloth=((228, 216, 186), (196, 150, 70), (110, 66, 42)), trim=(142, 60, 44), hat='fillet', arms=SPEAR, carry='spear', beard=.03, tall=1.69, seed=8, tan=(.72, .60, .51)),
-    'noble': dict(BASE, age=.6, face={'nose/nose-hump-incr': .7, 'nose/nose-scale-vert-incr': .4, 'head/head-oval': .4, 'forehead/forehead-scale-vert-incr': .2}, dress='robe', weave='rosette', cloth=((132, 44, 42), (206, 164, 84), (224, 206, 164)), trim=(52, 74, 118), hat='fluted', arms=FOLDED, grip={'L': .25, 'R': .45}, palm={'L': (0, .3, 1), 'R': (0, -.3, 1)}, beard=.10, tall=1.71, seed=5),
-    'noble2': dict(BASE, age=.8, skin='skin_old_caucasian_male.jpg', hair=(74, 66, 60), face={'nose/nose-hump-incr': .4, 'head/head-square': .4}, dress='robe', weave='stripe', cloth=((222, 210, 182), (168, 62, 48), (60, 84, 128)), trim=(150, 48, 42), hat='fluted', arms={'L': FOLDED['L'], 'R': ((.03, -.13, -.24), (.31, -.15, 1.14))}, grip={'L': .3, 'R': .75}, carry='staff', beard=.11, tall=1.68, seed=11),
-    'mede': dict(BASE, age=.3, face={'nose/nose-hump-incr': .4, 'head/head-oval': .5}, dress='tunic', hair=(62, 44, 33), cloth=((92, 104, 122), (150, 60, 46), (214, 186, 120)), trim=(178, 142, 74), legs=(138, 66, 50), hat='dome', arms=DOWN, grip={'L': .3, 'R': .3}, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, curls=False, beard=.035, tall=1.71, seed=2, step=.05),
-    'bearer': dict(BASE, age=.45, face={'nose/nose-scale-vert-incr': .5, 'head/head-rectangular': .5}, dress='tunic', cloth=((172, 134, 84), (120, 70, 46), (226, 206, 158)), trim=(120, 60, 44), legs=(86, 92, 74), hat='dome', arms=HOLD, grip={'L': .35, 'R': .35}, palm=UPTURNED, carry='bowl', curls=False, beard=.05, tall=1.68, seed=6, step=.04, tan=(.80, .70, .61)),
-    'bearer2': dict(BASE, age=.2, face={'nose/nose-curve-concave': .2, 'head/head-round': .4}, dress='tunic', cloth=((118, 72, 86), (196, 166, 110), (60, 44, 60)), trim=(200, 166, 96), legs=(188, 170, 132), hat='fillet', arms=HOLD, grip={'L': .1, 'R': .1}, palm=UPTURNED, carry='cloth', beard=.025, tall=1.66, seed=9, step=.03, tan=(.74, .63, .54)),
-    'bearer3': dict(BASE, age=.55, face={'nose/nose-hump-incr': .5, 'head/head-oval': .5, 'chin/chin-prominent-incr': .2}, dress='tunic', cloth=((164, 78, 58), (226, 200, 140), (90, 40, 36)), trim=(206, 170, 100), legs=(196, 178, 140), hat='dome', arms=HOLD, grip={'L': .35, 'R': .35}, palm=UPTURNED, carry='vase', curls=False, beard=.045, tall=1.70, seed=12, step=.04, tan=(.76, .65, .56)),
+    # guards of the glazed bricks of Susa: patterned robes, a twisted fillet, beard curled to the tip
+    'guard': dict(BASE, age=.42, build=(.45, .10), kin={'caucasian': 1}, face=FACE(('cheek', 'cheek-bones-incr', .5), nose__nose_hump_incr=.8, nose__nose_scale_depth_incr=.5, head__head_rectangular=.7, chin__chin_width_incr=.4, eyebrows__eyebrows_trans_down=.5), brow=1.25, dress='robe', weave='rosette', cloth=((214, 172, 88), (240, 226, 190), (112, 62, 40)), trim=(98, 52, 88), hat='fillet', arms=SPEAR, carry='spear', groom=dict(tip=.022), hair=(50, 38, 32), tall=1.76, seed=3),
+    'guard2': dict(BASE, age=.08, build=(.25, -.45), kin={'caucasian': .72, 'african': .28}, skin='skin_young_caucasian_male2.jpg', face=FACE(('cheek', 'cheek-inner-decr', .5), nose__nose_curve_convex=.5, nose__nose_width2_incr=.4, head__head_oval=.8, mouth__mouth_lowerlip_volume_incr=.5, neck__neck_scale_vert_incr=.4), dress='robe', weave='castle', cloth=((228, 216, 186), (196, 150, 70), (110, 66, 42)), trim=(142, 60, 44), hat='fillet', arms=SPEAR, carry='spear', groom=dict(tip=.008, size=.0062), hair=(44, 33, 28), tall=1.71, seed=8, tan=(.64, .52, .43)),
+    # Persian dignitaries: fluted hat, long beard with a wavy tip
+    'noble': dict(BASE, age=.55, build=(-.05, .45), face=FACE(('cheek', 'cheek-volume-incr', .4), nose__nose_hump_incr=.6, nose__nose_point_down=.6, nose__nose_volume_incr=.4, head__head_square=.5, forehead__forehead_scale_vert_incr=.3), dress='robe', weave='rosette', cloth=((132, 44, 42), (206, 164, 84), (224, 206, 164)), trim=(52, 74, 118), hat='fluted', gold=True, dagger=True, arms=FOLDED, grip={'L': .25, 'R': .45}, palm={'L': (0, .3, 1), 'R': (0, -.3, 1)}, groom=dict(tip=.075, wavy=True, size=.0074), grey=.08, hair=(56, 41, 33), tall=1.72, seed=5),
+    'noble2': dict(BASE, age=.95, build=(-.5, -.35), skin='skin_old_caucasian_male.jpg', face=FACE(('cheek', 'cheek-volume-decr', .6), ('eyes', 'eye-bag-incr', .5), nose__nose_hump_incr=.5, nose__nose_scale_vert_incr=.6, nose__nose_width2_decr=.4, head__head_oval=.5, forehead__forehead_temple_decr=.5), brow=1.2, dress='robe', weave='stripe', cloth=((222, 210, 182), (168, 62, 48), (60, 84, 128)), trim=(150, 48, 42), hat='fluted', gold=True, dagger=True, arms={'L': FOLDED['L'], 'R': ((.03, -.13, -.24), (.31, -.15, 1.14))}, grip={'L': .3, 'R': .75}, carry='staff', groom=dict(tip=.090, wavy=True, size=.0070), grey=.80, hair=(66, 56, 50), tall=1.67, seed=11, tan=(.90, .81, .73)),
+    # Medes and men of the delegations: felt cap, belted coat, trousers
+    'mede': dict(BASE, age=.25, build=(.30, -.05), kin={'caucasian': .88, 'asian': .12}, skin='skin_young_caucasian_male.jpg', face=FACE(('cheek', 'cheek-bones-incr', .7), nose__nose_greek_incr=.5, head__head_diamond=.5, chin__chin_prominent_incr=.4), dress='tunic', cloth=((92, 104, 122), (150, 60, 46), (214, 186, 120)), trim=(178, 142, 74), legs=(138, 66, 50), hat='round', gold=True, overcoat=((112, 54, 48), (206, 170, 96), (60, 40, 36)), front=True, arms={'L': ((-.02, .10, -.27), (.06, .315, .90)), 'R': ((-.02, -.10, -.27), (.06, -.315, .90))}, grip={'L': .3, 'R': .3}, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, groom=dict(tip=.030, wavy=True, size=.0066), hair=(74, 52, 38), tall=1.74, seed=2, step=.05, tan=(.80, .70, .61)),
+    'bearer': dict(BASE, age=.60, build=(.35, .70), face=FACE(('cheek', 'cheek-volume-incr', .6), nose__nose_volume_incr=.7, nose__nose_scale_horiz_incr=.4, head__head_round=.7, neck__neck_double_incr=.4), brow=1.3, dress='tunic', cloth=((172, 134, 84), (120, 70, 46), (226, 206, 158)), trim=(120, 60, 44), legs=(86, 92, 74), hat='hood', front=True, sword=False, arms=HOLD, grip={'L': .35, 'R': .35}, palm=UPTURNED, carry='bowl', groom=dict(tip=.050, wavy=True, size=.0078), grey=.30, hair=(58, 43, 35), tall=1.66, seed=6, step=.04, tan=(.72, .60, .51)),
+    'bearer2': dict(BASE, age=.0, build=(-.35, -.40), kin={'caucasian': .8, 'african': .12, 'asian': .08}, skin='skin_young_caucasian_male.jpg', face=FACE(('eyes', 'eye-scale-incr', .3), nose__nose_curve_concave=.3, nose__nose_point_up=.2, head__head_oval=.6, chin__chin_height_decr=.4, mouth__mouth_upperlip_volume_incr=.4), brow=.8, dress='tunic', cloth=((118, 72, 86), (196, 166, 110), (60, 44, 60)), trim=(200, 166, 96), legs=(188, 170, 132), hat='fillet', sword=False, arms=HOLD, grip={'L': .1, 'R': .1}, palm=UPTURNED, carry='cloth', groom=dict(bare=True, size=.0064), hair=(50, 36, 29), tall=1.62, seed=9, step=.03, tan=(.74, .62, .53)),
+    'bearer3': dict(BASE, age=.70, build=(.05, -.25), face=FACE(('cheek', 'cheek-inner-decr', .7), nose__nose_hump_incr=.9, nose__nose_scale_vert_incr=.4, nose__nose_point_width_decr=.4, head__head_rectangular=.5, head__head_scale_horiz_decr=.3), dress='tunic', cloth=((164, 78, 58), (226, 200, 140), (90, 40, 36)), trim=(206, 170, 100), legs=(196, 178, 140), hat='hood', sword=False, legband=(150, 84, 52), arms=HOLD, grip={'L': .35, 'R': .35}, palm=UPTURNED, carry='vase', groom=dict(tip=.042, wavy=True), grey=.15, hair=(52, 39, 32), tall=1.73, seed=12, step=.04, tan=(.66, .54, .45)),
 }
 
 
@@ -817,8 +1148,8 @@ def main(names):
     if kind.any():  # how much of the picture is skin (alpha 180) or eye (alpha 105)
         soft = np.asarray(Image.fromarray((np.clip(kind, 0, 1) * 255).astype(np.uint8)).resize((cols * PX // 4, rows * PX // 4), Image.BOX).resize((cols * PX, rows * PX), Image.BILINEAR)).astype(float) / 255
         rgb = np.dstack([rgb, (255 - 150 * soft + .5).astype(np.uint8)])
-    Image.fromarray(rgb).save(os.path.join(OUT, 'people-colour.webp'), quality=90, alpha_quality=40, exact=True, method=6)
-    Image.fromarray((np.clip(form, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'people-form.webp'), quality=87, method=6)
+    Image.fromarray(rgb).save(os.path.join(OUT, 'people-colour.webp'), quality=86, alpha_quality=40, exact=True, method=6)
+    Image.fromarray((np.clip(form, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'people-form.webp'), quality=80, method=6)
     write(os.path.join(OUT, 'people.glb'), shapes, 'Chronoglobe, CC BY-SA 4.0; bodies from the MakeHuman base mesh, CC0')
 
 
