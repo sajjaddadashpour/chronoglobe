@@ -43,7 +43,7 @@ After changing `place.json` or the building code (`build.mjs` packs the models i
     python3 -m unittest -v tests/test_places.py
 
 The baking, texture, sculpture and relief tools need numpy, and some of them pillow, scipy, trimesh or
-embreex. The head of each file says which. `people.py` needs Python 3.13 and Blender's own module (`bpy`).
+embreex. The head of each file says which. `people.py` needs Python 3.13 and Blender's own module (`bpy`). How to make people who hold up close by: [people.md](people.md).
 No published plate or photograph of the site is copied: sculptures and reliefs are drawn by code from
 measurements and descriptions.
 
@@ -211,7 +211,7 @@ the exact position. Where buildings stand is labelled once for the whole place, 
   illustration: shuffled syllables of the inscriptions, with no meaning.
 - Wall heights, the high windows and most colours are estimates. Each is listed under `assumed`.
 
-A place may ask `fine.py` for more in the `light` part of its `site.json`: `"spots": {"rays": 512, "quality": [99, 97]}`. Rooms lit
+A place may ask `fine.py` for more in the `light` part of its `site.json`: `"spots": {"rays": 512, "quality": [100, 100]}`. Quality 100 packs the light without loss; below that, dim walls show faint coloured patches, because the viewer brightens them. Rooms lit
 only by small windows come out streaky at the usual 64 rays. Above 64, each fire also gets a width, so its shadows are soft.
 `FINE_WORKERS` (4) sets how many jobs run side by side. In the same part, `fine` is the number of rays `bake.py` sends from points
 indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 for a lamp).

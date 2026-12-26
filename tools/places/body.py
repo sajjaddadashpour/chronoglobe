@@ -15,7 +15,7 @@ import numpy as np
 
 PACK = 'https://registry.npmjs.org/ara3d-data/-/ara3d-data-1.4.0.tgz'  # MakeHuman's base mesh, shapes and skins, all CC0
 PACK_SHA = '31493adf286a733f5c066eef152b1ce3c6e616f2e6a99041e69ab7a33caabb1e'
-STORE = os.path.join(os.path.expanduser('~'), '.cache', 'chronoglobe-places', 'human.tgz')
+STORE = os.environ.get('HUMAN_PACK') or os.path.join(os.path.expanduser('~'), '.cache', 'chronoglobe-places', 'human.tgz')
 _tar = None
 
 
@@ -40,6 +40,22 @@ def pack(name):
     head, b = json.loads(b[8:8 + n]), b[8 + n:]
     kind = {'Uint32Array': '<u4', 'Uint16Array': '<u2', 'Uint8Array': 'u1', 'Float32Array': '<f4'}
     return head['meta'], {a['name']: np.frombuffer(b, kind[a['type']], a['length'], a['offset']) for a in head['arrays']}
+
+
+def frame(sex, age, kin=None, muscle=0., weight=0., proportions=.6):
+    """The large shapes of one person: age 0 young .. 1 old; kin: shares of MakeHuman's three heads, as {'caucasian': .7, 'african': .3};
+    muscle and weight from -1 (little) to 1 (much), 0 is average. For Body(), together with the small shapes of the face."""
+    kin = kin or {'caucasian': 1}
+    out = {f'macrodetails/{k}-{sex}-{a}': v * w for k, v in kin.items() for a, w in (('young', 1 - age), ('old', age))}
+    three = lambda x, word: {'min' + word: max(0, -x), 'average' + word: 1 - abs(x), 'max' + word: max(0, x)}
+    for a, wa in (('young', 1 - age), ('old', age)):
+        for m, wm in three(muscle, 'muscle').items():
+            for w, ww in three(weight, 'weight').items():
+                k = wa * wm * ww
+                if k > 0:
+                    out[f'macrodetails/universal-{sex}-{a}-{m}-{w}'] = k
+                    out[f'macrodetails/proportions/{sex}-{a}-{m}-{w}-idealproportions'] = k * proportions
+    return out
 
 
 def turn(axis, a):
