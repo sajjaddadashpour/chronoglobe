@@ -33,3 +33,22 @@ These say where a record came from (its provenance). The public confidence label
 - Where `public/atlas/` has a polity for the same map name and year, that pinned Chronoglobe Atlas chunk supersedes these files. See `docs/atlas.md`. Borders are not part of that swap.
 
 Rebuild: `python3 tools/build_rulers.py [ids...] && python3 tools/build_media.py [ids...]`; audit: `python3 tools/audit_rulers.py`.
+
+## Site periods (`public/data/site_periods.json`)
+`sites.json` gives each archaeological site one start and one end. This file, keyed by Wikidata id, holds what
+those two years cannot say. A site may have `periods`, `dates_from` or both.
+
+Each period has `kind`, `from`, `to`, `text` (one or two plain sentences) and `sources` (`title`, `url`, and
+`opened`, the day somebody read it).
+
+- `empty`: the sources agree that nobody lived there. Inside the main dates. The marker goes dim.
+- `disputed`: the sources disagree, or one source weighs a break against something else. Inside the main dates.
+- `sporadic`: people came now and then after the main dates. The marker is dotted.
+- `later`: people lived there after the main dates. `from` and `to` may be `null` when the source gives no year.
+
+Two fields are optional. `still: true` on a `later` period without an end says that people live there today.
+`label` replaces the first words when they do not fit, such as "Nobody hunted here" for a buffalo jump.
+
+`dates_from` has `text` and `sources`: what the two main years stand for, such as a kingdom, a building or a
+radiocarbon model. Draw the shorter break when sources differ, and say so in the text. Open every source you list.
+Check the file with `python3 tools/check/site_periods.py`. A change needs an entry in `data/changelog.json`.

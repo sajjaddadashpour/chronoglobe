@@ -39,6 +39,7 @@ JOURNAL = re.compile(r'^https://serai\.one/journals/traveler-[0-9a-f]{32}(?:#ent
 # inventions, cultures and the pinned atlas. Leads (public/data/leads.json), the label system
 # (public/data/labels.json), derived indexes and docs are not watched and need no entry.
 DATA = ('data/*', 'public/data/world_*.geojson', 'public/data/detail/*', 'public/data/sites.json',
+        'public/data/site_periods.json',
         'public/data/nations.json', 'public/data/inventions.json', 'public/data/cultures.json',
         'public/data/au_peoples.json', 'public/atlas/*', 'tools/sites_curated.json', 'tools/nations.json')
 NOT_DATA = (LOG, PLACES, BASES, SITE_SLUGS)
