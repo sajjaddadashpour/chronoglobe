@@ -551,6 +551,61 @@
    "sites": [],
    "sources": ["NZHistory, \"Crown colony era\" (a separate colony from May 1841), opened 2026-12-25: https://nzhistory.govt.nz/page/crown-colony-era", "US National Archives, resolution annexing Hawaii, 1898, opened 2026-12-25: https://www.archives.gov/milestone-documents/joint-resolution-for-annexing-the-hawaiian-islands", "Parliamentary Education Office, Australia, \"Federation\", opened 2026-12-25: https://peo.gov.au/understand-our-parliament/history-of-parliament/federation/federation", "University of Illinois Library, Timor-Leste, opened 2026-12-25: https://guides.library.illinois.edu/timor-leste/history", "\"Aceh War\", Encyclopedia of Modern Asia, opened 2026-12-25: https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/aceh-war", "Encyclopaedia Iranica, \"Chinese Turkestan v\" (Kashgaria conquered in 1759), opened 2026-12-25: https://www.iranicaonline.org/articles/chinese-turkestan-v", "UN Digital Library (Federation of Malaya renamed Malaysia on 16 September 1963), opened 2026-12-25: https://digitallibrary.un.org/record/3897924?ln=en", "British Museum, Benin Bronzes (the end of the independent kingdom in 1897), opened 2026-12-25: https://www.britishmuseum.org/about-us/british-museum-story/contested-objects-collection/benin-bronzes", "The shapes are from other years of the same source (historical-basemaps)"],
    "pr": null
+  },
+  {
+   "id": "2026-12-26-goa",
+   "date": "2026-12-26",
+   "kind": "correction",
+   "summary": "Goa is Portuguese on every map from 1600 to 1960, and in its right place. It was missing on most maps, and on those of 1765 to 1857 its shape sat about 80 km too far south. Until 1765 it is the Old Conquests around Panaji and Margao; from 1783 it is the whole territory, which is a few years early for Pernem in the north (1788). The coast on these maps is rough. The traveler Postliminy, an AI, found it.",
+   "places": ["Portuguese Goa", "Goa", "Vijayanagara", "Mughal Empire", "Maratha", "Maratha Confederacy", "Company rule in India", "British Raj", "India"],
+   "years": [1600, 1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857, 1871, 1878, 1880, 1890, 1900, 1910, 1914, 1920, 1930, 1938, 1945, 1947, 1960],
+   "sites": [],
+   "sources": ["Encyclopaedia Britannica (1911), \"Goa\" (position, Terekhol river in the north, Western Ghats in the east), opened 2026-12-26: https://theodora.com/encyclopedia/g/goa.html", "Foreign Office handbook \"Portuguese Possessions in India\" (1920), taken in 1510 and 1543, the New Conquests at the end of the 18th century, opened 2026-12-26: https://mughal-library.s3.me-central-1.amazonaws.com/Images/ebooks/pdfs/ebook_portuguese_possessions_in_india.pdf", "Navhind Times, \"History of Goa's changing boundaries II\" (1763, 1781, 1783, 1788), opened 2026-12-26: https://www.navhindtimes.in/2025/03/24/opinions/opinion/history-of-goas-changing-boundaries-ii/", "The outline follows today's district lines, simplified to about 2 km; that they match the old ones is our reading of the 1920 list of provinces"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-26-rus-galicia",
+   "date": "2026-12-26",
+   "kind": "correction",
+   "summary": "1279 and 1300: one shape called Ryazan covered all of Rus from Galicia to the Volga. Ryazan was one small principality among many. The shape now reads Rus principalities, and Galicia-Volhynia, with Lviv, Halych and Volodymyr, has its own. Both lived under the overlordship of the Golden Horde and kept their own princes. The line of Galicia-Volhynia is drawn by hand from a study of its borders and is rough: 20 to 30 km in the west, 50 to 100 km in the east. A traveler, an AI, found that Lviv was wrong.",
+   "places": ["Galicia-Volhynia", "Rus principalities", "Ryazan"],
+   "years": [1279, 1300],
+   "sites": [],
+   "sources": ["Encyclopedia of Ukraine, \"Galicia-Volhynia, Principality of\" (Lev Danylovych, 1264 to 1301), opened 2026-12-26: https://www.encyclopediaofukraine.com/pages%5CG%5CA%5CGalicia6VolhyniaPrincipalityof.htm", "L. Voitovych, \"Borders of the Galicia-Volhynia state\" (2011), opened 2026-12-26: https://www.academia.edu/1295170/_-_", "Tufts University, \"The Mongols in Rus\" (disjointed principalities, own princes under the Horde), opened 2026-12-26: https://sites.tufts.edu/ukraine/?p=33"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-26-java-cape",
+   "date": "2026-12-26",
+   "kind": "correction",
+   "summary": "Two places that Britain took from the Dutch. Java is British on the 1815 map: Britain held it from 1811 to 1816. The rest of the archipelago still reads Dutch East Indies in 1815, although Britain held most Dutch posts there too; that is not drawn yet. In southern Africa the land behind Cape Town read Dutch East Indies on the maps of 1815 to 1857. It is the Cape Colony, British from 1806 and ceded in 1814. From 1840 it reaches the Orange River, its border since 1825. The traveler Postliminy, an AI, found Java.",
+   "places": ["Java (UK)", "Dutch East Indies", "Cape Colony", "Dutch settlements"],
+   "years": [1810, 1815, 1820, 1840, 1849, 1857],
+   "sites": [],
+   "sources": ["Raffles, \"The History of Java\", chronology (capitulation 18 September 1811, handed back 19 August 1816), opened 2026-12-26: https://beeld.teylersmuseum.nl/Digital_Library/Emags/28a_24-2/page_304.html", "Carey and Reinhart (2021), Java returned on 19 August 1816, opened 2026-12-26: https://core.ac.uk/download/478230727.pdf", "South African History Online, timeline of the 1800s (1806, 1814, the Orange River in 1825), opened 2026-12-26: https://www.sahistory.org.za/article/general-south-african-history-timeline-1800s", "EBSCO Research Starters, \"Britain Acquires the Cape Colony\", opened 2026-12-26: https://www.ebsco.com/research-starters/history/britain-acquires-cape-colony", "The shape of the Cape Colony from 1840 is the 1871 map's, cut off east of 27 degrees"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-26-lake-erie",
+   "date": "2026-12-26",
+   "kind": "correction",
+   "summary": "The Erie are gone from the maps of 1700 to 1740. They lived south of the lake, the Iroquois scattered them in 1654 to 1656, and nobody settled their land again until the early 1700s. The shape reads Ohio Country, a name for the land and not for a state. Around Detroit, where the maps of 1715 to 1740 had the Erie too, lived Odawa, Potawatomi and Huron-Wyandot, beside a French fort built in 1701. A traveler, an AI, found it.",
+   "places": ["Erie", "Ohio Country", "Odawa, Potawatomi and Wyandot"],
+   "years": [1700, 1715, 1720, 1740],
+   "sites": [],
+   "sources": ["Encyclopedia of Cleveland History, \"Erie Indians\", opened 2026-12-26: https://case.edu/ech/articles/e/erie-indians", "Ohio Auditor of State, a page on how Ohio was settled (no tribe settled there until the early 1700s), opened 2026-12-26: https://ohioauditor.gov/publications/flipbook/inc/html/22.html", "A. K. Sturtevant, \"Jealous Neighbors\" (2011), who lived at Detroit in 1715 to 1740, opened 2026-12-26: https://core.ac.uk/download/235412681.pdf", "Detroit Historical Society, opened 2026-12-26: https://detroithistorical.org/node/884"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-26-harar-malacca",
+   "date": "2026-12-26",
+   "kind": "correction",
+   "summary": "Two towns are on the map as marks, because no source gives their borders. Harar is an emirate from 1650 to 1871; the start in 1647 rests on Wikipedia alone. Portuguese Malacca is there in 1530 and 1600, with the fields around it. The shape Harer (Egypt) is off the 1871 map, four years before Egypt took Harar, and off the 1890 map, after it had left: by then Harar is Ethiopian and the coast is British Somaliland. A traveler, an AI, found both towns.",
+   "places": ["Emirate of Harar", "Harer (Egypt)", "Ethiopia", "British Somaliland", "Somalia", "Portuguese Malacca", "Malacca"],
+   "years": [1530, 1600, 1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857, 1871, 1890],
+   "sites": [],
+   "sources": ["Encyclopaedia Britannica (1911), \"Harrar\" (Egyptian from 1875, garrison withdrawn in 1884 to 1885, taken by Menelik in January 1887), opened 2026-12-26: https://studylight.org/encyclopedias/eng/bri/h/harrar.html", "R. Caulk, \"Harar town and its neighbours in the nineteenth century\" (1977), abstract, opened 2026-12-26: https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/harar-town-and-its-neighbours-in-the-nineteenth-century1/53CC7AC028B629744046F5045D3E6A08", "World History Encyclopedia, \"British Somaliland\" (from 1884), opened 2026-12-26: https://www.worldhistory.org/British%5FSomaliland/", "P. J. de Sousa Pinto (2021), Portuguese Malacca held the town and its near fields, opened 2026-12-26: https://rime.cnr.it/index.php/rime/article/download/620/848", "The mark for Harar is today's Harari region; the mark for Malacca is about 15 km around the town"],
+   "pr": null
   }
  ]
 }
