@@ -904,10 +904,14 @@
    "evidence": "survives",
    "label": "confirmed",
    "what": "Stone doorways guarded by colossal bulls on the west and winged man-headed bulls on the east.",
-   "bare": ["statue"], "assumed": [
+   "bare": [
+    "statue"
+   ],
+   "assumed": [
     "The guardians are modelled anew after the descriptions and measurements. They are not scans of the originals.",
     "The faces of the man-headed bulls are broken away; their crowns, hair and beards survive. The bulls on the west have lost their heads. Faces, bull heads, and the small ornament of the crowns are our reconstruction after other sculptures of the site.",
-    "The bulls stand in bare stone, because no paint is known on them. Blue paint is known on a stone bull of the Hundred Column Hall, so these may have been coloured too. The paint on the cornices is our guess, and the menu can take it away.", "The man-headed bulls are our own sculpture, made in Blender. The grain and colour of their stone come from free scans of other stone (Poly Haven, CC0).",
+    "The bulls stand in bare stone, because no paint is known on them. Blue paint is known on a stone bull of the Hundred Column Hall, so these may have been coloured too. The paint on the cornices is our guess, and the menu can take it away.",
+    "The man-headed bulls are our own sculpture, made in Blender. The grain and colour of their stone come from free scans of other stone (Poly Haven, CC0).",
     "The blocks under the man-headed bulls are about 1.1 m high. We measured that from the photograph on plate 9; the report prints no figure, and how much of them showed above the ancient floor is not known."
    ],
    "sources": [
@@ -2151,27 +2155,36 @@
    "name": "People",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "why": "Illustration: dress and gifts follow the carvings, the scene is ours.",
-   "what": "Guards in Persian and Median dress and visitors, placed to show the size of the buildings, and a procession that brings gifts from the gate up the north stairway into the Apadana.",
+   "why": "Illustration: dress, hair and gifts follow the carvings; the people and the scene are ours.",
+   "what": "Guards in patterned robes, Persian and Median dignitaries, servants and men of the delegations, placed to show the size of the buildings, and a procession that brings gifts from the gate up the north stairway into the Apadana. Eight men and boys, each with a face, age and build of their own.",
    "assumed": [
     "Their number and places, and the colours of their dress.",
     "The procession: its way through the court, its pace, how many people and animals it has, and that it happened in this form. The carvings show such groups but do not say when or where they walked.",
-    "How the robe was cut: a wide cloth with a hole for the head, belted, over a pleated skirt.",
-    "The patterns on the robes. We drew them in the manner of the glazed brick guards of Susa, and have not checked them against a source.",
-    "Faces, bodies, hair and beards. They are nobody's portrait."
+    "How the robe was cut. We follow Herzfeld's reading, as Schmidt reports it: one wide cloth with a slit for the head, open at the sides and belted. Other scholars think of a cape and a skirt.",
+    "The patterns on the robes. We drew them in the manner of the glazed brick guards of Susa, and did not copy a single brick.",
+    "The felt of the caps and hoods, the border down the front of the coats, and the fall of the overcoat.",
+    "Faces, bodies, ages and skin. They are nobody's portrait. No women are shown because the carvings here show none; women did live and work at Persepolis."
    ],
    "sources": [
     {
      "id": "schmidt1953",
-     "says": "The carvings show Persians in pleated robes and Medes in tunics and trousers, with lances and round caps."
+     "says": "Persian dignitaries wear fluted hats, belted robes and low shoes with three straps, and carry a dagger behind the belt; Medes wear domed felt hats with a ribbon behind, belted coats, long trousers and laced shoes, often with an overcoat hung on the shoulders. Torques and ear rings are worn (pp. 83-84, 111)."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "The beards of the guards are short and curled to the tip; those of dignitaries are longer and wavy at the tip (pp. 84, 111)."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "Men of the Median delegation wear a soft cap with three knobs, belted coats and trousers (p. 85). Each delegation is led by an usher, and its people carry vessels, cloth and ornaments and lead animals (pp. 85-90)."
+    },
+    {
+     "id": "iranica-clothing",
+     "says": "Describes the court robe with its very wide sleeves and pleats, the Persian shoes with three or four straps, and the Median coat, cap and overcoat, and that scholars disagree on how the robe was made."
     },
     {
      "id": "heracleides",
      "says": "Tells of guards with golden apples on the butts of their spears."
-    },
-    {
-     "id": "schmidt1953",
-     "says": "Each delegation on the Apadana stairway is led by an usher, and its people carry vessels, cloth and ornaments and lead animals (pp. 85-90)."
     }
    ],
    "phases": {
@@ -5137,6 +5150,14 @@
    "opened": "yes",
    "cite": "\"Persepolis Administrative Archives\", Encyclopaedia Iranica",
    "url": "https://www.iranicaonline.org/?p=65087"
+  },
+  {
+   "id": "iranica-clothing",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Clothing ii. In the Median and Achaemenid periods\", Encyclopaedia Iranica",
+   "url": "https://iranicaonline.org/articles/clothing-ii",
+   "note": "Read on 2026-12-26 with a web reader that returns summaries and short quotes."
   },
   {
    "id": "iranica-music",
