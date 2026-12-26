@@ -36,5 +36,5 @@ export function planting(S, rnd, at) {
   };
   const reach = { vine: 30, pomegranate: 36, trellis: 34, olive: 42, fig: 42, almond: 42, shrub: 40 }, block = { cypress: .5, plane: .4, pine: .35, olive: .4, fig: .25, almond: .25, pomegranate: .5, palm: .32 };
   const put = (el, kind, x, y, z, s = 1, stops = true) => { const o = { x, y, z: z - .03, rot: rnd() * 6.28, s: s * (.9 + rnd() * .2) }; for (const [mat, near, far] of kinds[kind]) S.put(el, mat, kind, near, o, far || null, reach[kind] || 50); if (stops && block[kind]) S.nav.posts.push({ c: [x, y, block[kind] * s], z: z - 1, h: z + 5 }); };
-  return { put, wild: (el, kind, x, y, s, stops) => put(el, kind, x, y, at(x, y), s, stops), kinds, reach };
+  return { put, wild: (el, kind, x, y, s, stops) => put(el, kind, x, y, at(x, y), s, stops), kinds, reach, sprays };
 }

@@ -1,0 +1,120 @@
+{
+ "about": "Low reliefs for the stairs of the Apadana. 16-bit grey, black is the wall, white is 3 cm in front of it, 370 pixels a metre, facing right, first row is the top. Our own sculpture, drawn from numbers in stair_animals.py; no photograph or scan is inside. Forms were read by eye from the open photographs named under looked_at. The plates of Schmidt, Persepolis I and II, were not consulted for these pieces: check against them before calling any detail confirmed.",
+ "bull": {
+  "metres": [
+   1.18,
+   1.06
+  ],
+  "pixels": [
+   437,
+   392
+  ],
+  "pixels_per_metre": 370,
+  "white_is_metres": 0.03,
+  "highest_metres": 0.0277,
+  "facing": "right",
+  "label": "our own sculpture after the carving; unconfirmed lead where listed under ours",
+  "ours": "the back, the flank and the belly, hidden by the man who leads it or broken; the folds of the dewlap, where the stone is lost",
+  "looked_at": [
+   "Baylonian Tribute Bearers on the Apadana Staircase 18, A. Davey, CC BY 2.0"
+  ]
+ },
+ "camel": {
+  "metres": [
+   1.34,
+   1.06
+  ],
+  "pixels": [
+   496,
+   392
+  ],
+  "pixels_per_metre": 370,
+  "white_is_metres": 0.03,
+  "highest_metres": 0.0254,
+  "facing": "right",
+  "label": "our own sculpture after the carving; unconfirmed lead where listed under ours",
+  "ours": "the far hind leg and parts of the near one, where the stone is worn",
+  "looked_at": [
+   "Bactrian Tribute Bearers on the Apadana Staircase 9, A. Davey, CC BY 2.0"
+  ]
+ },
+ "horse": {
+  "metres": [
+   1.2,
+   1.06
+  ],
+  "pixels": [
+   444,
+   392
+  ],
+  "pixels_per_metre": 370,
+  "white_is_metres": 0.03,
+  "highest_metres": 0.0291,
+  "facing": "right",
+  "label": "our own sculpture after the carving; unconfirmed lead where listed under ours",
+  "ours": "the whole hind part with the tied tail, which the photograph does not show",
+  "looked_at": [
+   "Tribute Bearers on the Apadana Staircase 22, A. Davey, CC BY 2.0",
+   "Relief on the southern wall of the east stairway of the Apadana depicting Lydians, Carole Raddato, CC BY-SA 2.0"
+  ]
+ },
+ "ram": {
+  "metres": [
+   0.8,
+   1.06
+  ],
+  "pixels": [
+   296,
+   392
+  ],
+  "pixels_per_metre": 370,
+  "white_is_metres": 0.03,
+  "highest_metres": 0.0268,
+  "facing": "right",
+  "label": "our own sculpture after the carving; unconfirmed lead where listed under ours",
+  "ours": "the far legs, hidden by the second ram",
+  "looked_at": [
+   "Relief on the southern wall of the east stairway of the Apadana depicting Syrians, Carole Raddato, CC BY-SA 2.0"
+  ]
+ },
+ "donkey": {
+  "metres": [
+   0.92,
+   1.06
+  ],
+  "pixels": [
+   340,
+   392
+  ],
+  "pixels_per_metre": 370,
+  "white_is_metres": 0.03,
+  "highest_metres": 0.0272,
+  "facing": "right",
+  "label": "our own sculpture after the carving; unconfirmed lead where listed under ours",
+  "ours": "the whole hind part and the tail, which the photograph does not show",
+  "looked_at": [
+   "Indian Tribute Bearers on the Apadana Staircase 8, A. Davey, CC BY 2.0"
+  ]
+ },
+ "lionbull": {
+  "metres": [
+   4.6,
+   2.5
+  ],
+  "pixels": [
+   1702,
+   925
+  ],
+  "pixels_per_metre": 370,
+  "white_is_metres": 0.03,
+  "highest_metres": 0.029,
+  "facing": "the lion comes from the left, the bull rears on the right and looks back",
+  "label": "our own sculpture after the carving; unconfirmed lead where listed under ours",
+  "ours": "the lower legs, the ribs and the tail ends, which are broken or cut off in the photographs, and the exact counts of curls and locks",
+  "looked_at": [
+   "Lion Attack No. 2, Lion Attack No. 3 and Detail of Lion Attack No. 1, A. Davey, CC BY 2.0",
+   "Lion and bull relief on the southern staircase of the Palace of Darius, Carole Raddato, CC BY-SA 2.0",
+   "IranPersepolisApadana1.jpg, Persepolis 1256.jpg and Takht-e-Jamshid-1.jpg, Wikimedia Commons (licence not noted)"
+  ]
+ }
+}

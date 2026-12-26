@@ -1,0 +1,16 @@
+{
+ "model": "../../../public/places/persepolis/model-complete.glb",
+ "out": "../../../film-work/gate-hall",
+ "without": ["*|far*", "garden-*", "plants*", "court-trees*", "furnishings*", "hundred-*", "hadish-*", "harem-*", "treasury*", "tachara-*", "tripylon-*", "east-wall*", "ground*", "canal*", "quarry*"],
+ "surfaces": {"limestone*": "limestone", "darkstone*": "limestone", "greyfloor*": "limestone", "shaft*": "limestone", "bell*": "limestone", "leaves*": "limestone", "scrolls*": "limestone", "cornice*": "limestone", "plaster*": "plaster"},
+ "groups": [
+  {"name": "doors", "objects": ["gate-doors*"], "store": "light", "size": 2048, "phone": 1024},
+  {"name": "walls", "objects": ["gate-walls*", "gate-roof*"], "store": "light", "size": 2048, "phone": 1024},
+  {"name": "shafts", "objects": ["gate-columns|shaft*"], "store": "light", "unwrap": "round", "size": 2048, "phone": 1024},
+  {"name": "bases", "objects": ["gate-columns|bell*"], "store": "light", "unwrap": "chunks", "size": 1024, "phone": 512},
+  {"name": "capitals", "objects": ["gate-columns*"], "store": "light", "size": 2048, "phone": 1024}
+ ],
+ "lights": {"evening": {"azimuth": 142.3, "altitude": 14.5, "sun": 6.5, "colour": [1, 0.66, 0.38], "sky": 0.8, "exposure": 0.6, "white": 6500, "tint": 10}},
+ "samples": 64,
+ "sources": ["Stone, plaster and sky: Poly Haven, CC0", "Shape: our Persepolis model"]
+}

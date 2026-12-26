@@ -17,4 +17,7 @@ for (const phase of place.phases) {
   }
   console.log(`${phase.id}: ${stops.length} stops`);
 }
+for (const road of place.roads || []) for (const s of [...road.lead, road.hub, ...road.ways.flatMap(w => w.stops)]) { // a road may take the visitor straight to a stop: it must be open ground there
+  const w = new Walk(read(`walk-${s.phase || road.phase}.json`)), p = w.start(...s.at); if (p.z === null || w.blocked(p.x, p.y, p.z)) { bad++; console.error(`road ${road.id}: "${s.title}" is inside a wall`); }
+}
 process.exit(bad ? 1 : 0);

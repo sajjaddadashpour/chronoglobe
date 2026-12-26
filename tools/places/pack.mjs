@@ -14,7 +14,7 @@ const KIND = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16
 const parse = b => { const n = b.readUInt32LE(12); return [JSON.parse(b.subarray(20, 20 + n)), b.subarray(28 + n)]; };
 const write = (j, chunks) => { let J = Buffer.from(JSON.stringify(j)); J = Buffer.concat([J, Buffer.alloc((4 - J.length % 4) % 4, 32)]); const B = Buffer.concat(chunks), h = Buffer.alloc(20), k = Buffer.alloc(8); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + J.length + B.length, 8); h.writeUInt32LE(J.length, 12); h.write('JSON', 16); k.writeUInt32LE(B.length, 0); k.write('BIN\0', 4); return Buffer.concat([h, J, k, B]); };
 // how finely decimals are kept: steps of 2^-n
-const FINE = { POSITION: 10, TEXCOORD_0: 14, TRANSLATION: 10, ROTATION: 14, SCALE: 12 };
+const FINE = { POSITION: 10, TEXCOORD_0: 14, TEXCOORD_1: 15, TRANSLATION: 10, ROTATION: 14, SCALE: 12 };
 
 export const packed = b => !!parse(b)[0].extensionsUsed?.includes(EXT);
 export function pack(bytes) {
