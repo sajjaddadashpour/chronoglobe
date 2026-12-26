@@ -34,13 +34,13 @@ SITE = {}  # tools/places/<slug>/site.json, where a place sets its own hour, gri
 
 def settings(slug, phase=None):
     """The place's own light. A phase may have its own hour: site.json, light.phases.<phase>, with only what differs."""
-    global STEP, LOW, HIGH
+    global STEP, LOW, HIGH, FINE
     f = f'{ROOT}/tools/places/{slug}/site.json'
     if os.path.exists(f):
         SITE.update(json.load(open(f, encoding='utf-8')))
         s = SITE['light']
         LIGHT.update({k: s[k] for k in LIGHT})
-        STEP, LOW, HIGH = s['step'], s['low'], s['high']
+        STEP, LOW, HIGH, FINE = s['step'], s['low'], s['high'], s.get('fine', FINE)  # fine: rays from points indoors
         own = s.get('phases', {}).get(phase, {})
         LIGHT.update({k: v for k, v in own.items() if k in LIGHT})
         LAMP[:] = BOWL * own.get('lamp', s.get('lamp', 1.))
@@ -89,7 +89,7 @@ def spin(q):
 def triangles(folder, phase, close=False, without=()):
     """Every triangle of a phase in plan axes, and the colour it throws back. close: shapes that store their own light in full detail."""
     j, read = glb(f'{folder}/model-{phase}.glb')
-    layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/../surfaces/surfaces.json'))['layers']}
+    layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/' + ('surfaces' if SITE.get('view', {}).get('surfaces') else '../surfaces') + '/surfaces.json'))['layers']}
     colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
     P, C = [], []
 
@@ -182,7 +182,8 @@ def directions(n):
 
 
 def lamplight(job):
-    """Light that comes straight from the lamps to a batch of grid points, and its mean direction."""
+    """Light that comes straight from the lamps to a batch of grid points, and its mean direction. Close to a lamp the direction turns within one step
+    of the grid, so there it counts for less: otherwise a column beside a fire is dark on the side that faces it."""
     o, lamps = job
     E, L = np.zeros((len(o), 3), np.float32), np.zeros((len(o), 3), np.float32)
     for q in lamps:
@@ -196,7 +197,7 @@ def lamplight(job):
         far = np.where(hit['primID'].reshape(-1) < 0, 1e9, hit['tfar'].reshape(-1))
         f = (far > r[k] - .5) / (r[k] ** 2 + 1.) * np.clip(1 - (r[k] / REACH) ** 4, 0, 1) ** 2
         E[k] += f[:, None] * LAMP
-        L[k] += f[:, None] * u * (LAMP @ np.array([.3, .5, .2], np.float32))
+        L[k] += (f * np.minimum(r[k] / (2 * STEP), 1))[:, None] * u * (LAMP @ np.array([.3, .5, .2], np.float32))
     return E, L
 
 
