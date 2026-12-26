@@ -11,7 +11,8 @@ QUALITY = {'colour': 82, 'hollow': 50, 'relief-colour': 72, 'people-colour': 84}
 
 
 def main(names):
-    for folder in ['surfaces', *names]:
+    own = [f'{n}/surfaces' for n in names if os.path.isdir(os.path.join(HOME, n, 'surfaces'))]
+    for folder in ['surfaces', *names, *own]:
         at = os.path.join(HOME, folder)
         os.makedirs(os.path.join(at, 'small'), exist_ok=True)
         for f in sorted(os.listdir(at)):

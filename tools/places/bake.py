@@ -82,7 +82,7 @@ def spin(q):
 def triangles(folder, phase, close=False, without=()):
     """Every triangle of a phase in plan axes, and the colour it throws back. close: shapes that store their own light in full detail."""
     j, read = glb(f'{folder}/model-{phase}.glb')
-    layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/../surfaces/surfaces.json'))['layers']}
+    layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/' + ('surfaces' if SITE.get('view', {}).get('surfaces') else '../surfaces') + '/surfaces.json'))['layers']}
     colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
     P, C = [], []
 

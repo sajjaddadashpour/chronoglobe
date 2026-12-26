@@ -44,14 +44,21 @@ After changing `place.json` or the building code (`build.mjs` packs the models i
 
 The baking, texture, sculpture and relief tools need numpy, and some of them pillow, scipy, trimesh or
 embreex. The head of each file says which. `people.py` needs Python 3.13 and Blender's own module (`bpy`).
-No published plate or photograph of the site is copied: sculptures and reliefs are drawn by code from
-measurements and descriptions.
+At Persepolis no published plate or photograph of the site is copied: sculptures and reliefs are drawn by code from
+measurements and descriptions. The carved wall of Angkor Wat is different, see below.
 
 Two things come from outside, both given to the public domain (CC0). The grain of stone, soil and wood
 comes from scans by Poly Haven and ambientCG, recoloured to what the sources describe. The bodies of the
 people start from the MakeHuman base mesh. Their dress is cut and draped in Blender, their hair and beards
 are sculpted here, and their faces are nobody's portrait. The tools download both packs once and check them.
 
+
+A place may bring its own surfaces: write `"surfaces": true` under `view` in its `site.json` and put the same files in
+`public/places/<slug>/surfaces/`. The first ten layers must keep their order, because the shader knows them by number. Phone
+copies are made with `phones.py <slug>`, and the size test counts the place's own set instead of the shared one.
+
+`"sight": true` under `view` stops the eye from measuring light that lies behind a wall. Without it, a visitor who faces a wall in a
+shaded gallery sees it too dark whenever the far side of the wall is in the sun.
 
 ### Light stored for every spot
 
@@ -221,3 +228,22 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 - The house was dug again in 2024-26. We could not open those reports; they may correct the plan.
 - The music (`music.py`) is invented. The three Egyptian words (`words.py`) follow cuneiform spellings found at Amarna. Neither
   clip, nor the guide, has been listened to by a person yet.
+
+## Angkor Wat: sources and what still needs checking
+
+- What is built: the west half of the south gallery with the king's procession, and one home in the temple grounds, about 1150 CE.
+  Its measurements come from the outline in OpenStreetMap, from Glaize's guide and from two photographs. The home follows the
+  published excavations for its mound, pond, hearth and plants; the house itself is a reconstruction.
+- The carving is made from openly licensed photographs of the real wall (Olaf Tausch, CC BY 3.0; Marcin Konsek and Gerd Eichmann,
+  CC BY-SA 4.0). `reliefs.py` makes shapes from them: outlines traced by hand, rounding read by a free depth model (`depth.py`,
+  Depth Anything V2 Small, Apache 2.0) and fine lines from light and dark. It is an estimate, not a scan. The photographs' colours are
+  not used. The soft light inside the carving is worked out by the same script, from the directions that light has in this gallery, and
+  kept with the relief's colour. **The panels `women` and `audience` must stay under CC BY-SA 4.0**, and the credits in place.json must stay with them.
+- We have straight pictures of about 16 of the 90 metres. They repeat to fill the rest, and the cards of those stretches say so.
+- The captions are seven of the 28 real ones (K. 298, DHARMA database, CC BY-SA 4.0). The letters are a present-day typeface, Moul
+  (SIL Open Font License), not the hand of the carvers.
+- The Old Khmer voice is a computer voice trained on CC0 recordings of Persian. The words are real. How they sounded is our attempt,
+  and a scholar of Old Khmer should check it.
+- Paint: we found no study of colour on this wall, so it is bare stone.
+- Angkor Wat is a living place of worship. The APSARA National Authority looks after it: ask it about the use of pictures of the
+  wall before this place goes live.

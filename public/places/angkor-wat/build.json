@@ -1,0 +1,47 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/angkor-wat/place.json": "ef8b7dc3143aa3ac5225e1d0c41ba3d0186a4585ae2aa5818aec9110105393ae",
+  "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/angkor-wat/model.mjs": "bcae779b3eadc76040edc5a2bcc3e17e7e98b2b019c33bf2987efa39d11be4d7",
+  "tools/places/angkor-wat/garden.mjs": "92fc7c6d47656a3111219b001e5ed3269deaf86764a9ddff6a7fcdcde2bf545e",
+  "public/places/angkor-wat/reliefs.json": "8c0f5f1aa7d4bec7b83d7fc34739a7b3c61611ad58d4c8d34f7bae55ecbe9403",
+  "tools/places/angkor-wat/captions.json": "7d46b329c77de10bea2d29649ed276453e0de026510bbb3db20bc66bceeb8e96",
+  "tools/places/angkor-wat/captions.mjs": "90896ffcd5b99c28b136f67272d59e3b636a50cf2355e7311b5a55441e1d87fa",
+  "tools/places/angkor-wat/carved.mjs": "e52faa3de97a62abae3052d9262f1bb86348721aef5258a416f95a3922f95631",
+  "tools/places/angkor-wat/folk.mjs": "dbdccb24757a017058688fd98e3eb78edddf241cd5acf9c3dadb7e984d74b75f",
+  "tools/places/angkor-wat/home.mjs": "7f75747671e6f8ecea04844c692858847fac1324ff9aebaccee93d681e1d7161",
+  "tools/places/angkor-wat/housework.mjs": "bbbae697b4bdb2478cbd90a2551c465bc261566ae3ddc8379128634fcbca92a7",
+  "tools/places/angkor-wat/traces.json": "4c44f9e8151e56ab30290c51bb72e33cd6395e66f7fad80bcb03622ec78947b6"
+ },
+ "phases": {
+  "procession": {
+   "elements": [
+    "captions",
+    "gallery-ceiling",
+    "gallery-roof",
+    "gallery-walls",
+    "garden",
+    "ground",
+    "hearth",
+    "house",
+    "housework",
+    "mound",
+    "people",
+    "pond",
+    "relief",
+    "relief-fill",
+    "terrace",
+    "trees"
+   ],
+   "triangles": 1635464,
+   "bytes": 1691968,
+   "shape": "7c0e937e366a61e659f096fa7ec669ea08e8b0be6f29cee1775dae4ad52c15ed",
+   "files": {
+    "model-procession.glb": "89c8481bcdccb123ba940383f407f54ecd22ae68f5eb484666fc84d7d65c42c6",
+    "walk-procession.json": "779670a1d110a531ec53b28314751c7f1819482b71af7869a6c501e2a6503009"
+   }
+  }
+ }
+}

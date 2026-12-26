@@ -1,0 +1,13 @@
+{
+ "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
+ "light": {
+  "why": "Our choice: about three in the afternoon in January, in the dry season, worked out for this latitude. The sun stands in the south-west, reaches in between the pillars and lights the floor, and the light thrown back from the floor and the terrace shows the carving.",
+  "box": [-110, 24, -200, -70], "spots": { "rays": 512, "quality": [99, 97] }, "step": 1.0, "low": -3.0, "high": 13.0,
+  "sun": [-0.645, -0.504, 0.574], "sun_colour": [4.3, 3.7, 2.85],
+  "zenith": [0.17, 0.32, 0.64], "horizon": [0.8, 0.82, 0.82], "ground": [0.3, 0.24, 0.17]
+ },
+ "view": {
+  "surfaces": true, "air": 1.6, "glow": [0.6, 0.48, 0.3], "cloud": [0.64, 0.67, 0.74], "mood": [0.6, 1.24, 1.2, 3], "exposure": 1.35, "adapt": 1.0, "sight": true,
+  "shadow": { "at": [-45, -120], "r": 110 }, "ground": { "worn": [-70, -178, 24, 0.7, 0], "bare": [] }
+ }
+}
