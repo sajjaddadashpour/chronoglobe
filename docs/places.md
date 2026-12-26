@@ -237,9 +237,14 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 
 ## Angkor Wat: sources and what still needs checking
 
-- What is built: the west half of the south gallery with the king's procession, and one home in the temple grounds, about 1150 CE.
+- What is built closely: the west half of the south gallery with the king's procession, and one home in the temple grounds, about 1150 CE.
   Its measurements come from the outline in OpenStreetMap, from Glaize's guide and from two photographs. The home follows the
   published excavations for its mound, pond, hearth and plants; the house itself is a reconstruction.
+- Around it stand the rest of the temple, its entrance road, wall and moat, the neighbours' homes and the land out to the hills
+  (`around.mjs`). Where the stone parts stand is mapped (OpenStreetMap, ODbL: keep the credit). Their shapes are plain, and nobody
+  can go inside. The homes follow the grid that the laser survey found, but each one is ours. The hills come from Copernicus DEM
+  GLO-30 (`terrain.py`; keep the credit in place.json). Fields, groves and hamlets are an unconfirmed lead.
+- Thin trunks far away are marked `slim`, so that `bake.py` leaves them out of the light grid; they came out black before.
 - The carving is made from openly licensed photographs of the real wall (Olaf Tausch, CC BY 3.0; Marcin Konsek and Gerd Eichmann,
   CC BY-SA 4.0). `reliefs.py` makes shapes from them: outlines traced by hand, rounding read by a free depth model (`depth.py`,
   Depth Anything V2 Small, Apache 2.0) and fine lines from light and dark. It is an estimate, not a scan. The photographs' colours are
