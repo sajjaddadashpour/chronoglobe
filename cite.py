@@ -41,6 +41,7 @@ CHANGES = _json('data', 'changelog.json')['entries']
 SITES = {s['qid']: s for s in _json('public', 'data', 'sites.json')}
 SITE_SLUGS = _json('data', 'cite', 'sites.json')['sites']        # slug -> Wikidata id
 SITE_SLUG_OF = {q: s for s, q in SITE_SLUGS.items()}
+SITE_PERIODS = _json('public', 'data', 'site_periods.json')['sites']   # Wikidata id -> breaks, later people, whose dates
 SITE_BY_TITLE = {s['title']: q for q, s in SITES.items()}
 FIELD_CHECKS = {'Q1025825': '/shahr-e-sukhteh.html'}              # sites with a longer page that compares their sources
 YEAR_BASES = {int(k): v for k, v in _json('data', 'year_bases.json').items() if not k.startswith('_')}  # copied map -> its source year
@@ -198,10 +199,14 @@ def change_list(entries, pages=None):
     out = []
     for c in sorted(entries, key=lambda c: (c['date'], c['id']), reverse=True):
         src = '; '.join(source_link(s) for s in c.get('sources', []))
+        if src and len(c['sources']) > 3 and not pages:     # a long list would bury the entries under it
+            src = f'<details><summary class="fine">{len(c["sources"])} sources</summary><div class="fine">{src}</div></details>'
+        elif src:
+            src = f'<div class="fine">Sources as cited: {src}</div>'
         pr = f' · <a href="{REPO}/pull/{int(c["pr"])}">pull request #{int(c["pr"])}</a>' if c.get('pr') else ''
         out.append(f'<div class="chg" id="{E(c["id"])}"><b>{E(c["date"])}</b> · {E(c["kind"])}{pr}'
                    f' · <a href="/changes/#{E(c["id"])}">#</a><br>{E(c["summary"])}'
-                   + (f'<div class="fine">Sources as cited: {src}</div>' if src else '')
+                   + src
                    + _noticed(c)
                    + (pages(c) if pages else '') + '</div>')
     return ''.join(out)
@@ -291,6 +296,31 @@ def base_note(y):
             f'Outside the redrawn places, a change between {E(fmt_year(min(b, y)))} and {E(fmt_year(max(b, y)))} {risk}.</p>')
 
 
+PERIOD_WORDS = {'empty': 'Nobody lived here', 'disputed': 'Sources disagree', 'sporadic': 'A few people, some of the time', 'later': 'People later'}
+
+
+def _refs(sources):
+    return ' '.join(f'<a href="{E(x["url"])}">[{E(x["title"])}]</a>' for x in sources)
+
+
+def period_years(p):
+    if p['from'] is None:
+        return ''
+    return f', from c. {fmt_year(p["from"])}' if p['to'] is None else f', c. {fmt_year(p["from"])} to c. {fmt_year(p["to"])}'
+
+
+def periods_block(s):
+    """Breaks and later people, in order of time. A site with none says that nobody has looked yet."""
+    ps = SITE_PERIODS.get(s['qid'], {}).get('periods', [])
+    if not ps:
+        return ('<h2>Breaks and later people</h2><p>None recorded here yet. Nobody has checked. People may have left for a '
+                'while between these dates, or lived here after them.</p>')
+    ps = sorted(ps, key=lambda p: (p['kind'] == 'later', p['from'] if p['from'] is not None else 9999))
+    return ('<h2>Breaks and later people</h2><ul>' + ''.join(
+        f'<li><b>{E(p.get("label") or ("People still live here" if p.get("still") else PERIOD_WORDS[p["kind"]]))}{E(period_years(p))}.</b> {E(p["text"])} <span class="fine">{_refs(p["sources"])}</span></li>'
+        for p in ps) + '</ul><p class="fine">There may be more breaks than the ones listed.</p>')
+
+
 def site_page(slug):
     s = SITES.get(SITE_SLUGS.get(slug))
     if slug not in SITE_SLUGS:
@@ -306,16 +336,24 @@ def site_page(slug):
     b = [f'<h1>{E(title)}</h1><p class="fine">{E(s.get("desc") or "Archaeological site")}</p>',
          f'<p><b>Dates on the map: {E(dates)}</b>, approximate. '
          f'<a href="/?{E(urllib.parse.urlencode({"year": s["start"], "site": title}))}">Open on the globe →</a></p>',
-         '<p>These main dates can include gaps. People may also have lived here later.</p>']
+         '<p>One start and one end cannot say everything. '
+         + ('Breaks and later people are listed below.' if SITE_PERIODS.get(s['qid'], {}).get('periods')
+            else 'We have not looked for breaks or later people at this site yet.') + '</p>',
+         f'<p><a href="/at/{s["lat"]:.2f},{s["lng"]:.2f}/">What every map shows at this point →</a></p>']
     both_mounds = s['qid'] == 'Q192522' and s['end'] == -5600
     if both_mounds:
-        b.append('<p><strong>Which mound?</strong> The map covers both mounds. Its end date of about 5600 BC '
+        b.append('<p><strong>Which mound?</strong> The map covers both. People lived on the East Mound from about 7100 to '
+                 '5950 BC, and on the West Mound from about 6000 to 5600 BC. The end date of about 5600 BC '
                  'follows the <a href="https://www.cambridge.org/core/product/01F804089ECB6CC4AA6E47D452E3B9D1/core-reader">'
                  'West Mound radiocarbon model</a> by Orton and colleagues. '
                  '<a href="https://whc.unesco.org/en/list/1405/">UNESCO</a> describes the western period through 5200 BC. '
                  '<a href="#2026-12-25-catalhoyuk-end">Why the date changed</a></p>')
     if s['qid'] in FIELD_CHECKS:
         b.append(f'<p><a href="{E(FIELD_CHECKS[s["qid"]])}">Compare what the sources say about these dates →</a></p>')
+    b.append(periods_block(s))
+    src = SITE_PERIODS.get(s['qid'], {}).get('dates_from')
+    b.append('<h2>What the two dates mean</h2><p>' + (f'{E(src["text"])} <span class="fine">{_refs(src["sources"])}</span>' if src else
+             'We have not recorded which statement each year came from. They were rounded by hand from the article below.') + '</p>')
     basis = 'Background:' if s['qid'] in FIELD_CHECKS or s['qid'] == 'Q192522' else 'Dates curated from'
     b.append(f'<h2>Where it comes from</h2><ul><li>{basis} <a href="{E(s["url"])}">Wikipedia, {E(title)}</a></li>'
              f'<li>Position: {s["lat"]:.4f}, {s["lng"]:.4f}, from <a href="https://www.wikidata.org/wiki/{E(s["qid"])}">Wikidata {E(s["qid"])}</a></li>'
