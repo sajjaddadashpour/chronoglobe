@@ -33,7 +33,7 @@ s.render.engine = 'CYCLES'
 pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = 'CUDA'; pr.get_devices()
 for dv in pr.devices:
     dv.use = dv.type == 'CUDA'
-s.cycles.device = 'GPU'; s.cycles.samples = 48; s.cycles.use_denoising = True
+s.cycles.device = 'CPU' if sys.argv[-1] == 'CPU' else 'GPU'; s.cycles.samples = 48; s.cycles.use_denoising = True
 s.render.resolution_x, s.render.resolution_y = int(w), int(h)
 s.view_settings.view_transform = 'AgX'
 s.render.filepath = out

@@ -1,7 +1,10 @@
 {
- "_doc": "Showpieces sculpted finer than the rest, for tools/places/pieces.py and the building code. at: plan x, y and z of the model's origin. instead: our own statue, which stands there until the piece has loaded and from afar.",
+ "_doc": "Showpieces sculpted finer than the rest, for tools/places/pieces.py and the building code. at: plan x, y and z of the model's origin. instead: our own statue, which stands there until the piece has loaded and from afar. copies: a shape of ours that stands many times; one model serves all its copies, painted by the rules in the file named by paint. triangles: how many at most, near and far (its carving is in its pictures).",
  "pieces": [
   { "name": "gate-bulls", "groups": ["bull-north", "bull-south"], "instead": "guardian_man", "element": "gate-doors", "material": "statue", "at": [14.475, 125.5, 0], "phases": ["complete", "burned"], "near": 170, "pixels": 2048 },
-  { "name": "west-bulls", "groups": ["bull-west-north", "bull-west-south"], "instead": "guardian_bull", "element": "gate-doors", "material": "statue", "at": [-25.475, 125.5, 0], "phases": ["complete", "burned"], "near": 170, "pixels": 2048 }
+  { "name": "west-bulls", "groups": ["bull-west-north", "bull-west-south"], "instead": "guardian_bull", "element": "gate-doors", "material": "statue", "at": [-25.475, 125.5, 0], "phases": ["complete", "burned"], "near": 170, "pixels": 2048 },
+  { "name": "capital-bull", "groups": ["capital-bull"], "copies": "cap_bull", "paint": "capitals", "phases": ["complete", "burned"], "near": 150, "pixels": 1280, "triangles": [9000, 3000] },
+  { "name": "capital-man", "groups": ["capital-man"], "copies": "cap_man", "paint": "capitals", "phases": ["complete"], "near": 150, "pixels": 1280, "triangles": [9000, 3000] },
+  { "name": "capital-lion", "groups": ["capital-lion"], "copies": "cap_lion", "paint": "capitals", "phases": ["complete"], "near": 150, "pixels": 1280, "triangles": [9000, 3000] }
  ]
 }
