@@ -5,7 +5,7 @@
 Writes public/places/angkor-wat/surfaces/*.webp and surfaces.json, in the format of tools/places/textures.py. The viewer takes them
 in place of the shared set, because site.json says so ("surfaces" under "view").
 Scans: Poly Haven, CC0 (old_sandstone_02, thatch_roof_angled, bamboo_wall, palm_tree_bark, red_laterite_soil_stones,
-brown_mud_leaves_01), one folder each with Diffuse.jpg and nor_gl.jpg. None of them shows Angkor. The stone's own colour is moved to
+leafy_grass, grass_ground), one folder each with Diffuse.jpg and nor_gl.jpg. None of them shows Angkor. The stone's own colour is moved to
 the grey sandstone of the temple; its joints, the courses of the thatch and the weave of the bamboo are drawn here.
 Polished stone, wood, rock and cloth are taken over from the shared set.
 """
@@ -160,12 +160,15 @@ def earth(S, rng):  # trodden soil round the house: laterite, dusted pale
     return shade(c, 1 + .04 * trod), a + .8 * s.sx, b + .8 * s.sy, s.h, 4.0
 
 
-def steppe(S, rng):  # the ground between the homes: low green plants on red-brown soil
-    s = S['leaves']
+def steppe(S, rng):  # the grounds and fields: short grass with fallen leaves, in January still green in most places
+    s, t = S['leaves'], S['turf']
     big = noise(rng, 1, 5, 1)
-    c = s.raw * .80 + s.raw.mean(2, keepdims=True) * .20
-    c = c * np.array([1.0, 1.06, .95]) * 1.45
-    c = paint(c, (150, 132, 92), np.clip(.14 + .14 * big, 0, .45))  # dry season: some of it has turned
+    c = s.raw * .82 + s.raw.mean(2, keepdims=True) * .18
+    c = c / c.mean((0, 1)) * (np.array([104, 108, 68]) / 255.) ** 2.2
+    d = t.raw / t.raw.mean((0, 1)) * (np.array([116, 111, 76]) / 255.) ** 2.2
+    k = np.clip(.42 + .30 * noise(rng, 2, 9, 1), 0, .9)[..., None]
+    c = c * (1 - k) + d * k
+    c = paint(c, (158, 143, 98), np.clip(.10 + .13 * big, 0, .40))  # dry season: some of it has turned
     a, b = slopes(.010 * big, 3.9)
     return c, a + .8 * s.sx, b + .8 * s.sy, s.h, 3.9
 
@@ -228,7 +231,7 @@ def main():
     # the insides of the blocks of old_sandstone_02, away from joints and broken edges
     blocks = [(.02, .055, .27, .175), (.32, .055, .78, .175), (.27, .235, .97, .365), (.14, .43, .97, .57), (.02, .635, .94, .755), (.14, .845, .60, .97), (.65, .845, .98, .97)]
     S = {'rock': plain('old_sandstone_02', blocks, rng, 1.53, 1.6), 'bark': Scan('palm_tree_bark', 90), 'soil': spread(Scan('red_laterite_soil_stones', px=N // 2), rng, 2),
-         'leaves': spread(Scan('brown_mud_leaves_01', px=N // 3), rng, 3), 'thatch': spread(Scan('thatch_roof_angled', px=N // 2), rng, 2), 'bamboo': Scan('bamboo_wall', 40)}
+         'leaves': spread(Scan('leafy_grass', px=N // 2), rng, 2), 'turf': spread(Scan('grass_ground', px=N // 2), rng, 2), 'thatch': spread(Scan('thatch_roof_angled', px=N // 2), rng, 2), 'bamboo': Scan('bamboo_wall', 40)}
     n = len(KINDS)
     col, form, meta = np.zeros((N * n, N, 3), np.uint8), np.zeros((3, N * n, N), np.uint8), []
     for i, fn in enumerate(KINDS):
@@ -240,9 +243,9 @@ def main():
             form[k, s] = np.clip(a, 0, 1) * 255 + .5
         meta.append({'name': fn.__name__, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))]})
         print(fn.__name__, meta[-1], 'slope', round(float(sx.std()), 3), flush=True)
-    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=84, method=5)
+    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=80, method=5)
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):
-        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(74, 74, 50)[k], method=5)
+        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(64, 64, 45)[k], method=5)
     Image.fromarray(np.concatenate(T.STONES).astype(np.uint8)).save(os.path.join(OUT, 'stones.webp'), lossless=True, method=6)
     with open(os.path.join(OUT, 'surfaces.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'_doc': 'Written by tools/places/angkor-wat/surfaces.py. Do not edit.', 'px': N, 'layers': meta}, fh, indent=1)

@@ -1,17 +1,19 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/angkor-wat/place.json": "16cc2f3b40cf5e47c9ff8a69dc61cc7e67c0c5dfc614a8ba11d26b2186f9a8ff",
+  "public/places/angkor-wat/place.json": "3f98c6a8a902b8ad54077038902aba9b73358c7c6776c2c6d4d87f8981c6fccc",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/angkor-wat/model.mjs": "bcae779b3eadc76040edc5a2bcc3e17e7e98b2b019c33bf2987efa39d11be4d7",
-  "tools/places/angkor-wat/garden.mjs": "92fc7c6d47656a3111219b001e5ed3269deaf86764a9ddff6a7fcdcde2bf545e",
+  "tools/places/angkor-wat/model.mjs": "330686adca8777228a2879105d1cb1c9a2043cc1c7a6009f090931497e00763f",
+  "tools/places/angkor-wat/garden.mjs": "d8f138160b9d4ab24105b4ebd3d67c5c7990a7e8c23f9389335091c5f207abc5",
+  "tools/places/angkor-wat/terrain.json": "14ebcec3832febbad5affaa26af213101d9e2a7dbe92100eac4847ad23240fee",
   "public/places/angkor-wat/reliefs.json": "8c0f5f1aa7d4bec7b83d7fc34739a7b3c61611ad58d4c8d34f7bae55ecbe9403",
+  "tools/places/angkor-wat/around.mjs": "c424569b54201e94dfeba674a940c5083a3f75c66e45f1ee9ceaa00adcd9b16e",
   "tools/places/angkor-wat/captions.json": "7d46b329c77de10bea2d29649ed276453e0de026510bbb3db20bc66bceeb8e96",
   "tools/places/angkor-wat/captions.mjs": "90896ffcd5b99c28b136f67272d59e3b636a50cf2355e7311b5a55441e1d87fa",
   "tools/places/angkor-wat/carved.mjs": "e52faa3de97a62abae3052d9262f1bb86348721aef5258a416f95a3922f95631",
   "tools/places/angkor-wat/folk.mjs": "dbdccb24757a017058688fd98e3eb78edddf241cd5acf9c3dadb7e984d74b75f",
-  "tools/places/angkor-wat/home.mjs": "7f75747671e6f8ecea04844c692858847fac1324ff9aebaccee93d681e1d7161",
+  "tools/places/angkor-wat/home.mjs": "49482da00bd065e7ae52fc1e6c0ffa7b4d065ecd403cc5a453e3024a006b8114",
   "tools/places/angkor-wat/housework.mjs": "bbbae697b4bdb2478cbd90a2551c465bc261566ae3ddc8379128634fcbca92a7",
   "tools/places/angkor-wat/traces.json": "4c44f9e8151e56ab30290c51bb72e33cd6395e66f7fad80bcb03622ec78947b6"
  },
@@ -25,22 +27,27 @@
     "garden",
     "ground",
     "hearth",
+    "homes",
     "house",
     "housework",
+    "land",
+    "moat",
     "mound",
     "people",
     "pond",
+    "precinct",
     "relief",
     "relief-fill",
+    "temple",
     "terrace",
     "trees"
    ],
-   "triangles": 1635464,
-   "bytes": 1691968,
-   "shape": "7c0e937e366a61e659f096fa7ec669ea08e8b0be6f29cee1775dae4ad52c15ed",
+   "triangles": 19877746,
+   "bytes": 3896632,
+   "shape": "acbd0b630c9f055bedb0571b32ecdd1eb3c1cd9da5e82f61887ffc0adbde931a",
    "files": {
-    "model-procession.glb": "89c8481bcdccb123ba940383f407f54ecd22ae68f5eb484666fc84d7d65c42c6",
-    "walk-procession.json": "779670a1d110a531ec53b28314751c7f1819482b71af7869a6c501e2a6503009"
+    "model-procession.glb": "0a6fde692c77d9291f2e77aa7fd906586d6d5d39a1f6559198a6adeaba7be482",
+    "walk-procession.json": "3706c2d2ceee3364876650a162476c9aed74e863e119cf8452524046b1ae9a2e"
    }
   }
  }

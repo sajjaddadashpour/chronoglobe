@@ -50,42 +50,48 @@
   "exposure": 1.35,
   "adapt": 1.0,
   "sight": true,
+  "far": 14000,
   "shadow": {
    "at": [
-    -45,
-    -120
+    -40,
+    -100
    ],
-   "r": 110
+   "r": 135
   },
   "ground": {
    "worn": [
-    -70,
-    -178,
-    24,
-    0.7,
-    0
+    0,
+    0,
+    9000,
+    -0.75,
+    0.9
    ],
+   "fields": [
+    840,
+    900
+   ],
+   "wooded": true,
    "bare": []
   }
  },
  "phases": {
   "procession": {
    "origin": [
-    -110.0,
+    -112.0,
     -200.0,
     -3.0
    ],
    "size": [
-    135,
+    225,
     131,
     17
    ]
   }
  },
  "made_from": {
-  "procession": "7c0e937e366a61e659f096fa7ec669ea08e8b0be6f29cee1775dae4ad52c15ed"
+  "procession": "acbd0b630c9f055bedb0571b32ecdd1eb3c1cd9da5e82f61887ffc0adbde931a"
  },
  "fine": {
-  "procession": "7c0e937e366a61e659f096fa7ec669ea08e8b0be6f29cee1775dae4ad52c15ed"
+  "procession": "acbd0b630c9f055bedb0571b32ecdd1eb3c1cd9da5e82f61887ffc0adbde931a"
  }
 }

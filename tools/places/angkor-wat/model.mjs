@@ -2,6 +2,7 @@
 // public/places/angkor-wat/place.json. A number that no source gives is in GUESS below, and is listed there under "assumed".
 import { readFileSync } from 'node:fs';
 import { Geo, carve } from '../lib.mjs';
+import { around, aroundMaterials } from './around.mjs';
 import { bar, doorPost, eaveLeaf, gable, lintel, moulding } from './carved.mjs';
 import { caption, captionMaterials, captionWide } from './captions.mjs';
 import { folk, folkMaterials } from './folk.mjs';
@@ -15,11 +16,11 @@ export const materials = {
   sandstone: { colour: 'eaeef6', surface: 'ashlar', rough: .84 }, smooth: { colour: 'e6eaf2', surface: 'limestone', rough: .74 },
   roof: { colour: 'd8dce2', surface: 'limestone', rough: .88 }, carving: { colour: 'eef2fb', surface: 'plaster', rough: .62, picture: 'carved' },
   wood: { colour: '8a4b2f', surface: 'cedar', rough: .6 }, gilt: { colour: 'c99a45', surface: 'polished', rough: .35, metal: .8 },
-  ...homeMaterials, ...gardenMaterials, ...workMaterials, ...captionMaterials, ...folkMaterials,
+  ...homeMaterials, ...gardenMaterials, ...workMaterials, ...captionMaterials, ...folkMaterials, ...aroundMaterials,
 };
 
 // How finely light is stored for each part, in metres a point; 0 for the grid alone.
-const FINE = { 'gallery-walls': .1, 'gallery-ceiling': .16, 'gallery-roof': .3, 'relief-fill': .05, relief: .05, terrace: .3, mound: .3, house: .1 };
+const FINE = { 'gallery-walls': .1, 'gallery-ceiling': .16, 'gallery-roof': .3, 'relief-fill': .05, relief: .05, mound: .3, house: .1 };
 export const fine = () => (el, mat, copies) => copies > 90 || ['gilt', 'timber'].includes(mat) && copies ? 0 : FINE[el] || 0;
 
 // From sources: the run of the gallery (OpenStreetMap), the 2.45 m passage, the 90 m by 2 m panel (Glaize).
@@ -103,9 +104,7 @@ export function build(S) {
   const along = (g, shape, x0 = W, x1 = E) => g.slab(shape, 'y', -x1, -x0); // a section in (y, z), drawn out along the gallery
 
   // ---------- ground and terrace ----------
-  S.nav.terrain = { xs: [-1500, 1500], ys: [-1500, 1500], h: [[-1.2, -1.2], [-1.2, -1.2]] }; // the plain of Angkor is level; no survey heights are used
-  home(S, -1.2); garden(S, -1.2); housework(S, -1.2); folk(S, -1.2, P, wallFace); stairs(S, 'terrace', 'sandstone', -44, -38, -140, 0, -1.2);
-  S.mesh('terrace', 'sandstone').box(-190, 130, -140, -139, -1.4, .02); S.mesh('terrace', 'sand').box(-190, 130, -139, -60, -.6, 0); S.floor(-190, 130, -140, -60, 0);
+  home(S, -1.2); garden(S, -1.2); housework(S, -1.2); folk(S, -1.2, P, wallFace); around(S, -1.2, { P, STEP, inner, innerS, outer, outerS, SO, wallFace, N, ogive, half, pillar, stairs });
 
   // ---------- base: a moulded plinth ----------
   const stone = S.mesh('gallery-walls', 'sandstone'), smooth = S.mesh('gallery-walls', 'smooth');

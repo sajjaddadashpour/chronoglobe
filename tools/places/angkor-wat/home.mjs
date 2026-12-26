@@ -11,8 +11,7 @@ export const HOME = { mound: [-84, -60, -190, -169], high: 1, slope: 3, pond: [-
 export function home(S, z) {
   const [px0, px1, py0, py1] = HOME.pond, g = S.mesh('ground', 'ground'), top = z + HOME.high;
 
-  // ---------- the ground, with a hollow for the pond ----------
-  for (const [a, b, c, d] of [[-190, px0, -290, -140], [px1, 130, -290, -140], [px0, px1, -290, py0], [px0, px1, py1, -140]]) { g.box(a, b, c, d, z - .4, z); S.floor(a, b, c, d, z); }
+  // ---------- a hollow for the pond; the ground round it is drawn in around.mjs ----------
   // The edge of the pond wanders a little; between it and the square hole in the ground lies flat ground.
   const cx = (px0 + px1) / 2, cy = (py0 + py1) / 2, hw = (px1 - px0) / 2, hh = (py1 - py0) / 2, turn = [...new Set([...Array.from({ length: 72 }, (_, i) => i / 72 * Math.PI * 2 - Math.PI), ...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => Math.atan2(b * hh, a * hw))])].sort((a, b) => a - b), n = turn.length;
   const rim = a => { const c = Math.cos(a), s = Math.sin(a), k = 1 / Math.max(Math.abs(c) / hw, Math.abs(s) / hh); return [cx + c * k, cy + s * k]; }, shore = a => { const c = Math.cos(a), s = Math.sin(a), k = (Math.abs(c / hw) ** 3.2 + Math.abs(s / hh) ** 3.2) ** (-1 / 3.2) * (.91 + .03 * Math.sin(a * 3 + 1) + .02 * Math.sin(a * 7) + .012 * Math.sin(a * 13 + 2)); return [c * k, s * k]; }, ang = u => turn[Math.round(u * n) % n];
@@ -28,7 +27,18 @@ export function home(S, z) {
   });
   S.floor(a, b, c, d, top); S.ramp(a - s, a, c, d, 'x', z, top); S.ramp(b, b + s, c, d, 'x', top, z); S.ramp(a, b, c - s, c, 'y', z, top); S.ramp(a, b, d, d + s, 'y', top, z);
 
-  // ---------- the house on posts ----------
+  hut(S, top);
+
+  // ---------- the cooking place: three stones, a pot for rice and a pot for soup, and a water jar ----------
+  const hx = -65.5, hy = -174.5, pot = k => () => new Geo().lathe([[0, 0], [.1, .01], [.17, .09], [.18, .15], [.13, .23], [.1, .26], [.14, .3], [.12, .3], [.08, .26]].map(q => q.map(v => v * k)), 18);
+  for (let i = 0; i < 3; i++) { const q = i / 3 * Math.PI * 2 + .4; S.put('hearth', 'smooth', 'stone', () => new Geo().ball(0, 0, .06, .11, .09, .1, 9, 6), { x: hx + Math.cos(q) * .2, y: hy + Math.sin(q) * .2, z: top, rot: q }); }
+  S.mesh('hearth', 'char').ball(hx, hy, top, .42, .38, .03, 16, 6);
+  S.put('hearth', 'clay', 'pot', pot(1), { x: hx, y: hy, z: top + .13 }); S.put('hearth', 'clay', 'pot', pot(1), { x: hx + .1, y: hy + .85, z: top });
+  S.put('hearth', 'clay', 'jar', pot(1.9), { x: hx + .5, y: hy - .9, z: top }); S.post(hx, hy, .4, top, top + .6);
+}
+
+// The house on posts, standing on a mound whose top is at `top`.
+export function hut(S, top) {
   const [x0, x1, y0, y1] = HOME.house, f = top + HOME.floor, eave = f + 1.9, ridge = f + 4.3, my = (y0 + y1) / 2, t = S.mesh('house', 'timber');
   const post = (x, y, h) => { S.put('house', 'timber', 'post' + h.toFixed(1), () => new Geo().lathe([[.12, 0], [.11, h], [0, h]], 9), { x, y, z: top }); S.post(x, y, .16, top, top + h); };
   for (let i = 0; i <= 3; i++) {
@@ -49,11 +59,4 @@ export function home(S, z) {
   const lx = (door[0] + door[1]) / 2, rung = i => [y1 + 1.5 - 1.2 * i / 7, top + (HOME.floor + .1) * i / 7];
   for (const k of [-.32, .32]) t.bar([[lx + k, ...rung(0)], [lx + k, ...rung(7)]], .05, 6);
   for (let i = 1; i < 7; i++) t.bar([[lx - .36, ...rung(i)], [lx + .36, ...rung(i)]], .035, 6);
-
-  // ---------- the cooking place: three stones, a pot for rice and a pot for soup, and a water jar ----------
-  const hx = -65.5, hy = -174.5, pot = k => () => new Geo().lathe([[0, 0], [.1, .01], [.17, .09], [.18, .15], [.13, .23], [.1, .26], [.14, .3], [.12, .3], [.08, .26]].map(q => q.map(v => v * k)), 18);
-  for (let i = 0; i < 3; i++) { const q = i / 3 * Math.PI * 2 + .4; S.put('hearth', 'smooth', 'stone', () => new Geo().ball(0, 0, .06, .11, .09, .1, 9, 6), { x: hx + Math.cos(q) * .2, y: hy + Math.sin(q) * .2, z: top, rot: q }); }
-  S.mesh('hearth', 'char').ball(hx, hy, top, .42, .38, .03, 16, 6);
-  S.put('hearth', 'clay', 'pot', pot(1), { x: hx, y: hy, z: top + .13 }); S.put('hearth', 'clay', 'pot', pot(1), { x: hx + .1, y: hy + .85, z: top });
-  S.put('hearth', 'clay', 'jar', pot(1.9), { x: hx + .5, y: hy - .9, z: top }); S.post(hx, hy, .4, top, top + .6);
 }

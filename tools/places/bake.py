@@ -99,8 +99,8 @@ def triangles(folder, phase, close=False, without=()):
         if n['name'].removesuffix('|far') in exact and n['name'].endswith('|far'):
             continue
         e, prim = n['extras'], j['meshes'][n['mesh']]['primitives'][0]
-        if 'near' in e and n['name'] not in exact or 'merlon' in n['name'] or 'brazier' in n['name'] or e['element'] == 'people' or e['material'] == 'flame' or j['materials'][prim['material']]['extras'].get('leaf'):
-            continue  # leaves let light through; their shadows are drawn by the viewer
+        if 'near' in e and n['name'] not in exact or 'merlon' in n['name'] or 'brazier' in n['name'] or e['element'] == 'people' or e['material'] == 'flame' or j['materials'][prim['material']]['extras'].get('leaf') or j['materials'][prim['material']]['extras'].get('slim'):
+            continue  # leaves let light through; their shadows are drawn by the viewer. slim: trunks, too thin for a grid this wide
         p, f, c = read(prim['attributes']['POSITION']).astype(np.float32), read(prim['indices']).astype(np.int64).reshape(-1, 3), colour[prim['material']]
         i = n.get('extensions', {}).get('EXT_mesh_gpu_instancing')
         if i:

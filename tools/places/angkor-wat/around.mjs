@@ -1,0 +1,232 @@
+// Everything round the gallery: the rest of the temple, its terrace, entrance road, wall and moat, the homes of the temple
+// grounds, and the land out to the hills. Where the stone parts stand is mapped (OpenStreetMap); the heights that Glaize gives are
+// kept. Shapes are simpler than in the gallery itself: no carving is copied here. Broken towers are drawn whole, as we think they
+// were. Homes follow the grid that the laser survey found, but each one, and every tree, is ours (see place.json).
+import { readFileSync } from 'node:fs';
+import { Geo, random } from '../lib.mjs';
+import { bar, eaveLeaf, gable, leaf, moulding } from './carved.mjs';
+import { planter } from './garden.mjs';
+import { HOME, hut } from './home.mjs';
+
+export const aroundMaterials = {
+  laterite: { colour: 'b98468', surface: 'masonry', rough: .95 }, hollow: { colour: '3a342c', surface: 'limestone', rough: 1 }, way: { colour: 'e2d6c8', surface: 'earth', rough: .97, bump: .6 },
+  moat: { colour: '46564a', surface: 'polished', rough: .1, water: 1 }, wood_far: { colour: '6f8046', surface: 'steppe', rough: 1 },
+};
+
+const TAU = Math.PI * 2, land = JSON.parse(readFileSync(new URL('./terrain.json', import.meta.url)));
+// From sources: Glaize gives the 62 m from the causeway to the top, the 42 m of the middle tower, the causeway 1.5 m above the ground,
+// 8 m of paving and 9.4 m in all. LEVEL 2 and the heights of the broken towers are our estimates.
+const ROAD = .3, TOP = ROAD + 62, HIGH3 = TOP - 42, HIGH2 = 10;
+export const EDGE = { west: -184, east: 146, south: -127, north: 128.5 }, MOAT = { out: [-775, 722, -639.5, 642], in: [-580, 537, -445.5, 451], west: [-7.2, 5.2], east: [-37, 27] };
+const PONDS = [[-281, -204, 35, 82], [-279.5, -204.5, -81, -31]], WALL = { x: [-541, 487], y: [-404.5, 406.5], high: 4.4 };
+
+const rect = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
+const turn = (x, y, rot) => { const c = Math.cos(rot), s = Math.sin(rot); return [x * c - y * s, x * s + y * c]; };
+const smooth = v => v * v * (3 - 2 * v), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function waves(seed) { // soft random hills and hollows from 0 to 1
+  const h = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7 + seed * 17.3) * 43758.5453; return s - Math.floor(s); };
+  return (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = smooth(x - i), v = smooth(y - j); return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v; };
+}
+
+export function around(S, z, K) {
+  const { P, STEP, ogive, half } = K, once = {};
+  const vault = (w, rise) => ogive(-w, w, 0, rise);
+  const put = (el, mat, kind, make, at, far, near) => S.put(el, mat, kind, make, at, far, near);
+
+  // ---------- pieces that repeat; the near shapes show a grain that the far ones leave out ----------
+  // Tile rib over a vault one wide to each side and one high, stretched to size.
+  const rib = n => () => { const g = new Geo(), L = ogive(-1, 1, 0, 1, n), o = L.map(([y, h]) => [y * 1.018, h * 1.02 + .006]); for (let i = 0; i + 1 < L.length; i++) for (const s of [-1, 1]) { const a = L[i], b = L[i + 1], A = o[i], B = o[i + 1]; s < 0 ? g.quad([0, ...A], [-.085, ...a], [-.085, ...b], [0, ...B]) : g.quad([.085, ...a], [0, ...A], [0, ...B], [.085, ...b]); } return g; };
+  const none = () => new Geo();
+  const gableAt = (el, x, y, h, rot, w, up) => put(el, 'smooth', 'gable', () => gable(1, 1), { x, y, z: h, rot, s: [w, Math.min(1.6, w), up] }, () => { const g = new Geo(), L = [[1.02, 0], [.93, .3], [.62, .62], [.3, .86], [0, 1.24], [-.3, .86], [-.62, .62], [-.93, .3], [-1.02, 0]], In = k => L.map(([a, b]) => [a * k, b * k]); g.slab(L, 'x', .02, .3); for (const [o, i, y] of [[1, .86, -.07], [.7, .58, -.03]]) for (let n = 0; n + 1 < L.length; n++) g.slab([In(o)[n], In(o)[n + 1], In(i)[n + 1], In(i)[n]], 'x', y, .04); g.slab([[-.13, 0], [.13, 0], [.2, .22], [0, .5], [-.2, .22]], 'x', -.06, .04); return g; }, 42);
+  const windowAt = (el, x, y, h, rot, k = 1) => {
+    put(el, 'hollow', 'window', () => new Geo().quad([-.62, -.02, 0], [.62, -.02, 0], [.62, -.02, 1.5], [-.62, -.02, 1.5]), { x, y, z: h, rot, s: k });
+    put(el, 'smooth', 'frame', () => { const g = new Geo().box(-.8, .8, -.1, .02, -.16, 0).box(-.8, .8, -.1, .02, 1.5, 1.68).box(-.78, -.62, -.08, .02, 0, 1.5).box(.62, .78, -.08, .02, 0, 1.5), b = bar(1.5)(); for (let i = 0; i < 6; i++) g.add(b, { x: -.52 + i * .208, y: -.05 }); return g; }, { x, y, z: h, rot, s: k },
+      () => { const g = new Geo().box(-.8, .8, -.1, .02, -.16, 0).box(-.8, .8, -.1, .02, 1.5, 1.68).box(-.78, -.62, -.08, .02, 0, 1.5).box(.62, .78, -.08, .02, 0, 1.5); for (let i = 0; i < 6; i++) g.quad([-.58 + i * .208, -.06, 0], [-.46 + i * .208, -.06, 0], [-.46 + i * .208, -.06, 1.5], [-.58 + i * .208, -.06, 1.5]); return g; }, 34);
+  };
+  const doorAt = (el, x, y, h, rot, w = .75, up = 2.3) => (put(el, 'hollow', 'door', () => new Geo().quad([-1, -.03, 0], [1, -.03, 0], [1, -.03, 1], [-1, -.03, 1]), { x, y, z: h, rot, s: [w, 1, up] }), put(el, 'smooth', 'door-frame', () => { const g = new Geo(); for (const s of [-1, 1]) { const a = s < 0 ? -1.34 : 1; g.box(a, a + .34, -.16, .02, 0, 1).box(a - .06, a + .40, -.2, .02, 0, .1).box(a - .06, a + .40, -.2, .02, .92, 1); } return g.box(-1.45, 1.45, -.2, .02, 1, 1.19).box(-1.6, 1.6, -.26, .02, 1.19, 1.25); }, { x, y, z: h, rot, s: [w, 1, up] }));
+  const vaultAt = (el, x, y, h, rot, L, w, rise) => { // roof along local x, with ribs, eave leaves and a crest
+    const V = vault(w, rise); S.mesh(el, 'roof').add(new Geo().slab(V, 'y', -L / 2, L / 2).box(-L / 2, L / 2, -.14, .14, Math.max(...V.map(q => q[1])) - .1, Math.max(...V.map(q => q[1])) + .16), { x, y, z: h, rot });
+    const n = Math.max(1, Math.round(L / .34)); for (let i = 0; i < n; i++) { const u = (i + .5) * L / n - L / 2, [a, b] = turn(u, 0, rot); put(el, 'roof', 'rib', rib(5), { x: x + a, y: y + b, z: h, rot, s: [1, w, rise] }, none, 85); for (const s of [-1, 1]) { const [c, d] = turn(u, s * w, rot); put(el, 'roof', 'eave', eaveLeaf, { x: x + c, y: y + d, z: h - .05, rot: rot + (s > 0 ? Math.PI : 0), s: 1.2 }, none, 42); } }
+  };
+  // A vaulted hall along local x: walls with mouldings, windows on the long sides, a gable and a door at each end.
+  const hall = (el, x, y, rot, L, w, h, wall, rise, { windows = 3, ends = [1, 1], base = 0, door = 1, solid = true } = {}) => {
+    const g = new Geo(), f = new Geo(), R = rect(-L / 2, L / 2, -w, w); g.ring(R, h, h + wall);
+    moulding(f, R, [[0, h], [.16, h], [.16, h + .28], [.08, h + .36], [.12, h + .5], [.02, h + .66], [0, h + .66]]); moulding(f, R, [[0, h + wall - .9], [.08, h + wall - .84], [.03, h + wall - .7], [.03, h + wall - .5], [.14, h + wall - .38], [.14, h + wall - .26], [.3, h + wall], [0, h + wall]]);
+    if (base) { const k = base / 2.45, b = moulding(g, R, STEP.slice(0, 17).map(([d, q]) => [1.5 - d, h - base + q * k])); g.cap(b(1.4), h); }
+    S.mesh(el, 'sandstone').add(g, { x, y, rot }); S.mesh(el, 'smooth').add(f, { x, y, rot }); vaultAt(el, x, y, h + wall, rot, L - .3, w + .3, rise);
+    for (const s of [-1, 1]) {
+      const r = rot + s * Math.PI / 2; if (ends[s > 0 ? 1 : 0]) { const [a, b] = turn(s * (L / 2 + .06), 0, rot); gableAt(el, x + a, y + b, h + wall - .02, r, w + .25, rise * 1.42); if (door) doorAt(el, x + a, y + b, h, r, Math.min(.85, w * .42), Math.min(2.5, wall * .7)); }
+      const n = Math.floor((L - 1.5) / windows); for (let i = 0; i < n; i++) { const [a, b] = turn((i + .5 - n / 2) * windows, s * w, rot); windowAt(el, x + a, y + b, h + wall * .24, rot + (s > 0 ? Math.PI : 0), Math.min(1.25, wall / 3.6)); }
+    }
+    if (solid) { const [a, b] = turn(L / 2 + (base ? 1.5 : .1), w + (base ? 1.5 : .1), rot), A = Math.abs(a), B = Math.abs(b), E = Math.abs(turn(L / 2 + (base ? 1.5 : .1), -w - (base ? 1.5 : .1), rot)[0]), F = Math.abs(turn(L / 2 + (base ? 1.5 : .1), -w - (base ? 1.5 : .1), rot)[1]); S.solid(x - Math.max(A, E), x + Math.max(A, E), y - Math.max(B, F), y + Math.max(B, F), h - base - 1, h + wall); }
+  };
+  const cross = (el, x, y, rot, L, w, M, v, h, wall, rise, o = {}) => { hall(el, x, y, rot, L, w, h, wall, rise, o); hall(el, x, y, rot + Math.PI / 2, M, v, h, wall, rise, o); };
+
+  // Tower with many corners: a cross-shaped plan stepped in, storeys that shrink, and a crown of lotus petals.
+  const RED = (() => { const q = [[1, .40], [.90, .40], [.90, .60], [.77, .60], [.77, .77], [.60, .77], [.60, .90], [.40, .90], [.40, 1]]; return [0, 1, 2, 3].flatMap(i => q.map(p => turn(...p, i * Math.PI / 2))); })();
+  const tower = (r, body, tall, floors, plain) => () => { // r: half width; body: height of the walls; tall: height of the whole
+    const g = new Geo(), rings = (L, P0) => { for (let i = 0; i + 1 < L.length; i++) for (let j = 0; j < P0.length; j++) { const a = P0[j], b = P0[(j + 1) % P0.length], [r0, z0] = L[i], [r1, z1] = L[i + 1]; g.quad([a[0] * r0, a[1] * r0, z0], [b[0] * r0, b[1] * r0, z0], [b[0] * r1, b[1] * r1, z1], [a[0] * r1, a[1] * r1, z1]); } };
+    const storey = (r0, r1, z0, H, foot) => { const at = t => z0 + H * t; rings([[r0 * 1.05, z0], [r0 * 1.05, at(foot * .5)], [r0, at(foot)], [r0, at(.60)], [r0 * 1.05, at(.65)], [r0 * 1.02, at(.70)], [r0 * 1.11, at(.79)], [r0 * 1.11, at(.86)], [r0 * 1.03, at(.92)], [r1 * 1.05, at(1)]], RED); };
+    const flame = (x, y, h, a, tallness, wide) => { const l = new Geo(); leaf(l, [0, 0], [0, 1], tallness, wide, 0, wide * .5); g.add(l, { x, y, z: h, rot: a }); };
+    const crownAt = body + (tall - body) * .74, R = Array.from({ length: floors + 1 }, (_, i) => r * (1 - .50 * (i / floors) ** 1.55)), W = Array.from({ length: floors }, (_, i) => 1.18 - .36 * i / (floors - 1)), sum = W.reduce((a, b) => a + b, 0);
+    storey(r, R[0] * .97, 0, body, .12); let h = body;
+    for (let i = 0; i < floors; i++) {
+      const H = (crownAt - body) * W[i] / sum, k = R[i] * .97; storey(k, R[i + 1] * .97, h, H, .1);
+      for (const [n, p] of RED.entries()) { const m = Math.hypot(...p), a = Math.atan2(p[1], p[0]) + Math.PI / 2; if (!plain && n % 9 % 2 === 0) flame(p[0] * k * 1.08, p[1] * k * 1.08, h + H * .84, a, H * .44, k * .085 / m); }
+      for (let q = 0; q < 4; q++) { const a = q * Math.PI / 2, [x, y] = turn(0, -k * 1.03, a), face = new Geo().slab([[-.42 * k, 0], [.42 * k, 0], [.44 * k, H * .52], [.27 * k, H * .74], [0, H * 1.06], [-.27 * k, H * .74], [-.44 * k, H * .52]], 'x', -.05 * k, .16 * k); if (!plain) { face.box(-.2 * k, .2 * k, -.09 * k, 0, H * .05, H * .5); leaf(face, [0, H * .56], [0, 1], H * .36, .1 * k, -.05 * k, .05 * k); } g.add(face, { x, y, z: h, rot: a }); }
+      h += H;
+    }
+    const c = R[floors] * .93, T = tall - crownAt, at = t => crownAt + T * t; // the crown
+    g.lathe([[c * .98, at(0)], [c * 1.10, at(.10)], [c * 1.05, at(.24)], [c * .84, at(.30)], [c * .88, at(.38)], [c * .78, at(.50)], [c * .58, at(.55)], [c * .58, at(.62)], [c * .44, at(.72)], [c * .26, at(.77)], [c * .20, at(.86)], [c * .09, at(.93)], [0, at(1)]], plain ? 14 : 24);
+    if (!plain) for (const [k, t, n, s] of [[1.08, .06, 16, .30], [.88, .32, 14, .25], [.60, .56, 10, .2]]) for (let i = 0; i < n; i++) { const a = (i + .5) / n * TAU; flame(Math.cos(a) * c * k, Math.sin(a) * c * k, at(t), a + Math.PI / 2, T * s, c * .19); }
+    return g;
+  };
+
+  // Broad steps facing local south, from the edge down; and the slope a visitor walks on.
+  const steps = (el, mat, x, y, rot, w, high, low, tread = .32, walk = true) => {
+    const n = Math.max(2, Math.ceil((high - low) / .24)), g = new Geo(), rise = (high - low) / n; for (let i = 0; i < n; i++) g.box(-w, w, -(i + 1) * tread, -i * tread + .02, low - .3, high - (i + 1) * rise + .001);
+    for (const s of [-1, 1]) { const a = s < 0 ? -w - .5 : w; g.box(a, a + .5, -n * tread * .55, 0, low - .3, high - .03).box(a, a + .5, -n * tread, -n * tread * .55, low - .3, low + (high - low) * .5); } S.mesh(el, mat).add(g, { x, y, rot }); if (!walk) return;
+    const [a, b] = turn(-w, -n * tread, rot), [c, d] = turn(w, 0, rot), side = Math.abs(Math.sin(rot)) > .5, up = side ? c > a : d > b; S.ramp(x + Math.min(a, c), x + Math.max(a, c), y + Math.min(b, d), y + Math.max(b, d), side ? 'x' : 'y', up ? low : high, up ? high : low);
+  };
+  // Balustrade shaped as a snake's body on blocks.
+  const naga = (el, x0, y0, x1, y1, h) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(L / 2.4)), rot = Math.atan2(y1 - y0, x1 - x0); S.mesh(el, 'smooth').bar([[x0, y0, h + .72], [x1, y1, h + .72]], .19, 7); for (let i = 0; i <= n; i++) put(el, 'smooth', 'block', () => new Geo().box(-.24, .24, -.2, .2, 0, .56), { x: x0 + (x1 - x0) * i / n, y: y0 + (y1 - y0) * i / n, z: h, rot }); S.nav.bars ||= []; S.nav.bars.push({ l: [x0, y0, x1, y1, .15], z: h - .1, h: h + 1 });
+    for (const [x, y, r] of [[x0, y0, rot + Math.PI / 2 + Math.PI], [x1, y1, rot + Math.PI / 2]]) put(el, 'smooth', 'heads', () => { const g = new Geo(); for (let i = 0; i < 7; i++) { const a = (i - 3) * .3; leaf(g, [Math.sin(a) * .3, .55 + .1 * Math.cos(a)], [Math.sin(a), Math.cos(a)], .74 - .04 * Math.abs(i - 3), .12, -.02, .13); } g.slab(Array.from({ length: 15 }, (_, i) => { const a = (i / 14 - .5) * 2.5; return [Math.sin(a) * .92, .5 + Math.cos(a) * (.92 + .1 * Math.cos(a * 2))]; }).concat([[-.3, .1], [.3, .1]]).reverse(), 'x', .02, .13); return g.ball(0, .05, .62, .3, .22, .4, 8, 6); }, { x, y, z: h, rot: r }); };
+
+  // ---------- the level ground, cut open for ponds and moat; beyond it, the hills ----------
+  const g = S.mesh('ground', 'ground'), holes = [], homes = [], rnd = random(77), [bx, by] = land.inner;
+  { // homes on the grid: a mound every 50 m or so, its pond to the north-east
+    const mx = (HOME.mound[0] + HOME.mound[1]) / 2, my = (HOME.mound[2] + HOME.mound[3]) / 2, ways = [-463, -407, -355, -299, -142, 15.5, 129];
+    for (const side of [-1, 1]) for (let j = 0; j < 5; j++) for (let i = -8; i <= 10; i++) { const x = mx + 52 * i + (i ? rnd() * 5 - 2.5 : 0), y = side * (-my + 50 * j) + (side > 0 ? -8 : 0) + rnd() * 4 - 2; if (side < 0 && !i && !j) continue; if (ways.some(w => Math.abs(w - x) < 16) || x < -515 || x > 462 || Math.abs(y) > 382) continue; homes.push({ x, y, pond: [x + 28, y + 23], house: rnd() < .8, rot: rnd() < .5 ? 0 : Math.PI, k: .9 + rnd() * .15 }); }
+  }
+  for (const h of homes) holes.push([h.pond[0] - 7, h.pond[0] + 7, h.pond[1] - 6.5, h.pond[1] + 6.5]); holes.push(HOME.pond, ...PONDS);
+  const [o0, o1, o2, o3] = MOAT.out, [i0, i1, i2, i3] = MOAT.in, [w0, w1] = MOAT.west, [e0, e1] = MOAT.east, water = [[o0, i0, w1, i3], [o0, i0, i2, w0], [i1, o1, e1, i3], [i1, o1, i2, e0], [o0, o1, i3, o3], [o0, o1, o2, i2]];
+  { // strips from south to north, each cut where a hole lies
+    const all = [...holes, ...water, [EDGE.west, EDGE.east, EDGE.south, EDGE.north]], ys = [...new Set([-by, by, ...all.flatMap(q => [q[2], q[3]])])].filter(v => Math.abs(v) <= by).sort((p, q) => p - q);
+    for (let j = 0; j + 1 < ys.length; j++) { const [c, d] = [ys[j], ys[j + 1]], cut = all.filter(q => q[2] < d - 1e-6 && q[3] > c + 1e-6).sort((p, q) => p[0] - q[0]); let x = -bx; for (const q of [...cut, [bx, bx]]) { if (q[0] > x + 1e-6) g.quad([x, c, z], [q[0], c, z], [q[0], d, z], [x, d, z]); x = Math.max(x, q[1]); } }
+    g.quad([EDGE.west, EDGE.south, 0], [EDGE.east, EDGE.south, 0], [EDGE.east, EDGE.north, 0], [EDGE.west, EDGE.north, 0]);
+  }
+  { const { xs, ys, h } = land, W = xs.length, id = h.map((r, j) => r.map((v, i) => { const s = (a, b, c, d) => (h[c]?.[a] ?? v) - (h[d]?.[b] ?? v), nx = -s(i + 1, i - 1, j, j) / ((xs[i + 1] ?? xs[i]) - (xs[i - 1] ?? xs[i])), ny = -s(i, i, j + 1, j - 1) / ((ys[j + 1] ?? ys[j]) - (ys[j - 1] ?? ys[j])), l = Math.hypot(nx, ny, 1); return g.vert(xs[i], ys[j], z + v, nx / l, ny / l, 1 / l); }));
+    for (let j = 0; j + 1 < ys.length; j++) for (let i = 0; i + 1 < W; i++) if (!(xs[i] >= -bx && xs[i + 1] <= bx && ys[j] >= -by && ys[j + 1] <= by)) g.i.push(id[j][i], id[j][i + 1], id[j + 1][i + 1], id[j][i], id[j + 1][i + 1], id[j + 1][i]);
+    S.nav.terrain = { xs: [-1500, 1500], ys: [-1500, 1500], h: [[z, z], [z, z]] }; } // the plain is level; no survey heights are used near the temple
+
+  // ---------- the terrace of the temple ----------
+  const T = [[EDGE.west, EDGE.south], [EDGE.east, EDGE.south], [EDGE.east, EDGE.north], [EDGE.west, EDGE.north]], face = S.mesh('terrace', 'sandstone');
+  moulding(face, T, [[.5, z - .2], [.5, z + .18], [.32, z + .26], [.32, z + .74], [.44, z + .86], [.44, .03], [-.55, .03], [-.55, -.05]]); S.nav.courts.push({ poly: T, z: 0 });
+  for (const [x, w] of [[15.5, 4.6], [-139, 3.6], [124.5, 3.6]]) { steps('terrace', 'sandstone', x, EDGE.south - .45, 0, w, 0, z); steps('terrace', 'sandstone', x, EDGE.north + .45, Math.PI, w, 0, z); } steps('terrace', 'sandstone', EDGE.east + .45, 0, Math.PI / 2, 3.6, 0, z);
+  for (const [x, w] of [[15.5, 4.6], [-139, 3.6], [124.5, 3.6]]) { S.floor(x - w, x + w, EDGE.south - .46, EDGE.south + .3, 0); S.floor(x - w, x + w, EDGE.north - .3, EDGE.north + .46, 0); } S.floor(EDGE.east - .3, EDGE.east + .46, -3.6, 3.6, 0);
+
+  // ---------- paths of trodden earth: raised a little in the middle, ragged at the sides ----------
+  const soft = waves(4), path = (L, w, h) => { // L: corner points
+    const pts = []; for (let i = 0; i + 1 < L.length; i++) { const [a, b] = [L[i], L[i + 1]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3.6); for (let k = i ? 1 : 0; k <= n; k++) pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
+    S.mesh('ground', 'way').sheet(4, pts.length - 1, (u, v) => { const i = Math.round(v * (pts.length - 1)), p = pts[i], a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, s = 2 * u - 1, k = w * s * (.78 + .5 * soft(p[0] * .37 + 9 * Math.sign(s), p[1] * .37)) , e = Math.abs(s); return [p[0] + (b[1] - a[1]) / l * k, p[1] - (b[0] - a[0]) / l * k, h + (e > .99 ? -.03 : .035 + .05 * (1 - e))]; });
+  };
+  const yS = EDGE.south - 2.4, yN = EDGE.north + 2.4;
+  path([[-176, -106.2], [140, -105.6]], 1.7, 0); path([[-176, 107], [140, 107]], 1.7, 0); path([[139, -105.6], [139, 107]], 1.5, 0); path([[15.5, -104], [15.5, EDGE.south]], 2.2, 0); path([[-139, -106], [-139, EDGE.south]], 1.5, 0); path([[-98.9, -106], [-98.9, -101]], 1.2, 0); path([[13, 106], [13, EDGE.north]], 1.8, 0);
+  path([[15.5, yS], [15.5, -394]], 2.4, z); path([[-139, yS], [-142, -392]], 2, z); path([[124.5, yS], [129, -392]], 2, z); path([[-500, -149], [-139, -150.5], [15, -148.5], [129, -150], [455, -148]], 2, z);
+  path([[13, yN], [12, 396]], 2.4, z); path([[-139, yN], [-142, 385]], 2, z); path([[124.5, yN], [127, 385]], 2, z); path([[-500, 151], [-139, 152], [15, 150], [129, 151], [455, 150]], 2, z);
+  for (const x of [-463, -407, -355, -299]) { path([[x, -11], [x + 4, -392]], 1.5, z); path([[x, 9], [x + 3, 385]], 1.5, z); }
+  path([[11, -149], [-20, -152], [-44, -166.4], [-58, -166.4]], .9, z); // the way to the home we visit
+  for (const h of homes) path([[h.x, h.y - 13], [h.x + 1, h.y - 18], [h.x + (rnd() - .5) * 8, h.y - (h.y < 0 ? 26 : 25)]], .55, z);
+
+  // ---------- the rest of the first gallery ----------
+  const wing = (el, x, y, rot, L, low = 0) => { // as the south gallery: solid wall on the court side, open rows of pillars outside
+    const Y = v => v - K.N, sec = q => q.map(([a, b]) => [Y(a), b]), B = new Geo(), F = new Geo(), O = new Geo(), run = (m, q) => m.slab(sec(q), 'y', -L / 2, L / 2), top = P + 4.3, sill = P + 3.24;
+    run(B, [...STEP.map(([d, h]) => [K.SO + d, h]), [K.N + .9, P], ...STEP.filter(([d]) => d < .6).reverse().map(([d, h]) => [K.N + .9 - d, h])]); run(B, [[K.wallFace, P], [K.N, P], [K.N, top], [K.wallFace, top]]);
+    run(B, [[K.outer, P + 2.02], [K.outer, P + 2.3], [K.outerS, P + 2.3], [K.outerS, P + 2.02]]); run(B, [[K.innerS, P + 2.8], [K.inner, P + 2.8], [K.inner + .2, sill + .7], [K.inner + .2, top], [K.innerS - .2, top], [K.innerS, top - .6]]);
+    run(F, [[K.wallFace, P], [K.wallFace - .12, P], [K.wallFace - .12, P + .3], [K.wallFace - .05, P + .75], [K.wallFace, P + .81]]);
+    const V = ogive(K.innerS - .3, K.N + .3, top, 1.7), A = half(K.outerS - .3, K.innerS, P + 2.3, .92), under = half(K.outer, K.innerS, P + 2.3, .64); run(O, V); run(O, [...A, ...[...under].reverse()]);
+    for (const [m, q] of [['sandstone', B], ['smooth', F], ['roof', O]]) S.mesh(el, m).add(q, { x, y, z: low, rot });
+    const at = (u, v) => { const [a, b] = turn(u, Y(v), rot); return { x: x + a, y: y + b, rot }; }, n = Math.round(L / 2.11), box = (w, h) => () => new Geo().box(-w / 2, w / 2, -w / 2, w / 2, 0, h);
+    for (let i = 0; i <= n; i++) for (const [h, v] of [[2.8, (K.inner + K.innerS) / 2], [2.02, (K.outer + K.outerS) / 2]]) put(el, 'smooth', 'pillar' + h, K.pillar(.4, h), { ...at(-L / 2 + .25 + (L - .5) * i / n, v), z: P + low }, box(.4, h), 26);
+    const c = (K.innerS + K.N) / 2, w = (K.N - K.innerS) / 2 + .3, m = Math.round(L / .34); for (let i = 0; i < m; i++) { const u = (i + .5) * L / m - L / 2; put(el, 'roof', 'rib', rib(5), { ...at(u, c), z: top + low, s: [1, w, 1.7] }, none, 85); put(el, 'roof', 'low-rib', () => { const e = new Geo(), Q = A.map(([a, b]) => [a - K.innerS, b - P - 2.3]); for (let i = 0; i + 1 < Q.length; i++) { const a = Q[i], b = Q[i + 1]; e.quad([0, a[0], a[1] + .06], [-.085, ...a], [-.085, ...b], [0, b[0], b[1] + .06]).quad([.085, ...a], [0, a[0], a[1] + .06], [0, b[0], b[1] + .06], [.085, ...b]); } return e; }, { ...at(u, K.innerS), z: P + 2.3 + low }, none, 70); for (const [v, h] of [[K.innerS - .3, top], [K.outerS - .3, P + 2.3]]) put(el, 'roof', 'eave', eaveLeaf, { ...at(u, v), z: h - .04 + low, s: 1.2 }, none, 42); }
+    const q = [at(-L / 2, K.SO), at(L / 2, K.N + .5)]; S.solid(Math.min(q[0].x, q[1].x), Math.max(q[0].x, q[1].x), Math.min(q[0].y, q[1].y), Math.max(q[0].y, q[1].y), z, P + low + 4);
+  };
+  const H2 = Math.PI / 2, el = 'temple', gateway = (e, x, y, rot, L, w, M, v, h, base) => { cross(e, x, y, rot, L, w, M, v, h, 5.2, 2.1, { base, windows: 2.7 }); };
+  wing(el, 57.3, -80.9, 0, 75.7); wing(el, -44, 82.2, Math.PI, 105); wing(el, 57, 82.2, Math.PI, 76); for (const [y, L] of [[-55.5, 51], [55.8, 53]]) { wing(el, -97.3, y, -H2, L); wing(el, 99.8, y, H2, L); }
+  for (const [x, y] of [[-98.6, 86.3], [102.3, 86.3], [102.3, -85.2]]) { const e = x < 0 ? -1 : 1, n = y < 0 ? -1 : 1; gateway(el, x + e * 2.2, y, 0, 19, 3.6, 0, 0, P, 3.2); hall(el, x, y + n * 1.2, H2, 18.5, 3.6, P, 5.2, 2.1, { base: 3.2, windows: 2.7 }); }
+  gateway(el, 14, 93, H2, 24, 4.4, 15, 3.4, P, 3.2); // north gate
+  for (const s of [-1, 1]) { const x = s < 0 ? -102 : 104; hall(el, x, -.6, H2, 60, 3.6, P, 5.0, 2.1, { base: 3.2, windows: 3 }); hall(el, x + s * 3.6, -.6, 0, 21, 4.2, P, 6.0, 2.5, { base: 3.2, windows: 2.7 }); for (const y of [-24.6, 23.4]) hall(el, x + s * 1.6, y, 0, 18, 3.2, P, 5.3, 2.1, { base: 3.2, windows: 2.7 }); }
+  // the covered cross behind the west gates, and the two libraries of the first court
+  for (const y of [-23.8, -.2, 23.3]) hall(el, -73, y, 0, 47, 2.4, P, y === -.2 ? 6.6 : 5.4, 2, { ends: [0, 0] }); hall(el, -74.5, -.6, H2, 60, 2.6, P, 6.2, 2, {});
+  const library = (e, x, y, h, base, L, w, M, v, wall) => cross(e, x, y, 0, L, w, M, v, h + base, wall, 1.9, { base, windows: 2.4 }); for (const y of [-67, 67.8]) library(el, -75.5, y, .6, 3.6, 26, 3.2, 15, 2.6, 4.4);
+
+  // ---------- the second gallery with its corner towers, then the high pyramid ----------
+  const base = (a, b, c, d, prof, top) => { const Q = moulding(S.mesh(el, 'sandstone'), rect(a, b, c, d), prof); S.mesh(el, 'sandstone').cap(Q(prof[prof.length - 1][0]), top); };
+  base(-53, 67.2, -50, 51.6, [[2.6, .4], [2.6, 1.6], [2.1, 2.3], [1.9, 3.4], [1.9, 4.6], [2.3, 5.3], [2.3, 5.9], [1.5, 6.8], [1.3, 7.8], [1.3, 8.6], [1.7, 9.2], [1.7, HIGH2]], HIGH2);
+  for (const [x, y, r, L] of [[7.2, -47.2, 0, 112], [7.2, 48.6, 0, 112], [-50.4, .6, H2, 94], [64.6, .6, H2, 94]]) hall(el, x, y, r, L, 2.4, HIGH2, 4.4, 2, { ends: [0, 0], windows: 3.1, solid: false });
+  for (const [x, y] of [[-50.4, -47.2], [64.6, -47.2], [-50.4, 48.6], [64.6, 48.6]]) { cross(el, x, y, 0, 15, 2.6, 15, 2.6, HIGH2, 5, 2, { windows: 9, solid: false }); put(el, 'sandstone', 'tower2', tower(3.7, 7.6, 19.5, 4), { x, y, z: HIGH2, rot: 0 }, tower(3.7, 7.6, 19.5, 4, true), 120); }
+  for (const [x, y, r] of [[14.6, -54.5, H2], [14.6, 56, H2], [73, 0, 0], [-50, -.4, 0], [-50, -23.8, 0], [-50, 23.3, 0]]) hall(el, x, y, r, 17, 3, HIGH2, 5, 2.1, { windows: 4, solid: false });
+  for (const y of [-15.4, 13.6]) library(el, -33.4, y, HIGH2, 1.4, 17, 2.1, 11, 1.8, 3);
+  const cx = 14.1, X3 = [-17.6, 45.8], Y3 = [-31.8, 31.8]; // the third level
+  base(...X3, ...Y3, [[4.3, HIGH2], [4.3, HIGH2 + .7], [3.9, HIGH2 + 1.1], [3.5, HIGH2 + 1.9], [3.5, HIGH2 + 2.7], [3.8, HIGH2 + 3.1], [3.8, HIGH2 + 3.7], [3.3, HIGH2 + 4.3], [3.2, HIGH2 + 5.1], [2.0, HIGH2 + 5.1], [2.0, HIGH2 + 5.8], [1.6, HIGH2 + 6.2], [1.3, HIGH2 + 7], [1.3, HIGH2 + 8.1], [1.7, HIGH2 + 8.6], [1.7, HIGH2 + 9.3], [1.1, HIGH2 + 9.8], [.9, HIGH3]], HIGH3);
+  const C3 = [[-11, -25.4], [39, -25.4], [-11, 25.4], [39, 25.4]], climb = () => { const q = new Geo(), n = 36, H = HIGH3 - HIGH2, D = 5.4; for (let i = 0; i < n; i++) q.box(-1.9, 1.9, -D + (i / n) * D, 3, H * i / n, H * (i + 1) / n); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) q.box(s < 0 ? -2.7 : 1.9, s < 0 ? -1.9 : 2.7, -D - .3 + i / 4 * D, 3, H * i / 4, H * (i + .85) / 4); return q; };
+  for (const [r, out, L] of [[0, -Y3[0], [-11, cx, 39]], [Math.PI, Y3[1], [-11, cx, 39]]]) for (const x of L) put(el, 'sandstone', 'climb', climb, { x, y: r ? out + .6 : -out - .6, z: HIGH2, rot: r, s: x === cx ? [1.7, 1, 1] : 1 });
+  for (const [r, x] of [[-H2, X3[0] - .6], [H2, X3[1] + .6]]) for (const y of [-25.4, 0, 25.4]) put(el, 'sandstone', 'climb', climb, { x, y, z: HIGH2, rot: r, s: y ? 1 : [1.7, 1, 1] });
+  for (const y of [-25.4, 25.4]) hall(el, cx, y, 0, 58, 2.1, HIGH3, 4, 2, { windows: 2.7, solid: false }); for (const x of [-11, 39]) hall(el, x, 0, H2, 58, 2.1, HIGH3, 4, 2, { windows: 2.7, solid: false });
+  for (const [x, y] of C3) { cross(el, x, y, 0, 17, 2.9, 17, 2.9, HIGH3, 4.6, 2.1, { windows: 9, solid: false }); cross(el, x, y, 0, 12.6, 3.3, 12.6, 3.3, HIGH3, 6.6, 2.4, { windows: 9, solid: false, door: 0 }); put(el, 'sandstone', 'tower3', tower(5.3, 9.6, 43.3 - HIGH3, 4), { x, y, z: HIGH3, rot: 0 }, tower(5.3, 9.6, 43.3 - HIGH3, 4, true), 150); }
+  hall(el, cx, 0, H2, 66, 3.6, HIGH3, 4.6, 2.4, { windows: 2.9, solid: false }); hall(el, cx, 0, 0, 65, 3.6, HIGH3, 4.6, 2.4, { windows: 2.9, solid: false });
+  cross(el, cx, 0, 0, 27, 4.1, 27, 4.1, HIGH3, 8.2, 2.9, { windows: 14, solid: false, door: 0 }); cross(el, cx, 0, 0, 21, 4.6, 21, 4.6, HIGH3, 11.4, 3.1, { windows: 14, solid: false, door: 0 }); put(el, 'sandstone', 'tower1', tower(7.7, 15.6, 42, 4), { x: cx, y: 0, z: HIGH3, rot: 0 });
+  S.solid(-97, 100, -80, 82, z, 60);
+
+  // ---------- the cross-shaped terrace, the entrance road, its libraries and pools ----------
+  const pre = 'precinct', deck = (a, b, c, d, lo, hi) => { const m = moulding(S.mesh(pre, 'sandstone'), rect(a, b, c, d), [[.45, lo], [.45, lo + .2], [.2, lo + .34], [.12, lo + .5], [.12, hi - .5], [.3, hi - .34], [.4, hi - .2], [.4, hi]]); S.mesh(pre, 'sandstone').cap(m(.4), hi); };
+  for (const [a, b, c, d, h] of [[-161, -124.5, -4.6, 3.8, 2.4], [-147.2, -138, -11.2, 9.8, 2.4], [-168, -119, -8, 7.2, 1.2], [-151, -134, -16, 14.6, 1.2]]) { deck(a, b, c, d, 0, h); S.solid(a, b, c, d, z, h); } deck(-124.5, -112, -3.8, 3, 0, 2.6); S.solid(-124.5, -110, -3.8, 3, z, 3);
+  for (const s of [-1, 1]) { const y = s < 0 ? -11 : 9.6; naga(pre, -160.6, s < 0 ? -4.3 : 3.5, -147.6, s < 0 ? -4.3 : 3.5, 2.4); naga(pre, -137.6, s < 0 ? -4.3 : 3.5, -124.8, s < 0 ? -4.3 : 3.5, 2.4); naga(pre, -146.8, y, -146.8, y - s * 5, 2.4); naga(pre, -138.4, y, -138.4, y - s * 5, 2.4); }
+  const RD = [-520, EDGE.west, -5.5, 3.9]; deck(...RD, z, ROAD); S.floor(...RD, ROAD); const stops = [-518, -465, -410, -354.5, -299, -244];
+  for (const x of stops) for (const s of [-1, 1]) { const y = s < 0 ? RD[2] : RD[3]; deck(x - 2.6, x + 2.6, s < 0 ? y - 3.6 : y, s < 0 ? y : y + 3.6, z, ROAD); S.floor(x - 2.6, x + 2.6, s < 0 ? y - 4.02 : y, s < 0 ? y : y + 4.02, ROAD); steps(pre, 'sandstone', x, y + s * 4.0, s < 0 ? 0 : Math.PI, 2, ROAD, z); }
+  for (const s of [-1, 1]) { const y = s < 0 ? RD[2] + .5 : RD[3] - .5; for (let i = 0; i < stops.length; i++) naga(pre, stops[i] + 2.7, y, i + 1 < stops.length ? stops[i + 1] - 2.7 : EDGE.west - 2, y, ROAD); }
+  for (const y of [-33.5, 31]) library(pre, -354.8, y, z, 1.9, 36, 4.4, 24, 3.8, 4.2);
+  const bank = (Q, top, bottom, k) => { const n = 7, L = []; for (let i = 0; i < n; i++) { const a = top + (bottom - top) * i / n, d = i * k; L.push([-d, a], [-d - k, a]); L.push([-d - k, top + (bottom - top) * (i + 1) / n]); } return moulding(S.mesh(Q.el, 'sandstone'), [...Q.poly].reverse(), L.reverse().map(([d, h]) => [-d, h])); };
+  for (const [a, b, c, d] of PONDS) { bank({ el: pre, poly: rect(a, b, c, d) }, z + .02, z - 1.9, .5); S.mesh(pre, 'moat').quad([a + 1, c + 1, z - .95], [b - 1, c + 1, z - .95], [b - 1, d - 1, z - .95], [a + 1, d - 1, z - .95]); S.solid(a + .3, b - .3, c + .3, d - .3, z - 2, z + 1.2); S.nav.wet.push([a, b, c, d]); }
+
+  // ---------- the outer wall with its gates; the long entrance on the west ----------
+  const wall = (x0, y0, x1, y1) => { const a = Math.min(x0, x1), b = Math.max(x0, x1), c = Math.min(y0, y1), d = Math.max(y0, y1), side = b - a < .1, q = side ? [a - .5, b + .5, c, d] : [a, b, c - .5, d + .5], t = z + WALL.high; moulding(S.mesh(pre, 'laterite'), rect(...q), [[.3, z - .1], [.3, z + .5], [0, z + .7], [0, t - .5], [.22, t - .36], [.22, t - .1], [-.1, t + .1], [-.3, t + .5]]); S.mesh(pre, 'laterite').cap(rect(q[0] + .3, q[1] - .3, q[2] + .3, q[3] - .3), t + .5); S.solid(...q, z, t); };
+  const [a0, a1] = WALL.x, [b0, b1] = WALL.y; wall(a0, b0, 4, b0); wall(26, b0, a1, b0); wall(a0, b1, 1, b1); wall(23, b1, a1, b1); wall(a1, b0, a1, -13); wall(a1, 13, a1, b1); wall(a0, b0, a0, -116); wall(a0, 118, a0, b1);
+  for (const [x, y, r] of [[15, b0, H2], [12, b1, H2], [a1 + 1, 0, 0]]) gateway(pre, x, y, r, 25, 4, 24, 3.2, z + 1.2, 1.1);
+  for (const [y, L] of [[-69, 60], [66.8, 58]]) wing(pre, -537.6, y, -H2, L, -3.6);
+  hall(pre, -541.5, -.9, H2, 76, 3.4, z + 1.1, 5.4, 2.1, { base: 1.1, windows: 3 }); for (const y of [-33, -1.2, 31.5]) { const m = y === -1.2; hall(pre, m ? -543 : -540, y, 0, m ? 37 : 23, 3.7, z + 1.1, m ? 6.4 : 5.8, 2.3, { base: 1.1, windows: 3 }); put(pre, 'sandstone', m ? 'gate-tower' : 'side-tower', tower(m ? 4.8 : 4.1, m ? 9.6 : 8.8, m ? 24 : 21, 4), { x: -541, y, z: z + 1.1, rot: 0 }, tower(m ? 4.8 : 4.1, m ? 9.6 : 8.8, m ? 24 : 21, 4, true), 120); }
+  for (const y of [-106, 107.6]) cross(pre, -540.5, y, 0, 23, 3.6, 21, 4, z + .5, 6, 2.4, { base: .5, windows: 3 });
+
+  // ---------- the moat: steps down to the water all round, and the two crossings ----------
+  const level = z - 2.3; for (const [a, b, c, d] of water) { S.mesh('moat', 'moat').quad([a, c, level], [b, c, level], [b, d, level], [a, d, level]); S.solid(a, b, c, d, z - 3, z + 1.2); S.nav.wet.push([a, b, c, d]); }
+  bank({ el: 'moat', poly: rect(o0, o1, o2, o3) }, z + .04, z - 3, .42); bank({ el: 'moat', poly: rect(i0, i1, i2, i3).reverse() }, z + .04, z - 3, .42);
+  deck(o0 - 12, i0 + 3, w0, w1, z - 3.2, ROAD); S.floor(o0 - 12, i0 + 3, w0, w1, ROAD); naga(pre, o0 - 8, w0 + .5, i0, w0 + .5, ROAD); naga(pre, o0 - 8, w1 - .5, i0, w1 - .5, ROAD); for (let x = o0 + 2; x < i0 - 1; x += 3.2) for (const y of [w0 - .35, w1 + .35]) put(pre, 'smooth', 'pier', () => new Geo().lathe([[.3, 0], [.3, .3], [.2, .45], [.2, 2.7], [.32, 3], [.32, 3.3]], 9), { x, y, z: z - 3.2, rot: 0 });
+  S.mesh('ground', 'way').slab([[e0 - 7, z - 3.4], [e1 + 7, z - 3.4], [e1, z + .06], [e0, z + .06]], 'y', -o1 - 1, -i1 + 1);
+
+  // ---------- the neighbours' homes ----------
+  const pieces = () => once.hut ||= (() => { const M = {}, mesh = (e, m) => M[m] ||= new Geo(), own = { mesh, put: (e, m, k, make, at) => mesh(e, m).add(make(), at), post() {}, solid() {} }; hut(own, 0); const c = [-(HOME.mound[0] + HOME.mound[1]) / 2, -(HOME.mound[2] + HOME.mound[3]) / 2]; return Object.fromEntries(Object.entries(M).map(([m, q]) => [m, new Geo().add(q, { x: c[0], y: c[1] })])); })();
+  const [hx0, hx1, hy0, hy1] = HOME.house, ox = -(HOME.mound[0] + HOME.mound[1]) / 2, oy = -(HOME.mound[2] + HOME.mound[3]) / 2, far = { thatch: () => new Geo().slab([[hy0 + oy - .9, 3.25], [hy1 + oy + .9, 3.25], [(hy0 + hy1) / 2 + oy, 6.4]], 'y', -hx1 - ox - .9, -hx0 - ox + .9), mat: () => new Geo().box(hx0 + ox, hx1 + ox, hy0 + oy, hy1 + oy, 1.75, 3.8), timber: () => { const q = new Geo(); for (const x of [0, 1, 2, 3]) for (const y of [hy0, hy1]) q.box(hx0 + ox + x * 2.5 - .11, hx0 + ox + x * 2.5 + .11, y + oy - .11, y + oy + .11, 0, 1.8); return q; } };
+  const mw = (HOME.mound[1] - HOME.mound[0]) / 2, mh = (HOME.mound[3] - HOME.mound[2]) / 2, sl = HOME.slope, bump = (n, m) => () => new Geo().sheet(n, m, (u, v) => { const x = (u * 2 - 1) * (mw + sl + .5), y = (v * 2 - 1) * (mh + sl + .5), k = Math.hypot(Math.max(Math.abs(x) - mw, 0), Math.max(Math.abs(y) - mh, 0)) + .3 * Math.sin(x * .9 + 1) * Math.sin(y * .8), t = clamp(k / sl, 0, 1); return [x, y, 1 - smooth(t) - (k > sl ? .1 : 0) + .02 * Math.sin(x * 1.7) * Math.sin(y * 1.3)]; });
+  const dip = (n, m) => () => new Geo().sheet(n, m, (u, v) => { const a = u * TAU, c = Math.cos(a), s = Math.sin(a), sq = 1 / Math.max(Math.abs(c), Math.abs(s)), k = (Math.abs(c) ** 3 + Math.abs(s) ** 3) ** (-1 / 3) * (.92 + .03 * Math.sin(a * 3 + 1) + .02 * Math.sin(a * 7)), w = Math.max(0, v * (m + 1) / m - 1 / m), r = v < .5 / m ? sq * 1.004 : k * (1 - w * .62); return [7 * c * r, 6.5 * s * r, v < .5 / m ? 0 : -1.5 * smooth(w)]; }, true); // corners fall on 45 degrees, so n is a multiple of eight
+  if (S.has('homes')) for (const h of homes) {
+    const [px, py] = h.pond, e = 'homes', a = { x: h.x, y: h.y, z, rot: 0, s: 1 }; put(e, 'earth', 'mound', bump(26, 24), a, bump(12, 10), 45); S.floor(h.x - mw, h.x + mw, h.y - mh, h.y + mh, z + 1); S.ramp(h.x - mw - sl, h.x - mw, h.y - mh, h.y + mh, 'x', z, z + 1); S.ramp(h.x + mw, h.x + mw + sl, h.y - mh, h.y + mh, 'x', z + 1, z); S.ramp(h.x - mw, h.x + mw, h.y - mh - sl, h.y - mh, 'y', z, z + 1); S.ramp(h.x - mw, h.x + mw, h.y + mh, h.y + mh + sl, 'y', z + 1, z);
+    put(e, 'earth', 'dip', dip(40, 6), { x: px, y: py, z, rot: 0, s: 1 }, dip(24, 3), 45); put(e, 'moat', 'pool', () => new Geo().quad([-6.4, -5.9, 0], [6.4, -5.9, 0], [6.4, 5.9, 0], [-6.4, 5.9, 0]), { x: px, y: py, z: z - .75, rot: 0, s: 1 }); S.solid(px - 6.6, px + 6.6, py - 6.1, py + 6.1, z - 2, z + 1.2); S.nav.wet.push([px - 7, px + 7, py - 6.5, py + 6.5]);
+    if (!h.house) continue; for (const m of ['timber', 'mat', 'thatch']) put(e, m, 'hut', () => pieces()[m], { x: h.x, y: h.y, z: z + .98, rot: h.rot, s: h.k }, far[m], 48); const c = h.rot ? -1 : 1, hx = h.x + c * ((hx0 + hx1) / 2 + ox) * h.k, hy = h.y + c * ((hy0 + hy1) / 2 + oy) * h.k; S.solid(hx - 4.2, hx + 4.2, hy - 3.2, hy + 3.2, z, z + 5);
+  }
+
+  // ---------- trees: round the homes, along the terrace, and over the land outside the moat ----------
+  if (!S.has('trees')) return; const { set, free } = planter(S, rnd, 'trees'), clear = (x, y, r) => free.every(f => Math.abs(f[0] - x) > r || Math.abs(f[1] - y) > r || Math.hypot(f[0] - x, f[1] - y) > r), pick = L => { let q = rnd(); for (const [k, p] of L) if ((q -= p) < 0) return k; return L[0][0]; };
+  const taken = (x, y, r) => holes.some(q => x > q[0] - r && x < q[1] + r && y > q[2] - r && y < q[3] + r) || x > HOME.mound[0] - 5 && x < HOME.mound[1] + 5 && y > HOME.mound[2] - 5 && y < HOME.mound[3] + 5 || [15.5, -141, 127, -461, -405, -353, -297].some(w => Math.abs(w - x) < r + 1.5) || Math.abs(Math.abs(y) - 150) < r + 1.5;
+  const tree = (kind, x, y, h, k, gap = 6) => { if (!clear(x, y, gap)) return false; set(kind, x, y, h, k, false, 'trees'); return true; }, size = kind => kind === 'shade' ? .75 + rnd() * .55 : kind === 'tall' ? .7 + rnd() * .4 : .85 + rnd() * .35;
+  for (const h of homes) { // each home has palms, a shade tree and bananas at the edge of its mound
+    for (const [n, L, r0, r1] of [[2, [['fanpalm', .5], ['coconut', .5]], .82, 1.05], [2, [['shade', .75], ['tall', .25]], 1.22, 1.5], [2, [['banana', .7], ['bush', .3]], .8, 1.0], [2, [['bush', 1]], 1.2, 1.5]]) for (let i = 0; i < n; i++) { const a = rnd() * TAU, r = r0 + (r1 - r0) * rnd(), x = h.x + Math.cos(a) * 12 * r * 1.15, y = h.y + Math.sin(a) * 10.5 * r * 1.15, kind = pick(L), on = r < 1.0; if (taken(x, y, 1.2) || (h.house && Math.abs(x - h.x) < 6.5 && Math.abs(y - h.y) < 5.5)) continue; tree(kind, x, y, on && Math.hypot((x - h.x) / 12, (y - h.y) / 10.5) < 1 ? z + 1 : z, size(kind), kind === 'bush' || kind === 'banana' ? 2 : 5); }
+  }
+  const grove = waves(9); for (let i = 0; i < 2600; i++) { // between them
+    const x = -536 + rnd() * 1018, y = -400 + rnd() * 800; if (x > EDGE.west - 6 && x < EDGE.east + 6 && y > EDGE.south - 6 && y < EDGE.north + 6 || taken(x, y, 2.5) || homes.some(h => Math.abs(h.x - x) < 17 && Math.abs(h.y - y) < 15) || Math.abs(y) < 14 || x < EDGE.west && Math.abs(y) < 95 && rnd() < .8 || rnd() > .35 + grove(x / 60, y / 60)) continue; const kind = pick([['shade', .34], ['tall', .18], ['fanpalm', .2], ['bush', .28]]); tree(kind, x, y, z, size(kind), kind === 'bush' ? 4 : 8);
+  }
+  for (const [x, y] of [[-165, -116], [-166, -72], [-128, -118], [-70, -119.5], [-34, -118], [38, -119], [78, -118], [118, -118], [134, -70], [133, -20], [134, 40], [130, 95], [-160, 60], [-163, 112], [-60, 118], [60, 118], [-126, -70], [-122, 60]]) tree(Math.abs(x) % 3 < 1.5 ? 'fanpalm' : 'shade', x, y, 0, size('fanpalm') * .85);
+  const wild = waves(21), e = 'land', { set: sow, free: gone } = planter(S, rnd, e), hamlets = []; if (!S.has(e)) return;
+  const groves = []; for (let i = 0; i < 5200 && groves.length < 560; i++) { // groves: thick along the moat and in belts further out
+    const a = rnd() * TAU, r = 660 + 1240 * rnd(), x = Math.cos(a) * r * 1.12 - 20, y = Math.sin(a) * r; if (x > o0 - 26 && x < o1 + 26 && y > o2 - 26 && y < o3 + 26 || Math.abs(y) < 30 && x < 0) continue; const near = Math.min(Math.abs(x - o0), Math.abs(x - o1), Math.abs(y - o2), Math.abs(y - o3)) < 90, far = r > 1250; if (rnd() > (near ? .8 : far ? .75 : .12 + .8 * smooth(clamp((wild(x / 170, y / 170) - .5) * 5, 0, 1)))) continue; if (groves.some(q => Math.hypot(q[0] - x, q[1] - y) < 26)) continue; groves.push([x, y]); sow('grove', x, y, z, .8 + rnd() * .4, false, e);
+  }
+  for (let i = 0; i < 5000 && gone.length < groves.length + 620; i++) { // outside the moat: lines and groups of trees between rice fields
+    const a = rnd() * TAU, r = 640 + 1000 * rnd() ** .8, x = Math.cos(a) * r * 1.12 - 20, y = Math.sin(a) * r; if (x > o0 - 7 && x < o1 + 7 && y > o2 - 7 && y < o3 + 7) continue; if (Math.abs(y) < 9 && x < 0) continue; const edge = Math.min(Math.abs(x - o0), Math.abs(x - o1), Math.abs(y - o2), Math.abs(y - o3)) < 45; if (rnd() > (edge ? .75 : smooth(clamp((wild(x / 150, y / 150) - .42) * 4, 0, 1)) * .9 + .04) || !gone.every(f => Math.abs(f[0] - x) > 9 || Math.abs(f[1] - y) > 9)) continue; const kind = pick([['shade', .42], ['tall', .3], ['fanpalm', .28]]); sow(kind, x, y, z, size(kind) * 1.05, false, e);
+  }
+  for (let i = 0; i < 46; i++) { const a = rnd() * TAU, r = 700 + rnd() * 500, x = Math.cos(a) * r * 1.2, y = Math.sin(a) * r; if (x > o0 - 30 && x < o1 + 30 && y > o2 - 30 && y < o3 + 30) continue; hamlets.push([x, y]); }
+  for (const [x, y] of hamlets) { const rot = Math.floor(rnd() * 4) * H2; put(e, 'earth', 'mound', bump(12, 10), { x, y, z, rot, s: 1 }); for (const m of ['mat', 'thatch', 'timber']) put(e, m, 'hut', far[m], { x, y, z: z + 1, rot, s: 1 }); }
+  // the edge of the woods, far away: two uneven rings that leave gaps where one looks out over fields
+  const line = waves(33); for (const [R, tall, cut] of [[1750, 19, .30], [2700, 24, .22], [4300, 27, .12]]) { const n = Math.round(R * TAU / 17), H = (i, k) => { const t = i / n * TAU, x = Math.cos(t) * R, y = Math.sin(t) * R, d = smooth(clamp((line(x / 420, y / 420) - cut) * 7, 0, 1)); return d * tall * (.62 + .38 * line(i * .8 + k * 31, k + R)) * (.75 + .5 * line(i * .17, 5 + R)) - 1; };
+    S.mesh(e, 'wood_far').sheet(n, 4, (u, v) => { const i = Math.round(u * n) % n, k = Math.round(v * 4), t = i / n * TAU, bulge = [0, -9, -7, 0, 14][k] + 5 * line(i * .6, k * 3 + 1), h = [0, .42, .8, 1, .96][k], r = R + bulge; return [Math.cos(t) * r, Math.sin(t) * r, z + H(i, 0) * h * (k > 1 ? .9 + .2 * line(i * .9, k * 7) : 1)]; }, true); }
+  // Phnom Bakheng: an older temple stood on this hill, built about 900
+  { const x = -1160, y = 1255, h = z + 38; for (let i = 0; i < 5; i++) { const k = 34 - i * 4.6; S.mesh(e, 'sandstone').box(x - k, x + k, y - k, y + k, h - 6 + i * 2.6, h - 6 + (i + 1) * 2.6 + (i ? 0 : 0)); } for (const [a, b, k] of [[0, 0, 1.2], [-11, -11, .8], [11, -11, .8], [-11, 11, .8], [11, 11, .8]]) put(e, 'sandstone', 'hill-tower', tower(3.6, 6, 13, 3, true), { x: x + a, y: y + b, z: h + 7, rot: 0, s: k }); }
+}
