@@ -59,7 +59,7 @@ void main(){
       vS+=spot;
     #endif
   #endif
-  vP=(modelMatrix*p).xyz; vN=normalize(n);
+  vP=(modelMatrix*p).xyz; vN=dot(n,n)>1e-12?normalize(n):vec3(0.,1.,0.); // a corner without a direction would come out as light below nothing, and the glow would spread it
   #if defined(PICTURE)||defined(SPRAY)||defined(COAT)||defined(PIECE)
     vT=uv;
   #else
@@ -407,7 +407,7 @@ void main(){ float open=smoothstep(-.05,.12,lin(gl_FragCoord.xy*uPx)-z+.12); if(
 // Doves in flight: two beating wings each, drawn over the finished view like the flames; alpha says how much of the view they hide.
 const BIRDV = 'uniform float uTime; in vec4 seat; out float shade; out float z; void main(){ float i=float(gl_InstanceID), h=fract(sin(i*12.9898)*43758.5), k=fract(h*7.31), t=uTime*(.30+.05*k)*(mod(seat.w,2.)<1.?1.:-1.)+h*1.1+seat.w; float r=seat.w*(.7+.5*k)+1.5*sin(uTime*.23+h*9.); vec3 c=vec3(cos(t)*r,2.2*sin(t*1.7+h*4.)+3.*k,sin(t)*r*.8+4.*sin(uTime*.11+seat.w)); vec3 f=normalize(vec3(-sin(t),.12*cos(t*1.7),cos(t)*.8))*(mod(seat.w,2.)<1.?1.:-1.), s=normalize(cross(f,vec3(0.,1.,0.))); s=normalize(s+vec3(0.,.35,0.)*(mod(seat.w,2.)<1.?1.:-1.)); vec3 u=cross(s,f); float glide=smoothstep(.55,.75,sin(uTime*.8+h*20.)), flap=sin(uTime*(17.+4.*k)+h*30.)*mix(.95,.10,glide)+.18; vec3 p=seat.xyz+c+f*position.z+s*position.x+u*(abs(position.x)*flap); shade=.42+.35*(1.-abs(position.x)*2.)+.25*position.y; vec4 q=viewMatrix*vec4(p,1.); z=-q.z; gl_Position=projectionMatrix*q; }';
 const BIRDF = 'precision highp float; in float shade; in float z; out vec4 oC; uniform sampler2D tDepth; uniform vec2 uPx, uNF; uniform float uLight; void main(){ float d=texture(tDepth,gl_FragCoord.xy*uPx).r*2.-1.; if(2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x))<z) discard; float a=smoothstep(170.,60.,z); oC=vec4(vec3(.40,.42,.47)*shade*uLight*a,a); }';
-const DOWN = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform vec2 uPx; void main(){ vec3 c=vec3(0.); for(int x=0;x<4;x++) for(int y=0;y<4;y++) c+=min(texture(tIn,u+(vec2(x,y)-1.5)*uPx).rgb,vec3(14.)); oC=vec4(c/16.,1.); }';
+const DOWN = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform vec2 uPx; void main(){ vec3 c=vec3(0.); for(int x=0;x<4;x++) for(int y=0;y<4;y++) c+=clamp(texture(tIn,u+(vec2(x,y)-1.5)*uPx).rgb,vec3(0.),vec3(14.)); oC=vec4(c/16.,1.); }';
 const UP = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn, tLow; uniform vec2 uPx; void main(){ vec3 c=vec3(0.); for(int x=-1;x<2;x++) for(int y=-1;y<2;y++) c+=texture(tLow,u+vec2(x,y)*uPx).rgb*float((2-abs(x))*(2-abs(y)))/16.; oC=vec4(mix(texture(tIn,u).rgb,c,.62),1.); }';
 const COPY = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform float uAlpha; void main(){ oC=vec4(texture(tIn,u).rgb,uAlpha); }';
 
@@ -563,6 +563,7 @@ export class View {
     u.uTexel.value.set(1 / this.farMap.width, 0, 2.1 / this.nearMap.width, 0);
     const q = this.cut; if (!q || q.p.distanceTo(c.position) > 1.2 || q.d.dot(c.getWorldDirection(new THREE.Vector3())) < .992) { const wide = c.clone(), T = Math.tan(c.fov * Math.PI / 360), more = q => Math.tan(Math.min(1.4, Math.atan(q) + .19)); wide.fov = Math.atan(more(T)) * 360 / Math.PI; wide.aspect = more(T * c.aspect) / more(T); wide.updateProjectionMatrix(); /* room to turn 11 degrees each way, also on a narrow phone */ const f = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(wide.projectionMatrix, c.matrixWorldInverse)), s = new THREE.Sphere(), e = c.position; this.thin((a, b, d, r) => { s.center.set(a, b, d); s.radius = r + 1.5; const D = Math.hypot(a - e.x, b - e.y, d - e.z); return D > r * 900 || !f.intersectsSphere(s) ? null : Math.max(0, D - r * .6); }, detail, true); this.cut = { p: c.position.clone(), d: c.getWorldDirection(new THREE.Vector3()) }; }
     const i = this.still, hal = (n, b) => { let f = 1, r = 0; while (n > 0) { f /= b; r += f * (n % b); n = Math.floor(n / b); } return r; }; u.uSeed.value = i; u.uDim.value = .3 / (this.goal || 1); if (i) c.setViewOffset(w, h, hal(i, 2) - .5, hal(i, 3) - .5, w, h);
+    if (this.warm !== this.group) { this.warm = this.group; g.setRenderTarget(this.main); g.compile(this.scene, c); } // every surface of the place is made ready now; left to the first time it is seen, each would stop the walk for a moment
     g.setRenderTarget(this.main); g.clear(); g.render(this.scene, c); this.calls = g.info.render.calls; this.tris = g.info.render.triangles;
     const nf = [c.near, c.far], tan = Math.tan(c.fov * Math.PI / 360); let img = this.main.texture; const run = (mat, set, to) => { for (const k in set) { const v = mat.uniforms[k]; Array.isArray(set[k]) ? v.value.fromArray(set[k]) : v.value = set[k]; } this.quad.material = mat; g.setRenderTarget(to); g.render(this.flat, FULL); };
     if (this.tier > 0) { this.ao.uniforms.uCam.value.copy(c.matrixWorld); run(this.ao, { tDepth: this.main.depthTexture, tIn: img, uPx: [1 / w, 1 / h], uNF: nf, uTan: [tan * c.aspect, tan], uSeed: i }, this.post); img = this.post.texture; }
