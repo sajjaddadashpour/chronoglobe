@@ -93,7 +93,7 @@ in float vFade, vDeep; uniform sampler2D tDepth; uniform vec2 uPx, uNF;
 in vec2 vS; uniform sampler2DArray tFine; uniform float uFine;
 #endif
 #ifdef PIECE
-uniform sampler2D tOwn, tOwnForm, tOwnLight;
+uniform sampler2D tOwn, tOwnForm, tOwnLight, tOwnPaint;
 #endif
 #ifdef SWAP
 flat in vec2 vSwap;
@@ -253,7 +253,11 @@ void main(){
     }
   #endif
   #ifdef PIECE
+    #ifdef COPIES
+    { vec4 f=texture(tOwnForm,vT); vec3 q=f.xyz*2.-1.; q=vec3(q.x*vTurn.x-q.z*vTurn.y,q.y,q.x*vTurn.y+q.z*vTurn.x); c=mix(c,texture(tOwn,vT).rgb,.55); occ=f.w; N=normalize(mix(N0,q,.94)+m.n*uBump*.5*smoothstep(12.,3.,far)); } // one of many: carved in its own axes, turned with its column
+    #else
     c=texture(tOwn,vT).rgb; m.h=.55; occ=1.; N=normalize(mix(N0,texture(tOwnForm,vT).xyz*2.-1.,.94)); // carved in Blender, in the axes of the place
+    #endif
   #else
   N=normalize(N+m.n*uBump);
   #endif
@@ -272,7 +276,12 @@ void main(){
     { float w; vec3 k=coat(vT,w); float wear=smoothstep(.16,.30,vnoise(P.xz*7.+P.y*5.)*.55+vnoise(vec2(P.x-P.z,P.y)*19.)*.45); k=pigment(k*(.80+.34*m.h),c,vec2(P.x+P.z*.7,P.y),(m.h-.5)*.8,.38); c=mix(c,k,uPaint*w*(.84+.16*wear)); rough=mix(rough,.62,uPaint); } // lime paint: a little uneven, thin where the stone is rubbed
   #endif
   #ifdef PAINT
-    occ*=.3+.7*vC.a; { vec3 p=vC.rgb; float w=1.-min(p.r,min(p.g,p.b)); c=uKind>1.5?mix(vec3(dot(p*p,vec3(.3,.5,.2))),p*p,.72)*(.85+.4*m.h)*mix(.85,1.15,vnoise(vL.xy*9.+vL.z*7.)):mix(c,pigment(p*p*(.85+.5*m.h),c,vec2(vL.x+vL.z*.8,vL.y),(vC.a-.6)*1.2,.5),uPaint*.94*smoothstep(.3,.42,w)); }
+    #ifdef COPIES
+    vec4 dye=vec4(texture(tOwnPaint,vT).rgb,occ);
+    #else
+    vec4 dye=vC;
+    #endif
+    occ*=.3+.7*dye.a; { vec3 p=dye.rgb; float w=1.-min(p.r,min(p.g,p.b)); c=uKind>1.5?mix(vec3(dot(p*p,vec3(.3,.5,.2))),p*p,.72)*(.85+.4*m.h)*mix(.85,1.15,vnoise(vL.xy*9.+vL.z*7.)):mix(c,pigment(p*p*(.85+.5*m.h),c,vec2(vL.x+vL.z*.8,vL.y),(dye.a-.6)*1.2,.5),uPaint*.94*smoothstep(.3,.42,w)); }
   #endif
   #ifdef LEAF
     #if defined(SPRAY) && SPRAY==3
@@ -310,7 +319,7 @@ void main(){
       if(sh>0.&&far<30.){ vec2 dx=dFdx(vT), dy=dFdy(vT); vec3 px=dFdx(vP), py=dFdy(vP); float det=dx.x*dy.y-dx.y*dy.x; vec3 gu=(px*dy.y-py*dx.y)/det, gv=(py*dx.x-px*dy.x)/det; vec2 L=vec2(dot(uSun,gu)/dot(gu,gu),dot(uSun,gv)/dot(gv,gv)); float up=max(dot(uSun,N0),.05), h=textureLod(tPicForm,vT,0.).z*.2, b=0., j=ign(gl_FragCoord.xy+uSeed*3.1); for(int i=0;i<6;i++){ float t=.012*(float(i)+j+.3); float q=textureLod(tPicForm,vT+L*t,0.).z*.2; b=max(b,(q-h-up*t)*220.); } sh*=1.-clamp(b,0.,.9)*smoothstep(30.,18.,far); } }
   #endif
   vec4 F=fall(vP,N0); vec3 e=F.rgb; { vec4 F2=fall(vP,N);
-    #if defined(FINE)||defined(PIECE)
+    #if defined(FINE)||(defined(PIECE)&&!defined(COPIES))
       {
         #ifdef PIECE
         vec3 q=texture(tOwnLight,vT).rgb; float uFine=1.;
@@ -472,8 +481,8 @@ export class View {
   // material for one part. look: { label colour, strength, seeThrough, hatch, paint }
   skin(m, look) {
     const s = m.userData.spec, x = s.extras, inst = m.isInstancedMesh, pic = !!m.geometry.attributes.uv && !!x.picture, key = [s.name, inst, pic, !!m.userData.painted, m.userData.piece?.name, !!m.userData.fine, !!m.geometry.attributes.swap, JSON.stringify(look)].join('|'); if (this.mats.has(key)) return this.mats.get(key);
-    const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], d = { SOFT: this.touch ? 6 : 10, ...(this.touch ? { LITE: 1 } : {}) }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (inst) d.LOCAL = 1; if (m.geometry.attributes.swap) d.SWAP = 1; if (m.userData.fine) d.FINE = 1; if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (m.userData.piece) d.PIECE = 1; else if (x.stone) { d.STONE = 1; if (x.courses) d.COURSES = 1; } if (x.lime && !inst) d.LIME = 1; if (x.clean) d.CLEAN = 1; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; }
-    const p = s.pbrMetallicRoughness, u = { ...this.shared, uTint: { value: new THREE.Vector3(...p.baseColorFactor.slice(0, 3)) }, uLayer: { value: layer }, uSize: { value: x.tile || L.size }, uRough: { value: p.roughnessFactor ?? 1 }, uMetal: { value: p.metallicFactor ?? 1 }, uPaint: { value: look.paint }, uBumpPic: { value: this.slope }, uBump: { value: x.bump ?? 1 }, uGlow: { value: x.glow || 0 }, uEvidence: { value: new THREE.Vector4(...(look.colour || [0, 0, 0]), look.strength || 0) }, uKind: { value: person || s.name === 'hide' ? 2 : 0 }, uAge: { value: look.seeThrough }, ...(m.userData.piece ? { tOwn: { value: m.userData.piece.colour }, tOwnForm: { value: m.userData.piece.form }, tOwnLight: { value: m.userData.piece.light } } : {}), ...(x.lime ? { uLime: { value: new THREE.Vector3(...L.mean.map((v, i) => v * p.baseColorFactor[i])) } } : {}), ...(x.stone ? { uStone: { value: new THREE.Vector4(x.stone, x.seat || 0, L.mean[0] * .3 * p.baseColorFactor[0] + L.mean[1] * .5 * p.baseColorFactor[1] + L.mean[2] * .2 * p.baseColorFactor[2], x.courses || 1) } } : {}), ...(look.walk ? { uGait: { value: new THREE.Vector4(...look.walk.slice(0, 4)) }, uGait2: { value: new THREE.Vector2(...look.walk.slice(4)) }, ...this.behind } : {}) };
+    const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], d = { SOFT: this.touch ? 6 : 10, ...(this.touch ? { LITE: 1 } : {}) }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (inst) d.LOCAL = 1; if (m.geometry.attributes.swap) d.SWAP = 1; if (m.userData.fine) d.FINE = 1; if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (m.userData.piece) { d.PIECE = 1; if (m.userData.piece.paint) d.COPIES = 1; } else if (x.stone) { d.STONE = 1; if (x.courses) d.COURSES = 1; } if (x.lime && !inst) d.LIME = 1; if (x.clean) d.CLEAN = 1; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; }
+    const p = s.pbrMetallicRoughness, u = { ...this.shared, uTint: { value: new THREE.Vector3(...p.baseColorFactor.slice(0, 3)) }, uLayer: { value: layer }, uSize: { value: x.tile || L.size }, uRough: { value: p.roughnessFactor ?? 1 }, uMetal: { value: p.metallicFactor ?? 1 }, uPaint: { value: look.paint }, uBumpPic: { value: this.slope }, uBump: { value: x.bump ?? 1 }, uGlow: { value: x.glow || 0 }, uEvidence: { value: new THREE.Vector4(...(look.colour || [0, 0, 0]), look.strength || 0) }, uKind: { value: person || s.name === 'hide' ? 2 : 0 }, uAge: { value: look.seeThrough }, ...(m.userData.piece ? { tOwn: { value: m.userData.piece.colour }, tOwnForm: { value: m.userData.piece.form }, tOwnLight: { value: m.userData.piece.light || null }, tOwnPaint: { value: m.userData.piece.paint || null } } : {}), ...(x.lime ? { uLime: { value: new THREE.Vector3(...L.mean.map((v, i) => v * p.baseColorFactor[i])) } } : {}), ...(x.stone ? { uStone: { value: new THREE.Vector4(x.stone, x.seat || 0, L.mean[0] * .3 * p.baseColorFactor[0] + L.mean[1] * .5 * p.baseColorFactor[1] + L.mean[2] * .2 * p.baseColorFactor[2], x.courses || 1) } } : {}), ...(look.walk ? { uGait: { value: new THREE.Vector4(...look.walk.slice(0, 4)) }, uGait2: { value: new THREE.Vector2(...look.walk.slice(4)) }, ...this.behind } : {}) };
     if (look.walk) d.TWOSIDED = 1;
     const o = new THREE.ShaderMaterial({ glslVersion: G, vertexShader: VERT, fragmentShader: FRAG, uniforms: u, defines: d, side: d.TWOSIDED ? THREE.DoubleSide : THREE.FrontSide, polygonOffset: pic || !!x.over || s.name === 'water', polygonOffsetFactor: -1, polygonOffsetUnits: x.over ? -6 : s.name === 'water' ? -12 : -2 }); this.mats.set(key, o); return o;
   }
@@ -484,7 +493,18 @@ export class View {
   }
   // Showpieces (pieces.py): sculpted far finer than the rest, and fetched only when the visitor comes near. Until then our own statue stands there.
   approach(x, y) {
-    const g = this.group, q = this.here; if (!q || (g.userData.pages && !g.userData.fine)) return; for (const p of g.userData.pieces) { if (p.asked || Math.hypot(x - p.at[0], y - p.at[1]) > p.near) continue; p.asked = true; this.fetchPiece(q, g, p).catch(e => { console.warn(e.message); }); }
+    const g = this.group, q = this.here; if (!q || (g.userData.pages && !g.userData.fine)) return; for (const p of g.userData.pieces) { if (p.copies) { this.finer(q, g, p, x, y); continue; } if (p.asked || Math.hypot(x - p.at[0], y - p.at[1]) > p.near) continue; p.asked = true; this.fetchPiece(q, g, p).catch(e => { console.warn(e.message); }); }
+  }
+  // The same for a shape that stands many times, such as a column capital: one model in two sizes and one set of pictures serve all the copies.
+  finer({ base }, group, p, x, y) {
+    if (p.done || (p.next || 0) > performance.now()) return; const all = group.userData.parts.filter(m => m.userData.kind === p.copies), close = all.some(({ userData: { S, all: n } }) => { for (let i = 0; i < n; i++) if (Math.hypot(S[i * 4] - x, S[i * 4 + 2] + y) < p.near) return true; }); p.next = performance.now() + 500; if (!close) return; p.done = true;
+    const at = base + (this.touch ? 'small/' : ''), aniso = this.shared.tPic.value.anisotropy, name = p.groups[0], tex = (d, w, srgb) => { const t = new THREE.DataTexture(d, w, w); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
+    this.copies ||= {}; const own = this.copies[base + name] ||= Promise.all([shape(`${base}piece-${p.name}.glb`), ...['colour', 'form', 'paint'].map(k => pixels(`${at}piece-${name}-${k}.webp`))]).then(([glb, c, f, k]) => { const w = f.width, F = new Uint8Array(w * w * 4); for (let i = 0; i < w * w; i++) for (let j = 0; j < 4; j++) F[i * 4 + j] = f.data[(i + w * w * j) * 4]; glb.scene.updateMatrixWorld(true); const [near, far] = ['', '-far'].map(k => glb.scene.getObjectByName(name + k)); return { near, far, piece: { name, colour: tex(new Uint8Array(c.data.buffer), c.width, true), form: tex(F, w), paint: tex(new Uint8Array(k.data.buffer), k.width) } }; });
+    own.then(({ near, far, piece }) => {
+      const q = new THREE.Matrix4();
+      for (const m of all) { const u = m.userData, distant = u.near === undefined, { geometry, matrixWorld } = distant ? far : near, fit = new THREE.Matrix4().copy(this.shapes[p.copies + (distant ? '_far' : '')].matrix).invert().multiply(matrixWorld), g = new THREE.BufferGeometry(); g.index = geometry.index; g.boundingSphere = m.geometry.boundingSphere; Object.assign(g.attributes, geometry.attributes); for (const k of ['spot', 'mid', 'swap']) if (m.geometry.attributes[k]) g.setAttribute(k, m.geometry.attributes[k]); for (let i = 0; i < u.all; i++) q.fromArray(u.M, i * 16).multiply(fit).toArray(u.M, i * 16); m.geometry = g; u.piece = piece; }
+      this.stale = true; this.nearAt = this.cut = null; this.dressed?.(); this.reset();
+    }).catch(e => { delete this.copies[base + name]; console.warn(e.message); });
   }
   async fetchPiece({ base, id }, group, p) {
     const at = base + (this.touch ? 'small/' : ''), aniso = this.shared.tPic.value.anisotropy, tex = (d, w, h, srgb) => { const t = new THREE.DataTexture(d, w, h); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };

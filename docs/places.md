@@ -80,6 +80,12 @@ while the visitor has colour switched on. The source folders for the gate's bull
 (`persepolis-bulls-surface.zip`, `persepolis-west-bulls-surface.zip`), because they are too large for the repository; `pieces.py` takes one
 folder at a time and leaves the other pieces alone.
 
+A piece can also stand many times, like the column capitals: give `copies` (the name of one of our shapes) in place of `at`. One model
+in two sizes and one set of pictures then serve every copy, near and far, and the place's own light grid lights them. Such a piece
+can be painted: `paint` names a file beside `pieces.json` whose rules colour the shape by place (`capitals.py`), and the visitor can
+still switch to bare stone. `thin.mjs` takes away triangles whose detail is in the pictures anyway, but never moves the surface more
+than 4 cm. The sources are kept with the project (`persepolis-capital-bull.zip`, `-man.zip` and `-lion.zip`, each in two parts).
+
 A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
 joints of large blocks of that height, in metres.
 

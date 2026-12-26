@@ -27,7 +27,7 @@ function look(m) { // how one part is dressed: natural, or by what is known of i
 }
 function dress() { // materials, and which readings are drawn
   const g = models[phase.id]; if (!g) return;
-  for (const m of g.userData.parts) { const r = m.userData.reading, l = look(m); m.material = view.skin(m, l); m.visible = (!r || chosen(m.userData.element) === r) && !(m.userData.piece ? l.paint : m.userData.twin && !l.paint); /* the finest carving is bare stone; in colour our own painted statue stands there */ m.userData.solid = l.seeThrough === 1; }
+  for (const m of g.userData.parts) { const r = m.userData.reading, l = look(m); m.material = view.skin(m, l); m.visible = (!r || chosen(m.userData.element) === r) && !(m.userData.piece && !m.userData.piece.paint ? l.paint : m.userData.twin && !l.paint); /* the finest carving is bare stone; in colour our own painted statue stands there */ m.userData.solid = l.seeThrough === 1; }
   walk.set(Object.fromEntries(place.elements.filter(e => e.readings).map(e => [e.id, chosen(e.id)]))); view.stale = dirty = true; view.reset();
 }
 const chosen = id => reading[id] || byId[id].readings?.[0].id;

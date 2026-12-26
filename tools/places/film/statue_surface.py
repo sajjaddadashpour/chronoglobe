@@ -8,6 +8,7 @@ The job: "fine" and "low" (.npz files from fine.mesh, for example 0.005 and 0.01
   flip     true to mirror it left to right first
   seed     a number that places the wear, so that no two copies are alike
   hidden   boxes [low corner, high corner] in the statue's own axes, before turning; faces inside are left out because a wall covers them
+  underside  true to keep the flat faces it stands on (left out otherwise); needed for anything seen from below, such as a capital
 Writes model.glb, <name>-colour.webp, <name>-normal.png and note.json, as bake_part.store_surface describes.
 """
 import json
@@ -30,10 +31,13 @@ S = bpy.context.scene
 from surfaces import limestone  # noqa: E402  (its material must be made after the scene is emptied)
 STONE = limestone()
 S.render.engine = 'CYCLES'
-pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = J.get('device', 'CUDA'); pr.get_devices()
-for dv in pr.devices:
-    dv.use = dv.type == pr.compute_device_type
-S.cycles.device = 'GPU'
+if J.get('device') == 'CPU':     # slower, but leaves the graphics card to others
+    S.cycles.device = 'CPU'
+else:
+    pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = J.get('device', 'CUDA'); pr.get_devices()
+    for dv in pr.devices:
+        dv.use = dv.type == pr.compute_device_type
+    S.cycles.device = 'GPU'
 S.render.use_persistent_data = True
 out = os.path.join(HERE, J['out'])
 os.makedirs(out, exist_ok=True)
@@ -56,7 +60,7 @@ for c in J['copies']:
     mid = v[q].mean(1)
     if c.get('flip'):
         mid = mid * (1, -1, 1)
-    keep = mid[:, 2] > .004
+    keep = (mid[:, 2] > .004) | bool(c.get('underside'))
     for lo, hi in c.get('hidden', []):
         keep &= ~((mid > lo) & (mid < hi)).all(1)
     q = q[keep]
