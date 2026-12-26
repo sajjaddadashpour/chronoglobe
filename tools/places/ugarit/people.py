@@ -23,7 +23,7 @@ T = importlib.util.module_from_spec(spec)  # the tools, not the people
 spec.loader.exec_module(T)
 import dress as D  # noqa: E402
 import hair as H  # noqa: E402
-from body import Body, face_image  # noqa: E402
+from body import Body, face_image, frame  # noqa: E402
 
 T.OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'ugarit')
 T.WORK = os.environ.get('PEOPLE_WORK') or os.path.join(os.path.expanduser('~'), '.cache', 'chronoglobe-places', 'people-ugarit')
@@ -37,6 +37,8 @@ def make_body(who):
         return T.make_body(who)
     q = 'female-young-averagemuscle-averageweight'
     b = Body({'macrodetails/caucasian-female-young': 1 - who['age'], 'macrodetails/caucasian-female-old': who['age'], f'macrodetails/universal-{q}': 1, f'macrodetails/proportions/{q}-idealproportions': .5, **who.get('face', {})})
+    if 'build' in who:
+        b = Body({**frame('female', who['age'], who.get('kin'), *who['build'], proportions=.5), **who.get('face', {})})
     b.v *= who['tall'] / b.v[np.unique(b.faces), 2].max()
     b.head = np.array([b.v[b.meta['joints'][k['head']]].mean(0) for k in b.meta['bones']])
     return b
@@ -108,6 +110,13 @@ def crop(b, P, who):
     tuft = .5 + .5 * np.sin((y * .9 + zz * .6) * 1900 + 2 * fine)
     hv = hv + N * (brow * .0008 * tuft)[:, None]
     col = np.array(who['hair'], float) * shade[:, None]
+    if not who.get('woman'):  # shaven, but a beard still shows as a shadow
+        cheek = -.030 - .034 * step(-.055, .012, x)
+        lips = np.exp(-((zz + .0645) / .0100) ** 4 - (y / .0265) ** 4) * step(-.005, .005, x)
+        beard = np.maximum(step(.010, -.012, zz - cheek) * step(-.150, -.115, zz) * step(-.080, -.060, x), step(-.040, -.046, zz) * step(.034, .026, y) * step(-.01, .01, x)) * (1 - lips) * (1 - ear)
+        beard = beard * who.get('stubble', .13) * (.75 + .25 * np.clip(fine, -1, 1))
+        col = np.where((beard > hair)[:, None], np.array(who['hair'], float) * 1.25, col)
+        hair = np.maximum(hair, beard)
     col = np.where((brow > hair)[:, None], np.array(who['hair'], float) * .8, col)
     return (hv, ht, huv, np.maximum(hair, brow * (.45 + .35 * tuft)), col), (E, k)
 
@@ -166,8 +175,11 @@ def build(name, who):
     long = who['dress'] == 'long'
     wide = .60 if long else .46
     if 'tunic' in who:  # one cloth from the shoulder to the hem
+        near = P[np.unique(body)]
+        near = near[(np.abs(near[:, 2] - zb) < .02) & (np.abs(near[:, 1]) < who.get('girth', .19))]  # the body's own waist, whatever its build
+        mid_, w = (near[:, 0].max() + near[:, 0].min()) / 2, (np.ptp(near[:, 0]) / 2 + .006, near[:, 1].max() + .006)
         z0 = .085 if long else K * who.get('length', .36)
-        v, f, sew, pin, flat, n = D.tunic(K + .055, zb, z0, w, **dict(dict(hem=who['foot'] if long else (.185, .215), seed=who['seed']), **who['tunic']))
+        v, f, sew, pin, flat, n = D.tunic(K + .055, zb, z0, w, **dict(dict(mid=mid_, hem=who['foot'] if long else (.185, .215), seed=who['seed']), **who['tunic']))
         out = cloth('tunic', pts, body, v, f, sew, pins=pin, frames=120, move=50, pull=8, bend=.03, mass=.45, stiff=11, friction=8, selfgap=.003)[:n]
         c = out[f].mean(1) - out.mean(0)
         turned = (np.cross(out[f[:, 1]] - out[f[:, 0]], out[f[:, 3]] - out[f[:, 0]])[:, :2] * c[:, :2]).sum() < 0
@@ -205,7 +217,7 @@ def build(name, who):
         c = q.mean(0) * [1, 1, 0]
         hv, hf = T.hull(c + (q - c) * [1.03, 1.06, 1])
         parts.append(dict(v=hv, t=hf, rgb=np.full((len(hv), 3), (120, 78, 46), float)))
-    m = (np.abs(B.v[body, 1]).min(1) > .27) & (body < 13380).all(1)
+    m = (np.abs(B.v[body, 1]).min(1) > who.get('bare', .27)) & (body < 13380).all(1)
     hv, ht, huv = T.refine(P, body[m], B.uv[B.fuv[m]], 1)
     parts.append(dict(v=hv, t=ht, uv=huv, img=skin, name='arms', kind=.5))
     (E, k), heads = head_of(end, B, P, who, skin)

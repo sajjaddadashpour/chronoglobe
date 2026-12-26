@@ -19,7 +19,7 @@ from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
-from body import Body, face_image, turn  # noqa: E402
+from body import Body, face_image, frame, turn  # noqa: E402
 from drape import fall, thing, wipe  # noqa: E402
 from sculpt import write  # noqa: E402
 
@@ -46,6 +46,8 @@ def smooth_noise(p, f, seed=0):
 def make_body(who):
     s = {'macrodetails/caucasian-male-young': 1 - who['age'], 'macrodetails/caucasian-male-old': who['age'], f'macrodetails/universal-{AVG}': 1,
          f'macrodetails/proportions/{AVG}-idealproportions': .6, **who.get('face', {})}
+    if 'build' in who:  # his own build: (muscle, weight)
+        s = {**frame('male', who['age'], who.get('kin'), *who['build']), **who.get('face', {})}
     b = Body(s)
     b.v *= who.get('tall', 1.70) / b.v[np.unique(b.faces), 2].max()
     b.head = np.array([b.v[b.meta['joints'][k['head']]].mean(0) for k in b.meta['bones']])

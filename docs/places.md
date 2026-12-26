@@ -225,10 +225,13 @@ colonnade, and every statuette, post and trough round the garden, about 78 CE.
 
 ### People who may be seen from close by
 
-The first people looked wrong before anyone could say why. Rendered alone, from three sides, the faults were plain: hair like a
+The first people looked wrong before anyone could say why. Rendered alone, from three sides (`look.py`), the faults were plain: hair like a
 striped cap with a ring round it, a neck hole with a torn edge, a jacket and a skirt instead of one garment, a belt that stood
 off the body like a hoop, bare feet, and skin lit like cloth. What replaced them, in the order of what it gained:
 
+- **Bodies that differ** (`body.frame`). `build=(muscle, weight)`, each from -1 to 1, `age` from 0 to 1, `tall` in metres, and `kin`, the shares of
+  MakeHuman's three basic heads, give the large shapes; about five small ones under `face` make the person. Pick opposites who stand together:
+  a stout man beside a thin one. The waist and the girdle are measured on the body. `stubble` darkens the jaw (.13 for a shaven man, .45 for days without a razor).
 - **One cloth from shoulder to hem** (`dress.tunic`). It is woven flat, longer than the wearer and gathered by a cord, and it starts
   as a tube already laid in uneven folds below the arms. A cloth that starts smooth ends as a sack. Let the seams close for about
   30 frames before the arms come down (`wait` in `drape.fall`), or an arm slips out of its sleeve. `folds`, `half` (width) and
@@ -290,7 +293,7 @@ area, the garden court of the Vettii, and answered it part by part.
 | Plan, columns, basins, tables, statue places | ready | each piece now stands where Mau's list puts it (1896, pp. 36 to 41) |
 | Water | ready | thin threads from pipes of known width; the height of the jets is ours |
 | Planting | good, labelled as imagined | shoots with single, veined leaves, drawn by rule; nobody knows which plants stood in which bed |
-| People | good at arm's length, still not portraits | hair, clothes and sandals were remade; clothes do not swing in walking, and all men share one body |
+| People | good at arm's length, still not portraits | hair, clothes and sandals were remade; clothes do not swing in walking, and faces do not move |
 | Spoken guide | ready after one person has listened to it | checked by machine only |
 | Walls of the colonnade | ready after a specialist has looked | photographs of the real panels; one design repeats, and the plants below are ours |
 | The west bay, with the two boys, a trough and two columns | ready after a specialist has looked | finely shaped, with film light; posts, troughs and the pose of the boys follow a photograph of about 1896. The real boys are nude; ours wear a tunic |

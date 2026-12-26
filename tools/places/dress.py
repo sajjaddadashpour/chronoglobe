@@ -12,7 +12,7 @@ def step(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def tunic(top, zb, z0, waist, half=.34, sleeve=.44, deep=.21, blouse=.055, neck=(.080, .068, .014), d=.0145, hem=(.20, .22), folds=19, seed=1):
+def tunic(top, zb, z0, waist, half=.34, sleeve=.44, deep=.21, blouse=.055, neck=(.080, .068, .014), d=.0145, hem=(.20, .22), folds=19, seed=1, mid=.008):
     """top: height of the shoulder line, zb: of the girdle, z0: of the hem. half: half the width of the cloth, sleeve: half its
     width at the arms, deep: depth of the armholes, blouse: how much more cloth than body there is above the girdle.
     Returns points, faces, seams, pinned points, flat places (across, along), number of cloth points."""
@@ -47,7 +47,7 @@ def tunic(top, zb, z0, waist, half=.34, sleeve=.44, deep=.21, blouse=.055, neck=
                     t = (a - belt) / (LEN - belt)
                     zt, rx, ry = zb - (a - belt), waist[0] + (hem[0] - waist[0]) * t ** .7, waist[1] + (hem[1] - waist[1]) * t ** .7
                     deepness = .011 + .009 * t
-                q = np.array((np.cos(g) * (rx + deepness * w) + .008, np.sin(g) * (ry + deepness * w), zt))
+                q = np.array((np.cos(g) * (rx + deepness * w) + mid, np.sin(g) * (ry + deepness * w), zt))
                 k = step(deep, deep + .10, a)
                 p = p * (1 - k) + q * k
             v.append(tuple(p))
@@ -63,7 +63,7 @@ def tunic(top, zb, z0, waist, half=.34, sleeve=.44, deep=.21, blouse=.055, neck=
         row = abs(j - n // 2) - round(belt / d)
         if abs(row) <= 1 and abs(ys[i]) <= half + 1e-6:
             a = ys[i] / half * np.pi / 2
-            ring.append((np.cos(a) * (waist[0] + .012 if j > n // 2 else -waist[0]) + .008, np.sin(a) * waist[1], zb - row * .008))
+            ring.append((np.cos(a) * (waist[0] + .012 if j > n // 2 else -waist[0]) + mid, np.sin(a) * waist[1], zb - row * .008))
             sew.append((k, len(v) + len(ring) - 1))
     return np.array(v + ring), np.array(f), sew, np.arange(len(v), len(v) + len(ring)), np.array(flat), len(v)
 
