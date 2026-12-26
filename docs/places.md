@@ -53,6 +53,13 @@ people start from the MakeHuman base mesh. Their dress is cut and draped in Blen
 are sculpted here, and their faces are nobody's portrait. The tools download both packs once and check them.
 
 
+A place may bring its own surfaces: write `"surfaces": true` under `view` in its `site.json` and put the same files in
+`public/places/<slug>/surfaces/`. The first ten layers must keep their order, because the shader knows them by number. Phone
+copies are made with `phones.py <slug>`, and the size test counts the place's own set instead of the shared one.
+
+`"sight": true` under `view` stops the eye from measuring light that lies behind a wall. Without it, a visitor who faces a wall in a
+shaded gallery sees it too dark whenever the far side of the wall is in the sun.
+
 ### Light stored for every spot
 
 `bake.py` stores light on a grid of points two metres apart. That is too coarse for corners and doorways. A place can ask for more:
@@ -81,6 +88,12 @@ than 4 cm. The sources are kept with the project (`persepolis-capital-bull.zip`,
 
 A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
 joints of large blocks of that height, in metres.
+
+Walls cut into many small triangles, as in Teotihuacan, are taken for slim things, and light leaks through them. Set `slim` under
+`light` in `site.json` to about .03 for such a place (the default is .4). Teotihuacan's `surfaces.py` makes a place's own surfaces
+from CC0 scans, and its `hand.mjs` bends walls and roughens paint edges: both can be reused. `bar()` in `lib.mjs` turns its faces
+inwards; `outward()` in Teotihuacan's `model.mjs` turns them round. Changing `bar()` itself would put the stored light of other
+places out of date.
 
 ## Size and speed
 

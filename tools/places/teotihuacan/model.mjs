@@ -3,31 +3,36 @@
 // "assumed" in place.json. The wall paintings are photographs
 // of the real walls, straightened and hung where they stand. The people stand where people.json puts them.
 import { readFileSync } from 'node:fs';
-import { carve, Geo, random } from '../lib.mjs';
+import { carve as cut3, Geo, random } from '../lib.mjs';
+import { carry, drift, hand, Mass, noise } from './hand.mjs';
 
 export const materials = {
   ground: { colour: 'b9a588', surface: 'earth', rough: .97 },
-  courtfloor: { clean: 1, bump: .5, colour: 'e6dfd0', surface: 'plaster', rough: .7 },
-  plaster: { clean: 1, bump: .15, colour: 'ece6da', surface: 'plaster', rough: .85 },
-  redplaster: { clean: 1, bump: .15, colour: '9c3b30', surface: 'plaster', rough: .6 },
-  roof: { clean: 1, bump: .6, colour: 'd9d0bf', surface: 'plaster', rough: .9 },
-  painted: { clean: 1, bump: .15, colour: 'ffffff', surface: 'plaster', rough: .6, picture: 'flat' },
-  plainred: { clean: 1, bump: .15, colour: '8b443a', surface: 'plaster', rough: .6 },
+  // The surfaces are this place's own (surfaces.py). 'polished' and 'limestone' are the viewer's names for their places in the list:
+  // here they hold the trodden floor and the plaster under red paint.
+  courtfloor: { colour: 'd6cab6', surface: 'polished', rough: .82 },
+  plaster: { colour: 'eee6d8', surface: 'plaster', rough: .86 },
+  redplaster: { over: 1, colour: '8a3b2e', surface: 'limestone', rough: .74 },
+  roof: { colour: 'd9d0bf', surface: 'mudbrick', rough: .95 },
+  painted: { bump: .55, colour: 'ffffff', surface: 'plaster', rough: .6, picture: 'flat' },
+  paintedband: { bump: .55, colour: 'ffffff', surface: 'plaster', rough: .6, picture: 'flat' }, // the same, on the band that stands out: a shape of its own, or its stored light would be mixed with that of the wall behind it
+  plainred: { colour: '8b4a3e', surface: 'limestone', rough: .74 },
   curb: { colour: '8b8782', surface: 'masonry', rough: .9 },
-  clay: { colour: 'a8663f', surface: 'plaster', rough: .75 },
+  clay: { colour: 'b06c44', surface: 'pot', rough: .62 },
   basalt: { colour: '5d5a57', surface: 'masonry', rough: .95 },
-  reed: { colour: 'b79f62', surface: 'earth', rough: .9 },
+  reed: { colour: 'd8c9a6', surface: 'mat', rough: .85 },
   maizeleaf: { colour: '7f9a46', surface: 'cloth', rough: .7, leaf: 1 },
   agaveleaf: { colour: '86a893', surface: 'cloth', rough: .6, leaf: 1 },
-  nopalpad: { clean: 1, colour: '6d8a45', surface: 'plaster', rough: .65 },
+  nopalpad: { colour: '6d8a45', surface: 'plaster', rough: .65 },
   maizecob: { colour: 'd9ab4a', surface: 'plaster', rough: .8 },
   flame: { colour: 'ffb060', surface: 'polished', rough: 1, glow: 3 },
-  pole: { colour: 'a98a62', surface: 'cedar', rough: .8 },
-  rubble: { colour: 'b3a08c', surface: 'masonry', rough: .95, tile: .9 },
-  oldfloor: { colour: 'cdbfa8', surface: 'plaster', rough: .95 },
+  pole: { colour: 'd2bd9c', surface: 'pole', rough: .88 },
+  rubble: { colour: 'cdbda8', surface: 'masonry', rough: .95 },
+  oldfloor: { colour: 'cdbfa8', surface: 'polished', rough: .95 },
   mound: { colour: 'a08a70', surface: 'rock', rough: 1 },
   person: { colour: 'ffffff', surface: 'cloth', rough: .9 },
-  timber: { colour: '8a6a48', surface: 'cedar', rough: .7 },
+  timber: { colour: 'cbb08c', surface: 'cedar', rough: .85 },
+  rafter: { colour: 'cbb08c', surface: 'pole', rough: .85 },
 };
 
 const sheet = JSON.parse(readFileSync(new URL('../../../public/places/teotihuacan/reliefs.json', import.meta.url))).panels;
@@ -44,6 +49,9 @@ const G0 = -.32, CURB = .34, DOOR = 2.05; // metres: the stone edge of Patio 2 (
 const flip = ([x0, x1, y0, y1]) => [x0, x1, -y1, -y0]; // plan.json has y to the south, the model has y to the north
 const R = v => Math.round(v * 1000) / 1000;
 
+// Turns the last piece of a shape inside out: bar() of lib.mjs, and a sheet drawn from left to right, show their inner side.
+const outward = (g, v, i) => { for (; v < g.p.length; v++) g.n[v] *= -1; for (; i < g.i.length; i += 3) [g.i[i + 1], g.i[i + 2]] = [g.i[i + 2], g.i[i + 1]]; return g; };
+
 // Three times: 'before' is open ground, 'complete' the painted house, 'after' the house as it may have looked when it was dug up.
 export function build(S) {
   if (S.phase === 'before') return country(S);
@@ -51,9 +59,13 @@ export function build(S) {
   const walls = plan.walls.map(flip), courts = Object.values(plan.courts).map(flip), top = H.wall;
   const [bx0, bx1, by0, by1] = flip(plan.platform.body), [ax0, ax1, ay0, ay1] = flip(plan.platform.apron), [sx0, sx1, sy0, sy1] = flip(plan.platform.steps);
   const X = [-14, 24.8], Y = [-20.75, 21.7];
+  const mass = new Mass(), carve = (solids, holes = [], o) => { if (!o?.paint) mass.put(solids, holes); return cut3(solids, holes, o); }, solid3 = (g, ...b) => { mass.put([b]); return g.box(...b); };
 
   // Round timbers: a log lying along one axis. The thin poles above the logs are drawn by the viewer, on the roof's underside.
-  const log = (g, axis, a, b, at, z, r) => g.bar(axis === 'x' ? [[a, at, z], [b, at, z]] : [[at, a, z], [at, b, z]], r, 10);
+  // A tree is not a pipe: it bends a little, swells at its knots and is thinner at one end. A long run is made of several trees that meet over a wall.
+  const grow = random(41), log = (g, axis, a, b, at, z, r) => { const n = Math.max(2, Math.round((b - a) / .8)), big = r * (.88 + .22 * grow()), thin = .84 + .1 * grow(), turn = grow() < .5, k = grow() * 90, path = [], R0 = [], put = (s, q) => { const bx = .035 * noise(s / 2.2, k, 1.5), bz = .018 * noise(s / 1.6, k, 7.5); path.push(axis === 'x' ? [s, at + bx, z + bz] : [at + bx, s, z + bz]); R0.push(q); };
+    put(a, .002); put(a + .006, big * .9); for (let i = 0; i <= n; i++) { const t = i / n, w = turn ? t : 1 - t; put(a + .012 + (b - a - .024) * t, big * (thin + (1 - thin) * w) * (1 + .06 * noise(t * n / 1.3, k, 3.5))); } put(b - .006, big * .85); put(b, .002); const v = g.p.length, i = g.i.length; g.bar(path, R0, 8); return outward(g, v, i); };
+  const trees = (g, axis, a, b, at, z, r) => { const k = axis === 'x' ? 0 : 2, m = 2 - k, rest = walls.filter(w => w[m] < at + .1 && w[m + 1] > at - .1 && w[k + 1] - w[k] < 1.2).map(w => (w[k] + w[k + 1]) / 2).filter(v => v > a + 2 && v < b - 2).sort((p, q) => p - q); let s = a; for (const v of [...rest, b]) if (v === b || v - s > 2.5) { log(g, axis, s, v, R(at + (grow() - .5) * .05), z, r); s = v; } };
 
   // ---------- floors ----------
   // The rooms stand one step above the courts; each court is a hole in the raised floor.
@@ -69,70 +81,70 @@ export function build(S) {
   }
   courts.forEach((c, i) => {
     S.floor(...c, deep[i]);
-    if (names[i] === 'main') S.mesh('main-court', floorof).quad([c[0], c[2], .002], [c[1], c[2], .002], [c[1], c[3], .002], [c[0], c[3], .002]);
+    if (names[i] === 'main') S.mesh('main-court', floorof).quad([c[0], c[2], .012], [c[1], c[2], .012], [c[1], c[3], .012], [c[0], c[3], .012]);
     if (names[i] !== 'patio2') return;
     const w = CURB, g = S.mesh('house-walls', 'curb'), z0 = deep[i], z1 = H.rooms + .012;
-    g.box(c[0] - w, c[0], c[2] - w, c[3] + w, z0, z1); g.box(c[1], c[1] + w, c[2] - w, c[3] + w, z0, z1); g.box(c[0], c[1], c[2] - w, c[2], z0, z1); g.box(c[0], c[1], c[3], c[3] + w, z0, z1);
+    for (const q of [[c[0] - w, c[0], c[2] - w, c[3] + w], [c[1], c[1] + w, c[2] - w, c[3] + w], [c[0], c[1], c[2] - w, c[2]], [c[0], c[1], c[3], c[3] + w]]) { const along = q[1] - q[0] > q[3] - q[2], k = along ? 0 : 2; for (let s = q[k]; s < q[k + 1] - .01;) { let e = s + .45 + .5 * rnd0(); if (e > q[k + 1] - .35) e = q[k + 1]; const p = [...q]; p[k] = R(s + .004); p[k + 1] = R(e - .004); solid3(g, ...p, z0, R(z1 - .012 * rnd0())); s = e; } } // single stones, each a little different
   });
 
   // ---------- walls, with a red band at the foot ----------
   // As a ruin: low and uneven, but the painted walls still stand to above their lower pictures. All of these heights are guesses.
   const painted = [[15.7, 16.2, 7.4, 17.2], [16, 23.7, 7.2, 7.55], [10.1, 10.45, 13.7, 17.15]], cut = ([a, b, c, d]) => { const along = b - a > d - c, n = Math.max(1, Math.round((along ? b - a : d - c) / 1.4)); return Array.from({ length: n }, (_, i) => { const q = along ? [a + (b - a) * i / n, a + (b - a) * (i + 1) / n, c, d] : [a, b, c + (d - c) * i / n, c + (d - c) * (i + 1) / n], tall = painted.some(w => Math.min(q[1], w[1]) - Math.max(q[0], w[0]) > .05 && Math.min(q[3], w[3]) - Math.max(q[2], w[2]) > .05); return [...q.map(R), H.rooms, R(H.rooms + (tall ? 1.95 + .2 * rnd0() : .5 + .55 * rnd0()))]; }); };
-  const solid = ruin ? walls.flatMap(cut) : walls.map(w => [...w, H.rooms, top + H.beam]), body = carve(solid, [], { lo: H.rooms + .3, hi: H.rooms + 1.9 });
+  const solid = ruin ? walls.flatMap(cut) : walls.map(w => [...w, H.rooms - .03, top + H.beam + .04]), body = carve(solid, [], { lo: H.rooms + .3, hi: H.rooms + 1.9 });
   S.mesh('house-walls', wallof).add(body.geo); for (const [a, b, c, d] of body.stops) S.solid(a, b, c, d, H.rooms, top);
-  const t = .012; if (!ruin) S.mesh('house-walls', 'redplaster').add(carve(walls.map(([a, b, c, d]) => [a - t, b + t, c - t, d + t, H.rooms, H.rooms + H.base]), []).geo);
+  const t = .002; if (!ruin) S.mesh('house-walls', 'redplaster').add(carve(walls.map(([a, b, c, d]) => [a - t, b + t, c - t, d + t, H.rooms - .03, H.rooms + H.base]), [], { paint: 1 }).geo);
 
   // A gap of 0.7 to 1.7 m between two walls in one line is a doorway: a timber lintel, and wall above it.
   if (!ruin) for (const a of walls) for (const b of walls) for (const k of [0, 2]) {
     const m = 2 - k, lo = Math.max(a[m], b[m]), hi = Math.min(a[m + 1], b[m + 1]), g0 = a[k + 1], g1 = b[k];
     if (hi - lo < .2 || g1 - g0 < .7 || g1 - g0 > 1.7 || walls.some(w => w[k] < g1 - .01 && w[k + 1] > g0 + .01 && w[m] < hi && w[m + 1] > lo)) continue;
     const at = (e, l, h) => k ? [lo + l, hi - l, g0 - e, g1 + e, h[0], h[1]] : [g0 - e, g1 + e, lo + l, hi - l, h[0], h[1]], z = H.rooms + DOOR;
-    S.mesh('house-walls', 'timber').box(...at(0, -.01, [z, z + .16])); S.mesh('house-walls', 'plaster').box(...at(0, .001, [z + .16, top + H.beam]));
+    S.mesh('house-walls', 'timber').box(...at(0, -.01, [z, z + .16])); mass.put([at(0, -.01, [z, z + .16]), at(0, 0, [z + .16, top + H.beam])]); S.mesh('house-walls', 'plaster').box(...at(0, .001, [z + .16, top + H.beam]));
   }
 
   // ---------- the wall paintings ----------
   // at(u, out): the place on the plan u metres from the painting's left end and out metres in front of its wall.
-  const hang = (el, at, list) => { const g = S.mesh(el, 'painted'); for (const [name, out] of list) { if (ruin && ['deity', 'pendant-top'].includes(name)) continue; const p = sheet[name], [u, z] = p.at, [w, h] = p.m, a = at(u, out), b = at(u + w, out), z0 = H.rooms + z, z1 = z0 + h; g.card([...a, z0], [...b, z0], [...b, z1], [...a, z1], p.uv); } };
+  const hang = (el, at, list) => { for (const [name, out] of list) { const g = S.mesh(el, name.endsWith('-band') ? 'paintedband' : 'painted'); if (ruin && ['deity', 'pendant-top'].includes(name)) continue; const p = sheet[name], [u, z] = p.at, [w, h] = p.m, a = at(u, out), b = at(u + w, out), z0 = H.rooms + z, z1 = z0 + h; g.card([...a, z0], [...b, z0], [...b, z1], [...a, z1], p.uv); } };
   const plain = (el, at, u1, z) => { const z1 = ruin ? Math.min(z, 1.92) : z; S.mesh(el, 'painted').card([...at(0, .014), H.rooms], [...at(u1, .014), H.rooms], [...at(u1, .014), H.rooms + z1], [...at(0, .014), H.rooms + z1], sheet.plain.uv); };
-  const band = (el, at, u0, u1) => { const [a, b] = at(u0, 0), [c, e] = at(u1, .05); S.mesh(el, 'plainred').box(Math.min(a, c), Math.max(a, c), Math.min(b, e), Math.max(b, e), H.rooms + .87, H.rooms + 1.18); S.mesh(el, 'painted').card([...at(u0, .052), H.rooms + .87], [...at(u1, .052), H.rooms + .87], [...at(u1, .052), H.rooms + 1.18], [...at(u0, .052), H.rooms + 1.18], sheet.plain.uv); }; // the framed band stands out from the wall
+  const band = (el, at, u0, u1) => { const [a, b] = at(u0, 0), [c, e] = at(u1, .05); S.mesh(el, 'plainred').box(Math.min(a, c), Math.max(a, c), Math.min(b, e), Math.max(b, e), H.rooms + .87, H.rooms + 1.18); S.mesh(el, 'paintedband').card([...at(u0, .058), H.rooms + .87], [...at(u1, .058), H.rooms + .87], [...at(u1, .058), H.rooms + 1.18], [...at(u0, .058), H.rooms + 1.18], sheet.plain.uv); }; // the framed band stands out from the wall
   const mountain = (u, o) => [15.8 - o, 11.5 - u], pendant = (u, o) => [15.8 - o, 17.1 - u], west = (u, o) => [16.1 + o, 7.5 + u], south = (u, o) => [23.6 - u, 7.5 + o], fields = (u, o) => [10.4 + o, 13.75 + u];
-  plain('mural-portico2-3', mountain, 4, 2.88); band('mural-portico2-3', mountain, .7, 4); hang('mural-portico2-3', mountain, [['water', .018], ['deity', .018], ['water-jamb', .018], ['water-band', .054]]);
-  plain('mural-portico2-2', pendant, 4, 2.88); band('mural-portico2-2', pendant, 0, 3.3); hang('mural-portico2-2', pendant, [['pendant', .018], ['pendant-top', .018], ['pendant-jamb', .018], ['pendant-band', .054]]);
+  plain('mural-portico2-3', mountain, 4, 2.88); band('mural-portico2-3', mountain, .7, 4); hang('mural-portico2-3', mountain, [['water', .018], ['deity', .018], ['water-jamb', .018], ['water-band', .062]]);
+  plain('mural-portico2-2', pendant, 4, 2.88); band('mural-portico2-2', pendant, 0, 3.3); hang('mural-portico2-2', pendant, [['pendant', .018], ['pendant-top', .018], ['pendant-jamb', .018], ['pendant-band', .062]]);
   plain('mural-room2', west, 4, 1.77); plain('mural-room2', south, 7.5, 1.77); hang('mural-room2', west, [['priests-west', .018]]); hang('mural-room2', south, [['priests-south', .018]]);
   plain('mural-portico2-6', fields, 3.35, 1.5); hang('mural-portico2-6', fields, [['fields-jamb', .018], ['fields', .018]]);
 
   // ---------- pillars and corner piers ----------
   const half = plan.pillars.size / 2, posts = [...plan.pillars.at.map(([x, y]) => [x - half, x + half, -y - half, -y + half]), ...plan.corner_piers.map(flip)];
-  for (const [a, b, c, d] of posts) { S.mesh('house-walls', wallof).box(a, b, c, d, H.rooms, ruin ? H.rooms + .45 + .3 * rnd0() : top); if (!ruin) S.mesh('house-walls', 'redplaster').box(a - t, b + t, c - t, d + t, H.rooms, H.rooms + H.base); S.solid(a, b, c, d, H.rooms, top); }
+  for (const [a, b, c, d] of posts) { solid3(S.mesh('house-walls', wallof), a, b, c, d, H.rooms - .03, ruin ? H.rooms + .45 + .3 * rnd0() : top + .06); if (!ruin) S.mesh('house-walls', 'redplaster').box(a - t, b + t, c - t, d + t, H.rooms, H.rooms + H.base); S.solid(a, b, c, d, H.rooms, top); }
 
   // ---------- platform: a sloping foot under an upright framed panel ----------
   const P = S.mesh('platform', wallof), foot = .4, lean = .22, z1 = H.rooms + H.platform, zf = H.rooms + H.platform * foot;
   const low = [[bx0, by0], [bx1, by0], [bx1, by1], [bx0, by1]], high = [[bx0 + lean, by0 + lean], [bx1 - lean, by0 + lean], [bx1 - lean, by1 - lean], [bx0 + lean, by1 - lean]];
   low.forEach((a, i) => { const j = (i + 1) % 4; P.quad([...a, H.rooms], [...low[j], H.rooms], [...high[j], zf], [...high[i], zf]); });
-  const rim = .14, out = .06; P.box(bx0, bx1, by0, by1, zf + rim, z1 - rim);
+  const rim = .14, out = .06; solid3(P, bx0, bx1, by0, by1, zf + rim, z1 - rim);
   // The painting with the darts, on the platform's south side: none of our photographs shows it clearly, so only its red ground is drawn.
   S.mesh('mural-patio9', 'painted').card([12.4, by0 - .012, zf + rim], [15.3, by0 - .012, zf + rim], [15.3, by0 - .012, z1 - rim], [12.4, by0 - .012, z1 - rim], sheet.plain.uv);
-  for (const [a, b] of [[zf, zf + rim], [z1 - rim, z1]]) P.box(bx0 - out, bx1 + out, by0 - out, by1 + out, a, b);
+  for (const [a, b] of [[zf, zf + rim], [z1 - rim, z1]]) solid3(P, bx0 - out, bx1 + out, by0 - out, by1 + out, a, b);
   S.floor(bx0 - out, bx1 + out, by0 - out, by1 + out, z1); S.solid(bx0, bx1, by0, by1, H.rooms, z1 - .02);
-  P.box(ax0, ax1, ay0, ay1, H.rooms, H.rooms + .02);
-  const stair = [[bx0 - .001, .003]]; for (let i = H.steps; i > 0; i--) { const z = z1 * i / H.steps - .001; stair.push([sx0 + (bx0 - sx0) * i / H.steps - (i === H.steps ? .001 : 0), z], [sx0 + (bx0 - sx0) * (i - 1) / H.steps, z]); } stair.push([sx0, .003]);
-  P.slab(stair, 'x', sy0, sy1);
+  solid3(P, ax0, ax1, ay0, ay1, H.rooms, H.rooms + .02);
+  P.add(carve(Array.from({ length: H.steps }, (_, i) => [R(sx0 + (bx0 - sx0) * i / H.steps), R(bx0 - out + .002), sy0, sy1, 0, R(z1 * (i + 1) / H.steps - .001)]), []).geo);
   S.ramp(sx0, bx0, sy0, sy1, 'x', 0, z1);
 
-  if (ruin) return country(S);
+  if (ruin) { byHand(S, mass, .07); return country(S); }
 
+  const set = random(8), askew = (x, y, z, rot) => { const d = drift([x, y, z]), j = k => (set() - .5) * k; return { x: x + d[0] + j(.03), y: y + d[1] + j(.03), z: z + d[2] - .02, rot: rot + j(.07), s: .96 + .08 * set() }; };
   // ---------- the temple on the platform: its size is published, its walls, porch, door and roof are guesses ----------
   const T = { in: .3, wall: .42, high: 2.9, porch: 3, door: 1.5 }, tx0 = bx0 + T.in, tx1 = bx1 - T.in, ty0 = by0 + T.in, ty1 = by1 - T.in, xd = bx0 + T.porch, ym = R((sy0 + sy1) / 2), zt = z1 + T.high;
-  const cella = [[tx0, tx1, ty0, ty0 + T.wall], [tx0, tx1, ty1 - T.wall, ty1], [tx1 - T.wall, tx1, ty0, ty1], [xd, xd + T.wall, ty0, ym - T.door / 2], [xd, xd + T.wall, ym + T.door / 2, ty1]].map(w => [...w, z1, zt + H.beam]);
+  const cella = [[tx0, tx1, ty0, ty0 + T.wall], [tx0, tx1, ty1 - T.wall, ty1], [tx1 - T.wall, tx1, ty0, ty1], [xd, xd + T.wall, ty0, ym - T.door / 2], [xd, xd + T.wall, ym + T.door / 2, ty1]].map(w => [...w, z1 - .03, zt + H.beam + .04]);
   const tw = carve(cella, [], { lo: z1 + .3, hi: z1 + 1.9 }); S.mesh('temple', 'plaster').add(tw.geo); for (const [a, b, c, d] of tw.stops) S.solid(a, b, c, d, z1, zt);
-  S.mesh('temple', 'redplaster').add(carve(cella.map(([a, b, c, d]) => [a - t, b + t, c - t, d + t, z1, z1 + H.base]), []).geo);
-  S.mesh('temple', 'timber').box(xd - .01, xd + T.wall + .01, ym - T.door / 2, ym + T.door / 2, z1 + DOOR + .2, z1 + DOOR + .38); S.mesh('temple', 'plaster').box(xd + .001, xd + T.wall - .001, ym - T.door / 2, ym + T.door / 2, z1 + DOOR + .38, zt + H.beam);
-  for (const y of [ty0 + (ty1 - ty0) / 3, ty0 + (ty1 - ty0) * 2 / 3]) { const a = tx0, b = tx0 + .5, c = R(y - .25), d = R(y + .25); S.mesh('temple', 'plaster').box(a, b, c, d, z1, zt); S.mesh('temple', 'redplaster').box(a - t, b + t, c - t, d + t, z1, z1 + H.base); S.solid(a, b, c, d, z1, zt); }
-  S.mesh('temple', 'timber').box(tx0 + .1, tx0 + .4, ty0 + T.wall, ty1 - T.wall, zt, zt + .14); for (let x = tx0 + .85; x < tx1 - .5; x += .8) if (Math.abs(x - xd - T.wall / 2) > .3) log(S.mesh('temple', 'timber'), 'y', ty0 + T.wall, ty1 - T.wall, R(x), zt + .2, .085);
-  S.mesh('temple', 'roof').box(tx0 - .15, tx1 + .15, ty0 - .15, ty1 + .15, zt + H.beam, zt + H.beam + H.roof);
+  S.mesh('temple', 'redplaster').add(carve(cella.map(([a, b, c, d]) => [a - t, b + t, c - t, d + t, z1 - .03, z1 + H.base]), [], { paint: 1 }).geo);
+  solid3(S.mesh('temple', 'timber'), xd - .01, xd + T.wall + .01, ym - T.door / 2, ym + T.door / 2, z1 + DOOR + .2, z1 + DOOR + .38); solid3(S.mesh('temple', 'plaster'), xd + .001, xd + T.wall - .001, ym - T.door / 2, ym + T.door / 2, z1 + DOOR + .38, zt + H.beam);
+  for (const y of [ty0 + (ty1 - ty0) / 3, ty0 + (ty1 - ty0) * 2 / 3]) { const a = tx0, b = tx0 + .5, c = R(y - .25), d = R(y + .25); solid3(S.mesh('temple', 'plaster'), a, b, c, d, z1, zt); S.mesh('temple', 'redplaster').box(a - t, b + t, c - t, d + t, z1, z1 + H.base); S.solid(a, b, c, d, z1, zt); }
+  S.mesh('temple', 'timber').box(tx0 + .1, tx0 + .4, ty0 + T.wall, ty1 - T.wall, zt, zt + .14); for (let x = tx0 + .85; x < tx1 - .5; x += .8) if (Math.abs(x - xd - T.wall / 2) > .3) log(S.mesh('temple', 'rafter'), 'y', ty0 + T.wall, ty1 - T.wall, R(x), zt + .2, .085);
+  solid3(S.mesh('temple', 'roof'), tx0 - .15, tx1 + .15, ty0 - .15, ty1 + .15, zt + H.beam, zt + H.beam + H.roof);
   const tz = zt + H.beam + H.roof; S.mesh('temple', 'plaster').add(carve([[tx0 - .15, tx1 + .15, ty0 - .15, ty1 + .15, tz, tz + H.parapet]], [[tx0 + .15, tx1 - .15, ty0 + .15, ty1 - .15, tz, tz + 1]], { base: false }).geo);
-  const horn = () => new Geo().slab([[-.36, 0], [.36, 0], [.36, .24], [.23, .24], [.23, .48], [.1, .48], [.1, .72], [-.1, .72], [-.1, .48], [-.23, .48], [-.23, .24], [-.36, .24]], 'x', -.08, .08);
-  for (let i = 0; i < 6; i++) S.put('temple', 'redplaster', 'horn', horn, { x: tx0, y: ty0 + (ty1 - ty0) * (i + .5) / 6, z: tz + H.parapet, rot: Math.PI / 2 });
+  const horn = () => { const B = [[-0.36, 0.36, -0.08, 0.08, 0, 0.24], [-0.23, 0.23, -0.08, 0.08, 0.24, 0.48], [-0.1, 0.1, -0.08, 0.08, 0.48, 0.72]], m = new Mass(); m.put(B); return hand(cut3(B, [], { base: false }).geo, m, { r: .035, step: .25, still: true }); };
+  for (let i = 0; i < 6; i++) S.put('temple', 'redplaster', 'horn', horn, askew(tx0, ty0 + (ty1 - ty0) * (i + .5) / 6, tz + H.parapet, Math.PI / 2));
 
   // ---------- roofs: everything but the courts, the platform and its apron ----------
   const open = [...courts, [ax0, X[1], Math.min(ay0, by0) - .3, Math.max(ay1, by1) + .3]].map(c => [...c, 0, 9]);
@@ -145,21 +157,26 @@ export function build(S) {
   for (let y = Y[0] + .4; y < Y[1]; y += .8) {
     let runs = [[X[0] + .4, X[1] - .4]];
     for (const c of open) if (y > c[2] - .1 && y < c[3] + .1) runs = runs.flatMap(([a, b]) => [[a, Math.min(b, c[0])], [Math.max(a, c[1]), b]].filter(([u, v]) => v - u > .1));
-    for (const [a, b] of runs) log(beam, 'x', R(a), R(b), R(y), top + .13, .105);
+    for (const [a, b] of runs) trees(beam, 'x', R(a), R(b), R(y), top + .13, .105);
   }
 
   // Thin poles lie close together across the beams and carry the earth of the roof. Only their undersides are drawn.
-  { const g = S.mesh('roofs', 'pole'), rp = .036, zp = top + H.beam, wob = random(12), full = [...open, ...walls.map(w => [w[0] - .01, w[1] + .01, w[2], w[3]])];
+  { const g = S.mesh('roofs', 'pole'), rp = .036, zp = top + H.beam, wob = random(12), full = [...open.map(c => [c[0] - .06, c[1] + .06, c[2] - .08, c[3] + .08]), ...walls.map(w => [w[0] - .01, w[1] + .01, w[2] + .08, w[3] - .08])], C = [[-1, .35], [-.62, -.78], [.62, -.78], [1, .35]];
     for (let x = X[0] + .1; x < X[1] - .05; x += .078) {
-      let runs = [[Y[0] + .05, Y[1] - .05]]; const u = R(x + (wob() - .5) * .012), q = rp * (.86 + .28 * wob());
+      let runs = [[Y[0] + .05, Y[1] - .05]]; const u = R(x + (wob() - .5) * .014);
       for (const c of full) if (u > c[0] - .02 && u < c[1] + .02) runs = runs.flatMap(([a, b]) => [[a, Math.min(b, c[2])], [Math.max(a, c[3]), b]].filter(([v, w]) => w - v > .1));
-      for (const [a, b] of runs) { const p = [[-q, 0], [-q * .62, -q * .9], [q * .62, -q * .9], [q, 0]]; for (let i = 0; i < 3; i++) { const [k, l] = [p[i], p[i + 1]]; g.quad([u + k[0], a, zp + k[1]], [u + k[0], b, zp + k[1]], [u + l[0], b, zp + l[1]], [u + l[0], a, zp + l[1]]); } }
+      // each run is made of poles of two to four metres that meet somewhere on a beam; none lies quite in line with the next
+      for (const [a, b] of runs) for (let s = a; s < b - .01;) {
+        let e = s + 2 + 2 * wob(); if (e > b - .9) e = b; const r0 = rp * (.74 + .42 * wob()), r1 = r0 * (.8 + .3 * wob()), du = (wob() - .5) * .026, dv = (wob() - .5) * .026, dz = -.012 * wob(), bend = (wob() - .5) * .03, n = Math.max(1, Math.round((e - s) / 1.8));
+        const v0 = g.p.length, i0 = g.i.length; g.sheet(3, n, (p, t) => { const [cx, cz] = C[Math.round(p * 3)], q = r0 + (r1 - r0) * t; return [u + du + (dv - du) * t + bend * 4 * t * (1 - t) + cx * q, s + (e - s) * t, zp + dz + cz * q]; }); outward(g, v0, i0); s = e; }
     } }
 
   // Stepped ornaments along the edge above the main court. Their shape is the common stepped one, not found at this house.
-  const crest = () => new Geo().slab([[-.3, 0], [.3, 0], [.3, .2], [.19, .2], [.19, .4], [.08, .4], [.08, .6], [-.08, .6], [-.08, .4], [-.19, .4], [-.19, .2], [-.3, .2]], 'x', -.07, .07);
+  const crest = () => { const B = [[-0.3, 0.3, -0.07, 0.07, 0, 0.2], [-0.19, 0.19, -0.07, 0.07, 0.2, 0.4], [-0.08, 0.08, -0.07, 0.07, 0.4, 0.6]], m = new Mass(); m.put(B); return hand(cut3(B, [], { base: false }).geo, m, { r: .035, step: .25, still: true }); };
   { const [a, b, c, d] = courts[names.indexOf('main')], z = top + H.beam + H.roof + H.parapet, n = 9;
-    for (let i = 0; i < n; i++) { const t2 = (i + .5) / n; for (const y of [c - .15, d + .15]) S.put('roofs', 'redplaster', 'crest', crest, { x: a + (b - a) * t2, y, z }); S.put('roofs', 'redplaster', 'crest', crest, { x: a - .15, y: c + (d - c) * t2, z, rot: Math.PI / 2 }); } }
+    for (let i = 0; i < n; i++) { const t2 = (i + .5) / n; for (const y of [c - .15, d + .15]) S.put('roofs', 'redplaster', 'crest', crest, askew(a + (b - a) * t2, y, z, 0)); S.put('roofs', 'redplaster', 'crest', crest, askew(a - .15, c + (d - c) * t2, z, Math.PI / 2)); } }
+
+  byHand(S, mass, .035);
 
   // ---------- neighbouring compounds: three simple shapes on a regular grid (an illustration, not a plan) ----------
   const block = k => () => {
@@ -175,7 +192,7 @@ export function build(S) {
   // ---------- plants and household things (illustration) ----------
   const agave = () => { const g = new Geo(); for (let i = 0; i < 22; i++) { const a = i * 2.39996, r = .25 + i * .038, up = 1.05 - i * .036, c = Math.cos(a), q = Math.sin(a), w = .075; g.sheet(2, 5, (u, v) => { const e = (u - .5) * 2 * w * (1 - v ** 3) * (.6 + 1.2 * v * (1 - v)), d = .06 + r * v * (1 + .25 * v), lift = up * v * (1.15 - .25 * v) + Math.abs(u - .5) * .07 * (1 - v); return [c * d + q * e, q * d - c * e, lift]; }); } return g; };
   const nopal = () => { const g = new Geo(), pad = (x, y, z, r, t) => g.ball(x, y, z, r * .72, .05, r, 12, 7, t); pad(0, 0, .26, .3, 0); pad(-.2, .02, .72, .26, .35); pad(.21, -.02, .7, .27, -.4); pad(-.42, .03, 1.1, .2, .6); pad(-.1, 0, 1.14, .21, -.1); pad(.46, -.02, 1.06, .22, -.55); pad(.16, .02, 1.12, .19, .1); return g; };
-  const maize = () => { const g = new Geo().bar([[0, 0, 0], [.01, 0, .9], [.03, .01, 1.8]], [.018, .015, .006], 5); for (let i = 0; i < 8; i++) { const a = i * Math.PI * .97, c = Math.cos(a), q = Math.sin(a), z = .25 + i * .18, l = .62 - i * .03; for (const side of [0, 1]) g.sheet(1, 5, (u, v) => { const e = ((side ? 1 - u : u) - .5) * .075 * (1 - .97 * v ** 2), d = l * v; return [c * d + q * e, q * d - c * e, z + .34 * v - .62 * v * v]; }); } return g; };
+  const maize = () => { const g = outward(new Geo().bar([[0, 0, 0], [.01, 0, .9], [.03, .01, 1.8]], [.018, .015, .006], 5), 0, 0); for (let i = 0; i < 8; i++) { const a = i * Math.PI * .97, c = Math.cos(a), q = Math.sin(a), z = .25 + i * .18, l = .62 - i * .03; for (const side of [0, 1]) g.sheet(1, 5, (u, v) => { const e = ((side ? 1 - u : u) - .5) * .075 * (1 - .97 * v ** 2), d = l * v; return [c * d + q * e, q * d - c * e, z + .34 * v - .62 * v * v]; }); } return g; };
   const round = (p, n = 28) => () => new Geo().lathe(p, n), F = H.rooms;
   // The open plot east of the house: rows of maize, with agave and prickly pear at the edges. All three plants were found at the city.
   for (let r = 0; r < 26; r++) for (let q = 0; q < 34; q++) { const x = 44 + r * 1.15 + rnd() * .3, y = -21 + q * 1.2 + rnd() * .3; S.put('daily-life', 'maizeleaf', 'maize', maize, { x, y, z: G0, rot: rnd() * 6.28, s: .8 + rnd() * .35 }); }
@@ -199,6 +216,18 @@ export function build(S) {
   for (const [x0, x1, y0, y1] of [[-11.2, -9.4, 1.4, 2.7], [18.2, 20.0, 14.4, 15.6]]) S.mesh('daily-life', 'reed').box(x0, x1, y0, y1, F, F + .012);
 
   country(S);
+}
+
+// Edges worn soft, faces a little uneven (hand.mjs). Timbers and pictures only follow the walls.
+function byHand(S, mass, r) {
+  const HOUSE = new Set(['house-walls', 'main-court', 'platform', 'temple', 'roofs']);
+  for (const [k, g] of S.meshes) {
+    const [el, mat] = k.split('|'), paint = el.startsWith('mural-'); if (!g.i.length || !paint && !HOUSE.has(el)) continue;
+    if (mat === 'pole' || mat === 'rafter' || mat === 'timber' && el === 'roofs') carry(g);
+    else if (mat === 'timber') carry(g);
+    else if (paint) hand(g, null, { step: .1 });
+    else hand(g, mass, { paint: mat === 'redplaster' ? (el === 'temple' ? H.rooms + H.platform : H.rooms) + H.base : 0, r: mat === 'curb' ? .03 : el === 'platform' ? r * 1.25 : el === 'roofs' ? r * 1.5 : r, step: mat === 'roof' ? .6 : mat === 'courtfloor' || mat === 'oldfloor' ? .6 : .4 });
+  }
 }
 
 // ---------- the Pyramid of the Sun and the ground out to the hills ----------
@@ -225,5 +254,5 @@ function country(S) {
 }
 
 // How finely light is stored for each part, in metres a point; 0 for the grid alone (fine.py). The paintings come first.
-const FINE = { 'house-walls': .045, 'main-court': .06, platform: .06, temple: .06, roofs: .09 }, FLAT = new Set(['plaster', 'redplaster', 'courtfloor', 'curb', 'timber', 'roof', 'plainred', 'painted']);
+const FINE = { 'house-walls': .045, 'main-court': .06, platform: .06, temple: .06, roofs: .09 }, FLAT = new Set(['plaster', 'redplaster', 'courtfloor', 'curb', 'timber', 'rafter', 'roof', 'plainred', 'painted', 'paintedband']);
 export const fine = phase => phase !== 'complete' ? null : (el, mat, copies) => copies || !FLAT.has(mat) ? 0 : el.startsWith('mural-') ? .02 : el === 'house-walls' && mat === 'timber' ? .06 : FINE[el] || 0;

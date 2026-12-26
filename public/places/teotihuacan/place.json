@@ -129,9 +129,15 @@
     "The small stepped court in the east is not measured yet.",
     "Door height (2.05 m) and timber lintels.",
     "The low stone edge of the small painted patio, and its depth, read by eye from photographs.",
-    "For the view of 1942: how high each wall still stood. We found no measurement."
+    "For the view of 1942: how high each wall still stood. We found no measurement.",
+    "How uneven the walls, floors and edges are, and the exact shade of the plaster and the red. We found no measurement, so they are ours. The surfaces come from scans of modern plaster, stone and wood.",
+    "That this house was built like the others: we found nothing on the materials of Tepantitla itself."
    ],
    "sources": [
+    {
+     "id": "ford2019",
+     "says": "For the city in general: walls of volcanic stone under a clay mix and lime plaster; floors of crushed tepetate, clay mix and lime plaster; roofs, posts and lintels of wood, usually pine."
+    },
     {
      "id": "evans2016",
      "says": "Plan with a 10 m scale bar (p. 151), adapted from Fuente 1995."
@@ -242,6 +248,7 @@
    "what": "Flat roofs on wooden beams over the rooms and porticoes, open above the courts, with carved ornaments along the edge.",
    "assumed": [
     "All sizes, and how many beams and poles there are.",
+    "The bends of the logs and the uneven edge of the roof.",
     "The roof is modelled on the rebuilt Quetzalpapalotl palace, a grander building. Nothing we read describes the roof of Tepantitla.",
     "The stepped shape of the ornaments, their number and their red colour. None is known to us from this house."
    ],
@@ -1086,6 +1093,14 @@
    "cite": "Magnus Pharao Hansen and Christophe Helmke, \"The Language of Teotihuacan Writing\", Current Anthropology 66(5), 2025",
    "url": "https://doi.org/10.1086/737863",
    "note": "Proposes an early Uto-Aztecan language. Read only in search excerpts."
+  },
+  {
+   "id": "ford2019",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Molly Ford, \"Construction\", Ancient Engineering Technologies, University of Wisconsin-Madison, 2019",
+   "url": "https://ancientengrtech.wisc.edu/teotihuacan/construction/",
+   "note": "A student's course page that sums up published studies. It does not name Tepantitla."
   },
   {
    "id": "osm",

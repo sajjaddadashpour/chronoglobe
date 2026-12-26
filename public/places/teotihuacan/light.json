@@ -29,6 +29,7 @@
   0.23
  ],
  "view": {
+  "surfaces": true,
   "shadow": {
    "at": [
     5,
@@ -94,11 +95,11 @@
   }
  },
  "made_from": {
-  "before": "13b333241481234d4514afcf48918e7f9a678eef63d1438ba9fea5600cad9c69",
-  "complete": "afbca39549bcf125b493052a18e6fe90f2a2a1d9f1051262cadc279905726b1b",
-  "after": "9b3a81f0b2543a99a580d3a4b7cbcb5b33a0d41a547cd1d48ad3b0adb1b51048"
+  "before": "04c0da71b8884286b4b2ff41f2f6697d1485150710c69b05d2838d2fa27f0723",
+  "complete": "f12119086b8dd956bd8d9150b1c0195df66e419842814158e6d073a10e326dbd",
+  "after": "99eaf113d95b85645d8c83cc4f0ae3d80803c0665c138f5de58fdb917697ca74"
  },
  "fine": {
-  "complete": "afbca39549bcf125b493052a18e6fe90f2a2a1d9f1051262cadc279905726b1b"
+  "complete": "f12119086b8dd956bd8d9150b1c0195df66e419842814158e6d073a10e326dbd"
  }
 }

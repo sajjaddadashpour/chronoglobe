@@ -237,7 +237,7 @@ def main(slug, phase, part=''):
     N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
     size = np.linalg.norm(N, axis=1)
     keep = size > 1e-7
-    W.update(N=(N[keep] / size[keep, None]).astype(np.float32), C=C[keep].astype(np.float32), thin=size[keep] < .4, lamps=lamps, ways=ways(), grid=grid(folder, phase))
+    W.update(N=(N[keep] / size[keep, None]).astype(np.float32), C=C[keep].astype(np.float32), thin=size[keep] < bake.slim(), lamps=lamps, ways=ways(), grid=grid(folder, phase))
     P = P[keep]
     order = np.lexsort((x // 64, y // 64))
     x, y, at, nn = x[order], y[order], at[order], nn[order]
