@@ -1,0 +1,156 @@
+# 3D places
+
+A 3D place is a walkable model of a historical site. It opens from the site's card on the globe with
+**Enter in 3D**, at the phase that covers the slider year, and has a permanent address:
+`/place/<slug>/3d/?year=<year>`. The first place is Persepolis.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `public/places/index.json` | the places, and the site card each one opens from |
+| `public/places/<slug>/place.json` | **the shared place file**: phases, parts, labels, sources, guided path. Hand-edited |
+| `public/places/<slug>/model-<phase>.glb` | the model of one phase, glTF binary. Built |
+| `public/places/<slug>/walk-<phase>.json` | floors and walls, for walking. Built |
+| `public/places/<slug>/build.json` | what was built from what. Built |
+| `public/places/<slug>/light-<phase>.bin.gz`, `light.json` | the light in every corner: sky, bounce and lamps. Built by `bake.py` |
+| `public/places/<slug>/sculptures.glb` | guardians, capitals and other statues, each in a near and a far version. Built by `sculptures.py` |
+| `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
+| `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
+| `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
+| `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out |
+| `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
+| `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json` |
+| `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
+| `public/places/walkers.mjs` | people and animals that walk along a line, listed in the building code with `S.troupes.push` |
+| `public/places/sound.mjs` | wind, leaves, birds, the animals of the place, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
+| `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
+| `public/places/marks.mjs` | the glowing line on the ground round buildings that stood right there |
+| `public/places/<slug>/small/`, `surfaces/small/` | the same pictures at half size, for phones. Made by `tools/places/phones.py` |
+| `tools/places/pack.mjs` | packs a model for download, and unpacks it again |
+| `places3d.py` | the page, with the list of parts and sources as plain HTML |
+
+After changing `place.json` or the building code (`build.mjs` packs the models itself):
+
+    node tools/places/build.mjs persepolis     # Node 18 or later, no packages, no network
+    node tools/places/check.mjs persepolis     # walks the guided path with the visitor's own rules
+    python3 tools/places/bake.py persepolis complete   # only if a model changed; once for each phase
+    node tools/places/pack.mjs public/places/persepolis/people.glb   # only after people.py or sculptures.py wrote the file anew
+    python3 tools/places/phones.py surfaces persepolis   # only if a .webp changed; needs pillow
+    python3 -m unittest -v tests/test_places.py
+
+The baking, texture, sculpture and relief tools need numpy, and some of them pillow, scipy, trimesh or
+embreex. The head of each file says which. `people.py` needs Python 3.13 and Blender's own module (`bpy`).
+No published plate or photograph of the site is copied: sculptures and reliefs are drawn by code from
+measurements and descriptions.
+
+Two things come from outside, both given to the public domain (CC0). The grain of stone, soil and wood
+comes from scans by Poly Haven and ambientCG, recoloured to what the sources describe. The bodies of the
+people start from the MakeHuman base mesh. Their dress is cut and draped in Blender, their hair and beards
+are sculpted here, and their faces are nobody's portrait. The tools download both packs once and check them.
+
+## Size and speed
+
+A place costs the globe nothing: its files are fetched when a visitor opens it. Opening one phase stays under
+19 MB on a computer and 11 MB on a phone as sent, the place's own files taken together; the test counts it. Four things
+keep it small:
+
+- Models are packed with meshopt (`EXT_meshopt_compression`, MIT), in steps of about 1 mm. The scene's extras and every
+  extra vertex attribute are kept. `build.json` records the hash of the unpacked shape, so packing never asks for a new bake.
+- The baked light is stored as differences between layers (`fold()` in `bake.py`), without loss.
+- Phones get the pictures at half size, from `small/`.
+- Every file is asked for with a stamp of its folder's content (`?v=...`), and the server lets browsers keep it for a year.
+  A second visit downloads almost nothing, and a changed file gets a new address.
+
+ Flames, birds and walkers keep moving while a visitor stands still, unless their device
+asks for less motion. Sound is off until the visitor turns it on. Phones get shorter shadows,
+smaller surfaces, fewer blades of grass and simpler shapes sooner. The viewer lowers its resolution
+when frames get slow. `?tier=1` shows the phone version on a computer, `?tier=2` the full one. While a
+visitor stands still, the picture is refined over about 20 frames.
+
+## The place file
+
+It is made to be shared: a video story and the 3D place about one site should read the same dates,
+phases and sources from it, so a correction shows in both.
+
+- `phases`: each has `from` and `to` (BCE is negative, no year 0, `null` is open), the `year` it
+  shows, and a sentence about it.
+- `elements`: one record per part of the place.
+  - `evidence`: `survives`, `excavated`, `reconstructed`, `disagree` or `illustration`
+  - `label`: one key from `public/data/labels.json`
+  - `what`, and `sources`: each source with what it says about this part
+  - `assumed`: what the model had to choose that no source gives. Visitors see this list.
+  - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
+  - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
+- `sources`: `opened` is `yes`, `excerpt` or `no`.
+- `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
+  view at a stop, like a longer lens.
+- `marks` (optional): the line on the ground. Each has a `name`, an `outline` in plan metres, the `elements` it stands for,
+  `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
+  one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
+  and their cards say so.
+- `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
+  (plan metres), `reach` (metres) and `element`, the record that gives its sources, its label and, for a synthetic voice,
+  says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
+  `inside` (`[x0, x1, y0, y1]`: heard only within that room, from the start each time the visitor steps in) and `text`, shown
+  while the visitor is near. `at` may be a list of points; the nearest counts. A file is fetched the first time the visitor comes within its reach.
+- `music` (optional): a quiet piece under everything, as `{"file", "element", "volume", "phases", "where"}`, or a list of them.
+  `where` may be `indoors` or `outdoors`; one gives way to the other at the door. It loops, and drops while a voice speaks in a
+  room. Its record says what is known of the music and that ours is invented. Under a roof the wind, leaves, animals and the
+  crowd fall silent; footsteps, flames and the ring of the hall stay.
+- `finds` (optional): marks in the scene that open a card. Each has `name`, `at` (x, y, z in plan metres), `face` (the way the
+  mark looks, so that it is not seen through its wall), `reach` in metres, `phases`, `text` and `sources`. A museum piece has
+  `museum`: what it is, its date, holder, number, credit line, rights, page and picture. Use only pictures the museum gives away
+  free. If the picture does not load, the card links to the museum. A text to read has `kind: "text"` and `lines`, pairs of the
+  original and its translation.
+- A phase with `bare: true` shows the carvings without paint.
+- `stories`: videos about a phase, as `{"phase": "complete", "url": "..."}`. The start card then
+  offers **Watch the story**. Link to a phase from a story with the permanent address.
+- `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
+  latitude and longitude and the turn from true north.
+
+## Labels
+
+| Evidence | Labels allowed |
+|---|---|
+| survives, excavated | confirmed (needs an opened reference, scholarly or primary source), debated, not yet checked |
+| reconstructed | debated or not yet checked, and `dates: reconstructed` |
+| disagree | debated, with at least two readings |
+| illustration | unconfirmed lead |
+
+`confirmed` says that the part existed as described. It does not cover the points under `assumed`, or
+the exact position. Where buildings stand is labelled once for the whole place, in `frame.placement`.
+
+## Persepolis: sources and what still needs checking
+
+- The plan, sizes and carvings follow Schmidt, *Persepolis I* (1953), which its publisher offers free
+  as a PDF (CC BY-NC-ND). We read and measure it. We do not copy its pictures.
+- Read, but not yet used room by room: *Persepolis II* and *III*, and *The Ritual Landscape at
+  Persepolis* (SAOC 72, 2017). The buildings on the plain and the garrison quarter are not modelled.
+- The sculptures and reliefs are our own, in the manner of the originals. A comparison with museum
+  photographs by a specialist would improve them.
+- Colour of the carvings: Schmidt (p. 82) left the background open; Ebbinghaus and others (2024) read Egyptian blue on
+  the Apadana and the Palace of Darius, and no paint on the background of the doors of the Hundred Column Hall. We
+  follow that. Blue paint is also known on a stone bull of the Hundred Column Hall. For columns, capitals, horns and cornices
+  we found no statement in what we read. They are painted here as a guess, their cards say so, and the menu can turn all paint off.
+- The text on the stairs of the Apadana (XPb) is the real one, in the signs of Noto Sans Old Persian (SIL Open Font License),
+  spelled out by the usual rules of the script. The breaks between lines are ours. A scholar should check the spelling.
+- The garden before the stairway is our own idea. Nothing has been dug up there.
+- The heads of the gate's bulls are lost. Ours follow the bull heads that survive on capitals and at other doors.
+- The hour is our choice: a summer evening, about a quarter to six, with the sun placed by the site's latitude. The
+  carvings give no hour.
+- The procession with gifts is an illustration. Dress, gifts and animals follow the Apadana stairway (Schmidt,
+  pp. 85-90). Its way, pace and size are ours.
+- Gardens and water (`tools/places/persepolis/garden.mjs`): no garden bed has been found on the terrace.
+  Schmidt was sure that gardens existed there (p. 42) and leaves open whether the courts by the Harem were
+  gardens (p. 255). Their stone channels copy the garden of Pasargadae. On the plain, the ditch grid follows the
+  magnetic survey by Boucharlat, De Schacht and Gondet in kind, direction and plot size, not line by line. Plants come
+  from the carvings, the seedling tablet PFa 33 and lake pollen. To check: Mousavi 1992 on the pool garden
+  south of the terrace, read only through Garrison 2017, and which birds the tablets name.
+- No qanat is shown, because none is proven at Persepolis. The place file says so under `not_shown`.
+- The voices (`tools/places/persepolis/voices.py`): the texts of Xerxes' gate inscription (XPa) and Darius' tablets from the
+  Apadana (DPh) follow Livius, and their sounds follow de Vaan and Lubotsky (2011),
+  typed in phonetic script and spoken by Piper with the voice `fa_IR-ganji` (trained on CC0 recordings). Stress is our guess.
+  A scholar of Old Iranian should listen to it before we call it more than an attempt. The crowd is an
+  illustration: shuffled syllables of the inscriptions, with no meaning.
+- Wall heights, the high windows and most colours are estimates. Each is listed under `assumed`.

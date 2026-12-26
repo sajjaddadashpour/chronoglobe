@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'cite'))
 import cite  # noqa: E402
+import places3d  # noqa: E402
 import slugs  # noqa: E402
 
 spec = importlib.util.spec_from_file_location('changelog_check', os.path.join(ROOT, 'tools', 'cite', 'changelog_check.py'))
@@ -121,7 +122,7 @@ class Routes(unittest.TestCase):
 
     def test_sitemap(self):
         x = cite.sitemap()
-        self.assertEqual(x.count('<loc>'), 3 + len(cite.YEARS) + len(cite.PLACES) + len(cite.SITE_SLUGS))
+        self.assertEqual(x.count('<loc>'), 3 + len(cite.YEARS) + len(cite.PLACES) + len(cite.SITE_SLUGS) + len(places3d.INDEX))
 
 
 class SitePages(unittest.TestCase):
