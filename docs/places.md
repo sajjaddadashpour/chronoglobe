@@ -14,7 +14,9 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/<slug>/walk-<phase>.json` | floors and walls, for walking. Built |
 | `public/places/<slug>/build.json` | what was built from what. Built |
 | `public/places/<slug>/light-<phase>.bin.gz`, `light.json` | the light in every corner: sky, bounce and lamps. Built by `bake.py` |
+| `public/places/<slug>/fine-<phase>.webp` | the same light, stored for every spot on walls, floors and columns. Optional. Built by `fine.py` |
 | `public/places/<slug>/sculptures.glb` | guardians, capitals and other statues, each in a near and a far version. Built by `sculptures.py` |
+| `public/places/<slug>/piece-*` | showpieces sculpted finer than the rest. Optional. Built by `pieces.py` from `pieces.json` |
 | `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
 | `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
@@ -35,12 +37,13 @@ After changing `place.json` or the building code (`build.mjs` packs the models i
     node tools/places/build.mjs persepolis     # Node 18 or later, no packages, no network
     node tools/places/check.mjs persepolis     # walks the guided path with the visitor's own rules
     python3 tools/places/bake.py persepolis complete   # only if a model changed; once for each phase
+    python3 tools/places/fine.py persepolis complete   # after bake.py, for a place whose model.mjs exports `fine`; about 12 minutes
     node tools/places/pack.mjs public/places/persepolis/people.glb   # only after people.py or sculptures.py wrote the file anew
     python3 tools/places/phones.py surfaces persepolis   # only if a .webp changed; needs pillow
     python3 -m unittest -v tests/test_places.py
 
 The baking, texture, sculpture and relief tools need numpy, and some of them pillow, scipy, trimesh or
-embreex. The head of each file says which. `people.py` needs Python 3.13 and Blender's own module (`bpy`).
+embreex. The head of each file says which. `people.py` needs Python 3.13 and Blender's own module (`bpy`). How to make people who hold up close by: [people.md](people.md).
 No published plate or photograph of the site is copied: sculptures and reliefs are drawn by code from
 measurements and descriptions.
 
@@ -48,6 +51,36 @@ Two things come from outside, both given to the public domain (CC0). The grain o
 comes from scans by Poly Haven and ambientCG, recoloured to what the sources describe. The bodies of the
 people start from the MakeHuman base mesh. Their dress is cut and draped in Blender, their hair and beards
 are sculpted here, and their faces are nobody's portrait. The tools download both packs once and check them.
+
+
+### Light stored for every spot
+
+`bake.py` stores light on a grid of points two metres apart. That is too coarse for corners and doorways. A place can ask for more:
+its `model.mjs` exports `fine(phase)`, which answers, for each element and material, how many metres one stored point may cover
+(0: the grid is enough). `build.mjs` then lays those surfaces out flat (`spread.mjs`), and `fine.py` looks out from every spot and
+stores what light arrives there. No graphics card and no Blender are needed. The direct sun is not stored: the viewer draws it, so
+its edge stays sharp and people throw shadows. The picture loads after the model, so nobody waits for it, and a far copy of a shape
+falls back to the grid, which was worked out from the same sun and sky and so matches. Where a near copy hands over
+to its simple twin, the stored light fades out first and the two then share the picture's points for a stretch, so nothing jumps. For
+rooms lit by small windows, more rays (`spots` in `site.json`, such as 512) take away streaks and give fires soft shadows; the work takes about eight times as long. `docs/film-light.md` is the other method,
+for a few showpieces that are looked at from close by.
+
+Showpieces, such as the man-headed bulls of the gate, are sculpted in Blender and come as a light shape with two pictures: the
+stone's own colour and the fine carving. `tools/places/<slug>/pieces.json` says where they stand and which of our own statues they
+stand in for; `pieces.py` packs them and stores their light. The viewer fetches them when a visitor comes near.
+They are bare stone only: where a part is painted (its material is not under `bare` in place.json), our own painted statue stands there
+while the visitor has colour switched on. The source folders for the gate's bulls are kept with the project
+(`persepolis-bulls-surface.zip`, `persepolis-west-bulls-surface.zip`), because they are too large for the repository; `pieces.py` takes one
+folder at a time and leaves the other pieces alone.
+
+A piece can also stand many times, like the column capitals: give `copies` (the name of one of our shapes) in place of `at`. One model
+in two sizes and one set of pictures then serve every copy, near and far, and the place's own light grid lights them. Such a piece
+can be painted: `paint` names a file beside `pieces.json` whose rules colour the shape by place (`capitals.py`), and the visitor can
+still switch to bare stone. `thin.mjs` takes away triangles whose detail is in the pictures anyway, but never moves the surface more
+than 4 cm. The sources are kept with the project (`persepolis-capital-bull.zip`, `-man.zip` and `-lion.zip`, each in two parts).
+
+A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
+joints of large blocks of that height, in metres.
 
 ## Size and speed
 
@@ -80,11 +113,19 @@ phases and sources from it, so a correction shows in both.
   - `label`: one key from `public/data/labels.json`
   - `what`, and `sources`: each source with what it says about this part
   - `assumed`: what the model had to choose that no source gives. Visitors see this list.
+  - `bare`: optional list of materials that stay unpainted on this part even when the visitor has colour switched on.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
-  view at a stop, like a longer lens.
+  view at a stop, like a longer lens. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
+  is what the guide turns to while it speaks: `on` (how the sentence begins), `look`, `lens`, and `find`, the id of a museum
+  piece or a text, which then appears on the caption.
+- `guide` (optional): the spoken guide. `voice`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
+  `respell`, how to say numbers, dates and names. After any change of words run
+  `python3 tools/places/narrate.py <models> <slug>`; a test compares the clips with the text. The clips are fetched one at a
+  time, and only after the visitor asked for the guide. Without sound, on "Read instead", or if a clip fails, the page shows the
+  whole text. The guide also reads the cards of the `roads`; `tools/places/guide.py` lists every clip.
 - `marks` (optional): the line on the ground. Each has a `name`, an `outline` in plan metres, the `elements` it stands for,
   `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
   one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
@@ -102,7 +143,17 @@ phases and sources from it, so a correction shows in both.
   mark looks, so that it is not seen through its wall), `reach` in metres, `phases`, `text` and `sources`. A museum piece has
   `museum`: what it is, its date, holder, number, credit line, rights, page and picture. Use only pictures the museum gives away
   free. If the picture does not load, the card links to the museum. A text to read has `kind: "text"` and `lines`, pairs of the
-  original and its translation.
+  original and its translation, with a language code as a third entry when it is not Old Persian (`fa`, `grc`). Give it a `label`
+  when it makes a claim that can be doubted.
+- `roads` (optional): a walk that starts from one question about one thing. Each has `id`, `name`, `phase`, and
+  - `mark`: the question mark in the scene that opens it (`name`, `at`, `face`, `reach`);
+  - `lead`: the stops on the way there, written like those of `path`, each also with a `label` and `sources`;
+  - `hub`: the thing itself, with `asks`: questions a visitor may put to it, each with its answer (`text`), `label` and `sources`;
+  - `ways`: the roads onward, each with `name`, `hint` and its own stops. A stop may name another `phase`: the road then jumps in time;
+  - `peoples` (optional): the groups of figures on a carving, by their number `d`. The model gives their places as `groups` in
+    `walk-<phase>.json`, so a tap on the carving finds the group. `peoples_sources` is the source they share.
+  All of it speaks through the one caption at the foot of the picture; never add a second panel. The address
+  `/place/<slug>/3d/?year=<year>&road=<id>` opens the road at its first stop without the start card, so a film can end on that same view.
 - A phase with `bare: true` shows the carvings without paint.
 - `stories`: videos about a phase, as `{"phase": "complete", "url": "..."}`. The start card then
   offers **Watch the story**. Link to a phase from a story with the permanent address.
@@ -141,6 +192,11 @@ the exact position. Where buildings stand is labelled once for the whole place, 
   carvings give no hour.
 - The procession with gifts is an illustration. Dress, gifts and animals follow the Apadana stairway (Schmidt,
   pp. 85-90). Its way, pace and size are ours.
+- The gift-bearers: groups 4 to 18 of the 23 stand on the main wall in Schmidt's order (pp. 84-90), with fewer people than
+  the originals and without lances, shields and skins. Not made: groups 1 to 3 on the inner wall of the outer stair and 19 to
+  23 on the front of the inner stair. The quarry's place and shape are ours; how it was worked follows Schmidt p. 57.
+- To check: whether the unfinished double-bull capital that Schmidt saw northeast of the terrace is still there, and the
+  wages in tablet 24 against newer readings than Cameron's (1948).
 - Gardens and water (`tools/places/persepolis/garden.mjs`): no garden bed has been found on the terrace.
   Schmidt was sure that gardens existed there (p. 42) and leaves open whether the courts by the Harem were
   gardens (p. 255). Their stone channels copy the garden of Pasargadae. On the plain, the ditch grid follows the

@@ -4,7 +4,7 @@ Drawn anew in the manner of the carvings; none is a copy of one."""
 import numpy as np
 
 from sculpt import box, chain, curls, cut, egg, join, moved, near, ridges
-from sculptures import BLACK, BLUE, GOLD, GREEN, RED, WHITE, man_head, mirror
+from sculptures import BLACK, BLUE, FACE, GOLD, GREEN, GREY, HOOF as HARD, RED, WHITE, four, man_head, mirror
 
 TAWNY, MANE, DARK, SLATE, HOOF, SKIN, PURPLE = (206, 158, 88), (160, 104, 56), (118, 76, 44), (118, 132, 150), (66, 70, 80), (198, 142, 104), (116, 56, 92)
 
@@ -185,5 +185,20 @@ def king(G):
     return seat + [(far_arm, PURPLE, .03), (robe, PURPLE, .04), (trunk, PURPLE, .05), (sleeve, PURPLE, .02), (hand, SKIN, .004), (staff, GOLD, .001), (knob, GOLD, .002), (stem, GREEN, .001), (bud, (150, 190, 200), .001), (shoe, GOLD, .006)] + man_head(G, M, (-.05, 0, 1.40), .52, .62)
 
 
-GROUPS = {'lionbull': (lion_and_bull, (.25, -.98, -.02), (4.62, .30, 2.46), .0105), 'griffin': (horned_lion, (.72, -.36, -.02), (2.34, .30, 2.26), .008),
+def donkey(G):
+    """The strong ass that the Indians bring: big head, long ears, short stiff mane, a tuft on the tail."""
+    M = mirror(G)
+    trunk = join(join(egg(G, (.34, 0, .92), (.36, .24, .31)), egg(G, (-.10, 0, .92), (.52, .26, .30)), .12), egg(G, (-.48, 0, .96), (.33, .25, .29)), .12)
+    a, b, hoof = four(M, (.40, .80), (-.52, .85), .14, .055)
+    neck = chain(G, [(.44, 0, 1.00, .22), (.66, 0, 1.24, .155), (.80, 0, 1.42, .125)], .62, k=.08)
+    head = join(chain(G, [(.80, 0, 1.47, .14), (.98, 0, 1.33, .122), (1.18, 0, 1.12, .085)], .74, k=.05), egg(G, (1.21, 0, 1.10), (.08, .065, .075)), .03)
+    ear = egg(moved(M, (.74, .07, 1.70), pitch=-14), (0, 0, 0), (.042, .03, .175))
+    eye = egg(M, (.96, .09, 1.42), (.026, .014, .02))
+    mane = chain(G, [(.36, 0, 1.22, .032), (.56, 0, 1.42, .04), (.74, 0, 1.59, .036)], .5) - .008 * ridges(G.x + G.z, .04)
+    tail = chain(G, [(-.78, 0, 1.08, .035), (-.86, 0, .86, .028), (-.86, 0, .62, .03), (-.85, 0, .46, .055), (-.85, 0, .36, .02)])
+    strap = np.maximum(np.abs(head) - .012, np.abs((G.x - 1.08) * .72 - (G.z - 1.22) * .69) - .014)
+    return [(trunk, GREY, .06), (a, GREY, .07), (b, GREY, .09), (hoof, HARD, .015), (neck, GREY, .12), (head, FACE, .05), (ear, GREY, .02), (eye, BLACK, .004), (mane, DARK, .01), (tail, DARK, .03), (strap, GOLD, .003)]
+
+
+GROUPS = {'donkey': (donkey, (-1.0, -.4, -.01), (1.4, .4, 1.95), .008), 'lionbull': (lion_and_bull, (.25, -.98, -.02), (4.62, .30, 2.46), .0105), 'griffin': (horned_lion, (.72, -.36, -.02), (2.34, .30, 2.26), .008),
           'sphinx': (sphinx, (-.74, -.24, -.01), (.52, .24, 1.16), .0045), 'king': (king, (-.46, -.36, -.01), (.52, .32, 2.0), .0055)}

@@ -26,6 +26,15 @@ float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)
 
 const VERT = `
 in vec4 paint; out vec3 vP, vN, vL; out vec2 vT; out vec4 vC; flat out float vR; flat out vec2 vTurn;
+#ifdef FINE
+in vec2 uv1; out vec2 vS;
+#ifdef USE_INSTANCING
+in vec2 spot;
+#endif
+#endif
+#ifdef SWAP
+in vec4 mid; in float swap; flat out vec2 vSwap; // where a copy stands, how big it is, and how far away its simple twin takes over (below nought: this is the twin)
+#endif
 uniform float uTime;
 #ifdef WALK
 ${GAIT}
@@ -44,8 +53,14 @@ void main(){
       { float up=max(p.y-seat.y,0.); p.xyz-=uSun*(up/max(uSun.y,.05)); p.y=seat.y+.02; } // the shadow, laid on the ground
     #endif
   #endif
-  vP=(modelMatrix*p).xyz; vN=normalize(n);
-  #if defined(PICTURE)||defined(SPRAY)||defined(COAT)
+  #ifdef FINE
+    vS=uv1;
+    #ifdef USE_INSTANCING
+      vS+=spot;
+    #endif
+  #endif
+  vP=(modelMatrix*p).xyz; vN=dot(n,n)>1e-12?normalize(n):vec3(0.,1.,0.); // a corner without a direction would come out as light below nothing, and the glow would spread it
+  #if defined(PICTURE)||defined(SPRAY)||defined(COAT)||defined(PIECE)
     vT=uv;
   #else
     vT=vec2(0.);
@@ -54,6 +69,9 @@ void main(){
     vC=paint;
   #else
     vC=vec4(1.);
+  #endif
+  #ifdef SWAP
+    { float D=max(0.,distance(mid.xyz,cameraPosition)-mid.w)/abs(swap); vSwap=vec2(1.-smoothstep(.85,1.15,D),1.-smoothstep(.5,.85,D)); if(swap<0.) vSwap.x-=2.; }
   #endif
   gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
   #ifdef WALK
@@ -66,11 +84,21 @@ precision highp float; precision highp sampler2DArray; precision highp sampler3D
 in vec3 vP, vN, vL; in vec2 vT; in vec4 vC; flat in float vR; flat in vec2 vTurn; out vec4 oC;
 uniform sampler2DArray tColour, tForm; uniform sampler2D tPic, tPicForm, tPeople, tPeopleForm; uniform sampler3D tLight, tLean; uniform sampler2DShadow tFar, tNear;
 uniform mat4 uFar, uNear; uniform vec4 uTexel; uniform vec3 uBox0, uBox1, uGrid; uniform float uScale, uSeed, uAge, uHalf; uniform vec4 uWorn; uniform vec3 uLand;
-uniform vec3 uTint; uniform float uLayer, uSize, uRough, uMetal, uPaint, uBumpPic, uBump; uniform vec4 uEvidence; uniform float uKind, uGlow, uLamp, uDim;
+uniform vec3 uTint; uniform float uLayer, uSize, uRough, uMetal, uPaint, uBumpPic, uBump; uniform vec4 uEvidence; uniform vec4 uStone; uniform vec3 uLime; uniform float uKind, uGlow, uLamp, uDim;
 ${SKY}${NOISE}
 #ifdef WALK
 in float vFade, vDeep; uniform sampler2D tDepth; uniform vec2 uPx, uNF;
 #endif
+#ifdef FINE
+in vec2 vS; uniform sampler2DArray tFine; uniform float uFine;
+#endif
+#ifdef PIECE
+uniform sampler2D tOwn, tOwnForm, tOwnLight, tOwnPaint;
+#endif
+#ifdef SWAP
+flat in vec2 vSwap;
+#endif
+vec3 tone(vec3 q){ float l=dot(q,vec3(.3,.5,.2)); return mix(vec3(l),q,mix(.72,.34,smoothstep(-.05,.45,(q.b-q.r)/max(l,1e-4)))); } // shade under a blue sky: the eye takes most of the blue away, as a camera set for the shade does
 struct Mat { vec3 c; vec3 n; float h; };
 // One layer of a surface. free > 0: its pieces are shifted about, so that the repeat of the scan does not show.
 void lay(vec2 uv, float layer, vec3 U, vec3 W, inout Mat m, float w, float bump, float free){
@@ -79,6 +107,36 @@ void lay(vec2 uv, float layer, vec3 U, vec3 W, inout Mat m, float w, float bump,
   else { c=texture(tColour,vec3(uv,layer)).rgb; f=texture(tForm,vec3(uv,layer)); }
   if(layer>1.5&&layer<3.5){ vec2 q=floor(uv); int n=textureSize(tForm,0).x; float id=floor(texelFetch(tForm,ivec3(ivec2(fract(uv)*float(n)),int(layer)),0).a*255.+.5), part=mod(id,6.); q+=vec2(floor(part/3.)-1.,1.-mod(part,3.)); float a=hash(q*vec2(7.,13.)+floor(id/6.)*1.7), b=hash(q*vec2(5.,11.)+floor(id/6.)*2.3+40.); c*=(layer<2.5?mix(.80,1.17,a):mix(.91,1.08,a))*mix(vec3(1.),vec3(1.05,1.,.90),b); } // every stone its own tone, also where the tile repeats
   vec2 s=(f.xy*2.-1.)*bump; m.c+=c*w; m.n-=(U*s.x+W*s.y)*w; m.h+=f.z*w; }
+#ifdef LITE
+float fbm3(vec2 p){ return vnoise(p)*.64+vnoise(p*2.6+11.3)*.36; }
+#else
+float fbm3(vec2 p){ return vnoise(p)*.52+vnoise(p*2.07+11.3)*.29+vnoise(p*4.3+5.1)*.19; }
+#endif
+// Mineral paint on stone: ground pigments are duller than modern paint, go on in uneven coats, darken in the hollows and rub off where a hand or the rain reaches. up: how far a spot stands out from what is round it (-1 to 1).
+vec3 pigment(vec3 k, vec3 stone, vec2 q, float up, float rub){ float l=dot(k,vec3(.3,.5,.2)); k=mix(vec3(l),k,.76)*(.74+.52*fbm3(q*vec2(1.7,1.1)+3.))*(1.+.16*up); k=mix(k,k*vec3(.80,.72,.60),.55*smoothstep(.50,.74,fbm3(q*vec2(2.6,.34)+17.))); float bald=smoothstep(.60,.76,fbm3(q*6.3+29.)*.64+fbm3(q*1.1+7.)*.38+.13*up); return mix(k,stone*1.12,rub*bald); }
+#if defined(STONE)||defined(LIME)
+// Limestone as at the Kuh-e Rahmat: cloudy beds, ochre stain, healed white cracks, streaks of rain. After the formulas of tools/places/film/surfaces.py.
+float crack(vec2 p, float px){ vec2 i=floor(p), f=p-i, o=vec2(0.), r; float d=9., m=9.; for(int y=-1;y<2;y++) for(int x=-1;x<2;x++){ vec2 g=vec2(x,y), k=i+g; vec2 q=g+vec2(hash(k),hash(k+37.7))-f; float e=dot(q,q); if(e<d){ d=e; r=q; o=g; } } for(int y=-1;y<2;y++) for(int x=-1;x<2;x++){ vec2 g=o+vec2(x,y), k=i+g; vec2 q=g+vec2(hash(k),hash(k+37.7))-f, w=q-r; if(dot(w,w)>1e-5) m=min(m,dot(.5*(r+q),normalize(w))); } return m; }
+void limestone(inout vec3 c, inout float h, vec2 q, float far){
+  float g=dot(c,vec3(.3,.5,.2)), seat=uStone.y; vec2 b=q*vec2(.35,1.5)+seat*17.; float big=fbm3(b*.62), mid=fbm3(b*2.3+3.);
+  vec3 s=mix(vec3(.216,.197,.171),vec3(.258,.235,.203),smoothstep(.30,.70,big)); s=mix(s,vec3(.226,.213,.194),.35*smoothstep(.45,.72,mid));
+  float st=smoothstep(.56,.76,fbm3(b*vec2(.8,1.3)+vec2(vnoise(q*.7)*1.2,7.))); s=mix(s,vec3(.325,.225,.138),st*.24);
+  s*=.94+.12*fbm3(q*vec2(6.,9.));
+  #ifndef LITE
+  s=mix(s,vec3(.32,.285,.235),.16*smoothstep(.54,.72,fbm3(q*13.+9.))*smoothstep(40.,8.,far));
+  #endif
+  s*=1.-.10*smoothstep(.52,.72,fbm3(q*vec2(5.1,.26)));
+  s*=1.34*mix(1.,g/uStone.z,.5);
+  if(far<34.){ float px=length(fwidth(q)); vec2 w=q+vec2(fbm3(q*1.7),fbm3(q*1.7+21.))*.62; float a=crack(w*vec2(.95,1.4),px), t=smoothstep(.009+px*.9,.001,a)*smoothstep(.45,.60,fbm3(q*.8+2.))/(1.+px*60.);
+    #ifndef LITE
+    float k=crack(w*vec2(3.1,4.4)+5.,px), t2=smoothstep(.014+px*2.8,.002,k)*smoothstep(.50,.66,fbm3(q*1.3+13.))/(1.+px*110.); t=max(t,t2*.6);
+    #endif
+    t*=smoothstep(34.,16.,far); s=mix(s,vec3(.42,.39,.345),t*.62); }
+  c=mix(c,s,uStone.x);
+}
+// Large dressed blocks laid without mortar: joints as thin as a line, chipped here and there.
+float joints(vec3 p, vec3 N, float tall, out float tone){ vec3 A=abs(N); tone=1.; if(A.y>.6) return 0.; float u=A.x>A.z?p.z:p.x, y=p.y/tall, r=floor(y), f=y-r, k=hash(vec2(r,3.7)), cut=(u+k*7.)/(tall*(1.35+.5*k)), n=floor(cut), x=cut-n; float dx=min(x,1.-x)*tall*(1.35+.5*k), dy=min(f,1.-f)*tall; float chip=.0035+.022*smoothstep(.62,.80,vnoise(vec2(u,p.y)*5.3)), px=max(fwidth(u),fwidth(p.y)); tone=.90+.20*hash(vec2(n,r)); return max(smoothstep(chip+px,chip*.3,dx),smoothstep(chip+px,chip*.3,dy))/(1.+px*45.); }
+#endif
 #ifdef COAT
 const vec3 cBlue=vec3(.055,.150,.340), cSky=vec3(.150,.290,.440), cGreen=vec3(.075,.190,.095), cRed=vec3(.360,.050,.028), cGold=vec3(.560,.330,.070), cCream=vec3(.680,.600,.440);
 // One upright leaf with a round tip: x across (-1..1), y from foot to tip. Gives 1 inside, and in e how near its edge is.
@@ -102,13 +160,19 @@ vec3 coat(vec2 t, out float w){ w=1.; vec3 c=cCream; float e, soft=clamp(fwidth(
 #endif
 float shadowFar(vec3 p){ vec4 q=uFar*vec4(p,1.); vec3 s=q.xyz*.5+.5; if(any(lessThan(s,vec3(0.)))||any(greaterThan(s,vec3(1.)))) return 1.; float a=0.; float r0=ign(gl_FragCoord.xy+uSeed*5.588)*6.283; for(int i=0;i<4;i++){ float r=sqrt((float(i)+.5)/4.)*1.5*uTexel.x, t=r0+float(i)*2.4; a+=texture(tFar,vec3(s.xy+vec2(cos(t),sin(t))*r,s.z)); } return a*.25; }
 float shadow(vec3 p, vec3 n){
-  float d=dot(n,uSun); vec3 a=p+n*(.02+.05*(1.-max(d,0.))); vec4 q=uNear*vec4(a,1.); vec3 s=q.xyz*.5+.5; vec2 e=abs(q.xy); float edge=max(e.x,e.y);
+  float d=dot(n,uSun);
+  #ifdef LITE
+    vec3 a=p+n*(.06+.12*(1.-max(d,0.))); // a phone's shadow picture is half as fine, so a level floor needs more room or it shades itself in stripes
+  #else
+    vec3 a=p+n*(.02+.05*(1.-max(d,0.)));
+  #endif
+  vec4 q=uNear*vec4(a,1.); vec3 s=q.xyz*.5+.5; vec2 e=abs(q.xy); float edge=max(e.x,e.y);
   if(edge>.98||s.z>1.||s.z<0.) return shadowFar(p+n*(.22+.25*(1.-max(d,0.))));
   float v=0., r0=ign(gl_FragCoord.xy+uSeed*5.588)*6.283; for(int i=0;i<SOFT;i++){ float r=sqrt((float(i)+fract(uSeed*.618))/float(SOFT))*uTexel.z, t=r0+float(i)*2.39996; v+=texture(tNear,vec3(s.xy+vec2(cos(t),sin(t))*r,s.z)); } v/=float(SOFT);
   if(edge>.86) v=mix(v,shadowFar(p+n*(.22+.25*(1.-max(d,0.)))),(edge-.86)/.12); return v; }
 vec4 fall(vec3 p, vec3 n){ // light from everywhere but the sun: rgb, and how much sky is in view
   vec3 q=((p+n*uHalf)-uBox0)/uBox1, k=(q*(uGrid-1.)+.5)/uGrid; float out_=max(max(-q.x,q.x-1.),max(-q.z,q.z-1.)); vec4 L=texture(tLight,k.xzy); vec3 a=(texture(tLean,k.xzy).xyz*2.-1.)*2.; vec3 pn=vec3(n.x,-n.z,n.y);
-  vec3 e=L.rgb*L.rgb; e*=e*uScale; e=mix(vec3(dot(e,vec3(.3,.5,.2))),e,.7); e*=clamp(1.+dot(a,pn),.06,2.4); e*=1.+2.4*exp(-dot(e,vec3(.3,.5,.2))*14.); vec3 sky=mix(vec3(.40,.34,.27),mix(uHorizon,uZenith,.45)*1.05,n.y*.5+.5); return mix(vec4(e,L.a),vec4(sky,.9),clamp(max(out_*14.,(p.y-uBox0.y-uBox1.y+4.)*.2),0.,1.)); }
+  vec3 e=L.rgb*L.rgb; e*=e*uScale; e=tone(e); e*=clamp(1.+dot(a,pn),.06,2.4); e*=1.+2.4*exp(-dot(e,vec3(.3,.5,.2))*14.); vec3 sky=mix(vec3(.40,.34,.27),mix(uHorizon,uZenith,.45)*1.05,n.y*.5+.5); return mix(vec4(e,L.a),vec4(sky,.9),clamp(max(out_*14.,(p.y-uBox0.y-uBox1.y+4.)*.2),0.,1.)); }
 #ifdef SPRAY
 float leafy=1.;
 // The outline of a twig drawn on a card: feathered for cypress, loose leaves for the rest.
@@ -129,6 +193,9 @@ bool twig(vec2 u, float id){
 }
 #endif
 void main(){
+  #ifdef SWAP
+    { float k=ign(gl_FragCoord.xy+uSeed*5.588); if(vSwap.x<-.5?vSwap.x+2.>k:vSwap.x<=k) discard; } // the two copies share the picture's points while one takes over from the other
+  #endif
   #ifdef WALK
     { float d=texture(tDepth,gl_FragCoord.xy*uPx).r*2.-1., z=2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x)); if(vFade<.99&&vFade<ign(gl_FragCoord.xy)) discard;
       #ifdef CAST
@@ -178,23 +245,46 @@ void main(){
     c*=.9+.2*vR;
     #endif
   #endif
+  #ifdef LIME
+    c=mix(uLime,c,.55); { vec2 q=vec2(A.x>A.z?P.z:P.x,P.y); if(A.y<.6){ c*=1.-.16*smoothstep(.50,.72,fbm3(q*vec2(2.4,.13))); c=mix(c,vec3(.50,.40,.29),.22*smoothstep(.52,.70,fbm3(q*vec2(.9,.7)+31.))); if(far<26.){ float px=length(fwidth(q)); vec2 w=q+vec2(vnoise(q*2.2),vnoise(q*2.2+9.))*.6; c*=1.-.45*smoothstep(.010+px,.001,crack(w*.62,px))*smoothstep(.52,.62,fbm3(q*.5+4.))/(1.+px*50.); } } } // earth plaster: rain streaks, patches, a few cracks
+  #endif
+  #ifdef STONE
+    { vec3 W=vL+(P-vL)*.13; vec2 q=A.y>.62?W.xz:A.x>A.z?vec2(W.z,W.y):vec2(W.x+W.z*.35,W.y); limestone(c,m.h,q,far);
+      #ifdef COURSES
+        float tone, j=joints(vP,N0,uStone.w,tone); c*=tone*(1.-.80*j); occ*=1.-.5*j;
+      #endif
+    }
+  #endif
+  #ifdef PIECE
+    #ifdef COPIES
+    { vec4 f=texture(tOwnForm,vT); vec3 q=f.xyz*2.-1.; q=vec3(q.x*vTurn.x-q.z*vTurn.y,q.y,q.x*vTurn.y+q.z*vTurn.x); c=mix(c,texture(tOwn,vT).rgb,.55); occ=f.w; N=normalize(mix(N0,q,.94)+m.n*uBump*.5*smoothstep(12.,3.,far)); } // one of many: carved in its own axes, turned with its column
+    #else
+    c=texture(tOwn,vT).rgb; m.h=.55; occ=1.; N=normalize(mix(N0,texture(tOwnForm,vT).xyz*2.-1.,.94)); // carved in Blender, in the axes of the place
+    #endif
+  #else
   N=normalize(N+m.n*uBump);
+  #endif
   #ifdef PERSON
-    { vec3 f=texture(tPeopleForm,vT).xyz*2.-1., q=vec3(f.x,f.z,-f.y); q=vec3(q.x*vTurn.x-q.z*vTurn.y,q.y,q.x*vTurn.y+q.z*vTurn.x); if(!gl_FrontFacing) q=-q; if(dot(q,N0)<-.2) q=N0; vec3 weave=m.n*uBump*smoothstep(9.,2.,far); N=normalize(normalize(q)+weave*.5); c=texture(tPeople,vT).rgb*(.92+.16*vR); c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.78); occ=1.; }
+    float skin=0.; { vec4 who=texture(tPeople,vT); skin=smoothstep(.97,.74,who.a); float eye=smoothstep(.60,.45,who.a); rough=mix(mix(rough,.50,skin),.10,eye); vec3 f=texture(tPeopleForm,vT).xyz*2.-1., q=vec3(f.x,f.z,-f.y); q=vec3(q.x*vTurn.x-q.z*vTurn.y,q.y,q.x*vTurn.y+q.z*vTurn.x); if(!gl_FrontFacing) q=-q; q=normalize(mix(N0,q,smoothstep(-.1,.45,dot(q,N0)))); vec3 weave=m.n*uBump*smoothstep(9.,2.,far)*(1.-skin); N=normalize(normalize(q)+weave*.5); c=who.rgb*(.92+.16*vR); c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.78+.06*skin)*(1.+.10*skin); skin*=1.-eye; occ=1.; }
   #elif defined(PICTURE)
     { vec2 dx=dFdx(vT), dy=dFdy(vT); vec4 pic=textureGrad(tPic,vT,dx,dy), f=textureGrad(tPicForm,vT,dx,dy); vec3 px=dFdx(vP), py=dFdy(vP); float det=dx.x*dy.y-dx.y*dy.x; vec3 T=normalize((px*dy.y-py*dx.y)*sign(det)), B=-normalize((py*dx.x-px*dy.x)*sign(det));
       #ifdef CARVED
-        N=normalize(N-(T*(f.x*2.-1.)+B*(f.y*2.-1.))*uBumpPic); occ*=mix(1.,pic.a,.8); vec3 bare=c; vec3 pt=mix(vec3(dot(pic.rgb,vec3(.3,.5,.2))),pic.rgb,.86)*(.82+.36*vnoise(vec2(vP.x+vP.z,vP.y)*2.3)); c=mix(bare,pt*(.62+.38*bare/max(dot(bare,vec3(.33)),.02)),uPaint); rough=mix(rough,.72,uPaint);
+        N=normalize(N-(T*(f.x*2.-1.)+B*(f.y*2.-1.))*uBumpPic*1.35); float up=clamp((f.z-textureGrad(tPicForm,vT,dx*9.+vec2(.0035,0.),dy*9.+vec2(0.,.0035)).z)*4.5,-1.,1.); occ*=mix(1.,pic.a,.95); vec3 bare=c*(1.+.22*up); c=mix(bare,pigment(pic.rgb,bare,vec2(vP.x+vP.z,vP.y),up,.62)*(.55+.45*clamp(dot(c,vec3(.3,.5,.2))/.22,.5,1.5)),uPaint*smoothstep(.05,.16,distance(pic.rgb,vec3(.617,.565,.456))+.3*(max(pic.r,max(pic.g,pic.b))-min(pic.r,min(pic.g,pic.b))-.16))); rough=mix(rough,.72,uPaint);
       #else
         N=normalize(N-(T*(f.x*2.-1.)+B*(f.y*2.-1.))*uBumpPic*.7); c=pic.rgb*(.85+.3*m.h); if(uMetal>0.) { c=mix(c,vec3(.72,.48,.22),.35); rough=mix(.28,.5,m.h); }
       #endif
     }
   #endif
   #ifdef COAT
-    { float w; vec3 k=coat(vT,w); float wear=smoothstep(.16,.30,vnoise(P.xz*7.+P.y*5.)*.55+vnoise(vec2(P.x-P.z,P.y)*19.)*.45); k*=(.80+.34*m.h)*(.90+.20*vnoise(vec2(P.x+P.z,P.y)*2.1)); c=mix(c,k,uPaint*w*(.80+.20*wear)); rough=mix(rough,.62,uPaint); } // lime paint: a little uneven, thin where the stone is rubbed
+    { float w; vec3 k=coat(vT,w); float wear=smoothstep(.16,.30,vnoise(P.xz*7.+P.y*5.)*.55+vnoise(vec2(P.x-P.z,P.y)*19.)*.45); k=pigment(k*(.80+.34*m.h),c,vec2(P.x+P.z*.7,P.y),(m.h-.5)*.8,.38); c=mix(c,k,uPaint*w*(.84+.16*wear)); rough=mix(rough,.62,uPaint); } // lime paint: a little uneven, thin where the stone is rubbed
   #endif
   #ifdef PAINT
-    occ*=.3+.7*vC.a; { vec3 p=vC.rgb; float w=1.-min(p.r,min(p.g,p.b)); c=uKind>1.5?mix(vec3(dot(p*p,vec3(.3,.5,.2))),p*p,.72)*(.85+.4*m.h)*mix(.85,1.15,vnoise(vL.xy*9.+vL.z*7.)):mix(c,p*p*(.85+.5*m.h)*(.9+.2*vnoise(vL.xy*2.3+vL.z)),uPaint*.92*smoothstep(.3,.42,w)); }
+    #ifdef COPIES
+    vec4 dye=vec4(texture(tOwnPaint,vT).rgb,occ);
+    #else
+    vec4 dye=vC;
+    #endif
+    occ*=.3+.7*dye.a; { vec3 p=dye.rgb; float w=1.-min(p.r,min(p.g,p.b)); c=uKind>1.5?mix(vec3(dot(p*p,vec3(.3,.5,.2))),p*p,.72)*(.85+.4*m.h)*mix(.85,1.15,vnoise(vL.xy*9.+vL.z*7.)):mix(c,pigment(p*p*(.85+.5*m.h),c,vec2(vL.x+vL.z*.8,vL.y),(dye.a-.6)*1.2,.5),uPaint*.94*smoothstep(.3,.42,w)); }
   #endif
   #ifdef LEAF
     #if defined(SPRAY) && SPRAY==3
@@ -205,6 +295,9 @@ void main(){
     N=normalize(mix(N,vec3(0,1,0),.2));
     #ifdef SPRAY
       c*=leafy;
+    #endif
+    #if !defined(SPRAY) || SPRAY!=3
+      c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.74)*mix(vec3(1.06,1.,.80),vec3(.86,.96,.90),vnoise(vP.xz*.6+vP.y)); // living green is duller than paint, and no two sprays agree
     #endif
   #endif
   #ifdef WATER
@@ -228,9 +321,31 @@ void main(){
     { // small shadows thrown by the carving itself
       if(sh>0.&&far<30.){ vec2 dx=dFdx(vT), dy=dFdy(vT); vec3 px=dFdx(vP), py=dFdy(vP); float det=dx.x*dy.y-dx.y*dy.x; vec3 gu=(px*dy.y-py*dx.y)/det, gv=(py*dx.x-px*dy.x)/det; vec2 L=vec2(dot(uSun,gu)/dot(gu,gu),dot(uSun,gv)/dot(gv,gv)); float up=max(dot(uSun,N0),.05), h=textureLod(tPicForm,vT,0.).z*.2, b=0., j=ign(gl_FragCoord.xy+uSeed*3.1); for(int i=0;i<6;i++){ float t=.012*(float(i)+j+.3); float q=textureLod(tPicForm,vT+L*t,0.).z*.2; b=max(b,(q-h-up*t)*220.); } sh*=1.-clamp(b,0.,.9)*smoothstep(30.,18.,far); } }
   #endif
-  vec4 F=fall(vP,N0); vec3 e=F.rgb; { vec4 F2=fall(vP,N); e=mix(e,F2.rgb,.75); }
+  vec4 F=fall(vP,N0); vec3 e=F.rgb; { vec4 F2=fall(vP,N);
+    #if defined(FINE)||(defined(PIECE)&&!defined(COPIES))
+      {
+        #ifdef PIECE
+        vec3 q=texture(tOwnLight,vT).rgb; float uFine=1.;
+        #else
+        vec3 q=texture(tFine,vec3(fract(vS.x),vS.y,floor(vS.x))).rgb;
+        #ifdef SWAP
+        float full=uFine*vSwap.y; // the twin has only the grid's light, so the finer light leaves before it comes
+        #define uFine full
+        #endif
+        #endif
+        q*=q; q*=q*uScale; float l=dot(q,vec3(.3,.5,.2)); q=tone(q)*(1.+2.4*exp(-l*14.)); q*=clamp((dot(F2.rgb,vec3(1.))+.002)/(dot(e,vec3(1.))+.002),.4,1.8); e=mix(mix(e,F2.rgb,.75),q,uFine); } // stored for this very spot; the grid only tells how it leans
+    #else
+      e=mix(e,F2.rgb,.75);
+    #endif
+    #ifdef PERSON
+      e=e*.8+fall(vP,-N).rgb*.3; // light from a room's other side reaches round a head
+    #endif
+  }
   vec3 dif=c*(1.-uMetal), f0=mix(vec3(.04),c,uMetal), H=normalize(E+uSun); float nh=max(dot(N,H),0.), nv=max(dot(N,E),.02), al=rough*rough, a2=al*al, D=a2/(3.14159*pow(nh*nh*(a2-1.)+1.,2.)), vis=.25/mix(max(ndl,.05)*nv*2.,max(ndl,.05)+nv,al)*2.; vec3 fr=f0+(1.-f0)*pow(1.-max(dot(H,E),0.),5.);
   vec3 col=uSunCol*max(ndl,0.)*sh*(dif+min(fr*D*vis*3.14159*.25,vec3(6.)));
+  #ifdef PERSON
+    col+=uSunCol*sh*dif*skin*(clamp((ndl+vec3(.32,.12,.06))/vec3(1.32,1.12,1.06),0.,1.)-max(ndl,0.)); col+=dif*e*skin*vec3(.07,.02,.01); // light goes a little way into skin and comes out red
+  #endif
   col+=dif*e*occ; vec3 R=reflect(-E,N); vec3 rs=mix(skyBase(normalize(vec3(R.x,abs(R.y)*.9+.05,R.z))),e*1.1,clamp(1.-F.a*1.2+rough*.55,0.,1.)); if(R.y<0.) rs=mix(rs,e*.6,clamp(-R.y*3.,0.,1.)); if(uMetal>.5){ float g=vnoise(vec2(atan(R.z,R.x)*2.6+vP.x*.11,R.y*3.4+vP.z*.09)), k=smoothstep(.2,.95,g*.75+.35*R.y); vec3 room=e*(.12+3.4*k*k); rs=mix(rs,room,clamp(1.-F.a*1.6,0.,1.)); if(R.y<0.) rs*=mix(vec3(1.),vec3(.75,.55,.38),clamp(-R.y*2.,0.,1.)); } vec3 fe=f0+(max(vec3(1.-rough),f0)-f0)*pow(1.-nv,5.); col+=rs*fe*occ*(1.-.55*rough)*(1.+uMetal*.9);
   #ifdef LEAF
     col+=c*uSunCol*sh*pow(max(dot(-E,uSun),0.),3.)*.5;
@@ -301,7 +416,7 @@ void main(){ float open=smoothstep(-.05,.12,lin(gl_FragCoord.xy*uPx)-z+.12); if(
 // Doves in flight: two beating wings each, drawn over the finished view like the flames; alpha says how much of the view they hide.
 const BIRDV = 'uniform float uTime; in vec4 seat; out float shade; out float z; void main(){ float i=float(gl_InstanceID), h=fract(sin(i*12.9898)*43758.5), k=fract(h*7.31), t=uTime*(.30+.05*k)*(mod(seat.w,2.)<1.?1.:-1.)+h*1.1+seat.w; float r=seat.w*(.7+.5*k)+1.5*sin(uTime*.23+h*9.); vec3 c=vec3(cos(t)*r,2.2*sin(t*1.7+h*4.)+3.*k,sin(t)*r*.8+4.*sin(uTime*.11+seat.w)); vec3 f=normalize(vec3(-sin(t),.12*cos(t*1.7),cos(t)*.8))*(mod(seat.w,2.)<1.?1.:-1.), s=normalize(cross(f,vec3(0.,1.,0.))); s=normalize(s+vec3(0.,.35,0.)*(mod(seat.w,2.)<1.?1.:-1.)); vec3 u=cross(s,f); float glide=smoothstep(.55,.75,sin(uTime*.8+h*20.)), flap=sin(uTime*(17.+4.*k)+h*30.)*mix(.95,.10,glide)+.18; vec3 p=seat.xyz+c+f*position.z+s*position.x+u*(abs(position.x)*flap); shade=.42+.35*(1.-abs(position.x)*2.)+.25*position.y; vec4 q=viewMatrix*vec4(p,1.); z=-q.z; gl_Position=projectionMatrix*q; }';
 const BIRDF = 'precision highp float; in float shade; in float z; out vec4 oC; uniform sampler2D tDepth; uniform vec2 uPx, uNF; uniform float uLight; void main(){ float d=texture(tDepth,gl_FragCoord.xy*uPx).r*2.-1.; if(2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x))<z) discard; float a=smoothstep(170.,60.,z); oC=vec4(vec3(.40,.42,.47)*shade*uLight*a,a); }';
-const DOWN = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform vec2 uPx; void main(){ vec3 c=vec3(0.); for(int x=0;x<4;x++) for(int y=0;y<4;y++) c+=min(texture(tIn,u+(vec2(x,y)-1.5)*uPx).rgb,vec3(14.)); oC=vec4(c/16.,1.); }';
+const DOWN = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform vec2 uPx; void main(){ vec3 c=vec3(0.); for(int x=0;x<4;x++) for(int y=0;y<4;y++) c+=clamp(texture(tIn,u+(vec2(x,y)-1.5)*uPx).rgb,vec3(0.),vec3(14.)); oC=vec4(c/16.,1.); }';
 const UP = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn, tLow; uniform vec2 uPx; void main(){ vec3 c=vec3(0.); for(int x=-1;x<2;x++) for(int y=-1;y<2;y++) c+=texture(tLow,u+vec2(x,y)*uPx).rgb*float((2-abs(x))*(2-abs(y)))/16.; oC=vec4(mix(texture(tIn,u).rgb,c,.62),1.); }';
 const COPY = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform float uAlpha; void main(){ oC=vec4(texture(tIn,u).rgb,uAlpha); }';
 
@@ -331,7 +446,7 @@ export class View {
     const S = new THREE.Vector3(light.sun[0], light.sun[2], -light.sun[1]).normalize(), col = v => new THREE.Vector3(...v), cube = (fmt) => { const t = new THREE.Data3DTexture(new Uint8Array(4), 1, 1, 1); t.format = THREE.RGBAFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
     this.sky = { uSun: { value: S }, uSunCol: { value: col(light.sun_colour) }, uZenith: { value: col(light.zenith) }, uHorizon: { value: col(light.horizon) }, uAir: { value: view.air ?? 1 }, uHalo: { value: col(view.glow || [.55, .42, .25]) }, uCloud: { value: col(view.cloud || [.62, .67, .76]) } };
     this.finish.uniforms.uMood.value.set(...(view.mood || [0, 1.34, 1.38, 0])); this.adapt = view.adapt ?? .93; this.bright = .64 * (view.exposure ?? 1);
-    this.shared = { ...this.sky, tColour: { value: stack(flip(c.data, s, s, n), true) }, tForm: { value: stack(f) }, tPic: { value: flat(new Uint8Array(pc.data.buffer), true) }, tPicForm: { value: flat(F) }, tPeople: { value: flat(new Uint8Array(mc.data.buffer), true, pw, ph) }, tPeopleForm: { value: flat(new Uint8Array(mf.data.buffer), false, pw, ph) }, tLight: { value: cube() }, tLean: { value: cube() }, tFar: { value: null }, tNear: { value: null }, uFar: { value: new THREE.Matrix4() }, uNear: { value: new THREE.Matrix4() }, uTexel: { value: new THREE.Vector4() }, uBox0: { value: new THREE.Vector3() }, uBox1: { value: new THREE.Vector3(1, 1, 1) }, uGrid: { value: new THREE.Vector3(1, 1, 1) }, uScale: { value: light.scale }, uHalf: { value: light.step * .475 }, uWorn: { value: new THREE.Vector4(...land.worn.slice(0, 4)) }, uLand: { value: new THREE.Vector3(...land.fields, land.worn[4] || 0) }, uLamp: { value: .05 }, uDim: { value: .2 }, uSeed: { value: 0 }, uTime: { value: 0 } };
+    this.shared = { ...this.sky, tColour: { value: stack(flip(c.data, s, s, n), true) }, tForm: { value: stack(f) }, tPic: { value: flat(new Uint8Array(pc.data.buffer), true) }, tPicForm: { value: flat(F) }, tPeople: { value: flat(new Uint8Array(mc.data.buffer), true, pw, ph) }, tPeopleForm: { value: flat(new Uint8Array(mf.data.buffer), false, pw, ph) }, tFine: { value: null }, uFine: { value: 0 }, tLight: { value: cube() }, tLean: { value: cube() }, tFar: { value: null }, tNear: { value: null }, uFar: { value: new THREE.Matrix4() }, uNear: { value: new THREE.Matrix4() }, uTexel: { value: new THREE.Vector4() }, uBox0: { value: new THREE.Vector3() }, uBox1: { value: new THREE.Vector3(1, 1, 1) }, uGrid: { value: new THREE.Vector3(1, 1, 1) }, uScale: { value: light.scale }, uHalf: { value: light.step * .475 }, uWorn: { value: new THREE.Vector4(...land.worn.slice(0, 4)) }, uLand: { value: new THREE.Vector3(...land.fields, land.worn[4] || 0) }, uLamp: { value: .05 }, uDim: { value: .2 }, uSeed: { value: 0 }, uTime: { value: 0 } };
     this.slope = carved.slope; this.shapes = {}; for (const { scene } of [sculpt, folk]) { scene.updateMatrixWorld(true); scene.traverse(o => { if (o.isMesh) { const q = o.geometry; if (q.attributes.color) q.setAttribute('paint', q.attributes.color); this.shapes[o.name] = { geometry: q, matrix: o.matrixWorld.clone() }; } }); }
     const dome = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMaterial({ glslVersion: G, uniforms: this.sky, side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth, vertexShader: 'out vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.); gl_Position=p.xyww; }', fragmentShader: SKYFRAG })); dome.frustumCulled = false; dome.renderOrder = 9; dome.raycast = () => {}; this.scene.add(dome); this.dome = dome;
     const shade = (size) => { const t = new THREE.WebGLRenderTarget(size, size, { colorSpace: THREE.NoColorSpace, format: THREE.RedFormat, type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); t.depthTexture = new THREE.DepthTexture(size, size, THREE.UnsignedIntType); t.depthTexture.compareFunction = THREE.LessEqualCompare; t.depthTexture.minFilter = t.depthTexture.magFilter = THREE.LinearFilter; return t; };
@@ -345,14 +460,14 @@ export class View {
     if (this.light.folded) { const F = nx * ny; for (let k = 0; k < 7; k++) for (let i = k * N + F, e = k * N + N; i < e; i++) raw[i] += raw[i - F]; for (let i = 0; i < N; i++) { raw[i] += raw[N + i]; raw[2 * N + i] += raw[N + i]; } } // see fold() in bake.py
     const vol = planes => { const d = new Uint8Array(N * 4).fill(255); planes.forEach((o, k) => { for (let i = 0; i < N; i++) d[i * 4 + k] = raw[o + i]; }); const t = new THREE.Data3DTexture(d, nx, ny, nz); t.format = THREE.RGBAFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
     const light = { a: vol([0, N, 2 * N, 3 * N]), b: vol([4 * N, 5 * N, 6 * N]), box }; const list = [], group = new THREE.Group(); root.updateMatrixWorld(true); root.traverse(o => { if (o.isMesh) list.push(o); });
-    const spec = Object.fromEntries(gltf.parser.json.materials.map(m => [m.name, m]));
+    const pages = root.userData.pages || 0, spec = Object.fromEntries(gltf.parser.json.materials.map(m => [m.name, m]));
     const crowd = (geometry, all, ud, near, far, name) => { // many copies of one shape, thinned to what the camera can see
-      const m = new THREE.InstancedMesh(geometry, this.blank, all.length); if (!geometry.boundingSphere) geometry.computeBoundingSphere(); const b = geometry.boundingSphere, S = new Float32Array(all.length * 4), p = new THREE.Vector3(); all.forEach((q, i) => { p.copy(b.center).applyMatrix4(q); S.set([p.x, p.y, p.z, b.radius * q.getMaxScaleOnAxis()], i * 4); }); const M = new Float32Array(all.length * 16); all.forEach((q, i) => q.toArray(M, i * 16)); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.name = name; m.userData = { ...ud, S, M, near, far, all: all.length }; m.matrixAutoUpdate = false; group.add(m); parts.push(m); };
-    for (const m of list) { const u = m.userData, ud = { element: u.element, material: u.material, reading: u.reading, spec: spec[u.material], kind: m.name }; if (m.isInstancedMesh) { const all = Array.from({ length: m.count }, (_, i) => { const q = new THREE.Matrix4(); m.getMatrixAt(i, q); return q; }); crowd(m.geometry, all, ud, u.near, u.far, m.name.replace(/\W?far$/, '')); } else { const q = new THREE.Mesh(m.geometry, this.blank); q.userData = ud; q.matrixAutoUpdate = false; group.add(q); parts.push(q); } }
-    const twins = new Map(parts.filter(m => m.userData.near !== undefined).map(m => [[m.name, m.userData.all].join('|'), m])); for (const m of parts) if (m.userData.far !== undefined) { const n = twins.get([m.name, m.userData.all].join('|')); if (n) { m.userData.mate = n; m.userData.S = n.userData.S; n.userData.close = new Uint8Array(n.userData.all); } }
+      const m = new THREE.InstancedMesh(geometry, this.blank, all.length); if (!geometry.boundingSphere) geometry.computeBoundingSphere(); const b = geometry.boundingSphere, S = new Float32Array(all.length * 4), p = new THREE.Vector3(); all.forEach((q, i) => { p.copy(b.center).applyMatrix4(q); S.set([p.x, p.y, p.z, b.radius * q.getMaxScaleOnAxis()], i * 4); }); const M = new Float32Array(all.length * 16); all.forEach((q, i) => q.toArray(M, i * 16)); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.name = name; m.userData = { ...ud, S, M, near, far, all: all.length }; const two = near !== undefined || far !== undefined; if (ud.spots || two) { const g = m.geometry = new THREE.BufferGeometry(); g.index = geometry.index; g.boundingSphere = geometry.boundingSphere; Object.assign(g.attributes, geometry.attributes); if (ud.spots) g.setAttribute('spot', new THREE.InstancedBufferAttribute(new Float32Array(all.length * 2), 2).setUsage(THREE.DynamicDrawUsage)); if (two) { g.setAttribute('mid', new THREE.InstancedBufferAttribute(new Float32Array(all.length * 4), 4).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('swap', new THREE.InstancedBufferAttribute(new Float32Array(all.length), 1).setUsage(THREE.DynamicDrawUsage)); } } m.matrixAutoUpdate = false; group.add(m); parts.push(m); };
+    for (const m of list) { const u = m.userData, ud = { element: u.element, material: u.material, reading: u.reading, spec: spec[u.material], kind: m.name, fine: pages > 0 && !!m.geometry.attributes.uv1, spots: u.spots && new Float32Array(u.spots) }; if (m.isInstancedMesh) { const all = Array.from({ length: m.count }, (_, i) => { const q = new THREE.Matrix4(); m.getMatrixAt(i, q); return q; }); crowd(m.geometry, all, ud, u.near, u.far, m.name.replace(/\W?far$/, '')); } else { const q = new THREE.Mesh(m.geometry, this.blank); q.userData = ud; q.matrixAutoUpdate = false; group.add(q); parts.push(q); } }
+    const twins = new Map(parts.filter(m => m.userData.near !== undefined).map(m => [[m.name, m.userData.all].join('|'), m])); for (const m of parts) if (m.userData.far !== undefined) { const n = twins.get([m.name, m.userData.all].join('|')); if (n) { m.userData.mate = n; m.userData.S = n.userData.S; } }
     const lamps = parts.filter(m => m.userData.material === 'flame'), hot = []; for (const m of lamps) for (let i = 0; i < m.userData.all; i++) hot.push(...new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(m.userData.M, i * 16)));
     const Y = new THREE.Vector3(0, 1, 0); for (const p of root.userData.props || []) for (const far of [false, true]) { const s = this.shapes[p.shape + (far ? '_far' : '')]; if (!s) throw new Error('no sculpture ' + p.shape); crowd(s.geometry, p.at.map(([x, y, z, r, k]) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromAxisAngle(Y, r), new THREE.Vector3(k, k, k)).multiply(s.matrix)), { element: p.element, material: p.material, reading: p.reading, spec: spec[p.material], painted: !!s.geometry.attributes.paint, kind: p.shape }, far ? undefined : p.near, far ? p.near : undefined, [p.element, p.material, p.reading, p.shape].join('|')); }
-    group.userData = { parts, light, hot, props: root.userData.props, flocks: root.userData.flocks || [], troupes: root.userData.troupes || [], spec }; return group;
+    group.userData = { parts, light, hot, props: root.userData.props, flocks: root.userData.flocks || [], troupes: root.userData.troupes || [], spec, pages, pieces: root.userData.pieces || [] }; return group;
   }
   // Dry grass in patches and loose stones near the visitor. at(x, y) gives [height, open ground or not], or null where nothing lies.
   meadow(at) {
@@ -363,23 +478,57 @@ export class View {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); g.setIndex(idx); g.computeVertexNormals();
       this.grass = [tuft(T ? 26 : 46, .16, .42, 'grass', [.50, .40, .19], T ? 900 : 2600), tuft(T ? 18 : 34, .13, .17, 'low-grass', [.40, .36, .15], T ? 900 : 2600), tuft(T ? 24 : 44, .19, .15, 'green-grass', [.15, .24, .07], T ? 1100 : 3400), make(q, [...g.attributes.normal.array], idx, 'stones', [.80, .77, .71], 'rock', { tile: .9 }, T ? 900 : 3000)];
     }
-    const c = this.camera.position, old = this.grassAt; if (old && Math.hypot(old.x - c.x, old.z - c.z) < 1) return; if (!old || this.lain.size > 60000) this.lain = new Map(); this.grassAt = c.clone(); const lain = this.lain, once = (k, i, j, make) => { const id = (i + 4096) * 16384 + (j + 4096) * 2 + k; let v = lain.get(id); if (v === undefined) lain.set(id, v = make()); return v; }; // often and little, so that far blades grow in instead of popping up
+    const p = this.camera.position, old = this.grassAt, gone = old ? Math.hypot(old.x - p.x, old.z - p.z) : 1e9, now = gone > 5; // often and little, so that far blades grow in instead of popping up
+    if (now || (!this.sowing && gone >= 1)) { if (!old || this.lain.size > 60000) this.lain = new Map(); this.grassAt = p.clone(); this.sowing = this.sow(at, this.grassAt); }
+    if (this.sowing) { const end = now ? 1e12 : performance.now() + 2.5; let r; do r = this.sowing.next(); while (!r.done && performance.now() < end); if (r.done) { this.sowing = null; this.still = 0; } } // a little in each picture, all at once only after a jump: the whole work in one picture makes the walk stutter
+  }
+  // Sows round c, and stops for breath often. Nothing changes on the screen until all of it is done.
+  *sow(at, c) {
+    const lain = this.lain, rounds = this.rounds ||= {}, once = (k, i, j, make) => { const id = (i + 4096) * 16384 + (j + 4096) * 2 + k; let v = lain.get(id); if (v === undefined) lain.set(id, v = make()); return v; };
     const h2 = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }, F = v => v - Math.floor(v), H = (x, y) => { let a = F(x * .1031), b = F(y * .1031), e = F(x * .1031); const d = a * (b + 33.33) + b * (e + 33.33) + e * (a + 33.33); a += d; b += d; e += d; return F((a + b) * e); }, vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u *= u * (3 - 2 * u); v *= v * (3 - 2 * v); return (H(i, j) * (1 - u) + H(i + 1, j) * u) * (1 - v) + (H(i, j + 1) * (1 - u) + H(i + 1, j + 1) * u) * v; }; // the same noise as in the ground's shader, so that grass stands where the ground is green
-    const t = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), axis = new THREE.Vector3(), put = (m, x, y, z, s, sy, a, tip = 0) => { if (m.count >= m.instanceMatrix.count) return; t.compose(V3(x, y, z), q.setFromAxisAngle(tip ? axis.set(Math.sin(a * 7) * tip, 1, Math.cos(a * 5) * tip).normalize() : up, a), new THREE.Vector3(s, sy, s)); m.setMatrixAt(m.count++, t); };
-    const [tall, low, green, stone] = this.grass; for (const m of this.grass) m.count = 0; const spots = (cell, R, fn) => { const I = Math.round(c.x / cell), J = Math.round(-c.z / cell), K = Math.ceil(R / cell), list = []; for (let j = J - K; j <= J + K; j++) for (let i = I - K; i <= I + K; i++) { const x = (i + h2(i, j)) * cell, y = (j + h2(j + 9, i - 4)) * cell, d = Math.hypot(x - c.x, y + c.z); if (d < R) list.push([d, x, y, i, j]); } list.sort((a, b) => a[0] - b[0]); for (const e of list) fn(...e); };
-    const W = this.land.worn, R1 = this.touch ? 26 : 44; spots(this.touch ? .62 : .5, R1, (d, x, y, i, j) => { const { bare, p } = once(0, i, j, () => { const X = x, Z = -y; return { p: at(x, y), bare: vn(X * .09, Z * .09) * .5 + vn(X * .31, Z * .31) * .3 + vn(X * 1.3, Z * 1.3) * .2 + .18 * W[3] * (1 - Math.min(1, Math.max(0, Math.hypot(X - W[0], Z + W[1]) / W[2] - W[4]) / (1 - W[4]))) }; }), k = h2(i * 3 + 1, j * 5); if (!p || !(p[1] || p[2])) return; const e = Math.min(1, (1 - d / R1) * 3.5), s = (.65 + .7 * h2(j, i)) * e; if (p[2]) return void put(green, x, y, p[0] + .04, s * 1.35, s * (.7 + .8 * bare), k * 40); if (bare > .37 + .2 * k) return; bare < .40 && k > .45 ? put(tall, x, y, p[0], s, s * (.6 + 1.6 * (.5 - bare)), k * 40) : put(low, x, y, p[0], s * 1.25, s, k * 40); });
-    const R2 = this.touch ? 14 : 24; spots(this.touch ? .5 : .42, R2, (d, x, y, i, j) => { const k = h2(i * 7 + 3, j * 3 + 1), p = k < .62 ? once(1, i, j, () => at(x, y)) : null; if (!p || p[2]) return; if (!p[1] && k > .16) return; const u = h2(j * 5, i * 2 + 7), s = (.007 + .016 * u + (u > .93 && p[1] ? .05 * h2(i, j + 5) : 0)) * (p[1] ? 1 : .6) * Math.min(1, (1 - d / R2) * 4); put(stone, x, y, p[0] + s * .12, s, s * (.7 + .5 * k), k * 60, .35); });
-    for (const m of this.grass) m.instanceMatrix.needsUpdate = true;
+    const t = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), axis = new THREE.Vector3(), put = (m, x, y, z, s, sy, a, tip = 0) => { if (m.sown >= m.instanceMatrix.count) return; t.compose(V3(x, y, z), q.setFromAxisAngle(tip ? axis.set(Math.sin(a * 7) * tip, 1, Math.cos(a * 5) * tip).normalize() : up, a), new THREE.Vector3(s, sy, s)); m.setMatrixAt(m.sown++, t); };
+    const [tall, low, green, stone] = this.grass; for (const m of this.grass) m.sown = 0; const spots = function* (cell, R, fn) { const I = Math.round(c.x / cell), J = Math.round(-c.z / cell), K = Math.ceil(R / cell), near = rounds[K] ||= Array.from({ length: (2 * K + 1) ** 2 }, (_, n) => [n % (2 * K + 1) - K, Math.floor(n / (2 * K + 1)) - K]).filter(([i, j]) => Math.hypot(i, j) < K + 2).sort((a, b) => Math.hypot(...a) - Math.hypot(...b)); /* the squares from near to far, sorted once and not at every step */ let n = 0; for (const [di, dj] of near) { if (!(++n & 255)) yield; const i = I + di, j = J + dj, x = (i + h2(i, j)) * cell, y = (j + h2(j + 9, i - 4)) * cell, d = Math.hypot(x - c.x, y + c.z); if (d < R) fn(d, x, y, i, j); } };
+    const W = this.land.worn, R1 = this.touch ? 26 : 44; yield* spots(this.touch ? .62 : .5, R1, (d, x, y, i, j) => { const { bare, p } = once(0, i, j, () => { const X = x, Z = -y; return { p: at(x, y), bare: vn(X * .09, Z * .09) * .5 + vn(X * .31, Z * .31) * .3 + vn(X * 1.3, Z * 1.3) * .2 + .18 * W[3] * (1 - Math.min(1, Math.max(0, Math.hypot(X - W[0], Z + W[1]) / W[2] - W[4]) / (1 - W[4]))) }; }), k = h2(i * 3 + 1, j * 5); if (!p || !(p[1] || p[2])) return; const e = Math.min(1, (1 - d / R1) * 3.5), s = (.65 + .7 * h2(j, i)) * e; if (p[2]) return void put(green, x, y, p[0] + .04, s * 1.35, s * (.7 + .8 * bare), k * 40); if (bare > .37 + .2 * k) return; bare < .40 && k > .45 ? put(tall, x, y, p[0], s, s * (.6 + 1.6 * (.5 - bare)), k * 40) : put(low, x, y, p[0], s * 1.25, s, k * 40); });
+    const R2 = this.touch ? 14 : 24; yield* spots(this.touch ? .5 : .42, R2, (d, x, y, i, j) => { const k = h2(i * 7 + 3, j * 3 + 1), p = k < .62 ? once(1, i, j, () => at(x, y)) : null; if (!p || p[2]) return; if (!p[1] && k > .16) return; const u = h2(j * 5, i * 2 + 7), s = (.007 + .016 * u + (u > .93 && p[1] ? .05 * h2(i, j + 5) : 0)) * (p[1] ? 1 : .6) * Math.min(1, (1 - d / R2) * 4); put(stone, x, y, p[0] + s * .12, s, s * (.7 + .5 * k), k * 60, .35); });
+    for (const m of this.grass) { m.count = m.sown; m.instanceMatrix.needsUpdate = true; }
   }
   // material for one part. look: { label colour, strength, seeThrough, hatch, paint }
   skin(m, look) {
-    const s = m.userData.spec, x = s.extras, inst = m.isInstancedMesh, pic = !!m.geometry.attributes.uv && !!x.picture, key = [s.name, inst, pic, !!m.userData.painted, JSON.stringify(look)].join('|'); if (this.mats.has(key)) return this.mats.get(key);
-    const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], d = { SOFT: this.touch ? 6 : 10 }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (inst) d.LOCAL = 1; if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; }
-    const p = s.pbrMetallicRoughness, u = { ...this.shared, uTint: { value: new THREE.Vector3(...p.baseColorFactor.slice(0, 3)) }, uLayer: { value: layer }, uSize: { value: x.tile || L.size }, uRough: { value: p.roughnessFactor ?? 1 }, uMetal: { value: p.metallicFactor ?? 1 }, uPaint: { value: look.paint }, uBumpPic: { value: this.slope }, uBump: { value: x.bump ?? 1 }, uGlow: { value: x.glow || 0 }, uEvidence: { value: new THREE.Vector4(...(look.colour || [0, 0, 0]), look.strength || 0) }, uKind: { value: person || s.name === 'hide' ? 2 : 0 }, uAge: { value: look.seeThrough }, ...(look.walk ? { uGait: { value: new THREE.Vector4(...look.walk.slice(0, 4)) }, uGait2: { value: new THREE.Vector2(...look.walk.slice(4)) }, ...this.behind } : {}) };
+    const s = m.userData.spec, x = s.extras, inst = m.isInstancedMesh, pic = !!m.geometry.attributes.uv && !!x.picture, key = [s.name, inst, pic, !!m.userData.painted, m.userData.piece?.name, !!m.userData.fine, !!m.geometry.attributes.swap, JSON.stringify(look)].join('|'); if (this.mats.has(key)) return this.mats.get(key);
+    const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], d = { SOFT: this.touch ? 6 : 10, ...(this.touch ? { LITE: 1 } : {}) }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (inst) d.LOCAL = 1; if (m.geometry.attributes.swap) d.SWAP = 1; if (m.userData.fine) d.FINE = 1; if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (m.userData.piece) { d.PIECE = 1; if (m.userData.piece.paint) d.COPIES = 1; } else if (x.stone) { d.STONE = 1; if (x.courses) d.COURSES = 1; } if (x.lime && !inst) d.LIME = 1; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; }
+    const p = s.pbrMetallicRoughness, u = { ...this.shared, uTint: { value: new THREE.Vector3(...p.baseColorFactor.slice(0, 3)) }, uLayer: { value: layer }, uSize: { value: x.tile || L.size }, uRough: { value: p.roughnessFactor ?? 1 }, uMetal: { value: p.metallicFactor ?? 1 }, uPaint: { value: look.paint }, uBumpPic: { value: this.slope }, uBump: { value: x.bump ?? 1 }, uGlow: { value: x.glow || 0 }, uEvidence: { value: new THREE.Vector4(...(look.colour || [0, 0, 0]), look.strength || 0) }, uKind: { value: person || s.name === 'hide' ? 2 : 0 }, uAge: { value: look.seeThrough }, ...(m.userData.piece ? { tOwn: { value: m.userData.piece.colour }, tOwnForm: { value: m.userData.piece.form }, tOwnLight: { value: m.userData.piece.light || null }, tOwnPaint: { value: m.userData.piece.paint || null } } : {}), ...(x.lime ? { uLime: { value: new THREE.Vector3(...L.mean.map((v, i) => v * p.baseColorFactor[i])) } } : {}), ...(x.stone ? { uStone: { value: new THREE.Vector4(x.stone, x.seat || 0, L.mean[0] * .3 * p.baseColorFactor[0] + L.mean[1] * .5 * p.baseColorFactor[1] + L.mean[2] * .2 * p.baseColorFactor[2], x.courses || 1) } } : {}), ...(look.walk ? { uGait: { value: new THREE.Vector4(...look.walk.slice(0, 4)) }, uGait2: { value: new THREE.Vector2(...look.walk.slice(4)) }, ...this.behind } : {}) };
     if (look.walk) d.TWOSIDED = 1;
     const o = new THREE.ShaderMaterial({ glslVersion: G, vertexShader: VERT, fragmentShader: FRAG, uniforms: u, defines: d, side: d.TWOSIDED ? THREE.DoubleSide : THREE.FrontSide, polygonOffset: pic || !!x.over || s.name === 'water', polygonOffsetFactor: -1, polygonOffsetUnits: x.over ? -6 : s.name === 'water' ? -12 : -2 }); this.mats.set(key, o); return o;
   }
+  // The light stored for every spot (fine.py) comes after the model, so that the visitor need not wait for it; until then the grid lights the walls.
+  async fine(base, id, group) {
+    this.here = { base, id }; if (!group.userData.pages) return; const n = group.userData.pages, small = this.touch, px = small ? 1024 : 2048; if (!group.userData.fine) { const d = await pixels(`${base}${small ? 'small/' : ''}fine-${id}.webp`, px, px * n), t = new THREE.DataArrayTexture(new Uint8Array(d.data.buffer), px, px, n); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; group.userData.fine = t; }
+    if (this.group === group) this.lay(group);
+  }
+  // Showpieces (pieces.py): sculpted far finer than the rest, and fetched only when the visitor comes near. Until then our own statue stands there.
+  approach(x, y) {
+    const g = this.group, q = this.here; if (!q || (g.userData.pages && !g.userData.fine)) return; for (const p of g.userData.pieces) { if (p.copies) { this.finer(q, g, p, x, y); continue; } if (p.asked || Math.hypot(x - p.at[0], y - p.at[1]) > p.near) continue; p.asked = true; this.fetchPiece(q, g, p).catch(e => { console.warn(e.message); }); }
+  }
+  // The same for a shape that stands many times, such as a column capital: one model in two sizes and one set of pictures serve all the copies.
+  finer({ base }, group, p, x, y) {
+    if (p.done || (p.next || 0) > performance.now()) return; const all = group.userData.parts.filter(m => m.userData.kind === p.copies), close = all.some(({ userData: { S, all: n } }) => { for (let i = 0; i < n; i++) if (Math.hypot(S[i * 4] - x, S[i * 4 + 2] + y) < p.near) return true; }); p.next = performance.now() + 500; if (!close) return; p.done = true;
+    const at = base + (this.touch ? 'small/' : ''), aniso = this.shared.tPic.value.anisotropy, name = p.groups[0], tex = (d, w, srgb) => { const t = new THREE.DataTexture(d, w, w); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
+    this.copies ||= {}; const own = this.copies[base + name] ||= Promise.all([shape(`${base}piece-${p.name}.glb`), ...['colour', 'form', 'paint'].map(k => pixels(`${at}piece-${name}-${k}.webp`))]).then(([glb, c, f, k]) => { const w = f.width, F = new Uint8Array(w * w * 4); for (let i = 0; i < w * w; i++) for (let j = 0; j < 4; j++) F[i * 4 + j] = f.data[(i + w * w * j) * 4]; glb.scene.updateMatrixWorld(true); const [near, far] = ['', '-far'].map(k => glb.scene.getObjectByName(name + k)); return { near, far, piece: { name, colour: tex(new Uint8Array(c.data.buffer), c.width, true), form: tex(F, w), paint: tex(new Uint8Array(k.data.buffer), k.width) } }; });
+    own.then(({ near, far, piece }) => {
+      const q = new THREE.Matrix4();
+      for (const m of all) { const u = m.userData, distant = u.near === undefined, { geometry, matrixWorld } = distant ? far : near, fit = new THREE.Matrix4().copy(this.shapes[p.copies + (distant ? '_far' : '')].matrix).invert().multiply(matrixWorld), g = new THREE.BufferGeometry(); g.index = geometry.index; g.boundingSphere = m.geometry.boundingSphere; Object.assign(g.attributes, geometry.attributes); for (const k of ['spot', 'mid', 'swap']) if (m.geometry.attributes[k]) g.setAttribute(k, m.geometry.attributes[k]); for (let i = 0; i < u.all; i++) q.fromArray(u.M, i * 16).multiply(fit).toArray(u.M, i * 16); m.geometry = g; u.piece = piece; }
+      this.stale = true; this.nearAt = this.cut = null; this.dressed?.(); this.reset();
+    }).catch(e => { delete this.copies[base + name]; console.warn(e.message); });
+  }
+  async fetchPiece({ base, id }, group, p) {
+    const at = base + (this.touch ? 'small/' : ''), aniso = this.shared.tPic.value.anisotropy, tex = (d, w, h, srgb) => { const t = new THREE.DataTexture(d, w, h); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
+    const [glb, ...own] = await Promise.all([shape(`${base}piece-${p.name}.glb`), ...p.groups.map(async n => { const [c, f, l] = await Promise.all([pixels(`${at}piece-${n}-colour.webp`), pixels(`${at}piece-${n}-form.webp`), pixels(`${at}piece-${n}-light-${id}.webp`)]), w = c.width, F = new Uint8Array(w * w * 4); for (let i = 0; i < w * w; i++) { F[i * 4] = f.data[i * 4]; F[i * 4 + 1] = f.data[(i + w * w) * 4]; F[i * 4 + 2] = f.data[(i + w * w * 2) * 4]; F[i * 4 + 3] = 255; } return { name: n, colour: tex(new Uint8Array(c.data.buffer), w, w, true), form: tex(F, w, w), light: tex(new Uint8Array(l.data.buffer), l.width, l.height) }; })]);
+    glb.scene.updateMatrixWorld(true); const move = new THREE.Matrix4().makeTranslation(p.at[0], p.at[2], -p.at[1]); for (const o of own) { const s = glb.scene.getObjectByName(o.name), q = s.geometry; const m = new THREE.Mesh(q, this.blank); m.name = o.name; m.userData = { element: p.element, material: p.material, spec: group.userData.spec[p.material], kind: o.name, piece: o }; m.matrixAutoUpdate = false; m.matrix.multiplyMatrices(move, s.matrixWorld); m.matrixWorld.copy(m.matrix); group.add(m); group.userData.parts.push(m); }
+    for (const m of group.userData.parts) if (m.userData.kind === p.instead && m.userData.element === p.element) m.userData.twin = true; this.dressed?.();
+  }
+  lay(group) { const t = group.userData.fine; this.shared.tFine.value = t || (this.blankPage ||= Object.assign(new THREE.DataArrayTexture(new Uint8Array(4), 1, 1, 1), { needsUpdate: true })); if (!t) this.shared.uFine.value = 0; this.reset(); }
   show(group) {
+    this.lay(group);
     if (this.group) this.scene.remove(this.group); this.group = group; this.scene.add(group); const { light } = group.userData, st = this.light.step, u = this.shared, o = light.box.origin, n = light.box.size; u.tLight.value = light.a; u.tLean.value = light.b; u.uGrid.value.set(n[0], n[2], n[1]); this.raw = light;
     // the shader looks up with x east, y up, z towards plan north
     u.uBox0.value.set(o[0], o[2], -o[1]); u.uBox1.value.set((n[0] - 1) * st, (n[2] - 1) * st, -(n[1] - 1) * st); this.stale = true; this.nearAt = null; this.reset();
@@ -406,12 +555,21 @@ export class View {
     const a = this.wings.geometry.attributes.seat; let k = 0; for (const [x, y, z, r, n] of list) if (Math.hypot(x - c.position.x, y + c.position.z) < 170) for (let i = 0; i < n && k < 100; i++) a.setXYZW(k++, x, z, -y, r); this.wings.geometry.instanceCount = k; this.wings.visible = k > 0; a.needsUpdate = true; return k > 0;
   }
   shadowCamera(c, r, size) { const S = this.sky.uSun.value, k = new THREE.OrthographicCamera(-r, r, r, -r, 1, 900); k.position.copy(c).addScaledVector(S, 450); k.lookAt(c); k.updateMatrixWorld(true); const v = c.clone().applyMatrix4(k.matrixWorldInverse), t = 2 * r / size; k.position.addScaledVector(new THREE.Vector3().setFromMatrixColumn(k.matrixWorld, 0), Math.round(v.x / t) * t - v.x).addScaledVector(new THREE.Vector3().setFromMatrixColumn(k.matrixWorld, 1), Math.round(v.y / t) * t - v.y); k.updateMatrixWorld(true); k.updateProjectionMatrix(); return k; }
-  thin(test, near, keep) { // choose which copies are drawn, and in which detail. keep: for the visitor's own view, where a copy keeps its detail until well past the border, so it does not flip back and forth
-    for (const m of this.group.userData.parts) { const u = m.userData; if (!m.isInstancedMesh || !m.visible) continue; const S = u.S, A = m.instanceMatrix.array; let n = 0; for (let i = 0; i < u.all; i++) { const k = test(S[i * 4], S[i * 4 + 1], S[i * 4 + 2], S[i * 4 + 3]); if (k === null) continue; const edge = u.near ?? u.far; if (edge !== undefined) { const close = u.far !== undefined && keep && u.mate ? u.mate.userData.close[i] : k < edge * near * (keep && u.close?.[i] ? 1.15 : 1); if (keep && u.near !== undefined) (u.close ||= new Uint8Array(u.all))[i] = close ? 1 : 0; if ((u.near !== undefined) !== !!close) continue; } A.set(u.M.subarray(i * 16, i * 16 + 16), n * 16); n++; } m.count = n; m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, n * 16); m.instanceMatrix.needsUpdate = true; }
+  thin(test, near, keep) { // choose which copies are drawn, and in which detail. keep: for the visitor's own view, where both copies are drawn near the border and the shader lets one take over from the other
+    for (const m of this.group.userData.parts) {
+      const u = m.userData; if (!m.isInstancedMesh || !m.visible) continue; const S = u.S, A = m.instanceMatrix.array, a = m.geometry.attributes, edge = (u.near ?? u.far) * near, far = u.near === undefined; let n = 0;
+      for (let i = 0; i < u.all; i++) {
+        const k = test(S[i * 4], S[i * 4 + 1], S[i * 4 + 2], S[i * 4 + 3]); if (k === null) continue;
+        if (a.swap) { if (keep ? (far ? k < edge * .85 - 1.4 : k > edge * 1.15 + 1.4) : far === k < edge) continue; a.mid.array.set(S.subarray(i * 4, i * 4 + 3), n * 4); a.mid.array[n * 4 + 3] = S[i * 4 + 3] * .6; a.swap.array[n] = far ? -edge : edge; }
+        A.set(u.M.subarray(i * 16, i * 16 + 16), n * 16); if (u.spots) a.spot.array.set(u.spots.subarray(i * 2, i * 2 + 2), n * 2); n++;
+      }
+      for (const q of [a.spot, a.mid, a.swap]) if (q) q.needsUpdate = true; m.count = n; m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, n * 16); m.instanceMatrix.needsUpdate = true;
+    }
   }
   shadeInto(target, cam, u) { const parts = this.group.userData.parts, hid = []; for (const m of parts) if (m.visible && (m.userData.material === 'ash' || m.userData.solid === false)) { m.visible = false; hid.push(m); } this.dome.visible = false; for (const m of this.grass || []) m.visible = false; this.scene.overrideMaterial = this.depth; this.gl.setRenderTarget(target); this.gl.clear(); this.gl.render(this.scene, cam); this.gl.setRenderTarget(null); this.scene.overrideMaterial = null; this.dome.visible = true; for (const m of this.grass || []) m.visible = true; hid.forEach(m => { m.visible = true; }); u.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); }
   draw({ x, y, z, yaw, pitch, moving, ink = 0, time = 7, dt = 1 / 60 }) {
-    const g = this.gl, c = this.camera, w = this.w, h = this.h, u = this.shared; c.position.copy(V3(x, y, z)); c.rotation.set(pitch, -yaw, 0); c.clearViewOffset(); c.updateMatrixWorld(true); g.info.reset(); if (this.height) this.meadow(this.height);
+    const g = this.gl, c = this.camera, w = this.w, h = this.h, u = this.shared; c.position.copy(V3(x, y, z)); c.rotation.set(pitch, -yaw, 0); c.clearViewOffset(); c.updateMatrixWorld(true); g.info.reset(); this.approach(x, y); if (this.height) this.meadow(this.height);
+    if (this.group.userData.fine && u.uFine.value < 1) { u.uFine.value = Math.min(1, u.uFine.value + dt / 1.5); this.still = 0; } // the finer light grows in, so the walls do not jump when it arrives
     const key = [x, y, z, yaw, pitch].map(v => v.toFixed(4)).join() + ink; if (key !== this.key) { this.key = key; this.still = 0; }
     const N = moving ? 1 : this.touch ? 12 : 20; if (this.still >= N && !this.stale) { const easing = this.adjust(dt); if (easing || (this.burning && Math.abs(time - this.burnt) > (this.touch ? .045 : .03))) { this.burnt = time; this.finish.uniforms.uExp.value = this.expo; this.folk(c, time); this.fire(c, time); this.quad.material = this.finish; g.setRenderTarget(null); g.render(this.flat, FULL); this.over?.(g, c, this.main.depthTexture, this.stage.texture, w, h); } return easing; }
     const detail = this.tier > 1 ? 1 : .6;
@@ -420,6 +578,7 @@ export class View {
     u.uTexel.value.set(1 / this.farMap.width, 0, 2.1 / this.nearMap.width, 0);
     const q = this.cut; if (!q || q.p.distanceTo(c.position) > 1.2 || q.d.dot(c.getWorldDirection(new THREE.Vector3())) < .992) { const wide = c.clone(), T = Math.tan(c.fov * Math.PI / 360), more = q => Math.tan(Math.min(1.4, Math.atan(q) + .19)); wide.fov = Math.atan(more(T)) * 360 / Math.PI; wide.aspect = more(T * c.aspect) / more(T); wide.updateProjectionMatrix(); /* room to turn 11 degrees each way, also on a narrow phone */ const f = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(wide.projectionMatrix, c.matrixWorldInverse)), s = new THREE.Sphere(), e = c.position; this.thin((a, b, d, r) => { s.center.set(a, b, d); s.radius = r + 1.5; const D = Math.hypot(a - e.x, b - e.y, d - e.z); return D > r * 900 || !f.intersectsSphere(s) ? null : Math.max(0, D - r * .6); }, detail, true); this.cut = { p: c.position.clone(), d: c.getWorldDirection(new THREE.Vector3()) }; }
     const i = this.still, hal = (n, b) => { let f = 1, r = 0; while (n > 0) { f /= b; r += f * (n % b); n = Math.floor(n / b); } return r; }; u.uSeed.value = i; u.uDim.value = .3 / (this.goal || 1); if (i) c.setViewOffset(w, h, hal(i, 2) - .5, hal(i, 3) - .5, w, h);
+    if (this.warm !== this.group) { this.warm = this.group; g.setRenderTarget(this.main); g.compile(this.scene, c); } // every surface of the place is made ready now; left to the first time it is seen, each would stop the walk for a moment
     g.setRenderTarget(this.main); g.clear(); g.render(this.scene, c); this.calls = g.info.render.calls; this.tris = g.info.render.triangles;
     const nf = [c.near, c.far], tan = Math.tan(c.fov * Math.PI / 360); let img = this.main.texture; const run = (mat, set, to) => { for (const k in set) { const v = mat.uniforms[k]; Array.isArray(set[k]) ? v.value.fromArray(set[k]) : v.value = set[k]; } this.quad.material = mat; g.setRenderTarget(to); g.render(this.flat, FULL); };
     if (this.tier > 0) { this.ao.uniforms.uCam.value.copy(c.matrixWorld); run(this.ao, { tDepth: this.main.depthTexture, tIn: img, uPx: [1 / w, 1 / h], uNF: nf, uTan: [tan * c.aspect, tan], uSeed: i }, this.post); img = this.post.texture; }

@@ -372,6 +372,31 @@ def inscription(rows=28, w=2.28, h=1.43, px=296):
     return A, B
 
 
+COATS = {'horse': (128, 78, 48), 'bull': (134, 122, 108), 'camel': (196, 150, 92), 'ram': (222, 212, 188), 'donkey': (142, 128, 112), 'lionbull': (206, 158, 88)}
+
+
+def carved(P, name):
+    """An animal of the great stairs, from its height picture (stairs/note.json: 16-bit grey, white stands 3 cm out). The paint is ours."""
+    q = Image.fromarray(np.asarray(Image.open(os.path.join(HERE, 'stairs', name + '-height.png')), np.float32) / 65535 * .03)
+    z = np.asarray(q.resize(P.n[::-1], Image.BICUBIC))
+    P.z += np.maximum(z, 0)
+    m = np.clip((nd.gaussian_filter(z, 1) - .0012) / .0012, 0, 1)[..., None]
+    y = (P.n[0] - np.arange(P.n[0])[:, None]) / P.k
+    c = np.ones(P.n + (3,), np.float32) * np.array(COATS[name], np.float32)
+    c *= (.80 + .20 * np.clip(y / .45, 0, 1))[..., None] * np.clip(1 + (z - nd.gaussian_filter(z, .008 * P.k)) * 55, .6, 1.25)[..., None]  # darker towards the feet and in the folds
+    c = np.where((y < .042)[..., None], np.array((58, 48, 42), np.float32), c)
+    if name == 'bull':
+        c = np.where((y > .845)[..., None], np.array((214, 190, 146), np.float32), c)  # the horns
+    if name == 'lionbull':  # the lion is tawny, the bull it tears at slate grey
+        X = np.arange(P.n[1])[None] / P.k * 1366 / 4.6
+        Y = (2.5 - y) * 1366 / 4.6
+        oval = lambda x0, y0, a, b: ((X - x0) / a) ** 2 + ((Y - y0) / b) ** 2 < 1
+        lion = (X < 640) | (X < 815) & (Y < 502) | oval(899, 318, 113, 113) | (X < 960) & (Y > 150) & (Y < 320) | (X < 1000) & (Y > 429) & (Y < 505) | oval(1000, 472, 73, 41) | oval(1022, 304, 45, 40)
+        c = np.where(lion[..., None], c, c * np.array((.56, .78, 1.36), np.float32))
+    P.c += (np.minimum(c, 214) - P.c) * m
+    return P
+
+
 # ---------- the sheet ----------
 def make():
     T = {}
@@ -383,11 +408,13 @@ def make():
         fig(n, w=.33, x=.155)
         if n != 'lord2':
             fig(n + '_bare', n, w=.33, x=.155, px=230, ground=BARE)  # in the doorways of the Hundred Column Hall
-    for n in ('lord', 'usher2', 'bowls', 'vase', 'cloth', 'rings', 'bare'):
+    for n in ('lord', 'usher2', 'bowls', 'vase', 'cloth', 'rings', 'saka'):
         fig(n)
+    fig('baskets', w=.52, x=.29, px=380)
+    T['donkey'] = carved(Panel(.92, 1.06, 380), 'donkey')
     fig('usher', w=.44, x=.225)
-    for n, w, x in (('horse', 1.2, .545), ('bull', 1.18, .55), ('camel', 1.34, .5), ('ram', .8, .39)):
-        fig(n, None, w, x, {'ram': .55, 'camel': .40}.get(n, .477), yaw=0, deep=.034, edge=.014, reach=.09)
+    for n, w in (('horse', 1.2), ('bull', 1.18), ('camel', 1.34), ('ram', .8)):
+        T[n] = carved(Panel(w, 1.06, 480), n)
     P = T['cypress'] = Panel(.32, 1.06, 400).at(.16, .012, 1)
     cypress(P)
     P = T['chariot'] = Panel(1.1, 1.06, 400).at(.52, .012, .86)
@@ -396,7 +423,7 @@ def make():
         P = T[n] = stamp(Panel(.69, 2.14, 330), who, .33, .02, 1.0, deep=.045, edge=.014)
         if n == 'tall_shield':
             shield(P.at(.33, .02, 1.72))
-    T['lionbull'] = stamp(Panel(4.6, 2.5, 300), 'lionbull', -.04, .02, 1.0, yaw=0, deep=.085, edge=.03, reach=.14)
+    T['lionbull'] = carved(Panel(4.6, 2.5, 300), 'lionbull')
     P = Panel(.36, 2.5, 200, BLUE).at(.18, .0)
     palm(P, 2.45)
     T['palm'] = P
