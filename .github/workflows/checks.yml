@@ -25,6 +25,10 @@ jobs:
         run: python3 tools/check/consistency.py --report consistency-report.md
       - name: Border overlaps (fails only on an overlap not in the baseline)
         run: python3 tools/check/overlaps.py --report overlaps-report.md
+      - name: Border returns (fails only on land that goes back to an earlier name and is not in the baseline)
+        run: python3 tools/check/returns.py --report returns-report.md
+      - name: Anchors (fails if a known place has the wrong holder and nobody has listed it)
+        run: python3 tools/check/anchors.py
       - name: Confidence labels (fails if any record has no label rule, or atlas labels are stale)
         run: python3 tools/labels/report.py --markdown labels-report.md
       - name: Label counts in the run summary
@@ -43,6 +47,7 @@ jobs:
           path: |
             consistency-report.md
             overlaps-report.md
+            returns-report.md
           if-no-files-found: ignore
 
   changelog:
@@ -67,6 +72,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 20}
+      - name: The globe's site cards say what the site pages say
+        run: node tools/qa/site_card.cjs
       - run: npm i --no-save --no-package-lock d3-geo@3.1.1
       - name: The geometry check fails closed (missing index, unlisted snapshot, renamed CULTURE)
         run: node tools/qa/test_geom_check.cjs
