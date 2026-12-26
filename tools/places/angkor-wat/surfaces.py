@@ -139,7 +139,7 @@ def plaster(S, rng):  # its name in the viewer; here the stone under the carving
     size = 2.4
     c, h, r = dressed(S, rng, .7, .5)  # quiet, so that the figures carry the wall
     a, b = slopes(h, size)
-    c = np.clip(c * 1.62, 0, 1)  # 1.4 for the shading kept with the carving (BRIGHT in reliefs.py), the rest because the cut was fresh
+    c = np.clip(c * 1.62, 0, 1)  # lighter than the weathered scan, because the cut was fresh; the shade is kept with the carving (reliefs.py)
     return c, a + .18 * r.sx, b + .18 * r.sy, r.h, size
 
 

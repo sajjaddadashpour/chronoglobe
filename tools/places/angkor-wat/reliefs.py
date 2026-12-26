@@ -21,7 +21,10 @@ SLOPE, LOW, SPAN = 1.5, -.03, .2  # what the viewer expects
 STONE = np.array([206, 198, 180])  # what the viewer takes for bare stone; any other colour counts as paint
 DEEP = 2.4  # the highest forms then stand about 30 mm out: our estimate, no source gives the depth
 
-BRIGHT = 1.4  # the brightest spot against the flat wall; the stone under the carving is made lighter by as much (surfaces.py)
+BRIGHT = 1.06  # the brightest spot against the flat wall
+# The real ground between the figures is covered with leaves cut small and deep, which hold shade. Our depth misses most of that, so the
+# ground gets SHADE less light, and all shade is made stronger (HARD). Both are our choice, so that the figures read from the middle of the gallery.
+SHADE, HARD = .42, 1.5
 
 
 def straight(photo, t):
@@ -145,6 +148,23 @@ def shade(z, k):
     return np.where(got < 1, got / (1 - .4 * (1 - got)), got)  # the stone throws back about 40 %
 
 
+def ground(z, k, close=False):
+    """Where the ground between the figures lies: 1 there, 0 on the figures, judged against the highest and lowest within a hand's reach."""
+    step = 4
+    s = nd.zoom(nd.gaussian_filter(z, .006 * k), 1 / step, order=1)
+    n = int(.22 * k / step) | 1
+    lo, hi = (nd.gaussian_filter(f(s, n), n / 3) for f in (nd.minimum_filter, nd.maximum_filter))
+    u = np.clip((s - lo) / np.maximum(hi - lo, .024), 0, 1)
+    # A figure has a cut edge near by. A gentle swelling without one is the depth model's guess about bare ground.
+    gy, gx = np.gradient(s, step / k)
+    edge = nd.gaussian_filter(nd.percentile_filter(np.hypot(gx, gy), 92, int(.12 * k / step) | 1), .03 * k / step)
+    if not close:  # the two panels photographed from close by need no such help
+        u = u * (.15 + .85 * np.clip((edge - .14) / .22, 0, 1))
+    u = nd.zoom(u, (z.shape[0] / u.shape[0], z.shape[1] / u.shape[1]), order=1)[:z.shape[0], :z.shape[1]]
+    t = np.clip((u - .2) / .4, 0, 1)
+    return 1 - t * t * (3 - 2 * t)
+
+
 def main(photos, depth, check=None):
     T = json.load(open(os.path.join(HERE, 'traces.json'), encoding='utf-8'))['panels']
     form, col, info = np.full((3 * H, W), 128, np.uint8), np.zeros((H, W, 4), np.uint8), {}
@@ -165,7 +185,7 @@ def main(photos, depth, check=None):
         # how steeply the surface rises to the right and upwards, as in the other places
         for i, a in enumerate((gx / SLOPE * 127.5 + 127.5, -gy / SLOPE * 127.5 + 127.5, (z - LOW) / SPAN * 255)):
             form[slice(r[0].start + i * H, r[0].stop + i * H), r[1]] = np.pad(np.clip(a + .5, 0, 255), pad, mode='edge')
-        light = shade(z, k)
+        light = shade(z, k) ** HARD * (1 - SHADE * ground(z, k, 'high' in t))
         col[r[0], r[1], 3] = np.pad(255 * np.clip((light / BRIGHT - .05) / .95, 0, 1), pad, mode='edge')  # the viewer dims by .05 + .95 x this
         info[n] = {'uv': [round(v, 6) for v in ((x + pad) / W, (y + pad) / H, (x + pad + w) / W, (y + pad + h) / H)], 'm': [round(w / k, 3), t.get('high', HIGH)]}
         print(n, info[n]['m'], f'{z.min() * 1000:.1f} to {z.max() * 1000:.1f} mm, light {light.min():.2f} to {light.max():.2f}, mean {light.mean():.2f}', flush=True)

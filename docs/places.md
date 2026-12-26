@@ -238,7 +238,8 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
   CC BY-SA 4.0). `reliefs.py` makes shapes from them: outlines traced by hand, rounding read by a free depth model (`depth.py`,
   Depth Anything V2 Small, Apache 2.0) and fine lines from light and dark. It is an estimate, not a scan. The photographs' colours are
   not used. The soft light inside the carving is worked out by the same script, from the directions that light has in this gallery, and
-  kept with the relief's colour. **The panels `women` and `audience` must stay under CC BY-SA 4.0**, and the credits in place.json must stay with them.
+  kept with the relief's colour. The ground between the figures gets extra shade there (`SHADE`, `HARD`), so that the figures read from
+  the middle of the gallery: our choice, and the relief's card says so. **The panels `women` and `audience` must stay under CC BY-SA 4.0**, and the credits in place.json must stay with them.
 - We have straight pictures of about 16 of the 90 metres. They repeat to fill the rest, and the cards of those stretches say so.
 - The captions are seven of the 28 real ones (K. 298, DHARMA database, CC BY-SA 4.0). The letters are a present-day typeface, Moul
   (SIL Open Font License), not the hand of the carvers.
