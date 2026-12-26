@@ -1,0 +1,76 @@
+{
+ "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
+ "light": {
+  "why": "Our choice: about half past three on a late June afternoon. The sun stands in the west-northwest and shines on the front of the temple. No source gives an hour.",
+  "box": [
+   -15,
+   26.2,
+   -22.1,
+   23.1
+  ],
+  "step": 0.4,
+  "low": -0.68,
+  "high": 8.52,
+  "lamp": 0.55,
+  "sun": [
+   -0.751,
+   -0.0184,
+   0.66
+  ],
+  "sun_colour": [
+   4,
+   3.45,
+   2.7
+  ],
+  "zenith": [
+   0.17,
+   0.33,
+   0.7
+  ],
+  "horizon": [
+   0.78,
+   0.79,
+   0.76
+  ],
+  "ground": [
+   0.38,
+   0.31,
+   0.23
+  ],
+  "fine": 640,
+  "spots": {
+   "rays": 512,
+   "quality": [
+    99,
+    97
+   ]
+  }
+ },
+ "view": {
+  "shadow": {
+   "at": [
+    5,
+    0
+   ],
+   "r": 112
+  },
+  "air": 1,
+  "flame": 0.24,
+  "exposure": 0.92,
+  "adapt": 1.2,
+  "ground": {
+   "worn": [
+    5,
+    0,
+    70,
+    1,
+    0.9
+   ],
+   "fields": [
+    330,
+    520
+   ],
+   "bare": []
+  }
+ }
+}

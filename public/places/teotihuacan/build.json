@@ -1,15 +1,28 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/teotihuacan/place.json": "c77545d2241a1364b4bc3d3ddc0e8d0f163768957fbeff7f17747cb4ff83a13c",
-  "tools/places/lib.mjs": "932f66b72badf903e993af074136333892e1ff3b9467029d598c0fbe05465bc6",
-  "tools/places/teotihuacan/model.mjs": "56fe64a7902d49ff0f7422015efecb4c73d73b1f9681cb3518749241f34a8324",
+  "public/places/teotihuacan/place.json": "a53570f4e1bd17e4cb06acb25371b5d56a04e4a92f72438e044e360c38bed99a",
+  "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/teotihuacan/model.mjs": "de838c438d57ee5927cbc6005ed9eea285fcc0e337bf3873bb015728cb57343f",
   "tools/places/teotihuacan/terrain.json": "5ff6e9b474c36094733c87de3c5dddd039085f0f9aadd86b86a9bcce56aec013",
-  "public/places/teotihuacan/reliefs.json": "65bbcd8f81fc7e39678ebb7f81d4e9041818b72907a22946892b82a987aa81d0",
+  "public/places/teotihuacan/reliefs.json": "b07eafd0e5b16d8b1a13c5a6727ba3788248b4dde8d449ab296c08c1428e7925",
   "tools/places/teotihuacan/people.json": "10553e15cb64eb729d79809ad902c3ea4e2f339cec94c241f9b546ddaffd16c4",
   "tools/places/teotihuacan/plan.json": "47861dd51bb1b9860b90d0764bdec3929b2f57191a3e9bc7344c9056daf6f828"
  },
  "phases": {
+  "before": {
+   "elements": [
+    "ground"
+   ],
+   "triangles": 8712,
+   "bytes": 42912,
+   "shape": "13b333241481234d4514afcf48918e7f9a678eef63d1438ba9fea5600cad9c69",
+   "files": {
+    "model-before.glb": "ed030c3708e5bf217caf5d0e0027d718a8405fa784dada9840c1c912d4b3cc7e",
+    "walk-before.json": "f126bd777381fda1211673028c7b84f339cc7cce4a0c0d10fe9cf7cfe859e79f"
+   }
+  },
   "complete": {
    "elements": [
     "daily-life",
@@ -22,17 +35,39 @@
     "mural-portico2-6",
     "mural-room2",
     "neighbours",
+    "people",
     "platform",
     "roofs",
     "sun-pyramid",
     "temple"
    ],
-   "triangles": 221026,
-   "bytes": 186736,
-   "shape": "13b29d228e52e25b40a0892529006ea8f445bbaa0c2f2f4fdb3673a126011713",
+   "triangles": 233512,
+   "bytes": 304520,
+   "shape": "3264ebfb9ee690dbef48300ac823731f55d918a124c9f23481427539c64ae53c",
    "files": {
-    "model-complete.glb": "4563ee5816b8ec93e58796da41d13ed87e644b4cab72d42f8376fabceb29675b",
+    "model-complete.glb": "eddb87f71790002853000a340fc039154f5c142a8354ed2ed39206a5a3ebd4c3",
     "walk-complete.json": "3762da874b12fc621db33dd557e6f23834946c1e14a4526032f26d41d3e2e8c3"
+   }
+  },
+  "after": {
+   "elements": [
+    "ground",
+    "house-walls",
+    "main-court",
+    "mural-patio9",
+    "mural-portico2-2",
+    "mural-portico2-3",
+    "mural-portico2-6",
+    "mural-room2",
+    "platform",
+    "sun-pyramid"
+   ],
+   "triangles": 11064,
+   "bytes": 79260,
+   "shape": "9b3a81f0b2543a99a580d3a4b7cbcb5b33a0d41a547cd1d48ad3b0adb1b51048",
+   "files": {
+    "model-after.glb": "482e2b859672a16483305fdfde290a430a3700c733a516d9d9e23867065a16e5",
+    "walk-after.json": "4f9661d775b02cf3c9a380bc49c72fc9901e6ee4878e4d62c88937d6ff11f6a9"
    }
   }
  }

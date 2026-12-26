@@ -1,6 +1,6 @@
-﻿# Photographs behind the wall paintings
+# Photographs behind the wall paintings
 
-The wall pictures in `relief-colour.webp` were made from these photographs. They were straightened, joined and evened in colour, and lost areas were filled with plain red. Because one of them is CC BY-SA 4.0, the joined pictures are shared under CC BY-SA 4.0.
+The wall pictures in `relief-colour.webp` were made from these photographs. They were straightened, joined, evened in colour and lightened, and lost areas were filled with plain red. Because one of them is CC BY-SA 4.0, the joined pictures are shared under CC BY-SA 4.0.
 
 - Pinturas murales en Palacio de Tepantitla 01.jpg by Álvaro de la Paz Franco, CC0: https://commons.wikimedia.org/wiki/File:Pinturas_murales_en_Palacio_de_Tepantitla_01.jpg
 - Pinturas murales en Palacio de Tepantitla 03.jpg by Álvaro de la Paz Franco, CC0: https://commons.wikimedia.org/wiki/File:Pinturas_murales_en_Palacio_de_Tepantitla_03.jpg

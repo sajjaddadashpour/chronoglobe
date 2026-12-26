@@ -1,5 +1,5 @@
 {
- "_doc": "DRAFT. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Only one phase (450 to 550) is built, so it is not listed in index.json.",
+ "_doc": "Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md.",
  "format": "chronoglobe-place",
  "format_version": 1,
  "slug": "teotihuacan",
@@ -25,13 +25,37 @@
  },
  "phases": [
   {
+   "id": "before",
+   "name": "Before the walled houses",
+   "from": null,
+   "to": 149,
+   "year": -50,
+   "date": "about 50 BCE",
+   "text": "Open ground. We found no record of what stood on this spot before the house, so we show nothing. The Pyramid of the Sun was not built yet: most specialists place it in the first century CE, one study between 170 and 310.",
+   "start": {
+    "at": [
+     30,
+     2
+    ],
+    "look": [
+     0,
+     0,
+     1.5
+    ]
+   },
+   "sources": [
+    "sload2020",
+    "buckley2023"
+   ]
+  },
+  {
    "id": "complete",
    "name": "Lived in",
-   "from": 450,
+   "from": 150,
    "to": 550,
    "year": 500,
    "date": "about 500 CE",
-   "text": "The house with its murals complete. Scholars date the paintings differently, to the Xolalpan phase or later, so 500 CE is our choice.",
+   "text": "The house with its murals complete. Walled houses of this kind first appear between about 150 and 350. We found no scholarly date for the start of this one, and its paintings are later. Specialists date them differently, so 500 CE is our choice.",
    "start": {
     "at": [
      -3,
@@ -45,7 +69,34 @@
    },
    "sources": [
     "evans2016",
-    "smith2019"
+    "smith2019",
+    "sload2020",
+    "buckley2023"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Dug up again",
+   "from": 551,
+   "to": null,
+   "year": 1942,
+   "date": "as it may have looked in 1942",
+   "text": "Around 550 the centre of the city burned, and many houses were left. We have not found when people left this one. In 1942 walls with paintings came to light here and the digging began. Wall heights are our guess.",
+   "start": {
+    "at": [
+     -3,
+     -4
+    ],
+    "look": [
+     12,
+     9,
+     1.2
+    ]
+   },
+   "sources": [
+    "buckley2023",
+    "ibanez2022",
+    "photos-pm"
    ]
   }
  ],
@@ -77,7 +128,8 @@
     "Where the plan breaks off, the walls end or are closed as a guess.",
     "The small stepped court in the east is not measured yet.",
     "Door height (2.05 m) and timber lintels.",
-    "The low stone edge of the small painted patio, and its depth, read by eye from photographs."
+    "The low stone edge of the small painted patio, and its depth, read by eye from photographs.",
+    "For the view of 1942: how high each wall still stood. We found no measurement."
    ],
    "sources": [
     {
@@ -87,10 +139,16 @@
     {
      "id": "manzanilla2009",
      "says": "Proposes that Tepantitla was more than a home: the centre of a neighbourhood (pp. 24, 29)."
+    },
+    {
+     "id": "ibanez2022",
+     "says": "In 1942 Pedro Armillas and José R. Pérez uncovered patios and rooms here, and the mural."
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
    }
   },
   {
@@ -118,7 +176,9 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
    }
   },
   {
@@ -130,7 +190,8 @@
    "what": "A platform on the east side of the main court, with steps up from the court.",
    "assumed": [
     "Its height (1.2 m) and its five steps.",
-    "Its sloping and framed faces, taken from the city's usual style."
+    "Its sloping and framed faces, taken from the city's usual style.",
+    "For the view of 1942: that the platform kept its shape."
    ],
    "sources": [
     {
@@ -139,7 +200,9 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
    }
   },
   {
@@ -164,7 +227,9 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
    },
    "dates": "reconstructed"
   },
@@ -191,7 +256,9 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
    },
    "dates": "reconstructed"
   },
@@ -204,7 +271,8 @@
    "what": "A great frontal deity with attendants above. Below, a mountain with water and many small people at play.",
    "assumed": [
     "The size of the painting: from the plan and the photographs together, to a few centimetres.",
-    "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs."
+    "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs.",
+    "For the view of 1942: the upper picture is left out, because we do not know how much of it was still on the wall."
    ],
    "readings": [
     {
@@ -243,7 +311,9 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
    }
   },
   {
@@ -269,7 +339,9 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
    }
   },
   {
@@ -295,7 +367,9 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
    }
   },
   {
@@ -320,7 +394,9 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
    }
   },
   {
@@ -341,7 +417,9 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
    }
   },
   {
@@ -356,7 +434,8 @@
     "The red colour of its plaster.",
     "How the 66 m are shared between the four stages.",
     "How much of it could be seen above the roofs. This depends on our guessed wall heights and on flat ground.",
-    "The great platform round it is drawn 375 m a side, between the published 350 and 400 m, and its west side is left out."
+    "The great platform round it is drawn 375 m a side, between the published 350 and 400 m, and its west side is left out.",
+    "For the view of 1942: the same shape without its plaster. The real mound was worn, and partly rebuilt in modern times."
    ],
    "sources": [
     {
@@ -366,10 +445,16 @@
     {
      "id": "osm",
      "says": "Its position, and the outline of each stage. The mapped base is about 226 by 223 m."
+    },
+    {
+     "id": "sload2020",
+     "says": "Most specialists date the building to the Tzacualli phase, in the first century CE. The study also reports a rival date of 170 to 310."
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
    }
   },
   {
@@ -396,7 +481,9 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
    },
    "dates": "reconstructed"
   },
@@ -419,20 +506,47 @@
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "people",
+   "building": "house",
+   "name": "People of the house",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Six people: a farmer with a jar, two men talking, a woman with a bowl, a woman at the steps of the portico and a woman grinding.",
+   "assumed": [
+    "Who stood where, and what each person is doing.",
+    "Body heights, faces, hair, every colour and stripe of the cloth, and the ear ornaments' colour.",
+    "That the grinding woman wears a short tunic over her skirt."
+   ],
+   "sources": [
+    {
+     "id": "photos-pm",
+     "says": "The small painted men on this house's own wall wear hip cloths with hanging ends or short belted kilts, and headbands. Their feet are bare."
+    },
+    {
+     "id": "hagerman2018",
+     "says": "Clay figurines of women wear a long tunic, or a skirt with a shoulder cloth. Some men wear a long tunic. Ear ornaments are common. The author warns that figurines are not an accurate record of real dress."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
    }
   },
   {
    "id": "daily-life",
    "building": "house",
-   "name": "People, plants and household things",
+   "name": "Plants and household things",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "Six people: a farmer with a jar, two men talking, a woman with a bowl, a woman at the steps of the portico and a woman grinding. Around them stand jars, bowls, grinding stones and reed mats, with a plot of maize, agave and prickly pear outside.",
+   "what": "Jars, bowls, grinding stones and reed mats stand about the house, with a plot of maize, agave and prickly pear outside.",
    "assumed": [
-    "Who stood where, and what each person is doing.",
-    "Body heights, faces, hair, every colour and stripe of the cloth, and the ear ornaments' colour.",
-    "That the grinding woman wears a short tunic over her skirt.",
     "Where every one of these stood.",
     "That there was a planted plot beside this house.",
     "The two clay fire bowls that light the painted room and the temple.",
@@ -453,24 +567,19 @@
     {
      "id": "manzanilla2009",
      "says": "Households in such compounds had their own kitchen, storeroom and courtyards (p. 24). Nearly all had maize, beans, squash, dog and turkey (p. 36). Grinding stones and their uses (p. 27)."
-    },
-    {
-     "id": "photos-pm",
-     "says": "The small painted men on this house's own wall wear hip cloths with hanging ends or short belted kilts, and headbands. Their feet are bare."
-    },
-    {
-     "id": "hagerman2018",
-     "says": "Clay figurines of women wear a long tunic, or a skirt with a shoulder cloth. Some men wear a long tunic. Ear ornaments are common. The author warns that figurines are not an accurate record of real dress."
     }
    ],
    "phases": {
-    "complete": "standing"
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
    }
   }
  ],
  "guessed": [
   "ground",
   "neighbours",
+  "people",
   "daily-life"
  ],
  "not_shown": [
@@ -691,7 +800,8 @@
    ],
    "found": true,
    "phases": [
-    "complete"
+    "complete",
+    "after"
    ],
    "outline": [
     [
@@ -1030,6 +1140,30 @@
    "cite": "Copernicus DEM GLO-30, tile N19 W099, European Space Agency",
    "url": "https://registry.opendata.aws/copernicus-dem/",
    "note": "Free to use. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  {
+   "id": "buckley2023",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Gina M. Buckley and others, \"Refining Ceramic Chronology and Epiclassic Reoccupation at La Ventilla, Teotihuacan Using Trapezoidal Bayesian Modeling\", Radiocarbon 65(3), 2023, pp. 617-641",
+   "url": "https://doi.org/10.1017/RDC.2023.21",
+   "note": "CC BY 4.0. Dates of the city’s phases, the fire of about 550, and houses left and settled again. About another quarter, not Tepantitla."
+  },
+  {
+   "id": "sload2020",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Rebecca Sload, \"The Cave Beneath the Sun Pyramid, Teotihuacan\", University of Pittsburgh, Center for Comparative Archaeology, 2020",
+   "url": "https://sites.pitt.edu/~ccapubs/pdfdownloads/PITTmem26-Sload_2020.pdf",
+   "note": "Read only where it dates the pyramid and the walled houses."
+  },
+  {
+   "id": "ibanez2022",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Silvia Ibáñez Bravo, \"Laurette Séjourné: la construcción de la idea de ciudad arqueológica y el estudio de los conjuntos departamentales de Teotihuacan\", Saberes 5(12), 2022",
+   "url": "https://portal.amelica.org/ameli/journal/787/7874161007/html/",
+   "note": "Read in part: the introduction, on the find of 1942."
   },
   {
    "id": "cma-mural",

@@ -32,13 +32,13 @@ SITE = {}  # tools/places/<slug>/site.json, where a place sets its own hour, gri
 
 
 def settings(slug):
-    global STEP, LOW, HIGH
+    global STEP, LOW, HIGH, FINE
     f = f'{ROOT}/tools/places/{slug}/site.json'
     if os.path.exists(f):
         SITE.update(json.load(open(f, encoding='utf-8')))
         s = SITE['light']
         LIGHT.update({k: s[k] for k in LIGHT})
-        STEP, LOW, HIGH = s['step'], s['low'], s['high']
+        STEP, LOW, HIGH, FINE = s['step'], s['low'], s['high'], s.get('fine', FINE)  # fine: rays from points indoors
         LAMP[:] *= s.get('lamp', 1.)
 
 
