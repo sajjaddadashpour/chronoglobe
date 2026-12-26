@@ -139,8 +139,9 @@ def buried(o, tree):
         if not shut_in(tree, c + n * .004, turn):
             continue
         vs = [me.vertices[i].co for i in f.vertices]
-        vs += [(p + q) / 2 for p, q in zip(vs, vs[1:] + vs[:1])]       # a strip can show between two hidden corners
-        if all(shut_in(tree, c.lerp(v, k) + n * .004, turn) for v in vs for k in ((.99, .93, .5) if f.area > .05 else (.95, .6))):
+        n_ = min(24, max(3, math.ceil(max((p - q).length for p in vs for q in vs) / .15)))       # a spot at least every 15 cm, close to the edges too: a strip can show between hidden corners
+        spots = ((c.lerp(vs[0].lerp(vs[i], u).lerp(vs[0].lerp(vs[i + 1], u), w), .985)) for i in range(1, len(vs) - 1) for u in (k / n_ for k in range(n_ + 1)) for w in (k / n_ for k in range(n_ + 1)))
+        if all(shut_in(tree, p + n * .004, turn) for p in spots):
             gone.append(f.index)
     return gone
 
@@ -261,7 +262,10 @@ for m in set(new.values()):
         for l in list(nd.outputs['Random'].links):
             m.node_tree.links.new(an.outputs['Fac'], l.to_socket)
 say('layout done', round(time.time() - START), 's')
-if O.layout:
+if O.layout:       # layout.glb shows what is left after the hidden faces went, to look for holes
+    for o in bpy.data.objects:
+        o.select_set(o in [q[1] for q in targets])
+    bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'layout.glb'), use_selection=True, export_format='GLB', export_yup=True)
     sys.exit()
 
 # light: a sky picture turned so that its own sun stands where the lamp stands, and the lamp
@@ -332,6 +336,8 @@ for light, q in J['lights'].items():
         bpy.context.view_layer.objects.active = o
         store = g.get('store', 'film')
         y.samples = O.samples or g.get('samples') or J.get('samples', 64) * (8 if store == 'light' else 1)
+        fine = g.get('noise', J.get('noise', .003 if store == 'light' else .012))
+        y.adaptive_threshold, y.adaptive_min_samples = fine, 128 if fine < .01 else 0       # dim walls stopped too early and came out spotted (from the Teotihuacan work)
         if store == 'light':
             bumps = [(n.inputs['Strength'], n.inputs['Strength'].default_value) for m in mats for n in m.node_tree.nodes if n.type == 'BUMP']
             for s, _ in bumps:
@@ -348,6 +354,13 @@ for light, q in J['lights'].items():
             px = px.reshape(size, size, 4)
             good = reached(px[:, :, :3], px[:, :, 3] > 0)
             say(key, f'{(px[:, :, 3] > 0).mean():.0%} covered, {good.mean():.0%} reached by light')
+            if g.get('unlit'):      # spots inside another part get no light; their black must not leak out along the join (from the Teotihuacan work). Bright places only: in a dark hall it paints patches and bright lines
+                v = px[:, :, :3].max(2)
+                shut = v < g['unlit'] * np.percentile(v[good], 99.5)
+                for _ in range(2):
+                    shut = np.logical_or.reduce([np.roll(shut, (i, j), (0, 1)) for i in (-1, 0, 1) for j in (-1, 0, 1)])
+                say(key, f'{(good & shut).mean():.1%} lies inside other parts')
+                good &= ~shut
             px[:, :, :3] = spread(px[:, :, :3], good); px[:, :, 3] = 1       # no black between the pieces, or the denoiser smears it inwards
             px = denoise(px, size, os.path.join(OUT, 'raw')).ravel()
             # light over its brightest useful value, in sRGB steps; the viewer multiplies it back

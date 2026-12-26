@@ -57,6 +57,42 @@ def legs(G, M):
     return d
 
 
+def with_head(body, G, M, horns=True):
+    """Head, ears and horns, joined to a body. The capitals use it too, scaled down."""
+    H = moved(M, (.50, 0, 4.50), pitch=-47)
+    head = join(egg(H, (0, 0, .0), (.38, .345, .37)), box(H, (.06, 0, .19), (.36, .25, .13), .10), .1)
+    head = join(head, bone(H, (-.02, 0, -.16), (.72, 0, -.10), .30, .17, .92), .1)
+    head = join(head, box(moved(H, (.46, 0, .15), pitch=-5), (0, 0, 0), (.46, .145, .125), .08), .10)
+    head = join(head, egg(H, (.06, .22, -.20), (.27, .13, .24)), .06)
+    muzzle = join(box(H, (.90, 0, .02), (.17, .225, .185), .125), egg(H, (.84, 0, -.17), (.17, .15, .10)), .05)
+    muzzle = join(muzzle, egg(H, (.98, .115, .09), (.10, .10, .085)), .04)
+    head = join(head, muzzle, .07)
+    head = join(head, chain(H, [(-.02, .27, .20, .06), (.16, .325, .245, .075), (.33, .26, .19, .05)], k=.05), .06)
+    head = join(head, chain(H, [(.32, .26, .02, .035), (.52, .20, .05, .03), (.72, .17, .10, .02)], k=.02), .09)
+    head = head - .011 * near(.16 - H.z, .06) * near(np.abs(H.x - .53) - .12, .05) * np.abs(np.cos(np.pi * (H.x + .9 * M.y ** 1.5 - .4) / .075)) ** 2      # folds across the nose
+    head = cut(head, egg(moved(H, (1.055, .125, .075), yaw=-30, pitch=30), (0, 0, 0), (.075, .05, .036)), .015)
+    head = cut(head, box(moved(H, (.98, 0, -.080), pitch=-4), (0, 0, 0), (.17, .5, .005), 0), .010)
+    E = moved(H, (.20, 0, .10), pitch=24)       # a long almond eye with a raised rim
+    head = cut(head, egg(E, (0, .355, 0), (.185, .080, .095)), .03)
+    ball = egg(E, (0, .298, 0), (.150, .080, .080))
+    rim = np.maximum(egg(E, (0, .310, 0), (.190, .084, .104)), -egg(E, (0, .37, 0), (.150, .11, .066)))
+    head = join(np.minimum(head, ball), rim, .010)
+    head = head + .007 * near(np.abs(np.hypot(E.x, E.z) - .044) - .004, .006) * near(.25 - M.y, .05)
+    brow = near(np.abs(H.x + .06) - .27, .02) * near(np.abs(G.y) - .20, .02) * near(.1 - H.z, .03)
+    head = head - brow * (.018 + snails(G.y, H.x, .098, .040))
+    e = moved(M, (.36, .52, 4.52), yaw=74, pitch=-14)
+    ear = join(cut(egg(e, (0, 0, 0), (.30, .085, .13)), egg(e, (.05, .055, 0), (.22, .05, .075)), .015), bone(M, (.34, .28, 4.56), (.36, .42, 4.54), .08, .07), .04)
+    horn = chain(M, [(.28, .20, 4.80, .130), (.30, .36, 4.83, .125), (.37, .50, 4.86, .112), (.49, .59, 4.90, .095), (.63, .62, 4.95, .075), (.76, .60, 4.99, .054), (.87, .55, 5.02, .028)], k=.05)
+    body = join(body, head, .05)
+    cheek = np.hypot(H.x - .16, H.z + .02)
+    arc = near(np.abs(cheek - .47) - .052, .012) * near(H.x - .38, .02) * near(H.z - .20, .03)
+    body = body - near(.12 - M.y, .04) * arc * (.014 + snails(np.arctan2(H.z + .02, H.x - .16) * .47, cheek - .418, .104, .040))
+    body = join(body, ear, .03)
+    if horns:
+        body = join(body, horn - .006 * ridges(G.x + M.y, .05), .03)
+    return body
+
+
 def dist(G):
     M = mirror(G)
     trunk = join(egg(G, (-.22, 0, 2.78), (.92, .80, 1.10)), egg(G, (-1.6, 0, 2.74), (1.9, .73, .84)), .28)
@@ -95,36 +131,7 @@ def dist(G):
     m1 = on * (.014 + h)
     h, on, *_ = strip(G.x, z, [(-.92, 3.66), (-.66, 4.06), (-.34, 4.38)][::-1], 4, taper=[1, 3, 4, 4])
     body = body - near(.05 - M.y, .04) * np.maximum(m1, on * (.016 + h))
-    # head
-    H = moved(M, (.50, 0, 4.50), pitch=-47)
-    head = join(egg(H, (0, 0, .0), (.38, .345, .37)), box(H, (.06, 0, .19), (.36, .25, .13), .10), .1)
-    head = join(head, bone(H, (-.02, 0, -.16), (.72, 0, -.10), .30, .17, .92), .1)
-    head = join(head, box(moved(H, (.46, 0, .15), pitch=-5), (0, 0, 0), (.46, .145, .125), .08), .10)
-    head = join(head, egg(H, (.06, .22, -.20), (.27, .13, .24)), .06)
-    muzzle = join(box(H, (.90, 0, .02), (.17, .225, .185), .125), egg(H, (.84, 0, -.17), (.17, .15, .10)), .05)
-    muzzle = join(muzzle, egg(H, (.98, .115, .09), (.10, .10, .085)), .04)
-    head = join(head, muzzle, .07)
-    head = join(head, chain(H, [(-.02, .27, .20, .06), (.16, .325, .245, .075), (.33, .26, .19, .05)], k=.05), .06)
-    head = join(head, chain(H, [(.32, .26, .02, .035), (.52, .20, .05, .03), (.72, .17, .10, .02)], k=.02), .09)
-    head = head - .011 * near(.16 - H.z, .06) * near(np.abs(H.x - .53) - .12, .05) * np.abs(np.cos(np.pi * (H.x + .9 * M.y ** 1.5 - .4) / .075)) ** 2      # folds across the nose
-    head = cut(head, egg(moved(H, (1.055, .125, .075), yaw=-30, pitch=30), (0, 0, 0), (.075, .05, .036)), .015)
-    head = cut(head, box(moved(H, (.98, 0, -.080), pitch=-4), (0, 0, 0), (.17, .5, .005), 0), .010)
-    E = moved(H, (.20, 0, .10), pitch=24)       # a long almond eye with a raised rim
-    head = cut(head, egg(E, (0, .355, 0), (.185, .080, .095)), .03)
-    ball = egg(E, (0, .298, 0), (.150, .080, .080))
-    rim = np.maximum(egg(E, (0, .310, 0), (.190, .084, .104)), -egg(E, (0, .37, 0), (.150, .11, .066)))
-    head = join(np.minimum(head, ball), rim, .010)
-    head = head + .007 * near(np.abs(np.hypot(E.x, E.z) - .044) - .004, .006) * near(.25 - M.y, .05)
-    brow = near(np.abs(H.x + .06) - .27, .02) * near(np.abs(G.y) - .20, .02) * near(.1 - H.z, .03)
-    head = head - brow * (.018 + snails(G.y, H.x, .098, .040))
-    e = moved(M, (.36, .52, 4.52), yaw=74, pitch=-14)
-    ear = join(cut(egg(e, (0, 0, 0), (.30, .085, .13)), egg(e, (.05, .055, 0), (.22, .05, .075)), .015), bone(M, (.34, .28, 4.56), (.36, .42, 4.54), .08, .07), .04)
-    horn = chain(M, [(.28, .20, 4.80, .130), (.30, .36, 4.83, .125), (.37, .50, 4.86, .112), (.49, .59, 4.90, .095), (.63, .62, 4.95, .075), (.76, .60, 4.99, .054), (.87, .55, 5.02, .028)], k=.05)
-    body = join(body, head, .05)
-    cheek = np.hypot(H.x - .16, H.z + .02)
-    arc = near(np.abs(cheek - .47) - .052, .012) * near(H.x - .38, .02) * near(H.z - .20, .03)
-    body = body - near(.12 - M.y, .04) * arc * (.014 + snails(np.arctan2(H.z + .02, H.x - .16) * .47, cheek - .418, .104, .040))
-    body = join(join(body, ear, .03), horn - .006 * ridges(G.x + M.y, .05), .03)
+    body = with_head(body, G, M)
     # tail, lying on the jamb behind the leg
     tail = chain(M, [(-3.42, .50, 3.35, .15), (-3.70, .56, 2.8, .115), (-3.76, .57, 1.9, .105), (-3.74, .57, 1.35, .14), (-3.70, .57, .85, .19), (-3.68, .57, .42, .10)], k=.05)
     tail = tail - near(np.abs(G.z - .92) - .50, .02) * (.010 + snails(np.arctan2(M.y - .57, G.x + 3.72) * .19, G.z, .10, .036))

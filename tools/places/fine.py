@@ -21,7 +21,7 @@ from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bake  # noqa: E402
 
-PAGE, RAYS = 2048, int(os.environ.get('FINE_RAYS', 64))  # rooms lit by small windows need more: 512
+PAGE, RAYS, QUALITY = 2048, 64, (92, 90)  # a place may ask for more in site.json: "spots": { "rays": 512, "quality": [99, 97] }
 Image.MAX_IMAGE_PIXELS = None
 W = {}
 
@@ -194,23 +194,39 @@ def spill(L, ok, turns=6):
     return L
 
 
+def around(L, ok, reach=5):
+    """The mean of the neighbours, each piece of the picture for itself: the piece beside it may belong to another wall in other light."""
+    piece = ndimage.label(ok)[0].astype(np.int32)
+    s, c = L * ok[..., None], ok.astype(np.float32)
+    for axis in (0, 1):
+        s0, c0, s, c = s, c, s.copy(), c.copy()
+        for d in (*range(-reach, 0), *range(1, reach + 1)):
+            k = (np.roll(piece, d, axis) == piece) & ok
+            s += np.roll(s0, d, axis) * k[..., None]
+            c += np.roll(c0, d, axis) * k
+    return s / np.maximum(c, 1)[..., None]
+
+
 def store(folder, phase, L, ok):
     # brightness changes from spot to spot, colour hardly: colour is averaged over a wider patch, or the packing would leave coloured blotches
-    wide = np.stack([ndimage.uniform_filter(L[..., k] * ok, 11) for k in range(3)], -1)
+    wide = around(L, ok)
     grey = np.array([.3, .5, .2], np.float32)
     L = np.where((wide @ grey > 1e-6)[..., None], wide * ((L @ grey) / np.maximum(wide @ grey, 1e-6))[..., None], L)
     L = spill(L, ok)
     img = Image.fromarray(np.round(np.clip(L / bake.SCALE, 0, 1) ** .25 * 255).astype(np.uint8))
     os.makedirs(f'{folder}/small', exist_ok=True)
-    img.save(f'{folder}/fine-{phase}.webp', quality=int(os.environ.get('FINE_QUALITY', 92)), method=4)
-    img.resize((img.width // 2, img.height // 2), Image.BOX).save(f'{folder}/small/fine-{phase}.webp', quality=min(97, int(os.environ.get('FINE_QUALITY', 90))), method=4)
+    img.save(f'{folder}/fine-{phase}.webp', quality=QUALITY[0], method=4)
+    img.resize((img.width // 2, img.height // 2), Image.BOX).save(f'{folder}/small/fine-{phase}.webp', quality=QUALITY[1], method=4)
     print({f: round(os.path.getsize(f'{folder}/{f}fine-{phase}.webp') / 1e6, 2) for f in ('', 'small/')})
 
 
 def main(slug, phase, part=''):
+    global RAYS, QUALITY
     t0 = time.time()
     folder = f'{bake.ROOT}/public/places/{slug}'
     bake.settings(slug)
+    s = bake.SITE['light'].get('spots', {})
+    RAYS, QUALITY = s.get('rays', RAYS), s.get('quality', QUALITY)
     pages, x, y, at, nn = spots(folder, phase)
     print(phase, pages, 'pages', len(x), 'spots', round(time.time() - t0), 's', flush=True)
     if part:  # for trying things out: only spots inside x0,x1,y0,y1

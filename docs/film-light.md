@@ -62,6 +62,14 @@ The gate's hall first came out banded and speckled. Four causes were found and m
 2. The denoiser smeared the black between the pieces into their edges. The gaps are now filled first.
 3. Fluted shafts were cut into thousands of slivers. See `round` above.
 4. Stored light now gets eight times the samples of the job, 512 by default.
+5. (Version 2.1, from the Teotihuacan work.) Dim places stopped too early and came out spotted, so stored light now runs to a finer limit (`noise`, .003 instead of .012).
+   Tested alone on the gate: the dark walls and the shaded side of the columns came out clean, and the whole gate took 1,245 s against 1,205 s for the run without it, both while other work shared the card.
+
+**A setting to use with care: `"unlit": 1e-5` on a group**, also from the Teotihuacan work, where it removed thin dark lines at the joins of parts. It treats places with almost no light as hidden and fills them from their neighbours.
+On the gate it did soften the dark line at an outside corner, but in the dark hall it took truly dim walls for hidden ones and painted patches and bright lines. It is off unless a group asks for it. Use it for bright, outdoor groups only.
+
+Lessons from other places: faces that point inwards come out black in stored light, so check their direction first. A dim photograph of a wall used as paint makes a room too dark; lighten it by one factor (both from the Teotihuacan work).
+A bright slit in a dark room is usually a real gap in the model, with the back of a face behind it. The one over the gate hall's door was.
 
 The hall is still very dark, as it was: the walk must brighten the view indoors, as an eye does.
 
@@ -69,6 +77,8 @@ The hall is still very dark, as it was: the walk must brighten the view indoors,
 
 [statue_surface.py](../tools/places/film/statue_surface.py) stores no light at all, only the stone's colour and its carved detail (a normal picture in object space), so that the walk's own sun can fall on the statue.
 The west bulls are the example. Each takes 46,000 triangles and two 4096 pictures at about 2 mm a pixel, and 3 to 4 minutes on the card. Run it with `--layout` first: it writes only the shape and its layout.
+Anything seen from below, such as a capital on its column, needs `"underside": true` in its copy. `"device": "CPU"` leaves the graphics card to others: about 13 minutes a statue instead of 4.
+[capitals.py](../tools/places/film/capitals.py) holds the double bull, double man-headed bull and double horned lion of Persepolis; [relief.py](../tools/places/film/relief.py) makes low reliefs as height pictures, on the processor alone.
 
 Deep folds such as nostrils and curled horns used to land on top of other parts in the picture, which gave ragged dark patches. `charts` in bake_part.py now lays such faces down apart.
 

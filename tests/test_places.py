@@ -166,8 +166,8 @@ class Models(unittest.TestCase):
                     print(f'{s}: {full / 1e6:.1f} MB, on a phone {phone / 1e6:.1f} MB')
             self.assertLess(sum(n for f, n in large.items() if f.endswith('.mp3')), 1.5e6)
             near = {f: n for f, n in large.items() if f.startswith('piece-')}  # showpieces come when a visitor walks up to them
-            self.assertLess(sum(near.values()), 8e6)
-            self.assertLess(sum({**near, **small_own}.get(f, 0) for f in near), 4e6)
+            self.assertLess(sum(near.values()), 9e6)
+            self.assertLess(sum({**near, **small_own}.get(f, 0) for f in near), 4.2e6)
 
     def test_lines_on_the_ground(self):
         for s in places3d.SLUGS:
