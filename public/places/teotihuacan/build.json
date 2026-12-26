@@ -1,13 +1,13 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/teotihuacan/place.json": "a53570f4e1bd17e4cb06acb25371b5d56a04e4a92f72438e044e360c38bed99a",
+  "public/places/teotihuacan/place.json": "95304db860c7a5e544972d5ca3eadf6bedb7f301632d592669ec32f1ba8b2626",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/teotihuacan/model.mjs": "de838c438d57ee5927cbc6005ed9eea285fcc0e337bf3873bb015728cb57343f",
+  "tools/places/teotihuacan/model.mjs": "781746c531d39d7370ea120657fa78727af6b3c56acd2ceaee244d7ac99f6907",
   "tools/places/teotihuacan/terrain.json": "5ff6e9b474c36094733c87de3c5dddd039085f0f9aadd86b86a9bcce56aec013",
   "public/places/teotihuacan/reliefs.json": "b07eafd0e5b16d8b1a13c5a6727ba3788248b4dde8d449ab296c08c1428e7925",
-  "tools/places/teotihuacan/people.json": "10553e15cb64eb729d79809ad902c3ea4e2f339cec94c241f9b546ddaffd16c4",
+  "tools/places/teotihuacan/people.json": "c52040b1c0b12b2373d4815bc6df354a502b26d2177653350a640fa06d7fcc2c",
   "tools/places/teotihuacan/plan.json": "47861dd51bb1b9860b90d0764bdec3929b2f57191a3e9bc7344c9056daf6f828"
  },
  "phases": {
@@ -43,10 +43,10 @@
    ],
    "triangles": 233512,
    "bytes": 304520,
-   "shape": "3264ebfb9ee690dbef48300ac823731f55d918a124c9f23481427539c64ae53c",
+   "shape": "afbca39549bcf125b493052a18e6fe90f2a2a1d9f1051262cadc279905726b1b",
    "files": {
-    "model-complete.glb": "eddb87f71790002853000a340fc039154f5c142a8354ed2ed39206a5a3ebd4c3",
-    "walk-complete.json": "3762da874b12fc621db33dd557e6f23834946c1e14a4526032f26d41d3e2e8c3"
+    "model-complete.glb": "6e2db2e23b95df560a438f91fbe173034affac002868ad4dd5ff94549b928293",
+    "walk-complete.json": "dfa9c99f49a89e35f74d38af34793774c418dde5dbf823edd44f33a7cbeba5b7"
    }
   },
   "after": {
