@@ -13,8 +13,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import Slide, load_base, ensure_bases, upsert_index, DATA
 from south_asia import apply_south_asia
 from world import apply_world
+import africa_1900
 import around_1910
 import latin_america
+import lost_land
+import second_look
 
 # New years only. Each one is copied from an original basemap year, which this
 # script never writes back. 'slide' is unused; every base is an original file.
@@ -279,7 +282,14 @@ def build():
         slides[year].features = latin_america.lay(year, slides[year].features, of_1840, of_1878)
         slides[year].fc['features'] = slides[year].features
     slides[1910].features = around_1910.repair(1910, slides[1910].features, load_base(1914)['features'])
-    slides[1910].fc['features'] = slides[1910].features
+    slides[1910].features = africa_1900.repair(1910, slides[1910].features, africa_1900.somaliland(load_base(1914)['features']),
+                                               load_base(1920)['features'])
+    for year, slide in slides.items():
+        slide.features = slide.fc['features'] = lost_land.repair(year, slide.features, lambda y: load_base(y)['features'])
+    now = {year: slide.features for year, slide in slides.items()}
+    second_look.mend(now, lambda y: now[y] if y in now else load_base(y)['features'])
+    for year, slide in slides.items():
+        slide.features = slide.fc['features'] = now[year]
     return slides
 
 
@@ -289,7 +299,8 @@ def main():
     slides = build()
     bad = check(slides) + geometry_audit(slides)
     bad += [p for y in latin_america.YEARS for p in latin_america.problems(y, slides[y].features)]
-    bad += around_1910.problems(1910, slides[1910].features)
+    bad += around_1910.problems(1910, slides[1910].features) + africa_1900.problems(1910, slides[1910].features)
+    bad += [p for y in slides for p in lost_land.problems(y, slides[y].features) + second_look.problems(y, slides[y].features)]
     for row in bad:
         print('FAIL', row)
     print('checks', sum(len(v) for v in EXPECT.values()), 'fail', len(bad))
