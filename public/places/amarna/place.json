@@ -754,7 +754,8 @@
     "Who they are, how many, and where they stand.",
     "Faces, heights, skin and bodies. They are nobody's portrait, and the master is not a likeness of Nakht.",
     "The cut of each garment: a loose tunic, a wrapped kilt with a sash, a long dress and a shawl.",
-    "The cropped hair of the servants: our source for hair does not tell men from women.",
+    "Who wears which hair. Our sources do not tell men from women.",
+    "The shaved head, and whether the braids of the master are his own hair or a wig.",
     "What they carry."
    ],
    "sources": [
@@ -765,6 +766,14 @@
     {
      "id": "bos-hair",
      "says": "Hair in the city's South Tombs Cemetery ran from very curly black to straight brown, often in narrow braids of three strands."
+    },
+    {
+     "id": "jarus-hair",
+     "says": "The braids found there were mostly about 1 cm wide and often no longer than 20 cm; the longest hair was about 30 cm. People liked to keep their hair short."
+    },
+    {
+     "id": "dabbs-height",
+     "says": "In the city's North Tombs Cemetery men were 160.8 cm tall on average and women 153.3 cm. Our six people are between 152 and 166 cm."
     }
    ],
    "phases": {
@@ -1465,6 +1474,21 @@
    "opened": "yes",
    "cite": "\"Hairstyles from Akhenaten's Ancient Egyptian City\", Archaeology Magazine, 17 September 2014, on the work of Jolanda Bos",
    "url": "https://www.archaeology.org/news/2523-140917-egypt-armana-hair"
+  },
+  {
+   "id": "jarus-hair",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Owen Jarus, \"Ancient Egyptian wore extensions for stylish locks\", LiveScience at CBS News, 18 September 2014, on the work of Jolanda Bos",
+   "url": "https://www.cbsnews.com/news/ancient-egyptian-wore-extensions-for-stylish-locks"
+  },
+  {
+   "id": "dabbs-height",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Gretchen R. Dabbs, \"Bioarchaeology of the Non-elite North Tombs Cemetery at Amarna\", Bioarchaeology International 3 (3), 2019",
+   "url": "https://doi.org/10.5744/bi.2019.1012",
+   "note": "Only the summary was read, on 25 December 2026."
   },
   {
    "id": "c14-2010",
