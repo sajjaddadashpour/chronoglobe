@@ -40,9 +40,29 @@ set `HUMAN_PACK=<folder>/human.tgz` and `PEOPLE_WORK=<folder>/people-<slug>`.
 | `stripes`, `band`, `trim` | two stripes from the shoulders; width of the hem band; their colour |
 | `arms`, `grip`, `palm`, `carry`, `step`, `nod` | the pose, and what is carried |
 
+Men of the Persian court have more, in `persepolis/people.py`:
+
+| Setting | Meaning |
+|---|---|
+| `groom=dict(tip, wavy, size, bunch, bare)` | hair and beard of separate curls: length of the beard below the chin, a wavy tip or curls to the end, size of a curl (6 to 8 mm), how full the bunch at the nape is, no beard |
+| `grey`, `brow` | share of grey hair; how heavy the eyebrows are |
+| `dress='robe'` or `'tunic'` | the Persian robe with open sleeves, or the Median coat, narrow sleeves and trousers |
+| `hat` | `fluted`, `fillet`, `round` (felt, with a ribbon), `hood` (flaps and three knobs) |
+| `overcoat=(cloth, border, _)`, `gold`, `dagger`, `sword`, `front`, `legband` | overcoat on the shoulders; ear rings and torque; dagger behind the belt; sword at the hip; border down the coat; pattern on the trousers |
+
+`hair.snails()` and `hair.strands()` make single curls and locks on any surface, for beards and hair of other places. The light shape keeps only the
+smooth form under them (`under` in a part); the curls go into the picture.
+
 For other dress: `T.skirt` drapes a gathered skirt or kilt from the waist, `T.poncho` a wide robe, and `mantle` a cloak over the head. For a cut they do not
-know, write a function like `dress.tunic`: flat cloth, seams, pinned points. The solver in `drape.py` does the rest. Wigs, shaved heads and
-topknots are not in `hair.py` yet. Start from `locks` or `combed` and change the hairline, the crown and the length.
+know, write a function like `dress.tunic`: flat cloth, seams, pinned points. The solver in `drape.py` does the rest. Topknots: see `angkor-wat/people.py`, which comes with that place.
+
+Shaved heads and braids are in `hair.py` since the house of Nakht at Amarna; `amarna/people.py` shows how to use them:
+
+- `shaved(q)` gives stubble without height, as `locks` gives hair.
+- `braided(q, low, count, width, first, front, back, fringe, inset, begin)` makes real three-strand braids that leave a middle parting and hang over
+  the ears. A fringe turns them into the look of a wig; a second call with `inset` and `begin` puts a longer layer underneath. It returns the full
+  braids and a light copy. Give the copy to the part as `sheet`, and set `T.LOW['hair']` high enough (4600) that it is not thinned: the bake then
+  puts the picture of every strand on a strip of a few triangles.
 
 ## The viewer
 
@@ -53,6 +73,7 @@ normals along folds, and lets light reach round a head. Places without that alph
 
 - Start the cloth as a tube already laid in folds. Smooth cloth ends as a sack.
 - Let the seams close for about 30 frames before the arms move, or an arm slips out of the sleeve.
+- A narrow sleeve slips off in the solver whatever you do. Make it from the arm itself, a little wider and creased, and cut the coat out at the armhole.
 - Keep hanging hands clear of the skirt, or they lift it.
 - A cloak must start outside the clothes below it, and those must have their faces turned outward.
 - Bake each part only from its own full shape. Otherwise skin takes the colour of the sleeve on it.
