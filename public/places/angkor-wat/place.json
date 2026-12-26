@@ -1,0 +1,1343 @@
+{
+ "_doc": "DRAFT. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Positions along the carved wall are placeholders until photographs are measured; see docs/angkor-wat-plan.md.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "angkor-wat",
+ "name": "Angkor Wat",
+ "site": "Angkor",
+ "qid": "Q43473",
+ "summary": "The gallery of the king's procession at Angkor Wat, and a family home in the temple grounds, about 1150 CE.",
+ "reviewed": "2026-12-25",
+ "frame": {
+  "_doc": "Plan axes in metres: x to plan east, y to plan north, z up from the ground in front of the gallery. The origin is the middle of the temple's outer gallery.",
+  "origin": {
+   "lat": 13.41246,
+   "lng": 103.8668
+  },
+  "plan_north_west_of_true_north_deg": -0.7,
+  "placement": {
+   "label": "debated",
+   "why": "The gallery stands where the OpenStreetMap outline of the temple puts it, good to about a metre. The home is not a real excavated house. It stands in the part of the grounds where the grid of mounds and ponds was mapped, at a spot we chose.",
+   "sources": [
+    "osm",
+    "evans2015"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "procession",
+   "name": "The king's procession",
+   "from": null,
+   "to": null,
+   "year": 1150,
+   "date": "about 1150 CE",
+   "text": "King Suryavarman II has probably died, and his procession is carved on the temple wall. Families live on mounds beside ponds inside the temple grounds.",
+   "start": {
+    "at": [
+     -70,
+     -112
+    ],
+    "look": [
+     -45,
+     -86,
+     5
+    ]
+   },
+   "sources": [
+    "glaize",
+    "dharma298",
+    "castillo2020",
+    "carter2019"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "site": "The temple grounds",
+  "temple": "The whole temple",
+  "gallery": "Gallery of the procession",
+  "home": "A family home"
+ },
+ "elements": [
+  {
+   "id": "ground",
+   "building": "site",
+   "name": "The temple grounds",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Level ground around the temple, laid out in a grid of mounds, ponds and paths.",
+   "assumed": [
+    "The colour of the soil and the grass.",
+    "How the ground between the temple terrace and the homes was kept.",
+    "The course of the smaller paths."
+   ],
+   "sources": [
+    {
+     "id": "evans2015",
+     "says": "Laser survey shows a grid of blocks about 100 m wide inside the temple grounds, mostly with four mounds each and a pond to the north-east of each mound."
+    },
+    {
+     "id": "carter2019",
+     "says": "Dates the making of the mounds and ponds most likely to 1035-1100 and the homes on them to about the 11th to 13th centuries."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "terrace",
+   "building": "site",
+   "name": "Temple terrace",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The wide raised terrace on which the whole temple stands.",
+   "assumed": [
+    "Its height here, the grass on it and the paths across it."
+   ],
+   "sources": [
+    {
+     "id": "evans2015",
+     "says": "Gives the terrace as 340 by 270 m."
+    },
+    {
+     "id": "glaize",
+     "says": "Describes a vast terrace around the temple."
+    },
+    {
+     "id": "osmland",
+     "says": "The mapped edge gives its place and its outline."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "temple",
+   "building": "temple",
+   "name": "The rest of the temple",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Three galleries, one inside the other and each one higher, with five towers in the middle.",
+   "assumed": [
+    "Heights that Glaize does not give: the second level, the corner towers and most of the walls.",
+    "The tops of the towers of the second gallery, which are broken today. We draw them whole.",
+    "The carving. It is left plain here, and every tower ornament is a simple shape of ours.",
+    "That the whole temple was finished by this time. Its building went on for years."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "The middle tower stands 42 m above the upper level and 62 m above the causeway. The upper level is 60 m square, on a high base with twelve steep stairs. The second gallery measures 100 by 115 m (pp. 62-65)."
+    },
+    {
+     "id": "osmland",
+     "says": "The mapped outlines of the galleries, stairs, libraries and towers give their places."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "precinct",
+   "building": "temple",
+   "name": "Entrance road, gates and outer wall",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A long western entrance with three towers, a raised stone road with snake balustrades, two libraries, two pools and the outer wall with its gates.",
+   "assumed": [
+    "The height of the wall and the shape of its top.",
+    "The tops of the three entrance towers, which are broken today.",
+    "Which stones of the road and the libraries stood in 1150. Some parts may be a little later."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "The wall encloses 1,025 by 800 m. The entrance is 235 m long. The road inside is 350 m long, 9.4 m wide and 1.5 m above the ground, with snake balustrades and six stairways on each side (pp. 58-61)."
+    },
+    {
+     "id": "osmland",
+     "says": "The mapped outlines give the place of the wall, the gates, the road, the libraries and the pools."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "moat",
+   "building": "temple",
+   "name": "The moat",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A moat about 190 m wide around the whole temple, with stone steps down to the water.",
+   "assumed": [
+    "The height of the water on this day, and the number of steps."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "The moats are 190 m wide and edged with steps of sandstone. A stone causeway crosses on the west and a plain earth bank on the east (p. 58)."
+    },
+    {
+     "id": "osmland",
+     "says": "The mapped banks give its place."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "homes",
+   "building": "home",
+   "name": "Homes of the neighbours",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The grid of mounds and ponds is measured. Where each house stood, and which ones were lived in at this time, is not known.",
+   "what": "Mounds with wooden houses and ponds, in rows between the paths.",
+   "assumed": [
+    "Every single house, its place and its shape. They repeat the family home of this place.",
+    "How many homes were lived in at the same time. We show about four out of five mounds with a house."
+   ],
+   "sources": [
+    {
+     "id": "evans2015",
+     "says": "Laser survey shows blocks about 100 m wide in all four quarters of the grounds, mostly with four mounds each and a pond to the north-east of each mound."
+    },
+    {
+     "id": "carter2019",
+     "says": "Dates the making of the mounds and ponds most likely to 1035-1100 and the homes on them to about the 11th to 13th centuries."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "land",
+   "building": "site",
+   "name": "The land around the temple",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Rice fields, trees, a few hamlets and the edge of the woods, with the hill of Phnom Bakheng in the north-west.",
+   "assumed": [
+    "Every field, tree and hamlet, and where the woods began.",
+    "The shape of the temple on the hill, which is only hinted at."
+   ],
+   "sources": [
+    {
+     "id": "castillo2020",
+     "says": "Plant remains point to a landscape of woods and open, tended land around the temple. It gives no map of them."
+    },
+    {
+     "id": "dem",
+     "says": "The hills are measured. The plain is drawn level, because the measurements show the treetops of today."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "gallery-walls",
+   "building": "gallery",
+   "name": "The long gallery",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A long sandstone gallery with a solid back wall on the court side and open rows of pillars facing south.",
+   "assumed": [
+    "The size and spacing of the pillars, the width of the side aisle, and the height of the base and the vault. We found no published figures, so we measured two photographs of the same outer gallery, using the 2.45 metre passage as the scale. They are good to about a tenth."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "The outer gallery measures 187 by 215 m. Its vaulted passage is 2.45 m wide, with a plain wall inside, pillars outside, and a side aisle under a half vault on a second row of pillars (p. 62)."
+    },
+    {
+     "id": "osm",
+     "says": "The mapped strip of the south gallery is about 7.5 m wide and runs about 102 m from the corner pavilion to the middle gate."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "gallery-roof",
+   "building": "gallery",
+   "name": "Stone roof",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Sandstone vaults, cut on top with channels that imitate rows of tiles.",
+   "assumed": [
+    "The height of the vault and the shape of the ridge ornaments. Glaize says none was found whole."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "Stone roofs channelled like tiles (p. 62). The finials of the ridges are missing (p. 65)."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "gallery-ceiling",
+   "building": "gallery",
+   "name": "Wooden ceiling with lotus flowers",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Remains of such ceilings were found in the temple. That this gallery had the same pattern is our reading.",
+   "what": "Carved wooden panels with lotus rosettes hid the rough underside of the main vault.",
+   "assumed": [
+    "The pattern, height and colour of the panels."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "Vaults were masked by a panelled wooden ceiling with lotus rosettes, as elsewhere in the temple. Some remnants were found. The half vaults had no ceiling (p. 63)."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "relief",
+   "building": "gallery",
+   "name": "The king's procession",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "One carved panel about 90 m long and 2 m high. From left to right: the king's audience on a mountain with the palace women below, the army and its chiefs on elephants, the king on his elephant, the priests with the sacred fire, and the allied troops at the head.",
+   "assumed": [
+    "The exact place of each group along the wall. The palace women stand at the left end and the officer with the plumed troops near the right end, as on the real wall. The rest of the order is ours.",
+    "How far to the right the king sits in the upper row, and the heights of the two rows there.",
+    "Where a photograph stops below the top of the wall, the leaves above are mirrored from below.",
+    "The depth of the carving. A computer model read the rounding of the figures from the photographs. Nobody scanned the wall for us.",
+    "How dark the ground between the figures is. We gave it more shade, because our depth misses most of the small, deep-cut leaves that cover it."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "Describes the panel of 90 m, its order and its figures (pp. 67-68), and the height of 2 m (p. 66)."
+    },
+    {
+     "id": "dharma298",
+     "says": "Edits the 28 short Old Khmer texts beside the figures."
+    },
+    {
+     "id": "tausch",
+     "says": "Straight-on photographs of the army, its chiefs, the horsemen and the plumed troops. Seven panels are carved from them."
+    },
+    {
+     "id": "eichmann",
+     "says": "The king on his throne under parasols and fans. His panel is carved from it."
+    },
+    {
+     "id": "konsek",
+     "says": "The palace women under the trees at the left end. Their panel is carved from it."
+    },
+    {
+     "id": "iseas",
+     "says": "Shows soldiers above and officials with palace women below at the left end, and the king on Mount Shivapada further along the upper row."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "relief-fill",
+   "building": "gallery",
+   "name": "Stretches without a picture",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The real wall is carved from end to end. We have straight pictures of about 16 metres of it. Here those pictures repeat to fill the rest, so this stretch does not show what is really carved in this spot.",
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "Describes the panel of 90 m, its order and its figures (pp. 67-68), and the height of 2 m (p. 66)."
+    },
+    {
+     "id": "dharma298",
+     "says": "Edits the 28 short Old Khmer texts beside the figures."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   },
+   "assumed": [
+    "Everything in these stretches. They repeat carvings from other parts of the same wall."
+   ]
+  },
+  {
+   "id": "captions",
+   "building": "gallery",
+   "name": "Old Khmer words on the wall",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Short texts cut beside the figures name the king, his chiefs and the allied troops. Seven of the 28 stand here, with their real words.",
+   "sources": [
+    {
+     "id": "dharma298",
+     "says": "Edition and translation of all 28 texts, from rubbings kept by the EFEO."
+    },
+    {
+     "id": "glaize",
+     "says": "Counts 28 small inscriptions beside the chiefs (p. 68)."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   },
+   "assumed": [
+    "The shapes of the letters: a present-day Khmer typeface called Moul, not the hand of the carvers.",
+    "The exact place and size of each text, and which chief has which name, except for the king and the Syam Kuk."
+   ]
+  },
+  {
+   "id": "mound",
+   "building": "home",
+   "name": "The house mound",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A low mound of raised earth that kept a home above the rains.",
+   "assumed": [
+    "Its size and height, and its exact place."
+   ],
+   "sources": [
+    {
+     "id": "stark2015",
+     "says": "Excavated mounds inside the temple grounds, with postholes, flat stones, cooking pots, water jars and part of a stove."
+    },
+    {
+     "id": "castillo2020",
+     "says": "The ground was raised with earth dug from lower places nearby."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "house",
+   "building": "home",
+   "name": "The house",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "Only traces of posts and floors were found. No house plan is known here.",
+   "what": "A wooden house on posts with a thatched roof.",
+   "assumed": [
+    "The plan, the size, the height of the floor, the stairs and the walls."
+   ],
+   "sources": [
+    {
+     "id": "stark2015",
+     "says": "Postholes and surfaces show houses of materials that have rotted away."
+    },
+    {
+     "id": "carter2019",
+     "says": "Houses on posts are presumed, from a Chinese visitor's account and from later houses of the region."
+    },
+    {
+     "id": "zhou",
+     "says": "In 1296 ordinary people could use only thatch, never tiles. He does not mention houses on posts."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "hearth",
+   "building": "home",
+   "name": "The cooking place",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A hearth with clay pots, a water jar and coconut-shell ladles.",
+   "assumed": [
+    "Where it stood by the house, and the shapes of the pots."
+   ],
+   "sources": [
+    {
+     "id": "castillo2020",
+     "says": "One dug hearth held rice, citrus peel, long pepper and crepe ginger."
+    },
+    {
+     "id": "carter2019",
+     "says": "Calls one spot a possible hearth or cooking area, with flat stones."
+    },
+    {
+     "id": "zhou",
+     "says": "In 1296 a stove was three stones in the ground, with one clay pot for rice, another for soup, and coconut-shell ladles."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "pond",
+   "building": "home",
+   "name": "The family pond",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A pond on the north-east side of the mound.",
+   "assumed": [
+    "Its size and depth, its steps, and the lotus in it."
+   ],
+   "sources": [
+    {
+     "id": "evans2015",
+     "says": "Most mounds have a pond right beside them, to the north-east."
+    },
+    {
+     "id": "carter2019",
+     "says": "The hollows worked as ponds and at times fell dry."
+    },
+    {
+     "id": "zhou",
+     "says": "In 1296 every family had a pond, or two or three families shared one. Lotus grew there."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "garden",
+   "building": "home",
+   "name": "The home garden",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The plants were found, but no garden bed has been dug up yet.",
+   "what": "Bananas, palms, citrus, long pepper, crepe ginger and gourds around the house.",
+   "assumed": [
+    "Where each plant stood. The kinds of palm: we show coconut and sugar palm.",
+    "That red-flowered bananas grew by this house.",
+    "The frame for the gourds and the posts for the pepper."
+   ],
+   "sources": [
+    {
+     "id": "castillo2020",
+     "says": "Found remains of these plants inside the Angkor Wat grounds. Reads them as home gardens, but the soil study found no clear sign of gardening. The palm could be coconut, areca or toddy palm."
+    },
+    {
+     "id": "carter2019",
+     "says": "The middle of one mound may have been a garden or a yard."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "trees",
+   "building": "home",
+   "name": "Trees of the temple grounds",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Palms and shade trees between the homes, drawn to give an idea of a lived-in place.",
+   "assumed": [
+    "Every tree: its kind and its place."
+   ],
+   "sources": [
+    {
+     "id": "castillo2020",
+     "says": "Found palm and banana remains inside the Angkor Wat grounds. Where trees stood is not known."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "housework",
+   "building": "home",
+   "name": "Rice, cotton and mats",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The husks and seeds were found. The tools themselves were not.",
+   "what": "A wooden mortar for husking rice, cotton being cleaned, and a cloth on a simple loom tied round the waist.",
+   "assumed": [
+    "The shape of the mortar, the loom and the baskets."
+   ],
+   "sources": [
+    {
+     "id": "castillo2020",
+     "says": "Rice husks show that rice was husked where people lived. Cotton seeds show that raw cotton came here."
+    },
+    {
+     "id": "zhou",
+     "says": "In 1296 rice was pounded in a mortar and cotton was woven on a loom tied round the waist."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "people",
+   "building": "home",
+   "name": "The people",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A family at home, carvers at the wall and visitors in the gallery.",
+   "assumed": [
+    "Who they are, where they stand and what they do, and that carvers were still at work here.",
+    "Their faces, heights, colours, patterns and jewellery.",
+    "The women wear a cloth over the chest and shoulder here, which is our choice. The Chinese visitor describes only a cloth round the waist."
+   ],
+   "sources": [
+    {
+     "id": "zhou",
+     "says": "In 1296 men and women tied their hair in a knot, went barefoot and wore a cloth round the waist, with a larger one over it outdoors."
+    },
+    {
+     "id": "glaize",
+     "says": "The stages of carving are seen on unfinished walls of a later temple, the Bayon: sketch, first cut, volume, finish (p. 91)."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "voice",
+   "building": "gallery",
+   "name": "The Old Khmer voice",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A computer voice reads captions from the wall. The words are real. The sound is an attempt.",
+   "assumed": [
+    "This is a computer voice, not a recording of a person.",
+    "The accent, the stress, the rhythm and the length of the vowels. The voice was trained on Persian recordings, because we found no free Khmer voice.",
+    "That v before a consonant was spoken as b. We infer it from present-day Khmer: the first word on the wall, vraḥ, is now said preah."
+   ],
+   "sources": [
+    {
+     "id": "dharma298",
+     "says": "The words, letter by letter."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "The carving on the rest of the temple",
+   "why": "The rest of the temple stands here at its real size and place, but plain. Only the gallery of the procession is built in detail, and only there can you walk inside.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The gold on the seated king",
+   "why": "Glaize says it was added later.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "Low tables, beds and Chinese silk",
+   "why": "Zhou Daguan calls them recent in 1296, about 150 years after this scene.",
+   "sources": [
+    "zhou"
+   ]
+  },
+  {
+   "name": "Jujube seeds from the dig",
+   "why": "They were found in the soil but turned out to be modern.",
+   "sources": [
+    "castillo2020"
+   ]
+  },
+  {
+   "name": "Paint on the carving",
+   "why": "Paint and gilding are described in another part of the temple. We found no study of colour on this wall, so we show bare stone.",
+   "sources": [
+    "glaize"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "Gallery of the procession",
+   "elements": [
+    "gallery-walls",
+    "gallery-roof",
+    "relief"
+   ],
+   "found": true,
+   "phases": [
+    "procession"
+   ],
+   "outline": [
+    [
+     -93,
+     -88.4
+    ],
+    [
+     8.9,
+     -88.4
+    ],
+    [
+     8.9,
+     -80.9
+    ],
+    [
+     -93,
+     -80.9
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "gallery-ceiling",
+  "house",
+  "hearth",
+  "garden",
+  "housework",
+  "people",
+  "voice",
+  "mound",
+  "pond",
+  "homes",
+  "land",
+  "trees"
+ ],
+ "voices": [
+  {
+   "file": "voice-mountain.mp3",
+   "element": "voice",
+   "at": [
+    -82.8,
+    -82.6
+   ],
+   "reach": 9,
+   "volume": 0.4,
+   "pause": 20,
+   "phases": [
+    "procession"
+   ],
+   "text": "Old Khmer, from the wall beside the king: “His Majesty Paramavishnuloka, while he stays on Mount Shivapada to gather the army.” A computer voice. The words are real, the pronunciation is an attempt."
+  },
+  {
+   "file": "voice-king.mp3",
+   "element": "voice",
+   "at": [
+    -40,
+    -82.6
+   ],
+   "reach": 9,
+   "volume": 0.4,
+   "pause": 18,
+   "phases": [
+    "procession"
+   ],
+   "text": "Old Khmer, from the wall beside the king on his elephant: “His Majesty Paramavishnuloka.” A computer voice. The words are real, the pronunciation is an attempt."
+  },
+  {
+   "file": "voice-syam.mp3",
+   "element": "voice",
+   "at": [
+    1.1,
+    -82.6
+   ],
+   "reach": 9,
+   "volume": 0.4,
+   "pause": 16,
+   "phases": [
+    "procession"
+   ],
+   "text": "Old Khmer, from the wall beside the plumed soldiers: “These are the Syam Kuk.” A computer voice. The words are real, the pronunciation is an attempt."
+  }
+ ],
+ "music": [],
+ "finds": [
+  {
+   "id": "k298-2",
+   "kind": "text",
+   "name": "The king on the mountain",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    -82.8,
+    -82.0,
+    5.0
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "lines": [
+    [
+     "saṁtac vraḥ pāda kamrateṅ Añ paramaviṣṇuloka nā stac nau vnaṁ śivapāda pi pañcuḥ vala",
+     "His Majesty Paramaviṣṇuloka, while he stays on Mount Śivapāda to gather the army.",
+     "okz"
+    ]
+   ],
+   "text": [
+    "This name was given to King Suryavarman II after his death. So the words were probably cut after he died."
+   ],
+   "sources": [
+    {
+     "id": "dharma298",
+     "says": "Text 2 of the 28. The English here is ours, after that edition."
+    }
+   ]
+  },
+  {
+   "id": "k298-17",
+   "kind": "text",
+   "name": "The king on his elephant",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    -40,
+    -82.0,
+    5.2
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "lines": [
+    [
+     "vraḥ pāda kamrateṅ Añ paramaviṣṇuloka",
+     "His Majesty Paramaviṣṇuloka.",
+     "okz"
+    ]
+   ],
+   "text": [
+    "The king is larger than the others and has 15 parasols. The number of parasols shows rank."
+   ],
+   "sources": [
+    {
+     "id": "dharma298",
+     "says": "Text 17."
+    },
+    {
+     "id": "glaize",
+     "says": "Size, crown and 15 parasols (p. 68)."
+    }
+   ]
+  },
+  {
+   "id": "k298-22",
+   "kind": "text",
+   "name": "The sacred fire",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    -18,
+    -82.0,
+    5.2
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "lines": [
+    [
+     "rājahotā",
+     "The royal priest.",
+     "okz"
+    ],
+    [
+     "vraḥ vleṅ",
+     "The sacred fire.",
+     "okz"
+    ]
+   ],
+   "text": [
+    "The priest is carried in a litter behind the ark that holds the fire. Musicians and jesters go before it."
+   ],
+   "sources": [
+    {
+     "id": "dharma298",
+     "says": "Texts 21 and 22."
+    },
+    {
+     "id": "glaize",
+     "says": "The order of this part of the procession (p. 68)."
+    }
+   ]
+  },
+  {
+   "id": "k298-27",
+   "kind": "text",
+   "name": "The Syam Kuk",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    0.5,
+    -82.0,
+    5.6
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "debated",
+   "lines": [
+    [
+     "neḥ syāṁ kuk",
+     "These are the Syam Kuk.",
+     "okz"
+    ]
+   ],
+   "text": [
+    "Who were they? Glaize calls them Siamese allies. The words on the wall say only their name."
+   ],
+   "sources": [
+    {
+     "id": "dharma298",
+     "says": "Texts 27 and 28."
+    },
+    {
+     "id": "glaize",
+     "says": "Calls them Siamese, then allies of the Khmer (p. 68)."
+    }
+   ]
+  }
+ ],
+ "path": {
+  "procession": [
+   {
+    "title": "From the temple grounds",
+    "at": [
+     -70,
+     -112
+    ],
+    "look": [
+     -45,
+     -86,
+     5
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "Angkor Wat was a temple, and also a place where people lived. Around it lay many low mounds with homes on them. We will visit one carved wall first, and then one home. It is a dry afternoon in January, about the year 1150.",
+    "elements": [
+     "ground",
+     "terrace"
+    ],
+    "know": "A laser survey from the air showed the mounds and ponds under the trees, and digging showed that people lived on them. Angkor Wat is still a holy place today."
+   },
+   {
+    "title": "The long gallery",
+    "at": [
+     -89,
+     -83.2
+    ],
+    "look": [
+     -60,
+     -83.0,
+     5
+    ],
+    "via": [
+     [
+      -99,
+      -102
+     ],
+     [
+      -99,
+      -92
+     ],
+     [
+      -99,
+      -83.2
+     ]
+    ],
+    "lens": 1,
+    "text": "This passage is less than two and a half metres wide, so everyone walks close to the carvings. The pillars let in light from the south. Above you hangs a wooden ceiling with golden lotus flowers.",
+    "elements": [
+     "gallery-walls",
+     "gallery-ceiling"
+    ],
+    "know": "The walls, pillars and stone roof still stand. The wooden ceiling is gone. A few remains of it were found, and we rebuilt it from them. Its colours are our guess."
+   },
+   {
+    "title": "A king gathers his army",
+    "at": [
+     -83.4,
+     -83.9
+    ],
+    "look": [
+     -82.9,
+     -82,
+     5.5
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "King Suryavarman the Second sits on a mountain under many parasols. Below him walk the women of the palace. The words beside him say that he stays on Mount Shivapada to gather his army.",
+    "elements": [
+     "relief",
+     "captions"
+    ],
+    "know": "The words use a name that the king received only after his death. So they were probably cut after he died. We carved this wall from photographs of the real one. The depth is our estimate.",
+    "shows": [
+     {
+      "on": "The words use",
+      "find": "k298-2"
+     }
+    ]
+   },
+   {
+    "title": "Count the parasols",
+    "at": [
+     -40,
+     -83.6
+    ],
+    "look": [
+     -40,
+     -82,
+     5
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "The king comes again, now on his war elephant. More parasols mean a higher rank, and the king has fifteen. Beside many of the chiefs, small lines of Old Khmer give their names.",
+    "elements": [
+     "relief",
+     "captions"
+    ],
+    "know": "There are 28 of these short texts on the wall. The words here are the real ones, but the letters come from a modern typeface. Which chief has which name is partly our guess.",
+    "shows": [
+     {
+      "on": "There are 28",
+      "find": "k298-17"
+     }
+    ]
+   },
+   {
+    "title": "The carvers",
+    "at": [
+     -24.6,
+     -83.6
+    ],
+    "look": [
+     -22.8,
+     -82.2,
+     4.6
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "Two carvers are finishing the wall. First they drew the figures on the smooth stone. Then they cut round them, gave them body, and at last cut the jewels and leaves with a fine chisel.",
+    "elements": [
+     "people",
+     "relief-fill"
+    ],
+    "know": "Unfinished walls at another temple, the Bayon, show these steps. That men were still at work on this wall in 1150 is our guess."
+   },
+   {
+    "title": "The sacred fire",
+    "at": [
+     -18,
+     -83.6
+    ],
+    "look": [
+     -18,
+     -82,
+     5
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "On the real wall, priests come next, ringing small bells. The royal priest is carried behind the ark of the sacred fire, and musicians and jesters go before it.",
+    "elements": [
+     "relief-fill",
+     "captions"
+    ],
+    "know": "Two short texts name the royal priest and the sacred fire. We have no straight picture of this part, so what you see on the stone here is repeated from other parts of the wall.",
+    "shows": [
+     {
+      "on": "Two short texts",
+      "find": "k298-22"
+     }
+    ]
+   },
+   {
+    "title": "Who were the Syam Kuk?",
+    "at": [
+     0.9,
+     -83.6
+    ],
+    "look": [
+     1.1,
+     -82,
+     5.1
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "At the head of the army march soldiers with feathers in their hair and skirts shaped like bells. The words call them the Syam Kuk. They came to fight beside the Khmer.",
+    "elements": [
+     "relief",
+     "captions"
+    ],
+    "know": "The name survives on the wall. Many people have read it as Siamese, but who they were is still debated.",
+    "shows": [
+     {
+      "on": "The name survives",
+      "find": "k298-27"
+     }
+    ]
+   },
+   {
+    "title": "A family home",
+    "at": [
+     -62,
+     -166
+    ],
+    "look": [
+     -66,
+     -176,
+     1.3
+    ],
+    "via": [
+     [
+      14,
+      -83.2
+     ],
+     [
+      14,
+      -110
+     ],
+     [
+      15.5,
+      -125
+     ],
+     [
+      15.5,
+      -131
+     ],
+     [
+      10,
+      -148.5
+     ],
+     [
+      -20,
+      -152
+     ],
+     [
+      -44,
+      -166
+     ]
+    ],
+    "lens": 1,
+    "text": "Now a home in the temple grounds. It stands on a mound that keeps it dry in the rains. By the hearth an old man stirs the soup. Three stones, one pot for rice and one for soup are all the kitchen needs.",
+    "elements": [
+     "mound",
+     "house",
+     "hearth",
+     "people"
+    ],
+    "know": "Diggers found mounds like this one, with cooking pots, water jars and holes of posts. A Chinese visitor described such a hearth in 1296. The shape of the house is our best guess."
+   },
+   {
+    "title": "Rice and cotton",
+    "at": [
+     -63.4,
+     -177.4
+    ],
+    "look": [
+     -68,
+     -179.2,
+     0.4
+    ],
+    "via": [
+     [
+      -63.4,
+      -170
+     ]
+    ],
+    "lens": 1,
+    "text": "A woman pounds rice in a wooden mortar to free it from its husk. In the shade under the house another woman weaves. Her loom is tied to a post at one end and round her waist at the other.",
+    "elements": [
+     "housework",
+     "people"
+    ],
+    "know": "Rice husks and cotton seeds were found in the soil of the temple grounds. The mortar and the loom are described by the Chinese visitor. The people and their clothes are our picture."
+   },
+   {
+    "title": "The pond and the garden",
+    "at": [
+     -54,
+     -163
+    ],
+    "look": [
+     -48,
+     -158,
+     0
+    ],
+    "via": [
+     [
+      -63.4,
+      -170
+     ],
+     [
+      -60,
+      -166
+     ]
+    ],
+    "lens": 1,
+    "text": "Most mounds had a pond beside them, to the north-east. Around the house grow bananas, palms, citrus and long pepper. So we know some of what this family may have grown and eaten.",
+    "elements": [
+     "pond",
+     "garden"
+    ],
+    "know": "Tiny remains of these plants were found in the soil. Where each plant stood is not known, and the lotus comes from the Chinese visitor."
+   }
+  ]
+ },
+ "stories": [],
+ "sources": [
+  {
+   "id": "glaize",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Maurice Glaize, The Monuments of the Angkor Group, English translation of the 1944 guide",
+   "url": "https://cdn.angkordatabase.asia/libs/docs/Angkor-guide-glaize.pdf",
+   "note": "By a conservator of Angkor. Main source for the gallery. Its text is described here in our own words, never copied."
+  },
+  {
+   "id": "dharma298",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Kunthea Chhom (ed.), K. 298.1 to K. 298.28, DHARMA database, after George Cœdès 1911",
+   "url": "https://dharmalekha.info/texts/INSCIK00298-2",
+   "note": "Old Khmer texts reused under CC BY-SA 4.0."
+  },
+  {
+   "id": "evans2015",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Damian Evans and Roland Fletcher, The landscape of Angkor Wat redefined, Antiquity 89 (2015), 1402-1419",
+   "url": "https://doi.org/10.15184/aqy.2015.157"
+  },
+  {
+   "id": "stark2015",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Miriam T. Stark and others, Residential patterning at Angkor Wat, Antiquity 89 (2015), 1439-1455",
+   "url": "https://scholarsbank.uoregon.edu/items/6ccb99b1-e970-42fc-bef6-c9cb2c56538d/full"
+  },
+  {
+   "id": "carter2019",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Alison K. Carter and others, Temple occupation and the tempo of collapse at Angkor Wat, Cambodia, PNAS 116 (2019), 12226-12231",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6589680",
+   "note": "The article was read, its supplement was not."
+  },
+  {
+   "id": "castillo2020",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Cristina Cobo Castillo and others, The Khmer did not live by rice alone, Archaeological Research in Asia 24 (2020), 100213",
+   "url": "https://doi.org/10.1016/j.ara.2020.100213"
+  },
+  {
+   "id": "zhou",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Zhou Daguan, A Record of Cambodia (真臘風土記), written after his visit of 1296-1297",
+   "url": "https://zh.wikisource.org/wiki/%E7%9C%9F%E8%87%98%E9%A2%A8%E5%9C%9F%E8%A8%98",
+   "note": "About 150 years later than this scene, and only part of the text survives. Read in the Chinese original through a summary, so wording should be checked against a scholarly translation."
+  },
+  {
+   "id": "osm",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "OpenStreetMap contributors, outline of the outer gallery (relation 1535019)",
+   "url": "https://www.openstreetmap.org/relation/1535019",
+   "note": "Map data under the Open Database License."
+  },
+  {
+   "id": "osmland",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "OpenStreetMap contributors, outlines of the temple, its road, wall, pools and moat, read in December 2026",
+   "url": "https://www.openstreetmap.org/#map=16/13.4125/103.8668",
+   "note": "Map data under the Open Database License. A modern map, so modern buildings were left out."
+  },
+  {
+   "id": "dem",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, tile N13 E103",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "note": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  {
+   "id": "tausch",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Olaf Tausch, photographs of the south gallery, Angkor Wat Dritte Galerie 01, 03, 04, 05, 07, 09 and 10, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_Dritte_Galerie_09.jpg",
+   "note": "CC BY 3.0. Changed: seven carved panels were made from them."
+  },
+  {
+   "id": "eichmann",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Gerd Eichmann, photograph of the king's audience, 2007, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Angkor_Wat-Sued-Galerie-Huldigungszug-18-2007-gje.jpg",
+   "note": "CC BY-SA 4.0. Changed: a carved panel was made from it, and that panel is shared under the same licence."
+  },
+  {
+   "id": "konsek",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Marcin Konsek, photograph of the palace women, 2016, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:2016_Angkor,_Angkor_Wat,_G%C5%82%C3%B3wna_%C5%9Bwi%C4%85tynia,_Zewn%C4%99trzna_galeria,_P%C5%82askorze%C5%BAby_(35).jpg",
+   "note": "CC BY-SA 4.0. Changed: a carved panel was made from it, and that panel is shared under the same licence."
+  },
+  {
+   "id": "iseas",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Darith Ea, photographs of the historical procession, 2014, Archaeology Unit Image Collection, ISEAS - Yusof Ishak Institute, Singapore",
+   "url": "https://sealionplus.iseas.edu.sg/nodes/view/26627",
+   "note": "Used only to check the order of the scenes. Nothing was copied."
+  }
+ ],
+ "roads": [],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "It is a computer voice. The words are ours, from the sources on this page.",
+  "respell": {
+   "1150": "eleven fifty",
+   "1296": "twelve ninety six",
+   "28": "twenty eight"
+  }
+ }
+}
