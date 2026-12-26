@@ -11,6 +11,8 @@ let PERIODS=${JSON.stringify(JSON.parse(fs.readFileSync('public/data/site_period
 ${line('const PWORD=')}
 ${grab('sitePeriod')}
 ${grab('periodsHTML')}
+let P3D=${JSON.stringify(JSON.parse(fs.readFileSync('public/places/index.json')).places)};
+${grab('enter3d')}
 ${grab('siteCard')}
 return (t,y)=>{siteYear=y;siteCard(S.find(s=>s.title===t),{extract:''});return el}`;
 const f=new Function('el','S','fs',src)(el,S,fs);
