@@ -1,0 +1,130 @@
+{
+ "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
+ "terrain": {
+  "zero": 46.5,
+  "rings": [
+   [
+    90,
+    15
+   ],
+   [
+    480,
+    30
+   ],
+   [
+    11000,
+    1.12
+   ]
+  ],
+  "blur": 3,
+  "level": [
+   {
+    "box": [
+     -90,
+     90,
+     -90,
+     90
+    ],
+    "z": 0,
+    "fade": 200
+   }
+  ],
+  "refine": {
+   "x": [
+    2500,
+    8500,
+    250
+   ],
+   "y": [
+    -4000,
+    8000,
+    300
+   ]
+  }
+ },
+ "light": {
+  "why": "Our choice: about half past four on a late August afternoon. The sun stands due west, 22 degrees high, and shines into the West Loggia, which the excavators took for the room that caught the afternoon sun.",
+  "box": [
+   -15.6,
+   15,
+   -17.4,
+   21
+  ],
+  "step": 0.3,
+  "low": -0.4,
+  "high": 7.8,
+  "lamp": 0.5,
+  "sun": [
+   -0.7501,
+   -0.545,
+   0.3746
+  ],
+  "sun_colour": [
+   4.1,
+   3.3,
+   2.35
+  ],
+  "zenith": [
+   0.16,
+   0.31,
+   0.66
+  ],
+  "horizon": [
+   0.84,
+   0.78,
+   0.68
+  ],
+  "ground": [
+   0.42,
+   0.33,
+   0.22
+  ],
+  "fine": 1200,
+  "spots": {
+   "rays": 512,
+   "quality": [
+    100,
+    100
+   ]
+  }
+ },
+ "view": {
+  "shadow": {
+   "at": [
+    3,
+    5
+   ],
+   "r": 62
+  },
+  "air": 1.2,
+  "flame": 0.13,
+  "glow": [
+   0.6,
+   0.42,
+   0.22
+  ],
+  "exposure": 1.12,
+  "adapt": 0.86,
+  "ground": {
+   "worn": [
+    0,
+    0,
+    60,
+    1,
+    0
+   ],
+   "fields": [
+    100000,
+    200000
+   ],
+   "bare": [
+    [
+     -1000000,
+     1000000,
+     -1000000,
+     1000000
+    ]
+   ]
+  }
+ }
+}

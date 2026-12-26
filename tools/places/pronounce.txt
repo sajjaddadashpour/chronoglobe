@@ -1,4 +1,7 @@
+ahkenahten ˌ ɑ k ə n ˈ ɑ t ə n
+ahten ˈ ɑ t ə n
 ahuramazda ə h ˌ ʊ ɹ ə m ˈ æ z d ə
+akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
 animals ˈ æ n ə m ᵊ l z
 apadana ˌ æ p ə d ˈ ɑ n ə
 arabians ə ɹ ˈ A b j ə n z
@@ -10,6 +13,7 @@ bactrians b ˈ æ k t ɹ i ə n z
 basins b ˈ A s ə n z
 baskets b ˈ æ s k ə t s
 bawuksamira b ə w ˌ ʊ k s ə m ˈ ɪ ɹ ə
+bedrooms b ˈ ɛ d ɹ ˌ u m z
 bull's b ˈ ʊ l z
 cappadocians k ˌ æ p ə d ˈ O ʃ ə n z
 carpets k ˈ ɑ ɹ p ə t s
@@ -49,9 +53,12 @@ makes m ˈ A k s
 masons m ˈ A s ᵊ n z
 mau m ˈ W
 mulberries m ˈ ʌ l b ˌ ɛ ɹ i z
+nakht n ˈ ɑ k t
+nakht's n ˈ ɑ k t s
 northwestern n ˌ ɔ ɹ θ w ˈ ɛ s t ə ɹ n
 olives ˈ ɑ l ə v z
 opens ˈ O p ə n z
+opinions ə p ˈ ɪ n j ə n z
 pairi p ˈ ɛ ɹ i
 palaces p ˈ æ l ə s ᵻ z
 palms p ˈ ɑ l m z
@@ -66,6 +73,7 @@ puts p ˈ ʊ t s
 quarries k w ˈ ɔ ɹ i z
 reliefs ɹ ə l ˈ i f s
 repairs ɹ ᵻ p ˈ ɛ ɹ z
+repeats ɹ ᵻ p ˈ i t s
 restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 ruins ɹ ˈ u ˌ ɪ n z
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
@@ -78,6 +86,7 @@ shapur ʃ ɑ p ˈ ʊ ɹ
 sockets s ˈ ɑ k ᵻ t s
 sogdians s ˈ ɑ ɡ d i ə n z
 stallions s t ˈ æ l j ə n z
+storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
 thaiis θ ˈ A ə s
 thirties θ ˈ ɜ ɹ ɾ i z
@@ -87,4 +96,5 @@ tripods t ɹ ˈ I p ˌ ɑ d z
 vettii v ˈ ɛ t i ˌ I
 visitors v ˈ ɪ z ə ɾ ə ɹ z
 waited w ˈ A ɾ ᵻ d
+washed w ˈ ɑ ʃ t
 xerxes z ˈ ɜ ɹ k s i z

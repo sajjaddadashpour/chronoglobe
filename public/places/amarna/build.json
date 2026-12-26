@@ -1,0 +1,85 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/amarna/place.json": "68e0a8a9cd7972fa26c728b4ebb817f3e31c3d6b3a364fa42f508ab63330a421",
+  "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/amarna/model.mjs": "d2604c709f820013f822f10ce67c0f0c025139b27610eaa2eeb86342e1c8be33",
+  "tools/places/amarna/terrain.json": "89400ba2a1378843a8b1422510a5447bd7a4b3c6dd3a474e2c2b5d5577a6c9ab",
+  "public/places/amarna/reliefs.json": "8ed9a7e272d539842951084d1fa86250da5fa1ab0992b6720aa3a5d20bdf4b2e",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/amarna/plan.json": "2f36759392189f2c74bafab0dd27126b1427c136ac3f4e1d7fe8264cbcd228d7"
+ },
+ "phases": {
+  "before": {
+   "elements": [
+    "ground"
+   ],
+   "triangles": 20548,
+   "bytes": 104076,
+   "shape": "2ae84841bc9886596f8c6d1defbf48f4a2625fcb751475f7705c11242ef1eb14",
+   "files": {
+    "model-before.glb": "9821ad9b97fff2715da3ff32b1a0c2035359ab547b87bdc72bb77aa9a77bfe60",
+    "walk-before.json": "929edd4d34086cf22d6b3f7e934eb323067f60b15c3b92c85ba8350f0db8d27f"
+   }
+  },
+  "complete": {
+   "elements": [
+    "bedrooms",
+    "doors",
+    "enclosure",
+    "furniture",
+    "garden",
+    "garden-house",
+    "ground",
+    "hall",
+    "hall-colour",
+    "hall-roof",
+    "inner-room",
+    "loggia-windows",
+    "neighbours",
+    "niches",
+    "north-loggia",
+    "people",
+    "platform",
+    "porch",
+    "shelves",
+    "side-steps",
+    "stairs",
+    "upper",
+    "walls",
+    "well",
+    "west-loggia",
+    "yard"
+   ],
+   "triangles": 180165,
+   "bytes": 675572,
+   "shape": "0b74c4ec7ab1f123fcf25b556b95b4697d6ed87035bf3494a9ed855f59d1b96f",
+   "files": {
+    "model-complete.glb": "bb807e7ad04b881e9cd714bd61de1aafdd1b56800cdfd61643be93e28aaff752",
+    "walk-complete.json": "c5b832475bccaa0912f7625fd5a8e57cf1833a898af2df11c6377be5aee8a1fc"
+   }
+  },
+  "after": {
+   "elements": [
+    "ground",
+    "hall",
+    "inner-room",
+    "north-loggia",
+    "platform",
+    "porch",
+    "side-steps",
+    "stairs",
+    "walls",
+    "west-loggia"
+   ],
+   "triangles": 26716,
+   "bytes": 153276,
+   "shape": "b4ce2e4020e9039f4cde0bc24368d382672f7686971c9d58e885158a3e9f308e",
+   "files": {
+    "model-after.glb": "26f21368003c3a32229c6fbbd00b528fc636fb6ead853fef159ecc100cd9c45a",
+    "walk-after.json": "1fb3203170801fb618f19fe5f0b68ca2a229ddb69becd592e0f090d31ec4a374"
+   }
+  }
+ }
+}
