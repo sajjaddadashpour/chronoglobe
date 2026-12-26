@@ -13,6 +13,7 @@ import os
 import sys
 
 import numpy as np
+from scipy.spatial import ConvexHull, cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in ('..', os.path.join('..', 'persepolis')):
@@ -20,26 +21,34 @@ for p in ('..', os.path.join('..', 'persepolis')):
 import body  # noqa: E402
 if os.environ.get('HUMAN_PACK'):
     body.STORE = os.environ['HUMAN_PACK']
+import hair as H  # noqa: E402
 import people as P0  # noqa: E402  the shared cutting, draping and picture tools, written for Persepolis
-from body import Body, face_image, turn  # noqa: E402
+from body import Body, face_image, frame, turn  # noqa: E402
 from drape import fall  # noqa: E402
-from people import belt, curl, normals, refine, rod, shell, skirt, smooth_noise, step, thick, tris  # noqa: E402
+from people import curl, normals, refine, rod, shell, skirt, smooth_noise, step, thick, tris  # noqa: E402
 
+T = P0  # where look.py finds the tools
 P0.OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'angkor-wat')
 WORK = P0.WORK
-P0.LOW.update(body=3400, hip=800, wrap=1500, skirt=1900, head=2500, hands=1300, knot=420, end=160)
-P0.FINE.update(body=1.0, head=2.3, knot=1.6)
+P0.LOW.update(body=3400, hip=800, chest=760, sash=900, belt=420, skirt=1900, head=2600, hands=1300, knot=520, end=200)
+P0.FINE.update(body=1.0, head=2.4, knot=1.6)
 INNER = 13380  # points of the body itself; the rest are helpers
 
 
 def make_body(who):
-    sex, old = who['sex'], who['age']
-    avg = f'{sex}-young-averagemuscle-averageweight'
-    s = {f'macrodetails/asian-{sex}-young': 1 - old, f'macrodetails/asian-{sex}-old': old, f'macrodetails/universal-{avg}': 1, f'macrodetails/proportions/{avg}-idealproportions': .3, **who.get('face', {})}
-    b = Body(s)
+    b = Body({**frame(who['sex'], who['age'], {'asian': 1}, *who['build'], proportions=.3), **both(who.get('face', {}))})
     b.v *= who['tall'] / b.v[np.unique(b.faces), 2].max()
     b.head = np.array([b.v[b.meta['joints'][k['head']]].mean(0) for k in b.meta['bones']])
     return b
+
+
+def both(face):
+    """'cheek/bones-incr' stands for the left and the right cheek."""
+    out = {}
+    for k, v in face.items():
+        a, n = k.split('/')
+        out.update({f'{a}/{s}-{ {"eyes": "eye", "cheek": "cheek", "ears": "ear"}[a]}-{n}': v for s in 'lr'} if a in ('eyes', 'cheek', 'ears') else {k: v})
+    return out
 
 
 def pose(b0, who, t):
@@ -108,10 +117,226 @@ def soften(v, t, times):
     return v
 
 
+class Torso:
+    """The trunk without its arms and head, in the first pose. Cloth is stretched round it there and then carried into the pose."""
+
+    def __init__(self, B, end):
+        n = len(B.v)
+        rows = np.repeat(np.arange(n), np.diff(B.off))
+        W = np.zeros((n, len(B.names)))
+        np.add.at(W, (rows, B.bone), B.val)
+        limb = np.array([a.startswith(('upperarm', 'lowerarm', 'wrist', 'finger', 'metacarpal', 'neck02', 'neck03', 'head', 'lowerleg', 'foot', 'toe')) for a in B.names])
+        used = np.unique(B.faces[(B.faces < INNER).all(1)])
+        self.at = used[(W[used][:, limb].sum(1) < .35) & (B.v[used, 2] > B.at('neck01')[2] * .5)]
+        self.p, self.W, self.world, self.tree = B.v[self.at], W[self.at] / W[self.at].sum(1, keepdims=True), end.world(), cKDTree(B.v[self.at])
+
+    def round(self, pts, c, a, off):
+        """How far from c, in the directions a, a cloth lies that is drawn tight round these flat points."""
+        q = ConvexHull(pts).equations
+        out = q[:, :2] @ np.stack([np.cos(a), np.sin(a)])
+        far = -(q[:, 2] + q[:, :2] @ c) + off
+        return np.where(out > 1e-6, far[:, None] / np.maximum(out, 1e-6), 9).min(0)
+
+    def carry(self, v):
+        d, i = self.tree.query(v, 10)
+        w = 1 / (d + .004) ** 2
+        w = np.einsum('ij,ijk->ik', w / w.sum(1, keepdims=True), self.W[i])
+        R, t = self.world
+        return np.einsum('ij,jkl,il->ik', w, R, v) + w @ t
+
+
+def even(r, k):
+    """Smooth a closed row or a stack of closed rows."""
+    w = np.exp(-.5 * (np.arange(-3 * k, 3 * k + 1) / k) ** 2)
+    n = r.shape[-1]
+    return np.apply_along_axis(lambda q: np.convolve(np.tile(q, 3), w / w.sum(), 'same')[n:2 * n], -1, r)
+
+
+def tube(rows):
+    """Triangles of a stack of closed rows, the first one lowest."""
+    m, n = rows
+    i = np.arange(n * (m - 1))
+    e = i // n * n + (i + 1) % n
+    return tris(np.stack([i, e, e + n, i + n], 1))
+
+
+def chest_cloth(T, K, who):
+    """A cloth wound three times round the chest, its turns lying one over the other."""
+    n, zs = 420, np.linspace(K * .675, K * .905, 110)
+    a = np.linspace(-np.pi, np.pi, n, endpoint=False)
+    c, r = [], []
+    for z in zs:
+        q = T.p[np.abs(T.p[:, 2] - z) < .012 * K][:, :2]
+        c.append([(q[:, 0].max() + q[:, 0].min()) / 2, 0])
+        r.append(T.round(q, np.array(c[-1]), a, .006))
+    c = np.array(c)
+    c[:, 0] = np.convolve(np.pad(c[:, 0], 8, 'edge'), np.ones(17) / 17, 'valid')
+    r = even(np.array(r), 3)
+    r = np.apply_along_axis(lambda q: np.convolve(np.pad(q, 4, 'edge'), np.ones(9) / 9, 'valid'), 0, r)
+    A, Z = np.meshgrid(a, zs)
+    rng = np.random.default_rng(who['seed'])
+    p1, p2 = rng.uniform(0, 6, 2)
+    turnz = (Z - .012 * np.sin(A + p1) - .006 * np.sin(2 * A + p2) + .010 * A / np.pi) / .052  # the edges of the turns run a little askew
+    lap = turnz - np.floor(turnz)
+    over = .0030 * (1 - lap) ** .7 * step(0, .05, lap) + .0010 * np.exp(-((lap - .07) / .05) ** 2)
+    q = np.stack([np.cos(A) * .15, np.sin(A) * .15, Z], 2).reshape(-1, 3)
+    pull = np.sin(Z * 420 + 2.2 * np.sin(A * 1.5 + p1) + 5 * smooth_noise(q, 7, 3).reshape(A.shape)) * (.35 + .65 * step(-.2, .5, smooth_noise(q, 9, 8).reshape(A.shape)))
+    r = r + over + .0009 * pull
+    r[-1], r[-2] = r[-3] - .012, r[-3] + .0004
+    v = np.stack([c[:, :1] + np.cos(A) * r, np.sin(A) * r, Z + .004 * np.sin(A * 2 + p2) * step(K * .85, K * .9, Z)], 2).reshape(-1, 3)
+    shade = 1 - .16 * np.exp(-(lap / .05) ** 2) + .035 * pull
+    T.p2 = v  # what a cloth over it has to clear
+    return T.carry(v), tube(A.shape), np.array(who['wrap'], float) * shade.reshape(-1, 1)
+
+
+def shoulder_cloth(T, K, who, trim, over):
+    """A long cloth laid in pleats over the left shoulder, drawn across the chest and the back to the right hip."""
+    n, m, half = 460, 90, who.get('wide', .070)
+    a = np.linspace(-np.pi, np.pi, n, endpoint=False)
+    lean = np.arctan2(.33 * K / 1.46, .20)
+    up, along = np.array([0, np.cos(lean), np.sin(lean)]), np.array([0, -np.sin(lean), np.cos(lean)])
+    base = np.array([0, .022, K * .845])
+    p = np.concatenate([T.p, T.p2[::3]]) if hasattr(T, 'p2') else T.p
+    h, u = (p - base) @ along, (p - base) @ up
+    ws = np.linspace(-1, 1, m)
+    r = []
+    for w in ws:
+        k = np.abs(h - w * half) < .014
+        r.append(T.round(np.stack([p[k, 0], u[k]], 1), np.zeros(2), a, .005 + over))
+    r = np.apply_along_axis(lambda q: np.convolve(np.pad(q, 7, 'edge'), np.ones(15) / 15, 'valid'), 0, even(np.array(r), 4))
+    A, S = np.meshgrid(a, ws)
+    rng = np.random.default_rng(who['seed'] + 30)
+    p1, p2 = rng.uniform(0, 6, 2)
+    ph = S * who.get('pleats', 5.5) + .35 * np.sin(A + p1) * (1 - S ** 2) + .16 * np.sin(3 * A + p2)
+    fold = ph - np.floor(ph)
+    pleat = .0062 * (step(0, .16, fold) * (1 - fold) ** .8) + .0012 * np.sin(ph * 2 * np.pi * 3 + 2 * np.sin(2 * A))
+    narrow = 1 - .20 * np.exp(-((A - 1.35) / .5) ** 2) - .10 * np.sin(A * 1.0 + p1) ** 2  # gathered on the shoulder
+    r = r + pleat
+    r[0], r[-1] = r[1] - .045, r[-2] - .045
+    v = base + np.cos(A)[..., None] * r[..., None] * [1, 0, 0] + np.sin(A)[..., None] * r[..., None] * up + (S * half * narrow)[..., None] * along
+    v = v.reshape(-1, 3)
+    v[:, :2] *= (1 - .16 * step(K * .745, K * .705, v[:, 2]))[:, None]
+    edge = (step(.80, .83, np.abs(S)) * step(.97, .95, np.abs(S))).reshape(-1, 1)
+    rgb = np.array(who['sash'], float) * (1 - edge) + trim * edge
+    rgb = rgb * (1 - .30 * np.exp(-(fold / .10) ** 2) + .05 * np.sin(ph * 19)).reshape(-1, 1)
+    t = tube(A.shape)
+    t = t[v[t, 2].max(1) > K * .695]
+    return T.carry(v), t, rgb
+
+
+def girdle(T, z, high, out, rgb, seed):
+    """A cloth folded narrow and bound round the waist."""
+    n, m = 300, 40
+    a = np.linspace(-np.pi, np.pi, n, endpoint=False)
+    q = T.p[np.abs(T.p[:, 2] - z) < .014][:, :2]
+    c = np.array([(q[:, 0].max() + q[:, 0].min()) / 2, 0])
+    r = even(T.round(q, c, a, out)[None], 5)
+    A, S = np.meshgrid(a, np.linspace(-1, 1, m))
+    p = np.random.default_rng(seed).uniform(0, 6)
+    ph = S * 1.7 + .28 * np.sin(2 * A + p) + .12 * np.sin(5 * A)
+    k = ph - np.floor(ph)
+    r = r + .0050 * np.sqrt(np.clip(1 - S ** 2, 0, 1)) + .0030 * np.sqrt(k * (1 - k)) * 2 - .045 * step(.93, 1, np.abs(S))
+    v = np.stack([c[0] + np.cos(A) * r, np.sin(A) * r, z + S * high / 2 + .003 * np.sin(A * 2 + p)], 2).reshape(-1, 3)
+    return T.carry(v), tube(A.shape), np.array(rgb, float) * (.70 + .34 * np.sqrt(np.sqrt(k * (1 - k)) * 2)).reshape(-1, 1)
+
+
+def lap_cloth(P, faces, waist, floor, feet):
+    """A cloth drawn round folded legs, from the waist to the floor: tight over hips and knees, sunk a little between the thighs."""
+    pts = P[np.setdiff1d(np.unique(faces), feet)]
+    pts = np.concatenate([pts[pts[:, 2] < waist[:, 2].mean() + .01], waist])
+    hull = ConvexHull(pts).equations
+    n, m = len(waist), 100
+    low = pts[pts[:, 2] < floor + .16]
+    back, front = low[:, 0].min(), low[:, 0].max()
+    o = np.array([(front + back) / 2 * .6 + waist[:, 0].mean() * .4, 0, floor + .20])
+    a = np.arctan2(waist[:, 1] - waist[:, 1].mean(), waist[:, 0] - waist[:, 0].mean())
+    foot = np.stack([np.cos(a) * .5, np.sin(a) * .42, np.full(n, -.19)], 1)
+    rows = [waist]
+    for j in range(1, m + 1):
+        t = j / m
+        d = (waist - o) * (1 - t) ** 1.3 + foot * t
+        d /= np.linalg.norm(d, axis=1, keepdims=True)
+        den = d @ hull[:, :3].T
+        r = np.where(den > 1e-6, (-(hull[:, 3] + hull[:, :3] @ o) + .014) / np.maximum(den, 1e-6), 9).min(1)
+        rows.append(o + d * np.minimum(r, .62)[:, None])
+    v = np.array(rows)
+    w = np.exp(-.5 * (np.arange(-9, 10) / 3.2) ** 2)
+    w /= w.sum()
+    for k in range(3):  # cloth turns no sharp corners
+        v[..., k] = np.apply_along_axis(lambda q: np.convolve(np.tile(q, 3), w, 'same')[n:2 * n], 1, v[..., k])
+        v[1:, :, k] = np.apply_along_axis(lambda q: np.convolve(np.pad(q, 9, 'edge'), w, 'valid'), 0, v[..., k])[1:]
+    t = np.linspace(0, 1, m + 1)[:, None]
+    x, y = v[..., 0], v[..., 1]
+    lap = step(waist[:, 0].max() - .01, waist[:, 0].max() + .10, x) * step(front + .03, front - .12, x)
+    v[..., 2] -= .050 * np.exp(-(y / .062) ** 2) * lap  # between the thighs
+    out = v - o
+    out /= np.linalg.norm(out, axis=2, keepdims=True)
+    A = a[None] + .10 * np.sin(t * 5 + 2 * a[None])
+    soft = .5 + .5 * np.sin(3 * a[None] + 2 * t + 1)
+    fold = (.0060 * np.sin(17 * A + 1.4 * np.sin(2 * A)) + .0032 * np.sin(31 * A + 2 + 3 * t)) * step(0, .22, t) * (.35 + .65 * soft)
+    fold = fold + .0045 * np.sin(38 * t + 2.4 * np.cos(a[None])) * step(.05, .2, t) * step(.65, .4, t) * (1 - soft)  # short creases across the hips
+    v = v + out * fold[..., None]
+    spread = step(.86, 1, t)[..., None] * .022 * (1 + .8 * np.sin(9 * a[None] + 1))[..., None]
+    v[..., :2] += out[..., :2] * spread  # the hem lies out on the floor
+    v[..., 2] = np.maximum(v[..., 2], floor + .009 + .004 * np.sin(17 * A) ** 2)
+    run = np.concatenate([np.zeros((1, n)), np.cumsum(np.linalg.norm(np.diff(v, axis=0), axis=2), 0)])
+    flat = np.stack([np.broadcast_to(a[None] * .30, run.shape), run], 2).reshape(-1, 2)
+    i = np.arange(n * m)
+    e = i // n * n + (i + 1) % n
+    return v.reshape(-1, 3), np.stack([i, i + n, e + n, e], 1), flat
+
+
+def combed_up(q, at, recede=0., tight=1., seed=1):
+    """Long hair drawn from all sides to a knot at the crown. Returns height above the skin, cover, shade, as in hair.py."""
+    c = (at - H.SKULL) / H.RADII
+    c /= np.linalg.norm(c)
+    d = (q - H.SKULL) / H.RADII
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    b = np.cross(c, [0, 1, 0])
+    b /= np.linalg.norm(b)
+    e = np.cross(c, b)
+    th, ph = np.arccos(np.clip(d @ c, -1, 1)), np.arctan2(d @ e, d @ b)
+    ph = ph + .020 * np.sin(th * 5 + 3 * ph + seed) + .008 * np.sin(th * 11 - 5 * ph)
+    lock = .5 + .5 * np.sin(ph * 23 + 1.6 * np.sin(ph * 5 + seed) + .5 * np.sin(th * 4))
+    strand = .5 + .22 * np.sin(ph * 71 + 2 * np.sin(th * 6)) + .16 * np.sin(ph * 137 + 1.3 + 3 * np.sin(th * 4)) + .12 * np.sin(ph * 263 + th * 9)
+    ragged = q - np.array([0, 0, 1]) * (.0010 * np.sin(ph * 61 + seed) + .0009 * np.sin(ph * 141) + .0006 * np.sin(ph * 263 + 1))[:, None]
+    ragged[:, 2] -= .010 * np.exp(-(q[:, 1] / .022) ** 2) * step(-.09, -.11, q[:, 0])  # the hair on the nape ends in a point
+    edge = np.mean([H.scalp(ragged, recede, nape=-.052, up=u) for u in (-.003, .001, .005, .009, .014, .020, .027)], 0)  # how deep in the hair
+    edge *= 1 - step(-.014, -.030, q[:, 2]) * step(-.100, -.086, q[:, 0])  # the skin round the ear stays bare
+    cover = step(0, .55, edge * (1.25 - .5 * strand) + .10 * (strand - .5) * step(0, .1, edge))  # thin at the hairline, then full
+    high = edge ** 1.3 * (.0046 / tight + .0016 * lock + .0009 * strand)
+    shade = (.62 + .30 * strand + .18 * lock) * (.80 + .20 * edge) * (.82 + .30 * np.exp(-((th - .75) / .30) ** 2))
+    return high, np.clip(cover, 0, 1), shade
+
+
+def coil(at, size, turns, tone, lean, seed):
+    """The knot: the hair twisted to a rope and wound upon itself."""
+    n, m = 420, 34
+    s = np.linspace(0, 1, n)
+    w = s * turns * 2 * np.pi + seed
+    R = size * (.029 * (1 - s) ** .55 + .002)
+    c = np.stack([np.cos(w) * R * 1.04, np.sin(w) * R, size * (.004 + .040 * s ** .8)], 1)
+    d = np.gradient(c, axis=0)
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    e1 = np.cross(d, [0, 0, 1.])
+    e1 /= np.linalg.norm(e1, axis=1, keepdims=True)
+    e2 = np.cross(e1, d)
+    g = np.linspace(0, 2 * np.pi, m, endpoint=False)
+    S, G = np.meshgrid(s, g, indexing='ij')
+    twist = G * 1 + S * turns * 9
+    line = .5 + .27 * np.sin(twist * 5 + .8 * np.sin(S * 40)) + .23 * np.sin(twist * 12 + 1)
+    r = size * .0155 * (.35 + .65 * step(0, .06, S)) * (1 - .45 * S) * (1 + .06 * np.sin(twist * 2)) + .0009 * line
+    v = c[:, None] + e1[:, None] * (np.cos(G) * r)[..., None] + e2[:, None] * (np.sin(G) * r)[..., None]
+    v = v.reshape(-1, 3) @ turn([0, 1, 0], lean).T + at
+    i = np.arange((n - 1) * m)
+    e = i // m * m + (i + 1) % m
+    return v, tris(np.stack([i, i + m, e + m, e], 1)), tone * (.52 + .62 * line).reshape(-1, 1)
+
+
 def head(b, B, P, who):
     """Skin of the head, the hair combed up from the scalp, and the knot it is tied in."""
     f, fuv, v0 = b.faces, b.fuv, B.v
-    k = who['tall'] / 1.7356
+    k, man = who['tall'] / 1.7356, who['sex'] == 'male'
     E = (B.head[B.names.index('eye.L')] + B.head[B.names.index('eye.R')]) / 2
     keep = (v0[f, 2].min(1) > E[2] - .26 * k) & (np.abs(v0[f, 1]).max(1) < .17) & (f < INNER).all(1)
     hv, ht, huv = refine(P, f[keep], b.uv[fuv[keep]], 3)
@@ -119,38 +344,37 @@ def head(b, B, P, who):
     q = (rv - E) / k  # from between the eyes: x forward, z up
     x, y, z = q[:, 0], np.abs(q[:, 1]), q[:, 2]
     N = normals(hv, ht)
-    line = .054 + .008 * np.cos(y * 40) - np.maximum(0, .035 - x) * 1.55
-    back = step(-.045, -.062, x)
-    nape = np.interp(x, [-.13, -.062], [-.062, .004])  # combed up: the neck stays bare
-    hair = step(-.004, .006, z - np.where(x > -.045, np.maximum(line, -.005 + .02 * (x > -.03)), nape)) * (1 - (1 - step(.0, .01, z - line)) * (1 - back))
-    hair *= 1 - np.exp(-(((x + .073) / .030) ** 2 + ((z + .014) / .038) ** 2) ** 3) * step(.056, .064, y)  # not on the ear
-    at = np.array([-.092, 0, .128])  # where the knot sits, high at the back
-    d = q - at
-    round_ = np.arctan2(d[:, 1], d[:, 0])  # strands run towards the knot
-    strand = .5 + .5 * np.sin(round_ * 64 + 3 * smooth_noise(q, 7, 3))
-    fine = smooth_noise(q * [1, 1, .4], 170, 5)
-    hv = hv + N * (hair * (.0050 + .0022 * strand + .0005 * fine))[:, None]
-    arch = .0175 + .0065 * np.sin(np.clip((y - .008) / .046, 0, 1) * np.pi) - .10 * np.maximum(0, y - .036)
-    brow = np.exp(-((z - arch) / .0034) ** 2) * step(.006, .012, y) * step(.056, .046, y) * step(-.02, .0, x)
+    toward = np.array(who.get('knot_at', (-.030, 0, .100)), float)  # from the middle of the skull: high at the back
+    toward /= np.linalg.norm(toward)
+    rim = q[np.argmax((q - H.SKULL) @ toward - 2 * np.linalg.norm(np.cross(q - H.SKULL, toward), axis=1))]
+    at = H.SKULL + toward * ((rim - H.SKULL) @ toward + .001)
+    lean = np.arctan2(toward[0], toward[2])
+    ear = np.exp(-(((x + .073) / .024) ** 2 + ((z + .016) / .032) ** 2) ** 3) * step(.060, .067, y)
+    up, hair, shade = combed_up(q, at, who.get('recede', .010), who.get('tight', 1.), who['seed'])
+    hair, up = hair * (1 - ear), up * (1 - ear)
+    fine = smooth_noise(q * [.4, 1, .4], 150, 5)
+    arch = .0155 + .0065 * np.sin(np.clip((y - .008) / .046, 0, 1) * np.pi) - .10 * np.maximum(0, y - .036)
+    brow = np.exp(-((z - arch) / (.0036 if man else .0026)) ** 2) * step(.007, .013, y) * step(.054, .046, y) * step(-.02, .0, x)
+    tuft = .5 + .5 * np.sin((y * .9 + z * .6) * 1900 + 2 * fine)
+    hv = hv + N * (up * k + brow * .0008 * tuft)[:, None]
     tone = np.array(who['hair'], float)
-    parts = [dict(v=hv, t=ht, uv=huv, img=None, over=(np.maximum(hair, .7 * brow), tone * (.66 + .62 * strand + .10 * fine)[:, None]), name='head')]
-    # the knot: hair wound round itself, flattened a little, with a cord at its foot
-    n, m = 150, 90
-    A, H = np.meshgrid(np.linspace(0, 2 * np.pi, n, endpoint=False), np.linspace(-1.35, 1.5, m), indexing='xy')
+    col = tone * shade[:, None]
+    if man:  # shaven, but a beard still shows as a shadow
+        cheek = -.030 - .034 * step(-.055, .012, x)
+        lips = np.exp(-((z + .0645) / .0100) ** 4 - (y / .0265) ** 4) * step(-.005, .005, x)
+        beard = np.maximum(step(.010, -.012, z - cheek) * step(-.150, -.115, z) * step(-.080, -.060, x), step(-.040, -.046, z) * step(.034, .026, y) * step(-.01, .01, x)) * (1 - lips) * (1 - ear)
+        beard = beard * who.get('stubble', .07) * (.75 + .25 * np.clip(fine, -1, 1))
+        col = np.where((beard > hair)[:, None], tone * 1.25, col)
+        hair = np.maximum(hair, beard)
+    col = np.where((brow > hair)[:, None], tone * .8, col)
+    parts = [dict(v=hv, t=ht, uv=huv, img=None, over=(np.maximum(hair, brow * (.45 + .35 * tuft)), col), name='head', kind=.5)]
     s = who.get('knot', 1.0)
-    wound = .5 + .5 * np.sin(A * 3 + H * 9 + .5 * np.sin(A * 2))
-    r = .040 * s * np.cos(np.clip(H, -1.5, 1.5)) ** .72 * (1 + .10 * wound) + .001
-    v = np.stack([np.cos(A) * r * 1.06, np.sin(A) * r, np.sin(H) * .032 * s + .018 * s], 2).reshape(-1, 3)
-    v = v @ turn([0, 1, 0], -.62).T + at
-    i = np.arange(n * (m - 1))
-    e = i // n * n + (i + 1) % n
-    f2 = tris(np.stack([i, e, e + n, i + n], 1))
-    lines = .5 + .5 * np.sin(A * 3 + H * 9 + 22 * np.sin(A * 1.5 + H * 4.5))
-    parts.append(dict(v=P0.follow_head(b, B, v * k + E), t=f2, rgb=tone * (.55 + .45 * wound + .35 * lines).reshape(-1, 1), name='knot'))
+    v, t, rgb = coil(at, s, who.get('turns', 2.6), tone, lean, who['seed'])
+    parts.append(dict(v=P0.follow_head(b, B, v * k + E), t=t, rgb=rgb, name='knot'))
     if who.get('pin'):  # a pin or a band of gold thread round the foot of the knot
         a = np.linspace(0, 2 * np.pi, 70, endpoint=False)
         ring = [np.stack([np.cos(a) * (.033 * s + o) * 1.06, np.sin(a) * (.033 * s + o), np.full(70, h)], 1) for h, o in ((-.008, .001), (-.007, .006), (.004, .006), (.005, .001))]
-        v = np.concatenate(ring) @ turn([0, 1, 0], -.62).T + at
+        v = np.concatenate(ring) @ turn([0, 1, 0], lean).T + at
         i = np.arange(70 * 3)
         e = i // 70 * 70 + (i + 1) % 70
         parts.append(dict(v=P0.follow_head(b, B, v * k + E), t=tris(np.stack([i, e, e + 70, i + 70], 1)), rgb=np.tile(np.array(who['pin'], float), (280, 1)), name='pin'))
@@ -171,7 +395,43 @@ def turned(profile, at, rgb, ripple=.05):
     return dict(v=v + at, t=tris(f), rgb=np.array(rgb, float) * (1 + ripple * np.sin(v[:, 2] * 260))[:, None] * [1, 1, 1], name='carried')
 
 
+def basket(at):
+    """A plaited basket: flat strips of rattan over and under upright ribs, with a bound rim."""
+    pr = np.array(BASKET)
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(pr, axis=0).T))]
+    n, s = 540, np.linspace(0, d[-1], 170)
+    r, h = np.interp(s, d, pr[:, 0]), np.interp(s, d, pr[:, 1])
+    dr, dh = np.gradient(r, s), np.gradient(h, s)
+    k = np.hypot(dr, dh) + 1e-9
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    A, S = np.meshgrid(a, s)
+    row = S / .0095
+    rib = np.cos(A * 27 + np.pi * np.floor(row))
+    strip = np.sqrt(np.clip(1 - (2 * (row - np.floor(row)) - 1) ** 2, 0, 1))
+    bump = .0024 * rib * strip + .0012 * strip
+    bump = bump * step(0, .03, S)
+    shade = .62 + .30 * strip + .16 * rib * strip + .06 * np.sin(np.floor(row) * 12.9 + A * 2)
+    R = np.maximum(r[:, None] + bump * (dh / k)[:, None], .0005)
+    v = np.stack([np.cos(A) * R, np.sin(A) * R, h[:, None] - bump * (dr / k)[:, None]], 2).reshape(-1, 3)
+    return dict(v=v + at, t=tube(A.shape), rgb=np.array((182, 146, 92), float) * shade.reshape(-1, 1), name='carried')
+
+
 BASKET = [(.001, .004), (.11, .0), (.15, .06), (.168, .12), (.172, .16), (.180, .165), (.172, .172), (.158, .16), (.13, .10), (.001, .10)]
+
+
+def head_of(end, B, P, who):
+    """The head alone, for tools/places/look.py."""
+    parts, E, k = head(end, B, P, who)
+    parts[0]['img'] = np.clip(np.asarray(face_image(who['skin']).convert('RGB')).astype(float) * np.array(who['tan']), 0, 255)
+    return (E, k), parts + [eyes(end, B, who)]
+
+
+def eyes(end, B, who):
+    ev, ef, efu, euv, ref, _ = B.worn('eyes_high-poly')
+    ball = ~((euv[efu][..., 0].mean(1) > .86) & (euv[efu][..., 1].mean(1) < .14))
+    ef, efu = ef[ball], efu[ball]
+    ev = end.follow(ev * who['tall'] / (B.raw[np.unique(B.faces), 1].max() - B.low) / .1, ref)
+    return dict(v=ev, t=tris(ef), uv=np.concatenate([euv[efu][:, [0, 1, 2]], euv[efu][:, [0, 2, 3]]]), img=np.asarray(face_image('eyes_darkbrown.png').convert('RGB')).astype(float), name='eyes', kind=1.)
 
 
 def build(name, who):
@@ -195,6 +455,7 @@ def build(name, who):
 
     # ---------- dress ----------
     zb, trim = K * .70, np.array(who['trim'], float)
+    trunk = Torso(B, end)
     ring = B.v[np.unique(faces[core])]  # the waist as this body has it
     ring = ring[(np.abs(ring[:, 2] - zb) < .035) & (np.abs(ring[:, 1]) < .24)]
     w = (max(ring[:, 0].max() - .008, .008 - ring[:, 0].min()) + .004, ring[:, 1].max() + .004)
@@ -221,68 +482,65 @@ def build(name, who):
         low = refine(B.v, faces[m], B.uv[B.fuv[m]], 2)[0][:, 2]
         on = step(K * .522, K * .527, low)  # below its edge the cloth goes under the skin, which gives a clean line
         hv = hv + (soften(hv, ht, 14) - hv) * (.65 * step(K * .52, K * .55, low))[:, None]
-        crease = np.sin(hv[:, 2] * 120 + 24 * np.abs(hv[:, 1]) + 2.5 * smooth_noise(hv, 6, 2))
-        parts.append(dict(v=hv + normals(hv, ht) * ((.012 + .0024 * crease) * on - .010 * (1 - on))[:, None], t=ht, rgb=img * (.93 + .07 * crease)[:, None], name='hip'))
-        for sd, long, wide in () if kneel else ((1, .36, .075), (-1, .25, .07)):  # its ends, hanging in front and behind
-            u, h = np.meshgrid(np.linspace(-1, 1, 33), np.linspace(0, 1, 44))
-            fold = .011 * np.sin(u * 8 + 1.1 * np.sin(h * 4)) * (.35 + h)
-            reach = np.interp(0 if sd > 0 else np.pi, aa, prof) + .018 + (.016 if sd > 0 else .045) * np.sin(np.minimum(h * 3, 1) * np.pi / 2)
-            flare = 1 + .55 * h ** 2  # wider and forked below, as carved on the wall
+        rest = refine(B.v, faces[m], B.uv[B.fuv[m]], 2)[0]
+        fan = np.arctan2(zb - rest[:, 2] + .015, np.abs(rest[:, 1]) + .012)  # drawn tight from the knot in front, and from the one behind
+        way = np.hypot(zb - rest[:, 2], rest[:, 1])
+        ph = fan * 7.5 + 1.1 * smooth_noise(rest, 5, 2) + 4 * way
+        crease = (np.abs(np.sin(ph)) ** .6 * 1.6 - 1) * step(.02, .06, way) * (.45 + .55 * step(-.3, .5, smooth_noise(rest, 8, 6)))
+        parts.append(dict(v=hv + normals(hv, ht) * ((.011 + .0032 * crease) * on - .010 * (1 - on))[:, None], t=ht, rgb=img * (.90 + .10 * crease)[:, None], name='hip'))
+        ends = () if kneel else ((1, .36, .075), (-1, .25, .07))
+    else:
+        ends = ((1, who['end'], .085),) if 'end' in who else ()
+    if ends:
+        img = np.array(who['cloth'] if who['dress'] == 'hips' else who['sash'], float)
+        for sd, long, wide in ends:  # its ends, hanging in front and behind
+            u, h = np.meshgrid(np.linspace(-1, 1, 97), np.linspace(0, 1, 60))
+            ph = u * 9.5 + .9 * np.sin(h * 3 + sd) + .5 * np.sin(u * 3)
+            fold = (.012 * np.sin(ph) + .003 * np.sin(2 * ph + 1)) * (.45 + .75 * h)
+            reach = np.interp(0 if sd > 0 else np.pi, aa, prof) + (.018 if who['dress'] == 'hips' else .026) + (.016 if sd > 0 else .045) * np.sin(np.minimum(h * 3, 1) * np.pi / 2)
+            flare = .62 + .75 * h ** 1.3  # wider and forked below, as carved on the wall
             v = np.stack([mid_[0] + sd * (reach + fold), u * wide * flare, zb - .012 - h * long - .035 * h ** 3 * np.abs(u)], 2).reshape(-1, 3)
-            i = (np.arange(32) + np.arange(43)[:, None] * 33).ravel()
-            f = np.stack([i, i + 1, i + 34, i + 33], 1)
+            i = (np.arange(96) + np.arange(59)[:, None] * 97).ravel()
+            f = np.stack([i, i + 1, i + 98, i + 97], 1)
             f = f[:, ::-1] if sd > 0 else f
             hh, uu = h.ravel(), u.ravel()
-            rgb = np.where(((hh > .86) & (hh < .94))[:, None], trim, img) * (.95 + .05 * np.sin(uu * 8 + 1.1 * np.sin(hh * 4)))[:, None]
+            rgb = np.where(((hh > .86) & (hh < .94))[:, None], trim, img) * (.92 + .08 * np.sin(ph.ravel()))[:, None]
             parts.append(dict(v=np.concatenate([v, v - [sd * .004, 0, 0]]), t=np.concatenate([tris(f), tris(f[:, ::-1]) + len(v)]), rgb=np.concatenate([rgb, rgb]), name='end'))
+    if who['dress'] == 'hips':
         covered = np.zeros(len(faces), bool)
     else:  # a wide cloth wrapped round the hips, to the knee or the ankle
-        hit, hf, low = [P, P], faces, who['low'] * K
-        if kneel:  # a floor that rises to the folded legs, so that the cloth can spread on it
-            g = np.linspace(-1.1, 1.1, 23)
-            gx, gy = np.meshgrid(g, g)
-            i = (np.arange(22) + np.arange(22)[:, None] * 23).ravel()
-            used = np.unique(faces[core])
-            hit = [np.concatenate([p, np.stack([gx.ravel(), gy.ravel(), np.full(gx.size, p[used, 2].min() - .004)], 1)]) for p in pts]
-            hf = np.concatenate([faces[up.min(1) > K * .33], np.stack([i, i + 1, i + 24, i + 23], 1) + len(P)])
-        v, f, pin, flat = skirt(zb + .015, low, (w[0] + .005, w[1] + .005), who.get('foot', (.165, .195)), who.get('folds', 5), .012, None if kneel else (.30, 30, .8), seed=who['seed'])
-        v = round_waist(v, np.full(len(v), .007), .12)
-        out = cloth('skirt', hit, hf, v, f, pins=pin, frames=150 if kneel else 80, move=90 if kneel else 2, bend=.18, mass=.5, stiff=12, friction=6)
-        t = zb + .015 - low
-        parts.append(dict(kind='cloth', surf=thick(out, f, flat), sheet=thick(out, f, flat, 0), img=woven(who['cloth'], who.get('flower'), who.get('band')), name='skirt', trim=trim, hem=lambda q, t=t: np.maximum(step(t - .075, t - .072, q[..., 1]) * step(t - .022, t - .025, q[..., 1]), step(t - .092, t - .090, q[..., 1]) * step(t - .083, t - .085, q[..., 1]))))
+        limb = np.array([a.startswith(('upperarm', 'lowerarm', 'wrist', 'finger', 'metacarpal', 'neck', 'head')) for a in B.names])
+        arm = np.array([limb[B.bone[B.off[i]:B.off[i + 1]][B.val[B.off[i]:B.off[i + 1]].argmax()]] if i < INNER else True for i in range(len(P))])
+        lower = faces[~arm[faces].any(1)]
+        low = who['low'] * K
+        if kneel:
+            ground = P[np.unique(faces[core]), 2].min()
+            a = np.linspace(-np.pi, np.pi, 320, endpoint=False)
+            q = trunk.p[np.abs(trunk.p[:, 2] - zb) < .014][:, :2]
+            c = np.array([(q[:, 0].max() + q[:, 0].min()) / 2, 0])
+            r = even(trunk.round(q, c, a, .010)[None], 3)[0]
+            waist = trunk.carry(np.stack([c[0] + np.cos(a) * r, np.sin(a) * r, np.full(320, zb + .008)], 1))
+            feet = [i for i in range(INNER) if B.names[B.bone[B.off[i]:B.off[i + 1]][B.val[B.off[i]:B.off[i + 1]].argmax()]].startswith(('foot', 'toe'))]
+            out, f, flat = lap_cloth(P, lower, waist, ground, feet)
+        else:
+            v, f, pin, flat = skirt(zb + .015, low, (w[0] + .005, w[1] + .005), who.get('foot', (.165, .195)), who.get('folds', 5), .012, (.30, 30, .8), seed=who['seed'])
+            v = round_waist(v, np.full(len(v), .007), .12)
+            out = cloth('skirt', [P, P], lower, v, f, pins=pin, frames=80, move=2, bend=.18, mass=.5, stiff=12, friction=6)
+        t = flat[-len(flat) // 40:, 1].mean() if kneel else zb + .015 - low
+        parts.append(dict(kind='cloth', surf=thick(out, f, flat), sheet=thick(out, f, flat, 0), img=woven(who['cloth'], who.get('flower'), who.get('band')), name='skirt', trim=trim, hem=(lambda q: 0 * q[..., 1]) if kneel else lambda q, t=t: np.maximum(step(t - .075, t - .072, q[..., 1]) * step(t - .022, t - .025, q[..., 1]), step(t - .092, t - .090, q[..., 1]) * step(t - .083, t - .085, q[..., 1]))))
         covered = (up.max(1) < zb - .03) & (up.min(1) > (.16 if kneel else low + .06))
         if kneel:
             covered = (up.max(1) < zb - .03) & (up.min(1) > .14)
-    v, t = belt(zb + .003, (.10, .10), .046)
-    v = round_waist(v, (.011 if who['dress'] == 'wrap' else .016) + np.hypot(v[:, 0] - .008, v[:, 1]) - .10)
-    parts.append(dict(v=v, t=t, rgb=trim * (.94 + .06 * np.sin(v[:, 2] * 500))[:, None], name='belt'))
-    if woman or who.get('shoulder'):  # cloth wound over the chest, its end drawn over the left shoulder
-        m = core & (up.min(1) > K * .66) & (up.max(1) < K * 1.03) & (side.max(1) < .215)
-        wv, wt, _ = refine(P, faces[m], B.uv[B.fuv[m]], 2)
-        rv, _, _ = refine(B.v, faces[m], B.uv[B.fuv[m]], 2)
-        x, y, z = rv.T
-        flat_ = soften(wv, wt, 60)
-        chest = step(K * .690, K * .697, z) * step(K * .905, K * .898, z + .02 * np.abs(y)) * step(.166, .158, np.abs(y) + .25 * np.maximum(0, z - K * .84)) if woman else 0 * z
-        a = np.arctan2(.33 * K / 1.46, .22)
-        along = (z - K * .845) * np.cos(a) - (y - .015) * np.sin(a)  # from the right hip up to the left shoulder
-        sash = step(.068, .063, np.abs(along)) * step(K * .690, K * .697, z)
-        crease = np.where(sash > .5, np.sin(along * 330 + 1.5 * smooth_noise(rv, 5, 4)), np.sin(z * 170 + 14 * y + 2.2 * smooth_noise(rv, 5, 2)))
-        on = np.maximum(chest, sash)
-        mix = (.75 * on * step(.19, .15, np.abs(y)))[:, None]
-        base = wv * (1 - mix) + np.maximum(flat_ - wv, -9) * mix + wv * mix
-        N = normals(base, wt)
-        lift = np.maximum(0, ((wv - base) * N).sum(1))  # never inside the body
-        off = np.where(on > .02, lift + .009 * on + .006 * sash + .0017 * crease * on, 0) - .010 * (1 - on)
-        c1, c2 = np.array(who.get('wrap', who['cloth']), float), np.array(who.get('sash', who['cloth']), float)
-        edge = np.exp(-((np.abs(along) - .054) / .005) ** 2) * sash
-        rgb = (c1 * (1 - sash[:, None]) + c2 * sash[:, None]) * (.93 + .07 * crease)[:, None]
-        rgb = rgb * (1 - edge[:, None]) + trim * edge[:, None]
-        wide = (np.abs(along) < .080) & (z > K * .68) | (woman & (z > K * .68) & (z < K * .925) & (np.abs(y) < .178))
-        wt = wt[wide[wt].any(1)]
-        used, wt = np.unique(wt, return_inverse=True)
-        parts.append(dict(v=(base + N * off[:, None])[used], t=wt.reshape(-1, 3), rgb=rgb[used], name='wrap'))
-        if woman:
-            covered |= (up.min(1) > K * .715) & (up.max(1) < K * .865) & (side.max(1) < .150)
+    v, t, rgb = girdle(trunk, zb + .003, .050, .032 if who['dress'] == 'wrap' and kneel else .023 if who['dress'] == 'wrap' else .015, trim, who['seed'])
+    parts.append(dict(v=v, t=t, rgb=rgb, name='belt'))
+    if woman:
+        v, t, rgb = chest_cloth(trunk, K, who)
+        parts.append(dict(v=v, t=t, rgb=rgb, name='chest'))
+    if woman or who.get('shoulder'):
+        v, t, rgb = shoulder_cloth(trunk, K, who, trim, .005 if woman else 0)
+        parts.append(dict(v=v, t=t, rgb=rgb, name='sash'))
+    if woman:
+        covered |= (up.min(1) > K * .715) & (up.max(1) < K * .850) & (side.max(1) < .140)
 
     # ---------- skin ----------
     skin = np.clip(np.asarray(face_image(who['skin']).convert('RGB')).astype(float) * np.array(who['tan']), 0, 255)
@@ -291,18 +549,14 @@ def build(name, who):
     m = core & ~covered & ~((up.min(1) >= ez - .256 * who['tall'] / 1.7356) & (side.max(1) < .168))
     m &= ~((side.min(1) > .305) & (wrist[faces].max(1) < .264))
     bv, bt, buv = refine(P, faces[m], B.uv[B.fuv[m]], 2)
-    parts.append(dict(v=bv, t=bt, uv=buv, img=skin, name='body'))
+    parts.append(dict(v=bv, t=bt, uv=buv, img=skin, name='body', kind=.5))
     m = (side.min(1) > .30) & (wrist[faces].max(1) < .27) & core
     hv, ht, huv = refine(P, faces[m], B.uv[B.fuv[m]], 1)
-    parts.append(dict(v=hv, t=ht, uv=huv, img=skin, name='hands'))
+    parts.append(dict(v=hv, t=ht, uv=huv, img=skin, name='hands', kind=.5))
     top, E, k = head(end, B, P, who)
     top[0]['img'] = skin
     parts += top
-    ev, ef, efu, euv, ref, _ = B.worn('eyes_high-poly')
-    ball = ~((euv[efu][..., 0].mean(1) > .86) & (euv[efu][..., 1].mean(1) < .14))
-    ef, efu = ef[ball], efu[ball]
-    ev = end.follow(ev * who['tall'] / (B.raw[np.unique(faces), 1].max() - B.low) / .1, ref)
-    parts.append(dict(v=ev, t=tris(ef), uv=np.concatenate([euv[efu][:, [0, 1, 2]], euv[efu][:, [0, 2, 3]]]), img=np.asarray(face_image('eyes_darkbrown.png').convert('RGB')).astype(float), name='eyes'))
+    parts.append(eyes(end, B, who))
 
     # ---------- what is carried ----------
     grip = lambda s: (end.at('finger3-2.' + s) + end.at('finger3-3.' + s) + end.at('wrist.' + s) * .6 + end.at('finger2-2.' + s) * .8 + end.at('finger1-3.' + s) * .6) / 4.0
@@ -318,7 +572,7 @@ def build(name, who):
         for (a, ra), (b, rb) in zip(L, L[1:]):
             stick((x, y, a), (x, y, b), ra, rb, (134, 100, 70))
     elif who.get('carry') == 'basket':
-        parts.append(turned(BASKET, mid + [.075, 0, -.055], (178, 146, 96), .10))
+        parts.append(basket(mid + [.075, 0, -.055]))
         rng = np.random.default_rng(3)
         for i in range(9):  # citrus from the garden
             a, r = rng.uniform(0, 6.3), .105 * np.sqrt(rng.uniform())
@@ -374,18 +628,34 @@ TALK = {'L': DOWN['L'], 'R': ((.05, -.10, -.25), (.30, -.16, 1.16))}
 CUP, FLAT, UPR = {'L': (0, 1, .5), 'R': (0, -1, .5)}, {'L': (1, 0, .1), 'R': (1, 0, .1)}, {'L': (0, 0, 1), 'R': (0, 0, 1)}
 BASE = dict(hair=(33, 28, 27), grip={'L': .3, 'R': .3}, palm=FLAT, seed=1, tan=(.70, .55, .44), age=.3, trim=(150, 62, 44))
 SKIN = 'skin_{}_asian_{}.jpg'
-YM, MM, OM, YF, MF = SKIN.format('young', 'male'), SKIN.format('middleage', 'male'), SKIN.format('old', 'male'), SKIN.format('young', 'female'), SKIN.format('middleage', 'female')
+YM, MM, OM, YF, OF = SKIN.format('young', 'male'), SKIN.format('middleage', 'male'), SKIN.format('old', 'male'), SKIN.format('young', 'female'), SKIN.format('old', 'female')
 PEOPLE = {
-    'pounder': dict(BASE, sex='female', skin=YF, tall=1.52, dress='wrap', low=.10, cloth=(112, 58, 52), flower=(196, 158, 104), trim=(206, 176, 120), wrap=(196, 172, 128), sash=(196, 172, 128), arms=POUND, palm=UPR, grip={'L': .8, 'R': .8}, carry='pestle', nod=.18, step=.03, seed=7, tan=(.74, .58, .47), face={'head/head-round': .4}),
-    'weaver': dict(BASE, sex='female', skin=MF, tall=1.50, age=.55, hair=(58, 52, 50), dress='wrap', kneel=True, lean=.10, low=.10, cloth=(62, 78, 92), band=(178, 158, 118), trim=(178, 158, 118), wrap=(222, 212, 188), sash=(150, 74, 56), arms=WEAVE, grip={'L': .35, 'R': .35}, nod=.22, seed=12, tan=(.72, .57, .47), face={'head/head-oval': .4}),
-    'farmer': dict(BASE, sex='male', skin=YM, tall=1.62, dress='hips', cloth=(214, 200, 168), trim=(142, 58, 44), arms=HOLD, palm=CUP, grip={'L': .35, 'R': .35}, carry='basket', step=.05, tan=(.62, .47, .37), face={'nose/nose-scale-vert-incr': .3}),
-    'cook': dict(BASE, sex='male', skin=OM, tall=1.58, age=.85, hair=(128, 122, 116), dress='hips', kneel=True, lean=.13, cloth=(150, 120, 88), trim=(112, 84, 62), arms=STIR, palm={'L': (1, 0, .1), 'R': (.3, .5, .8)}, grip={'L': .25, 'R': .8}, carry='ladle', nod=.22, seed=5, tan=(.62, .50, .41)),
-    'carver': dict(BASE, sex='male', skin=MM, tall=1.61, age=.45, dress='hips', cloth=(176, 160, 132), trim=(96, 78, 66), arms=CARVE, palm=UPR, grip={'L': .85, 'R': .85}, carry='tools', nod=-.02, step=.06, seed=3, tan=(.60, .46, .36), face={'head/head-square': .3}),
-    'carver2': dict(BASE, sex='male', skin=YM, tall=1.60, age=.1, dress='hips', kneel=True, lean=.03, cloth=(128, 66, 50), trim=(206, 178, 126), arms=CARVE2, palm=UPR, grip={'L': .85, 'R': .85}, carry='tools', nod=.03, seed=9, tan=(.64, .49, .39), face={'head/head-oval': .5}),
-    'noble': dict(BASE, sex='male', skin=MM, tall=1.65, age=.4, dress='wrap', low=.24, folds=6, cloth=(134, 46, 44), flower=(214, 172, 94), trim=(212, 170, 92), shoulder=True, sash=(228, 216, 188), arms=TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, rings=(214, 172, 88), pin=(214, 172, 88), bracelets='LR', knot=1.12, turn=.15, seed=4, tan=(.76, .60, .49), face={'nose/nose-scale-vert-incr': .3, 'head/head-oval': .4}),
-    'lady': dict(BASE, sex='female', skin=YF, tall=1.53, dress='wrap', low=.05, folds=6, cloth=(84, 96, 76), flower=(222, 198, 138), trim=(214, 176, 104), wrap=(232, 218, 190), sash=(172, 86, 70), arms=OFFER, palm=UPR, grip={'L': .75, 'R': .75}, carry='lotus', rings=(214, 172, 88), pin=(214, 172, 88), bracelets='LR', knot=1.15, nod=.06, seed=8, tan=(.80, .65, .54), face={'head/head-oval': .6}),
+    # a strong young woman with a round, broad face
+    'pounder': dict(BASE, sex='female', skin=YF, tall=1.52, age=.10, build=(.45, .10), dress='wrap', low=.12, cloth=(112, 58, 52), flower=(196, 158, 104), trim=(206, 176, 120), wrap=(196, 172, 128), sash=(150, 122, 84), arms=POUND, palm=UPR, grip={'L': .8, 'R': .8}, carry='pestle', nod=.18, step=.03, seed=7, tan=(.70, .54, .43), knot=1.0,
+        face={'head/head-round': .7, 'cheek/volume-incr': .4, 'nose/nose-width3-incr': .5, 'mouth/mouth-scale-horiz-incr': .3, 'mouth/mouth-lowerlip-volume-incr': .4}),
+    # her mother, lean and past fifty, hair turning grey
+    'weaver': dict(BASE, sex='female', skin=OF, tall=1.49, age=.70, build=(-.2, -.45), hair=(92, 86, 84), dress='wrap', kneel=True, lean=.10, low=.10, cloth=(62, 78, 92), band=(178, 158, 118), trim=(178, 158, 118), wrap=(216, 204, 178), sash=(150, 74, 56), arms=WEAVE, grip={'L': .35, 'R': .35}, nod=.22, seed=12, tan=(.74, .60, .50), knot=.82, tight=1.25, recede=.016,
+        face={'head/head-oval': .5, 'cheek/bones-incr': .6, 'cheek/volume-decr': .5, 'mouth/mouth-angles-down': .2, 'eyes/bag-incr': .4, 'nose/nose-width2-incr': .3}),
+    # a sinewy young farmer with a long face
+    'farmer': dict(BASE, sex='male', skin=YM, tall=1.64, age=.15, build=(.55, -.45), dress='hips', cloth=(206, 190, 156), trim=(142, 58, 44), arms=HOLD, palm=CUP, grip={'L': .35, 'R': .35}, carry='basket', step=.05, tan=(.60, .45, .35), knot=.95, seed=2,
+        face={'head/head-rectangular': .5, 'chin/chin-prominent-incr': .3, 'nose/nose-width3-incr': .5, 'mouth/mouth-lowerlip-volume-incr': .5, 'mouth/mouth-upperlip-volume-incr': .4, 'eyebrows/eyebrows-trans-down': .3}),
+    # the grandfather, thin, white-haired
+    'cook': dict(BASE, sex='male', skin=OM, tall=1.57, age=.95, build=(-.45, -.55), hair=(176, 170, 162), dress='hips', kneel=True, lean=.13, cloth=(150, 120, 88), trim=(112, 84, 62), arms=STIR, palm={'L': (1, 0, .1), 'R': (.3, .5, .8)}, grip={'L': .25, 'R': .8}, carry='ladle', nod=.22, seed=5, tan=(.64, .52, .43), knot=.70, tight=1.4, recede=.026, stubble=.05,
+        face={'head/head-invertedtriangular': .4, 'head/head-age-incr': .5, 'cheek/volume-decr': .7, 'ears/scale-incr': .5, 'nose/nose-scale-vert-incr': .3, 'eyes/bag-incr': .5}),
+    # the master carver, broad and heavy, about forty-five
+    'carver': dict(BASE, sex='male', skin=MM, tall=1.62, age=.50, build=(.50, .45), hair=(48, 42, 40), dress='hips', cloth=(176, 160, 132), trim=(96, 78, 66), arms=CARVE, palm=UPR, grip={'L': .85, 'R': .85}, carry='tools', nod=-.02, step=.06, seed=3, tan=(.60, .46, .36), knot=.90, recede=.020, stubble=.12,
+        face={'head/head-square': .6, 'head/head-fat-incr': .3, 'nose/nose-width3-incr': .7, 'nose/nose-volume-incr': .3, 'chin/chin-width-incr': .4, 'mouth/mouth-laugh-lines-in': .3, 'neck/neck-scale-horiz-incr': .3}),
+    # his helper, slight and hardly grown
+    'carver2': dict(BASE, sex='male', skin=YM, tall=1.58, age=.0, build=(-.15, -.35), dress='hips', kneel=True, lean=.03, cloth=(128, 66, 50), trim=(206, 178, 126), arms=CARVE2, palm=UPR, grip={'L': .85, 'R': .85}, carry='tools', nod=.03, seed=9, tan=(.66, .51, .41), knot=1.05, stubble=0,
+        face={'head/head-oval': .7, 'nose/nose-curve-concave': .3, 'nose/nose-width2-incr': .4, 'eyes/scale-incr': .25, 'mouth/mouth-cupidsbow-incr': .3}),
+    # a man of rank, well fed
+    'noble': dict(BASE, sex='male', skin=MM, tall=1.66, age=.40, build=(.0, .60), dress='wrap', low=.24, folds=6, cloth=(134, 46, 44), flower=(214, 172, 94), trim=(212, 170, 92), shoulder=True, end=.50, sash=(220, 206, 176), wide=.075, arms=dict(TALK, L=((-.02, .10, -.28), (.06, .30, .90))), palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, rings=(214, 172, 88), pin=(214, 172, 88), bracelets='LR', knot=1.12, turn=.15, seed=4, tan=(.76, .60, .49), stubble=.05,
+        face={'head/head-round': .4, 'head/head-fat-incr': .5, 'neck/neck-double-incr': .4, 'cheek/volume-incr': .4, 'mouth/mouth-scale-horiz-incr': .4, 'mouth/mouth-lowerlip-volume-incr': .5, 'mouth/mouth-angles-up': .25, 'nose/nose-width3-incr': .6}),
+    # a lady of his house, slender
+    'lady': dict(BASE, sex='female', skin=YF, tall=1.55, age=.25, build=(-.25, -.25), dress='wrap', low=.05, folds=6, end=.62, cloth=(84, 96, 76), flower=(222, 198, 138), trim=(214, 176, 104), wrap=(226, 210, 180), sash=(172, 86, 70), arms=OFFER, palm=UPR, grip={'L': .75, 'R': .75}, carry='lotus', rings=(214, 172, 88), pin=(214, 172, 88), bracelets='LR', knot=1.15, nod=.06, seed=8, tan=(.80, .65, .54),
+        face={'head/head-oval': .8, 'cheek/bones-incr': .4, 'eyes/scale-incr': .2, 'mouth/mouth-upperlip-volume-incr': .4, 'mouth/mouth-angles-up': .2, 'chin/chin-width-decr': .3}),
 }
-P0.PEOPLE, P0.build = PEOPLE, build
+P0.PEOPLE, P0.build, P0.pose = PEOPLE, build, pose  # look.py asks the tools for the pose
 
 if __name__ == '__main__':
     P0.main(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
