@@ -280,7 +280,7 @@ void main(){
   N=normalize(N+m.n*uBump);
   #endif
   #ifdef PERSON
-    { vec3 f=texture(tPeopleForm,vT).xyz*2.-1., q=vec3(f.x,f.z,-f.y); q=vec3(q.x*vTurn.x-q.z*vTurn.y,q.y,q.x*vTurn.y+q.z*vTurn.x); if(!gl_FrontFacing) q=-q; if(dot(q,N0)<-.2) q=N0; vec3 weave=m.n*uBump*smoothstep(9.,2.,far); N=normalize(normalize(q)+weave*.5); c=texture(tPeople,vT).rgb*(.92+.16*vR); c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.78); occ=1.; }
+    float skin=0.; { vec4 who=texture(tPeople,vT); skin=smoothstep(.97,.74,who.a); float eye=smoothstep(.60,.45,who.a); rough=mix(mix(rough,.50,skin),.10,eye); vec3 f=texture(tPeopleForm,vT).xyz*2.-1., q=vec3(f.x,f.z,-f.y); q=vec3(q.x*vTurn.x-q.z*vTurn.y,q.y,q.x*vTurn.y+q.z*vTurn.x); if(!gl_FrontFacing) q=-q; q=normalize(mix(N0,q,smoothstep(-.1,.45,dot(q,N0)))); vec3 weave=m.n*uBump*smoothstep(9.,2.,far)*(1.-skin); N=normalize(normalize(q)+weave*.5); c=who.rgb*(.92+.16*vR); c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.78+.06*skin)*(1.+.10*skin); skin*=1.-eye; occ=1.; }
   #elif defined(PICTURE)
     { vec2 dx=dFdx(vT), dy=dFdy(vT); vec4 pic=textureGrad(tPic,vT,dx,dy), f=textureGrad(tPicForm,vT,dx,dy); vec3 px=dFdx(vP), py=dFdy(vP); float det=dx.x*dy.y-dx.y*dy.x; vec3 T=normalize((px*dy.y-py*dx.y)*sign(det)), B=-normalize((py*dx.x-px*dy.x)*sign(det));
       #ifdef CARVED
@@ -347,9 +347,15 @@ void main(){
     #else
       e=mix(e,F2.rgb,.75);
     #endif
+    #ifdef PERSON
+      e=e*.8+fall(vP,-N).rgb*.3; // light from a room's other side reaches round a head
+    #endif
   }
   vec3 dif=c*(1.-uMetal), f0=mix(vec3(.04),c,uMetal), H=normalize(E+uSun); float nh=max(dot(N,H),0.), nv=max(dot(N,E),.02), al=rough*rough, a2=al*al, D=a2/(3.14159*pow(nh*nh*(a2-1.)+1.,2.)), vis=.25/mix(max(ndl,.05)*nv*2.,max(ndl,.05)+nv,al)*2.; vec3 fr=f0+(1.-f0)*pow(1.-max(dot(H,E),0.),5.);
   vec3 col=uSunCol*max(ndl,0.)*sh*(dif+min(fr*D*vis*3.14159*.25,vec3(6.)));
+  #ifdef PERSON
+    col+=uSunCol*sh*dif*skin*(clamp((ndl+vec3(.32,.12,.06))/vec3(1.32,1.12,1.06),0.,1.)-max(ndl,0.)); col+=dif*e*skin*vec3(.07,.02,.01); // light goes a little way into skin and comes out red
+  #endif
   col+=dif*e*occ; vec3 R=reflect(-E,N); vec3 rs=mix(skyBase(normalize(vec3(R.x,abs(R.y)*.9+.05,R.z))),e*1.1,clamp(1.-F.a*1.2+rough*.55,0.,1.)); if(R.y<0.) rs=mix(rs,e*.6,clamp(-R.y*3.,0.,1.)); if(uMetal>.5){ float az=atan(R.z,R.x)+vP.x*.07+vP.z*.05, wide=.62*exp(-pow(sin((az-.9)*.5)/.34,2.)-pow((R.y-.25)/.42,2.))+.34*exp(-pow(sin((az+1.5)*.5)/.22,2.)-pow((R.y-.15)/.5,2.)), k=clamp(wide+.42*smoothstep(.1,.95,R.y)+.22*smoothstep(-.1,-.7,R.y)+.10*vnoise(vec2(az*1.7,R.y*2.)),0.,1.); vec3 room=e*(.12+3.4*k*k); rs=mix(rs,room,clamp(1.-F.a*1.6,0.,1.)); if(R.y<0.) rs*=mix(vec3(1.),vec3(.75,.55,.38),clamp(-R.y*2.,0.,1.)); } vec3 fe=f0+(max(vec3(1.-rough),f0)-f0)*pow(1.-nv,5.); col+=rs*fe*occ*(1.-.55*rough)*(1.+uMetal*.9);
   #ifdef LEAF
     col+=c*uSunCol*sh*pow(max(dot(-E,uSun),0.),3.)*.5;

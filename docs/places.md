@@ -223,6 +223,30 @@ colonnade, and every statuette, post and trough round the garden, about 78 CE.
 - Look at every scroll and leaf against the light: a shape built inside out comes out black, because the light is taken from its back.
 - Compute it again after any change of the house near the corner, of the sun, or of the shapes.
 
+### People who may be seen from close by
+
+The first people looked wrong before anyone could say why. Rendered alone, from three sides, the faults were plain: hair like a
+striped cap with a ring round it, a neck hole with a torn edge, a jacket and a skirt instead of one garment, a belt that stood
+off the body like a hoop, bare feet, and skin lit like cloth. What replaced them, in the order of what it gained:
+
+- **One cloth from shoulder to hem** (`dress.tunic`). It is woven flat, longer than the wearer and gathered by a cord, and it starts
+  as a tube already laid in uneven folds below the arms. A cloth that starts smooth ends as a sack. Let the seams close for about
+  30 frames before the arms come down (`wait` in `drape.fall`), or an arm slips out of its sleeve. `folds`, `half` (width) and
+  `blouse` (cloth above the girdle) change the character. Keep hanging hands clear of the skirt, or they lift it.
+- **Hair by locks** (`hair.py`). `locks` lays tapering strips from the crown outwards, each with its own bend, length and shade. Their
+  tips make the hairline, and `trim` and `nape` say where the scissors stopped. `combed` draws long hair back to a knot, and
+  `curls` adds the raised front of the Flavian ladies. For another people, change the crown, the length and the trim before writing anything new.
+- **A girdle that follows the cloth** (`dress.girdle`): its size is read from the draped cloth at that height.
+- **Sandals** (`dress.sandals`): straps raised out of the foot itself, about 3 mm.
+- **A cloak that lies on the clothes, not in them** (`dress.around`): its points start outside everything worn below. The cloth below must
+  have its faces turned outward, because the solver pushes to that side only.
+- **Skin.** `people.py` bakes how much of the picture is skin or eye into the alpha of `people-colour.webp`, when a part has `kind`. The viewer
+  gives skin a soft sheen and a warm edge between light and shade, and eyes a glint. Pictures without alpha look as before.
+
+A part switches these on with `crop=True` and `tunic={}`; Persepolis and Ugarit keep their figures until somebody rebuilds them.
+Making one person takes 2 to 4 minutes on four cores. Run two at a time: a head in full detail needs about 2 GB of memory.
+Ask what dress meant before decorating it: two narrow purple stripes marked a knight, so here only the visitor has them.
+
 ### The spoken guide, people at work and moving water
 
 - **Guide.** Give every stop of `path` a `text` and a `know` (one or two sentences on how we know it). Then add
@@ -250,11 +274,11 @@ nearly every room, height, painting and statue, and the house still stands. Use 
 | Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 20 sources, 102 written assumptions |
 | Is it the right size? | rooms within half a metre of the best plan | rooms are read from the city map and set square, which moves a wall by up to half a metre |
 | How much is known, not guessed? | say it in numbers | 24 of 40 parts survive or were dug out, 4 are reconstructed, 1 is argued over, 11 are illustration |
-| Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the rooms with the real walls and the garden court stand beside it; people close by do not |
+| Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the rooms with the real walls and the garden court stand beside it; people come close, but their clothes do not move |
 | Is there life? | people, plants, water, sound, a language | all five; the Latin is a computer voice |
 | Can one touch the real thing? | two or more museum pieces, and one text in the original | three pieces, two texts |
 | Can a child follow it? | a guided path of ten stops or fewer for the main date, in short sentences, read aloud slowly | ten stops, each about 20 seconds |
-| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 18.9 MB, on a phone 8.0 MB |
+| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 18.9 MB, on a phone 7.8 MB |
 | Does it run well on a phone? | 30 pictures a second on a real phone | **not measured yet** |
 | Has someone who knows looked at it? | one specialist per place | **not yet** |
 
@@ -266,7 +290,7 @@ area, the garden court of the Vettii, and answered it part by part.
 | Plan, columns, basins, tables, statue places | ready | each piece now stands where Mau's list puts it (1896, pp. 36 to 41) |
 | Water | ready | thin threads from pipes of known width; the height of the jets is ours |
 | Planting | good, labelled as imagined | shoots with single, veined leaves, drawn by rule; nobody knows which plants stood in which bed |
-| People | good at a few metres, not close by | faces and hands are simple, and clothes do not swing. The lady's cloak and the maid's knot of hair replaced two hoods |
+| People | good at arm's length, still not portraits | hair, clothes and sandals were remade; clothes do not swing in walking, and all men share one body |
 | Spoken guide | ready after one person has listened to it | checked by machine only |
 | Walls of the colonnade | ready after a specialist has looked | photographs of the real panels; one design repeats, and the plants below are ours |
 | The west bay, with the two boys, a trough and two columns | ready after a specialist has looked | finely shaped, with film light; posts, troughs and the pose of the boys follow a photograph of about 1896. The real boys are nude; ours wear a tunic |

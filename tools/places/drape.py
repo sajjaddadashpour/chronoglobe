@@ -29,9 +29,9 @@ def points(o):
     return v.reshape(-1, 3)
 
 
-def fall(body_steps, body_faces, v, f, sew=(), pins=None, frames=150, move=60, mass=.35, stiff=12, bend=.6, gap=.006, selfgap=.004, pull=18, quality=7, friction=12, log=None):
+def fall(body_steps, body_faces, v, f, sew=(), pins=None, frames=150, move=60, mass=.35, stiff=12, bend=.6, gap=.006, selfgap=.004, pull=18, quality=7, friction=12, wait=8, log=None):
     """Drop a garment on a body. body_steps: the body's points from the first pose to the last; the body moves through
-    them during `move` frames. pins: points held in place (moving with nothing). Returns the garment's points."""
+    them during `move` frames. pins: points held in place (moving with nothing). `wait` frames pass before, for the seams to close. Returns the garment's points."""
     wipe()
     sc = bpy.context.scene
     b = thing('body', body_steps[0], body_faces)
@@ -43,7 +43,7 @@ def fall(body_steps, body_faces, v, f, sew=(), pins=None, frames=150, move=60, m
         for q, val in ((i - 1, 0), (i, 1), (i + 1, 0)):
             if q <= n:
                 k.value = val
-                k.keyframe_insert('value', frame=8 + move * q / n)
+                k.keyframe_insert('value', frame=wait + move * q / n)
         a = b.data.shape_keys.animation_data.action
     for layer in a.layers:
         for strip in layer.strips:

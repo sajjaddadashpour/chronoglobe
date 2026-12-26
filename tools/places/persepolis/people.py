@@ -10,6 +10,7 @@ a hole for the head, open sleeves and a belt, which is how it is usually explain
 """
 import os
 import sys
+import time
 
 import bpy
 import numpy as np
@@ -558,7 +559,7 @@ def hull(p):
 
 
 # ---------- from the full figure to a light one with its picture ----------
-LOW = {'top': 2300, 'skirt': 1700, 'legs': 1000, 'head': 2600, 'hands': 1300, 'cap': 500, 'eyes': 120}
+LOW = {'tunic': 4400, 'girdle': 420, 'top': 2300, 'skirt': 1700, 'legs': 1000, 'head': 2600, 'hands': 1300, 'cap': 500, 'eyes': 120}
 FINE = {'head': 2.3, 'eyes': 2.0, 'hands': 1.35, 'cap': 1.4}  # more picture where people look
 
 
@@ -597,6 +598,13 @@ def material(name, part, emit=False):
     else:
         c = points_colour('over').outputs[0]
     nt.links.new(c, b.inputs['Base Color'])
+    if isinstance(part.get('kind'), float):  # skin .5, eyes 1: baked as light of its own, so that the viewer can tell them from cloth
+        g = nt.nodes.new('ShaderNodeMath')
+        g.operation = 'MULTIPLY_ADD'
+        g.inputs[1].default_value, g.inputs[2].default_value = -part['kind'], part['kind']
+        nt.links.new(points_colour('over').outputs[1], g.inputs[0]) if part.get('rgbmix') else setattr(g.inputs[0], 'default_value', 0)
+        nt.links.new(g.outputs[0], b.inputs['Emission Color'])
+        b.inputs['Emission Strength'].default_value = 1
     return m
 
 
@@ -649,6 +657,12 @@ def light(name, parts):
         me = bpy.data.meshes.new_from_object(q.evaluated_get(dg))
         q.modifiers.clear()
         q.data = me
+        if p.get('cut'):  # laid apart in the picture, so that long cloths fill it better
+            uv = np.empty(len(me.loops) * 2)
+            me.uv_layers.active.data.foreach_get('uv', uv)
+            uv = uv.reshape(-1, 3, 2)
+            uv[..., 1] += p['cut'](uv)[:, None]
+            me.uv_layers.active.data.foreach_set('uv', uv.ravel())
         q['fine'] = FINE.get(p.get('name'), 1.0)
         lows.append(q)
     for q in lows:  # unwrap each part, then pack all with the wanted sizes
@@ -673,41 +687,47 @@ def light(name, parts):
         A2 = np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]).sum()
         uv = uv * np.sqrt(A3 / max(A2, 1e-12)) * q['fine'] * .2
         me.uv_layers.active.data.foreach_set('uv', uv.ravel())
-    bpy.ops.object.select_all(action='DESELECT')
-    for q in lows:
-        q.select_set(True)
-    bpy.context.view_layer.objects.active = lows[0]
-    bpy.ops.object.join()
-    lo = bpy.context.view_layer.objects.active
+    def only(*o):
+        bpy.ops.object.select_all(action='DESELECT')
+        for q in o:
+            q.select_set(True)
+        bpy.context.view_layer.objects.active = o[-1]
+    only(*lows)
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.select_all(action='SELECT')
     bpy.ops.uv.pack_islands(margin=.0022, margin_method='FRACTION', rotate=True, scale=True, shape_method='CONCAVE')
     bpy.ops.object.mode_set(mode='OBJECT')
-    lo.data.shade_smooth()
     m = bpy.data.materials.new('bake')
     m.use_nodes = True
     node = m.node_tree.nodes.new('ShaderNodeTexImage')
-    lo.data.materials.append(m)
     m.node_tree.nodes.active = node
-    shots = {}
-    for kind, spp in (('NORMAL', 4), ('DIFFUSE', 4), ('AO', 48)):
+    for q in lows:
+        q.data.shade_smooth()
+        q.data.materials.append(m)
+        q.visible_diffuse = q.visible_glossy = q.visible_shadow = q.visible_transmission = False
+    shots, began = {}, time.time()
+
+    def bake(kind, spp, pairs, **kw):
         im = bpy.data.images.new(kind, PX, PX, float_buffer=True, is_data=True)
         node.image = im
         sc.cycles.samples = spp
-        bpy.ops.object.select_all(action='DESELECT')
-        for o in fulls:
-            o.select_set(True)
-        lo.select_set(True)
-        bpy.context.view_layer.objects.active = lo
-        kw = dict(normal_space='OBJECT') if kind == 'NORMAL' else dict(pass_filter={'COLOR'}) if kind == 'DIFFUSE' else {}
-        lo.hide_render = kind == 'AO'
-        lo.hide_render = False
-        lo.visible_diffuse = lo.visible_glossy = lo.visible_shadow = lo.visible_transmission = False
-        bpy.ops.object.bake(type=kind, use_selected_to_active=True, cage_extrusion=.010, max_ray_distance=.03, margin=6, use_clear=True, **kw)
+        for i, pair in enumerate(pairs):
+            for o in fulls:
+                o.hide_render = o not in pair
+            only(*pair)
+            bpy.ops.object.bake(type=kind, use_selected_to_active=True, cage_extrusion=.010, max_ray_distance=.03, margin=0, use_clear=i == 0, **kw)
         a = np.empty(PX * PX * 4, np.float32)
         im.pixels.foreach_get(a)
         shots[kind] = a.reshape(PX, PX, 4)[::-1, :, :3].copy()
+        print(name, kind, round(time.time() - began), 's', flush=True)
+    # colour and direction: each part from its own full shape, or skin takes the colour of the sleeve that lies on it
+    for kind, spp, kw in (('NORMAL', 4, dict(normal_space='OBJECT')), ('DIFFUSE', 4, dict(pass_filter={'COLOR'})), ('EMIT', 2, {})):
+        bake(kind, spp, [(o, q) for o, q in zip(fulls, lows)], **kw)
+    only(*lows)
+    bpy.ops.object.join()
+    lo = bpy.context.view_layer.objects.active
+    bake('AO', 48, [(*fulls, lo)])  # shade: everyone's parts darken each other
     # the shape itself
     me = lo.data
     me.calc_loop_triangles()
@@ -771,6 +791,7 @@ def main(names):
     rows = -(-n // cols)
     colour, form, shapes = np.zeros((rows * PX, cols * PX, 3), np.float32), np.zeros((rows * PX, cols * PX, 3), np.float32), {}
     colour[:], form[:] = .05, .5
+    kind = np.zeros((rows * PX, cols * PX), np.float32)
     for i, name in enumerate(PEOPLE):
         z = np.load(os.path.join(WORK, name + '.npz'))
         r, c = divmod(i, cols)
@@ -778,13 +799,18 @@ def main(names):
         ao, drawn = np.clip(z['AO'][..., :1], 0, 1), z['NORMAL'].sum(2) > 0
         colour[at] = fill(np.clip(z['DIFFUSE'], 0, 1) * (.35 + .65 * ao), drawn)  # hollows of the folds keep some of their shade
         form[at] = fill(z['NORMAL'], drawn)
+        kind[at] = fill(z['EMIT'][..., :1], drawn)[..., 0] if 'EMIT' in z else 0
         for tag in ('', '_far'):
             q = {k: z[f'{name}{tag}|{k}'] for k in ('v', 'uv', 'f', 'n')}
             u = q['uv'] / 65535
             q['uv'] = np.stack([(np.clip(u[:, 0], 0, 1) + c) / cols, (1 - np.clip(u[:, 1], 0, 1) + r) / rows], 1)
             shapes[name + tag] = q
-    Image.fromarray((np.clip(colour, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'people-colour.webp'), quality=84, method=6)
-    Image.fromarray((np.clip(form, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'people-form.webp'), quality=76, method=6)
+    rgb = (np.clip(colour, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8)
+    if kind.any():  # how much of the picture is skin (alpha 180) or eye (alpha 105)
+        soft = np.asarray(Image.fromarray((np.clip(kind, 0, 1) * 255).astype(np.uint8)).resize((cols * PX // 4, rows * PX // 4), Image.BOX).resize((cols * PX, rows * PX), Image.BILINEAR)).astype(float) / 255
+        rgb = np.dstack([rgb, (255 - 150 * soft + .5).astype(np.uint8)])
+    Image.fromarray(rgb).save(os.path.join(OUT, 'people-colour.webp'), quality=90, alpha_quality=40, exact=True, method=6)
+    Image.fromarray((np.clip(form, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'people-form.webp'), quality=87, method=6)
     write(os.path.join(OUT, 'people.glb'), shapes, 'Chronoglobe, CC BY-SA 4.0; bodies from the MakeHuman base mesh, CC0')
 
 
