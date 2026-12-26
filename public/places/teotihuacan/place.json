@@ -1,0 +1,1212 @@
+{
+ "_doc": "Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "teotihuacan",
+ "name": "Teotihuacan: the painted house of Tepantitla",
+ "site": "Teotihuacan",
+ "summary": "A painted residential compound about 600 m east of the top of the Pyramid of the Sun, shown about 500 CE.",
+ "reviewed": "2026-12-25",
+ "frame": {
+  "_doc": "Plan axes in metres: x to the building's east, y to its north, z up from the floor of the main court. Measured data with y to the south: plan/plan.json.",
+  "origin": {
+   "lat": 19.693655,
+   "lng": -98.838015
+  },
+  "plan_north_west_of_true_north_deg": -16,
+  "placement": {
+   "label": "debated",
+   "why": "The rooms stand where the published plan puts them, read to about 0.1 m. The plan's 10 m scale bar agrees with the outline on OpenStreetMap to about 5%. The plan turns the house 16 degrees east of true north, the map outline about 18.",
+   "sources": [
+    "evans2016",
+    "osm"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "Before the walled houses",
+   "from": null,
+   "to": 149,
+   "year": -50,
+   "date": "about 50 BCE",
+   "text": "Open ground. We found no record of what stood on this spot before the house, so we show nothing. The Pyramid of the Sun was not built yet: most specialists place it in the first century CE, one study between 170 and 310.",
+   "start": {
+    "at": [
+     30,
+     2
+    ],
+    "look": [
+     0,
+     0,
+     1.5
+    ]
+   },
+   "sources": [
+    "sload2020",
+    "buckley2023"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "Lived in",
+   "from": 150,
+   "to": 550,
+   "year": 500,
+   "date": "about 500 CE",
+   "text": "The house with its murals complete. Walled houses of this kind first appear between about 150 and 350. We found no scholarly date for the start of this one, and its paintings are later. Specialists date them differently, so 500 CE is our choice.",
+   "start": {
+    "at": [
+     -3,
+     -4
+    ],
+    "look": [
+     7,
+     0,
+     1.6
+    ]
+   },
+   "sources": [
+    "evans2016",
+    "smith2019",
+    "sload2020",
+    "buckley2023"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Dug up again",
+   "from": 551,
+   "to": null,
+   "year": 1942,
+   "date": "as it may have looked in 1942",
+   "text": "Around 550 the centre of the city burned, and many houses were left. We have not found when people left this one. In 1942 walls with paintings came to light here and the digging began. Wall heights are our guess.",
+   "start": {
+    "at": [
+     -3,
+     -4
+    ],
+    "look": [
+     12,
+     9,
+     1.2
+    ]
+   },
+   "sources": [
+    "buckley2023",
+    "ibanez2022",
+    "photos-pm"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "site": "The site",
+  "house": "The house",
+  "north-east": "The painted portico and room",
+  "south-east": "The court with corner piers",
+  "city": "The city around it"
+ },
+ "elements": [
+  {
+   "id": "house-walls",
+   "building": "house",
+   "name": "Walls and rooms",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "The rooms, porticoes and corridors round the main court, from the published plan.",
+   "assumed": [
+    "Wall heights. The plan gives none, so 3.35 m from the court floor to the beams is a guess.",
+    "The plain red band at the foot of the walls.",
+    "Where the plan breaks off, the walls end or are closed as a guess.",
+    "The small stepped court in the east is not measured yet.",
+    "Door height (2.05 m) and timber lintels.",
+    "The low stone edge of the small painted patio, and its depth, read by eye from photographs.",
+    "For the view of 1942: how high each wall still stood. We found no measurement."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Plan with a 10 m scale bar (p. 151), adapted from Fuente 1995."
+    },
+    {
+     "id": "manzanilla2009",
+     "says": "Proposes that Tepantitla was more than a home: the centre of a neighbourhood (pp. 24, 29)."
+    },
+    {
+     "id": "ibanez2022",
+     "says": "In 1942 Pedro Armillas and José R. Pérez uncovered patios and rooms here, and the mural."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "main-court",
+   "building": "house",
+   "name": "Main court",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "An open court of about 12.4 by 13.7 m by the plan's scale bar.",
+   "assumed": [
+    "How far its floor lies below the rooms: 0.45 m is a guess."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Drawn on the plan (p. 151)."
+    },
+    {
+     "id": "smith2019",
+     "says": "Most compounds of this kind have a central courtyard, probably shared by their households (p. 9)."
+    },
+    {
+     "id": "manzanilla2009",
+     "says": "Table 2.1 (p. 36) gives about 182 square metres. Ours measures about 169, some 7% less, so the two do not agree exactly."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "platform",
+   "building": "house",
+   "name": "Platform 1",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A platform on the east side of the main court, with steps up from the court.",
+   "assumed": [
+    "Its height (1.2 m) and its five steps.",
+    "Its sloping and framed faces, taken from the city's usual style.",
+    "For the view of 1942: that the platform kept its shape."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Named and drawn on the plan (p. 151)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "temple",
+   "building": "house",
+   "name": "The temple on the platform",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A temple with an open porch facing the court. A published table gives this house a main temple room of about 153 square metres.",
+   "assumed": [
+    "That this room stood on Platform 1. The article does not say so. The platform measures about 157 square metres on the plan, which fits.",
+    "Its walls, porch, posts, doorway, heights, roof and ornaments."
+   ],
+   "sources": [
+    {
+     "id": "manzanilla2009",
+     "says": "Table 2.1 (p. 36): main temple room about 153 square metres. At Teopancazco, a similar centre, the temple stood east of the court and faced west (p. 25)."
+    },
+    {
+     "id": "evans2016",
+     "says": "The platform, drawn on the plan (p. 151)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "roofs",
+   "building": "house",
+   "name": "Flat roofs and roof ornaments",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Flat roofs on wooden beams over the rooms and porticoes, open above the courts, with carved ornaments along the edge.",
+   "assumed": [
+    "All sizes, and how many beams and poles there are.",
+    "The roof is modelled on the rebuilt Quetzalpapalotl palace, a grander building. Nothing we read describes the roof of Tepantitla.",
+    "The stepped shape of the ornaments, their number and their red colour. None is known to us from this house."
+   ],
+   "sources": [
+    {
+     "id": "medina2020",
+     "says": "The rebuilt palace has beams and poles carrying an earthen roof, and stone ornaments above the patio (pp. 197-198)."
+    },
+    {
+     "id": "smith2019",
+     "says": "Roof ornaments (almenas) were found more often at high-status houses (p. 4)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "mural-portico2-3",
+   "building": "north-east",
+   "name": "The water mountain, often called Tlalocan",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A great frontal deity with attendants above. Below, a mountain with water and many small people at play.",
+   "assumed": [
+    "The size of the painting: from the plan and the photographs together, to a few centimetres.",
+    "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs.",
+    "For the view of 1942: the upper picture is left out, because we do not know how much of it was still on the wall."
+   ],
+   "readings": [
+    {
+     "id": "paradise",
+     "name": "Paradise of the rain god",
+     "text": "Alfonso Caso saw the paradise of the rain god, Tlalocan.",
+     "sources": [
+      "inah2026"
+     ]
+    },
+    {
+     "id": "feast",
+     "name": "A feast on earth",
+     "text": "Jaime Delgado Rubio proposes a real festival, close to the later Etzalcualiztli. The institute calls the question open.",
+     "sources": [
+      "inah2026"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Portico 2, mural 3 (pp. 151-153)."
+    },
+    {
+     "id": "inah2026",
+     "says": "About 30% of the original paint is left. Two readings of the scene."
+    },
+    {
+     "id": "photos-pm",
+     "says": "Photographs of the wall as it is today."
+    },
+    {
+     "id": "photo-dge",
+     "says": "A nearly straight view of the middle of the wall."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "mural-portico2-2",
+   "building": "north-east",
+   "name": "The partner of the water mountain",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The painting on the other side of the doorway: small people below, a framed band with a masked face, and a painted border round the door.",
+   "assumed": [
+    "The size of the painting: from the plan and the photographs together, to a few centimetres.",
+    "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs.",
+    "Only its southern part is shown. The rest survives in small pieces that we could not place exactly."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Portico 2, mural 2, the pendant of mural 3 (pp. 151-153)."
+    },
+    {
+     "id": "photos-pm",
+     "says": "Photographs of the wall as it is today."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "mural-portico2-6",
+   "building": "north-east",
+   "name": "The fields",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "Flowering trees and small figures above a woven pattern.",
+   "assumed": [
+    "That these photographs show this wall. We matched them by their subject and by the doorway beside them.",
+    "Its size and its place along the wall: by the camera alone, the least sure of our walls.",
+    "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Portico 2, mural 6, fields with figures (pp. 151-153)."
+    },
+    {
+     "id": "photos-pm",
+     "says": "Photographs of the wall as it is today."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "mural-room2",
+   "building": "north-east",
+   "name": "The sowing priests",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Richly dressed figures in procession scatter seeds, framed by a border of feathered serpents.",
+   "assumed": [
+    "The size of the painting: from the plan and the photographs together, to a few centimetres.",
+    "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Room 2, murals 2 and 3 (pp. 151-153)."
+    },
+    {
+     "id": "photos-pm",
+     "says": "Photographs of the wall as it is today."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "mural-patio9",
+   "building": "south-east",
+   "name": "Figures with darts",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Frontal figures with darts under a net of diamonds.",
+   "assumed": [
+    "Only its red ground is drawn. None of our photographs shows this painting clearly.",
+    "Its height on the wall."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Patio 9, mural 3 (pp. 151-153)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "sun-pyramid",
+   "building": "city",
+   "name": "Pyramid of the Sun",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Seen to the west. Today 66 m high on a base of 224 m, built in four great stages.",
+   "assumed": [
+    "The temple on top is not shown.",
+    "The red colour of its plaster.",
+    "How the 66 m are shared between the four stages.",
+    "How much of it could be seen above the roofs. This depends on our guessed wall heights and on flat ground.",
+    "The great platform round it is drawn 375 m a side, between the published 350 and 400 m, and its west side is left out.",
+    "For the view of 1942: the same shape without its plaster. The real mound was worn, and partly rebuilt in modern times."
+   ],
+   "sources": [
+    {
+     "id": "sarabia2020",
+     "says": "Size, four stages, a facing of volcanic stone under thick plaster. It was probably a few metres higher (pp. 47, 55)."
+    },
+    {
+     "id": "osm",
+     "says": "Its position, and the outline of each stage. The mapped base is about 226 by 223 m."
+    },
+    {
+     "id": "sload2020",
+     "says": "Most specialists date the building to the Tzacualli phase, in the first century CE. The study also reports a rival date of 170 to 310."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "ground",
+   "building": "city",
+   "name": "The ground and the hills",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "The shape of the land out to 15 km, from satellite measurements of today's ground. The large hill to the north is Cerro Gordo.",
+   "assumed": [
+    "That the hills had the same shape in 500 CE.",
+    "The ground close to the house, which we made level.",
+    "The ground within 1.5 km: we smoothed away today's buildings and the ruins.",
+    "All colours, and the green on the hills."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Heights of the land every 30 m, measured between 2011 and 2015."
+    },
+    {
+     "id": "osm",
+     "says": "The distance from the house to the pyramid."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "neighbours",
+   "building": "city",
+   "name": "Neighbouring compounds",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Walled compounds along straight streets, in three simple shapes repeated.",
+   "assumed": [
+    "All of their plans, heights and courts. We have not read the map that shows the real ones.",
+    "The regular grid of streets.",
+    "The open plot east of the house."
+   ],
+   "sources": [
+    {
+     "id": "smith2019",
+     "says": "Most of about 100,000 people lived in walled compounds of several households."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "people",
+   "building": "house",
+   "name": "People of the house",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Six people: a farmer with a jar, two men talking, a woman with a bowl, a woman at the steps of the portico and a woman grinding.",
+   "assumed": [
+    "Who stood where, and what each person is doing.",
+    "Body heights and builds, ages, faces, hair, every colour and stripe of the cloth, and the ear ornaments' colour.",
+    "That the grinding woman wears a short tunic over her skirt."
+   ],
+   "sources": [
+    {
+     "id": "photos-pm",
+     "says": "The small painted men on this house's own wall wear hip cloths with hanging ends or short belted kilts, and headbands. Their feet are bare."
+    },
+    {
+     "id": "hagerman2018",
+     "says": "Clay figurines of women wear a long tunic, or a skirt with a shoulder cloth. Some men wear a long tunic. Ear ornaments are common. The author warns that figurines are not an accurate record of real dress."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "daily-life",
+   "building": "house",
+   "name": "Plants and household things",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Jars, bowls, grinding stones and reed mats stand about the house, with a plot of maize, agave and prickly pear outside.",
+   "assumed": [
+    "Where every one of these stood.",
+    "That there was a planted plot beside this house.",
+    "The two clay fire bowls that light the painted room and the temple.",
+    "The shapes of the jars, bowls, grinding stones and mats.",
+    "The plant study is of tunnels used after 600 CE. Its authors find the plants broadly similar to those of the earlier city.",
+    "That these grinding stones were for maize. At Teopancazco most were used for plaster, pigment and fibres.",
+    "That maize was dried on a mat in this court."
+   ],
+   "sources": [
+    {
+     "id": "mcclung2026",
+     "says": "Maize, agave and prickly pear are among the plants found (pp. 163-171)."
+    },
+    {
+     "id": "evans2016",
+     "says": "The murals show people, flowering plants and fields."
+    },
+    {
+     "id": "manzanilla2009",
+     "says": "Households in such compounds had their own kitchen, storeroom and courtyards (p. 24). Nearly all had maize, beans, squash, dog and turkey (p. 36). Grinding stones and their uses (p. 27)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  }
+ ],
+ "guessed": [
+  "ground",
+  "neighbours",
+  "people",
+  "daily-life"
+ ],
+ "not_shown": [
+  {
+   "name": "Spoken words of the time",
+   "why": "Which language the city spoke is debated. We play no invented speech. The background sound is wind, birds, fire and a grinding stone, all made by the page and none of it recorded there.",
+   "sources": [
+    "helmke2025"
+   ]
+  },
+  {
+   "name": "Other painted walls of the house",
+   "why": "Paintings in Corridor 2 and Rooms 3, 5, 7 and 8 are known, but we have no photograph we can place with certainty.",
+   "sources": [
+    "evans2016"
+   ]
+  }
+ ],
+ "finds": [
+  {
+   "id": "cma-mural",
+   "name": "A painted lord from another house",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    17.2,
+    7.6,
+    1.5
+   ],
+   "face": [
+    0.7,
+    1
+   ],
+   "reach": 6,
+   "museum": {
+    "what": "Piece of a painted wall, 83 by 116 cm",
+    "date": "500 to 550 CE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1963.252",
+    "credit": "Purchase from the J. H. Wade Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1963.252",
+    "image": "https://openaccess-cdn.clevelandart.org/1963.252/1963.252_web.jpg",
+    "alt": "Red wall painting of a man in a feathered headdress, with a curling sign for speech before his mouth"
+   },
+   "text": [
+    "A richly dressed man walks in line, as the figures on this wall do. A curl at his mouth stands for a chant or prayer, and flowers fall from his hand.",
+    "It comes from a patio in another wealthy house of the city, perhaps the one called Tlacuilapaxco. The museum bought it from a gallery in 1963. Its record does not say how the piece left Mexico."
+   ],
+   "sources": [
+    {
+     "id": "cma-mural",
+     "says": "Description, probable house, date and the 1963 purchase."
+    }
+   ]
+  },
+  {
+   "id": "cma-basin",
+   "name": "A basin with a feathered serpent",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -12.6,
+    3.6,
+    0.95
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Painted clay basin, 34.5 cm across",
+    "date": "400 to 550 CE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1965.20",
+    "credit": "Purchase from the J. H. Wade Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1965.20",
+    "image": "https://openaccess-cdn.clevelandart.org/1965.20/1965.20_web.jpg",
+    "alt": "Wide clay basin on slab feet, painted green and red with a feathered serpent"
+   },
+   "text": [
+    "A serpent with green feathers runs round this basin, above what the museum reads as four human hearts.",
+    "It is far finer than the plain bowls we show here. Its find place is not recorded beyond the Teotihuacan style."
+   ],
+   "sources": [
+    {
+     "id": "cma-basin",
+     "says": "Description, size, date and style."
+    }
+   ]
+  },
+  {
+   "id": "cma-head",
+   "name": "A small clay face",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    0.4,
+    8.5,
+    1.2
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Head of a clay figurine, 9 cm high",
+    "date": "150 to 350 CE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1921.1709",
+    "credit": "Gift of Edward B. Greene",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1921.1709",
+    "image": "https://openaccess-cdn.clevelandart.org/1921.1709/1921.1709_web.jpg",
+    "alt": "Clay head with round ear ornaments and a folded headdress"
+   },
+   "text": [
+    "Clay figurines like this were made in great numbers in the city. The museum thinks they may have been used in rituals at home.",
+    "Such figurines are our main source for how women dressed here. This one is at least a century older than the day we show."
+   ],
+   "sources": [
+    {
+     "id": "cma-head",
+     "says": "Description, date, and the possible use in household rituals."
+    }
+   ]
+  },
+  {
+   "id": "cma-ears",
+   "name": "Green stone ear ornaments",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    3.3,
+    -4.2,
+    1.8
+   ],
+   "face": [
+    -1,
+    1
+   ],
+   "reach": 6,
+   "museum": {
+    "what": "Pair of ear ornaments, 5.6 cm across",
+    "date": "150 to 200 CE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1990.264",
+    "credit": "Gift of Mr. and Mrs. James C. Gruener",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1990.264",
+    "image": "https://openaccess-cdn.clevelandart.org/1990.264/1990.264_web.jpg",
+    "alt": "Two polished green stone rings for the ears"
+   },
+   "text": [
+    "The people we show wear round ear ornaments. These real ones are of polished green stone, a costly material.",
+    "They are about three centuries older than the day we show. We do not know that anyone in this house owned such stone."
+   ],
+   "sources": [
+    {
+     "id": "cma-ears",
+     "says": "Material, size, date and style."
+    }
+   ]
+  },
+  {
+   "id": "cma-vessel",
+   "name": "A vessel with a butterfly headdress",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    19.4,
+    -1.2,
+    2.5
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Clay vessel with painted plaster, 15.5 cm high",
+    "date": "1 to 550 CE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1990.231",
+    "credit": "Gift of Mr. and Mrs. James C. Gruener",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1990.231",
+    "image": "https://openaccess-cdn.clevelandart.org/1990.231/1990.231_web.jpg",
+    "alt": "Three-legged clay vessel with a painted face and headdress in green, white and red"
+   },
+   "text": [
+    "Thin painted plaster covers this clay vessel. The museum sees a headdress that joins a serpent’s mouth with a butterfly.",
+    "The plaster has been repaired. Nobody knows which building it came from, so its place in this temple is only for looking."
+   ],
+   "sources": [
+    {
+     "id": "cma-vessel",
+     "says": "Description, repair, size and date."
+    }
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "The house of Tepantitla",
+   "elements": [
+    "house-walls",
+    "main-court",
+    "platform"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -14,
+     -20.75
+    ],
+    [
+     24.3,
+     -20.75
+    ],
+    [
+     24.3,
+     7.5
+    ],
+    [
+     24.8,
+     7.5
+    ],
+    [
+     24.8,
+     18
+    ],
+    [
+     5.2,
+     18
+    ],
+    [
+     5.2,
+     20
+    ],
+    [
+     -14,
+     21.7
+    ]
+   ]
+  }
+ ],
+ "path": {
+  "complete": [
+   {
+    "title": "The main court",
+    "at": [
+     -3,
+     -4
+    ],
+    "look": [
+     7,
+     0,
+     1.6
+    ],
+    "via": [],
+    "elements": [
+     "main-court",
+     "platform"
+    ],
+    "text": "This court lay at the heart of the house. Several families may have lived here, and one scholar thinks it also served the whole neighbourhood. The steps climb to a temple. Its height is our guess.",
+    "know": "The court and platform are drawn on the published plan. A table gives the size of the temple room.",
+    "finds": [
+     "cma-ears",
+     "cma-head"
+    ]
+   },
+   {
+    "title": "The temple porch",
+    "at": [
+     8.35,
+     0.65
+    ],
+    "look": [
+     -518,
+     -292,
+     40
+    ],
+    "via": [
+     [
+      5,
+      0.3
+     ]
+    ],
+    "elements": [
+     "platform",
+     "temple",
+     "sun-pyramid"
+    ],
+    "text": "Turn round in the temple porch. The top of the Pyramid of the Sun may have shown above the roofs, about 600 metres away. That depends on wall heights we had to guess.",
+    "know": "The pyramid still stands. The porch and the view are our reconstruction.",
+    "finds": [
+     "cma-vessel"
+    ]
+   },
+   {
+    "title": "The water mountain",
+    "at": [
+     12.4,
+     9
+    ],
+    "look": [
+     15.8,
+     9.6,
+     1.5
+    ],
+    "via": [
+     [
+      5,
+      0.3
+     ],
+     [
+      5.5,
+      6.2
+     ],
+     [
+      7,
+      7.9
+     ],
+     [
+      9,
+      8.4
+     ],
+     [
+      10.6,
+      8.4
+     ]
+    ],
+    "elements": [
+     "mural-portico2-3"
+    ],
+    "text": "Small painted people play, swim and rest around a mountain of water. Is it a paradise, or a feast on earth? Scholars still disagree. These are photographs of the real wall. Where the paint is lost, we leave plain red.",
+    "know": "The painting survives in part."
+   },
+   {
+    "title": "Trees in flower",
+    "at": [
+     12.9,
+     15.5
+    ],
+    "look": [
+     10.4,
+     15.2,
+     1.4
+    ],
+    "via": [
+     [
+      14.7,
+      9.4
+     ],
+     [
+      14.7,
+      15.4
+     ]
+    ],
+    "elements": [
+     "mural-portico2-6"
+    ],
+    "text": "Here small figures move among trees in flower, above a woven pattern. The plan lists a painting of fields on this wall.",
+    "know": "The painting survives in part. That it belongs on this wall is our own reading of the photographs."
+   },
+   {
+    "title": "The sowing priests",
+    "at": [
+     19,
+     11
+    ],
+    "look": [
+     19,
+     7.5,
+     1.4
+    ],
+    "via": [
+     [
+      14.7,
+      15.4
+     ],
+     [
+      14.8,
+      12.3
+     ],
+     [
+      17,
+      12.3
+     ]
+    ],
+    "elements": [
+     "mural-room2"
+    ],
+    "text": "Figures in rich dress walk in line and scatter seeds. Feathered serpents frame them.",
+    "know": "The painting survives in part.",
+    "finds": [
+     "cma-mural"
+    ]
+   },
+   {
+    "title": "Figures with darts",
+    "at": [
+     13.5,
+     -6.6
+    ],
+    "look": [
+     13.8,
+     -4.2,
+     1.5
+    ],
+    "via": [
+     [
+      17,
+      12.3
+     ],
+     [
+      14.8,
+      12.3
+     ],
+     [
+      10.6,
+      8.4
+     ],
+     [
+      7,
+      7.9
+     ],
+     [
+      5.5,
+      6.2
+     ],
+     [
+      5.5,
+      -5.4
+     ],
+     [
+      9,
+      -5.4
+     ]
+    ],
+    "elements": [
+     "mural-patio9"
+    ],
+    "text": "On the side of this platform the plan marks a painting of figures with darts under a net of diamonds. We have no clear photograph of it, so we leave the wall plain red.",
+    "know": "The painting is listed and placed by the published plan. Its picture is not shown here."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "evans2016",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Susan Toby Evans, \"Teotihuacan Murals: An Appendix\", Occasional Papers in Anthropology 33, 2016, pp. 122-153",
+   "url": "https://journals.psu.edu/opa/article/download/60111/59996/62231",
+   "note": "Main source for the plan and the list of murals. Measured, never copied."
+  },
+  {
+   "id": "smith2019",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Michael E. Smith and others, \"Apartment Compounds, Households, and Population in the Ancient City of Teotihuacan, Mexico\", Ancient Mesoamerica, 2019",
+   "url": "https://doi.org/10.1017/S0956536118000573",
+   "note": "Does not analyse Tepantitla itself."
+  },
+  {
+   "id": "sarabia2020",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Alejandro Sarabia González, \"Los 'túneles arqueológicos' en la pirámide del Sol de Teotihuacán\", Arqueología 61, 2020",
+   "url": "https://revistas.inah.gob.mx/index.php/arqueologia/article/download/18327/19713/39517"
+  },
+  {
+   "id": "medina2020",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "José Humberto Medina González, \"Exploraciones y reconstrucciones realizadas de 1960 a 1962 en Teotihuacan\", Arqueología 62, 2020",
+   "url": "https://revistas.inah.gob.mx/index.php/arqueologia/article/download/19321/20793/41374"
+  },
+  {
+   "id": "inah2026",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "INAH, Boletín 200, 14 May 2026",
+   "url": "https://inah.gob.mx/images/boletines/2026/200/Boletin_200.pdf"
+  },
+  {
+   "id": "helmke2025",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Magnus Pharao Hansen and Christophe Helmke, \"The Language of Teotihuacan Writing\", Current Anthropology 66(5), 2025",
+   "url": "https://doi.org/10.1086/737863",
+   "note": "Proposes an early Uto-Aztecan language. Read only in search excerpts."
+  },
+  {
+   "id": "osm",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "OpenStreetMap contributors, ways 157052915 and 251373327, relation 3373254",
+   "url": "https://www.openstreetmap.org/way/157052915",
+   "note": "Open Database License. Credit needed."
+  },
+  {
+   "id": "photos-pm",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Álvaro de la Paz Franco, \"Pinturas murales en Palacio de Tepantitla\", photographs, Wikimedia Commons (CC0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Pinturas_murales_en_Palacio_de_Tepantitla_01.jpg"
+  },
+  {
+   "id": "photo-dge",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Dge, photograph of the Tepantitla murals, Wikimedia Commons (CC BY-SA 4.0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Teotihuac%C3%A1n_(Tepantitla)_(13).jpg"
+  },
+  {
+   "id": "mcclung2026",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Emily McClung de Tapia and others, Latin American Antiquity 37, 2026, pp. 163-171",
+   "url": "https://doi.org/10.1017/laq.2025.13",
+   "note": "CC BY 4.0. Plant remains from quarry tunnels at Teotihuacan, 600 CE and later."
+  },
+  {
+   "id": "manzanilla2009",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Linda R. Manzanilla, \"Corporate Life in Apartment and Barrio Compounds at Teotihuacan, Central Mexico\", in Domestic Life in Prehispanic Capitals, Memoirs of the Museum of Anthropology 46, University of Michigan, 2009, pp. 21-42",
+   "url": "https://www.iia.unam.mx/sites/default/files/archivos/MANL510125/2009_Manzanilla_Libro_Michigan.pdf",
+   "note": "Read as text, without its pictures."
+  },
+  {
+   "id": "hagerman2018",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Kiri Hagerman, \"Transformations in Representations of Gender During the Emergence of the Teotihuacan State\", Cambridge Archaeological Journal 28(4), 2018, pp. 689-711",
+   "url": "https://doi.org/10.1017/S0959774318000288",
+   "note": "Read as web text; the last third only as a summary."
+  },
+  {
+   "id": "copernicus",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, tile N19 W099, European Space Agency",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "note": "Free to use. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  {
+   "id": "buckley2023",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Gina M. Buckley and others, \"Refining Ceramic Chronology and Epiclassic Reoccupation at La Ventilla, Teotihuacan Using Trapezoidal Bayesian Modeling\", Radiocarbon 65(3), 2023, pp. 617-641",
+   "url": "https://doi.org/10.1017/RDC.2023.21",
+   "note": "CC BY 4.0. Dates of the city’s phases, the fire of about 550, and houses left and settled again. About another quarter, not Tepantitla."
+  },
+  {
+   "id": "sload2020",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Rebecca Sload, \"The Cave Beneath the Sun Pyramid, Teotihuacan\", University of Pittsburgh, Center for Comparative Archaeology, 2020",
+   "url": "https://sites.pitt.edu/~ccapubs/pdfdownloads/PITTmem26-Sload_2020.pdf",
+   "note": "Read only where it dates the pyramid and the walled houses."
+  },
+  {
+   "id": "ibanez2022",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Silvia Ibáñez Bravo, \"Laurette Séjourné: la construcción de la idea de ciudad arqueológica y el estudio de los conjuntos departamentales de Teotihuacan\", Saberes 5(12), 2022",
+   "url": "https://portal.amelica.org/ameli/journal/787/7874161007/html/",
+   "note": "Read in part: the introduction, on the find of 1942."
+  },
+  {
+   "id": "cma-mural",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, object 1963.252, Open Access record",
+   "url": "https://clevelandart.org/art/1963.252"
+  },
+  {
+   "id": "cma-basin",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, object 1965.20, Open Access record",
+   "url": "https://clevelandart.org/art/1965.20"
+  },
+  {
+   "id": "cma-head",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, object 1921.1709, Open Access record",
+   "url": "https://clevelandart.org/art/1921.1709"
+  },
+  {
+   "id": "cma-ears",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, object 1990.264, Open Access record",
+   "url": "https://clevelandart.org/art/1990.264"
+  },
+  {
+   "id": "cma-vessel",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, object 1990.231, Open Access record",
+   "url": "https://clevelandart.org/art/1990.231"
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
+  "respell": {
+   "600": "six hundred"
+  }
+ }
+}
