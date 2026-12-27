@@ -1,8 +1,9 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY server.py rulers_db.py card_guard.py atlas_db.py labels.py cite.py point.py ./
+COPY server.py rulers_db.py card_guard.py atlas_db.py labels.py cite.py point.py towns.py ./
 COPY data ./data
 COPY public ./public
+COPY tools/check/anchors.json ./tools/check/anchors.json
 RUN mkdir -p /app/queue
 ENV PYTHONUNBUFFERED=1
 CMD ["python3","server.py"]
