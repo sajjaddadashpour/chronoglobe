@@ -3,6 +3,8 @@
     /at/                     the form, and a few places to try
     /at/33.31,44.37/         the page for one point (two decimals; anything longer is redirected)
     /at/33.31,44.37.json     the same as data
+    /at/?q=Baghdad           a place by its name (towns.py): one exact match opens its page, else a list
+    /at/Baghdad.json         the matches as data
 
 Two AI travelers each built something like this for themselves by downloading every map. It adds no facts: it reads the same map files as
 the globe. The shapes are held in memory as plain numbers (about 25 MB) and are read once, in the background.
@@ -16,6 +18,7 @@ import re
 import threading
 
 import cite
+import towns
 
 DATA = os.path.join(cite.ROOT, 'public', 'data')
 NEAR_KM = 50         # how far off a rough coast a point may lie
@@ -86,38 +89,40 @@ def _edge_km(polygon, x, y):
     return math.sqrt(best) * 111.2
 
 
+def _at(shapes, lat, lon):
+    """(names, km, off) on one map."""
+    names, km = [], None
+    for name, polygons in shapes:
+        for p in polygons:
+            if p and _inside(p[0], lon, lat) and not any(_inside(h, lon, lat) for h in p[1:]):
+                d = _edge_km(p, lon, lat)
+                km = d if km is None else min(km, d)
+                if name not in names:
+                    names.append(name)
+    if len(names) > 1 and '' in names:
+        names.remove('')
+    off = False
+    if not names:
+        reach, best = NEAR_KM / 111.2, None
+        wide = reach / max(0.05, math.cos(math.radians(lat)))
+        for name, polygons in shapes:
+            for p in polygons:
+                if p and p[0][0] - wide <= lon <= p[0][2] + wide and p[0][1] - reach <= lat <= p[0][3] + reach:
+                    d = _edge_km(p[:1], lon, lat)
+                    if d < NEAR_KM and (best is None or (not best[1], best[0]) > (not name, d)):
+                        best = d, name
+        if best:
+            km, names, off = best[0], [best[1]], True
+    return tuple(names), km, off
+
+
 @functools.lru_cache(maxsize=256)
 def look(lat, lon):
     """[(year, names as the maps write them, km to the nearest edge or None, off)]. A name of '' is land with no name.
 
     The maps draw coasts roughly, so Istanbul lies in the water on some. When nothing covers the point, the nearest
     shape within NEAR_KM is given, and `off` is True."""
-    out = []
-    for year, shapes in maps():
-        names, km = [], None
-        for name, polygons in shapes:
-            for p in polygons:
-                if p and _inside(p[0], lon, lat) and not any(_inside(h, lon, lat) for h in p[1:]):
-                    d = _edge_km(p, lon, lat)
-                    km = d if km is None else min(km, d)
-                    if name not in names:
-                        names.append(name)
-        if len(names) > 1 and '' in names:
-            names.remove('')
-        off = False
-        if not names:
-            reach, best = NEAR_KM / 111.2, None
-            wide = reach / max(0.05, math.cos(math.radians(lat)))
-            for name, polygons in shapes:
-                for p in polygons:
-                    if p and p[0][0] - wide <= lon <= p[0][2] + wide and p[0][1] - reach <= lat <= p[0][3] + reach:
-                        d = _edge_km(p[:1], lon, lat)
-                        if d < NEAR_KM and (best is None or (not best[1], best[0]) > (not name, d)):
-                            best = d, name
-            if best:
-                km, names, off = best[0], [best[1]], True
-        out.append((year, tuple(names), km, off))
-    return out
+    return [(year, *_at(shapes, lat, lon)) for year, shapes in maps()]
 
 
 def spans(lat, lon):
@@ -137,6 +142,13 @@ def spans(lat, lon):
         s['back'] = {n: seen[n] for n in s['shown'] if n and n in seen}
         seen.update({n: s['years'][-1] for n in s['shown']})
     return out
+
+
+def country(lat, lon):
+    """The name that the newest map shows at a point, or ''."""
+    year, shapes = maps()[-1]
+    names = _at(shapes, lat, lon)[0]
+    return cite.dn(names[0], year) if names else ''
 
 
 def label(lat, lon):
@@ -220,35 +232,74 @@ def page(lat, lon):
     return cite.page(title, url, ''.join(b), [('robots', 'noindex')])
 
 
-def form(problem=''):
-    tries = ' · '.join(f'<a href="{address(a, o)}">{cite.E(n)}</a>' for n, a, o in TRY)
+HOW = 'You can always give a latitude and a longitude instead, such as 33.31, 44.37.'
+
+
+def about(p):
+    """A few words that tell one match from another."""
+    what = p['what']
+    if not what:
+        land = country(p['lat'], p['lon'])
+        what = f'{land} on our newest map' if land else ''
+    also = f'also {", ".join(p["other"])}' if p['other'] else ''
+    rough = 'only a rough point' if p['rough'] else ''
+    return ' · '.join(x for x in (what, also, rough) if x)
+
+
+def form(problem='', asked='', found=()):
+    E = cite.E
+    tries = ' · '.join(f'<a href="{address(a, o)}">{E(n)}</a>' for n, a, o in TRY)
+    rows = ''.join(f'<li><a href="{address(p["lat"], p["lon"])}">{E(p["name"])}</a> <span class="fine">{E(about(p))} · {label(p["lat"], p["lon"])}</span></li>'
+                   for p in found[:towns.LIMIT])
+    more = f'<p class="fine">{len(found) - towns.LIMIT} more. Type more of the name to see fewer.</p>' if len(found) > towns.LIMIT else ''
     return cite.page('One place, every map', f'{cite.SITE}/at/',
-                     '<h1>One place, every map</h1><p>Give a point and see what every map on Chronoglobe shows there, from the oldest to today.</p>'
-                     + (f'<p><b>{cite.E(problem)}</b></p>' if problem else '')
-                     + '<form action="/at/"><label>Latitude and longitude <input name="p" placeholder="33.31, 44.37" required size="22"></label> <button>Show</button></form>'
-                     '<p class="fine">In degrees, north and east. South and west take a minus: Cusco is -13.52, -71.97. On the globe, click a place and follow '
+                     '<h1>One place, every map</h1><p>Give a place and see what every map on Chronoglobe shows there, from the oldest to today.</p>'
+                     + (f'<p><b>{E(problem)}</b></p>' if problem else '') + (f'<ul>{rows}</ul>{more}' if rows else '')
+                     + '<form action="/at/"><label>A town, or latitude and longitude <input name="q" placeholder="Baghdad" maxlength="80" required size="22" '
+                     f'value="{E(asked)}"></label> <button>Show</button></form>'
+                     f'<p class="fine">We know only {len(towns.places())} places by name: ancient sites, finds, and towns that other pages here use. Every other place needs numbers.</p>'
+                     '<p class="fine">Numbers are in degrees, north and east. South and west take a minus: Cusco is -13.52, -71.97. On the globe, click a place and follow '
                      '“every map at this point” on its card.</p>'
-                     f'<h2>Try one</h2><p>{tries}</p>')
+                     f'<h2>Try one</h2><p>{tries}</p>', [('robots', 'noindex')] if asked else None)
+
+
+def by_name(text, data=False):
+    """The answer to a name, as route() gives it."""
+    found, one = towns.find(text)
+    if data:
+        return 200 if found else 404, 'application/json', json.dumps({
+            'asked': text, 'note': 'Only names that this site already has a point for. ' + HOW, 'found': len(found),
+            'places': [{'name': p['name'], 'other_names': p['other'], 'about': about(p), 'lat': p['lat'], 'lon': p['lon'], 'rough': p['rough'],
+                        'page': cite.SITE + address(p['lat'], p['lon'])} for p in found[:towns.LIMIT]]}, ensure_ascii=False)
+    if one:
+        return 302, 'location', address(one['lat'], one['lon'])
+    if not found:
+        return 404, 'text/html', form(f'We have no place called “{text}”. {HOW}', text)
+    return 200, 'text/html', form(f'{len(found)} places fit “{text}”.' if len(found) > 1 else f'One place fits “{text}”.', text, found)
 
 
 def route(path, query=''):
     """(status, content type, body or location), or None if the path is not one of these pages."""
     if path == '/at':
-        return 301, 'location', '/at/'
+        return 301, 'location', '/at/' + ('?' + query if query else '')
     if path == '/at/':
         q = cite.urllib.parse.parse_qs(query)
         lon = q.get('lon') or q.get('lng')
-        asked = (q.get('p') or ([f'{q["lat"][0]}, {lon[0]}'] if q.get('lat') and lon else ['']))[0][:80]
+        name = ' '.join((q.get('q') or [''])[0][:80].split())
+        asked = name or (q.get('p') or ([f'{q["lat"][0]}, {lon[0]}'] if q.get('lat') and lon else ['']))[0][:80]
         if not asked:
             return 200, 'text/html', form()
         at = parse(asked)
-        return (302, 'location', address(*at)) if at else (400, 'text/html', form('That is not a latitude and a longitude. This page takes numbers, not the name of a town.'))
+        if at:
+            return 302, 'location', address(*at)
+        return by_name(name) if name else (400, 'text/html', form('That is not a latitude and a longitude.'))
     m = re.fullmatch(r'/at/([^/]{1,80}?)(\.json|/)?', path)
     if not m:
         return None
-    at = parse(cite.urllib.parse.unquote(m.group(1)))
+    text = cite.urllib.parse.unquote(m.group(1))
+    at = parse(text)
     if not at:
-        return 404, 'text/html', form('That is not a latitude and a longitude. This page takes numbers, not the name of a town.')
+        return by_name(' '.join(text.split()), m.group(2) == '.json')
     if m.group(2) == '.json':
         return 200, 'application/json', as_json(*at)
     if path != address(*at):

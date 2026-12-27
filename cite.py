@@ -383,6 +383,20 @@ def sites_page():
                 f'you can read without 3D. The dates are main dates, rounded.</p><ul>{rows}</ul>', [('citation_title', 'Chronoglobe archaeological sites')])
 
 
+def sea_note(y):
+    """What the coast on the oldest maps leaves out. Sources: 2026-12-27-shores in data/changelog.json."""
+    if y == -123000:
+        t = ('The coast on this map belongs to a colder time, with the sea low: Java is joined to Asia, and New Guinea and '
+             'Tasmania to Australia. About 125,000 years ago the sea very likely stood at least 6.6 m higher than today, '
+             'and Britain was an island where nobody lived.')
+    elif y == -10000:
+        t = ('The coast on this map is close to today\'s. The sea was much lower then, and dry land still joined Siberia to '
+             'Alaska.')
+    else:
+        return ''
+    return f'<p class="fine">{E(t)}</p>'
+
+
 def year_page(y):
     if y not in YEARS:
         return None
@@ -401,7 +415,7 @@ def year_page(y):
          f'<p>{len(names)} named places on the Chronoglobe map for {E(fmt_year(y))}. '
          f'<a href="{E(globe_link(y))}">Open this year on the globe →</a></p>',
          '<p class="fine">This is one map snapshot. Borders are approximate and come from historical-basemaps (GPL-3.0) '
-         'with later Chronoglobe corrections.</p>' + base_note(y),
+         'with later Chronoglobe corrections.</p>' + base_note(y) + sea_note(y),
          '<h2>Places on this map</h2><ul class="names">'
          + ''.join(f'<li><a href="/place/{E(SLUG_OF[n])}/">{E(dn(n, y))}</a></li>' for n in names) + '</ul>',
          '<h2>Change log</h2>' + change_list(entries),
