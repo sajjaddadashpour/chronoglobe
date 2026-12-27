@@ -17,6 +17,7 @@ from clip import both, join, minus, size
 from latin_america import DATA, at, feature, name, polys
 
 ALL = object()      # the whole of the shapes named in `over`
+BARE = object()     # in `over`: land where the map has no shape at all. A new name of None makes it land with no name.
 
 
 class Shared(list):
@@ -58,6 +59,27 @@ GRANADA = land((-77.6, 8.6), (-75.6, 11.0), (-72.0, 12.4), (-71.8, 9.0), (-72.2,
 ACEH = box(94.8, 2.6, 98.2, 6.2)
 FLORIDA = box(-87.55, 24.3, -79.8, 30.75)
 BALTIC = box(21.0, 56.0, 31.6, 59.95)           # Livonia, Estonia and Ingria, without Finland
+
+# Drawn on 26 December 2026. OLD_GOA and NEW_GOA follow today's district lines, which the 1920 handbook's list of
+# provinces matches; HALYCH follows the rivers, passes and towns in Voitovych's study and is 20 to 100 km rough;
+# HARAR and MALACCA are marks, not borders: no source gives one.
+OLD_GOA = land((73.89, 15.68), (73.90, 15.58), (73.94, 15.53), (73.97, 15.54), (73.93, 15.40), (74.01, 15.34), (74.08, 15.27), (74.05, 15.24),
+               (74.07, 15.22), (74.05, 15.18), (73.97, 15.14), (73.6, 15.14), (73.6, 15.76), (73.76, 15.63))
+NEW_GOA = land((73.87, 15.80), (73.88, 15.75), (73.95, 15.74), (74.00, 15.61), (74.17, 15.65), (74.19, 15.68), (74.26, 15.65), (74.25, 15.57),
+               (74.29, 15.53), (74.26, 15.49), (74.34, 15.29), (74.26, 15.26), (74.32, 15.18), (74.28, 15.10), (74.30, 15.04), (74.21, 14.92),
+               (74.10, 14.91), (74.04, 14.89), (73.6, 14.89), (73.5, 15.72), (73.68, 15.72), (73.83, 15.74))
+HALYCH = land((22.65, 52.40), (23.19, 52.77), (23.82, 52.40), (24.36, 52.21), (25.30, 51.90), (26.55, 51.60), (27.16, 50.62), (27.00, 49.95),
+              (26.20, 49.50), (26.20, 48.75), (25.74, 48.63), (25.20, 48.30), (24.46, 48.30), (23.60, 48.75), (22.90, 49.00), (22.00, 49.25),
+              (21.70, 49.41), (21.70, 49.75), (21.95, 50.04), (22.42, 50.27), (22.90, 50.70), (23.00, 51.05), (23.30, 51.55), (22.90, 52.05))
+HARAR = land((42.257, 9.385), (42.27, 9.31), (42.27, 9.22), (42.24, 9.19), (42.19, 9.22), (42.15, 9.21), (42.10, 9.23), (42.06, 9.23),
+             (42.08, 9.31), (42.13, 9.38), (42.19, 9.365))
+MALACCA = land((102.13, 2.27), (102.18, 2.33), (102.27, 2.33), (102.33, 2.28), (102.33, 2.17), (102.26, 2.18), (102.20, 2.21))
+JAVA = land((104.9, -8.9), (104.9, -6.4), (105.75, -6.1), (106.0, -5.8), (108.0, -5.5), (114.45, -5.5), (114.45, -8.9))   # not the tip of Sumatra
+MICHIGAN = box(-87.6, 41.5, -82.4, 46.2)
+CAPE = box(16.0, -35.2, 27.0, -28.0)            # west of the Fish and Keiskamma rivers
+CAPE_1849 = land((16.0, -35.2), (16.0, -28.0), (25.7, -28.0), (25.7, -30.8), (26.0, -31.4), (26.2, -32.3), (26.6, -32.8), (27.0, -33.4), (27.0, -35.2))   # Queenstown came in 1853
+OHIO = land((-85.6, 38.7), (-84.5, 39.1), (-83.6, 38.65), (-82.2, 38.6), (-81.5, 39.3), (-80.7, 39.9), (-80.0, 40.45), (-79.3, 40.6), (-79.0, 42.2),
+            (-80.5, 43.2), (-85.6, 43.2))       # north and west of the Ohio River
 
 RAJ, COMPANY = 'British Raj', 'Company rule in India'
 MUSCOVY, KHANATES = 'Tsardom of Muscovy', 'central Asian khanates'
@@ -196,6 +218,30 @@ STEPS = [
     ((1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857), 'Benin', 'Kingdom_of_Benin', ALL, ('Sotho',)),
     ((1715, 1720, 1740), 'Benin', 'Kingdom_of_Benin', (1650, 'Benin'), ('Oyo',)),
     ((1871, 1878, 1880, 1890), 'Benin', 'Kingdom_of_Benin', (1857, 'Benin'), (None,)),
+    # 26 December 2026.
+    ((1765, 1783, 1785, 1800, 1810, 1815), 'Maratha Confederacy', 'Maratha_Confederacy', ALL, ('Goa',)),    # it sat 80 km too far south
+    ((1820, 1840, 1849, 1857), COMPANY, 'Company_rule_in_India', ALL, ('Goa',)),
+    ((1600, 1650, 1700, 1715, 1720, 1740, 1765), 'Portuguese Goa', 'Portuguese_India', OLD_GOA,
+     ('Vijayanagara', 'Mughal Empire', 'Maratha', 'Maratha Confederacy')),
+    ((1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857, 1871, 1878, 1880, 1890, 1900, 1910, 1914, 1920, 1930, 1938, 1945, 1947, 1960),
+     'Portuguese Goa', 'Portuguese_India', NEW_GOA, ('Maratha Confederacy', COMPANY, RAJ, 'India')),
+    ((1815,), 'Java (UK)', 'British_interregnum_in_Java', JAVA, ('Dutch East Indies',)),
+    ((1279, 1300), 'Galicia-Volhynia', 'Kingdom_of_Galicia–Volhynia', HALYCH, ('Ryazan',)),
+    ((1279, 1300), 'Rus principalities', 'Appanage_Russia', ALL, ('Ryazan',)),
+    ((1715, 1720, 1740), 'Odawa, Potawatomi and Wyandot', 'Odawa', MICHIGAN, ('Erie',)),       # around the French fort
+    ((1700,), None, None, MICHIGAN, ('Erie',)),
+    ((1700, 1715, 1720, 1740), 'Ohio Country', 'Ohio_Country', OHIO, ('Erie',)),
+    ((1700, 1715, 1720, 1740), None, None, ALL, ('Erie',)),       # Virginia and Pennsylvania east of it
+    ((1530, 1600), 'Portuguese Malacca', 'Portuguese_Malacca', MALACCA, ('Malacca',)),
+    ((1890,), 'Ethiopia', 'Harar', (1900, 'Ethiopia'), ('Harer (Egypt)',)),
+    ((1890,), 'British Somaliland', 'British_Somaliland', (1900, 'British Somaliland'), ('Harer (Egypt)',)),
+    ((1871, 1890), 'Somalia', 'Majeerteen_Sultanate', (1857, 'Somalia'), ('Harer (Egypt)',)),
+    ((1871, 1890), None, None, ALL, ('Harer (Egypt)',)),
+    ((1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857, 1871), 'Emirate of Harar', 'Emirate_of_Harar', HARAR, (BARE, None)),
+    ((1810,), 'Cape Colony', 'Cape_Colony', ALL, ('Dutch settlements',)),
+    ((1815, 1820, 1840, 1849, 1857), 'Cape Colony', 'Cape_Colony', CAPE, ('Dutch East Indies',)),
+    ((1849,), 'Cape Colony', 'Cape_Colony', Shared([(1871, 'Cape Colony'), CAPE_1849]), (BARE, None)),
+    ((1857,), 'Cape Colony', 'Cape_Colony', Shared([(1871, 'Cape Colony'), CAPE]), (BARE, None)),
     ((1650, 1700), 'Viceroyalty of New Spain', 'New_Mexico', Shared([(1715, 'Viceroyalty of New Spain'), box(-109.0, 31.4, -103.0, 37.2)]), (None,)),
 ]
 YEARS = sorted({y for s in STEPS for y in s[0]})
@@ -230,10 +276,21 @@ def step(year, features, new, article, shape, over, log=None):
         rest = [p for p in ps if p not in near] + minus(near, shape)
         if rest:
             out.append({**f, 'geometry': {'type': 'MultiPolygon', 'coordinates': rest}})
+    if BARE in over:
+        free = shape
+        for f in features:
+            near = [p for p in polys(f.get('geometry')) if meets(p, free)] if free else []
+            if near:
+                free = minus(free, near)
+        free = [p for p in free if size([p]) > 0.001]
+        if free:
+            gained.append(free)
     if not gained:
         return features
     if log is not None:
-        log.append((year, new, round(sum(size(g) for g in gained), 1)))
+        log.append((year, new or 'no name', round(sum(size(g) for g in gained), 1)))
+    if new is None:         # left apart: the nameless land around it can be half a continent, too rough to join
+        return out + [{**feature('', year, '', [p for g in gained for p in g]), 'properties': {'NAME': None}}]
     # Join it to what already has that name, so that no border runs through one country.
     whole = gained[0]
     for g in gained[1:]:
@@ -260,12 +317,19 @@ def touches(p, shape):
     return sum((round(x[0], 3), round(x[1], 3)) in ends for q in shape for x in q[0]) > 1
 
 
+def land_in(features):
+    return sum(size(polys(f.get('geometry'))) for f in features)
+
+
 def mend(maps, get, log=None):
     """maps: {year: features}. get(year) gives the features that shapes are taken from."""
     for years, new, article, what, over in STEPS:
         for y in years:
             if y in maps:
+                was = land_in(maps[y])
                 maps[y] = step(y, maps[y], new, article, ALL if what is ALL else shape_of(what, get), over, log)
+                gone = was - land_in(maps[y])
+                assert gone < 0.02, f'{y}, {new}: {gone:.2f} square degrees of land got lost on the way'
     return maps
 
 
@@ -345,6 +409,21 @@ CITIES.update({
     'Sucre': (-65.3, -19.0, {1765: 'Viceroyalty of Peru', 1783: 'Viceroyalty of the Río de la Plata'}),
     'Asuncion': (-57.4, -25.4, {1765: 'Viceroyalty of Peru', 1783: 'Viceroyalty of the Río de la Plata', 1810: 'Paraguay'}),
     'Rio Branco': (-67.8, -10.0, {1900: 'Bolivia', 1910: 'Brazil'}), 'Cayenne': (-52.6, 4.5, {1765: 'French Guiana', 1810: 'Viceroyalty of Brazil', 1820: 'French Guiana'}),
+    'Margao': (74.0, 15.27, {1530: 'Vijayanagara', 1600: 'Portuguese Goa', 1765: 'Portuguese Goa', 1857: 'Portuguese Goa', 1960: 'Portuguese Goa', 1994: 'India'}),
+    'Valpoi': (74.14, 15.53, {1765: 'Maratha Confederacy', 1785: 'Portuguese Goa', 1910: 'Portuguese Goa'}),
+    'Karwar': (74.3, 14.7, {1800: 'Maratha Confederacy', 1857: COMPANY, 1910: RAJ}),
+    'Bandung': (107.6, -6.9, {1810: 'Dutch East Indies', 1815: 'Java (UK)', 1820: 'Dutch East Indies'}),
+    'Lviv (before Poland)': (24.03, 49.84, {1279: 'Galicia-Volhynia', 1300: 'Galicia-Volhynia'}),
+    'Volodymyr': (24.32, 50.85, {1279: 'Galicia-Volhynia', 1300: 'Galicia-Volhynia'}),
+    'Kyiv': (30.5, 50.4, {1279: 'Rus principalities', 1300: 'Rus principalities'}),
+    'Detroit': (-83.3, 42.4, {1715: 'Odawa, Potawatomi and Wyandot', 1740: 'Odawa, Potawatomi and Wyandot', 1650: 'Erie'}),
+    'Akron': (-81.5, 41.2, {1650: 'Erie', 1700: 'Ohio Country', 1740: 'Ohio Country'}),
+    'Malacca': (102.25, 2.25, {1530: 'Portuguese Malacca', 1600: 'Portuguese Malacca'}),
+    'Harar': (42.13, 9.31, {1650: 'Emirate of Harar', 1871: 'Emirate of Harar', 1878: 'Harer (Egypt)', 1890: 'Ethiopia'}),
+    'Berbera': (45.0, 10.3, {1880: 'Harer (Egypt)', 1890: 'British Somaliland', 1900: 'British Somaliland'}),
+    'Karoo': (22.0, -32.0, {1810: 'Cape Colony', 1815: 'Cape Colony', 1857: 'Cape Colony', 1871: 'Cape Colony'}),
+    'Graaff-Reinet': (24.5, -32.2, {1849: 'Cape Colony', 1857: 'Cape Colony'}),
+    'Queenstown': (26.9, -31.9, {1857: 'Cape Colony'}),
     'Benin City': (5.6, 6.3, {1715: 'Benin', 1880: 'Benin', 1765: 'Benin', 1857: 'Benin'}),
 })
 

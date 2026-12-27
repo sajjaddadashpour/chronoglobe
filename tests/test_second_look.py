@@ -61,5 +61,19 @@ class SecondLook(unittest.TestCase):
         self.assertEqual(log, [])
 
 
+class BareLand(unittest.TestCase):
+    """A name laid on land that has no shape or no name, and a shape that loses its name but not its land."""
+    SEA = {'type': 'Feature', 'properties': {'NAME': 'Old'}, 'geometry': {'type': 'MultiPolygon', 'coordinates': [square(0, 0, 4)]}}
+
+    def test_bare_land_gets_a_name_and_the_neighbour_keeps_its_own(self):
+        out = sl.step(1900, [self.SEA], 'New', 'New', [square(2, 0, 4)], (sl.BARE,))
+        self.assertEqual({sl.name(f): round(size(sl.polys(f['geometry'])), 6) for f in out}, {'Old': 16, 'New': 8})
+        self.assertIs(sl.step(1900, out, 'New', 'New', [square(2, 0, 4)], (sl.BARE,)), out)     # nothing left to do
+
+    def test_a_name_goes_and_the_land_stays(self):
+        out = sl.step(1900, [self.SEA], None, None, sl.ALL, ('Old',))
+        self.assertEqual([(sl.name(f), size(sl.polys(f['geometry']))) for f in out], [(None, 16)])
+
+
 if __name__ == '__main__':
     unittest.main()
