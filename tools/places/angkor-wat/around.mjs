@@ -1,10 +1,11 @@
 // Everything round the gallery: the rest of the temple, its terrace, entrance road, wall and moat, the homes of the temple
 // grounds, and the land out to the hills. Where the stone parts stand is mapped (OpenStreetMap); the heights that Glaize gives are
-// kept. Shapes are simpler than in the gallery itself: no carving is copied here. Broken towers are drawn whole, as we think they
+// kept. Shapes are simpler than in the gallery itself: no carving is copied here. suite() makes the halls that a visitor can enter. Broken towers are drawn whole, as we think they
 // were. Homes follow the grid that the laser survey found, but each one, and every tree, is ours (see place.json).
 import { readFileSync } from 'node:fs';
-import { Geo, random } from '../lib.mjs';
-import { bar, eaveLeaf, gable, leaf, moulding } from './carved.mjs';
+import { carve, random } from '../lib.mjs';
+import { Geo } from './shape.mjs';
+import { bar, doorPost, eaveLeaf, gable, leaf, lintel, moulding } from './carved.mjs';
 import { planter } from './garden.mjs';
 import { HOME, hut } from './home.mjs';
 
@@ -36,14 +37,21 @@ export function around(S, z, K) {
   // ---------- pieces that repeat; the near shapes show a grain that the far ones leave out ----------
   // Tile rib over a vault one wide to each side and one high, stretched to size.
   const rib = n => () => { const g = new Geo(), L = ogive(-1, 1, 0, 1, n), o = L.map(([y, h]) => [y * 1.018, h * 1.02 + .006]); for (let i = 0; i + 1 < L.length; i++) for (const s of [-1, 1]) { const a = L[i], b = L[i + 1], A = o[i], B = o[i + 1]; s < 0 ? g.quad([0, ...A], [-.085, ...a], [-.085, ...b], [0, ...B]) : g.quad([.085, ...a], [0, ...A], [0, ...B], [.085, ...b]); } return g; };
-  const none = () => new Geo();
+  const none = () => new Geo(), H2 = Math.PI / 2;
   const gableAt = (el, x, y, h, rot, w, up) => put(el, 'smooth', 'gable', () => gable(1, 1), { x, y, z: h, rot, s: [w, Math.min(1.6, w), up] }, () => { const g = new Geo(), L = [[1.02, 0], [.93, .3], [.62, .62], [.3, .86], [0, 1.24], [-.3, .86], [-.62, .62], [-.93, .3], [-1.02, 0]], In = k => L.map(([a, b]) => [a * k, b * k]); g.slab(L, 'x', .02, .3); for (const [o, i, y] of [[1, .86, -.07], [.7, .58, -.03]]) for (let n = 0; n + 1 < L.length; n++) g.slab([In(o)[n], In(o)[n + 1], In(i)[n + 1], In(i)[n]], 'x', y, .04); g.slab([[-.13, 0], [.13, 0], [.2, .22], [0, .5], [-.2, .22]], 'x', -.06, .04); return g; }, 42);
-  const windowAt = (el, x, y, h, rot, k = 1) => {
-    put(el, 'hollow', 'window', () => new Geo().quad([-.62, -.02, 0], [.62, -.02, 0], [.62, -.02, 1.5], [-.62, -.02, 1.5]), { x, y, z: h, rot, s: k });
+  const windowAt = (el, x, y, h, rot, k = 1, dark = true) => { // dark: a dark sheet behind the bars; otherwise a real opening, or a false window on the bare wall
+    if (dark) put(el, 'hollow', 'window', () => new Geo().quad([-.62, -.02, 0], [.62, -.02, 0], [.62, -.02, 1.5], [-.62, -.02, 1.5]), { x, y, z: h, rot, s: k });
     put(el, 'smooth', 'frame', () => { const g = new Geo().box(-.8, .8, -.1, .02, -.16, 0).box(-.8, .8, -.1, .02, 1.5, 1.68).box(-.78, -.62, -.08, .02, 0, 1.5).box(.62, .78, -.08, .02, 0, 1.5), b = bar(1.5)(); for (let i = 0; i < 6; i++) g.add(b, { x: -.52 + i * .208, y: -.05 }); return g; }, { x, y, z: h, rot, s: k },
       () => { const g = new Geo().box(-.8, .8, -.1, .02, -.16, 0).box(-.8, .8, -.1, .02, 1.5, 1.68).box(-.78, -.62, -.08, .02, 0, 1.5).box(.62, .78, -.08, .02, 0, 1.5); for (let i = 0; i < 6; i++) g.quad([-.58 + i * .208, -.06, 0], [-.46 + i * .208, -.06, 0], [-.46 + i * .208, -.06, 1.5], [-.58 + i * .208, -.06, 1.5]); return g; }, 34);
   };
-  const doorAt = (el, x, y, h, rot, w = .75, up = 2.3) => (put(el, 'hollow', 'door', () => new Geo().quad([-1, -.03, 0], [1, -.03, 0], [1, -.03, 1], [-1, -.03, 1]), { x, y, z: h, rot, s: [w, 1, up] }), put(el, 'smooth', 'door-frame', () => { const g = new Geo(); for (const s of [-1, 1]) { const a = s < 0 ? -1.34 : 1; g.box(a, a + .34, -.16, .02, 0, 1).box(a - .06, a + .40, -.2, .02, 0, .1).box(a - .06, a + .40, -.2, .02, .92, 1); } return g.box(-1.45, 1.45, -.2, .02, 1, 1.19).box(-1.6, 1.6, -.26, .02, 1.19, 1.25); }, { x, y, z: h, rot, s: [w, 1, up] }));
+  // kind 'open': a doorway one can walk through, with ringed posts and a carved lintel. 'blind': a false door cut in the stone, as the Khmer made them.
+  const doorAt = (el, x, y, h, rot, w = .75, up = 2.3, kind = 'blind') => {
+    const s = [w, 1, up], frame = () => { const g = new Geo(); for (const s of [-1, 1]) { const a = s < 0 ? -1.34 : 1; g.box(a, a + .34, -.16, .02, 0, 1).box(a - .06, a + .40, -.2, .02, 0, .1).box(a - .06, a + .40, -.2, .02, .92, 1); } return g.box(-1.45, 1.45, -.2, .02, 1, 1.19).box(-1.6, 1.6, -.26, .02, 1.19, 1.25); };
+    put(el, 'smooth', 'door-frame', frame, { x, y, z: h, rot, s });
+    if (kind === 'blind') put(el, 'smooth', 'false-door', () => { const g = new Geo().box(-1, 1, -.05, .02, 0, 1).box(-.09, .09, -.13, 0, 0, 1); for (const s of [-1, 1]) for (const [a, b] of [[.05, .3], [.36, .64], [.7, .95]]) g.box(s < 0 ? -.88 : .2, s < 0 ? -.2 : .88, -.09, 0, a, b).box(s < 0 ? -.74 : .34, s < 0 ? -.34 : .74, -.12, 0, a + .05, b - .05); for (let i = 0; i < 5; i++) g.ball(0, -.13, .1 + i * .2, .13, .05, .035, 8, 4); return g; }, { x, y, z: h, rot, s }, () => new Geo().box(-1, 1, -.05, .02, 0, 1).box(-.09, .09, -.13, 0, 0, 1), 40);
+    for (const q of [-1, 1]) { const [a, b] = turn(q * (w + .17), -.3, rot); put(el, 'smooth', 'ringed-post', doorPost(1), { x: x + a, y: y + b, z: h, rot, s: [1, 1, up] }, none, 40); }
+    const [a, b] = turn(0, -.42, rot); put(el, 'smooth', 'lintel', () => lintel(1, .55), { x: x + a, y: y + b, z: h + up, rot, s: [w * 1.42, 1, 1] }, () => new Geo().box(-1, 1, 0, .25, 0, .55), 40);
+  };
   const vaultAt = (el, x, y, h, rot, L, w, rise) => { // roof along local x, with ribs, eave leaves and a crest
     const V = vault(w, rise); S.mesh(el, 'roof').add(new Geo().slab(V, 'y', -L / 2, L / 2).box(-L / 2, L / 2, -.14, .14, Math.max(...V.map(q => q[1])) - .1, Math.max(...V.map(q => q[1])) + .16), { x, y, z: h, rot });
     const n = Math.max(1, Math.round(L / .34)); for (let i = 0; i < n; i++) { const u = (i + .5) * L / n - L / 2, [a, b] = turn(u, 0, rot); put(el, 'roof', 'rib', rib(5), { x: x + a, y: y + b, z: h, rot, s: [1, w, rise] }, none, 85); for (const s of [-1, 1]) { const [c, d] = turn(u, s * w, rot); put(el, 'roof', 'eave', eaveLeaf, { x: x + c, y: y + d, z: h - .05, rot: rot + (s > 0 ? Math.PI : 0), s: 1.2 }, none, 42); } }
@@ -60,16 +68,17 @@ export function around(S, z, K) {
     }
     if (solid) { const [a, b] = turn(L / 2 + (base ? 1.5 : .1), w + (base ? 1.5 : .1), rot), A = Math.abs(a), B = Math.abs(b), E = Math.abs(turn(L / 2 + (base ? 1.5 : .1), -w - (base ? 1.5 : .1), rot)[0]), F = Math.abs(turn(L / 2 + (base ? 1.5 : .1), -w - (base ? 1.5 : .1), rot)[1]); S.solid(x - Math.max(A, E), x + Math.max(A, E), y - Math.max(B, F), y + Math.max(B, F), h - base - 1, h + wall); }
   };
-  const cross = (el, x, y, rot, L, w, M, v, h, wall, rise, o = {}) => { hall(el, x, y, rot, L, w, h, wall, rise, o); hall(el, x, y, rot + Math.PI / 2, M, v, h, wall, rise, o); };
+  const cross = (el, x, y, rot, L, w, M, v, h, wall, rise, o = {}) => { hall(el, x, y, rot, L, w, h, wall, rise, o); if (M) hall(el, x, y, rot + Math.PI / 2, M, v, h, wall, rise, o); };
 
   // Tower with many corners: a cross-shaped plan stepped in, storeys that shrink, and a crown of lotus petals.
   const RED = (() => { const q = [[1, .40], [.90, .40], [.90, .60], [.77, .60], [.77, .77], [.60, .77], [.60, .90], [.40, .90], [.40, 1]]; return [0, 1, 2, 3].flatMap(i => q.map(p => turn(...p, i * Math.PI / 2))); })();
-  const tower = (r, body, tall, floors, plain) => () => { // r: half width; body: height of the walls; tall: height of the whole
+  const tower = (r, body, tall, floors, plain, hollow) => () => { // hollow: the lowest part is left to suite(), which cuts rooms into it
+    // r: half width; body: height of the walls; tall: height of the whole
     const g = new Geo(), rings = (L, P0) => { for (let i = 0; i + 1 < L.length; i++) for (let j = 0; j < P0.length; j++) { const a = P0[j], b = P0[(j + 1) % P0.length], [r0, z0] = L[i], [r1, z1] = L[i + 1]; g.quad([a[0] * r0, a[1] * r0, z0], [b[0] * r0, b[1] * r0, z0], [b[0] * r1, b[1] * r1, z1], [a[0] * r1, a[1] * r1, z1]); } };
     const storey = (r0, r1, z0, H, foot) => { const at = t => z0 + H * t; rings([[r0 * 1.05, z0], [r0 * 1.05, at(foot * .5)], [r0, at(foot)], [r0, at(.60)], [r0 * 1.05, at(.65)], [r0 * 1.02, at(.70)], [r0 * 1.11, at(.79)], [r0 * 1.11, at(.86)], [r0 * 1.03, at(.92)], [r1 * 1.05, at(1)]], RED); };
     const flame = (x, y, h, a, tallness, wide) => { const l = new Geo(); leaf(l, [0, 0], [0, 1], tallness, wide, 0, wide * .5); g.add(l, { x, y, z: h, rot: a }); };
     const crownAt = body + (tall - body) * .74, R = Array.from({ length: floors + 1 }, (_, i) => r * (1 - .50 * (i / floors) ** 1.55)), W = Array.from({ length: floors }, (_, i) => 1.18 - .36 * i / (floors - 1)), sum = W.reduce((a, b) => a + b, 0);
-    storey(r, R[0] * .97, 0, body, .12); let h = body;
+    if (hollow) rings([[r, body * .60], [r * 1.05, body * .65], [r * 1.02, body * .70], [r * 1.11, body * .79], [r * 1.11, body * .86], [r * 1.03, body * .92], [R[0] * .97 * 1.05, body]], RED); else storey(r, R[0] * .97, 0, body, .12); let h = body;
     for (let i = 0; i < floors; i++) {
       const H = (crownAt - body) * W[i] / sum, k = R[i] * .97; storey(k, R[i + 1] * .97, h, H, .1);
       for (const [n, p] of RED.entries()) { const m = Math.hypot(...p), a = Math.atan2(p[1], p[0]) + Math.PI / 2; if (!plain && n % 9 % 2 === 0) flame(p[0] * k * 1.08, p[1] * k * 1.08, h + H * .84, a, H * .44, k * .085 / m); }
@@ -88,6 +97,38 @@ export function around(S, z, K) {
     for (const s of [-1, 1]) { const a = s < 0 ? -w - .5 : w; g.box(a, a + .5, -n * tread * .55, 0, low - .3, high - .03).box(a, a + .5, -n * tread, -n * tread * .55, low - .3, low + (high - low) * .5); } S.mesh(el, mat).add(g, { x, y, rot }); if (!walk) return;
     const [a, b] = turn(-w, -n * tread, rot), [c, d] = turn(w, 0, rot), side = Math.abs(Math.sin(rot)) > .5, up = side ? c > a : d > b; S.ramp(x + Math.min(a, c), x + Math.max(a, c), y + Math.min(b, d), y + Math.max(b, d), side ? 'x' : 'y', up ? low : high, up ? high : low);
   };
+  // ---------- halls one can walk through ----------
+  // Several halls on one floor, joined where they cross. Walls are cut open for doors, windows and rows of pillars; the ceiling is flat and of wood.
+  // part: { x, y, r: 0 or a quarter turn, L, w: half width, wall, rise, ends: [low end, high end], sides: [right, left], doors: [[along, side]], base, room, rows }
+  // ends: 0 nothing, 1 a door, 'blind' a false door, { v, w } a door beside the middle. sides: 'windows', 'false', 'pillars' or 0.
+  const suite = (el, h, ceil, parts, towers = []) => {
+    const solids = [], holes = [], lids = [], O = parts.map(p => { const s = p.r ? [p.w, p.L / 2] : [p.L / 2, p.w]; return [p.x - s[0], p.x + s[0], p.y - s[1], p.y + s[1]]; });
+    const inside = (x, y, me) => O.some((q, i) => i !== me && x > q[0] && x < q[1] && y > q[2] && y < q[3]), swell = ([a, b, c, d], k, z0, z1) => solids.push([a - k, b + k, c - k, d + k, h + z0, h + z1]);
+    parts.forEach((p, me) => {
+      const { x, y, r, L, w, wall, rise, ends = [1, 1], sides = ['windows', 'windows'], doors = [], base = 0, rows = 0, windows = 3 } = p, t = .6, room = p.room || w - t, at = (u, v) => { const [a, b] = turn(u, v, r); return [x + a, y + b]; };
+      const B = (u0, u1, v0, v1, z0, z1) => { const [a, b] = at(u0, v0), [c, d] = at(u1, v1); return [Math.min(a, c), Math.max(a, c), Math.min(b, d), Math.max(b, d), h + z0, h + z1]; }, q = O[me];
+      swell(q, 0, 0, wall); for (const [k, a, b] of [[.16, 0, .28], [.08, .28, .46], [.12, .46, .54], [.04, .54, .66], [.08, wall - .84, wall - .7], [.14, wall - .42, wall - .26], [.28, wall - .26, wall]]) swell(q, k, a, b);
+      const e = [-1, 1].map(s => inside(...at(s * (L / 2 + .15), 0), me)), R = B(-L / 2 + (e[0] ? 0 : t), L / 2 - (e[1] ? 0 : t), -room, room, 0, ceil); holes.push(R); lids.push([...R.slice(0, 4), h + ceil - .1, h + ceil + .05]); for (let i = 0, n = Math.round((L - 1.2) / 1.6); i <= n; i++) { const u = (i / n - .5) * (L - 1.4); if ([-.4, 0, .4].every(o => !inside(...at(u + o, room - .05), me) && !inside(...at(u + o, .05 - room), me))) S.mesh(el, 'wood').box(...B(u - .06, u + .06, -room, room, ceil - .19, ceil - .09)); }
+      vaultAt(el, x, y, h + wall, r, L - .3, w + .3, rise);
+      for (const s of [-1, 1]) {
+        const k = s > 0 ? 1 : 0, d = ends[k], turned = r + s * H2, up = Math.min(2.5, wall * .56);
+        if (d) gableAt(el, ...at(s * (L / 2 + .06), 0), h + wall - .02, turned, w + .25, rise * 1.42);
+        if (d && !e[k]) { const v = d.v || 0, dw = d.w || Math.min(.95, w * .36); doorAt(el, ...at(s * (L / 2 + .02), v), h, turned, dw, up, d === 'blind' ? 'blind' : 'open'); if (d !== 'blind') holes.push(s > 0 ? B(L / 2 - t - .01, L / 2 + .4, v - dw, v + dw, 0, up) : B(-L / 2 - .4, -L / 2 + t + .01, v - dw, v + dw, 0, up)); }
+        const side = sides[k], face = s > 0 ? Math.PI : 0, cut = (u, half, z0, z1, out) => holes.push(s > 0 ? B(u - half, u + half, room - .01, w + out, z0, z1) : B(u - half, u + half, -w - out, -room + .01, z0, z1)), clear = (u, m) => [-m, 0, m].every(o => !inside(...at(u + o, s * (w + .15)), me)), own = doors.filter(q => q[1] === s), away = (u, m) => own.every(q => Math.abs(q[0] - u) > m);
+        for (const [u] of own) { doorAt(el, ...at(u, s * (w + .02)), h, r + face, .75, up, 'open'); cut(u, .75, 0, up, .4); }
+        if (side === 'pillars') { const n = Math.max(1, Math.round((L - 1) / 2.3)), g = (L - 1) / n; for (let i = 0; i < n; i++) { const u = (i + .5 - n / 2) * g; if (clear(u, g / 2) && away(u, 2)) cut(u, g / 2 - .24, 0, Math.min(2.9, ceil - .5), .4); } }
+        else if (side) { const n = Math.floor((L - 1.5) / windows), k1 = Math.min(1.2, (ceil - .4 - wall * .24) / 1.6); for (let i = 0; i < n; i++) { const u = (i + .5 - n / 2) * windows; if (!clear(u, .9) || !away(u, 2.1)) continue; windowAt(el, ...at(u, s * w), h + wall * .24, r + face, k1, false); if (side === 'windows') cut(u, .62 * k1, wall * .24, wall * .24 + 1.5 * k1, .001); } }
+      }
+      if (rows) for (let i = 0, n = Math.max(1, Math.round((L - 1) / 2.3)); i <= n; i++) for (const s of [-1, 1]) { const [a, b] = at((i - n / 2) * (L - 1) / n, s * rows); // in line with the pillars of the wall
+        if ([-.5, .5].some(o => [-.5, .5].some(m => inside(a + o, b + m, me)))) continue; put(el, 'smooth', 'inner' + ceil, K.pillar(.36, ceil - .1), { x: a, y: b, z: h, rot: 0 }, () => new Geo().box(-.18, .18, -.18, .18, 0, ceil - .1), 26); S.post(a, b, .2, h, h + ceil); }
+      const out = base ? 1.45 : 0; if (base) { const f = base / 2.45, m = moulding(S.mesh(el, 'sandstone'), rect(...q), STEP.slice(0, 17).map(([d, u]) => [1.5 - d, h - base + u * f])); S.mesh(el, 'sandstone').cap(m(1.4), h); S.solid(q[0] - 1.35, q[1] + 1.35, q[2] - 1.35, q[3] + 1.35, h - base - .5, h - .3); }
+      S.floor(q[0] - out, q[1] + out, q[2] - out, q[3] + out, h);
+    });
+    for (const { x, y, r, body } of towers) for (const [a, b] of [[1, .4], [.9, .6], [.77, .77], [.6, .9], [.4, 1]]) { const q = [x - r * a, x + r * a, y - r * b, y + r * b]; swell(q, 0, 0, body * .62); swell(q, .16, 0, .28); swell(q, .08, .28, .66); }
+    const walls = carve(solids, holes, { lo: h + .7, hi: h + 1.9 }); S.mesh(el, 'sandstone').add(walls.geo); for (const [a, b, c, d] of walls.stops) S.solid(a, b, c, d, h, h + 4);
+    S.mesh(el, 'wood').add(carve(lids, [], { base: false }).geo);
+  };
+
   // Balustrade shaped as a snake's body on blocks.
   const naga = (el, x0, y0, x1, y1, h) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(L / 2.4)), rot = Math.atan2(y1 - y0, x1 - x0); S.mesh(el, 'smooth').bar([[x0, y0, h + .72], [x1, y1, h + .72]], .19, 7); for (let i = 0; i <= n; i++) put(el, 'smooth', 'block', () => new Geo().box(-.24, .24, -.2, .2, 0, .56), { x: x0 + (x1 - x0) * i / n, y: y0 + (y1 - y0) * i / n, z: h, rot }); S.nav.bars ||= []; S.nav.bars.push({ l: [x0, y0, x1, y1, .15], z: h - .1, h: h + 1 });
     for (const [x, y, r] of [[x0, y0, rot + Math.PI / 2 + Math.PI], [x1, y1, rot + Math.PI / 2]]) put(el, 'smooth', 'heads', () => { const g = new Geo(); for (let i = 0; i < 7; i++) { const a = (i - 3) * .3; leaf(g, [Math.sin(a) * .3, .55 + .1 * Math.cos(a)], [Math.sin(a), Math.cos(a)], .74 - .04 * Math.abs(i - 3), .12, -.02, .13); } g.slab(Array.from({ length: 15 }, (_, i) => { const a = (i / 14 - .5) * 2.5; return [Math.sin(a) * .92, .5 + Math.cos(a) * (.92 + .1 * Math.cos(a * 2))]; }).concat([[-.3, .1], [.3, .1]]).reverse(), 'x', .02, .13); return g.ball(0, .05, .62, .3, .22, .4, 8, 6); }, { x, y, z: h, rot: r }); };
@@ -139,40 +180,72 @@ export function around(S, z, K) {
     const at = (u, v) => { const [a, b] = turn(u, Y(v), rot); return { x: x + a, y: y + b, rot }; }, n = Math.round(L / 2.11), box = (w, h) => () => new Geo().box(-w / 2, w / 2, -w / 2, w / 2, 0, h);
     for (let i = 0; i <= n; i++) for (const [h, v] of [[2.8, (K.inner + K.innerS) / 2], [2.02, (K.outer + K.outerS) / 2]]) put(el, 'smooth', 'pillar' + h, K.pillar(.4, h), { ...at(-L / 2 + .25 + (L - .5) * i / n, v), z: P + low }, box(.4, h), 26);
     const c = (K.innerS + K.N) / 2, w = (K.N - K.innerS) / 2 + .3, m = Math.round(L / .34); for (let i = 0; i < m; i++) { const u = (i + .5) * L / m - L / 2; put(el, 'roof', 'rib', rib(5), { ...at(u, c), z: top + low, s: [1, w, 1.7] }, none, 85); put(el, 'roof', 'low-rib', () => { const e = new Geo(), Q = A.map(([a, b]) => [a - K.innerS, b - P - 2.3]); for (let i = 0; i + 1 < Q.length; i++) { const a = Q[i], b = Q[i + 1]; e.quad([0, a[0], a[1] + .06], [-.085, ...a], [-.085, ...b], [0, b[0], b[1] + .06]).quad([.085, ...a], [0, a[0], a[1] + .06], [0, b[0], b[1] + .06], [.085, ...b]); } return e; }, { ...at(u, K.innerS), z: P + 2.3 + low }, none, 70); for (const [v, h] of [[K.innerS - .3, top], [K.outerS - .3, P + 2.3]]) put(el, 'roof', 'eave', eaveLeaf, { ...at(u, v), z: h - .04 + low, s: 1.2 }, none, 42); }
-    const q = [at(-L / 2, K.SO), at(L / 2, K.N + .5)]; S.solid(Math.min(q[0].x, q[1].x), Math.max(q[0].x, q[1].x), Math.min(q[0].y, q[1].y), Math.max(q[0].y, q[1].y), z, P + low + 4);
+    const area = (v0, v1) => { const p = at(-L / 2, v0), q = at(L / 2, v1); return [Math.min(p.x, q.x), Math.max(p.x, q.x), Math.min(p.y, q.y), Math.max(p.y, q.y)]; };
+    S.floor(...area(K.SO + .7, K.N), P + low); S.solid(...area(K.SO + .7, K.N), z, P + low - .3); S.solid(...area(K.wallFace, K.N), P + low, P + low + 4);
+    for (let i = 0; i <= n; i++) for (const v of [(K.inner + K.innerS) / 2, (K.outer + K.outerS) / 2]) { const p = at(-L / 2 + .25 + (L - .5) * i / n, v); S.post(p.x, p.y, .24, P + low, P + low + 2.8); }
   };
-  const H2 = Math.PI / 2, el = 'temple', gateway = (e, x, y, rot, L, w, M, v, h, base) => { cross(e, x, y, rot, L, w, M, v, h, 5.2, 2.1, { base, windows: 2.7 }); };
-  wing(el, 57.3, -80.9, 0, 75.7); wing(el, -44, 82.2, Math.PI, 105); wing(el, 57, 82.2, Math.PI, 76); for (const [y, L] of [[-55.5, 51], [55.8, 53]]) { wing(el, -97.3, y, -H2, L); wing(el, 99.8, y, H2, L); }
-  for (const [x, y] of [[-98.6, 86.3], [102.3, 86.3], [102.3, -85.2]]) { const e = x < 0 ? -1 : 1, n = y < 0 ? -1 : 1; gateway(el, x + e * 2.2, y, 0, 19, 3.6, 0, 0, P, 3.2); hall(el, x, y + n * 1.2, H2, 18.5, 3.6, P, 5.2, 2.1, { base: 3.2, windows: 2.7 }); }
-  gateway(el, 14, 93, H2, 24, 4.4, 15, 3.4, P, 3.2); // north gate
-  for (const s of [-1, 1]) { const x = s < 0 ? -102 : 104; hall(el, x, -.6, H2, 60, 3.6, P, 5.0, 2.1, { base: 3.2, windows: 3 }); hall(el, x + s * 3.6, -.6, 0, 21, 4.2, P, 6.0, 2.5, { base: 3.2, windows: 2.7 }); for (const y of [-24.6, 23.4]) hall(el, x + s * 1.6, y, 0, 18, 3.2, P, 5.3, 2.1, { base: 3.2, windows: 2.7 }); }
-  // the covered cross behind the west gates, and the two libraries of the first court
-  for (const y of [-23.8, -.2, 23.3]) hall(el, -73, y, 0, 47, 2.4, P, y === -.2 ? 6.6 : 5.4, 2, { ends: [0, 0] }); hall(el, -74.5, -.6, H2, 60, 2.6, P, 6.2, 2, {});
-  const library = (e, x, y, h, base, L, w, M, v, wall) => cross(e, x, y, 0, L, w, M, v, h + base, wall, 1.9, { base, windows: 2.4 }); for (const y of [-67, 67.8]) library(el, -75.5, y, .6, 3.6, 26, 3.2, 15, 2.6, 4.4);
+  const el = 'temple';
+  wing(el, 57.225, -80.9, 0, 75.55); wing(el, -40.85, 82.2, Math.PI, 100.9); wing(el, 56.7, 82.2, Math.PI, 76.6);
+  wing(el, -97.3, -55.75, -H2, 50.3); wing(el, -97.3, 53.825, -H2, 48.85); wing(el, 99.8, -53.875, H2, 46.55); wing(el, 99.8, 53.825, H2, 48.85);
+  const stair = (e, x, y, rot, w, high = P, low = 0, tread) => steps(e, 'sandstone', x, y, rot, w, high, low, tread), G1 = { wall: 5.2, rise: 2.1, base: 3.2 }, beside = v => ({ v, w: .72 });
+  // corner pavilions: two halls that cross, with a door to each gallery and a stair on each outer side
+  suite(el, P, 4, [{ x: -100.8, y: 86.3, r: 0, L: 19, w: 3.6, ends: [1, beside(-1.8)], ...G1 }, { x: -98.6, y: 87.5, r: H2, L: 18.5, w: 3.6, ends: [beside(1.25), 1], ...G1 }]); stair(el, -111.7, 86.3, -H2, 1.3); stair(el, -98.6, 98.15, Math.PI, 1.3);
+  suite(el, P, 4, [{ x: 104.5, y: 86.3, r: 0, L: 19, w: 3.6, ends: [beside(-1.8), 1], ...G1 }, { x: 102.3, y: 87.5, r: H2, L: 18.5, w: 3.6, ends: [beside(.2), 1], ...G1 }]); stair(el, 115.4, 86.3, H2, 1.3); stair(el, 102.3, 98.15, Math.PI, 1.3);
+  suite(el, P, 4, [{ x: 104.5, y: -85.2, r: 0, L: 19, w: 3.6, ends: [beside(1.9), 1], ...G1 }, { x: 102.3, y: -86.4, r: H2, L: 18.5, w: 3.6, ends: [1, beside(.2)], ...G1 }]); stair(el, 115.4, -85.2, H2, 1.3); stair(el, 102.3, -97.05, 0, 1.3);
+  suite(el, P, 4, [{ x: 14, y: 93, r: H2, L: 24, w: 4.4, doors: [[-8.5, -1], [-8.5, 1]], ...G1 }, { x: 14, y: 93, r: 0, L: 15, w: 3.4, ends: ['blind', 'blind'], ...G1 }]); stair(el, 14, 79.6, 0, 1.6); stair(el, 14, 106.4, Math.PI, 1.6); // north gate
+  suite(el, P, 4, [{ x: 104, y: -.6, r: H2, L: 60, w: 3.6, ends: [beside(1.95), beside(1.95)], ...G1 }, { x: 107.6, y: -.6, r: 0, L: 21, w: 4.2, ...G1, wall: 6, rise: 2.5 }, ...[-24.2, 23.35].map(y => ({ x: 105.6, y, r: 0, L: 18, w: 3.2, ...G1 }))]); // east gates
+  stair(el, 95.7, -.6, -H2, 1.6); for (const y of [-24.2, 23.35]) { stair(el, 95.2, y, -H2, 1.3); stair(el, 116, y, H2, 1.3); }
+  stair(el, 14.15, -80.8, Math.PI, 1.2); // the middle gate of the south side opens to the court
+  // West gates, and behind them the covered cross round four tanks (Glaize): a wide nave with side aisles, and a closed gallery north and south.
+  const CX = -74.5, CY = [-24.2, -.2, 23.35], DK = [-97, -55.4, -31, 30], TANK = 1.5, tanks = [[-95.4, CX - 4.1], [CX + 4.1, -61.4]].flatMap(([a, b]) => [[a, b, CY[0] + 3.9, CY[1] - 3.9, 1], [a, b, CY[1] + 3.9, CY[2] - 3.9, -1]]);
+  suite(el, P, 4, [{ x: -102, y: -.6, r: H2, L: 60, w: 3.6, ends: [beside(-2.05), beside(-2.05)], ...G1 }, { x: -105.6, y: -.6, r: 0, L: 21, w: 4.2, ...G1, wall: 6, rise: 2.5 }, ...[CY[0], CY[2]].map(y => ({ x: -103.6, y, r: 0, L: 18, w: 3.2, ...G1 })),
+    ...CY.map((y, i) => ({ x: -80, y, r: 0, L: 40, w: 3.6, wall: i === 1 ? 6.4 : 5.4, rise: 2.1, rows: i === 1 ? 1.75 : 0, sides: [i ? 'pillars' : 'false', i < 2 ? 'pillars' : 'false'] })), { x: CX, y: -.6, r: H2, L: 60, w: 3.6, wall: 6, rise: 2.1, rows: 1.75, sides: ['pillars', 'pillars'] }]);
+  stair(el, -117.5, -.6, -H2, 1.6, P, 2.6); for (const y of [CY[0], CY[2]]) stair(el, -114, y, -H2, 1.3); stair(el, CX, DK[2], 0, 1.4); stair(el, CX, DK[3], Math.PI, 1.4);
+  S.mesh(el, 'sandstone').add(carve([[...DK, 0, P], [DK[0], DK[1], DK[2] - .3, DK[3] + .3, 0, .5], [DK[0], DK[1], DK[2] - .2, DK[3] + .2, P - .4, P - .12]], tanks.flatMap(([a, b, c, d]) => [[a, b, c, d, P - .35, P], [a + .2, b - .2, c + .2, d - .2, P - .8, P - .35], [a + .1, b - .1, c + .1, d - .1, TANK + .35, P - .8], [a + .3, b - .3, c + .3, d - .3, TANK, TANK + .35]])).geo);
+  for (const [c, d] of [[DK[2], tanks[0][2]], [tanks[0][3], tanks[1][2]], [tanks[1][3], DK[3]]]) S.floor(DK[0], DK[1], c, d, P); for (const [a, b] of [[DK[0], tanks[0][0]], [tanks[0][1], tanks[2][0]], [tanks[2][1], DK[1]]]) S.floor(a, b, tanks[0][2], tanks[1][3], P);
+  for (const [a, b, c, d, s] of tanks) { S.floor(a, b, c, d, TANK); stair(el, (a + b) / 2, s > 0 ? d : c, s > 0 ? 0 : Math.PI, .8, P, TANK); }
+  for (const y of CY) { // stairs to the second level, under roofs that climb in three steps
+    stair(el, -54.8, y, -H2, 1.35, HIGH2, P, .195); for (const s of [-1, 1]) S.solid(-60, -54.9, y + s * 2.15 - .3, y + s * 2.15 + .3, P, HIGH2 + 2.5);
+    for (let i = 0; i < 3; i++) { const x = -59 + i * 1.85, f = P + 2.2 * (i + 1); for (const s of [-1, 1]) { const v = y + s * 2.15; S.mesh(el, 'sandstone').box(x - .93, x + .93, v - .3, v + .3, P, f + 2.7); S.mesh(el, 'smooth').box(x - .93, x + .93, v - .4, v + .4, f + 2.5, f + 2.7); } vaultAt(el, x, y, f + 2.7, 0, 1.86, 2.6, 1.7); gableAt(el, x - .93, y, f + 2.68, -H2, 2.6, 2.5); }
+  }
+  const library = (e, x, y, h, base, L, w, M, v, wall) => cross(e, x, y, 0, L, w, M, v, h + base, wall, 1.9, { base, windows: 2.4 }); for (const y of [-67, 67.8]) library(el, -75.5, y, 0, 4.2, 26, 3.2, 15, 2.6, 4.4);
 
   // ---------- the second gallery with its corner towers, then the high pyramid ----------
   const base = (a, b, c, d, prof, top) => { const Q = moulding(S.mesh(el, 'sandstone'), rect(a, b, c, d), prof); S.mesh(el, 'sandstone').cap(Q(prof[prof.length - 1][0]), top); };
   base(-53, 67.2, -50, 51.6, [[2.6, .4], [2.6, 1.6], [2.1, 2.3], [1.9, 3.4], [1.9, 4.6], [2.3, 5.3], [2.3, 5.9], [1.5, 6.8], [1.3, 7.8], [1.3, 8.6], [1.7, 9.2], [1.7, HIGH2]], HIGH2);
-  for (const [x, y, r, L] of [[7.2, -47.2, 0, 112], [7.2, 48.6, 0, 112], [-50.4, .6, H2, 94], [64.6, .6, H2, 94]]) hall(el, x, y, r, L, 2.4, HIGH2, 4.4, 2, { ends: [0, 0], windows: 3.1, solid: false });
-  for (const [x, y] of [[-50.4, -47.2], [64.6, -47.2], [-50.4, 48.6], [64.6, 48.6]]) { cross(el, x, y, 0, 15, 2.6, 15, 2.6, HIGH2, 5, 2, { windows: 9, solid: false }); put(el, 'sandstone', 'tower2', tower(3.7, 7.6, 19.5, 4), { x, y, z: HIGH2, rot: 0 }, tower(3.7, 7.6, 19.5, 4, true), 120); }
-  for (const [x, y, r] of [[14.6, -54.5, H2], [14.6, 56, H2], [73, 0, 0], [-50, -.4, 0], [-50, -23.8, 0], [-50, 23.3, 0]]) hall(el, x, y, r, 17, 3, HIGH2, 5, 2.1, { windows: 4, solid: false });
+  const C2 = [[-50.4, -47.2], [64.6, -47.2], [-50.4, 48.6], [64.6, 48.6]], g2 = { w: 1.85, wall: 4.4, rise: 1.8, windows: 3.1 }, a2 = { w: 3, wall: 5, rise: 2.1 }, c2 = { L: 8, w: 2.6, wall: 5, rise: 2 };
+  suite(el, HIGH2, 3.4, [ // closed to the outside, where the windows are false; barred windows to the court
+    { x: 7.2, y: -47.2, r: 0, L: 112, sides: ['false', 'windows'], ...g2 }, { x: 7.2, y: 48.6, r: 0, L: 112, sides: ['windows', 'false'], ...g2 }, { x: -50.4, y: .6, r: H2, L: 94, sides: ['windows', 'false'], ...g2 }, { x: 64.6, y: .6, r: H2, L: 94, sides: ['false', 'windows'], ...g2 },
+    ...C2.flatMap(([x, y]) => [{ x, y, r: 0, ...c2, ends: [x < 0 ? 'blind' : 1, x < 0 ? 1 : 'blind'] }, { x, y, r: H2, ...c2, ends: [y < 0 ? 'blind' : 1, y < 0 ? 1 : 'blind'] }]),
+    ...CY.map(y => ({ x: -47.9, y, r: 0, L: 12.8, ...a2 })), { x: 14.6, y: -47.4, r: H2, L: 7.8, ends: ['blind', 1], ...a2 }, { x: 14.6, y: 48.8, r: H2, L: 7.8, ends: [1, 'blind'], ...a2 }, { x: 64.75, y: 0, r: 0, L: 7.6, ends: [1, 'blind'], ...a2 }], C2.map(([x, y]) => ({ x, y, r: 3.7, body: 7.6 })));
+  for (const [x, y] of C2) put(el, 'sandstone', 'tower2', tower(3.7, 7.6, 19.5, 4, false, true), { x, y, z: HIGH2, rot: 0 }, tower(3.7, 7.6, 19.5, 4, true, true), 120);
+  S.floor(-54.9, 68.9, -51.7, 53.3, HIGH2); S.solid(-55.2, 69.4, -52.2, 53.8, z, 7.6);
   for (const y of [-15.4, 13.6]) library(el, -33.4, y, HIGH2, 1.4, 17, 2.1, 11, 1.8, 3);
   const cx = 14.1, X3 = [-17.6, 45.8], Y3 = [-31.8, 31.8]; // the third level
   base(...X3, ...Y3, [[4.3, HIGH2], [4.3, HIGH2 + .7], [3.9, HIGH2 + 1.1], [3.5, HIGH2 + 1.9], [3.5, HIGH2 + 2.7], [3.8, HIGH2 + 3.1], [3.8, HIGH2 + 3.7], [3.3, HIGH2 + 4.3], [3.2, HIGH2 + 5.1], [2.0, HIGH2 + 5.1], [2.0, HIGH2 + 5.8], [1.6, HIGH2 + 6.2], [1.3, HIGH2 + 7], [1.3, HIGH2 + 8.1], [1.7, HIGH2 + 8.6], [1.7, HIGH2 + 9.3], [1.1, HIGH2 + 9.8], [.9, HIGH3]], HIGH3);
-  const C3 = [[-11, -25.4], [39, -25.4], [-11, 25.4], [39, 25.4]], climb = () => { const q = new Geo(), n = 36, H = HIGH3 - HIGH2, D = 5.4; for (let i = 0; i < n; i++) q.box(-1.9, 1.9, -D + (i / n) * D, 3, H * i / n, H * (i + 1) / n); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) q.box(s < 0 ? -2.7 : 1.9, s < 0 ? -1.9 : 2.7, -D - .3 + i / 4 * D, 3, H * i / 4, H * (i + .85) / 4); return q; };
-  for (const [r, out, L] of [[0, -Y3[0], [-11, cx, 39]], [Math.PI, Y3[1], [-11, cx, 39]]]) for (const x of L) put(el, 'sandstone', 'climb', climb, { x, y: r ? out + .6 : -out - .6, z: HIGH2, rot: r, s: x === cx ? [1.7, 1, 1] : 1 });
-  for (const [r, x] of [[-H2, X3[0] - .6], [H2, X3[1] + .6]]) for (const y of [-25.4, 0, 25.4]) put(el, 'sandstone', 'climb', climb, { x, y, z: HIGH2, rot: r, s: y ? 1 : [1.7, 1, 1] });
-  for (const y of [-25.4, 25.4]) hall(el, cx, y, 0, 58, 2.1, HIGH3, 4, 2, { windows: 2.7, solid: false }); for (const x of [-11, 39]) hall(el, x, 0, H2, 58, 2.1, HIGH3, 4, 2, { windows: 2.7, solid: false });
-  for (const [x, y] of C3) { cross(el, x, y, 0, 17, 2.9, 17, 2.9, HIGH3, 4.6, 2.1, { windows: 9, solid: false }); cross(el, x, y, 0, 12.6, 3.3, 12.6, 3.3, HIGH3, 6.6, 2.4, { windows: 9, solid: false, door: 0 }); put(el, 'sandstone', 'tower3', tower(5.3, 9.6, 43.3 - HIGH3, 4), { x, y, z: HIGH3, rot: 0 }, tower(5.3, 9.6, 43.3 - HIGH3, 4, true), 150); }
-  hall(el, cx, 0, H2, 66, 3.6, HIGH3, 4.6, 2.4, { windows: 2.9, solid: false }); hall(el, cx, 0, 0, 65, 3.6, HIGH3, 4.6, 2.4, { windows: 2.9, solid: false });
-  cross(el, cx, 0, 0, 27, 4.1, 27, 4.1, HIGH3, 8.2, 2.9, { windows: 14, solid: false, door: 0 }); cross(el, cx, 0, 0, 21, 4.6, 21, 4.6, HIGH3, 11.4, 3.1, { windows: 14, solid: false, door: 0 }); put(el, 'sandstone', 'tower1', tower(7.7, 15.6, 42, 4), { x: cx, y: 0, z: HIGH3, rot: 0 });
-  S.solid(-97, 100, -80, 82, z, 60);
+  const C3 = [[-11, -25.4], [39, -25.4], [-11, 25.4], [39, 25.4]], climb = () => { const q = new Geo(), n = 36, H = HIGH3 - HIGH2, D = 5.4; for (let i = 0; i < n; i++) q.box(-1.9, 1.9, -D + (i / n) * D, 3, H * i / n, H * (i + 1) / n); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) q.box(s < 0 ? -2.7 : 1.9, s < 0 ? -1.9 : 2.7, -D - .3 + i / 4 * D, 3, H * i / 4, H * (i + 1) / 4 - (i > 2 ? .1 : 0)); return q; };
+  for (const [r, out, L] of [[0, -Y3[0], [-11, cx, 39]], [Math.PI, Y3[1], [-11, cx, 39]]]) for (const x of L) put(el, 'sandstone', 'climb', climb, { x, y: r ? out + 1.2 : -out - 1.2, z: HIGH2, rot: r, s: x === cx ? [1.7, 1, 1] : 1 });
+  for (const [r, x] of [[-H2, X3[0] - 1.2], [H2, X3[1] + 1.2]]) for (const y of [-25.4, 0, 25.4]) put(el, 'sandstone', 'climb', climb, { x, y, z: HIGH2, rot: r, s: y ? 1 : [1.7, r < 0 ? 1.6 : 1, 1] }); // the west stair is less steep: about 50 degrees (Glaize)
+  const g3 = { L: 58, w: 1.75, wall: 4.4, rise: 1.9, windows: 2.7 }, n3 = { w: 3.2, room: 2.45, wall: 4.8, rise: 2.4, sides: ['pillars', 'pillars'], rows: 1.35 };
+  suite(el, HIGH3, 3.4, [ // open to both sides: windows outside, pillars to the four small courts
+    { x: cx, y: -25.4, r: 0, sides: ['windows', 'pillars'], ...g3 }, { x: cx, y: 25.4, r: 0, sides: ['pillars', 'windows'], ...g3 }, { x: -11, y: 0, r: H2, sides: ['pillars', 'windows'], ...g3 }, { x: 39, y: 0, r: H2, sides: ['windows', 'pillars'], ...g3 },
+    ...C3.flatMap(([x, y]) => [0, H2].flatMap(r => [{ x, y, r, L: 14, w: 2.9, wall: 4.8, rise: 2.1, windows: 9 }, { x, y, r, L: 12.6, w: 3.3, room: 2.3, wall: 6.8, rise: 2.4, windows: 9 }])),
+    { x: cx, y: 0, r: 0, L: 65, ...n3 }, { x: cx, y: 0, r: H2, L: 64.4, ...n3 }, ...[0, H2].flatMap(r => [{ x: cx, y: 0, r, L: 27, w: 4.1, room: 2.45, wall: 8.2, rise: 2.9, sides: [0, 0] }, { x: cx, y: 0, r, L: 21, w: 4.6, room: 2.45, wall: 11.4, rise: 3.1, sides: [0, 0] }])],
+    [...C3.map(([x, y]) => ({ x, y, r: 5.3, body: 9.6 })), { x: cx, y: 0, r: 7.7, body: 15.6 }]);
+  for (const [x, y] of C3) put(el, 'sandstone', 'tower3', tower(5.3, 9.6, 43.3 - HIGH3, 4, false, true), { x, y, z: HIGH3, rot: 0 }, tower(5.3, 9.6, 43.3 - HIGH3, 4, true, true), 150); put(el, 'sandstone', 'tower1', tower(7.7, 15.6, 42, 4, false, true), { x: cx, y: 0, z: HIGH3, rot: 0 });
+  // The chamber in the middle was open on four sides. The statue is gone; only a plain base stands here.
+  { const q = new Geo(); for (const [r, a, b] of [[.95, 0, .16], [.85, .16, .3], [.7, .3, .42], [.62, .42, .7], [.7, .7, .8], [.85, .8, .92], [.95, .92, 1.08]]) q.box(-r, r, -r, r, a, b); S.mesh(el, 'smooth').add(q, { x: cx, y: 0, z: HIGH3 }); S.solid(cx - .9, cx + .9, -.9, .9, HIGH3, HIGH3 + 1.1); }
+  S.floor(X3[0] - 1.2, X3[1] + 1.2, Y3[0] - 1.2, Y3[1] + 1.2, HIGH3);
+  { const [a, b, c, d] = [X3[0] - 3.9, X3[1] + 3.9, Y3[0] - 3.9, Y3[1] + 3.9], m = 3.3, stop = (...q) => S.solid(...q, HIGH2, HIGH2 + 5); // the foot of the pyramid, open where the four middle stairs climb
+    stop(a, X3[0] - 1.3, c, -m); stop(a, X3[0] - 1.3, m, d); stop(X3[1] + 1.3, b, c, -m); stop(X3[1] + 1.3, b, m, d); stop(a, cx - m, c, Y3[0] - 1.3); stop(cx + m, b, c, Y3[0] - 1.3); stop(a, cx - m, Y3[1] + 1.3, d); stop(cx + m, b, Y3[1] + 1.3, d);
+    const run = 5.4, w = 3.1; S.ramp(X3[0] - 1.2 - run * 1.6, X3[0] - 1.2, -w, w, 'x', HIGH2, HIGH3); S.ramp(X3[1] + 1.2, X3[1] + 1.2 + run, -w, w, 'x', HIGH3, HIGH2); S.ramp(cx - w, cx + w, Y3[0] - 1.2 - run, Y3[0] - 1.2, 'y', HIGH2, HIGH3); S.ramp(cx - w, cx + w, Y3[1] + 1.2, Y3[1] + 1.2 + run, 'y', HIGH3, HIGH2); }
 
   // ---------- the cross-shaped terrace, the entrance road, its libraries and pools ----------
   const pre = 'precinct', deck = (a, b, c, d, lo, hi) => { const m = moulding(S.mesh(pre, 'sandstone'), rect(a, b, c, d), [[.45, lo], [.45, lo + .2], [.2, lo + .34], [.12, lo + .5], [.12, hi - .5], [.3, hi - .34], [.4, hi - .2], [.4, hi]]); S.mesh(pre, 'sandstone').cap(m(.4), hi); };
-  for (const [a, b, c, d, h] of [[-161, -124.5, -4.6, 3.8, 2.4], [-147.2, -138, -11.2, 9.8, 2.4], [-168, -119, -8, 7.2, 1.2], [-151, -134, -16, 14.6, 1.2]]) { deck(a, b, c, d, 0, h); S.solid(a, b, c, d, z, h); } deck(-124.5, -112, -3.8, 3, 0, 2.6); S.solid(-124.5, -110, -3.8, 3, z, 3);
+  for (const [a, b, c, d, h] of [[-161, -124.5, -4.6, 3.8, 2.4], [-147.2, -138, -11.2, 9.8, 2.4], [-168, -119, -8, 7.2, 1.2], [-151, -134, -16, 14.6, 1.2]]) { deck(a, b, c, d, 0, h); S.floor(a, b, c, d, h); } deck(-124.5, -112, -3.8, 3, 0, 2.6); S.floor(-124.5, -112, -3.8, 3, 2.6);
+  steps(pre, 'sandstone', -168.4, -.4, -H2, 2.2, 1.2, 0); steps(pre, 'sandstone', -161.4, -.4, -H2, 2.2, 2.4, 1.2); S.floor(-168.5, -167.9, -2.6, 1.8, 1.2); S.floor(-161.5, -160.9, -2.6, 1.8, 2.4);
   for (const s of [-1, 1]) { const y = s < 0 ? -11 : 9.6; naga(pre, -160.6, s < 0 ? -4.3 : 3.5, -147.6, s < 0 ? -4.3 : 3.5, 2.4); naga(pre, -137.6, s < 0 ? -4.3 : 3.5, -124.8, s < 0 ? -4.3 : 3.5, 2.4); naga(pre, -146.8, y, -146.8, y - s * 5, 2.4); naga(pre, -138.4, y, -138.4, y - s * 5, 2.4); }
-  const RD = [-520, EDGE.west, -5.5, 3.9]; deck(...RD, z, ROAD); S.floor(...RD, ROAD); const stops = [-518, -465, -410, -354.5, -299, -244];
+  const RD = [-523.1, EDGE.west, -5.5, 3.9]; deck(...RD, z, ROAD); S.floor(...RD, ROAD); const stops = [-518, -465, -410, -354.5, -299, -244];
   for (const x of stops) for (const s of [-1, 1]) { const y = s < 0 ? RD[2] : RD[3]; deck(x - 2.6, x + 2.6, s < 0 ? y - 3.6 : y, s < 0 ? y : y + 3.6, z, ROAD); S.floor(x - 2.6, x + 2.6, s < 0 ? y - 4.02 : y, s < 0 ? y : y + 4.02, ROAD); steps(pre, 'sandstone', x, y + s * 4.0, s < 0 ? 0 : Math.PI, 2, ROAD, z); }
   for (const s of [-1, 1]) { const y = s < 0 ? RD[2] + .5 : RD[3] - .5; for (let i = 0; i < stops.length; i++) naga(pre, stops[i] + 2.7, y, i + 1 < stops.length ? stops[i + 1] - 2.7 : EDGE.west - 2, y, ROAD); }
   for (const y of [-33.5, 31]) library(pre, -354.8, y, z, 1.9, 36, 4.4, 24, 3.8, 4.2);
@@ -182,15 +255,18 @@ export function around(S, z, K) {
   // ---------- the outer wall with its gates; the long entrance on the west ----------
   const wall = (x0, y0, x1, y1) => { const a = Math.min(x0, x1), b = Math.max(x0, x1), c = Math.min(y0, y1), d = Math.max(y0, y1), side = b - a < .1, q = side ? [a - .5, b + .5, c, d] : [a, b, c - .5, d + .5], t = z + WALL.high; moulding(S.mesh(pre, 'laterite'), rect(...q), [[.3, z - .1], [.3, z + .5], [0, z + .7], [0, t - .5], [.22, t - .36], [.22, t - .1], [-.1, t + .1], [-.3, t + .5]]); S.mesh(pre, 'laterite').cap(rect(q[0] + .3, q[1] - .3, q[2] + .3, q[3] - .3), t + .5); S.solid(...q, z, t); };
   const [a0, a1] = WALL.x, [b0, b1] = WALL.y; wall(a0, b0, 4, b0); wall(26, b0, a1, b0); wall(a0, b1, 1, b1); wall(23, b1, a1, b1); wall(a1, b0, a1, -13); wall(a1, 13, a1, b1); wall(a0, b0, a0, -116); wall(a0, 118, a0, b1);
-  for (const [x, y, r] of [[15, b0, H2], [12, b1, H2], [a1 + 1, 0, 0]]) gateway(pre, x, y, r, 25, 4, 24, 3.2, z + 1.2, 1.1);
+  for (const [x, y, r] of [[15, b0, H2], [12, b1, H2], [a1 + 1, 0, 0]]) { const q = { wall: 5.2, rise: 2.1, base: 1.1 }; suite(pre, z + 1.2, 4, [{ x, y, r, L: 25, w: 4, ...q }, { x, y, r: r ? 0 : H2, L: 24, w: 3.2, ends: ['blind', 'blind'], ...q }]); for (const s of [-1, 1]) { const [a, b] = turn(s * 13.9, 0, r); steps(pre, 'sandstone', x + a, y + b, r + s * H2, 1.6, z + 1.2, z); } }
   for (const [y, L] of [[-69, 60], [66.8, 58]]) wing(pre, -537.6, y, -H2, L, -3.6);
-  hall(pre, -541.5, -.9, H2, 76, 3.4, z + 1.1, 5.4, 2.1, { base: 1.1, windows: 3 }); for (const y of [-33, -1.2, 31.5]) { const m = y === -1.2; hall(pre, m ? -543 : -540, y, 0, m ? 37 : 23, 3.7, z + 1.1, m ? 6.4 : 5.8, 2.3, { base: 1.1, windows: 3 }); put(pre, 'sandstone', m ? 'gate-tower' : 'side-tower', tower(m ? 4.8 : 4.1, m ? 9.6 : 8.8, m ? 24 : 21, 4), { x: -541, y, z: z + 1.1, rot: 0 }, tower(m ? 4.8 : 4.1, m ? 9.6 : 8.8, m ? 24 : 21, 4, true), 120); }
+  { const q = { base: 1.1, rise: 2.2 }, mid = -1.2, side = [-33, 31.5], T = y => y === mid ? [4.8, 9.6, 24] : [4.1, 8.8, 21];
+    suite(pre, z + 1.1, 4, [{ x: -541.5, y: -.9, r: H2, L: 76, w: 3.4, wall: 5.4, ends: [beside(-1.55), beside(-1.55)], ...q }, { x: -543, y: mid, r: 0, L: 37, w: 3.7, wall: 6.4, ends: [{ v: 0, w: 1.3 }, { v: 0, w: 1.3 }], ...q }, ...side.map(y => ({ x: -540, y, r: 0, L: 23, w: 3.7, wall: 5.8, ...q }))], [mid, ...side].map(y => ({ x: -541, y, r: T(y)[0], body: T(y)[1] })));
+    for (const y of side) { steps(pre, 'sandstone', -552.9, y, -H2, 1.5, z + 1.1, z); steps(pre, 'sandstone', -527.1, y, H2, 1.5, z + 1.1, z); }
+    for (const y of [mid, ...side]) put(pre, 'sandstone', y === mid ? 'gate-tower' : 'side-tower', tower(...T(y), 4, false, true), { x: -541, y, z: z + 1.1, rot: 0 }, tower(...T(y), 4, true, true), 120); }
   for (const y of [-106, 107.6]) cross(pre, -540.5, y, 0, 23, 3.6, 21, 4, z + .5, 6, 2.4, { base: .5, windows: 3 });
 
   // ---------- the moat: steps down to the water all round, and the two crossings ----------
   const level = z - 2.3; for (const [a, b, c, d] of water) { S.mesh('moat', 'moat').quad([a, c, level], [b, c, level], [b, d, level], [a, d, level]); S.solid(a, b, c, d, z - 3, z + 1.2); S.nav.wet.push([a, b, c, d]); }
   bank({ el: 'moat', poly: rect(o0, o1, o2, o3) }, z + .04, z - 3, .42); bank({ el: 'moat', poly: rect(i0, i1, i2, i3).reverse() }, z + .04, z - 3, .42);
-  deck(o0 - 12, i0 + 3, w0, w1, z - 3.2, ROAD); S.floor(o0 - 12, i0 + 3, w0, w1, ROAD); naga(pre, o0 - 8, w0 + .5, i0, w0 + .5, ROAD); naga(pre, o0 - 8, w1 - .5, i0, w1 - .5, ROAD); for (let x = o0 + 2; x < i0 - 1; x += 3.2) for (const y of [w0 - .35, w1 + .35]) put(pre, 'smooth', 'pier', () => new Geo().lathe([[.3, 0], [.3, .3], [.2, .45], [.2, 2.7], [.32, 3], [.32, 3.3]], 9), { x, y, z: z - 3.2, rot: 0 });
+  deck(o0 - 12, -563.2, w0, w1, z - 3.2, ROAD); S.floor(o0 - 12, -562.8, w0, w1, ROAD); naga(pre, o0 - 8, w0 + .5, i0, w0 + .5, ROAD); naga(pre, o0 - 8, w1 - .5, i0, w1 - .5, ROAD); for (let x = o0 + 2; x < i0 - 1; x += 3.2) for (const y of [w0 - .35, w1 + .35]) put(pre, 'smooth', 'pier', () => new Geo().lathe([[.3, 0], [.3, .3], [.2, .45], [.2, 2.7], [.32, 3], [.32, 3.3]], 9), { x, y, z: z - 3.2, rot: 0 });
   S.mesh('ground', 'way').slab([[e0 - 7, z - 3.4], [e1 + 7, z - 3.4], [e1, z + .06], [e0, z + .06]], 'y', -o1 - 1, -i1 + 1);
 
   // ---------- the neighbours' homes ----------

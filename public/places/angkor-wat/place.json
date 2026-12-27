@@ -126,17 +126,20 @@
    "name": "The rest of the temple",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "Three galleries, one inside the other and each one higher, with five towers in the middle.",
+   "what": "Three galleries, one inside the other and each one higher, with five towers in the middle. You can walk through all three, and into the chamber under the middle tower.",
    "assumed": [
     "Heights that Glaize does not give: the second level, the corner towers and most of the walls.",
     "The tops of the towers of the second gallery, which are broken today. We draw them whole.",
-    "The carving. It is left plain here, and every tower ornament is a simple shape of ours.",
+    "The carving. The walls are left plain here, and the gables, door frames and tower leaves repeat a few simple shapes of ours.",
+    "The size of most doors, windows and pillars, and the thickness of the walls. We made them alike everywhere.",
+    "The wooden ceilings. Pieces of one were found in the covered walks. We put plain ones in all the halls.",
+    "The base in the middle chamber. The statue is gone, and we do not know how its base looked.",
     "That the whole temple was finished by this time. Its building went on for years."
    ],
    "sources": [
     {
      "id": "glaize",
-     "says": "The middle tower stands 42 m above the upper level and 62 m above the causeway. The upper level is 60 m square, on a high base with twelve steep stairs. The second gallery measures 100 by 115 m (pp. 62-65)."
+     "says": "The middle tower stands 42 m above the upper level and 62 m above the causeway. The upper level is 60 m square, on a high base with twelve steep stairs; the western one is less steep. The second gallery measures 100 by 115 m, with a plain wall outside and barred windows to the court. Covered walks round four tanks join it to the first gallery. The middle chamber was open on four sides (pp. 62-65)."
     },
     {
      "id": "osmland",
@@ -644,7 +647,7 @@
  "not_shown": [
   {
    "name": "The carving on the rest of the temple",
-   "why": "The rest of the temple stands here at its real size and place, but plain. Only the gallery of the procession is built in detail, and only there can you walk inside.",
+   "why": "You can walk through the rest of the temple, but its walls are plain. The real ones carry hundreds of carved figures and long carved stories. Only the wall of the procession is carved here.",
    "sources": [
     "glaize"
    ]
@@ -1214,6 +1217,153 @@
      "garden"
     ],
     "know": "Tiny remains of these plants were found in the soil. Where each plant stood is not known, and the lotus comes from the Chinese visitor."
+   },
+   {
+    "title": "The west front",
+    "at": [
+     -176,
+     -9
+    ],
+    "look": [
+     -104,
+     -2,
+     13
+    ],
+    "via": [
+     [
+      -44,
+      -166
+     ],
+     [
+      -20,
+      -152
+     ],
+     [
+      10,
+      -148.5
+     ],
+     [
+      15.5,
+      -131
+     ],
+     [
+      15.5,
+      -125
+     ],
+     [
+      12,
+      -107
+     ],
+     [
+      -139,
+      -107
+     ],
+     [
+      -160,
+      -60
+     ]
+    ],
+    "lens": 1,
+    "text": "This is the great front of the temple. A stone road, three hundred and fifty metres long, runs to it from the western gates. Three galleries rise one behind the other, and five towers stand above them.",
+    "elements": [
+     "temple",
+     "precinct"
+    ],
+    "know": "The road, the galleries and the towers still stand. Some of the towers have lost their tops, and we drew those whole."
+   },
+   {
+    "title": "Covered walks",
+    "at": [
+     -83,
+     -0.2
+    ],
+    "look": [
+     -87.2,
+     -9,
+     3.4
+    ],
+    "via": [
+     [
+      -178,
+      -0.4
+     ],
+     [
+      -165,
+      -0.4
+     ],
+     [
+      -140,
+      -0.4
+     ],
+     [
+      -105,
+      -0.4
+     ]
+    ],
+    "lens": 1,
+    "text": "These covered walks join the first level of the temple to the second. Ahead, the roofs climb with the stairs in three steps, so people could go up in the shade. Between the walks lie four open tanks.",
+    "elements": [
+     "temple"
+    ],
+    "know": "The walks and the tanks still stand. Whether the tanks ever held water is not certain, so we show them dry. The wooden ceiling is gone, but pieces of it were found."
+   },
+   {
+    "title": "The middle chamber",
+    "at": [
+     10.4,
+     0
+    ],
+    "look": [
+     14.1,
+     0,
+     21.2
+    ],
+    "via": [
+     [
+      -60,
+      -0.2
+     ],
+     [
+      -48,
+      -0.2
+     ],
+     [
+      -30,
+      0
+     ],
+     [
+      -17,
+      0
+     ]
+    ],
+    "lens": 1,
+    "text": "We are now at the top, under the highest tower. The room in the middle is small, less than five metres wide. Here stood the statue of a god, most likely Vishnu. The room was open on four sides.",
+    "elements": [
+     "temple"
+    ],
+    "know": "The statue is gone. Later, Buddhist monks closed the four openings with stone, and one was opened again in 1908. The plain base here is our guess."
+   },
+   {
+    "title": "From the top",
+    "at": [
+     -16.6,
+     0
+    ],
+    "look": [
+     -110,
+     0,
+     5
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "Look back from the western door. The stairs fall away below you. Beyond the roofs, the road runs straight to the gates and the moat. Outside lie fields, trees and more homes.",
+    "elements": [
+     "temple",
+     "precinct",
+     "moat",
+     "land"
+    ],
+    "know": "The stairs, the road and the moat are real. The homes, the trees and the fields are our picture of the land at that time."
    }
   ]
  },
@@ -1337,7 +1487,8 @@
   "respell": {
    "1150": "eleven fifty",
    "1296": "twelve ninety six",
-   "28": "twenty eight"
+   "28": "twenty eight",
+   "1908": "nineteen oh eight"
   }
  }
 }

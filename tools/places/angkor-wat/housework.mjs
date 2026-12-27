@@ -1,6 +1,7 @@
 // Things of daily life by the house. Rice husks and cotton seeds were found in the temple grounds; the tools were not. The mortar
 // and the loom tied round the waist are named by Zhou Daguan in 1296. Every shape and position here is ours (see place.json).
-import { Geo, random } from '../lib.mjs';
+import { random } from '../lib.mjs';
+import { Geo } from './shape.mjs';
 import { HOME } from './home.mjs';
 
 export const workMaterials = {

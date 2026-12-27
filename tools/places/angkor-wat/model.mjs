@@ -1,7 +1,8 @@
 // Angkor Wat: the gallery of the king's procession. Sizes and their sources are in
 // public/places/angkor-wat/place.json. A number that no source gives is in GUESS below, and is listed there under "assumed".
 import { readFileSync } from 'node:fs';
-import { Geo, carve } from '../lib.mjs';
+import { carve } from '../lib.mjs';
+import { Geo, ours } from './shape.mjs';
 import { around, aroundMaterials } from './around.mjs';
 import { bar, doorPost, eaveLeaf, gable, lintel, moulding } from './carved.mjs';
 import { caption, captionMaterials, captionWide } from './captions.mjs';
@@ -56,14 +57,15 @@ const TILE = .24, rib = q => () => new Geo().bar(q, .05, 5);
 
 // The corner pavilion and the middle gate: two vaulted halls that cross, with gables, barred windows and a porch to the south.
 // Where they stand is mapped. Their form follows the photographs in general; the sizes of the halls, windows and gables are ours.
-// doors: the sides where the gallery goes on.
+// doors: the sides where the gallery goes on; north: where a door leads out at the back.
 function pavilion(S, cx, wide, south, doors) {
   const a = doors.west ? E : cx - wide, b = doors.east ? W : cx + wide, t = .9, r = 1.6, R = r + t, yb = outerS, H = P + G.spring + .9, C = P + G.ceiling, dh = P + 2.5, px = 2.1, ps = south - 1.9, mid = (inner + wallFace) / 2;
   const g = S.mesh('gallery-walls', 'sandstone'), fine = S.mesh('gallery-walls', 'smooth'), roof = S.mesh('gallery-roof', 'roof'), wood = S.mesh('gallery-ceiling', 'wood');
   // walls with their doors and windows
   const z0 = P + .95, z1 = P + 2.45, w = .62, holes = [[a + t, b - t, inner, wallFace, P, C], [cx - r, cx + r, south + t, inner, P, C], [cx - .8, cx + .8, south, south + t, P, dh]], windows = [];
-  for (const [x0, x1, open] of [[a, a + t, doors.west], [b - t, b, doors.east]]) if (open) holes.push([x0, x1, inner + .15, wallFace - .15, P, P + 3.1]); else windows.push([(x0 + x1) / 2, mid, 'y', x0, x1, x0 === a ? -Math.PI / 2 : Math.PI / 2]);
+  for (const [x0, x1, open] of [[a, a + t, doors.west], [b - t, b, doors.east]]) if (open || doors.on && x0 !== a) holes.push([x0, x1, inner + .15, wallFace - .15, P, P + 3.1]); else windows.push([(x0 + x1) / 2, mid, 'y', x0, x1, x0 === a ? -Math.PI / 2 : Math.PI / 2]);
   for (const [x0, x1] of [[a + t, cx - R], [cx + R, b - t]]) if (x1 - x0 > 1.7) windows.push([(x0 + x1) / 2, yb + .35, 'x', yb, inner, 0]);
+  if (doors.north) holes.push([...doors.north, wallFace, N, P, dh]);
   const run = yb - south - t, n = Math.max(1, Math.floor(run / 3)); for (let i = 0; i < n; i++) for (const s of [-1, 1]) windows.push([cx + s * (r + t / 2), south + t + run * (i + .5) / n, 'y', Math.min(cx + s * r, cx + s * R), Math.max(cx + s * r, cx + s * R), s * Math.PI / 2]);
   for (const [x, y, axis, d0, d1, rot] of windows) {
     holes.push(axis === 'x' ? [x - w, x + w, d0, d1, z0, z1] : [d0, d1, y - w, y + w, z0, z1]);
@@ -75,7 +77,7 @@ function pavilion(S, cx, wide, south, doors) {
   // base with the same mouldings as the gallery, then the mouldings of the walls
   const cross = [[a, yb], [cx - R, yb], [cx - R, south], [cx + R, south], [cx + R, yb], [b, yb], [b, N], [a, N]], plan = [...cross.slice(0, 3), [cx - px, south], [cx - px, ps], [cx + px, ps], [cx + px, south], ...cross.slice(3)], side = doors.east ? 2 : 0;
   const base = moulding(g, plan, STEP.map(([d, z]) => [G.foot - d, z]), { flat: [plan.length - 1 - side] }); g.cap(base(G.foot - .7), P);
-  const o = { flat: [cross.length - 1 - side], gaps: { 2: [R - 1.2, R + 1.2] } };
+  const o = { flat: [cross.length - 1 - side], gaps: { 2: [R - 1.2, R + 1.2], ...(doors.on ? { 5: [inner + .15 - yb, wallFace - .15 - yb] } : {}) } };
   moulding(fine, cross, [[0, P], [.14, P], [.14, P + .26], [.08, P + .32], [.08, P + .4], [.12, P + .46], [.12, P + .54], [.03, P + .64], [0, P + .64]], o);
   moulding(fine, cross, [[0, H - .95], [.07, H - .9], [.07, H - .8], [.02, H - .74], [.02, H - .5], [.1, H - .42], [.1, H - .32], [.2, H - .22], [.2, H - .1], [.3, H], [0, H]], { flat: o.flat });
   // floors, and the base as an obstacle for a visitor below
@@ -88,7 +90,7 @@ function pavilion(S, cx, wide, south, doors) {
   const span = (h, z, rise) => ogive(cx - h, cx + h, z, rise), pz = dh + .58, porch = span(px + .1, pz, 1.35); roof.slab(porch, 'x', ps + .15, south + .1);
   fine.add(gable(px, 1.85), { x: cx, y: ps + .05, z: pz });
   // the two crossing vaults, their gables, tile ribs and eave leaves
-  const nave = span(R + .34, H, 2.1), hall = ogive(yb - .34, N + .34, H, 2.1), end = doors.east ? [a + .3, b] : [a, b - .3]; roof.slab(nave, 'x', south + .3, N - .2); roof.slab(hall, 'y', -end[1], -end[0]);
+  const nave = span(R + .34, H, 2.1), hall = ogive(yb - .34, N + .34, H, 2.1), end = doors.east ? [a + .3, b] : [a, b - .3]; roof.slab(nave, 'x', south + .3, N + (doors.on ? .3 : -.2)); if (doors.on) fine.add(gable(R + .24, 3.15), { x: cx, y: N + .45, z: H, rot: Math.PI }); roof.slab(hall, 'y', -end[1], -end[0]);
   fine.add(gable(R + .24, 3.15), { x: cx, y: south + .05, z: H }); for (const s of [-1, 1]) fine.add(gable((N - yb) / 2 + .2, 3.05), { x: s < 0 ? a + .05 : b - .05, y: (yb + N) / 2, z: H, rot: s * Math.PI / 2 });
   const lay = (kind, line, from, to, put) => { const m = Math.max(1, Math.round((to - from) / TILE)); for (let i = 0; i < m; i++) S.put('gallery-roof', 'roof', kind, rib(line), put(from + (i + .5) * (to - from) / m)); };
   lay('nave-rib', span(R + .34, 0, 2.1).map(([x, z]) => [x - cx, 0, z]), south + .5, N - .3, y => ({ x: cx, y, z: H })); lay('porch-rib', span(px + .1, 0, 1.35).map(([x, z]) => [x - cx, 0, z]), ps + .5, south, y => ({ x: cx, y, z: pz })); lay('hall-rib', hall.map(([y, z]) => [0, y, z - H]), a + .45, b - .45, x => ({ x, y: 0, z: H }));
@@ -100,7 +102,8 @@ function pavilion(S, cx, wide, south, doors) {
 }
 
 export function build(S) {
-  pavilion(S, -98.9, 5.95, -95.5, { west: false, east: true }); pavilion(S, 14.15, 5.3, -102, { west: true, east: false });
+  ours(S);
+  pavilion(S, -98.9, 5.95, -95.5, { west: false, east: true, north: [-100.6, -98.6] }); pavilion(S, 14.15, 5.3, -102, { west: true, east: false, on: true, north: [13.3, 15] }); // on: beyond the middle gate the gallery runs on
   const along = (g, shape, x0 = W, x1 = E) => g.slab(shape, 'y', -x1, -x0); // a section in (y, z), drawn out along the gallery
 
   // ---------- ground and terrace ----------
@@ -170,4 +173,6 @@ export function build(S) {
   const c = P + G.ceiling, c0 = inner + .3, c1 = wallFace - .32, m = Math.round((E - W) / 1.2), wood = S.mesh('gallery-ceiling', 'wood'); wood.box(W, E, c0, c1, c, c + .05);
   for (let i = 0; i <= m; i++) { const x = W + i * (E - W) / m; wood.box(x - .05, x + .05, c0, c1, c - .07, c); if (i < m) for (const f of [.27, .73]) S.put('gallery-ceiling', 'gilt', 'lotus', lotus, { x: x + (E - W) / m / 2, y: c0 + (c1 - c0) * f, z: c }); }
   wood.box(W, E, (c0 + c1) / 2 - .05, (c0 + c1) / 2 + .05, c - .07, c);
+  // A single corner that is not a number makes the viewer hide the whole piece from some places, so none may pass.
+  for (const [k, g] of [...S.meshes, ...[...S.inst].map(([k, v]) => [k, v.geo])]) if (g.p.some(v => !Number.isFinite(v)) || g.n.some(v => !Number.isFinite(v))) throw new Error(k + ' has a corner that is not a number');
 }

@@ -1,6 +1,6 @@
 {
  "_doc": "Written by tools/places/bake.py. Do not edit.",
- "step": 1.0,
+ "step": 1.3,
  "scale": 1.6,
  "folded": true,
  "sun": [
@@ -53,10 +53,10 @@
   "far": 14000,
   "shadow": {
    "at": [
-    -40,
-    -100
+    -30,
+    -60
    ],
-   "r": 135
+   "r": 165
   },
   "ground": {
    "worn": [
@@ -77,21 +77,21 @@
  "phases": {
   "procession": {
    "origin": [
-    -112.0,
+    -120.0,
     -200.0,
-    -3.0
+    -2.35
    ],
    "size": [
-    225,
-    131,
-    17
+    185,
+    232,
+    23
    ]
   }
  },
  "made_from": {
-  "procession": "acbd0b630c9f055bedb0571b32ecdd1eb3c1cd9da5e82f61887ffc0adbde931a"
+  "procession": "bc9863eb662602ec573caa87ceb1e65beff9c2ec0b37ffce33e0784439441fb8"
  },
  "fine": {
-  "procession": "acbd0b630c9f055bedb0571b32ecdd1eb3c1cd9da5e82f61887ffc0adbde931a"
+  "procession": "bc9863eb662602ec573caa87ceb1e65beff9c2ec0b37ffce33e0784439441fb8"
  }
 }

@@ -243,9 +243,9 @@ def main():
             form[k, s] = np.clip(a, 0, 1) * 255 + .5
         meta.append({'name': fn.__name__, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))]})
         print(fn.__name__, meta[-1], 'slope', round(float(sx.std()), 3), flush=True)
-    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=80, method=5)
+    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=70, method=6)
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):
-        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(64, 64, 45)[k], method=5)
+        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(53, 53, 28)[k], method=6)
     Image.fromarray(np.concatenate(T.STONES).astype(np.uint8)).save(os.path.join(OUT, 'stones.webp'), lossless=True, method=6)
     with open(os.path.join(OUT, 'surfaces.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'_doc': 'Written by tools/places/angkor-wat/surfaces.py. Do not edit.', 'px': N, 'layers': meta}, fh, indent=1)

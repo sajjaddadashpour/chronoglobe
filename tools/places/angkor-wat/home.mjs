@@ -1,6 +1,6 @@
 // Angkor Wat: one family home in the temple grounds. No house plan is known here. Posts, flat stones, pots, the mound and the
 // pond to the north-east come from excavation and laser survey; every size and position below is ours (see "assumed" in place.json).
-import { Geo } from '../lib.mjs';
+import { Geo } from './shape.mjs';
 
 export const homeMaterials = {
   timber: { colour: '8f8878', surface: 'cedar', rough: .8 }, thatch: { colour: 'e2dcd2', surface: 'thatch', rough: .97 }, mat: { colour: 'efe9df', surface: 'bamboo', rough: .8 },

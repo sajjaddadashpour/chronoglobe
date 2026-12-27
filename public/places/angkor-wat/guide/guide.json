@@ -14,7 +14,7 @@
     "We will visit one carved wall first, and then one home."
    ],
    [
-    11.99,
+    12.0,
     "It is a dry afternoon in January, about the year 1150."
    ],
    [
@@ -22,12 +22,12 @@
     "A laser survey from the air showed the mounds and ponds under the trees, and digging showed that people lived on them."
    ],
    [
-    24.4,
+    24.41,
     "Angkor Wat is still a holy place today."
    ]
   ],
   "seconds": 26.9,
-  "words": "7abdbc0164f3"
+  "words": "a12afb293083"
  },
  "procession-1": {
   "at": [
@@ -48,7 +48,7 @@
     "The walls, pillars and stone roof still stand."
    ],
    [
-    16.93,
+    16.92,
     "The wooden ceiling is gone."
    ],
    [
@@ -56,12 +56,132 @@
     "A few remains of it were found, and we rebuilt it from them."
    ],
    [
-    22.99,
+    23.0,
     "Its colours are our guess."
    ]
   ],
   "seconds": 24.5,
-  "words": "279b67b71542"
+  "words": "1f77e8adaf9c"
+ },
+ "procession-10": {
+  "at": [
+   [
+    0.0,
+    "This is the great front of the temple."
+   ],
+   [
+    2.8,
+    "A stone road, three hundred and fifty metres long, runs to it from the western gates."
+   ],
+   [
+    8.37,
+    "Three galleries rise one behind the other, and five towers stand above them."
+   ],
+   [
+    14.03,
+    "The road, the galleries and the towers still stand."
+   ],
+   [
+    17.49,
+    "Some of the towers have lost their tops, and we drew those whole."
+   ]
+  ],
+  "seconds": 21.2,
+  "words": "c9f94614ba1d"
+ },
+ "procession-11": {
+  "at": [
+   [
+    0.0,
+    "These covered walks join the first level of the temple to the second."
+   ],
+   [
+    4.43,
+    "Ahead, the roofs climb with the stairs in three steps, so people could go up in the shade."
+   ],
+   [
+    10.08,
+    "Between the walks lie four open tanks."
+   ],
+   [
+    13.37,
+    "The walks and the tanks still stand."
+   ],
+   [
+    16.04,
+    "Whether the tanks ever held water is not certain, so we show them dry."
+   ],
+   [
+    21.05,
+    "The wooden ceiling is gone, but pieces of it were found."
+   ]
+  ],
+  "seconds": 24.4,
+  "words": "d1766fd99112"
+ },
+ "procession-12": {
+  "at": [
+   [
+    0.0,
+    "We are now at the top, under the highest tower."
+   ],
+   [
+    3.39,
+    "The room in the middle is small, less than five metres wide."
+   ],
+   [
+    7.46,
+    "Here stood the statue of a god, most likely Vishnu."
+   ],
+   [
+    11.24,
+    "The room was open on four sides."
+   ],
+   [
+    14.39,
+    "The statue is gone."
+   ],
+   [
+    16.26,
+    "Later, Buddhist monks closed the four openings with stone, and one was opened again in 1908."
+   ],
+   [
+    22.97,
+    "The plain base here is our guess."
+   ]
+  ],
+  "seconds": 25.0,
+  "words": "15fc726ca63d"
+ },
+ "procession-13": {
+  "at": [
+   [
+    0.0,
+    "Look back from the western door."
+   ],
+   [
+    2.31,
+    "The stairs fall away below you."
+   ],
+   [
+    4.62,
+    "Beyond the roofs, the road runs straight to the gates and the moat."
+   ],
+   [
+    8.52,
+    "Outside lie fields, trees and more homes."
+   ],
+   [
+    12.16,
+    "The stairs, the road and the moat are real."
+   ],
+   [
+    15.3,
+    "The homes, the trees and the fields are our picture of the land at that time."
+   ]
+  ],
+  "seconds": 19.7,
+  "words": "32937cc542a8"
  },
  "procession-2": {
   "at": [
@@ -82,7 +202,7 @@
     "The words use a name that the king received only after his death."
    ],
    [
-    18.04,
+    18.05,
     "So they were probably cut after he died."
    ],
    [
@@ -90,12 +210,12 @@
     "We carved this wall from photographs of the real one."
    ],
    [
-    24.43,
+    24.44,
     "The depth is our estimate."
    ]
   ],
   "seconds": 26.2,
-  "words": "3f0ba08d13cf"
+  "words": "0fb02c61a81b"
  },
  "procession-3": {
   "at": [
@@ -108,7 +228,7 @@
     "More parasols mean a higher rank, and the king has fifteen."
    ],
    [
-    7.51,
+    7.5,
     "Beside many of the chiefs, small lines of Old Khmer give their names."
    ],
    [
@@ -125,7 +245,7 @@
    ]
   ],
   "seconds": 23.5,
-  "words": "6916f0f9b246"
+  "words": "9244890bec02"
  },
  "procession-4": {
   "at": [
@@ -138,20 +258,20 @@
     "First they drew the figures on the smooth stone."
    ],
    [
-    5.75,
+    5.74,
     "Then they cut round them, gave them body, and at last cut the jewels and leaves with a fine chisel."
    ],
    [
-    12.41,
+    12.4,
     "Unfinished walls at another temple, the Bayon, show these steps."
    ],
    [
-    16.96,
+    16.95,
     "That men were still at work on this wall in 1150 is our guess."
    ]
   ],
   "seconds": 20.9,
-  "words": "7b6f828c2eb4"
+  "words": "a923be07823d"
  },
  "procession-5": {
   "at": [
@@ -173,7 +293,7 @@
    ]
   ],
   "seconds": 21.9,
-  "words": "3943b39f6b1f"
+  "words": "a7d0a1b0f72b"
  },
  "procession-6": {
   "at": [
@@ -194,12 +314,12 @@
     "The name survives on the wall."
    ],
    [
-    13.81,
+    13.82,
     "Many people have read it as Siamese, but who they were is still debated."
    ]
   ],
   "seconds": 18.1,
-  "words": "267464cfcdd1"
+  "words": "7ea984928c3e"
  },
  "procession-7": {
   "at": [
@@ -212,7 +332,7 @@
     "It stands on a mound that keeps it dry in the rains."
    ],
    [
-    6.08,
+    6.09,
     "By the hearth an old man stirs the soup."
    ],
    [
@@ -220,20 +340,20 @@
     "Three stones, one pot for rice and one for soup are all the kitchen needs."
    ],
    [
-    14.42,
+    14.43,
     "Diggers found mounds like this one, with cooking pots, water jars and holes of posts."
    ],
    [
-    20.14,
+    20.15,
     "A Chinese visitor described such a hearth in 1296."
    ],
    [
-    24.54,
+    24.55,
     "The shape of the house is our best guess."
    ]
   ],
-  "seconds": 26.8,
-  "words": "548b3193af82"
+  "seconds": 26.9,
+  "words": "27b974c720b5"
  },
  "procession-8": {
   "at": [
@@ -242,28 +362,28 @@
     "A woman pounds rice in a wooden mortar to free it from its husk."
    ],
    [
-    4.36,
+    4.35,
     "In the shade under the house another woman weaves."
    ],
    [
-    7.68,
+    7.67,
     "Her loom is tied to a post at one end and round her waist at the other."
    ],
    [
-    12.71,
+    12.7,
     "Rice husks and cotton seeds were found in the soil of the temple grounds."
    ],
    [
-    17.73,
+    17.72,
     "The mortar and the loom are described by the Chinese visitor."
    ],
    [
-    21.86,
+    21.85,
     "The people and their clothes are our picture."
    ]
   ],
   "seconds": 24.3,
-  "words": "504f6fa01315"
+  "words": "b2e4802a4774"
  },
  "procession-9": {
   "at": [
@@ -289,6 +409,6 @@
    ]
   ],
   "seconds": 21.2,
-  "words": "a167e9aede4c"
+  "words": "2324f5a7b14d"
  }
 }

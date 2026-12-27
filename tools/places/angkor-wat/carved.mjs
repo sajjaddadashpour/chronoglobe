@@ -1,6 +1,6 @@
 // Stone details that repeat on Khmer temples: gables with a naga frame, eave leaves, window bars, door posts and mouldings.
 // They follow the general form seen in photographs of Angkor Wat. No single piece here copies a particular surviving stone.
-import { Geo } from '../lib.mjs';
+import { Geo } from './shape.mjs';
 
 // A leaf with a ridge, standing in the plane that faces south. at and dir are [across, up].
 export function leaf(g, [u, z], [du, dz], long, wide, y = 0, deep = .06) {

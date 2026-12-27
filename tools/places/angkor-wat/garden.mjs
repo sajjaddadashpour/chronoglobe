@@ -1,6 +1,7 @@
 // The home garden, the lotus in the pond and the trees around. The kinds of plants come from remains found inside the temple
 // grounds (Castillo and others 2020). No garden bed has been dug up: where each plant stands is a guess, and place.json says so.
-import { Geo, random } from '../lib.mjs';
+import { random } from '../lib.mjs';
+import { Geo } from './shape.mjs';
 import { HOME } from './home.mjs';
 
 export const gardenMaterials = {
