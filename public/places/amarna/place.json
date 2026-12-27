@@ -5,7 +5,7 @@
  "slug": "amarna",
  "name": "Amarna: house of the vizier Nakht",
  "site": "Amarna",
- "summary": "The house of Nakht, vizier of Akhenaten, in the city of Akhetaten. The city was built, lived in and left within about a generation.",
+ "summary": "The home of Nakht, vizier of Akhenaten, one of the grandest houses of a brand-new city. The city was built, lived in and left within about a generation.",
  "reviewed": null,
  "frame": {
   "_doc": "Plan axes in metres: x to plan east, y to plan north, z up from the ground outside. The origin is the middle of the Central Hall.",
@@ -56,7 +56,7 @@
    "to": -1332,
    "year": -1340,
    "date": "about 1340 BCE",
-   "text": "The house in the last years of Akhenaten, when his vizier lived here. The years BCE are approximate. A radiocarbon study puts the start of his reign between 1370 and 1348 BCE.",
+   "text": "Nakht, vizier of King Akhenaten, lives in one of the grandest houses of a brand-new city. His titles name him overseer of its building works. Within about a generation the city will be empty. The years BCE are approximate. A radiocarbon study puts the start of the king’s reign between 1370 and 1348 BCE.",
    "start": {
     "at": [
      30,
@@ -73,7 +73,8 @@
     "ap-history",
     "wiki-amarna",
     "rcm",
-    "c14-2010"
+    "c14-2010",
+    "ap-survey"
    ]
   },
   {
@@ -183,7 +184,8 @@
     "The colour of the outside, left as bare mud plaster.",
     "The report's text calls the Central Hall about 8 m square. Its own plan gives 9.6 by 8.6 m, and we follow the plan.",
     "In the view of 1922: how high each stretch of wall stood, set between 1.0 and 1.55 m.",
-    "Chopped straw in this house's plaster, and how smooth or worn plaster and whitewash look. The clay is a modern scan, not from Amarna."
+    "Chopped straw in this house's plaster, and how smooth or worn plaster and whitewash look. The clay is a modern scan, not from Amarna.",
+    "White borders round the windows outside. In one house the edge of such a window was found whitewashed."
    ],
    "sources": [
     {
@@ -259,15 +261,20 @@
    "label": "debated",
    "dates": "reconstructed",
    "why": "Where the doors were is known from the plan. How high they were is not.",
-   "what": "Doorways between the rooms, with yellow frames at the great double doors.",
+   "what": "Doorways between the rooms. The front door and the two great doors of the hall have stone frames, painted yellow, with the vizier’s name and titles cut in and filled with blue.",
    "assumed": [
     "Heights of 1.95 to 2.1 m, so that a visitor can pass. The report thinks doors were no higher than an average man.",
-    "Most widths."
+    "Most widths.",
+    "Which words stood on which door, and how many lines. The front door had at least three lines on one post; only their lower ends were found.",
+    "“For the ka of” at the head of each line. The report proposes it for this door, and it stands on a door of another house (N.49.18).",
+    "The lintels: one line of small writing across a door was found, but not what it said. We repeat his name.",
+    "The painted cornices, after one from the house of Ramose. The signs are drawn with a modern font.",
+    "The way into the closet under the stairs."
    ],
    "sources": [
     {
      "id": "coa1",
-     "says": "Doors were no higher than the height of an average man; the one complete frame found, in another house, was 1.48 m high (p. 42). The Vizier's honours were repeated on the stone frame of the folding doors (p. 6)."
+     "says": "Doors were no higher than the height of an average man; the one complete frame found, in another house, was 1.48 m high (p. 42). The Vizier's honours were repeated on the stone frame of the folding doors (p. 6). Over 200 pieces of at least four pairs of inscribed posts and one lintel (pp. 143-146); the great jamb ends with “the Overseer of the City, the Vizier, the justified Nekht” (p. 145, pl. VII)."
     }
    ],
    "phases": {
@@ -409,7 +416,8 @@
    "assumed": [
     "Height of 2.1 m.",
     "The exact place of the three smaller niches along their walls, and that they looked like the one in the hall.",
-    "The drawing of the king is ours. The writing is left out: its yellow strips and the name rings are empty."
+    "The drawing of the king is ours, and the name rings are empty.",
+    "The writing repeats the titles that survive beside the south niche of the West Loggia. The favourite of his lord comes from the front door."
    ],
    "sources": [
     {
@@ -475,15 +483,21 @@
    "evidence": "excavated",
    "label": "debated",
    "why": "The rooms are certain. That they were bedrooms is the usual reading, and the report itself calls it only possibly correct.",
-   "what": "Each has a low platform at one end, thought to hold a bed. One had a bathroom and lavatory beside it.",
+   "what": "Each has a low platform at one end, thought to hold a bed. Beside each lie washing rooms, one pair of them behind a thin screen with moulded panels.",
    "assumed": [
     "The height of the platform.",
-    "Details of the bathroom: this corner was badly ruined."
+    "Details of the bathroom: this corner was badly ruined.",
+    "The washing slab in room 22, the seats in rooms 23 and 28 and where they stood. The report tells of two brick supports and a wooden seat in this house, but calls rooms 22 and 23 washing rooms only with doubt.",
+    "The height and pattern of the screen."
    ],
    "sources": [
     {
      "id": "coa1",
      "says": "Rooms 21 and 27 have the low dais in a slight recess (p. 7); on the meaning of such rooms, p. 45."
+    },
+    {
+     "id": "coa1",
+     "says": "A thin screen wall of brick with moulded panels divides rooms 22 and 23 (pp. 7-8); the lavatory seat, p. 46."
     }
    ],
    "phases": {
@@ -708,7 +722,7 @@
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "The report lists no furniture of this house in place. The kinds come mostly from the workmen's village nearby, so a vizier surely owned finer things.",
-   "what": "Mats and cushions on the platforms, low stools, stone tables, jars on ring stands, baskets, saucer lamps, and beds strung with rush.",
+   "what": "Mats and cushions on the platforms, low stools, stone tables, jars on ring stands, baskets, saucer lamps, and beds strung with rush. Bedding, chests and folded linen in the smaller rooms.",
    "assumed": [
     "Which things stood here, and where.",
     "Their exact shapes and patterns, drawn by us.",
@@ -851,8 +865,8 @@
  ],
  "not_shown": [
   {
-   "name": "The writing on doors and niches",
-   "why": "Copying signs wrongly would be worse than leaving them out. They can be added once the published texts are checked.",
+   "name": "The lost part of the writing",
+   "why": "Only the lower ends of the lines on the front door survive, and scraps of the rest. The hymn to the Aten in the niches is a few words long. We have not made up what is missing.",
    "sources": [
     "coa1"
    ]
@@ -936,8 +950,8 @@
     "complete"
    ],
    "at": [
-    4.1,
-    -3.7,
+    2.55,
+    -4.0,
     2.0
    ],
    "face": [
@@ -1107,6 +1121,202 @@
      "says": "What the tablet is and where it was found."
     }
    ]
+  },
+  {
+   "id": "nakht-titles",
+   "kind": "text",
+   "name": "What the writing says of Nakht",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -6.0,
+    16.65,
+    2.1
+   ],
+   "face": [
+    1,
+    0.1
+   ],
+   "reach": 8,
+   "label": "confirmed",
+   "lines": [
+    [
+     "Vizier, Overseer of the City",
+     "on the door frames and beside the niches",
+     "en"
+    ],
+    [
+     "Overseer of Works in Akhetaten",
+     "beside a niche in the West Loggia",
+     "en"
+    ],
+    [
+     "Favourite of his lord, who does what he is told",
+     "on the frame of the front door",
+     "en"
+    ],
+    [
+     "Not careless about his orders",
+     "beside a niche in the West Loggia",
+     "en"
+    ]
+   ],
+   "text": [
+    "These lines give the sense of the translation of 1923. Over 200 pieces of the stone door frames were found, and painted words on the plaster.",
+    "You can find his name on the door: a bird for “vizier”, then a zigzag, a branch, two small signs and an arm for “Nakht”, and a seated nobleman.",
+    "The writing praises Nakht, and Nakht had it made for his own house. Many viziers were called Overseer of Works, so the title alone does not prove how much of the city he built."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "The inscriptions of this house and their translation (pp. 143-146)."
+    }
+   ]
+  },
+  {
+   "id": "ordinary-people",
+   "kind": "text",
+   "name": "Life outside this house",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -4.4,
+    1.35,
+    2.0
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 7,
+   "label": "confirmed",
+   "lines": [
+    [
+     "About 750 square metres",
+     "this house, measured on the plan without its porch",
+     "en"
+    ],
+    [
+     "Under about 100 square metres",
+     "the homes that probably belonged to workers and craftsmen",
+     "en"
+    ]
+   ],
+   "text": [
+    "Most people buried in the cemeteries studied show signs of poor food, disease or heavy work, often with broken bones. Some children of six already had worn joints.",
+    "It is likely that some of them worked on the king’s buildings, but that is not proved. Where they lived and came from is not clear."
+   ],
+   "sources": [
+    {
+     "id": "ap-bones",
+     "says": "Poor nutrition, disease, heavy labour, broken bones, and worn joints in some children of six. The page warns that early results have been revised."
+    },
+    {
+     "id": "stevens2018",
+     "says": "Poor diet and heavy work in the South and North Tombs cemeteries; a break in house sizes at about 100 square metres, in a sample of 793 houses."
+    },
+    {
+     "id": "coa1",
+     "says": "The plan on plate III gives this house an outline of about 26 by 29 metres."
+    }
+   ]
+  },
+  {
+   "id": "nakht-end",
+   "kind": "text",
+   "name": "One vizier or two?",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    9.5,
+    6.3,
+    5.6
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 9,
+   "label": "debated",
+   "lines": [
+    [
+     "Two men",
+     "Nakht first, then Nakhtpaaten: the dig report of 1923",
+     "en"
+    ],
+    [
+     "One man",
+     "with two forms of one name: Wikipedia, after later books",
+     "en"
+    ]
+   ],
+   "text": [
+    "Nakhtpaaten began tomb 12 in the south of the city. Only its front and entrance were finished. The report of 1923 found it too poor for the owner of this house.",
+    "We know of no record that tells how Nakht’s life ended."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "Lists them as two viziers and provisionally puts Nakhtpaaten later (p. 146)."
+    },
+    {
+     "id": "ap-southtombs",
+     "says": "Lists tomb 12 as that of Nakhtpaaten, prince, chancellor and vizier."
+    },
+    {
+     "id": "wiki-nakht",
+     "says": "Treats the owner of the house and of tomb 12 as one man, and tells how little of the tomb was finished."
+    }
+   ]
+  },
+  {
+   "id": "thirty-rooms",
+   "kind": "text",
+   "name": "What the thirty rooms were for",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    9.04,
+    -9.6,
+    2.0
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 7,
+   "label": "debated",
+   "lines": [
+    [
+     "For guests",
+     "porch, anteroom, two loggias, the hall, sleeping rooms, a porter’s room",
+     "en"
+    ],
+    [
+     "For the family",
+     "an inner reception room, two bedrooms, washing rooms, lavatories, a wardrobe",
+     "en"
+    ],
+    [
+     "For the household",
+     "stores with shelves, a servant’s room, passages, the stairs",
+     "en"
+    ]
+   ],
+   "text": [
+    "All thirty can be entered here. Their walls and most of the doors are known from the dig. The uses are the reading of the excavators, who often write “perhaps”.",
+    "Upstairs there may have been more. Eleven spare column bases were found fallen."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "The plan on plate III numbers the rooms 1 to 30; their uses are discussed on pp. 5-9. The four-roomed houses of the workmen’s village: pp. 55-56."
+    }
+   ]
   }
  ],
  "music": [
@@ -1128,13 +1338,15 @@
    "1923": "nineteen twenty three",
    "2 metres": "two metres",
    "Aten": "ahten",
-   "Akhenaten": "ahkenahten"
+   "Akhenaten": "ahkenahten",
+   "750": "seven hundred and fifty",
+   "100": "one hundred"
   }
  },
  "path": {
   "complete": [
    {
-    "title": "Through the garden",
+    "title": "The king’s vizier",
     "at": [
      14,
      34
@@ -1147,22 +1359,21 @@
     "via": [],
     "elements": [
      "enclosure",
-     "garden",
-     "well"
+     "garden"
     ],
-    "text": "You are in Akhetaten, a city built for King Akhenaten and lived in for only about a generation. This is the home of Nakht, his vizier. The garden is our guess.",
-    "know": "No garden is described for this house. This one follows a garden dug up at another great house in the city."
+    "text": "You are in Akhetaten, a brand-new city built for King Akhenaten. This is the home of Nakht, his vizier, one of the most powerful men in Egypt. Within about a generation, the whole city was empty.",
+    "know": "Nakht’s name and titles were found in this house. No garden is described here, so ours is a guess. It follows one dug up at another great house in the city."
    },
    {
-    "title": "The front steps",
+    "title": "His name on the door",
     "at": [
-     0.6,
-     17.5
+     -3.0,
+     15.35
     ],
     "look": [
-     -6,
-     15.3,
-     1.8
+     -6.05,
+     15.25,
+     1.95
     ],
     "via": [
      [
@@ -1172,17 +1383,31 @@
      [
       3,
       20
+     ],
+     [
+      0.6,
+      16.6
+     ],
+     [
+      0.4,
+      15.35
      ]
     ],
     "elements": [
-     "porch",
-     "platform"
+     "doors",
+     "porch"
     ],
-    "text": "Shallow steps climb along the wall to the front door. Its stone frame was painted yellow, and the signs cut into it were filled with bright blue.",
-    "know": "The great door jamb was found almost where it had stood, with Nakht's name and titles on it."
+    "text": "Visitors met his name before they met him. Bright blue signs on a yellow stone frame called Nakht the favourite of his lord, who does what he is told.",
+    "know": "The great door jamb was found almost where it had stood, with his name on it. The signs here follow the copies of 1923. The upper part of each line is lost, so we filled it with his other titles and a common opening.",
+    "shows": [
+     {
+      "on": "Bright blue signs",
+      "find": "nakht-titles"
+     }
+    ]
    },
    {
-    "title": "The North Loggia",
+    "title": "A house to impress",
     "at": [
      -5.4,
      9.1
@@ -1193,10 +1418,6 @@
      2.4
     ],
     "via": [
-     [
-      0.4,
-      15.35
-     ],
      [
       -6.4,
       15.35
@@ -1218,11 +1439,11 @@
      "north-loggia",
      "loggia-windows"
     ],
-    "text": "Guests came first into this long, cool room. Eight wooden columns held up a brilliant blue ceiling. Along the top of the white walls ran blue lotus petals.",
-    "know": "The excavators found the column bases in place and traces of the paint. How high the room was is our estimate."
+    "text": "Nakht did not live modestly. Eight wooden columns held up a brilliant blue ceiling, and this was only the first great room. His house covers about 750 square metres. Most workers in the city probably lived in less than 100.",
+    "know": "The column bases and traces of the paint were found here. The size is measured on the plan of 1923. The line at 100 square metres comes from a study of hundreds of houses in the city."
    },
    {
-    "title": "The Central Hall",
+    "title": "Overseer of Works",
     "at": [
      0,
      2.9
@@ -1249,14 +1470,19 @@
     "elements": [
      "hall",
      "hall-roof",
-     "hall-colour",
-     "niches"
+     "hall-colour"
     ],
-    "text": "This was the heart of the house. The family and their favoured guests sat on the low platform by the east wall, with a dish of hot coals in front of them.",
-    "know": "The platform, the hollow for the coals and the four column bases were all found here."
+    "text": "On the low platform by the east wall, Nakht could receive his favoured guests, with a dish of hot coals in front of them. One of his titles was Overseer of Works in Akhetaten. While he sat here, a whole city was going up around him.",
+    "know": "The platform and the hollow for the coals were found in this hall, and the title in the next room. Many viziers carried such a title, so we do not know how much of the building he really directed.",
+    "shows": [
+     {
+      "on": "One of his titles",
+      "find": "nakht-titles"
+     }
+    ]
    },
    {
-    "title": "Water for the guests",
+    "title": "The other Akhetaten",
     "at": [
      -2.6,
      0
@@ -1273,22 +1499,27 @@
      ]
     ],
     "elements": [
-     "hall",
-     "niches"
+     "hall"
     ],
-    "text": "On this stone slab visitors washed, with water from a great jar. The red niche in the south wall once showed the king worshipping the Aten, the disk of the sun.",
-    "know": "The slab is measured: 2 metres by 1.33. Only the lower part of the niche was left."
+    "text": "Guests washed here, with water from a great jar. Outside, life was hard. Many skeletons from the city’s cemeteries show poor food, heavy work and broken bones. Some children had worn joints at the age of six.",
+    "know": "The washing slab was found in this hall. The skeletons come from the cemeteries of ordinary people, not from this house. Whether those people built the city is not certain.",
+    "shows": [
+     {
+      "on": "Many skeletons",
+      "find": "ordinary-people"
+     }
+    ]
    },
    {
-    "title": "The West Loggia",
+    "title": "Loyal at home",
     "at": [
-     -6.6,
-     0.9
+     -8.95,
+     -1.7
     ],
     "look": [
-     -12.2,
-     0.9,
-     2.0
+     -8.9,
+     -4.9,
+     1.75
     ],
     "via": [
      [
@@ -1300,19 +1531,27 @@
       3.35
      ],
      [
-      -6.3,
+      -6.4,
       3.35
+     ],
+     [
+      -6.4,
+      1.0
+     ],
+     [
+      -8.95,
+      1.0
      ]
     ],
     "elements": [
      "west-loggia",
-     "loggia-windows"
+     "niches"
     ],
-    "text": "The afternoon sun reached this room, so it may have been the place to sit in winter. A hymn to the Aten was painted in one of its niches.",
-    "know": "Only a few words of the hymn survive, among them Aten, and thy beauty."
+    "text": "Even in this sitting room, Nakht showed his loyalty. In the niches the king worshipped the Aten, the disk of the sun. Beside them, painted words praised Nakht as a man who does not neglect his orders. Whether he believed or was only careful, nobody can tell.",
+    "know": "Parts of the writing and the feet of one painted king were found here. Only a few words survive of the hymn to the Aten."
    },
    {
-    "title": "The family's room",
+    "title": "Behind closed doors",
     "at": [
      0.9,
      -7.2
@@ -1324,20 +1563,36 @@
     ],
     "via": [
      [
-      -6.3,
-      3.35
+      -8.95,
+      -4.1
      ],
      [
-      -3.0,
-      3.35
+      -11.35,
+      -4.3
      ],
      [
-      0,
-      2.9
+      -11.35,
+      -6.4
      ],
      [
-      0,
-      -5.0
+      -9.4,
+      -6.57
+     ],
+     [
+      -6.44,
+      -6.57
+     ],
+     [
+      -3.7,
+      -6.16
+     ],
+     [
+      -2.6,
+      -6.0
+     ],
+     [
+      0.2,
+      -6.0
      ]
     ],
     "elements": [
@@ -1345,11 +1600,50 @@
      "bedrooms",
      "shelves"
     ],
-    "text": "Behind the hall lay the private rooms. This one repeats the hall on a smaller scale, for the family alone. Bedrooms and storerooms open round it.",
-    "know": "Its hearth, divan and washing slab were found. That it was private is the excavators' reading."
+    "text": "Behind the hall, the show ends and family life begins. The excavators thought that Nakht and his wife each had a bedroom here. One had a bathroom, and a toilet with a wooden seat. We have found no name for his wife.",
+    "know": "The hearth, the divan and the washing slab of this room were found. Who slept where is the excavators’ reading, and the corner with the bathroom was badly ruined."
    },
    {
-    "title": "Up to the roof",
+    "title": "Thirty rooms",
+    "at": [
+     7.3,
+     -8.3
+    ],
+    "look": [
+     7.3,
+     -14.2,
+     1.5
+    ],
+    "via": [
+     [
+      2.25,
+      -6.28
+     ],
+     [
+      5.38,
+      -6.4
+     ],
+     [
+      7.0,
+      -6.6
+     ]
+    ],
+    "elements": [
+     "walls",
+     "bedrooms",
+     "furniture"
+    ],
+    "text": "This may be one of the two bedrooms, with washing rooms of its own next door. The house had thirty rooms on this floor alone. In the workmen’s village nearby, a whole house usually had four.",
+    "know": "The plan of 1923 numbers thirty rooms. What each was for is mostly the excavators’ guess, and the furniture is ours.",
+    "shows": [
+     {
+      "on": "The house had thirty rooms",
+      "find": "thirty-rooms"
+     }
+    ]
+   },
+   {
+    "title": "What became of him?",
     "at": [
      11.7,
      6.5
@@ -1361,8 +1655,36 @@
     ],
     "via": [
      [
+      8.9,
+      -6.77
+     ],
+     [
+      10.6,
+      -6.6
+     ],
+     [
+      11.04,
+      -4.8
+     ],
+     [
+      11.04,
+      -3.5
+     ],
+     [
+      5.09,
+      -3.44
+     ],
+     [
+      2.6,
+      -3.25
+     ],
+     [
+      2.2,
+      -2.55
+     ],
+     [
       0,
-      -5.0
+      -2.5
      ],
      [
       0,
@@ -1385,8 +1707,14 @@
      "stairs",
      "upper"
     ],
-    "text": "Was there an upper floor? Eleven spare column bases had fallen from somewhere. One part of the report calls that proof. Another part is not so sure.",
-    "know": "Both opinions stand in the same book of 1923. You can switch between them."
+    "text": "Nobody knows what became of Nakht. A vizier called Nakhtpaaten began a small tomb outside the city and never finished it. He may be the same man, or another. Soon after the king died, the city was left to the sand.",
+    "know": "The report of 1923 takes them for two men. Others join them into one. Whether this house had an upper floor is debated too, and you can switch between both views.",
+    "shows": [
+     {
+      "on": "A vizier called",
+      "find": "nakht-end"
+     }
+    ]
    }
   ]
  },
@@ -1577,6 +1905,38 @@
    "cite": "Jana Mynářová, \"Unveiling Materiality: Investigating Cuneiform Tablet Production Tradition in Egypt through Amarna Tablets\", Cambridge Archaeological Journal 35.2, 2025, pp. 347-363",
    "url": "https://doi.org/10.1017/S0959774325000101",
    "note": "Read 25 December 2026, for where tablet EA 368 was found and what it is made of. Open access, CC BY 4.0."
+  },
+  {
+   "id": "ap-southtombs",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "\"South Tombs\", Amarna Project",
+   "url": "https://amarnaproject.com/pages/amarna_the_place/south_tombs/index.shtml",
+   "note": "Read with a web reader, 27 December 2026."
+  },
+  {
+   "id": "wiki-nakht",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "\"Nakhtpaaten\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nakhtpaaten",
+   "note": "Read 27 December 2026."
+  },
+  {
+   "id": "ap-bones",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Gretchen R. Dabbs, \"Human remains\", Amarna Project",
+   "url": "https://www.amarnaproject.com/our-work/biological-remains/bioarchaeology/",
+   "note": "Read with a web reader, 27 December 2026."
+  },
+  {
+   "id": "stevens2018",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Anna Stevens, \"Death and the City: The Cemeteries of Amarna in Their Urban Context\", Cambridge Archaeological Journal 28 (1), 2018",
+   "url": "https://www.cambridge.org/core/product/DBD79DE7272127369D22A805525D3D08",
+   "note": "Read with a web reader, 27 December 2026; the last third only as a summary."
   }
  ],
  "voices": [

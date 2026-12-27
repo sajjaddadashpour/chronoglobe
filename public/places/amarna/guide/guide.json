@@ -3,184 +3,270 @@
   "at": [
    [
     0.0,
-    "You are in Akhetaten, a city built for King Akhenaten and lived in for only about a generation."
+    "You are in Akhetaten, a brand-new city built for King Akhenaten."
    ],
    [
-    6.65,
-    "This is the home of Nakht, his vizier."
+    4.49,
+    "This is the home of Nakht, his vizier, one of the most powerful men in Egypt."
    ],
    [
-    9.89,
-    "The garden is our guess."
+    9.77,
+    "Within about a generation, the whole city was empty."
    ],
    [
-    12.35,
-    "No garden is described for this house."
+    13.85,
+    "Nakht’s name and titles were found in this house."
    ],
    [
-    15.28,
-    "This one follows a garden dug up at another great house in the city."
+    17.09,
+    "No garden is described here, so ours is a guess."
+   ],
+   [
+    21.06,
+    "It follows one dug up at another great house in the city."
    ]
   ],
-  "seconds": 19.4,
-  "words": "cb15215dc7a7"
+  "seconds": 24.4,
+  "words": "f4439d8f8d51"
  },
  "complete-1": {
   "at": [
    [
     0.0,
-    "Shallow steps climb along the wall to the front door."
+    "Visitors met his name before they met him."
    ],
    [
-    3.36,
-    "Its stone frame was painted yellow, and the signs cut into it were filled with bright blue."
+    2.96,
+    "Bright blue signs on a yellow stone frame called Nakht the favourite of his lord, who does what he is told."
    ],
    [
-    9.25,
-    "The great door jamb was found almost where it had stood, with Nakht's name and titles on it."
+    10.44,
+    "The great door jamb was found almost where it had stood, with his name on it."
+   ],
+   [
+    15.35,
+    "The signs here follow the copies of 1923."
+   ],
+   [
+    19.18,
+    "The upper part of each line is lost, so we filled it with his other titles and a common opening."
    ]
   ],
-  "seconds": 14.3,
-  "words": "93c262c0c427"
+  "seconds": 24.9,
+  "words": "f8a94ff84513"
  },
  "complete-2": {
   "at": [
    [
     0.0,
-    "Guests came first into this long, cool room."
+    "Nakht did not live modestly."
    ],
    [
-    3.4,
-    "Eight wooden columns held up a brilliant blue ceiling."
+    2.48,
+    "Eight wooden columns held up a brilliant blue ceiling, and this was only the first great room."
    ],
    [
-    7.14,
-    "Along the top of the white walls ran blue lotus petals."
+    8.52,
+    "His house covers about 750 square metres."
    ],
    [
-    11.65,
-    "The excavators found the column bases in place and traces of the paint."
+    12.73,
+    "Most workers in the city probably lived in less than 100."
    ],
    [
-    16.66,
-    "How high the room was is our estimate."
+    17.69,
+    "The column bases and traces of the paint were found here."
+   ],
+   [
+    21.62,
+    "The size is measured on the plan of 1923."
+   ],
+   [
+    25.62,
+    "The line at 100 square metres comes from a study of hundreds of houses in the city."
    ]
   ],
-  "seconds": 19.1,
-  "words": "d46204b03475"
+  "seconds": 30.9,
+  "words": "a098e204beb8"
  },
  "complete-3": {
   "at": [
    [
     0.0,
-    "This was the heart of the house."
+    "On the low platform by the east wall, Nakht could receive his favoured guests, with a dish of hot coals in front of them."
    ],
    [
-    2.43,
-    "The family and their favoured guests sat on the low platform by the east wall, with a dish of hot coals in front of them."
+    7.65,
+    "One of his titles was Overseer of Works in Akhetaten."
    ],
    [
-    10.72,
-    "The platform, the hollow for the coals and the four column bases were all found here."
+    11.74,
+    "While he sat here, a whole city was going up around him."
+   ],
+   [
+    15.65,
+    "The platform and the hollow for the coals were found in this hall, and the title in the next room."
+   ],
+   [
+    21.61,
+    "Many viziers carried such a title, so we do not know how much of the building he really directed."
    ]
   ],
-  "seconds": 15.7,
-  "words": "e7ff7e09783a"
+  "seconds": 27.5,
+  "words": "8ae4617f193a"
  },
  "complete-4": {
   "at": [
    [
     0.0,
-    "On this stone slab visitors washed, with water from a great jar."
+    "Guests washed here, with water from a great jar."
    ],
    [
-    4.46,
-    "The red niche in the south wall once showed the king worshipping the Aten, the disk of the sun."
+    3.22,
+    "Outside, life was hard."
    ],
    [
-    10.93,
-    "The slab is measured: 2 metres by 1.33."
+    5.56,
+    "Many skeletons from the city’s cemeteries show poor food, heavy work and broken bones."
    ],
    [
-    14.76,
-    "Only the lower part of the niche was left."
+    11.66,
+    "Some children had worn joints at the age of six."
+   ],
+   [
+    15.6,
+    "The washing slab was found in this hall."
+   ],
+   [
+    18.4,
+    "The skeletons come from the cemeteries of ordinary people, not from this house."
+   ],
+   [
+    23.9,
+    "Whether those people built the city is not certain."
    ]
   ],
-  "seconds": 17.2,
-  "words": "cfbdbe79442e"
+  "seconds": 26.7,
+  "words": "94cdf9e05c0c"
  },
  "complete-5": {
   "at": [
    [
     0.0,
-    "The afternoon sun reached this room, so it may have been the place to sit in winter."
+    "Even in this sitting room, Nakht showed his loyalty."
    ],
    [
-    5.25,
-    "A hymn to the Aten was painted in one of its niches."
+    3.76,
+    "In the niches the king worshipped the Aten, the disk of the sun."
    ],
    [
-    9.54,
-    "Only a few words of the hymn survive, among them Aten, and thy beauty."
+    8.23,
+    "Beside them, painted words praised Nakht as a man who does not neglect his orders."
+   ],
+   [
+    13.87,
+    "Whether he believed or was only careful, nobody can tell."
+   ],
+   [
+    18.63,
+    "Parts of the writing and the feet of one painted king were found here."
+   ],
+   [
+    22.84,
+    "Only a few words survive of the hymn to the Aten."
    ]
   ],
-  "seconds": 14.0,
-  "words": "85c69755d636"
+  "seconds": 26.0,
+  "words": "3b3acf6e11e9"
  },
  "complete-6": {
   "at": [
    [
     0.0,
-    "Behind the hall lay the private rooms."
+    "Behind the hall, the show ends and family life begins."
    ],
    [
-    2.93,
-    "This one repeats the hall on a smaller scale, for the family alone."
+    3.97,
+    "The excavators thought that Nakht and his wife each had a bedroom here."
    ],
    [
-    7.57,
-    "Bedrooms and storerooms open round it."
+    8.42,
+    "One had a bathroom, and a toilet with a wooden seat."
    ],
    [
-    10.98,
-    "Its hearth, divan and washing slab were found."
+    11.96,
+    "We have found no name for his wife."
    ],
    [
-    14.23,
-    "That it was private is the excavators' reading."
+    14.89,
+    "The hearth, the divan and the washing slab of this room were found."
+   ],
+   [
+    19.02,
+    "Who slept where is the excavators’ reading, and the corner with the bathroom was badly ruined."
    ]
   ],
-  "seconds": 16.9,
-  "words": "6f82e63d3f2f"
+  "seconds": 24.3,
+  "words": "9d95c94bf3fc"
  },
  "complete-7": {
   "at": [
    [
     0.0,
-    "Was there an upper floor?"
+    "This may be one of the two bedrooms, with washing rooms of its own next door."
    ],
    [
-    2.14,
-    "Eleven spare column bases had fallen from somewhere."
+    5.18,
+    "The house had thirty rooms on this floor alone."
    ],
    [
-    5.92,
-    "One part of the report calls that proof."
+    8.32,
+    "In the workmen’s village nearby, a whole house usually had four."
    ],
    [
-    8.71,
-    "Another part is not so sure."
+    13.14,
+    "The plan of 1923 numbers thirty rooms."
    ],
    [
-    11.6,
-    "Both opinions stand in the same book of 1923."
-   ],
-   [
-    15.94,
-    "You can switch between them."
+    17.0,
+    "What each was for is mostly the excavators’ guess, and the furniture is ours."
    ]
   ],
-  "seconds": 17.5,
-  "words": "0325e4f47188"
+  "seconds": 21.8,
+  "words": "62c601e66c76"
+ },
+ "complete-8": {
+  "at": [
+   [
+    0.0,
+    "Nobody knows what became of Nakht."
+   ],
+   [
+    2.83,
+    "A vizier called Nakhtpaaten began a small tomb outside the city and never finished it."
+   ],
+   [
+    8.73,
+    "He may be the same man, or another."
+   ],
+   [
+    11.7,
+    "Soon after the king died, the city was left to the sand."
+   ],
+   [
+    16.08,
+    "The report of 1923 takes them for two men."
+   ],
+   [
+    19.94,
+    "Others join them into one."
+   ],
+   [
+    22.17,
+    "Whether this house had an upper floor is debated too, and you can switch between both views."
+   ]
+  ],
+  "seconds": 27.5,
+  "words": "f3eb01c0a71a"
  }
 }
