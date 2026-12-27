@@ -22,7 +22,7 @@ try { view = new View(canvas, { touch, tier: Q.has('tier') ? +Q.get('tier') : un
 const marks = new Marks(); view.over = (...a) => marks.draw(...a); // lines on the ground round buildings that stood right here
 const camera = view.camera, tint = Object.fromEntries(Object.entries(LABEL).map(([k, v]) => [k, new THREE.Color(v).toArray()]));
 function look(m) { // how one part is dressed: natural, or by what is known of it
-  const e = byId[m.userData.element], bare = !painted || phase.bare || chosen(e.id) === 'bare' || !!e.bare?.includes(m.userData.material), o = { paint: bare ? 0 : 1, seeThrough: 1 }; if (!evidence || m.userData.material === 'ground') return o;
+  const e = byId[m.userData.element], bare = !painted || phase.bare || chosen(e.id) === 'bare' || !!e.bare?.includes(m.userData.material), o = { paint: bare ? 0 : 1, seeThrough: 1, ...(m.userData.folk ? { folk: m.userData.folk.name } : {}) }; if (!evidence || m.userData.material === 'ground') return o;
   return { ...o, colour: tint[e.label], strength: { survives: .55, excavated: .72, reconstructed: .8, disagree: .8, illustration: .8 }[e.evidence], seeThrough: { reconstructed: .5, illustration: .35 }[e.evidence] || 1, hatch: e.evidence === 'disagree' };
 }
 function dress() { // materials, and which readings are drawn
