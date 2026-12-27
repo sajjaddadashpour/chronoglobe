@@ -1408,7 +1408,7 @@
    "label": "confirmed",
    "what": "Door, window and niche frames of dark, polished stone. They still stand.",
    "assumed": [
-    "The jamb carvings are our own drawings."
+    "The door carvings are our own work, shaped in 3D and pressed into relief: the king under his parasol, followed by two servants. Faces, folds and patterns are ours."
    ],
    "sources": [
     {
@@ -1591,9 +1591,9 @@
    "name": "Council Hall: three stone doorways",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "Three carved doorways. On the east one the king sits on a throne carried by 28 figures.",
+   "what": "Three carved doorways. In the north and south ones the king walks under his parasol, with a servant who holds a fly-whisk. On the east one the king sits on a throne carried by 28 figures.",
    "assumed": [
-    "The carvings are our own drawings."
+    "The carvings are our own work, shaped in 3D and pressed into relief. Who is there follows Schmidt's plates; on the east door the crown prince behind the king is left out."
    ],
    "sources": [
     {
@@ -1695,16 +1695,17 @@
    "name": "Hundred Column Hall: doors, windows, niches and guardian bulls",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "Stone frames carved with the enthroned king and with a hero fighting monsters, and two colossal bulls at the porch.",
+   "what": "Stone frames. In the north doors the king receives a report under his canopy, above five rows of ten guards. In the south doors his throne rests on rows of men. In the side doors a hero fights monsters. Two colossal bulls stand at the porch.",
    "assumed": [
-    "The door carvings are our own work, shaped in 3D and pressed into relief. The bulls are modelled anew.",
+    "The door carvings are our own work, shaped in 3D and pressed into relief: who stands where, and what each holds, follows Schmidt's plates. Faces, folds and patterns are ours. The bulls are modelled anew.",
+    "The south doors are simpler here than the real ones: the symbol of the god floating above the king is left out.",
     "The ground behind the door carvings is left as bare stone: we read of no paint found on it.",
     "The paint. Where the blue lay on the bulls, and the red and gold, are our guess. The menu can show bare stone instead."
    ],
    "sources": [
     {
      "id": "schmidt1953",
-     "says": "Two doorways in each wall, seven windows and two niches on the north, nine niches on each other side, with sizes (figs. 59-62). A winged disk still showed black, turquoise, scarlet, orange-yellow, purple, lapis blue and green (p. 134)."
+     "says": "North doors: the king's audience above five rows of guards, Persians and Medes in turn, two files facing each other, in a border of rosettes; south doors: the throne on men in three rows (pp. 132-134, pls. 96-105). Two doorways in each wall, seven windows and two niches on the north, nine niches on each other side, with sizes (figs. 59-62). A winged disk still showed black, turquoise, scarlet, orange-yellow, purple, lapis blue and green (p. 134)."
     },
     {
      "id": "isac-hundred",
@@ -1921,7 +1922,7 @@
    "label": "confirmed",
    "what": "Stone frames, badly burned in the fire of 330 BCE.",
    "assumed": [
-    "The jamb carvings are our own drawings."
+    "The door carvings are our own work, shaped in 3D and pressed into relief: the king under his parasol, followed by two servants. Faces, folds and patterns are ours."
    ],
    "sources": [
     {
@@ -3643,6 +3644,71 @@
     {
      "id": "livius-gate",
      "says": "Names Stanley among those who wrote on the gate."
+    }
+   ]
+  },
+  {
+   "id": "hundred-audience",
+   "name": "Who stands around the king?",
+   "kind": "text",
+   "label": "confirmed",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    132.4,
+    8.2,
+    3.3
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 30,
+   "lines": [
+    [
+     "The king",
+     "He holds a long staff and a lotus flower. Small holes in the stone show that he once wore real jewels: a bracelet, a necklace, and probably a crown covered with gold.",
+     "en"
+    ],
+    [
+     "The servant behind him",
+     "A person without a beard, with a towel, who holds a fly-whisk over the king's head. Perhaps the cupbearer, or the head of the household.",
+     "en"
+    ],
+    [
+     "The weapon bearer",
+     "A high officer in Median dress. He carries the king's battle-axe and bow.",
+     "en"
+    ],
+    [
+     "The man who bows",
+     "He makes his report with a hand near his mouth. Perhaps he is the commander of the royal guard. Two incense burners stand between him and the king.",
+     "en"
+    ],
+    [
+     "The guard and the last servant",
+     "They wait outside the canopy, one with a lance, one with a small pail.",
+     "en"
+    ],
+    [
+     "Fifty guards below",
+     "Five rows of ten. Two files face each other in every row. The men beside a real audience stood like this, the excavator thought.",
+     "en"
+    ]
+   ],
+   "text": [
+    "Nobody wrote the king's name here. The excavator, Erich Schmidt, thought that it is Artaxerxes, who finished this hall. The great are carved large and the others small.",
+    "The carving you see is our own work, after photographs of the real one. The real stone is still in this doorway, and its colours are gone."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "Describes the north doorways figure by figure: six registers, the audience on top, five rows of guards below, and the holes and cuts for gold and jewels (pp. 132-134, pls. 96-101)."
+    },
+    {
+     "id": "isac-hundred",
+     "says": "Eight stone doorways carved with reliefs."
     }
    ]
   }
