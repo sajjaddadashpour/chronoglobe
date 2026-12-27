@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import cite  # noqa: E402
 import point  # noqa: E402
+import towns  # noqa: E402
 
 
 class Point(unittest.TestCase):
@@ -47,6 +48,71 @@ class Point(unittest.TestCase):
     def test_distance_to_the_edge(self):
         square = [point._ring([[0, 0], [0, 2], [2, 2], [2, 0], [0, 0]])]
         self.assertAlmostEqual(point._edge_km(square, 1, 0.5), 55.6, 0)
+
+
+class ByName(unittest.TestCase):
+    def test_one_exact_match_opens_its_page(self):
+        for q in ('Baghdad', 'baghdad', '++BAGHDAD+'):
+            self.assertEqual(point.route('/at/', 'q=' + q)[::2], (302, '/at/33.31,44.37/'), q)
+        self.assertEqual(point.route('/at/Baghdad/')[::2], (302, '/at/33.31,44.37/'))
+        self.assertEqual(point.route('/at/', 'q=33.312,44.4')[::2], (302, '/at/33.31,44.40/'))
+
+    def test_accents_and_old_names(self):
+        for q, name in (('catalhoyuk', 'Çatalhöyük'), ('GOBEKLI TEPE', 'Göbekli Tepe'), ("Sana'a", 'Sanaa'), ('constantinople', 'Istanbul'),
+                        ('Keijo', 'Seoul'), ('Aksum', 'Axum')):
+            self.assertEqual(towns.find(q)[1]['name'], name)
+
+    def test_a_list_when_it_is_not_sure(self):
+        code, _, html = point.route('/at/', 'q=tepe')
+        self.assertEqual(code, 200)
+        self.assertIn('Neolithic archaeological site in Turkey', html)
+        self.assertIn('noindex', html)
+        code, _, html = point.route('/at/', 'q=Tripoli')       # the one here is not the one in Libya
+        self.assertEqual(code, 200)
+        self.assertIn('Tripoli, Peloponnese</a> <span class="fine">Greece on our newest map', html)
+        self.assertIn('only a rough point', point.route('/at/', 'q=Sydney')[2])
+
+    def test_no_more_than_twelve(self):
+        html = point.route('/at/', 'q=a')[2]
+        self.assertEqual(html.count('<li>'), 12)
+        self.assertIn('Type more of the name', html)
+
+    def test_no_match_says_so_and_how_to_give_numbers(self):
+        code, _, html = point.route('/at/', 'q=Atlantis')
+        self.assertEqual(code, 404)
+        self.assertIn('no place called “Atlantis”', html)
+        self.assertIn('33.31, 44.37', html)
+        for q in ('...', '%27', '%00', 'x' * 500):
+            self.assertEqual(point.route('/at/', 'q=' + q)[0], 404, q)
+
+    def test_what_was_asked_is_escaped(self):
+        for html in (point.route('/at/', 'q=%22%3E%3Cscript%3E')[2], point.route('/at/%22%3E%3Cscript%3E/')[2]):
+            self.assertNotIn('<script', html)
+            self.assertIn('&quot;&gt;&lt;script&gt;', html)
+
+    def test_as_data(self):
+        code, kind, body = point.route('/at/Baghdad.json')
+        got = json.loads(body)
+        self.assertEqual((code, kind, got['found']), (200, 'application/json', 1))
+        self.assertEqual((got['places'][0]['lat'], got['places'][0]['lon'], got['places'][0]['about']), (33.31, 44.37, 'Iraq on our newest map'))
+        code, _, body = point.route('/at/Atlantis.json')
+        self.assertEqual((code, json.loads(body)['places']), (404, []))
+
+    def test_every_name_in_the_lists_is_still_in_its_file(self):
+        inventions = {o['place'] for v in cite._json('public', 'data', 'inventions.json')['items'] for o in [v, *v.get('origins', [])[1:]]}
+        self.assertEqual(set(towns.INVENTIONS) - inventions, set())
+        anchors = {a['place'] for a in cite._json('tools', 'check', 'anchors.json')['anchors']}
+        self.assertEqual(set(towns.ANCHORS) - anchors, set())
+        names = {p['name'] for p in towns.places()}
+        self.assertEqual((towns.ROUGH | set(towns.OTHER)) - names, set())
+        keys = [k for p in towns.places() for k in p['keys']]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_the_server_image_has_the_files(self):
+        with open(os.path.join(ROOT, 'Dockerfile'), encoding='utf-8') as fh:
+            text = fh.read()
+        self.assertIn('towns.py', text)
+        self.assertIn('COPY tools/check/anchors.json ./tools/check/anchors.json', text)
 
 
 if __name__ == '__main__':

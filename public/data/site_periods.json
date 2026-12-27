@@ -483,7 +483,7 @@
      "kind": "empty",
      "from": -1900,
      "to": -1850,
-     "text": "Listed as a period of desertion.",
+     "text": "Empty for a while, in the stages of the excavator, R. S. Bisht.",
      "sources": [
       {
        "title": "Wikipedia, Dholavira",
@@ -496,7 +496,7 @@
      "kind": "later",
      "from": -1650,
      "to": -1450,
-     "text": "Deserted again about 1750 BC, then lived in once more until about 1450 BC.",
+     "text": "In the same stages: deserted again about 1750 BC, then lived in once more until about 1450 BC.",
      "sources": [
       {
        "title": "Wikipedia, Dholavira",
@@ -505,7 +505,22 @@
       }
      ]
     }
-   ]
+   ],
+   "dates_from": {
+    "text": "The two main dates follow a newer dating. The times when it stood empty come from the excavator's older one, which starts about 2650 BC. UNESCO gives about 3000 to 1500 BC, with no break.",
+    "sources": [
+     {
+      "title": "Wikipedia, Dholavira",
+      "url": "https://en.wikipedia.org/wiki/Dholavira",
+      "opened": "2026-12-27"
+     },
+     {
+      "title": "UNESCO World Heritage Centre, Dholavira",
+      "url": "https://whc.unesco.org/en/list/1645",
+      "opened": "2026-12-27"
+     }
+    ]
+   }
   },
   "Q732554": {
    "title": "Chavín de Huántar",
