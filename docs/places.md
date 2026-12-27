@@ -54,6 +54,13 @@ people start from the MakeHuman base mesh. Their dress is cut and draped in Blen
 are sculpted here, and their faces are nobody's portrait. The tools download both packs once and check them.
 
 
+A place may bring its own surfaces: write `"surfaces": true` under `view` in its `site.json` and put the same files in
+`public/places/<slug>/surfaces/`. The first ten layers must keep their order, because the shader knows them by number. Phone
+copies are made with `phones.py <slug>`, and the size test counts the place's own set instead of the shared one.
+
+`"sight": true` under `view` stops the eye from measuring light that lies behind a wall. Without it, a visitor who faces a wall in a
+shaded gallery sees it too dark whenever the far side of the wall is in the sun.
+
 ### Light stored for every spot
 
 `bake.py` stores light on a grid of points two metres apart. That is too coarse for corners and doorways. A place can ask for more:

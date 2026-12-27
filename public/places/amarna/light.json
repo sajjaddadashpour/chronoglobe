@@ -29,6 +29,7 @@
   0.22
  ],
  "view": {
+  "surfaces": true,
   "shadow": {
    "at": [
     3,
@@ -43,8 +44,9 @@
    0.42,
    0.22
   ],
-  "exposure": 1.12,
-  "adapt": 0.86,
+  "exposure": 1.3,
+  "adapt": 1.0,
+  "sight": true,
   "ground": {
    "worn": [
     0,
@@ -106,11 +108,11 @@
   }
  },
  "made_from": {
-  "before": "2ae84841bc9886596f8c6d1defbf48f4a2625fcb751475f7705c11242ef1eb14",
-  "complete": "0b74c4ec7ab1f123fcf25b556b95b4697d6ed87035bf3494a9ed855f59d1b96f",
-  "after": "b4ce2e4020e9039f4cde0bc24368d382672f7686971c9d58e885158a3e9f308e"
+  "before": "7353d48983e1fe51183a1cdf9d28fa11d8756b6a9e25a0325de3418945a6ebb7",
+  "complete": "d1c19296b28c393837a8622f8d483a0e96f0a31562661db87e0c4434f6cd308e",
+  "after": "46df0a208a3d1f4c1905264a659a15d9b9d4768437435d38c9ab6b74d9d868da"
  },
  "fine": {
-  "complete": "0b74c4ec7ab1f123fcf25b556b95b4697d6ed87035bf3494a9ed855f59d1b96f"
+  "complete": "d1c19296b28c393837a8622f8d483a0e96f0a31562661db87e0c4434f6cd308e"
  }
 }

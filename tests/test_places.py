@@ -151,7 +151,8 @@ class Models(unittest.TestCase):
 
             def folder(d):
                 return {f: size(os.path.join(PLACES, d, f)) for f in os.listdir(os.path.join(PLACES, d)) if os.path.isfile(os.path.join(PLACES, d, f))}
-            large, small = {**folder('surfaces'), **folder(s)}, {**folder('surfaces/small'), **folder(f'{s}/small')}
+            stones = f'{s}/surfaces' if load(s, 'light.json').get('view', {}).get('surfaces') else 'surfaces'  # a place may bring its own
+            large, small = {**folder(stones), **folder(s)}, {**folder(f'{stones}/small'), **folder(f'{s}/small')}
             self.assertEqual(set(small), {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
             shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'fine-', 'piece-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
             small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-'))}

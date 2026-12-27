@@ -41,6 +41,11 @@ export class Walk {
     // Platforms and stairs are solid underneath, unless they say how high their underside is: nobody walks into one that is higher than a step.
     return near.floors.some(f => (this.top(f, x, y) ?? -1e9) > lo && (f.u === undefined || this.top(f, x, y) - f.u < hi)) || this.nav.courts.some(c => c.z > lo && inPoly(c.poly, x, y)) && !near.floors.some(f => this.top(f, x, y) !== null);
   }
+  // How far one can look from here towards (ux, uy) before a wall stands in the way, up to `far`. Posts do not count.
+  sight(x, y, z, ux, uy, far) {
+    for (let t = .4; t < far; t += .4) { const X = x + ux * t, Y = y + uy * t; if (this.near(X, Y).solids.some(s => s.z < z && s.h > z && X > s.b[0] && X < s.b[1] && Y > s.b[2] && Y < s.b[3])) return t; }
+    return far;
+  }
   // Try to move; slides along walls. Returns the new place, or the old one.
   move(p, dx, dy) {
     for (const [mx, my] of [[dx, dy], [dx, 0], [0, dy]]) {

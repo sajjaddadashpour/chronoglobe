@@ -156,7 +156,8 @@
    "label": "confirmed",
    "what": "The house stands on a platform 0.60 m high, filled in between the outer walls. All floors were large unbaked mud tiles.",
    "assumed": [
-    "The size and pattern of the tiles."
+    "The size and pattern of the tiles.",
+    "How worn the tiles look. Their clay is a modern scan, not from Amarna."
    ],
    "sources": [
     {
@@ -181,7 +182,8 @@
     "Every height: the ceiling of the loggias and small rooms is set at 3.1 m.",
     "The colour of the outside, left as bare mud plaster.",
     "The report's text calls the Central Hall about 8 m square. Its own plan gives 9.6 by 8.6 m, and we follow the plan.",
-    "In the view of 1922: how high each stretch of wall stood, set between 1.0 and 1.55 m."
+    "In the view of 1922: how high each stretch of wall stood, set between 1.0 and 1.55 m.",
+    "Chopped straw in this house's plaster, and how smooth or worn plaster and whitewash look. The clay is a modern scan, not from Amarna."
    ],
    "sources": [
     {
@@ -191,6 +193,10 @@
     {
      "id": "ap-survey",
      "says": "The walls still stood about 1.5 m high in 1922."
+    },
+    {
+     "id": "ap-mudbrick",
+     "says": "Chopped straw was sometimes mixed into Amarna's bricks, and more often into its plaster. Said of the city, not of this house."
     }
    ],
    "phases": {
@@ -279,7 +285,8 @@
    "what": "Eight wooden columns on stone bases under a brilliant blue ceiling. The walls were white below, with a frieze of blue lotus petals on green and a red band above it.",
    "assumed": [
     "The colour of the columns.",
-    "The height of the frieze and the exact shape of its petals, which we drew from the description."
+    "The height of the frieze and the exact shape of its petals, which we drew from the description.",
+    "The grain, cracks and wear of the painted wood, from a modern scan. The kind of wood is not known to us."
    ],
    "sources": [
     {
@@ -377,7 +384,8 @@
    "what": "Red-brown columns with green palm-shaped tops, and a painted band of garlands along the top of the walls.",
    "assumed": [
     "The column tops, which follow the 1923 colour restoration.",
-    "The pattern of the garlands, drawn by us from the description."
+    "The pattern of the garlands, drawn by us from the description.",
+    "The grain, cracks and wear of the painted wood, from a modern scan. The kind of wood is not known to us."
    ],
    "sources": [
     {
@@ -423,7 +431,8 @@
    "label": "confirmed",
    "what": "Six columns in two rows under a blue ceiling. The excavators imagined it as the winter sitting room.",
    "assumed": [
-    "The colour of the columns."
+    "The colour of the columns.",
+    "The grain, cracks and wear of the painted wood, from a modern scan. The kind of wood is not known to us."
    ],
    "sources": [
     {
@@ -1467,6 +1476,13 @@
    "opened": "yes",
    "cite": "Barry Kemp, \"Workmen's Village textiles\", Amarna Project",
    "url": "https://www.amarnaproject.com/resources/workmens-village-textiles/"
+  },
+  {
+   "id": "ap-mudbrick",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Anna Stevens, \"Mud brick and termites in Amarna\", Amarna Project, 12 September 2017, on the work of Richard Hughes",
+   "url": "https://www.amarnaproject.com/mud-brick-and-termites-in-amarna/"
   },
   {
    "id": "bos-hair",

@@ -79,10 +79,15 @@ def spin(q):
     return m
 
 
+def slim():
+    """Twice the area below which a triangle counts as a slim thing, through which a wall's inside is not recognised. A place whose walls are cut finely sets it lower (site.json, light, slim)."""
+    return (SITE or {}).get('light', {}).get('slim', .4)
+
+
 def triangles(folder, phase, close=False, without=()):
     """Every triangle of a phase in plan axes, and the colour it throws back. close: shapes that store their own light in full detail."""
     j, read = glb(f'{folder}/model-{phase}.glb')
-    layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/../surfaces/surfaces.json'))['layers']}
+    layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/' + ('surfaces' if SITE.get('view', {}).get('surfaces') else '../surfaces') + '/surfaces.json'))['layers']}
     colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
     P, C = [], []
 
@@ -99,8 +104,8 @@ def triangles(folder, phase, close=False, without=()):
         if n['name'].removesuffix('|far') in exact and n['name'].endswith('|far'):
             continue
         e, prim = n['extras'], j['meshes'][n['mesh']]['primitives'][0]
-        if 'near' in e and n['name'] not in exact or 'merlon' in n['name'] or 'brazier' in n['name'] or e['element'] == 'people' or e['material'] == 'flame' or j['materials'][prim['material']]['extras'].get('leaf'):
-            continue  # leaves let light through; their shadows are drawn by the viewer
+        if 'near' in e and n['name'] not in exact or 'merlon' in n['name'] or 'brazier' in n['name'] or e['element'] == 'people' or e['material'] == 'flame' or j['materials'][prim['material']]['extras'].get('leaf') or j['materials'][prim['material']]['extras'].get('slim'):
+            continue  # leaves let light through; their shadows are drawn by the viewer. slim: trunks, too thin for a grid this wide
         p, f, c = read(prim['attributes']['POSITION']).astype(np.float32), read(prim['indices']).astype(np.int64).reshape(-1, 3), colour[prim['material']]
         i = n.get('extensions', {}).get('EXT_mesh_gpu_instancing')
         if i:
@@ -194,6 +199,10 @@ def lamplight(job):
     return E, L
 
 
+def E_dark(E, least):
+    return E @ np.array([.3, .5, .2], np.float32) < least
+
+
 def bake(folder, phase, place):
     P, C, lamps = triangles(folder, phase)
     ring, room = (np.array(SITE['light']['box'], float).reshape(2, 2).T, 0) if SITE else (np.array(place['terrace_outline']), 24)
@@ -205,7 +214,7 @@ def bake(folder, phase, place):
     size = np.linalg.norm(N, axis=1)
     keep = size > 1e-7
     P, C, N = P[keep], C[keep], (N[keep] / size[keep, None]).astype(np.float32)
-    G.update(N=N, C=C.astype(np.float32), lo=lo, dim=dim, thin=(size[keep] < .4))
+    G.update(N=N, C=C.astype(np.float32), lo=lo, dim=dim, thin=(size[keep] < slim()))
     d = directions(RAYS)
     g = np.stack(np.meshgrid(*[np.arange(n) for n in dim], indexing='ij'), -1).reshape(-1, 3, order='A')
     g = g[np.lexsort((g[:, 0], g[:, 1], g[:, 2]))]
@@ -229,7 +238,8 @@ def bake(folder, phase, place):
     def heal(v):  # points inside walls take the light of the nearest free ones
         idx = ndimage.distance_transform_edt(bad.reshape(dim[::-1]), return_distances=False, return_indices=True)
         return v.reshape(*dim[::-1], -1)[tuple(idx)].reshape(len(o), -1)
-    for _ in range(BOUNCES):
+    sealed = (SITE or {}).get('light', {}).get('sealed', 0)  # darker than this after two rounds: a closed pocket, which counts as wall. Unset: none
+    for turn in range(BOUNCES):
         nE, nL = np.zeros_like(E), np.zeros_like(L1)
         def gather(rows, cell, alb, lit, nm, d, S):
             c = np.maximum(cell, 0)
@@ -248,6 +258,10 @@ def bake(folder, phase, place):
         sumE = nE + lampE
         nL = (nL * lum + 2 * lampL) / np.maximum(sumE @ np.array([.3, .5, .2], np.float32), 1e-5)[:, None]
         nE = sumE
+        if sealed and turn == 0:
+            bad |= (seen & (d[:, 2] < -.1)).mean(1) > .2  # it looks down into nothing: under the ground
+        if sealed and turn >= BOUNCES - 2:
+            bad |= E_dark(nE, sealed)
         E, L1 = heal(nE), heal(nL)
     vis = heal(seen.mean(1).astype(np.float32)[:, None])[:, 0]
     a = np.concatenate([np.clip(E / SCALE, 0, 1) ** .25, np.clip(vis * 1.7, 0, 1)[:, None]], 1)
