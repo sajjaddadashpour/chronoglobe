@@ -77,6 +77,9 @@ MALACCA = land((102.13, 2.27), (102.18, 2.33), (102.27, 2.33), (102.33, 2.28), (
 JAVA = land((104.9, -8.9), (104.9, -6.4), (105.75, -6.1), (106.0, -5.8), (108.0, -5.5), (114.45, -5.5), (114.45, -8.9))   # not the tip of Sumatra
 MICHIGAN = box(-87.6, 41.5, -82.4, 46.2)
 CAPE = box(16.0, -35.2, 27.0, -28.0)            # west of the Fish and Keiskamma rivers
+CAPE_1849 = land((16.0, -35.2), (16.0, -28.0), (25.7, -28.0), (25.7, -30.8), (26.0, -31.4), (26.2, -32.3), (26.6, -32.8), (27.0, -33.4), (27.0, -35.2))   # Queenstown came in 1853
+OHIO = land((-85.6, 38.7), (-84.5, 39.1), (-83.6, 38.65), (-82.2, 38.6), (-81.5, 39.3), (-80.7, 39.9), (-80.0, 40.45), (-79.3, 40.6), (-79.0, 42.2),
+            (-80.5, 43.2), (-85.6, 43.2))       # north and west of the Ohio River
 
 RAJ, COMPANY = 'British Raj', 'Company rule in India'
 MUSCOVY, KHANATES = 'Tsardom of Muscovy', 'central Asian khanates'
@@ -227,7 +230,8 @@ STEPS = [
     ((1279, 1300), 'Rus principalities', 'Appanage_Russia', ALL, ('Ryazan',)),
     ((1715, 1720, 1740), 'Odawa, Potawatomi and Wyandot', 'Odawa', MICHIGAN, ('Erie',)),       # around the French fort
     ((1700,), None, None, MICHIGAN, ('Erie',)),
-    ((1700, 1715, 1720, 1740), 'Ohio Country', 'Ohio_Country', ALL, ('Erie',)),
+    ((1700, 1715, 1720, 1740), 'Ohio Country', 'Ohio_Country', OHIO, ('Erie',)),
+    ((1700, 1715, 1720, 1740), None, None, ALL, ('Erie',)),       # Virginia and Pennsylvania east of it
     ((1530, 1600), 'Portuguese Malacca', 'Portuguese_Malacca', MALACCA, ('Malacca',)),
     ((1890,), 'Ethiopia', 'Harar', (1900, 'Ethiopia'), ('Harer (Egypt)',)),
     ((1890,), 'British Somaliland', 'British_Somaliland', (1900, 'British Somaliland'), ('Harer (Egypt)',)),
@@ -236,7 +240,8 @@ STEPS = [
     ((1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857, 1871), 'Emirate of Harar', 'Emirate_of_Harar', HARAR, (BARE, None)),
     ((1810,), 'Cape Colony', 'Cape_Colony', ALL, ('Dutch settlements',)),
     ((1815, 1820, 1840, 1849, 1857), 'Cape Colony', 'Cape_Colony', CAPE, ('Dutch East Indies',)),
-    ((1840, 1849, 1857), 'Cape Colony', 'Cape_Colony', Shared([(1871, 'Cape Colony'), CAPE]), (BARE, None)),
+    ((1849,), 'Cape Colony', 'Cape_Colony', Shared([(1871, 'Cape Colony'), CAPE_1849]), (BARE, None)),
+    ((1857,), 'Cape Colony', 'Cape_Colony', Shared([(1871, 'Cape Colony'), CAPE]), (BARE, None)),
     ((1650, 1700), 'Viceroyalty of New Spain', 'New_Mexico', Shared([(1715, 'Viceroyalty of New Spain'), box(-109.0, 31.4, -103.0, 37.2)]), (None,)),
 ]
 YEARS = sorted({y for s in STEPS for y in s[0]})
@@ -284,6 +289,8 @@ def step(year, features, new, article, shape, over, log=None):
         return features
     if log is not None:
         log.append((year, new or 'no name', round(sum(size(g) for g in gained), 1)))
+    if new is None:         # left apart: the nameless land around it can be half a continent, too rough to join
+        return out + [{**feature('', year, '', [p for g in gained for p in g]), 'properties': {'NAME': None}}]
     # Join it to what already has that name, so that no border runs through one country.
     whole = gained[0]
     for g in gained[1:]:
@@ -294,10 +301,7 @@ def step(year, features, new, article, shape, over, log=None):
             near = [p for p in ps if meets(p, whole)]
             out[i] = {**f, 'geometry': {'type': 'MultiPolygon', 'coordinates': [p for p in ps if p not in near] + join(near, whole)}}
             return out
-    f = feature(new, year, article or '', whole)
-    if new is None:
-        f['properties'] = {'NAME': None}
-    return out + [f]
+    return out + [feature(new, year, article, whole)]
 
 
 def meets(p, shape):
@@ -313,12 +317,19 @@ def touches(p, shape):
     return sum((round(x[0], 3), round(x[1], 3)) in ends for q in shape for x in q[0]) > 1
 
 
+def land_in(features):
+    return sum(size(polys(f.get('geometry'))) for f in features)
+
+
 def mend(maps, get, log=None):
     """maps: {year: features}. get(year) gives the features that shapes are taken from."""
     for years, new, article, what, over in STEPS:
         for y in years:
             if y in maps:
+                was = land_in(maps[y])
                 maps[y] = step(y, maps[y], new, article, ALL if what is ALL else shape_of(what, get), over, log)
+                gone = was - land_in(maps[y])
+                assert gone < 0.02, f'{y}, {new}: {gone:.2f} square degrees of land got lost on the way'
     return maps
 
 
@@ -411,7 +422,8 @@ CITIES.update({
     'Harar': (42.13, 9.31, {1650: 'Emirate of Harar', 1871: 'Emirate of Harar', 1878: 'Harer (Egypt)', 1890: 'Ethiopia'}),
     'Berbera': (45.0, 10.3, {1880: 'Harer (Egypt)', 1890: 'British Somaliland', 1900: 'British Somaliland'}),
     'Karoo': (22.0, -32.0, {1810: 'Cape Colony', 1815: 'Cape Colony', 1857: 'Cape Colony', 1871: 'Cape Colony'}),
-    'Graaff-Reinet': (24.5, -32.2, {1840: 'Cape Colony', 1857: 'Cape Colony'}),
+    'Graaff-Reinet': (24.5, -32.2, {1849: 'Cape Colony', 1857: 'Cape Colony'}),
+    'Queenstown': (26.9, -31.9, {1857: 'Cape Colony'}),
     'Benin City': (5.6, 6.3, {1715: 'Benin', 1880: 'Benin', 1765: 'Benin', 1857: 'Benin'}),
 })
 
