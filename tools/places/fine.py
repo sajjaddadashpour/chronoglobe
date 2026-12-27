@@ -194,22 +194,24 @@ def spill(L, ok, turns=6):
     return L
 
 
-def around(L, ok, reach=5):
+def around(L, ok, at, nn, idx, reach=5):
     """The mean of the neighbours, each piece of the picture for itself: the piece beside it may belong to another wall in other light."""
     piece = ndimage.label(ok)[0].astype(np.int32)
+    P, N = np.zeros(L.shape, np.float32), np.zeros(L.shape, np.float32)  # pieces lie so close that they touch: only spots near each other in the place count
+    P[idx], N[idx] = at, nn
     s, c = L * ok[..., None], ok.astype(np.float32)
     for axis in (0, 1):
         s0, c0, s, c = s, c, s.copy(), c.copy()
         for d in (*range(-reach, 0), *range(1, reach + 1)):
-            k = (np.roll(piece, d, axis) == piece) & ok
+            k = (np.roll(piece, d, axis) == piece) & ok & (np.abs(np.roll(P, d, axis) - P).max(-1) < 1.2) & ((np.roll(N, d, axis) * N).sum(-1) > .3)
             s += np.roll(s0, d, axis) * k[..., None]
             c += np.roll(c0, d, axis) * k
     return s / np.maximum(c, 1)[..., None]
 
 
-def store(folder, phase, L, ok):
+def store(folder, phase, L, ok, at, nn, idx):
     # brightness changes from spot to spot, colour hardly: colour is averaged over a wider patch, or the packing would leave coloured blotches
-    wide = around(L, ok)
+    wide = around(L, ok, at, nn, idx)
     grey = np.array([.3, .5, .2], np.float32)
     L = np.where((wide @ grey > 1e-6)[..., None], wide * ((L @ grey) / np.maximum(wide @ grey, 1e-6))[..., None], L)
     L = spill(L, ok)
@@ -251,7 +253,7 @@ def main(slug, phase, part=''):
     L = smooth(L, ok, at, nn, (y, x))
     if os.environ.get('FINE_KEEP'):  # to try other ways of storing it without tracing again
         np.savez(f"{os.environ['FINE_KEEP']}-{phase}.npz", L=L.astype(np.float16), ok=ok)
-    store(folder, phase, L, ok)
+    store(folder, phase, L, ok, at, nn, (y, x))
     if not part:
         with open(f'{folder}/light.json', 'a+', encoding='utf-8') as fh:
             fcntl.flock(fh, fcntl.LOCK_EX)

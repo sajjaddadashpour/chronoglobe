@@ -162,32 +162,17 @@ def bands():
     return p.done(6)
 
 
-def tiles():
-    """The floor: large unbaked mud tiles, rubbed and uneven. Two metres square."""
-    r = random.Random(7)
-    p = Panel(512, 512, (128, 104, 76))
-    for j in range(4):
-        for i in range(-1, 4):
-            g, x, y = r.randint(-9, 9), i * 128 + (64 if j % 2 else 0), j * 128
-            p.d.rounded_rectangle([(x + 1.5) * K, (y + 1.5) * K, (x + 126.5) * K, (y + 126.5) * K], 5 * K, fill=(170 + g, 141 + g, 104 + g))
-    q = p.d
-    for _ in range(1500):
-        x, y, s, g = r.random() * 512, r.random() * 512, r.random() * 1.6 + .4, r.randint(-16, 14)
-        p.oval(x, y, s, s, (168 + g, 139 + g, 102 + g))
-    return p.done(7)
-
-
 def main():
     sheet, form, panels = Image.new('RGB', (N, N), WHITE), Image.new('RGB', (N, N * 3), (128, 128, 128)), {}
     form.paste((0, 0, 0), (0, N * 2, N, N * 3))
     x = y = tall = 0
-    for name, im in (('garland', garland()), ('niche', niche()), ('mat', mat()), ('frieze', frieze()), ('cloth', cloth()), ('bands', bands()), ('tiles', tiles())):
+    for name, im in (('garland', garland()), ('niche', niche()), ('mat', mat()), ('frieze', frieze()), ('cloth', cloth()), ('bands', bands())):
         w, h = im.width + 2 * GAP, im.height + 2 * GAP
         if x + w > N:
             x, y, tall = 0, y + tall, 0
         assert y + h <= N, name
         edge = im.resize((w, h))  # the rim repeats the panel's edge, so that no other colour bleeds in
-        if name in ('frieze', 'garland', 'mat', 'cloth', 'tiles'):
+        if name in ('frieze', 'garland', 'mat', 'cloth'):
             edge.paste(im, (GAP - im.width, GAP))
             edge.paste(im, (GAP + im.width, GAP))
         edge.paste(im, (GAP, GAP))
