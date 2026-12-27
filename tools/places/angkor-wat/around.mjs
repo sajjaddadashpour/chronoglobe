@@ -8,6 +8,7 @@ import { Geo } from './shape.mjs';
 import { bar, doorPost, eaveLeaf, gable, leaf, lintel, moulding } from './carved.mjs';
 import { planter } from './garden.mjs';
 import { HOME, hut } from './home.mjs';
+import { storyWalls } from './storywalls.mjs';
 
 export const aroundMaterials = {
   laterite: { colour: 'b98468', surface: 'masonry', rough: .95 }, hollow: { colour: '3a342c', surface: 'limestone', rough: 1 }, way: { colour: 'e2d6c8', surface: 'earth', rough: .97, bump: .6 },
@@ -108,7 +109,10 @@ export function around(S, z, K) {
       const { x, y, r, L, w, wall, rise, ends = [1, 1], sides = ['windows', 'windows'], doors = [], base = 0, rows = 0, windows = 3 } = p, t = .6, room = p.room || w - t, at = (u, v) => { const [a, b] = turn(u, v, r); return [x + a, y + b]; };
       const B = (u0, u1, v0, v1, z0, z1) => { const [a, b] = at(u0, v0), [c, d] = at(u1, v1); return [Math.min(a, c), Math.max(a, c), Math.min(b, d), Math.max(b, d), h + z0, h + z1]; }, q = O[me];
       swell(q, 0, 0, wall); for (const [k, a, b] of [[.16, 0, .28], [.08, .28, .46], [.12, .46, .54], [.04, .54, .66], [.08, wall - .84, wall - .7], [.14, wall - .42, wall - .26], [.28, wall - .26, wall]]) swell(q, k, a, b);
-      const e = [-1, 1].map(s => inside(...at(s * (L / 2 + .15), 0), me)), R = B(-L / 2 + (e[0] ? 0 : t), L / 2 - (e[1] ? 0 : t), -room, room, 0, ceil); holes.push(R); lids.push([...R.slice(0, 4), h + ceil - .1, h + ceil + .05]); for (let i = 0, n = Math.round((L - 1.2) / 1.6); i <= n; i++) { const u = (i / n - .5) * (L - 1.4); if ([-.4, 0, .4].every(o => !inside(...at(u + o, room - .05), me) && !inside(...at(u + o, .05 - room), me))) S.mesh(el, 'wood').box(...B(u - .06, u + .06, -room, room, ceil - .19, ceil - .09)); }
+      const e = [-1, 1].map(s => inside(...at(s * (L / 2 + .15), 0), me));
+      const slim = [-1, 1].map(s => { const [a, b] = at(s * (L / 2 + .15), 0), side = parts.filter((o, i) => i !== me && o.r === r && a > O[i][0] && a < O[i][1] && b > O[i][2] && b < O[i][3]).map(o => o.room || o.w - t); return side.length ? Math.min(room, Math.max(...side)) : room; }); // a wide hall that runs into a narrow one ends in a wall on both sides of the opening
+      const rooms = [B(-L / 2 + (e[0] && slim[0] === room ? 0 : t), L / 2 - (e[1] && slim[1] === room ? 0 : t), -room, room, 0, ceil)]; if (e[0] && slim[0] < room) rooms.push(B(-L / 2, -L / 2 + t + .01, -slim[0], slim[0], 0, ceil)); if (e[1] && slim[1] < room) rooms.push(B(L / 2 - t - .01, L / 2, -slim[1], slim[1], 0, ceil));
+      for (const q of rooms) { holes.push(q); lids.push([...q.slice(0, 4), h + ceil - .1, h + ceil + .05]); } for (let i = 0, n = Math.round((L - 1.2) / 1.6); i <= n; i++) { const u = (i / n - .5) * (L - 1.4); if ([-.4, 0, .4].every(o => !inside(...at(u + o, room - .05), me) && !inside(...at(u + o, .05 - room), me))) S.mesh(el, 'wood').box(...B(u - .06, u + .06, -room, room, ceil - .19, ceil - .09)); }
       vaultAt(el, x, y, h + wall, r, L - .3, w + .3, rise);
       for (const s of [-1, 1]) {
         const k = s > 0 ? 1 : 0, d = ends[k], turned = r + s * H2, up = Math.min(2.5, wall * .56);
@@ -175,6 +179,8 @@ export function around(S, z, K) {
     run(B, [...STEP.map(([d, h]) => [K.SO + d, h]), [K.N + .9, P], ...STEP.filter(([d]) => d < .6).reverse().map(([d, h]) => [K.N + .9 - d, h])]); run(B, [[K.wallFace, P], [K.N, P], [K.N, top], [K.wallFace, top]]);
     run(B, [[K.outer, P + 2.02], [K.outer, P + 2.3], [K.outerS, P + 2.3], [K.outerS, P + 2.02]]); run(B, [[K.innerS, P + 2.8], [K.inner, P + 2.8], [K.inner + .2, sill + .7], [K.inner + .2, top], [K.innerS - .2, top], [K.innerS, top - .6]]);
     run(F, [[K.wallFace, P], [K.wallFace - .12, P], [K.wallFace - .12, P + .3], [K.wallFace - .05, P + .75], [K.wallFace, P + .81]]);
+    run(F, [[K.wallFace, sill], [K.wallFace - .06, sill + .03], [K.wallFace - .06, sill + .12], [K.wallFace - .12, sill + .18], [K.wallFace - .12, sill + .3], [K.wallFace - .05, sill + .36], [K.wallFace - .05, sill + .6], [K.wallFace - .16, sill + .7], [K.wallFace - .16, sill + .84], [K.wallFace - .24, sill + .94], [K.wallFace - .24, top], [K.wallFace, top]]);
+    { const C = new Geo(); run(C, [[K.inner + .2, top - .05], [K.wallFace - .24, top - .05], [K.wallFace - .24, top], [K.inner + .2, top]]); for (let i = 0, n = Math.round(L / 1.6); i < n; i++) { const u = (i + .5) * L / n - L / 2; C.box(u - .05, u + .05, Y(K.inner + .2), Y(K.wallFace - .24), top - .13, top - .05); } S.mesh(el, 'wood').add(C, { x, y, z: low, rot }); }
     const V = ogive(K.innerS - .3, K.N + .3, top, 1.7), A = half(K.outerS - .3, K.innerS, P + 2.3, .92), under = half(K.outer, K.innerS, P + 2.3, .64); run(O, V); run(O, [...A, ...[...under].reverse()]);
     for (const [m, q] of [['sandstone', B], ['smooth', F], ['roof', O]]) S.mesh(el, m).add(q, { x, y, z: low, rot });
     const at = (u, v) => { const [a, b] = turn(u, Y(v), rot); return { x: x + a, y: y + b, rot }; }, n = Math.round(L / 2.11), box = (w, h) => () => new Geo().box(-w / 2, w / 2, -w / 2, w / 2, 0, h);
@@ -183,10 +189,11 @@ export function around(S, z, K) {
     const area = (v0, v1) => { const p = at(-L / 2, v0), q = at(L / 2, v1); return [Math.min(p.x, q.x), Math.max(p.x, q.x), Math.min(p.y, q.y), Math.max(p.y, q.y)]; };
     S.floor(...area(K.SO + .7, K.N), P + low); S.solid(...area(K.SO + .7, K.N), z, P + low - .3); S.solid(...area(K.wallFace, K.N), P + low, P + low + 4);
     for (let i = 0; i <= n; i++) for (const v of [(K.inner + K.innerS) / 2, (K.outer + K.outerS) / 2]) { const p = at(-L / 2 + .25 + (L - .5) * i / n, v); S.post(p.x, p.y, .24, P + low, P + low + 2.8); }
+    return { long: L, at: (u, z, off = .015) => { const p = at(u - L / 2, K.wallFace - off); return [p.x, p.y, P + low + .82 + z]; } }; // a point on the wall, from its left end and the foot of its carving
   };
   const el = 'temple';
-  wing(el, 57.225, -80.9, 0, 75.55); wing(el, -40.85, 82.2, Math.PI, 100.9); wing(el, 56.7, 82.2, Math.PI, 76.6);
-  wing(el, -97.3, -55.75, -H2, 50.3); wing(el, -97.3, 53.825, -H2, 48.85); wing(el, 99.8, -53.875, H2, 46.55); wing(el, 99.8, 53.825, H2, 48.85);
+  const hell = wing(el, 57.225, -80.9, 0, 75.55); wing(el, -40.85, 82.2, Math.PI, 100.9); wing(el, 56.7, 82.2, Math.PI, 76.6);
+  const kuru = wing(el, -97.3, -55.75, -H2, 50.3), lanka = wing(el, -97.3, 53.825, -H2, 48.85), sea = wing(el, 99.8, -53.875, H2, 46.55); storyWalls(S, { hell: { ...hell, from: 5 }, sea, kuru, lanka }); wing(el, 99.8, 53.825, H2, 48.85);
   const stair = (e, x, y, rot, w, high = P, low = 0, tread) => steps(e, 'sandstone', x, y, rot, w, high, low, tread), G1 = { wall: 5.2, rise: 2.1, base: 3.2 }, beside = v => ({ v, w: .72 });
   // corner pavilions: two halls that cross, with a door to each gallery and a stair on each outer side
   suite(el, P, 4, [{ x: -100.8, y: 86.3, r: 0, L: 19, w: 3.6, ends: [1, beside(-1.8)], ...G1 }, { x: -98.6, y: 87.5, r: H2, L: 18.5, w: 3.6, ends: [beside(1.25), 1], ...G1 }]); stair(el, -111.7, 86.3, -H2, 1.3); stair(el, -98.6, 98.15, Math.PI, 1.3);

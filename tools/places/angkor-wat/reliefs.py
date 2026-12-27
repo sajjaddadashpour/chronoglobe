@@ -67,9 +67,9 @@ def line(p, wide, X, Y):
     return m
 
 
-def carve(photo, t, near):
+def carve(photo, t, near, laid=None):
     """Height of the carving in millimetres."""
-    rgb, X, Y = straight(photo, t)
+    rgb, X, Y = laid or straight(photo, t)  # walls.py lays its photographs itself
     q = t.get('k', K) / K
     g = lambda a, s: nd.gaussian_filter(a, s * q, mode='nearest')
     body = np.zeros(X.shape)
@@ -91,7 +91,12 @@ def carve(photo, t, near):
     even = 1 + figure * np.clip(.05 / (np.sqrt(g((g(grey, .8) - g(grey, 6)) ** 2, 12)) + .012) - 1, 0, 1.6)
     for s, up in ((.8, .45), (1.6, .9), (3.5, 1.1)) + (((.4, .4),) if q > 1 else ()):
         band = (g(grey, s) - g(grey, s * 2.5)) / .05 * even
-        fine -= up * np.tanh(np.sign(band) * np.maximum(np.abs(band) - faint, 0))  # faint speckle is the grain of the stone, not carving
+        fine -= (-1 if t.get('dark') == 'deep' else 1) * up * np.tanh(np.sign(band) * np.maximum(np.abs(band) - faint, 0))  # faint speckle is the grain of the stone, not carving
+    if t.get('grain'):  # weathered stone: a cut runs in one direction, pits do not, so only what runs is kept in full
+        gy, gx = np.gradient(g(grey, 1.1))
+        xx, yy, xy = g(gx * gx, 4), g(gy * gy, 4), g(gx * gy, 4)
+        runs = np.sqrt((xx - yy) ** 2 + 4 * xy ** 2) / (xx + yy + 1e-5)
+        fine *= t['grain'] + (1 - t['grain']) * g(np.clip((runs - .35) / .35, 0, 1), 1.5)
     # Where hands reach, whole arms, faces, legs and horses are dark. Compare with the pale ground over a wide and a narrow field.
     soft = g(grey, 1.6)
     wide, close = soft - g(grey, 60), soft - g(grey, 14)

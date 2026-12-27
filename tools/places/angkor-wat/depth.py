@@ -16,6 +16,7 @@ from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import reliefs  # noqa: E402
+import walls  # noqa: E402
 
 MEAN, STD = np.array([.485, .456, .406], np.float32), np.array([.229, .224, .225], np.float32)
 
@@ -30,7 +31,7 @@ def zoom(a, h, w):
 def main(photos, model, out, *names):
     opt = ort.SessionOptions()
     opt.intra_op_num_threads = 5
-    net = ort.InferenceSession(model, opt, providers=['CPUExecutionProvider'])
+    net = ort.InferenceSession(model, opt, providers=[p for p in ('DmlExecutionProvider', 'CPUExecutionProvider') if p in ort.get_available_providers()])  # onnxruntime-directml runs it on the graphics card
 
     def look(rgb, side, both):
         a = zoom(rgb, side, side)
@@ -38,10 +39,12 @@ def main(photos, model, out, *names):
         d = net.run(None, {'pixel_values': ((a - MEAN) / STD).transpose(0, 3, 1, 2).astype(np.float32)})[0]
         return zoom((d[0] + d[1][:, ::-1]) / 2 if both else d[0], *rgb.shape[:2])
     os.makedirs(out, exist_ok=True)
-    T = json.load(open(os.path.join(HERE, 'traces.json'), encoding='utf-8'))['panels']
+    sheet = names[0][1:] if names and names[0][0] == '@' else None  # @stories: the panels of that sheet in walls.json
+    names = names[1:] if sheet else names
+    T = walls.panels(sheet)[1] if sheet else json.load(open(os.path.join(HERE, 'traces.json'), encoding='utf-8'))['panels']
     for n in names or T:
         t = T[n]
-        rgb, _, _ = reliefs.straight(os.path.join(photos, t['photo']), t)
+        rgb, _, _ = walls.straight(photos, t) if sheet else reliefs.straight(os.path.join(photos, t['photo']), t)
         lo, hi = np.percentile(rgb, (1, 99))
         rgb = np.clip((rgb - lo) / (hi - lo), 0, 1).astype(np.float32)
         h, w = rgb.shape[:2]

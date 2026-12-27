@@ -10,6 +10,7 @@ import { folk, folkMaterials } from './folk.mjs';
 import { garden, gardenMaterials } from './garden.mjs';
 import { home, homeMaterials } from './home.mjs';
 import { housework, workMaterials } from './housework.mjs';
+import { storyMaterials } from './storywalls.mjs';
 
 // Each colour multiplies its surface; surfaces.py already gives the stone, thatch and bamboo their own colour.
 export const materials = {
@@ -17,11 +18,11 @@ export const materials = {
   sandstone: { colour: 'eaeef6', surface: 'ashlar', rough: .84 }, smooth: { colour: 'e6eaf2', surface: 'limestone', rough: .74 },
   roof: { colour: 'd8dce2', surface: 'limestone', rough: .88 }, carving: { colour: 'eef2fb', surface: 'plaster', rough: .62, picture: 'carved' },
   wood: { colour: '8a4b2f', surface: 'cedar', rough: .6 }, gilt: { colour: 'c99a45', surface: 'polished', rough: .35, metal: .8 },
-  ...homeMaterials, ...gardenMaterials, ...workMaterials, ...captionMaterials, ...folkMaterials, ...aroundMaterials,
+  ...homeMaterials, ...gardenMaterials, ...workMaterials, ...captionMaterials, ...folkMaterials, ...aroundMaterials, ...storyMaterials,
 };
 
 // How finely light is stored for each part, in metres a point; 0 for the grid alone.
-const FINE = { 'gallery-walls': .1, 'gallery-ceiling': .16, 'gallery-roof': .3, 'relief-fill': .05, relief: .05, mound: .3, house: .1 };
+const FINE = { 'gallery-walls': .1, 'gallery-ceiling': .16, 'gallery-roof': .3, 'relief-fill': .05, relief: .05, 'story-wall': .1, 'story-fill': .1, mound: .3, house: .1 };
 export const fine = () => (el, mat, copies) => copies > 90 || ['gilt', 'timber'].includes(mat) && copies ? 0 : FINE[el] || 0;
 
 // From sources: the run of the gallery (OpenStreetMap), the 2.45 m passage, the 90 m by 2 m panel (Glaize).

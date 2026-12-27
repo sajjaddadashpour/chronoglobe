@@ -1,7 +1,8 @@
 """The Old Khmer captions on the wall, as outlines of letters:  python tools/places/angkor-wat/captions.py <Moul-Regular.ttf>
 Needs uharfbuzz. Writes captions.json, which model.mjs turns into cut letters.
 
-The words and their lines are those of the edition of K. 298 by Kunthea Chhom (DHARMA project), from rubbings kept by the EFEO.
+The words and their lines are those of the edition of K. 298 by Kunthea Chhom (DHARMA project), from rubbings kept by the EFEO,
+and of K. 299 by the same editor. The mark between the parts of a text of K. 299 is a spiral on the wall; the typeface has none, so two dots stand for it.
 The shapes of the letters are NOT those of the wall: they come from Moul, a present-day Khmer typeface (SIL Open Font License),
 whose round letters go back to the script of inscriptions. Signs the editor supplied stand in the texts without brackets.
 """
@@ -13,7 +14,7 @@ import sys
 import uharfbuzz as hb
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEXTS = {  # number in K. 298: lines on the stone. - at the end of a line: the word runs on
+TEXTS = {  # number in K. 298, or 299- and the number in K. 299: lines on the stone. - at the end of a line: the word runs on
     2: ['saṁtac vraḥ pāda', 'kamrateṅ Añ parama', 'viṣṇuloka nā stac', 'nau vnaṁ śivapāda', 'pi pañcuḥ vala'],  # our lines: on the wall it is longer
     10: ['vraḥ kamrateṅ· Añ·', 'śrī mahīpatīndravarmma ca', 'nlattai .'],
     12: ['⦿ qnak sañja', 'k· vīrajaya', 'ti hau vraḥ', 'kamrateṅ·', 'Añ· śrī', 'rājasiṅhava', 'rmma .'],
@@ -21,6 +22,15 @@ TEXTS = {  # number in K. 298: lines on the stone. - at the end of a line: the w
     23: ['⦿ qnak sañjak· travāṅ·', 'svāy· ti hau vraḥ ka', 'mrateṅ· Añ· śrī pr̥', 'thivīnarendra .'],
     27: ['⦿ neḥ', 'syāṁ', 'kuk· .'],
     28: ['⦿ qnak· rājakāryya', 'bhāga pamañ·', 'jeṅ· jhāla ta', 'nāṁ syāṁ kuk· .'],
+    '299-1': ['⦿ neḥ ti karoma phlū naraka .'],  # K. 299, on the wall of heavens and hells; each is one line there
+    '299-2': ['⦿ neḥ ta vyara ti le phlū svargga .'],
+    '299-3': ['⦿ vraḥ yama .'],
+    '299-4': ['⦿ vraḥ dharmma .', '⦿ vraḥ citragupta .'],
+    '299-14': ['⦿ Asthibhaṅga ꩜ qnak ta kap· ypar· padaḥ travāṅa Añcan· Antvaṅ· sabhāsthāna phoṅ· ꩜ qnak ta paṁpat· tīrtta qnak· ꩜ vidharmma .'],
+    '299-15': ['⦿ krakaccheda ꩜ qnak ta luvdha ta Āmiṣa .'],
+    '299-22': ['⦿ kumbhīpāka ꩜ qnak ti kamrateṅ· phdai karoṁ pre ta kāryya pi krūra ꩜ lvac· dravya guru ꩜ qras· nu Adhamakarmma ꩜ lvac· dravya nai qnak ta dīna ꩜ nai qnak· ta rac· ꩜ nai śrotriya .'],
+    '299-29': ['⦿ padma ꩜ qnak· ta lvac· vṅya ꩜ peḥ vṅya ta śivārāma ꩜ duk· jey· sin· .'],
+    '299-36': ['⦿ raurava ꩜ qnak· ta patita ꩜ qnak· ta qras· nu paṁroḥha ꩜ dāradāna ta reḥ ta hoc· ꩜ vvaṁ pros· R̥ṇa qnak· .'],
 }
 C = dict(zip('k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ś ṣ s h ḷ q'.split(), 'កខគឃងចឆជឈញដឋឌឍណតថទធនបផពភមយរលវឝឞសហឡអ'))
 V = {'a': '', 'ā': 'ា', 'i': 'ិ', 'ī': 'ី', 'u': 'ុ', 'ū': 'ូ', 'e': 'េ', 'ai': 'ៃ', 'o': 'ោ', 'au': 'ៅ', 'r̥': '\u17d2\u17ab'}
@@ -33,13 +43,13 @@ def khmer(line):
     """Letters of the edition back into Khmer signs."""
     out = ''
     for w in line.split():
-        if w in '⦿.':
-            out += {'⦿': '៙', '.': '។'}[w] + ' '
+        if w in '⦿.꩜':
+            out += {'⦿': '៙', '.': '។', '꩜': '៖'}[w] + ' '
             continue
         while w:
-            m = re.match(rf'A', w)
-            if m:  # the letter A that stands by itself
-                out, w = out + 'អ', w[1:]
+            m = re.match('Ā|A|U|R̥', w)
+            if m:  # a vowel that stands by itself
+                out, w = out + {'A': 'អ', 'Ā': 'អា', 'U': 'ឧ', 'R̥': 'ឫ'}[m[0]], w[m.end():]
                 continue
             m = re.match(rf'((?:{cons})+?)({vow})([ṁḥ]?)', w)
             if m and re.fullmatch(rf'(?:{cons})+', m[1]):

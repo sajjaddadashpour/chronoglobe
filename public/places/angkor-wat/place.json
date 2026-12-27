@@ -6,8 +6,8 @@
  "name": "Angkor Wat",
  "site": "Angkor",
  "qid": "Q43473",
- "summary": "The gallery of the king's procession at Angkor Wat, and a family home in the temple grounds, about 1150 CE.",
- "reviewed": "2026-12-25",
+ "summary": "Angkor Wat about 1150 CE: the king's procession, the walls of the great stories, the temple to its top, and a family home in its grounds.",
+ "reviewed": "2026-12-27",
  "frame": {
   "_doc": "Plan axes in metres: x to plan east, y to plan north, z up from the ground in front of the gallery. The origin is the middle of the temple's outer gallery.",
   "origin": {
@@ -130,7 +130,7 @@
    "assumed": [
     "Heights that Glaize does not give: the second level, the corner towers and most of the walls.",
     "The tops of the towers of the second gallery, which are broken today. We draw them whole.",
-    "The carving. The walls are left plain here, and the gables, door frames and tower leaves repeat a few simple shapes of ours.",
+    "The carving. Apart from five long walls of the first gallery the stone is left plain here, and the gables, door frames and tower leaves repeat a few simple shapes of ours.",
     "The size of most doors, windows and pillars, and the thickness of the walls. We made them alike everywhere.",
     "The wooden ceilings. Pieces of one were found in the covered walks. We put plain ones in all the halls.",
     "The base in the middle chamber. The statue is gone, and we do not know how its base looked.",
@@ -392,11 +392,15 @@
    "name": "Old Khmer words on the wall",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "Short texts cut beside the figures name the king, his chiefs and the allied troops. Seven of the 28 stand here, with their real words.",
+   "what": "Short texts cut beside the figures name the king, his chiefs and the allied troops, and on the next wall the hells and the faults that lead there. Sixteen of the 64 stand here, with their real words.",
    "sources": [
     {
      "id": "dharma298",
      "says": "Edition and translation of all 28 texts, from rubbings kept by the EFEO."
+    },
+    {
+     "id": "dharma299",
+     "says": "Edition and translations of the 36 texts of the heavens and hells."
     },
     {
      "id": "glaize",
@@ -407,9 +411,73 @@
     "procession": "standing"
    },
    "assumed": [
-    "The shapes of the letters: a present-day Khmer typeface called Moul, not the hand of the carvers.",
-    "The exact place and size of each text, and which chief has which name, except for the king and the Syam Kuk."
+    "The shapes of the letters: a present-day Khmer typeface called Moul, not the hand of the carvers. It has no spiral sign, so two dots stand for the spirals of the wall.",
+    "The exact place and size of each text, and which chief or which hell has which text, except for the king, the Syam Kuk, the two roads and Yama."
    ]
+  },
+  {
+   "id": "story-wall",
+   "building": "gallery",
+   "name": "The story walls",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Three more carved walls of the first gallery and the wall of heavens and hells: the Sea of Milk in the east, two great battles in the west, and the judgement of the dead in the south.",
+   "assumed": [
+    "The exact place of each scene along its wall. The main scenes stand in the order that Glaize describes.",
+    "The depth of the carving. A computer model read the rounding of the figures from the photographs. Nobody scanned these walls for us.",
+    "The joins. Some panels are put together from two or three photographs, and in the battle on the west side the upper and lower part of a panel may come from different spots of the same wall.",
+    "The height of 2.4 m. Glaize gives about 2 m for all the carved walls; we filled the space between base and cornice.",
+    "Two dark holes in the stone of today, which we closed."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "Describes each wall, its story, its length and the order of its scenes (pp. 66-71)."
+    },
+    {
+     "id": "dharma299",
+     "says": "Edits the 36 short Old Khmer texts of the heavens and hells."
+    },
+    {
+     "id": "tausch",
+     "says": "Straight-on photographs of the heavens and hells. Four panels are carved from them."
+    },
+    {
+     "id": "gje",
+     "says": "Photographs of the hells, the Sea of Milk and the two battles."
+    },
+    {
+     "id": "dalbera",
+     "says": "Photographs of the Sea of Milk: Vishnu, the leaders and the long rows of pullers."
+    },
+    {
+     "id": "gunther",
+     "says": "Two photographs of the hells."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
+  },
+  {
+   "id": "story-fill",
+   "building": "gallery",
+   "name": "Repeated stretches of the story walls",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The real walls are carved from end to end, and no two stretches are the same. We have straight pictures of about 65 metres of these four walls. Between them the same panels stand again, some turned round.",
+   "assumed": [
+    "Everything in these stretches. They repeat carvings from other parts of the same wall."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "Describes the four walls from end to end (pp. 66-71)."
+    }
+   ],
+   "phases": {
+    "procession": "standing"
+   }
   },
   {
    "id": "mound",
@@ -646,8 +714,15 @@
  ],
  "not_shown": [
   {
-   "name": "The carving on the rest of the temple",
-   "why": "You can walk through the rest of the temple, but its walls are plain. The real ones carry hundreds of carved figures and long carved stories. Only the wall of the procession is carved here.",
+   "name": "The other carved walls",
+   "why": "Five of the long carved walls of the first gallery stand here. Two walls in the north, one in the north-east and the scenes in the corner rooms are left plain, and so are the many hundreds of heavenly women on the walls of the temple.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "Bhishma, Krishna and Hanuman at war",
+   "why": "Glaize names Bhishma dying under arrows and Krishna as a driver in the western battle. We found no straight, free photograph of them, so they are missing from our wall.",
    "sources": [
     "glaize"
    ]
@@ -678,6 +753,14 @@
    "why": "Paint and gilding are described in another part of the temple. We found no study of colour on this wall, so we show bare stone.",
    "sources": [
     "glaize"
+   ]
+  },
+  {
+   "name": "Ink, paint and names from later centuries",
+   "why": "Japanese pilgrims wrote on the pillars, and someone painted elephants and boats on the walls, some 400 to 500 years after this scene. We tell about them, but leave the stone clean.",
+   "sources": [
+    "ishizawa",
+    "tan2014"
    ]
   }
  ],
@@ -932,6 +1015,533 @@
      "says": "Calls them Siamese, then allies of the Khmer (p. 68)."
     }
    ]
+  },
+  {
+   "id": "one-day",
+   "kind": "text",
+   "name": "A battle of one day",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    -46.5,
+    -82,
+    5.4
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "debated",
+   "text": [
+    "How did Suryavarman become king? An inscription at Ban That says that he won the kingdom after a battle that lasted one day. He jumped onto the head of the enemy king’s elephant and killed him, as the bird Garuda kills a snake.",
+    "The dead king was probably his own great-uncle, Dharanindravarman. The words praise the winner, so read them with care. A priest crowned him in 1113."
+   ],
+   "sources": [
+    {
+     "id": "coedes",
+     "says": "Tells of the battle and quotes the Ban That inscription, which compares the king to Garuda (chapter on 1113 to 1177)."
+    }
+   ],
+   "lines": [
+    [
+     "One day",
+     "So long did the battle for the kingdom last, says the inscription.",
+     "en"
+    ]
+   ]
+  },
+  {
+   "id": "k299-roads",
+   "kind": "text",
+   "name": "The words at the two roads",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    26.9,
+    -82,
+    5.75
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "lines": [
+    [
+     "neḥ ta vyara ti le phlū svargga",
+     "The two above: the ways to heaven.",
+     "okz"
+    ],
+    [
+     "neḥ ti karoma phlū naraka",
+     "Here below: the way to the hells.",
+     "okz"
+    ]
+   ],
+   "text": [
+    "These lines stand at the beginning of the wall, where the roads part."
+   ],
+   "sources": [
+    {
+     "id": "dharma299",
+     "says": "Texts 1 and 2 of the 36. The English follows the translation of Saveros Pou."
+    }
+   ]
+  },
+  {
+   "id": "k299-yama",
+   "kind": "text",
+   "name": "Three names",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    37.6,
+    -82,
+    6.35
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "lines": [
+    [
+     "vraḥ yama",
+     "The god Yama.",
+     "okz"
+    ],
+    [
+     "vraḥ dharmma",
+     "The god Dharma.",
+     "okz"
+    ],
+    [
+     "vraḥ citragupta",
+     "The god Citragupta.",
+     "okz"
+    ]
+   ],
+   "text": [
+    "Citragupta is the one who writes. In Indian stories he keeps the book of every good and bad deed."
+   ],
+   "sources": [
+    {
+     "id": "dharma299",
+     "says": "Texts 3 and 4."
+    },
+    {
+     "id": "glaize",
+     "says": "Calls the two helpers registrars (p. 69)."
+    }
+   ]
+  },
+  {
+   "id": "k299-14",
+   "kind": "text",
+   "name": "The hell of broken bones",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    46,
+    -82,
+    5.75
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "lines": [
+    [
+     "Asthibhaṅga ꩜ qnak ta kap· ypar· padaḥ travāṅa Añcan· Antvaṅ· sabhāsthāna phoṅ·",
+     "Breaking of bones: people who destroy gardens, houses, ponds, wells and public halls.",
+     "okz"
+    ]
+   ],
+   "text": [
+    "Ponds and wells kept a village alive in the dry months. Whoever ruined them harmed everyone.",
+    "The carving under these words is a real scene of the hells, but we do not know whether it belongs to this text."
+   ],
+   "sources": [
+    {
+     "id": "dharma299",
+     "says": "Text 14. The English is ours, after that edition and the translations in it."
+    }
+   ]
+  },
+  {
+   "id": "k299-22",
+   "kind": "text",
+   "name": "A hell for officials",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    42.6,
+    -82,
+    5.75
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "lines": [
+    [
+     "kumbhīpāka ꩜ qnak ti kamrateṅ· phdai karoṁ pre ta kāryya … lvac· dravya nai qnak ta dīna",
+     "Cooking in pots: people to whom the king gave a task, and who steal the goods of the poor.",
+     "okz"
+    ]
+   ],
+   "text": [
+    "The king’s own men are named here. The temple was the king’s, so this is his warning to those who served him."
+   ],
+   "sources": [
+    {
+     "id": "dharma299",
+     "says": "Text 22, shortened. The English is ours, after that edition."
+    }
+   ]
+  },
+  {
+   "id": "k299-36",
+   "kind": "text",
+   "name": "Umbrellas, sandals and debts",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    47.9,
+    -82,
+    5.75
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "lines": [
+    [
+     "raurava ꩜ … vvaṁ pros· R̥ṇa qnak·",
+     "Howling: … people who do not pay back their debts.",
+     "okz"
+    ]
+   ],
+   "text": [
+    "Another text on the real wall names people who steal umbrellas and sandals. The howling hell is for people who live from what is not theirs."
+   ],
+   "sources": [
+    {
+     "id": "dharma299",
+     "says": "Text 36, shortened, and text 25. The English is ours, after that edition."
+    }
+   ]
+  },
+  {
+   "id": "k299-29",
+   "kind": "text",
+   "name": "Flowers from a garden",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    49.8,
+    -82,
+    5.75
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "lines": [
+    [
+     "padma ꩜ qnak· ta lvac· vṅya ꩜ peḥ vṅya ta śivārāma",
+     "Lotus: people who steal flowers and pick flowers in the garden of Śiva.",
+     "okz"
+    ]
+   ],
+   "text": [
+    "Flowers were gifts for the gods. Taking them from the garden of Shiva was theft from a god. Glaize adds that these people have nails driven into their heads."
+   ],
+   "sources": [
+    {
+     "id": "dharma299",
+     "says": "Text 29, shortened. The English is ours, after that edition."
+    },
+    {
+     "id": "glaize",
+     "says": "Lists some of the punishments (p. 69)."
+    }
+   ]
+  },
+  {
+   "id": "poison",
+   "kind": "text",
+   "name": "The god with the scarred throat",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    100.95,
+    -43,
+    5.9
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "text": [
+    "The first thing that came out of the sea was poison. It would have killed gods and demons alike. Shiva drank it, and it burned his throat.",
+    "At last the drink came. The demons seized it, but Vishnu appeared as a beautiful woman and took it back. This last part is not shown on the wall."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "Tells the story after the Bhagavata Purana, and says which part is not carved (pp. 68-69)."
+    }
+   ],
+   "lines": [
+    [
+     "More than a thousand years",
+     "So long did gods and demons turn the mountain.",
+     "en"
+    ]
+   ]
+  },
+  {
+   "id": "shine",
+   "kind": "text",
+   "name": "Stone that shines",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    -98.45,
+    -58,
+    4.9
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 14,
+   "label": "debated",
+   "text": [
+    "On the real walls some figures are dark and smooth like bronze. Glaize gives two possible reasons: the hands of visitors, or what is left of an old lacquer.",
+    "Our wall is lit as fresh stone."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "The two explanations (p. 66)."
+    }
+   ],
+   "lines": [
+    [
+     "Hands or lacquer?",
+     "Two explanations for the dark, smooth stone.",
+     "en"
+    ]
+   ]
+  },
+  {
+   "id": "rama",
+   "kind": "text",
+   "name": "Rama and his friends",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    -98.45,
+    57.3,
+    5.8
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "text": [
+    "Rama stands with his bow, high above the crowd. Hanuman, the strongest of the monkeys, carries him on his shoulders, and arrows fly on every side.",
+    "Behind him on the real wall stand his brother and a demon who changed sides. They stay calm while everyone else fights."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "Names the figures (p. 71)."
+    },
+    {
+     "id": "gje",
+     "says": "The photograph from which this panel is carved."
+    }
+   ],
+   "lines": [
+    [
+     "On the shoulders of Hanuman",
+     "So Rama stands in the middle of the battle.",
+     "en"
+    ]
+   ]
+  },
+  {
+   "id": "morimoto",
+   "kind": "text",
+   "name": "Ink on a pillar",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    -72.9,
+    -9.5,
+    5.2
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "text": [
+    "Morimoto Ukondayu Kazufusa dated his text to the 20th day of the new year, 1632. A year later Japan began to close its borders.",
+    "Did he ever get home? For a long time nobody knew. Then a descendant found the family grave: he had returned, and he died in 1674.",
+    "We chose this pillar. We do not know which one carries the ink."
+   ],
+   "sources": [
+    {
+     "id": "ishizawa",
+     "says": "Edits and translates the text, lists fourteen Japanese inscriptions of 1612 to 1632, and tells of the grave."
+    }
+   ],
+   "lines": [
+    [
+     "1632",
+     "The year that Morimoto wrote beside his name.",
+     "en"
+    ]
+   ]
+  },
+  {
+   "id": "paintings",
+   "kind": "text",
+   "name": "Paintings nobody saw",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    -46.4,
+    -4.6,
+    12.2
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 14,
+   "label": "debated",
+   "text": [
+    "In 2010 a researcher on his lunch break saw faint red marks on a wall. He took photographs, and a computer brought out the colours: elephants, boats, animals and the temple itself.",
+    "The paintings are probably from the 1500s, when a king repaired the temple for Buddhist worship. We chose this wall to tell about them; they are found in several parts of the temple."
+   ],
+   "sources": [
+    {
+     "id": "tan2014",
+     "says": "Announcement of the study by Noel Hidalgo Tan and others in Antiquity 88 (2014). We read the announcement, not the article."
+    }
+   ],
+   "lines": [
+    [
+     "2010",
+     "The year when somebody noticed the faint red marks.",
+     "en"
+    ]
+   ]
+  },
+  {
+   "id": "well",
+   "kind": "text",
+   "name": "Two leaves of gold",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    14.1,
+    0,
+    21.8
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 9,
+   "label": "confirmed",
+   "text": [
+    "In 1934 Georges Trouvé dug down through the sand in the shaft under this room. At 23 metres he found a block of stone with two round leaves of gold in it, 18 centimetres wide. They were placed there when the temple was begun.",
+    "The greater treasure under the statue was gone, probably stolen long ago."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "The dig, the depth, the gold leaves and their weight of 65 g (p. 65)."
+    }
+   ],
+   "lines": [
+    [
+     "23 metres down",
+     "There lay two leaves of gold, 65 grams in all.",
+     "en"
+    ]
+   ]
+  },
+  {
+   "id": "equinox",
+   "kind": "text",
+   "name": "The sun on the tower",
+   "phases": [
+    "procession"
+   ],
+   "at": [
+    -167.6,
+    -0.4,
+    3.2
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 26,
+   "label": "debated",
+   "text": [
+    "Twice a year, when day and night are equally long, the sun rises just above the middle tower for anyone who stands at the western gate.",
+    "The temple is turned half a degree from true west to east, and that is what makes it work. Some thought it was a calendar. A study of many Khmer temples finds that unlikely and sees a sign: heaven touching the temple."
+   ],
+   "sources": [
+    {
+     "id": "magli",
+     "says": "Measures the direction as 270.5 degrees, describes the sunrise after Stencel, Gifford and Morón (Science, 1976) and argues for a symbol."
+    }
+   ],
+   "lines": [
+    [
+     "270.5 degrees",
+     "The direction of the temple. Exactly west would be 270.",
+     "en"
+    ]
+   ]
   }
  ],
  "path": {
@@ -1114,6 +1724,139 @@
     ]
    },
    {
+    "title": "Two roads",
+    "at": [
+     28.4,
+     -83.8
+    ],
+    "look": [
+     26.6,
+     -82,
+     5.4
+    ],
+    "via": [
+     [
+      14,
+      -83.2
+     ]
+    ],
+    "lens": 1,
+    "text": "Another wall begins here, sixty metres long. It shows what happens after death. Two roads lead up to the heavens, and people walk there calmly. One road leads down to the hells, and there the dead are dragged along.",
+    "elements": [
+     "story-wall",
+     "captions"
+    ],
+    "know": "Old Khmer words beside the roads name them. We carved this from photographs of the real wall. Where we had no straight photograph the panels repeat, and their cards say so.",
+    "shows": [
+     {
+      "on": "Old Khmer words",
+      "find": "k299-roads"
+     }
+    ]
+   },
+   {
+    "title": "The judge of the dead",
+    "at": [
+     36.2,
+     -83.9
+    ],
+    "look": [
+     36.2,
+     -82,
+     5.6
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "This is Yama, who judges the dead. He has many arms and rides on a buffalo. Two helpers, Dharma and Chitragupta, know what each person did. With their word, some go up and some are thrown down.",
+    "elements": [
+     "story-wall",
+     "captions"
+    ],
+    "know": "The three names are cut into the real wall. The story comes from India, but the clothes, the fans and the parasols are those of the Khmer court.",
+    "shows": [
+     {
+      "on": "The three names",
+      "find": "k299-yama"
+     }
+    ]
+   },
+   {
+    "title": "What was a crime?",
+    "at": [
+     47.6,
+     -83.9
+    ],
+    "look": [
+     47,
+     -82,
+     4.9
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "Each hell has its own fault. People who destroyed gardens, houses, ponds and wells have their bones broken. Others felled trees without need, or stole umbrellas and sandals. And officials who stole from the poor have a hell of their own.",
+    "elements": [
+     "story-wall",
+     "story-fill",
+     "captions"
+    ],
+    "know": "All this stands in the short texts on the wall. There are thirty two hells and thirty seven heavens. Nobody stays for ever, because after its time in hell a soul is born again.",
+    "shows": [
+     {
+      "on": "All this stands",
+      "find": "k299-14"
+     }
+    ]
+   },
+   {
+    "title": "A snake for a rope",
+    "at": [
+     102.5,
+     -74.8
+    ],
+    "look": [
+     100.9,
+     -76,
+     5.3
+    ],
+    "via": [
+     [
+      88,
+      -83.2
+     ],
+     [
+      102.2,
+      -83.4
+     ]
+    ],
+    "lens": 1,
+    "text": "We have turned the corner. On this wall a giant snake is used as a rope. Demons pull at its head, ninety two of them. The large one who holds the heads has many heads himself. He is probably Ravana, king of the demons.",
+    "elements": [
+     "story-wall",
+     "story-fill"
+    ],
+    "know": "Ravana does not belong to this story in the old Indian books. A photographer who studied the wall calls him a Khmer addition. So the Khmer told the story in their own way."
+   },
+   {
+    "title": "The Sea of Milk",
+    "at": [
+     102.55,
+     -53.9
+    ],
+    "look": [
+     100.9,
+     -53.9,
+     5.4
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "Vishnu stands in the middle. Gods and demons turn a mountain in the Sea of Milk, and a turtle carries the mountain on its back. They pull for more than a thousand years, to win a drink that keeps death away. Heavenly dancers are born from the foam.",
+    "elements": [
+     "story-wall",
+     "story-fill"
+    ],
+    "know": "Glaize, who cared for these temples, counted eighty eight gods on the right side. At their end stands the monkey Hanuman. In the story poison comes up first, and the god Shiva drinks it to save the world."
+   },
+   {
     "title": "A family home",
     "at": [
      -62,
@@ -1126,11 +1869,23 @@
     ],
     "via": [
      [
-      14,
-      -83.2
+      102.3,
+      -83
      ],
      [
-      14,
+      102.3,
+      -100
+     ],
+     [
+      99,
+      -105.7
+     ],
+     [
+      20,
+      -105.8
+     ],
+     [
+      15.5,
       -110
      ],
      [
@@ -1272,15 +2027,15 @@
     "know": "The road, the galleries and the towers still stand. Some of the towers have lost their tops, and we drew those whole."
    },
    {
-    "title": "Covered walks",
+    "title": "A war between cousins",
     "at": [
-     -83,
-     -0.2
+     -100.2,
+     -55.7
     ],
     "look": [
-     -87.2,
-     -9,
-     3.4
+     -98.4,
+     -55.7,
+     5.2
     ],
     "via": [
      [
@@ -1296,7 +2051,85 @@
       -0.4
      ],
      [
-      -105,
+      -104,
+      -0.4
+     ],
+     [
+      -99.9,
+      -4
+     ],
+     [
+      -99.9,
+      -30
+     ]
+    ],
+    "lens": 1,
+    "text": "Two families of cousins fight for one kingdom. This is the battle of Kurukshetra, from a great poem of India, the Mahabharata. The armies march in from both ends in good order. Only here in the middle does the order break.",
+    "elements": [
+     "story-wall",
+     "story-fill"
+    ],
+    "know": "The poem is far older than the temple. But the carvers knew real armies, so the wall also shows how Khmer soldiers looked. Some spots shine like bronze, perhaps from the hands of many visitors.",
+    "shows": [
+     {
+      "on": "Some spots shine",
+      "find": "shine"
+     }
+    ]
+   },
+   {
+    "title": "Monkeys against a demon king",
+    "at": [
+     -100.2,
+     47
+    ],
+    "look": [
+     -98.4,
+     46.8,
+     5.3
+    ],
+    "via": [
+     [
+      -99.9,
+      -30
+     ],
+     [
+      -99.9,
+      30
+     ]
+    ],
+    "lens": 1,
+    "text": "The demon king Ravana stole Sita, the wife of Prince Rama. Now an army of monkeys helps Rama to win her back. They wrestle, bite, and throw rocks and trees. Ravana stands on his war chariot. Count his heads and his arms.",
+    "elements": [
+     "story-wall",
+     "story-fill"
+    ],
+    "know": "The wall gives him ten heads and twenty arms. This is the battle of Lanka, from the poem Ramayana. Cambodians still know the story, and dancers still perform it.",
+    "shows": [
+     {
+      "on": "This is the battle",
+      "find": "rama"
+     }
+    ]
+   },
+   {
+    "title": "Covered walks",
+    "at": [
+     -83,
+     -0.2
+    ],
+    "look": [
+     -87.2,
+     -9,
+     3.4
+    ],
+    "via": [
+     [
+      -99.9,
+      30
+     ],
+     [
+      -99.9,
       -0.4
      ]
     ],
@@ -1306,6 +2139,40 @@
      "temple"
     ],
     "know": "The walks and the tanks still stand. Whether the tanks ever held water is not certain, so we show them dry. The wooden ceiling is gone, but pieces of it were found."
+   },
+   {
+    "title": "A son from Japan",
+    "at": [
+     -74.6,
+     -7.6
+    ],
+    "look": [
+     -72.6,
+     -10,
+     5.2
+    ],
+    "via": [
+     [
+      -78,
+      -0.2
+     ],
+     [
+      -74.6,
+      -3
+     ]
+    ],
+    "lens": 1,
+    "text": "Nearly five hundred years after our scene, in 1632, a man called Morimoto came here from Japan by sea. He brought four images of the Buddha. He prayed for his father, and for his mother, who had died. Then he wrote it down in ink on a pillar.",
+    "elements": [
+     "temple"
+    ],
+    "know": "Fourteen such Japanese texts are known in this temple. By then it was a Buddhist temple, and pilgrims came from far away. We leave the pillars clean, because our scene is much earlier.",
+    "shows": [
+     {
+      "on": "Fourteen such",
+      "find": "morimoto"
+     }
+    ]
    },
    {
     "title": "The middle chamber",
@@ -1319,6 +2186,14 @@
      21.2
     ],
     "via": [
+     [
+      -74.6,
+      -3
+     ],
+     [
+      -74.6,
+      -0.2
+     ],
      [
       -60,
       -0.2
@@ -1386,6 +2261,14 @@
    "note": "Old Khmer texts reused under CC BY-SA 4.0."
   },
   {
+   "id": "dharma299",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Kunthea Chhom (ed.), K. 299.1 to K. 299.36, DHARMA database, with the translations of George Cœdès 1911 and Saveros Pou 2001",
+   "url": "https://dharmalekha.info/texts/INSCIK00299-14",
+   "note": "Old Khmer texts reused under CC BY-SA 4.0."
+  },
+  {
    "id": "evans2015",
    "tier": "scholarly",
    "opened": "yes",
@@ -1450,9 +2333,9 @@
    "id": "tausch",
    "tier": "reference",
    "opened": "yes",
-   "cite": "Olaf Tausch, photographs of the south gallery, Angkor Wat Dritte Galerie 01, 03, 04, 05, 07, 09 and 10, Wikimedia Commons",
+   "cite": "Olaf Tausch, photographs of the south gallery, Angkor Wat Dritte Galerie 01, 03, 04, 05, 07, 09, 10, 12, 14, 16 and 18, Wikimedia Commons",
    "url": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_Dritte_Galerie_09.jpg",
-   "note": "CC BY 3.0. Changed: seven carved panels were made from them."
+   "note": "CC BY 3.0. Changed: eleven carved panels were made from them."
   },
   {
    "id": "eichmann",
@@ -1477,9 +2360,357 @@
    "cite": "Darith Ea, photographs of the historical procession, 2014, Archaeology Unit Image Collection, ISEAS - Yusof Ishak Institute, Singapore",
    "url": "https://sealionplus.iseas.edu.sg/nodes/view/26627",
    "note": "Used only to check the order of the scenes. Nothing was copied."
+  },
+  {
+   "id": "coedes",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "George Cœdès, The Indianized States of Southeast Asia, edited by Walter F. Vella, 1968",
+   "url": "https://openresearch-repository.anu.edu.au/bitstreams/77ab8cc0-432f-4e2f-b747-e3d69ee37049/download",
+   "note": "An older standard work. Some of its dates have been discussed since."
+  },
+  {
+   "id": "ishizawa",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Yoshiaki Ishizawa, The World’s Oldest Plan of Angkor Vat, Udaya, Journal of Khmer Studies 13 (2015)",
+   "url": "https://cdn.angkordatabase.asia/libs/docs/publications/the-worlds-oldest-plan-of-angkor/03_Yoshiaki-Ishizawa.pdf"
+  },
+  {
+   "id": "tan2014",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Australian National University, Finding the lost art of Angkor Wat, 4 June 2014, on N. H. Tan and others, The hidden paintings of Angkor Wat, Antiquity 88 (2014), 549-565",
+   "url": "https://phys.org/news/2014-06-lost-art-angkor-wat.html",
+   "note": "The announcement was read, the article was not."
+  },
+  {
+   "id": "magli",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Giulio Magli, Archaeoastronomy in the Khmer heartland, arXiv",
+   "url": "https://arxiv.org/pdf/1604.05674"
+  },
+  {
+   "id": "gje",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Gerd Eichmann, photographs of the south, east and west galleries, 2007, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/Category:Reliefs_of_Angkor_Wat_by_gallery",
+   "note": "CC BY-SA 4.0. Changed: carved panels were made from twenty of them, and those panels are shared under the same licence. Each file is named in tools/places/angkor-wat/walls.json."
+  },
+  {
+   "id": "dalbera",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Jean-Pierre Dalbéra, photographs of the Sea of Milk, Le barattage de la Mer de Lait (Angkor Vat), Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Le_barattage_de_la_Mer_de_Lait_(Angkor_Vat)_(6931912859).jpg",
+   "note": "CC BY 2.0. Changed: carved panels were made from six of them."
+  },
+  {
+   "id": "gunther",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Michael Gunther, Hell Scene Angkor Wat 0740 and Raurava Hell Angkor Wat 0741, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Raurava_Hell_Angkor_Wat_0741.jpg",
+   "note": "CC BY-SA 4.0. Changed: two carved panels were made from them, and those panels are shared under the same licence."
   }
  ],
- "roads": [],
+ "roads": [
+  {
+   "id": "tomb",
+   "name": "Was this temple a tomb?",
+   "phase": "procession",
+   "choose": "Choose your road",
+   "mark": {
+    "name": "Was this a tomb?",
+    "at": [
+     -124,
+     -0.4,
+     6.2
+    ],
+    "face": [
+     -1,
+     0
+    ],
+    "reach": 48
+   },
+   "lead": [
+    {
+     "title": "One question",
+     "at": [
+      -215,
+      -0.4
+     ],
+     "look": [
+      -104,
+      -1,
+      14
+     ],
+     "via": [],
+     "lens": 1,
+     "label": "confirmed",
+     "text": "Most temples of Angkor open to the east, to the rising sun. This one opens to the west, where the sun goes down. Why? People have asked this for more than a hundred years. Let us walk closer.",
+     "elements": [
+      "temple",
+      "precinct"
+     ],
+     "sources": [
+      {
+       "id": "glaize",
+       "says": "The other monuments of Angkor face the rising sun (p. 58)."
+      }
+     ]
+    }
+   ],
+   "hub": {
+    "title": "The temple that looks west",
+    "at": [
+     -140,
+     -0.4
+    ],
+    "look": [
+     -104,
+     -1,
+     12
+    ],
+    "via": [],
+    "lens": 1,
+    "label": "debated",
+    "text": "Some have read the whole temple as the tomb of its king. Others see a house for the god Vishnu. Ask the temple a question, or choose a road.",
+    "elements": [
+     "temple"
+    ],
+    "sources": [
+     {
+      "id": "glaize",
+      "says": "Gives both readings (pp. 58-59)."
+     }
+    ],
+    "asks": [
+     {
+      "ask": "Why does it face west?",
+      "label": "debated",
+      "text": [
+       "Two answers are given. The west belongs to Vishnu, and this was a temple of Vishnu. And in some Indonesian monuments for the dead the way in is also from the west.",
+       "Both can be true at once."
+      ],
+      "sources": [
+       {
+        "id": "glaize",
+        "says": "Reports the views of Bosch and Cœdès (pp. 58-59)."
+       },
+       {
+        "id": "magli",
+        "says": "Links the direction to Vishnu."
+       }
+      ]
+     },
+     {
+      "ask": "What did a visitor hear in 1296?",
+      "label": "debated",
+      "text": [
+       "Zhou Daguan came from China about 150 years after our scene. He writes of a tomb of Lu Ban south of the city, with several hundred stone rooms. Lu Ban is a master builder in Chinese stories.",
+       "It is probably this temple. So someone had told him that it was a tomb, or he misunderstood."
+      ],
+      "sources": [
+       {
+        "id": "zhou",
+        "says": "The tomb of Lu Ban lies about one li outside the south gate, about ten li around, with several hundred stone rooms."
+       },
+       {
+        "id": "glaize",
+        "says": "Says it could be Angkor Wat (p. 59)."
+       }
+      ]
+     },
+     {
+      "ask": "What do Khmer legends say?",
+      "label": "unconfirmed-lead",
+      "text": [
+       "In a Cambodian legend, the god Indra lets his builder make a palace on earth for a prince. It is a copy of a palace in heaven, and it is Angkor Wat.",
+       "The scholar Cœdès heard an old memory in it: a house for a king who had become a god."
+      ],
+      "sources": [
+       {
+        "id": "glaize",
+        "says": "Retells the legend of Prah Ket and the reading of Cœdès (p. 59)."
+       }
+      ]
+     },
+     {
+      "ask": "So, was it a tomb?",
+      "label": "debated",
+      "text": [
+       "Nobody can prove it. Glaize thought that the temple probably also kept the ashes of the king. No grave with a name is reported, and the treasure under the middle tower was already gone when people dug there.",
+       "What we know is that the king is called by his name after death on this very wall, and that the temple was built for Vishnu, whose name he took."
+      ],
+      "sources": [
+       {
+        "id": "glaize",
+        "says": "Calls the ashes probable, and tells of the dig (pp. 58, 65)."
+       },
+       {
+        "id": "dharma298",
+        "says": "Uses the name Paramaviṣṇuloka."
+       }
+      ]
+     }
+    ]
+   },
+   "ways": [
+    {
+     "id": "backwards",
+     "name": "The walls that run backwards",
+     "hint": "A walk with the temple on the wrong side",
+     "stops": [
+      {
+       "title": "Left, not right",
+       "at": [
+        -89,
+        -83.6
+       ],
+       "look": [
+        -60,
+        -82.6,
+        5
+       ],
+       "via": [],
+       "lens": 1,
+       "label": "debated",
+       "text": "Pilgrims walk round a holy place with it on their right side, the way the sun goes. The king’s procession here goes the other way round, with the temple on its left. That is the way of funerals.",
+       "elements": [
+        "relief"
+       ],
+       "sources": [
+        {
+         "id": "glaize",
+         "says": "Explains the two directions and reads the procession as funeral order (p. 59)."
+        }
+       ]
+      },
+      {
+       "title": "A name for the dead",
+       "at": [
+        -40,
+        -83.8
+       ],
+       "look": [
+        -40,
+        -82,
+        5.2
+       ],
+       "via": [],
+       "lens": 1,
+       "label": "confirmed",
+       "text": "The words beside the king call him Paramavishnuloka, the one who went to the world of Vishnu. A king received such a name after his death. So at least these words were cut for a dead king.",
+       "elements": [
+        "relief",
+        "captions"
+       ],
+       "sources": [
+        {
+         "id": "dharma298",
+         "says": "Text 17 gives the name."
+        },
+        {
+         "id": "glaize",
+         "says": "The name under which he was made a god (p. 67)."
+        }
+       ]
+      },
+      {
+       "title": "The judge next door",
+       "at": [
+        36.2,
+        -83.9
+       ],
+       "look": [
+        36.2,
+        -82,
+        5.6
+       ],
+       "via": [
+        [
+         14,
+         -83.2
+        ]
+       ],
+       "lens": 1,
+       "label": "debated",
+       "text": "And right after the king’s procession comes the judge of the dead. Is that a message about the king, or a lesson for everyone who walked past? The wall itself does not say.",
+       "elements": [
+        "story-wall"
+       ],
+       "sources": [
+        {
+         "id": "glaize",
+         "says": "The order of the walls (pp. 67-69)."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "under",
+     "name": "Under the middle tower",
+     "hint": "A shaft, sand and two leaves of gold",
+     "stops": [
+      {
+       "title": "The empty room",
+       "at": [
+        10.4,
+        0
+       ],
+       "look": [
+        14.1,
+        0,
+        21.2
+       ],
+       "via": [],
+       "lens": 1,
+       "label": "confirmed",
+       "text": "Here stood the most holy statue. Under its base a shaft goes straight down through the temple, 25 metres deep and filled with sand. In 1934 people dug to its bottom and found two round leaves of gold.",
+       "elements": [
+        "temple"
+       ],
+       "sources": [
+        {
+         "id": "glaize",
+         "says": "The statue, the well, its depth and the gold leaves (p. 65)."
+        }
+       ]
+      },
+      {
+       "title": "What gold cannot tell",
+       "at": [
+        -16.6,
+        0
+       ],
+       "look": [
+        -110,
+        0,
+        5
+       ],
+       "via": [],
+       "lens": 1,
+       "label": "debated",
+       "text": "Such gold was laid under many temples when building began. It does not mark a grave. If ashes or a treasure ever lay above it, they were taken long before anyone wrote about them. So the question stays open.",
+       "elements": [
+        "temple"
+       ],
+       "sources": [
+        {
+         "id": "glaize",
+         "says": "Other temples had such deposits; the treasure here was probably stolen long ago (p. 65)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "guide": {
   "voice": "af_heart",
   "pace": 0.84,
@@ -1488,7 +2719,12 @@
    "1150": "eleven fifty",
    "1296": "twelve ninety six",
    "28": "twenty eight",
-   "1908": "nineteen oh eight"
+   "1908": "nineteen oh eight",
+   "1632": "sixteen thirty two",
+   "1934": "nineteen thirty four",
+   "25": "twenty five",
+   "150": "one hundred and fifty",
+   "Cœdès": "Coedes"
   }
  }
 }

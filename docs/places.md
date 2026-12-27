@@ -87,6 +87,11 @@ can be painted: `paint` names a file beside `pieces.json` whose rules colour the
 still switch to bare stone. `thin.mjs` takes away triangles whose detail is in the pictures anyway, but never moves the surface more
 than 4 cm. The sources are kept with the project (`persepolis-capital-bull.zip`, `-man.zip` and `-lion-v2.zip`, each in two parts).
 
+Long carved walls that are not all needed at once can come late too. A material with `sheet: "<name>"` in model.mjs takes its picture from
+`piece-<name>-colour.webp` and `piece-<name>-form.webp` (laid out like the relief), and an entry `{ sheet, at, near }` among the scene's pieces
+says from which distance they are fetched. Until then the wall is plain stone. Worked example: `walls.py` and `storywalls.mjs` in
+`tools/places/angkor-wat/`. A sheet counts as a showpiece in the size test.
+
 ### Soft edges and hand-laid plaster
 
 Our walls are built from boxes, and a box has knife edges and perfectly flat sides. Nothing made by hand looks like that. A place can ask
@@ -254,12 +259,13 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 
 ## Angkor Wat: sources and what still needs checking
 
-- What is built closely: the west half of the south gallery with the king's procession, and one home in the temple grounds, about 1150 CE.
+- What is built: the temple with its galleries, five of its carved walls (the king's procession, the heavens and hells, the Sea of Milk,
+  and the battles of Kurukshetra and Lanka), and one home in the temple grounds, about 1150 CE.
   Its measurements come from the outline in OpenStreetMap, from Glaize's guide and from two photographs. The home follows the
   published excavations for its mound, pond, hearth and plants; the house itself is a reconstruction.
 - Around it stand the rest of the temple, its entrance road, wall and moat, the neighbours' homes and the land out to the hills
-  (`around.mjs`). Where the stone parts stand is mapped (OpenStreetMap, ODbL: keep the credit). Their shapes are plain, and nobody
-  can go inside. The homes follow the grid that the laser survey found, but each one is ours. The hills come from Copernicus DEM
+  (`around.mjs`). Where the stone parts stand is mapped (OpenStreetMap, ODbL: keep the credit). The temple is open to walk in, but its
+  walls outside the five carved ones are left plain. The homes follow the grid that the laser survey found, but each one is ours. The hills come from Copernicus DEM
   GLO-30 (`terrain.py`; keep the credit in place.json). Fields, groves and hamlets are an unconfirmed lead.
 - Thin trunks far away are marked `slim`, so that `bake.py` leaves them out of the light grid; they came out black before.
 - The carving is made from openly licensed photographs of the real wall (Olaf Tausch, CC BY 3.0; Marcin Konsek and Gerd Eichmann,
@@ -268,8 +274,15 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
   not used. The soft light inside the carving is worked out by the same script, from the directions that light has in this gallery, and
   kept with the relief's colour. The ground between the figures gets extra shade there (`SHADE`, `HARD`), so that the figures read from
   the middle of the gallery: our choice, and the relief's card says so. **The panels `women` and `audience` must stay under CC BY-SA 4.0**, and the credits in place.json must stay with them.
-- We have straight pictures of about 16 of the 90 metres. They repeat to fill the rest, and the cards of those stretches say so.
-- The captions are seven of the 28 real ones (K. 298, DHARMA database, CC BY-SA 4.0). The letters are a present-day typeface, Moul
+- The four other walls are made the same way by `walls.py` from the list in `walls.json`: which photograph, which corners, which stretch.
+  Twenty-five panels, about 65 metres, come from photographs by Olaf Tausch (CC BY 3.0), Jean-Pierre Dalbéra (CC BY 2.0), Gerd Eichmann and
+  Michael Gunther (both CC BY-SA 4.0). **Panels that use a picture by Eichmann or Gunther must stay under CC BY-SA 4.0.** The panels
+  `kuru-elephant` and `kuru-fight` join photographs of different parts of the same wall.
+- Nine of the 36 short texts of the heavens and hells (K. 299, DHARMA database, CC BY-SA 4.0) hang there. Which hell has which text is our choice.
+- Told, not shown: the Japanese ink texts, the later paintings, the dig under the middle tower. "Was this temple a tomb?" is a question to follow; the
+  answer stays open.
+- Of the procession we have straight pictures of about 16 of the 90 metres. They repeat to fill the rest, and the cards of those stretches say so.
+- The captions of the procession are seven of the 28 real ones (K. 298, DHARMA database, CC BY-SA 4.0). The letters are a present-day typeface, Moul
   (SIL Open Font License), not the hand of the carvers.
 - The Old Khmer voice is a computer voice trained on CC0 recordings of Persian. The words are real. How they sounded is our attempt,
   and a scholar of Old Khmer should check it.
