@@ -6,7 +6,7 @@
  "name": "Teotihuacan: the painted house of Tepantitla",
  "site": "Teotihuacan",
  "summary": "A painted residential compound about 600 m east of the top of the Pyramid of the Sun, shown about 500 CE.",
- "reviewed": "2026-12-25",
+ "reviewed": "2026-12-27",
  "frame": {
   "_doc": "Plan axes in metres: x to the building's east, y to its north, z up from the floor of the main court. Measured data with y to the south: plan/plan.json.",
   "origin": {
@@ -81,7 +81,7 @@
    "to": null,
    "year": 1942,
    "date": "as it may have looked in 1942",
-   "text": "Around 550 the centre of the city burned, and many houses were left. We have not found when people left this one. In 1942 walls with paintings came to light here and the digging began. Wall heights are our guess.",
+   "text": "Around 550 the centre of the city burned, and many houses were left. We have not found when people left this one. Farmers planting agave found a painted wall, and in 1942 the digging began. Wall heights are our guess.",
    "start": {
     "at": [
      -3,
@@ -96,7 +96,8 @@
    "sources": [
     "buckley2023",
     "ibanez2022",
-    "photos-pm"
+    "photos-pm",
+    "villagra1951"
    ]
   }
  ],
@@ -149,6 +150,10 @@
     {
      "id": "ibanez2022",
      "says": "In 1942 Pedro Armillas and José R. Pérez uncovered patios and rooms here, and the mural."
+    },
+    {
+     "id": "villagra1951",
+     "says": "The owners of the field found a painted wall while planting agave, and a worker told Pedro Armillas (p. 67). The height of the painted wall was set only roughly, from its decoration (p. 68). The roof put over it is for protection, not a copy of the old one (p. 69)."
     }
    ],
    "phases": {
@@ -163,7 +168,7 @@
    "name": "Main court",
    "evidence": "excavated",
    "label": "confirmed",
-   "what": "An open court of about 12.4 by 13.7 m by the plan's scale bar.",
+   "what": "An open court of about 12.4 by 13.7 m by the plan's scale bar. About 100,000 people may have lived in the city around it.",
    "assumed": [
     "How far its floor lies below the rooms: 0.45 m is a guess."
    ],
@@ -179,6 +184,14 @@
     {
      "id": "manzanilla2009",
      "says": "Table 2.1 (p. 36) gives about 182 square metres. Ours measures about 169, some 7% less, so the two do not agree exactly."
+    },
+    {
+     "id": "smith2019",
+     "says": "The estimate for the number of people in the city."
+    },
+    {
+     "id": "roman2025",
+     "says": "The painted altar at Tikal. An inscription there is read as a probable conquest linked to Teotihuacan in 378. Whether the painters came from this city cannot be settled."
     }
    ],
    "phases": {
@@ -275,7 +288,7 @@
    "name": "The water mountain, often called Tlalocan",
    "evidence": "survives",
    "label": "debated",
-   "what": "A great frontal deity with attendants above. Below, a mountain with water and many small people at play.",
+   "what": "A great frontal deity with attendants above. Below, a mountain with water and many small people at play. Curls at their mouths stand for speech, and some curls carry a sign that may name the game. The deity has been called the rain god, a flower goddess, Spider Woman, a hill god, the Great Goddess of the city, and a goddess of water.",
    "assumed": [
     "The size of the painting: from the plan and the photographs together, to a few centimetres.",
     "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs.",
@@ -285,17 +298,33 @@
     {
      "id": "paradise",
      "name": "Paradise of the rain god",
-     "text": "Alfonso Caso saw the paradise of the rain god, Tlalocan.",
      "sources": [
       "inah2026"
-     ]
+     ],
+     "says": "Alfonso Caso saw the paradise of the rain god, Tlalocan."
     },
     {
      "id": "feast",
      "name": "A feast on earth",
-     "text": "Jaime Delgado Rubio proposes a real festival, close to the later Etzalcualiztli. The institute calls the question open.",
      "sources": [
       "inah2026"
+     ],
+     "says": "Jaime Delgado Rubio proposes a real festival, close to the later Etzalcualiztli. The institute calls the question open."
+    },
+    {
+     "id": "games",
+     "name": "A great gathering for ball games",
+     "says": "María Teresa Uriarte sees games with hip, foot and stick, played by guests from many lands.",
+     "sources": [
+      "uriarte2005"
+     ]
+    },
+    {
+     "id": "sacrifice",
+     "name": "Not only a happy scene",
+     "says": "Nadia Giral Sancho sees a sacrifice in the four people who hold a man by his arms and legs, and doubts that this is paradise.",
+     "sources": [
+      "giral"
      ]
     }
    ],
@@ -315,6 +344,18 @@
     {
      "id": "photo-dge",
      "says": "A nearly straight view of the middle of the wall."
+    },
+    {
+     "id": "taube2000",
+     "says": "The signs in the speech curls: a centipede for four linked players, a knot and a bird for the one with a bound leg, a leg and a sounding bone for the kick. The author calls this probable (pp. 30-32)."
+    },
+    {
+     "id": "paulinyi2007",
+     "says": "The names given to the deity over the years. The author argues that she is a goddess of water, and that one Great Goddess of the whole city never existed."
+    },
+    {
+     "id": "villagra1951",
+     "says": "The lower painting had been covered on purpose with lime. The fallen pieces were joined on tables and set back in a rebuilt wall (p. 68)."
     }
    ],
    "phases": {
@@ -329,7 +370,7 @@
    "name": "The partner of the water mountain",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "The painting on the other side of the doorway: small people below, a framed band with a masked face, and a painted border round the door.",
+   "what": "The painting on the other side of the doorway: small people below, a framed band with a masked face, and a painted border round the door. More ball games are known from this wall, one of them with sticks. No ball court in the city is certain.",
    "assumed": [
     "The size of the painting: from the plan and the photographs together, to a few centimetres.",
     "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs.",
@@ -343,6 +384,14 @@
     {
      "id": "photos-pm",
      "says": "Photographs of the wall as it is today."
+    },
+    {
+     "id": "uriarte2005",
+     "says": "Compares the ways of playing: with the hip, the foot and two kinds of stick."
+    },
+    {
+     "id": "gomez2015",
+     "says": "Proposes that a building at the Ciudadela was an early ball court. A stick game with a burning ball was still played in Michoacán in recent times."
     }
    ],
    "phases": {
@@ -435,7 +484,7 @@
    "name": "Pyramid of the Sun",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "Seen to the west. Today 66 m high on a base of 224 m, built in four great stages.",
+   "what": "Seen to the west. Today 66 m high on a base of 224 m, built in four great stages. About 900 years after the great fire the Aztecs visited these ruins to worship. They gave the city the name we use, and told that the sun was born here.",
    "assumed": [
     "The temple on top is not shown.",
     "The red colour of its plaster.",
@@ -456,6 +505,14 @@
     {
      "id": "sload2020",
      "says": "Most specialists date the building to the Tzacualli phase, in the first century CE. The study also reports a rival date of 170 to 310."
+    },
+    {
+     "id": "matos1993",
+     "says": "Aztec rulers and priests came to make offerings, and old objects from this city were buried again at their own great temple (pp. 157-159). They also told that giants or gods had built the pyramids."
+    },
+    {
+     "id": "sahagun",
+     "says": "The story of Nanahuatzin, who jumped into the fire and became the sun. Written down in the 1500s. It is an Aztec belief, not a record of the builders."
     }
    ],
    "phases": {
@@ -864,8 +921,8 @@
      "main-court",
      "platform"
     ],
-    "text": "This court lay at the heart of the house. Several families may have lived here, and one scholar thinks it also served the whole neighbourhood. The steps climb to a temple. Its height is our guess.",
-    "know": "The court and platform are drawn on the published plan. A table gives the size of the temple room.",
+    "text": "You are in the middle of one of the great cities of its time. About 100,000 people may have lived here. Far away in Tikal, a Maya city, an altar was painted in the style of this city. This court lay at the heart of one house. Several families may have shared it. The steps climb to a temple. Its height is our guess.",
+    "know": "The court is drawn on the published plan. The number of people is one careful estimate.",
     "finds": [
      "cma-ears",
      "cma-head"
@@ -893,8 +950,8 @@
      "temple",
      "sun-pyramid"
     ],
-    "text": "Turn round in the temple porch. The top of the Pyramid of the Sun may have shown above the roofs, about 600 metres away. That depends on wall heights we had to guess.",
-    "know": "The pyramid still stands. The porch and the view are our reconstruction.",
+    "text": "Turn round in the porch. The Pyramid of the Sun may have shown above the roofs. Some 900 years after the city burned, the Aztecs came here to pray. They did not know who had built it. They told that the gods once met here in the dark. A rich god was afraid of the fire. A poor, sick god jumped first, and became the sun.",
+    "know": "This is an Aztec story, written down in the 1500s. The view depends on wall heights we had to guess.",
     "finds": [
      "cma-vessel"
     ]
@@ -935,8 +992,74 @@
     "elements": [
      "mural-portico2-3"
     ],
-    "text": "Small painted people play, swim and rest around a mountain of water. Is it a paradise, or a feast on earth? Scholars still disagree. These are photographs of the real wall. Where the paint is lost, we leave plain red.",
-    "know": "The painting survives in part."
+    "text": "Small painted people play and swim around a mountain of water. The scholar who named it saw the paradise of the rain god. Others see a feast, a great ball game, or even a sacrifice. Nobody has settled it. These are photographs of the real wall. Where the paint is lost, we leave plain red.",
+    "know": "The painting survives in part. What it means is debated."
+   },
+   {
+    "title": "What the players say",
+    "at": [
+     14.8,
+     8.5
+    ],
+    "look": [
+     15.8,
+     8.6,
+     0.95
+    ],
+    "via": [],
+    "lens": 1.6,
+    "elements": [
+     "mural-portico2-3"
+    ],
+    "text": "Come close. The curls at their mouths are speech, and some carry a sign. Four players make a chain, each with an arm between the legs. The sign beside them is a centipede. Another flaps his arms with one leg tied up. His sign is a knot and a bird. One runs to kick a seated player. His sign is a leg and a bone that sounds. They may be saying the names of their games.",
+    "know": "Karl Taube proposed this in 2000. He calls it probable, not certain.",
+    "shows": [
+     {
+      "on": "Four players",
+      "look": [
+       15.8,
+       8.57,
+       0.99
+      ],
+      "lens": 2.6
+     },
+     {
+      "on": "Another flaps",
+      "look": [
+       15.8,
+       8.25,
+       0.99
+      ],
+      "lens": 2.6
+     },
+     {
+      "on": "One runs",
+      "look": [
+       15.8,
+       8.64,
+       0.82
+      ],
+      "lens": 2.6
+     }
+    ]
+   },
+   {
+    "title": "The goddess of many names",
+    "at": [
+     12.6,
+     9.1
+    ],
+    "look": [
+     15.8,
+     9.12,
+     2.35
+    ],
+    "via": [],
+    "elements": [
+     "mural-portico2-3"
+    ],
+    "text": "Look up. This great figure has changed names many times. First it was the rain god. Then a goddess of flowers, then Spider Woman, then the Great Goddess of the whole city. In 2007 one scholar argued that this Great Goddess never existed, and that here we see a goddess of water. A tree with two twisted trunks grows above her. Only pieces of it are left.",
+    "know": "The names come from published studies. Which one is right is debated."
    },
    {
     "title": "Trees in flower",
@@ -993,8 +1116,8 @@
     "elements": [
      "mural-room2"
     ],
-    "text": "Figures in rich dress walk in line and scatter seeds. Feathered serpents frame them.",
-    "know": "The painting survives in part.",
+    "text": "Figures in rich dress walk in line and scatter seeds. Feathered serpents frame them. Walls like these were also cut up and sold. Paintings from another house appeared in a magazine in 1940, after they had left Mexico. The painter Diego Rivera knew the buyer, and told the archaeologists.",
+    "know": "This painting survives in part. Agustín Villagra, who copied the murals, tells the story of the other house, called Tetitla.",
     "finds": [
      "cma-mural"
     ]
@@ -1045,6 +1168,83 @@
     ],
     "text": "On the side of this platform the plan marks a painting of figures with darts under a net of diamonds. We have no clear photograph of it, so we leave the wall plain red.",
     "know": "The painting is listed and placed by the published plan. Its picture is not shown here."
+   }
+  ],
+  "after": [
+   {
+    "title": "A wall in a field",
+    "at": [
+     -3,
+     -4
+    ],
+    "look": [
+     12,
+     9,
+     1.2
+    ],
+    "via": [],
+    "elements": [
+     "house-walls"
+    ],
+    "text": "This was a field. Its owners were planting agave when they found a wall with painted figures. A worker told the archaeologist Pedro Armillas. In 1942 the digging began, and a painter came to copy what they found.",
+    "know": "Agustín Villagra, that painter, tells it himself. How high the walls stood is our guess."
+   },
+   {
+    "title": "Hidden under lime",
+    "at": [
+     12.4,
+     9
+    ],
+    "look": [
+     15.8,
+     9.2,
+     1.0
+    ],
+    "via": [
+     [
+      5,
+      0.3
+     ],
+     [
+      5.5,
+      6.2
+     ],
+     [
+      7,
+      7.9
+     ],
+     [
+      9,
+      8.4
+     ],
+     [
+      10.6,
+      8.4
+     ]
+    ],
+    "elements": [
+     "mural-portico2-3"
+    ],
+    "text": "The small painted people were hidden when he came. Someone had covered them with lime, on purpose. He does not say who, or when, or why. Water did not take it off. So they cleaned the wall dry, until the figures could be copied.",
+    "know": "This is from his own report. A little of the lime stayed on the wall."
+   },
+   {
+    "title": "A puzzle in plaster",
+    "at": [
+     12.6,
+     9.6
+    ],
+    "look": [
+     15.8,
+     9.2,
+     2.0
+    ],
+    "via": [],
+    "elements": [
+     "mural-portico2-3"
+    ],
+    "text": "The upper wall had fallen into countless pieces. They laid them on large tables and joined them one by one, like a puzzle. Then the wall was built up again and the pieces were set back in it. Nobody knew its true height. They worked it out roughly from the pattern. So the wall that visitors see today is partly rebuilt.",
+    "know": "The work in this house took three years. We leave the upper wall empty here, because we do not know what was still in place."
    }
   ]
  },
@@ -1214,6 +1414,73 @@
    "opened": "yes",
    "cite": "The Cleveland Museum of Art, object 1990.231, Open Access record",
    "url": "https://clevelandart.org/art/1990.231"
+  },
+  {
+   "id": "villagra1951",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Agustín Villagra, \"Teotihuacán, sus pinturas murales\", Anales del INAH, tomo V, 1951, pp. 67-74",
+   "url": "https://revistas.inah.gob.mx/index.php/anales/article/view/7141/7984",
+   "note": "The painter who copied the walls of this house from 1942 on tells how they were found, cleaned and joined."
+  },
+  {
+   "id": "taube2000",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Karl A. Taube, \"The Writing System of Ancient Teotihuacan\", Ancient America 1, 2000",
+   "url": "https://www.mesoweb.com/bearc/caa/AA01.pdf"
+  },
+  {
+   "id": "uriarte2005",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "María Teresa Uriarte, \"Teotihuacán y Bonampak: relaciones más allá del tiempo y la distancia\", Anales del Instituto de Investigaciones Estéticas 86, 2005",
+   "url": "https://www.analesiie.unam.mx/index.php/analesiie/article/download/2187/2145/2192"
+  },
+  {
+   "id": "gomez2015",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Sergio Gómez Chávez and Julie Gazzola, on a possible ball court at the Ciudadela, Anales de Antropología 49(1), 2015, pp. 113-133",
+   "url": "https://doi.org/10.1016/S0185-1225(15)71646-2",
+   "note": "We did not read its ending."
+  },
+  {
+   "id": "giral",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Nadia Giral Sancho, \"El mural del Tlalocan de Teotihuacan, ¿verdadera representación mítica del Paraíso de Tlaloc?\", Expedicionario, EAHNM",
+   "url": "https://revistas.inah.gob.mx/index.php/expedicionario/article/download/16669/17683/34769",
+   "note": "We could not find its year."
+  },
+  {
+   "id": "paulinyi2007",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Zoltán Paulinyi, \"La Diosa de Tepantitla en Teotihuacan: una nueva interpretación\", Cuicuilco 14(41), 2007",
+   "url": "https://revistas.inah.gob.mx/index.php/cuicuilco/article/download/4440/4394/6966"
+  },
+  {
+   "id": "matos1993",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Eduardo Matos Moctezuma and Leonardo López Luján, \"Teotihuacan and Its Mexica Legacy\", in Teotihuacan: Art from the City of the Gods, 1993, pp. 156-165",
+   "url": "https://www.mesoweb.com/es/articulos/sub/Mexica_Legacy.pdf"
+  },
+  {
+   "id": "sahagun",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Bernardino de Sahagún and Nahua scholars, Florentine Codex, Book 7, translated by Arthur J. O. Anderson and Charles E. Dibble, 1953, pp. 3-9",
+   "url": "https://ethicsofsuicide.lib.utah.edu/tradition/indigenous-cultures/central-and-south-american-native-cultures/aztec3/",
+   "note": "Read as an excerpt on a university page."
+  },
+  {
+   "id": "roman2025",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Edwin Román Ramírez and others, \"A Teotihuacan altar at Tikal, Guatemala\", Antiquity 99(404), 2025, pp. 462-480",
+   "url": "https://doi.org/10.15184/aqy.2025.3"
   }
  ],
  "guide": {
@@ -1221,7 +1488,15 @@
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
   "respell": {
-   "600": "six hundred"
+   "600": "six hundred",
+   "100,000": "one hundred thousand",
+   "900": "nine hundred",
+   "1500s": "fifteen hundreds",
+   "2000": "two thousand",
+   "2007": "two thousand seven",
+   "1940": "nineteen forty",
+   "1942": "nineteen forty two",
+   "Agustín": "Agusteen"
   }
  }
 }
