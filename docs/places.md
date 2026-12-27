@@ -27,6 +27,7 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/walkers.mjs` | people and animals that walk along a line, listed in the building code with `S.troupes.push` |
 | `public/places/sound.mjs` | wind, leaves, birds, the animals of the place, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
 | `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
+| `public/places/edges.mjs` | soft edges for walls that are stored as plain boxes, worked out while a place opens |
 | `public/places/marks.mjs` | the glowing line on the ground round buildings that stood right there |
 | `public/places/<slug>/small/`, `surfaces/small/` | the same pictures at half size, for phones. Made by `tools/places/phones.py` |
 | `tools/places/pack.mjs` | packs a model for download, and unpacks it again |
@@ -84,7 +85,23 @@ A piece can also stand many times, like the column capitals: give `copies` (the 
 in two sizes and one set of pictures then serve every copy, near and far, and the place's own light grid lights them. Such a piece
 can be painted: `paint` names a file beside `pieces.json` whose rules colour the shape by place (`capitals.py`), and the visitor can
 still switch to bare stone. `thin.mjs` takes away triangles whose detail is in the pictures anyway, but never moves the surface more
-than 4 cm. The sources are kept with the project (`persepolis-capital-bull.zip`, `-man.zip` and `-lion.zip`, each in two parts).
+than 4 cm. The sources are kept with the project (`persepolis-capital-bull.zip`, `-man.zip` and `-lion-v2.zip`, each in two parts).
+
+### Soft edges and hand-laid plaster
+
+Our walls are built from boxes, and a box has knife edges and perfectly flat sides. Nothing made by hand looks like that. A place can ask
+the viewer to change it, in `site.json` under `view`:
+
+    "edges": { "plaster": [0.035, 0.055, 0], "limestone": [0.012, 0, 0] }
+
+For each material: how round its edges are (metres), how much its upright faces lean this way and that (a slope: 0.055 is about 3 degrees), and
+how much of the clay beneath shows at a worn edge (0 to 1). When a place opens, `edges.mjs` finds every side of a wall face where another face goes round the corner and
+the wall does not simply go on, and tells the picture how far each spot lies from it. The shader then turns the light round the edge, with small
+irregular knocks. Nothing is added to the download, the shapes stay as they are, and the stored light stays valid.
+Outlines against the sky stay straight. A place whose walls really bend needs real shapes (see `hand.mjs` of Teotihuacan).
+
+Use it as the sources allow. At Persepolis, mud-brick walls carry mud plaster that was laid on and renewed by hand, so they are uneven; finely cut stone
+keeps flat faces and only loses its knife edge. `bake.py` copies `view` into `light.json`.
 
 A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
 joints of large blocks of that height, in metres.

@@ -57,6 +57,7 @@
    4
   ],
   "exposure": 0.95,
-  "adapt": 1.0
+  "adapt": 1.0,
+  "edges": {"plaster": [0.035, 0.055, 0], "mudbrick": [0.045, 0.060, 0], "limestone": [0.012, 0, 0], "darkstone": [0.010, 0, 0], "ashlar": [0.014, 0, 0], "terrace": [0.018, 0, 0]}
  }
 }

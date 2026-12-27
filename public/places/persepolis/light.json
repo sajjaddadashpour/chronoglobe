@@ -47,7 +47,39 @@
    4
   ],
   "exposure": 0.95,
-  "adapt": 1.0
+  "adapt": 1.0,
+  "edges": {
+   "plaster": [
+    0.035,
+    0.055,
+    0
+   ],
+   "mudbrick": [
+    0.045,
+    0.06,
+    0
+   ],
+   "limestone": [
+    0.012,
+    0,
+    0
+   ],
+   "darkstone": [
+    0.01,
+    0,
+    0
+   ],
+   "ashlar": [
+    0.014,
+    0,
+    0
+   ],
+   "terrace": [
+    0.018,
+    0,
+    0
+   ]
+  }
  },
  "phases": {
   "before": {
@@ -102,11 +134,11 @@
  "made_from": {
   "before": "6c11c1218475730d805d57118c996bf9cab04e2db3c3ab262c77b7a6f8a9567e",
   "building": "fd0ce35414a3f03607033e0ba4a39eed7379ab2002486ed5daa332469f5b8b68",
-  "complete": "1f790877230ada08141ad56b0fb3a3ff6b7fa5c5f0575e4babfa73800a2126ee",
+  "complete": "cc6daff855e77c0b5e3e1a449159934e987a9c103b2533fb83f3193fd7f7ab37",
   "burned": "4f5f79d1cd0006e1c23a26e404b63c7f6700d89900e27a28a60313832e2d6704"
  },
  "fine": {
-  "complete": "1f790877230ada08141ad56b0fb3a3ff6b7fa5c5f0575e4babfa73800a2126ee",
+  "complete": "cc6daff855e77c0b5e3e1a449159934e987a9c103b2533fb83f3193fd7f7ab37",
   "burned": "4f5f79d1cd0006e1c23a26e404b63c7f6700d89900e27a28a60313832e2d6704"
  }
 }
