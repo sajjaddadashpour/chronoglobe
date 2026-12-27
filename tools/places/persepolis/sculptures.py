@@ -395,8 +395,13 @@ def cap_man(G, M):
 
 
 @twin
-def cap_lion(G, M):  # the horned lion of the east portico
-    trunk, leg = cap_body(G, M, True)
+def cap_lion(G, M):  # the horned lion of the east portico, seen from afar and while the fine one loads (tools/places/film/capitals.py, 3.56 m long, its back at 1.035 m)
+    W, WM = moved(G), moved(M)
+    G, M = moved(G), moved(M)
+    G.x, M.x = G.x * 1.09, M.x * 1.09
+    trunk = join(box(G, (0, 0, .5175), (1.14, .46, .5175), .2), egg(G, (1.05, 0, .66), (.44, .46, .60)), .08)
+    leg = chain(WM, [(.40, .40, .238, .20), (.85, .42, .215, .165), (1.26, .45, .18, .14)], k=.05)
+    leg = join(leg, egg(WM, (1.36, .43, .13), (.18, .24, .125)), .04) - .015 * near(1.38 - W.x, .04) * np.cos((WM.y - .40) * 44)
     neck = join(bone(G, (.92, 0, .85), (1.14, 0, 1.48), .52, .4, .9), egg(G, (1.2, 0, 1.0), (.36, .38, .5)), .12)
     trunk = join(trunk, neck, .1)
     q = G.z * 7
@@ -415,7 +420,7 @@ def cap_lion(G, M):  # the horned lion of the east portico
     ear = egg(moved(M, (1.06, .27, 1.86), roll=-20), (0, 0, 0), (.05, .07, .13))
     horn = chain(M, [(1.2, .13, 1.85, .06), (1.05, .16, 1.98, .055), (.86, .18, 2.02, .048), (.76, .19, 1.9, .036), (.84, .19, 1.83, .02)], k=.01)
     horn = horn - .008 * np.cos(np.arctan2(G.z - 1.8, G.x - 1.0) * 34)
-    return [(trunk, TAWNY, .06), (leg, TAWNY, .06), (head, TAWNY, .05), (ear, TAWNY, .02), (horn, GOLD, .015), (fang, WHITE, .006), (tongue, RED, .004), (eye, WHITE, .008), over(trunk, lock, DEEP), over(leg, (M.x > 1.86) * (G.z < .22), GOLD, .01)]
+    return [(trunk, TAWNY, .06), (leg, TAWNY, .06), (head, TAWNY, .05), (ear, TAWNY, .02), (horn, GOLD, .015), (fang, WHITE, .006), (tongue, RED, .004), (eye, WHITE, .008), over(trunk, lock, DEEP), over(leg, (W.x > 1.47) * (G.z < .11), GOLD, .01)]
 
 
 # ---------- after the fire: capitals broken at the saddle or the neck ----------
