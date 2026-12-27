@@ -90,24 +90,41 @@ def man(P, relief):
     return C
 
 
+def tube(P, pts):
+    """Distance in space to a line through pts (a, w, y), as tools/places/film/capitals.py lists them."""
+    q, best = np.stack([np.abs(P[..., 0]), np.abs(P[..., 2]), P[..., 1]], -1), np.full(P.shape[:-1], 9.)
+    for p0, p1 in zip(np.array(pts, float), np.array(pts[1:], float)):
+        t = np.clip(((q - p0) * (p1 - p0)).sum(-1) / ((p1 - p0) ** 2).sum(), 0, 1)
+        best = np.minimum(best, np.linalg.norm(q - p0 - t[..., None] * (p1 - p0), axis=-1))
+    return best
+
+
 def lion(P, relief):
     """Red is the one colour with evidence: Schmidt found a piece of a tongue, and one with nostrils, still painted red (Persepolis I, p. 81)."""
     a, y, w = np.abs(P[..., 0]), P[..., 1], np.abs(P[..., 2])
     C = np.empty(P.shape, np.float32)
     C[:] = TAWNY
-    d, _ = line(a, y, [(.742, 1.327), (.62, 1.03), (.56, .72), (.575, .42), (.68, .03)])
-    C[(d < .028) & (w > .2)] = GOLD  # the seam behind the shoulder
-    C[(w < .062) & (y > 1.27) & (a < 1.30) & (a > .5)] = DEEP  # comb of the mane
-    d, _ = line(a, y, [(1.197, 1.95), (1.18, 1.75), (1.167, 1.54), (1.197, 1.358), (1.236, 1.24)])
-    C[(d < .062) & (w > .27)] = DEEP  # and the band behind the cheek
-    C[(np.hypot((a - 1.078) / .048, (y - 1.72) / .062) < 1) & (w > .3)] = RED
-    C[(y > 1.845) & (w > .095) & (a > .80) & (a < 1.44) & ((a > 1.24) | (y > 1.945))] = GOLD  # horns
-    C[(np.hypot((a - 1.50) / .046, (y - 1.686) / .044) < 1) & (w > .12)] = WHITE
-    C[(np.hypot(a - 1.508, y - 1.686) < .029) & (w > .12)] = BLACK
-    C[(w < .12) & (a > 1.28) & (a < 1.60) & (y > 1.285) & (y < 1.43)] = RED  # tongue and mouth
-    C[(w > .098) & (w < .155) & (a > 1.40) & (y > 1.30) & (y < 1.425)] = WHITE  # teeth
-    C[(np.hypot(w - .055, y - 1.616) < .024) & (a > 1.6)] = RED
-    C[(a > 1.915) & (y < .10)] = GOLD  # claws
+    qa, qy = np.maximum(a - .572, 0), np.maximum(np.abs(y - .5) - .035, 0)
+    rim = (qa ** 2.6 + qy ** 2.6) ** (1 / 2.6) - .5
+    C[(np.abs(rim + .012) < .022) & (a > .60) & (y > .30) & (w > .2) & (w < .50)] = GOLD  # the front edge of the block
+    d, _ = line(a, y, [(1.572, 1.752), (1.505, 1.850), (1.405, 1.930), (1.25, 1.972), (1.08, 1.972), (.93, 1.932), (.80, 1.852), (.69, 1.735), (.612, 1.58), (.565, 1.42), (.525, 1.25), (.495, 1.06)])
+    C[(d < .10) & (w < .056)] = DEEP  # comb of the mane
+    C[tube(P, [(1.285, .290, 1.735), (1.215, .338, 1.620), (1.160, .362, 1.450), (1.130, .356, 1.270), (1.145, .318, 1.110), (1.215, .235, 1.000), (1.330, .100, .948)]) < np.interp(y, [.95, 1.1, 1.45, 1.62, 1.75], [.075, .092, .085, .062, .036])] = DEEP  # and the band behind the cheek
+    C[(np.hypot((a - 1.115) / .058, (y - 1.607) / .078) < 1) & (w > .40)] = RED  # ear
+    C[tube(P, [(1.385, .200, 1.745), (1.396, .216, 1.80), (1.400, .222, 1.845), (1.405, .235, 1.96), (1.355, .250, 2.085), (1.245, .265, 2.170), (1.11, .280, 2.180), (.995, .290, 2.115), (.940, .297, 2.02), (.960, .300, 1.945), (1.015, .300, 1.935)]) < np.interp(y, [1.72, 1.85, 2.0, 2.2], [.10, .125, .10, .095])] = GOLD  # horns
+    t, near = (w - .222) * .669 - (a - 1.470) * .743, np.hypot(a - 1.470, w - .222) < .12
+    C[near & (np.hypot(t / .076, (y - 1.474 + .25 * t) / .046) < 1)] = WHITE
+    C[near & (np.hypot(t, y - 1.476) < .034)] = AMBER
+    C[near & (np.hypot(t, y - 1.476) < .018)] = BLACK
+    middle = 1.122 + .10 * np.clip(1.46 - a, 0, .2) - .02 * np.clip(a - 1.50, 0, .3)
+    qa, qy = np.maximum(1.346 - a, 0), np.maximum(np.abs(y - middle) - .004, 0)
+    gape = np.hypot(qa, qy) - .064  # below nought: inside the mouth
+    C[(gape < .003) & (a > 1.2) & (a < 1.72)] = WHITE  # the small teeth along its rims
+    C[((gape < -.018) | ((gape < -.002) & (w < .105))) & (a > 1.2) & (a < 1.72)] = RED  # tongue and mouth
+    C[tube(P, [(1.768, .084, 1.281), (1.750, .110, 1.281), (1.716, .137, 1.293)]) < .021] = RED  # nostrils
+    toe = np.array([(.205, 1.330), (.335, 1.440), (.482, 1.465), (.615, 1.365)])
+    k = np.abs(w[..., None] - toe[:, 0]).argmin(-1)
+    C[(y + .22 * (a - toe[k, 1] - .06) + 2.2 * (w - toe[k, 0]) ** 2 < .114) & (a > toe[k, 1] + .02)] = GOLD  # claws
     return C
 
 

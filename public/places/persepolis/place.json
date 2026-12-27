@@ -699,7 +699,8 @@
    "assumed": [
     "The pattern of the joints, drawn by rule and not block by block.",
     "Each level is flat. The real rock is uneven.",
-    "The surface of the open courts."
+    "The surface of the open courts.",
+    "How worn the edges of the cut stone look, here and in the doorways and stairs."
    ],
    "sources": [
     {
@@ -717,6 +718,10 @@
     {
      "id": "matin2023",
      "says": "The stone front was given a pale coat from the time of Xerxes on."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "Blocks of limestone cut to the desired shape and joined without mortar, once held by iron clamps (p. 64)."
     }
    ],
    "phases": {
@@ -766,7 +771,8 @@
    "what": "A thick wall with towers along the north, east and south edges.",
    "assumed": [
     "The wall is drawn 9 m high with 13 m towers, between the two accounts.",
-    "The number and exact place of the towers."
+    "The number and exact place of the towers.",
+    "How uneven the plaster is, and how round its edges are. Mud plaster of uneven thickness was found on the Apadana, the Treasury and the Harem, but the report gives no figures for its look."
    ],
    "sources": [
     {
@@ -878,7 +884,8 @@
    "what": "Thick mud-brick walls around one square room, with stepped niches outside.",
    "assumed": [
     "Wall height above the columns.",
-    "The pattern of the glazed bands, borrowed from bricks found at the Apadana."
+    "The pattern of the glazed bands, borrowed from bricks found at the Apadana.",
+    "How uneven the plaster is, and how round its edges are. Mud plaster of uneven thickness was found on the Apadana, the Treasury and the Harem, but the report gives no figures for its look."
    ],
    "sources": [
     {
@@ -1219,7 +1226,8 @@
    "assumed": [
     "Height of the walls and towers.",
     "The pattern of the glazed bands is simplified.",
-    "How far the walls had risen by 500 BCE."
+    "How far the walls had risen by 500 BCE.",
+    "How uneven the plaster is, and how round its edges are. Mud plaster of uneven thickness was found on the Apadana, the Treasury and the Harem, but the report gives no figures for its look."
    ],
    "sources": [
     {
@@ -1229,6 +1237,10 @@
     {
      "id": "iranica",
      "says": "Seventeen windows, six on the west, six on the east and five on the north."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "The walls were of sun-dried bricks about 33 cm square, under about 5 cm of mud plaster, with a greenish-gray finishing coat 1 to 5 mm thick (p. 72)."
     }
    ],
    "phases": {
@@ -1309,7 +1321,7 @@
    "assumed": [
     "The animals are sculpted anew and are not scans. Their height above the beams, about 1 m, agrees with Schmidt (p. 80); the rest of their size is not checked against a measured drawing.",
     "The bulls' horns and ears, the backs of their heads, and the number of curls. These are our reconstruction, an unconfirmed lead. Curls and collar were placed by eye from photographs.",
-    "The lions' horns. On the originals only the holes for them remain; ours follow the horned lion on the glazed bricks of Susa, an unconfirmed lead. The heads, manes and paws were sculpted by eye from photographs of lion capitals at Persepolis, and we have not checked which building those came from.",
+    "The lions' horns. On the originals only the holes for them remain; ours follow the horned lion on the glazed bricks of Susa, an unconfirmed lead. We worked out the lions' proportions from one picture of a nearly whole lion capital, and their details by eye from photographs of others at Persepolis. We have not checked which building those came from. Their length, about 3.6 m, is not checked against a measured drawing. Broken parts of the ears and paws are ours too.",
     "After the fire: where the broken pieces lie, and how each one broke. Those inside the hall are ours; the report names pieces from the north, west and east.",
     "The paint. Every colour on the capitals is our guess, after the blue found on a stone bull and the red, blue and green found on carvings of the site. Only the red of the lions' tongues and nostrils has some evidence. The menu can show bare stone instead."
    ],
@@ -1336,9 +1348,14 @@
    "why": "Rebuilt from the evidence below. Its exact form is not certain.",
    "what": "A flat roof on cedar beams, with a painted ceiling.",
    "assumed": [
-    "Beam sizes, the ceiling pattern, the roof layers and the stepped parapet."
+    "Beam sizes, the ceiling pattern, the roof layers and the stepped parapet.",
+    "That two beams lay side by side in each saddle, just filling the room between the two necks."
    ],
    "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "The lowest beams lay in the saddles of the capitals, about a meter below the highest point of the columns (p. 80)."
+    },
     {
      "id": "iranica",
      "says": "The vast roof rested on large heavy cedar beams supported by columns."
@@ -1425,7 +1442,8 @@
    "what": "Mud-brick walls between the stone frames, with small rooms around the hall.",
    "assumed": [
     "Wall height.",
-    "The first palace may have been smaller in 500 BCE."
+    "The first palace may have been smaller in 500 BCE.",
+    "How uneven the plaster is, and how round its edges are. Mud plaster of uneven thickness was found on the Apadana, the Treasury and the Harem, but the report gives no figures for its look."
    ],
    "sources": [
     {
@@ -1621,7 +1639,8 @@
    "assumed": [
     "Wall and column height, and the roof.",
     "The upper crown, the hair and the back of the head of the man-headed bulls. These are our reconstruction, an unconfirmed lead: on the capital we looked at, the crown is broken above its first band. Curls and feathers were placed by eye from photographs.",
-    "The paint on the capitals is our guess. The menu can show bare stone instead."
+    "The paint on the capitals is our guess. The menu can show bare stone instead.",
+    "How uneven the plaster is, and how round its edges are. Mud plaster of uneven thickness was found on the Apadana, the Treasury and the Harem, but the report gives no figures for its look."
    ],
    "sources": [
     {
@@ -1650,7 +1669,8 @@
    "why": "Rebuilt from the evidence below. Its exact form is not certain.",
    "what": "Thick mud-brick walls around the second great hall, finished about 450 BCE.",
    "assumed": [
-    "Height of the walls, and the size of the high windows."
+    "Height of the walls, and the size of the high windows.",
+    "How uneven the plaster is, and how round its edges are. Mud plaster of uneven thickness was found on the Apadana, the Treasury and the Harem, but the report gives no figures for its look."
    ],
    "sources": [
     {
@@ -1930,7 +1950,8 @@
    "why": "Rebuilt from the evidence below. Its exact form is not certain.",
    "what": "A square hall with side rooms, a portico on the north and a balcony on the south.",
    "assumed": [
-    "Wall height."
+    "Wall height.",
+    "How uneven the plaster is, and how round its edges are. Mud plaster of uneven thickness was found on the Apadana, the Treasury and the Harem, but the report gives no figures for its look."
    ],
    "sources": [
     {
@@ -2042,7 +2063,8 @@
    "what": "A hall with a porch, a court, and rows of two-room apartments. Its use as a harem is an interpretation.",
    "assumed": [
     "Height of the outer rooms and the roofs.",
-    "The number of steps in the stair."
+    "The number of steps in the stair.",
+    "How uneven the plaster is, and how round its edges are. Mud plaster of uneven thickness was found on the Apadana, the Treasury and the Harem, but the report gives no figures for its look."
    ],
    "sources": [
     {
@@ -2052,6 +2074,10 @@
     {
      "id": "iranica",
      "says": "The name harem is Schmidt’s reading."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "Mud plaster 3 to 5 cm thick with a finishing coat of about 5 mm (p. 260)."
     }
    ],
    "phases": {
@@ -2072,7 +2098,8 @@
    "what": "Rows of apartments, each a small columned hall with a narrow room beside it.",
    "assumed": [
     "Height of the rooms and the roof.",
-    "A few doors that the plan leaves open."
+    "A few doors that the plan leaves open.",
+    "How uneven the plaster is, and how round its edges are. Mud plaster of uneven thickness was found on the Apadana, the Treasury and the Harem, but the report gives no figures for its look."
    ],
    "sources": [
     {
@@ -2099,7 +2126,8 @@
    "assumed": [
     "Height of the halls.",
     "Where the first building ended.",
-    "The spiral pattern is taken from painted plaster found there. Not every column need have had it."
+    "The spiral pattern is taken from painted plaster found there. Not every column need have had it.",
+    "How uneven the plaster is, and how round its edges are. Mud plaster of uneven thickness was found on the Apadana, the Treasury and the Harem, but the report gives no figures for its look."
    ],
    "sources": [
     {
@@ -2109,6 +2137,10 @@
     {
      "id": "iranica",
      "says": "One entrance on the north-east."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "Mud and straw plaster 2 to 5 cm thick, often in several layers. Its greenish-gray wash was renewed so often that it grew to 1 cm in places (p. 159)."
     }
    ],
    "phases": {

@@ -1,10 +1,10 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/persepolis/place.json": "2e2402cf621d2b3fcf1ef82a41fedfe7a442ea173d4ccd16818da8c5c672495f",
+  "public/places/persepolis/place.json": "4e56d6c56e01380457b084ea3094983ed1d855a01481757163301713fe3211f6",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/persepolis/model.mjs": "dd60c83b75c3e28996aac87e2fbe4b9b83c3b95b09cd08dc78a1a6962a46d512",
+  "tools/places/persepolis/model.mjs": "d166a64192218b36ca58fd50257d806a4646e716f4e88aa6e871e451e34e6215",
   "tools/places/persepolis/garden.mjs": "a03207cd89b70ca309bddd5e3fe453ec403596b6f52f14909d5f5e7751e0ca1c",
   "tools/places/persepolis/terrain.json": "a6658b2f601c1d6275bdf6eb9c6c75c8143b1393a6b9aba162b09f33a5c5e42b",
   "public/places/persepolis/reliefs.json": "22802bb8b1aebed51be580a797d106a897b70555dabf4737507558dfd39d4451",
@@ -114,10 +114,10 @@
     "tripylon-walls"
    ],
    "triangles": 11617872,
-   "bytes": 4610204,
-   "shape": "1f790877230ada08141ad56b0fb3a3ff6b7fa5c5f0575e4babfa73800a2126ee",
+   "bytes": 4610168,
+   "shape": "cc6daff855e77c0b5e3e1a449159934e987a9c103b2533fb83f3193fd7f7ab37",
    "files": {
-    "model-complete.glb": "5e5d7954f0cc22674cf32678c4fb69940759b14c0125f1e0749988ab85c5da9a",
+    "model-complete.glb": "e1911326d3d24ebb35b3f0bb116d998cbb800b0acbc259ff0068902201a9ccb2",
     "walk-complete.json": "fd68b6c8d4ddb60aeab87f3e38627947f0ae6fa0a33fec72405af040dc239a9e"
    }
   },
