@@ -169,6 +169,7 @@ phases and sources from it, so a correction shows in both.
   - `ways`: the roads onward, each with `name`, `hint` and its own stops. A stop may name another `phase`: the road then jumps in time;
   - `peoples` (optional): the groups of figures on a carving, by their number `d`. The model gives their places as `groups` in
     `walk-<phase>.json`, so a tap on the carving finds the group. `peoples_sources` is the source they share.
+    A place may have several roads; the menu lists them all. Each group belongs to one road only.
   All of it speaks through the one caption at the foot of the picture; never add a second panel. The address
   `/place/<slug>/3d/?year=<year>&road=<id>` opens the road at its first stop without the start card, so a film can end on that same view.
 - A phase with `bare: true` shows the carvings without paint.

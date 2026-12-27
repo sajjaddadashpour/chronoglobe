@@ -249,9 +249,10 @@ class Pages(unittest.TestCase):
     def test_a_road_names_the_carved_groups(self):
         for s in places3d.SLUGS:
             p = load(s)
-            for r in p.get('roads', []):
-                carved = {g['d'] for g in load(s, f'walk-{r["phase"]}.json').get('groups', [])}
-                self.assertEqual(carved, {q['d'] for q in r.get('peoples', [])}, 'every carved group can be asked about, and no other')
+            for phase in {r['phase'] for r in p.get('roads', [])}:
+                carved = load(s, f'walk-{phase}.json').get('groups', [])
+                asked = [q['d'] for r in p['roads'] if r['phase'] == phase for q in r.get('peoples', [])]
+                self.assertEqual(sorted({g['d'] for g in carved}), sorted(asked), 'every carved group can be asked about on one road, and no other')
 
     def test_routes(self):
         self.assertEqual(places3d.route('/place/persepolis/3d'), (301, 'location', '/place/persepolis/3d/'))
