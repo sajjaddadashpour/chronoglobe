@@ -2196,7 +2196,7 @@
     "How the robe was cut. We follow Herzfeld's reading, as Schmidt reports it: one wide cloth with a slit for the head, open at the sides and belted. Other scholars think of a cape and a skirt.",
     "The patterns on the robes. We drew them in the manner of the glazed brick guards of Susa, and did not copy a single brick.",
     "The felt of the caps and hoods, the border down the front of the coats, and the fall of the overcoat.",
-    "Faces, bodies, ages and skin. They are nobody's portrait. No women are shown because the carvings here show none; women did live and work at Persepolis."
+    "Faces, bodies, ages and skin. They are nobody's portrait. Only men are shown among them, as on the carvings. Women are shown at work in the Treasury, whose lists count them."
    ],
    "sources": [
     {
@@ -2223,6 +2223,50 @@
    "phases": {
     "before": "absent",
     "building": "standing",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "treasury-people",
+   "building": "treasury",
+   "name": "Clerks and women in the Treasury",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the lists, the two kinds of writing, the cloth and the spindle whorls are attested; the people and the scene are ours.",
+   "what": "Two clerks at a table, one writing on clay with a stylus and one with ink on leather, and four women with cloth and wool. The lists found here count women among the paid workers.",
+   "assumed": [
+    "What the women do. The tablet that counts 552 women does not say what work they did. We show spinning and folding cloth because burned cloth and spindle whorls lay in this building.",
+    "That the work was done in this hall. The cloth was found in other rooms of the Treasury.",
+    "Their dress. No picture of a working woman at Persepolis is known. Pictures from elsewhere in the empire show long dresses with wide sleeves, a long plait or a veil, and an open face. The plain cut and the colours are ours.",
+    "The dress of the clerks, the table, the balance, the bench and the baskets.",
+    "Faces, bodies, ages and skin. They are nobody's portrait."
+   ],
+   "sources": [
+    {
+     "id": "cameron1948",
+     "says": "Tablet 39 counts 552 women among the workers paid at Persepolis in the winter of 466 BCE (pp. 145-146)."
+    },
+    {
+     "id": "hallock1969",
+     "says": "Hides went to the treasuries, probably as writing material; there are \"Babylonian scribes (writing) on hides\", presumably in Aramaic (pp. 4 and 14; PF 1810, PF 1947)."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "A pile of charred cloth and a clay whorl in the north-east rooms of the Treasury (p. 185), charred cloth in the archive rooms (pp. 173, 175), and two plain spindle whorls of clay and stone in one room (p. 192). The excavator did not take the whorls as a sign of what that room was for."
+    },
+    {
+     "id": "iranica-women-art",
+     "says": "Women on seals and pendants wear a long dress with wide sleeves, and their hair in a long braid or under a veil."
+    },
+    {
+     "id": "iranica-clothing",
+     "says": "The hair of women often hangs in a single plait behind. Some wear a cloth over head and neck, but the face is always uncovered."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
     "complete": "standing",
     "burned": "absent"
    }
@@ -2418,6 +2462,121 @@
     "complete": "standing",
     "burned": "absent"
    }
+  }
+ ],
+ "crews": [
+  {
+   "name": "treasury",
+   "element": "treasury-people",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    176,
+    -93
+   ],
+   "near": 60,
+   "who": [
+    [
+     "desk",
+     164.9,
+     -94.9,
+     -2.93,
+     0
+    ],
+    [
+     "clerk",
+     164.0,
+     -94.55,
+     -2.93,
+     0
+    ],
+    [
+     "inkman",
+     163.95,
+     -95.45,
+     -2.93,
+     0.12
+    ],
+    [
+     "folder",
+     166.5,
+     -93.95,
+     -2.93,
+     -2.5
+    ],
+    [
+     "elder",
+     166.9,
+     -95.95,
+     -2.93,
+     2.7
+    ],
+    [
+     "stores",
+     177.4,
+     -99.55,
+     -2.93,
+     1.5708
+    ],
+    [
+     "spinner",
+     175.5,
+     -99.1,
+     -2.93,
+     0.7
+    ],
+    [
+     "folder",
+     178.1,
+     -98.25,
+     -2.93,
+     3.5
+    ],
+    [
+     "elder",
+     179.7,
+     -99.1,
+     -2.93,
+     2.7
+    ],
+    [
+     "chief",
+     192.3,
+     -96.0,
+     -2.93,
+     0.25
+    ],
+    [
+     "spinner",
+     190.6,
+     -95.3,
+     -2.93,
+     -0.3
+    ]
+   ],
+   "things": [
+    "desk",
+    "stores"
+   ],
+   "solids": [
+    [
+     164.5,
+     165.3,
+     -95.8,
+     -94.0,
+     -2.93,
+     -2.1
+    ],
+    [
+     176.6,
+     178.2,
+     -100.1,
+     -99.2,
+     -2.93,
+     -2.2
+    ]
+   ]
   }
  ],
  "not_shown": [
@@ -5258,6 +5417,14 @@
    "note": "Read on 2026-12-26 with a web reader that returns summaries and short quotes."
   },
   {
+   "id": "iranica-women-art",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Achaemenid visual representations of women\", Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/articles/achaemenid-visual-representations-of-women/",
+   "note": "Read on 2026-12-27 with a web reader that returns summaries and short quotes."
+  },
+  {
    "id": "iranica-music",
    "tier": "reference",
    "opened": "yes",
@@ -6229,7 +6396,8 @@
     "label": "confirmed",
     "text": "This is where the answer lay. More than 750 clay tablets and pieces were found in this Treasury, and thousands more in a corner of the terrace. They are not stories. They are lists: who worked, for how long, and what they were given. Ask them a question.",
     "elements": [
-     "treasury"
+     "treasury",
+     "treasury-people"
     ],
     "sources": [
      {
@@ -6345,7 +6513,8 @@
        "label": "confirmed",
        "text": "In one winter month, in the time of Xerxes, this Treasury paid more than thirteen hundred workers at Persepolis. The biggest group was the women, more than five hundred of them. The rest were men, boys and girls. About three hundred women got five shekels each. About two hundred and seventy men got exactly the same.",
        "elements": [
-        "treasury"
+        "treasury",
+        "treasury-people"
        ],
        "sources": [
         {
@@ -6369,7 +6538,8 @@
        "label": "confirmed",
        "text": "Some women led. On a list of treasury workers from Shiraz, one woman is called chief, and she draws fifty quarts of grain a month. A man's usual share was thirty. In more than thirty tablets, some women are given more than the men beside them. The scholar who read them thought that these women were in charge, or had a special skill.",
        "elements": [
-        "treasury"
+        "treasury",
+        "treasury-people"
        ],
        "sources": [
         {

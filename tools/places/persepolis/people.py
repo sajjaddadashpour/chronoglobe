@@ -28,6 +28,7 @@ from sculpt import write  # noqa: E402
 OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'persepolis')
 WORK = os.environ.get('PEOPLE_WORK') or os.path.join(os.path.expanduser('~'), '.cache', 'chronoglobe-places', 'people')
 PX = 1024
+STEM = 'people'  # how the written files begin; another company of figures gives its own
 AVG = 'male-young-averagemuscle-averageweight'
 
 
@@ -1148,9 +1149,9 @@ def main(names):
     if kind.any():  # how much of the picture is skin (alpha 180) or eye (alpha 105)
         soft = np.asarray(Image.fromarray((np.clip(kind, 0, 1) * 255).astype(np.uint8)).resize((cols * PX // 4, rows * PX // 4), Image.BOX).resize((cols * PX, rows * PX), Image.BILINEAR)).astype(float) / 255
         rgb = np.dstack([rgb, (255 - 150 * soft + .5).astype(np.uint8)])
-    Image.fromarray(rgb).save(os.path.join(OUT, 'people-colour.webp'), quality=86, alpha_quality=40, exact=True, method=6)
-    Image.fromarray((np.clip(form, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'people-form.webp'), quality=80, method=6)
-    write(os.path.join(OUT, 'people.glb'), shapes, 'Chronoglobe, CC BY-SA 4.0; bodies from the MakeHuman base mesh, CC0')
+    Image.fromarray(rgb).save(os.path.join(OUT, f'{STEM}-colour.webp'), quality=86, alpha_quality=40, exact=True, method=6)
+    Image.fromarray((np.clip(form, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, f'{STEM}-form.webp'), quality=80, method=6)
+    write(os.path.join(OUT, f'{STEM}.glb'), shapes, 'Chronoglobe, CC BY-SA 4.0; bodies from the MakeHuman base mesh, CC0')
 
 
 if __name__ == '__main__':
