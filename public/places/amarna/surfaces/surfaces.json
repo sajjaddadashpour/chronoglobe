@@ -1,0 +1,105 @@
+{
+ "_doc": "Written by tools/places/amarna/surfaces.py. Do not edit.",
+ "px": 1024,
+ "layers": [
+  {
+   "name": "limestone",
+   "size": 1.6,
+   "mean": [
+    0.4534,
+    0.4039,
+    0.3143
+   ]
+  },
+  {
+   "name": "limewash",
+   "size": 1.6,
+   "mean": [
+    0.8533,
+    0.797,
+    0.6847
+   ]
+  },
+  {
+   "name": "tiles",
+   "size": 2.0,
+   "mean": [
+    0.412,
+    0.2708,
+    0.136
+   ]
+  },
+  {
+   "name": "spare",
+   "size": 2.0,
+   "mean": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "name": "plaster",
+   "size": 2.0,
+   "mean": [
+    0.5035,
+    0.3388,
+    0.1721
+   ]
+  },
+  {
+   "name": "mudbrick",
+   "size": 2.72,
+   "mean": [
+    0.3563,
+    0.2446,
+    0.1349
+   ]
+  },
+  {
+   "name": "cedar",
+   "size": 1.4,
+   "mean": [
+    0.2984,
+    0.1209,
+    0.0453
+   ]
+  },
+  {
+   "name": "earth",
+   "size": 3.0,
+   "mean": [
+    0.5384,
+    0.45,
+    0.3138
+   ]
+  },
+  {
+   "name": "trunk",
+   "size": 1.0,
+   "mean": [
+    0.3291,
+    0.1731,
+    0.0695
+   ]
+  },
+  {
+   "name": "painted",
+   "size": 1.0,
+   "mean": [
+    0.26,
+    0.0639,
+    0.0301
+   ]
+  },
+  {
+   "name": "cloth",
+   "size": 0.8,
+   "mean": [
+    0.7228,
+    0.7227,
+    0.7227
+   ]
+  }
+ ]
+}
