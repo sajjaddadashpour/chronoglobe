@@ -109,6 +109,68 @@ CENTRAL_AFRICA = land((5.0, 4.0), (5.0, 9.0), (31.0, 9.0), (31.0, 1.5), (28.9, 0
                       (21.6, -11.0), (19.0, -11.6), (16.0, -10.6), (13.5, -11.3), (7.0, -11.0))
 EAST_AFRICA = land((31.0, 5.0), (31.0, 1.5), (28.9, 0.5), (28.9, -0.8), (29.2, -5.0), (28.5, -7.5), (30.5, -8.2), (32.8, -8.8), (34.5, -10.0), (37.5, -11.0),
                    (41.6, -11.0), (41.6, 5.0))
+
+# States that had already fallen, or not yet begun, found by reading 26 great cities on every map to 1500 (27 December 2026;
+# sources in data/changelog.json, 2026-12-27-dynasties-*). The lines below are drawn by hand from the towns, rivers and passes
+# those sources name. They are 50 to 200 km rough, and rougher where one state only held the tribute of another.
+WORLD = box(-180, -85, 180, 85)
+EAST_OF_EUPHRATES = land((38.0, 41.0), (38.2, 37.2), (39.0, 36.0), (40.2, 35.3), (40.7, 34.6), (40.7, 28.0), (64.0, 24.0), (64.0, 41.0))
+JUDEA = land((34.2, 31.0), (34.75, 31.75), (34.85, 32.6), (35.25, 32.75), (35.25, 33.1), (35.75, 33.1), (35.75, 31.0))    # Hasmonean: with Samaria and Galilee, without Acre
+INDUS_KABUL = land((67.0, 33.6), (68.5, 35.6), (71.5, 36.0), (73.5, 35.0), (76.0, 33.0), (76.5, 31.0), (74.5, 29.8), (71.0, 29.0), (69.5, 31.0))    # Kabul, Gandhara, Punjab
+BACTRIA = land((62.8, 36.0), (64.0, 34.6), (68.5, 35.6), (71.5, 36.0), (74.0, 37.5), (74.0, 41.5), (62.8, 41.5))
+WEST_OF_KABUL = land((58.0, 24.0), (67.6, 24.0), (67.0, 28.0), (67.0, 33.2), (66.0, 35.5), (58.0, 35.5))
+TABARISTAN = land((50.6, 36.35), (52.0, 36.0), (53.4, 36.2), (54.1, 36.6), (54.1, 37.2), (50.6, 37.2))
+SYRIA_TO_HOMS = land((23.0, 20.0), (23.0, 34.0), (34.0, 34.0), (35.5, 35.0), (37.6, 35.0), (39.0, 33.0), (36.5, 30.5), (35.0, 28.0), (37.5, 22.0), (37.5, 20.0))
+# 1100
+SELJUK_KHURASAN = land((54.0, 40.5), (54.0, 27.5), (62.8, 27.5), (62.8, 32.6), (65.5, 34.7), (68.0, 35.6), (72.5, 36.6), (72.5, 40.5))      # Bust and Kabul stay Ghaznavid
+CRUSADER_1100 = land((34.65, 31.85), (34.7, 32.15), (34.95, 32.85), (35.2, 32.8), (35.3, 33.05), (35.7, 33.05), (35.6, 31.4), (34.95, 31.35))    # Jaffa, Jerusalem, Haifa, Galilee
+FATIMID_COAST = land((34.0, 31.0), (34.0, 34.0), (35.75, 34.0), (35.45, 33.3), (35.3, 33.05), (35.2, 32.8), (34.95, 32.85), (34.7, 32.15), (34.65, 31.85), (34.95, 31.35), (34.9, 30.9))
+ANTIOCH = land((35.6, 35.3), (35.6, 36.6), (36.3, 36.9), (36.8, 36.4), (36.6, 35.6), (36.2, 35.3))
+EDESSA = land((37.1, 36.8), (36.9, 37.5), (37.9, 38.0), (38.9, 37.8), (39.4, 37.4), (39.1, 36.95), (38.2, 36.75))
+MUSLIM_SYRIA = land((34.0, 32.9), (35.4, 31.0), (37.5, 30.0), (42.5, 33.0), (42.5, 37.6), (35.6, 37.0), (35.6, 34.9), (34.0, 34.0))
+RUM = land((29.4, 37.0), (29.4, 39.0), (30.3, 40.0), (32.0, 40.6), (34.6, 40.6), (34.6, 38.9), (34.4, 37.6), (32.5, 36.95), (30.8, 37.1))    # Konya and Ankara
+DANISHMEND = land((34.6, 40.6), (35.5, 41.0), (37.2, 40.9), (38.6, 40.2), (38.6, 39.2), (36.6, 38.3), (34.5, 38.2), (34.6, 38.9))             # Sivas, Tokat, Kayseri
+EAST_OF_RUM = land((38.6, 37.9), (38.6, 40.45), (43.6, 40.45), (43.6, 37.9))      # Erzincan and Erzurum: small emirs, no page opened for them
+# 1200
+RUM_1200 = land((29.2, 36.9), (29.4, 39.2), (30.3, 40.2), (32.0, 40.9), (35.0, 41.3), (36.6, 41.4), (37.6, 40.8), (39.0, 40.4), (39.4, 39.4), (38.6, 38.4), (38.4, 37.75), (37.0, 37.3), (36.6, 37.3),
+                (36.0, 38.0), (34.6, 37.55), (33.4, 37.0), (31.8, 36.9), (30.8, 37.1))
+CILICIA = land((33.4, 37.0), (34.6, 37.55), (36.0, 38.0), (36.6, 37.3), (36.2, 36.7), (36.0, 36.0), (33.4, 36.0))
+MOSUL = land((41.0, 35.6), (41.0, 37.5), (44.6, 37.5), (44.6, 35.4), (43.3, 35.2))
+SOUTH_IRAQ = land((41.0, 35.6), (43.3, 35.2), (44.6, 35.4), (45.4, 34.6), (46.2, 33.4), (48.4, 32.9), (49.6, 31.9), (50.0, 30.4), (48.6, 29.6), (46.5, 29.2), (40.0, 31.5), (40.0, 34.6))    # with Khuzestan
+JAZIRA = land((36.5, 35.0), (40.0, 34.0), (41.0, 35.6), (41.0, 38.2), (38.6, 38.2), (37.0, 37.6))
+FARS = land((50.0, 30.4), (50.9, 31.2), (53.0, 31.0), (54.3, 30.0), (55.2, 28.4), (55.2, 26.3), (52.0, 26.8), (49.8, 29.4))
+KERMAN = land((55.2, 25.0), (55.2, 26.3), (55.2, 28.4), (54.3, 30.0), (55.4, 31.4), (57.5, 31.6), (60.0, 29.0), (61.5, 25.0))
+AZERBAIJAN = land((44.6, 40.1), (44.6, 36.8), (46.4, 36.2), (48.6, 36.9), (48.9, 38.6), (48.4, 39.8), (47.0, 41.0), (45.4, 41.0))
+ANI = land((41.0, 40.15), (44.6, 40.15), (45.4, 41.0), (45.9, 41.7), (41.0, 41.7))
+CASPIAN_SHORE = land((48.9, 38.6), (48.6, 36.9), (50.6, 36.3), (52.0, 35.9), (53.6, 36.2), (54.2, 36.8), (54.2, 38.0), (50.0, 38.6))
+JIBAL = land((44.6, 35.4), (45.4, 34.6), (46.2, 33.4), (48.4, 32.9), (49.6, 31.9), (50.0, 30.4), (50.9, 31.2), (53.0, 31.0), (54.3, 30.0), (55.4, 31.4), (55.4, 36.6), (53.6, 36.2),
+             (52.0, 35.9), (50.6, 36.3), (48.6, 36.9), (46.4, 36.2), (44.6, 36.8))
+CRUSADER_1200 = land((34.7, 32.5), (34.7, 34.0), (35.6, 34.0), (35.5, 33.4), (35.3, 32.9), (35.1, 32.5))
+TRIPOLI_ANTIOCH = land((35.2, 34.0), (35.2, 35.4), (36.1, 35.4), (36.1, 34.95), (36.1, 34.5), (35.9, 34.0))
+UPPER_INDUS = land((70.4, 28.4), (70.4, 34.9), (72.4, 34.5), (74.2, 33.2), (75.5, 32.5), (77.0, 30.5), (76.4, 28.0), (73.0, 28.2))
+KHWARAZM = land((53.0, 40.0), (57.0, 39.6), (62.0, 40.6), (62.6, 42.4), (60.5, 44.2), (57.5, 44.2), (53.0, 42.6))
+CYRENAICA = 19.0                                # the Gulf of Sidra: Ayyubid Barqa to the east of it
+JURCHEN = land((104.5, 40.5), (104.5, 34.0), (106.5, 33.9), (110.5, 33.4), (112.2, 32.6), (114.8, 32.6), (117.4, 32.95), (118.6, 33.4), (120.5, 34.2), (124.0, 34.0), (124.0, 41.5))    # north of the Huai
+LATER_QIN = land((104.5, 36.8), (104.5, 33.9), (109.5, 33.4), (113.2, 33.8), (113.4, 35.0), (110.6, 35.6), (110.4, 37.5), (107.0, 38.0))
+SHUNGA = land((76.6, 23.0), (76.6, 25.4), (78.8, 27.0), (79.5, 30.0), (88.0, 28.0), (88.0, 24.0), (82.0, 23.0))      # Vidisha to Pataliputra
+# Europe
+SICILY = box(12.0, 36.0, 15.62, 38.45)
+APULIA = box(15.5, 37.8, 18.7, 42.0)
+ATTICA = land((22.55, 38.75), (23.4, 38.85), (24.2, 38.2), (24.2, 37.5), (23.4, 37.8), (22.95, 38.05))      # with Boeotia, not Corinth
+TOLEDO = land((-6.6, 41.6), (-6.2, 39.9), (-4.8, 39.3), (-3.0, 39.3), (-1.9, 40.2), (-1.9, 41.6))         # the Tagus valley
+CITY_OF_CONSTANTINE = box(28.55, 40.9, 29.12, 41.35)
+SOUTH_OF_DANUBE = land((16.0, 46.8), (16.0, 48.35), (16.4, 48.24), (17.1, 48.1), (17.7, 47.76), (18.75, 47.82), (19.08, 47.6), (18.9, 46.8))
+THRACE_BC = land((22.0, 40.0), (22.0, 43.4), (24.0, 43.75), (25.8, 43.65), (27.0, 43.0), (29.5, 43.0), (29.5, 40.0))
+INNER_IBERIA = land((-7.6, 37.55), (-6.3, 37.2), (-5.4, 36.65), (-3.0, 36.95), (-1.5, 37.8), (0.5, 38.8), (0.5, 41.0), (-7.6, 41.0))
+INNER_MOROCCO = land((-6.6, 34.9), (-5.3, 34.95), (-2.9, 34.7), (-1.8, 34.3), (-1.8, 29.0), (-11.0, 29.0), (-11.0, 31.2), (-9.6, 31.5), (-8.2, 33.0))      # not the posts on the coast
+ITALY_900 = land((6.6, 43.7), (7.0, 45.9), (8.6, 46.4), (10.5, 46.7), (12.4, 46.6), (14.7, 46.2), (14.7, 41.0), (12.9, 41.0), (10.0, 42.5))
+ROME_900 = land((11.7, 42.3), (12.3, 43.0), (12.3, 44.0), (12.0, 44.8), (12.5, 45.0), (14.0, 42.9), (13.3, 42.2), (14.0, 41.3), (12.9, 41.0), (11.7, 41.7))
+# India
+KENT = land((0.2, 50.85), (0.2, 51.6), (1.6, 51.6), (1.6, 50.85))
+MALWA_1500 = land((74.4, 21.7), (74.4, 24.6), (78.8, 24.6), (78.8, 21.7))
+MALWA_1100 = land((74.5, 21.8), (74.5, 24.4), (78.6, 24.4), (78.6, 21.8))
+DELHI = land((75.6, 28.0), (75.6, 29.6), (78.0, 29.6), (78.0, 28.0))
+BIHAR = land((83.5, 23.6), (83.5, 27.6), (88.0, 27.6), (88.0, 23.6))
 OLD = ('Khoisan', 'Bantu')
 SNAPS = [-10000, -8000, -5000, -4000, -3000, -2000, -1500, -1000, -700, -500, -400, -323, -300, -200, -100, -1, 100, 200, 300, 400, 500, 600, 700,
          800, 900, 1000, 1100, 1200, 1279, 1300, 1400, 1492, 1500]
@@ -293,6 +355,133 @@ STEPS = [
     (since(-8000, -2000), None, None, ALL, ('Bantu',)),          # West Africa and the Sahara: nobody spoke Bantu there
     (since(-1500, 700), None, None, box(33.0, -1.9, 52.0, 10.0), ('Khoisan',)),       # the Horn
     (since(-1500, 600), None, None, box(42.5, -26.5, 51.5, -11.5), ('Khoisan',)),     # Madagascar
+    # States that had fallen or not yet begun: the 26 great cities, 27 December 2026. First the lands from the Nile to the Indus.
+    ((-400,), 'Egypt', 'Twenty-eighth_Dynasty_of_Egypt', land((24.0, 21.5), (24.0, 32.0), (32.6, 32.0), (32.6, 29.5), (36.0, 25.5), (36.0, 21.5)), ('Achaemenid Empire',)),
+    ((-400,), 'Odrysian Kingdom', 'Odrysian_kingdom', box(22.0, 39.9, 29.12, 43.0), ('Achaemenid Empire',)),
+    ((-100,), 'Parthian Empire', 'Parthian_Empire', ALL, ('Parthia',)),
+    ((-100,), 'Parthian Empire', 'Parthian_Empire', EAST_OF_EUPHRATES, ('Seleucid Kingdom',)),
+    ((-100,), 'Hasmonean Kingdom', 'Hasmonean_dynasty', JUDEA, ('Ptolemaic Kingdom',)),
+    ((-100,), 'Seleucid Kingdom', 'Seleucid_Empire', box(34.9, 31.9, 42.0, 37.5), ('Ptolemaic Kingdom',)),
+    ((-100,), 'Yuezhi', 'Yuezhi', BACTRIA, ('Kushan Empire',)),
+    ((-100,), 'Indo-Greek Kingdom', 'Indo-Greek_Kingdom', INDUS_KABUL, ('Kushan Empire',)),
+    ((-100,), 'Parthian Empire', 'Parthian_Empire', box(58.0, 24.0, 64.6, 37.8), ('Kushan Empire',)),
+    ((-100,), 'Shunga Empire', 'Shunga_Empire', SHUNGA, ('Mauryan Empire', 'Kushan Empire')),
+    ((-100,), 'Satavahanihara', 'Satavahana_dynasty', box(72.0, 15.0, 80.0, 22.3), ('Mauryan Empire', 'Kushan Empire')),
+    ((-100,), None, None, ALL, ('Mauryan Empire',)),
+    ((-100,), None, None, ALL, ('Kushan Empire',)),              # nothing opened says who held the rest
+    ((300, 400), 'Sasanian Empire', 'Sasanian_Empire', ALL, ('Parthian Empire', 'Persia')),
+    ((300, 400), 'Sasanian Empire', 'Sakastan_(Sasanian_province)', WEST_OF_KABUL, ('Suren Kingdom',)),
+    ((300,), 'Kushano-Sasanian Kingdom', 'Kushano-Sasanian_Kingdom', ALL, ('Suren Kingdom',)),
+    ((400,), 'Alchon Huns', 'Alchon_Huns', ALL, ('Suren Kingdom',)),
+    ((700,), 'Dabuyids', 'Dabuyid_dynasty', TABARISTAN, ('Sasanian Empire',)),
+    ((700,), 'Umayyad Caliphate', 'Umayyad_Caliphate', ALL, ('Sasanian Empire', 'Hejaz', 'Sasanian dependencies')),
+    ((900,), 'Tulunids', 'Tulunids', SYRIA_TO_HOMS, ('Abbasid Caliphate',)),
+    ((1000,), 'Habbarid Emirate', 'Habbari_Emirate', ALL, ('Buyid Emirate',)),
+    ((1100,), 'Seljuk Empire', 'Seljuk_Empire', SELJUK_KHURASAN, ('Ghaznavid Emirate',)),
+    ((1100,), 'Seljuk Empire', 'Seljuk_Empire', ALL, ('Armenia',)),
+    ((1100,), 'County of Edessa', 'County_of_Edessa', EDESSA, ('Seljuk Empire', 'Fatimid Caliphate', 'Byzantine Empire')),
+    ((1100,), 'Principality of Antioch', 'Principality_of_Antioch', ANTIOCH, ('Fatimid Caliphate', 'Byzantine Empire')),
+    ((1100,), 'Kingdom of Jerusalem', 'Kingdom_of_Jerusalem', CRUSADER_1100, ('Fatimid Caliphate',)),
+    ((1100,), 'Seljuk Empire', 'Seljuk_Empire', Less([MUSLIM_SYRIA, FATIMID_COAST]), ('Fatimid Caliphate', 'Byzantine Empire')),
+    ((1100,), 'Zirid dynasty', 'Zirid_dynasty', box(8.4, 33.2, 11.7, 37.6), ('Fatimid Caliphate',)),
+    ((1100,), 'Hammadid dynasty', 'Hammadid_dynasty', box(0.0, 33.2, 8.4, 37.6), ('Fatimid Caliphate',)),
+    ((1100,), None, None, box(0.0, 19.0, 24.0, 37.6), ('Fatimid Caliphate',)),        # Arab tribes that obeyed no one in Cairo
+    ((1100, ), 'Sultanate of Rum', 'Sultanate_of_Rum', RUM, ('Byzantine Empire',)),
+    ((1100,), 'Danishmendids', 'Danishmendids', DANISHMEND, ('Byzantine Empire',)),
+    ((1100,), None, None, EAST_OF_RUM, ('Byzantine Empire',)),
+    ((1200,), 'Kingdom of Jerusalem', 'Kingdom_of_Jerusalem', CRUSADER_1200, ('Fatimid Caliphate',)),
+    ((1200,), 'Antioch and Tripoli', 'Principality_of_Antioch', ANTIOCH, ('Fatimid Caliphate', 'Byzantine Empire')),
+    ((1200,), 'Antioch and Tripoli', 'County_of_Tripoli', TRIPOLI_ANTIOCH, ('Fatimid Caliphate', 'Byzantine Empire')),
+    ((1200,), 'Almohad Caliphate', 'Almohad_Caliphate', land((0.0, 32.0), (8.4, 33.5), (8.9, 35.6), (10.4, 36.4), (11.5, 37.6), (0.0, 37.6)), ('Fatimid Caliphate',)),
+    ((1200,), 'Banu Ghaniya', 'Banu_Ghaniya', box(6.0, 30.0, CYRENAICA, 37.6), ('Fatimid Caliphate',)),
+    ((1200,), None, None, box(0.0, 19.0, CYRENAICA, 34.0), ('Fatimid Caliphate',)),
+    ((1200,), 'Ayyubid Sultanate', 'Ayyubid_dynasty', ALL, ('Fatimid Caliphate', 'Yemen')),
+    ((1200,), 'Ayyubid Sultanate', 'Ayyubid_dynasty', JAZIRA, ('Buwayhid Emirates',)),
+    ((1200,), 'Kingdom of Cilicia', 'Armenian_Kingdom_of_Cilicia', CILICIA, ('Byzantine Empire',)),
+    ((1200,), 'Ayyubid Sultanate', 'Ayyubid_dynasty', box(36.0, 34.0, 41.0, 37.0), ('Byzantine Empire',)),
+    ((1200,), 'Sultanate of Rum', 'Sultanate_of_Rum', RUM_1200, ('Byzantine Empire',)),
+    ((1200,), None, None, EAST_OF_RUM, ('Byzantine Empire',)),
+    ((1200,), 'Zengids of Mosul', 'Zengid_dynasty', MOSUL, ('Buwayhid Emirates',)),
+    ((1200,), 'Abbasid Caliphate', 'Al-Nasir', SOUTH_IRAQ, ('Buwayhid Emirates',)),
+    ((1200,), 'Georgia', 'Zakarid_Armenia', ANI, ('Armenia',)),
+    ((1200,), 'Eldiguzids', 'Eldiguzids', AZERBAIJAN, ('Armenia', 'Buwayhid Emirates')),
+    ((1200,), 'Shah-Armens', 'Shah-Armens', ALL, ('Armenia',)),
+    ((1200,), 'Salghurids', 'Salghurids', FARS, ('Buwayhid Emirates',)),
+    ((1200,), 'Kerman (contested)', 'Kerman', KERMAN, ('Buwayhid Emirates',)),
+    ((1200,), 'Jibal (contested)', 'Jibal', JIBAL, ('Buwayhid Emirates',)),
+    ((1200,), None, None, box(36.0, 20.0, 53.0, 31.5), ('Buwayhid Emirates',)),        # the Arabian shore
+    ((1200,), None, None, CASPIAN_SHORE, ('Buwayhid Emirates',)),
+    ((1200,), None, None, box(46.0, 38.0, 51.5, 42.6), ('Buwayhid Emirates',)),        # Shirvan
+    ((1200,), 'Ayyubid Sultanate', 'Ayyubid_dynasty', box(36.0, 35.0, 44.0, 39.0), ('Buwayhid Emirates',)),
+    ((1200,), 'Khwarazmian Empire', 'Khwarazmian_Empire', box(53.0, 39.5, 66.0, 44.5), ('Buwayhid Emirates',)),
+    ((1200,), 'Khwarazmian Empire', 'Khwarazmian_Empire', KHWARAZM, ('Kara Khitai Khaganate', 'Cuman Khanates', 'Ghaznavid Emirate', 'Khwarazmian dynasty')),
+    ((1200,), 'Ghurid Sultanate', 'Ghurid_dynasty', ALL, ('Ghaznavid Emirate', 'Buwayhid Emirates')),
+    ((1200,), 'Ghurid Sultanate', 'Ghurid_dynasty', UPPER_INDUS, ('Buyid dynasty', 'Khwarazmian dynasty', 'Rajput kingdoms')),
+    ((1200,), 'Kashmir', 'Lohara_dynasty', box(73.5, 33.0, 77.0, 35.6), ('Buyid dynasty',)),
+    ((1200,), None, None, ALL, ('Buyid dynasty',)),
+    ((1200,), 'Soomra Emirate', 'Soomra_dynasty', ALL, ('Khwarazmian dynasty',)),
+    ((1200,), 'Sena dynasty', 'Sena_dynasty', box(87.0, 21.0, 95.0, 27.0), ('Sultanate of Delhi',)),
+    ((1200,), 'Ghurid Sultanate', 'Ghurid_dynasty', ALL, ('Sultanate of Delhi',)),
+
+    # China, Korea and Japan.
+    ((400,), 'Later Qin', 'Later_Qin', LATER_QIN, ('Jin',)),
+    ((500,), 'Southern Qi', 'Southern_Qi', ALL, ('Jin Empire',)),
+    ((700,), 'Tang Empire', 'Tang_dynasty', ALL, ('Sui Empire',)),
+    ((700,), 'Parhae', 'Balhae', ALL, ('Koguryo',)),
+    ((-1,), 'Han', 'Lelang_Commandery', land((123.5, 37.6), (126.3, 37.7), (127.0, 38.6), (126.8, 40.0), (125.0, 40.4), (123.5, 40.0)), ('Koguryo',)),
+    ((1200,), 'Jurchen Jin', 'Jin_dynasty_(1115–1234)', JURCHEN, ('Song Empire',)),
+    ((1200,), 'Jurchen Jin', 'Jin_dynasty_(1115–1234)', ALL, ('Liao',)),
+    ((1400,), 'Ming Empire', 'Ming_dynasty', (1492, 'Ming Empire'), ('Great Khanate',)),
+    ((1400,), 'Korea', 'Joseon', box(124.0, 33.0, 131.5, 39.7), ('Great Khanate',)),        # islands
+    ((1400,), 'Ming Empire', 'Ming_dynasty', box(105.0, 17.0, 124.0, 40.0), ('Great Khanate',)),
+    ((1400,), 'Japan (Ashikaga)', 'Muromachi_period', ALL, ('Shogun Japan (Kamakura)',)),
+
+    # Europe and the Maghreb.
+    ((-500, -400, -323, -300), 'Mauri', 'Mauri', INNER_MOROCCO, ('Carthaginian Empire',)),
+    ((-323, -300), 'Iberians', 'Iberians', INNER_IBERIA, ('Carthaginian Empire',)),
+    ((-400,), 'Iberians', 'Pre-Roman_peoples_of_the_Iberian_Peninsula', box(-10.0, 35.5, 3.4, 42.6), ('Hallstatt culture',)),
+    ((-100,), 'Thracians', 'Thracians', THRACE_BC, ('Dacians',)),
+    ((100, 200), 'Roman Empire', 'Pannonia_(Roman_province)', SOUTH_OF_DANUBE, ('Boihaenum', None)),
+    ((300,), 'Mauri', 'Mauri', INNER_MOROCCO, ('Rome (Maximian)',)),
+    ((400,), 'Mauri', 'Mauri', INNER_MOROCCO, ('Western Roman Empire',)),
+    ((500,), 'Ostrogoths', 'Ostrogothic_Kingdom', box(12.55, 36.0, 15.9, 38.6), ('Vandals',)),
+    ((600,), 'Bavarians', 'Bavarians', box(12.0, 46.5, 14.5, 49.5), ('Ostrogoths',)),        # to the river Enns
+    ((600,), 'Eastern Roman Empire', 'Byzantine_Empire', box(13.0, 44.5, 14.4, 45.7), ('Ostrogoths',)),        # Istria
+    ((600,), 'Avars', 'Pannonian_Avars', ALL, ('Ostrogoths',)),
+    ((700,), 'Visigothic Kingdom', 'Visigothic_Kingdom', box(-10.0, 35.95, 3.9, 44.0), ('Umayyad Caliphate',)),
+    ((700,), 'Anglo-Saxon kingdoms', 'Heptarchy', Less([WORLD, KENT]), ('Cantia',)),
+    ((900,), 'Danelaw', 'Danelaw', ALL, ('Essex',)),
+    ((900,), 'Papal States', 'Papal_States', ROME_900, ('Carolingian Empire',)),
+    ((900,), 'Kingdom of Italy', 'Kingdom_of_Italy_(Holy_Roman_Empire)', ITALY_900, ('Carolingian Empire',)),
+    ((900,), 'Lotharingia', 'Lotharingia', box(3.0, 46.5, 8.6, 54.0), ('Carolingian Empire',)),
+    ((900,), 'Kingdom of Italy', 'Kingdom_of_Italy_(Holy_Roman_Empire)', box(8.0, 41.0, 10.0, 43.4), ('Carolingian Empire',)),        # Corsica
+    ((900,), 'Burgundy and Provence', 'Lower_Burgundy', ALL, ('Carolingian Empire',)),
+    ((1100,), 'Byzantine Empire', 'Bulgaria_(theme)', box(20.3, 39.0, 30.2, 45.6), ('Bulgar Khanate',)),
+    ((1100,), None, None, ALL, ('Bulgar Khanate',)),
+    ((1100,), 'County of Sicily', 'County_of_Sicily', SICILY, ('Duchy of Benevento',)),
+    ((1100,), 'Duchy of Apulia and Calabria', 'County_of_Apulia_and_Calabria', APULIA, ('Byzantine Empire',)),
+    ((1200,), 'Kingdom of Sicily', 'Kingdom_of_Sicily', ALL, ('Duchy of Benevento',)),
+    ((1200,), 'Kingdom of Sicily', 'Kingdom_of_Sicily', APULIA, ('Byzantine Empire',)),
+    ((1100, 1200), 'Castilla', 'Kingdom_of_Castile', TOLEDO, ('Almoravid dynasty', 'Almohad Caliphate')),
+    ((1279, 1300, 1400), 'Duchy of Athens', 'Duchy_of_Athens', ATTICA, ('Byzantine Empire',)),
+    ((1400,), 'Byzantine Empire', 'Constantinople', CITY_OF_CONSTANTINE, ('Ottoman Empire',)),
+
+    # India.
+    ((200,), 'Kushan Empire', 'Kushan_Empire', box(74.0, 26.0, 79.0, 33.6), ('Magadha',)),
+    ((300,), None, None, box(74.0, 20.0, 79.0, 33.6), ('Gupta Empire',)),
+    ((300,), 'Magadha', 'Magadha', ALL, ('Gupta Empire',)),
+    ((100, 200, 300), None, None, box(80.0, 23.0, 88.0, 27.0), ('Kalinga',)),
+    ((700,), 'Later Guptas', 'Later_Gupta_dynasty', BIHAR, ('Palas',)),
+    ((700,), None, None, ALL, ('Palas',)),
+    ((700,), 'Pallavas', 'Pallava_dynasty', box(78.4, 10.2, 80.6, 11.6), ('Cholas',)),
+    ((700,), 'Pandyas', 'Pandya_dynasty', ALL, ('Cholas',)),
+    ((800, 900, 1000, 1100), 'Tomaras', 'Tomaras_of_Delhi', DELHI, ('Chauhans',)),
+    ((900,), 'Cholas', 'Chola_dynasty', ALL, ('Pallava',)),
+    ((1100,), None, None, ALL, ('Pratiharas',)),
+    ((1100,), 'Paramas', 'Paramara_dynasty', MALWA_1100, ('Solankis', None)),
+    ((1279,), 'Paramas', 'Paramara_dynasty', MALWA_1100, ('Sultanate of Delhi', 'minor Hindu kingdoms')),
+    ((1400,), 'Vijayanagara', 'Vijayanagara_Empire', box(77.35, 8.0, 80.4, 15.0), ('Pandya state', 'Chola Empire')),
+    ((1492, 1500), 'Malwa Sultanate', 'Malwa_Sultanate', MALWA_1500, ('Ahmadnagar', 'Berar', 'Rajastan')),
 ]
 YEARS = sorted({y for s in STEPS for y in s[0]})
 
@@ -493,6 +682,21 @@ CITIES.update({
     'Nakuru': (36.1, -0.3, {-1500: 'Eastern African hunter-gatherers', -1000: 'Pastoral Neolithic herders', 700: 'Pastoral Neolithic herders', 800: 'Bantu peoples'}),
     'Manzini': (31.3, -26.4, {200: 'Khoisan', 300: 'Bantu peoples', 1500: 'Bantu peoples'}),
     'Cape Town': (19.0, -33.7, {-10000: 'Khoisan', 1500: 'Khoisan'}), 'Windhoek': (17.0, -22.5, {-10000: 'Khoisan', 1500: 'Khoisan'}),
+    'Baghdad': (44.4, 33.3, {-100: 'Parthian Empire', 300: 'Sasanian Empire', 400: 'Sasanian Empire', 700: 'Umayyad Caliphate', 1100: 'Seljuk Empire', 1200: 'Abbasid Caliphate'}),
+    'Isfahan': (51.67, 32.65, {-100: 'Parthian Empire', 300: 'Sasanian Empire', 700: 'Umayyad Caliphate', 1200: 'Jibal (contested)'}),
+    'Shiraz': (52.5, 29.6, {300: 'Sasanian Empire', 700: 'Umayyad Caliphate', 1200: 'Salghurids'}),
+    'Tabriz': (46.3, 38.07, {700: 'Umayyad Caliphate', 1100: 'Seljuk Empire', 1200: 'Eldiguzids'}),
+    'Nishapur': (58.8, 36.2, {300: 'Sasanian Empire', 700: 'Umayyad Caliphate', 1100: 'Seljuk Empire', 1200: 'Ghurid Sultanate'}),
+    'Mosul': (43.1, 36.35, {-100: 'Parthian Empire', 700: 'Umayyad Caliphate', 1200: 'Zengids of Mosul'}),
+    'Cairo': (31.25, 30.05, {-400: 'Egypt', 900: 'Tulunids', 1100: 'Fatimid Caliphate', 1200: 'Ayyubid Sultanate'}),
+    'Damascus': (36.3, 33.5, {-100: 'Seleucid Kingdom', 900: 'Tulunids', 1100: 'Seljuk Empire', 1200: 'Ayyubid Sultanate'}),
+    'Jerusalem (to 1200)': (35.2, 31.8, {-100: 'Hasmonean Kingdom', 1100: 'Kingdom of Jerusalem', 1200: 'Ayyubid Sultanate'}),
+    'Mecca': (39.8, 21.4, {700: 'Umayyad Caliphate', 1200: 'Ayyubid Sultanate'}),
+    'Konya': (32.5, 37.87, {1100: 'Sultanate of Rum', 1200: 'Sultanate of Rum'}), 'Sivas': (37.0, 39.75, {1100: 'Danishmendids', 1200: 'Sultanate of Rum'}),
+    'Ani': (43.57, 40.5, {1100: 'Seljuk Empire', 1200: 'Georgia'}), 'Gurganj': (59.15, 42.3, {1200: 'Khwarazmian Empire'}),
+    'Kabul': (69.2, 34.5, {-100: 'Indo-Greek Kingdom', 1100: 'Ghaznavid Emirate', 1200: 'Ghurid Sultanate'}), 'Multan (1200)': (71.4, 30.1, {1200: 'Ghurid Sultanate'}),
+    'Bari': (16.6, 41.0, {1100: 'Duchy of Apulia and Calabria', 1200: 'Kingdom of Sicily'}), 'Milan': (9.2, 45.5, {900: 'Kingdom of Italy'}), 'Aachen': (6.1, 50.8, {900: 'Lotharingia'}),
+    'Preslav': (26.8, 43.15, {1100: 'Byzantine Empire', 1200: 'Bulgar Khanate'}), 'Beijing': (116.4, 39.9, {700: 'Tang Empire', 1200: 'Jurchen Jin', 1400: 'Ming Empire'}),
     'Benin City': (5.6, 6.3, {1715: 'Benin', 1880: 'Benin', 1765: 'Benin', 1857: 'Benin'}),
 })
 
