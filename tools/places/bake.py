@@ -199,6 +199,10 @@ def lamplight(job):
     return E, L
 
 
+def E_dark(E, least):
+    return E @ np.array([.3, .5, .2], np.float32) < least
+
+
 def bake(folder, phase, place):
     P, C, lamps = triangles(folder, phase)
     ring, room = (np.array(SITE['light']['box'], float).reshape(2, 2).T, 0) if SITE else (np.array(place['terrace_outline']), 24)
@@ -234,7 +238,8 @@ def bake(folder, phase, place):
     def heal(v):  # points inside walls take the light of the nearest free ones
         idx = ndimage.distance_transform_edt(bad.reshape(dim[::-1]), return_distances=False, return_indices=True)
         return v.reshape(*dim[::-1], -1)[tuple(idx)].reshape(len(o), -1)
-    for _ in range(BOUNCES):
+    sealed = (SITE or {}).get('light', {}).get('sealed', 0)  # darker than this after two rounds: a closed pocket, which counts as wall. Unset: none
+    for turn in range(BOUNCES):
         nE, nL = np.zeros_like(E), np.zeros_like(L1)
         def gather(rows, cell, alb, lit, nm, d, S):
             c = np.maximum(cell, 0)
@@ -253,6 +258,10 @@ def bake(folder, phase, place):
         sumE = nE + lampE
         nL = (nL * lum + 2 * lampL) / np.maximum(sumE @ np.array([.3, .5, .2], np.float32), 1e-5)[:, None]
         nE = sumE
+        if sealed and turn == 0:
+            bad |= (seen & (d[:, 2] < -.1)).mean(1) > .2  # it looks down into nothing: under the ground
+        if sealed and turn >= BOUNCES - 2:
+            bad |= E_dark(nE, sealed)
         E, L1 = heal(nE), heal(nL)
     vis = heal(seen.mean(1).astype(np.float32)[:, None])[:, 0]
     a = np.concatenate([np.clip(E / SCALE, 0, 1) ** .25, np.clip(vis * 1.7, 0, 1)[:, None]], 1)
