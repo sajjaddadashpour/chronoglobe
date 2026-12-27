@@ -216,8 +216,7 @@
    "what": "Shallow steps run up along the north wall to a whitewashed lobby with two columns. The stone door frame was yellow, its signs filled with bright blue.",
    "assumed": [
     "The height and roof of the porch.",
-    "The number of steps.",
-    "The signs on the frame are not drawn yet."
+    "The number of steps."
    ],
    "sources": [
     {
@@ -488,7 +487,8 @@
     "The height of the platform.",
     "Details of the bathroom: this corner was badly ruined.",
     "The washing slab in room 22, the seats in rooms 23 and 28 and where they stood. The report tells of two brick supports and a wooden seat in this house, but calls rooms 22 and 23 washing rooms only with doubt.",
-    "The height and pattern of the screen."
+    "The height and pattern of the screen.",
+    "The small high windows. The report calls such windows the usual kind, placed for light. It does not tell of one here."
    ],
    "sources": [
     {
@@ -498,6 +498,10 @@
     {
      "id": "coa1",
      "says": "A thin screen wall of brick with moulded panels divides rooms 22 and 23 (pp. 7-8); the lavatory seat, p. 46."
+    },
+    {
+     "id": "coa1",
+     "says": "The usual window was placed high up, for lighting and not for seeing through (p. 46)."
     }
    ],
    "phases": {
@@ -721,18 +725,37 @@
    "name": "Furniture and household things",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "why": "The report lists no furniture of this house in place. The kinds come mostly from the workmen's village nearby, so a vizier surely owned finer things.",
-   "what": "Mats and cushions on the platforms, low stools, stone tables, jars on ring stands, baskets, saucer lamps, and beds strung with rush. Bedding, chests and folded linen in the smaller rooms.",
+   "why": "The report lists no furniture of this house in place. The kinds come mostly from the workmen’s village nearby, and in the bedrooms from a builder’s tomb at Thebes, so a vizier surely owned finer things.",
+   "what": "Mats and cushions on the platforms, low stools, stone tables, jars on ring stands, baskets and saucer lamps. In the two bedrooms, a made-up bed, a chair, a painted chest and a lamp stand, and in one a beauty box. Bedding, chests and folded linen in the smaller rooms.",
    "assumed": [
     "Which things stood here, and where.",
     "Their exact shapes and patterns, drawn by us.",
     "The bread and fruit.",
-    "That lamps burn in the inner rooms by day, and where they stand."
+    "That lamps burn in the inner rooms by day, and where they stand.",
+    "That Nakht’s bedrooms looked like the things of Kha and Merit, who lived at Thebes a few decades earlier.",
+    "That the bed was white on lion’s legs: the caption of a photo says so, and we have not seen a full description.",
+    "The colours and patterns of the beauty box and the chests, and the shape of the chair."
    ],
    "sources": [
     {
      "id": "coa1",
      "says": "A divan would be spread with matting and perhaps rugs or cushions; stools were low, of wood with a cane or string seat, or of stone with three legs; tables were of stone; water jars stood in ring bases; lamps were saucers; the one wooden bed found was a frame with a rush mattress (pp. 62-63). Lamps stood on the floor, in niches about a metre up, or on small mud brackets (p. 63)."
+    },
+    {
+     "id": "coa1",
+     "says": "From the workmen’s village: a chair leg shaped as a lion’s paw, wooden combs, sticks and pots for kohl, pieces of an inlaid and a painted box, head-rests of wood and stone, a bed leg (in the lists of finds)."
+    },
+    {
+     "id": "turin-bed",
+     "says": "Bed of Merit, wood, 177 by 66.5 by 76.5 cm, 1425-1353 BCE."
+    },
+    {
+     "id": "turin-box",
+     "says": "Beauty box of Merit, wood, 29.5 by 22 by 49 cm, with small jars of alabaster and coloured glass and a tube of blue glass for kohl."
+    },
+    {
+     "id": "wiki-kha",
+     "says": "Beds strung with cord; Merit’s made up with sheets, blankets and two headrests, one wrapped in cloth. Thirteen chests, mostly plain or whitewashed, five painted to look like inlay. One high-backed chair. Two lamp stands like papyrus stalks, about 1.5 m tall."
     }
    ],
    "phases": {
@@ -748,7 +771,7 @@
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "Houses stood all round, but we have not measured where each one stood from this house.",
-   "what": "Large and small houses of the same mud brick, across narrow lanes.",
+   "what": "Large and small houses of the same mud brick, across narrow lanes. Beyond them, smaller blocks stand for the rest of the city.",
    "assumed": [
     "The place, size and height of every one.",
     "The palms between them."
@@ -1231,13 +1254,13 @@
     "complete"
    ],
    "at": [
-    9.5,
-    6.3,
-    5.6
+    12.76,
+    3.6,
+    6.05
    ],
    "face": [
-    1,
-    0
+    -0.3,
+    0.95
    ],
    "reach": 9,
    "label": "debated",
@@ -1254,7 +1277,7 @@
     ]
    ],
    "text": [
-    "Nakhtpaaten began tomb 12 in the south of the city. Only its front and entrance were finished. The report of 1923 found it too poor for the owner of this house.",
+    "Nakhtpaaten began tomb 12 in the south of the city. Only its front and entrance were finished. The report of 1923 found it too poor for the owner of this house. We do not mark where it lies.",
     "We know of no record that tells how Nakht’s life ended."
    ],
    "sources": [
@@ -1264,7 +1287,7 @@
     },
     {
      "id": "ap-southtombs",
-     "says": "Lists tomb 12 as that of Nakhtpaaten, prince, chancellor and vizier."
+     "says": "Lists tomb 12 as that of Nakhtpaaten, prince, chancellor and vizier. The tombs are cut into the sides of a low plateau in front of a break in the cliffs."
     },
     {
      "id": "wiki-nakht",
@@ -1315,6 +1338,60 @@
     {
      "id": "coa1",
      "says": "The plan on plate III numbers the rooms 1 to 30; their uses are discussed on pp. 5-9. The four-roomed houses of the workmen’s village: pp. 55-56."
+    }
+   ]
+  },
+  {
+   "id": "merit-bed",
+   "kind": "text",
+   "name": "The bed of Merit",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    7.95,
+    -14.2,
+    2.0
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 7,
+   "label": "unconfirmed-lead",
+   "lines": [
+    [
+     "Her bed",
+     "wood, 1.77 m long, made up with sheets, blankets and two headrests",
+     "en"
+    ],
+    [
+     "Her beauty box",
+     "a comb, small jars, and a tube of blue glass for the black eye paint, kohl",
+     "en"
+    ],
+    [
+     "The lamp",
+     "a wooden stand like a papyrus stalk, about 1.5 m tall",
+     "en"
+    ]
+   ],
+   "text": [
+    "Merit was the wife of Kha, a chief of royal builders. Their tomb at Thebes was found unopened in 1906, with the things of their home.",
+    "They died a few decades before Nakht lived here. Nothing like this was found in his house, so we borrow. A vizier surely owned finer things."
+   ],
+   "sources": [
+    {
+     "id": "turin-bed",
+     "says": "Material, size and date of the bed."
+    },
+    {
+     "id": "turin-box",
+     "says": "Size of the box and what it held."
+    },
+    {
+     "id": "wiki-kha",
+     "says": "How the bed was made up, the lamp stands, the chests and the discovery."
     }
    ]
   }
@@ -1610,9 +1687,9 @@
      -8.3
     ],
     "look": [
-     7.3,
+     7.2,
      -14.2,
-     1.5
+     1.35
     ],
     "via": [
      [
@@ -1634,7 +1711,7 @@
      "furniture"
     ],
     "text": "This may be one of the two bedrooms, with washing rooms of its own next door. The house had thirty rooms on this floor alone. In the workmen’s village nearby, a whole house usually had four.",
-    "know": "The plan of 1923 numbers thirty rooms. What each was for is mostly the excavators’ guess, and the furniture is ours.",
+    "know": "The plan of 1923 numbers thirty rooms. Their uses are mostly the excavators’ guess. No furniture was found. The bed and the beauty box copy those of Merit, buried at Thebes a few decades earlier.",
     "shows": [
      {
       "on": "The house had thirty rooms",
@@ -1645,13 +1722,13 @@
    {
     "title": "What became of him?",
     "at": [
-     11.7,
-     6.5
+     11.9,
+     6.3
     ],
     "look": [
-     0,
-     6,
-     6
+     24,
+     -30,
+     1
     ],
     "via": [
      [
@@ -1704,14 +1781,15 @@
      ]
     ],
     "elements": [
-     "stairs",
+     "neighbours",
+     "ground",
      "upper"
     ],
-    "text": "Nobody knows what became of Nakht. A vizier called Nakhtpaaten began a small tomb outside the city and never finished it. He may be the same man, or another. Soon after the king died, the city was left to the sand.",
-    "know": "The report of 1923 takes them for two men. Others join them into one. Whether this house had an upper floor is debated too, and you can switch between both views.",
+    "text": "Look out over the city. In low hills beyond it, a vizier called Nakhtpaaten began a small tomb and never finished it. He may be our Nakht, or another man. Nobody knows. Soon after the king died, the city was left to the sand.",
+    "know": "The report of 1923 takes them for two men. Others join them into one. The upper floor is debated too: you can switch between both views.",
     "shows": [
      {
-      "on": "A vizier called",
+      "on": "In low hills beyond it",
       "find": "nakht-end"
      }
     ]
@@ -1937,6 +2015,30 @@
    "cite": "Anna Stevens, \"Death and the City: The Cemeteries of Amarna in Their Urban Context\", Cambridge Archaeological Journal 28 (1), 2018",
    "url": "https://www.cambridge.org/core/product/DBD79DE7272127369D22A805525D3D08",
    "note": "Read with a web reader, 27 December 2026; the last third only as a summary."
+  },
+  {
+   "id": "turin-bed",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "Bed of Merit, Museo Egizio, Turin, Suppl. 8629",
+   "url": "https://collezioni.museoegizio.it/en-GB/material/S_8629/",
+   "note": "Read with a web reader, 27 December 2026."
+  },
+  {
+   "id": "turin-box",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "Beauty box of Merit, Museo Egizio, Turin, Suppl. 8479",
+   "url": "https://collezioni.museoegizio.it/en-GB/material/S_8479/",
+   "note": "Read with a web reader, 27 December 2026."
+  },
+  {
+   "id": "wiki-kha",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "\"Tomb of Kha and Merit\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tomb_of_Kha_and_Merit",
+   "note": "Read with a web reader, 27 December 2026: the sections on furniture and personal possessions."
   }
  ],
  "voices": [

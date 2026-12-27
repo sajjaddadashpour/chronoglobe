@@ -229,44 +229,56 @@
    ],
    [
     17.0,
-    "What each was for is mostly the excavators’ guess, and the furniture is ours."
+    "Their uses are mostly the excavators’ guess."
+   ],
+   [
+    20.37,
+    "No furniture was found."
+   ],
+   [
+    22.46,
+    "The bed and the beauty box copy those of Merit, buried at Thebes a few decades earlier."
    ]
   ],
-  "seconds": 21.8,
-  "words": "62c601e66c76"
+  "seconds": 27.9,
+  "words": "4e620312df21"
  },
  "complete-8": {
   "at": [
    [
     0.0,
-    "Nobody knows what became of Nakht."
+    "Look out over the city."
    ],
    [
-    2.83,
-    "A vizier called Nakhtpaaten began a small tomb outside the city and never finished it."
+    2.06,
+    "In low hills beyond it, a vizier called Nakhtpaaten began a small tomb and never finished it."
    ],
    [
-    8.73,
-    "He may be the same man, or another."
+    8.49,
+    "He may be our Nakht, or another man."
    ],
    [
-    11.7,
+    11.51,
+    "Nobody knows."
+   ],
+   [
+    13.23,
     "Soon after the king died, the city was left to the sand."
    ],
    [
-    16.08,
+    17.6,
     "The report of 1923 takes them for two men."
    ],
    [
-    19.94,
+    21.46,
     "Others join them into one."
    ],
    [
-    22.17,
-    "Whether this house had an upper floor is debated too, and you can switch between both views."
+    23.68,
+    "The upper floor is debated too: you can switch between both views."
    ]
   ],
-  "seconds": 27.5,
-  "words": "f3eb01c0a71a"
+  "seconds": 27.8,
+  "words": "9781039ee27b"
  }
 }
