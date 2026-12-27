@@ -1,5 +1,5 @@
 {
- "_doc": "House K.50.1 in metres, read from Peet and Woolley 1923, pl. III by plan.py. x local east, y local north, [x0, x1, y0, y1].",
+ "_doc": "House K.50.1 in metres, read from Peet and Woolley 1923, pl. III by plan.py; rooms 12, 22 and 23 and the door to 12 are set by hand on the same plate. x local east, y local north, [x0, x1, y0, y1].",
  "scale": "set so that the main block is 29 by 26 m (p. 38)",
  "house": [
   -13.05,
@@ -74,6 +74,12 @@
    2.52,
    4.56
   ],
+  "12": [
+   10.32,
+   12.11,
+   2.52,
+   4.56
+  ],
   "13": [
    5.46,
    12.19,
@@ -133,6 +139,12 @@
    12.19,
    -14.2,
    -5.24
+  ],
+  "23": [
+   9.72,
+   12.19,
+   -14.2,
+   -9.26
   ],
   "24": [
    -6.14,
@@ -419,6 +431,10 @@
   "13-15": [
    11.23,
    -1.52
+  ],
+  "15-12": [
+   11.5,
+   2.17
   ]
  }
 }

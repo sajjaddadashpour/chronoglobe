@@ -72,7 +72,7 @@ def limewash(S, rng):
     """Mud plaster smoothed by hand and brushed white: ridges of the hand, strokes of the brush, straw under the coat, thin spots."""
     size, s, m = 1.6, S['smear'], S['mud']
     hand, brush = noise(rng, 2, 9, 1.2, 1, 1.7), noise(rng, 30, 260, .7, 1, .14) * step(-.6, 1, noise(rng, 2, 8)) + noise(rng, 30, 260, .7, .16, 1) * step(-.4, 1.2, noise(rng, 2, 8))
-    straw, line = chaff(rng, 420, 22), cracks(rng, 9, .0016, 3, 50, 40) * step(.3, 1.3, noise(rng, 2, 6))
+    straw, line = chaff(rng, 420, 22), 0 * cracks(rng, 9, .0016, 3, 50, 40) * step(.3, 1.3, noise(rng, 2, 6))  # no cracks: they curl like scribbled numbers
     thin = step(.9, 2.5, .7 * noise(rng, 3, 22, 1) + .5 * s.h + .45 * brush)  # where the brush went over quickly the mud shines through
     c = np.ones((N, N, 3)) * (np.array((238, 231, 216)) / 255.) ** 2.2
     c = shade(c, np.exp(.40 * s.lum), 1 + .020 * brush, 1 + .022 * hand)
@@ -89,7 +89,7 @@ def plaster(S, rng):
     size, m, s = 2.0, S['mud'], S['smear']
     straw = np.maximum(chaff(rng, 1500, 20), .8 * chaff(rng, 2600, 9, .8))
     dent = chaff(rng, 700, 18) * .8  # where straw has fallen out
-    line = cracks(rng, 16, .0018, 3, 60, 40) * step(.1, 1.2, noise(rng, 2, 7))
+    line = 0 * cracks(rng, 16, .0018, 3, 60, 40) * step(.1, 1.2, noise(rng, 2, 7))  # as in limewash
     c = m.coat((186, 155, 114), .35, .4)
     c = shade(c, np.exp(.22 * s.lum), 1 + .02 * m.h, 1 + .05 * noise(rng, 2, 10, 1))
     c = paint(c, (222, 196, 142), .62 * straw)
@@ -177,6 +177,9 @@ def spare(S, rng):  # the viewer lays this place in the list out as cut stone, w
 KINDS = [shared('limestone'), limewash, tiles, spare, plaster, shared('mudbrick'), shared('cedar'), shared('earth'), trunk, painted, shared('cloth')]
 
 
+MEAN = {'limewash': (.8533, .797, .6847), 'plaster': (.5035, .3388, .1721)}  # held, so that a small change of pattern does not shift the wall colours the light was traced with
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     rng = np.random.default_rng(5)
@@ -187,6 +190,8 @@ def main():
     for i, fn in enumerate(KINDS):
         c, sx, sy, hollow, size = fn(S, np.random.default_rng(1200 + i))
         s, c = slice(i * N, (i + 1) * N), np.clip(c, 0, 1)
+        for _ in range(4 if fn.__name__ in MEAN else 0):
+            c = np.clip(c * (np.array(MEAN[fn.__name__]) / c.mean((0, 1))), 0, 1)
         col[s] = c ** (1 / 2.2) * 255 + .5
         lo, hi = np.percentile(hollow, [1, 99])
         for k, a in enumerate((sx * .5 + .5, sy * .5 + .5, (hollow - lo) / (hi - lo + 1e-9) if hi > lo else hollow)):

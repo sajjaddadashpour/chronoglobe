@@ -1,15 +1,15 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/amarna/place.json": "ebadc14b5d0a539cc1c40577edf4a258d21f50e3f16bbede102bd922b8b6850a",
+  "public/places/amarna/place.json": "d3229a93a94741de383c3e9ae870afcf418b50400d3c738c3708fa8b9e14a1d5",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/amarna/model.mjs": "e4df0ad5c66fee0da79b826158bdb2e8c8845cb1722349d7278337d60ab156e3",
+  "tools/places/amarna/model.mjs": "6906e22d9e42db3d41a7963220a7d62d2c49b983458e2260d34f36001dfda1bc",
   "tools/places/amarna/terrain.json": "89400ba2a1378843a8b1422510a5447bd7a4b3c6dd3a474e2c2b5d5577a6c9ab",
-  "public/places/amarna/reliefs.json": "6ef410348b414a0c4ed9ee0a5759302477ae68af05ae6410f8023ec116f2f4d4",
+  "public/places/amarna/reliefs.json": "138efe0933b79f26254fec3e8406e7ca6f36ae2aaf7835df4dd90948e72a13e5",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/amarna/hand.mjs": "9de4d0a60305582d5425e544fcc539d817b655294fa8c0b359fc1106c5ef1441",
-  "tools/places/amarna/plan.json": "2f36759392189f2c74bafab0dd27126b1427c136ac3f4e1d7fe8264cbcd228d7"
+  "tools/places/amarna/plan.json": "67319e2ab5dade28edf673503a339c8a88e7a4913b325f9da4d8dc17ba555fbc"
  },
  "phases": {
   "before": {
@@ -53,12 +53,12 @@
     "west-loggia",
     "yard"
    ],
-   "triangles": 370827,
-   "bytes": 1645004,
-   "shape": "d1c19296b28c393837a8622f8d483a0e96f0a31562661db87e0c4434f6cd308e",
+   "triangles": 388007,
+   "bytes": 1727484,
+   "shape": "6b088f27c65a51300deb43e5820f20bf0ab2ef23230ce08298d90c34d9c4895a",
    "files": {
-    "model-complete.glb": "1a611080d3cfae529e8d852701222b61f86181ba36f168e0422664f9c2922708",
-    "walk-complete.json": "c5b832475bccaa0912f7625fd5a8e57cf1833a898af2df11c6377be5aee8a1fc"
+    "model-complete.glb": "a60e43eb73160ea91f533499dca3e11ad90b37751965eaa2b2c55c788f2aeb94",
+    "walk-complete.json": "60479acf793c2c6d84d2397ef91e3b4f0161a278df72eb8e015c9980733966c1"
    }
   },
   "after": {
