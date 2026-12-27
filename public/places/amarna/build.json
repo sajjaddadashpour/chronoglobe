@@ -1,10 +1,10 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/amarna/place.json": "d3229a93a94741de383c3e9ae870afcf418b50400d3c738c3708fa8b9e14a1d5",
+  "public/places/amarna/place.json": "f2e8ce847cb997b6f184503204774101bc9bde3b7660f6270fee0b8e40f50b01",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/amarna/model.mjs": "6906e22d9e42db3d41a7963220a7d62d2c49b983458e2260d34f36001dfda1bc",
+  "tools/places/amarna/model.mjs": "d5816c7919a17e8ecdd8e894d9d2245a76591172cdac295bc1190b6b5fd498f6",
   "tools/places/amarna/terrain.json": "89400ba2a1378843a8b1422510a5447bd7a4b3c6dd3a474e2c2b5d5577a6c9ab",
   "public/places/amarna/reliefs.json": "138efe0933b79f26254fec3e8406e7ca6f36ae2aaf7835df4dd90948e72a13e5",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
@@ -17,10 +17,10 @@
     "ground"
    ],
    "triangles": 20548,
-   "bytes": 104200,
-   "shape": "7353d48983e1fe51183a1cdf9d28fa11d8756b6a9e25a0325de3418945a6ebb7",
+   "bytes": 104692,
+   "shape": "3d434ff4c9bc24f1f5ee210c5f1646aa00fa4c33b9b466fcfac1f7141a426255",
    "files": {
-    "model-before.glb": "8290143954d60c6d4311c3014f984552723e4813e67ca2a8f0da1438446c6134",
+    "model-before.glb": "84a3cd5a57253f329110ad74d9a3005b76a60f6258820ce123321002a29f5367",
     "walk-before.json": "929edd4d34086cf22d6b3f7e934eb323067f60b15c3b92c85ba8350f0db8d27f"
    }
   },
@@ -53,12 +53,12 @@
     "west-loggia",
     "yard"
    ],
-   "triangles": 388007,
-   "bytes": 1727484,
-   "shape": "6b088f27c65a51300deb43e5820f20bf0ab2ef23230ce08298d90c34d9c4895a",
+   "triangles": 426605,
+   "bytes": 2030780,
+   "shape": "bab9c362ed0fd240f14e5683c610bc7239fee5e58ac4cdb140611c9e3014dffe",
    "files": {
-    "model-complete.glb": "a60e43eb73160ea91f533499dca3e11ad90b37751965eaa2b2c55c788f2aeb94",
-    "walk-complete.json": "60479acf793c2c6d84d2397ef91e3b4f0161a278df72eb8e015c9980733966c1"
+    "model-complete.glb": "0f061e567a471f7b572b630db4ce881020d2b948e52fbf4525d46159f8083ef1",
+    "walk-complete.json": "8032955af46d30aa70e1f21aafad2b20a7858644195834275af7a56de874521d"
    }
   },
   "after": {
@@ -75,10 +75,10 @@
     "west-loggia"
    ],
    "triangles": 90530,
-   "bytes": 417408,
-   "shape": "46df0a208a3d1f4c1905264a659a15d9b9d4768437435d38c9ab6b74d9d868da",
+   "bytes": 417904,
+   "shape": "8cc9afcb9971eb16fbb87a8314271bd5b2fc1a6821128e8726232d1d56a762bd",
    "files": {
-    "model-after.glb": "b86e608eed11e42e58e06e46648be642558f36ecab67b35641b40110f9a22a1c",
+    "model-after.glb": "36a0cc39d656b096b6c106e18c7403cdda0a02233073d9dd48a79c88521d390d",
     "walk-after.json": "1fb3203170801fb618f19fe5f0b68ca2a229ddb69becd592e0f090d31ec4a374"
    }
   }
