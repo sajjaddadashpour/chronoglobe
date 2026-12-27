@@ -3,7 +3,7 @@
     blender -b --python capitals.py -- <bull|man|lion> <step> <out.npz>
 
 Metres; the animals look along plus and minus x, z up from the underside, origin in its middle.
-Sizes follow cap_bull, cap_man and cap_lion in persepolis/sculptures.py. Where curls, collar and feathers lie was read by eye from
+Sizes follow cap_bull and cap_man in persepolis/sculptures.py; the lion has the same height, with its proportions measured from a picture. Where curls, collar and feathers lie was read by eye from
 open photographs of the capitals in Tehran, Kansas City and Paris (listed in the note of the finished model); no photograph is copied into the shape.
 """
 import os
@@ -140,86 +140,109 @@ def man(B):
 
 
 def lion(B):
-    """After a nearly whole lion capital at Persepolis: smooth chest, a raised panel on the flank, forearms along the ground, a saw-toothed mane.
-    The horns were separate pieces and are lost; ours follow the horned lion on the glazed bricks of Susa."""
+    """Proportions and features read by eye and by measuring from a scan picture of a nearly whole lion capital at Persepolis (looked at only).
+    The height is 2.05 m to the top of the mane. The horns were separate pieces and are lost; ours follow the horned lion on the glazed bricks of Susa."""
     G = P(np.abs(B.x), B.y, B.z); M = mirror(G)
-    trunk = box(G, (0, 0, .61), (.98, .44, .63), .26)
-    trunk = join(trunk, egg(G, (1.00, 0, .70), (.50, .50, .67)), .16)
-    side = near(.26 - M.y, .06)
-    edge = .60 + .16 * np.clip((G.z - .55) / .75, -1, 1) ** 2      # the panel's front edge, bowed
-    trunk = trunk - .030 * side * near(G.x - edge, .012) - .012 * side * near(np.abs(G.x - edge + .03) - .016, .014)
-    neck = join(bone(G, (.93, 0, .82), (1.05, 0, 1.55), .50, .38, .88), chain(G, [(.70, 0, 1.18, .16), (.76, 0, 1.45, .17), (.90, 0, 1.70, .17), (1.08, 0, 1.82, .16)], k=.08), .10)
-    d = join(trunk, neck, .12)
-    # the forearm: elbow up at the back, a long muscle, the wrist, a broad paw with four toes
-    arm = tube(M, [(.66, .44, .47, .115), (.80, .455, .41, .150), (1.02, .465, .31, .150), (1.26, .47, .215, .128), (1.48, .47, .175, .125), (1.62, .47, .165, .130)])
-    arm = arm - .012 * near(np.abs((G.z - .41) + .42 * (G.x - .80) - .03) - .012, .025) * near(np.abs(G.x - 1.02) - .24, .08) * near(.50 - M.y, .04)
-    paw = join(egg(M, (1.66, .47, .150), (.20, .185, .155)), box(M, (1.62, .47, .10), (.17, .16, .09), .07), .05)
+    # the block: a flat slab with a bowed front end, and the round chest that comes out of it
+    def slab(half, edge, r=.50):
+        qx, qz = np.abs(G.x) - (edge - r), np.abs(G.z - .500) - (.535 - r)
+        e = (np.maximum(qx, 0) ** 2.6 + np.maximum(qz, 0) ** 2.6 + 1e-9) ** (1 / 2.6) + np.minimum(np.maximum(qx, qz), 0) - r
+        return -join(-e, half - M.y, .018)
+    trunk = np.minimum(slab(.462, 1.050), slab(.447, 1.074))
+    chest = egg(G, (.95, 0, .665), (.465, .452, .525))
+    q = np.arctan2(M.y, G.x - .80)        # three soft folds down the chest
+    chest = chest + .0045 * near(np.abs(G.z - .62) - .24, .16) * sum(np.exp(-((q - w) / .050) ** 2) for w in (.13, .50, .80))
+    neck = join(bone(G, (.93, 0, .92), (.965, 0, 1.49), .45, .375, .93), egg(G, (.97, 0, 1.50), (.385, .365, .385)), .06)
+    d = join(trunk, join(chest, neck, .12), .020)
+    # forearm: elbow near the middle of the block, two long hollows, a broad paw
+    arm = chain(M, [(.375, .41, .238, .205), (.60, .412, .238, .198), (.85, .420, .215, .168), (1.08, .435, .190, .146), (1.26, .450, .180, .138)], .66, k=.05)
+    arm = join(arm, tube(M, [(.215, .450, .10, .062), (.200, .450, .22, .070), (.265, .450, .350, .070), (.42, .445, .385, .055)]), .07)       # the rim of the elbow
+    for x0, z0, x1, z1 in ((.44, .275, 1.12, .195), (.52, .160, 1.16, .120)):
+        s = np.clip((G.x - x0) / (x1 - x0), 0, 1); w = G.z - (z0 + (z1 - z0) * s)
+        arm = arm + .024 * np.exp(-(w / .026) ** 2) * near(np.abs(G.x - (x0 + x1) / 2) - (x1 - x0) / 2, .12) * near(.46 - M.y, .04)
+    paw = join(egg(M, (1.27, .430, .160), (.215, .205, .150)), egg(M, (1.13, .530, .050), (.080, .045, .048)), .03)
     toes = None
-    for y, x, r in ((.330, 1.80, .064), (.425, 1.84, .068), (.522, 1.83, .067), (.612, 1.76, .060)):
-        q = chain(M, [(x - .16, .47 + (y - .47) * .8, .225, r * .80), (x - .02, y, .215, r), (x + .055, y, .150, r * 1.04), (x + .065, y, .085, r * .95)], k=.025)
-        q = join(q, chain(M, [(x + .08, y, .088, .036), (x + .125, y, .055, .027), (x + .135, y, .022, .015)], k=.012), .006)
-        toes = q if toes is None else np.minimum(toes, q)
-    arm = join(join(arm, paw, .06), toes, .018)
-    d = join(d, arm, .022)
-    # head, looking level
-    H = moved(M, (1.20, 0, 1.60), pitch=-5)
-    head = join(egg(H, (0, 0, .02), (.35, .335, .34)), box(H, (.27, 0, .005), (.20, .205, .145), .10), .10)
-    head = join(head, bone(H, (.06, 0, .20), (.40, 0, .125), .135, .105), .06)
-    head = join(head, egg(H, (.16, .245, -.025), (.14, .115, .105)), .05)
-    jaw = moved(H, (.12, 0, -.20), pitch=-14)
-    low = join(box(jaw, (.16, 0, -.050), (.20, .165, .056), .05), egg(jaw, (.31, 0, -.060), (.095, .135, .070)), .03)
-    head = join(head, low, .06)
-    gape = np.maximum(egg(H, (.44, 0, -.185), (.33, .60, .076)), .15 - H.x)
-    head = cut(head, gape, .018)
-    lips = join(low, egg(H, (.13, .20, -.20), (.07, .06, .13)), .03)       # the corner of the mouth
-    head = join(head, lips, .012)
-    head = cut(head, box(H, (.33, 0, -.185), (.16, .125, .080), .03), .01)
-    head = join(head, box(H, (.20, 0, -.19), (.16, .095, .12), .04), .02)       # the tongue's root fills the throat
-    # whisker pads with five heavy folds that run back and down to the corner of the mouth
-    pad = egg(moved(H, (.345, .118, -.045), yaw=16, pitch=8), (0, 0, 0), (.185, .118, .108))
-    w = (H.z + .070) - .55 * np.clip(.50 - H.x, 0, .4) ** 1.35 * 1.4 + .10 * (M.y - .10)
-    pad = pad - .017 * np.abs(np.cos(np.pi * w / .043)) ** .7 * near(H.z - .05, .03)
-    head = join(head, pad, .012)
-    # nose
-    nose = join(box(H, (.470, 0, .080), (.062, .100, .052), .042), egg(H, (.465, .070, .066), (.060, .050, .046)), .02)
-    nose = cut(nose, egg(moved(H, (.527, .060, .066), yaw=-25), (0, 0, 0), (.028, .024, .019)), .008)
-    head = join(head, nose, .014)
-    fold = H.x + 1.6 * np.clip(M.y, 0, .2) ** 1.4 + .35 * np.clip(.14 - H.z, 0, 1)        # wrinkles over the nose, falling to the pads
-    head = head - .015 * np.abs(np.cos(np.pi * (fold - .245) / .060)) ** .8 * near(np.abs(fold - .335) - .080, .02) * near(.03 - H.z, .03) * near(M.y - .17, .04)
-    # eyes: big, round, under heavy brows
-    E = moved(H, (.262, .185, .115), yaw=30)
-    head = cut(head, egg(E, (.03, 0, 0), (.055, .100, .072)), .02)
-    head = join(head, egg(E, (-.005, 0, 0), (.060, .080, .060)), .003)
-    ring = np.abs(np.hypot(E.y / 1.30, E.z) - .071) - .011
-    head = join(head, np.maximum(ring, np.abs(E.x - .010) - .030), .012)
-    head = join(head, chain(H, [(.315, .050, .195, .036), (.310, .10, .222, .042), (.285, .165, .232, .044), (.235, .235, .214, .040), (.17, .290, .170, .030), (.11, .320, .115, .018)], k=.05), .045)
-    head = head - .008 * near(np.abs(np.hypot((H.x - .24) / 1.4, H.z - .115) - .125) - .008, .012) * near(H.z - .07, .02) * near(.15 - M.y, .03)       # a fold below the eye
-    # teeth: a row above and one below, with four long ones
-    a = np.where(M.y > H.x - .30, H.x, M.y)
-    rim2 = np.abs(np.maximum(H.x - .435, M.y - .135)) - .017
-    gum = .008 * np.abs(np.sin(np.pi * a / .034))
-    top = np.maximum(np.maximum(rim2, np.abs(H.z + .118) - .030), .17 - H.x) + .012 - gum
-    J = jaw; b = np.where(M.y > J.x - .20, J.x, M.y)
-    bot = np.maximum(np.maximum(np.abs(np.maximum(J.x - .325, M.y - .125)) - .016, np.abs(J.z - .012) - .028), .05 - J.x) + .012 - .008 * np.abs(np.sin(np.pi * b / .034))
-    fang = np.minimum(chain(H, [(.420, .122, -.115, .031), (.426, .124, -.160, .024), (.424, .122, -.200, .009)], k=.01), chain(J, [(.300, .108, .005, .027), (.306, .108, .045, .019), (.305, .107, .078, .008)], k=.01))
-    tongue = egg(J, (.18, 0, .014), (.155, .085, .026))
-    head = np.minimum(np.minimum(np.minimum(head, top), np.minimum(bot, fang)), tongue)
-    # the mane's front edge: a long pointed flap round the cheek; the ear stands behind it
-    flap = tube(M, [(1.21, .235, 1.93, .040), (1.20, .325, 1.83, .046), (1.185, .372, 1.66, .050), (1.19, .372, 1.48, .050), (1.215, .345, 1.32, .040), (1.255, .300, 1.21, .012)])
-    flap = flap - .006 * near(np.abs(G.x - 1.23) - .006, .01)
-    e = moved(M, (1.075, .365, 1.74), yaw=62)
-    ear = cut(egg(e, (0, 0, 0), (.058, .088, .112)), egg(e, (.055, .005, -.005), (.045, .056, .076)), .012)
-    d = join(join(d, head, .05), flap, .035)
-    d = join(d, ear, .02)
-    # the comb: upright locks from the brow down to the back
-    pts = [(1.37, 1.905), (1.30, 1.965), (1.14, 2.02), (.96, 1.965), (.80, 1.82), (.67, 1.62), (.585, 1.42), (.56, 1.27)]
-    t_, off = along(G.x, G.z, pts, n=60, soft=.03)
-    tooth = np.abs(np.sin(np.pi * t_ * 26)) ** .7
-    comb = np.maximum(np.maximum(np.abs(off) - .062, np.abs(G.y) - .052), np.abs(t_ - .5) - .492) - .014 * tooth + .008
-    d = join(d, comb, .012)
-    horn = tube(M, [(1.30, .150, 1.84, .082), (1.305, .165, 1.95, .078), (1.27, .185, 2.06, .072), (1.17, .205, 2.145, .064), (1.04, .22, 2.165, .055), (.92, .235, 2.115, .045), (.855, .245, 2.03, .034), (.875, .25, 1.955, .024), (.935, .25, 1.955, .014)], k=.012, n=34)
-    s_ = np.arctan2(G.z - 1.96, G.x - 1.08)
-    d = join(d, horn - .006 * np.abs(np.cos(s_ * 17)) * near(1.93 - G.z, .03), .02)
+    for y, x, r in ((.205, 1.330, .064), (.335, 1.440, .073), (.482, 1.465, .076), (.615, 1.365, .067)):
+        ym = .430 + (y - .430) * .70
+        q = chain(M, [(x - .22, ym, .205, r * .95), (x - .10, y, .236, r * 1.05), (x - .030, y, .190, r * 1.08), (x + .000, y, .118, r * 1.03), (x - .012, y, .060, r * .84)], k=.035)
+        line = (G.z - .118) + .22 * (G.x - x - .06) + 2.2 * (M.y - y) ** 2       # where the claw comes out of the toe
+        front = near(x - .005 - G.x, .05)
+        q = q + front * (.0020 * near(line, .006) - .0045 * near(np.abs(line - .004) - .003, .006))
+        q = q - .008 * front * near(line + .015, .02) * np.exp(-((M.y - y) / .011) ** 2)       # the claw's keel
+        toes = q if toes is None else join(toes, q, .006)
+    toes = join(toes, chain(M, [(1.10, .235, .19, .045), (1.17, .175, .185, .044), (1.195, .160, .115, .040), (1.195, .160, .070, .026)], k=.02), .006)       # the small inner toe
+    arm = join(join(arm, paw, .08), toes, .016)
+    d = join(d, arm, .012)
+    # ---- the head
+    head = egg(G, (1.275, 0, 1.52), (.315, .305, .372))
+    head = join(head, egg(M, (1.23, .20, 1.30), (.185, .170, .285)), .08)                      # cheek and jaw muscle
+    head = join(head, box(G, (1.585, 0, 1.285), (.150, .150, .112), .085), .09)                 # muzzle
+    head = join(head, bone(G, (1.42, 0, 1.60), (1.69, 0, 1.345), .165, .080, .74), .035)       # bridge of the nose
+    low = join(box(G, (1.300, 0, 1.000), (.170, .165, .070), .065), egg(G, (1.420, 0, .985), (.118, .155, .098)), .04)
+    low = join(low, egg(M, (1.23, .185, 1.05), (.11, .085, .12)), .06)
+    head = join(head, low, .05)
+    head = join(head, egg(M, (1.47, .165, 1.225), (.10, .062, .050)), .03)
+    # the open mouth: high and round at its corner
+    def slot(x0, z, h, r):
+        qx, qz = x0 + r - G.x, np.abs(G.z - z) - (h - r)
+        return np.hypot(np.maximum(qx, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qx, qz), 0) - r
+    mz = 1.122 + .10 * np.clip(1.46 - G.x, 0, .2) - .02 * np.clip(G.x - 1.50, 0, .3)
+    gape = slot(1.282, mz, .068, .064)
+    c = np.where(M.y > G.x - 1.44, G.x, M.y); gum = np.abs(np.sin(np.pi * c / .0235)) ** .8
+    teeth = np.where(G.z > mz, .016, .010 * near(M.y - .185, .01)) * gum * near(1.315 - G.x, .02)       # small even teeth along both rims; the long ones are broken off on the scan and not guessed
+    side = near(.13 - M.y, .04) * near(G.x - 1.50, .08)
+    head = head - side * (.017 * near(np.abs(gape - .017) - .011, .012) + .010 * near(np.abs(gape - .054) - .010, .016))       # a double lip
+    head = -join(-head, gape + teeth, .006)
+    head = cut(head, box(G, (1.52, 0, 1.115), (.155, .125, .078), .04), .012)
+    head = join(head, join(egg(G, (1.35, 0, 1.048), (.130, .105, .058)), egg(G, (1.33, 0, 1.12), (.070, .16, .11)), .04), .02)       # tongue and throat
+    # heavy whisker folds, fanning back from beside the nose
+    pad = egg(M, (1.605, .085, 1.245), (.115, .080, .075))
+    folds = None
+    for s, m, e in (((1.705, .105, 1.243, .026), (1.635, .160, 1.302, .036), (1.560, .178, 1.332, .036)),
+                    ((1.690, .118, 1.215, .024), (1.600, .180, 1.262, .035), (1.512, .196, 1.290, .037)),
+                    ((1.668, .122, 1.192, .022), (1.575, .185, 1.222, .033), (1.480, .206, 1.243, .037)),
+                    ((1.640, .120, 1.176, .018), (1.550, .180, 1.186, .027), (1.468, .204, 1.197, .032))):
+        q = tube(M, [s, m, e], k=.01, n=9); folds = q if folds is None else join(folds, q, .003)
+    head = join(head, join(pad, folds, .006), .008)
+    head = join(head, tube(M, [(1.728, .0, 1.205, .026), (1.715, .055, 1.200, .028), (1.690, .10, 1.198, .024)], n=8), .010)       # the lip under the nose
+    # nose: a broad leather with a sharp upper edge and a slit nostril
+    nose = join(box(G, (1.700, 0, 1.312), (.078, .128, .064), .058), egg(M, (1.690, .088, 1.300), (.074, .056, .056)), .02)
+    nose = nose - .010 * near(np.abs(G.z - 1.364 + .20 * M.y) - .007, .008)
+    nose = cut(nose, tube(M, [(1.768, .084, 1.281, .010), (1.750, .110, 1.281, .0145), (1.716, .137, 1.293, .006)], n=8), .006)
+    head = join(head, nose, .012)
+    for pts in ([(1.742, .0, 1.398, .014), (1.708, .064, 1.394, .018), (1.644, .111, 1.395, .020), (1.584, .140, 1.408, .020), (1.550, .156, 1.450, .015)],
+                [(1.696, .0, 1.457, .013), (1.672, .052, 1.453, .018), (1.624, .096, 1.445, .020), (1.572, .120, 1.458, .012)]):
+        head = join(head, tube(M, pts, n=14), .010)       # wrinkles
+    head = join(head, egg(M, (1.562, .092, 1.602), (.044, .040, .068)), .030)                  # the knot of the brow
+    # eye: an almond, its inner corner drawn down, the upper lid running on behind
+    E = moved(M, (1.470, .222, 1.476), yaw=48)
+    head = join(head, egg(E, (-.050, .01, 0), (.075, .135, .090)), .03)
+    head = cut(head, egg(E, (.050, .004, -.004), (.066, .092, .062)), .006)
+    head = join(head, egg(E, (-.008, -.004, -.004), (.050, .075, .056)), .003)
+    head = join(head, tube(E, [(.014, -.088, -.062, .008), (.030, -.078, .004, .009), (.040, -.030, .054, .011), (.034, .030, .050, .012), (.014, .085, .036, .011), (-.018, .140, .034, .007)], n=24), .004)
+    head = join(head, tube(E, [(.014, -.088, -.062, .008), (.022, -.045, -.070, .008), (.024, .012, -.064, .009), (.012, .068, -.030, .009), (-.014, .122, .012, .007)], n=20), .004)
+    head = join(head, tube(M, [(1.555, .120, 1.565, .022), (1.500, .185, 1.585, .030), (1.420, .240, 1.580, .030), (1.335, .272, 1.560, .020)], n=14), .055)       # soft brow
+    head = join(head, egg(moved(M, (1.385, .240, 1.392), yaw=-28), (0, 0, 0), (.118, .068, .056)), .010)       # two swellings below the eye
+    head = join(head, egg(moved(M, (1.390, .222, 1.300), yaw=-28), (0, 0, 0), (.125, .068, .044)), .010)
+    d = join(d, head, .035)
+    # the ruff: a sickle from below the horn, behind the cheek, round to the throat
+    ruff = tube(M, [(1.285, .290, 1.735, .018), (1.215, .338, 1.620, .036), (1.160, .362, 1.450, .046), (1.130, .356, 1.270, .056), (1.145, .318, 1.110, .062), (1.215, .235, 1.000, .058), (1.330, .100, .948, .036)], k=.03, n=30)
+    d = join(d, ruff, .010)
+    e = moved(M, (1.110, .400, 1.605), yaw=142, pitch=8)
+    ear = cut(egg(e, (0, 0, 0), (.098, .088, .108)), egg(e, (.078, 0, .004), (.078, .066, .086)), .008)
+    d = join(d, ear, .012)
+    d = join(d, chain(G, [(1.44, 0, 1.74, .115), (1.22, 0, 1.795, .125), (.98, 0, 1.78, .115)], k=.03), .04)      # the head closes up under the comb
+    # the comb: tall locks side by side, standing out from the brow over the head and down the nape
+    pts = [(1.572, 1.752), (1.505, 1.850), (1.405, 1.930), (1.25, 1.972), (1.08, 1.972), (.93, 1.932), (.80, 1.852), (.69, 1.735), (.612, 1.58), (.565, 1.42), (.525, 1.25), (.495, 1.06), (.480, .94)]
+    t_, off = along(G.x, G.z, pts, n=70, soft=.02)
+    lock = (np.sin(np.pi * t_ * 26) ** 2 + .004) ** .3
+    comb = -join(-(np.abs(off) - (.056 + .024 * lock)), -(np.abs(G.y) - (.029 + .021 * lock)), .022)
+    d = join(d, np.maximum(comb, np.abs(t_ - .5) - .499), .008)
+    # horn: the seat is there on the stone, the horn itself is ours
+    d = join(d, tube(M, [(1.375, .185, 1.70, .100), (1.392, .210, 1.79, .094), (1.400, .222, 1.845, .112)], n=8), .03)
+    horn = tube(M, [(1.400, .222, 1.84, .089), (1.405, .235, 1.96, .086), (1.355, .250, 2.085, .079), (1.245, .265, 2.170, .070), (1.11, .280, 2.180, .060), (.995, .290, 2.115, .048), (.940, .297, 2.02, .036), (.960, .300, 1.945, .025), (1.015, .300, 1.935, .014)], k=.012, n=34)
+    s_ = np.arctan2(G.z - 1.98, G.x - 1.18)
+    d = join(d, horn - .006 * np.abs(np.cos(s_ * 17)) * near(1.90 - G.z, .03), .010)
     return np.maximum(d, -G.z)
 
 

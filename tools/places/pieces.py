@@ -142,7 +142,7 @@ def copied(folder, raw, piece, meshes):
         turn = lambda q: np.stack([q[:, 0], -q[:, 2], q[:, 1]], 1).astype(np.float32)
         A, B = turn(at[k // 2::k, k // 2::k][ys, xs]), turn(nn[k // 2::k, k // 2::k][ys, xs])
         sky, ok = np.zeros((LIGHT, LIGHT), np.float32), np.zeros((LIGHT, LIGHT), bool)
-        sky[ys, xs], ok[ys, xs] = occlusion(turn(p), f, A, B / np.maximum(np.linalg.norm(B, axis=1, keepdims=True), 1e-6), .8), True
+        sky[ys, xs], ok[ys, xs] = occlusion(turn(p), f, A, B / np.maximum(np.linalg.norm(B, axis=1, keepdims=True), 1e-6), .8, floor=False), True  # no floor: a capital stands on a column and is seen from below
         px = piece['pixels']
         layers = np.asarray(form.resize((px, px), Image.LANCZOS))
         sky = np.asarray(Image.fromarray(np.round(fill(sky, ok) * 255).astype(np.uint8)).resize((px, px), Image.BICUBIC))
