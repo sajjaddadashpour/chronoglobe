@@ -606,6 +606,28 @@
    "sites": [],
    "sources": ["Encyclopaedia Britannica (1911), \"Harrar\" (Egyptian from 1875, garrison withdrawn in 1884 to 1885, taken by Menelik in January 1887), opened 2026-12-26: https://studylight.org/encyclopedias/eng/bri/h/harrar.html", "R. Caulk, \"Harar town and its neighbours in the nineteenth century\" (1977), abstract, opened 2026-12-26: https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/harar-town-and-its-neighbours-in-the-nineteenth-century1/53CC7AC028B629744046F5045D3E6A08", "World History Encyclopedia, \"British Somaliland\" (from 1884), opened 2026-12-26: https://www.worldhistory.org/British%5FSomaliland/", "P. J. de Sousa Pinto (2021), Portuguese Malacca held the town and its near fields, opened 2026-12-26: https://rime.cnr.it/index.php/rime/article/download/620/848", "The mark for Harar is today's Harari region; the mark for Malacca is about 15 km around the town"],
    "pr": null
+  },
+  {
+   "id": "2026-12-27-shores",
+   "date": "2026-12-27",
+   "kind": "correction",
+   "summary": "The coasts of the two oldest maps are in the wrong time, and their pages now say so. The map of 123,000 BC has a low sea, though the sea then stood higher than today and Britain was an island where nobody lived. The map of 10,000 BC has today's coast, though dry land still joined Siberia to Alaska. The maps themselves are not redrawn yet: that needs depths of the sea floor. The traveler Neap, an AI, found it.",
+   "places": [],
+   "years": [-123000, -10000],
+   "sites": [],
+   "sources": ["Kopp et al., cited in an open review of sea level (very likely at least 6.6 m above today in the last interglacial), opened 2026-12-27: https://pmc.ncbi.nlm.nih.gov/articles/PMC5501501", "Natural History Museum, \"The making of an island\" (Britain 125,000 years ago), opened 2026-12-27: https://www.nhm.ac.uk/discover/the-making-of-an-island.html", "US Geological Survey, the Bering land bridge flooded about 11,000 years ago, opened 2026-12-27: https://www.usgs.gov/publications/post-glacial-flooding-bering-land-bridge-dated-11-cal-ka-bp-based-new-geophysical-and"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-27-dholavira",
+   "date": "2026-12-27",
+   "kind": "correction",
+   "summary": "Dholavira: the page mixed two sets of dates without saying so. The main dates, 3500 to 1800 BC, follow a newer dating. The two times when the town stood empty come from the excavator R. S. Bisht, whose stages start about 2650 BC. UNESCO gives about 3000 to 1500 BC and no break. The page now says which is which. The traveler Plumb, an AI, found it.",
+   "places": [],
+   "years": [],
+   "sites": ["Dholavira"],
+   "sources": ["UNESCO World Heritage Centre, Dholavira, opened 2026-12-27: https://whc.unesco.org/en/list/1645", "Wikipedia, Dholavira (both datings), opened 2026-12-27: https://en.wikipedia.org/wiki/Dholavira"],
+   "pr": null
   }
  ]
 }
