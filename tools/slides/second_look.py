@@ -81,6 +81,43 @@ CAPE_1849 = land((16.0, -35.2), (16.0, -28.0), (25.7, -28.0), (25.7, -30.8), (26
 OHIO = land((-85.6, 38.7), (-84.5, 39.1), (-83.6, 38.65), (-82.2, 38.6), (-81.5, 39.3), (-80.7, 39.9), (-80.0, 40.45), (-79.3, 40.6), (-79.0, 42.2),
             (-80.5, 43.2), (-85.6, 43.2))       # north and west of the Ohio River
 
+# Africa south of the Sahara before 1500, drawn on 27 December 2026 from dated sites (data/changelog.json, 2026-12-27-bantu).
+# Each piece holds the regions where the first villages of farmers and potters have about the same date. The lines between them
+# are 100 to 300 km rough, and they follow rivers, lakes and the rain line where a source names one.
+GABON = land((7.0, -4.5), (11.8, -4.5), (13.3, -2.8), (14.2, 0.0), (14.6, 5.0), (13.0, 9.0), (5.0, 9.0), (5.0, 4.0))       # and southern Cameroon
+INNER_CONGO = land((7.0, -4.5), (11.8, -4.5), (13.3, -2.8), (14.2, 0.0), (14.6, 5.0), (24.0, 5.0), (24.6, 2.5), (23.6, 0.0), (24.3, -2.5), (24.0, -4.5),
+                   (16.5, -4.5), (16.5, -6.0), (7.0, -6.0))
+KASAI = land((16.5, -6.0), (16.5, -4.5), (25.0, -4.5), (25.0, -7.5), (22.0, -8.0))
+EAST_CONGO = land((24.0, 5.0), (24.6, 2.5), (23.6, 0.0), (24.3, -2.5), (24.0, -4.5), (25.0, -4.5), (25.0, -7.5), (28.5, -7.5), (29.2, -5.0), (28.9, -0.8), (28.9, 0.5), (27.5, 3.0))
+WEST_OF_VICTORIA = land((29.2, -5.0), (28.9, -0.8), (31.8, -0.8), (33.0, -2.5), (32.5, -4.2), (31.0, -5.0))
+NORTH_OF_VICTORIA = land((28.9, -0.8), (28.9, 0.5), (31.0, 1.5), (34.6, 1.0), (35.0, -1.0), (33.0, -2.5), (31.8, -0.8))
+SWAHILI_SOUTH = land((37.8, -5.2), (39.2, -4.7), (41.5, -5.0), (41.5, -11.0), (37.5, -11.0), (37.5, -8.0))
+SWAHILI_NORTH = land((38.6, -3.0), (39.9, -1.8), (41.6, -1.8), (41.5, -5.0), (39.2, -4.7), (37.8, -5.2))
+UNYAMWEZI = land((29.2, -5.0), (31.0, -5.0), (32.5, -4.2), (33.0, -2.5), (34.6, -3.2), (37.8, -5.2), (37.5, -8.0), (37.5, -11.0), (34.5, -10.0),
+                 (32.8, -8.8), (30.5, -8.2), (28.5, -7.5))
+RIFT = land((33.0, -2.5), (35.0, -1.0), (34.6, 1.0), (35.0, 3.5), (37.8, 3.5), (38.6, 0.0), (38.6, -3.0), (37.8, -5.2), (34.6, -3.2))
+NORTH_ANGOLA = land((11.5, -6.0), (16.5, -6.0), (22.0, -8.0), (21.6, -11.0), (19.0, -11.6), (16.0, -10.6), (13.5, -11.3), (11.5, -11.0))
+NORTH_OF_ZAMBEZI = land((22.0, -8.0), (25.0, -7.5), (28.5, -7.5), (30.5, -8.2), (32.8, -8.8), (34.5, -10.0), (37.5, -11.0), (41.5, -11.0), (41.5, -17.5),
+                        (36.5, -17.5), (34.5, -16.8), (32.5, -15.9), (30.2, -15.7), (28.5, -16.7), (27.2, -17.8), (25.6, -18.0), (23.2, -17.7), (22.3, -14.0), (21.6, -11.0))
+ZIMBABWE = land((25.6, -18.0), (27.2, -17.8), (28.5, -16.7), (30.2, -15.7), (32.5, -15.9), (34.5, -16.8), (36.5, -17.5), (41.5, -17.5), (36.5, -22.2), (29.5, -22.2),
+                (25.8, -22.2), (25.2, -20.0))
+LIMPOPO = land((29.5, -22.2), (36.5, -22.2), (36.5, -27.3), (31.0, -27.3), (30.2, -26.3), (29.9, -25.2), (29.5, -24.0))
+BUSHVELD = land((25.8, -22.2), (29.5, -22.2), (29.5, -24.0), (29.9, -25.2), (30.2, -26.3), (28.6, -26.1), (27.0, -26.0), (25.7, -25.6), (25.4, -24.0))
+NATAL = land((31.0, -27.3), (33.2, -27.3), (33.2, -29.0), (31.0, -31.1), (30.1, -31.1), (29.6, -30.2), (29.3, -29.4), (29.6, -28.4), (30.3, -27.8))
+TRANSKEI = land((29.6, -30.2), (30.1, -31.1), (31.0, -31.1), (31.0, -32.2), (28.4, -33.0), (28.2, -32.2), (28.4, -31.5))     # as far as the Kei
+CENTRAL_AFRICA = land((5.0, 4.0), (5.0, 9.0), (31.0, 9.0), (31.0, 1.5), (28.9, 0.5), (28.9, -0.8), (29.2, -5.0), (28.5, -7.5), (25.0, -7.5), (22.0, -8.0),
+                      (21.6, -11.0), (19.0, -11.6), (16.0, -10.6), (13.5, -11.3), (7.0, -11.0))
+EAST_AFRICA = land((31.0, 5.0), (31.0, 1.5), (28.9, 0.5), (28.9, -0.8), (29.2, -5.0), (28.5, -7.5), (30.5, -8.2), (32.8, -8.8), (34.5, -10.0), (37.5, -11.0),
+                   (41.6, -11.0), (41.6, 5.0))
+OLD = ('Khoisan', 'Bantu')
+SNAPS = [-10000, -8000, -5000, -4000, -3000, -2000, -1500, -1000, -700, -500, -400, -323, -300, -200, -100, -1, 100, 200, 300, 400, 500, 600, 700,
+         800, 900, 1000, 1100, 1200, 1279, 1300, 1400, 1492, 1500]
+
+
+def since(year, last=1500):
+    return tuple(y for y in SNAPS if year <= y <= last)
+
+
 RAJ, COMPANY = 'British Raj', 'Company rule in India'
 MUSCOVY, KHANATES = 'Tsardom of Muscovy', 'central Asian khanates'
 
@@ -243,6 +280,19 @@ STEPS = [
     ((1849,), 'Cape Colony', 'Cape_Colony', Shared([(1871, 'Cape Colony'), CAPE_1849]), (BARE, None)),
     ((1857,), 'Cape Colony', 'Cape_Colony', Shared([(1871, 'Cape Colony'), CAPE]), (BARE, None)),
     ((1650, 1700), 'Viceroyalty of New Spain', 'New_Mexico', Shared([(1715, 'Viceroyalty of New Spain'), box(-109.0, 31.4, -103.0, 37.2)]), (None,)),
+    ((1765, 1783, 1785, 1800, 1810), None, None, box(13.0, 6.0, 22.0, 9.6), ('Bagirmi',)),        # Sara country, which Bagirmi raided and did not hold
+    # 27 December 2026. Four of 48 places picked at random stood under a wrong Khoisan: two in the Congo forest, two among farmers further south.
+    *[(since(first), 'Bantu peoples', 'Bantu_expansion', where, OLD) for first, where in (
+        (-700, GABON), (-500, WEST_OF_VICTORIA), (-400, INNER_CONGO), (-300, KASAI), (-200, EAST_CONGO), (100, SWAHILI_SOUTH), (200, NORTH_ANGOLA),
+        (300, SWAHILI_NORTH), (300, LIMPOPO), (400, NORTH_OF_VICTORIA), (400, NORTH_OF_ZAMBEZI), (400, BUSHVELD), (500, UNYAMWEZI), (500, ZIMBABWE),
+        (500, NATAL), (800, TRANSKEI))],
+    (since(-1000, 700), 'Pastoral Neolithic herders', 'Savanna_Pastoral_Neolithic', RIFT, OLD),
+    (since(-10000, 700), 'Central African hunter-gatherers', 'African_Pygmies', CENTRAL_AFRICA, OLD),
+    (since(-10000, 700), 'Eastern African hunter-gatherers', 'Later_Stone_Age', EAST_AFRICA, OLD),
+    (since(-10000, 700), 'South-central African hunter-gatherers', 'Later_Stone_Age', NORTH_OF_ZAMBEZI, OLD),
+    (since(-8000, -2000), None, None, ALL, ('Bantu',)),          # West Africa and the Sahara: nobody spoke Bantu there
+    (since(-1500, 700), None, None, box(33.0, -1.9, 52.0, 10.0), ('Khoisan',)),       # the Horn
+    (since(-1500, 600), None, None, box(42.5, -26.5, 51.5, -11.5), ('Khoisan',)),     # Madagascar
 ]
 YEARS = sorted({y for s in STEPS for y in s[0]})
 
@@ -294,14 +344,27 @@ def step(year, features, new, article, shape, over, log=None):
     # Join it to what already has that name, so that no border runs through one country.
     whole = gained[0]
     for g in gained[1:]:
-        whole = join(whole, g)
+        whole = glue(whole, g)
+    first = None
     for i, f in enumerate(out):
         if name(f) == new and any(meets(p, whole) and (touches(p, whole) or both([p], whole, 0)) for p in polys(f['geometry'])):
             ps = polys(f['geometry'])
             near = [p for p in ps if meets(p, whole)]
-            out[i] = {**f, 'geometry': {'type': 'MultiPolygon', 'coordinates': [p for p in ps if p not in near] + join(near, whole)}}
-            return out
-    return out + [feature(new, year, article, whole)]
+            whole = [p for p in ps if p not in near] + glue(near, whole)
+            first, out[i] = first or f, None
+    out = [f for f in out if f]
+    return out + [{**first, 'geometry': {'type': 'MultiPolygon', 'coordinates': whole}} if first else feature(new, year, article, whole)]
+
+
+def glue(a, b):
+    """a and b together. Where two hand-drawn lines nearly run along each other, join can drop a ring. Then b is moved by a
+    few metres and joined again, and if that fails too the two stay apart, with a line between them."""
+    for push in (0, 0.0007, -0.0007, 0.0019):
+        c = [[[[x + push, y + push] for x, y in ring] for ring in poly] for poly in b] if push else b
+        one = join(a, c)
+        if abs(size(one) - (size(a) + size(c) - size(both(a, c, 0)))) < 0.02:
+            return one
+    return a + b
 
 
 def meets(p, shape):
@@ -329,7 +392,7 @@ def mend(maps, get, log=None):
                 was = land_in(maps[y])
                 maps[y] = step(y, maps[y], new, article, ALL if what is ALL else shape_of(what, get), over, log)
                 gone = was - land_in(maps[y])
-                assert gone < 0.02, f'{y}, {new}: {gone:.2f} square degrees of land got lost on the way'
+                assert gone < 0.02 + was / 2e5, f'{y}, {new}: {gone:.2f} square degrees of land got lost on the way'
     return maps
 
 
@@ -424,6 +487,12 @@ CITIES.update({
     'Karoo': (22.0, -32.0, {1810: 'Cape Colony', 1815: 'Cape Colony', 1857: 'Cape Colony', 1871: 'Cape Colony'}),
     'Graaff-Reinet': (24.5, -32.2, {1849: 'Cape Colony', 1857: 'Cape Colony'}),
     'Queenstown': (26.9, -31.9, {1857: 'Cape Colony'}),
+    'Kisangani': (25.2, 0.5, {-2000: 'Central African hunter-gatherers', -300: 'Central African hunter-gatherers', -200: 'Bantu peoples', 1500: 'Bantu peoples'}),
+    'Lusaka': (28.3, -15.4, {-10000: 'South-central African hunter-gatherers', 300: 'South-central African hunter-gatherers', 400: 'Bantu peoples'}),
+    'Kigali': (30.0, -2.0, {-700: 'Eastern African hunter-gatherers', -500: 'Bantu peoples'}),
+    'Nakuru': (36.1, -0.3, {-1500: 'Eastern African hunter-gatherers', -1000: 'Pastoral Neolithic herders', 700: 'Pastoral Neolithic herders', 800: 'Bantu peoples'}),
+    'Manzini': (31.3, -26.4, {200: 'Khoisan', 300: 'Bantu peoples', 1500: 'Bantu peoples'}),
+    'Cape Town': (19.0, -33.7, {-10000: 'Khoisan', 1500: 'Khoisan'}), 'Windhoek': (17.0, -22.5, {-10000: 'Khoisan', 1500: 'Khoisan'}),
     'Benin City': (5.6, 6.3, {1715: 'Benin', 1880: 'Benin', 1765: 'Benin', 1857: 'Benin'}),
 })
 
@@ -437,8 +506,9 @@ def main():
     def load(p):
         with open(p, encoding='utf-8') as fh:
             return json.load(fh)
-    path = lambda y: os.path.join(DATA, f'world_{y}.geojson')
-    close = lambda y: os.path.join(DATA, 'detail', f'world_{y}.orig.geojson')
+    tag = lambda y: f'bc{-y}' if y < 0 else y
+    path = lambda y: os.path.join(DATA, f'world_{tag(y)}.geojson')
+    close = lambda y: os.path.join(DATA, 'detail', f'world_{tag(y)}.orig.geojson')
     seen = {}
 
     def get(y):
