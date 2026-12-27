@@ -25,7 +25,8 @@ const plan = JSON.parse(readFileSync(new URL('./plan.json', import.meta.url)));
 const F = .6, C = 3.7, ROOF = 4.05, EDGE = 4.55, HALL = 5.8, HALLTOP = 6.15, UP = 6.55; // z in metres above the ground outside
 const WIDE = { '3-8 middle': 1.7, '8-16': 1.6, '1-2': 1.2, '2-3': 1.1, '1-steps': 1.2 };
 const PIC = JSON.parse(readFileSync(new URL('../../../public/places/amarna/reliefs.json', import.meta.url))).panels;
-const YELLOW = ['3-8 middle', '8-16', '1-2'];
+const YELLOW = ['3-8 middle', '8-16', '1-2', '1-steps'];
+const WRITTEN = { '1-steps': 3, '3-8 middle': 2, '8-16': 2 }; // stone frames with the vizier's name: lines of writing on each post (signs.py)
 
 // A round bar. Geo.bar() draws it inside out, and other places' shapes hang on that, so it is turned here.
 const rod = (g, ...a) => { let v = g.n.length, i = g.i.length; g.bar(...a); for (; v < g.n.length; v++) g.n[v] *= -1; for (; i < g.i.length; i += 3) [g.i[i + 1], g.i[i + 2]] = [g.i[i + 2], g.i[i + 1]]; return g; };
@@ -68,7 +69,7 @@ export function build(S) {
   land(S, g, mid);
 
   if (S.phase === 'before') return;
-  if (S.phase === 'after') { ruin(S, doors, porch, stair, box, carve); return byHand(S, mass, .07); }
+  if (S.phase === 'after') { ruin(S, doors.filter(d => d[0] !== '15-12'), porch, stair, box, carve); return byHand(S, mass, .07); }
 
   // ---------- windows ----------
   const north = [-3.6, .2, 4], west = [-2.9, 0, 2.9], hi = [HALL - .95, HALL - .2];
@@ -76,14 +77,14 @@ export function build(S) {
   const hallWin = [...[-3, 0, 3].map(x => [x - .7, x + .7, ho[2], hall[2], ...hi]), ...[-2.4, 0, 2.4].map(y => [hall[1], ho[1], y - .7, y + .7, ...hi])];
 
   // ---------- walls: one block, with the rooms cut out ----------
-  const rooms = Object.entries(R).filter(([k]) => !['1', '8', '11'].includes(k)).map(([, r]) => [...r, F, C]);
+  const rooms = Object.entries(R).filter(([k]) => !['1', '8', '11', '12'].includes(k)).map(([, r]) => [...r, F, C]);
   const solids = [[...H, 0, ROOF], [...ho, 0, HALLTOP],
     [H[0], H[1], H[2], H[2] + .4, ROOF, EDGE], [H[0], H[1], H[3] - .4, H[3], ROOF, EDGE], [H[0], H[0] + .4, H[2], H[3], ROOF, EDGE], [H[1] - .4, H[1], H[2], H[3], ROOF, EDGE]];
   const holes = [...rooms, [...hall, F, HALL], [...stair, F, 9], ...doors.map(d => d[1]), ...loggiaWin, ...hallWin];
   const block = carve(solids, holes, { lo: F + .66, hi: F + 1.7 });
   S.mesh('walls', 'mud').add(block.geo); for (const b of block.stops) S.solid(...b, F, C);
   S.floor(...H, F);
-  for (const [k, r] of Object.entries(R)) if (!['1', '11'].includes(k)) tiled(S, r);
+  for (const [k, r] of Object.entries(R)) if (!['1', '11', '12', '23'].includes(k)) tiled(S, r);
 
   // ---------- roof to walk on ----------
   for (const r of [[H[0], H[1], H[2], ho[2]], [H[0], H[1], ho[3], H[3]], [H[0], ho[0], ho[2], ho[3]], [ho[1], H[1], ho[2], stair[2]], [stair[1], H[1], stair[2], ho[3]], [ho[1], H[1], stair[3], ho[3]]]) S.nav.floors.push({ b: r, z: ROOF, u: ROOF - C });
@@ -95,7 +96,7 @@ export function build(S) {
   // ---------- wall colours: a thin skin inside a room, with the doors and windows left open ----------
   const cut = [...doors.map(d => d[1]), ...loggiaWin, ...hallWin].map(([a, b, c, d, e, f]) => [a - .03, b + .03, c - .03, d + .03, e, f]);
   const skin = (el, mat, r, z0, z1, t = .012) => { const near = cut.filter(h => h[0] < r[1] + .1 && h[1] > r[0] - .1 && h[2] < r[3] + .1 && h[3] > r[2] - .1 && h[4] < z1 && h[5] > z0); S.mesh(el, mat).add(join([[...r, z0, z1]], [[r[0] + t, r[1] - t, r[2] + t, r[3] - t, z0, z1], ...near.map(h => [Math.max(h[0], r[0]), Math.min(h[1], r[1]), Math.max(h[2], r[2]), Math.min(h[3], r[3]), Math.max(z0, h[4]), Math.min(z1, h[5])]).filter(h => h[1] - h[0] > 1e-3 && h[3] - h[2] > 1e-3)]).geo); };
-  for (const [k, r] of Object.entries(R)) if (!['1', '3', '8', '9', '11'].includes(k)) skin('walls', 'white', r, F, C);
+  for (const [k, r] of Object.entries(R)) if (!['1', '3', '8', '9', '11', '12', '23'].includes(k)) skin('walls', 'white', r, F, C);
   skin('north-loggia', 'white', R[3], F, C);
   skin('west-loggia', 'white', R[9], F, C); skin('hall', 'white', hall, F, HALL);
   const under = (el, mat, r, z) => S.mesh(el, mat).quad([r[0], r[3], z], [r[1], r[3], z], [r[1], r[2], z], [r[0], r[2], z]);
@@ -141,12 +142,41 @@ export function build(S) {
   flight('side-steps', Array.from({ length: 4 }, (_, i) => [-14.7, H[0], -7.4, -3.5 - 2.4 * i / 4, F * i / 4, F * (i + 1) / 4]));
   S.ramp(-14.7, H[0], -5.9, -3.5, 'y', F, 0); S.floor(-14.7, H[0], -7.4, -5.9, F);
 
+  // ---------- the three great door frames: stone painted yellow, with the vizier's name, and a cornice above ----------
+  const frame = ([a, b, c, d, z0, z1], across, n) => {
+    const w = n * .1 + .06, t = .05, top = z1 + .3, half = (across ? b - a : d - c) / 2, mid = across ? (a + b) / 2 : (c + d) / 2;
+    for (const out of [1, -1]) { // the face a visitor comes to, and the back
+      const wall = across ? (out > 0 ? d : c) : (out > 0 ? b : a), P = (s, o, z) => across ? [mid - out * s, wall + out * o, z] : [wall + out * o, mid + out * s, z]; // s: to the viewer's right; o: out of the wall
+      const slab = (s0, s1, y0, y1) => { const p = P(s0, 0, y0), q = P(s1, t, y1); box('doors', 'yellow', Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), y0, y1); };
+      slab(-half - w, -half, z0, z1); slab(half, half + w, z0, z1); slab(-half - w, half + w, z1, top);
+      if (out < 0) continue;
+      const g = S.mesh('doors', 'picture'), o = t + .005, y1 = z1 - .06, y0 = y1 - 1.8;
+      for (let i = 0; i < n; i++) { // the lines look towards the doorway, so those on the left are turned over
+        const [u0, v0, u1, v1] = PIC[i % 2 ? 'favourite' : 'works'].uv, s = half + .08 + i * .1, k = .05;
+        g.card(P(s - k, o, y1), P(s - k, o, y0), P(s + k, o, y0), P(s + k, o, y1), [u0, v0, u1, v1]);
+        g.card(P(-s - k, o, y1), P(-s - k, o, y0), P(-s + k, o, y0), P(-s + k, o, y1), [u0, v1, u1, v0]);
+      }
+      const L = half + w - .04, h = L * 188 / 2016; g.card(P(-L, o, z1 + .15 - h), P(L, o, z1 + .15 - h), P(L, o, z1 + .15 + h), P(-L, o, z1 + .15 + h), PIC.lintel.uv);
+      // Roll and hollow cornice with painted leaves, as in another great house of the city.
+      const E = half + w, roll = Array.from({ length: 7 }, (_, i) => [t + .035 * Math.sin(i / 6 * Math.PI), top + .035 - .035 * Math.cos(i / 6 * Math.PI)]), hollow = Array.from({ length: 6 }, (_, i) => [t + .11 * (1 - Math.cos(i / 5 * Math.PI / 2)), top + .07 + .14 * Math.sin(i / 5 * Math.PI / 2)]), last = hollow[5], lip = [last, [last[0], last[1] + .035]];
+      const run = (mat, s0, s1, pts) => { const m = S.mesh('doors', mat); for (let i = 0; i + 1 < pts.length; i++) m.quad(P(s0, ...pts[i]), P(s1, ...pts[i]), P(s1, ...pts[i + 1]), P(s0, ...pts[i + 1])); };
+      run('yellow', -E, E, roll); run('yellow', -E, E, [...lip, [0, lip[1][1]]]);
+      const k = Math.round(2 * E / .062), e = 2 * E / k; for (let i = 0; i < k; i++) { const s = -E + i * e; run(['blue', 'red', 'green'][i % 3], s, s + e * .8, hollow); run('white', s + e * .8, s + e, hollow); }
+      const all = [...roll, ...hollow, lip[1]], m = S.mesh('doors', 'yellow');
+      for (let i = 0; i + 1 < all.length; i++) { const [p, q] = [all[i], all[i + 1]]; if (q[1] - p[1] < 1e-4) continue; m.quad(P(-E, 0, p[1]), P(-E, ...p), P(-E, ...q), P(-E, 0, q[1])); m.quad(P(E, ...p), P(E, 0, p[1]), P(E, 0, q[1]), P(E, ...q)); }
+    }
+  };
+
   // ---------- door frames: a flat border on both faces ----------
   for (const [k, [a, b, c, d, z0, z1]] of doors) {
+    if (WRITTEN[k]) { frame([a, b, c, d, z0, z1], alongY(k, plan.doors[k]), WRITTEN[k]); continue; }
     const m = YELLOW.includes(k) ? 'yellow' : 'white', t = .03, w = .18, across = alongY(k, plan.doors[k]);
     if (across) for (const [p, q] of [[c - t, c], [d, d + t]]) { box('doors', m, a - w, a, p, q, z0, z1); box('doors', m, b, b + w, p, q, z0, z1); box('doors', m, a - w, b + w, p, q, z1, z1 + w); }
     else for (const [p, q] of [[a - t, a], [b, b + t]]) { box('doors', m, p, q, c - w, c, z0, z1); box('doors', m, p, q, d, d + w, z0, z1); box('doors', m, p, q, c - w, d + w, z1, z1 + w); }
   }
+
+  // ---------- whitewashed borders round the loggia windows, outside ----------
+  for (const [a, b, c, d, z0, z1] of loggiaWin) { const w = .14, t = .02, y = H[3], x = H[0]; for (const [p, q, e, f] of [[-w, 0, z0 - w, z1 + w], [1, w, z0 - w, z1 + w], [0, 1, z1, z1 + w], [0, 1, z0 - w, z0]]) { const at = (lo, hi) => p < 0 ? [lo - w, lo] : p === 1 ? [hi, hi + w] : [lo, hi]; b - a > d - c ? box('loggia-windows', 'white', ...at(a, b), y, y + t, e, f) : box('loggia-windows', 'white', x - t, x, ...at(c, d), e, f); } }
 
   // ---------- window bars ----------
   const bars = (el, [a, b, c, d, z0, z1], mat, k) => { const alongX = b - a > d - c, mid = alongX ? (c + d) / 2 : (a + b) / 2; for (let i = 1; i < k; i++) { const p = (alongX ? a : c) + (alongX ? b - a : d - c) * i / k; alongX ? box(el, mat, p - .035, p + .035, mid - .05, mid + .05, z0, z1) : box(el, mat, mid - .05, mid + .05, p - .035, p + .035, z0, z1); } };
@@ -156,6 +186,8 @@ export function build(S) {
   const niche = (x, y, nx, ny, w = .95, h = 2.1) => { // stands .03 proud of the wall; (nx, ny) looks into the room
     const k = .05, L = [x + nx * k + ny * w / 2, y + ny * k - nx * w / 2], Q = [x + nx * k - ny * w / 2, y + ny * k + nx * w / 2], t = k - .003, q = ny ? [x - w / 2, x + w / 2, Math.min(y, y + ny * t), Math.max(y, y + ny * t)] : [Math.min(x, x + nx * t), Math.max(x, x + nx * t), y - w / 2, y + w / 2];
     box('niches', 'red', ...q, F, F + h); S.mesh('niches', 'picture').card([...L, F], [...Q, F], [...Q, F + h], [...L, F + h], PIC.niche.uv);
+    const at = (f, z) => [L[0] + (Q[0] - L[0]) * f + nx * .004, L[1] + (Q[1] - L[1]) * f + ny * .004, z], e = .05 / w, g = S.mesh('niches', 'picture'), top = F + 1.96, foot = top - 1.8; // yellow writing on the red frame, looking inwards
+    for (const [f, name, turn] of [[.155, 'works', 1], [.845, 'favourite', 0]]) { const [u0, v0, u1, v1] = PIC[name + '-niche'].uv; g.card(at(f - e, top), at(f - e, foot), at(f + e, foot), at(f + e, top), turn ? [u0, v1, u1, v0] : [u0, v0, u1, v1]); }
   };
   niche(-3.6, hall[2], 0, 1); niche(-8.9, R[9][3], 0, -1); niche(-8.9, R[9][2], 0, 1); niche(R[16][0], -10.2, 1, 0, .8);
 
@@ -176,13 +208,22 @@ export function build(S) {
   box('bedrooms', 'white', -4.98, R[27][1], R[27][2], R[27][3], F, F + .15); S.floor(-4.98, R[27][1], R[27][2], R[27][3], F + .15);
   box('bedrooms', 'white', R[21][0], R[21][1], R[21][2], -12.85, F, F + .15); S.floor(R[21][0], R[21][1], R[21][2], -12.85, F + .15);
   slab('bedrooms', [R[29][0], R[29][0] + 1.1, R[29][3] - 1.1, R[29][3]], [R[29][0], R[29][0] + .08, R[29][3] - 1.1, R[29][3]]);
-  for (const [k, north2] of [[14, 1], [15, 1], [17, 0], [18, 0]]) { const r = R[k], y0 = north2 ? r[3] - .6 : r[2], w = r[1] - r[0]; for (let i = 1; i < 3; i++) box('shelves', 'mud', r[0] + w * i / 3 - .12, r[0] + w * i / 3 + .12, y0, y0 + .6, F, F + .7); box('shelves', 'timber', r[0], r[1], y0, y0 + .6, F + .7, F + .75); S.solid(r[0], r[1], y0, y0 + .6, F, F + 1); }
+  slab('bedrooms', [9.72, 10.8, -9.1, -8.0], [9.72, 9.8, -9.1, -8.0]);
+  // Rooms 22 and 23: one long chamber behind a thin screen of brick with moulded panels.
+  const sy = R[23][3]; for (const q of [[9.72, 11.2, sy, sy + .16, F, F + 2.1], [11.1, 11.26, sy - .14, sy + .3, F, F + 2.16]]) { box('bedrooms', 'white', ...q); S.solid(...q); }
+  for (const y of [sy - .03, sy + .16]) for (const q of [[9.76, 11.06, F + 1.9, F + 2.0], [9.76, 11.06, F + .95, F + 1.03], [9.76, 11.06, F + .1, F + .2], ...[9.76, 10.17, 10.59, 11.0].map(x => [x, x + .07, F + .1, F + 2.0])]) box('bedrooms', 'white', q[0], q[1], y, y + .03, q[2], q[3]);
+  // A lavatory: two brick supports and a wooden seat with a gap, over a pot of sand.
+  const seat = (x, y) => { for (const k of [-1, 1]) { box('bedrooms', 'mud', x + k * .28 - .1, x + k * .28 + .1, y, y + .5, F, F + .36); box('bedrooms', 'timber', x + k * .23 - .15, x + k * .23 + .15, y, y + .5, F + .36, F + .4); } S.put('bedrooms', 'clay', 'dish', () => new Geo().lathe([[.2, 0], [.36, .12], [.33, .13], [0, .07]], 20), { x, y: y + .27, z: F, s: .5 }); S.solid(x - .4, x + .4, y, y + .5, F, F + .6); };
+  seat(-11.4, R[28][2] + .02); seat(10.95, R[23][2] + .02);
+  for (const [k, north2] of [[14, 1], [15, 1], [17, 0], [18, 0]]) { const r = k === 15 ? [R[15][0], 10.8, R[15][2], R[15][3]] : R[k], y0 = north2 ? r[3] - .6 : r[2], w = r[1] - r[0]; for (let i = 1; i < 3; i++) box('shelves', 'mud', r[0] + w * i / 3 - .12, r[0] + w * i / 3 + .12, y0, y0 + .6, F, F + .7); box('shelves', 'timber', r[0], r[1], y0, y0 + .6, F + .7, F + .75); S.solid(r[0], r[1], y0, y0 + .6, F, F + 1); }
 
   // ---------- stairs ----------
   const s0 = stair[0] + .55, s1 = stair[1] - .95, k = 18;
   box('stairs', 'mud', ...stair, F - .02, F + .004);
   flight('stairs', Array.from({ length: k }, (_, i) => [s0 + (s1 - s0) * i / k, stair[1], stair[2], stair[3], F + (ROOF - F) * i / k, F + (ROOF - F) * (i + 1) / k]));
-  S.ramp(s0, s1, stair[2], stair[3], 'x', F, ROOF); S.floor(s1, stair[1], stair[2], stair[3], ROOF);
+  // Room 12, a closet under the upper steps, entered by a low door from room 15.
+  const cx = R[12][0]; box('stairs', 'mud', cx - .12, cx, stair[2], stair[3], F, F + (ROOF - F) * (cx - .12 - s0) / (s1 - s0) - .02); S.solid(cx - .12, cx, stair[2], stair[3], F, F + 1.9);
+  S.nav.floors.push({ b: [s0, s1, stair[2], stair[3]], a: 'x', z: F, z2: ROOF, u: .3 }, { b: [s1, stair[1], stair[2], stair[3]], z: ROOF, u: .3 }); // the closet lies beneath
   // The parapet beside the landing stays open towards the roof on the north.
 
   // ---------- upper floor: two readings ----------
@@ -267,20 +308,34 @@ function furnish(S, R, hall, jar) {
   const bed = (x0, x1, y0, y1, head) => { // a wooden frame strung with rush, and a head-rest
     const z = F + .15, h = .3, g = S.mesh(E, 'timber'); for (const x of [x0 + .06, x1 - .06]) for (const y of [y0 + .06, y1 - .06]) rod(g, [[x, y, z], [x, y, z + h]], [.03, .038], 8);
     for (const x of [x0 + .06, x1 - .06]) rod(g, [[x, y0, z + h], [x, y1, z + h]], .034, 8); for (const y of [y0 + .06, y1 - .06]) rod(g, [[x0, y, z + h], [x1, y, z + h]], .034, 8);
+    S.mesh(E, 'rope').box(x0 + .07, x1 - .07, y0 + .07, y1 - .07, z + h, z + h + .012); // the strings under the mat, so that the bed has an underside
     mats([x0 + .07, x1 - .07, y0 + .07, y1 - .07], z + h + .02, .8); const [a, b] = head; S.mesh(E, 'timber').box(a - .1, a + .1, b - .05, b + .05, z + h + .02, z + h + .05).box(a - .025, a + .025, b - .03, b + .03, z + h + .05, z + h + .15).box(a - .12, a + .12, b - .045, b + .045, z + h + .15, z + h + .18); S.solid(x0, x1, y0, y1, z, z + .6); };
 
   // Central Hall: the divan is spread for the family and a guest.
   mats([3.0, hall[1] - .03, -2.5, 2.25], F + .106); for (const [y, r] of [[-1.7, .1], [-.55, -.08], [.75, .05], [1.8, -.1]]) cushion(hall[1] - .38, y, F + .1, r);
   table(3.55, -1.1, F + .11); table(3.55, 1.25, F + .11); stool(1.0, 1.25, .5); stool(.9, -1.35, -.4); tripod(-.3, .9, 1.2); bowl(-3.3, .55, F); lamp(4.3, -2.45, F + .24); lamp(4.3, 2.2, F + .24);
-  for (const [x, y] of [[-4.1, -3.7], [-3.5, -3.8], [4.1, -3.7]]) stand(x, y); basket(3.4, -3.75, F);
+  for (const [x, y] of [[-4.1, -3.7], [-3.5, -3.8], [2.55, -4.0], [8.7, -2.25]]) stand(x, y); basket(9.3, -2.2, F);
   // Lamps where no daylight comes: the family's room, the two rooms with a recess, passages and stores.
   pegs(R[16][1], -8.2, -1, 0); pegs(R[16][0], -6.75, 1, 0); for (const k of [14, 15, 17, 18, 21, 27]) { const r = R[k]; r[1] - r[0] > r[3] - r[2] ? pegs((r[0] + r[1]) / 2, k < 16 ? r[2] : r[3], 0, k < 16 ? 1 : -1) : pegs(r[0], (r[2] + r[3]) / 2, 1, 0); }
+  for (const q of [[9.7, 12.92, 0, -1], [12.11, 7.6, -1, 0], [9.38, 8.4, -1, 0], [-8.7, 8.61, 0, -1], [-12.19, 7, 1, 0], [12.11, 3.5, -1, 0], [8.8, -4.39, 0, 1], [5.12, -9.5, -1, 0], [3.8, -7.89, 0, 1], [12.19, -7.4, -1, 0], [12.19, -12, -1, 0], [-5.1, -8.06, 0, 1], [-9.19, -8.4, 1, 0], [-4.09, -9.6, -1, 0], [-10.57, -13.2, -1, 0], [-12.19, -9.6, 1, 0], [-10.2, -5.67, 0, -1]]) pegs(...q);
+  // Guest rooms, the porter's room, stores, the servant's room and the wardrobe. The report proposes these uses (pp. 6-8); the things are ours.
+  const chest = (x, y, rot = 0, linen = true) => { // a painted box with a sloping lid, and folded cloth on it
+    put('timber', 'chest', () => { const g = new Geo(); g.box(-.36, .36, -.22, .22, .1, .46).box(-.39, .39, -.25, .25, .46, .5); for (const i of [-1, 1]) for (const j of [-1, 1]) g.box(i * .33 - .03, i * .33 + .03, j * .19 - .03, j * .19 + .03, 0, .1); return g; }, x, y, F, rot);
+    put('yellow', 'chestband', () => { const g = new Geo(); for (const s of [-1, 1]) g.box(-.3, .3, s * .2205 - .004, s * .2205 + .004, .2, .23).box(-.3, .3, s * .2205 - .004, s * .2205 + .004, .36, .39); return g; }, x, y, F, rot);
+    if (linen) { put('white', 'linen', () => new Geo().box(-.24, .02, -.16, .16, .5, .54).box(-.23, .01, -.15, .15, .54, .575).box(.07, .28, -.14, .14, .5, .545), x, y, F, rot); } S.post(x, y, .36, F, F + .7); };
+  const sleeps = (b, x, y, r) => { mats(b, F + .012, .8); cushion(x, y, F + .012, r); };
+  sleeps([7.95, 9.85, 10.3, 11.1], 9.6, 10.7, .1); stand(11.7, 12.5); basket(7.7, 12.6, F); sleeps([11.2, 12.0, 5.6, 7.5], 11.6, 5.95, 0); basket(10.3, 5.8, F); stool(10.6, 7.6, .4); sleeps([8.5, 9.3, 7.3, 9.2], 8.9, 8.9, 0); stand(7.7, 9.1);
+  S.mesh(E, 'timber').box(-9.86, -9.4, 6.9, 7.75, F, F + 1.15).box(-9.4, -9.375, 6.94, 7.31, F + .08, F + 1.08).box(-9.4, -9.375, 7.34, 7.71, F + .08, F + 1.08); S.solid(-9.86, -9.4, 6.9, 7.75, F, F + 1.2); stool(-8.3, 7.7, .3); // the porter's cupboard
+  stand(-11.8, 8.15); basket(-10.7, 8.2, F); chest(-10.72, 6.9, Math.PI / 2);
+  sleeps([4.1, 4.9, -10.85, -8.95], 4.5, -10.5, 0); basket(2.95, -8.75, F); // a servant's room
+  chest(-4.5, -10.4, Math.PI / 2); chest(-4.5, -9.2, Math.PI / 2, false); chest(-5.5, -8.75); chest(-7.12, -8.7, Math.PI / 2); chest(6.05, -10.4, Math.PI / 2); chest(6.05, -11.5, Math.PI / 2, false); stool(8.4, -11.2, 1.1); stand(8.7, -5.6);
+  for (const y of [2.85, 3.4, 3.95]) tall(11.85, y, F, .9); basket(10.6, 4.2, F); // the closet under the stairs
   // The hearth is lit.
   S.put(E, 'ember', 'embers', () => new Geo().ball(0, 0, .105, .2, .2, .045, 12, 5), { x: 1.95, y: -.13, z: F });
   // North Loggia: a seat for those who wait.
   mats([4.2, 6.4, 11.35, 12.75], F + .012); stool(3.4, 11.9, .3); table(5.3, 11.6, F + .012, false); stand(-8.9, 6.2); stand(-8.3, 6.0);
   // West Loggia.
-  mats([-12.35, -10.8, -1.2, 1.2], F + .012); cushion(-12.05, -.6, F + .01, .1); cushion(-12.05, .6, F + .01, -.1); stool(-9.2, -1.4, 1.1); basket(-7.2, -2.4, F);
+  mats([-12.35, -10.8, -1.2, 1.2], F + .012); cushion(-12.05, -.6, F + .01, .1); cushion(-12.05, .6, F + .01, -.1); stool(-11.6, 2.1, 1.1); basket(-7.2, -2.4, F);
   // The family's room and the two rooms with a recess.
   mats([R[16][0] + .1, -2.2, -8.95, -7.05], F + .106); cushion(R[16][0] + .4, -8.4, F + .1, .1); cushion(R[16][0] + .4, -7.5, F + .1, -.1); stool(.55, -8.6, .7); basket(1.2, -9.6, F, 1.1);
   const c = R[27], w = R[21]; bed(-4.8, c[1] - .12, (c[2] + c[3]) / 2 - .46, (c[2] + c[3]) / 2 + .46, [c[1] - .4, (c[2] + c[3]) / 2]); bed((w[0] + w[1]) / 2 - .46, (w[0] + w[1]) / 2 + .46, w[2] + .12, Math.min(-12.95, w[2] + 2.05), [(w[0] + w[1]) / 2, w[2] + .4]);
@@ -290,7 +345,7 @@ function furnish(S, R, hall, jar) {
 
 // Long after: what the excavators uncovered. Low walls, the stone bases, steps and slab; wood, paint and roofs are gone.
 function ruin(S, doors, porch, stair, box, carve) {
-  const R = plan.rooms, H = plan.house, hall = R[8], rnd = random(5), po = [H[0], -6.1, H[3], 19.45], solids = [], cell = 1.85, nx = Math.round((H[1] - H[0]) / cell), ny = Math.round((po[3] - H[2]) / cell);
+  const { 12: under, 23: screened, ...R } = plan.rooms, H = plan.house, hall = R[8], rnd = random(5), po = [H[0], -6.1, H[3], 19.45], solids = [], cell = 1.85, nx = Math.round((H[1] - H[0]) / cell), ny = Math.round((po[3] - H[2]) / cell);
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x0 = H[0] + (H[1] - H[0]) * i / nx, x1 = H[0] + (H[1] - H[0]) * (i + 1) / nx, y0 = H[2] + (po[3] - H[2]) * j / ny, y1 = H[2] + (po[3] - H[2]) * (j + 1) / ny, z = F + 1.0 + .55 * rnd(); for (const q of [H, po]) { const b = [Math.max(x0, q[0]), Math.min(x1, q[1]), Math.max(y0, q[2]), Math.min(y1, q[3])]; if (b[1] - b[0] > .01 && b[3] - b[2] > .01) solids.push([...b, 0, z]); } }
   const holes = [...Object.values(R).map(r => [...r, F, 9]), ...doors.map(([, d]) => [...d.slice(0, 4), F, 9])], c = carve(solids, holes, { lo: F + .66, hi: F + 1.7 });
   S.mesh('walls', 'brick').add(c.geo); for (const b of c.stops) S.solid(...b, F, F + 2); S.floor(...H, F); S.floor(...po, F);

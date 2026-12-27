@@ -1,14 +1,16 @@
 """The painted bands and panels of Nakht's house:  python3 tools/places/amarna/paint.py   (needs pillow)
 
-Every pattern is drawn here from the words of Peet and Woolley 1923 (pp. 5-7, 41-44). No plate or photograph is copied.
-Writes relief-colour.webp, relief-form.webp (flat: nothing here is carved) and reliefs.json, where each panel has its place.
+Every pattern is drawn here from the words of Peet and Woolley 1923 (pp. 5-7, 41-44). No plate or photograph is copied. The writing comes from signs.py.
+Writes relief-colour.webp, relief-form.webp (only the writing is cut in) and reliefs.json, where each panel has its place.
 """
 import json
 import math
 import os
 import random
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+import signs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'amarna')
@@ -93,15 +95,11 @@ def garland():
 
 
 def niche():
-    """The red niche: a yellow panel where the king worships the names of the Aten. No signs are written: we do not know them."""
+    """The red niche: a yellow panel where the king worships the names of the Aten. The writing on its frame is laid on by model.mjs."""
     w, h = 384, 900
     p = Panel(w, h, DARK)
     p.box(16, 16, w - 16, h, RED)
     p.box(26, 26, w - 26, h, DARK)
-    for x in (44, w - 74):  # the yellow columns of writing are shown as plain strips
-        p.box(x, 60, x + 30, h - 60, YELLOW)
-        p.box(x + 4, 64, x + 26, h - 64, DARK)
-        p.box(x + 11, 74, x + 19, h - 74, YELLOW)
     p.box(100, 60, w - 100, h - 60, YELLOW)
     p.oval(192, 150, 40, 40, RED)
     for i in range(-5, 6):  # rays that end in hands
@@ -162,6 +160,30 @@ def bands():
     return p.done(6)
 
 
+INLAY = (30, 88, 178)
+
+
+def written(mask, back, ink, seed, cut=True):
+    """Signs cut into painted stone and filled with paste; or, on a plaster niche, only painted."""
+    r = random.Random(seed)
+    small = Image.new('L', (mask.width // 12 + 2, mask.height // 12 + 2))
+    small.putdata([r.randint(222, 255) for _ in range(small.width * small.height)])
+    tone = small.filter(ImageFilter.GaussianBlur(1)).resize(mask.size, Image.BICUBIC)
+    im = Image.composite(Image.new('RGB', mask.size, ink), Image.new('RGB', mask.size, back), mask)
+    if cut:  # a thin dark line where the paste meets the stone
+        rim = ImageChops.subtract(mask.filter(ImageFilter.MaxFilter(3)), mask.filter(ImageFilter.MinFilter(3))).point(lambda v: v // 3)
+        im = Image.composite(Image.new('RGB', mask.size, (58, 44, 30)), im, rim)
+    return Image.composite(im, Image.new('RGB', mask.size, (0, 0, 0)), tone)
+
+
+def slopes(mask):
+    """How the cut edges tilt: across and up, both 128 where the stone is flat."""
+    m = mask.filter(ImageFilter.GaussianBlur(1.1))
+    x = ImageChops.subtract(ImageChops.offset(m, 1, 0), ImageChops.offset(m, -1, 0), 2.2, 128)
+    y = ImageChops.subtract(ImageChops.offset(m, 0, -1), ImageChops.offset(m, 0, 1), 2.2, 128)
+    return x, y
+
+
 def main():
     sheet, form, panels = Image.new('RGB', (N, N), WHITE), Image.new('RGB', (N, N * 3), (128, 128, 128)), {}
     form.paste((0, 0, 0), (0, N * 2, N, N * 3))
@@ -179,8 +201,20 @@ def main():
         sheet.paste(edge, (x, y))
         panels[name] = {'uv': [round(v / N, 6) for v in (x + GAP, y + GAP, x + GAP + im.width, y + GAP + im.height)]}
         x, tall = x + w, max(tall, h)
+    down = lambda name, w, h: signs.line(name, w, h).rotate(90, expand=True)  # lies on its side: the top of the line is on the left
+    for name, mask, back, ink, x, y, cut in (
+            ('works', down('works', 112, 2016), YELLOW, INLAY, 8, 1580, True), ('favourite', down('favourite', 112, 2016), YELLOW, INLAY, 8, 1708, True), ('lintel', signs.lintel(2016, 188), YELLOW, INLAY, 8, 1838, True),
+            ('works-niche', down('works', 57, 1024), DARK, YELLOW, 8, 430, False), ('favourite-niche', down('favourite', 57, 1024), DARK, YELLOW, 8, 510, False)):
+        im = written(mask, back, ink, len(panels), cut)
+        sheet.paste(im.resize((im.width + 8, im.height + 8)), (x - 4, y - 4))
+        sheet.paste(im, (x, y))
+        if cut:
+            for i, s in enumerate(slopes(mask)):
+                form.paste(Image.merge('RGB', [s] * 3), (x, y + i * N))
+        assert x + im.width <= N and y + im.height <= N, name
+        panels[name] = {'uv': [round(v / N, 6) for v in (x, y, x + im.width, y + im.height)]}
     sheet.save(os.path.join(OUT, 'relief-colour.webp'), quality=90, method=6)
-    form.save(os.path.join(OUT, 'relief-form.webp'), quality=60, method=6)
+    form.save(os.path.join(OUT, 'relief-form.webp'), quality=82, method=6)
     with open(os.path.join(OUT, 'reliefs.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'_doc': 'Written by tools/places/amarna/paint.py. Do not edit.', 'size': [N, N], 'slope': 1.0, 'low': 0, 'span': 0.2, 'panels': panels}, fh, indent=1)
         fh.write('\n')
