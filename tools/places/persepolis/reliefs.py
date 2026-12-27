@@ -3,6 +3,7 @@
 
     python3 -m pip install numpy pillow scipy scikit-image fast-simplification embreex
     python3.13 tools/places/persepolis/relief_people.py   # once: the people, as 3D figures (Blender)
+    python3.13 tools/places/persepolis/relief_court.py    # once: the king and his court (Blender)
     python3 tools/places/persepolis/reliefs.py            # writes reliefs.json, relief-colour.webp, relief-form.webp
 
 People and animals are full 3D figures, seen from the side and pressed flat (press.py); ornaments are drawn from
@@ -24,13 +25,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..')]
 from press import point_normals, press, side  # noqa: E402
 from relief_beasts import GROUPS  # noqa: E402
+from relief_furniture import FLOOR, SHAPES as FURNITURE  # noqa: E402
 from sculpt import Grid, Points  # noqa: E402
 from sculptures import SHAPES, Shape  # noqa: E402
 
 CAST = os.path.join(os.environ.get('PEOPLE_WORK') or os.path.join(os.path.expanduser('~'), '.cache', 'chronoglobe-places', 'people'), '..', 'relief-people')
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'places', 'persepolis')
-W, H, SS, FINE = 4096, 4096, 2, 1.32
+W, SS, FINE = 4096, 2, 1.32
 BLUE, RED, GOLD, WHITE, GREEN, OCHRE, BROWN, SKY = (70, 100, 134), (164, 56, 42), (216, 164, 62), (236, 228, 208), (76, 116, 82), (204, 148, 72), (124, 76, 48), (96, 160, 176)
 BARE = (206, 198, 182)  # no paint was found on the ground of the door carvings of the Hundred Column Hall
 MAN = 1.72  # height of the 3D figures
@@ -167,6 +169,12 @@ class Panel:
 # ---------- full figures, pressed flat ----------
 def solid(name):
     """Points, triangles, corner colours, point directions and the box (x0, z0, width, height) of a figure."""
+    if name == 'enthroned':
+        return enthroned()
+    if name in FURNITURE:
+        v, t, c = FURNITURE[name]()
+        lo, hi = v.min(0) - .02, v.max(0) + .02
+        return v, t, c, point_normals(v, t), (lo[0], lo[2], hi[0] - lo[0], hi[2] - lo[2])
     if name in GROUPS or name in SHAPES:
         fn, lo, hi, st = (GROUPS.get(name) or SHAPES[name])[:4]
         G, S = Grid(lo, hi, st * (1 if name in GROUPS else .75)), Shape(fn)
@@ -177,14 +185,28 @@ def solid(name):
         return v, t, c[t], n, (lo[0], lo[2], hi[0] - lo[0], hi[2] - lo[2])
     q = np.load(os.path.join(CAST, name + '.npz'))
     v, t = q['v'], q['t']
-    return v, t, q['c'].astype(float), point_normals(v, t), (-.75, -.01, 1.55, 2.12)
+    return v, t, q['c'].astype(float), q['n'].astype(float) if 'n' in q else point_normals(v, t), (-.75, -.01, 1.75, max(2.12, float(v[:, 2].max()) + .04))
+
+
+def enthroned():
+    """The seated king turned a little towards us, on his throne, which stands square."""
+    v, t, c, n, _ = solid('king_sits')
+    a = np.radians(-9)
+    R = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
+    out = [(v @ R.T, t, c, n @ R.T)]
+    for name in ('throne', 'footstool'):
+        q, u, k = FURNITURE[name]()
+        out.append((q, u, k, point_normals(q, u)))
+    at = np.cumsum([0] + [len(o[0]) for o in out[:-1]])
+    return np.vstack([o[0] for o in out]), np.vstack([o[1] + i for o, i in zip(out, at)]), np.concatenate([o[2] for o in out]), np.vstack([o[3] for o in out]), (-.45, FLOOR, 1.35, 1.62)
 
 
 SOLID = {}
 
 
-def stamp(P, name, x, y, s, flip=False, yaw=-25, deep=.03, edge=.009, soft=.55, reach=.06):
-    """Carve a figure into a panel: its zero point at (x, y) metres, s times its own size."""
+def stamp(P, name, x, y, s, flip=False, yaw=-25, deep=.03, edge=.009, soft=.55, reach=.06, under=.5):
+    """Carve a figure into a panel: its zero point at (x, y) metres, s times its own size. under: how much of what
+    is already there shows through."""
     v, t, c, n, (x0, z0, w, h) = SOLID[name] if name in SOLID else SOLID.setdefault(name, solid(name))
     k = P.k
     d, gx, gy, col, m = side(v, t, c, n, k * s, (x0, z0, w, h), yaw)
@@ -195,7 +217,7 @@ def stamp(P, name, x, y, s, flip=False, yaw=-25, deep=.03, edge=.009, soft=.55, 
     H1, W1 = m.shape
     r = slice(max(0, b), min(P.n[0], b + H1)), slice(max(0, a), min(P.n[1], a + W1))
     q = slice(r[0].start - b, r[0].stop - b), slice(r[1].start - a, r[1].stop - a)
-    P.z[r] = np.where(m[q], np.maximum(P.z[r] * .5, 0) + z[q], P.z[r])
+    P.z[r] = np.where(m[q], np.maximum(P.z[r] * under, 0) + z[q], P.z[r])
     P.c[r] = np.where(m[q][..., None], col[q] * .97 + 6, P.c[r])
     return P
 
@@ -397,6 +419,83 @@ def carved(P, name):
     return P
 
 
+# ---------- the king and his court ----------
+SMALL = .775  # how much smaller the attendants are than people; the king is 1.15
+
+
+def eye(P, x, y, s, flip=False):
+    """A long eye and a brow, drawn from the front in a face seen from the side, as all Persian sculptors did."""
+    P.at(x, y, s, flip)
+    P.part([(-.016, .0015, 1), (-.004, .0075), (.010, .0055), (.014, .0, 1), (.004, -.0055), (-.006, -.0045)], (240, 234, 220), .0016, .006)
+    P.oval(.003, .001, .0052, .0058, (34, 26, 24), .0010, rim=.004)
+    P.groove([(-.017, .0015), (-.004, .0085), (.010, .0066), (.015, .0)], .0022, -.0018, (40, 44, 60)).groove([(-.014, -.0005), (-.004, -.0056), (.006, -.0062), (.014, -.0005)], .0016, -.0014, (90, 60, 48))
+    P.groove([(-.022, .0145), (-.006, .0215), (.012, .0190)], .0048, -.0022, (34, 46, 78))
+    P.at(0, 0)
+
+
+def king_on_throne(P, x, y=.03, s=1.15):
+    stamp(P, 'enthroned', x, y - FLOOR * s, s, yaw=0, deep=.055, edge=.012, reach=.08, under=0)
+    P.at(x, y - FLOOR * s, s)
+    for i in range(7):  # the pleats that fan from the lap to the hem
+        a, b = np.array((.285 + i * .017, .80)), np.array((.360 + i * .041, .497))
+        c = (a + b) / 2 + (.012, .012)
+        P.groove([a, c, b], .013, .0026, smooth=False).groove([a, c, b], .004, .0014, smooth=False)
+    eye(P, x + .118 * s, y + (1.590 - FLOOR) * s, s)
+    return P
+
+
+def audience():
+    """The king receives a report (Schmidt I, pp. 132-34, pls. 96-99). The canopy over it is a panel of its own."""
+    P = Panel(3.4, 1.95, 400, BARE)
+    for x in (.35, 2.95):
+        stamp(P, 'pole', x, .02, .96, yaw=0, deep=.03, edge=.008, reach=.05, under=0)
+    f = lambda who, x, flip=False, yaw=-18, s=SMALL: stamp(P, who, x, .03, s, flip, yaw, deep=.045, edge=.010, reach=.07, under=0)
+    f('persian', .15)
+    f('weapons', .50)
+    f('whisk', 1.02, yaw=-10)
+    king_on_throne(P, 1.50)
+    for x in (2.47, 2.62):
+        stamp(P, 'censer', x, .03, .98, yaw=0, deep=.035, edge=.008, reach=.05, under=0)
+    f('pail', 3.18, True)
+    f('bows', 2.86, True, -8)
+    return P
+
+
+def walking():
+    """The king goes out under his parasol, as in the doorways of the Council Hall and the palaces (Schmidt I, p. 116, pls. 75-76, 138-41, 178-80)."""
+    P = Panel(1.78, 2.2, 370, BARE)
+    stamp(P, 'whisk', .30, .03, .80, yaw=-10, deep=.045, edge=.010, reach=.07, under=0)
+    stamp(P, 'parasol', .70, .03, .80, yaw=-14, deep=.045, edge=.010, reach=.07, under=0)
+    return stamp(P, 'king_walks', 1.22, .03, .95, yaw=-12, deep=.055, edge=.012, reach=.08, under=0)
+
+
+def baldachin():
+    """The cloth canopy over the throne: bands of rosettes, a file of bulls and a file of lions that meet at winged disks, and a net
+    with tassels (Schmidt I, pp. 133-34 and 167, pls. 98, 105)."""
+    P = Panel(2.7, .95, 340, (112, 30, 44))
+    for y in (.215, .535, .885):
+        P.at(0, 0).part([(0, y - .055, 1), (2.7, y - .055, 1), (2.7, y + .055, 1), (0, y + .055, 1)], (46, 66, 116), .006, .006, smooth=False)
+        for i in range(27):
+            rosette(P, .05 + i * .1, y, .043, 12, (GOLD, WHITE))
+    for y, who, k, z in ((.600, 'bull', .112, .0), (.279, 'lion', .142, .0)):
+        P.at(0, 0)
+        winged_disk(P, 1.35, y + .128, .50, .165)
+        for i in range(3):
+            for flip in (False, True):
+                x = .19 + i * .35
+                stamp(P, who, 2.7 - x if flip else x, y + z, k, flip, yaw=0, deep=.022, edge=.006, reach=.03)
+    P.at(0, 0)
+    for i in range(-2, 28):
+        for d in (.1, -.1):
+            P.groove([(i * .1, .155), (i * .1 + d, .075)], .008, -.005, GOLD, smooth=False)
+    for i in range(27):
+        x, c = i * .1 + .05, GOLD if i % 2 else (60, 90, 150)
+        P.limb([(x, .085), (x, .060)], (.012, .020), GOLD, .012).limb([(x, .058), (x, .0)], (.022, .040), c, .012)
+        for q in (-.008, 0, .008):
+            P.groove([(x + q * .6, .05), (x + q * 1.5, .0)], .003, .003)
+    return P
+
+
 # ---------- the sheet ----------
 def make():
     T = {}
@@ -407,7 +506,9 @@ def make():
     for n in ('persian', 'mede', 'susian', 'lord2'):
         fig(n, w=.33, x=.155)
         if n != 'lord2':
-            fig(n + '_bare', n, w=.33, x=.155, px=230, ground=BARE)  # in the doorways of the Hundred Column Hall
+            fig(n + '_bare', n, w=.33, x=.155, px=420, ground=BARE)  # in the doorways of the Hundred Column Hall
+    P = T['shield_bare'] = stamp(Panel(.33, 1.06, 420, BARE), 'persian', .155, .012, .87 / MAN)  # a guard behind his shield
+    shield(P.at(.155, .012, .87))
     for n in ('lord', 'usher2', 'bowls', 'vase', 'cloth', 'rings', 'saka'):
         fig(n)
     fig('baskets', w=.52, x=.29, px=380)
@@ -444,12 +545,7 @@ def make():
         rosette(P, .09 + i * .18, .09, .074)
     T['rosettes'] = P
     T['xpb_top'], T['xpb_foot'] = inscription()
-    P = stamp(Panel(2.0, 2.9, 300, BARE), 'king', .92, .03, 1.27, yaw=0, deep=.05, edge=.014, reach=.09)
-    for y, c in ((2.62, RED), (2.76, GOLD)):
-        P.at(0, 0).part([(0, y, 1), (2, y, 1), (2, y + .1, 1), (0, y + .1, 1)], c, .03, .02, smooth=False)
-    for i in range(20):
-        P.limb([(.05 + i * .1, 2.62), (.05 + i * .1, 2.5)], (.02, .035), GOLD, .02)
-    T['king'] = P
+    T['audience'], T['walking'], T['baldachin'] = audience(), walking(), baldachin()
     P = stamp(Panel(2.4, 2.3, 300, BARE), 'griffin', .13, .02, .95, yaw=0, deep=.055, edge=.018, reach=.10)
     T['hero'] = stamp(P, 'hero', .50, .02, .96, deep=.045, edge=.014)
     P = Panel(2.7, 1.3, 280, BARE)
@@ -460,6 +556,7 @@ def make():
 
     for P in T.values():  # carved stone; what follows is brick, cloth, wood and bronze
         P.worn = 1
+    T['baldachin'].worn = .25  # it also hangs over the throne in the hall, as cloth
     # flat colour: glazed brick, painted plaster and textiles
     P = Panel(1.6, .8, 200, (72, 150, 158))
     P.at(0, 0)
@@ -495,24 +592,6 @@ def make():
         for y in (.0, 1.56):
             P.part([(i * .1, y, 1), (i * .1 + .1, y, 1), (i * .1 + .05, y + .04, 1)], GOLD, .003, .01, smooth=False)
     T['textile'] = P
-    P = Panel(2.4, .8, 300, (112, 30, 44))  # border of the canopy over the throne: files of bulls and lions, rosettes, a net with tassels
-    P.at(0, 0)
-    for y in (.27, .73):
-        P.part([(0, y - .045, 1), (2.4, y - .045, 1), (2.4, y + .045, 1), (0, y + .045, 1)], (46, 66, 116), .002, .01, smooth=False)
-        for i in range(24):
-            rosette(P, .05 + i * .1, y, .038, 8, (GOLD, WHITE))
-    for i in range(6):
-        P.at(.2 + i * .4, .345, .235)
-        beast(P, GOLD if i % 2 else (226, 206, 160), 'bull')
-        if i % 2:  # the lion has a round mane and no horn
-            P.oval(.8, 1.1, .3, .32, (190, 120, 50), .02).oval(.9, 1.1, .17, .18, GOLD, .02)
-    P.at(0, 0)
-    for i in range(-2, 26):
-        for d in (.1, -.1):
-            P.groove([(i * .1, .21), (i * .1 + d, .1)], .009, -.004, GOLD, smooth=False)
-    for i in range(24):
-        P.limb([(i * .1 + .05, .1), (i * .1 + .05, .07), (i * .1 + .05, .0)], (.014, .03, .044), GOLD if i % 2 else (60, 90, 150), .008)
-    T['canopy'] = P
     P = Panel(1.2, 1.2, 200, (96, 66, 34))  # bronze door sheets with twelve-petalled rosettes and gold-capped nails
     P.c[:] = (150, 104, 48)
     P.at(0, 0)
@@ -527,7 +606,27 @@ def make():
     return T
 
 
-REPEAT = {'field', 'rosettes', 'glaze', 'spiral', 'ceiling', 'textile', 'bronze', 'canopy'}
+REPEAT = {'field', 'rosettes', 'glaze', 'spiral', 'ceiling', 'textile', 'bronze', 'baldachin'}
+
+
+def pack(sizes, w, h):
+    """Places for rectangles on a sheet of w by h: each goes where it leaves the least room beside it. None if they do not fit."""
+    free, out = [(0, 0, w, h)], {}
+    for n, (a, b) in sorted(sizes.items(), key=lambda q: (-max(q[1]), -min(q[1]))):
+        fits = [(min(c - a, d - b), y, x) for x, y, c, d in free if a <= c and b <= d]
+        if not fits:
+            return None
+        _, y, x = min(fits)
+        out[n] = (x, y)
+        rest = []
+        for X, Y, C, D in free:
+            if x >= X + C or x + a <= X or y >= Y + D or y + b <= Y:
+                rest.append((X, Y, C, D))
+                continue
+            rest += [q for q in ((X, Y, x - X, D), (x + a, Y, X + C - x - a, D), (X, Y, C, y - Y), (X, y + b, C, Y + D - y - b)) if q[2] > 0 and q[3] > 0]
+        rest = list(dict.fromkeys(rest))
+        free = [p for p in rest if not any(q != p and q[0] <= p[0] and q[1] <= p[1] and q[0] + q[2] >= p[0] + p[2] and q[1] + q[3] >= p[1] + p[3] for q in rest)]
+    return out
 
 
 def main():
@@ -535,27 +634,26 @@ def main():
     T = make()
     with ThreadPool(4) as pool:
         D = dict(zip(T, pool.map(lambda P: P.done(), T.values())))
+    pad, info = 12, {}
+    sizes = {n: (d[0].shape[1] + 2 * pad, d[0].shape[0] + 2 * pad) for n, d in D.items()}
+    # no higher than 5120: a phone draws the half-size sheet, three high, on one canvas of at most 16.7 million points
+    H, at = next(((h, q) for h in range(4096, 5121, 64) if (q := pack(sizes, W, h))), (0, None))
+    if not at:
+        raise SystemExit('the sheet is full')
     col, form = np.zeros((H, W, 4), np.uint8), np.full((3 * H, W), 128, np.uint8)
-    pad, x, y, row, info = 12, 0, 0, 0, {}
-    for n in sorted(D, key=lambda k: (-D[k][0].shape[0], -D[k][0].shape[1])):
+    for n, (x, y) in at.items():
         z, c, s, gx, gy = D[n]
         h, w = z.shape
-        if x + w + 2 * pad > W:
-            x, y, row = 0, y + row, 0
-        if y + h + 2 * pad > H:
-            raise SystemExit(f'the sheet is full at {n}')
         e = [(pad, pad), (pad, pad)]
         mode = 'wrap' if n in REPEAT else 'edge'
         r = (slice(y, y + h + 2 * pad), slice(x, x + w + 2 * pad))
         for i, a in enumerate((gx / 1.5 * 127.5 + 127.5, gy / 1.5 * 127.5 + 127.5, (z + .03) / .2 * 255)):
             form[slice(r[0].start + i * H, r[0].stop + i * H), r[1]] = np.pad(np.clip(a + .5, 0, 255), e, mode=mode)
-        col[r] = np.pad(np.concatenate([c, s[..., None] * 255], 2) + .5, e + [(0, 0)], mode=mode)
+        col[r] = np.pad(np.concatenate([c, nd.gaussian_filter(s, .9)[..., None] * 255], 2) + .5, e + [(0, 0)], mode=mode)
         info[n] = {'uv': [(x + pad) / W, (y + pad) / H, (x + pad + w) / W, (y + pad + h) / H], 'm': [T[n].w, T[n].h]}
-        x += w + 2 * pad
-        row = max(row, h + 2 * pad)
-    print('used', y + row, 'of', H)
-    Image.fromarray(col).save(os.path.join(OUT, 'relief-colour.webp'), quality=72, alpha_quality=70, method=4, exact=True)
-    Image.fromarray(form).save(os.path.join(OUT, 'relief-form.webp'), quality=82, method=4)
+    print('sheet', W, H, 'filled', round(sum(a * b for a, b in sizes.values()) / W / H, 3))
+    Image.fromarray(col).save(os.path.join(OUT, 'relief-colour.webp'), quality=66, alpha_quality=35, method=6, exact=True)
+    Image.fromarray(form).save(os.path.join(OUT, 'relief-form.webp'), quality=74, method=6)
     with open(os.path.join(OUT, 'reliefs.json'), 'w', encoding='utf-8') as fh:
         json.dump({'_doc': 'Written by tools/places/persepolis/reliefs.py. Do not edit.', 'size': [W, H], 'slope': 1.5, 'low': -.03, 'span': .2, 'panels': {k: {'uv': [round(v, 6) for v in i['uv']], 'm': i['m']} for k, i in sorted(info.items())}}, fh, indent=1)
         fh.write('\n')
