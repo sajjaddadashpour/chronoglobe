@@ -1,5 +1,6 @@
 // Runs the globe's own siteCard() on the real data, without a browser or 3D, and reads the words.
-// It fails when the card and the /site/<name>/ page would tell a reader different things.
+// It fails when the card and the /site/<name>/ page would tell a reader different things,
+// or when a place of an invention is lit on a map older than its own year.
 //     node tools/qa/site_card.cjs
 const fs=require('fs');process.chdir(require('path').join(__dirname,'..','..'));const h=fs.readFileSync('public/index.html','utf8');
 const grab=n=>{const i=h.search(new RegExp('^(async )?function '+n+'\\(','m'));let d=0,j=h.indexOf('{',h.indexOf(')',i));for(let k=j;;k++){if(h[k]==='{')d++;if(h[k]==='}'&&--d===0)return h.slice(i,k+1)}};
@@ -26,4 +27,17 @@ let bad=0;
 for(const [t,y,w] of WANT){const no=w[0]==='!',has=words(t,y).includes(no?w.slice(1):w);if(has===no){bad++;console.log('FAIL',t,y,'should'+(no?' not':'')+' say:',w)}}
 const P=JSON.parse(fs.readFileSync('public/data/site_periods.json')).sites;
 for(const s of S)for(const p of (s.qid==='Q1025825'?[]:(P[s.qid]||{}).periods||[]))if(!words(s.title,s.start).includes(p.text)){bad++;console.log('FAIL',s.title,'the card leaves out:',p.text)}
-console.log(`site cards: ${WANT.length} sentences and ${S.length} cards read, ${bad} wrong`);process.exit(bad?1:0);
+console.log(`site cards: ${WANT.length} sentences and ${S.length} cards read, ${bad} wrong`);
+const INV=JSON.parse(fs.readFileSync('public/data/inventions.json')).items,MAPS=JSON.parse(fs.readFileSync('public/data/search.json')).years;
+const inv=l=>new Function('INV','el',`let curCard;const document={getElementById:()=>el},lab=()=>'',labWhy=()=>'',siteLab=()=>null;${line('const fmt=').split(';')[0]};${line('const esc=')}
+${['invYear','invMarks','originsHTML','invCard'].map(grab).join('\n')}
+return {invMarks,card:v=>{invCard(v);return el}}`)(l,el);
+let wrong=0,places=0;const no=(...a)=>{wrong++;console.log('FAIL',...a)};
+const {invMarks,card}=inv(INV),lit=(Y,n)=>invMarks(Y).some(m=>m.name===n&&!m.later);
+for(const v of INV)for(const o of v.origins||[]){places++;const n=o.primary?v.title:v.title+' · '+o.place,y=o.primary?v.year:o.year;
+ for(const Y of [...MAPS,y-1,y])if(lit(Y,n)!==(y!=null&&Y>=y))no(n,'is',lit(Y,n)?'lit':'dim','in',Y,'and its year is',y)}
+if(lit(-3000,'Writing · Oaxaca/Olmec region, Mesoamerica')||!lit(-500,'Writing · Oaxaca/Olmec region, Mesoamerica'))no('writing in Mesoamerica starts about 600 BC');
+card(INV.find(v=>v.title==='Writing'));if(!out.includes('Mesoamerica (<a')||!out.includes('c. 600 BC</a>'))no('the card leaves out the year of a place');
+const X={title:'X',year:-9,approx:true,lat:0,lng:0,origins:[{place:'A',lat:0,lng:0,primary:true},{place:'B',lat:1,lng:1}]},x=inv([X]);
+x.card(X);if(!out.includes('B (date not checked)')||x.invMarks(2026).filter(m=>m.later&&m.undated).length!==1)no('a place with no year must stay dim and say so');
+console.log(`inventions: ${places} places on ${MAPS.length} maps, ${wrong} wrong`);process.exit(bad||wrong?1:0);

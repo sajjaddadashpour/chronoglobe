@@ -65,9 +65,24 @@ def _edges(shape, snap):
     out = []
     for poly in shape:
         for ring in poly:
-            r = [snap(p) for p in ring]
+            r = _no_hairs([snap(p) for p in ring])
             out += [(a, b) for a, b in zip(r, r[1:] + r[:1]) if a != b]
     return out
+
+
+def _no_hairs(r):
+    """Without the points where a ring goes out and comes back along its own line. Such a hair has no width, so neither of its
+    sides reads as land, the ring breaks there, and all the land in it would be dropped."""
+    r = [p for p, q in zip(r, r[1:] + r[:1]) if p != q]
+    i = 0
+    while len(r) > 3 and i < len(r):
+        a, tip, b = r[i - 1], r[i], r[(i + 1) % len(r)]
+        if a == b or tip in (a, b) or _on(a, tip, b) or _on(b, a, tip):
+            del r[i]
+            i = max(0, i - 2)
+        else:
+            i += 1
+    return r
 
 
 def _cells(a, b, size=0.5):
