@@ -25,6 +25,7 @@ believed b ə l ˈ i v d
 belongs b ᵻ l ˈ ɔ ŋ z
 bull's b ˈ ʊ l z
 cappadocians k ˌ æ p ə d ˈ O ʃ ə n z
+carians k ˈ ɛ ɹ i ə n z
 carpets k ˈ ɑ ɹ p ə t s
 carries k ˈ ɛ ɹ i z
 cemeteries s ˈ ɛ m ə t ˌ ɛ ɹ i z
@@ -55,6 +56,7 @@ directed d ə ɹ ˈ ɛ k t ə d
 doorways d ˈ ɔ ɹ w ˌ A z
 eagle's ˈ i ɡ ə l z
 egyptians ə ʤ ˈ ɪ p ʃ ə n z
+enslaved ᵻ n s l ˈ A v d
 erich ˈ ɛ ɹ ɪ k
 events ᵻ v ˈ ɛ n t s
 excavator's ˈ ɛ k s k ə v ˌ A ɾ ə ɹ z
@@ -69,12 +71,14 @@ goldsmiths ɡ ˈ O l d s m ɪ θ s
 governors ɡ ˈ ʌ v ᵊ n ə ɹ z
 heavens h ˈ ɛ v ə n z
 ionians I ˈ O n i ə n z
+irdabama ˌ ɪ ɹ d ə b ˈ ɑ m ə
 jewels ʤ ˈ u ᵊ l z
 karl k ˈ ɑ ɹ l
 kilometres k ə l ˈ ɑ m ə ɾ ə ɹ z
 king's k ˈ ɪ ŋ z
 krefter k ɹ ˈ ɛ f t ə ɹ
 kuk k ˈ u k
+kurtash k ˈ ʊ ɹ t ɑ ʃ
 kurukshetra k ˌ ʊ ɹ ʊ k ʃ ˈ A t ɹ ə
 lanka l ˈ ɑ ŋ k ə
 lived l ˈ ɪ v d
@@ -83,6 +87,7 @@ lu l ˈ u
 lydians l ˈ ɪ d i ə n z
 macedon m ˈ æ s ə d ˌ ɑ n
 makes m ˈ A k s
+man's m ˈ æ n z
 masons m ˈ A s ᵊ n z
 mau m ˈ W
 monuments m ˈ ɑ n j ə m ə n t s
@@ -92,6 +97,7 @@ murals m j ˈ ʊ ɹ ᵊ l z
 nakht n ˈ ɑ k t
 nakht's n ˈ ɑ k t s
 nakhtpaaten n ˌ ɑ k t p ə ˈ ɑ t ə n
+nikon n ˈ I k ɑ n
 northwestern n ˌ ɔ ɹ θ w ˈ ɛ s t ə ɹ n
 olives ˈ ɑ l ə v z
 opened ˈ O p ə n d
@@ -111,10 +117,13 @@ pedro p ˈ A d ɹ O
 pentheus p ˈ ɛ n θ i ə s
 persians p ˈ ɜ ɹ ʒ ᵊ n z
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
+prisoners p ɹ ˈ ɪ z ə n ə ɹ z
 provinces p ɹ ˈ ɑ v ᵊ n s ᵻ z
 puts p ˈ ʊ t s
+pytharchos p ˈ I θ ɑ ɹ k ˌ O s
 quarries k w ˈ ɔ ɹ i z
 ravana ɹ ˈ ɑ v ə n ə
+recruited ɹ ə k ɹ ˈ u ɾ ᵻ d
 reliefs ɹ ə l ˈ i f s
 repairs ɹ ᵻ p ˈ ɛ ɹ z
 repeats ɹ ᵻ p ˈ i t s
@@ -137,6 +146,7 @@ storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
 suryavarman s ˌ ʊ ɹ j ə v ˈ ɑ ɹ m ə n
 syam s i ˈ ɑ m
+tamukkan t ˈ ɑ m ʊ k ˌ ɑ n
 taube t ˈ W b
 tetitla t ɛ t ˈ i t l ə
 thaiis θ ˈ A ə s
