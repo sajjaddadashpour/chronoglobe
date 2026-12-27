@@ -11,7 +11,7 @@ from clip import area, both, join, minus, size  # noqa: E402
 
 
 def load(y):
-    with open(os.path.join(ROOT, 'public', 'data', f'world_{y}.geojson'), encoding='utf-8') as fh:
+    with open(os.path.join(ROOT, 'public', 'data', f'world_{"bc%d" % -y if y < 0 else y}.geojson'), encoding='utf-8') as fh:
         return json.load(fh)['features']
 
 
@@ -40,6 +40,14 @@ class Clip(unittest.TestCase):
         self.assertAlmostEqual(size(minus(a, b, 0)) + size(both(a, b, 0)), size(a), 3)
 
 
+class Hair(unittest.TestCase):
+    """A ring that goes out and back along its own line. The Khoisan of AD 800 had one, and lost all their land in a cut."""
+    def test_the_land_stays_when_a_ring_has_a_hair(self):
+        square = [[[[0, 0], [0, 4], [2, 4], [2, 7], [2, 4.5], [4, 4.5], [4, 0], [0, 0]]]]
+        self.assertAlmostEqual(size(minus(square, [[[[9, 9], [9, 10], [10, 10], [9, 9]]]])), size(square), places=2)
+        self.assertAlmostEqual(size(minus(square, [[[[-1, -1], [-1, 2], [5, 2], [5, -1], [-1, -1]]]])), size(square) - 8, places=2)
+
+
 class SecondLook(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -59,6 +67,20 @@ class SecondLook(unittest.TestCase):
         log = []
         sl.mend({y: self.get(y) for y in sl.YEARS}, self.get, log)
         self.assertEqual(log, [])
+
+
+class BareLand(unittest.TestCase):
+    """A name laid on land that has no shape or no name, and a shape that loses its name but not its land."""
+    SEA = {'type': 'Feature', 'properties': {'NAME': 'Old'}, 'geometry': {'type': 'MultiPolygon', 'coordinates': [square(0, 0, 4)]}}
+
+    def test_bare_land_gets_a_name_and_the_neighbour_keeps_its_own(self):
+        out = sl.step(1900, [self.SEA], 'New', 'New', [square(2, 0, 4)], (sl.BARE,))
+        self.assertEqual({sl.name(f): round(size(sl.polys(f['geometry'])), 6) for f in out}, {'Old': 16, 'New': 8})
+        self.assertIs(sl.step(1900, out, 'New', 'New', [square(2, 0, 4)], (sl.BARE,)), out)     # nothing left to do
+
+    def test_a_name_goes_and_the_land_stays(self):
+        out = sl.step(1900, [self.SEA], None, None, sl.ALL, ('Old',))
+        self.assertEqual([(sl.name(f), size(sl.polys(f['geometry']))) for f in out], [(None, 16)])
 
 
 if __name__ == '__main__':
