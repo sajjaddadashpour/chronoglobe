@@ -246,6 +246,16 @@ only by small windows come out streaky at the usual 64 rays. Above 64, each fire
 `FINE_WORKERS` (4) sets how many jobs run side by side. In the same part, `fine` is the number of rays `bake.py` sends from points
 indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 for a lamp).
 
+## Teotihuacan: sources and what still needs checking
+
+- Sources, labels and assumptions of the painted house of Tepantitla are in its `place.json`. The heights of walls, doors and roofs are our guess.
+- The walls carry photographs of the real paintings: see `public/places/teotihuacan/photos/CREDITS.md`.
+- **Mexico asks for a permit for commercial reproduction of its monuments** (federal law on monuments, article 17). Chronoglobe is free
+  and earns nothing, so we read this as not asking for one (28 December 2026, not legal advice). Congress passed a new version of the
+  law in December 2026: check it once it is in force. **Before the site earns money, get INAH's permit** (form INAH-01-004,
+  tramites@inah.gob.mx), or take this place down. If INAH asks us to take it down earlier, we do.
+- Nobody has listened to the whole guide, and no real phone was used.
+
 ## Amarna: sources and what still needs checking
 
 The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The City of Akhenaten* I, 1923).
