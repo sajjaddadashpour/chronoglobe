@@ -100,21 +100,17 @@ jobs:
 
   tmp-look:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 9
+    strategy: {fail-fast: false, matrix: {what: [old, new, persepolis, amarna]}}
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 2}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: |
+          if [ ${{ matrix.what }} = old ]; then git fetch -q --depth=1 origin 5620f68940e1f60426ca776e1903cf1efc6a3450 && git show FETCH_HEAD:public/index.html > public/index.html; fi
           PORT=8080 python3 server.py > /dev/null 2>&1 &
-          git worktree add /tmp/old 5620f68940e1f60426ca776e1903cf1efc6a3450 || (git fetch --depth=1 origin 5620f68940e1f60426ca776e1903cf1efc6a3450 && git worktree add /tmp/old FETCH_HEAD)
-          (cd /tmp/old && PORT=8081 python3 server.py > /dev/null 2>&1 &)
-          for i in $(seq 60); do curl -sf localhost:8080/healthz > /dev/null && curl -sf localhost:8081/healthz > /dev/null && break; sleep 1; done
-          OLD=1 node tools/qa/tmp_look.cjs http://localhost:8081 look
-          node tools/qa/tmp_look.cjs http://localhost:8080 look
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: tmp-look, path: look}
+          for i in $(seq 60); do curl -sf localhost:8080/healthz > /dev/null && break; sleep 1; done
+          node tools/qa/tmp_look.cjs ${{ matrix.what }}
+          for f in look/*; do echo "@@ $f"; base64 -w 3000 $f; echo "@@ end"; done
