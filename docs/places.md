@@ -55,6 +55,13 @@ people start from the MakeHuman base mesh. Their dress is cut and draped in Blen
 are sculpted here, and their faces are nobody's portrait. The tools download both packs once and check them.
 
 
+A place may bring its own surfaces: write `"surfaces": true` under `view` in its `site.json` and put the same files in
+`public/places/<slug>/surfaces/`. The first ten layers must keep their order, because the shader knows them by number. Phone
+copies are made with `phones.py <slug>`, and the size test counts the place's own set instead of the shared one.
+
+`"sight": true` under `view` stops the eye from measuring light that lies behind a wall. Without it, a visitor who faces a wall in a
+shaded gallery sees it too dark whenever the far side of the wall is in the sun.
+
 ### Light stored for every spot
 
 `bake.py` stores light on a grid of points two metres apart. That is too coarse for corners and doorways. A place can ask for more:
@@ -229,3 +236,20 @@ the exact position. Where buildings stand is labelled once for the whole place, 
   A scholar of Old Iranian should listen to it before we call it more than an attempt. The crowd is an
   illustration: shuffled syllables of the inscriptions, with no meaning.
 - Wall heights, the high windows and most colours are estimates. Each is listed under `assumed`.
+
+A place may ask `fine.py` for more in the `light` part of its `site.json`: `"spots": {"rays": 512, "quality": [100, 100]}`. Quality 100 packs the light without loss; below that, dim walls show faint coloured patches, because the viewer brightens them. Rooms lit
+only by small windows come out streaky at the usual 64 rays. Above 64, each fire also gets a width, so its shadows are soft.
+`FINE_WORKERS` (4) sets how many jobs run side by side. In the same part, `fine` is the number of rays `bake.py` sends from points
+indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 for a lamp).
+
+## Amarna: sources and what still needs checking
+
+The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The City of Akhenaten* I, 1923).
+
+- The plan is measured from the printed drawing. Heights are estimates, except where a record says otherwise.
+- The position on the globe is unchecked: it is a ruin marked "House" on OpenStreetMap that fits the description but not the size.
+- The upper floor can be switched on and off, because the report itself gives both opinions.
+- The garden is a guess after another great house. We found no list of plants dug up in a house garden at Amarna.
+- The house was dug again in 2024-26. We could not open those reports; they may correct the plan.
+- The music (`music.py`) is invented. The three Egyptian words (`words.py`) follow cuneiform spellings found at Amarna. Neither
+  clip, nor the guide, has been listened to by a person yet.
