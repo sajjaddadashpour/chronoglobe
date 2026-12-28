@@ -30,6 +30,10 @@ Chronoglobe data licences
      (music*.mp3) is our own, played by music.py. The signs of Xerxes' text come from Noto Sans Old Persian, SIL Open Font
      License 1.1. Museum photos are not copied here: a card loads them from The Met (public domain) or Cleveland (CC0). The bodies in
      people.glb start from the MakeHuman base mesh and skins, CC0 (Data Collection AB, Joel Palmius, Jonas Hauquier).
+     The spoken guide (guide/*.mp3) is a computer voice, Kokoro (Apache 2.0). It reads our own words. Some cards load photos from
+     Livius.org (Marco Prins, Jona Lendering, CC0); they are not copied here either.
+     Amarna: the surfaces come from CC0 scans by Poly Haven (clay_plaster, clay_floor_001, grey_plaster_03, rough_wood). The signs
+     on the doors come from Noto Sans Egyptian Hieroglyphs, SIL Open Font License 1.1.
    - public/atlas/: Chronoglobe Atlas data, CC BY 4.0 (github.com/sajjaddadashpour/chronoglobe-atlas)
    - Wikidata facts: CC0
    - Portraits and site photos: each file's own Commons licence, recorded with the file
