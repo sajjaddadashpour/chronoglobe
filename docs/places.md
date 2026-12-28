@@ -280,6 +280,15 @@ This branch carries the shared viewer as it stands in the Petra and Stonehenge p
 - `S.nav.mask` in a model, `{ x0, y0, step, rows }`: where no tufts of grass grow (one bit a point, four to a letter), for places with many houses and ways on grass.
 - `llama`, `llama-load` and `llama-brown` can walk in a `troupes` group.
 - Terraced land: `terrain.py` keeps the lines where the ground may jump, and `land.mjs` puts a leaning stone face on each. Where two such lines meet, a sheet of earth lies below, or the sky would show through.
+- `start.above` on a phase in `place.json`: the visit opens with a flight. `{"from": [x, y, z], "look": [x, y, z], "secs": 12}` in plan metres: the picture starts at `from`, looks at `look`, and
+  sinks to the eyes of the visitor, who already stands at the start. While the start card is open the place is seen from above and the card sits low; the flight begins when the card closes, and the guide speaks
+  on the way down. A tap or a key makes it quicker. Optional: `over`, the middle of the shadows during the flight, and `r`, how many metres round it they reach (250). Visitors who asked their device for less movement stand on
+  the ground at once. Choose `from` so that the whole place fits in the picture, and look at it with `__fly(t, n)` in the console (`t` from 0 to 1).
+- `deep` on a layer in a place's `surfaces.json`, in metres: the joints of that wall lie so far behind its stones. The height of the stones is the blue channel of the layer's form picture. Only faces that look along
+  one of the axes of the shape get it, it fades beyond 11 to 22 metres, and phones take fewer steps.
+- `tilt` on a copy (`S.put`): leans it before it is turned, for things that lie on a roof. `bake.py` follows it.
+- `node tools/places/overlaps.mjs <slug> <phase>` lists where one material runs into another. `apart` in `model.mjs` says which may not meet, `allowed` takes out what is meant (a peg in its wall).
+- `build.mjs` stops with an error when a shape holds a corner that is not a number: such a shape is silently not drawn.
 
 ## Machu Picchu: sources and what still needs checking
 
@@ -288,7 +297,7 @@ A morning in June, about 1450 (16 guided stops; the first two say where this is 
 - Plan: footprints of the buildings, ways and walls from Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Heights: Copernicus DEM GLO-30. The 30 m grid is too coarse for terraces, so `terrain.py` works out their steps from the mapped lines; single heights are therefore ours.
 - Everything is modelled by us. There is no photograph and no scan in the model, and none was traced. The four museum pieces are public domain pictures of The Met. We found no rule in Peruvian law, or in the ministry's published lists of permits and fees, that covers a model of our own (28 December 2026, not legal advice).
 - Measures of the fine buildings: Bingham 1913. Water, terraces and drains: the papers of the Wrights and later engineers. People: Salazar and others 2023, Burger and others 2021. All sources, with what each supports, are in `public/places/machu-picchu/place.json`.
-- Guesses: roofs and their heights, which house was used for what, crops on each terrace, clothes, colours, where people and animals stand, the block on its rollers, the jars and offerings, and the roof of the tower, which stands on posts here so that light comes in.
+- Guesses: roofs, their poles, ropes and heights, where each single stone lies, which house was used for what, crops on each terrace, clothes, colours, where people and animals stand, the block on its rollers, the jars and offerings, and the roof of the tower, which stands on posts here so that light comes in.
 - Debated, and said so in the guide: the season of the king's visits, the two basins, the Intihuatana, the Sacred Rock as a likeness, the condor, the tower and the sun, the original name of the town.
 - The mother and her daughter are real people from one grave; that they lived in this house is our invention, and the guide says so.
 - Simplified: the sixteen fountains stand at even distances, the cave and the condor rocks are free shapes, the ruin of today is not a survey of each wall, and what was rebuilt in modern times is not marked.

@@ -64,76 +64,139 @@ def clayfloor(S, rng):  # beaten clay with grit
 
 
 def ashlar(S, rng):  # fitted granite: no mortar, courses that sink and rise a little, each face swelling from its joints
-    size, r, rows = 3.2, S['rock'], 8
-    e = np.cumsum(rng.uniform(.72, 1.28, rows))
+    size, r, rows = 3.2, S['rock'], 9
+    deep = .022
+    e = np.cumsum(rng.uniform(.66, 1.34, rows))
     e = np.concatenate([[0], e / e[-1]])
-    wob = lambda k: k * noise(rng, 1, 5, 1.4) / N
-    y = (V + wob(7)) % 1
-    x = (U + wob(5)) % 1
+    y = (V + 2.6 * noise(rng, 1, 4, 1.6) / N + .5 * noise(rng, 20, 60, 1) / N) % 1
+    x = (U + 1.5 * noise(rng, 2, 9, 1.4) / N + .5 * noise(rng, 20, 60, 1) / N) % 1
     row = np.clip(np.searchsorted(e, y, side='right') - 1, 0, rows - 1)
     lo, hi = e[row], e[row + 1]
     d, who = np.minimum(y - lo, hi - y), np.zeros((N, N), int)
+    seat = np.zeros((rows * 10, 2))
     for k in range(rows):
-        n = int(rng.integers(5, 8))
-        w = np.cumsum(rng.uniform(.6, 1.4, n))
+        n = int(rng.integers(5, 9))
+        w = np.cumsum(rng.uniform(.45, 1.55, n))
         w = np.concatenate([[0], w / w[-1]])
         m = row == k
-        q = (x + rng.random() + .10 * (y - lo) * rng.uniform(-1, 1)) % 1
+        shift = rng.random()
+        q = (x + shift + .16 * (y - lo) * rng.uniform(-1, 1)) % 1
         i = np.clip(np.searchsorted(w, q, side='right') - 1, 0, n - 1)
         d = np.where(m, np.minimum(d, np.minimum(q - w[i], w[i + 1] - q)), d)
         who = np.where(m, k * 10 + i, who)
+        for t in range(n):
+            seat[k * 10 + t] = ((w[t] + w[t + 1]) / 2 - shift) % 1 * size, (e[k] + e[k + 1]) / 2 * size
     d = d * size
-    joint = 1 - step(.0015, .0065, d)
-    swell = 1 - (1 - np.clip(d / .075, 0, 1)) ** 2.4
-    tone, tx, ty, kind = (rng.normal(0, 1, 100)[who] for _ in range(4))
+    n = rows * 10
+    yy, xx = np.mgrid[0:N, 0:N]
+    ox, oy = rng.integers(0, N, n)[who], rng.integers(0, N, n)[who]
+    own = lambda a: a[(yy + oy) % N, (xx + ox) % N]
+    chip = .003 * np.clip(own(noise(rng, 8, 50, 1.)), 0, 3)  # the edges are not ruled
+    joint = 1 - step(.0012 + chip * .3, .0045 + chip, d)
+    swell = 1 - (1 - np.clip((d - .001) / .040, 0, 1)) ** 2.8
+    tone, tx, ty, warm = (rng.normal(0, 1, n)[who] for _ in range(4))
     pale, black = speckle(rng)
-    c = r.coat((182, 179, 170), .55, .3)
-    c = shade(c, np.exp(.075 * tone))
-    c = paint(c, (188, 172, 146), np.clip(.14 * kind, 0, .3))
-    c = paint(c, (214, 210, 200), .25 * pale)
-    c = paint(c, (74, 72, 70), .34 * black)
-    c = lichen(c, rng, .45)
-    c = shade(c, 1 - .72 * joint, .86 + .14 * step(0, .03, d))
-    a, b = slopes(.020 * swell + .0012 * noise(rng, 20, 90, 1), size)
-    return c, a + .30 * r.sx + .02 * tx, b + .30 * r.sy + .02 * ty, np.clip(1 - .85 * joint, 0, 1), size
+    c = np.ones((N, N, 3)) * lin(184, 181, 172)
+    c = shade(c, np.exp(.42 * own(r.lum)), np.exp(.085 * tone))
+    c = paint(c, (196, 178, 148), np.clip(.10 * warm, 0, .26))
+    c = paint(c, (150, 154, 156), np.clip(-.10 * warm, 0, .22))
+    c = paint(c, (218, 215, 206), .28 * pale)
+    c = paint(c, (62, 61, 59), .38 * black)
+    c = lichen(c, rng, .30)
+    c = shade(c, 1 - .62 * joint, .90 + .14 * swell)
+    H = deep * (.80 * swell + .07 * own(noise(rng, 2, 16, 1.4)) * swell) - .004 * joint + .0006 * own(noise(rng, 30, 140, .8))
+    a, b = slopes(H, size)
+    return c, a + .30 * own(r.sx) + .012 * tx, b + .30 * own(r.sy) + .012 * ty, np.clip((H + .004) / (deep + .006), 0, 1), size, deep + .006, who, [tuple(q) for q in seat]
 
 
-def rubble(S, rng, size, n, clay, moss, flat):
-    """Stones as they come, the flatter ones laid on their beds, with clay and small stones between them."""
-    r, s = S['rock'], S['sand']
-    q = rng.random((n, 2))
-    for _ in range(3):  # move the points apart, so that no two stones are slivers
-        d = q[:, None] - q[None]
-        d -= np.round(d)
-        l = np.hypot(d[..., 0], d[..., 1] * flat) + 1e-6
-        push = np.clip(.75 / np.sqrt(n) - l, 0, None) / l
-        np.fill_diagonal(push, 0)
-        q = (q + .35 * (d * push[..., None]).sum(1)) % 1
-    d1, d2, who = cells(q, (1, flat))
-    wob = lambda: 7 * noise(rng, 3, 12, 1.4) + .5 * noise(rng, 20, 60, 1)
+def laid(rng, size, classes, joint, grow=.03, course=.0):
+    """Stones laid by hand: the great ones first, then smaller ones wherever a gap is left. Each is an uneven, angular block, wider than high.
+    classes: [how many tries, half width from, to, how high for its width from, to]. Gives, for every point, how far inside its stone it lies
+    (metres, below nought between the stones), which stone that is, and what each stone is like."""
+    k, m = N // 4, size / N  # placing is tried on a coarse picture
+    full, stones = np.zeros((k, k), bool), []
+    yy, xx = np.mgrid[0:k, 0:k] * (size / k)
+    for tries, w0, w1, h0, h1 in classes:
+        for _ in range(tries):
+            w, x, y = rng.uniform(w0, w1), rng.uniform(0, size), rng.uniform(0, size)
+            h = w * rng.uniform(h0, h1)
+            i, j = int(y / size * k) % k, int(x / size * k) % k
+            if full[i, j]:
+                continue
+            lean = rng.normal(0, .07)
+            a = np.array([0, np.pi / 2, np.pi, -np.pi / 2]) + lean + rng.normal(0, .10, 4)
+            r = np.array([w, h, w, h]) * rng.uniform(.90, 1.06, 4)
+            for q in range(4):  # corners knocked off
+                if rng.random() < .75:
+                    c = lean + (q + .5) * np.pi / 2 + rng.normal(0, .20)
+                    a, r = np.append(a, c), np.append(r, (abs(np.cos(c)) * w + abs(np.sin(c)) * h) * rng.uniform(.74, .95))
+            c, s = np.cos(a), np.sin(a)
+            R = int(np.ceil(1.25 * max(w, h) / size * k)) + 1
+            I, J = np.mgrid[i - R:i + R + 1, j - R:j + R + 1]
+            dx, dy = J * (size / k) - x, I * (size / k) - y
+            inside = (dx[..., None] * c + dy[..., None] * s - r).max(-1) < joint * .3
+            I, J = I % k, J % k
+            if (inside & full[I, J]).any():
+                continue
+            full[I, J] |= inside
+            stones.append((x, y, c, s, r, max(w, h) * 1.25))
+    near, next_, who = np.full((N, N), 9.), np.full((N, N), 9.), np.zeros((N, N), int)
+    for n, (x, y, c, s, r, reach) in enumerate(stones):
+        R, i, j = int((reach + .09) / m), int(y / m), int(x / m)
+        I, J = np.mgrid[i - R:i + R + 1, j - R:j + R + 1]
+        d = ((J * m - x)[..., None] * c + (I * m - y)[..., None] * s - r).max(-1)
+        I, J = I % N, J % N
+        a, b, w = near[I, J], next_[I, J], who[I, J]
+        near[I, J], next_[I, J], who[I, J] = np.minimum(a, d), np.where(d < a, a, np.minimum(b, d)), np.where(d < a, n, w)
+    return np.minimum(grow - near, (next_ - near) / 2 - joint / 2), who, stones
+
+
+def rubble(S, rng, size, classes, clay, moss, deep=.05, joint=.010, tone=(170, 166, 156), polish=0.):
+    """Granite as it was found, set in clay: every stone stands out from the joint, leans a little its own way and has its own grain."""
+    t, who, stones = laid(rng, size, classes, joint)
+    n = len(stones)
+    wob = lambda: 3.0 * noise(rng, 5, 22, 1.4) + .35 * noise(rng, 40, 160, 1)
     dx, dy = wob(), wob()
-    e = warp(d2 - d1, dx, dy) * size
-    top = step(.012, .055, e)
-    round_ = 1 - (1 - np.clip(e / (.42 * size / np.sqrt(n)), 0, 1)) ** 2.2
-    tone, tx, ty, kind = (rng.normal(0, 1, n)[who] for _ in range(4))
+    t = warp(np.clip(t, -.05, .2), dx, dy)
+    y, x = np.mgrid[0:N, 0:N]
+    who = who[(y + np.round(dy).astype(int)) % N, (x + np.round(dx).astype(int)) % N]
+    r, s = S['rock'], S['sand']
+    ox, oy = rng.integers(0, N, n)[who], rng.integers(0, N, n)[who]
+    own = lambda a: a[(y + oy) % N, (x + ox) % N]  # each stone is another piece of the scan
+    lum, sx, sy = own(r.lum), own(r.sx), own(r.sy)
+    g, warm, tx, ty, up = (rng.normal(0, 1, n)[who] for _ in range(5))
+    cx, cy = np.array([q[0] for q in stones])[who], np.array([q[1] for q in stones])[who]
+    m = size / N
+    u, v = (x * m - cx + size / 2) % size - size / 2, (y * m - cy + size / 2) % size - size / 2
+    top = step(-.001, .005, t)
+    rim = 1 - (1 - np.clip(t / .034, 0, 1)) ** 2.6
+    face = own(noise(rng, 2, 16, 1.5))
+    H = top * (.62 * rim * deep + .10 * deep * np.clip(up, -1.5, 1.5) * rim + (.040 * tx * u + .040 * ty * v) * rim + .0050 * face * rim)
+    chips = step(.9, 1.4, noise(rng, 26, 110, .8))
+    H += (1 - top) * (.05 * deep * noise(rng, 6, 40, 1) + .16 * deep * chips - .02)
     pale, black = speckle(rng)
-    c = r.coat((164, 160, 150), .75, .4)
-    c = shade(c, np.exp(.17 * tone))
-    c = paint(c, (182, 160, 128), np.clip(.2 * kind, 0, .45))
-    c = paint(c, (208, 204, 194), .22 * pale)
-    c = paint(c, (70, 68, 64), .30 * black)
+    c = np.ones((N, N, 3)) * lin(*tone)
+    c = shade(c, np.exp(.62 * lum), np.exp(.15 * g))
+    c = paint(c, (188, 170, 140), np.clip(.13 * warm, 0, .34))
+    c = paint(c, (150, 154, 156), np.clip(-.16 * warm, 0, .34))
+    c = paint(c, (222, 219, 210), .26 * pale)
+    c = paint(c, (58, 57, 55), .40 * black)
     c = lichen(c, rng, moss)
-    fill = s.coat(clay, .8, .4)
-    chips = step(1.0, 1.5, noise(rng, 30, 120, .8))
-    fill = paint(fill, (150, 146, 136), .6 * chips)
+    c = shade(c, .90 + .16 * rim)
+    fill = paint(s.coat(clay, .8, .3), (158, 152, 140), .55 * chips)
     k = top[..., None]
-    c = shade(c * k + fill * (1 - k), .55 + .45 * step(.0, .05, e))
-    a, b = slopes(.045 * round_ + .004 * noise(rng, 8, 40, 1) * top + .006 * chips * (1 - top), size)
-    return c, a + (.55 * r.sx + .11 * tx) * top, b + (.55 * r.sy + .11 * ty) * top, np.clip(.25 + .75 * top, 0, 1), size
+    c = c * k + shade(fill, .40 + .30 * step(-.03, .0, t)) * (1 - k)
+    a, b = slopes(H, size)
+    q = 1 - polish
+    hollow = np.clip((H + .02) / (deep + .012), 0, 1)
+    return c, a * q + .42 * sx * top, b * q + .42 * sy * top, hollow, size, deep + .012, who, stones
+
+
+WALL = [(260, .20, .29, .50, .78), (900, .13, .20, .50, .85), (2600, .08, .13, .5, .95), (5000, .045, .08, .5, 1.), (9000, .022, .045, .5, 1.)]
 
 
 def pirka(S, rng):  # house walls: field stone in clay
-    return rubble(S, rng, 2.8, 105, (150, 124, 92), .6, 1.32)
+    return rubble(S, rng, 2.8, WALL, (148, 130, 104), .42)
 
 
 def plaster(S, rng):  # clay plaster with straw
@@ -148,8 +211,7 @@ def plaster(S, rng):  # clay plaster with straw
 
 
 def paving(S, rng):  # ways: worn flat stones in trodden earth
-    c, a, b, h, size = rubble(S, rng, 3.4, 64, (122, 104, 80), .35, 1.05)
-    return c, .45 * a, .45 * b, np.clip(h + .2, 0, 1), size
+    return rubble(S, rng, 3.4, [(400, .26, .40, .62, .95), (1500, .16, .26, .6, 1.), (4000, .08, .16, .6, 1.), (7000, .03, .08, .6, 1.)], (112, 98, 76), .3, .030, .016, polish=.45)
 
 
 def timber(S, rng):  # poles and beams, smoked brown
@@ -199,22 +261,28 @@ def cloth(S, rng):
     return T.cloth(S, rng)
 
 
+def stalks(rng, lo, hi, long, slope=.3):
+    """Upright streaks: lo to hi of them side by side on a tile, each running on for about 1 / long of it."""
+    fx, fy = T.F
+    amp = np.where((abs(fx) >= lo) & (abs(fx) <= hi), 1 / np.maximum(abs(fx), 1) ** slope, 0) * np.exp(-(fy / long) ** 2)
+    return T.norm(np.fft.irfft2(amp * np.exp(2j * np.pi * rng.random((N, N // 2 + 1))) * rng.rayleigh(1, (N, N // 2 + 1)), (N, N)))
+
+
 def ichu(S, rng):  # roof grass laid in bundles, silver where the rain reaches it
-    size = 1.4
-    lean = 7 * noise(rng, 2, 9, 1.1)
-    st = warp(noise(rng, 24, 330, .30, .035, 1), lean, 0 * lean)
-    fat = warp(noise(rng, 8, 40, .5, .07, 1), lean, 0 * lean)
-    ends = step(1.7, 2.3, noise(rng, 60, 400, .3, .16, 1))
-    c = np.ones((N, N, 3)) * lin(166, 146, 106)
-    c = shade(c, np.clip(1 + .30 * st, .35, 2.), np.clip(1 + .15 * fat, .55, 1.5))
-    c = paint(c, (128, 118, 98), np.clip(.45 + .10 * noise(rng, 2, 9, 1), 0, .85))
-    c = paint(c, (92, 96, 58), .14 * step(.8, 2., noise(rng, 2, 14, 1)))
-    c = paint(c, (224, 202, 146), .45 * ends)
-    y = (V * 4 + .22 * noise(rng, 3, 14, 1.2) + .10 * noise(rng, 30, 200, .5, 1, .1)) % 1  # four courses: cut tips over the shade of the next one
-    tip, under = step(.80, .97, y), step(.0, .05, y) * (1 - step(.05, .34, y))
-    c = shade(c, 1 - .58 * under, 1 + .22 * tip)
-    a, b = slopes(.00024 * st + .0014 * fat + .0002 * ends + .012 * y, size)
-    return c, a, b, np.clip((.62 + .22 * st + .14 * fat) * (1 - .55 * under), 0, 1), size
+    size = 1.8
+    lean = 1.5 * noise(rng, 2, 7, 1.3)
+    y0 = (V * 6 + .10 * noise(rng, 3, 12, 1.)) % 1  # six courses: cut tips over the shade of the next one
+    st, fine, fat = (warp(q, lean + 7 * (y0 - .5) * k, 0 * lean) for q, k in ((stalks(rng, 90, 340, 9), noise(rng, 3, 9, 1)), (stalks(rng, 240, 500, 12), -noise(rng, 3, 9, 1)), (stalks(rng, 12, 60, 6), 0)))
+    y = (V * 6 + .16 * fat + .10 * st + .10 * noise(rng, 3, 12, 1.)) % 1
+    tip, under = step(.62, .95, y), 1 - step(.0, .30, y)
+    c = np.ones((N, N, 3)) * lin(152, 130, 90)
+    c = shade(c, np.exp(.30 * st + .22 * fine), np.exp(.16 * fat))
+    c = paint(c, (136, 128, 110), np.clip(.34 + .10 * fat, 0, .7))
+    c = paint(c, (208, 186, 134), .50 * step(.8, 1.8, st + .4 * fine))
+    c = paint(c, (70, 56, 36), .60 * step(.8, 1.9, -st))
+    c = shade(c, 1 - .66 * under, 1 + .20 * tip)
+    a, b = slopes(.0030 * st + .0012 * fine + .008 * fat + .020 * y, size)
+    return c, .5 * a, .30 * np.clip(b, -1.5, 1.5), np.clip((.60 + .18 * st + .12 * fat) * (1 - .6 * under), 0, 1), size
 
 
 def hide(S, rng):  # hide and wool with the hair on
@@ -227,7 +295,7 @@ def hide(S, rng):  # hide and wool with the hair on
 
 
 def terrace(S, rng):  # terrace walls: larger stones, fewer joints filled, moss in the shade
-    return rubble(S, rng, 3.5, 120, (104, 92, 66), 1.0, 1.25)
+    return rubble(S, rng, 3.5, [(420, .24, .38, .50, .80)] + WALL[:], (104, 94, 72), .85, .060, .012, (160, 157, 146))
 
 
 def bark(S, rng):
@@ -251,20 +319,27 @@ def main():
     col, form, meta = np.zeros((N * n, N, 3), np.uint8), np.zeros((3, N * n, N), np.uint8), []
     with ThreadPool(4) as pool:
         made = pool.map(lambda fn: fn(S, np.random.default_rng(sum(map(ord, fn.__name__)))), KINDS)
-    for i, (fn, (c, sx, sy, hollow, size)) in enumerate(zip(KINDS, made)):
+    marks = np.zeros((N * 2, N), np.uint8)
+    for i, (fn, (c, sx, sy, hollow, size, *more)) in enumerate(zip(KINDS, made)):
         s, c = slice(i * N, (i + 1) * N), np.clip(c, 0, 1)
         col[s] = c ** (1 / 2.2) * 255 + .5
         lo, hi = np.percentile(hollow, [1, 99])
-        if fn not in (granite, rock, bark, timber):  # shallow hollows are not black
+        if more:  # its height, for the depth between the stones
+            lo, hi = 0, 1
+        elif fn not in (granite, rock, bark, timber):  # shallow hollows are not black
             lo -= 1.0 * (hi - lo)
         for k, a in enumerate((sx * .5 + .5, sy * .5 + .5, (hollow - lo) / (hi - lo + 1e-9))):
             form[k, s] = np.clip(a, 0, 1) * 255 + .5
-        meta.append({'name': fn.__name__, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))]})
+        meta.append({'name': fn.__name__, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))], **({'deep': round(more[0], 4)} if more else {})})
+        if i in (2, 3):  # which stone each point belongs to, also across the edge of the tile, so that no two copies have the same tone
+            who, seat = more[1], np.array([q[:2] for q in more[2]]) / size
+            du, dv = (np.round((A - seat[who, k])).astype(int) for k, A in ((0, U), (1, V)))
+            marks[(i - 2) * N:(i - 1) * N] = who % 42 * 6 + (du + 1) * 3 + np.clip(dv, -1, 1) + 1
         print(fn.__name__, meta[-1]['mean'], 'slope', round(float(sx.std()), 3), flush=True)
-    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=72, method=4)
+    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=74, method=4)
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):
-        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(42, 42, 24)[k], method=4)
-    Image.fromarray(np.zeros((N * 2, N), np.uint8)).save(os.path.join(OUT, 'stones.webp'), lossless=True)
+        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(42, 42, 54)[k], method=4)
+    Image.fromarray(marks).save(os.path.join(OUT, 'stones.webp'), lossless=True, method=6)
     with open(os.path.join(OUT, 'surfaces.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'_doc': 'Written by tools/places/machu-picchu/surfaces.py. Do not edit.', 'px': N, 'layers': meta}, fh, indent=1)
         fh.write('\n')

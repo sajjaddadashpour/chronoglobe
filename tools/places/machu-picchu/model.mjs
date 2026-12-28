@@ -13,7 +13,7 @@ export const materials = {
   ground: { colour: 'ffffff', surface: 'earth', rough: .97 },
   livingrock: stone('granite', 'f0efec', { bump: 1.5 }), granite: stone('granite', 'ffffff', { tile: 2.0, bump: 1.1 }), ashlar: stone('ashlar', 'ffffff', { rough: .82, bump: 1.2 }), fieldstone: stone('pirka', 'ffffff', { rough: .95, bump: 1.15 }), terracewall: stone('terrace', 'f4f3ee', { rough: .95, bump: 1.15 }), paving: stone('paving', 'f0ece4', { rough: .95, bump: 1.2 }),
   clayfloor: stone('clayfloor', 'c4c8cc', { rough: .95 }), sand: stone('clayfloor', 'f0f4fa', { rough: .96 }), plaster: stone('plaster', 'ffffff', { rough: .94 }),
-  thatch: { colour: 'ffffff', surface: 'ichu', rough: .96, bump: 1.4 }, timber: { colour: 'c8b49c', surface: 'bark', tile: .8, rough: .9 }, rope: { colour: 'c0a878', surface: 'ichu', tile: .2, rough: .95 }, mat: { colour: 'd8c490', surface: 'ichu', tile: .5, rough: .95 }, basket: { colour: 'c8a870', surface: 'ichu', tile: .24, rough: .92 }, charred: { colour: '2c241e', surface: 'bark', tile: .5, rough: .95 }, dye: { colour: 'a83a2c', surface: 'cloth', rough: .95 }, wool: { colour: 'e8dcc4', surface: 'cloth', tile: .3, rough: .95 },
+  thatch: { colour: 'ffffff', surface: 'ichu', rough: .96, bump: 1.4 }, timber: { colour: '9aa4a8', surface: 'timber', tile: .7, rough: .9 }, rope: { colour: 'c0a878', surface: 'ichu', tile: .2, rough: .95 }, mat: { colour: 'd8c490', surface: 'ichu', tile: .5, rough: .95 }, basket: { colour: 'c8a870', surface: 'ichu', tile: .24, rough: .92 }, charred: { colour: '2c241e', surface: 'bark', tile: .5, rough: .95 }, dye: { colour: 'a83a2c', surface: 'cloth', rough: .95 }, wool: { colour: 'e8dcc4', surface: 'cloth', tile: .3, rough: .95 },
   pottery: { colour: 'b06a42', surface: 'clayfloor', tile: .9, rough: .62, bump: .3 }, bronze: { colour: '8a6a3a', surface: 'cloth', rough: .4, metal: 1 },
   water: { colour: '51645c', surface: 'cloth', rough: .06 }, fall: { colour: 'cfdcdc', surface: 'cloth', rough: .15 },
   leafgreen: { ...leaf, colour: '4c6a30' }, leafdark: { ...leaf, colour: '3c5a2c' }, leaf, bark: { colour: 'c8c0b0', surface: 'bark', rough: .95 }, maize: { colour: 'c8a860', surface: 'ichu', tile: .5, rough: .9 }, quinoared: { colour: 'a04a3c', surface: 'hide', tile: .25, rough: .95 }, quinoagold: { colour: 'c89a48', surface: 'hide', tile: .25, rough: .95 },
@@ -47,4 +47,9 @@ function mask() {
   return { x0, y0, step, rows };
 }
 // How fine the stored light is, in metres a point.
-export const fine = () => (el, mat, copies) => ({ ashlar: .22, plaster: .22, livingrock: copies ? 0 : .28, fieldstone: .42, clayfloor: .5, sand: .3, thatch: .75, paving: .9, terracewall: .9 }[mat] || 0);
+export const fine = () => (el, mat, copies) => ({ ashlar: .22, plaster: .22, livingrock: copies ? 0 : .28, fieldstone: .42, clayfloor: .5, sand: .3, thatch: copies ? 0 : .75, paving: .9, terracewall: .9 }[mat] || 0);
+// What may not run into what (tools/places/overlaps.mjs).
+const STONES = ['ashlar', 'fieldstone', 'terracewall', 'granite', 'livingrock', 'paving'];
+export const apart = [[['timber'], [...STONES, 'thatch', 'clayfloor']], [['rope'], [...STONES, 'timber', 'thatch', 'clayfloor']], [['thatch'], STONES]];
+// Set there on purpose: the bed of grass is packed round the poles that carry it and on the heads of its own walls; a front beam lies in the gables.
+export const allowed = ({ a, b }) => a.mat === 'timber' && a.el === b.el && (b.kind === 'mesh' && b.mat === 'thatch' || a.kind === 'mesh' && ['wayronas', 'watch', 'windows'].includes(a.el)) || a.mat === 'thatch' && a.kind === 'mesh' && a.el === b.el;

@@ -65,7 +65,20 @@
      40,
      60,
      -6
-    ]
+    ],
+    "above": {
+     "from": [
+      86,
+      -112,
+      425
+     ],
+     "look": [
+      80,
+      26,
+      0
+     ],
+     "secs": 12
+    }
    },
    "sources": [
     "burger2021",
@@ -89,7 +102,20 @@
      40,
      60,
      -6
-    ]
+    ],
+    "above": {
+     "from": [
+      86,
+      -112,
+      425
+     ],
+     "look": [
+      80,
+      26,
+      0
+     ],
+     "secs": 12
+    }
    },
    "sources": [
     "wiki-mp",
@@ -391,7 +417,7 @@
    "label": "unchecked",
    "what": "Two halls with one open side face each other beside the Sacred Rock.",
    "assumed": [
-    "Their roofs and the pillar in the open side."
+    "Their roofs, the pillar in the open side and the beam it carries."
    ],
    "sources": [
     {
@@ -616,7 +642,8 @@
    "what": "Houses along the main way, on terraces above the tower. Walls of field stone in clay, with steep roofs of mountain grass.",
    "assumed": [
     "Which side the doors are on, the height of the walls, the niches.",
-    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables."
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
    ],
    "sources": [
     {
@@ -652,7 +679,8 @@
    "what": "Closed groups of houses on the east side of the main square. Walls of field stone in clay, with steep roofs of mountain grass.",
    "assumed": [
     "Which side the doors are on, the height of the walls, the niches.",
-    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables."
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
    ],
    "sources": [
     {
@@ -688,7 +716,8 @@
    "what": "Long halls and houses near the Sacred Rock. Walls of field stone in clay, with steep roofs of mountain grass.",
    "assumed": [
     "Which side the doors are on, the height of the walls, the niches.",
-    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables."
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
    ],
    "sources": [
     {
@@ -724,7 +753,8 @@
    "what": "Houses on the east slope. Two round basins are cut in rock in one of them. Walls of field stone in clay, with steep roofs of mountain grass.",
    "assumed": [
     "Which side the doors are on, the height of the walls, the niches.",
-    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables."
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
    ],
    "sources": [
     {
@@ -760,7 +790,8 @@
    "what": "Houses round the Condor and on the lower slope. Walls of field stone in clay, with steep roofs of mountain grass.",
    "assumed": [
     "Which side the doors are on, the height of the walls, the niches.",
-    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables."
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
    ],
    "sources": [
     {
@@ -796,7 +827,8 @@
    "what": "Long houses on the farming terraces. Walls of field stone in clay, with steep roofs of mountain grass.",
    "assumed": [
     "Which side the doors are on, the height of the walls, the niches.",
-    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables."
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
    ],
    "sources": [
     {
@@ -906,6 +938,7 @@
    "what": "Jars, bowls, looms, sacks, beds and hearths.",
    "assumed": [
     "Where each thing stands.",
+    "The frame of the loom: two posts and pegs.",
     "The colours. Real Inca jars were often painted with patterns."
    ],
    "sources": [
