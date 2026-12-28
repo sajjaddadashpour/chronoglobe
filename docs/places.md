@@ -271,3 +271,29 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 - The house was dug again in 2024-26. We could not open those reports; they may correct the plan.
 - The music (`music.py`) is invented. The three Egyptian words (`words.py`) follow cuneiform spellings found at Amarna. Neither
   clip, nor the guide, has been listened to by a person yet.
+
+## New in the shared viewer with Stonehenge
+
+All of these are optional. A place that does not ask for them looks as before (checked against Persepolis, Amarna and Teotihuacan).
+
+- `hours` in `site.json`: another hour of the day for one phase, `{ "<phase>": { "light": {...}, "view": {...} } }`. Only what differs is written; `bake.py`
+  and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
+- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The
+  phase that has `onward` is where the place opens, so one story can run through two times.
+- `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
+- `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
+- `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.
+- `public/places/<slug>/surfaces`: a place's own materials (`tools/places/stonehenge/surfaces.py`), beside the shared ones.
+
+## Stonehenge: sources and what still needs checking
+
+The village at Durrington Walls at midwinter sunrise, and the finished stones at sunset of the same day, about 2500 BCE; also the first ring (about 2900 BCE) and today's ruin.
+
+- Everything is modelled by us from published plans, measures and reports. There is no photograph and no scan in it, neither from English Heritage nor from anybody
+  else, and none was traced. English Heritage asks for consent before photographs taken at its sites are used commercially; that does not touch this work (28 December 2026, not legal advice).
+- Land: open elevation data (`terrain.py`). The village and the stones stand about three kilometres apart; the visitor goes from one to the other with a button.
+- Guesses: heights of the timber posts, roofs, clothes, colours, hair, the number of houses in view, where people and animals stand, and the music. Each is listed under `assumed`.
+- Debated, and said so in the guide: stones or posts in the Aubrey Holes, when the bluestones were set in the double arc, whether the circle was ever complete, and the idea that wood stood for the living and stone for the dead.
+- The fallen stones of today are placed by eye, not from a survey.
+- Nobody knows the language. The murmur (`voices.py`) is made of invented syllables.
+- To check: the volume on Durrington Walls that is announced for 2027. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.

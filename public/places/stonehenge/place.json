@@ -109,7 +109,7 @@
   },
   {
    "id": "after",
-   "name": "Today",
+   "name": "The ruin",
    "from": -1500,
    "to": null,
    "year": 2026,
@@ -1887,6 +1887,9 @@
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
   "respell": {
+   "about 3000 and 2900 BCE": "about three thousand and twenty nine hundred B C",
+   "2535 and 2475 BCE": "twenty five thirty five and twenty four seventy five B C",
+   "26 and 160": "twenty six and one sixty",
    "2900 BCE": "twenty nine hundred B C",
    "2500 BCE": "twenty five hundred B C",
    "2450 BCE": "twenty four fifty B C",
@@ -1894,7 +1897,17 @@
    "2020": "twenty twenty",
    "2024": "twenty twenty four",
    "1915": "nineteen fifteen",
-   "38,000": "thirty eight thousand"
+   "38,000": "thirty eight thousand",
+   "1600s": "sixteen hundreds",
+   "131": "a hundred and thirty one",
+   "200": "two hundred",
+   "230": "two hundred and thirty",
+   "750": "seven hundred and fifty",
+   "25": "twenty five",
+   "56": "fifty six",
+   "58": "fifty eight",
+   "1901": "nineteen oh one",
+   "DNA": "D N A"
   }
  },
  "voices": [
