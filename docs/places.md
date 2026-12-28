@@ -107,6 +107,12 @@ keeps flat faces and only loses its knife edge. `bake.py` copies `view` into `li
 A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
 joints of large blocks of that height, in metres.
 
+Walls cut into many small triangles, as in Teotihuacan, are taken for slim things, and light leaks through them. Set `slim` under
+`light` in `site.json` to about .03 for such a place (the default is .4). Teotihuacan's `surfaces.py` makes a place's own surfaces
+from CC0 scans, and its `hand.mjs` bends walls and roughens paint edges: both can be reused. `bar()` in `lib.mjs` turns its faces
+inwards; `outward()` in Teotihuacan's `model.mjs` turns them round. Changing `bar()` itself would put the stored light of other
+places out of date.
+
 ## Size and speed
 
 A place costs the globe nothing: its files are fetched when a visitor opens it. Opening one phase stays under
@@ -241,6 +247,16 @@ A place may ask `fine.py` for more in the `light` part of its `site.json`: `"spo
 only by small windows come out streaky at the usual 64 rays. Above 64, each fire also gets a width, so its shadows are soft.
 `FINE_WORKERS` (4) sets how many jobs run side by side. In the same part, `fine` is the number of rays `bake.py` sends from points
 indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 for a lamp).
+
+## Teotihuacan: sources and what still needs checking
+
+- Sources, labels and assumptions of the painted house of Tepantitla are in its `place.json`. The heights of walls, doors and roofs are our guess.
+- The walls carry photographs of the real paintings: see `public/places/teotihuacan/photos/CREDITS.md`.
+- **Mexico asks for a permit for commercial reproduction of its monuments** (federal law on monuments, article 17). Chronoglobe is free
+  and earns nothing, so we read this as not asking for one (28 December 2026, not legal advice). Congress passed a new version of the
+  law in December 2026: check it once it is in force. **Before the site earns money, get INAH's permit** (form INAH-01-004,
+  tramites@inah.gob.mx), or take this place down. If INAH asks us to take it down earlier, we do.
+- Nobody has listened to the whole guide, and no real phone was used.
 
 ## Amarna: sources and what still needs checking
 
