@@ -148,7 +148,7 @@ phases and sources from it, so a correction shows in both.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
-- A visit opens at the phase of the globe's year. If that phase has no guided path, it opens at the phase with the most stops,
+- A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the phase with the most stops,
   unless the year is exactly the phase's own `year` (picked on the time line). "Guided path" leads there from every phase.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
   view at a stop, like a longer lens. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)

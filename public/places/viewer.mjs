@@ -39,8 +39,8 @@ async function model(id) {
 // ---------- phases ----------
 const phaseFor = y => place.phases.find(p => (p.from === null || y >= p.from) && (p.to === null || y <= p.to));
 const stopsOf = p => (place.path[p.id] || []).length, told = () => place.phases.reduce((a, p) => stopsOf(p) > stopsOf(a) ? p : a); // told: the time with the fullest guided path
-// Where a visit begins: the time of the year asked for. Has it no guided path, the visit begins at the time that has one, unless the year is exactly that time's own (picked on the time line).
-const opening = y => { const p = phaseFor(y); return stopsOf(p) || y === p.year ? p : told(); };
+// Where a visit begins: the time of the year asked for. Has it no guided path, or is the place long left by then, the visit begins at the time with the fullest path, unless the year is exactly that time's own (picked on the time line).
+const opening = y => { const p = phaseFor(y); return stopsOf(p) && p.to !== null || y === p.year ? p : told(); };
 async function enter(id, keep) {
   const no = ++loadNo, next = place.phases.find(p => p.id === id); stopTour(); seen = -1; $('load').textContent = `Opening ${place.name}, ${next.date}`; $('load').hidden = false;
   let g; try { g = await model(id); } catch (e) { console.error(e); if (no === loadNo) fail('The 3D model did not load. Check your connection and reload the page.'); return; } if (no !== loadNo) return;
