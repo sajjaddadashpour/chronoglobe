@@ -5,7 +5,7 @@
  "slug": "stonehenge",
  "name": "Stonehenge",
  "site": "Stonehenge",
- "summary": "The shortest day of the year, about 2500 BCE. Begin in the village where the builders feast on pigs from all over Britain, and end among the finished stones at sunset.",
+ "summary": "Stonehenge, a circle of great stones in the south of England, on the shortest day of the year, about 2500 BCE. Begin in the village where its builders feast on pigs from all over Britain, and end among the finished stones at sunset.",
  "reviewed": "2026-12-28",
  "frame": {
   "_doc": "x to true east, y to true north. The village and the stones lie 2.8 km apart and are shown one at a time, each on its own plan.",
@@ -38,7 +38,7 @@
    "to": -2536,
    "year": -2900,
    "date": "about 2900 BCE",
-   "text": "A ditch, a white bank and 56 pits. A cemetery, four centuries before the great stones.",
+   "text": "Salisbury Plain, in the south of England. A ditch, a white bank and 56 pits: a cemetery, four centuries before the great stones.",
    "start": {
     "at": [
      59.18,
@@ -62,7 +62,7 @@
    "to": -2500,
    "year": -2500,
    "date": "about 2500 BCE, midwinter morning",
-   "text": "The feast at Durrington Walls, where the builders lived. The dates of the village and of the great stones overlap, so nobody can say which stones stood on this day.",
+   "text": "A valley in the south of England, three kilometres from Stonehenge. The people who are raising the great stones hold a midwinter feast in their village, Durrington Walls. The dates of the village and of the stones overlap, so nobody can say which stones stood on this day.",
    "start": {
     "at": [
      87.33,
@@ -91,7 +91,7 @@
    "to": -1501,
    "year": -2499,
    "date": "about 2500 BCE, midwinter sunset",
-   "text": "The finished circle on the evening of the same day. The sarsens were set up between about 2620 and 2480 BCE. Later changes, up to about 1500 BCE, are not shown.",
+   "text": "Stonehenge, on Salisbury Plain in the south of England: the finished circle on the evening of the same day. The great stones were set up between about 2620 and 2480 BCE. Later changes, up to about 1500 BCE, are not shown.",
    "start": {
     "at": [
      71.5,
@@ -114,7 +114,7 @@
    "to": null,
    "year": 2026,
    "date": "today",
-   "text": "About half of the stones are left.",
+   "text": "Salisbury Plain, in the south of England. About half of the stones are left.",
    "start": {
     "at": [
      51.61,
@@ -811,6 +811,14 @@
     {
      "id": "eh-history",
      "says": "Sold in 1915, given to the nation in 1918; the leaning trilithon set upright in 1901."
+    },
+    {
+     "id": "unesco373",
+     "says": "In Wiltshire, in southern Britain. The original ceremonial use is not known; it lies on the line of the midsummer sunrise and midwinter sunset."
+    },
+    {
+     "id": "livescience-druids",
+     "says": "Druids appear only in the last half of the first millennium BC."
     }
    ],
    "phases": {
@@ -1088,6 +1096,10 @@
     {
      "id": "olalde2018",
      "says": "Before the Beaker people, most people here had darker hair and eyes."
+    },
+    {
+     "id": "brace2019",
+     "says": "Farming was brought to Britain around 4000 BC by people from the continent."
     }
    ],
    "phases": {
@@ -1988,7 +2000,7 @@
      "heel",
      "down"
     ],
-    "text": "It is about 2900 BCE. There are no great stones yet. People have dug a ring into the grass, with picks made from the antlers of red deer. Under the turf lies chalk, so the new bank shines white from far away. The gap in front of you looks to the place where the sun rises at midsummer. This is Stonehenge before Stonehenge, and it is already a place for the dead.",
+    "text": "You are on Salisbury Plain, in the south of England. It is about 2900 BCE, and there are no great stones yet. People have dug a ring into the grass, with picks made from the antlers of red deer. Under the turf lies chalk, so the new bank shines white from far away. The gap in front of you looks to the place where the sun rises at midsummer. This is Stonehenge before Stonehenge, and it is already a place for the dead.",
     "know": "The ditch was dug between about 3000 and 2900 BCE. The bank’s height is our estimate.",
     "shows": [
      {
@@ -2060,7 +2072,7 @@
   ],
   "village": [
    {
-    "title": "Come up from the river",
+    "title": "Where are we?",
     "at": [
      79.67,
      -66.85
@@ -2082,8 +2094,8 @@
      "roadstones",
      "valley"
     ],
-    "text": "Midwinter, about 2500 BCE. The sun has just come up behind you. This road of beaten flint leads from the river to a village, and tonight it is full. People have travelled here for weeks, from every part of Britain. They are the people who are raising Stonehenge, three kilometres away. Later writers called such people primitive. Look at what they left behind, and judge for yourself.",
-    "know": "Thousands may have gathered here. The village was used for a short time, perhaps only ten or twenty years, some time between 2535 and 2475 BCE or soon after.",
+    "text": "You are in the south of England, in a valley about a hundred and thirty kilometres west of London. It is midwinter, about 2500 BCE, and the sun has just come up behind you. This road of beaten flint leads from the river to a village of small houses. The people here keep cattle and pigs, and their tools are made of stone and bone. They have no metal, and no writing. Three kilometres away they are raising a great circle of standing stones. Today the whole world knows it as Stonehenge.",
+    "know": "Thousands may have gathered in this village. It was used for a short time, perhaps only ten or twenty years, some time between 2535 and 2475 BCE or soon after.",
     "shows": [
      {
       "on": "This road of beaten flint",
@@ -2094,7 +2106,7 @@
       ]
      },
      {
-      "on": "They are the people",
+      "on": "Three kilometres away",
       "look": [
        15.32,
        -12.86,
@@ -2102,6 +2114,25 @@
       ]
      }
     ]
+   },
+   {
+    "title": "Who are they, and why here?",
+    "at": [
+     67.41,
+     -56.57
+    ],
+    "look": [
+     22.98,
+     -19.28,
+     1.15
+    ],
+    "via": [],
+    "elements": [
+     "people",
+     "houses"
+    ],
+    "text": "Their families have farmed this island for some fifteen hundred years, since their ancestors came over the sea from the continent. Many are guests. They have come from far away to feast together in the middle of winter, and to help raise the stones. Why build such a thing? They left no writing, so nobody can say for certain. But two things are known. Stonehenge was a cemetery, the largest of its time in Britain. And it was built along the line of the sun on the longest and the shortest day. The Druids did not build it. They enter history some two thousand years later.",
+    "know": "Ancient DNA shows that farmers crossed from the continent about six thousand years ago. That this was the builders’ own village is the best explanation, not a proof."
    },
    {
     "title": "Pigs that walked across Britain",
@@ -2115,10 +2146,6 @@
      -0.96
     ],
     "via": [
-     [
-      67.41,
-      -56.57
-     ],
      [
       48.53,
       -35.5
@@ -2435,7 +2462,7 @@
      "ring",
      "down"
     ],
-    "text": "You have walked with the others from the village. It is the same day, a few minutes before sunset. On your left stands the Heel Stone, more than thirty tonnes, never shaped by anybody. Ahead, the circle stands black against the sun. The whole monument lies on one line. At midsummer the sun rises behind you. At midwinter it sets in front of you. Today people crowd here in June. But the feast in the village was in December, so this evening was probably the great moment.",
+    "text": "This is Stonehenge, on the open grassland of Salisbury Plain, three kilometres from the village. It is the same day, a few minutes before sunset. On your left stands the Heel Stone, more than thirty tonnes, never shaped by anybody. Ahead, the circle stands black against the sun. The whole monument lies on one line. At midsummer the sun rises behind you. At midwinter it sets in front of you. Today people crowd here in June. But the feast in the village was in December, so this evening was probably the great moment.",
     "know": "The line of the monument is measured. Which of the two days mattered more is a judgement. The pigs, killed in midwinter, speak for this one.",
     "shows": [
      {
@@ -2700,7 +2727,7 @@
      "lintels",
      "heel"
     ],
-    "text": "This is Stonehenge today, with the visitors left out. Seventeen of the thirty uprights still stand, with six of their lintels. The rest fell, or were broken up and carried away. Until 1915 you could even buy Stonehenge. A local man did, at an auction, and three years later he gave it to the nation.",
+    "text": "This is Stonehenge today, in the south of England, with the visitors left out. Seventeen of the thirty uprights still stand, with six of their lintels. The rest fell, or were broken up and carried away. Until 1915 you could even buy Stonehenge. A local man did, at an auction, and three years later he gave it to the nation.",
     "know": "We show today’s ruin from published plans, not from a scan. Fallen stones are placed by eye."
    },
    {
@@ -2932,6 +2959,27 @@
    "cite": "Terrain Tiles on AWS, with laser heights of the Environment Agency",
    "url": "https://registry.opendata.aws/terrain-tiles/",
    "note": "Contains public sector information licensed under the Open Government Licence v3.0."
+  },
+  {
+   "id": "brace2019",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "S. Brace and others, Ancient genomes indicate population replacement in Early Neolithic Britain, Nature Ecology & Evolution 3, 2019 (abstract read)",
+   "url": "https://doi.org/10.1038/s41559-019-0871-9"
+  },
+  {
+   "id": "unesco373",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "UNESCO World Heritage Centre, Stonehenge, Avebury and Associated Sites",
+   "url": "https://whc.unesco.org/en/list/373"
+  },
+  {
+   "id": "livescience-druids",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Live Science, Did druids build Stonehenge?, with C. Malone and R. Hutton",
+   "url": "https://www.livescience.com/did-druids-build-stonehenge"
   }
  ]
 }
