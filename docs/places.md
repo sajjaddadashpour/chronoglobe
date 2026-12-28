@@ -107,6 +107,17 @@ keeps flat faces and only loses its knife edge. `bake.py` copies `view` into `li
 A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
 joints of large blocks of that height, in metres.
 
+### Banded sandstone, open land and long places (made for Petra)
+
+- `bands: [strength, crust, brightness]` on a material gives it the red, ochre and pale beds of Petra's sandstone, worked out in the
+  shader, so nothing is downloaded. `strength` 1 is living rock, 0 keeps the material's own colour and takes only the grain from the scan.
+  `crust` is how much rain has streaked an open cliff dark. `brightness` is the mean brightness of the scan it lies on (plaster .5,
+  limestone and ashlar .4, earth .12).
+- `open: [r, g, b]` under `view` tints the light of the sky outside the box of the traced light. Warm ground throws warm light back, and
+  outside the box nothing else tells the viewer so.
+- `shadow: { at, r, follow: true }` lets the wide shadow picture move along with the visitor. Use it where a place is longer than about 600 m.
+- `S.troupes.push({ path, speed, who })` also knows `donkey` and `goat`.
+
 Walls cut into many small triangles, as in Teotihuacan, are taken for slim things, and light leaks through them. Set `slim` under
 `light` in `site.json` to about .03 for such a place (the default is .4). Teotihuacan's `surfaces.py` makes a place's own surfaces
 from CC0 scans, and its `hand.mjs` bends walls and roughens paint edges: both can be reused. `bar()` in `lib.mjs` turns its faces
@@ -269,3 +280,20 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 - The house was dug again in 2024-26. We could not open those reports; they may correct the plan.
 - The music (`music.py`) is invented. The three Egyptian words (`words.py`) follow cuneiform spellings found at Amarna. Neither
   clip, nor the guide, has been listened to by a person yet.
+
+## Petra: sources and what still needs checking
+
+The canyon, the Treasury and the city of Aretas IV, about 30 CE, with the tents of 312 BCE before it and today's ruins after it.
+`terrain.py` makes the land, `land.mjs` the cliffs, `treasury.mjs`, `siq.mjs` and `city.mjs` the buildings, `life.mjs` who stands where.
+
+- The land is a 30 m height grid, so the bed of the canyon is ours, and so is the surface of every cliff. No scan is used.
+- The Treasury follows the sizes printed in Dalman (1908, out of copyright) and Haddad (2015). Its worn figures are carved anew from the descriptions; the
+  Amazons are dressed. Its date is open: we show the common view, Aretas IV, and say so.
+- Whether every building shown was finished by 30 CE is not known. The Great Temple and the temple of Dushara are the least certain.
+- The number and places of the tomb fronts, houses and shops are guesses, and so are all plants of the garden.
+- The carved prayer is a real text, but it stands on the plateau behind the Monastery. It is carved here so that visitors can read it.
+  `inscription.py` uses the typeface Noto Sans Nabataean (OFL), not the hand of the carver.
+- `voices.py` speaks the words of the coins and of the prayer. Vowels and stress are worked out from the Aramaic of that time. No specialist has checked them.
+- The music (`music.py`) is invented. Nobody has listened to the guide from beginning to end yet.
+- We read only the abstract of Anderson (2020) on the camel carving.
+- Jordan's Department of Antiquities was asked for its view on 28 December 2026. There is no answer yet.

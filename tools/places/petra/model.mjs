@@ -3,7 +3,7 @@
 import { materials as plants } from '../plants.mjs';
 import { city, pads } from './city.mjs';
 import { cliff, country, face, ground, level, lines } from './land.mjs';
-import { canyon, cuts, theatre, tombs } from './siq.mjs';
+import { canyon, cuts, TH, theatre, tombs } from './siq.mjs';
 import { life, tents } from './life.mjs';
 import { hole, treasury, world } from './treasury.mjs';
 
@@ -30,13 +30,15 @@ export const materials = {
   person: { colour: 'ffffff', surface: 'cloth', rough: .9 }, goathair: { colour: '3a302a', surface: 'cloth', rough: .97 },
   hide: { colour: 'ffffff', surface: 'cloth', rough: .85 },
   ...plants,
+  flame: { colour: 'ffb060', surface: 'polished', rough: 1, glow: 3 },
+  bronze: { colour: '7d5c34', surface: 'polished', rough: .45, metal: .8 },
   carved: { colour: 'c08463', surface: 'plaster', rough: .92, bands: [1, .1, .5], picture: 'carved', bump: .5 },
   figure: { colour: 'c08463', surface: 'plaster', ...sand, bands: [1, .1, .5], bump: .5 },
 };
 
 export function build(S) {
   const ruin = S.phase === 'after', none = S.phase === 'before';
-  if (!build.done) { build.done = true; level([{ at: [4, -8], half: [16, 16], rot: 0, z: 0, fall: 16 }]); pads(); }
+  if (!build.done) { build.done = true; level([{ at: [4, -8], half: [16, 16], rot: 0, z: 0, fall: 16 }]); pads(); level([{ at: [TH.x + 7, TH.y], half: [13, 26], rot: 0, z: ground(TH.x + 8, TH.y), fall: 5 }]); }
   country(S, ruin);
   const tight = (x, y) => x > 26 && y > -5;
   // The cliffs, flattened where the Treasury's front was cut
@@ -48,4 +50,6 @@ export function build(S) {
 }
 const run = (p, a, b) => { let s = 0, A = 0, B = 0; for (let i = 1; i < p.length; i++) { s += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (p[i][0] === a[0] && p[i][1] === a[1]) A = s; if (p[i][0] === b[0] && p[i][1] === b[1]) B = s; } return [A, B]; };
 const [g0, g1] = run(lines.south, [1.9, -16.7], [-9.1, 6.7]), GAP = [{ from: g0 - 2.5, to: g1 + 2.5, z: 44, o: 0 }];
-export const fine = () => (el, mat) => 0;
+// How finely light is stored for each part, in metres a point; 0 for the grid alone (fine.py). Copies share one shape and take the grid.
+const FINE = { treasury: .11, 'treasury-recess': .3, 'god-blocks': .05, inscription: .05, 'street-of-facades': .3, 'east-cliff-tombs': .4, theatre: .2, 'great-temple': .2, 'temple-court': .25, elephants: .2, pavilion: .12, pool: .3, 'qasr-al-bint': .2, 'winged-lions': .25 };
+export const fine = () => (el, mat, copies) => copies || mat === 'water' || mat === 'flame' ? 0 : FINE[el] || 0;

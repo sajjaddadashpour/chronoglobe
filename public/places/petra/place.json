@@ -940,7 +940,7 @@
     }
    ],
    "phases": {
-    "before": "absent",
+    "before": "standing",
     "complete": "standing",
     "after": "absent"
    },
@@ -969,6 +969,30 @@
     "after": "absent"
    },
    "why": "Illustration of a trade that is well recorded."
+  },
+  {
+   "id": "fires",
+   "building": "life",
+   "name": "Lamps and the altar fire",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Oil lamps on stone stands in the hall of the Treasury, and incense burning on the altar of Dushara.",
+   "assumed": [
+    "Lamps in this hall, and their shape.",
+    "That a fire burned here in the day."
+   ],
+   "sources": [
+    {
+     "id": "strabo",
+     "says": "They burn frankincense every day (16.4.26)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "Strabo writes of daily incense on house roofs. These fires are ours."
   },
   {
    "id": "camp",
@@ -1278,6 +1302,14 @@
     [
      -439.43,
      244.64
+    ],
+    [
+     -424.4,
+     264
+    ],
+    [
+     -424.4,
+     316
     ]
    ]
   },
@@ -1408,6 +1440,7 @@
   "people",
   "animals",
   "camp",
+  "fires",
   "inscription",
   "east-cliff-tombs",
   "street-of-facades",
@@ -1676,11 +1709,14 @@
    "363": "three sixty three",
    "312 BCE": "three twelve B C",
    "36 CE": "thirty six C E",
-   "Dushara": "Dooshahra",
-   "Ubaydu": "Oobydoo",
-   "Obodat": "Obodaht",
-   "Syllaeus": "Sillayus",
-   "Athenodorus": "Athenodorus"
+   "50 and 25 BCE": "fifty and twenty five B C",
+   "1st century BCE": "first century B C",
+   "2nd century CE": "second century C E",
+   "1st century CE": "first century C E",
+   "1.2 km": "one point two kilometres",
+   "45 rows": "forty five rows",
+   "4,000 to 6,000": "four thousand to six thousand",
+   "400s to the 600s": "four hundreds to the six hundreds"
   }
  },
  "voices": [
@@ -2138,13 +2174,13 @@
    {
     "title": "A street of tombs",
     "at": [
-     -222,
-     166
+     -251,
+     197
     ],
     "look": [
-     -262,
-     172,
-     -9
+     -292,
+     205,
+     -8
     ],
     "via": [
      [
@@ -2158,6 +2194,18 @@
      [
       -203,
       142
+     ],
+     [
+      -218,
+      158
+     ],
+     [
+      -227,
+      176
+     ],
+     [
+      -236,
+      194
      ]
     ],
     "elements": [
@@ -2170,23 +2218,15 @@
    {
     "title": "Seats cut through graves",
     "at": [
-     -419,
-     292
+     -434.5,
+     290
     ],
     "look": [
-     -455,
-     290,
-     -22
+     -462,
+     293,
+     -17
     ],
     "via": [
-     [
-      -236,
-      194
-     ],
-     [
-      -248,
-      202
-     ],
      [
       -279,
       212
@@ -2204,14 +2244,22 @@
       258
      ],
      [
-      -416,
+      -412,
       276
+     ],
+     [
+      -415,
+      290
+     ],
+     [
+      -425.3,
+      290
      ]
     ],
     "elements": [
      "theatre"
     ],
-    "text": "Several thousand people found a seat on this hillside. To make room, the masons cut straight through older tombs. Nobody put up a building here: every row is the mountain itself. A theatre is a Greek idea, and Aretas wanted one. His people had lived in tents only a few lifetimes before.",
+    "text": "Several thousand people found a seat on this hillside. To make room, the masons cut straight through older tombs. Nobody laid a stone for these rows. They are the mountain itself. A theatre is a Greek idea, and Aretas wanted one. His people had lived in tents only a few lifetimes before.",
     "know": "It has about 45 rows. Sources count from 4,000 to 6,000 seats. The stage wall is our reconstruction."
    },
    {
@@ -2227,15 +2275,19 @@
     ],
     "via": [
      [
-      -417,
-      280
+      -425.3,
+      290
      ],
      [
-      -425,
+      -415,
+      290
+     ],
+     [
+      -416,
       305
      ],
      [
-      -422,
+      -420,
       336
      ],
      [
@@ -2318,6 +2370,10 @@
     ],
     "via": [
      [
+      -720,
+      753.5
+     ],
+     [
       -760,
       764
      ],
@@ -2374,20 +2430,20 @@
       749.6
      ],
      [
-      -878.6,
-      751.2
+      -878.7,
+      750
      ],
      [
-      -872.6,
-      750.5
+      -872.8,
+      749.3
      ],
      [
-      -866.7,
-      749.9
+      -866.8,
+      748.8
      ],
      [
-      -862.1,
-      749.4
+      -862.2,
+      748.3
      ],
      [
       -861.4,
@@ -2407,7 +2463,7 @@
      "pavilion",
      "garden"
     ],
-    "text": "An old map called this place a market. In 1998 the archaeologist Leigh-Ann Bedal dug here, and found a swimming pool almost as long as an Olympic one. It was more than two metres deep, with a painted pavilion on an island in the middle. In a desert this was the loudest thing a king could say: I have water to play with. Below it lay a garden with shade and channels. A generation or two before, planting a tree was still against the law of the tents.",
+    "text": "An old map called this place a market. In 1998 the archaeologist Leigh-Ann Bedal dug here, and found a swimming pool almost as long as an Olympic one. It was more than two metres deep, with a painted pavilion on an island in the middle. In a desert this was the loudest thing a king could say: I have water to play with. Below it lay a garden with shade and channels. In the time of the tents, planting a tree here cost a man his life.",
     "know": "The pool and the island are found. The plants are our guess.",
     "shows": [
      {
@@ -2432,12 +2488,12 @@
    {
     "title": "The god of the mountains",
     "at": [
-     -1092,
-     868
+     -1078,
+     867
     ],
     "look": [
-     -1105,
-     835,
+     -1104,
+     838,
      -49
     ],
     "via": [
@@ -2454,20 +2510,20 @@
       756.1
      ],
      [
-      -862.1,
-      749.4
+      -862.2,
+      748.3
      ],
      [
-      -866.7,
-      749.9
+      -866.8,
+      748.8
      ],
      [
-      -872.6,
-      750.5
+      -872.8,
+      749.3
      ],
      [
-      -878.6,
-      751.2
+      -878.7,
+      750
      ],
      [
       -878.8,
@@ -2491,10 +2547,6 @@
      ],
      [
       -1064,
-      874
-     ],
-     [
-      -1080,
       874
      ]
     ],
@@ -2538,13 +2590,13 @@
    {
     "title": "Empty seats",
     "at": [
-     -419,
-     292
+     -434.5,
+     290
     ],
     "look": [
-     -455,
-     290,
-     -22
+     -462,
+     293,
+     -17
     ],
     "via": [
      [
@@ -2608,8 +2660,16 @@
       258
      ],
      [
-      -416,
+      -412,
       276
+     ],
+     [
+      -415,
+      290
+     ],
+     [
+      -425.3,
+      290
      ]
     ],
     "elements": [
@@ -2631,11 +2691,15 @@
     ],
     "via": [
      [
-      -417,
-      280
+      -425.3,
+      290
      ],
      [
-      -425,
+      -415,
+      290
+     ],
+     [
+      -416,
       305
      ],
      [
@@ -2689,12 +2753,12 @@
    {
     "title": "The walls that stayed",
     "at": [
-     -1092,
-     868
+     -1078,
+     867
     ],
     "look": [
-     -1105,
-     835,
+     -1104,
+     838,
      -49
     ],
     "via": [
@@ -2712,10 +2776,6 @@
      ],
      [
       -1064,
-      874
-     ],
-     [
-      -1080,
       874
      ]
     ],

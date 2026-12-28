@@ -6,7 +6,7 @@
 
 Strabo (16.4.26), after his friend Athenodorus who lived in Petra: they go out without tunics, with girdles about their loins and
 slippers on their feet, and purple is for the king. Tomb figures and coins show long dress and cloaks as well. So the labourers here
-wear the hip cloth, the others a long shirt, some with a cloak. Every colour, face, build and pose is a guess, and nobody's portrait.
+wear the hip cloth, the others a long shirt. Every colour, face, build and pose is a guess, and nobody's portrait.
 The cutting, posing and draping are those of the Teotihuacan model; the beards are here.
 PEOPLE_WORK: folder for unfinished work. HUMAN_PACK: a copy of the body data, if it is already on this computer.
 """
@@ -63,25 +63,7 @@ def head(b, B, P, who):
     return parts, E, k
 
 
-plain_fall, plain_tunic, under = A.fall, A.D.tunic, {}
-
-
-def tunic(*a, **k):
-    out = plain_tunic(*a, **k)
-    under['f'] = out[1]
-    return out
-
-
-def fall(steps, faces, v, f, *a, log='', **k):
-    """The shoulder cloth falls on the shirt that is worn, not only on the body, or the shirt shows through it."""
-    if log.endswith('shawl'):
-        shirt = np.load(os.path.join(A.WORK, f'teo-{log.split()[0]}-tunic.npy'))
-        solid = np.concatenate([steps[-1], shirt])
-        steps, faces, k['gap'], k['move'] = [solid, solid], np.concatenate([A.tris(faces), A.tris(under['f']) + len(steps[-1])]), .011, 2
-    return plain_fall(steps, faces, v, f, *a, log=log, **k)
-
-
-A.make_body, A.head, A.fall, A.D.tunic = make_body, head, fall, tunic
+A.make_body, A.head = make_body, head
 SKIN = 'skin_{}_caucasian_{}.jpg'
 LEAD = {'L': ((-.06, .10, -.27), (.02, .275, .88)), 'R': ((.03, -.10, -.26), (.24, -.22, 1.02))}  # one hand on the rope
 BASE = dict(hair=(34, 26, 22), grip={'L': .3, 'R': .3}, palm=A.FLAT, seed=1, tan=(.80, .64, .52), age=.3)
@@ -91,15 +73,15 @@ face = A.face
 PEOPLE = {
     'leader': dict(BASE, sex='male', age=.22, build=(.35, -.45), skin=SKIN.format('young', 'male'), tall=1.68, dress='tunic', long=1.02, tunic=CREAM, tstripe=MADDER, trim=MADDER, band=(214, 198, 160), arms=LEAD, grip={'L': .35, 'R': .85}, palm={'L': (1, 0, .1), 'R': (0, 1, .1)}, step=.05, seed=2, beard=.5, tan=(.70, .54, .43), locks=LOCKS,
         face=face(nose__hump_incr=.6, nose__scale_vert_incr=.3, cheek__bones_incr=.5, head__rectangular=.4)),
-    'trader': dict(BASE, sex='male', age=.52, build=(.05, .45), skin=SKIN.format('middleage', 'male'), tall=1.66, dress='tunic', long=1.20, tunic=WHITE, tstripe=INDIGO, trim=INDIGO, trim2=OCHRE, shawl=INDIGO, sstripe=OCHRE, arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, seed=4, turn=.14, beard=1., locks=dict(LOCKS, long=.040, recede=.008),
+    'trader': dict(BASE, sex='male', age=.52, build=(.05, .45), skin=SKIN.format('middleage', 'male'), tall=1.66, dress='tunic', long=1.20, tunic=WHITE, tstripe=INDIGO, trim=INDIGO, arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, seed=4, turn=.14, beard=1., locks=dict(LOCKS, long=.040, recede=.008),
         face=face(nose__hump_incr=.4, nose__volume_incr=.4, head__square=.4, cheek__volume_incr=.3)),
     'porter': dict(BASE, sex='male', age=.08, build=(.7, -.45), skin=SKIN.format('young', 'male'), tall=1.64, dress='kilt', cloth=OCHRE, trim=MADDER, band=MADDER, arms=A.HOLD, palm=A.CUP, grip={'L': .35, 'R': .35}, carry='jar', step=.05, seed=6, tan=(.62, .47, .37), locks=dict(LOCKS, long=.050),
         face=face(nose__scale_vert_incr=.3, chin__prominent_incr=.4, head__oval=.4)),
-    'elder': dict(BASE, sex='male', age=.93, build=(-.35, -.4), skin=SKIN.format('old', 'male'), tall=1.60, dress='tunic', long=1.22, tunic=(226, 214, 186), tstripe=BROWN, trim=BROWN, trim2=CREAM, shawl=BROWN, arms=A.DOWN, hair=(156, 150, 142), seed=5, nod=.05, beard=1.5, tan=(.76, .64, .54), locks=dict(LOCKS, long=.036, recede=.014),
+    'elder': dict(BASE, sex='male', age=.93, build=(-.35, -.4), skin=SKIN.format('old', 'male'), tall=1.60, dress='tunic', long=1.22, tunic=(226, 214, 186), tstripe=BROWN, trim=BROWN, arms=A.DOWN, hair=(156, 150, 142), seed=5, nod=.05, beard=1.5, tan=(.76, .64, .54), locks=dict(LOCKS, long=.036, recede=.014),
         face=face(head__age_incr=.6, nose__hump_incr=.8, cheek__volume_decr=.6, ears__scale_incr=.4)),
     'priest': dict(BASE, sex='male', age=.42, build=(.0, -.1), skin=SKIN.format('middleage', 'male'), tall=1.70, dress='tunic', long=1.24, tunic=WHITE, trim=OCHRE, band=OCHRE, arms=A.HOLD, palm=A.CUP, grip={'L': .3, 'R': .3}, carry='bowl', seed=8, beard=.8, locks=LOCKS,
         face=face(head__oval=.5, nose__hump_incr=.5, eyes__scale_incr=.2)),
-    'wife': dict(BASE, sex='female', age=.35, build=(-.1, .2), skin=SKIN.format('young', 'female'), tall=1.57, dress='tunic', long=1.16, wide=.39, tunic=MADDER, tstripe=OCHRE, trim=OCHRE, trim2=MADDER, shawl=CREAM, sstripe=MADDER, arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, seed=9, turn=-.12, tan=(.84, .69, .58), comb=dict(wave=.06), knot=1.05,
+    'wife': dict(BASE, sex='female', age=.35, build=(-.1, .2), skin=SKIN.format('young', 'female'), tall=1.57, dress='tunic', long=1.16, wide=.39, tunic=MADDER, tstripe=OCHRE, trim=OCHRE, arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, seed=9, turn=-.12, tan=(.84, .69, .58), comb=dict(wave=.06), knot=1.05,
         face=face(head__oval=.4, nose__hump_incr=.3, eyes__scale_incr=.2)),
     'girl': dict(BASE, sex='female', age=.05, build=(-.2, -.3), skin=SKIN.format('young', 'female'), tall=1.54, dress='tunic', long=1.12, tunic=INDIGO, tstripe=CREAM, trim=CREAM, arms=A.HOLD, palm=A.CUP, grip={'L': .3, 'R': .3}, carry='jar', step=.03, seed=11, tan=(.76, .60, .49), comb=dict(wave=.04),
         face=face(head__oval=.6, chin__width_decr=.3)),

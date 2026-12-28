@@ -93,11 +93,24 @@
     52,
     19
    ]
+  },
+  "after": {
+   "origin": [
+    -60.0,
+    -62.0,
+    -10.0
+   ],
+   "size": [
+    91,
+    52,
+    19
+   ]
   }
  },
  "made_from": {
-  "before": "4846098be2a4e47cdbfc931392a90f6b7823d3ec5ce73dd5bff9f450ba05d3a2",
-  "complete": "f66bbe0192c3e72f7958df8994cc95aa2ca2e363115e88bd60266a8ca1d51541"
+  "before": "6e492113c76b32d7bfc7c69c117135884d2d3d36c8d09ff357699d5ac628a0ec",
+  "complete": "b60b1eeffc6375413f8d1297f6d9c20c78e1ee9da86d12c77c4f63d6fd4805c5",
+  "after": "1192aa84b5a0c20401926fea18e61b07eac557a924eea700db34c8b853448f27"
  },
  "fine": {}
 }

@@ -1,19 +1,19 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/petra/place.json": "ddd7460ab26ae8629ed19d149ea827dc9b732b86aaac48ad5a8e885d8863c032",
+  "public/places/petra/place.json": "102947f13b30a792429a41f8d61b47c751b60418d224b396b6663bff2eaa9253",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/petra/model.mjs": "0af7751a4c059fe8e80d6e0ef3419dbfcea4a4e7d58095368ced8f2a43dded00",
+  "tools/places/petra/model.mjs": "3d0363287f9c9e9d5bcb9ceca69690aaef3005ff0a0f621d7fcbe808970834a6",
   "tools/places/petra/terrain.json": "c285f8d816efe3295ec60a01484b8e98d15925976ad56e6878465b1070dfe5d2",
   "public/places/petra/reliefs.json": "30da260e1d90e26f523d315d5096bd4eba327f4b45c9853d8129b4eaa6c9c72d",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/petra/city.mjs": "0560f2fea2f500f2a90c374b71a32334ebea04829f4056daed96e303256f20b9",
+  "tools/places/petra/city.mjs": "dfafd9c2e390c57e52d7c5bbd36d703fc6e8d8ca7f35e97e46bc767ac132b365",
   "tools/places/petra/land.mjs": "85bc22bb5d60d8354bf915eb402ffd3cefdc630347320dbca23ffa2ec5106e8d",
-  "tools/places/petra/life.mjs": "13d6acf37db5a19f18e9571b255bd10c0e6c444f1bcf75215c6e46468c755379",
+  "tools/places/petra/life.mjs": "52d26619375c46037627eb3adec503bd018eae44edebe3a1662de556571624fe",
   "tools/places/petra/lines.json": "f8ff084084aedbab1e6567e33a5f88515f5dbfc98e276959c87a1e55d7c0196f",
   "tools/places/petra/shapes.mjs": "efa97f034e3bd573cad5b2c0a6b78e59958b6f2fbe64b40f77903a7ff2dde059",
-  "tools/places/petra/siq.mjs": "e96b3f77b803a94779790cb16ab457899d0dd3e7b0dc21bebc921be39c013925",
+  "tools/places/petra/siq.mjs": "d1ca643f85c7abe8129d310066da86df7a8c1ca680d67d045700c7922d598d93",
   "tools/places/petra/treasury.mjs": "0f4c4225e3ca59c8f89317aaa211986fc2f551fde2e8fa7b81cc020f229d84fc"
  },
  "phases": {
@@ -21,14 +21,15 @@
    "elements": [
     "camp",
     "cliffs",
-    "land"
+    "land",
+    "people"
    ],
-   "triangles": 635406,
-   "bytes": 1982148,
-   "shape": "eb75ea2413a6de09a140c1f8ac2edc94693f6b3b1f9dd0ef2867362d39abf4cf",
+   "triangles": 635658,
+   "bytes": 1990536,
+   "shape": "6e492113c76b32d7bfc7c69c117135884d2d3d36c8d09ff357699d5ac628a0ec",
    "files": {
-    "model-before.glb": "aa594c08df9a2000adba9fa77736d6cb7e702ba2f4f611a9ec6adbf09433d6cd",
-    "walk-before.json": "574320deb315f03ca56778b9d8f89907b5ff0e18c99173870d3b9d736fb8805e"
+    "model-before.glb": "240107bc15b14bafb39048b8b4c46f6020c0361e9a5ae9d5273aec668e8035d4",
+    "walk-before.json": "95c2543ed34ad5283a6a5d275d4613cbecf8fe788e7a7dff8f7a71a694f72e4c"
    }
   },
   "complete": {
@@ -40,6 +41,7 @@
     "cliffs",
     "east-cliff-tombs",
     "elephants",
+    "fires",
     "garden",
     "god-blocks",
     "great-temple",
@@ -64,12 +66,12 @@
     "trees",
     "winged-lions"
    ],
-   "triangles": 4779536,
-   "bytes": 5269612,
-   "shape": "f66bbe0192c3e72f7958df8994cc95aa2ca2e363115e88bd60266a8ca1d51541",
+   "triangles": 4798194,
+   "bytes": 6417036,
+   "shape": "b60b1eeffc6375413f8d1297f6d9c20c78e1ee9da86d12c77c4f63d6fd4805c5",
    "files": {
-    "model-complete.glb": "3c4e3218477109518043b66018d2b72b69750043bddfa4d29c2b526d70910a7d",
-    "walk-complete.json": "f2d32eafa479cf5452ff497f8ce25a382b70b72bc8776386f78c860beca14477"
+    "model-complete.glb": "d535426d55f402dec51c0e84d586eec7473436dff30bd3796d666da568eb6a8c",
+    "walk-complete.json": "f1c1c474c702ead0b2644947ac201673e6ad6b7effaabde108cfcc260659f9ae"
    }
   },
   "after": {
@@ -97,12 +99,12 @@
     "trees",
     "winged-lions"
    ],
-   "triangles": 1466260,
-   "bytes": 3561780,
-   "shape": "9a8e314a42f68fefc0cb80c6aba1f5f54eed1338042fc5a27cdd4c05c4c82a76",
+   "triangles": 1480538,
+   "bytes": 4554216,
+   "shape": "1192aa84b5a0c20401926fea18e61b07eac557a924eea700db34c8b853448f27",
    "files": {
-    "model-after.glb": "5892514d349c4fa72f5454076538b18089cd0612a6d24d0146a85d5283a3eacd",
-    "walk-after.json": "6d16e11c056243d8a7f215980181dabd31ee3fdd9701acffec2db335f38fafd6"
+    "model-after.glb": "bef5ed8f83bbb75712e9639378664705e37aaf588c40d84c53a63f4f5156d256",
+    "walk-after.json": "2e62c522f3ec18b9342113d99890b0a09b35e9556ccbff71e37c8c7b46d07d71"
    }
   }
  }
