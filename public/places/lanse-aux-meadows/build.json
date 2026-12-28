@@ -1,14 +1,15 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/lanse-aux-meadows/place.json": "8b4e3c92aa409a42130fe89eeb541e366a1f54b69423a5683758256bcea73835",
+  "public/places/lanse-aux-meadows/place.json": "98af3d25a846d8f0b56e3f851fc91b05d36ab7da2fc61e591cd3a7bf3c65c935",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/lanse-aux-meadows/model.mjs": "c6d5c42d769dd090a3cdf4815df07f90882b455290cd1613c8baeb983ae82666",
+  "tools/places/lanse-aux-meadows/model.mjs": "5e6b78eb51668803bab31a729334af6eca44fb222adf31496164a0c05fd6385c",
   "tools/places/lanse-aux-meadows/terrain.json": "4737e5e05150cb07ee2fee781b5916f4349da63792b54ba8f6b2aa87682086eb",
   "public/places/lanse-aux-meadows/reliefs.json": "2248a24a5031ec4491dd341b3dd33a9ecad82c6536edc5c6220bcf4c477fb8a1",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/lanse-aux-meadows/boats.mjs": "dc6f2eba5bb2a37eb53cf5e91083e5592f858dbf05fc6c5c1191106ebc0ee483",
-  "tools/places/lanse-aux-meadows/land.mjs": "d09f2709f2dfb7fab1005d434abc6c98a3a14cf4536e714bee57fd572d4f2690",
+  "tools/places/lanse-aux-meadows/land.mjs": "b7000500667176bb174526d103f7467690bcffe3503ee45c9413d36825ee9d73",
   "tools/places/lanse-aux-meadows/life.mjs": "e8baf675f8a0f76011fc4ef3aca01e3748f6ef00e8eee84fc616c67050259b18",
   "tools/places/lanse-aux-meadows/plan.json": "ee33745366da27f6fc775680e0c8cb50d9bc103a0eb98f4864ebbc315e83f305",
   "tools/places/lanse-aux-meadows/things.mjs": "e3e5ab80257f303d50b69bb7b1f63d04da83e9441dcc7752336a537befe25195",
@@ -23,12 +24,13 @@
     "shore",
     "woods"
    ],
-   "triangles": 4387886,
-   "bytes": 970252,
-   "shape": "944a916c4fc796835ad4f313de257b948b03be78004d0e12dbe38842644c64ba",
+   "triangles": 4244782,
+   "bytes": 980304,
+   "shape": "d3931af76f886d7a3419bd5bd896c0d883abe3371580e87af4aaba256c34a054",
    "files": {
-    "model-before.glb": "d60856c7fc48848241b2d10e2d878a111f431894ad7e631d5e3535212acf8be6",
-    "walk-before.json": "5faf2d443d74a8f12d13d4e529b6b64f979eab69b2dd7b2d5e2b42cf5afe894f"
+    "model-before.glb": "2cd51a24a2af7f95cb02113f69f2ac6aed520a26f5e348fcb4270eaeefe57c08",
+    "walk-before.json": "202ddfc1ec36002c264926d8d938e6f71b6ffc7c3e5d8b75dba6acf0a4a6d77e",
+    "nature-before.bin.gz": "5adcd6f6550456d0f2ba1a086b9ca3361c828e1a81de80d827f8881a4e549d73"
    }
   },
   "complete": {
@@ -59,12 +61,13 @@
     "woods",
     "yard"
    ],
-   "triangles": 5192692,
-   "bytes": 3545092,
-   "shape": "e5cfe3dfc1df239e845115dac6a9cb119de1fef3ddfd46e0959ae7768a8306c9",
+   "triangles": 5637000,
+   "bytes": 3485384,
+   "shape": "74652b88c6a0b40b061d1192d612988abb1132cb5f03492dc58e30af4e24fefd",
    "files": {
-    "model-complete.glb": "ad3607e94b2733ed7692bee829521e5189211ceb50ce2ed1f25c9acbad8a7c23",
-    "walk-complete.json": "e4405f8dd8b5c3ce3b19a11e0af042bbe3a64d066ea8433c8260b7540ce25212"
+    "model-complete.glb": "b277c8a72df2c09ec6aad27a451d717f5d3b4cd4a422030e8e1e8eb96618960b",
+    "walk-complete.json": "2bedd77fc4d9d4f355f3f13459e5708484b67ce1fbe00cf61c93d88f517b5517",
+    "nature-complete.bin.gz": "d2eb8fb9ac3d049800d28818098dd17c5725b5070d4a266e0f0b985d6b77a6c8"
    }
   },
   "after": {
@@ -83,12 +86,13 @@
     "shore",
     "woods"
    ],
-   "triangles": 1319902,
-   "bytes": 972072,
-   "shape": "5118ad043c8b497ff40da452e14e959cc4e912c4c7be09dc01b1496475fd5c40",
+   "triangles": 1254618,
+   "bytes": 985436,
+   "shape": "4582e16d41c653723ad0f744101c5dd04b562757fd2448585bb7d0d95ff118f6",
    "files": {
-    "model-after.glb": "3935d8826d77d57d4ea0604ba2050b36b1ff74a13207d293fe43988f54b6e228",
-    "walk-after.json": "bd5156e0c541e99709ff2a68f76f1558aeac069ff8c8e0c17a94e3c41579e817"
+    "model-after.glb": "8dce2d93fcbecbc6c192844375496ed2e2cad86929336b5cb382df001c1fefa4",
+    "walk-after.json": "d1d0cee896301ad19fd3cc35e08751d92de90c6f20a6c2c543025a218daa9297",
+    "nature-after.bin.gz": "5adcd6f6550456d0f2ba1a086b9ca3361c828e1a81de80d827f8881a4e549d73"
    }
   }
  }

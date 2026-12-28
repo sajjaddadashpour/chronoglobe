@@ -3,39 +3,47 @@
   "at": [
    [
     0.0,
+    "This is the northern tip of Newfoundland, in Canada."
+   ],
+   [
+    4.09,
     "It is 1960."
    ],
    [
-    2.04,
+    6.13,
+    "Norse people from Greenland had a camp here, over nine hundred years ago."
+   ],
+   [
+    11.05,
     "The turf roofs fell in long ago, and grass grew over the walls."
    ],
    [
-    6.39,
+    15.4,
     "A Norwegian explorer, Helge Ingstad, goes from village to village and asks about old ruins."
    ],
    [
-    12.8,
+    21.81,
     "A local fisherman, George Decker, leads him to this meadow."
    ],
    [
-    17.07,
+    26.08,
     "People here had always known the low ridges."
    ],
    [
-    20.27,
+    29.28,
     "They took them for an old Indigenous camp."
    ],
    [
-    23.77,
+    32.78,
     "The meeting of Ingstad and Decker is recorded."
    ],
    [
-    27.23,
+    36.24,
     "How high the ridges stood here is our guess."
    ]
   ],
-  "seconds": 29.6,
-  "words": "4f310635d062"
+  "seconds": 38.6,
+  "words": "7152f959b861"
  },
  "after-1": {
   "at": [
@@ -75,91 +83,129 @@
   "at": [
    [
     0.0,
-    "The year is 1021."
+    "You are standing on the northern tip of Newfoundland, a large island off the east coast of Canada."
    ],
    [
-    2.28,
-    "We know that exactly."
+    6.05,
+    "The year is 1021, more than four hundred and fifty years before Columbus."
    ],
    [
-    4.28,
-    "For no other moment before Columbus can anyone name the year when Europeans stood in the Americas."
+    11.79,
+    "The people on this beach are Norse."
    ],
    [
-    10.92,
-    "These people came from Greenland, over two thousand kilometres by sea."
+    14.31,
+    "They speak the language of the Vikings, but they come from Greenland, more than two thousand kilometres away by sea."
    ],
    [
-    15.66,
-    "They are not here to settle."
+    21.59,
+    "Their families had moved there from Iceland only a generation before."
    ],
    [
-    17.76,
-    "This is a base camp, for mending ships and for waiting out the winter."
+    26.36,
+    "Today this place is called L'Anse aux Meadows."
    ],
    [
-    22.28,
-    "Walk up with me."
+    29.6,
+    "It is the first place in the Americas where we can prove that Europeans lived."
    ],
    [
-    24.01,
-    "The answer to how we know the year lies in the mud."
+    35.23,
+    "The buildings were dug up here in the years after 1960."
    ],
    [
-    27.89,
-    "The year comes from a study of wood in 2021."
-   ],
-   [
-    31.64,
-    "Why the camp was built is the reading of Birgitta Wallace, who dug here."
+    39.48,
+    "The year comes from a study of wood, published in 2021."
    ]
   ],
-  "seconds": 36.1,
-  "words": "d3c7408952e6"
+  "seconds": 43.4,
+  "words": "6d56ddfe87de"
  },
  "complete-1": {
   "at": [
    [
     0.0,
-    "The sagas tell of a hunter named Thorhall, on a hungry voyage to these lands."
+    "Did they come to farm, or to rob like Vikings?"
    ],
    [
-    5.18,
-    "He had been promised the best of drinks."
+    3.7,
+    "As far as we can tell, neither."
    ],
    [
-    7.79,
-    "What he got was a bucket, and a walk to the well."
+    6.5,
+    "There was nobody here to rob: no sign was found of other people in this bay at that time."
    ],
    [
-    11.4,
-    "So he made a poem about it."
+    12.47,
+    "And there were no barns, which every Norse farm needed."
    ],
    [
-    13.72,
-    "No wine had touched his lips, he said."
+    16.24,
+    "This was a base camp."
    ],
    [
-    16.81,
-    "Then he sailed away north."
+    18.27,
+    "From here they sailed on to explore, and to fetch what Greenland lacked, above all good wood."
    ],
    [
-    18.95,
-    "The people around you, and the fish on the racks, are our picture of such a day."
+    24.23,
+    "Here they repaired their ships and waited out the winter."
    ],
    [
-    24.26,
-    "The poem is in the Saga of Eirik the Red, written down about 200 years later."
+    27.64,
+    "Come and meet them."
    ],
    [
-    29.91,
-    "No saga names this bay for certain."
+    29.34,
+    "How we know the exact year, you will see in the mud."
+   ],
+   [
+    33.45,
+    "That it was a base, not a farm, is the reading of Birgitta Wallace, who dug here."
+   ],
+   [
+    39.28,
+    "The missing barns are her strongest sign."
    ]
   ],
-  "seconds": 32.3,
-  "words": "cdef0625915b"
+  "seconds": 41.6,
+  "words": "420259e4c5b4"
  },
  "complete-10": {
+  "at": [
+   [
+    0.0,
+    "This looks like red mud, but it is iron ore."
+   ],
+   [
+    3.39,
+    "It grows in the bog, where water brings up iron from below."
+   ],
+   [
+    7.45,
+    "Somebody in the crew knew how to find it."
+   ],
+   [
+    10.35,
+    "In this small house it was dried and roasted."
+   ],
+   [
+    13.56,
+    "For a few kilograms of iron, a whole basket of ore was needed, and a great heap of charcoal."
+   ],
+   [
+    20.3,
+    "Ash with roasted ore was found in this house."
+   ],
+   [
+    23.49,
+    "The amounts come from modern test smelts."
+   ]
+  ],
+  "seconds": 25.9,
+  "words": "ae5d41f9627b"
+ },
+ "complete-11": {
   "at": [
    [
     0.0,
@@ -201,7 +247,7 @@
   "seconds": 32.9,
   "words": "7159ada203ea"
  },
- "complete-11": {
+ "complete-12": {
   "at": [
    [
     0.0,
@@ -217,33 +263,75 @@
    ],
    [
     8.24,
-    "Greenland had only a few thousand people, and it was far away."
+    "Greenland had only about four hundred people then, and it was far away."
    ],
    [
-    12.59,
+    13.08,
     "In the lands to the south there were many people already, whose home it was."
    ],
    [
-    17.45,
+    17.95,
     "The sagas tell of trade with them, and then of killing."
    ],
    [
-    21.28,
+    21.78,
     "So the ships went home, and the turf closed over the floors."
    ],
    [
-    25.75,
+    26.25,
     "That the camp was emptied on purpose is what the finds suggest."
    ],
    [
-    30.02,
+    30.53,
     "The fights are told only in the sagas."
    ]
   ],
-  "seconds": 32.3,
-  "words": "2b1a75616790"
+  "seconds": 32.8,
+  "words": "9f39b1f441d2"
  },
  "complete-2": {
+  "at": [
+   [
+    0.0,
+    "The sagas tell of a hunter named Thorhall, on a hungry voyage to these lands."
+   ],
+   [
+    5.18,
+    "He had been promised the best of drinks."
+   ],
+   [
+    7.79,
+    "What he got was a bucket, and a walk to the well."
+   ],
+   [
+    11.4,
+    "So he made a poem about it."
+   ],
+   [
+    13.72,
+    "No wine had touched his lips, he said."
+   ],
+   [
+    16.81,
+    "Then he sailed away north."
+   ],
+   [
+    18.95,
+    "The people around you, and the fish on the racks, are our picture of such a day."
+   ],
+   [
+    24.26,
+    "The poem is in the Saga of Eirik the Red, written down about 200 years later."
+   ],
+   [
+    29.91,
+    "No saga names this bay for certain."
+   ]
+  ],
+  "seconds": 32.3,
+  "words": "cdef0625915b"
+ },
+ "complete-3": {
   "at": [
    [
     0.0,
@@ -289,7 +377,7 @@
   "seconds": 34.6,
   "words": "cc20fedb1900"
  },
- "complete-3": {
+ "complete-4": {
   "at": [
    [
     0.0,
@@ -331,7 +419,7 @@
   "seconds": 34.1,
   "words": "dab3c04b54b5"
  },
- "complete-4": {
+ "complete-5": {
   "at": [
    [
     0.0,
@@ -373,7 +461,7 @@
   "seconds": 33.1,
   "words": "31108f2f391e"
  },
- "complete-5": {
+ "complete-6": {
   "at": [
    [
     0.0,
@@ -415,7 +503,7 @@
   "seconds": 30.3,
   "words": "d642f70251d8"
  },
- "complete-6": {
+ "complete-7": {
   "at": [
    [
     0.0,
@@ -453,7 +541,7 @@
   "seconds": 30.0,
   "words": "785aef9fe868"
  },
- "complete-7": {
+ "complete-8": {
   "at": [
    [
     0.0,
@@ -499,7 +587,7 @@
   "seconds": 35.8,
   "words": "191d3dec10d6"
  },
- "complete-8": {
+ "complete-9": {
   "at": [
    [
     0.0,
@@ -540,39 +628,5 @@
   ],
   "seconds": 32.9,
   "words": "449f069f9ef0"
- },
- "complete-9": {
-  "at": [
-   [
-    0.0,
-    "This looks like red mud, but it is iron ore."
-   ],
-   [
-    3.39,
-    "It grows in the bog, where water brings up iron from below."
-   ],
-   [
-    7.45,
-    "Somebody in the crew knew how to find it."
-   ],
-   [
-    10.35,
-    "In this small house it was dried and roasted."
-   ],
-   [
-    13.56,
-    "For a few kilograms of iron, a whole basket of ore was needed, and a great heap of charcoal."
-   ],
-   [
-    20.3,
-    "Ash with roasted ore was found in this house."
-   ],
-   [
-    23.49,
-    "The amounts come from modern test smelts."
-   ]
-  ],
-  "seconds": 25.9,
-  "words": "ae5d41f9627b"
  }
 }

@@ -29,6 +29,8 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/sound.mjs` | wind, leaves, birds, the animals of the place, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
 | `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
 | `public/places/edges.mjs` | soft edges for walls that are stored as plain boxes, worked out while a place opens |
+| `public/places/nature.mjs`, `tools/places/nature.mjs` | living nature: grass, mud, shingle, water and solid wood (see below) |
+| `public/places/<slug>/nature-<phase>.bin.gz` | how bare, wet, grown and stony the ground is. Optional. Built |
 | `public/places/marks.mjs` | the glowing line on the ground round buildings that stood right there |
 | `public/places/<slug>/small/`, `surfaces/small/` | the same pictures at half size, for phones. Made by `tools/places/phones.py` |
 | `tools/places/pack.mjs` | packs a model for download, and unpacks it again |
@@ -113,6 +115,46 @@ from CC0 scans, and its `hand.mjs` bends walls and roughens paint edges: both ca
 inwards; `outward()` in Teotihuacan's `model.mjs` turns them round. Changing `bar()` itself would put the stored light of other
 places out of date.
 
+### Living nature
+
+Grass, herbs, mud, peat, shingle, sea, brooks, pools and solid wood, for any place. `public/places/nature.mjs` draws them and
+`tools/places/nature.mjs` stores the map they need. L'Anse aux Meadows was the first to use it. A place that does not ask for it
+stays exactly as it was.
+
+1. In `site.json`, under `view`, write `"nature": true`, or an object with your own settings (the list is below).
+2. In `model.mjs`, `import { chart } from '../nature.mjs'` and give the scene a map of its ground, in plan metres:
+
+       S.nature = chart([x0, y0, x1, y1], .5, (x, y) => [bare, wet, growth, shingle]);   // each from 0 to 1
+
+   `bare` is trodden or open soil. `wet` of .3 is damp; from about .5 puddles stand in the mud and sedge takes the place of grass. `growth` is how high
+   things grow: put 0 inside houses and in water. `shingle` is beach stones. Outside the map the ground counts as plain heath. `soil()` in
+   L'Anse aux Meadows' `land.mjs` shows how paths, doorways, yards, banks and a beach become such a map.
+3. Name the ground's material `ground`. Name water `sea` (waves, swash and foam at the shore), `water` (flowing: give it `uv`, metres along the stream and -1 to 1
+   across it) or `pool` (still, brown). The land has to go on under the water, because the visitor sees the bed.
+4. For wood, add `wood: [pith, grey, axe, ring]` to a material: how far the heart of the tree lies from the middle of the piece (metres; .09 for a
+   board, .004 for a whole pole), how grey the weather made it (0 to 1), how deep the axe marks are (0 to 1) and how wide a year ring is (metres, .003). Rings,
+   knots and cracks then run through each piece and show on its ends. Model each board as a piece of its own.
+5. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `growth` | height in metres of low turf, tall grass and sedge | `[.11, .40, .34]` |
+| `green`, `straw`, `sedge` | colours of fresh, dry and bog growth. Change these first for another climate | late summer in the north |
+| `gust` | strength of the wind | `1` |
+| `sea` | height of the sea in metres. Without it no beach gets wet | none |
+| `waves` | length (smaller is longer), steepness, unused, how far the swash climbs | `[.62, .30, 0, .10]` |
+| `brook`, `pool` | the same for flowing water (unused, steepness, speed, fineness across) and still water | |
+| `soak`, `deep` | what sea water swallows of red, green and blue in a metre, and its own colour | clear and cold |
+| `peat`, `peatdeep` | the same for brook and pools. Lower numbers give clear water | brown bog water |
+
+Cost: the code is about 30 KB (11 KB as sent), and the map 0.13 to 0.15 MB for each phase at 280 by 250 m. No pictures are added. The blades are worked out by the graphics
+card, in three rings round the visitor: about 0.6 million triangles near the feet are redrawn as the wind moves (0.07 million on a phone), and the
+rest belongs to the picture that is refined while the visitor stands still. Water also reads the finished picture, for the bed and the reflections. These counts are
+worked out, not measured: nobody has timed it on a real phone yet.
+
+Things to know: grass wants more than 500 blades to the square metre near the feet, or it looks like moss with hairs. Mud and wood look wrong as soon as they are too pale. A puddle
+needs a sharp edge and a dark rim. The glow beside the lines on the ground is weaker in such a place, so that it does not look like coloured earth.
+
 ## Size and speed
 
 A place costs the globe nothing: its files are fetched when a visitor opens it. Opening one phase stays under
@@ -193,6 +235,11 @@ phases and sources from it, so a correction shows in both.
   offers **Watch the story**. Link to a phase from a story with the permanent address.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
   latitude and longitude and the turn from true north.
+
+### The first stops
+
+Nobody has to know the place already. The first one or two stops say where on earth this is, in which year, who the people are, where they came from
+and why they are here, in plain words and before any story starts. Say what they did not come for as well, if visitors are likely to think so.
 
 ## Labels
 
@@ -276,7 +323,7 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 
 The Norse camp in Newfoundland in 1021 CE, with the empty terrace of about 1000 CE before it and the grown-over walls of 1960 after it.
 `plan.py` reads the plan of the buildings, `terrain.py` makes the land, `turf.mjs` the turf walls and roofs, `things.mjs` and `boats.mjs`
-the loose things, `life.mjs` who stands where, `people.py` the eight people in Norse dress and `voice.py` the verse.
+the loose things, `soil()` in `land.mjs` the map for the living nature, `life.mjs` who stands where, `people.py` the eight people in Norse dress and `voice.py` the verse.
 
 - The year comes from three pieces of wood cut in 1021 (Kuitems and others, 2022, CC BY 4.0). `plan.py` traces the site plan printed
   with that paper. To run it again, put the picture `41586_2021_3972_Fig4_ESM.jpg` in its work folder first.
@@ -284,6 +331,8 @@ the loose things, `life.mjs` who stands where, `people.py` the eight people in N
 - Only the lowest courses of the walls were found. All heights, roofs and frames are our guess, after the reports and Icelandic turf houses.
 - Which plants grew where, the ships, the drying racks and the log bridge are guesses. The loose things are common Norse goods, except
   the few that were really found here, which are marked as finds.
+- That the camp was a base for exploring and for fetching wood, and not a farm, is Birgitta Wallace's reading: no barns were found.
+- The brown pools in the bog, and every plant, puddle and footprint, are placed by us.
 - The verse is Hávamál 68, written down some 250 years later. A computer speaks it with a modern Icelandic voice (Piper, "steinn", trained on
   Talrómur, CC BY 4.0) from a phonetic text of ours. No specialist has checked the sounds.
 - Parks Canada lets its web texts and pictures be reproduced for non-commercial use. We copy none of them, and use no official symbol. We

@@ -2,6 +2,7 @@
 // single tuft are ours, placed where the diggers and botanists say such ground was.
 import { readFileSync } from 'node:fs';
 import { Geo, random } from '../lib.mjs';
+import { chart } from '../nature.mjs';
 import { noise } from '../teotihuacan/hand.mjs';
 
 const read = f => JSON.parse(readFileSync(new URL(f, import.meta.url)));
@@ -13,6 +14,11 @@ export const inside = (p, x, y) => { let c = false; for (let i = 0, j = p.length
 export const toLine = (p, x, y, shut = false) => { let d = 1e9; for (let i = 0, n = p.length - (shut ? 0 : 1); i < n; i++) { const a = p[i], b = p[(i + 1) % p.length], ux = b[0] - a[0], uy = b[1] - a[1], t = clamp(((x - a[0]) * ux + (y - a[1]) * uy) / (ux * ux + uy * uy || 1)); d = Math.min(d, Math.hypot(x - a[0] - ux * t, y - a[1] - uy * t)); } return d; };
 export const sd = (p, x, y) => toLine(p, x, y, true) * (inside(p, x, y) ? -1 : 1); // less than 0 inside
 const B = plan.buildings, near = (x, y, d) => Object.values(B).some(b => sd(b.outline, x, y) < d);
+// Pools of brown water in the bog, as raised bogs of this coast have them. Ours: none is recorded for 1021. The grid is made finer round them first.
+export const POOLS = [[-27, 22, 3.3], [-20.5, 11.5, 2.3], [-36, 11, 2.9], [-12.5, 27, 2.0], [-37.5, -11, 3.1], [-20, -3, 1.9]];
+{ const finer = (a, lo, hi) => a.flatMap((v, i) => i + 1 < a.length && v >= lo && v < hi && a[i + 1] - v > 1.2 ? [v, (v + a[i + 1]) / 2] : [v]), X = finer(xs, -44, -8), Y = finer(ys, -18, 30), H = Y.map(y => X.map(x => ground(x, y))); xs.splice(0, xs.length, ...X); ys.splice(0, ys.length, ...Y); land.h = H; }
+export const pools = POOLS.map(([x, y, r], k) => { const P = Array.from({ length: 16 }, (_, i) => ground(x + Math.cos(i * .3927) * r, y + Math.sin(i * .3927) * r)).sort((a, b) => a - b); return { x, y, r, z: P[2] - .05, out: (X, Y) => { const d = Math.hypot(X - x, Y - y), a = Math.atan2(Y - y, X - x); return d - r * (1 + .20 * Math.sin(a * 2 + k) + .13 * Math.sin(a * 3 + k * 2)); } }; });
+ys.forEach((y, j) => xs.forEach((x, i) => { for (const p of pools) { const d = p.out(x, y); if (d > 2) continue; const h = land.h[j][i]; land.h[j][i] = d > 0 ? Math.max(h, p.z + .05) : p.z - .50 * ease(.25, -1.1, d) + .04 * ease(-.5, 0, d); } }));
 export const brook = land.brook.map(([x, y]) => [x, y]);
 
 // Cuts a grid where a field passes zero and keeps the part above it: field(x, y) > 0 is drawn. at(x, y) gives the height.
@@ -41,21 +47,35 @@ export function tree(S, el, x, y, H, rot) { const at = { x, y, z: ground(x, y) -
 // Tuckamore: firs that wind and salt keep knee-high.
 const bush = n => () => sprays(n, 31, q => { const a = q() * 6.28, r = Math.sqrt(q()) * .9, z = .42 * (1 - r * r) * (.5 + .5 * q()); return { p: [Math.cos(a) * r, Math.sin(a) * r, z], d: [Math.cos(a) * .6 + .5, Math.sin(a) * .6, .35], s: (n < 100 ? .55 : .27) * (.7 + .6 * q()), w: .4, up: .6 }; });
 export const shrub = (S, el, x, y, s, rot) => S.put(el, 'needle', 'tuckamore', bush(420), { x, y, z: ground(x, y) - .03, rot, s }, bush(50), 26);
-const blades = (n, r, H) => () => sprays(n, 14, q => { const a = q() * 6.28, d = Math.sqrt(q()) * r, l = .15 + .45 * q(), b = q() * 6.28, m = Math.hypot(l, 1); return { p: [Math.cos(a) * d, Math.sin(a) * d, -.02], d: [Math.cos(b) * l / m, Math.sin(b) * l / m, 1 / m], s: H * (.6 + .8 * q()), w: .055, up: 2 }; });
-export const tuft = (S, el, x, y, z, s, rot, mat = 'sedge') => S.put(el, mat, 'tuft', blades(70, .27, .46), { x, y, z, rot, s }, blades(16, .27, .46), 16);
+// Real blades, bent and pointed, for tufts that grow on roofs and walls, where the living ground of the viewer does not reach.
+const blades = (n, r, H) => () => { const g = new Geo(), q = random(14); for (let i = 0; i < n; i++) { const a = q() * 6.28, d = Math.sqrt(q()) * r, b = a + (q() - .5) * 2.2, l = H * (.45 + .8 * q()), c = [Math.cos(b), Math.sin(b)], lean = l * (.25 + .6 * q()), w = n < 30 ? .010 : .0042, x = Math.cos(a) * d, y = Math.sin(a) * d, P = [0, .4, .75, 1].map(t => [x + c[0] * lean * t * t, y + c[1] * lean * t * t, -.03 + l * t * (1 - .22 * t)]), id = P.map((p, k) => (k < 3 ? [-1, 1] : [0]).map(s => g.vert(p[0] - c[1] * s * w * (1 - k * .22), p[1] + c[0] * s * w * (1 - k * .22), p[2], c[0] * .5 - c[1] * s * .3, c[1] * .5 + c[0] * s * .3, .8))); for (let k = 0; k < 2; k++) g.i.push(id[k][0], id[k][1], id[k + 1][1], id[k][0], id[k + 1][1], id[k + 1][0]); g.i.push(id[2][0], id[2][1], id[3][0]); } return g; };
+export const tuft = (S, el, x, y, z, s, rot, mat = 'sedge') => S.put(el, mat, 'tuft', blades(64, .27, .34), { x, y, z, rot, s }, blades(18, .27, .34), 16);
 // Dwarf shrubs lie flat: crowberry and bilberry.
 const berries = n => () => sprays(n, 41, q => { const a = q() * 6.28, r = Math.sqrt(q()) * .5; return { p: [Math.cos(a) * r, Math.sin(a) * r, .02], d: [Math.cos(a * 3) * .7, Math.sin(a * 3) * .7, .55], s: .13 * (.7 + .6 * q()), w: .5, up: 1.2 }; });
 
 const BEACH = -3.35; // above this the beach gives way to turf
+// How bare, wet, grown and stony each spot is, for the living ground of the viewer.
+const soil = (S, onBeach, line) => {
+  const camp = S.phase === 'complete', doors = Object.values(B).flatMap(b => b.doors || []);
+  return (x, y) => {
+    const z = ground(x, y), q = toLine(brook, x, y), n = noise(x / 5, y / 5, 9), stone = onBeach(x, y) ? ease(.35, -.25, line(x, y)) : 0, home = camp ? Math.min(...Object.values(B).map(b => sd(b.outline, x, y))) : 99;
+    const way = camp ? Math.max(ease(1.55, .35, toLine(PATHS[0], x, y)), ...PATHS.slice(1).map(p => ease(1.2, .25, toLine(p, x, y)))) : 0, yard = camp ? .62 * ease(2.6, .3, home) : 0;
+    // the carpenters' ground at the edge of the bog, the trodden spots before the doors, and the strip where sods for the roofs were cut
+    const work = camp ? ease(-.8, .9, 5.4 - Math.hypot((x - 1.6) * 1.05, (y + 1.5) * .62) + 1.1 * noise(x / 1.6, y / 1.6, 9)) : 0, door = camp ? ease(2.1, .7, Math.min(...doors.map(d => toLine(d, x, y)))) : 0, cut = camp ? ease(-.2, .3, Math.min(3.2 - Math.abs((x + 27) * .8 + (y + 30) * .6), 5 - Math.abs((x + 27) * -.6 + (y + 30) * .8))) : 0;
+    const bog = ease(-.75, -1.7, z) * ease(-3.3, -2.9, z) * (.62 + .5 * n), bank = ease(3.6, 1.4, q), pond = Math.min(...pools.map(p => p.out(x, y))), hollow = .5 + .5 * noise(x / 3.1, y / 3.1, 17), wet = clamp(Math.max(ease(2.6, .2, pond) * .92, .10 + bog * .72, bank * .85, way * (.34 + .55 * hollow), yard * (.3 + .6 * hollow), work * (.30 + .5 * hollow), door * .42, cut * (.5 + .4 * hollow)));
+    const bare = clamp(Math.max(way, yard, work * .95, door, cut, .5 * bank * (.5 + n), .52 * ease(.35, .6, noise(x / 8, y / 8, 33)) * ease(-1.2, -.4, z))), heath = ease(.05, .4, noise(x / 14, y / 14, 12)), growth = home < .05 ? 0 : clamp((.60 + .22 * n - .28 * heath + .25 * bog) * (1 - .55 * Math.max(way, work, door)) * (1 - cut) * (q < 1.3 ? .35 : 1));
+    return [bare, wet, z < sea + .05 || pond < -.35 ? 0 : growth, stone];
+  };
+};
 export function country(S) {
-  const g = new Geo(), beach = new Geo(), wet = new Geo(), core = (x, y) => x > -180 && x < 130 && y > -170 && y < 160, rim = (x, y) => .28 * noise(x / 6, y / 6, 2) + .12 * noise(x / 1.7, y / 1.7, 5);
+  const g = new Geo(), core = (x, y) => x > -180 && x < 130 && y > -170 && y < 160, rim = (x, y) => .28 * noise(x / 6, y / 6, 2) + .12 * noise(x / 1.7, y / 1.7, 5);
   const onBeach = (x, y) => x < -28 && core(x, y) && toLine(brook.slice(28), x, y) > 6, line = (x, y) => ground(x, y) - BEACH - rim(x, y);
-  patch(g, xs, ys, (x, y) => onBeach(x, y) ? line(x, y) : 1, ground, { e: 1 });
-  patch(beach, xs, ys, (x, y) => onBeach(x, y) ? -line(x, y) : -1, ground, { e: 1 });
-  S.mesh('land', 'ground').add(g); S.mesh('shore', 'beach').add(beach);
+  patch(g, xs, ys, () => 1, ground, { e: 1 }); S.mesh('land', 'ground').add(g);
+  S.nature = chart([-150, -140, 100, 140], .5, soil(S, onBeach, line));
   const x0 = -70000; { // the sea: rings that sink with the curve of the earth
     const w = new Geo(), R = [0, 60, 140, 300, 700, 1600, 3500, 7000, 12000, 20000, 32000, 48000, 70000], n = 48, id = R.map((r, i) => Array.from({ length: n }, (_, k) => { const a = k / n * 6.28318; return w.vert(Math.cos(a) * r - 60, Math.sin(a) * r + 60, sea - r * r * land.bend, 0, 0, 1); })); for (let i = 0; i + 1 < R.length; i++) for (let k = 0; k < n; k++) { const l = (k + 1) % n; w.i.push(id[i][k], id[i + 1][k], id[i + 1][l], id[i][k], id[i + 1][l], id[i][l]); } S.mesh('shore', 'sea').add(w); }
-  { const w = new Geo(), L = land.brook, P = L.map(([x, y, z, h], i) => { const a = L[Math.max(0, i - 1)], b = L[Math.min(L.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x, y, z, h + 1.1, -(b[1] - a[1]) / l, (b[0] - a[0]) / l]; }); w.sheet(P.length - 1, 1, (u, v) => { const [x, y, z, h, nx, ny] = P[Math.round(u * (P.length - 1))], s = (v - .5) * 2 * h; return [x + nx * s, y + ny * s, z]; }); S.mesh('brook', 'water').add(w); for (let i = 0; i < P.length; i += 4) { const [x, y, , h] = P[i]; if (Math.hypot(x, y) < 260) S.nav.wet.push([x - h, x + h, y - h, y + h]); } }
+  { const w = new Geo(), L = land.brook, P = L.map(([x, y, z, h], i) => { const a = L[Math.max(0, i - 1)], b = L[Math.min(L.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x, y, z, h + 1.1, -(b[1] - a[1]) / l, (b[0] - a[0]) / l]; }); w.t = P.flatMap((_, i, a) => { let s = 0; for (let k = 1; k <= i; k++) s += Math.hypot(a[k][0] - a[k - 1][0], a[k][1] - a[k - 1][1]); return [s, -1, s, 1]; }); w.sheet(P.length - 1, 1, (u, v) => { const [x, y, z, h, nx, ny] = P[Math.round(u * (P.length - 1))], s = (v - .5) * 2 * h; return [x + nx * s, y + ny * s, z]; }); S.mesh('brook', 'water').add(w); for (let i = 0; i < P.length; i += 4) { const [x, y, , h] = P[i]; if (Math.hypot(x, y) < 260) S.nav.wet.push([x - h, x + h, y - h, y + h]); } }
+  for (const p of pools) { const w = new Geo(), n = 28, c = w.vert(p.x, p.y, p.z, 0, 0, 1), id = Array.from({ length: n }, (_, i) => { const a = i / n * 6.28318; return w.vert(p.x + Math.cos(a) * (p.r * 1.33 + .7), p.y + Math.sin(a) * (p.r * 1.33 + .7), p.z, 0, 0, 1); }); id.forEach((a, i) => w.i.push(c, a, id[(i + 1) % n])); S.mesh('bog', 'pool').add(w); S.post(p.x, p.y, p.r * .92, p.z - 2, p.z + 3); }
   const rnd = random(1021), grass = S.phase !== 'before';
   // rocks along the water, on the beach, a few on the heath
   for (let i = 0; i < 2600; i++) { const x = -135 + rnd() * 110, y = -120 + rnd() * 260, z = ground(x, y); if (z > -3.0 || z < sea - .5) continue; const s = .07 + .3 * rnd() ** 4 + (z < sea + .3 && rnd() < .16 ? .5 + rnd() * .7 : 0); boulder(S, 'shore', x, y, s, rnd() * 6.3, Math.floor(rnd() * 3)); if (s > .6) S.post(x, y, s * .55, z - 1, z + s); }
@@ -63,8 +83,7 @@ export function country(S) {
   for (let i = 0; i < 260; i++) { const [x, y, , h] = land.brook[Math.floor(rnd() * 170)], a = rnd() * 6.3, X = x + Math.cos(a) * h * 1.2, Y = y + Math.sin(a) * h * 1.2; boulder(S, 'brook', X, Y, .12 + .3 * rnd() ** 2, rnd() * 6.3, Math.floor(rnd() * 3)); }
   // sedge on the bog and the banks, dwarf shrubs on the drier heath, tuckamore, and firs further from the wind
   const worn = (x, y) => S.phase === 'complete' ? Math.max(0, 1 - toLine(PATHS[0], x, y) / 2.2, ...PATHS.slice(1).map(p => 1 - toLine(p, x, y) / 1.4)) : 0;
-  for (let i = 0; i < 5200; i++) { const x = -100 + rnd() * 160, y = -110 + rnd() * 215, z = ground(x, y); if (z < -3.35 || z > -.55 && rnd() < .72 || near(x, y, .5) || worn(x, y) > .1 || toLine(brook, x, y) < 1.8) continue; if (noise(x / 9, y / 9, 3) < -.05) continue; tuft(S, 'bog', x, y, z, .7 + rnd() * .7, rnd() * 6.3); }
-  for (let i = 0; i < 1500; i++) { const x = -60 + rnd() * 190, y = -130 + rnd() * 270, z = ground(x, y); if (z < -1.6 || near(x, y, .4) || worn(x, y) > .05 || noise(x / 7, y / 7, 8) < .08) continue; const red = noise(x / 5, y / 5, 21) > .25; S.put('land', red ? 'bilberry' : 'crowberry', 'heath', berries(150), { x, y, z: z - .01, rot: rnd() * 6.3, s: .8 + rnd() * 1.1 }, berries(16), 18); }
+  for (let i = 0; i < 1500; i++) { const x = -60 + rnd() * 190, y = -130 + rnd() * 270, z = ground(x, y); if (z < -1.6 || near(x, y, .4) || pools.some(p => p.out(x, y) < .6) || worn(x, y) > .05 || noise(x / 7, y / 7, 8) < .08) continue; const red = noise(x / 5, y / 5, 21) > .25; S.put('land', red ? 'bilberry' : 'crowberry', 'heath', berries(150), { x, y, z: z - .01, rot: rnd() * 6.3, s: .8 + rnd() * 1.1 }, berries(16), 18); }
   for (let i = 0; i < 520; i++) { const x = -110 + rnd() * 260, y = -190 + rnd() * 400, z = ground(x, y), d = Math.max(x - 34, -y - 84, y - 96); if (z < -2.6 || near(x, y, 6) || toLine(brook, x, y) < 4 || d < 0 && rnd() < .93 || noise(x / 17, y / 17, 4) < .02) continue; shrub(S, 'woods', x, y, .7 + rnd() * 1.1, rnd() * 6.3); }
   const old = S.phase === 'after'; // today the point is open; about 1000 the climate was kinder and wood stood nearer
   for (let i = 0; i < (old ? 500 : 5200); i++) { const a = rnd() * 6.283, r = 55 + 520 * rnd() ** 1.2, x = Math.cos(a) * r + 20, y = Math.sin(a) * r - 20, z = ground(x, y); if (z < -1.5 || near(x, y, 12) || toLine(brook, x, y) < 5 || x < 30 && y > -78 || noise(x / 34, y / 34, 6) < .02 - r / 2600) continue; const H = (1.6 + 4.2 * rnd()) * (old ? .5 : 1) * mix(.7, 1.25, clamp((r - 60) / 200)); tree(S, 'woods', x, y, H, rnd() * 6.3); if (r < 170) S.post(x, y, .16, z - 1, z + 3); }

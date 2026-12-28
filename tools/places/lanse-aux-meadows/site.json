@@ -7,7 +7,7 @@
   "spots": {"rays": 384, "quality": [97, 95]}
  },
  "view": {
-  "surfaces": true, "shadow": {"at": [-20, 4], "r": 110, "follow": true}, "air": 1, "flame": 0.8, "exposure": 0.7, "adapt": 1.65, "sight": true, "far": 90000,
+  "surfaces": true, "nature": {"sea": -4.2}, "shadow": {"at": [-20, 4], "r": 110, "follow": true}, "air": 1, "flame": 0.8, "exposure": 0.7, "adapt": 1.65, "sight": true, "far": 90000,
   "ground": {"worn": [0, 0, 100000, -0.9, 0.9], "fields": [90000, 99000], "wooded": true, "bare": []}
  }
 }

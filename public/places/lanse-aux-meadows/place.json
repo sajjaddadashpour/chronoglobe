@@ -5,7 +5,7 @@
  "slug": "lanse-aux-meadows",
  "name": "L'Anse aux Meadows",
  "site": "L'Anse aux Meadows",
- "summary": "A Norse camp of turf halls at the northern tip of Newfoundland, in 1021: the only year before Columbus in which we can say exactly that Europeans were in the Americas.",
+ "summary": "A base camp on the northern tip of Newfoundland, Canada. In 1021, Norse people from Greenland lived here in halls of turf, to explore and to fetch wood. It is the first place in the Americas where we can prove that Europeans lived.",
  "reviewed": null,
  "frame": {
   "_doc": "Plan axes in metres: x to the east, y to the north, z up from the terrace of the halls. The zero point is the spot in the bog where the dated wood lay.",
@@ -55,7 +55,7 @@
    "to": 1050,
    "year": 1021,
    "date": "1021 CE",
-   "text": "Eight buildings of turf, a ship in the bay, smoke in the wind. The year 1021 is certain for the cut wood. How many years people stayed is not. The end of this phase, 1050, is our choice.",
+   "text": "A base camp of Norse people from Greenland, who came to explore and to fetch wood. Eight buildings of turf, a ship in the bay, smoke in the wind. The year 1021 is certain for the cut wood. How many years people stayed is not. The end of this phase, 1050, is our choice.",
    "start": {
     "at": [
      -79,
@@ -205,7 +205,7 @@
    "label": "confirmed",
    "what": "Wet peat between the terrace and the sea. It kept wood that rotted everywhere else.",
    "assumed": [
-    "Its sedge, hummocks and wet spots are placed by us."
+    "Its sedge, brown pools and wet spots are placed by us."
    ],
    "sources": [
     {
@@ -2179,7 +2179,7 @@
  "path": {
   "complete": [
    {
-    "title": "The landing",
+    "title": "Where are we?",
     "at": [
      -79,
      77
@@ -2195,8 +2195,28 @@
      "ships",
      "hall-f"
     ],
-    "text": "The year is 1021. We know that exactly. For no other moment before Columbus can anyone name the year when Europeans stood in the Americas. These people came from Greenland, over two thousand kilometres by sea. They are not here to settle. This is a base camp, for mending ships and for waiting out the winter. Walk up with me. The answer to how we know the year lies in the mud.",
-    "know": "The year comes from a study of wood in 2021. Why the camp was built is the reading of Birgitta Wallace, who dug here."
+    "text": "You are standing on the northern tip of Newfoundland, a large island off the east coast of Canada. The year is 1021, more than four hundred and fifty years before Columbus. The people on this beach are Norse. They speak the language of the Vikings, but they come from Greenland, more than two thousand kilometres away by sea. Their families had moved there from Iceland only a generation before. Today this place is called L'Anse aux Meadows. It is the first place in the Americas where we can prove that Europeans lived.",
+    "know": "The buildings were dug up here in the years after 1960. The year comes from a study of wood, published in 2021."
+   },
+   {
+    "title": "Why did they come?",
+    "at": [
+     -40,
+     55
+    ],
+    "look": [
+     2,
+     36,
+     1.0
+    ],
+    "via": [],
+    "elements": [
+     "hall-f",
+     "shore",
+     "ships"
+    ],
+    "text": "Did they come to farm, or to rob like Vikings? As far as we can tell, neither. There was nobody here to rob: no sign was found of other people in this bay at that time. And there were no barns, which every Norse farm needed. This was a base camp. From here they sailed on to explore, and to fetch what Greenland lacked, above all good wood. Here they repaired their ships and waited out the winter. Come and meet them. How we know the exact year, you will see in the mud.",
+    "know": "That it was a base, not a farm, is the reading of Birgitta Wallace, who dug here. The missing barns are her strongest sign."
    },
    {
     "title": "The man who wanted wine",
@@ -2324,12 +2344,12 @@
       24
      ],
      [
-      7.35,
+      7.5,
       18.3
      ],
      [
-      8.55,
-      17.1
+      8.1,
+      17.4
      ],
      [
       9.9,
@@ -2444,27 +2464,27 @@
     ],
     "via": [
      [
-      -0.75,
-      -6.45
+      -4.8,
+      -9.6
      ],
      [
-      -0.75,
-      -33
+      -1.5,
+      -34.5
      ],
      [
-      -0.75,
-      -39.6
+      -1.5,
+      -40.65
      ],
      [
-      -0.3,
-      -44.25
+      -0.15,
+      -43.35
      ],
      [
-      -2.25,
-      -48
+      -1.95,
+      -47.85
      ],
      [
-      -6.75,
+      -6.6,
       -53.7
      ],
      [
@@ -2600,7 +2620,7 @@
      "ships",
      "shore"
     ],
-    "text": "They stayed a few years at most, and left in good order. Almost nothing useful remained behind. Why go? Greenland had only a few thousand people, and it was far away. In the lands to the south there were many people already, whose home it was. The sagas tell of trade with them, and then of killing. So the ships went home, and the turf closed over the floors.",
+    "text": "They stayed a few years at most, and left in good order. Almost nothing useful remained behind. Why go? Greenland had only about four hundred people then, and it was far away. In the lands to the south there were many people already, whose home it was. The sagas tell of trade with them, and then of killing. So the ships went home, and the turf closed over the floors.",
     "know": "That the camp was emptied on purpose is what the finds suggest. The fights are told only in the sagas."
    }
   ],
@@ -2621,7 +2641,7 @@
      "land",
      "hall-d"
     ],
-    "text": "It is 1960. The turf roofs fell in long ago, and grass grew over the walls. A Norwegian explorer, Helge Ingstad, goes from village to village and asks about old ruins. A local fisherman, George Decker, leads him to this meadow. People here had always known the low ridges. They took them for an old Indigenous camp.",
+    "text": "This is the northern tip of Newfoundland, in Canada. It is 1960. Norse people from Greenland had a camp here, over nine hundred years ago. The turf roofs fell in long ago, and grass grew over the walls. A Norwegian explorer, Helge Ingstad, goes from village to village and asks about old ruins. A local fisherman, George Decker, leads him to this meadow. People here had always known the low ridges. They took them for an old Indigenous camp.",
     "know": "The meeting of Ingstad and Decker is recorded. How high the ridges stood here is our guess."
    },
    {

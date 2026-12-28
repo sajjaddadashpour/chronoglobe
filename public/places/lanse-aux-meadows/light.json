@@ -30,6 +30,9 @@
  ],
  "view": {
   "surfaces": true,
+  "nature": {
+   "sea": -4.2
+  },
   "shadow": {
    "at": [
     -20,
@@ -99,11 +102,11 @@
   }
  },
  "made_from": {
-  "before": "944a916c4fc796835ad4f313de257b948b03be78004d0e12dbe38842644c64ba",
-  "complete": "e5cfe3dfc1df239e845115dac6a9cb119de1fef3ddfd46e0959ae7768a8306c9",
-  "after": "5118ad043c8b497ff40da452e14e959cc4e912c4c7be09dc01b1496475fd5c40"
+  "before": "d3931af76f886d7a3419bd5bd896c0d883abe3371580e87af4aaba256c34a054",
+  "complete": "74652b88c6a0b40b061d1192d612988abb1132cb5f03492dc58e30af4e24fefd",
+  "after": "4582e16d41c653723ad0f744101c5dd04b562757fd2448585bb7d0d95ff118f6"
  },
  "fine": {
-  "complete": "e5cfe3dfc1df239e845115dac6a9cb119de1fef3ddfd46e0959ae7768a8306c9"
+  "complete": "74652b88c6a0b40b061d1192d612988abb1132cb5f03492dc58e30af4e24fefd"
  }
 }
