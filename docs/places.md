@@ -429,7 +429,10 @@ What this place taught us:
 - **Italy has its own rules for commercial pictures of state monuments** (the code of cultural heritage). The photographers' licence
   does not settle them. We read article 108, paragraph 3-bis, and decree 108 of 21 March 2024 on 28 December 2026 (not legal advice):
   sharing such pictures to spread knowledge is free where nobody earns from it, and no fee is due for publications open to all without
-  payment. Chronoglobe is free and earns nothing. **Before that changes, get the park's permission** (pa-pompei@cultura.gov.it), or take
+  payment. The ministry's own guidelines (Piano nazionale di digitalizzazione, circulation and reuse, 4.2.1) name websites with free
+  access, without permission. The park's page is stricter: it speaks of permission for every reproduction. The law also wants such
+  pictures shared so that others do not earn from them, so the source list says that commercial use needs the park's permission.
+  Chronoglobe is free and earns nothing. **Before that changes, get the park's permission** (pa-pompei@cultura.gov.it), or take
   this place down. If the park asks us to take it down earlier, we do.
 - Our choices for a map that children visit: the photographed walls are shown as they are, so gods, heroes and Cupids are nude as in
   any museum. Cupids and child statues that we made ourselves wear clothes, the Priapus by the door is covered, and the
