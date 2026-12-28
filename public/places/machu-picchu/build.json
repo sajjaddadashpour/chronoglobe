@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/machu-picchu/place.json": "dfc64df04fe876fd84e46b16fb2fd0daabb6a1c4af5535f441263f3918535b34",
+  "public/places/machu-picchu/place.json": "8aa4faab75ebbfefe35147b1b62ee1cb471b4b49c3ab88a7a502dd2195f2f76f",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/machu-picchu/model.mjs": "f4a22c12105ddfad4157f3f49acd8169692e8f9c31017fd3aa2610e30b18831d",

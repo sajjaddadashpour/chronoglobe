@@ -283,7 +283,7 @@ This branch carries the shared viewer as it stands in the Petra and Stonehenge p
 
 ## Machu Picchu: sources and what still needs checking
 
-A morning in June, about 1450 (15 guided stops), and the ruin of today (4 stops).
+A morning in June, about 1450 (16 guided stops; the first two say where this is and why it was built), and the ruin of today (4 stops).
 
 - Plan: footprints of the buildings, ways and walls from Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Heights: Copernicus DEM GLO-30. The 30 m grid is too coarse for terraces, so `terrain.py` works out their steps from the mapped lines; single heights are therefore ours.
 - Everything is modelled by us. There is no photograph and no scan in the model, and none was traced. The four museum pieces are public domain pictures of The Met. We found no rule in Peruvian law, or in the ministry's published lists of permits and fees, that covers a model of our own (28 December 2026, not legal advice).

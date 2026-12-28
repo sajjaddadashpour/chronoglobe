@@ -5,7 +5,7 @@
  "slug": "machu-picchu",
  "name": "Machu Picchu",
  "site": "Machu Picchu",
- "summary": "A June morning about 1450. The king who built this mountain city is away, as he is most of the year. Meet the people from all over the empire who keep it ready for him.",
+ "summary": "High in the Andes of Peru, on a June morning about 1450. The Inca king who built this mountain city as his country house is away, as he is most of the year. Meet the people from all over the empire who keep it ready for him.",
  "reviewed": "2026-12-28",
  "frame": {
   "_doc": "x to true east, y to true north, z in metres above 2,433 m.",
@@ -31,7 +31,7 @@
    "to": 1419,
    "year": 1400,
    "date": "before about 1420 CE",
-   "text": "A ridge between two mountains, before the terraces. We found no record of this hill before the city. The slope is our guess: today’s ground with its steps smoothed away, under forest.",
+   "text": "The Andes of southern Peru: a ridge between two mountains, before the terraces. We found no record of this hill before the city. The slope is our guess: today’s ground with its steps smoothed away, under forest.",
    "start": {
     "at": [
      131,
@@ -55,11 +55,11 @@
    "to": 1532,
    "year": 1450,
    "date": "about 1450 CE",
-   "text": "A June morning in the dry season. The city is lived in, and parts are still being built. The king is not here.",
+   "text": "The Andes of southern Peru, in the empire of the Inca. This small city was built as a country house for their king. It is a June morning in the dry season. People live and work here, and parts are still being built. The king is not here.",
    "start": {
     "at": [
-     131,
-     -176
+     131.4,
+     -179.2
     ],
     "look": [
      40,
@@ -79,11 +79,11 @@
    "to": null,
    "year": 2026,
    "date": "today",
-   "text": "The roofs are gone, but the walls, the terraces and the water have lasted. This is the place without its visitors.",
+   "text": "The Andes of southern Peru. The city of the Inca king has been empty for almost five hundred years. The roofs are gone, but the walls, the terraces and the water have lasted. This is the place without its visitors.",
    "start": {
     "at": [
-     131,
-     -176
+     131.4,
+     -179.2
     ],
     "look": [
      40,
@@ -2726,7 +2726,7 @@
  "path": {
   "complete": [
    {
-    "title": "Waiting for a king",
+    "title": "Where are we?",
     "at": [
      131,
      -176
@@ -2738,14 +2738,53 @@
     ],
     "via": [],
     "elements": [
+     "mountains",
+     "watch"
+    ],
+    "text": "You are standing in the Andes, the great mountains of South America, in what is now the south of Peru. The year is about 1450, some forty years before Columbus. The people here belong to the empire of the Inca. The Inca are a mountain people. Their capital, Cusco, lies about eighty kilometres away, and more than a thousand metres higher. Not long ago they ruled little more than the land round that city. Now their king wins one valley after another, and he is making the largest empire in the Americas. Today this place is called Machu Picchu.",
+    "know": "The bones of the people date the city to between about 1420 and 1532. How a small kingdom grew into an empire so fast, we know mostly from stories that the Inca told the Spanish later.",
+    "shows": [
+     {
+      "on": "The Inca are a mountain",
+      "look": [
+       -53,
+       778,
+       150
+      ],
+      "lens": 1
+     },
+     {
+      "on": "Today this place",
+      "look": [
+       40,
+       60,
+       -6
+      ],
+      "lens": 1.5
+     }
+    ]
+   },
+   {
+    "title": "A house for a king",
+    "at": [
+     131.4,
+     -179.2
+    ],
+    "look": [
+     40,
+     60,
+     -6
+    ],
+    "via": [],
+    "elements": [
      "watch",
      "mountains"
     ],
-    "text": "Stop here and look down. A small city lies on a ridge between two peaks, and a river roars far below. It is a June morning, about 1450. A king had this built. His name is Pachacuti, and his empire grows every year. But look for him, and you will not find him. He comes for a few weeks, with his whole court. All the other weeks belong to the people down there. They came from every corner of the empire, and they keep his house ready. Some say the court comes in winter, and winter is now. So today, every eye turns to this road.",
-    "know": "The city is dated by the bones of its people, to between about 1420 and 1532. That it was an estate of Pachacuti is what most scholars think. When in the year the court came is not settled.",
+    "text": "Why build a town on a ridge like this? Not to farm, for the fields are too few. And it was no fort, as far as we can tell. The king, Pachacuti, had conquered the valley below. Then, most scholars think, he had this built as his house in the country. It is milder here than in Cusco, and a spring gives clean water. But look for him, and you will not find him. He comes for a few weeks, with his whole court. The people down there live here all year, and keep his house ready. Some say the court comes in winter, and winter is now. So today, every eye turns to this road.",
+    "know": "Nobody wrote down why he chose this ridge. That it was a royal estate is what most scholars think. When in the year the court came is not settled.",
     "shows": [
      {
-      "on": "A small city lies",
+      "on": "Why build a town",
       "look": [
        40,
        60,
@@ -2754,7 +2793,7 @@
       "lens": 1.5
      },
      {
-      "on": "All the other weeks",
+      "on": "The people down there",
       "look": [
        70,
        -60,
@@ -2786,16 +2825,16 @@
     ],
     "via": [
      [
-      131.37,
-      -181.32
+      131.4,
+      -181.35
      ],
      [
-      132.75,
-      -181.8
+      138.6,
+      -182.7
      ],
      [
-      150.3,
-      -183.6
+      149.82,
+      -183.12
      ],
      [
       157.5,
@@ -4015,7 +4054,7 @@
      "mountains",
      "watch"
     ],
-    "text": "It is the same place, some five hundred and seventy years later. We left out the crowds. About a century after it was begun, the city was left. The king was long dead, war and sickness had shaken the empire, and nobody was sent to keep the house any more. The grass roofs went first. The walls did not even lean. Most of what you see has stood since then, though much was also put back in the last hundred years. Even the name may be wrong. Old papers call the Inca town Huayna Picchu, after the smaller mountain. Machu Picchu is the big one behind you.",
+    "text": "This is Machu Picchu, in the mountains of Peru, some five hundred and seventy years later. We left out the crowds. About a century after it was begun, the city was left. The king was long dead, war and sickness had shaken the empire, and nobody was sent to keep the house any more. The grass roofs went first. The walls did not even lean. Most of what you see has stood since then, though much was also put back in the last hundred years. Even the name may be wrong. Old papers call the Inca town Huayna Picchu, after the smaller mountain. Machu Picchu is the big one behind you.",
     "know": "The end is dated to about 1532 by the bones in the graves. Two researchers found the older name in maps, notes and old records.",
     "shows": [
      {
@@ -4453,7 +4492,8 @@
    "tier": "reference",
    "opened": "yes",
    "cite": "Wikipedia: Machu Picchu",
-   "url": "https://en.wikipedia.org/wiki/Machu_Picchu"
+   "url": "https://en.wikipedia.org/wiki/Machu_Picchu",
+   "note": "Where it lies, 80 kilometres north-west of Cusco and more than 1,000 metres lower, and the royal estate built after the valley was conquered."
   },
   {
    "id": "wiki-inti",
@@ -4468,7 +4508,7 @@
    "opened": "yes",
    "cite": "Wikipedia: Pachacuti",
    "url": "https://en.wikipedia.org/wiki/Pachacuti",
-   "note": "With the song that Sarmiento wrote down in 1572."
+   "note": "How the kingdom of Cusco became an empire. With the song that Sarmiento wrote down in 1572."
   },
   {
    "id": "wiki-liza",
