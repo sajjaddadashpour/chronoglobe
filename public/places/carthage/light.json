@@ -1,0 +1,454 @@
+{
+ "_doc": "Written by tools/places/bake.py. Do not edit.",
+ "step": 2.0,
+ "scale": 1.6,
+ "folded": true,
+ "sun": [
+  0.7,
+  -0.4,
+  0.592
+ ],
+ "sun_colour": [
+  4.0,
+  3.35,
+  2.5
+ ],
+ "zenith": [
+  0.2,
+  0.36,
+  0.68
+ ],
+ "horizon": [
+  0.82,
+  0.83,
+  0.8
+ ],
+ "ground": [
+  0.34,
+  0.28,
+  0.2
+ ],
+ "view": {
+  "surfaces": true,
+  "shadow": {
+   "at": [
+    0,
+    0
+   ],
+   "r": 110,
+   "follow": true
+  },
+  "air": 1,
+  "flame": 0.8,
+  "exposure": 0.72,
+  "adapt": 1.25,
+  "sight": true,
+  "far": 90000,
+  "ground": {
+   "worn": [
+    0,
+    0,
+    900,
+    0.5,
+    0.6
+   ],
+   "fields": [
+    900,
+    60000
+   ],
+   "wooded": true,
+   "bare": [
+    [
+     -206,
+     206,
+     -206,
+     214
+    ],
+    [
+     -140,
+     60,
+     -610,
+     -140
+    ],
+    [
+     -430,
+     420,
+     214,
+     868
+    ],
+    [
+     -200,
+     -60,
+     868,
+     990
+    ]
+   ]
+  }
+ },
+ "phases": {
+  "before": {
+   "origin": [
+    -80.0,
+    -140.0,
+    -2.0
+   ],
+   "size": [
+    161,
+    181,
+    13
+   ],
+   "hour": {
+    "step": 1.0,
+    "sun": [
+     0.7,
+     -0.4,
+     0.592
+    ],
+    "sun_colour": [
+     4.0,
+     3.35,
+     2.5
+    ],
+    "zenith": [
+     0.2,
+     0.36,
+     0.68
+    ],
+    "horizon": [
+     0.82,
+     0.83,
+     0.8
+    ],
+    "ground": [
+     0.34,
+     0.28,
+     0.2
+    ],
+    "view": {
+     "surfaces": true,
+     "shadow": {
+      "at": [
+       0,
+       0
+      ],
+      "r": 110,
+      "follow": true
+     },
+     "air": 1,
+     "flame": 0.8,
+     "exposure": 0.72,
+     "adapt": 1.25,
+     "sight": true,
+     "far": 90000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       900,
+       0.5,
+       0.6
+      ],
+      "fields": [
+       900,
+       60000
+      ],
+      "wooded": true,
+      "bare": [],
+      "turf": 0.16
+     }
+    }
+   }
+  },
+  "complete": {
+   "origin": [
+    -205.0,
+    -330.0,
+    -4.0
+   ],
+   "size": [
+    206,
+    274,
+    12
+   ]
+  },
+  "city": {
+   "origin": [
+    -215.0,
+    440.0,
+    0.0
+   ],
+   "size": [
+    86,
+    276,
+    38
+   ],
+   "hour": {
+    "step": 2.0,
+    "sun": [
+     -0.78,
+     -0.36,
+     0.512
+    ],
+    "sun_colour": [
+     4.1,
+     3.2,
+     2.15
+    ],
+    "zenith": [
+     0.2,
+     0.36,
+     0.68
+    ],
+    "horizon": [
+     0.82,
+     0.83,
+     0.8
+    ],
+    "ground": [
+     0.34,
+     0.28,
+     0.2
+    ],
+    "view": {
+     "surfaces": true,
+     "shadow": {
+      "at": [
+       -130,
+       700
+      ],
+      "r": 90,
+      "follow": true
+     },
+     "air": 1,
+     "flame": 0.8,
+     "exposure": 0.72,
+     "adapt": 1.25,
+     "sight": true,
+     "far": 90000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       900,
+       0.5,
+       0.6
+      ],
+      "fields": [
+       900,
+       60000
+      ],
+      "wooded": true,
+      "bare": [
+       [
+        -206,
+        206,
+        -206,
+        214
+       ],
+       [
+        -140,
+        60,
+        -610,
+        -140
+       ],
+       [
+        -430,
+        420,
+        214,
+        868
+       ],
+       [
+        -200,
+        -60,
+        868,
+        990
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "siege": {
+   "origin": [
+    -205.0,
+    -330.0,
+    -4.0
+   ],
+   "size": [
+    206,
+    274,
+    12
+   ],
+   "hour": {
+    "step": 2.0,
+    "sun": [
+     -0.8,
+     -0.42,
+     0.43
+    ],
+    "sun_colour": [
+     4.0,
+     2.95,
+     1.9
+    ],
+    "zenith": [
+     0.2,
+     0.36,
+     0.68
+    ],
+    "horizon": [
+     0.82,
+     0.83,
+     0.8
+    ],
+    "ground": [
+     0.34,
+     0.28,
+     0.2
+    ],
+    "view": {
+     "surfaces": true,
+     "shadow": {
+      "at": [
+       0,
+       0
+      ],
+      "r": 110,
+      "follow": true
+     },
+     "air": 1,
+     "flame": 0.8,
+     "exposure": 0.72,
+     "adapt": 1.25,
+     "sight": true,
+     "far": 90000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       900,
+       0.5,
+       0.6
+      ],
+      "fields": [
+       900,
+       60000
+      ],
+      "wooded": true,
+      "bare": [
+       [
+        -206,
+        206,
+        -206,
+        214
+       ],
+       [
+        -140,
+        60,
+        -610,
+        -140
+       ],
+       [
+        -430,
+        420,
+        214,
+        868
+       ],
+       [
+        -200,
+        -60,
+        868,
+        990
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "after": {
+   "origin": [
+    -260.0,
+    -400.0,
+    -4.0
+   ],
+   "size": [
+    236,
+    309,
+    11
+   ],
+   "hour": {
+    "step": 2.0,
+    "sun": [
+     -0.66,
+     -0.42,
+     0.62
+    ],
+    "sun_colour": [
+     4.0,
+     3.35,
+     2.5
+    ],
+    "zenith": [
+     0.2,
+     0.36,
+     0.68
+    ],
+    "horizon": [
+     0.82,
+     0.83,
+     0.8
+    ],
+    "ground": [
+     0.34,
+     0.28,
+     0.2
+    ],
+    "view": {
+     "surfaces": true,
+     "shadow": {
+      "at": [
+       0,
+       0
+      ],
+      "r": 110,
+      "follow": true
+     },
+     "air": 1,
+     "flame": 0.8,
+     "exposure": 0.72,
+     "adapt": 1.25,
+     "sight": true,
+     "far": 90000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       900,
+       0.5,
+       0.6
+      ],
+      "fields": [
+       900,
+       60000
+      ],
+      "wooded": true,
+      "bare": [],
+      "turf": 0.16
+     }
+    }
+   }
+  }
+ },
+ "made_from": {
+  "before": "e28ee64215df60e8757d0486cf50d59e74a72fcade654f640288af09b3969752",
+  "complete": "e636b271c063aeac175771d81bfcee9a92d18b20367e3de7e9953cef0de0ff7e",
+  "city": "705397da7dcfcf5991d09150f23c50fce56308dcfa63a52086b08f3bc0644f48",
+  "siege": "e09135bb7643b880e8a5c6372fc88de0172039dd11fde2f09025c0d7cd473ab1",
+  "after": "0fa1b2f3efaf8d8bfc82ab0f3bfeeab16ced1e8c494c9fc4f98e09f80fc8c8ac"
+ },
+ "fine": {
+  "complete": "e636b271c063aeac175771d81bfcee9a92d18b20367e3de7e9953cef0de0ff7e",
+  "city": "705397da7dcfcf5991d09150f23c50fce56308dcfa63a52086b08f3bc0644f48",
+  "siege": "e09135bb7643b880e8a5c6372fc88de0172039dd11fde2f09025c0d7cd473ab1"
+ }
+}

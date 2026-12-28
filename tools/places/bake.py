@@ -31,15 +31,22 @@ SCALE = 1.6  # brightest value that fits
 SITE = {}  # tools/places/<slug>/site.json, where a place sets its own hour, grid and view
 
 
-def settings(slug):
+OIL = LAMP.copy()
+
+
+def settings(slug, phase=None):
+    """The place's own hour, grid and view; and those of one phase, if site.json gives it an hour of its own ("hours")."""
     global STEP, LOW, HIGH, FINE
     f = f'{ROOT}/tools/places/{slug}/site.json'
     if os.path.exists(f):
         SITE.update(json.load(open(f, encoding='utf-8')))
+        own = SITE.get('hours', {}).get(phase, {})
+        SITE['light'] = {**SITE['light'], **own.get('light', {})}
+        SITE['view'] = {**SITE['view'], **own.get('view', {})}
         s = SITE['light']
         LIGHT.update({k: s[k] for k in LIGHT})
         STEP, LOW, HIGH, FINE = s['step'], s['low'], s['high'], s.get('fine', FINE)  # fine: rays from points indoors
-        LAMP[:] *= s.get('lamp', 1.)
+        LAMP[:] = OIL * s.get('lamp', 1.)
 
 
 def fold(raw):
@@ -66,7 +73,8 @@ def glb(path):
         a = j['accessors'][i]
         v, t, w = j['bufferViews'][a['bufferView']], np.dtype(kind[a['componentType']]), wide[a['type']]
         s, o = v.get('byteStride') or t.itemsize * w, at + v.get('byteOffset', 0) + a.get('byteOffset', 0)
-        return np.ndarray((a['count'], w), t, b, o, (s, t.itemsize)).copy()
+        out = np.ndarray((a['count'], w), t, b, o, (s, t.itemsize)).copy()
+        return out.astype(np.float32) / np.iinfo(t).max if a.get('normalized') else out  # sculptures keep their points as whole numbers
     return j, read
 
 
@@ -279,7 +287,10 @@ def main(slug, only):
     out = {'_doc': 'Written by tools/places/bake.py. Do not edit.', 'step': STEP, 'scale': SCALE, 'folded': True, **LIGHT, **({'view': SITE['view']} if SITE else {}), 'phases': {}, 'made_from': {}}
     for p in place['phases']:
         if only in (None, p['id']):
+            settings(slug, p['id'])
             out['phases'][p['id']] = bake(folder, p['id'], place)
+            if p['id'] in SITE.get('hours', {}):  # this phase is seen at another hour of the day
+                out['phases'][p['id']]['hour'] = {'step': STEP, **LIGHT, 'view': SITE['view']}
             out['made_from'][p['id']] = json.load(open(f'{folder}/build.json'))['phases'][p['id']]['shape']
     with open(f'{folder}/light.json', 'a+', encoding='utf-8') as fh:  # phases may be baked side by side: one writes at a time
         fcntl.flock(fh, fcntl.LOCK_EX)

@@ -107,6 +107,17 @@ keeps flat faces and only loses its knife edge. `bake.py` copies `view` into `li
 A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
 joints of large blocks of that height, in metres.
 
+### Banded sandstone, open land and long places (made for Petra)
+
+- `bands: [strength, crust, brightness]` on a material gives it the red, ochre and pale beds of Petra's sandstone, worked out in the
+  shader, so nothing is downloaded. `strength` 1 is living rock, 0 keeps the material's own colour and takes only the grain from the scan.
+  `crust` is how much rain has streaked an open cliff dark. `brightness` is the mean brightness of the scan it lies on (plaster .5,
+  limestone and ashlar .4, earth .12).
+- `open: [r, g, b]` under `view` tints the light of the sky outside the box of the traced light. Warm ground throws warm light back, and
+  outside the box nothing else tells the viewer so.
+- `shadow: { at, r, follow: true }` lets the wide shadow picture move along with the visitor. Use it where a place is longer than about 600 m.
+- `S.troupes.push({ path, speed, who })` also knows `donkey` and `goat`.
+
 Walls cut into many small triangles, as in Teotihuacan, are taken for slim things, and light leaks through them. Set `slim` under
 `light` in `site.json` to about .03 for such a place (the default is .4). Teotihuacan's `surfaces.py` makes a place's own surfaces
 from CC0 scans, and its `hand.mjs` bends walls and roughens paint edges: both can be reused. `bar()` in `lib.mjs` turns its faces
@@ -271,3 +282,37 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 - The house was dug again in 2024-26. We could not open those reports; they may correct the plan.
 - The music (`music.py`) is invented. The three Egyptian words (`words.py`) follow cuneiform spellings found at Amarna. Neither
   clip, nor the guide, has been listened to by a person yet.
+
+## New in the shared viewer with Stonehenge
+
+All of these are optional. A place that does not ask for them looks as before (checked against Persepolis, Amarna and Teotihuacan).
+
+- `hours` in `site.json`: another hour of the day for one phase, `{ "<phase>": { "light": {...}, "view": {...} } }`. Only what differs is written; `bake.py`
+  and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
+- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The
+  phase that has `onward` is where the place opens, so one story can run through two times.
+- `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
+- `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
+- `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.
+- `public/places/<slug>/surfaces`: a place's own materials (`tools/places/stonehenge/surfaces.py`), beside the shared ones.
+
+## Carthage: sources and what still needs checking
+
+The two harbours on a morning about 150 BCE, the town and the hill Byrsa on the afternoon of the same day (149), the siege (147), the channel with
+slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on to the town and to the siege.
+
+- Everything is modelled by us from published measures and descriptions. There is no photograph, scan or traced plan in it, except two museum pictures
+  behind the `finds` marks, which The Met gives away free. Tunisia's heritage code (law 94-35) was read in 2026: we found no rule that holds back a free site
+  with its own models. This is our reading, not legal advice; read it again before the site earns money.
+- Main sources: Appian, Punic Wars 93 to 131, who used Polybius, an eyewitness; what the British dig of the 1970s published about the island (Hurst); the French
+  dig on Byrsa (Lancel); the wreck of Marsala. `place.json` lists all of them with what each one supports.
+- Measured: the size of the ring and the island, the width of the berths, the slope of the ramps, the outline of the admiral's building, the plan of the houses.
+- Guessed: where the square and the temples stood, the pattern of the town, which house stood where, heights and roofs of the sheds, the double wall, the ships' colours,
+  the lie of the old shore and of the mouth dug in 147. Each is listed under `assumed`.
+- Debated, and said so in the guide: whether the stone sheds are older or younger than the war with Hannibal, how many ships they held, houses of six floors, the
+  tale of the oxhide, and above all the Tophet, where both readings are told and nothing is acted out.
+- Land: open elevation data (`terrain.py`), changed by hand near the old shore.
+- The Punic line is from the comedy Poenulus of Plautus (`voices.py`). Copyists handed it down badly; no specialist has checked our sounds.
+- `tools/places/carthage`: `terrain.py`, `surfaces.py`, `sculptures.py`, `people.py`, `voices.py` and `music.py` write what `build.mjs` does not.
+- To check: Hurst and Stager's paper of 1978 could not be opened by us, so measures come from later summaries. No specialist has read the texts, nobody has listened to the
+  whole guide, and no real phone was used.

@@ -1,0 +1,132 @@
+{
+ "_doc": "Written by tools/places/carthage/surfaces.py. Do not edit.",
+ "px": 1024,
+ "layers": [
+  {
+   "name": "limestone",
+   "size": 1.6,
+   "mean": [
+    0.4548,
+    0.4022,
+    0.3136
+   ]
+  },
+  {
+   "name": "polished",
+   "size": 1.0,
+   "mean": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "name": "masonry",
+   "size": 4.8,
+   "mean": [
+    0.5336,
+    0.4149,
+    0.256
+   ]
+  },
+  {
+   "name": "ashlar",
+   "size": 5.2,
+   "mean": [
+    0.5542,
+    0.3966,
+    0.199
+   ]
+  },
+  {
+   "name": "plaster",
+   "size": 3.4,
+   "mean": [
+    0.6732,
+    0.6219,
+    0.5168
+   ]
+  },
+  {
+   "name": "mudbrick",
+   "size": 2.72,
+   "mean": [
+    0.3553,
+    0.2432,
+    0.1356
+   ]
+  },
+  {
+   "name": "cedar",
+   "size": 1.4,
+   "mean": [
+    0.6036,
+    0.3508,
+    0.2444
+   ]
+  },
+  {
+   "name": "earth",
+   "size": 3.0,
+   "mean": [
+    0.5549,
+    0.432,
+    0.2704
+   ]
+  },
+  {
+   "name": "steppe",
+   "size": 6.0,
+   "mean": [
+    0.5519,
+    0.4522,
+    0.2677
+   ]
+  },
+  {
+   "name": "rock",
+   "size": 1.0,
+   "mean": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "cloth",
+   "size": 0.8,
+   "mean": [
+    0.7232,
+    0.7232,
+    0.7232
+   ]
+  },
+  {
+   "name": "africanum",
+   "size": 4.2,
+   "mean": [
+    0.5602,
+    0.4019,
+    0.2101
+   ]
+  },
+  {
+   "name": "pavimentum",
+   "size": 1.5,
+   "mean": [
+    0.4115,
+    0.1087,
+    0.0611
+   ]
+  },
+  {
+   "name": "strakes",
+   "size": 2.4,
+   "mean": [
+    0.5585,
+    0.311,
+    0.1391
+   ]
+  }
+ ]
+}
