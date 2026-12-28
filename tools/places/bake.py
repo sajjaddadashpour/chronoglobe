@@ -32,13 +32,13 @@ SITE = {}  # tools/places/<slug>/site.json, where a place sets its own hour, gri
 
 
 def settings(slug):
-    global STEP, LOW, HIGH
+    global STEP, LOW, HIGH, FINE
     f = f'{ROOT}/tools/places/{slug}/site.json'
     if os.path.exists(f):
         SITE.update(json.load(open(f, encoding='utf-8')))
         s = SITE['light']
         LIGHT.update({k: s[k] for k in LIGHT})
-        STEP, LOW, HIGH = s['step'], s['low'], s['high']
+        STEP, LOW, HIGH, FINE = s['step'], s['low'], s['high'], s.get('fine', FINE)  # fine: rays from points indoors
         LAMP[:] *= s.get('lamp', 1.)
 
 
@@ -79,10 +79,15 @@ def spin(q):
     return m
 
 
-def triangles(folder, phase):
-    """Every triangle of a phase in plan axes, and the colour it throws back."""
+def slim():
+    """Twice the area below which a triangle counts as a slim thing, through which a wall's inside is not recognised. A place whose walls are cut finely sets it lower (site.json, light, slim)."""
+    return (SITE or {}).get('light', {}).get('slim', .4)
+
+
+def triangles(folder, phase, close=False, without=()):
+    """Every triangle of a phase in plan axes, and the colour it throws back. close: shapes that store their own light in full detail."""
     j, read = glb(f'{folder}/model-{phase}.glb')
-    layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/../surfaces/surfaces.json'))['layers']}
+    layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/' + ('surfaces' if SITE.get('view', {}).get('surfaces') else '../surfaces') + '/surfaces.json'))['layers']}
     colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
     P, C = [], []
 
@@ -94,10 +99,13 @@ def triangles(folder, phase):
     def place(p, f, c, t, r, s):
         q = np.einsum('nij,vj->nvi', r, p) * s[:, None] + t[:, None]
         add(q.reshape(-1, 3), (f[None] + (np.arange(len(t)) * len(p))[:, None, None]).reshape(-1), c)
+    exact = {n['name'] for n in j['nodes'] if close and 'TEXCOORD_1' in j['meshes'][n['mesh']]['primitives'][0]['attributes']}
     for n in j['nodes']:
+        if n['name'].removesuffix('|far') in exact and n['name'].endswith('|far'):
+            continue
         e, prim = n['extras'], j['meshes'][n['mesh']]['primitives'][0]
-        if 'near' in e or 'merlon' in n['name'] or 'brazier' in n['name'] or e['element'] == 'people' or e['material'] == 'flame' or j['materials'][prim['material']]['extras'].get('leaf'):
-            continue  # leaves let light through; their shadows are drawn by the viewer
+        if 'near' in e and n['name'] not in exact or 'merlon' in n['name'] or 'brazier' in n['name'] or e['element'] == 'people' or e['material'] == 'flame' or j['materials'][prim['material']]['extras'].get('leaf') or j['materials'][prim['material']]['extras'].get('slim'):
+            continue  # leaves let light through; their shadows are drawn by the viewer. slim: trunks, too thin for a grid this wide
         p, f, c = read(prim['attributes']['POSITION']).astype(np.float32), read(prim['indices']).astype(np.int64).reshape(-1, 3), colour[prim['material']]
         i = n.get('extensions', {}).get('EXT_mesh_gpu_instancing')
         if i:
@@ -109,7 +117,7 @@ def triangles(folder, phase):
     shapes = {n['name']: n for n in s['nodes']}
     mats = {m['name']: c for m, c in zip(j['materials'], colour)}
     for q in j['scenes'][0]['extras']['props']:
-        if q['element'] == 'people':
+        if q['element'] == 'people' or q['shape'] in without:
             continue
         n = shapes[q['shape'] + '_far']
         prim, a = s['meshes'][n['mesh']]['primitives'][0], np.array(q['at'], np.float32)
@@ -172,7 +180,8 @@ def directions(n):
 
 
 def lamplight(job):
-    """Light that comes straight from the lamps to a batch of grid points, and its mean direction."""
+    """Light that comes straight from the lamps to a batch of grid points, and its mean direction. Close to a lamp the direction turns within one step
+    of the grid, so there it counts for less: otherwise a column beside a fire is dark on the side that faces it."""
     o, lamps = job
     E, L = np.zeros((len(o), 3), np.float32), np.zeros((len(o), 3), np.float32)
     for q in lamps:
@@ -186,8 +195,12 @@ def lamplight(job):
         far = np.where(hit['primID'].reshape(-1) < 0, 1e9, hit['tfar'].reshape(-1))
         f = (far > r[k] - .5) / (r[k] ** 2 + 1.) * np.clip(1 - (r[k] / REACH) ** 4, 0, 1) ** 2
         E[k] += f[:, None] * LAMP
-        L[k] += f[:, None] * u * (LAMP @ np.array([.3, .5, .2], np.float32))
+        L[k] += (f * np.minimum(r[k] / (2 * STEP), 1))[:, None] * u * (LAMP @ np.array([.3, .5, .2], np.float32))
     return E, L
+
+
+def E_dark(E, least):
+    return E @ np.array([.3, .5, .2], np.float32) < least
 
 
 def bake(folder, phase, place):
@@ -201,7 +214,7 @@ def bake(folder, phase, place):
     size = np.linalg.norm(N, axis=1)
     keep = size > 1e-7
     P, C, N = P[keep], C[keep], (N[keep] / size[keep, None]).astype(np.float32)
-    G.update(N=N, C=C.astype(np.float32), lo=lo, dim=dim, thin=(size[keep] < .4))
+    G.update(N=N, C=C.astype(np.float32), lo=lo, dim=dim, thin=(size[keep] < slim()))
     d = directions(RAYS)
     g = np.stack(np.meshgrid(*[np.arange(n) for n in dim], indexing='ij'), -1).reshape(-1, 3, order='A')
     g = g[np.lexsort((g[:, 0], g[:, 1], g[:, 2]))]
@@ -225,7 +238,8 @@ def bake(folder, phase, place):
     def heal(v):  # points inside walls take the light of the nearest free ones
         idx = ndimage.distance_transform_edt(bad.reshape(dim[::-1]), return_distances=False, return_indices=True)
         return v.reshape(*dim[::-1], -1)[tuple(idx)].reshape(len(o), -1)
-    for _ in range(BOUNCES):
+    sealed = (SITE or {}).get('light', {}).get('sealed', 0)  # darker than this after two rounds: a closed pocket, which counts as wall. Unset: none
+    for turn in range(BOUNCES):
         nE, nL = np.zeros_like(E), np.zeros_like(L1)
         def gather(rows, cell, alb, lit, nm, d, S):
             c = np.maximum(cell, 0)
@@ -244,6 +258,10 @@ def bake(folder, phase, place):
         sumE = nE + lampE
         nL = (nL * lum + 2 * lampL) / np.maximum(sumE @ np.array([.3, .5, .2], np.float32), 1e-5)[:, None]
         nE = sumE
+        if sealed and turn == 0:
+            bad |= (seen & (d[:, 2] < -.1)).mean(1) > .2  # it looks down into nothing: under the ground
+        if sealed and turn >= BOUNCES - 2:
+            bad |= E_dark(nE, sealed)
         E, L1 = heal(nE), heal(nL)
     vis = heal(seen.mean(1).astype(np.float32)[:, None])[:, 0]
     a = np.concatenate([np.clip(E / SCALE, 0, 1) ** .25, np.clip(vis * 1.7, 0, 1)[:, None]], 1)
@@ -269,6 +287,7 @@ def main(slug, only):
         old = fh.read()
         if only and old:
             old = json.loads(old)
+            out['fine'] = old.get('fine', {})  # fine.py keeps its own note
             for k in ('phases', 'made_from'):
                 out[k] = {p['id']: {**old[k], **out[k]}[p['id']] for p in place['phases'] if p['id'] in {**old[k], **out[k]}}
         fh.seek(0)

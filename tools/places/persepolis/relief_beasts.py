@@ -4,7 +4,7 @@ Drawn anew in the manner of the carvings; none is a copy of one."""
 import numpy as np
 
 from sculpt import box, chain, curls, cut, egg, join, moved, near, ridges
-from sculptures import BLACK, BLUE, GOLD, GREEN, RED, WHITE, man_head, mirror
+from sculptures import BLACK, BLUE, FACE, GOLD, GREEN, GREY, HOOF as HARD, RED, WHITE, four, man_head, mirror
 
 TAWNY, MANE, DARK, SLATE, HOOF, SKIN, PURPLE = (206, 158, 88), (160, 104, 56), (118, 76, 44), (118, 132, 150), (66, 70, 80), (198, 142, 104), (116, 56, 92)
 
@@ -155,35 +155,40 @@ def sphinx(G):
     return [(T, TAWNY, .03), (legs, TAWNY, .03), (tail, TAWNY, .01), (wing, (96, 140, 150), .01)] + man_head(G, mirror(G), (.13, 0, .80), .44, .42)
 
 
-def king(G):
-    """The king on his high throne, feet on a stool, staff and lotus in his hands. About 1.5 m high as drawn, seated."""
+def lion(G):
+    """A lion that strides to the right, as in the files on the canopy; about 1.2 m at the mane."""
+    T = chain(G, [(-.62, 0, .78, .20), (-.25, 0, .80, .175), (.20, 0, .80, .20), (.50, 0, .86, .235)], .78, k=.12) - .014 * ribs(G, -.15, .32, .64, .96, 5)
+    T = join(T, egg(G, (-.60, -.09, .74), (.23, .13, .25)), .05)
+    T = join(T, egg(G, (.44, -.11, .74), (.19, .12, .25)), .05)
+    L = [chain(G, [(-.58, .09, .70, .17), (-.42, .09, .46, .10), (-.56, .09, .27, .062), (-.46, .09, .08, .058)], k=.04), chain(G, [(-.66, -.11, .68, .18), (-.72, -.12, .44, .11), (-.92, -.12, .26, .064), (-.86, -.12, .08, .058)], k=.04),
+         chain(G, [(.46, .09, .66, .14), (.36, .09, .38, .075), (.24, .09, .20, .056), (.32, .09, .08, .055)], k=.04), chain(G, [(.50, -.12, .66, .15), (.62, -.13, .40, .085), (.68, -.13, .20, .060), (.72, -.13, .08, .056)], k=.04)]
+    F = [foot(G, x, y, .06, .82) for x, y in ((-.40, .09), (-.80, -.12), (.38, .09), (.78, -.13))]
+    legs = join(join(L[0], L[1], .01), join(L[2], L[3], .01), .01)
+    pad, claw = np.minimum(np.minimum(F[0][0], F[1][0]), np.minimum(F[2][0], F[3][0])), np.minimum(np.minimum(F[0][1], F[1][1]), np.minimum(F[2][1], F[3][1]))
+    tail = chain(G, bend([(-.78, 0, .86, .045), (-.98, 0, .78, .034), (-1.06, 0, .52, .030), (-1.20, 0, .40, .032)]))
+    tuft = chain(G, [(-1.20, 0, .40, .04), (-1.29, 0, .43, .055), (-1.36, 0, .52, .012)])
+    M = egg(G, (.60, 0, .98), (.33, .20, .36)) - .035 * locks(G, (.86, 1.04), .095)
+    head = join(egg(G, (.80, -.02, 1.08), (.17, .15, .15)), box(G, (.98, -.02, 1.05), (.10, .09, .055), .04), .05)
+    head = join(head, chain(G, [(.84, -.02, .98, .06), (1.00, -.02, .905, .042)]), .04)
+    brow, eye, ear = chain(G, [(.86, -.15, 1.135, .012), (.93, -.14, 1.12, .010)]), egg(G, (.885, -.145, 1.105), (.03, .02, .017)), egg(moved(G, (.70, -.14, 1.22), pitch=-60), (0, 0, 0), (.075, .03, .05))
+    fang, tongue = np.minimum(chain(G, [(1.03, -.09, 1.01, .012), (1.03, -.09, .955, .004)]), chain(G, [(1.0, -.06, .935, .011), (1.01, -.07, .985, .004)])), egg(G, (.95, -.04, .962), (.09, .05, .014))
+    return [(T, TAWNY, .04), (legs, TAWNY, .04), (pad, TAWNY, .02), (claw, WHITE, .003), (tail, TAWNY, .02), (tuft, DARK, .01), (M, MANE, .03), (head, TAWNY, .03), (brow, TAWNY, .004), (eye, WHITE, .003), (ear, TAWNY, .01), (tongue, (160, 50, 44), .003), (fang, WHITE, .002)]
+
+
+def donkey(G):
+    """The strong ass that the Indians bring: big head, long ears, short stiff mane, a tuft on the tail."""
     M = mirror(G)
-    seat = [(box(G, (-.14, 0, .60), (.24, .24, .03), .01), RED, .004), (box(moved(G, (-.38, 0, .86), pitch=-4), (0, 0, 0), (.025, .24, .32), .015), RED, .004)]
-    for x in (-.34, .06):
-        leg = chain(M, [(x, .20, .58, .030), (x, .20, .14, .026)])
-        for z in (.18, .23, .28, .44, .49):
-            leg = join(leg, egg(M, (x, .20, z), (.045, .045, .02)), .006)
-        seat.append((leg, GOLD, .006))
-        seat.append((join(egg(M, (x + .02, .20, .035), (.06, .045, .035)), chain(M, [(x, .20, .12, .03), (x, .20, .04, .035)]), .02), GOLD, .01))
-    seat.append((box(G, (.32, 0, .06), (.15, .16, .055), .015) - .006 * ridges(G.x, .06), GOLD, .004))
-    thigh = chain(M, [(-.16, .09, .72, .13), (.14, .09, .70, .105), (.22, .08, .62, .095)], k=.05)
-    shin = chain(G, [(.20, 0, .62, .13), (.27, 0, .36, .12), (.30, 0, .19, .135)], 1.0, k=.05)
-    robe = join(thigh, shin, .06) - .011 * near(G.x + .02, .1) ** 0 * ridges((G.x - .26) * 1.0 + .28 * (G.z - .4) * -np.sign(.3), .036, 1.0) * near(G.z - .62, .1) - .008 * np.abs(np.sin((G.z * .8 + G.x * .55) * 44)) * near(.60 - G.z, .06)
-    trunk = join(chain(G, [(-.18, 0, .74, .17), (-.16, 0, .96, .155), (-.12, 0, 1.12, .13)], 1.15, k=.08), egg(M, (-.12, .15, 1.12), (.11, .10, .10)), .06)
-    a = np.arctan2(G.z - 1.14, G.x + .10)
-    trunk = trunk - .008 * np.abs(np.sin(a * 13)) * near(1.08 - G.z, .06) * -1
-    near_arm = chain(G, [(-.12, -.21, 1.10, .085), (-.04, -.25, .90, .095), (.12, -.23, .88, .105)], k=.05)
-    drop = chain(G, [(-.02, -.23, .86, .10), (.06, -.22, .72, .075), (.07, -.21, .62, .035)], .55, k=.05)
-    sleeve = join(near_arm, drop, .06) - .010 * np.abs(np.sin((np.hypot(G.x + .22, G.z - 1.16)) * 62))
-    far_arm = chain(G, [(-.08, .16, 1.10, .08), (.06, .16, .98, .08), (.16, .14, 1.0, .085)], k=.05)
-    hand = join(join(chain(G, [(.12, -.23, .88, .038), (.25, -.23, .92, .032)]), egg(G, (.29, -.23, .93), (.045, .035, .035)), .02), join(chain(G, [(.16, .14, 1.0, .036), (.30, .12, 1.10, .03)]), egg(G, (.335, .11, 1.12), (.04, .035, .04)), .02), .001) - .004 * ridges(G.z, .018)
-    staff = chain(G, [(.36, .10, .12, .014), (.345, .10, 1.42, .014)])
-    knob = egg(G, (.345, .10, 1.44), (.028, .028, .028))
-    stem = chain(G, [(.27, -.25, .80, .006), (.31, -.25, 1.06, .006)])
-    bud = np.minimum(egg(G, (.315, -.25, 1.11), (.022, .022, .05)), np.minimum(chain(G, [(.31, -.25, 1.06, .012), (.275, -.25, 1.13, .005)]), chain(G, [(.31, -.25, 1.06, .012), (.355, -.25, 1.13, .005)])))
-    shoe = join(chain(M, [(.28, .07, .15, .045), (.42, .07, .135, .036)]), chain(M, [(.28, .07, .19, .04), (.28, .07, .15, .045)]), .01)
-    return seat + [(far_arm, PURPLE, .03), (robe, PURPLE, .04), (trunk, PURPLE, .05), (sleeve, PURPLE, .02), (hand, SKIN, .004), (staff, GOLD, .001), (knob, GOLD, .002), (stem, GREEN, .001), (bud, (150, 190, 200), .001), (shoe, GOLD, .006)] + man_head(G, M, (-.05, 0, 1.40), .52, .62)
+    trunk = join(join(egg(G, (.34, 0, .92), (.36, .24, .31)), egg(G, (-.10, 0, .92), (.52, .26, .30)), .12), egg(G, (-.48, 0, .96), (.33, .25, .29)), .12)
+    a, b, hoof = four(M, (.40, .80), (-.52, .85), .14, .055)
+    neck = chain(G, [(.44, 0, 1.00, .22), (.66, 0, 1.24, .155), (.80, 0, 1.42, .125)], .62, k=.08)
+    head = join(chain(G, [(.80, 0, 1.47, .14), (.98, 0, 1.33, .122), (1.18, 0, 1.12, .085)], .74, k=.05), egg(G, (1.21, 0, 1.10), (.08, .065, .075)), .03)
+    ear = egg(moved(M, (.74, .07, 1.70), pitch=-14), (0, 0, 0), (.042, .03, .175))
+    eye = egg(M, (.96, .09, 1.42), (.026, .014, .02))
+    mane = chain(G, [(.36, 0, 1.22, .032), (.56, 0, 1.42, .04), (.74, 0, 1.59, .036)], .5) - .008 * ridges(G.x + G.z, .04)
+    tail = chain(G, [(-.78, 0, 1.08, .035), (-.86, 0, .86, .028), (-.86, 0, .62, .03), (-.85, 0, .46, .055), (-.85, 0, .36, .02)])
+    strap = np.maximum(np.abs(head) - .012, np.abs((G.x - 1.08) * .72 - (G.z - 1.22) * .69) - .014)
+    return [(trunk, GREY, .06), (a, GREY, .07), (b, GREY, .09), (hoof, HARD, .015), (neck, GREY, .12), (head, FACE, .05), (ear, GREY, .02), (eye, BLACK, .004), (mane, DARK, .01), (tail, DARK, .03), (strap, GOLD, .003)]
 
 
-GROUPS = {'lionbull': (lion_and_bull, (.25, -.98, -.02), (4.62, .30, 2.46), .0105), 'griffin': (horned_lion, (.72, -.36, -.02), (2.34, .30, 2.26), .008),
-          'sphinx': (sphinx, (-.74, -.24, -.01), (.52, .24, 1.16), .0045), 'king': (king, (-.46, -.36, -.01), (.52, .32, 2.0), .0055)}
+GROUPS = {'donkey': (donkey, (-1.0, -.4, -.01), (1.4, .4, 1.95), .008), 'lionbull': (lion_and_bull, (.25, -.98, -.02), (4.62, .30, 2.46), .0105), 'griffin': (horned_lion, (.72, -.36, -.02), (2.34, .30, 2.26), .008),
+          'sphinx': (sphinx, (-.74, -.24, -.01), (.52, .24, 1.16), .0045), 'lion': (lion, (-1.42, -.36, -.01), (1.14, .32, 1.40), .008)}

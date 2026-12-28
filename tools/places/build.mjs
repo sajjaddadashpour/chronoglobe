@@ -10,19 +10,19 @@ import { pack } from './pack.mjs';
 const slug = process.argv[2];
 if (!/^[a-z0-9-]+$/.test(slug || '')) { console.error('usage: node tools/places/build.mjs <slug>'); process.exit(2); }
 const root = new URL('../../', import.meta.url), out = new URL(`public/places/${slug}/`, root);
-const inputs = [`public/places/${slug}/place.json`, 'tools/places/lib.mjs', `tools/places/${slug}/model.mjs`, `tools/places/${slug}/garden.mjs`, `tools/places/${slug}/terrain.json`, `public/places/${slug}/reliefs.json`].filter(f => existsSync(new URL(f, root)));
+const inputs = [`public/places/${slug}/place.json`, 'tools/places/lib.mjs', 'tools/places/spread.mjs', `tools/places/${slug}/model.mjs`, `tools/places/${slug}/garden.mjs`, `tools/places/${slug}/terrain.json`, `public/places/${slug}/reliefs.json`].filter(f => existsSync(new URL(f, root)));
 const code = readFileSync(new URL(`tools/places/${slug}/model.mjs`, root), 'utf8'); if (code.includes("'../plants.mjs'")) inputs.push('tools/places/plants.mjs'); // shared shapes
 for (const f of readdirSync(new URL(`tools/places/${slug}/`, root)).sort()) { const p = `tools/places/${slug}/${f}`; if (/\.(mjs|json)$/.test(f) && f !== 'site.json' && !inputs.includes(p)) inputs.push(p); }
 const place = JSON.parse(readFileSync(new URL(inputs[0], root)));
-const { build, materials } = await import(`./${slug}/model.mjs`);
+const { build, materials, fine } = await import(`./${slug}/model.mjs`);
 const sha = f => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex');
 const report = { _doc: 'Written by tools/places/build.mjs. Do not edit.', inputs: Object.fromEntries(inputs.map(f => [f, sha(f)])), phases: {} };
 const round = v => typeof v === 'number' ? Math.round(v * 1000) / 1000 : Array.isArray(v) ? v.map(round) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, round(x)])) : v;
 let bad = 0;
 for (const { id } of place.phases) {
-  const S = new Scene(place, id, materials); build(S, place);
+  const S = new Scene(place, id, materials); build(S, place); if (fine) S.fine = fine(id);
   const m = glb(S, { place: slug, phase: id, element_records: 'place.json' });
-  const want = place.elements.filter(e => e.phases[id] !== 'absent' && ![...place.voices || [], ...[].concat(place.music || [])].some(v => v?.element === e.id)).map(e => e.id).sort(), missing = want.filter(e => !m.elements.includes(e));
+  const want = place.elements.filter(e => e.phases[id] !== 'absent' && ![...place.voices || [], ...[].concat(place.music || []), ...place.crews || []].some(v => v?.element === e.id)).map(e => e.id).sort(), missing = want.filter(e => !m.elements.includes(e));
   if (missing.length) { bad++; console.error(`${id}: no shape for ${missing.join(', ')}`); }
   const small = pack(m.bytes); writeFileSync(new URL(`model-${id}.glb`, out), small); writeFileSync(new URL(`walk-${id}.json`, out), JSON.stringify(round(S.nav)) + '\n');
   report.phases[id] = { elements: m.elements, triangles: m.triangles, bytes: small.length, shape: createHash('sha256').update(m.bytes).digest('hex'), files: Object.fromEntries([`model-${id}.glb`, `walk-${id}.json`].map(f => [f, sha(`public/places/${slug}/${f}`)])) };

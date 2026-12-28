@@ -2,6 +2,7 @@
 // Plan axes: x = plan east, y = plan north, z = up, in metres. glTF is y-up, so (x, y, z) is written as (x, z, -y).
 
 import { createHash } from 'node:crypto';
+import { spread } from './spread.mjs';
 
 export class Geo {
   constructor() { this.p = []; this.n = []; this.i = []; this.t = null; }
@@ -161,13 +162,14 @@ export function glb(scene, extras) {
     const [el, mat, reading] = key.split('|'), n = g.p.length / 3; if (!n) return;
     const P = new Float32Array(g.p), N = new Int8Array(n * 4), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
     for (let j = 0; j < n; j++) for (let k = 0; k < 3; k++) { N[j * 4 + k] = Math.round(Math.max(-1, Math.min(1, g.n[j * 3 + k])) * 127); lo[k] = Math.min(lo[k], P[j * 3 + k]); hi[k] = Math.max(hi[k], P[j * 3 + k]); }
-    const I = n > 65535 ? new Uint32Array(g.i) : new Uint16Array(g.i), t = g.t && new Float32Array(g.t), id = createHash('sha1').update(mat); for (const a of [P, N, I, t]) if (a) id.update(Buffer.from(a.buffer)); const twin = id.digest('hex');
+    const I = n > 65535 ? new Uint32Array(g.i) : new Uint16Array(g.i), t = g.t && new Float32Array(g.t), f = g.f && new Float32Array(g.f), id = createHash('sha1').update(mat); for (const a of [P, N, I, t, f]) if (a) id.update(Buffer.from(a.buffer)); const twin = id.digest('hex');
     if (!same.has(twin)) { // a shape used by several elements is stored once
       const nv = push(N, 34962); views[nv].byteStride = 4;
       same.set(twin, { material: mats.indexOf(mat), attributes: {
         POSITION: accessor({ bufferView: push(P, 34962), componentType: 5126, count: n, type: 'VEC3', min: lo, max: hi }),
         NORMAL: accessor({ bufferView: nv, componentType: 5120, normalized: true, count: n, type: 'VEC3' }),
-        ...(t ? { TEXCOORD_0: accessor({ bufferView: push(t, 34962), componentType: 5126, count: n, type: 'VEC2' }) } : {}) },
+        ...(t ? { TEXCOORD_0: accessor({ bufferView: push(t, 34962), componentType: 5126, count: n, type: 'VEC2' }) } : {}),
+        ...(f ? { TEXCOORD_1: accessor({ bufferView: push(f, 34962), componentType: 5126, count: n, type: 'VEC2' }) } : {}) }, // place in the picture of stored light
         indices: accessor({ bufferView: push(I, 34963), componentType: n > 65535 ? 5125 : 5123, count: g.i.length, type: 'SCALAR' }) });
     }
     meshes.push({ name: key, primitives: [same.get(twin)] });
@@ -180,12 +182,15 @@ export function glb(scene, extras) {
     }
     nodes.push(node); used.add(el);
   };
-  for (const [k, g] of scene.meshes) emit(k, g);
-  for (const [k, v] of scene.inst) { emit(k, v.geo, v.at, v.far ? { near: v.near } : {}); if (v.far) emit(k + '|far', v.far, v.at, { far: v.near }); }
+  // Stored light: how fine it is for each part, in metres a point (fine in model.mjs). Without it, a part is lit from the grid alone.
+  const fine = new Map(), items = []; if (scene.fine) { for (const [k, geo] of scene.meshes) { const step = geo.i.length && scene.fine(...k.split('|').slice(0, 2), 0); if (step) items.push({ k, geo, step }); } for (const [k, v] of scene.inst) { const step = scene.fine(...k.split('|').slice(0, 2), v.at.length); if (step) items.push({ k, geo: v.geo, step, copies: v.at.length, round: /^(shaft|base)/.test(k.split('|')[3]) }); } for (const o of items) fine.set(o.k, o); }
+  const pages = items.length ? spread(items) : 0;
+  for (const [k, g] of scene.meshes) emit(k, fine.get(k)?.geo || g);
+  for (const [k, v] of scene.inst) { const o = fine.get(k); emit(k, o?.geo || v.geo, v.at, { ...(v.far ? { near: v.near } : {}), ...(o ? { spots: o.spots } : {}) }); if (v.far) emit(k + '|far', v.far, v.at, { far: v.near }); }
   for (const p of scene.props.values()) used.add(p.element);
   const lin = c => { c /= 255; return +(c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).toFixed(4); };
   const json = { asset: { version: '2.0', generator: 'Chronoglobe tools/places', copyright: 'Chronoglobe, CC BY-SA 4.0; terrain from Copernicus DEM', extras },
-    extensionsUsed: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], extensionsRequired: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], scene: 0, scenes: [{ name: `${scene.place.slug} ${scene.phase}`, extras: { props: [...scene.props.values()], ...(scene.flocks.length ? { flocks: scene.flocks } : {}), ...(scene.troupes.length ? { troupes: scene.troupes } : {}) }, nodes: nodes.map((_, i) => i) }], nodes, meshes,
+    extensionsUsed: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], extensionsRequired: ['EXT_mesh_gpu_instancing', 'KHR_mesh_quantization'], scene: 0, scenes: [{ name: `${scene.place.slug} ${scene.phase}`, extras: { ...(pages ? { pages } : {}), props: [...scene.props.values()], ...(scene.pieces?.length ? { pieces: scene.pieces } : {}), ...(scene.flocks.length ? { flocks: scene.flocks } : {}), ...(scene.troupes.length ? { troupes: scene.troupes } : {}) }, nodes: nodes.map((_, i) => i) }], nodes, meshes,
     materials: mats.map(m => { const { colour, rough = .9, metal = 0, ...extras } = scene.materials[m]; return { name: m, pbrMetallicRoughness: { baseColorFactor: [...colour.match(/\w\w/g).map(h => lin(parseInt(h, 16))), 1], metallicFactor: metal, roughnessFactor: rough }, extras }; }),
     accessors: acc, bufferViews: views, buffers: [{ byteLength: off }] };
   let J = Buffer.from(JSON.stringify(json)); J = Buffer.concat([J, Buffer.alloc((4 - J.length % 4) % 4, 32)]);
