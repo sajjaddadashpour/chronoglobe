@@ -9,8 +9,7 @@ let bad = 0; const check = (ok, what, more = '') => { if (!ok) bad++; console.lo
 async function browser() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cg-'));
   const p = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', 'about:blank'], { stdio: 'ignore' });
-  const f = path.join(dir, 'DevToolsActivePort'); for (let i = 0; i < 100 && !fs.existsSync(f); i++) await wait(100);
-  const port = fs.readFileSync(f, 'utf8').split('\n')[0];
+  const f = path.join(dir, 'DevToolsActivePort'); let port; for (let i = 0; i < 300 && !port; i++) { await wait(200); if (fs.existsSync(f)) port = fs.readFileSync(f, 'utf8').split('\n')[0] } // a first start can be slow
   return { port, close: () => p.kill() };
 }
 async function page(b, w, h, phone) {
