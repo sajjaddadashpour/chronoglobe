@@ -195,17 +195,19 @@ class Display(unittest.TestCase):
     """The site shows the label, from the same vocabulary, with its own legend section."""
 
     INDEX = (ROOT / 'public' / 'index.html').read_text(encoding='utf-8')
+    ABOUT = (ROOT / 'public' / 'about.html').read_text(encoding='utf-8')
     ATLAS_CARD = (ROOT / 'public' / 'atlas-card.js').read_text(encoding='utf-8')
 
     def test_vocabulary_loaded_from_one_file(self):
         self.assertIn("fetch('data/labels.json')", self.INDEX)
 
     def test_every_label_has_a_style_and_a_legend_entry(self):
-        legend = self.INDEX[self.INDEX.index('id="lbllegend"'):]
-        legend = legend[:legend.index('</div>')]
+        legend = self.ABOUT[self.ABOUT.index('id="labels"'):]
+        legend = legend[:legend.index('</ul>')]
         for entry in SPEC['labels']:
             self.assertIn('.clab-%s{' % entry['key'], self.INDEX, entry['key'])
-            self.assertIn('clab-%s">%s</span>' % (entry['key'], entry['name']), legend, entry['key'])
+            self.assertIn('.clab-%s{' % entry['key'], self.ABOUT, entry['key'])
+            self.assertIn('clab-%s">%s</span> %s' % (entry['key'], entry['name'], entry['meaning']), legend, entry['key'])
 
     def test_chip_class_does_not_clash_with_the_map_labels(self):
         # .lbl styles the country names on the globe; the confidence chip must not reuse it.
@@ -214,7 +216,8 @@ class Display(unittest.TestCase):
         self.assertNotIn('lbl lbl-', self.ATLAS_CARD)
 
     def test_legend_is_its_own_section(self):
-        self.assertIn('class="lblsec" id="lbllegend"', self.INDEX)
+        self.assertIn('id="marks"', self.ABOUT)
+        self.assertIn('href="about.html"', self.INDEX)
 
     def test_cards_use_the_label(self):
         for needle in ("lab(r.label)", "lab(c.label)", "siteLab('site'", "siteLab('invention'",

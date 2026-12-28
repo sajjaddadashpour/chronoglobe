@@ -268,6 +268,16 @@ class Pages(unittest.TestCase):
         for p in ('/place/persepolis/', '/place/nowhere/3d/', '/place/../3d/'):
             self.assertIsNone(places3d.route(p), p)
 
+    def test_the_main_page_lists_the_published_places(self):
+        code, kind, body = places3d.route('/places/list.json')
+        self.assertEqual((code, kind), (200, 'application/json'))
+        shown = json.loads(body)['places']
+        self.assertEqual([p['slug'] for p in shown], places3d.SLUGS)
+        for p in shown:
+            self.assertIn(p['year'], [x['year'] for x in load(p['slug'])['phases']])
+            if p['picture']:
+                self.assertTrue(os.path.isfile(os.path.join(ROOT, 'public', p['picture'].lstrip('/'))), p)
+
     def test_the_page_lists_every_part_and_can_be_cited(self):
         for s in places3d.SLUGS:
             h, p = places3d.page(s), load(s)

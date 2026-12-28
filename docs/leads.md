@@ -98,7 +98,7 @@ lidar studies of India or Sri Lanka, turned up when this list was made.
 ## Screenshots
 
 `docs/leads-screenshots/` holds headless Chromium captures (Playwright, 1280x800,
-software WebGL) taken on 2026-12-12: the legend with the four rings, and the cards
+software WebGL) taken on 2026-12-12: the legend (now on the About page) with the four rings, and the cards
 for the Kaesong royal tombs (a known site mapped anew), Valeriana (drawn offset,
 no date range) and Gunung Padang (retracted claim). A ring on the globe was also
 clicked for real in that run and opened its card, with no console errors.
