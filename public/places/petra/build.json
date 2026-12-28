@@ -1,0 +1,109 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/petra/place.json": "ddd7460ab26ae8629ed19d149ea827dc9b732b86aaac48ad5a8e885d8863c032",
+  "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/petra/model.mjs": "0af7751a4c059fe8e80d6e0ef3419dbfcea4a4e7d58095368ced8f2a43dded00",
+  "tools/places/petra/terrain.json": "c285f8d816efe3295ec60a01484b8e98d15925976ad56e6878465b1070dfe5d2",
+  "public/places/petra/reliefs.json": "30da260e1d90e26f523d315d5096bd4eba327f4b45c9853d8129b4eaa6c9c72d",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/petra/city.mjs": "0560f2fea2f500f2a90c374b71a32334ebea04829f4056daed96e303256f20b9",
+  "tools/places/petra/land.mjs": "85bc22bb5d60d8354bf915eb402ffd3cefdc630347320dbca23ffa2ec5106e8d",
+  "tools/places/petra/life.mjs": "13d6acf37db5a19f18e9571b255bd10c0e6c444f1bcf75215c6e46468c755379",
+  "tools/places/petra/lines.json": "f8ff084084aedbab1e6567e33a5f88515f5dbfc98e276959c87a1e55d7c0196f",
+  "tools/places/petra/shapes.mjs": "efa97f034e3bd573cad5b2c0a6b78e59958b6f2fbe64b40f77903a7ff2dde059",
+  "tools/places/petra/siq.mjs": "e96b3f77b803a94779790cb16ab457899d0dd3e7b0dc21bebc921be39c013925",
+  "tools/places/petra/treasury.mjs": "0f4c4225e3ca59c8f89317aaa211986fc2f551fde2e8fa7b81cc020f229d84fc"
+ },
+ "phases": {
+  "before": {
+   "elements": [
+    "camp",
+    "cliffs",
+    "land"
+   ],
+   "triangles": 635406,
+   "bytes": 1982148,
+   "shape": "eb75ea2413a6de09a140c1f8ac2edc94693f6b3b1f9dd0ef2867362d39abf4cf",
+   "files": {
+    "model-before.glb": "aa594c08df9a2000adba9fa77736d6cb7e702ba2f4f611a9ec6adbf09433d6cd",
+    "walk-before.json": "574320deb315f03ca56778b9d8f89907b5ff0e18c99173870d3b9d736fb8805e"
+   }
+  },
+  "complete": {
+   "elements": [
+    "animals",
+    "bridge",
+    "caravan-relief",
+    "channel",
+    "cliffs",
+    "east-cliff-tombs",
+    "elephants",
+    "garden",
+    "god-blocks",
+    "great-temple",
+    "houses",
+    "inscription",
+    "land",
+    "market",
+    "pavilion",
+    "paving",
+    "people",
+    "pipeline",
+    "pool",
+    "qasr-al-bint",
+    "stream",
+    "street",
+    "street-of-facades",
+    "temple-court",
+    "theatre",
+    "treasury",
+    "treasury-figures",
+    "treasury-recess",
+    "trees",
+    "winged-lions"
+   ],
+   "triangles": 4779536,
+   "bytes": 5269612,
+   "shape": "f66bbe0192c3e72f7958df8994cc95aa2ca2e363115e88bd60266a8ca1d51541",
+   "files": {
+    "model-complete.glb": "3c4e3218477109518043b66018d2b72b69750043bddfa4d29c2b526d70910a7d",
+    "walk-complete.json": "f2d32eafa479cf5452ff497f8ce25a382b70b72bc8776386f78c860beca14477"
+   }
+  },
+  "after": {
+   "elements": [
+    "caravan-relief",
+    "channel",
+    "cliffs",
+    "east-cliff-tombs",
+    "elephants",
+    "god-blocks",
+    "great-temple",
+    "houses",
+    "land",
+    "paving",
+    "pipeline",
+    "pool",
+    "qasr-al-bint",
+    "stream",
+    "street",
+    "street-of-facades",
+    "temple-court",
+    "theatre",
+    "treasury",
+    "treasury-recess",
+    "trees",
+    "winged-lions"
+   ],
+   "triangles": 1466260,
+   "bytes": 3561780,
+   "shape": "9a8e314a42f68fefc0cb80c6aba1f5f54eed1338042fc5a27cdd4c05c4c82a76",
+   "files": {
+    "model-after.glb": "5892514d349c4fa72f5454076538b18089cd0612a6d24d0146a85d5283a3eacd",
+    "walk-after.json": "6d16e11c056243d8a7f215980181dabd31ee3fdd9701acffec2db335f38fafd6"
+   }
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
+ "light": {
+  "why": "Our choice: a morning in the middle of April, about half past nine. The Treasury faces east-northeast, so only the morning sun reaches its front.",
+  "box": [
+   -60,
+   300,
+   -62,
+   142
+  ],
+  "step": 4.0,
+  "low": -10,
+  "high": 62,
+  "lamp": 0.55,
+  "sun": [
+   0.5578,
+   -0.039,
+   0.829
+  ],
+  "sun_colour": [
+   3.5,
+   2.95,
+   2.25
+  ],
+  "zenith": [
+   0.17,
+   0.33,
+   0.7
+  ],
+  "horizon": [
+   0.8,
+   0.8,
+   0.76
+  ],
+  "ground": [
+   0.42,
+   0.27,
+   0.18
+  ],
+  "fine": 256
+ },
+ "view": {
+  "shadow": {
+   "at": [
+    0,
+    0
+   ],
+   "r": 300,
+   "follow": true
+  },
+  "air": 1,
+  "flame": 0.24,
+  "exposure": 0.56,
+  "adapt": 1.1,
+  "far": 16000,
+  "ground": {
+   "worn": [
+    0,
+    0,
+    60,
+    1,
+    0.9
+   ],
+   "fields": [
+    90000,
+    99000
+   ],
+   "bare": [
+    [
+     -1000000000.0,
+     1000000000.0,
+     -1000000000.0,
+     1000000000.0
+    ]
+   ]
+  },
+  "open": [
+   1.36,
+   1.08,
+   0.8
+  ]
+ }
+}

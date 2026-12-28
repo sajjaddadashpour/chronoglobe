@@ -1,0 +1,2957 @@
+{
+ "_doc": "Petra. Shared place file: see docs/places.md. Plan axes in metres: x east, y north, z up from the court of the Treasury.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "petra",
+ "name": "Petra",
+ "site": "Petra",
+ "summary": "A city in the desert that lived from water and incense. Walk in through the crack in the mountain, about 30 CE, when Aretas ruled, the king who called himself the friend of his people.",
+ "reviewed": "2026-12-28",
+ "frame": {
+  "_doc": "x to true east, y to true north, z up from the court of the Treasury.",
+  "origin": {
+   "lat": 30.32215,
+   "lng": 35.45165
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "unchecked",
+   "why": "Buildings stand where a public map shows their remains, turned to published directions. Single houses, shops, trees and most tomb fronts are our guess.",
+   "sources": [
+    "osm",
+    "copernicus",
+    "belmonte"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "Tents",
+   "from": null,
+   "to": -51,
+   "year": -312,
+   "date": "312 BCE",
+   "text": "No city yet. The Nabataeans live in tents, and a house is forbidden. We found no exact year in which this changed.",
+   "start": {
+    "at": [
+     -404,
+     560
+    ],
+    "look": [
+     -430,
+     610,
+     -34
+    ]
+   },
+   "sources": [
+    "diodorus"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "The city",
+   "from": -50,
+   "to": 362,
+   "year": 30,
+   "date": "about 30 CE",
+   "text": "The city near the end of the long reign of Aretas IV, who ruled from 9 or 8 BCE to 40 CE. Several great buildings cannot be dated to the year. We show them finished.",
+   "start": {
+    "at": [
+     240,
+     79
+    ],
+    "look": [
+     216,
+     88,
+     12
+    ]
+   },
+   "sources": [
+    "met-essay",
+    "strabo",
+    "brown-phases"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Today",
+   "from": 363,
+   "to": null,
+   "year": 2026,
+   "date": "today",
+   "text": "An earthquake in 363 broke much of the city. The rock fronts still stand, and so do the walls of one temple.",
+   "start": {
+    "at": [
+     57,
+     22
+    ],
+    "look": [
+     -7,
+     -4,
+     16
+    ]
+   },
+   "sources": [
+    "acor-street",
+    "standrews2024"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "The land",
+  "siq": "The Siq",
+  "treasury": "The Treasury",
+  "tombs": "The tombs",
+  "theatre": "The theatre",
+  "city": "The city",
+  "great-temple": "The Great Temple",
+  "garden": "The garden",
+  "qasr": "Temple of Dushara",
+  "life": "Life",
+  "sound": "Sound"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "Valley floor and far mountains",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "The ground from the Siq to the temple of Dushara, with its falls and slopes, and the sandstone mountains round the city.",
+   "assumed": [
+    "The surface follows a 30 m height grid; everything finer is ours.",
+    "The bed of the canyon is smoothed to an even fall, because a 30 m grid cannot see into a gap of a few metres.",
+    "Boulders and pebbles.",
+    "The shapes of the mountains more than a kilometre away.",
+    "That the ground lay then where it lies now. Today parts of the city are under metres of soil."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Ground heights on a 30 m grid."
+    },
+    {
+     "id": "osm",
+     "says": "Lines of the Siq, the path and the stream bed."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "cliffs",
+   "building": "siq",
+   "name": "Cliffs of the Siq",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A crack in the mountain, 3 to 6 m wide in many places, that leads to the city. The walls rise to about 100 m.",
+   "assumed": [
+    "The line of the walls is from a public map; bulges, hollows and bands of colour are ours, not a scan.",
+    "We carved the rock between the Siq and the theatre by the same method."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The course of the Siq and of the cliff edges."
+    },
+    {
+     "id": "dalman1908",
+     "says": "Walls that rise to about 100 m, and the plants that grow in them."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "treasury",
+   "building": "treasury",
+   "name": "The Treasury (al-Khazneh)",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A front cut from the living rock, 25.3 m wide and 39.1 m high, with a porch and rooms behind it. It was cut from the top down.",
+   "assumed": [
+    "Mouldings and leaves follow the measured parts by eye. This is not a scan.",
+    "That it was finished by 30 CE.",
+    "The colour of the fresh stone. No proof of paint on this front was found, so we show none."
+   ],
+   "sources": [
+    {
+     "id": "dalman1908",
+     "says": "Sizes of columns, storeys, doors and rooms (pp. 143-156)."
+    },
+    {
+     "id": "haddad2015",
+     "says": "Width 25.3 m and height 39.1 m; the masons worked from the top down; slots beside the front."
+    },
+    {
+     "id": "smarthistory",
+     "says": "No inscription and no pottery date it. Aretas IV is the most likely owner."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "readings": [
+    {
+     "id": "aretas",
+     "name": "A tomb for Aretas IV",
+     "says": "Its place at the mouth of the Siq fits a king, and Aretas IV is the most likely one.",
+     "sources": [
+      "smarthistory",
+      "standrews2024"
+     ]
+    },
+    {
+     "id": "open",
+     "name": "The date is open",
+     "says": "Nothing written names an owner. Tombs in Petra were cut from the 2nd century BCE to the early 2nd century CE.",
+     "sources": [
+      "smarthistory"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "treasury-recess",
+   "building": "treasury",
+   "name": "The rock around the Treasury",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The deep frame cut into the cliff, with two rows of slots left by the masons.",
+   "assumed": [
+    "How rough the frame looks between the slots."
+   ],
+   "sources": [
+    {
+     "id": "haddad2015",
+     "says": "59 slots on the left and 30 on the right, from about 12 m up."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "treasury-figures",
+   "building": "treasury",
+   "name": "Figures of the Treasury",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A goddess with a horn of plenty, dancing Amazons with axes, winged Victories, the twins Castor and Pollux with their horses, and eagles.",
+   "assumed": [
+    "Every body, face and fold. The real ones are so worn that only outlines are left.",
+    "The Amazons wear a full dress here.",
+    "That nothing was painted."
+   ],
+   "sources": [
+    {
+     "id": "dalman1908",
+     "says": "Which figure stands where, and what it holds."
+    },
+    {
+     "id": "smarthistory",
+     "says": "Amazons, Victories, Isis-Tyche and the Dioscuri."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "The real figures are badly damaged. We carved new ones after the descriptions.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "paving",
+   "building": "siq",
+   "name": "Paving of the Siq",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Squared stone slabs over the canyon floor.",
+   "assumed": [
+    "The pattern of the slabs, and that the whole floor was paved.",
+    "In our time today, how much of it is left."
+   ],
+   "sources": [
+    {
+     "id": "dalman1908",
+     "says": "Large squared paving stones in the Siq."
+    },
+    {
+     "id": "anderson2020",
+     "says": "The paving is dated to about 50 BCE."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "channel",
+   "building": "siq",
+   "name": "Open channel, south side",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A channel cut along the foot of the left-hand wall as you walk in, once closed with slabs.",
+   "assumed": [
+    "Its size here, and that it runs without a break."
+   ],
+   "sources": [
+    {
+     "id": "dalman1908",
+     "says": "A channel on the south side, covered with slabs."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "pipeline",
+   "building": "siq",
+   "name": "Clay water pipe, north side",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Clay pipes about 35 cm long, joined in lime mortar in a groove of the right-hand wall.",
+   "assumed": [
+    "The height of the groove along the way.",
+    "That the line was in use in 30 CE."
+   ],
+   "sources": [
+    {
+     "id": "ortloff2020",
+     "says": "Pipe pieces about 35 cm long with an inner width of 14 cm; four open basins on the way."
+    },
+    {
+     "id": "dalman1908",
+     "says": "The pipe on the north side, laid in lime in a higher groove."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "god-blocks",
+   "building": "siq",
+   "name": "Niches with god blocks",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Plain upright blocks in small carved frames. For the Nabataeans such a block could stand for a god.",
+   "assumed": [
+    "Which niche stands at which bend. We show three of many.",
+    "Their exact shape. One is measured, the others follow it."
+   ],
+   "sources": [
+    {
+     "id": "dalman1908",
+     "says": "No. 140: a niche of 1.30 by 1.38 m with a pillar of .45 by .97 m; no. 147: ten pillars side by side."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "caravan-relief",
+   "building": "siq",
+   "name": "The camel carving",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Two groups, almost alike: men in sandals lead camels along the rock, a little larger than life. Most of the upper halves are lost today.",
+   "assumed": [
+    "We show it whole in 30 CE. Upper bodies, faces and loads are ours.",
+    "The space between the figures.",
+    "In our time today we show only the rough ledge, because we could not measure what is left."
+   ],
+   "sources": [
+    {
+     "id": "anderson2020",
+     "says": "Found in 1997. Two nearly identical groups, about 10 m long, older than the paving of about 50 BCE."
+    },
+    {
+     "id": "visitpetra-relief",
+     "says": "Drovers in trousers and strapped sandals with a stick; groups of 9.5 and 10.3 m."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "inscription",
+   "building": "siq",
+   "name": "A carved prayer for a dining society",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Three lines in real Nabataean letters. The real stone is not here: it is high on the plateau behind the Monastery. We carved a copy by the road so that you can read it.",
+   "assumed": [
+    "The place, on purpose.",
+    "The shapes of the letters are those of a modern Nabataean typeface, not of the stone."
+   ],
+   "sources": [
+    {
+     "id": "agrw",
+     "says": "The text, its place behind ed-Deir and its date, probably 1st century BCE."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "A true text shown in another place, in letters that are not the carver’s own.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "street-of-facades",
+   "building": "tombs",
+   "name": "Street of Facades",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "Rows of tomb fronts with stepped crowns, cut one above the other into the cliff.",
+   "assumed": [
+    "How many there are, their sizes and places. Ours follow the common types, not a survey.",
+    "Which of them were cut before 30 CE."
+   ],
+   "sources": [
+    {
+     "id": "dalman1908",
+     "says": "Types of tomb front in Petra."
+    },
+    {
+     "id": "smarthistory",
+     "says": "More than 3,000 rock-cut monuments. Many were homes or dining rooms, not tombs."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "east-cliff-tombs",
+   "building": "tombs",
+   "name": "Tombs in the eastern cliff",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "More plain fronts across the valley.",
+   "assumed": [
+    "Number, size and place.",
+    "The great royal tombs are left out, because the best known of them are probably later than 30 CE."
+   ],
+   "sources": [
+    {
+     "id": "dalman1908",
+     "says": "Types of tomb front in Petra."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "theatre",
+   "building": "theatre",
+   "name": "The theatre",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "About 45 rows of seats cut into the hill, straight through older tombs, with a stage wall in front.",
+   "assumed": [
+    "The stage wall with its painted columns.",
+    "That it was finished by 30 CE.",
+    "The number of steps and stairs."
+   ],
+   "sources": [
+    {
+     "id": "archnet",
+     "says": "About 95 m across, 23 m high, 45 rows, made in the reign of Aretas IV; it cut into older tombs."
+    },
+    {
+     "id": "ortloff2020",
+     "says": "Between 5,000 and 6,000 seats."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "street",
+   "building": "city",
+   "name": "The main street",
+   "evidence": "excavated",
+   "label": "unchecked",
+   "what": "A wide street of beaten gravel along the stream. The marble-smooth paving that visitors see today came later.",
+   "assumed": [
+    "Its width, and the low kerbs.",
+    "Its line east of the shops."
+   ],
+   "sources": [
+    {
+     "id": "brown-2000",
+     "says": "Excavated beside the Great Temple."
+    },
+    {
+     "id": "osm",
+     "says": "The line of the street."
+    },
+    {
+     "id": "acor-street",
+     "says": "Shops of the Nabataean period line the south side."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "market",
+   "building": "city",
+   "name": "Shops and awnings",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "Open rooms with goods in front: resin, spices, cloth, jars and thin painted bowls.",
+   "assumed": [
+    "Every shop on the north side. Digs found Nabataean shops on the south.",
+    "Awnings, goods, and who sells what."
+   ],
+   "sources": [
+    {
+     "id": "acor-street",
+     "says": "Shops of the Nabataean period, later pushed forward into the street; storage jars, cooking pots and coins inside."
+    },
+    {
+     "id": "strabo",
+     "says": "Trade in spices, gold and silver; bronze, iron and purple cloth came from abroad (16.4.26)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "Rooms are known from the ground plan. What stood in them is our picture.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "great-temple",
+   "building": "great-temple",
+   "name": "The Great Temple",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A tall front with four columns behind two wide courts. The columns were bricks of stone in plaster: red or yellow below, white and ridged above.",
+   "assumed": [
+    "The gable, the roof and the height.",
+    "The colour above the columns.",
+    "That it was finished by 30 CE."
+   ],
+   "sources": [
+    {
+     "id": "brown-phases",
+     "says": "First phase late 1st century BCE; four porch columns; shafts red or yellow up to 3.76 m, then white and ridged."
+    },
+    {
+     "id": "belmonte",
+     "says": "It faces 6.5 to 7 degrees east of north."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "readings": [
+    {
+     "id": "temple",
+     "name": "A temple",
+     "says": "The diggers called it a temple, for its plan and its place above the street.",
+     "sources": [
+      "brown-phases"
+     ]
+    },
+    {
+     "id": "hall",
+     "name": "A royal or public hall",
+     "says": "A small theatre was later built inside it. What that was for has not been settled.",
+     "sources": [
+      "brown-phases"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temple-court",
+   "building": "great-temple",
+   "name": "The lower court",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A court of large white six-sided slabs, with drains below it, between the street stairs and the temple terrace.",
+   "assumed": [
+    "The size of each slab.",
+    "The outer wall, the stairs to the street and the statue bases."
+   ],
+   "sources": [
+    {
+     "id": "brown-lower",
+     "says": "Large white hexagonal pavers over a drain that runs to Wadi Musa; stairs in the middle, later moved to the sides."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "elephants",
+   "building": "great-temple",
+   "name": "Columns with elephant heads",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Three rows of columns on each side of the court. Instead of the usual curls, the corners of their tops carry the heads of Asian elephants.",
+   "assumed": [
+    "The shape of the heads: ours are simpler.",
+    "The number and spacing of the columns.",
+    "That they stood by 30 CE."
+   ],
+   "sources": [
+    {
+     "id": "brown-lower",
+     "says": "Triple colonnades with capitals that carry the heads of Asian elephants."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "why": "Broken pieces were found. We put them back on columns.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "garden",
+   "building": "garden",
+   "name": "The garden terrace",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "An earth terrace of 65 by 53 m, watered from the pool above it, planted with palms, fruit trees and flowers.",
+   "assumed": [
+    "Every plant. The dig had not yet found out what grew here.",
+    "The beds and paths."
+   ],
+   "sources": [
+    {
+     "id": "bedal2000",
+     "says": "An earth terrace of 65 by 53 m with channels that look made for watering."
+    },
+    {
+     "id": "strabo",
+     "says": "Springs in Petra for the house and for watering gardens (16.4.21)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "The terrace is real. The planting is ours.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "pool",
+   "building": "garden",
+   "name": "The great pool",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A pool of 43 by 23 m, 2.5 m deep, lined with thick mortar, in the middle of a desert city.",
+   "assumed": [
+    "The edge stones and the steps.",
+    "How high the water stood."
+   ],
+   "sources": [
+    {
+     "id": "bedal2000",
+     "says": "43 by 23 m and 2.5 m deep; found in 1998 where an old map showed a market."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "pavilion",
+   "building": "garden",
+   "name": "The island pavilion",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A small painted hall on an island of 11.5 by 14.5 m. A bridge came only later, so in our year people may have come by boat.",
+   "assumed": [
+    "Its height, windows and roof.",
+    "Where each colour stood."
+   ],
+   "sources": [
+    {
+     "id": "bedal2000",
+     "says": "Base of 11.5 by 14.5 m, a doorway 4.6 m wide, plaster in dark red, orange and bright blue; the bridge is Roman."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "The base survives. The walls and roof are ours.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "qasr-al-bint",
+   "building": "qasr",
+   "name": "Temple of Dushara (Qasr al-Bint)",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "The great temple at the end of the street, with a tall doorway behind four columns and an altar in front. Its walls still stand to almost full height.",
+   "assumed": [
+    "The gable and the steps.",
+    "Which parts were red, yellow and white.",
+    "The paving and benches of the yard, which may be later.",
+    "That it was finished by 30 CE.",
+    "That fire burned here in the day."
+   ],
+   "sources": [
+    {
+     "id": "wiki-qasr",
+     "says": "Wood in the walls gives an earliest date at the start of the 1st century CE; plaster decorated the walls; an altar stands in front."
+    },
+    {
+     "id": "belmonte",
+     "says": "It faces 18.5 degrees east of north."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "readings": [
+    {
+     "id": "dushara",
+     "name": "Dushara",
+     "says": "The altar in front is thought to be his, and he was the great god of the Nabataeans.",
+     "sources": [
+      "wiki-qasr"
+     ]
+    },
+    {
+     "id": "uzza",
+     "name": "Al-Uzza, or Zeus",
+     "says": "A piece of a god block points to al-Uzza. A Greek text found here names Zeus.",
+     "sources": [
+      "wiki-qasr"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "winged-lions",
+   "building": "city",
+   "name": "Temple of the Winged Lions",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A temple on the north bank. Its inner columns had winged lions at the corners.",
+   "assumed": [
+    "Everything above the ground plan.",
+    "Its colours outside."
+   ],
+   "sources": [
+    {
+     "id": "acor-lions",
+     "says": "A marble text of the 37th year of Aretas dates it to the first part of the 1st century; 12 winged lion capitals were found."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "why": "The plan is known from digging. The walls and roof are ours.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "bridge",
+   "building": "city",
+   "name": "Bridge over the stream",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "A stone bridge from the street to the temple on the north bank.",
+   "assumed": [
+    "Its place, size and shape. We found no measured plan of a bridge here."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The course of the stream between the street and the north bank."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "People had to cross the stream, but we found no measurements.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "houses",
+   "building": "city",
+   "name": "Houses on the slopes",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "Stone houses with flat roofs step up both sides of the valley. Some were rich inside, with painted walls.",
+   "assumed": [
+    "Every single house: place, size and height.",
+    "How dense the city was."
+   ],
+   "sources": [
+    {
+     "id": "strabo",
+     "says": "Costly houses of stone; an altar on the roof for the sun (16.4.26)."
+    },
+    {
+     "id": "zantur",
+     "says": "A richly painted house on ez-Zantur, built in the early 1st century CE."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "why": "Strabo describes stone houses and digs have found them. We place ours by guess.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "trees",
+   "building": "city",
+   "name": "Trees and shrubs",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Oleander, fig, juniper and palms along the canyon and the stream.",
+   "assumed": [
+    "Every plant and its place."
+   ],
+   "sources": [
+    {
+     "id": "dalman1908",
+     "says": "Oleander, broom, wild fig, caper and ivy in the Siq around 1900."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "why": "The kinds were seen here around 1900. Where each one stands is ours."
+  },
+  {
+   "id": "stream",
+   "building": "city",
+   "name": "The stream (Wadi Musa)",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "The stream bed that runs beside the street. A dam and a tunnel kept its floods out of the Siq.",
+   "assumed": [
+    "How much water ran in it.",
+    "Its walls."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The course of the stream."
+    },
+    {
+     "id": "bellwald",
+     "says": "Dams that kept floods from the Siq, built between 50 and 25 BCE (pp. 595-607)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People of Petra",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Traders, camel leaders, porters, a priest, a stonemason, a woman and a girl.",
+   "assumed": [
+    "Who they are, how many, and where they stand.",
+    "Faces, heights, hair and bodies. They are nobody’s portrait.",
+    "The cut of each garment. Strabo says men went without a tunic, with a cloth about the hips; we dress most of them more warmly."
+   ],
+   "sources": [
+    {
+     "id": "strabo",
+     "says": "A cloth about the hips and slippers for men, purple for kings (16.4.26)."
+    },
+    {
+     "id": "visitpetra-relief",
+     "says": "Drovers in trousers and strapped sandals."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "We know what people did here, not who stood where."
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Camels, goats and donkeys",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Two caravans walk the road from the Siq to the temples. Others rest.",
+   "assumed": [
+    "How many, where, and what they carry.",
+    "The length of the caravans. Real ones were longer."
+   ],
+   "sources": [
+    {
+     "id": "strabo",
+     "says": "Camels do the work of horses; white sheep and large oxen (16.4.26)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "Illustration of a trade that is well recorded."
+  },
+  {
+   "id": "camp",
+   "building": "life",
+   "name": "The camp of tents",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Black tents, goats and resting camels in an empty valley.",
+   "assumed": [
+    "Everything about the tents.",
+    "That people camped on this spot."
+   ],
+   "sources": [
+    {
+     "id": "diodorus",
+     "says": "They live under the open sky, keep camels and sheep, and may not build houses, on pain of death (19.94)."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "why": "Diodorus describes the life. The camp is ours."
+  },
+  {
+   "id": "voice-king",
+   "building": "sound",
+   "name": "The king’s title, spoken",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "In the hall of the Treasury a voice says the words on the king’s coins: Aretas, king of the Nabataeans, who loves his people; Shaqilat, queen of the Nabataeans.",
+   "assumed": [
+    "A computer made the voice.",
+    "The vowels and the stress. The script leaves most vowels out, and no specialist has checked ours.",
+    "That these words were ever spoken in this hall."
+   ],
+   "sources": [
+    {
+     "id": "wildwinds",
+     "says": "The legend in Nabataean letters on coins of Aretas and Shaqilat."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "The words are real. The sound of the language is worked out.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "voice-society",
+   "building": "sound",
+   "name": "The carved prayer, spoken",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "By the carved prayer a voice reads its three lines.",
+   "assumed": [
+    "A computer made the voice.",
+    "The vowels and the stress. No specialist has checked them."
+   ],
+   "sources": [
+    {
+     "id": "agrw",
+     "says": "The text."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "The words are real. The sound of the language is worked out.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "voice-crowd",
+   "building": "sound",
+   "name": "Voices of the street",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A soft murmur on the main street. It is made of syllables like those of the language and says nothing.",
+   "assumed": [
+    "All of it. A computer made the voices."
+   ],
+   "sources": [
+    {
+     "id": "wildwinds",
+     "says": "Words on coins show the sounds of the language."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "Nobody recorded a street in Petra."
+  },
+  {
+   "id": "music",
+   "building": "sound",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "With the sound on, a lyre, a reed pipe and a hand drum play softly.",
+   "assumed": [
+    "The whole piece. We composed it, and a computer plays every instrument.",
+    "The scale and the instruments. We found no Nabataean tune."
+   ],
+   "sources": [
+    {
+     "id": "strabo",
+     "says": "Two girls sang at each banquet (16.4.26)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "We know that people sang here. No tune survives."
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "The royal tombs",
+   "why": "The best known, such as the Urn Tomb, are probably later than our year.",
+   "sources": [
+    "smarthistory"
+   ]
+  },
+  {
+   "name": "The Monastery (ed-Deir)",
+   "why": "It stands on a plateau high above the city and outside this walk.",
+   "sources": [
+    "smarthistory"
+   ]
+  },
+  {
+   "name": "The arch over the entrance of the Siq",
+   "why": "It fell in the 1890s. We begin the walk further in.",
+   "sources": [
+    "dalman1908"
+   ]
+  },
+  {
+   "name": "The colonnaded street and its gate",
+   "why": "The columns and the gate came after our year.",
+   "sources": [
+    "acor-street"
+   ]
+  },
+  {
+   "name": "The tombs below the Treasury",
+   "why": "They lie under the court. No one has published a measured plan that we could open.",
+   "sources": [
+    "standrews2024"
+   ]
+  },
+  {
+   "name": "The small theatre in the Great Temple",
+   "why": "It was built in later work, and what it was for is not known.",
+   "sources": [
+    "brown-phases"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "The Treasury",
+   "elements": [
+    "treasury",
+    "treasury-figures"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -4.67,
+     -19.42
+    ],
+    [
+     -15.33,
+     3.42
+    ],
+    [
+     -39.8,
+     -8.01
+    ],
+    [
+     -29.13,
+     -30.84
+    ]
+   ]
+  },
+  {
+   "name": "The theatre",
+   "elements": [
+    "theatre"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -439.43,
+     335.36
+    ],
+    [
+     -445.68,
+     335.42
+    ],
+    [
+     -451.88,
+     334.63
+    ],
+    [
+     -457.91,
+     332.99
+    ],
+    [
+     -463.66,
+     330.54
+    ],
+    [
+     -469.02,
+     327.33
+    ],
+    [
+     -473.89,
+     323.41
+    ],
+    [
+     -478.17,
+     318.86
+    ],
+    [
+     -481.8,
+     313.77
+    ],
+    [
+     -484.69,
+     308.23
+    ],
+    [
+     -486.79,
+     302.35
+    ],
+    [
+     -488.07,
+     296.23
+    ],
+    [
+     -488.5,
+     290
+    ],
+    [
+     -488.07,
+     283.77
+    ],
+    [
+     -486.79,
+     277.65
+    ],
+    [
+     -484.69,
+     271.77
+    ],
+    [
+     -481.8,
+     266.23
+    ],
+    [
+     -478.17,
+     261.14
+    ],
+    [
+     -473.89,
+     256.59
+    ],
+    [
+     -469.02,
+     252.67
+    ],
+    [
+     -463.66,
+     249.46
+    ],
+    [
+     -457.91,
+     247.01
+    ],
+    [
+     -451.88,
+     245.37
+    ],
+    [
+     -445.68,
+     244.58
+    ],
+    [
+     -439.43,
+     244.64
+    ]
+   ]
+  },
+  {
+   "name": "The Great Temple",
+   "elements": [
+    "great-temple",
+    "temple-court",
+    "elephants"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -863.66,
+     758.98
+    ],
+    [
+     -919.32,
+     765.13
+    ],
+    [
+     -930.95,
+     659.77
+    ],
+    [
+     -875.29,
+     653.62
+    ]
+   ]
+  },
+  {
+   "name": "The pool",
+   "elements": [
+    "pool"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -814.47,
+     694.19
+    ],
+    [
+     -857.21,
+     698.91
+    ],
+    [
+     -859.73,
+     676.05
+    ],
+    [
+     -816.99,
+     671.33
+    ]
+   ]
+  },
+  {
+   "name": "Temple of Dushara",
+   "elements": [
+    "qasr-al-bint"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -1094.22,
+     825.06
+    ],
+    [
+     -1120.78,
+     833.94
+    ],
+    [
+     -1129.66,
+     807.39
+    ],
+    [
+     -1103.11,
+     798.5
+    ]
+   ]
+  },
+  {
+   "name": "Temple of the Winged Lions",
+   "elements": [
+    "winged-lions"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -901.32,
+     886.54
+    ],
+    [
+     -884.68,
+     881.46
+    ],
+    [
+     -877.66,
+     904.41
+    ],
+    [
+     -894.3,
+     909.49
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "market",
+  "bridge",
+  "houses",
+  "trees",
+  "people",
+  "animals",
+  "camp",
+  "inscription",
+  "east-cliff-tombs",
+  "street-of-facades",
+  "garden",
+  "pavilion"
+ ],
+ "finds": [
+  {
+   "id": "society",
+   "kind": "text",
+   "name": "Read the carved prayer",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -131.2,
+    107.3,
+    -9.6
+   ],
+   "face": [
+    0.555,
+    -0.832
+   ],
+   "reach": 9,
+   "lines": [
+    [
+     "dkyr ʿbydw br wqyhʾl",
+     "Remembered be Ubaydu, son of Waqihel,",
+     "arc-Latn"
+    ],
+    [
+     "wḥbrwhy mrzḥ ʿbdt",
+     "and his companions, the dining society of Obodat",
+     "arc-Latn"
+    ],
+    [
+     "ʾlhʾ",
+     "the god.",
+     "arc-Latn"
+    ]
+   ],
+   "text": [
+    "The script writes few vowels, so scholars print only its consonants. Obodat is probably a king Obodas who was honoured as a god after his death.",
+    "The real text was cut on the plateau behind the Monastery, probably in the 1st century BCE. We carved our copy here."
+   ],
+   "sources": [
+    {
+     "id": "agrw",
+     "says": "The text, its place and date. The English is our own."
+    }
+   ],
+   "label": "debated"
+  },
+  {
+   "id": "coin",
+   "kind": "text",
+   "name": "The king on his coins",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -684,
+    749.6,
+    -55.6
+   ],
+   "face": [
+    0.17,
+    0.98
+   ],
+   "reach": 9,
+   "lines": [
+    [
+     "ḥrtt mlk nbṭw rḥm ʿmh",
+     "Aretas, king of the Nabataeans, who loves his people",
+     "arc-Latn"
+    ],
+    [
+     "šqylt mlkt nbṭw",
+     "Shaqilat, queen of the Nabataeans",
+     "arc-Latn"
+    ]
+   ],
+   "text": [
+    "Queens stand on the coins of Petra beside the kings, with their own names and titles. Shaqilat was the second queen of Aretas; before her came Huldu."
+   ],
+   "sources": [
+    {
+     "id": "wildwinds",
+     "says": "The legends on coins of Aretas and Shaqilat."
+    },
+    {
+     "id": "strabo",
+     "says": "A state with a king from the royal family, and a minister called the brother."
+    }
+   ],
+   "label": "confirmed"
+  },
+  {
+   "id": "bowl",
+   "name": "A real painted bowl",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -697,
+    761.6,
+    -55.6
+   ],
+   "face": [
+    -0.17,
+    -0.98
+   ],
+   "reach": 11,
+   "museum": {
+    "what": "Painted clay, 5.7 cm high and 20.7 cm wide",
+    "date": "about the 1st century CE",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "1977.234.12",
+    "credit": "Purchase, H. Dunscombe Colt Gift, 1977",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/326243",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/326243/711818/main-image",
+    "alt": "Shallow open bowl of thin red clay with a painted pattern"
+   },
+   "text": [
+    "Potters of Petra made bowls so thin that they feel like eggshell. This one was found at Tawilan, a village above the city."
+   ],
+   "sources": [
+    {
+     "id": "met-bowl",
+     "says": "Find place, size and material."
+    }
+   ]
+  },
+  {
+   "id": "bowl2",
+   "name": "A small bowl from Petra",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -712,
+    763.8,
+    -55.8
+   ],
+   "face": [
+    -0.17,
+    -0.98
+   ],
+   "reach": 11,
+   "museum": {
+    "what": "Clay, 4.5 cm high",
+    "date": "about the 1st century CE",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "67.246.8",
+    "credit": "Gift of the American Expedition to Petra, 1967",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/325889",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/325889/691473/main-image",
+    "alt": "Small thin-walled clay bowl"
+   },
+   "text": [
+    "Dug up in Petra itself, and given to the museum by the expedition that found it."
+   ],
+   "sources": [
+    {
+     "id": "met-bowl2",
+     "says": "Find place, date and size."
+    }
+   ]
+  },
+  {
+   "id": "vessel",
+   "name": "A jar from Petra",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -670,
+    745.4,
+    -55.4
+   ],
+   "face": [
+    0.17,
+    0.98
+   ],
+   "reach": 11,
+   "museum": {
+    "what": "Clay, 21.2 cm high and 16 cm wide",
+    "date": "Nabataean",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "67.246.37",
+    "credit": "Gift of the American Expedition to Petra, 1967",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/325918",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/325918/2222150/main-image",
+    "alt": "Round clay jar with a narrow neck"
+   },
+   "text": [
+    "A plain jar for daily use. Things like this fill the ground of the city."
+   ],
+   "sources": [
+    {
+     "id": "met-vessel",
+     "says": "Find place and size."
+    }
+   ]
+  },
+  {
+   "id": "sherd",
+   "name": "A painted sherd",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -886,
+    756,
+    -54.8
+   ],
+   "face": [
+    0.1,
+    0.99
+   ],
+   "reach": 11,
+   "museum": {
+    "what": "Piece of a painted clay bowl",
+    "date": "Nabataean",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "52.129.3",
+    "credit": "Gift of H. Dunscombe Colt, 1952",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/324246",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/324246/2193257/main-image",
+    "alt": "Broken piece of thin red clay with dark painted leaves"
+   },
+   "text": [
+    "Visitors still see pieces like this on the ground. They belong to Petra, so please leave them where they are."
+   ],
+   "sources": [
+    {
+     "id": "met-sherd",
+     "says": "Find place and material."
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "complete"
+   ]
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
+  "respell": {
+   "Siq": "Seek",
+   "1997": "nineteen ninety seven",
+   "1998": "nineteen ninety eight",
+   "2024": "twenty twenty four",
+   "363": "three sixty three",
+   "312 BCE": "three twelve B C",
+   "36 CE": "thirty six C E",
+   "Dushara": "Dooshahra",
+   "Ubaydu": "Oobydoo",
+   "Obodat": "Obodaht",
+   "Syllaeus": "Sillayus",
+   "Athenodorus": "Athenodorus"
+  }
+ },
+ "voices": [
+  {
+   "file": "voice-king.mp3",
+   "element": "voice-king",
+   "at": [
+    -22.7,
+    -13.9
+   ],
+   "inside": [
+    -28,
+    -17.5,
+    -19,
+    -8.5
+   ],
+   "reach": 14,
+   "volume": 0.4,
+   "pause": 30,
+   "phases": [
+    "complete"
+   ],
+   "text": "Nabataean Aramaic, from the coins of Aretas: “Aretas, king of the Nabataeans, who loves his people. Shaqilat, queen of the Nabataeans.” A computer voice. The pronunciation is reconstructed."
+  },
+  {
+   "file": "voice-society.mp3",
+   "element": "voice-society",
+   "at": [
+    -131,
+    105
+   ],
+   "inside": [
+    -137,
+    -126,
+    99,
+    110
+   ],
+   "reach": 12,
+   "volume": 0.34,
+   "pause": 40,
+   "phases": [
+    "complete"
+   ],
+   "text": "Nabataean Aramaic, the carved prayer: “Remembered be Ubaydu…” A computer voice. The pronunciation is reconstructed."
+  },
+  {
+   "file": "voice-crowd.mp3",
+   "element": "voice-crowd",
+   "at": [
+    [
+     -600,
+     735
+    ],
+    [
+     -660,
+     746
+    ],
+    [
+     -720,
+     756
+    ],
+    [
+     -780,
+     766
+    ],
+    [
+     -840,
+     775
+    ]
+   ],
+   "reach": 45,
+   "volume": 0.06,
+   "pause": -1.6,
+   "phases": [
+    "complete"
+   ]
+  }
+ ],
+ "path": {
+  "before": [
+   {
+    "title": "A city of tents",
+    "at": [
+     -418,
+     598
+    ],
+    "look": [
+     -436,
+     616,
+     -33
+    ],
+    "via": [
+     [
+      -410,
+      582
+     ]
+    ],
+    "elements": [
+     "camp",
+     "land"
+    ],
+    "text": "Petra begins without a single house. Diodorus tells of a Nabataean law from this time: plant no corn, plant no fruit tree, drink no wine, build no house. Whoever broke it had to die. The reason was freedom. People who own such things, they said, are easily ruled by the strong. So they kept camels and sheep, and carried frankincense and myrrh towards the sea.",
+    "know": "He copied an officer who was in this region about 312 BCE. The tents and their place are ours."
+   },
+   {
+    "title": "Hidden water",
+    "at": [
+     -440,
+     650
+    ],
+    "look": [
+     -505,
+     725,
+     -44
+    ],
+    "via": [
+     [
+      -424,
+      618
+     ]
+    ],
+    "elements": [
+     "land",
+     "camp"
+    ],
+    "text": "When an enemy came, they simply went into the desert, where nobody could follow. They had cut water tanks under the ground, with a small mouth and a wide belly, lined with plaster and filled by the rain. They closed the mouth level with the earth and left a mark that only they could read. Hold on to that thought. Three centuries later, the same skill waters a city here.",
+    "know": "We show no tank, because none of this date is known to us on this spot."
+   }
+  ],
+  "complete": [
+   {
+    "title": "Water in the walls",
+    "at": [
+     212,
+     87.8
+    ],
+    "look": [
+     196,
+     86.5,
+     10.3
+    ],
+    "via": [
+     [
+      225,
+      86
+     ]
+    ],
+    "elements": [
+     "channel",
+     "pipeline",
+     "paving",
+     "cliffs"
+    ],
+    "text": "You come with the incense caravans, through a crack in the mountain. Look down on your left. This channel carries water into a city in the desert. On your right, a second line runs in closed clay pipes. But water is also the danger here. Floods used to break through this gap. So the Nabataeans closed the side valleys with dams, and led the stream around the mountain. People who once hid their water under the sand now bring it to a whole city.",
+    "know": "Channel, pipes and dams are found. The dams were built between 50 and 25 BCE.",
+    "shows": [
+     {
+      "on": "Look down on your left",
+      "look": [
+       203,
+       85,
+       9.2
+      ]
+     },
+     {
+      "on": "On your right, a second line",
+      "look": [
+       200,
+       92,
+       11.5
+      ]
+     },
+     {
+      "on": "But water is also",
+      "look": [
+       180,
+       87,
+       16
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The caravan in the rock",
+    "at": [
+     177,
+     88.4
+    ],
+    "look": [
+     176.6,
+     83,
+     12.2
+    ],
+    "via": [
+     [
+      194,
+      89.6
+     ]
+    ],
+    "elements": [
+     "caravan-relief"
+    ],
+    "text": "Two groups of men lead their camels along the wall, just as real ones pass behind you. They are a little larger than life. Diggers found them in 1997 under packed earth, and only the lower parts were left. Look at the feet: sandals, tied with straps. On such camels came frankincense and myrrh from the south of Arabia. Temples all over the ancient world burned them. Petra stood in the middle of that road, and it grew rich.",
+    "know": "What is left are legs, feet and parts of the camels. The upper halves are ours.",
+    "shows": [
+     {
+      "on": "Two groups of men",
+      "look": [
+       170,
+       84,
+       12
+      ]
+     },
+     {
+      "on": "Look at the feet",
+      "look": [
+       178,
+       83.3,
+       10.9
+      ],
+      "lens": 1.5
+     }
+    ]
+   },
+   {
+    "title": "A god without a face",
+    "at": [
+     130.6,
+     73.6
+    ],
+    "look": [
+     128.2,
+     79.6,
+     9.4
+    ],
+    "via": [
+     [
+      163,
+      86
+     ],
+     [
+      144,
+      80
+     ]
+    ],
+    "elements": [
+     "god-blocks"
+    ],
+    "text": "An old man stops to pray. In the niche there is no statue, only a plain upright stone. For the Nabataeans a block like this could be a god. Strabo heard that they honoured the sun above all. They built an altar on the roof of the house, poured out wine there, and burned frankincense every day. You are still inside the canyon, but this is already holy ground.",
+    "know": "The niches are real. That these were places for prayer on the way is what most scholars think. The man is ours.",
+    "lens": 1.3
+   },
+   {
+    "title": "The first sight",
+    "at": [
+     62,
+     22.4
+    ],
+    "look": [
+     -7,
+     -4,
+     17
+    ],
+    "via": [
+     [
+      111,
+      57
+     ],
+     [
+      96,
+      43
+     ],
+     [
+      86,
+      33
+     ],
+     [
+      78,
+      27
+     ]
+    ],
+    "elements": [
+     "treasury",
+     "cliffs"
+    ],
+    "text": "Stop here for a moment. After more than a kilometre in the shade, the rock opens by the width of a door. Whoever planned this knew what a traveller would feel. A merchant from Arabia, dusty after weeks on the road, saw this and understood it at once: a rich king lives here.",
+    "know": "The Siq is about 1.2 km long. We show its last part.",
+    "lens": 1.25
+   },
+   {
+    "title": "Carved from the top down",
+    "at": [
+     19,
+     9
+    ],
+    "look": [
+     -9,
+     -7,
+     17
+    ],
+    "via": [
+     [
+      44,
+      17
+     ],
+     [
+      30,
+      12
+     ]
+    ],
+    "elements": [
+     "treasury",
+     "treasury-figures",
+     "treasury-recess"
+    ],
+    "text": "Nobody built this. Masons cut it out of the mountain, from the top down, almost forty metres. A wrong blow at the top could never be put back. In the round tower stands a goddess with a horn of plenty, part Isis and part Fortune. Around her, Amazons dance with their axes. Beside the door, the twins Castor and Pollux lead their horses. They look after travellers, and after the dead. Greek columns, an Egyptian crown, an Arab king. This is how a trading people showed that it belonged to the whole world.",
+    "know": "Probably the tomb of Aretas, but no text says so, and its date is debated. The worn figures are carved anew by us.",
+    "shows": [
+     {
+      "on": "In the round tower",
+      "look": [
+       -9.2,
+       -7.6,
+       23.5
+      ],
+      "lens": 1.9
+     },
+     {
+      "on": "Around her, Amazons",
+      "look": [
+       -13,
+       1,
+       23
+      ],
+      "lens": 1.7
+     },
+     {
+      "on": "Beside the door, the twins",
+      "look": [
+       -5,
+       -17,
+       7
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "Greek columns",
+      "look": [
+       -9,
+       -7,
+       16
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The king’s daughter",
+    "at": [
+     -21,
+     -13.1
+    ],
+    "look": [
+     -28.4,
+     -16.6,
+     4.6
+    ],
+    "via": [
+     [
+      5,
+      -1
+     ],
+     [
+      -3,
+      -4.8
+     ],
+     [
+      -12.7,
+      -9.2
+     ],
+     [
+      -17.2,
+      -11.4
+     ]
+    ],
+    "elements": [
+     "treasury",
+     "voice-king"
+    ],
+    "text": "Behind the great front there are only bare rooms. Listen to the king’s own words, from his coins: Aretas, who loves his people. His daughter married Herod Antipas, a ruler in Galilee. One day she heard that he wanted another wife. She said nothing. She only asked to visit a fortress near the border. There her father’s officers were waiting, and passed her from one to the next, all the way home. Aretas went to war and won. Rome sent legions against him. His diviners promised that this army would never enter Petra. Then the emperor died, and the legions turned back.",
+    "know": "Josephus tells this story. The war came about 36 CE, a few years after the scene you are walking in."
+   },
+   {
+    "title": "A dinner of thirteen",
+    "at": [
+     -132.6,
+     101.6
+    ],
+    "look": [
+     -131.2,
+     107.2,
+     -10.6
+    ],
+    "via": [
+     [
+      -12.7,
+      -9.2
+     ],
+     [
+      -3,
+      -4.8
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      -4,
+      30
+     ],
+     [
+      -12,
+      42
+     ],
+     [
+      -36,
+      54
+     ],
+     [
+      -62,
+      64
+     ],
+     [
+      -112,
+      82
+     ]
+    ],
+    "elements": [
+     "inscription",
+     "voice-society"
+    ],
+    "text": "These letters are Nabataean. You read them from right to left, and later they grew into the Arabic script. Remember Ubaydu, they say, and his friends, the dining society of the god Obodat. Such groups met in halls cut into the rock. Strabo knew their dinners: thirteen people at a table, two girls who sing, and no more than eleven cups of wine. The king gave dinners too. He had so few slaves that he often served his guests himself.",
+    "know": "The real text is on the plateau behind the Monastery, high above the city. Our copy is here so that you can read it.",
+    "shows": [
+     {
+      "on": "Remember Ubaydu",
+      "find": "society",
+      "lens": 1.4
+     }
+    ]
+   },
+   {
+    "title": "A street of tombs",
+    "at": [
+     -222,
+     166
+    ],
+    "look": [
+     -262,
+     172,
+     -9
+    ],
+    "via": [
+     [
+      -153,
+      108
+     ],
+     [
+      -178,
+      127
+     ],
+     [
+      -203,
+      142
+     ]
+    ],
+    "elements": [
+     "street-of-facades",
+     "people"
+    ],
+    "text": "A mason is still at work on these fronts. Look at the steps along the top edge. They come from the east, from Assyria and Persia. Many families cut a tomb here, and some rooms were homes or places to dine. So the living and the dead shared the same cliff. Strabo was told that Nabataeans thought no more of a dead body than of dung, and buried even kings beside dung heaps. Looking at this street, you may doubt it.",
+    "know": "Our tomb fronts follow the real types. Their number and places are not a survey."
+   },
+   {
+    "title": "Seats cut through graves",
+    "at": [
+     -419,
+     292
+    ],
+    "look": [
+     -455,
+     290,
+     -22
+    ],
+    "via": [
+     [
+      -236,
+      194
+     ],
+     [
+      -248,
+      202
+     ],
+     [
+      -279,
+      212
+     ],
+     [
+      -330,
+      226
+     ],
+     [
+      -370,
+      243
+     ],
+     [
+      -398,
+      258
+     ],
+     [
+      -416,
+      276
+     ]
+    ],
+    "elements": [
+     "theatre"
+    ],
+    "text": "Several thousand people found a seat on this hillside. To make room, the masons cut straight through older tombs. Nobody put up a building here: every row is the mountain itself. A theatre is a Greek idea, and Aretas wanted one. His people had lived in tents only a few lifetimes before.",
+    "know": "It has about 45 rows. Sources count from 4,000 to 6,000 seats. The stage wall is our reconstruction."
+   },
+   {
+    "title": "The market street",
+    "at": [
+     -690,
+     752
+    ],
+    "look": [
+     -740,
+     763,
+     -54
+    ],
+    "via": [
+     [
+      -417,
+      280
+     ],
+     [
+      -425,
+      305
+     ],
+     [
+      -422,
+      336
+     ],
+     [
+      -411,
+      370
+     ],
+     [
+      -403,
+      395
+     ],
+     [
+      -400,
+      420
+     ],
+     [
+      -400,
+      480
+     ],
+     [
+      -401,
+      532
+     ],
+     [
+      -408,
+      580
+     ],
+     [
+      -424,
+      620
+     ],
+     [
+      -448,
+      662
+     ],
+     [
+      -485,
+      697
+     ],
+     [
+      -560,
+      726
+     ],
+     [
+      -650,
+      743.5
+     ],
+     [
+      -676,
+      749
+     ]
+    ],
+    "elements": [
+     "street",
+     "market",
+     "people",
+     "voice-crowd"
+    ],
+    "text": "Here the camels are unloaded. A Nabataean who lost his wealth paid a fine, says Strabo, and one who made more was honoured. His friend Athenodorus lived here, and wondered at one thing: the Nabataeans never took each other to court. Only the foreigners did. But they could keep a secret. When Rome sent an army to find the land of incense, the minister Syllaeus offered to be the guide. He led it through the desert for months, by the worst way. Many soldiers died, and the Romans never got the trade. Later he was beheaded in Rome.",
+    "know": "The shops on the south side are found. The goods, the awnings and the north side are ours.",
+    "shows": [
+     {
+      "on": "Here the camels"
+     },
+     {
+      "on": "But they could keep",
+      "find": "bowl"
+     }
+    ]
+   },
+   {
+    "title": "Elephants in the desert",
+    "at": [
+     -892.6,
+     752
+    ],
+    "look": [
+     -897.5,
+     706,
+     -46
+    ],
+    "via": [
+     [
+      -760,
+      764
+     ],
+     [
+      -870,
+      780
+     ],
+     [
+      -889.6,
+      779
+     ]
+    ],
+    "elements": [
+     "great-temple",
+     "temple-court",
+     "elephants"
+    ],
+    "text": "Six-sided white slabs, and columns on both sides. Look up at their tops. Where other cities carved curls, Petra carved the heads of Indian elephants. The high front behind them is painted plaster over plain stone: red and yellow below, white above. Its diggers called it a temple. Later, a small theatre was built inside it. Was it a place of gods, or the hall where the king met his people? Strabo says that he had to give the people an account of his rule. It may have been in a place like this.",
+    "know": "Pieces of the elephant heads are found. What this building was for is debated.",
+    "shows": [
+     {
+      "on": "Look up at their tops",
+      "look": [
+       -871.9,
+       738.8,
+       -50
+      ],
+      "lens": 1.8
+     },
+     {
+      "on": "The high front",
+      "look": [
+       -897.5,
+       706,
+       -46
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A lake for show",
+    "at": [
+     -837.4,
+     699.7
+    ],
+    "look": [
+     -837.1,
+     685.1,
+     -51.5
+    ],
+    "via": [
+     [
+      -878.8,
+      749.6
+     ],
+     [
+      -878.6,
+      751.2
+     ],
+     [
+      -872.6,
+      750.5
+     ],
+     [
+      -866.7,
+      749.9
+     ],
+     [
+      -862.1,
+      749.4
+     ],
+     [
+      -861.4,
+      756.1
+     ],
+     [
+      -830.5,
+      752.7
+     ],
+     [
+      -835.7,
+      705.6
+     ]
+    ],
+    "elements": [
+     "pool",
+     "pavilion",
+     "garden"
+    ],
+    "text": "An old map called this place a market. In 1998 the archaeologist Leigh-Ann Bedal dug here, and found a swimming pool almost as long as an Olympic one. It was more than two metres deep, with a painted pavilion on an island in the middle. In a desert this was the loudest thing a king could say: I have water to play with. Below it lay a garden with shade and channels. A generation or two before, planting a tree was still against the law of the tents.",
+    "know": "The pool and the island are found. The plants are our guess.",
+    "shows": [
+     {
+      "on": "It was more than",
+      "look": [
+       -837.1,
+       685.1,
+       -51.5
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "Below it lay a garden",
+      "look": [
+       -833.3,
+       724.4,
+       -55
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The god of the mountains",
+    "at": [
+     -1092,
+     868
+    ],
+    "look": [
+     -1105,
+     835,
+     -49
+    ],
+    "via": [
+     [
+      -835.7,
+      705.6
+     ],
+     [
+      -830.5,
+      752.7
+     ],
+     [
+      -861.4,
+      756.1
+     ],
+     [
+      -862.1,
+      749.4
+     ],
+     [
+      -866.7,
+      749.9
+     ],
+     [
+      -872.6,
+      750.5
+     ],
+     [
+      -878.6,
+      751.2
+     ],
+     [
+      -878.8,
+      749.6
+     ],
+     [
+      -892.7,
+      751.1
+     ],
+     [
+      -889.6,
+      779
+     ],
+     [
+      -930,
+      786
+     ],
+     [
+      -1000,
+      800
+     ],
+     [
+      -1064,
+      874
+     ],
+     [
+      -1080,
+      874
+     ]
+    ],
+    "elements": [
+     "qasr-al-bint",
+     "people"
+    ],
+    "text": "The street ends before the house of Dushara, the great god of Petra. The priest is at the altar, and the smoke smells of the incense that paid for everything you have seen. One more story. When the old king died, the minister Syllaeus wanted the throne for himself. He went to the emperor with lies and bribes. Aretas kept his throne, and ruled for almost fifty years. On his coins he did not call himself a friend of Rome, as others did. He called himself the one who loves his people.",
+    "know": "Dushara is likely, but al-Uzza and Zeus have also been named. The temple may have been finished only in these years."
+   }
+  ],
+  "after": [
+   {
+    "title": "The Treasury today",
+    "at": [
+     19,
+     9
+    ],
+    "look": [
+     -9,
+     -7,
+     17
+    ],
+    "via": [
+     [
+      44,
+      17
+     ],
+     [
+      30,
+      12
+     ]
+    ],
+    "elements": [
+     "treasury",
+     "treasury-recess"
+    ],
+    "text": "The colours are the same, but the figures have lost their faces. In 2024 archaeologists dug in the ground before the front, and found a tomb below it with twelve people still inside, together with their grave goods. They had lain there for about two thousand years, under the feet of every visitor.",
+    "know": "The walls of that tomb date from the middle of the 1st century BCE to the early 2nd century CE. We show the front in the shape we know, without the damage."
+   },
+   {
+    "title": "Empty seats",
+    "at": [
+     -419,
+     292
+    ],
+    "look": [
+     -455,
+     290,
+     -22
+    ],
+    "via": [
+     [
+      14,
+      8
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      -4,
+      30
+     ],
+     [
+      -12,
+      42
+     ],
+     [
+      -36,
+      54
+     ],
+     [
+      -62,
+      64
+     ],
+     [
+      -112,
+      82
+     ],
+     [
+      -153,
+      108
+     ],
+     [
+      -203,
+      142
+     ],
+     [
+      -218,
+      158
+     ],
+     [
+      -236,
+      194
+     ],
+     [
+      -279,
+      212
+     ],
+     [
+      -330,
+      226
+     ],
+     [
+      -370,
+      243
+     ],
+     [
+      -398,
+      258
+     ],
+     [
+      -416,
+      276
+     ]
+    ],
+    "elements": [
+     "theatre"
+    ],
+    "text": "The rows are worn round by rain and wind. The stage wall has fallen. Above the seats, open holes in the cliff are the backs of the tombs that the masons cut away.",
+    "know": "The wear is drawn by us, not measured."
+   },
+   {
+    "title": "The day the columns fell",
+    "at": [
+     -892.6,
+     752
+    ],
+    "look": [
+     -897.5,
+     706,
+     -50
+    ],
+    "via": [
+     [
+      -417,
+      280
+     ],
+     [
+      -425,
+      305
+     ],
+     [
+      -411,
+      370
+     ],
+     [
+      -400,
+      420
+     ],
+     [
+      -401,
+      532
+     ],
+     [
+      -424,
+      620
+     ],
+     [
+      -485,
+      697
+     ],
+     [
+      -560,
+      726
+     ],
+     [
+      -660,
+      750
+     ],
+     [
+      -760,
+      764
+     ],
+     [
+      -870,
+      780
+     ],
+     [
+      -889.6,
+      779
+     ]
+    ],
+    "elements": [
+     "great-temple",
+     "temple-court"
+    ],
+    "text": "In the year 363 an earthquake shook the city. The columns came down, and many houses and shops with them. By then the caravans had found other roads. People still lived here for centuries, among the ruins.",
+    "know": "The street and shops were given up step by step from the 400s to the 600s."
+   },
+   {
+    "title": "The walls that stayed",
+    "at": [
+     -1092,
+     868
+    ],
+    "look": [
+     -1105,
+     835,
+     -49
+    ],
+    "via": [
+     [
+      -889.6,
+      779
+     ],
+     [
+      -930,
+      786
+     ],
+     [
+      -1000,
+      800
+     ],
+     [
+      -1064,
+      874
+     ],
+     [
+      -1080,
+      874
+     ]
+    ],
+    "elements": [
+     "qasr-al-bint"
+    ],
+    "text": "Only one great building still stands almost to its full height. Beams of wood run between its stones, and they may have saved it when the earth shook. Later people called it the palace of Pharaoh’s daughter. In their story, the princess would marry only the man who could bring water to her palace. Even in the legend, water is the treasure of Petra.",
+    "know": "The wood has also been used to date it, to the 1st century CE at the earliest."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "dalman1908",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Gustaf Dalman, Petra und seine Felsheiligtümer, Leipzig, 1908",
+   "url": "https://archive.org/details/petraundseinefel00dalmuoft",
+   "note": "Read as scanned text. Main source for the measures of the Treasury and the niches. Out of copyright."
+  },
+  {
+   "id": "haddad2015",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Naif Haddad, Notes on Nabataean construction techniques: the slots of el-Khazneh, Mediterranean Archaeology and Archaeometry 15.3, 2015",
+   "url": "https://maajournal.com/index.php/maa/article/download/263/208/398"
+  },
+  {
+   "id": "smarthistory",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Elizabeth Macaulay, Petra: rock-cut façades, Smarthistory",
+   "url": "https://smarthistory.org/petra-rock-cut-facades"
+  },
+  {
+   "id": "standrews2024",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "University of St Andrews, Hidden tomb found at Petra, news, 2024",
+   "url": "https://news.st-andrews.ac.uk/archive/st-andrews-researchers-make-historic-discovery-underneath-one-of-the-seven-wonders-of-the-world/"
+  },
+  {
+   "id": "belmonte",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Juan Antonio Belmonte and others, Light and shadows over Petra, 2013",
+   "url": "https://arxiv.org/abs/1209.1540",
+   "note": "Used for the directions the buildings face."
+  },
+  {
+   "id": "bellwald",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Ueli Bellwald, The dams of the Siq, Studies in the History and Archaeology of Jordan 13, 2019, pp. 595-608",
+   "url": "https://publication.doa.gov.jo/uploads/publications/208/SHAJ_2019_13_-595-608.pdf"
+  },
+  {
+   "id": "ortloff2020",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Charles Ortloff, Hydraulic engineering at Petra, Water 12:3498, 2020",
+   "url": "https://www.mdpi.com/2073-4441/12/12/3498",
+   "note": "CC BY."
+  },
+  {
+   "id": "anderson2020",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Bjorn Anderson, The Camel Reliefs in Petra’s Siq, Jordan Journal for History and Archaeology 14/4, 2020, pp. 39-61",
+   "url": "https://search.emarefa.net/detail/BIM-1282893",
+   "note": "We read only the abstract."
+  },
+  {
+   "id": "visitpetra-relief",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Petra Development and Tourism Region Authority, The camel caravan relief",
+   "url": "https://www.visitpetra.jo/en/Location/103"
+  },
+  {
+   "id": "archnet",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Archnet, Theater at Petra",
+   "url": "https://archnet.org/sites/10366"
+  },
+  {
+   "id": "brown-phases",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Brown University Petra excavations, The Great Temple: conclusions, 1999",
+   "url": "https://webhelper.brown.edu/joukowsky/Petra/excavations/conclusions-excavations.html"
+  },
+  {
+   "id": "brown-lower",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Brown University Petra excavations, The Lower Temenos, 1999",
+   "url": "https://webhelper.brown.edu/joukowsky/Petra/temple/lower-temenos.html"
+  },
+  {
+   "id": "brown-2000",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Brown University Petra excavations, The season of 2000",
+   "url": "https://webhelper.brown.edu/joukowsky/Petra/excavations/2000-excavations.html"
+  },
+  {
+   "id": "bedal2000",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Leigh-Ann Bedal, Paradise Found, Expedition 42.2, Penn Museum, 2000",
+   "url": "https://www.penn.museum/sites/expedition/paradise-found/"
+  },
+  {
+   "id": "wiki-qasr",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, Qasr al-Bint",
+   "url": "https://en.wikipedia.org/wiki/Qasr_al-Bint"
+  },
+  {
+   "id": "acor-lions",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "ACOR, Excavations: The American Expedition to Petra, and beyond",
+   "url": "https://acorjordan.org/excavations-the-american-expedition-to-petra-and-beyond/"
+  },
+  {
+   "id": "acor-street",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "ACOR, Petra Roman Street Project",
+   "url": "https://acorjordan.org/?p=66822"
+  },
+  {
+   "id": "zantur",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "University of Basel, Petra: ez-Zantur IV",
+   "url": "https://daw.philhist.unibas.ch/en/classarch/research/research-projects/petra-ez-zantur-jordan/ez-iv/"
+  },
+  {
+   "id": "strabo",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Strabo, Geography 16.4.21-26, translated by H. L. Jones, Loeb",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/16D*.html",
+   "note": "Written a little before our year. Strabo had a friend, Athenodorus, who had lived in Petra."
+  },
+  {
+   "id": "diodorus",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Diodorus of Sicily, Library of History 19.94-95, translated by C. H. Oldfather, on Livius.org",
+   "url": "https://livius.org/sources/content/diodorus/diodorus-on-the-nabataeans",
+   "note": "Diodorus copied an officer who was there in 312 BCE."
+  },
+  {
+   "id": "josephus",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Josephus, Jewish Antiquities 18.109-126, translated by William Whiston",
+   "url": "https://lexundria.com/j_aj/18.109-126/wst"
+  },
+  {
+   "id": "josephus16",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Josephus, Jewish Antiquities 16.293-299, translated by William Whiston",
+   "url": "https://lexundria.com/j_aj/16.293-299/wst",
+   "note": "How Syllaeus tried to take the throne of Aretas."
+  },
+  {
+   "id": "agrw",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Philip Harland, Monument of Obaidu and an association devoted to the god Obodat, Associations in the Greco-Roman World",
+   "url": "https://philipharland.com/greco-roman-associations/monument-of-obaidu-and-an-association-devoted-to-the-god-obodat-i-bce/"
+  },
+  {
+   "id": "wildwinds",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "WildWinds, Coins of the Nabataean kings",
+   "url": "https://www.wildwinds.com/coins/greece/arabia/nabataea"
+  },
+  {
+   "id": "met-essay",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, Nabataean Kingdom and Petra, 2000",
+   "url": "https://www.metmuseum.org/essays/nabataean-kingdom-and-petra"
+  },
+  {
+   "id": "met-bowl",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, Open bowl, 1977.234.12",
+   "url": "https://www.metmuseum.org/art/collection/search/326243"
+  },
+  {
+   "id": "met-bowl2",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, Bowl, 67.246.8",
+   "url": "https://www.metmuseum.org/art/collection/search/325889"
+  },
+  {
+   "id": "met-vessel",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, Vessel, 67.246.37",
+   "url": "https://www.metmuseum.org/art/collection/search/325918"
+  },
+  {
+   "id": "met-sherd",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, Sherd, 52.129.3",
+   "url": "https://www.metmuseum.org/art/collection/search/324246"
+  },
+  {
+   "id": "osm",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org",
+   "note": "Map data under the ODbL."
+  },
+  {
+   "id": "copernicus",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Space Agency",
+   "url": "https://dataspace.copernicus.eu"
+  }
+ ]
+}
