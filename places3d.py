@@ -54,7 +54,8 @@ def about(p, url):
     state = {'yes': '', 'excerpt': ' Read in part.', 'no': ' Not opened yet; nothing here rests on it.'}
     sources = ''.join(f'<li><a href="{E(s["url"])}">{E(s["cite"])}</a>.{state[s["opened"]]} <span class="fine">{E(s.get("note", ""))}</span></li>' for s in p['sources'])
     left = ''.join(f'<li>{E(x["name"])}: {E(x["why"])}</li>' for x in p['not_shown'])
-    phases = ''.join(f'<li><a href="?year={x["year"]}">{E(x["date"])}</a>: {E(x["text"])}</li>' for x in p['phases'])
+    phases = ''.join(f'<li><a href="?year={x["year"]}">{E(x["date"])}</a>: {E(x["text"])}'
+                     + ''.join(f' {E(r["title"])}: <a href="{E(r["url"])}">{E(r["name"])}</a>, {r["start"]} to {r["end"]} CE.' for r in x.get('rulers', [])) + '</li>' for x in p['phases'])
     return (f'<h1>{E(p["name"])} in 3D</h1><p>{E(p["summary"])}</p><p>{E(p["frame"]["placement"]["why"])}</p>'
             f'<h2>Phases</h2><ul>{phases}</ul><h2>Every part, its label and its sources</h2>'
             f'<table><tr><th>Part</th><th>Label</th><th>What the sources say</th></tr>{rows}</table>'
@@ -81,7 +82,7 @@ def page(slug):
             '<button id="paint" class="btn" type="button" aria-pressed="true">Painted stone</button>'
             '<button id="evb" class="btn" type="button" aria-pressed="false">Evidence view</button>'
             '<button id="lines" class="btn" type="button" aria-pressed="true" hidden>Real places</button>'
-            '<button id="info" class="btn" type="button">Sources and citation</button></div><div id="goto"></div></section>'
+            '<button id="info" class="btn" type="button">Sources and citation</button></div><p id="ties" class="soft"></p><div id="goto"></div></section>'
             '<div id="finds" class="js"></div>'
             '<div id="years" class="sheet js" role="group" aria-label="Phase"></div>'
             '<section id="card" class="sheet js" aria-label="About this part" hidden></section><section id="evid" class="sheet js" aria-label="Evidence" hidden></section>'

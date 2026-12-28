@@ -1,0 +1,150 @@
+{
+ "_doc": "Settings of this place for the shared tools: terrain.py, bake.py. Metres on the plan axes of place.json; z = 0 is the floor of the temple porch.",
+ "terrain": {
+  "zero": 27.9,
+  "rings": [
+   [
+    56,
+    2
+   ],
+   [
+    380,
+    9
+   ],
+   [
+    47000,
+    1.1
+   ]
+  ],
+  "blur": 2,
+  "sea": true,
+  "level": [
+   {
+    "box": [
+     -10,
+     13,
+     -16,
+     22
+    ],
+    "z": -2.6,
+    "fade": 7
+   },
+   {
+    "box": [
+     31,
+     55,
+     -7,
+     14
+    ],
+    "z": -2.6,
+    "fade": 4
+   },
+   {
+    "box": [
+     13,
+     56,
+     -11,
+     -6
+    ],
+    "z": -2.6,
+    "fade": 5
+   },
+   {
+    "box": [
+     56,
+     80,
+     -44,
+     -13
+    ],
+    "z": -2.6,
+    "fade": 8
+   },
+   {
+    "box": [
+     -50,
+     -11.6,
+     -30,
+     -3.5
+    ],
+    "z": -4.06,
+    "fade": 2.4
+   }
+  ],
+  "refine": {
+   "x": [
+    16000,
+    29000,
+    650
+   ],
+   "y": [
+    29000,
+    42000,
+    650
+   ]
+  }
+ },
+ "light": {
+  "_doc": "Our choice: about 4 pm in late September, the season of the new wine. The temple front faces south, so the low sun from the south-west lights it.",
+  "sun": [
+   -0.713,
+   -0.47,
+   0.52
+  ],
+  "sun_colour": [
+   3.6,
+   3.05,
+   2.35
+  ],
+  "zenith": [
+   0.17,
+   0.34,
+   0.72
+  ],
+  "horizon": [
+   0.7,
+   0.77,
+   0.8
+  ],
+  "ground": [
+   0.3,
+   0.25,
+   0.18
+  ],
+  "step": 1.0,
+  "lamp": 0.3,
+  "low": -7.0,
+  "high": 25.0,
+  "box": [
+   -62,
+   112,
+   -66,
+   46
+  ]
+ },
+ "view": {
+  "shadow": {
+   "at": [
+    0,
+    0
+   ],
+   "r": 250
+  },
+  "air": 0.2,
+  "far": 62000,
+  "ground": {
+   "worn": [
+    -90,
+    -170,
+    330,
+    1.0,
+    0.62
+   ],
+   "fields": [
+    420,
+    800
+   ],
+   "wooded": 1,
+   "bare": []
+  }
+ }
+}

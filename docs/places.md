@@ -2,7 +2,8 @@
 
 A 3D place is a walkable model of a historical site. It opens from the site's card on the globe with
 **Enter in 3D**, at the phase that covers the slider year, and has a permanent address:
-`/place/<slug>/3d/?year=<year>`. The first place is Persepolis.
+`/place/<slug>/3d/?year=<year>`. The first place is Persepolis, the second is Ugarit.
+To make another one, start with [How to make the next place](#how-to-make-the-next-place).
 
 ## Files
 
@@ -23,7 +24,9 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
 | `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out |
 | `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
-| `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json` |
+| `tools/places/<slug>/site.json` | the place's settings: ground, hour, sun, sky, haze, colour, exposure. `terrain.py` and `bake.py` read it, and `bake.py` copies the light into `light.json` |
+| `tools/places/plants.mjs` | trees, vines and palms for any place |
+| `tools/places/ugarit/city.mjs`, `city.json` | rules that lay out a town, and what they follow from the plan |
 | `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
 | `public/places/walkers.mjs` | people and animals that walk along a line, listed in the building code with `S.troupes.push` |
 | `public/places/sound.mjs` | wind, leaves, birds, the animals of the place, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
@@ -46,8 +49,8 @@ After changing `place.json` or the building code (`build.mjs` packs the models i
 
 The baking, texture, sculpture and relief tools need numpy, and some of them pillow, scipy, trimesh or
 embreex. The head of each file says which. `people.py` needs Python 3.13 and Blender's own module (`bpy`). How to make people who hold up close by: [people.md](people.md).
-No published plate or photograph of the site is copied: sculptures and reliefs are drawn by code from
-measurements and descriptions.
+At Persepolis no published plate or photograph of the site is copied: sculptures and reliefs are drawn by code from
+measurements and descriptions. The carved wall of Angkor Wat is different, see below.
 
 Two things come from outside, both given to the public domain (CC0). The grain of stone, soil and wood
 comes from scans by Poly Haven and ambientCG, recoloured to what the sources describe. The bodies of the
@@ -168,7 +171,7 @@ phases and sources from it, so a correction shows in both.
   mark looks, so that it is not seen through its wall), `reach` in metres, `phases`, `text` and `sources`. A museum piece has
   `museum`: what it is, its date, holder, number, credit line, rights, page and picture. Use only pictures the museum gives away
   free. If the picture does not load, the card links to the museum. A text to read has `kind: "text"` and `lines`, pairs of the
-  original and its translation, with a language code as a third entry when it is not Old Persian (`fa`, `grc`). Give it a `label`
+  original and its translation, with a language code as a third entry when it is not Old Persian (`fa`, `grc`), or `lang` for the whole text. Give it a `label`
   when it makes a claim that can be doubted.
 - `roads` (optional): a walk that starts from one question about one thing. Each has `id`, `name`, `phase`, and
   - `mark`: the question mark in the scene that opens it (`name`, `at`, `face`, `reach`);
@@ -197,6 +200,246 @@ phases and sources from it, so a correction shows in both.
 
 `confirmed` says that the part existed as described. It does not cover the points under `assumed`, or
 the exact position. Where buildings stand is labelled once for the whole place, in `frame.placement`.
+
+## How to make the next place
+
+Ugarit was a trial: could we start from somebody's open model, and what makes the next place quicker? This is
+the order that worked.
+
+1. **Look for an open plan or model first.** Check the licence on the file itself, not on the page around it. We
+   may reuse CC0, CC BY and CC BY-SA with credit; not NC or ND. An open model is worth most as a set of
+   measurements: read its corners, write them down in metres, and build again in `model.mjs`. That way each part gets
+   its own source and label, and it can be cut into phases. Loading the file as it is gives neither.
+2. **Read before building.** One article about the town told us more than the model did: who could enter, what
+   stood where, what was sold, which hour and season matter.
+3. **Decide what is exact and what is in kind.** The landmarks are built one by one. The rest of a town is laid
+   out by rules, and says so in its record. The rules take from the plan what it can give (outline, direction of the
+   walls, large buildings) and from the books what it cannot (width of lanes, size of houses, storeys). Rome Reborn
+   works the same way with its two classes of buildings. No model, picture or code of theirs is used here.
+4. **Write `site.json`**, then run `terrain.py <slug>`. Rings give fine ground near the visitor and coarse ground to the
+   horizon. `refine` adds lines round a far mountain, which would otherwise be a single triangle. `level`
+   flattens what people levelled; the ground before that is kept for the earliest phase.
+5. **Write `place.json` beside `model.mjs`**, part by part. The build stops when a part has no shape or a
+   shape has no part.
+6. **Reuse:** `lib.mjs` (walls with openings by `carve`), `plants.mjs`, `body.py`, `drape.py`, and the figures
+   and animals of the other places as a starting point.
+7. **Build, check, bake, look.** The four phases of Ugarit bake side by side in under a minute. Then look at every
+   stop in a browser. The tests cannot see these, and we met them all:
+   - a flat lid left inside a hall by a skin that was not cut through: stand in every room;
+   - black blots in the sky: a point with no normal, where a round sheet closes to a point. Close ends with triangles;
+   - blank house walls towards a square: ask which side is open, not which side is the edge of the block;
+   - cloth that blows off a head: start it in its final shape and pin the crown;
+   - a basin that shows sand instead of water: the solid under the floor has to be cut out too.
+8. **Check the numbers of the bake.** `bake.py` prints how much of the grid lies inside walls. Around 20% is right for a house;
+   half means that a shape was read at the wrong size.
+
+### Walking on several floors and along slanting walls
+
+`S.nav.floors` entries may carry `u`, the thickness of the floor: a visitor can then walk below it. `S.nav.bars`
+are walls in any direction, `{ l: [x0, y0, x1, y1, r], z, h }`. A path stop is reached on foot from the start, so
+stops on upper floors need the stairs in `via`.
+
+### Settings of the view
+
+`light.view` in `site.json` sets how clear the air is (`air`, 1 is a hazy plain), how far one sees (`far`), where shadows
+are drawn (`shadow`), and the ground: `worn` (where grass is trodden), `fields` (where farmland starts), `wooded`
+(scrub on slopes), `bare` (no grass). A material with `water: 2` is open sea. `light.lamp` dims or
+brightens the fires. `volcano` (x, y) says where the glow of an eruption stands.
+
+`light.phases.<phase>` gives one phase its own hour: any of `sun_colour`, `zenith`, `horizon`, `ground`, `lamp` and a `view`
+of its own. `bake.py` writes it to `light.json` as `hours`. With `view.ash: 1` the sky is a volcano's cloud, stones and ash fall
+wherever the sky is open, birds fall silent, and the mountain rumbles.
+
+A material with `clean: 1` loses the stains of the scanned surface: for fresh plaster and paint. An atlas of flat paintings
+needs no relief: `form` in the picture settings gives the size of a small form map.
+
+### Walls from photographs
+
+Where a painted wall survives, use it (see `tools/places/vettii/photos.py`, which is short enough to copy):
+
+1. Pick photographs with a clear author and licence, taken straight on or at a mild angle, and evenly lit. Fetch each once, slowly.
+2. For every piece of wall write down its four corners in the photograph and its size in metres. A picture of known size on the
+   same wall gives the scale of the rest.
+3. Fill lost plaster: `twin` copies the mirror image, `clone` sound plaster nearby. Never invent a figure; leave it out and say so.
+4. `even` takes out sunlight and stains across a plain field, `tone` evens the colours between photographers.
+5. In `walls.mjs`, `by` names the panels of one wall from left to right (`~` mirrors, `*1.4` widens). Lay the framed picture
+   again on top from a closer photograph. Then credit everybody: in `sources`, on the cards, and in `photos/CREDITS.md`.
+
+### Light stored for every spot
+
+`bake.py` stores light on a grid of points two metres apart. That is too coarse for corners and doorways. A place can ask for more:
+its `model.mjs` exports `fine(phase)`, which answers, for each element and material, how many metres one stored point may cover
+(0: the grid is enough). `build.mjs` then lays those surfaces out flat (`spread.mjs`), and `fine.py` looks out from every spot and
+stores what light arrives there. No graphics card and no Blender are needed. Rooms with small windows come out
+streaky with the usual 64 rays: use `FINE_RAYS=512 FINE_QUALITY=99` before the command for the version that is published. The direct sun is not stored: the viewer draws it, so
+its edge stays sharp and people throw shadows. The picture loads after the model, so nobody waits for it, and a far copy of a shape
+falls back to the grid, which was worked out from the same sun and sky and so matches. The next section is the other
+method, for what is looked at from close by.
+
+A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
+joints of large blocks of that height, in metres.
+
+### Film light for a corner
+
+Where visitors stand close, plain surfaces and the grid of light are not enough. A corner can carry finished light, computed by
+Blender (Cycles) from finely shaped pieces. In the House of the Vettii that is one bay of the
+colonnade, and every statuette, post and trough round the garden, about 78 CE.
+
+- `tools/places/vettii/film/boy.py`, `statues.py` and `column.py` shape the pieces; `stuff.py` holds the surfaces, written as formulas; `corner.py`
+  puts them in the built house, under the same sun and sky as the walk, and computes one picture for each group; `pack.py` writes
+  `corner.glb`, `corner-*.webp` and `corner.json`. Run them in that order, each with one work folder outside the repository:
+  `python3 boy.py W`, `python3 statues.py W`, `python3 corner.py W bake columns 2048 16` (then `boys`, `ground`, `wall`, `statues`,
+  `posts`), `python3 pack.py W`. It needs `pip install bpy xatlas`, and no graphics card: a group takes about ten minutes on four cores.
+- The pictures hold the light that leaves the surface, not a finished photograph. The walk adds its own exposure and tone, so the
+  corner fits the rooms round it at any brightness.
+- `site.json`, `view.film`, names the corner for a phase. It loads after the rest and then takes the place of the plain pieces
+  in the boxes under `instead` in `corner.json`. If it does not load, the plain pieces stay.
+- Floor and wall lie as a thin sheet over the plain ones and fade out at their ends (`fade`), so that no edge shows.
+- Look at every scroll and leaf against the light: a shape built inside out comes out black, because the light is taken from its back.
+- Compute it again after any change of the house near the corner, of the sun, or of the shapes.
+
+### People who may be seen from close by
+
+The first people looked wrong before anyone could say why. Rendered alone, from three sides (`look.py`), the faults were plain: hair like a
+striped cap with a ring round it, a neck hole with a torn edge, a jacket and a skirt instead of one garment, a belt that stood
+off the body like a hoop, bare feet, and skin lit like cloth. What replaced them, in the order of what it gained:
+
+- **Bodies that differ** (`body.frame`). `build=(muscle, weight)`, each from -1 to 1, `age` from 0 to 1, `tall` in metres, and `kin`, the shares of
+  MakeHuman's three basic heads, give the large shapes; about five small ones under `face` make the person. Pick opposites who stand together:
+  a stout man beside a thin one. The waist and the girdle are measured on the body. `stubble` darkens the jaw (.13 for a shaven man, .45 for days without a razor).
+- **One cloth from shoulder to hem** (`dress.tunic`). It is woven flat, longer than the wearer and gathered by a cord, and it starts
+  as a tube already laid in uneven folds below the arms. A cloth that starts smooth ends as a sack. Let the seams close for about
+  30 frames before the arms come down (`wait` in `drape.fall`), or an arm slips out of its sleeve. `folds`, `half` (width) and
+  `blouse` (cloth above the girdle) change the character. Keep hanging hands clear of the skirt, or they lift it.
+- **Hair by locks** (`hair.py`). `locks` lays tapering strips from the crown outwards, each with its own bend, length and shade. Their
+  tips make the hairline, and `trim` and `nape` say where the scissors stopped. `combed` draws long hair back to a knot, and
+  `curls` adds the raised front of the Flavian ladies. For another people, change the crown, the length and the trim before writing anything new.
+- **A girdle that follows the cloth** (`dress.girdle`): its size is read from the draped cloth at that height.
+- **Sandals** (`dress.sandals`): straps raised out of the foot itself, about 3 mm.
+- **A cloak that lies on the clothes, not in them** (`dress.around`): its points start outside everything worn below. The cloth below must
+  have its faces turned outward, because the solver pushes to that side only.
+- **Skin.** `people.py` bakes how much of the picture is skin or eye into the alpha of `people-colour.webp`, when a part has `kind`. The viewer
+  gives skin a soft sheen and a warm edge between light and shade, and eyes a glint. Pictures without alpha look as before.
+
+A part switches these on with `crop=True` and `tunic={}`; Persepolis and Ugarit keep their figures until somebody rebuilds them.
+Making one person takes 2 to 4 minutes on four cores. Run two at a time: a head in full detail needs about 2 GB of memory.
+Ask what dress meant before decorating it: two narrow purple stripes marked a knight, so here only the visitor has them.
+
+### The spoken guide, people at work and moving water
+
+- **Guide.** Give every stop of `path` a `text` and a `know` (one or two sentences on how we know it). Then add
+  `guide: { voice, pace, credit, respell }` and run `python3 tools/places/narrate.py <models> <slug>`. It writes one clip per
+  stop and the second at which each sentence starts, for the captions. Run it again after a text changes; a test compares the
+  words with the clips. The guide speaks only after the visitor chose it, can be paused, and gives way to plain text when the
+  sound is off, when a clip does not load, or on "Read instead". With "reduced motion" set, it does not walk on by itself.
+- **People.** `S.troupes.push({ path, speed, who })` for those who walk; let a path begin and end in a room that visitors do not
+  enter, because people fade in and out there. With a single point it is someone who stays:
+  `{ path: [[x, y, z]], face, bow, who }`; `bow: 0` stands and shifts weight, `.7` bends and works. Add `S.post` for them.
+- **Water.** `S.jets.push([x, y, z, dx, dy, rise, level, width, ring])`: a thread of drops that flies from the mouth and falls into
+  water at `level`, with rings there. The viewer draws it, so it costs no file size.
+- **Three levels.** The evidence view shows *Found*, *Plausible* and *Imagined*. They follow from `evidence`: survives and excavated;
+  reconstructed and disagree; illustration. The label of the site (confirmed, debated, unchecked, lead) stays on each card.
+- **Rulers and time.** `phases[].rulers` and `civilization` put the moment into Chronoglobe: they show in the menu and on the
+  sources page, with a way back to the globe in that year.
+
+## The ruler: how good is a place?
+
+The House of the Vettii was built to be measured against. Few places have better records: one excavator wrote down
+nearly every room, height, painting and statue, and the house still stands. Use the same questions for every place.
+
+| Question | What to aim for | House of the Vettii |
+|---|---|---|
+| Can each part be traced? | every part has a source, a label and a list of what we assumed | 40 parts, 20 sources, 102 written assumptions |
+| Is it the right size? | rooms within half a metre of the best plan | rooms are read from the city map and set square, which moves a wall by up to half a metre |
+| How much is known, not guessed? | say it in numbers | 24 of 40 parts survive or were dug out, 4 are reconstructed, 1 is argued over, 11 are illustration |
+| Does it look like the best? | stand beside the Getty's Persepolis (persepolis.getty.edu) without looking poor | the rooms with the real walls and the garden court stand beside it; people come close, but their clothes do not move |
+| Is there life? | people, plants, water, sound, a language | all five; the Latin is a computer voice |
+| Can one touch the real thing? | two or more museum pieces, and one text in the original | three pieces, two texts |
+| Can a child follow it? | a guided path of ten stops or fewer for the main date, in short sentences, read aloud slowly | ten stops, each about 20 seconds |
+| Does it load fast? | under 19 MB on a computer, 11 MB on a phone, for one date | 18.9 MB, on a phone 7.8 MB |
+| Does it run well on a phone? | 30 pictures a second on a real phone | **not measured yet** |
+| Has someone who knows looked at it? | one specialist per place | **not yet** |
+
+Then ask the last question alone: **would you send a student, a historian and a curious traveller there?** We took one small
+area, the garden court of the Vettii, and answered it part by part.
+
+| Part of the garden court | Verdict | Why |
+|---|---|---|
+| Plan, columns, basins, tables, statue places | ready | each piece now stands where Mau's list puts it (1896, pp. 36 to 41) |
+| Water | ready | thin threads from pipes of known width; the height of the jets is ours |
+| Planting | good, labelled as imagined | shoots with single, veined leaves, drawn by rule; nobody knows which plants stood in which bed |
+| People | good at arm's length, still not portraits | hair, clothes and sandals were remade; clothes do not swing in walking, and faces do not move |
+| Spoken guide | ready after one person has listened to it | checked by machine only |
+| Walls of the colonnade | ready after a specialist has looked | photographs of the real panels; one design repeats, and the plants below are ours |
+| The west bay, with the two boys, a trough and two columns | ready after a specialist has looked | finely shaped, with film light; posts, troughs and the pose of the boys follow a photograph of about 1896. The real boys are nude; ours wear a tunic |
+| The other seven statuettes, all posts and troughs | ready after a specialist has looked | shaped after Mau's words, one by one, with film light like the west bay. Faces, folds and the stumps behind them are ours |
+| Round basins, tables, double busts | good | right size and place, simple shapes, plain light |
+| Speed on an ordinary computer and phone | **not measured** | we only have a machine without a graphics card |
+
+What this place taught us:
+
+- **Look for the first photographs, not only today's.** Brogi photographed the court soon after it was dug out, with statues and troughs
+  in their places. His picture corrected us in minutes: our statues stood on round drums a little way off, the troughs were
+  boxes in the wrong place, the boys looked past each other, and the lower third of the columns was smooth. Commons keeps such pictures in
+  a category of historical images; browse categories there, because its search is often too busy.
+- **Use the real thing where it survives.** We first painted every wall anew by code. Nineteen free photographs of the real walls,
+  straightened by `photos.py`, did more for the house than all other work on it together.
+- **A written description and photographs check each other.** Mau's report gives the size and the order of every picture, and says
+  which hand it is on; the photographs show how the wall was divided. Side by side they showed that we had hung Hercules, Dirce,
+  Hero and Ariadne on each other's walls, and Cyparissus on the wrong one.
+- **Read the list again before calling a room finished.** The first version had the right statues at the wrong columns and six-armed
+  fountains that never existed. The positions were in the report all along.
+- **Ten good pieces beside one very good piece look bad.** When one corner had film light, everything round it looked unfinished at once. Raise
+  a whole view together, and give the plain pieces the colour of the finished ones.
+- **Let nothing cut a leaf.** Our leaves looked like torn paper, because the pattern on each card changed at an invisible line in the
+  room. One number for each card, a stem, a midrib and a tilt for each leaf cured it, at no cost in file size.
+- **Movement does more than detail.** A lady walking past, a gardener who bends and a thread of falling water changed the court
+  more than any new surface.
+- **Beside a real wall, our own painting looks like a poster.** What we still paint ourselves is made quieter and stained
+  (`aged` in `paintings.py`), so that the eye is not pulled to the invented parts.
+  It now also takes the grain of a photographed wall (`plaster`), and where a painted building is needed, one photographed in
+  another room of the same house stands in for our own drawing (`Wall.seen`). The card says so.
+- **Furniture counts as much as walls.** Plain couches made the best frescoed room look unfinished. The covers are laid by a
+  cloth solver once (`vettii/couches.py`) and cost about 0.1 MB; pots, tables and the hearth are smooth curves in `vettii/vessels.mjs`.
+  Read the excavator before drawing: Mau gives the raised ends of the outer couches and the one arched fuel store of this very hearth.
+- **One phase may need its own weather.** The day of the eruption is the same house under another sky, and that was cheaper
+  than new models.
+- **Tell a tragedy by an empty room.** No bodies are shown. An eyewitness speaks instead.
+- **Check a tool on a second and a third place.** The bake had read packed statues far too large. Nobody
+  saw it before, but it spoiled every room here. It is fixed; Persepolis and Ugarit should be baked again.
+
+## House of the Vettii: sources and what still needs checking
+
+- Rooms, heights, roofs, paintings and statues follow August Mau's report of 1896, which we read as scanned text. **Sogliano's
+  full publication (1898) was not opened.**
+- The plan is measured from the map of the Pompeii Bibliography and Mapping Project. We drew our own and copied nothing, but
+  found no licence for the data. Ask before going live.
+- The walls of the yellow room, the room of Ixion, the great dining room (its lower part), the colonnade and the house shrine, and
+  the picture of Ariadne in room d, are photographs of the real walls by three people on Wikimedia Commons, all CC BY-SA 4.0:
+  see `tools/places/vettii/photos/CREDITS.md`. The pictures made from them, `relief-colour.webp` and `corner-wall.webp`, are under the same licence. All
+  other paintings are ours, made by `tools/places/fresco.py` from the description.
+- Filled in by us: lost plaster (from the mirror image of the same wall), the lost sky above Dirce, the plain top of the shrine.
+  Left out: the other floating couples of the great room. A specialist should look at all of it.
+- **Italy has its own rules for commercial pictures of state monuments** (the code of cultural heritage). The photographers' licence
+  does not settle them. Someone should check, or ask the park, before this place goes live on a site that earns money.
+- Our choices for a map that children visit: the photographed walls are shown as they are, so gods, heroes and Cupids are nude as in
+  any museum. Cupids and child statues that we made ourselves wear clothes, the Priapus by the door is covered, and the
+  erotic pictures in the cook's room are left out. The cards say so.
+- The neighbours, the furniture, the plants and all people are illustrations. Real plans of the neighbouring houses exist.
+- Vesuvius has today's shape. The pumice depth at this hour is an estimate; the final depth is measured.
+- The tune of Seikilos was written down from the usual modern reading, not checked sign by sign with the stone.
+- The Latin follows the restored classical pronunciation. The voice is Italian. A Latinist should listen.
+
+## Ugarit: sources and what still needs checking
+
+- The temple follows the open model by František Válek (CC0), which follows Olivier Callot (2011). **Callot's book
+  and Yon's guide (2006) were not opened.** Someone who has them should check the plan, the levels and the finds.
+- The town, the squares, the stelae and the second temple follow Gilibert (2021).
+- The plan is fitted to the mound by its outline, to about 30 m. A surveyed corner would fix it.
+- The upper stairs, the gallery and the way to the roof are ours. They show that a person could climb the tower,
+  not how it was done.
+- The women's dress has the weakest basis. The men's follows pictures of Syrians in Egyptian tombs.
+- Not shown, and why: see `not_shown` in the place file.
 
 ## Persepolis: sources and what still needs checking
 

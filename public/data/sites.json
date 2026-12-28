@@ -1051,5 +1051,18 @@
 "url": "https://en.wikipedia.org/wiki/Taosi",
 "desc": "Archaeological site in Xiangfen County, Shanxi, China",
 "curated": "Taosi"
+},
+{
+"title": "Ugarit",
+"qid": "Q191369",
+"lat": 35.602,
+"lng": 35.782,
+"start": -6000,
+"end": -1190,
+"approx": true,
+"img": null,
+"url": "https://en.wikipedia.org/wiki/Ugarit",
+"desc": "Ancient port city in northern Syria",
+"curated": "Ugarit"
 }
 ]

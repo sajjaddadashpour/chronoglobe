@@ -34,6 +34,10 @@ Chronoglobe data licences
      Livius.org (Marco Prins, Jona Lendering, CC0); they are not copied here either.
      Amarna: the surfaces come from CC0 scans by Poly Haven (clay_plaster, clay_floor_001, grey_plaster_03, rough_wood). The signs
      on the doors come from Noto Sans Egyptian Hieroglyphs, SIL Open Font License 1.1.
+     Ugarit: the sizes of the temple and the plan of the town are measured from Digital Religion of Ugarit by
+     Frantisek Valek, University of Pardubice, CC0 (project page CC BY 4.0).
+     House of the Vettii: the wall paintings (relief-colour.webp) are made from photographs on Wikimedia Commons, CC BY-SA 4.0;
+     list in tools/places/vettii/photos/CREDITS.md.
    - public/atlas/: Chronoglobe Atlas data, CC BY 4.0 (github.com/sajjaddadashpour/chronoglobe-atlas)
    - Wikidata facts: CC0
    - Portraits and site photos: each file's own Commons licence, recorded with the file

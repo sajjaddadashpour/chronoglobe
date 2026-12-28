@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { View, stamp } from './render.mjs';
 import { Walk, inPoly, crews } from './walk.mjs';
-import { Sound } from './sound.mjs';
+import { CALLS, Sound } from './sound.mjs';
 import { Marks } from './marks.mjs';
 
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -10,7 +10,9 @@ const slug = document.body.dataset.place, base = `/places/${slug}/`, Q = new URL
 const touch = matchMedia('(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const json = async u => { const r = await fetch(stamp(u)); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const EYE = 1.62;
-const LABEL = { confirmed: 0xb8861f, debated: 0xc25a35, 'unconfirmed-lead': 0x7a68bd, unchecked: 0x7d8794, retracted: 0x8d8d8d };
+// The three levels of what a visitor sees. They follow from the kind of evidence, so every place has them.
+const LEVEL = { found: { of: ['survives', 'excavated'], name: 'Found', says: 'It still stands, or it was dug up here. Its surface is our copy.', colour: 0xc08a1e }, plausible: { of: ['reconstructed', 'disagree'], name: 'Plausible', says: 'Rebuilt from remains, from texts or from places like it.', colour: 0x2f7f9e }, imagined: { of: ['illustration'], name: 'Imagined', says: 'Our own addition, to show the life that has left no trace.', colour: 0x9a4f9c } };
+const levelOf = e => Object.values(LEVEL).find(l => l.of.includes(e.evidence)), level = e => `<span class="chip" style="border-color:#${levelOf(e).colour.toString(16)}">${levelOf(e).name}</span>`;
 const fmt = y => y < 0 ? `${-y} BCE` : `${y} CE`;
 
 let painted = true, place, labels, phase, walk, me = { x: 0, y: 0, z: 0 }, yaw = 0, pitch = 0, dirty = true, evidence = false, tour = null, moving = null, loadNo = 0;
@@ -20,10 +22,10 @@ const reading = {}, models = {}, byId = {};
 const canvas = $('view'); let view;
 try { view = new View(canvas, { touch, tier: Q.has('tier') ? +Q.get('tier') : undefined }); } catch (e) { fail('This browser cannot draw 3D here. The list of buildings and sources still works.'); throw e; }
 const marks = new Marks(); view.over = (...a) => marks.draw(...a); // lines on the ground round buildings that stood right here
-const camera = view.camera, tint = Object.fromEntries(Object.entries(LABEL).map(([k, v]) => [k, new THREE.Color(v).toArray()]));
+const camera = view.camera, tint = Object.fromEntries(Object.values(LEVEL).map(l => [l.name, new THREE.Color(l.colour).toArray()]));
 function look(m) { // how one part is dressed: natural, or by what is known of it
   const e = byId[m.userData.element], bare = !painted || phase.bare || chosen(e.id) === 'bare' || !!e.bare?.includes(m.userData.material), o = { paint: bare ? 0 : 1, seeThrough: 1, ...(m.userData.folk ? { folk: m.userData.folk.name } : {}) }; if (!evidence || m.userData.material === 'ground') return o;
-  return { ...o, colour: tint[e.label], strength: { survives: .55, excavated: .72, reconstructed: .8, disagree: .8, illustration: .8 }[e.evidence], seeThrough: { reconstructed: .5, illustration: .35 }[e.evidence] || 1, hatch: e.evidence === 'disagree' };
+  return { ...o, colour: tint[levelOf(e).name], strength: { survives: .55, excavated: .72, reconstructed: .8, disagree: .8, illustration: .8 }[e.evidence], seeThrough: { reconstructed: .5, illustration: .35 }[e.evidence] || 1, hatch: e.evidence === 'disagree' };
 }
 function dress() { // materials, and which readings are drawn
   const g = models[phase.id]; if (!g) return;
@@ -33,7 +35,7 @@ function dress() { // materials, and which readings are drawn
 const chosen = id => reading[id] || byId[id].readings?.[0].id;
 async function model(id) {
   if (models[id]) return models[id]; const [g, nav] = await Promise.all([view.model(base, id), json(`${base}walk-${id}.json`)]);
-  if (g.userData.parts.some(m => !byId[m.userData.element])) throw new Error('the model and its place file do not match'); g.userData.nav = nav; g.userData.crews = crews(place, id, nav); return models[id] = g;
+  if (g.userData.parts.some(m => !byId[m.userData.element])) throw new Error('the model and its place file do not match'); g.userData.nav = nav; g.userData.crews = crews(place, id, nav); view.film(base, id, g).then(more => { if (more && phase?.id === id) dress(); }).catch(e => console.warn('The finer pieces did not load; the plain ones stay.', e)); return models[id] = g;
 }
 
 // ---------- phases ----------
@@ -64,16 +66,16 @@ const picks = e => `<h3>Readings</h3>${e.readings.map(r => `<label class="pick">
 const stood = e => { const m = (place.marks || []).find(m => m.elements.includes(e.id) && m.phases.includes(phase.id)); return m ? `<p><b>${esc(m.name)}</b> ${m.found ? 'stood in this exact place. The unbroken line on the ground follows its remains. What rises above them is our reconstruction.' : 'stood about here. The broken line shows a place that was worked out, not dug.'}</p>` : (place.guessed || []).includes(e.id) ? '<p><b>An educated guess.</b> There is no line round it, because its exact place and form are our own choice.</p>' : ''; };
 function showElement(id) {
   const e = byId[id], L = labels.labels.find(l => l.key === e.label); $('evid').hidden = true; $('card').hidden = false;
-  $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(e.name)}</h2><p>${chip(e)} ${esc(place.evidence_kinds[e.evidence])}</p><p>${esc(e.what)}</p>${stood(e)}
-   <p class="soft">${esc(e.why || L.meaning)}</p>${e.readings ? picks(e) : ''}<h3>Sources</h3><ul>${e.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>
+  $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(e.name)}</h2><p>${level(e)} ${esc(place.evidence_kinds[e.evidence])}</p><p>${esc(e.what)}</p>${stood(e)}
+   <p class="soft">${chip(e)} ${esc(e.why || L.meaning)}</p>${e.readings ? picks(e) : ''}<h3>Sources</h3><ul>${e.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>
    ${e.assumed ? `<h3>Our estimate, not from a source</h3><ul>${e.assumed.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}`;
   $('card').scrollTop = 0; $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; if (tour) $('stop').hidden = false; }; hide(touch || innerWidth <= 900);
 }
 const hide = small => { if (small) $('stop').hidden = true; };
 function showEvidence() {
-  const now = place.elements.filter(e => e.phases[phase.id] !== 'absent'), how = { survives: 'Solid, close to its natural colour', excavated: 'Solid, tinted', reconstructed: 'Pale and see-through', disagree: 'Striped', illustration: 'Faint' };
-  $('card').hidden = true; $('evid').hidden = false; $('evid').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>What is known, and how</h2><p>Colour shows the label. Tap any part for its sources.</p>${['confirmed', 'debated', 'unconfirmed-lead', 'unchecked'].map(k => `<div><span class="sw" style="background:#${LABEL[k].toString(16)}"></span>${esc(labels.labels.find(l => l.key === k).name)} <span class="soft">(${now.filter(e => e.label === k).length})</span></div>`).join('')}
-   <h3>How it looks</h3><ul>${Object.entries(how).map(([k, t]) => `<li>${esc(place.evidence_kinds[k])}: ${t.toLowerCase()}</li>`).join('')}</ul><p class="soft">${esc(place.frame.placement.why)}</p>${now.filter(e => e.readings).map(e => `<h3>${esc(e.name)}</h3>${picks(e).replace('<h3>Readings</h3>', '')}`).join('')}`;
+  const now = place.elements.filter(e => e.phases[phase.id] !== 'absent');
+  $('card').hidden = true; $('evid').hidden = false; $('evid').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>What is known, and how</h2><p>Tap any part for its sources.</p>${Object.values(LEVEL).map(l => `<p class="level"><span class="sw" style="background:#${l.colour.toString(16)}"></span><b>${l.name}</b> <span class="soft">(${now.filter(e => levelOf(e) === l).length} parts)</span><br>${l.says}</p>`).join('')}
+   <p>Solid colour means remains; the paler a part, the more of it is ours. Stripes mark a part that experts still argue about.</p><p class="soft">${esc(place.frame.placement.why)}</p>${now.filter(e => e.readings).map(e => `<h3>${esc(e.name)}</h3>${picks(e).replace('<h3>Readings</h3>', '')}`).join('')}`;
   $('evid').querySelector('.shut').onclick = () => { $('evid').hidden = true; if (tour) $('stop').hidden = false; }; hide(touch || innerWidth <= 900);
 }
 document.addEventListener('change', e => { const t = e.target; if (t.dataset?.el) { reading[t.dataset.el] = t.value; dress(); } });
@@ -235,11 +237,11 @@ let clock = 0;
 function hear() { // what is near, ten times a second, by the clock and not by the pictures drawn
   const t = performance.now() / 1000; since = Math.min(1, since + t - clock); clock = t; if (!ear?.on || since < .1) return; const { nav, hot, walkers } = models[phase.id].userData, box = L => L.reduce((m, q) => { const x = Math.max(q[0] - me.x, 0, me.x - q[1]), y = Math.max(q[2] - me.y, 0, me.y - q[3]), d = Math.hypot(x, y); return d < m[0] ? [d, Math.atan2((q[0] + q[1]) / 2 - me.x, (q[2] + q[3]) / 2 - me.y)] : m; }, [1e9, 0]); let flame = [1e9, 0];
   for (let i = 0; i < hot.length; i += 3) { const x = hot[i] - me.x, y = -hot[i + 2] - me.y, d = Math.hypot(x, y, hot[i + 1] - me.z); if (d < flame[0]) flame = [d, Math.atan2(x, y)]; }
-  const ears = models[phase.id].userData.ears ||= { trees: models[phase.id].userData.parts.filter(m => m.userData.material === 'bark' && m.userData.M).flatMap(({ userData: { M, all } }) => Array.from({ length: all }, (_, i) => [M[i * 16 + 12], -M[i * 16 + 14]])), beasts: (models[phase.id].userData.props || []).filter(p => ['camel', 'horse', 'ram', 'bull', 'duck'].includes(p.shape)).flatMap(p => p.at.map(([x, y]) => ({ kind: p.shape, x, y }))) }, from = (x, y) => ({ d: Math.hypot(x - me.x, y - me.y), bearing: Math.atan2(x - me.x, y - me.y) });
+  const ears = models[phase.id].userData.ears ||= { trees: models[phase.id].userData.parts.filter(m => m.userData.material === 'bark' && m.userData.M).flatMap(({ userData: { M, all } }) => Array.from({ length: all }, (_, i) => [M[i * 16 + 12], -M[i * 16 + 14]])), beasts: (models[phase.id].userData.props || []).filter(p => p.shape in CALLS).flatMap(p => p.at.map(([x, y]) => ({ kind: p.shape, x, y }))) }, from = (x, y) => ({ d: Math.hypot(x - me.x, y - me.y), bearing: Math.atan2(x - me.x, y - me.y) });
   let tree = [1e9, 0]; for (const [x, y] of ears.trees) if (Math.hypot(x - me.x, y - me.y) < tree[0]) { const t = from(x, y); tree = [t.d, t.bearing]; }
   const voices = (place.voices || []).filter(v => !v.phases || v.phases.includes(phase.id)).map(v => { // `inside`: heard at one strength within a room, and nowhere else
     const q = v.inside, spot = q ? { d: me.x > q[0] && me.x < q[1] && me.y > q[2] && me.y < q[3] ? 0 : v.reach * 2, bearing: yaw } : [].concat(Array.isArray(v.at[0]) ? v.at : [v.at]).map(a => from(...a)).sort((a, b) => a.d - b.d)[0]; return { ...v, file: stamp(base + v.file), ...spot }; });
-  const time = performance.now() / 1000 % 3600, walked = been ? Math.min(2, Math.hypot(me.x - been.x, me.y - been.y)) : 0; been = { ...me }; const steps = still ? [] : walkers?.heard(time, me.x, me.y) || []; ear.update({ dt: since, time, open: view.open(me.x, me.y, me.z + 2.4), yaw, walked, stone: walk.near(me.x, me.y).floors.some(f => me.x > f.b[0] && me.x < f.b[1] && me.y > f.b[2] && me.y < f.b[3] && Math.abs((f.z ?? me.z) - me.z) < .6), water: box(nav.wet), trees: tree, flame, walkers: steps, beasts: [...ears.beasts.map(b => ({ kind: b.kind, ...from(b.x, b.y) })), ...steps.filter(w => w.hoof)], voices, music: [].concat(place.music || []).map(m => ({ ...m, on: !m.phases || m.phases.includes(phase.id), file: stamp(base + m.file) })) }); since = 0; waited = ear.stuck ? waited + 1 : 0; heard(waited > 12 ? 'The sound is paused. Tap anywhere to start it.' : ear.telling ? '' : voices.find(v => v.text && v.d < v.reach * .8)?.text);
+  const time = performance.now() / 1000 % 3600, walked = been ? Math.min(2, Math.hypot(me.x - been.x, me.y - been.y)) : 0; been = { ...me }; const steps = still ? [] : walkers?.heard(time, me.x, me.y) || []; ear.update({ dt: since, time, open: view.open(me.x, me.y, me.z + 2.4), yaw, walked, ash: view.light?.hours?.[phase.id]?.view?.ash || 0, stone: walk.near(me.x, me.y).floors.some(f => me.x > f.b[0] && me.x < f.b[1] && me.y > f.b[2] && me.y < f.b[3] && Math.abs((f.z ?? me.z) - me.z) < .6), water: box(nav.wet), trees: tree, flame, walkers: steps, beasts: [...ears.beasts.map(b => ({ kind: b.kind, ...from(b.x, b.y) })), ...steps.filter(w => w.hoof)], voices, music: [].concat(place.music || []).map(m => ({ ...m, on: !m.phases || m.phases.includes(phase.id), file: stamp(base + m.file) })) }); since = 0; waited = ear.stuck ? waited + 1 : 0; heard(waited > 12 ? 'The sound is paused. Tap anywhere to start it.' : ear.telling ? '' : voices.find(v => v.text && v.d < v.reach * .8)?.text);
 }
 const heard = (t = '') => { if ($('heard').textContent === t) return; $('heard').textContent = t; $('heard').hidden = !t; }; // what a recorded voice says, and what made it
 $('ear').onclick = () => { try { ear ||= new Sound(); } catch { $('ear').textContent = 'No sound here'; $('ear').disabled = true; return; } ear.set(!ear.on); if (!ear.on) heard(); for (const k of ['ear', 'hark']) $(k).setAttribute('aria-pressed', ear.on); $('ear').textContent = ear.on ? 'Sound on' : 'Sound off'; $('hark').textContent = ear.on ? 'Turn sound off' : 'Turn sound on'; if (clips) again(); };
@@ -251,7 +253,9 @@ for (const k of ['pointerup', 'touchend', 'click', 'keydown']) document.addEvent
 function closeMenu() { $('menu').hidden = true; $('more').setAttribute('aria-expanded', false); }
 $('more').onclick = () => { const on = $('menu').hidden; $('menu').hidden = !on; $('more').setAttribute('aria-expanded', on); if (on) { $('intro').hidden = $('card').hidden = $('evid').hidden = true; $('menu').scrollTop = 0; const n = (place.path[phase.id] || []).length ? nearest() : -1; $('goto').querySelectorAll('[data-i]').forEach((b, i) => { b.toggleAttribute('aria-current', i === n); }); } };
 $('menu').querySelector('.shut').onclick = closeMenu;
-function list() { const L = place.path[phase.id] || [], R = (place.roads || []).filter(r => r.phase === phase.id); $('goto').innerHTML = (R.length ? '<h3>Follow a question</h3>' : '') + R.map(r => `<button type="button" data-road="${esc(r.id)}">${esc(r.name)}</button>`).join('') + (L.length ? `<h3>Go to</h3>${L.map((s, i) => `<button type="button" data-i="${i}">${esc(s.title)}</button>`).join('')}` : ''); $('goto').querySelectorAll('[data-road]').forEach(b => { b.onclick = () => takeRoad(R.find(r => r.id === b.dataset.road), far(place.path[phase.id][0]) > 30); }); $('goto').querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { closeMenu(); tour = { i: -1 }; const i = +b.dataset.i; arrive(place.path[phase.id][i]); go(i); }; }); }
+// where this moment belongs in Chronoglobe: its place, its people and who ruled
+function ties() { const { lat, lng } = place.frame.origin, r = phase.rulers || []; return `${place.civilization ? `${esc(place.civilization)}. ` : ''}${Math.abs(lat).toFixed(2)}° ${lat < 0 ? 'S' : 'N'}, ${Math.abs(lng).toFixed(2)}° ${lng < 0 ? 'W' : 'E'}.${r.map(q => ` ${esc(q.title)}: <a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>, ${q.start < 0 ? -q.start : q.start} to ${fmt(q.end)}.`).join('')} <a href="/?${new URLSearchParams({ year: phase.year, lat, lng, alt: 1.2, site: place.site })}">See the world in ${fmt(phase.year)}</a>`; }
+function list() { const L = place.path[phase.id] || [], R = (place.roads || []).filter(r => r.phase === phase.id); $('ties').innerHTML = ties(); $('goto').innerHTML = (R.length ? '<h3>Follow a question</h3>' : '') + R.map(r => `<button type="button" data-road="${esc(r.id)}">${esc(r.name)}</button>`).join('') + (L.length ? `<h3>Go to</h3>${L.map((s, i) => `<button type="button" data-i="${i}">${esc(s.title)}</button>`).join('')}` : ''); $('goto').querySelectorAll('[data-road]').forEach(b => { b.onclick = () => takeRoad(R.find(r => r.id === b.dataset.road), far(place.path[phase.id][0]) > 30); }); $('goto').querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { closeMenu(); tour = { i: -1 }; const i = +b.dataset.i; arrive(place.path[phase.id][i]); go(i); }; }); }
 $('paint').onclick = () => { painted = !painted; $('paint').setAttribute('aria-pressed', painted); dress(); };
 
 // ---------- finds: marks in the scene that open a museum piece or a text ----------
@@ -268,7 +272,7 @@ function point() { // where each mark falls on the screen; seen only from the si
 }
 function showFind(f) {
   const m = f.museum; $('evid').hidden = true; $('card').hidden = false; closeMenu(); $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(f.name)}</h2>${m?.image ? `<a class="photo" href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.image)}" alt="${esc(m.alt)}" referrerpolicy="no-referrer"></a>` : ''}
-   ${m ? `<p class="soft">${esc(m.what)}, ${esc(m.date)}. ${esc(m.holder)}${m.number ? `, ${esc(m.number)}` : ''}. ${esc(m.credit)}. ${esc(m.rights)}</p>` : ''}${f.lines ? `<div class="lines">${f.lines.map(([a, b, lang = 'peo-Latn']) => `<p><i lang="${esc(lang)}">${esc(a)}</i><br>${esc(b)}</p>`).join('')}</div>` : ''}${f.text.map(t => `<p>${esc(t)}</p>`).join('')}
+   ${m ? `<p class="soft">${esc(m.what)}, ${esc(m.date)}. ${esc(m.holder)}${m.number ? `, ${esc(m.number)}` : ''}. ${esc(m.credit)}. ${esc(m.rights)}</p>` : ''}${f.lines ? `<div class="lines">${f.lines.map(([a, b, lang = f.lang || 'peo-Latn']) => `<p><i lang="${esc(lang)}">${esc(a)}</i><br>${esc(b)}</p>`).join('')}</div>` : ''}${f.text.map(t => `<p>${esc(t)}</p>`).join('')}
    ${m ? `<p><a href="${esc(m.url)}" target="_blank" rel="noopener">See it at the museum</a></p>` : ''}${f.label ? `<p>${chip(f)}</p>` : ''}<h3>Sources</h3><ul>${f.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>`;
   const img = $('card').querySelector('img'); if (img) img.onerror = () => { img.closest('a').replaceWith(Object.assign(document.createElement('p'), { className: 'soft', textContent: 'The museum’s photo did not load here. Use the link below to see it.' })); };
   $('card').scrollTop = 0; $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; if (tour) $('stop').hidden = false; }; hide(touch || innerWidth <= 900);
