@@ -36,8 +36,9 @@ Chronoglobe data licences
      on the doors come from Noto Sans Egyptian Hieroglyphs, SIL Open Font License 1.1.
      Ugarit: the sizes of the temple and the plan of the town are measured from Digital Religion of Ugarit by
      Frantisek Valek, University of Pardubice, CC0 (project page CC BY 4.0).
-     House of the Vettii: the wall paintings (relief-colour.webp) are made from photographs on Wikimedia Commons, CC BY-SA 4.0;
-     list in tools/places/vettii/photos/CREDITS.md.
+     House of the Vettii: the wall paintings (relief-colour.webp, corner-wall.webp) are made from photographs on Wikimedia Commons,
+     CC BY-SA 4.0; list in tools/places/vettii/photos/CREDITS.md. The paintings belong to the Italian state, which has its own rules for
+     commercial use: see docs/places.md. The Latin voice is Piper's "riccardo", trained on the M-AILABS readings.
    - public/atlas/: Chronoglobe Atlas data, CC BY 4.0 (github.com/sajjaddadashpour/chronoglobe-atlas)
    - Wikidata facts: CC0
    - Portraits and site photos: each file's own Commons licence, recorded with the file

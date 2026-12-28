@@ -2,7 +2,7 @@
 
 A 3D place is a walkable model of a historical site. It opens from the site's card on the globe with
 **Enter in 3D**, at the phase that covers the slider year, and has a permanent address:
-`/place/<slug>/3d/?year=<year>`. The first place is Persepolis, the second is Ugarit.
+`/place/<slug>/3d/?year=<year>`. The first place is Persepolis. Ugarit was built as a trial. Its files are here, but it is not in `index.json`, so no card opens it.
 To make another one, start with [How to make the next place](#how-to-make-the-next-place).
 
 ## Files
@@ -413,7 +413,7 @@ What this place taught us:
 - Rooms, heights, roofs, paintings and statues follow August Mau's report of 1896, which we read as scanned text. **Sogliano's
   full publication (1898) was not opened.**
 - The plan is measured from the map of the Pompeii Bibliography and Mapping Project. We drew our own and copied nothing, but
-  found no licence for the data. Ask before going live.
+  found no licence for the data. Asking its makers would be good manners.
 - The walls of the yellow room, the room of Ixion, the great dining room (its lower part), the colonnade and the house shrine, and
   the picture of Ariadne in room d, are photographs of the real walls by three people on Wikimedia Commons, all CC BY-SA 4.0:
   see `tools/places/vettii/photos/CREDITS.md`. The pictures made from them, `relief-colour.webp` and `corner-wall.webp`, are under the same licence. All
@@ -421,7 +421,10 @@ What this place taught us:
 - Filled in by us: lost plaster (from the mirror image of the same wall), the lost sky above Dirce, the plain top of the shrine.
   Left out: the other floating couples of the great room. A specialist should look at all of it.
 - **Italy has its own rules for commercial pictures of state monuments** (the code of cultural heritage). The photographers' licence
-  does not settle them. Someone should check, or ask the park, before this place goes live on a site that earns money.
+  does not settle them. We read article 108, paragraph 3-bis, and decree 108 of 21 March 2024 on 28 December 2026 (not legal advice):
+  sharing such pictures to spread knowledge is free where nobody earns from it, and no fee is due for publications open to all without
+  payment. Chronoglobe is free and earns nothing. **Before that changes, get the park's permission** (pa-pompei@cultura.gov.it), or take
+  this place down. If the park asks us to take it down earlier, we do.
 - Our choices for a map that children visit: the photographed walls are shown as they are, so gods, heroes and Cupids are nude as in
   any museum. Cupids and child statues that we made ourselves wear clothes, the Priapus by the door is covered, and the
   erotic pictures in the cook's room are left out. The cards say so.
