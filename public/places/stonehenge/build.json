@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/stonehenge/place.json": "932d77b0a26c693f7f4a868e850b43c69d42f6e9d77bbd6192a6c7f50c1761fc",
+  "public/places/stonehenge/place.json": "6d5465f9fc31e677af0237322ddca06103dda3e413e648d81176a507bd811fb2",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/stonehenge/model.mjs": "235b6f00695602d951e95c829cee4e2f1451636507f65464a46db05392291082",
