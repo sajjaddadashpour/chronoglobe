@@ -66,7 +66,8 @@ def glb(path):
         a = j['accessors'][i]
         v, t, w = j['bufferViews'][a['bufferView']], np.dtype(kind[a['componentType']]), wide[a['type']]
         s, o = v.get('byteStride') or t.itemsize * w, at + v.get('byteOffset', 0) + a.get('byteOffset', 0)
-        return np.ndarray((a['count'], w), t, b, o, (s, t.itemsize)).copy()
+        out = np.ndarray((a['count'], w), t, b, o, (s, t.itemsize)).copy()
+        return out.astype(np.float32) / np.iinfo(t).max if a.get('normalized') else out  # sculptures keep their points as whole numbers
     return j, read
 
 

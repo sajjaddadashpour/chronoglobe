@@ -1,0 +1,2786 @@
+{
+ "_doc": "DRAFT, not reviewed. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs lanse-aux-meadows after a change.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "lanse-aux-meadows",
+ "name": "L'Anse aux Meadows",
+ "site": "L'Anse aux Meadows",
+ "summary": "A Norse camp of turf halls at the northern tip of Newfoundland, in 1021: the only year before Columbus in which we can say exactly that Europeans were in the Americas.",
+ "reviewed": null,
+ "frame": {
+  "_doc": "Plan axes in metres: x to the east, y to the north, z up from the terrace of the halls. The zero point is the spot in the bog where the dated wood lay.",
+  "origin": {
+   "lat": 51.59515,
+   "lng": -55.53274
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "debated",
+   "why": "The published plan was laid on the shore and the brook of the map by eye and by computer. They agree to about 10 m.",
+   "sources": [
+    "kuitems2022",
+    "osm"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "Before the camp",
+   "from": null,
+   "to": 1020,
+   "year": 1000,
+   "date": "about 1000 CE",
+   "text": "An open shore. Indigenous people had camped around this bay for thousands of years. Parks Canada says that none lived right here when the Norse came. We show no camp, because we found no plan of one.",
+   "start": {
+    "at": [
+     -52,
+     40
+    ],
+    "look": [
+     0,
+     10,
+     1
+    ]
+   },
+   "sources": [
+    "tce",
+    "parks"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "The Norse camp",
+   "from": 1021,
+   "to": 1050,
+   "year": 1021,
+   "date": "1021 CE",
+   "text": "Eight buildings of turf, a ship in the bay, smoke in the wind. The year 1021 is certain for the cut wood. How many years people stayed is not. The end of this phase, 1050, is our choice.",
+   "start": {
+    "at": [
+     -79,
+     77
+    ],
+    "look": [
+     -4,
+     30,
+     1.5
+    ]
+   },
+   "sources": [
+    "kuitems2022",
+    "wallace2003",
+    "ledger2019"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Under the grass",
+   "from": 1051,
+   "to": null,
+   "year": 1960,
+   "date": "1960",
+   "text": "The halls have sunk into low ridges in a meadow. This is about how they looked when a fisherman led an explorer to them.",
+   "start": {
+    "at": [
+     -20,
+     20
+    ],
+    "look": [
+     8,
+     8,
+     0.3
+    ]
+   },
+   "sources": [
+    "tce",
+    "wallace2003"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "Land and shore",
+  "camp": "The camp",
+  "work": "Work"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "Heath and terrace",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The ground as measured today: a low terrace about 100 m from the shallow bay, bog in front and heath behind.",
+   "assumed": [
+    "The small shapes near the houses. The measured grid has one point every 30 m, too coarse for a terrace, a bog edge or a brook.",
+    "Where each plant, tuft and boulder stands.",
+    "How the ground has risen or been trodden since."
+   ],
+   "sources": [
+    {
+     "id": "mrdem",
+     "says": "Heights near the site."
+    },
+    {
+     "id": "copernicus",
+     "says": "Heights of the far coast, Belle Isle and Labrador."
+    },
+    {
+     "id": "tce",
+     "says": "The halls stand on a terrace about 100 m from the shore."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "shore",
+   "building": "land",
+   "name": "Shore and sea",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Epaves Bay, with its shingle and islands. The line of the shore is that of today.",
+   "assumed": [
+    "Where the sea stood in 1021. We use the level of today.",
+    "The rocks and the width of the beach."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The shore line and the islands."
+    },
+    {
+     "id": "copernicus",
+     "says": "The coast to the horizon."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "brook",
+   "building": "land",
+   "name": "Black Duck Brook",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The small brook that winds through the bog to the bay. Near the houses it follows the published plan.",
+   "assumed": [
+    "Its width, depth and height above the sea.",
+    "That it ran exactly here in 1021."
+   ],
+   "sources": [
+    {
+     "id": "kuitems2022",
+     "says": "The plan of the site shows the brook beside the houses."
+    },
+    {
+     "id": "osm",
+     "says": "Its course further inland."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "bog",
+   "building": "land",
+   "name": "The bog",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Wet peat between the terrace and the sea. It kept wood that rotted everywhere else.",
+   "assumed": [
+    "Its sedge, hummocks and wet spots are placed by us."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "Wood waste of the carpenters lay in the bog beside halls D and E."
+    },
+    {
+     "id": "kuitems2022",
+     "says": "The dated pieces of wood come from this layer."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "woods",
+   "building": "land",
+   "name": "Fir and tuckamore",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Balsam fir, larch, birch and poplar grew within reach. Today the point is open.",
+   "assumed": [
+    "Where the forest began in 1021, and how tall it stood. Only fir is drawn.",
+    "That no forest stood in the camp itself."
+   ],
+   "sources": [
+    {
+     "id": "tce",
+     "says": "Names the trees: balsam fir, larch, birch and poplar."
+    },
+    {
+     "id": "wallace2003",
+     "says": "Building the camp took at least 86 large trees."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "hall-f",
+   "building": "camp",
+   "name": "Hall F, the largest",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "The largest hall: a long room with a fire down the middle, a kitchen with a stone oven, storerooms, and an open shed along its side.",
+   "assumed": [
+    "Everything above the lowest courses: walls 1.95 m high at the eaves, the slope and shape of the roofs, and which rooms share a roof.",
+    "The frame of poles, the birch bark under the turf, the smoke holes, the doors and their height.",
+    "How uneven the walls are, and the exact shade of the turf. The surfaces are drawn by us over scans of modern soil, bark and stone.",
+    "Which room was used for what is our reading of the report. Its private room is not told apart here.",
+    "Benches, bedding and where people slept."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "About 160 square metres with six rooms and a lean-to shed."
+    },
+    {
+     "id": "kuitems2022",
+     "says": "The outline of the walls."
+    },
+    {
+     "id": "cmh-turf",
+     "says": "Walls of two skins of sod with gravel between; posts of fir; roofs of sod over branches or birch bark."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "hall-d",
+   "building": "camp",
+   "name": "Hall D, the carpenters",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A hall of three rooms, about 20 m long, beside the bog. The small room on the seaward side was a carpentry shop.",
+   "assumed": [
+    "Everything above the lowest courses: walls 1.95 m high at the eaves, the slope and shape of the roofs, and which rooms share a roof.",
+    "The frame of poles, the birch bark under the turf, the smoke holes, the doors and their height.",
+    "How uneven the walls are, and the exact shade of the turf. The surfaces are drawn by us over scans of modern soil, bark and stone.",
+    "Benches, bedding and the goods in the storeroom."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "About 88 square metres: a common room with an off-centre long fire and a slate box for embers, a storeroom, and a carpentry shop."
+    },
+    {
+     "id": "kuitems2022",
+     "says": "The outline of the walls."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "hall-a",
+   "building": "camp",
+   "name": "Hall A, with the smithy",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "The longest building, 29 m, with four rooms in a row. A smith worked in the middle one.",
+   "assumed": [
+    "Everything above the lowest courses: walls 1.95 m high at the eaves, the slope and shape of the roofs, and which rooms share a roof.",
+    "The frame of poles, the birch bark under the turf, the smoke holes, the doors and their height.",
+    "How uneven the walls are, and the exact shade of the turf. The surfaces are drawn by us over scans of modern soil, bark and stone.",
+    "Benches, bedding and chests."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "29 m long, about 102 square metres: two common rooms, a small private room and a smithy with its fire pit in the north-west corner."
+    },
+    {
+     "id": "kuitems2022",
+     "says": "The outline of the walls."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "house-b",
+   "building": "camp",
+   "name": "House B",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A small house with one room. Bog ore was roasted at its northern end.",
+   "assumed": [
+    "Everything above the lowest courses: walls 1.95 m high at the eaves, the slope and shape of the roofs, and which rooms share a roof.",
+    "The frame of poles, the birch bark under the turf, the smoke holes, the doors and their height.",
+    "How uneven the walls are, and the exact shade of the turf. The surfaces are drawn by us over scans of modern soil, bark and stone."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "About 15 square metres: a fireplace at the south wall, a bench on the west wall, a pit lined with slate and ash with roasted ore."
+    },
+    {
+     "id": "kuitems2022",
+     "says": "The outline of the walls."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "hut-c",
+   "building": "camp",
+   "name": "Hut C",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A round hut with a narrow entrance and a fire, perhaps roofed with a dome of sods.",
+   "assumed": [
+    "The height and curve of the dome.",
+    "What was kept or done inside."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "A round hut, with sods laid inwards to form a dome."
+    },
+    {
+     "id": "kuitems2022",
+     "says": "The outline of the walls."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "hut-e",
+   "building": "camp",
+   "name": "Pit house E",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A small square house sunk half a metre into the ground, with a stone oven in one corner.",
+   "assumed": [
+    "Everything above the lowest courses: walls 1.95 m high at the eaves, the slope and shape of the roofs, and which rooms share a roof.",
+    "The frame of poles, the birch bark under the turf, the smoke holes, the doors and their height.",
+    "How uneven the walls are, and the exact shade of the turf. The surfaces are drawn by us over scans of modern soil, bark and stone.",
+    "The entrance. The plan shows none, so ours faces hall D.",
+    "That thread, nets or both were made here."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "A square pit house 50 cm deep with an oven of slabs, and 19 fist-sized stones in one corner."
+    },
+    {
+     "id": "kuitems2022",
+     "says": "The outline of the walls."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "hut-g",
+   "building": "camp",
+   "name": "Hut G",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A tiny hut at the edge of the terrace, with a fire and one large egg-shaped stone.",
+   "assumed": [
+    "Everything above the lowest courses: walls 1.95 m high at the eaves, the slope and shape of the roofs, and which rooms share a roof.",
+    "The frame of poles, the birch bark under the turf, the smoke holes, the doors and their height.",
+    "How uneven the walls are, and the exact shade of the turf. The surfaces are drawn by us over scans of modern soil, bark and stone.",
+    "That the stone served as an anvil."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "A small hut with a fireplace and a large egg-shaped stone."
+    },
+    {
+     "id": "kuitems2022",
+     "says": "The outline of the walls."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "hut-j",
+   "building": "camp",
+   "name": "Furnace hut J",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A hut dug into the bank of the brook, open towards the water, well away from the turf roofs of the halls.",
+   "assumed": [
+    "Everything above the lowest courses: walls 1.95 m high at the eaves, the slope and shape of the roofs, and which rooms share a roof.",
+    "The frame of poles, the birch bark under the turf, the smoke holes, the doors and their height.",
+    "How uneven the walls are, and the exact shade of the turf. The surfaces are drawn by us over scans of modern soil, bark and stone.",
+    "How far its roof reached."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "Across the brook, its floor more than a metre below the ground, open towards the brook."
+    },
+    {
+     "id": "wareham",
+     "says": "About 290 by 320 cm."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "furnace",
+   "building": "work",
+   "name": "The iron furnace",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A shaft of clay with a stone front. It turned bog ore and charcoal into a few kilograms of iron.",
+   "assumed": [
+    "Its shape above the pit. Only the lowest part was found.",
+    "The bellows, tools and heaps, and where they lie.",
+    "That it burns at this hour."
+   ],
+   "sources": [
+    {
+     "id": "wareham",
+     "says": "Measurements used for test smelts: a shaft about 20 cm wide inside, clay walls of at least 7 to 8 cm, a large stone in front."
+    },
+    {
+     "id": "wallace2003",
+     "says": "About 3 kg of iron from one smelt; only one smelt can be shown."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "kiln",
+   "building": "work",
+   "name": "Charcoal kiln",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A pit south-west of the furnace where charcoal was burned.",
+   "assumed": [
+    "The mound of sods over it, the logs beside it, and the exact spot."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "A charcoal kiln about 7 m south-west of the furnace hut."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "smithy",
+   "building": "work",
+   "name": "The smithy",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "The fire pit in the middle room of hall A. Iron was worked here.",
+   "assumed": [
+    "The bellows, tongs, hammer and stone anvil, drawn after finds elsewhere."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "A smithy with a forge pit in the north-west corner of the middle room."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "ore-roast",
+   "building": "work",
+   "name": "Roasted bog ore",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Lumps of iron-rich ore dug from the bog, dried and roasted before smelting.",
+   "assumed": [
+    "The size of the heaps, and the fire burning now."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "Ash with roasted bog ore lay north of the pit in house B."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "boat-shed",
+   "building": "work",
+   "name": "A boat under repair",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A small boat with two planks missing, in the shed beside hall F.",
+   "assumed": [
+    "The boat itself. No hull was found, only repair waste and broken nails.",
+    "Its shape, after small Norse boats found elsewhere."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "The shed is read as a place for repairing boats, no longer than about 8 m."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "wood",
+   "building": "work",
+   "name": "The wood of 1021",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Chips, offcuts and three pieces cut with metal tools. Their last ring grew in the year 1021.",
+   "assumed": [
+    "The three pieces lie on the plan at the spots where they were found. Their length, thickness and turn are ours.",
+    "The other chips, and that they lie open on the peat."
+   ],
+   "sources": [
+    {
+     "id": "kuitems2022",
+     "says": "Three pieces from three trees, all cut with metal blades, all with the last ring of 1021."
+    },
+    {
+     "id": "wallace2003",
+     "says": "Posts, planks, chips, birch bark rolls and a rope of spruce root came from the bog."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "yard",
+   "building": "camp",
+   "name": "Paths and working ground",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Trodden paths, stacked logs and planks, a sledge, sods ready for a roof, and a fire in the open.",
+   "assumed": [
+    "All of it. That such work was done here is known, not on which spot.",
+    "The log bridge over the brook."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "The camp needed about 1,100 cubic metres of sod."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "racks",
+   "building": "camp",
+   "name": "Drying racks",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Fish hung up to dry in the wind.",
+   "assumed": [
+    "The racks, the fish and the place. No such rack was found."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "The bones that were found are of seal and whale."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "ships",
+   "building": "camp",
+   "name": "The ship and the boat",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A cargo ship of about 16 m at anchor, and a rowing boat on the beach.",
+   "assumed": [
+    "How many ships there were, and where they lay.",
+    "Their shape. The large one follows the cargo ship found at Skuldelev in Denmark, built about 1030.",
+    "The sail furled on its lowered yard."
+   ],
+   "sources": [
+    {
+     "id": "skuldelev",
+     "says": "Skuldelev 1: an ocean-going trader of heavy pine planks, from Sognefjord in western Norway, about 1030."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "goods",
+   "building": "camp",
+   "name": "Goods in the rooms",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Barrels, chests, pots, bedding and tools. The people who left took nearly everything with them.",
+   "assumed": [
+    "Every piece and its place. Only small things were left behind.",
+    "The soapstone pots, chests and barrels follow common Norse goods of the time."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "Few things were found: a spindle whorl, a needle whetstone, a bone needle, a stone lamp, nails, fire strikers and a glass bead."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "fires",
+   "building": "camp",
+   "name": "Fires",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Wood fires in the hearths that were found.",
+   "assumed": [
+    "Which of them burned at one time."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "Hearths, ember pits and ovens in the halls and huts."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "people",
+   "building": "camp",
+   "name": "People of the camp",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A carpenter, a smith, a boat builder, a woman who spins, a cook and others.",
+   "assumed": [
+    "Who they are, how many, and where they stand. We know nobody here by name.",
+    "Their faces, bodies and poses. They are nobody's portrait.",
+    "Cut and colour of the clothes: plain wool shirts, trousers, long dresses and cloaks."
+   ],
+   "sources": [
+    {
+     "id": "wallace2003",
+     "says": "Between 70 and 90 people, mostly men and a few women. The spindle whorl and needle point to women."
+    },
+    {
+     "id": "hayeur2014",
+     "says": "In the Norse North Atlantic, women made the cloth. Weaves and colours were most varied in the Viking Age."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "voice-hall",
+   "building": "camp",
+   "name": "Voice in the hall",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A verse from Hávamál in Old Norse, spoken by the fire.",
+   "assumed": [
+    "That it was known here. It was written down in Iceland some 250 years later.",
+    "The voice was made by a computer, with a modern Icelandic voice (Piper, trained on the Talrómur recordings, CC BY 4.0). Old Norse sounded different, and nobody has checked it."
+   ],
+   "sources": [
+    {
+     "id": "havamal",
+     "says": "Stanza 68, Old Norse text and translation."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  }
+ ],
+ "guessed": [
+  "yard",
+  "racks",
+  "ships",
+  "goods",
+  "people"
+ ],
+ "not_shown": [
+  {
+   "name": "Camps of Indigenous people",
+   "why": "People lived around this bay long before and after the Norse. We found no open plan of their houses, so we show none rather than invent one.",
+   "sources": [
+    "tce",
+    "parks"
+   ]
+  },
+  {
+   "name": "A later trampled layer",
+   "why": "A layer east of hall D dates to the 1100s or 1200s. Who made it is not known.",
+   "sources": [
+    "ledger2019"
+   ]
+  }
+ ],
+ "finds": [
+  {
+   "id": "verse",
+   "name": "A verse about fire",
+   "at": [
+    10.2,
+    7.0,
+    1.35
+   ],
+   "face": [
+    0.93,
+    -0.37
+   ],
+   "reach": 7,
+   "phases": [
+    "complete"
+   ],
+   "kind": "text",
+   "label": "debated",
+   "text": [
+    "The verse belongs to Hávamál, a poem of advice for guests and travellers. It was written down in Iceland in the 1200s. The poem may be older. Nobody can say if it was known here."
+   ],
+   "lines": [
+    [
+     "Eldr er beztr með ýta sonum",
+     "Fire is best among the sons of men",
+     "is"
+    ],
+    [
+     "ok sólar sýn,",
+     "and the sight of the sun,",
+     "is"
+    ],
+    [
+     "heilyndi sitt, ef maðr hafa náir,",
+     "his health, if a man can keep it,",
+     "is"
+    ],
+    [
+     "án við lǫst at lifa.",
+     "to live without disability.",
+     "is"
+    ]
+   ],
+   "sources": [
+    {
+     "id": "havamal",
+     "says": "Old Norse text and translation of stanza 68."
+    }
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "Hall F",
+   "elements": [
+    "hall-f"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -8.99,
+     48.27
+    ],
+    [
+     -9.45,
+     48.36
+    ],
+    [
+     -10.04,
+     48.65
+    ],
+    [
+     -11.88,
+     50.16
+    ],
+    [
+     -12.63,
+     51.06
+    ],
+    [
+     -12.85,
+     51.7
+    ],
+    [
+     -12.37,
+     53.36
+    ],
+    [
+     -11.72,
+     54.95
+    ],
+    [
+     -11.8,
+     55.81
+    ],
+    [
+     -12.21,
+     56.65
+    ],
+    [
+     -13.03,
+     57.95
+    ],
+    [
+     -13.04,
+     58.78
+    ],
+    [
+     -12.86,
+     59.89
+    ],
+    [
+     -12.18,
+     61.58
+    ],
+    [
+     -11.76,
+     62.51
+    ],
+    [
+     -11.2,
+     63.97
+    ],
+    [
+     -10.86,
+     64.95
+    ],
+    [
+     -10.12,
+     66.89
+    ],
+    [
+     -9.24,
+     68.64
+    ],
+    [
+     -8.87,
+     68.98
+    ],
+    [
+     -8.11,
+     69.63
+    ],
+    [
+     -7.34,
+     69.83
+    ],
+    [
+     -6.45,
+     69.83
+    ],
+    [
+     -4.44,
+     69.65
+    ],
+    [
+     -3.88,
+     69.73
+    ],
+    [
+     -2.93,
+     70.16
+    ],
+    [
+     -2.37,
+     70.19
+    ],
+    [
+     -1.85,
+     70.0
+    ],
+    [
+     0.46,
+     69.1
+    ],
+    [
+     1.69,
+     68.73
+    ],
+    [
+     3.31,
+     67.36
+    ],
+    [
+     3.6,
+     66.62
+    ],
+    [
+     3.7,
+     65.52
+    ],
+    [
+     3.57,
+     65.07
+    ],
+    [
+     3.62,
+     64.7
+    ],
+    [
+     3.86,
+     64.2
+    ],
+    [
+     3.68,
+     63.68
+    ],
+    [
+     3.68,
+     63.15
+    ],
+    [
+     3.99,
+     62.07
+    ],
+    [
+     4.7,
+     61.4
+    ],
+    [
+     5.38,
+     60.88
+    ],
+    [
+     5.67,
+     60.04
+    ],
+    [
+     5.4,
+     59.1
+    ],
+    [
+     5.26,
+     58.48
+    ],
+    [
+     4.94,
+     58.15
+    ],
+    [
+     4.52,
+     57.03
+    ],
+    [
+     4.16,
+     56.31
+    ],
+    [
+     3.58,
+     55.22
+    ],
+    [
+     3.12,
+     54.35
+    ],
+    [
+     2.49,
+     53.19
+    ],
+    [
+     2.28,
+     52.61
+    ],
+    [
+     1.89,
+     52.1
+    ],
+    [
+     1.22,
+     51.65
+    ],
+    [
+     0.53,
+     51.64
+    ],
+    [
+     0.07,
+     51.84
+    ],
+    [
+     -4.06,
+     52.51
+    ],
+    [
+     -4.33,
+     52.39
+    ],
+    [
+     -4.5,
+     51.82
+    ],
+    [
+     -5.71,
+     50.48
+    ],
+    [
+     -7.12,
+     49.07
+    ],
+    [
+     -8.12,
+     48.42
+    ]
+   ]
+  },
+  {
+   "name": "Hut G",
+   "elements": [
+    "hut-g"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -2.49,
+     40.68
+    ],
+    [
+     -3.18,
+     40.77
+    ],
+    [
+     -3.5,
+     41.09
+    ],
+    [
+     -4.06,
+     42.01
+    ],
+    [
+     -4.16,
+     42.61
+    ],
+    [
+     -4.79,
+     44.36
+    ],
+    [
+     -5.05,
+     45.1
+    ],
+    [
+     -4.93,
+     45.49
+    ],
+    [
+     -3.9,
+     45.97
+    ],
+    [
+     -2.17,
+     46.59
+    ],
+    [
+     -1.27,
+     46.61
+    ],
+    [
+     -0.97,
+     46.46
+    ],
+    [
+     -0.76,
+     46.18
+    ],
+    [
+     -0.05,
+     44.16
+    ],
+    [
+     0.01,
+     43.63
+    ],
+    [
+     -0.15,
+     43.31
+    ],
+    [
+     0.18,
+     43.03
+    ],
+    [
+     0.46,
+     42.45
+    ],
+    [
+     0.36,
+     41.9
+    ],
+    [
+     -1.17,
+     41.17
+    ],
+    [
+     -2.25,
+     40.74
+    ]
+   ]
+  },
+  {
+   "name": "Pit house E",
+   "elements": [
+    "hut-e"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     9.76,
+     17.51
+    ],
+    [
+     8.91,
+     17.62
+    ],
+    [
+     8.14,
+     18.06
+    ],
+    [
+     7.48,
+     19.48
+    ],
+    [
+     6.86,
+     21.69
+    ],
+    [
+     6.86,
+     22.18
+    ],
+    [
+     7.18,
+     22.89
+    ],
+    [
+     7.6,
+     23.25
+    ],
+    [
+     9.47,
+     23.79
+    ],
+    [
+     11.28,
+     24.2
+    ],
+    [
+     11.58,
+     24.19
+    ],
+    [
+     12.7,
+     23.61
+    ],
+    [
+     13.41,
+     22.56
+    ],
+    [
+     13.61,
+     21.72
+    ],
+    [
+     13.59,
+     19.14
+    ],
+    [
+     13.31,
+     18.66
+    ],
+    [
+     12.7,
+     18.17
+    ],
+    [
+     11.6,
+     17.88
+    ],
+    [
+     10.52,
+     17.54
+    ]
+   ]
+  },
+  {
+   "name": "Hall D",
+   "elements": [
+    "hall-d"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     10.77,
+     -9.93
+    ],
+    [
+     9.68,
+     -9.8
+    ],
+    [
+     7.18,
+     -8.93
+    ],
+    [
+     6.41,
+     -8.36
+    ],
+    [
+     6.22,
+     -8.05
+    ],
+    [
+     6.02,
+     -7.02
+    ],
+    [
+     5.68,
+     -6.51
+    ],
+    [
+     4.56,
+     -5.49
+    ],
+    [
+     4.19,
+     -4.72
+    ],
+    [
+     3.74,
+     -3.37
+    ],
+    [
+     3.75,
+     -3.01
+    ],
+    [
+     3.97,
+     -2.56
+    ],
+    [
+     3.82,
+     -1.92
+    ],
+    [
+     3.95,
+     -1.47
+    ],
+    [
+     4.54,
+     -0.54
+    ],
+    [
+     5.27,
+     0.01
+    ],
+    [
+     6.69,
+     1.3
+    ],
+    [
+     6.86,
+     1.7
+    ],
+    [
+     7.15,
+     4.52
+    ],
+    [
+     7.56,
+     5.93
+    ],
+    [
+     8.07,
+     7.52
+    ],
+    [
+     8.98,
+     9.52
+    ],
+    [
+     9.8,
+     10.87
+    ],
+    [
+     10.61,
+     11.95
+    ],
+    [
+     11.13,
+     12.32
+    ],
+    [
+     11.59,
+     12.42
+    ],
+    [
+     12.12,
+     12.33
+    ],
+    [
+     14.72,
+     11.49
+    ],
+    [
+     15.66,
+     11.03
+    ],
+    [
+     16.41,
+     10.32
+    ],
+    [
+     16.79,
+     9.67
+    ],
+    [
+     16.99,
+     9.03
+    ],
+    [
+     16.97,
+     8.5
+    ],
+    [
+     16.81,
+     8.25
+    ],
+    [
+     16.5,
+     8.0
+    ],
+    [
+     16.45,
+     7.66
+    ],
+    [
+     16.77,
+     6.86
+    ],
+    [
+     16.64,
+     6.31
+    ],
+    [
+     16.3,
+     4.34
+    ],
+    [
+     15.81,
+     2.42
+    ],
+    [
+     15.31,
+     1.02
+    ],
+    [
+     15.14,
+     0.23
+    ],
+    [
+     14.87,
+     -0.12
+    ],
+    [
+     14.18,
+     -1.97
+    ],
+    [
+     13.17,
+     -4.03
+    ],
+    [
+     12.59,
+     -5.26
+    ],
+    [
+     12.05,
+     -5.93
+    ],
+    [
+     11.97,
+     -6.22
+    ],
+    [
+     12.14,
+     -6.82
+    ],
+    [
+     11.59,
+     -8.28
+    ],
+    [
+     11.23,
+     -9.45
+    ],
+    [
+     10.9,
+     -9.89
+    ]
+   ]
+  },
+  {
+   "name": "Hall A",
+   "elements": [
+    "hall-a"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -18.6,
+     -63.84
+    ],
+    [
+     -20.28,
+     -63.68
+    ],
+    [
+     -20.86,
+     -63.26
+    ],
+    [
+     -21.33,
+     -62.77
+    ],
+    [
+     -22.08,
+     -61.95
+    ],
+    [
+     -22.69,
+     -60.47
+    ],
+    [
+     -22.64,
+     -59.67
+    ],
+    [
+     -22.15,
+     -58.28
+    ],
+    [
+     -21.21,
+     -56.24
+    ],
+    [
+     -20.96,
+     -56.01
+    ],
+    [
+     -20.4,
+     -55.96
+    ],
+    [
+     -20.08,
+     -55.7
+    ],
+    [
+     -20.4,
+     -55.16
+    ],
+    [
+     -20.41,
+     -54.73
+    ],
+    [
+     -18.49,
+     -52.03
+    ],
+    [
+     -16.89,
+     -49.88
+    ],
+    [
+     -16.43,
+     -49.17
+    ],
+    [
+     -16.37,
+     -48.78
+    ],
+    [
+     -16.2,
+     -48.55
+    ],
+    [
+     -15.76,
+     -48.29
+    ],
+    [
+     -14.99,
+     -47.33
+    ],
+    [
+     -13.99,
+     -46.51
+    ],
+    [
+     -13.33,
+     -45.98
+    ],
+    [
+     -12.86,
+     -45.79
+    ],
+    [
+     -12.22,
+     -45.12
+    ],
+    [
+     -10.86,
+     -43.8
+    ],
+    [
+     -10.11,
+     -42.82
+    ],
+    [
+     -9.67,
+     -42.68
+    ],
+    [
+     -8.47,
+     -41.43
+    ],
+    [
+     -6.91,
+     -40.22
+    ],
+    [
+     -5.19,
+     -39.53
+    ],
+    [
+     -4.1,
+     -39.56
+    ],
+    [
+     -3.59,
+     -39.89
+    ],
+    [
+     -2.15,
+     -40.88
+    ],
+    [
+     -1.19,
+     -42.05
+    ],
+    [
+     -0.83,
+     -43.13
+    ],
+    [
+     -0.78,
+     -43.63
+    ],
+    [
+     -1.57,
+     -45.8
+    ],
+    [
+     -2.04,
+     -46.8
+    ],
+    [
+     -3.76,
+     -49.07
+    ],
+    [
+     -4.3,
+     -49.71
+    ],
+    [
+     -5.64,
+     -51.49
+    ],
+    [
+     -6.72,
+     -52.62
+    ],
+    [
+     -7.58,
+     -53.94
+    ],
+    [
+     -8.01,
+     -54.31
+    ],
+    [
+     -8.4,
+     -54.43
+    ],
+    [
+     -8.92,
+     -54.29
+    ],
+    [
+     -9.81,
+     -53.69
+    ],
+    [
+     -10.17,
+     -54.2
+    ],
+    [
+     -10.15,
+     -54.54
+    ],
+    [
+     -9.69,
+     -55.22
+    ],
+    [
+     -9.75,
+     -56.17
+    ],
+    [
+     -10.08,
+     -56.45
+    ],
+    [
+     -10.7,
+     -56.91
+    ],
+    [
+     -12.3,
+     -58.66
+    ],
+    [
+     -14.07,
+     -60.37
+    ],
+    [
+     -14.78,
+     -60.77
+    ],
+    [
+     -15.47,
+     -60.68
+    ],
+    [
+     -15.69,
+     -60.84
+    ],
+    [
+     -15.76,
+     -61.37
+    ],
+    [
+     -16.0,
+     -61.92
+    ],
+    [
+     -16.97,
+     -62.73
+    ],
+    [
+     -17.99,
+     -63.49
+    ]
+   ]
+  },
+  {
+   "name": "House B",
+   "elements": [
+    "house-b"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     0.06,
+     -57.15
+    ],
+    [
+     -1.05,
+     -56.94
+    ],
+    [
+     -1.76,
+     -56.65
+    ],
+    [
+     -2.69,
+     -56.05
+    ],
+    [
+     -3.84,
+     -54.98
+    ],
+    [
+     -4.32,
+     -54.0
+    ],
+    [
+     -4.2,
+     -53.01
+    ],
+    [
+     -1.65,
+     -49.5
+    ],
+    [
+     -0.84,
+     -48.61
+    ],
+    [
+     -0.17,
+     -48.47
+    ],
+    [
+     1.42,
+     -48.95
+    ],
+    [
+     2.77,
+     -49.68
+    ],
+    [
+     3.8,
+     -50.53
+    ],
+    [
+     4.32,
+     -51.34
+    ],
+    [
+     4.32,
+     -51.94
+    ],
+    [
+     3.56,
+     -53.42
+    ],
+    [
+     3.08,
+     -54.52
+    ],
+    [
+     2.72,
+     -54.78
+    ],
+    [
+     2.23,
+     -54.77
+    ],
+    [
+     1.94,
+     -55.0
+    ],
+    [
+     1.93,
+     -55.16
+    ],
+    [
+     2.15,
+     -55.7
+    ],
+    [
+     1.86,
+     -56.24
+    ],
+    [
+     1.21,
+     -56.91
+    ],
+    [
+     0.79,
+     -57.09
+    ]
+   ]
+  },
+  {
+   "name": "Hut C",
+   "elements": [
+    "hut-c"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -9.09,
+     -67.91
+    ],
+    [
+     -10.07,
+     -67.8
+    ],
+    [
+     -10.53,
+     -67.47
+    ],
+    [
+     -11.22,
+     -65.78
+    ],
+    [
+     -11.59,
+     -64.87
+    ],
+    [
+     -12.04,
+     -63.27
+    ],
+    [
+     -12.28,
+     -62.53
+    ],
+    [
+     -12.67,
+     -62.14
+    ],
+    [
+     -12.56,
+     -61.92
+    ],
+    [
+     -11.78,
+     -61.39
+    ],
+    [
+     -11.34,
+     -61.21
+    ],
+    [
+     -10.99,
+     -61.34
+    ],
+    [
+     -10.6,
+     -61.59
+    ],
+    [
+     -10.32,
+     -61.41
+    ],
+    [
+     -10.37,
+     -60.9
+    ],
+    [
+     -10.26,
+     -60.61
+    ],
+    [
+     -9.91,
+     -60.34
+    ],
+    [
+     -9.51,
+     -60.24
+    ],
+    [
+     -8.93,
+     -60.38
+    ],
+    [
+     -8.2,
+     -61.22
+    ],
+    [
+     -7.43,
+     -61.78
+    ],
+    [
+     -6.24,
+     -62.39
+    ],
+    [
+     -5.68,
+     -63.03
+    ],
+    [
+     -5.5,
+     -63.55
+    ],
+    [
+     -5.5,
+     -64.51
+    ],
+    [
+     -5.77,
+     -65.95
+    ],
+    [
+     -6.22,
+     -66.79
+    ],
+    [
+     -6.67,
+     -67.18
+    ],
+    [
+     -7.79,
+     -67.69
+    ]
+   ]
+  },
+  {
+   "name": "Furnace hut J",
+   "elements": [
+    "hut-j"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -81.1,
+     -47.93
+    ],
+    [
+     -81.43,
+     -47.89
+    ],
+    [
+     -81.76,
+     -47.66
+    ],
+    [
+     -82.28,
+     -46.78
+    ],
+    [
+     -82.95,
+     -44.96
+    ],
+    [
+     -83.14,
+     -43.53
+    ],
+    [
+     -82.85,
+     -43.09
+    ],
+    [
+     -81.66,
+     -42.5
+    ],
+    [
+     -80.69,
+     -42.13
+    ],
+    [
+     -79.78,
+     -41.77
+    ],
+    [
+     -79.27,
+     -41.6
+    ],
+    [
+     -77.95,
+     -41.69
+    ],
+    [
+     -77.63,
+     -42.22
+    ],
+    [
+     -77.62,
+     -42.71
+    ],
+    [
+     -76.98,
+     -44.36
+    ],
+    [
+     -76.69,
+     -44.67
+    ],
+    [
+     -76.59,
+     -45.01
+    ],
+    [
+     -76.63,
+     -45.8
+    ],
+    [
+     -77.18,
+     -46.12
+    ],
+    [
+     -77.97,
+     -46.49
+    ],
+    [
+     -78.61,
+     -46.94
+    ],
+    [
+     -79.35,
+     -47.31
+    ],
+    [
+     -80.6,
+     -47.76
+    ]
+   ]
+  }
+ ],
+ "voices": [
+  {
+   "file": "voice-verse.mp3",
+   "element": "voice-hall",
+   "at": [
+    11.9,
+    4.7
+   ],
+   "inside": [
+    8.4,
+    15.9,
+    -1.4,
+    10.2
+   ],
+   "reach": 13,
+   "volume": 0.42,
+   "pause": 35,
+   "phases": [
+    "complete"
+   ],
+   "text": "Old Norse, from Hávamál: “Fire is best among the sons of men, and the sight of the sun.” A computer voice. The pronunciation is a rough reconstruction."
+  }
+ ],
+ "path": {
+  "complete": [
+   {
+    "title": "The landing",
+    "at": [
+     -79,
+     77
+    ],
+    "look": [
+     -40,
+     50,
+     -1.6
+    ],
+    "via": [],
+    "elements": [
+     "shore",
+     "ships",
+     "hall-f"
+    ],
+    "text": "The year is 1021. We know that exactly. For no other moment before Columbus can anyone name the year when Europeans stood in the Americas. These people came from Greenland, over two thousand kilometres by sea. They are not here to settle. This is a base camp, for mending ships and for waiting out the winter. Walk up with me. The answer to how we know the year lies in the mud.",
+    "know": "The year comes from a study of wood in 2021. Why the camp was built is the reading of Birgitta Wallace, who dug here."
+   },
+   {
+    "title": "The man who wanted wine",
+    "at": [
+     -16.6,
+     45.2
+    ],
+    "look": [
+     -24.5,
+     54,
+     0.5
+    ],
+    "via": [],
+    "elements": [
+     "yard",
+     "racks",
+     "people"
+    ],
+    "text": "The sagas tell of a hunter named Thorhall, on a hungry voyage to these lands. He had been promised the best of drinks. What he got was a bucket, and a walk to the well. So he made a poem about it. No wine had touched his lips, he said. Then he sailed away north. The people around you, and the fish on the racks, are our picture of such a day.",
+    "know": "The poem is in the Saga of Eirik the Red, written down about 200 years later. No saga names this bay for certain."
+   },
+   {
+    "title": "The boat shed",
+    "at": [
+     -4.4,
+     50.4
+    ],
+    "look": [
+     0.8,
+     56.4,
+     0.7
+    ],
+    "via": [
+     [
+      -10.5,
+      46.35
+     ]
+    ],
+    "elements": [
+     "boat-shed",
+     "hall-f"
+    ],
+    "text": "This open shed leaned against the largest hall. A small boat could be pulled in here. Workers cut out rusty nails and drove in new ones. Of about a hundred nails found in this camp, one was whole. All the others were broken, or cut. They were rubbish from repairs. In the same corner lay a small ring of soapstone, a weight for spinning thread. So at least one woman worked beside the boat builders.",
+    "know": "Nails and spindle whorl were found by the excavators. Our boat is a guess: no hull was found."
+   },
+   {
+    "title": "The largest hall",
+    "at": [
+     -6.6,
+     53.4
+    ],
+    "look": [
+     -3.0,
+     60.8,
+     1.0
+    ],
+    "via": [
+     [
+      -4.05,
+      52.05
+     ],
+     [
+      -5.1,
+      53.25
+     ]
+    ],
+    "elements": [
+     "hall-f",
+     "fires",
+     "goods"
+    ],
+    "text": "Come in from the wind. The walls are cut turf, more than a metre thick. A fire burns down the middle of the floor, and people sit, eat and sleep along the sides. The sagas tell of Gudrid, who travelled to these lands with her husband Karlsefni. Their son Snorri was born in the first autumn. If the sagas are right, he is the first European child we know of, born in America. He may not have been born here.",
+    "know": "Rooms and hearths were excavated. Gudrid and Snorri are known only from the sagas."
+   },
+   {
+    "title": "Three nuts from the south",
+    "at": [
+     -1.45,
+     35.6
+    ],
+    "look": [
+     -0.72,
+     36.38,
+     0.1
+    ],
+    "via": [
+     [
+      -4.65,
+      52.95
+     ],
+     [
+      -3.9,
+      51.45
+     ],
+     [
+      -5.55,
+      44.7
+     ],
+     [
+      -4.05,
+      40.95
+     ]
+    ],
+    "elements": [
+     "bog",
+     "wood"
+    ],
+    "text": "Something small in the peat changed the story. Diggers found three butternuts here, and a piece of butternut wood cut with a knife. Those trees never grew in Newfoundland. The nearest stood far to the south, around the Gulf of Saint Lawrence. That is also where wild grapes grow. So people from this camp sailed on, to a warmer country, and came back. That may be the land the sagas call Vinland.",
+    "know": "The nuts and the cut wood are confirmed. Which place the sagas mean by Vinland is debated."
+   },
+   {
+    "title": "A house in the ground",
+    "at": [
+     10.45,
+     20.2
+    ],
+    "look": [
+     9.3,
+     21.6,
+     0.0
+    ],
+    "via": [
+     [
+      3.45,
+      24
+     ],
+     [
+      7.35,
+      18.3
+     ],
+     [
+      8.55,
+      17.1
+     ],
+     [
+      9.9,
+      17.1
+     ],
+     [
+      10.35,
+      19.5
+     ]
+    ],
+    "elements": [
+     "hut-e"
+    ],
+    "text": "Mind your head. This little house was dug half a metre into the ground, with an oven of flat stones to keep it warm. In that corner lay nineteen stones, each the size of a fist. They may have pulled the threads tight on a loom. Or they may have held down a fishing net. Nobody can say. Here archaeology stops, and honest guessing begins.",
+    "know": "The pit, the oven and the 19 stones were excavated. Both uses have been proposed."
+   },
+   {
+    "title": "A winter evening",
+    "at": [
+     13.6,
+     7.6
+    ],
+    "look": [
+     11.6,
+     2.6,
+     0.8
+    ],
+    "via": [
+     [
+      10.05,
+      17.25
+     ],
+     [
+      16.5,
+      10.95
+     ],
+     [
+      17.55,
+      9
+     ],
+     [
+      17.1,
+      7.8
+     ],
+     [
+      13.95,
+      7.8
+     ]
+    ],
+    "elements": [
+     "hall-d",
+     "voice-hall",
+     "fires"
+    ],
+    "text": "Between seventy and ninety people lived in this camp, most of them men. In winter there was this: a long fire, wool, smoke, and talk. The slate box at the end of the fire kept embers alive through the night. Listen. The voice speaks Old Norse. Fire is best among the sons of men, it says, and the sight of the sun.",
+    "know": "The hearth and the slate box were excavated. The number of people is an estimate from the size of the halls."
+   },
+   {
+    "title": "The year 1021",
+    "at": [
+     -4.6,
+     -2.6
+    ],
+    "look": [
+     -0.4,
+     0.6,
+     0.1
+    ],
+    "via": [
+     [
+      15.75,
+      7.95
+     ],
+     [
+      17.1,
+      7.8
+     ],
+     [
+      17.55,
+      9.15
+     ],
+     [
+      16.35,
+      11.1
+     ],
+     [
+      13.35,
+      12.6
+     ],
+     [
+      10.95,
+      12.9
+     ]
+    ],
+    "elements": [
+     "wood",
+     "bog"
+    ],
+    "text": "Here is the answer. In 993 a storm on the sun left a mark in the growth ring of every living tree on earth. Three pieces of wood from this bog carry that mark. Count the rings from there to the bark. Each time there are twenty-eight. The three trees fell in 1021. And the cuts are clean, made with metal blades. The people who lived on this coast at the time did not use such tools.",
+    "know": "Measured by Margot Kuitems, Michael Dee and their team, published in Nature. Other finds here give only rough dates."
+   },
+   {
+    "title": "The smith",
+    "at": [
+     -10.3,
+     -51.4
+    ],
+    "look": [
+     -10.1,
+     -48.7,
+     0.7
+    ],
+    "via": [
+     [
+      -0.75,
+      -6.45
+     ],
+     [
+      -0.75,
+      -33
+     ],
+     [
+      -0.75,
+      -39.6
+     ],
+     [
+      -0.3,
+      -44.25
+     ],
+     [
+      -2.25,
+      -48
+     ],
+     [
+      -6.75,
+      -53.7
+     ],
+     [
+      -8.25,
+      -55.05
+     ],
+     [
+      -10.65,
+      -53.25
+     ]
+    ],
+    "elements": [
+     "hall-a",
+     "smithy"
+    ],
+    "text": "In this hall the middle room was a smithy. Sparks, under a roof with birch bark in it. Iron was precious, and every old nail was worth saving. Somebody in the camp also lost a bronze pin with a ring at the top. It once closed a cloak. Pins like it were made in the Norse towns of Ireland. So a fashion from Dublin reached the edge of America, and fell into a cooking pit.",
+    "know": "The smithy and the pin were found. The tools you see are drawn after finds from other places."
+   },
+   {
+    "title": "Red mud",
+    "at": [
+     1.0,
+     -53.6
+    ],
+    "look": [
+     0.4,
+     -51.5,
+     0.2
+    ],
+    "via": [
+     [
+      -10.65,
+      -53.25
+     ],
+     [
+      -6.9,
+      -55.8
+     ],
+     [
+      -0.75,
+      -57.6
+     ],
+     [
+      1.35,
+      -57.45
+     ],
+     [
+      2.7,
+      -55.8
+     ],
+     [
+      0.9,
+      -53.7
+     ]
+    ],
+    "elements": [
+     "house-b",
+     "ore-roast"
+    ],
+    "text": "This looks like red mud, but it is iron ore. It grows in the bog, where water brings up iron from below. Somebody in the crew knew how to find it. In this small house it was dried and roasted. For a few kilograms of iron, a whole basket of ore was needed, and a great heap of charcoal.",
+    "know": "Ash with roasted ore was found in this house. The amounts come from modern test smelts."
+   },
+   {
+    "title": "The first iron",
+    "at": [
+     -77.2,
+     -44.0
+    ],
+    "look": [
+     -79.7,
+     -44.5,
+     -1.5
+    ],
+    "via": [
+     [
+      1.2,
+      -54.3
+     ],
+     [
+      2.7,
+      -55.8
+     ],
+     [
+      1.2,
+      -57.6
+     ],
+     [
+      -8.55,
+      -59.25
+     ],
+     [
+      -17.1,
+      -63.6
+     ],
+     [
+      -18.75,
+      -64.35
+     ],
+     [
+      -33.3,
+      -61.95
+     ],
+     [
+      -55.2,
+      -50.4
+     ],
+     [
+      -66.15,
+      -45
+     ]
+    ],
+    "elements": [
+     "hut-j",
+     "furnace",
+     "brook"
+    ],
+    "text": "We crossed the brook, away from the turf roofs, because this work can burn a camp down. The furnace is a chimney of clay. Two people pump air for hours. At the end, they pull out a lump of iron as big as a fist or two. As far as we know, nobody had made iron in America before. Most of the metal was lost in the slag. They seem to have done it only once.",
+    "know": "The hut and about ten kilograms of slag were found. The shape of the furnace above the ground is reconstructed."
+   },
+   {
+    "title": "Leaving",
+    "at": [
+     -63,
+     57
+    ],
+    "look": [
+     -150,
+     88,
+     0.5
+    ],
+    "via": [],
+    "elements": [
+     "ships",
+     "shore"
+    ],
+    "text": "They stayed a few years at most, and left in good order. Almost nothing useful remained behind. Why go? Greenland had only a few thousand people, and it was far away. In the lands to the south there were many people already, whose home it was. The sagas tell of trade with them, and then of killing. So the ships went home, and the turf closed over the floors.",
+    "know": "That the camp was emptied on purpose is what the finds suggest. The fights are told only in the sagas."
+   }
+  ],
+  "after": [
+   {
+    "title": "The ridges",
+    "at": [
+     -20,
+     20
+    ],
+    "look": [
+     8,
+     8,
+     0.3
+    ],
+    "via": [],
+    "elements": [
+     "land",
+     "hall-d"
+    ],
+    "text": "It is 1960. The turf roofs fell in long ago, and grass grew over the walls. A Norwegian explorer, Helge Ingstad, goes from village to village and asks about old ruins. A local fisherman, George Decker, leads him to this meadow. People here had always known the low ridges. They took them for an old Indigenous camp.",
+    "know": "The meeting of Ingstad and Decker is recorded. How high the ridges stood here is our guess."
+   },
+   {
+    "title": "Eight summers of digging",
+    "at": [
+     20,
+     -1
+    ],
+    "look": [
+     11,
+     4,
+     0.3
+    ],
+    "via": [
+     [
+      -4,
+      16
+     ],
+     [
+      6,
+      15.4
+     ],
+     [
+      20,
+      13
+     ]
+    ],
+    "elements": [
+     "hall-d"
+    ],
+    "text": "Anne Stine Ingstad, an archaeologist, led the digging for eight years. Under the grass she found hearths, iron nails and the small spinning weight. Many scholars had doubted that the sagas held any truth. The weight from the spindle told them that Norse people had lived here. The mud of the bog had to wait another fifty years for its answer.",
+    "know": "The excavations ran from 1961 to 1968. The exact year, 1021, was published in 2021."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "kuitems2022",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Margot Kuitems and others, \"Evidence for European presence in the Americas in AD 1021\", Nature 601, 2022, pp. 388-391",
+   "url": "https://doi.org/10.1038/s41586-021-03972-8",
+   "note": "CC BY 4.0. Its plan of the site (Extended Data Fig. 2) was measured for our walls."
+  },
+  {
+   "id": "wallace2003",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Birgitta Wallace, \"L'Anse aux Meadows and Vinland: An Abandoned Experiment\", in Contact, Continuity, and Collapse, 2003; and \"The Norse in Newfoundland: L'Anse aux Meadows and Vinland\", Newfoundland and Labrador Studies 19 (1), 2003",
+   "url": "https://journals.lib.unb.ca/index.php/NFLDS/article/download/140/237/630",
+   "note": "Main source for the rooms and the finds. She directed later excavations here."
+  },
+  {
+   "id": "ledger2019",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Paul Ledger, Linus Girdland-Flink and Véronique Forbes, \"New horizons at L'Anse aux Meadows\", PNAS 116 (31), 2019",
+   "url": "https://doi.org/10.1073/pnas.1907986116"
+  },
+  {
+   "id": "parks",
+   "tier": "official",
+   "opened": "yes",
+   "cite": "Parks Canada, L'Anse aux Meadows National Historic Site: history and culture",
+   "url": "https://parks.canada.ca/lhn-nhs/nl/meadows"
+  },
+  {
+   "id": "cmh-turf",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Birgitta Wallace, \"Construction of a L'Anse aux Meadows House\", from Westward Vikings, 2006, in Great Unsolved Mysteries in Canadian History",
+   "url": "https://canadianmysteries.ca/sites/vinland/lanseauxmeadows/buildings/4564en.html"
+  },
+  {
+   "id": "wareham",
+   "tier": "experiment",
+   "opened": "yes",
+   "cite": "Darrell Markewitz, \"Iron Smelting in Vinland\", Wareham Forge",
+   "url": "https://www.warehamforge.ca/ironsmelting/LAM/Smelting-Vinland-V3.pdf"
+  },
+  {
+   "id": "tce",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Birgitta Wallace, \"L'Anse aux Meadows\", The Canadian Encyclopedia",
+   "url": "https://www.thecanadianencyclopedia.ca/en/article/lanse-aux-meadows"
+  },
+  {
+   "id": "eirik",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Saga of Eirik the Red, translated by J. Sephton, 1880",
+   "url": "https://www.gutenberg.org/ebooks/17946",
+   "note": "Written down about 200 years after the voyages."
+  },
+  {
+   "id": "greenlanders",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Saga of the Greenlanders, in G. M. Gathorne-Hardy, The Norse Discoverers of America, 1921",
+   "url": "https://www.gutenberg.org/ebooks/76383",
+   "note": "Written down about 200 years after the voyages. It disagrees with the other saga on many points."
+  },
+  {
+   "id": "havamal",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Hávamál, in Edward Pettit (ed.), The Poetic Edda: A Dual-Language Edition, Open Book Publishers, 2023",
+   "url": "https://doi.org/10.11647/OBP.0308"
+  },
+  {
+   "id": "skuldelev",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "Viking Ship Museum Roskilde, Skuldelev 1: the ocean-going trader",
+   "url": "https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships/skuldelev-1"
+  },
+  {
+   "id": "hayeur2014",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Michèle Hayeur Smith, \"Dress, Cloth, and the Farmer's Wife\", Journal of the North Atlantic, Special Volume 6, 2014, pp. 64-81",
+   "url": "https://eaglehill.us/JONAonline/articles/JONA-Sp-6/14-Smith.shtml"
+  },
+  {
+   "id": "mrdem",
+   "tier": "measured data",
+   "opened": "yes",
+   "cite": "Natural Resources Canada, Medium Resolution Digital Elevation Model (MRDEM-30), Open Government Licence - Canada",
+   "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfb68cb98da"
+  },
+  {
+   "id": "copernicus",
+   "tier": "measured data",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+   "url": "https://registry.opendata.aws/copernicus-dem/"
+  },
+  {
+   "id": "osm",
+   "tier": "map data",
+   "opened": "yes",
+   "cite": "© OpenStreetMap contributors, ODbL, through Overture Maps, December 2026",
+   "url": "https://www.openstreetmap.org/copyright"
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
+  "respell": {
+   "1021": "ten twenty-one",
+   "993": "nine ninety-three",
+   "1960": "nineteen sixty",
+   "200": "two hundred",
+   "1961": "nineteen sixty-one",
+   "1968": "nineteen sixty-eight",
+   "2021": "twenty twenty-one",
+   "19": "nineteen"
+  }
+ }
+}

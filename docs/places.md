@@ -271,3 +271,21 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 - The house was dug again in 2024-26. We could not open those reports; they may correct the plan.
 - The music (`music.py`) is invented. The three Egyptian words (`words.py`) follow cuneiform spellings found at Amarna. Neither
   clip, nor the guide, has been listened to by a person yet.
+
+## L'Anse aux Meadows: sources and what still needs checking
+
+The Norse camp in Newfoundland in 1021 CE, with the empty terrace of about 1000 CE before it and the grown-over walls of 1960 after it.
+`plan.py` reads the plan of the buildings, `terrain.py` makes the land, `turf.mjs` the turf walls and roofs, `things.mjs` and `boats.mjs`
+the loose things, `life.mjs` who stands where, `people.py` the eight people in Norse dress and `voice.py` the verse.
+
+- The year comes from three pieces of wood cut in 1021 (Kuitems and others, 2022, CC BY 4.0). `plan.py` traces the site plan printed
+  with that paper. To run it again, put the picture `41586_2021_3972_Fig4_ESM.jpg` in its work folder first.
+- The plan is accurate to about 10 m on the globe. Doorways are cut to 1.1 m so that a visitor fits through.
+- Only the lowest courses of the walls were found. All heights, roofs and frames are our guess, after the reports and Icelandic turf houses.
+- Which plants grew where, the ships, the drying racks and the log bridge are guesses. The loose things are common Norse goods, except
+  the few that were really found here, which are marked as finds.
+- The verse is Hávamál 68, written down some 250 years later. A computer speaks it with a modern Icelandic voice (Piper, "steinn", trained on
+  Talrómur, CC BY 4.0) from a phonetic text of ours. No specialist has checked the sounds.
+- Parks Canada lets its web texts and pictures be reproduced for non-commercial use. We copy none of them, and use no official symbol. We
+  found no rule that asks permission for a model built from published research (28 December 2026, not legal advice).
+- Nobody has listened to the whole guide, and no real phone was used.

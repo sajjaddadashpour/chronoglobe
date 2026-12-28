@@ -1,0 +1,95 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/lanse-aux-meadows/place.json": "8b4e3c92aa409a42130fe89eeb541e366a1f54b69423a5683758256bcea73835",
+  "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/lanse-aux-meadows/model.mjs": "c6d5c42d769dd090a3cdf4815df07f90882b455290cd1613c8baeb983ae82666",
+  "tools/places/lanse-aux-meadows/terrain.json": "4737e5e05150cb07ee2fee781b5916f4349da63792b54ba8f6b2aa87682086eb",
+  "public/places/lanse-aux-meadows/reliefs.json": "2248a24a5031ec4491dd341b3dd33a9ecad82c6536edc5c6220bcf4c477fb8a1",
+  "tools/places/lanse-aux-meadows/boats.mjs": "dc6f2eba5bb2a37eb53cf5e91083e5592f858dbf05fc6c5c1191106ebc0ee483",
+  "tools/places/lanse-aux-meadows/land.mjs": "d09f2709f2dfb7fab1005d434abc6c98a3a14cf4536e714bee57fd572d4f2690",
+  "tools/places/lanse-aux-meadows/life.mjs": "e8baf675f8a0f76011fc4ef3aca01e3748f6ef00e8eee84fc616c67050259b18",
+  "tools/places/lanse-aux-meadows/plan.json": "ee33745366da27f6fc775680e0c8cb50d9bc103a0eb98f4864ebbc315e83f305",
+  "tools/places/lanse-aux-meadows/things.mjs": "e3e5ab80257f303d50b69bb7b1f63d04da83e9441dcc7752336a537befe25195",
+  "tools/places/lanse-aux-meadows/turf.mjs": "7ce61be10e0cd892be2a79414d71cb01884a0ab5a90d743419b56b5e28b5d5f4"
+ },
+ "phases": {
+  "before": {
+   "elements": [
+    "bog",
+    "brook",
+    "land",
+    "shore",
+    "woods"
+   ],
+   "triangles": 4387886,
+   "bytes": 970252,
+   "shape": "944a916c4fc796835ad4f313de257b948b03be78004d0e12dbe38842644c64ba",
+   "files": {
+    "model-before.glb": "d60856c7fc48848241b2d10e2d878a111f431894ad7e631d5e3535212acf8be6",
+    "walk-before.json": "5faf2d443d74a8f12d13d4e529b6b64f979eab69b2dd7b2d5e2b42cf5afe894f"
+   }
+  },
+  "complete": {
+   "elements": [
+    "boat-shed",
+    "bog",
+    "brook",
+    "fires",
+    "furnace",
+    "goods",
+    "hall-a",
+    "hall-d",
+    "hall-f",
+    "house-b",
+    "hut-c",
+    "hut-e",
+    "hut-g",
+    "hut-j",
+    "kiln",
+    "land",
+    "ore-roast",
+    "people",
+    "racks",
+    "ships",
+    "shore",
+    "smithy",
+    "wood",
+    "woods",
+    "yard"
+   ],
+   "triangles": 5192692,
+   "bytes": 3545092,
+   "shape": "e5cfe3dfc1df239e845115dac6a9cb119de1fef3ddfd46e0959ae7768a8306c9",
+   "files": {
+    "model-complete.glb": "ad3607e94b2733ed7692bee829521e5189211ceb50ce2ed1f25c9acbad8a7c23",
+    "walk-complete.json": "e4405f8dd8b5c3ce3b19a11e0af042bbe3a64d066ea8433c8260b7540ce25212"
+   }
+  },
+  "after": {
+   "elements": [
+    "bog",
+    "brook",
+    "hall-a",
+    "hall-d",
+    "hall-f",
+    "house-b",
+    "hut-c",
+    "hut-e",
+    "hut-g",
+    "hut-j",
+    "land",
+    "shore",
+    "woods"
+   ],
+   "triangles": 1319902,
+   "bytes": 972072,
+   "shape": "5118ad043c8b497ff40da452e14e959cc4e912c4c7be09dc01b1496475fd5c40",
+   "files": {
+    "model-after.glb": "3935d8826d77d57d4ea0604ba2050b36b1ff74a13207d293fe43988f54b6e228",
+    "walk-after.json": "bd5156e0c541e99709ff2a68f76f1558aeac069ff8c8e0c17a94e3c41579e817"
+   }
+  }
+ }
+}
