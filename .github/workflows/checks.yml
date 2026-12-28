@@ -79,3 +79,42 @@ jobs:
         run: node tools/qa/test_geom_check.cjs
       - name: No shape covers more than a hemisphere; cultural zones stay in the Americas
         run: node tools/qa/geom_check.cjs
+
+  main-page:
+    # Opens the page in the runner's own Chrome at phone and computer size (docs/main-page.md).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Nothing overlaps, and every 3D place is one tap away
+        run: |
+          PORT=8080 python3 server.py > /dev/null 2>&1 &
+          for i in $(seq 60); do curl -sf localhost:8080/healthz > /dev/null && break; sleep 1; done
+          node tools/qa/main_page.cjs http://localhost:8080 shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: main-page-pictures, path: shots, if-no-files-found: ignore}
+
+  tmp-look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          PORT=8080 python3 server.py > /dev/null 2>&1 &
+          git worktree add /tmp/old 5620f68940e1f60426ca776e1903cf1efc6a3450 || (git fetch --depth=1 origin 5620f68940e1f60426ca776e1903cf1efc6a3450 && git worktree add /tmp/old FETCH_HEAD)
+          (cd /tmp/old && PORT=8081 python3 server.py > /dev/null 2>&1 &)
+          for i in $(seq 60); do curl -sf localhost:8080/healthz > /dev/null && curl -sf localhost:8081/healthz > /dev/null && break; sleep 1; done
+          OLD=1 node tools/qa/tmp_look.cjs http://localhost:8081 look
+          node tools/qa/tmp_look.cjs http://localhost:8080 look
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: tmp-look, path: look}
