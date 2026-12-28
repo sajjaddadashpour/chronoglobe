@@ -2,6 +2,7 @@
 // Heights are measured (terrain.py). The ditch and bank, the level spots under houses and the river's bed are cut in here.
 import { readFileSync } from 'node:fs';
 import { Geo, random } from '../lib.mjs';
+import { chart } from '../nature.mjs';
 import { bareTree, noise } from './shapes.mjs';
 
 const all = JSON.parse(readFileSync(new URL('./terrain.json', import.meta.url)));
@@ -28,9 +29,24 @@ const curve = P => { const out = []; for (let i = 0; i + 1 < P.length; i++) { co
 export const river = curve(RIVER), WATER = -17.7;
 export const toRiver = (x, y) => { let d = 1e9; for (let i = 1; i < river.length; i++) { const a = river[i - 1], b = river[i], ux = b[0] - a[0], uy = b[1] - a[1], t = clamp(((x - a[0]) * ux + (y - a[1]) * uy) / (ux * ux + uy * uy)); d = Math.min(d, Math.hypot(x - a[0] - ux * t, y - a[1] - uy * t)); } return d; };
 export function avon(S, L) {
-  const g = new Geo(), W = 6.5; g.sheet(river.length - 1, 1, (u, v) => { const i = Math.round(u * (river.length - 1)), a = river[Math.max(0, i - 1)], b = river[Math.min(river.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), o = (v * 2 - 1) * (W + 1.6 * noise(i * .3, v * 9, 1)); return [river[i][0] - (b[1] - a[1]) / l * o, river[i][1] + (b[0] - a[0]) / l * o, WATER]; }); S.mesh('river', 'water').add(g);
+  const g = new Geo(), W = 7.2, m = 2, n = river.length - 1; g.t = []; let along = 0; const run = river.map((p, i) => i ? (along += Math.hypot(p[0] - river[i - 1][0], p[1] - river[i - 1][1])) : 0); for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) g.t.push(run[i], j / m * 2 - 1); g.sheet(n, m, (u, v) => { const i = Math.round(u * (river.length - 1)), a = river[Math.max(0, i - 1)], b = river[Math.min(river.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), o = (v * 2 - 1) * (W + 1.6 * noise(i * .3, v * 9, 1)); return [river[i][0] - (b[1] - a[1]) / l * o, river[i][1] + (b[0] - a[0]) / l * o, WATER]; }); S.mesh('river', 'water').add(g);
 }
 export const bed = (x, y, h) => { const d = toRiver(x, y); if (d > 60) return h; const flat = Math.max(WATER + .35, mix(WATER + .55, h, ease(10, 55, d))); return d < 11 ? mix(WATER - 1.1, WATER + .5, ease(3.5, 9.5, d)) : flat; };
 
 // ---------- winter trees and scrub ----------
 export function trees(S, el, L, list, size = 1) { const rnd = random(91); for (const [x, y, s = 1] of list) { const k = 'tree' + Math.floor(rnd() * 5), n = +k.at(-1); S.put(el, 'bark', k, () => bareTree(11 + n * 7, 8 + n * .8), { x, y, z: L.at(x, y) - .1, rot: rnd() * 6.283, s: s * size * (.75 + .5 * rnd()) }, () => bareTree(11 + n * 7, 8 + n * .8, true), 38); if (Math.hypot(x, y) < 1100) S.nav.posts.push({ c: [x, y, .28], z: L.at(x, y) - 1, h: L.at(x, y) + 4 }); } }
+
+// ---------- how bare, wet, grown and stony the ground is, for the living ground of the viewer (nature.mjs) ----------
+const wobble = (x, y) => .55 * noise(x * .23, y * .23, 3) + .3 * noise(x * .9, y * .9, 5);
+const toLine = (P, x, y) => { let d = 1e9; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], ux = b[0] - a[0], uy = b[1] - a[1], t = clamp(((x - a[0]) * ux + (y - a[1]) * uy) / (ux * ux + uy * uy || 1)); d = Math.min(d, Math.hypot(x - a[0] - ux * t, y - a[1] - uy * t)); } return d; };
+const spot = (d, r, soft) => 1 - ease(r - soft, r + soft, d);
+// spots: [x, y, radius, how bare]; ways: [line, half width, how bare]; blank: [x, y, radius] where nothing grows; stony(x, y): 0 to 1
+export function soil({ box, spots = [], ways = [], blank = [], stony = () => 0, damp = () => .22, high = () => .62 }) {
+  const cell = 12, near = new Map(), key = (i, j) => i * 4096 + j, add = (x0, y0, x1, y1, q) => { for (let i = Math.floor(x0 / cell); i <= Math.floor(x1 / cell); i++) for (let j = Math.floor(y0 / cell); j <= Math.floor(y1 / cell); j++) { const k = key(i + 2000, j + 2000); if (!near.has(k)) near.set(k, []); near.get(k).push(q); } };
+  for (const s of spots) add(s[0] - s[2] * 2 - 2, s[1] - s[2] * 2 - 2, s[0] + s[2] * 2 + 2, s[1] + s[2] * 2 + 2, ['s', s]); for (const s of blank) add(s[0] - s[2] - 1, s[1] - s[2] - 1, s[0] + s[2] + 1, s[1] + s[2] + 1, ['b', s]);
+  for (const [P, w, k] of ways) for (let i = 1; i < P.length; i++) { const A = [P[i - 1], P[i]], o = w * 2 + 2; add(Math.min(A[0][0], A[1][0]) - o, Math.min(A[0][1], A[1][1]) - o, Math.max(A[0][0], A[1][0]) + o, Math.max(A[0][1], A[1][1]) + o, ['w', A, w, k]); }
+  return chart(box, .5, (x, y) => {
+    let bare = 0, grow = high(x, y) * (.86 + .3 * wobble(x + 40, y)), wet = damp(x, y); const w = wobble(x, y);
+    for (const [t, a, b, k] of near.get(key(Math.floor(x / cell) + 2000, Math.floor(y / cell) + 2000)) || []) { if (t === 's') bare = Math.max(bare, a[3] * spot(Math.hypot(x - a[0], y - a[1]) + w * a[2] * .5, a[2], a[2] * .45)); else if (t === 'w') bare = Math.max(bare, k * spot(toLine(a, x, y) + w * b * .7, b, b * .55)); else if (Math.hypot(x - a[0], y - a[1]) < a[2]) grow = 0; }
+    return [bare, wet, grow * (1 - .75 * bare), stony(x, y, w)]; });
+}

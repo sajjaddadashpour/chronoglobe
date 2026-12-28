@@ -5,7 +5,7 @@
  "slug": "stonehenge",
  "name": "Stonehenge",
  "site": "Stonehenge",
- "summary": "Stonehenge, a circle of great stones in the south of England, on the shortest day of the year, about 2500 BCE. Begin in the village where its builders feast on pigs from all over Britain, and end among the finished stones at sunset.",
+ "summary": "Stonehenge, a circle of great stones in the south of England, on the shortest day of the year, about 2500 BCE. Begin among the finished stones at sunset, then meet their builders in the village where they feast on pigs from all over Britain.",
  "reviewed": "2026-12-28",
  "frame": {
   "_doc": "x to true east, y to true north. The village and the stones lie 2.8 km apart and are shown one at a time, each on its own plan.",
@@ -62,7 +62,7 @@
    "to": -2500,
    "year": -2500,
    "date": "about 2500 BCE, midwinter morning",
-   "text": "A valley in the south of England, three kilometres from Stonehenge. The people who are raising the great stones hold a midwinter feast in their village, Durrington Walls. The dates of the village and of the stones overlap, so nobody can say which stones stood on this day.",
+   "text": "A valley in the south of England, three kilometres from Stonehenge. The people who are raising the great stones hold a midwinter feast in their village, Durrington Walls, on the morning of the same day. The dates of the village and of the stones overlap, so nobody can say which stones stood on this day.",
    "start": {
     "at": [
      87.33,
@@ -73,10 +73,6 @@
      -19.28,
      1.15
     ]
-   },
-   "onward": {
-    "to": "complete",
-    "say": "Go on to the stones"
    },
    "sources": [
     "pp-su",
@@ -91,21 +87,39 @@
    "to": -1501,
    "year": -2499,
    "date": "about 2500 BCE, midwinter sunset",
-   "text": "Stonehenge, on Salisbury Plain in the south of England: the finished circle on the evening of the same day. The great stones were set up between about 2620 and 2480 BCE. Later changes, up to about 1500 BCE, are not shown.",
+   "text": "Stonehenge, on Salisbury Plain in the south of England: the finished circle at sunset on the shortest day of the year. The great stones were set up between about 2620 and 2480 BCE. Later changes, up to about 1500 BCE, are not shown.",
    "start": {
     "at": [
-     71.5,
-     64.13
+     -10.6,
+     -39.4
     ],
     "look": [
      0.0,
      0.0,
      3.0
-    ]
+    ],
+    "above": {
+     "from": [
+      -46.0,
+      -100.0,
+      36.0
+     ],
+     "look": [
+      0.0,
+      0.0,
+      1.5
+     ],
+     "r": 150,
+     "secs": 11
+    }
    },
    "sources": [
     "darvill2012"
-   ]
+   ],
+   "onward": {
+    "to": "village",
+    "say": "Meet the builders in their village"
+   }
   },
   {
    "id": "after",
@@ -1919,7 +1933,8 @@
    "56": "fifty six",
    "58": "fifty eight",
    "1901": "nineteen oh one",
-   "DNA": "D N A"
+   "DNA": "D N A",
+   "2620 and 2480 BCE": "twenty six twenty and twenty four eighty B C"
   }
  },
  "voices": [
@@ -2072,7 +2087,7 @@
   ],
   "village": [
    {
-    "title": "Where are we?",
+    "title": "The builders’ village, that morning",
     "at": [
      79.67,
      -66.85
@@ -2092,10 +2107,11 @@
      "road",
      "houses",
      "roadstones",
-     "valley"
+     "valley",
+     "people"
     ],
-    "text": "You are in the south of England, in a valley about a hundred and thirty kilometres west of London. It is midwinter, about 2500 BCE, and the sun has just come up behind you. This road of beaten flint leads from the river to a village of small houses. The people here keep cattle and pigs, and their tools are made of stone and bone. They have no metal, and no writing. Three kilometres away they are raising a great circle of standing stones. Today the whole world knows it as Stonehenge.",
-    "know": "Thousands may have gathered in this village. It was used for a short time, perhaps only ten or twenty years, some time between 2535 and 2475 BCE or soon after.",
+    "text": "Three kilometres from the stones, in a valley by the river. It is the morning of the same day, and the sun has just come up behind you. This road of beaten flint leads from the river to a village of small houses. Its name today is Durrington Walls. The people here keep cattle and pigs, and their tools are made of stone and bone. Thousands may have gathered in this place in the middle of winter, to feast together and to help raise the great circle.",
+    "know": "That this was the builders’ own village is the best explanation, not a proof. It was used for a short time, perhaps only ten or twenty years, some time between 2535 and 2475 BCE or soon after.",
     "shows": [
      {
       "on": "This road of beaten flint",
@@ -2106,33 +2122,14 @@
       ]
      },
      {
-      "on": "Three kilometres away",
+      "on": "Its name today",
       "look": [
-       15.32,
-       -12.86,
-       3.11
+       22.98,
+       -19.28,
+       1.15
       ]
      }
     ]
-   },
-   {
-    "title": "Who are they, and why here?",
-    "at": [
-     67.41,
-     -56.57
-    ],
-    "look": [
-     22.98,
-     -19.28,
-     1.15
-    ],
-    "via": [],
-    "elements": [
-     "people",
-     "houses"
-    ],
-    "text": "Their families have farmed this island for some fifteen hundred years, since their ancestors came over the sea from the continent. Many are guests. They have come from far away to feast together in the middle of winter, and to help raise the stones. Why build such a thing? They left no writing, so nobody can say for certain. But two things are known. Stonehenge was a cemetery, the largest of its time in Britain. And it was built along the line of the sun on the longest and the shortest day. The Druids did not build it. They enter history some two thousand years later.",
-    "know": "Ancient DNA shows that farmers crossed from the continent about six thousand years ago. That this was the builders’ own village is the best explanation, not a proof."
    },
    {
     "title": "Pigs that walked across Britain",
@@ -2146,6 +2143,10 @@
      -0.96
     ],
     "via": [
+     [
+      67.41,
+      -56.57
+     ],
      [
       48.53,
       -35.5
@@ -2417,7 +2418,7 @@
      "timbers",
      "hall"
     ],
-    "text": "Turn round. At midwinter the sun rises in this door and lights the posts one after another. The circle is almost the same size as Stonehenge, but it is made of wood. In 1998 Ramilisonina, an archaeologist from Madagascar, came to see these monuments. In his country, he said, stone is for the ancestors, and wood is for the living. For him it was plain. Here people lived and feasted. Over there they buried their dead. Nobody can prove it. But the graves are at Stonehenge, and the houses are here. Now follow the shortest day to its end.",
+    "text": "Turn round. At midwinter the sun rises in this door and lights the posts one after another. The circle is almost the same size as Stonehenge, but it is made of wood. In 1998 Ramilisonina, an archaeologist from Madagascar, came to see these monuments. In his country, he said, stone is for the ancestors, and wood is for the living. For him it was plain. Here people feasted. Over there they buried their dead. Nobody can prove it. But the graves are there, and the houses are here. This evening they will walk over there together, and wait for the sun to go down between the stones.",
     "know": "That wood meant the living and stone the dead is an idea, and other specialists disagree. The place of houses, feasts and graves is known from digging.",
     "shows": [
      {
@@ -2441,10 +2442,10 @@
   ],
   "complete": [
    {
-    "title": "The end of the shortest day",
+    "title": "Where are we?",
     "at": [
-     65.06,
-     59.36
+     -9.3,
+     -34.8
     ],
     "look": [
      0.0,
@@ -2453,35 +2454,52 @@
     ],
     "via": [
      [
-      69.97,
-      62.84
+      -10.6,
+      -39.4
      ]
     ],
     "elements": [
-     "heel",
      "ring",
+     "great",
      "down"
     ],
-    "text": "This is Stonehenge, on the open grassland of Salisbury Plain, three kilometres from the village. It is the same day, a few minutes before sunset. On your left stands the Heel Stone, more than thirty tonnes, never shaped by anybody. Ahead, the circle stands black against the sun. The whole monument lies on one line. At midsummer the sun rises behind you. At midwinter it sets in front of you. Today people crowd here in June. But the feast in the village was in December, so this evening was probably the great moment.",
-    "know": "The line of the monument is measured. Which of the two days mattered more is a judgement. The pigs, killed in midwinter, speak for this one.",
+    "text": "This is Stonehenge, on a wide plain in the south of England, about a hundred and thirty kilometres west of London. You see it as it may have looked when it was new, about 2500 BCE. It is the shortest day of the year, and the sun is going down behind you. In front of you stand thirty upright stones with a ring of stone laid on top. Inside it rise five doorways, taller still. The people who made this have no metal, and no writing. Their tools are stone, bone, wood and rope.",
+    "know": "The great stones were set up between about 2620 and 2480 BCE. Whether the ring was ever complete is debated, because some stones are missing today.",
     "shows": [
      {
-      "on": "On your left stands",
-      "look": [
-       60.3,
-       48.55,
-       0.65
-      ]
-     },
-     {
-      "on": "Ahead, the circle stands",
+      "on": "In front of you stand",
       "look": [
        0.0,
        0.0,
-       3.0
+       3.4
       ]
      }
     ]
+   },
+   {
+    "title": "Who built it, and why?",
+    "at": [
+     -13.9,
+     -19.8
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.6
+    ],
+    "via": [
+     [
+      -12.4,
+      -27.0
+     ]
+    ],
+    "elements": [
+     "ring",
+     "people",
+     "down"
+    ],
+    "text": "Farmers built it. Their families have worked this island for some fifteen hundred years, since their ancestors came over the sea from the continent. Many who help here are guests from far away. Why build such a thing? They left no writing, so nobody can say for certain. But two things are known. Stonehenge was a cemetery, the largest of its time in Britain. And it was built along the line of the sun on the longest and the shortest day. The Druids did not build it. They enter history some two thousand years later.",
+    "know": "Ancient DNA shows that farmers crossed from the continent about six thousand years ago."
    },
    {
     "title": "A yard full of chips",
@@ -2496,16 +2514,20 @@
     ],
     "via": [
      [
-      46.14,
-      41.47
+      -25.5,
+      -9.0
      ],
      [
-      32.88,
-      29.26
+      -27.0,
+      8.0
      ],
      [
-      20.21,
-      28.78
+      -19.0,
+      27.0
+     ],
+     [
+      -8.0,
+      37.5
      ]
     ],
     "elements": [
@@ -2534,6 +2556,61 @@
     ]
    },
    {
+    "title": "On the line of the sun",
+    "at": [
+     41.6,
+     34.6
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "via": [
+     [
+      20.21,
+      28.78
+     ],
+     [
+      32.88,
+      29.26
+     ]
+    ],
+    "elements": [
+     "heel",
+     "ring",
+     "down"
+    ],
+    "text": "Now you stand on the line that everything here follows. It is a few minutes before sunset. Ahead, the circle stands black against the sun. Behind you, all alone, stands the Heel Stone, more than thirty tonnes, never shaped by anybody. At midsummer the sun rises over there, behind you. At midwinter it sets in front of you. Today people crowd here in June. But the builders held their great feast in December, so this evening was probably the great moment.",
+    "know": "The line of the monument is measured. Which of the two days mattered more is a judgement. The pigs of the feast, killed in midwinter, speak for this one.",
+    "shows": [
+     {
+      "on": "Ahead, the circle stands",
+      "look": [
+       0.0,
+       0.0,
+       3.0
+      ]
+     },
+     {
+      "on": "Behind you, all alone",
+      "look": [
+       60.3,
+       48.55,
+       0.65
+      ]
+     },
+     {
+      "on": "At midwinter it sets",
+      "look": [
+       0.0,
+       0.0,
+       3.0
+      ]
+     }
+    ]
+   },
+   {
     "title": "Carpentry in stone",
     "at": [
      15.15,
@@ -2546,8 +2623,8 @@
     ],
     "via": [
      [
-      19.45,
-      28.14
+      32.88,
+      29.26
      ],
      [
       22.95,
@@ -2637,11 +2714,11 @@
      "altar",
      "trilithons"
     ],
-    "text": "This slab does not look like much. In 2024 its story made news around the world. Tiny crystals inside it are like a fingerprint, and that fingerprint does not fit Wales. It fits the far north-east of Scotland, at least 750 kilometres from here. Six tonnes, through forests and over rivers without a road. Perhaps by sea, along the whole coast. Think of the pigs, the dresser from Orkney, and now this stone. It looks as if the whole island had a share in this circle.",
+    "text": "This slab does not look like much. In 2024 its story made news around the world. Tiny crystals inside it are like a fingerprint, and that fingerprint does not fit Wales. It fits the far north-east of Scotland, at least 750 kilometres from here. Six tonnes, through forests and over rivers without a road. Perhaps by sea, along the whole coast. And the pigs for the feast came from as far away. It looks as if the whole island had a share in this circle.",
     "know": "The origin rests on the age of mineral grains and is strong evidence. The way it travelled, and the year in which it came, are unknown.",
     "shows": [
      {
-      "on": "Think of the pigs",
+      "on": "And the pigs for the feast",
       "look": [
        1.73,
        -7.17,
@@ -2674,7 +2751,7 @@
     "know": "The line to the midwinter sunset is measured. What people did or said at that moment is lost. One of the two stones fell long ago, so nobody sees this view today."
    },
    {
-    "title": "Who were they?",
+    "title": "What became of them?",
     "at": [
      0.45,
      1.95
@@ -2690,7 +2767,7 @@
      "trilithons",
      "people"
     ],
-    "text": "Within a few centuries most of them were gone. Around 2450 BCE new people came from the continent, with metal, and with another kind of pot. Old bones show what happened. The ancestry of the people who built this was replaced by about nine tenths. Was it disease, or war, or simply fewer children? Nobody knows. Even their language is lost, down to the last word. But the newcomers did not pull the stones down. They moved the small ones, they carved axes on the great ones, and they buried their own dead within sight of them. It had become their place too.",
+    "text": "Within a few centuries most of them were gone. Around 2450 BCE new people came from the continent, with metal, and with another kind of pot. Old bones show what happened. The ancestry of the people who built this was replaced by about nine tenths. Was it disease, or war, or simply fewer children? Nobody knows. Even their language is lost, down to the last word. But the newcomers did not pull the stones down. They moved the small ones, they carved axes on the great ones, and they buried their own dead within sight of them. It had become their place too. Now meet the builders themselves, on the morning of this same day.",
     "know": "The change is measured in ancient DNA from many graves. The carvings of axes are centuries younger than our year, so you do not see them here.",
     "shows": [
      {

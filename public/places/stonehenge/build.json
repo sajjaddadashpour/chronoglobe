@@ -1,17 +1,17 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/stonehenge/place.json": "010ee30a70e6ac8efc54c80fe1d9a298a10e9456a356a3a6030d440e52106324",
+  "public/places/stonehenge/place.json": "932d77b0a26c693f7f4a868e850b43c69d42f6e9d77bbd6192a6c7f50c1761fc",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/stonehenge/model.mjs": "567f468e780fc95c0d0af63d2f0df229e700410706982c3dc06527cd10de85a0",
+  "tools/places/stonehenge/model.mjs": "235b6f00695602d951e95c829cee4e2f1451636507f65464a46db05392291082",
   "tools/places/stonehenge/terrain.json": "12d7d8a8a51bdaa9ec044379ed99bf92b9b26999403aa10c1638099680458bf8",
   "public/places/stonehenge/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
-  "tools/places/stonehenge/circle.mjs": "ef9950dbc69165e3786bea25f01fc8cfd388630c8d44777a39fd09145677599d",
-  "tools/places/stonehenge/land.mjs": "0ee530a7d2dd38cd269cd6e854078fdeaf13911cb21a1a9bbfb47bfc44497ca6",
+  "tools/places/stonehenge/circle.mjs": "ea803cd6be821cedb9beea28b2c731c288f0c17128268c74f2ea3ada923a945b",
+  "tools/places/stonehenge/land.mjs": "d8e16e946d5f44820db60531ab1c8abca40df0977910f5350a1faf489e5cb4dc",
   "tools/places/stonehenge/life.mjs": "ee776461345b810a5cbb6d7fde6f1711618cec7f9a6cfa750791b7af01f6e6fe",
-  "tools/places/stonehenge/shapes.mjs": "088fab844e3a954c5e33634ddb9a54a9aa5d73335f8f8859ce959e6a84f837ae",
-  "tools/places/stonehenge/village.mjs": "47065b46f66f3b5ab137087f24fc7754ead44d50783057a43916379087091fd5"
+  "tools/places/stonehenge/shapes.mjs": "3df871a4508d6d4cca389c9aa7e46ecc809f1c382b44126855c5fcbbaac4b87f",
+  "tools/places/stonehenge/village.mjs": "da2b134f55f93a5dda9c4bc73bc34551f9834aa31aea5323e04a738685ff5d26"
  },
  "phases": {
   "before": {
@@ -26,11 +26,12 @@
     "scrub"
    ],
    "triangles": 1711524,
-   "bytes": 963952,
-   "shape": "4ed079e2456fb401246f1a1fd741e16c993201444b9d2fa9d23698779de5239b",
+   "bytes": 965800,
+   "shape": "eaf2a43a41258c1183c4e7e2e4c3c218ec08b37fd2ba5fdd8fd6f1f806dd512f",
    "files": {
-    "model-before.glb": "43f063ad1aa30d583ad47b6d99a4ca03723a4c39676d1ea03bc5760c3dc99834",
-    "walk-before.json": "3a4acdf54cfe4d41977378a34a6a9969c3bb5e598fb159b402935ba02461d041"
+    "model-before.glb": "83ace3a52163818fbb5846702469009f0a7a13402c41508382b38f63d1a81887",
+    "walk-before.json": "3a4acdf54cfe4d41977378a34a6a9969c3bb5e598fb159b402935ba02461d041",
+    "nature-before.bin.gz": "a980fdb5d482e8aee0da04397cb2116a2245b9a68f31e81c576462a96ff6849c"
    }
   },
   "village": {
@@ -56,12 +57,13 @@
     "valley",
     "yards"
    ],
-   "triangles": 4601278,
-   "bytes": 1396588,
-   "shape": "a387607de58027398d0bc5b7b69aee7d1887b5948e7e0c90bbcd903ddbccd101",
+   "triangles": 5190490,
+   "bytes": 1749448,
+   "shape": "af28dc3a6760e03b914cf256c7e26601abd36f12df4e8f587558788f230127e1",
    "files": {
-    "model-village.glb": "485802940ad05fc1e09aa7d7a9a43d699dde68c24d64d55c372ba018589376ce",
-    "walk-village.json": "d09deadb9e3ea5cabdc9c49ff6c314f06d951bf877c9290cd26722d9fb735722"
+    "model-village.glb": "a59fb30f65ef233c7a85c52bda111678be40e4e86e57bc4ca46120affba8ed88",
+    "walk-village.json": "d09deadb9e3ea5cabdc9c49ff6c314f06d951bf877c9290cd26722d9fb735722",
+    "nature-village.bin.gz": "2d0f18dd6996b820572e54825c7aac4992b780594a10b887d294813f8927e3f4"
    }
   },
   "complete": {
@@ -83,12 +85,13 @@
     "trilithons",
     "yard"
    ],
-   "triangles": 2064078,
-   "bytes": 2160856,
-   "shape": "5fa08951f02583ab219b92de1edc1b87c74fd4e6ce38babf254ef4931d14c97b",
+   "triangles": 2072582,
+   "bytes": 2233288,
+   "shape": "6faf1e709b0ad04c0c972da63e64f2d77a3d6c91cdba834a28f631057356a37c",
    "files": {
-    "model-complete.glb": "fbcd7760d3ebde1af442af906f225c81f06ae9630aba1cc7cc415f9fcc5aa329",
-    "walk-complete.json": "80917f4fe9a5ab4fea80f4a6056ee17ac5b9c58754cef8e4e8ccf6ae6f79a0ee"
+    "model-complete.glb": "ac843231396d862d9ddce12097c46cc79bb3de70ca1f218e855501af49d1785c",
+    "walk-complete.json": "80917f4fe9a5ab4fea80f4a6056ee17ac5b9c58754cef8e4e8ccf6ae6f79a0ee",
+    "nature-complete.bin.gz": "3fafbb00cc12085e0c159fe6729c9c2653d928fae6ea42665ea4d57a7346f804"
    }
   },
   "after": {
@@ -107,11 +110,12 @@
     "trilithons"
    ],
    "triangles": 412556,
-   "bytes": 1423488,
-   "shape": "e3cf88c4535443a35491b46aaa88ceeb83a99bca7eabdb7e16feda6493795159",
+   "bytes": 1438444,
+   "shape": "10cfc84c23ebfed434227f082c2a0e176ee71d411e82d8077d217f2906bd138d",
    "files": {
-    "model-after.glb": "d38d0792c5a42c9db2d742dee5f3f9fb16eb2e40286de11ef1846202eff91d0f",
-    "walk-after.json": "6660d06b2b60488e1984f85a414696e92b1544e27d3c1ced3d91289b35a9ce48"
+    "model-after.glb": "71eab62d35b54551317db4f421149e3ccca96042538b2d8b3bc6aa3859d24f39",
+    "walk-after.json": "6660d06b2b60488e1984f85a414696e92b1544e27d3c1ced3d91289b35a9ce48",
+    "nature-after.bin.gz": "1df1754d4c8cbbfe8c01c6189f3d864fcbbade0062b2ffa1d54ca126776ba42d"
    }
   }
  }

@@ -18,7 +18,7 @@ from sculpt import Grid, carve, chain, egg, join, mirror, moved, ridges, write  
 from sculptures import Shape, four  # noqa: E402  (the same way of joining parts; legs of animals)
 
 OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'stonehenge', 'sculptures.glb')
-BRISTLE, DARK, PINK, HORN, RED, CREAM, GREY, TAN, ROAST, CRUST = (96, 74, 56), (38, 31, 27), (150, 108, 92), (150, 138, 116), (118, 72, 46), (196, 172, 136), (120, 108, 94), (128, 96, 66), (112, 58, 28), (56, 32, 20)
+BRISTLE, DARK, PINK, HORN, RED, CREAM, GREY, TAN, SAND, ROAST, CRUST = (96, 74, 56), (38, 31, 27), (150, 108, 92), (150, 138, 116), (118, 72, 46), (196, 172, 136), (120, 108, 94), (120, 88, 58), (176, 146, 106), (112, 58, 28), (56, 32, 20)
 
 
 def pig(tone, k=1.):
@@ -82,16 +82,21 @@ def ox(G):
 
 
 def dog(G):
+    """About 48 cm at the shoulder, wolf-like: deep chest, short strong neck, pricked ears, a full tail carried high."""
     M = mirror(G)
-    trunk = join(egg(G, (.14, 0, .40), (.19, .10, .135)), egg(G, (-.13, 0, .42), (.24, .088, .105)), .06) - .005 * ridges(G.x + G.z * .4, .02)
-    a, b, hoof = four(M, (.20, .34), (-.28, .38), .062, .021)
-    neck = chain(G, [(.26, 0, .47, .080), (.37, 0, .58, .062)], .8, k=.05)
-    skull = chain(G, [(.40, 0, .62, .068), (.48, 0, .605, .045), (.575, 0, .585, .027)], .85, k=.03)
-    ear = egg(moved(M, (.375, .045, .70), pitch=-8, roll=-8), (0, 0, 0), (.012, .022, .040))
-    eye = egg(M, (.452, .036, .628), (.008, .006, .007))
-    nose = egg(G, (.600, 0, .592), (.011, .012, .010))
-    tail = chain(G, [(-.35, 0, .47, .022), (-.46, 0, .54, .024), (-.50, 0, .65, .020), (-.44, 0, .71, .010)])
-    return [(trunk, TAN, .04), (a, TAN, .04), (b, TAN, .05), (hoof, TAN, .01), (neck, TAN, .05), (skull, TAN, .03), (ear, BRISTLE, .008), (eye, DARK, .002), (nose, DARK, .003), (tail, TAN, .01)]
+    trunk = join(join(egg(G, (.13, 0, .355), (.165, .098, .135)), egg(G, (-.10, 0, .375), (.20, .080, .098)), .07), egg(G, (-.24, 0, .375), (.10, .085, .10)), .06)
+    a, b, hoof = four(M, (.15, .30), (-.25, .355), .058, .0205)
+    neck = join(chain(G, [(.20, 0, .40, .100), (.31, 0, .505, .078), (.36, 0, .555, .064)], .92, k=.06), egg(G, (.235, 0, .385), (.065, .075, .11)), .05)
+    skull = join(egg(G, (.385, 0, .578), (.074, .064, .056)), egg(M, (.405, .035, .552), (.045, .030, .034)), .03)
+    muzzle = chain(G, [(.43, 0, .562, .037), (.49, 0, .550, .031), (.548, 0, .541, .024)], .82, k=.02)
+    jaw = chain(G, [(.42, 0, .528, .026), (.52, 0, .514, .015)], .85, k=.015)
+    ear = chain(M, [(.360, .040, .618, .024), (.356, .048, .655, .017), (.354, .052, .690, .005)], .55)
+    inner = egg(M, (.374, .046, .640), (.010, .010, .024))
+    eye = egg(M, (.441, .036, .584), (.009, .007, .007))
+    nose = egg(G, (.569, 0, .550), (.012, .014, .010))
+    tail = chain(G, [(-.32, 0, .42, .026), (-.41, 0, .45, .038), (-.475, 0, .535, .044), (-.455, 0, .63, .038), (-.385, 0, .665, .018)], .9)
+    breast = egg(G, (.255, 0, .345), (.045, .055, .085))
+    return [(trunk, TAN, .04), (a, SAND, .05), (b, TAN, .06), (hoof, SAND, .02), (neck, TAN, .06), (skull, TAN, .03), (muzzle, SAND, .03), (jaw, SAND, .01), (ear, BRISTLE, .008), (inner, SAND, .004), (eye, DARK, .001), (nose, DARK, .003), (tail, TAN, .02), (breast, SAND, .04)]
 
 
 # name: parts, low corner, high corner, voxel, triangles (near, far)

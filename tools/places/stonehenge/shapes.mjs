@@ -28,8 +28,8 @@ export function block(w, t, h, r, step, bend, open = false) {
 export function stone({ w, t, h, seed, rough = .2, taper = .9, thin = .86, deep = .35, step = .13, round = .12, tenon = 0, lean = 0, top = 0 }) {
   const H = h + deep, s = seed * 7.13, g = block(w, t, H, round + .10 * rough, step, (p, n) => {
     const z = p[2] + H / 2, f = z / H, k = 1 - (1 - taper) * f ** 1.6 + .035 * Math.sin(f * 3.1) * (1 - rough), q = 1 - (1 - thin) * f ** 1.5, back = p[1] > 0 ? 1 : .35;
-    const big = noise(p[0] * .8 + s, p[1] * .8, z * .55) * (.055 + .19 * rough) + noise(p[0] * 1.9, p[1] * 1.9 + s, z * 1.4) * (.026 + .08 * rough), fine = noise(p[0] * 5.1 + s, p[1] * 5.1, z * 4.3) * (.009 + .022 * rough);
-    const hollow = -.13 * Math.max(0, noise(p[0] * 2.3 + s, p[1] * 2.3 + 4, z * 1.15) - .38) * (1 + 1.6 * rough) - .035 * Math.max(0, noise(p[0] * 7 + s, p[1] * 7, z * 5) - .35), run = -.016 * Math.max(0, 1 - Math.abs(noise(p[0] * 2.6 + s + .25 * noise(z, s, 1), p[1] * 2.6, z * .16)) * 7) * (1 - .5 * rough); // pits that weather opened, and long furrows left by the dressing
+    const big = noise(p[0] * .8 + s, p[1] * .8, z * .55) * (.075 + .19 * rough) + noise(p[0] * 1.9, p[1] * 1.9 + s, z * 1.4) * (.042 + .08 * rough), fine = noise(p[0] * 5.1 + s, p[1] * 5.1, z * 4.3) * (.016 + .022 * rough);
+    const hollow = -.17 * Math.max(0, noise(p[0] * 2.3 + s, p[1] * 2.3 + 4, z * 1.15) - .38) * (1 + 1.6 * rough) - .035 * Math.max(0, noise(p[0] * 7 + s, p[1] * 7, z * 5) - .35), run = -.026 * Math.max(0, 1 - Math.abs(noise(p[0] * 2.6 + s + .25 * noise(z, s, 1), p[1] * 2.6, z * .16)) * 7) * (1 - .5 * rough); // pits that weather opened, and long furrows left by the dressing
     const d = ((big + fine) * (rough > .5 ? 1 : back) + hollow + run) * smooth(-.2, .5, z);
     const tip = top * smooth(.72, 1, f) * (p[0] / w); // a sloping head
     return [(p[0] + n[0] * d) * k + lean * z, (p[1] + n[1] * d) * q, z - deep + (n[2] * d) * (rough > .5 ? 1.5 : .4) + tip + (rough > .5 ? -.35 * rough * w * Math.abs(p[0] / w) ** 1.7 * smooth(.5, 1, f) * 1.6 : 0)];
@@ -40,7 +40,7 @@ export function stone({ w, t, h, seed, rough = .2, taper = .9, thin = .86, deep 
 // A lintel of the outer ring, bent along the ring of radius R; or straight, for a trilithon (R = 0), wider at the top than at the foot.
 export function lintel({ l, d, h, seed, R = 0, step = .10, flare = 0 }) {
   const s = seed * 3.7; return block(l, d, h, .07, step, (p, n) => {
-    const k = noise(p[0] * .9 + s, p[1], p[2]) * .035 + noise(p[0] * 3.9, p[1] * 3.9 + s, p[2] * 3.9) * .014 - .06 * Math.max(0, noise(p[0] * 2.4, p[1] * 2.4 + s, p[2] * 2.4) - .36), f = 1 + flare * (p[2] / h + .5), x = (p[0] + n[0] * k * .3) * f, y = (p[1] + n[1] * k) * f, z = p[2] + n[2] * k * .6; if (!R) return [x, y, z];
+    const k = noise(p[0] * .9 + s, p[1], p[2]) * .05 + noise(p[0] * 3.9, p[1] * 3.9 + s, p[2] * 3.9) * .022 - .09 * Math.max(0, noise(p[0] * 2.4, p[1] * 2.4 + s, p[2] * 2.4) - .36), f = 1 + flare * (p[2] / h + .5), x = (p[0] + n[0] * k * .3) * f, y = (p[1] + n[1] * k) * f, z = p[2] + n[2] * k * .6; if (!R) return [x, y, z];
     const a = x / R, r = R + y; return [r * Math.sin(a), r * Math.cos(a) - R, z]; }); // y points away from the centre
 }
 // A stone that lies on the ground, half sunk.
@@ -77,8 +77,21 @@ export function house(seed, light = false) {
 // A fence of hazel rods woven round stakes, along a way on the ground. at(x, y): the height of the ground.
 export function fence(g, rods, way, at, h = 1.05) { for (let i = 0; i + 1 < way.length; i++) { const [a, b] = [way[i], way[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / .6)); let p = null; for (let k = 0; k <= n; k++) { const x = a[0] + (b[0] - a[0]) * k / n, y = a[1] + (b[1] - a[1]) * k / n, z = at(x, y), w = .03 * noise(x * 1.3, y * 1.3, 5), q = [x + w * (b[1] - a[1]) / L, y - w * (b[0] - a[0]) / L, z, h * (.95 + .1 * noise(x, y, 3))]; if (p) { const ux = (b[1] - a[1]) / L * .035, uy = -(b[0] - a[0]) / L * .035, f = (A, B, e) => g.quad([A[0] + ux * e, A[1] + uy * e, A[2] - .1], [B[0] + ux * e, B[1] + uy * e, B[2] - .1], [B[0] + ux * e, B[1] + uy * e, B[2] + B[3]], [A[0] + ux * e, A[1] + uy * e, A[2] + A[3]]); f(p, q, 1); f(q, p, -1); g.quad([p[0] + ux, p[1] + uy, p[2] + p[3]], [q[0] + ux, q[1] + uy, q[2] + q[3]], [q[0] - ux, q[1] - uy, q[2] + q[3]], [p[0] - ux, p[1] - uy, p[2] + p[3]]); } if (k % 2 === 0) rods.push([[[q[0], q[1], z - .1], [q[0] + .01, q[1], z + h + .12 + .1 * hash(k, i, 7)]], [.028, .02], 5]); p = q; } } }
 
-// Grooved Ware: a flat-based tub of brown clay with raised cords and scored lines. Heights and patterns are ours, after the family of shapes.
-export const pot = (r, h, seed) => { const q = random(seed), bands = 2 + Math.floor(q() * 3), P = [[0, 0], [r * .70, 0]]; for (let i = 1; i <= 22; i++) { const f = i / 22, w = r * (.70 + .32 * f ** .8), b = f > .45 && f < .95 ? .028 * r / .15 * Math.max(0, Math.cos((f - .45) / .5 * Math.PI * 2 * bands)) ** 6 : 0, c = f < .45 && f > .08 ? -.010 * (i % 3 === 0 ? 1 : 0) : 0; P.push([w + b + c, h * f]); } P.push([r * .97, h * 1.01], [r * .93, h * .98], [r * .88, h * .6], [r * .66, h * .08], [0, h * .07]); return new Geo().lathe(P, 26); };
+// Grooved Ware: a flat-based tub of brown clay, built up by hand, with raised cords and scored lines. Heights and patterns are ours, after the
+// family of shapes. kind: 0 upright cords with ladders of lines between them, 1 raised hoops over chevrons, 2 a net of lozenges, 3 plain and scored, 4 lines in steps.
+export const POTS = 5;
+export const pot = (r, h, kind) => {
+  const s = kind * 5.7, fold = (v, n) => Math.abs(((v * n) % 1 + 1) % 1 - .5) * 2, line = (v, w) => Math.max(0, 1 - v / w) ** .7, tau = 6.28318;
+  const mark = (u, f) => { if (f < .08 || f > .93) return 0; const cut = v => -.028 * v, cord = v => .055 * Math.sqrt(v); // in parts of the radius
+    if (kind === 0) { const c = line(1 - fold(u, 8), .16); return c > 0 ? cord(c) : cut(line(1 - fold(f + (Math.floor(u * 8 + .5) % 2) * .04, 9), .34)); }
+    if (kind === 1) { const c = Math.max(...[.60, .74, .88].map(q => line(Math.abs(f - q), .028))); return c > 0 ? cord(c) : f < .56 ? cut(line(1 - fold(f * 3.2 + fold(u, 9) * .42, 1.6), .26)) : 0; }
+    if (kind === 2) return f > .84 ? cord(line(Math.abs(f - .88), .03)) : cut(Math.max(line(1 - fold(u * 9 + f * 2.6, 1), .16), line(1 - fold(u * 9 - f * 2.6, 1), .16)));
+    if (kind === 3) return f > .62 ? cut(line(1 - fold(f, 12), .30)) : 0;
+    return cut(Math.max(line(1 - fold(f, 8), .26) * (Math.floor(u * 10) % 2), line(1 - fold(u, 5), .05))); };
+  const hand = (a, f) => 1 + .040 * noise(Math.cos(a) * 1.3 + s, Math.sin(a) * 1.3, f * 2.2) + .014 * noise(Math.cos(a) * 4 + s, Math.sin(a) * 4, f * 9), side = f => .70 + .32 * f ** .8;
+  const g = new Geo().sheet(84, 34, (u, v) => { const a = u * tau, f = v, q = r * side(f) * (hand(a, f) + mark(u, f)) - (v === 0 ? .02 * r : 0); return [Math.cos(a) * q, Math.sin(a) * q, h * f * (1 + .012 * noise(Math.cos(a) * 1.5, Math.sin(a) * 1.5, s))]; }, true);
+  g.sheet(84, 9, (u, v) => { const a = u * tau, k = [[1.02, 1], [1.00, 1.022], [.95, 1.025], [.91, 1.0], [.86, .8], [.82, .55], [.76, .3], [.66, .1], [.30, .07], [.0001, .07]][Math.round(v * 9)], q = r * k[0] * hand(a, 1); return [Math.cos(a) * q, Math.sin(a) * q, h * k[1] * (1 + .012 * noise(Math.cos(a) * 1.5, Math.sin(a) * 1.5, s))]; }, true);
+  return g; };
 
 // A leafless tree: a trunk that parts again and again.
 export function bareTree(seed, H = 8, light = false) { const q = random(seed), list = [], grow = (p, d, L, r, n) => { const k = 3, path = [p]; let e = d; for (let i = 1; i <= k; i++) { e = e.map((v, j) => v + (q() - .5) * .34 + (j === 2 ? .05 : 0)); const l = Math.hypot(...e); e = e.map(v => v / l); path.push(path[i - 1].map((v, j) => v + e[j] * L / k)); } const end = path[k]; list.push([path, [r, r * .88, r * .74, r * .60], n > 3 ? 7 : n > 1 ? 4 : 3]); if (n <= (light ? 1 : 0)) return; const m = n > 3 ? 3 : 2 + Math.floor(q() * 1.7); for (let i = 0; i < m; i++) { const a = q() * 6.283 + i * 6.283 / m, t = .45 + .45 * q(), s = [e[1], -e[0], 0], l = Math.hypot(...s) || 1, u = s.map(v => v / l), v = [e[1] * u[2] - e[2] * u[1], e[2] * u[0] - e[0] * u[2], e[0] * u[1] - e[1] * u[0]]; grow(i ? path[2 + (i % 2)] : end, e.map((w, j) => w * Math.cos(t) + (u[j] * Math.cos(a) + v[j] * Math.sin(a)) * Math.sin(t)), L * (.66 + .2 * q()), r * .52, n - 1); } }; grow([0, 0, -.2], [0, 0, 1], H * .30, H * .026, light ? 4 : 5); return bars(list); }

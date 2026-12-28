@@ -1,6 +1,6 @@
 // Stonehenge: ditch and bank, the sarsens, the bluestones, and the ruin of today. Stone numbers are the ones archaeologists use.
 import { Geo, random } from '../lib.mjs';
-import { ease } from './land.mjs';
+import { ease, soil } from './land.mjs';
 import { bars, block, lintel, lying, noise, stone } from './shapes.mjs';
 
 const RAD = Math.PI / 180;
@@ -83,4 +83,12 @@ function yard(S, L) {
   const s = { x: X + 1, y: Y - 1.5, z: L.at(X + 1, Y - 1.5), rot: .5 }; S.mesh(el, 'timber').add(bars([...[-.75, .75].map(y => [[[-3.6, y, .16], [0, y, .15], [2.9, y, .16], [3.7, y, .5]], [.15, .16, .16, .1], 9]), ...[-2.4, -.8, .8, 2.4].map(x => [[[x, -1.0, .36], [x, 1.0, .36]], .09, 7])]), s); S.mesh(el, 'sarsenrough').add(lying({ w: 1.7, t: .9, h: 4.6, seed: 71, rough: .8 }), { ...s, z: s.z + .9 }); wall(S, s.x, s.y, s.rot, 7, 1.9, s.z);
   S.mesh(el, 'rope').add(bars([[Array.from({ length: 60 }, (_, i) => { const a = i * .42, r = .75 - i * .007; return [4.6 + Math.cos(a) * r, -1.8 + Math.sin(a) * r, .04 + .012 * (i % 15)]; }), .03, 6], ...[-1.6, 0, 1.6].map(x => [Array.from({ length: 21 }, (_, i) => { const a = i / 20 * Math.PI; return [x, -1.0 * Math.cos(a), .35 + 1.12 * Math.sin(a) ** .45]; }), .028, 6]), [Array.from({ length: 40 }, (_, i) => [3.6 + i * .16, .75 + .25 * Math.sin(i * .5), .06 + .4 * Math.exp(-i * .5)]), .03, 6]]), s);
 }
-export function henge(S, L, phase) { earthwork(S, L, phase); aubrey(S, L, phase); if (phase === 'before') return void (graves(S, L), single(S, L, phase)); const ruin = phase === 'after'; sarsens(S, L, ruin); bluestones(S, L, ruin); single(S, L, phase); if (!ruin) yard(S, L); }
+// Trodden ground: the way in along the axis, inside the circle, round each stone; the ditch keeps longer, wetter grass.
+function ground(S, phase) {
+  const spots = [], ways = [], done = phase === 'complete', B = phase === 'before';
+  if (B) { for (const [x, y] of HOLES) spots.push([x, y, 1.0, .8]); ways.push([[on(78, 0), on(50, 0), on(41, 6), on(26, 32)], 1.0, .6]); }
+  else { ways.push([[on(150, 2), on(100, 3), on(66, 1.6), on(46, 0), on(17, 0), on(4, 0)], done ? 1.7 : .8, done ? .74 : .3]); for (let n = 1; n <= 30; n++) { const [x, y] = polar(SPOT(n), RING); if (done || NOW.up.includes(n)) spots.push([x, y, done ? 1.5 : 1.3, done ? .8 : .5]); } for (const q of TRI) spots.push([...on(q.a, q.p), 2.4, done ? .85 : .45]); }
+  if (done) { spots.push([...on(0, 0), 5.5, .62], [...YARD, 7.5, .95], [YARD[0] + 5, YARD[1] - 3, 4, .8], [...on(67, -10), 3.2, .95], [...on(46.4, 0), 4.5, .75]); ways.push([[YARD, on(20, -22), on(17, -3)], 1.1, .7]); for (const { az, r } of BLUE) spots.push([...polar(az, r), .8, .6]); }
+  S.nature = soil({ box: [-130, -130, 130, 130], spots, ways, damp: (x, y) => { const r = Math.hypot(x, y); return .20 + (B ? 0 : .22 * Math.max(0, 1 - ((r - 53.2) / 2.4) ** 2) * gap(x, y)); }, high: (x, y) => { const r = Math.hypot(x, y); return B && r > 44.8 && r < 60 && gap(x, y) > .1 ? 0 : (phase === 'after' ? .42 : .60) + .28 * Math.max(0, 1 - ((r - 53.2) / 2.6) ** 2) - .16 * ease(26, 14, r); } });
+}
+export function henge(S, L, phase) { ground(S, phase); earthwork(S, L, phase); aubrey(S, L, phase); if (phase === 'before') return void (graves(S, L), single(S, L, phase)); const ruin = phase === 'after'; sarsens(S, L, ruin); bluestones(S, L, ruin); single(S, L, phase); if (!ruin) yard(S, L); }

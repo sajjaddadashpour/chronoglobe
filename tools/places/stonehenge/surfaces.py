@@ -40,15 +40,16 @@ def bumps(rng, n, r0, r1, deep):
 
 def sarsen(S, rng):  # sarsen dressed with stone hammers, new and pale
     size, r = 2.4, S['rock']
-    pick = bumps(rng, 3400, 13, 30, .0075)
+    pick = bumps(rng, 3000, 14, 34, .0125) + .6 * bumps(rng, 420, 34, 70, .012)
     ridge = noise(rng, 6, 40, .8, .16, 1)  # long shallow grooves up the stone
-    grain = noise(rng, 120, 480, .3)
-    c = r.coat((176, 170, 158), .55, .35)
-    c = paint(c, (196, 190, 180), .28 + .16 * noise(rng, 2, 12, 1))
-    c = paint(c, (178, 146, 112), .34 * step(.7, 2.1, noise(rng, 1, 9, 1.1)))  # iron in the stone
-    c = shade(c, 1 + .05 * grain, 1 + 24 * np.clip(pick + .0024, -.0050, .0030), 1 + .02 * ridge)
-    a, b = slopes(pick + .0005 * ridge + .0030 * noise(rng, 2, 10, 1.2) + .00016 * grain, size)
-    return c, a + .28 * r.sx, b + .28 * r.sy, np.clip(.75 + 60 * (pick - soft(pick, 12)), 0, 1), size
+    grain, pits = noise(rng, 120, 480, .3), step(1.9, 2.6, noise(rng, 24, 150, .8))
+    c = r.coat((172, 165, 152), .95, .5)
+    c = paint(c, (200, 193, 180), np.clip(.30 + .20 * noise(rng, 2, 12, 1), 0, .7))
+    c = paint(c, (166, 122, 82), .55 * step(.6, 2.0, noise(rng, 1, 9, 1.1)))  # iron in the stone
+    c = paint(c, (122, 122, 114), .45 * step(.5, 1.9, warp(noise(rng, 2, 16, 1, .30, 1), 12 * noise(rng, 2, 9), 0 * grain)))  # grey runs where the rain goes down
+    c = shade(c, 1 + .07 * grain, 1 + 26 * np.clip(pick + .004, -.0085, .0045), 1 + .05 * ridge, 1 - .5 * pits)
+    a, b = slopes(pick + .0011 * ridge + .0050 * noise(rng, 2, 10, 1.2) + .00022 * grain - .003 * pits, size)
+    return c, a + .5 * r.sx, b + .5 * r.sy, np.clip(.75 + 45 * (pick - soft(pick, 12)) - .4 * pits, 0, 1), size
 
 
 def chalkfloor(S, rng):  # a floor of puddled chalk: smoothed by hand, trodden, ash rubbed in
@@ -73,8 +74,13 @@ def daub(S, rng):  # daub of crushed chalk, clay and chopped straw, pressed on b
     c = shade(c, 1 + .06 * noise(rng, 2, 14, 1), 1 - .5 * ck)
     c = paint(c, (226, 220, 204), .55 * np.clip(lumps, 0, 1))
     c = paint(c, (206, 178, 116), .5 * np.clip(straw, 0, 1))
+    chop, tint = stems(rng, 520, (22, 70), (1.2, 2.2), .9)
+    chop2, tint2 = stems(rng, 520, (22, 70), (1.2, 2.2), .9)
+    chop, tint = np.maximum(chop, chop2.T), np.where(chop2.T > chop, tint2.T, tint)
+    c = shade(c, 1 - .22 * step(.02, .5, np.roll(chop, 2, 0)))
+    c = paint(c, (214, 184, 118), .75 * step(.05, .4, chop) * (.4 + .6 * tint))
     c = paint(c, (158, 134, 104), np.clip(.14 + .18 * noise(rng, 1, 7, 1), 0, .5))
-    a, b = slopes(.0060 * noise(rng, 1, 6, 1.2) + .0026 * palm + .0016 * lumps + .0006 * straw - .0045 * ck, size)
+    a, b = slopes(.0011 * chop + .0090 * noise(rng, 1, 6, 1.2) + .0040 * palm + .0016 * lumps + .0006 * straw - .0045 * ck, size)
     return c, a + .5 * s.sx, b + .5 * s.sy, np.clip(1 - .6 * ck, 0, 1), size
 
 
@@ -149,42 +155,67 @@ def bark(S, rng):  # oak with its bark on; the ridges run up the trunk
     return shade(c, 1 + .06 * noise(rng, 1, 8, 1)), a + 1.0 * s.sx, b + 1.0 * s.sy, s.h, size
 
 
-def thatch(S, rng):  # bundles of straw, weathered on top, golden beneath
+def stems(rng, n, long, wide, stray=.10):
+    """Single stems laid over one another, along the second axis: height, tone and number of the uppermost at every spot."""
+    h, tone = np.zeros((N, N)), np.zeros((N, N))
+    for i in range(n):
+        w, le, x, y, a = rng.uniform(*wide), rng.uniform(*long), rng.integers(0, N), rng.integers(0, N), rng.normal(0, stray)
+        t = np.arange(int(le))
+        mid = x + a * t + rng.normal(0, 2.5) * np.sin(t / le * np.pi)
+        r = int(w) + 1
+        for o in range(-r, r + 1):
+            across = (np.floor(mid) + o - mid) / w
+            ok = np.abs(across) < 1
+            u, v = (np.floor(mid).astype(int) + o)[ok] % N, (y + t)[ok] % N
+            top = .35 * i / n + .65 * np.sqrt(1 - across[ok] ** 2) * (.6 + .4 * i / n)
+            over = top > h[v, u] * (1 - .55 * i / n)
+            h[v[over], u[over]], tone[v[over], u[over]] = top[over], (i * 7919 % n) / n
+    return h, tone
+
+
+def thatch(S, rng):  # straw, stem by stem, in courses; weathered on top, golden beneath
     size = 1.4
-    lean = 7 * noise(rng, 2, 9, 1.1)
-    st = warp(noise(rng, 24, 330, .30, .035, 1), lean, 0 * lean)
-    fat = warp(noise(rng, 8, 40, .5, .07, 1), lean, 0 * lean)
-    ends = step(1.7, 2.3, noise(rng, 60, 400, .3, .16, 1))
-    c = np.ones((N, N, 3)) * (np.array((170, 146, 98)) / 255.) ** 2.2
-    c = shade(c, np.clip(1 + .30 * st, .35, 2.), np.clip(1 + .13 * fat, .6, 1.5))
-    c = paint(c, (118, 108, 90), np.clip(.42 + .3 * noise(rng, 1, 7, 1), 0, .85))  # grey where rain and smoke reach it
-    c = paint(c, (222, 200, 144), .45 * ends)
-    a, b = slopes(.00022 * st + .0012 * fat + .0002 * ends, size)
-    return c, a, b, np.clip(.62 + .22 * st + .14 * fat, 0, 1), size
+    h, tone = stems(rng, 5200, (120, 330), (2.2, 4.2))
+    c = np.ones((N, N, 3)) * (np.array((176, 150, 100)) / 255.) ** 2.2
+    c = shade(c, .42 + 1.05 * tone ** 1.4, .30 + .95 * h, 1 + .10 * noise(rng, 2, 14, 1))
+    c = paint(c, (112, 104, 90), np.clip(.30 + .22 * noise(rng, 1, 7, 1) + .5 * (tone > .86), 0, .8))  # grey where rain and smoke reach it
+    c = paint(c, (92, 100, 62), .30 * step(1.0, 2.2, noise(rng, 2, 16, 1)))  # a little moss
+    a, b = slopes(.0042 * soft(h, .8), size)
+    return c, a, b, np.clip(.25 + .9 * h, 0, 1), size
 
 
-def flint(S, rng):  # a road of broken flint rammed into chalk
-    size, s = 2.4, S['sand']
-    d1, d2, who = cells(rng.random((900, 2)), (1, 1.25))
-    e = warp(d2 - d1, 5 * noise(rng, 6, 60), 5 * noise(rng, 6, 60))
-    top = step(.0015, .012, e)
-    tone, kind, tx, ty = rng.normal(0, 1, 900)[who], rng.random(900)[who], rng.normal(0, 1, 900)[who], rng.normal(0, 1, 900)[who]
-    c = s.coat((188, 180, 162), .8, .3)
-    stone = np.where(kind[..., None] < .45, (np.array((92, 90, 88)) / 255.) ** 2.2, np.where(kind[..., None] < .8, (np.array((156, 146, 128)) / 255.) ** 2.2, (np.array((214, 208, 194)) / 255.) ** 2.2)) * np.exp(.16 * tone)[..., None]
-    k = (top * step(-1.2, .1, noise(rng, 2, 18, 1) + .5 * tone))[..., None]
-    c = c * (1 - k) + stone * k
-    a, b = slopes(.010 * top + .0025 * noise(rng, 20, 200, .8), size)
-    return shade(c, .72 + .28 * top), a + .5 * s.sx + .16 * tx * k[..., 0], b + .5 * s.sy + .16 * ty * k[..., 0], .5 + .5 * top, size
+def flint(S, rng):  # a road of broken flint rammed into chalk: large pieces, small ones in the gaps, chalk mud between them
+    size, s, r = 2.4, S['sand'], S['rock']
+    c, h, tx, ty, lit = s.coat((166, 156, 136), .9, .5), .0012 * noise(rng, 8, 90, .8), np.zeros((N, N)), np.zeros((N, N)), np.ones((N, N))
+    for n, r0, r1, up in ((5200, .004, .010, .004), (1500, .010, .019, .009), (330, .018, .034, .016)):
+        d1, d2, who = cells(rng.random((n, 2)), (1, 1.2)) if n < 2000 else cells(rng.random((n // 3, 2)), (1, 1.1))
+        m = n if n < 2000 else n // 3
+        big, kind, tone = rng.uniform(r0, r1, m)[who], rng.random(m)[who], rng.normal(0, 1, m)[who]
+        e = np.minimum((d2 - d1) * .75, big - d1 + .0022 * noise(rng, 20, 120, .7))  # broken edges, never quite round
+        k = step(-.0004, .0010, e) * (rng.random(m)[who] < (.80 if n > 2000 else .72 if n > 1000 else .62))
+        dome = np.clip(e / (big * .45), 0, 1)
+        dark, brown, white = [(np.array(q) / 255.) ** 2.2 for q in ((64, 65, 70), (128, 116, 98), (222, 216, 202))]
+        rind = step(.35, .0, dome) * (kind < .5) * .8  # the white rind of a broken nodule
+        col = np.where(kind[..., None] < .50, dark, np.where(kind[..., None] < .78, brown, white)) * (np.exp(.22 * tone) * (1 + .10 * r.lum + .12 * noise(rng, 30, 260, .7)))[..., None]
+        col = col * (1 - rind[..., None]) + white * rind[..., None]
+        kk = k[..., None]
+        c = c * (1 - kk) + col * kk
+        lit = np.where(k > .5, 1, lit * (1 - .5 * step(-.007, .0, e)))  # shade in the gap round it
+        h = h * (1 - k) + k * (up * dome ** .5 + .4 * h)
+        gx, gy = rng.normal(0, .20, m)[who], rng.normal(0, .20, m)[who]
+        tx, ty = tx * (1 - k) + gx * k, ty * (1 - k) + gy * k
+    a, b = slopes(h, size)
+    return shade(c, lit), a + .35 * s.sx + tx, b + .35 * s.sy + ty, np.clip(.25 + h / .016, 0, 1), size
 
 
-def hide(S, rng):  # hide with the hair on
+def hide(S, rng):  # skin under a coat, and hide with the hair on: short hairs lying one over the other
     size = .7
-    lean = 40 * noise(rng, 1, 6, 1.1)
-    hair = warp(noise(rng, 40, 480, .35, 1, .10), lean, .4 * lean)
+    h, tone = stems(rng, 15000, (26, 60), (1.1, 1.9), .28)
+    h, tone = h.T, tone.T  # along the body
     c = np.ones((N, N, 3)) * .42
-    c = shade(c, np.clip(1 + .28 * hair, .3, 2), 1 + .14 * noise(rng, 1, 9, 1))
-    a, b = slopes(.0006 * hair + .002 * noise(rng, 3, 20, 1), size)
-    return c, a, b, np.clip(.6 + .2 * hair, 0, 1), size
+    c = shade(c, .55 + .70 * tone, .50 + .62 * h, 1 + .10 * noise(rng, 1, 9, 1))
+    a, b = slopes(.0011 * h + .0012 * noise(rng, 3, 20, 1), size)
+    return c, a, b, np.clip(.4 + .7 * h, 0, 1), size
 
 
 def bluestone(S, rng):  # spotted dolerite: blue-grey, with pale spots as large as a pea
