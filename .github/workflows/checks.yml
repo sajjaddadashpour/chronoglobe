@@ -101,7 +101,7 @@ jobs:
   tmp-look:
     runs-on: ubuntu-latest
     timeout-minutes: 9
-    strategy: {fail-fast: false, matrix: {what: [new, persepolis, amarna, teotihuacan]}}
+    strategy: {fail-fast: false, matrix: {what: [new]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
