@@ -109,10 +109,14 @@ joints of large blocks of that height, in metres.
 
 ### Banded sandstone, open land and long places (made for Petra)
 
-- `bands: [strength, crust, brightness]` on a material gives it the red, ochre and pale beds of Petra's sandstone, worked out in the
+- `bands: [strength, crust, brightness, chisel]` on a material gives it the red, ochre and pale beds of Petra's sandstone, worked out in the
   shader, so nothing is downloaded. `strength` 1 is living rock, 0 keeps the material's own colour and takes only the grain from the scan.
   `crust` is how much rain has streaked an open cliff dark. `brightness` is the mean brightness of the scan it lies on (plaster .5,
-  limestone and ashlar .4, earth .12).
+  limestone and ashlar .4, earth .12). `chisel`, 0 to 1, draws the slanting strokes of a mason's tool on dressed rock. Living rock gets small salt
+  hollows, cracks and a relief of hard and soft beds by itself, seen from near.
+- `python3 tools/places/floating.py <slug> <phase>` lists parts that touch nothing which leads to the ground. Run it on every new place: look at the
+  largest parts first. Things carved into a cliff need rock that is higher than they are, and a 30 m height grid makes cliffs too low: see `RIDGES` in
+  Petra's `land.mjs`.
 - `open: [r, g, b]` under `view` tints the light of the sky outside the box of the traced light. Warm ground throws warm light back, and
   outside the box nothing else tells the viewer so.
 - `shadow: { at, r, follow: true }` lets the wide shadow picture move along with the visitor. Use it where a place is longer than about 600 m.
@@ -186,7 +190,8 @@ phases and sources from it, so a correction shows in both.
 - `finds` (optional): marks in the scene that open a card. Each has `name`, `at` (x, y, z in plan metres), `face` (the way the
   mark looks, so that it is not seen through its wall), `reach` in metres, `phases`, `text` and `sources`. A museum piece has
   `museum`: what it is, its date, holder, number, credit line, rights, page and picture. Use only pictures the museum gives away
-  free. If the picture does not load, the card links to the museum. A text to read has `kind: "text"` and `lines`, pairs of the
+  free. If the picture does not load, the card links to the museum. A picture of our own, such as a map, is `picture: {file, alt}`,
+  with a file in the place's folder whose name begins with `map`; the guide shows it large. A text to read has `kind: "text"` and `lines`, pairs of the
   original and its translation, with a language code as a third entry when it is not Old Persian (`fa`, `grc`). Give it a `label`
   when it makes a claim that can be doubted.
 - `roads` (optional): a walk that starts from one question about one thing. Each has `id`, `name`, `phase`, and
@@ -289,6 +294,9 @@ The canyon, the Treasury and the city of Aretas IV, about 30 CE, with the tents 
 `terrain.py` makes the land, `land.mjs` the cliffs, `treasury.mjs`, `siq.mjs` and `city.mjs` the buildings, `life.mjs` who stands where.
 
 - The land is a 30 m height grid, so the bed of the canyon is ours, and so is the surface of every cliff. No scan is used.
+- The guide opens with where this is, when, who lived here and why. `map.mjs` draws its map from Natural Earth (public domain); the towns stand at their
+  places, the lines between them are only rough.
+- The sums on the cards: 1 US gallon is 3.785 l, a Roman pound 327 g. 35 million gallons a year for 30,000 people make about 12 l a day each.
 - The Treasury follows the sizes printed in Dalman (1908, out of copyright) and Haddad (2015). Its worn figures are carved anew from the descriptions; the
   Amazons are dressed. Its date is open: we show the common view, Aretas IV, and say so.
 - Whether every building shown was finished by 30 CE is not known. The Great Temple and the temple of Dushara are the least certain.

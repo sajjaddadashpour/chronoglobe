@@ -5,7 +5,7 @@
  "slug": "petra",
  "name": "Petra",
  "site": "Petra",
- "summary": "A city in the desert that lived from water and incense. Walk in through the crack in the mountain, about 30 CE, when Aretas ruled, the king who called himself the friend of his people.",
+ "summary": "The capital of the Nabataeans, an Arab people who lived from water and incense, in the mountains of southern Jordan. Walk in through the crack in the rock, about 30 CE.",
  "reviewed": "2026-12-28",
  "frame": {
   "_doc": "x to true east, y to true north, z up from the court of the Treasury.",
@@ -32,7 +32,7 @@
    "to": -51,
    "year": -312,
    "date": "312 BCE",
-   "text": "No city yet. The Nabataeans live in tents, and a house is forbidden. We found no exact year in which this changed.",
+   "text": "The valley of Petra, in the south of today’s Jordan, before there was a city. The Nabataeans live in tents, and a house is forbidden. We found no exact year in which this changed.",
    "start": {
     "at": [
      -404,
@@ -55,7 +55,7 @@
    "to": 362,
    "year": 30,
    "date": "about 30 CE",
-   "text": "Petra is rich from incense, and Aretas IV has been king for almost forty years. On his coins he is the one who loves his people. Come in with a caravan. Several great buildings cannot be dated to the year, so we show them finished.",
+   "text": "You are in the mountains of southern Jordan. This is the capital of the Nabataeans, an Arab people who grew rich from the incense trade. Aretas IV has been king for almost forty years. On his coins he is the one who loves his people. Come in with a caravan. Several great buildings cannot be dated to the year, so we show them finished.",
    "start": {
     "at": [
      240,
@@ -69,6 +69,7 @@
    },
    "sources": [
     "met-essay",
+    "livius-nabataeans",
     "strabo",
     "brown-phases"
    ]
@@ -80,7 +81,7 @@
    "to": null,
    "year": 2026,
    "date": "today",
-   "text": "An earthquake in 363 broke much of the city. The rock fronts still stand, and so do the walls of one temple.",
+   "text": "Petra lies in southern Jordan. Two thousand years ago it was a rich trading city. An earthquake in 363 broke much of the city. The rock fronts still stand, and so do the walls of one temple.",
    "start": {
     "at": [
      57,
@@ -1449,6 +1450,285 @@
  ],
  "finds": [
   {
+   "id": "map",
+   "kind": "text",
+   "name": "Where Petra is",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    219,
+    94.6,
+    14.2
+   ],
+   "face": [
+    -0.17,
+    -0.99
+   ],
+   "reach": 16,
+   "picture": {
+    "file": "map.webp",
+    "alt": "Map from the Mediterranean to the south of Arabia. A dashed line runs from Shabwa and Marib past Yathrib and Hegra to Petra and on to the harbour of Gaza. Petra lies between the Dead Sea and the Red Sea."
+   },
+   "text": [
+    "Incense is the dried sap of trees that grew in the south of Arabia. Temples all round the Mediterranean burned it. The road to the harbour of Gaza had 65 stops for camels, says Pliny.",
+    "The last long stage ended at Petra. From here the loads went on to Gaza, to Egypt and to Damascus.",
+    "The towns are in their places. The lines between them are ours and only rough."
+   ],
+   "sources": [
+    {
+     "id": "livius-route",
+     "says": "The towns on the road, in their order."
+    },
+    {
+     "id": "pliny",
+     "says": "65 camel stops to Gaza."
+    },
+    {
+     "id": "unesco",
+     "says": "Petra lies between the Red Sea and the Dead Sea, where the roads of Arabia, Egypt and Syria met."
+    },
+    {
+     "id": "naturalearth",
+     "says": "The coasts."
+    }
+   ],
+   "label": "confirmed"
+  },
+  {
+   "id": "water",
+   "kind": "text",
+   "name": "How much water had Petra?",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    203,
+    83.2,
+    10.2
+   ],
+   "face": [
+    0.07,
+    1
+   ],
+   "reach": 11,
+   "lines": [
+    [
+     "Rain in a year",
+     "less than 100 mm",
+     "en"
+    ],
+    [
+     "Channels and pipes",
+     "more than 50 km",
+     "en"
+    ],
+    [
+     "Water brought in each year",
+     "about 130 million litres",
+     "en"
+    ],
+    [
+     "People",
+     "about 30,000",
+     "en"
+    ]
+   ],
+   "text": [
+    "That is about 12 litres a day for each person, by our own sum. It sounds little, but every drop was led here through the rock.",
+    "These are estimates for the city at its height, not a count for the year 30."
+   ],
+   "sources": [
+    {
+     "id": "archaeology2023",
+     "says": "Rain, length of the channels, water in a year and number of people. We changed inches, miles and gallons."
+    }
+   ],
+   "label": "debated"
+  },
+  {
+   "id": "load",
+   "kind": "text",
+   "name": "What one camel carried",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    172,
+    83.6,
+    12.9
+   ],
+   "face": [
+    -0.1,
+    1
+   ],
+   "reach": 14,
+   "lines": [
+    [
+     "One camel to Gaza",
+     "688 denarii in tolls, fodder and shelter",
+     "en"
+    ],
+    [
+     "One pound of the best frankincense",
+     "6 denarii",
+     "en"
+    ]
+   ],
+   "text": [
+    "Pliny complains that all along the road somebody wants money: for water, for fodder, for shelter, for the gates. In the end one camel had cost as much as 115 pounds of the best frankincense, about 37 kg.",
+    "That is why it paid to own a place with water on this road."
+   ],
+   "sources": [
+    {
+     "id": "pliny",
+     "says": "The costs of a camel and the price of frankincense (12.65). He wrote about 45 years after our scene."
+    }
+   ],
+   "label": "debated"
+  },
+  {
+   "id": "cut",
+   "kind": "text",
+   "name": "How do you carve a building?",
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "at": [
+    -13,
+    6.6,
+    5.2
+   ],
+   "face": [
+    0.9,
+    0.42
+   ],
+   "reach": 24,
+   "lines": [
+    [
+     "Where to begin",
+     "at the top, and then down",
+     "en"
+    ],
+    [
+     "Where to stand",
+     "on a narrow ledge left in the rock",
+     "en"
+    ],
+    [
+     "How long",
+     "about three years, by one estimate",
+     "en"
+    ]
+   ],
+   "text": [
+    "The masons needed no wooden scaffold. They stood on the rock they had not yet cut, and took it away under their own feet as they came down.",
+    "The rows of small slots beside the front belong to this work. What exactly they held is still discussed."
+   ],
+   "sources": [
+    {
+     "id": "rababeh",
+     "says": "From the top down, a narrow ledge, no wooden scaffold, and the estimate of three years."
+    },
+    {
+     "id": "haddad2015",
+     "says": "The slots beside the front."
+    }
+   ],
+   "label": "debated"
+  },
+  {
+   "id": "end",
+   "kind": "text",
+   "name": "What became of the Nabataeans?",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -1085,
+    846,
+    -51.6
+   ],
+   "face": [
+    0.75,
+    0.66
+   ],
+   "reach": 20,
+   "lines": [
+    [
+     "9 BCE to 40 CE",
+     "Aretas IV is king",
+     "en"
+    ],
+    [
+     "106 CE",
+     "Rome takes the kingdom",
+     "en"
+    ],
+    [
+     "363 CE",
+     "an earthquake breaks the city",
+     "en"
+    ]
+   ],
+   "text": [
+    "After Rome took Egypt, more and more incense went by ship on the Red Sea, and the road past Petra earned less. In 106 the emperor Trajan made the kingdom a Roman province. There was little resistance.",
+    "The people stayed, and so did their letters: the Arabic script grew out of the way Nabataeans wrote."
+   ],
+   "sources": [
+    {
+     "id": "livius-nabataeans",
+     "says": "The end of the kingdom, the trade by sea, and the letters."
+    },
+    {
+     "id": "wiki-aretas",
+     "says": "The years of Aretas."
+    },
+    {
+     "id": "acor-street",
+     "says": "The earthquake."
+    }
+   ],
+   "label": "confirmed"
+  },
+  {
+   "id": "burckhardt",
+   "kind": "text",
+   "name": "The visitor with a goat",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -3.4,
+    -18.6,
+    3.4
+   ],
+   "face": [
+    0.9,
+    0.42
+   ],
+   "reach": 26,
+   "lines": [
+    [
+     "22 August 1812",
+     "Johann Ludwig Burckhardt walks through the Siq",
+     "en"
+    ]
+   ],
+   "text": [
+    "For centuries nobody in Europe knew where Petra was. The people of the valley knew, and kept strangers out.",
+    "Burckhardt, a Swiss traveller, dressed as an Arab and called himself Sheikh Ibrahim. He said he had promised to sacrifice a goat at the tomb of Haroun, at the far end of the valley. So a guide had to lead him past everything. He dared not stop for long, because they might take him for a magician in search of treasure. In the evening he did sacrifice the goat."
+   ],
+   "sources": [
+    {
+     "id": "cambridge",
+     "says": "The date, the name, the goat and his fear."
+    }
+   ],
+   "label": "confirmed"
+  },
+  {
    "id": "society",
    "kind": "text",
    "name": "Read the carved prayer",
@@ -1524,12 +1804,17 @@
     ]
    ],
    "text": [
-    "Queens stand on the coins of Petra beside the kings, with their own names and titles. Shaqilat was the second queen of Aretas; before her came Huldu."
+    "Queens stand on the coins of Petra beside the kings, with their own names and titles. Shaqilat was the second queen of Aretas; before her came Huldu.",
+    "Aretas is how the Greeks wrote him. In his own letters he is Haretat, close to the Arabic name Harith, which is still in use."
    ],
    "sources": [
     {
      "id": "wildwinds",
      "says": "The legends on coins of Aretas and Shaqilat."
+    },
+    {
+     "id": "wiki-aretas",
+     "says": "The name in Nabataean and in Arabic."
     },
     {
      "id": "strabo",
@@ -1702,6 +1987,8 @@
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
   "respell": {
+   "50 BCE": "fifty B C",
+   "1985": "nineteen eighty five",
    "Siq": "Seek",
    "1997": "nineteen ninety seven",
    "1998": "nineteen ninety eight",
@@ -1818,7 +2105,7 @@
      "camp",
      "land"
     ],
-    "text": "Petra begins without a single house. Diodorus tells of a Nabataean law from this time: plant no corn, plant no fruit tree, drink no wine, build no house. Whoever broke it had to die. The reason was freedom. People who own such things, they said, are easily ruled by the strong. So they kept camels and sheep, and carried frankincense and myrrh towards the sea.",
+    "text": "This is the valley of Petra, in the south of today’s Jordan, about 312 BCE. There is not a single house. The people here are the Nabataeans, Arab herders and traders. Diodorus tells of their law: plant no corn, plant no fruit tree, drink no wine, build no house. Whoever broke it had to die. The reason was freedom. People who own such things, they said, are easily ruled by the strong. So they kept camels and sheep, and carried frankincense and myrrh towards the sea.",
     "know": "He copied an officer who was in this region about 312 BCE. The tents and their place are ours."
    },
    {
@@ -1848,6 +2135,37 @@
   ],
   "complete": [
    {
+    "title": "Where you are",
+    "at": [
+     225,
+     86
+    ],
+    "look": [
+     212,
+     85.6,
+     12.6
+    ],
+    "via": [
+     [
+      240,
+      79
+     ]
+    ],
+    "elements": [
+     "cliffs",
+     "paving",
+     "animals"
+    ],
+    "text": "You are in the mountains of southern Jordan, between the Dead Sea and the Red Sea, about two thousand years ago. This narrow crack in the rock is the road to Petra. It is the capital of the Nabataeans, Arabs who once lived in tents. Why build a city here, in a desert? Look at the map. Camel caravans bring incense from the south of Arabia, and roads go on to Egypt, to Syria, and to the harbour of Gaza. All of them need water and a safe night. Petra has springs, and mountains like a fortress.",
+    "know": "Ancient writers name the towns on the road. The line between them is only rough.",
+    "shows": [
+     {
+      "on": "Look at the map",
+      "find": "map"
+     }
+    ]
+   },
+   {
     "title": "Water in the walls",
     "at": [
      212,
@@ -1858,19 +2176,14 @@
      86.5,
      10.3
     ],
-    "via": [
-     [
-      225,
-      86
-     ]
-    ],
+    "via": [],
     "elements": [
      "channel",
      "pipeline",
      "paving",
      "cliffs"
     ],
-    "text": "You come with the incense caravans, through a crack in the mountain. Look down on your left. This channel carries water into a city in the desert. On your right, a second line runs in closed clay pipes. But water is also the danger here. Floods used to break through this gap. So the Nabataeans closed the side valleys with dams, and led the stream around the mountain. People who once hid their water under the sand now bring it to a whole city.",
+    "text": "Look down on your left. This channel carries water into a city in the desert. On your right, a second line runs in closed clay pipes. But water is also the danger here. Floods used to break through this gap. So the Nabataeans closed the side valleys with dams, and led the stream around the mountain. People who once hid their water under the sand now bring it to a whole city.",
     "know": "Channel, pipes and dams are found. The dams were built between 50 and 25 BCE.",
     "shows": [
      {
@@ -1896,6 +2209,10 @@
        87,
        16
       ]
+     },
+     {
+      "on": "People who once hid",
+      "find": "water"
      }
     ]
    },
@@ -1938,6 +2255,10 @@
        10.9
       ],
       "lens": 1.5
+     },
+     {
+      "on": "On such camels",
+      "find": "load"
      }
     ]
    },
@@ -2035,6 +2356,10 @@
     "text": "Nobody built this. Masons cut it out of the mountain, from the top down, almost forty metres. A wrong blow at the top could never be put back. In the round tower stands a goddess with a horn of plenty, part Isis and part Fortune. Around her, Amazons dance with their axes. Beside the door, the twins Castor and Pollux lead their horses. They look after travellers, and after the dead. Greek columns, an Egyptian crown, an Arab king. This is how a trading people showed that it belonged to the whole world.",
     "know": "Probably the tomb of Aretas, but no text says so, and its date is debated. The worn figures are carved anew by us.",
     "shows": [
+     {
+      "on": "A wrong blow",
+      "find": "cut"
+     },
      {
       "on": "In the round tower",
       "look": [
@@ -2555,7 +2880,13 @@
      "people"
     ],
     "text": "The street ends before the house of Dushara, the great god of Petra. The priest is at the altar, and the smoke smells of the incense that paid for everything you have seen. One more story. When the old king died, the minister Syllaeus wanted the throne for himself. He went to the emperor with lies and bribes. Aretas kept his throne, and ruled for almost fifty years. On his coins he did not call himself a friend of Rome, as others did. He called himself the one who loves his people.",
-    "know": "Dushara is likely, but al-Uzza and Zeus have also been named. The temple may have been finished only in these years."
+    "know": "Dushara is likely, but al-Uzza and Zeus have also been named. The temple may have been finished only in these years.",
+    "shows": [
+     {
+      "on": "He called himself",
+      "find": "end"
+     }
+    ]
    }
   ],
   "after": [
@@ -2584,19 +2915,25 @@
      "treasury",
      "treasury-recess"
     ],
-    "text": "The colours are the same, but the figures have lost their faces. In 2024 archaeologists dug in the ground before the front, and found a tomb below it with twelve people still inside, together with their grave goods. They had lain there for about two thousand years, under the feet of every visitor.",
-    "know": "The walls of that tomb date from the middle of the 1st century BCE to the early 2nd century CE. We show the front in the shape we know, without the damage."
+    "text": "You are in southern Jordan, in our own time. Two thousand years ago this was the capital of the Nabataeans, who grew rich from caravans of incense. This great front was cut from the rock, probably as a tomb for a king. Its figures have lost their faces. In 2024 archaeologists dug before it, and found a tomb below the ground, with twelve people still inside. They had lain there for about two thousand years, under the feet of every visitor.",
+    "know": "That tomb was built between about 50 BCE and the early 2nd century CE. We show the front without its damage.",
+    "shows": [
+     {
+      "on": "They had lain",
+      "find": "burckhardt"
+     }
+    ]
    },
    {
-    "title": "Empty seats",
+    "title": "Homes in the tombs",
     "at": [
-     -434.5,
-     290
+     -251,
+     197
     ],
     "look": [
-     -462,
-     293,
-     -17
+     -292,
+     205,
+     -8
     ],
     "via": [
      [
@@ -2632,6 +2969,10 @@
       108
      ],
      [
+      -178,
+      127
+     ],
+     [
       -203,
       142
      ],
@@ -2640,9 +2981,32 @@
       158
      ],
      [
+      -227,
+      176
+     ],
+     [
       -236,
       194
-     ],
+     ]
+    ],
+    "elements": [
+     "street-of-facades"
+    ],
+    "text": "These tombs were homes too, and not only long ago. The Bedul, a Bedouin people of about a thousand, lived in this valley until our own time. Some had tents of black goat hair. Others lived under the rocks and in empty tombs like these. In 1985 a village was built for them outside the old city, and most of them moved there. It brought schools and doctors nearer. It also took them away from their fields, their herds and the visitors. For us this is a ruin. For them it was home.",
+    "know": "This follows a report by two researchers in Cultural Survival Quarterly."
+   },
+   {
+    "title": "Empty seats",
+    "at": [
+     -434.5,
+     290
+    ],
+    "look": [
+     -462,
+     293,
+     -17
+    ],
+    "via": [
      [
       -279,
       212
@@ -2933,6 +3297,86 @@
    "cite": "Diodorus of Sicily, Library of History 19.94-95, translated by C. H. Oldfather, on Livius.org",
    "url": "https://livius.org/sources/content/diodorus/diodorus-on-the-nabataeans",
    "note": "Diodorus copied an officer who was there in 312 BCE."
+  },
+  {
+   "id": "livius-route",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Jona Lendering, Incense Route, Livius.org",
+   "url": "https://livius.org/articles/place/incense-route"
+  },
+  {
+   "id": "livius-nabataeans",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Jona Lendering, Nabataeans, Livius.org",
+   "url": "https://www.livius.org/articles/people/nabataeans/"
+  },
+  {
+   "id": "unesco",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "UNESCO Silk Roads Programme, Petra",
+   "url": "https://en.unesco.org/silkroad/silk-road-themes/world-heritage-sites/petra"
+  },
+  {
+   "id": "pliny",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Pliny the Elder, Natural History 12.63-65, on Attalus.org",
+   "url": "https://www.attalus.org/pliny/hn12b.html",
+   "note": "Written about 77 CE."
+  },
+  {
+   "id": "archaeology2023",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Ancient Promise of Water, Archaeology Magazine, March/April 2023",
+   "url": "https://archaeology.org/issues/march-april-2023/collection/jordan-petra-monumental-pool/the-ancient-promise-of-water"
+  },
+  {
+   "id": "rababeh",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Shaher Rababeh, How Petra Was Built, 2005, reviewed in Bryn Mawr Classical Review 2007.06.18",
+   "url": "https://bmcr.brynmawr.edu/2007/2007.06.18/",
+   "note": "We read the review, not the book."
+  },
+  {
+   "id": "wiki-aretas",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, Aretas IV Philopatris",
+   "url": "https://en.wikipedia.org/wiki/Aretas_IV"
+  },
+  {
+   "id": "ociana",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "OCIANA, University of Oxford and Ohio State University, Aramaic scripts",
+   "url": "https://ociana.osu.edu/scripts_aramaic"
+  },
+  {
+   "id": "cambridge",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "University of Cambridge, The man who discovered a lost wonder of the world, 2012",
+   "url": "https://www.cam.ac.uk/research/news/the-man-who-discovered-a-lost-wonder-of-the-world"
+  },
+  {
+   "id": "bedul",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Steven Kooring and Deborah Simms, The Bedul Bedouin of Petra, Jordan, Cultural Survival Quarterly 19-4",
+   "url": "https://www.culturalsurvival.org/index%2ephp/node/4034"
+  },
+  {
+   "id": "naturalearth",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Natural Earth, coastlines at 1:50 million",
+   "url": "https://www.naturalearthdata.com",
+   "note": "Public domain. Taken from the package world-atlas."
   },
   {
    "id": "josephus",

@@ -49,7 +49,7 @@ export function canyon(S, ruin) {
 }
 
 // ---------- tombs with stepped tops ----------
-export function tomb(kind, w, h) {
+export function tomb(kind, w, h, high) {
   const g = new Geo(), k = w / 2, d = 4.5, door = 1.05 + w * .05, dh = 2.5 + h * .06;
   const body = carve([[-k, k, 0, d, 0, h]], [[-door / 2, door / 2, -.1, 1.2, .3, dh], [-k * .7, k * .7, 1.1, 4.2, .3, 3.4]]).geo; g.add(body);
   const ring = [[-k, .3], [-k, 0], [k, 0], [k, .3]], cav = [[0, 0], [.03, .1], [.10, .1], [.10, .2], [.05, .25], [.10, .45], [.24, .62], [.45, .72], [.45, .88], [0, .88]];
@@ -57,11 +57,12 @@ export function tomb(kind, w, h) {
   if (kind === 0 || kind === 1) { for (let r = 0; r <= kind; r++) { const z = h - 1.25 - r * 1.75; sweep(g, ring, z - .34, scaled(PROFILE.cornice(.24), .3)); const n = Math.round(w / 1.15), u = w / n; for (let i = 0; i < n; i++) { const c = -k + u * (i + .5); for (const [a, z0, z1] of [[.5, 0, .3], [.36, .3, .6], [.2, .6, .9], [.07, .9, 1.15]]) g.box(c - a * u, c + a * u, -.14, 0, z + z0, z + z1); } } }
   else { sweep(g, ring, h - .9, cav); steps(h - .02, 5, .42, 0, k * .92); if (kind === 3) { sweep(g, ring, h - 2.2, scaled(PROFILE.cornice(.4), .4)); for (const s of [-1, 1]) { g.box(s * (k - .32) - .3, s * (k - .32) + .3, -.16, 0, 0, h - 2.75); g.add(new Geo().box(-.42, .42, -.26, 0, h - 2.75, h - 2.5), { x: s * (k - .32) }); g.box(s * (k - .32) - .36, s * (k - .32) + .36, -.2, 0, h - 2.95, h - 2.75); } } }
   const y = -.02; for (const s of [-1, 1]) g.box(s * (door / 2 + .2) - .17, s * (door / 2 + .2) + .17, y - .12, 0, .3, dh); g.box(-door / 2 - .42, door / 2 + .42, y - .16, 0, dh, dh + .3); sweep(g, [[-door / 2 - .42, 0], [-door / 2 - .42, -.16], [door / 2 + .42, -.16], [door / 2 + .42, 0]], dh + .3, scaled(PROFILE.cornice(.2), .3)); if (kind > 1) { const t = dh + .5, q = door / 2 + .5; g.slab([[-q, t], [q, t], [0, t + .55]], 'x', -.1, 0); const pr = scaled(PROFILE.cornice(.14), .25); rake(g, -q, t, 0, t + .55, -.1, pr); rake(g, 0, t + .55, q, t, -.1, pr); }
-  g.box(-door / 2 - .2, door / 2 + .2, -.55, .02, 0, .3); return g;
+  if (high) { const n = 1, p = i => [.9 * i, -1.5 * i]; for (let i = 0; i < n; i++) { const [a, b] = p(i), [c, e] = p(i + 1); g.quad([-k, c, e], [k, c, e], [k, a, b], [-k, a, b]); g.quad([-k, d, e], [-k, c, e], [-k, a, b], [-k, d, b]); g.quad([k, c, e], [k, d, e], [k, d, b], [k, a, b]); } } // an upper tomb runs out into the rock below it
+  g.box(-door / 2 - .2, door / 2 + .2, high ? -.2 : -.55, .02, 0, .3); return g;
 }
 export function tombs(S) {
   const rnd = random(312), TYPES = [[0, 6.2, 9], [1, 7.4, 11.5], [2, 6.6, 9.5], [3, 8.4, 12.5], [1, 5.6, 8.6], [3, 7.2, 11]], far = (w, h) => () => new Geo().box(-w / 2, w / 2, -.1, 4, 0, h);
-  const row = (name, el, a, b, tiers) => { const L = lines[name], side = name === 'south' ? 1 : -1, s0 = Math.min(at(L, ...a), at(L, ...b)), s1 = Math.max(at(L, ...a), at(L, ...b)); for (let t = 0; t < tiers; t++) { let s = s0 + 3 + t * 2.5 + rnd() * 2; while (s < s1 - 4) { const i = Math.floor(rnd() * 6), [k, w, h] = TYPES[i], z = t ? 10.5 * t + rnd() * 2 : 0; if (s + w > s1) break; if (rnd() < (t ? .78 : .93)) { const p = spot(L, side, s + w / 2, .55); S.put(el, 'tombcut', 'tomb' + i, () => tomb(k, w, h), { x: p.x, y: p.y, z: ground(p.x, p.y) + z - .15, rot: p.rot, s: t ? .82 : 1 }, far(w, h), 230); } s += w + .9 + rnd() * 2.4; } } };
+  const row = (name, el, a, b, tiers) => { const L = lines[name], side = name === 'south' ? 1 : -1, s0 = Math.min(at(L, ...a), at(L, ...b)), s1 = Math.max(at(L, ...a), at(L, ...b)); for (let t = 0; t < tiers; t++) { let s = s0 + 3 + t * 2.5 + rnd() * 2; while (s < s1 - 4) { const i = Math.floor(rnd() * 6), [k, w, h] = TYPES[i], z = t ? 10.5 * t + rnd() * 2 : 0; if (s + w > s1) break; if (rnd() < (t ? .78 : .93)) { const p = spot(L, side, s + w / 2, t ? -.12 : .3); S.put(el, 'tombcut', 'tomb' + i + (t ? 'high' : ''), () => tomb(k, w, h, t > 0), { x: p.x, y: p.y, z: ground(p.x, p.y) + z - .15, rot: p.rot, s: t ? .82 : 1 }, far(w, h), 230); } s += w + .9 + rnd() * 2.4; } } };
   row('south', 'street-of-facades', [-196, 114], [-246, 156], 3); row('south', 'street-of-facades', [-249, 156], [-344, 113], 3); row('south', 'street-of-facades', [-338, 156], [-398, 214], 2); row('north', 'street-of-facades', [-196, 160], [-222, 240], 2); row('north', 'east-cliff-tombs', [-300, 380], [-286, 600], 1);
 }
 

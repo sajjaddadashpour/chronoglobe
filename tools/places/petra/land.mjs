@@ -35,8 +35,12 @@ function tops() {
   if (high) return high; const n = 4, H = land.top.map(r => [...r]); for (let j = 0; j < ys.length; j++) for (let i = 0; i < xs.length; i++) { if (xs[i] < -760 || xs[i] > 470 || ys[j] < -420 || ys[j] > 960) continue; let m = -1e9; for (let b = -n; b <= n; b++) for (let a = -n; a <= n; a++) { const h = land.top[j + b]?.[i + a]; if (h > m && Math.abs(xs[i + a] - xs[i]) < 30 && Math.abs(ys[j + b] - ys[j]) < 30) m = h; } H[j][i] = m; }
   high = H.map((r, j) => r.map((v, i) => { let s = 0, k = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const h = H[j + b]?.[i + a]; if (h !== undefined) { s += h; k++; } } return s / k; })); return high;
 }
+// Where tombs stand in rows above each other, the rock must be higher than the highest row. The measured grid blurs these cliffs away.
+const RIDGES = [['south', [-190, 110], [-350, 118], 43], ['south', [-336, 150], [-402, 218], 33], ['north', [-192, 154], [-222, 246], 33], ['north', [-300, 372], [-286, 608], 21]].map(([name, a, b, h]) => {
+  const L = lines[name], near = ([x, y]) => L.reduce((m, p, i) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(L[m][0] - x, L[m][1] - y) ? i : m, 0), [i, j] = [near(a), near(b)].sort((p, q) => p - q); return { p: L.slice(i, j + 1), h }; });
+function bearing(x, y, dome, v) { for (const { p, h } of RIDGES) { const d = toLine(p, x, y); if (d > 120) continue; let g = 0, k = 1e9; for (const [X, Y] of p) { const l = Math.hypot(X - x, Y - y); if (l < k) { k = l; g = ground(X, Y); } } v = Math.max(v, mix(v, g + h + dome * .35, 1 - ease(48, 120, d))); } return v; }
 export function crown(x, y) { // the mountain top, with the round domes that wind and rain cut from this sandstone
-  const gate = Math.hypot(x - 48, y - 4), t = Math.min(pick(tops(), x, y), 44 + Math.max(0, gate - 42) * 1.1), dome = Math.abs(noise(x / 23, y / 23, 3.3)) * 13 + Math.abs(noise(x / 9, y / 9, 8.1)) * 4.5 - 7, edge = Math.min(...open.map(l => toLine(l, x, y))); return mix(ground(x, y), t + dome, ease(4, 110, edge));
+  const gate = Math.hypot(x - 48, y - 4), t = Math.min(pick(tops(), x, y), 44 + Math.max(0, gate - 42) * 1.1), dome = Math.abs(noise(x / 23, y / 23, 3.3)) * 13 + Math.abs(noise(x / 9, y / 9, 8.1)) * 4.5 - 7, edge = Math.min(...open.map(l => toLine(l, x, y))); return bearing(x, y, dome, mix(ground(x, y), t + dome, ease(4, 110, edge)));
 }
 
 // Walk along a line in even steps: [x, y, along, into the rock x, y].
@@ -61,19 +65,27 @@ export function face(x, y, z, tight) {
 export function cliff(S, el, line, side, { step = 1.3, rows = 34, tight = () => false, cuts = [], hole = null, low = 9 } = {}) {
   const P = pace(line, side, step), n = P.length, T = P.map(([x, y, , nx, ny]) => { const g = ground(x, y); return Math.max(low, Math.min(118, Math.max(crown(x + nx * 9, y + ny * 9), crown(x + nx * 18, y + ny * 18)) - g)); });
   const H = T.map((_, i) => { let s = 0, k = 0; for (let q = -3; q <= 3; q++) { const v = T[clamp(i + q, 0, n - 1)]; s += v; k++; } return s / k; }), g = S.mesh(el, 'cliff'), grid = [];
+  // The way into the rock at each step, turned gradually round the corners. Round a spur these ways meet the other flank: `room` is half the rock
+  // in between, and neither the weathering nor the top goes past it, or the two flanks would cross and stick out of each other.
+  const way = P.map((_, i) => { let a = 0, b = 0; for (let q = -6; q <= 6; q++) { const p = P[clamp(i + q, 0, n - 1)], w = 7 - Math.abs(q); a += p[3] * w; b += p[4] * w; } const l = Math.hypot(a, b) || 1; return [a / l, b / l]; });
+  const thick = P.map(([x, y], i) => { let t = 99; const [u, v] = way[i]; for (let k = Math.max(0, i - 90); k < Math.min(n - 1, i + 90); k++) { if (Math.abs(k - i) < 2) continue; const ax = P[k][0] - x, ay = P[k][1] - y, bx = P[k + 1][0] - P[k][0], by = P[k + 1][1] - P[k][1], D = u * by - v * bx; if (Math.abs(D) < 1e-6) continue; const h = (ax * by - ay * bx) / D, m = (ax * v - ay * u) / D; if (h > .3 && m >= 0 && m <= 1 && h < t) t = h; } return t / 2; });
+  const room = thick.map((_, i) => { let k = 99; for (let q = -3; q <= 3; q++) k = Math.min(k, thick[clamp(i + q, 0, n - 1)] + Math.abs(q) * .9); return Math.max(.4, k); });
   for (let i = 0; i < n; i++) {
-    const [x, y, s, nx, ny] = P[i], z0 = ground(x, y), col = [], near = tight(x, y);
+    const [x, y, s] = P[i], [nx, ny] = way[i], z0 = ground(x, y), col = [], near = tight(x, y);
     for (let j = 0; j <= rows; j++) {
       const z = H[i] * (j / rows) ** 1.45 * (1 + .02 * noise(x / 3, y / 3, j)) - (j ? 0 : 1.2); let o = face(x, y, z0 + z, near); o = mix(o, 3 + o, ease(.86, 1, j / rows)); // the rim is worn round
       for (const c of cuts) { const w = ease(c.from - 1.4, c.from, s) * (1 - ease(c.to, c.to + 1.4, s)) * (1 - ease(c.z, c.z + 1.6, z)); o = mix(o, c.o ?? .1, w); }
+      if (o > 0) o = room[i] * Math.tanh(o / room[i]);
       col.push([x + nx * o, y + ny * o, z0 + z]);
     }
-    for (const q of [6, 12, 21]) { const X = x + nx * q, Y = y + ny * q; col.push([X, Y, mix(z0 + H[i], crown(X, Y), q / 21) + (q < 20 ? .8 : -1.5)]); }
+    const rim = (col.at(-1)[0] - x) * nx + (col.at(-1)[1] - y) * ny; for (const [q0, d] of [[5, .5], [11, .2], [21, -.4], [38, -2.5]]) { const q = Math.min(Math.max(q0, rim + 1.5 + q0 * .4), Math.max(room[i], rim + .1 + q0 * .01)), X = x + nx * q, Y = y + ny * q; col.push([X, Y, mix(z0 + H[i], crown(X, Y), Math.min(1, q / 11)) + (q < q0 ? Math.min(d, 0) - q0 * .01 : d)]); } // the last one runs under the coarse rock behind, so that no sky shows between them
     grid.push(col);
   }
-  const m = rows + 4, k = g.p.length / 3, sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const m = rows + 5, k = g.p.length / 3, sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = sub(grid[Math.min(n - 1, i + 1)][j], grid[Math.max(0, i - 1)][j]), b = sub(grid[i][Math.min(m - 1, j + 1)], grid[i][Math.max(0, j - 1)]), N = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]].map(v => v * -side * -1), l = Math.hypot(...N) || 1; g.vert(...grid[i][j], N[0] / l, N[1] / l, N[2] / l); }
-  for (let i = 0; i + 1 < n; i++) for (let j = 0; j + 1 < m; j++) { if (hole && hole(grid[i][j], grid[i + 1][j + 1], P[i][2])) continue; const a = k + i * m + j, b = a + m, c = b + 1, d = a + 1; side > 0 ? g.i.push(a, b, c, a, c, d) : g.i.push(b, a, d, b, d, c); }
+  for (let i = 0; i + 1 < n; i++) for (let j = 0; j + 1 < m; j++) { if (hole && hole(grid[i][j], grid[i + 1][j + 1], P[i][2])) continue; const a = k + i * m + j, b = a + m, c = b + 1, d = a + 1; // On top the ways do cross. Faces that lie upside down there are left out: the other flank covers them.
+    const out = [-P[i][3] * .35, -P[i][4] * .35, 1], v = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]], shows = (p, q, r) => { const u = sub(q, p), w = sub(r, p); return (u[1] * w[2] - u[2] * w[1]) * out[0] + (u[2] * w[0] - u[0] * w[2]) * out[1] + (u[0] * w[1] - u[1] * w[0]) * out[2] > 0; }, T = side > 0 ? [[0, 1, 2], [0, 2, 3]] : [[1, 0, 3], [1, 3, 2]];
+    for (const t of T) if (j < rows || shows(...t.map(q => v[q]))) g.i.push(...t.map(q => [a, b, c, d][q])); }
   const B = pace(line, side, 3.2); for (let i = 0; i + 1 < B.length; i++) { const [x, y, , nx, ny] = B[i], [X, Y, , mx, my] = B[i + 1], z = ground(x, y); if (hole && hole([x, y, z], [X, Y, z], B[i][2])) continue; (S.nav.bars ||= []).push({ l: [x + nx * .75, y + ny * .75, X + mx * .75, Y + my * .75, .75], z: z - 3, h: z + 30 }); }
   return { P, H, grid };
 }

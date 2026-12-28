@@ -82,8 +82,10 @@ def problems(p):
             out.append(f'find {f["id"]}: no opened source')
         elif 'label' in f and (f['label'] not in labels.KEYS or (f['label'] == 'confirmed' and not any(labels.is_checking_source(src[x['id']]['tier'], 'yes') for x in f['sources']))):
             out.append(f'find {f["id"]}: no label its sources can carry')
-        if not (f.get('lines') or m) or set(f['phases']) - set(phases):
+        if not (f.get('lines') or m or f.get('picture')) or set(f['phases']) - set(phases):
             out.append(f'find {f["id"]}: nothing to show, or an unknown phase')
+        if f.get('picture') and (not os.path.exists(os.path.join(PLACES, p['slug'], f['picture']['file'])) or not f['picture'].get('alt')):
+            out.append(f'find {f["id"]}: its picture is missing, or nobody says what is on it')
         if m and (set(m) - {'number'} != {'what', 'date', 'holder', 'credit', 'rights', 'url', 'image', 'alt'} or not all(m.values()) or not re.search('public domain|CC0', m['rights'])):
             out.append(f'find {f["id"]}: say whose it is, and show only free pictures')
     return out
@@ -153,7 +155,7 @@ class Models(unittest.TestCase):
                 return {f: size(os.path.join(PLACES, d, f)) for f in os.listdir(os.path.join(PLACES, d)) if os.path.isfile(os.path.join(PLACES, d, f))}
             stones = f'{s}/surfaces' if load(s, 'light.json').get('view', {}).get('surfaces') else 'surfaces'  # a place may bring its own
             large, small = {**folder(stones), **folder(s)}, {**folder(f'{stones}/small'), **folder(f'{s}/small')}
-            self.assertEqual(set(small), {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
+            self.assertEqual(set(small), {f for f in large if f.endswith('.webp') and f != 'stones.webp' and not f.startswith('map')}, 'run python3 tools/places/phones.py')
             shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
             small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-', 'crew-'))}
             for ph in load(s)['phases']:

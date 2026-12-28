@@ -109,7 +109,7 @@ in vec2 vS; uniform sampler2DArray tFine; uniform float uFine;
 uniform sampler2D tOwn, tOwnForm, tOwnLight, tOwnPaint;
 #endif
 #ifdef BANDS
-uniform vec4 uBands; // how strong the coloured bands are, how much dark crust the open rock carries, how bright its scan is, and 1 for loose sand
+uniform vec4 uBands; // how strong the coloured bands are, how much dark crust the open rock carries, how bright its scan is, and how deep the marks of the chisel are
 #endif
 #ifdef SWAP
 flat in vec2 vSwap;
@@ -210,11 +210,19 @@ bool twig(vec2 u, float id){
 #endif
 #ifdef BANDS
 // Banded sandstone, as at Petra: iron and manganese stained the beds red, ochre, pale and purple, in waves that cut across the bedding.
-vec3 banded(vec3 p, vec3 n, float far){
-  float px=clamp(far*.0016,.0,1.), big=vnoise(p.xz*.027)*9.+vnoise(vec2(p.x*.09-p.z*.05,p.y*.05))*4.5, y=p.y+big+1.3*vnoise(vec2(p.x+p.z,p.y*.6)*.31)+.42*vnoise(vec2(p.x-p.z,p.y*1.4)*1.1);
-  float a=vnoise(vec2(y*.17,2.7)), b=vnoise(vec2(y*.71,9.1+vnoise(p.xz*.05)*2.)), c=mix(vnoise(vec2(y*3.1,5.3+vnoise(p.xz*.11)*3.)),.5,smoothstep(.25,.8,px)), d=mix(vnoise(vec2(y*11.5,1.9)),.5,smoothstep(.05,.3,px));
-  vec3 k=mix(vec3(.470,.250,.175),vec3(.625,.385,.270),a); k=mix(k,vec3(.680,.480,.315),.60*smoothstep(.56,.80,b)); k=mix(k,vec3(.400,.215,.190),.50*smoothstep(.36,.16,b)); k=mix(k,vec3(.745,.590,.480),.46*smoothstep(.60,.86,c)); k=mix(k,vec3(.350,.180,.145),.32*smoothstep(.40,.16,c)); k*=.90+.20*d;
-  return k; }
+// hard: how far the beds stand out, so that a wall is not flat paint. Whole stretches stay plain, or the rock would look like planed wood.
+float bedY(vec3 p){ float big=vnoise(p.xz*.027)*9.+vnoise(vec2(p.x*.09-p.z*.05,p.y*.05))*4.5; return p.y+big+1.3*vnoise(vec2(p.x+p.z,p.y*.6)*.31)+.42*vnoise(vec2(p.x-p.z,p.y*1.4)*1.1); }
+vec3 banded(vec3 p, vec3 n, float far, out float hard){
+  float px=clamp(far*.0016,.0,1.), y=bedY(p), s=p.x*.83-p.z*.56, set=floor(y*.23+vnoise(p.xz*.04)*1.5), tilt=(hash(vec2(set,3.))-.5)*.9; // each thick bed carries its own slanting layers, as old dunes left them
+  float a=vnoise(vec2(y*.17,2.7)), b=vnoise(vec2(y*.71,9.1+vnoise(p.xz*.05)*2.)), c=mix(vnoise(vec2(y*3.1,5.3+vnoise(p.xz*.11)*3.)),.5,smoothstep(.25,.8,px)), d=mix(vnoise(vec2((y+s*tilt)*13.,1.9+set)),.5,smoothstep(.03,.2,px)), e=mix(vnoise(vec2((y+s*tilt)*34.,7.+set)),.5,smoothstep(.01,.07,px));
+  float show=mix(.22,1.,smoothstep(.34,.66,vnoise(vec2(p.x*.045+p.z*.03,p.y*.07)+4.)*.6+vnoise(vec2(p.z*.10-p.x*.05,p.y*.12)+21.)*.4)), grain=vnoise(vec2(s,p.y)*1.7)*.6+vnoise(vec2(s,p.y)*5.3)*.4;
+  vec3 k=mix(vec3(.470,.250,.175),vec3(.625,.385,.270),a*.7+grain*.3); k=mix(k,vec3(.680,.480,.315),.60*show*smoothstep(.56,.72,b)); k=mix(k,vec3(.400,.215,.190),.50*show*smoothstep(.36,.22,b)); k=mix(k,vec3(.745,.590,.480),.50*show*smoothstep(.62,.72,c)); k=mix(k,vec3(.350,.180,.145),.40*show*smoothstep(.38,.26,c));
+  k*=.86+.17*d+.11*e; hard=.5*b+.3*c+.28*d+.14*e; return k; }
+// Weather and joints: x: hollows that salt and wind ate into the rock, y: cracks.
+vec2 eaten(vec3 p, vec2 q, float far){
+  vec2 w=q+.10*vec2(vnoise(q*3.1),vnoise(q*3.1+31.)); vec2 g=w*vec2(2.6,3.9), i=floor(g), f=fract(g); float deep=0.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 o=vec2(x,y), r=o+.5+.30*(vec2(hash(i+o),hash(i+o+17.))*2.-1.)-f; float size=.62*hash(i+o+5.); size*=size*1.7; deep=max(deep,1.-smoothstep(size*.45,size+.001,length(r))); }
+  float where=smoothstep(.60,.74,vnoise(q*vec2(.13,.33)+vec2(3.,8.))*.6+vnoise(q*vec2(.45,.9)+40.)*.4), pit=where*deep*smoothstep(40.,16.,far);
+  float u=q.x*.13+.35*vnoise(q*vec2(.21,.12)+60.)+.05*vnoise(q*1.7), v=abs(fract(u)-.5), run=smoothstep(.42,.60,vnoise(vec2(floor(u)*7.3,q.y*.09)+12.)), wide=(.0008+.0024*vnoise(q*vec2(.9,.6)+5.))*(1.+far*.02); return vec2(pit,run*(1.-smoothstep(wide*.4,wide*1.6,abs(v-.0)))*smoothstep(50.,18.,far)); }
 #endif
 void main(){
   #ifdef SWAP
@@ -250,7 +258,7 @@ void main(){
           { float w=vnoise(P.xz*.16)*.5+vnoise(P.xz*.43)*.3+vnoise(P.xz*.021)*.4, k=smoothstep(.42,.66,w)*smoothstep(60.,260.,length(g)); d.c=mix(d.c,vec3(.115,.150,.062)*(.55+1.1*vnoise(P.xz*.7)),k*.86); d.h=mix(d.h,.6,k); r=max(r,k*hill); } // oak scrub and pine on the slopes
         #endif
         #ifdef BANDS
-          d.c=banded(P,N,far)*(dot(d.c,vec3(.3,.5,.2))/.36)/uTint;
+          float hd; d.c=banded(P,N,far,hd)*(dot(d.c,vec3(.3,.5,.2))/.36)/uTint;
         #endif
         m.c=mix(m.c,d.c*vec3(.86,.83,.79),r); m.n=mix(m.n,d.n,r); m.h=mix(m.h,d.h,r); }
       #ifdef BANDS
@@ -267,7 +275,11 @@ void main(){
       vec2 st=A.y>.5?P.xz:vec2(P.x+P.z,P.y*.35); float age=vnoise(st*.23)*.5+vnoise(st*.9)*.3+vnoise(st*3.7)*.2; m.c*=.86+.28*age; if(uLayer<.5||(uLayer>1.5&&uLayer<3.5)) m.c=mix(vec3(dot(m.c,vec3(.3,.5,.2)))*vec3(1.04,1.,.93),m.c,.62); } // slow change of tone, so repeats do not show
   #endif
   #if defined(BANDS) && !defined(GROUND)
-    { float l=dot(m.c,vec3(.3,.5,.2))/uBands.z; vec3 k=mix(uTint*.85,banded(vP,N0,far),uBands.x); m.c=k*mix(1.,clamp(l,.45,1.6),.55);
+    { float hd, h1, near=smoothstep(60.,14.,far), wild=smoothstep(.30,.60,uBands.y); vec3 bk=banded(vP,N0,far,hd); vec2 qw=vec2(A.x>A.z?vP.z:vP.x,vP.y);
+      if(far<60.){ float e=.02+far*.0011; banded(vP+vec3(0.,e,0.),N0,far,h1); m.n.y-=clamp((h1-hd)/e*.042,-.5,.5)*mix(.35,1.,wild)*near*(1.-A.y); m.h*=mix(1.,.72+.45*hd,near); }
+      if(wild>.0){ vec2 t=eaten(vP,qw,far); bk*=1.-.42*wild*t.x; bk*=1.-.6*wild*t.y; m.h*=(1.-.5*wild*t.x)*(1.-.7*wild*t.y); if(far<30.&&t.x>.0){ float e=.03; vec2 tx=eaten(vP,qw+vec2(e,0.),far), ty=eaten(vP,qw+vec2(0.,e),far); vec3 sx=A.x>A.z?vec3(0.,0.,1.):vec3(1.,0.,0.); m.n+=(sx*(tx.x-t.x)+vec3(0.,1.,0.)*(ty.x-t.x))/e*.035*wild; } }
+      if(uBands.w>.0&&far<16.){ float cut=(qw.x+qw.y)*.7071*24.+1.6*vnoise(qw*2.3)+.8*vnoise(qw*7.), row=vnoise(qw*vec2(1.1,1.1)+9.), g=pow(abs(sin(cut)),.6)*smoothstep(.25,.6,row)*smoothstep(16.,4.,far)*uBands.w*(1.-A.y); bk*=1.-.13*(1.-g)*smoothstep(.25,.6,row)*smoothstep(16.,4.,far); vec3 sx=A.x>A.z?vec3(0.,0.,1.):vec3(1.,0.,0.); m.n+=(sx+vec3(0.,1.,0.))*cos(cut)*.13*smoothstep(.25,.6,row)*smoothstep(12.,3.,far)*uBands.w*(1.-A.y); } // Nabataean masons dressed a face with slanting strokes of the chisel
+      float l=dot(m.c,vec3(.3,.5,.2))/uBands.z; vec3 k=mix(uTint*.85,bk,uBands.x); m.c=k*mix(1.,clamp(l,.45,1.6),.55);
       if(uBands.y>.01){ vec2 q=vec2(A.x>A.z?vP.z:vP.x,vP.y); float run=fbm3(q*vec2(.42,.022)+3.)*.65+fbm3(q*vec2(1.5,.05)+17.)*.35, open=smoothstep(.0,.35,fbm3(vP.xz*.045+vP.y*.02)-.28); m.c=mix(m.c,vec3(.150,.092,.072)*(.7+.6*l),uBands.y*.72*smoothstep(.50,.66,run)*open*(1.-.7*A.y)); m.c=mix(m.c,m.c*vec3(1.28,1.22,1.15)+.03,uBands.y*smoothstep(.45,.9,N0.y)); } } // rain leaves dark streaks on the walls; tops are bleached
   #endif
   #ifdef CLEAN

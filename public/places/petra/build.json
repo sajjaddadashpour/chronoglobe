@@ -1,20 +1,21 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/petra/place.json": "6b1b615e29921b1f8dea25a4b95c49d0f55d32192fbf3d3815ab0a2b12ab67ad",
+  "public/places/petra/place.json": "3c01a693befb0bc9c955f672352454e1755a771baaffe870be34f480be9cf56f",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/petra/model.mjs": "6d78bce52e2ce78b7e90ba380d587e714130c5b1acb5b53ab57a4a5d45336226",
+  "tools/places/petra/model.mjs": "cdecd01b373eeb762a38d1c890ee7ee370c13e945d36fc370b9c94c8844b601d",
   "tools/places/petra/terrain.json": "c285f8d816efe3295ec60a01484b8e98d15925976ad56e6878465b1070dfe5d2",
   "public/places/petra/reliefs.json": "30da260e1d90e26f523d315d5096bd4eba327f4b45c9853d8129b4eaa6c9c72d",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/petra/city.mjs": "dfafd9c2e390c57e52d7c5bbd36d703fc6e8d8ca7f35e97e46bc767ac132b365",
-  "tools/places/petra/land.mjs": "85bc22bb5d60d8354bf915eb402ffd3cefdc630347320dbca23ffa2ec5106e8d",
+  "tools/places/petra/city.mjs": "1e59108f8321acd7437aea57dc52ec1ab6941366ffbaecd782256b1fe75d4cd0",
+  "tools/places/petra/land.mjs": "af8c0041625c529952ffaaebfc4e2cdb96df5879bdb8ba5611bb51f2e50352d7",
   "tools/places/petra/life.mjs": "52d26619375c46037627eb3adec503bd018eae44edebe3a1662de556571624fe",
   "tools/places/petra/lines.json": "f8ff084084aedbab1e6567e33a5f88515f5dbfc98e276959c87a1e55d7c0196f",
+  "tools/places/petra/map.mjs": "23a635f63fd832510bb4ff329d6e0d2fb4d0e9369946cc8d1de572c76630fc82",
   "tools/places/petra/shapes.mjs": "efa97f034e3bd573cad5b2c0a6b78e59958b6f2fbe64b40f77903a7ff2dde059",
-  "tools/places/petra/siq.mjs": "d1ca643f85c7abe8129d310066da86df7a8c1ca680d67d045700c7922d598d93",
-  "tools/places/petra/treasury.mjs": "4bdef77fceaf7b7be38106f63be4c0b6cd48afd7bd56b3d863c6ac18f8c89c03"
+  "tools/places/petra/siq.mjs": "ed5f0c4aa35feda2f84e4ab36c85489c0144cc722dbd0404e3945ec3d5539fd5",
+  "tools/places/petra/treasury.mjs": "ed6b80e30e2b8bd656987bcc696b8b33cc02b4f4bcb3cb033cdb6803d4dae64f"
  },
  "phases": {
   "before": {
@@ -24,11 +25,11 @@
     "land",
     "people"
    ],
-   "triangles": 635658,
-   "bytes": 1990536,
-   "shape": "6e492113c76b32d7bfc7c69c117135884d2d3d36c8d09ff357699d5ac628a0ec",
+   "triangles": 640348,
+   "bytes": 2004984,
+   "shape": "95881d3d567662b8a2945014c300659618cdc6d8e20398edf04b1bafa9266159",
    "files": {
-    "model-before.glb": "240107bc15b14bafb39048b8b4c46f6020c0361e9a5ae9d5273aec668e8035d4",
+    "model-before.glb": "57dff6b7e990675f7299e6249b5bcad100d8b01eea97ddd0bde140de862e9527",
     "walk-before.json": "95c2543ed34ad5283a6a5d275d4613cbecf8fe788e7a7dff8f7a71a694f72e4c"
    }
   },
@@ -66,11 +67,11 @@
     "trees",
     "winged-lions"
    ],
-   "triangles": 4798194,
-   "bytes": 6416556,
-   "shape": "1e878ba2ce8bc06193efcd5cc734dc48a152241ee734210b9ffcf5b4d0ecfa6d",
+   "triangles": 4811080,
+   "bytes": 6491644,
+   "shape": "18a2281fbc572ad228e0f259cfb0f78f91304eeaf7d932512feccc2c29a72b22",
    "files": {
-    "model-complete.glb": "b01d800fcfbd60ea57eeb0ac3743f3639e250527aea829560c23f1ced6f818b8",
+    "model-complete.glb": "be70ed0f8fa6b7c3f82934f7511a02d9fc92e0afbd8a10369e54e66882988596",
     "walk-complete.json": "f1c1c474c702ead0b2644947ac201673e6ad6b7effaabde108cfcc260659f9ae"
    }
   },
@@ -99,11 +100,11 @@
     "trees",
     "winged-lions"
    ],
-   "triangles": 1480538,
-   "bytes": 4554292,
-   "shape": "7d4dfa079fc18216fa8ca35bf12f7b0f6651c7c23f13ef707afe0e15c9a61671",
+   "triangles": 1485486,
+   "bytes": 4626368,
+   "shape": "23523f0d319b33e56a53a4b3ac4e871b97e7e960bb4291e9fc6aff755b8e4963",
    "files": {
-    "model-after.glb": "d8eceea731ecc93a5725efb5cfcf88d9dc628725398f3f4662795a4ed09f28d3",
+    "model-after.glb": "fdd141a301d7094a49b72daa9e9951540c9bde127f0205489f82adefec42f19f",
     "walk-after.json": "2e62c522f3ec18b9342113d99890b0a09b35e9556ccbff71e37c8c7b46d07d71"
    }
   }

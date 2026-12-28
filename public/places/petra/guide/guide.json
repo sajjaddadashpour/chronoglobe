@@ -3,29 +3,87 @@
   "at": [
    [
     0.0,
-    "The colours are the same, but the figures have lost their faces."
+    "You are in southern Jordan, in our own time."
    ],
    [
-    4.26,
-    "In 2024 archaeologists dug in the ground before the front, and found a tomb below it with twelve people still inside, together with their grave goods."
+    3.33,
+    "Two thousand years ago this was the capital of the Nabataeans, who grew rich from caravans of incense."
    ],
    [
-    14.31,
+    10.3,
+    "This great front was cut from the rock, probably as a tomb for a king."
+   ],
+   [
+    15.02,
+    "Its figures have lost their faces."
+   ],
+   [
+    17.71,
+    "In 2024 archaeologists dug before it, and found a tomb below the ground, with twelve people still inside."
+   ],
+   [
+    25.46,
     "They had lain there for about two thousand years, under the feet of every visitor."
    ],
    [
-    19.84,
-    "The walls of that tomb date from the middle of the 1st century BCE to the early 2nd century CE."
+    30.99,
+    "That tomb was built between about 50 BCE and the early 2nd century CE."
    ],
    [
-    27.18,
-    "We show the front in the shape we know, without the damage."
+    36.6,
+    "We show the front without its damage."
    ]
   ],
-  "seconds": 30.6,
-  "words": "2f8f7fc17313"
+  "seconds": 38.9,
+  "words": "a4fbc761a1be"
  },
  "after-1": {
+  "at": [
+   [
+    0.0,
+    "These tombs were homes too, and not only long ago."
+   ],
+   [
+    3.68,
+    "The Bedul, a Bedouin people of about a thousand, lived in this valley until our own time."
+   ],
+   [
+    9.5,
+    "Some had tents of black goat hair."
+   ],
+   [
+    12.1,
+    "Others lived under the rocks and in empty tombs like these."
+   ],
+   [
+    15.93,
+    "In 1985 a village was built for them outside the old city, and most of them moved there."
+   ],
+   [
+    22.5,
+    "It brought schools and doctors nearer."
+   ],
+   [
+    25.19,
+    "It also took them away from their fields, their herds and the visitors."
+   ],
+   [
+    29.85,
+    "For us this is a ruin."
+   ],
+   [
+    31.99,
+    "For them it was home."
+   ],
+   [
+    34.22,
+    "This follows a report by two researchers in Cultural Survival Quarterly."
+   ]
+  ],
+  "seconds": 38.9,
+  "words": "0fddc63c6dee"
+ },
+ "after-2": {
   "at": [
    [
     0.0,
@@ -36,7 +94,7 @@
     "The stage wall has fallen."
    ],
    [
-    5.32,
+    5.31,
     "Above the seats, open holes in the cliff are the backs of the tombs that the masons cut away."
    ],
    [
@@ -45,9 +103,9 @@
    ]
   ],
   "seconds": 14.3,
-  "words": "04c56a146920"
+  "words": "fbb695e49090"
  },
- "after-2": {
+ "after-3": {
   "at": [
    [
     0.0,
@@ -66,14 +124,14 @@
     "People still lived here for centuries, among the ruins."
    ],
    [
-    15.33,
+    15.34,
     "The street and shops were given up step by step from the 400s to the 600s."
    ]
   ],
   "seconds": 20.6,
-  "words": "4c743dafe0bc"
+  "words": "100787e3fee2"
  },
- "after-3": {
+ "after-4": {
   "at": [
    [
     0.0,
@@ -101,45 +159,53 @@
    ]
   ],
   "seconds": 27.7,
-  "words": "0dd0320f5e6c"
+  "words": "ab57fb4d5481"
  },
  "before-0": {
   "at": [
    [
     0.0,
-    "Petra begins without a single house."
+    "This is the valley of Petra, in the south of today’s Jordan, about 312 BCE."
    ],
    [
-    2.91,
-    "Diodorus tells of a Nabataean law from this time: plant no corn, plant no fruit tree, drink no wine, build no house."
+    5.97,
+    "There is not a single house."
    ],
    [
-    11.12,
+    8.22,
+    "The people here are the Nabataeans, Arab herders and traders."
+   ],
+   [
+    12.76,
+    "Diodorus tells of their law: plant no corn, plant no fruit tree, drink no wine, build no house."
+   ],
+   [
+    19.46,
     "Whoever broke it had to die."
    ],
    [
-    13.36,
+    21.7,
     "The reason was freedom."
    ],
    [
-    15.4,
+    23.73,
     "People who own such things, they said, are easily ruled by the strong."
    ],
    [
-    20.11,
+    28.45,
     "So they kept camels and sheep, and carried frankincense and myrrh towards the sea."
    ],
    [
-    25.62,
+    33.96,
     "He copied an officer who was in this region about 312 BCE."
    ],
    [
-    30.22,
+    38.57,
     "The tents and their place are ours."
    ]
   ],
-  "seconds": 32.4,
-  "words": "1358028b5b58"
+  "seconds": 40.7,
+  "words": "69fd6918ae2f"
  },
  "before-1": {
   "at": [
@@ -152,11 +218,11 @@
     "They had cut water tanks under the ground, with a small mouth and a wide belly, lined with plaster and filled by the rain."
    ],
    [
-    12.76,
+    12.75,
     "They closed the mouth level with the earth and left a mark that only they could read."
    ],
    [
-    17.78,
+    17.77,
     "Hold on to that thought."
    ],
    [
@@ -169,537 +235,97 @@
    ]
   ],
   "seconds": 28.4,
-  "words": "9337354f9f78"
+  "words": "428e3333a9ce"
  },
  "complete-0": {
   "at": [
    [
     0.0,
-    "You come with the incense caravans, through a crack in the mountain."
+    "You are in the mountains of southern Jordan, between the Dead Sea and the Red Sea, about two thousand years ago."
    ],
    [
-    4.19,
-    "Look down on your left."
+    6.96,
+    "This narrow crack in the rock is the road to Petra."
    ],
    [
-    6.16,
-    "This channel carries water into a city in the desert."
+    10.49,
+    "It is the capital of the Nabataeans, Arabs who once lived in tents."
    ],
    [
-    9.86,
-    "On your right, a second line runs in closed clay pipes."
+    15.26,
+    "Why build a city here, in a desert?"
    ],
    [
-    13.68,
-    "But water is also the danger here."
+    18.44,
+    "Look at the map."
    ],
    [
-    16.45,
-    "Floods used to break through this gap."
+    20.05,
+    "Camel caravans bring incense from the south of Arabia, and roads go on to Egypt, to Syria, and to the harbour of Gaza."
    ],
    [
-    19.01,
-    "So the Nabataeans closed the side valleys with dams, and led the stream around the mountain."
+    27.98,
+    "All of them need water and a safe night."
    ],
    [
-    24.9,
-    "People who once hid their water under the sand now bring it to a whole city."
+    30.89,
+    "Petra has springs, and mountains like a fortress."
    ],
    [
-    30.32,
-    "Channel, pipes and dams are found."
+    34.9,
+    "Ancient writers name the towns on the road."
    ],
    [
-    32.99,
-    "The dams were built between 50 and 25 BCE."
+    38.08,
+    "The line between them is only rough."
    ]
   ],
-  "seconds": 36.4,
-  "words": "eeb25f54d2c1"
+  "seconds": 40.3,
+  "words": "40d17a0fe0f4"
  },
  "complete-1": {
   "at": [
    [
     0.0,
-    "Two groups of men lead their camels along the wall, just as real ones pass behind you."
+    "Look down on your left."
    ],
    [
-    5.62,
-    "They are a little larger than life."
+    1.97,
+    "This channel carries water into a city in the desert."
    ],
    [
-    8.11,
-    "Diggers found them in 1997 under packed earth, and only the lower parts were left."
+    5.68,
+    "On your right, a second line runs in closed clay pipes."
    ],
    [
-    14.42,
-    "Look at the feet: sandals, tied with straps."
+    9.49,
+    "But water is also the danger here."
    ],
    [
-    17.81,
-    "On such camels came frankincense and myrrh from the south of Arabia."
+    12.25,
+    "Floods used to break through this gap."
    ],
    [
-    22.51,
-    "Temples all over the ancient world burned them."
+    14.81,
+    "So the Nabataeans closed the side valleys with dams, and led the stream around the mountain."
    ],
    [
-    25.81,
-    "Petra stood in the middle of that road, and it grew rich."
+    20.7,
+    "People who once hid their water under the sand now bring it to a whole city."
    ],
    [
-    30.1,
-    "What is left are legs, feet and parts of the camels."
+    26.13,
+    "Channel, pipes and dams are found."
    ],
    [
-    34.1,
-    "The upper halves are ours."
+    28.79,
+    "The dams were built between 50 and 25 BCE."
    ]
   ],
-  "seconds": 35.8,
-  "words": "6574e1e91920"
+  "seconds": 32.2,
+  "words": "72963f75646f"
  },
  "complete-10": {
-  "at": [
-   [
-    0.0,
-    "Six-sided white slabs, and columns on both sides."
-   ],
-   [
-    3.7,
-    "Look up at their tops."
-   ],
-   [
-    5.71,
-    "Where other cities carved curls, Petra carved the heads of Indian elephants."
-   ],
-   [
-    10.83,
-    "The high front behind them is painted plaster over plain stone: red and yellow below, white above."
-   ],
-   [
-    17.3,
-    "Its diggers called it a temple."
-   ],
-   [
-    19.59,
-    "Later, a small theatre was built inside it."
-   ],
-   [
-    22.8,
-    "Was it a place of gods, or the hall where the king met his people?"
-   ],
-   [
-    27.26,
-    "Strabo says that he had to give the people an account of his rule."
-   ],
-   [
-    31.57,
-    "It may have been in a place like this."
-   ],
-   [
-    34.59,
-    "Pieces of the elephant heads are found."
-   ],
-   [
-    37.52,
-    "What this building was for is debated."
-   ]
-  ],
-  "seconds": 39.7,
-  "words": "424258df689b"
- },
- "complete-11": {
-  "at": [
-   [
-    0.0,
-    "An old map called this place a market."
-   ],
-   [
-    3.02,
-    "In 1998 the archaeologist Leigh-Ann Bedal dug here, and found a swimming pool almost as long as an Olympic one."
-   ],
-   [
-    10.59,
-    "It was more than two metres deep, with a painted pavilion on an island in the middle."
-   ],
-   [
-    15.85,
-    "In a desert this was the loudest thing a king could say: I have water to play with."
-   ],
-   [
-    21.14,
-    "Below it lay a garden with shade and channels."
-   ],
-   [
-    24.28,
-    "In the time of the tents, planting a tree here cost a man his life."
-   ],
-   [
-    29.4,
-    "The pool and the island are found."
-   ],
-   [
-    31.94,
-    "The plants are our guess."
-   ]
-  ],
-  "seconds": 33.5,
-  "words": "16e32def7b9d"
- },
- "complete-12": {
-  "at": [
-   [
-    0.0,
-    "The street ends before the house of Dushara, the great god of Petra."
-   ],
-   [
-    4.77,
-    "The priest is at the altar, and the smoke smells of the incense that paid for everything you have seen."
-   ],
-   [
-    11.27,
-    "One more story."
-   ],
-   [
-    12.98,
-    "When the old king died, the minister Syllaeus wanted the throne for himself."
-   ],
-   [
-    17.97,
-    "He went to the emperor with lies and bribes."
-   ],
-   [
-    21.05,
-    "Aretas kept his throne, and ruled for almost fifty years."
-   ],
-   [
-    25.16,
-    "On his coins he did not call himself a friend of Rome, as others did."
-   ],
-   [
-    30.11,
-    "He called himself the one who loves his people."
-   ],
-   [
-    33.73,
-    "Dushara is likely, but al-Uzza and Zeus have also been named."
-   ],
-   [
-    37.99,
-    "The temple may have been finished only in these years."
-   ]
-  ],
-  "seconds": 41.0,
-  "words": "ed4e03985ef4"
- },
- "complete-2": {
-  "at": [
-   [
-    0.0,
-    "An old man stops to pray."
-   ],
-   [
-    2.31,
-    "In the niche there is no statue, only a plain upright stone."
-   ],
-   [
-    6.49,
-    "For the Nabataeans a block like this could be a god."
-   ],
-   [
-    10.08,
-    "Strabo heard that they honoured the sun above all."
-   ],
-   [
-    13.37,
-    "They built an altar on the roof of the house, poured out wine there, and burned frankincense every day."
-   ],
-   [
-    19.72,
-    "You are still inside the canyon, but this is already holy ground."
-   ],
-   [
-    24.55,
-    "The niches are real."
-   ],
-   [
-    26.56,
-    "That these were places for prayer on the way is what most scholars think."
-   ],
-   [
-    31.0,
-    "The man is ours."
-   ]
-  ],
-  "seconds": 32.4,
-  "words": "c4ca12b05ce5"
- },
- "complete-3": {
-  "at": [
-   [
-    0.0,
-    "Stop here for a moment."
-   ],
-   [
-    2.04,
-    "After more than a kilometre in the shade, the rock opens by the width of a door."
-   ],
-   [
-    7.12,
-    "Whoever planned this knew what a traveller would feel."
-   ],
-   [
-    10.51,
-    "A merchant from Arabia, dusty after weeks on the road, saw this and understood it at once: a rich king lives here."
-   ],
-   [
-    18.52,
-    "The Siq is about 1.2 km long."
-   ],
-   [
-    22.0,
-    "We show its last part."
-   ]
-  ],
-  "seconds": 23.5,
-  "words": "6abb8ea0305f"
- },
- "complete-4": {
-  "at": [
-   [
-    0.0,
-    "Nobody built this."
-   ],
-   [
-    1.86,
-    "Masons cut it out of the mountain, from the top down, almost forty metres."
-   ],
-   [
-    6.91,
-    "A wrong blow at the top could never be put back."
-   ],
-   [
-    10.25,
-    "In the round tower stands a goddess with a horn of plenty, part Isis and part Fortune."
-   ],
-   [
-    16.24,
-    "Around her, Amazons dance with their axes."
-   ],
-   [
-    19.67,
-    "Beside the door, the twins Castor and Pollux lead their horses."
-   ],
-   [
-    23.85,
-    "They look after travellers, and after the dead."
-   ],
-   [
-    26.99,
-    "Greek columns, an Egyptian crown, an Arab king."
-   ],
-   [
-    31.03,
-    "This is how a trading people showed that it belonged to the whole world."
-   ],
-   [
-    36.26,
-    "Probably the tomb of Aretas, but no text says so, and its date is debated."
-   ],
-   [
-    41.83,
-    "The worn figures are carved anew by us."
-   ]
-  ],
-  "seconds": 44.2,
-  "words": "6710444a22c8"
- },
- "complete-5": {
-  "at": [
-   [
-    0.0,
-    "Behind the great front there are only bare rooms."
-   ],
-   [
-    3.28,
-    "Listen to the king’s own words, from his coins: Aretas, who loves his people."
-   ],
-   [
-    8.55,
-    "His daughter married Herod Antipas, a ruler in Galilee."
-   ],
-   [
-    12.65,
-    "One day she heard that he wanted another wife."
-   ],
-   [
-    16.06,
-    "She said nothing."
-   ],
-   [
-    17.74,
-    "She only asked to visit a fortress near the border."
-   ],
-   [
-    21.23,
-    "There her father’s officers were waiting, and passed her from one to the next, all the way home."
-   ],
-   [
-    27.3,
-    "Aretas went to war and won."
-   ],
-   [
-    29.66,
-    "Rome sent legions against him."
-   ],
-   [
-    32.11,
-    "His diviners promised that this army would never enter Petra."
-   ],
-   [
-    36.4,
-    "Then the emperor died, and the legions turned back."
-   ],
-   [
-    40.1,
-    "Josephus tells this story."
-   ],
-   [
-    42.41,
-    "The war came about 36 CE, a few years after the scene you are walking in."
-   ]
-  ],
-  "seconds": 47.2,
-  "words": "3f361d5fd725"
- },
- "complete-6": {
-  "at": [
-   [
-    0.0,
-    "These letters are Nabataean."
-   ],
-   [
-    2.43,
-    "You read them from right to left, and later they grew into the Arabic script."
-   ],
-   [
-    7.31,
-    "Remember Ubaydu, they say, and his friends, the dining society of the god Obodat."
-   ],
-   [
-    13.17,
-    "Such groups met in halls cut into the rock."
-   ],
-   [
-    16.31,
-    "Strabo knew their dinners: thirteen people at a table, two girls who sing, and no more than eleven cups of wine."
-   ],
-   [
-    23.34,
-    "The king gave dinners too."
-   ],
-   [
-    25.52,
-    "He had so few slaves that he often served his guests himself."
-   ],
-   [
-    30.31,
-    "The real text is on the plateau behind the Monastery, high above the city."
-   ],
-   [
-    35.58,
-    "Our copy is here so that you can read it."
-   ]
-  ],
-  "seconds": 38.0,
-  "words": "3cdf5fbba521"
- },
- "complete-7": {
-  "at": [
-   [
-    0.0,
-    "A mason is still at work on these fronts."
-   ],
-   [
-    2.99,
-    "Look at the steps along the top edge."
-   ],
-   [
-    5.66,
-    "They come from the east, from Assyria and Persia."
-   ],
-   [
-    9.3,
-    "Many families cut a tomb here, and some rooms were homes or places to dine."
-   ],
-   [
-    14.78,
-    "So the living and the dead shared the same cliff."
-   ],
-   [
-    18.12,
-    "Strabo was told that Nabataeans thought no more of a dead body than of dung, and buried even kings beside dung heaps."
-   ],
-   [
-    25.95,
-    "Looking at this street, you may doubt it."
-   ],
-   [
-    29.1,
-    "Our tomb fronts follow the real types."
-   ],
-   [
-    31.85,
-    "Their number and places are not a survey."
-   ]
-  ],
-  "seconds": 34.3,
-  "words": "73447a9fc40b"
- },
- "complete-8": {
-  "at": [
-   [
-    0.0,
-    "Several thousand people found a seat on this hillside."
-   ],
-   [
-    3.61,
-    "To make room, the masons cut straight through older tombs."
-   ],
-   [
-    7.4,
-    "Nobody laid a stone for these rows."
-   ],
-   [
-    10.19,
-    "They are the mountain itself."
-   ],
-   [
-    12.4,
-    "A theatre is a Greek idea, and Aretas wanted one."
-   ],
-   [
-    16.46,
-    "His people had lived in tents only a few lifetimes before."
-   ],
-   [
-    21.08,
-    "It has about 45 rows."
-   ],
-   [
-    23.56,
-    "Sources count from 4,000 to 6,000 seats."
-   ],
-   [
-    27.42,
-    "The stage wall is our reconstruction."
-   ]
-  ],
-  "seconds": 29.8,
-  "words": "259fbd088820"
- },
- "complete-9": {
   "at": [
    [
     0.0,
@@ -738,15 +364,497 @@
     "Later he was beheaded in Rome."
    ],
    [
-    37.07,
+    37.09,
     "The shops on the south side are found."
    ],
    [
-    39.73,
+    39.75,
     "The goods, the awnings and the north side are ours."
    ]
   ],
   "seconds": 42.7,
-  "words": "dba6bb04832b"
+  "words": "7426d9008985"
+ },
+ "complete-11": {
+  "at": [
+   [
+    0.0,
+    "Six-sided white slabs, and columns on both sides."
+   ],
+   [
+    3.7,
+    "Look up at their tops."
+   ],
+   [
+    5.71,
+    "Where other cities carved curls, Petra carved the heads of Indian elephants."
+   ],
+   [
+    10.84,
+    "The high front behind them is painted plaster over plain stone: red and yellow below, white above."
+   ],
+   [
+    17.31,
+    "Its diggers called it a temple."
+   ],
+   [
+    19.59,
+    "Later, a small theatre was built inside it."
+   ],
+   [
+    22.81,
+    "Was it a place of gods, or the hall where the king met his people?"
+   ],
+   [
+    27.27,
+    "Strabo says that he had to give the people an account of his rule."
+   ],
+   [
+    31.58,
+    "It may have been in a place like this."
+   ],
+   [
+    34.6,
+    "Pieces of the elephant heads are found."
+   ],
+   [
+    37.53,
+    "What this building was for is debated."
+   ]
+  ],
+  "seconds": 39.8,
+  "words": "d7f85c013ac3"
+ },
+ "complete-12": {
+  "at": [
+   [
+    0.0,
+    "An old map called this place a market."
+   ],
+   [
+    3.02,
+    "In 1998 the archaeologist Leigh-Ann Bedal dug here, and found a swimming pool almost as long as an Olympic one."
+   ],
+   [
+    10.59,
+    "It was more than two metres deep, with a painted pavilion on an island in the middle."
+   ],
+   [
+    15.85,
+    "In a desert this was the loudest thing a king could say: I have water to play with."
+   ],
+   [
+    21.14,
+    "Below it lay a garden with shade and channels."
+   ],
+   [
+    24.27,
+    "In the time of the tents, planting a tree here cost a man his life."
+   ],
+   [
+    29.4,
+    "The pool and the island are found."
+   ],
+   [
+    31.93,
+    "The plants are our guess."
+   ]
+  ],
+  "seconds": 33.5,
+  "words": "c2cd272cd97e"
+ },
+ "complete-13": {
+  "at": [
+   [
+    0.0,
+    "The street ends before the house of Dushara, the great god of Petra."
+   ],
+   [
+    4.77,
+    "The priest is at the altar, and the smoke smells of the incense that paid for everything you have seen."
+   ],
+   [
+    11.27,
+    "One more story."
+   ],
+   [
+    12.98,
+    "When the old king died, the minister Syllaeus wanted the throne for himself."
+   ],
+   [
+    17.96,
+    "He went to the emperor with lies and bribes."
+   ],
+   [
+    21.04,
+    "Aretas kept his throne, and ruled for almost fifty years."
+   ],
+   [
+    25.15,
+    "On his coins he did not call himself a friend of Rome, as others did."
+   ],
+   [
+    30.11,
+    "He called himself the one who loves his people."
+   ],
+   [
+    33.72,
+    "Dushara is likely, but al-Uzza and Zeus have also been named."
+   ],
+   [
+    37.99,
+    "The temple may have been finished only in these years."
+   ]
+  ],
+  "seconds": 41.0,
+  "words": "03447dd320d7"
+ },
+ "complete-2": {
+  "at": [
+   [
+    0.0,
+    "Two groups of men lead their camels along the wall, just as real ones pass behind you."
+   ],
+   [
+    5.62,
+    "They are a little larger than life."
+   ],
+   [
+    8.11,
+    "Diggers found them in 1997 under packed earth, and only the lower parts were left."
+   ],
+   [
+    14.42,
+    "Look at the feet: sandals, tied with straps."
+   ],
+   [
+    17.81,
+    "On such camels came frankincense and myrrh from the south of Arabia."
+   ],
+   [
+    22.51,
+    "Temples all over the ancient world burned them."
+   ],
+   [
+    25.81,
+    "Petra stood in the middle of that road, and it grew rich."
+   ],
+   [
+    30.1,
+    "What is left are legs, feet and parts of the camels."
+   ],
+   [
+    34.09,
+    "The upper halves are ours."
+   ]
+  ],
+  "seconds": 35.8,
+  "words": "b39ecbb70ca1"
+ },
+ "complete-3": {
+  "at": [
+   [
+    0.0,
+    "An old man stops to pray."
+   ],
+   [
+    2.31,
+    "In the niche there is no statue, only a plain upright stone."
+   ],
+   [
+    6.48,
+    "For the Nabataeans a block like this could be a god."
+   ],
+   [
+    10.08,
+    "Strabo heard that they honoured the sun above all."
+   ],
+   [
+    13.37,
+    "They built an altar on the roof of the house, poured out wine there, and burned frankincense every day."
+   ],
+   [
+    19.71,
+    "You are still inside the canyon, but this is already holy ground."
+   ],
+   [
+    24.54,
+    "The niches are real."
+   ],
+   [
+    26.55,
+    "That these were places for prayer on the way is what most scholars think."
+   ],
+   [
+    30.99,
+    "The man is ours."
+   ]
+  ],
+  "seconds": 32.4,
+  "words": "f69f5e39d27f"
+ },
+ "complete-4": {
+  "at": [
+   [
+    0.0,
+    "Stop here for a moment."
+   ],
+   [
+    2.04,
+    "After more than a kilometre in the shade, the rock opens by the width of a door."
+   ],
+   [
+    7.12,
+    "Whoever planned this knew what a traveller would feel."
+   ],
+   [
+    10.51,
+    "A merchant from Arabia, dusty after weeks on the road, saw this and understood it at once: a rich king lives here."
+   ],
+   [
+    18.52,
+    "The Siq is about 1.2 km long."
+   ],
+   [
+    22.0,
+    "We show its last part."
+   ]
+  ],
+  "seconds": 23.5,
+  "words": "3c3891ba253c"
+ },
+ "complete-5": {
+  "at": [
+   [
+    0.0,
+    "Nobody built this."
+   ],
+   [
+    1.86,
+    "Masons cut it out of the mountain, from the top down, almost forty metres."
+   ],
+   [
+    6.91,
+    "A wrong blow at the top could never be put back."
+   ],
+   [
+    10.24,
+    "In the round tower stands a goddess with a horn of plenty, part Isis and part Fortune."
+   ],
+   [
+    16.24,
+    "Around her, Amazons dance with their axes."
+   ],
+   [
+    19.67,
+    "Beside the door, the twins Castor and Pollux lead their horses."
+   ],
+   [
+    23.85,
+    "They look after travellers, and after the dead."
+   ],
+   [
+    26.99,
+    "Greek columns, an Egyptian crown, an Arab king."
+   ],
+   [
+    31.02,
+    "This is how a trading people showed that it belonged to the whole world."
+   ],
+   [
+    36.25,
+    "Probably the tomb of Aretas, but no text says so, and its date is debated."
+   ],
+   [
+    41.81,
+    "The worn figures are carved anew by us."
+   ]
+  ],
+  "seconds": 44.1,
+  "words": "c6daaf07069f"
+ },
+ "complete-6": {
+  "at": [
+   [
+    0.0,
+    "Behind the great front there are only bare rooms."
+   ],
+   [
+    3.28,
+    "Listen to the king’s own words, from his coins: Aretas, who loves his people."
+   ],
+   [
+    8.55,
+    "His daughter married Herod Antipas, a ruler in Galilee."
+   ],
+   [
+    12.65,
+    "One day she heard that he wanted another wife."
+   ],
+   [
+    16.05,
+    "She said nothing."
+   ],
+   [
+    17.74,
+    "She only asked to visit a fortress near the border."
+   ],
+   [
+    21.22,
+    "There her father’s officers were waiting, and passed her from one to the next, all the way home."
+   ],
+   [
+    27.3,
+    "Aretas went to war and won."
+   ],
+   [
+    29.64,
+    "Rome sent legions against him."
+   ],
+   [
+    32.09,
+    "His diviners promised that this army would never enter Petra."
+   ],
+   [
+    36.39,
+    "Then the emperor died, and the legions turned back."
+   ],
+   [
+    40.09,
+    "Josephus tells this story."
+   ],
+   [
+    42.39,
+    "The war came about 36 CE, a few years after the scene you are walking in."
+   ]
+  ],
+  "seconds": 47.2,
+  "words": "f64e3594013e"
+ },
+ "complete-7": {
+  "at": [
+   [
+    0.0,
+    "These letters are Nabataean."
+   ],
+   [
+    2.43,
+    "You read them from right to left, and later they grew into the Arabic script."
+   ],
+   [
+    7.31,
+    "Remember Ubaydu, they say, and his friends, the dining society of the god Obodat."
+   ],
+   [
+    13.18,
+    "Such groups met in halls cut into the rock."
+   ],
+   [
+    16.32,
+    "Strabo knew their dinners: thirteen people at a table, two girls who sing, and no more than eleven cups of wine."
+   ],
+   [
+    23.35,
+    "The king gave dinners too."
+   ],
+   [
+    25.53,
+    "He had so few slaves that he often served his guests himself."
+   ],
+   [
+    30.32,
+    "The real text is on the plateau behind the Monastery, high above the city."
+   ],
+   [
+    35.59,
+    "Our copy is here so that you can read it."
+   ]
+  ],
+  "seconds": 38.0,
+  "words": "8673537557be"
+ },
+ "complete-8": {
+  "at": [
+   [
+    0.0,
+    "A mason is still at work on these fronts."
+   ],
+   [
+    2.99,
+    "Look at the steps along the top edge."
+   ],
+   [
+    5.66,
+    "They come from the east, from Assyria and Persia."
+   ],
+   [
+    9.29,
+    "Many families cut a tomb here, and some rooms were homes or places to dine."
+   ],
+   [
+    14.77,
+    "So the living and the dead shared the same cliff."
+   ],
+   [
+    18.11,
+    "Strabo was told that Nabataeans thought no more of a dead body than of dung, and buried even kings beside dung heaps."
+   ],
+   [
+    25.94,
+    "Looking at this street, you may doubt it."
+   ],
+   [
+    29.09,
+    "Our tomb fronts follow the real types."
+   ],
+   [
+    31.84,
+    "Their number and places are not a survey."
+   ]
+  ],
+  "seconds": 34.3,
+  "words": "1861e96d6a5c"
+ },
+ "complete-9": {
+  "at": [
+   [
+    0.0,
+    "Several thousand people found a seat on this hillside."
+   ],
+   [
+    3.61,
+    "To make room, the masons cut straight through older tombs."
+   ],
+   [
+    7.41,
+    "Nobody laid a stone for these rows."
+   ],
+   [
+    10.19,
+    "They are the mountain itself."
+   ],
+   [
+    12.39,
+    "A theatre is a Greek idea, and Aretas wanted one."
+   ],
+   [
+    16.44,
+    "His people had lived in tents only a few lifetimes before."
+   ],
+   [
+    21.06,
+    "It has about 45 rows."
+   ],
+   [
+    23.54,
+    "Sources count from 4,000 to 6,000 seats."
+   ],
+   [
+    27.41,
+    "The stage wall is our reconstruction."
+   ]
+  ],
+  "seconds": 29.8,
+  "words": "6a53b18e5676"
  }
 }
