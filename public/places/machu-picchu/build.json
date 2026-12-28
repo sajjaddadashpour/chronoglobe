@@ -1,0 +1,117 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/machu-picchu/place.json": "dfc64df04fe876fd84e46b16fb2fd0daabb6a1c4af5535f441263f3918535b34",
+  "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/machu-picchu/model.mjs": "f4a22c12105ddfad4157f3f49acd8169692e8f9c31017fd3aa2610e30b18831d",
+  "tools/places/machu-picchu/terrain.json": "cda572f9a2160f487023b683cefaacfa03491c7cef6a4a89b9a24b9c5767928a",
+  "public/places/machu-picchu/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/machu-picchu/houses.mjs": "7e1a3463966effa82319192673f0838dc561ea2f718b5a6eda791c9604f969bf",
+  "tools/places/machu-picchu/land.mjs": "1683524d2574d88b2b5a779f8506ce491c214962fb6587f4f37bff45a5227e9e",
+  "tools/places/machu-picchu/life.mjs": "d9172e2e060b92219b1821718e617b5c581fea426f241bc77b8b78286ec884b9",
+  "tools/places/machu-picchu/masonry.mjs": "2f627a27576312fbac196f04bbe360a383d8778840af2446170c3d0aa1ad783f",
+  "tools/places/machu-picchu/plan.json": "359f503bc4b4ec1a51b6cf8fee317c3b79c8e72aca8949bb9de182994e4883d7",
+  "tools/places/machu-picchu/plants.mjs": "8711b809f53d37de7af52e77dd2b99a1bf1325b82a143de9925acf6852550736",
+  "tools/places/machu-picchu/rooms.mjs": "c7227dbd8a609dc9c5368ef751a3228cb735666df0210f7823ec1e395f2c3da3",
+  "tools/places/machu-picchu/temples.mjs": "52361d0e880eed9204e49173280f49f85cf0feda65aaeb9cd9024ac5f252322c"
+ },
+ "phases": {
+  "before": {
+   "elements": [
+    "forest",
+    "mountains",
+    "quarry",
+    "shrubs"
+   ],
+   "triangles": 4954742,
+   "bytes": 1980372,
+   "shape": "ccbdcdf735a9789104e5e70069bd1137579c3b00f2a5a1037bdd7e660fd109b5",
+   "files": {
+    "model-before.glb": "289f6891619917af4d00f0158be018eb791d1e67b8e8658c1991b320e81ea6f7",
+    "walk-before.json": "3a047611e804acfe98a014ecb36b52e55aa23ddf3bd80912040de0f3fa47d34f"
+   }
+  },
+  "complete": {
+   "elements": [
+    "animals",
+    "cave",
+    "chamber",
+    "condor",
+    "craft",
+    "doors",
+    "fields",
+    "forest",
+    "fountains",
+    "gate",
+    "household",
+    "intihuatana",
+    "lower",
+    "mountains",
+    "north",
+    "people",
+    "priest",
+    "princess",
+    "principal",
+    "quarry",
+    "royal",
+    "sacredrock",
+    "shrubs",
+    "stores",
+    "terraces",
+    "tower",
+    "upper",
+    "watch",
+    "wayronas",
+    "ways",
+    "windows"
+   ],
+   "triangles": 6481479,
+   "bytes": 7529608,
+   "shape": "8eb277bab84e09c31c940da5545248b0d0542da986b4ad0f308fa35b7d84ab5b",
+   "files": {
+    "model-complete.glb": "c83b1a1ee79e63d23774445d9f4b65c559071eb56a0c7bf08c45c602e4881553",
+    "walk-complete.json": "b95e7df9dd7f4091a04bda2625a287abe07a2c5a142b47348a34b0a94a81e24c"
+   }
+  },
+  "after": {
+   "elements": [
+    "cave",
+    "chamber",
+    "condor",
+    "craft",
+    "doors",
+    "forest",
+    "fountains",
+    "gate",
+    "intihuatana",
+    "lower",
+    "mountains",
+    "north",
+    "priest",
+    "princess",
+    "principal",
+    "quarry",
+    "royal",
+    "sacredrock",
+    "shrubs",
+    "stores",
+    "terraces",
+    "tower",
+    "upper",
+    "watch",
+    "wayronas",
+    "ways",
+    "windows"
+   ],
+   "triangles": 5591431,
+   "bytes": 5805280,
+   "shape": "db10e16d0430e6ab7ca6eaf075b9418e086005891d78b6fb55993da9a8850dcc",
+   "files": {
+    "model-after.glb": "d0bbabadafcec49566a099d2a6a1c55fc7ae6fe895422f5612c459c83a9cd675",
+    "walk-after.json": "0cb39d90f3ac0eb0445b8c437e2879982e195c4e7c32db7e3b5d8f9d866bb78c"
+   }
+  }
+ }
+}

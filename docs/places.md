@@ -271,3 +271,26 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 - The house was dug again in 2024-26. We could not open those reports; they may correct the plan.
 - The music (`music.py`) is invented. The three Egyptian words (`words.py`) follow cuneiform spellings found at Amarna. Neither
   clip, nor the guide, has been listened to by a person yet.
+
+## New in the shared viewer with Machu Picchu
+
+This branch carries the shared viewer as it stands in the Petra and Stonehenge proposals (pull requests 71 and 73), joined, plus the following. All of it is optional: a place that does not ask for it looks as before.
+
+- `forest` under `view.ground`, `[x, y, clear radius, height where the trees stop]`: cloud forest on far slopes, with crowns shaded towards the sun and bare, streaked cliffs where the land is steep.
+- `S.nav.mask` in a model, `{ x0, y0, step, rows }`: where no tufts of grass grow (one bit a point, four to a letter), for places with many houses and ways on grass.
+- `llama`, `llama-load` and `llama-brown` can walk in a `troupes` group.
+- Terraced land: `terrain.py` keeps the lines where the ground may jump, and `land.mjs` puts a leaning stone face on each. Where two such lines meet, a sheet of earth lies below, or the sky would show through.
+
+## Machu Picchu: sources and what still needs checking
+
+A morning in June, about 1450 (15 guided stops), and the ruin of today (4 stops).
+
+- Plan: footprints of the buildings, ways and walls from Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Heights: Copernicus DEM GLO-30. The 30 m grid is too coarse for terraces, so `terrain.py` works out their steps from the mapped lines; single heights are therefore ours.
+- Everything is modelled by us. There is no photograph and no scan in the model, and none was traced. The four museum pieces are public domain pictures of The Met. We found no rule in Peruvian law, or in the ministry's published lists of permits and fees, that covers a model of our own (28 December 2026, not legal advice).
+- Measures of the fine buildings: Bingham 1913. Water, terraces and drains: the papers of the Wrights and later engineers. People: Salazar and others 2023, Burger and others 2021. All sources, with what each supports, are in `public/places/machu-picchu/place.json`.
+- Guesses: roofs and their heights, which house was used for what, crops on each terrace, clothes, colours, where people and animals stand, the block on its rollers, the jars and offerings, and the roof of the tower, which stands on posts here so that light comes in.
+- Debated, and said so in the guide: the season of the king's visits, the two basins, the Intihuatana, the Sacred Rock as a likeness, the condor, the tower and the sun, the original name of the town.
+- The mother and her daughter are real people from one grave; that they lived in this house is our invention, and the guide says so.
+- Simplified: the sixteen fountains stand at even distances, the cave and the condor rocks are free shapes, the ruin of today is not a survey of each wall, and what was rebuilt in modern times is not marked.
+- The murmur (`voices.py`) shuffles syllables of Quechua words. No speaker of Quechua has heard it. The music is ours.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.

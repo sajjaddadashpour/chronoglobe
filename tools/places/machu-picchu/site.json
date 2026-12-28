@@ -1,0 +1,28 @@
+{
+ "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
+ "light": {
+  "why": "Our choice: a clear morning in June, the dry season, a little before nine. The sun then stands in the north-east, over the Urubamba gorge.",
+  "box": [-52, 232, -196, 238],
+  "step": 4.5,
+  "low": -44,
+  "high": 62,
+  "slim": 0.03,
+  "lamp": 0.6,
+  "sun": [0.64, 0.555, 0.532],
+  "sun_colour": [3.9, 3.3, 2.5],
+  "zenith": [0.15, 0.3, 0.66],
+  "horizon": [0.74, 0.8, 0.86],
+  "ground": [0.2, 0.22, 0.12],
+  "fine": 128
+ },
+ "view": {
+  "surfaces": true,
+  "shadow": { "at": [90, 10], "r": 150, "follow": true },
+  "air": 0.85,
+  "flame": 0.3,
+  "exposure": 0.62,
+  "adapt": 1.35,
+  "far": 24000,
+  "ground": { "worn": [0, 0, 1, 0, 0], "fields": [90000, 99000], "bare": [], "turf": 0.3, "forest": [70, -20, 235, 1150], "tufts": [[0.42, 0.40, 0.17, 0.2], [0.26, 0.34, 0.11, 0.1], [0.2, 0.3, 0.08, 0.12]] }
+ }
+}

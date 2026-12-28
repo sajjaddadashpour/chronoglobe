@@ -38,13 +38,13 @@ async function model(id) {
 
 // ---------- phases ----------
 const phaseFor = y => place.phases.find(p => (p.from === null || y >= p.from) && (p.to === null || y <= p.to));
-const stopsOf = p => (place.path[p.id] || []).length, told = () => place.phases.reduce((a, p) => stopsOf(p) > stopsOf(a) ? p : a); // told: the time with the fullest guided path
+const stopsOf = p => (place.path[p.id] || []).length, told = () => place.phases.find(p => p.onward) || place.phases.reduce((a, p) => stopsOf(p) > stopsOf(a) ? p : a); // told: the time with the fullest guided path, or the one from which the guide leads on into another
 // Where a visit begins: the time of the year asked for. Has it no guided path, or is the place long left by then, the visit begins at the time with the fullest path, unless the year is exactly that time's own (picked on the time line).
 const opening = y => { const p = phaseFor(y); return stopsOf(p) && p.to !== null || y === p.year ? p : told(); };
 async function enter(id, keep) {
   const no = ++loadNo, next = place.phases.find(p => p.id === id); stopTour(); seen = -1; $('load').textContent = `Opening ${place.name}, ${next.date}`; $('load').hidden = false;
   let g; try { g = await model(id); } catch (e) { console.error(e); if (no === loadNo) fail('The 3D model did not load. Check your connection and reload the page.'); return; } if (no !== loadNo) return;
-  phase = next; calm = 0; view.dressed = () => models[phase.id] === view.group && dress(); view.show(g); view.fine(base, id, g).catch(e => console.warn(e.message)); walk = new Walk(g.userData.nav); view.sight = (...a) => walk.sight(...a); dress(); view.grassAt = null; view.height = (x, y) => { if (view.land.bare.some(q => x > q[0] && x < q[1] && y > q[2] && y < q[3]) || walk.near(x, y).floors.some(f => x > f.b[0] - .5 && x < f.b[1] + .5 && y > f.b[2] - .5 && y < f.b[3] + .5)) return null; const c = walk.nav.courts.filter(c => inPoly(c.poly, x, y)); const inside = q => x > q[0] && x < q[1] && y > q[2] && y < q[3]; if (walk.nav.wet.some(inside)) return null; const lawn = walk.nav.lawns.some(inside); return c.length ? [Math.max(...c.map(q => q.z)), false, lawn] : [walk.ground(x, y), !lawn, lawn]; };
+  phase = next; calm = 0; view.dressed = () => models[phase.id] === view.group && dress(); view.show(g); view.fine(base, id, g).catch(e => console.warn(e.message)); walk = new Walk(g.userData.nav); view.sight = (...a) => walk.sight(...a); dress(); view.grassAt = null; view.height = (x, y) => { const k = walk.nav.mask, i = k && Math.round((x - k.x0) / k.step), j = k && Math.round((y - k.y0) / k.step); if (k?.rows[j] && parseInt(k.rows[j][i >> 2] || '0', 16) >> (i & 3) & 1) return null; if (view.land.bare.some(q => x > q[0] && x < q[1] && y > q[2] && y < q[3]) || walk.near(x, y).floors.some(f => x > f.b[0] - .5 && x < f.b[1] + .5 && y > f.b[2] - .5 && y < f.b[3] + .5)) return null; const c = walk.nav.courts.filter(c => inPoly(c.poly, x, y)); const inside = q => x > q[0] && x < q[1] && y > q[2] && y < q[3]; if (walk.nav.wet.some(inside)) return null; const lawn = walk.nav.lawns.some(inside); return c.length ? [Math.max(...c.map(q => q.z)), false, lawn] : [walk.ground(x, y), !lawn, lawn]; };
   const spot = keep && walk.start(me.x, me.y, me.z + 2); if (spot && spot.z !== null && Math.abs(spot.z - me.z) < 4 && !walk.blocked(spot.x, spot.y, spot.z)) me = spot; else { me = walk.start(...phase.start.at); face(phase.start.look); }
   const lie = (x, y) => { const z = Math.max(walk.ground(x, y), ...walk.nav.courts.filter(c => inPoly(c.poly, x, y)).map(c => c.z)); return walk.floor(x, y, z) ?? z; }; marks.set((place.marks || []).filter(m => m.phases.includes(id)), lie); $('lines').hidden = $('key').hidden = !marks.mesh;
   $('load').hidden = true; $('phase').textContent = `${phase.name}, ${phase.date}`; document.querySelectorAll('#years button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)); $('tour').hidden = !stopsOf(told()); $('paint').hidden = !!phase.bare; list(); finds();
@@ -108,13 +108,16 @@ function guideOn(dt) {
   if (tour.told !== key) { tour.told = key; greeted.add(key); rest = 0; ear.tell(clipFile(key)); } const now = ear.told, line = c.at.filter(([at]) => at <= now + .1).pop()?.[1] ?? '';
   if (tour.line !== line) { tour.line = line; const s = !tour.road && L[i].shows?.find(s => line.startsWith(s.on)); if (s) showing(s); } if ($('line') && $('line').textContent !== line) $('line').textContent = line;
   if (ear.guide?.failed) { aloud = false; again(); return; } // no clip: the text takes over
-  if (!ear.guide?.ended || still || !L[i + 1] || !$('card').hidden || !$('evid').hidden || !$('menu').hidden) { rest = 0; return; }
+  if (!ear.guide?.ended || still || !(L[i + 1] || leadsOn()) || !$('card').hidden || !$('evid').hidden || !$('menu').hidden) { rest = 0; return; }
   const here = (place.voices || []).some(({ phases, inside: q }) => q && (!phases || phases.includes(phase.id)) && me.x > q[0] && me.x < q[1] && me.y > q[2] && me.y < q[3]); // someone reads aloud in this room: let them finish
-  rest = performance.now() - looked < 4000 ? 0 : rest + dt; if (rest > (here ? 17 : 3.5)) go(i + 1);
+  rest = performance.now() - looked < 4000 ? 0 : rest + dt; if (rest > (here ? 17 : 3.5)) L[i + 1] ? go(i + 1) : onward();
 }
 const trail = () => tour?.list || place.path[phase.id]; // the stops being followed: the guide's, or those of a road
 const far = s => { const [x, y] = s.at, z = walk.start(...s.at).z ?? 0; return Math.hypot(x - me.x, y - me.y) + 3 * Math.abs(z - me.z); };
 const nearest = () => place.path[phase.id].reduce((m, s, i, L) => far(s) < far(L[m]) ? i : m, 0);
+// A path may lead on into another time (`onward` of a phase): the last stop then opens the next part, and the guide begins there.
+const leadsOn = () => !tour?.road && phase.onward;
+async function onward() { const to = place.phases.find(p => p.id === phase.onward.to); setYear(to.year); await enter(to.id); if (phase === to && !tour) startTour(); }
 async function startTour() {
   closeMenu(); $('intro').hidden = true; if (!stopsOf(phase)) { setYear(told().year); await enter(told().id); if (phase !== told() || tour) return; } // from a time without a guide to the one that has it
   tour = { i: -1 }; me = walk.start(...phase.start.at); go(0);
@@ -134,12 +137,12 @@ async function go(i) {
 }
 function stopCard(i) { // stop i of the guided path: captions while the guide speaks, else the whole text
   const L = trail(), s = L[i]; voiced(`${phase.id}-${i}`, () => stopCard(i)); const on = speaks(), finds = [...new Set((s.shows || []).map(q => q.find).filter(Boolean))], now = tour.show?.find;
-  caption(s.title, on ? `<div id="piece" data-of="${esc(now || '')}">${now ? piece(now) : ''}</div><p id="line">${esc(tour.line || '')}</p>` : `<p>${esc(s.text)}</p>${s.know ? `<p class="soft">${esc(s.know)}</p>` : ''}${finds.map(piece).join('')}`, i, L.length); $('stop').classList.toggle('spoken', on);
+  caption(s.title, on ? `<div id="piece" data-of="${esc(now || '')}">${now ? piece(now) : ''}</div><p id="line">${esc(tour.line || '')}</p>` : `<p>${esc(s.text)}</p>${s.know ? `<p class="soft">${esc(s.know)}</p>` : ''}${finds.map(piece).join('')}`, i, L.length, leadsOn() ? ['onward', phase.onward.say] : undefined); $('stop').classList.toggle('spoken', on);
 }
 // The one caption at the foot of the picture: the guide and the roads all speak through it.
 function caption(title, html, i, n, last = ['end', 'Walk on freely'], first = null) {
   const b = $('stop'), btn = (go, name, main) => `<button class="btn${main ? ' main' : ''}" type="button" data-go="${go}">${esc(name)}</button>`; b.hidden = false; b.className = 'sheet js'; b.innerHTML = `<h2>${esc(title)}</h2>${html}<div class="row">${i ? btn(i - 1, 'Back') : first ? btn(...first) : '<button class="btn" type="button" disabled>Back</button>'}${i + 1 < n ? btn(i + 1, 'Next', true) : last ? btn(...last, true) : ''}<span class="soft">${i + 1} of ${n}</span></div>${voiceRow()}`; b.scrollTop = 0; voiceKeys();
-  b.querySelectorAll('[data-go]').forEach(q => { q.onclick = () => { const to = q.dataset.go; if (to === 'end') return stopTour(); if (moving?.pts.length) arrive(trail()[tour.i]); to === 'roads' ? hub('roads') : go(+to); }; });
+  b.querySelectorAll('[data-go]').forEach(q => { q.onclick = () => { const to = q.dataset.go; if (to === 'end') return stopTour(); if (to === 'onward') return onward(); if (moving?.pts.length) arrive(trail()[tour.i]); to === 'roads' ? hub('roads') : go(+to); }; });
 }
 // A way on foot from where the visitor stands to a stop: straight there, or along the guided path, which leads everywhere. Null: there is none.
 function route(s) {
@@ -285,7 +288,7 @@ function showFind(f) {
 for (const e of place.elements) byId[e.id] = e;
 if (place.guide) { clips = await json(base + 'guide/guide.json').catch(() => null); if (clips) { $('guide').textContent = 'Walk with the guide'; $('says').hidden = false; $('says').textContent = `The guide speaks and leads the way. You can pause, read instead, or walk off at any time. ${place.guide.credit}`; again(); } }
 try { await view.load(base); ratio = top(); size(); } catch (e) { fail('The 3D model did not load. Check your connection and reload the page.'); throw e; }
-const back = (Q.get('from') || '').split(',').map(Number), O = place.frame.origin, first = parseInt(Q.get('year')) || place.phases.find(p => p.id === 'complete')?.year || place.phases[0].year;
+const back = (Q.get('from') || '').split(',').map(Number), O = place.frame.origin, first = parseInt(Q.get('year')) || place.phases.find(p => p.onward || p.id === 'complete')?.year || place.phases[0].year;
 const [lat, lng, alt, gy] = back.length === 4 && back.every(Number.isFinite) ? back : [O.lat, O.lng, 1.2, first]; $('back').href = '/?' + new URLSearchParams({ year: gy, lat, lng, alt, site: place.site });
 $('years').innerHTML = place.phases.map(p => `<button type="button" data-id="${esc(p.id)}" aria-pressed="false">${esc(p.date)}</button>`).join(''); $('years').querySelectorAll('button').forEach(b => { b.onclick = () => { closeMenu(); const p = place.phases.find(q => q.id === b.dataset.id); setYear(p.year); enter(p.id, true); }; });
 $('tour').onclick = () => tour && !tour.strayed ? stopTour() : !stopsOf(phase) || seen < 0 && far({ at: phase.start.at }) < 12 ? startTour() : resume(); $('evb').onclick = () => { closeMenu(); setEvidence(!evidence); }; $('lines').onclick = () => { marks.show = 1 - marks.show; $('lines').setAttribute('aria-pressed', !!marks.show); view.reset(); dirty = true; }; $('info').onclick = () => closeMenu() || $('about').showModal(); $('free').onclick = () => { $('intro').hidden = true; canvas.focus(); }; $('guide').onclick = () => { if (place.guide && aloud && !ear?.on) $('ear').click(); startTour(); }; $('about').querySelector('.close').onclick = () => $('about').close();
