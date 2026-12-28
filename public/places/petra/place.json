@@ -55,7 +55,7 @@
    "to": 362,
    "year": 30,
    "date": "about 30 CE",
-   "text": "The city near the end of the long reign of Aretas IV, who ruled from 9 or 8 BCE to 40 CE. Several great buildings cannot be dated to the year. We show them finished.",
+   "text": "Petra is rich from incense, and Aretas IV has been king for almost forty years. On his coins he is the one who loves his people. Come in with a caravan. Several great buildings cannot be dated to the year, so we show them finished.",
    "start": {
     "at": [
      240,
@@ -75,7 +75,7 @@
   },
   {
    "id": "after",
-   "name": "Today",
+   "name": "The ruins",
    "from": 363,
    "to": null,
    "year": 2026,
@@ -1553,7 +1553,7 @@
     -0.17,
     -0.98
    ],
-   "reach": 11,
+   "reach": 15,
    "museum": {
     "what": "Painted clay, 5.7 cm high and 20.7 cm wide",
     "date": "about the 1st century CE",
@@ -1590,7 +1590,7 @@
     -0.17,
     -0.98
    ],
-   "reach": 11,
+   "reach": 15,
    "museum": {
     "what": "Clay, 4.5 cm high",
     "date": "about the 1st century CE",
@@ -1627,7 +1627,7 @@
     0.17,
     0.98
    ],
-   "reach": 11,
+   "reach": 15,
    "museum": {
     "what": "Clay, 21.2 cm high and 16 cm wide",
     "date": "Nabataean",
@@ -1664,7 +1664,7 @@
     0.1,
     0.99
    ],
-   "reach": 11,
+   "reach": 15,
    "museum": {
     "what": "Piece of a painted clay bowl",
     "date": "Nabataean",
@@ -1906,9 +1906,9 @@
      88.4
     ],
     "look": [
-     176.6,
-     83,
-     12.2
+     170,
+     84,
+     12
     ],
     "via": [
      [

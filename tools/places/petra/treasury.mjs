@@ -4,6 +4,8 @@
 import { carve, Geo, random } from '../lib.mjs';
 import { capital, footing, outward, PROFILE, rake, relief, scaled, shaft, swag, sweep, teeth, vine } from './shapes.mjs';
 
+// The faces of a carved block meet corner to edge, and the sky glimmers through such seams. Each face grows a little under its neighbours.
+const overlap = (g, d) => { for (let v = 0; v < g.p.length; v += 12) for (let k = 0; k < 3; k++) { const q = [0, 3, 6, 9].map(o => g.p[v + o + k]), lo = Math.min(...q), hi = Math.max(...q); if (hi - lo > 1e-6) q.forEach((x, n) => { g.p[v + n * 3 + k] = x === lo ? lo - d : x === hi ? hi + d : x; }); } };
 export const AT = { x: -10, y: -8, rot: Math.atan2(.906, -.423) };
 const C = Math.cos(AT.rot), K = Math.sin(AT.rot), HALF = 12.9, TOP = 40.6, FRONT = -7.04;
 export const world = (x, y) => [AT.x + x * C - y * K, AT.y + x * K + y * C];
@@ -20,7 +22,7 @@ export function treasury(S, ruin) {
   // ---------- the rock behind the front, with its rooms ----------
   const rooms = [[-7, 7, 1.5, 7.7, Z.porch, Z.col], [-1.27, 1.27, 7.6, 9.4, Z.sill, 9.8], [-.62, .62, 7.6, 9.4, 10.6, 11.8], [-5.5, 5.5, 9.3, 21.8, Z.sill, 11.8], [-.835, .835, 21.7, 23.5, 2.7, 7.4], [-1.6, 1.6, 23.4, 26.6, 2.7, 6.9],
     [-7.4, -5.4, 13.6, 17.6, 2.6, 7.6], [5.4, 7.4, 13.4, 17.8, 2.6, 7.6], [-8.6, -6.9, 3.6, 5.78, Z.porch, 4.9], [6.9, 8.6, 3.6, 5.78, Z.porch, 4.9], [-8.6, -6.9, 4.24, 5.14, 6.0, 6.9], [6.9, 8.6, 4.24, 5.14, 6.0, 6.9], [-16.4, -8.5, 2.7, 9.6, Z.porch, 7.4], [8.5, 17.1, 2.7, 9.6, Z.porch, 7.4]];
-  const inn = carve([[-18.5, 18.5, 1.6, 28, -1, Z.attic]], rooms); cut.add(inn.geo);
+  const inn = carve([[-18.5, 18.5, 1.6, 28, -1, Z.attic]], rooms); overlap(inn.geo, .004); cut.add(inn.geo);
   cut.box(-7.65, 7.65, -.1, 1.6, Z.col, Z.attic); cut.box(-HALF, -7.65, .6, 1.6, Z.col, Z.attic); cut.box(7.65, HALF, .6, 1.6, Z.col, Z.attic); // the beam over the columns
   cut.box(-HALF, HALF, .6, 9, Z.attic, Z.upper); // the band between the storeys
   // the walls of the recess, with the notches that climb both sides

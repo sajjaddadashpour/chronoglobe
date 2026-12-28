@@ -51,5 +51,5 @@ export function build(S) {
 const run = (p, a, b) => { let s = 0, A = 0, B = 0; for (let i = 1; i < p.length; i++) { s += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (p[i][0] === a[0] && p[i][1] === a[1]) A = s; if (p[i][0] === b[0] && p[i][1] === b[1]) B = s; } return [A, B]; };
 const [g0, g1] = run(lines.south, [1.9, -16.7], [-9.1, 6.7]), GAP = [{ from: g0 - 2.5, to: g1 + 2.5, z: 44, o: 0 }];
 // How finely light is stored for each part, in metres a point; 0 for the grid alone (fine.py). Copies share one shape and take the grid.
-const FINE = { treasury: .11, 'treasury-recess': .3, 'god-blocks': .05, inscription: .05, 'street-of-facades': .3, 'east-cliff-tombs': .4, theatre: .2, 'great-temple': .2, 'temple-court': .25, elephants: .2, pavilion: .12, pool: .3, 'qasr-al-bint': .2, 'winged-lions': .25 };
+const FINE = { treasury: .11, 'treasury-recess': .3, 'god-blocks': .05, 'street-of-facades': .3, 'east-cliff-tombs': .4, theatre: .2, 'great-temple': .2, 'temple-court': .25, elephants: .2, pavilion: .12, pool: .3, 'qasr-al-bint': .2, 'winged-lions': .25 };
 export const fine = () => (el, mat, copies) => copies || mat === 'water' || mat === 'flame' ? 0 : FINE[el] || 0;
