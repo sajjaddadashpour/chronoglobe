@@ -1,0 +1,2924 @@
+{
+ "_doc": "Stonehenge. Shared place file: see docs/places.md. Two plans: the village of Durrington Walls (phase village) and Stonehenge (all other phases). Each in metres, x east, y north, z up from its own zero.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "stonehenge",
+ "name": "Stonehenge",
+ "site": "Stonehenge",
+ "summary": "The shortest day of the year, about 2500 BCE. Begin in the village where the builders feast on pigs from all over Britain, and end among the finished stones at sunset.",
+ "reviewed": "2026-12-28",
+ "frame": {
+  "_doc": "x to true east, y to true north. The village and the stones lie 2.8 km apart and are shown one at a time, each on its own plan.",
+  "origin": {
+   "lat": 51.17888,
+   "lng": -1.82617
+  },
+  "other_origins": {
+   "village": {
+    "lat": 51.1922,
+    "lng": -1.78455
+   }
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "unchecked",
+   "why": "The stones follow published measures and numbers. The centre of the village plan was read by eye from a laser survey, and single houses are set by us.",
+   "sources": [
+    "darvill2012",
+    "sal29",
+    "terrarium"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "The first ring",
+   "from": null,
+   "to": -2536,
+   "year": -2900,
+   "date": "about 2900 BCE",
+   "text": "A ditch, a white bank and 56 pits. A cemetery, four centuries before the great stones.",
+   "start": {
+    "at": [
+     59.18,
+     44.61
+    ],
+    "look": [
+     15.3,
+     12.88,
+     0.23
+    ]
+   },
+   "sources": [
+    "darvill2012",
+    "snoeck2018"
+   ]
+  },
+  {
+   "id": "village",
+   "name": "The village",
+   "from": -2535,
+   "to": -2500,
+   "year": -2500,
+   "date": "about 2500 BCE, midwinter morning",
+   "text": "The feast at Durrington Walls, where the builders lived. The dates of the village and of the great stones overlap, so nobody can say which stones stood on this day.",
+   "start": {
+    "at": [
+     87.33,
+     -73.28
+    ],
+    "look": [
+     22.98,
+     -19.28,
+     1.15
+    ]
+   },
+   "onward": {
+    "to": "complete",
+    "say": "Go on to the stones"
+   },
+   "sources": [
+    "pp-su",
+    "craig2015",
+    "sal29"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "The stones",
+   "from": -2499,
+   "to": -1501,
+   "year": -2499,
+   "date": "about 2500 BCE, midwinter sunset",
+   "text": "The finished circle on the evening of the same day. The sarsens were set up between about 2620 and 2480 BCE. Later changes, up to about 1500 BCE, are not shown.",
+   "start": {
+    "at": [
+     71.5,
+     64.13
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.0
+    ]
+   },
+   "sources": [
+    "darvill2012"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Today",
+   "from": -1500,
+   "to": null,
+   "year": 2026,
+   "date": "today",
+   "text": "About half of the stones are left.",
+   "start": {
+    "at": [
+     51.61,
+     47.38
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.0
+    ]
+   },
+   "sources": [
+    "darvill2012",
+    "nash2020"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "The land",
+  "timber-circle": "The timber circle",
+  "avenue": "The avenue",
+  "houses": "The houses",
+  "feast": "The feast",
+  "earthwork": "The first ring",
+  "sarsens": "The sarsens",
+  "bluestones": "The travelling stones",
+  "life": "Life",
+  "sound": "Sound"
+ },
+ "elements": [
+  {
+   "id": "valley",
+   "building": "land",
+   "name": "The valley of Durrington Walls",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "A dry valley that opens to the River Avon. The village lay on its slopes.",
+   "assumed": [
+    "Heights come from a laser survey of today. We took out the later bank, the modern road and the river wall between them by stretching the ground across.",
+    "Grass, soil and single trees."
+   ],
+   "sources": [
+    {
+     "id": "terrarium",
+     "says": "Heights every few metres."
+    },
+    {
+     "id": "sal29",
+     "says": "The timber circle stood on the floor of the valley."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "river",
+   "building": "land",
+   "name": "The River Avon",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "The river at the foot of the avenue.",
+   "assumed": [
+    "Its course is the one of today, drawn by eye. It has shifted since.",
+    "Its width and depth."
+   ],
+   "sources": [
+    {
+     "id": "terrarium",
+     "says": "The valley floor."
+    },
+    {
+     "id": "pp-su",
+     "says": "The avenue led from the timber circle to the river."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "trees",
+   "building": "land",
+   "name": "Trees and scrub",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Bare winter trees by the river and on the slopes.",
+   "assumed": [
+    "Every tree and its place."
+   ],
+   "sources": [
+    {
+     "id": "eh-houses",
+     "says": "Houses were woven from young hazel, so hazel grew nearby."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "why": "Hazel and timber were used here in great amounts. Where they grew is ours."
+  },
+  {
+   "id": "down",
+   "building": "land",
+   "name": "Salisbury Plain",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "Open chalk grassland round Stonehenge, with its low rises and dry valleys.",
+   "assumed": [
+    "Heights come from a laser survey of today.",
+    "How open the land was, and every tuft of grass."
+   ],
+   "sources": [
+    {
+     "id": "terrarium",
+     "says": "Heights every few metres."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "village": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "scrub",
+   "building": "land",
+   "name": "Trees on the plain",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A few groups of bare trees far off.",
+   "assumed": [
+    "Every tree."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "The monument lay in open land that people had used for many centuries."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "village": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "The plain was mostly open. These trees are ours."
+  },
+  {
+   "id": "timbers",
+   "building": "timber-circle",
+   "name": "The timber circle (Southern Circle)",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Six rings of oak posts, one inside the other, about 39 m across. The door is on the south-east, between two very large posts.",
+   "assumed": [
+    "The posts are gone. Their holes give place and thickness, not height.",
+    "We spaced the posts evenly in each ring; the real holes are less regular.",
+    "That the posts carried no beams and no roof."
+   ],
+   "sources": [
+    {
+     "id": "sal29",
+     "says": "Rings, radii and numbers of posts of the second building (table II); two great posts at the door."
+    },
+    {
+     "id": "pp-su",
+     "says": "The door faced the midwinter sunrise."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "platform",
+   "building": "timber-circle",
+   "name": "The platform by the door",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A floor of chalk blocks and flint gravel in front of the door, burnt by fires.",
+   "assumed": [
+    "Its exact outline and height.",
+    "The ring of stones round the fire."
+   ],
+   "sources": [
+    {
+     "id": "sal29",
+     "says": "Chalk blocks and gravel outside the entrance, with signs of burning."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "road",
+   "building": "avenue",
+   "name": "The avenue to the river",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A road of rammed flint, about 30 m wide with its banks and 170 m long. It joins the timber circle to the Avon.",
+   "assumed": [
+    "How well it was kept.",
+    "Its lower end, which the river has cut away."
+   ],
+   "sources": [
+    {
+     "id": "pp-su",
+     "says": "A flint road some 30 m wide with a bank and a gully on each side."
+    },
+    {
+     "id": "sciencedaily2007",
+     "says": "It ran about 170 m to the river."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "roadstones",
+   "building": "avenue",
+   "name": "Standing stones on the avenue",
+   "evidence": "excavated",
+   "label": "unchecked",
+   "what": "A line of rough sarsens along one side of the road.",
+   "assumed": [
+    "Which side, how many, and their size."
+   ],
+   "sources": [
+    {
+     "id": "pp-su",
+     "says": "A line of upright stones stood along the avenue."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "home",
+   "building": "houses",
+   "name": "A winter house",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A square house, a little over five metres wide, of woven hazel and chalk daub. The floor is white chalk plaster.",
+   "assumed": [
+    "Everything above the floor: the height of the wall and the shape of the roof.",
+    "Which of the dug houses this is. We set it where houses were found and combined the best preserved ones."
+   ],
+   "sources": [
+    {
+     "id": "pp-su",
+     "says": "Floors about 5 m square with a hearth in the middle and slots of wooden furniture."
+    },
+    {
+     "id": "eh-houses",
+     "says": "Rebuilt houses with hazel walls, chalk daub and thatch of wheat straw."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "fittings",
+   "building": "houses",
+   "name": "Hearth, beds and dresser",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "An oval hearth in the middle, a box bed on each side and a dresser opposite the door. Slots in the plaster show where the wood stood.",
+   "assumed": [
+    "The height of the furniture.",
+    "Straw and skins on the beds.",
+    "The fire that burns now."
+   ],
+   "sources": [
+    {
+     "id": "pp-su",
+     "says": "Hearth, bed boxes, dresser and storage box, laid out like House 7 at Skara Brae in Orkney."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "houses-found",
+   "building": "houses",
+   "name": "Houses beside the avenue",
+   "evidence": "excavated",
+   "label": "unchecked",
+   "what": "Seven house floors were found here, close to the timber circle.",
+   "assumed": [
+    "Their exact places. We set them along the avenue by eye.",
+    "Walls and roofs."
+   ],
+   "sources": [
+    {
+     "id": "archaeology2008",
+     "says": "Seven houses found so far, square, each with a hearth in the middle."
+    },
+    {
+     "id": "pp-su",
+     "says": "Houses stood along the avenue."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "open-houses",
+   "building": "houses",
+   "name": "Two houses on the banks",
+   "evidence": "excavated",
+   "label": "unchecked",
+   "what": "Two houses without a front wall stood on the banks of the avenue, one on each side.",
+   "assumed": [
+    "Their place along the road.",
+    "Posts and roof."
+   ],
+   "sources": [
+    {
+     "id": "pp-su",
+     "says": "Two open-sided houses on the banks of the avenue."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "houses",
+   "building": "houses",
+   "name": "The rest of the village",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Houses on the slopes all round the valley. The settlement is thought to have had hundreds.",
+   "assumed": [
+    "Every house here and its place. We show about 180."
+   ],
+   "sources": [
+    {
+     "id": "archaeology2008",
+     "says": "An estimate of about 300 dwellings."
+    },
+    {
+     "id": "pp-su",
+     "says": "A very large settlement, in use for a short time."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "hall",
+   "building": "timber-circle",
+   "name": "The hall beside the circle",
+   "evidence": "excavated",
+   "label": "unchecked",
+   "what": "A building shaped like the letter D, 13 by 11 m, with a white plaster floor and no hearth.",
+   "assumed": [
+    "On which side of the circle it stood, and which way it opened.",
+    "Its wall. We drew posts and woven hazel.",
+    "The fence at the back stands open to the sky, because no roof is known."
+   ],
+   "sources": [
+    {
+     "id": "pp-su",
+     "says": "A D-shaped building with a plaster floor beside the Southern Circle."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "yards",
+   "building": "houses",
+   "name": "Fences, firewood and skins",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Woven fences between the houses, a pen for pigs, wood piles and skins on frames.",
+   "assumed": [
+    "Every place and shape."
+   ],
+   "sources": [
+    {
+     "id": "pp-su",
+     "says": "Lines of stake holes show fences between houses."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "why": "Fences and pits were found. These ones are ours."
+  },
+  {
+   "id": "midden",
+   "building": "feast",
+   "name": "A heap of bones",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Bones, broken pots and flint, thrown in a heap beside the houses. One heap alone held 38,000 bones, nine in ten of them from pigs.",
+   "assumed": [
+    "This heap’s place and size."
+   ],
+   "sources": [
+    {
+     "id": "craig2015",
+     "says": "Counts of bones from the site and its largest heap."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "pots",
+   "building": "feast",
+   "name": "Grooved Ware pots",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Flat-based pots with ridges and scored lines. Fat in their walls tells what was cooked in them.",
+   "assumed": [
+    "The pattern on each pot.",
+    "Which pots stood in this house."
+   ],
+   "sources": [
+    {
+     "id": "craig2015",
+     "says": "Fats of pigs, cattle and milk in the pots."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "goods",
+   "building": "feast",
+   "name": "Hazelnuts",
+   "evidence": "excavated",
+   "label": "unchecked",
+   "what": "A basket of hazelnuts, the plant food found most often in the village.",
+   "assumed": [
+    "The basket."
+   ],
+   "sources": [
+    {
+     "id": "craig2015",
+     "says": "Hazelnuts are common; there is hardly any grain."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "feast",
+   "building": "feast",
+   "name": "Pigs on the spit",
+   "evidence": "excavated",
+   "label": "unchecked",
+   "what": "Whole pigs roast over open fires.",
+   "assumed": [
+    "The spits and the place of each fire."
+   ],
+   "sources": [
+    {
+     "id": "craig2015",
+     "says": "Burnt ends of pig bones show roasting over fire."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "earthwork",
+   "building": "earthwork",
+   "name": "Ditch and bank",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A ring of ditch and chalk bank about 110 m across, dug about 3000 to 2900 BCE. It was already old when the sarsens came.",
+   "assumed": [
+    "Height of the bank and depth of the ditch at each time.",
+    "How much grass had grown over it.",
+    "The width of the southern gap."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "Ditch, bank, a wide gap on the north-east and a narrow one on the south."
+    },
+    {
+     "id": "teather2019",
+     "says": "Main bank 96.6 m and outer bank 115.9 m across."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "village": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "aubrey",
+   "building": "earthwork",
+   "name": "The Aubrey Holes",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A ring of 56 pits, about 87 m across, just inside the bank.",
+   "assumed": [
+    "The first pit of the ring. The spacing is even here.",
+    "That the pits still showed as pale rings in 2500 BCE."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "56 pits of the first stage, some with burnt human bone."
+    },
+    {
+     "id": "teather2019",
+     "says": "The ring is about 87 m across."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "village": "absent",
+    "complete": "ruin",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "early-ring",
+   "building": "earthwork",
+   "name": "What stood in the pits",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "Something upright probably stood in these pits. Specialists do not agree on what.",
+   "assumed": [
+    "The shape of every stone and post.",
+    "That all 56 pits were filled in the same way."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "Bluestones or posts may have stood in the Aubrey Holes."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "village": "absent",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "readings": [
+    {
+     "id": "stones",
+     "name": "Bluestones",
+     "says": "The crushed chalk at the bottom looks like the mark of heavy stones, so the bluestones may have come first.",
+     "sources": [
+      "darvill2012"
+     ]
+    },
+    {
+     "id": "posts",
+     "name": "Timber posts",
+     "says": "The pits could have held posts, or stood open for burials.",
+     "sources": [
+      "darvill2012"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "burials",
+   "building": "earthwork",
+   "name": "Graves of burnt bone",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "People were cremated and buried at the pits, in the ditch and in the bank. Up to 58 have been found.",
+   "assumed": [
+    "Which pits, and how a grave looked from above.",
+    "The bags. They were guessed from the round shape of the bone heaps."
+   ],
+   "sources": [
+    {
+     "id": "snoeck2018",
+     "says": "25 burnt skulls tested; bones may have been carried in leather bags; up to 58 individuals."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "village": "absent",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "ring",
+   "building": "sarsens",
+   "name": "The sarsen circle",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Thirty dressed sarsens in a ring about 30 m across, 4.1 m high, each about 25 tonnes.",
+   "assumed": [
+    "That all thirty were set up. Several are missing, and some think the ring was never finished.",
+    "The skin of each stone. This is not a scan.",
+    "Stone 11 is short; the block of oak on it is our guess at how the lintel was carried."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "About thirty uprights with lintels; set up between 2620 and 2480 BCE."
+    },
+    {
+     "id": "abbott2012",
+     "says": "The north-east side was dressed with the most care."
+    },
+    {
+     "id": "eh-building",
+     "says": "How the stones were raised."
+    },
+    {
+     "id": "eh-history",
+     "says": "Sold in 1915, given to the nation in 1918; the leaning trilithon set upright in 1901."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "lintels",
+   "building": "sarsens",
+   "name": "The ring of lintels",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Curved blocks that lie level all the way round and lock into each other like carpentry.",
+   "assumed": [
+    "That the ring was complete."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "Thirty lintels, joined to the uprights and to each other."
+    },
+    {
+     "id": "eh-building",
+     "says": "Mortice and tenon joints, and tongue and groove."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "trilithons",
+   "building": "sarsens",
+   "name": "Four trilithons",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Pairs of giant stones, each pair with a lintel, set in a horseshoe that opens to the north-east.",
+   "assumed": [
+    "Exact places and tilt, drawn from published plans by eye."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "Five trilithons in a horseshoe."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "great",
+   "building": "sarsens",
+   "name": "The Great Trilithon",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The tallest pair, 6.7 m above the ground. The gap between the stones lies on the line of the midwinter sunset.",
+   "assumed": [
+    "The width of the gap, which we took as 0.86 m.",
+    "That stone 55 matched its neighbour before it fell."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "The tallest trilithon stands on the axis, at the south-west."
+    },
+    {
+     "id": "ras",
+     "says": "The axis points to midwinter sunset one way and midsummer sunrise the other."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "bluestones",
+   "building": "bluestones",
+   "name": "The bluestones",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "Smaller stones from Wales, two to five tonnes each. In our year they stand in a double arc between the ring and the horseshoe.",
+   "assumed": [
+    "How many there were, and the shape of each one.",
+    "That the arc was already there in this year.",
+    "Today’s stones: their places are drawn by eye."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "Between 50 and 80 bluestones in pairs of pits, in the same stage as the sarsens."
+    },
+    {
+     "id": "wiki-qr",
+     "says": "Rings of 26.2 and 22.5 m, and the pairs 1.5 m apart."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "readings": [
+    {
+     "id": "with",
+     "name": "Set up with the sarsens",
+     "says": "The double arc belongs to the same stage as the great stones, before 2480 BCE.",
+     "sources": [
+      "darvill2012"
+     ]
+    },
+    {
+     "id": "later",
+     "name": "Set up later",
+     "says": "A dating from 2008 points to about 2400 to 2300 BCE, a century or more after our year.",
+     "sources": [
+      "wiki-qr"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "altar",
+   "building": "bluestones",
+   "name": "The Altar Stone",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A slab of greenish sandstone, 4.9 m long and 6 tonnes. It came from the far north-east of Scotland.",
+   "assumed": [
+    "That it lay flat. It may have stood upright.",
+    "That it was here in this year."
+   ],
+   "sources": [
+    {
+     "id": "clarke2024",
+     "says": "Minerals in the stone match the Orcadian Basin, at least 750 km away."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "station",
+   "building": "sarsens",
+   "name": "The Station Stones",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Four rough sarsens at the corners of a rectangle, on the ring of old pits. Two remain.",
+   "assumed": [
+    "The size of the two that are lost.",
+    "Their exact places."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "Four Station Stones in the same stage as the sarsen circle."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "portal",
+   "building": "sarsens",
+   "name": "Stones at the entrance",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "Three rough stones stand like a gate in the north-east gap. One lies there today and is called the Slaughter Stone.",
+   "assumed": [
+    "Their exact places and the size of the two that are lost."
+   ],
+   "sources": [
+    {
+     "id": "darvill2012",
+     "says": "The Slaughter Stone stood upright with two others in the entrance."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "heel",
+   "building": "sarsens",
+   "name": "The Heel Stone",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "An unworked sarsen of more than 30 tonnes, outside the entrance. Midsummer sunrise comes up close to it.",
+   "assumed": [
+    "Its lean in the past.",
+    "That it already stood here about 2900 BCE."
+   ],
+   "sources": [
+    {
+     "id": "barclay1895",
+     "says": "Distance and height, measured in the 19th century."
+    },
+    {
+     "id": "darvill2012",
+     "says": "The Heel Stone outside the entrance."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "village": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "yard",
+   "building": "sarsens",
+   "name": "Where the stones were dressed",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A field north of the ring, white with chips. Hammerstones lie about, and one block waits on its sledge.",
+   "assumed": [
+    "The block and its sledge. No sledge has been found.",
+    "How long the chips lay open."
+   ],
+   "sources": [
+    {
+     "id": "eh-building",
+     "says": "Sarsen chips and hammerstones found in the field to the north; ropes and timber are guesses."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People of 2500 BCE",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Families, herders, cooks and stone workers, dressed for winter in skins and plant cloth.",
+   "assumed": [
+    "Who they are, how many, and where they stand.",
+    "Faces, hair and bodies. They are nobody’s portrait.",
+    "All clothing. No garment of this time survives in Britain."
+   ],
+   "sources": [
+    {
+     "id": "scarf",
+     "says": "Bone pins and belt fittings are found, but no cloth or skin clothing."
+    },
+    {
+     "id": "olalde2018",
+     "says": "Before the Beaker people, most people here had darker hair and eyes."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "village": "standing",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "We know that people came here in great numbers. We do not know who stood where."
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Pigs, cattle and dogs",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Pigs in a pen, oxen and dogs.",
+   "assumed": [
+    "How many, and where.",
+    "Colour and coat."
+   ],
+   "sources": [
+    {
+     "id": "craig2015",
+     "says": "About ten pigs for every head of cattle."
+    },
+    {
+     "id": "mitchell2022",
+     "says": "Dogs lived in the village."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "why": "Their bones are here by the thousand. These animals are ours."
+  },
+  {
+   "id": "fires",
+   "building": "life",
+   "name": "A fire at the entrance",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A small fire outside the old bank, where people wait for the sunset.",
+   "assumed": [
+    "The fire and its place."
+   ],
+   "sources": [
+    {
+     "id": "ras",
+     "says": "The sunset at midwinter was probably the moment that mattered."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "No such fire is recorded. It is ours."
+  },
+  {
+   "id": "voice-village",
+   "building": "sound",
+   "name": "Voices of the village",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A soft murmur near the fires. No one knows what language was spoken here, so the voices say nothing in any language.",
+   "assumed": [
+    "All of it. A computer made the voices from invented syllables."
+   ],
+   "sources": [
+    {
+     "id": "olalde2018",
+     "says": "Most of these people’s ancestry was later replaced, and with it probably their language."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "why": "The language is lost without trace."
+  },
+  {
+   "id": "voice-circle",
+   "building": "sound",
+   "name": "Voices at the stones",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A quiet murmur among the waiting people.",
+   "assumed": [
+    "All of it. A computer made the voices from invented syllables."
+   ],
+   "sources": [
+    {
+     "id": "olalde2018",
+     "says": "Most of these people’s ancestry was later replaced, and with it probably their language."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "The language is lost without trace."
+  },
+  {
+   "id": "music",
+   "building": "sound",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "With the sound on, bone flutes, low humming and skin drums play softly.",
+   "assumed": [
+    "The whole piece. We composed it, and a computer plays everything.",
+    "The instruments. None was found here."
+   ],
+   "sources": [
+    {
+     "id": "scarf",
+     "says": "What has survived from this time is bone, stone and pottery."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "village": "standing",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "No music of this time is known."
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "The great bank at Durrington Walls",
+   "why": "It was built just after the village was left, on top of the houses.",
+   "sources": [
+    "pp-su"
+   ]
+  },
+  {
+   "name": "Woodhenge",
+   "why": "It stood a short walk south of the village, outside this walk.",
+   "sources": [
+    "sal29"
+   ]
+  },
+  {
+   "name": "The Avenue at Stonehenge",
+   "why": "The earthwork that joins the stones to the river belongs to the next stage, after 2480 BCE.",
+   "sources": [
+    "darvill2012"
+   ]
+  },
+  {
+   "name": "Carvings of axes and a dagger",
+   "why": "They were cut centuries later.",
+   "sources": [
+    "darvill2012"
+   ]
+  },
+  {
+   "name": "The road between the village and the stones",
+   "why": "It is 2.8 km long. We take you there in one step.",
+   "sources": [
+    "terrarium"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "The timber circle",
+   "elements": [
+    "timbers"
+   ],
+   "found": true,
+   "phases": [
+    "village"
+   ],
+   "outline": [
+    [
+     0.0,
+     21.0
+    ],
+    [
+     3.65,
+     20.68
+    ],
+    [
+     7.18,
+     19.73
+    ],
+    [
+     10.5,
+     18.19
+    ],
+    [
+     13.5,
+     16.09
+    ],
+    [
+     16.09,
+     13.5
+    ],
+    [
+     18.19,
+     10.5
+    ],
+    [
+     19.73,
+     7.18
+    ],
+    [
+     20.68,
+     3.65
+    ],
+    [
+     21.0,
+     0.0
+    ],
+    [
+     20.68,
+     -3.65
+    ],
+    [
+     19.73,
+     -7.18
+    ],
+    [
+     18.19,
+     -10.5
+    ],
+    [
+     16.09,
+     -13.5
+    ],
+    [
+     13.5,
+     -16.09
+    ],
+    [
+     10.5,
+     -18.19
+    ],
+    [
+     7.18,
+     -19.73
+    ],
+    [
+     3.65,
+     -20.68
+    ],
+    [
+     0.0,
+     -21.0
+    ],
+    [
+     -3.65,
+     -20.68
+    ],
+    [
+     -7.18,
+     -19.73
+    ],
+    [
+     -10.5,
+     -18.19
+    ],
+    [
+     -13.5,
+     -16.09
+    ],
+    [
+     -16.09,
+     -13.5
+    ],
+    [
+     -18.19,
+     -10.5
+    ],
+    [
+     -19.73,
+     -7.18
+    ],
+    [
+     -20.68,
+     -3.65
+    ],
+    [
+     -21.0,
+     -0.0
+    ],
+    [
+     -20.68,
+     3.65
+    ],
+    [
+     -19.73,
+     7.18
+    ],
+    [
+     -18.19,
+     10.5
+    ],
+    [
+     -16.09,
+     13.5
+    ],
+    [
+     -13.5,
+     16.09
+    ],
+    [
+     -10.5,
+     18.19
+    ],
+    [
+     -7.18,
+     19.73
+    ],
+    [
+     -3.65,
+     20.68
+    ]
+   ]
+  },
+  {
+   "name": "The avenue",
+   "elements": [
+    "road"
+   ],
+   "found": true,
+   "phases": [
+    "village"
+   ],
+   "outline": [
+    [
+     8.74,
+     -26.92
+    ],
+    [
+     122.12,
+     -122.05
+    ],
+    [
+     141.4,
+     -99.07
+    ],
+    [
+     28.03,
+     -3.94
+    ]
+   ]
+  },
+  {
+   "name": "The sarsen circle",
+   "elements": [
+    "ring",
+    "lintels"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     0.0,
+     16.4
+    ],
+    [
+     2.85,
+     16.15
+    ],
+    [
+     5.61,
+     15.41
+    ],
+    [
+     8.2,
+     14.2
+    ],
+    [
+     10.54,
+     12.56
+    ],
+    [
+     12.56,
+     10.54
+    ],
+    [
+     14.2,
+     8.2
+    ],
+    [
+     15.41,
+     5.61
+    ],
+    [
+     16.15,
+     2.85
+    ],
+    [
+     16.4,
+     0.0
+    ],
+    [
+     16.15,
+     -2.85
+    ],
+    [
+     15.41,
+     -5.61
+    ],
+    [
+     14.2,
+     -8.2
+    ],
+    [
+     12.56,
+     -10.54
+    ],
+    [
+     10.54,
+     -12.56
+    ],
+    [
+     8.2,
+     -14.2
+    ],
+    [
+     5.61,
+     -15.41
+    ],
+    [
+     2.85,
+     -16.15
+    ],
+    [
+     0.0,
+     -16.4
+    ],
+    [
+     -2.85,
+     -16.15
+    ],
+    [
+     -5.61,
+     -15.41
+    ],
+    [
+     -8.2,
+     -14.2
+    ],
+    [
+     -10.54,
+     -12.56
+    ],
+    [
+     -12.56,
+     -10.54
+    ],
+    [
+     -14.2,
+     -8.2
+    ],
+    [
+     -15.41,
+     -5.61
+    ],
+    [
+     -16.15,
+     -2.85
+    ],
+    [
+     -16.4,
+     -0.0
+    ],
+    [
+     -16.15,
+     2.85
+    ],
+    [
+     -15.41,
+     5.61
+    ],
+    [
+     -14.2,
+     8.2
+    ],
+    [
+     -12.56,
+     10.54
+    ],
+    [
+     -10.54,
+     12.56
+    ],
+    [
+     -8.2,
+     14.2
+    ],
+    [
+     -5.61,
+     15.41
+    ],
+    [
+     -2.85,
+     16.15
+    ]
+   ]
+  },
+  {
+   "name": "The ditch",
+   "elements": [
+    "earthwork"
+   ],
+   "found": true,
+   "phases": [
+    "before",
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     0.0,
+     56.0
+    ],
+    [
+     5.85,
+     55.69
+    ],
+    [
+     11.64,
+     54.78
+    ],
+    [
+     17.3,
+     53.26
+    ],
+    [
+     22.78,
+     51.16
+    ],
+    [
+     28.0,
+     48.5
+    ],
+    [
+     32.92,
+     45.3
+    ],
+    [
+     37.47,
+     41.62
+    ],
+    [
+     41.62,
+     37.47
+    ],
+    [
+     45.3,
+     32.92
+    ],
+    [
+     48.5,
+     28.0
+    ],
+    [
+     51.16,
+     22.78
+    ],
+    [
+     53.26,
+     17.3
+    ],
+    [
+     54.78,
+     11.64
+    ],
+    [
+     55.69,
+     5.85
+    ],
+    [
+     56.0,
+     0.0
+    ],
+    [
+     55.69,
+     -5.85
+    ],
+    [
+     54.78,
+     -11.64
+    ],
+    [
+     53.26,
+     -17.3
+    ],
+    [
+     51.16,
+     -22.78
+    ],
+    [
+     48.5,
+     -28.0
+    ],
+    [
+     45.3,
+     -32.92
+    ],
+    [
+     41.62,
+     -37.47
+    ],
+    [
+     37.47,
+     -41.62
+    ],
+    [
+     32.92,
+     -45.3
+    ],
+    [
+     28.0,
+     -48.5
+    ],
+    [
+     22.78,
+     -51.16
+    ],
+    [
+     17.3,
+     -53.26
+    ],
+    [
+     11.64,
+     -54.78
+    ],
+    [
+     5.85,
+     -55.69
+    ],
+    [
+     0.0,
+     -56.0
+    ],
+    [
+     -5.85,
+     -55.69
+    ],
+    [
+     -11.64,
+     -54.78
+    ],
+    [
+     -17.3,
+     -53.26
+    ],
+    [
+     -22.78,
+     -51.16
+    ],
+    [
+     -28.0,
+     -48.5
+    ],
+    [
+     -32.92,
+     -45.3
+    ],
+    [
+     -37.47,
+     -41.62
+    ],
+    [
+     -41.62,
+     -37.47
+    ],
+    [
+     -45.3,
+     -32.92
+    ],
+    [
+     -48.5,
+     -28.0
+    ],
+    [
+     -51.16,
+     -22.78
+    ],
+    [
+     -53.26,
+     -17.3
+    ],
+    [
+     -54.78,
+     -11.64
+    ],
+    [
+     -55.69,
+     -5.85
+    ],
+    [
+     -56.0,
+     -0.0
+    ],
+    [
+     -55.69,
+     5.85
+    ],
+    [
+     -54.78,
+     11.64
+    ],
+    [
+     -53.26,
+     17.3
+    ],
+    [
+     -51.16,
+     22.78
+    ],
+    [
+     -48.5,
+     28.0
+    ],
+    [
+     -45.3,
+     32.92
+    ],
+    [
+     -41.62,
+     37.47
+    ],
+    [
+     -37.47,
+     41.62
+    ],
+    [
+     -32.92,
+     45.3
+    ],
+    [
+     -28.0,
+     48.5
+    ],
+    [
+     -22.78,
+     51.16
+    ],
+    [
+     -17.3,
+     53.26
+    ],
+    [
+     -11.64,
+     54.78
+    ],
+    [
+     -5.85,
+     55.69
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "houses",
+  "yards",
+  "hall",
+  "trees",
+  "scrub",
+  "feast",
+  "yard",
+  "fires"
+ ],
+ "finds": [],
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "village",
+    "complete"
+   ]
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
+  "respell": {
+   "2900 BCE": "twenty nine hundred B C",
+   "2500 BCE": "twenty five hundred B C",
+   "2450 BCE": "twenty four fifty B C",
+   "1998": "nineteen ninety eight",
+   "2020": "twenty twenty",
+   "2024": "twenty twenty four",
+   "1915": "nineteen fifteen",
+   "38,000": "thirty eight thousand"
+  }
+ },
+ "voices": [
+  {
+   "file": "voice-village.mp3",
+   "element": "voice-village",
+   "at": [
+    [
+     45.82,
+     -4.51
+    ],
+    [
+     87.16,
+     -47.03
+    ],
+    [
+     22.82,
+     -66.14
+    ],
+    [
+     7.92,
+     -41.9
+    ],
+    [
+     23.38,
+     -15.7
+    ]
+   ],
+   "reach": 26,
+   "volume": 0.07,
+   "pause": -1.6,
+   "phases": [
+    "village"
+   ]
+  },
+  {
+   "file": "voice-circle.mp3",
+   "element": "voice-circle",
+   "at": [
+    [
+     45.33,
+     48.63
+    ],
+    [
+     7.25,
+     10.02
+    ]
+   ],
+   "reach": 20,
+   "volume": 0.05,
+   "pause": -1.6,
+   "phases": [
+    "complete"
+   ]
+  }
+ ],
+ "path": {
+  "before": [
+   {
+    "title": "A white ring",
+    "at": [
+     53.06,
+     39.45
+    ],
+    "look": [
+     15.3,
+     12.88,
+     0.23
+    ],
+    "via": [
+     [
+      57.65,
+      43.32
+     ]
+    ],
+    "elements": [
+     "earthwork",
+     "heel",
+     "down"
+    ],
+    "text": "It is about 2900 BCE. There are no great stones yet. People have dug a ring into the grass, with picks made from the antlers of red deer. Under the turf lies chalk, so the new bank shines white from far away. The gap in front of you looks to the place where the sun rises at midsummer. This is Stonehenge before Stonehenge, and it is already a place for the dead.",
+    "know": "The ditch was dug between about 3000 and 2900 BCE. The bank’s height is our estimate.",
+    "shows": [
+     {
+      "on": "The gap in front of you",
+      "look": [
+       38.25,
+       32.21,
+       -0.78
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Carried here to be buried",
+    "at": [
+     34.86,
+     17.59
+    ],
+    "look": [
+     40.03,
+     12.71,
+     -0.73
+    ],
+    "via": [
+     [
+      42.39,
+      35.04
+     ],
+     [
+      33.66,
+      28.34
+     ],
+     [
+      29.71,
+      23.71
+     ]
+    ],
+    "elements": [
+     "burials",
+     "aubrey"
+    ],
+    "text": "Beside these pits lie people who were burned on a pyre and gathered up again. Up to 58 of them have been found. The bones were so burnt that nobody expected them to speak. Then chemists tested 25 skulls. Ten of these people had not lived on this chalk. Their bones fit the west of Britain, perhaps west Wales, where the bluestones come from. Some may have been cremated there and carried here, over 200 kilometres, in a leather bag.",
+    "know": "Burnt bone keeps the strontium of a person’s last years, which shows on what kind of rock their food grew. West Wales is the best match, not a proof."
+   },
+   {
+    "title": "Stones or posts?",
+    "at": [
+     17.51,
+     30.44
+    ],
+    "look": [
+     -10.71,
+     40.66,
+     0.78
+    ],
+    "via": [
+     [
+      29.47,
+      20.89
+     ]
+    ],
+    "elements": [
+     "early-ring",
+     "aubrey"
+    ],
+    "text": "What stood in these 56 pits? One team saw crushed chalk at the bottom and thinks of heavy stones: the bluestones from Wales, standing here five hundred years before the great circle. Others think of timber posts. You can choose. Tap one of them, and change what you see.",
+    "know": "The pits are called Aubrey Holes, after John Aubrey, who noticed hollows here in the 1600s. Both answers are still debated."
+   }
+  ],
+  "village": [
+   {
+    "title": "Come up from the river",
+    "at": [
+     79.67,
+     -66.85
+    ],
+    "look": [
+     22.98,
+     -19.28,
+     1.15
+    ],
+    "via": [
+     [
+      85.8,
+      -71.99
+     ]
+    ],
+    "elements": [
+     "road",
+     "houses",
+     "roadstones",
+     "valley"
+    ],
+    "text": "Midwinter, about 2500 BCE. The sun has just come up behind you. This road of beaten flint leads from the river to a village, and tonight it is full. People have travelled here for weeks, from every part of Britain. They are the people who are raising Stonehenge, three kilometres away. Later writers called such people primitive. Look at what they left behind, and judge for yourself.",
+    "know": "Thousands may have gathered here. The village was used for a short time, perhaps only ten or twenty years, some time between 2535 and 2475 BCE or soon after.",
+    "shows": [
+     {
+      "on": "This road of beaten flint",
+      "look": [
+       61.28,
+       -51.42,
+       -4.09
+      ]
+     },
+     {
+      "on": "They are the people",
+      "look": [
+       15.32,
+       -12.86,
+       3.11
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Pigs that walked across Britain",
+    "at": [
+     55.93,
+     -6.46
+    ],
+    "look": [
+     61.07,
+     -0.34,
+     -0.96
+    ],
+    "via": [
+     [
+      67.41,
+      -56.57
+     ],
+     [
+      48.53,
+      -35.5
+     ],
+     [
+      52.28,
+      -25.59
+     ],
+     [
+      56.41,
+      -16.0
+     ]
+    ],
+    "elements": [
+     "animals",
+     "yards"
+    ],
+    "text": "These pigs grew up somewhere else. A pig’s teeth keep a record of the ground it fed on. Scientists read 131 of them from four feasting places like this one. The animals had come from Scotland, from Wales, from the north of England. Pigs are bad walkers. Somebody drove them for hundreds of kilometres, although there were pigs to be had nearby. It seems that every guest had to bring a gift raised at home.",
+    "know": "The teeth prove that the pigs came from many regions. That each group had to bring its own is the scientists’ explanation. Some of them warn that a few regions can look alike.",
+    "shows": [
+     {
+      "on": "These pigs grew up",
+      "look": [
+       61.07,
+       -0.34,
+       -0.96
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A winter house",
+    "at": [
+     59.44,
+     -22.74
+    ],
+    "look": [
+     59.86,
+     -19.22,
+     -1.64
+    ],
+    "via": [
+     [
+      57.83,
+      -11.98
+     ],
+     [
+      52.28,
+      -24.81
+     ],
+     [
+      59.0,
+      -25.56
+     ],
+     [
+      59.28,
+      -24.08
+     ]
+    ],
+    "elements": [
+     "home",
+     "fittings",
+     "pots",
+     "goods"
+    ],
+    "text": "Come in out of the cold. The floor under you is chalk, crushed, wetted and smoothed to a hard white skin. The hearth burns in the middle. On the left and right are beds, boxes of wood filled with straw and skins. Facing the door stands a dresser, where a family shows its best things. The strange part is this. In Orkney, off the north coast of Scotland, there are stone houses with the same hearth, the same beds and the same dresser. Two ends of the island shared one idea of home.",
+    "know": "Floor, hearth and the slots of the furniture were dug up. Walls and roof are rebuilt from traces. One floor had been plastered again up to seven times.",
+    "shows": [
+     {
+      "on": "The floor under you",
+      "look": [
+       59.62,
+       -21.2,
+       -2.69
+      ]
+     },
+     {
+      "on": "On the left and right",
+      "look": [
+       61.21,
+       -21.39,
+       -2.19
+      ]
+     },
+     {
+      "on": "Facing the door",
+      "look": [
+       59.86,
+       -19.22,
+       -1.64
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The great roast",
+    "at": [
+     43.44,
+     -7.34
+    ],
+    "look": [
+     45.82,
+     -4.51,
+     -0.33
+    ],
+    "via": [
+     [
+      59.28,
+      -24.08
+     ],
+     [
+      59.0,
+      -25.56
+     ],
+     [
+      51.45,
+      -24.25
+     ],
+     [
+      46.61,
+      -17.57
+     ]
+    ],
+    "elements": [
+     "feast",
+     "midden",
+     "pots"
+    ],
+    "text": "Smell it: pork fat in the fire. The pigs were killed at about nine months old, in the middle of winter, so this was one season’s feast. Some bones still hold the tips of flint arrows. Perhaps it was sport. Perhaps it was an honour to shoot the animal that everybody ate. Then they were roasted whole. We know it, because the ends of the leg bones are burnt, where the flesh was thin.",
+    "know": "One rubbish heap alone gave 38,000 bones, and nine in ten were pig. There is hardly any grain here. This was a meat feast.",
+    "shows": [
+     {
+      "on": "Some bones still hold",
+      "look": [
+       45.82,
+       -4.51,
+       -0.23
+      ]
+     }
+    ]
+   },
+   {
+    "title": "What the rubbish tells",
+    "at": [
+     72.04,
+     -12.15
+    ],
+    "look": [
+     78.05,
+     -15.89,
+     -2.43
+    ],
+    "via": [
+     [
+      46.4,
+      -8.6
+     ],
+     [
+      54,
+      -6.4
+     ],
+     [
+      60.5,
+      -8
+     ]
+    ],
+    "elements": [
+     "midden",
+     "animals"
+    ],
+    "text": "Archaeologists love rubbish. In heaps like this they found human and dog droppings, more than four thousand years old. Inside were the eggs of worms. They come from the liver of cattle, eaten half raw. The dogs had been given the same scraps. One dog also carried a worm that lives in river fish. Fish was not eaten in this village. So that dog, like the pigs, had come on a long journey, and had eaten its fish along the way.",
+    "know": "Nineteen droppings were studied. Five held eggs: one from a person, four from dogs.",
+    "shows": [
+     {
+      "on": "One dog also carried",
+      "look": [
+       72.16,
+       -16.68,
+       -2.26
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Milk at the door of the great circle",
+    "at": [
+     26.24,
+     -20.06
+    ],
+    "look": [
+     15.32,
+     -12.86,
+     2.11
+    ],
+    "via": [
+     [
+      66,
+      -12
+     ],
+     [
+      66,
+      -23
+     ],
+     [
+      60.8,
+      -28
+     ],
+     [
+      53.43,
+      -26.56
+     ],
+     [
+      40.23,
+      -29.84
+     ]
+    ],
+    "elements": [
+     "timbers",
+     "platform",
+     "pots"
+    ],
+    "text": "This is the heart of the village: a circle of whole oak trunks. The two giants on each side of the door are over a metre thick. On the platform before it, fires have burned until the chalk turned red. The pots tell something odd. Pork was cooked by the houses. But here, at the circle, many pots held milk, butter or cheese. And most of these people could not digest milk. It was brought to this door for a reason, and we do not know it.",
+    "know": "Fat soaked into the clay shows what was cooked. Most adults of this time lacked the gene to digest milk well.",
+    "shows": [
+     {
+      "on": "The two giants",
+      "look": [
+       17.11,
+       -11.35,
+       2.16
+      ]
+     },
+     {
+      "on": "On the platform before it",
+      "look": [
+       20.07,
+       -16.84,
+       -1.17
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Wood for the living, stone for the dead",
+    "at": [
+     -1.91,
+     2.39
+    ],
+    "look": [
+     30.64,
+     -25.71,
+     1.38
+    ],
+    "via": [
+     [
+      23.69,
+      -15.18
+     ],
+     [
+      16.09,
+      -13.5
+     ],
+     [
+      7.66,
+      -6.43
+     ]
+    ],
+    "elements": [
+     "timbers",
+     "hall"
+    ],
+    "text": "Turn round. At midwinter the sun rises in this door and lights the posts one after another. The circle is almost the same size as Stonehenge, but it is made of wood. In 1998 Ramilisonina, an archaeologist from Madagascar, came to see these monuments. In his country, he said, stone is for the ancestors, and wood is for the living. For him it was plain. Here people lived and feasted. Over there they buried their dead. Nobody can prove it. But the graves are at Stonehenge, and the houses are here. Now follow the shortest day to its end.",
+    "know": "That wood meant the living and stone the dead is an idea, and other specialists disagree. The place of houses, feasts and graves is known from digging.",
+    "shows": [
+     {
+      "on": "Turn round",
+      "look": [
+       30.64,
+       -25.71,
+       1.38
+      ]
+     },
+     {
+      "on": "Here people lived",
+      "look": [
+       24.17,
+       -8.53,
+       1.18
+      ]
+     }
+    ]
+   }
+  ],
+  "complete": [
+   {
+    "title": "The end of the shortest day",
+    "at": [
+     65.06,
+     59.36
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "via": [
+     [
+      69.97,
+      62.84
+     ]
+    ],
+    "elements": [
+     "heel",
+     "ring",
+     "down"
+    ],
+    "text": "You have walked with the others from the village. It is the same day, a few minutes before sunset. On your left stands the Heel Stone, more than thirty tonnes, never shaped by anybody. Ahead, the circle stands black against the sun. The whole monument lies on one line. At midsummer the sun rises behind you. At midwinter it sets in front of you. Today people crowd here in June. But the feast in the village was in December, so this evening was probably the great moment.",
+    "know": "The line of the monument is measured. Which of the two days mattered more is a judgement. The pigs, killed in midwinter, speak for this one.",
+    "shows": [
+     {
+      "on": "On your left stands",
+      "look": [
+       60.3,
+       48.55,
+       0.65
+      ]
+     },
+     {
+      "on": "Ahead, the circle stands",
+      "look": [
+       0.0,
+       0.0,
+       3.0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A yard full of chips",
+    "at": [
+     -1.75,
+     39.84
+    ],
+    "look": [
+     -4.15,
+     35.14,
+     0.46
+    ],
+    "via": [
+     [
+      46.14,
+      41.47
+     ],
+     [
+      32.88,
+      29.26
+     ],
+     [
+      20.21,
+      28.78
+     ]
+    ],
+    "elements": [
+     "yard",
+     "ring"
+    ],
+    "text": "Here the stones were dressed. The ground is white with chips. The tools are these round stones, as hard as the blocks themselves. You lift one and let it fall, again and again, and each blow takes off a little dust. A lost piece of one stone came back from America, where a workman had kept it for sixty years. It answered an old question. Fifty of the fifty two sarsens left come from West Woods, 25 kilometres to the north. Two do not. Perhaps another group brought its own.",
+    "know": "The match was made from the chemistry of the stones. Why stones 26 and 160 differ is not known.",
+    "shows": [
+     {
+      "on": "The tools are these",
+      "look": [
+       -2.15,
+       37.14,
+       -0.14
+      ]
+     },
+     {
+      "on": "Fifty of the fifty two",
+      "look": [
+       -1.33,
+       15.24,
+       2.44
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Carpentry in stone",
+    "at": [
+     15.15,
+     12.75
+    ],
+    "look": [
+     12.67,
+     8.71,
+     3.31
+    ],
+    "via": [
+     [
+      19.45,
+      28.14
+     ],
+     [
+      22.95,
+      19.32
+     ]
+    ],
+    "elements": [
+     "lintels",
+     "ring"
+    ],
+    "text": "Look up. A carpenter would know this at once. On top of each upright sits a knob of stone, and it fits into a hole in the block above. The blocks lock into each other, end to end, like planks. Nobody needs such joints in stone, for the weight alone would hold it. These people built in wood, and they carried their craft over into stone. Every block is cut to a slight curve. The ground slopes, but the ring on top is almost perfectly level, five metres above the grass.",
+    "know": "Joints, curve and level can all be measured today. Whether the ring was ever complete is debated, because some stones are missing.",
+    "shows": [
+     {
+      "on": "The blocks lock",
+      "look": [
+       13.5,
+       7.21,
+       4.31
+      ]
+     },
+     {
+      "on": "The ground slopes",
+      "look": [
+       5.23,
+       14.38,
+       4.42
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The small stones came further",
+    "at": [
+     7.54,
+     5.95
+    ],
+    "look": [
+     11.82,
+     -2.08,
+     0.77
+    ],
+    "via": [
+     [
+      12.62,
+      10.63
+     ],
+     [
+      9.94,
+      8.37
+     ]
+    ],
+    "elements": [
+     "bluestones"
+    ],
+    "text": "These smaller stones look modest. But they are the travellers. Each one was brought from the Preseli Hills in west Wales, about 230 kilometres away. They may have stood in the old pits by the bank for centuries, before anyone thought of the giants. Then they were taken up and set here, in the middle. If the dead of the first Stonehenge came from Wales, these may be their stones.",
+    "know": "That the bluestones come from Preseli is certain. How they travelled, and when they were set in this double arc, is debated.",
+    "shows": [
+     {
+      "on": "Then they were taken up",
+      "look": [
+       4.1,
+       11.28,
+       0.87
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A stone from the end of the island",
+    "at": [
+     0.5,
+     -2.46
+    ],
+    "look": [
+     -3.44,
+     -2.9,
+     0.46
+    ],
+    "via": [
+     [
+      4.08,
+      2.91
+     ]
+    ],
+    "elements": [
+     "altar",
+     "trilithons"
+    ],
+    "text": "This slab does not look like much. In 2024 its story made news around the world. Tiny crystals inside it are like a fingerprint, and that fingerprint does not fit Wales. It fits the far north-east of Scotland, at least 750 kilometres from here. Six tonnes, through forests and over rivers without a road. Perhaps by sea, along the whole coast. Think of the pigs, the dresser from Orkney, and now this stone. It looks as if the whole island had a share in this circle.",
+    "know": "The origin rests on the age of mineral grains and is strong evidence. The way it travelled, and the year in which it came, are unknown.",
+    "shows": [
+     {
+      "on": "Think of the pigs",
+      "look": [
+       1.73,
+       -7.17,
+       3.97
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The sun goes down",
+    "at": [
+     2.46,
+     2.65
+    ],
+    "look": [
+     -5.66,
+     -4.77,
+     2.3
+    ],
+    "via": [
+     [
+      2.69,
+      -0.87
+     ]
+    ],
+    "elements": [
+     "great"
+    ],
+    "text": "Now wait. Those two stones are the tallest of all, almost seven metres above the ground, with two more in the earth. The gap between them is narrow. On this evening the last light of the shortest day comes through it and falls on the place where you stand. Then it is dark. Tomorrow the days grow longer, and everybody knows it, because somebody took the trouble to mark it in stone.",
+    "know": "The line to the midwinter sunset is measured. What people did or said at that moment is lost. One of the two stones fell long ago, so nobody sees this view today."
+   },
+   {
+    "title": "Who were they?",
+    "at": [
+     0.45,
+     1.95
+    ],
+    "look": [
+     6.12,
+     5.15,
+     1.87
+    ],
+    "via": [],
+    "elements": [
+     "ring",
+     "trilithons",
+     "people"
+    ],
+    "text": "Within a few centuries most of them were gone. Around 2450 BCE new people came from the continent, with metal, and with another kind of pot. Old bones show what happened. The ancestry of the people who built this was replaced by about nine tenths. Was it disease, or war, or simply fewer children? Nobody knows. Even their language is lost, down to the last word. But the newcomers did not pull the stones down. They moved the small ones, they carved axes on the great ones, and they buried their own dead within sight of them. It had become their place too.",
+    "know": "The change is measured in ancient DNA from many graves. The carvings of axes are centuries younger than our year, so you do not see them here.",
+    "shows": [
+     {
+      "on": "But the newcomers did not",
+      "look": [
+       -6.78,
+       2.92,
+       4.11
+      ]
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "title": "What is left",
+    "at": [
+     43.96,
+     40.94
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "via": [
+     [
+      50.08,
+      46.1
+     ]
+    ],
+    "elements": [
+     "ring",
+     "lintels",
+     "heel"
+    ],
+    "text": "This is Stonehenge today, with the visitors left out. Seventeen of the thirty uprights still stand, with six of their lintels. The rest fell, or were broken up and carried away. Until 1915 you could even buy Stonehenge. A local man did, at an auction, and three years later he gave it to the nation.",
+    "know": "We show today’s ruin from published plans, not from a scan. Fallen stones are placed by eye."
+   },
+   {
+    "title": "The broken giant",
+    "at": [
+     -1.98,
+     0.03
+    ],
+    "look": [
+     -4.63,
+     -5.99,
+     3.08
+    ],
+    "via": [
+     [
+      28.66,
+      28.06
+     ],
+     [
+      18.04,
+      15.84
+     ],
+     [
+      7.08,
+      5.57
+     ]
+    ],
+    "elements": [
+     "great",
+     "altar"
+    ],
+    "text": "Of the Great Trilithon one stone still stands. On its top you can see the knob that held the lintel. Its partner lies in pieces across the Altar Stone, and hides it. That is why the stone from Scotland kept its secret for so long. Most visitors never knew that it was there.",
+    "know": "Stone 56 leaned badly and was set straight in 1901.",
+    "shows": [
+     {
+      "on": "Its partner lies",
+      "look": [
+       -2.8,
+       -3.66,
+       0.36
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Still a gathering",
+    "at": [
+     4.97,
+     4.19
+    ],
+    "look": [
+     -24.32,
+     -2.17,
+     3.39
+    ],
+    "via": [
+     [
+      0.57,
+      0.87
+     ]
+    ],
+    "elements": [
+     "trilithons",
+     "ring"
+    ],
+    "text": "Twice a year the ropes come down, and thousands of people walk in among the stones to wait for the sun. They come from all over the island, and from much further. They eat and sing, and nobody can say exactly why this place matters to them so much. After four and a half thousand years, that part has not changed.",
+    "know": "English Heritage opens the stones to visitors for the solstices."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "darvill2012",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "T. Darvill, P. Marshall, M. Parker Pearson, G. Wainwright, Stonehenge remodelled, Antiquity 86, 2012",
+   "url": "https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/A118920A90FB7CCB2838CEEB10BE477D/S0003598X00048225a.pdf/stonehenge_remodelled.pdf",
+   "note": "Main source for the stages and their dates."
+  },
+  {
+   "id": "nash2020",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "D. Nash and others, Origins of the sarsen megaliths at Stonehenge, Science Advances 6, 2020",
+   "url": "https://doi.org/10.1126/sciadv.abc0133",
+   "note": "Also has a plan of the stones that stand and lie today (CC BY)."
+  },
+  {
+   "id": "clarke2024",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "A. Clarke and others, A Scottish provenance for the Altar Stone of Stonehenge, Nature 632, 2024",
+   "url": "https://doi.org/10.1038/s41586-024-07652-1"
+  },
+  {
+   "id": "snoeck2018",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "C. Snoeck and others, Strontium isotope analysis on cremated human remains from Stonehenge, Scientific Reports 8, 2018",
+   "url": "https://doi.org/10.1038/s41598-018-28969-8"
+  },
+  {
+   "id": "madgwick2019",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "R. Madgwick and others, Multi-isotope analysis reveals that feasts in the Stonehenge environs drew people and animals from throughout Britain, Science Advances 5, 2019",
+   "url": "https://doi.org/10.1126/sciadv.aau6078"
+  },
+  {
+   "id": "craig2015",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "O. Craig and others, Feeding Stonehenge: cuisine and consumption at the Late Neolithic site of Durrington Walls, Antiquity 89, 2015",
+   "url": "https://eprints.whiterose.ac.uk/93098/"
+  },
+  {
+   "id": "mitchell2022",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "P. Mitchell and others, Intestinal parasites in the Neolithic population who built Stonehenge, Parasitology 149, 2022",
+   "url": "https://doi.org/10.1017/S0031182022000476"
+  },
+  {
+   "id": "olalde2018",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "I. Olalde and others, The Beaker phenomenon and the genomic transformation of northwest Europe, Nature 555, 2018",
+   "url": "https://doi.org/10.1038/nature25738"
+  },
+  {
+   "id": "pp-su",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "M. Parker Pearson and others, papers of the Stonehenge Riverside Project on Durrington Walls",
+   "url": "https://eprints.whiterose.ac.uk/112443/",
+   "note": "Houses, avenue and plaster floors."
+  },
+  {
+   "id": "sal29",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "G. Wainwright, I. Longworth, Durrington Walls: excavations 1966-1968, Society of Antiquaries of London, 1971",
+   "url": "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-3630-1/dissemination/SAL_vol_XXIX.pdf",
+   "note": "Table II gives the rings of the timber circle."
+  },
+  {
+   "id": "teather2019",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "A. Teather, A. Chamberlain, M. Parker Pearson, The chalk drums from Folkton and Lavant: measuring devices from the time of Stonehenge, 2019",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/10064580/"
+  },
+  {
+   "id": "abbott2012",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "M. Abbott, H. Anderson-Whymark, Stonehenge laser scan: archaeological analysis report, English Heritage, 2012",
+   "url": "https://historicengland.org.uk/research/results/reports/32-2012"
+  },
+  {
+   "id": "eh-building",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "English Heritage, Building Stonehenge",
+   "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/"
+  },
+  {
+   "id": "eh-history",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "English Heritage, History of Stonehenge",
+   "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history"
+  },
+  {
+   "id": "eh-houses",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "English Heritage, Neolithic Houses",
+   "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/neolithic-houses/"
+  },
+  {
+   "id": "archaeology2008",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Archaeology magazine, interview and report on Durrington Walls, 2008",
+   "url": "https://archive.archaeology.org/0801/etc/henge.html",
+   "note": "Ramilisonina’s idea of wood for the living and stone for the ancestors."
+  },
+  {
+   "id": "sciencedaily2007",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Neolithic village found near Stonehenge, ScienceDaily, 30 January 2007",
+   "url": "https://www.sciencedaily.com/releases/2007/01/070130191755.htm"
+  },
+  {
+   "id": "ras",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Royal Astronomical Society, Stonehenge (leaflet)",
+   "url": "https://www.ras.ac.uk/sites/default/files/2018-06/Stonehenge.LowRes.pdf"
+  },
+  {
+   "id": "barclay1895",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "E. Barclay, Stonehenge and its earth-works, London, 1895",
+   "url": "https://archive.org/details/stonehengeitsear00barc",
+   "note": "Out of copyright. Distances and heights of single stones."
+  },
+  {
+   "id": "scarf",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Scottish Archaeological Research Framework, Neolithic: clothing and adornment",
+   "url": "https://scarf.scot/?p=659"
+  },
+  {
+   "id": "wiki-qr",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, Q and R Holes",
+   "url": "https://en.wikipedia.org/wiki/Q_and_R_Holes"
+  },
+  {
+   "id": "terrarium",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Terrain Tiles on AWS, with laser heights of the Environment Agency",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "note": "Contains public sector information licensed under the Open Government Licence v3.0."
+  }
+ ]
+}
