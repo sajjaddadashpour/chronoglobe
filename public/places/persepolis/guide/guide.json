@@ -1658,5 +1658,479 @@
   ],
   "seconds": 17.0,
   "words": "c50e86089894"
+ },
+ "hands-ask-0": {
+  "at": [
+   [
+    0.0,
+    "Who were they?"
+   ],
+   [
+    1.45,
+    "People from many lands."
+   ],
+   [
+    3.49,
+    "The lists name Egyptians who cut stone, Syrians, Greeks from Ionia, and Babylonians."
+   ],
+   [
+    9.54,
+    "Carians, from the southwest of Turkey, worked the gold."
+   ],
+   [
+    13.74,
+    "Local people surely worked here too, but the lists do not always say where someone came from."
+   ],
+   [
+    19.46,
+    "Often the clerk wrote one word, kurtash, and a number."
+   ],
+   [
+    23.46,
+    "It means something like workers."
+   ]
+  ],
+  "seconds": 25.3,
+  "words": "628039ee32ce"
+ },
+ "hands-ask-1": {
+  "at": [
+   [
+    0.0,
+    "Were they slaves?"
+   ],
+   [
+    1.7,
+    "Scholars do not agree."
+   ],
+   [
+    3.73,
+    "One says that they were not enslaved prisoners."
+   ],
+   [
+    7.08,
+    "The state recruited them and paid them."
+   ],
+   [
+    9.77,
+    "Another says that it was mixed."
+   ],
+   [
+    12.08,
+    "Some were prisoners of war held as slaves, some were free and earned wages, and some were working off a duty to the king."
+   ],
+   [
+    19.66,
+    "The tablets almost never tell us which."
+   ]
+  ],
+  "seconds": 22.2,
+  "words": "cd580ca31f6e"
+ },
+ "hands-ask-2": {
+  "at": [
+   [
+    0.0,
+    "What did they earn?"
+   ],
+   [
+    1.7,
+    "First of all, food."
+   ],
+   [
+    3.53,
+    "A man's usual share was thirty quarts of grain a month, about a litre a day."
+   ],
+   [
+    8.74,
+    "Stone workers at Persepolis got just that."
+   ],
+   [
+    11.95,
+    "Women usually got less, and children less again."
+   ],
+   [
+    15.4,
+    "Later lists count in silver, but much of it was handed over as sheep and wine."
+   ],
+   [
+    20.48,
+    "A sheep stood for 3 shekels, and a jar of wine for one."
+   ]
+  ],
+  "seconds": 24.0,
+  "words": "56f25c0dc7e0"
+ },
+ "hands-ask-3": {
+  "at": [
+   [
+    0.0,
+    "What is still not known?"
+   ],
+   [
+    1.89,
+    "What the workers themselves would say."
+   ],
+   [
+    4.38,
+    "Every one of these lists was written by an office, for an office."
+   ],
+   [
+    8.96,
+    "It counts people, and it does not listen to them."
+   ],
+   [
+    12.11,
+    "We also have only about fifty years of lists, and many words in the lists are still guesses."
+   ],
+   [
+    18.05,
+    "Nobody can say how many people built Persepolis."
+   ]
+  ],
+  "seconds": 21.2,
+  "words": "56b2014fd577"
+ },
+ "hands-bread-0": {
+  "at": [
+   [
+    0.0,
+    "We have jumped back to 500 BCE."
+   ],
+   [
+    3.08,
+    "The great Apadana is still going up."
+   ],
+   [
+    5.91,
+    "Now do the sum of the storekeeper."
+   ],
+   [
+    8.44,
+    "One man eats about a litre of grain a day."
+   ],
+   [
+    11.76,
+    "A thousand men need a thousand litres, every day, before a single stone is lifted."
+   ],
+   [
+    17.26,
+    "That is why there are so many tablets."
+   ]
+  ],
+  "seconds": 19.4,
+  "words": "55305a0ce860"
+ },
+ "hands-bread-1": {
+  "at": [
+   [
+    0.0,
+    "Workers moved from place to place, and the king's stores fed them on the way."
+   ],
+   [
+    5.06,
+    "One day a guide came to a store with five hundred and forty seven Egyptian workers and a sealed letter."
+   ],
+   [
+    12.33,
+    "They were given wine, about a third of a litre each."
+   ],
+   [
+    15.68,
+    "They were on their way to a place called Tamukkan, and not to Persepolis."
+   ]
+  ],
+  "seconds": 20.1,
+  "words": "a62748139646"
+ },
+ "hands-bread-2": {
+  "at": [
+   [
+    0.0,
+    "Two hundred and one Syrians, Egyptians and Greeks worked for half a year on a columned hall like this one."
+   ],
+   [
+    7.1,
+    "Their pay was counted in silver, but it came as sheep and wine."
+   ],
+   [
+    11.28,
+    "And it came late."
+   ],
+   [
+    12.94,
+    "The orders to pay were written one to six months after the work was done."
+   ],
+   [
+    17.62,
+    "Some things have not changed."
+   ]
+  ],
+  "seconds": 19.4,
+  "words": "ae8c7ecdb1a2"
+ },
+ "hands-hub": {
+  "at": [
+   [
+    0.0,
+    "This is where the answer lay."
+   ],
+   [
+    2.26,
+    "More than 750 clay tablets and pieces were found in this Treasury, and thousands more in a corner of the terrace."
+   ],
+   [
+    10.63,
+    "They are not stories."
+   ],
+   [
+    12.49,
+    "They are lists: who worked, for how long, and what they were given."
+   ],
+   [
+    16.76,
+    "Ask them a question."
+   ]
+  ],
+  "seconds": 18.2,
+  "words": "3bcf6fcb1d3c"
+ },
+ "hands-lead-0": {
+  "at": [
+   [
+    0.0,
+    "The words carved behind these walls name kings."
+   ],
+   [
+    3.44,
+    "Xerxes built this gate, they say, and Darius built that palace."
+   ],
+   [
+    8.0,
+    "The ones we read here do not name a single worker."
+   ],
+   [
+    11.55,
+    "But somebody cut the stone, carried it up and baked the bread."
+   ],
+   [
+    15.54,
+    "Let us look for them."
+   ]
+  ],
+  "seconds": 16.8,
+  "words": "3710ee67130f"
+ },
+ "hands-lead-1": {
+  "at": [
+   [
+    0.0,
+    "One clay tablet gives us a crowd."
+   ],
+   [
+    2.67,
+    "In the days of king Artaxerxes, more than eleven hundred men were paid for work at Persepolis, on something that led to a columned hall."
+   ],
+   [
+    11.22,
+    "The man who read the tablet thought of this great hall, or of the gate in front of it."
+   ],
+   [
+    16.3,
+    "The clerk wrote down how many they were."
+   ],
+   [
+    18.82,
+    "He did not write their names."
+   ]
+  ],
+  "seconds": 20.5,
+  "words": "83d3f0e10e20"
+ },
+ "hands-names-0": {
+  "at": [
+   [
+    0.0,
+    "Look above the doors and windows."
+   ],
+   [
+    2.51,
+    "The curved top with its rows of leaves is a shape from Egypt."
+   ],
+   [
+    6.66,
+    "The hands may have come from there too."
+   ],
+   [
+    9.22,
+    "One tablet pays stone workers who came from Egypt to Persepolis, to make the writing for a columned hall."
+   ],
+   [
+    16.04,
+    "They were paid in sheep."
+   ]
+  ],
+  "seconds": 17.4,
+  "words": "b11bbfd4dcaf"
+ },
+ "hands-names-1": {
+  "at": [
+   [
+    0.0,
+    "In a real quarry, just off the corner of the terrace, someone cut a few Greek letters."
+   ],
+   [
+    5.68,
+    "They say: I belong to Pytharchos."
+   ],
+   [
+    8.47,
+    "Close by, another man left his name, Nikon."
+   ],
+   [
+    12.24,
+    "Perhaps Pytharchos ran this rock face with his men, and the rock itself is speaking."
+   ],
+   [
+    17.84,
+    "This quarry is our picture."
+   ],
+   [
+    20.05,
+    "The letters are still in the real one."
+   ]
+  ],
+  "seconds": 22.0,
+  "words": "d332bae4be03"
+ },
+ "hands-names-2": {
+  "at": [
+   [
+    0.0,
+    "The masons who cut the bases of these columns left small signs in the stone."
+   ],
+   [
+    5.29,
+    "The excavator believed that each sign was one man."
+   ],
+   [
+    9.05,
+    "Some signs turn up in every part of this Treasury, which was built in three stages."
+   ],
+   [
+    14.48,
+    "So a few men may have worked here for much of their lives."
+   ],
+   [
+    18.12,
+    "We have not drawn the signs on our bases."
+   ]
+  ],
+  "seconds": 20.6,
+  "words": "9c7470890d50"
+ },
+ "hands-women-0": {
+  "at": [
+   [
+    0.0,
+    "In one winter month, in the time of Xerxes, this Treasury paid more than thirteen hundred workers at Persepolis."
+   ],
+   [
+    7.16,
+    "The biggest group was the women, more than five hundred of them."
+   ],
+   [
+    11.33,
+    "The rest were men, boys and girls."
+   ],
+   [
+    14.04,
+    "About three hundred women got five shekels each."
+   ],
+   [
+    17.29,
+    "About two hundred and seventy men got exactly the same."
+   ]
+  ],
+  "seconds": 20.8,
+  "words": "59f1d18ecc80"
+ },
+ "hands-women-1": {
+  "at": [
+   [
+    0.0,
+    "Some women led."
+   ],
+   [
+    1.66,
+    "On a list of treasury workers from Shiraz, one woman is called chief, and she draws fifty quarts of grain a month."
+   ],
+   [
+    9.01,
+    "A man's usual share was thirty."
+   ],
+   [
+    11.44,
+    "In more than thirty tablets, some women are given more than the men beside them."
+   ],
+   [
+    16.71,
+    "The scholar who read them thought that these women were in charge, or had a special skill."
+   ]
+  ],
+  "seconds": 21.6,
+  "words": "57ff16bd537f"
+ },
+ "hands-women-2": {
+  "at": [
+   [
+    0.0,
+    "The excavator called this wing the harem, a place where royal women live shut away."
+   ],
+   [
+    5.38,
+    "The tablets show something else."
+   ],
+   [
+    7.74,
+    "A lady called Irdabama had workers of her own."
+   ],
+   [
+    11.13,
+    "In a single month, nearly five hundred of them drew grain at Shiraz."
+   ],
+   [
+    15.63,
+    "She was most likely a relative of king Darius, but nobody knows how."
+   ]
+  ],
+  "seconds": 19.8,
+  "words": "a14eb32b3168"
+ },
+ "hands-women-3": {
+  "at": [
+   [
+    0.0,
+    "Here is the most human list of all."
+   ],
+   [
+    2.59,
+    "At Persepolis, twenty three Greek women had just had a baby, and each was given extra grain."
+   ],
+   [
+    8.79,
+    "For a boy it was twenty quarts, and for a girl ten."
+   ],
+   [
+    12.6,
+    "That was the rule."
+   ],
+   [
+    14.27,
+    "It is unfair to our eyes, but it tells us that they lived here, worked here and raised children here."
+   ]
+  ],
+  "seconds": 20.1,
+  "words": "cf43db1f2152"
  }
 }

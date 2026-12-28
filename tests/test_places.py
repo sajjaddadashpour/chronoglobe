@@ -153,8 +153,8 @@ class Models(unittest.TestCase):
                 return {f: size(os.path.join(PLACES, d, f)) for f in os.listdir(os.path.join(PLACES, d)) if os.path.isfile(os.path.join(PLACES, d, f))}
             large, small = {**folder('surfaces'), **folder(s)}, {**folder('surfaces/small'), **folder(f'{s}/small')}
             self.assertEqual(set(small), {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
-            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'fine-', 'piece-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
-            small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-'))}
+            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
+            small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-', 'crew-'))}
             for ph in load(s)['phases']:
                 fine = f'fine-{ph["id"]}.webp'
                 own = sum(large[f] for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json'))
@@ -168,6 +168,12 @@ class Models(unittest.TestCase):
             near = {f: n for f, n in large.items() if f.startswith('piece-')}  # showpieces come when a visitor walks up to them
             self.assertLess(sum(near.values()), 9e6)
             self.assertLess(sum({**near, **small_own}.get(f, 0) for f in near), 4.2e6)
+            for c in load(s).get('crews', []):  # a company of figures, fetched near its building
+                crew = {f: n for f, n in large.items() if f.startswith(f'crew-{c["name"]}')}
+                self.assertEqual(len(crew), 3, c['name'])
+                self.assertLess(sum(crew.values()), 3.5e6)
+                self.assertLess(sum({**crew, **small_own}.get(f, 0) for f in crew), 1.8e6)
+                self.assertIn(c['element'], {e['id'] for e in load(s)['elements']})
 
     def test_lines_on_the_ground(self):
         for s in places3d.SLUGS:
@@ -222,6 +228,7 @@ class Models(unittest.TestCase):
                 self.assertEqual((b[:4], struct.unpack_from('<I', b, 8)[0]), (b'glTF', len(b)))
                 g = json.loads(b[20:20 + struct.unpack_from('<I', b, 12)[0]])
                 there = {e['id'] for e in p['elements'] if e['phases'][ph['id']] != 'absent'} - {v['element'] for v in [*p.get('voices', []), *tunes(p)]}  # a sound has a record but no shape
+                there -= {c['element'] for c in p.get('crews', [])}  # a crew has its own files, fetched when a visitor comes near
                 seen = {n['extras']['element'] for n in g['nodes']} | {q['element'] for q in g['scenes'][0]['extras']['props']}
                 self.assertEqual(seen, there, ph['id'])
 
@@ -249,9 +256,10 @@ class Pages(unittest.TestCase):
     def test_a_road_names_the_carved_groups(self):
         for s in places3d.SLUGS:
             p = load(s)
-            for r in p.get('roads', []):
-                carved = {g['d'] for g in load(s, f'walk-{r["phase"]}.json').get('groups', [])}
-                self.assertEqual(carved, {q['d'] for q in r.get('peoples', [])}, 'every carved group can be asked about, and no other')
+            for phase in {r['phase'] for r in p.get('roads', [])}:
+                carved = load(s, f'walk-{phase}.json').get('groups', [])
+                asked = [q['d'] for r in p['roads'] if r['phase'] == phase for q in r.get('peoples', [])]
+                self.assertEqual(sorted({g['d'] for g in carved}), sorted(asked), 'every carved group can be asked about on one road, and no other')
 
     def test_routes(self):
         self.assertEqual(places3d.route('/place/persepolis/3d'), (301, 'location', '/place/persepolis/3d/'))

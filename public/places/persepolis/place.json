@@ -2196,7 +2196,7 @@
     "How the robe was cut. We follow Herzfeld's reading, as Schmidt reports it: one wide cloth with a slit for the head, open at the sides and belted. Other scholars think of a cape and a skirt.",
     "The patterns on the robes. We drew them in the manner of the glazed brick guards of Susa, and did not copy a single brick.",
     "The felt of the caps and hoods, the border down the front of the coats, and the fall of the overcoat.",
-    "Faces, bodies, ages and skin. They are nobody's portrait. No women are shown because the carvings here show none; women did live and work at Persepolis."
+    "Faces, bodies, ages and skin. They are nobody's portrait. Only men are shown among them, as on the carvings. Women are shown at work in the Treasury, whose lists count them."
    ],
    "sources": [
     {
@@ -2223,6 +2223,50 @@
    "phases": {
     "before": "absent",
     "building": "standing",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "treasury-people",
+   "building": "treasury",
+   "name": "Clerks and women in the Treasury",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the lists, the two kinds of writing, the cloth and the spindle whorls are attested; the people and the scene are ours.",
+   "what": "Two clerks at a table, one writing on clay with a stylus and one with ink on leather, and four women with cloth and wool. The lists found here count women among the paid workers.",
+   "assumed": [
+    "What the women do. The tablet that counts 552 women does not say what work they did. We show spinning and folding cloth because burned cloth and spindle whorls lay in this building.",
+    "That the work was done in this hall. The cloth was found in other rooms of the Treasury.",
+    "Their dress. No picture of a working woman at Persepolis is known. Pictures from elsewhere in the empire show long dresses with wide sleeves, a long plait or a veil, and an open face. The plain cut and the colours are ours.",
+    "The dress of the clerks, the table, the balance, the bench and the baskets.",
+    "Faces, bodies, ages and skin. They are nobody's portrait."
+   ],
+   "sources": [
+    {
+     "id": "cameron1948",
+     "says": "Tablet 39 counts 552 women among the workers paid at Persepolis in the winter of 466 BCE (pp. 145-146)."
+    },
+    {
+     "id": "hallock1969",
+     "says": "Hides went to the treasuries, probably as writing material; there are \"Babylonian scribes (writing) on hides\", presumably in Aramaic (pp. 4 and 14; PF 1810, PF 1947)."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "A pile of charred cloth and a clay whorl in the north-east rooms of the Treasury (p. 185), charred cloth in the archive rooms (pp. 173, 175), and two plain spindle whorls of clay and stone in one room (p. 192). The excavator did not take the whorls as a sign of what that room was for."
+    },
+    {
+     "id": "iranica-women-art",
+     "says": "Women on seals and pendants wear a long dress with wide sleeves, and their hair in a long braid or under a veil."
+    },
+    {
+     "id": "iranica-clothing",
+     "says": "The hair of women often hangs in a single plait behind. Some wear a cloth over head and neck, but the face is always uncovered."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
     "complete": "standing",
     "burned": "absent"
    }
@@ -2418,6 +2462,121 @@
     "complete": "standing",
     "burned": "absent"
    }
+  }
+ ],
+ "crews": [
+  {
+   "name": "treasury",
+   "element": "treasury-people",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    176,
+    -93
+   ],
+   "near": 60,
+   "who": [
+    [
+     "desk",
+     164.9,
+     -94.9,
+     -2.93,
+     0
+    ],
+    [
+     "clerk",
+     164.0,
+     -94.55,
+     -2.93,
+     0
+    ],
+    [
+     "inkman",
+     163.95,
+     -95.45,
+     -2.93,
+     0.12
+    ],
+    [
+     "folder",
+     166.5,
+     -93.95,
+     -2.93,
+     -2.5
+    ],
+    [
+     "elder",
+     166.9,
+     -95.95,
+     -2.93,
+     2.7
+    ],
+    [
+     "stores",
+     177.4,
+     -99.55,
+     -2.93,
+     1.5708
+    ],
+    [
+     "spinner",
+     175.5,
+     -99.1,
+     -2.93,
+     0.7
+    ],
+    [
+     "folder",
+     178.1,
+     -98.25,
+     -2.93,
+     3.5
+    ],
+    [
+     "elder",
+     179.7,
+     -99.1,
+     -2.93,
+     2.7
+    ],
+    [
+     "chief",
+     192.3,
+     -96.0,
+     -2.93,
+     0.25
+    ],
+    [
+     "spinner",
+     190.6,
+     -95.3,
+     -2.93,
+     -0.3
+    ]
+   ],
+   "things": [
+    "desk",
+    "stores"
+   ],
+   "solids": [
+    [
+     164.5,
+     165.3,
+     -95.8,
+     -94.0,
+     -2.93,
+     -2.1
+    ],
+    [
+     176.6,
+     178.2,
+     -100.1,
+     -99.2,
+     -2.93,
+     -2.2
+    ]
+   ]
   }
  ],
  "not_shown": [
@@ -5258,6 +5417,14 @@
    "note": "Read on 2026-12-26 with a web reader that returns summaries and short quotes."
   },
   {
+   "id": "iranica-women-art",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Achaemenid visual representations of women\", Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/articles/achaemenid-visual-representations-of-women/",
+   "note": "Read on 2026-12-27 with a web reader that returns summaries and short quotes."
+  },
+  {
    "id": "iranica-music",
    "tier": "reference",
    "opened": "yes",
@@ -5341,7 +5508,7 @@
    "opened": "yes",
    "cite": "George G. Cameron, Persepolis Treasury Tablets, OIP 65, 1948",
    "url": "https://isac-assets.s3.amazonaws.com/isac-publications/oip65.pdf",
-   "note": "The wages paid in silver by the treasury, free from its publisher. Opened, and read for tablets 9 and 24."
+   "note": "The wages paid in silver by the treasury, free from its publisher. Opened, and read for tablets 9, 15, 24, 39 and 79 and the chapters on pay."
   },
   {
    "id": "hallock1969",
@@ -5349,7 +5516,7 @@
    "opened": "yes",
    "cite": "Richard T. Hallock, Persepolis Fortification Tablets, OIP 92, 1969",
    "url": "https://isac-assets.s3.amazonaws.com/isac-publications/oip92.pdf",
-   "note": "The rations, herds and journeys, free from its publisher. Opened, and read for the camels and the sheep taken as tax."
+   "note": "The rations, herds and journeys, free from its publisher. Opened, and read for the camels, the sheep taken as tax, and the rations of workers and mothers."
   },
   {
    "id": "iranica-satrapies",
@@ -5425,6 +5592,30 @@
    "tier": "reference",
    "opened": "yes",
    "note": "It speaks the guide."
+  },
+  {
+   "id": "iranica-class",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Pierre Briant, \"Class System ii. In the Median and Achaemenid Periods\", Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/?p=9786",
+   "note": "Read on 2026-12-27 with a web reader that returns summaries and short quotes."
+  },
+  {
+   "id": "iranica-barda",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Muhammad A. Dandamayev, \"Barda and Barda-dari i. Achaemenid Period\", Encyclopaedia Iranica",
+   "url": "https://iranicaonline.org/articles/barda-i",
+   "note": "Read on 2026-12-27 with a web reader that returns summaries."
+  },
+  {
+   "id": "pytharchos",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "National Hellenic Research Foundation, Greek graffiti of the quarry at Persepolis, Iranohellenica",
+   "url": "https://iranohellenica.eie.gr/node/2260",
+   "note": "A preliminary draft page, which lists the scholarly editions. Read on 2026-12-27 with a web reader."
   }
  ],
  "roads": [
@@ -6106,6 +6297,475 @@
         {
          "id": "schmidt1953",
          "says": "Gardens \"undoubtedly existed at all feasible spots on the Terrace\" (p. 42)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hands",
+   "name": "Who built Persepolis?",
+   "phase": "complete",
+   "choose": "Choose what to follow",
+   "mark": {
+    "name": "Who built all this?",
+    "at": [
+     161.9,
+     -94.9,
+     -1.5
+    ],
+    "face": [
+     1,
+     0
+    ],
+    "reach": 26
+   },
+   "lead": [
+    {
+     "title": "Whose hands?",
+     "at": [
+      -149,
+      125.5
+     ],
+     "look": [
+      -40,
+      125.5,
+      1
+     ],
+     "via": [],
+     "label": "debated",
+     "text": "The words carved behind these walls name kings. Xerxes built this gate, they say, and Darius built that palace. The ones we read here do not name a single worker. But somebody cut the stone, carried it up and baked the bread. Let us look for them.",
+     "elements": [
+      "terrace"
+     ],
+     "sources": [
+      {
+       "id": "livius-xpa",
+       "says": "Xerxes on the gate: he built it, and so did his father."
+      },
+      {
+       "id": "livius-dpa",
+       "says": "The inscription over the doors of the Palace of Darius names the king who built it."
+      },
+      {
+       "id": "schmidt1953",
+       "says": "The building inscriptions, place by place. That no worker is named is our own reading of the texts shown on this walk, not of every text at the site."
+      }
+     ]
+    },
+    {
+     "title": "More than eleven hundred men",
+     "at": [
+      112,
+      40
+     ],
+     "look": [
+      150,
+      14,
+      8
+     ],
+     "via": [],
+     "lens": 1.1,
+     "label": "debated",
+     "text": "One clay tablet gives us a crowd. In the days of king Artaxerxes, more than eleven hundred men were paid for work at Persepolis, on something that led to a columned hall. The man who read the tablet thought of this great hall, or of the gate in front of it. The clerk wrote down how many they were. He did not write their names.",
+     "elements": [
+      "hundred-columns"
+     ],
+     "sources": [
+      {
+       "id": "cameron1948",
+       "says": "Tablet 79, year 5 of Artaxerxes I, about 459 BCE: 1,149 men by the scholar's count, \"employed perhaps on a gateway leading to the 'Hundred-Column Hall'\" (pp. 194-196). He gives other readings too."
+      }
+     ]
+    }
+   ],
+   "hub": {
+    "title": "The pay lists",
+    "at": [
+     171.2,
+     -94.9
+    ],
+    "look": [
+     150,
+     -94.9,
+     -1
+    ],
+    "via": [],
+    "label": "confirmed",
+    "text": "This is where the answer lay. More than 750 clay tablets and pieces were found in this Treasury, and thousands more in a corner of the terrace. They are not stories. They are lists: who worked, for how long, and what they were given. Ask them a question.",
+    "elements": [
+     "treasury",
+     "treasury-people"
+    ],
+    "sources": [
+     {
+      "id": "cameron1948",
+      "says": "More than 750 tablets and fragments from the Treasury."
+     },
+     {
+      "id": "iranica-tablets",
+      "says": "The Fortification archive, 509-494 BCE, with 20,000 to 25,000 tablets, and the Treasury archive, 492-457 BCE."
+     }
+    ],
+    "asks": [
+     {
+      "ask": "Who were they?",
+      "label": "confirmed",
+      "text": [
+       "People from many lands. The lists name Egyptians who cut stone, Syrians, Greeks from Ionia, and Babylonians. Carians, from the southwest of Turkey, worked the gold.",
+       "Local people surely worked here too, but the lists do not always say where someone came from. Often the clerk wrote one word, kurtash, and a number. It means something like workers."
+      ],
+      "sources": [
+       {
+        "id": "cameron1948",
+        "says": "Egyptian stone workers in tablet 9, Syrians, Egyptians and Ionians in tablet 15, Carian goldworkers in tablet 37 (pp. 14-15, 95-96, 110-111)."
+       },
+       {
+        "id": "hallock1969",
+        "says": "Babylonian workers at a place called Kurra (PF 868, p. 251). Many groups have no word for their origin (p. 28)."
+       },
+       {
+        "id": "schmidt1953",
+        "says": "\"In addition to native artisans and workmen\" the tablets mention Egyptians, Syrians, Carians and Ionians (p. 161, note 34)."
+       }
+      ]
+     },
+     {
+      "ask": "Were they slaves?",
+      "label": "debated",
+      "text": [
+       "Scholars do not agree. One says that they were not enslaved prisoners. The state recruited them and paid them.",
+       "Another says that it was mixed. Some were prisoners of war held as slaves, some were free and earned wages, and some were working off a duty to the king. The tablets almost never tell us which."
+      ],
+      "sources": [
+       {
+        "id": "iranica-class",
+        "says": "Pierre Briant: \"workers who were recruited and paid by the state\"."
+       },
+       {
+        "id": "iranica-barda",
+        "says": "Muhammad Dandamayev: their legal status varied, and in time the word came to mean simply \"worker\"."
+       },
+       {
+        "id": "hallock1969",
+        "says": "Some workers are called conscripted: \"why should slaves be conscripted?\" (p. 34)."
+       }
+      ]
+     },
+     {
+      "ask": "What did they earn?",
+      "label": "confirmed",
+      "text": [
+       "First of all, food. A man's usual share was thirty quarts of grain a month, about a litre a day. Stone workers at Persepolis got just that. Women usually got less, and children less again.",
+       "Later lists count in silver, but much of it was handed over as sheep and wine. A sheep stood for 3 shekels, and a jar of wine for one."
+      ],
+      "sources": [
+       {
+        "id": "hallock1969",
+        "says": "\"The usual monthly ration for men is 3 BAR (30 quarts)\" (p. 5). Men moved to Persepolis as stonemasons received 3 BAR each (PF 1825 and 1852, pp. 501 and 509). The litre a day is our arithmetic."
+       },
+       {
+        "id": "cameron1948",
+        "says": "\"One sheep for three shekels\", one jar of wine for one shekel (for example tablet 15, p. 110)."
+       }
+      ]
+     },
+     {
+      "ask": "What is still not known?",
+      "label": "debated",
+      "text": [
+       "What the workers themselves would say. Every one of these lists was written by an office, for an office. It counts people, and it does not listen to them.",
+       "We also have only about fifty years of lists, and many words in the lists are still guesses. Nobody can say how many people built Persepolis."
+      ],
+      "sources": [
+       {
+        "id": "iranica-tablets",
+        "says": "The years of the two archives."
+       },
+       {
+        "id": "hallock1969",
+        "says": "Many words are marked as uncertain, among them the names of whole trades."
+       }
+      ]
+     }
+    ]
+   },
+   "ways": [
+    {
+     "id": "women",
+     "name": "The women on the lists",
+     "hint": "Equal pay, a chief, a lady with her own workers, and grain for a new baby",
+     "stops": [
+      {
+       "title": "More women than men",
+       "at": [
+        171.2,
+        -98.4
+       ],
+       "look": [
+        196,
+        -98.4,
+        -1
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "In one winter month, in the time of Xerxes, this Treasury paid more than thirteen hundred workers at Persepolis. The biggest group was the women, more than five hundred of them. The rest were men, boys and girls. About three hundred women got five shekels each. About two hundred and seventy men got exactly the same.",
+       "elements": [
+        "treasury",
+        "treasury-people"
+       ],
+       "sources": [
+        {
+         "id": "cameron1948",
+         "says": "Tablet 39, January to February 466 BCE: 307 men, 552 women, 256 boys and 233 girls. 303 women and 276 men at 5 shekels each (pp. 145-146). The tablet does not say what work each group did. A few men got more, up to 7½; a few women got 6¼."
+        }
+       ]
+      },
+      {
+       "title": "A woman called chief",
+       "at": [
+        196.2,
+        -94.9
+       ],
+       "look": [
+        168,
+        -103,
+        -3.6
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Some women led. On a list of treasury workers from Shiraz, one woman is called chief, and she draws fifty quarts of grain a month. A man's usual share was thirty. In more than thirty tablets, some women are given more than the men beside them. The scholar who read them thought that these women were in charge, or had a special skill.",
+       "elements": [
+        "treasury",
+        "treasury-people"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "PF 865: \"1 woman, a chief, 5\" BAR (p. 249). One man on the same list, the keeper of a store, got 6. In 35 of 37 tablets of one kind women get more than the men; the chiefs \"presumably in all cases\" are supervisors (p. 29)."
+        }
+       ]
+      },
+      {
+       "title": "The lady and her workers",
+       "at": [
+        115.1,
+        -143
+       ],
+       "look": [
+        108,
+        -128,
+        0
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "The excavator called this wing the harem, a place where royal women live shut away. The tablets show something else. A lady called Irdabama had workers of her own. In a single month, nearly five hundred of them drew grain at Shiraz. She was most likely a relative of king Darius, but nobody knows how.",
+       "elements": [
+        "harem-main"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "PF 1028: 480 workers of Irdabama at Shiraz, in the 22nd year of Darius (pp. 297-298); the parts add up to 490. \"Evidently a relative of Darius\" (p. 29), \"whose relationship is unknown\" (p. 24)."
+        },
+        {
+         "id": "iranica",
+         "says": "The name harem is Schmidt’s reading."
+        }
+       ]
+      },
+      {
+       "title": "Grain for a new mother",
+       "at": [
+        22,
+        -85.5
+       ],
+       "look": [
+        30,
+        -66,
+        3
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Here is the most human list of all. At Persepolis, twenty three Greek women had just had a baby, and each was given extra grain. For a boy it was twenty quarts, and for a girl ten. That was the rule. It is unfair to our eyes, but it tells us that they lived here, worked here and raised children here.",
+       "elements": [
+        "garden-palace"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "PF 1224, 22nd year of Darius: Ionian mothers at Persepolis, 9 with boys at 2 BAR and 14 with girls at 1 BAR (p. 349). Mothers of boys \"invariably receive twice as much\"; the payments \"reflect an interest of the state in the increase of the work force\" (p. 37). They were perhaps water workers, so we tell it in the garden; the place is our choice."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "names",
+     "name": "The ones who left a mark",
+     "hint": "Egyptians, a Greek name in a quarry, and signs under the columns",
+     "stops": [
+      {
+       "title": "From Egypt, to cut stone",
+       "at": [
+        -20.8,
+        -79
+       ],
+       "look": [
+        -26.2,
+        -66,
+        8.6
+       ],
+       "via": [],
+       "lens": 1.2,
+       "label": "confirmed",
+       "text": "Look above the doors and windows. The curved top with its rows of leaves is a shape from Egypt. The hands may have come from there too. One tablet pays stone workers who came from Egypt to Persepolis, to make the writing for a columned hall. They were paid in sheep.",
+       "elements": [
+        "tachara-frames"
+       ],
+       "sources": [
+        {
+         "id": "schmidt1953",
+         "says": "\"Fluted, Egyptianized cornices crown the lintels of all niches, windows, and doorways\" (p. 222)."
+        },
+        {
+         "id": "cameron1948",
+         "says": "Tablet 9: Egyptians, \"stone-workers, (who) from Egypt came to Parsa\", \"making the inscription(s) (on) the columned hall\", late in the reign of Darius (pp. 95-96). It does not name the building, so we cannot say that they worked on this one."
+        }
+       ]
+      },
+      {
+       "title": "“I belong to Pytharchos”",
+       "at": [
+        306,
+        140.6
+       ],
+       "look": [
+        305,
+        124,
+        14
+       ],
+       "via": [],
+       "label": "debated",
+       "text": "In a real quarry, just off the corner of the terrace, someone cut a few Greek letters. They say: I belong to Pytharchos. Close by, another man left his name, Nikon. Perhaps Pytharchos ran this rock face with his men, and the rock itself is speaking. This quarry is our picture. The letters are still in the real one.",
+       "elements": [
+        "quarry"
+       ],
+       "sources": [
+        {
+         "id": "pytharchos",
+         "says": "Πυθάρχο εἰμί, \"I am of Pytharchos\", and \"Nikon wrote\", in the quarry off the northeast corner of the terrace. Usually dated to about 500 BCE; some of the letters may be later. The reading as a quarryman’s or contractor’s mark is a suggestion."
+        }
+       ]
+      },
+      {
+       "title": "Signs under the columns",
+       "at": [
+        180.5,
+        -94.9
+       ],
+       "look": [
+        182,
+        -96.7,
+        -2.6
+       ],
+       "via": [],
+       "lens": 1.5,
+       "label": "confirmed",
+       "text": "The masons who cut the bases of these columns left small signs in the stone. The excavator believed that each sign was one man. Some signs turn up in every part of this Treasury, which was built in three stages. So a few men may have worked here for much of their lives. We have not drawn the signs on our bases.",
+       "elements": [
+        "treasury"
+       ],
+       "sources": [
+        {
+         "id": "schmidt1953",
+         "says": "\"We believe that each of these symbols identified an individual worker.\" The same masons worked \"during all three phases of its construction\", and as many as four men on one base (p. 161)."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bread",
+     "name": "How to feed a building site",
+     "hint": "A hall going up, a long road, and pay that came late",
+     "stops": [
+      {
+       "title": "A building site",
+       "at": [
+        57,
+        1.9
+       ],
+       "look": [
+        20,
+        1.9,
+        8
+       ],
+       "via": [],
+       "phase": "building",
+       "label": "confirmed",
+       "text": "We have jumped back to 500 BCE. The great Apadana is still going up. Now do the sum of the storekeeper. One man eats about a litre of grain a day. A thousand men need a thousand litres, every day, before a single stone is lifted. That is why there are so many tablets.",
+       "elements": [
+        "apadana-columns"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "Thirty quarts of grain a month for a man (p. 5). The sum for a thousand men is ours."
+        },
+        {
+         "id": "iranica-tablets",
+         "says": "The Fortification archive records the movement and handing out of food."
+        }
+       ]
+      },
+      {
+       "title": "Workers on the road",
+       "at": [
+        -90,
+        138
+       ],
+       "look": [
+        -60,
+        128,
+        -9
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Workers moved from place to place, and the king's stores fed them on the way. One day a guide came to a store with five hundred and forty seven Egyptian workers and a sealed letter. They were given wine, about a third of a litre each. They were on their way to a place called Tamukkan, and not to Persepolis.",
+       "elements": [
+        "grand-stair"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "PF 1557, 21st year of Darius: 18 marris of wine for 547 Egyptian workers and an \"elite guide\", with a sealed document (p. 435). A marris is about ten quarts; the share of each is our arithmetic. The place where we tell it is our choice."
+        }
+       ]
+      },
+      {
+       "title": "Paid in sheep, and late",
+       "at": [
+        4.4,
+        26.2
+       ],
+       "look": [
+        4.4,
+        -10,
+        8
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Two hundred and one Syrians, Egyptians and Greeks worked for half a year on a columned hall like this one. Their pay was counted in silver, but it came as sheep and wine. And it came late. The orders to pay were written one to six months after the work was done. Some things have not changed.",
+       "elements": [
+        "apadana-columns"
+       ],
+       "sources": [
+        {
+         "id": "cameron1948",
+         "says": "Tablet 15, third year of Xerxes: 201 workmen, months 7 to 12, paid in sheep and wine (pp. 110-111). It does not say which hall. In seven tablets with two dates, all but one order came \"anywhere from one to six months after the work\" (p. 35)."
         }
        ]
       }

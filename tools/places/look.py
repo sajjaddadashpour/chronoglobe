@@ -47,10 +47,10 @@ def scene(parts, mid, away, lens, size, angles, out):
 
 
 if __name__ == '__main__':
-    head = '--head' in sys.argv
-    place, out, *names = [a for a in sys.argv[1:] if a != '--head']
+    head, crew = '--head' in sys.argv, '--crew' in sys.argv  # --crew: the company of treasury_people.py
+    place, out, *names = [a for a in sys.argv[1:] if a not in ('--head', '--crew')]
     sys.path.insert(0, HERE)
-    spec = importlib.util.spec_from_file_location('people_here', os.path.join(HERE, place, 'people.py'))
+    spec = importlib.util.spec_from_file_location('people_here', os.path.join(HERE, place, 'treasury_people.py' if crew else 'people.py'))
     M = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(M)
     P = getattr(M, 'T', M)  # the tools of Persepolis, which every people.py stands on
