@@ -97,20 +97,3 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: main-page-pictures, path: shots, if-no-files-found: ignore}
-
-  tmp-look:
-    runs-on: ubuntu-latest
-    timeout-minutes: 9
-    strategy: {fail-fast: false, matrix: {what: [new]}}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
-      - run: |
-          if [ ${{ matrix.what }} = old ]; then git fetch -q --depth=1 origin 5620f68940e1f60426ca776e1903cf1efc6a3450 && git show FETCH_HEAD:public/index.html > public/index.html; fi
-          PORT=8080 python3 server.py > /dev/null 2>&1 &
-          for i in $(seq 60); do curl -sf localhost:8080/healthz > /dev/null && break; sleep 1; done
-          node tools/qa/tmp_look.cjs ${{ matrix.what }}
-          for f in look/*; do echo "@@ $f"; base64 -w 3000 $f; echo "@@ end"; done
