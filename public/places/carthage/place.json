@@ -5,7 +5,7 @@
  "slug": "carthage",
  "name": "Carthage",
  "site": "Carthage",
- "summary": "Carthage about 150 BCE: a round harbour for warships, hidden behind a double wall, in a city that had promised Rome to keep only ten.",
+ "summary": "Carthage, in what is now Tunisia, about 150 BCE: a round harbour for warships, hidden behind a double wall, in a city that had promised Rome to keep only ten.",
  "reviewed": null,
  "frame": {
   "_doc": "Plan axes in metres: x to the east, y to the north, z up from the sea of 150 BCE, about half a metre below ours. The zero point is the middle of the round harbour’s island.",
@@ -31,7 +31,7 @@
    "to": -202,
    "year": -300,
    "date": "about 300 BCE",
-   "text": "A channel runs through the marsh behind the shore. Ships are pulled up on slips of wood. The round harbour does not exist yet, as far as the digs can tell.",
+   "text": "Carthage, on the coast of what is now Tunisia. A channel runs through the marsh behind the shore. Ships are pulled up on slips of wood. The round harbour does not exist yet, as far as the digs can tell.",
    "start": {
     "at": [
      -34,
@@ -55,7 +55,7 @@
    "to": -150,
    "year": -150,
    "date": "about 150 BCE, morning",
-   "text": "Two harbours, one behind the other. The outer one is open to all. The inner one is hidden. We show it as it may have stood on a morning a year or two before the last war with Rome.",
+   "text": "Carthage, on the coast of what is now Tunisia. Two harbours, one behind the other. The outer one is open to all. The inner one is hidden. We show it as it may have stood on a morning a year or two before the last war with Rome.",
    "start": {
     "at": [
      30.6,
@@ -84,7 +84,7 @@
    "to": -149,
    "year": -149,
    "date": "about 150 BCE, the same afternoon",
-   "text": "From the streets behind the harbour to the square, up the hill Byrsa, into a house and on to the temple.",
+   "text": "Carthage, on the coast of what is now Tunisia. From the streets behind the harbour to the square, up the hill Byrsa, into a house and on to the temple.",
    "start": {
     "at": [
      -86.6,
@@ -113,7 +113,7 @@
    "to": -146,
    "year": -147,
    "date": "147 BCE",
-   "text": "Rome has closed the harbour with a dam. Behind the double wall the city builds a new fleet in secret and digs a new way out to the sea.",
+   "text": "Carthage, on the coast of what is now Tunisia. Rome has closed the harbour with a dam. Behind the double wall the city builds a new fleet in secret and digs a new way out to the sea.",
    "start": {
     "at": [
      -4,
@@ -136,7 +136,7 @@
    "to": null,
    "year": 2026,
    "date": "today",
-   "text": "A ring of still water among villas and gardens. The war harbour is easy to miss.",
+   "text": "The coast of Tunisia, near Tunis, where Carthage stood. A ring of still water among villas and gardens. The war harbour is easy to miss.",
    "start": {
     "at": [
      -70,
@@ -194,6 +194,14 @@
     {
      "id": "site-wiki",
      "says": "The Romans levelled the top of the hill."
+    },
+    {
+     "id": "livius",
+     "says": "Why the city was founded here."
+    },
+    {
+     "id": "astarte2",
+     "says": "The oldest layers on Byrsa."
     }
    ],
    "phases": {
@@ -2045,6 +2053,8 @@
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
   "respell": {
+   "814": "eight fourteen",
+   "147": "one forty seven",
    "BCE": "B C E",
    "300": "three hundred",
    "146": "one forty six",
@@ -2137,7 +2147,7 @@
  "path": {
   "complete": [
    {
-    "title": "The merchants’ quay",
+    "title": "Where are we?",
     "at": [
      30.6,
      -256
@@ -2150,11 +2160,31 @@
     "via": [],
     "elements": [
      "merchant-harbour",
-     "quays",
+     "land",
      "cargo",
-     "double-wall"
+     "people"
     ],
-    "text": "Welcome to Carthage, about 150 BCE. Fifty years ago this city lost its great war against Rome. Its general was Hannibal, who had crossed the Alps with elephants. Rome took away the empire, the elephants and the fleet. Carthage may keep ten warships and no more. Yet look around: the city is rich again. And at the end of this quay stands a high wall that merchants may not look behind. Come and see why.",
+    "text": "You are standing on the north coast of Africa, in what is now Tunisia. The island of Sicily is a short voyage across the sea. The year is about 150 BCE, and this is Carthage, one of the largest cities of its time. People here speak Punic, a language close to Hebrew. The story of the city begins more than six hundred years earlier, when traders came by ship from Tyre, in what is now Lebanon. They called it the New City. This is the harbour for merchants.",
+    "know": "Ancient writers date the founding to 814 BCE, and the oldest finds are about as old, or a little younger. Why the first settlers came is not recorded; that they were traders is what most historians think. Qart Hadasht, the Punic name, means new city."
+   },
+   {
+    "title": "Why here, and why hide?",
+    "at": [
+     27,
+     -222
+    ],
+    "look": [
+     12,
+     -166,
+     5
+    ],
+    "via": [],
+    "elements": [
+     "quays",
+     "double-wall",
+     "merchant-harbour"
+    ],
+    "text": "Ships between the east and the west of the Mediterranean had to pass between Sicily and this coast. Here they found a sheltered gulf, a hill that was easy to defend, and good farmland. So a trading town grew into a power that ruled coasts as far as Spain. Rome wanted the same sea. In the second of two long wars, Hannibal of Carthage crossed the Alps with elephants, and still lost. That was fifty years ago. Rome then took the empire and the fleet, and allowed ten warships. Yet the city is rich again, and at the end of this quay stands a high wall that merchants may not look behind. Come and see why.",
     "know": "The number ten comes from the peace treaty, as Livy gives it. That the port was busy again is known from the great amount of broken jars."
    },
    {
@@ -2423,7 +2453,7 @@
      "town",
      "people"
     ],
-    "text": "Afternoon, behind the harbour. In 1964 a small black stone was found in Carthage. It says that the city opened a new street, towards a new gate. Then it lists who did the work: traders, porters, packers, the men who weigh, those with neither silver nor gold, and the goldsmiths too. Whoever damages the stone pays a fine of a thousand silver pieces. We know the generals of Carthage by name. This stone is one of the few that remember its porters.",
+    "text": "It is afternoon in Carthage, on the coast of what is now Tunisia, and these are the streets behind the harbour. Who built them? In 1964 a small black stone was found in Carthage. It says that the city opened a new street, towards a new gate. Then it lists who did the work: traders, porters, packers, the men who weigh, those with neither silver nor gold, and the goldsmiths too. Whoever damages the stone pays a fine of a thousand silver pieces. We know the generals of Carthage by name. This stone is one of the few that remember its porters.",
     "know": "The stone, number 303 in the great collection of such texts, dates between the 4th and 2nd centuries BCE. The street here is ours, laid out as in the digs."
    },
    {
@@ -2578,7 +2608,7 @@
      "new-fleet",
      "ring-sheds"
     ],
-    "text": "Three years later. Rome demanded hostages, and Carthage sent 300 children of its best families. Rome demanded all weapons, and Carthage gave them up: 200,000 suits of armour, 2,000 catapults. Then came the last order. Leave your city. Settle at least ten miles from the sea. We are resolved to raze Carthage to the ground. People ran to the empty arsenals and wept. Some called the lost elephants by their names. And then they shut the gates.",
+    "text": "It is 147 BCE, in Carthage, on the coast of what is now Tunisia. The city has been at war with Rome for two years. Before it began, Rome demanded hostages, and Carthage sent 300 children of its best families. Rome demanded all weapons, and Carthage gave them up: 200,000 suits of armour, 2,000 catapults. Then came the last order. Leave your city. Settle at least ten miles from the sea. We are resolved to raze Carthage to the ground. People ran to the empty arsenals and wept. Some called the lost elephants by their names. And then they shut the gates.",
     "know": "All of this is from Appian. His numbers may be too high. His main source, Polybius, was a friend of the Roman general."
    },
    {
@@ -2800,7 +2830,7 @@
      "lagoons",
      "villas"
     ],
-    "text": "Today. A quiet ring of water in a green suburb of Tunis. For a long time scholars doubted that this small pond could be the famous harbour. In the 1970s Tunisia asked the world for help before new houses covered the ground, and teams from many countries came to dig. The island turned out to be full of ship sheds. Appian had been right.",
+    "text": "This is Tunisia today, in a green suburb of its capital, Tunis. Here stood Carthage, the great rival of Rome, until the Romans destroyed it in 146 BCE. This quiet ring of water was its harbour for warships. For a long time scholars doubted that this small pond could be the famous harbour. In the 1970s Tunisia asked the world for help before new houses covered the ground, and teams from many countries came to dig. The island turned out to be full of ship sheds. Appian had been right.",
     "know": "The rescue began in 1972 through UNESCO, with teams from about ten countries. Henry Hurst’s British team dug on the island."
    },
    {
@@ -3019,7 +3049,7 @@
      "reeds",
      "slips"
     ],
-    "text": "About 300 BCE, on the same spot. There is no round harbour. A channel of salt water runs behind the beach, through reeds and mud. For five hundred years ships of Carthage have sailed to Sicily, Sardinia and Spain. Where they lay in all that time is still an open question. This channel is part of the answer.",
+    "text": "This is Carthage, on the coast of what is now Tunisia, about 300 BCE. It is a city of sailors and traders, founded by people from what is now Lebanon. Its famous round harbour does not exist yet. A channel of salt water runs behind the beach, through reeds and mud. For five hundred years ships of Carthage have sailed to Sicily, Sardinia and Spain. Where they lay in all that time is still an open question. This channel is part of the answer.",
     "know": "The channel was found below the later harbours. Its course between the trenches is our guess."
    },
    {
@@ -3272,6 +3302,22 @@
    "cite": "John Humphrey and others, Carthage Then and Now, Kelsey Museum, University of Michigan",
    "url": "https://prod.lsa.umich.edu/content/dam/kelsey-assets/kelsey-publications/pdfs/Carthage-Then-and-Now.pdf",
    "note": "The rescue digs from 1972 on and the countries that came."
+  },
+  {
+   "id": "livius",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Jona Lendering, \"Punic Carthage\", Livius",
+   "url": "https://livius.org/articles/place/carthage",
+   "note": "The founding in 814 or 813, the age of the oldest finds, the name New City, and why the place was good for trade."
+  },
+  {
+   "id": "astarte2",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Boutheina Maraoui Telmini and others, \"New Pottery Contexts and Radiocarbon Data from Early Layers on the Byrsa Hill\", Rivista di Studi Fenici 48, 2020",
+   "url": "https://open.rstfen.cnr.it/index.php/rsf/article/view/26",
+   "note": "The oldest layers found so far: first half of the 700s BCE, perhaps the end of the 800s."
   },
   {
    "id": "dido",
