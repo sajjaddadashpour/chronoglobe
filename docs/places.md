@@ -283,7 +283,8 @@ This branch carries the shared viewer as it stands in the Petra and Stonehenge p
 - `start.above` on a phase in `place.json`: the visit opens with a flight. `{"from": [x, y, z], "look": [x, y, z], "secs": 12}` in plan metres: the picture starts at `from`, looks at `look`, and
   sinks to the eyes of the visitor, who already stands at the start. While the start card is open the place is seen from above and the card sits low; the flight begins when the card closes, and the guide speaks
   on the way down. A tap or a key makes it quicker. Optional: `over`, the middle of the shadows during the flight, and `r`, how many metres round it they reach (250). Visitors who asked their device for less movement stand on
-  the ground at once. Choose `from` so that the whole place fits in the picture, and look at it with `__fly(t, n)` in the console (`t` from 0 to 1).
+  the ground at once. The viewer keeps the flight steady: each picture is laid over the last ones (`GLIDE` in `render.mjs`), shadows and grass at the landing are made ready before it starts, and the
+  sharpness is tried behind the start card and then kept. `__film(t, dt)` draws the next picture of the flight, to compare neighbours. Choose `from` so that the whole place fits in the picture, and look at it with `__fly(t, n)` in the console (`t` from 0 to 1).
 - `deep` on a layer in a place's `surfaces.json`, in metres: the joints of that wall lie so far behind its stones. The height of the stones is the blue channel of the layer's form picture. Only faces that look along
   one of the axes of the shape get it, it fades beyond 11 to 22 metres, and phones take fewer steps.
 - `tilt` on a copy (`S.put`): leans it before it is turned, for things that lie on a roof. `bake.py` follows it.
