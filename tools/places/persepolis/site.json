@@ -1,0 +1,63 @@
+{
+ "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
+ "light": {
+  "why": "Our choice: about a quarter to six in the evening at midsummer, worked out for this latitude. The low sun comes from plan north-west, rakes across the northern stairway of the Apadana and leaves the east sides in shade.",
+  "box": [
+   -88.2,
+   260,
+   -267,
+   259.5
+  ],
+  "spots": { "quality": [95, 93] },
+  "step": 2.0,
+  "low": -14.0,
+  "high": 28.0,
+  "sun": [
+   -0.7657,
+   0.5926,
+   0.2502
+  ],
+  "sun_colour": [
+   4.6,
+   3.35,
+   2.1
+  ],
+  "zenith": [
+   0.15,
+   0.28,
+   0.58
+  ],
+  "horizon": [
+   0.9,
+   0.78,
+   0.64
+  ],
+  "ground": [
+   0.28,
+   0.22,
+   0.16
+  ]
+ },
+ "view": {
+  "air": 2.2,
+  "glow": [
+   0.75,
+   0.46,
+   0.2
+  ],
+  "cloud": [
+   0.6,
+   0.6,
+   0.68
+  ],
+  "mood": [
+   0.3,
+   1.4,
+   1.26,
+   4
+  ],
+  "exposure": 0.95,
+  "adapt": 1.0,
+  "edges": {"plaster": [0.035, 0.055, 0], "mudbrick": [0.045, 0.060, 0], "limestone": [0.012, 0, 0], "darkstone": [0.010, 0, 0], "ashlar": [0.014, 0, 0], "terrace": [0.018, 0, 0]}
+ }
+}
