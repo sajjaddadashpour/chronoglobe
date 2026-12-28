@@ -27,6 +27,18 @@ INDEX = _read('index.json')['places']
 SLUGS = [p['slug'] for p in INDEX]
 
 
+def listing():
+    """What the main page shows of each place: its name, the year it is shown in and a picture if there is one (docs/main-page.md)."""
+    out = []
+    for p in INDEX:
+        phases = _read(p['slug'], 'place.json')['phases']
+        pic = f'img/places/{p["slug"]}.webp'
+        out.append({'slug': p['slug'], 'site': p['site'], 'year': next((x for x in phases if x['id'] == 'complete'), phases[0])['year'],
+                    'picture': '/' + pic if os.path.isfile(os.path.join(ROOT, 'public', pic)) else None})
+    return out
+
+
+LIST = json.dumps({'places': listing()})
 STAMPS = {}
 
 
@@ -101,6 +113,8 @@ def page(slug):
 
 def route(path):
     """(status, content_type, body_or_location), or None if the path is not a 3D place."""
+    if path == '/places/list.json':
+        return 200, 'application/json', LIST
     m = re.fullmatch(r'/place/([a-z0-9-]+)/3d(/?)', path)
     if not m or m.group(1) not in SLUGS:
         return None

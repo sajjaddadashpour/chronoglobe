@@ -85,7 +85,7 @@ evidence behind it. `tests/test_places.py` refuses a label the evidence does not
 - Each sourced fact on a card carries one small label chip: ruler rows, the capital line, the polity line under the card title, site, invention and lead cards, and every row of an atlas card. Hovering the chip shows its basis and why.
 - A dynasty list whose rulers all share one label shows it once at the top, with how many rows come from each basis; a mixed list shows a chip on every row.
 - On atlas cards the atlas wording (attested, contested, estimate and so on) stays beside the chip as the basis.
-- The legend has a separate "Confidence labels" section with the five meanings, read from `public/data/labels.json`. The map-symbol part of the legend is unchanged.
+- The key to the map marks and the five label meanings are on the About page (`public/about.html`). A test compares the meanings with `public/data/labels.json`.
 - The look is deliberately plain; house style Option A is a separate item.
 
 ## Borders are not labelled here
