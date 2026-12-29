@@ -41,7 +41,20 @@
      0,
      0,
      1.5
-    ]
+    ],
+    "above": {
+     "from": [
+      330,
+      -260,
+      170
+     ],
+     "look": [
+      -150,
+      120,
+      0
+     ],
+     "secs": 11
+    }
    },
    "sources": [
     "sload2020",
@@ -65,7 +78,43 @@
      7,
      0,
      1.6
-    ]
+    ],
+    "above": {
+     "from": [
+      -1000,
+      -780,
+      190
+     ],
+     "look": [
+      -200,
+      60,
+      0
+     ],
+     "over": [
+      -600,
+      -200,
+      0
+     ],
+     "r": 600,
+     "secs": 17,
+     "by": [
+      [
+       -740,
+       -610,
+       130
+      ],
+      [
+       -330,
+       -420,
+       85
+      ],
+      [
+       -90,
+       -110,
+       38
+      ]
+     ]
+    }
    },
    "sources": [
     "evans2016",
@@ -91,7 +140,43 @@
      12,
      9,
      1.2
-    ]
+    ],
+    "above": {
+     "from": [
+      -1000,
+      -780,
+      190
+     ],
+     "look": [
+      -200,
+      60,
+      0
+     ],
+     "over": [
+      -600,
+      -200,
+      0
+     ],
+     "r": 600,
+     "secs": 17,
+     "by": [
+      [
+       -740,
+       -610,
+       130
+      ],
+      [
+       -330,
+       -420,
+       85
+      ],
+      [
+       -90,
+       -110,
+       38
+      ]
+     ]
+    }
    },
    "sources": [
     "buckley2023",
@@ -487,6 +572,7 @@
    "what": "Seen to the west. Today 66 m high on a base of 224 m, built in four great stages. About 900 years after the great fire the Aztecs visited these ruins to worship. They gave the city the name we use, and told that the sun was born here.",
    "assumed": [
     "The temple on top is not shown.",
+    "Seen from the air: the width of the stair on its west side, the pale edges of the stages, and the opening in the great platform.",
     "The red colour of its plaster.",
     "How the 66 m are shared between the four stages.",
     "How much of it could be seen above the roofs. This depends on our guessed wall heights and on flat ground.",
@@ -529,6 +615,7 @@
    "label": "unchecked",
    "what": "The shape of the land out to 15 km, from satellite measurements of today's ground. The large hill to the north is Cerro Gordo.",
    "assumed": [
+    "Seen from the air: every field and tree round the city.",
     "That the hills had the same shape in 500 CE.",
     "The ground close to the house, which we made level.",
     "The ground within 1.5 km: we smoothed away today's buildings and the ruins.",
@@ -561,12 +648,17 @@
    "assumed": [
     "All of their plans, heights and courts. We have not read the map that shows the real ones.",
     "The regular grid of streets.",
-    "The open plot east of the house."
+    "The open plot east of the house.",
+    "From the air: the compounds farther off, and everything that lies on the roofs."
    ],
    "sources": [
     {
      "id": "smith2019",
      "says": "Most of about 100,000 people lived in walled compounds of several households."
+    },
+    {
+     "id": "met-teo",
+     "says": "The city had 2,000 to 2,300 compounds, most of them about 60 m along each side."
     }
    ],
    "phases": {
@@ -638,13 +730,101 @@
     "complete": "standing",
     "after": "absent"
    }
+  },
+  {
+   "id": "moon-pyramid",
+   "building": "city",
+   "afar": true,
+   "name": "Pyramid of the Moon, seen from above",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "dates": "reconstructed",
+   "what": "The second great pyramid, at the north end of the main street, in a plain shape for the view from the air.",
+   "assumed": [
+    "Four even steps. The real building is more complicated.",
+    "The red paint over the whole of it.",
+    "The platforms round its square: their number, place and size."
+   ],
+   "sources": [
+    {
+     "id": "wiki-moon",
+     "says": "43 m high on a base of about 147 by 130 m. Its last stage dates to about 400 CE. A square with platforms lies in front."
+    },
+    {
+     "id": "osm",
+     "says": "Where it stands."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "great-street",
+   "building": "city",
+   "afar": true,
+   "name": "The Street of the Dead, seen from above",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The main street, from the Pyramid of the Moon southward, lined with low platforms.",
+   "assumed": [
+    "The number, size and spacing of the platforms along it.",
+    "Its even, plastered surface."
+   ],
+   "sources": [
+    {
+     "id": "met-teo",
+     "says": "The street ran for about 2.4 km and was about 40 m wide on average."
+    },
+    {
+     "id": "osm",
+     "says": "Its line."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "ciudadela",
+   "building": "city",
+   "afar": true,
+   "name": "The Ciudadela, seen from above",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A great walled square in the south of the city, with small temple platforms on its walls and the Feathered Serpent Pyramid inside.",
+   "assumed": [
+    "Its heights, and the plain shape of the pyramid.",
+    "The place of each platform."
+   ],
+   "sources": [
+    {
+     "id": "met-teo",
+     "says": "Fifteen temple platforms stood round the square."
+    },
+    {
+     "id": "osm",
+     "says": "Where it stands."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
   }
  ],
  "guessed": [
   "ground",
   "neighbours",
   "people",
-  "daily-life"
+  "daily-life",
+  "great-street",
+  "ciudadela"
  ],
  "not_shown": [
   {
@@ -1481,6 +1661,22 @@
    "opened": "excerpt",
    "cite": "Edwin Román Ramírez and others, \"A Teotihuacan altar at Tikal, Guatemala\", Antiquity 99(404), 2025, pp. 462-480",
    "url": "https://doi.org/10.15184/aqy.2025.3"
+  },
+  {
+   "id": "wiki-moon",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "\"Pyramid of the Moon\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon",
+   "note": "Read with a web reader, 29 December 2026."
+  },
+  {
+   "id": "met-teo",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "\"Teotihuacan\", Heilbrunn Timeline of Art History, The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/de/essays/teotihuacan",
+   "note": "Read with a web reader, 29 December 2026."
   }
  ],
  "guide": {

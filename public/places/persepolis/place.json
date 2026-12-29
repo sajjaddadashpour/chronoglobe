@@ -233,7 +233,21 @@
      60,
      20,
      4
-    ]
+    ],
+    "above": {
+     "from": [
+      -400,
+      -40,
+      150
+     ],
+     "look": [
+      30,
+      10,
+      0
+     ],
+     "r": 330,
+     "secs": 12
+    }
    },
    "sources": [
     "copernicus",
@@ -257,7 +271,21 @@
      18,
      -225,
      -3
-    ]
+    ],
+    "above": {
+     "from": [
+      -330,
+      -250,
+      150
+     ],
+     "look": [
+      40,
+      -10,
+      0
+     ],
+     "r": 330,
+     "secs": 13
+    }
    },
    "sources": [
     "iranica",
@@ -281,7 +309,21 @@
      -40,
      125.5,
      1
-    ]
+    ],
+    "above": {
+     "from": [
+      -400,
+      -40,
+      150
+     ],
+     "look": [
+      30,
+      10,
+      0
+     ],
+     "r": 330,
+     "secs": 13
+    }
    },
    "sources": [
     "schmidt1953",
@@ -306,7 +348,21 @@
      -40,
      125.5,
      4
-    ]
+    ],
+    "above": {
+     "from": [
+      -400,
+      -40,
+      140
+     ],
+     "look": [
+      30,
+      10,
+      0
+     ],
+     "r": 330,
+     "secs": 13
+    }
    },
    "sources": [
     "iranica",
@@ -344,6 +400,7 @@
    "label": "confirmed",
    "what": "The plain of Marvdasht and the slope of Kuh-e Rahmat, cut from a satellite height model.",
    "assumed": [
+    "Seen from the air: the fields and trees on the plain beyond the gardens, and what lies on the roofs.",
     "Modern trees and buildings are smoothed off the plain.",
     "The slope under the terrace, seen only before 518 BCE, is filled in from the ground around it. It is a guess.",
     "The colour and grain of the soil and the dry grass."
