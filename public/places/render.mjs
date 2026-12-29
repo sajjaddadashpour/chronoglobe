@@ -831,7 +831,9 @@ export class View {
     c.here = true; this.stale = true; this.nearAt = this.cut = null; this.dressed?.(); this.reset();
   }
   // A longer lens for staged views: 1 is the plain view, 2 shows half as much.
-  lens(k) { this.zoom = k; this.camera.fov = Math.atan(Math.tan(this.wide * Math.PI / 360) / k) * 360 / Math.PI; this.camera.updateProjectionMatrix(); this.still = 0; this.cut = null; }
+  // The visitor's own width of view: 1 as made, more to see wider.
+  widen(s) { this.span = s; if (this.wide) this.lens(this.zoom || 1); }
+  lens(k) { this.zoom = k; this.camera.fov = Math.atan(Math.tan(this.wide * Math.PI / 360) * (this.span || 1) / k) * 360 / Math.PI; this.camera.updateProjectionMatrix(); this.still = 0; this.cut = null; }
   // Those who walk, over the finished view. Returns whether any is in view.
   folk(c, time) {
     const g = this.gl, o = this.group.userData, people = o.parts.find(m => m.userData.material === 'person'); const runs = this.falls?.step(c, time, this.sum.texture); if (!o.troupes.length && !this.nature && !runs) return this.clear(); if (o.troupes.length) o.walkers ||= new Walkers(this, this.group); const n = o.walkers && people && !people.material.uniforms.uEvidence.value.w ? o.walkers.step(time, c) : 0; if (!n && !this.nature && !runs) return this.clear();

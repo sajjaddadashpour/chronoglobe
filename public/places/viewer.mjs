@@ -275,10 +275,15 @@ document.addEventListener('visibilitychange', () => { if (ear?.on) document.hidd
 for (const k of ['pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(k, () => ear?.wake(), true);
 
 // ---------- the menu ----------
-function closeMenu() { $('menu').hidden = true; $('more').setAttribute('aria-expanded', false); }
+function closeMenu() { $('menu').classList.remove('peek'); $('menu').hidden = true; $('more').setAttribute('aria-expanded', false); }
 $('more').onclick = () => { const on = $('menu').hidden; $('menu').hidden = !on; $('more').setAttribute('aria-expanded', on); if (on) { const h = $('head').getBoundingClientRect(), t = $('more').getBoundingClientRect(), m = $('menu'), y = Math.round(m.getBoundingClientRect().left < h.right ? Math.max(h.bottom, t.bottom) : t.bottom) + 8; m.style.top = `${y}px`; m.style.maxHeight = `calc(100dvh - ${y + 90}px)`; /* below the title, never over it */ $('intro').hidden = $('card').hidden = $('evid').hidden = true; $('menu').scrollTop = 0; const n = (place.path[phase.id] || []).length ? nearest() : -1; $('goto').querySelectorAll('[data-i]').forEach((b, i) => { b.toggleAttribute('aria-current', i === n); }); } };
 $('menu').querySelector('.shut').onclick = closeMenu;
 function list() { const L = place.path[phase.id] || [], R = (place.roads || []).filter(r => r.phase === phase.id); $('goto').innerHTML = (R.length ? '<h3>Follow a question</h3>' : '') + R.map(r => `<button type="button" data-road="${esc(r.id)}">${esc(r.name)}</button>`).join('') + (L.length ? `<h3>Go to</h3>${L.map((s, i) => `<button type="button" data-i="${i}">${esc(s.title)}</button>`).join('')}` : ''); $('goto').querySelectorAll('[data-road]').forEach(b => { b.onclick = () => takeRoad(R.find(r => r.id === b.dataset.road), far(place.path[phase.id][0]) > 30); }); $('goto').querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { closeMenu(); tour = { i: -1 }; const i = +b.dataset.i; arrive(place.path[phase.id][i]); go(i); }; }); }
+// How wide the visitor sees, in percent of the usual view; kept on this device for every place. While the slider moves, the rest of the menu steps aside.
+function widen(n, keep) { n = Math.max(70, Math.min(150, Math.round(n) || 100)); $('wide').value = n; $('wideness').textContent = `${n}%`; $('wide').setAttribute('aria-valuetext', `${n} percent`); view.widen(n / 100); dirty = true; if (keep) try { localStorage.cg_wide = n; } catch { /* private window: it lasts for this visit */ } }
+$('wide').oninput = () => { $('menu').classList.add('peek'); widen(+$('wide').value, true); };
+for (const k of ['change', 'pointerup', 'pointercancel', 'touchend', 'blur']) $('wide').addEventListener(k, () => $('menu').classList.remove('peek'));
+{ let n = 100; try { n = +localStorage.cg_wide || 100; } catch { /* no storage here */ } widen(n); }
 $('paint').onclick = () => { painted = !painted; $('paint').setAttribute('aria-pressed', painted); dress(); };
 
 // ---------- finds: marks in the scene that open a museum piece or a text ----------
