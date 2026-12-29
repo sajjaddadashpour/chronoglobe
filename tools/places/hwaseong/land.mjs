@@ -52,7 +52,7 @@ export class Land {
   draw(S) {
     const { xs, ys, h } = this, nx = xs.length, ny = ys.length, g = new Geo(), far = new Geo(), k = (i, j) => j * nx + i, F = new Map(), N = new Map();
     const put = (M, G, i, j) => { const q = k(i, j); if (!M.has(q)) { const a = Math.max(0, i - 1), b = Math.min(nx - 1, i + 1), c = Math.max(0, j - 1), d = Math.min(ny - 1, j + 1), dx = (h[j][b] - h[j][a]) / (xs[b] - xs[a]), dy = (h[d][i] - h[c][i]) / (ys[d] - ys[c]), l = Math.hypot(dx, dy, 1); M.set(q, G.vert(xs[i], ys[j], h[j][i], -dx / l, -dy / l, 1 / l)); } return M.get(q); };
-    for (let j = 0; j + 1 < ny; j++) for (let i = 0; i + 1 < nx; i++) { const x = (xs[i] + xs[i + 1]) / 2, y = (ys[j] + ys[j + 1]) / 2, close = x > -420 && x < 330 && y > -330 && y < 330, [G, M] = close ? [g, F] : [far, N], [a, b, c, d] = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(q => put(M, G, ...q)); (i + j) % 2 ? G.i.push(a, b, c, a, c, d) : G.i.push(a, b, d, b, c, d); }
+    for (let j = 0; j + 1 < ny; j++) for (let i = 0; i + 1 < nx; i++) { const x = (xs[i] + xs[i + 1]) / 2, y = (ys[j] + ys[j + 1]) / 2, close = Math.hypot(x, y) < 5200, [G, M] = close ? [g, F] : [far, N], [a, b, c, d] = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(q => put(M, G, ...q)); (i + j) % 2 ? G.i.push(a, b, c, a, c, d) : G.i.push(a, b, d, b, c, d); }
     S.mesh('land', 'ground').add(g); S.mesh('land', 'hills').add(far);
     // The stream: metres along it, and -1 to 1 across. It stops at the gate's lower edge and goes on a metre lower.
     const w = S.mesh('stream', 'water'); w.t = []; const path = []; for (let i = 0; i + 1 < stream.length; i++) { const [a, b] = [stream[i], stream[i + 1]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4)); for (let q = 0; q < n; q++) path.push([mix(a[0], b[0], q / n), mix(a[1], b[1], q / n)]); }
@@ -66,7 +66,7 @@ export class Land {
 }
 // The map of the ground for the living grass: ways are trodden, banks are damp, nothing grows in houses and in the water.
 export function soil(S, land, ways, bare = []) {
-  S.nature = chart([-330, -130, 160, 200], .7, (x, y) => {
+  S.nature = chart([-345, -130, 215, 210], .75, (x, y) => {
     const p = sd(pond, x, y), c = near(stream, x, y), q = c.d - halfAt(y); if (p < -.6 || (q < -.8)) return [.7, .9, 0, q < -.8 ? .95 : .1];
     let b = 0; for (const [line, w] of ways) { const d = near(line, x, y).d; b = Math.max(b, 1 - ease(w * .55, w * 1.35, d + .5 * noise(x / 1.7, y / 1.7, 2))); } for (const [poly, k] of bare) if (inside(poly, x, y)) b = Math.max(b, k);
     const wet = Math.max(.12, .62 * (1 - ease(.2, 3.2, p)), .5 * (1 - ease(-.4, 2.2, q))), grow = (1 - b) * (.34 + .3 * noise(x / 9, y / 9, 5) + .5 * (1 - ease(.4, 4, p))); return [b, wet, clamp(grow, b > .6 ? 0 : .12, 1), 0];
