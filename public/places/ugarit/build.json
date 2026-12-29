@@ -4,13 +4,13 @@
   "public/places/ugarit/place.json": "55cb2b607dcf21c3e2b6e7f52de62b71483b8de9a338ce1fdd758f10526a59e9",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/ugarit/model.mjs": "094049f7e60872dd9f1a79bb92503bb796e4b197e66fc6b779391df4e817fbf1",
+  "tools/places/ugarit/model.mjs": "53130bdb723cb08d9f980d5aabc4a86111313a7cc8738b2bcbf61b777c8b455c",
   "tools/places/ugarit/terrain.json": "b7fd8e81983c2282629ef067b92e588637097c4e47d1386136b70593ba604b82",
   "public/places/ugarit/reliefs.json": "fca02d2a8839dcb2a07f219322c3dc006d395a1de36e82ac2fe22f7ae182fc34",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/ugarit/city.json": "e1889e27110d20ea68c1297df4f9fae3da734d446401089b1de582d9fd5339d8",
-  "tools/places/ugarit/city.mjs": "70770ec4bfce84c37b757185b82c292c511cda024fdff611f2848a6f95b2af51",
+  "tools/places/ugarit/city.mjs": "eddbee45186506ba01e235d607851bce64d9b7688c1866573dbe25bb9fd35b27",
   "tools/places/ugarit/front.mjs": "e87c6bb2d9533ee72e4164e228ea6af44e297a556492199344058706b767b122",
   "tools/places/ugarit/hides.mjs": "e14d329202f29e7c0bb12bf00308ff2274ce8d9340bbe2e5a57d7894f934b903"
  },
@@ -145,11 +145,11 @@
     "temple-walls",
     "west-stairs"
    ],
-   "triangles": 2178036,
-   "bytes": 2647376,
-   "shape": "42247396abff06406ea856062391899aa04a221f85d43083124576e631dc6479",
+   "triangles": 2181044,
+   "bytes": 2687664,
+   "shape": "0af4f2d69eace426bb40999f65728dd48b28bb5706160f2fa26eca3af06b3c0f",
    "files": {
-    "model-ruin.glb": "908b25c48054fce482fb1a065ff0749cf615a67539c9dc2a93a11581c8cfad65",
+    "model-ruin.glb": "4f96038ddf5b8af1b05dca3f1319b2091322793cbd69b618ae556c2dbae295ca",
     "walk-ruin.json": "61687a8f573474f3831b8b0e338f4edd6c2b67518381a83e76a0662a13c90d04",
     "nature-ruin.bin.gz": "8e7a91aa288c82c7c2f08ee6f7d64b53395ad253e21e36fb0bb5bd288691d2f8"
    }
