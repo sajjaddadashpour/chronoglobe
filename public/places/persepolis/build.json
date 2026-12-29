@@ -1,27 +1,35 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/persepolis/place.json": "d65e008eacf15d2405f1bfca9b47de5c44bd3c6cafdb42f1cf8e261dcdee615a",
+  "public/places/persepolis/place.json": "8879575e9a7a07c65a0294b5af83733e92fa1b2c282d17181f7b507d08a88816",
   "tools/places/lib.mjs": "d041677a0affcd7bccc4a2ce0e04c671aea4b8846bc57de991203c7082593eaf",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/persepolis/model.mjs": "c4ba9b8f896bd8635e56ad280b824e4742436be59cf0c4ba9f800e70d044ca84",
-  "tools/places/persepolis/garden.mjs": "a03207cd89b70ca309bddd5e3fe453ec403596b6f52f14909d5f5e7751e0ca1c",
+  "tools/places/persepolis/model.mjs": "2442ecae34b82707bb6ed19bfc7cc7cb5b3703eb71a983139ff73517b6eccd07",
+  "tools/places/persepolis/garden.mjs": "f2033b347ce29e133e5a8e535ff3ac1c9494add8aea703e3ea7d9023ee2301c7",
   "tools/places/persepolis/terrain.json": "a6658b2f601c1d6275bdf6eb9c6c75c8143b1393a6b9aba162b09f33a5c5e42b",
   "public/places/persepolis/reliefs.json": "d28bccfa30ffc03282bdd9c7359dff79df98a47b58045ec8cf9c821d99c78ef5",
+  "tools/places/persepolis/before.mjs": "79088382cb76dca9b345d1f9142183de86a3d9e6109bc55025ceea169ff30da8",
   "tools/places/persepolis/pieces.json": "f8e4bb56c900d454984d470666a230d6412df218116ab81c5a83444871f511ce"
  },
  "phases": {
   "before": {
    "elements": [
+    "bakun",
+    "camp",
+    "flock",
+    "gate-ajori",
+    "gate-park",
     "ground",
-    "plants"
+    "outcrops",
+    "plants",
+    "survey"
    ],
-   "triangles": 401392,
-   "bytes": 256308,
-   "shape": "6c11c1218475730d805d57118c996bf9cab04e2db3c3ab262c77b7a6f8a9567e",
+   "triangles": 1812465,
+   "bytes": 2442520,
+   "shape": "36fd0818cb5c0a377edd98326823de16ea43c808dfddd089966f609092239654",
    "files": {
-    "model-before.glb": "0c135739beb1a15da2652d548396ac8aaeb26b85793d4fecd3bd5bef8630f426",
-    "walk-before.json": "a565052fdfd56859405881bcf87663643f9db6f60eb38af472b1681a9e8d43ce"
+    "model-before.glb": "54df9138f724ec94aa1667fddfad12c8285e6bdc169cee936cccaa0e8f4484e3",
+    "walk-before.json": "0dabe894f2abdb8b75f7b05c8b1086d2210257c61d280436adea09cd7003ee2d"
    }
   },
   "building": {
