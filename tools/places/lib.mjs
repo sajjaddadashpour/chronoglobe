@@ -143,7 +143,7 @@ export class Scene {
   has(id) { return this.state(id) !== 'absent'; }
   key(el, mat) { if (!this.has(el)) throw new Error(`${el} is absent in ${this.phase}`); if (!this.materials[mat]) throw new Error(`no material ${mat}`); return [el, mat, this.reading || ''].join('|'); }
   mesh(el, mat) { const k = this.key(el, mat); if (!this.meshes.has(k)) this.meshes.set(k, new Geo()); return this.meshes.get(k); }
-  // One shape drawn many times. far: a lighter shape used beyond `near` metres.
+  // One shape drawn many times. at.tilt lifts its far side (y), before it is turned. far: a lighter shape used beyond `near` metres.
   put(el, mat, kind, make, at, far = null, near = 40) { const k = this.key(el, mat) + '|' + kind; if (!this.inst.has(k)) this.inst.set(k, { geo: make(), far: far && far(), near, at: [] }); this.inst.get(k).at.push(at); }
   // A shape from sculptures.glb.
   statue(el, mat, name, at, near = 30) { const k = this.key(el, mat) + '|' + name; if (!this.props.has(k)) this.props.set(k, { element: el, material: mat, ...(this.reading ? { reading: this.reading } : {}), shape: name, near, at: [] }); const r = v => Math.round(v * 1000) / 1000; this.props.get(k).at.push([at.x, at.y, at.z, at.rot || 0, at.s || 1].map(r)); }
@@ -176,7 +176,7 @@ export function glb(scene, extras) {
     const node = { name: key, mesh: meshes.length - 1, extras: { element: el, material: mat, ...(reading ? { reading } : {}), ...lod } };
     if (at) {
       const T = new Float32Array(at.length * 3), R = new Float32Array(at.length * 4), S = new Float32Array(at.length * 3);
-      at.forEach((a, j) => { T.set([a.x, a.z, -a.y], j * 3); const h = (a.rot || 0) / 2; R.set([0, Math.sin(h), 0, Math.cos(h)], j * 4); const s = a.s || 1; S.set(Array.isArray(s) ? [s[0], s[2], s[1]] : [s, s, s], j * 3); });
+      at.forEach((a, j) => { T.set([a.x, a.z, -a.y], j * 3); const h = (a.rot || 0) / 2, t = (a.tilt || 0) / 2; R.set(t ? [Math.cos(h) * Math.sin(t), Math.sin(h) * Math.cos(t), -Math.sin(h) * Math.sin(t), Math.cos(h) * Math.cos(t)] : [0, Math.sin(h), 0, Math.cos(h)], j * 4); const s = a.s || 1; S.set(Array.isArray(s) ? [s[0], s[2], s[1]] : [s, s, s], j * 3); });
       const A = (arr, type) => accessor({ bufferView: push(arr), componentType: 5126, count: at.length, type });
       node.extensions = { EXT_mesh_gpu_instancing: { attributes: { TRANSLATION: A(T, 'VEC3'), ROTATION: A(R, 'VEC4'), SCALE: A(S, 'VEC3') } } };
     }

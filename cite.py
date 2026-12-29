@@ -355,8 +355,10 @@ def site_page(slug):
     b.append('<h2>What the two dates mean</h2><p>' + (f'{E(src["text"])} <span class="fine">{_refs(src["sources"])}</span>' if src else
              'We have not recorded which statement each year came from. They were rounded by hand from the article below.') + '</p>')
     basis = 'Background:' if s['qid'] in FIELD_CHECKS or s['qid'] == 'Q192522' else 'Dates curated from'
+    wiki = f'<a href="https://www.wikidata.org/wiki/{E(s["qid"])}">Wikidata {E(s["qid"])}</a>'
+    placed = f'<a href="{E(s["placed"]["url"])}">{E(s["placed"]["name"])}</a> (record: {wiki})' if s.get('placed') else wiki
     b.append(f'<h2>Where it comes from</h2><ul><li>{basis} <a href="{E(s["url"])}">Wikipedia, {E(title)}</a></li>'
-             f'<li>Position: {s["lat"]:.4f}, {s["lng"]:.4f}, from <a href="https://www.wikidata.org/wiki/{E(s["qid"])}">Wikidata {E(s["qid"])}</a></li>'
+             f'<li>Position: {s["lat"]:.4f}, {s["lng"]:.4f}, from {placed}</li>'
              f'<li>Record: <a href="/data/sites.json">data/sites.json</a>, "{E(title)}"</li></ul>')
     b.append('<h2>Change log</h2>' + change_list(entries))
     scope = ' (both mounds, West Mound model for the end)' if both_mounds else ''

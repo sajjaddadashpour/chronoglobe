@@ -1,0 +1,34 @@
+// Finds parts of a place that run into each other:  node tools/places/overlaps.mjs <slug> <phase> [how many to list] [only this line of apart, from 0]
+// model.mjs says which materials may not meet: export const apart = [[['timber'], ['fieldstone', 'thatch']], ...]. Every edge of the shapes in the first list
+// is followed; where it passes through a face of the second, one runs into the other. Hits are gathered by element, shape and spot (one metre), the most
+// frequent first. It is a list to look at, not a verdict: a beam set in a wall belongs there. `allowed` in model.mjs, a function of a hit, takes such cases out.
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { Scene } from './lib.mjs';
+
+const CELL = .6;
+// All shapes of some materials as triangles in plan metres, each copy at its own place.
+function shapes(S, mats) {
+  const out = []; const take = (key, kind, g, at) => {
+    const [el, mat] = key.split('|'); if (!mats.includes(mat)) return; const n = g.p.length / 3;
+    for (const a of at || [{ x: 0, y: 0, z: 0 }]) { const s = Array.isArray(a.s) ? a.s : [a.s || 1, a.s || 1, a.s || 1], c = Math.cos(a.rot || 0), q = Math.sin(a.rot || 0), ct = Math.cos(a.tilt || 0), st = Math.sin(a.tilt || 0), P = new Float32Array(n * 3); for (let v = 0; v < n; v++) { const x = g.p[v * 3] * s[0], y = -g.p[v * 3 + 2] * s[1], z = g.p[v * 3 + 1] * s[2], Y = y * ct - z * st; P[v * 3] = a.x + x * c - Y * q; P[v * 3 + 1] = a.y + x * q + Y * c; P[v * 3 + 2] = a.z + y * st + z * ct; } out.push({ el, mat, kind, P, i: g.i }); }
+  };
+  for (const [k, g] of S.meshes) take(k, 'mesh', g); for (const [k, v] of S.inst) take(k, k.split('|')[3], v.geo, v.at); return out;
+}
+export function overlaps(S, movers, still, allowed = () => false) {
+  // Space is cut into cells; a table tells which hold a face of the second list, so that most edges are dropped at once.
+  const A = shapes(S, movers), B = shapes(S, still), SIZE = 1 << 24, held = new Uint8Array(SIZE), near = new Uint8Array(SIZE), grid = new Map(), c = v => Math.floor(v / CELL), key = (i, j, k) => (Math.imul(i, 73856093) ^ Math.imul(j, 19349663) ^ Math.imul(k, 83492791)) & (SIZE - 1);
+  const faces = f => { for (const b of B) for (let t = 0; t < b.i.length; t += 3) { const x = b.i[t] * 3, y = b.i[t + 1] * 3, z = b.i[t + 2] * 3, P = b.P, lo = [0, 1, 2].map(d => c(Math.min(P[x + d], P[y + d], P[z + d]))), hi = [0, 1, 2].map(d => c(Math.max(P[x + d], P[y + d], P[z + d]))); for (let i = lo[0]; i <= hi[0]; i++) for (let j = lo[1]; j <= hi[1]; j++) for (let k = lo[2]; k <= hi[2]; k++) f(key(i, j, k), b, t); } };
+  faces(k => { held[k] = 1; }); const own = new Map(), edgesOf = i => { if (!own.has(i)) { const seen = new Set(), out = []; for (let t = 0; t < i.length; t += 3) for (const [m, n] of [[0, 1], [1, 2], [2, 0]]) { const p = Math.min(i[t + m], i[t + n]), q = Math.max(i[t + m], i[t + n]), id = p * 1e6 + q; if (!seen.has(id)) { seen.add(id); out.push(p * 3, q * 3); } } own.set(i, out); } return own.get(i); };
+  const cells = (a, p, q, f) => { const P = a.P, x = P[p], y = P[p + 1], z = P[p + 2], u = P[q] - x, v = P[q + 1] - y, w = P[q + 2] - z, n = Math.max(1, Math.ceil(Math.hypot(u, v, w) / CELL * 2)); let last = -1; for (let s = 0; s <= n; s++) { const k = key(c(x + u * s / n), c(y + v * s / n), c(z + w * s / n)); if (k !== last && held[k] && f(k)) return; last = k; } };
+  const edges = []; for (const a of A) { let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; if (a.kind !== 'mesh') { for (let v = 0; v < a.P.length; v++) { const d = v % 3; if (a.P[v] < lo[d]) lo[d] = a.P[v]; if (a.P[v] > hi[d]) hi[d] = a.P[v]; } let any = false; for (let i = c(lo[0]); i <= c(hi[0]) && !any; i++) for (let j = c(lo[1]); j <= c(hi[1]) && !any; j++) for (let k = c(lo[2]); k <= c(hi[2]) && !any; k++) any = !!held[key(i, j, k)]; if (!any) continue; } const E = edgesOf(a.i); for (let e = 0; e < E.length; e += 2) { let any = false; cells(a, E[e], E[e + 1], k => { near[k] = 1; any = true; }); if (any) edges.push([a, E[e], E[e + 1]]); } }
+  faces((k, b, t) => { if (near[k]) { let L = grid.get(k); if (!L) grid.set(k, L = []); L.push(b, t); } });
+  const hits = new Map(); for (const [a, p, q] of edges) { const o = [a.P[p], a.P[p + 1], a.P[p + 2]], d = [a.P[q] - o[0], a.P[q + 1] - o[1], a.P[q + 2] - o[2]]; let done = false; cells(a, p, q, k => { const L = grid.get(k); if (!L) return false; for (let m = 0; m < L.length && !done; m += 2) { const b = L[m], t = L[m + 1]; if (b === a) continue; const [x, y, z] = [0, 1, 2].map(n => b.i[t + n] * 3), P = b.P, e = [P[y] - P[x], P[y + 1] - P[x + 1], P[y + 2] - P[x + 2]], f = [P[z] - P[x], P[z + 1] - P[x + 1], P[z + 2] - P[x + 2]], h = [d[1] * f[2] - d[2] * f[1], d[2] * f[0] - d[0] * f[2], d[0] * f[1] - d[1] * f[0]], det = e[0] * h[0] + e[1] * h[1] + e[2] * h[2]; if (Math.abs(det) < 1e-12) continue; const s = [o[0] - P[x], o[1] - P[x + 1], o[2] - P[x + 2]], u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / det; if (u < 0 || u > 1) continue; const g = [s[1] * e[2] - s[2] * e[1], s[2] * e[0] - s[0] * e[2], s[0] * e[1] - s[1] * e[0]], v = (d[0] * g[0] + d[1] * g[1] + d[2] * g[2]) / det; if (v < 0 || u + v > 1) continue; const w = (f[0] * g[0] + f[1] * g[1] + f[2] * g[2]) / det; if (w < 0 || w > 1) continue; done = true; const at = o.map((n, r) => n + d[r] * w), hit = { a, b, at }; if (allowed(hit, S)) continue; const id = [a.el, a.mat, a.kind, b.el, b.mat, b.kind, ...at.map(Math.round)].join('|'); const got = hits.get(id); got ? got.n++ : hits.set(id, { n: 1, a: [a.el, a.mat, a.kind].join(' '), b: [b.el, b.mat, b.kind].join(' '), at: at.map(n => +n.toFixed(2)) }); } return done; }); }
+  return [...hits.values()].sort((a, b) => b.n - a.n);
+}
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  const [, , slug, phase, most = 40, only] = process.argv; if (!/^[a-z0-9-]+$/.test(slug || '') || !phase) { console.error('usage: node tools/places/overlaps.mjs <slug> <phase> [how many to list] [only this line of apart]'); process.exit(2); }
+  const place = JSON.parse(readFileSync(new URL(`../../public/places/${slug}/place.json`, import.meta.url))), { build, materials, apart, allowed } = await import(`./${slug}/model.mjs`), S = new Scene(place, phase, materials); build(S, place); let all = 0;
+  for (const [movers, still] of only ? [apart[only]] : apart) { const L = overlaps(S, movers, still, allowed); all += L.length; const kinds = new Map(); for (const h of L) { const k = `${h.a}  into  ${h.b}`; if (!kinds.has(k)) kinds.set(k, []); kinds.get(k).push(h.at); } console.log(`${movers.join(', ')} into ${still.join(', ')}: ${L.length} spots`); for (const [k, at] of [...kinds].sort((a, b) => b[1].length - a[1].length).slice(0, +most)) console.log('  ', String(at.length).padStart(4), k, '  e.g.', at.slice(0, 3).map(p => p.join(',')).join('  ')); }
+  process.exit(all ? 1 : 0);
+}

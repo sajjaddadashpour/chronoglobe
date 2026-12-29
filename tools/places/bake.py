@@ -18,8 +18,7 @@ import numpy as np
 from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BOWL, REACH = np.array([1.0, .56, .24], np.float32) * .42, 17.  # a bowl of burning oil or charcoal
-LAMP = BOWL.copy()
+LAMP, REACH = np.array([1.0, .56, .24], np.float32) * .42, 17.  # a bowl of burning oil or charcoal
 LIGHT = {
     # Our choice: about 4.45 pm at midsummer, when low sun rakes across the north stairway of the Apadana.
     'sun': [-0.7574, 0.4696, 0.4540], 'sun_colour': [3.55, 2.95, 2.2],
@@ -32,20 +31,22 @@ SCALE = 1.6  # brightest value that fits
 SITE = {}  # tools/places/<slug>/site.json, where a place sets its own hour, grid and view
 
 
+OIL = LAMP.copy()
+
+
 def settings(slug, phase=None):
-    """The place's own light. A phase may have its own hour: site.json, light.phases.<phase>, with only what differs."""
+    """The place's own hour, grid and view; and those of one phase, if site.json gives it an hour of its own ("hours")."""
     global STEP, LOW, HIGH, FINE
     f = f'{ROOT}/tools/places/{slug}/site.json'
     if os.path.exists(f):
         SITE.update(json.load(open(f, encoding='utf-8')))
+        own = SITE.get('hours', {}).get(phase, {})
+        SITE['light'] = {**SITE['light'], **own.get('light', {})}
+        SITE['view'] = {**SITE['view'], **own.get('view', {})}
         s = SITE['light']
         LIGHT.update({k: s[k] for k in LIGHT})
         STEP, LOW, HIGH, FINE = s['step'], s['low'], s['high'], s.get('fine', FINE)  # fine: rays from points indoors
-        own = s.get('phases', {}).get(phase, {})
-        LIGHT.update({k: v for k, v in own.items() if k in LIGHT})
-        LAMP[:] = BOWL * own.get('lamp', s.get('lamp', 1.))
-        SITE['glow'] = {**SITE.get('view', {}), **own.get('view', {})}.get('glow')
-        return {k: v for k, v in own.items() if k in LIGHT or k == 'view'}
+        LAMP[:] = OIL * s.get('lamp', 1.)
 
 
 def fold(raw):
@@ -78,12 +79,9 @@ def glb(path):
 
 
 def spin(q):
-    """Turns about the upright axis only, as build.mjs writes them."""
-    s, c = 2 * q[:, 1] * q[:, 3], 1 - 2 * q[:, 1] ** 2
-    m = np.zeros((len(q), 3, 3), np.float32)
-    m[:, 0, 0] = m[:, 2, 2] = c
-    m[:, 0, 2], m[:, 2, 0], m[:, 1, 1] = s, -s, 1
-    return m
+    """The turn of each copy as a matrix: about the upright axis, and tilted where build.mjs laid it on a slope."""
+    x, y, z, w = np.asarray(q, np.float32).T
+    return np.stack([1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w), 2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w), 2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)], 1).reshape(-1, 3, 3)
 
 
 def slim():
@@ -104,7 +102,7 @@ def triangles(folder, phase, close=False, without=()):
         C.append(np.broadcast_to(np.asarray(c, np.float32), (len(p), 3)))
 
     def place(p, f, c, t, r, s):
-        q = np.einsum('nij,vj->nvi', r, p) * s[:, None] + t[:, None]
+        q = np.einsum('nij,nvj->nvi', r, p[None] * s[:, None]) + t[:, None]  # its size along its own axes, then its turn
         add(q.reshape(-1, 3), (f[None] + (np.arange(len(t)) * len(p))[:, None, None]).reshape(-1), c)
     exact = {n['name'] for n in j['nodes'] if close and 'TEXCOORD_1' in j['meshes'][n['mesh']]['primitives'][0]['attributes']}
     for n in j['nodes']:
@@ -140,7 +138,7 @@ def sky(d):
     up = np.clip(d[..., 2:3], 0, 1) ** .55
     z, h, g = (np.array(LIGHT[k]) for k in ('zenith', 'horizon', 'ground'))
     glow = np.clip(d @ np.array(LIGHT['sun']), 0, 1)[..., None] ** 6
-    return np.where(d[..., 2:3] < 0, g, h + (z - h) * up + glow * np.array(SITE.get('glow') or [.55, .42, .25])).astype(np.float32)
+    return np.where(d[..., 2:3] < 0, g, h + (z - h) * up + glow * np.array(SITE.get('view', {}).get('glow', [.55, .42, .25]))).astype(np.float32)
 
 
 G = {}
@@ -284,13 +282,12 @@ def main(slug, only):
     place = json.load(open(f'{folder}/place.json'))
     settings(slug)
     out = {'_doc': 'Written by tools/places/bake.py. Do not edit.', 'step': STEP, 'scale': SCALE, 'folded': True, **LIGHT, **({'view': SITE['view']} if SITE else {}), 'phases': {}, 'made_from': {}}
-    hours = {p['id']: settings(slug, p['id']) for p in place['phases']}
-    if any(hours.values()):
-        out['hours'] = {k: v for k, v in hours.items() if v}  # phases that stand in another light
     for p in place['phases']:
         if only in (None, p['id']):
             settings(slug, p['id'])
             out['phases'][p['id']] = bake(folder, p['id'], place)
+            if p['id'] in SITE.get('hours', {}):  # this phase is seen at another hour of the day
+                out['phases'][p['id']]['hour'] = {'step': STEP, **LIGHT, 'view': SITE['view']}
             out['made_from'][p['id']] = json.load(open(f'{folder}/build.json'))['phases'][p['id']]['shape']
     with open(f'{folder}/light.json', 'a+', encoding='utf-8') as fh:  # phases may be baked side by side: one writes at a time
         fcntl.flock(fh, fcntl.LOCK_EX)

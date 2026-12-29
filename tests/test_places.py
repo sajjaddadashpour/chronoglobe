@@ -34,6 +34,10 @@ def problems(p):
             out.append(f'phases {a["id"]} and {b["id"]} leave a gap or overlap')
     if p['phases'][0]['from'] is not None or p['phases'][-1]['to'] is not None:
         out.append('the phases do not cover every year')
+    for x in p['phases']:
+        a, points = x['start'].get('above'), lambda v: isinstance(v, list) and len(v) == 3 and all(isinstance(q, (int, float)) for q in v)
+        if a is not None and not (points(a.get('from')) and points(a.get('look')) and points(a.get('over', a['look'])) and a['from'][2] > a['look'][2] and 4 <= a.get('secs', 11) <= 20):
+            out.append(f'phase {x["id"]}: the opening flight needs from, look (x, y, z; from the higher one) and 4 to 20 secs')
     ids = [e['id'] for e in p['elements']]
     if len(ids) != len(set(ids)):
         out.append('two elements share an id')
@@ -116,6 +120,7 @@ class PlaceFiles(unittest.TestCase):
         self.assertIn('confirmed without', broken(lambda e, p: e['terrace'].update(sources=[{'id': 'livius', 'says': 'x'}])))
         self.assertIn('no opened source', broken(lambda e, p: p['finds'][0].update(sources=[])))
         self.assertIn('free pictures', broken(lambda e, p: p['finds'][2]['museum'].update(rights='')))
+        self.assertIn('opening flight', broken(lambda e, p: p['phases'][1]['start'].update(above={'from': [0, 0, 300], 'look': [0, 0]})))
         self.assertIn('gap', broken(lambda e, p: p['phases'][1].update(to=-480)))
 
     def test_site_card_exists(self):
@@ -142,6 +147,15 @@ class Models(unittest.TestCase):
             for ph, h in load(s, 'light.json').get('fine', {}).items():
                 self.assertEqual(h, b['phases'][ph]['shape'], f'fine-{ph} is old: run python3 tools/places/fine.py {s} {ph}')
 
+    def test_every_corner_has_a_place(self):
+        for s in places3d.SLUGS:
+            for ph in load(s)['phases']:
+                with open(os.path.join(PLACES, s, f'model-{ph["id"]}.glb'), 'rb') as fh:
+                    b = fh.read()
+                m = json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]])
+                lost = [n['name'] for n in m['nodes'] if 'mesh' in n for q in m['meshes'][n['mesh']]['primitives'] if None in m['accessors'][q['attributes']['POSITION']].get('min', [])]
+                self.assertEqual(lost, [], f'{s} {ph["id"]}: these shapes hold a corner that is not a number, so they are not drawn')
+
     def test_one_phase_opens_light(self):
         for s in places3d.SLUGS:
             def size(f):  # as server.py sends it: models and lists travel compressed
@@ -154,11 +168,11 @@ class Models(unittest.TestCase):
             stones = f'{s}/surfaces' if load(s, 'light.json').get('view', {}).get('surfaces') else 'surfaces'  # a place may bring its own
             large, small = {**folder(stones), **folder(s)}, {**folder(f'{stones}/small'), **folder(f'{s}/small')}
             self.assertEqual(set(small), {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
-            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
+            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'nature-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
             small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-', 'crew-'))}
             for ph in load(s)['phases']:
                 fine = f'fine-{ph["id"]}.webp'
-                own = sum(large[f] for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json'))
+                own = sum(large[f] for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json')) + large.get(f'nature-{ph["id"]}.bin.gz', 0)
                 full, phone = own + sum(shared.values()), own + small_own.get(fine, 0) + sum({**shared, **small}.values())
                 self.assertLess(full, 19e6, ph['id'])
                 self.assertLess(large.get(fine, 0), 2e6, ph['id'])  # the light for every spot follows once the visitor is inside
@@ -275,8 +289,16 @@ class Pages(unittest.TestCase):
         self.assertEqual([p['slug'] for p in shown], places3d.SLUGS)
         for p in shown:
             self.assertIn(p['year'], [x['year'] for x in load(p['slug'])['phases']])
-            if p['picture']:
-                self.assertTrue(os.path.isfile(os.path.join(ROOT, 'public', p['picture'].lstrip('/'))), p)
+
+    def test_every_place_brings_its_picture(self):
+        for p in places3d.listing():
+            f = f'public/img/places/{p["slug"]}.webp'
+            self.assertTrue(p['picture'], f'{p["site"]} has no picture for the main page: add {f}, 480 by 300 (docs/places.md, "The picture on the main page")')
+            with open(os.path.join(ROOT, f), 'rb') as fh:
+                b = fh.read(64)
+            self.assertEqual((b[:4], b[8:16]), (b'RIFF', b'WEBPVP8 '), f'{f} is no plain WebP picture')
+            self.assertEqual(tuple(n & 0x3fff for n in struct.unpack_from('<HH', b, 26)), (480, 300), f)
+            self.assertLess(os.path.getsize(os.path.join(ROOT, f)), 60_000, f'{f} is too heavy for the first page')
 
     def test_the_page_lists_every_part_and_can_be_cited(self):
         for s in places3d.SLUGS:

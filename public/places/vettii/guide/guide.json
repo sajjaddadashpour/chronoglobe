@@ -19,7 +19,7 @@
    ]
   ],
   "seconds": 17.8,
-  "words": "c94c26de82b8"
+  "words": "2e90f61efff9"
  },
  "before-1": {
   "at": [
@@ -37,33 +37,49 @@
    ]
   ],
   "seconds": 15.4,
-  "words": "e98fb1324c5e"
+  "words": "b0b677712611"
  },
  "complete-0": {
   "at": [
    [
     0.0,
-    "You stand at the heart of the house."
+    "This is a family home in Pompeii, a Roman town near Naples in Italy, about the year 78."
    ],
    [
-    2.46,
-    "Water jumps from small statues into marble basins, between beds of flowers."
+    6.81,
+    "It is called the House of the Vettii, after its owners."
    ],
    [
-    8.14,
+    10.66,
+    "They were probably two men who had once been enslaved, won their freedom, and grew rich."
+   ],
+   [
+    16.18,
+    "Within a year or so, the volcano Vesuvius will bury their town, and that is why so much of this house has lasted."
+   ],
+   [
+    23.96,
+    "Water jumps from small statues into marble basins."
+   ],
+   [
+    27.86,
     "Guests at dinner in the great room behind you looked out at exactly this."
    ],
    [
-    13.23,
+    32.95,
+    "Two bronze seals found in the house gave us the owners' names."
+   ],
+   [
+    37.18,
     "The basins, the statues and even the lead water pipes were found where they stood."
    ],
    [
-    18.31,
+    42.27,
     "Which flowers grew here is our choice."
    ]
   ],
-  "seconds": 20.4,
-  "words": "442be790d085"
+  "seconds": 44.3,
+  "words": "ea634d4d7099"
  },
  "complete-1": {
   "at": [
@@ -76,20 +92,20 @@
     "Look up the street first: the mountain stands almost straight ahead, nine kilometres off."
    ],
    [
-    8.21,
+    8.22,
     "It had been quiet for centuries."
    ],
    [
-    11.06,
+    11.07,
     "The street and the direction are measured on the city map."
    ],
    [
-    14.89,
+    14.92,
     "The mountain has its shape of today, because nobody knows exactly how it looked before."
    ]
   ],
   "seconds": 19.9,
-  "words": "6f7f7e5e24d7"
+  "words": "514c5a7333fc"
  },
  "complete-2": {
   "at": [
@@ -107,7 +123,7 @@
    ]
   ],
   "seconds": 12.1,
-  "words": "9bdaf956afd6"
+  "words": "123e669a3878"
  },
  "complete-3": {
   "at": [
@@ -133,7 +149,7 @@
    ]
   ],
   "seconds": 21.4,
-  "words": "06e975c1e027"
+  "words": "134e70734539"
  },
  "complete-4": {
   "at": [
@@ -159,7 +175,7 @@
    ]
   ],
   "seconds": 24.2,
-  "words": "6a1ee5d03886"
+  "words": "d1e17e48a439"
  },
  "complete-5": {
   "at": [
@@ -176,12 +192,12 @@
     "Guests were meant to know the stories and talk about them."
    ],
    [
-    13.09,
+    13.1,
     "The excavator described each picture while it was fresh out of the ground, and named the people in it."
    ]
   ],
   "seconds": 18.9,
-  "words": "376999364f14"
+  "words": "51ca827c1508"
  },
  "complete-6": {
   "at": [
@@ -203,7 +219,7 @@
    ]
   ],
   "seconds": 16.2,
-  "words": "121820d4402c"
+  "words": "64f7b50698cb"
  },
  "complete-7": {
   "at": [
@@ -229,7 +245,7 @@
    ]
   ],
   "seconds": 20.4,
-  "words": "44ffd24ec08c"
+  "words": "ec2c5a613097"
  },
  "complete-8": {
   "at": [
@@ -246,7 +262,7 @@
     "The snake below is a friendly spirit that comes to eat it."
    ],
    [
-    13.06,
+    13.07,
     "The shrine still stands."
    ],
    [
@@ -255,7 +271,7 @@
    ]
   ],
   "seconds": 18.8,
-  "words": "a1268867a0a2"
+  "words": "c320037a2164"
  },
  "complete-9": {
   "at": [
@@ -277,7 +293,7 @@
    ]
   ],
   "seconds": 22.3,
-  "words": "1bbd8a4be61c"
+  "words": "13d1591a55b1"
  },
  "eruption-0": {
   "at": [
@@ -298,12 +314,12 @@
     "Layers of pumice, up to three metres deep, still show how long the stones fell."
    ],
    [
-    17.5,
+    17.51,
     "How deep they lay at this hour is our estimate."
    ]
   ],
   "seconds": 20.2,
-  "words": "d7740ab92fac"
+  "words": "6eee49b1d443"
  },
  "eruption-1": {
   "at": [
@@ -325,7 +341,7 @@
    ]
   ],
   "seconds": 19.1,
-  "words": "ab3eb8e01e3d"
+  "words": "4bca6f04cbab"
  },
  "eruption-2": {
   "at": [
@@ -347,7 +363,7 @@
    ]
   ],
   "seconds": 20.1,
-  "words": "a9ce1efbc8f1"
+  "words": "7e1b381b4321"
  },
  "eruption-3": {
   "at": [
@@ -373,7 +389,7 @@
    ]
   ],
   "seconds": 22.3,
-  "words": "ea19474957fe"
+  "words": "6c991c1b05d5"
  },
  "ruin-0": {
   "at": [
@@ -395,7 +411,7 @@
    ]
   ],
   "seconds": 18.4,
-  "words": "b1df5abee136"
+  "words": "5d35add32bed"
  },
  "ruin-1": {
   "at": [
@@ -408,16 +424,16 @@
     "Later, wax that restorers had brushed on to protect them did real harm."
    ],
    [
-    10.2,
+    10.21,
     "A long repair, finished in 2023, took it off again."
    ],
    [
-    15.11,
+    15.12,
     "The park that looks after the house has described the repairs."
    ]
   ],
   "seconds": 18.7,
-  "words": "6ff88f1e9459"
+  "words": "c38becd63213"
  },
  "ruin-2": {
   "at": [
@@ -426,15 +442,15 @@
     "August Mau measured every room and wrote down every picture while the digging went on."
    ],
    [
-    5.27,
+    5.26,
     "This place is built from his notes."
    ],
    [
-    8.36,
+    8.35,
     "Where he was silent, we had to guess, and the evidence view shows where."
    ]
   ],
   "seconds": 12.3,
-  "words": "10b6f423e72f"
+  "words": "cde8632043c3"
  }
 }

@@ -2,7 +2,7 @@
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
   "public/places/amarna/place.json": "f2e8ce847cb997b6f184503204774101bc9bde3b7660f6270fee0b8e40f50b01",
-  "tools/places/lib.mjs": "ea579f4713e9ab9c9d54abb73e627721ec960f4d342bf3aad0ef415990660dfd",
+  "tools/places/lib.mjs": "d041677a0affcd7bccc4a2ce0e04c671aea4b8846bc57de991203c7082593eaf",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/amarna/model.mjs": "d5816c7919a17e8ecdd8e894d9d2245a76591172cdac295bc1190b6b5fd498f6",
   "tools/places/amarna/terrain.json": "89400ba2a1378843a8b1422510a5447bd7a4b3c6dd3a474e2c2b5d5577a6c9ab",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The people of the House of the Vettii, with the tools made for Persepolis and Ugarit.
+"""The people of the House of the Vettii, with the tools in figures.py.
 
     python3.13 -m pip install bpy numpy pillow scipy
     python3.13 tools/places/vettii/people.py [name ...]  # writes people.glb, people-colour.webp, people-form.webp
@@ -13,7 +13,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('ugarit_people', os.path.join(HERE, '..', 'ugarit', 'people.py'))
+spec = importlib.util.spec_from_file_location('figures', os.path.join(HERE, '..', 'figures.py'))
 U = importlib.util.module_from_spec(spec)  # the tools, not the people
 spec.loader.exec_module(U)
 T = U.T

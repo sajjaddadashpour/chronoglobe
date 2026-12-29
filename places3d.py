@@ -33,7 +33,7 @@ def listing():
     for p in INDEX:
         phases = _read(p['slug'], 'place.json')['phases']
         pic = f'img/places/{p["slug"]}.webp'
-        out.append({'slug': p['slug'], 'site': p['site'], 'year': next((x for x in phases if x['id'] == 'complete'), phases[0])['year'],
+        out.append({'slug': p['slug'], 'site': p['site'], **({'near': p['near']} if 'near' in p else {}), 'year': next((x for x in phases if 'onward' in x or x['id'] == 'complete'), phases[0])['year'],
                     'picture': '/' + pic if os.path.isfile(os.path.join(ROOT, 'public', pic)) else None})
     return out
 
