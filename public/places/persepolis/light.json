@@ -81,7 +81,7 @@
    ]
   },
   "aloft": {
-   "clouds": 0.55,
+   "clouds": 0.85,
    "fields": 0.75,
    "green": 0.55,
    "life": 0.8,
@@ -121,7 +121,21 @@
     "plaster": 1,
     "mudbrick": 1,
     "ground": 2
-   }
+   },
+   "low": [
+    0.75,
+    26,
+    -14
+   ],
+   "wisps": [
+    0.8,
+    112
+   ],
+   "clear": [
+    20,
+    0,
+    240
+   ]
   }
  },
  "phases": {

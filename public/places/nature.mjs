@@ -117,10 +117,13 @@ out vec3 vP; out vec2 vT; out float vDeep; uniform float uLift; void main(){ vec
   vec4 q=viewMatrix*p; vDeep=-q.z; gl_Position=projectionMatrix*q; }`;
 const WATER_FRAG = `
 precision highp float; precision highp sampler2DShadow; in vec3 vP; in vec2 vT; in float vDeep; out vec4 oC;
-uniform sampler2D tDepth, tIn; uniform sampler2DShadow tFar; uniform mat4 uFar, uCam, uProj; uniform vec2 uPx, uNF; uniform float uTime, uSeen; uniform vec3 uSoak, uDeep, uGlowW; uniform vec4 uWave; uniform float uStill, uCalm, uLanes;
+uniform sampler2D tDepth, tIn; uniform sampler2DShadow tFar; uniform mat4 uFar, uCam, uProj; uniform vec2 uPx, uNF, uJit; uniform float uTime, uSeen; uniform vec3 uSoak, uDeep, uGlowW; uniform vec4 uWave; uniform float uStill, uCalm, uLanes;
 SKY
 NOISE
-float lin(vec2 p){ float d=textureLod(tDepth,p,0.).r*2.-1.; return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x)); }
+// How far away the still picture is at a point. That picture was shifted by a part of a point to smooth it (uJit), another way each time: without allowing for it, shallow edges jump. The raw depth of a flat face runs evenly over the screen, so it may be mixed from four points.
+float lin(vec2 p){ vec2 q=(p+uJit)/uPx-.5, f=fract(q); ivec2 a=ivec2(floor(q)), n=textureSize(tDepth,0)-1;
+#define AT(x,y) texelFetch(tDepth,clamp(a+ivec2(x,y),ivec2(0),n),0).r
+  float d=mix(mix(AT(0,0),AT(1,0),f.x),mix(AT(0,1),AT(1,1),f.x),f.y)*2.-1.; return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x)); }
 // Waves: sharp crests that ride on each other; x is the height, yz the slope. Each finer set is left out where it would be smaller than a point of the picture.
 vec3 waves(vec2 p, float t, float px){ vec3 s=vec3(0.); float a=1., f=uWave.x, dir=.4, sum=0.; vec2 q=p+(vec2(vnoise(p*.23+3.),vnoise(p*.23+17.))-.5)*2.4; for(int i=0;i<WAVES;i++){ float vis=smoothstep(1.6,.35,px*f); if(vis<=0.) break; vec2 d=vec2(cos(dir),sin(dir)); float x=dot(d,q)*f+t*sqrt(f*9.8)*.62+float(i)*1.7, e=exp(sin(x)-1.), g=e*cos(x); s.x+=e*a*vis; s.yz+=d*g*f*a*vis; q-=d*g*a*.32/f*1.6; sum+=a; a*=.80; f*=1.235; dir+=2.399; } sum=max(sum,.001); return vec3(s.x/sum,s.yz/sum); }
 float froth(vec2 p, float t){ float n=vnoise(p*3.1+vec2(t*.13,-t*.1))*.5+vnoise(p*8.3-vec2(t*.17,0.))*.3+vnoise(p*21.)*.2, h=vnoise(p*5.7+n*2.+t*.07); return smoothstep(.30,.62,n)*smoothstep(.72,.40,abs(h-.5)*2.2); }
@@ -128,7 +131,7 @@ void main(){
   vec2 u=gl_FragCoord.xy*uPx; vec3 E=cameraPosition-vP; float far=length(E); E/=far; float back=lin(u); if(back<vDeep-.04-.008*vDeep*step(40.,vDeep)) discard;
   float px=far*uPx.y*1.3; px*=mix(1.,1./sqrt(max(E.y,.004)),uCalm); float lost=uCalm*smoothstep(.05,1.6,px), open=smoothstep(uSeen*.94,uSeen,far); vec2 g=vec2(vP.x,-vP.z); float k=far/max(vDeep,1e-3), thick=mix((back-vDeep)*k,60.,open), deep=thick*max(E.y,.02); vec3 N; float foam=0.; float edge=1.;
   #ifdef FLOW
-    vec2 p=vec2(vT.x,vT.y); float side=abs(vT.y), t=uTime; vec2 q=vec2(p.x*1.-t*uWave.z*(1.-.45*side*side),p.y*uWave.w); vec3 dx=dFdx(vP), dy=dFdy(vP); vec2 tx=dFdx(vT), ty=dFdy(vT); vec3 A=normalize((dx*ty.y-dy*tx.y)*sign(tx.x*ty.y-tx.y*ty.x)); A.y=0.; vec3 B=vec3(-A.z,0.,A.x); float e=.03, f1=smoothstep(.05,.008,px), f2=smoothstep(.22,.04,px), f3=smoothstep(.7,.12,px);
+    vec2 p=vec2(vT.x,vT.y); float side=abs(vT.y), t=uTime; vec2 q=vec2(p.x*1.-t*uWave.z*(1.-.45*side*side),p.y*uWave.w); vec3 dx=dFdx(vP), dy=dFdy(vP); vec2 tx=dFdx(vT), ty=dFdy(vT); vec3 A=normalize((dx*ty.y-dy*tx.y)*sign(tx.x*ty.y-tx.y*ty.x)); A.y=0.; vec3 B=vec3(-A.z,0.,A.x); float e=.03, cx=max(abs(tx.x),abs(ty.x)), cy=max(abs(tx.y),abs(ty.y))*uWave.w, f1=smoothstep(.65,.20,max(cx*10.,cy*19.)), f2=smoothstep(.65,.20,max(cx*4.1,cy*9.7)), f3=smoothstep(.65,.20,max(cx*1.7,cy*4.6)); lost=max(lost,.9*(1.-(f1+f2+f3)/3.)); // how many ripples one point of the picture covers, set by set: a set finer than that would only sparkle
     #define RUN(v) (vnoise((v)*vec2(1.7,4.6))*.55*f3+vnoise((v)*vec2(4.1,9.7)+vec2(t*.6,3.))*.30*f2+vnoise((v)*vec2(10.,19.)+vec2(t*1.1,9.))*.15*f1)
     float h0=RUN(q); vec2 s=(vec2(RUN(q+vec2(e,0.)),RUN(q+vec2(0.,e)))-h0)/e*uWave.y*(1.+1.4*smoothstep(.35,.08,deep)); N=normalize(vec3(0.,1.,0.)-A*s.x-B*s.y); foam=smoothstep(.62,.80,h0)*smoothstep(.22,.05,deep)*.35;
   #else

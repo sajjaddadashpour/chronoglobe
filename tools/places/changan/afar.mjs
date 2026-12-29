@@ -3,7 +3,7 @@
 // The size of the city and the order of the wards follow the published plans of the dig; the lines here are rounded to some tens of metres, and every house is a guess.
 import { Geo, random } from '../lib.mjs';
 import { WALL } from './land.mjs';
-import { hall, mix } from './timber.mjs';
+import { hall, Kit, lay, mix } from './timber.mjs';
 import { PAINTED, PLAIN, stamp, tidy, WARM } from './market.mjs';
 import { planting } from '../plants.mjs';
 
@@ -30,9 +30,18 @@ export function build(S) {
   if (S.has('pagoda')) { const h = S.mesh('pagoda', 'brick'), x = 4760, y = -3300; let z = 0; for (let i = 0; i < 5; i++) { const w = 21 - i * 2.6, t = 11.5 - i * .7; h.box(x - w, x + w, y - w, y + w, z, z + t - 1.2); S.mesh('pagoda', 'rooftile').box(x - w - 1.3, x + w + 1.3, y - w - 1.3, y + w + 1.3, z + t - 1.2, z + t); z += t; } S.mesh('pagoda', 'rooftile').add(new Geo().lathe([[11, 0], [5, 3], [1.4, 5], [1.2, 9], [.0001, 10]], 8), { x, y, z }); }
   // canal and pond: the pond lay in the north-west of the market, the canal ran down the street west of it
   { const w = S.mesh('canal', 'canalwater'); w.quad([-732, Y0, .12], [-722, Y0, .12], [-722, Y1, .12], [-732, Y1, .12]); for (const s of [-1, 1]) st.box(-727 + s * 8 - 2, -727 + s * 8 + 2, Y0, Y1, -.2, .35); }
-  const kind = [{ bays: [3.2, 3.6, 3.2], depth: 7 }, { bays: [3.4, 3.4, 3.4, 3.4], depth: 6 }, { bays: [3.2, 3.4], depth: 6 }, { bays: [3.4, 4, 3.4], depth: 6, kind: 'both', inset: 1.8 }]; kind.forEach((o, i) => stamp(S, 'city', 'far-house' + i, () => hall(tidy({ ...o, deepBays: 1, tall: 2.9, fine: false, front: o.bays.map(() => ruin ? 'open' : 'wall'), back: o.bays.map(() => ruin ? 'open' : 'wall'), bare: ruin ? 'frame' : false })), spots[i], i === 3 ? PAINTED : i % 2 ? WARM : PLAIN)); void P;
+  const kind = [{ bays: [3.2, 3.6, 3.2], depth: 7 }, { bays: [3.4, 3.4, 3.4, 3.4], depth: 6 }, { bays: [3.2, 3.4], depth: 6 }, { bays: [3.4, 4, 3.4], depth: 6, kind: 'both', inset: 1.8 }]; kind.forEach((o, i) => stamp(S, 'city', 'far-house' + i, () => i < 3 ? speck(o, ruin) : hall(tidy({ ...o, deepBays: 1, tall: 2.9, fine: false, front: o.bays.map(() => ruin ? 'open' : 'wall'), back: o.bays.map(() => ruin ? 'open' : 'wall'), bare: ruin ? 'frame' : false })), spots[i], i === 3 ? PAINTED : i % 2 ? WARM : PLAIN)); void P;
 }
-const tree = () => { const g = new Geo(); for (const [x, y, z, a] of [[0, 0, 5.2, 2.9], [1.5, .8, 4.0, 2.2], [-1.3, -.9, 4.3, 2.0]]) g.ball(x, y, z, a, a, a * .85, 6, 4); return g; };
+// A house as the eye finds it from a few hundred metres: walls, a curved roof with its ridge, a dark doorway; or, in 904, bare posts and beams. Some fifty triangles, where
+// the houses of the market have thousands: there are more than twenty thousand of these, and a phone has to draw them all.
+function speck({ bays, depth }, ruin) {
+  const K = new Kit(), L = bays.reduce((a, b) => a + b) / 2, D = depth / 2, e = D + .85, H = 3.05, top = H + e * .56; K.g('rammed').box(-L - .5, L + .5, -D - .5, D + .5, -.3, .22);
+  if (ruin) { let x = -L; for (const b of [0, ...bays]) { x += b; for (const y of [-D, D]) K.g('post').box(x - .12, x + .12, y - .12, y + .12, .2, H); K.g('post').box(x - .09, x + .09, -D, D, H - .05, H + .16); } for (const y of [-D, 0, D]) K.g('post').box(-L - .3, L + .3, y - .1, y + .1, y ? H : top - .5, y ? H + .2 : top - .3); return K; }
+  K.g('wall').box(-L, L, -D, D, .2, H + .1); K.g('lattice').box(-.8, .8, -D - .04, -D, .22, 2.4); const T = K.g('rooftile'), z = s => H + (top - H) * (s * .72 + s * s * .28);
+  for (const s of [-1, 1]) lay(T, 1, 3, (u, v) => [mix(-L - .7, L + .7, u), s * e * (1 - v), z(v)]); for (const s of [-1, 1]) { lay(T, 1, 1, (u, v) => [mix(-L - .7, L + .7, u), s * mix(e, D, v), H - .12], true); const q = [[s * L, -D, H], [s * L, D, H], [s * L, 0, top - .25]]; s > 0 ? K.g('wall').tri(...q) : K.g('wall').tri(q[1], q[0], q[2]); }
+  K.g('ridgetile').box(-L - .8, L + .8, -.16, .16, top - .1, top + .28); return K;
+}
+const tree = () => { const g = new Geo(); for (const [x, y, z, a] of [[0, 0, 5.2, 2.9], [1.5, .8, 4.0, 2.2], [-1.3, -.9, 4.3, 2.0]]) g.ball(x, y, z, a, a, a * .85, 6, 3); return g; };
 Object.assign(materials, { gardena: { colour: '7da048', surface: 'steppe', rough: 1 }, gardenb: { colour: '9db05a', surface: 'steppe', rough: 1 }, gardenc: { colour: '7a6a48', surface: 'earth', rough: 1 }, weeds: { colour: '9a8f62', surface: 'steppe', rough: 1 } }); materials.crown = { colour: '56703a', surface: 'cloth', rough: .85 }; materials.canalwater = { colour: '4a5f58', surface: 'polished', rough: .12 };
 function camp(S) { // 582: only lines of pegs, first walls and tents on the fields
   const g = S.mesh('city', 'rammed'), rnd = random(3); for (const [a, b] of COLS.slice(0, 8)) for (const [c, d] of ROWS.slice(1, 8)) { if (rnd() < .45) continue; const f = .25 + .6 * rnd(); if (Math.hypot(a, c) > 420 && !(a < 0 && c === 476)) g.box(a, a + (b - a) * f, c - 1.4, c + 1.4, -.3, 1 + 2 * rnd()); if (rnd() < .5) g.box(a - 1.4, a + 1.4, c, c + (d - c) * rnd(), -.3, 1 + 2 * rnd()); } for (let i = 0; i < 500; i++) S.put('city', 'crown', 'far-tree', tree, { x: -2200 + 5200 * rnd(), y: -2600 + 5200 * rnd(), z: 0, rot: rnd() * 6, s: .7 + .7 * rnd() }); const P = [1540, 4360, 2400, 3980]; for (const y of [P[2], P[3]]) g.box(P[0], P[1], y - 6, y + 6, -.5, 7); for (const x of [P[0], P[1]]) g.box(x - 6, x + 6, P[2], P[3], -.5, 7); }

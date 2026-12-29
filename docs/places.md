@@ -369,7 +369,10 @@ All of it is optional: a place that does not ask for it looks as before.
 - `aloft` under `view` in `site.json` (and the same in `light.json`, since `bake.py` copies it): the look from high above. It is full at 50 m over the ground, gone at 5 m, so the walk stays as it was made.
   `clouds`, `sea`, `fields`, `roofs`, `town`, `horizon`, `zenith` as in `vista`; `air`, `mood`, `cloud`, `exposure`, `fill` (strength of the drawn sky's light beyond the stored light) are what these become up there;
   `land` `[lowest, highest]` ground that has fields; `green` 0 to 1, how lush; `life` 0 to 1, how much lies on roofs and open ground; `tops` `{"plaster": 1, "ground": 2, "street": 3}`: which materials
-  carry it (1 a flat roof, 2 open ground, 3 a paved street with people); `more`: the times that have an `afar-<time>.glb`. A place that already has `vista` needs no `aloft`.
+  carry it (1 a flat roof, 2 open ground, 3 a paved street with people, 4 the painted slopes of a pyramid); `more`: the times that have an `afar-<time>.glb`. A place that already has `vista` needs no `aloft`.
+  Air to look through: `low` [how thick, how high it reaches, height of the ground], a mist in the low places; `wisps` [how thick, their height], thin cloud below the camera's start;
+  `clear` [x, y, how far], a spot that both leave clear, so that the place itself is always sharp. `hearths` [how many, how high, how thick]: smoke over houses marked `neighbours` whose
+  material is a flat roof. Mist and smoke are guesses: say so under `assumed`. Look at the result: L'Anse aux Meadows, Machu Picchu and Stonehenge looked better without more mist.
 - `tools/places/<slug>/afar.mjs`, if a place has one, builds what is seen only from the air: the rest of a city, a river, the far side of a pyramid. It exports `materials` and `build(S, place)` like `model.mjs`.
   `build.mjs` writes it to `afar-<time>.glb`, apart from the model, so the stored light stays valid and nothing has to be baked again. New elements there carry `"afar": true` in `place.json`, with sources and `assumed` like
   any other. The viewer hides them below 3 m. Examples: `amarna/afar.mjs` (the Nile, more houses), `teotihuacan/afar.mjs` (the great street, the Pyramid of the Moon).
