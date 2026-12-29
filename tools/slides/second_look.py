@@ -236,6 +236,58 @@ JETISU = land((74.5, 42.4), (74.5, 45.6), (80.5, 46.0), (80.5, 42.2))
 KHORASAN_1800 = (1785, 'Afsharid Khorasan')
 KATHMANDU = land((84.6, 27.3), (84.6, 28.2), (86.2, 28.0), (86.0, 27.2))
 PHOENICIA = land((34.9, 33.05), (35.2, 33.9), (35.7, 33.9), (35.6, 33.05))       # Tyre and Sidon
+# The Near East of 1500, 1000 and 700 BC, which had been one drawing (29 December 2026). The number is the year BC.
+CANAAN_1500 = land((33.9, 31.15), (34.5, 30.9), (35.4, 30.9), (35.9, 31.0), (36.3, 32.0), (36.6, 33.0), (36.9, 33.9), (36.6, 34.35), (35.95, 34.65), (35.4, 34.6),
+        (34.6, 33.0), (34.2, 31.7))
+UGARIT_1500 = land((35.4, 35.25), (36.0, 35.25), (36.15, 35.6), (36.1, 35.95), (35.6, 36.0), (35.4, 35.8))
+KIZZUWATNA_1500 = land((34.1, 36.2), (34.05, 36.75), (34.6, 37.3), (35.3, 37.75), (35.9, 38.4), (36.6, 38.45), (36.8, 37.7), (36.5, 37.1), (36.25, 36.5),
+        (35.8, 36.25), (35.4, 36.3))
+MITANNI_1500 = land((36.15, 35.95), (36.15, 35.6), (36.6, 35.35), (37.5, 35.4), (38.6, 35.5), (39.8, 35.2), (40.7, 34.9), (41.6, 35.2), (42.4, 35.6), (42.75, 36.3),
+        (42.4, 37.1), (41.5, 37.6), (40.0, 37.7), (38.7, 37.5), (37.6, 37.3), (36.8, 37.2), (36.5, 37.1), (36.25, 36.5), (35.8, 36.25), (35.7, 36.0))
+SEALAND_1500 = land((44.7, 31.2), (44.9, 31.9), (46.0, 32.2), (47.0, 31.9), (47.6, 31.8), (48.1, 31.0), (48.8, 30.2), (48.7, 29.7), (47.6, 29.8), (46.4, 30.4),
+        (45.5, 30.8))
+ELAM_1500 = land((47.2, 32.6), (47.9, 33.3), (48.6, 33.5), (49.4, 32.7), (49.7, 31.5), (49.3, 30.0), (48.8, 30.2), (48.1, 31.0), (47.6, 31.8))
+ARZAWA_1500 = land((26.8, 38.4), (26.8, 38.9), (28.6, 38.9), (29.6, 38.5), (29.4, 37.8), (28.4, 37.6), (27.0, 37.6))
+MINOAN_1500 = land((23.2, 34.7), (23.2, 35.9), (26.5, 35.9), (26.5, 34.7))
+MYCENAEAN_GREECE_1500 = land((21.0, 36.3), (21.0, 38.6), (22.3, 39.7), (23.4, 39.5), (24.3, 38.3), (24.1, 37.5), (23.2, 36.2))
+NOBODY_1500 = land((38.8, 37.2), (38.8, 41.6), (41.8, 41.6), (41.8, 37.2))
+NOBODY_1500_2 = land((35.0, 34.0), (35.2, 36.3), (36.2, 36.6), (36.6, 37.2), (37.4, 37.2), (37.4, 34.0))
+CORE_ASSYRIA_1500 = land((42.6, 35.2), (42.75, 36.0), (43.4, 36.0), (43.75, 35.7), (43.6, 35.1), (43.0, 34.95))
+NOBODY_1500_3 = land((54.5, 25.0), (54.5, 32.0), (60.5, 32.0), (60.5, 25.0))
+PHILISTINES_1000 = land((34.0, 31.1), (34.45, 31.2), (34.75, 31.4), (34.9, 31.6), (34.92, 32.1), (34.7, 32.15), (34.4, 31.8))
+KINGDOM_OF_ISRAEL_1000 = land((34.75, 31.4), (34.9, 31.6), (34.92, 32.1), (35.0, 32.45), (35.1, 32.65), (35.4, 32.65), (35.55, 32.45), (35.52, 31.8), (35.42, 31.2),
+        (35.0, 31.15))
+PHOENICIA_1000 = land((34.9, 32.85), (35.15, 32.85), (35.3, 33.15), (35.6, 33.6), (35.95, 34.1), (36.1, 34.6), (36.0, 34.95), (35.6, 34.95), (35.2, 34.2),
+        (34.9, 33.4))
+HAMATH_1000 = land((36.35, 34.55), (36.35, 35.05), (36.65, 35.2), (37.3, 35.2), (37.6, 34.8), (37.2, 34.4), (36.7, 34.35))
+PALISTIN_1000 = land((35.7, 35.95), (35.8, 36.35), (36.2, 36.75), (36.8, 36.75), (37.4, 36.5), (37.4, 35.8), (37.0, 35.35), (36.65, 35.2), (36.35, 35.2),
+        (36.2, 35.6))
+CARCHEMISH_1000 = land((37.4, 36.3), (37.4, 36.9), (37.8, 37.3), (38.4, 37.3), (38.5, 36.8), (38.4, 36.2), (37.9, 36.1))
+MELID_1000 = land((37.3, 38.0), (37.4, 38.7), (38.1, 39.0), (38.75, 38.85), (38.85, 38.4), (38.5, 38.1), (38.0, 37.95))
+ARAMEANS_1000 = land((35.75, 33.0), (35.7, 33.6), (36.0, 34.0), (36.3, 34.4), (36.7, 34.35), (37.2, 34.4), (37.6, 34.8), (37.3, 35.2), (37.4, 35.8), (37.4, 36.3),
+        (37.9, 36.1), (38.4, 36.2), (39.6, 35.2), (39.6, 34.0), (38.0, 33.4), (36.8, 32.8))
+ARAMEANS_1000_2 = land((38.4, 36.2), (38.5, 36.8), (38.5, 37.3), (39.5, 37.4), (41.0, 37.3), (42.2, 37.0), (42.5, 36.2), (42.4, 35.4), (41.8, 34.0), (40.0, 34.5),
+        (39.2, 35.3))
+NAIRI_1000 = land((40.0, 37.6), (40.0, 38.6), (41.3, 39.3), (43.0, 39.4), (44.2, 39.0), (44.6, 38.2), (44.6, 37.4), (43.0, 37.8), (42.0, 37.6))
+PHRYGIANS_1000 = land((29.8, 39.2), (29.7, 40.1), (30.8, 40.4), (32.2, 40.2), (32.7, 39.6), (32.3, 38.9), (31.0, 38.6))
+NOBODY_1000 = land((34.0, 28.5), (34.0, 30.5), (36.7, 32.8), (38.0, 33.4), (41.8, 33.7), (43.9, 33.2), (44.6, 32.0), (49.0, 30.6), (48.5, 29.0))
+JUDAH_700 = land((34.98, 31.3), (34.98, 31.85), (35.25, 31.9), (35.5, 31.8), (35.42, 31.2), (35.2, 31.15))
+PHILISTINES_700 = land((34.0, 31.1), (34.45, 31.2), (34.98, 31.3), (34.98, 31.85), (34.9, 32.1), (34.7, 32.15), (34.4, 31.8))
+PHOENICIA_700 = land((34.9, 33.0), (35.3, 33.0), (35.6, 33.6), (35.95, 34.1), (36.0, 34.45), (35.4, 34.45), (35.0, 33.6))
+AMMON_700 = land((35.6, 31.8), (35.6, 32.15), (36.0, 32.2), (36.4, 32.1), (36.4, 31.7), (35.9, 31.7))
+MOAB_700 = land((35.5, 31.0), (35.6, 31.8), (35.9, 31.7), (36.4, 31.7), (36.3, 31.0), (35.8, 30.9))
+EDOM_700 = land((35.4, 31.0), (35.5, 31.0), (35.8, 30.9), (36.3, 31.0), (36.2, 30.0), (35.6, 29.6), (35.0, 29.4), (35.1, 30.0))
+QUE_700 = land((34.1, 36.2), (34.05, 36.75), (34.6, 37.2), (35.4, 37.65), (36.2, 37.6), (36.45, 37.1), (36.25, 36.5), (35.8, 36.25), (35.4, 36.3))
+TABAL_700 = land((32.7, 37.5), (33.0, 38.4), (34.0, 38.75), (35.2, 39.1), (36.2, 39.0), (36.7, 38.5), (36.4, 38.0), (35.4, 37.65), (34.6, 37.2), (33.6, 37.2))
+PHRYGIA_700 = land((29.4, 38.7), (29.4, 39.9), (30.2, 40.4), (32.0, 40.5), (33.5, 40.6), (34.9, 40.4), (35.6, 39.9), (35.4, 39.3), (35.2, 39.1), (34.0, 38.75),
+        (33.0, 38.4), (31.5, 38.2), (30.0, 38.2))
+LYDIA_700 = land((26.8, 38.3), (26.8, 39.0), (28.4, 39.1), (29.4, 38.9), (29.4, 38.2), (28.6, 37.9), (27.3, 38.0))
+ASSYRIAN_EMPIRE_700 = land((34.8, 32.1), (34.98, 31.85), (35.25, 31.9), (35.5, 31.8), (35.6, 31.8), (35.6, 32.15), (36.0, 32.2), (36.7, 32.4), (37.4, 33.2),
+        (38.8, 34.0), (41.5, 33.9), (42.9, 33.3), (44.0, 33.4), (46.2, 34.7), (45.4, 37.3), (43.0, 37.8), (42.0, 38.0), (40.5, 38.2), (39.2, 37.9), (38.4, 37.9),
+        (37.3, 37.9), (36.7, 37.8), (36.2, 37.6), (36.45, 37.1), (36.25, 36.5), (35.8, 36.25), (35.5, 36.0), (35.5, 34.9), (35.6, 34.45), (36.0, 34.45),
+        (35.95, 34.1), (35.6, 33.6), (35.3, 33.0), (34.9, 33.0))
+MEDES_700 = land((47.7, 33.9), (47.5, 34.8), (48.3, 35.6), (49.8, 36.1), (51.5, 36.1), (52.4, 35.6), (51.8, 34.6), (50.5, 34.0), (49.0, 33.6))
+SABA_700 = land((44.6, 14.7), (44.6, 16.4), (45.4, 16.4), (46.3, 16.0), (46.3, 15.0), (45.6, 14.7))
 OLD = ('Khoisan', 'Bantu')
 SNAPS = [-10000, -8000, -5000, -4000, -3000, -2000, -1500, -1000, -700, -500, -400, -323, -300, -200, -100, -1, 100, 200, 300, 400, 500, 600, 700,
          800, 900, 1000, 1100, 1200, 1279, 1300, 1400, 1492, 1500]
@@ -675,6 +727,70 @@ STEPS = [
     ((1700, 1715, 1720, 1740), 'Dzungar Khanate', 'Dzungar_Khanate', JETISU, ('Quazaq Khanate', KHANATES)),
     ((1492, 1500), 'Kazan Khanate', 'Khanate_of_Kazan', KAZAN, ('Golden Horde',)),
     ((-300,), 'Demetrius', 'Demetrius_I_Poliorcetes', PHOENICIA, ('Ptolemaic Kingdom', 'Seleucid Kingdom')),       # the two ports he kept
+    # The Near East of 1500, 1000 and 700 BC was one drawing on three maps. What no source names is left without a name.
+    ((-1500,), 'Canaan', 'Canaan', CANAAN_1500, ('Kingdom of David and Solomon', 'Hittites')),
+    ((-1500,), 'Ugarit', 'Ugarit', UGARIT_1500, ('Hittites', 'Kingdom of David and Solomon')),
+    ((-1500,), 'Kizzuwatna', 'Kizzuwatna', KIZZUWATNA_1500, ('Hittites',)),
+    ((-1500,), 'Mitanni', 'Mitanni', MITANNI_1500, ('Hittites', 'Kingdom of David and Solomon', 'Urartu', 'Arameans', 'Assyria')),
+    ((-1500,), 'Sealand', 'First_Sealand_dynasty', SEALAND_1500, ('Arameans', 'Babylonia', 'Arabian pastoral nomads')),
+    ((-1500,), 'Elam', 'Elam', ELAM_1500, ('Babylonia', 'state societies and Aramaean kingdoms', 'Arameans')),
+    ((-1500,), 'Arzawa', 'Arzawa', ARZAWA_1500, ('Phrygians',)),
+    ((-1500,), 'Minoan', 'Minoan_civilization', MINOAN_1500, ('Greek city-states',)),
+    ((-1500,), 'Mycenaean Greece', 'Mycenaean_Greece', MYCENAEAN_GREECE_1500, ('Greek city-states',)),
+    ((-1500,), None, None, NOBODY_1500, ('Hittites',)),
+    ((-1500,), None, None, NOBODY_1500_2, ('Hittites',)),
+    ((-1500,), None, None, Less([WORLD, CORE_ASSYRIA_1500]), ('Assyria',)),
+    ((-1500,), None, None, ALL, ('Kingdom of David and Solomon',)),
+    ((-1500,), None, None, ALL, ('Phrygians',)),
+    ((-1500,), None, None, ALL, ('Urartu',)),
+    ((-1500,), None, None, ALL, ('Arameans',)),
+    ((-1500,), None, None, ALL, ('state societies and Aramaean kingdoms',)),
+    ((-1500,), None, None, ALL, ('Saba',)),
+    ((-1500,), None, None, ALL, ('Greek city-states',)),
+    ((-1500,), None, None, NOBODY_1500_3, ('Elam',)),
+    ((-1000,), 'Philistines', 'Philistines', PHILISTINES_1000, ('Kingdom of David and Solomon', 'state societies and Aramaean kingdoms')),
+    ((-1000,), 'Kingdom of Israel', 'Kingdom_of_Israel_(united_monarchy)', KINGDOM_OF_ISRAEL_1000, ('Kingdom of David and Solomon',)),
+    ((-1000,), 'Phoenicia', 'Phoenicia', PHOENICIA_1000, ('Kingdom of David and Solomon', 'Hittites')),
+    ((-1000,), 'Hamath', 'Hama', HAMATH_1000, ('Kingdom of David and Solomon', 'Hittites')),
+    ((-1000,), 'Palistin', 'Palistin', PALISTIN_1000, ('Hittites', 'Kingdom of David and Solomon')),
+    ((-1000,), 'Carchemish', 'Carchemish', CARCHEMISH_1000, ('Hittites', 'Kingdom of David and Solomon', 'Arameans', 'Urartu')),
+    ((-1000,), 'Melid', 'Kammanu', MELID_1000, ('Hittites', 'Urartu')),
+    ((-1000,), 'Arameans', 'Arameans', ARAMEANS_1000, ('Kingdom of David and Solomon', 'Hittites')),
+    ((-1000,), 'Arameans', 'Arameans', ARAMEANS_1000_2, ('Urartu', 'Assyria', 'Kingdom of David and Solomon', 'Hittites')),
+    ((-1000,), 'Nairi', 'Nairi', NAIRI_1000, ('Urartu',)),
+    ((-1000,), 'Phrygians', 'Phrygians', PHRYGIANS_1000, ('Hittites',)),
+    ((-1000,), 'Babylonia', 'Babylonia', SEALAND_1500, ('Arameans', 'Arabian pastoral nomads')),
+    ((-1000,), 'Elam', 'Elam', ELAM_1500, ('Babylonia', 'state societies and Aramaean kingdoms', 'Arameans')),
+    ((-1000,), None, None, NOBODY_1000, ('Arameans',)),
+    ((-1000,), None, None, ALL, ('Kingdom of David and Solomon',)),
+    ((-1000,), None, None, ALL, ('Hittites',)),
+    ((-1000,), None, None, ALL, ('Urartu',)),
+    ((-1000,), None, None, ALL, ('state societies and Aramaean kingdoms',)),
+    ((-1000,), None, None, Less([WORLD, PHRYGIANS_1000]), ('Phrygians',)),
+    ((-1000,), 'Greeks', 'Greek_Dark_Ages', ALL, ('Greek city-states',)),
+    ((-1000,), None, None, NOBODY_1500_3, ('Elam',)),
+    ((-700,), 'Judah', 'Kingdom_of_Judah', JUDAH_700, ('Kingdom of David and Solomon',)),
+    ((-700,), 'Philistines', 'Philistines', PHILISTINES_700, ('Kingdom of David and Solomon', 'state societies and Aramaean kingdoms')),
+    ((-700,), 'Phoenicia', 'Phoenicia', PHOENICIA_700, ('Kingdom of David and Solomon', 'Hittites')),
+    ((-700,), 'Ammon', 'Ammon', AMMON_700, ('Kingdom of David and Solomon',)),
+    ((-700,), 'Moab', 'Moab', MOAB_700, ('Kingdom of David and Solomon',)),
+    ((-700,), 'Edom', 'Edom', EDOM_700, ('Kingdom of David and Solomon', 'Arameans')),
+    ((-700,), 'Que', 'Quwê', QUE_700, ('Hittites',)),
+    ((-700,), 'Tabal', 'Tabal_(region)', TABAL_700, ('Hittites',)),
+    ((-700,), 'Phrygia', 'Phrygia', PHRYGIA_700, ('Phrygians', 'Hittites')),
+    ((-700,), 'Lydia', 'Lydia', LYDIA_700, ('Phrygians',)),
+    ((-700,), 'Assyrian Empire', 'Neo-Assyrian_Empire', ASSYRIAN_EMPIRE_700, ('Kingdom of David and Solomon', 'Hittites', 'Urartu', 'Arameans', 'Assyria')),
+    ((-700,), 'Babylonia', 'Babylonia', SEALAND_1500, ('Arameans', 'Arabian pastoral nomads')),
+    ((-700,), 'Elam', 'Elam', ELAM_1500, ('Babylonia', 'state societies and Aramaean kingdoms', 'Arameans')),
+    ((-700,), 'Medes', 'Medes', MEDES_700, ('state societies and Aramaean kingdoms',)),
+    ((-700,), 'Saba', 'Sheba', SABA_700, ('Arabian pastoral nomads',)),
+    ((-700,), 'Assyrian Empire', 'Neo-Assyrian_Empire', ALL, ('Assyria',)),
+    ((-700,), None, None, ALL, ('Kingdom of David and Solomon',)),
+    ((-700,), None, None, ALL, ('Hittites',)),
+    ((-700,), None, None, ALL, ('Phrygians',)),
+    ((-700,), None, None, ALL, ('Arameans',)),
+    ((-700,), None, None, ALL, ('state societies and Aramaean kingdoms',)),
+    ((-700,), None, None, NOBODY_1500_3, ('Elam',)),
 ]
 YEARS = sorted({y for s in STEPS for y in s[0]})
 
@@ -773,8 +889,20 @@ def meets(p, shape):
 
 
 def touches(p, shape):
+    """Do they share a stretch of border? Two corners in common, or two corners of one on the other's edge."""
     ends = {(round(x[0], 3), round(x[1], 3)) for x in p[0]}
-    return sum((round(x[0], 3), round(x[1], 3)) in ends for q in shape for x in q[0]) > 1
+    if sum((round(x[0], 3), round(x[1], 3)) in ends for q in shape for x in q[0]) > 1:
+        return True
+
+    def on(x, ring):
+        for a, b in zip(ring, ring[1:]):
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            long = dx * dx + dy * dy
+            t = ((x[0] - a[0]) * dx + (x[1] - a[1]) * dy) / long if long else 0
+            if 0 <= t <= 1 and abs(a[0] + t * dx - x[0]) + abs(a[1] + t * dy - x[1]) < 1e-3:
+                return True
+        return False
+    return any(sum(on(x, p[0]) for x in q[0][:-1]) > 1 or sum(on(x, q[0]) for x in p[0][:-1]) > 1 for q in shape)
 
 
 def land_in(features):
