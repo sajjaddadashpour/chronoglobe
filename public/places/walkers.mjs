@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 
 // How a shape walks: hip height, swing, where the fore and hind legs hang, width over which the two legs blend, knee.
-const STEP = { tunic: [.88, .31, 0, 0, .05, .75], robe: [.92, .25, 0, 0, .22, 0], horse: [.80, .30, .34, -.42, .05, .8], bull: [.76, .26, .34, -.42, .05, .7], ram: [.44, .30, .24, -.24, .04, .7], camel: [1.12, .26, .42, -.42, .05, .7] };
-const HOW = { guard: 'robe', guard2: 'robe', noble: 'robe', noble2: 'robe', horse: 'horse', bull: 'bull', ram: 'ram', camel: 'camel' };
+const STEP = { tunic: [.88, .31, 0, 0, .05, .75], robe: [.92, .25, 0, 0, .22, 0], horse: [.80, .30, .34, -.42, .05, .8], bull: [.76, .26, .34, -.42, .05, .7], ram: [.44, .30, .24, -.24, .04, .7], camel: [1.12, .26, .42, -.42, .05, .7], pig: [.42, .30, .28, -.36, .04, .8], donkey: [.66, .28, .28, -.36, .05, .75], goat: [.42, .26, .18, -.24, .04, .7], dog: [.34, .34, .20, -.28, .03, .8] };
+const HOW = { guard: 'robe', guard2: 'robe', noble: 'robe', noble2: 'robe', horse: 'horse', bull: 'bull', ram: 'ram', camel: 'camel', pig: 'pig', 'pig-pale': 'pig', donkey: 'donkey', goat: 'goat', dog: 'dog' };
 
 export const GAIT = `
 in vec4 seat, gait; uniform vec4 uGait; uniform vec2 uGait2; out float vFade; out float vDeep;

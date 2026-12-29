@@ -226,7 +226,7 @@ def main(slug, phase, part=''):
     global RAYS, QUALITY
     t0 = time.time()
     folder = f'{bake.ROOT}/public/places/{slug}'
-    bake.settings(slug)
+    bake.settings(slug, phase)
     s = bake.SITE['light'].get('spots', {})
     RAYS, QUALITY = s.get('rays', RAYS), s.get('quality', QUALITY)
     pages, x, y, at, nn = spots(folder, phase)
