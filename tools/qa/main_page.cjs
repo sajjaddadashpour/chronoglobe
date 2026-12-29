@@ -71,6 +71,7 @@ const FOOT = `(()=>{const R=['#walks','#when','#sw','#play','#srch'].map(s=>[s,d
     const names = many.map(x => x.site), run = i => Array.from({ length: n }, (_, k) => names[(i + k) % 8]).join('|'), seen = async () => ((await p.ev('window.__seen()')) || []).join('|'), rest = async () => { await p.until('!window.__moves()&&window.__seen()', name + ' belt: it comes to rest', 20) };
     await p.go('/about.html'); await wait(500); await p.ev('localStorage.cg_seen=1,localStorage.cg_hint=1');
     if (!await open()) return; await rest(); say(await seen() === run(0), `it starts with the first ${n}`, await seen()); await p.shot('belt-' + name);
+    if (process.env.TMP2 && name === 'phone') { await p.ev(`document.head.insertAdjacentHTML('beforeend','<style id=t2>#walks{--n:2!important}.belt{padding-right:1px}</style>')`); await wait(1500); await p.shot('belt-phone-two'); await p.ev(`document.getElementById('t2').remove()`); await wait(800); await open(); await rest() }
     const f = await p.ev(FOOT); say(!f.hits.length && !f.side.length && !f.wide, 'nothing overlaps or sticks out', [...f.hits, ...f.side].join());
     say(await p.ev(`[...document.querySelectorAll('.belt span')].every(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().top>=e.parentElement.getBoundingClientRect().top-1)`), 'every name fits its tile');
     say(await p.until(`window.__seen()?.[0]===${JSON.stringify(names[1])}`, name + ' belt: it turns by itself', 25), 'it turns by itself, one place at a time', await seen());
