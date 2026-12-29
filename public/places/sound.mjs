@@ -2,8 +2,8 @@
 // It is off until the visitor turns it on. What is heard follows what stands near: open sky, pools, trees, flames, animals, walkers.
 const R = Math.random, near = (d, r) => Math.max(0, 1 - d / r) ** 2;
 // how loud each animal calls; the same call serves shapes of other names
-export const CALLS = { camel: .34, horse: .16, ram: .13, goat: .12, bull: .34, ox: .34, donkey: .17, donkey_bare: .17, duck: .07 };
-const SAME = { ox: 'bull', donkey_bare: 'donkey' };
+export const CALLS = { camel: .34, horse: .16, ram: .13, goat: .12, bull: .34, ox: .34, donkey: .17, donkey_bare: .17, donkey_load: .17, duck: .07 };
+const SAME = { donkey_load: 'donkey', ox: 'bull', donkey_bare: 'donkey' };
 
 export class Sound {
   constructor() {

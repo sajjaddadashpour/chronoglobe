@@ -1,0 +1,13 @@
+// Colours the coats of Ugarit's animals:  node tools/places/ugarit/hides.mjs     (after sculptures.py, which gives each animal one plain colour)
+// Cattle of the Levant were brown: darker on shoulders, back and legs, lighter under the belly and round the muzzle. Donkeys are grey with a pale belly.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { open, pack } from '../pack.mjs';
+const F = new URL('../../../public/places/ugarit/sculptures.glb', import.meta.url), b = open(readFileSync(F)), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n)), B = b.subarray(28 + n);
+const at = i => { const a = j.accessors[i], v = j.bufferViews[a.bufferView], T = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5126: Float32Array }[a.componentType], w = { VEC3: 3, VEC4: 4 }[a.type], s = v.byteStride || T.BYTES_PER_ELEMENT * w; return { n: a.count, top: { 5121: 255, 5123: 65535, 5126: 1 }[a.componentType], el: k => new T(B.buffer, B.byteOffset + v.byteOffset + (a.byteOffset || 0) + k * s, w) }; };
+const wave = (x, y, z, s) => Math.sin(x * 5.1 + s + 1.7 * Math.sin(y * 4.3 + s)) * Math.sin(z * 6.7 + 2 * s + 1.3 * Math.sin(x * 3.9)), smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const COAT = { ox: { dark: [.060, .030, .017], mid: [.150, .078, .043], pale: [.30, .205, .13] }, goat: { dark: [.075, .045, .028], mid: [.17, .10, .058], pale: [.36, .30, .22] } };
+for (const m of j.meshes) { const coat = COAT[m.name.replace(/_far$/, '')]; if (!coat) continue; const { POSITION, COLOR_0 } = m.primitives[0].attributes, P = at(POSITION), C = at(COLOR_0); let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < P.n; k++) { const p = P.el(k); for (let q = 0; q < 3; q++) { lo[q] = Math.min(lo[q], p[q]); hi[q] = Math.max(hi[q], p[q]); } }
+  for (let k = 0; k < P.n; k++) { const p = P.el(k), c = C.el(k), [r, g, bl] = [c[0], c[1], c[2]].map(v => v / C.top); if (!(r > 1.6 * bl)) continue; // horns, eyes and hoofs keep their colour
+    const x = (p[0] - lo[0]) / (hi[0] - lo[0]), h = (p[1] - lo[1]) / (hi[1] - lo[1]), y = (p[2] - lo[2]) / (hi[2] - lo[2]), w = wave(x * 2, h * 2, y * 2, 1.3) + .5 * wave(x * 5, h * 5, y * 5, 4), d = Math.min(1, Math.max(0, .15 + .75 * smooth(.62, .78, h) + .7 * (1 - smooth(.12, .34, h)) + .3 * smooth(.55, .8, x) + .22 * w)), u = .8 * smooth(.32, .40, h) * (1 - smooth(.42, .50, h)) * smooth(.2, .35, x) * (1 - smooth(.6, .75, x)) + .7 * smooth(.95, 1, x);
+    for (let q = 0; q < 3; q++) c[q] = Math.round(C.top * ((coat.mid[q] * (1 - d) + coat.dark[q] * d) * (1 - u) + coat.pale[q] * u)); } }
+writeFileSync(F, pack(b)); console.log('sculptures.glb', (readFileSync(F).length / 1e6).toFixed(2), 'MB');

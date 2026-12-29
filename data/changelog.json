@@ -716,6 +716,26 @@
    "sites": [],
    "sources": ["INFLIBNET, Major dynasties of North India 647-1200, opened 2026-12-27: https://ebooks.inflibnet.ac.in/icp01/chapter/major-dynasties-of-north-india-647-1200-ce", "Wikipedia, Tomaras of Delhi, opened 2026-12-27: https://en.wikipedia.org/wiki/Tomaras_of_Delhi", "Metropolitan Museum, Kushan Empire, opened 2026-12-27: https://www.metmuseum.org/essays/kushan-empire-ca-second-century-b-c-third-century-a-d", "World History Encyclopedia, Gupta Empire, opened 2026-12-27: https://worldhistory.org/Gupta_Empire", "History Files, Kalinga, opened 2026-12-27: https://www.historyfiles.co.uk/FeaturesFarEast/India_IronAge_Kalinga01.htm", "Wikipedia, Rabatak inscription, opened 2026-12-27: https://en.wikipedia.org/wiki/Rabatak_inscription", "Banglapedia, History, opened 2026-12-27: https://en.banglapedia.org/index.php/History", "Wikipedia, Later Gupta dynasty, opened 2026-12-27: https://en.wikipedia.org/wiki/Later_Gupta_dynasty", "World History Encyclopedia, On the Pallava trail, opened 2026-12-27: https://www.worldhistory.org/article/1336/on-the-pallava-trail-in-kanchipuram/", "EBSCO, Parantaka I conquers Pandya, opened 2026-12-27: https://ebsco.com/research-starters/history/parantaka-i-conquers-pandya", "Wikipedia, Aditya I, opened 2026-12-27: https://en.wikipedia.org/wiki/Aditya_I", "GlobalSecurity, History of Vijayanagar, opened 2026-12-27: https://www.globalsecurity.org/military/world/india/history-vijayanagar.htm", "Wikipedia, Madurai Sultanate, opened 2026-12-27: https://en.wikipedia.org/wiki/Madurai_Sultanate", "Live History India, Mandu, opened 2026-12-27: https://www.livehistoryindia.com/story/places/mandu-pride-of-malwa-sultans", "Wikipedia, Malwa Sultanate, opened 2026-12-27: https://en.wikipedia.org/wiki/Malwa_Sultanate", "Wikipedia, Naravarman, opened 2026-12-27: https://en.wikipedia.org/wiki/Naravarman", "Wikipedia, Alauddin Khalji's conquest of Malwa, opened 2026-12-27: https://en.wikipedia.org/wiki/Alauddin_Khalji%27s_conquest_of_Malwa"],
    "pr": null
+  },
+  {
+   "id": "2026-12-23-ugarit-3d",
+   "date": "2026-12-23",
+   "kind": "addition",
+   "summary": "Ugarit is a new site on the map (about 6000 to 1190 BCE), and can be walked in 3D from its card or at /place/ugarit/3d/, in four phases: before the first temple, about 1300 BCE with two temple towers, about 1200 BCE, and after the fall of the city about 1190 BCE. The temple of Baal is rebuilt from the measurements of an open model by František Válek, which follows Olivier Callot's publication. Its upper parts, stairs and height are reconstructions. The town is laid out in kind from its plan and published house sizes, not wall by wall. A spoken guide of 22 stops tells of its merchants, its queen, its last letters, the oldest song that survives with its music, and one of the first alphabets, shown on clay tablets with the real signs. People, animals, planting and furnishings are illustrations. Each part names its sources and carries its own label.",
+   "places": [],
+   "years": [],
+   "sites": [
+    "Ugarit"
+   ],
+   "sources": [
+    "František Válek, Digital Religion of Ugarit, 3D model of the Temple of Baal (CC0), opened 2026-12-23: https://github.com/valekfrantisek/DigitalReligion-Ugarit/tree/main/3DTempleOfBaal",
+    "Alessandra Gilibert, \"Urban Squares in Late Bronze Age Ugarit\", JNES 80(2), 2021, opened 2026-12-23: https://www.journals.uchicago.edu/doi/10.1086/716076",
+    "David Kaniewski and others, \"The Sea Peoples, from Cuneiform Tablets to Carbon Dating\", PLoS ONE 6(6), 2011, opened 2026-12-23: https://pmc.ncbi.nlm.nih.gov/articles/PMC3110627/",
+    "\"The Ugarit Archives\", Archaeology magazine, July/August 2021, opened 2026-12-29: https://archaeology.org/issues/july-august-2021/features/ugarit-bronze-age-archive/",
+    "Edition des ugaritischen poetischen Textkorpus, University of Göttingen, KTU 1.3, opened 2026-12-29: https://uni-goettingen.de/de/eupt/672442.html",
+    "English Wikipedia, \"Ugarit\", opened 2026-12-23: https://en.wikipedia.org/wiki/Ugarit"
+   ],
+   "pr": null
   }
  ]
 }

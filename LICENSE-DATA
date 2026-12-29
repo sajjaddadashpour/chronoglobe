@@ -37,6 +37,10 @@ Chronoglobe data licences
      Teotihuacan: the wall paintings (relief-colour.webp) are made from 21 photographs on Wikimedia Commons, 20 CC0 and one CC BY-SA 4.0,
      so the joined pictures are CC BY-SA 4.0; list in public/places/teotihuacan/photos/CREDITS.md. Mexico has its own rules for
      commercial use of its monuments: see docs/places.md. The surfaces come from CC0 scans by Poly Haven.
+     Ugarit: the sizes of the temple and the plan of the town are measured from Digital Religion of Ugarit by
+     Frantisek Valek, University of Pardubice, CC0 (project page CC BY 4.0).
+     The signs on its tablets come from Noto Sans Ugaritic, SIL Open Font License 1.1. The text of the poem of Baal follows
+     Edition des ugaritischen poetischen Textkorpus, University of Goettingen, C. Steinberger, CC BY-SA 4.0.
    - public/img/places/: pictures of our own 3D places, CC BY-SA 4.0
    - public/atlas/: Chronoglobe Atlas data, CC BY 4.0 (github.com/sajjaddadashpour/chronoglobe-atlas)
    - Wikidata facts: CC0
