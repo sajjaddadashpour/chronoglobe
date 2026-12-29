@@ -3,6 +3,7 @@
 // S.nature (tools/places/nature.mjs). Everything else is worked out by the graphics card, so it adds next to nothing to the download.
 // How to use it, and what each setting does: docs/places.md, "Living nature".
 import * as THREE from 'three';
+import { WASH, WASH_POOL } from './cascades.mjs';
 
 const G = THREE.GLSL3;
 // The colours of the growth. Blades and the far ground ask the same function, so grass does not end in a line where the blades stop.
@@ -118,8 +119,14 @@ out vec3 vP; out vec2 vT; out float vDeep; uniform float uLift; void main(){ vec
 const WATER_FRAG = `
 precision highp float; precision highp sampler2DShadow; in vec3 vP; in vec2 vT; in float vDeep; out vec4 oC;
 uniform sampler2D tDepth, tIn; uniform sampler2DShadow tFar; uniform mat4 uFar, uCam, uProj; uniform vec2 uPx, uNF, uJit; uniform float uTime, uSeen; uniform vec3 uSoak, uDeep, uGlowW; uniform vec4 uWave; uniform float uStill, uCalm, uLanes;
+#ifdef COVER
+precision highp sampler3D; uniform sampler3D tLight; uniform vec3 uBox0, uBox1, uGrid;
+#endif
 SKY
 NOISE
+#ifdef WASH
+WASHES
+#endif
 // How far away the still picture is at a point. That picture was shifted by a part of a point to smooth it (uJit), another way each time: without allowing for it, shallow edges jump. The raw depth of a flat face runs evenly over the screen, so it may be mixed from four points.
 float lin(vec2 p){ vec2 q=(p+uJit)/uPx-.5, f=fract(q); ivec2 a=ivec2(floor(q)), n=textureSize(tDepth,0)-1;
 #define AT(x,y) texelFetch(tDepth,clamp(a+ivec2(x,y),ivec2(0),n),0).r
@@ -140,19 +147,29 @@ void main(){
       float line=smoothstep(.050+.05*run,.0,d)*(.35+.65*run), roll=fract(uTime*.115+beat*.16-deep*1.35), lace=smoothstep(.80,.97,roll)*smoothstep(1.,.985,roll)*smoothstep(.62,.18,deep); foam=max(line,lace*.9)*froth(g,uTime)+line*.22; }
     if(uStill>.5) foam=0.;
   #endif
+  #ifdef WASH
+WASH_POOL
+  #endif
   if(dot(N,E)<.02) N=normalize(N+E*(.03-dot(N,E))); float nv=max(dot(N,E),0.), fr=.02+.98*pow(1.-min(1.,nv+lost*.10),5.); foam*=1.-.9*uCalm; // waves too small to be drawn still tilt the surface: far water is softer and mirrors less
   // the bed, seen bent through the surface, and what the water swallows of it
   vec2 v=u+(N.xz*mat2(uCam[0].x,uCam[0].z,uCam[1].x,uCam[1].z))*.085*min(thick,1.6)/max(vDeep,.6)*vec2(1.,1.); v=clamp(v,uPx,1.-uPx); float b2=lin(v), th2=(b2-vDeep)*k; if(b2<vDeep){ v=u; th2=thick; } th2=mix(max(th2,0.),60.,open); vec3 bed=textureLod(tIn,v,0.).rgb; vec4 S4=uFar*vec4(vP+vec3(0.,.15,0.),1.); vec3 sc=S4.xyz*.5+.5; float sh=any(lessThan(sc,vec3(0.)))||any(greaterThan(sc,vec3(1.)))?1.:textureLod(tFar,sc,0.);
-  vec3 gone=exp(-uSoak*th2*1.25); vec3 lit=uSunCol*max(uSun.y,0.)*(.35+.65*sh)+mix(uHorizon,uZenith,.5)*.9; float web=0.; if(th2<4.&&far<26.){ vec2 cq=g+N.xz*.2; float c1=vnoise(cq*3.3+uTime*.35), c2=vnoise(cq*3.3-uTime*.29+7.); web=pow(1.-abs(c1-c2)*1.6,9.)*smoothstep(0.,.25,deep)*smoothstep(2.6,.4,deep)*smoothstep(26.,12.,far); } vec3 col=bed*gone*(1.+.9*web*sh)+uDeep*lit*(1.-gone);
+  float roof=1.; vec3 dim=vec3(1.);
+  #ifdef COVER
+    { vec3 q=(vP+vec3(0.,.8,0.)-uBox0)/uBox1; float out_=max(max(-q.x,q.x-1.),max(-q.z,q.z-1.)); vec4 L=texture(tLight,((clamp(q,0.,1.)*(uGrid-1.)+.5)/uGrid).xzy); roof=mix(clamp(L.a*1.9-.12,0.,1.),1.,smoothstep(0.,.02,out_)); sh*=smoothstep(.05,.35,roof); dim=mix(L.rgb*L.rgb*L.rgb*L.rgb*1.6,vec3(1.),roof); } // under a rock or an arch: no open sky to mirror, and only the light that finds its way in
+  #endif
+  vec3 gone=exp(-uSoak*th2*1.25); vec3 lit=dim*(uSunCol*max(uSun.y,0.)*(.35+.65*sh)+mix(uHorizon,uZenith,.5)*.9); float web=0.; if(th2<4.&&far<26.){ vec2 cq=g+N.xz*.2; float c1=vnoise(cq*3.3+uTime*.35), c2=vnoise(cq*3.3-uTime*.29+7.); web=pow(1.-abs(c1-c2)*1.6,9.)*smoothstep(0.,.25,deep)*smoothstep(2.6,.4,deep)*smoothstep(26.,12.,far); } vec3 col=bed*gone*(1.+.9*web*sh)+uDeep*lit*(1.-gone);
+  #ifdef WASH
+    col=mix(col,lit*vec3(.30,.47,.44)*.62,churn*.55); // full of small bubbles: paler and thicker
+  #endif
   float high=uLanes*smoothstep(60.,150.,far); if(high>0.){ vec2 w=vP.xz; float lane=smoothstep(.32,.72,vnoise(vec2(w.x*.011+w.y*.004,w.y*.031-w.x*.010)+uTime*.006)*.62+vnoise(w*.055+uTime*.02)*.38); col+=lit*mix(vec3(.002,.018,.026),vec3(.004,.042,.046),lane)*high; } // from high up: lanes of wind on clear water
   // the sky and whatever stands behind, mirrored
-  vec3 R=reflect(-E,N); R.y=abs(R.y)+.01; R=normalize(R); vec3 sky=skyBase(normalize(R+vec3(0.,lost*.16,0.))); 
+  vec3 R=reflect(-E,N); R.y=abs(R.y)+.01; R=normalize(R); vec3 sky=skyBase(normalize(R+vec3(0.,lost*.16,0.)))*mix(dim*.8,vec3(1.),roof); 
   #if MIRROR>0
     { vec3 o=vP, ray=normalize(vec3(R.x,max(R.y,.015),R.z)); float len=max(.35,far*.10); for(int i=0;i<MIRROR;i++){ o+=ray*len; len*=1.42; vec4 c=uProj*vec4(o,1.); if(c.w<=0.) break; vec2 m=c.xy/c.w*.5+.5; if(any(lessThan(m,vec2(0.)))||any(greaterThan(m,vec2(1.)))) break; float z=lin(m); if(z<c.w&&c.w-z<len*1.7+.5&&z>vDeep*.6){ vec2 rim=smoothstep(vec2(0.),vec2(.08),m)*smoothstep(vec2(1.),vec2(.92),m); sky=mix(sky,textureLod(tIn,m,0.).rgb,rim.x*rim.y*mix(.94,.62,uCalm)); break; } } }
   #endif
   col=mix(col,sky,fr); { vec3 H=normalize(E+uSun); float nh=max(dot(N,H),0.), al=mix(.0045,.030,smoothstep(8.,260.,far)), D=al/(3.14159*pow(nh*nh*(al-1.)+1.,2.)); col+=uSunCol*min(D*.055*(.02+.98*pow(1.-clamp(dot(H,E),0.,1.),5.)),9.)*sh; }
   if(high>0.){ float spot=max(length(dFdx(vP.xz)),length(dFdy(vP.xz))), lv=max(log2(max(spot*3.2,1.1)),0.), l0=floor(lv), g0=0.; for(int i=0;i<2;i++){ float z=exp2(l0+float(i)), much=i==0?1.-fract(lv):fract(lv); vec2 c=vP.xz/z, id=floor(c); float h=hash(id+l0+float(i)), t=.5+.5*sin(uTime*(.7+1.1*h)+h*61.); vec2 a=fract(c)-.5-.5*(vec2(hash(id+3.),hash(id+7.))-.5); g0+=much*smoothstep(.90,1.,h)*t*t*t*smoothstep(.36,.08,length(a*vec2(.7,1.5))); } vec3 H=normalize(E+uSun); col+=uSunCol*g0*pow(max(H.y,0.),4.)*1.5*high*sh*smoothstep(1100.,500.,far); } // sparks of sun that swell and fade, never smaller than three points of the picture
-  col=mix(col,vec3(.80,.82,.82)*lit*.62,clamp(foam,0.,.92)); col=haze(col,cameraPosition,vP,1.); float a=edge*smoothstep(0.,.03,thick)*(1.-smoothstep(500.,1100.,far)); oC=vec4(col*a,a); }`;
+  col=mix(col,vec3(.80,.82,.82)*lit*.62,clamp(foam,0.,.92)); col=haze(col,cameraPosition,vP,roof); float a=edge*smoothstep(0.,.03,thick)*(1.-smoothstep(500.,1100.,far)); oC=vec4(col*a,a); }`;
 
 const chosen = { gust: 1, reach: 0, green: [.098, .142, .034], straw: [.300, .238, .112], sedge: [.098, .108, .034], growth: [.11, .40, .34], sea: null, waves: [.62, .30, 0, .10], brook: [0, .05, .55, 2.2], pool: [2.4, .05, 0, 0], soak: [.62, .20, .17], deep: [.012, .055, .062], pebble: [5, 1.45, 1, 0], peat: [2.6, 3.7, 5.4], peatdeep: [.020, .0125, .0065] };
 export class Nature {
@@ -170,7 +187,7 @@ export class Nature {
   plant(header, noise, sky) {
     this.planted = true;
     const view = this.view, T = view.touch, SECT = 12, U = this.uniforms, base = { ...view.shared, ...view.behind, ...U }; let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const weave = s => s.replace('NOISE', noise).replace('TONE', TONE).replace('SKY', sky);
+    const weave = s => s.replace('NOISE', noise).replace('TONE', TONE).replace('SKY', sky).replace('WASHES', () => WASH).replace('WASH_POOL', () => WASH_POOL);
     if (this.set.only !== 'water') this.rings.forEach(([a, b, cell, blades, seg], k) => {
       const P = [], S = [], I = []; for (let i = 0; i < blades; i++) { const at = P.length / 3, ang = i * 2.39996, r = Math.sqrt((i + .5) / blades) * .72, q = [Math.cos(ang) * r, Math.sin(ang) * r, 0, rnd()]; for (let j = 0; j < seg; j++) { const t = seg === 1 ? 0 : j / seg * (seg > 2 ? 1 : 1.1); P.push(-1, t, 0, 1, t, 0); S.push(...q, ...q); if (j) { const o = at + j * 2; I.push(o - 2, o - 1, o + 1, o - 2, o + 1, o); } } const o = at + seg * 2; P.push(0, 1, 0); S.push(...q); I.push(o - 2, o - 1, o); }
       const pos = new THREE.Float32BufferAttribute(P, 3), stem = new THREE.Float32BufferAttribute(S, 4), sectors = Array.from({ length: SECT }, () => []), R = Math.ceil(b / cell) + 1; for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const d = Math.hypot(i + .5, j + .5) * cell; if (d > b + cell || d < a - cell * 2 - 2) continue; sectors[Math.floor((Math.atan2(i + .5, j + .5) / 6.28319 + 1) % 1 * SECT)].push(i, j); }
@@ -178,7 +195,7 @@ export class Nature {
       sectors.forEach((c, i) => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', pos); g.setAttribute('stem', stem); g.setIndex(I); g.setAttribute('cell', new THREE.InstancedBufferAttribute(new Float32Array(c), 2)); g.instanceCount = c.length / 2; const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.matrixAutoUpdate = false; q.raycast = () => {}; q.userData = { mid: (i + .5) / SECT * 6.28319, inner: a }; (k ? this.rest : this.live).add(q); });
     });
     for (const p of this.group.userData.parts) { const n = p.userData.material; if (n !== 'sea' && n !== 'water' && n !== 'pool') continue; const s = this.set, flow = n !== 'sea', V = a => ({ value: new THREE.Vector3(...a) });
-      const m = new THREE.ShaderMaterial({ glslVersion: G, vertexShader: WATER_VERT, fragmentShader: weave(WATER_FRAG), transparent: true, depthWrite: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, defines: { WAVES: T ? 9 : 16, MIRROR: T ? 7 : 12, ...(flow && p.geometry.attributes.uv ? { FLOW: 1 } : {}) }, uniforms: { ...base, tIn: { value: null }, uCam: { value: new THREE.Matrix4() }, uProj: { value: new THREE.Matrix4() }, uSeen: { value: flow ? 1e6 : s.reach || SEEN }, uLift: { value: flow ? 0 : s.waves[3] }, uStill: { value: n === 'pool' ? 1 : 0 }, uCalm: { value: s.calm || 0 }, uLanes: { value: s.lanes || 0 }, uSoak: V(flow ? s.peat : s.soak), uDeep: V(flow ? s.peatdeep : s.deep), uWave: { value: new THREE.Vector4(...(n === 'pool' ? s.pool : flow ? s.brook : s.waves)) } } });
+      const m = new THREE.ShaderMaterial({ glslVersion: G, vertexShader: WATER_VERT, fragmentShader: weave(WATER_FRAG), transparent: true, depthWrite: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, defines: { WAVES: T ? 9 : 16, MIRROR: T ? 7 : 12, ...(flow && p.geometry.attributes.uv ? { FLOW: 1 } : {}), ...(s.cover ? { COVER: 1 } : {}), ...(this.group.userData.wash ? { WASH: 1 } : {}) }, uniforms: { ...base, tIn: { value: null }, uCam: { value: new THREE.Matrix4() }, uProj: { value: new THREE.Matrix4() }, uSeen: { value: flow ? 1e6 : s.reach || SEEN }, uLift: { value: flow ? 0 : s.waves[3] }, uStill: { value: n === 'pool' ? 1 : 0 }, uCalm: { value: s.calm || 0 }, uLanes: { value: s.lanes || 0 }, uSoak: V(flow ? s.peat : s.soak), uDeep: V(flow ? s.peatdeep : s.deep), uWave: { value: new THREE.Vector4(...(n === 'pool' ? s.pool : flow ? s.brook : s.waves)) } } });
       const q = new THREE.Mesh(p.geometry, m); q.matrixAutoUpdate = false; q.matrixWorld.copy(p.matrixWorld); q.matrix.copy(p.matrixWorld); q.frustumCulled = false; q.renderOrder = -1; this.live.add(q); this.beds.push([p, q]); if (flow) p.userData.drawn = false; }
   }
   // which blades can be in view, before the still picture is drawn

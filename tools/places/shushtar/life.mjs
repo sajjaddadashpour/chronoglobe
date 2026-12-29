@@ -38,8 +38,10 @@ export function townsfolk(S, L) {
   // on and beside the dam
   who('engineer', 169.2, 666.0, 190, 690); who('overseer', 171.6, 667.2, 169, 660); who('mason', 118, 646.2, 122, 640); who('legionary', 121, 650.4, 121, 700); who('woman', -30, 575, -10, 590); who('carrier', -33, 571, -28, 577);
   // the castle: guards, horses, people in the court
-  for (const [n, x, y, tx, ty] of [['overseer', -673.5, 583.5, -671, 560], ['overseer', -666.8, 583.7, -668, 560], ['engineer', -672, 633, -672, 600], ['overseer', -669.4, 634, -672, 632], ['carrier', -688, 622, -680, 620], ['woman', -652, 624, -660, 618], ['carrier', -650, 622.6, -652, 624], ['mason', -700, 628, -690, 622]]) who(n, x, y, tx, ty);
+  for (const [n, x, y, tx, ty] of [['overseer', -673.5, 583.5, -671, 560], ['overseer', -666.8, 583.7, -668, 560], ['engineer', -672, 633, -672, 600], ['overseer', -669.4, 634, -672, 632], ['carrier', -684.5, 617.5, -680, 620], ['woman', -652, 624, -660, 618], ['carrier', -650, 622.6, -652, 624], ['mason', -700, 628, -690, 622]]) who(n, x, y, tx, ty);
   beast('horse', -684, 575, .4); beast('horse', -687, 577.6, .7); beast('horse', -646, 632, 2.6); beast('dog', -660, 576, 4);
+  // the cool of the cellar: a family rests, somebody fetches water
+  who('woman', -709.7, 624.9, -707, 622, 12.02); who('overseer', -706.5, 621.4, -709, 624, 12.02); who('mason', -707.6, 627.2, -708, 623, 12.3); who('carrier', -704.4, 610.55, -705, 606, 7.6);
   // fields and the canal
   for (let i = 0; i < 16; i++) beast('ram', -782 + 20 * rnd(), 548 + 16 * rnd(), rnd() * 6.28, .92); who('carrier', -786, 566, -770, 556); for (const [x, y] of [[-800, 560], [-806, 572], [-822, 540], [-794, 534], [-832, 558]]) if (toLine(DARIUN, x, y).d > 6) who(['mason', 'carrier', 'woman'][Math.floor(rnd() * 3)], x, y, x + rnd() - .5, y + rnd() - .5); beast('ox', -826, 540, 1.1); beast('ox', -823.4, 539, 1.1, .95);
   for (let i = 0; i < 10; i++) beast('duck', 120 + 90 * rnd(), 640 + 8 * rnd() - .0, rnd() * 6.28, 1, SMALL); doves(-40, 540, 12, 5, rnd); doves(-660, 612, 12, 5, rnd); S.flocks.push([190, 660, 20, 30, 16], [-670, 640, 34, 40, 22], [-200, 500, 26, 40, 14]); void LANES;

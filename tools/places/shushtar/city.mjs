@@ -3,9 +3,10 @@
 // 390 m long, up to 4.5 m high, of dressed stone, with openings. How the castle and the houses looked about 270 is our guess.
 import { Geo, random } from '../lib.mjs';
 import { clamp, curve, DARIUN, ease, GARGAR, inside, KARUN, mix, noise, toEdge, toLine } from './land.mjs';
+import { OUTLET } from './cellar.mjs';
 import { afar, house } from '../houses.mjs';
 import { beams, door, drift, spout, voussoirs } from '../plain.mjs';
-import { arch, blockTurned, building, cliff, rough, tunnel, wallWith } from './shapes.mjs';
+import { arch, blockTurned, boulder, building, cliff, rough, tunnel, wallWith } from './shapes.mjs';
 
 export const TOP = 8.9, SMALL = 6.5; // water of the great river here, and of the smaller arm below the dam
 export const DAM = curve([[346, 750], [300, 727], [240, 698], [170, 668], [100, 642], [40, 614], [-20, 592]], 2); const D = [0]; for (let i = 1; i < DAM.length; i++) D.push(D[i - 1] + Math.hypot(DAM[i][0] - DAM[i - 1][0], DAM[i][1] - DAM[i - 1][1]));
@@ -19,7 +20,7 @@ const PONDS = [[-744, 607, 7], [-752, 604, 8], [-796, 586, 8]];
 const OUT = (() => { const d = Math.atan2(DARIUN[1][1] - DARIUN[0][1], DARIUN[1][0] - DARIUN[0][0]); return { x: -757, y: 602, c: Math.cos(d), q: Math.sin(d) }; })(); // where the canal leaves the rock
 export function site(h, x, y) { const wild0 = h; // the drawn ground: level under the castle, a channel below the dam, a bank for its ends
   const c = toEdge(CASTLE, x, y); if (c > -14) h = mix(h, 20.8 + .15 * noise(x / 9, y / 9, 6), ease(-22, -2, c));
-  { const u = (x - OUT.x) * OUT.c + (y - OUT.y) * OUT.q, v = -(x - OUT.x) * OUT.q + (y - OUT.y) * OUT.c; if (u > -.5 - 14 * ease(9, 26, Math.abs(v)) && u < 60 && Math.abs(v) < 60) h = mix(h, Math.min(wild0, mix(8.2, wild0, ease(7, 26, Math.max(Math.abs(v), u - 16)))), (1 - ease(13, 25, Math.abs(v))) * (1 - ease(40, 60, u)));
+  { const u = (x - OUT.x) * OUT.c + (y - OUT.y) * OUT.q, v = -(x - OUT.x) * OUT.q + (y - OUT.y) * OUT.c; if (u > -3 - 14 * ease(9, 26, Math.abs(v)) && u < 60 && Math.abs(v) < 60) h = mix(h, Math.min(wild0, mix(8.2, wild0, ease(7, 26, Math.max(Math.abs(v), u - 16)))), (1 - ease(13, 25, Math.abs(v))) * (1 - ease(40, 60, u)));
     if (u > -7 && u <= .5 && Math.abs(v) < 4.4) h = mix(h, Math.min(h, 4.2), (1 - ease(2.9, 4.2, Math.abs(v))) * ease(-6.8, -5.2, u)); } // room for the tunnel, under the ledge
   const w = toLine(WALL, x, y); if (w.d < 34 && x < -470 && x > -800 && toLine(KARUN, x, y).d > toLine(KARUN, x, y).v[0] + 4) h = Math.max(h, mix(20.2, h, ease(8, 34, w.d)));
   if (x > -60 && x < 380 && y > 540 && y < 790) { const q = toLine(DAM, x, y), below = q.side > 0; if (x > 60 && x < 300 && q.d < 52 && below) { const s = q.s, open = ease(78, 92, s) * (1 - ease(218, 232, s)); h = mix(h, Math.min(h, SMALL - 1.9 + .3 * noise(x / 5, y / 5, 1)), open * (1 - ease(38, 52, q.d))); } if (q.d < 3.4) h = Math.min(h, SMALL - .6); }
@@ -57,9 +58,11 @@ function tunnels(S, L) {
   const holes = [{ x: -503, y: 0, w: 4.6 }, { x: -576, y: 0, w: 4.6 }].map(m => { const p = WALL.reduce((a, b) => Math.abs(b[0] - m.x) < Math.abs(a[0] - m.x) ? b : a), i = WALL.indexOf(p), a = WALL[Math.max(0, i - 1)], b = WALL[Math.min(WALL.length - 1, i + 1)], t = Math.atan2(b[1] - a[1], b[0] - a[0]); return { x: p[0], y: p[1], z: TOP - 1.4, w: m.w, h: 3.9, way: t + Math.PI / 2 }; });
   const open = (x, y) => { const k = toLine(KARUN, x, y); return k.d < k.v[0] + 5; }; cliff(S, 'castlerock', WALL, { open, seed: 9, holes, top: (x, y) => Math.max(19.2, L.at(x, y)) + .5 * noise(x / 6, y / 6, 2), foot: () => TOP - 3, behind: (x, y) => L.at(x, y), bulge: 2.1, step: 1.1, rise: .6, back: 7 }); for (const m of holes) tunnel(S, 'intakes', { ...m, deep: 7 });
   // where the canal comes out again on the far side of the rock
-  const o = { x: -757, y: 602, z: 5.6, w: 5.2, h: 4.6 }; const d = Math.atan2(DARIUN[1][1] - DARIUN[0][1], DARIUN[1][0] - DARIUN[0][0]), c = Math.cos(d), q = Math.sin(d), line = [-14, -9, 0, 9, 14].map((v, i) => [o.x - q * v - c * [-3, -1, 0, -1, -3][i], o.y + c * v - q * [-3, -1, 0, -1, -3][i]]);
+  const o = OUTLET; const d = Math.atan2(DARIUN[1][1] - DARIUN[0][1], DARIUN[1][0] - DARIUN[0][0]), c = Math.cos(d), q = Math.sin(d), line = [-14, -9, 0, 9, 14].map((v, i) => [o.x - q * v - c * [-3, -1, 0, -1, -3][i], o.y + c * v - q * [-3, -1, 0, -1, -3][i]]);
   const side = (x, y) => ease(10, 14, Math.abs(-(x - o.x) * q + (y - o.y) * c)); // the ends of the ledge sink into the slope
-  cliff(S, 'castlerock', line, { open: (x, y) => (x - o.x) * c + (y - o.y) * q > 0, seed: 14, holes: [o], top: (x, y) => mix(18.4, Math.min(18.4, L.at(x, y) + .4), side(x, y)) + .5 * noise(x / 5, y / 5, 1), foot: () => 5, behind: (x, y) => mix(Math.max(17.6, L.at(x, y)), L.at(x, y), side(x, y)), bulge: 1.4, back: 7, step: .8 }); tunnel(S, 'intakes', { ...o, way: d + Math.PI, deep: 6.2 });
+  cliff(S, 'castlerock', line, { open: (x, y) => (x - o.x) * c + (y - o.y) * q > 0, seed: 14, holes: [o], top: (x, y) => mix(18.4, Math.min(18.4, L.at(x, y) + .4), side(x, y)) + .5 * noise(x / 5, y / 5, 1), foot: () => 5, behind: (x, y) => mix(Math.max(17.6, L.at(x, y)), L.at(x, y), side(x, y)), bulge: 1.4, back: 7, step: .42, rise: .32 }); // the way in behind it: cellar.mjs
+  // the canal leaves the rock between fallen blocks, and is torn white by them
+  { const rnd = random(63), at = (a, u) => [o.x + c * a - q * u, o.y + q * a + c * u]; (S.nav.washes ||= []).push([...at(1.2, 0), 7.0, d, o.w * .8, 1.1].map(v => Math.round(v * 1000) / 1000)); for (const [a, u, k] of [[1.2, 3.9, 2.4], [2.9, 4.6, 1.6], [1.6, 6.0, 2.6], [3.6, 6.2, 1.3], [1.0, 3.2, 1.0], [1.3, -3.9, 2.3], [3.2, -4.3, 2.5], [5.4, -4.9, 1.5], [1.5, -6.2, 2.8], [4.2, -6.4, 1.7], [7.3, -5.2, 1.1], [5.6, 4.4, 1.2], [4.6, -.7, 1.15], [6.2, 1.5, .95], [3.2, 1.9, .8], [7.7, -2.2, 1.0], [9.2, 2.6, 1.25], [10.8, .4, .7], [8.4, 4.0, .9]]) boulder(S, 'castlerock', ...at(a, u), 6.95 + .10 * k + (Math.abs(u) > 3.8 ? .25 : 0), k, rnd, Math.abs(u) > 5 ? 'loose' : 'loosewet'); }
 }
 
 export const LANES = [[[-24, 545], [-90, 512], [-190, 520], [-330, 545], [-470, 560], [-600, 572], [-672, 572]], [[-190, 520], [-200, 430], [-180, 330]], [[-420, 555], [-430, 470], [-400, 380]]];

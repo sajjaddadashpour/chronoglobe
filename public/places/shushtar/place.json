@@ -446,6 +446,80 @@
    }
   },
   {
+   "id": "outskirts",
+   "building": "town",
+   "name": "Villages and more houses, seen from above",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The rest of the town, villages on the plain and folds for sheep, seen on the way down from the air.",
+   "assumed": [
+    "Every house and village: their place, number and shape."
+   ],
+   "sources": [
+    {
+     "id": "dieulafoy",
+     "says": "Describes the lanes and ruined houses of 1882."
+    }
+   ],
+   "phases": {
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "groves",
+   "building": "land",
+   "name": "Groves and river banks, seen from above",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Date groves, orchards and thickets of tamarisk and poplar, seen on the way down from the air. Around them lie fields and ditches.",
+   "assumed": [
+    "The place, size and crop of every field and grove, and every ditch.",
+    "Every tree and thicket."
+   ],
+   "sources": [
+    {
+     "id": "dieulafoy",
+     "says": "Saw palms and orange trees by the river in 1882."
+    },
+    {
+     "id": "unesco",
+     "says": "The canals water the farmland south of the town."
+    }
+   ],
+   "phases": {
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "boats",
+   "building": "water",
+   "name": "Boats and rafts, seen from above",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Small boats, and rafts of timber over blown-up skins, on the Karun.",
+   "assumed": [
+    "All of them. We know such rafts from other rivers of the region, not from a source on this town."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The course of the river today."
+    }
+   ],
+   "phases": {
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
+   },
+   "afar": true
+  },
+  {
    "id": "castle",
    "building": "castle",
    "name": "The castle Salasel",
@@ -519,6 +593,31 @@
     "city": "standing",
     "mills": "absent"
    }
+  },
+  {
+   "id": "cellar",
+   "building": "castle",
+   "name": "The cellar under the castle",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A deep, cool room in the rock, of the kind called shavadun here, with a stair to the water that runs under the castle.",
+   "assumed": [
+    "Its place in the court, its measures and the shape of every arch. We had no measured drawing.",
+    "That it was there about 272. Nobody has dated the cellars.",
+    "The little brick house over the stair, the lamps, the jars and the mats."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Salasel had five large cellars. The one that was cleared is cut into the rock and plastered: a wide, symmetrical room with a raised walk round it, two shafts for light and air, a stair, and a passage said to lead out. Other stairs lead to the tunnel under the castle."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "standing",
+    "mills": "absent"
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "gorge",
@@ -857,8 +956,8 @@
    ]
   },
   {
-   "name": "The cellars and the Mandaean sanctuary",
-   "why": "Both are real. We tell of them and do not show them, because we had no measured drawings.",
+   "name": "The Mandaean sanctuary",
+   "why": "It is real. We tell of it and do not show it, because we had no measured drawings.",
    "sources": [
     "unesco"
    ]
@@ -1015,6 +1114,9 @@
   "camp",
   "castle",
   "town",
+  "outskirts",
+  "groves",
+  "boats",
   "people",
   "animals",
   "palms"
@@ -1762,7 +1864,7 @@
      "people"
     ],
     "text": "This is the castle, Salasel. Its hall is one great vault, open on the side of the court. The kings of Persia loved such halls. In the summer it can reach fifty degrees here, so people also cut rooms deep into the rock below, where the river keeps the air cool. In 1882, a traveller called Jane Dieulafoy came to Shushtar. Her guides showed her the castle and told her, as if it were last year, that the emperor Valerian had lived behind these walls for ten years. No old document says so. But sixteen centuries later, people here had not forgotten him.",
-    "know": "The place of the castle is known. These walls and this hall are our picture, after other palaces of the same kings. The cellars are real, but nobody has dated them, and we do not show them.",
+    "know": "The place of the castle is known. These walls and this hall are our picture, after other palaces of the same kings. The cellars are real, but nobody has dated them.",
     "shows": [
      {
       "on": "Its hall is one",
@@ -1799,6 +1901,132 @@
     "above": 70
    },
    {
+    "title": "Down into the cool",
+    "at": [
+     -704.9,
+     621.2
+    ],
+    "look": [
+     -711.5,
+     625,
+     13.6
+    ],
+    "elements": [
+     "cellar",
+     "people"
+    ],
+    "text": "Feel how the air has changed. You came down more than eight metres, step by step, into the rock itself. Up in the court a summer day can reach fifty degrees. Down here it stays near twenty five. People of this region call such a room a shavadun. Later generations tell how it was used: when the sun stood high, the whole family went down, with bread, water and mats, and slept until the evening. Look up. That small square of sky brings light, and it lets the warm air out. Sit in one of the arches, and wait for the evening.",
+    "know": "Five large cellars lie under this castle. One was cleared: it is cut into the rock and plastered, with a raised walk round the middle and shafts for light and air. Its place, its measures and its age are our guess. Most cellars that are known are later.",
+    "shows": [
+     {
+      "on": "Down here it stays",
+      "look": [
+       -711.5,
+       620.0,
+       13.4
+      ],
+      "lens": 1.2
+     },
+     {
+      "on": "Look up",
+      "look": [
+       -708,
+       623.3,
+       17.4
+      ],
+      "lens": 1.1
+     },
+     {
+      "on": "Sit in one of",
+      "look": [
+       -713.4,
+       623.3,
+       13.4
+      ],
+      "lens": 1.3
+     }
+    ],
+    "via": [
+     [
+      -671.5,
+      613.2
+     ],
+     [
+      -681.2,
+      613.2
+     ],
+     [
+      -681.2,
+      623.3
+     ],
+     [
+      -687,
+      623.3
+     ],
+     [
+      -702,
+      623.3
+     ]
+    ]
+   },
+   {
+    "title": "Water in the dark",
+    "at": [
+     -708.3,
+     610.45
+    ],
+    "look": [
+     -716,
+     607.8,
+     7.6
+    ],
+    "elements": [
+     "cellar",
+     "dariun",
+     "intakes"
+    ],
+    "text": "Listen. This is the river, under the hill. The great bridge holds the water up, by two or three metres, and that is just enough. It finds holes in the cliff, runs through the rock for more than a hundred metres, and leaves on the other side as a canal. From the cellars, stairs go down to it. So the castle had water that no enemy could see. But a town with water under its walls has a weak place too. In about 641, an Arab army lay before Shushtar for a long time. Then somebody showed them the way of the water. Men went in through it by night, and opened the gates.",
+    "know": "The tunnel, its 135 metres and the stairs to it are recorded; this stair is our picture of one. A chronicle written within a generation of the siege, and later Arab books, tell how the town fell, each a little differently.",
+    "shows": [
+     {
+      "on": "It finds holes",
+      "look": [
+       -700,
+       607.6,
+       7.6
+      ]
+     },
+     {
+      "on": "and leaves on the other",
+      "look": [
+       -716,
+       607.9,
+       7.8
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "Men went in",
+      "look": [
+       -716,
+       607.9,
+       7.8
+      ],
+      "lens": 2.0
+     }
+    ],
+    "via": [
+     [
+      -708,
+      619.5
+     ],
+     [
+      -708,
+      612.2
+     ]
+    ]
+   },
+   {
     "title": "A river under the hill",
     "at": [
      -781,
@@ -1814,37 +2042,56 @@
      "intakes",
      "castlerock"
     ],
-    "text": "Down there, water comes out of the hill. The great bridge holds the river up, by two or three metres. That is just enough. The water finds holes in the cliff under the castle, runs through the rock for more than a hundred metres, and comes out here as a canal. It carries the name of a king who was already long dead in Shapur’s time: Darius, who built Persepolis. A town with water under its walls has a weak place too. In about 641, an Arab army lay before Shushtar for a long time. Then somebody showed them the way of the water. Men went in through it by night, and opened the gates.",
-    "know": "The tunnel and its 135 metres are recorded. That it goes back to Darius rests on its name. A chronicle written within a generation of the siege, and later Arab books, tell how the town fell, each a little differently.",
+    "text": "Down there, the water comes back into the light. Behind that dark arch, it has run under the whole castle. Men cut the tunnel with picks, by the light of small lamps, and it is about as high as two people. From here on it is a canal. It carries the name of a king who was already long dead in Shapur’s time: Darius, who built Persepolis. If the name is right, somebody led water through this hill more than seven hundred years before the great bridge. Then Shapur’s people did not begin with nothing. They took an old idea, and made it large.",
+    "know": "The tunnel and its measures are recorded. That it goes back to Darius rests on its name. How the mouth looked about 272 is our picture.",
     "shows": [
      {
-      "on": "Down there",
+      "on": "Behind that dark arch",
       "look": [
        -757,
        602,
-       8
+       8.4
       ],
-      "lens": 1.5
+      "lens": 1.8
      },
      {
-      "on": "The water finds",
+      "on": "From here on",
       "look": [
-       -700,
-       640,
-       24
+       -790,
+       588,
+       7.2
       ]
-     },
-     {
-      "on": "Men went in",
-      "look": [
-       -757,
-       602,
-       8
-      ],
-      "lens": 2.2
      }
     ],
     "via": [
+     [
+      -708,
+      612.2
+     ],
+     [
+      -708,
+      619.5
+     ],
+     [
+      -704.6,
+      623.3
+     ],
+     [
+      -687,
+      623.3
+     ],
+     [
+      -681.2,
+      623.3
+     ],
+     [
+      -681.2,
+      613.2
+     ],
+     [
+      -671.4,
+      606
+     ],
      [
       -671.4,
       582

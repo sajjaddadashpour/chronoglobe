@@ -29,6 +29,51 @@
   0.17
  ],
  "view": {
+  "aloft": {
+   "farms": 2,
+   "clouds": 0.8,
+   "sea": 0.25,
+   "fields": 1,
+   "roofs": 0.8,
+   "green": 0.7,
+   "life": 0.8,
+   "town": [
+    -86,
+    62,
+    -230,
+    -30
+   ],
+   "land": [
+    9.6,
+    120
+   ],
+   "horizon": [
+    1.05,
+    1.25,
+    1.5
+   ],
+   "zenith": [
+    0.14,
+    0.38,
+    1.05
+   ],
+   "air": 0.55,
+   "mood": [
+    0.35,
+    1.35,
+    1.25,
+    2
+   ],
+   "tops": {
+    "plaster": 1
+   },
+   "exposure": 1.0,
+   "more": [
+    "bridge",
+    "city",
+    "mills"
+   ]
+  },
   "flame": 0.35,
   "surfaces": true,
   "steady": true,
@@ -84,15 +129,16 @@
     0.155,
     0.135
    ],
+   "cover": true,
    "peat": [
     0.55,
     0.24,
     0.32
    ],
    "peatdeep": [
-    0.036,
-    0.098,
-    0.078
+    0.028,
+    0.066,
+    0.074
    ]
   },
   "shadow": {
@@ -104,6 +150,7 @@
   },
   "air": 1,
   "exposure": 0.85,
+  "pupil": 5,
   "adapt": 1.0,
   "far": 45000,
   "ground": {
@@ -213,47 +260,6 @@
     "foot": 0,
     "rain": 0
    }
-  },
-  "aloft": {
-   "farms": 2,
-   "clouds": 0.8,
-   "sea": 0.25,
-   "fields": 1,
-   "roofs": 0.8,
-   "green": 0.7,
-   "life": 0.8,
-   "town": [
-    -86,
-    62,
-    -230,
-    -30
-   ],
-   "land": [
-    9.6,
-    120
-   ],
-   "horizon": [
-    1.05,
-    1.25,
-    1.5
-   ],
-   "zenith": [
-    0.14,
-    0.38,
-    1.05
-   ],
-   "air": 0.55,
-   "mood": [
-    0.35,
-    1.35,
-    1.25,
-    2
-   ],
-   "tops": {
-    "plaster": 1
-   },
-   "exposure": 1.0,
-   "more": []
   }
  },
  "phases": {
@@ -350,9 +356,9 @@
        0.32
       ],
       "peatdeep": [
-       0.036,
-       0.098,
-       0.078
+       0.042,
+       0.088,
+       0.068
       ]
      },
      "shadow": {
@@ -513,7 +519,11 @@
        "plaster": 1
       },
       "exposure": 1.0,
-      "more": []
+      "more": [
+       "bridge",
+       "city",
+       "mills"
+      ]
      }
     }
    }
@@ -557,7 +567,52 @@
      0.17
     ],
     "view": {
-     "flame": 1.2,
+     "aloft": {
+      "farms": 2,
+      "clouds": 0.8,
+      "sea": 0.25,
+      "fields": 1,
+      "roofs": 0.8,
+      "green": 0.7,
+      "life": 0.8,
+      "town": [
+       -86,
+       62,
+       -230,
+       -30
+      ],
+      "land": [
+       9.6,
+       120
+      ],
+      "horizon": [
+       1.05,
+       1.25,
+       1.5
+      ],
+      "zenith": [
+       0.14,
+       0.38,
+       1.05
+      ],
+      "air": 0.55,
+      "mood": [
+       0.35,
+       1.35,
+       1.25,
+       2
+      ],
+      "tops": {
+       "plaster": 1
+      },
+      "exposure": 1.0,
+      "more": [
+       "bridge",
+       "city",
+       "mills"
+      ]
+     },
+     "flame": 0.14,
      "surfaces": true,
      "steady": true,
      "nature": {
@@ -605,15 +660,16 @@
        0.155,
        0.135
       ],
+      "cover": true,
       "peat": [
        0.55,
        0.24,
        0.32
       ],
       "peatdeep": [
-       0.036,
-       0.098,
-       0.078
+       0.028,
+       0.066,
+       0.074
       ]
      },
      "shadow": {
@@ -625,6 +681,7 @@
      },
      "air": 1,
      "exposure": 0.85,
+     "pupil": 5,
      "adapt": 1.0,
      "far": 45000,
      "ground": {
@@ -734,47 +791,6 @@
        "foot": 0,
        "rain": 0
       }
-     },
-     "aloft": {
-      "farms": 2,
-      "clouds": 0.8,
-      "sea": 0.25,
-      "fields": 1,
-      "roofs": 0.8,
-      "green": 0.7,
-      "life": 0.8,
-      "town": [
-       -86,
-       62,
-       -230,
-       -30
-      ],
-      "land": [
-       9.6,
-       120
-      ],
-      "horizon": [
-       1.05,
-       1.25,
-       1.5
-      ],
-      "zenith": [
-       0.14,
-       0.38,
-       1.05
-      ],
-      "air": 0.55,
-      "mood": [
-       0.35,
-       1.35,
-       1.25,
-       2
-      ],
-      "tops": {
-       "plaster": 1
-      },
-      "exposure": 1.0,
-      "more": []
      }
     }
    }
@@ -794,7 +810,10 @@
  },
  "made_from": {
   "bridge": "b03ccc493922cad4870fd7f63d511711cba3838539f48c8030b152f0dd5f577b",
-  "city": "d7aa25519545048fe19ae01d05a307bfdf97d36e8ef7efad28838b96b3f1f5fc",
+  "city": "8bab9ea13ff0ca0174099ef7d297e3cb88251d4a4be4dad72ef87f38362f452a",
   "mills": "978c4209d9a1d72933100da39c0327d2e02963d11498f2f290392890b488c591"
+ },
+ "fine": {
+  "city": "8bab9ea13ff0ca0174099ef7d297e3cb88251d4a4be4dad72ef87f38362f452a"
  }
 }
