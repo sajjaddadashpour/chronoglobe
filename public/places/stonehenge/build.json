@@ -1,0 +1,122 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/stonehenge/place.json": "b664663605527036235140eb043ac49d537e7268c4413aaa21809aef4e58d407",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/stonehenge/model.mjs": "235b6f00695602d951e95c829cee4e2f1451636507f65464a46db05392291082",
+  "tools/places/stonehenge/terrain.json": "12d7d8a8a51bdaa9ec044379ed99bf92b9b26999403aa10c1638099680458bf8",
+  "public/places/stonehenge/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
+  "tools/places/stonehenge/circle.mjs": "ea803cd6be821cedb9beea28b2c731c288f0c17128268c74f2ea3ada923a945b",
+  "tools/places/stonehenge/land.mjs": "d8e16e946d5f44820db60531ab1c8abca40df0977910f5350a1faf489e5cb4dc",
+  "tools/places/stonehenge/life.mjs": "ee776461345b810a5cbb6d7fde6f1711618cec7f9a6cfa750791b7af01f6e6fe",
+  "tools/places/stonehenge/shapes.mjs": "3df871a4508d6d4cca389c9aa7e46ecc809f1c382b44126855c5fcbbaac4b87f",
+  "tools/places/stonehenge/village.mjs": "da2b134f55f93a5dda9c4bc73bc34551f9834aa31aea5323e04a738685ff5d26"
+ },
+ "phases": {
+  "before": {
+   "elements": [
+    "aubrey",
+    "burials",
+    "down",
+    "early-ring",
+    "earthwork",
+    "heel",
+    "people",
+    "scrub"
+   ],
+   "triangles": 1711524,
+   "bytes": 965800,
+   "shape": "eaf2a43a41258c1183c4e7e2e4c3c218ec08b37fd2ba5fdd8fd6f1f806dd512f",
+   "files": {
+    "model-before.glb": "83ace3a52163818fbb5846702469009f0a7a13402c41508382b38f63d1a81887",
+    "walk-before.json": "3a4acdf54cfe4d41977378a34a6a9969c3bb5e598fb159b402935ba02461d041",
+    "nature-before.bin.gz": "a980fdb5d482e8aee0da04397cb2116a2245b9a68f31e81c576462a96ff6849c"
+   }
+  },
+  "village": {
+   "elements": [
+    "animals",
+    "feast",
+    "fittings",
+    "goods",
+    "hall",
+    "home",
+    "houses",
+    "houses-found",
+    "midden",
+    "open-houses",
+    "people",
+    "platform",
+    "pots",
+    "river",
+    "road",
+    "roadstones",
+    "timbers",
+    "trees",
+    "valley",
+    "yards"
+   ],
+   "triangles": 5190490,
+   "bytes": 1749448,
+   "shape": "af28dc3a6760e03b914cf256c7e26601abd36f12df4e8f587558788f230127e1",
+   "files": {
+    "model-village.glb": "a59fb30f65ef233c7a85c52bda111678be40e4e86e57bc4ca46120affba8ed88",
+    "walk-village.json": "d09deadb9e3ea5cabdc9c49ff6c314f06d951bf877c9290cd26722d9fb735722",
+    "nature-village.bin.gz": "2d0f18dd6996b820572e54825c7aac4992b780594a10b887d294813f8927e3f4"
+   }
+  },
+  "complete": {
+   "elements": [
+    "altar",
+    "aubrey",
+    "bluestones",
+    "down",
+    "earthwork",
+    "fires",
+    "great",
+    "heel",
+    "lintels",
+    "people",
+    "portal",
+    "ring",
+    "scrub",
+    "station",
+    "trilithons",
+    "yard"
+   ],
+   "triangles": 2072582,
+   "bytes": 2233288,
+   "shape": "6faf1e709b0ad04c0c972da63e64f2d77a3d6c91cdba834a28f631057356a37c",
+   "files": {
+    "model-complete.glb": "ac843231396d862d9ddce12097c46cc79bb3de70ca1f218e855501af49d1785c",
+    "walk-complete.json": "80917f4fe9a5ab4fea80f4a6056ee17ac5b9c58754cef8e4e8ccf6ae6f79a0ee",
+    "nature-complete.bin.gz": "3fafbb00cc12085e0c159fe6729c9c2653d928fae6ea42665ea4d57a7346f804"
+   }
+  },
+  "after": {
+   "elements": [
+    "altar",
+    "aubrey",
+    "bluestones",
+    "down",
+    "earthwork",
+    "great",
+    "heel",
+    "lintels",
+    "portal",
+    "ring",
+    "station",
+    "trilithons"
+   ],
+   "triangles": 412556,
+   "bytes": 1438444,
+   "shape": "10cfc84c23ebfed434227f082c2a0e176ee71d411e82d8077d217f2906bd138d",
+   "files": {
+    "model-after.glb": "71eab62d35b54551317db4f421149e3ccca96042538b2d8b3bc6aa3859d24f39",
+    "walk-after.json": "6660d06b2b60488e1984f85a414696e92b1544e27d3c1ced3d91289b35a9ce48",
+    "nature-after.bin.gz": "1df1754d4c8cbbfe8c01c6189f3d864fcbbade0062b2ffa1d54ca126776ba42d"
+   }
+  }
+ }
+}

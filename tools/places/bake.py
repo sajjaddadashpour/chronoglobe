@@ -79,12 +79,9 @@ def glb(path):
 
 
 def spin(q):
-    """Turns about the upright axis only, as build.mjs writes them."""
-    s, c = 2 * q[:, 1] * q[:, 3], 1 - 2 * q[:, 1] ** 2
-    m = np.zeros((len(q), 3, 3), np.float32)
-    m[:, 0, 0] = m[:, 2, 2] = c
-    m[:, 0, 2], m[:, 2, 0], m[:, 1, 1] = s, -s, 1
-    return m
+    """The turn of each copy as a matrix: about the upright axis, and tilted where build.mjs laid it on a slope."""
+    x, y, z, w = np.asarray(q, np.float32).T
+    return np.stack([1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w), 2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w), 2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)], 1).reshape(-1, 3, 3)
 
 
 def slim():
@@ -105,7 +102,7 @@ def triangles(folder, phase, close=False, without=()):
         C.append(np.broadcast_to(np.asarray(c, np.float32), (len(p), 3)))
 
     def place(p, f, c, t, r, s):
-        q = np.einsum('nij,vj->nvi', r, p) * s[:, None] + t[:, None]
+        q = np.einsum('nij,nvj->nvi', r, p[None] * s[:, None]) + t[:, None]  # its size along its own axes, then its turn
         add(q.reshape(-1, 3), (f[None] + (np.arange(len(t)) * len(p))[:, None, None]).reshape(-1), c)
     exact = {n['name'] for n in j['nodes'] if close and 'TEXCOORD_1' in j['meshes'][n['mesh']]['primitives'][0]['attributes']}
     for n in j['nodes']:
