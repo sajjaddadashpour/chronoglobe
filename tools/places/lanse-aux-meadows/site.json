@@ -7,6 +7,7 @@
   "spots": {"rays": 384, "quality": [97, 95]}
  },
  "view": {
+  "aloft": {"clouds": 0.6, "life": 0, "horizon": [1.2, 1.65, 2.25], "zenith": [0.18, 0.5, 1.45], "air": 0.9, "mood": [0.4, 1.36, 1.42, 1]},
   "surfaces": true, "nature": {"sea": -4.2}, "shadow": {"at": [-20, 4], "r": 110, "follow": true}, "air": 1, "flame": 0.8, "exposure": 0.7, "adapt": 1.65, "sight": true, "steady": true, "far": 90000,
   "ground": {"worn": [0, 0, 100000, -0.9, 0.9], "fields": [90000, 99000], "wooded": true, "bare": []}
  }

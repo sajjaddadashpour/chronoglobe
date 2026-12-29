@@ -54,6 +54,50 @@
     520
    ],
    "bare": []
+  },
+  "aloft": {
+   "clouds": 0.55,
+   "fields": 0.9,
+   "green": 0.75,
+   "life": 1,
+   "town": [
+    -1500,
+    650,
+    -1900,
+    1000
+   ],
+   "land": [
+    -80,
+    140
+   ],
+   "horizon": [
+    1.15,
+    1.35,
+    1.65
+   ],
+   "zenith": [
+    0.15,
+    0.42,
+    1.25
+   ],
+   "air": 0.45,
+   "mood": [
+    0.4,
+    1.4,
+    1.2,
+    2
+   ],
+   "tops": {
+    "plaster": 1,
+    "roof": 1,
+    "ground": 2,
+    "street": 3
+   },
+   "more": [
+    "complete"
+   ],
+   "exposure": 1.08,
+   "fill": 0.8
   }
  },
  "phases": {
