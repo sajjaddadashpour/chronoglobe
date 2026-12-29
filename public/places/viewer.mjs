@@ -27,7 +27,7 @@ function look(m) { // how one part is dressed: natural, or by what is known of i
 }
 function dress() { // materials, and which readings are drawn
   const g = models[phase.id]; if (!g) return;
-  for (const m of g.userData.parts) { const r = m.userData.reading, l = look(m); m.material = view.skin(m, l); m.visible = (!r || chosen(m.userData.element) === r) && !(m.userData.piece && !m.userData.piece.paint ? l.paint : m.userData.twin && !l.paint); /* the finest carving is bare stone; in colour our own painted statue stands there */ m.userData.solid = l.seeThrough === 1; }
+  for (const m of g.userData.parts) { const r = m.userData.reading, l = look(m); m.material = view.skin(m, l); m.visible = (!m.userData.afar || !!g.userData.wide) && (!r || chosen(m.userData.element) === r) && !(m.userData.piece && !m.userData.piece.paint ? l.paint : m.userData.twin && !l.paint); /* the finest carving is bare stone; in colour our own painted statue stands there */ m.userData.solid = l.seeThrough === 1; }
   walk.set(Object.fromEntries(place.elements.filter(e => e.readings).map(e => [e.id, chosen(e.id)]))); view.stale = dirty = true; view.reset();
 }
 const chosen = id => reading[id] || byId[id].readings?.[0].id;
@@ -64,7 +64,7 @@ function fail(t) { $('intro').hidden = true; $('load').innerHTML = `${esc(t)} <b
 const src = id => place.sources.find(s => s.id === id), chip = e => `<span class="chip k-${esc(e.label)}">${esc(labels.labels.find(l => l.key === e.label).name)}</span>`;
 const picks = e => `<h3>Readings</h3>${e.readings.map(r => `<label class="pick"><input type="radio" name="r-${esc(e.id)}" data-el="${esc(e.id)}" value="${esc(r.id)}"${chosen(e.id) === r.id ? ' checked' : ''}>${esc(r.name)}<br><span class="soft">${esc(r.says)}</span></label>`).join('')}`;
 // what the line on the ground says about this part
-const stood = e => { const m = (place.marks || []).find(m => m.elements.includes(e.id) && m.phases.includes(phase.id)); return m ? `<p><b>${esc(m.name)}</b> ${m.found ? 'stood in this exact place. The unbroken line on the ground follows its remains. What rises above them is our reconstruction.' : 'stood about here. The broken line shows a place that was worked out, not dug.'}</p>` : (place.guessed || []).includes(e.id) ? '<p><b>An educated guess.</b> There is no line round it, because its exact place and form are our own choice.</p>' : ''; };
+const stood = e => { const m = (place.marks || []).find(m => m.elements.includes(e.id) && m.phases.includes(phase.id)); return m?.to_come ? `<p><b>${esc(m.name)}</b> is drawn in lines of light where it was built later. Its remains stand there today.</p>` : m ? `<p><b>${esc(m.name)}</b> ${m.found ? 'stood in this exact place. The unbroken line on the ground follows its remains. What rises above them is our reconstruction.' : 'stood about here. The broken line shows a place that was worked out, not dug.'}</p>` : (place.guessed || []).includes(e.id) ? '<p><b>An educated guess.</b> There is no line round it, because its exact place and form are our own choice.</p>' : ''; };
 function showElement(id) {
   const e = byId[id], L = labels.labels.find(l => l.key === e.label); $('evid').hidden = true; $('card').hidden = false;
   $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(e.name)}</h2><p>${chip(e)} ${esc(place.evidence_kinds[e.evidence])}</p><p>${esc(e.what)}</p>${stood(e)}
@@ -146,7 +146,7 @@ function caption(title, html, i, n, last = ['end', 'Walk on freely'], first = nu
 }
 // A way on foot from where the visitor stands to a stop: straight there, or along the guided path, which leads everywhere. Null: there is none.
 function route(s) {
-  const L = place.path[phase.id] || [], line = L.flatMap(q => [...q.via, q.at]), d = (q, x, y) => Math.hypot(q[0] - x, q[1] - y);
+  if (s.far) return null; const L = place.path[phase.id] || [], line = L.flatMap(q => [...q.via, q.at]), d = (q, x, y) => Math.hypot(q[0] - x, q[1] - y);
   const straight = d(s.at, me.x, me.y) < 40 && walk.way(me, [s.at]); if (straight) return straight;
   const by = (x, y, n) => line.map((_, k) => k).sort((a, b) => d(line[a], x, y) - d(line[b], x, y)).slice(0, n), own = line.indexOf(s.at), ends = own < 0 ? by(...s.at, 4).filter(k => d(line[k], ...s.at) < 40) : [own];
   for (const end of ends) for (const k of by(me.x, me.y, own < 0 ? 5 : 10)) {
@@ -159,7 +159,8 @@ function stray() {
   $('stop').querySelector('.main').onclick = () => resume(); $('stop').querySelector('.shut').onclick = stopTour;
 }
 // Straight to a stop. The way there is still walked, unseen, because it decides on which floor one arrives; a leg that is barred is stepped over.
-function arrive(s) { let p; if (!place.path[phase.id]?.includes(s)) p = walk.start(...s.at); else { p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { for (const [x, y] of [...t.via, t.at]) { const w = walk.way(p, [[x, y]]), q = w?.at(-1); p = q ? { x: q[0], y: q[1], z: q[2] } : w ? p : walk.start(x, y, p.z + 1.5); } if (t === s) break; } } me = p; moving = null; face(s.look); }
+// A stop marked `far` lies too far off to walk to: one is set down on its highest floor, and the way goes on from there.
+function arrive(s) { let p; if (!place.path[phase.id]?.includes(s)) p = walk.start(...s.at); else { p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { if (t.far) p = walk.start(...t.at); else for (const [x, y] of [...t.via, t.at]) { const w = walk.way(p, [[x, y]]), q = w?.at(-1); p = q ? { x: q[0], y: q[1], z: q[2] } : w ? p : walk.start(x, y, p.z + 1.5); } if (t === s) break; } } me = p; moving = null; face(s.look); }
 const turnTo = (a, k) => { yaw += Math.atan2(Math.sin(a - yaw), Math.cos(a - yaw)) * k; };
 function glide(dt) {
   const m = moving, ease = 1 - Math.exp(-dt * 2.6);
@@ -232,11 +233,16 @@ let fly = null; // { from, look, over, secs, t }: t runs from 0 (above) to 1 (on
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 function land() { if (!fly) return; fly = null; landed = performance.now(); view.wideShade(null); dirty = true; $('intro').classList.remove('low'); }
 function rise() { const a = phase.start.above; if (!a || still) return; fly = { secs: 11, over: a.look, r: 250, ...a, t: 0, cover: 0, tries: 60 }; $('intro').classList.add('low'); view.wideShade(fly.over, fly.r); dirty = true; }
-function sink(dt) { if (!$('intro').hidden) return; dirty = true; fly.t += dt / fly.secs * (fly.fast ? 5 : 1); if (fly.t >= 1) land(); }
+function sink(dt) { if (!$('intro').hidden) return; dirty = true; fly.t += dt / fly.secs * (fly.fast ? 5 : 1); if (fly.by && !fly.near && fly.t > (fly.shade || .6)) { fly.near = true; view.wideShade(null); } /* a long flight: from here on the shadows belong to where it lands */ if (fly.t >= 1) land(); }
+// A smooth way through some points in space, at an even pace: s runs from 0 to 1. For a landing where the straight way down is barred, as in a canyon (`by`).
+function along(P, s) {
+  const Q = [], n = P.length - 1; for (let i = 0; i < n; i++) for (let k = 0; k < 16; k++) { const [a, b, c, d] = [P[Math.max(0, i - 1)], P[i], P[i + 1], P[Math.min(n, i + 2)]], t = k / 16, m = Math.hypot(...b.map((v, j) => c[j] - v)), g = (p, q, r, j) => (r[j] - p[j]) / (Math.hypot(...q.map((v, l) => v - p[l])) + Math.hypot(...q.map((v, l) => r[l] - v)) || 1) * m; Q.push(b.map((v, j) => { const u = g(a, b, c, j), w = g(b, c, d, j); return v + u * t + (3 * (c[j] - v) - 2 * u - w) * t * t + (2 * (v - c[j]) + u + w) * t ** 3; })); } Q.push(P[n]);
+  const L = [0]; for (let i = 1; i < Q.length; i++) L.push(L[i - 1] + Math.hypot(...Q[i].map((v, j) => v - Q[i - 1][j]))); const d = s * L.at(-1); let i = 1; while (i < L.length - 1 && L[i] < d) i++; const k = (d - L[i - 1]) / (L[i] - L[i - 1] || 1); return Object.fromEntries(['x', 'y', 'z'].map((n, j) => [n, Q[i - 1][j] + (Q[i][j] - Q[i - 1][j]) * k]));
+}
 // Where the eyes are during the flight: over the place first, then down along a curve that ends level with the ground.
 function aloft(z) {
   const { look, t } = fly, up = innerWidth < innerHeight ? 1.45 : 1, from = fly.from.map((v, i) => look[i] + (v - look[i]) * up), s = smooth(0, 1, t), end = { x: me.x, y: me.y, z }, go = smooth(0, .85, t), at = { x: from[0] + (end.x - from[0]) * go, y: from[1] + (end.y - from[1]) * go, z: end.z + (from[2] - end.z) * (1 - s) ** 1.6 }, turn = smooth(.25, .92, t);
-  { const low = walk.ground(at.x, at.y) + 7 * (1 - smooth(.8, .97, t)) + 1.2, d = at.z - low, k = 7 * (1 - smooth(.7, 1, t)); if (t < 1) at.z = low + (d + Math.hypot(d, k)) / 2; } /* never into a roof or a slope, and rounded where the two paths meet */ const dx = look[0] - at.x, dy = look[1] - at.y, sheet = $('intro').hidden ? 0 : $('intro').getBoundingClientRect(), covered = (fly.cover = sheet?.height && sheet.width > innerWidth * .5 ? Math.max(0, 1 - sheet.top / innerHeight) * .5 : fly.cover) * (1 - smooth(0, .5, t)), a = Math.atan2(dx, dy), b = Math.atan2(look[2] - at.z, Math.hypot(dx, dy)) - Math.atan(Math.tan(view.camera.fov * Math.PI / 360) * covered);
+  if (fly.by) Object.assign(at, along([from, ...fly.by, [end.x, end.y, end.z]], s)); else { const low = walk.ground(at.x, at.y) + 7 * (1 - smooth(.8, .97, t)) + 1.2, d = at.z - low, k = 7 * (1 - smooth(.7, 1, t)); if (t < 1) at.z = low + (d + Math.hypot(d, k)) / 2; } /* never into a roof or a slope, and rounded where the two paths meet */ const dx = look[0] - at.x, dy = look[1] - at.y, sheet = $('intro').hidden ? 0 : $('intro').getBoundingClientRect(), covered = (fly.cover = sheet?.height && sheet.width > innerWidth * .5 ? Math.max(0, 1 - sheet.top / innerHeight) * .5 : fly.cover) * (1 - smooth(0, .5, t)), a = Math.atan2(dx, dy), b = Math.atan2(look[2] - at.z, Math.hypot(dx, dy)) - Math.atan(Math.tan(view.camera.fov * Math.PI / 360) * covered);
   return { ...at, glide: { up: at.z - Math.min(z, walk.ground(at.x, at.y)), to: { ...end, yaw } }, yaw: a + Math.atan2(Math.sin(yaw - a), Math.cos(yaw - a)) * turn, pitch: Math.max(-1.5, b + (pitch - b) * turn) };
 }
 // Guided stops may ask for a longer lens; it eases in on arrival and out again as soon as the visitor moves on.
@@ -295,7 +301,7 @@ function finds() {
 }
 const seat = new THREE.Vector3();
 function point() { // where each mark falls on the screen; seen only from the side it faces, within its reach
-  for (const { f, b, at } of spots) { const dx = me.x - f.at[0], dy = me.y - f.at[1], d = Math.hypot(dx, dy); let on = d < (f.reach || 26) && dx * f.face[0] + dy * f.face[1] > .12 * d && !(f.road && tour?.road === f.road); if (on) { seat.copy(at).project(camera); on = seat.z < 1 && Math.abs(seat.x) < 1.05 && Math.abs(seat.y) < 1.05; } if (b.hidden === on) b.hidden = !on; if (on) { b.style.transform = `translate(${((seat.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - seat.y) / 2 * innerHeight).toFixed(1)}px)`; b.classList.toggle('near', d < 11); } }
+  for (const { f, b, at } of spots) { const dx = me.x - f.at[0], dy = me.y - f.at[1], d = Math.hypot(dx, dy); let on = !fly && d < (f.reach || 26) && dx * f.face[0] + dy * f.face[1] > .12 * d && !(f.road && tour?.road === f.road); if (on) { seat.copy(at).project(camera); on = seat.z < 1 && Math.abs(seat.x) < 1.05 && Math.abs(seat.y) < 1.05; } if (b.hidden === on) b.hidden = !on; if (on) { b.style.transform = `translate(${((seat.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - seat.y) / 2 * innerHeight).toFixed(1)}px)`; b.classList.toggle('near', d < 11); } }
   const svg = $('ring'), at = ringed?.at.map(p => seat.copy(p).project(camera).z < 1 && [(seat.x + 1) / 2 * innerWidth, (1 - seat.y) / 2 * innerHeight]), show = !!at && at.every(Boolean); svg.toggleAttribute('hidden', !show); if (show) svg.firstChild.setAttribute('points', at.map(p => p.map(v => v.toFixed(1)).join()).join(' '));
 }
 function showFind(f) {
