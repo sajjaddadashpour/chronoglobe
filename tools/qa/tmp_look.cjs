@@ -17,7 +17,7 @@ const main = `
     try { const r = await p.ev('(()=>{const r=window.' + x.replace(/N\\)$/, N + ')') + ';return JSON.stringify(r)})()'); await p.ev('window.__crews()');
       const s = await p.cmd('Page.captureScreenshot', { format: 'webp', quality: 92 }); console.log('@@ look/' + slug + '-' + k + '.webp'); const d = s.data; for (let i = 0; i < d.length; i += 3000) console.log(d.slice(i, i + 3000)); console.log('@@ end'); console.log((Date.now() - t) + ' 0 ' + k, r);
     } catch (e) { console.log('FAIL', k, e.message) } }
-  b.close(); process.exit(0);
+  b.close(); process.stdout.write('done', () => setTimeout(() => process.exit(0), 1500));
 })();`;
 process.argv[3] = 'look';
 new Function('require', 'process', 'VIEWS', src.replace(/^const VIEWS.*$/m, '') + main)(require, process, VIEWS);
