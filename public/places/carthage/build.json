@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/carthage/place.json": "7c85b113472b63d562647e50c7b4b6859ef538c7cab3790f7710b27660b7aa40",
+  "public/places/carthage/place.json": "251eef4f34874403522f9a49697de7ad4f706ea6b92b1b3f3f5cec00b0c11029",
   "tools/places/lib.mjs": "d041677a0affcd7bccc4a2ce0e04c671aea4b8846bc57de991203c7082593eaf",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/carthage/model.mjs": "fdd66b81383d33bc4c8805e80db814e5b5a856d1c2f53d2a965874f4596c7b51",
