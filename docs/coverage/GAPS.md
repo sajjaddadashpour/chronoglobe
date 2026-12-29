@@ -28,9 +28,9 @@ empires (Rashidun, Umayyad, Abbasid) are counted once each, under Iran.
 | East Asia | 9 | 1 | 1 | 0 | 0 | 8 | 4 |
 | Southeast Asia | 42 | 14 | 15 | 5 | 0 | 3 | 0 |
 | North Asia | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Americas | 90 | 29 | 31 | 17 | 0 | 20 | 3 |
+| Americas | 89 | 29 | 31 | 17 | 0 | 20 | 3 |
 | Oceania | 3 | 0 | 0 | 0 | 0 | 1 | 0 |
-| Not placed | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Not placed | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 - **No source:** the registry entry has an empty `sources` list, so no ruler list was built from it.
 - **No rulers / No capitals:** the generated file has no records.
@@ -54,9 +54,9 @@ Each cell: polities active in that era / of those, with no source. A polity coun
 | East Asia | 0 | 0 | 2 / 1 | 2 / 1 | 3 / 1 | 2 / 0 | 4 / 0 | 3 / 0 | 3 / 0 | 6 / 0 |
 | Southeast Asia | 0 | 0 | 1 / 1 | 3 / 2 | 10 / 7 | 20 / 9 | 14 / 4 | 14 / 4 | 10 / 3 | 18 / 3 |
 | North Asia | 0 | 0 | 0 | 0 | 0 | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 | 3 / 0 |
-| Americas | 2 / 2 | 5 / 5 | 9 / 9 | 9 / 9 | 12 / 12 | 11 / 9 | 25 / 9 | 23 / 4 | 42 / 8 | 42 / 4 |
+| Americas | 2 / 2 | 5 / 5 | 9 / 9 | 9 / 9 | 12 / 12 | 11 / 9 | 24 / 9 | 22 / 4 | 42 / 8 | 42 / 4 |
 | Oceania | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 / 0 | 2 / 0 | 2 / 0 |
-| Not placed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Not placed | 0 | 0 | 0 | 0 | 0 | 0 | 1 / 0 | 1 / 0 | 0 | 0 |
 
 ## Archaeological sites by region and era (by start date)
 
