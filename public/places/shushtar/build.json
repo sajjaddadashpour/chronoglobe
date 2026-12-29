@@ -4,7 +4,7 @@
   "public/places/shushtar/place.json": "bbff84c8a2438227ae4b3f10589a2bfb78ffb522def6e3b3ce7d8da25e45d88f",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/shushtar/model.mjs": "0efe0c2b87972a49518f607a7e88be70a16fc0025e8b96ecd10909b55b9bdc7b",
+  "tools/places/shushtar/model.mjs": "fcf45e0a6dbc6d1b6463ee2f24ded1be130e008bbd393ade139ed03f54a87e03",
   "public/places/shushtar/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
@@ -33,12 +33,12 @@
     "weir",
     "works"
    ],
-   "triangles": 2131834,
-   "bytes": 2937384,
-   "shape": "237099b3684d9a4db6d0bcf42279096b041f848d6df14e716d8c5d35d1df5443",
+   "triangles": 2099018,
+   "bytes": 2936700,
+   "shape": "e3487abbcf2e46997863612190389357bec456b8d6faa983d76a4361bb9d6fbb",
    "files": {
-    "model-bridge.glb": "a9666443cc2e175665aa22484354cd87c1ba63ab68a2d22289a5b5da81047668",
-    "walk-bridge.json": "8f24387418ff66b98498855521015e8cbd7f2e442c376f1125f5547e1029e4dd",
+    "model-bridge.glb": "35284d291fafbd4eff1da816ccac3c3e0456345a9197e8da078c2c1ad050dfcf",
+    "walk-bridge.json": "e8e86767f4d16c00864d27da90f817457e25d6f17ce8ad014e074014fbf4e4a5",
     "nature-bridge.bin.gz": "1583e2ad0792b199c0237c3aebb6c0c6b08cde1f08165cc59641e194a1e54414"
    }
   },
@@ -87,12 +87,12 @@
     "tunnels",
     "way"
    ],
-   "triangles": 1919452,
-   "bytes": 5801600,
-   "shape": "f3636f367b3a4b6d557db290586db13c76c7e0a75ee5df1209d47088e49628fc",
+   "triangles": 1912420,
+   "bytes": 5801392,
+   "shape": "8a4ac275039cb542b8e642d8109d35fddf32bfb7e702d5b2442012bafa70dbaa",
    "files": {
-    "model-mills.glb": "57220f305b5e599909989f81240b0fa3f22bc4b1422f702bb2960a05a412fa0f",
-    "walk-mills.json": "483e2e6aa474eec0b05eab0b0a8a0ecc61194fe1d2700e125e7f91b516f0c837",
+    "model-mills.glb": "e892753949b9a662ccb870a86aaa71434987fe9f804f4e4271509345e183f21d",
+    "walk-mills.json": "64d4515aed82b2c633f82c47a467dbe88e6421fb27b1aef2e376dd5e046cc601",
     "nature-mills.bin.gz": "ff38a530e9a742be911ae4a1d1d015327ed0340a6836ccdb70a63b5299eca747"
    }
   }
