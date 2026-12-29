@@ -15,11 +15,11 @@ vec3 toneAt(vec2 g, float wet, float dry){ vec3 c=mix(uGreen,uStraw,smoothstep(.
 // The ground: turf, trodden mud, peat and shingle, mixed by the map and by the height of their own grains. Goes into the ground's shader.
 export const GROUND = `
 ${TONE}
-uniform float uSea; uniform vec4 uPebble; // the layer of loose stones, the metres its picture covers, how pale the soil is, how white its crumbs
+uniform float uSea; uniform vec4 uPebble, uSoil; // uSoil: the tint of bare earth, and how plain the prints of shoes are. uPebble: the layer of loose stones, the metres its picture covers, how pale the soil is, how white its crumbs
 float printAt(vec2 q){ // footprints of soft shoes without heels: one long hollow with a waist, half filled again, with a low rim
   float h=0.; q+=(vec2(vnoise(q*9.),vnoise(q*9.+7.))-.5)*.022; vec2 c=floor(q/.52); for(int y=-1;y<2;y++) for(int x=-1;x<2;x++){ vec2 k=c+vec2(x,y); float r=hash(k+3.1); if(r<.50) continue; vec2 o=(k+.2+.6*vec2(hash(k+7.3),hash(k+19.7)))*.52-q; float a=hash(floor(k*.34)+5.)*6.283+(r-.75)*2.4, s=sin(a), t=cos(a); o=vec2(o.x*t+o.y*s,o.y*t-o.x*s); o.x+=.012*sign(hash(k+2.)-.5)*cos(o.y*18.);
     float v=clamp(o.y/.118,-1.,1.), w=.030+.012*smoothstep(-.1,.6,v)-.007*exp(-v*v*14.+v*2.), e=length(vec2(o.x/w,max(abs(o.y)-.085,0.)/.034)); h+=(-.62*smoothstep(1.25,.45,e)+.20*smoothstep(2.1,1.35,e)*smoothstep(.9,1.35,e))*(.2+1.4*(r-.5)); } return h; }
-float mudAt(vec2 q, float far){ float h=vnoise(q*2.3)*1.5+vnoise(q*6.1+4.)*.62; if(far<22.) h+=vnoise(q*17.+9.)*.22+vnoise(q*41.)*.08+printAt(q); return h; } // in units of about 3 cm
+float mudAt(vec2 q, float far){ float h=vnoise(q*2.3)*1.5+vnoise(q*6.1+4.)*.62; if(far<22.) h+=vnoise(q*17.+9.)*.22+vnoise(q*41.)*.08+(uSoil.w>0.?printAt(q)*uSoil.w:0.); return h; } // in units of about 3 cm
 void living(inout Mat m, vec3 P, vec3 N, float far, inout float rough, inout float bumpK){
   vec2 g=vec2(P.x,-P.z); vec4 K=maskAt(g);
   #ifdef GROWN
@@ -33,11 +33,11 @@ void living(inout Mat m, vec3 P, vec3 N, float far, inout float rough, inout flo
   #ifdef GROWN
     dry-=.14;
   #endif
-  float l=dot(a.c,vec3(.3,.5,.2))/.13; vec3 t=toneAt(g,wet,dry), under=mix(vec3(.070,.052,.028),t*.50,.30+.4*smoothstep(.4,.7,n2)); float grown=smoothstep(.02,.30,K.b); vec3 c=mix(vec3(.105,.074,.044),under,grown)*(.45+.55*l);
+  float l=dot(a.c,vec3(.3,.5,.2))/.13; vec3 t=toneAt(g,wet,dry), under=mix(vec3(.070,.052,.028),t*.50,.30+.4*smoothstep(.4,.7,n2)); float grown=smoothstep(.02,.30,K.b); vec3 c=mix(vec3(.105,.074,.044)*uSoil.rgb,under,grown)*(.45+.55*l);
   c=mix(c,vec3(.120,.150,.030)*(.4+.6*l),.35*smoothstep(.52,.70,fbm3(g*.83+31.))*(1.-.6*dry)); // cushions of moss
   c=mix(c,t*(.80+.34*n1)*(.90+.10*l),smoothstep(uReach*.45,uReach*1.05,far)*grown*smoothstep(0.,.35,K.b)); m.h=a.h; m.n=a.n*.55;
   float slick=wet*wet*.55, pool=0.;
-  if(bare>.004){ lay(g/1.55,7.,U,W,b,1.,fadeN,2.3); float lb=dot(b.c,vec3(.3,.5,.2))/.075, soak=clamp(wet*1.25+.30*(fbm3(g*.37+5.)-.42),0.,1.); vec3 k=mix(vec3(.180,.131,.090),vec3(.108,.078,.054),smoothstep(.35,.7,n1))*(.50+.50*clamp(lb,.3,1.9)), n=b.n*.8; float h=1.5;
+  if(bare>.004){ lay(g/1.55,7.,U,W,b,1.,fadeN,2.3); float lb=dot(b.c,vec3(.3,.5,.2))/.075, soak=clamp(wet*1.25+.30*(fbm3(g*.37+5.)-.42),0.,1.); vec3 k=mix(vec3(.180,.131,.090),vec3(.108,.078,.054),smoothstep(.35,.7,n1))*uSoil.rgb*(.50+.50*clamp(lb,.3,1.9)), n=b.n*.8; float h=1.5;
     if(far<46.){ float e=.013+far*.0009; h=mudAt(g,far); vec2 s=(vec2(mudAt(g+vec2(e,0.),far),mudAt(g+vec2(0.,e),far))-h)/e*.026*smoothstep(46.,14.,far)*(.35+.65*soak); n+=(U*(-s.x)+W*(-s.y))*.85; }
     float level=1.10*smoothstep(.50,1.,soak); pool=smoothstep(.0,.12,level-h*.62-.16+.10*(n2-.5))*smoothstep(.50,.72,soak); k*=mix(1.,.46,soak)*(.80+.20*clamp(h,0.,2.)); k=mix(k*uPebble.z,vec3(.052,.036,.022),pool*.8); if(uPebble.w>0.) k=mix(k,vec3(.62,.59,.52)*(.7+.5*vnoise(g*61.)),uPebble.w*smoothstep(.76,.86,vnoise(g*47.+3.)*.60+vnoise(g*103.)*.40)*(1.-pool)); n*=1.-pool; // crumbs of chalk trodden into the soil
     c=mix(c,k,bare); m.n=mix(m.n,n,bare); m.h=mix(m.h,mix(b.h*.7+.3,1.,pool),bare); slick=mix(slick,mix(soak*soak*.50,1.,pool),bare); pool*=bare; }
@@ -151,7 +151,7 @@ void main(){
   if(high>0.){ float spot=max(length(dFdx(vP.xz)),length(dFdy(vP.xz))), lv=max(log2(max(spot*3.2,1.1)),0.), l0=floor(lv), g0=0.; for(int i=0;i<2;i++){ float z=exp2(l0+float(i)), much=i==0?1.-fract(lv):fract(lv); vec2 c=vP.xz/z, id=floor(c); float h=hash(id+l0+float(i)), t=.5+.5*sin(uTime*(.7+1.1*h)+h*61.); vec2 a=fract(c)-.5-.5*(vec2(hash(id+3.),hash(id+7.))-.5); g0+=much*smoothstep(.90,1.,h)*t*t*t*smoothstep(.36,.08,length(a*vec2(.7,1.5))); } vec3 H=normalize(E+uSun); col+=uSunCol*g0*pow(max(H.y,0.),4.)*1.5*high*sh*smoothstep(1100.,500.,far); } // sparks of sun that swell and fade, never smaller than three points of the picture
   col=mix(col,vec3(.80,.82,.82)*lit*.62,clamp(foam,0.,.92)); col=haze(col,cameraPosition,vP,1.); float a=edge*smoothstep(0.,.03,thick)*(1.-smoothstep(500.,1100.,far)); oC=vec4(col*a,a); }`;
 
-const chosen = { gust: 1, green: [.098, .142, .034], straw: [.300, .238, .112], sedge: [.098, .108, .034], growth: [.11, .40, .34], sea: null, waves: [.62, .30, 0, .10], brook: [0, .05, .55, 2.2], pool: [2.4, .05, 0, 0], soak: [.62, .20, .17], deep: [.012, .055, .062], pebble: [5, 1.45, 1, 0], peat: [2.6, 3.7, 5.4], peatdeep: [.020, .0125, .0065] };
+const chosen = { gust: 1, green: [.098, .142, .034], straw: [.300, .238, .112], sedge: [.098, .108, .034], growth: [.11, .40, .34], sea: null, waves: [.62, .30, 0, .10], brook: [0, .05, .55, 2.2], pool: [2.4, .05, 0, 0], soak: [.62, .20, .17], deep: [.012, .055, .062], pebble: [5, 1.45, 1, 0], soil: [1, 1, 1, 1], peat: [2.6, 3.7, 5.4], peatdeep: [.020, .0125, .0065] };
 export class Nature {
   // raw: the map of the ground (tools/places/nature.mjs); terrain: the heights the visitor walks on
   constructor(view, group, raw, terrain) {
@@ -160,7 +160,7 @@ export class Nature {
     const tex = (d, f, t) => { const q = new THREE.DataTexture(d, w, h, f, t); q.minFilter = q.magFilter = THREE.LinearFilter; q.needsUpdate = true; return q; }, rise = new Uint16Array(n), { xs, ys, h: Z } = terrain, find = (a, v, i) => { while (i < a.length - 2 && a[i + 1] <= v) i++; return i; };
     for (let j = 0, b = 0; j < h; j++) { const y = y0 + (j + .5) * step; b = find(ys, y, b); const v = Math.min(1, Math.max(0, (y - ys[b]) / (ys[b + 1] - ys[b]))); for (let i = 0, a = 0; i < w; i++) { const x = x0 + (i + .5) * step; a = find(xs, x, a); const u = Math.min(1, Math.max(0, (x - xs[a]) / (xs[a + 1] - xs[a]))); rise[j * w + i] = THREE.DataUtils.toHalfFloat((Z[b][a] * (1 - u) + Z[b][a + 1] * u) * (1 - v) + (Z[b + 1][a] * (1 - u) + Z[b + 1][a + 1] * u) * v); } }
     const V = a => ({ value: new THREE.Vector3(...a) }), T = view.touch, s = this.set; this.rings = T ? [[0, 4.5, .17, 16, 3], [4.5, 13, .36, 18, 2], [13, 34, .85, 16, 1]] : [[0, 7, .115, 18, 4], [7, 21, .25, 26, 2], [21, 62, .60, 24, 1]];
-    const U_ = this.uniforms = {}; Object.assign(U_, { tMask: { value: tex(px, THREE.RGBAFormat, THREE.UnsignedByteType) }, tRise: { value: tex(rise, THREE.RedFormat, THREE.HalfFloatType) }, uMask: { value: new THREE.Vector4(x0, y0, 1 / (w * step), 1 / (h * step)) }, uGreen: V(s.green), uStraw: V(s.straw), uSedge: V(s.sedge), uGrowth: V(s.growth), uSea: { value: s.sea ?? -1e4 }, uPebble: { value: new THREE.Vector4(...s.pebble) }, uReach: { value: this.rings[2][1] }, uGust: { value: s.gust }, uEye: { value: new THREE.Vector3() }, uPix: { value: .001 }, uTime: { value: 7 } });
+    const U_ = this.uniforms = {}; Object.assign(U_, { tMask: { value: tex(px, THREE.RGBAFormat, THREE.UnsignedByteType) }, tRise: { value: tex(rise, THREE.RedFormat, THREE.HalfFloatType) }, uMask: { value: new THREE.Vector4(x0, y0, 1 / (w * step), 1 / (h * step)) }, uGreen: V(s.green), uStraw: V(s.straw), uSedge: V(s.sedge), uGrowth: V(s.growth), uSea: { value: s.sea ?? -1e4 }, uPebble: { value: new THREE.Vector4(...s.pebble) }, uSoil: { value: new THREE.Vector4(...s.soil) }, uReach: { value: this.rings[2][1] }, uGust: { value: s.gust }, uEye: { value: new THREE.Vector3() }, uPix: { value: .001 }, uTime: { value: 7 } });
     Object.assign(U_, crown(group.userData.parts)); this.group = group; this.live = new THREE.Scene(); this.rest = new THREE.Group(); this.rest.matrixAutoUpdate = false; this.beds = [];
   }
   // Called once the shared parts of the picture are known: makes the blades, and takes the water out of the still picture.

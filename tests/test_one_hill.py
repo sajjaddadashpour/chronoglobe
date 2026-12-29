@@ -1,0 +1,38 @@
+"""One Hill is not on the site yet, so tests/test_places.py does not see it. This holds it to the same rules. Run:
+python3 -m unittest -v tests/test_one_hill.py"""
+import os
+import sys
+import unittest
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import test_places as rules  # noqa: E402
+
+SLUG = 'one-hill'
+SAME = {'PlaceFiles': ['test_every_place_file_keeps_the_rules'],
+        'Models': ['test_models_were_built_from_these_files', 'test_every_corner_has_a_place', 'test_one_phase_opens_light', 'test_lines_on_the_ground', 'test_voices',
+                   'test_the_spoken_guide_says_what_the_page_shows', 'test_every_shape_names_its_element', 'test_the_guided_path_can_be_walked']}
+
+
+class OneHill(unittest.TestCase):
+    def test_the_rules_of_every_place(self):
+        with mock.patch.object(rules.places3d, 'SLUGS', [SLUG]):
+            for case, names in SAME.items():
+                for name in names:
+                    with self.subTest(name):
+                        getattr(getattr(rules, case)(name), name)()
+
+    def test_it_stays_off_the_site_until_it_is_ready(self):
+        """Never one age alone: it goes on the map when the ages of all three faiths are in it and have been read by them."""
+        self.assertNotIn(SLUG, rules.places3d.SLUGS)
+        self.assertIsNone(rules.places3d.route(f'/place/{SLUG}/3d/'))
+
+    def test_every_stop_is_spoken_of_with_the_piece_in_place(self):
+        p = rules.load(SLUG)
+        for phase, stops in p['path'].items():
+            for s in stops:
+                self.assertTrue(s['know'] and s['shows'], (phase, s['title']))
+
+
+if __name__ == '__main__':
+    unittest.main()

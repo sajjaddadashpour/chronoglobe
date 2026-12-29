@@ -59,6 +59,7 @@ cemeteries s ˈ ɛ m ə t ˌ ɛ ɹ i z
 centimetres s ˈ ɛ n t ə m ˌ i ɾ ə ɹ z
 centuries s ˈ ɛ n ʧ ə ɹ i z
 chariots ʧ ˈ ɛ ɹ i ə t s
+cheesemongers ʧ ˈ i z m ˌ ʌ ŋ ɡ ə ɹ z
 chitragupta ʧ ˌ ɪ t ɹ ə ɡ ˈ ʊ p t ə
 cilicians s ə l ˈ ɪ ʃ ə n z
 cities s ˈ ɪ ɾ i z
@@ -122,12 +123,15 @@ funerals f j ˈ u n ə ɹ ə l z
 galleries ɡ ˈ æ l ə ɹ i z
 gandarians ɡ æ n d ˈ ɛ ɹ i ə n z
 generals ʤ ˈ ɛ n ə ɹ ᵊ l z
+gihon ɡ ˈ i h ˌ O n
 glaize ɡ l ˈ ɛ z
 goldsmiths ɡ ˈ O l d s m ɪ θ s
 governors ɡ ˈ ʌ v ᵊ n ə ɹ z
 gudrid ɡ ˈ u d ɹ ɪ d
 hadasht h ə d ˈ ɑ ʃ t
 hannibal's h ˈ æ n ᵻ b ə l z
+haram h ˈ ɑ ɹ ə m
+hardens h ˈ ɑ ɹ d ᵊ n z
 hasdrubal h ˈ æ z d ɹ u b ə l
 heavens h ˈ ɛ v ə n z
 helge h ˈ ɛ l ɡ ə
@@ -146,6 +150,7 @@ josephus ʤ O s ˈ i f ə s
 karl k ˈ ɑ ɹ l
 karlsefni k ˈ ɑ ɹ l s ˌ ɛ v n i
 keepsakes k ˈ i p s ˌ A k s
+kidron k ˈ ɪ d ɹ ə n
 kilometres k ə l ˈ ɑ m ə ɾ ə ɹ z
 king's k ˈ ɪ ŋ z
 krefter k ɹ ˈ ɛ f t ə ɹ
@@ -172,15 +177,20 @@ masons m ˈ A s ᵊ n z
 materials m ə t ˈ ɪ ɹ i ə l z
 mau m ˈ W
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
+meleke m ə l ˈ ɛ k ə
 mended m ˈ ɛ n d ᵻ d
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
 minutes m ˈ ɪ n ə t s
 monuments m ˈ ɑ n j ə m ə n t s
+moriah m ə ɹ ˈ I ə
 morimoto m ˌ ɔ ɹ i m ˈ O t O
+motza m ˈ O t s ə
 mountains m ˈ W n t ə n z
+muhammad's m O h ˈ ɑ m ə d z
 mulberries m ˈ ʌ l b ˌ ɛ ɹ i z
 mummies m ˈ ʌ m i z
 murals m j ˈ ʊ ɹ ᵊ l z
+muslims m ˈ ʊ z l ə m z
 nabataeans n ˌ æ b ə t ˈ i ə n z
 nakht n ˈ ɑ k t
 nakht's n ˈ ɑ k t s
@@ -256,6 +266,7 @@ seals s ˈ i l z
 season's s ˈ i z ᵊ n z
 settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
 shapur ʃ ɑ p ˈ ʊ ɹ
+sharif ʃ ə ɹ ˈ i f
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 shouted ʃ ˈ W T ᵻ d
 skeletons s k ˈ ɛ l ə t ᵊ n z
@@ -265,6 +276,7 @@ sogdians s ˈ ɑ ɡ d i ə n z
 solstices s ˈ O l s t ə s ᵻ z
 specialists s p ˈ ɛ ʃ ᵊ l ɪ s t s
 stallions s t ˈ æ l j ə n z
+stonecutters s t ˈ O n k ˌ ʌ ɾ ə ɹ z
 storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
 suryavarman s ˌ ʊ ɹ j ə v ˈ ɑ ɹ m ə n
@@ -300,6 +312,7 @@ volumes v ˈ ɑ l j u m z
 waited w ˈ A ɾ ᵻ d
 wallace w ˈ ɔ l ə s
 wanted w ˈ ɑ n t ᵻ d
+warren's w ˈ ɔ ɹ ə n z
 warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
 washed w ˈ ɑ ʃ t
 workmen's w ˈ ɜ ɹ k m ə n z

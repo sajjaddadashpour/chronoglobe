@@ -154,6 +154,7 @@ stays exactly as it was.
 
 | Setting | What it does | Default |
 |---|---|---|
+| `soil` | tint of bare earth (red, green, blue), and how plain the prints of shoes in it are; `0` for a land without people | `[1, 1, 1, 1]` |
 | `growth` | height in metres of low turf, tall grass and sedge | `[.11, .40, .34]` |
 | `green`, `straw`, `sedge` | colours of fresh, dry and bog growth. Change these first for another climate | late summer in the north |
 | `gust` | strength of the wind | `1` |
@@ -476,3 +477,18 @@ slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on
 - `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
   lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
 - On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
+
+## One Hill (Jerusalem), the first age: the bare hill, about 7000 BCE
+
+Not on the site: the place is missing from `index.json` on purpose, and `tests/test_one_hill.py` keeps it so. The plan is to show the hill in every age, with the peace and the losses of each, and to
+publish no faith's age alone. Readers from the three faiths and an archaeologist look at it first.
+
+- The ground is the bare rock of Warren's plates of 1884, traced from the scans (`contours.json`, in plan metres) and laid out by `terrain.py`, with the Copernicus height model beyond his lines. It fits
+  his lines within 0.03 m at half of their points and 0.7 m at 99 of 100. Zero is the top of the rock, 743.7 m above the sea; the y axis runs 8.5 degrees west of true north, as the later platform does.
+- What the rock map cannot know: stone that people had cut away before 1867, and the rock between two shafts. The soil, the low steps of the slopes (up to half a metre), the cave mouth and the brook are ours.
+- Debated, and said so: how wooded the hills were, whether the first town began on the ridge or near the top, the age of the cave under the rock (left out).
+- Nobody is shown on the hill, because no house of this age has been found on it. The town of Motza, 5 km west, is only a thin smoke.
+- Order: `terrain.py`, `surfaces.py` (4 minutes), `sculptures.py`, `blanks.py` (empty files for people and carvings, which the viewer asks for), then `build.mjs`, `bake.py`, `fine.py`, `phones.py`,
+  `narrate.py` and `check.mjs` as for any place.
+- New for every place: `soil` under `view.nature` (see the table), `nav.brooks` in the walking map (`[x, y, z, 0, height]`: running water that is heard but not drawn as a jet), and clear water keeps its bed
+  while the picture still glides after the opening flight. Before, a brook with clear water was black for the first seconds.

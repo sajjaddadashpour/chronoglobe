@@ -1,0 +1,1013 @@
+{
+ "_doc": "One Hill: the hill of Jerusalem, age by age. Shared place file: see docs/places.md. So far it holds only the first age. It is not in index.json, so the site does not show it. Metres; x to plan east, y to plan north, z up from the top of the rock.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "one-hill",
+ "name": "One Hill",
+ "site": "Jerusalem",
+ "summary": "The hill of Jerusalem about 7000 BCE, before anyone built on it. Walk from the Mount of Olives through the buried Kidron valley to the spring, and up to the bare rock at the top.",
+ "reviewed": "2026-12-29",
+ "frame": {
+  "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
+  "origin": {
+   "lat": 31.77804,
+   "lng": 35.23536
+  },
+  "plan_north_west_of_true_north_deg": 8.5,
+  "placement": {
+   "label": "unchecked",
+   "why": "Warren’s plans were laid on the sanctuary walls of today by computer. The fit is good to a few metres.",
+   "sources": [
+    "warren",
+    "copernicus"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "hill",
+   "name": "The bare hill",
+   "from": null,
+   "to": null,
+   "year": -7000,
+   "date": "about 7000 BCE, a morning in early March",
+   "text": "Jerusalem, about nine thousand years ago, before there was a city. A limestone hill, two valleys and a spring. Nobody has built here yet.",
+   "start": {
+    "at": [
+     412,
+     -146
+    ],
+    "look": [
+     0,
+     0,
+     0
+    ],
+    "above": {
+     "from": [
+      790,
+      -430,
+      150
+     ],
+     "look": [
+      40,
+      -110,
+      -30
+     ],
+     "r": 420,
+     "secs": 16
+    }
+   },
+   "sources": [
+    "warren",
+    "motza"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "The land",
+  "water": "The water",
+  "growth": "Trees and flowers",
+  "life": "Life"
+ },
+ "elements": [
+  {
+   "id": "hill",
+   "building": "land",
+   "name": "The hill and its valleys",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The bare shape of the hill under today’s city: a long ridge that falls from north to south, with the Kidron valley on its east side. On the lines of Charles Warren’s map, today’s ground beside this hill lies about 8 metres higher, and in places more than 20.",
+   "assumed": [
+    "Warren’s lines run from shaft to shaft. Between the shafts they are his estimate.",
+    "People had already cut and quarried this rock for thousands of years when he measured it. We could not put that stone back.",
+    "The soil. We laid a thin cover over the rock.",
+    "The low steps in the slopes, up to half a metre high.",
+    "Beyond his map we use the ground of today."
+   ],
+   "sources": [
+    {
+     "id": "warren",
+     "says": "Level lines of the rock, ten feet apart."
+    },
+    {
+     "id": "recovery",
+     "says": "Rubbish 10 to 50 feet deep covers the eastern slope. The true bed of the Kidron lies more than 38 feet below the present one."
+    },
+    {
+     "id": "swp",
+     "says": "The rock does not slope evenly, but goes down in gentle slopes and scarps."
+    },
+    {
+     "id": "copernicus",
+     "says": "The land beyond, to the horizon."
+    }
+   ],
+   "phases": {
+    "hill": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "summit",
+   "building": "land",
+   "name": "The rock at the top",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The highest rock of the hill, about 18 metres long and 13 metres wide. It is still there, under the Dome of the Rock.",
+   "assumed": [
+    "Its shape before people cut it. The cuts, steps and holes of today are left out.",
+    "Its small cracks and hollows."
+   ],
+   "sources": [
+    {
+     "id": "swp",
+     "says": "The rock rises 5 feet above the floor of the Dome of the Rock. Its crest is 2,440 feet above the sea."
+    },
+    {
+     "id": "bismika",
+     "says": "17.7 metres from north to south, 13.5 metres from east to west."
+    },
+    {
+     "id": "stone",
+     "says": "Limestone of about 90 million years ago, with cuts made by people."
+    }
+   ],
+   "phases": {
+    "hill": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "rocks",
+   "building": "land",
+   "name": "Ledges and boulders",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Limestone that stands out of the thin soil, as it does on wild slopes near Jerusalem today.",
+   "assumed": [
+    "Every single rock and its place."
+   ],
+   "sources": [
+    {
+     "id": "meleke",
+     "says": "The local building stone is a limestone of about 90 million years ago."
+    },
+    {
+     "id": "swp",
+     "says": "The natural rock lies in gentle slopes and scarps."
+    }
+   ],
+   "phases": {
+    "hill": "standing"
+   },
+   "why": "Beds of this limestone are certain. Which ones stood bare is not known."
+  },
+  {
+   "id": "spring",
+   "building": "water",
+   "name": "The spring",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A spring that comes out of a cave at the foot of the slope, later called Gihon. Water gathers inside the rock and runs out through cracks. In later times it came in pulses, several times a day in winter.",
+   "assumed": [
+    "The look of the cave mouth. Walls, tunnels and pools have changed all of it.",
+    "The brook and its course down the valley, and the sound of it, which a computer makes while you listen.",
+    "Its exact height. Warren measured the water about 5 metres lower than we show it."
+   ],
+   "sources": [
+    {
+     "id": "gihon",
+     "says": "A karst spring, the only one of any size near the old city, fed by rain on the hills and once pulsing."
+    },
+    {
+     "id": "showcaves",
+     "says": "A pulsing spring in a cave."
+    },
+    {
+     "id": "warren",
+     "says": "The place and the level of the Virgin’s Fountain, its later name."
+    }
+   ],
+   "phases": {
+    "hill": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "woods",
+   "building": "growth",
+   "name": "Oaks and terebinths",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "Open woodland of evergreen oak and terebinth. How thick the woods were around Jerusalem at this time is debated.",
+   "assumed": [
+    "Every tree and its place."
+   ],
+   "sources": [
+    {
+     "id": "motza",
+     "says": "Oak was one of the two main woods burned at Motza, 5 kilometres away."
+    },
+    {
+     "id": "kinneret",
+     "says": "Few Mediterranean trees in the pollen of these centuries."
+    },
+    {
+     "id": "flora",
+     "says": "Which oaks and terebinths grow in the hills of Judea."
+    }
+   ],
+   "phases": {
+    "hill": "standing"
+   },
+   "readings": [
+    {
+     "text": "Rain was plentiful and the hills were well wooded, more than today.",
+     "sources": [
+      "motza"
+     ]
+    },
+    {
+     "text": "Trees were few, and the dry grassland reached far into the country.",
+     "sources": [
+      "kinneret"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "almonds",
+   "building": "growth",
+   "name": "Wild almonds",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Almond trees in blossom. Wild almond is most of the burned wood and seeds from Motza in this age.",
+   "assumed": [
+    "Every tree and its place.",
+    "The day of the blossom. Almonds bloom here from late winter."
+   ],
+   "sources": [
+    {
+     "id": "motza",
+     "says": "About four fifths of the plant remains of this age are wild almond."
+    },
+    {
+     "id": "flora",
+     "says": "Almond grows wild in the hills of Judea."
+    }
+   ],
+   "phases": {
+    "hill": "standing"
+   },
+   "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
+  },
+  {
+   "id": "scrub",
+   "building": "growth",
+   "name": "Low scrub",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Mastic, young oak and thorny cushions.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "flora",
+     "says": "The scrub of these hills today."
+    }
+   ],
+   "phases": {
+    "hill": "standing"
+   },
+   "why": "It follows the plants of today."
+  },
+  {
+   "id": "flowers",
+   "building": "growth",
+   "name": "Spring flowers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Crown anemones, daisies, flax, mustard and wild cyclamen.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "flora",
+     "says": "The spring flowers of these hills today."
+    },
+    {
+     "id": "anemone",
+     "says": "Red anemones flower mainly in March and April."
+    }
+   ],
+   "phases": {
+    "hill": "standing"
+   },
+   "why": "It follows the plants of today."
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Gazelles, deer and partridges",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Mountain gazelles, fallow deer and chukar partridges.",
+   "assumed": [
+    "How many, and where."
+   ],
+   "sources": [
+    {
+     "id": "livescience",
+     "says": "The people of Motza hunted gazelle and deer."
+    },
+    {
+     "id": "motza",
+     "says": "The land around the town in this age."
+    }
+   ],
+   "phases": {
+    "hill": "standing"
+   },
+   "why": "Their bones lie at Motza. On this hill they are ours."
+  },
+  {
+   "id": "motza-town",
+   "building": "life",
+   "name": "A town in the west, and its smoke",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Behind the western hills lay a town, at a place now called Motza, about 5 kilometres away. You see only a thin column of smoke over it.",
+   "assumed": [
+    "The smoke, and that it could be seen from here.",
+    "The town itself is only hinted at. It lies out of sight."
+   ],
+   "sources": [
+    {
+     "id": "livescience",
+     "says": "A town of perhaps 2,000 to 3,000 people, about 9,000 years ago."
+    }
+   ],
+   "phases": {
+    "hill": "standing"
+   },
+   "why": "The town is well attested. The smoke of this morning is ours."
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "The cave under the rock",
+   "why": "Its age is debated. It is partly natural and partly cut by people.",
+   "sources": [
+    "stone"
+   ]
+  },
+  {
+   "name": "The people of Motza",
+   "why": "Their town lay about 5 kilometres to the west. No house of this age has been found on this hill.",
+   "sources": [
+    "livescience"
+   ]
+  },
+  {
+   "name": "Earlier people",
+   "why": "Stone tools far older than this were found in and near Jerusalem. They are not part of this morning.",
+   "sources": [
+    "arrowhead"
+   ]
+  }
+ ],
+ "marks": [],
+ "guessed": [
+  "rocks",
+  "woods",
+  "almonds",
+  "scrub",
+  "flowers",
+  "animals",
+  "motza-town"
+ ],
+ "finds": [],
+ "music": [],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
+  "respell": {
+   "38 and a half": "thirty eight and a half",
+   "240": "two hundred and forty",
+   "first century CE": "first century C E"
+  }
+ },
+ "voices": [],
+ "calls": [
+  0.45,
+  2.2,
+  14
+ ],
+ "beasts": {
+  "hill": [
+   [
+    "gazelle-buck",
+    -26,
+    19,
+    2.2,
+    1
+   ],
+   [
+    "gazelle",
+    -29,
+    13,
+    0.6,
+    1
+   ],
+   [
+    "gazelle-graze",
+    -24.5,
+    23,
+    3.6,
+    1
+   ],
+   [
+    "gazelle-lie",
+    -32,
+    20,
+    1.2,
+    1
+   ],
+   [
+    "gazelle-graze",
+    -30,
+    26,
+    5.1,
+    0.95
+   ],
+   [
+    "deer",
+    68,
+    -533,
+    2.2,
+    1
+   ],
+   [
+    "deer-graze",
+    71,
+    -529,
+    3.4,
+    1
+   ],
+   [
+    "deer-buck",
+    76,
+    -538,
+    2.7,
+    1
+   ],
+   [
+    "gazelle-graze",
+    240,
+    -300,
+    1.0,
+    1
+   ],
+   [
+    "gazelle",
+    236,
+    -307,
+    2.0,
+    1
+   ],
+   [
+    "chukar",
+    398,
+    -156,
+    2.4,
+    1
+   ],
+   [
+    "chukar",
+    397.2,
+    -155,
+    1.1,
+    1
+   ],
+   [
+    "chukar",
+    30,
+    -215,
+    4.0,
+    1
+   ],
+   [
+    "chukar",
+    31,
+    -214.2,
+    2.8,
+    1
+   ]
+  ]
+ },
+ "path": {
+  "hill": [
+   {
+    "title": "A hill with no name",
+    "at": [
+     404,
+     -150
+    ],
+    "look": [
+     0,
+     0,
+     0
+    ],
+    "via": [],
+    "elements": [
+     "hill",
+     "almonds",
+     "woods"
+    ],
+    "text": "This is Jerusalem, about nine thousand years ago, on a morning in early spring. The city does not exist. No wall, no road, no roof. In front of you a valley falls away, and across it rises a hill of limestone. Later it will be called Mount Moriah, the Temple Mount, and al-Haram al-Sharif, the Noble Sanctuary. Temples, churches and mosques will rise in this city, and people will pray here, live here in peace, and kill and die for this hill, age after age. We begin before all of that. We begin with the hill itself.",
+    "know": "The old city of today is on the other side of this valley. You stand on the lower slope of the Mount of Olives.",
+    "shows": [
+     {
+      "on": "In front of you a valley",
+      "look": [
+       210,
+       -120,
+       -60
+      ]
+     },
+     {
+      "on": "Later it will be called",
+      "look": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The valley you cannot see today",
+    "at": [
+     300,
+     -215
+    ],
+    "look": [
+     272,
+     -262,
+     -54
+    ],
+    "via": [
+     [
+      372,
+      -172
+     ],
+     [
+      336,
+      -196
+     ]
+    ],
+    "elements": [
+     "hill",
+     "rocks"
+    ],
+    "text": "This is the Kidron valley, the eastern edge of the hill. You could not stand here today. This floor is buried. In eighteen sixty-eight Charles Warren, a British officer, sank a shaft not far from here, and found the true bed of the valley more than eleven metres under the ground. Above it lay loose stone chips that ran like water and crushed his wooden frames. That is what a city leaves behind: broken walls, broken pots, and thousands of years of living, pushed down the slope. This morning it is only grass, flowers and stone.",
+    "know": "The depth is Warren’s: 38 and a half feet, 240 feet east of the corner of the great wall. His map of the rock is the ground you walk on.",
+    "shows": [
+     {
+      "on": "You could not stand here",
+      "look": [
+       262,
+       -293,
+       -60
+      ]
+     },
+     {
+      "on": "That is what a city",
+      "look": [
+       150,
+       -200,
+       -20
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The water",
+    "at": [
+     56,
+     -524.5
+    ],
+    "look": [
+     44,
+     -519.6,
+     -100.4
+    ],
+    "via": [
+     [
+      255,
+      -300
+     ],
+     [
+      228,
+      -345
+     ],
+     [
+      160,
+      -415
+     ],
+     [
+      104,
+      -478
+     ],
+     [
+      72,
+      -508
+     ]
+    ],
+    "elements": [
+     "spring",
+     "hill"
+    ],
+    "text": "Listen. This water is the reason there will be a city. Rain falls on the hills, sinks into cracks in the limestone, and comes out here, at the foot of the slope, in summer as well as in winter. People will call it Gihon, from a word for bursting out, because for many centuries it came in pulses, now strong, now still. People will cut tunnels to it through the rock. Prisoners and pilgrims, soldiers and children will drink from it. This morning it belongs to the deer.",
+    "know": "The spring still runs. The cave mouth you see is our idea of it before anyone built here. It no longer pulses.",
+    "shows": [
+     {
+      "on": "Listen",
+      "look": [
+       45,
+       -520,
+       -100.2
+      ]
+     },
+     {
+      "on": "This morning it belongs",
+      "look": [
+       66,
+       -531,
+       -102
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A sea turned to stone",
+    "at": [
+     31.4,
+     -466.8
+    ],
+    "look": [
+     27.6,
+     -462.9,
+     -71.0
+    ],
+    "via": [
+     [
+      62,
+      -500
+     ],
+     [
+      48,
+      -489
+     ],
+     [
+      39,
+      -477
+     ]
+    ],
+    "elements": [
+     "rocks",
+     "hill"
+    ],
+    "text": "Look at this ledge of stone. About ninety million years ago this was the floor of a warm sea. Mud and shells sank, layer on layer, and became limestone. One of these layers is called meleke, the royal stone. It is soft in the quarry, and hardens in the open air. From stone like this people will build the palaces, the great walls, the churches and the mosques. When a city is destroyed here, the next one picks up the same stones and builds again.",
+    "know": "Meleke is a word used by Arabic-speaking stonecutters. Whether this very ledge is meleke we cannot say.",
+    "shows": [
+     {
+      "on": "One of these layers",
+      "look": [
+       26.2,
+       -463.6,
+       -70.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The ridge between the valleys",
+    "at": [
+     2,
+     -352
+    ],
+    "look": [
+     -20,
+     -470,
+     -50
+    ],
+    "via": [
+     [
+      23,
+      -476
+     ],
+     [
+      14,
+      -466
+     ],
+     [
+      9,
+      -440
+     ],
+     [
+      5,
+      -400
+     ]
+    ],
+    "elements": [
+     "hill",
+     "woods",
+     "scrub"
+    ],
+    "text": "Now you stand on the back of the hill. The Kidron lies on one side. On the other is a second valley, which the ancient writer Josephus calls the Valley of the Cheesemongers. Streets cover it today, and most people cross it without knowing. The two meet below you, in the south, so this ridge has steep sides and water at its foot. Only the north is open. That is why many archaeologists look here for the first town, some five thousand years ago or more. Others think that it began higher up, near the top of the hill. That ground cannot be dug, so the question stays open.",
+    "know": "Josephus wrote in the first century CE. He says that the valleys outside the city could not be crossed because of their cliffs.",
+    "shows": [
+     {
+      "on": "The Kidron lies on one side",
+      "look": [
+       120,
+       -400,
+       -75
+      ]
+     },
+     {
+      "on": "On the other is",
+      "look": [
+       -110,
+       -360,
+       -40
+      ]
+     },
+     {
+      "on": "Others think that it began",
+      "look": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The rock",
+    "at": [
+     8.6,
+     -12.4
+    ],
+    "look": [
+     0,
+     0,
+     -0.7
+    ],
+    "via": [
+     [
+      6,
+      -300
+     ],
+     [
+      22,
+      -226
+     ],
+     [
+      24,
+      -150
+     ],
+     [
+      28,
+      -70
+     ],
+     [
+      20,
+      -28
+     ]
+    ],
+    "elements": [
+     "summit",
+     "almonds",
+     "flowers"
+    ],
+    "text": "This is the top of the hill. A bare rock, about eighteen metres long and thirteen metres wide, and not much higher than a person’s waist. It is still here. Today it lies under a golden dome. In Jewish tradition it is the Foundation Stone, where the making of the world began, and the place of the Temple. For Muslims it is the rock of the Prophet Muhammad’s ascent to heaven, on the Night Journey. For Christians this is the hill of the Temple where Jesus taught. We will hear each of them in their own words, when we come to their time. This morning there are no words yet. There is a rock, and the sun on it.",
+    "know": "Its shape before people cut it is our reconstruction. A cave lies under the rock today. Its age is debated, so we leave it out.",
+    "shows": [
+     {
+      "on": "A bare rock, about",
+      "look": [
+       -1,
+       -1,
+       -0.6
+      ]
+     },
+     {
+      "on": "There is a rock",
+      "look": [
+       0,
+       0,
+       -0.5
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A quiet morning",
+    "at": [
+     -13.5,
+     12.5
+    ],
+    "look": [
+     -60,
+     28,
+     -4
+    ],
+    "via": [
+     [
+      11.5,
+      -2
+     ],
+     [
+      10,
+      11
+     ],
+     [
+      0,
+      15
+     ]
+    ],
+    "elements": [
+     "motza-town",
+     "hill",
+     "animals"
+    ],
+    "text": "Look west, to the thin smoke behind the hills. There is a town there, at a place now called Motza, an hour or two on foot. Perhaps three thousand people live in it. They grow grain, keep goats, bury their dead with care, and hunt gazelles in hills like these. Some of them may well have climbed up here. A flint arrowhead lay on the next hill, Mount Zion, for at least seven thousand years. But no wall has been found on this hill from that time, and no grave. As far as the ground can tell us, nobody owns it, nobody guards it, and nobody has died for it. Remember this morning. Every later age had mornings like it too.",
+    "know": "The smoke is our picture. The arrowhead was found in soil that had been moved, so nobody can say where it was dropped.",
+    "shows": [
+     {
+      "on": "Look west, to the thin smoke",
+      "look": [
+       -400,
+       24,
+       22
+      ]
+     },
+     {
+      "on": "Remember this morning",
+      "look": [
+       -60,
+       30,
+       -2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "warren",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "C. Warren and C. R. Conder, Plans, elevations, sections, &c., shewing the results of the excavations at Jerusalem, 1867-70, London 1884, plates II, III, VI and VII",
+   "url": "https://archive.org/details/planselevationss00warr",
+   "note": "The level lines of the bare rock, drawn from more than a hundred shafts, tunnels and cisterns. We traced them by computer."
+  },
+  {
+   "id": "recovery",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "C. W. Wilson and C. Warren, The Recovery of Jerusalem, London 1871",
+   "url": "https://archive.org/details/recoveryofjerusa00wilsuoft",
+   "note": "Warren’s own account of his shafts. We read the text of another scan of the same book."
+  },
+  {
+   "id": "swp",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "C. Warren and C. R. Conder, The Survey of Western Palestine: Jerusalem, London 1884",
+   "url": "https://archive.org/details/surveyofwesternp00warruoft"
+  },
+  {
+   "id": "copernicus",
+   "tier": "measured data",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, tile N31 E035, European Space Agency, 2021",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "note": "Heights of today every 30 metres. Used where Warren drew no lines, and out to the horizon. Contains modified Copernicus data."
+  },
+  {
+   "id": "motza",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "The palaeoenvironment and the environmental impact of the Pre-Pottery Neolithic B settlement at Motza",
+   "url": "https://cris.bgu.ac.il/en/publications/the-palaeoenvironment-and-the-environmental-impact-of-the-pre-pot/",
+   "note": "We read most of the full text in the authors’ copy."
+  },
+  {
+   "id": "kinneret",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "D. Langgut and others, pollen from the Sea of Galilee, Vegetation History and Archaeobotany, 2018",
+   "url": "https://doi.org/10.1007/s00334-017-0658-3"
+  },
+  {
+   "id": "gihon",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "R. Amiel, T. Grodek and A. Frumkin, Characterization of the hydrogeology of the sacred Gihon Spring, Jerusalem, Hydrogeology Journal 18, 2010",
+   "url": "https://doi.org/10.1007/s10040-010-0600-6",
+   "note": "We read the abstract only."
+  },
+  {
+   "id": "showcaves",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Gihon Spring, showcaves.com",
+   "url": "https://www.showcaves.com/english/il/springs/Gihon.html"
+  },
+  {
+   "id": "livescience",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Huge Neolithic town found near Jerusalem, LiveScience, 2019",
+   "url": "https://www.livescience.com/65959-neolithic-settlement-jerusalem.html"
+  },
+  {
+   "id": "flora",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Flora of Israel and adjacent areas, Hebrew University herbarium",
+   "url": "https://flora.org.il/en/"
+  },
+  {
+   "id": "anemone",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "The new anemone map of Israel, Tel Aviv University",
+   "url": "https://en-lifesci.tau.ac.il/news/anemone_map"
+  },
+  {
+   "id": "arrowhead",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Uncovered: the oldest artefact found in Jerusalem, The Jewish Independent, August 2022",
+   "url": "https://thejewishindependent.com.au/uncovered-oldest-artefact-ever-found-in-jerusalem"
+  },
+  {
+   "id": "josephus",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Josephus, The Jewish War 5.4.1, translated by W. Whiston",
+   "url": "https://www.gutenberg.org/ebooks/2850"
+  },
+  {
+   "id": "meleke",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Meleke, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Meleke"
+  },
+  {
+   "id": "stone",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Foundation Stone, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Foundation_Stone"
+  },
+  {
+   "id": "bismika",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "The Dome of the Rock (Qubbat as-Sakhra), Bismika Allahuma",
+   "url": "https://bismikaallahuma.org/history/jerusalem/the-dome-of-the-rock/"
+  },
+  {
+   "id": "cityofdavid",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "City of David (archaeological site), Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/City_of_David_(archaeological_site)"
+  },
+  {
+   "id": "bas",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ancient Jerusalem: not where we thought?, Bible History Daily, 2023",
+   "url": "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/ancient-jerusalem-not-where-we-thought/",
+   "note": "Reports N. Na’aman’s article of 2023 in the journal Tel Aviv, which we have not read."
+  }
+ ]
+}
