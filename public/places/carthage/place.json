@@ -1351,6 +1351,32 @@
    "why": "Nobody recorded a market in Carthage."
   },
   {
+   "id": "voice-hammers",
+   "building": "sound",
+   "name": "Hammers in the sheds",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Mallets on wood, heard near the new ships of 147 BCE.",
+   "assumed": [
+    "The whole sound. A computer made it; nothing was recorded.",
+    "How many men worked at once."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "Section 121: prisoners told Scipio that hammering was heard in the harbour day and night."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "why": "Appian tells of the noise, not how it sounded."
+  },
+  {
    "id": "music",
    "building": "sound",
    "name": "Music",
@@ -2157,6 +2183,30 @@
     "complete",
     "city"
    ]
+  },
+  {
+   "file": "voice-hammers.mp3",
+   "element": "voice-hammers",
+   "at": [
+    [
+     166,
+     -60
+    ],
+    [
+     150,
+     -88
+    ],
+    [
+     172,
+     -24
+    ]
+   ],
+   "reach": 60,
+   "volume": 0.16,
+   "pause": 5,
+   "phases": [
+    "siege"
+   ]
   }
  ],
  "path": {
@@ -2258,9 +2308,9 @@
      -145.2
     ],
     "look": [
-     57.6,
-     -138.6,
-     1.6
+     58,
+     -139.8,
+     1.3
     ],
     "via": [
      [
@@ -2423,13 +2473,13 @@
    {
     "title": "The admiral’s view",
     "at": [
-     0,
-     -12
+     -2.6,
+     -16.6
     ],
     "look": [
-     0,
+     2,
      -120,
-     3
+     2
     ],
     "via": [
      [
@@ -2439,6 +2489,14 @@
      [
       1,
       43.5
+     ],
+     [
+      0,
+      18
+     ],
+     [
+      0,
+      -12
      ]
     ],
     "elements": [
@@ -2523,13 +2581,13 @@
    {
     "title": "A house on the slope",
     "at": [
-     -117.2,
-     766.6
+     -117.6,
+     766.2
     ],
     "look": [
-     -122,
-     771,
-     33.2
+     -121,
+     771.5,
+     33
     ],
     "via": [
      [
@@ -2614,8 +2672,8 @@
      -151.6
     ],
     "look": [
-     70,
-     -70,
+     -40,
+     -140,
      3
     ],
     "via": [],
@@ -2657,8 +2715,8 @@
      -60
     ],
     "look": [
-     158,
-     -50,
+     166,
+     -62,
      3
     ],
     "via": [
@@ -2747,12 +2805,12 @@
     "title": "The last day",
     "at": [
      4.2,
-     12
+     17
     ],
     "look": [
      -130,
      905,
-     56
+     30
     ],
     "via": [
      [
@@ -2855,9 +2913,9 @@
      24
     ],
     "look": [
-     30,
      20,
-     0
+     34,
+     -1
     ],
     "via": [
      [
@@ -3050,13 +3108,13 @@
    {
     "title": "A channel in the marsh",
     "at": [
-     -8,
-     -86
+     -14,
+     -80
     ],
     "look": [
-     -4,
-     -46,
-     1.6
+     -10,
+     -40,
+     -1
     ],
     "via": [],
     "elements": [
