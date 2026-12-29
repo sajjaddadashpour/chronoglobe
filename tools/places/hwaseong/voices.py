@@ -8,6 +8,7 @@ like the language and says nothing. Tense consonants are given as plain ones. Ho
 """
 import importlib.util
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _s = importlib.util.spec_from_file_location('said', os.path.join(HERE, '..', 'persepolis', 'voices.py'))
@@ -17,6 +18,16 @@ V.OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'hwaseong')
 V.OPEN = 'sa ra mi na mu ka nɯ ta ha si o ri ku ma tʃa i ju pa tʃi ko sɯ he no tʃo ki to nɛ ʌ mʌ kɯ'.split()
 V.SHUT = 'ram mul sal dʒaŋ san tʃip kil pap nim nun han sʌŋ mal toŋ jʌn'.split()
 say = V.say
+
+
+class Vowels:  # Persian has fewer vowels than Korean: the stress mark must find ours too
+    search = staticmethod(lambda _, text: re.search('[aiueoɑəɯʌɛ]', text))
+
+    def __getattr__(self, name):
+        return getattr(re, name)
+
+
+V.re = Vowels()
 
 if __name__ == '__main__':
     V.say = lambda voice, sounds, slow, *a: say('amir' if voice == 'ganji_adabi' else voice, sounds, slow, *a)  # two voices are enough

@@ -9,7 +9,7 @@ import { CROSS, LANE, MAIN, OUT, fields, farWall, market, palace, streets, today
 import { trees } from './trees.mjs';
 import { WORKS, flags, spout, things, works } from './work.mjs';
 import { life } from './life.mjs';
-import { NG, barbican, brickTower, eastTower, northGate, platforms } from './north.mjs';
+import { NG, barbican, brickTower, eastTower, gateStair, northGate, platforms } from './north.mjs';
 
 const paint = { surface: 'plaster', rough: .72, bump: .35 }, wood = { surface: 'cedar', rough: .82 };
 export const materials = {
@@ -37,7 +37,7 @@ const YARD = [[37, -40], [58, -46], [90, -50], [97, -72], [86, -98], [66, -106],
 export function build(S) {
   const p = S.phase, land = new Land(p), stage = p === 'building' ? 'building' : 'done'; S.nav.bars ||= []; S.lamps = []; S.fires = []; S.nav.falls = [];
   land.level(NG.x, NG.y, 23, 38, NG.rot, NG.z, 22); land.draw(S); const old = p !== 'after', ways = [[MAIN, old ? 3.6 : 3], [LANE, 1.5], [OUT, 2.4], [WALK, .9], [ROUND, .9]]; if (p === 'building') ways.push([[[71, -230], [71, -96]], 4], [[[66, -230], [60, -160], [55, -110], [53, -92]], 2]); soil(S, land, ways, p === 'building' ? [[YARD, .9]] : []);
-  { const arches = waterGate(S, { stage }); WORKS.arches = stage === 'done' ? null : arches; } if (S.has('water-pavilion')) waterPavilion(S); pavilion(S, { stage }); shields(S, land, { stage }); rocks(S, land); darkGate(S, land, { stage }); const { E, W } = ramparts(S, land, { stage }); northGate(S, land); barbican(S, land); platforms(S, land, W); if (S.has('ne-tower')) eastTower(S, land, E); if (S.has('nw-tower')) brickTower(S, land, W);
+  { const arches = waterGate(S, { stage }); WORKS.arches = stage === 'done' ? null : arches; } if (S.has('water-pavilion')) waterPavilion(S); pavilion(S, { stage }); shields(S, land, { stage }); rocks(S, land); darkGate(S, land, { stage }); const { E, W } = ramparts(S, land, { stage }); northGate(S, land); gateStair(S, land); barbican(S, land); platforms(S, land, W); if (S.has('ne-tower')) eastTower(S, land, E); if (S.has('nw-tower')) brickTower(S, land, W);
   farWall(S, land, { stage }); palace(S, land); if (S.has('town')) { town(S, land); streets(S, land); } if (S.has('market')) market(S, land); if (S.has('fields')) fields(S, land); if (S.has('today')) today(S, land); trees(S, land);
   if (S.has('works')) works(S, land); if (S.has('spout')) spout(S, land); if (S.has('things')) things(S, land); if (S.has('flags')) flags(S, land); life(S, land);
 }

@@ -476,3 +476,20 @@ slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on
 - `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
   lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
 - On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
+
+## Hwaseong: sources and what still needs checking
+
+The north-east corner of Hwaseong Fortress in Suwon, Korea, and its north gate: the building site on an October morning of 1794 (7 stops),
+the finished wall on a June evening of 1797 (10 stops), and today (3 stops). The rest of the wall, 5.7 km, is there to be seen from the air and from the wall.
+The first stops say where this is, who built it and why.
+
+- Main source: the building record of 1801 (*Hwaseong seongyeok uigwe*), volume of drawings, 43 scans on Wikimedia Commons (KOGL Type 1, free with credit). We read the measures and the machines on the scans ourselves; the translations are ours, and no specialist in classical Chinese has checked them. The pages of the gates were not among the scans: those measures come from the Gyeonggi cultural foundation's pages on the same record.
+- Line of the wall, gates, pond and streets: Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Heights: Copernicus DEM GLO-30, smoothed; single heights are ours.
+- Everything is modelled by us (`hanok.mjs` timber halls and roofs, `wall.mjs` the wall, `gates.mjs` and `north.mjs` the gates, `work.mjs` the machines and carts, `town.mjs` and `city.mjs` the houses, `trees.mjs` the pines and willows, `people.py` twelve people in Joseon dress, `life.mjs` who stands where, `paint.py` the painted beams and name boards). No photograph or scan is in the model.
+- Law: an older English text of Korea's Cultural Heritage Protection Act (WIPO Lex 497851, art. 34) asks permission for rubbings, photo prints and photography that may harm state heritage. We found no rule on a model of one's own. We could not reach the newer text. This is a reading, not legal advice, and it holds for a free site.
+- Guesses: all houses, shops and goods of the town, the fields' exact place, trees, where the building yard lay and what stood where in it, the measures of the hoist, the stair up to the north gate, colours of clothes, where people and animals stand, the carving and place of the dragon-head spout, the hand of the name boards (set in a free font, `signs.ttf`).
+- Simplified: in October 1794 the north gate is shown complete and its neighbours are not; the wall is shown in stages that we chose. The pond has today's outline with the small island of the record. The stones that were renewed after 1975 are not told apart.
+- Debated, and said so in the guide: whether Crown Prince Sado was ill or the victim of a plot.
+- King Jeongjo is not shown.
+- The murmur (`voices.py`) shuffles syllables of Korean words. No speaker of Korean has heard it, nor the Korean names in the guide. The music is ours.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.

@@ -119,12 +119,12 @@ export const WORKS = {
   wood: [[84, -64, 2.1, 'pinebark', 4, 6], [90, -70, 2.0, 'newwood', 5, 5.5], [80, -56, .5, 'newwood', 3, 4.5]], bench: [82.5, -72, .6], bricks: [[62, -51, .3, 8, 14], [64, -52.6, .25, 7, 10], [59.6, -52.4, .5, 5, 7]], tiles: [[70.6, -52.4, .8], [72.2, -54, .9]], lime: [55, -53.5], tents: [[70.5, -92, .3, 4.6, 3.2]], scaffold: [[40.6, -30, 1.45, 3, 3.6], [82, -36.5, -.62, 4, 3.6]],
 };
 
-// ---------- the dragon's head on the bank: water from the spring falls from its mouth into the pond ----------
+// ---------- the dragon's head on the bank: when the pond is full, its water leaves through this mouth and falls into the stream ----------
 export function spout(S, land) {
-  const [x, y, rot] = SPOUT, z = -.62, c = Math.cos(rot), s = Math.sin(rot); S.statue('spout', 'hide', 'dragon', { x, y, z, rot }, 40); const g = new Geo(); for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) g.add(block(.72, .5, .44, j * 5 + i), { x: -.55 - j * .02, y: (i - 2 + (j % 2) * .5) * .74, z: -1.75 + j * .43, rot: Math.PI / 2 }); S.mesh('spout', 'granite').add(g, { x, y, z: z + .0, rot });
-  S.mesh('spout', 'granitegrey').add(block(2.6, 1.0, .26, 5), { x: x - c * .75, y: y - s * .75, z: z - .06 + .6, rot: rot + Math.PI / 2 }); S.nav.falls.push([x + c * 1.0, y + s * 1.0, -1.55, rot, z + .10 + 1.55]); S.post(x - c * .3, y - s * .3, .9, -3, 1.5);
+  const [x, y, rot] = SPOUT, z = -1.75, c = Math.cos(rot), s = Math.sin(rot); S.statue('spout', 'hide', 'dragon', { x: x + c * .45, y: y + s * .45, z, rot }, 40); const g = new Geo(); for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) g.add(block(.72, .5, .44, j * 5 + i), { x: -.55 - j * .02, y: (i - 2 + (j % 2) * .5) * .74, z: -1.12 + j * .43, rot: Math.PI / 2 }); S.mesh('spout', 'granite').add(g, { x, y, z: z + .0, rot });
+  S.mesh('spout', 'granitegrey').add(block(2.6, 1.0, .26, 5), { x: x - c * .95, y: y - s * .95, z: z - .06 + .6, rot: rot + Math.PI / 2 }); S.nav.falls.push([x + c * 1.45, y + s * 1.45, UP, rot, z + .10 - UP]); S.post(x - c * .3, y - s * .3, .9, -4, -.3);
 }
-export const SPOUT = [54.2, 22.5, -.05];
+export const SPOUT = [33.4, 20.2, Math.PI];
 
 // ---------- things ----------
 const jar = (r, h) => new Geo().lathe([[.001, .02], [r * .52, 0], [r * .60, h * .05], [r * .93, h * .38], [r, h * .58], [r * .90, h * .80], [r * .66, h * .93], [r * .70, h * .97], [r * .74, h], [r * .62, h], [r * .60, h * .92], [r * .3, h * .8], [.001, h * .8]], 26);
