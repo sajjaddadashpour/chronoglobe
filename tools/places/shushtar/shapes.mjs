@@ -39,7 +39,7 @@ export function tunnel(S, el, { x, y, z, w, h, way, deep = 4, mat = 'cliff', lip
 }
 // Loose rock.
 const boulderOf = seed => () => { const g = new Geo(); g.sheet(14, 9, (u, v) => { const a = u * Math.PI * 2, b = (v - .5) * Math.PI, f = (t, p) => Math.sign(t) * Math.abs(t) ** p, x = f(Math.cos(a), .7) * f(Math.cos(b), .6), y = f(Math.sin(a), .7) * f(Math.cos(b), .6), z = f(Math.sin(b), .7), r = 1 + .22 * noise(x * 1.2 + seed, y * 1.2, z * 1.5) + .07 * noise(x * 4, y * 4, z * 4 + seed); return [x * r * .5, y * r * .5, z * r * .5]; }, true); return g; };
-export const boulder = (S, el, x, y, z, s, rnd, mat = 'cliff') => { const k = Math.floor(rnd() * 4); S.put(el, mat, 'boulder' + k, boulderOf(3 + k * 5), { x, y, z, rot: rnd() * 6.28, s: [s * (1 + .5 * rnd()), s, s * (.55 + .3 * rnd())] }, null); };
+export const boulder = (S, el, x, y, z, s, rnd, mat = 'loose') => { const k = Math.floor(rnd() * 4); S.put(el, mat, 'boulder' + k, boulderOf(3 + k * 5), { x, y, z, rot: rnd() * 6.28, s: [s * (1 + .5 * rnd()), s, s * (.55 + .3 * rnd())] }, null); };
 
 // ---------- masonry ----------
 // Outline of an arch over an opening w wide that springs at `spring` and is `rise` high there; point: how pointed (0 round).
