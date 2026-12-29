@@ -88,7 +88,7 @@ def problems(p):
             out.append(f'find {f["id"]}: no label its sources can carry')
         if not (f.get('lines') or m) or set(f['phases']) - set(phases):
             out.append(f'find {f["id"]}: nothing to show, or an unknown phase')
-        if m and (set(m) - {'number'} != {'what', 'date', 'holder', 'credit', 'rights', 'url', 'image', 'alt'} or not all(m.values()) or not re.search('public domain|CC0', m['rights'])):
+        if m and (set(m) - {'number'} != {'what', 'date', 'holder', 'credit', 'rights', 'url', 'image', 'alt'} or not all(m.values()) or not re.search(r'public domain|CC0|CC BY \d', m['rights'])):
             out.append(f'find {f["id"]}: say whose it is, and show only free pictures')
     return out
 

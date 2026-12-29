@@ -134,7 +134,7 @@ BASE, WOMAN, LOCKS, SKIN, FIST, face, plain = L.BASE, L.WOMAN, L.LOCKS, L.SKIN, 
 MAN = dict(BASE, sex='male', wraps=False)
 SHORT = dict(LOCKS, long=.022, curl=.1, nape=-.07)
 SHIRT, BOOT = plain(226, 220, 206), (58, 34, 26)
-COSSACK = dict(MAN, cloth=SHIRT, trim=(150, 30, 30), stitch=True, belt=(158, 36, 38), hem=.62, folds=11, wide=.075, boots=True, shoe=BOOT, strap=BOOT, hats=('fur', 'crown'), locks=SHORT)
+COSSACK = dict(MAN, cloth=SHIRT, trim=(150, 30, 30), stitch=True, belt=(158, 36, 38), hem=.455, folds=11, wide=.075, boots=True, shoe=BOOT, strap=BOOT, hats=('fur', 'crown'), locks=SHORT)
 PEOPLE = {
     'cossack': dict(COSSACK, age=.45, build=(.6, .15), skin=SKIN.format('middleage', 'male'), tall=1.79, legs=(44, 66, 122), arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, seed=21, hair=(70, 48, 32), beard=.55,
                     face=face(head__square=.4, nose__hump_incr=.4, cheek__bones_incr=.3)),
@@ -142,15 +142,15 @@ PEOPLE = {
                      face=face(head__rectangular=.5, chin__prominent_incr=.3)),
     'priest': dict(MAN, age=.55, build=(.2, .3), skin=SKIN.format('middleage', 'male'), tall=1.77, cloth=plain(34, 33, 37), trim=(24, 23, 26), belt=(28, 27, 30), legs=(30, 29, 32), shoe=(26, 24, 24), strap=(26, 24, 24), hem=.05, foot=(.25, .27), folds=13, stole=True, hats=('skufia',), arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, nod=.08, seed=23, hair=(92, 78, 66), beard=1.5, locks=LOCKS,
                    face=face(head__oval=.4, cheek__volume_incr=.2)),
-    'soldier': dict(MAN, age=.30, build=(.5, .0), skin=SKIN.format('young', 'male'), tall=1.80, cloth=((92, 98, 70), (74, 78, 54), (108, 108, 82)), trim=(84, 88, 62), belt=(62, 62, 44), legs=(88, 92, 66), hem=.60, folds=9, boots=True, shoe=(74, 62, 46), strap=(60, 50, 38), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .3, 'R': .3}, nod=.24, seed=24, hair=(84, 64, 46), beard=.3, locks=dict(SHORT, long=.012),
+    'soldier': dict(MAN, age=.30, build=(.5, .0), skin=SKIN.format('young', 'male'), tall=1.80, cloth=((92, 98, 70), (74, 78, 54), (108, 108, 82)), trim=(84, 88, 62), belt=(62, 62, 44), legs=(88, 92, 66), hem=.455, folds=9, boots=True, shoe=(74, 62, 46), strap=(60, 50, 38), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .3, 'R': .3}, nod=.24, seed=24, hair=(84, 64, 46), beard=.3, locks=dict(SHORT, long=.012),
                     face=face(head__rectangular=.4, nose__scale_vert_incr=.2)),
-    'elder': dict(MAN, age=.90, build=(.0, .15), skin=SKIN.format('old', 'male'), tall=1.71, cloth=SHIRT, trim=(150, 30, 30), stitch=True, belt=(70, 56, 46), legs=(62, 60, 64), hem=.58, shoe=(48, 38, 32), strap=(40, 32, 28), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .35, 'R': .35}, nod=.10, seed=25, hair=L.GREY, beard=.5, locks=dict(SHORT, recede=.016),
+    'elder': dict(MAN, age=.90, build=(.0, .15), skin=SKIN.format('old', 'male'), tall=1.71, cloth=SHIRT, trim=(150, 30, 30), stitch=True, belt=(70, 56, 46), legs=(62, 60, 64), hem=.45, shoe=(48, 38, 32), strap=(40, 32, 28), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .35, 'R': .35}, nod=.10, seed=25, hair=L.GREY, beard=.5, locks=dict(SHORT, recede=.016),
                   face=face(head__age_incr=.5, nose__hump_incr=.3)),
     'woman': dict(WOMAN, age=.40, build=(.0, .15), skin=SKIN.format('middleage', 'female'), tall=1.64, cloth=SHIRT, trim=(150, 30, 30), stitch=True, skirt=((118, 32, 40), (118, 32, 40), (92, 24, 34)), belt=(150, 40, 40), hem=.16, legs=(60, 48, 44), shoe=(96, 38, 32), strap=(80, 32, 28), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .3, 'R': .3}, nod=.10, seed=26, hair=(104, 72, 46), knot=1.1,
                   face=face(head__oval=.4, eyes__scale_incr=.2)),
     'girl': dict(WOMAN, age=.05, build=(-.1, -.2), skin=SKIN.format('young', 'female'), tall=1.58, cloth=SHIRT, trim=(150, 30, 30), stitch=True, skirt=((40, 58, 96), (40, 58, 96), (150, 50, 46)), belt=(150, 40, 40), hem=.20, folds=11, legs=(196, 184, 170), shoe=(70, 44, 36), strap=(60, 38, 32), arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .15}, nod=.02, seed=27, hair=(150, 112, 70),
                  face=face(head__round=.3, eyes__scale_incr=.3)),
-    'firefighter': dict(MAN, age=.40, build=(.6, .2), skin=SKIN.format('middleage', 'male'), tall=1.79, cloth=plain(44, 46, 58), trim=(222, 226, 120), stripes=True, belt=(36, 36, 40), legs=(42, 44, 56), hem=.55, boots=True, shoe=(30, 30, 32), strap=(30, 30, 32), hats=('helmet',), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .5, 'R': .5}, nod=.16, seed=28, hair=(60, 48, 40), beard=.3, locks=dict(SHORT, long=.012),
+    'firefighter': dict(MAN, age=.40, build=(.6, .2), skin=SKIN.format('middleage', 'male'), tall=1.79, cloth=plain(44, 46, 58), trim=(222, 226, 120), stripes=True, belt=(36, 36, 40), legs=(42, 44, 56), hem=.44, boots=True, shoe=(30, 30, 32), strap=(30, 30, 32), hats=('helmet',), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .5, 'R': .5}, nod=.16, seed=28, hair=(60, 48, 40), beard=.3, locks=dict(SHORT, long=.012),
                        face=face(head__square=.5, chin__width_incr=.3)),
 }
 A.PEOPLE = P0.PEOPLE = PEOPLE

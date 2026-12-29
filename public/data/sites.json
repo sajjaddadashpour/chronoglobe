@@ -1051,5 +1051,18 @@
 "url": "https://en.wikipedia.org/wiki/Taosi",
 "desc": "Archaeological site in Xiangfen County, Shanxi, China",
 "curated": "Taosi"
+},
+{
+"title": "Khortytsia",
+"qid": "Q914907",
+"lat": 47.82,
+"lng": 35.1,
+"start": 950,
+"end": 2026,
+"approx": true,
+"img": "Church of the Intercession, Khortytsia.jpg",
+"url": "https://en.wikipedia.org/wiki/Khortytsia",
+"desc": "Largest island of the Dnipro, in Zaporizhzhia, Ukraine",
+"curated": "Khortytsia"
 }
 ]
