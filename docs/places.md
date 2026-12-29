@@ -155,6 +155,7 @@ stays exactly as it was.
 | Setting | What it does | Default |
 |---|---|---|
 | `growth` | height in metres of low turf, tall grass and sedge | `[.11, .40, .34]` |
+| `away` | height of the eye in metres from which no blade is drawn. From high up blades are smaller than a point and only sparkle | not set |
 | `green`, `straw`, `sedge` | colours of fresh, dry and bog growth. Change these first for another climate | late summer in the north |
 | `gust` | strength of the wind | `1` |
 | `sea` | height of the sea in metres. Without it no beach gets wet | none |
@@ -499,12 +500,14 @@ over: in its colour, in the sun, and in the light it threw back on itself (`WOOD
 
 Visitors on a height look at the land across the water all the time, so it needs as much care as the near ground. `tools/places/khortytsia/river.mjs` holds the shapes, `render.mjs` the surfaces.
 
-- `view.ground.banks: [height of the water, season, distance, 0]` in site.json covers the ground beyond that distance (m) with steppe grass, woods with shade between the crowns, granite where it is
-  steep, sand and reeds by the water, and trodden ground between houses. Season: 0 summer, 1 autumn, 2 bare, with old snow. The ground mesh carries `uv = [how wooded, how built-up]`.
+- `view.ground.banks: [height of the water, season, distance, snow]` in site.json covers the ground beyond that distance (m) with steppe grass, woods with shade between the crowns, granite where it is
+  steep, sand and reeds by the water, and trodden ground between houses. Season: 0 summer, 1 autumn, 2 bare, with old snow. The ground mesh carries `uv = [how wooded, how built-up]`. Snow: 1 covers
+  the open ground nearer by too, outside the snow modelled round this fort (`snowed()`; its rectangle is written there).
 - `grove()` decides once where woods stand. Both the crowns and the ground below them ask it, so gaps between crowns stay dark.
 - `crown: [how bare, 0]` on a material breaks the outline of a simple rounded shape into leaves. `facade: [height of a floor, width of a bay]` puts windows on plain boxes.
 - `mirror: [r, g, b]` on a material with `water: 2` mirrors the bank. The water mesh carries `uv = [slope from the eye's side up to the top of the bank behind, depth]`, worked out in `water()`.
 - `cliffs()` stands the banks up again: a height map of 30 m makes every cliff a gentle slope.
+- A sprig (`leaf: 9` with a simple twin) that would be smaller than a point is drawn up to 2.2 times larger. Without that a great crown looks bare on the flight from above.
 
 What went wrong first: the surfaces read `uv` only where the vertex shader hands it on (the list at `vT=uv`), and without it everything looked like pale mud. Waves drawn at full strength far off
 turn into grey grain, so they flatten with the angle of view. A bank without its own mirror image looks pasted on.
