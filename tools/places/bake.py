@@ -94,6 +94,8 @@ def triangles(folder, phase, close=False, without=()):
     j, read = glb(f'{folder}/model-{phase}.glb')
     layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/' + ('surfaces' if SITE.get('view', {}).get('surfaces') else '../surfaces') + '/surfaces.json'))['layers']}
     colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
+    pale = (SITE or {}).get('light', {}).get('pale', 0)  # rooms of warm stone turn orange after many bounces, where the eye would grow used to it: how much of the colour is left out of the bounces
+    colour = [c * (1 - pale) + pale * float(c @ [.3, .5, .2]) for c in colour]
     P, C = [], []
 
     def add(p, f, c):

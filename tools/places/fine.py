@@ -122,7 +122,7 @@ def look(job):
     n, D = len(at), W['ways'][which]
     side = np.where(np.abs(nn[:, 2:3]) > .9, np.array([[1, 0, 0]], np.float32), np.array([[0, 0, 1]], np.float32))
     u = np.cross(side, nn)
-    u /= np.linalg.norm(u, axis=1, keepdims=True)
+    u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-9)
     v = np.cross(nn, u)
     d = (D[..., :1] * u[:, None] + D[..., 1:2] * v[:, None] + D[..., 2:] * nn[:, None]).reshape(-1, 3).astype(np.float32)
     o = np.repeat(at + nn * .012, RAYS, 0).astype(np.float32)
