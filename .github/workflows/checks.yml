@@ -103,15 +103,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {what: stonehenge, ref: main}
-          - {what: machu-picchu, ref: claude/project-thread-p8n7kx}
-          - {what: petra, ref: claude/project-thread-9v03gx}
+        w: [stonehenge-a, stonehenge-b, stonehenge-c, stonehenge-d, stonehenge-e, stonehenge-f, stonehenge-g, stonehenge-h, machu-picchu-a, machu-picchu-b, machu-picchu-c, machu-picchu-d]
     steps:
       - uses: actions/checkout@v4
         with: {path: tool}
       - uses: actions/checkout@v4
-        with: {path: site, ref: '${{ matrix.ref }}'}
+        with: {path: site, ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - uses: actions/setup-node@v4
@@ -119,4 +116,4 @@ jobs:
       - run: |
           (cd site; PORT=8080 python3 server.py > /dev/null 2>&1) &
           for i in $(seq 60); do curl -sf localhost:8080/healthz > /dev/null && break; sleep 1; done
-          WHAT=${{ matrix.what }} node tool/tools/qa/tmp_look.cjs http://localhost:8080 look
+          WHAT=${{ matrix.w }} node tool/tools/qa/tmp_look.cjs http://localhost:8080 look

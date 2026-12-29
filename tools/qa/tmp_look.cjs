@@ -6,14 +6,14 @@ const VIEWS = {
 };
 const main = `
 (async () => {
-  fs.mkdirSync('look', { recursive: true }); const slug = process.env.WHAT, V = VIEWS[slug], N = 14, b = await browser();
+  fs.mkdirSync('look', { recursive: true }); const [, slug, only] = process.env.WHAT.match(/^(.*)-(.)$/), V = VIEWS[slug], N = 8, b = await browser();
   const p = await page(b, 720, 450, false);
   await p.cmd('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__hold=true' });
   await p.go('/place/' + slug + '/3d/?tier=2&year=' + V.year);
   if (!await p.until("document.getElementById('free')&&!document.getElementById('free').disabled&&window.__stand&&window.__go", 'opens', 420)) { console.log(await p.ev('document.body.innerText.slice(0,300)'), p.errors.join()); process.exit(1) }
   console.log('loaded', JSON.stringify(await p.ev('window.__me()')));
   await p.ev("(()=>{const s=document.createElement('style');s.textContent='body *{visibility:hidden!important}canvas{visibility:visible!important}';document.head.append(s)})()");
-  for (const [k, x] of Object.entries(V.v)) { const t = Date.now();
+  for (const [k, x] of Object.entries(V.v)) { if (k !== only) continue; const t = Date.now();
     try { const r = await p.ev('(()=>{const r=window.' + x.replace(/N\\)$/, N + ')') + ';return JSON.stringify(r)})()'); await p.ev('window.__crews()');
       const s = await p.cmd('Page.captureScreenshot', { format: 'webp', quality: 92 }); console.log('@@ look/' + slug + '-' + k + '.webp'); const d = s.data; for (let i = 0; i < d.length; i += 3000) console.log(d.slice(i, i + 3000)); console.log('@@ end'); console.log((Date.now() - t) + ' 0 ' + k, r);
     } catch (e) { console.log('FAIL', k, e.message) } }
