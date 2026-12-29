@@ -137,7 +137,7 @@ def crowd(seconds=30, people=34):
     def word():
         parts = [str(rng.choice(SHUT if rng.random() < .3 else OPEN)) for _ in range(rng.choice([2, 3, 3, 4]))]
         k = max(0, len(parts) - 2)
-        first = re.search('[aiuɑə]', parts[k]).start()  # the stress mark goes before the vowel
+        first = (re.search('[aiuɑə]', parts[k]) or re.search('[eoæɛ]', parts[k])).start()  # the stress mark goes before the vowel
         parts[k] = parts[k][:first] + 'ˈ' + parts[k][first:]
         return ''.join(parts)
     n = seconds * RATE

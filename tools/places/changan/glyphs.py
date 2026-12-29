@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-WORDS = '市署平準局絹帛珠寶胡餅酒藥鐵器鞍轡瓷骨梳香料筆紙波斯寺胡醴泉坊安定米行衣肆邸店'
+WORDS = '市署平準局絹帛胡餅酒藥鐵器鞍轡瓷骨梳香料筆紙安米行衣肆店竇家牡丹茶湯福門燈火樹銀花合星橋鎖開暗塵隨馬去明月逐人來上元'
 
 
 def flat(rec, n=5):

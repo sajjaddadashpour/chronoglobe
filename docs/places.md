@@ -382,6 +382,10 @@ All of it is optional: a place that does not ask for it looks as before.
   any other. The viewer hides them below 3 m. Examples: `amarna/afar.mjs` (the Nile, more houses), `teotihuacan/afar.mjs` (the great street, the Pyramid of the Moon).
 - `deep` on a layer in a place's `surfaces.json`, in metres: the joints of that wall lie so far behind its stones. The height of the stones is the blue channel of the layer's form picture. Only faces that look along
   one of the axes of the shape get it, it fades beyond 11 to 22 metres, and phones take fewer steps.
+- `night: true` under `view` in `site.json`: the light in the sky is the full moon, with stars. `sun` is then where the moon stands; give it, `zenith` and `horizon` small numbers.
+- `beacons` under `light` in `site.json`, `[[x, y, z, strength, reach], ...]`: lamplight for `bake.py` and `fine.py` where many small lamps hang close together. Nothing is drawn there. Other hours inherit
+  them: give those an empty list. A material with a `glow` below nought shines evenly, for lanterns of paper and small flames (-40 to -200); above nought it glows in flecks like embers. Example: the lanterns of `changan`.
+- `r` of a flight above 400 m lays shadows over a whole city (`changan`: 1,150 m). They are coarse, so the viewer moves them a little towards the sun to keep level ground clean.
 - `tilt` on a copy (`S.put`): leans it before it is turned, for things that lie on a roof. `bake.py` follows it.
 - `node tools/places/overlaps.mjs <slug> <phase>` lists where one material runs into another. `apart` in `model.mjs` says which may not meet, `allowed` takes out what is meant (a peg in its wall).
 - `build.mjs` stops with an error when a shape holds a corner that is not a number: such a shape is silently not drawn.
@@ -494,21 +498,23 @@ slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on
 
 ## Chang'an: sources and what still needs checking
 
-The West Market at noon in 677, the "Persian temple" in the ward north of it in 678, the city laid out on fields in 582, and the city taken apart in 904.
-It opens with a flight over the whole city at every date.
+The festival of lanterns outside the Anfu Gate in 713, the West Market in the peony spring of 809, the city laid out on fields in 582, and the city taken apart in 904.
+It opens with a flight over the whole city at every date. It is told through the people of the city and what they wrote: Zhang Zhuo on the lantern wheel, Su Weidao's lantern poem, Bai Juyi on
+peonies, charcoal and sesame cakes, and the tale of Dou Yi, the boy who swept up elm seeds.
 
 - Everything is modelled by us from published measures. No museum piece is copied closely and no museum scan, photograph or traced plan is in it. We read China's
   rules on relics in December 2026 and found nothing that holds back a free site with its own models. This is our reading, not legal advice; read it again before the site earns money.
-- Main sources: reports on the digs in the West Market (1959 to 2022), the Chang'an zhi (book 10, where the temple stood), the Old Tang History, the Zizhi tongjian (book 264),
-  Encyclopaedia Iranica on the last Sasanians in China, and Valerie Hansen on the Sogdian merchants. `place.json` lists what each one supports.
+- Main sources: reports on the digs in the West Market (1959 to 2022), the Chang'an zhi, Zhang Zhuo's Chaoye qianzai (the lantern
+  wheel), poems by Su Weidao and Bai Juyi, the tale of Dou Yi, and the Zizhi tongjian (book 264). `place.json` lists what each one supports.
 - Measured: the size of the market and the width of its streets, the ditches with planks and posts, the wheel ruts, the stone slab bridge, the width and depth of the shops,
   the sunken bone workshops, the grid of the wards.
-- Guessed: everything above the ground. The market tower, the office and the inn follow what is known of Tang timber building; the plan and the look of the temple are ours; so are goods, signs,
-  faces and which trade had which plot. Each is listed under `assumed`.
-- Debated, and said so in the guide: whether the "Persian temple" of 677 was Christian or Zoroastrian. A switch shows both readings.
-- 677 and not 675: in 675 the court was in Luoyang.
-- `tools/places/changan`: `timber.mjs` is a kit for Tang timber buildings (columns, brackets, curved tiled roofs) that takes sizes, so other places can use it; `afar.mjs` makes the wards seen from the air;
+- Guessed: everything above the ground. The market tower, the office, the gate and the houses follow what is known of Tang timber building; goods, signs, stalls, faces, dress colours, every lantern
+  and which trade had which plot are ours. The books give the lantern wheel's height, silk, gold and fifty thousand lamps, but not its form: ours is rings on a mast with about six thousand. Each guess is listed under `assumed`.
+- Debated, and said so: whether Su Weidao's poem describes Chang'an or Luoyang. The verse on the wall of the wine house is our staging.
+- The land is real relief (Copernicus): the plain rises 162 m to the tableland in the south-east, and the Qinling Mountains stand 2,200 m over the city.
+- `tools/places/changan`: `timber.mjs` is a kit for Tang timber buildings (columns, brackets, curved tiled roofs) that takes sizes, so other places can use it; `afar.mjs` makes the whole city seen
+  from the air, in three degrees of detail; `stalls.mjs` has carts with twenty-spoked wheels, market stalls, umbrellas, peonies, lanterns and flags; `lanterns.mjs` builds the festival;
   `glyphs.py` turns the few signs into outlines, so that no font is sent; `surfaces.py`, `sculptures.py`, `people.py`, `terrain.py`, `voices.py`, `beats.py` and `music.py` write what `build.mjs` does not.
-- New in the shared viewer: a flame that belongs to one reading of a debated part is only drawn while that reading is shown.
-- To check: He Suili's full dig papers could not be opened, so measures come from later reports. The line heard in the temple is Middle Persian, said by a computer voice
+- New in the shared tools: nights (`night`, `beacons`, an even `glow`, see above) and shadows over a whole city during a flight.
+- To check: He Suili's full dig papers could not be opened, so measures come from later reports. The poem is heard in Middle Chinese, said by a computer voice
   with a rough pronunciation that no specialist has checked. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.

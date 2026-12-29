@@ -4,12 +4,12 @@
  "scale": 1.6,
  "folded": true,
  "sun": [
-  0.2,
   -0.52,
-  0.83
+  -0.46,
+  0.72
  ],
  "sun_colour": [
-  4.0,
+  4,
   3.55,
   2.9
  ],
@@ -132,12 +132,12 @@
     0.42,
     1.25
    ],
-   "air": 0.6,
+   "air": 0.36,
    "mood": [
-    0.4,
-    1.42,
-    1.5,
-    2
+    0.5,
+    1.55,
+    1.3,
+    1.5
    ],
    "tops": {
     "lot": 2,
@@ -146,10 +146,15 @@
    "more": [
     "before",
     "complete",
-    "temple",
+    "lanterns",
     "end"
    ],
-   "exposure": 1.0
+   "exposure": 1.04,
+   "low": [
+    0.4,
+    34,
+    0
+   ]
   }
  },
  "phases": {
@@ -165,7 +170,7 @@
     12
    ],
    "hour": {
-    "step": 1.0,
+    "step": 1,
     "sun": [
      0.8,
      -0.36,
@@ -329,58 +334,46 @@
       "more": [
        "before",
        "complete",
-       "temple",
+       "lanterns",
        "end"
       ],
-      "exposure": 1.0
+      "exposure": 1
      }
     }
    }
   },
-  "complete": {
+  "lanterns": {
    "origin": [
-    -90.0,
-    -90.0,
+    1296.0,
+    2146.0,
     -2.0
    ],
    "size": [
-    121,
-    108,
-    13
-   ]
-  },
-  "temple": {
-   "origin": [
-    -200.0,
-    440.0,
-    -2.0
-   ],
-   "size": [
-    95,
-    115,
+    133,
+    85,
     13
    ],
    "hour": {
-    "step": 1.5,
+    "step": 2,
     "sun": [
-     -0.9,
-     -0.26,
-     0.35
+     0.42,
+     -0.55,
+     0.72
     ],
     "sun_colour": [
-     4.1,
-     2.75,
-     1.55
+     0.3,
+     0.37,
+     0.54
     ],
     "zenith": [
-     0.2,
-     0.33,
-     0.62
+     0.022,
+     0.034,
+     0.075
     ],
     "horizon": [
-     0.92,
-     0.76,
-     0.6
+     0.07,
+     0.075,
+     0.11
     ],
     "ground": [
      0.36,
@@ -397,17 +390,17 @@
       0
      ],
      "open": [
-      0.47,
-      0.42,
-      0.42
+      0.07,
+      0.078,
+      0.11
      ],
      "cloud": [
-      1.25,
-      1.35,
-      1.5
+      0.03,
+      0.035,
+      0.05
      ],
      "vista": {
-      "clouds": 0.5,
+      "clouds": 0.3,
       "fields": 1,
       "roofs": 1,
       "town": [
@@ -417,34 +410,34 @@
        4060
       ],
       "horizon": [
-       1.3,
-       1.75,
-       2.3
+       0.05,
+       0.055,
+       0.08
       ],
       "zenith": [
-       0.2,
-       0.6,
-       1.6
+       0.008,
+       0.014,
+       0.04
       ]
      },
      "shadow": {
       "at": [
-       -130,
-       520
+       1440,
+       2220
       ],
       "r": 90,
       "follow": true
      },
      "air": 1,
      "flame": 0.8,
-     "exposure": 0.86,
+     "exposure": 1,
      "adapt": 1.2,
      "sight": true,
      "far": 90000,
      "ground": {
       "worn": [
-       0,
-       0,
+       1440,
+       2220,
        900,
        0.5,
        0.6
@@ -467,10 +460,10 @@
       "only": "water"
      },
      "aloft": {
-      "clouds": 0.5,
+      "clouds": 0.3,
       "fields": 1,
-      "green": 0.8,
-      "life": 0.8,
+      "green": 0.2,
+      "life": 0.3,
       "town": [
        -1930,
        7830,
@@ -482,20 +475,20 @@
        120
       ],
       "horizon": [
-       1.4,
-       1.3,
-       1.35
+       0.05,
+       0.055,
+       0.08
       ],
       "zenith": [
-       0.17,
-       0.36,
-       0.95
+       0.008,
+       0.014,
+       0.04
       ],
-      "air": 0.6,
+      "air": 0.7,
       "mood": [
        0.4,
-       1.4,
        1.3,
+       0.92,
        2
       ],
       "tops": {
@@ -504,14 +497,32 @@
       },
       "more": [
        "before",
+       "lanterns",
        "complete",
-       "temple",
        "end"
       ],
-      "exposure": 1.05
-     }
+      "exposure": 1.7
+     },
+     "night": true,
+     "glow": [
+      0.03,
+      0.035,
+      0.05
+     ]
     }
    }
+  },
+  "complete": {
+   "origin": [
+    -90.0,
+    -90.0,
+    -2.0
+   ],
+   "size": [
+    121,
+    108,
+    13
+   ]
   },
   "end": {
    "origin": [
@@ -669,7 +680,7 @@
       "more": [
        "before",
        "complete",
-       "temple",
+       "lanterns",
        "end"
       ],
       "exposure": 0.95
@@ -679,15 +690,15 @@
   }
  },
  "made_from": {
-  "before": "3ffb52b8033f2f07efc3447a97d89101458e5c04a2b09d46ce9744dfcb25735d",
-  "complete": "8fe90d273503b4ffebdf3519a7381aebcb546630b881b5a93136e071f71e8f44",
-  "temple": "7863c766b0fd5042f0e83f1cd04cd4a6495f6c031f50495f9cd4680b88ef7f12",
-  "end": "d6883b3fe95875c1e9acdc1689beb536f4454be51805ffed6666ec3fde4c7a03"
+  "before": "0bc4b334c2d9464b27b6aafef44fcabce54a6aacaa9eddaf55ec3a8341dfb37a",
+  "lanterns": "eadbb516b6ac1e319247715964232a67f9af34487e1cd99fdf52139cf85b196e",
+  "complete": "92968f7a9d8424572035a93902559624e38e432077a249247a7dc4dbf0e54d8f",
+  "end": "37bdec08a8d3141c356d8655be7931ccf38aee0e3d571d5f1ce58bb44a9b1497"
  },
  "fine": {
-  "complete": "8fe90d273503b4ffebdf3519a7381aebcb546630b881b5a93136e071f71e8f44",
-  "temple": "7863c766b0fd5042f0e83f1cd04cd4a6495f6c031f50495f9cd4680b88ef7f12",
-  "end": "d6883b3fe95875c1e9acdc1689beb536f4454be51805ffed6666ec3fde4c7a03",
-  "before": "3ffb52b8033f2f07efc3447a97d89101458e5c04a2b09d46ce9744dfcb25735d"
+  "complete": "92968f7a9d8424572035a93902559624e38e432077a249247a7dc4dbf0e54d8f",
+  "lanterns": "eadbb516b6ac1e319247715964232a67f9af34487e1cd99fdf52139cf85b196e",
+  "end": "37bdec08a8d3141c356d8655be7931ccf38aee0e3d571d5f1ce58bb44a9b1497",
+  "before": "0bc4b334c2d9464b27b6aafef44fcabce54a6aacaa9eddaf55ec3a8341dfb37a"
  }
 }

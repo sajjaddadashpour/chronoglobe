@@ -7,7 +7,7 @@ from PIL import Image
 
 HOME = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'public', 'places')
 Image.MAX_IMAGE_PIXELS = None
-QUALITY = {'colour': 82, 'hollow': 50, 'relief-colour': 72, 'people-colour': 84}
+QUALITY = {'colour': 82, 'hollow': 50, 'relief-colour': 72, 'people-colour': 84, 'people-form': 58}
 
 
 def main(names):

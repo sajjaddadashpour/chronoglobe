@@ -1,7 +1,8 @@
 // The two other ends of the story: 582, when ropes and rammed earth drew a city on open fields, and 904, when its houses were taken apart for their timber.
 import { Geo, random } from '../lib.mjs';
 import { basket, tent } from '../plain.mjs';
-import { cart, SIGN } from './goods.mjs';
+import { SIGN } from './goods.mjs';
+import { cart } from './stalls.mjs';
 import { WSTREET } from './land.mjs';
 import { dismantled, lay1, PLAIN, stamp, strip } from './market.mjs';
 import { bar, board, hall, Kit, lay, mix, noise, rough } from './timber.mjs';

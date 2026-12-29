@@ -4,6 +4,7 @@ ahten ˈ ɑ t ə n
 ahuramazda ə h ˌ ʊ ɹ ə m ˈ æ z d ə
 akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
 ancestors ˈ æ n s ˌ ɛ s t ə ɹ z
+anfu ɑ n f ˈ u
 animals ˈ æ n ə m ᵊ l z
 ann ˈ æ n
 antipas ˈ æ n t ə p ˌ æ s
@@ -28,6 +29,7 @@ aztecs ˈ æ z t ˌ ɛ k s
 babies b ˈ A b i z
 babylonians b ˌ æ b ə l ˈ O n i ə n z
 bactrians b ˈ æ k t ɹ i ə n z
+bai b ˈ I
 bakun b ˌ ɑ k ˈ u n
 bank's b ˈ æ ŋ k s
 basins b ˈ A s ə n z
@@ -79,6 +81,7 @@ coedes s ˈ ɛ d ɛ s
 columns k ˈ ɑ l ə m z
 companions k ə m p ˈ æ n j ə n z
 completed k ə m p l ˈ i ɾ ᵻ d
+computer's k ə m p j ˈ u ɾ ə ɹ z
 copied k ˈ ɑ p i d
 copies k ˈ ɑ p i z
 countries k ˈ ʌ n t ɹ i z
@@ -105,6 +108,7 @@ diviners d ə v ˈ I n ə ɹ z
 dna d ˌ i ˌ ɛ n ˈ A
 dogs d ˈ ɔ ɡ z
 doorways d ˈ ɔ ɹ w ˌ A z
+dou d ˈ O
 doubted d ˈ W t ᵻ d
 druids d ɹ ˈ u ᵻ d z
 durrington d ˈ ʌ ɹ ɪ ŋ t ə n
@@ -113,6 +117,7 @@ eagle's ˈ i ɡ ə l z
 eaton ˈ i t ə n
 eaton's ˈ i t ə n z
 egyptians ə ʤ ˈ ɪ p ʃ ə n z
+eighties ˈ A ɾ i z
 eirik ˈ A ɹ ɪ k
 elissa ɛ l ˈ ɪ s ə
 emperor's ˈ ɛ m p ə ɹ ə ɹ z
@@ -150,6 +155,7 @@ hill's h ˈ ɪ l z
 hiram h ˈ I ɹ ə m
 histories h ˈ ɪ s t ə ɹ i z
 homelands h ˈ O m l ˌ æ n d z
+horse's h ˈ ɔ ɹ s ə z
 hour's ˈ W ə ɹ z
 hu h ˈ u
 huayna w ˈ I n ə
@@ -161,6 +167,7 @@ iranica ɪ ɹ ˈ ɑ n ɪ k ə
 irdabama ˌ ɪ ɹ d ə b ˈ ɑ m ə
 jewels ʤ ˈ u ᵊ l z
 josephus ʤ O s ˈ i f ə s
+juyi ʤ ˌ u ˈ i
 karl k ˈ ɑ ɹ l
 karlsefni k ˈ ɑ ɹ l s ˌ ɛ v n i
 keepsakes k ˈ i p s ˌ A k s
@@ -225,6 +232,7 @@ opinions ə p ˈ ɪ n j ə n z
 origins ˈ ɔ ɹ ə ʤ ə n z
 orkney ˈ ɔ ɹ k n i
 pachacuti p ˌ ɑ ʧ ə k ˈ u t i
+pagodas p ə ɡ ˈ O d ə z
 pairi p ˈ ɛ ɹ i
 palaces p ˈ æ l ə s ᵻ z
 palms p ˈ ɑ l m z
@@ -236,6 +244,7 @@ pasargadae p ə s ˈ ɑ ɹ ɡ ə d ˌ i
 pasiphae p ə s ˈ ɪ f ə i
 pedro p ˈ A d ɹ O
 pentheus p ˈ ɛ n θ i ə s
+peonies p ˈ i ə n i z
 peroz p ə ɹ ˈ O z
 persians p ˈ ɜ ɹ ʒ ᵊ n z
 person's p ˈ ɜ ɹ s ᵊ n z
@@ -244,6 +253,7 @@ phoenicians f ə n ˈ ɪ ʃ ə n z
 picchu p ˈ i k ʧ u
 pig's p ˈ ɪ ɡ z
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
+poems p ˈ O ə m z
 polybius p ə l ˈ ɪ b i ə s
 preseli p ɹ ə s ˈ ɛ l i
 prisoners p ɹ ˈ ɪ z ə n ə ɹ z
@@ -323,6 +333,7 @@ turfan t ˈ ʊ ɹ f ˌ ɑ n
 ubaydu u b ˈ I d u
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unloaded ʌ n l ˈ O d ᵻ d
+unrolled ə n ɹ ˈ O l d
 uprights ˈ ʌ p ɹ ˌ I t s
 uvadaicaya ˌ u v ə d ˌ I ʧ ə j ˈ ɑ
 uzza ˈ u z ə
@@ -341,12 +352,16 @@ wanted w ˈ ɑ n t ᵻ d
 wants w ˈ ɑ n t s
 warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
 washed w ˈ ɑ ʃ t
+weidao w ˌ A d ˈ W
 workmen's w ˈ ɜ ɹ k m ə n z
 xella ʃ ˈ ɛ l ə
 xerxes z ˈ ɜ ɹ k s i z
 xi'an ʃ ˌ i ˈ ɑ n
+xuanzong ʃ w ˌ ɑ n z ˈ ʊ ŋ
 yazdegerd j ˈ ɑ z d ə ɡ ˌ ɜ ɹ d
 yining j ˌ i n ˈ ɪ ŋ
+zhang ʤ ˈ ɑ ŋ
 zhu ʤ ˈ u
+zhuo ʤ w ˈ ɔ
 zong d z ˈ ʊ ŋ
 zoroastrians z ˌ ɔ ɹ O ˈ æ s t ɹ i ə n z
