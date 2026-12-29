@@ -40,7 +40,8 @@
   ],
   "fine": 256
  },
- "view": { "flame": 0.35,
+ "view": { "aloft": {"farms": 1, "clouds": 0.8, "sea": 0.25, "fields": 1, "roofs": 0.8, "green": 0.7, "life": 0.8, "town": [0, 0, 0, 0], "land": [9.6, 120], "horizon": [1.05, 1.25, 1.5], "zenith": [0.14, 0.38, 1.05], "air": 0.55, "mood": [0.35, 1.35, 1.25, 2], "tops": {"plaster": 1, "ground": 2}, "exposure": 1.0, "more": ["bridge", "city", "mills"]}, 
+ "flame": 0.35,
   "surfaces": true,
   "steady": true,
   "nature": {
