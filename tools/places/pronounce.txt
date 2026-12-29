@@ -3,6 +3,7 @@ ahkenahten ˌ ɑ k ə n ˈ ɑ t ə n
 ahten ˈ ɑ t ə n
 ahuramazda ə h ˌ ʊ ɹ ə m ˈ æ z d ə
 akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
+ancestors ˈ æ n s ˌ ɛ s t ə ɹ z
 animals ˈ æ n ə m ᵊ l z
 ann ˈ æ n
 antipas ˈ æ n t ə p ˌ æ s
@@ -14,12 +15,15 @@ aretas ˈ æ ɹ ə t ə s
 arians ˈ ɛ ɹ i ə n z
 armies ˈ ɑ ɹ m i z
 armillas ɑ ɹ m ˈ i j ə s
+arrows ˈ ɛ ɹ O z
 artaxerxes ˌ ɑ ɹ t ə z ˈ ɜ ɹ k s i z
 athenodorus ˌ æ θ ə n ə d ˈ ɔ ɹ ə s
+aubrey ˈ ɔ b ɹ i
 aux ˈ O
 aztecs ˈ æ z t ˌ ɛ k s
 babylonians b ˌ æ b ə l ˈ O n i ə n z
 bactrians b ˈ æ k t ɹ i ə n z
+bank's b ˈ æ ŋ k s
 basins b ˈ A s ə n z
 baskets b ˈ æ s k ə t s
 bawuksamira b ə w ˌ ʊ k s ə m ˈ ɪ ɹ ə
@@ -32,6 +36,7 @@ believed b ə l ˈ i v d
 belonged b ə l ˈ ɔ ŋ d
 belongs b ᵻ l ˈ ɔ ŋ z
 birgitta b ɪ ɹ ɡ ˈ i t ə
+bluestones b l ˈ u s t ˌ O n z
 bull's b ˈ ʊ l z
 butternuts b ˈ ʌ ɾ ə ɹ n ˌ ʌ t s
 cappadocians k ˌ æ p ə d ˈ O ʃ ə n z
@@ -54,6 +59,7 @@ completed k ə m p l ˈ i ɾ ᵻ d
 copied k ˈ ɑ p i d
 copies k ˈ ɑ p i z
 cousins k ˈ ʌ z ə n z
+cremated k ɹ ˈ i m ˌ A ɾ ᵻ d
 cupids k j ˈ u p ə d z
 daeza d ˈ A z ə
 daguan d ɑ ɡ w ˈ ɑ n
@@ -67,8 +73,11 @@ diodorus d ˌ I ə d ˈ ɔ ɹ ə s
 dirce d ˈ ɜ ɹ s i
 directed d ə ɹ ˈ ɛ k t ə d
 diviners d ə v ˈ I n ə ɹ z
+dogs d ˈ ɔ ɡ z
 doorways d ˈ ɔ ɹ w ˌ A z
 doubted d ˈ W t ᵻ d
+druids d ɹ ˈ u ᵻ d z
+durrington d ˈ ʌ ɹ ɪ ŋ t ə n
 dushara d u ʃ ˈ ɑ ɹ ə
 eagle's ˈ i ɡ ə l z
 egyptians ə ʤ ˈ ɪ p ʃ ə n z
@@ -82,6 +91,7 @@ excavator's ˈ ɛ k s k ə v ˌ A ɾ ə ɹ z
 existed ɪ ɡ z ˈ ɪ s t ᵻ d
 families f ˈ æ m ə l i z
 father's f ˈ ɑ ð ə ɹ z
+forests f ˈ ɔ ɹ ə s t s
 friedrich f ɹ ˈ i d ɹ ɪ k
 funerals f j ˈ u n ə ɹ ə l z
 galleries ɡ ˈ æ l ə ɹ i z
@@ -119,6 +129,7 @@ makes m ˈ A k s
 man's m ˈ æ n z
 masons m ˈ A s ᵊ n z
 mau m ˈ W
+minutes m ˈ ɪ n ə t s
 monuments m ˈ ɑ n j ə m ə n t s
 morimoto m ˌ ɔ ɹ i m ˈ O t O
 mulberries m ˈ ʌ l b ˌ ɛ ɹ i z
@@ -127,8 +138,10 @@ nabataeans n ˌ æ b ə t ˈ i ə n z
 nakht n ˈ ɑ k t
 nakht's n ˈ ɑ k t s
 nakhtpaaten n ˌ ɑ k t p ə ˈ ɑ t ə n
+newcomers n ˈ u k ˌ ʌ m ə ɹ z
 nikon n ˈ I k ɑ n
 northwestern n ˌ ɔ ɹ θ w ˈ ɛ s t ə ɹ n
+noticed n ˈ O ɾ ə s t
 obodat ˌ O b O d ˈ ɑ t
 officers ˈ ɔ f ə s ə ɹ z
 olives ˈ ɑ l ə v z
@@ -136,6 +149,7 @@ opened ˈ O p ə n d
 openings ˈ O p ə n ɪ ŋ z
 opens ˈ O p ə n z
 opinions ə p ˈ ɪ n j ə n z
+orkney ˈ ɔ ɹ k n i
 pairi p ˈ ɛ ɹ i
 palaces p ˈ æ l ə s ᵻ z
 palms p ˈ ɑ l m z
@@ -148,36 +162,47 @@ pasiphae p ə s ˈ ɪ f ə i
 pedro p ˈ A d ɹ O
 pentheus p ˈ ɛ n θ i ə s
 persians p ˈ ɜ ɹ ʒ ᵊ n z
+person's p ˈ ɜ ɹ s ᵊ n z
 pharaoh's f ˈ ɛ ɹ O z
+pig's p ˈ ɪ ɡ z
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
+preseli p ɹ ə s ˈ ɛ l i
 prisoners p ɹ ˈ ɪ z ə n ə ɹ z
 promised p ɹ ˈ ɑ m ᵻ s t
 provinces p ɹ ˈ ɑ v ᵊ n s ᵻ z
 puts p ˈ ʊ t s
 pytharchos p ˈ I θ ɑ ɹ k ˌ O s
 quarries k w ˈ ɔ ɹ i z
+ramilisonina ɹ ˌ ɑ m i l ˌ i s ʊ n ˈ i n ə
 ravana ɹ ˈ ɑ v ə n ə
 recruited ɹ ə k ɹ ˈ u ɾ ᵻ d
+regions ɹ ˈ i ʤ ᵊ n z
 reliefs ɹ ə l ˈ i f s
 remained ɹ ᵻ m ˈ A n d
 repaired ɹ ᵻ p ˈ ɛ ɹ d
 repairs ɹ ᵻ p ˈ ɛ ɹ z
 repeats ɹ ᵻ p ˈ i t s
+replaced ɹ ə p l ˈ A s t
+reporters ɹ ᵻ p ˈ ɔ ɹ ɾ ə ɹ z
 restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 rivera ɹ ɪ v ˈ ɛ ɹ ə
 ruins ɹ ˈ u ˌ ɪ n z
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
+sarsens s ˈ ɑ ɹ s ᵊ n z
 satraps s ˈ A t ɹ ˌ æ p s
 schmidt ʃ m ˈ ɪ t
 scythians s ˈ ɪ θ i ə n z
 sealed s ˈ i ᵊ l d
 seals s ˈ i l z
+season's s ˈ i z ᵊ n z
 shapur ʃ ɑ p ˈ ʊ ɹ
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 skeletons s k ˈ ɛ l ə t ᵊ n z
 snorri s n ˈ ɔ ɹ i
 sockets s ˈ ɑ k ᵻ t s
 sogdians s ˈ ɑ ɡ d i ə n z
+solstices s ˈ O l s t ə s ᵻ z
+specialists s p ˈ ɛ ʃ ᵊ l ɪ s t s
 stallions s t ˈ æ l j ə n z
 storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
@@ -190,12 +215,15 @@ tetitla t ɛ t ˈ i t l ə
 thaiis θ ˈ A ə s
 thirties θ ˈ ɜ ɹ ɾ i z
 thorhall θ ˈ ɔ ɹ h ˌ ɔ l
+today's t ə d ˈ A z
 towards t ˈ ɔ ɹ d z
 travellers t ɹ ˈ æ v ᵊ l ə ɹ z
+trilithon t ɹ ˈ I l ᵻ θ ˌ ɑ n
 tripods t ɹ ˈ I p ˌ ɑ d z
 ubaydu u b ˈ I d u
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unloaded ʌ n l ˈ O d ᵻ d
+uprights ˈ ʌ p ɹ ˌ I t s
 uzza ˈ u z ə
 valleys v ˈ æ l i z
 vettii v ˈ ɛ t i ˌ I

@@ -21,6 +21,9 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
 | `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_court.py`, `relief_furniture.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
+| `public/places/nature.mjs`, `tools/places/nature.mjs` | living nature: grass, mud, shingle, water and solid wood (see below) |
+| `public/places/<slug>/nature-<phase>.bin.gz` | how bare, wet, grown and stony the ground is. Optional. Built |
+| `public/places/strands.mjs` | hair on animals and straw on roofs, grown on their shapes when the place loads (see below) |
 | `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out |
 | `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
 | `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json` |
@@ -157,7 +160,7 @@ card, in three rings round the visitor: about 0.6 million triangles near the fee
 rest belongs to the picture that is refined while the visitor stands still. Water also reads the finished picture, for the bed and the reflections. These counts are
 worked out, not measured: nobody has timed it on a real phone yet.
 
-Outdoors the eye no longer opens because a dark wall stands near, or the meadow beside it would turn white. `glow` under `marks` also sets how bold the line itself is.
+With `steady: true` under `view`, a dark wall nearby does not open the eye while the visitor stands outdoors; without it the meadow beside our turf walls turned white. `glow` under `marks` also sets how bold the line itself is.
 
 Things to know: grass wants more than 500 blades to the square metre near the feet, or it looks like moss with hairs. Mud and wood look wrong as soon as they are too pale. A puddle
 needs a sharp edge and a dark rim. The glow beside the lines on the ground is weaker in such a place, so that it does not look like coloured earth.
@@ -345,3 +348,39 @@ the loose things, `soil()` in `land.mjs` the map for the living nature, `life.mj
 - Parks Canada lets its web texts and pictures be reproduced for non-commercial use. We copy none of them, and use no official symbol. We
   found no rule that asks permission for a model built from published research (28 December 2026, not legal advice).
 - Nobody has listened to the whole guide, and no real phone was used.
+
+## New in the shared viewer with Stonehenge
+
+All of these are optional. A place that does not ask for them looks as before (checked against Persepolis, Amarna and Teotihuacan).
+
+- `hours` in `site.json`: another hour of the day for one phase, `{ "<phase>": { "light": {...}, "view": {...} } }`. Only what differs is written; `bake.py`
+  and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
+- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The
+  phase that has `onward` is where the place opens, so one story can run through two times.
+- `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
+- `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
+- `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.
+- What a place is famous for belongs in the first stop of the guide. The walk opened in the village at first, and visitors missed the stones.
+- `strands.mjs`: hair and straw as real strands, grown on a shape when the place loads, so nothing is downloaded for them. For animals: `view.fur` in `site.json`, by shape: `n` strands, `long`, `wide` (metres), `lift` (how far they
+  stand off the skin), `stray`, `tone` [darkest, brightest], `mane` [half width along the back, how much longer], `clear` (no hair below this height), `nose` (none in front of this). For roofs: `strands: {...}` on a material in `model.mjs`,
+  with `blunt` and `down` for cut straw that points down the slope. Phones grow half of them.
+- `view.hearth: true`: outdoor wood fires with several tongues, and smoke without bands. `pebble` in the settings of the living nature: `[layer, metres, how pale the soil, how much broken chalk lies in it]`.
+- `start.above` on a phase in `place.json`: the visit opens with a flight. `{"from": [x, y, z], "look": [x, y, z], "secs": 12}` in plan metres: the picture starts at `from`, looks at `look`, and
+  sinks to the eyes of the visitor, who already stands at the start. While the start card is open the place is seen from above and the card sits low; the flight begins when the card closes, and the guide speaks
+  on the way down. A tap or a key makes it quicker. Optional: `over`, the middle of the shadows during the flight, and `r`, how many metres round it they reach (250). Visitors who asked their device for less movement stand on
+  the ground at once. The viewer keeps the flight steady: each picture is laid over the last ones (`GLIDE` in `render.mjs`), shadows and grass at the landing are made ready before it starts, and the
+  sharpness is tried behind the start card and then kept. `__film(t, dt)` draws the next picture of the flight, to compare neighbours. Choose `from` so that the whole place fits in the picture, and look at it with `__fly(t, n)` in the console (`t` from 0 to 1).
+- `public/places/<slug>/surfaces`: a place's own materials (`tools/places/stonehenge/surfaces.py`), beside the shared ones.
+
+## Stonehenge: sources and what still needs checking
+
+The finished stones at midwinter sunset, where the walk opens, and the village at Durrington Walls on the morning of the same day, about 2500 BCE; also the first ring (about 2900 BCE) and today's ruin.
+
+- Everything is modelled by us from published plans, measures and reports. There is no photograph and no scan in it, neither from English Heritage nor from anybody
+  else, and none was traced. English Heritage asks for consent before photographs taken at its sites are used commercially; that does not touch this work (28 December 2026, not legal advice).
+- Land: open elevation data (`terrain.py`). The village and the stones stand about three kilometres apart; the visitor goes from one to the other with a button.
+- Guesses: heights of the timber posts, roofs, clothes, colours, hair, the number of houses in view, where people and animals stand, and the music. Each is listed under `assumed`.
+- Debated, and said so in the guide: stones or posts in the Aubrey Holes, when the bluestones were set in the double arc, whether the circle was ever complete, and the idea that wood stood for the living and stone for the dead.
+- The fallen stones of today are placed by eye, not from a survey.
+- Nobody knows the language. The murmur (`voices.py`) is made of invented syllables.
+- To check: the volume on Durrington Walls that is announced for 2027. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.

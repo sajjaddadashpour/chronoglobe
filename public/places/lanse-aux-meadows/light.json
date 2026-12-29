@@ -46,6 +46,7 @@
   "exposure": 0.7,
   "adapt": 1.65,
   "sight": true,
+  "steady": true,
   "far": 90000,
   "ground": {
    "worn": [

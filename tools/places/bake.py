@@ -31,15 +31,22 @@ SCALE = 1.6  # brightest value that fits
 SITE = {}  # tools/places/<slug>/site.json, where a place sets its own hour, grid and view
 
 
-def settings(slug):
+OIL = LAMP.copy()
+
+
+def settings(slug, phase=None):
+    """The place's own hour, grid and view; and those of one phase, if site.json gives it an hour of its own ("hours")."""
     global STEP, LOW, HIGH, FINE
     f = f'{ROOT}/tools/places/{slug}/site.json'
     if os.path.exists(f):
         SITE.update(json.load(open(f, encoding='utf-8')))
+        own = SITE.get('hours', {}).get(phase, {})
+        SITE['light'] = {**SITE['light'], **own.get('light', {})}
+        SITE['view'] = {**SITE['view'], **own.get('view', {})}
         s = SITE['light']
         LIGHT.update({k: s[k] for k in LIGHT})
         STEP, LOW, HIGH, FINE = s['step'], s['low'], s['high'], s.get('fine', FINE)  # fine: rays from points indoors
-        LAMP[:] *= s.get('lamp', 1.)
+        LAMP[:] = OIL * s.get('lamp', 1.)
 
 
 def fold(raw):
@@ -280,7 +287,10 @@ def main(slug, only):
     out = {'_doc': 'Written by tools/places/bake.py. Do not edit.', 'step': STEP, 'scale': SCALE, 'folded': True, **LIGHT, **({'view': SITE['view']} if SITE else {}), 'phases': {}, 'made_from': {}}
     for p in place['phases']:
         if only in (None, p['id']):
+            settings(slug, p['id'])
             out['phases'][p['id']] = bake(folder, p['id'], place)
+            if p['id'] in SITE.get('hours', {}):  # this phase is seen at another hour of the day
+                out['phases'][p['id']]['hour'] = {'step': STEP, **LIGHT, 'view': SITE['view']}
             out['made_from'][p['id']] = json.load(open(f'{folder}/build.json'))['phases'][p['id']]['shape']
     with open(f'{folder}/light.json', 'a+', encoding='utf-8') as fh:  # phases may be baked side by side: one writes at a time
         fcntl.flock(fh, fcntl.LOCK_EX)
