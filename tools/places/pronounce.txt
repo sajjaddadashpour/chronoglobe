@@ -27,6 +27,7 @@ aztecs ˈ æ z t ˌ ɛ k s
 babies b ˈ A b i z
 babylonians b ˌ æ b ə l ˈ O n i ə n z
 bactrians b ˈ æ k t ɹ i ə n z
+bakun b ˌ ɑ k ˈ u n
 bank's b ˈ æ ŋ k s
 basins b ˈ A s ə n z
 baskets b ˈ æ s k ə t s
@@ -36,6 +37,7 @@ bedal b ə d ˈ ɑ l
 bedrooms b ˈ ɛ d ɹ ˌ u m z
 begins b ɪ ɡ ˈ ɪ n z
 beheaded b ə h ˈ ɛ d ᵻ d
+behistun b ˈ A h ɪ s t ˌ u n
 believed b ə l ˈ i v d
 belonged b ə l ˈ ɔ ŋ d
 belongs b ᵻ l ˈ ɔ ŋ z
@@ -135,6 +137,7 @@ hill's h ˈ ɪ l z
 hiram h ˈ I ɹ ə m
 histories h ˈ ɪ s t ə ɹ i z
 homelands h ˈ O m l ˌ æ n d z
+hour's ˈ W ə ɹ z
 huayna w ˈ I n ə
 hurst's h ˈ ɜ ɹ s t s
 ingstad ˈ ɪ ŋ s t ɑ d
@@ -170,11 +173,13 @@ makes m ˈ A k s
 man's m ˈ æ n z
 masons m ˈ A s ᵊ n z
 materials m ə t ˈ ɪ ɹ i ə l z
+matezzish m ˌ ɑ t ɛ z ˈ i ʃ
 mau m ˈ W
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 mended m ˈ ɛ n d ᵻ d
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
 minutes m ˈ ɪ n ə t s
+mithra m ˈ ɪ θ ɹ ə
 monuments m ˈ ɑ n j ə m ə n t s
 morimoto m ˌ ɔ ɹ i m ˈ O t O
 mountains m ˈ W n t ə n z
@@ -221,6 +226,7 @@ polybius p ə l ˈ ɪ b i ə s
 preseli p ɹ ə s ˈ ɛ l i
 prisoners p ɹ ˈ ɪ z ə n ə ɹ z
 promised p ɹ ˈ ɑ m ᵻ s t
+promises p ɹ ˈ ɑ m ə s ᵻ z
 provinces p ɹ ˈ ɑ v ᵊ n s ᵻ z
 puts p ˈ ʊ t s
 pytharchos p ˈ I θ ɑ ɹ k ˌ O s
@@ -256,6 +262,7 @@ seals s ˈ i l z
 season's s ˈ i z ᵊ n z
 settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
 shapur ʃ ɑ p ˈ ʊ ɹ
+sherds ʃ ˈ ɜ ɹ d z
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 shouted ʃ ˈ W T ᵻ d
 skeletons s k ˈ ɛ l ə t ᵊ n z
@@ -288,7 +295,9 @@ ubaydu u b ˈ I d u
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unloaded ʌ n l ˈ O d ᵻ d
 uprights ˈ ʌ p ɹ ˌ I t s
+uvadaicaya ˌ u v ə d ˌ I ʧ ə j ˈ ɑ
 uzza ˈ u z ə
+vahyazdata v ˌ ɑ h j ə z d ˈ ɑ t ə
 valleys v ˈ æ l i z
 verano v ə ɹ ˈ ɑ n O
 vettii v ˈ ɛ t i ˌ I
