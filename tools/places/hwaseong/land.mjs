@@ -68,7 +68,7 @@ export class Land {
 export function soil(S, land, ways, bare = []) {
   S.nature = chart([-345, -130, 215, 210], .75, (x, y) => {
     const p = sd(pond, x, y), c = near(stream, x, y), q = c.d - halfAt(y); if (p < -.6 || (q < -.8)) return [.7, .9, 0, q < -.8 ? .95 : .1];
-    let b = 0; for (const [line, w] of ways) { const d = near(line, x, y).d; b = Math.max(b, 1 - ease(w * .55, w * 1.35, d + .5 * noise(x / 1.7, y / 1.7, 2))); } for (const [poly, k] of bare) if (inside(poly, x, y)) b = Math.max(b, k);
+    let b = 0; for (const [line, w] of ways) { const d = near(line, x, y).d; b = Math.max(b, 1 - ease(w * .55, w * 1.35, d + .5 * noise(x / 1.7, y / 1.7, 2))); } for (const [poly, k] of bare) b = Math.max(b, k * (1 - ease(-4, 1.5, sd(poly, x, y) + 1.6 * noise(x / 3.1, y / 3.1, 7))));
     const wet = Math.max(.12, .62 * (1 - ease(.2, 3.2, p)), .5 * (1 - ease(-.4, 2.2, q))), grow = (1 - b) * (.34 + .3 * noise(x / 9, y / 9, 5) + .5 * (1 - ease(.4, 4, p))); return [b, wet, clamp(grow, b > .6 ? 0 : .12, 1), 0];
   });
 }
