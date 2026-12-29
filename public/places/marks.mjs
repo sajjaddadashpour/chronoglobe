@@ -18,12 +18,12 @@ void main(){ vec2 u=gl_FragCoord.xy*uPx; if(texture(tDepth,u).r>=1.) discard; ve
   if(D>uReach) discard; if(D>seg(g,vN.xy,a)+2e-4||D>=seg(g,b,vN.zw)-2e-4) discard; // the next piece draws it
   vec3 px=at(u+vec2(uPx.x,0.))-p, mx=p-at(u-vec2(uPx.x,0.)), py=at(u+vec2(0.,uPx.y))-p, my=p-at(u-vec2(0.,uPx.y)); vec3 n=normalize(cross(dot(px,px)<dot(mx,mx)?px:mx,dot(py,py)<dot(my,my)?py:my)); // the nearer neighbours, so that edges do not smear
   float flat_=smoothstep(.55,.8,abs(n.y))*(1.-smoothstep(.35,.7,abs(p.y-mix(vL.x,vL.y,k)))); if(flat_<=0.) discard;
-  float far=length(p-uEye), out_=sign(d.x*(g.y-a.y)-d.y*(g.x-a.x)), foot=far*uPx.y*1.3, up=max(.12,abs(dot(normalize(p-uEye),n))), w=max(.08,foot*1.5), soft=foot/mix(1.,up,.5)+.012;
+  float far=length(p-uEye), out_=sign(d.x*(g.y-a.y)-d.y*(g.x-a.x)), foot=far*uPx.y*1.3, up=max(.12,abs(dot(normalize(p-uEye),n))), w=max(mix(.004,.08,uGlow),foot*mix(.9,1.5,uGlow)), soft=foot/mix(1.,up,.5)+.012;
   float s=vL.z<0.?1.:smoothstep(-.06,.06,abs(fract((vL.z+k*L)/1.6)-.5)-.19), core=(1.-smoothstep(w,w+soft,D))*s, edge=(1.-smoothstep(w*1.9,w*1.9+soft*1.5,D))*s; float glow=pow(1.-D/uReach,1.7)*(out_>0.?1.:.4)*(vL.z<0.?.72:.38)*uGlow;
-  float seen=uShow*(1.-smoothstep(140.,420.,far)); vec3 warm=vec3(1.,.62,.08), ink=vec3(.45,.20,.03); vec3 c=mix(mix(warm,ink,edge*.85),vec3(1.,.95,.78),core); float o=max(max(core*.96,edge*.62),glow)*flat_*seen*(1.-clamp(texture(tCover,u).a,0.,1.)); oC=vec4(c,o); }`;
+  float seen=uShow*(1.-smoothstep(140.,420.,far)); vec3 warm=vec3(1.,.62,.08), ink=vec3(.45,.20,.03); vec3 c=mix(mix(warm,ink,edge*.85),vec3(1.,.95,.78),core); float o=max(max(core*mix(.42,.96,uGlow),edge*mix(.18,.62,uGlow)),glow)*flat_*seen*(1.-clamp(texture(tCover,u).a,0.,1.)); oC=vec4(c,o); }`;
 
 export class Marks {
-  // glow: how strongly the ground beside the line is tinted
+  // glow: how strongly the ground beside the line is tinted, and how bold the line itself is
   constructor() { this.scene = new THREE.Scene(); this.show = this.glow = 1; this.mesh = null; }
   // list: the place's marks in this phase. ground(x, y): height of the ground there.
   set(list, ground) {
