@@ -105,4 +105,4 @@ jobs:
           for f in look/*; do echo "@@ $f"; base64 -w 3000 $f; echo "@@ end"; done
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: main-page-pictures-${{ matrix.what }}, path: shots, if-no-files-found: ignore}
+        with: {name: 'main-page-pictures-${{ matrix.what }}', path: shots, if-no-files-found: ignore}
