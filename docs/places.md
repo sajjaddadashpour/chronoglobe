@@ -484,3 +484,24 @@ slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on
 - `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
   lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
 - On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
+
+## Chang'an: sources and what still needs checking
+
+The West Market at noon in 677, the "Persian temple" in the ward north of it in 678, the city laid out on fields in 582, and the city taken apart in 904.
+It opens with a flight over the whole city at every date.
+
+- Everything is modelled by us from published measures. No museum piece is copied closely and no museum scan, photograph or traced plan is in it. We read China's
+  rules on relics in December 2026 and found nothing that holds back a free site with its own models. This is our reading, not legal advice; read it again before the site earns money.
+- Main sources: reports on the digs in the West Market (1959 to 2022), the Chang'an zhi (book 10, where the temple stood), the Old Tang History, the Zizhi tongjian (book 264),
+  Encyclopaedia Iranica on the last Sasanians in China, and Valerie Hansen on the Sogdian merchants. `place.json` lists what each one supports.
+- Measured: the size of the market and the width of its streets, the ditches with planks and posts, the wheel ruts, the stone slab bridge, the width and depth of the shops,
+  the sunken bone workshops, the grid of the wards.
+- Guessed: everything above the ground. The market tower, the office and the inn follow what is known of Tang timber building; the plan and the look of the temple are ours; so are goods, signs,
+  faces and which trade had which plot. Each is listed under `assumed`.
+- Debated, and said so in the guide: whether the "Persian temple" of 677 was Christian or Zoroastrian. A switch shows both readings.
+- 677 and not 675: in 675 the court was in Luoyang.
+- `tools/places/changan`: `timber.mjs` is a kit for Tang timber buildings (columns, brackets, curved tiled roofs) that takes sizes, so other places can use it; `afar.mjs` makes the wards seen from the air;
+  `glyphs.py` turns the few signs into outlines, so that no font is sent; `surfaces.py`, `sculptures.py`, `people.py`, `terrain.py`, `voices.py`, `beats.py` and `music.py` write what `build.mjs` does not.
+- New in the shared viewer: a flame that belongs to one reading of a debated part is only drawn while that reading is shown.
+- To check: He Suili's full dig papers could not be opened, so measures come from later reports. The line heard in the temple is Middle Persian, said by a computer voice
+  with a rough pronunciation that no specialist has checked. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.

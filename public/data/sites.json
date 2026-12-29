@@ -1051,5 +1051,18 @@
 "url": "https://en.wikipedia.org/wiki/Taosi",
 "desc": "Archaeological site in Xiangfen County, Shanxi, China",
 "curated": "Taosi"
+},
+{
+"title": "Chang'an",
+"qid": "Q6501000",
+"lat": 34.3083,
+"lng": 108.8583,
+"start": 582,
+"end": 904,
+"approx": true,
+"img": "Giant Wild Goose Pagoda.jpg",
+"url": "https://en.wikipedia.org/wiki/Chang%27an",
+"desc": "Sui and Tang capital of China, under today's Xi'an, Shaanxi",
+"curated": "Chang'an"
 }
 ]

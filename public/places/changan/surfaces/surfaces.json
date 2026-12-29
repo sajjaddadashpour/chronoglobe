@@ -1,0 +1,132 @@
+{
+ "_doc": "Written by tools/places/changan/surfaces.py. Do not edit.",
+ "px": 1024,
+ "layers": [
+  {
+   "name": "limestone",
+   "size": 1.6,
+   "mean": [
+    0.4544,
+    0.402,
+    0.3137
+   ]
+  },
+  {
+   "name": "polished",
+   "size": 1.0,
+   "mean": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "name": "masonry",
+   "size": 2.72,
+   "mean": [
+    0.2994,
+    0.2823,
+    0.247
+   ]
+  },
+  {
+   "name": "ashlar",
+   "size": 2.04,
+   "mean": [
+    0.2831,
+    0.2727,
+    0.2443
+   ]
+  },
+  {
+   "name": "plaster",
+   "size": 3.4,
+   "mean": [
+    0.76,
+    0.715,
+    0.62
+   ]
+  },
+  {
+   "name": "mudbrick",
+   "size": 3.2,
+   "mean": [
+    0.52,
+    0.405,
+    0.265
+   ]
+  },
+  {
+   "name": "cedar",
+   "size": 1.4,
+   "mean": [
+    0.5,
+    0.345,
+    0.245
+   ]
+  },
+  {
+   "name": "earth",
+   "size": 3.0,
+   "mean": [
+    0.52,
+    0.415,
+    0.285
+   ]
+  },
+  {
+   "name": "steppe",
+   "size": 6.0,
+   "mean": [
+    0.4199,
+    0.37,
+    0.19
+   ]
+  },
+  {
+   "name": "rock",
+   "size": 1.0,
+   "mean": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "cloth",
+   "size": 0.8,
+   "mean": [
+    0.7232,
+    0.7232,
+    0.7232
+   ]
+  },
+  {
+   "name": "rooftile",
+   "size": 1.6,
+   "mean": [
+    0.2823,
+    0.2796,
+    0.2565
+   ]
+  },
+  {
+   "name": "lacquer",
+   "size": 1.4,
+   "mean": [
+    0.6156,
+    0.6145,
+    0.6136
+   ]
+  },
+  {
+   "name": "silk",
+   "size": 0.6,
+   "mean": [
+    0.7279,
+    0.7279,
+    0.7279
+   ]
+  }
+ ]
+}

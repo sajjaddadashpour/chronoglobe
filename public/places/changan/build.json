@@ -1,0 +1,141 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/changan/place.json": "9785d6323ef1406198cf1f88d3abdd6d3e6ba698dcea8509706f60b94d376805",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/changan/model.mjs": "5f986f15e8882aa9a000944ff82f9b9c8b6cb93df43ae49a60f749b349632f28",
+  "tools/places/changan/terrain.json": "208a791166607ed90be0564c895443e85ef105ceded1596c27258d3af5bbe693",
+  "public/places/changan/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/changan/afar.mjs": "3e1bceef84d0dcf34ea21cc2127643e160b0ef9803aaa3b4eec2a8d059a78a9f",
+  "tools/places/changan/glyphs.json": "059ceb9c4537f97fde6ac23ff1afe4a141c3105bc2edabafff5518198f39a594",
+  "tools/places/changan/goods.mjs": "e6ce870fb5e7d24432b90c766bd7f21ab579305027239d78cd1abb036870ed09",
+  "tools/places/changan/land.mjs": "b95992f805bc96d4a3b6a010eb28f84db7067735a32aed5e59810e5c5dd79de2",
+  "tools/places/changan/life.mjs": "39fa48537d7b8d2f456b7a24b4c8fb080473eaa990bcc6386dd4e05af0b8d160",
+  "tools/places/changan/market.mjs": "ea3791d824718a5fca79487f8bff89fba6a546c2525bc0658e9057f1e7ea6175",
+  "tools/places/changan/timber.mjs": "b0901408e8312da4b8f6ff57c38745c9a91b4f611c2e7e81bb5ad3b156928e49",
+  "tools/places/changan/times.mjs": "bd396d50c20b405420f58cff2cdf1c731f32f4b3e4cc79960bcef0038aa6cb62",
+  "tools/places/changan/ward.mjs": "b6613b829a7e25105ccf8c0100a70b1cfd2e2dc86545bf5da23374585f19b690"
+ },
+ "phases": {
+  "before": {
+   "elements": [
+    "animals",
+    "camp",
+    "fields",
+    "fires",
+    "first-wall",
+    "hills",
+    "land",
+    "people",
+    "ropes",
+    "trees",
+    "village",
+    "wells"
+   ],
+   "triangles": 4969660,
+   "bytes": 1135892,
+   "shape": "3ffb52b8033f2f07efc3447a97d89101458e5c04a2b09d46ce9744dfcb25735d",
+   "files": {
+    "model-before.glb": "05f0110f047459e6cf3863a7584f23e71763e9fe786705c08fd28f7011dff161",
+    "walk-before.json": "35ed869da883d9a37fc7dec303effcd752177770af415494aa4496e3fb57b04d",
+    "afar-before.glb": "ace2b06ad471f339001aaf0c133838537e5e62ba053f860b24e46f76d164a2b3",
+    "nature-before.bin.gz": "1768c9889f74341c29ad1430388f9c2f32cdaff021de656a02fc9ca4fdde73c6"
+   }
+  },
+  "complete": {
+   "elements": [
+    "animals",
+    "bone-workshop",
+    "bridge",
+    "ditches",
+    "drum-tower",
+    "fires",
+    "food",
+    "goods",
+    "hills",
+    "houses",
+    "inn",
+    "jeweller",
+    "land",
+    "market-wall",
+    "office",
+    "people",
+    "shops",
+    "silk-shop",
+    "street",
+    "trees"
+   ],
+   "triangles": 69950974,
+   "bytes": 10728660,
+   "shape": "08eea0672ba08befbb9cf7124e1c38500f4cde9845b6325b7bd4b2ca09a3317c",
+   "files": {
+    "model-complete.glb": "550bbefa1b9cdf269d01d4fd7517f9c1d3c3a47e6edf6cc861aae3cf2b28cdee",
+    "walk-complete.json": "f2b031561203b7871246500755d5acb25968d3beb28d67965076b98b50f6ed9f",
+    "afar-complete.glb": "866bb32c9185cf22e531a6e2dd5887cfcde36bfc80b8f098e471d6538ee9b1f3",
+    "nature-complete.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
+   }
+  },
+  "temple": {
+   "elements": [
+    "animals",
+    "avenue",
+    "fires",
+    "hills",
+    "houses",
+    "land",
+    "market-far",
+    "market-wall",
+    "people",
+    "shops",
+    "temple",
+    "temple-court",
+    "temple-goods",
+    "temple-inside",
+    "trees",
+    "ward-gate",
+    "ward-street",
+    "ward-wall"
+   ],
+   "triangles": 45409430,
+   "bytes": 7861836,
+   "shape": "8a550789bbbf62e5aac12d649e474a8786b4ee2aacaaf1c0e42314b5a0760c15",
+   "files": {
+    "model-temple.glb": "ef899046134bf2c21e08a38a151d60d6367d41943f9a57e8aefe4c583e9285dd",
+    "walk-temple.json": "fc57a3e32fd6e12e72c698589f7b5117b45872effba7d6474aa49f79dee37461",
+    "afar-temple.glb": "f1e5c82fdf75366c6b1d542277f23fe2cd346127f293f9c1513bb8b9a45ef068",
+    "nature-temple.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
+   }
+  },
+  "end": {
+   "elements": [
+    "animals",
+    "bridge",
+    "ditches",
+    "drum-tower",
+    "hills",
+    "houses",
+    "inn",
+    "land",
+    "market-wall",
+    "office",
+    "people",
+    "shops",
+    "street",
+    "timber-heaps",
+    "trees"
+   ],
+   "triangles": 12598216,
+   "bytes": 3911780,
+   "shape": "cfa22b882982fea9477bd7c85ba8012d85885025c9d54959f7307c00b74f531e",
+   "files": {
+    "model-end.glb": "19c851952559daa7109c5dfaacde5433b1ce7ff343c5dfac132e14b89ecfe9ca",
+    "walk-end.json": "8510ef7dc5dde2cda6b8c1a5159637870b0525ecf75214fc7b59f3a6f32107c5",
+    "afar-end.glb": "933804438b2cef5f7083991c851d5287f719a870cbc7738d6f0673938249b065",
+    "nature-end.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
+   }
+  }
+ }
+}

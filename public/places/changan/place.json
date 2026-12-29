@@ -1,0 +1,2508 @@
+{
+ "_doc": "The shared place file for Tang Chang’an: phases, parts, labels, sources, guided path. Rules: docs/places.md. Plan metres from the middle of the north-east crossroads of the West Market.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "changan",
+ "name": "Chang’an, the Tang capital",
+ "site": "Chang'an",
+ "summary": "Walk through the West Market of Chang’an in 677, when camels from Central Asia ended their road here, and meet Peroz, son of the last Sasanian king of Persia, in exile. See the city being laid out in 582 and taken apart in 904.",
+ "reviewed": null,
+ "frame": {
+  "_doc": "Plan axes in metres: x to the east, y to the north, z up from the street. The zero point is the middle of the north-east crossroads of the West Market.",
+  "origin": {
+   "lat": 34.2475,
+   "lng": 108.91
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "debated",
+   "why": "The market, its streets and the bridge follow the measures of the dig. The point on the globe is ours, right to about a hundred metres. Shops, inn, tower and temple have no known place.",
+   "sources": [
+    "dig2022",
+    "subai"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "A city drawn on fields",
+   "from": null,
+   "to": 582,
+   "year": 582,
+   "date": "582",
+   "text": "The plain near today’s Xi’an, China. An emperor has ordered a new capital on open land. Ropes mark the streets, and the first walls of rammed earth go up.",
+   "start": {
+    "at": [
+     -140,
+     450.4
+    ],
+    "look": [
+     -112,
+     500,
+     1
+    ],
+    "above": {
+     "from": [
+      -330,
+      300,
+      150
+     ],
+     "look": [
+      -90,
+      540,
+      0
+     ],
+     "secs": 12,
+     "r": 260
+    }
+   },
+   "sources": [
+    "washington",
+    "changanzhi",
+    "heng1995"
+   ],
+   "onward": {
+    "to": "complete",
+    "say": "See the city a century later"
+   }
+  },
+  {
+   "id": "complete",
+   "name": "Noon in the West Market",
+   "from": 583,
+   "to": 677,
+   "year": 677,
+   "date": "677, noon",
+   "text": "Chang’an, near today’s Xi’an in China, capital of the Tang empire and probably the largest city on earth. The drum opens the West Market, where the roads from Central Asia end. A Persian prince in exile is on his way to the emperor’s officials.",
+   "start": {
+    "at": [
+     2.2,
+     -5.2
+    ],
+    "look": [
+     -19,
+     -20,
+     6.5
+    ],
+    "above": {
+     "from": [
+      -520,
+      -640,
+      390
+     ],
+     "look": [
+      190,
+      250,
+      0
+     ],
+     "secs": 14,
+     "r": 330
+    }
+   },
+   "sources": [
+    "dig2022",
+    "iranica-sasanians",
+    "jiutangshu"
+   ],
+   "onward": {
+    "to": "temple",
+    "say": "Follow Peroz to the temple he asked for"
+   }
+  },
+  {
+   "id": "temple",
+   "name": "The Persian temple",
+   "from": 678,
+   "to": 903,
+   "year": 678,
+   "date": "678, evening",
+   "text": "The Liquan ward, north of the West Market. Here Peroz, son of the last Sasanian king, asked to found a “Persian temple”. We show it as it may have looked a year later, just before the gates are shut for the night.",
+   "start": {
+    "at": [
+     -150,
+     455
+    ],
+    "look": [
+     -154,
+     478,
+     3
+    ],
+    "above": {
+     "from": [
+      -430,
+      300,
+      190
+     ],
+     "look": [
+      -50,
+      610,
+      0
+     ],
+     "secs": 13,
+     "r": 270
+    }
+   },
+   "sources": [
+    "changanzhi",
+    "iranica-sasanians"
+   ],
+   "onward": {
+    "to": "end",
+    "say": "See how the city ended"
+   }
+  },
+  {
+   "id": "end",
+   "name": "The city is taken apart",
+   "from": 904,
+   "to": null,
+   "year": 904,
+   "date": "904",
+   "text": "A warlord moves the court to Luoyang and has Chang’an pulled down for its timber. The same crossroads of the West Market, with roofs stripped and beams stacked for the river. The last stop tells what is here today.",
+   "start": {
+    "at": [
+     1.8,
+     -5.6
+    ],
+    "look": [
+     -18,
+     -18,
+     6
+    ],
+    "above": {
+     "from": [
+      -470,
+      -560,
+      330
+     ],
+     "look": [
+      110,
+      160,
+      0
+     ],
+     "secs": 13,
+     "r": 320
+    }
+   },
+   "sources": [
+    "zztj",
+    "dig2022"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "Land",
+  "start": "The beginning, 582",
+  "market": "The West Market",
+  "ward": "The wards",
+  "temple": "The Persian temple",
+  "finish": "The end, 904",
+  "far": "The city from above",
+  "life": "Life",
+  "sound": "Sound"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "The plain",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A wide, level plain of yellow earth between the Wei River and the mountains.",
+   "assumed": [
+    "The ground is drawn quite level. The old surface rose and fell by some metres, and today’s city hides it."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "Heights measured from space."
+    },
+    {
+     "id": "changan-wiki",
+     "says": "The city lay on the plain south of the Wei."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "hills",
+   "building": "land",
+   "name": "The Qinling Mountains",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A wall of mountains about 30 km to the south, more than 2,000 metres above the plain.",
+   "assumed": [
+    "The green on them."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "Heights measured from space."
+    },
+    {
+     "id": "changan-wiki",
+     "says": "The mountains south of the city."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "street",
+   "building": "market",
+   "name": "The streets of the market",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Four main streets, about 16 metres wide, crossing like the sign 井. Wheels cut deep ruts into them.",
+   "assumed": [
+    "Where each rut runs.",
+    "The height of the street’s middle."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Four streets about 16 metres wide, with dense wheel ruts."
+    },
+    {
+     "id": "dig2006",
+     "says": "More than 2,500 square metres of the north-east crossroads were uncovered."
+    },
+    {
+     "id": "museum2010",
+     "says": "The crossroads and the ruts can be seen in the museum over the site."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "ditches",
+   "building": "market",
+   "name": "Ditches along the streets",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Open ditches on both sides of each street carried the rain away. In the early years planks and posts held their sides. Later they were lined with brick.",
+   "assumed": [
+    "The planks that cross them, and their places.",
+    "That these stretches still had wood in 677."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Ditches on both sides, first with planks and posts, later with brick, about 90 cm to a metre wide."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "bridge",
+   "building": "market",
+   "name": "The stone bridge",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Seven stone slabs, held together with iron, lay over the ditch north of the crossroads. Together they are 5.5 metres long and 1.75 metres wide.",
+   "assumed": [
+    "On which side of the street it lay.",
+    "That it was already there in 677."
+   ],
+   "sources": [
+    {
+     "id": "dig2006",
+     "says": "A bridge of seven stone slabs joined with iron, north of the crossroads."
+    },
+    {
+     "id": "dig2022",
+     "says": "5.5 by 1.75 metres."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "market-wall",
+   "building": "market",
+   "name": "The market wall and its gates",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A wall of rammed earth ran round the market, 1,031 metres from north to south and 927 from east to west.",
+   "assumed": [
+    "Its height, about 4 metres.",
+    "The gatehouses.",
+    "The small roof of tiles on top."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Size of the market, and a wall about 4 metres thick at its base."
+    },
+    {
+     "id": "changanzhi",
+     "says": "Each market had two gates on every side (said of the East Market)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "shops",
+   "building": "market",
+   "name": "The shops",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Shops stood side by side along all the streets. The dig found them 2.5 to 9 metres wide and a little more than 3 metres deep.",
+   "assumed": [
+    "Everything above the ground: posts, roofs, colours.",
+    "What each shop sold.",
+    "The signboards. We wrote them in a modern hand."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Rows of small shops of one to three bays, and finds of many trades."
+    },
+    {
+     "id": "nanchan",
+     "says": "How timbers were joined in the oldest hall that stands."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "drum-tower",
+   "building": "market",
+   "name": "The market tower",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A tower with a drum. Trade began at noon with 300 beats of the drum and ended before sunset with 300 beats of the gong.",
+   "assumed": [
+    "The whole building, its place and its height.",
+    "The sign, which says “market office”."
+   ],
+   "sources": [
+    {
+     "id": "liudian",
+     "says": "300 drum beats at noon and 300 gong beats shortly before sunset."
+    },
+    {
+     "id": "dig2022",
+     "says": "The market had offices in its middle block."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "office",
+   "building": "market",
+   "name": "The market office",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Officials watched prices, weights and measures.",
+   "assumed": [
+    "The building. The office lay in the middle block, some 100 metres from here; we moved it close to the tower.",
+    "Scales, weights and measures on the table."
+   ],
+   "sources": [
+    {
+     "id": "changanzhi",
+     "says": "The market office, and the office for level prices, stood in the West Market."
+    },
+    {
+     "id": "liudian",
+     "says": "Rules for the officers of the markets."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "inn",
+   "building": "market",
+   "name": "The inn for merchants",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Inns with store rooms stood round the markets. Travellers slept there and locked up their goods.",
+   "assumed": [
+    "The whole building and its place.",
+    "The sign, which says “inn and store”."
+   ],
+   "sources": [
+    {
+     "id": "changanzhi",
+     "says": "Stores stood on all four sides of the market, with rare goods from everywhere (said of the East Market)."
+    },
+    {
+     "id": "hansen-trade",
+     "says": "Sogdian merchants lived in Chang’an and traded from there."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "silk-shop",
+   "building": "market",
+   "name": "The silk shop",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Silk was cloth and also money. Taxes, pay and loans were counted in bolts.",
+   "assumed": [
+    "The shop and its colours."
+   ],
+   "sources": [
+    {
+     "id": "hansen-trade",
+     "says": "A loan of 275 bolts of silk. A camel cost 14 bolts in 673."
+    },
+    {
+     "id": "dig2022",
+     "says": "Shops of one to three bays."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "jeweller",
+   "building": "market",
+   "name": "The jeweller",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Beads and stones came from far away: crystal, agate, amethyst and sapphire were found along the South Street.",
+   "assumed": [
+    "The shop. The finds came from the South Street, about 340 metres from here.",
+    "Each object on the table."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Crystal, agate, amethyst and sapphire, with beads and bone hairpins, in the middle of the South Street."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "bone-workshop",
+   "building": "market",
+   "name": "The bone carver’s workshop",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Hairpins, combs and dice were cut here from bone. The workshop was sunk about 70 cm into the ground.",
+   "assumed": [
+    "We built one like it near the crossroads. The real one lay near the South Street, about 330 metres to the south-west.",
+    "The roof, the benches and the tools."
+   ],
+   "sources": [
+    {
+     "id": "bone2022",
+     "says": "1,412 pieces, of which 891 are sawn-off waste, from ten kinds of animals."
+    },
+    {
+     "id": "dig2022",
+     "says": "Workshops sunk about 70 cm into the ground."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "food",
+   "building": "market",
+   "name": "The bakery",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Flat cakes with sesame, called hu cakes after the peoples of the west, baked on the wall of a clay oven.",
+   "assumed": [
+    "The shop, the oven and the cakes."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Finds of food trades at the east end of the South Street."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "goods",
+   "building": "market",
+   "name": "Carts, jars and bales",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Things that stand about in any market.",
+   "assumed": [
+    "Each object and its place."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Ruts of many carts, and broken pots by the thousand."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "houses",
+   "building": "ward",
+   "name": "Houses behind the streets",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Low houses of timber and earth with tiled roofs, set round small yards.",
+   "assumed": [
+    "All of them. Few houses of Chang’an have been dug."
+   ],
+   "sources": [
+    {
+     "id": "buzheng2026",
+     "says": "Two joined yards with rammed-earth walls, wells and brick cellars in the next ward."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "market-far",
+   "building": "ward",
+   "name": "Roofs of the market",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Seen from the avenue: the northern shops and houses of the West Market.",
+   "assumed": [
+    "Each roof."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "The plan of the market."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "trees",
+   "building": "land",
+   "name": "Trees",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Trees stood in yards and in rows along the great avenues.",
+   "assumed": [
+    "Their kinds and places."
+   ],
+   "sources": [
+    {
+     "id": "heng1995",
+     "says": "The roads were of beaten earth and lined with trees."
+    },
+    {
+     "id": "changan-wiki",
+     "says": "Scholar trees, elms and pines on the avenues."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "avenue",
+   "building": "ward",
+   "name": "The avenue to the Jinguang Gate",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A road of beaten earth, about 120 metres wide, between the market and the ward. It led to the western gate, and so to the roads of Central Asia.",
+   "assumed": [
+    "Its exact edges."
+   ],
+   "sources": [
+    {
+     "id": "heng1995",
+     "says": "Principal avenues were 120 to 134 metres wide, with ditches about 3 metres wide on both sides."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "standing",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "ward-wall",
+   "building": "ward",
+   "name": "The ward wall",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Each of the more than hundred wards had its own wall of rammed earth.",
+   "assumed": [
+    "Height and thickness."
+   ],
+   "sources": [
+    {
+     "id": "heng1995",
+     "says": "Wards behind walls, with gates."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "standing",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "ward-gate",
+   "building": "ward",
+   "name": "The south gate of the Liquan ward",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "At dusk the drums sounded, and the gates of the wards were shut for the night.",
+   "assumed": [
+    "The gatehouse, its sign and the drum beside it."
+   ],
+   "sources": [
+    {
+     "id": "heng1995",
+     "says": "Gates were opened and closed by the beat of drums."
+    },
+    {
+     "id": "changanzhi",
+     "says": "The ward’s name means sweet spring."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "ward-street",
+   "building": "ward",
+   "name": "The street of the ward",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A street of trodden earth, with a lane that leads east.",
+   "assumed": [
+    "Its place. A street in the next ward was 11 metres wide, so ours is too."
+   ],
+   "sources": [
+    {
+     "id": "buzheng2026",
+     "says": "A ward street about 11 metres wide."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "temple",
+   "building": "temple",
+   "name": "The hall of the Persian temple",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "In 677 Peroz asked leave to found a “Persian temple” in this ward. No trace of it has been found.",
+   "assumed": [
+    "The whole building. We gave it the form of a Chinese hall, as later churches and temples of foreigners in China had.",
+    "That it was finished by 678."
+   ],
+   "sources": [
+    {
+     "id": "changanzhi",
+     "says": "In the second year of Yifeng (677) Peroz asked to set up a Persian temple in the south-east of the ward."
+    },
+    {
+     "id": "iranica-sasanians",
+     "says": "Peroz asked for the temple in 677."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "temple-inside",
+   "building": "temple",
+   "name": "What the hall was for",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "“Persian temple” could mean a church or a fire temple. Scholars are divided.",
+   "assumed": [
+    "Every object in the hall."
+   ],
+   "sources": [
+    {
+     "id": "iranica-sasanians",
+     "says": "Leslie and Forte thought it was a Christian church."
+    },
+    {
+     "id": "changanzhi",
+     "says": "Calls it only a Persian temple."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "standing",
+    "end": "absent"
+   },
+   "readings": [
+    {
+     "id": "church",
+     "name": "A Christian church",
+     "says": "In the 7th century the Chinese called the churches of the East “Persian temples”. Leslie and Forte took this one for a church.",
+     "sources": [
+      "iranica-sasanians",
+      "changanzhi"
+     ]
+    },
+    {
+     "id": "fire",
+     "name": "A fire temple",
+     "says": "The Sasanian kings were Zoroastrians, and a prince might have wanted a fire of his own. The records call other fire temples by another name, which speaks against it.",
+     "sources": [
+      "iranica-sasanians",
+      "changanzhi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temple-court",
+   "building": "temple",
+   "name": "The temple yard",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A gate, a paved way, a stone lamp and rooms at the sides.",
+   "assumed": [
+    "All of it.",
+    "The sign, which says “Persian temple”."
+   ],
+   "sources": [
+    {
+     "id": "changanzhi",
+     "says": "A Persian temple stood in the south-east of the ward."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "temple-goods",
+   "building": "temple",
+   "name": "Gifts and stores",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Lamps, mats, a chest, bales on a cart.",
+   "assumed": [
+    "Each object."
+   ],
+   "sources": [
+    {
+     "id": "changanzhi",
+     "says": "A Persian temple stood here."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "standing",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "first-wall",
+   "building": "start",
+   "name": "A wall of rammed earth",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Workers pour loose earth between boards and beat it hard, layer upon layer. The walls of Chang’an were made like this.",
+   "assumed": [
+    "The state of this wall in 582.",
+    "Ladders, baskets and rammers."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "The market wall was of rammed earth."
+    },
+    {
+     "id": "heng1995",
+     "says": "City and wards were laid out as a grid."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "temple": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "ropes",
+   "building": "start",
+   "name": "Pegs and ropes",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "They mark where streets will run.",
+   "assumed": [
+    "All of it. We know the grid, not how it was staked out."
+   ],
+   "sources": [
+    {
+     "id": "heng1995",
+     "says": "The regular grid of wards and streets."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "temple": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "wells",
+   "building": "start",
+   "name": "Sweet-water wells",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Seven wells with sweet water were found here when the city was begun, so the ward was called Liquan, Sweet Spring.",
+   "assumed": [
+    "Their places, their kerbs and the lifting pole."
+   ],
+   "sources": [
+    {
+     "id": "changanzhi",
+     "says": "Seven sweet wells were found in 582, and the ward was named after them."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "temple": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "fields",
+   "building": "start",
+   "name": "Fields of millet",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The new city was laid over farmland.",
+   "assumed": [
+    "The crop and every field."
+   ],
+   "sources": [
+    {
+     "id": "washington",
+     "says": "An entirely new city was built south of the old one."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "temple": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "camp",
+   "building": "start",
+   "name": "Tents of the workers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Many hands were needed.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "washington",
+     "says": "An entirely new city was built."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "temple": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "village",
+   "building": "start",
+   "name": "Farmhouses",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People already lived on this land.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "washington",
+     "says": "The new city lay south of the old one."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "temple": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "timber-heaps",
+   "building": "finish",
+   "name": "Beams and broken tiles",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Houses were taken down and their timber was carried to the river.",
+   "assumed": [
+    "Each stack, cart and ladder."
+   ],
+   "sources": [
+    {
+     "id": "zztj",
+     "says": "The palaces, offices and homes were torn down, and the timber floated down the Wei."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "absent",
+    "end": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Officials, porters, women, Sogdian merchants, monks, a drummer, and Peroz.",
+   "assumed": [
+    "Who they are and where they stand.",
+    "Faces and bodies. They are nobody’s portrait, not even Peroz.",
+    "Colour and cut of each dress."
+   ],
+   "sources": [
+    {
+     "id": "yatsenko",
+     "says": "The dress of Sogdians in China."
+    },
+    {
+     "id": "weimao",
+     "says": "A wide hat with a veil for women outdoors."
+    },
+    {
+     "id": "iranica-sasanians",
+     "says": "Peroz lived in Chang’an."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "standing"
+   },
+   "why": "We know who came here, not who stood where."
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Animals",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Camels with two humps, horses, cattle, donkeys and dogs.",
+   "assumed": [
+    "Each animal."
+   ],
+   "sources": [
+    {
+     "id": "bone2022",
+     "says": "Bones of camel, horse, cattle and donkey."
+    },
+    {
+     "id": "hansen-trade",
+     "says": "Two camels, four cattle and a donkey went with Cao Yanyan."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "standing"
+   },
+   "why": "They were here. These ones are ours."
+  },
+  {
+   "id": "fires",
+   "building": "life",
+   "name": "Fires and lamps",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Ovens, a cooking fire, lamps.",
+   "assumed": [
+    "Each fire."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Workshops and food trades."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "absent"
+   },
+   "why": "Fires were part of daily life. These are ours."
+  },
+  {
+   "id": "city",
+   "building": "far",
+   "name": "The city of Chang’an",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "More than a hundred wards inside a wall, about 9.7 km from east to west and 8.6 km from north to south. About 84 square kilometres, home to several hundred thousand people, perhaps a million.",
+   "assumed": [
+    "Every house.",
+    "The lines of the wards, to some tens of metres."
+   ],
+   "sources": [
+    {
+     "id": "subai",
+     "says": "The plan of the city."
+    },
+    {
+     "id": "washington",
+     "says": "84 square kilometres."
+    },
+    {
+     "id": "changan-wiki",
+     "says": "More than a hundred wards, and 800,000 to a million people by most estimates."
+    }
+   ],
+   "phases": {
+    "before": "started",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed",
+   "afar": true
+  },
+  {
+   "id": "palace",
+   "building": "far",
+   "name": "The palace and the Imperial City",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The emperor lived in the north, with the offices of the state in front of him.",
+   "assumed": [
+    "Every hall."
+   ],
+   "sources": [
+    {
+     "id": "subai",
+     "says": "Palace City and Imperial City in the middle of the north side."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed",
+   "afar": true
+  },
+  {
+   "id": "pagoda",
+   "building": "far",
+   "name": "The Great Wild Goose Pagoda",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Built in 652 for the books that the monk Xuanzang had brought from India. It still stands, rebuilt and higher.",
+   "assumed": [
+    "Its form in 677: five storeys, as told of the first one."
+   ],
+   "sources": [
+    {
+     "id": "changan-wiki",
+     "says": "The pagoda, first built in 652, still stands in Xi’an."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "canal",
+   "building": "far",
+   "name": "The canal",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A canal brought water and boats to the market.",
+   "assumed": [
+    "Its line is drawn straight."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "A branch of the canal, traced for about 140 metres."
+    },
+    {
+     "id": "changanzhi",
+     "says": "A pond in the north-west of the market was fed from the Yong’an Canal."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "voice-crowd",
+   "building": "sound",
+   "name": "Voices of the market",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A faint murmur of many voices. It says nothing.",
+   "assumed": [
+    "All of it. A computer made the voices."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "A market full of people."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "absent"
+   },
+   "why": "Nobody recorded this market."
+  },
+  {
+   "id": "drum-sound",
+   "building": "sound",
+   "name": "The drum",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The great drum opens the market.",
+   "assumed": [
+    "The sound. A computer made it. We play a few of the 300 beats."
+   ],
+   "sources": [
+    {
+     "id": "liudian",
+     "says": "300 beats at noon."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "work-sound",
+   "building": "sound",
+   "name": "The sound of work",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Rammers beat the earth in 582. Mallets take the houses apart in 904.",
+   "assumed": [
+    "All of it. A computer made the sounds from nothing but sums."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Walls of rammed earth."
+    },
+    {
+     "id": "zztj",
+     "says": "Homes torn down for their timber."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "temple": "absent",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "voice-poem",
+   "building": "sound",
+   "name": "A line of Middle Persian, spoken",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "In the hall a voice says one line in the language of Peroz’s court: When will a courier come from India?",
+   "assumed": [
+    "A computer made the voice.",
+    "The sounds, worked out by scholars from the spelling.",
+    "That it was ever said here. The poem hopes for the return of a Persian king. It was probably made in the decades after the conquest."
+   ],
+   "sources": [
+    {
+     "id": "ballad",
+     "says": "The first line, and its date."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "temple": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed",
+   "why": "The words are old. Their sound is worked out."
+  },
+  {
+   "id": "music",
+   "building": "sound",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Plucked strings, a flute and a small drum play softly when the sound is on.",
+   "assumed": [
+    "The whole piece. We composed it, and a computer plays every instrument."
+   ],
+   "sources": [
+    {
+     "id": "changan-wiki",
+     "says": "A capital full of music and of people from many lands."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "temple": "standing",
+    "end": "standing"
+   },
+   "why": "It is not a Tang tune. It is ours."
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "The Buddhist temples",
+   "why": "Chang’an had more than a hundred temples and monasteries. The market shows a few monks, but not their houses. They deserve a walk of their own.",
+   "sources": [
+    "changan-wiki"
+   ]
+  },
+  {
+   "name": "The execution place",
+   "why": "The Record of Chang’an says that a lone willow in the West Market marked the place where people were put to death. We tell it here and do not act it out.",
+   "sources": [
+    "changanzhi"
+   ]
+  },
+  {
+   "name": "The figures on the emperor’s grave",
+   "why": "A stone figure at Qianling, 80 km away, once bore the name of Peroz. We do not copy it: China’s law protects its relics, and we have not asked for leave.",
+   "sources": [
+    "iranica-sasanians"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "The north-east crossroads",
+   "elements": [
+    "street",
+    "ditches"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "end"
+   ],
+   "outline": [
+    [
+     -6.7,
+     -60
+    ],
+    [
+     6.7,
+     -60
+    ],
+    [
+     6.7,
+     -6.7
+    ],
+    [
+     60,
+     -6.7
+    ],
+    [
+     60,
+     6.7
+    ],
+    [
+     6.7,
+     6.7
+    ],
+    [
+     6.7,
+     60
+    ],
+    [
+     -6.7,
+     60
+    ],
+    [
+     -6.7,
+     6.7
+    ],
+    [
+     -60,
+     6.7
+    ],
+    [
+     -60,
+     -6.7
+    ],
+    [
+     -6.7,
+     -6.7
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "shops",
+  "drum-tower",
+  "office",
+  "inn",
+  "silk-shop",
+  "jeweller",
+  "bone-workshop",
+  "food",
+  "goods",
+  "houses",
+  "temple",
+  "temple-inside",
+  "temple-court",
+  "temple-goods",
+  "ward-gate",
+  "ward-street",
+  "ward-wall",
+  "people",
+  "animals",
+  "fires",
+  "first-wall",
+  "ropes",
+  "wells",
+  "fields",
+  "camp",
+  "village",
+  "timber-heaps",
+  "trees",
+  "market-far"
+ ],
+ "finds": [],
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "before",
+    "complete",
+    "temple",
+    "end"
+   ]
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
+  "respell": {
+   "582": "five eighty two",
+   "618": "six eighteen",
+   "621": "six twenty one",
+   "636": "six thirty six",
+   "638": "six thirty eight",
+   "651": "six fifty one",
+   "670": "six seventy",
+   "673": "six seventy three",
+   "674": "six seventy four",
+   "675": "six seventy five",
+   "677": "six seventy seven",
+   "678": "six seventy eight",
+   "679": "six seventy nine",
+   "707": "seven oh seven",
+   "708": "seven oh eight",
+   "709": "seven oh nine",
+   "710": "seven ten",
+   "738": "seven thirty eight",
+   "800": "eight hundred",
+   "874": "eight seventy four",
+   "904": "nine oh four",
+   "2006": "two thousand and six",
+   "300": "three hundred",
+   "330": "three hundred and thirty",
+   "340": "three hundred and forty",
+   "100": "one hundred",
+   "800,000": "eight hundred thousand",
+   "2,000 km": "two thousand kilometres",
+   "1.8": "one point eight",
+   "2.5": "two and a half"
+  }
+ },
+ "voices": [
+  {
+   "file": "voice-poem.mp3",
+   "element": "voice-poem",
+   "at": [
+    -104,
+    580
+   ],
+   "inside": [
+    -112.4,
+    -95.6,
+    573.4,
+    582.7
+   ],
+   "reach": 11,
+   "volume": 0.4,
+   "pause": 32,
+   "phases": [
+    "temple"
+   ],
+   "text": "Middle Persian: “When will a courier come from India?” A computer voice. The pronunciation is a rough reconstruction."
+  },
+  {
+   "file": "voice-crowd.mp3",
+   "element": "voice-crowd",
+   "at": [
+    [
+     0,
+     0
+    ],
+    [
+     24,
+     -6
+    ],
+    [
+     -20,
+     -28
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     -40,
+     -4
+    ],
+    [
+     -152,
+     460
+    ]
+   ],
+   "reach": 40,
+   "volume": 0.05,
+   "pause": -1.6,
+   "phases": [
+    "complete",
+    "temple"
+   ]
+  },
+  {
+   "file": "voice-drum.mp3",
+   "element": "drum-sound",
+   "at": [
+    [
+     -21.4,
+     -21.4
+    ],
+    [
+     -160.6,
+     472.6
+    ]
+   ],
+   "reach": 75,
+   "volume": 0.3,
+   "pause": 26,
+   "phases": [
+    "complete",
+    "temple"
+   ]
+  },
+  {
+   "file": "voice-ram.mp3",
+   "element": "work-sound",
+   "at": [
+    -123,
+    478
+   ],
+   "reach": 45,
+   "volume": 0.3,
+   "pause": 4,
+   "phases": [
+    "before"
+   ]
+  },
+  {
+   "file": "voice-axes.mp3",
+   "element": "work-sound",
+   "at": [
+    [
+     14,
+     9
+    ],
+    [
+     -5,
+     20
+    ],
+    [
+     -21,
+     -21
+    ]
+   ],
+   "reach": 45,
+   "volume": 0.28,
+   "pause": 5,
+   "phases": [
+    "end"
+   ]
+  }
+ ],
+ "calls": [
+  0.28,
+  6,
+  45
+ ],
+ "path": {
+  "before": [
+   {
+    "title": "Where are we?",
+    "at": [
+     -140,
+     450.4
+    ],
+    "look": [
+     -112,
+     500,
+     1
+    ],
+    "via": [],
+    "elements": [
+     "land",
+     "ropes",
+     "fields",
+     "people"
+    ],
+    "text": "You are standing on a plain in the middle of China, near today’s city of Xi’an. The year is 582. China has been divided for almost three hundred years, and one man is about to join it again: Emperor Wen of the Sui. The old capital, a few kilometres to the north-west, is worn out. So he has ordered a new one, on open land. What you see is a field. Within a year it will be the capital.",
+    "know": "The new city was ordered in 582 and the court moved in the next spring. Tang, the dynasty that followed in 618, kept the city and called it Chang’an, Lasting Peace."
+   },
+   {
+    "title": "How to make a wall",
+    "at": [
+     -127.2,
+     468.4
+    ],
+    "look": [
+     -122.6,
+     478,
+     1.3
+    ],
+    "via": [
+     [
+      -135,
+      454
+     ]
+    ],
+    "elements": [
+     "first-wall",
+     "people"
+    ],
+    "text": "This whole city is made of earth. Workers set up two rows of boards, pour in loose yellow soil, and beat it with heavy rammers until it rings. Then they raise the boards and begin again. Each layer is about as thick as your hand is wide. A wall like this can stand for more than a thousand years. When archaeologists look for the city today, these thin layers are what they find.",
+    "know": "The walls of the market and of the wards were found as rammed earth. The boards, ladders and baskets here are ours, after the way such walls are still made."
+   },
+   {
+    "title": "A city drawn with rope",
+    "at": [
+     -139.2,
+     494.4
+    ],
+    "look": [
+     -150,
+     560,
+     0.5
+    ],
+    "via": [
+     [
+      -149.5,
+      483
+     ]
+    ],
+    "elements": [
+     "ropes",
+     "people"
+    ],
+    "text": "Look at the pegs. Before there was one house, there was a plan: straight streets, and between them more than a hundred walled quarters, called wards. At noon this pole throws its shadow exactly to the north, and so the streets can be drawn straight. The street in front of you will be eleven metres wide. The avenue behind you, a hundred and twenty. Nobody had ever planned a city so large. It would cover eighty four square kilometres.",
+    "know": "The plan is known from digs and old books. Pole, table and ropes are our picture of the work."
+   },
+   {
+    "title": "Seven sweet wells",
+    "at": [
+     -115.4,
+     504.2
+    ],
+    "look": [
+     -112,
+     507,
+     1
+    ],
+    "via": [],
+    "elements": [
+     "wells",
+     "people",
+     "village"
+    ],
+    "text": "Good water was hard to find on this plain. Much of it tasted of salt. But when they began to dig here, they found seven wells with sweet water. So this quarter got its name: Liquan, the Sweet Spring. Remember it. A century from now, in this same quarter, a prince without a country will ask the emperor of China for a place to pray.",
+    "know": "The Record of Chang’an tells of the seven wells and of the name. Where exactly they were is not known."
+   }
+  ],
+  "complete": [
+   {
+    "title": "Where are we?",
+    "at": [
+     2.2,
+     -5.2
+    ],
+    "look": [
+     -19,
+     -20,
+     6.5
+    ],
+    "via": [],
+    "elements": [
+     "street",
+     "drum-tower",
+     "people",
+     "land"
+    ],
+    "text": "You are standing in the middle of China, near today’s city of Xi’an. The year is 677. This is Chang’an, capital of the Tang empire and probably the largest city on earth. Perhaps a million people live inside its walls. We are in the West Market, where the long roads from Central Asia end. It is noon. Until now, nobody was allowed to trade. The drum has just begun to beat. After three hundred beats, the market opens.",
+    "know": "Estimates run from about eight hundred thousand to a million people. The rule of 300 beats stands in a Tang law book of 738. The tower’s place and form are ours."
+   },
+   {
+    "title": "The tower and the scales",
+    "at": [
+     -19.5,
+     -31.6
+    ],
+    "look": [
+     -18.6,
+     -35.6,
+     1
+    ],
+    "via": [
+     [
+      -14.3,
+      -28
+     ]
+    ],
+    "elements": [
+     "office",
+     "drum-tower",
+     "people"
+    ],
+    "text": "The state watched every sale. Officials checked the scales and wrote down the prices of goods. Look at the table: weights, measures for grain, and rolls of silk. When the sun sank, a gong sounded three hundred times, and everyone had to leave. There was no night market here by law. A foreigner from Persia, a farmer and an official all heard the same drum.",
+    "know": "The rules are written in the Six Statutes of the Tang. The market office lay in the middle block, about 100 metres from here. We moved it close to the tower."
+   },
+   {
+    "title": "Ruts and a bridge",
+    "at": [
+     4.6,
+     17.6
+    ],
+    "look": [
+     7.4,
+     22.5,
+     0
+    ],
+    "via": [
+     [
+      -10,
+      -18.5
+     ]
+    ],
+    "elements": [
+     "street",
+     "ditches",
+     "bridge"
+    ],
+    "text": "Look down. These ruts are real. In 2006 archaeologists opened this very crossroads, and the wheel tracks were still there, cut deep into the street and crossing each other. Beside them ran the ditch for rain, first held by planks and later by brick. And here lay this small bridge: seven slabs of stone, held together with iron, worn smooth by feet and hooves.",
+    "know": "The streets, the ruts, the ditches and the bridge are known from the dig. On which side of the street the bridge lay, and whether it was there in 677, we could not find out."
+   },
+   {
+    "title": "The missing brother",
+    "at": [
+     20.4,
+     27.4
+    ],
+    "look": [
+     30.6,
+     28.4,
+     1
+    ],
+    "via": [
+     [
+      4.4,
+      22.7
+     ],
+     [
+      10,
+      22.75
+     ],
+     [
+      17,
+      22.75
+     ]
+    ],
+    "elements": [
+     "inn",
+     "animals",
+     "people"
+    ],
+    "text": "Merchants from Samarkand and Bukhara, the Sogdians, stayed in inns like this. One of them, Cao Lushan, lived in Chang’an around 670. His brother had lent two hundred and seventy five bolts of silk to a Chinese merchant, far out in Central Asia, and set off to meet him in Kucha with two camels, four cattle and a donkey. He never arrived. Cao Lushan went to court. A foreigner against a Chinese, and the contract was lost. But two Sogdians had seen it signed. The judges believed them, and ordered that the silk be paid back, with interest.",
+    "know": "The papers of this case were found in a grave at Turfan, two thousand kilometres from here. Whether the silk was ever paid, they do not say. The inn is our picture of such a place."
+   },
+   {
+    "title": "Money you can wear",
+    "at": [
+     15.2,
+     -8.6
+    ],
+    "look": [
+     16.6,
+     -12.4,
+     1.3
+    ],
+    "via": [
+     [
+      17,
+      22.75
+     ],
+     [
+      10,
+      22.75
+     ],
+     [
+      3,
+      22.7
+     ],
+     [
+      2.4,
+      3
+     ],
+     [
+      13.6,
+      -5
+     ]
+    ],
+    "elements": [
+     "silk-shop",
+     "people"
+    ],
+    "text": "Silk was money. A bolt had a fixed size, and taxes, wages and loans were counted in bolts. In 673 a good camel cost fourteen. So the brothers’ loan was worth almost twenty camels. Those who ran short of cash went to a pawn shop. We even have some of the tickets: in Turfan, someone used waste paper from Chang’an to make the arms of small dancing dolls, and it turned out to be the tickets of a pawn shop.",
+    "know": "The price of the camel and the pawn tickets come from papers found at Turfan. This shop, its cloth and its owner are ours."
+   },
+   {
+    "title": "Stones from far away",
+    "at": [
+     25.2,
+     -9.7
+    ],
+    "look": [
+     26.1,
+     -11.8,
+     0.75
+    ],
+    "via": [],
+    "elements": [
+     "jeweller",
+     "people"
+    ],
+    "text": "Look at the trays. Crystal, agate, amethyst, and blue sapphire that may have come from Sri Lanka: beads like these were found in the earth of this market. The Sogdians were known all over Asia as dealers in small, precious things. Notice the woman in trousers and boots. In these years women of the city rode horses and dressed for it. Others wore a wide hat with a veil down to the shoulders, and soon even that went out of fashion.",
+    "know": "The stones were found along the South Street, about 340 metres from here. That the sapphire came from Sri Lanka is a common guess, not proved. For the veil and its end see the sources."
+   },
+   {
+    "title": "The bone carver",
+    "at": [
+     -15.6,
+     9.5
+    ],
+    "look": [
+     -17,
+     13.2,
+     -0.2
+    ],
+    "via": [
+     [
+      25,
+      -8.9
+     ],
+     [
+      22.6,
+      -6
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      -12,
+      5
+     ],
+     [
+      -14.6,
+      8.4
+     ]
+    ],
+    "elements": [
+     "bone-workshop",
+     "people"
+    ],
+    "text": "This workshop is sunk into the ground, warm in winter and cool in summer. The carver saws the ends off a bone, splits the shaft and scrapes it into hairpins, combs and dice. How do we know? They left their rubbish. Archaeologists counted one thousand four hundred and twelve pieces, most of them sawn-off ends, from cattle, horses, camels, and even an elephant. The people of Chang’an wore their hair high, and it took many pins.",
+    "know": "The real workshop lay near the South Street, about 330 metres to the south-west. We built one like it here so that you can see it."
+   },
+   {
+    "title": "Cakes from the west",
+    "at": [
+     36.0,
+     -8.9
+    ],
+    "look": [
+     35.5,
+     -12.4,
+     0.9
+    ],
+    "via": [
+     [
+      -14.6,
+      6
+     ],
+     [
+      -4,
+      3.4
+     ],
+     [
+      12,
+      -3
+     ],
+     [
+      31,
+      -5.5
+     ]
+    ],
+    "elements": [
+     "food",
+     "people"
+    ],
+    "text": "Smell the bread. These flat cakes with sesame are baked on the hot wall of a clay oven, as they still are from Iran to Xi’an. The Chinese called them hu cakes, after the hu, the peoples of the west. Music, dances, clothes and food from the west were in fashion. A Buddhist monk stands in line behind a porter. This is what the capital was at its best: a place where a stranger could make a living.",
+    "know": "The shop is ours. Traces of food trades were found at the other end of the market. The cakes are known from Tang writers."
+   },
+   {
+    "title": "A king without a kingdom",
+    "at": [
+     -41.6,
+     -6.2
+    ],
+    "look": [
+     -45.4,
+     -9.1,
+     1.4
+    ],
+    "via": [
+     [
+      30,
+      -5.5
+     ],
+     [
+      4,
+      -3.6
+     ],
+     [
+      -30,
+      -3.4
+     ]
+    ],
+    "elements": [
+     "people",
+     "street"
+    ],
+    "text": "And here is the man we came for. His name is Peroz. If you have walked through Persepolis, you know the world his family claimed as its own. His father, Yazdegerd, was the last Sasanian king of Persia. He was murdered at Merv in 651, fleeing from the Arab armies. Peroz fled further, to the edge of China. The emperor named him King of Persia, but sent no army that could win it back. Now he is about forty, a general in the emperor’s guard, and today he brings a request: he wants to build a temple.",
+    "know": "The Chinese annals tell his life. His year of birth, 636, is an estimate. That he crossed this market on such a day is our scene. Go on to the next year to see what he asked for."
+   }
+  ],
+  "temple": [
+   {
+    "title": "Before the drums",
+    "at": [
+     -150,
+     455
+    ],
+    "look": [
+     -154,
+     478,
+     3
+    ],
+    "via": [],
+    "elements": [
+     "avenue",
+     "ward-gate",
+     "ward-wall",
+     "people"
+    ],
+    "text": "It is the evening of a day in 678. The West Market lies behind you. This road, a hundred and twenty metres wide, leads to the western gate of Chang’an, and from there to Samarkand and Persia. In front of you is the Liquan ward. At nightfall the drums beat hundreds of times, and then every gate in the city is shut. Whoever is still on the avenue will be beaten. So let us go in.",
+    "know": "The drums and the closing of the gates are well recorded. The number of beats at night is given as 800. The gatehouse and its sign are ours."
+   },
+   {
+    "title": "A quarter of many peoples",
+    "at": [
+     -153,
+     508
+    ],
+    "look": [
+     -149.6,
+     513.4,
+     1.4
+    ],
+    "via": [
+     [
+      -154,
+      474
+     ],
+     [
+      -154,
+      484
+     ],
+     [
+      -153.4,
+      500
+     ]
+    ],
+    "elements": [
+     "ward-street",
+     "houses",
+     "people"
+    ],
+    "text": "In these streets west of the palace lived Turks, Sogdians, Persians, Indians and Chinese, next door to each other. The first Christian church in China had stood in the ward behind this one since 638. The Zoroastrians had a shrine in the next ward to the east since 621. In that ward, archaeologists have lately dug up two houses and a street, with wells, cellars and a small stone bodhisattva.",
+    "know": "The church of 638 stood in the Yining ward, the Zoroastrian shrine in the Buzheng ward, as the Record of Chang’an says. The houses here are ours."
+   },
+   {
+    "title": "What Peroz asked for",
+    "at": [
+     -105,
+     532.4
+    ],
+    "look": [
+     -104,
+     540,
+     2.6
+    ],
+    "via": [
+     [
+      -153.4,
+      526
+     ],
+     [
+      -153,
+      531.4
+     ],
+     [
+      -120,
+      531.6
+     ]
+    ],
+    "elements": [
+     "temple-court",
+     "people"
+    ],
+    "text": "Look at the sign above the gate. It says Bosi si, Persian temple. In 677 Peroz asked the emperor for leave to found it, here, in the south-east of the Liquan ward. He had lost everything else. In Sistan, on the border of Persia, he had once been a king with a small army. The Arabs drove him out. He came to Chang’an twice to ask for help, and in the end he stayed.",
+    "know": "The request stands in the Record of Chang’an. Peroz was in the city in 673 or 674 and again in 675. Neither gate nor sign has been found: both are ours."
+   },
+   {
+    "title": "Church or fire temple?",
+    "at": [
+     -104,
+     575.2
+    ],
+    "look": [
+     -104,
+     582.6,
+     2.2
+    ],
+    "via": [
+     [
+      -104,
+      541
+     ],
+     [
+      -104,
+      560
+     ],
+     [
+      -104,
+      569
+     ]
+    ],
+    "elements": [
+     "temple",
+     "temple-inside",
+     "voice-poem",
+     "people"
+    ],
+    "text": "What was a Persian temple? Two answers are possible. At this time the Chinese called Christian churches Persian temples, because the monks had come through Persia. Many scholars think this was a church. But Peroz came from a family of Zoroastrian kings, who honoured a sacred fire. Tap the altar and you can change the hall from one to the other. The voice says a line from a Persian poem of that time: When will a courier come from India? It hopes for a king who will return.",
+    "know": "No trace of the hall has been found. Form, size and every object are ours. The poem is not about Peroz by name, and nobody can say that it was known here."
+   },
+   {
+    "title": "What became of them",
+    "at": [
+     -102.6,
+     558.6
+    ],
+    "look": [
+     -102.8,
+     561.6,
+     1.5
+    ],
+    "via": [
+     [
+      -104,
+      569
+     ],
+     [
+      -104,
+      561
+     ]
+    ],
+    "elements": [
+     "people",
+     "temple-court"
+    ],
+    "text": "Peroz never went home. He died in China, probably in 679. In that year a Tang general rode west with his son, Narseh, to make him king. But the general had other plans, and left him halfway. Narseh fought on in the mountains of Bactria for more than twenty years, while his followers melted away. About 708 he came back to Chang’an, fell ill and died. At the grave of the emperor Gaozong stand stone figures of foreign princes. One, now without a head, was named as Peroz.",
+    "know": "This follows the Chinese annals, as summed up in the Encyclopaedia Iranica. The years 679 and 707 to 709 are the most likely ones."
+   },
+   {
+    "title": "What stayed",
+    "at": [
+     -98.4,
+     553.7
+    ],
+    "look": [
+     -93.9,
+     551.2,
+     1.1
+    ],
+    "via": [],
+    "elements": [
+     "temple-court",
+     "temple-goods",
+     "people"
+    ],
+    "text": "About thirty years later a minister wanted this land for himself, and the temple was moved to another ward. But Persians stayed. One of them, Li Su, became an astronomer to the emperor. In 874 a family in Chang’an still wrote a gravestone in two languages, Chinese and Middle Persian. A kingdom had been lost for two hundred years, and someone here could still write its language.",
+    "know": "The minister was Zong Chuke, and the move came in the years 707 to 710. The gravestone of 874 was found in Xi’an."
+   }
+  ],
+  "end": [
+   {
+    "title": "The city is taken apart",
+    "at": [
+     1.8,
+     -5.6
+    ],
+    "look": [
+     -18,
+     -18,
+     6
+    ],
+    "via": [],
+    "elements": [
+     "drum-tower",
+     "timber-heaps",
+     "people",
+     "street"
+    ],
+    "text": "The same crossroads, two hundred and twenty seven years later. It is the first month of 904. There is no war in the streets today and no fire. A warlord, Zhu Quanzhong, has the emperor in his hands and is moving him to Luoyang. And he wants the timber. So palaces, offices and homes are pulled down, beam by beam. Look at the tower where the drum hung. Its bones are still standing. Its roof lies on the ground.",
+    "know": "The Comprehensive Mirror gives the month and the order. How far the work had come in the West Market on any day is not known."
+   },
+   {
+    "title": "Floated down the river",
+    "at": [
+     2.4,
+     10.4
+    ],
+    "look": [
+     5,
+     15,
+     0.8
+    ],
+    "via": [],
+    "elements": [
+     "timber-heaps",
+     "people",
+     "animals"
+    ],
+    "text": "A house of this kind is a kit. Posts, beams and brackets are held by joints, not nails, so it can be taken apart and put up again somewhere else. The stacks here are sorted by length. Carts take them to the Wei River, and rafts carry them down to the Yellow River and on to the new capital. The people had to walk. The chronicle says that they wept on the road and cursed the ministers who had called the warlord in.",
+    "know": "That the timber was floated down the Wei and that the people were driven out stands in the chronicle. The stacks and carts are ours."
+   },
+   {
+    "title": "What the earth kept",
+    "at": [
+     4.6,
+     17.6
+    ],
+    "look": [
+     7.4,
+     22.5,
+     0
+    ],
+    "via": [
+     [
+      3,
+      17.5
+     ]
+    ],
+    "elements": [
+     "bridge",
+     "ditches",
+     "street"
+    ],
+    "text": "They took the wood. They left what was not worth carrying: broken tiles, sawn bones, lost beads, this bridge. Dust and mud covered the ruts in the street. In the end, the market lay about two metres deep under fields. The chronicle has one line for it: From then on Chang’an was a wasteland of mounds.",
+    "know": "The street lies 1.8 to 2.5 metres below today’s ground. The bridge, the ruts, and the finds from the shops are real. That is why we know this market at all."
+   },
+   {
+    "title": "And today",
+    "at": [
+     -1.6,
+     -10.4
+    ],
+    "look": [
+     -40,
+     -60,
+     6
+    ],
+    "via": [
+     [
+      2.5,
+      16.5
+     ]
+    ],
+    "elements": [
+     "shops",
+     "houses",
+     "land"
+    ],
+    "text": "A smaller city grew again among the ruins, and it became Xi’an, where about thirteen million people live. One pagoda from the time of Peroz still looks over the roofs. Where you stand, there is a modern quarter called the Great Tang West Market, with a museum that keeps the old crossroads where it was found. The wheel tracks are still there. You can go and see them.",
+    "know": "The museum stands over part of the dug market in Xi’an. The number of people is that of the whole district of Xi’an, rounded."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "iranica-sasanians",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Matteo Compareti, “China xv. The last Sasanians in China”, Encyclopaedia Iranica",
+   "url": "https://iranicaonline.org/articles/china-xv-the-last-sasanians-in-china",
+   "note": "The life of Peroz and his son Narseh in China, from the Chinese annals."
+  },
+  {
+   "id": "changanzhi",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Song Minqiu, Record of Chang’an (長安志), 1076, chapters 8 and 10",
+   "url": "https://zh.wikisource.org/wiki/%E9%95%B7%E5%AE%89%E5%BF%97_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B710",
+   "note": "A gazetteer of the city, ward by ward, written four centuries later from older records. In Chinese."
+  },
+  {
+   "id": "jiutangshu",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Old History of the Tang (舊唐書), annals of Gaozong, 945",
+   "url": "https://www.quanxue.cn/ls_zhengshi/jiutangshu/jiutangshu05.html",
+   "note": "Where the court was, month by month. In Chinese."
+  },
+  {
+   "id": "dig2022",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "He Suili, “The West Market of Tang Chang’an, dug and studied”, 2022 (in Chinese)",
+   "url": "https://news.qq.com/rain/a/20221009A037KN00",
+   "note": "A summary by the leader of the dig: size, streets, ditches, shops, bridge, finds."
+  },
+  {
+   "id": "dig2006",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Sina News, report on the dig of the north-east crossroads, 29 November 2006 (in Chinese)",
+   "url": "https://news.sina.com.cn/s/2006-11-29/102910638235s.shtml",
+   "note": "The crossroads, the ruts, the stone bridge."
+  },
+  {
+   "id": "bone2022",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "“The bone workshop in the West Market”, 2022 (in Chinese)",
+   "url": "https://www.sohu.com/a/620119259_121119016",
+   "note": "1,412 pieces of bone counted, by kind and by animal."
+  },
+  {
+   "id": "heng1995",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Heng Chye Kiang and others, “Modelling Tang Chang’an”, CAAD Futures 1995",
+   "url": "https://papers.cumincad.org/data/works/att/5aec.content.pdf",
+   "note": "Avenues, wards, gates and drums, from the digs and the old books."
+  },
+  {
+   "id": "buzheng2026",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Global Times, on the dig in the Buzheng ward, March 2026",
+   "url": "https://www.globaltimes.cn/page/202603/1357359.shtml",
+   "note": "A street, houses, wells and a small stone bodhisattva in the ward east of Liquan."
+  },
+  {
+   "id": "liudian",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "Six Statutes of the Tang (唐六典), 738, rules for markets, quoted in an essay on Tang markets (in Chinese)",
+   "url": "https://www.aisixiang.com/data/124798.html",
+   "note": "300 drum beats at noon, 300 gong beats before sunset."
+  },
+  {
+   "id": "hansen-trade",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Valerie Hansen, “The Impact of the Silk Road Trade on a Local Community: The Turfan Oasis, 500–800”",
+   "url": "https://history.yale.edu/sites/default/files/files/hansen-silk-road-trade.pdf",
+   "note": "The lawsuit of Cao Lushan (pp. 292–293) and pawn tickets from Chang’an (p. 287)."
+  },
+  {
+   "id": "hansen-rong",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Valerie Hansen and Rong Xinjiang, on the merchants of the Silk Road and their papers",
+   "url": "https://history.yale.edu/sites/default/files/files/VALERIE%20HANSEN%20and%20XINJIANG%20RONG.pdf",
+   "note": "Silk as money."
+  },
+  {
+   "id": "yatsenko",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Sergey Yatsenko, “Some Notes on Sogdian Costume in Early Tang China”, The Silk Road 17, 2019",
+   "url": "https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2020/02/6-Yatsenko-Some-Notes-on-Sogdian-Costume.pdf",
+   "note": "Caftans, belts, boots and tall hats."
+  },
+  {
+   "id": "weimao",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, “Weimao”",
+   "url": "https://en.wikipedia.org/wiki/Weimao",
+   "note": "The wide hat with a veil that women wore outdoors."
+  },
+  {
+   "id": "nanchan",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Study of the bracket sets of the main hall of Nanchan Temple, BioResources",
+   "url": "https://bioresources.cnr.ncsu.edu/resources/simulation-study-on-the-static-characteristics-of-five-tier-outer-eave-column-head-dougong-bracket-from-the-main-hall-of-nanchan-temple-in-tang-dynasty/",
+   "note": "Sizes of the timbers of the oldest hall that still stands, 782."
+  },
+  {
+   "id": "zztj",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Sima Guang, Comprehensive Mirror (資治通鑑), chapter 264, 1084",
+   "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7264",
+   "note": "The order to take the city apart, first month of 904. In Chinese."
+  },
+  {
+   "id": "changan-wiki",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, “Chang’an”",
+   "url": "https://en.wikipedia.org/wiki/Chang%27an",
+   "note": "Size, walls, wards and people of the city, with its own sources."
+  },
+  {
+   "id": "washington",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "University of Washington, Silk Road Seattle, “Xi’an”",
+   "url": "https://depts.washington.edu/silkroad/cities/china/xian/xian.html",
+   "note": "A new city south of the old one; 84 square kilometres."
+  },
+  {
+   "id": "subai",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Su Bai, “Chang’an and Luoyang in Sui and Tang times”, Kaogu 1978 (in Chinese)",
+   "url": "https://ygx.sxu.edu.cn/static/xzts/1/%E9%9A%8B%E5%94%90%E9%95%BF%E5%AE%89%E5%9F%8E%E5%92%8C%E6%B4%9B%E9%98%B3%E5%9F%8E_%E5%AE%BF%E7%99%BD.pdf",
+   "note": "The plan of the city and its wards."
+  },
+  {
+   "id": "ballad",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "“Ballad of Bahram”, a page on the Middle Persian poem",
+   "url": "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/iranic/persia/articles/ballad_of_bahram/",
+   "note": "The first line in Latin letters, and a date in the decades after the Arab conquest, after J. C. Tavadia (1955)."
+  },
+  {
+   "id": "museum2010",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Sina News on the opening of the Tang West Market Museum, 28 April 2010 (in Chinese)",
+   "url": "https://news.sina.cn/sa/2010-04-28/detail-ikmyaawa2817231.d.html",
+   "note": "The crossroads, the ruts, the stone bridge, footings of shops and drains are kept where they were found."
+  },
+  {
+   "id": "dem",
+   "tier": "data",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Union and ESA",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/",
+   "note": "Heights of the land."
+  }
+ ]
+}
