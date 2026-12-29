@@ -24,6 +24,6 @@ export function build(S, place) {
   const beast = (shape, x, y, rot, s = 1) => { S.statue('animals', 'hide', shape, { x, y, z: ground(x, y), rot, s }, 26); S.post(x, y, shape === 'chukar' ? .12 : .34, ground(x, y) - .3, ground(x, y) + 1.1); };
   for (const [k, x, y, r, s] of place.beasts[S.phase]) beast(k, x, y, r, s);
   S.flocks.push([20, -10, 26, 46, 4], [285, -215, 6, 60, 5], [70, -470, -58, 50, 5], [10, -330, -4, 60, 3]); for (let i = 0; i < 40; i++) { const x = -4900 + 34 * (i % 8 - 4) + 9 * Math.sin(i * 7), y = 60 + 38 * (Math.floor(i / 8) - 2) + 8 * Math.cos(i * 5), z = ground(x, y); S.mesh('motza-town', 'karstwarm').box(x, x + 9, y, y + 7, z - 3, z + 3); } // the town of Motza, behind the hills
-  S.nav.smoke = [[-4900, 60, -60, 1000, 6], [-4960, 180, -60, 760, 4]];
+  S.nav.smoke = [[-4900, 60, -60, 1000, 3.6], [-4960, 180, -60, 760, 2.4]];
 }
 export const fine = () => (el, mat) => ({ sakhra: .16, grotto: .16, karstrock: .3 }[mat] || 0);

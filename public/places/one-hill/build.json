@@ -1,10 +1,10 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/one-hill/place.json": "34b47abd906ab07f453fb8dd79c20dac7982afc293129f366f1a448c394670f0",
+  "public/places/one-hill/place.json": "d4331f0a4ea1dad6c5391cb8d84a68f35f0b425bbd8d2997fbc00b178ac34941",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/one-hill/model.mjs": "13135d3926af78a33024dbb01878258edcb2de22fc9230bf819b32c98bf34f9c",
+  "tools/places/one-hill/model.mjs": "563c98d4c3c7d539769df58d017934a93c630b9a67e94ffa11a6e3b963affa13",
   "tools/places/one-hill/terrain.json": "8bd6b638a7cb4cec0769e4dfcb10a26b930338237329f0d8cefcaa98391291ba",
   "public/places/one-hill/reliefs.json": "87d063d796ca95df82f3df074517d81a4b69bb38b767b0ef2b41ad1b8cff528a",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
@@ -32,7 +32,7 @@
    "shape": "49cabe333133e3d590733f0f430a7155042e4348cc5c42211f754f097d5bc121",
    "files": {
     "model-hill.glb": "02fac8ed71d05cc274e1f4dc51319664de16fbad30127d0287fb37b91b5673a0",
-    "walk-hill.json": "14b27fabe168498eeea091f19e9b36dda0a3a59316fbd36f52e9b3ade2e33872",
+    "walk-hill.json": "4c4c13d3d8c432f8f9f96775d31d6087c2d5871bc7565e30858790ab696ecfb6",
     "nature-hill.bin.gz": "7e510839d1ac90e64a633cb9046e4ca99a0e09cc0e5415a59391bca7e9f54ae6"
    }
   }
