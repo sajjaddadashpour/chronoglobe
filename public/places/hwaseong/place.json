@@ -44,14 +44,14 @@
     ],
     "above": {
      "from": [
-      150,
+      -95,
       -330,
-      120
+      84
      ],
      "look": [
-      45,
-      -40,
-      2
+      30,
+      -10,
+      0
      ],
      "secs": 14,
      "r": 260
@@ -82,16 +82,33 @@
     ],
     "above": {
      "from": [
-      -520,
-      430,
-      330
+      -370,
+      560,
+      165
      ],
      "look": [
-      -60,
-      -20,
+      -270,
+      -160,
       0
      ],
-     "secs": 14,
+     "by": [
+      [
+       -335,
+       350,
+       84
+      ],
+      [
+       -215,
+       205,
+       40
+      ],
+      [
+       -70,
+       120,
+       19
+      ]
+     ],
+     "secs": 17,
      "r": 300
     }
    },
@@ -120,16 +137,33 @@
     ],
     "above": {
      "from": [
-      -420,
-      360,
-      260
+      -400,
+      600,
+      205
      ],
      "look": [
-      -40,
-      -20,
+      -270,
+      -160,
       0
      ],
-     "secs": 13,
+     "by": [
+      [
+       -350,
+       370,
+       110
+      ],
+      [
+       -215,
+       215,
+       52
+      ],
+      [
+       -70,
+       125,
+       22
+      ]
+     ],
+     "secs": 17,
      "r": 300
     }
    },
@@ -663,7 +697,9 @@
    "label": "unconfirmed-lead",
    "what": "Houses of wood and clay with roofs of straw or tiles. The king moved a whole town here and paid people to come.",
    "assumed": [
-    "Every house, garden wall and jar."
+    "How many houses there were and where each one stood. We left a gap so that the palace shows from the hill.",
+    "Every garden wall, bed of vegetables and jar.",
+    "The mist seen from above."
    ],
    "sources": [
     {
@@ -980,9 +1016,9 @@
    "name": "A murmur of voices",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "A very soft murmur by the shops, made of syllables from Korean words.",
+   "what": "A very soft murmur by the shops: many people at once, in Korean.",
    "assumed": [
-    "A computer made the voices. They say nothing: the syllables are shuffled."
+    "A computer voice from Korea made it. Everyday words, in an order without sense."
    ],
    "sources": [
     {
@@ -1626,8 +1662,8 @@
     ],
     "via": [
      [
-      -249.2,
-      78.4
+      -247.8,
+      77.7
      ]
     ],
     "elements": [

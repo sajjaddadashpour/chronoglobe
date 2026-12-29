@@ -64,12 +64,14 @@ export class Land {
   }
 }
 // The map of the ground for the living grass: ways are trodden, banks are damp, nothing grows in houses and in the water.
-export function soil(S, land, ways, bare = []) {
+export function soil(S, land, ways, bare = [], homes = []) {
+  homes = homes.filter(([x, y]) => x > -365 && x < 235 && y > -150);
   S.nature = chart([-345, -130, 215, 210], .75, (x, y) => {
     if (Math.hypot(x - isle[0][0], y - isle[0][1]) < 5.2) return [0, .35, .75, 0];
     if (Math.hypot(x - 57.5, y - 47.2) < 1.9) return [.55, .3, 0, 0]; // under the mat
     const p = sd(pond, x, y), c = near(stream, x, y), q = c.d - halfAt(y); if (p < -.6 || (q < -.8)) return [.7, .9, 0, q < -.8 ? .95 : .1];
     let b = 0; for (const [line, w] of ways) { const d = near(line, x, y).d; b = Math.max(b, 1 - ease(w * .55, w * 1.35, d + .5 * noise(x / 1.7, y / 1.7, 2))); } for (const [poly, k] of bare) b = Math.max(b, k * (1 - ease(-4, 1.5, sd(poly, x, y) + 1.6 * noise(x / 3.1, y / 3.1, 7))));
+    for (const [hx, hy, r] of homes) { const dx = x - hx, dy = y - hy, R = r + 7; if (Math.abs(dx) < R && Math.abs(dy) < R) b = Math.max(b, .92 * (1 - ease(r - 1, R, Math.hypot(dx, dy) + 2.4 * noise(x / 3.3, y / 3.3, 8)))); }
     const wet = Math.max(.12, .62 * (1 - ease(.2, 3.2, p)), .5 * (1 - ease(-.4, 2.2, q))), grow = (1 - b) * (.34 + .3 * noise(x / 9, y / 9, 5) + .5 * (1 - ease(.4, 4, p))); return [b, wet, clamp(grow, b > .6 ? 0 : .12, 1), 0];
   });
 }
