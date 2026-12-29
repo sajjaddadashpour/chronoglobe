@@ -1,0 +1,67 @@
+// Where the river is divided: the splitting dam (Band-e Mizan), the lookout tower, the town, the castle (Salasel) over the river, and under it the tunnels
+// that feed the Dariun canal. The dam's outline, the tower, the castle's ground and the tunnels' courses are on the map; the UNESCO file gives the dam as
+// 390 m long, up to 4.5 m high, of dressed stone, with openings. How the castle and the houses looked about 270 is our guess.
+import { Geo, random } from '../lib.mjs';
+import { clamp, curve, DARIUN, ease, GARGAR, inside, KARUN, mix, noise, toEdge, toLine } from './land.mjs';
+import { blockTurned, building, cliff, rough, tunnel, wallWith } from './shapes.mjs';
+
+export const TOP = 8.9, SMALL = 6.5; // water of the great river here, and of the smaller arm below the dam
+export const DAM = curve([[346, 750], [300, 727], [240, 698], [170, 668], [100, 642], [40, 614], [-20, 592]], 2); const D = [0]; for (let i = 1; i < DAM.length; i++) D.push(D[i - 1] + Math.hypot(DAM[i][0] - DAM[i - 1][0], DAM[i][1] - DAM[i - 1][1]));
+export const CREST = 11.9;
+const onDam = (s, o = 0) => { let i = 1; while (i < D.length - 1 && D[i] < s) i++; const a = DAM[i - 1], b = DAM[i], l = D[i] - D[i - 1], t = (s - D[i - 1]) / l, ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l; return [a[0] + ux * l * t - uy * o, a[1] + uy * l * t + ux * o]; }, damWay = s => { const a = onDam(s - 3), b = onDam(s + 3); return Math.atan2(b[1] - a[1], b[0] - a[0]); };
+const GATES = Array.from({ length: 9 }, (_, i) => 98 + i * 13.5); // the middles of the nine openings, in metres from the east end
+export const TOWER = [-24, 556], CASTLE = [[-752, 596], [-700, 586], [-640, 590], [-592, 604], [-586, 640], [-596, 668], [-640, 684], [-700, 690], [-744, 676], [-758, 640]], CREST2 = 18.6;
+const SOUTH = KARUN.map((p, i) => { const a = KARUN[Math.max(0, i - 1)], b = KARUN[Math.min(KARUN.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), o = p[2] + 5; return [p[0] - (b[1] - a[1]) / l * o, p[1] + (b[0] - a[0]) / l * o]; }).filter(p => p[0] < -440 && p[0] > -830), WALL = curve(SOUTH, 4);
+const PONDS = [[-744, 607, 7], [-752, 604, 8], [-796, 586, 8]];
+
+export function site(h, x, y) { // the drawn ground: level under the castle, a channel below the dam, a bank for its ends
+  const c = toEdge(CASTLE, x, y); if (c > -14) h = mix(h, Math.max(17.4, Math.min(h, 18.2)), ease(-14, -2, c));
+  const w = toLine(WALL, x, y); if (w.d < 26 && x < -470 && x > -800 && toLine(KARUN, x, y).d > toLine(KARUN, x, y).v[0] + 4) h = Math.max(h, mix(16.4, h, ease(6, 26, w.d)));
+  if (x > -60 && x < 380 && y > 540 && y < 790) { const q = toLine(DAM, x, y), below = q.side > 0; if (x > 60 && x < 300 && q.d < 52 && below) { const s = q.s, open = ease(78, 92, s) * (1 - ease(218, 232, s)); h = mix(h, Math.min(h, SMALL - 1.9 + .3 * noise(x / 5, y / 5, 1)), open * (1 - ease(38, 52, q.d))); } if (q.d < 3.4) h = Math.min(h, SMALL - .6); }
+  return h;
+}
+
+export function city(S, L) { splitter(S, L); tower(S, L); castle(S, L); tunnels(S, L); houses(S, L); }
+
+function splitter(S, L) {
+  const n = 30, len = D.at(-1) / n; for (let k = 0; k < n; k++) { const s = k * len, m = s + len / 2, [x, y] = onDam(m), rot = damWay(m), c = Math.cos(rot), q = Math.sin(rot), gates = GATES.filter(g => g >= s && g < s + len).map(g => ({ u: clamp(g - s, 3.1, len - 3.1), w: 5.4, spring: 8.9, rise: 2.0, n: 12 }));
+    const g = new Geo().add(wallWith(len + .06, CREST, 6.4, gates, { z0: 3.5 }), { y: -3.2 }); for (const e of [-1, 1]) g.box(0, len + .06, Math.min(e * 3.1, e * 3.35), Math.max(e * 3.1, e * 3.35), CREST - .55, CREST - .25); for (const a of gates) for (const e of [-1, 1]) { const u = a.u + e * 4.1; g.prism([[u - 1.1, -3.1], [u, -5.4], [u + 1.1, -3.1]], 3.5, 9.9); g.prism([[u - 1.2, 3.1], [u - 1.2, 4.6], [u + 1.2, 4.6], [u + 1.2, 3.1]], 3.5, 8.6); }
+    S.mesh('splitter', 'ashlar').add(rough(g, { step: 1.2, amp: .05, wave: 1.7 }), { x: x - c * len / 2, y: y - q * len / 2, rot });
+    for (const a of gates) { const [fx, fy] = onDam(s + a.u, 3.3); (S.nav.cascades ||= []).push([fx, fy, TOP - .12, SMALL, rot + Math.PI / 2, 5.2, 2.3]); S.mesh('splitter', 'sand').add(rough(new Geo().box(a.u - 2.8, a.u + 2.8, -4.4, 3.3, 3.5, TOP - .5), { step: 1, amp: .05 }), { x: x - c * len / 2, y: y - q * len / 2, rot }); } }
+  { const w = new Geo(), nu = 24, nv = 6; w.t = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) w.t.push(j / nv * 26, i / nu * 2 - 1); w.sheet(nu, nv, (u, v) => { const [x, y] = onDam(mix(66, 244, u), mix(3, 56, v)); return [x, y, SMALL + .015]; }); S.mesh('gargar', 'water').add(up(w)); }
+  const g = new Geo(); g.sheet(130, 3, (u, v) => { const s = u * D.at(-1), [x, y] = onDam(s, (v * 2 - 1) * 2.95); return [x, y, CREST + .07 + .035 * noise(x / 1.4, y / 1.4, 3)]; }); S.mesh('splitter', 'paving').add(up(g));
+}
+const up = g => { let s = 0; for (let i = 1; i < g.n.length; i += 3) s += g.n[i]; if (s < 0) { for (let i = 0; i < g.n.length; i++) g.n[i] *= -1; for (let i = 0; i < g.i.length; i += 3) [g.i[i + 1], g.i[i + 2]] = [g.i[i + 2], g.i[i + 1]]; } return g; };
+
+function tower(S, L) { // eight sides, a door, a stair inside we do not show, a platform with a parapet
+  const [x, y] = TOWER, z = L.at(x, y), g = new Geo(), R = r => Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4 + Math.PI / 8; return [Math.cos(a) * r, Math.sin(a) * r]; }), P = R(3.3); for (let i = 0; i < 8; i++) { const a = P[i], b = P[(i + 1) % 8], l = Math.hypot(b[0] - a[0], b[1] - a[1]), rot = Math.atan2(b[1] - a[1], b[0] - a[0]); g.add(wallWith(l, 7.6, .7, i === 5 ? [{ u: l / 2, w: 1.1, spring: 1.6, rise: .6, point: .5 }] : [{ u: l / 2, w: .8, spring: 5.1, rise: .5, sill: 4.0, point: .5 }], { z0: -1.6 }), { x: a[0], y: a[1], rot }); }
+  S.mesh('tower', 'rubble').add(rough(g, { step: .7, amp: .04 }), { x, y, z }); S.mesh('tower', 'brick').add(new Geo().cap(R(3.0), 6.7), { x, y, z }); S.mesh('tower', 'timber').add(new Geo().box(-.5, .5, -2.52, -2.44, 0, 2.1), { x, y, z, rot: 0 }); S.post(x, y, 3.3, z - 2, z + 7.6);
+}
+
+function castle(S, L) {
+  const z = 17.6, C = [...CASTLE, CASTLE[0]]; for (let i = 0; i + 1 < C.length; i++) { const a = C[i], b = C[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), rot = Math.atan2(b[1] - a[1], b[0] - a[0]), gate = i === 1; const w = wallWith(l, 9.2, 2.6, gate ? [{ u: l / 2, w: 4.2, spring: 3.8, rise: 2.0, point: .35, n: 14 }] : [], { z0: -3 }); for (let u = 1.2; u < l - 1; u += 2.6) w.box(u, u + 1.45, 0, .7, 9.15, 10.4); S.mesh('castle', 'mudbrick').add(rough(w, { step: 1.5, amp: .09, wave: 1.9 }), { x: a[0], y: a[1], z, rot });
+    const c = Math.cos(rot), q = Math.sin(rot), P = (u, v) => [a[0] + c * u - q * v, a[1] + q * u + c * v]; const bar = (u0, u1) => (S.nav.bars ||= []).push({ l: [...P(u0, 1.3), ...P(u1, 1.3), 1.4], z: 8, h: z + 9 }); gate ? (bar(0, l / 2 - 3.4), bar(l / 2 + 3.4, l)) : bar(0, l);
+    const T = gate ? [0, l / 2 - 5.2, l / 2 + 5.2] : l > 55 ? [0, l / 2] : [0]; for (const u of T) { const [x, y] = P(u, .6), r = u ? 3.1 : 3.9; S.put('castle', 'mudbrick', 'tower' + r, () => { const g = new Geo().lathe([[r * 1.12, -3], [r * 1.04, 1.5], [r, 10.4], [r, 11.2]], 26).lathe([[r, 11.2], [r - .7, 11.2], [r - .7, 10.0], [0, 10.0]], 26); for (let k = 0; k < 9; k++) { const t = k / 9 * 6.283; g.add(new Geo().box(r - .72, r + .02, -.62, .62, 11.1, 12.3), { rot: t }); } for (let k = 0; k < 6; k++) { const t = k / 6 * 6.283 + .3; g.add(new Geo().box(r - .5, r + .06, -.11, .11, 6.5, 8.0), { rot: t }); } return rough(g, { step: 1.2, amp: .08, wave: 1.7 }); }, { x, y, z, rot }, null); S.post(x, y, r + .2, 8, z + 11); } }
+  // the court: a hall open to the south under one great pointed vault, with rooms on both sides
+  const h = { x: -672, y: 652, z: z + .1, rot: .03 }, g = new Geo().add(wallWith(44, 10.5, 1.6, [{ u: 22, w: 11, spring: 4.6, rise: 5.0, point: .25, n: 22 }, ...[5, 12, 32, 39].map(u => ({ u, w: 2.2, spring: 2.5, rise: 1.3, point: .3 }))], { z0: -2 }), { x: -22, y: -9 }).add(wallWith(44, 9, 1.4, [], { z0: -2 }), { x: -22, y: 9 }); for (const x of [-22, -7.6, 6.2, 20.6]) g.box(x, x + 1.4, -8, 9.4, -2, 9); for (const x of [-20.2, -13.4, 14.2, 21]) g.box(x - .45, x + .45, -9.5, -8.9, -.2, 9.6); S.mesh('castle', 'mudbrick').add(rough(g, { step: 1.2, amp: .06, wave: 1.7 }), h);
+  const V = new Geo(); V.sheet(26, 8, (u, v) => { const t = u * 2 - 1, k = Math.sqrt(1 - t * t); return [t * 6.3, mix(-8.6, 9.2, v), 4.6 + 5.6 * mix(k, 1 - Math.abs(t) ** 1.55, .25)]; }); V.sheet(26, 8, (u, v) => { const t = 1 - u * 2, k = Math.sqrt(1 - t * t); return [t * 5.5, mix(-7.4, 9.0, v), 4.6 + 4.98 * mix(k, 1 - Math.abs(t) ** 1.55, .25)]; }); V.box(-22, -6.4, -8, 9.4, 8.2, 8.7).box(6.4, 22, -8, 9.4, 8.2, 8.7); S.mesh('castle', 'plaster').add(V, h); S.mesh('castle', 'brick').add(new Geo().box(-20.6, 20.6, -8.6, 9, -.3, .16), h);
+  for (const u of [-21.3, -7, 6.9, 21.3]) (S.nav.bars ||= []).push({ l: [h.x + u, h.y - 8, h.x + u, h.y + 9, .7], z: 10, h: z + 9 }); S.nav.bars.push({ l: [h.x - 22, h.y + 9.7, h.x + 22, h.y + 9.7, .7], z: 10, h: z + 9 }); for (const [a, b] of [[-22, -11.1], [-8.9, -5.5], [5.5, 8.9], [11.1, 22]]) S.nav.bars.push({ l: [h.x + a, h.y - 8.2, h.x + b, h.y - 8.2, .8], z: 10, h: z + 9 });
+  for (let i = 0; i < 9; i++) { const x = -736 + i * 9.4, y = 607 + 2 * Math.sin(i); if (Math.abs(x + 670) < 9) continue; const B = building({ w: 8.6, d: 6, h: 3.6, t: .6, door: { w: 1.1, spring: 1.6, rise: .5 }, windows: [], dome: .5, under: 1, parapet: .5 }); S.mesh('castle', 'mudbrick').add(rough(new Geo().add(B.walls, { x, y, z: z + .1, rot: Math.PI }), { step: 1, amp: .06 })); S.mesh('castle', 'plaster').add(B.roof, { x, y, z: z + .1, rot: Math.PI }); blockTurned(S, { x, y, z, rot: Math.PI }, 8.6, 6, .6, 4, [{ at: 0, w: 1.1 }]); }
+}
+
+function tunnels(S, L) {
+  const holes = [{ x: -503, y: 0, w: 4.6 }, { x: -576, y: 0, w: 4.6 }].map(m => { const p = WALL.reduce((a, b) => Math.abs(b[0] - m.x) < Math.abs(a[0] - m.x) ? b : a), i = WALL.indexOf(p), a = WALL[Math.max(0, i - 1)], b = WALL[Math.min(WALL.length - 1, i + 1)], t = Math.atan2(b[1] - a[1], b[0] - a[0]); return { x: p[0], y: p[1], z: TOP - 1.4, w: m.w, h: 3.9, way: t + Math.PI / 2 }; });
+  const open = (x, y) => { const k = toLine(KARUN, x, y); return k.d < k.v[0] + 5; }; cliff(S, 'castlerock', WALL, { open, seed: 9, holes, top: (x, y) => Math.max(15.6, L.at(x, y)) + .5 * noise(x / 6, y / 6, 2), foot: () => TOP - 3, behind: (x, y) => L.at(x, y), bulge: 1.5, step: 1.1, rise: .7, back: 6 }); for (const m of holes) tunnel(S, 'intakes', { ...m, deep: 7 });
+  // where the canal comes out again on the far side of the rock
+  const o = { x: -757, y: 602, z: 5.6, w: 5.2, h: 4.6 }; const d = Math.atan2(DARIUN[1][1] - DARIUN[0][1], DARIUN[1][0] - DARIUN[0][0]), c = Math.cos(d), q = Math.sin(d), line = [-26, -17, -9, 0, 9, 17, 26].map((v, i) => [o.x - q * v - c * [-14, -5, -1, 0, -1, -5, -14][i], o.y + c * v - q * [-14, -5, -1, 0, -1, -5, -14][i]]);
+  cliff(S, 'castlerock', line, { open: (x, y) => (x - o.x) * c + (y - o.y) * q > 0, seed: 14, holes: [o], top: (x, y) => 16.9 + .5 * noise(x / 5, y / 5, 1), foot: () => 5, behind: (x, y) => Math.max(16.6, L.at(x, y)), bulge: 1.2, back: 7, step: .8 }); tunnel(S, 'intakes', { ...o, way: d + Math.PI, deep: 8 });
+}
+
+export const LANES = [[[-24, 545], [-90, 512], [-190, 520], [-330, 545], [-470, 560], [-600, 572], [-672, 572]], [[-190, 520], [-200, 430], [-180, 330]], [[-420, 555], [-430, 470], [-400, 380]]];
+function houses(S, L) {
+  const rnd = random(271), done = []; for (let i = 0; i < 2600 && done.length < 170; i++) { const x = -590 + 600 * rnd(), y = 330 + 300 * rnd(), w = 9 + 6 * rnd(), d = 7.5 + 5 * rnd(), r = Math.hypot(w, d) / 2, k = toLine(KARUN, x, y), g = toLine(GARGAR, x, y); if (k.d < k.v[0] + r + 9 || g.d < g.v[0] + r + 12 || Math.hypot(x - TOWER[0], y - TOWER[1]) < 46 || toEdge(CASTLE, x, y) > -r - 12) continue; if (toLine(DAM, x, y).d < r + 8) continue; if (LANES.some(P => toLine(P, x, y).d < r + 1.9)) continue; if (done.some(q => Math.hypot(q[0] - x, q[1] - y) < (q[2] + r) * .88)) continue; done.push([x, y, r]);
+    const z = Math.max(L.at(x - r * .6, y), L.at(x + r * .6, y), L.at(x, y - r * .6), L.at(x, y + r * .6)) + .08, near = LANES.map(P => toLine(P, x, y)).sort((a, b) => a.d - b.d)[0], rot = Math.round(rnd() * 3) * Math.PI / 2 + .18 * (rnd() - .5) + .1, kind = Math.floor(rnd() * 5), o = { x, y, z, rot, s: [w / 11, d / 9, .92 + .2 * rnd()] }; void near;
+    S.put('town', kind % 3 ? 'mudbrick' : 'plasterwall', 'house' + kind, () => { const B = building({ w: 11, d: 9, h: 3.4, t: .55, door: { w: 1.2, spring: 1.7, rise: .4, at: kind - 2 }, windows: [{ u: 1.7, w: .5, spring: 2.5, rise: .2, sill: 1.9 }, { u: 9.4, w: .5, spring: 2.5, rise: .2, sill: 1.9 }], sides: [{ u: 3, w: .45, spring: 2.5, rise: .2, sill: 2.0 }], under: 2.5, parapet: .55 }), g = new Geo().add(B.walls); if (kind > 1) g.box(-5.2, -1.2, -.6, 4.2, 3.2, 6.1); if (kind === 1) for (let q = 0; q < 6; q++) g.box(5.45, 6.4, -3.6 + q * .75, -2.85 + q * .75, -1, .55 * (q + 1)); return rough(g, { step: 1.6, amp: .06, wave: 1.6 }); }, o, () => new Geo().box(-5.5, 5.5, -4.5, 4.5, -2.5, 3.9).add(kind > 1 ? new Geo().box(-5.2, -1.2, -.6, 4.2, 3.2, 6.1) : new Geo()), 170);
+    S.put('town', 'plaster', 'roof', () => new Geo().sheet(6, 6, (u, v) => [(u - .5) * 10, (v - .5) * 8, 3.45 + .05 * noise(u * 4, v * 4, 1)]), o, null); S.nav.posts.push({ c: [x, y, Math.min(w, d) / 2 + .3], z: z - 3, h: z + 4 }); }
+}
+void inside; void PONDS;

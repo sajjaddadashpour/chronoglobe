@@ -34,9 +34,9 @@ export const karunLevel = x => mix(UP - .5, DOWN, ease(-1078, -1094, x));
 // A bed cut into land: level bottom, then a bank that is steep in rock and gentle in silt.
 const cut = (h, d, w, bed, water, run) => { if (d > w + run) return h; if (d < w) return Math.min(h, mix(bed, water + .15, ease(w * .55, w, d))); return Math.min(h, mix(water + .15, h, ease(0, 1, (d - w) / run) ** .8)); };
 export function rivers(h, x, y, phase) {
-  const k = toLine(KARUN, x, y); { const w = k.v[0], L = karunLevel(x), high = Math.max(h, L + .6); if (k.d < w + 160) h = cut(high, k.d, w, L - 2.6, L, x < -560 && x > -760 && y < 760 ? 16 : 46 + 34 * noise(x / 90, y / 90, 4)); }
+  const k = toLine(KARUN, x, y); { const w = k.v[0], L = phase === 'city' ? 8.9 : karunLevel(x), high = Math.max(h, L + .6); if (k.d < w + 160) h = cut(high, k.d, w, L - 2.6, L, x < -560 && x > -760 && y < 760 ? 16 : 46 + 34 * noise(x / 90, y / 90, 4)); }
   if (phase === 'before') return h;
-  if (y > -60) { const g = toLine(GARGAR, x, y); if (g.d < 90) h = cut(Math.max(h, HEAD + .5), g.d, g.v[0], HEAD - 2.4, HEAD, 6 + 3 * noise(x / 30, y / 30, 5)); }
+  if (y > -60) { const g = toLine(GARGAR, x, y), H = phase === 'city' ? 6.5 : HEAD; if (g.d < 90) h = cut(Math.max(h, H + .5), g.d, g.v[0], H - 2.4, H, 6 + 3 * noise(x / 30, y / 30, 5)); }
   if (y < -190) { const g = toLine(TAIL, x, y); if (g.d < 120) h = cut(Math.max(h, .5), g.d, g.v[0], -1.9, 0, 6 + 14 * ease(-500, -1200, y)); }
   const d = toLine(DARIUN, x, y); if (d.d < 60 && x < -744) h = cut(Math.max(h, DAR + .3), d.d, d.v[0], DAR - 1.6, DAR, 5); return h;
 }

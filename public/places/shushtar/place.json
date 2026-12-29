@@ -23,22 +23,22 @@
  },
  "phases": [
   {
-   "id": "mills",
-   "name": "The mills",
-   "from": null,
-   "to": null,
-   "year": 1882,
-   "date": "January 1882",
-   "text": "Shushtar, in the south-west of Iran. The river Karun was split in two, and here its smaller half falls through the rock and turns the mills of the town.",
+   "id": "city",
+   "name": "The river divided",
+   "from": 270,
+   "to": 1000,
+   "year": 272,
+   "date": "about 272 CE",
+   "text": "x",
    "start": {
     "at": [
-     4.0,
-     -80.2
+     -14,
+     582
     ],
     "look": [
-     25,
-     -106,
-     3.4
+     180,
+     680,
+     10
     ]
    },
    "sources": [
@@ -85,207 +85,7 @@
     }
    ],
    "phases": {
-    "mills": "standing"
-   }
-  },
-  {
-   "id": "gorge",
-   "building": "land",
-   "name": "The gorge",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The gorge.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
-    {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "mills": "standing"
-   }
-  },
-  {
-   "id": "tunnels",
-   "building": "gorgeworks",
-   "name": "The three tunnels",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The three tunnels.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
-    {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "mills": "standing"
-   }
-  },
-  {
-   "id": "canals",
-   "building": "gorgeworks",
-   "name": "The canals",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The canals.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
-    {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "mills": "standing"
-   }
-  },
-  {
-   "id": "pool",
-   "building": "land",
-   "name": "The pool",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The pool.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
-    {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "mills": "standing"
-   }
-  },
-  {
-   "id": "dam",
-   "building": "gorgeworks",
-   "name": "The Gargar dam",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The Gargar dam.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
-    {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "mills": "standing"
-   }
-  },
-  {
-   "id": "way",
-   "building": "gorgeworks",
-   "name": "The way down",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The way down.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
-    {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "mills": "standing"
-   }
-  },
-  {
-   "id": "greatstair",
-   "building": "gorgeworks",
-   "name": "The great stair",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The great stair.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
-    {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "mills": "standing"
-   }
-  },
-  {
-   "id": "doublebridge",
-   "building": "gorgeworks",
-   "name": "The double bridge",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The double bridge.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
-    {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "mills": "standing"
-   }
-  },
-  {
-   "id": "mills",
-   "building": "gorgeworks",
-   "name": "The mills",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The mills.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
-    {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "mills": "standing"
-   }
-  },
-  {
-   "id": "millstones",
-   "building": "gorgeworks",
-   "name": "Millstones",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "Millstones.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
-    {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "mills": "standing"
+    "city": "standing"
    }
   },
   {
@@ -305,7 +105,7 @@
     }
    ],
    "phases": {
-    "mills": "standing"
+    "city": "standing"
    }
   },
   {
@@ -325,7 +125,7 @@
     }
    ],
    "phases": {
-    "mills": "standing"
+    "city": "standing"
    }
   },
   {
@@ -345,7 +145,7 @@
     }
    ],
    "phases": {
-    "mills": "standing"
+    "city": "standing"
    }
   },
   {
@@ -365,7 +165,7 @@
     }
    ],
    "phases": {
-    "mills": "standing"
+    "city": "standing"
    }
   },
   {
@@ -385,7 +185,107 @@
     }
    ],
    "phases": {
-    "mills": "standing"
+    "city": "standing"
+   }
+  },
+  {
+   "id": "splitter",
+   "building": "gorgeworks",
+   "name": "The splitting dam",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "The splitting dam.",
+   "assumed": [
+    "The exact shape."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Named and measured in the file."
+    }
+   ],
+   "phases": {
+    "city": "standing"
+   }
+  },
+  {
+   "id": "tower",
+   "building": "gorgeworks",
+   "name": "The lookout tower",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "The lookout tower.",
+   "assumed": [
+    "The exact shape."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Named and measured in the file."
+    }
+   ],
+   "phases": {
+    "city": "standing"
+   }
+  },
+  {
+   "id": "castle",
+   "building": "gorgeworks",
+   "name": "The castle",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "The castle.",
+   "assumed": [
+    "The exact shape."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Named and measured in the file."
+    }
+   ],
+   "phases": {
+    "city": "standing"
+   }
+  },
+  {
+   "id": "castlerock",
+   "building": "gorgeworks",
+   "name": "The rock of the castle",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "The rock of the castle.",
+   "assumed": [
+    "The exact shape."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Named and measured in the file."
+    }
+   ],
+   "phases": {
+    "city": "standing"
+   }
+  },
+  {
+   "id": "intakes",
+   "building": "gorgeworks",
+   "name": "The tunnels of the Dariun",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "The tunnels of the Dariun.",
+   "assumed": [
+    "The exact shape."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Named and measured in the file."
+    }
+   ],
+   "phases": {
+    "city": "standing"
    }
   }
  ],
