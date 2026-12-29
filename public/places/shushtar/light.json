@@ -302,6 +302,51 @@
      0.17
     ],
     "view": {
+     "aloft": {
+      "farms": 2,
+      "clouds": 0.8,
+      "sea": 0.25,
+      "fields": 1,
+      "roofs": 0.8,
+      "green": 0.7,
+      "life": 0.8,
+      "town": [
+       -86,
+       62,
+       -230,
+       -30
+      ],
+      "land": [
+       9.6,
+       120
+      ],
+      "horizon": [
+       1.05,
+       1.25,
+       1.5
+      ],
+      "zenith": [
+       0.14,
+       0.38,
+       1.05
+      ],
+      "air": 0.55,
+      "mood": [
+       0.35,
+       1.35,
+       1.25,
+       2
+      ],
+      "tops": {
+       "plaster": 1
+      },
+      "exposure": 1.0,
+      "more": [
+       "bridge",
+       "city",
+       "mills"
+      ]
+     },
      "flame": 1.2,
      "surfaces": true,
      "steady": true,
@@ -350,15 +395,16 @@
        0.155,
        0.135
       ],
+      "cover": true,
       "peat": [
        0.55,
        0.24,
        0.32
       ],
       "peatdeep": [
-       0.042,
-       0.088,
-       0.068
+       0.028,
+       0.066,
+       0.074
       ]
      },
      "shadow": {
@@ -370,6 +416,7 @@
      },
      "air": 1,
      "exposure": 0.85,
+     "pupil": 5,
      "adapt": 1.0,
      "far": 45000,
      "ground": {
@@ -479,51 +526,6 @@
        "foot": 0,
        "rain": 0
       }
-     },
-     "aloft": {
-      "farms": 2,
-      "clouds": 0.8,
-      "sea": 0.25,
-      "fields": 1,
-      "roofs": 0.8,
-      "green": 0.7,
-      "life": 0.8,
-      "town": [
-       -86,
-       62,
-       -230,
-       -30
-      ],
-      "land": [
-       9.6,
-       120
-      ],
-      "horizon": [
-       1.05,
-       1.25,
-       1.5
-      ],
-      "zenith": [
-       0.14,
-       0.38,
-       1.05
-      ],
-      "air": 0.55,
-      "mood": [
-       0.35,
-       1.35,
-       1.25,
-       2
-      ],
-      "tops": {
-       "plaster": 1
-      },
-      "exposure": 1.0,
-      "more": [
-       "bridge",
-       "city",
-       "mills"
-      ]
      }
     }
    }
@@ -809,11 +811,11 @@
   }
  },
  "made_from": {
-  "bridge": "b03ccc493922cad4870fd7f63d511711cba3838539f48c8030b152f0dd5f577b",
-  "city": "8bab9ea13ff0ca0174099ef7d297e3cb88251d4a4be4dad72ef87f38362f452a",
-  "mills": "978c4209d9a1d72933100da39c0327d2e02963d11498f2f290392890b488c591"
+  "bridge": "42caa0c044e5cab071e0ff68e3088dddc67b750bee16f1129c3a0e0ef7bc9221",
+  "city": "34179a2a6d95f58f3456499b9a884fce17b19db9de6dbd313cb20e3655a6a605",
+  "mills": "01b2911af00489df2872b52d0e1305f9c9517b7d1eefd99bde1360393be3c187"
  },
  "fine": {
-  "city": "8bab9ea13ff0ca0174099ef7d297e3cb88251d4a4be4dad72ef87f38362f452a"
+  "city": "34179a2a6d95f58f3456499b9a884fce17b19db9de6dbd313cb20e3655a6a605"
  }
 }

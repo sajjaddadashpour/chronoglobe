@@ -1471,6 +1471,7 @@
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
   "respell": {
+   "272": "two hundred and seventy two",
    "half a kilometre": "half a kilometer",
    "268": "two hundred and sixty eight",
    "260": "two hundred and sixty",
@@ -1997,7 +1998,7 @@
       ]
      },
      {
-      "on": "and leaves on the other",
+      "on": "So the castle had",
       "look": [
        -716,
        607.9,
@@ -2008,11 +2009,11 @@
      {
       "on": "Men went in",
       "look": [
-       -716,
-       607.9,
+       -700,
+       607.6,
        7.8
       ],
-      "lens": 2.0
+      "lens": 1.8
      }
     ],
     "via": [
