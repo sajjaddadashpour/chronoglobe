@@ -1,5 +1,5 @@
 {
- "_doc": "96 great cities, for tools/check/great_cities.py: 2445 readings, 39 cities to 1500, 44 from 1530 to 1960, and 13 across both. Readers (AIs) wrote down who held each city before they saw any map: 26 cities on 27 December 2026, the others on 29 December. maps: year -> [who held it, what the map shows, verdict]. first: year -> [what the map showed when it was read, verdict then]. The sources of the readings that were wrong stand in data/changelog.json, in the entries of 2026-12-27 that begin with 'dynasties' and those of 2026-12-29 that begin with 'cities'; the others rest on the readers' own knowledge, which was not checked line by line.",
+ "_doc": "125 great cities, for tools/check/great_cities.py: 2538 readings between 1500 BC and 1960. Readers (AIs) wrote down who held each city before they saw any map: 26 cities on 27 December 2026, the others on 29 December. maps: year -> [who held it, what the map shows, verdict]. first: year -> [what the map showed when it was read, verdict then]. The sources of the readings that were wrong stand in data/changelog.json, in the entries of 2026-12-27 that begin with 'dynasties' and those of 2026-12-29 that begin with 'cities' or 'near-east'; the others rest on the readers' own knowledge, which was not checked line by line.",
  "cities": {
   "Rome": {
    "lat": 41.89,
@@ -1346,6 +1346,9 @@
    "lat": 33.51,
    "lon": 36.3,
    "maps": {
+    "-1500": ["Canaan/Amurru small states", "Canaan", "right"],
+    "-1000": ["Arameans (Aram-Damascus emerging)", "Arameans", "right"],
+    "-700": ["Assyrian Empire (since 732)", "Assyrian Empire", "right"],
     "-500": ["Achaemenid Empire", "Achaemenid Empire", "right"],
     "-400": ["Achaemenid Empire", "Achaemenid Empire", "right"],
     "-323": ["Macedonian Empire", "Empire of Alexander", "right"],
@@ -1372,7 +1375,10 @@
     "1500": ["Mamluk Sultanate", "Mamluke Sultanate", "right"]
    },
    "first": {
-    "-300": ["Kingdom of Antigonus", "wrong"]
+    "-300": ["Kingdom of Antigonus", "wrong"],
+    "-1500": ["Kingdom of David and Solomon", "wrong"],
+    "-1000": ["Kingdom of David and Solomon", "wrong"],
+    "-700": ["Kingdom of David and Solomon", "wrong"]
    }
   },
   "Mecca": {
@@ -1448,6 +1454,9 @@
    "lat": 31.78,
    "lon": 35.22,
    "maps": {
+    "-1500": ["Canaanite town; Egyptian sphere just beginning", "Canaan", "right"],
+    "-1000": ["Early Israelite/Judahite (David, traditional; debated)", "Kingdom of Israel", "right"],
+    "-700": ["Judah (Hezekiah), Assyrian vassal", "Judah", "right"],
     "-500": ["Achaemenid Empire", "Achaemenid Empire", "right"],
     "-400": ["Achaemenid Empire", "Achaemenid Empire", "right"],
     "-323": ["Macedonian Empire", "Empire of Alexander", "right"],
@@ -1474,7 +1483,10 @@
     "1500": ["Mamluk Sultanate", "Mamluke Sultanate", "right"]
    },
    "first": {
-    "-300": ["Kingdom of Antigonus", "wrong"]
+    "-300": ["Kingdom of Antigonus", "wrong"],
+    "-1500": ["Kingdom of David and Solomon", "wrong"],
+    "-1000": ["Kingdom of David and Solomon", "close"],
+    "-700": ["Kingdom of David and Solomon", "wrong"]
    }
   },
   "Konya": {
@@ -3415,6 +3427,377 @@
     "1938": ["Australia", "Australia", "right"],
     "1945": ["Australia", "Australia", "right"],
     "1960": ["Australia", "Australia", "right"]
+   },
+   "first": {}
+  },
+  "Samaria": {
+   "lat": 32.28,
+   "lon": 35.19,
+   "maps": {
+    "-1500": ["Canaan (Shechem area)", "Canaan", "right"],
+    "-1000": ["Israel, early (debated)", "Kingdom of Israel", "right"],
+    "-700": ["Assyrian Empire (province Samerina since c.720)", "Assyrian Empire", "right"]
+   },
+   "first": {
+    "-1500": ["Kingdom of David and Solomon", "wrong"],
+    "-1000": ["Kingdom of David and Solomon", "close"],
+    "-700": ["Kingdom of David and Solomon", "wrong"]
+   }
+  },
+  "Gaza": {
+   "lat": 31.5,
+   "lon": 34.47,
+   "maps": {
+    "-1500": ["Egypt (New Kingdom) base in Canaan", "Canaan", "right"],
+    "-1000": ["Philistines", "Philistines", "right"],
+    "-700": ["Philistine Gaza, Assyrian vassal", "Philistines", "right"]
+   },
+   "first": {
+    "-1500": ["Kingdom of David and Solomon", "wrong"],
+    "-1000": ["Kingdom of David and Solomon", "wrong"],
+    "-700": ["Kingdom of David and Solomon", "wrong"]
+   }
+  },
+  "Tyre": {
+   "lat": 33.27,
+   "lon": 35.25,
+   "maps": {
+    "-1500": ["Canaanite/Phoenician city", "Canaan", "right"],
+    "-1000": ["Phoenicia (Tyre)", "Phoenicia", "right"],
+    "-700": ["Phoenicia, Assyrian vassal (Sennacherib 701)", "Phoenicia", "right"]
+   },
+   "first": {
+    "-1500": ["Kingdom of David and Solomon", "wrong"],
+    "-1000": ["Kingdom of David and Solomon", "wrong"],
+    "-700": ["Kingdom of David and Solomon", "wrong"]
+   }
+  },
+  "Hama": {
+   "lat": 35.13,
+   "lon": 36.75,
+   "maps": {
+    "-1500": ["Syrian small state (Mitanni sphere / Tunip, Qatna)", "no name", "nameless"],
+    "-1000": ["Hamath (Neo-Hittite; Palistin/Walistin nearby)", "Hamath", "right"],
+    "-700": ["Assyrian Empire (since 720)", "Assyrian Empire", "right"]
+   },
+   "first": {
+    "-1500": ["Kingdom of David and Solomon", "wrong"],
+    "-1000": ["Kingdom of David and Solomon", "wrong"],
+    "-700": ["Kingdom of David and Solomon", "wrong"]
+   }
+  },
+  "Aleppo": {
+   "lat": 36.2,
+   "lon": 37.16,
+   "maps": {
+    "-1500": ["Mitanni (Idrimi era vassal) c.1500", "Mitanni", "right"],
+    "-1000": ["Palistin / Aramaeans; open", "Palistin", "right"],
+    "-700": ["Assyrian Empire", "Assyrian Empire", "right"]
+   },
+   "first": {
+    "-1500": ["Hittites", "wrong"],
+    "-1000": ["Hittites", "wrong"],
+    "-700": ["Hittites", "wrong"]
+   }
+  },
+  "Ugarit": {
+   "lat": 35.6,
+   "lon": 35.85,
+   "maps": {
+    "-1500": ["Ugarit, small kingdom", "Ugarit", "right"],
+    "-1000": ["None: city destroyed c.1185", "no name", "nameless"],
+    "-700": ["Assyrian Empire (coast)", "Assyrian Empire", "right"]
+   },
+   "first": {
+    "-1500": ["Hittites", "wrong"],
+    "-1000": ["Hittites", "wrong"],
+    "-700": ["Hittites", "wrong"]
+   }
+  },
+  "Carchemish": {
+   "lat": 36.83,
+   "lon": 38.02,
+   "maps": {
+    "-1500": ["Mitanni sphere", "Mitanni", "right"],
+    "-1000": ["Carchemish (Neo-Hittite)", "Carchemish", "right"],
+    "-700": ["Assyrian Empire (since 717)", "Assyrian Empire", "right"]
+   },
+   "first": {
+    "-1500": ["Hittites", "wrong"],
+    "-1000": ["Hittites", "close"],
+    "-700": ["Hittites", "wrong"]
+   }
+  },
+  "Harran": {
+   "lat": 36.86,
+   "lon": 39.03,
+   "maps": {
+    "-1500": ["Mitanni", "Mitanni", "right"],
+    "-1000": ["Aramaeans (Bit Adini/Bahiani area); open", "Arameans", "right"],
+    "-700": ["Assyrian Empire", "Assyrian Empire", "right"]
+   },
+   "first": {
+    "-1500": ["Urartu", "wrong"],
+    "-1000": ["Urartu", "wrong"],
+    "-700": ["Urartu", "wrong"]
+   }
+  },
+  "Nineveh": {
+   "lat": 36.36,
+   "lon": 43.15,
+   "maps": {
+    "-1500": ["Assyria or Mitanni; open", "no name", "nameless"],
+    "-1000": ["Assyria (reduced core)", "Assyria", "right"],
+    "-700": ["Assyrian Empire", "Assyrian Empire", "right"]
+   },
+   "first": {
+    "-1500": ["Assyria", "open"],
+    "-700": ["Assyria", "right"]
+   }
+  },
+  "Assur": {
+   "lat": 35.46,
+   "lon": 43.26,
+   "maps": {
+    "-1500": ["Assyria (Old Assyrian city state; Mitanni overlord from c.1450)", "Assyria", "right"],
+    "-1000": ["Assyria", "Assyria", "right"],
+    "-700": ["Assyrian Empire", "Assyrian Empire", "right"]
+   },
+   "first": {
+    "-700": ["Assyria", "right"]
+   }
+  },
+  "Babylon": {
+   "lat": 32.54,
+   "lon": 44.42,
+   "maps": {
+    "-1500": ["Babylonia (early Kassite)", "Babylonia", "right"],
+    "-1000": ["Babylonia (post-Kassite dynasties)", "Babylonia", "right"],
+    "-700": ["Babylonia under Assyria (Ashur-nadin-shumi)", "Babylonia", "right"]
+   },
+   "first": {}
+  },
+  "Ur": {
+   "lat": 30.96,
+   "lon": 46.1,
+   "maps": {
+    "-1500": ["Sealand (First Sealand Dynasty)", "Sealand", "right"],
+    "-1000": ["Babylonia", "Babylonia", "right"],
+    "-700": ["Babylonia under Assyria", "Babylonia", "right"]
+   },
+   "first": {
+    "-1500": ["Arameans", "wrong"],
+    "-1000": ["Arameans", "wrong"],
+    "-700": ["Arameans", "wrong"]
+   }
+  },
+  "Susa": {
+   "lat": 32.19,
+   "lon": 48.26,
+   "maps": {
+    "-1500": ["Elam", "Elam", "right"],
+    "-1000": ["Elam (dark age)", "Elam", "right"],
+    "-700": ["Elam (Neo-Elamite)", "Elam", "right"]
+   },
+   "first": {
+    "-1500": ["Babylonia", "wrong"],
+    "-1000": ["Babylonia", "wrong"],
+    "-700": ["Babylonia", "wrong"]
+   }
+  },
+  "Anshan": {
+   "lat": 30.01,
+   "lon": 52.41,
+   "maps": {
+    "-1500": ["Elam", "Elam", "right"],
+    "-1000": ["Elam or nobody; open", "Elam", "open"],
+    "-700": ["Elam in name / Persians arriving", "Elam", "close"]
+   },
+   "first": {}
+  },
+  "Ecbatana": {
+   "lat": 34.8,
+   "lon": 48.52,
+   "maps": {
+    "-1500": [null, "no name", "nameless"],
+    "-1000": [null, "no name", "nameless"],
+    "-700": ["Medes (chiefdoms)", "Medes", "right"]
+   },
+   "first": {
+    "-1500": ["state societies and Aramaean kingdoms", "wrong"],
+    "-1000": ["state societies and Aramaean kingdoms", "wrong"],
+    "-700": ["state societies and Aramaean kingdoms", "wrong"]
+   }
+  },
+  "Van": {
+   "lat": 38.5,
+   "lon": 43.34,
+   "maps": {
+    "-1500": [null, "no name", "nameless"],
+    "-1000": ["Nairi/Uruatri tribes", "Nairi", "right"],
+    "-700": ["Urartu", "Urartu", "right"]
+   },
+   "first": {
+    "-1500": ["Urartu", "wrong"],
+    "-1000": ["Urartu", "wrong"]
+   }
+  },
+  "Hattusa": {
+   "lat": 40.02,
+   "lon": 34.62,
+   "maps": {
+    "-1500": ["Hittite kingdom", "Hittites", "right"],
+    "-1000": ["None (Early Iron Age village); maybe Kaska/Phrygian arrivals", "no name", "nameless"],
+    "-700": ["Phrygia or Phrygian-culture; Tabal nearby", "Phrygia", "right"]
+   },
+   "first": {
+    "-1000": ["Hittites", "wrong"],
+    "-700": ["Hittites", "wrong"]
+   }
+  },
+  "Gordion": {
+   "lat": 39.65,
+   "lon": 31.98,
+   "maps": {
+    "-1500": ["Hittite sphere or local; open", "Hittites", "close"],
+    "-1000": ["Early Phrygians, no state yet", "Phrygians", "right"],
+    "-700": ["Phrygia (Midas)", "Phrygia", "right"]
+   },
+   "first": {
+    "-1000": ["Hittites", "wrong"],
+    "-700": ["Hittites", "wrong"]
+   }
+  },
+  "Sardis": {
+   "lat": 38.49,
+   "lon": 28.04,
+   "maps": {
+    "-1500": ["Assuwa/ Arzawa lands", "Arzawa", "right"],
+    "-1000": ["Local Lydians (Maeonia)", "no name", "nameless"],
+    "-700": ["Lydia (Gyges begins c.680)", "Lydia", "right"]
+   },
+   "first": {
+    "-1500": ["Phrygians", "wrong"],
+    "-1000": ["Phrygians", "open"],
+    "-700": ["Phrygians", "close"]
+   }
+  },
+  "Tarsus": {
+   "lat": 36.92,
+   "lon": 34.9,
+   "maps": {
+    "-1500": ["Kizzuwatna", "Kizzuwatna", "right"],
+    "-1000": ["None/ open (Que emerging)", "no name", "nameless"],
+    "-700": ["Que, Assyrian province, in revolt 705-696", "Que", "right"]
+   },
+   "first": {
+    "-1500": ["Hittites", "wrong"],
+    "-1000": ["Hittites", "wrong"],
+    "-700": ["Hittites", "wrong"]
+   }
+  },
+  "Malatya": {
+   "lat": 38.38,
+   "lon": 38.36,
+   "maps": {
+    "-1500": ["Hittite/Isuwa border; open", "Hittites", "open"],
+    "-1000": ["Melid (Neo-Hittite)", "Melid", "right"],
+    "-700": ["Assyrian since 712, lost after 705; open", "no name", "nameless"]
+   },
+   "first": {
+    "-1000": ["Hittites", "close"],
+    "-700": ["Hittites", "wrong"]
+   }
+  },
+  "Memphis": {
+   "lat": 29.85,
+   "lon": 31.25,
+   "maps": {
+    "-1500": ["Egypt", "Egypt", "right"],
+    "-1000": ["Egypt (21st dynasty, Tanis)", "Egypt", "right"],
+    "-700": ["Kushite Egypt (25th dynasty)", "Egypt", "close"]
+   },
+   "first": {}
+  },
+  "Thebes": {
+   "lat": 25.72,
+   "lon": 32.64,
+   "maps": {
+    "-1500": ["Egypt", "Egypt", "right"],
+    "-1000": ["High Priests of Amun, 21st dynasty Egypt", "Egypt", "right"],
+    "-700": ["Kushite Egypt (25th)", "Egypt", "close"]
+   },
+   "first": {}
+  },
+  "Napata": {
+   "lat": 18.53,
+   "lon": 31.83,
+   "maps": {
+    "-1500": ["Kush (Kerma); Egypt conquers c.1500", "Kush", "close"],
+    "-1000": ["None certain (after Egypt left c.1070)", "Kush", "close"],
+    "-700": ["Kush (25th dynasty)", "Kush", "right"]
+   },
+   "first": {}
+  },
+  "Mycenae": {
+   "lat": 37.73,
+   "lon": 22.76,
+   "maps": {
+    "-1500": ["Mycenaean Greece (Shaft Graves)", "Mycenaean Greece", "right"],
+    "-1000": ["Greek Dark Age, no state", "Greeks", "right"],
+    "-700": ["Argos / Greek city states", "Greek city-states", "right"]
+   },
+   "first": {
+    "-1500": ["Greek city-states", "wrong"],
+    "-1000": ["Greek city-states", "wrong"]
+   }
+  },
+  "Knossos": {
+   "lat": 35.3,
+   "lon": 25.16,
+   "maps": {
+    "-1500": ["Minoan Crete", "Minoan", "right"],
+    "-1000": ["Greek Dark Age", "Greeks", "right"],
+    "-700": ["Greek city states", "Greek city-states", "right"]
+   },
+   "first": {
+    "-1500": ["Greek city-states", "wrong"],
+    "-1000": ["Greek city-states", "wrong"]
+   }
+  },
+  "Petra": {
+   "lat": 30.33,
+   "lon": 35.44,
+   "maps": {
+    "-1500": [null, "no name", "nameless"],
+    "-1000": [null, "no name", "nameless"],
+    "-700": ["Edom, Assyrian vassal", "Edom", "right"]
+   },
+   "first": {
+    "-1500": ["Kingdom of David and Solomon", "wrong"],
+    "-1000": ["Kingdom of David and Solomon", "wrong"],
+    "-700": ["Kingdom of David and Solomon", "wrong"]
+   }
+  },
+  "Marib": {
+   "lat": 15.43,
+   "lon": 45.33,
+   "maps": {
+    "-1500": ["No state known", "Arabian pastoral nomads", "open"],
+    "-1000": [null, "Arabian pastoral nomads", "open"],
+    "-700": ["Saba", "Saba", "right"]
+   },
+   "first": {
+    "-700": ["Arabian pastoral nomads", "wrong"]
+   }
+  },
+  "Persepolis": {
+   "lat": 29.93,
+   "lon": 52.89,
+   "maps": {
+    "-1500": ["Elam (Anshan)", "Elam", "right"],
+    "-1000": [null, "Elam", "open"],
+    "-700": ["Persians / Elam; open", "Elam", "open"]
    },
    "first": {}
   }
