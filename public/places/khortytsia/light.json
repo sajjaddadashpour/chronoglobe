@@ -50,7 +50,7 @@
    "r": 90,
    "follow": true
   },
-  "air": 0.7,
+  "air": 0.42,
   "flame": 0.06,
   "exposure": 0.84,
   "adapt": 1.24,
@@ -70,7 +70,13 @@
     99000
    ],
    "wooded": true,
-   "bare": []
+   "bare": [],
+   "banks": [
+    -33.83,
+    0.75,
+    118,
+    0
+   ]
   },
   "mood": [
    0,
@@ -140,7 +146,7 @@
       "r": 90,
       "follow": true
      },
-     "air": 0.7,
+     "air": 0.42,
      "flame": 0.06,
      "exposure": 0.84,
      "adapt": 1.24,
@@ -160,7 +166,13 @@
        99000
       ],
       "wooded": true,
-      "bare": []
+      "bare": [],
+      "banks": [
+       -37.83,
+       0,
+       118,
+       0
+      ]
      },
      "mood": [
       0,
@@ -225,9 +237,9 @@
      "surfaces": true,
      "nature": {
       "green": [
-       0.085,
-       0.095,
-       0.032
+       0.125,
+       0.11,
+       0.05
       ],
       "straw": [
        0.23,
@@ -243,7 +255,7 @@
       "r": 90,
       "follow": true
      },
-     "air": 0.7,
+     "air": 0.42,
      "flame": 0.6,
      "exposure": 1.05,
      "adapt": 1.24,
@@ -263,7 +275,13 @@
        99000
       ],
       "wooded": true,
-      "bare": []
+      "bare": [],
+      "banks": [
+       -37.83,
+       1.9,
+       118,
+       0
+      ]
      },
      "mood": [
       0,
@@ -276,12 +294,12 @@
   }
  },
  "made_from": {
-  "before": "eef2d03ed90d2140cb047d801eb96b32294e6a3b4759ca43f2c6bea713145463",
-  "complete": "5b84df8ce4f50b6a287102590f75315c1b3ffd1e7571f1ffd58a4020bf78c66d",
-  "after": "10c00c4a9dd0a79281148fffda65cb83dd67680c0c07cfa354701b3270f1404d"
+  "before": "c78afca898405489c95761d735f9755ca05379620fe4f0003ea2463c9297ed5b",
+  "complete": "d0f3ee29e2f6fb4184e0e2851958b923ada9c618db422cd9b6aede0fc712f3fe",
+  "after": "a70a185838dda45bd39c7f17b566677d3c2140e6f9b825f012f65d19179a01ce"
  },
  "fine": {
-  "complete": "5b84df8ce4f50b6a287102590f75315c1b3ffd1e7571f1ffd58a4020bf78c66d",
-  "after": "10c00c4a9dd0a79281148fffda65cb83dd67680c0c07cfa354701b3270f1404d"
+  "complete": "d0f3ee29e2f6fb4184e0e2851958b923ada9c618db422cd9b6aede0fc712f3fe",
+  "after": "a70a185838dda45bd39c7f17b566677d3c2140e6f9b825f012f65d19179a01ce"
  }
 }

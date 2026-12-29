@@ -1,10 +1,10 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/khortytsia/place.json": "feee6c32a43bdec2f1b1e39e06dc633deca7ccd95360f617a89f1f1f82b59105",
+  "public/places/khortytsia/place.json": "43eef4bac956cabce3507a296ccdacd24776c14472940e5dfb44644f5cb30d62",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/khortytsia/model.mjs": "bfb91fe173d2f119bf382e84689a3dcc0da89b205e6da6a291f5d62fa677420b",
+  "tools/places/khortytsia/model.mjs": "c6db8ccae2a4f9173416e936bcd10041fedb02dfb285b2a6cb08131c6ee00e30",
   "tools/places/khortytsia/terrain.json": "752242482d70c708d8cf97f51e03d30586094bfa61dd525fdee531f03449d110",
   "public/places/khortytsia/reliefs.json": "8eacdb397689d85e4db5d49b2c959121f1c0881ac177e277b2ac82a3584105f2",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
@@ -12,9 +12,10 @@
   "tools/places/khortytsia/fort.mjs": "9fecae425c85146d22f9db6de19e27116cba12998c4a1b91f172b0b2610c9613",
   "tools/places/khortytsia/homes.mjs": "f6aeb97cbc918f5a1fa61fdaf8fd465fa45fac810569b2efa4a1af6030e9573a",
   "tools/places/khortytsia/icons.mjs": "7f661249a984f5146bedda2fa5f3f46484eff9f1ce8563f07088a571975def91",
-  "tools/places/khortytsia/land.mjs": "a0472aefe8c35e371288360352cf9440cb9a9359c8bde6c2fd086b854c3226ad",
+  "tools/places/khortytsia/land.mjs": "af289316cae0ac2983c759bfa35f4f8ae434bc4f728bf708fc3e5094f019beff",
   "tools/places/khortytsia/life.mjs": "adea5e2b9c833a4386344669c1b7ad252345daf6520cfb13962734292bef3279",
   "tools/places/khortytsia/plan.json": "4fb070dbaff30f9af7ba728c8c394ed3dedaba7f9b623a8219d903092f151fa7",
+  "tools/places/khortytsia/river.mjs": "2ec294261ff13bf06252cf1c2ee3cca2f453a563b1f6e803d56fe0ce09502cbe",
   "tools/places/khortytsia/ruin.mjs": "ec6acd7ca646c403425de18e0941d0ef75f7b1546f0c4c745c82ac07fda6accd",
   "tools/places/khortytsia/screen.mjs": "1a88b4620d129403d45cef40a1196a31c5acf2b05d3dee529cbe458acad9f709",
   "tools/places/khortytsia/shapes.mjs": "b5ff2f22fa3c90ac38a8964b6610786852457f4482d7c6cf8c1aa3c64e477e9e",
@@ -24,19 +25,21 @@
  "phases": {
   "before": {
    "elements": [
+    "boats",
     "land",
     "oak",
     "offerings",
     "river",
+    "rocks",
     "woods"
    ],
-   "triangles": 17576548,
-   "bytes": 6666900,
-   "shape": "eef2d03ed90d2140cb047d801eb96b32294e6a3b4759ca43f2c6bea713145463",
+   "triangles": 19230338,
+   "bytes": 6833024,
+   "shape": "c78afca898405489c95761d735f9755ca05379620fe4f0003ea2463c9297ed5b",
    "files": {
-    "model-before.glb": "8acded180a3871a957ac108718647726e77c700640e613771424e69217796dba",
-    "walk-before.json": "cbc333907ba2009f6ff6e0ce48bc96c8e6e2ad74f0c43c39ed72439541bd46c6",
-    "nature-before.bin.gz": "3571fc7bcd1fbf242157929188e9250ef9d1ca708f2165dce2ca3a8c5164bfe1"
+    "model-before.glb": "b6afa182d13b8973a292cddb340ca5704f48f6bd621bb51a260f5e3d98664e09",
+    "walk-before.json": "1c7cbcba28fa3c2b2809b559d7985d6ebc42aecebd40de252ecca51488e7d07d",
+    "nature-before.bin.gz": "811653115607ae732b660570fceff400028849523ef9c326343135fc2c1eb375"
    }
   },
   "complete": {
@@ -72,6 +75,7 @@
     "pottery",
     "powder",
     "river",
+    "rocks",
     "school",
     "smithy",
     "stage",
@@ -81,12 +85,12 @@
     "war-chest",
     "woods"
    ],
-   "triangles": 11968440,
-   "bytes": 8868592,
-   "shape": "5b84df8ce4f50b6a287102590f75315c1b3ffd1e7571f1ffd58a4020bf78c66d",
+   "triangles": 13361298,
+   "bytes": 8961128,
+   "shape": "d0f3ee29e2f6fb4184e0e2851958b923ada9c618db422cd9b6aede0fc712f3fe",
    "files": {
-    "model-complete.glb": "9ad58a66bf9e6d96ce5248b9dac32afe9a0bd8f7d3b85cee45ddf868140714f0",
-    "walk-complete.json": "1c3548d35c624a193126f0eba7c4a5077fc9f129db333d8dce2f98e1a73afda0",
+    "model-complete.glb": "1cbb6c1ba738b09ad943e0c4af32f2a0a6a27dd6cd796bd814f3898206abe5cd",
+    "walk-complete.json": "13588062c88078b3c85049d8ec1bd77e86a5d81b5d68354286013cb8e97e35a9",
     "nature-complete.bin.gz": "afce4cb71ae025a208123a7669a6606573e4f0f0aec10a9b2822c7f5989a38ab"
    }
   },
@@ -118,6 +122,7 @@
     "pottery",
     "powder",
     "river",
+    "rocks",
     "ruin",
     "school",
     "smithy",
@@ -129,12 +134,12 @@
     "war-chest",
     "woods"
    ],
-   "triangles": 5955474,
-   "bytes": 7238632,
-   "shape": "10c00c4a9dd0a79281148fffda65cb83dd67680c0c07cfa354701b3270f1404d",
+   "triangles": 7348332,
+   "bytes": 7305736,
+   "shape": "a70a185838dda45bd39c7f17b566677d3c2140e6f9b825f012f65d19179a01ce",
    "files": {
-    "model-after.glb": "08c6cfc8a47e7cce70c6bb846e02fbb13d20412ea185b7a0f24edd2b2d1af7df",
-    "walk-after.json": "7d4f8c2280c84a08a21bb242bbca14a7dad6ba0563ed04dd015e14d513faf03b",
+    "model-after.glb": "60feaadd9e3c545841a84c43e38dd4a7a5750247a6b190915bd514e9a2bfc895",
+    "walk-after.json": "79cc1c8e5a05d031c232326611128fd1d810f8a6cd3176dbc2213fcc4ea38ce2",
     "nature-after.bin.gz": "7eb4a7b53366073e6c94ab40045131e6338257492eccb554297568ea0bcbb367"
    }
   }

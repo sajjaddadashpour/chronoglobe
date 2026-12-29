@@ -163,7 +163,9 @@
    "label": "debated",
    "what": "The river that carried the Rus to Constantinople and gave the Cossacks their name: Zaporozhians, the people beyond the rapids.",
    "assumed": [
-    "The water level in the oldest scene. The rapids upstream now lie under the lake of the dam."
+    "The water level: about four metres lower than the later lake in the oldest scene, and again after 2023.",
+    "How deep it is, and its colour.",
+    "The rapids upstream now lie under the lake of the dam."
    ],
    "sources": [
     {
@@ -173,12 +175,71 @@
     {
      "id": "dai",
      "says": "The Rus stopped here after the last of the rapids."
+    },
+    {
+     "id": "unn-level",
+     "says": "How far the water rises in spring since the lower dam broke, and how far that stays below the old lake."
     }
    ],
    "phases": {
     "before": "standing",
     "complete": "standing",
     "after": "standing"
+   }
+  },
+  {
+   "id": "rocks",
+   "building": "land",
+   "name": "The Three Stacks",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Granite rocks in the river between the island and the dam. People used them from the Stone Age on. The lake of the lower dam covered most of them from the 1950s until 2023.",
+   "assumed": [
+    "Their height and their exact shape.",
+    "The other blocks along the banks."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Where the islets lie."
+    },
+    {
+     "id": "zaxid-stacks",
+     "says": "Where they lie, when they were under water, and what was found on them."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "boats",
+   "building": "land",
+   "name": "Boats of the Rus",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Monoxyla: long boats whose keel was hollowed out of one tree. Planks were added to raise the sides.",
+   "assumed": [
+    "Their shape and size.",
+    "How many came, and on which side of the island they landed.",
+    "The men are only shapes: their clothes are not known from here."
+   ],
+   "sources": [
+    {
+     "id": "dai",
+     "says": "The boats, how they were made and fitted out, and the stop at this island."
+    },
+    {
+     "id": "pravda-boat",
+     "says": "A boat made from one oak, found on the island in 2023."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
    }
   },
   {
@@ -232,7 +293,7 @@
    "name": "Zaporizhzhia",
    "evidence": "survives",
    "label": "debated",
-   "what": "The city on both banks. Each block stands in its real place, as a plain box.",
+   "what": "The city on both banks. Each house stands in its real place, in its real outline.",
    "assumed": [
     "Roofs, windows and colours. Heights are estimated where the map has none."
    ],
@@ -2217,6 +2278,26 @@
     ],
     "text": "The emperor’s book says that a gigantic oak stood on this island. The travellers set arrows upright in the ground round it. They laid down bread and meat, and something of whatever each of them had. They brought live birds, and threw lots to decide: should the birds be killed, eaten, or left alive? It is the oldest description we have of what people did on Khortytsia. An oak of this kind can live for more than five hundred years. This one may already have been old when the first boats came.",
     "know": "Where the oak stood, and what it looked like, is not known. We placed it where the church would stand a thousand years later. That is our choice."
+   },
+   {
+    "title": "The road of the boats",
+    "at": [
+     75,
+     14
+    ],
+    "look": [
+     268,
+     40,
+     -34
+    ],
+    "via": [],
+    "elements": [
+     "river",
+     "boats",
+     "land"
+    ],
+    "text": "Look down to the river. This was the road of the Rus, from Kyiv to the Black Sea and on to Constantinople. The emperor’s book tells how it was travelled. In winter, people in the forests far to the north cut great trees and hollowed them out. In spring, when the ice had melted, the hulls came down the river to Kyiv. From there the boats set out together. Seven rapids lay above this island. At the fourth, the travellers unloaded. For six miles they walked along the bank with their goods, and led enslaved people past in chains. After the last of the rapids came a ford, where mounted Pechenegs could attack. Then came this island, and rest.",
+    "know": "The shape of the boats is ours. The book says that masts and sails were only set up near the mouth of the river, so here the men row. In 2023 a boat hollowed out of one oak, almost seven metres long, came out of the sand of this island. First guesses at its age ran from three hundred to more than a thousand years."
    }
   ],
   "complete": [
@@ -2504,38 +2585,35 @@
    {
     "title": "What the river covers",
     "at": [
-     14.9,
-     32.6
+     16.2,
+     33.8
     ],
     "look": [
      900,
-     1200,
-     10
+     900,
+     -10
     ],
     "via": [
      [
-      15.8,
-      27.8
+      15.6,
+      27.5
      ],
      [
-      13.1,
+      13.2,
       32.6
      ],
      [
-      13.4,
-      32.9
-     ],
-     [
-      14.6,
-      32.9
+      14.1,
+      33.2
      ]
     ],
     "elements": [
      "dnipro-tower",
      "dam",
-     "river"
+     "river",
+     "rocks"
     ],
-    "text": "From this tower you can see the Dnipro dam. It was opened in 1932, and its lake covers the rapids that gave the Cossacks their name. Further down the river, a second lake was made in the nineteen fifties. It covered the ground of several of their forts. On the sixth of June 2023 that lower dam, at Kakhovka, broke. Within weeks most of the lake had run out, and ground that had been under water for almost seventy years was dry.",
+    "text": "From this tower you can see the Dnipro dam. It was opened in 1932, and its lake covers the rapids that gave the Cossacks their name. The low rocks in the water are the Three Stacks. Pots about six thousand years old were found there. Further down the river, a second lake was made in the nineteen fifties. It covered the ground of several of their forts. On the sixth of June 2023 that lower dam, at Kakhovka, broke. Within weeks most of the lake had run out, and ground that had been under water for almost seventy years was dry.",
     "know": "The Kakhovka dam was held by Russian forces when it broke. Ukraine and Russia blame each other. Engineers asked by the New York Times found an explosion inside the dam the most likely cause. The height of this tower and its stair are our guess."
    },
    {
@@ -2551,20 +2629,16 @@
     ],
     "via": [
      [
-      13.5,
-      33.1
+      13.2,
+      32.8
      ],
      [
-      13.2,
-      32.5
+      14.4,
+      29.56
      ],
      [
       15.6,
       27.1
-     ],
-     [
-      -9.3,
-      14.2
      ]
     ],
     "elements": [
@@ -2904,6 +2978,30 @@
    "cite": "Euromaidan Press, on the front near Zaporizhzhia, 22 December 2026, citing the Institute for the Study of War",
    "url": "https://euromaidanpress.com/2026/12/22/khersons-playbook-comes-to-zaporizhzhia-glide-bombs-and-drones-hit-a-city-russias-army-is-unlikely-to-threaten-directly/",
    "note": "About 20 km."
+  },
+  {
+   "id": "zaxid-stacks",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "ZAXID.NET, 2025, archaeologists on the rocks near Khortytsia (in Ukrainian)",
+   "url": "https://zaxid.net/ukrayinski_arheologi_vpershe_za_60_rokiv_obstezhili_skeli_bilya_hortitsi_yaki_visnovki_n1615267",
+   "note": "The Three Stacks: joined to the island by sand until the 1950s, then under water, and the finds from the Copper Age on."
+  },
+  {
+   "id": "pravda-boat",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Ukrainska Pravda, Life, 30 June 2023, a dugout boat found at Khortytsia (in Ukrainian)",
+   "url": "https://life.pravda.com.ua/culture/2023/06/30/255146/",
+   "note": "One oak trunk, almost 7 m long. The museum reserve put it at 300 to 500 years, perhaps over 1,000; no laboratory date was given."
+  },
+  {
+   "id": "unn-level",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "UNN, the spring flood on the Dnipro at Zaporizhzhia after the Kakhovka dam broke (in Ukrainian)",
+   "url": "https://unn.ua/news/vesniane-vodopillia-na-zaporizhzhi-vpershe-pislia-ruinuvannia-kakhovskoi-hes-pidniavsia-riven-vody-u-dnipri",
+   "note": "A rise of 3 to 4 m, still below the level of the old lake."
   }
  ],
  "guide": {

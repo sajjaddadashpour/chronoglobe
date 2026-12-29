@@ -479,6 +479,28 @@ over: in its colour, in the sun, and in the light it threw back on itself (`WOOD
 - `chips: [how much, 0, 0, 0]` on lime wash: flakes off the clay, most of it low on the wall.
 - `fray: [reach, half axis x, half axis z, softness]`: a stain on the ground, round the origin, that thins out in specks instead of ending in a line.
 
+### A river and its far bank
+
+Visitors on a height look at the land across the water all the time, so it needs as much care as the near ground. `tools/places/khortytsia/river.mjs` holds the shapes, `render.mjs` the surfaces.
+
+- `view.ground.banks: [height of the water, season, distance, 0]` in site.json covers the ground beyond that distance (m) with steppe grass, woods with shade between the crowns, granite where it is
+  steep, sand and reeds by the water, and trodden ground between houses. Season: 0 summer, 1 autumn, 2 bare, with old snow. The ground mesh carries `uv = [how wooded, how built-up]`.
+- `grove()` decides once where woods stand. Both the crowns and the ground below them ask it, so gaps between crowns stay dark.
+- `crown: [how bare, 0]` on a material breaks the outline of a simple rounded shape into leaves. `facade: [height of a floor, width of a bay]` puts windows on plain boxes.
+- `mirror: [r, g, b]` on a material with `water: 2` mirrors the bank. The water mesh carries `uv = [slope from the eye's side up to the top of the bank behind, depth]`, worked out in `water()`.
+- `cliffs()` stands the banks up again: a height map of 30 m makes every cliff a gentle slope.
+
+What went wrong first: the surfaces read `uv` only where the vertex shader hands it on (the list at `vT=uv`), and without it everything looked like pale mud. Waves drawn at full strength far off
+turn into grey grain, so they flatten with the angle of view. A bank without its own mirror image looks pasted on.
+
+### Broken points, and birds
+
+A shader can give a colour that is no number (0/0, the root of a negative number); phones and computers differ in where. Blended into the picture that is kept from frame to frame, such a point stays
+black for good, and turning the view draws a row of black marks (seen on an iPhone, 29 December 2026). `sane()` stops them at the end of every pass, and a first picture replaces the kept one without
+blending. Use it in every new pass that writes to a kept picture. It reads the bits, because a compiler may leave out `isnan()`.
+
+Birds are drawn straight onto the finished picture (`soar()`), and layers are wiped by drawing over them (`wipe()`).
+
 ### Carving and icons from photographs
 
 `khortytsia/photos.py` and `khortytsia/screen.mjs` turn one frontal photograph into a carved screen. The whole photograph goes on the sheet, colour evened out. The model then cuts it up: every
@@ -489,7 +511,7 @@ licence that allows changes; with CC BY-SA the sheet itself becomes CC BY-SA, so
 ## Khortytsia: sources and what still needs checking
 
 The Church of the Intercession in the rebuilt Sich on Khortytsia, Zaporizhzhia, on the feast of Pokrova (13 stops); the same ground on the afternoon of
-18 December 2026, after a Russian drone had set the church on fire (5 stops); and the island about 950, with the great oak of the emperor's book (2 stops).
+18 December 2026, after a Russian drone had set the church on fire (5 stops); and the island about 950, with the great oak of the emperor's book and the boats of the Rus (3 stops).
 
 - Say it plainly everywhere: the church and the fort were a modern picture of the Cossack past, built from 2004 to 2009. No Sich stood on this exact spot. The church followed
   the Trinity Church of Pustoviitivka (1773). What was lost in 2026 was a young building, and a parish church in use.
@@ -505,7 +527,8 @@ The Church of the Intercession in the rebuilt Sich on Khortytsia, Zaporizhzhia, 
   `relief-form.webp` are therefore under CC BY-SA 4.0; `photos/CREDITS.md` names each photograph. The screen dates from the 1700s and its painters are not known. Banners, flags and the notice are
   our own drawings (`icons.mjs`). After September 2022 prints hung on the walls and a plain curtain in place of the screen; we show the room as it was before that.
 - The prayer (`voice.py`) is an old one, "Beneath thy mercy", in Ukrainian, sung by three computer voices (Piper, CC0) to a melody of ours. The music (`music.py`) is ours, in the scale of the dumy.
-- Guesses: the inside of the long kurin, the height of the river tower and its stair, small things in the yard, where each beam of the ruin lies, all people, faces and clothes, and where the oak stood.
+- The river: the shores and houses are from the map, the granite banks are put back by rule, trees are guessed. The water stands about 4 m lower about 950 and in 2026 than while the lower dam held.
+- Guesses: the shape and number of the boats; the inside of the long kurin, the height of the river tower and its stair, small things in the yard, where each beam of the ruin lies, all people, faces and clothes, and where the oak stood.
 - The guide states facts and quotes nobody about blame or feelings. Where one side alone established something, it says once who found it and how. No figure is a portrait of anybody.
 - Which house had which tools, pots, fences, carts and flowers is our picture (`homes.mjs`), after yards in open-air museums.
 - To check: who the two stone crosses belonged to; which neighbouring building caught fire. No Ukrainian speaker, historian or member of the parish has read or heard this place yet, nobody has listened to

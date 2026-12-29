@@ -143,7 +143,7 @@ def main():
         print(fn.__name__, meta[-1], 'slope', round(float(sx.std()), 3), flush=True)
     Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=74, method=5)
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):
-        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(62, 62, 42)[k], method=5)
+        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(60, 60, 38)[k], method=5)
     Image.fromarray(np.zeros((N * 2, N), np.uint8)).save(os.path.join(OUT, 'stones.webp'), lossless=True, method=6)
     with open(os.path.join(OUT, 'surfaces.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'_doc': 'Written by tools/places/khortytsia/surfaces.py. Do not edit.', 'px': N, 'layers': meta}, fh, indent=1)

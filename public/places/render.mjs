@@ -97,7 +97,7 @@ void main(){
     #endif
   #endif
   vP=(modelMatrix*p).xyz; vN=dot(n,n)>1e-12?normalize(n):vec3(0.,1.,0.); // a corner without a direction would come out as light below nothing, and the glow would spread it
-  #if defined(PICTURE)||defined(SPRAY)||defined(COAT)||defined(PIECE)||defined(SODS)||defined(BARK)||defined(REED)
+  #if defined(PICTURE)||defined(SPRAY)||defined(COAT)||defined(PIECE)||defined(SODS)||defined(BARK)||defined(REED)||defined(MIRROR)||defined(BANKS)
     vT=uv;
   #else
     vT=vec2(0.);
@@ -301,6 +301,35 @@ vec3 barked(vec2 q, vec3 tint, vec3 n, vec3 P, float far, out float h, out float
 #ifdef WOOD
 ${WOOD}
 #endif
+#ifdef BANKS
+uniform vec4 uBanks; // height of the water, how far the trees have turned (0 summer, 1 autumn, 2 bare), from which distance (m) this cover takes over, - (docs/places.md, "A river and its far bank")
+// The land beyond the first field: steppe grass, scrub and woods with shade between the crowns, granite where it is steep, sand and wet stone by the water, trodden ground between houses. t: how wooded, how built-up.
+void banks(inout vec3 c, inout vec3 n, inout float h, vec3 P, vec3 N, vec2 t, float far){
+  vec2 q=vec2(P.x,-P.z); float r=length(q), k=smoothstep(uBanks.z,uBanks.z*1.45,r); if(k<=0.) return; float up=P.y+r*r*6.828e-8-uBanks.x, slope=1.-N.y, px=max(length(dFdx(P.xz)),length(dFdy(P.xz)));
+  float a=vnoise(q*.0065+3.), b=vnoise(q*.021+7.), d=vnoise(q*.083), e=mix(vnoise(q*.33),.5,smoothstep(1.,4.,px)), f=mix(vnoise(q*1.3),.5,smoothstep(.3,1.2,px)), turn_=clamp(uBanks.y,0.,1.), bareT=clamp(uBanks.y-1.,0.,1.);
+  vec3 straw=mix(vec3(.235,.185,.092),vec3(.300,.245,.130),b), green=mix(vec3(.095,.125,.040),vec3(.135,.150,.055),d); float dry=clamp(.30+.35*turn_+.9*(a-.5)+.5*(b-.5)-.5*smoothstep(12.,2.,up),0.,1.); vec3 g=mix(green,straw,dry)*(.72+.34*d+.24*e); g=mix(g,g*vec3(.80,.74,.70),bareT*.7);
+  // woods and scrub: crowns with shade between them
+  float cr=canopy(P.xz)/1.55, sh=canopy(P.xz+uSun.xz/max(uSun.y,.25)*3.2)/1.55; cr=mix(cr,.5,smoothstep(7.,22.,px)); sh=mix(sh,.5,smoothstep(7.,22.,px)); float grove=smoothstep(.30,.52,t.x+.30*(d-.5)+.22*(b-.5)+.10*(e-.5));
+  vec3 leaf=mix(vec3(.045,.066,.020),vec3(.095,.118,.036),cr), gold=mix(vec3(.150,.095,.026),vec3(.260,.170,.040),cr); leaf=mix(leaf,gold,turn_*smoothstep(.35,.7,vnoise(q*.047+21.)*.6+vnoise(q*.15)*.4)); leaf=mix(leaf,vec3(.105,.090,.075)*(.6+.7*cr),bareT); leaf*=clamp(.62+.85*(cr-sh)+.75*cr,.28,1.35);
+  // yards, roads and gardens between houses
+  vec3 yard=mix(vec3(.190,.180,.165),vec3(.115,.125,.062),smoothstep(.35,.60,b*.4+d*.6))*(.75+.4*e); c=mix(c,mix(mix(g,yard,t.y*.8),leaf,grove*mix(1.,.55,t.y)),k);
+  // granite: broken in blocks, streaked by water, with lichen, grass on its ledges
+  float crack=vnoise(vec2((q.x+q.y)*.16,P.y*.55))*.5+vnoise(vec2((q.x-q.y)*.37+3.,P.y*1.1))*.3+vnoise(vec2(q.x*.9+q.y*.4,P.y*2.7))*.2, streak=vnoise(vec2((q.x-q.y)*.21,P.y*.05))*.6+vnoise(vec2((q.x+q.y)*.63,P.y*.12))*.4;
+  float rock=smoothstep(.10,.24,slope+.20*(crack-.5)+.12*(d-.5)+.06*(e-.5)); vec3 stone=mix(vec3(.330,.285,.255),vec3(.175,.165,.158),smoothstep(.40,.66,streak))*(.45+1.05*crack); stone=mix(stone,vec3(.215,.205,.120),.45*smoothstep(.55,.72,vnoise(q*.11+P.y*.2))); stone=mix(stone,g*.9,smoothstep(.56,.74,d*.5+crack*.5)*.6); rock*=k*(1.-.35*t.x); c=mix(c,stone,rock);
+  // the edge of the water: sand and pebbles, dark where wet, a line of reeds
+  float low=smoothstep(2.2,.7,up+1.6*(d-.5)+.8*(e-.5))*(1.-rock); vec3 sand=mix(vec3(.420,.360,.265),vec3(.300,.262,.205),b*.6+f*.4); sand*=mix(1.,.45,smoothstep(.55,.05,up)); c=mix(c,sand,low*k); float reed=smoothstep(.52,.62,b*.6+d*.4)*smoothstep(.1,.5,up)*smoothstep(1.7,.9,up)*(1.-rock); c=mix(c,mix(vec3(.120,.130,.045),vec3(.270,.215,.110),max(turn_,bareT))*(.6+.8*e),reed*k*.85);
+  c=mix(c,vec3(.50,.52,.56),k*bareT*smoothstep(.46,.60,a*.4+b*.35+d*.25)*smoothstep(.45,.15,slope)*(1.-.6*grove)*smoothstep(1.2,3.,up)*.8); // old snow in the winter picture
+  h=mix(h,mix(.75,.35+.65*cr,grove*(1.-rock)),k); n=mix(n,vec3(crack-.5,0.,streak-.5)*1.3*rock*smoothstep(900.,200.,far),k); }
+#endif
+#ifdef CROWN
+uniform vec2 uCrown; // how bare the crown is (0 full of leaves, 1 twigs), -
+#endif
+#ifdef FACADE
+uniform vec2 uFacade; // height of a floor, width of a bay (m)
+#endif
+#ifdef MIRROR
+uniform vec3 uMirror; // colour of the bank that the water mirrors
+#endif
 #ifdef FRAY
 uniform vec4 uFray; // a stain that thins out: how far it reaches (1: to the ellipse), half axes (m), how soft
 #endif
@@ -342,7 +371,7 @@ vec3 orchards(vec3 c, vec2 g, float px, float low){ // gardens with hedges and f
   crop=mix(crop,vec3(.070,.092,.040),hedge*.8/(1.+px*.25)); vec3 scrub=mix(vec3(.300,.265,.150),vec3(.140,.160,.078),smoothstep(.35,.7,vnoise(g*.03)*.6+vnoise(g*.13)*.4)); return mix(c,mix(crop,scrub,wild)*(.75+.5*clamp(l/.4,.5,1.5)),k*uVista.z); }
 #endif
 void main(){
-  #if defined(NATURE)&&defined(WATER)&&WATER==2
+  #if defined(NATURE)&&defined(WATER)&&WATER==2&&!defined(MIRROR)
     if(distance(cameraPosition,vP)<${SEEN.toFixed(1)}) discard; // nearer than this the water is drawn by nature.mjs
   #endif
   #ifdef SWAP
@@ -380,8 +409,15 @@ void main(){
   // the surface itself, projected along the main axis it faces
   #if (defined(GROUND)||defined(GROWN))&&defined(NATURE)
     living(m,P,N0,far,rough,bumpK); m.c/=uTint;
+    #if defined(BANKS)&&defined(GROUND)
+      { vec3 k=m.c*uTint; banks(k,m.n,m.h,P,N0,vT,far); m.c=k/uTint; }
+    #endif
     #ifdef GROUND
-    if(1.-N.y>.12){ Mat d=Mat(vec3(0.),vec3(0.),0.); lay(vec2(P.x*.8-P.z*.6,P.y*1.1)/9.,9.,normalize(vec3(.8,.2,-.6)),vec3(0,1,0),d,1.,1.,1.7); float k=smoothstep(.20,.42,1.-N.y+.12*(vnoise(P.xz*.21)-.5)); m.c=mix(m.c,d.c*.8,k); m.n=mix(m.n,d.n,k); }
+    if(1.-N.y>.12
+    #ifdef BANKS
+      &&length(P.xz)<230.
+    #endif
+    ){ Mat d=Mat(vec3(0.),vec3(0.),0.); lay(vec2(P.x*.8-P.z*.6,P.y*1.1)/9.,9.,normalize(vec3(.8,.2,-.6)),vec3(0,1,0),d,1.,1.,1.7); float k=smoothstep(.20,.42,1.-N.y+.12*(vnoise(P.xz*.21)-.5)); m.c=mix(m.c,d.c*.8,k); m.n=mix(m.n,d.n,k); }
     #endif
   #elif defined(GROUND)
     { float slope=1.-N.y, wide=vnoise(P.xz*.0031)*.6+vnoise(P.xz*.013)*.4, patchy=vnoise(P.xz*.09)*.5+vnoise(P.xz*.31)*.3+vnoise(P.xz*1.3)*.2, hill=smoothstep(.02,.10,slope+.06*(vnoise(P.xz*.021)-.5)+.03*(vnoise(P.xz*.11)-.5)); vec2 g=vec2(P.x,-P.z); float fadeN=smoothstep(200.,10.,far); vec3 U=vec3(1,0,0), W=vec3(0,0,-1); Mat a=Mat(vec3(0.),vec3(0.),0.), b=a, d=a;
@@ -450,6 +486,13 @@ void main(){
     { vec3 even=textureLod(tColour,vec3(.5,.5,uLayer),12.).rgb; m.c=mix(even*(dot(m.c,vec3(.33))/dot(even,vec3(.33))*.25+.75),m.c,.2); m.h=mix(.85,m.h,.25); } // fresh plaster and paint, without the stains of the scan
   #endif
   vec3 c=m.c*uTint;
+  #ifdef CROWN
+    { vec3 q=vL*.62+vR*31.; float a=vnoise(q.xz+q.y*.7), b=vnoise(vec2(q.x+q.z*.6,q.y)*2.3+9.), d=vnoise(vec2(q.z-q.x*.5,q.y)*5.1+3.), px=length(fwidth(vL)), clump=a*.45+b*.35+mix(d,.5,smoothstep(.3,1.,px))*.2; float edge=dot(N0,normalize(E)); if(edge<.62*clump*(1.+uCrown.x)||(uCrown.x>0.&&clump<.34+.22*uCrown.x*step(ign(gl_FragCoord.xy+uSeed*5.588),.9))) discard; // the outline is made of leaves, not of a ball
+      c*=mix(.38,1.55,smoothstep(.22,.78,clump))*mix(.55,1.12,smoothstep(-.7,.6,N0.y))*(.82+.36*fract(vR*17.3)); c=mix(c,c*vec3(1.12,.96,.72),.6*fract(vR*5.7)); m.n=(vec3(a,b,d)-.5)*1.5; m.h=.35+.65*clump; }
+  #endif
+  #ifdef FACADE
+    { vec3 F=abs(N0); float px=length(fwidth(vL)), tone_=fract(vR*13.7); c*=mix(.80,1.14,tone_)*mix(vec3(1.),vec3(1.08,.96,.86),step(.62,fract(vR*7.9))); if(F.y<.5){ vec3 S=normalize(vec3(-N0.z,0.,N0.x)); float s=dot(vL,S), y=vL.y-1.7, bay=s/uFacade.y, fl=y/uFacade.x; vec2 id=floor(vec2(bay,fl)), u=vec2(fract(bay),fract(fl)); float w=smoothstep(.20-px*.3,.24+px*.3,u.x)*smoothstep(.80+px*.3,.76-px*.3,u.x)*smoothstep(.28-px*.3,.32+px*.3,u.y)*smoothstep(.86+px*.3,.82-px*.3,u.y); w=mix(w,.42*smoothstep(.12,.5,u.y)*smoothstep(1.,.7,u.y)+.10,smoothstep(1.4,3.2,px)); w=mix(w,.34,smoothstep(3.2,7.,px))*step(0.,y)*(1.-.75*smoothstep(.33,.40,abs(fract(s/14.7+vR*3.)-.5))); float r=hash(id+vR*91.), bal=step(.55,hash(vec2(id.x,floor(vR*77.))))*smoothstep(.34,.28,u.y)*step(1.,id.y); vec3 glass=mix(vec3(.045,.055,.065),vec3(.20,.24,.28),r*r); c=mix(c*(.93+.10*hash(id*1.7+3.)),glass,w*.9); c*=1.-.16*smoothstep(.05+px*.2,.0,min(u.y,1.-u.y))*smoothstep(3.,.8,px); c=mix(c,c*vec3(.82,.88,.94),bal*.7*smoothstep(3.,1.,px)); c*=.80+.20*smoothstep(-1.,6.,y); } else c=mix(c,vec3(.17,.165,.16),.75); }
+  #endif
   #ifdef VISTA
     #ifdef GROUND
       { float px=max(length(dFdx(vP.xz)),length(dFdy(vP.xz))); c=orchards(c,vec2(vP.x,-vP.z),max(px,.001),vP.y); }
@@ -569,6 +612,9 @@ void main(){
   #ifdef WATER
     #if WATER==2
     { vec2 w=vP.xz; float a=smoothstep(900.,20.,far), b=smoothstep(9000.,500.,far); vec2 s=(vec2(vnoise(w*.9+3.),vnoise(w*.9+31.))-.5)*a*.16+(vec2(vnoise(w*.11+7.),vnoise(w*.11+17.))-.5)*b*.12+(vec2(vnoise(w*.013+5.),vnoise(w*.013+11.))-.5)*.05; N=normalize(vec3(s.x,1.,s.y)); c*=.8+.4*vnoise(w*.0021); rough=mix(.16,.34,smoothstep(100.,6000.,far));
+      #ifdef MIRROR
+        { float slow=vnoise(vec2(w.x*.011+w.y*.004,w.y*.031-w.x*.010))*.65+vnoise(w*.055)*.35, eddy=vnoise(w*.021+vnoise(w*.043)*2.4); { vec2 v=N.xz*mix(.10,.62,slow*slow); v*=E.y/(E.y+length(v)*2.6); N=normalize(vec3(v.x,1.,v.y)); } rough=mix(.22,.62,smoothstep(80.,700.,far)); c=mix(vec3(.150,.140,.085),c*(.80+.35*eddy),smoothstep(.0,.55,vT.y)); c=mix(c,vec3(.42,.44,.42),.55*smoothstep(.05,.0,vT.y)*smoothstep(.45,.7,vnoise(w*.31))); } // lanes of calm and of wind, a brown bed in the shallows, a pale line at the shore
+      #endif
       #ifdef VISTA
         float lane=smoothstep(.35,.75,vnoise(vec2(w.x*.011+w.y*.004,w.y*.031-w.x*.010)+uTime*.006)*.65+vnoise(w*.055+uTime*.02)*.35), up=smoothstep(.12,.5,E.y); c=mix(c,mix(vec3(.010,.105,.135),vec3(.030,.235,.240),lane),uVista.y*mix(.55,.85,up)*smoothstep(70.,140.,far)); // lanes of wind on clear water
       #endif
@@ -633,11 +679,19 @@ void main(){
     e*=open_;
   #endif
   vec3 dif=c*(1.-uMetal), f0=mix(vec3(.04),c,uMetal), H=normalize(E+uSun); float nh=max(dot(N,H),0.), nv=max(dot(N,E),.02), al=rough*rough, a2=al*al, D=a2/(3.14159*pow(nh*nh*(a2-1.)+1.,2.)), vis=.25/mix(max(ndl,.05)*nv*2.,max(ndl,.05)+nv,al)*2.; vec3 fr=f0+(1.-f0)*pow(1.-clamp(dot(H,E),0.,1.),5.);
+  
+  #ifdef MIRROR
+    fr*=.35;
+  #endif
   vec3 col=uSunCol*max(ndl,0.)*sh*(dif+min(fr*D*vis*3.14159*.25,vec3(6.)));
   #ifdef PERSON
     col+=uSunCol*sh*dif*skin*(clamp((ndl+vec3(.32,.12,.06))/vec3(1.32,1.12,1.06),0.,1.)-max(ndl,0.)); col+=dif*e*skin*vec3(.07,.02,.01); // light goes a little way into skin and comes out red
   #endif
-  col+=dif*e*occ; vec3 R=reflect(-E,N); vec3 rs=mix(skyBase(normalize(vec3(R.x,abs(R.y)*.9+.05,R.z))),e*1.1,clamp(1.-F.a*1.2+rough*.55,0.,1.)); if(R.y<0.) rs=mix(rs,e*.6,clamp(-R.y*3.,0.,1.)); if(uMetal>.5){ float g=vnoise(vec2(atan(R.z,R.x)*2.6+vP.x*.11,R.y*3.4+vP.z*.09)), k=smoothstep(.2,.95,g*.75+.35*R.y); vec3 room=e*(.12+3.4*k*k); rs=mix(rs,room,clamp(1.-F.a*1.6,0.,1.)); if(R.y<0.) rs*=mix(vec3(1.),vec3(.75,.55,.38),clamp(-R.y*2.,0.,1.)); } vec3 fe=f0+(max(vec3(1.-rough),f0)-f0)*pow(max(1.-nv,0.),5.); col+=rs*fe*occ*(1.-.55*rough)*(1.+uMetal*.9);
+  col+=dif*e*occ; vec3 R=reflect(-E,N); vec3 rs=mix(skyBase(normalize(vec3(R.x,abs(R.y)*.9+.05,R.z))),e*1.1,clamp(1.-F.a*1.2+rough*.55,0.,1.)); if(R.y<0.) rs=mix(rs,e*.6,clamp(-R.y*3.,0.,1.)); if(uMetal>.5){ float g=vnoise(vec2(atan(R.z,R.x)*2.6+vP.x*.11,R.y*3.4+vP.z*.09)), k=smoothstep(.2,.95,g*.75+.35*R.y); vec3 room=e*(.12+3.4*k*k); rs=mix(rs,room,clamp(1.-F.a*1.6,0.,1.)); if(R.y<0.) rs*=mix(vec3(1.),vec3(.75,.55,.38),clamp(-R.y*2.,0.,1.)); } 
+  #ifdef MIRROR
+    { vec3 L=normalize(vec3(R.x,abs(R.y)*.75+.20,R.z)); rs=skyBase(L)*vec3(.70,.84,1.); float t=R.y/max(length(R.xz),1e-3), az=atan(R.z,R.x), top=vT.x*(.82+.36*vnoise(vec2(az*46.,vT.x*3.))+.18*(vnoise(vec2(az*170.,1.))-.5)), k=smoothstep(top*1.12+.004,top*.72,t)*step(.0005,vT.x); vec3 bankc=uMirror*mix(.55,1.35,vnoise(vec2(az*70.,t*30.)))*(e*1.1+uSunCol*.16); rs=mix(rs,bankc,k*.92); }
+  #endif
+  vec3 fe=f0+(max(vec3(1.-rough),f0)-f0)*pow(max(1.-nv,0.),5.); col+=rs*fe*occ*(1.-.55*rough)*(1.+uMetal*.9);
   #if defined(SPRAY)&&SPRAY==9
     { vec3 t=pow(c,vec3(.72))*uLeafGlow*(1.-.45*veins); col+=t*uSunCol*sh*(through*.85+.10); col+=t*e*.55; } // sun and sky that come through the blade
   #elif defined(LEAF)
@@ -849,8 +903,8 @@ export class View {
   // material for one part. look: { label colour, strength, seeThrough, hatch, paint }
   skin(m, look) {
     const s = m.userData.spec, x = s.extras, inst = m.isInstancedMesh, pic = !!m.geometry.attributes.uv && !!x.picture, key = [s.name, inst, pic, !!m.userData.painted, m.userData.piece?.name, !!m.userData.fine, !!m.geometry.attributes.swap, !!m.geometry.attributes.edge, JSON.stringify(look), this.nature?.id].join('|'); if (this.mats.has(key)) return this.mats.get(key);
-    const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], d = { ...(this.vista && !m.userData.piece ? { VISTA: 1 } : {}), SOFT: this.touch ? 6 : 10, ...(this.touch ? { LITE: 1 } : {}), ...(this.shared.tHill.value ? { RELIEF: 1 } : {}) }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (x.strands && m.userData.painted) d.STRANDS = 1; if (inst) d.LOCAL = 1; else if (L.deep && !pic && !m.userData.piece) { d.DEEP = L.deep.toFixed(4); d.DEEPER = this.touch ? 7 : 14; } if (m.geometry.attributes.swap) d.SWAP = 1; if (m.userData.fine) d.FINE = 1; const hand = this.hand?.[s.name]; if (hand && !pic && !m.userData.piece) { d.HAND = 1; if (m.geometry.attributes.edge) d.EDGE = 1; } if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; if (this.land.forest) d.FOREST = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (m.userData.piece) { d.PIECE = 1; if (m.userData.piece.paint) d.COPIES = 1; } else if (x.stone) { d.STONE = 1; if (x.courses) d.COURSES = 1; } if (x.lime && !inst) d.LIME = 1; if (x.clean) d.CLEAN = 1; if (x.streak) d.STREAK = x.streak.toFixed(2); if (x.bands) d.BANDS = 1; if (x.bark && m.geometry.attributes.uv) d.BARK = 1; if (x.reed && m.geometry.attributes.uv) d.REED = 1; if (x.fray) d.FRAY = 1; if (x.chips) d.CHIPS = 1; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (this.nature && (d.WATER || (d.GROUND && this.nature.set.only !== 'water'))) d.NATURE = 1; if (this.nature && x.grows) d.NATURE = d.GROWN = 1; if (x.sods && m.geometry.attributes.uv) d.SODS = 1; if (x.wood && m.geometry.attributes.grain) { d.WOOD = 1; if (x.aged) d.AGED = 1; } if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; }
-    const p = s.pbrMetallicRoughness, u = { ...this.shared, ...(d.NATURE ? this.nature.uniforms : {}), ...(d.WOOD ? { uWood: { value: new THREE.Vector4(...x.wood) } } : {}), ...(d.REED ? { uReed: { value: new THREE.Vector4(...x.reed) } } : {}), ...(d.FRAY ? { uFray: { value: new THREE.Vector4(...x.fray) } } : {}), ...(d.CHIPS ? { uChips: { value: new THREE.Vector4(...x.chips) } } : {}), ...(d.AGED ? { uAged: { value: new THREE.Vector4(...x.aged) } } : {}), uTint: { value: new THREE.Vector3(...p.baseColorFactor.slice(0, 3)) }, uLayer: { value: layer }, uSize: { value: x.tile || L.size }, uRough: { value: p.roughnessFactor ?? 1 }, uMetal: { value: p.metallicFactor ?? 1 }, uPaint: { value: look.paint }, uBumpPic: { value: this.slope }, uBump: { value: x.bump ?? 1 }, uGlow: { value: x.glow || 0 }, ...(x.bands ? { uBands: { value: new THREE.Vector4(...x.bands, 0) } } : {}), uEvidence: { value: new THREE.Vector4(...(look.colour || [0, 0, 0]), look.strength || 0) }, uKind: { value: person || s.name === 'hide' || x.dyed ? 2 : 0 }, uAge: { value: look.seeThrough }, ...(hand ? { uHand: { value: new THREE.Vector3(...hand) } } : {}), ...(m.userData.piece ? { tOwn: { value: m.userData.piece.colour }, tOwnForm: { value: m.userData.piece.form }, tOwnLight: { value: m.userData.piece.light || null }, tOwnPaint: { value: m.userData.piece.paint || null } } : {}), ...(d.BARK ? { uBark: { value: new THREE.Vector4(...x.bark) } } : {}), ...(x.leaf === 9 ? { uLeafGlow: { value: new THREE.Vector3(...(x.through || [.62, .74, .20])) } } : {}), ...(d.SODS ? { uSods: { value: new THREE.Vector3(...x.sods, .13) }, uLime: { value: new THREE.Vector3(...L.mean) } } : {}), ...(x.lime ? { uLime: { value: new THREE.Vector3(...L.mean.map((v, i) => v * p.baseColorFactor[i])) } } : {}), ...(x.stone ? { uStone: { value: new THREE.Vector4(x.stone, x.seat || 0, L.mean[0] * .3 * p.baseColorFactor[0] + L.mean[1] * .5 * p.baseColorFactor[1] + L.mean[2] * .2 * p.baseColorFactor[2], x.courses || 1) } } : {}), ...(look.walk ? { uGait: { value: new THREE.Vector4(...look.walk.slice(0, 4)) }, uGait2: { value: new THREE.Vector2(...look.walk.slice(4)) }, ...this.behind } : {}) };
+    const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], d = { ...(this.vista && !m.userData.piece ? { VISTA: 1 } : {}), SOFT: this.touch ? 6 : 10, ...(this.touch ? { LITE: 1 } : {}), ...(this.shared.tHill.value ? { RELIEF: 1 } : {}) }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (x.strands && m.userData.painted) d.STRANDS = 1; if (inst) d.LOCAL = 1; else if (L.deep && !pic && !m.userData.piece) { d.DEEP = L.deep.toFixed(4); d.DEEPER = this.touch ? 7 : 14; } if (m.geometry.attributes.swap) d.SWAP = 1; if (m.userData.fine) d.FINE = 1; const hand = this.hand?.[s.name]; if (hand && !pic && !m.userData.piece) { d.HAND = 1; if (m.geometry.attributes.edge) d.EDGE = 1; } if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; if (this.land.forest) d.FOREST = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (m.userData.piece) { d.PIECE = 1; if (m.userData.piece.paint) d.COPIES = 1; } else if (x.stone) { d.STONE = 1; if (x.courses) d.COURSES = 1; } if (x.lime && !inst) d.LIME = 1; if (x.clean) d.CLEAN = 1; if (x.streak) d.STREAK = x.streak.toFixed(2); if (x.bands) d.BANDS = 1; if (x.bark && m.geometry.attributes.uv) d.BARK = 1; if (x.reed && m.geometry.attributes.uv) d.REED = 1; if (x.fray) d.FRAY = 1; if (x.crown && inst) d.CROWN = d.TWOSIDED = 1; if (x.facade && inst) d.FACADE = 1; if (x.mirror && m.geometry.attributes.uv) d.MIRROR = 1; if (d.GROUND && this.land.banks && m.geometry.attributes.uv) d.BANKS = 1; if (x.chips) d.CHIPS = 1; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (this.nature && (d.WATER || (d.GROUND && this.nature.set.only !== 'water'))) d.NATURE = 1; if (this.nature && x.grows) d.NATURE = d.GROWN = 1; if (x.sods && m.geometry.attributes.uv) d.SODS = 1; if (x.wood && m.geometry.attributes.grain) { d.WOOD = 1; if (x.aged) d.AGED = 1; } if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; }
+    const p = s.pbrMetallicRoughness, u = { ...this.shared, ...(d.NATURE ? this.nature.uniforms : {}), ...(d.WOOD ? { uWood: { value: new THREE.Vector4(...x.wood) } } : {}), ...(d.REED ? { uReed: { value: new THREE.Vector4(...x.reed) } } : {}), ...(d.CROWN ? { uCrown: { value: new THREE.Vector2(...x.crown) } } : {}), ...(d.FACADE ? { uFacade: { value: new THREE.Vector2(...x.facade) } } : {}), ...(d.MIRROR ? { uMirror: { value: new THREE.Vector3(...x.mirror) } } : {}), ...(d.BANKS ? { uBanks: { value: new THREE.Vector4(...this.land.banks) } } : {}), ...(d.FRAY ? { uFray: { value: new THREE.Vector4(...x.fray) } } : {}), ...(d.CHIPS ? { uChips: { value: new THREE.Vector4(...x.chips) } } : {}), ...(d.AGED ? { uAged: { value: new THREE.Vector4(...x.aged) } } : {}), uTint: { value: new THREE.Vector3(...p.baseColorFactor.slice(0, 3)) }, uLayer: { value: layer }, uSize: { value: x.tile || L.size }, uRough: { value: p.roughnessFactor ?? 1 }, uMetal: { value: p.metallicFactor ?? 1 }, uPaint: { value: look.paint }, uBumpPic: { value: this.slope }, uBump: { value: x.bump ?? 1 }, uGlow: { value: x.glow || 0 }, ...(x.bands ? { uBands: { value: new THREE.Vector4(...x.bands, 0) } } : {}), uEvidence: { value: new THREE.Vector4(...(look.colour || [0, 0, 0]), look.strength || 0) }, uKind: { value: person || s.name === 'hide' || x.dyed ? 2 : 0 }, uAge: { value: look.seeThrough }, ...(hand ? { uHand: { value: new THREE.Vector3(...hand) } } : {}), ...(m.userData.piece ? { tOwn: { value: m.userData.piece.colour }, tOwnForm: { value: m.userData.piece.form }, tOwnLight: { value: m.userData.piece.light || null }, tOwnPaint: { value: m.userData.piece.paint || null } } : {}), ...(d.BARK ? { uBark: { value: new THREE.Vector4(...x.bark) } } : {}), ...(x.leaf === 9 ? { uLeafGlow: { value: new THREE.Vector3(...(x.through || [.62, .74, .20])) } } : {}), ...(d.SODS ? { uSods: { value: new THREE.Vector3(...x.sods, .13) }, uLime: { value: new THREE.Vector3(...L.mean) } } : {}), ...(x.lime ? { uLime: { value: new THREE.Vector3(...L.mean.map((v, i) => v * p.baseColorFactor[i])) } } : {}), ...(x.stone ? { uStone: { value: new THREE.Vector4(x.stone, x.seat || 0, L.mean[0] * .3 * p.baseColorFactor[0] + L.mean[1] * .5 * p.baseColorFactor[1] + L.mean[2] * .2 * p.baseColorFactor[2], x.courses || 1) } } : {}), ...(look.walk ? { uGait: { value: new THREE.Vector4(...look.walk.slice(0, 4)) }, uGait2: { value: new THREE.Vector2(...look.walk.slice(4)) }, ...this.behind } : {}) };
     if (look.walk) d.TWOSIDED = 1;
     if (look.folk) { u.tPeople = { value: m.userData.folk.colour }; u.tPeopleForm = { value: m.userData.folk.form }; } // a crew wears its own pictures
     const o = new THREE.ShaderMaterial({ glslVersion: G, vertexShader: VERT, fragmentShader: FRAG, uniforms: u, defines: d, side: d.TWOSIDED ? THREE.DoubleSide : THREE.FrontSide, polygonOffset: pic || !!x.over || s.name === 'water', polygonOffsetFactor: -1, polygonOffsetUnits: x.over ? -6 : s.name === 'water' ? -12 : -2 }); this.mats.set(key, o); return o;
