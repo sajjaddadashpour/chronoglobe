@@ -2,7 +2,7 @@
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
   "public/places/petra/place.json": "67c8fdc5ad0e58c248e45925f386d7f6c78e8c8ed84153df95f0d0885f85b36a",
-  "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/petra/model.mjs": "768a302fc7644358e7bf3ed3e190dacdf71a640aa026a84ccb3393172f18d7f0",
   "tools/places/petra/terrain.json": "c285f8d816efe3295ec60a01484b8e98d15925976ad56e6878465b1070dfe5d2",

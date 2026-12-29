@@ -32,6 +32,8 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/sound.mjs` | wind, leaves, birds, the animals of the place, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
 | `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
 | `public/places/edges.mjs` | soft edges for walls that are stored as plain boxes, worked out while a place opens |
+| `public/places/nature.mjs`, `tools/places/nature.mjs` | living nature: grass, mud, shingle, water and solid wood (see below) |
+| `public/places/<slug>/nature-<phase>.bin.gz` | how bare, wet, grown and stony the ground is. Optional. Built |
 | `public/places/marks.mjs` | the glowing line on the ground round buildings that stood right there |
 | `public/places/<slug>/small/`, `surfaces/small/` | the same pictures at half size, for phones. Made by `tools/places/phones.py` |
 | `tools/places/pack.mjs` | packs a model for download, and unpacks it again |
@@ -150,7 +152,12 @@ stays exactly as it was.
 4. For wood, add `wood: [pith, grey, axe, ring]` to a material: how far the heart of the tree lies from the middle of the piece (metres; .09 for a
    board, .004 for a whole pole), how grey the weather made it (0 to 1), how deep the axe marks are (0 to 1) and how wide a year ring is (metres, .003). Rings,
    knots and cracks then run through each piece and show on its ends. Model each board as a piece of its own.
-5. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`.
+5. For turf that was laid and goes on growing (roofs, banks, what is left of old walls), add `grows: 1` to the material. Its surface then takes the colours
+   of the meadow, and the living grass stands on it too, leaning downhill. Nothing is added to the download: the viewer reads height and slope from the shape.
+6. For walls of cut sods, add `sods: [length, growth]` to a material: the length of a sod in metres, and 1 where grass and moss live on it or 0 indoors. Give each
+   corner `uv` as metres along the wall and courses up (13 cm each). Earth, roots, joints and the grass side that hangs over each joint are then drawn for every
+   sod. `walls()` in L'Anse aux Meadows' `turf.mjs` also pushes each sod in or out in the shape itself, and `fringe()` hangs real blades out of joints and eaves.
+7. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -167,6 +174,8 @@ Cost: the code is about 30 KB (11 KB as sent), and the map 0.13 to 0.15 MB for e
 card, in three rings round the visitor: about 0.6 million triangles near the feet are redrawn as the wind moves (0.07 million on a phone), and the
 rest belongs to the picture that is refined while the visitor stands still. Water also reads the finished picture, for the bed and the reflections. These counts are
 worked out, not measured: nobody has timed it on a real phone yet.
+
+With `steady: true` under `view`, a dark wall nearby does not open the eye while the visitor stands outdoors; without it the meadow beside our turf walls turned white. `glow` under `marks` also sets how bold the line itself is.
 
 Things to know: grass wants more than 500 blades to the square metre near the feet, or it looks like moss with hairs. Mud and wood look wrong as soon as they are too pale. A puddle
 needs a sharp edge and a dark rim. The glow beside the lines on the ground is weaker in such a place, so that it does not look like coloured earth.
@@ -253,6 +262,11 @@ phases and sources from it, so a correction shows in both.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
   latitude and longitude and the turn from true north.
 
+### The first stops
+
+Nobody has to know the place already. The first one or two stops say where on earth this is, in which year, who the people are, where they came from
+and why they are here, in plain words and before any story starts. Say what they did not come for as well, if visitors are likely to think so.
+
 ## Labels
 
 | Evidence | Labels allowed |
@@ -330,6 +344,65 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 - The house was dug again in 2024-26. We could not open those reports; they may correct the plan.
 - The music (`music.py`) is invented. The three Egyptian words (`words.py`) follow cuneiform spellings found at Amarna. Neither
   clip, nor the guide, has been listened to by a person yet.
+
+## New in the shared viewer with Machu Picchu
+
+All of it is optional: a place that does not ask for it looks as before.
+
+- `forest` under `view.ground`, `[x, y, clear radius, height where the trees stop]`: cloud forest on far slopes, with crowns shaded towards the sun and bare, streaked cliffs where the land is steep.
+- `S.nav.mask` in a model, `{ x0, y0, step, rows }`: where no tufts of grass grow (one bit a point, four to a letter), for places with many houses and ways on grass.
+- `llama`, `llama-load` and `llama-brown` can walk in a `troupes` group.
+- Terraced land: `terrain.py` keeps the lines where the ground may jump, and `land.mjs` puts a leaning stone face on each. Where two such lines meet, a sheet of earth lies below, or the sky would show through.
+- `relief` under `view`, `{"box": [west, east, south, north], "mist": [how thick, height, how fast it thins above, how uneven]}`: real mountains round a place. The viewer then loads
+  `relief.webp` (0.44 MB, 0.22 MB for phones), which holds the slope of the land within 2 and 15 km, the shadows the mountains throw, how much open sky each spot sees, and the river; outside `box`, where the
+  model's own ground ends, land and trees take their light from it. With `forest` the slopes also get rounded tree crowns (drawn when the page loads, no download), streaked cliffs with scrub on the
+  ledges, and mountain grass above the trees. `machu-picchu/relief.py` makes the file, and the heights for the model, from Copernicus DEM and the rivers of OpenStreetMap. It also shows two traps: a
+  30 m height grid cuts sharp summits off (Huayna Picchu by 140 m), and water that always takes the steepest of eight ways leaves a fan of straight gullies. Run it again when the hour changes.
+- `fitted()` in `machu-picchu/masonry.mjs`: large stones cut to fit one another, each a shape of its own with crooked joints and rounded rims. For walls a visitor walks up to.
+- `start.above` on a phase in `place.json`: the visit opens with a flight. `{"from": [x, y, z], "look": [x, y, z], "secs": 12}` in plan metres: the picture starts at `from`, looks at `look`, and
+  sinks to the eyes of the visitor, who already stands at the start. While the start card is open the place is seen from above and the card sits low; the flight begins when the card closes, and the guide speaks
+  on the way down. A tap or a key makes it quicker. Optional: `over`, the middle of the shadows during the flight, and `r`, how many metres round it they reach (250). Visitors who asked their device for less movement stand on
+  the ground at once. The viewer keeps the flight steady: each picture is laid over the last ones (`GLIDE` in `render.mjs`), shadows and grass at the landing are made ready before it starts, and the
+  sharpness is tried behind the start card and then kept. `__film(t, dt)` draws the next picture of the flight, to compare neighbours. Choose `from` so that the whole place fits in the picture, and look at it with `__fly(t, n)` in the console (`t` from 0 to 1).
+- `deep` on a layer in a place's `surfaces.json`, in metres: the joints of that wall lie so far behind its stones. The height of the stones is the blue channel of the layer's form picture. Only faces that look along
+  one of the axes of the shape get it, it fades beyond 11 to 22 metres, and phones take fewer steps.
+- `tilt` on a copy (`S.put`): leans it before it is turned, for things that lie on a roof. `bake.py` follows it.
+- `node tools/places/overlaps.mjs <slug> <phase>` lists where one material runs into another. `apart` in `model.mjs` says which may not meet, `allowed` takes out what is meant (a peg in its wall).
+- `build.mjs` stops with an error when a shape holds a corner that is not a number: such a shape is silently not drawn.
+
+## Machu Picchu: sources and what still needs checking
+
+A morning in June, about 1450 (16 guided stops; the first two say where this is and why it was built), and the ruin of today (4 stops).
+
+- Plan: footprints of the buildings, ways and walls from Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Heights: Copernicus DEM GLO-30. The 30 m grid is too coarse for terraces, so `terrain.py` works out their steps from the mapped lines; single heights are therefore ours.
+- Everything is modelled by us. There is no photograph and no scan in the model, and none was traced. The four museum pieces are public domain pictures of The Met. We found no rule in Peruvian law, or in the ministry's published lists of permits and fees, that covers a model of our own (28 December 2026, not legal advice).
+- Measures of the fine buildings: Bingham 1913. Water, terraces and drains: the papers of the Wrights and later engineers. People: Salazar and others 2023, Burger and others 2021. All sources, with what each supports, are in `public/places/machu-picchu/place.json`.
+- Guesses: roofs, their poles, ropes and heights, where each single stone lies, which house was used for what, crops on each terrace, clothes, colours, where people and animals stand, the block on its rollers, the jars and offerings, and the roof of the tower, which stands on posts here so that light comes in.
+- Debated, and said so in the guide: the season of the king's visits, the two basins, the Intihuatana, the Sacred Rock as a likeness, the condor, the tower and the sun, the original name of the town.
+- The mother and her daughter are real people from one grave; that they lived in this house is our invention, and the guide says so.
+- Simplified: the sixteen fountains stand at even distances, the cave and the condor rocks are free shapes, the ruin of today is not a survey of each wall, and what was rebuilt in modern times is not marked.
+- The murmur (`voices.py`) shuffles syllables of Quechua words. No speaker of Quechua has heard it. The music is ours.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
+
+## L'Anse aux Meadows: sources and what still needs checking
+
+The Norse camp in Newfoundland in 1021 CE, with the empty terrace of about 1000 CE before it and the grown-over walls of 1960 after it.
+`plan.py` reads the plan of the buildings, `terrain.py` makes the land, `turf.mjs` the turf walls and roofs, `things.mjs` and `boats.mjs`
+the loose things, `soil()` in `land.mjs` the map for the living nature, `life.mjs` who stands where, `people.py` the eight people in Norse dress and `voice.py` the verse.
+
+- The year comes from three pieces of wood cut in 1021 (Kuitems and others, 2022, CC BY 4.0). `plan.py` traces the site plan printed
+  with that paper. To run it again, put the picture `41586_2021_3972_Fig4_ESM.jpg` in its work folder first.
+- The plan is accurate to about 10 m on the globe. Doorways are cut to 1.1 m so that a visitor fits through.
+- Only the lowest courses of the walls were found. All heights, roofs and frames are our guess, after the reports and Icelandic turf houses.
+- Which plants grew where, the ships, the drying racks and the log bridge are guesses. The loose things are common Norse goods, except
+  the few that were really found here, which are marked as finds.
+- That the camp was a base for exploring and for fetching wood, and not a farm, is Birgitta Wallace's reading: no barns were found.
+- The brown pools in the bog, and every plant, puddle and footprint, are placed by us.
+- The verse is Hávamál 68, written down some 250 years later. A computer speaks it with a modern Icelandic voice (Piper, "steinn", trained on
+  Talrómur, CC BY 4.0) from a phonetic text of ours. No specialist has checked the sounds.
+- Parks Canada lets its web texts and pictures be reproduced for non-commercial use. We copy none of them, and use no official symbol. We
+  found no rule that asks permission for a model built from published research (28 December 2026, not legal advice).
+- Nobody has listened to the whole guide, and no real phone was used.
 
 ## New in the shared viewer with Stonehenge
 
