@@ -122,7 +122,7 @@ export const WORKS = {
 // ---------- the dragon's head on the bank: when the pond is full, its water leaves through this mouth and falls into the stream ----------
 export function spout(S, land) {
   const [x, y, rot] = SPOUT, z = -1.75, c = Math.cos(rot), s = Math.sin(rot); S.statue('spout', 'hide', 'dragon', { x: x + c * .45, y: y + s * .45, z, rot }, 40); const g = new Geo(); for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) g.add(block(.72, .5, .44, j * 5 + i), { x: -.55 - j * .02, y: (i - 2 + (j % 2) * .5) * .74, z: -1.12 + j * .43, rot: Math.PI / 2 }); S.mesh('spout', 'granite').add(g, { x, y, z: z + .0, rot });
-  S.mesh('spout', 'granitegrey').add(block(2.6, 1.0, .26, 5), { x: x - c * .95, y: y - s * .95, z: z - .06 + .6, rot: rot + Math.PI / 2 }); S.nav.falls.push([x + c * 1.45, y + s * 1.45, UP, rot, z + .10 - UP]); S.post(x - c * .3, y - s * .3, .9, -4, -.3);
+  S.mesh('spout', 'granitegrey').add(block(2.6, 1.0, .26, 5), { x: x - c * .95, y: y - s * .95, z: z - .06 + .6, rot: rot + Math.PI / 2 }); S.nav.falls.push([x + c * 1.45, y + s * 1.45, UP, rot, z + .10 - UP, 1]); S.post(x - c * .3, y - s * .3, .9, -4, -.3);
 }
 export const SPOUT = [33.4, 20.2, Math.PI];
 

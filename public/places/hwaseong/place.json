@@ -1536,13 +1536,45 @@
    {
     "title": "A birthday for two",
     "at": [
-     1.5,
-     -15.5
+     63.4,
+     -16.4
     ],
     "look": [
      -335,
      -640,
-     14
+     2
+    ],
+    "via": [],
+    "elements": [
+     "palace",
+     "town",
+     "wall"
+    ],
+    "text": "From this hill you can see over the roofs of the town. Under the mountain, beyond the houses, stands the king’s palace. In 1795 he came here for eight days with his mother, Lady Hyegyeong. She was sixty by Korean counting, and that is a great birthday. Her husband, the prince in the rice chest, was born in the same year. He would have been sixty too. She had not been to his grave in this place before. So the son gave a feast for his mother, with dancers and musicians, and everybody knew who was missing. Another night he put on armour, climbed the mountain, and watched thousands of torches light up all along this wall.",
+    "know": "The visit was painted in eight scenes, and its own record was printed. The torch drill was held at the command post on Mount Paldal.",
+    "shows": [
+     {
+      "on": "Another night",
+      "look": [
+       -560,
+       -420,
+       75
+      ],
+      "lens": 2.2
+     }
+    ],
+    "lens": 4
+   },
+   {
+    "title": "A tower made of books",
+    "at": [
+     -94,
+     86
+    ],
+    "look": [
+     -86.5,
+     102,
+     8
     ],
     "via": [
      [
@@ -1556,40 +1588,12 @@
      [
       2.1,
       -19.6
+     ],
+     [
+      1.5,
+      -15.5
      ]
     ],
-    "elements": [
-     "palace",
-     "town",
-     "wall"
-    ],
-    "text": "Follow the street through the town with your eyes. Under the mountain stands the king’s palace. In 1795 he came here for eight days with his mother, Lady Hyegyeong. She was sixty by Korean counting, and that is a great birthday. Her husband, the prince in the rice chest, was born in the same year. He would have been sixty too. She had not been to his grave in this place before. So the son gave a feast for his mother, with dancers and musicians, and everybody knew who was missing. Another night he put on armour, climbed the mountain, and watched thousands of torches light up all along this wall.",
-    "know": "The visit was painted in eight scenes, and its own record was printed. The torch drill was held at the command post on Mount Paldal.",
-    "shows": [
-     {
-      "on": "Another night",
-      "look": [
-       -560,
-       -420,
-       75
-      ],
-      "lens": 2.2
-     }
-    ],
-    "lens": 2.2
-   },
-   {
-    "title": "A tower made of books",
-    "at": [
-     -94,
-     86
-    ],
-    "look": [
-     -86.5,
-     102,
-     8
-    ],
-    "via": [],
     "elements": [
      "nw-tower",
      "wall",
