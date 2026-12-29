@@ -517,3 +517,7 @@ and feet leave them; people move and work; and it still runs on a phone. Any pla
 - **Ground.** Mix several slow and quick noises for grass, stones and bare earth, so that open ground is never one even brown. Trees keep clear of houses (`grove` in `shushtar/model.mjs`); `overlaps.mjs` checks it.
 - Never write `pow(x, 2.)` in a shader when `x` can be below zero: some phones then give no number, which showed as black marks.
 - Not known: how fast this runs on a real phone. In our test on a computer without a graphics card, set to a phone's screen, a view here took less time than one at Machu Picchu.
+- **Missing halves.** Surfaces are drawn on one side only. `python tools/places/halves.py <slug> [phase]` looks round from many spots near the stops and lists what a visitor sees from behind, where nothing
+  is drawn; run it for every place. Cloth takes `thin` in the place's materials: `true` draws both sides, and a share such as `.24` also lets the sun shine through. A new place calls `outward()`
+  (`plain.mjs`) in its `model.mjs`, because `bar()` otherwise draws the inside of a pole, as the older places and their stored light expect.
+- An arch or vault needs a wall under each foot: give the wall's inner face the arch's own half width, and look from inside as well as from the front.
