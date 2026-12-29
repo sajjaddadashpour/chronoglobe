@@ -320,7 +320,7 @@ stops on upper floors need the stairs in `via`.
 
 `light.view` in `site.json` sets how clear the air is (`air`, 1 is a hazy plain), how far one sees (`far`), where shadows
 are drawn (`shadow`), and the ground: `worn` (where grass is trodden), `fields` (where farmland starts), `wooded`
-(scrub on slopes), `bare` (no grass). A material with `water: 2` is open sea. `light.lamp` dims or
+(scrub on slopes), `bare` (no grass), `mountain` ([x, y, radius, height]: plots of vines below that height, woods above, a bare top). A material with `water: 2` is open sea. `light.lamp` dims or
 brightens the fires. `volcano` (x, y) says where the glow of an eruption stands.
 
 A phase may stand in another light (`hours` in `site.json`, see [Stonehenge](#new-in-the-shared-viewer-with-stonehenge)). With `view.ash: 1` the sky is a volcano's cloud, stones and ash fall
