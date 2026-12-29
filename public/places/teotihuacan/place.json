@@ -615,6 +615,7 @@
    "label": "unchecked",
    "what": "The shape of the land out to 15 km, from satellite measurements of today's ground. The large hill to the north is Cerro Gordo.",
    "assumed": [
+    "The mist and the shadows of clouds seen from the air.",
     "Seen from the air: every field and tree round the city.",
     "That the hills had the same shape in 500 CE.",
     "The ground close to the house, which we made level.",
@@ -649,7 +650,7 @@
     "All of their plans, heights and courts. We have not read the map that shows the real ones.",
     "The regular grid of streets.",
     "The open plot east of the house.",
-    "From the air: the compounds farther off, and everything that lies on the roofs."
+    "From the air: the compounds farther off, everything that lies on the roofs, and where smoke rises."
    ],
    "sources": [
     {

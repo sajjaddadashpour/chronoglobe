@@ -31,7 +31,8 @@
  "view": {
   "surfaces": true,
   "nature": {
-   "sea": -4.2
+   "sea": -4.2,
+   "calm": 0.6
   },
   "shadow": {
    "at": [
@@ -64,7 +65,7 @@
    "bare": []
   },
   "aloft": {
-   "clouds": 0.6,
+   "clouds": 0.85,
    "life": 0,
    "horizon": [
     1.2,
@@ -124,11 +125,11 @@
   }
  },
  "made_from": {
-  "before": "cf5d8c67d4d640ed0345219c587e723fc1ae9a0ca0ff6ac31bf87e6975f82ade",
-  "complete": "9e64d4e3f02857904c7c62592189cd5258d0702f8d5422d265b915d364df56c0",
-  "after": "3fc97b6858ec1c370079666578443d2a38b1b2093e62f9ba3f3cf6baccef1942"
+  "before": "1802a5502d7dda4e5a447a7df3c3778468d348bc24351f61067de09404cfdfc3",
+  "complete": "32432a1d592e9512af3ca59296021aa0d457e1c23bc848f10b6b5e0666c394fc",
+  "after": "02d1812ba463dd0b94c17a4e0b4be25f7508f37cb332f32fade88938b02082cd"
  },
  "fine": {
-  "complete": "9e64d4e3f02857904c7c62592189cd5258d0702f8d5422d265b915d364df56c0"
+  "complete": "32432a1d592e9512af3ca59296021aa0d457e1c23bc848f10b6b5e0666c394fc"
  }
 }

@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/persepolis/place.json": "05384aaa718bd2cbe4ccb8eb0c08d1c598568bebf9e3c082cd92f4db8fbd6046",
+  "public/places/persepolis/place.json": "8879575e9a7a07c65a0294b5af83733e92fa1b2c282d17181f7b507d08a88816",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/persepolis/model.mjs": "2442ecae34b82707bb6ed19bfc7cc7cb5b3703eb71a983139ff73517b6eccd07",
