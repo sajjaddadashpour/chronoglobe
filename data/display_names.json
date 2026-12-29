@@ -1155,5 +1155,45 @@
    "name": "Republic of China",
    "source": "https://en.wikipedia.org/wiki/Republic_of_China_(1912–1949)"
   }
+ ],
+ "Kingdom of Pagan": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Pagan Kingdom",
+   "source": "https://en.wikipedia.org/wiki/Pagan_Kingdom"
+  }
+ ],
+ "Pagan": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Pagan Kingdom",
+   "source": "https://en.wikipedia.org/wiki/Pagan_Kingdom"
+  }
+ ],
+ "Nan Chao": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Nanzhao",
+   "source": "https://en.wikipedia.org/wiki/Nanzhao"
+  }
+ ],
+ "Haripunjaya": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Hariphunchai",
+   "source": "https://en.wikipedia.org/wiki/Hariphunchai"
+  }
+ ],
+ "Tufan Empire": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Tibetan Empire",
+   "source": "https://en.wikipedia.org/wiki/Tibetan_Empire"
+  }
  ]
 }

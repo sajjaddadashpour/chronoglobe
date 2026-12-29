@@ -192,7 +192,7 @@ DZUNGARIA = land((74.5, 42.4), (74.5, 47.5), (79.0, 49.5), (90.0, 49.5), (94.5, 
 MUGHAL_DELHI = land((75.8, 28.0), (75.8, 29.8), (78.4, 29.8), (78.4, 28.0))
 HERAT = land((60.0, 32.6), (60.0, 35.8), (63.4, 36.0), (64.4, 34.8), (63.8, 33.0), (62.0, 32.4))
 WEST_OF_103 = box(-125.0, 25.0, -103.0, 42.5)
-OCCUPIED_CHINA = land((111.0, 41.5), (111.3, 36.0), (113.2, 35.2), (114.2, 34.6), (115.2, 32.4), (113.8, 30.9), (114.2, 29.6), (117.0, 29.8), (119.4, 30.0), (122.5, 30.0),
+OCCUPIED_CHINA = land((111.0, 41.5), (111.3, 36.0), (113.2, 35.2), (114.2, 34.6), (115.6, 32.4), (116.0, 30.4), (116.4, 29.6), (117.4, 29.8), (119.4, 30.0), (122.5, 30.0),
                       (123.5, 34.0), (122.8, 38.0), (118.8, 39.4), (119.8, 40.2), (117.5, 41.5))      # the cities and railways; much of the land between them was never held
 D_MT = (100, 'Axum')                             # the highland of Yeha and Aksum
 TIMUR_1500 = land((63.0, 37.0), (63.0, 42.0), (69.8, 42.0), (70.8, 41.2), (73.4, 41.0), (73.4, 39.4), (70.0, 37.0))      # Samarkand, Bukhara, Tashkent, Ferghana
@@ -219,6 +219,23 @@ TARIM_900 = box(73.0, 36.2, 106.0, 44.5)         # with Gansu and Dunhuang
 GAO = land((-1.6, 15.0), (-1.9, 17.3), (0.9, 17.3), (1.8, 15.0), (0.9, 14.0))
 SOUTH_NUBIA = box(29.0, 10.0, 39.5, 18.0)
 AXUM_NILE = box(30.0, 10.0, 36.3, 18.3)
+# What the traveler Borderstone, an AI, found the same day just across the lines above.
+LAN_NA = land((97.4, 17.6), (97.4, 20.6), (100.6, 20.6), (101.0, 18.6), (100.2, 17.8), (98.8, 17.4))      # Chiang Mai, Lamphun, Chiang Rai
+SUNDA = land((104.9, -8.6), (104.9, -6.4), (105.75, -5.7), (108.0, -5.7), (108.8, -6.7), (108.8, -8.6))
+CUYO = land((-70.4, -30.6), (-70.0, -34.4), (-67.4, -34.0), (-67.0, -30.8))        # Mendoza and San Juan, under Chile until 1776
+SANTA_CRUZ = land((-65.0, -17.2), (-62.4, -16.8), (-62.4, -18.8), (-64.6, -18.6))
+TUCUMAN = box(-65.8, -27.4, -64.6, -26.2)
+HUILLICHE = box(-74.5, -41.4, -71.2, -39.9)      # Osorno lay in ruins from 1604 to 1796
+CHILOE = box(-74.8, -43.4, -73.2, -41.75)
+MISSISSIPPI_1400 = land((-88.8, 32.0), (-88.8, 34.6), (-84.0, 35.2), (-83.6, 32.6))       # Moundville and Etowah, not Cahokia
+SPIRO = land((-95.6, 34.4), (-95.6, 36.2), (-92.5, 36.2), (-92.5, 34.4))
+NATCHEZ_BLUFFS = land((-91.8, 31.0), (-91.8, 34.0), (-89.9, 34.0), (-89.9, 31.0))
+KANDAHAR = land((62.6, 29.4), (62.6, 33.4), (67.8, 33.4), (67.6, 29.6))
+LADAKH = land((76.2, 34.9), (77.4, 32.6), (79.6, 32.6), (79.6, 35.6), (77.6, 35.6))
+JETISU = land((74.5, 42.4), (74.5, 45.6), (80.5, 46.0), (80.5, 42.2))
+KHORASAN_1800 = (1785, 'Afsharid Khorasan')
+KATHMANDU = land((84.6, 27.3), (84.6, 28.2), (86.2, 28.0), (86.0, 27.2))
+PHOENICIA = land((34.9, 33.05), (35.2, 33.9), (35.7, 33.9), (35.6, 33.05))       # Tyre and Sidon
 OLD = ('Khoisan', 'Bantu')
 SNAPS = [-10000, -8000, -5000, -4000, -3000, -2000, -1500, -1000, -700, -500, -400, -323, -300, -200, -100, -1, 100, 200, 300, 400, 500, 600, 700,
          800, 900, 1000, 1100, 1200, 1279, 1300, 1400, 1492, 1500]
@@ -631,6 +648,33 @@ STEPS = [
     ((-323, -300, -200), 'Cuicuilco', 'Cuicuilco', ALL, ('Teotihuacan',)),
     ((700,), 'Epiclassic city-states', 'Epiclassic', ALL, ('Teotihuacan',)),
     ((1100, 1200, 1279, 1300), 'Mississippian culture', 'Mississippian_culture', MISSISSIPPI, ('Eastern North American hunter-gatherers',)),
+    # Beside those cities: what a traveler who read 61 other towns found, 29 December 2026.
+    ((1100,), 'Haripunjaya', 'Hariphunchai', LAN_NA, ('Kingdom of Sukhotai',)),
+    ((1100,), None, None, ALL, ('Kingdom of Sukhotai',)),        # Sukhothai began in 1238
+    ((1200,), 'Haripunjaya', 'Hariphunchai', ALL, ('Harapunchai',)),
+    ((1279,), 'Haripunjaya', 'Hariphunchai', LAN_NA, ('Sukhothai',)),
+    ((1300, 1400), 'Lan Na', 'Lan_Na', LAN_NA, ('Sukhothai', None)),
+    ((900, 1000, 1100, 1200, 1279, 1300, 1400), 'Nepal', 'Medieval_history_of_Nepal', KATHMANDU, ('Tibet', 'Sultanate of Delhi', None)),
+    ((1279, 1300, 1400, 1492, 1500), 'Sunda Kingdom', 'Sunda_Kingdom', SUNDA, ('Srivijaya Empire', 'Majapahit', 'Malaysian Islamic states')),
+    ((1000, 1100, 1200), 'Dali Kingdom', 'Dali_Kingdom', ALL, ('Nan Chao',)),
+    ((1279, 1300, 1400), 'Lamuri and other small states', 'Lamuri_Kingdom', ALL, ('Aceh',)),
+    ((1600, 1650, 1700, 1715, 1720, 1740), 'Viceroyalty of Peru', 'Corregimiento_of_Cuyo', CUYO, ('Andean hunter-gatherers', 'Pampas cultures', None)),
+    ((1600, 1650, 1700, 1715, 1720, 1740), 'Viceroyalty of Peru', 'Santa_Cruz_de_la_Sierra', SANTA_CRUZ, ('Savanna hunter-gatherers', 'Amazon hunter-gatherers', None)),
+    ((1700, 1715, 1720, 1740), 'Viceroyalty of Peru', 'San_Miguel_de_Tucumán', TUCUMAN, ('Savanna hunter-gatherers', 'Amazon hunter-gatherers', None)),
+    ((1600, 1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785), 'Mapuche', 'Huilliche', HUILLICHE, ('Viceroyalty of Peru', 'Andean hunter-gatherers')),
+    ((1600, 1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1815, 1820), 'Viceroyalty of Peru', 'Chiloé_Archipelago', CHILOE,
+     ('Patagonian shellfish and marine mammal hunters',)),
+    ((1840, 1849, 1857), 'Chile', 'Chiloé_Archipelago', CHILOE, ('Patagonian shellfish and marine mammal hunters',)),
+    ((1400,), 'Mississippian culture', 'Moundville_Archaeological_Site', MISSISSIPPI_1400, ('Eastern North American hunter-gatherers',)),
+    ((1100, 1200, 1279, 1300, 1400), 'Mississippian culture', 'Spiro_Mounds', SPIRO, ('Eastern North American hunter-gatherers', 'Plain bison hunters')),
+    ((1200, 1279, 1300, 1400), 'Mississippian culture', 'Emerald_Mound_site', NATCHEZ_BLUFFS, ('Eastern North American hunter-gatherers',)),
+    ((1785, 1800, 1810), 'Emirate of Bukhara', 'Emirate_of_Bukhara', BUKHARA, (KHANATES,)),
+    ((1530, 1600), 'Mughal Empire', 'Kandahar', KANDAHAR, ('Islamic and Hindu states',)),
+    ((1530, 1600, 1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1815, 1820), 'Ladakh', 'Namgyal_dynasty_of_Ladakh', LADAKH,
+     ('Mughal Empire', 'Durrani Empire', 'Sikh Empire', 'Tibet')),
+    ((1700, 1715, 1720, 1740), 'Dzungar Khanate', 'Dzungar_Khanate', JETISU, ('Quazaq Khanate', KHANATES)),
+    ((1492, 1500), 'Kazan Khanate', 'Khanate_of_Kazan', KAZAN, ('Golden Horde',)),
+    ((-300,), 'Demetrius', 'Demetrius_I_Poliorcetes', PHOENICIA, ('Ptolemaic Kingdom', 'Seleucid Kingdom')),       # the two ports he kept
 ]
 YEARS = sorted({y for s in STEPS for y in s[0]})
 
@@ -917,6 +961,29 @@ CITIES.update({
     'Teotihuacan': (-98.84, 19.69, {-300: 'Cuicuilco', -100: 'Teotihuacan', 600: 'Teotihuacan', 700: 'Epiclassic city-states'}),
     'Cahokia': (-90.06, 38.66, {1100: 'Mississippian culture', 1200: 'Mississippian culture', 1279: 'Mississippian culture', 1300: 'Mississippian culture'}),
     'Kashgar (700)': (75.99, 39.47, {700: 'Tang Empire'}),
+})
+
+# The same day, from the traveler's list.
+CITIES.update({
+    'Chiang Mai': (98.98, 18.79, {1100: 'Haripunjaya', 1200: 'Haripunjaya', 1279: 'Haripunjaya', 1300: 'Lan Na', 1400: 'Lan Na'}),
+    'Kathmandu': (85.32, 27.7, {1000: 'Nepal', 1300: 'Nepal', 1400: 'Nepal'}),
+    'Bandung': (107.6, -6.9, {1200: 'Srivijaya Empire', 1300: 'Sunda Kingdom', 1400: 'Sunda Kingdom', 1500: 'Sunda Kingdom'}),
+    'Castro': (-73.85, -42.55, {1600: 'Viceroyalty of Peru', 1820: 'Viceroyalty of Peru', 1840: 'Chile'}),
+    'Mendoza': (-68.84, -32.89, {1600: 'Viceroyalty of Peru', 1740: 'Viceroyalty of Peru'}),
+    'Santa Cruz de la Sierra': (-63.18, -17.78, {1600: 'Viceroyalty of Peru', 1740: 'Viceroyalty of Peru'}),
+    'Tucuman': (-65.2, -26.82, {1700: 'Viceroyalty of Peru', 1740: 'Viceroyalty of Peru'}),
+    'Osorno': (-73.13, -40.57, {1600: 'Mapuche', 1650: 'Mapuche', 1785: 'Mapuche', 1800: 'Viceroyalty of Peru'}),
+    'Moundville': (-87.63, 33.0, {1200: 'Mississippian culture', 1400: 'Mississippian culture'}),
+    'Spiro': (-94.57, 35.31, {1200: 'Mississippian culture', 1400: 'Mississippian culture'}),
+    'Emerald Mound': (-91.25, 31.63, {1300: 'Mississippian culture', 1400: 'Mississippian culture'}),
+    'Bukhara': (64.42, 39.77, {1740: 'Khanate of Bukhara', 1785: 'Emirate of Bukhara', 1810: 'Emirate of Bukhara', 1857: 'Emirate of Bukhara'}),
+    'Kandahar': (65.7, 31.61, {1530: 'Mughal Empire', 1600: 'Mughal Empire', 1650: 'Safavid Empire'}),
+    'Leh': (77.58, 34.16, {1530: 'Ladakh', 1700: 'Ladakh', 1820: 'Ladakh', 1849: 'Jammu and Kashmir'}),
+    'Almaty': (76.9, 43.24, {1700: 'Dzungar Khanate', 1740: 'Dzungar Khanate'}),
+    'Dali': (100.27, 25.6, {900: 'Nan Chao', 1000: 'Dali Kingdom', 1200: 'Dali Kingdom'}),
+    'Kazan (1500)': (49.12, 55.79, {1492: 'Kazan Khanate', 1500: 'Kazan Khanate'}),
+    'Wuhan': (114.3, 30.59, {1938: 'China'}), 'Nanjing': (118.8, 32.06, {1938: 'Japanese-occupied China'}),
+    'Tyre (300 BC)': (35.24, 33.27, {-300: 'Demetrius'}),
 })
 
 
