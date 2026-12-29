@@ -146,11 +146,11 @@ function caption(title, html, i, n, last = ['end', 'Walk on freely'], first = nu
 }
 // A way on foot from where the visitor stands to a stop: straight there, or along the guided path, which leads everywhere. Null: there is none.
 function route(s) {
-  const L = place.path[phase.id] || [], line = L.flatMap(q => [...q.via, q.at]), to = (p, a) => { const q = stride(p, ...a); return Math.hypot(q.x - a[0], q.y - a[1]) < .4 ? q : null; }, d = (q, x, y) => Math.hypot(q[0] - x, q[1] - y);
-  if (d(s.at, me.x, me.y) < 40 && to(me, s.at)) return [s.at];
+  const L = place.path[phase.id] || [], line = L.flatMap(q => [...q.via, q.at]), d = (q, x, y) => Math.hypot(q[0] - x, q[1] - y);
+  const straight = d(s.at, me.x, me.y) < 40 && walk.way(me, [s.at]); if (straight) return straight;
   const by = (x, y, n) => line.map((_, k) => k).sort((a, b) => d(line[a], x, y) - d(line[b], x, y)).slice(0, n), own = line.indexOf(s.at), ends = own < 0 ? by(...s.at, 4).filter(k => d(line[k], ...s.at) < 40) : [own];
   for (const end of ends) for (const k of by(me.x, me.y, own < 0 ? 5 : 10)) {
-    const way = k <= end ? line.slice(k, end + 1) : line.slice(end, k + 1).reverse(); if (own < 0) way.push(s.at); let p = me, len = d(line[k], me.x, me.y); for (const [n, a] of way.entries()) { if (n) len += d(a, ...way[n - 1]); p = len < 420 && to(p, a); if (!p) break; } if (p) return way;
+    const way = k <= end ? line.slice(k, end + 1) : line.slice(end, k + 1).reverse(); if (own < 0) way.push(s.at); let len = d(line[k], me.x, me.y); way.forEach((a, n) => { if (n) len += d(a, ...way[n - 1]); }); const steps = len < 420 && walk.way(me, way); if (steps) return steps;
   } return null;
 }
 // The visitor takes over: the guided walk stops where it is, and waits.
@@ -158,15 +158,15 @@ function stray() {
   if (!tour || tour.strayed) return; tour.strayed = true; moving = null; held = 0; ear?.hush(); showing(null); mode(); $('stop').className = 'sheet js small'; $('stop').innerHTML = '<div class="row"><span>You are walking freely.</span><button class="btn main" type="button">Back to the guide</button><button class="shut" type="button" aria-label="Close">×</button></div>';
   $('stop').querySelector('.main').onclick = () => resume(); $('stop').querySelector('.shut').onclick = stopTour;
 }
-function arrive(s) { if (!place.path[phase.id]?.includes(s)) { me = walk.start(...s.at); moving = null; return face(s.look); } let p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { for (const [x, y] of [...t.via, t.at]) p = stride(p, x, y); if (t === s) break; } me = p; moving = null; face(s.look); }
-function stride(p, x, y) { for (let n = 0; n < 9000; n++) { const d = Math.hypot(x - p.x, y - p.y); if (d < .06) break; const k = Math.min(.25, d) / d, q = walk.move(p, (x - p.x) * k, (y - p.y) * k); if (q === p) break; p = q; } return p; }
+// Straight to a stop. The way there is still walked, unseen, because it decides on which floor one arrives; a leg that is barred is stepped over.
+function arrive(s) { let p; if (!place.path[phase.id]?.includes(s)) p = walk.start(...s.at); else { p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { for (const [x, y] of [...t.via, t.at]) { const w = walk.way(p, [[x, y]]), q = w?.at(-1); p = q ? { x: q[0], y: q[1], z: q[2] } : w ? p : walk.start(x, y, p.z + 1.5); } if (t === s) break; } } me = p; moving = null; face(s.look); }
 const turnTo = (a, k) => { yaw += Math.atan2(Math.sin(a - yaw), Math.cos(a - yaw)) * k; };
 function glide(dt) {
   const m = moving, ease = 1 - Math.exp(-dt * 2.6);
   if (performance.now() / 1000 - m.looked < 2.5) { if (!m.pts.length) moving = null; } // the visitor is looking about: walk on, leave the head alone
   else if (!m.pts.length) { const [x, y, z] = m.stop.look, a = Math.atan2(x - me.x, y - me.y), b = tilt(z, Math.hypot(x - me.x, y - me.y)); turnTo(a, ease); pitch += (b - pitch) * ease; if (Math.abs(Math.sin((a - yaw) / 2)) < .004 && Math.abs(b - pitch) < .005) moving = null; }
   if (!m.pts.length) return;
-  let left = m.speed * dt; while (left > 0 && m.pts.length) { const [x, y] = m.pts[0], d = Math.hypot(x - me.x, y - me.y); if (d < .06) { m.pts.shift(); continue; } const k = Math.min(.12, left, d), q = walk.move(me, (x - me.x) / d * k, (y - me.y) / d * k); if (q === me) { m.pts.shift(); continue; } me = q; left -= k; }
+  for (let left = m.speed * dt; left > 0 && m.pts.length;) { const [x, y, z] = m.pts[0], d = Math.hypot(x - me.x, y - me.y); if (d <= left) { me = { x, y, z }; left -= d; m.pts.shift(); } else { const k = left / d; me = { x: me.x + (x - me.x) * k, y: me.y + (y - me.y) * k, z: me.z + (z - me.z) * k }; left = 0; } }
   if (performance.now() / 1000 - m.looked < 2.5) return; const ahead = m.pts.find(([x, y]) => Math.hypot(x - me.x, y - me.y) > 3.5); if (ahead) turnTo(Math.atan2(ahead[0] - me.x, ahead[1] - me.y), ease); pitch += (.06 - pitch) * ease;
 }
 
