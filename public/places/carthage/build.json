@@ -1,0 +1,176 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/carthage/place.json": "7c85b113472b63d562647e50c7b4b6859ef538c7cab3790f7710b27660b7aa40",
+  "tools/places/lib.mjs": "d041677a0affcd7bccc4a2ce0e04c671aea4b8846bc57de991203c7082593eaf",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/carthage/model.mjs": "fdd66b81383d33bc4c8805e80db814e5b5a856d1c2f53d2a965874f4596c7b51",
+  "tools/places/carthage/terrain.json": "62c87c31507df28352b7e188a4d60906ef047bf3fc844dbf0873fadd1495c9cb",
+  "public/places/carthage/reliefs.json": "2248a24a5031ec4491dd341b3dd33a9ecad82c6536edc5c6220bcf4c477fb8a1",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/carthage/city.mjs": "04dbda339f711b8d21eba74bb7a990c83f5b332b22ce4c648fdb481c91e09af7",
+  "tools/places/carthage/facade.mjs": "72bc5a3ce4338c8d5afb124614d2344042c340db57496b4bd5a7f7a42af54ecc",
+  "tools/places/carthage/harbour.mjs": "c5dcfbccc39bd94e7c9737e3ee3da081199841684205f22c2d3c50985f4a89db",
+  "tools/places/carthage/land.mjs": "c962444b55953233e520ad8ea01d17276ed53d868ca78fb1be13d5c05ab9b0e0",
+  "tools/places/carthage/life.mjs": "3b12cf7a566f7b09f453b9091e0478da01f321758d30988932938cfc87f86174",
+  "tools/places/carthage/shapes.mjs": "6ca42662817f9e00ff34e77e79cea8bde7a79a3c0275fa6f31bdc249384645be",
+  "tools/places/carthage/ships.mjs": "4fb3d1f712404862d06e0fa6799ef21e83a36c2d890d5244fa473156ba1da81a",
+  "tools/places/carthage/siege.mjs": "beee52222e2728a565d0d4e8cac493df18481b7b962fedbc43e632b188266b8b",
+  "tools/places/carthage/today.mjs": "5202a72035a936fda56376cda0f2bac49a73e409a1ffc7f18ad3de3f0134662e"
+ },
+ "phases": {
+  "before": {
+   "elements": [
+    "boats",
+    "channel",
+    "land",
+    "reeds",
+    "sea",
+    "slips"
+   ],
+   "triangles": 354070,
+   "bytes": 809860,
+   "shape": "33a99bcc4c5a44fc5602bf718052f8c29351d9a5114287bf6582dfccac78b7ce",
+   "files": {
+    "model-before.glb": "b46b78dca7a84a1f7c47c9736495cc99ba93cf02750fb0184dd27e149bb2c850",
+    "walk-before.json": "80e865e01e90b33767f4a82388927f83f0867a66e7f231dcfb8412175e5b1750",
+    "nature-before.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
+   }
+  },
+  "complete": {
+   "elements": [
+    "admirals-building",
+    "animals",
+    "basins",
+    "bridge",
+    "cargo",
+    "double-wall",
+    "eshmun-temple",
+    "fires",
+    "galleys",
+    "gardens",
+    "island-sheds",
+    "land",
+    "merchant-harbour",
+    "merchantmen",
+    "people",
+    "quays",
+    "reshef-temple",
+    "ring-sheds",
+    "sea",
+    "sea-wall",
+    "square",
+    "steps",
+    "tackle",
+    "terrace",
+    "tophet",
+    "town"
+   ],
+   "triangles": 97909051,
+   "bytes": 8508848,
+   "shape": "90ceca4bc72d58b4f31256bf033be810a8758813e35c3bfeddbf0cbd307a3736",
+   "files": {
+    "model-complete.glb": "e29e5a267fb8d664019c641f3ad145be98057e6393329442c9361aa15d6591fa",
+    "walk-complete.json": "4c9c5f61b71cb090e9672c99b85691e6fe05296dc935d2fc2f90190b628543ac",
+    "nature-complete.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
+   }
+  },
+  "city": {
+   "elements": [
+    "admirals-building",
+    "animals",
+    "basins",
+    "bridge",
+    "cargo",
+    "double-wall",
+    "eshmun-temple",
+    "fires",
+    "galleys",
+    "gardens",
+    "house",
+    "household",
+    "island-sheds",
+    "land",
+    "merchant-harbour",
+    "merchantmen",
+    "people",
+    "quays",
+    "reshef-temple",
+    "ring-sheds",
+    "sea",
+    "sea-wall",
+    "square",
+    "steps",
+    "tackle",
+    "terrace",
+    "tophet",
+    "town"
+   ],
+   "triangles": 97053157,
+   "bytes": 8060524,
+   "shape": "e24ba1189cebcd8f783790c1e05276e23f6532ee7f8e4f9b741aacdd1d78dcf4",
+   "files": {
+    "model-city.glb": "d880fee6515e7154a3cb610b9b6e4447a26f75852af1ef20ec3068060fd4482d",
+    "walk-city.json": "59423196fc883696c2c85e78914de107dc23e482d5f280b61ab4cace6d1b6dc5",
+    "nature-city.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
+   }
+  },
+  "siege": {
+   "elements": [
+    "admirals-building",
+    "basins",
+    "bridge",
+    "cargo",
+    "double-wall",
+    "eshmun-temple",
+    "fires",
+    "gardens",
+    "island-sheds",
+    "land",
+    "merchant-harbour",
+    "new-fleet",
+    "new-mouth",
+    "people",
+    "quays",
+    "reshef-temple",
+    "ring-sheds",
+    "sea",
+    "sea-wall",
+    "square",
+    "steps",
+    "terrace",
+    "tophet",
+    "town",
+    "workshops"
+   ],
+   "triangles": 97771287,
+   "bytes": 8217320,
+   "shape": "dc57885c8f12bf31b429610ab22c9ef086799186e64f3fcaf36ff0fc5cb3b57c",
+   "files": {
+    "model-siege.glb": "45cf0730113e2051bb4057d7f02a6ec57b498f239d0e93a3fec30993a9743c2d",
+    "walk-siege.json": "ffe84472f469f432d0aaa7dbe6a340c09ebfde091982bf4449f782c402a10ceb",
+    "nature-siege.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
+   }
+  },
+  "after": {
+   "elements": [
+    "byrsa-ruins",
+    "island-ruins",
+    "lagoons",
+    "land",
+    "sea",
+    "tophet",
+    "villas"
+   ],
+   "triangles": 13722936,
+   "bytes": 1379012,
+   "shape": "33b97d6fa79703c4ce40ed370ab4e8c2a73d642a71c0e80388a0ed8964f224af",
+   "files": {
+    "model-after.glb": "02e75eef7ae2788fb2521546a72b39205c8bbd26375d172a727baff940be90f3",
+    "walk-after.json": "7b2a3f7e2e72d5253ea42ebfdac32b902b4951ad6eb8724890a8601fd527ab8b",
+    "nature-after.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
+   }
+  }
+ }
+}

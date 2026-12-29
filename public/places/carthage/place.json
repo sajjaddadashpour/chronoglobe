@@ -1,0 +1,3433 @@
+{
+ "_doc": "DRAFT, not reviewed. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs carthage after a change.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "carthage",
+ "name": "Carthage",
+ "site": "Carthage",
+ "summary": "Carthage, in what is now Tunisia, about 150 BCE: a round harbour for warships, hidden behind a double wall, in a city that had promised Rome to keep only ten.",
+ "reviewed": null,
+ "frame": {
+  "_doc": "Plan axes in metres: x to the east, y to the north, z up from the sea of 150 BCE, about half a metre below ours. The zero point is the middle of the round harbour’s island.",
+  "origin": {
+   "lat": 36.84504,
+   "lng": 10.32556
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "debated",
+   "why": "The round harbour lies where the lagoon lies today, to within some metres. The square, the temple and most streets have no known place.",
+   "sources": [
+    "sentinel",
+    "kruschen"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "Before the round harbour",
+   "from": null,
+   "to": -202,
+   "year": -300,
+   "date": "about 300 BCE",
+   "text": "Carthage, on the coast of what is now Tunisia. A channel runs through the marsh behind the shore. Ships are pulled up on slips of wood. The round harbour does not exist yet, as far as the digs can tell.",
+   "start": {
+    "at": [
+     -34,
+     -96
+    ],
+    "look": [
+     8,
+     -44,
+     1.5
+    ]
+   },
+   "sources": [
+    "kruschen",
+    "hurst1979"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "The harbour",
+   "from": -201,
+   "to": -150,
+   "year": -150,
+   "date": "about 150 BCE, morning",
+   "text": "Carthage, on the coast of what is now Tunisia. Two harbours, one behind the other. The outer one is open to all. The inner one is hidden. We show it as it may have stood on a morning a year or two before the last war with Rome.",
+   "start": {
+    "at": [
+     30.6,
+     -256
+    ],
+    "look": [
+     14,
+     -180,
+     4
+    ],
+    "above": {
+     "from": [
+      70,
+      -300,
+      150
+     ],
+     "look": [
+      -4,
+      -6,
+      0
+     ],
+     "secs": 12,
+     "r": 270
+    }
+   },
+   "sources": [
+    "appian",
+    "hurst1979",
+    "kruschen"
+   ],
+   "onward": {
+    "to": "city",
+    "say": "Walk on into the city"
+   }
+  },
+  {
+   "id": "city",
+   "name": "The city",
+   "from": -149,
+   "to": -149,
+   "year": -149,
+   "date": "about 150 BCE, afternoon",
+   "text": "Carthage, on the coast of what is now Tunisia. From the streets behind the harbour to the square, up the hill Byrsa, into a house and on to the temple.",
+   "start": {
+    "at": [
+     -86.6,
+     486
+    ],
+    "look": [
+     -86.6,
+     560,
+     12.5
+    ]
+   },
+   "sources": [
+    "site-wiki",
+    "geri",
+    "appian"
+   ],
+   "onward": {
+    "to": "siege",
+    "say": "Go on to the siege"
+   }
+  },
+  {
+   "id": "siege",
+   "name": "The siege",
+   "from": -148,
+   "to": -146,
+   "year": -147,
+   "date": "147 BCE",
+   "text": "Carthage, on the coast of what is now Tunisia. Rome has closed the harbour with a dam. Behind the double wall the city builds a new fleet in secret and digs a new way out to the sea.",
+   "start": {
+    "at": [
+     -4,
+     -151
+    ],
+    "look": [
+     60,
+     -60,
+     3
+    ]
+   },
+   "sources": [
+    "appian"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Today",
+   "from": -145,
+   "to": null,
+   "year": 2026,
+   "date": "today",
+   "text": "The coast of Tunisia, near Tunis, where Carthage stood. A ring of still water among villas and gardens. The war harbour is easy to miss.",
+   "start": {
+    "at": [
+     -70,
+     140
+    ],
+    "look": [
+     0,
+     0,
+     1
+    ]
+   },
+   "sources": [
+    "sentinel",
+    "kruschen",
+    "site-wiki"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "Land and sea",
+  "harbour": "The harbours",
+  "city": "The city",
+  "life": "Life",
+  "sound": "Sound"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "Land and hills",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The ground of the peninsula, the hill Byrsa, the lagoons to the south and the mountain Bou Kornine across the bay.",
+   "assumed": [
+    "The heights before the Romans built. They cut off the top of Byrsa.",
+    "The shore of 150 BCE. The sea stands about half a metre higher now.",
+    "What grew where."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Heights today."
+    },
+    {
+     "id": "hurst1979",
+     "says": "The Punic quay lies about half a metre below today’s sea."
+    },
+    {
+     "id": "site-wiki",
+     "says": "The Romans levelled the top of the hill."
+    },
+    {
+     "id": "livius",
+     "says": "Why the city was founded here."
+    },
+    {
+     "id": "astarte2",
+     "says": "The oldest layers on Byrsa."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "sea",
+   "building": "land",
+   "name": "The Gulf of Tunis",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The open sea to the east.",
+   "assumed": [
+    "The waves."
+   ],
+   "sources": [
+    {
+     "id": "sentinel",
+     "says": "The coast today."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "channel",
+   "building": "land",
+   "name": "The old channel",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A channel of water that ran through marshy ground before the round harbour was dug.",
+   "assumed": [
+    "Its exact course and depth away from the trenches."
+   ],
+   "sources": [
+    {
+     "id": "kruschen",
+     "says": "A channel older than the harbour was found in the digs."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "slips",
+   "building": "harbour",
+   "name": "Slips of wood",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Rows of posts and beams, 6.40 m apart, up which ships were hauled.",
+   "assumed": [
+    "The height of the posts and the light roofs of reed.",
+    "How many slips there were. We show nine."
+   ],
+   "sources": [
+    {
+     "id": "kruschen",
+     "says": "Parallel trenches 6.40 m apart with post holes, 4th century BCE."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "boats",
+   "building": "harbour",
+   "name": "Boats on the channel",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A warship on its slip, a hull under repair, small boats.",
+   "assumed": [
+    "All of them. No ship was found here."
+   ],
+   "sources": [
+    {
+     "id": "marsala",
+     "says": "How a Punic hull was built."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "absent",
+    "after": "absent"
+   },
+   "why": "The slips were for ships. Which ships is ours."
+  },
+  {
+   "id": "reeds",
+   "building": "land",
+   "name": "Marsh",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Reeds and bushes on wet ground.",
+   "assumed": [
+    "Every plant."
+   ],
+   "sources": [
+    {
+     "id": "kruschen",
+     "says": "Marshy ground here before the harbours."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "absent",
+    "after": "absent"
+   },
+   "why": "The ground was wet. The plants are ours."
+  },
+  {
+   "id": "basins",
+   "building": "harbour",
+   "name": "The water of the harbours",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A round basin about 300 m across and a long basin south of it, joined to each other and to the sea.",
+   "assumed": [
+    "The outline of the southern basin away from the trenches.",
+    "Where the mouth to the sea lay."
+   ],
+   "sources": [
+    {
+     "id": "kruschen",
+     "says": "The basin about 300 m wide, the island about 120 m."
+    },
+    {
+     "id": "appian",
+     "says": "The harbours had one way in from the sea, seventy feet wide, closed with iron chains (96)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "ring-sheds",
+   "building": "harbour",
+   "name": "Ship sheds round the ring",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "133 roofed berths side by side round the water. Two Ionic columns stand before each, so that the whole reads as one long porch.",
+   "assumed": [
+    "Their number: ancient text and digs allow 135 to 190 here.",
+    "Height, roof, the room above for tackle, the passage behind.",
+    "Most stand where the plan asks for them. Only small parts were dug."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "Docks for 220 ships, with magazines for tackle above; two Ionic columns before each (96)."
+    },
+    {
+     "id": "hurst1979",
+     "says": "Bays about 6 m wide, about 7 m high, flat roofs."
+    },
+    {
+     "id": "first-war",
+     "says": "How Rome copied a ship of Carthage."
+    },
+    {
+     "id": "zea",
+     "says": "On the north shore a ramp and side passages."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "galleys",
+   "building": "harbour",
+   "name": "Warships",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Long ships with three banks of oars, a bronze ram and painted eyes.",
+   "assumed": [
+    "Everything above the waterline.",
+    "Their colours.",
+    "That ten lay here: it is the number that the treaty allowed."
+   ],
+   "sources": [
+    {
+     "id": "livy30",
+     "says": "Ten triremes were left to Carthage (30.37)."
+    },
+    {
+     "id": "trireme",
+     "says": "170 rowers in three rows."
+    },
+    {
+     "id": "marsala",
+     "says": "About 35 m long, pine and maple, lead below the water."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "tackle",
+   "building": "harbour",
+   "name": "Tackle",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Oars, ropes, sails and anchors beside the ships.",
+   "assumed": [
+    "Each piece and its place."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "Magazines for tackle and furniture (96)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "absent",
+    "after": "absent"
+   },
+   "why": "Appian says tackle was kept here. How it looked is ours."
+  },
+  {
+   "id": "island-sheds",
+   "building": "harbour",
+   "name": "Ship sheds of the island",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Thirty covered berths, set like the bones of a fish on both sides of a central yard. The rows of stone piers and one ramp were dug.",
+   "assumed": [
+    "Height, roofs and the columns at the water.",
+    "Which ramp held which ship."
+   ],
+   "sources": [
+    {
+     "id": "kruschen",
+     "says": "Rows 5.90 to 6 m apart, blocks 2.90 m apart, sheds 42 to 45 m long."
+    },
+    {
+     "id": "hurst1979",
+     "says": "Ramp 16: clayey sand with sea shells, beams across it, nails of copper."
+    },
+    {
+     "id": "zea",
+     "says": "Slope from 1 in 15 to 1 in 6."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "admirals-building",
+   "building": "harbour",
+   "name": "The admiral’s house",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A long building of six sides in the middle of the island, with a deck above the roofs of the sheds.",
+   "assumed": [
+    "Everything above the footings: rooms, pillars, slits, stair, deck, parapet."
+   ],
+   "sources": [
+    {
+     "id": "kruschen",
+     "says": "Footings 38.50 m long, 17.50 m wide in the middle and 10 m at the ends."
+    },
+    {
+     "id": "appian",
+     "says": "The admiral’s house on the island, from which the trumpeter gave signals and the herald cried orders (96)."
+    },
+    {
+     "id": "hurst1979",
+     "says": "A storey above the roofs of the sheds; white stucco on fluted columns, red behind."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "bridge",
+   "building": "harbour",
+   "name": "Bridge to the island",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A timber bridge from the north shore.",
+   "assumed": [
+    "That it was of wood, and its height. A causeway 12 m wide was found; it may be Roman."
+   ],
+   "sources": [
+    {
+     "id": "kruschen",
+     "says": "A causeway north of the island, of uncertain date."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "double-wall",
+   "building": "harbour",
+   "name": "The double wall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Two high walls with a passage between them hide the war harbour.",
+   "assumed": [
+    "Height, battlements, slits for archers, buttresses and both doors with their winged suns. Nobody has dug this wall."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "A double wall, so that not even the merchants could see the docks (96)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "quays",
+   "building": "harbour",
+   "name": "Quays",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Edges of big sandstone blocks along both basins.",
+   "assumed": [
+    "Most of their length, the wooden posts against the ships, and how deep the walls go."
+   ],
+   "sources": [
+    {
+     "id": "hurst1979",
+     "says": "Top of the Punic quay about half a metre below the sea of today."
+    },
+    {
+     "id": "kruschen",
+     "says": "A quay of large blocks at the southern basin."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "sea-wall",
+   "building": "city",
+   "name": "The wall by the sea",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A wall of big blocks along the shore, with towers and a gate.",
+   "assumed": [
+    "Its height and the shape of its top.",
+    "Its line beyond the short piece that was dug."
+   ],
+   "sources": [
+    {
+     "id": "geri",
+     "says": "Two faces of big blocks; perhaps 6 m high."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "merchant-harbour",
+   "building": "harbour",
+   "name": "The merchants’ harbour",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Stores, cranes and landing places round the southern basin.",
+   "assumed": [
+    "The buildings. No plan of them is known. Their walls follow the way of building that digs show: stone uprights with small stones between, plastered over. The lofts, hoists, doors and what lies in the rooms are ours."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "The first port was for merchants, with many mooring ropes (96)."
+    },
+    {
+     "id": "plutarch",
+     "says": "Cato’s fig."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "cargo",
+   "building": "life",
+   "name": "Goods",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Wine jars, grain sacks, figs, ingots, ivory, cloth.",
+   "assumed": [
+    "Each piece and its place."
+   ],
+   "sources": [
+    {
+     "id": "hurst1979",
+     "says": "Broken wine jars of the 2nd century BCE from Italy."
+    },
+    {
+     "id": "plutarch",
+     "says": "Large, fine figs from Libya (27)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "why": "Trade is well known. The heaps are ours."
+  },
+  {
+   "id": "merchantmen",
+   "building": "harbour",
+   "name": "Trading ships",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Round-bellied ships with a square sail, and small boats with a horse’s head.",
+   "assumed": [
+    "All of it, sizes and colours too."
+   ],
+   "sources": [
+    {
+     "id": "marsala",
+     "says": "How a Punic hull was built."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "absent",
+    "after": "absent"
+   },
+   "why": "Such ships came here. These are ours."
+  },
+  {
+   "id": "town",
+   "building": "city",
+   "name": "The town",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Houses wall to wall in straight streets, from the sea to the hill.",
+   "assumed": [
+    "Which house stood where. The plan of the town is a pattern of ours, turned the way the dug streets turn.",
+    "Heights. Appian writes of six storeys on the way to Byrsa; digs cannot prove it.",
+    "Windows, shutters, wooden balconies, awnings and shop counters. Little of any house stands higher than a metre or two."
+   ],
+   "sources": [
+    {
+     "id": "site-wiki",
+     "says": "Straight streets of beaten earth about 6 m wide on the slope."
+    },
+    {
+     "id": "geri",
+     "says": "Houses and plots by the sea."
+    },
+    {
+     "id": "appian",
+     "says": "Houses of six storeys along three streets up the hill (128)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "why": "The kind of house is known from digs. Its place here is ours."
+  },
+  {
+   "id": "gardens",
+   "building": "city",
+   "name": "Gardens and orchards",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Figs, pomegranates, olives, vines and palms in courts and in the fields to the west.",
+   "assumed": [
+    "Every tree."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "The quarter Megara was full of gardens and fruit trees, with walls and channels (117)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "why": "Appian describes the gardens. The trees are ours."
+  },
+  {
+   "id": "square",
+   "building": "city",
+   "name": "The market square",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A paved square between the harbours and the hill, with porches and stalls.",
+   "assumed": [
+    "Its place, size and shape. It has not been found."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "The square lay near the harbour; three streets climbed from it to Byrsa (127-128)."
+    },
+    {
+     "id": "mago",
+     "says": "The farming books that Rome kept."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "reshef-temple",
+   "building": "city",
+   "name": "Temple of Reshef",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A small temple on the square. Greeks called the god Apollo.",
+   "assumed": [
+    "Its look and exact place."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "A gilded statue in a shrine of beaten gold; soldiers cut it up with their swords (127)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "steps",
+   "building": "city",
+   "name": "Street of steps",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A street that climbs the slope of Byrsa, with steps where it is steep.",
+   "assumed": [
+    "That this street was the main way up."
+   ],
+   "sources": [
+    {
+     "id": "site-wiki",
+     "says": "Streets with stairs on the slope."
+    },
+    {
+     "id": "dido",
+     "says": "The tale of the oxhide."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "terrace",
+   "building": "city",
+   "name": "The top of Byrsa",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "A walled terrace with sixty steps in front.",
+   "assumed": [
+    "Height, size and walls. The Romans cut the hilltop away."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "A temple reached by sixty steps (130)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "eshmun-temple",
+   "building": "city",
+   "name": "Temple of Eshmun",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The great temple on the hill. Greeks called the god Asclepius.",
+   "assumed": [
+    "The whole building. Nothing of it was found.",
+    "That it stood on this very spot."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "The richest temple of the citadel, high on its rock (130)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "house",
+   "building": "city",
+   "name": "A house on the slope",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A house of the early 2nd century BCE: a shop on the street, a long passage, a court with a cistern under it, a good room at the back.",
+   "assumed": [
+    "It joins what was found in several houses.",
+    "The upper floor and everything on the walls."
+   ],
+   "sources": [
+    {
+     "id": "site-wiki",
+     "says": "Shop, passage, court with drain and cistern, floors of red mortar."
+    },
+    {
+     "id": "geri",
+     "says": "Painted plaster, cistern 80 cm wide and 4.10 m long."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "standing",
+    "siege": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "household",
+   "building": "life",
+   "name": "Things in the house",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Oven, loom, beds, jars, bread, lamps.",
+   "assumed": [
+    "Each piece and its place."
+   ],
+   "sources": [
+    {
+     "id": "site-wiki",
+     "says": "Kitchens, bathrooms and storage in these houses."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "standing",
+    "siege": "absent",
+    "after": "absent"
+   },
+   "why": "Such things were found in many houses. This set is ours."
+  },
+  {
+   "id": "tophet",
+   "building": "city",
+   "name": "The Tophet",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A walled field near the harbour, where urns with burned bones of infants and lambs were buried under carved stones.",
+   "assumed": [
+    "Which stones stood in 150 BCE, and the wall."
+   ],
+   "sources": [
+    {
+     "id": "xella2013",
+     "says": "Inscriptions thank the gods for a vow fulfilled."
+    },
+    {
+     "id": "schwartz2017",
+     "says": "348 urns studied."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "ruin"
+   },
+   "dates": "reconstructed",
+   "readings": [
+    {
+     "says": "Children were killed for the gods, at least at times.",
+     "sources": [
+      "xella2013"
+     ]
+    },
+    {
+     "says": "It was above all a cemetery for infants who died by themselves.",
+     "sources": [
+      "schwartz2017"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "new-fleet",
+   "building": "harbour",
+   "name": "The secret fleet",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Hulls in every state, built from old timber in the berths.",
+   "assumed": [
+    "How many stood here at one time, and how they were propped."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "Fifty ships with three banks and many smaller ones, from old material (121)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "workshops",
+   "building": "city",
+   "name": "Weapon yards",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Shields, arrows, catapults, and rope twisted from hair.",
+   "assumed": [
+    "The look of every piece and its place."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "Each day 100 shields, 300 swords, 1,000 missiles for catapults, 500 darts and javelins; hair cut for ropes (93)."
+    },
+    {
+     "id": "artillery",
+     "says": "Human hair and sinew made the best springs."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "why": "Appian gives the numbers. The picture is ours."
+  },
+  {
+   "id": "new-mouth",
+   "building": "harbour",
+   "name": "The new mouth",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A cut from the round harbour straight to the sea.",
+   "assumed": [
+    "Its place and width. We put it where a gap shows in the east bank today."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "They dug a new mouth on the other side, where the sea was too deep for a Roman dam; women and children helped (121)."
+    },
+    {
+     "id": "sentinel",
+     "says": "A gap on the east side of the lagoon."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Merchants, porters, sailors, shipwrights, a herald, women, a girl, a priest.",
+   "assumed": [
+    "Who they are, how many, where they stand.",
+    "Faces, bodies and hair. They are nobody’s portrait.",
+    "Colour and cut of each dress."
+   ],
+   "sources": [
+    {
+     "id": "poenulus-dress",
+     "says": "A long loose tunic without a belt."
+    },
+    {
+     "id": "dna2025",
+     "says": "People of very mixed descent."
+    },
+    {
+     "id": "appian",
+     "says": "Women cut off their hair (93)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "why": "We know what people did here, not who stood where."
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Donkeys, goats and dogs",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Donkeys carry loads; goats and dogs wander.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "kai303",
+     "says": "Porters and carriers worked in this city."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "absent",
+    "after": "absent"
+   },
+   "why": "Illustration of an ordinary day."
+  },
+  {
+   "id": "fires",
+   "building": "life",
+   "name": "Fires and lamps",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The altar on Byrsa, an oven, braziers, pitch kettles.",
+   "assumed": [
+    "Each fire."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "The temple on the hill (130)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "why": "Fires were part of daily life. These are ours."
+  },
+  {
+   "id": "lagoons",
+   "building": "land",
+   "name": "The lagoons today",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "What is left of the two harbours: a ring of quiet water and a long pond.",
+   "assumed": [
+    "The depth."
+   ],
+   "sources": [
+    {
+     "id": "sentinel",
+     "says": "Their outline in 2024."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "island-ruins",
+   "building": "harbour",
+   "name": "Stones of the island",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Rows of blocks that carried the piers of the sheds.",
+   "assumed": [
+    "How many stand clear today. Ours are laid out after the plan of the dig."
+   ],
+   "sources": [
+    {
+     "id": "kruschen",
+     "says": "The rows and their spacing."
+    },
+    {
+     "id": "kelsey",
+     "says": "The rescue digs from 1972."
+    },
+    {
+     "id": "hurst1979",
+     "says": "What was left of piers and ramps."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "absent",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "byrsa-ruins",
+   "building": "city",
+   "name": "Houses under the hill",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Walls and floors of the houses that the Romans buried under rubble.",
+   "assumed": [
+    "The height of each wall. Ours follow the plan of one house."
+   ],
+   "sources": [
+    {
+     "id": "site-wiki",
+     "says": "The quarter that Serge Lancel dug."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "absent",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "villas",
+   "building": "city",
+   "name": "The suburb of today",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "White houses with blue shutters, palms and cypresses.",
+   "assumed": [
+    "Which house stands where. This is a pattern, not a map, so that nobody’s home is shown."
+   ],
+   "sources": [
+    {
+     "id": "sentinel",
+     "says": "A green suburb of villas round the lagoons."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "absent",
+    "after": "standing"
+   },
+   "why": "The suburb is real. These houses are ours."
+  },
+  {
+   "id": "voice-hanno",
+   "building": "sound",
+   "name": "Hanno’s prayer, spoken",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "In the good room a voice says a line of Punic from a Roman comedy: I call on the gods and goddesses of this place.",
+   "assumed": [
+    "A computer made the voice.",
+    "The sounds. Roman copyists did not understand the line, and scholars mend it in different ways.",
+    "That it was ever said in this room."
+   ],
+   "sources": [
+    {
+     "id": "plautus",
+     "says": "The line in Latin letters."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "standing",
+    "siege": "absent",
+    "after": "absent"
+   },
+   "why": "The words are real. Their sound is worked out.",
+   "dates": "reconstructed"
+  },
+  {
+   "id": "voice-crowd",
+   "building": "sound",
+   "name": "Voices of the city",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A faint murmur on the quay and in the square. It is made of syllables like those of Punic and says nothing.",
+   "assumed": [
+    "All of it. A computer made the voices."
+   ],
+   "sources": [
+    {
+     "id": "plautus",
+     "says": "The sounds of Punic in Latin letters."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "absent",
+    "after": "absent"
+   },
+   "why": "Nobody recorded a market in Carthage."
+  },
+  {
+   "id": "voice-hammers",
+   "building": "sound",
+   "name": "Hammers in the sheds",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Mallets on wood, heard near the new ships of 147 BCE.",
+   "assumed": [
+    "The whole sound. A computer made it; nothing was recorded.",
+    "How many men worked at once."
+   ],
+   "sources": [
+    {
+     "id": "appian",
+     "says": "Section 121: prisoners told Scipio that hammering was heard in the harbour day and night."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "city": "absent",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "why": "Appian tells of the noise, not how it sounded."
+  },
+  {
+   "id": "music",
+   "building": "sound",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A lyre, a double pipe and a hand drum play softly when the sound is on.",
+   "assumed": [
+    "The whole piece. We composed it, and a computer plays every instrument.",
+    "The scale. No Punic tune survives."
+   ],
+   "sources": [
+    {
+     "id": "plautus",
+     "says": "Hanno comes on to the stage of a musical comedy."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "city": "standing",
+    "siege": "standing",
+    "after": "absent"
+   },
+   "why": "No tune of Carthage survives."
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "The wall across the isthmus",
+   "why": "Appian describes a triple wall 45 feet high, with stables for 300 elephants and 4,000 horses. It stood about 4 km from here, beyond the edge of this walk.",
+   "sources": [
+    "appian"
+   ]
+  },
+  {
+   "name": "The Roman city",
+   "why": "A century after the fall, Rome built a new Carthage on top, one of the largest cities of its empire. Its baths and theatre are what most visitors see today. It deserves a walk of its own.",
+   "sources": [
+    "site-wiki"
+   ]
+  },
+  {
+   "name": "A ship shed on fire",
+   "why": "We tell the end of the city and do not stage it.",
+   "sources": [
+    "appian"
+   ]
+  },
+  {
+   "name": "A rite at the Tophet",
+   "why": "Specialists disagree on what happened there, so we show the place and no rite.",
+   "sources": [
+    "xella2013",
+    "schwartz2017"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "The island",
+   "elements": [
+    "island-sheds",
+    "island-ruins"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "siege",
+    "after"
+   ],
+   "outline": [
+    [
+     57.0,
+     0.0
+    ],
+    [
+     56.13,
+     9.9
+    ],
+    [
+     53.56,
+     19.5
+    ],
+    [
+     49.36,
+     28.5
+    ],
+    [
+     43.66,
+     36.64
+    ],
+    [
+     36.64,
+     43.66
+    ],
+    [
+     28.5,
+     49.36
+    ],
+    [
+     19.5,
+     53.56
+    ],
+    [
+     9.9,
+     56.13
+    ],
+    [
+     0.0,
+     57.0
+    ],
+    [
+     -9.9,
+     56.13
+    ],
+    [
+     -19.5,
+     53.56
+    ],
+    [
+     -28.5,
+     49.36
+    ],
+    [
+     -36.64,
+     43.66
+    ],
+    [
+     -43.66,
+     36.64
+    ],
+    [
+     -49.36,
+     28.5
+    ],
+    [
+     -53.56,
+     19.5
+    ],
+    [
+     -56.13,
+     9.9
+    ],
+    [
+     -57.0,
+     0.0
+    ],
+    [
+     -56.13,
+     -9.9
+    ],
+    [
+     -53.56,
+     -19.49
+    ],
+    [
+     -49.36,
+     -28.5
+    ],
+    [
+     -43.66,
+     -36.64
+    ],
+    [
+     -36.64,
+     -43.66
+    ],
+    [
+     -28.5,
+     -49.36
+    ],
+    [
+     -19.5,
+     -53.56
+    ],
+    [
+     -9.9,
+     -56.13
+    ],
+    [
+     -0.0,
+     -57.0
+    ],
+    [
+     9.9,
+     -56.13
+    ],
+    [
+     19.49,
+     -53.56
+    ],
+    [
+     28.5,
+     -49.36
+    ],
+    [
+     36.64,
+     -43.66
+    ],
+    [
+     43.66,
+     -36.64
+    ],
+    [
+     49.36,
+     -28.5
+    ],
+    [
+     53.56,
+     -19.5
+    ],
+    [
+     56.13,
+     -9.9
+    ]
+   ]
+  },
+  {
+   "name": "The round harbour",
+   "elements": [
+    "basins",
+    "lagoons"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "siege",
+    "after"
+   ],
+   "outline": [
+    [
+     151.2,
+     0.0
+    ],
+    [
+     150.37,
+     15.8
+    ],
+    [
+     147.9,
+     31.44
+    ],
+    [
+     143.8,
+     46.72
+    ],
+    [
+     138.13,
+     61.5
+    ],
+    [
+     130.94,
+     75.6
+    ],
+    [
+     122.32,
+     88.87
+    ],
+    [
+     112.36,
+     101.17
+    ],
+    [
+     101.17,
+     112.36
+    ],
+    [
+     88.87,
+     122.32
+    ],
+    [
+     75.6,
+     130.94
+    ],
+    [
+     61.5,
+     138.13
+    ],
+    [
+     46.72,
+     143.8
+    ],
+    [
+     31.44,
+     147.9
+    ],
+    [
+     15.8,
+     150.37
+    ],
+    [
+     0.0,
+     151.2
+    ],
+    [
+     -15.8,
+     150.37
+    ],
+    [
+     -31.44,
+     147.9
+    ],
+    [
+     -46.72,
+     143.8
+    ],
+    [
+     -61.5,
+     138.13
+    ],
+    [
+     -75.6,
+     130.94
+    ],
+    [
+     -88.87,
+     122.32
+    ],
+    [
+     -101.17,
+     112.36
+    ],
+    [
+     -112.36,
+     101.17
+    ],
+    [
+     -122.32,
+     88.87
+    ],
+    [
+     -130.94,
+     75.6
+    ],
+    [
+     -138.13,
+     61.5
+    ],
+    [
+     -143.8,
+     46.72
+    ],
+    [
+     -147.9,
+     31.44
+    ],
+    [
+     -150.37,
+     15.81
+    ],
+    [
+     -151.2,
+     0.0
+    ],
+    [
+     -150.37,
+     -15.8
+    ],
+    [
+     -147.9,
+     -31.44
+    ],
+    [
+     -143.8,
+     -46.72
+    ],
+    [
+     -138.13,
+     -61.5
+    ],
+    [
+     -130.94,
+     -75.6
+    ],
+    [
+     -122.32,
+     -88.87
+    ],
+    [
+     -112.36,
+     -101.17
+    ],
+    [
+     -101.17,
+     -112.36
+    ],
+    [
+     -88.87,
+     -122.32
+    ],
+    [
+     -75.6,
+     -130.94
+    ],
+    [
+     -61.5,
+     -138.13
+    ],
+    [
+     -46.72,
+     -143.8
+    ],
+    [
+     -31.44,
+     -147.9
+    ],
+    [
+     -15.81,
+     -150.37
+    ],
+    [
+     -0.0,
+     -151.2
+    ],
+    [
+     15.8,
+     -150.37
+    ],
+    [
+     31.44,
+     -147.9
+    ],
+    [
+     46.72,
+     -143.8
+    ],
+    [
+     61.5,
+     -138.13
+    ],
+    [
+     75.6,
+     -130.94
+    ],
+    [
+     88.87,
+     -122.32
+    ],
+    [
+     101.17,
+     -112.36
+    ],
+    [
+     112.36,
+     -101.17
+    ],
+    [
+     122.32,
+     -88.87
+    ],
+    [
+     130.94,
+     -75.6
+    ],
+    [
+     138.13,
+     -61.5
+    ],
+    [
+     143.8,
+     -46.72
+    ],
+    [
+     147.9,
+     -31.44
+    ],
+    [
+     150.37,
+     -15.81
+    ]
+   ]
+  },
+  {
+   "name": "House on Byrsa",
+   "elements": [
+    "house"
+   ],
+   "found": true,
+   "phases": [
+    "city"
+   ],
+   "outline": [
+    [
+     -127.2,
+     764.8
+    ],
+    [
+     -110.2,
+     764.8
+    ],
+    [
+     -110.2,
+     775.2
+    ],
+    [
+     -127.2,
+     775.2
+    ]
+   ]
+  },
+  {
+   "name": "The square",
+   "elements": [
+    "square"
+   ],
+   "found": false,
+   "phases": [
+    "complete",
+    "city"
+   ],
+   "outline": [
+    [
+     -160,
+     622
+    ],
+    [
+     -100,
+     622
+    ],
+    [
+     -100,
+     682
+    ],
+    [
+     -160,
+     682
+    ]
+   ]
+  },
+  {
+   "name": "Temple on Byrsa",
+   "elements": [
+    "eshmun-temple"
+   ],
+   "found": false,
+   "phases": [
+    "complete",
+    "city"
+   ],
+   "outline": [
+    [
+     -139.5,
+     914
+    ],
+    [
+     -120.5,
+     914
+    ],
+    [
+     -120.5,
+     950
+    ],
+    [
+     -139.5,
+     950
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "town",
+  "villas",
+  "gardens",
+  "cargo",
+  "household",
+  "people",
+  "animals"
+ ],
+ "finds": [
+  {
+   "id": "glass-head",
+   "name": "A real glass face",
+   "phases": [
+    "city"
+   ],
+   "at": [
+    -121,
+    642,
+    8.2
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Glass, a pendant in the form of a bearded head",
+    "date": "about 450 to 300 BCE",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "06.1126",
+    "credit": "Rogers Fund, 1906",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/247544",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/247544/533928/main-image",
+    "alt": "Small bearded head of coloured glass with large eyes"
+   },
+   "text": [
+    "Glass workers wound hot glass on a rod and set the eyes and curls on it one by one. Such small heads were worn from the Levant to Spain. Carthage was probably one of the places that made them."
+   ],
+   "sources": [
+    {
+     "id": "met-head",
+     "says": "Phoenician or Carthaginian, material and date."
+    }
+   ]
+  },
+  {
+   "id": "glass-double",
+   "name": "A pendant with two faces",
+   "phases": [
+    "city"
+   ],
+   "at": [
+    -113.4,
+    769.6,
+    12.8
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Glass with a gold hoop, a head on each side",
+    "date": "late 4th to 3rd century BCE",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "74.51.4033",
+    "credit": "The Cesnola Collection, 1874–76",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/243446",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/243446/1691752/main-image",
+    "alt": "Pendant of coloured glass with two heads back to back and a gold loop"
+   },
+   "text": [
+    "Someone wore this round the neck and could look at one face while the other looked out. The museum calls it Punic."
+   ],
+   "sources": [
+    {
+     "id": "met-double",
+     "says": "Punic, material and date."
+    }
+   ]
+  },
+  {
+   "id": "vow",
+   "kind": "text",
+   "name": "Read a stone from this field",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -196.4,
+    -341,
+    1.0
+   ],
+   "face": [
+    -0.7,
+    -0.7
+   ],
+   "reach": 9,
+   "label": "confirmed",
+   "lines": [
+    [
+     "lrbt ltnt pn bʿl",
+     "To the lady, to Tanit, face of Baal,",
+     "xpu-Latn"
+    ],
+    [
+     "wlʾdn lbʿl ḥmn",
+     "and to the lord, to Baal Hammon,",
+     "xpu-Latn"
+    ],
+    [
+     "ʾš ndr mhrbʿl hspr",
+     "what Meherbaal vowed, the writer,",
+     "xpu-Latn"
+    ],
+    [
+     "bn bdʿštrt bn mlkytn bn ʾdrbʿl",
+     "son of Bodashtart, son of Milkyaton, son of Adirbaal,",
+     "xpu-Latn"
+    ],
+    [
+     "k šmʿ qlʾ brkʾ",
+     "for they heard his voice. May they bless him.",
+     "xpu-Latn"
+    ]
+   ],
+   "text": [
+    "Punic was written without vowels, so scholars print only the consonants. More than 3,000 such vows are known from Carthage, nearly all in the same words. Meherbaal lived by writing. He does not say what he had asked for.",
+    "The real stone is not at this spot. We put its words here because the field is where such stones stood."
+   ],
+   "sources": [
+    {
+     "id": "votive",
+     "says": "Text and translation. We changed the English a little."
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "complete",
+    "city",
+    "siege"
+   ]
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
+  "respell": {
+   "814": "eight fourteen",
+   "147": "one forty seven",
+   "BCE": "B C E",
+   "300": "three hundred",
+   "146": "one forty six",
+   "149": "one forty nine",
+   "150": "one fifty",
+   "220": "two hundred and twenty",
+   "170": "one hundred and seventy",
+   "120": "one hundred and twenty",
+   "240": "two forty",
+   "1974": "nineteen seventy four",
+   "1970s": "nineteen seventies",
+   "1964": "nineteen sixty four",
+   "1972": "nineteen seventy two",
+   "2025": "twenty twenty five",
+   "2013": "twenty thirteen",
+   "2017": "twenty seventeen",
+   "303": "three hundred and three",
+   "4th": "fourth",
+   "2nd": "second",
+   "28": "twenty eight",
+   "800s": "eight hundreds",
+   "210": "two hundred and ten",
+   "190": "one ninety",
+   "200,000": "two hundred thousand",
+   "2,000": "two thousand",
+   "100": "one hundred",
+   "1,000": "one thousand",
+   "50,000": "fifty thousand",
+   "93": "ninety three",
+   "121": "one hundred and twenty one",
+   "123": "one hundred and twenty three",
+   "6": "six",
+   "40": "forty",
+   "30": "thirty",
+   "DNA": "D N A"
+  }
+ },
+ "voices": [
+  {
+   "file": "voice-hanno.mp3",
+   "element": "voice-hanno",
+   "at": [
+    -113.2,
+    770
+   ],
+   "inside": [
+    -115.7,
+    -110.6,
+    765.2,
+    774.8
+   ],
+   "reach": 11,
+   "volume": 0.4,
+   "pause": 32,
+   "phases": [
+    "city"
+   ],
+   "text": "Punic, from a play of about 190 BCE: “I call on the gods and goddesses of this place.” A computer voice. The pronunciation is a rough reconstruction."
+  },
+  {
+   "file": "voice-crowd.mp3",
+   "element": "voice-crowd",
+   "at": [
+    [
+     -20,
+     -236
+    ],
+    [
+     30,
+     -228
+    ],
+    [
+     -110,
+     640
+    ],
+    [
+     -130,
+     660
+    ]
+   ],
+   "reach": 42,
+   "volume": 0.05,
+   "pause": -1.6,
+   "phases": [
+    "complete",
+    "city"
+   ]
+  },
+  {
+   "file": "voice-hammers.mp3",
+   "element": "voice-hammers",
+   "at": [
+    [
+     166,
+     -60
+    ],
+    [
+     150,
+     -88
+    ],
+    [
+     172,
+     -24
+    ]
+   ],
+   "reach": 60,
+   "volume": 0.16,
+   "pause": 5,
+   "phases": [
+    "siege"
+   ]
+  }
+ ],
+ "path": {
+  "complete": [
+   {
+    "title": "Where are we?",
+    "at": [
+     30.6,
+     -256
+    ],
+    "look": [
+     14,
+     -180,
+     4
+    ],
+    "via": [],
+    "elements": [
+     "merchant-harbour",
+     "land",
+     "cargo",
+     "people"
+    ],
+    "text": "You are standing on the north coast of Africa, in what is now Tunisia. The island of Sicily is a short voyage across the sea. The year is about 150 BCE, and this is Carthage, one of the largest cities of its time. People here speak Punic, a language close to Hebrew. The story of the city begins more than six hundred years earlier, when traders came by ship from Tyre, in what is now Lebanon. They called it the New City. This is the harbour for merchants.",
+    "know": "Ancient writers date the founding to 814 BCE, and the oldest finds are about as old, or a little younger. Why the first settlers came is not recorded; that they were traders is what most historians think. Qart Hadasht, the Punic name, means new city."
+   },
+   {
+    "title": "Why here, and why hide?",
+    "at": [
+     27,
+     -222
+    ],
+    "look": [
+     12,
+     -166,
+     5
+    ],
+    "via": [],
+    "elements": [
+     "quays",
+     "double-wall",
+     "merchant-harbour"
+    ],
+    "text": "Ships between the east and the west of the Mediterranean had to pass between Sicily and this coast. Here they found a sheltered gulf, a hill that was easy to defend, and good farmland. So a trading town grew into a power that ruled coasts as far as Spain. Rome wanted the same sea. In the second of two long wars, Hannibal of Carthage crossed the Alps with elephants, and still lost. That was fifty years ago. Rome then took the empire and the fleet, and allowed ten warships. Yet the city is rich again, and at the end of this quay stands a high wall that merchants may not look behind. Come and see why.",
+    "know": "The number ten comes from the peace treaty, as Livy gives it. That the port was busy again is known from the great amount of broken jars."
+   },
+   {
+    "title": "The wall that hides",
+    "at": [
+     24,
+     -179
+    ],
+    "look": [
+     12,
+     -166,
+     3
+    ],
+    "via": [],
+    "elements": [
+     "double-wall"
+    ],
+    "text": "A Greek writer, Appian, describes this place. There were two harbours, he says, one behind the other. The first was for merchants. The second belonged to the navy, and a double wall ran round it. Even merchants who came here every year could not see what was inside. The way through has a bend in it, so nobody can look straight in. Follow me.",
+    "know": "Appian wrote about 300 years later, but he used Polybius, a Greek who stood here in 146 BCE. The bend in the passage is our idea."
+   },
+   {
+    "title": "The harbour behind the wall",
+    "at": [
+     -4,
+     -153.6
+    ],
+    "look": [
+     0,
+     0,
+     7
+    ],
+    "via": [
+     [
+      15.8,
+      -168.5
+     ],
+     [
+      -3.8,
+      -155.8
+     ]
+    ],
+    "elements": [
+     "ring-sheds",
+     "basins",
+     "island-sheds",
+     "admirals-building"
+    ],
+    "text": "Here it is. A perfect ring of water, 300 metres across, with an island in the middle. All round it, side by side, stand berths for warships, each with a roof of its own and two white columns in front. It looks like one endless porch. Appian counted room for 220 ships. Digs suggest about 170. Rome had allowed ten. So what was all this for?",
+    "know": "The size of the ring was measured in digs from 1974 on. The number of berths is worked out from their width.",
+    "lens": 1.5
+   },
+   {
+    "title": "A ship in its house",
+    "at": [
+     52,
+     -145.2
+    ],
+    "look": [
+     58,
+     -139.8,
+     1.3
+    ],
+    "via": [
+     [
+      -3.8,
+      -153.5
+     ],
+     [
+      24.32,
+      -153.54
+     ],
+     [
+      35.37,
+      -151.37
+     ],
+     [
+      52.74,
+      -146.5
+     ]
+    ],
+    "elements": [
+     "galleys",
+     "ring-sheds",
+     "tackle"
+    ],
+    "text": "A warship was too costly to leave in the water. Wood that stays wet grows heavy and slow. So crews pulled the ship up a ramp and kept it dry under a roof. This one needs about 170 men at the oars, in three rows. Look for the bronze ram at the front. That was the weapon: you rowed the whole ship into the enemy.",
+    "know": "The number of rowers is that of a Greek ship of this kind. No warship was found here. Copper nails and barnacles lay in the ramps, scraped from hulls. The ship itself follows Greek pictures and a Punic wreck near Marsala in Sicily."
+   },
+   {
+    "title": "Ships by number",
+    "at": [
+     187.2,
+     -21.7
+    ],
+    "look": [
+     183.0,
+     -14.7,
+     3.1
+    ],
+    "via": [
+     [
+      52.74,
+      -146.5
+     ],
+     [
+      41.61,
+      -150.04
+     ],
+     [
+      50.32,
+      -182.18
+     ],
+     [
+      79.87,
+      -171.29
+     ],
+     [
+      116.36,
+      -148.93
+     ],
+     [
+      146.88,
+      -118.94
+     ],
+     [
+      168.4,
+      -85.8
+     ],
+     [
+      181.68,
+      -52.1
+     ]
+    ],
+    "elements": [
+     "ring-sheds",
+     "tackle"
+    ],
+    "text": "How do you build a fleet fast? In a wreck off Sicily, divers found Punic letters painted on the timbers. They told the builders which piece goes where, like a kit. Rome learned from it. In their first war the Romans had no fleet worth the name. They found one stranded ship of Carthage, copied it, and built 120 warships within a year. Behind the berths runs this passage, for ropes, oars and men.",
+    "know": "The letters are on the Marsala ship, from about 240 BCE. The passage is our guess for the ring; one was found beside a shed on the north shore."
+   },
+   {
+    "title": "Two answers to one question",
+    "at": [
+     0,
+     160
+    ],
+    "look": [
+     0,
+     60,
+     6
+    ],
+    "via": [
+     [
+      187.96,
+      19.76
+     ],
+     [
+      177.6,
+      64.64
+     ],
+     [
+      156.69,
+      105.69
+     ],
+     [
+      126.47,
+      140.45
+     ],
+     [
+      88.73,
+      166.88
+     ],
+     [
+      52.1,
+      181.68
+     ],
+     [
+      20.9,
+      187.84
+     ],
+     [
+      17.19,
+      154.5
+     ],
+     [
+      6.78,
+      155.3
+     ]
+    ],
+    "elements": [
+     "bridge",
+     "ring-sheds",
+     "galleys"
+    ],
+    "text": "Now the puzzle. Henry Hurst, who dug here in the 1970s, found pottery under the ramps. It seemed to say that these stone sheds were built after the war with Hannibal. That is, in the very years when Rome allowed ten ships. Did Carthage quietly break its word? Or did the builders begin earlier, in the days of Hannibal? The evidence fits both. In Rome, some men had made up their minds.",
+    "know": "Hurst himself was careful: the ramps may have been repaired late. In 149 BCE, says a summary of Livy, Rome did name forbidden ships as a reason for war."
+   },
+   {
+    "title": "Under the roofs of the island",
+    "at": [
+     9.2,
+     30
+    ],
+    "look": [
+     34,
+     27,
+     3.5
+    ],
+    "via": [
+     [
+      0,
+      70
+     ]
+    ],
+    "elements": [
+     "island-sheds"
+    ],
+    "text": "Thirty more berths stand on the island, like the bones of a fish on both sides of a spine. These are the best known, because here the ground was dug. The piers stood six metres apart. The ramps were of beaten sand full of sea shells, with beams laid across to slide on. Between the beams lay copper nails as long as your hand, lost by men who mended ships here.",
+    "know": "The rows of piers, the ramp, its slope and the nails are from the dig. Roof and columns are worked out from fallen pieces."
+   },
+   {
+    "title": "The admiral’s view",
+    "at": [
+     -2.6,
+     -16.6
+    ],
+    "look": [
+     2,
+     -120,
+     2
+    ],
+    "via": [
+     [
+      2.5,
+      42.7
+     ],
+     [
+      1,
+      43.5
+     ],
+     [
+      0,
+      18
+     ],
+     [
+      0,
+      -12
+     ]
+    ],
+    "elements": [
+     "admirals-building",
+     "ring-sheds",
+     "merchant-harbour"
+    ],
+    "text": "Up here the admiral had his house. A trumpet gave the signals, and a herald shouted the orders. He could look over the wall and out to sea, says Appian, while nobody out at sea could see clearly what went on inside. Turn round slowly. You see the merchants’ harbour, the gulf, the mountain with two peaks, and behind you the hill called Byrsa, where the city began. That is where we go next.",
+    "know": "Appian describes the house, the trumpeter and the herald. Of the building only the footings were found: a long shape with six sides.",
+    "lens": 1.25
+   }
+  ],
+  "city": [
+   {
+    "title": "The people who built a street",
+    "at": [
+     -86.6,
+     508
+    ],
+    "look": [
+     -86.6,
+     560,
+     12.5
+    ],
+    "via": [],
+    "elements": [
+     "town",
+     "people"
+    ],
+    "text": "It is afternoon in Carthage, on the coast of what is now Tunisia, and these are the streets behind the harbour. Who built them? In 1964 a small black stone was found in Carthage. It says that the city opened a new street, towards a new gate. Then it lists who did the work: traders, porters, packers, the men who weigh, those with neither silver nor gold, and the goldsmiths too. Whoever damages the stone pays a fine of a thousand silver pieces. We know the generals of Carthage by name. This stone is one of the few that remember its porters.",
+    "know": "The stone, number 303 in the great collection of such texts, dates between the 4th and 2nd centuries BCE. The street here is ours, laid out as in the digs."
+   },
+   {
+    "title": "The square",
+    "at": [
+     -128,
+     634
+    ],
+    "look": [
+     -146,
+     654,
+     20.4
+    ],
+    "via": [
+     [
+      -85.9,
+      571
+     ],
+     [
+      -94.8,
+      619
+     ]
+    ],
+    "elements": [
+     "square",
+     "reshef-temple",
+     "cargo",
+     "people"
+    ],
+    "text": "The main square. Figs, wine, ivory, purple cloth. In front of you stands the house of Reshef, a god whom Greeks called Apollo. Appian says his statue was covered in gold, in a shrine of beaten gold. When the city fell, Roman soldiers would not fight on until they had cut it to pieces with their swords. And the famous books of Carthage? Rome gave most of them away. One it kept and had translated: 28 volumes on farming, by a man named Mago.",
+    "know": "The square is described by Appian but has never been found. Its place and look are our guess. The farming books are named by Pliny and Columella."
+   },
+   {
+    "title": "Up to Byrsa",
+    "at": [
+     -130,
+     716
+    ],
+    "look": [
+     -130,
+     800,
+     44
+    ],
+    "via": [],
+    "elements": [
+     "steps",
+     "town"
+    ],
+    "text": "Three streets climbed from the square to the hill, and houses six floors high stood along them, says Appian. Digs show streets like this one, with steps and drains, but cannot prove six floors. The hill’s name has a story. A princess named Elissa, whom Romans called Dido, fled here from Tyre. She asked for as much land as an oxhide can cover. Then she cut the hide into thin strips and laid them round the whole hill. In Greek, byrsa means hide.",
+    "know": "The tale plays on a Greek word, so Greeks probably invented it. Finds show that people from Phoenicia did settle here in the late 800s BCE."
+   },
+   {
+    "title": "A house on the slope",
+    "at": [
+     -117.6,
+     766.2
+    ],
+    "look": [
+     -121,
+     771.5,
+     33
+    ],
+    "via": [
+     [
+      -127.8,
+      770
+     ],
+     [
+      -121.1,
+      770
+     ]
+    ],
+    "elements": [
+     "house",
+     "household"
+    ],
+    "text": "Come in. A shop faces the street, and a long passage leads to this small court, the heart of the house. There was no spring on this hill, so every house caught its own rain. The roofs drain to the court, and under your feet lies a long, narrow tank lined with grey mortar. Beyond it are the kitchen and a tiny bathroom with a tub to sit in. This quarter was built by plan, all at once, in the time when Hannibal himself led the city.",
+    "know": "Serge Lancel dug these houses from 1974 on. Ours joins parts of several. That Hannibal ordered the quarter is likely, but nobody signed it."
+   },
+   {
+    "title": "Who were they?",
+    "at": [
+     -115.0,
+     768.2
+    ],
+    "look": [
+     -111.6,
+     772.6,
+     33.6
+    ],
+    "via": [],
+    "elements": [
+     "house",
+     "voice-hanno",
+     "people"
+    ],
+    "text": "The good room. Feel the floor: red mortar set with white chips, and rubbed smooth. Romans called it Punic pavement. Who sat here? For centuries people said: Phoenicians, from what is now Lebanon. In 2025 a study read the DNA of 210 people from cities like this. Hardly any had ancestors there. Most came from families of Sicily and Greece, and many from North Africa. They had taken over the language and the gods, not the blood. Listen: this is how their speech may have sounded.",
+    "know": "The study is Ringbauer and others, Nature, 2025. The voice says a Punic line from a Roman comedy of about 190 BCE. The sound is reconstructed."
+   },
+   {
+    "title": "The fig",
+    "at": [
+     -130,
+     886.5
+    ],
+    "look": [
+     -60,
+     300,
+     22
+    ],
+    "via": [
+     [
+      -117.8,
+      769.2
+     ],
+     [
+      -121.1,
+      770.05
+     ],
+     [
+      -128.8,
+      770.05
+     ],
+     [
+      -128.8,
+      850
+     ]
+    ],
+    "elements": [
+     "terrace",
+     "eshmun-temple",
+     "merchant-harbour"
+    ],
+    "text": "Turn and look back: the town, the two harbours, the sea. About now, a man of over eighty came from Rome to settle a quarrel. His name was Cato, and he had fought against Hannibal as a boy of seventeen. He had expected a beaten city. He saw this. Back in the Senate he let a fig fall from his toga. They admired it. It grows, he said, three days’ sail from here. From then on he ended every speech with the same words: and Carthage must be destroyed.",
+    "know": "Plutarch tells of the fig. The usual Latin words, Carthago delenda est, are a later form. The temple behind you is our guess after Appian, who gives it sixty steps."
+   }
+  ],
+  "siege": [
+   {
+    "title": "Everything handed over",
+    "at": [
+     -4,
+     -151.6
+    ],
+    "look": [
+     -40,
+     -140,
+     3
+    ],
+    "via": [],
+    "elements": [
+     "new-fleet",
+     "ring-sheds"
+    ],
+    "text": "It is 147 BCE, in Carthage, on the coast of what is now Tunisia. The city has been at war with Rome for two years. Before it began, Rome demanded hostages, and Carthage sent 300 children of its best families. Rome demanded all weapons, and Carthage gave them up: 200,000 suits of armour, 2,000 catapults. Then came the last order. Leave your city. Settle at least ten miles from the sea. We are resolved to raze Carthage to the ground. People ran to the empty arsenals and wept. Some called the lost elephants by their names. And then they shut the gates.",
+    "know": "All of this is from Appian. His numbers may be too high. His main source, Polybius, was a friend of the Roman general."
+   },
+   {
+    "title": "Hair for the catapults",
+    "at": [
+     34,
+     -187
+    ],
+    "look": [
+     40,
+     -196,
+     1.2
+    ],
+    "via": [
+     [
+      -2.5,
+      -159.1
+     ]
+    ],
+    "elements": [
+     "workshops",
+     "people"
+    ],
+    "text": "They had no weapons left, so they made new ones, day and night, in temples and squares, men and women in turns. Every day 100 shields, 300 swords, 1,000 bolts for the catapults. A catapult needs strong, springy rope. There was none left. So the women of Carthage cut off their hair and gave it to be twisted into ropes. Rome had expected a short war. It took three years.",
+    "know": "The daily numbers and the hair are in Appian, section 93. Hair and sinew were the best materials for the springs of such machines. The people and tools here are our picture."
+   },
+   {
+    "title": "A fleet from old wood",
+    "at": [
+     179.2,
+     -60
+    ],
+    "look": [
+     166,
+     -62,
+     3
+    ],
+    "via": [
+     [
+      9.3,
+      -163
+     ],
+     [
+      -3.8,
+      -157
+     ],
+     [
+      -3.8,
+      -153.5
+     ],
+     [
+      24.32,
+      -153.54
+     ],
+     [
+      35.37,
+      -151.37
+     ],
+     [
+      43.0,
+      -184.04
+     ],
+     [
+      79.87,
+      -171.29
+     ],
+     [
+      116.36,
+      -148.93
+     ],
+     [
+      146.88,
+      -118.94
+     ],
+     [
+      168.4,
+      -85.8
+     ]
+    ],
+    "elements": [
+     "new-fleet",
+     "ring-sheds"
+    ],
+    "text": "The Roman commander Scipio closed the harbour mouth with a dam of stone. Prisoners told him that hammering was heard in the war harbour, day and night, but nobody knew why. The double wall kept its secret one last time. Inside, they were building fifty warships out of old timber, perhaps from the roofs of houses. Even children helped.",
+    "know": "Appian, section 121. The roof timber is our guess; he only says old material."
+   },
+   {
+    "title": "The new way out",
+    "at": [
+     187.4,
+     -9
+    ],
+    "look": [
+     222,
+     2,
+     1
+    ],
+    "via": [
+     [
+      184.87,
+      -39.3
+     ],
+     [
+      188.2,
+      -14.5
+     ],
+     [
+      187.6,
+      -12
+     ]
+    ],
+    "elements": [
+     "new-mouth",
+     "new-fleet",
+     "sea"
+    ],
+    "text": "And here is why the hammering had to stay secret. At the back of the round harbour they dug a new mouth, straight to the open sea. One morning the wall was opened, and a whole fleet sailed out in front of the astonished Romans. Then the Carthaginians made their great mistake. They showed off, and went home again. When they came back to fight, three days later, the surprise was gone. They lost.",
+    "know": "Appian, sections 121 to 123. He himself wonders why they did not attack at once. Where the cut lay is our guess."
+   },
+   {
+    "title": "The last day",
+    "at": [
+     4.2,
+     17
+    ],
+    "look": [
+     -130,
+     905,
+     30
+    ],
+    "via": [
+     [
+      187.4,
+      13
+     ],
+     [
+      187.6,
+      20
+     ],
+     [
+      186.67,
+      29.57
+     ],
+     [
+      177.6,
+      64.64
+     ],
+     [
+      156.69,
+      105.69
+     ],
+     [
+      126.47,
+      140.45
+     ],
+     [
+      88.73,
+      166.88
+     ],
+     [
+      52.1,
+      181.68
+     ],
+     [
+      20.9,
+      187.84
+     ],
+     [
+      17.19,
+      154.5
+     ],
+     [
+      6.78,
+      155.3
+     ],
+     [
+      0,
+      152
+     ],
+     [
+      0,
+      62
+     ],
+     [
+      0,
+      46
+     ],
+     [
+      1,
+      43.5
+     ],
+     [
+      0,
+      18
+     ]
+    ],
+    "elements": [
+     "eshmun-temple",
+     "admirals-building"
+    ],
+    "text": "In the spring of 146 the Romans broke in here, by the harbour. For six days they fought from house to house up to Byrsa. 50,000 people gave themselves up. The commander Hasdrubal begged for his life. His wife stood on the burning temple with their two boys. She cursed him, not the Romans, and went into the fire. Scipio watched the city burn and wept. Polybius asked him why. He answered with a line of Homer about the fall of Troy. He was thinking of Rome.",
+    "know": "Polybius was there, and Appian follows him. No ancient writer says that salt was ploughed into the ground. That story is modern."
+   }
+  ],
+  "after": [
+   {
+    "title": "A pond among villas",
+    "at": [
+     -70,
+     140
+    ],
+    "look": [
+     0,
+     0,
+     1
+    ],
+    "via": [],
+    "elements": [
+     "lagoons",
+     "villas"
+    ],
+    "text": "This is Tunisia today, in a green suburb of its capital, Tunis. Here stood Carthage, the great rival of Rome, until the Romans destroyed it in 146 BCE. This quiet ring of water was its harbour for warships. For a long time scholars doubted that this small pond could be the famous harbour. In the 1970s Tunisia asked the world for help before new houses covered the ground, and teams from many countries came to dig. The island turned out to be full of ship sheds. Appian had been right.",
+    "know": "The rescue began in 1972 through UNESCO, with teams from about ten countries. Henry Hurst’s British team dug on the island."
+   },
+   {
+    "title": "What the island kept",
+    "at": [
+     8,
+     24
+    ],
+    "look": [
+     20,
+     34,
+     -1
+    ],
+    "via": [
+     [
+      0,
+      160
+     ],
+     [
+      110,
+      125
+     ],
+     [
+      160,
+      60
+     ],
+     [
+      168,
+      -30
+     ],
+     [
+      152,
+      -66
+     ],
+     [
+      100,
+      -45
+     ],
+     [
+      52,
+      -22
+     ]
+    ],
+    "elements": [
+     "island-ruins"
+    ],
+    "text": "These rows of blocks carried the piers of the sheds. The Romans took the good stone away and later built a round square and a temple on top. Between the rows the diggers found the ramp of beaten sand, burnt wood and the copper nails. A layer of ash and rubble marked the year 146.",
+    "know": "The rows follow the plan of the dig. How many blocks show today is roughly drawn."
+   },
+   {
+    "title": "Two stories of one field",
+    "at": [
+     -206,
+     -350
+    ],
+    "look": [
+     -196,
+     -340,
+     0.8
+    ],
+    "via": [
+     [
+      52,
+      -22
+     ],
+     [
+      100,
+      -45
+     ],
+     [
+      139,
+      -65
+     ],
+     [
+      130.6,
+      -81.61
+     ],
+     [
+      117.97,
+      -98.99
+     ],
+     [
+      98.99,
+      -117.97
+     ],
+     [
+      77.0,
+      -133.37
+     ],
+     [
+      52.67,
+      -144.71
+     ],
+     [
+      26.74,
+      -151.66
+     ],
+     [
+      0,
+      -160
+     ],
+     [
+      -20,
+      -172
+     ],
+     [
+      -100,
+      -172
+     ],
+     [
+      -160,
+      -200
+     ],
+     [
+      -194,
+      -336
+     ],
+     [
+      -194.5,
+      -348.6
+     ]
+    ],
+    "elements": [
+     "tophet"
+    ],
+    "text": "This is the hardest place in Carthage. In this field stood thousands of small stones, and under them urns with the burned bones of babies, and some of lambs. Greek and Roman writers say that Carthage gave children to its gods. Some scholars think the stones prove it, since they thank Baal and Tanit for a prayer that was heard. Others looked at the bones. Many babies were so young, they say, that they died of themselves. This was their cemetery. Both sides have good reasons, and it is not settled. So we show the field, and no more.",
+    "know": "For sacrifice: Xella and others, Antiquity 2013. For a cemetery: Schwartz and others, Antiquity 2017. Tap the mark to read one real stone."
+   },
+   {
+    "title": "Saved by the ruin",
+    "at": [
+     -129.6,
+     757.4
+    ],
+    "look": [
+     -119,
+     768,
+     31.6
+    ],
+    "via": [
+     [
+      -194.5,
+      -348.6
+     ],
+     [
+      -194,
+      -330
+     ],
+     [
+      -184,
+      -150
+     ],
+     [
+      -165,
+      20
+     ],
+     [
+      -150,
+      100
+     ],
+     [
+      -150,
+      170
+     ],
+     [
+      -150,
+      400
+     ],
+     [
+      -150,
+      570
+     ],
+     [
+      -160,
+      600
+     ],
+     [
+      -166,
+      690
+     ],
+     [
+      -130,
+      700
+     ],
+     [
+      -130,
+      752
+     ],
+     [
+      -130,
+      752
+     ]
+    ],
+    "elements": [
+     "byrsa-ruins"
+    ],
+    "text": "On the slope of Byrsa you can walk into the houses of Hannibal’s time. They survive because of what came after. A century later Rome built a new Carthage here, cut off the top of the hill, and pushed the rubble over these ruined houses. The burial kept them safe for 2,000 years. The new city became one of the greatest of the Roman world. So the promise that Carthage must be destroyed did not hold.",
+    "know": "These houses were dug by a French team under Serge Lancel. Walls stand to about head height in places. Ours follow the plan of one house."
+   }
+  ],
+  "before": [
+   {
+    "title": "A channel in the marsh",
+    "at": [
+     -14,
+     -80
+    ],
+    "look": [
+     -10,
+     -40,
+     -1
+    ],
+    "via": [],
+    "elements": [
+     "channel",
+     "reeds",
+     "slips"
+    ],
+    "text": "This is Carthage, on the coast of what is now Tunisia, about 300 BCE. It is a city of sailors and traders, founded by people from what is now Lebanon. Its famous round harbour does not exist yet. A channel of salt water runs behind the beach, through reeds and mud. For five hundred years ships of Carthage have sailed to Sicily, Sardinia and Spain. Where they lay in all that time is still an open question. This channel is part of the answer.",
+    "know": "The channel was found below the later harbours. Its course between the trenches is our guess."
+   },
+   {
+    "title": "Marks of wood",
+    "at": [
+     -2,
+     -23
+    ],
+    "look": [
+     11,
+     -36,
+     1.8
+    ],
+    "via": [
+     [
+      -14.8,
+      -46.3
+     ],
+     [
+      -11.8,
+      -27.6
+     ],
+     [
+      -7,
+      -24
+     ]
+    ],
+    "elements": [
+     "slips",
+     "boats"
+    ],
+    "text": "Under the stone sheds the diggers found something older: long straight trenches, and holes where posts had stood, all 6 metres and 40 centimetres apart. A warship is a little narrower than that. So these are probably slips of wood, where ships were pulled out of the water. The later stone sheds have nearly the same width. The ships had stayed the same.",
+    "know": "The trenches date to the 4th century BCE. The roofs of reed and the number of slips are ours."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "kruschen",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Kruschen, \"The Harbours of Carthage\", MA thesis, Wilfrid Laurier University, 1978",
+   "url": "https://scholars.wlu.ca/cgi/viewcontent.cgi?article=2609&context=etd&httpsredir=1",
+   "note": "Sums up the British and American digs in the harbours: sizes, trenches, piers, the building in the middle."
+  },
+  {
+   "id": "hurst1979",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Henry Hurst, \"Excavations at Carthage 1977-8: Fourth Interim Report\", The Antiquaries Journal 59, 1979",
+   "url": "https://www.academia.edu/121725384/Excavations_at_Carthage_1977_8_Fourth_Interim_Report",
+   "note": "The excavator of the island. Piers, ramp 16, nails, shells, plaster, roofs, and his doubts about the date."
+  },
+  {
+   "id": "zea",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Shipsheds of the Mediterranean, in The Ancient Harbours of the Piraeus, chapter 7",
+   "url": "https://tidsskrift.dk/MoDIA/article/download/122898/169991/257849",
+   "note": "Slopes of the ramps, widths of the bays, timbers of the slip."
+  },
+  {
+   "id": "ports-wiki",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Punic Ports of Carthage\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Punic_Ports_of_Carthage",
+   "note": "Counts of sheds, 30 on the island and 135 to 140 round the ring."
+  },
+  {
+   "id": "ostia",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Topographical Dictionary, \"Carthage\", ostia-antica.org",
+   "url": "https://www.ostia-antica.org/dict/topics/carthage/carthage.htm",
+   "note": "Beulé’s measures of 1859: basin, island, quay, half columns."
+  },
+  {
+   "id": "appian",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Appian, The Punic Wars, translated by Horace White, 1899 (public domain)",
+   "url": "https://archive.org/details/romanhistoryofap01appi",
+   "note": "Sections 80-96 and 121-132: the harbour, the disarming, the new weapons, the new mouth, the fall. Written about 300 years later; much of it goes back to Polybius, who was there."
+  },
+  {
+   "id": "livy30",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Livy, History of Rome 30.37 and 30.43, translated by Cyrus Edmonds (public domain)",
+   "url": "https://www.gutenberg.org/ebooks/12582",
+   "note": "The treaty of 201 BCE: all ships of war given up except ten triremes. The burning of the rest."
+  },
+  {
+   "id": "periochae",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Livy, Periochae 49",
+   "url": "https://www.livius.org/sources/content/livy/livy-periochae-46-50/livy-periochae-49/",
+   "note": "Rome’s reasons for war, among them that Carthage had ships against the treaty."
+  },
+  {
+   "id": "plutarch",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Plutarch, Life of Cato the Elder 27",
+   "url": "https://lexundria.com/plut_cat_ma/27/prr",
+   "note": "The fig from Libya, three days’ sail from Rome."
+  },
+  {
+   "id": "geri",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Study of the Magon Quarter, Gerión, CC BY",
+   "url": "https://revistas.ucm.es/index.php/GERI/article/view/79214",
+   "note": "The sea wall, house plots, cisterns, painted plaster, the 2nd-century rebuilding."
+  },
+  {
+   "id": "site-wiki",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Site archéologique de Carthage\", French Wikipedia",
+   "url": "https://fr.wikipedia.org/wiki/Site_arch%C3%A9ologique_de_Carthage",
+   "note": "The houses on the Byrsa slope as Serge Lancel dug them: streets, shops, courts, cisterns, floors."
+  },
+  {
+   "id": "kai303",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Carthage Administration Inscription\" (KAI 303), Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Carthage_Administration_Inscription",
+   "note": "A Punic stone about the opening of a street, with a list of trades and a fine."
+  },
+  {
+   "id": "marsala",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Marsala Punic shipwreck\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marsala_Punic_shipwreck",
+   "note": "The only Punic warship ever dug up in part: size, woods, lead, painted letters. Whether it was a warship is debated."
+  },
+  {
+   "id": "dna2025",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Harald Ringbauer and others, \"Punic people were genetically diverse with almost no Levantine ancestors\", Nature 643, 2025, CC BY 4.0",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12226237",
+   "note": "210 people from 14 Phoenician and Punic sites, among them Carthage."
+  },
+  {
+   "id": "schwartz2017",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Jeffrey Schwartz and others, \"Two tales of one city: data, inference and Carthaginian infant sacrifice\", Antiquity 91, 2017",
+   "url": "https://doi.org/10.15184/aqy.2016.270",
+   "note": "348 urns. Most infants were too young to have been chosen for sacrifice, they argue."
+  },
+  {
+   "id": "xella2013",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Paolo Xella, Josephine Quinn, Valentina Melchiorri and Peter van Dommelen, \"Cemetery or sacrifice? Infant burials at the Carthage Tophet\", Antiquity 87, 2013",
+   "url": "https://doi.org/10.1017/S0003598X00049966",
+   "note": "Inscriptions, animals in the urns and ancient writers point to sacrifice, they argue."
+  },
+  {
+   "id": "votive",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Phoenician votive inscriptions\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Phoenician_votive_inscriptions",
+   "note": "The vow of Meherbaal the writer: text and translation."
+  },
+  {
+   "id": "plautus",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Plautus, Poenulus 930, as given in \"Punic language\"",
+   "url": "https://en.wikipedia.org/wiki/Punic_language",
+   "note": "A few lines of spoken Punic, written down in Latin letters for a Roman comedy."
+  },
+  {
+   "id": "poenulus-dress",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "Plautus, Poenulus, lines on the dress of Hanno and his servants",
+   "url": "https://bingweb.binghamton.edu/~jstarks/poen5sample.html",
+   "note": "Long loose tunic, no belt, earrings. A free translation made for the stage."
+  },
+  {
+   "id": "ridley1986",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Ronald Ridley, \"To Be Taken with a Pinch of Salt: The Destruction of Carthage\", Classical Philology 81, 1986",
+   "url": "https://www.journals.uchicago.edu/doi/10.1086/366973",
+   "note": "No ancient writer says that salt was sown on Carthage."
+  },
+  {
+   "id": "copernicus",
+   "tier": "data",
+   "opened": "yes",
+   "cite": "Copernicus GLO-30 elevation, ESA",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "note": "Heights of the land today, one point every 30 m. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under Copernicus by the European Union and ESA; all rights reserved."
+  },
+  {
+   "id": "sentinel",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Sentinel-2 picture of Carthage, 8 July 2024, Copernicus",
+   "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+   "note": "Shapes of the lagoons and the shore today. Contains modified Copernicus Sentinel data 2024."
+  },
+  {
+   "id": "tunisia-law",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Tunisia, Loi 94-35, Code du patrimoine archéologique, historique et des arts traditionnels, 1994",
+   "url": "https://sherloc.unodc.org/cld/uploads/res/document/tun/loi-no-94-35-relative-au-code-du-patrimoine_html/tn_actarchaehisthrtgetradarts1994_fretof.pdf",
+   "note": "Checked before we began. It asks for a permit for copies made for sale. Nothing on models like this one."
+  },
+  {
+   "id": "first-war",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"First Punic War\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/First_Punic_War",
+   "note": "The stranded ship that Rome copied in 260 BCE, and the 120 warships of that year."
+  },
+  {
+   "id": "trireme",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Trireme\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trireme",
+   "note": "170 rowers in three rows; ships pulled out of the water so that they would not soak it up."
+  },
+  {
+   "id": "artillery",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Greek and Roman artillery\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Greek_and_Roman_artillery",
+   "note": "Springs of sinew and human hair were the best."
+  },
+  {
+   "id": "kelsey",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "John Humphrey and others, Carthage Then and Now, Kelsey Museum, University of Michigan",
+   "url": "https://prod.lsa.umich.edu/content/dam/kelsey-assets/kelsey-publications/pdfs/Carthage-Then-and-Now.pdf",
+   "note": "The rescue digs from 1972 on and the countries that came."
+  },
+  {
+   "id": "livius",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Jona Lendering, \"Punic Carthage\", Livius",
+   "url": "https://livius.org/articles/place/carthage",
+   "note": "The founding in 814 or 813, the age of the oldest finds, the name New City, and why the place was good for trade."
+  },
+  {
+   "id": "astarte2",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Boutheina Maraoui Telmini and others, \"New Pottery Contexts and Radiocarbon Data from Early Layers on the Byrsa Hill\", Rivista di Studi Fenici 48, 2020",
+   "url": "https://open.rstfen.cnr.it/index.php/rsf/article/view/26",
+   "note": "The oldest layers found so far: first half of the 700s BCE, perhaps the end of the 800s."
+  },
+  {
+   "id": "dido",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Dido\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dido",
+   "note": "The tale of the oxhide, told by Justin."
+  },
+  {
+   "id": "mago",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Mago (agricultural writer)\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mago_(agricultural_writer)",
+   "note": "28 books on farming, translated by order of the Roman Senate."
+  },
+  {
+   "id": "met-head",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, 06.1126, glass pendant in the form of a head",
+   "url": "https://www.metmuseum.org/art/collection/search/247544",
+   "note": "Public domain."
+  },
+  {
+   "id": "met-double",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, 74.51.4033, glass pendant with two heads",
+   "url": "https://www.metmuseum.org/art/collection/search/243446",
+   "note": "Public domain."
+  }
+ ],
+ "calls": [
+  0.28,
+  6,
+  45
+ ]
+}

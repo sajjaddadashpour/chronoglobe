@@ -243,8 +243,9 @@
    "label": "confirmed",
    "what": "A stair of sixteen small stone basins. Spring water falls from one into the next.",
    "assumed": [
-    "The line is mapped, but we spaced the sixteen basins evenly along it.",
-    "The form of each basin. They differ in truth.",
+    "The line is mapped, but we spaced the sixteen basins evenly along it, and moved the stair and the terrace wall beside them by a metre or two to make room.",
+    "The form and height of each basin. We built them after the look of the real ones, which all differ.",
+    "The sound of the water is made by the computer.",
     "That they still run in 2026."
    ],
    "sources": [
@@ -472,7 +473,7 @@
    "what": "The boulder is split. The gap was lined with cut stone, fitted into the living rock like a lock.",
    "assumed": [
     "How deep it is, and its niches.",
-    "The shape of the split."
+    "The shape of the split, and each stone of the carved wall. We built them after the look of the real one."
    ],
    "sources": [
     {
@@ -521,7 +522,8 @@
    "what": "A closed group of rooms of the finest stone, next to the first fountain.",
    "assumed": [
     "The roofs and the inner doors.",
-    "That the king slept here. It is the best guess of scholars."
+    "That the king slept here. It is the best guess of scholars.",
+    "All that stands in the room: the seat, the beds, the cups, the fire and the patterned cloth. The pattern is ours, after the squares on fine Inca cloth."
    ],
    "sources": [
     {
@@ -547,7 +549,7 @@
    "label": "debated",
    "what": "Two leaning rocks rise behind a flat stone cut like the head of a bird.",
    "assumed": [
-    "The shape of the rocks and of the head. We drew them freely.",
+    "The shape of the rocks, of the head and of the walls on them. We built them after the look of the real ones, without measuring.",
     "That a condor was meant."
    ],
    "sources": [
@@ -3659,7 +3661,7 @@
      "household",
      "people"
     ],
-    "text": "Two round basins are cut into the rock of the floor. Bingham looked at them and saw a kitchen: mortars for grinding maize. Others say that they were filled with water, to look at the sky in them. The basins keep their secret. The woman who kneels here grinds in the usual way, with one stone on another. People here ate a lot of maize, yet their bones show no mark of heavy labour. They were servants of a king, and they were not worn out. Many were skilled hands, who made things of metal, cloth and stone.",
+    "text": "Two round basins are cut into the rock of the floor. Bingham looked at them and saw a kitchen: mortars for grinding maize. Others say that they were filled with water, to look at the sky in them. The basins keep their secret. The woman of this house grinds in the usual way, with one stone on another. People here ate a lot of maize, yet their bones show no mark of heavy labour. They were servants of a king, and they were not worn out. Many were skilled hands, who made things of metal, cloth and stone.",
     "know": "The basins are real. We set them in a house near their true place, and give them water. The health of the people comes from the study of skeletons, reported in 2008.",
     "shows": [
      {
@@ -3672,7 +3674,7 @@
       "lens": 1.2
      },
      {
-      "on": "The woman who kneels",
+      "on": "The woman of this house",
       "look": [
        102.6,
        41.4,
@@ -3685,13 +3687,13 @@
    {
     "title": "Wings of stone",
     "at": [
-     107.5,
-     9
+     109.9,
+     5.6
     ],
     "look": [
-     103,
-     14,
-     -15.2
+     103.2,
+     14.2,
+     -13.9
     ],
     "via": [
      [
@@ -3719,20 +3721,16 @@
       22.53
      ],
      [
-      114.32,
-      22.08
+      113.88,
+      21.18
      ],
      [
-      112.53,
-      20.73
+      112.95,
+      21.15
      ],
      [
-      111.63,
-      11.28
-     ],
-     [
-      108.45,
-      9.45
+      109.8,
+      16.65
      ]
     ],
     "elements": [
@@ -3756,66 +3754,75 @@
       "look": [
        103.4,
        16.4,
-       -13.6
-      ]
+       -12.6
+      ],
+      "lens": 1.1
      }
     ]
    },
    {
     "title": "Sixteen basins",
     "at": [
-     110.95,
-     -23.2
+     112,
+     -21.8
     ],
     "look": [
-     106.5,
-     -27,
-     -14.6
+     108.9,
+     -23.5,
+     -15.9
     ],
     "via": [
      [
-      109.2,
-      18.48
+      110.22,
+      13.47
      ],
      [
-      109.68,
-      18.96
+      112.5,
+      18.9
      ],
      [
-      112.32,
-      20.4
+      112.5,
+      20.7
      ],
      [
-      113.04,
-      21.12
+      111.6,
+      21.6
      ],
      [
-      114.48,
-      20.88
+      97.2,
+      22.95
      ],
      [
-      125.52,
-      8.64
+      81.45,
+      18.9
      ],
      [
-      128.16,
-      6
+      72.93,
+      10.83
      ],
      [
-      128.16,
-      5.04
+      84.12,
+      -16.17
      ],
      [
-      121.2,
-      -9.36
+      88.2,
+      -26.55
      ],
      [
-      116.88,
-      -16.08
+      88.17,
+      -29.22
      ],
      [
-      112.08,
-      -20.64
+      91.32,
+      -32.37
+     ],
+     [
+      105.75,
+      -29.25
+     ],
+     [
+      109.35,
+      -27
      ]
     ],
     "elements": [
@@ -3829,23 +3836,23 @@
      {
       "on": "Then it falls",
       "look": [
-       106.5,
-       -27,
-       -14.6
+       106.9,
+       -26.5,
+       -14.2
       ],
-      "lens": 1.3
+      "lens": 1.15
      },
      {
       "on": "Each spout is shaped",
       "look": [
-       109,
-       -24,
-       -16.2
+       108.8,
+       -23.6,
+       -15.6
       ],
-      "lens": 1.5
+      "lens": 1.9
      }
     ],
-    "lens": 1.3
+    "lens": 1.1
    },
    {
     "title": "Stone poured into stone",
@@ -3860,48 +3867,24 @@
     ],
     "via": [
      [
-      107.52,
-      -27.36
+      107.58,
+      -28.32
      ],
      [
-      104.64,
-      -30.24
+      99.93,
+      -31.02
      ],
      [
-      102.72,
-      -29.76
+      93.15,
+      -31.95
      ],
      [
-      102.48,
-      -29.76
+      92.7,
+      -32.85
      ],
      [
-      102.24,
-      -29.76
-     ],
-     [
-      101.76,
-      -30.24
-     ],
-     [
-      101.52,
-      -30.72
-     ],
-     [
-      101.28,
-      -30.96
-     ],
-     [
-      93.12,
-      -32.16
-     ],
-     [
-      92.88,
-      -32.64
-     ],
-     [
-      93.6,
-      -36.96
+      94.5,
+      -38.7
      ]
     ],
     "elements": [
@@ -3935,12 +3918,16 @@
     ],
     "via": [
      [
-      91.82,
-      -32.88
+      92.7,
+      -35.1
      ],
      [
-      91.35,
-      -32.4
+      93.15,
+      -33.3
+     ],
+     [
+      91.38,
+      -31.98
      ],
      [
       82.83,
@@ -3985,13 +3972,13 @@
    {
     "title": "The empty seat",
     "at": [
-     69.6,
-     -19.4
+     69.2,
+     -19
     ],
     "look": [
-     66.8,
-     -16.7,
-     2.6
+     66.7,
+     -17,
+     2.4
     ],
     "via": [
      [
@@ -4011,7 +3998,7 @@
       -31.2
      ],
      [
-      74.88,
+      75.12,
       -31.68
      ],
      [
@@ -4039,12 +4026,8 @@
       -20.16
      ],
      [
-      70.32,
+      69.84,
       -19.92
-     ],
-     [
-      70.08,
-      -20.16
      ]
     ],
     "elements": [
