@@ -1,0 +1,11 @@
+{
+ "_doc": "No carved or painted panels at this place.",
+ "size": [
+  64,
+  64
+ ],
+ "slope": 1,
+ "low": 0,
+ "span": 0.1,
+ "panels": {}
+}
