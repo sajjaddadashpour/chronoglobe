@@ -25,6 +25,8 @@ const SKY = `
 uniform vec3 uSun, uSunCol, uZenith, uHorizon, uHalo; uniform float uAir;
 vec3 skyBase(vec3 d){ float u=pow(clamp(d.y,0.,1.),.55), s=max(dot(d,uSun),0.); vec3 c=mix(uHorizon,uZenith,u); c+=uHalo*pow(s,6.)*(1.-.5*u); return c; }
 vec3 haze(vec3 c, vec3 ro, vec3 p, float open){ vec3 v=p-ro; float L=length(v); vec3 d=v/max(L,1e-3); float a=.000052*uAir, b=.00011*uAir, k=.0022, h0=ro.y+12., dh=v.y; float f=abs(dh*k)>1e-3?(1.-exp(-dh*k))/(dh*k):1.; float t=1.-exp(-L*(a+b*exp(-max(h0,0.)*k)*f)); vec3 s=skyBase(normalize(vec3(d.x,max(d.y,.015),d.z))); return mix(c, s*vec3(.86,.9,.97), clamp(t,0.,1.)*open); }`;
+// A point whose colour is no number at all (0/0, the root of less than nothing) must never leave a pass: blended into the picture that is kept, it stays black for good. The bits are read, because a phone's compiler may leave out isnan().
+const SANE = 'vec3 sane(vec3 c, vec3 d){ uvec3 b=floatBitsToUint(c)&0x7f800000u; return any(equal(b,uvec3(0x7f800000u)))?d:clamp(c,0.,60000.); }';
 const NOISE = `
 float hash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float vnoise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
@@ -124,6 +126,7 @@ void main(){
 
 const FRAG = `
 precision highp float; precision highp sampler2DArray; precision highp sampler3D; precision highp sampler2DShadow;
+${SANE}
 in vec3 vP, vN, vL; in vec2 vT; in vec4 vC; flat in float vR; flat in vec2 vTurn; out vec4 oC;
 uniform sampler2DArray tColour, tForm; uniform sampler2D tPic, tPicForm, tPeople, tPeopleForm; uniform sampler3D tLight, tLean; uniform sampler2DShadow tFar, tNear;
 uniform mat4 uFar, uNear; uniform vec4 uTexel; uniform vec3 uBox0, uBox1, uGrid, uOpen; uniform float uScale, uSeed, uAge, uHalf; uniform vec4 uWorn; uniform vec3 uLand; uniform float uTurf; uniform vec4 uForest;
@@ -256,7 +259,7 @@ float leafy=1.;
 // The outline of a twig drawn on a card: feathered for cypress, loose leaves for the rest.
 bool twig(vec2 u, float id){
   #if SPRAY==2
-    float x=abs(u.x*2.-1.), y=u.y, w=.9*pow(1.-y,.55)*min(1.,y*7.+.15), k=abs(fract(y*9.-x*4.+id)-.5)*2.; leafy=.55+.6*k; return x<w*(.55+.45*k)&&(k>.30||x<.08);
+    float x=abs(u.x*2.-1.), y=u.y, w=.9*pow(max(1.-y,0.),.55)*min(1.,y*7.+.15), k=abs(fract(y*9.-x*4.+id)-.5)*2.; leafy=.55+.6*k; return x<w*(.55+.45*k)&&(k>.30||x<.08);
   #elif SPRAY==3
     for(int l=0;l<3;l++){ vec2 c=vec2(.27,.30)+vec2(hash(vec2(id*17.,float(l))),hash(vec2(float(l)+4.,id*23.)))*vec2(.46,.42); vec2 q=u-c; float a=atan(q.y,q.x)+id*9.+float(l), r=length(q)/(.16+.09*hash(vec2(id,float(l)*3.))); if(r<.72+.28*abs(cos(a*2.5))){ leafy=r<.24?.62:.86+.4*r; return true; } } return false; // blossoms of five petals
   #elif SPRAY==4
@@ -457,7 +460,7 @@ void main(){
           if(far<40.){ float e=.015, f0=SKIN(q), gx=(SKIN(q+vec2(e,0.))-f0)/e, gy=(SKIN(q+vec2(0.,e))-f0)/e, rim=exp(-f*f/.00022)*wall*smoothstep(40.,12.,far); vec2 g=vec2(gx,gy); g/=max(length(g),.05); m.n+=(U*(A.x>A.z?-sign(N0.x):sign(N0.z))*g.x+vec3(0.,1.,0.)*g.y)*rim*uOver.w*1.1; float low=uOver.w>0.?smoothstep(-.002,.004,f)*smoothstep(.040,.006,f):smoothstep(.002,-.004,f)*smoothstep(-.040,-.006,f); c*=1.-.36*low*wall; } }
       #endif
       c*=.80+.40*big; c=mix(c,c*vec3(1.09,.98,.86),smoothstep(.45,.75,mid*.6+big*.5)); c*=.94+.12*fine;
-      float h=.22+.95*big*big*1.6+.22*mid, wet=smoothstep(h,h*.30,up)*wall*uWear.x, tide=exp(-pow((up-h)/.08,2.))*wall*uWear.x; c*=mix(vec3(1.),vec3(.60,.57,.55),wet); c=mix(c,vec3(.56,.51,.43),.20*tide*fine);
+      float h=.22+.95*big*big*1.6+.22*mid, wet=smoothstep(h,h*.30,up)*wall*uWear.x, tide=exp(-(up-h)*(up-h)*156.)*wall*uWear.x; c*=mix(vec3(1.),vec3(.60,.57,.55),wet); c=mix(c,vec3(.56,.51,.43),.20*tide*fine);
       c=mix(c,vec3(.270,.195,.125)*(.8+.4*fine),.58*smoothstep(.34,.0,up+.30*mid*fine)*wall*uWear.x);
       float run=vnoise(vec2(q.x*2.3+1.1*vnoise(q*.6),q.y*.11))*.55+vnoise(vec2(q.x*7.7,q.y*.23))*.45, reach=.7+3.2*vnoise(vec2(q.x*.8+9.,1.)); c*=1.-.46*smoothstep(.47,.76,run)*smoothstep(reach,reach*.1,down)*wall*uWear.y;
       c*=1.+.16*smoothstep(.30,.0,down+.2*mid)*uWear.y; }
@@ -590,12 +593,12 @@ void main(){
   #ifdef RELIEF
     e*=open_;
   #endif
-  vec3 dif=c*(1.-uMetal), f0=mix(vec3(.04),c,uMetal), H=normalize(E+uSun); float nh=max(dot(N,H),0.), nv=max(dot(N,E),.02), al=rough*rough, a2=al*al, D=a2/(3.14159*pow(nh*nh*(a2-1.)+1.,2.)), vis=.25/mix(max(ndl,.05)*nv*2.,max(ndl,.05)+nv,al)*2.; vec3 fr=f0+(1.-f0)*pow(1.-max(dot(H,E),0.),5.);
+  vec3 dif=c*(1.-uMetal), f0=mix(vec3(.04),c,uMetal), H=normalize(E+uSun); float nh=max(dot(N,H),0.), nv=max(dot(N,E),.02), al=rough*rough, a2=al*al, D=a2/(3.14159*pow(nh*nh*(a2-1.)+1.,2.)), vis=.25/mix(max(ndl,.05)*nv*2.,max(ndl,.05)+nv,al)*2.; vec3 fr=f0+(1.-f0)*pow(1.-clamp(dot(H,E),0.,1.),5.);
   vec3 col=uSunCol*max(ndl,0.)*sh*(dif+min(fr*D*vis*3.14159*.25,vec3(6.)));
   #ifdef PERSON
     col+=uSunCol*sh*dif*skin*(clamp((ndl+vec3(.32,.12,.06))/vec3(1.32,1.12,1.06),0.,1.)-max(ndl,0.)); col+=dif*e*skin*vec3(.07,.02,.01); // light goes a little way into skin and comes out red
   #endif
-  col+=dif*e*occ; vec3 R=reflect(-E,N); vec3 rs=mix(skyBase(normalize(vec3(R.x,abs(R.y)*.9+.05,R.z))),e*1.1,clamp(1.-F.a*1.2+rough*.55,0.,1.)); if(R.y<0.) rs=mix(rs,e*.6,clamp(-R.y*3.,0.,1.)); if(uMetal>.5){ float g=vnoise(vec2(atan(R.z,R.x)*2.6+vP.x*.11,R.y*3.4+vP.z*.09)), k=smoothstep(.2,.95,g*.75+.35*R.y); vec3 room=e*(.12+3.4*k*k); rs=mix(rs,room,clamp(1.-F.a*1.6,0.,1.)); if(R.y<0.) rs*=mix(vec3(1.),vec3(.75,.55,.38),clamp(-R.y*2.,0.,1.)); } vec3 fe=f0+(max(vec3(1.-rough),f0)-f0)*pow(1.-nv,5.); col+=rs*fe*occ*(1.-.55*rough)*(1.+uMetal*.9);
+  col+=dif*e*occ; vec3 R=reflect(-E,N); vec3 rs=mix(skyBase(normalize(vec3(R.x,abs(R.y)*.9+.05,R.z))),e*1.1,clamp(1.-F.a*1.2+rough*.55,0.,1.)); if(R.y<0.) rs=mix(rs,e*.6,clamp(-R.y*3.,0.,1.)); if(uMetal>.5){ float g=vnoise(vec2(atan(R.z,R.x)*2.6+vP.x*.11,R.y*3.4+vP.z*.09)), k=smoothstep(.2,.95,g*.75+.35*R.y); vec3 room=e*(.12+3.4*k*k); rs=mix(rs,room,clamp(1.-F.a*1.6,0.,1.)); if(R.y<0.) rs*=mix(vec3(1.),vec3(.75,.55,.38),clamp(-R.y*2.,0.,1.)); } vec3 fe=f0+(max(vec3(1.-rough),f0)-f0)*pow(max(1.-nv,0.),5.); col+=rs*fe*occ*(1.-.55*rough)*(1.+uMetal*.9);
   #ifdef LEAF
     col+=c*uSunCol*sh*pow(max(dot(-E,uSun),0.),3.)*.5;
   #endif
@@ -613,7 +616,7 @@ void main(){
   #ifdef RELIEF
     col=mist(col,cameraPosition,vP,mix(1.,.45+.55*hl.z,smoothstep(0.,60.,beyond(vP))));
   #endif
-  oC=vec4(haze(col,cameraPosition,vP,clamp(F.a*2.2-.1,0.,1.)),1.);
+  oC=vec4(sane(haze(sane(col,c*.4),cameraPosition,vP,clamp(F.a*2.2-.1,0.,1.)),vec3(.02)),1.);
   #ifdef SEETHROUGH
     oC.a=.5; // no ink lines on dotted parts
   #endif
@@ -647,10 +650,11 @@ vec3 at(vec2 p){ float z=lin(p); return vec3((p*2.-1.)*uTan*z,-z); }
 vec3 beams(vec3 p){ float L=min(length(p),34.); vec3 a=uCam[3].xyz, d=normalize((uCam*vec4(p,0.)).xyz); float s=0., j=fract(52.9829189*fract(dot(gl_FragCoord.xy+uSeed*3.17,vec2(.06711056,.00583715))));
   for(int i=0;i<BEAMS;i++){ vec3 w=a+d*L*(float(i)+j)/float(BEAMS), q=(w-uBox0)/uBox1; if(any(lessThan(q,vec3(0.)))||any(greaterThan(q,vec3(1.)))) continue; float open=textureLod(tLight,((q*(uGrid-1.)+.5)/uGrid).xzy,0.).a; if(open>.6) continue; vec4 k=uFar*vec4(w,1.); s+=textureLod(tFar,k.xyz*.5+.5,0.)*(1.-smoothstep(.12,.6,open)); }
   return uSunCol*s/float(BEAMS)*L*.0016*(1.+4.*pow(max(dot(d,uSun),0.),5.)); }
-void main(){ vec3 c=texture(tIn,u).rgb; vec3 p=at(u), dust=beams(p); if(-p.z>140.){ oC=vec4(c+dust,1.); return; }
+${SANE}
+void main(){ vec3 c=sane(texture(tIn,u).rgb,vec3(.02)); vec3 p=at(u), dust=sane(beams(p),vec3(0.)); if(-p.z>140.){ oC=vec4(c+dust,1.); return; }
   vec3 a=at(u+vec2(uPx.x,0.))-p, a2=p-at(u-vec2(uPx.x,0.)), b=at(u+vec2(0.,uPx.y))-p, b2=p-at(u-vec2(0.,uPx.y)); vec3 n=normalize(cross(abs(a.z)<abs(a2.z)?a:a2,abs(b.z)<abs(b2.z)?b:b2)); float r=.75, s=min(r/(-p.z*uTan.y)*.5,.12), o=0., t0=fract(52.9829189*fract(dot(gl_FragCoord.xy+uSeed*5.588,vec2(.06711056,.00583715))))*6.283;
   for(int i=0;i<TAPS;i++){ float k=(float(i)+.5)/float(TAPS), t=t0+float(i)*2.39996; vec3 v=at(u+vec2(cos(t)*uTan.y/uTan.x,sin(t))*s*k)-p; float d=length(v); o+=max(dot(v,n)/max(d,1e-4)-.09,0.)*smoothstep(r*1.6,r*.3,d); }
-  o=1.-clamp(o/float(TAPS)*2.1,0.,.85); float l=dot(c,vec3(.3,.5,.2)); oC=vec4(c*mix(o,1.,smoothstep(.7,2.4,l)*.7)+dust,1.); }`;
+  o=1.-clamp(o/float(TAPS)*2.1,0.,.85); float l=dot(c,vec3(.3,.5,.2)); oC=vec4(c*mix(o,1.,smoothstep(.7,2.4,l)*.7)+dust,1.); oC.rgb=sane(oC.rgb,c); }`;
 // Flames: upright pictures that turn to the visitor, drawn over the finished view so that they can move while all else rests.
 const FIREV = 'uniform vec3 uEye; out vec2 q; flat out float r; out float z; void main(){ vec3 b=instanceMatrix[3].xyz; float k=length(instanceMatrix[0].xyz); vec3 t=uEye-b; t=normalize(vec3(t.z,0.,-t.x)); q=vec2(position.x*2.,position.y); r=fract(b.x*.37+b.z*.71); vec4 p=viewMatrix*vec4(b+vec3(0.,1.0+(1.-k)*.42+position.y*1.05*k,0.)+t*position.x*.95*k,1.); z=-p.z; gl_Position=projectionMatrix*p; }';
 // Smoke over fires and out of roofs: `smoke` in the walking map, a list of [x, y, z, height, how thick]. One upright card each; the wind bends it.
@@ -688,23 +692,24 @@ void main(){
   oC=vec4(c*open*smoothstep(1.,.8,y)*smoothstep(1.,.8,abs(q.x)),0.); }`;
 // Doves in flight: two beating wings each, drawn over the finished view like the flames; alpha says how much of the view they hide.
 const BIRDV = 'uniform float uTime; in vec4 seat; out float shade; out float z; void main(){ float i=float(gl_InstanceID), h=fract(sin(i*12.9898)*43758.5), k=fract(h*7.31), t=uTime*(.30+.05*k)*(mod(seat.w,2.)<1.?1.:-1.)+h*1.1+seat.w; float r=seat.w*(.7+.5*k)+1.5*sin(uTime*.23+h*9.); vec3 c=vec3(cos(t)*r,2.2*sin(t*1.7+h*4.)+3.*k,sin(t)*r*.8+4.*sin(uTime*.11+seat.w)); vec3 f=normalize(vec3(-sin(t),.12*cos(t*1.7),cos(t)*.8))*(mod(seat.w,2.)<1.?1.:-1.), s=normalize(cross(f,vec3(0.,1.,0.))); s=normalize(s+vec3(0.,.35,0.)*(mod(seat.w,2.)<1.?1.:-1.)); vec3 u=cross(s,f); float glide=smoothstep(.55,.75,sin(uTime*.8+h*20.)), flap=sin(uTime*(17.+4.*k)+h*30.)*mix(.95,.10,glide)+.18; vec3 p=seat.xyz+c+f*position.z+s*position.x+u*(abs(position.x)*flap); shade=.42+.35*(1.-abs(position.x)*2.)+.25*position.y; vec4 q=viewMatrix*vec4(p,1.); z=-q.z; gl_Position=projectionMatrix*q; }';
-const BIRDF = 'precision highp float; in float shade; in float z; out vec4 oC; uniform sampler2D tDepth; uniform vec2 uPx, uNF; uniform float uLight; void main(){ float d=texture(tDepth,gl_FragCoord.xy*uPx).r*2.-1.; if(2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x))<z) discard; float a=smoothstep(170.,60.,z); oC=vec4(vec3(.40,.42,.47)*shade*uLight*a,a); }';
+const BIRDF = 'precision highp float; in float shade; in float z; out vec4 oC; uniform sampler2D tDepth; uniform vec2 uPx, uNF; uniform float uExp; uniform vec4 uMood; ' + FINISH.slice(FINISH.indexOf('vec3 agx('), FINISH.indexOf('void main()')) + ' void main(){ float d=texture(tDepth,gl_FragCoord.xy*uPx).r*2.-1.; if(2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x))<z) discard; float a=1.-smoothstep(60.,170.,z); oC=vec4(agx(vec3(.40,.42,.47)*shade*uExp)*a,a); }';
 const DOWN = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform vec2 uPx; void main(){ vec3 c=vec3(0.); for(int x=0;x<4;x++) for(int y=0;y<4;y++) c+=clamp(texture(tIn,u+(vec2(x,y)-1.5)*uPx).rgb,vec3(0.),vec3(14.)); oC=vec4(c/16.,1.); }';
 const UP = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn, tLow; uniform vec2 uPx; void main(){ vec3 c=vec3(0.); for(int x=-1;x<2;x++) for(int y=-1;y<2;y++) c+=texture(tLow,u+vec2(x,y)*uPx).rgb*float((2-abs(x))*(2-abs(y)))/16.; oC=vec4(mix(texture(tIn,u).rgb,c,.62),1.); }';
-const COPY = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform float uAlpha; void main(){ oC=vec4(texture(tIn,u).rgb,uAlpha); }';
+const COPY = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform float uAlpha; ' + SANE + ' void main(){ vec3 c=texture(tIn,u).rgb, n=vec3(-1.); if(sane(c,n).x<0.){ vec2 p=1./vec2(textureSize(tIn,0)); c=vec3(0.); float k=0.; for(int y=-2;y<3;y++) for(int x=-2;x<3;x++){ vec3 q=sane(texture(tIn,u+vec2(x,y)*p).rgb,n); if(q.x>=0.){ c+=q; k+=1.; } } c/=max(k,1.); } oC=vec4(sane(c,vec3(0.)),uAlpha); }';
 
 // While the view glides (the flight at the start), one picture alone sparkles: leaves, thatch and joints are finer than its points. So each picture is laid over the last ones,
 // moved to where the same spot stands now (its depth tells). Old light that no longer fits what is around a point is pulled back, or it would leave trails. uMelt: let it, for a while, so that a change of shadows melts in.
 const GLIDE = `
 precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn, tOld, tDepth; uniform vec2 uPx; uniform mat4 uWas, uIs; uniform float uExp, uAlpha, uMelt;
-vec3 soft(vec3 c){ c*=uExp; return c/(1.+dot(c,vec3(.25,.5,.25))); } vec3 hard(vec3 c){ return c/max(1.-dot(c,vec3(.25,.5,.25)),1e-3)/uExp; }
+${SANE}
+vec3 soft(vec3 c){ c=sane(c,vec3(0.))*uExp; return c/(1.+dot(c,vec3(.25,.5,.25))); } vec3 hard(vec3 c){ return c/max(1.-dot(c,vec3(.25,.5,.25)),1e-3)/uExp; }
 vec3 old(vec2 p){ vec2 s=p/uPx, c=floor(s-.5)+.5, f=s-c, w0=f*(-.5+f*(1.-.5*f)), w1=1.+f*f*(-2.5+1.5*f), w2=f*(.5+f*(2.-1.5*f)), w3=f*f*(-.5+.5*f), w=w1+w2, a=(c-1.)*uPx, b=(c+w2/w)*uPx, d=(c+2.)*uPx; // five looks that keep it sharp
   vec4 q=vec4(soft(texture(tOld,vec2(b.x,a.y)).rgb),1.)*w.x*w0.y+vec4(soft(texture(tOld,vec2(a.x,b.y)).rgb),1.)*w0.x*w.y+vec4(soft(texture(tOld,b).rgb),1.)*w.x*w.y+vec4(soft(texture(tOld,vec2(d.x,b.y)).rgb),1.)*w3.x*w.y+vec4(soft(texture(tOld,vec2(b.x,d.y)).rgb),1.)*w.x*w3.y; return max(q.rgb/q.a,0.); }
 void main(){ vec3 c=vec3(0.), m=vec3(0.), v=vec3(0.); float z=1.; vec2 o=vec2(0.);
   for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ vec2 k=vec2(float(i),float(j))*uPx; vec3 q=soft(texture(tIn,u+k).rgb); if(i==0&&j==0) c=q; m+=q; v+=q*q; float d=texture(tDepth,u+k).r; if(d<z){ z=d; o=k; } }
   m/=9.; v=sqrt(max(v/9.-m*m,0.)); vec4 q=vec4((u+o)*2.-1.,z*2.-1.,1.), a=uWas*q, b=uIs*q; vec2 p=u+(a.xy/a.w-b.xy/b.w)*.5;
   if(uAlpha>=1.||a.w<=0.||p.x<0.||p.y<0.||p.x>1.||p.y>1.){ oC=vec4(hard(c),1.); return; }
-  vec3 h=old(p), e=v*(1.25+8.*uMelt)+.002+.5*uMelt; vec3 g=(h-m)/e; float far=max(max(abs(g.x),abs(g.y)),abs(g.z)); if(far>1.) h=m+(h-m)/far; oC=vec4(hard(mix(h,c,uAlpha)),1.); }`;
+  vec3 h=sane(old(p),c), e=v*(1.25+8.*uMelt)+.002+.5*uMelt; vec3 g=(h-m)/e; float far=max(max(abs(g.x),abs(g.y)),abs(g.z)); if(far>1.) h=m+(h-m)/far; oC=vec4(sane(hard(mix(h,c,uAlpha)),vec3(0.)),1.); }`;
 
 const FULL = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 export class View {
@@ -866,23 +871,29 @@ export class View {
     c.here = true; this.stale = true; this.nearAt = this.cut = null; this.dressed?.(); this.reset();
   }
   // A longer lens for staged views: 1 is the plain view, 2 shows half as much.
-  lens(k) { this.zoom = k; this.camera.fov = Math.atan(Math.tan(this.wide * Math.PI / 360) / k) * 360 / Math.PI; this.camera.updateProjectionMatrix(); this.still = 0; this.cut = null; }
+  // The visitor's own width of view: 1 as made, more to see wider.
+  widen(s) { this.span = s; if (this.wide) this.lens(this.zoom || 1); }
+  lens(k) { this.zoom = k; this.camera.fov = Math.atan(Math.tan(this.wide * Math.PI / 360) * (this.span || 1) / k) * 360 / Math.PI; this.camera.updateProjectionMatrix(); this.still = 0; this.cut = null; }
   // Those who walk, over the finished view. Returns whether any is in view.
   folk(c, time) {
     const g = this.gl, o = this.group.userData, people = o.parts.find(m => m.userData.material === 'person'); const runs = this.falls?.step(c, time, this.sum.texture), pours = this.cascades?.step(c, time, this.sum.texture); if (!o.troupes.length && !this.nature && !runs && !pours) return this.clear(); if (o.troupes.length) o.walkers ||= new Walkers(this, this.group); const n = o.walkers && people && !people.material.uniforms.uEvidence.value.w ? o.walkers.step(time, c) : 0; if (!n && !this.nature && !runs && !pours) return this.clear();
-    this.behind.tDepth.value = this.main.depthTexture; this.behind.uPx.value.set(1 / this.w, 1 / this.h); this.behind.uNF.value.set(c.near, c.far); g.setRenderTarget(this.stage); g.setClearColor(0, 0); g.clear(); if (n) g.render(o.walkers.scene, c); if (this.nature) { this.nature.step(c, time, this.sum.texture); g.render(this.nature.live, c); } if (runs) g.render(this.falls.live, c); if (pours) g.render(this.cascades.live, c); g.setClearColor(0, 1); this.empty = false; return true;
+    this.behind.tDepth.value = this.main.depthTexture; this.behind.uPx.value.set(1 / this.w, 1 / this.h); this.behind.uNF.value.set(c.near, c.far); this.wipe(this.stage); if (n) g.render(o.walkers.scene, c); if (this.nature) { this.nature.step(c, time, this.sum.texture); g.render(this.nature.live, c); } if (runs) g.render(this.falls.live, c); if (pours) g.render(this.cascades.live, c); this.empty = false; return true;
   }
-  // drawing nothing, because a bare clear of a multisampled target never reaches its texture
-  clear() { if (!this.empty) { const g = this.gl; g.setRenderTarget(this.stage); g.setClearColor(0, 0); g.clear(); g.render(this.nothing ||= new THREE.Scene(), this.camera); g.setClearColor(0, 1); this.empty = true; } return false; }
+  // Empty a layer by drawing over all of it. Safer than the clear command alone, which never reaches a multisampled layer.
+  wipe(target) { const g = this.gl; this.sponge ||= new THREE.ShaderMaterial({ glslVersion: G, vertexShader: 'void main(){ gl_Position=vec4(position.xy,1.,1.); }', fragmentShader: 'precision mediump float; out vec4 c; void main(){ c=vec4(0.); }', blending: THREE.NoBlending, depthFunc: THREE.AlwaysDepth }); this.quad.material = this.sponge; g.setRenderTarget(target); g.setClearColor(0, 0); g.clear(); g.setClearColor(0, 1); g.render(this.flat, FULL); }
+  clear() { if (!this.empty) { this.wipe(this.stage); this.empty = true; } return false; }
   // Flames near the visitor. Returns whether any is in view.
   fire(c, time) {
     const { hot } = this.group.userData; if (!this.flames) { const N = 48, g = new THREE.PlaneGeometry(1, 1).translate(0, .5, 0); this.flames = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ glslVersion: G, vertexShader: FIREV, fragmentShader: FIREF, defines: this.light.view?.hearth ? { HEARTH: 1 } : {}, uniforms: { uEye: { value: new THREE.Vector3() }, tDepth: { value: null }, uPx: { value: new THREE.Vector2() }, uNF: { value: new THREE.Vector2(c.near, c.far) }, uTime: { value: 0 } }, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, depthTest: false, depthWrite: false, side: THREE.DoubleSide }), N); this.flames.frustumCulled = false; this.hearth = new THREE.Scene(); this.hearth.add(this.flames); }
     const f = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)), s = new THREE.Sphere(new THREE.Vector3(), .8), near = []; for (let i = 0; i < hot.length; i += 3) { s.center.set(hot[i], hot[i + 1] + 1.4, hot[i + 2]); const d = s.center.distanceTo(c.position); if (d < 90 && f.intersectsSphere(s)) near.push([d, i]); }
     near.sort((a, b) => a[0] - b[0]); const M = this.flames, t = new THREE.Matrix4(), n = Math.min(near.length, 48); for (let k = 0; k < n; k++) M.setMatrixAt(k, t.makeScale(this.flameSize, this.flameSize, this.flameSize).setPosition(hot[near[k][1]], hot[near[k][1] + 1], hot[near[k][1] + 2])); M.count = n; M.instanceMatrix.needsUpdate = true;
-    const u = M.material.uniforms; u.uEye.value.copy(c.position); u.tDepth.value = this.main.depthTexture; u.uPx.value.set(1 / this.blaze.width, 1 / this.blaze.height); u.uTime.value = time; u.uNF.value.set(c.near, c.far); const birds = this.birds(c, time) | this.smoke(); this.gl.setRenderTarget(this.blaze); this.gl.setClearColor(0, 0); this.gl.clear(); this.gl.setClearColor(0, 1); if (n || birds) this.gl.render(this.hearth, c); return n > 0 || birds;
+    const u = M.material.uniforms; u.uEye.value.copy(c.position); u.tDepth.value = this.main.depthTexture; u.uPx.value.set(1 / this.blaze.width, 1 / this.blaze.height); u.uTime.value = time; u.uNF.value.set(c.near, c.far); const birds = this.birds(c, time), hot_ = n > 0 || this.smoke(); if (hot_ || this.lit) this.wipe(this.blaze); if (hot_) this.gl.render(this.hearth, c); this.lit = hot_; this.finish.uniforms.tFire.value = hot_ ? this.blaze.texture : this.none(); return hot_ || birds;
   }
+  none() { if (!this.blank0) { this.blank0 = new THREE.DataTexture(new Uint8Array(4), 1, 1); this.blank0.needsUpdate = true; } return this.blank0; }
+  // Birds go straight onto the finished picture, which is new every time. No layer can then keep an old one.
+  soar(c) { if (!this.wings?.visible) return; const u = this.wings.material.uniforms; u.tDepth.value = this.main.depthTexture; u.uPx.value.set(1 / this.w, 1 / this.h); u.uExp.value = this.finish.uniforms.uExp.value; u.uMood.value = this.finish.uniforms.uMood.value; this.gl.setRenderTarget(null); this.gl.render(this.sky2, c); }
   birds(c, time) {
-    const list = this.group.userData.flocks; if (!this.wings) { const q = [], v = (x, y, z) => q.push(x, y, z); for (const s of [-1, 1]) { v(0, 1, .07); v(0, 0, -.07); v(s * .17, .6, .05); v(s * .17, .6, .05); v(0, 0, -.07); v(s * .19, .3, -.05); v(s * .17, .6, .05); v(s * .19, .3, -.05); v(s * .33, .2, -.06); } v(0, 1, .17); v(-.035, .7, 0); v(.035, .7, 0); v(-.035, .7, 0); v(.035, .7, 0); v(0, .2, -.13); v(0, .4, -.08); v(-.05, .2, -.2); v(.05, .2, -.2); const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); g.setAttribute('seat', new THREE.InstancedBufferAttribute(new Float32Array(400), 4)); this.wings = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: G, vertexShader: BIRDV, fragmentShader: BIRDF, uniforms: { ...this.flames.material.uniforms, uLight: { value: 1 } }, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); this.wings.frustumCulled = false; this.hearth.add(this.wings); }
+    const list = this.group.userData.flocks; if (!this.wings) { const q = [], v = (x, y, z) => q.push(x, y, z); for (const s of [-1, 1]) { v(0, 1, .07); v(0, 0, -.07); v(s * .17, .6, .05); v(s * .17, .6, .05); v(0, 0, -.07); v(s * .19, .3, -.05); v(s * .17, .6, .05); v(s * .19, .3, -.05); v(s * .33, .2, -.06); } v(0, 1, .17); v(-.035, .7, 0); v(.035, .7, 0); v(-.035, .7, 0); v(.035, .7, 0); v(0, .2, -.13); v(0, .4, -.08); v(-.05, .2, -.2); v(.05, .2, -.2); const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); g.setAttribute('seat', new THREE.InstancedBufferAttribute(new Float32Array(400), 4)); this.wings = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: G, vertexShader: BIRDV, fragmentShader: BIRDF, uniforms: { tDepth: { value: null }, uPx: { value: new THREE.Vector2() }, uNF: this.flames.material.uniforms.uNF, uTime: this.flames.material.uniforms.uTime, uExp: { value: 1 }, uMood: { value: null } }, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); this.wings.frustumCulled = false; this.sky2 = new THREE.Scene(); this.sky2.add(this.wings); }
     const a = this.wings.geometry.attributes.seat; let k = 0; for (const [x, y, z, r, n] of list) if (Math.hypot(x - c.position.x, y + c.position.z) < 170) for (let i = 0; i < n && k < 100; i++) a.setXYZW(k++, x, z, -y, r); this.wings.geometry.instanceCount = k; this.wings.visible = k > 0; a.needsUpdate = true; return k > 0;
   }
   smoke() {
@@ -910,7 +921,7 @@ export class View {
     const g = this.gl, c = this.camera, w = this.w, h = this.h, u = this.shared; c.position.copy(V3(x, y, z)); c.rotation.set(pitch, -yaw, 0); c.clearViewOffset(); c.updateMatrixWorld(true); g.info.reset(); this.approach(x, y); this.company(x, y); if (this.height) this.meadow(this.height);
     if (this.group.userData.fine && u.uFine.value < 1) { u.uFine.value = Math.min(1, u.uFine.value + dt / 1.5); this.still = 0; } // the finer light grows in, so the walls do not jump when it arrives
     const key = [x, y, z, yaw, pitch].map(v => v.toFixed(4)).join() + ink; if (key !== this.key) { this.key = key; this.still = 0; } if (smooth) this.still = 0;
-    const N = moving ? 1 : this.touch ? 12 : 20; if (this.still >= N && !this.stale) { const easing = this.adjust(dt); if (easing || (this.burning && Math.abs(time - this.burnt) > (this.touch ? .045 : .03))) { this.burnt = time; this.finish.uniforms.uExp.value = this.expo; this.folk(c, time); this.fire(c, time); this.quad.material = this.finish; g.setRenderTarget(null); g.render(this.flat, FULL); this.over?.(g, c, this.main.depthTexture, this.stage.texture, w, h); } return easing; }
+    const N = moving ? 1 : this.touch ? 12 : 20; if (this.still >= N && !this.stale) { const easing = this.adjust(dt); if (easing || (this.burning && Math.abs(time - this.burnt) > (this.touch ? .045 : .03))) { this.burnt = time; this.finish.uniforms.uExp.value = this.expo; this.folk(c, time); this.fire(c, time); this.quad.material = this.finish; g.setRenderTarget(null); g.render(this.flat, FULL); this.soar(c); this.over?.(g, c, this.main.depthTexture, this.stage.texture, w, h); } return easing; }
     const detail = this.tier > 1 ? 1 : .6;
     if (this.sunbox.follow && Math.hypot(x - this.sunbox.at[0], y - this.sunbox.at[1]) > this.sunbox.r * .3) { this.sunbox = { ...this.sunbox, at: [x, y] }; this.stale = true; } // a long place: the wide shadow picture moves along with the visitor
     if (this.stale) { this.stale = false; const { at, r } = this.sunbox, k = this.shadowCamera(V3(at[0], at[1], this.sunbox.level ?? (this.sunbox.follow ? this.camera.position.y : 2)), r, this.farMap.width); this.thin(() => 1e9, 1); this.shadeInto(this.farMap, k, u.uFar.value); this.nearAt = null; this.cut = null; }
@@ -926,12 +937,12 @@ export class View {
       if (!this.trail) { this.trail = [this.hold(w, h), this.hold(w, h)]; this.was = null; } const [a, b] = this.trail, v = this.glider.uniforms, back = new THREE.Matrix4().multiplyMatrices(c.matrixWorld, c.projectionMatrixInverse), melt = this.melt || 0;
       v.uIs.value.multiplyMatrices(is, back); v.uWas.value.multiplyMatrices(was || is, back); const ease = glide || !moving ? .1 : Math.min(1, .1 + .9 * (1 - this.gliding / 45)); // walking off right after the landing: back to plain pictures little by little
       run(this.glider, { tIn: img, tOld: a.texture, tDepth: this.main.depthTexture, uPx: [1 / w, 1 / h], uExp: this.expo || 1, uAlpha: this.was ? ease * (1 - .5 * melt) : 1, uMelt: melt }, b); this.trail = [b, a]; this.was = is; this.melt = melt < .05 ? 0 : melt * .93; img = b.texture;
-      if (!glide && --this.gliding <= 0) { run(this.copy, { tIn: img, uAlpha: 1 }, this.sum); img = this.sum.texture; this.still = 8; a.dispose(); b.dispose(); this.trail = null; } // the standing picture goes on from here
-    } else { run(this.copy, { tIn: img, uAlpha: 1 / (i + 1) }, this.sum); img = this.sum.texture; this.still++; }
+      if (!glide && --this.gliding <= 0) { this.copy.blending = THREE.NoBlending; run(this.copy, { tIn: img, uAlpha: 1 }, this.sum); img = this.sum.texture; this.still = 8; a.dispose(); b.dispose(); this.trail = null; } // the standing picture goes on from here
+    } else { this.copy.blending = i ? THREE.CustomBlending : THREE.NoBlending; run(this.copy, { tIn: img, uAlpha: 1 / (i + 1) }, this.sum); img = this.sum.texture; this.still++; }
     if (i === 0) this.meter(x, y, z, yaw); this.adjust(dt);
     if (i === 0 || i === 7 || i === N - 1) { let from = img; for (const b of this.blur) { run(this.down, { tIn: from, uPx: [.5 / b.width, .5 / b.height] }, b); from = b.texture; } for (let k = this.blur.length - 2; k >= 0; k--) { const b = this.blur[k]; run(this.up, { tIn: b.texture, tLow: this.blur[k + 1].texture === this.spare?.[k + 1]?.texture ? null : (k === this.blur.length - 2 ? this.blur[k + 1] : this.spare[k + 1]).texture, uPx: [1 / this.blur[k + 1].width, 1 / this.blur[k + 1].height] }, this.spare[k]); } }
     c.clearViewOffset(); { const a = this.folk(c, time), b = this.fire(c, time); this.burning = a || b; } this.burnt = time;
-    run(this.finish, { tFire: this.blaze.texture, tFolk: this.stage.texture, tIn: img, tBloom: this.spare[0].texture, tDepth: this.main.depthTexture, tFlag: this.main.texture, uPx: [1 / w, 1 / h], uExp: this.expo, uInk: ink, uSeed: turn % 7, uNF: nf }, null); this.over?.(g, c, this.main.depthTexture, this.stage.texture, w, h); return true;
+    run(this.finish, { tFolk: this.empty ? this.none() : this.stage.texture, tIn: img, tBloom: this.spare[0].texture, tDepth: this.main.depthTexture, tFlag: this.main.texture, uPx: [1 / w, 1 / h], uExp: this.expo, uInk: ink, uSeed: turn % 7, uNF: nf }, null); this.soar(c); this.over?.(g, c, this.main.depthTexture, this.stage.texture, w, h); return true;
   }
   hold(w, h) { return new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); }
   // How much open sky is above a spot, from 0 to 1.

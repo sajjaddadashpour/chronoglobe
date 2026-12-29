@@ -32,7 +32,7 @@ void main(){
 const FRAG = `
 in float vDeep; flat in vec4 vF; uniform sampler2D tDepth, tIn; uniform vec2 uPx, uNF; uniform float uTime;
 float lin(vec2 p){ float d=textureLod(tDepth,p,0.).r*2.-1.; return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x)); }
-float glint(vec3 N, vec3 E, float a){ vec3 H=normalize(E+uSun); float h=max(dot(N,H),0.), d=h*h*(a-1.)+1.; return a/(3.1416*d*d)*(.02+.98*pow(1.-max(dot(H,E),0.),5.)); }
+float glint(vec3 N, vec3 E, float a){ vec3 H=normalize(E+uSun); float h=max(dot(N,H),0.), d=h*h*(a-1.)+1.; return a/(3.1416*d*d)*(.02+.98*pow(max(1.-dot(H,E),0.),5.)); }
 void main(){
   vec2 u=gl_FragCoord.xy*uPx; float back=lin(u); if(back<vDeep-.03-.004*vDeep) discard; vec3 E=cameraPosition-vP; float far=length(E); E/=far; float px=far*uPx.y*1.3, sh=max(0.,shadow(vP,uSun)); vec4 F=fall(vP,vec3(0.,1.,0.)); vec3 sky=F.rgb, N=normalize(vN), col; float a=1.;
   #if KIND==0
@@ -40,7 +40,7 @@ void main(){
     float tear=(vnoise(vec2(x*2.3,b*2.2))-.5)*.5; x+=tear*(.35+s*.5); b+=(vnoise(vec2(x*3.7+11.,b*3.1))-.5)*.12; float n1=vnoise(vec2(x*2.6,b*4.2)), n2=mix(.5,vnoise(vec2(x*7.5+3.,b*11.)),f2), n3=mix(.5,vnoise(vec2(x*21.,b*23.)),f3), soft=smoothstep(.02,.9,s*vF.x), D=.5+(n1*.46+n2*.32+n3*.22-.5)*mix(.25,1.,soft);
     float gx=mix(.5,vnoise(vec2(x*7.5+3.35,b*11.)),f2)-n2, gy=mix(.5,vnoise(vec2(x*7.5+3.,b*11.+.4)),f2)-n2; vec3 A=normalize(cross(vec3(0.,1.,0.),N)+1e-4); N=normalize(N-A*gx*(.35+2.2*soft)+vec3(0.,1.,0.)*gy*(.2+1.3*soft));
     float drop=s*vF.x, air=smoothstep(.10,1.15,drop+1.1*(D-.5)+.5*(n1-.5)), rim=1.-abs(vC.y), hole=mix(-.2,.46+.10*body*0.,smoothstep(.25,3.2,drop)); a=smoothstep(hole-.10,hole+.16,D+.18*body)*smoothstep(0.,.10+.10*s,rim+(n2-.5)*.30*smoothstep(0.,.2,s)); a*=mix(.96,.80,body*air); a*=smoothstep(1.03,.97,s+.05*(n2-.5));
-    float nv=max(dot(N,E),0.), fr=.03+.42*pow(1.-nv,5.); vec2 v=clamp(u+N.xy*.03/max(vDeep,1.),uPx,1.-uPx); vec3 R=reflect(-E,N), deep=uSunCol*vec3(.018,.075,.062)*(.25+.75*sh)+sky*vec3(.05,.17,.145); vec3 clear=mix(textureLod(tIn,v,0.).rgb*vec3(.55,.74,.70),deep,.55); clear=mix(clear,mix(sky,skyBase(normalize(vec3(R.x,abs(R.y)+.05,R.z))),clamp(F.a*1.4,0.,1.)),fr*.85)+uSunCol*sh*min(5.,glint(N,E,.02)*.4);
+    float nv=max(dot(N,E),0.), fr=.03+.42*pow(max(1.-nv,0.),5.); vec2 v=clamp(u+N.xy*.03/max(vDeep,1.),uPx,1.-uPx); vec3 R=reflect(-E,N), deep=uSunCol*vec3(.018,.075,.062)*(.25+.75*sh)+sky*vec3(.05,.17,.145); vec3 clear=mix(textureLod(tIn,v,0.).rgb*vec3(.55,.74,.70),deep,.55); clear=mix(clear,mix(sky,skyBase(normalize(vec3(R.x,abs(R.y)+.05,R.z))),clamp(F.a*1.4,0.,1.)),fr*.85)+uSunCol*sh*min(5.,glint(N,E,.02)*.4);
     float wrap=clamp(dot(N,uSun)*.62+.38,0.,1.), thru=pow(max(dot(-E,uSun),0.),3.)*.5, core=mix(.40,1.,smoothstep(.22,.72,D)); vec3 white=vec3(.88,.93,.95)*(uSunCol*sh*(wrap+thru)*.40*mix(.55,1.05,core)+sky*.82*mix(.60,1.,core)); white=mix(white,white*vec3(.74,.92,.92),(1.-core)*.7); col=mix(clear,white,air);
   #elif KIND==1
     float R=vC.x, r=length(vT*vec2(1.,.92/(.55+.5*vF.y/R)))/R, cr=abs(vT.y)-vF.y*.42; vec2 near=vec2(vT.x,vT.y-clamp(vT.y,-vF.y*.42,vF.y*.42)); float d=length(near)+1e-3; vec2 w=near/d; float ph=uTime*.42+vR, f1=fract(ph), f2=fract(ph+.5); 
@@ -50,7 +50,7 @@ void main(){
   #elif KIND==2
     float r=length(vT); if(r>1.) discard; a=(1.-r*r)*.8*vC.y; col=vec3(.86,.93,.95)*(uSunCol*sh*.42+sky*.9);
   #else
-    float r=length(vT); if(r>1.) discard; float n=vnoise(vT*1.7+vC.xy+uTime*.10)*.6+vnoise(vT*4.1+vC.yx-uTime*.16)*.4; a=pow(1.-r*r,1.6)*smoothstep(.22,.80,n+.18*(1.-r))*vC.w*.30; a*=smoothstep(0.,.9,back-vDeep)*smoothstep(.4,2.2,vDeep); float ph=.36+.55*pow(max(dot(-E,uSun),0.),4.); col=vec3(.93,.96,.98)*(uSunCol*sh*ph+sky*.92);
+    float r=length(vT); if(r>1.) discard; float n=vnoise(vT*1.7+vC.xy+uTime*.10)*.6+vnoise(vT*4.1+vC.yx-uTime*.16)*.4; a=pow(max(1.-r*r,0.),1.6)*smoothstep(.22,.80,n+.18*(1.-r))*vC.w*.30; a*=smoothstep(0.,.9,back-vDeep)*smoothstep(.4,2.2,vDeep); float ph=.36+.55*pow(max(dot(-E,uSun),0.),4.); col=vec3(.93,.96,.98)*(uSunCol*sh*ph+sky*.92);
   #endif
   if(a<.004) discard; oC=vec4(haze(max(col,0.),cameraPosition,vP,1.)*a,a); }`;
 export class Cascades {
