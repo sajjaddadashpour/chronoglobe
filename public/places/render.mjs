@@ -23,6 +23,8 @@ const SKY = `
 uniform vec3 uSun, uSunCol, uZenith, uHorizon, uHalo; uniform float uAir;
 vec3 skyBase(vec3 d){ float u=pow(clamp(d.y,0.,1.),.55), s=max(dot(d,uSun),0.); vec3 c=mix(uHorizon,uZenith,u); c+=uHalo*pow(s,6.)*(1.-.5*u); return c; }
 vec3 haze(vec3 c, vec3 ro, vec3 p, float open){ vec3 v=p-ro; float L=length(v); vec3 d=v/max(L,1e-3); float a=.000052*uAir, b=.00011*uAir, k=.0022, h0=ro.y+12., dh=v.y; float f=abs(dh*k)>1e-3?(1.-exp(-dh*k))/(dh*k):1.; float t=1.-exp(-L*(a+b*exp(-max(h0,0.)*k)*f)); vec3 s=skyBase(normalize(vec3(d.x,max(d.y,.015),d.z))); return mix(c, s*vec3(.86,.9,.97), clamp(t,0.,1.)*open); }`;
+// A point whose colour is no number at all (0/0, the root of less than nothing) must never leave a pass: blended into the picture that is kept, it stays black for good. The bits are read, because a phone's compiler may leave out isnan().
+const SANE = 'vec3 sane(vec3 c, vec3 d){ uvec3 b=floatBitsToUint(c)&0x7f800000u; return any(equal(b,uvec3(0x7f800000u)))?d:clamp(c,0.,60000.); }';
 const NOISE = `
 float hash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float vnoise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
@@ -116,6 +118,7 @@ void main(){
 
 const FRAG = `
 precision highp float; precision highp sampler2DArray; precision highp sampler3D; precision highp sampler2DShadow;
+${SANE}
 in vec3 vP, vN, vL; in vec2 vT; in vec4 vC; flat in float vR; flat in vec2 vTurn; out vec4 oC;
 uniform sampler2DArray tColour, tForm; uniform sampler2D tPic, tPicForm, tPeople, tPeopleForm; uniform sampler3D tLight, tLean; uniform sampler2DShadow tFar, tNear;
 uniform mat4 uFar, uNear; uniform vec4 uTexel; uniform vec3 uBox0, uBox1, uGrid, uOpen; uniform float uScale, uSeed, uAge, uHalf; uniform vec4 uWorn; uniform vec3 uLand; uniform float uTurf; uniform vec4 uForest;
@@ -654,7 +657,7 @@ void main(){
   #ifdef RELIEF
     col=mist(col,cameraPosition,vP,mix(1.,.45+.55*hl.z,smoothstep(0.,60.,beyond(vP))));
   #endif
-  oC=vec4(haze(col,cameraPosition,vP,clamp(F.a*2.2-.1,0.,1.)),1.);
+  oC=vec4(sane(haze(sane(col,c*.4),cameraPosition,vP,clamp(F.a*2.2-.1,0.,1.)),vec3(.02)),1.);
   #ifdef SEETHROUGH
     oC.a=.5; // no ink lines on dotted parts
   #endif
@@ -688,10 +691,11 @@ vec3 at(vec2 p){ float z=lin(p); return vec3((p*2.-1.)*uTan*z,-z); }
 vec3 beams(vec3 p){ float L=min(length(p),34.); vec3 a=uCam[3].xyz, d=normalize((uCam*vec4(p,0.)).xyz); float s=0., j=fract(52.9829189*fract(dot(gl_FragCoord.xy+uSeed*3.17,vec2(.06711056,.00583715))));
   for(int i=0;i<BEAMS;i++){ vec3 w=a+d*L*(float(i)+j)/float(BEAMS), q=(w-uBox0)/uBox1; if(any(lessThan(q,vec3(0.)))||any(greaterThan(q,vec3(1.)))) continue; float open=textureLod(tLight,((q*(uGrid-1.)+.5)/uGrid).xzy,0.).a; if(open>.6) continue; vec4 k=uFar*vec4(w,1.); s+=textureLod(tFar,k.xyz*.5+.5,0.)*(1.-smoothstep(.12,.6,open)); }
   return uSunCol*s/float(BEAMS)*L*.0016*(1.+4.*pow(max(dot(d,uSun),0.),5.)); }
-void main(){ vec3 c=texture(tIn,u).rgb; vec3 p=at(u), dust=beams(p); if(-p.z>140.){ oC=vec4(c+dust,1.); return; }
+${SANE}
+void main(){ vec3 c=sane(texture(tIn,u).rgb,vec3(.02)); vec3 p=at(u), dust=sane(beams(p),vec3(0.)); if(-p.z>140.){ oC=vec4(c+dust,1.); return; }
   vec3 a=at(u+vec2(uPx.x,0.))-p, a2=p-at(u-vec2(uPx.x,0.)), b=at(u+vec2(0.,uPx.y))-p, b2=p-at(u-vec2(0.,uPx.y)); vec3 n=normalize(cross(abs(a.z)<abs(a2.z)?a:a2,abs(b.z)<abs(b2.z)?b:b2)); float r=.75, s=min(r/(-p.z*uTan.y)*.5,.12), o=0., t0=fract(52.9829189*fract(dot(gl_FragCoord.xy+uSeed*5.588,vec2(.06711056,.00583715))))*6.283;
   for(int i=0;i<TAPS;i++){ float k=(float(i)+.5)/float(TAPS), t=t0+float(i)*2.39996; vec3 v=at(u+vec2(cos(t)*uTan.y/uTan.x,sin(t))*s*k)-p; float d=length(v); o+=max(dot(v,n)/max(d,1e-4)-.09,0.)*smoothstep(r*1.6,r*.3,d); }
-  o=1.-clamp(o/float(TAPS)*2.1,0.,.85); float l=dot(c,vec3(.3,.5,.2)); oC=vec4(c*mix(o,1.,smoothstep(.7,2.4,l)*.7)+dust,1.); }`;
+  o=1.-clamp(o/float(TAPS)*2.1,0.,.85); float l=dot(c,vec3(.3,.5,.2)); oC=vec4(c*mix(o,1.,smoothstep(.7,2.4,l)*.7)+dust,1.); oC.rgb=sane(oC.rgb,c); }`;
 // Flames: upright pictures that turn to the visitor, drawn over the finished view so that they can move while all else rests.
 const FIREV = 'uniform vec3 uEye; out vec2 q; flat out float r; out float z; void main(){ vec3 b=instanceMatrix[3].xyz; float k=length(instanceMatrix[0].xyz); vec3 t=uEye-b; t=normalize(vec3(t.z,0.,-t.x)); q=vec2(position.x*2.,position.y); r=fract(b.x*.37+b.z*.71); vec4 p=viewMatrix*vec4(b+vec3(0.,1.0+(1.-k)*.42+position.y*1.05*k,0.)+t*position.x*.95*k,1.); z=-p.z; gl_Position=projectionMatrix*p; }';
 // Smoke over fires and out of roofs: `smoke` in the walking map, a list of [x, y, z, height, how thick]. One upright card each; the wind bends it.
@@ -732,20 +736,21 @@ const BIRDV = 'uniform float uTime; in vec4 seat; out float shade; out float z; 
 const BIRDF = 'precision highp float; in float shade; in float z; out vec4 oC; uniform sampler2D tDepth; uniform vec2 uPx, uNF; uniform float uExp; uniform vec4 uMood; ' + FINISH.slice(FINISH.indexOf('vec3 agx('), FINISH.indexOf('void main()')) + ' void main(){ float d=texture(tDepth,gl_FragCoord.xy*uPx).r*2.-1.; if(2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x))<z) discard; float a=1.-smoothstep(60.,170.,z); oC=vec4(agx(vec3(.40,.42,.47)*shade*uExp)*a,a); }';
 const DOWN = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform vec2 uPx; void main(){ vec3 c=vec3(0.); for(int x=0;x<4;x++) for(int y=0;y<4;y++) c+=clamp(texture(tIn,u+(vec2(x,y)-1.5)*uPx).rgb,vec3(0.),vec3(14.)); oC=vec4(c/16.,1.); }';
 const UP = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn, tLow; uniform vec2 uPx; void main(){ vec3 c=vec3(0.); for(int x=-1;x<2;x++) for(int y=-1;y<2;y++) c+=texture(tLow,u+vec2(x,y)*uPx).rgb*float((2-abs(x))*(2-abs(y)))/16.; oC=vec4(mix(texture(tIn,u).rgb,c,.62),1.); }';
-const COPY = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform float uAlpha; void main(){ oC=vec4(texture(tIn,u).rgb,uAlpha); }';
+const COPY = 'precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn; uniform float uAlpha; ' + SANE + ' void main(){ vec3 c=texture(tIn,u).rgb, n=vec3(-1.); if(sane(c,n).x<0.){ vec2 p=1./vec2(textureSize(tIn,0)); c=vec3(0.); float k=0.; for(int y=-2;y<3;y++) for(int x=-2;x<3;x++){ vec3 q=sane(texture(tIn,u+vec2(x,y)*p).rgb,n); if(q.x>=0.){ c+=q; k+=1.; } } c/=max(k,1.); } oC=vec4(sane(c,vec3(0.)),uAlpha); }';
 
 // While the view glides (the flight at the start), one picture alone sparkles: leaves, thatch and joints are finer than its points. So each picture is laid over the last ones,
 // moved to where the same spot stands now (its depth tells). Old light that no longer fits what is around a point is pulled back, or it would leave trails. uMelt: let it, for a while, so that a change of shadows melts in.
 const GLIDE = `
 precision highp float; in vec2 u; out vec4 oC; uniform sampler2D tIn, tOld, tDepth; uniform vec2 uPx; uniform mat4 uWas, uIs; uniform float uExp, uAlpha, uMelt;
-vec3 soft(vec3 c){ c*=uExp; return c/(1.+dot(c,vec3(.25,.5,.25))); } vec3 hard(vec3 c){ return c/max(1.-dot(c,vec3(.25,.5,.25)),1e-3)/uExp; }
+${SANE}
+vec3 soft(vec3 c){ c=sane(c,vec3(0.))*uExp; return c/(1.+dot(c,vec3(.25,.5,.25))); } vec3 hard(vec3 c){ return c/max(1.-dot(c,vec3(.25,.5,.25)),1e-3)/uExp; }
 vec3 old(vec2 p){ vec2 s=p/uPx, c=floor(s-.5)+.5, f=s-c, w0=f*(-.5+f*(1.-.5*f)), w1=1.+f*f*(-2.5+1.5*f), w2=f*(.5+f*(2.-1.5*f)), w3=f*f*(-.5+.5*f), w=w1+w2, a=(c-1.)*uPx, b=(c+w2/w)*uPx, d=(c+2.)*uPx; // five looks that keep it sharp
   vec4 q=vec4(soft(texture(tOld,vec2(b.x,a.y)).rgb),1.)*w.x*w0.y+vec4(soft(texture(tOld,vec2(a.x,b.y)).rgb),1.)*w0.x*w.y+vec4(soft(texture(tOld,b).rgb),1.)*w.x*w.y+vec4(soft(texture(tOld,vec2(d.x,b.y)).rgb),1.)*w3.x*w.y+vec4(soft(texture(tOld,vec2(b.x,d.y)).rgb),1.)*w.x*w3.y; return max(q.rgb/q.a,0.); }
 void main(){ vec3 c=vec3(0.), m=vec3(0.), v=vec3(0.); float z=1.; vec2 o=vec2(0.);
   for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ vec2 k=vec2(float(i),float(j))*uPx; vec3 q=soft(texture(tIn,u+k).rgb); if(i==0&&j==0) c=q; m+=q; v+=q*q; float d=texture(tDepth,u+k).r; if(d<z){ z=d; o=k; } }
   m/=9.; v=sqrt(max(v/9.-m*m,0.)); vec4 q=vec4((u+o)*2.-1.,z*2.-1.,1.), a=uWas*q, b=uIs*q; vec2 p=u+(a.xy/a.w-b.xy/b.w)*.5;
   if(uAlpha>=1.||a.w<=0.||p.x<0.||p.y<0.||p.x>1.||p.y>1.){ oC=vec4(hard(c),1.); return; }
-  vec3 h=old(p), e=v*(1.25+8.*uMelt)+.002+.5*uMelt; vec3 g=(h-m)/e; float far=max(max(abs(g.x),abs(g.y)),abs(g.z)); if(far>1.) h=m+(h-m)/far; oC=vec4(hard(mix(h,c,uAlpha)),1.); }`;
+  vec3 h=sane(old(p),c), e=v*(1.25+8.*uMelt)+.002+.5*uMelt; vec3 g=(h-m)/e; float far=max(max(abs(g.x),abs(g.y)),abs(g.z)); if(far>1.) h=m+(h-m)/far; oC=vec4(sane(hard(mix(h,c,uAlpha)),vec3(0.)),1.); }`;
 
 const FULL = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 export class View {
@@ -969,8 +974,8 @@ export class View {
       if (!this.trail) { this.trail = [this.hold(w, h), this.hold(w, h)]; this.was = null; } const [a, b] = this.trail, v = this.glider.uniforms, back = new THREE.Matrix4().multiplyMatrices(c.matrixWorld, c.projectionMatrixInverse), melt = this.melt || 0;
       v.uIs.value.multiplyMatrices(is, back); v.uWas.value.multiplyMatrices(was || is, back); const ease = glide || !moving ? .1 : Math.min(1, .1 + .9 * (1 - this.gliding / 45)); // walking off right after the landing: back to plain pictures little by little
       run(this.glider, { tIn: img, tOld: a.texture, tDepth: this.main.depthTexture, uPx: [1 / w, 1 / h], uExp: this.expo || 1, uAlpha: this.was ? ease * (1 - .5 * melt) : 1, uMelt: melt }, b); this.trail = [b, a]; this.was = is; this.melt = melt < .05 ? 0 : melt * .93; img = b.texture;
-      if (!glide && --this.gliding <= 0) { run(this.copy, { tIn: img, uAlpha: 1 }, this.sum); img = this.sum.texture; this.still = 8; a.dispose(); b.dispose(); this.trail = null; } // the standing picture goes on from here
-    } else { run(this.copy, { tIn: img, uAlpha: 1 / (i + 1) }, this.sum); img = this.sum.texture; this.still++; }
+      if (!glide && --this.gliding <= 0) { this.copy.blending = THREE.NoBlending; run(this.copy, { tIn: img, uAlpha: 1 }, this.sum); img = this.sum.texture; this.still = 8; a.dispose(); b.dispose(); this.trail = null; } // the standing picture goes on from here
+    } else { this.copy.blending = i ? THREE.CustomBlending : THREE.NoBlending; run(this.copy, { tIn: img, uAlpha: 1 / (i + 1) }, this.sum); img = this.sum.texture; this.still++; }
     if (i === 0) this.meter(x, y, z, yaw); this.adjust(dt);
     if (i === 0 || i === 7 || i === N - 1) { let from = img; for (const b of this.blur) { run(this.down, { tIn: from, uPx: [.5 / b.width, .5 / b.height] }, b); from = b.texture; } for (let k = this.blur.length - 2; k >= 0; k--) { const b = this.blur[k]; run(this.up, { tIn: b.texture, tLow: this.blur[k + 1].texture === this.spare?.[k + 1]?.texture ? null : (k === this.blur.length - 2 ? this.blur[k + 1] : this.spare[k + 1]).texture, uPx: [1 / this.blur[k + 1].width, 1 / this.blur[k + 1].height] }, this.spare[k]); } }
     c.clearViewOffset(); { const a = this.folk(c, time), b = this.fire(c, time); this.burning = a || b; } this.burnt = time;
