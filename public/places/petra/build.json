@@ -1,14 +1,15 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/petra/place.json": "cad9c2163fc351c6e10c62c30af8cac633256e562f6feb816622b3c93b9c753b",
+  "public/places/petra/place.json": "44cae2816792ed965966c8480c5be538c197e4cfc9b2d3638cb1bfdfc8667d39",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/petra/model.mjs": "11e978d28d03e25d579a4f0696a10b61dcfa7d416ae14ecd3bd77b831eb787b9",
+  "tools/places/petra/model.mjs": "66b6eeeacdd1aebc1ddd996ee198b7e9fcc604f0ae8329ea100bdfe32460a06f",
   "tools/places/petra/terrain.json": "c285f8d816efe3295ec60a01484b8e98d15925976ad56e6878465b1070dfe5d2",
   "public/places/petra/reliefs.json": "30da260e1d90e26f523d315d5096bd4eba327f4b45c9853d8129b4eaa6c9c72d",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/petra/city.mjs": "496875e1afb552e692f7dea9b14175ca433357c0535a5d95e32555a74ef3ba7c",
+  "tools/places/petra/city.mjs": "b7a8671e181bb9d3231e6ab44610272d9b675b02ad7e27b71e4db08eb1a0d733",
   "tools/places/petra/houses.mjs": "38da4b2e51ae0e0ced4dd6c7ee1522a3a0fb0d4b9e59ef4c78ef8956653466ae",
   "tools/places/petra/land.mjs": "b74d945468d59ec918bff1aa23281f3c4b2335293cd146171304e60b9099d34a",
   "tools/places/petra/life.mjs": "08f62e178124246e6a5933675a7f01554b4eee2c48b5bf1ba6a1d988340337d7",
@@ -16,7 +17,7 @@
   "tools/places/petra/map.mjs": "23a635f63fd832510bb4ff329d6e0d2fb4d0e9369946cc8d1de572c76630fc82",
   "tools/places/petra/market.mjs": "a0a82174262dca00d1b43f6ccb314a750bb442327b8d628bdf74ef0308599fe7",
   "tools/places/petra/shapes.mjs": "efa97f034e3bd573cad5b2c0a6b78e59958b6f2fbe64b40f77903a7ff2dde059",
-  "tools/places/petra/siq.mjs": "5129994b8e7dc3ec7d90e987a3ce4f71c2dbf5e1dc821df45860e72dd478593e",
+  "tools/places/petra/siq.mjs": "2464a5bd5999994f57c28a247f62d25ce436d4227ab46ce89c142324a05077f7",
   "tools/places/petra/theatre.mjs": "eefb3700c8e477baa5780d5c2a67d0c33a85a724b0732d3a844b045c36542132",
   "tools/places/petra/treasury.mjs": "ed6b80e30e2b8bd656987bcc696b8b33cc02b4f4bcb3cb033cdb6803d4dae64f"
  },
@@ -29,11 +30,12 @@
     "people"
    ],
    "triangles": 640132,
-   "bytes": 2014340,
-   "shape": "66621eaab867fb6fe7089b6785bb4910d642763fb51765a3fecf73c5eb34dfab",
+   "bytes": 2014680,
+   "shape": "bab52ad9c1f499af23d0bb2be993569cbc46c56e24a9af16392fbaefd0bca564",
    "files": {
-    "model-before.glb": "b8bf33104fe9341e2ac1f56a5a0b7b1ba9b0c01fd7ffb9ff81b402db3b8bd194",
-    "walk-before.json": "e5488e443ce6364b46e9505d80623074bf5777cee1cf4ec88a8b1a2077293276"
+    "model-before.glb": "a3c3fc66ef50429bd1b05a87d3ee5ba88c5cceb3a35fea4357e338e731fc0f6c",
+    "walk-before.json": "e5488e443ce6364b46e9505d80623074bf5777cee1cf4ec88a8b1a2077293276",
+    "nature-before.bin.gz": "4499ce2ca009af541b11d07c4ee73d639113725c8da470d38fced1a9c9abc8d9"
    }
   },
   "complete": {
@@ -70,12 +72,13 @@
     "trees",
     "winged-lions"
    ],
-   "triangles": 16382313,
-   "bytes": 9285880,
-   "shape": "9fdd5f1bd7711e6099f57731a50309ca6378c463901d73100982f62b16695b3d",
+   "triangles": 17338815,
+   "bytes": 9572044,
+   "shape": "b1f584c148e2f341862c0f53e6c6c812356aae2d7eecbe32479efbdaf7e187b4",
    "files": {
-    "model-complete.glb": "be9d9140cea3ae49e3e387e57bd06a173547c3c117216de9292754a75325173d",
-    "walk-complete.json": "5768334b8ed30c864c627d7a25548d36390d27cb5a6cfe25beb5f4e574d13acf"
+    "model-complete.glb": "2695ef5d4c2d58fb6806ef773d82d7bcf6b675f86c0031ad04dd4a3cfaa0ea66",
+    "walk-complete.json": "e1d647f4de1a923ec94c6791b6bf12e46aea1b56218e91b95d14c2e909a4a7f4",
+    "nature-complete.bin.gz": "4499ce2ca009af541b11d07c4ee73d639113725c8da470d38fced1a9c9abc8d9"
    }
   },
   "after": {
@@ -104,12 +107,13 @@
     "trees",
     "winged-lions"
    ],
-   "triangles": 1534668,
-   "bytes": 5265532,
-   "shape": "bf62e4bf7f428125252aae26756cdd3df380fe78c57c792d7a6735734ac91cca",
+   "triangles": 2490804,
+   "bytes": 5558288,
+   "shape": "708a69c8c001aaae44f218556e68f29cb3f864d6022be5f292315572eedc1794",
    "files": {
-    "model-after.glb": "824c83cf0306dce490e34f7d1f46bb3bc0c956a4900dabc60db57dcd57bf4468",
-    "walk-after.json": "b7b0f77a4b1be632a1c41ded7559d3b3d8f1ee81d120fb04437ce8bf534bcfc9"
+    "model-after.glb": "e4a442813508b27bb13a8305d03af72da688d063c5c9c9fa97afe9754013b717",
+    "walk-after.json": "73c813493a6cdcc3c2f238fdca505299e96d4e3d291689e9edd8330bc5465246",
+    "nature-after.bin.gz": "4499ce2ca009af541b11d07c4ee73d639113725c8da470d38fced1a9c9abc8d9"
    }
   }
  }

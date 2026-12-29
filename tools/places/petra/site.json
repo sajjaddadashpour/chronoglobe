@@ -49,6 +49,7 @@
    "follow": true
   },
   "air": 1,
+  "nature": {"only": "water", "calm": 0.35, "peat": [0.45, 0.2, 0.19], "peatdeep": [0.018, 0.052, 0.05], "pool": [2.6, 0.045, 0, 0], "brook": [0, 0.07, 0.6, 2.2]},
   "flame": 0.24,
   "exposure": 0.56,
   "adapt": 1.1,

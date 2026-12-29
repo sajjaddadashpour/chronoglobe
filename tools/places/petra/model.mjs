@@ -4,6 +4,7 @@ import { materials as plants } from '../plants.mjs';
 import { city, pads } from './city.mjs';
 import { cliff, country, face, ground, level, lines } from './land.mjs';
 import { canyon, cuts, tombs } from './siq.mjs';
+import { chart } from '../nature.mjs';
 import { theatre, theatrePad } from './theatre.mjs';
 import { life, tents } from './life.mjs';
 import { hole, treasury, world } from './treasury.mjs';
@@ -22,7 +23,7 @@ export const materials = {
   stucco: { colour: 'f2e4c8', surface: 'plaster', bands: [0, 0, 0.5], rough: .86 },
   lime: { colour: 'd9cdb8', surface: 'plaster', bands: [0, 0, 0.5], rough: .95 },
   terracotta: { colour: 'b5623c', surface: 'plaster', rough: .85, bump: .4 },
-  water: { colour: '5f8a80', surface: 'polished', rough: .06 },
+  water: { colour: '5f8a80', surface: 'polished', rough: .06 }, pool: { colour: '5f8a80', surface: 'polished', rough: .06 }, jet: { colour: 'f4faf8', surface: 'plaster', bands: [0, 0, 0.5], rough: .1, bump: .05 },
   whitestone: { colour: 'e8e0d2', surface: 'limestone', bands: [0, 0, 0.4], tile: 2.2, rough: .8, bump: .7 },
   redstucco: { colour: '9c4a38', surface: 'plaster', bands: [0, 0, 0.5], rough: .78 }, yellowstucco: { colour: 'cf9f5a', surface: 'plaster', bands: [0, 0, 0.5], rough: .8 }, bluestucco: { colour: '5b7f9c', surface: 'plaster', bands: [0, 0, 0.5], rough: .8 },
   mudplaster: { colour: 'c9ab88', surface: 'plaster', bands: [0, 0, 0.5], rough: .96, bump: .9 }, limeroof: { colour: 'd6c8b0', surface: 'plaster', bands: [0, 0, 0.5], rough: .96, bump: 1.5 }, tiles: { colour: 'b9694a', surface: 'plaster', rough: .9 },
@@ -48,6 +49,7 @@ export function build(S) {
   const cut = cuts(none);
   cliff(S, 'cliffs', lines.south, 1, { tight, cuts: none ? [] : [...GAP, ...cut.south], hole: none ? null : hole, step: 1.3 });
   cliff(S, 'cliffs', lines.north, -1, { tight, cuts: cut.north, step: 1.3 });
+  S.nature = chart([-20, -20, 20, 20], 10, () => [0, .1, .3, 0]); // only the water is alive here (site.json: only); the map of the ground is a stub
   if (none) return tents(S);
   treasury(S, ruin); canyon(S, ruin); tombs(S); theatre(S, ruin); city(S, ruin); if (!ruin) life(S);
 }
@@ -55,4 +57,4 @@ const run = (p, a, b) => { let s = 0, A = 0, B = 0; for (let i = 1; i < p.length
 const [g0, g1] = run(lines.south, [1.9, -16.7], [-9.1, 6.7]), GAP = [{ from: g0 - 2.5, to: g1 + 2.5, z: 44, o: 0 }];
 // How finely light is stored for each part, in metres a point; 0 for the grid alone (fine.py). Copies share one shape and take the grid.
 const FINE = { treasury: .11, 'treasury-recess': .3, 'god-blocks': .05, 'street-of-facades': .3, 'east-cliff-tombs': .4, theatre: .2, 'great-temple': .2, 'temple-court': .25, elephants: .2, pavilion: .12, pool: .3, 'qasr-al-bint': .2, 'winged-lions': .25 };
-export const fine = () => (el, mat, copies) => copies || mat === 'water' || mat === 'flame' ? 0 : FINE[el] || 0;
+export const fine = () => (el, mat, copies) => copies || mat === 'water' || mat === 'pool' || mat === 'jet' || mat === 'flame' ? 0 : FINE[el] || 0;

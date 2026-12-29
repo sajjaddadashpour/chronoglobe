@@ -381,10 +381,11 @@
    "name": "Clay water pipe, north side",
    "evidence": "excavated",
    "label": "confirmed",
-   "what": "Clay pipes about 35 cm long, joined in lime mortar in a groove of the right-hand wall.",
+   "what": "Clay pipes about 35 cm long, joined in lime mortar in a groove of the right-hand wall. Open basins broke the line, so that people and animals could drink.",
    "assumed": [
     "The height of the groove along the way.",
-    "That the line was in use in 30 CE."
+    "That the line was in use in 30 CE.",
+    "The shape and the place of the basin we show, and that water fell into it from a spout."
    ],
    "sources": [
     {
@@ -903,9 +904,10 @@
    "name": "Houses on the slopes",
    "evidence": "reconstructed",
    "label": "unchecked",
-   "what": "Stone houses with flat roofs step up both sides of the valley. Some were rich inside, with painted walls.",
+   "what": "Stone houses with flat roofs and small courtyards step up both sides of the valley. Some were rich inside, with painted walls.",
    "assumed": [
-    "Every single house: place, size and height.",
+    "Every single house: place, size, height and plan.",
+    "The stairs, ovens and reed shades.",
     "How dense the city was."
    ],
    "sources": [
@@ -958,7 +960,7 @@
    "what": "The stream bed that runs beside the street. A dam and a tunnel kept its floods out of the Siq.",
    "assumed": [
     "How much water ran in it.",
-    "Its walls."
+    "Its banks of pebbles."
    ],
    "sources": [
     {
@@ -2022,6 +2024,12 @@
    ]
   }
  ],
+ "calls": [
+  0.4,
+  4,
+  30
+ ],
+ "flow": 2,
  "music": [
   {
    "file": "music.mp3",
@@ -2218,13 +2226,13 @@
    {
     "title": "Water in the walls",
     "at": [
-     212,
-     87.8
+     209,
+     83.9
     ],
     "look": [
-     196,
-     86.5,
-     10.3
+     199,
+     83.6,
+     11.3
     ],
     "via": [],
     "elements": [
@@ -2233,24 +2241,25 @@
      "paving",
      "cliffs"
     ],
-    "text": "Look down on your left. This channel carries water into a city in the desert. On your right, a second line runs in closed clay pipes. But water is also the danger here. Floods used to break through this gap. So the Nabataeans closed the side valleys with dams, and led the stream around the mountain. People who once hid their water under the sand now bring it to a whole city.",
-    "know": "Channel, pipes and dams are found. The dams were built between 50 and 25 BCE.",
+    "text": "Look down on your left. This channel carries water into a city in the desert. On your right, a second line runs in closed clay pipes. Here it fills a basin, where people and animals drink. But water is also the danger here. Floods used to break through this gap. So the Nabataeans closed the side valleys with dams, and led the stream around the mountain. People who once hid their water under the sand now bring it to a whole city.",
+    "know": "Channel, pipes, dams and four open basins are found. The dams were built between 50 and 25 BCE. The shape and the place of this basin are ours.",
     "shows": [
      {
       "on": "Look down on your left",
       "look": [
-       203,
-       85,
-       9.2
+       206.4,
+       81.7,
+       11.6
       ]
      },
      {
       "on": "On your right, a second line",
       "look": [
-       200,
-       92,
-       11.5
-      ]
+       206.4,
+       96.6,
+       12.1
+      ],
+      "lens": 2
      },
      {
       "on": "But water is also",

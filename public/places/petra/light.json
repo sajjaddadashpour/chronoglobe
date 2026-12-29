@@ -38,6 +38,32 @@
    "follow": true
   },
   "air": 1,
+  "nature": {
+   "only": "water",
+   "calm": 0.35,
+   "peat": [
+    0.45,
+    0.2,
+    0.19
+   ],
+   "peatdeep": [
+    0.018,
+    0.052,
+    0.05
+   ],
+   "pool": [
+    2.6,
+    0.045,
+    0,
+    0
+   ],
+   "brook": [
+    0,
+    0.07,
+    0.6,
+    2.2
+   ]
+  },
   "flame": 0.24,
   "exposure": 0.56,
   "adapt": 1.1,
@@ -108,12 +134,12 @@
   }
  },
  "made_from": {
-  "before": "80a4499886e6685cc76269c7527949c014ae6a84127404a27c99b16f091df51e",
-  "complete": "1772504cdcaa5d1a5c726d27c10cb99d49af4d20ed4c84ee44caec0cb100d502",
-  "after": "03a216b65b994016087c7506fcb9881713546acba0f8d1fd4565ce7f7ef60a5a"
+  "before": "bab52ad9c1f499af23d0bb2be993569cbc46c56e24a9af16392fbaefd0bca564",
+  "complete": "b1f584c148e2f341862c0f53e6c6c812356aae2d7eecbe32479efbdaf7e187b4",
+  "after": "708a69c8c001aaae44f218556e68f29cb3f864d6022be5f292315572eedc1794"
  },
  "fine": {
-  "complete": "1772504cdcaa5d1a5c726d27c10cb99d49af4d20ed4c84ee44caec0cb100d502",
-  "after": "03a216b65b994016087c7506fcb9881713546acba0f8d1fd4565ce7f7ef60a5a"
+  "complete": "b1f584c148e2f341862c0f53e6c6c812356aae2d7eecbe32479efbdaf7e187b4",
+  "after": "708a69c8c001aaae44f218556e68f29cb3f864d6022be5f292315572eedc1794"
  }
 }
