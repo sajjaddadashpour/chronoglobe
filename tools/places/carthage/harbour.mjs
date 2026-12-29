@@ -41,7 +41,7 @@ function ringShed(light) {
   return M;
 }
 const MID = R0 + 16, shifted = M => Object.fromEntries(Object.entries(M).map(([k, g]) => [k, g.i.length ? new Geo().add(g, { x: -MID }) : new Geo().tri([0, 0, 1], [.01, 0, 1], [0, .01, 1])])); // a shed's own zero lies in its middle, so that far ones are drawn simply
-const RINGMAT = { stone: 'sandstone', stucco: 'stucco', red: 'redstucco', roof: 'limeroof', timber: 'timber', fill: 'rampfill', wall: 'limewash', dark: 'shade' };
+const RINGMAT = { stone: 'sandstone', stucco: 'stucco', red: 'redstucco', roof: 'clayroof', timber: 'timber', fill: 'rampfill', wall: 'limewash', dark: 'shade' };
 const memo = new Map(), once = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); };
 const block = () => { const g = new Geo(); slabAt(g, .1, 0, 2.5, 1.7, -3.7, -.75, 0, .06); slabAt(g, .1, 0, 2.05, 1.36, -.78, -.06, 0, .05); slabAt(g, .12, 0, 1.75, 1.14, -.08, .42, 0, .05); return g; }; // every row of piers ends in a foot of squared blocks that stands on the bed of the harbour
 const blockWeed = () => { const g = new Geo(); g.box(-.94, 1.14, -.695, .695, -.74, -.055); return g; };
@@ -99,7 +99,7 @@ function island(S, war) {
   for (const side of [-1, 1]) for (let i = 0; i < 15; i++) {
     const y0 = bay(i), y1 = bay(i + 1), X = mouthX(i), P = (s, y, z) => [side * (X - s), y, z], L = X - IN, q = (g, a, b, c, d) => side > 0 ? g.quad(a, b, c, d) : g.quad(d, c, b, a);
     M('rampfill').sheet(1, 24, (u, v) => { const s = mix(-10, L, v); return P(s, mix(y0, y1, side > 0 ? u : 1 - u), Math.min(COURT, isleRamp(s))); }); { const g = M('timber'); for (let k = 0; k < 40; k++) { const s = -4 + k * .74; if (s > L - 2) break; slabAt(g, side * (X - s), y0 + 3, .15, 2.1 + .3 * noise(k, i, 2), isleRamp(s) - .06, isleRamp(s) + .045, .02 * noise(k, i, 1), .015); } }
-    const plate = (g, s0, s1, z0, z1) => { const a = side * (X - s0), b = side * (X - s1); g.box(Math.min(a, b), Math.max(a, b), y0, y1, z0, z1); }; plate(M('limeroof'), .5, L, TOP + .24, TOP + .50); // front beam and cornice
+    const plate = (g, s0, s1, z0, z1) => { const a = side * (X - s0), b = side * (X - s1); g.box(Math.min(a, b), Math.max(a, b), y0, y1, z0, z1); }; plate(M('clayroof'), .5, L, TOP + .24, TOP + .50); // front beam and cornice
     const p0 = [side * (X - .15), side > 0 ? y0 : y1], p1 = [side * (X - .15), side > 0 ? y1 : y0]; sweep(M('stucco'), [p0, p1], TOP - .35, architrave(.62)); sweep(M('stucco'), [p0, p1], TOP + .27, gorge(.62)); plate(M('stucco'), .15, .95, TOP - .35, TOP + .89); sweep(M('redstucco'), [p0, p1], TOP - .28, [[.032, 0], [.034, .001], [.034, .12], [.032, .121]]);
     for (let k = 0; k < 7; k++) M('timber').add(pole([P(.2, y0 + 6 * (k + .5) / 7, TOP + .19), P(L, y0 + 6 * (k + .5) / 7, TOP + .19)], .06, 5));
     rows.push([side, i, y0, X]); if (i === 14) rows.push([side, 15, y1, X]); else if (Math.abs(mouthX(i + 1) - X) > .4) { const Y = y1, a = side * Math.min(X, mouthX(i + 1)), b = side * Math.max(X, mouthX(i + 1)); M('stucco').box(Math.min(a, b), Math.max(a, b), Y - .28, Y + .28, TOP - .35, TOP + .89); }

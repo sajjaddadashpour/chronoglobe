@@ -250,7 +250,8 @@ function frame(t) {
   if (busy && gap < 250 && (trial || !fly) && ++calm > (trial ? 24 : 90)) { slow = slow * .95 + gap * .05; if (slow > 42 && ratio > .56 * top()) { ratio *= .84; slow = 24; calm = 0; size(); if (trial) fly.tries = 60; } } draw(busy, dt); hear(); guideOn(gap / 1000);
 }
 const top = () => Math.min(devicePixelRatio || 1, 2);
-function size() { wide = innerWidth; tall = innerHeight; view.size(wide, tall, ratio); dirty = true; }
+const shelf = () => document.documentElement.style.setProperty('--years', $('years').offsetHeight + 'px'); new ResizeObserver(shelf).observe($('years')); // how high the row of dates stands, so that no card covers it
+function size() { shelf(); wide = innerWidth; tall = innerHeight; view.size(wide, tall, ratio); dirty = true; }
 // A phone reports a new size each time its address bar slides: wait until it has settled, and do nothing if nothing changed.
 addEventListener('resize', () => { clearTimeout(later); later = setTimeout(() => { if (innerWidth !== wide || innerHeight !== tall) size(); }, innerWidth === wide ? 350 : 60); });
 let lost = false; canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; }); canvas.addEventListener('webglcontextrestored', () => { lost = false; ratio = Math.max(.5 * top(), ratio * .7); if (phase) size(); }); // short of memory: come back with a smaller picture
