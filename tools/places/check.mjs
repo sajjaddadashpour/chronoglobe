@@ -9,11 +9,9 @@ for (const phase of place.phases) {
   const w = new Walk(walls(phase.id)), stops = place.path[phase.id] || [];
   let p = w.start(...phase.start.at); const say = m => { bad++; console.error(`${phase.id}: ${m}`); };
   if (p.z === null || w.blocked(p.x, p.y, p.z)) say('the start is inside a wall');
-  for (const s of stops) for (const [x, y] of [...s.via, s.at]) {
-    for (let n = 0; Math.hypot(x - p.x, y - p.y) > .06; n++) {
-      const d = Math.hypot(x - p.x, y - p.y), k = Math.min(.12, d) / d, q = w.move(p, (x - p.x) * k, (y - p.y) * k);
-      if (n > 9000 || (q.x === p.x && q.y === p.y)) { say(`"${s.title}": stuck at ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)} on the way to ${x}, ${y}`); p = w.start(x, y); break; } p = q;
-    }
+  for (const s of stops) { // the way from stop to stop, walked just as the viewer walks it
+    for (const a of [...s.via, s.at]) { const w1 = w.way(p, [a]), q = w1?.at(-1); if (!w1) say(`"${s.title}": the way is barred between ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)} and ${a}`); p = q ? { x: q[0], y: q[1], z: q[2] } : w1 ? p : w.start(...a, p.z + 1.5); }
+    if (Math.hypot(p.x - s.at[0], p.y - s.at[1]) > .45) say(`"${s.title}": the walk ends beside the stop`); if (w.blocked(p.x, p.y, p.z)) say(`"${s.title}" is inside a wall`);
   }
   console.log(`${phase.id}: ${stops.length} stops`);
 }
