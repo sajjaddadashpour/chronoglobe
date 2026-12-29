@@ -195,6 +195,10 @@ smaller surfaces, fewer blades of grass and simpler shapes sooner. The viewer lo
 when frames get slow. `?tier=1` shows the phone version on a computer, `?tier=2` the full one. While a
 visitor stands still, the picture is refined over about 20 frames.
 
+The menu has a slider, "Width of view" (70 to 150 percent of the usual view), for every place. The choice is kept on the
+visitor's device (`cg_wide`) and nowhere else. A guided stop's own `lens` still works on top of it. While the slider moves,
+the rest of the menu steps aside so the change can be seen.
+
 ## The place file
 
 It is made to be shared: a video story and the 3D place about one site should read the same dates,
