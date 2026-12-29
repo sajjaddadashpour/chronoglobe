@@ -35,11 +35,11 @@ void main(){
 const FRAG = `
 in float vDeep; uniform sampler2D tDepth, tIn; uniform vec2 uPx, uNF; uniform float uTime;
 float lin(vec2 p){ float d=textureLod(tDepth,p,0.).r*2.-1.; return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x)); }
-float glint(vec3 N, vec3 E, float a){ vec3 H=normalize(E+uSun); float h=max(dot(N,H),0.), d=h*h*(a-1.)+1.; return a/(3.1416*d*d)*(.02+.98*pow(1.-max(dot(H,E),0.),5.)); }
+float glint(vec3 N, vec3 E, float a){ vec3 H=normalize(E+uSun); float h=max(dot(N,H),0.), d=h*h*(a-1.)+1.; return a/(3.1416*d*d)*(.02+.98*pow(1.-clamp(dot(H,E),0.,1.),5.)); }
 void main(){
   vec2 u=gl_FragCoord.xy*uPx; float back=lin(u); if(back<vDeep-.012-.003*vDeep) discard; vec3 E=cameraPosition-vP; float far=length(E); E/=far; float px=far*uPx.y*1.3, sh=max(0.,shadow(vP,uSun)); vec4 F=fall(vP,vec3(0.,1.,0.)); vec3 sky=F.rgb, lit=uSunCol*sh*.55+sky; vec3 N=normalize(vN), col; float a=1.;
   #if KIND==0
-    if(dot(N,E)<0.) N=-N; float q=vC.x*34., s=vT.x*9.; float n1=vnoise(vec2(s,q)), n2=vnoise(vec2(s*2.3+5.,q*2.1)); vec3 A=normalize(cross(N,vec3(0.,1.,0.))+1e-4); N=normalize(N+A*(n1-.5)*1.3+vec3(0.,1.,0.)*(n2-.5)*.9); float nv=max(dot(N,E),0.), fr=.03+.97*pow(1.-nv,4.);
+    if(dot(N,E)<0.) N=-N; float q=vC.x*34., s=vT.x*9.; float n1=vnoise(vec2(s,q)), n2=vnoise(vec2(s*2.3+5.,q*2.1)); vec3 A=normalize(cross(N,vec3(0.,1.,0.))+1e-4); N=normalize(N+A*(n1-.5)*1.3+vec3(0.,1.,0.)*(n2-.5)*.9); float nv=max(dot(N,E),0.), fr=.03+.97*pow(max(1.-nv,0.),4.);
     vec2 v=clamp(u+vec2(dot(N,vec3(viewMatrix[0].x,viewMatrix[1].x,viewMatrix[2].x)),dot(N,vec3(viewMatrix[0].y,viewMatrix[1].y,viewMatrix[2].y)))*.035/max(vDeep,.5),uPx,1.-uPx); vec3 R=reflect(-E,N); col=textureLod(tIn,v,0.).rgb*vec3(.86,.93,.94); col=mix(col,mix(sky*1.1,skyBase(normalize(vec3(R.x,abs(R.y)+.05,R.z))),clamp(F.a*1.4,0.,1.)),fr*.8);
     float air=smoothstep(.30,1.05,vC.y+.55*(n2-.5)+.25*(n1-.5)); col=mix(col,vec3(.86,.91,.93)*lit*.62,air*.72); col+=uSunCol*sh*min(6.,glint(N,E,.012)*.35)+sky*pow(n1*n2*1.9,5.)*.9; a=smoothstep(0.,.10,nv+.05)*(1.-.35*air*step(.72,n2)*step(.5,vC.y));
   #elif KIND==2
@@ -57,7 +57,7 @@ void main(){
       #define RUN(v) (vnoise((v)*vec2(9.,14.))*.6+vnoise((v)*vec2(23.,31.)+t)*.4)
       float h0=RUN(q); g=vec3((RUN(q+vec2(e,0.))-h0)/e,(RUN(q+vec2(0.,e))-h0)/e,0.)*.028*smoothstep(.03,.006,px); N=normalize(vec3(-g.x,1.,g.y)); foam=.45*smoothstep(.66,.82,h0)*smoothstep(.02,.006,px);
     #endif
-    if(dot(N,E)<.03) N=normalize(N+E*.05); float nv=max(dot(N,E),0.), fr=.02+.98*pow(1.-nv,5.); vec2 v=clamp(u+vec2(N.x,N.z)*.06*min(1.,thick*8.)/max(vDeep,.6),uPx,1.-uPx); if(lin(v)<vDeep) v=u; vec3 bed=textureLod(tIn,v,0.).rgb*mix(vec3(1.),vec3(.60,.72,.66),smoothstep(0.,.10,deep)); vec3 R=reflect(-E,N); R.y=abs(R.y)+.02; col=mix(bed,mix(sky*.9,skyBase(normalize(R)),clamp(F.a*1.3,0.,1.)),fr);
+    if(dot(N,E)<.03) N=normalize(N+E*.05); float nv=max(dot(N,E),0.), fr=.02+.98*pow(max(1.-nv,0.),5.); vec2 v=clamp(u+vec2(N.x,N.z)*.06*min(1.,thick*8.)/max(vDeep,.6),uPx,1.-uPx); if(lin(v)<vDeep) v=u; vec3 bed=textureLod(tIn,v,0.).rgb*mix(vec3(1.),vec3(.60,.72,.66),smoothstep(0.,.10,deep)); vec3 R=reflect(-E,N); R.y=abs(R.y)+.02; col=mix(bed,mix(sky*.9,skyBase(normalize(R)),clamp(F.a*1.3,0.,1.)),fr);
     col+=uSunCol*sh*min(7.,glint(N,E,.006)*.30); col=mix(col,vec3(.86,.90,.91)*lit*.66,clamp(foam,0.,.9)); a=smoothstep(0.,.012,thick);
   #endif
   #if KIND==3
