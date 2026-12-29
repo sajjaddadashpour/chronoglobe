@@ -443,9 +443,8 @@
   }
  },
  "made_from": {
-  "bridge": "391652ccd5688c246eaf32660277abfa621d139aaa8dde55fed9f2e5b13b6b6f",
-  "city": "0f00b294f52ad1decdee40911e04247af4cd486453445e60a2406810a59f6fc0",
-  "mills": "24879b27590d0b1463cde8c876e112db24aa597394c34029e23fd8eae18bce70"
- },
- "fine": {}
+  "bridge": "e950649c963a1228c0ea7b38805ea8f2b20c8968a36c9a6f63b2e8187bbc21fe",
+  "city": "ad01eba6a9b12da245b7e1c12f92da9bce06700916fe9f0b7cab9ff16179301b",
+  "mills": "948f3980becf08398223af8ac8dbf4f339323e9bbd871a86caefd8535b4647fa"
+ }
 }

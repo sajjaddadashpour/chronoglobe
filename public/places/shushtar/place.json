@@ -75,13 +75,13 @@
    "text": "Shushtar, in the south-west of Iran, a few years after the great bridge. A dam cuts the river in two, and tunnels under the castle lead water to the fields. The castle and the houses are our picture.",
    "start": {
     "at": [
-     118,
-     634
+     138,
+     636
     ],
     "look": [
-     196,
-     684,
-     8
+     190,
+     676,
+     8.6
     ],
     "above": {
      "from": [
@@ -284,10 +284,6 @@
    ],
    "sources": [
     {
-     "id": "muqaddasi",
-     "says": "Praised the grapes, oranges and dates of Shushtar in the 980s."
-    },
-    {
      "id": "dieulafoy",
      "says": "Saw palms and orange trees by the river in 1882."
     }
@@ -325,7 +321,8 @@
     "bridge": "standing",
     "city": "absent",
     "mills": "absent"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "weir",
@@ -368,7 +365,7 @@
     },
     {
      "id": "vitruvius",
-     "says": "Describes a crane of two beams with a pulley and a drum."
+     "says": "Describes a crane of two beams, spread at the foot and held by ropes, with pulleys and a windlass."
     }
    ],
    "phases": {
@@ -443,7 +440,7 @@
     }
    ],
    "phases": {
-    "bridge": "absent",
+    "bridge": "standing",
     "city": "standing",
     "mills": "standing"
    }
@@ -469,7 +466,7 @@
     }
    ],
    "phases": {
-    "bridge": "absent",
+    "bridge": "standing",
     "city": "standing",
     "mills": "absent"
    }
@@ -661,7 +658,8 @@
     "bridge": "absent",
     "city": "absent",
     "mills": "standing"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "greatstair",
@@ -683,7 +681,8 @@
     "bridge": "absent",
     "city": "absent",
     "mills": "standing"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "doublebridge",
@@ -705,7 +704,8 @@
     "bridge": "absent",
     "city": "absent",
     "mills": "standing"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "mills",
@@ -732,7 +732,8 @@
     "bridge": "absent",
     "city": "absent",
     "mills": "standing"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "millstones",
@@ -758,7 +759,8 @@
     "bridge": "absent",
     "city": "absent",
     "mills": "standing"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "people",
@@ -1035,9 +1037,9 @@
     "holder": "Bibliothèque nationale de France, Paris",
     "number": "Babelon 360",
     "credit": "Cabinet des Médailles",
-    "rights": "Photo: Marie-Lan Nguyen, CC BY 2.5, Wikimedia Commons.",
+    "rights": "Photo: Marie-Lan Nguyen, CC BY 2.5, Wikimedia Commons. Made smaller.",
     "url": "https://commons.wikimedia.org/wiki/File:Cameo_Shapur_Valerianus_Bab360_CdM_Paris.jpg",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Cameo_Shapur_Valerianus_Bab360_CdM_Paris.jpg",
+    "image": "/places/shushtar/pictures/cameo.webp",
     "alt": "Two riders face to face; the one with the large round crown grips the wrist of the other"
    },
    "text": [
@@ -1049,6 +1051,10 @@
      "id": "cameo",
      "says": "What it shows and where it is."
     }
+   ],
+   "face": [
+    -0.6,
+    1
    ]
   },
   {
@@ -1058,9 +1064,9 @@
     "bridge"
    ],
    "at": [
-    -1014.81,
-    704.69,
-    15.6
+    -1013.74,
+    713.88,
+    15.9
    ],
    "reach": 12,
    "museum": {
@@ -1068,7 +1074,7 @@
     "date": "printed in 1887, after the journey of 1882",
     "holder": "Jane Dieulafoy, La Perse, la Chaldée et la Susiane",
     "credit": "Drawn by Barclay, engraved by Kohl, after a photograph",
-    "rights": "Public domain. Scan: Project Gutenberg.",
+    "rights": "Engraving: public domain. Scan: Project Gutenberg.",
     "url": "https://www.gutenberg.org/ebooks/62108",
     "image": "/places/shushtar/pictures/pont.webp",
     "alt": "A long, winding bridge of pointed arches over rushing water, with a town behind"
@@ -1086,6 +1092,10 @@
      "id": "unesco",
      "says": "The last break in 1885."
     }
+   ],
+   "face": [
+    0,
+    1
    ]
   },
   {
@@ -1097,7 +1107,7 @@
    "at": [
     -672,
     640,
-    19
+    22.5
    ],
    "reach": 16,
    "museum": {
@@ -1120,6 +1130,10 @@
      "id": "metplate",
      "says": "Date, size and meaning."
     }
+   ],
+   "face": [
+    0,
+    -1
    ]
   },
   {
@@ -1139,7 +1153,7 @@
     "date": "printed in 1887, after the journey of 1882",
     "holder": "Jane Dieulafoy, La Perse, la Chaldée et la Susiane",
     "credit": "Drawn by Taylor, engraved by Hildibrand, after a photograph",
-    "rights": "Public domain. Scan: Project Gutenberg.",
+    "rights": "Engraving: public domain. Scan: Project Gutenberg.",
     "url": "https://www.gutenberg.org/ebooks/62108",
     "image": "/places/shushtar/pictures/moulins.webp",
     "alt": "A river gorge closed by a dam, small domed houses on the left bank, waterfalls from the cliffs"
@@ -1152,6 +1166,193 @@
      "id": "dieulafoy",
      "says": "The picture and the visit."
     }
+   ],
+   "face": [
+    -0.5,
+    1
+   ]
+  },
+  {
+   "id": "brug",
+   "name": "The real bridge, in an old photograph",
+   "phases": [
+    "bridge"
+   ],
+   "at": [
+    -1121,
+    866,
+    8.9
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Photograph",
+    "date": "between about 1880 and 1910",
+    "holder": "Rijksmuseum, Amsterdam",
+    "number": "RP-F-00-6142",
+    "credit": "Photographer not known",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_brug_Band-e_Qaisar_over_de_rivier_Karun,_Sh%C3%BBshtar,_Iran,_RP-F-00-6142.jpg",
+    "image": "/places/shushtar/pictures/brug.webp",
+    "alt": "A long low bridge of many arches across a wide river, a cliff on the left"
+   },
+   "text": [
+    "The same bridge, some sixteen hundred years old. The arches had been repaired in a pointed shape by then.",
+    "The cliff on the left is the rock of the castle."
+   ],
+   "sources": [
+    {
+     "id": "ph-brug",
+     "says": "The arches in a row."
+    }
+   ],
+   "face": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": "ruin",
+   "name": "The bridge today",
+   "phases": [
+    "bridge"
+   ],
+   "at": [
+    -1014.97,
+    583.16,
+    9.9
+   ],
+   "reach": 10,
+   "museum": {
+    "what": "Photograph",
+    "date": "2016",
+    "holder": "Morteza Hashemi, on Wikimedia Commons",
+    "credit": "Morteza Hashemi",
+    "rights": "Photo: Morteza Hashemi, CC BY-SA 4.0, Wikimedia Commons. Made smaller.",
+    "url": "https://commons.wikimedia.org/wiki/File:%D9%86%D9%85%D8%A7%DB%8C%DB%8C_%D8%A7%D8%B2_%D9%BE%D9%84_%D9%85%D8%B9%D8%B1%D9%88%D9%81_%D8%A8%D9%87_%D8%A8%D9%86%D8%AF_%D9%82%DB%8C%D8%B5%D8%B1.jpg",
+    "image": "/places/shushtar/pictures/ruin.webp",
+    "alt": "Broken arches of stone and brick on heavy piers beside still water"
+   },
+   "text": [
+    "Large and small openings still take turns, as in the building in front of you. The piers stand on the old paved floor."
+   ],
+   "sources": [
+    {
+     "id": "ph-ruin",
+     "says": "The ruin in 2016."
+    }
+   ],
+   "face": [
+    -1,
+    -0.3
+   ]
+  },
+  {
+   "id": "kala",
+   "name": "The castle rock, in an old photograph",
+   "phases": [
+    "city"
+   ],
+   "at": [
+    -671.2,
+    622,
+    23.2
+   ],
+   "reach": 16,
+   "museum": {
+    "what": "Photograph",
+    "date": "1898",
+    "holder": "Wikimedia Commons, photographer not known",
+    "credit": "Photographer not known",
+    "rights": "Photo: public domain.",
+    "url": "https://commons.wikimedia.org/wiki/File:Salasel_Castle-1898.png",
+    "image": "/places/shushtar/pictures/kala.webp",
+    "alt": "A cliff of layered rock over a river bank of pebbles, with a tall house and walls on top"
+   },
+   "text": [
+    "The house on the rock was built long after Shapur, and it is gone today. The cliff, with its layers and caves, is the one that we followed."
+   ],
+   "sources": [
+    {
+     "id": "ph-kala",
+     "says": "The cliff in 1898."
+    }
+   ],
+   "face": [
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "gorge85",
+   "name": "The falls, in an old photograph",
+   "phases": [
+    "mills"
+   ],
+   "at": [
+    -2.6,
+    -59.6,
+    15.4
+   ],
+   "reach": 12,
+   "museum": {
+    "what": "Photograph",
+    "date": "between about 1885 and 1910",
+    "holder": "Rijksmuseum, Amsterdam",
+    "number": "RP-F-00-6156",
+    "credit": "Photographer not known",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://commons.wikimedia.org/wiki/File:Aanzicht_op_de_stad_Sh%C3%BBshtar,_Iran,_RP-F-00-6156.jpg",
+    "image": "/places/shushtar/pictures/gorge85.webp",
+    "alt": "Water falling between ledges of rock, with a crowded old town above"
+   },
+   "text": [
+    "A camera of that time needed seconds for one picture. That is why the water looks like smoke."
+   ],
+   "sources": [
+    {
+     "id": "ph-gorge",
+     "says": "The falls and the town above them."
+    }
+   ],
+   "face": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "today",
+   "name": "The falls today",
+   "phases": [
+    "mills"
+   ],
+   "at": [
+    -22.8,
+    -119,
+    4.2
+   ],
+   "reach": 12,
+   "museum": {
+    "what": "Photograph",
+    "date": "2012",
+    "holder": "Adam Jones, on Wikimedia Commons",
+    "credit": "Adam Jones",
+    "rights": "Photo: Adam Jones, CC BY-SA 2.0, Wikimedia Commons. Made smaller.",
+    "url": "https://commons.wikimedia.org/wiki/File:Panorama_Watermill_Array_Shushtar.jpg",
+    "image": "/places/shushtar/pictures/today.webp",
+    "alt": "A green pool between brown cliffs, with waterfalls from both sides"
+   },
+   "text": [
+    "The pool, the falls and the town above them, on a summer day."
+   ],
+   "sources": [
+    {
+     "id": "ph-today",
+     "says": "The gorge in 2012."
+    }
+   ],
+   "face": [
+    -1,
+    0
    ]
   }
  ],
@@ -1227,6 +1428,15 @@
        6.5
       ],
       "lens": 1.7
+     },
+     {
+      "on": "It is a bridge half",
+      "find": "brug",
+      "look": [
+       -1062,
+       930,
+       9
+      ]
      }
     ],
     "via": []
@@ -1295,8 +1505,8 @@
    {
     "title": "Iron and lead",
     "at": [
-     -1017.95,
-     582.39
+     -1016.17,
+     582.93
     ],
     "look": [
      -1012.01,
@@ -1335,6 +1545,10 @@
        684.24,
        11
       ]
+     },
+     {
+      "on": "In 1885 a flood",
+      "find": "ruin"
      }
     ],
     "via": []
@@ -1390,13 +1604,13 @@
    {
     "title": "Did an emperor build this?",
     "at": [
-     -1016.15,
-     708.56
+     -1014.76,
+     708.72
     ],
     "look": [
-     -700,
-     640,
-     18
+     -850,
+     790,
+     11
     ],
     "elements": [
      "bridge",
@@ -1408,10 +1622,11 @@
      {
       "on": "The captured emperor",
       "look": [
-       -1030.09,
-       799.5,
-       15.5
-      ]
+       -700,
+       640,
+       26
+      ],
+      "lens": 1.5
      },
      {
       "on": "In his poem",
@@ -1468,6 +1683,10 @@
      [
       -1014.22,
       690.66
+     ],
+     [
+      -1013.93,
+      705.79
      ]
     ]
    }
@@ -1476,13 +1695,13 @@
    {
     "title": "Cutting a river in two",
     "at": [
-     118,
-     634
+     138,
+     636
     ],
     "look": [
-     196,
-     684,
-     8
+     190,
+     676,
+     8.6
     ],
     "elements": [
      "splitter",
@@ -1529,7 +1748,7 @@
     "look": [
      -672,
      645,
-     23
+     25.5
     ],
     "elements": [
      "castle",
@@ -1543,7 +1762,7 @@
       "look": [
        -672,
        645,
-       23
+       25.5
       ]
      },
      {
@@ -1551,18 +1770,22 @@
       "look": [
        -700,
        640,
-       20
+       23
       ],
-      "find": "plate"
+      "find": "kala"
      },
      {
       "on": "that the emperor",
       "look": [
        -668,
        634,
-       19
+       22.3
       ],
       "lens": 1.3
+     },
+     {
+      "on": "The kings of Persia",
+      "find": "plate"
      }
     ],
     "via": [],
@@ -1571,13 +1794,13 @@
    {
     "title": "A river under the hill",
     "at": [
-     -783,
-     592
+     -781,
+     604
     ],
     "look": [
      -757,
      602,
-     8.5
+     8.6
     ],
     "elements": [
      "dariun",
@@ -1771,13 +1994,13 @@
    {
     "title": "When the water failed",
     "at": [
-     33,
-     -119
+     -4,
+     -57.5
     ],
     "look": [
-     8,
-     -122,
-     1.5
+     2,
+     -125,
+     3
     ],
     "elements": [
      "pool",
@@ -1802,18 +2025,14 @@
        -120,
        2
       ]
+     },
+     {
+      "on": "The river took",
+      "find": "gorge85"
      }
     ],
-    "via": [
-     [
-      5.95,
-      -79.35
-     ],
-     [
-      34.95,
-      -107.35
-     ]
-    ]
+    "via": [],
+    "above": 45
    },
    {
     "title": "Still falling",
@@ -1840,7 +2059,8 @@
        22,
        -120,
        3
-      ]
+      ],
+      "find": "today"
      },
      {
       "on": "An emperor lost",
@@ -1851,20 +2071,8 @@
       ]
      }
     ],
-    "via": [
-     [
-      33,
-      -95
-     ],
-     [
-      -26,
-      -87
-     ],
-     [
-      -33,
-      -115
-     ]
-    ]
+    "via": [],
+    "above": 40
    }
   ]
  },
@@ -1888,7 +2096,7 @@
   {
    "id": "maresca",
    "tier": "scholarly",
-   "opened": "partly",
+   "opened": "excerpt",
    "cite": "G. Maresca, on the dam-bridge of Shushtar, Mantua Humanistic Studies VII, 2019, pp. 245-273",
    "url": "",
    "note": "Which parts are old, and what is Persian in them."
@@ -1928,7 +2136,7 @@
   {
    "id": "soroush",
    "tier": "scholarly",
-   "opened": "partly",
+   "opened": "excerpt",
    "cite": "M. Soroush, thesis on the Miyanab plain, New York University, 2016",
    "url": "https://archive.nyu.edu/handle/2451/42115",
    "note": "What the canals were for."
@@ -1936,7 +2144,7 @@
   {
    "id": "sharifi",
    "tier": "scholarly",
-   "opened": "partly",
+   "opened": "excerpt",
    "cite": "Sharifi, on the dates of the dams of Shushtar, 2021",
    "url": "https://ensani.ir/fa/article/download/469394",
    "note": "In Persian."
@@ -1948,14 +2156,6 @@
    "cite": "Encyclopaedia Iranica, Bridges",
    "url": "https://www.iranicaonline.org/?p=7218",
    "note": "Accepts that Roman prisoners built in this region."
-  },
-  {
-   "id": "muqaddasi",
-   "tier": "primary",
-   "opened": "no",
-   "cite": "Muqaddasi, The Best Divisions for Knowledge of the Regions, 980s",
-   "url": "",
-   "note": "Read through modern studies."
   },
   {
    "id": "millsarchive",
@@ -1984,10 +2184,10 @@
   {
    "id": "vitruvius",
    "tier": "primary",
-   "opened": "no",
+   "opened": "yes",
    "cite": "Vitruvius, On Architecture, book 10",
    "url": "https://www.gutenberg.org/ebooks/20239",
-   "note": "Roman cranes."
+   "note": "Book 10, chapter 2: cranes of the Roman builders. Read in Morgan’s translation, 29 December 2026."
   },
   {
    "id": "cameo",
@@ -2004,6 +2204,46 @@
    "cite": "The Metropolitan Museum of Art, 34.33",
    "url": "https://www.metmuseum.org/art/collection/search/322973",
    "note": "Public domain."
+  },
+  {
+   "id": "ph-brug",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikimedia Commons, The real bridge, in an old photograph",
+   "url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_brug_Band-e_Qaisar_over_de_rivier_Karun,_Sh%C3%BBshtar,_Iran,_RP-F-00-6142.jpg",
+   "note": "Photo: public domain (CC0), from the museum."
+  },
+  {
+   "id": "ph-ruin",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikimedia Commons, The bridge today",
+   "url": "https://commons.wikimedia.org/wiki/File:%D9%86%D9%85%D8%A7%DB%8C%DB%8C_%D8%A7%D8%B2_%D9%BE%D9%84_%D9%85%D8%B9%D8%B1%D9%88%D9%81_%D8%A8%D9%87_%D8%A8%D9%86%D8%AF_%D9%82%DB%8C%D8%B5%D8%B1.jpg",
+   "note": "Photo: Morteza Hashemi, CC BY-SA 4.0, Wikimedia Commons."
+  },
+  {
+   "id": "ph-kala",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikimedia Commons, The castle rock, in an old photograph",
+   "url": "https://commons.wikimedia.org/wiki/File:Salasel_Castle-1898.png",
+   "note": "Photo: public domain."
+  },
+  {
+   "id": "ph-gorge",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikimedia Commons, The falls, in an old photograph",
+   "url": "https://commons.wikimedia.org/wiki/File:Aanzicht_op_de_stad_Sh%C3%BBshtar,_Iran,_RP-F-00-6156.jpg",
+   "note": "Photo: public domain (CC0), from the museum."
+  },
+  {
+   "id": "ph-today",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikimedia Commons, The falls today",
+   "url": "https://commons.wikimedia.org/wiki/File:Panorama_Watermill_Array_Shushtar.jpg",
+   "note": "Photo: Adam Jones, CC BY-SA 2.0, Wikimedia Commons."
   },
   {
    "id": "report",

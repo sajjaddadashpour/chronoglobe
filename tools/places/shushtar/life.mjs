@@ -15,7 +15,7 @@ const kit = (S, at) => { const off = process.env.NOPEOPLE, r = v => +v.toFixed(2
 export function builders(S, L) {
   const at = (x, y) => L.at(x, y), { who, beast, route, doves } = kit(S, at), rnd = random(268), P = (s, o) => on(s, o), W = (n, s, o, s2, o2, z) => who(n, ...P(s, o), ...P(s2, o2), z);
   // round the pier where the newest stones are being tied together
-  const p = S0 + (DONE + 7) * BAY + 10; W('mason', p + .2, -7.7, p, -5); W('legionary', p - 1.7, -7.5, p - .6, -4); W('engineer', p + 3.6, -5.2, p, -4); W('overseer', p + 4.9, -7.4, p, -4); W('carrier', p + 1.6, -10.5, p, -5);
+  const p = S0 + (DONE + 7) * BAY + 10; W('mason', p - .9, -7.5, p, -4); W('legionary', p - 3.4, -6.4, p, -3); W('engineer', p + 3.6, -5.2, p, -4); W('overseer', p + 4.9, -7.4, p, -4); W('carrier', p + 1.6, -10.5, p, -5);
   // the men on the rope of the crane, leaning away from the bridge
   const s0 = S0 + (DONE + 1) * BAY + 4; for (let i = 0; i < 6; i++) W('legionary', s0 + (i % 2 ? .5 : -.5), -21.5 - i * 1.75, s0 + (i % 2 ? .5 : -.5), -60); W('overseer', s0 + 4.2, -19, s0, -8); W('mason', s0 - 4.5, -10.4, s0 - 1, -6);
   // the stone yard, the hearth and the mortar
@@ -37,10 +37,10 @@ export function townsfolk(S, L) {
   // on and beside the dam
   who('engineer', 169.2, 666.0, 190, 690); who('overseer', 171.6, 667.2, 169, 660); who('mason', 118, 646.2, 122, 640); who('legionary', 121, 650.4, 121, 700); who('woman', -30, 575, -10, 590); who('carrier', -33, 571, -28, 577);
   // the castle: guards, horses, people in the court
-  for (const [n, x, y, tx, ty] of [['overseer', -673.5, 583.5, -671, 560], ['overseer', -666.8, 583.7, -668, 560], ['engineer', -672, 633, -672, 600], ['overseer', -669, 634, -672, 632], ['carrier', -688, 622, -680, 620], ['woman', -652, 624, -660, 618], ['carrier', -650, 622.6, -652, 624], ['mason', -700, 628, -690, 622]]) who(n, x, y, tx, ty);
+  for (const [n, x, y, tx, ty] of [['overseer', -673.5, 583.5, -671, 560], ['overseer', -666.8, 583.7, -668, 560], ['engineer', -672, 633, -672, 600], ['overseer', -669.4, 634, -672, 632], ['carrier', -688, 622, -680, 620], ['woman', -652, 624, -660, 618], ['carrier', -650, 622.6, -652, 624], ['mason', -700, 628, -690, 622]]) who(n, x, y, tx, ty);
   beast('horse', -684, 575, .4); beast('horse', -687, 577.6, .7); beast('horse', -646, 632, 2.6); beast('dog', -660, 576, 4);
   // fields and the canal
-  for (let i = 0; i < 16; i++) beast('ram', -782 + 20 * rnd(), 548 + 16 * rnd(), rnd() * 6.28, .92); who('carrier', -786, 566, -770, 556); for (const [x, y] of [[-800, 560], [-806, 572], [-822, 540], [-794, 534], [-832, 558]]) if (toLine(DARIUN, x, y).d > 6) who(['mason', 'carrier', 'woman'][Math.floor(rnd() * 3)], x, y, x + rnd() - .5, y + rnd() - .5); beast('ox', -812, 566, 1.1); beast('ox', -809.6, 565, 1.1, .95);
+  for (let i = 0; i < 16; i++) beast('ram', -782 + 20 * rnd(), 548 + 16 * rnd(), rnd() * 6.28, .92); who('carrier', -786, 566, -770, 556); for (const [x, y] of [[-800, 560], [-806, 572], [-822, 540], [-794, 534], [-832, 558]]) if (toLine(DARIUN, x, y).d > 6) who(['mason', 'carrier', 'woman'][Math.floor(rnd() * 3)], x, y, x + rnd() - .5, y + rnd() - .5); beast('ox', -826, 540, 1.1); beast('ox', -823.4, 539, 1.1, .95);
   for (let i = 0; i < 10; i++) beast('duck', 120 + 90 * rnd(), 640 + 8 * rnd() - .0, rnd() * 6.28, 1, SMALL); doves(-40, 540, 12, 5, rnd); doves(-660, 612, 12, 5, rnd); S.flocks.push([190, 660, 20, 30, 16], [-670, 640, 34, 40, 22], [-200, 500, 26, 40, 14]); void LANES;
 }
 
