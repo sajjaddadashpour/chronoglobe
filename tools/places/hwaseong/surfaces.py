@@ -13,6 +13,7 @@ import sys
 
 import numpy as np
 from PIL import Image
+from scipy.ndimage import gaussian_filter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
@@ -203,13 +204,17 @@ def main():
         lo, hi = np.percentile(hollow, [1, 99])
         if fn in (limestone, polished, plaster):  # shallow hollows catch little dirt
             lo = lo - 1.2 * (hi - lo)
+        if fn.__name__ in ('cloth', 'polished', 'thatch'):  # grain finer than anybody sees: it would only make the file heavy
+            hollow = gaussian_filter(hollow, 1.6, mode='wrap')
+        if fn.__name__ == 'ashlar':  # no material of this place uses this layer; it keeps its number
+            col[s], sx, sy, hollow = np.uint8(np.clip(c.mean((0, 1)), 0, 1) ** (1 / 2.2) * 255), sx * 0, sy * 0, hollow * 0
         for k, a in enumerate((sx * .5 + .5, sy * .5 + .5, (hollow - lo) / (hi - lo + 1e-9))):
             form[k, s] = np.clip(a, 0, 1) * 255 + .5
         meta.append({'name': fn.__name__, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))]})
         print(fn.__name__, meta[-1], 'slope', round(float(sx.std()), 3), flush=True)
-    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=78, method=5)
+    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=72, method=6)
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):
-        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(66, 66, 42)[k], method=5)
+        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(54, 54, 34)[k], method=6)
     Image.fromarray(np.concatenate(T.STONES).astype(np.uint8)).save(os.path.join(OUT, 'stones.webp'), lossless=True, method=6)
     with open(os.path.join(OUT, 'surfaces.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'_doc': 'Written by tools/places/hwaseong/surfaces.py. Do not edit.', 'px': N, 'layers': meta}, fh, indent=1)

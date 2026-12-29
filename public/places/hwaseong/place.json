@@ -1251,7 +1251,7 @@
     0.8
    ],
    "reach": 10,
-   "label": "confirmed",
+   "label": "unconfirmed-lead",
    "lines": [
     [
      "박큰노미",
@@ -1435,7 +1435,7 @@
     "know": "The seven arches and their widths are measured in the record. The middle one is 9 feet wide, the others 8. The rainbow in the spray is our reading of the name.",
     "shows": [
      {
-      "on": "each arch is closed",
+      "on": "So the wall turns into a bridge",
       "look": [
        18.6,
        -10,
@@ -1599,7 +1599,7 @@
     "know": "His plan for the wall and its machines is known from his writings. The European book is thought to be the one on machines by Johann Schreck, printed in Chinese in 1627.",
     "shows": [
      {
-      "on": "towers that stick out",
+      "on": "They wanted walls that",
       "look": [
        -90,
        106,
@@ -1770,7 +1770,7 @@
       "lens": 2.0
      },
      {
-      "on": "left and right",
+      "on": "It adds a warning",
       "look": [
        55.3,
        -73,
@@ -2042,7 +2042,7 @@
     "know": "The repair of 1848, the walls of the 1920s and the gate of 1950 are told by the Encyclopedia of Korean Culture.",
     "shows": [
      {
-      "on": "the great north gate",
+      "on": "In the fighting the great",
       "look": [
        -282,
        131,

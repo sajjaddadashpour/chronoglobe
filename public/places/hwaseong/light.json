@@ -422,7 +422,7 @@
      },
      "vista": {
       "clouds": 0.6,
-      "fields": 1,
+      "fields": 0,
       "horizon": [
        0.95,
        1.2,
@@ -474,20 +474,21 @@
        0,
        0,
        60,
-       0.5,
+       0,
        0.6
       ],
       "wooded": true,
-      "bare": []
+      "bare": [],
+      "turf": 0.5
      }
     }
    }
   }
  },
  "made_from": {
-  "building": "5d994b720a755cf7396f0a2fe66e033240cbe7df6aa569e8c8c609bf5aa8fdda",
-  "complete": "0bae6cec10d73446fa126fdb742e5f1bb6e061ee94133e92a447d20083936b96",
-  "after": "65ab15eaaf5ac2baf99d83ee9a699e4b18b4b4b641b3be07b8f6458f1db75a75"
+  "building": "dedfa2ac8c52a889a22e9134ddd99d5c448575caa2a6a35a1a54257ec7710eb3",
+  "complete": "132e29f2b6d2217ee4543e4a2e9581cf77b966fe62057ed7586f0350c1568625",
+  "after": "4757c1e1feca47803219e354372f16befb77085abee3eb2d49feb74384dd7151"
  },
  "fine": {}
 }
