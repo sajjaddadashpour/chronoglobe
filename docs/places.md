@@ -67,6 +67,14 @@ copies are made with `phones.py <slug>`, and the size test counts the place's ow
 `"sight": true` under `view` stops the eye from measuring light that lies behind a wall. Without it, a visitor who faces a wall in a
 shaded gallery sees it too dark whenever the far side of the wall is in the sun.
 
+### The picture on the main page
+
+**A place is not finished without `public/img/places/<slug>.webp`.** It is what people see on the main page before they go in:
+480 by 300, under 60 KB, drawn from our own model, with no button, label or text of the page on it, and light enough in the
+middle to be told apart at the size of a stamp. `test_every_place_brings_its_picture` fails without it. To make one, open the
+place with `window.__hold = true`, hide everything but the canvas, stand somewhere good with `__stand(x, y, [x, y, z], true, 20)` or
+fly there with `__fly(t, 20)`, take a picture of the page and scale it.
+
 ### Light stored for every spot
 
 `bake.py` stores light on a grid of points two metres apart. That is too coarse for corners and doorways. A place can ask for more:
