@@ -30,6 +30,20 @@
  ],
  "view": {
   "surfaces": true,
+  "relief": {
+   "box": [
+    -140,
+    261.25,
+    -214,
+    251
+   ],
+   "mist": [
+    0.0034,
+    -360,
+    45,
+    230
+   ]
+  },
   "shadow": {
    "at": [
     90,
@@ -124,12 +138,12 @@
   }
  },
  "made_from": {
-  "before": "05f36ab34dcd848258a9cf39e425c2c9496ad97655f35f57e1c64cc84f75eea1",
-  "complete": "a40d51dc03fe3a8d28b9bb7fdcd1302525576e9b49b95db98694c0c5552335d8",
-  "after": "00ea1d2c02ba16d210edfa5712e0e1947b37696e94089c8cc373d7f96a31dfac"
+  "before": "6f8c1737382b68a3b482cde772ddc26e7b9e0b12c8ee0ce621362537897a1de3",
+  "complete": "d0a673b77c1d0fbe36cd071772bf5cd734d7f29b7496fe0b254a6a6235b2efd7",
+  "after": "860696517697a6234fa21242ec9e96cadea3bba4b7463549717a877c5697daec"
  },
  "fine": {
-  "after": "00ea1d2c02ba16d210edfa5712e0e1947b37696e94089c8cc373d7f96a31dfac",
-  "complete": "a40d51dc03fe3a8d28b9bb7fdcd1302525576e9b49b95db98694c0c5552335d8"
+  "after": "860696517697a6234fa21242ec9e96cadea3bba4b7463549717a877c5697daec",
+  "complete": "d0a673b77c1d0fbe36cd071772bf5cd734d7f29b7496fe0b254a6a6235b2efd7"
  }
 }

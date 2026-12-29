@@ -161,10 +161,9 @@ def main():
             'floors': [c for q, _ in rooms for c in parts(q.buffer(.8, join_style=2).boundary)] + [c for p, _ in squares.values() for c in parts(p.boundary)], 'lanes': parts(lanes.simplify(.08).boundary.difference(pads.buffer(.02)))}
 
     line = lambda l: [[round(float(a), 2), round(float(b), 2), round(float(c), 2)] for a, b, c in l]
-    wide = lambda r, s: (lambda g: {'xs': g.tolist(), 'ys': g.tolist(), 'h': np.round(dem(*np.meshgrid(g, g)), 1).tolist()})(np.arange(-r, r + 1, s).astype(int))
     out = {'_doc': __doc__.split('\n')[0], 'zero': ZERO, 'xs': np.round(xs, 2).tolist(), 'ys': np.round(ys, 2).tolist(), 'h': np.round(h, 2).tolist(), 'cuts': cuts,
            'rooms': {str(q['n']): q['z'] for q in plan['houses']}, 'squares': {k: round(v, 2) for k, (_, v) in squares.items()},
-           'ways': [{'n': w['n'], 'steps': w['steps'], 'p': line(np.column_stack([w['p'], w['z']])[::2])} for w in ways], 'mid': wide(1800, 24), 'far': wide(15000, 250)}
+           'ways': [{'n': w['n'], 'steps': w['steps'], 'p': line(np.column_stack([w['p'], w['z']])[::2])} for w in ways]}
     json.dump(out, open(os.path.join(HERE, 'terrain.json'), 'w', encoding='utf-8'), separators=(',', ':'))
     if len(sys.argv) > 3:
         import matplotlib

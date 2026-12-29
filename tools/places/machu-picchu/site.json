@@ -17,6 +17,7 @@
  },
  "view": {
   "surfaces": true,
+  "relief": { "box": [-140, 261.25, -214, 251], "mist": [0.0034, -360, 45, 230] },
   "shadow": { "at": [90, 10], "r": 150, "follow": true },
   "air": 0.85,
   "flame": 0.3,

@@ -101,3 +101,26 @@ export function roof(S, el, F, { high, up, over = [.6, .6], gable = [.44, .44], 
 }
 const PEG = () => bars([[[[-.3, 0, 0], [.27, 0, .015]], [.066, .052], 8]]).add(new Geo().sheet(8, 2, (u, v) => { const a = u * 6.2832, c = [1, .75, .001][Math.round(v * 2)] * .052; return [.27 + [0, .012, .016][Math.round(v * 2)], Math.cos(a) * c, .015 + Math.sin(a) * c]; }, true));
 export function peg(S, el, F, kx, v, z, face) { const [x, y] = F.at(kx * face, v); S.put(el, 'granite', 'peg', PEG, { x, y, z: F.z + z, rot: F.rot + (kx < 0 ? Math.PI : 0) }, () => new Geo().box(0, .27, -.05, .05, -.05, .05), 28); }
+
+// ---------- large stones cut to fit one another ----------
+// regions: convex outlines [u, w] of the wall's front (u along the wall, w up), each filled with stones of about size(w) across. thick(w): half the
+// wall's depth. Gives one closed shape for each stone: { g, u, w, area }. Joints are never straight, and neighbours share the same crooked line.
+export function fitted(regions, { size, thick, seed = 1, crook = .035, top = null }) {
+  const q = random(seed), out = [], area = P => P.reduce((s, a, i) => { const b = P[(i + 1) % P.length]; return s + (a[0] * b[1] - b[0] * a[1]) / 2; }, 0), middle = P => { const A = area(P); let x = 0, y = 0; P.forEach((a, i) => { const b = P[(i + 1) % P.length], k = a[0] * b[1] - b[0] * a[1]; x += (a[0] + b[0]) * k; y += (a[1] + b[1]) * k; }); return [x / (6 * A), y / (6 * A)]; };
+  const clip = (P, m, n) => { const o = [], d = p => (p[0] - m[0]) * n[0] + (p[1] - m[1]) * n[1]; P.forEach((a, i) => { const b = P[(i + 1) % P.length], s = d(a), t = d(b); if (s <= 0) o.push(a); if (s * t < 0) o.push([a[0] + (b[0] - a[0]) * s / (s - t), a[1] + (b[1] - a[1]) * s / (s - t)]); }); return o; };
+  const bend = ([u, w]) => { const k = top && w > top[0] ? (w - top[0]) * top[1] : 0; return [u + crook * noise(u * 1.4, w * 1.4, seed) + crook * .45 * noise(u * 4.7, w * 4.7, seed + 3), w + crook * noise(u * 1.4, w * 1.4, seed + 7) + crook * .45 * noise(u * 4.7, w * 4.7, seed + 9) + k * noise(u * 1.3, 2, seed + 5)]; };
+  for (const R of regions) {
+    const us = R.map(p => p[0]), ws = R.map(p => p[1]), inside = p => R.every((a, i) => { const b = R[(i + 1) % R.length]; return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) > 0; }); let seeds = [];
+    for (let w = Math.min(...ws), k = 0; w < Math.max(...ws); k++) { const s = size(w), h = Math.min(s * (.6 + .62 * q()), Math.max(...ws) - w); let u = Math.min(...us) - s * q(); while (u < Math.max(...us)) { const l = s * (.55 + 1.25 * q()), p = [u + l / 2, w + h * (.5 + .85 * (q() - .5))]; if (inside(p)) seeds.push(p); u += l; } w += Math.max(h, .12); }
+    if (!seeds.length) seeds = [middle(R)];
+    let cells = []; for (let round = 0; round < 2; round++) { cells = seeds.map((a, i) => seeds.reduce((P, b, j) => i === j || !P.length ? P : clip(P, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], [b[0] - a[0], (b[1] - a[1]) * 1.25]), R)); if (!round) seeds = seeds.map((a, i) => { if (cells[i].length < 3) return a; const c = middle(cells[i]); return [mix(a[0], c[0], .7), mix(a[1], c[1], .7)]; }); }
+    for (const P of cells) { if (P.length < 3 || area(P) < .012) continue;
+      const E = []; P.forEach((a, i) => { const b = P[(i + 1) % P.length], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / .11)); for (let k = 0; k < n; k++) E.push([mix(a[0], b[0], k / n), mix(a[1], b[1], k / n)]); });
+      const c = bend(middle(P)), n = E.length, r = Math.sqrt(area(P)), rim = E.map(bend).map((p, i, L) => { const a = L[(i + n - 1) % n], b = L[(i + 1) % n]; return [p[0] * .5 + (a[0] + b[0]) * .25, p[1] * .5 + (a[1] + b[1]) * .25]; }), swell = .012 + .024 * q(), id = q() * 90, tilt = [(q() - .5) * .05, (q() - .5) * .05], back = (q() - .5) * .03;
+      // from the middle of the front over its rounded rim, through the wall, to the middle of the back: [how far in from the joint, how deep]
+      const line = [[9, 0], [.62 * r, 0], [.30 * r, 0], [.12, .003], [.055, .013], [.026, .034], [.009, .064], [-.003, .12]], rings = [...line.map(l => [...l, 1]), ...line.toReversed().map(l => [...l, -1])], N = rings.length - 1;
+      const g = new Geo().sheet(n, N, (a, b) => { const p = rim[Math.round(a * n) % n], [d, deep, side] = rings[Math.round(b * N)], dx = c[0] - p[0], dy = c[1] - p[1], l = Math.hypot(dx, dy), t = d > 8 ? .998 : Math.min(.96, d / l), u = p[0] + dx * t, w = p[1] + dy * t, puff = swell * (1 - (1 - t) ** 2.2), wild = d > .02 ? .016 * noise(u * 3.1 + id, w * 3.1, side) + .008 * noise(u * 9 + id, w * 9, side) : 0; return [u, -side * (thick(w) - deep + puff + wild + (u - c[0]) * tilt[0] + (w - c[1]) * tilt[1] + back), w]; }, true);
+      out.push({ g: outward(g), u: c[0], w: c[1], area: area(P), pick: q() }); }
+  }
+  return out;
+}

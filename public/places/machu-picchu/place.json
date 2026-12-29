@@ -151,14 +151,19 @@
    "label": "unchecked",
    "what": "Huayna Picchu behind the city, Machu Picchu mountain at our back, and the gorge of the Urubamba river far below.",
    "assumed": [
-    "The heights are measured from space every 30 metres. Small cliffs and ledges between those points are ours.",
-    "We raised the small hill of the Intihuatana by up to seven metres, because the space survey rounds it off.",
-    "Where forest stops and bare rock begins."
+    "The heights are measured from space every 30 metres. Every gully and crag narrower than about 60 metres is ours.",
+    "The space survey cuts off sharp summits. Huayna Picchu, Huchuy Picchu, Putucusi and Machu Picchu mountain have their mapped heights; how steeply they rise to them is ours.",
+    "We raised the small hill of the Intihuatana by up to seven metres for the same reason.",
+    "Where forest stops and bare rock begins, and the mist of this one morning."
    ],
    "sources": [
     {
      "id": "dem",
      "says": "Heights of the ground."
+    },
+    {
+     "id": "osm",
+     "says": "The heights of the four summits, and the course of the river."
     },
     {
      "id": "wiki-mp",
@@ -569,7 +574,7 @@
    "label": "unchecked",
    "what": "The main door into the city, under a heavy lintel.",
    "assumed": [
-    "Its size, and the blocks round it."
+    "Its size, and the shape and place of every stone."
    ],
    "sources": [
     {

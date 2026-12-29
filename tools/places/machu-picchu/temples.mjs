@@ -2,7 +2,7 @@
 // fountains, the gate and the watch house. Where they stand is mapped; what is measured and what is guessed is said in place.json.
 import { Geo, random } from '../lib.mjs';
 import { clamp, ease, ground, land, mix, noise, plan } from './land.mjs';
-import { COURSE, COURSEFAR, bars, carpentry, outward, roof, wall } from './masonry.mjs';
+import { COURSE, COURSEFAR, bars, carpentry, fitted, outward, roof, wall } from './masonry.mjs';
 import { byNumber, frame, goods, house, stop } from './houses.mjs';
 
 const f = (t, p) => Math.sign(t) * Math.abs(t) ** p;
@@ -119,8 +119,17 @@ const up = g => { for (let q = 0; q < g.i.length; q += 6) { const a = g.i[q]; if
 // ---------- the gate, the watch house, the quarry ----------
 export const GATE = { x: 49.8, y: -116.5 };
 function gate(S) {
-  const el = 'gate', z = ground(GATE.x, GATE.y), ruin = S.phase === 'after', L = 7.2, A = [GATE.x + L / 2, GATE.y + .5], B = [GATE.x - L / 2, GATE.y + .5], M = [B[0] + 1.3, B[1]]; S.mesh(el, 'ashlar').add(wall({ A: M, B, z0: -1.2, ztop: () => 2.0, thick: 1.05, batter: .06, rough: .015, ends: true, seed: 203, step: .55 }), { z }); /* lower where the roof of the house beside it comes down */ S.mesh(el, 'ashlar').add(wall({ A, B: M, z0: -1.2, ztop: u => 3.55 - .1 * noise(u, 1, 1) - (ruin ? .2 : 0), thick: 1.15, batter: .06, rough: .02, holes: [{ u: L / 2, w: 1.42, t: 1.12, z0: 0, z1: 2.35 }], ends: true, seed: 200, step: .55 }), { z });
-  S.mesh(el, 'granite').add(block(-1.22, 1.22, -.485, .485, -.275, .275, 201, .01), { x: GATE.x, y: GATE.y - .114, z: z + 2.62 }); const ring = new Geo(); for (let i = 0; i < 1; i++) ring.add(bars([[Array.from({ length: 11 }, (_, k) => { const a = k / 10 * Math.PI * 2; return [0, Math.cos(a) * .13, 3.05 + Math.sin(a) * .13]; }), .055, 7]])); S.mesh(el, 'granite').add(ring, { x: GATE.x, y: GATE.y - .62, z, rot: 1.57 }); stop(S, A, B, [[L / 2, 1.35]], z, 3.4, 1.15); // above it, inside, the stone ring from which the door hung
+  const el = 'gate', z = ground(GATE.x, GATE.y), ruin = S.phase === 'after', L = 7.2, A = [GATE.x + L / 2, GATE.y + .5], B = [GATE.x - L / 2, GATE.y + .5], place = { x: GATE.x, y: GATE.y - .07, z };
+  // large stones of the same granite as the steps, no two alike: piers beside a door that narrows upwards, one long lintel, smaller stones above. Which stone lies where is ours.
+  const walls = fitted([
+    [[-3.6, -1.2], [-2.2, -1.2], [-2.42, 2.0], [-3.6, 1.95]], // low, where the roof of the house beside it comes down
+    [[-2.2, -1.2], [-.72, -1.2], [-.56, 2.33], [-2.44, 2.28]], [[.72, -1.2], [3.6, -1.2], [3.55, 2.4], [.56, 2.33]],
+    [[-2.44, 2.28], [-1.19, 2.31], [-1.26, 2.90], [-2.42, 2.96]], [[1.24, 2.35], [3.55, 2.40], [3.53, 2.86], [1.18, 2.91]],
+    [[-2.42, 2.96], [-1.26, 2.90], [1.18, 2.91], [3.53, 2.86], [3.5, 3.5], [-2.4, 3.55]],
+  ], { size: w => w > 2.8 ? .56 : mix(.95, .62, clamp((w + .2) / 2.4)), thick: w => .575 - .022 * w, seed: 217, top: [3.2, ruin ? .6 : .35] });
+  for (const q of walls) S.mesh(el, q.pick < .55 ? 'granite' : q.pick < .8 ? 'granitegrey' : 'granitewarm').add(q.g, place);
+  for (const q of fitted([[[-1.21, 2.34], [1.24, 2.36], [1.18, 2.90], [-1.25, 2.89]]], { size: () => 9, thick: () => .545, seed: 219, crook: .03 })) S.mesh(el, 'granite').add(q.g, place);
+  const ring = new Geo(); for (let i = 0; i < 1; i++) ring.add(bars([[Array.from({ length: 11 }, (_, k) => { const a = k / 10 * Math.PI * 2; return [0, Math.cos(a) * .13, 3.05 + Math.sin(a) * .13]; }), .055, 7]])); S.mesh(el, 'granite').add(ring, { x: GATE.x, y: GATE.y + .47, z, rot: 1.57 }); stop(S, A, B, [[L / 2, 1.35]], z, 3.4, 1.15); // above it, inside, the stone ring from which the door hung
 }
 export function boulders(S) {
   const rnd = random(515), el = 'quarry', put = (x, y, s, kind = Math.floor(rnd() * 5), rot = rnd() * 6.28, m = 'livingrock') => { const l = [2.6, 2.2, 3.0, 1.9, 2.4][kind], w = [1.7, 1.9, 1.8, 1.6, 1.3][kind], h = [1.5, 1.8, 1.3, 1.5, 1.1][kind]; S.put(el, m, 'boulder' + kind, () => boulder(l, w, h, 300 + kind), { x, y, z: ground(x, y) - .18 * s, rot, s }, () => boulder(l, w, h, 300 + kind, { nu: 11, nv: 6 }), 45); S.post(x, y, .42 * l * s, ground(x, y) - 1, ground(x, y) + h * s * .8); };
