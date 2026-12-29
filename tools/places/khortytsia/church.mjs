@@ -97,6 +97,10 @@ export function shell(S) {
     soffit(S, el, R.eave2, R.wall2, SZ.eave2, SZ.eave2 - .06); ring(R.eave2, SZ.eave2 + .01, 0, .045, .09, 'shingle2'); roofRing(S, el, R.eave2, SZ.eave2, R.top2, SZ.top2, 660 + s * 20, { cx: 6.47 * K * s }); lantern(S, el, 6.47 * K * s, SZ.top2 - .1, SZ.end, SZ.cross, .60 * K);
     { const c = S.mesh('interior', 'pine'), P = R.wall, y = Math.abs(P[1][1]), x0 = 3.9 * K * s, x1 = 8.8 * K * s; for (let j = 0; j < 27; j++) { const v = -y + (j + .5) * 2 * y / 27, w = y / 27 + .001, cut = 1.45 * K * Math.max(0, Math.abs(v) - 1.5 * K) / (1.5 * K), a = Math.min(x0, x1 - s * cut), b = Math.max(x0, x1 - s * cut); c.quad([a, v + w, 7.28], [b, v + w, 7.28], [b, v - w, 7.28], [a, v - w, 7.28]); } }
   }
+  // behind every corner a post, so that no daylight comes through where two walls meet
+  const posts = (P, Q, za, zb, cx = 0) => P.forEach((p, i) => { const q = Q[i], n = unit([p[0] - cx, p[1], 0]), d = .075; beam(S.mesh(el, 'board'), [p[0] - n[0] * d, p[1] - n[1] * d, za], [q[0] - n[0] * d, q[1] - n[1] * d, zb], .15, .11, n); });
+  posts(mid.ground, mid.wall, low, MZ.eave - .1); posts(mid.top.map((p, i) => lerp(p, mid.wall2[i], .85)), mid.wall2, MZ.top - .12, MZ.eave2 - .06);
+  for (const s of [1, -1]) { const R = SIDE(s), c = 6.47 * K * s; posts(R.ground.slice(1, 5), R.wall.slice(1, 5), low, SZ.eave - .1, c); posts(R.top.map((p, i) => lerp(p, R.wall2[i], .85)), R.wall2, SZ.top - .12, SZ.eave2 - .06, c); }
   // ---------- foundation, floor, porches, doors ----------
   const out = [...SIDE(1).ground.slice(0, 6)], west = SIDE(-1).ground, all = [mid.ground[7], mid.ground[0], ...SIDE(1).ground.slice(0, 6).filter((_, i) => i > 0 && i < 5), mid.ground[3], mid.ground[4], ...west.slice(1, 5)]; void out;
   plinth(S, el); for (const [x0, x1, y] of [[-8.6 * K, -4.1 * K, 2.6 * K], [-4.1 * K, 4.1 * K, 5.2 * K], [4.1 * K, 8.6 * K, 2.6 * K]]) S.floor(x0, x1, -y, y, FLOOR); void all;

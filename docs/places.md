@@ -424,3 +424,27 @@ The finished stones at midwinter sunset, where the walk opens, and the village a
 - Nobody knows the language. The murmur (`voices.py`) is made of invented syllables.
 - To check: the volume on Durrington Walls that is announced for 2027. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
 
+
+## Khortytsia: sources and what still needs checking
+
+The Church of the Intercession in the rebuilt Sich on Khortytsia, Zaporizhzhia, on the feast of Pokrova (13 stops); the same ground on the afternoon of
+18 December 2026, after a Russian drone had set the church on fire (5 stops); and the island about 950, with the great oak of the emperor's book (2 stops).
+
+- Say it plainly everywhere: the church and the fort were a modern picture of the Cossack past, built from 2004 to 2009. No Sich stood on this exact spot. The church followed
+  the Trinity Church of Pustoviitivka (1773). What was lost in 2026 was a young building, and a parish church in use.
+- Cause of the fire: the National Police of Ukraine found a fragment of a Russian drone and named its hit on the roof as the cause. Early reports, and the bishop's statement of the same day,
+  still spoke of a short circuit; the guide says so. The police did not name the type of drone, and we found no Russian statement about the church. If the inquiry adds something, change stop 2 of `after`.
+- Plan: Overture Maps, release of 16 December 2026 (OpenStreetMap, ODbL). Heights of the land: Copernicus GLO-30. The church was measured by us from three open photographs, looked at and not copied.
+  The published size is 18.7 by 10.8 m; the outline on the map is 20.5 m long, probably with the eaves or the flared foot. We follow the map, which also gives the published 27 m.
+- Two photographs by the National Police of Ukraine (CC BY 4.0, Wikimedia Commons) are shown on cards in the ruin, made smaller, with credit and link: `photos/CREDITS.md`. The test for finds therefore now
+  allows CC BY as well as CC0 and the public domain. No photograph is in the model.
+- Buildings of our time: article 22 of Ukraine's copyright law (2811-IX) allows free use of works of architecture in public places, with credit, unless the use has independent economic
+  significance. Our reading, not legal advice. Check again if the site ever earns money.
+- The icons are our own drawings (`icons.mjs`, `icons.py`) in the manner of folk painting of the 1700s, not copies of the evacuated iconostasis.
+- The prayer (`voice.py`) is an old one, "Beneath thy mercy", in Ukrainian, sung by three computer voices (Piper, CC0) to a melody of ours. The music (`music.py`) is ours, in the scale of the dumy.
+- Guesses: the inside of the long kurin, the height of the river tower and its stair, small things in the yard, where each beam of the ruin lies, all people, faces and clothes, and where the oak stood.
+- Living people: only words they said in public are quoted, with a source, and no figure is a portrait of anybody.
+- To check: who the two stone crosses belonged to; which neighbouring building caught fire. No Ukrainian speaker, historian or member of the parish has read or heard this place yet, nobody has listened to
+  the whole guide, and no real phone was used.
+
+`tools/places/ways.mjs <slug> --write` was made for this place: it finds the corners that a guided path needs to go round walls and up stairs, by the visitor's own rules, for any place.

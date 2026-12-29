@@ -3,7 +3,7 @@ import { FLOOR, K } from './church.mjs';
 import { ground, OAK } from './land.mjs';
 
 export function life(S, { kurin }) {
-  const who = (name, [x, y], [tx, ty], z = ground(x, y) + .03) => {if (process.env.NOPEOPLE) return; S.statue('people', 'person', name, { x, y, z, rot: Math.atan2(ty - y, tx - x) }, 22); S.post(x, y, .26, z - .3, z + 1.7); }, IN = FLOOR + .002, east = [4.4, 0];
+  const who = (name, [x, y], [tx, ty], z = ground(x, y) + .03) => {S.statue('people', 'person', name, { x, y, z, rot: Math.atan2(ty - y, tx - x) }, 22); S.post(x, y, .26, z - .3, z + 1.7); }, IN = FLOOR + .002, east = [4.4, 0];
   // in the church, after the service of the feast
   who('priest', [.9, -.95], [-3, .3], IN); who('soldier', [.95, 1.75], [.4, 1.0], IN); who('woman', [-.75, 2.6], [0, 5], IN); who('elder', [-2.6, -2.2], east, IN); who('girl', [-1.35, 3.0], [0, 5], IN);
   // the square: guests of the feast, and Cossacks of the show
@@ -11,5 +11,5 @@ export function life(S, { kurin }) {
   { const s = kurin.front === 'n' ? 1 : -1, z = kurin.z + .205, at = (u, v) => kurin.at(u, v * s).slice(0, 2); who('cossack', at(-1.2, -.6), at(-6, .9), z); who('elder', at(1.35, .2), at(-3, 0), z); }
   S.flocks.push([4, 0, 22, 26, 12], [-30, 30, 12, 20, 8]); void K;
 }
-export function mourners(S) { const who = (name, [x, y], [tx, ty]) => {if (process.env.NOPEOPLE) return; const z = ground(x, y) + .02; S.statue('people', 'person', name, { x, y, z, rot: Math.atan2(ty - y, tx - x) }, 22); S.post(x, y, .26, z - .3, z + 1.7); }; who('firefighter', [-11.6, 7.4], [-5, 2]); who('firefighter', [-13.2, 5.6], [-6, 0]); who('firefighter', [11.8, -8.2], [5, -2]); who('priest', [7.9, 14.8], [2, 4]); }
+export function mourners(S) { const who = (name, [x, y], [tx, ty]) => {const z = ground(x, y) + .02; S.statue('people', 'person', name, { x, y, z, rot: Math.atan2(ty - y, tx - x) }, 22); S.post(x, y, .26, z - .3, z + 1.7); }; who('firefighter', [-11.6, 7.4], [-5, 2]); who('firefighter', [-13.2, 5.6], [-6, 0]); who('firefighter', [11.8, -8.2], [5, -2]); who('priest', [7.9, 14.8], [2, 4]); }
 export const travellers = S => { void S; void OAK; };

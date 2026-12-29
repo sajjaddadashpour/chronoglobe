@@ -50,7 +50,8 @@ def dressed(name, who, B, P, cloth, img, trim, K, zb):
         coat['over'] = (on, thread)
     if who.get('stripes'):  # pale bands of a firefighter's coat
         edge, col = coat['over']
-        band = np.maximum(step(.016, .012, np.abs(v[:, 2] - K * .80)), step(.014, .010, np.abs(np.abs(v[:, 1]) - .33)))
+        band = np.maximum(step(.020, .016, np.abs(v[:, 2] - K * .80)), step(.014, .010, np.abs(v[:, 2] - K * .70)))
+        edge = edge * 0.
         coat['over'] = (np.maximum(edge, band), np.where((band > .5)[:, None], np.array((222, 226, 120.)), col))
     legs = by['legs']
     h = legs['v'][:, 2]
@@ -142,7 +143,7 @@ PEOPLE = {
                      face=face(head__rectangular=.5, chin__prominent_incr=.3)),
     'priest': dict(MAN, age=.55, build=(.2, .3), skin=SKIN.format('middleage', 'male'), tall=1.77, cloth=plain(34, 33, 37), trim=(24, 23, 26), belt=(28, 27, 30), legs=(30, 29, 32), shoe=(26, 24, 24), strap=(26, 24, 24), hem=.05, foot=(.25, .27), folds=13, stole=True, hats=('skufia',), arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, nod=.08, seed=23, hair=(92, 78, 66), beard=1.5, locks=LOCKS,
                    face=face(head__oval=.4, cheek__volume_incr=.2)),
-    'soldier': dict(MAN, age=.30, build=(.5, .0), skin=SKIN.format('young', 'male'), tall=1.80, cloth=((92, 98, 70), (74, 78, 54), (108, 108, 82)), trim=(84, 88, 62), belt=(62, 62, 44), legs=(88, 92, 66), hem=.455, folds=9, boots=True, shoe=(74, 62, 46), strap=(60, 50, 38), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .3, 'R': .3}, nod=.24, seed=24, hair=(84, 64, 46), beard=.3, locks=dict(SHORT, long=.012),
+    'soldier': dict(MAN, age=.30, build=(.5, .0), skin=SKIN.format('young', 'male'), tall=1.80, cloth=((92, 98, 70), (74, 78, 54), (108, 108, 82)), trim=(84, 88, 62), belt=(62, 62, 44), legs=(88, 92, 66), hem=.455, folds=9, boots=True, wide=.034, shoe=(74, 62, 46), strap=(60, 50, 38), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .3, 'R': .3}, nod=.24, seed=24, hair=(84, 64, 46), beard=.3, locks=dict(SHORT, long=.012),
                     face=face(head__rectangular=.4, nose__scale_vert_incr=.2)),
     'elder': dict(MAN, age=.90, build=(.0, .15), skin=SKIN.format('old', 'male'), tall=1.71, cloth=SHIRT, trim=(150, 30, 30), stitch=True, belt=(70, 56, 46), legs=(62, 60, 64), hem=.45, shoe=(48, 38, 32), strap=(40, 32, 28), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .35, 'R': .35}, nod=.10, seed=25, hair=L.GREY, beard=.5, locks=dict(SHORT, recede=.016),
                   face=face(head__age_incr=.5, nose__hump_incr=.3)),
@@ -150,7 +151,7 @@ PEOPLE = {
                   face=face(head__oval=.4, eyes__scale_incr=.2)),
     'girl': dict(WOMAN, age=.05, build=(-.1, -.2), skin=SKIN.format('young', 'female'), tall=1.58, cloth=SHIRT, trim=(150, 30, 30), stitch=True, skirt=((40, 58, 96), (40, 58, 96), (150, 50, 46)), belt=(150, 40, 40), hem=.20, folds=11, legs=(196, 184, 170), shoe=(70, 44, 36), strap=(60, 38, 32), arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .15}, nod=.02, seed=27, hair=(150, 112, 70),
                  face=face(head__round=.3, eyes__scale_incr=.3)),
-    'firefighter': dict(MAN, age=.40, build=(.6, .2), skin=SKIN.format('middleage', 'male'), tall=1.79, cloth=plain(44, 46, 58), trim=(222, 226, 120), stripes=True, belt=(36, 36, 40), legs=(42, 44, 56), hem=.44, boots=True, shoe=(30, 30, 32), strap=(30, 30, 32), hats=('helmet',), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .5, 'R': .5}, nod=.16, seed=28, hair=(60, 48, 40), beard=.3, locks=dict(SHORT, long=.012),
+    'firefighter': dict(MAN, age=.40, build=(.6, .2), skin=SKIN.format('middleage', 'male'), tall=1.79, cloth=plain(44, 46, 58), trim=(222, 226, 120), stripes=True, wide=.034, belt=(36, 36, 40), legs=(42, 44, 56), hem=.44, boots=True, shoe=(30, 30, 32), strap=(30, 30, 32), hats=('helmet',), arms=A.DOWN, palm={'L': (1, 0, .1), 'R': (1, 0, .1)}, grip={'L': .5, 'R': .5}, nod=.16, seed=28, hair=(60, 48, 40), beard=.3, locks=dict(SHORT, long=.012),
                        face=face(head__square=.5, chin__width_incr=.3)),
 }
 A.PEOPLE = P0.PEOPLE = PEOPLE
