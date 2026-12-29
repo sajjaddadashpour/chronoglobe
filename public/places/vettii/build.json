@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/vettii/place.json": "16214bd23d783248ead6f31ef72ee0e7f2dcaa0b17b2584a8a1f3d3bca09d0e8",
+  "public/places/vettii/place.json": "c7c4381c78ad1245df51dec07b8e764c1797ae00ab9c55d83ada5a33fd62fae3",
   "tools/places/lib.mjs": "d041677a0affcd7bccc4a2ce0e04c671aea4b8846bc57de991203c7082593eaf",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/vettii/model.mjs": "c4f17fb5e7a4af0afa1af1961e9bca63c9767e537f472e7a3eb8769a745ecd8e",

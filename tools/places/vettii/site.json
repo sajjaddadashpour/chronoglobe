@@ -128,6 +128,7 @@
    ]
   },
   "aloft": {
+   "low": [0.4, 24, -34], "wisps": [0.45, 150], "clear": [120, -260, 820],
    "clouds": 0.65,
    "sea": 1,
    "fields": 0.9,
@@ -166,9 +167,9 @@
    "tops": {
     "path": 2,
     "lawn": 2,
-    "tile": 4,
-    "tileb": 4,
-    "tilec": 4
+    "tile": 5,
+    "tileb": 5,
+    "tilec": 5
    },
    "more": [
     "before",
@@ -259,9 +260,9 @@
      "tops": {
       "path": 2,
       "lawn": 2,
-      "tile": 4,
-      "tileb": 4,
-      "tilec": 4
+      "tile": 5,
+      "tileb": 5,
+      "tilec": 5
      },
      "more": [
       "before",
