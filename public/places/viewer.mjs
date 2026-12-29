@@ -83,9 +83,9 @@ document.addEventListener('change', e => { const t = e.target; if (t.dataset?.el
 function setEvidence(on) { evidence = on; $('evb').setAttribute('aria-pressed', on); dress(); on ? showEvidence() : $('evid').hidden = true; }
 
 // ---------- guided path ----------
-// The guide and free walking change places at any time. The guide starts at the beginning the first time from the opening page; after that it
-// picks up at the stop nearest to the visitor and carries on in order from there.
-let seen = -1;
+// The guide and free walking change places at any time. At every time the guide starts at its first stop, wherever the
+// visitor stands; once begun, it picks up at the stop nearest to the visitor and carries on in order from there. After its end it starts anew.
+let seen = -1; // the last stop seen at this time; -1: not begun, or told to the end
 // The guide speaks if the place has clips and the sound is on. On the guided path the words then show as captions; a road's cards keep their whole text.
 let clips = null, aloud = true, held = 0, rest = 0, looked = -9e3;
 const greeted = new Set(); // a road's meeting place says its words once, not on every return
@@ -142,7 +142,7 @@ function stopCard(i) { // stop i of the guided path: captions while the guide sp
 // The one caption at the foot of the picture: the guide and the roads all speak through it.
 function caption(title, html, i, n, last = ['end', 'Walk on freely'], first = null) {
   const b = $('stop'), btn = (go, name, main) => `<button class="btn${main ? ' main' : ''}" type="button" data-go="${go}">${esc(name)}</button>`; b.hidden = false; b.className = 'sheet js'; b.innerHTML = `<h2>${esc(title)}</h2>${html}<div class="row">${i ? btn(i - 1, 'Back') : first ? btn(...first) : '<button class="btn" type="button" disabled>Back</button>'}${i + 1 < n ? btn(i + 1, 'Next', true) : last ? btn(...last, true) : ''}<span class="soft">${i + 1} of ${n}</span></div>${voiceRow()}`; b.scrollTop = 0; voiceKeys();
-  b.querySelectorAll('[data-go]').forEach(q => { q.onclick = () => { const to = q.dataset.go; if (to === 'end') return stopTour(); if (to === 'onward') return onward(); if (moving?.pts.length) arrive(trail()[tour.i]); to === 'roads' ? hub('roads') : go(+to); }; });
+  b.querySelectorAll('[data-go]').forEach(q => { q.onclick = () => { const to = q.dataset.go; if (to === 'end') { if (tour && !tour.list) seen = -1; return stopTour(); } if (to === 'onward') return onward(); if (moving?.pts.length) arrive(trail()[tour.i]); to === 'roads' ? hub('roads') : go(+to); }; });
 }
 // A way on foot from where the visitor stands to a stop: straight there, or along the guided path, which leads everywhere. Null: there is none.
 function route(s) {
@@ -275,10 +275,15 @@ document.addEventListener('visibilitychange', () => { if (ear?.on) document.hidd
 for (const k of ['pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(k, () => ear?.wake(), true);
 
 // ---------- the menu ----------
-function closeMenu() { $('menu').hidden = true; $('more').setAttribute('aria-expanded', false); }
+function closeMenu() { $('menu').classList.remove('peek'); $('menu').hidden = true; $('more').setAttribute('aria-expanded', false); }
 $('more').onclick = () => { const on = $('menu').hidden; $('menu').hidden = !on; $('more').setAttribute('aria-expanded', on); if (on) { const h = $('head').getBoundingClientRect(), t = $('more').getBoundingClientRect(), m = $('menu'), y = Math.round(m.getBoundingClientRect().left < h.right ? Math.max(h.bottom, t.bottom) : t.bottom) + 8; m.style.top = `${y}px`; m.style.maxHeight = `calc(100dvh - ${y + 90}px)`; /* below the title, never over it */ $('intro').hidden = $('card').hidden = $('evid').hidden = true; $('menu').scrollTop = 0; const n = (place.path[phase.id] || []).length ? nearest() : -1; $('goto').querySelectorAll('[data-i]').forEach((b, i) => { b.toggleAttribute('aria-current', i === n); }); } };
 $('menu').querySelector('.shut').onclick = closeMenu;
 function list() { const L = place.path[phase.id] || [], R = (place.roads || []).filter(r => r.phase === phase.id); $('goto').innerHTML = (R.length ? '<h3>Follow a question</h3>' : '') + R.map(r => `<button type="button" data-road="${esc(r.id)}">${esc(r.name)}</button>`).join('') + (L.length ? `<h3>Go to</h3>${L.map((s, i) => `<button type="button" data-i="${i}">${esc(s.title)}</button>`).join('')}` : ''); $('goto').querySelectorAll('[data-road]').forEach(b => { b.onclick = () => takeRoad(R.find(r => r.id === b.dataset.road), far(place.path[phase.id][0]) > 30); }); $('goto').querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { closeMenu(); tour = { i: -1 }; const i = +b.dataset.i; arrive(place.path[phase.id][i]); go(i); }; }); }
+// How wide the visitor sees, in percent of the usual view; kept on this device for every place. While the slider moves, the rest of the menu steps aside.
+function widen(n, keep) { n = Math.max(70, Math.min(150, Math.round(n) || 100)); $('wide').value = n; $('wideness').textContent = `${n}%`; $('wide').setAttribute('aria-valuetext', `${n} percent`); view.widen(n / 100); dirty = true; if (keep) try { localStorage.cg_wide = n; } catch { /* private window: it lasts for this visit */ } }
+$('wide').oninput = () => { $('menu').classList.add('peek'); widen(+$('wide').value, true); };
+for (const k of ['change', 'pointerup', 'pointercancel', 'touchend', 'blur']) $('wide').addEventListener(k, () => $('menu').classList.remove('peek'));
+{ let n = 100; try { n = +localStorage.cg_wide || 100; } catch { /* no storage here */ } widen(n); }
 $('paint').onclick = () => { painted = !painted; $('paint').setAttribute('aria-pressed', painted); dress(); };
 
 // ---------- finds: marks in the scene that open a museum piece or a text ----------
@@ -309,7 +314,7 @@ try { await view.load(base); ratio = top(); size(); } catch (e) { fail('The 3D m
 const back = (Q.get('from') || '').split(',').map(Number), O = place.frame.origin, first = parseInt(Q.get('year')) || place.phases.find(p => p.onward || p.id === 'complete')?.year || place.phases[0].year;
 const [lat, lng, alt, gy] = back.length === 4 && back.every(Number.isFinite) ? back : [O.lat, O.lng, 1.2, first]; $('back').href = '/?' + new URLSearchParams({ year: gy, lat, lng, alt, site: place.site });
 $('years').innerHTML = place.phases.map(p => `<button type="button" data-id="${esc(p.id)}" aria-pressed="false">${esc(p.date)}</button>`).join(''); $('years').querySelectorAll('button').forEach(b => { b.onclick = () => { closeMenu(); const p = place.phases.find(q => q.id === b.dataset.id); setYear(p.year); enter(p.id, true); }; });
-$('tour').onclick = () => tour && !tour.strayed ? stopTour() : !stopsOf(phase) || seen < 0 && far({ at: phase.start.at }) < 12 ? startTour() : resume(); $('evb').onclick = () => { closeMenu(); setEvidence(!evidence); }; $('lines').onclick = () => { marks.show = 1 - marks.show; $('lines').setAttribute('aria-pressed', !!marks.show); view.reset(); dirty = true; }; $('info').onclick = () => closeMenu() || $('about').showModal(); $('free').onclick = () => { $('intro').hidden = true; canvas.focus(); }; $('guide').onclick = () => { if (place.guide && aloud && !ear?.on) $('ear').click(); startTour(); }; $('about').querySelector('.close').onclick = () => $('about').close();
+$('tour').onclick = () => tour && !tour.strayed ? stopTour() : seen < 0 ? startTour() : resume(); $('evb').onclick = () => { closeMenu(); setEvidence(!evidence); }; $('lines').onclick = () => { marks.show = 1 - marks.show; $('lines').setAttribute('aria-pressed', !!marks.show); view.reset(); dirty = true; }; $('info').onclick = () => closeMenu() || $('about').showModal(); $('free').onclick = () => { $('intro').hidden = true; canvas.focus(); }; $('guide').onclick = () => { if (place.guide && aloud && !ear?.on) $('ear').click(); startTour(); }; $('about').querySelector('.close').onclick = () => $('about').close();
 $('guide').disabled = $('free').disabled = true; const film = (place.stories || []).find(s => s.phase === opening(first).id && /^(https:\/\/|\/)/.test(s.url || '')); if (film) $('intro').querySelector('.row').insertAdjacentHTML('beforeend', `<a class="btn" href="${esc(film.url)}">Watch the story</a>`);
 if (opening(first) !== phaseFor(first)) setYear(told().year); await enter(opening(first).id); if (phase) { $('when').textContent = `${phase.date[0].toUpperCase()}${phase.date.slice(1)}: ${phase.text}${first > 0 && phase.to === null && first !== phase.year ? ` This is not how the ruins look in ${fmt(first)}.` : ''}`; $('guide').hidden = !stopsOf(told()); $('guide').disabled = $('free').disabled = false; const way = (place.roads || []).find(r => r.id === Q.get('road') && r.phase === phase.id); if (way) takeRoad(way); else { $('intro').hidden = false; rise(); } requestAnimationFrame(frame); }
 // For checks: hold the clock, stand somewhere, look somewhere, draw n frames of the finish.

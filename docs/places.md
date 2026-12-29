@@ -195,6 +195,10 @@ smaller surfaces, fewer blades of grass and simpler shapes sooner. The viewer lo
 when frames get slow. `?tier=1` shows the phone version on a computer, `?tier=2` the full one. While a
 visitor stands still, the picture is refined over about 20 frames.
 
+The menu has a slider, "Width of view" (70 to 150 percent of the usual view), for every place. The choice is kept on the
+visitor's device (`cg_wide`) and nowhere else. A guided stop's own `lens` still works on top of it. While the slider moves,
+the rest of the menu steps aside so the change can be seen.
+
 ## The place file
 
 It is made to be shared: a video story and the 3D place about one site should read the same dates,
@@ -212,7 +216,8 @@ phases and sources from it, so a correction shows in both.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
 - A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the phase with the most stops,
-  unless the year is exactly the phase's own `year` (picked on the time line). "Guided path" leads there from every phase.
+  unless the year is exactly the phase's own `year` (picked on the time line). "Guided path" leads there from a phase without stops.
+- At every phase the guided path starts at its first stop, also when the visitor changed the time in the middle of the place. Once begun, it picks up at the nearest stop; after its last stop it starts anew.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
   view at a stop, like a longer lens. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
   is what the guide turns to while it speaks: `on` (how the sentence begins), `look`, `lens`, and `find`, the id of a museum
