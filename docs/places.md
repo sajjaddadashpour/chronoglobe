@@ -161,6 +161,9 @@ stays exactly as it was.
 | `waves` | length (smaller is longer), steepness, unused, how far the swash climbs | `[.62, .30, 0, .10]` |
 | `brook`, `pool` | the same for flowing water (unused, steepness, speed, fineness across) and still water | |
 | `soak`, `deep` | what sea water swallows of red, green and blue in a metre, and its own colour | clear and cold |
+| `only` | `"water"`: only the water comes alive; the ground stays as the place draws it and no grass grows. The map of the ground can then be a stub | none |
+| `calm` | from 0 to 1, for harbours and lakes: no glitter far away, softer mirror images, hardly any foam | `0` |
+| `lanes` | from 0 to 1: seen from high up, lanes of wind on the water and sparks of sun that swell and fade | `0` |
 | `peat`, `peatdeep` | the same for brook and pools. Lower numbers give clear water | brown bog water |
 
 Cost: the code is about 30 KB (11 KB as sent), and the map 0.13 to 0.15 MB for each phase at 280 by 250 m. No pictures are added. The blades are worked out by the graphics
@@ -228,6 +231,7 @@ phases and sources from it, so a correction shows in both.
   says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
   `inside` (`[x0, x1, y0, y1]`: heard only within that room, from the start each time the visitor steps in) and `text`, shown
   while the visitor is near. `at` may be a list of points; the nearest counts. A file is fetched the first time the visitor comes within its reach.
+- `calls` (optional): `[how loud, how many times rarer, quiet seconds at the start]` for the animals, birds and hooves, when they get in the way. Carthage uses `[0.28, 6, 45]`.
 - `music` (optional): a quiet piece under everything, as `{"file", "element", "volume", "phases", "where"}`, or a list of them.
   `where` may be `indoors` or `outdoors`; one gives way to the other at the door. It loops, and drops while a voice speaks in a
   room. Its record says what is known of the music and that ours is invented. Under a roof the wind, leaves, animals and the
@@ -508,3 +512,32 @@ The Church of the Intercession in the rebuilt Sich on Khortytsia, Zaporizhzhia, 
   the whole guide, and no real phone was used.
 
 `tools/places/ways.mjs <slug> --write` was made for this place: it finds the corners that a guided path needs to go round walls and up stairs, by the visitor's own rules, for any place.
+
+## Carthage: sources and what still needs checking
+
+The two harbours on a morning about 150 BCE, the town and the hill Byrsa on the afternoon of the same day (149), the siege (147), the channel with
+slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on to the town and to the siege.
+
+- Everything is modelled by us from published measures and descriptions. There is no photograph, scan or traced plan in it, except two museum pictures
+  behind the `finds` marks, which The Met gives away free. Tunisia's heritage code (law 94-35) was read in 2026: we found no rule that holds back a free site
+  with its own models. This is our reading, not legal advice; read it again before the site earns money.
+- Main sources: Appian, Punic Wars 93 to 131, who used Polybius, an eyewitness; what the British dig of the 1970s published about the island (Hurst); the French
+  dig on Byrsa (Lancel); the wreck of Marsala. `place.json` lists all of them with what each one supports.
+- Measured: the size of the ring and the island, the width of the berths, the slope of the ramps, the outline of the admiral's building, the plan of the houses.
+- Guessed: where the square and the temples stood, the pattern of the town, which house stood where, heights and roofs of the sheds, the double wall, the ships' colours,
+  the lie of the old shore and of the mouth dug in 147. Each is listed under `assumed`.
+- Debated, and said so in the guide: whether the stone sheds are older or younger than the war with Hannibal, how many ships they held, houses of six floors, the
+  tale of the oxhide, and above all the Tophet, where both readings are told and nothing is acted out.
+- Land: open elevation data (`terrain.py`), changed by hand near the old shore.
+- The Punic line is from the comedy Poenulus of Plautus (`voices.py`). Copyists handed it down badly; no specialist has checked our sounds.
+- `tools/places/carthage`: `terrain.py`, `surfaces.py`, `sculptures.py`, `people.py`, `voices.py` and `music.py` write what `build.mjs` does not.
+- To check: Hurst and Stager's paper of 1978 could not be opened by us, so measures come from later summaries. No specialist has read the texts, nobody has listened to the
+  whole guide, and no real phone was used.
+- After Sajjad's walk (29 December 2026) the houses, storehouses, walls and towers were built again (`facade.mjs`): uprights with small stones between, deep windows, framed doors,
+  beam ends, rooms to look into. Doors, thresholds, hollow cornices and this way of building a wall are known from digs; windows, shutters, balconies, lofts and hoists are ours.
+- `hammers.py` makes the hammering heard near the new ships in 147 BCE (Appian, section 121). Nothing was recorded.
+- Quays and the feet of the sheds go down to the bed of the harbour, because the water is clear enough to see them. A sheet that ends in the air shows at once: run `floating.py` (Petra's branch) here too.
+- The houses round the square have windows, floors, balconies and stone feet on every side, and broad kerbs lie on the slope below them. All of this is our guess, as is the clay on the roofs of the ship sheds.
+- `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
+  lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
+- On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
