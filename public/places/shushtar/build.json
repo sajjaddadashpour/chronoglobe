@@ -1,0 +1,46 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/shushtar/place.json": "aae2ae6e34f350ccf70f0cfa160cef9cf46b3e29582971eb395a4a937b13e7d7",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/shushtar/model.mjs": "7bec6887de984861dc8ad03543db5d5dba67cb47ab955b4648ee09597ecef008",
+  "public/places/shushtar/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/shushtar/gorge.mjs": "920fd28b30bea025b95b32479d20537c97e52fdff3053733ae01cc257ae85349",
+  "tools/places/shushtar/land.json": "558a33c3f6cbd266fed3d0e7825e6545e57f9291fb93816f4d80fba69f8208db",
+  "tools/places/shushtar/land.mjs": "b01358ec0315fb77008bb98ad4fd966f129014e02d201b8808ca0aca41366c4e",
+  "tools/places/shushtar/shapes.mjs": "d7ac23b613d3893301a724c4a1393c16be446c968b4eec21366b3653ce6474c0"
+ },
+ "phases": {
+  "mills": {
+   "elements": [
+    "canals",
+    "dam",
+    "dariun",
+    "doublebridge",
+    "gargar",
+    "gorge",
+    "greatstair",
+    "land",
+    "mills",
+    "millstones",
+    "palms",
+    "pool",
+    "river",
+    "town",
+    "tunnels",
+    "way"
+   ],
+   "triangles": 1946692,
+   "bytes": 6360440,
+   "shape": "1ea3d2d7a824cbf7fc903ec5c374f7b3dd212e918c7c398d875252fc51b0e1d1",
+   "files": {
+    "model-mills.glb": "40eafc99f1ef6675ab4474aa7c26217ad1bb62bcc530a0bf7254d8ddd2cb8139",
+    "walk-mills.json": "606200e33a2b6da7ee7293bd508bdee25c60578d90c1e5d4085a43b1acc583db",
+    "nature-mills.bin.gz": "ff38a530e9a742be911ae4a1d1d015327ed0340a6836ccdb70a63b5299eca747"
+   }
+  }
+ }
+}
