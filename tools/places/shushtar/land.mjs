@@ -59,6 +59,6 @@ export class Land {
 // Flowing water along a line [x, y, half width, level]: metres along and -1 to 1 across go with it, so that it runs the right way.
 export function stream(S, el, P, { mat = 'water', across = 2, level = null, scale = 1 } = {}) {
   const n = P.length - 1, run = [0]; for (let i = 1; i <= n; i++) run.push(run[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const g = new Geo(); g.t = [];
-  for (let j = 0; j <= across; j++) for (let i = 0; i <= n; i++) g.t.push(run[i] * scale, j / across * 2 - 1);
+  for (let j = 0; j <= across; j++) for (let i = 0; i <= n; i++) g.t.push(run[i] * scale, (j / across * 2 - 1) * Math.max(1, P[i][2] / 1.6)); // a wide river has more ripples across, not wider ones
   g.sheet(n, across, (u, v) => { const i = Math.round(u * n), a = P[Math.max(0, i - 1)], b = P[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, o = (v * 2 - 1) * P[i][2]; return [P[i][0] - (b[1] - a[1]) / l * o, P[i][1] + (b[0] - a[0]) / l * o, level ?? P[i][3]]; }); S.mesh(el, mat).add(g);
 }
