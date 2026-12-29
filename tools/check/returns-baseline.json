@@ -61,7 +61,6 @@
   "Sindh|1492|1765": "true: Sindh was a Mughal province in between and came to its own rulers, the Kalhoras, in the 18th century.",
   "Ethiopia|1600|1900": "true: Lost in the Oromo expansions of the 16th and 17th centuries, taken again by Menelik in the 1880s and 1890s.",
   "Madagascar|1810|1960": "true: a French colony in between",
-  "Mali|1500|1945": "two states with one name, centuries apart",
   "Serbia|1914|1994": "true: in Yugoslavia in between",
   "Kingdom of Mysore|1810|1871": "cannot tell: Eight cells on the edges of the kingdom. The page says who ruled Mysore, not where its border ran in 1810 or 1871. (From 1831 to 1881 the British governed it directly.)",
   "Lithuania|1938|1994": "true: in the USSR until 1990",
@@ -89,6 +88,15 @@
   "Azerbaijan|1920|1994": "true: Independent from 1918 to 1920, Soviet until 1991.",
   "Georgia|1920|1994": "true: Independent from 1918 to 1921, Soviet until 1991.",
   "Yemen|1857|1920": "true: The Ottomans held the highlands from 1872 to 1918.",
-  "French Guiana|1800|1820": "true: Portugal occupied it from 1809 to 1817."
+  "French Guiana|1800|1820": "true: Portugal occupied it from 1809 to 1817.",
+  "Mali|1500|1960": "two states with one name, centuries apart",
+  "Republic of China|1914|1938": "wording: the 1920 and 1930 maps say Chinese Warlords, who fought over the same republic",
+  "Republic of China|1914|1945": "true: Japan held the cities and railways of the north and the lower Yangtze from 1937 to 1945",
+  "Khanate of Khiva|1740|1815": "wording: the maps of 1765 to 1810 say central Asian khanates, and Khiva was one of them",
+  "Khanate of Khiva|1530|1815": "wording: the maps of 1600 to 1810 say central Asian khanates there, and Khiva was one of them",
+  "Safavid Empire|1530|1650": "true: the Ottomans held Tabriz from 1585 to 1603",
+  "Russian Empire|1740|1815": "cannot tell: the steppe south and east of Orenburg, which the maps of 1765 to 1810 leave to the khanates",
+  "Tonkin|1930|1945": "wording: the 1938 map says French Indochina, which Tonkin was part of",
+  "central Asian khanates|1600|1815": "cannot tell: a strip of the Tian Shan that the Qing claimed from the 1750s"
  }
 }

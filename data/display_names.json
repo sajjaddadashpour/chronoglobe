@@ -1115,5 +1115,45 @@
    "name": "Malaya and British Borneo",
    "source": "https://en.wikipedia.org/wiki/Federation_of_Malaya"
   }
+ ],
+ "Austrian Empire": [
+  {
+   "from": -99999,
+   "to": 1803,
+   "name": "Habsburg monarchy",
+   "source": "https://en.wikipedia.org/wiki/Habsburg_monarchy"
+  }
+ ],
+ "Khiva Khanate": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Khanate of Khiva",
+   "source": "https://en.wikipedia.org/wiki/Khanate_of_Khiva"
+  }
+ ],
+ "Kokand Khanate": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Khanate of Kokand",
+   "source": "https://en.wikipedia.org/wiki/Khanate_of_Kokand"
+  }
+ ],
+ "Watassid Morocco": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Wattasid Morocco",
+   "source": "https://en.wikipedia.org/wiki/Wattasid_dynasty"
+  }
+ ],
+ "China": [
+  {
+   "from": 1912,
+   "to": 1948,
+   "name": "Republic of China",
+   "source": "https://en.wikipedia.org/wiki/Republic_of_China_(1912–1949)"
+  }
  ]
 }

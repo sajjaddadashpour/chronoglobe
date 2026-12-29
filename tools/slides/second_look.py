@@ -171,6 +171,54 @@ MALWA_1500 = land((74.4, 21.7), (74.4, 24.6), (78.8, 24.6), (78.8, 21.7))
 MALWA_1100 = land((74.5, 21.8), (74.5, 24.4), (78.6, 24.4), (78.6, 21.8))
 DELHI = land((75.6, 28.0), (75.6, 29.6), (78.0, 29.6), (78.0, 28.0))
 BIHAR = land((83.5, 23.6), (83.5, 27.6), (88.0, 27.6), (88.0, 23.6))
+# Drawn on 29 December 2026 for 83 more cities (sources in data/changelog.json, 2026-12-29-*). By hand again, from the towns,
+# rivers and passes the sources name: 50 to 200 km rough.
+SOUTH_AMERICA = box(-82.0, -38.0, -34.0, 13.0)
+MAYNAS = box(-78.0, -6.2, -69.0, 1.0)            # the missions there began in 1638
+MAPUCHE_1600 = land((-75.0, -37.0), (-72.6, -37.3), (-71.7, -37.9), (-70.0, -38.6), (-70.0, -56.0), (-76.0, -56.0))    # south of the Biobio
+ARAUCANIA = land((-74.2, -37.0), (-72.6, -37.3), (-71.7, -37.9), (-71.0, -38.6), (-71.2, -39.6), (-74.2, -39.6))      # Valdivia was Spanish again from 1645
+CHARCAS = land((-69.0, -15.0), (-67.0, -16.2), (-65.6, -17.0), (-64.6, -18.2), (-64.2, -20.0), (-64.2, -22.2), (-69.0, -22.2))    # Cochabamba, Sucre, Potosi, Tarija
+NORTH_OF_NATAL = box(-60.0, -5.2, -34.0, 0.0)
+SOUTH_MOROCCO = box(-13.0, 27.0, 0.0, 32.6)
+TUNISIA = box(8.0, 32.0, 12.5, 37.8)
+IRAQ_1530 = land((44.6, 36.3), (43.3, 34.8), (41.0, 34.5), (40.5, 32.5), (44.0, 31.2), (48.0, 31.2), (49.5, 31.5), (50.5, 36.0), (46.0, 36.5))
+BASRA = box(43.5, 29.0, 49.5, 31.2)
+EAST_OF_KHIVA = land((62.0, 35.0), (62.0, 39.0), (61.6, 41.0), (63.5, 43.0), (63.5, 47.0), (71.5, 47.0), (71.5, 35.0))
+KOKAND = land((69.0, 39.6), (68.3, 40.6), (67.5, 42.0), (65.0, 44.0), (65.0, 45.6), (78.0, 45.6), (78.0, 39.0), (73.0, 39.4))
+BUKHARA = land((62.0, 35.0), (62.0, 39.0), (61.6, 41.0), (63.5, 43.0), (65.0, 44.0), (67.5, 42.0), (68.3, 40.6), (69.0, 39.6), (73.0, 39.4), (78.0, 39.0), (78.0, 35.0))
+KAZAN = land((45.8, 54.3), (46.2, 56.5), (48.5, 57.8), (52.4, 58.0), (53.5, 55.5), (50.5, 53.6))
+ASTRAKHAN = land((45.5, 45.0), (45.5, 48.6), (49.5, 48.6), (50.0, 45.0))
+DZUNGARIA = land((74.5, 42.4), (74.5, 47.5), (79.0, 49.5), (90.0, 49.5), (94.5, 47.0), (92.0, 43.6), (86.0, 42.6), (80.0, 42.0))
+MUGHAL_DELHI = land((75.8, 28.0), (75.8, 29.8), (78.4, 29.8), (78.4, 28.0))
+HERAT = land((60.0, 32.6), (60.0, 35.8), (63.4, 36.0), (64.4, 34.8), (63.8, 33.0), (62.0, 32.4))
+WEST_OF_103 = box(-125.0, 25.0, -103.0, 42.5)
+OCCUPIED_CHINA = land((111.0, 41.5), (111.3, 36.0), (113.2, 35.2), (114.2, 34.6), (115.2, 32.4), (113.8, 30.9), (114.2, 29.6), (117.0, 29.8), (119.4, 30.0), (122.5, 30.0),
+                      (123.5, 34.0), (122.8, 38.0), (118.8, 39.4), (119.8, 40.2), (117.5, 41.5))      # the cities and railways; much of the land between them was never held
+D_MT = (100, 'Axum')                             # the highland of Yeha and Aksum
+TIMUR_1500 = land((63.0, 37.0), (63.0, 42.0), (69.8, 42.0), (70.8, 41.2), (73.4, 41.0), (73.4, 39.4), (70.0, 37.0))      # Samarkand, Bukhara, Tashkent, Ferghana
+AVA = land((93.6, 19.2), (93.6, 25.2), (97.4, 25.2), (97.4, 19.2))
+HANTHAWADDY = box(93.6, 15.4, 98.4, 19.2)
+BURMA_PYU = land((94.2, 18.4), (94.2, 24.2), (96.6, 24.2), (96.6, 18.4))
+YUNNAN = box(97.4, 21.0, 112.0, 28.0)
+SOUTH_SUMATRA = land((101.0, -1.0), (105.0, -1.0), (107.0, -2.5), (107.0, -5.8), (102.0, -6.2), (100.4, -2.4))
+ALL_JAVA = land((104.9, -9.5), (104.9, -6.4), (105.75, -5.7), (110.0, -5.4), (116.0, -6.4), (116.0, -9.5))
+COELE_SYRIA = land((33.6, 29.5), (33.6, 33.4), (36.0, 33.4), (37.5, 33.0), (37.5, 29.5))
+NORTH_SYRIA = land((35.0, 33.4), (36.0, 33.4), (37.5, 33.0), (37.5, 29.0), (43.0, 29.0), (43.0, 42.0), (38.0, 42.0), (38.0, 38.0), (36.6, 37.2), (35.6, 36.6), (35.3, 35.0))
+CILICIA_BC = land((32.4, 35.9), (32.4, 36.7), (34.6, 37.7), (36.6, 37.8), (36.6, 37.2), (35.6, 36.6), (35.6, 35.9))
+SOUTH_CAUCASUS = land((40.0, 38.0), (40.0, 42.9), (43.5, 42.9), (45.5, 42.4), (47.6, 41.8), (48.7, 42.4), (51.0, 42.0), (51.0, 38.0))
+TBILISI = land((43.6, 41.1), (43.6, 42.2), (45.4, 42.2), (45.8, 41.2))
+IBERIA = land((42.7, 41.4), (43.2, 42.5), (45.6, 42.4), (46.3, 41.5), (45.3, 41.2), (44.4, 41.4))
+RAWWADIDS = land((44.6, 39.0), (44.3, 38.0), (45.2, 36.5), (48.2, 36.8), (48.6, 38.6), (47.8, 39.3))
+MISSISSIPPI = land((-92.6, 39.9), (-88.6, 40.4), (-86.4, 38.3), (-84.0, 36.6), (-82.4, 35.2), (-82.2, 32.4), (-85.4, 31.2), (-90.4, 31.4), (-92.6, 34.0))
+HEJAZ = box(36.0, 18.0, 46.5, 24.0)
+KABUL_GANDHARA = land((67.0, 33.2), (67.6, 35.4), (71.5, 36.0), (74.0, 34.6), (73.6, 32.6), (69.6, 32.4))
+EAST_AFGHANS = land((64.6, 32.6), (62.8, 36.2), (62.8, 40.0), (72.0, 40.0), (72.0, 32.0), (68.0, 31.0))
+MAURYAN_WEST = land((64.6, 30.0), (65.2, 33.0), (67.0, 35.3), (71.5, 36.0), (75.4, 34.0), (75.4, 28.0), (66.0, 27.0))
+TARIM = box(73.0, 38.2, 90.0, 42.0)
+TARIM_900 = box(73.0, 36.2, 106.0, 44.5)         # with Gansu and Dunhuang
+GAO = land((-1.6, 15.0), (-1.9, 17.3), (0.9, 17.3), (1.8, 15.0), (0.9, 14.0))
+SOUTH_NUBIA = box(29.0, 10.0, 39.5, 18.0)
+AXUM_NILE = box(30.0, 10.0, 36.3, 18.3)
 OLD = ('Khoisan', 'Bantu')
 SNAPS = [-10000, -8000, -5000, -4000, -3000, -2000, -1500, -1000, -700, -500, -400, -323, -300, -200, -100, -1, 100, 200, 300, 400, 500, 600, 700,
          800, 900, 1000, 1100, 1200, 1279, 1300, 1400, 1492, 1500]
@@ -482,6 +530,107 @@ STEPS = [
     ((1279,), 'Paramas', 'Paramara_dynasty', MALWA_1100, ('Sultanate of Delhi', 'minor Hindu kingdoms')),
     ((1400,), 'Vijayanagara', 'Vijayanagara_Empire', box(77.35, 8.0, 80.4, 15.0), ('Pandya state', 'Chola Empire')),
     ((1492, 1500), 'Malwa Sultanate', 'Malwa_Sultanate', MALWA_1500, ('Ahmadnagar', 'Berar', 'Rajastan')),
+    # 29 December 2026: 83 more cities, read on every map from 500 BC to 1960. South America first: 1600 had no shape at all
+    # from the Andes to the coast of Brazil.
+    ((1600,), 'Viceroyalty of Peru', 'Viceroyalty_of_Peru', Less([Less([(1650, 'Viceroyalty of Peru'), MAPUCHE_1600]), MAYNAS]),
+     ('Savanna hunter-gatherers', 'Amazon hunter-gatherers', 'Andean hunter-gatherers', 'Pampas cultures', 'Viceroyalty of New Spain', BARE)),
+    ((1600,), 'Viceroyalty of Peru', 'New_Kingdom_of_Granada', GRANADA, ('Viceroyalty of New Spain',)),
+    ((1530,), None, None, box(-77.2, 7.4, -74.9, 11.2), ('Viceroyalty of New Spain',)),        # Cartagena was founded in 1533
+    ((1600, 1650, 1700, 1715, 1720, 1740), 'Viceroyalty of Peru', 'Real_Audiencia_of_Charcas', CHARCAS,
+     ('Savanna hunter-gatherers', 'Amazon hunter-gatherers', 'Andean hunter-gatherers', None, BARE)),
+    ((1600,), 'Portuguese Brazil', 'Colonial_Brazil', Less([(1650, 'Portuguese Brazil'), NORTH_OF_NATAL]), ('Savanna hunter-gatherers', BARE)),
+    ((1600, 1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810, 1815, 1820, 1840, 1849, 1857), 'Mapuche', 'Mapuche', ARAUCANIA,
+     ('Viceroyalty of Peru', 'Chile', 'Andean hunter-gatherers', 'Pampas cultures')),
+    ((1600,), 'Mapuche', 'Mapuche', Shared([(1650, 'Viceroyalty of Peru', 'Mapuche'), ARAUCANIA]), (BARE,)),
+    ((1600,), None, None, Shared([(1530, None), SOUTH_AMERICA]), (BARE,)),
+    # Africa.
+    ((1600,), 'Saadi Sultanate', 'Saadi_Sultanate', ALL, ('Watassid Morocco',)),
+    ((1530,), 'Saadi Sultanate', 'Saadi_Sultanate', SOUTH_MOROCCO, ('Watassid Morocco',)),
+    ((1530,), 'Hafsid Caliphate', 'Hafsid_dynasty', TUNISIA, ('Ottoman Empire',)),
+    ((1600,), 'Pashalik of Timbuktu', 'Pashalik_of_Timbuktu', Less([WORLD, (1650, 'Songhai')]), ('Songhai',)),        # Dendi held out down the river
+    ((1945, 1947), 'French Sudan', 'French_Sudan', ALL, ('Mali',)),
+    # Iran, Iraq and Central Asia.
+    ((1530,), 'Safavid Empire', 'Safavid_Iran', (1715, 'Safavid Empire'), ('Ottoman Empire',)),
+    ((1530,), 'Safavid Empire', 'Safavid_Iran', IRAQ_1530, ('Ottoman Empire',)),
+    ((1530,), None, None, BASRA, ('Ottoman Empire',)),           # Arab emirs of its own
+    ((1650, 1700), 'Safavid Empire', 'Treaty_of_Zuhab', (1715, 'Safavid Empire'), ('Ottoman Empire',)),
+    ((1530, 1600, 1650, 1700, 1715, 1720, 1740), 'Khanate of Bukhara', 'Khanate_of_Bukhara', EAST_OF_KHIVA, ('Khiva Khanate',)),
+    ((1530,), KHANATES, 'Yarkent_Khanate', ALL, ('Bukara Khanate',)),
+    ((1815, 1820, 1840, 1849, 1857), 'Emirate of Bukhara', 'Emirate_of_Bukhara', BUKHARA, ('Turan',)),
+    ((1815, 1820, 1840, 1849, 1857), 'Kokand Khanate', 'Khanate_of_Kokand', KOKAND, ('Turan',)),
+    ((1815, 1820, 1840, 1849, 1857), None, None, box(45.0, 45.6, 80.0, 52.0), ('Turan',)),        # Kazakh steppe
+    ((1815, 1820, 1840, 1849, 1857), 'Khiva Khanate', 'Khanate_of_Khiva', ALL, ('Turan',)),
+    ((1530,), 'Kazan Khanate', 'Khanate_of_Kazan', KAZAN, ('Nogai Horde',)),
+    ((1530,), 'Astrakhan Khanate', 'Astrakhan_Khanate', ASTRAKHAN, ('Nogai Horde',)),
+    ((1650, 1700, 1715, 1720, 1740), 'Dzungar Khanate', 'Dzungar_Khanate', DZUNGARIA, (KHANATES,)),
+    ((1840, 1849, 1857), 'Herat', 'Herat_(1793–1863)', HERAT, ('Emirate of Afghanistan',)),
+    ((1765,), 'Mughal Empire', 'Mughal_Empire', MUGHAL_DELHI, ('Maratha Confederacy',)),
+    # Russia, Britain and America.
+    ((1740,), 'Russian Empire', 'Russian_Empire', ALL, (MUSCOVY,)),
+    ((1920,), 'Soviet Russia', 'Russian_Soviet_Federative_Socialist_Republic', ALL, ('USSR',)),
+    ((1930,), 'Ireland', 'Irish_Free_State', (1938, 'Ireland'), ('United Kingdom of Great Britain and Ireland',)),
+    ((1700,), 'New York', 'Province_of_New_York', ALL, ('New Amsterdam',)),
+    ((1530, 1600), 'Montauk', 'Montaukett', ALL, ('Montana',)),
+    ((1840,), 'Mexico', 'Santa_Fe_de_Nuevo_México', WEST_OF_103, ('Republic of Texas',)),
+    # Asia in the twentieth century.
+    ((1930,), 'Iraq (GB)', 'Mandatory_Iraq', ALL, ('Mesopotamia (GB)',)),
+    ((1938,), 'Iraq', 'Kingdom_of_Iraq', ALL, ('Mesopotamia (GB)',)),
+    ((1920, 1930), 'Tonkin', 'Tonkin_(French_protectorate)', (1945, 'Tonkin'), ('Annam',)),
+    ((1960,), 'North Vietnam', 'North_Vietnam', box(100.0, 17.0, 112.0, 24.0), ('Vietnam',)),
+    ((1960,), 'South Vietnam', 'South_Vietnam', ALL, ('Vietnam',)),
+    ((1938,), 'Japanese-occupied China', 'Second_Sino-Japanese_War', OCCUPIED_CHINA, ('Chinese warlords',)),
+    ((1938,), 'China', 'Republic_of_China_(1912–1949)', ALL, ('Chinese warlords',)),
+    ((1960,), 'China', 'Annexation_of_Tibet_by_the_People%27s_Republic_of_China', ALL, ('Tibet',)),
+
+    # Before 1500. Africa.
+    ((-500, -400), "D'mt", 'D%CA%BFmt', D_MT, ('West African cereal farmers',)),
+    ((-323, -300, -200, -100), 'Pre-Aksumite towns', 'Kingdom_of_Aksum', D_MT, ('West African cereal farmers', 'Damot')),
+    ((1200,), 'Zagwe kingdom', 'Zagwe_dynasty', ALL, ('Ifat',)),
+    ((400,), 'Noba', 'Noba', ALL, ('Meroe',)),
+    ((500,), 'Noba', 'Noba', AXUM_NILE, ('Axum',)),
+    ((1279, 1300, 1400), 'Alwa', 'Alodia', SOUTH_NUBIA, ('Makkura',)),
+    ((900, 1200), 'Gao', 'Gao_Empire', GAO, ('Tuaregs', 'Berber Tribes', 'Tuareg Nomadic Tribes')),        # 1000 and 1100 have no name there
+    # From the Aegean to the Indus.
+    ((-300,), 'Ptolemaic Kingdom', 'Coele-Syria', COELE_SYRIA, ('Kingdom of Antigonus',)),
+    ((-300,), 'Seleucid Kingdom', 'Seleucid_Empire', NORTH_SYRIA, ('Kingdom of Antigonus',)),
+    ((-300,), None, None, CILICIA_BC, ('Kingdom of Antigonus',)),       # Pleistarchus, for a few years
+    ((-300,), None, None, ATTICA, ('Kingdom of Antigonus',)),           # Athens had shut Demetrius out
+    ((-300,), 'Kingdom of Lysimachus', 'Lysimachus', box(26.0, 35.9, 42.0, 41.5), ('Kingdom of Antigonus',)),
+    ((-300,), 'Demetrius', 'Demetrius_I_Poliorcetes', ALL, ('Kingdom of Antigonus',)),      # Cyprus and what he kept in Greece
+    ((-300,), 'Mauryan Empire', 'Seleucid–Mauryan_war', MAURYAN_WEST, ('Seleucid Kingdom',)),
+    ((-200, -100), 'Arabs', 'Hejaz', ALL, ('Maan',)),
+    ((-1, 100, 200, 300), 'Arabs', 'Hejaz', HEJAZ, ('Himyarite Kingdom',)),
+    ((-1, 100, 200, 300), 'Kingdom of Iberia', 'Kingdom_of_Iberia', IBERIA, ('Alans', None)),
+    ((100, 200), 'Kushan Empire', 'Kushan_Empire', KABUL_GANDHARA, ('Suren Kingdom',)),
+    ((500,), 'Hephthalites', 'Hephthalites', EAST_AFGHANS, ('Sasanian Empire',)),
+    ((600,), 'Nezak Huns', 'Nezak_Huns', KABUL_GANDHARA, ('Hindu kingdoms',)),
+    ((800,), 'Turk Shahis', 'Turk_Shahis', KABUL_GANDHARA, ('Abbasid Caliphate',)),
+    ((800,), 'Abbasid Caliphate', 'Emirate_of_Tbilisi', SOUTH_CAUCASUS, ('Khazars',)),
+    ((900,), 'Emirate of Tbilisi', 'Emirate_of_Tbilisi', TBILISI, ('Khazars',)),
+    ((900,), None, None, SOUTH_CAUCASUS, ('Khazars',)),
+    ((1000,), 'Rawwadids', 'Rawadid_dynasty', RAWWADIDS, ('Armenia', 'Buwayhid Emirates')),
+    ((1279, 1300), 'Sultanate of Rum', 'Sultanate_of_Rum', ALL, ('Seljuk Caliphate',)),
+    ((1492, 1500), 'Timurid Emirates', 'Timurid_Empire', TIMUR_1500, ('Chagatai Khanate',)),
+    # Tibet, the Tarim and South-East Asia.
+    ((700,), 'Tang Empire', 'Protectorate_General_to_Pacify_the_West', TARIM, ('Tufan Empire',)),
+    ((900,), None, None, TARIM_900, ('Tibetan Empire',)),        # Karluks, Uyghurs and the lords of Dunhuang
+    ((900,), 'Nan Chao', 'Nanzhao', YUNNAN, ('Tibetan Empire',)),
+    ((900,), 'Tibet', 'Era_of_Fragmentation', ALL, ('Tibetan Empire',)),
+    ((-200,), 'Pyu city-states', 'Pyu_city-states', BURMA_PYU, ('Thai',)),
+    ((-200,), None, None, Less([WORLD, YUNNAN]), ('Thai',)),
+    ((1100, 1200), 'Kingdom of Pagan', 'Pagan_Kingdom', ALL, ('Pyu state', 'Bagan')),
+    ((1400,), 'Ava', 'Kingdom_of_Ava', AVA, ('Pagan',)),
+    ((1400,), 'Pegu', 'Hanthawaddy_Kingdom', HANTHAWADDY, ('Pagan',)),
+    ((1400,), None, None, ALL, ('Pagan',)),                      # Shan states and the coast of Arakan
+    ((1300, 1400), 'Majapahit', 'Majapahit', ALL_JAVA, ('Kediri', 'Srivijaya Empire')),
+    ((1400,), 'Majapahit', 'Majapahit', SOUTH_SUMATRA, ('Srivijaya Empire',)),
+    ((1300, 1400), None, None, ALL, ('Kediri',)),
+    ((1400,), None, None, ALL, ('Srivijaya Empire',)),
+    # The Americas.
+    ((1200,), 'Andean states and chiefdoms', 'Late_Intermediate_Period_(Andes)', ALL, ('Huari Empire', 'Tiahuanaco Empire')),
+    ((-323, -300, -200), 'Cuicuilco', 'Cuicuilco', ALL, ('Teotihuacan',)),
+    ((700,), 'Epiclassic city-states', 'Epiclassic', ALL, ('Teotihuacan',)),
+    ((1100, 1200, 1279, 1300), 'Mississippian culture', 'Mississippian_culture', MISSISSIPPI, ('Eastern North American hunter-gatherers',)),
 ]
 YEARS = sorted({y for s in STEPS for y in s[0]})
 
@@ -507,12 +656,12 @@ def step(year, features, new, article, shape, over, log=None):
             gained.append(ps)
             continue
         near = [p for p in ps if meets(p, shape)]
-        part = both(near, shape) if near else []
+        part, left = split(near, shape) if near else ([], [])
         if not part:
             out.append(f)
             continue
         gained.append(part)
-        rest = [p for p in ps if p not in near] + minus(near, shape)
+        rest = [p for p in ps if p not in near] + left
         if rest:
             out.append({**f, 'geometry': {'type': 'MultiPolygon', 'coordinates': rest}})
     if BARE in over:
@@ -545,11 +694,26 @@ def step(year, features, new, article, shape, over, log=None):
     return out + [{**first, 'geometry': {'type': 'MultiPolygon', 'coordinates': whole}} if first else feature(new, year, article, whole)]
 
 
+def moved(shape, push):
+    return [[[[x + push, y + push] for x, y in ring] for ring in poly] for poly in shape]
+
+
+def split(near, shape):
+    """What a shape takes from some polygons, and what it leaves. A cut that runs into a corner of a very large outline can
+    drop a ring; then the shape is moved by a few metres and tried again."""
+    for push in (0, 0.0007, -0.0007, 0.0019):
+        cut = moved(shape, push) if push else shape
+        part, left = both(near, cut), minus(near, cut)
+        if abs(size(part) + size(left) - size(near)) < 0.02 + size(near) / 1e5:
+            break
+    return part, left
+
+
 def glue(a, b):
     """a and b together. Where two hand-drawn lines nearly run along each other, join can drop a ring. Then b is moved by a
     few metres and joined again, and if that fails too the two stay apart, with a line between them."""
     for push in (0, 0.0007, -0.0007, 0.0019):
-        c = [[[[x + push, y + push] for x, y in ring] for ring in poly] for poly in b] if push else b
+        c = moved(b, push) if push else b
         one = join(a, c)
         if abs(size(one) - (size(a) + size(c) - size(both(a, c, 0)))) < 0.02:
             return one
@@ -622,7 +786,7 @@ CITIES = {
     'Taltal': (-70.2, -25.4, {1878: 'Chile', 1880: 'Chile', 1910: 'Chile'}),
     'Antofagasta': (-70.1, -23.4, {1878: 'Bolivia', 1880: 'Chile', 1910: 'Chile'}),
     'Lima': (-76.5, -12.05, {1880: 'Peru', 1910: 'Peru'}), 'La Paz': (-68.0, -16.6, {1880: 'Bolivia', 1910: 'Bolivia'}),
-    'Pskov': (28.4, 57.8, {1600: MUSCOVY, 1650: MUSCOVY, 1715: MUSCOVY, 1740: MUSCOVY}),
+    'Pskov': (28.4, 57.8, {1600: MUSCOVY, 1650: MUSCOVY, 1715: MUSCOVY, 1740: 'Russian Empire'}),
     'Riga': (24.5, 56.8, {1715: 'Sweden'}),
     'Sortavala': (30.7, 61.7, {1920: 'Finland', 1930: 'Finland', 1938: 'Finland', 1945: 'USSR'}),
 }
@@ -635,7 +799,7 @@ CITIES.update({
     'Blagoveshchensk': (127.5, 50.9, {1815: 'Manchu Empire', 1857: 'Manchu Empire', 1871: 'Russian Empire'}),
     'Kashgar': (75.99, 39.47, {1740: KHANATES, 1765: 'Qing Empire', 1810: 'Qing Empire'}),
     'Chisinau': (28.8, 47.0, {1810: 'Ottoman Empire', 1815: 'Russian Empire', 1914: 'Russian Empire', 1920: 'Romania'}),
-    'Riga (from 1721)': (24.5, 56.8, {1740: MUSCOVY, 1765: 'Russian Empire', 1785: 'Russian Empire'}),
+    'Riga (from 1721)': (24.5, 56.8, {1740: 'Russian Empire', 1765: 'Russian Empire', 1785: 'Russian Empire'}),
     'Lviv': (24.0, 49.8, {1765: 'Poland', 1783: 'Austrian Empire'}),
     'Colmar': (7.36, 48.08, {1857: 'France', 1871: 'Germany', 1910: 'Germany', 1914: 'German Empire', 1920: 'France'}),
     'Metz': (6.2, 49.1, {1857: 'France', 1871: 'Germany', 1914: 'German Empire', 1920: 'France'}),
@@ -698,6 +862,61 @@ CITIES.update({
     'Bari': (16.6, 41.0, {1100: 'Duchy of Apulia and Calabria', 1200: 'Kingdom of Sicily'}), 'Milan': (9.2, 45.5, {900: 'Kingdom of Italy'}), 'Aachen': (6.1, 50.8, {900: 'Lotharingia'}),
     'Preslav': (26.8, 43.15, {1100: 'Byzantine Empire', 1200: 'Bulgar Khanate'}), 'Beijing': (116.4, 39.9, {700: 'Tang Empire', 1200: 'Jurchen Jin', 1400: 'Ming Empire'}),
     'Benin City': (5.6, 6.3, {1715: 'Benin', 1880: 'Benin', 1765: 'Benin', 1857: 'Benin'}),
+})
+# 29 December 2026: one line for each reading that was mended that day.
+CITIES.update({
+    'Santiago (1600)': (-70.65, -33.45, {1600: 'Viceroyalty of Peru'}),
+    'Asuncion': (-57.63, -25.28, {1600: 'Viceroyalty of Peru'}),
+    'Potosi': (-65.75, -19.58, {1600: 'Viceroyalty of Peru', 1650: 'Viceroyalty of Peru', 1700: 'Viceroyalty of Peru', 1715: 'Viceroyalty of Peru', 1740: 'Viceroyalty of Peru'}),
+    'Sucre': (-65.26, -19.04, {1600: 'Viceroyalty of Peru', 1700: 'Viceroyalty of Peru', 1740: 'Viceroyalty of Peru'}),
+    'Cartagena': (-75.45, 10.3, {1600: 'Viceroyalty of Peru'}),
+    'Recife': (-35.1, -8.05, {1600: 'Portuguese Brazil', 1650: 'Portuguese Brazil'}),
+    'Salvador': (-38.45, -12.8, {1600: 'Portuguese Brazil'}),
+    'Temuco': (-72.6, -38.7, {1600: 'Mapuche', 1700: 'Mapuche', 1800: 'Mapuche', 1857: 'Mapuche', 1880: 'Chile'}),
+    'Marrakesh': (-7.99, 31.63, {1530: 'Saadi Sultanate', 1600: 'Saadi Sultanate'}),
+    'Fez': (-5.0, 34.03, {1530: 'Watassid Morocco', 1600: 'Saadi Sultanate'}),
+    'Tunis': (10.1, 36.75, {1530: 'Hafsid Caliphate', 1600: 'Ottoman Empire'}),
+    'Timbuktu': (-3.0, 16.77, {1530: 'Songhai', 1600: 'Pashalik of Timbuktu', 1945: 'French Sudan', 1960: 'Mali'}),
+    'Tabriz': (46.29, 38.07, {1000: 'Rawwadids', 1530: 'Safavid Empire', 1650: 'Safavid Empire', 1700: 'Safavid Empire'}),
+    'Baghdad (1530)': (44.37, 33.31, {1530: 'Safavid Empire', 1600: 'Ottoman Empire', 1930: 'Iraq (GB)', 1938: 'Iraq'}),
+    'Samarkand': (66.98, 39.65, {1492: 'Timurid Emirates', 1500: 'Timurid Emirates', 1530: 'Khanate of Bukhara', 1600: 'Khanate of Bukhara', 1700: 'Khanate of Bukhara', 1740: 'Khanate of Bukhara', 1815: 'Emirate of Bukhara', 1857: 'Emirate of Bukhara', 1871: 'Russian Empire', 1920: 'Soviet Russia'}),
+    'Khiva': (60.36, 41.38, {1530: 'Khiva Khanate', 1740: 'Khiva Khanate', 1840: 'Khiva Khanate'}),
+    'Kokand': (70.94, 40.53, {1815: 'Kokand Khanate', 1857: 'Kokand Khanate'}),
+    'Kazan': (49.12, 55.79, {1530: 'Kazan Khanate', 1600: 'Tsardom of Muscovy', 1740: 'Russian Empire', 1920: 'Soviet Russia'}),
+    'Astrakhan': (48.03, 46.35, {1530: 'Astrakhan Khanate'}),
+    'Urumqi': (87.6, 43.8, {1650: 'Dzungar Khanate', 1740: 'Dzungar Khanate', 1765: 'Qing Empire'}),
+    'Herat': (62.2, 34.35, {1840: 'Herat', 1857: 'Herat', 1871: 'Afghanistan'}),
+    'Delhi (1765)': (77.21, 28.61, {1765: 'Mughal Empire'}),
+    'Dublin': (-6.4, 53.35, {1920: 'United Kingdom of Great Britain and Ireland', 1930: 'Ireland', 1938: 'Ireland'}),
+    'Belfast': (-6.0, 54.6, {1930: 'United Kingdom of Great Britain and Ireland'}),
+    'Albany': (-73.76, 42.65, {1650: 'New Amsterdam', 1700: 'New York'}),
+    'Santa Fe': (-105.94, 35.69, {1840: 'Mexico'}),
+    'Austin': (-97.74, 30.27, {1840: 'Republic of Texas'}),
+    'Hanoi': (105.85, 21.03, {1920: 'Tonkin', 1930: 'Tonkin', 1960: 'North Vietnam'}),
+    'Hue': (107.55, 16.4, {1920: 'Annam', 1960: 'South Vietnam'}),
+    'Beijing (1938)': (116.4, 39.9, {1938: 'Japanese-occupied China', 1945: 'China'}),
+    'Chongqing': (106.55, 29.56, {1938: 'China'}),
+    'Lhasa': (91.13, 29.65, {900: 'Tibet', 1938: 'Tibet', 1960: 'China'}),
+    'Aksum': (38.72, 14.13, {-500: "D'mt", -300: 'Pre-Aksumite towns', -1: 'Axum', 1200: 'Zagwe kingdom'}),
+    'Meroe': (33.75, 16.94, {300: 'Meroe', 400: 'Noba', 500: 'Noba', 1300: 'Alwa'}),
+    'Gao': (-0.04, 16.27, {900: 'Gao', 1200: 'Gao'}),
+    'Jerusalem (300 BC)': (35.22, 31.78, {-300: 'Ptolemaic Kingdom'}),
+    'Antioch': (36.16, 36.2, {-300: 'Seleucid Kingdom'}),
+    'Ephesus': (27.5, 37.94, {-300: 'Kingdom of Lysimachus'}),
+    'Kabul (more years)': (69.17, 34.53, {-300: 'Mauryan Empire', 100: 'Kushan Empire', 200: 'Kushan Empire', 500: 'Hephthalites', 600: 'Nezak Huns', 800: 'Turk Shahis'}),
+    'Mecca (before Islam)': (39.83, 21.42, {-200: 'Arabs', -1: 'Arabs', 300: 'Arabs'}),
+    'Tbilisi': (44.8, 41.75, {800: 'Abbasid Caliphate', 900: 'Emirate of Tbilisi', 1000: 'Kingdom of Georgia'}),
+    'Mtskheta': (44.72, 41.85, {-1: 'Kingdom of Iberia', 300: 'Kingdom of Iberia'}),
+    'Konya (1300)': (32.48, 37.87, {1279: 'Sultanate of Rum', 1300: 'Sultanate of Rum'}),
+    'Bagan': (94.9, 21.17, {-200: 'Pyu city-states', 1000: 'Kingdom of Pagan', 1100: 'Kingdom of Pagan', 1200: 'Kingdom of Pagan', 1279: 'Pagan'}),
+    'Ava': (95.98, 21.85, {1400: 'Ava'}),
+    'Pegu': (96.48, 17.33, {1400: 'Pegu', 1492: 'Pegu'}),
+    'Trowulan': (112.38, -7.55, {1300: 'Majapahit', 1400: 'Majapahit'}),
+    'Palembang': (104.6, -2.99, {1300: 'Srivijaya Empire', 1400: 'Majapahit'}),
+    'Cusco': (-71.97, -13.52, {1100: 'Huari Empire', 1200: 'Andean states and chiefdoms'}),
+    'Teotihuacan': (-98.84, 19.69, {-300: 'Cuicuilco', -100: 'Teotihuacan', 600: 'Teotihuacan', 700: 'Epiclassic city-states'}),
+    'Cahokia': (-90.06, 38.66, {1100: 'Mississippian culture', 1200: 'Mississippian culture', 1279: 'Mississippian culture', 1300: 'Mississippian culture'}),
+    'Kashgar (700)': (75.99, 39.47, {700: 'Tang Empire'}),
 })
 
 
