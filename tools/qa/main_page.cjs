@@ -74,7 +74,8 @@ const FOOT = `(()=>{const R=['#walks','#when','#sw','#play','#srch'].map(s=>[s,d
     if (!await open()) return; await rest(); say(await seen() === run(0), `it starts with the first ${n}`, await seen()); await p.shot('belt-' + name);
     const f = await p.ev(FOOT); say(!f.hits.length && !f.side.length && !f.wide, 'nothing overlaps or sticks out', [...f.hits, ...f.side].join());
     const tight = await p.ev(`[...new Set([...document.querySelectorAll('.belt span')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().top<e.parentElement.getBoundingClientRect().top-1).map(e=>e.textContent))].join()`); say(!tight, 'every name fits its tile', tight);
-    say(await p.until(`window.__seen()?.[0]===${JSON.stringify(names[1])}`, name + ' belt: it turns by itself', 25), 'it turns by itself, one place at a time', await seen());
+    await rest(); const from = names.indexOf((await p.ev('window.__seen()'))?.[0]); await p.until(`window.__seen()&&window.__seen()[0]!==${JSON.stringify(names[from])}`, name + ' belt: it turns by itself', 25); // it may have turned while the picture was taken
+    say(from >= 0 && await seen() === run(from + 1), 'it turns by itself, one place at a time', names[from] + ' > ' + await seen());
     // Tap a tile while the belt glides: the tile under the finger has to be the one that opens.
     await p.ev(`(()=>{const at=e=>e.target.closest('a')?.getAttribute('href')+e.target.closest('a')?.textContent;addEventListener(${JSON.stringify(phone ? 'touchstart' : 'mousedown')},e=>{window.__down=[at(e),window.__moves()]},true);document.addEventListener('click',e=>{window.__up=at(e);e.preventDefault();e.stopPropagation()},true)})()`);
     const mid = await p.ev(`(()=>{const r=document.querySelector('.belt').getBoundingClientRect();return [r.x+r.width*.6,r.y+r.height/2]})()`);
