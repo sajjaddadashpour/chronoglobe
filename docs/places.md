@@ -45,7 +45,7 @@ To make another one, start with [How to make the next place](#how-to-make-the-ne
 After changing `place.json` or the building code (`build.mjs` packs the models itself):
 
     node tools/places/build.mjs persepolis     # Node 18 or later, no packages, no network
-    node tools/places/check.mjs persepolis     # walks the guided path with the visitor's own rules
+    node tools/places/check.mjs persepolis     # walks from stop to stop just as the viewer does; fails if one is not reached
     python3 tools/places/bake.py persepolis complete   # only if a model changed; once for each phase
     python3 tools/places/fine.py persepolis complete   # after bake.py, for a place whose model.mjs exports `fine`; about 12 minutes
     node tools/places/pack.mjs public/places/persepolis/people.glb   # only after people.py or sculptures.py wrote the file anew

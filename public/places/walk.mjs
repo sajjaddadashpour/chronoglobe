@@ -57,5 +57,14 @@ export class Walk {
     }
     return p;
   }
+  // The way on foot from p past every one of pts, as steps [x, y, z] of 12 cm, or null where a wall, a ledge or an edge bars it. The guided walk follows
+  // these very steps, so it ends where it was meant to end on a slow computer and on a quick one. A wall that is only brushed is walked round.
+  way(p, pts) {
+    const out = []; for (const [x, y] of pts) for (let near = 1e9, spent = 0; ;) {
+      const d = Math.hypot(x - p.x, y - p.y); if (d < .06) break; const k = Math.min(.12, d) / d, ux = (x - p.x) * k, uy = (y - p.y) * k; if (d < near - .02) { near = d; spent = 0; } else if ((spent += .12) > 2.5) return null;
+      let q = null; for (const a of [0, .5, -.5, 1, -1, 1.45, -1.45]) { const c = Math.cos(a), s = Math.sin(a); if (q = this.to(p, ux * c - uy * s, ux * s + uy * c)) break; } if (!q) { if (d > .4) return null; break; } p = q; out.push([p.x, p.y, p.z]);
+    } return out;
+  }
+  to(p, dx, dy) { const x = p.x + dx, y = p.y + dy, z = this.floor(x, y, p.z); return z === null || p.z - z > STEP || this.blocked(x, y, z) ? null : { x, y, z }; }
   start(x, y, z = 1e6) { return { x, y, z: this.floor(x, y, z) }; } // without z: the highest floor here
 }
