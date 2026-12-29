@@ -50,7 +50,7 @@ function makeBelt(nav, places, tile) {
   for (const e of ['touchend', 'touchcancel']) belt.addEventListener(e, () => { finger = false; soon(); }, { passive: true });
   belt.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) hold(); }, { passive: true });
   belt.addEventListener('scroll', soon, { passive: true });
-  belt.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { stopped = true; end(); } });
+  nav.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; stopped = true; end(); e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
   nav.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; if (anim) anim.pause(); } });
   nav.addEventListener('pointerleave', () => { over = false; if (anim) anim.play(); });
   const [back, on] = turn.children, far = () => Math.max(1, Math.min(n, count - n));

@@ -2,7 +2,7 @@
 //     PORT=8080 python3 server.py &  node tools/qa/main_page.cjs http://localhost:8080 shots
 // Needs Node 22 and Chrome (CHROME=path), no packages. Pictures land in the folder given. See docs/main-page.md.
 const fs = require('fs'), os = require('os'), path = require('path'), { spawn } = require('child_process');
-const [BASE = 'http://localhost:8080', OUT = 'shots'] = process.argv.slice(2);
+const [BASE = 'http://localhost:8080', OUT = 'shots', ONLY] = process.argv.slice(2); // ONLY: 'places' or 'belt', to run half of it
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let bad = 0; const check = (ok, what, more = '') => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', what, more) };
 
@@ -65,15 +65,15 @@ const FOOT = `(()=>{const R=['#walks','#when','#sw','#play','#srch'].map(s=>[s,d
     const p = await page(b, w, h, phone), say = (ok, what, more) => check(ok, name + ' belt: ' + what, more);
     await p.cmd('Page.addScriptToEvaluateOnNewDocument', { source: `const F=fetch;window.fetch=(u,o)=>String(u).endsWith('/places/list.json')?Promise.resolve(new Response(${JSON.stringify(JSON.stringify({ places: many }))})):F(u,o);
       // The tiles that are seen whole, from the left; null while the belt lies between two tiles.
-      window.__seen=()=>{const b=document.querySelector('.belt').getBoundingClientRect(),v=[...document.querySelectorAll('.belt a')].map(a=>[a.querySelector('span').firstChild.data,a.getBoundingClientRect()]).filter(([,r])=>r.right>b.left+2&&r.left<b.right-2);return v.some(([,r])=>r.left<b.left-2||r.right>b.right+2)?null:v.map(x=>x[0])};
+      window.__seen=()=>{const b=document.querySelector('.belt').getBoundingClientRect(),v=[...document.querySelectorAll('.belt a')].map(a=>[a.querySelector('b').textContent,a.getBoundingClientRect()]).filter(([,r])=>r.right>b.left+2&&r.left<b.right-2);return v.some(([,r])=>r.left<b.left-2||r.right>b.right+2)?null:v.map(x=>x[0])};
       window.__moves=()=>getComputedStyle(document.querySelector('.belt>div')).transform!=='none'` });
     const open = async () => { await p.go('/?year=1914'); return p.until('document.querySelectorAll(".belt a").length>8&&window.__shown!==undefined', name + ' belt: it opens') };
     const names = many.map(x => x.site), run = i => Array.from({ length: n }, (_, k) => names[(i + k) % 8]).join('|'), seen = async () => ((await p.ev('window.__seen()')) || []).join('|'), rest = async () => { await p.until('!window.__moves()&&window.__seen()', name + ' belt: it comes to rest', 20) };
     await p.go('/about.html'); await wait(500); await p.ev('localStorage.cg_seen=1,localStorage.cg_hint=1');
     if (!await open()) return; await rest(); say(await seen() === run(0), `it starts with the first ${n}`, await seen()); await p.shot('belt-' + name);
-    if (process.env.TMP2 && name === 'phone') { await p.ev(`document.head.insertAdjacentHTML('beforeend','<style id=t2>#walks{--n:2!important}.belt{padding-right:1px}</style>')`); await wait(1500); await p.shot('belt-phone-two'); await p.ev(`document.getElementById('t2').remove()`); await wait(800); await open(); await rest() }
+    if (process.env.TMP2 && name === 'phone') { await p.ev(`document.head.insertAdjacentHTML('beforeend','<style id=t2>#walks{--n:2!important}</style>');document.querySelector('.belt').style.width='99.7%'`); await wait(1500); await p.shot('belt-phone-two'); await p.ev(`document.getElementById('t2').remove()`); await wait(800); await open(); await rest() }
     const f = await p.ev(FOOT); say(!f.hits.length && !f.side.length && !f.wide, 'nothing overlaps or sticks out', [...f.hits, ...f.side].join());
-    say(await p.ev(`[...document.querySelectorAll('.belt span')].every(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().top>=e.parentElement.getBoundingClientRect().top-1)`), 'every name fits its tile');
+    const tight = await p.ev(`[...new Set([...document.querySelectorAll('.belt span')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().top<e.parentElement.getBoundingClientRect().top-1).map(e=>e.textContent))].join()`); say(!tight, 'every name fits its tile', tight);
     say(await p.until(`window.__seen()?.[0]===${JSON.stringify(names[1])}`, name + ' belt: it turns by itself', 25), 'it turns by itself, one place at a time', await seen());
     // Tap a tile while the belt glides: the tile under the finger has to be the one that opens.
     await p.ev(`(()=>{const at=e=>e.target.closest('a')?.getAttribute('href')+e.target.closest('a')?.textContent;addEventListener(${JSON.stringify(phone ? 'touchstart' : 'mousedown')},e=>{window.__down=[at(e),window.__moves()]},true);document.addEventListener('click',e=>{window.__up=at(e);e.preventDefault();e.stopPropagation()},true)})()`);
@@ -89,11 +89,12 @@ const FOOT = `(()=>{const R=['#walks','#when','#sw','#play','#srch'].map(s=>[s,d
     if (!phone) await p.cmd('Input.dispatchMouseEvent', { type: 'mouseMoved', x: w / 2, y: 200 });
     await wait(6500); say(await seen() === now, 'an arrow stops it from turning by itself', await seen());
     if (phone) { // a swipe
-      await open(); await rest(); await p.cmd('Input.synthesizeScrollGesture', { x: mid[0], y: mid[1], xDistance: -160, speed: 600, gestureSourceType: 'touch' }); await wait(900); await rest(); const to = await seen(); say(to && to !== run(0), 'a swipe moves it, and it lines up again', to); await wait(6500); say(await seen() === to, 'a swipe stops it from turning by itself', await seen());
+      await open(); await rest(); const finger = (type, x) => p.cmd('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y: mid[1] }] });
+      await finger('touchStart', mid[0]); for (let d = 10; d <= 160; d += 15) { await finger('touchMove', mid[0] - d); await wait(20) } await finger('touchEnd'); await wait(900); await rest(); const to = await seen(); say(to && to !== run(0), 'a swipe moves it, and it lines up again', to); await wait(6500); say(await seen() === to, 'a swipe stops it from turning by itself', await seen());
     } else { // the keyboard
       const key = async (k, c) => { for (const type of ['keyDown', 'keyUp']) await p.cmd('Input.dispatchKeyEvent', { type, key: k, code: k, windowsVirtualKeyCode: c, ...(k === 'Enter' && type === 'keyDown' ? { text: '\r' } : {}) }) };
       await open(); await rest(); await p.ev('document.querySelector(".turn button:last-child").focus()'); const by = [];
-      for (let i = 0; i < 8; i++) { await key('Tab', 9); await wait(700); by.push(await p.ev(`(()=>{const a=document.activeElement,b=document.querySelector('.belt').getBoundingClientRect(),r=a.getBoundingClientRect();return a.closest('.belt')&&r.left>=b.left-2&&r.right<=b.right+2?a.querySelector('span').firstChild.data:'?'})()`)) }
+      for (let i = 0; i < 8; i++) { await key('Tab', 9); await wait(700); by.push(await p.ev(`(()=>{const a=document.activeElement,b=document.querySelector('.belt').getBoundingClientRect(),r=a.getBoundingClientRect();return a.closest('.belt')&&r.left>=b.left-2&&r.right<=b.right+2?a.querySelector('b').textContent:'?'})()`)) }
       say(by.join('|') === names.join('|'), 'Tab goes through every place once, and each comes into view', by.join()); await key('Enter', 13); say(await p.until('/^\\/place\\//.test(location.pathname)', name + ' belt: Enter opens', 30), 'Enter opens the place');
     }
     await p.cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); await open(); await rest(); await wait(7000); say(await seen() === run(0), 'it stands still for people who asked for less motion', await seen());
@@ -101,7 +102,7 @@ const FOOT = `(()=>{const R=['#walks','#when','#sw','#play','#srch'].map(s=>[s,d
     say(!p.errors.length, 'no script errors', p.errors.join(' | ').slice(0, 400));
   };
   // The phone sizes are what Safari leaves of an iPhone screen, upright and on its side.
-  for (const v of [['phone', 393, 711, true, .33], ['phone-side', 844, 340, true, .42], ['computer', 1440, 900, false, .26]]) await visit(v).catch(e => check(false, v[0], e.message));
-  for (const v of [['phone', 393, 711, true, 3], ['phone-side', 844, 340, true, 4], ['computer', 1440, 900, false, 4], ['wide', 1920, 1000, false, 6]]) await belt(v).catch(e => check(false, v[0] + ' belt', e.message));
+  if (ONLY !== 'belt') for (const v of [['phone', 393, 711, true, .33], ['phone-side', 844, 340, true, .42], ['computer', 1440, 900, false, .26]]) await visit(v).catch(e => check(false, v[0], e.message));
+  if (ONLY !== 'places') for (const v of [['phone', 393, 711, true, 3], ['phone-side', 844, 340, true, 4], ['computer', 1440, 900, false, 4], ['wide', 1920, 1000, false, 6]]) await belt(v).catch(e => check(false, v[0] + ' belt', e.message));
   b.close(); console.log(bad ? bad + ' wrong' : 'all right'); process.exit(bad ? 1 : 0);
 })();
