@@ -43,7 +43,7 @@ export function town(S, { city, at, el = 'houses', free, near, done, plants, rnd
   };
   const blocks = layout(city, 1185), lane = random(4711); let houses = 0, stones = 0;
   for (const B of blocks) {
-    const [bx, by] = mid(B.p), far = near(bx, by), close = far < 95; if (inPoly(city.palace, bx, by)) continue; let whole = true; const kept = [], plan = split(B.p, B.t, rnd, 118).map(H => split(H, B.t, rnd, 34)), rest = plan.flat().filter(R => R.length > 2 && area(R) >= 5 && !free.some(f => box(R, f))), outside = (m, u) => !rest.some(R => inPoly(R, m[0] + u[1] * .35, m[1] - u[0] * .35));
+    const [bx, by] = mid(B.p), far = near(bx, by), close = far < 85; if (inPoly(city.palace, bx, by)) continue; let whole = true; const kept = [], plan = split(B.p, B.t, rnd, 118).map(H => split(H, B.t, rnd, 34)), rest = plan.flat().filter(R => R.length > 2 && area(R) >= 5 && !free.some(f => box(R, f))), outside = (m, u) => !rest.some(R => inPoly(R, m[0] + u[1] * .35, m[1] - u[0] * .35));
     for (const rooms of plan) {
       houses++; const tone = tones[[0, 0, 1, 1, 2, 3][Math.floor(rnd() * 6)]], tall = rnd() < .52, court = rooms.length > 2 ? Math.floor(rnd() * rooms.length) : -1; let door = false;
       rooms.forEach((R, k) => {
@@ -54,7 +54,7 @@ export function town(S, { city, at, el = 'houses', free, near, done, plants, rnd
         if (close) { let open = null; const rich = rnd() < .3 ? 1 + (rnd() < .4) : 0;
           R.forEach((a, i) => { const b = R[(i + 1) % R.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], out = l > 1.4 && outside([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], u); if (!out) { S.mesh(el, tone).quad([...a, z0], [...b, z0], [...b, top - .13], [...a, top - .13]); return; }
             const gz = t => at(a[0] + u[0] * t + u[1] * .4, a[1] + u[1] * t - u[0] * .4), want = !door && l > 2.3 && !(yard && rnd() < .3), d = front(S, el, a, b, { z0, top, floor, up, yard, tone, gz, rnd: lane, far, rich, wantDoor: want, room: !yard && area(q) > 7, thick: .42, jar: () => jar(14) }); if (d) { door = true; if (d.open) open = [i, d]; } });
-          crest(S.mesh(el, tone), k => k ? inset(R, k) : R, R.length, .42, top, seed * 50); R.forEach((a, i) => { const j = (i + 1) % R.length; S.mesh(el, tone).quad([...q[j], floor], [...q[i], floor], [...q[i], top - .13], [...q[j], top - .13]); }); if (open) room(S, el, q, open[0], open[1], { rnd: lane, inPoly, thick: .42, jar: () => jar(14) }); }
+          crest(S.mesh(el, tone), k => k ? inset(R, k) : R, R.length, .42, top, seed * 50, far < 36); R.forEach((a, i) => { const j = (i + 1) % R.length; S.mesh(el, tone).quad([...q[j], floor], [...q[i], floor], [...q[i], top - .13], [...q[j], top - .13]); }); if (open) room(S, el, q, open[0], open[1], { rnd: lane, inPoly, thick: .42, jar: () => jar(14) }); }
         if (far < 130 && !yard && area(q) > 14) { const o = { x: c[0], y: c[1], z: floor, rot: B.t + Math.PI / 2 * Math.floor(rnd() * 4) }, k = rnd(); for (const n of k < .16 ? ['shade', 'reed'] : k < .32 ? ['jars'] : k < .44 ? ['mat', 'dry'] : k < .52 ? ['line', 'cloths'] : []) S.put(el, roofs[n][0], n, roofs[n][1], o); }
         if (yard && done && far < 260 && area(q) > 12) { const k = rnd(); if (k < .62) plants.put('town-trees', k < .16 ? 'fig' : k < .28 ? 'pomegranate' : k < .5 ? 'trellis' : k < .56 ? 'olive' : 'almond', c[0], c[1], g0, k < .5 && k > .28 ? .8 + .2 * rnd() : .72 + .25 * rnd(), false); }
       });

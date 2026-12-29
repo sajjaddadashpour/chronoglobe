@@ -165,6 +165,7 @@ stays exactly as it was.
 | `brook`, `pool` | the same for flowing water (unused, steepness, speed, fineness across) and still water | |
 | `soak`, `deep` | what sea water swallows of red, green and blue in a metre, and its own colour | clear and cold |
 | `peat`, `peatdeep` | the same for brook and pools. Lower numbers give clear water | brown bog water |
+| `meets` | `true` for a town with land round it: inside the map the ground is the living one, and at its edge it passes into the place's own fields and hills instead of ending in a line | off |
 
 Cost: the code is about 30 KB (11 KB as sent), and the map 0.13 to 0.15 MB for each phase at 280 by 250 m. No pictures are added. The blades are worked out by the graphics
 card, in three rings round the visitor: about 0.6 million triangles near the feet are redrawn as the wind moves (0.07 million on a phone), and the
@@ -326,6 +327,18 @@ brightens the fires.
   not how it was done.
 - The women's dress has the weakest basis. The men's follows pictures of Syrians in Egyptian tombs.
 - Not shown, and why: see `not_shown` in the place file.
+- Rebuilt in December 2026 round the clay tablets: guide, stories, things to tap, sounds, opening flight, light for every spot.
+- **Syria's law on antiquities** (Decree 222 of 1963, article 39 bis) does not allow ancient antiquities to be copied or imitated, and asks
+  for prior approval for moulds and models. Everything here is our own work from descriptions, and the site earns nothing, but the text has no
+  exception for that. This is our reading, not legal advice. Write to the antiquities authority (DGAM) and decide before it goes live.
+- The signs on the tablets come from Noto Sans Ugaritic (`reliefs.py`, `UGARITIC_FONT`). The poem is KTU 1.3 III 20-26, the alphabet tablet has the
+  size of RS 12.063 and its order, not its exact lines. The wedges on the letters say nothing. A scholar should read the tablets, the vowels in
+  `voices.py` and the English of the card.
+- The song (`music.py`) plays the string pairs of h.6 in the order of West 1994, which we know from a listing and not from the article itself.
+  Rhythm, speed and repeats are ours. The numbers beside the pairs are left out.
+- The letters in the guide are quoted from Archaeology magazine (2021) and Cline (2021, excerpts).
+- The house fronts (`front.mjs`) are our own: doors and windows cut into the wall, a room behind some doors, squared stone at corners and doorways.
+- Nobody has tried it on a real phone, and nobody has listened to the whole guide.
 
 ## Persepolis: sources and what still needs checking
 

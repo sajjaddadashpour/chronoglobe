@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
-"""Draw the stelae and woven pieces of the Ugarit model, with the tools made for Persepolis.
+"""Draw the stelae and woven pieces of the Ugarit model, and the written tablets, with flat.py.
 
-    python3 -m pip install numpy pillow scipy
-    python3 tools/places/ugarit/reliefs.py      # writes reliefs.json, relief-colour.webp, relief-form.webp
+    python3 -m pip install numpy pillow scipy fonttools brotli
+    UGARITIC_FONT=noto-sans-ugaritic-ugaritic-400-normal.woff2 python3 tools/places/ugarit/reliefs.py      # writes reliefs.json, relief-colour.webp, relief-form.webp
 
 Drawn from the written descriptions of the stelae: who stands there, what is worn, what is held, and the size of the
 stone. They are drawings in the manner of the carvings, not copies, and are left the colour of the stone.
 """
-import importlib.util
 import os
+import sys
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('persian', os.path.join(HERE, '..', 'persepolis', 'reliefs.py'))
-T = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(T)
-T.OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'ugarit')
-T.W, T.H = 2048, 2048
-STONE, RED_STONE = (222, 211, 188), (168, 104, 84)
+sys.path.insert(0, HERE)
+import flat as T  # noqa: E402
+
+T.W, T.H, T.FINE = 4096, 2048, 1.6
+STONE, RED_STONE, CLAY = (222, 211, 188), (168, 104, 84), (206, 170, 128)
+# The alphabet in the order of the tablet RS 12.063 (Damascus 5018), as Unicode has it too. The shapes of the signs come from Noto Sans
+# Ugaritic (OFL 1.1, npm @fontsource/noto-sans-ugaritic); give its woff2 file as UGARITIC_FONT. We press them into the clay.
+ABC = dict(zip('a b g ḫ d h w z ḥ ṭ y k š l m ḏ n ẓ s ʿ p ṣ q r ṯ ġ t i u ś'.split(), range(0x10380, 0x1039E)), **{'.': 0x1039F})
+TREE_AND_STONE = 'dm.rgm|iṯ.ly.w.argmk|hwt.w.aṯnyk|rgm.ʿṣ.w.lḫšt|abn.tant.šmm|ʿm.arṣ.thmt|ʿmn.kbkbm|abn.brq.dl|tdʿ.šmm'  # KTU 1.3 III 20-26, after the Ugarit-Portal, Göttingen (C. Steinberger, CC BY-SA 4.0)
 
 
 def stone(c):
@@ -82,7 +85,7 @@ def arch(P, w, h, c, r=.03):
     P.at(0, 0).groove([(r, .04)] + e + [(w - r, .04)], .014, -.008, smooth=False)
 
 
-def signs(P, x0, x1, y0, y1, n, c, seed, tall=False):
+def signs(P, x0, x1, y0, y1, n, c, seed, fine=1):
     """Rows of wedge marks. They are not a text."""
     rng = np.random.default_rng(seed)
     d = (y1 - y0) / n
@@ -93,24 +96,66 @@ def signs(P, x0, x1, y0, y1, n, c, seed, tall=False):
             for _ in range(rng.integers(2, 5)):
                 a, b = x + rng.random() * d * .5, y + (rng.random() - .5) * d * .45
                 v = rng.random() < .5
-                P.part([(a, b + d * .13, 1), (a + (d * .09 if v else d * .34), b + (d * .13 if v else d * .03), 1), (a + (d * .045 if v else 0), b - (d * .24 if v else d * .08), 1)], c, -.006, .004, smooth=False)
+                P.part([(a, b + d * .13, 1), (a + (d * .09 if v else d * .34), b + (d * .13 if v else d * .03), 1), (a + (d * .045 if v else 0), b - (d * .24 if v else d * .08), 1)], c, -.006 * fine, .004 * fine, smooth=False)
             x += d * .85
         if j:
-            P.groove([(x0, y + d / 2), (x1, y + d / 2)], .003, .002, smooth=False)
+            P.groove([(x0, y + d / 2), (x1, y + d / 2)], .003 * fine, .002 * fine, smooth=False)
+
+
+def written(P, lines, x0, y1, h, step, c, seed=1):
+    """Lines of the Ugaritic alphabet, left to right, each sign pressed into the clay as its few wedges."""
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    from fontTools.ttLib import TTFont
+    font = TTFont(os.environ['UGARITIC_FONT'])
+    glyphs, names, rng = font.getGlyphSet(), font.getBestCmap(), np.random.default_rng(seed)
+    tall = font['hhea'].ascent * .72
+    wide = max(sum(glyphs[names[ABC[q]]].width for q in line) for line in lines) * 1.02 / tall
+    h = min(h, (P.w - 1.7 * x0) / wide)  # the longest line fills the tablet
+    for j, line in enumerate(lines):
+        x, y = x0, y1 - j * step - h
+        for ch in line:
+            name = names[ABC[ch]]
+            pen = DecomposingRecordingPen(glyphs)
+            glyphs[name].draw(pen)
+            k, dx, dy, part = h / tall, rng.normal(0, .03) * h, rng.normal(0, .04) * h, []
+            for op, a in pen.value + [('closePath', ())]:
+                if op in ('moveTo', 'lineTo', 'qCurveTo', 'curveTo'):
+                    part.append((x + dx + a[-1][0] * k, y + dy + a[-1][1] * k, 1))
+                elif len(part) > 2:
+                    P.part(part, c, -.0011 * h / .006, .0009 * h / .006, smooth=False)
+                    part = []
+                else:
+                    part = []
+            x += glyphs[name].width * k * 1.02
+        if j and step > h * 1.3:
+            P.groove([(x0, y + h * 1.18), (x, y + h * 1.18)], .0003, .0002, smooth=False)
 
 
 def make():
     S = {}
+    c = CLAY
+    dark = type(c)(v * .52 for v in c) if isinstance(c, (tuple, list)) else c * .52  # shade and dust lie in the wedges
+    stone(c)
+    P = T.Panel(.056, .040, 11000, ground=c)
+    abc = list(ABC)[:30]
+    written(P, [abc[:8], abc[8:16], abc[16:24], abc[24:]], .0035, .037, .0062, .0088, dark)
+    S['tablet-abc'] = P
+    P = T.Panel(.13, .17, 4300, ground=c)
+    written(P, [list(q) for q in TREE_AND_STONE.split('|')], .009, .160, .0118, .0166, dark, 2)
+    S['tablet-baal'] = P
+    P = T.Panel(.09, .12, 3800, ground=c)
+    signs(P, .006, .085, .008, .112, 11, dark, 21, fine=.12)
+    S['tablet-letter'] = P
     c = STONE
     stone(c)
     P = T.Panel(.575, 1.44, 560, ground=c)  # Baal with the lightning: size after the Louvre
     arch(P, .575, 1.44, c)
-    god(P.at(.27, .275, .93), c)
+    god(P.at(.245, .275, .90), c)
     P.at(0, 0)
     for y, h in ((.235, .012), (.165, .020), (.085, .020)):  # the mountains, or the sea, under his feet
         x = np.linspace(.03, .545, 40)
         P.groove(np.stack([x, y + h * np.sin(x * 34 + y * 40) * (y < .23)], 1), .008, -.006, smooth=False)
-    gown(P.at(.415, .315, .27), c, 'pray')  # the king, small, under the god's arm
+    gown(P.at(.400, .315, .27), c, 'pray')  # the king, small, under the god's arm
     P.at(0, 0).part([(.36, .255, 1), (.475, .255, 1), (.475, .312, 1), (.36, .312, 1)], c, .012, .01)
     S['stela-baal'] = P
     P = T.Panel(.50, 1.18, 460, ground=c)
@@ -160,7 +205,3 @@ def make():
 T.make, T.REPEAT = make, {'textile'}
 if __name__ == '__main__':
     T.main()
-    p = os.path.join(T.OUT, 'reliefs.json')
-    s = open(p, encoding='utf-8').read().replace('persepolis/', 'ugarit/')
-    with open(p, 'w', encoding='utf-8') as fh:
-        fh.write(s)

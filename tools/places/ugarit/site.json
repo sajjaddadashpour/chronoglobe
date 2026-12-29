@@ -91,9 +91,9 @@
    0.52
   ],
   "sun_colour": [
-   3.6,
-   3.05,
-   2.35
+   3.45,
+   3.08,
+   2.6
   ],
   "zenith": [
    0.17,
@@ -165,7 +165,7 @@
   "adapt": 1.1,
   "exposure": 0.85,
   "sight": true,
-  "flame": 0.5,
+  "flame": 0.35,
   "edges": {
    "plaster": [
     0.05,

@@ -4,6 +4,7 @@
 // The shapes stay whole: nothing is left out or simplified. Positions are rounded to a millimetre, corners are put in an order
 // that repeats itself, and meshoptimizer (MIT, tools/vendor and public/vendor/three/libs) stores what is left. Browsers open it
 // through GLTFLoader (EXT_meshopt_compression). Every attribute, name and extra is kept.
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { MeshoptEncoder as E } from '../vendor/meshopt_encoder.mjs';
@@ -32,7 +33,8 @@ export function pack(bytes) {
     if (done.has(p.indices)) continue; done.set(p.indices, 1); const I = Uint32Array.from(read(p.indices)), names = Object.entries(p.attributes), total = j.accessors[p.attributes.POSITION].count, [map, count] = E.reorderMesh(I, true, true); for (const [name, i] of names) store(i, name, map, count);
     const a = j.accessors[p.indices], size = count > 65535 ? 4 : 2, raw = size === 4 ? I : Uint16Array.from(I); a.componentType = size === 4 ? 5125 : 5123; delete a.byteOffset; a.bufferView = keep(E.encodeIndexBuffer(new Uint8Array(raw.buffer), I.length, size), size, I.length, 'TRIANGLES', null); if (total < count) throw new Error('corners appeared from nowhere');
   }
-  for (const n of j.nodes) { const g = n.extensions?.EXT_mesh_gpu_instancing?.attributes; if (g) for (const [name, i] of Object.entries(g)) { if (done.has('i' + i)) continue; done.set('i' + i, 1); store(i, name); const v = views[views.length - 1]; if (v.byteStride) delete v.byteStride; } }
+  const first = new Map(); // a tree is wood, leaves and fruit, near and far: each part names the same spots, so they are kept once
+  for (const n of j.nodes) { const g = n.extensions?.EXT_mesh_gpu_instancing?.attributes; if (g) for (const [name, i] of Object.entries(g)) { if (done.has('i' + i)) continue; done.set('i' + i, 1); const d = read(i), key = name + createHash('sha1').update(new Uint8Array(d.buffer, d.byteOffset, d.byteLength)).digest('hex'), old = first.get(key); if (old !== undefined) { j.accessors[i] = { ...j.accessors[old] }; g[name] = old; continue; } first.set(key, i); store(i, name); const v = views[views.length - 1]; if (v.byteStride) delete v.byteStride; } }
   j.bufferViews = views; j.buffers = [{ byteLength: off }, { byteLength: plain, extensions: { [EXT]: { fallback: true } } }]; for (const k of ['extensionsUsed', 'extensionsRequired']) j[k] = [...new Set([...(j[k] || []), EXT])]; return write(j, chunks);
 }
 export function open(bytes) {

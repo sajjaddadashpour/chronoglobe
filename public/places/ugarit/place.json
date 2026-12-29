@@ -6,8 +6,8 @@
  "name": "Ugarit",
  "site": "Ugarit",
  "qid": "Q191369",
- "summary": "Port city of the Bronze Age on the Syrian coast, with the tower temple of the storm god Baal on its highest point. Destroyed about 1190 BCE and never rebuilt.",
- "reviewed": "2026-12-23",
+ "summary": "A trading city on the coast of Syria about 1200 BCE, where people wrote with one of the first alphabets, in its last years before the fire.",
+ "reviewed": "2026-12-29",
  "frame": {
   "_doc": "Plan axes in metres: x to plan east, y to plan north, z up from the floor of the temple porch. The origin is the middle of the porch.",
   "origin": {
@@ -32,7 +32,7 @@
    "to": -1901,
    "year": -2000,
    "date": "before c. 1900 BCE",
-   "text": "People had lived on this hill for thousands of years. We cannot show their town, so you see only the hill, the coast and Mount Sapan.",
+   "text": "The coast of Syria, about four thousand years ago. People had lived on this hill for thousands of years. We cannot show their town, so you see only the hill, the coast and Mount Sapan.",
    "start": {
     "at": [
      -2,
@@ -56,17 +56,30 @@
    "to": -1251,
    "year": -1300,
    "date": "c. 1300 BCE",
-   "text": "Two temple towers stand above the town. About 1250 BCE both collapse, perhaps in an earthquake.",
+   "text": "Ugarit, a trading city on the coast of Syria. Two temple towers stand above the town, and scribes begin to write with an alphabet of thirty signs.",
    "start": {
     "at": [
      -44,
-     -14.5
+     -18.4
     ],
     "look": [
-     -15,
-     -10,
-     1.6
-    ]
+     -2,
+     2,
+     6
+    ],
+    "above": {
+     "from": [
+      -150,
+      -175,
+      150
+     ],
+     "look": [
+      4,
+      -2,
+      -4
+     ],
+     "secs": 12
+    }
    },
    "sources": [
     "gilibert2021",
@@ -80,17 +93,30 @@
    "to": -1190,
    "year": -1200,
    "date": "c. 1200 BCE",
-   "text": "The temple of Baal stands again. Merchants, scribes and sailors fill the town, two generations before its end.",
+   "text": "Ugarit, on the coast of Syria, in its last years. Merchants, scribes and sailors fill the town. Here people wrote with one of the first alphabets, and wrote down the oldest song that survives with its music.",
    "start": {
     "at": [
      -44,
-     -14.5
+     -18.4
     ],
     "look": [
-     -15,
-     -10,
-     1.6
-    ]
+     -2,
+     2,
+     6
+    ],
+    "above": {
+     "from": [
+      -150,
+      -175,
+      150
+     ],
+     "look": [
+      4,
+      -2,
+      -4
+     ],
+     "secs": 12
+    }
    },
    "sources": [
     "gilibert2021",
@@ -104,17 +130,30 @@
    "to": null,
    "year": -1150,
    "date": "after c. 1190 BCE",
-   "text": "The town burned about 1190 BCE and was left. The walls fell and the earth covered them until a farmer struck a tomb in 1928.",
+   "text": "Ugarit burned about 1190 BCE and was left. The walls fell, and the earth covered them until a farmer struck a tomb in 1928.",
    "start": {
     "at": [
      -44,
-     -14.5
+     -18.4
     ],
     "look": [
-     -15,
-     -10,
-     -0.4
-    ]
+     -2,
+     2,
+     0
+    ],
+    "above": {
+     "from": [
+      -150,
+      -175,
+      150
+     ],
+     "look": [
+      4,
+      -2,
+      -4
+     ],
+     "secs": 12
+    }
    },
    "sources": [
     "kaniewski2011",
@@ -500,7 +539,7 @@
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "Illustration: nothing like this can be dug up.",
-   "what": "Awnings, baskets of fruit and storage jars.",
+   "what": "Awnings, baskets of fruit, storage jars, copper slabs in the shape of a hide, dyed cloth on lines.",
    "assumed": [
     "Everything."
    ],
@@ -508,6 +547,14 @@
     {
      "id": "gilibert2021",
      "says": "Describes open squares as places of market and meeting. The market is recorded for the Central Square, not for this one."
+    },
+    {
+     "id": "wiki-oxhide",
+     "says": "A stone mould for such copper slabs was found at Ras Ibn Hani, close by, and what a slab weighs."
+    },
+    {
+     "id": "soriga2017",
+     "says": "Heaps of crushed purple snails lay at the harbour, Minet el-Beida."
     }
    ],
    "phases": {
@@ -888,13 +935,13 @@
   {
    "id": "furnishings",
    "building": "temple",
-   "name": "Braziers, jars, benches and a curtain",
+   "name": "Braziers, jars, benches, a lyre and a curtain",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "Illustration: the furniture of the temple is not recorded.",
    "what": "Things a working temple needs.",
    "assumed": [
-    "Everything here."
+    "Everything here. The lyre has nine strings because the tablet with the song needs nine."
    ],
    "sources": [
     {
@@ -948,14 +995,23 @@
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "Illustration: the tablets are real, their shelves are a guess.",
-   "what": "Clay tablets put away on wooden shelves.",
+   "what": "Clay tablets on wooden shelves. Three kinds are drawn: the alphabet (the real text, at its true size), a page of the poem of Baal (the real text), and a letter whose wedges are only a pattern.",
    "assumed": [
-    "The shelves, and how the tablets were kept."
+    "The shelves, the table, and how the tablets were kept.",
+    "The wedges on the letters say nothing."
    ],
    "sources": [
     {
      "id": "met",
      "says": "Thousands of tablets were found in the city."
+    },
+    {
+     "id": "eupt",
+     "says": "The text of KTU 1.3 on the larger tablet."
+    },
+    {
+     "id": "wiki-alphabet",
+     "says": "The thirty signs and their order."
     }
    ],
    "phases": {
@@ -1095,6 +1151,90 @@
     "complete": "standing",
     "ruin": "absent"
    }
+  },
+  {
+   "id": "voice-priest",
+   "building": "priest",
+   "name": "Voice in the priest’s house: the poem of Baal in Ugaritic",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "The words are on a tablet from the house on this spot. The signs give the consonants. The vowels are worked out from related languages.",
+   "what": "With the sound on, a voice reads a few lines of the poem of Baal while you stand in this room.",
+   "assumed": [
+    "A computer speaks here, with a free voice made from recordings of a modern Farsi speaker. No person recorded these words.",
+    "Most of the vowels, the stress and the speed.",
+    "That anyone read aloud here."
+   ],
+   "sources": [
+    {
+     "id": "eupt",
+     "says": "The Ugaritic text and its reading."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "voice-square",
+   "building": "square",
+   "name": "Murmur of the town",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "dates": "illustration",
+   "why": "People talked in the square and in the lanes; nobody wrote down what they said.",
+   "what": "A faint murmur made of Ugaritic syllables in mixed order. It sounds a little like the language and says nothing.",
+   "assumed": [
+    "All of it. A computer speaks, with free voices."
+   ],
+   "sources": [
+    {
+     "id": "eupt",
+     "says": "The words from which we took the syllables."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
+  },
+  {
+   "id": "music",
+   "building": "temple",
+   "name": "The song to Nikkal, played on a lyre",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "why": "A tablet from the royal palace names, under the words of a prayer to the goddess Nikkal, the strings to play. It is the oldest song that survives with its music.",
+   "what": "In the temple hall and very softly outdoors you hear the string pairs of the tablet in their order, in the tuning that it names.",
+   "assumed": [
+    "Rhythm, speed, and that the two strings are plucked one after the other.",
+    "How often each pair is repeated, which we shortened.",
+    "That it was heard here. The tablet was found in the palace.",
+    "Our lyre is made by a computer."
+   ],
+   "sources": [
+    {
+     "id": "wiki-hurrian",
+     "says": "The find, the tuning, the first two lines of the notation, and that at least five readings give different tunes."
+    },
+    {
+     "id": "west1994",
+     "says": "The order of the string pairs."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "first": "standing",
+    "complete": "standing",
+    "ruin": "absent"
+   }
   }
  ],
  "not_shown": [
@@ -1130,7 +1270,7 @@
  "path": {
   "before": [
    {
-    "title": "An empty hill, for us",
+    "title": "A hill made of towns",
     "at": [
      -14,
      -40
@@ -1141,14 +1281,15 @@
      -60
     ],
     "via": [],
-    "text": "The sea lies a little over two kilometres to the west. The hill is a mound of older towns, one on top of the other.",
+    "text": "This is the coast of Syria, about four thousand years ago. It looks like a hill, but people made it. For some five thousand years they had built houses of earth here, one town on top of the ruins of the other, until the ground stood twenty metres above the plain. The sea lies a little over two kilometres to the west, with a sheltered bay for ships. We cannot show the town of that time, because too little of it has been dug. So you see only the hill, and what made it a good place to live.",
     "elements": [
      "ground",
      "sea"
-    ]
+    ],
+    "know": "The diggers cut a deep shaft and found town below town, down to the first farmers. The shape of the land today is measured from space; the bay was somewhat larger then."
    },
    {
-    "title": "Mount Sapan",
+    "title": "The mountain of the storm",
     "at": [
      -10,
      -60
@@ -1159,34 +1300,36 @@
      1100
     ],
     "via": [],
-    "text": "The peak in the north is the highest on this coast. Later stories made it the home of the storm god.",
+    "text": "The highest mountain of this coast stands in the north. When a storm comes in from the sea, clouds gather at its peak first, and the thunder rolls down from there. So it is no wonder that people said a god lives on it. Later they gave him a name, Baal, and built him a temple on this hill, in sight of his mountain. The mountain still stands on the border between Syria and Turkey.",
     "elements": [
      "sapan"
-    ]
+    ],
+    "know": "The poems of Ugarit place the home of Baal on this mountain, Sapan, today Jebel Aqra."
    }
   ],
   "first": [
    {
-    "title": "Square with the Stairway",
+    "title": "A hundred years earlier",
     "at": [
-     -33,
-     -17.4
+     -44,
+     -18.4
     ],
     "look": [
-     -8,
-     -7,
-     5
+     -2,
+     2,
+     6
     ],
     "via": [],
-    "text": "Lanes from the whole town end below the temple. Nobody has dug this square. It is worked out from the slope and from what was found at its edge.",
+    "text": "This is Ugarit in Syria, a trading city by the Mediterranean Sea, about a hundred years before its end. The year is around 1300 BCE. Lanes from the whole town come together on this square below the temple of Baal, the god of storms. The city is rich. Its kings pay tribute to the Hittites in the north and send friendly letters to Egypt in the south, and they trade with everyone. In a school somewhere in these streets, children are learning a new way to write, with only thirty signs.",
     "elements": [
      "square",
      "west-stairs",
      "houses"
-    ]
+    ],
+    "know": "The date of the alphabet is debated: some place it about 1300 BCE, others under King Ammistamru, about 1250 BCE. Nobody has dug this square. It is worked out from the slope and from what was found at its edge."
    },
    {
-    "title": "First altar court",
+    "title": "An altar in the open air",
     "at": [
      -5.2,
      -9.4
@@ -1214,16 +1357,17 @@
       -8.4
      ]
     ],
-    "text": "The court with its stepped altar belonged to the temple of Baal.",
+    "text": "The people of the town stayed outside, and so did the altar. Everyone in the court could see what was given to the god: a sheep, a goat, on great days a bull. The smoke rose past the tower into the sky, where he was thought to live. Even those who might never enter the temple could take part in the feast.",
     "elements": [
      "altar",
      "royal-statue",
      "gate",
      "precinct"
-    ]
+    ],
+    "know": "The altar and the wall round the court were dug up. The festivals are described on tablets from this city."
    },
    {
-    "title": "The twin tower",
+    "title": "Two towers",
     "at": [
      4.4,
      0.2
@@ -1287,35 +1431,97 @@
       6.6
      ]
     ],
-    "text": "A second temple rose to the south-east. We copied its upper parts from the temple of Baal, because the two are described as twins.",
+    "text": "From here you can see that Baal had a neighbour. A second temple stood to the south-east, almost a twin of his. For a long time it was called the temple of Dagan, because that god is named on two stones found beside it. Today some scholars doubt it. About 1250 BCE both towers fell, perhaps in an earthquake. If you go on to the last days of the city, you will find only one of them.",
     "elements": [
      "temple-east",
      "houses"
-    ]
+    ],
+    "know": "Its foundations are real. We copied the upper parts from the temple of Baal, because the two are described as twins."
    }
   ],
   "complete": [
    {
-    "title": "Square with the Stairway",
+    "title": "Where are we?",
     "at": [
-     -33,
-     -17.4
+     -44,
+     -18.4
     ],
     "look": [
-     -8,
-     -7,
-     5
+     -2,
+     2,
+     6
     ],
     "via": [],
-    "text": "Lanes from the whole town end below the temple. Nobody has dug this square. It is worked out from the slope and from what was found at its edge.",
     "elements": [
      "square",
-     "west-stairs",
-     "houses"
+     "houses",
+     "temple-walls"
+    ],
+    "text": "You are standing in Syria, two kilometres from the Mediterranean Sea. The year is about 1200 BCE. This city is Ugarit, and some seven thousand people live in it. All round it lie the great powers of the age: Egypt in the south, the Hittites in the north, Cyprus across the water. Ugarit has the harbour in the middle, and so a small city has grown rich. The tower in front of you is the temple of Baal, the god of storms. We came for something smaller. In this city, people wrote with one of the first alphabets in the world.",
+    "know": "The number of people is an estimate from the size of the town: six to eight thousand by one count, ten thousand by another. The temple’s foundations stood when it was dug. Its height is worked out from their thickness and from the stairs inside.",
+    "shows": [
+     {
+      "on": "The tower in front",
+      "look": [
+       0,
+       8,
+       9
+      ],
+      "lens": 1.2
+     }
     ]
    },
    {
-    "title": "Gods in stone",
+    "title": "The square below the temple",
+    "at": [
+     -28.9,
+     -12.7
+    ],
+    "look": [
+     -26.9,
+     -9.9,
+     -3.3
+    ],
+    "via": [],
+    "elements": [
+     "square",
+     "market",
+     "houses"
+    ],
+    "text": "Merchants meet here. The red-brown slabs on the ground are copper from Cyprus, cast in the shape of an animal hide so that two people can carry one. A single slab weighs between twenty and thirty kilos. Mix that copper with a little tin and you have bronze, the metal of every sword and every plough. The purple cloth is worth even more. Its colour comes from sea snails, and at the harbour people crush them in heaps. Somebody has to count all this, and write letters about it, in a town where eight different languages are read.",
+    "know": "A stone mould for such slabs was dug up at Ras Ibn Hani, a royal palace on the coast close by, with drops of copper round it. Heaps of crushed snails were found at the harbour. Nobody has dug this square: its stalls are our guess.",
+    "shows": [
+     {
+      "on": "The red-brown slabs",
+      "look": [
+       -27.2,
+       -9.9,
+       -3.8
+      ],
+      "lens": 1.7
+     },
+     {
+      "on": "The purple cloth",
+      "look": [
+       -23.4,
+       -25.6,
+       -2.9
+      ],
+      "lens": 1.6
+     },
+     {
+      "on": "Somebody has to count",
+      "look": [
+       -14,
+       -10,
+       -1
+      ],
+      "lens": 1
+     }
+    ]
+   },
+   {
+    "title": "The god of storms",
     "at": [
      -13.6,
      -12.5
@@ -1331,14 +1537,44 @@
       -12.5
      ]
     ],
-    "text": "Carved stones faced the town, so that people who might not go in could still see the gods. The tallest shows Baal with a club and a thunderbolt that turns into a plant.",
+    "text": "Few people were allowed inside a temple. So the gods came out to meet the town, carved on stones like these. This is Baal. His name means Lord. He swings a club above his head, and in front of him stands his spear. Look at its upper end: the lightning grows into a plant. The storm brings rain, and rain brings bread. In this country no great river waters the fields, as the Nile does in Egypt. If the autumn rain fails, people starve. The small figure below his arm is probably the king of Ugarit, standing under the god’s protection.",
     "elements": [
      "stelae",
      "west-stairs"
+    ],
+    "know": "The stone was found near this temple in 1932 and is in the Louvre in Paris. Ours is drawn after descriptions, not copied. That such stones stood here and faced the town is one scholar’s well argued view.",
+    "shows": [
+     {
+      "on": "This is Baal",
+      "look": [
+       -10.92,
+       -11.4,
+       -0.95
+      ],
+      "lens": 1.7
+     },
+     {
+      "on": "Look at its upper end",
+      "look": [
+       -10.92,
+       -11.62,
+       -0.55
+      ],
+      "lens": 2
+     },
+     {
+      "on": "The small figure",
+      "look": [
+       -10.92,
+       -11.62,
+       -1.3
+      ],
+      "lens": 2
+     }
     ]
    },
    {
-    "title": "Court and altar",
+    "title": "The queen and the bull",
     "at": [
      -5.2,
      -9.4
@@ -1362,16 +1598,37 @@
       -8.4
      ]
     ],
-    "text": "Sheep, goats and cattle were offered on the stepped altar, in the open air before the tower. A king in stone looks on.",
+    "text": "This is the altar. Sheep, goats and cattle were killed for the god here, in the open air, and most of the meat was eaten together afterwards. It was not only the king who gave. One tablet tells of Queen Thariyelli, who offered a bull on this hill. She was a powerful woman. Her son-in-law ran a trading house whose letters went to Egypt and Cyprus. Women in Ugarit could own houses and land, and a queen could own a great deal. The statue beside the altar shows a king. A piece of such a statue was found, but whose face it wore, we cannot say.",
     "elements": [
      "altar",
      "royal-statue",
      "gate",
      "precinct"
+    ],
+    "know": "The altar with its two steps was dug up on this spot. The tablets name the queen and her offering. That people shared the meat is known from the festivals described in the texts.",
+    "shows": [
+     {
+      "on": "This is the altar",
+      "look": [
+       0.3,
+       -7.1,
+       -0.2
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "The statue beside",
+      "look": [
+       -4.5,
+       -5.2,
+       0.2
+      ],
+      "lens": 1.5
+     }
     ]
    },
    {
-    "title": "The tower from below",
+    "title": "A tower for sailors",
     "at": [
      0.35,
      -13.4
@@ -1387,23 +1644,52 @@
       -10.6
      ]
     ],
-    "text": "The front is about 18 m high in this reconstruction. The builders set it on the highest point of the hill, where the whole town and every ship could see it.",
+    "text": "The front of the temple is about eighteen metres high, as tall as a house of six floors. The walls below are almost two metres thick, far more than a low building would need. And there were stairs inside. That is how we know that this was a tower. It stood on the highest point of the hill, so a crew far out at sea could steer for it. The builders laid large blocks of a yellow stone at the foot. It is an old sand dune turned to rock, full of tiny shells. Above that they set wooden beams between the stones, so that the walls could give a little when the earth shook.",
     "elements": [
      "temple-walls",
      "temple-top",
      "porch"
+    ],
+    "know": "The foundations and the first steps of the stairs were found. Olivier Callot worked out the height from them; other scholars think of a lower building. The beams are known from other large buildings of the town.",
+    "shows": [
+     {
+      "on": "And there were stairs",
+      "look": [
+       0.35,
+       8,
+       8
+      ]
+     },
+     {
+      "on": "The builders laid",
+      "look": [
+       -5.5,
+       -1.5,
+       0.6
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "Above that",
+      "look": [
+       -1,
+       -1.4,
+       6.3
+      ],
+      "lens": 1.4
+     }
     ]
    },
    {
-    "title": "Great hall",
+    "title": "The song",
     "at": [
      0.2,
      15.7
     ],
     "look": [
-     0.9,
-     7.5,
-     8.2
+     -3.1,
+     15.05,
+     1.35
     ],
     "via": [
      [
@@ -1435,14 +1721,42 @@
       13
      ]
     ],
-    "text": "Light falls from the tall window high above the door. The pillars and the thick walls carried floors, stairs and a roof that people used.",
+    "text": "Listen for a moment. The slow music in this hall follows a song that was written down in Ugarit, about thirty-three centuries ago. It is a prayer to Nikkal, the goddess of orchards and wife of the moon. Under the words, a scribe noted which strings of a lyre to play. No older song in the world has come down to us with its music. The signs name pairs of strings, but they do not tell how long to hold them, or whether to pluck them together. At least five scholars have worked out five different tunes. What you hear is one possible way, played by us.",
     "elements": [
      "temple-hall",
      "temple-walls"
+    ],
+    "know": "The tablet was found in the royal palace, not in this temple. The words are Hurrian, a language of the north. The names of the string pairs are read with confidence; rhythm and speed are ours.",
+    "shows": [
+     {
+      "on": "Listen for a moment",
+      "look": [
+       0.9,
+       7.5,
+       8.2
+      ]
+     },
+     {
+      "on": "Under the words",
+      "look": [
+       -2.95,
+       14.98,
+       1.22
+      ],
+      "lens": 2.2
+     },
+     {
+      "on": "What you hear",
+      "look": [
+       0.9,
+       7.5,
+       8.2
+      ]
+     }
     ]
    },
    {
-    "title": "Gifts of the sailors",
+    "title": "Anchors for a storm god",
     "at": [
      -3.7,
      12.9
@@ -1462,22 +1776,43 @@
       13.05
      ]
     ],
-    "text": "Sailors gave stone anchors to Baal, who ruled the storms. The largest found here weighs about half a ton.",
+    "text": "These stones with a hole are anchors. Sailors brought them up the hill as presents for Baal. Think of the storm that you survived, and then think of the god who sends storms. You would want to thank him. The smallest weigh a few kilos, the largest about half a ton. Somebody carried that from the harbour, two kilometres uphill. The red stone on the pillar was a gift too. It came from an Egyptian called Mamy, who served the king of Egypt as a scribe. Far from home, he prayed to the god of this place.",
     "elements": [
      "anchors",
      "mamy"
+    ],
+    "know": "The anchors were still lying here when the temple was dug. That they are thanks or prayers of sailors is the usual explanation. Mamy’s stone is in the Louvre and gives his name and his work.",
+    "shows": [
+     {
+      "on": "These stones with a hole",
+      "look": [
+       -5.7,
+       14.9,
+       0.7
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "The red stone",
+      "look": [
+       3.3,
+       12.75,
+       0.6
+      ],
+      "lens": 1.7
+     }
     ]
    },
    {
-    "title": "First terrace",
+    "title": "A letter from a hungry town",
     "at": [
      -3.6,
      0.2
     ],
     "look": [
-     -60,
      -30,
-     -4
+     -90,
+     -6
     ],
     "via": [
      [
@@ -1521,15 +1856,27 @@
       6.6
      ]
     ],
-    "text": "The stair climbs in the thickness of the building and comes out over the porch. Below lies the town, with the palace near its far edge.",
+    "text": "Below you is the town, a maze of lanes and flat roofs. In a house in its southern part, a merchant called Urtenu kept his papers. They were made of clay, so they are still here: about six hundred and fifty tablets. Kings wrote to this house. The letters of the last years are different. “If there is any goodness in your heart,” one of them says, “then send even the remainders of the grain I requested, and thus save me.” The rains had failed in many countries at once. The king of Ugarit wrote to Egypt: “In the land of Ugarit there is a severe hunger.”",
     "elements": [
      "temple-hall",
      "houses",
      "palace"
+    ],
+    "know": "The house of Urtenu was found in 1973 and has been dug since 1986. The letters are read by the Syrian and French team that studies them.",
+    "shows": [
+     {
+      "on": "In a house",
+      "look": [
+       30,
+       -190,
+       -14
+      ],
+      "lens": 1.3
+     }
     ]
    },
    {
-    "title": "Harbour in sight",
+    "title": "Enemy ships",
     "at": [
      -6.7,
      13
@@ -1565,15 +1912,35 @@
       16.7
      ]
     ],
-    "text": "From the main roof you see the bay of Minet el-Beida, where the ships of Ugarit lay. Steering for the tower brought a crew home.",
+    "text": "From this roof you can see the sea. One day, the watchers here saw ships that did not come to trade. The king wrote to Cyprus: “They have been setting fire to my cities, and have done harm to the land.” In another letter the enemy already stands at the border, and he begs: “Send me forces and chariots, and may my lord save me from the forces of this enemy!” His own soldiers and ships were far away, serving the king of the Hittites. Soon after 1200 BCE the whole town burned. Arrowheads lay scattered in the ash.",
     "elements": [
      "sea",
      "ships",
      "fields"
+    ],
+    "know": "Many books say that one of these letters was still in the oven when the town fell. Later work showed that it was not in an oven at all. The end is dated to between 1194 and 1190 BCE, from burnt seeds and an eclipse.",
+    "shows": [
+     {
+      "on": "From this roof",
+      "look": [
+       -2400,
+       -330,
+       -60
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "Soon after 1200",
+      "look": [
+       -60,
+       -60,
+       -4
+      ]
+     }
     ]
    },
    {
-    "title": "Facing Mount Sapan",
+    "title": "The palace of Baal",
     "at": [
      -2.4,
      9.4
@@ -1605,14 +1972,26 @@
       11.8
      ]
     ],
-    "text": "The peak on the horizon was the home of Baal in the myths. In the festival of the first wine the king offered a ram on a roof under the open sky.",
+    "text": "The peak on the horizon was the home of Baal. In the poem that people here told about him, he is the strongest of the gods, and yet he has no house of his own. He fights Yam, the Sea, and wins. Then a palace of silver and gold is built for him on that mountain. But Mot, Death, swallows him. The rain stops, and the fields crack. In the end Baal comes back, and the rain comes with him. Every autumn, at the festival of the first wine, the king climbed to a roof under the open sky and offered a ram.",
     "elements": [
      "sapan",
      "temple-top"
+    ],
+    "know": "The poem fills six tablets from the house of the high priest. The order of its parts is debated, and so is the question whether the story follows the seasons. The festival is described on a tablet; which roof was used is not known.",
+    "shows": [
+     {
+      "on": "The peak on the horizon",
+      "look": [
+       22600,
+       35400,
+       1100
+      ],
+      "lens": 1.8
+     }
     ]
    },
    {
-    "title": "The street behind",
+    "title": "Behind the front doors",
     "at": [
      20,
      -8.7
@@ -1716,24 +2095,45 @@
       -6.8
      ]
     ],
-    "text": "A back door led from the court to the street. Lanes here were 1.5 to 3 m wide, shaded by tall houses, and worked by porters and donkeys.",
+    "text": "A lane in Ugarit is between one and a half and three metres wide. Look at the walls. Rough stones with earth between them, and over it a coat of mud and straw that has to be renewed again and again. Where it has fallen off, you see the stones. Only corners and doorways are cut from squared blocks. Behind each door is a small court for air and light, a store with jars of oil and grain, and a stair up to the bedrooms. And under the floor of many houses lies a vault of fine stone, where the family buried its dead, and went on living above them.",
     "elements": [
      "rear-gate",
      "houses",
      "people",
      "animals"
+    ],
+    "know": "Hundreds of houses have been dug, with their thresholds, wells, ovens and tombs. The houses in this lane are laid out by the rules of those, not copied from single ones.",
+    "shows": [
+     {
+      "on": "Look at the walls",
+      "look": [
+       24.5,
+       -12.5,
+       -1.2
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "Behind each door",
+      "look": [
+       34,
+       -10.6,
+       -1.4
+      ],
+      "lens": 1.3
+     }
     ]
    },
    {
-    "title": "House of the High Priest",
+    "title": "Ilimilku signs his name",
     "at": [
      47.2,
      1
     ],
     "look": [
      52,
-     1.2,
-     -1.5
+     0.9,
+     -1.2
     ],
     "via": [
      [
@@ -1757,14 +2157,68 @@
       1
      ]
     ],
-    "text": "In a house on this spot scribes wrote the myths of Baal in an alphabet of thirty signs. The tablets were found here. The shelves are our guess.",
+    "text": "In a house on this spot lay the tablets with the great poems of Ugarit. We know who wrote them, because he signed. His name was Ilimilku. He came from a place called Shuban, and he was the pupil of Attanu, the chief of the priests. He pressed a cut reed into soft clay, turned it, and pressed again. Then the tablet dried. At the bottom of one of them he put his own name, his teacher’s and his king’s. Homer would not sing for another five hundred years. He is one of the first poets, or copyists, of this coast whose name we can still say.",
     "elements": [
      "priest-house",
      "tablets"
+    ],
+    "know": "The place of the house and its tablets are sure. The shelves are our guess. Whether Ilimilku made the poem or wrote down what he heard is still discussed.",
+    "shows": [
+     {
+      "on": "He pressed a cut reed",
+      "look": [
+       49.2,
+       0.4,
+       -1.75
+      ],
+      "lens": 1.5
+     }
     ]
    },
    {
-    "title": "The tower that was not rebuilt",
+    "title": "Thirty signs",
+    "at": [
+     47.95,
+     0.42
+    ],
+    "look": [
+     48.86,
+     0.36,
+     -1.74
+    ],
+    "lens": 2.4,
+    "via": [],
+    "elements": [
+     "tablets",
+     "priest-house"
+    ],
+    "text": "The small tablet is hardly longer than your thumb, and it changed the world. Elsewhere, a scribe had to learn hundreds of signs. Here there are thirty, one for each sound. Read them from left to right: a, b, g. That is the order in which children learned them, and it is still the order of our own letters: alpha, beta, gamma, or A, B, C. The larger tablet tells a secret of Baal: “the word of the tree, and the whisper of the stone.” When the town burned, these signs were forgotten. Their order was not. Other peoples of this coast carried it on, to the Greeks and to you.",
+    "know": "Both texts are real, sign for sign, and the small tablet has its true size. It is a school tablet, now in Damascus. Our letters do not come from these wedges, but from a sister alphabet with the same order.",
+    "shows": [
+     {
+      "on": "Read them from left",
+      "look": [
+       48.705,
+       0.268,
+       -1.863
+      ],
+      "lens": 11,
+      "find": "alphabet"
+     },
+     {
+      "on": "The larger tablet",
+      "look": [
+       49.12,
+       0.56,
+       -1.65
+      ],
+      "lens": 4.5,
+      "find": "tree-and-stone"
+     }
+    ]
+   },
+   {
+    "title": "What burned, and what stayed",
     "at": [
      65.6,
      -10.8
@@ -1792,16 +2246,27 @@
       -10.4
      ]
     ],
-    "text": "A second tower stood here until about 1250 BCE, when both collapsed. The town built only one again, and left this place as a platform with two inscribed stones.",
+    "text": "A second tower stood here. About fifty years ago, both towers fell, perhaps in an earthquake. The town could pay for only one of them again, and left this place empty, with two inscribed stones. Soon the whole town would be such a place. After the fire nobody came back to rebuild it. The people went elsewhere, and we do not know where. Yet the fire that ended Ugarit also baked its clay. Shopping lists, school lessons, a prayer with its tune, a hungry man’s letter: more than five thousand tablets lay in the ground until 1928, when a farmer’s plough struck the stone of a tomb.",
     "elements": [
      "platform",
      "stelae-dagan"
+    ],
+    "know": "The second temple and its two stones were dug up here. That it was never rebuilt is the view of Alessandra Gilibert. Many tablets were baked in the fire; others were only dried.",
+    "shows": [
+     {
+      "on": "Yet the fire",
+      "look": [
+       40,
+       -4,
+       2
+      ]
+     }
     ]
    }
   ],
   "ruin": [
    {
-    "title": "The stairway, left alone",
+    "title": "The silence after",
     "at": [
      -33,
      -17.4
@@ -1812,14 +2277,15 @@
      0
     ],
     "via": [],
-    "text": "Nobody built a great town here again. Walls of stone and earth slowly sank into mounds.",
+    "text": "This was Ugarit, a rich trading city on the coast of Syria. It burned about 1190 BCE, and now it is empty. Roofs have fallen in, and rain washes the earth out of the walls. Weeds grow where the market was. Other cities on this coast were built again. Here no one came back to live for about three hundred years. Even the name was lost. For three thousand years, people ploughed fields over these streets and did not know it.",
     "elements": [
      "square",
      "houses"
-    ]
+    ],
+    "know": "The date comes from burnt seeds, letters and an eclipse. Why nobody returned is not known. The ruin you see is our picture of about forty years after the fire."
    },
    {
-    "title": "What the diggers found",
+    "title": "What is certain",
     "at": [
      -5.2,
      -9.4
@@ -1847,15 +2313,16 @@
       -8.4
      ]
     ],
-    "text": "The altar, the massive foundations and the lowest courses of the walls are what is certain about this temple.",
+    "text": "This is what we really have of the temple: the altar, the massive foundations, the lowest rows of the walls, and the first steps of a stair. Everything above, in the other views, is worked out from them. In 1928 a farmer hit a stone with his plough, near the harbour, and under it was a tomb. A year later the digging began on this hill. Within days the diggers held a tablet with signs that nobody in the world could read. Scholars solved them in about a year.",
     "elements": [
      "altar",
      "temple-base",
      "temple-walls"
-    ]
+    ],
+    "know": "The first tablets were found in May 1929. Three scholars, working apart, had read most of the signs by the end of 1930."
    },
    {
-    "title": "Anchors in the ruin",
+    "title": "Still at anchor",
     "at": [
      0.2,
      15.7
@@ -1895,11 +2362,12 @@
       13
      ]
     ],
-    "text": "The stone anchors were still in the hall. They told the diggers that sailors had come here to thank Baal.",
+    "text": "The anchors never left. When the diggers cleared this hall, the gifts of the sailors were still lying where someone had put them down. The excavations at Ugarit went on for almost a century. Even during the war in Syria, Syrian archaeologists kept working here when they could. Thousands of tablets are read by now, and new ones are still being studied. So the city that people forgot has become one of the best known of its age, because it wrote things down.",
     "elements": [
      "anchors",
      "temple-walls"
-    ]
+    ],
+    "know": "The finds in the hall are recorded. The work during the war is described by the Syrian and French team."
    }
   ]
  },
@@ -1984,6 +2452,95 @@
    "opened": "excerpt",
    "cite": "British Museum EA 37991, wall painting from the tomb of Sobekhotep, about 1400 BCE, seen through a description at egypt-museum.com",
    "url": "https://www.britishmuseum.org/collection/object/Y_EA37991"
+  },
+  {
+   "id": "archives2021",
+   "tier": "journalism",
+   "opened": "yes",
+   "cite": "“The Ugarit Archives”, Archaeology magazine, July/August 2021, with Robert Hawley, Philip Boyes and Khozama al-Bahloul",
+   "url": "https://archaeology.org/issues/july-august-2021/letters-from/ugarit-bronze-age-archive/",
+   "note": "Source of the letters of the last years in English, of Urtenu’s house, Queen Thariyelli and the number of tablets."
+  },
+  {
+   "id": "cline2021",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Eric H. Cline, 1177 B.C.: The Year Civilization Collapsed, revised edition, Princeton University Press, 2021",
+   "url": "https://press.princeton.edu/books/paperback/9780691208015/1177-bc",
+   "note": "The letter to Cyprus, and why the story of the tablet in the oven is wrong."
+  },
+  {
+   "id": "eupt",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Edition des ugaritischen poetischen Textkorpus, University of Göttingen, KTU 1.3, edited by Clemens Steinberger, CC BY-SA 4.0",
+   "url": "https://eupt.uni-goettingen.de/",
+   "note": "The signs of KTU 1.3 III 20-26 on our larger tablet follow this edition."
+  },
+  {
+   "id": "wiki-alphabet",
+   "tier": "reference (Wikipedia)",
+   "opened": "yes",
+   "cite": "Wikipedia, \"Ugaritic alphabet\"",
+   "url": "https://en.wikipedia.org/wiki/Ugaritic_alphabet"
+  },
+  {
+   "id": "wiki-hurrian",
+   "tier": "reference (Wikipedia)",
+   "opened": "yes",
+   "cite": "Wikipedia, \"Hurrian songs\"",
+   "url": "https://en.wikipedia.org/wiki/Hurrian_songs"
+  },
+  {
+   "id": "west1994",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Martin L. West, \"The Babylonian Musical Notation and the Hurrian Melodic Texts\", Music & Letters 75, 1994",
+   "url": "https://doi.org/10.1093/ml/75.2.161",
+   "note": "The order of the string pairs, and a list of the rival readings."
+  },
+  {
+   "id": "wiki-oxhide",
+   "tier": "reference (Wikipedia)",
+   "opened": "yes",
+   "cite": "Wikipedia, \"Oxhide ingot\"",
+   "url": "https://en.wikipedia.org/wiki/Oxhide_ingot"
+  },
+  {
+   "id": "soriga2017",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Elena Soriga, study of purple in the ancient Near East, 2017",
+   "url": "https://iaassyriology.com/wp-content/uploads/Soriga_2017_ATS30-1.pdf",
+   "note": "Heaps of crushed murex shells at Minet el-Beida; their early date is discussed."
+  },
+  {
+   "id": "ilimilku",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Historian’s Hut, \"Ilimilku of Shuban, scribe of the ancient kingdom of Ugarit\", 2025",
+   "url": "https://thehistorianshut.com/2025/02/05/ilimilku-of-shuban-scribe-of-the-ancient-kingdom-of-ugarit"
+  },
+  {
+   "id": "met-baal",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, Smiting god, 1986.42",
+   "url": "https://www.metmuseum.org/art/collection/search/327231"
+  },
+  {
+   "id": "met-goddess",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, Seated goddess, 2003.294",
+   "url": "https://www.metmuseum.org/art/collection/search/329153"
+  },
+  {
+   "id": "met-stirrup",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, Terracotta stirrup jar, 74.51.759",
+   "url": "https://www.metmuseum.org/art/collection/search/240346"
   },
   {
    "id": "wiki",
@@ -2582,5 +3139,329 @@
   "people",
   "animals",
   "tablets"
+ ],
+ "finds": [
+  {
+   "id": "smiting-god",
+   "name": "A real god of storms",
+   "phases": [
+    "first",
+    "complete"
+   ],
+   "at": [
+    -3.5,
+    15.25,
+    1.2
+   ],
+   "face": [
+    0.5,
+    -0.86
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Bronze figure, 21 cm high",
+    "date": "about 15th to 14th century BCE",
+    "credit": "Purchase, Leon Levy and Shelby White Gift, 1986",
+    "alt": "Bronze figure of a striding god with a raised arm and a tall crown",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/327231",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/327231/1551333/main-image",
+    "number": "1986.42"
+   },
+   "text": [
+    "A small god with his arm lifted to strike, like the one on the stone outside. People gave such figures to temples all along this coast.",
+    "The museum gives the Levant as its home, not this town. We show it here because it belongs to the same faith."
+   ],
+   "sources": [
+    {
+     "id": "met-baal",
+     "says": "What it shows, its size, its date and where it may come from."
+    }
+   ]
+  },
+  {
+   "id": "seated-goddess",
+   "name": "A real goddess",
+   "phases": [
+    "first",
+    "complete"
+   ],
+   "at": [
+    4.45,
+    4.6,
+    0.75
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 12,
+   "museum": {
+    "what": "Copper alloy figure, 28 cm high",
+    "date": "14th to 13th century BCE",
+    "credit": "Purchase, Fletcher Fund and Joseph Pulitzer Bequest, 2003",
+    "alt": "Slender bronze figure of a seated goddess with one hand raised",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/329153",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/329153/2284803/main-image",
+    "number": "2003.294"
+   },
+   "text": [
+    "A goddess on a throne that is lost. One hand is raised, perhaps in blessing, and the other once held something.",
+    "She comes from Syria or its neighbours, from the time of Ugarit’s last kings. Which goddess she is, the figure does not tell."
+   ],
+   "sources": [
+    {
+     "id": "met-goddess",
+     "says": "What it shows, its size, its date and region."
+    }
+   ]
+  },
+  {
+   "id": "stirrup-jar",
+   "name": "A real jar for scented oil",
+   "phases": [
+    "first",
+    "complete"
+   ],
+   "at": [
+    -42.0,
+    -26.6,
+    -3.2
+   ],
+   "face": [
+    0.6,
+    0.8
+   ],
+   "reach": 16,
+   "museum": {
+    "what": "Clay jar, 14 cm high",
+    "date": "about 1200 to 1050 BCE",
+    "credit": "The Cesnola Collection, purchased by subscription, 1874–76",
+    "alt": "Small round clay jar with painted bands and a stirrup-shaped handle",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/240346",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/240346/2275013/main-image",
+    "number": "74.51.759"
+   },
+   "text": [
+    "A closed handle on top and a small spout beside it: a good way to pour costly oil drop by drop. Such jars were made in Greece and Cyprus and traded everywhere.",
+    "This one is from Cyprus, a day’s sail from Ugarit."
+   ],
+   "sources": [
+    {
+     "id": "met-stirrup",
+     "says": "What it is, its size, its date and origin."
+    }
+   ]
+  },
+  {
+   "id": "alphabet",
+   "kind": "text",
+   "name": "The thirty signs",
+   "phases": [
+    "first",
+    "complete"
+   ],
+   "at": [
+    48.7,
+    0.26,
+    -1.76
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 6,
+   "lines": [
+    [
+     "ʾa b g ḫ d h w z",
+     "a, b, g, kh, d, h, w, z",
+     "uga"
+    ],
+    [
+     "ḥ ṭ y k š l m ḏ",
+     "a deep h, a hard t, y, k, sh, l, m, th as in “this”",
+     "uga"
+    ],
+    [
+     "n ẓ s ʿ p ṣ q r",
+     "n, a hard z, s, a sound from the throat, p, a hard s, q, r",
+     "uga"
+    ],
+    [
+     "ṯ ġ t ʾi ʾu ś",
+     "th as in “thin”, gh, t, i, u, a second s",
+     "uga"
+    ]
+   ],
+   "text": [
+    "Read from left to right. Take away the signs for sounds that later languages lost, and you have the order of the Hebrew, Greek and Latin letters.",
+    "The last three signs were probably added later, to write other languages. How the lines were divided on the real tablet may differ a little from ours."
+   ],
+   "sources": [
+    {
+     "id": "wiki-alphabet",
+     "says": "The signs, their order, the last three letters, and how the order compares with later alphabets."
+    }
+   ]
+  },
+  {
+   "id": "tree-and-stone",
+   "kind": "text",
+   "name": "The whisper of the stone",
+   "phases": [
+    "first",
+    "complete"
+   ],
+   "at": [
+    49.08,
+    0.56,
+    -1.6
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 6,
+   "lines": [
+    [
+     "dm rgm iṯ ly w argmk",
+     "For I have a word, and I will say it to you,",
+     "uga"
+    ],
+    [
+     "hwt w aṯnyk",
+     "a message, and I will tell it again:",
+     "uga"
+    ],
+    [
+     "rgm ʿṣ w lḫšt abn",
+     "the word of the tree and the whisper of the stone,",
+     "uga"
+    ],
+    [
+     "tant šmm ʿm arṣ",
+     "the murmur of the heavens with the earth,",
+     "uga"
+    ],
+    [
+     "thmt ʿmn kbkbm",
+     "of the deeps with the stars.",
+     "uga"
+    ],
+    [
+     "abn brq dl tdʿ šmm",
+     "I understand the lightning that the heavens do not know.",
+     "uga"
+    ]
+   ],
+   "text": [
+    "Baal sends this to his sister Anat. He has a secret about the lightning, and he wants her to come to his mountain and hear it.",
+    "The signs on the tablet are the real text. The English is our own wording. Some words, such as “murmur”, are uncertain."
+   ],
+   "label": "debated",
+   "sources": [
+    {
+     "id": "eupt",
+     "says": "The Ugaritic text of KTU 1.3, column III."
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
+  "respell": {
+   "Ugarit": "oogareet",
+   "1200 BCE": "twelve hundred B C",
+   "1300 BCE": "thirteen hundred B C",
+   "1250 BCE": "twelve fifty B C",
+   "1190 BCE": "eleven ninety B C",
+   "1194": "eleven ninety four",
+   "1928": "nineteen twenty eight",
+   "1929": "nineteen twenty nine",
+   "1930": "nineteen thirty",
+   "1932": "nineteen thirty two",
+   "1973": "nineteen seventy three",
+   "1986": "nineteen eighty six",
+   "a, b, g": "A, B, G",
+   "A, B, C": "A, B, C"
+  }
+ },
+ "voices": [
+  {
+   "file": "voice-priest.mp3",
+   "element": "voice-priest",
+   "at": [
+    49,
+    1
+   ],
+   "inside": [
+    46.6,
+    52.4,
+    -1.9,
+    4
+   ],
+   "reach": 20,
+   "volume": 0.42,
+   "pause": 22,
+   "phases": [
+    "first",
+    "complete"
+   ],
+   "text": "Ugaritic, from the poem of Baal: “For I have a word, and I will say it to you… the word of the tree and the whisper of the stone.” A computer voice. The pronunciation is reconstructed."
+  },
+  {
+   "file": "voice-square.mp3",
+   "element": "voice-square",
+   "at": [
+    [
+     -32,
+     -17
+    ],
+    [
+     -38,
+     -25
+    ],
+    [
+     40,
+     -9
+    ]
+   ],
+   "reach": 26,
+   "volume": 0.05,
+   "pause": -1.6,
+   "phases": [
+    "first",
+    "complete"
+   ]
+  }
+ ],
+ "music": [
+  {
+   "file": "music-hall.mp3",
+   "element": "music",
+   "volume": 0.34,
+   "phases": [
+    "first",
+    "complete"
+   ],
+   "where": "indoors"
+  },
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.2,
+   "phases": [
+    "first",
+    "complete"
+   ],
+   "where": "outdoors"
+  }
  ]
 }

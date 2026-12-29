@@ -151,15 +151,15 @@ def limewash(S, rng):
     size, s = 3.6, S['sand']
     big, mid = noise(rng, 1, 5, 1.2), noise(rng, 5, 30, 1.2)
     brush = warp(noise(rng, 4, 110, .9, 1, .10), 9 * noise(rng, 1, 3), 14 * noise(rng, 1, 3))
-    worn = step(1.3, 2.4, noise(rng, 3, 40, .9))
+    worn = step(.2, 3, noise(rng, 2, 14, 1.1))
     crack = cracks(rng, 11, .0010, 2, 36, 50) * step(.5, 1.5, noise(rng, 1, 6))
-    c = s.coat((222, 212, 190), .24, .2)
-    c = paint(c, (232, 222, 198), .24 + .22 * big)
-    c = paint(c, (204, 188, 158), .12 + .15 * mid)
-    c = paint(c, (190, 164, 128), .55 * worn)
+    c = s.coat((224, 218, 204), .24, .2)
+    c = paint(c, (232, 227, 213), .24 + .13 * big)
+    c = paint(c, (208, 198, 178), .08 + .08 * mid)
+    c = paint(c, (204, 184, 150), .11 * worn)
     c = shade(c, 1 + .010 * brush, 1 - .26 * crack)
     a, b = slopes(.0032 * big + .0024 * mid + .0004 * brush - .0008 * worn - .0010 * crack, size)
-    return c, a + .16 * s.sx, b + .16 * s.sy, .92 - .45 * crack - .12 * worn, size
+    return c, a + .16 * s.sx, b + .16 * s.sy, .92 - .45 * crack - .02 * worn, size
 
 
 def earth(S, rng):
@@ -196,7 +196,18 @@ def reed(S, rng):
     return c, np.clip(a, -1.3, 1.3), np.clip(b, -1.3, 1.3), .35 + .65 * round_, size
 
 
-KINDS = [limestone, polished, masonry, ashlar, plaster, mudbrick, cedar, earth, steppe, rock, cloth, limewash, reed]  # the viewer knows the first ten by their place
+def hide(S, rng):
+    """The coat of cattle, donkeys and goats: short hair that lies down and turns a little, with worn and dusty spots."""
+    size = .7
+    hair = noise(rng, 24, 460, .25, .22, 1.6) + .6 * noise(rng, 60, 500, .2, .2, 1.8)
+    tuft = noise(rng, 7, 40, .7, .6, 1.2)
+    c = np.ones((N, N, 3)) * .72 * (1 + .12 * hair + .07 * tuft + .05 * noise(rng, 1, 6, 1))[..., None]
+    c = paint(c, (206, 190, 164), .22 * step(.7, 2.2, noise(rng, 2, 12, 1)))
+    a, b = slopes(.00009 * hair + .0007 * tuft, size)
+    return c, np.clip(a, -.9, .9), np.clip(b, -.9, .9), .7 + .1 * hair, size
+
+
+KINDS = [limestone, polished, masonry, ashlar, plaster, mudbrick, cedar, earth, steppe, rock, cloth, limewash, reed, hide]  # the viewer knows the first ten by their place
 
 
 def main():
@@ -221,9 +232,9 @@ def main():
             form[k, s] = np.clip(a, 0, 1) * 255 + .5
         meta.append({'name': fn.__name__, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))]})
         print(fn.__name__, meta[-1], 'slope', round(float(sx.std()), 3), flush=True)
-    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=78, method=5)
+    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=74, method=5)
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):
-        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(66, 66, 42)[k], method=5)
+        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(46, 46, 40)[k], method=5)
     Image.fromarray(np.concatenate(T.STONES).astype(np.uint8)).save(os.path.join(OUT, 'stones.webp'), lossless=True, method=6)
     with open(os.path.join(OUT, 'surfaces.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'_doc': 'Written by tools/places/ugarit/surfaces.py. Do not edit.', 'px': N, 'layers': meta}, fh, indent=1)
