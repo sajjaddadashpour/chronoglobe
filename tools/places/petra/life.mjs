@@ -1,7 +1,8 @@
 // People, animals and goods: who stands and walks where. All of it is illustration: that these things were done here is known, not by whom or on which spot.
 import { Geo, random } from '../lib.mjs';
-import { GT, jar, QB } from './city.mjs';
+import { frame, GT, jar, QB } from './city.mjs';
 import { ground, lines } from './land.mjs';
+import { TH } from './theatre.mjs';
 import { world } from './treasury.mjs';
 
 const seatOf = (x, y) => ground(x, y) + .06;
@@ -26,6 +27,8 @@ export function life(S) {
   who('elder', 131.4, 77.4, 128, 80); 
   // the road and the theatre
   who('girl', -392, 306, -400, 330); who('trader', -414, 322, -430, 300); who('leader', -412, 318, -414, 322); beast('donkey', -409, 316, 2.2); beast('camel-rest', -398, 340, .6); beast('camel-rest', -396, 346, 1.1); beast('camel', -406, 412, 1.5); who('porter', -404, 410, -406, 416);
+  { const z0 = ground(TH.x + 8, TH.y), F = frame(TH.x, TH.y, 270, z0); // a rehearsal: two on the boards, some who listen, some who climb to their places
+    inF(F, 'priest', 1.2, 7.4, -1, 0, 1.35); inF(F, 'elder', -2.4, 6.6, 1.2, 7.4, 1.35); inF(F, 'leader', -14, 9, -10, 11, 1.35); inF(F, 'trader', -8.2, -2.2, 0, 6, .06); inF(F, 'girl', 5.4, -6, 1, 6, .06); inF(F, 'wife', 6.4, -5.4, 1, 6, .06); inF(F, 'porter', -4.6, -6.2, 0, 6, .06);}
   // the street: buyers and sellers stand before the shops
   const rnd = random(303), A = [-560, 726], B = [-862, 779], L = Math.hypot(302, 53), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], names = ['trader', 'wife', 'elder', 'girl', 'trader', 'leader', 'wife', 'porter', 'mason']; for (let i = 0; i < 30; i++) { const s = 18 + i * 9.2 + rnd() * 3, side = i % 2 ? 1 : -1, o = side * (5.0 + rnd() * 1.1), x = A[0] + u[0] * s - u[1] * o, y = A[1] + u[1] * s + u[0] * o; who(names[i % 9], x, y, x - u[1] * side + u[0] * (rnd() - .5), y + u[0] * side + u[1] * (rnd() - .5)); if (i % 3 === 0) who(names[(i + 4) % 9], x + u[0] * 1.1, y + u[1] * 1.1, x, y); if (i % 7 === 3) { beast('donkey', x - u[0] * 2.4 + u[1] * side * 1.4, y - u[1] * 2.4 - u[0] * side * 1.4, rnd() * 6); } }
   // camels being unloaded in the street

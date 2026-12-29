@@ -488,16 +488,26 @@
    "name": "The theatre",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "About 45 rows of seats cut into the hill, straight through older tombs, with a stage wall in front.",
+   "what": "About 45 rows of seats in three levels, cut out of the hill in one piece, straight through older tombs. You come in under a vault at either side. The stage building was built of stone blocks in front.",
    "assumed": [
-    "The stage wall with its painted columns.",
+    "The stage building above its foundations: height, columns, niches, colours and roof.",
     "That it was finished by 30 CE.",
-    "The number of steps and stairs."
+    "Seven stairs and two walkways: descriptions differ.",
+    "The size and place of each opened tomb.",
+    "The wall of blocks on top of the cut ends, and the box above each side entrance."
    ],
    "sources": [
     {
      "id": "archnet",
-     "says": "About 95 m across, 23 m high, 45 rows, made in the reign of Aretas IV; it cut into older tombs."
+     "says": "About 95 m across, 23 m high, 45 rows, made in the reign of Aretas IV; it cut into older tombs; the stage was built of blocks faced with mottled stone."
+    },
+    {
+     "id": "ahs-theatre",
+     "says": "Three levels parted by walkways; side passages into the orchestra under stone vaults; a tall stage wall with niches and columns."
+    },
+    {
+     "id": "wiki-theatre",
+     "says": "Three levels and seven stairs; stage and outer wall were built, with Nabataean flower capitals; changed in later reigns."
     },
     {
      "id": "ortloff2020",
@@ -508,7 +518,8 @@
     "before": "absent",
     "complete": "standing",
     "after": "ruin"
-   }
+   },
+   "why": "The rock-cut part still stands. The stage building is ours, drawn from its foundations and the pieces described."
   },
   {
    "id": "street",
@@ -544,18 +555,19 @@
   {
    "id": "market",
    "building": "city",
-   "name": "Shops and awnings",
+   "name": "Shops along the street",
    "evidence": "reconstructed",
    "label": "unchecked",
-   "what": "Open rooms with goods in front: resin, spices, cloth, jars and thin painted bowls.",
+   "what": "Shops of cut stone, wall to wall. Each is a deep room with a stone arch that carries its ceiling. Inside and in front: resin, spices, cloth, bronze, wine jars and thin painted bowls.",
    "assumed": [
     "Every shop on the north side. Digs found Nabataean shops on the south.",
-    "Awnings, goods, and who sells what."
+    "The height, the upper rooms, the doorways and the plaster.",
+    "Shelves, awnings, goods, and who sells what."
    ],
    "sources": [
     {
      "id": "acor-street",
-     "says": "Shops of the Nabataean period, later pushed forward into the street; storage jars, cooking pots and coins inside."
+     "says": "Shops of the Nabataean period, later pushed forward into the street; stone door posts, fallen arches and ceiling stones; storage jars, cooking pots and coins inside."
     },
     {
      "id": "strabo",
@@ -565,7 +577,7 @@
    "phases": {
     "before": "absent",
     "complete": "standing",
-    "after": "absent"
+    "after": "ruin"
    },
    "why": "Rooms are known from the ground plan. What stood in them is our picture.",
    "dates": "reconstructed"
@@ -1205,112 +1217,104 @@
    ],
    "outline": [
     [
-     -439.43,
-     335.36
+     -444.5,
+     243.4
     ],
     [
-     -445.68,
-     335.42
+     -451.79,
+     243.97
     ],
     [
-     -451.88,
-     334.63
+     -458.9,
+     245.68
     ],
     [
-     -457.91,
-     332.99
+     -465.66,
+     248.48
     ],
     [
-     -463.66,
-     330.54
+     -471.89,
+     252.3
     ],
     [
-     -469.02,
-     327.33
+     -477.45,
+     257.05
     ],
     [
-     -473.89,
-     323.41
+     -482.2,
+     262.61
     ],
     [
-     -478.17,
-     318.86
+     -486.02,
+     268.84
     ],
     [
-     -481.8,
-     313.77
+     -488.82,
+     275.6
     ],
     [
-     -484.69,
-     308.23
+     -490.53,
+     282.71
     ],
     [
-     -486.79,
-     302.35
+     -491.1,
+     290.0
     ],
     [
-     -488.07,
-     296.23
+     -490.53,
+     297.29
     ],
     [
-     -488.5,
-     290
+     -488.82,
+     304.4
     ],
     [
-     -488.07,
-     283.77
+     -486.02,
+     311.16
     ],
     [
-     -486.79,
-     277.65
+     -482.2,
+     317.39
     ],
     [
-     -484.69,
-     271.77
+     -477.45,
+     322.95
     ],
     [
-     -481.8,
-     266.23
+     -471.89,
+     327.7
     ],
     [
-     -478.17,
-     261.14
+     -465.66,
+     331.52
     ],
     [
-     -473.89,
-     256.59
+     -458.9,
+     334.32
     ],
     [
-     -469.02,
-     252.67
+     -451.79,
+     336.03
     ],
     [
-     -463.66,
-     249.46
+     -444.5,
+     336.6
     ],
     [
-     -457.91,
-     247.01
+     -443.1,
+     317.9
     ],
     [
-     -451.88,
-     245.37
+     -426.6,
+     317.9
     ],
     [
-     -445.68,
-     244.58
+     -426.6,
+     262.1
     ],
     [
-     -439.43,
-     244.64
-    ],
-    [
-     -424.4,
-     264
-    ],
-    [
-     -424.4,
-     316
+     -443.1,
+     262.1
     ]
    ]
   },
@@ -1782,9 +1786,9 @@
     "complete"
    ],
    "at": [
-    -684,
-    749.6,
-    -55.6
+    -687.3,
+    739.6,
+    -51.1
    ],
    "face": [
     0.17,
@@ -1830,9 +1834,9 @@
     "complete"
    ],
    "at": [
-    -697,
-    761.6,
-    -55.6
+    -699.1,
+    758.7,
+    -51.5
    ],
    "face": [
     -0.17,
@@ -1867,9 +1871,9 @@
     "complete"
    ],
    "at": [
-    -712,
-    763.8,
-    -55.8
+    -692.3,
+    758.5,
+    -51.5
    ],
    "face": [
     -0.17,
@@ -1904,9 +1908,9 @@
     "complete"
    ],
    "at": [
-    -670,
-    745.4,
-    -55.4
+    -663.2,
+    735.3,
+    -50.45
    ],
    "face": [
     0.17,
@@ -2543,13 +2547,13 @@
    {
     "title": "Seats cut through graves",
     "at": [
-     -434.5,
-     290
+     -441,
+     280.4
     ],
     "look": [
-     -462,
-     293,
-     -17
+     -455,
+     309,
+     -18.5
     ],
     "via": [
      [
@@ -2566,26 +2570,61 @@
      ],
      [
       -398,
-      258
+      254
      ],
      [
-      -412,
-      276
+      -414,
+      257
      ],
      [
-      -415,
-      290
+      -430,
+      258.5
      ],
      [
-      -425.3,
-      290
+      -441.2,
+      260.4
+     ],
+     [
+      -441.7,
+      263
+     ],
+     [
+      -441.7,
+      277
      ]
     ],
     "elements": [
      "theatre"
     ],
     "text": "Several thousand people found a seat on this hillside. To make room, the masons cut straight through older tombs. Nobody laid a stone for these rows. They are the mountain itself. A theatre is a Greek idea, and Aretas wanted one. His people had lived in tents only a few lifetimes before.",
-    "know": "It has about 45 rows. Sources count from 4,000 to 6,000 seats. The stage wall is our reconstruction."
+    "know": "It has about 45 rows. Sources count from 4,000 to 6,000 seats. The stage building is our reconstruction.",
+    "shows": [
+     {
+      "on": "To make room",
+      "look": [
+       -489,
+       297,
+       -8
+      ],
+      "lens": 1.35
+     },
+     {
+      "on": "They are the mountain itself",
+      "look": [
+       -455,
+       309,
+       -18.5
+      ]
+     },
+     {
+      "on": "A theatre is a Greek idea",
+      "look": [
+       -432,
+       293,
+       -21.5
+      ]
+     }
+    ]
    },
    {
     "title": "The market street",
@@ -2594,25 +2633,29 @@
      752
     ],
     "look": [
-     -740,
-     763,
-     -54
+     -712,
+     760.5,
+     -51.6
     ],
     "via": [
      [
-      -425.3,
-      290
+      -441.7,
+      300
      ],
      [
-      -415,
-      290
+      -441.7,
+      317
      ],
      [
-      -416,
-      305
+      -441.2,
+      319.6
      ],
      [
-      -420,
+      -430,
+      321.5
+     ],
+     [
+      -417,
       336
      ],
      [
@@ -2998,13 +3041,13 @@
    {
     "title": "Empty seats",
     "at": [
-     -434.5,
-     290
+     -441,
+     280.4
     ],
     "look": [
-     -462,
-     293,
-     -17
+     -455,
+     309,
+     -18.5
     ],
     "via": [
      [
@@ -3021,19 +3064,27 @@
      ],
      [
       -398,
-      258
+      254
      ],
      [
-      -412,
-      276
+      -414,
+      257
      ],
      [
-      -415,
-      290
+      -430,
+      258.5
      ],
      [
-      -425.3,
-      290
+      -441.2,
+      260.4
+     ],
+     [
+      -441.7,
+      263
+     ],
+     [
+      -441.7,
+      277
      ]
     ],
     "elements": [
@@ -3055,16 +3106,24 @@
     ],
     "via": [
      [
-      -425.3,
-      290
+      -441.7,
+      300
      ],
      [
-      -415,
-      290
+      -441.7,
+      317
      ],
      [
-      -416,
-      305
+      -441.2,
+      319.6
+     ],
+     [
+      -430,
+      321.5
+     ],
+     [
+      -417,
+      336
      ],
      [
       -411,
@@ -3267,6 +3326,20 @@
    "opened": "yes",
    "cite": "ACOR, Excavations: The American Expedition to Petra, and beyond",
    "url": "https://acorjordan.org/excavations-the-american-expedition-to-petra-and-beyond/"
+  },
+  {
+   "id": "ahs-theatre",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Ancient History Sites, Petra Theatre",
+   "url": "https://ancient-history-sites.com/sites/petra-theatre/"
+  },
+  {
+   "id": "wiki-theatre",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, Petra Theater",
+   "url": "https://en.wikipedia.org/wiki/Petra_Theater"
   },
   {
    "id": "acor-street",

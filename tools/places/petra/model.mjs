@@ -3,7 +3,8 @@
 import { materials as plants } from '../plants.mjs';
 import { city, pads } from './city.mjs';
 import { cliff, country, face, ground, level, lines } from './land.mjs';
-import { canyon, cuts, TH, theatre, tombs } from './siq.mjs';
+import { canyon, cuts, tombs } from './siq.mjs';
+import { theatre, theatrePad } from './theatre.mjs';
 import { life, tents } from './life.mjs';
 import { hole, treasury, world } from './treasury.mjs';
 
@@ -24,9 +25,10 @@ export const materials = {
   whitestone: { colour: 'e8e0d2', surface: 'limestone', bands: [0, 0, 0.4], tile: 2.2, rough: .8, bump: .7 },
   redstucco: { colour: '9c4a38', surface: 'plaster', bands: [0, 0, 0.5], rough: .78 }, yellowstucco: { colour: 'cf9f5a', surface: 'plaster', bands: [0, 0, 0.5], rough: .8 }, bluestucco: { colour: '5b7f9c', surface: 'plaster', bands: [0, 0, 0.5], rough: .8 },
   mudplaster: { colour: 'c9ab88', surface: 'plaster', bands: [0, 0, 0.5], rough: .96, bump: .9 }, limeroof: { colour: 'd6c8b0', surface: 'plaster', bands: [0, 0, 0.5], rough: .96, bump: 1.5 }, tiles: { colour: 'b9694a', surface: 'plaster', rough: .9 },
-  timber: { colour: '8a6646', surface: 'cedar', rough: .8 }, shade: { colour: '2a201a', surface: 'plaster', rough: 1 }, gravel: { colour: 'c2a68a', surface: 'earth', bands: [0, 0, 0.12], rough: .98, bump: 1.4 }, soil: { colour: '8a6a50', surface: 'earth', bands: [0, 0, 0.12], rough: 1 },
+  oldwood: { colour: 'd0ffff', surface: 'cedar', rough: .85 }, potclay: { colour: 'cd9169', surface: 'plaster', rough: .88, bump: .5 },
+  timber: { colour: 'a8d0cc', surface: 'cedar', rough: .8 }, shade: { colour: '2a201a', surface: 'plaster', rough: 1 }, gravel: { colour: 'c2a68a', surface: 'earth', bands: [0, 0, 0.12], rough: .98, bump: 1.4 }, soil: { colour: '8a6a50', surface: 'earth', bands: [0, 0, 0.12], rough: 1 },
   clothred: { colour: 'a63d30', surface: 'cloth', rough: .9 }, clothblue: { colour: '3b557c', surface: 'cloth', rough: .9 }, clothcream: { colour: 'e8dcc0', surface: 'cloth', rough: .92 }, clothochre: { colour: 'c98f3f', surface: 'cloth', rough: .92 },
-  nabataean: { colour: 'cf7750', surface: 'plaster', rough: .6, bump: .2 }, sack: { colour: 'c7ae84', surface: 'cloth', rough: .95 }, incense: { colour: 'e9d9a6', surface: 'earth', rough: .7 }, spice: { colour: 'a4582a', surface: 'earth', rough: .9 },
+  nabataean: { colour: 'dea07c', surface: 'plaster', rough: .6, bump: .2 }, sack: { colour: 'c7ae84', surface: 'cloth', rough: .95 }, incense: { colour: 'e9d9a6', surface: 'earth', rough: .7 }, spice: { colour: 'a4582a', surface: 'earth', rough: .9 },
   person: { colour: 'ffffff', surface: 'cloth', rough: .9 }, goathair: { colour: '3a302a', surface: 'cloth', rough: .97 },
   hide: { colour: 'ffffff', surface: 'cloth', rough: .85 },
   ...plants,
@@ -38,7 +40,7 @@ export const materials = {
 
 export function build(S) {
   const ruin = S.phase === 'after', none = S.phase === 'before';
-  if (!build.done) { build.done = true; level([{ at: [4, -8], half: [16, 16], rot: 0, z: 0, fall: 16 }]); pads(); level([{ at: [TH.x + 7, TH.y], half: [13, 26], rot: 0, z: ground(TH.x + 8, TH.y), fall: 5 }]); }
+  if (!build.done) { build.done = true; level([{ at: [4, -8], half: [16, 16], rot: 0, z: 0, fall: 16 }]); pads(); theatrePad(); }
   country(S, ruin);
   const tight = (x, y) => x > 26 && y > -5;
   // The cliffs, flattened where the Treasury's front was cut

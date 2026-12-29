@@ -291,7 +291,7 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 ## Petra: sources and what still needs checking
 
 The canyon, the Treasury and the city of Aretas IV, about 30 CE, with the tents of 312 BCE before it and today's ruins after it.
-`terrain.py` makes the land, `land.mjs` the cliffs, `treasury.mjs`, `siq.mjs` and `city.mjs` the buildings, `life.mjs` who stands where.
+`terrain.py` makes the land, `land.mjs` the cliffs, `treasury.mjs`, `siq.mjs`, `theatre.mjs`, `market.mjs` and `city.mjs` the buildings, `life.mjs` who stands where.
 
 - The land is a 30 m height grid, so the bed of the canyon is ours, and so is the surface of every cliff. No scan is used.
 - The guide opens with where this is, when, who lived here and why. `map.mjs` draws its map from Natural Earth (public domain); the towns stand at their
@@ -301,6 +301,12 @@ The canyon, the Treasury and the city of Aretas IV, about 30 CE, with the tents 
   Amazons are dressed. Its date is open: we show the common view, Aretas IV, and say so.
 - Whether every building shown was finished by 30 CE is not known. The Great Temple and the temple of Dushara are the least certain.
 - The number and places of the tomb fronts, houses and shops are guesses, and so are all plants of the garden.
+- The theatre has 45 rows in three levels, about 93 m across and 20 m high, inside the published 95 m and 23 m. Descriptions give five or seven stairs; we
+  show seven. Its side entrances lie under vaults, as described. The stage building is ours above its foundations, and so are its gods as plain standing stones.
+  Every row carries a visitor, so one can climb to the open tombs.
+- The road past the theatre bends 5 m further east than on today's map, to leave room for the stage building.
+- The shops are seven shapes in `market.mjs`, used 94 times. Door posts, inner arches and ceiling stones were found on the south side; heights, upper rooms,
+  plaster, shelves and trades are ours. Today only low walls stand, on the south side.
 - The carved prayer is a real text, but it stands on the plateau behind the Monastery. It is carved here so that visitors can read it.
   `inscription.py` uses the typeface Noto Sans Nabataean (OFL), not the hand of the carver.
 - `voices.py` speaks the words of the coins and of the prayer. Vowels and stress are worked out from the Aramaic of that time. No specialist has checked them.

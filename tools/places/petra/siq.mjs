@@ -15,7 +15,7 @@ const SITES = { // on which wall, near which point, how wide, how high the rock 
 export function cuts(none) {
   const south = [], north = []; if (none) return { south, north };
   for (const [wall, x, y, w, z] of Object.values(SITES)) { const L = lines[wall], s = at(L, x, y); (wall === 'south' ? south : north).push({ from: s - w / 2, to: s + w / 2, z, o: .15 }); }
-  south.push({ from: at(lines.south, -196, 114), to: at(lines.south, -352, 124), z: 36, o: .5 }, { from: at(lines.south, -339, 152), to: at(lines.south, -400, 216), z: 26, o: .5 }, { from: at(lines.south, -440, 239), to: at(lines.south, -458, 335), z: 27, o: 0 });
+  south.push({ from: at(lines.south, -196, 114), to: at(lines.south, -352, 124), z: 36, o: .5 }, { from: at(lines.south, -339, 152), to: at(lines.south, -400, 216), z: 26, o: .5 }, { from: at(lines.south, -440, 239), to: at(lines.south, -446, 341), z: 29, o: 3 });
   north.push({ from: at(lines.north, -196, 160), to: at(lines.north, -222, 240), z: 24, o: .5 }, { from: at(lines.north, -300, 380), to: at(lines.north, -286, 600), z: 20, o: .5 });
   return { south, north };
 }
@@ -64,22 +64,6 @@ export function tombs(S) {
   const rnd = random(312), TYPES = [[0, 6.2, 9], [1, 7.4, 11.5], [2, 6.6, 9.5], [3, 8.4, 12.5], [1, 5.6, 8.6], [3, 7.2, 11]], far = (w, h) => () => new Geo().box(-w / 2, w / 2, -.1, 4, 0, h);
   const row = (name, el, a, b, tiers) => { const L = lines[name], side = name === 'south' ? 1 : -1, s0 = Math.min(at(L, ...a), at(L, ...b)), s1 = Math.max(at(L, ...a), at(L, ...b)); for (let t = 0; t < tiers; t++) { let s = s0 + 3 + t * 2.5 + rnd() * 2; while (s < s1 - 4) { const i = Math.floor(rnd() * 6), [k, w, h] = TYPES[i], z = t ? 10.5 * t + rnd() * 2 : 0; if (s + w > s1) break; if (rnd() < (t ? .78 : .93)) { const p = spot(L, side, s + w / 2, t ? -.12 : .3); S.put(el, 'tombcut', 'tomb' + i + (t ? 'high' : ''), () => tomb(k, w, h, t > 0), { x: p.x, y: p.y, z: ground(p.x, p.y) + z - .15, rot: p.rot, s: t ? .82 : 1 }, far(w, h), 230); } s += w + .9 + rnd() * 2.4; } } };
   row('south', 'street-of-facades', [-196, 114], [-246, 156], 3); row('south', 'street-of-facades', [-249, 156], [-344, 113], 3); row('south', 'street-of-facades', [-338, 156], [-398, 214], 2); row('north', 'street-of-facades', [-196, 160], [-222, 240], 2); row('north', 'east-cliff-tombs', [-300, 380], [-286, 600], 1);
-}
-
-// ---------- the theatre ----------
-export const TH = { x: -443, y: 290, r0: 12.2, rows: 45, tread: .74, rise: .385 };
-export function theatre(S, ruin) {
-  const { x, y, r0, rows, tread, rise } = TH, z0 = ground(x + 8, y), g = S.mesh('theatre', 'tombcut'), a0 = Math.PI * .475, a1 = Math.PI * 1.525, seg = 84, p = (r, i, z) => { const a = a0 + (a1 - a0) * i / seg; return [x + Math.cos(a) * r, y + Math.sin(a) * r, z0 + z]; }, rnd = random(5);
-  for (let j = 0; j < rows; j++) { const r = r0 + j * tread, z = .9 + j * rise; for (let i = 0; i < seg; i++) { const aisle = i % 14 === 0 && i; const wear = ruin ? .16 * rnd() : 0; if (aisle) { if (!j) g.quad(p(r, i + 1, z - rise - .9), p(r, i, z - rise - .9), p(r, i, z - rise), p(r, i + 1, z - rise)); for (let q = 0; q < 2; q++) { const A = z - rise + (q + 1) * rise / 2, R = r + q * tread / 2; g.quad(p(R, i + 1, A - rise / 2), p(R, i, A - rise / 2), p(R, i, A), p(R, i + 1, A)); g.quad(p(R, i + 1, A), p(R, i, A), p(R + tread / 2, i, A), p(R + tread / 2, i + 1, A)); } } else { const b = z - rise - (j ? 0 : .9), l = z - .11; g.quad(p(r + .13, i + 1, b), p(r + .13, i, b), p(r + .06, i, l), p(r + .06, i + 1, l)); g.quad(p(r + .06, i + 1, l), p(r + .06, i, l), p(r, i, l + .015), p(r, i + 1, l + .015)); g.quad(p(r, i + 1, l + .015), p(r, i, l + .015), p(r, i, z - wear), p(r, i + 1, z - wear)); g.quad(p(r, i + 1, z - wear), p(r, i, z - wear), p(r + tread, i, z), p(r + tread, i + 1, z)); } } }
-  const R = r0 + rows * tread, H = .9 + (rows - 1) * rise; for (let i = 0; i < seg; i++) g.quad(p(R, i + 1, H), p(R, i, H), p(R + 5, i, H), p(R + 5, i + 1, H));
-  for (const e of [0, seg]) for (let j = 0; j < rows; j++) { const r = r0 + j * tread, z = .9 + j * rise, A = p(r, e, -2), B = p(r + tread, e, -2), C = p(r + tread, e, z), D = p(r, e, z); e ? g.quad(A, B, C, D) : g.quad(B, A, D, C); } 
-  for (let i = 0; i < seg; i += 3) { const q = p(r0 - .5, i, 0), w = p(r0 - .5, i + 3, 0); S.nav.bars.push({ l: [q[0], q[1], w[0], w[1], .4], z: z0 - 1, h: z0 + 4 }); }
-  const fl = S.mesh('theatre', 'pavement'); for (let i = 0; i < 48; i++) { const a = i / 48 * 6.2832, b = (i + 1) / 48 * 6.2832; fl.tri([x, y, z0 + .06], [x + Math.cos(a) * r0, y + Math.sin(a) * r0, z0 + .06], [x + Math.cos(b) * r0, y + Math.sin(b) * r0, z0 + .06]); }
-  for (let i = 0; i < 24; i++) { const v = i => -r0 + i / 12 * r0, w = i => Math.sqrt(Math.max(0, r0 * r0 - v(i) ** 2)); fl.quad([x + w(i), y + v(i), z0 + .055], [x + 17, y + v(i), z0 + .055], [x + 17, y + v(i + 1), z0 + .055], [x + w(i + 1), y + v(i + 1), z0 + .055]); }
-  // the stage and its front wall
-  const wall = carve([[x + 17, x + 18.4, y - 25, y + 25, z0 - 1, z0 + (ruin ? 1.1 : 6.4)]], [-14, 0, 14].map(q => [x + 16.9, x + 18.5, y + q - 1.1, y + q + 1.1, z0, z0 + 3.4])); S.mesh('theatre', 'housestone').add(wall.geo); for (const b of wall.stops) S.solid(...b, z0 - 1, z0 + 6);
-  if (!ruin) for (const q of [-22, -18, -10, -4, 4, 10, 18, 22]) { S.put('theatre', 'stucco', 'stagecol', () => shaft(.36, 4.3), { x: x + 16.5, y: y + q, z: z0 }, () => shaft(.36, 4.3, { seg: 8 }), 40); S.put('theatre', 'stucco', 'stagecap', () => capital(.32), { x: x + 16.5, y: y + q, z: z0 + 4.3 }, () => capital(.32, false), 24); S.post(x + 16.5, y + q, .42, z0, z0 + 5); }
-  if (!ruin) S.mesh('theatre', 'stucco').box(x + 16.1, x + 18.5, y - 25.1, y + 25.1, z0 + 4.95, z0 + 5.4);
 }
 
 export const places = () => Object.fromEntries(Object.entries(SITES).map(([k, [w, x, y]]) => { const p = spot(lines[w], w === 'south' ? 1 : -1, at(lines[w], x, y)); return [k, [p.x, p.y, ground(p.x, p.y), ...p.n]]; }));

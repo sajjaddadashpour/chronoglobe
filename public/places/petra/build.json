@@ -1,20 +1,22 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/petra/place.json": "3c01a693befb0bc9c955f672352454e1755a771baaffe870be34f480be9cf56f",
+  "public/places/petra/place.json": "67c8fdc5ad0e58c248e45925f386d7f6c78e8c8ed84153df95f0d0885f85b36a",
   "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/petra/model.mjs": "cdecd01b373eeb762a38d1c890ee7ee370c13e945d36fc370b9c94c8844b601d",
+  "tools/places/petra/model.mjs": "768a302fc7644358e7bf3ed3e190dacdf71a640aa026a84ccb3393172f18d7f0",
   "tools/places/petra/terrain.json": "c285f8d816efe3295ec60a01484b8e98d15925976ad56e6878465b1070dfe5d2",
   "public/places/petra/reliefs.json": "30da260e1d90e26f523d315d5096bd4eba327f4b45c9853d8129b4eaa6c9c72d",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/petra/city.mjs": "1e59108f8321acd7437aea57dc52ec1ab6941366ffbaecd782256b1fe75d4cd0",
+  "tools/places/petra/city.mjs": "3d9c8f143a8bf8e63ce5dfb843e63972b2d66648d374d7a6a1605ca0ab015315",
   "tools/places/petra/land.mjs": "af8c0041625c529952ffaaebfc4e2cdb96df5879bdb8ba5611bb51f2e50352d7",
-  "tools/places/petra/life.mjs": "52d26619375c46037627eb3adec503bd018eae44edebe3a1662de556571624fe",
-  "tools/places/petra/lines.json": "f8ff084084aedbab1e6567e33a5f88515f5dbfc98e276959c87a1e55d7c0196f",
+  "tools/places/petra/life.mjs": "08f62e178124246e6a5933675a7f01554b4eee2c48b5bf1ba6a1d988340337d7",
+  "tools/places/petra/lines.json": "556008f1e52cf38aac8798b663b16787aaa97cae3eed00e6fdb66f1706c3c92b",
   "tools/places/petra/map.mjs": "23a635f63fd832510bb4ff329d6e0d2fb4d0e9369946cc8d1de572c76630fc82",
+  "tools/places/petra/market.mjs": "bdba64ffc8fc2b6a5ed7c276456be21dd56cae147683b589db9e33afca501a11",
   "tools/places/petra/shapes.mjs": "efa97f034e3bd573cad5b2c0a6b78e59958b6f2fbe64b40f77903a7ff2dde059",
-  "tools/places/petra/siq.mjs": "ed5f0c4aa35feda2f84e4ab36c85489c0144cc722dbd0404e3945ec3d5539fd5",
+  "tools/places/petra/siq.mjs": "5129994b8e7dc3ec7d90e987a3ce4f71c2dbf5e1dc821df45860e72dd478593e",
+  "tools/places/petra/theatre.mjs": "eefb3700c8e477baa5780d5c2a67d0c33a85a724b0732d3a844b045c36542132",
   "tools/places/petra/treasury.mjs": "ed6b80e30e2b8bd656987bcc696b8b33cc02b4f4bcb3cb033cdb6803d4dae64f"
  },
  "phases": {
@@ -25,12 +27,12 @@
     "land",
     "people"
    ],
-   "triangles": 640348,
-   "bytes": 2004984,
-   "shape": "95881d3d567662b8a2945014c300659618cdc6d8e20398edf04b1bafa9266159",
+   "triangles": 640132,
+   "bytes": 2005228,
+   "shape": "80a4499886e6685cc76269c7527949c014ae6a84127404a27c99b16f091df51e",
    "files": {
-    "model-before.glb": "57dff6b7e990675f7299e6249b5bcad100d8b01eea97ddd0bde140de862e9527",
-    "walk-before.json": "95c2543ed34ad5283a6a5d275d4613cbecf8fe788e7a7dff8f7a71a694f72e4c"
+    "model-before.glb": "b8ed48ec4b4f666cb20edc5251aca9ebcfdef5b095731478644288df3d61bd97",
+    "walk-before.json": "e5488e443ce6364b46e9505d80623074bf5777cee1cf4ec88a8b1a2077293276"
    }
   },
   "complete": {
@@ -67,12 +69,12 @@
     "trees",
     "winged-lions"
    ],
-   "triangles": 4811080,
-   "bytes": 6491644,
-   "shape": "18a2281fbc572ad228e0f259cfb0f78f91304eeaf7d932512feccc2c29a72b22",
+   "triangles": 8690676,
+   "bytes": 7886056,
+   "shape": "1772504cdcaa5d1a5c726d27c10cb99d49af4d20ed4c84ee44caec0cb100d502",
    "files": {
-    "model-complete.glb": "be70ed0f8fa6b7c3f82934f7511a02d9fc92e0afbd8a10369e54e66882988596",
-    "walk-complete.json": "f1c1c474c702ead0b2644947ac201673e6ad6b7effaabde108cfcc260659f9ae"
+    "model-complete.glb": "1229bf47e29ca8dd14d462c47ce401127035d11badeb82c754e16070ad9ca34e",
+    "walk-complete.json": "9c7ff1cbbb5135b98d607495876e44ec040951887d74fe3db3c41ce7a67938e9"
    }
   },
   "after": {
@@ -86,6 +88,7 @@
     "great-temple",
     "houses",
     "land",
+    "market",
     "paving",
     "pipeline",
     "pool",
@@ -100,12 +103,12 @@
     "trees",
     "winged-lions"
    ],
-   "triangles": 1485486,
-   "bytes": 4626368,
-   "shape": "23523f0d319b33e56a53a4b3ac4e871b97e7e960bb4291e9fc6aff755b8e4963",
+   "triangles": 1534668,
+   "bytes": 5256444,
+   "shape": "03a216b65b994016087c7506fcb9881713546acba0f8d1fd4565ce7f7ef60a5a",
    "files": {
-    "model-after.glb": "fdd141a301d7094a49b72daa9e9951540c9bde127f0205489f82adefec42f19f",
-    "walk-after.json": "2e62c522f3ec18b9342113d99890b0a09b35e9556ccbff71e37c8c7b46d07d71"
+    "model-after.glb": "7f84a97e6c640d73a58a884a3d3c60c3571d569823fca3428f02fae30f4bb2e7",
+    "walk-after.json": "b7b0f77a4b1be632a1c41ded7559d3b3d8f1ee81d120fb04437ce8bf534bcfc9"
    }
   }
  }
