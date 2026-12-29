@@ -22,6 +22,7 @@ const round = v => typeof v === 'number' ? Math.round(v * 1000) / 1000 : Array.i
 let bad = 0;
 for (const { id } of place.phases) {
   const S = new Scene(place, id, materials); build(S, place); if (fine) S.fine = fine(id);
+  for (const [k, g] of [...S.meshes, ...[...S.inst].flatMap(([k, v]) => [[k, v.geo], [k + ' from afar', v.far]].filter(q => q[1]))]) if (g.p.some(v => !Number.isFinite(v))) { bad++; console.error(`${id}: ${k} has corners that are not a number, so it is not drawn`); }
   const m = glb(S, { place: slug, phase: id, element_records: 'place.json' });
   const want = place.elements.filter(e => e.phases[id] !== 'absent' && ![...place.voices || [], ...[].concat(place.music || []), ...place.crews || []].some(v => v?.element === e.id)).map(e => e.id).sort(), missing = want.filter(e => !m.elements.includes(e));
   if (missing.length) { bad++; console.error(`${id}: no shape for ${missing.join(', ')}`); }
