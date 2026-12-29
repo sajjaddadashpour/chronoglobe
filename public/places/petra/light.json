@@ -1,0 +1,145 @@
+{
+ "_doc": "Written by tools/places/bake.py. Do not edit.",
+ "step": 4.0,
+ "scale": 1.6,
+ "folded": true,
+ "sun": [
+  0.5578,
+  -0.039,
+  0.829
+ ],
+ "sun_colour": [
+  3.5,
+  2.95,
+  2.25
+ ],
+ "zenith": [
+  0.17,
+  0.33,
+  0.7
+ ],
+ "horizon": [
+  0.8,
+  0.8,
+  0.76
+ ],
+ "ground": [
+  0.42,
+  0.27,
+  0.18
+ ],
+ "view": {
+  "shadow": {
+   "at": [
+    0,
+    0
+   ],
+   "r": 300,
+   "follow": true
+  },
+  "air": 1,
+  "nature": {
+   "only": "water",
+   "calm": 0.35,
+   "peat": [
+    0.45,
+    0.2,
+    0.19
+   ],
+   "peatdeep": [
+    0.018,
+    0.052,
+    0.05
+   ],
+   "pool": [
+    2.6,
+    0.045,
+    0,
+    0
+   ],
+   "brook": [
+    0,
+    0.07,
+    0.6,
+    2.2
+   ]
+  },
+  "flame": 0.24,
+  "exposure": 0.56,
+  "adapt": 1.1,
+  "far": 16000,
+  "ground": {
+   "worn": [
+    0,
+    0,
+    60,
+    1,
+    0.9
+   ],
+   "fields": [
+    90000,
+    99000
+   ],
+   "bare": [
+    [
+     -1000000000.0,
+     1000000000.0,
+     -1000000000.0,
+     1000000000.0
+    ]
+   ]
+  },
+  "open": [
+   1.36,
+   1.08,
+   0.8
+  ]
+ },
+ "phases": {
+  "before": {
+   "origin": [
+    -60.0,
+    -62.0,
+    -10.0
+   ],
+   "size": [
+    91,
+    52,
+    19
+   ]
+  },
+  "complete": {
+   "origin": [
+    -60.0,
+    -62.0,
+    -10.0
+   ],
+   "size": [
+    91,
+    52,
+    19
+   ]
+  },
+  "after": {
+   "origin": [
+    -60.0,
+    -62.0,
+    -10.0
+   ],
+   "size": [
+    91,
+    52,
+    19
+   ]
+  }
+ },
+ "made_from": {
+  "before": "bab52ad9c1f499af23d0bb2be993569cbc46c56e24a9af16392fbaefd0bca564",
+  "complete": "b1f584c148e2f341862c0f53e6c6c812356aae2d7eecbe32479efbdaf7e187b4",
+  "after": "708a69c8c001aaae44f218556e68f29cb3f864d6022be5f292315572eedc1794"
+ },
+ "fine": {
+  "complete": "b1f584c148e2f341862c0f53e6c6c812356aae2d7eecbe32479efbdaf7e187b4",
+  "after": "708a69c8c001aaae44f218556e68f29cb3f864d6022be5f292315572eedc1794"
+ }
+}

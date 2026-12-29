@@ -136,7 +136,7 @@ in vec2 vS; uniform sampler2DArray tFine; uniform float uFine;
 uniform sampler2D tOwn, tOwnForm, tOwnLight, tOwnPaint;
 #endif
 #ifdef BANDS
-uniform vec4 uBands; // how strong the coloured bands are, how much dark crust the open rock carries, how bright its scan is, and 1 for loose sand
+uniform vec4 uBands; // how strong the coloured bands are, how much dark crust the open rock carries, how bright its scan is, and how deep the marks of the chisel are
 #endif
 #ifdef SWAP
 flat in vec2 vSwap;
@@ -257,11 +257,19 @@ bool twig(vec2 u, float id){
 #endif
 #ifdef BANDS
 // Banded sandstone, as at Petra: iron and manganese stained the beds red, ochre, pale and purple, in waves that cut across the bedding.
-vec3 banded(vec3 p, vec3 n, float far){
-  float px=clamp(far*.0016,.0,1.), big=vnoise(p.xz*.027)*9.+vnoise(vec2(p.x*.09-p.z*.05,p.y*.05))*4.5, y=p.y+big+1.3*vnoise(vec2(p.x+p.z,p.y*.6)*.31)+.42*vnoise(vec2(p.x-p.z,p.y*1.4)*1.1);
-  float a=vnoise(vec2(y*.17,2.7)), b=vnoise(vec2(y*.71,9.1+vnoise(p.xz*.05)*2.)), c=mix(vnoise(vec2(y*3.1,5.3+vnoise(p.xz*.11)*3.)),.5,smoothstep(.25,.8,px)), d=mix(vnoise(vec2(y*11.5,1.9)),.5,smoothstep(.05,.3,px));
-  vec3 k=mix(vec3(.470,.250,.175),vec3(.625,.385,.270),a); k=mix(k,vec3(.680,.480,.315),.60*smoothstep(.56,.80,b)); k=mix(k,vec3(.400,.215,.190),.50*smoothstep(.36,.16,b)); k=mix(k,vec3(.745,.590,.480),.46*smoothstep(.60,.86,c)); k=mix(k,vec3(.350,.180,.145),.32*smoothstep(.40,.16,c)); k*=.90+.20*d;
-  return k; }
+// hard: how far the beds stand out, so that a wall is not flat paint. Whole stretches stay plain, or the rock would look like planed wood.
+float bedY(vec3 p){ float big=vnoise(p.xz*.027)*9.+vnoise(vec2(p.x*.09-p.z*.05,p.y*.05))*4.5; return p.y+big+1.3*vnoise(vec2(p.x+p.z,p.y*.6)*.31)+.42*vnoise(vec2(p.x-p.z,p.y*1.4)*1.1); }
+vec3 banded(vec3 p, vec3 n, float far, out float hard){
+  float px=clamp(far*.0016,.0,1.), y=bedY(p), s=p.x*.83-p.z*.56, set=floor(y*.23+vnoise(p.xz*.04)*1.5), tilt=(hash(vec2(set,3.))-.5)*.9; // each thick bed carries its own slanting layers, as old dunes left them
+  float a=vnoise(vec2(y*.17,2.7)), b=vnoise(vec2(y*.71,9.1+vnoise(p.xz*.05)*2.)), c=mix(vnoise(vec2(y*3.1,5.3+vnoise(p.xz*.11)*3.)),.5,smoothstep(.25,.8,px)), d=mix(vnoise(vec2((y+s*tilt)*13.,1.9+set)),.5,smoothstep(.03,.2,px)), e=mix(vnoise(vec2((y+s*tilt)*34.,7.+set)),.5,smoothstep(.01,.07,px));
+  float show=mix(.22,1.,smoothstep(.34,.66,vnoise(vec2(p.x*.045+p.z*.03,p.y*.07)+4.)*.6+vnoise(vec2(p.z*.10-p.x*.05,p.y*.12)+21.)*.4)), grain=vnoise(vec2(s,p.y)*1.7)*.6+vnoise(vec2(s,p.y)*5.3)*.4;
+  vec3 k=mix(vec3(.470,.250,.175),vec3(.625,.385,.270),a*.7+grain*.3); k=mix(k,vec3(.680,.480,.315),.60*show*smoothstep(.56,.72,b)); k=mix(k,vec3(.400,.215,.190),.50*show*smoothstep(.36,.22,b)); k=mix(k,vec3(.745,.590,.480),.50*show*smoothstep(.62,.72,c)); k=mix(k,vec3(.350,.180,.145),.40*show*smoothstep(.38,.26,c));
+  k*=.86+.17*d+.11*e; hard=.5*b+.3*c+.28*d+.14*e; return k; }
+// Weather and joints: x: hollows that salt and wind ate into the rock, y: cracks.
+vec2 eaten(vec3 p, vec2 q, float far){
+  vec2 w=q+.10*vec2(vnoise(q*3.1),vnoise(q*3.1+31.)); vec2 g=w*vec2(2.6,3.9), i=floor(g), f=fract(g); float deep=0.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 o=vec2(x,y), r=o+.5+.30*(vec2(hash(i+o),hash(i+o+17.))*2.-1.)-f; float size=.62*hash(i+o+5.); size*=size*1.7; deep=max(deep,1.-smoothstep(size*.45,size+.001,length(r))); }
+  float where=smoothstep(.60,.74,vnoise(q*vec2(.13,.33)+vec2(3.,8.))*.6+vnoise(q*vec2(.45,.9)+40.)*.4), pit=where*deep*smoothstep(40.,16.,far);
+  float u=q.x*.13+.35*vnoise(q*vec2(.21,.12)+60.)+.05*vnoise(q*1.7), v=abs(fract(u)-.5), run=smoothstep(.42,.60,vnoise(vec2(floor(u)*7.3,q.y*.09)+12.)), wide=(.0008+.0024*vnoise(q*vec2(.9,.6)+5.))*(1.+far*.02); return vec2(pit,run*(1.-smoothstep(wide*.4,wide*1.6,abs(v-.0)))*smoothstep(50.,18.,far)); }
 #endif
 #if defined(NATURE)&&(defined(GROUND)||defined(GROWN))
 uniform float uReach;
@@ -321,7 +329,7 @@ void main(){
           { float w=vnoise(P.xz*.16)*.5+vnoise(P.xz*.43)*.3+vnoise(P.xz*.021)*.4, k=smoothstep(.42,.66,w)*smoothstep(60.,260.,length(g)); d.c=mix(d.c,vec3(.115,.150,.062)*(.55+1.1*vnoise(P.xz*.7)),k*.86); d.h=mix(d.h,.6,k); r=max(r,k*hill); } // oak scrub and pine on the slopes
         #endif
         #ifdef BANDS
-          d.c=banded(P,N,far)*(dot(d.c,vec3(.3,.5,.2))/.36)/uTint;
+          float hd; d.c=banded(P,N,far,hd)*(dot(d.c,vec3(.3,.5,.2))/.36)/uTint;
         #endif
         m.c=mix(m.c,d.c*vec3(.86,.83,.79),r); m.n=mix(m.n,d.n,r); m.h=mix(m.h,d.h,r); }
       #if defined(FOREST)&&defined(RELIEF)
@@ -372,7 +380,11 @@ void main(){
       vec2 st=A.y>.5?P.xz:vec2(P.x+P.z,P.y*.35); float age=vnoise(st*.23)*.5+vnoise(st*.9)*.3+vnoise(st*3.7)*.2; m.c*=.86+.28*age; if(uLayer<.5||(uLayer>1.5&&uLayer<3.5)) m.c=mix(vec3(dot(m.c,vec3(.3,.5,.2)))*vec3(1.04,1.,.93),m.c,.62); } // slow change of tone, so repeats do not show
   #endif
   #if defined(BANDS) && !defined(GROUND)
-    { float l=dot(m.c,vec3(.3,.5,.2))/uBands.z; vec3 k=mix(uTint*.85,banded(vP,N0,far),uBands.x); m.c=k*mix(1.,clamp(l,.45,1.6),.55);
+    { float hd, h1, near=smoothstep(60.,14.,far), wild=smoothstep(.30,.60,uBands.y); vec3 bk=banded(vP,N0,far,hd); vec2 qw=vec2(A.x>A.z?vP.z:vP.x,vP.y);
+      if(far<60.){ float e=.02+far*.0011; banded(vP+vec3(0.,e,0.),N0,far,h1); m.n.y-=clamp((h1-hd)/e*.042,-.5,.5)*mix(.35,1.,wild)*near*(1.-A.y); m.h*=mix(1.,.72+.45*hd,near); }
+      if(wild>.0){ vec2 t=eaten(vP,qw,far); bk*=1.-.42*wild*t.x; bk*=1.-.6*wild*t.y; m.h*=(1.-.5*wild*t.x)*(1.-.7*wild*t.y); if(far<30.&&t.x>.0){ float e=.03; vec2 tx=eaten(vP,qw+vec2(e,0.),far), ty=eaten(vP,qw+vec2(0.,e),far); vec3 sx=A.x>A.z?vec3(0.,0.,1.):vec3(1.,0.,0.); m.n+=(sx*(tx.x-t.x)+vec3(0.,1.,0.)*(ty.x-t.x))/e*.035*wild; } }
+      if(uBands.w>.0&&far<16.){ float cut=(qw.x+qw.y)*.7071*24.+1.6*vnoise(qw*2.3)+.8*vnoise(qw*7.), row=vnoise(qw*vec2(1.1,1.1)+9.), g=pow(abs(sin(cut)),.6)*smoothstep(.25,.6,row)*smoothstep(16.,4.,far)*uBands.w*(1.-A.y); bk*=1.-.13*(1.-g)*smoothstep(.25,.6,row)*smoothstep(16.,4.,far); vec3 sx=A.x>A.z?vec3(0.,0.,1.):vec3(1.,0.,0.); m.n+=(sx+vec3(0.,1.,0.))*cos(cut)*.13*smoothstep(.25,.6,row)*smoothstep(12.,3.,far)*uBands.w*(1.-A.y); } // Nabataean masons dressed a face with slanting strokes of the chisel
+      float l=dot(m.c,vec3(.3,.5,.2))/uBands.z; vec3 k=mix(uTint*.85,bk,uBands.x); m.c=k*mix(1.,clamp(l,.45,1.6),.55);
       if(uBands.y>.01){ vec2 q=vec2(A.x>A.z?vP.z:vP.x,vP.y); float run=fbm3(q*vec2(.42,.022)+3.)*.65+fbm3(q*vec2(1.5,.05)+17.)*.35, open=smoothstep(.0,.35,fbm3(vP.xz*.045+vP.y*.02)-.28); m.c=mix(m.c,vec3(.150,.092,.072)*(.7+.6*l),uBands.y*.72*smoothstep(.50,.66,run)*open*(1.-.7*A.y)); m.c=mix(m.c,m.c*vec3(1.28,1.22,1.15)+.03,uBands.y*smoothstep(.45,.9,N0.y)); } } // rain leaves dark streaks on the walls; tops are bleached
   #endif
   #ifdef CLEAN
@@ -706,7 +718,7 @@ export class View {
   }
   // Dry grass in patches and loose stones near the visitor. at(x, y) gives [height, open ground or not], or null where nothing lies.
   meadow(at) {
-    if (this.nature) { for (const m of this.grass || []) m.count = 0; return; }
+    if (this.nature && this.nature.set.only !== 'water') { for (const m of this.grass || []) m.count = 0; return; }
     if (!this.grass) {
       let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, make = (q, n, idx, name, colour, surface, more, count) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setIndex(idx); const m = new THREE.InstancedMesh(g, null, count); m.frustumCulled = false; m.matrixAutoUpdate = false; m.raycast = () => {}; m.count = 0; m.material = this.skin({ isInstancedMesh: true, geometry: g, userData: { spec: { name, pbrMetallicRoughness: { baseColorFactor: [...colour, 1], roughnessFactor: 1, metallicFactor: 0 }, extras: { surface, ...more } } } }, { paint: 1, seeThrough: 1 }); this.scene.add(m); return m; };
       const tuft = (blades, spread, height, name, colour, count) => { const q = [], n = [], idx = []; for (let b = 0; b < blades; b++) { const a = rnd() * 6.283, l = height * (.45 + .75 * rnd()), d = Math.sqrt(rnd()) * spread, x = Math.cos(a) * d, z = Math.sin(a) * d, b2 = a + (rnd() - .5) * 1.6, lean = l * (.18 + rnd() * .55), w = .0022 + rnd() * .0026, px = -Math.sin(b2) * w, pz = Math.cos(b2) * w, k = q.length / 3, cx = Math.cos(b2), cz = Math.sin(b2); q.push(x - px, -.02, z - pz, x + px, -.02, z + pz, x + cx * lean * .3 - px * .8, l * .6, z + cz * lean * .3 - pz * .8, x + cx * lean * .3 + px * .8, l * .6, z + cz * lean * .3 + pz * .8, x + cx * lean, l * .96, z + cz * lean); for (let j = 0; j < 5; j++) n.push(cx * .45, .88, cz * .45); idx.push(k, k + 1, k + 3, k, k + 3, k + 2, k + 2, k + 3, k + 4); } return make(q, n, idx, name, colour, 'cloth', { leaf: 1 }, count); };
@@ -731,7 +743,7 @@ export class View {
   // material for one part. look: { label colour, strength, seeThrough, hatch, paint }
   skin(m, look) {
     const s = m.userData.spec, x = s.extras, inst = m.isInstancedMesh, pic = !!m.geometry.attributes.uv && !!x.picture, key = [s.name, inst, pic, !!m.userData.painted, m.userData.piece?.name, !!m.userData.fine, !!m.geometry.attributes.swap, !!m.geometry.attributes.edge, JSON.stringify(look), this.nature?.id].join('|'); if (this.mats.has(key)) return this.mats.get(key);
-    const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], d = { SOFT: this.touch ? 6 : 10, ...(this.touch ? { LITE: 1 } : {}), ...(this.shared.tHill.value ? { RELIEF: 1 } : {}) }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (x.strands && m.userData.painted) d.STRANDS = 1; if (inst) d.LOCAL = 1; else if (L.deep && !pic && !m.userData.piece) { d.DEEP = L.deep.toFixed(4); d.DEEPER = this.touch ? 7 : 14; } if (m.geometry.attributes.swap) d.SWAP = 1; if (m.userData.fine) d.FINE = 1; const hand = this.hand?.[s.name]; if (hand && !pic && !m.userData.piece) { d.HAND = 1; if (m.geometry.attributes.edge) d.EDGE = 1; } if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; if (this.land.forest) d.FOREST = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (m.userData.piece) { d.PIECE = 1; if (m.userData.piece.paint) d.COPIES = 1; } else if (x.stone) { d.STONE = 1; if (x.courses) d.COURSES = 1; } if (x.lime && !inst) d.LIME = 1; if (x.clean) d.CLEAN = 1; if (x.bands) d.BANDS = 1; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (this.nature && (d.GROUND || d.WATER)) d.NATURE = 1; if (this.nature && x.grows) d.NATURE = d.GROWN = 1; if (x.sods && m.geometry.attributes.uv) d.SODS = 1; if (x.wood && m.geometry.attributes.grain) d.WOOD = 1; if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; }
+    const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], d = { SOFT: this.touch ? 6 : 10, ...(this.touch ? { LITE: 1 } : {}), ...(this.shared.tHill.value ? { RELIEF: 1 } : {}) }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (x.strands && m.userData.painted) d.STRANDS = 1; if (inst) d.LOCAL = 1; else if (L.deep && !pic && !m.userData.piece) { d.DEEP = L.deep.toFixed(4); d.DEEPER = this.touch ? 7 : 14; } if (m.geometry.attributes.swap) d.SWAP = 1; if (m.userData.fine) d.FINE = 1; const hand = this.hand?.[s.name]; if (hand && !pic && !m.userData.piece) { d.HAND = 1; if (m.geometry.attributes.edge) d.EDGE = 1; } if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; if (this.land.forest) d.FOREST = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (m.userData.piece) { d.PIECE = 1; if (m.userData.piece.paint) d.COPIES = 1; } else if (x.stone) { d.STONE = 1; if (x.courses) d.COURSES = 1; } if (x.lime && !inst) d.LIME = 1; if (x.clean) d.CLEAN = 1; if (x.bands) d.BANDS = 1; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (this.nature && (d.WATER || (d.GROUND && this.nature.set.only !== 'water'))) d.NATURE = 1; if (this.nature && x.grows) d.NATURE = d.GROWN = 1; if (x.sods && m.geometry.attributes.uv) d.SODS = 1; if (x.wood && m.geometry.attributes.grain) d.WOOD = 1; if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; }
     const p = s.pbrMetallicRoughness, u = { ...this.shared, ...(d.NATURE ? this.nature.uniforms : {}), ...(d.WOOD ? { uWood: { value: new THREE.Vector4(...x.wood) } } : {}), uTint: { value: new THREE.Vector3(...p.baseColorFactor.slice(0, 3)) }, uLayer: { value: layer }, uSize: { value: x.tile || L.size }, uRough: { value: p.roughnessFactor ?? 1 }, uMetal: { value: p.metallicFactor ?? 1 }, uPaint: { value: look.paint }, uBumpPic: { value: this.slope }, uBump: { value: x.bump ?? 1 }, uGlow: { value: x.glow || 0 }, ...(x.bands ? { uBands: { value: new THREE.Vector4(...x.bands, 0) } } : {}), uEvidence: { value: new THREE.Vector4(...(look.colour || [0, 0, 0]), look.strength || 0) }, uKind: { value: person || s.name === 'hide' || x.dyed ? 2 : 0 }, uAge: { value: look.seeThrough }, ...(hand ? { uHand: { value: new THREE.Vector3(...hand) } } : {}), ...(m.userData.piece ? { tOwn: { value: m.userData.piece.colour }, tOwnForm: { value: m.userData.piece.form }, tOwnLight: { value: m.userData.piece.light || null }, tOwnPaint: { value: m.userData.piece.paint || null } } : {}), ...(d.SODS ? { uSods: { value: new THREE.Vector3(...x.sods, .13) }, uLime: { value: new THREE.Vector3(...L.mean) } } : {}), ...(x.lime ? { uLime: { value: new THREE.Vector3(...L.mean.map((v, i) => v * p.baseColorFactor[i])) } } : {}), ...(x.stone ? { uStone: { value: new THREE.Vector4(x.stone, x.seat || 0, L.mean[0] * .3 * p.baseColorFactor[0] + L.mean[1] * .5 * p.baseColorFactor[1] + L.mean[2] * .2 * p.baseColorFactor[2], x.courses || 1) } } : {}), ...(look.walk ? { uGait: { value: new THREE.Vector4(...look.walk.slice(0, 4)) }, uGait2: { value: new THREE.Vector2(...look.walk.slice(4)) }, ...this.behind } : {}) };
     if (look.walk) d.TWOSIDED = 1;
     if (look.folk) { u.tPeople = { value: m.userData.folk.colour }; u.tPeopleForm = { value: m.userData.folk.form }; } // a crew wears its own pictures
@@ -766,7 +778,7 @@ export class View {
   lay(group) { const t = group.userData.fine; this.shared.tFine.value = t || (this.blankPage ||= Object.assign(new THREE.DataArrayTexture(new Uint8Array(4), 1, 1, 1), { needsUpdate: true })); if (!t) this.shared.uFine.value = 0; this.reset(); }
   show(group) {
     if (this.nature) this.scene.remove(this.nature.rest); this.nature = group.userData.chart ? group.userData.nature ||= Object.assign(new Nature(this, group, group.userData.chart, group.userData.nav.terrain), { id: this.natures = (this.natures || 0) + 1 }) : null;
-    if (this.nature) { if (!this.nature.rest.children.length) this.nature.plant(FRAG.slice(0, FRAG.indexOf('void main(){')), NOISE, SKY); this.scene.add(this.nature.rest); }
+    if (this.nature) { if (!this.nature.planted) this.nature.plant(FRAG.slice(0, FRAG.indexOf('void main(){')), NOISE, SKY); this.scene.add(this.nature.rest); }
     this.lay(group); const hour = group.userData.light.box.hour || this.light; if (hour !== this.now) this.hour(hour);
     if (this.group) this.scene.remove(this.group); this.group = group; this.scene.add(group); const { light } = group.userData, st = this.now.step, u = this.shared, o = light.box.origin, n = light.box.size; u.tLight.value = light.a; u.tLean.value = light.b; u.uGrid.value.set(n[0], n[2], n[1]); this.raw = light;
     // the shader looks up with x east, y up, z towards plan north
@@ -795,7 +807,7 @@ export class View {
   // Those who walk, over the finished view. Returns whether any is in view.
   folk(c, time) {
     const g = this.gl, o = this.group.userData, people = o.parts.find(m => m.userData.material === 'person'); if (!o.troupes.length && !this.nature) return this.clear(); if (o.troupes.length) o.walkers ||= new Walkers(this, this.group); const n = o.walkers && people && !people.material.uniforms.uEvidence.value.w ? o.walkers.step(time, c) : 0; if (!n && !this.nature) return this.clear();
-    this.behind.tDepth.value = this.main.depthTexture; this.behind.uPx.value.set(1 / this.w, 1 / this.h); this.behind.uNF.value.set(c.near, c.far); g.setRenderTarget(this.stage); g.setClearColor(0, 0); g.clear(); if (n) g.render(o.walkers.scene, c); if (this.nature) { this.nature.step(c, time, this.sum.texture); g.render(this.nature.live, c); } g.setClearColor(0, 1); this.empty = false; return true;
+    this.behind.tDepth.value = this.main.depthTexture; this.behind.uPx.value.set(1 / this.w, 1 / this.h); this.behind.uNF.value.set(c.near, c.far); g.setRenderTarget(this.stage); g.setClearColor(0, 0); g.clear(); if (n) g.render(o.walkers.scene, c); if (this.nature) { this.nature.step(c, time, this.shown || this.sum.texture); g.render(this.nature.live, c); } g.setClearColor(0, 1); this.empty = false; return true;
   }
   // drawing nothing, because a bare clear of a multisampled target never reaches its texture
   clear() { if (!this.empty) { const g = this.gl; g.setRenderTarget(this.stage); g.setClearColor(0, 0); g.clear(); g.render(this.nothing ||= new THREE.Scene(), this.camera); g.setClearColor(0, 1); this.empty = true; } return false; }
@@ -855,7 +867,7 @@ export class View {
     } else { run(this.copy, { tIn: img, uAlpha: 1 / (i + 1) }, this.sum); img = this.sum.texture; this.still++; }
     if (i === 0) this.meter(x, y, z, yaw); this.adjust(dt);
     if (i === 0 || i === 7 || i === N - 1) { let from = img; for (const b of this.blur) { run(this.down, { tIn: from, uPx: [.5 / b.width, .5 / b.height] }, b); from = b.texture; } for (let k = this.blur.length - 2; k >= 0; k--) { const b = this.blur[k]; run(this.up, { tIn: b.texture, tLow: this.blur[k + 1].texture === this.spare?.[k + 1]?.texture ? null : (k === this.blur.length - 2 ? this.blur[k + 1] : this.spare[k + 1]).texture, uPx: [1 / this.blur[k + 1].width, 1 / this.blur[k + 1].height] }, this.spare[k]); } }
-    c.clearViewOffset(); { const a = this.folk(c, time), b = this.fire(c, time); this.burning = a || b; } this.burnt = time;
+    c.clearViewOffset(); this.shown = img; /* what water looks through: while the view glides, this is not yet this.sum */ { const a = this.folk(c, time), b = this.fire(c, time); this.burning = a || b; } this.burnt = time;
     run(this.finish, { tFire: this.blaze.texture, tFolk: this.stage.texture, tIn: img, tBloom: this.spare[0].texture, tDepth: this.main.depthTexture, tFlag: this.main.texture, uPx: [1 / w, 1 / h], uExp: this.expo, uInk: ink, uSeed: turn % 7, uNF: nf }, null); this.over?.(g, c, this.main.depthTexture, this.stage.texture, w, h); return true;
   }
   hold(w, h) { return new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); }

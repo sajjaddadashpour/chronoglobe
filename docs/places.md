@@ -120,6 +120,21 @@ keeps flat faces and only loses its knife edge. `bake.py` copies `view` into `li
 A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
 joints of large blocks of that height, in metres.
 
+### Banded sandstone, open land and long places (made for Petra)
+
+- `bands: [strength, crust, brightness, chisel]` on a material gives it the red, ochre and pale beds of Petra's sandstone, worked out in the
+  shader, so nothing is downloaded. `strength` 1 is living rock, 0 keeps the material's own colour and takes only the grain from the scan.
+  `crust` is how much rain has streaked an open cliff dark. `brightness` is the mean brightness of the scan it lies on (plaster .5,
+  limestone and ashlar .4, earth .12). `chisel`, 0 to 1, draws the slanting strokes of a mason's tool on dressed rock. Living rock gets small salt
+  hollows, cracks and a relief of hard and soft beds by itself, seen from near.
+- `python3 tools/places/floating.py <slug> <phase>` lists parts that touch nothing which leads to the ground. Run it on every new place: look at the
+  largest parts first. Things carved into a cliff need rock that is higher than they are, and a 30 m height grid makes cliffs too low: see `RIDGES` in
+  Petra's `land.mjs`.
+- `open: [r, g, b]` under `view` tints the light of the sky outside the box of the traced light. Warm ground throws warm light back, and
+  outside the box nothing else tells the viewer so.
+- `shadow: { at, r, follow: true }` lets the wide shadow picture move along with the visitor. Use it where a place is longer than about 600 m.
+- `S.troupes.push({ path, speed, who })` also knows `donkey` and `goat`.
+
 Walls cut into many small triangles, as in Teotihuacan, are taken for slim things, and light leaks through them. Set `slim` under
 `light` in `site.json` to about .03 for such a place (the default is .4). Teotihuacan's `surfaces.py` makes a place's own surfaces
 from CC0 scans, and its `hand.mjs` bends walls and roughens paint edges: both can be reused. `bar()` in `lib.mjs` turns its faces
@@ -161,6 +176,8 @@ stays exactly as it was.
 | `waves` | length (smaller is longer), steepness, unused, how far the swash climbs | `[.62, .30, 0, .10]` |
 | `brook`, `pool` | the same for flowing water (unused, steepness, speed, fineness across) and still water | |
 | `soak`, `deep` | what sea water swallows of red, green and blue in a metre, and its own colour | clear and cold |
+| `only` | `"water"`: only the water comes alive; the ground stays as the place draws it and no grass grows. The map of the ground can then be a stub | none |
+| `calm` | from 0 to 1, for harbours and lakes: no glitter far away, softer mirror images, hardly any foam | `0` |
 | `peat`, `peatdeep` | the same for brook and pools. Lower numbers give clear water | brown bog water |
 
 Cost: the code is about 30 KB (11 KB as sent), and the map 0.13 to 0.15 MB for each phase at 280 by 250 m. No pictures are added. The blades are worked out by the graphics
@@ -223,6 +240,8 @@ phases and sources from it, so a correction shows in both.
   `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
   one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
   and their cards say so.
+- `calls` (optional): `[how loud, how many times rarer, quiet seconds at the start]` for the animals, birds and hooves, when they get in the way. Carthage uses `[0.28, 6, 45]`.
+- `flow` (optional): how loud running water is, 1 as a rule. It is heard near the boxes in `S.nav.wet` (`[x0, x1, y0, y1]`, plan metres), which a place's model has to fill.
 - `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
   (plan metres), `reach` (metres) and `element`, the record that gives its sources, its label and, for a synthetic voice,
   says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
@@ -235,7 +254,8 @@ phases and sources from it, so a correction shows in both.
 - `finds` (optional): marks in the scene that open a card. Each has `name`, `at` (x, y, z in plan metres), `face` (the way the
   mark looks, so that it is not seen through its wall), `reach` in metres, `phases`, `text` and `sources`. A museum piece has
   `museum`: what it is, its date, holder, number, credit line, rights, page and picture. Use only pictures the museum gives away
-  free. If the picture does not load, the card links to the museum. A text to read has `kind: "text"` and `lines`, pairs of the
+  free. If the picture does not load, the card links to the museum. A picture of our own, such as a map, is `picture: {file, alt}`,
+  with a file in the place's folder whose name begins with `map`; the guide shows it large. A text to read has `kind: "text"` and `lines`, pairs of the
   original and its translation, with a language code as a third entry when it is not Old Persian (`fa`, `grc`). Give it a `label`
   when it makes a claim that can be doubted.
 - `roads` (optional): a walk that starts from one question about one thing. Each has `id`, `name`, `phase`, and
@@ -353,7 +373,7 @@ All of it is optional: a place that does not ask for it looks as before.
 - `fitted()` in `machu-picchu/masonry.mjs`: large stones cut to fit one another, each a shape of its own with crooked joints and rounded rims. For walls a visitor walks up to.
 - `start.above` on a phase in `place.json`: the visit opens with a flight. `{"from": [x, y, z], "look": [x, y, z], "secs": 12}` in plan metres: the picture starts at `from`, looks at `look`, and
   sinks to the eyes of the visitor, who already stands at the start. While the start card is open the place is seen from above and the card sits low; the flight begins when the card closes, and the guide speaks
-  on the way down. A tap or a key makes it quicker. Optional: `over`, the middle of the shadows during the flight, and `r`, how many metres round it they reach (250). Visitors who asked their device for less movement stand on
+  on the way down. A tap or a key makes it quicker. Optional: `by`, points `[x, y, z]` that the flight passes on its way, for a landing between walls (Petra's canyon); with them, `shade` (.6): the part of the flight after which the shadows belong to the landing place; and `over`, the middle of the shadows during the flight, and `r`, how many metres round it they reach (250). Visitors who asked their device for less movement stand on
   the ground at once. The viewer keeps the flight steady: each picture is laid over the last ones (`GLIDE` in `render.mjs`), shadows and grass at the landing are made ready before it starts, and the
   sharpness is tried behind the start card and then kept. `__film(t, dt)` draws the next picture of the flight, to compare neighbours. Choose `from` so that the whole place fits in the picture, and look at it with `__fly(t, n)` in the console (`t` from 0 to 1).
 - `deep` on a layer in a place's `surfaces.json`, in metres: the joints of that wall lie so far behind its stones. The height of the stones is the blue channel of the layer's form picture. Only faces that look along
@@ -432,3 +452,33 @@ The finished stones at midwinter sunset, where the walk opens, and the village a
 - Nobody knows the language. The murmur (`voices.py`) is made of invented syllables.
 - To check: the volume on Durrington Walls that is announced for 2027. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
 
+## Petra: sources and what still needs checking
+
+The canyon, the Treasury and the city of Aretas IV, about 30 CE, with the tents of 312 BCE before it and today's ruins after it.
+`terrain.py` makes the land, `land.mjs` the cliffs, `treasury.mjs`, `siq.mjs`, `theatre.mjs`, `market.mjs` and `city.mjs` the buildings, `life.mjs` who stands where.
+
+- The land is a 30 m height grid, so the bed of the canyon is ours, and so is the surface of every cliff. No scan is used.
+- The guide opens with where this is, when, who lived here and why. `map.mjs` draws its map from Natural Earth (public domain); the towns stand at their
+  places, the lines between them are only rough.
+- The sums on the cards: 1 US gallon is 3.785 l, a Roman pound 327 g. 35 million gallons a year for 30,000 people make about 12 l a day each.
+- The Treasury follows the sizes printed in Dalman (1908, out of copyright) and Haddad (2015). Its worn figures are carved anew from the descriptions; the
+  Amazons are dressed. Its date is open: we show the common view, Aretas IV, and say so.
+- Whether every building shown was finished by 30 CE is not known. The Great Temple and the temple of Dushara are the least certain.
+- The number and places of the tomb fronts, houses and shops are guesses, and so are all plants of the garden.
+- The theatre has 45 rows in three levels, about 93 m across and 20 m high, inside the published 95 m and 23 m. Descriptions give five or seven stairs; we
+  show seven. Its side entrances lie under vaults, as described. The stage building is ours above its foundations, and so are its gods as plain standing stones.
+  Every row carries a visitor, so one can climb to the open tombs.
+- The road past the theatre bends 5 m further east than on today's map, to leave room for the stage building.
+- The shops are seven shapes in `market.mjs`, used 94 times. Door posts, inner arches and ceiling stones were found on the south side; heights, upper rooms,
+  plaster, shelves and trades are ours. Today only low walls stand, on the south side.
+- The houses are eight shapes in `houses.mjs`: rooms round a small court, with stairs, oven, beams and a reed shade on the roof. Digs on ez-Zantur found such stone houses;
+  every plan, place and height here is ours. Stones near the visitor are real shapes, further off a picture of joints takes over.
+- Water: the channel, the clay pipes and four open basins on the way are found (Dalman, Ortloff). The basin we show, its shape, its place and the spout are ours. So is
+  how much water ran in the stream. `ribbon()` in `siq.mjs` lays a strip of running water, `wets()` makes it heard. The bed must be modelled below it, because one sees through.
+- The land beyond the city gets the same rock as the canyon (`mesa()` in `land.mjs`): the steps and domes are ours, laid over the measured heights.
+- The carved prayer is a real text, but it stands on the plateau behind the Monastery. It is carved here so that visitors can read it.
+  `inscription.py` uses the typeface Noto Sans Nabataean (OFL), not the hand of the carver.
+- `voices.py` speaks the words of the coins and of the prayer. Vowels and stress are worked out from the Aramaic of that time. No specialist has checked them.
+- The music (`music.py`) is invented. Nobody has listened to the guide from beginning to end yet.
+- We read only the abstract of Anderson (2020) on the camel carving.
+- Jordan's Department of Antiquities was asked for its view on 28 December 2026. There is no answer yet.

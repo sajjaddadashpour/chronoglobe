@@ -1,0 +1,20 @@
+{
+ "_doc": "Written by tools/places/petra/inscription.py. Do not edit.",
+ "size": [
+  2048,
+  2048
+ ],
+ "slope": 1.0,
+ "low": 0,
+ "span": 0.2,
+ "panels": {
+  "society": {
+   "uv": [
+    0.003906,
+    0.003906,
+    0.996094,
+    0.5
+   ]
+  }
+ }
+}
