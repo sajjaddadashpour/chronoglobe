@@ -156,11 +156,11 @@ class Models(unittest.TestCase):
             stones = f'{s}/surfaces' if load(s, 'light.json').get('view', {}).get('surfaces') else 'surfaces'  # a place may bring its own
             large, small = {**folder(stones), **folder(s)}, {**folder(f'{stones}/small'), **folder(f'{s}/small')}
             self.assertEqual(set(small), {f for f in large if f.endswith('.webp') and f != 'stones.webp' and not f.startswith('map')}, 'run python3 tools/places/phones.py')
-            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
+            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'light-', 'nature-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
             small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-', 'crew-'))}
             for ph in load(s)['phases']:
                 fine = f'fine-{ph["id"]}.webp'
-                own = sum(large[f] for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json'))
+                own = sum(large[f] for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json')) + large.get(f'nature-{ph["id"]}.bin.gz', 0)
                 full, phone = own + sum(shared.values()), own + small_own.get(fine, 0) + sum({**shared, **small}.values())
                 self.assertLess(full, 19e6, ph['id'])
                 self.assertLess(large.get(fine, 0), 2e6, ph['id'])  # the light for every spot follows once the visitor is inside
