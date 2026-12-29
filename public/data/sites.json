@@ -1051,5 +1051,18 @@
 "url": "https://en.wikipedia.org/wiki/Taosi",
 "desc": "Archaeological site in Xiangfen County, Shanxi, China",
 "curated": "Taosi"
+},
+{
+"title": "Shushtar",
+"qid": "Q643386",
+"lat": 32.0457,
+"lng": 48.8567,
+"start": 260,
+"end": 2026,
+"approx": true,
+"img": "Panorama Watermill Array Shushtar.jpg",
+"url": "https://en.wikipedia.org/wiki/Shushtar",
+"desc": "City of dams, canals and water mills in Khuzestan, Iran",
+"curated": "Shushtar"
 }
 ]

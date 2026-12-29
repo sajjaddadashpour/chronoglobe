@@ -1,6 +1,6 @@
 {
  "_doc": "Written by tools/places/bake.py. Do not edit.",
- "step": 1.0,
+ "step": 1.2,
  "scale": 1.6,
  "folded": true,
  "sun": [
@@ -53,6 +53,12 @@
     0.035
    ],
    "gust": 0.7,
+   "pebble": [
+    14,
+    0.85,
+    1.1,
+    0
+   ],
    "sea": 0.0,
    "waves": [
     2.6,
@@ -436,15 +442,15 @@
     -2.5
    ],
    "size": [
-    149,
-    183,
-    31
+    125,
+    153,
+    26
    ]
   }
  },
  "made_from": {
-  "bridge": "e950649c963a1228c0ea7b38805ea8f2b20c8968a36c9a6f63b2e8187bbc21fe",
-  "city": "ad01eba6a9b12da245b7e1c12f92da9bce06700916fe9f0b7cab9ff16179301b",
-  "mills": "948f3980becf08398223af8ac8dbf4f339323e9bbd871a86caefd8535b4647fa"
+  "bridge": "237099b3684d9a4db6d0bcf42279096b041f848d6df14e716d8c5d35d1df5443",
+  "city": "a9950b0a1e8a28c5ad4f8912e795019844ebfd2426367335916c6205c1900e14",
+  "mills": "f3636f367b3a4b6d557db290586db13c76c7e0a75ee5df1209d47088e49628fc"
  }
 }

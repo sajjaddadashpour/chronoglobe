@@ -8,6 +8,7 @@ import { castle, city, houses, CREST, DAM, LANES, site, SMALL, TOP } from './cit
 import { builders, millers, townsfolk } from './life.mjs';
 import { axis, curve, DARIUN, GARGAR, HEAD, KARUN, karunLevel, DAR, Land, natural, noise, rivers, stream, TAIL, toEdge, toLine } from './land.mjs';
 
+export const apart = [[["person", "bark", "leaf", "frond", "fruitleaf", "glossy"], ["mudbrick", "ashlar", "rubble", "brickhouse", "plasterwall", "timber"]]]; // for overlaps.mjs: nobody stands, and no tree grows, inside a wall
 export const materials = {
   ground: { colour: 'ffffff', surface: 'earth', rough: .97 }, crust: { colour: 'e2d3bf', surface: 'earth', rough: .97 }, cliff: { colour: 'd9d2cc', surface: 'rock', rough: .93, bump: 1.4 }, wetrock: { colour: '9c9388', surface: 'rock', rough: .8, bump: 1.4 },
   rubble: { colour: 'ffe6c4', surface: 'rubble', rough: .93, bump: 1.1 }, ashlar: { colour: 'eee2cc', surface: 'ashlar', rough: .9 }, sand: { colour: 'f4e6d2', surface: 'sandstone', rough: .9 }, stone: { colour: 'b8ae9e', surface: 'sandstone', rough: .85 }, paving: { colour: 'fff0dc', surface: 'cobbles', rough: .9 },

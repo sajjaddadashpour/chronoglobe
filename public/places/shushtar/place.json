@@ -816,8 +816,9 @@
    "name": "Sound",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "Water, wind and birds.",
+   "what": "Water, wind and birds, and soft music with harps, a pipe and a quiet drum.",
    "assumed": [
+    "The music. We composed it, in Shur, a mode of classical Persian music that is younger than the bridge.",
     "All of it is made by a computer. It is loud where the water falls and soft away from it."
    ],
    "sources": [
@@ -1356,7 +1357,13 @@
    ]
   }
  ],
- "music": [],
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.2
+  }
+ ],
  "guide": {
   "voice": "af_heart",
   "pace": 0.84,
@@ -1400,7 +1407,7 @@
      "bridge",
      "river"
     ],
-    "text": "You are standing beside the river Karun, in the south-west of Iran. The land here is called Khuzestan. The town of Shushtar lies behind the river, to your right. The year is about 268. Rome rules the lands round the Mediterranean. Persia rules from here far into the east, and its king is Shapur the First. In front of you, his men are finishing something that this land has never seen. It is a bridge half a kilometre long. And it is a dam as well. Look at its feet. The river does not run under the bridge. It climbs over a floor of stone, and falls.",
+    "text": "You are standing beside the river Karun, in the south-west of Iran. The land here is called Khuzestan. The town of Shushtar lies behind the river, to your right. The year is about 268. Rome rules the lands round the Mediterranean. Persia rules from here far into the east. Its king is Shapur the First. In front of you, his men are finishing something new to this land: a bridge half a kilometre long. And it is a dam as well. Look at its feet. The river does not run under the bridge. It climbs over a floor of stone, and falls.",
     "know": "The bridge still stands in part. Old writers tie it to King Shapur, and its oldest stones fit his time. No laboratory has dated it, so the year is our choice.",
     "shows": [
      {
@@ -1430,7 +1437,7 @@
       "lens": 1.7
      },
      {
-      "on": "It is a bridge half",
+      "on": "In front of you, his",
       "find": "brug",
       "look": [
        -1062,
@@ -1775,7 +1782,7 @@
       "find": "kala"
      },
      {
-      "on": "that the emperor",
+      "on": "Her guides showed her",
       "look": [
        -668,
        634,
@@ -1820,7 +1827,7 @@
       "lens": 1.5
      },
      {
-      "on": "holes in the cliff",
+      "on": "The water finds",
       "look": [
        -700,
        640,
@@ -1884,19 +1891,11 @@
       ]
      },
      {
-      "on": "the dam, the bridge",
+      "on": "Everything that you have seen",
       "look": [
        -745,
        610,
        16
-      ]
-     },
-     {
-      "on": "beside a palm",
-      "look": [
-       -815,
-       556,
-       9
       ]
      }
     ],

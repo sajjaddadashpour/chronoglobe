@@ -123,7 +123,7 @@ def main():
         with tempfile.TemporaryDirectory() as d:
             sf.write(d + '/a.wav', whole / abs(whole).max() * .85, rate)
             to = os.path.join(DIR, 'guide', name + '.mp3')
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', d + '/a.wav', '-map_metadata', '-1', '-af', 'loudnorm=I=-19:TP=-2:LRA=9', '-ar', '24000', '-ac', '1', '-b:a', '40k', to], check=True)
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', d + '/a.wav', '-map_metadata', '-1', '-af', 'loudnorm=I=-19:TP=-2:LRA=9', '-ar', '24000', '-ac', '1', '-b:a', '40k' if len(whole) / rate < 51 else '32k', to], check=True)
         print(name, round(len(whole) / rate, 1), 's', os.path.getsize(to), 'bytes', flush=True)
         known = read(log)
         known[name] = {'words': stamp(piece, G), 'seconds': round(len(whole) / rate, 1), 'at': at}
