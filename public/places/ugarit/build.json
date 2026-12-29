@@ -1,10 +1,10 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/ugarit/place.json": "8c7fa493d389eb299c0dad8f628af01d954d667e2a55d16645981dcf701a6117",
+  "public/places/ugarit/place.json": "55cb2b607dcf21c3e2b6e7f52de62b71483b8de9a338ce1fdd758f10526a59e9",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/ugarit/model.mjs": "8d0c22bf8d63a4147f7a8150a2ea71c399f5295bbe040ea39de35fcc97fb1f0d",
+  "tools/places/ugarit/model.mjs": "094049f7e60872dd9f1a79bb92503bb796e4b197e66fc6b779391df4e817fbf1",
   "tools/places/ugarit/terrain.json": "b7fd8e81983c2282629ef067b92e588637097c4e47d1386136b70593ba604b82",
   "public/places/ugarit/reliefs.json": "fca02d2a8839dcb2a07f219322c3dc006d395a1de36e82ac2fe22f7ae182fc34",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
@@ -68,10 +68,10 @@
     "west-stairs"
    ],
    "triangles": 79953922,
-   "bytes": 6214112,
-   "shape": "d4877407cb07c64eb2395cf02b7745772cb2323b305a66d8682c8c099b95056b",
+   "bytes": 6214108,
+   "shape": "b90aea07ac6ce91c106fc8661a1846b56c8eb847c234aeef2848790f38847299",
    "files": {
-    "model-first.glb": "93de60f8a49466bb6d2d06a7941f40cde828561fbd9c31649f1af130cd6cd852",
+    "model-first.glb": "ac66f4980081acbebbe0afeace016def3be5f6b362b8eb1b790cdb9a79af4eab",
     "walk-first.json": "d6590c90173c4e03bcc93599d2ff64253c7fa0d8a2185c28d0ce13c63cda682a",
     "nature-first.bin.gz": "15070e298eeb1534d20b386518dde156dabd3c64aea26123280fde0e504fb763"
    }
@@ -114,10 +114,10 @@
     "west-stairs"
    ],
    "triangles": 79949529,
-   "bytes": 6206592,
-   "shape": "257f5be8bc370c6b7fa727a68dc64de10dfb1e9cc01f880a34c55c88097acd63",
+   "bytes": 6206588,
+   "shape": "a925f29df5b9e9df2f43ace3f7ccfd7a966d0973b777dfd823c1be6cc08905dd",
    "files": {
-    "model-complete.glb": "d4105faf2c27180fa53b3f07946a2c6659f0be98e2624dbadb273090b0cf2572",
+    "model-complete.glb": "b2217b18b3cca82cb749a94a63fd82fe64eb09f812ef9a3ac6c389e7ab1c94d0",
     "walk-complete.json": "665838ac7742c07ef0a03c4e7e8ba4ec83d33525c9b531c8b567569ba46a142a",
     "nature-complete.bin.gz": "15070e298eeb1534d20b386518dde156dabd3c64aea26123280fde0e504fb763"
    }
