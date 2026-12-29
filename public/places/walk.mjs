@@ -52,7 +52,7 @@ export class Walk {
   // Try to move; slides along walls. Returns the new place, or the old one.
   move(p, dx, dy) {
     for (const [mx, my] of [[dx, dy], [dx, 0], [0, dy]]) {
-      if (!mx && !my) continue; const x = p.x + mx, y = p.y + my; if (Math.abs(x) > 1100 || Math.abs(y) > 1100) continue;
+      if (!mx && !my) continue; const x = p.x + mx, y = p.y + my; const edge = this.nav.reach || 1100; if (Math.abs(x) > edge || Math.abs(y) > edge) continue;
       const z = this.floor(x, y, p.z); if (z === null || p.z - z > STEP || this.blocked(x, y, z)) continue; return { x, y, z };
     }
     return p;

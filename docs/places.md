@@ -24,7 +24,7 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/nature.mjs`, `tools/places/nature.mjs` | living nature: grass, mud, shingle, water and solid wood (see below) |
 | `public/places/<slug>/nature-<phase>.bin.gz` | how bare, wet, grown and stony the ground is. Optional. Built |
 | `public/places/strands.mjs` | hair on animals and straw on roofs, grown on their shapes when the place loads (see below) |
-| `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out |
+| `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out. `materials` are for every phase; `added` (`{ phase: { name: ... } }`, optional) for one alone, so that the other phases, and the light stored for them, stay as they are |
 | `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
 | `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json` |
 | `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
@@ -224,6 +224,8 @@ phases and sources from it, so a correction shows in both.
   view at a stop, like a longer lens. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
   is what the guide turns to while it speaks: `on` (how the sentence begins), `look`, `lens`, and `find`, the id of a museum
   piece or a text, which then appears on the caption.
+  A stop with `far: true` lies too far off to walk to: the guide sets the visitor down there, and the way goes on from there. A visitor can walk
+  1,100 m from the middle of the plan; `S.nav.reach` in the building code sets another limit.
 - `guide` (optional): the spoken guide. `voice`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
   `respell`, how to say numbers, dates and names. After any change of words run
   `python3 tools/places/narrate.py <models> <slug>`; a test compares the clips with the text. The clips are fetched one at a
@@ -232,7 +234,9 @@ phases and sources from it, so a correction shows in both.
 - `marks` (optional): the line on the ground. Each has a `name`, an `outline` in plan metres, the `elements` it stands for,
   `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
   one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
-  and their cards say so.
+  and their cards say so. For what is not built yet, give `to_come: true` and `rise`: thin lines of light in the air, upright at
+  `posts` (`[[x, y], ...]`) between the heights `from` and `to`, and along the outline at each height in `rings`. They fade within 125 m,
+  and nothing is drawn on the ground. Persepolis shows its terrace and great hall this way about 520 BCE.
 - `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
   (plan metres), `reach` (metres) and `element`, the record that gives its sources, its label and, for a synthetic voice,
   says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
@@ -367,6 +371,17 @@ All of it is optional: a place that does not ask for it looks as before.
   on the way down. A tap or a key makes it quicker. Optional: `over`, the middle of the shadows during the flight, and `r`, how many metres round it they reach (250). Visitors who asked their device for less movement stand on
   the ground at once. The viewer keeps the flight steady: each picture is laid over the last ones (`GLIDE` in `render.mjs`), shadows and grass at the landing are made ready before it starts, and the
   sharpness is tried behind the start card and then kept. `__film(t, dt)` draws the next picture of the flight, to compare neighbours. Choose `from` so that the whole place fits in the picture, and look at it with `__fly(t, n)` in the console (`t` from 0 to 1).
+  `by`, `[[x, y, z], ...]`: way-points for a long flight; it then follows a curve through them and no longer keeps clear of roofs by itself, so look at it along the whole way. Every time of every place needs a flight (a test asks for it).
+- `aloft` under `view` in `site.json` (and the same in `light.json`, since `bake.py` copies it): the look from high above. It is full at 50 m over the ground, gone at 5 m, so the walk stays as it was made.
+  `clouds`, `sea`, `fields`, `roofs`, `town`, `horizon`, `zenith` as in `vista`; `air`, `mood`, `cloud`, `exposure`, `fill` (strength of the drawn sky's light beyond the stored light) are what these become up there;
+  `land` `[lowest, highest]` ground that has fields; `green` 0 to 1, how lush; `life` 0 to 1, how much lies on roofs and open ground; `tops` `{"plaster": 1, "ground": 2, "street": 3}`: which materials
+  carry it (1 a flat roof, 2 open ground, 3 a paved street with people, 4 the painted slopes of a pyramid); `more`: the times that have an `afar-<time>.glb`. A place that already has `vista` needs no `aloft`.
+  Air to look through: `low` [how thick, how high it reaches, height of the ground], a mist in the low places; `wisps` [how thick, their height], thin cloud below the camera's start;
+  `clear` [x, y, how far], a spot that both leave clear, so that the place itself is always sharp. `hearths` [how many, how high, how thick]: smoke over houses marked `neighbours` whose
+  material is a flat roof. Mist and smoke are guesses: say so under `assumed`. Look at the result: L'Anse aux Meadows, Machu Picchu and Stonehenge looked better without more mist.
+- `tools/places/<slug>/afar.mjs`, if a place has one, builds what is seen only from the air: the rest of a city, a river, the far side of a pyramid. It exports `materials` and `build(S, place)` like `model.mjs`.
+  `build.mjs` writes it to `afar-<time>.glb`, apart from the model, so the stored light stays valid and nothing has to be baked again. New elements there carry `"afar": true` in `place.json`, with sources and `assumed` like
+  any other. The viewer hides them below 3 m. Examples: `amarna/afar.mjs` (the Nile, more houses), `teotihuacan/afar.mjs` (the great street, the Pyramid of the Moon).
 - `deep` on a layer in a place's `surfaces.json`, in metres: the joints of that wall lie so far behind its stones. The height of the stones is the blue channel of the layer's form picture. Only faces that look along
   one of the axes of the shape get it, it fades beyond 11 to 22 metres, and phones take fewer steps.
 - `tilt` on a copy (`S.put`): leans it before it is turned, for things that lie on a roof. `bake.py` follows it.
