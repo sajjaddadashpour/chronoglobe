@@ -134,7 +134,12 @@ stays exactly as it was.
 4. For wood, add `wood: [pith, grey, axe, ring]` to a material: how far the heart of the tree lies from the middle of the piece (metres; .09 for a
    board, .004 for a whole pole), how grey the weather made it (0 to 1), how deep the axe marks are (0 to 1) and how wide a year ring is (metres, .003). Rings,
    knots and cracks then run through each piece and show on its ends. Model each board as a piece of its own.
-5. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`.
+5. For turf that was laid and goes on growing (roofs, banks, what is left of old walls), add `grows: 1` to the material. Its surface then takes the colours
+   of the meadow, and the living grass stands on it too, leaning downhill. Nothing is added to the download: the viewer reads height and slope from the shape.
+6. For walls of cut sods, add `sods: [length, growth]` to a material: the length of a sod in metres, and 1 where grass and moss live on it or 0 indoors. Give each
+   corner `uv` as metres along the wall and courses up (13 cm each). Earth, roots, joints and the grass side that hangs over each joint are then drawn for every
+   sod. `walls()` in L'Anse aux Meadows' `turf.mjs` also pushes each sod in or out in the shape itself, and `fringe()` hangs real blades out of joints and eaves.
+7. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -151,6 +156,8 @@ Cost: the code is about 30 KB (11 KB as sent), and the map 0.13 to 0.15 MB for e
 card, in three rings round the visitor: about 0.6 million triangles near the feet are redrawn as the wind moves (0.07 million on a phone), and the
 rest belongs to the picture that is refined while the visitor stands still. Water also reads the finished picture, for the bed and the reflections. These counts are
 worked out, not measured: nobody has timed it on a real phone yet.
+
+Outdoors the eye no longer opens because a dark wall stands near, or the meadow beside it would turn white. `glow` under `marks` also sets how bold the line itself is.
 
 Things to know: grass wants more than 500 blades to the square metre near the feet, or it looks like moss with hairs. Mud and wood look wrong as soon as they are too pale. A puddle
 needs a sharp edge and a dark rim. The glow beside the lines on the ground is weaker in such a place, so that it does not look like coloured earth.
