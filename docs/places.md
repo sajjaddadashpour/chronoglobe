@@ -361,6 +361,12 @@ All of it is optional: a place that does not ask for it looks as before.
 - `tilt` on a copy (`S.put`): leans it before it is turned, for things that lie on a roof. `bake.py` follows it.
 - `node tools/places/overlaps.mjs <slug> <phase>` lists where one material runs into another. `apart` in `model.mjs` says which may not meet, `allowed` takes out what is meant (a peg in its wall).
 - `build.mjs` stops with an error when a shape holds a corner that is not a number: such a shape is silently not drawn.
+- `nav.falls` and `nav.rills` in a model: water that falls into basins and runs on in channels (`falls.mjs`). A fall is `[x, y, floor of the basin, direction the
+  water runs, height of the spout]`, a rill a line of `[x, y, z]`. Jet, basin, drops and wet stone are made in the browser and cost no download. They are drawn
+  over the finished picture, within 60 m and only while in sight. The same list feeds the sound (`water()` in `sound.mjs`): the nearest fall by itself, the others behind it.
+- `streak: 1` in a material of `site.json`: rain streaks and lichen on bare rock.
+- `crag()` in `machu-picchu/rocks.mjs`: a mass of split granite from its outline seen from the front. `mason()` there lays fitted stones against it.
+- `row` in `machu-picchu/land.mjs`: one even fall for a row of basins; walls and kerbs stop short of it and each basin gets a sunk place in the ground.
 
 ## Machu Picchu: sources and what still needs checking
 
@@ -372,7 +378,7 @@ A morning in June, about 1450 (16 guided stops; the first two say where this is 
 - Guesses: roofs, their poles, ropes and heights, where each single stone lies, which house was used for what, crops on each terrace, clothes, colours, where people and animals stand, the block on its rollers, the jars and offerings, and the roof of the tower, which stands on posts here so that light comes in.
 - Debated, and said so in the guide: the season of the king's visits, the two basins, the Intihuatana, the Sacred Rock as a likeness, the condor, the tower and the sun, the original name of the town.
 - The mother and her daughter are real people from one grave; that they lived in this house is our invention, and the guide says so.
-- Simplified: the sixteen fountains stand at even distances, the cave and the condor rocks are free shapes, the ruin of today is not a survey of each wall, and what was rebuilt in modern times is not marked.
+- Simplified: the sixteen fountains stand at even distances, the cave, the condor rocks and the basins are built after the look of the real ones, without measurements, the sound of the water is made by computer, the ruin of today is not a survey of each wall, and what was rebuilt in modern times is not marked.
 - The murmur (`voices.py`) shuffles syllables of Quechua words. No speaker of Quechua has heard it. The music is ours.
 - To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
 
