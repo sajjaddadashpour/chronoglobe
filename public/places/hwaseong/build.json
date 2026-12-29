@@ -1,0 +1,84 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/hwaseong/place.json": "30f1a4d6bfda1c41895fb811a1f8b9d1192c714369329b3e80c9fde729017fbd",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/hwaseong/model.mjs": "dbb01f79642787dc215d81c2a89ca3ad69958e014dbdda353b71415bdb32df55",
+  "tools/places/hwaseong/terrain.json": "60a7e6610448500c055d833dcb8f65351a18f6edcd22d09a45be78ed97d50ded",
+  "public/places/hwaseong/reliefs.json": "cb610b8c58c955571c6d0b1e57ba2939a5998c318ca69ea59e2d3ff0c9c7c98e",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/hwaseong/gates.mjs": "4dc63d5a2295376844b0df37d0b51baba185a495c24d8a8f09a4f0c2eaa615ea",
+  "tools/places/hwaseong/hanok.mjs": "7177eae9a760a26e02b7b5ca5836a9708c05aebd173563595b8f8f88f7d7cda0",
+  "tools/places/hwaseong/land.mjs": "30977ad95b6978f355187d63a60c8634ae1b134dc07cfdb82a3c167678a7d693",
+  "tools/places/hwaseong/plan.json": "fc05c4b48cbbc524bf0b7f838d108fc94829818a7de3d434a224718b409be3be",
+  "tools/places/hwaseong/town.mjs": "7921e38f3d1c360c584ae866440badf5af5ec4458d651595fc51f806d7c5a1f4",
+  "tools/places/hwaseong/wall.mjs": "fcd36b72322215a122c11b9433f7588cf9cf5825bce3257e1cf02c3f88c7b5fc"
+ },
+ "phases": {
+  "building": {
+   "elements": [
+    "dark-gate",
+    "dragon-head",
+    "land",
+    "pavilion",
+    "pond",
+    "stream",
+    "wall",
+    "water-gate"
+   ],
+   "triangles": 335311,
+   "bytes": 1597708,
+   "shape": "8419b07a9f23b8ead71a2bf9a073bd20af3eef2c30c5262b17c35cab45e330a5",
+   "files": {
+    "model-building.glb": "a1752f6670f2dd9c2fb7cf78b9103c37c09f04fafec52b3fa4cf9943168d58a6",
+    "walk-building.json": "7749080ea5dd5146445a9a57a4dbde7a85025e0e7673be1bfcbcf69bda470849",
+    "nature-building.bin.gz": "f44f68ff9e0cb7f28620891d259ddd06de09cdd4e87e1b7a1da8c6c4fbaf4a8f"
+   }
+  },
+  "complete": {
+   "elements": [
+    "dark-gate",
+    "dragon-head",
+    "land",
+    "parapet",
+    "pavilion",
+    "pond",
+    "stream",
+    "wall",
+    "water-gate",
+    "water-pavilion"
+   ],
+   "triangles": 707159,
+   "bytes": 2473780,
+   "shape": "2442d638b54becc5bee13e10c9b6ddb63dd53224151b7838b60f87ba5f06af55",
+   "files": {
+    "model-complete.glb": "c3b16d25c07dec72cf3b512f3cec7e08def258d6d3584c48ebba3dab87877341",
+    "walk-complete.json": "b2bffa7dbe2bf722a936a4716216f52dc7accaf935a18dc3557d3575d59a6ff0",
+    "nature-complete.bin.gz": "f44f68ff9e0cb7f28620891d259ddd06de09cdd4e87e1b7a1da8c6c4fbaf4a8f"
+   }
+  },
+  "after": {
+   "elements": [
+    "dark-gate",
+    "dragon-head",
+    "land",
+    "parapet",
+    "pavilion",
+    "pond",
+    "stream",
+    "wall",
+    "water-gate",
+    "water-pavilion"
+   ],
+   "triangles": 707159,
+   "bytes": 2473776,
+   "shape": "6df3476b42a3533bfcddf4953c0548c0a3c9e0d33c3ad1b6d35dd17cff5db5e8",
+   "files": {
+    "model-after.glb": "7e3bcb0c084216f917667d10792e01bc32a6cb87be360ca0c12bc267b7c33821",
+    "walk-after.json": "88cbb424bd2d402b9dc13b9fa2a9e50770936b86e5b7a3cd45f397af97feabc7",
+    "nature-after.bin.gz": "f44f68ff9e0cb7f28620891d259ddd06de09cdd4e87e1b7a1da8c6c4fbaf4a8f"
+   }
+  }
+ }
+}

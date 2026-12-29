@@ -1,0 +1,1123 @@
+{
+ "_doc": "DRAFT, not reviewed. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs hwaseong after a change.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "hwaseong",
+ "name": "Hwaseong Fortress",
+ "site": "Hwaseong Fortress",
+ "summary": "x",
+ "reviewed": null,
+ "frame": {
+  "_doc": "Plan axes in metres: x to the east, y to the north, z up from 55.5 m above the sea. The zero point is the middle of the northern water gate, on the line of the wall.",
+  "origin": {
+   "lat": 37.28765,
+   "lng": 127.0174
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "confirmed",
+   "why": "The wall, the gates and the pavilion stand where they were built, or were rebuilt on the same spot. We took their places from OpenStreetMap, to within some metres.",
+   "sources": [
+    "osm",
+    "unesco"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "building",
+   "name": "The building site",
+   "from": null,
+   "to": 1795,
+   "year": 1794,
+   "date": "an autumn day in 1794",
+   "text": "Suwon, a day’s walk south of Seoul, the capital of Korea. The king is having a new city built.",
+   "start": {
+    "at": [
+     44,
+     34
+    ],
+    "look": [
+     62,
+     -10,
+     7
+    ],
+    "above": {
+     "from": [
+      -120,
+      190,
+      150
+     ],
+     "look": [
+      40,
+      -10,
+      0
+     ],
+     "secs": 13,
+     "r": 260
+    }
+   },
+   "sources": [
+    "aks-pavilion",
+    "uigwe-plates"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "The finished fortress",
+   "from": 1796,
+   "to": 1909,
+   "year": 1796,
+   "date": "autumn 1796, late afternoon",
+   "text": "Suwon, a day’s walk south of Seoul, the capital of Korea. The wall is finished.",
+   "start": {
+    "at": [
+     44,
+     34
+    ],
+    "look": [
+     62,
+     -10,
+     7
+    ],
+    "above": {
+     "from": [
+      -520,
+      430,
+      330
+     ],
+     "look": [
+      -60,
+      -20,
+      0
+     ],
+     "secs": 14,
+     "r": 300
+    }
+   },
+   "sources": [
+    "uigwe-plates",
+    "unesco"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Today",
+   "from": 1910,
+   "to": null,
+   "year": 2026,
+   "date": "today",
+   "text": "Suwon, a city of more than a million people, half an hour by train from Seoul.",
+   "start": {
+    "at": [
+     44,
+     34
+    ],
+    "look": [
+     62,
+     -10,
+     7
+    ],
+    "above": {
+     "from": [
+      -420,
+      360,
+      260
+     ],
+     "look": [
+      -40,
+      -20,
+      0
+     ],
+     "secs": 13,
+     "r": 300
+    }
+   },
+   "sources": [
+    "unesco",
+    "osm"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "Land and water",
+  "fortress": "The fortress",
+  "works": "The building site",
+  "town": "The town",
+  "today": "Today",
+  "life": "Life",
+  "sound": "Sound"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "Land, hills and mountains",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The plain of Suwon, Mount Paldal to the south-west, the ridges on the horizon.",
+   "assumed": [
+    "The heights before today’s city. The satellite saw roofs and trees, which we smoothed away.",
+    "The hill under the pavilion, the banks and the bed of the stream, shaped by us after the record.",
+    "What grew where."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Heights today."
+    },
+    {
+     "id": "uigwe-plates",
+     "says": "The rock called Dragon Head under the pavilion, and the pond beside it."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "stream",
+   "building": "land",
+   "name": "The Suwoncheon stream",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The stream that runs through the town. It enters under the northern water gate and leaves under a southern one.",
+   "assumed": [
+    "Its width and depth in 1796.",
+    "The stone walls along its banks beside the gate."
+   ],
+   "sources": [
+    {
+     "id": "ggcf",
+     "says": "The water gate stands across the stream."
+    },
+    {
+     "id": "osm",
+     "says": "The course of the stream today."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "pond",
+   "building": "land",
+   "name": "Yongyeon, the Dragon Pond",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A pond in the shape of a half moon outside the wall, with a small island.",
+   "assumed": [
+    "Its shore. We use today’s outline, and the record’s measure round it is not the same.",
+    "The height of the water."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "Half-moon shape, 210 paces round, 6 feet deep, a small island."
+    },
+    {
+     "id": "pond-paper",
+     "says": "The pond was altered later; its island is now too large."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "planting",
+   "building": "land",
+   "name": "Willows, pines and gardens",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Weeping willows round the pond, pines on the rock and the hills, fruit trees by the houses.",
+   "assumed": [
+    "Where each tree stands, and most kinds."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "The drawing of the pavilion shows willows by the pond, pines on the rock and one on the island."
+    },
+    {
+     "id": "pond-paper",
+     "says": "Willows stood round the edge."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "why": "The kinds by the pond are drawn in the record. Every single tree is ours."
+  },
+  {
+   "id": "dragon-head",
+   "building": "land",
+   "name": "The Dragon Head rock",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Bare rock under the pavilion, down to the pond. It was used as a place to sit and fish.",
+   "assumed": [
+    "The shape of the rock. It is not a survey."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "The rock is called Dragon Head and serves as a fishing terrace."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "spout",
+   "building": "fortress",
+   "name": "The stone dragon’s head",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A carved head at the west side of the pond. When the water stood high it ran out through the mouth to the stream.",
+   "assumed": [
+    "Its carving and exact place."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "A carved dragon’s head on the west side lets high water out beyond the water gate."
+    },
+    {
+     "id": "dragon-ohmy",
+     "says": "The head can still be seen."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "wall",
+   "building": "fortress",
+   "name": "The fortress wall",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Stone outside, earth inside. The builders used the ground: only the outer side is a wall, the inner side is a grass bank.",
+   "assumed": [
+    "Its height at each spot, and every single stone.",
+    "How far the work had come on the day in 1794."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "5.74 km long, 4 to 6 m high."
+    },
+    {
+     "id": "osm",
+     "says": "The line of the wall today."
+    },
+    {
+     "id": "uigwe-plates",
+     "says": "The drawing of a bastion shows the stones and the parapet."
+    }
+   ],
+   "phases": {
+    "building": "started",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "parapet",
+   "building": "fortress",
+   "name": "The parapet",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A low wall on top, in lengths with a gap between. Each length has three holes: one to look and shoot far, two that slant down to the foot of the wall.",
+   "assumed": [
+    "The size of each length.",
+    "Much of what stands today was rebuilt in the 1970s."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "Parapets with three holes in each length."
+    },
+    {
+     "id": "unesco",
+     "says": "The parapet is about 1.2 m high."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "water-gate",
+   "building": "fortress",
+   "name": "Hwahongmun, the northern water gate",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A stone bridge with seven arches. The stream runs through them and falls on the town side.",
+   "assumed": [
+    "The stones, the height of the fall, and the railing."
+   ],
+   "sources": [
+    {
+     "id": "ggcf",
+     "says": "Seven arches. The middle one is 9 feet wide, the others 8. The bridge is 95 feet long and 31 wide."
+    },
+    {
+     "id": "aks-hwahong",
+     "says": "Iron grilles closed the arches."
+    }
+   ],
+   "phases": {
+    "building": "started",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "water-pavilion",
+   "building": "fortress",
+   "name": "The pavilion on the water gate",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A hall of six bays on the bridge. Its shutters carry the faces of beasts on the side of the enemy.",
+   "assumed": [
+    "The faces, the colours and the letters on the board. Ours are not copies."
+   ],
+   "sources": [
+    {
+     "id": "ggcf",
+     "says": "A six-bay pavilion, its floor 6.2 feet above the bridge; the name board was written by Yu Han-ji."
+    },
+    {
+     "id": "aks-hwahong",
+     "says": "Three bays by two, stone bases, shutters with painted beast faces."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "pavilion",
+   "building": "fortress",
+   "name": "Banghwasuryujeong, the north-east corner pavilion",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A watchtower that is also a garden pavilion. Its plan is bent like a carpenter’s square, and its roof has gables on many sides.",
+   "assumed": [
+    "How the bays divide the plan, the height, the colours and the letters on the board.",
+    "We show plain railings and simplified lattices."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "Plan, bays, heated room, brick walls with 19 gun holes, 16 folding shields, the terrace and its measures."
+    },
+    {
+     "id": "aks-pavilion",
+     "says": "Begun, raised and finished in the autumn of 1794."
+    }
+   ],
+   "phases": {
+    "building": "started",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "dark-gate",
+   "building": "fortress",
+   "name": "The northern dark gate",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A small gate of brick, hidden below the hill. Food and weapons could be brought in here without being seen.",
+   "assumed": [
+    "Its measures."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Five secret gates."
+    },
+    {
+     "id": "osm",
+     "says": "Its place."
+    }
+   ],
+   "phases": {
+    "building": "started",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "ne-tower",
+   "building": "fortress",
+   "name": "The north-east sentry tower",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The highest watch point of this corner. Soldiers could rest and see without being seen.",
+   "assumed": [
+    "Its colours and the height of the stone."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "It juts out 18.5 feet and is 24 feet wide; the hall is 13 feet high, with shutters and brick parapets."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "nw-tower",
+   "building": "fortress",
+   "name": "The north-east gun tower",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A tower of brick that juts out of the wall. Guns on three levels covered the foot of the wall.",
+   "assumed": [
+    "Where the holes sit."
+   ],
+   "sources": [
+    {
+     "id": "ggcf",
+     "says": "27.5 feet high, walls 6 feet thick."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "north-gate",
+   "building": "fortress",
+   "name": "Janganmun, the great north gate",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The main gate, on the side of the capital. A tower of two storeys stands on a stone base with one arch.",
+   "assumed": [
+    "The bracket sets are simplified. The painting is ours."
+   ],
+   "sources": [
+    {
+     "id": "ggcf",
+     "says": "The arch, the base and the tower with their measures."
+    },
+    {
+     "id": "aks-jangan",
+     "says": "Two storeys, five bays by two, hipped roof. Destroyed in the war of 1950, rebuilt in 1978."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "barbican",
+   "building": "fortress",
+   "name": "The half-moon wall before the gate",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A round wall of brick. Whoever broke in stood in a trap, with archers on all sides.",
+   "assumed": [
+    "The parapet."
+   ],
+   "sources": [
+    {
+     "id": "ggcf",
+     "says": "17 feet high, 159.6 feet round inside and 209 outside."
+    },
+    {
+     "id": "aks-jangan",
+     "says": "Its gate is in the middle, with a tank of five holes above to put out fire."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "platforms",
+   "building": "fortress",
+   "name": "The platforms beside the gate",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Two stone platforms, one on each side, for archers and guns.",
+   "assumed": [
+    "Their width."
+   ],
+   "sources": [
+    {
+     "id": "ggcf",
+     "says": "53 paces to each side of the gate, about 6.7 m high."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "far-wall",
+   "building": "fortress",
+   "name": "The rest of the wall and its towers",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The wall runs over the mountain and back, with gates to the west, south and east, and some forty other works.",
+   "assumed": [
+    "Simplified. It is shown to be seen from far away."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The line and the buildings."
+    },
+    {
+     "id": "unesco",
+     "says": "4 gates, 5 secret gates and other works."
+    }
+   ],
+   "phases": {
+    "building": "started",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "palace",
+   "building": "town",
+   "name": "The temporary palace",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The palace in the town, where the king stayed on his visits to his father’s tomb. In 1795 he held the feast for his mother’s sixtieth birthday here.",
+   "assumed": [
+    "Simplified, to be seen from far away."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "A drawing of the whole palace."
+    },
+    {
+     "id": "osm",
+     "says": "The halls that are rebuilt today."
+    },
+    {
+     "id": "procession",
+     "says": "The visit of 1795."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "town",
+   "building": "town",
+   "name": "The new town",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Houses of wood and clay with roofs of straw or tiles. The king moved a whole town here and paid people to come.",
+   "assumed": [
+    "Every house."
+   ],
+   "sources": [
+    {
+     "id": "planning-kyeonggi",
+     "says": "A new town for new settlers."
+    },
+    {
+     "id": "uigwe-plates",
+     "says": "The drawing of the whole fortress shows streets and houses."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "A cross of streets is known. No plan of the single houses is."
+  },
+  {
+   "id": "market",
+   "building": "town",
+   "name": "Shops by the north gate",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Stalls with cloth, paper, rice, iron and pots.",
+   "assumed": [
+    "Every stall and all goods."
+   ],
+   "sources": [
+    {
+     "id": "planning-kyeonggi",
+     "says": "The king wanted trade in the new town."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "That there were shops in the town is known. These are ours."
+  },
+  {
+   "id": "fields",
+   "building": "land",
+   "name": "Rice fields",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Rice fields and vegetable plots beyond the wall.",
+   "assumed": [
+    "Every field."
+   ],
+   "sources": [
+    {
+     "id": "dunjeon",
+     "says": "State farms were laid out near the wall in 1795."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "Farms were laid out beyond the wall. These fields are ours."
+  },
+  {
+   "id": "works",
+   "building": "works",
+   "name": "The building site",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Scaffolds, cut stone, bricks, lime and timber. Everything was counted, and the lists are in the record.",
+   "assumed": [
+    "Where each thing stood."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "Drawings of tools, carts, sleds and kilns."
+    },
+    {
+     "id": "swcf",
+     "says": "873,517 nyang, 201,403 stones, 608 oxen and 1,821 craftsmen."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "hoist",
+   "building": "works",
+   "name": "The hoist",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A machine with eight pulleys and a wheel on each side. Jeong Yak-yong designed it from a book the king lent him.",
+   "assumed": [
+    "Its measures."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "A drawing of the whole machine and its parts. In a trial 30 people lifted 12,000 geun."
+    },
+    {
+     "id": "planning-kyeonggi",
+     "says": "Jeong Yak-yong drew the plans."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "crane",
+   "building": "works",
+   "name": "The crane",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A long arm that lifts beams and stones to the top of the wall. The palace sent one, and ten more were made after it.",
+   "assumed": [
+    "Its measures."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "A drawing and the number made."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "carts",
+   "building": "works",
+   "name": "Ox carts and sleds",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Carts with great wheels, pulled by oxen, brought stone from the hills nearby.",
+   "assumed": [
+    "Their measures."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "Drawings of carts and sleds."
+    },
+    {
+     "id": "swcf",
+     "says": "The quarries at Sukji, Yeogi and Paldal."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "things",
+   "building": "life",
+   "name": "Things of daily life",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Jars, baskets, mats, lanterns, fishing rods, a table with writing things.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "uigwe-plates",
+     "says": "The rock was used for fishing."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "Ordinary things of the time. None is a copy of a find."
+  },
+  {
+   "id": "flags",
+   "building": "fortress",
+   "name": "Flags",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Flags on the wall and the gates.",
+   "assumed": [
+    "Their colours and places."
+   ],
+   "sources": [
+    {
+     "id": "procession",
+     "says": "Pictures of the king’s visit show flags along the wall."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "why": "Flags are drawn along the wall in pictures of 1795. These are plain ones of ours."
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Townspeople, soldiers, scholars, women and children.",
+   "assumed": [
+    "Faces, clothes and what each one is doing."
+   ],
+   "sources": [
+    {
+     "id": "procession",
+     "says": "Pictures of 1795 show how people were dressed."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "The kinds of people are known. None of these is a portrait."
+  },
+  {
+   "id": "workers",
+   "building": "life",
+   "name": "Workers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Masons, carpenters, plasterers, porters. Their names, villages and days of work were written down.",
+   "assumed": [
+    "Faces, clothes, and which of them is which."
+   ],
+   "sources": [
+    {
+     "id": "names-kyeonggi",
+     "says": "Names from the lists."
+    },
+    {
+     "id": "paldal-paper",
+     "says": "What each trade earned in a day."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "why": "The names are real. The faces are ours."
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Oxen, dogs, birds",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Oxen before the carts, a dog, egrets and ducks at the water.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "swcf",
+     "says": "608 oxen are counted."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "why": "Oxen are counted in the record. The rest is what lives by such a stream."
+  },
+  {
+   "id": "today",
+   "building": "today",
+   "name": "The city of today",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Suwon has more than a million people. Their houses stand inside and outside the wall.",
+   "assumed": [
+    "The heights of many houses, and all fronts."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Every house and street."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "after": "standing"
+   }
+  }
+ ],
+ "not_shown": [],
+ "marks": [],
+ "guessed": [],
+ "finds": [],
+ "path": {
+  "building": [],
+  "complete": [],
+  "after": []
+ },
+ "sources": [
+  {
+   "id": "uigwe-plates",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Hwaseong seongyeok uigwe (Record of the building of Hwaseong), volume of drawings, printed 1801. Scans: National Museum of Korea, through Wikimedia Commons (KOGL Type 1)",
+   "url": "https://commons.wikimedia.org/wiki/Category:Hwaseong_seongyeok_uigwe",
+   "note": "Drawings with measures and explanations. We read the pages on this corner of the wall, the machines, the tools and the feasts."
+  },
+  {
+   "id": "ggcf",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Gyeonggi Cultural Foundation, media library on the Hwaseong Fortress",
+   "url": "https://gjicp.ggcf.kr/mediaObjects/257",
+   "note": "Measures of the gates, the water gate and the towers after the record."
+  },
+  {
+   "id": "aks-hwahong",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Encyclopedia of Korean Culture, “Hwahongmun” (Academy of Korean Studies)",
+   "url": "https://encykorea.aks.ac.kr/Article/E0064941",
+   "note": "How the water gate and its pavilion are built."
+  },
+  {
+   "id": "aks-jangan",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Encyclopedia of Korean Culture, “Janganmun” (Academy of Korean Studies)",
+   "url": "https://encykorea.aks.ac.kr/Article/E0048647",
+   "note": "The north gate, its loss and its rebuilding."
+  },
+  {
+   "id": "aks-pavilion",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Encyclopedia of Korean Culture, “Banghwasuryujeong” (Academy of Korean Studies)",
+   "url": "https://encykorea.aks.ac.kr/Article/E0021826",
+   "note": "The days on which the pavilion was begun, raised and finished."
+  },
+  {
+   "id": "aks-uigwe",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Encyclopedia of Korean Culture, “Hwaseong seongyeok uigwe” (Academy of Korean Studies)",
+   "url": "https://encykorea.aks.ac.kr/Article/E0064682",
+   "note": "What is in the record, who compiled it and when it was printed."
+  },
+  {
+   "id": "unesco",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "UNESCO World Heritage Centre, Hwaseong Fortress (No. 817), nomination and advisory body evaluation, 1997",
+   "url": "https://whc.unesco.org/en/list/817",
+   "note": "Length and height of the wall, number of works, and why it is on the World Heritage List."
+  },
+  {
+   "id": "osm",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "OpenStreetMap contributors, through Overture Maps, release 2026-12-16 (ODbL 1.0)",
+   "url": "https://www.openstreetmap.org/#map=17/37.2877/127.0174",
+   "note": "The line of the wall, the pond, the buildings and streets of today."
+  },
+  {
+   "id": "copernicus",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Space Agency",
+   "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+   "note": "Heights of the land."
+  },
+  {
+   "id": "swcf",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Suwon Cultural Foundation, “Hwaseong Fortress”",
+   "url": "https://www.swcf.or.kr/english/?p=33",
+   "note": "Cost, stones, oxen, craftsmen and quarries."
+  },
+  {
+   "id": "paldal-paper",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Study of the building of Paldalmun in the record of 1801, 2021 (JAKO202104961957307)",
+   "url": "https://koreascience.kr/article/JAKO202104961957307.page",
+   "note": "Pay for each trade and the cost of the south gate."
+  },
+  {
+   "id": "names-kyeonggi",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Kyeonggi Ilbo, on the workers’ names in the record",
+   "url": "https://www.kyeonggi.com/192905",
+   "note": "Names from the lists of workers."
+  },
+  {
+   "id": "planning-kyeonggi",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Kyeonggi Ilbo, series on the planning of Hwaseong, 2026",
+   "url": "https://www.kyeonggi.com/article/20260701580686",
+   "note": "Who planned the work and how long it was meant to take."
+  },
+  {
+   "id": "pond-paper",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Study of the landscape round Banghwasuryujeong and Yongyeon, 2010 (JAKO201030159714958), abstract",
+   "url": "https://koreascience.kr/article/JAKO201030159714958.page",
+   "note": "How the pond and its island changed."
+  },
+  {
+   "id": "dragon-ohmy",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "OhmyNews, on the stone dragon’s head at Yongyeon",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002135495",
+   "note": "The head can still be seen."
+  },
+  {
+   "id": "procession",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Academy of Korean Studies, on the paintings of King Jeongjo’s visit to Hwaseong in 1795",
+   "url": "https://dh.aks.ac.kr/Encyves/wiki/index.php/화성능행도병",
+   "note": "What the eight painted scenes show."
+  },
+  {
+   "id": "dunjeon",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Suwon Cultural Foundation, “Hwaseong Fortress”",
+   "url": "https://www.swcf.or.kr/english/?p=33",
+   "note": "The town and its surroundings."
+  }
+ ]
+}
