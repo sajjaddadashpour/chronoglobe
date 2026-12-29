@@ -10,7 +10,7 @@ const main = `
   const p = await page(b, 720, 450, false);
   await p.cmd('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__hold=true' });
   await p.go('/place/' + slug + '/3d/?tier=2&year=' + V.year);
-  if (!await p.until("document.getElementById('free')&&!document.getElementById('free').disabled", 'opens', 420)) { console.log(await p.ev('document.body.innerText.slice(0,300)'), p.errors.join()); process.exit(1) }
+  if (!await p.until("document.getElementById('free')&&!document.getElementById('free').disabled&&window.__stand&&window.__go", 'opens', 420)) { console.log(await p.ev('document.body.innerText.slice(0,300)'), p.errors.join()); process.exit(1) }
   console.log('loaded', JSON.stringify(await p.ev('window.__me()')));
   await p.ev("(()=>{const s=document.createElement('style');s.textContent='body *{visibility:hidden!important}canvas{visibility:visible!important}';document.head.append(s)})()");
   for (const [k, x] of Object.entries(V.v)) { const t = Date.now();
