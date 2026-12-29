@@ -4,7 +4,7 @@
   "public/places/shushtar/place.json": "bbff84c8a2438227ae4b3f10589a2bfb78ffb522def6e3b3ce7d8da25e45d88f",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/shushtar/model.mjs": "11d6cacec75c0dfe297244130c396b368f73c7aef44e89420be97580eff929f0",
+  "tools/places/shushtar/model.mjs": "b4fa6ab658b2e55c813981552484426c923f7bbdd5e5ee2f6de58f176ad4af35",
   "public/places/shushtar/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
@@ -35,12 +35,12 @@
     "weir",
     "works"
    ],
-   "triangles": 2255866,
-   "bytes": 2646484,
-   "shape": "7bf3e94da54fcc58343fe01e96eb7ce98ef64bb6980e8f43ff8a28fab17f3ce5",
+   "triangles": 2232426,
+   "bytes": 2646028,
+   "shape": "00408de0efe8104012b8bde32b467e11a0d6a2a708b4fabeceb439bfd64328fc",
    "files": {
-    "model-bridge.glb": "c22b8990f7b36b8ab220b76c4fafba4279d11d3a86f07feb0df3fc1ea0efe2fb",
-    "walk-bridge.json": "fbe749f7a1096129accc6c31bba5122af87ef1eadde8d497119cd46df0898069",
+    "model-bridge.glb": "091a1428da96413770a2a700162a7d63f9ad12251df2f4b20ca20a00767b0db7",
+    "walk-bridge.json": "7b9db206207f086f3936e59b216483bb6ef187b2884adeb8ec44d8e006737ad5",
     "nature-bridge.bin.gz": "1583e2ad0792b199c0237c3aebb6c0c6b08cde1f08165cc59641e194a1e54414"
    }
   },
@@ -59,12 +59,12 @@
     "splitter",
     "town"
    ],
-   "triangles": 3622784,
-   "bytes": 4262924,
-   "shape": "ac23cdd6a8b366ef503a2f83a6d41770aa09ea0ba3c1725189317e11f7c8f020",
+   "triangles": 3616352,
+   "bytes": 4262768,
+   "shape": "c2aa98ec6e5fc3bdc39fa5f086387db8d7c59da54f5b1832d4a539dab256283a",
    "files": {
-    "model-city.glb": "ac12bea910ac2c44e055d80bcf8a767f0b6df1adc66cc5b2b627692e3619aa1f",
-    "walk-city.json": "f0cddb35dbee831f254df1ef05db32a9bb050bb6816aacf21ad817b8d155e029",
+    "model-city.glb": "c8bd5ee2bb43b1cd23e7c13e53fba5a7bd4320075f194afe073f6f1f19737053",
+    "walk-city.json": "a2bd5b41efd5bdb88a5d49b53e503401b986012335e49e80674d8a727208ce79",
     "nature-city.bin.gz": "75606cc601af235311990be9fe1df67b06119f2148b203f98453d5e3820c5233"
    }
   },
@@ -89,12 +89,12 @@
     "tunnels",
     "way"
    ],
-   "triangles": 4167096,
-   "bytes": 5480784,
-   "shape": "2c1537a640fcefc1a904fad2622161fa7f58000d41241a9413ebf1eebdd5fcf7",
+   "triangles": 4120216,
+   "bytes": 5479808,
+   "shape": "03184d72d57b7eefe53e879b63e65b8650d475e4f8d4e60f96b87572bc49f3ee",
    "files": {
-    "model-mills.glb": "ebe352ab5c095286420161d9375a7991ab1e0b777cd41edd3094f689ad740100",
-    "walk-mills.json": "34c2763c86188622055d2efec23323b8d5819a4af8d33c4ca196bfda2be1c79e",
+    "model-mills.glb": "c13b82399c206091c4f82ae14e7ae5ccfdd884ef146d1c24558e24700b18c087",
+    "walk-mills.json": "c503ed92e87064bf0348051675e25ea1cf7f585176c5179980f5294f1d2bb541",
     "nature-mills.bin.gz": "ff38a530e9a742be911ae4a1d1d015327ed0340a6836ccdb70a63b5299eca747"
    }
   }
