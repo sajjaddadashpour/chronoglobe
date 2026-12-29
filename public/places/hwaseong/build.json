@@ -4,7 +4,7 @@
   "public/places/hwaseong/place.json": "e486d184c43c3875dbed18a705878ef212770989ae6054a3e5c1d167a79aa1df",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/hwaseong/model.mjs": "baa02381ac00c45d72d16fd7969d6a878754fb2997707912c18766c7d2e5becf",
+  "tools/places/hwaseong/model.mjs": "eafd8fe203c792fa55c16224f814a49b7b9eb086f11b08d501a08f763ad8b5fe",
   "tools/places/hwaseong/terrain.json": "60a7e6610448500c055d833dcb8f65351a18f6edcd22d09a45be78ed97d50ded",
   "public/places/hwaseong/reliefs.json": "cb610b8c58c955571c6d0b1e57ba2939a5998c318ca69ea59e2d3ff0c9c7c98e",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
@@ -49,9 +49,9 @@
    ],
    "triangles": 6397502,
    "bytes": 6549196,
-   "shape": "be038708c9b428179bc3217b5013a892bd25d0c70b52babced7abd6f26ca9743",
+   "shape": "904310cb6b6d78b1b2adc26670f76e034d6fdccc34aaa639b8258bc13e1b3c12",
    "files": {
-    "model-building.glb": "b3741cf938c94174d26ec8c2b754b8365bfada9ed7cf7f700d85e8a051bf5b01",
+    "model-building.glb": "989460c8f5d80e5f6af6c61cbd78d16970de296643a4a3e967ab606a63976c9d",
     "walk-building.json": "3464fcb0666b66fe9460c077bce8a723f2afd33968dd2ec380cb5e8ba8d93b03",
     "nature-building.bin.gz": "c683c7bae3efcfc6755d23b5363798c6f760c63481b6512063ea5df2b95d5cf6"
    }
@@ -87,9 +87,9 @@
    ],
    "triangles": 8945101,
    "bytes": 9585036,
-   "shape": "e4968df28a01b034dfac0318bb84a13c4ae5f6eba2dd52a3d147c756761106af",
+   "shape": "d03df260b861da3c2b0f86cc865a2500bfd459ce6b1f3d561627645faba8e592",
    "files": {
-    "model-complete.glb": "d089b1f31110451daff938cd2cec3b9154accfb3a790c0165c13e7bd14fd4f5c",
+    "model-complete.glb": "299022ca59aec380643c1ecd10efff68f62049a2a897ee965de5122a89b16a4a",
     "walk-complete.json": "6d4b1c0dfb99ec671319c43267df38a96aed69403e5d50f01404abe020206360",
     "nature-complete.bin.gz": "38b12eb8c098d07089b89f9c6b2240caedb93372aefb8c523d280e719a3536de"
    }
@@ -121,9 +121,9 @@
    ],
    "triangles": 2679741,
    "bytes": 7638136,
-   "shape": "680aabb5e062693ee98977631bc762014fe2048e9ba4e093c902f43b22cf9b88",
+   "shape": "36f2d664afd2e6e8f1e1515d1e6fa7ba0ee2c2d1973a61819adcb9b736386c52",
    "files": {
-    "model-after.glb": "5ee3224496f10f5c929f4183a8466410e25d371020df1091097fa1f302bb352f",
+    "model-after.glb": "162b6ac23e03147519e2cbaa6d94199bc6bbca1c9e18d422c9f50cd3a07e6240",
     "walk-after.json": "aa40c23a885ba7b0e16a98ff6ca96652731fc81b690b14f439dc474ab10f6041",
     "nature-after.bin.gz": "448591746c5b5e47a441de1a3d5465df546d5c1d6e1d2f6959db7ac5c1ca6b03"
    }
