@@ -34,6 +34,10 @@ def problems(p):
             out.append(f'phases {a["id"]} and {b["id"]} leave a gap or overlap')
     if p['phases'][0]['from'] is not None or p['phases'][-1]['to'] is not None:
         out.append('the phases do not cover every year')
+    for x in p['phases']:
+        a, points = x['start'].get('above'), lambda v: isinstance(v, list) and len(v) == 3 and all(isinstance(q, (int, float)) for q in v)
+        if a is not None and not (points(a.get('from')) and points(a.get('look')) and points(a.get('over', a['look'])) and a['from'][2] > a['look'][2] and 4 <= a.get('secs', 11) <= 20):
+            out.append(f'phase {x["id"]}: the opening flight needs from, look (x, y, z; from the higher one) and 4 to 20 secs')
     ids = [e['id'] for e in p['elements']]
     if len(ids) != len(set(ids)):
         out.append('two elements share an id')
@@ -116,6 +120,7 @@ class PlaceFiles(unittest.TestCase):
         self.assertIn('confirmed without', broken(lambda e, p: e['terrace'].update(sources=[{'id': 'livius', 'says': 'x'}])))
         self.assertIn('no opened source', broken(lambda e, p: p['finds'][0].update(sources=[])))
         self.assertIn('free pictures', broken(lambda e, p: p['finds'][2]['museum'].update(rights='')))
+        self.assertIn('opening flight', broken(lambda e, p: p['phases'][1]['start'].update(above={'from': [0, 0, 300], 'look': [0, 0]})))
         self.assertIn('gap', broken(lambda e, p: p['phases'][1].update(to=-480)))
 
     def test_site_card_exists(self):
@@ -141,6 +146,15 @@ class Models(unittest.TestCase):
                 self.assertEqual(baked[ph], r['shape'], f'light-{ph} is old: run python3 tools/places/bake.py {s} {ph}')
             for ph, h in load(s, 'light.json').get('fine', {}).items():
                 self.assertEqual(h, b['phases'][ph]['shape'], f'fine-{ph} is old: run python3 tools/places/fine.py {s} {ph}')
+
+    def test_every_corner_has_a_place(self):
+        for s in places3d.SLUGS:
+            for ph in load(s)['phases']:
+                with open(os.path.join(PLACES, s, f'model-{ph["id"]}.glb'), 'rb') as fh:
+                    b = fh.read()
+                m = json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]])
+                lost = [n['name'] for n in m['nodes'] if 'mesh' in n for q in m['meshes'][n['mesh']]['primitives'] if None in m['accessors'][q['attributes']['POSITION']].get('min', [])]
+                self.assertEqual(lost, [], f'{s} {ph["id"]}: these shapes hold a corner that is not a number, so they are not drawn')
 
     def test_one_phase_opens_light(self):
         for s in places3d.SLUGS:
