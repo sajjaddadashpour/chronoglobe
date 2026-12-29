@@ -10,5 +10,12 @@
   "nature": {"thick": 3, "growth": [0.10, 0.20, 0.29], "green": [0.096, 0.168, 0.036], "straw": [0.165, 0.172, 0.052], "sedge": [0.09, 0.115, 0.034], "gust": 0.7, "pebble": [3, 3.2, 1.15, 0], "soil": [1.42, 0.98, 0.76, 0], "brook": [0, 0.05, 0.55, 2.2], "peat": [1.0, 0.5, 0.62], "peatdeep": [0.03, 0.07, 0.06]},
   "shadow": {"at": [200, -250], "r": 110, "follow": true}, "air": 1, "exposure": 0.72, "adapt": 1.12, "far": 26000,
   "ground": {"worn": [0, 0, 100000, -0.9, 0.9], "fields": [90000, 99000], "wooded": true, "turf": 0.3, "bare": []}
+ },
+ "hours": {
+  "_doc": "The town: the same hour, on a morning in early May, when the barley is ripe and the grass turns yellow.",
+  "town": {"light": {"sun_colour": [3.95, 3.4, 2.65]}, "view": {
+   "nature": {"thick": 3, "growth": [0.08, 0.17, 0.27], "green": [0.112, 0.150, 0.042], "straw": [0.265, 0.215, 0.085], "sedge": [0.09, 0.115, 0.034], "gust": 0.7, "pebble": [3, 3.2, 1.4, 0.35], "soil": [1.12, 1.12, 1.12, 0], "brook": [0, 0.05, 0.55, 2.2], "peat": [1.0, 0.5, 0.62], "peatdeep": [0.03, 0.07, 0.06]},
+   "shadow": {"at": [40, -520], "r": 95, "follow": true}
+  }}
  }
 }

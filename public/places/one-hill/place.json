@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem about 7000 BCE, before anyone built on it. Walk from the Mount of Olives through the buried Kidron valley to the spring, and up to the bare rock at the top.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE, before anyone built on it. Then the first town by the spring, about 1780 BCE.",
  "reviewed": "2026-12-29",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -28,7 +28,7 @@
    "id": "hill",
    "name": "The bare hill",
    "from": null,
-   "to": null,
+   "to": -1851,
    "year": -7000,
    "date": "about 7000 BCE, a morning in early March",
    "text": "Jerusalem, about nine thousand years ago, before there was a city. A limestone hill, two valleys and a spring. Nobody has built here yet.",
@@ -60,6 +60,45 @@
    "sources": [
     "warren",
     "motza"
+   ]
+  },
+  {
+   "id": "town",
+   "name": "The first town",
+   "from": -1850,
+   "to": null,
+   "year": -1780,
+   "date": "about 1780 BCE, a morning at the barley harvest",
+   "text": "The first town on the hill, about 1780 BCE: a small place on the lower ridge, close to its spring. The rock at the top is still bare.",
+   "start": {
+    "at": [
+     160,
+     -566
+    ],
+    "look": [
+     0,
+     -545,
+     -78
+    ],
+    "above": {
+     "from": [
+      330,
+      -760,
+      70
+     ],
+     "look": [
+      -40,
+      -580,
+      -75
+     ],
+     "r": 420,
+     "secs": 16
+    }
+   },
+   "sources": [
+    "regev",
+    "neaehl",
+    "refaim"
    ]
   }
  ],
@@ -110,7 +149,8 @@
     }
    ],
    "phases": {
-    "hill": "standing"
+    "hill": "standing",
+    "town": "standing"
    },
    "dates": "reconstructed"
   },
@@ -140,7 +180,8 @@
     }
    ],
    "phases": {
-    "hill": "standing"
+    "hill": "standing",
+    "town": "standing"
    },
    "dates": "reconstructed"
   },
@@ -165,7 +206,8 @@
     }
    ],
    "phases": {
-    "hill": "standing"
+    "hill": "standing",
+    "town": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -196,7 +238,8 @@
     }
    ],
    "phases": {
-    "hill": "standing"
+    "hill": "standing",
+    "town": "standing"
    },
    "dates": "reconstructed"
   },
@@ -225,7 +268,8 @@
     }
    ],
    "phases": {
-    "hill": "standing"
+    "hill": "standing",
+    "town": "standing"
    },
    "readings": [
     {
@@ -264,7 +308,8 @@
     }
    ],
    "phases": {
-    "hill": "standing"
+    "hill": "standing",
+    "town": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -285,7 +330,8 @@
     }
    ],
    "phases": {
-    "hill": "standing"
+    "hill": "standing",
+    "town": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -310,7 +356,8 @@
     }
    ],
    "phases": {
-    "hill": "standing"
+    "hill": "standing",
+    "town": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -335,9 +382,58 @@
     }
    ],
    "phases": {
-    "hill": "standing"
+    "hill": "standing",
+    "town": "standing"
+   }
+  },
+  {
+   "id": "herds",
+   "building": "life",
+   "name": "Goats, donkeys and dogs",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The animals of the town.",
+   "assumed": [
+    "How many, where, and their coats."
+   ],
+   "sources": [
+    {
+     "id": "refaim",
+     "says": "A village of farmers and herders in the next valley."
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "standing"
    },
-   "why": "Their bones lie at Motza. On this hill they are ours."
+   "why": "Every village of this age kept animals. These are ours."
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "The people of the town",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Farmers, weavers, a guard, a shepherd, an old man, a grandmother, women and girls with water.",
+   "assumed": [
+    "Every person, face and pose.",
+    "The clothes. In the Egyptian painting some of them leave one shoulder bare. Ours cover both, because our tools cut them so."
+   ],
+   "sources": [
+    {
+     "id": "benihasan",
+     "says": "A painting of 37 people from the lands north-east of Egypt, about 1900 BCE."
+    },
+    {
+     "id": "benihasan-plates",
+     "says": "Bearded men and women in woven clothes with coloured bands."
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "standing"
+   },
+   "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
   {
    "id": "motza-town",
@@ -357,9 +453,236 @@
     }
    ],
    "phases": {
-    "hill": "standing"
+    "hill": "standing",
+    "town": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
+  },
+  {
+   "id": "town-wall",
+   "building": "land",
+   "name": "The town wall and its gate",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A wall of field stones, two to three metres thick, on the eastern slope. About 30 metres of it have been followed. All the rest of the ring you see is ours, and so is the gate.",
+   "assumed": [
+    "The course of the wall everywhere but on the eastern slope.",
+    "Its height.",
+    "The gate. Kathleen Kenyon found an angle in the wall and thought that a gate may have stood there.",
+    "Every single stone."
+   ],
+   "sources": [
+    {
+     "id": "regev",
+     "says": "A wall followed for about 30 metres, first narrow, later made wider from the inside."
+    },
+    {
+     "id": "kenyon",
+     "says": "A wall of about 1800 BCE with an angled part, perhaps a gate."
+    },
+    {
+     "id": "gur",
+     "says": "David Ussishkin holds that these walls, two to three metres thick, are terraces."
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "standing"
+   },
+   "readings": [
+    {
+     "text": "A town wall of about 1800 BCE.",
+     "sources": [
+      "kenyon",
+      "regev"
+     ]
+    },
+    {
+     "text": "Not a town wall: the walls on this slope held up terraces for houses.",
+     "sources": [
+      "gur"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spring-tower",
+   "building": "land",
+   "name": "The tower over the spring",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A tower of great boulders round the spring, about 17 by 16 metres outside, with walls about 7 metres thick. Two thick walls lead up from it towards the town. One stone is more than 3 metres long.",
+   "assumed": [
+    "How high the tower stood.",
+    "That the way between the walls had no roof.",
+    "Every single stone."
+   ],
+   "sources": [
+    {
+     "id": "neaehl",
+     "says": "Size of the tower and weight of its stones: three to four tonnes on average."
+    },
+    {
+     "id": "twowalls",
+     "says": "Two walls, each about 3.5 metres thick, found standing up to 8 metres high."
+    },
+    {
+     "id": "gur",
+     "says": "The way between them is about 2.3 metres wide."
+    },
+    {
+     "id": "armstrong",
+     "says": "The walls were followed 24 metres uphill."
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "standing"
+   },
+   "readings": [
+    {
+     "id": "bronze",
+     "name": "With the tower, about 1800 BCE",
+     "says": "Ronny Reich and Eli Shukron, who dug here, date the tower and the two walls to this time by the pottery. Reich holds that the later dates come from a repair or from soil that water brought in.",
+     "sources": [
+      "towerdate",
+      "twowalls"
+     ]
+    },
+    {
+     "id": "iron",
+     "name": "Without it: built some 900 years later",
+     "says": "Soil from under one corner of the tower gave dates around 800 BCE. On this reading the spring lay open on this morning, below the town.",
+     "sources": [
+      "towerdate",
+      "armstrong"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rock-pool",
+   "building": "land",
+   "name": "The pool in the rock",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A pool or pit cut into the living rock beside the way to the spring, about 16 by 10 metres at the rim and up to 14 metres deep.",
+   "assumed": [
+    "How deep the water stood, and whether it filled the whole pit.",
+    "The sides, which are more even than the rock."
+   ],
+   "sources": [
+    {
+     "id": "neaehl",
+     "says": "Its size and depth."
+    },
+    {
+     "id": "armstrong",
+     "says": "A gap in the southern wall, over the pool, where people let down their jars."
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "lanes",
+   "building": "land",
+   "name": "Stairs, lanes and terrace walls",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Stone stairs up the slope, one street along the ridge, and walls that hold level ground for the houses.",
+   "assumed": [
+    "All of it. No street of this age is known from the town."
+   ],
+   "sources": [
+    {
+     "id": "regev",
+     "says": "The houses stood on a steep slope, on the rock."
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "standing"
+   },
+   "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
+  },
+  {
+   "id": "houses",
+   "building": "land",
+   "name": "The houses",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Houses of field stone and clay with flat roofs, some with an upper room.",
+   "assumed": [
+    "Every house, its place, its size and its colour.",
+    "How many there were. We show about 230."
+   ],
+   "sources": [
+    {
+     "id": "refaim",
+     "says": "Houses of field stone laid in clay, straw and gravel, still two metres high, with stairs to an upper floor, in the next valley."
+    },
+    {
+     "id": "regev",
+     "says": "Parts of buildings of this age on the eastern slope."
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "standing"
+   },
+   "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
+  },
+  {
+   "id": "household",
+   "building": "land",
+   "name": "Ovens, looms, jars and grinding stones",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The things of an ordinary day: a clay oven, a loom with weights, a grinding stone, storage jars, food drying on the roofs.",
+   "assumed": [
+    "Where each thing stood, and the shapes of the pots."
+   ],
+   "sources": [
+    {
+     "id": "refaim",
+     "says": "Ovens, grinding stones, a stone silo, flint blades for wooden sickles and bronze needles."
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "standing"
+   },
+   "why": "The kinds of things are known from villages of this age. Which house had what is not known."
+  },
+  {
+   "id": "fields",
+   "building": "land",
+   "name": "Barley, vines and olives",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Plots of barley near the harvest, with vines and a few olive trees on the slopes.",
+   "assumed": [
+    "Every field and tree."
+   ],
+   "sources": [
+    {
+     "id": "refaim",
+     "says": "Sickle blades in the village in the next valley."
+    },
+    {
+     "id": "toads",
+     "says": "Myrtle and date palm were planted near Jerusalem in this age."
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "standing"
+   },
+   "why": "People here lived from their fields. Where they lay is not known."
   }
  ],
  "not_shown": [
@@ -383,6 +706,35 @@
    "sources": [
     "arrowhead"
    ]
+  },
+  {
+   "name": "The grave of a child",
+   "why": "One infant was found buried in a jar under a floor of this town. The guide speaks of it. We do not show it.",
+   "sources": [
+    "moulis",
+    "jars"
+   ]
+  },
+  {
+   "name": "A building of great stones above the spring",
+   "why": "It stood north of here. Those who dated it place it in the 16th century BCE, after this morning.",
+   "sources": [
+    "regev"
+   ]
+  },
+  {
+   "name": "Still older houses",
+   "why": "People lived by the spring long before this town, some five thousand years ago. That is another age.",
+   "sources": [
+    "neaehl"
+   ]
+  },
+  {
+   "name": "The town’s own temple",
+   "why": "None has been found. The village in the next valley had a small one.",
+   "sources": [
+    "refaim"
+   ]
   }
  ],
  "marks": [],
@@ -393,7 +745,13 @@
   "scrub",
   "flowers",
   "animals",
-  "motza-town"
+  "motza-town",
+  "lanes",
+  "houses",
+  "household",
+  "fields",
+  "herds",
+  "people"
  ],
  "finds": [],
  "music": [],
@@ -404,7 +762,14 @@
   "respell": {
    "38 and a half": "thirty eight and a half",
    "240": "two hundred and forty",
-   "first century CE": "first century C E"
+   "first century CE": "first century C E",
+   "late 20th or the 19th century BCE": "late twentieth or the nineteenth century B C E",
+   "17th century BCE": "seventeenth century B C E",
+   "16 by 10": "sixteen by ten",
+   "14 metres": "fourteen metres",
+   "Genesis 14": "Genesis fourteen",
+   "1900 BCE": "nineteen hundred B C E",
+   "1800 BCE": "eighteen hundred B C E"
   }
  },
  "voices": [],
@@ -510,6 +875,36 @@
     "chukar",
     31,
     -214.2,
+    2.8,
+    1
+   ]
+  ],
+  "town": [
+   [
+    "gazelle",
+    30,
+    -215,
+    2.2,
+    1
+   ],
+   [
+    "gazelle-graze",
+    26,
+    -219,
+    3.6,
+    1
+   ],
+   [
+    "chukar",
+    30,
+    -60,
+    4,
+    1
+   ],
+   [
+    "chukar",
+    31,
+    -59.2,
     2.8,
     1
    ]
@@ -874,6 +1269,455 @@
      }
     ]
    }
+  ],
+  "town": [
+   {
+    "title": "A town by the spring",
+    "at": [
+     152,
+     -556
+    ],
+    "look": [
+     0,
+     -545,
+     -80
+    ],
+    "via": [],
+    "elements": [
+     "houses",
+     "town-wall",
+     "spring-tower"
+    ],
+    "text": "This is Jerusalem again. More than five thousand years have passed. It is about seventeen eighty before the Common Era, early on a morning in May, and the hill carries a town. A small one: you could walk around its wall while the bread is in the oven. People came here for the spring at the foot of the slope. The top of the hill, where the Temple and the Dome of the Rock will stand, is still bare. Of this town only pieces are left: part of a wall, a pool cut in the rock, a few floors. The streets and houses between them are our picture of it. The people who live here do not know what this place will become. For them it is home.",
+    "know": "The town began in the late 20th or the 19th century BCE. How large it was, and how many people lived in it, is not known.",
+    "shows": [
+     {
+      "on": "People came here for the spring",
+      "look": [
+       46,
+       -520,
+       -97
+      ]
+     },
+     {
+      "on": "The top of the hill",
+      "look": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "on": "The streets and houses",
+      "look": [
+       -30,
+       -560,
+       -68
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Barley",
+    "at": [
+     114.2,
+     -512.2
+    ],
+    "look": [
+     98,
+     -506.5,
+     -91
+    ],
+    "via": [
+     [
+      134,
+      -540
+     ],
+     [
+      118,
+      -522
+     ]
+    ],
+    "elements": [
+     "fields",
+     "people",
+     "herds"
+    ],
+    "text": "The barley is ripe. They cut it with wooden sickles, set with blades of flint. In the next valley, an hour away on foot, archaeologists dug up a village of these years. In a grave nearby lay pots, and on the pots, pollen of myrtle and date palm. Neither grows wild in these hills. Somebody had planted them. So almost four thousand years ago, people here kept gardens, and brought something from the garden to their dead. This is what peace looks like. It leaves no monument, and hardly anyone writes it down: a harvest, a donkey, a boy who has to watch the goats. There were many mornings like this one.",
+    "know": "No field of this town has been found. The plots and the people are ours. The village and the grave lie to the south-west of Jerusalem.",
+    "shows": [
+     {
+      "on": "The barley is ripe",
+      "look": [
+       101,
+       -507.5,
+       -91.5
+      ]
+     },
+     {
+      "on": "This is what peace",
+      "look": [
+       107,
+       -508.6,
+       -90
+      ]
+     },
+     {
+      "on": "There were many mornings",
+      "look": [
+       -20,
+       -540,
+       -72
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Great stones over the water",
+    "at": [
+     64,
+     -529
+    ],
+    "look": [
+     47,
+     -520,
+     -97
+    ],
+    "via": [
+     [
+      113,
+      -524
+     ],
+     [
+      100,
+      -530
+     ],
+     [
+      82,
+      -534
+     ]
+    ],
+    "elements": [
+     "spring-tower",
+     "spring"
+    ],
+    "text": "The spring is inside. Around it stands a tower of boulders, seventeen metres by sixteen, with walls seven metres thick. Many of the stones weigh three or four tonnes. How old it is, is one of the open arguments of this city. The archaeologists who dug it up say, about eighteen hundred before the Common Era, because of the pottery. Others dated the earth beneath one corner, and found it some nine hundred years younger. The diggers answered that this one spot was repaired, or disturbed by water. We show you both. Tap the tower, and you can see the slope without it. If the older date is right, the first great building here was not a temple. It was a wall around a spring.",
+    "know": "If the tower is younger, no great building of this age is certain by the spring.",
+    "shows": [
+     {
+      "on": "Many of the stones",
+      "look": [
+       53,
+       -526,
+       -99
+      ]
+     },
+     {
+      "on": "If the older date",
+      "look": [
+       53,
+       -520.2,
+       -101.5
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A gate, and a curse",
+    "at": [
+     24,
+     -499
+    ],
+    "look": [
+     9.5,
+     -503,
+     -79
+    ],
+    "via": [
+     [
+      66,
+      -514
+     ],
+     [
+      58,
+      -499
+     ],
+     [
+      44,
+      -497.5
+     ]
+    ],
+    "elements": [
+     "town-wall",
+     "people"
+    ],
+    "text": "A gate, as we imagine it. About thirty metres of the wall have been found, though some think it only held up houses. A wall says two things: here is something worth keeping, and, we are afraid. In these years, scribes in Egypt wrote the names of foreign towns and their rulers on clay, and broke it, to harm the people they had named. One of those towns is probably this one: Rushalimum. So this is how Jerusalem enters writing: as a name on a curse. The guard at the gate has most likely never heard of it. He is looking at the goats.",
+    "know": "The names are read from Egyptian signs, and the readings differ. Two of its rulers are named with it, perhaps Yaqar’am and Shas’an. A few scholars doubt that this town is meant. No layer of burnt houses from these years is known to us.",
+    "shows": [
+     {
+      "on": "A wall says two things",
+      "look": [
+       9,
+       -512,
+       -80
+      ]
+     },
+     {
+      "on": "The guard at the gate",
+      "look": [
+       12.9,
+       -500.3,
+       -79.5
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The way to the water",
+    "at": [
+     28,
+     -521.95
+    ],
+    "look": [
+     23,
+     -530.5,
+     -101.3
+    ],
+    "via": [
+     [
+      14,
+      -503
+     ],
+     [
+      4,
+      -503
+     ],
+     [
+      4,
+      -512
+     ],
+     [
+      7,
+      -516.6
+     ],
+     [
+      20,
+      -516.6
+     ],
+     [
+      27,
+      -516.8
+     ],
+     [
+      27,
+      -520
+     ]
+    ],
+    "elements": [
+     "rock-pool",
+     "spring-tower"
+    ],
+    "text": "Two walls run down from the town to the spring, with this narrow way between them. Here is a gap in the wall, and under it a pool, cut deep into the living rock. People may have stood here and let down their jars. Even with an enemy in the valley, the people inside could still drink. Think of the hands that cut this pit, basket after basket of stone, so that somebody else’s children would have water. Fear built these walls. But on most days, what came through here was people with jars, and talk, and news of who is getting married. In every age of this city you will find both.",
+    "know": "The pool is about 16 by 10 metres and up to 14 metres deep. How it was used, and how high the water stood, is debated. The talk at the water is our picture.",
+    "shows": [
+     {
+      "on": "Here is a gap",
+      "look": [
+       23,
+       -530.5,
+       -101.3
+      ]
+     },
+     {
+      "on": "Fear built these walls",
+      "look": [
+       29.2,
+       -519.2,
+       -92.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "One house",
+    "at": [
+     -30.8,
+     -505.6
+    ],
+    "look": [
+     -35.3,
+     -499,
+     -62.4
+    ],
+    "via": [
+     [
+      27,
+      -520
+     ],
+     [
+      27,
+      -516.8
+     ],
+     [
+      7,
+      -516.6
+     ],
+     [
+      4,
+      -512
+     ],
+     [
+      2,
+      -503.5
+     ],
+     [
+      -6,
+      -503.5
+     ],
+     [
+      -20,
+      -504.4
+     ]
+    ],
+    "elements": [
+     "houses",
+     "household",
+     "people"
+    ],
+    "text": "One yard, on an ordinary morning. Flour is rubbed between two stones, for hours. Cloth grows on the loom. The clothes follow an Egyptian painting, of families from this part of the world who arrive as visitors. And there is this. Under a floor in this town, archaeologists found a jar, and in it the bones of an infant. All over the land, parents buried their smallest children like that, inside the house, often with a little jug beside them. It is the one death from these years that we can tell you about here. Not a soldier, not a king. A child, kept close to home.",
+    "know": "The house, the yard and the people are ours. The painting is at Beni Hasan, about 1900 BCE. The reports we could read name one such burial in this town.",
+    "shows": [
+     {
+      "on": "Flour is rubbed",
+      "look": [
+       -32.2,
+       -497.4,
+       -62.6
+      ]
+     },
+     {
+      "on": "Cloth grows",
+      "look": [
+       -35.2,
+       -500.2,
+       -62.0
+      ]
+     },
+     {
+      "on": "Under a floor",
+      "look": [
+       -37,
+       -502.2,
+       -62.0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The rock again",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     0,
+     0,
+     -0.7
+    ],
+    "via": [
+     [
+      -20,
+      -504.4
+     ],
+     [
+      -6,
+      -503.5
+     ],
+     [
+      2,
+      -503.4
+     ],
+     [
+      14,
+      -503
+     ],
+     [
+      28,
+      -500
+     ],
+     [
+      36,
+      -486
+     ],
+     [
+      31.4,
+      -466.8
+     ],
+     [
+      23,
+      -476
+     ],
+     [
+      14,
+      -466
+     ],
+     [
+      9,
+      -440
+     ],
+     [
+      5,
+      -400
+     ],
+     [
+      2,
+      -352
+     ],
+     [
+      6,
+      -300
+     ],
+     [
+      22,
+      -226
+     ],
+     [
+      24,
+      -150
+     ],
+     [
+      28,
+      -70
+     ],
+     [
+      20,
+      -40
+     ]
+    ],
+    "elements": [
+     "summit"
+    ],
+    "text": "The same rock, still bare. What people did up here, we cannot say. But believers tell of this age. In the Book of Genesis, Abraham, whom Jews, Christians and Muslims all honour, meets a king of Salem, who brings out bread and wine and blesses him. Many hold that Salem is this town. Others do not. So one of the first stories told of Jerusalem is bread and wine, and the first writing we have of it is a curse. Later the town grows quiet, for perhaps a hundred years. No fire tells us why. Then people came back to the water.",
+    "know": "The story in Genesis 14 cannot be dated or checked by digging. We tell it as a story that people believe and love. The quiet time in the 17th century BCE rests on radiocarbon dates.",
+    "shows": [
+     {
+      "on": "The same rock",
+      "look": [
+       0,
+       0,
+       -0.6
+      ]
+     },
+     {
+      "on": "Later the town",
+      "look": [
+       -30,
+       -430,
+       -50
+      ]
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -1008,6 +1852,150 @@
    "cite": "Ancient Jerusalem: not where we thought?, Bible History Daily, 2023",
    "url": "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/ancient-jerusalem-not-where-we-thought/",
    "note": "Reports N. Na’aman’s article of 2023 in the journal Tel Aviv, which we have not read."
+  },
+  {
+   "id": "regev",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "J. Regev and others, Middle Bronze Age Jerusalem: recalculating its character and chronology, Radiocarbon 63(3), 2021",
+   "url": "https://www.cambridge.org/core/journals/radiocarbon/article/middle-bronze-age-jerusalem-recalculating-its-character-and-chronology/395398B461A28D7A055AE4577D101E43",
+   "note": "Forty-four radiocarbon dates. A small settlement without walls, then building on a larger scale, then few traces in the 17th century BCE."
+  },
+  {
+   "id": "neaehl",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Jerusalem, in The New Encyclopedia of Archaeological Excavations in the Holy Land",
+   "url": "https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/jerusalem/",
+   "note": "Measurements of the spring tower and the rock-cut pool."
+  },
+  {
+   "id": "towerdate",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "R. Reich, The date of the Gihon Spring Tower in Jerusalem",
+   "url": "https://cris.haifa.ac.il/en/publications/the-date-of-the-gihon-spring-tower-in-jerusalem/",
+   "note": "The digger’s answer to the radiocarbon dates of 2017."
+  },
+  {
+   "id": "twowalls",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "R. Reich and E. Shukron, A new segment of the Middle Bronze fortification in the City of David",
+   "url": "https://cris.haifa.ac.il/en/publications/a-new-segment-of-the-middle-bronze-fortification-in-the-city-of-d/",
+   "note": "Two walls that run down the slope to the spring."
+  },
+  {
+   "id": "gur",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "D. Gurevich, Did the fortified Jerusalem of the Middle Bronze just vanish?, The Bible and Interpretation, April 2018",
+   "url": "https://bibleinterp.arizona.edu/articles/2018/04/gur428005",
+   "note": "The width of the way between the two walls, and other views of the walls on the slope."
+  },
+  {
+   "id": "armstrong",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "The Spring Tower: Jerusalem’s most ancient fortification, Armstrong Institute of Biblical Archaeology",
+   "url": "https://armstronginstitute.org/844-the-spring-tower-jerusalems-most-ancient-fortification",
+   "note": "How high the walls stand, how far they were followed, and the gap over the pool."
+  },
+  {
+   "id": "kenyon",
+   "tier": "general",
+   "opened": "excerpt",
+   "cite": "Captions on Kathleen Kenyon’s wall, Biblical Archaeology Society Library",
+   "url": "https://library.biblicalarchaeology.org/?p=99142",
+   "note": "A town wall of about 1800 BCE with an angled part, perhaps a gate."
+  },
+  {
+   "id": "moulis",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "D. R. Moulis, a study of Jerusalem in the Bronze Age, University of West Bohemia",
+   "url": "https://dspace5old.zcu.cz/bitstream/11025/15490/1/Moulis.pdf",
+   "note": "One infant buried in a jar under a floor, and the rulers named by Egypt."
+  },
+  {
+   "id": "curses",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Bronze Age: Egyptian curses, City of David timeline",
+   "url": "https://timeline.cityofdavid.org.il/event/egyptian-curses",
+   "note": "The names of the rulers as Yaqar’am and Shas’an."
+  },
+  {
+   "id": "execration",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Execration texts, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Execration_texts",
+   "note": "The groups of these texts, and their dates."
+  },
+  {
+   "id": "figurine",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Egyptian curse figurine, about 1800 BCE, Center for Online Judaic Studies",
+   "url": "https://cojs.org/egyptian_curse_figurine-_c-1800_bce/",
+   "note": "A figure with the name read as Jerusalem. It was broken to harm those named on it."
+  },
+  {
+   "id": "refaim",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Nahal Refa’im, Jewish Virtual Library",
+   "url": "https://jewishvirtuallibrary.org/nahal-refa-im",
+   "note": "A village of these years in the next valley: houses, ovens, grinding stones, sickles and a small temple."
+  },
+  {
+   "id": "toads",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Jar of toads found in a 4,000-year-old Canaanite tomb, The Times of Israel, 25 September 2017",
+   "url": "https://www.timesofisrael.com/afterlife-snack-jar-of-toads-popped-open-in-4000-year-old-canaanite-tomb-dig/",
+   "note": "Pollen of myrtle and date palm, which “had to have been planted”."
+  },
+  {
+   "id": "jars",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Infant jar burials in ancient Canaan, Biblical Archaeology Society",
+   "url": "https://www.biblicalarchaeology.org/press-release/infant-jar-burials-in-ancient-canaan/",
+   "note": "Small children buried in jars under the floors of houses, often with a little jug."
+  },
+  {
+   "id": "benihasan",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Khnumhotep II, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Khnumhotep_II",
+   "note": "The painting of 37 people from the lands north-east of Egypt, about 1900 BCE."
+  },
+  {
+   "id": "benihasan-plates",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "P. E. Newberry, Beni Hasan, part I, London 1893",
+   "url": "https://digi.ub.uni-heidelberg.de/diglit/newberry1893bd1/0105",
+   "note": "The painting itself, copied on the wall of the tomb."
+  },
+  {
+   "id": "salem",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Salem (Bible), Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Salem_(Bible)",
+   "note": "Why many hold that Salem is Jerusalem, and why some do not."
+  },
+  {
+   "id": "melchizedek",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Melchizedek, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Melchizedek",
+   "note": "How Jewish, Christian and Muslim readers have understood the king of Salem."
   }
  ]
 }

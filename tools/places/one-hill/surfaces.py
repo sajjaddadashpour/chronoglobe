@@ -23,6 +23,15 @@ from textures import N, cells, noise, paint, shade, slopes, soft, step, warp  # 
 spec = importlib.util.spec_from_file_location('stonehenge_surfaces', os.path.join(HERE, '..', 'stonehenge', 'surfaces.py'))
 H = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(H)  # hide, bark and grass are made as at Stonehenge, in other colours
+def other(place):
+    s = importlib.util.spec_from_file_location(place.replace('-', '_') + '_surfaces', os.path.join(HERE, '..', place, 'surfaces.py'))
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
+
+M, W = other('machu-picchu'), other('teotihuacan')  # walls laid stone by stone, and plaited mats
+M.speckle = lambda rng: (np.zeros((N, N)), np.zeros((N, N)))  # limestone has no dark crystals
 OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'one-hill', 'surfaces')
 
 
@@ -134,8 +143,30 @@ def bark(S, rng):  # old oak bark: grey, deeply split into small plates
 
 
 cloth, hide = H.cloth, H.hide
+
+
+# ---------- the town ----------
+def fieldstone(S, rng):  # house walls: limestone from the fields, set in a mortar of clay, straw and gravel
+    return M.rubble(S, rng, 2.8, M.WALL, (168, 128, 92), .12, tone=(206, 196, 176))
+
+
+def mudplaster(S, rng):  # clay with chopped straw, rubbed on by hand
+    c, a, b, over, size = M.plaster(S, rng)
+    c = paint(c, (182, 166, 142), .55)  # pale clay of the hills, dried by the sun
+    grey = c.mean(2, keepdims=True)
+    return grey + (c - grey) * .55, a, b, over, size
+
+
+def timber(S, rng):
+    return M.timber(S, rng)
+
+
+def mat(S, rng):  # plaited rushes
+    return W.mat({'fibre_up': S['plank']}, rng)
+
+
 # The viewer knows the first ten by number (render.mjs): 7 to 9 make the open ground.
-KINDS = [karst, meleke, hide, scree, grotto, karst, bark, earth, turf, rock, cloth, bark, gravel]
+KINDS = [karst, meleke, hide, scree, grotto, fieldstone, bark, earth, turf, rock, cloth, mudplaster, gravel, timber, mat]  # a picture holds fifteen at most
 
 
 def main():
@@ -143,14 +174,14 @@ def main():
     tar = T.scans()
     P = lambda n, **k: T.Scan(tar, f'{n}_2k_jpg', f'{n}_diff_2k.jpg', f'{n}_nor_2k.jpg', **k)
     S = {'rock': P('rock_05', marks=[(.645, .385, .07), (.94, .585, .09), (.07, .79, .10), (.30, .805, .06), (.46, .815, .07), (.70, .41, .05)]), 'moss': P('mossy_rock'), 'sand': P('sandstone_cracks'),
-         'straw': P('forrest_ground_03'), 'gravel': P('aerial_grass_rock', flat=24), 'bark': P('bark_brown_02')}
+         'straw': P('forrest_ground_03'), 'gravel': P('aerial_grass_rock', flat=24), 'bark': P('bark_brown_02'), 'plank': P('brown_planks_04')}
     names = [k.__name__ for k in KINDS]
     names = [f'{k}{names[:i].count(k) + 1}' if k in names[:i] else k for i, k in enumerate(names)]
     n = len(KINDS)
     col, form, meta = np.zeros((N * n, N, 3), np.uint8), np.zeros((3, N * n, N), np.uint8), []
     with ThreadPool(4) as pool:
         made = pool.map(lambda q: q[0](S, np.random.default_rng(sum(map(ord, q[1])))), zip(KINDS, names))
-    for i, (name, (c, sx, sy, hollow, size)) in enumerate(zip(names, made)):
+    for i, (name, (c, sx, sy, hollow, size, *more)) in enumerate(zip(names, made)):
         if name == 'scree':  # weathered, with lichen: fresh chips would blind in this light
             c = c * np.array([.60, .59, .55])
         s, c = slice(i * N, (i + 1) * N), np.clip(c, 0, 1)
@@ -160,7 +191,7 @@ def main():
             lo -= 1.0 * (hi - lo)
         for k, a in enumerate((sx * .5 + .5, sy * .5 + .5, (hollow - lo) / (hi - lo + 1e-9))):
             form[k, s] = np.clip(a, 0, 1) * 255 + .5
-        meta.append({'name': name, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))]})
+        meta.append({'name': name, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))], **({'deep': round(more[0], 4)} if more else {})})
         print(name, meta[-1], 'slope', round(float(sx.std()), 3), flush=True)
     Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=74, method=6)
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):
@@ -171,7 +202,7 @@ def main():
         fh.write('\n')
     if len(sys.argv) > 1:  # a look at them, lit from the upper left
         L = np.array([-.62, .42, .66])
-        sheet = Image.new('RGB', (5 * 420, 3 * 420))
+        sheet = Image.new('RGB', (5 * 420, 4 * 420))
         for i in range(n):
             s = slice(i * N, (i + 1) * N)
             x, y = form[0, s] / 127.5 - 1, form[1, s] / 127.5 - 1

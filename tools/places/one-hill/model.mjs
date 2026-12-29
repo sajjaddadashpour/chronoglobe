@@ -1,9 +1,13 @@
 // One Hill, about 7000 BCE: the hill of Jerusalem before anyone built on it, on a morning in early March. Plan axes: y runs 8.5 degrees west of
 // true north, as the later platform does. z = 0 is the top of the rock. Sources, labels and guesses are in place.json.
 import { materials as plants } from '../plants.mjs';
-import { cover, downhill, draw, ground, noise, toLine, water } from './land.mjs';
+import { cover, downhill, draw, ground, noise, setAge, toLine, water } from './land.mjs';
 import { LEDGE, ledge, outcrops, spring, summit } from './rocks.mjs';
-import { flowers, rockFlowers, woods } from './growth.mjs';
+import { flowers, olive, rockFlowers, woods } from './growth.mjs';
+import * as T from './town.mjs';
+import * as Y from './household.mjs';
+import * as F from './life.mjs';
+import { GATE, PASS, STREET, TOWER, WAYOUT, POOL, span, toLane, within } from './townplan.mjs';
 
 const leaf = plants.leaf, one = { surface: 'cloth', rough: .85, leaf: 9, matte: 1 }, petal = colour => ({ colour, surface: 'cloth', rough: .7 });
 export const materials = {
@@ -15,8 +19,16 @@ export const materials = {
   red: petal('c8201a'), white: petal('f4f0e4'), pink: petal('e6a4b8'), yellow: petal('e8c02a'), rose: petal('d884a4'),
   hide: { colour: 'ffffff', surface: 'hide', rough: .9 },
 };
+// The town about 1780 BCE. `added`: materials of one age only, so that the files of the others stay as they are.
+export const added = { town: {
+  fieldstone: { colour: 'e6e8e6', surface: 'fieldstone', rough: .95, bump: 1.2 }, wallstone: { colour: 'c9bfa9', surface: 'karst', tile: 2.6, rough: .95, bump: 1.5 }, slab: { colour: 'c4bba9', surface: 'meleke', tile: 2.4, rough: .9, bump: .8 }, poolrock: { colour: 'cdc6b6', surface: 'karst', tile: 3, rough: .9, bump: 1.6 }, stillwater: { colour: '2f3b36', surface: 'cloth', rough: .04 },
+  mudplaster: { colour: 'f2e8c8', surface: 'mudplaster', rough: .96 }, mudroof: { colour: 'bcae8e', surface: 'mudplaster', tile: 3.1, rough: .97 }, clayfloor: { colour: 'b0a486', surface: 'mudplaster', tile: 2.0, rough: .96 }, soot: { colour: '1c1815', surface: 'mudplaster', rough: 1 }, timber: { colour: '8c98a4', surface: 'timber', tile: .8, rough: .9 }, mat: { colour: 'd9c79a', surface: 'mat', tile: .5, rough: .95 },
+  pottery: { colour: 'cfa684', surface: 'mudplaster', tile: 1.4, rough: .72, bump: .5 }, wool: { colour: 'd8ccb4', surface: 'hide', rough: .95 }, cloth1: { colour: '6c342e', surface: 'cloth', rough: .95 }, grain: { colour: 'cfa95c', surface: 'gravel', tile: .5, rough: .95 }, fruit: { colour: '6a4630', surface: 'gravel', tile: .5, rough: .9 },
+  barley: { colour: 'f4e88a', surface: 'cloth', rough: .85, leaf: 4, matte: 1, through: [.98, 1, .5] }, vine: { colour: '6f8a3e', surface: 'cloth', rough: .85, leaf: 1 }, oliveleaf: { colour: '76826a', surface: 'cloth', rough: .8, leaf: 9, matte: 1 }, person: { colour: 'ffffff', surface: 'cloth', rough: .9 },
+} };
 
 export function build(S, place) {
+  setAge(S.phase); if (S.phase === 'town') return town(S, place);
   const stops = place.path[S.phase], P = [place.phases[0].start.at]; for (const s of stops) P.push(...s.via, s.at); const way = toLine(P), eyes = stops.map(s => [s.at, s.look]);
   const wobble = (x, y) => way(x, y), clear = (x, y) => way(x, y);
   // from each stop the view is open for a stretch towards what it speaks of
@@ -27,4 +39,15 @@ export function build(S, place) {
   S.flocks.push([20, -10, 26, 46, 4], [285, -215, 6, 60, 5], [70, -470, -58, 50, 5], [10, -330, -4, 60, 3]); for (let i = 0; i < 40; i++) { const x = -4900 + 34 * (i % 8 - 4) + 9 * Math.sin(i * 7), y = 60 + 38 * (Math.floor(i / 8) - 2) + 8 * Math.cos(i * 5), z = ground(x, y); S.mesh('motza-town', 'karstwarm').box(x, x + 9, y, y + 7, z - 3, z + 3); } // the town of Motza, behind the hills
   S.nav.smoke = [[-4900, 60, -60, 1000, 3.6], [-4960, 180, -60, 760, 2.4]];
 }
-export const fine = () => (el, mat) => ({ sakhra: .16, grotto: .16, karstrock: .3 }[mat] || 0);
+function town(S, place) {
+  const stops = place.path.town, P = [place.phases[1].start.at]; for (const s of stops) P.push(...s.via, s.at); const way = toLine(P), eyes = stops.map(s => [s.at, s.look]);
+  const inside = (x, y) => within(x, y) > -5, works = (x, y) => (x > PASS.x0 - 6 && x < TOWER.x1 + 5 && y > POOL.y0 - 4 && y < PASS.y + 8), clear = (x, y) => inside(x, y) || works(x, y) || Y.inPlot(x, y, 1.5) ? 0 : Math.min(way(x, y), span(WAYOUT, x, y));
+  const open = (x, y) => within(x, y) > -42 || Math.hypot(x - 45, y + 520) < 62 || Y.inPlot(x, y, 4) || (Math.hypot(x + 40, y + 560) < 520 && Math.sin(x * 12.9 + y * 4.1) > -.55) || eyes.some(([a, b]) => { const dx = x - a[0], dy = y - a[1], d = Math.hypot(dx, dy), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = (dx * (b[0] - a[0]) + dy * (b[1] - a[1])) / l; return d < 6 || (u > 0 && u < Math.min(l + 6, 130) && u / d > .80); });
+  draw(S); water(S); spring(S); summit(S); ledge(S); outcrops(S, (x, y) => Math.min(clear(x, y), Math.hypot(x - LEDGE.x, y - LEDGE.y) < 11 ? 0 : 99)); const trees = woods(S, clear, open, true);
+  T.rampart(S); T.waterworks(S); T.lanes(S); const homes = T.settle(way, () => false), at = homes.find(H => H.shown); if (at) { at.near = at.fine = true; at.up = false; at.shut = 0; } homes.forEach((H, i) => { T.house(S, H); Y.furnish(S, H, i); if (H === at) F.court(S, H); }); T.terraces(S, homes); F.people(S, Y.yards(S, homes, way)); Y.fields(S, way); Y.smokes(S, homes); S.homes = homes;
+  for (const [n, x, y, s, r] of [[0, 72, -474, 1.1, 1], [1, 84, -466, 1, 2], [0, 97, -472, 1.1, 3], [1, 108, -462, .95, 4], [0, 70, -458, .95, 5], [1, 122, -447, 1.1, 0], [0, 134, -440, 1, 1], [1, 58, -446, 1, 2], [0, 46, -430, 1.05, 3], [1, 76, -442, 1.1, 4], [0, 98, -494, .9, 1], [1, 30, -556, 1, 2], [0, 24, -580, 1.1, 5], [1, 38, -596, .95, 0], [0, 12, -612, 1, 3]]) if (clear(x, y) > 2.4) { olive(S, 'fields', 0, x, y, s, r); trees.push([x, y, 2.6 * s]); }
+  rockFlowers(S, [[-7.6, -4.2], [-7.4, 1.8], [3.6, 9.4]]); cover(S, way, trees, (x, y) => { const k = within(x, y), w = span(WAYOUT, x, y); return Math.max(k > -1 ? .52 + .3 * Math.min(1, Math.max(0, 1.8 - toLane(x, y))) + .16 * noise(x / 5, y / 5, 8) : 0, w < 2.2 ? .8 * (1 - w / 2.2) : 0, works(x, y) ? .22 : 0, Y.inPlot(x, y) ? .3 : 0, way(x, y) < 1 ? .35 : 0); });
+  for (const [k, x, y, r, s] of place.beasts.town) { S.statue('animals', 'hide', k, { x, y, z: ground(x, y), rot: r, s }, 26); S.post(x, y, .32, ground(x, y) - .3, ground(x, y) + 1.1); }
+  S.flocks.push([20, -10, 26, 46, 4], [-40, -560, -40, 60, 6], [70, -470, -58, 50, 5]);
+}
+export const fine = phase => (el, mat) => phase === 'town' ? { sakhra: .3, karstrock: .5 }[mat] || 0 : ({ sakhra: .16, grotto: .16, karstrock: .3 }[mat] || 0);

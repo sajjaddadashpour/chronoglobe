@@ -13,6 +13,7 @@ arabians ə ɹ ˈ A b j ə n z
 arachosians ˌ æ ɹ ə k ˈ O ʒ ə n z
 archaeologists ˌ ɑ ɹ k i ˈ ɑ l ə ʤ ᵻ s t s
 aretas ˈ æ ɹ ə t ə s
+arguments ˈ ɑ ɹ ɡ j ə m ə n t s
 arians ˈ ɛ ɹ i ə n z
 armies ˈ ɑ ɹ m i z
 armillas ɑ ɹ m ˈ i j ə s
@@ -39,8 +40,10 @@ begins b ɪ ɡ ˈ ɪ n z
 beheaded b ə h ˈ ɛ d ᵻ d
 behistun b ˈ A h ɪ s t ˌ u n
 believed b ə l ˈ i v d
+believers b ə l ˈ i v ə ɹ z
 belonged b ə l ˈ ɔ ŋ d
 belongs b ᵻ l ˈ ɔ ŋ z
+beni b ˈ ɛ n i
 bingham b ˈ ɪ ŋ ə m
 bingham's b ˈ ɪ ŋ ə m z
 birgitta b ɪ ɹ ɡ ˈ i t ə
@@ -107,6 +110,7 @@ eaton's ˈ i t ə n z
 egyptians ə ʤ ˈ ɪ p ʃ ə n z
 eirik ˈ A ɹ ɪ k
 elissa ɛ l ˈ ɪ s ə
+else's ˈ ɛ l s ᵻ z
 engineers ˌ ɛ n ʤ ə n ˈ ɪ ɹ z
 enslaved ᵻ n s l ˈ A v d
 erich ˈ ɛ ɹ ɪ k
@@ -134,6 +138,7 @@ hadasht h ə d ˈ ɑ ʃ t
 hannibal's h ˈ æ n ᵻ b ə l z
 haram h ˈ ɑ ɹ ə m
 hardens h ˈ ɑ ɹ d ᵊ n z
+hasan h ˈ ɑ s ɑ n
 hasdrubal h ˈ æ z d ɹ u b ə l
 heavens h ˈ ɛ v ə n z
 helge h ˈ ɛ l ɡ ə
@@ -213,6 +218,7 @@ opens ˈ O p ə n z
 opinions ə p ˈ ɪ n j ə n z
 origins ˈ ɔ ɹ ə ʤ ə n z
 orkney ˈ ɔ ɹ k n i
+ovens ˈ ʌ v ə n z
 pachacuti p ˌ ɑ ʧ ə k ˈ u t i
 pairi p ˈ ɛ ɹ i
 palaces p ˈ æ l ə s ᵻ z
@@ -220,6 +226,7 @@ palms p ˈ ɑ l m z
 paramavishnuloka p ˌ ɑ ɹ ə m ə v ˌ ɪ ʃ n u l ˈ O k ə
 parasols p ˈ ɛ ɹ ə s ˌ ɔ l z
 pardis p ɑ ɹ d ˈ i s
+parents p ˈ ɛ ɹ ə n t s
 parthians p ˈ ɑ ɹ θ i ə n z
 pasargadae p ə s ˈ ɑ ɹ ɡ ə d ˌ i
 pasiphae p ə s ˈ ɪ f ə i
@@ -254,12 +261,14 @@ repairs ɹ ᵻ p ˈ ɛ ɹ z
 repeats ɹ ᵻ p ˈ i t s
 replaced ɹ ə p l ˈ A s t
 reporters ɹ ᵻ p ˈ ɔ ɹ ɾ ə ɹ z
+reports ɹ i p ˈ ɔ ɹ t s
 researchers ɹ ˈ i s ˌ ɜ ɹ ʧ ə ɹ z
 reshef ɹ ˈ ɛ ʃ ɛ f
 restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 ringbauer ɹ ˈ ɪ ŋ b W ə ɹ
 rivera ɹ ɪ v ˈ ɛ ɹ ə
 ruins ɹ ˈ u ˌ ɪ n z
+rushalimum ɹ ˌ u ʃ ə l ˈ i m ʊ m
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
 sarsens s ˈ ɑ ɹ s ᵊ n z
 satraps s ˈ A t ɹ ˌ æ p s
@@ -273,6 +282,7 @@ season's s ˈ i z ᵊ n z
 settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
 shapur ʃ ɑ p ˈ ʊ ɹ
 sharif ʃ ə ɹ ˈ i f
+shas'an ʃ ˈ ɑ s ɑ n
 sherds ʃ ˈ ɜ ɹ d z
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 shouted ʃ ˈ W T ᵻ d
@@ -307,6 +317,7 @@ ubaydu u b ˈ I d u
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unloaded ʌ n l ˈ O d ᵻ d
 uprights ˈ ʌ p ɹ ˌ I t s
+ussishkin u s ˈ ɪ ʃ k ɪ n
 uvadaicaya ˌ u v ə d ˌ I ʧ ə j ˈ ɑ
 uzza ˈ u z ə
 vahyazdata v ˌ ɑ h j ə z d ˈ ɑ t ə
@@ -327,3 +338,4 @@ washed w ˈ ɑ ʃ t
 workmen's w ˈ ɜ ɹ k m ə n z
 xella ʃ ˈ ɛ l ə
 xerxes z ˈ ɜ ɹ k s i z
+yaqar'am j ə k ˈ ɑ ɹ ɑ m

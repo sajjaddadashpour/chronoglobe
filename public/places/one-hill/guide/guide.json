@@ -10,7 +10,7 @@
     "The city does not exist."
    ],
    [
-    7.9,
+    7.91,
     "No wall, no road, no roof."
    ],
    [
@@ -22,28 +22,28 @@
     "Later it will be called Mount Moriah, the Temple Mount, and al-Haram al-Sharif, the Noble Sanctuary."
    ],
    [
-    22.33,
+    22.32,
     "Temples, churches and mosques will rise in this city, and people will pray here, live here in peace, and kill and die for this hill, age after age."
    ],
    [
-    32.01,
+    32.0,
     "We begin before all of that."
    ],
    [
-    34.38,
+    34.37,
     "We begin with the hill itself."
    ],
    [
-    37.19,
+    37.18,
     "The old city of today is on the other side of this valley."
    ],
    [
-    41.03,
+    41.02,
     "You stand on the lower slope of the Mount of Olives."
    ]
   ],
   "seconds": 44.0,
-  "words": "922e45ded0e2"
+  "words": "683d54f0727e"
  },
  "hill-1": {
   "at": [
@@ -85,7 +85,7 @@
    ]
   ],
   "seconds": 45.3,
-  "words": "9c2021eec917"
+  "words": "63ae14f3cf10"
  },
  "hill-2": {
   "at": [
@@ -106,11 +106,11 @@
     "People will call it Gihon, from a word for bursting out, because for many centuries it came in pulses, now strong, now still."
    ],
    [
-    21.48,
+    21.49,
     "People will cut tunnels to it through the rock."
    ],
    [
-    24.33,
+    24.34,
     "Prisoners and pilgrims, soldiers and children will drink from it."
    ],
    [
@@ -118,7 +118,7 @@
     "This morning it belongs to the deer."
    ],
    [
-    31.61,
+    31.62,
     "The spring still runs."
    ],
    [
@@ -131,7 +131,7 @@
    ]
   ],
   "seconds": 39.8,
-  "words": "bd26eb9dbf8f"
+  "words": "7f9442235c86"
  },
  "hill-3": {
   "at": [
@@ -156,11 +156,11 @@
     "It is soft in the quarry, and hardens in the open air."
    ],
    [
-    18.73,
+    18.74,
     "From stone like this people will build the palaces, the great walls, the churches and the mosques."
    ],
    [
-    24.87,
+    24.88,
     "When a city is destroyed here, the next one picks up the same stones and builds again."
    ],
    [
@@ -173,7 +173,7 @@
    ]
   ],
   "seconds": 38.2,
-  "words": "12cbf8123ec6"
+  "words": "aa6c431a0492"
  },
  "hill-4": {
   "at": [
@@ -198,7 +198,7 @@
     "The two meet below you, in the south, so this ridge has steep sides and water at its foot."
    ],
    [
-    21.68,
+    21.69,
     "Only the north is open."
    ],
    [
@@ -210,20 +210,20 @@
     "Others think that it began higher up, near the top of the hill."
    ],
    [
-    34.63,
+    34.64,
     "That ground cannot be dug, so the question stays open."
    ],
    [
-    39.12,
+    39.14,
     "Josephus wrote in the first century CE."
    ],
    [
-    42.38,
+    42.39,
     "He says that the valleys outside the city could not be crossed because of their cliffs."
    ]
   ],
   "seconds": 47.1,
-  "words": "56701ef82d30"
+  "words": "a51f4e0a6118"
  },
  "hill-5": {
   "at": [
@@ -240,7 +240,7 @@
     "It is still here."
    ],
    [
-    10.67,
+    10.66,
     "Today it lies under a golden dome."
    ],
    [
@@ -252,7 +252,7 @@
     "For Muslims it is the rock of the Prophet Muhammad’s ascent to heaven, on the Night Journey."
    ],
    [
-    26.66,
+    26.65,
     "For Christians this is the hill of the Temple where Jesus taught."
    ],
    [
@@ -281,7 +281,7 @@
    ]
   ],
   "seconds": 49.8,
-  "words": "9a4ff70fdf16"
+  "words": "04852b43b733"
  },
  "hill-6": {
   "at": [
@@ -290,7 +290,7 @@
     "Look west, to the thin smoke behind the hills."
    ],
    [
-    3.38,
+    3.39,
     "There is a town there, at a place now called Motza, an hour or two on foot."
    ],
    [
@@ -306,7 +306,7 @@
     "Some of them may well have climbed up here."
    ],
    [
-    20.89,
+    20.88,
     "A flint arrowhead lay on the next hill, Mount Zion, for at least seven thousand years."
    ],
    [
@@ -322,19 +322,405 @@
     "Remember this morning."
    ],
    [
-    39.44,
+    39.45,
     "Every later age had mornings like it too."
    ],
    [
-    43.01,
+    43.02,
     "The smoke is our picture."
    ],
    [
-    45.21,
+    45.22,
     "The arrowhead was found in soil that had been moved, so nobody can say where it was dropped."
    ]
   ],
   "seconds": 50.4,
-  "words": "a4fc93e80d72"
+  "words": "6f77607630a9"
+ },
+ "town-0": {
+  "at": [
+   [
+    0.0,
+    "This is Jerusalem again."
+   ],
+   [
+    2.23,
+    "More than five thousand years have passed."
+   ],
+   [
+    5.22,
+    "It is about seventeen eighty before the Common Era, early on a morning in May, and the hill carries a town."
+   ],
+   [
+    12.06,
+    "A small one: you could walk around its wall while the bread is in the oven."
+   ],
+   [
+    16.53,
+    "People came here for the spring at the foot of the slope."
+   ],
+   [
+    20.03,
+    "The top of the hill, where the Temple and the Dome of the Rock will stand, is still bare."
+   ],
+   [
+    25.68,
+    "Of this town only pieces are left: part of a wall, a pool cut in the rock, a few floors."
+   ],
+   [
+    31.84,
+    "The streets and houses between them are our picture of it."
+   ],
+   [
+    35.66,
+    "The people who live here do not know what this place will become."
+   ],
+   [
+    39.67,
+    "For them it is home."
+   ],
+   [
+    41.93,
+    "The town began in the late 20th or the 19th century BCE."
+   ],
+   [
+    46.64,
+    "How large it was, and how many people lived in it, is not known."
+   ]
+  ],
+  "seconds": 50.7,
+  "words": "6954a5cd1ece"
+ },
+ "town-1": {
+  "at": [
+   [
+    0.0,
+    "The barley is ripe."
+   ],
+   [
+    1.88,
+    "They cut it with wooden sickles, set with blades of flint."
+   ],
+   [
+    5.85,
+    "In the next valley, an hour away on foot, archaeologists dug up a village of these years."
+   ],
+   [
+    11.91,
+    "In a grave nearby lay pots, and on the pots, pollen of myrtle and date palm."
+   ],
+   [
+    17.32,
+    "Neither grows wild in these hills."
+   ],
+   [
+    19.96,
+    "Somebody had planted them."
+   ],
+   [
+    22.15,
+    "So almost four thousand years ago, people here kept gardens, and brought something from the garden to their dead."
+   ],
+   [
+    28.86,
+    "This is what peace looks like."
+   ],
+   [
+    31.13,
+    "It leaves no monument, and hardly anyone writes it down: a harvest, a donkey, a boy who has to watch the goats."
+   ],
+   [
+    38.25,
+    "There were many mornings like this one."
+   ],
+   [
+    41.19,
+    "No field of this town has been found."
+   ],
+   [
+    44.02,
+    "The plots and the people are ours."
+   ],
+   [
+    46.73,
+    "The village and the grave lie to the south-west of Jerusalem."
+   ]
+  ],
+  "seconds": 50.4,
+  "words": "dee6ce9bdedc"
+ },
+ "town-2": {
+  "at": [
+   [
+    0.0,
+    "The spring is inside."
+   ],
+   [
+    2.01,
+    "Around it stands a tower of boulders, seventeen metres by sixteen, with walls seven metres thick."
+   ],
+   [
+    8.53,
+    "Many of the stones weigh three or four tonnes."
+   ],
+   [
+    11.64,
+    "How old it is, is one of the open arguments of this city."
+   ],
+   [
+    15.85,
+    "The archaeologists who dug it up say, about eighteen hundred before the Common Era, because of the pottery."
+   ],
+   [
+    22.66,
+    "Others dated the earth beneath one corner, and found it some nine hundred years younger."
+   ],
+   [
+    27.99,
+    "The diggers answered that this one spot was repaired, or disturbed by water."
+   ],
+   [
+    33.14,
+    "We show you both."
+   ],
+   [
+    34.84,
+    "Tap the tower, and you can see the slope without it."
+   ],
+   [
+    38.13,
+    "If the older date is right, the first great building here was not a temple."
+   ],
+   [
+    43.08,
+    "It was a wall around a spring."
+   ],
+   [
+    45.86,
+    "If the tower is younger, no great building of this age is certain by the spring."
+   ]
+  ],
+  "seconds": 50.6,
+  "words": "152d69cdbfae"
+ },
+ "town-3": {
+  "at": [
+   [
+    0.0,
+    "A gate, as we imagine it."
+   ],
+   [
+    2.39,
+    "About thirty metres of the wall have been found, though some think it only held up houses."
+   ],
+   [
+    7.78,
+    "A wall says two things: here is something worth keeping, and, we are afraid."
+   ],
+   [
+    12.87,
+    "In these years, scribes in Egypt wrote the names of foreign towns and their rulers on clay, and broke it, to harm the people they had named."
+   ],
+   [
+    21.41,
+    "One of those towns is probably this one: Rushalimum."
+   ],
+   [
+    25.5,
+    "So this is how Jerusalem enters writing: as a name on a curse."
+   ],
+   [
+    30.21,
+    "The guard at the gate has most likely never heard of it."
+   ],
+   [
+    33.81,
+    "He is looking at the goats."
+   ],
+   [
+    36.31,
+    "The names are read from Egyptian signs, and the readings differ."
+   ],
+   [
+    40.67,
+    "Two of its rulers are named with it, perhaps Yaqar’am and Shas’an."
+   ],
+   [
+    45.26,
+    "A few scholars doubt that this town is meant."
+   ],
+   [
+    48.27,
+    "No layer of burnt houses from these years is known to us."
+   ]
+  ],
+  "seconds": 51.9,
+  "words": "4a2ab1d533ef"
+ },
+ "town-4": {
+  "at": [
+   [
+    0.0,
+    "Two walls run down from the town to the spring, with this narrow way between them."
+   ],
+   [
+    5.47,
+    "Here is a gap in the wall, and under it a pool, cut deep into the living rock."
+   ],
+   [
+    10.78,
+    "People may have stood here and let down their jars."
+   ],
+   [
+    14.06,
+    "Even with an enemy in the valley, the people inside could still drink."
+   ],
+   [
+    18.73,
+    "Think of the hands that cut this pit, basket after basket of stone, so that somebody else’s children would have water."
+   ],
+   [
+    26.2,
+    "Fear built these walls."
+   ],
+   [
+    28.26,
+    "But on most days, what came through here was people with jars, and talk, and news of who is getting married."
+   ],
+   [
+    34.8,
+    "In every age of this city you will find both."
+   ],
+   [
+    38.43,
+    "The pool is about 16 by 10 metres and up to 14 metres deep."
+   ],
+   [
+    43.4,
+    "How it was used, and how high the water stood, is debated."
+   ],
+   [
+    47.59,
+    "The talk at the water is our picture."
+   ]
+  ],
+  "seconds": 49.7,
+  "words": "cf1fb8d25925"
+ },
+ "town-5": {
+  "at": [
+   [
+    0.0,
+    "One yard, on an ordinary morning."
+   ],
+   [
+    2.64,
+    "Flour is rubbed between two stones, for hours."
+   ],
+   [
+    6.39,
+    "Cloth grows on the loom."
+   ],
+   [
+    8.46,
+    "The clothes follow an Egyptian painting, of families from this part of the world who arrive as visitors."
+   ],
+   [
+    14.87,
+    "And there is this."
+   ],
+   [
+    16.59,
+    "Under a floor in this town, archaeologists found a jar, and in it the bones of an infant."
+   ],
+   [
+    22.66,
+    "All over the land, parents buried their smallest children like that, inside the house, often with a little jug beside them."
+   ],
+   [
+    30.2,
+    "It is the one death from these years that we can tell you about here."
+   ],
+   [
+    34.37,
+    "Not a soldier, not a king."
+   ],
+   [
+    36.6,
+    "A child, kept close to home."
+   ],
+   [
+    39.46,
+    "The house, the yard and the people are ours."
+   ],
+   [
+    42.59,
+    "The painting is at Beni Hasan, about 1900 BCE."
+   ],
+   [
+    47.31,
+    "The reports we could read name one such burial in this town."
+   ]
+  ],
+  "seconds": 50.9,
+  "words": "4711da133da4"
+ },
+ "town-6": {
+  "at": [
+   [
+    0.0,
+    "The same rock, still bare."
+   ],
+   [
+    2.25,
+    "What people did up here, we cannot say."
+   ],
+   [
+    5.38,
+    "But believers tell of this age."
+   ],
+   [
+    7.73,
+    "In the Book of Genesis, Abraham, whom Jews, Christians and Muslims all honour, meets a king of Salem, who brings out bread and wine and blesses him."
+   ],
+   [
+    17.35,
+    "Many hold that Salem is this town."
+   ],
+   [
+    20.03,
+    "Others do not."
+   ],
+   [
+    21.74,
+    "So one of the first stories told of Jerusalem is bread and wine, and the first writing we have of it is a curse."
+   ],
+   [
+    28.66,
+    "Later the town grows quiet, for perhaps a hundred years."
+   ],
+   [
+    32.86,
+    "No fire tells us why."
+   ],
+   [
+    35.07,
+    "Then people came back to the water."
+   ],
+   [
+    38.03,
+    "The story in Genesis 14 cannot be dated or checked by digging."
+   ],
+   [
+    42.82,
+    "We tell it as a story that people believe and love."
+   ],
+   [
+    46.48,
+    "The quiet time in the 17th century BCE rests on radiocarbon dates."
+   ]
+  ],
+  "seconds": 51.7,
+  "words": "ac7e58dff8f2"
  }
 }

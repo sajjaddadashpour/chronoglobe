@@ -513,3 +513,14 @@ The trees are grown with `tools/places/trees.mjs`. Evergreen oaks have leaves of
 `crown_`), and every card takes most of its light from the way out of the crown. Give such leaves `matte: 1`, or the rounded light shines blue at the rim. The far copy of a tree needs its own
 light wood of plain bars (`farWood`): the thinned limbs of a grown tree are still thousands of triangles. Rock that must look broken gets flat, tilted pieces (`broken` in `rocks.mjs`); a smooth
 shell of rock, such as the cave, is hidden under single beds.
+
+## One Hill, the second age: the first town, about 1780 BCE
+
+- The bare rock of the first age lies under it unchanged. `townplan.mjs` holds the plan (town wall, gate, rock pool, passage), `town.mjs` builds it, `household.mjs` what stood in and around the houses,
+  `life.mjs` the people and animals, `people.py` their bodies and clothes.
+- Found: parts of the town wall, the great stones over the spring, the rock pool, the channel, houses on terraces. Argued: the tower over the spring is dated to this age by its diggers and about 900 years
+  later by a radiocarbon study of 2017; the guide gives both as switchable readings. Ours: the course of the wall between the finds, the gate's shape, almost every house, the lanes and the fields.
+- The people wear the patterned wool of the Beni Hasan painting (about 1900 BCE). It shows visitors from the wider region, not people of this town, and the guide says so.
+- An age may have its own ground colours: `nature` under `view` of its hour in `site.json` now works. Before, the viewer read only the settings of the opening date.
+- The element that holds the people must have the id `people`: `bake.py` leaves them out by that name.
+- A guide clip of about 105 to 115 words stays under 260,000 bytes.

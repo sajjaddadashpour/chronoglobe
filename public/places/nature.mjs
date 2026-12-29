@@ -158,7 +158,8 @@ const chosen = { gust: 1, thick: 1, green: [.098, .142, .034], straw: [.300, .23
 export class Nature {
   // raw: the map of the ground (tools/places/nature.mjs); terrain: the heights the visitor walks on
   constructor(view, group, raw, terrain) {
-    this.view = view; this.set = { ...chosen, ...(view.light.view.nature === true ? {} : view.light.view.nature) }; const H = new DataView(raw.buffer, raw.byteOffset, 24), [x0, y0, step] = [0, 4, 8].map(o => H.getFloat32(o, true)), [w, h] = [12, 16].map(o => H.getUint32(o, true)), n = w * h, px = new Uint8Array(n * 4);
+    const own = group.userData.light?.box?.hour?.view?.nature ?? view.light.view.nature; this.view = view; this.set = { ...chosen, ...(own === true ? {} : own) }; // a phase with an hour of its own may have its own grass and soil
+    const H = new DataView(raw.buffer, raw.byteOffset, 24), [x0, y0, step] = [0, 4, 8].map(o => H.getFloat32(o, true)), [w, h] = [12, 16].map(o => H.getUint32(o, true)), n = w * h, px = new Uint8Array(n * 4);
     for (let c = 0; c < 4; c++) { let p = 24 + c * n; for (let j = 0; j < h; j++) { let v = 0; for (let i = 0; i < w; i++) { v = v + raw[p++] & 255; px[(j * w + i) * 4 + c] = v; } } }
     const tex = (d, f, t) => { const q = new THREE.DataTexture(d, w, h, f, t); q.minFilter = q.magFilter = THREE.LinearFilter; q.needsUpdate = true; return q; }, rise = new Uint16Array(n), { xs, ys, h: Z } = terrain, find = (a, v, i) => { while (i < a.length - 2 && a[i + 1] <= v) i++; return i; };
     for (let j = 0, b = 0; j < h; j++) { const y = y0 + (j + .5) * step; b = find(ys, y, b); const v = Math.min(1, Math.max(0, (y - ys[b]) / (ys[b + 1] - ys[b]))); for (let i = 0, a = 0; i < w; i++) { const x = x0 + (i + .5) * step; a = find(xs, x, a); const u = Math.min(1, Math.max(0, (x - xs[a]) / (xs[a + 1] - xs[a]))); rise[j * w + i] = THREE.DataUtils.toHalfFloat((Z[b][a] * (1 - u) + Z[b][a + 1] * u) * (1 - v) + (Z[b + 1][a] * (1 - u) + Z[b + 1][a + 1] * u) * v); } }

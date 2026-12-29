@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { Geo } from '../lib.mjs';
 import { chart } from '../nature.mjs';
+import { inPool, level } from './townplan.mjs';
 
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const hash = (x, y, z) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 2147483647 - 58) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); h = Math.imul(h ^ h >>> 16, 2246822519); return ((h ^ h >>> 13) >>> 0) / 2147483648 - 1; };
@@ -26,22 +27,33 @@ export const toBrook = (x, y, reach = 30) => { let d = reach, z = 0; for (let i 
 const line = P => (x, y) => { let d = 1e9; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], ux = b[0] - a[0], uy = b[1] - a[1], t = clamp(((x - a[0]) * ux + (y - a[1]) * uy) / (ux * ux + uy * uy)); d = Math.min(d, Math.hypot(x - a[0] - ux * t, y - a[1] - uy * t)); } return d; };
 export const toKidron = line([[330, 60], [322, -60], [296, -180], [262, -293], [228, -345], [170, -400], [136, -440], [104, -478], [70, -512], [58, -540]]), toLine = line; // the dry upper bed: it runs only after rain
 
-const xs = finer(raw.xs, [[-16, 16, 1], [32, 76, 1]]), ys = finer(raw.ys, [[-620, -500, 1], [-16, 16, 1]]);
+let xs = finer(raw.xs, [[-16, 16, 1], [32, 76, 1]]), ys = finer(raw.ys, [[-620, -500, 1], [-16, 16, 1]]);
 const beds = (x, y, h) => { // hard and soft beds of limestone lie almost level: where the slope cuts them, it goes down in low steps
   const near = 1 - ease(500, 900, Math.hypot(x - 120, y + 230)); if (!near) return h; const T = 3.1, u = h / T + .8 * noise(x / 46, y / 46, 2) + .3 * noise(x / 17, y / 17, 4), f = u - Math.floor(u), k = (ease(.30, .74, f) - f) * .50 * (.55 + .45 * noise(x / 26, y / 26, 9)) * ease(-.5, .35, noise(x / 60, y / 60, 14)); return h + (k * T + .16 * noise(x / 9, y / 9, 1) + .30 * noise(x / 26, y / 26, 5)) * near; };
-const h = ys.map(y => xs.map(x => {
+const heights = level => ys.map(y => xs.map(x => {
   let z = beds(x, y, plain(x, y)); const r = Math.hypot(x / 1.0, y / 1.15); if (r < 30) z = mix(Math.min(z, -1.25 - .035 * r + .12 * noise(x / 5, y / 5, 8)), z, ease(15, 30, r));
   const k = toKidron(x, y); if (k < 12) z = mix(plain(x, y) - .5 + .12 * noise(x * .5, y * .5, 3), z, ease(1.5, 11, k));
   const [d, w] = toBrook(x, y); if (d < 14) { z = d < 1.9 ? w + mix(-.30, .36, ease(.25, 1.75, d + .28 * noise(x * .8, y * .8, 13))) : mix(w + .30 + .10 * noise(x * .7, y * .7, 7), z, ease(1.9, 11, d)); }
   const [o, a] = intoCave(x, y); if (o > -6.4 && o < 3 && Math.abs(a) < 6) { const floor = MOUTH.floor + .06 * Math.abs(a) - .015 * o; z = mix(d < 1.6 ? Math.min(z, floor) : floor, z, Math.max(ease(1.7, 2.7, Math.abs(a)), ease(-5.3, -6.3, o))); }
-  return z; }));
-export const ground = look(xs, ys, h), slope = (x, y, e = 2) => Math.hypot(ground(x + e, y) - ground(x - e, y), ground(x, y + e) - ground(x, y - e)) / (2 * e), downhill = (x, y, e = 3) => Math.atan2(ground(x, y - e) - ground(x, y + e), ground(x - e, y) - ground(x + e, y));
+  return level ? level(x, y, z) : z; }));
+let h = heights();
+export let ground = look(xs, ys, h);
+export const slope = (x, y, e = 2) => Math.hypot(ground(x + e, y) - ground(x - e, y), ground(x, y + e) - ground(x, y - e)) / (2 * e), downhill = (x, y, e = 3) => Math.atan2(ground(x, y - e) - ground(x, y + e), ground(x - e, y) - ground(x + e, y));
+
+// The hill's soft form, without its small steps: the mean of the mapped heights round a spot.
+const soft = new Map(); export const smooth = (x, y) => { const k = x + ',' + y; if (!soft.has(k)) { let z = 0, w = 0; for (let a = -9; a <= 9; a += 3) for (let b = -9; b <= 9; b += 3) { const g = Math.exp(-(a * a + b * b) / 50); z += g * plain(x + a, y + b); w += g; } soft.set(k, z / w); } return soft.get(k); };
+let CHART = [-70, -625, 450, 70], age = 'hill';
+export function setAge(phase) { // each age lies on the same rock; the town has cut terraces, lanes and a pool into it
+  if (phase === age) return; age = phase; const town = phase === 'town';
+  xs = finer(raw.xs, town ? [[8, 60, 1], [-66, 8, 1.5], [-156, -66, 2.5]] : [[-16, 16, 1], [32, 76, 1]]); ys = finer(raw.ys, town ? [[-545, -490, 1], [-690, -545, 1.5], [-490, -430, 1.5], [-760, -690, 4], [-16, 16, 1]] : [[-620, -500, 1], [-16, 16, 1]]);
+  h = heights(town && ((x, y, z) => x < -170 || x > 80 || y < -775 || y > -415 ? z : level(x, y, z, smooth(x, y)))); ground = look(xs, ys, h); CHART = town ? [-165, -770, 450, 70] : [-70, -625, 450, 70];
+}
 
 export function draw(S) {
   const nx = xs.length, ny = ys.length, g = new Geo(), k = (i, j) => j * nx + i;
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = Math.max(0, i - 1), b = Math.min(nx - 1, i + 1), e = Math.max(0, j - 1), d = Math.min(ny - 1, j + 1), dx = (h[j][b] - h[j][a]) / (xs[b] - xs[a]), dy = (h[d][i] - h[e][i]) / (ys[d] - ys[e]), l = Math.hypot(dx, dy, 1); g.vert(xs[i], ys[j], h[j][i], -dx / l, -dy / l, 1 / l); }
-  for (let j = 0; j + 1 < ny; j++) for (let i = 0; i + 1 < nx; i++) { const a = k(i, j), b = a + 1, e = a + nx + 1, d = a + nx; (i + j) % 2 ? g.i.push(a, b, e, a, e, d) : g.i.push(a, b, d, b, e, d); }
-  S.mesh('hill', 'ground').add(g); S.nav.terrain = { xs, ys, h: h.map(r => r.map(v => Math.round(v * 100) / 100)) };
+  for (let j = 0; j + 1 < ny; j++) for (let i = 0; i + 1 < nx; i++) { if (age === 'town' && [0, 1].some(e => [0, 1].some(f => inPool(xs[i + e], ys[j + f])))) continue; const a = k(i, j), b = a + 1, e = a + nx + 1, d = a + nx; (i + j) % 2 ? g.i.push(a, b, e, a, e, d) : g.i.push(a, b, d, b, e, d); }
+  S.mesh('hill', 'ground').add(g); S.nav.terrain = { xs, ys, h: h.map(r => r.map(v => age === 'town' ? Math.round(v * 50) / 50 : Math.round(v * 100) / 100)) };
 }
 export function water(S) {
   const g = new Geo(), n = brook.length - 1, m = 2; g.t = []; let run = 0; const at = brook.map((p, i) => i ? run += Math.hypot(p[0] - brook[i - 1][0], p[1] - brook[i - 1][1]) : 0); for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) g.t.push(at[i], j / m * 2 - 1);
@@ -50,10 +62,11 @@ export function water(S) {
 }
 
 // ---------- how bare, wet, grown and stony the ground is ----------
-export function cover(S, trail, trees) {
+export function cover(S, trail, trees, built = () => 0) { // built: how trodden a spot is, from 0 to 1
   const cells = new Map(), key = (x, y) => Math.floor(x / 8) * 9999 + Math.floor(y / 8); for (const t of trees) for (const a of [-8, 0, 8]) for (const b of [-8, 0, 8]) { const k = key(t[0] + a, t[1] + b); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(t); }
-  S.nature = chart([-70, -625, 450, 70], 1, (x, y) => {
+  S.nature = chart(CHART, 1, (x, y) => {
     const n = .6 * noise(x / 7, y / 7, 11) + .4 * noise(x / 2.3, y / 2.3, 12), sl = slope(x, y, 1.5), [b] = toBrook(x, y, 12), k = toKidron(x, y), t = trail(x, y); let shade = 0; for (const [a, c_, r] of cells.get(key(x, y)) || []) shade = Math.max(shade, 1 - Math.hypot(a - x, c_ - y) / r);
     const stone = clamp(ease(.34, .72, sl + .22 * n) * .62 + ease(5.5, 1.5, k + 2 * n) * .75 + ease(2.6, 1.1, b) * .7), bare = clamp(.12 * ease(.7, .1, t + .5 * n) + .34 * ease(.25, 1, shade + .5 * n) + .14 * ease(.5, 1, n)), wet = clamp(.16 + .5 * ease(5, 1.2, b) + .10 * ease(26, 4, k));
+    const w = built(x, y); if (w > .02) return [clamp(bare + w), wet * (1 - .6 * w), clamp((.72 + .3 * n) * (1 - 1.15 * w)), clamp(stone * (1 - w) + .45 * w * (.5 + n))];
     const [o, q] = intoCave(x, y); if (o < .6 && o > -7 && Math.abs(q) < 3.4) return [0, .5, 0, 1]; const top = ease(16, 40, Math.hypot(x + 6, y - 4)); return [bare, wet, b < 1.1 ? 0 : (.72 + .28 * top) * clamp(.60 + .30 * n - .14 * ease(.8, .2, t) - .5 * stone), stone]; });
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The animals of the bare hill, sculpted in code: mountain gazelles, Mesopotamian fallow deer and a chukar partridge.
+"""The animals of the hill, sculpted in code: gazelles, Mesopotamian fallow deer and a chukar partridge; for the town a donkey, goats and a dog.
 
     python3 -m pip install numpy scikit-image fast-simplification embreex
     python3 tools/places/one-hill/sculptures.py [name ...]    # writes public/places/one-hill/sculptures.glb
@@ -7,6 +7,7 @@
 Bones of gazelle and deer are found at the Neolithic villages of the Judean hills. Size, coat and horns follow the living species; pose is ours.
 x is the way a figure looks, y its left, z up, in metres.
 """
+import importlib.util
 import os
 import sys
 
@@ -132,17 +133,28 @@ up = [(.27, 0, .55, .085), (.355, 0, .665, .054), (.405, 0, .775, .041)]
 down = [(.27, 0, .52, .082), (.385, 0, .40, .052), (.455, 0, .235, .040), (.470, 0, .135, .038)]
 dup = [(.38, 0, .80, .125), (.50, 0, .965, .082), (.565, 0, 1.115, .060)]
 ddown = [(.38, 0, .77, .122), (.545, 0, .60, .080), (.640, 0, .36, .060), (.665, 0, .20, .054)]
+
+
+def neighbours():
+    """Donkey, goat and dog of the town: the shapes made for Carthage."""
+    s = importlib.util.spec_from_file_location('carthage_beasts', os.path.join(HERE, '..', 'carthage', 'sculptures.py'))
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return {k: m.SHAPES[k] for k in ('donkey', 'goat', 'dog')}
+
+
 # name: parts, low corner, high corner, voxel, triangles (near, far)
 SHAPES = {
-    'gazelle-buck': (gazelle(up, -8, BUCK), (-.48, -.15, -.01), (.66, .15, 1.10), .0044, (11000, 800)),
-    'gazelle': (gazelle(up, 6), (-.48, -.15, -.01), (.66, .15, .94), .0044, (10000, 700)),
-    'gazelle-graze': (gazelle(down, -52), (-.48, -.15, -.01), (.68, .15, .66), .0044, (10000, 700)),
-    'gazelle-lie': (gazelle_lying, (-.50, -.20, -.01), (.62, .20, .60), .0044, (9000, 600)),
-    'deer-buck': (deer(dup, -4, True), (-.66, -.36, -.01), (.86, .36, 1.74), .0066, (12000, 900)),
-    'deer': (deer(dup, 4), (-.66, -.21, -.01), (.86, .21, 1.32), .0060, (11000, 800)),
-    'deer-graze': (deer(ddown, -50), (-.66, -.21, -.01), (.92, .21, .96), .0060, (11000, 800)),
-    'chukar': (chukar, (-.20, -.08, -.01), (.17, .08, .28), .0024, (5000, 350)),
+    'gazelle-buck': (gazelle(up, -8, BUCK), (-.48, -.15, -.01), (.66, .15, 1.10), .0044, (7920, 800)),
+    'gazelle': (gazelle(up, 6), (-.48, -.15, -.01), (.66, .15, .94), .0044, (7200, 700)),
+    'gazelle-graze': (gazelle(down, -52), (-.48, -.15, -.01), (.68, .15, .66), .0044, (7200, 700)),
+    'gazelle-lie': (gazelle_lying, (-.50, -.20, -.01), (.62, .20, .60), .0044, (6500, 600)),
+    'deer-buck': (deer(dup, -4, True), (-.66, -.36, -.01), (.86, .36, 1.74), .0066, (8640, 900)),
+    'deer': (deer(dup, 4), (-.66, -.21, -.01), (.86, .21, 1.32), .0060, (7920, 800)),
+    'deer-graze': (deer(ddown, -50), (-.66, -.21, -.01), (.92, .21, .96), .0060, (7920, 800)),
+    'chukar': (chukar, (-.20, -.08, -.01), (.17, .08, .28), .0024, (3600, 350)),
 }
+SHAPES.update(neighbours())
 
 
 def main(names):
