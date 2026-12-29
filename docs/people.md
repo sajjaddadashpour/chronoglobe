@@ -3,7 +3,7 @@
 What this makes: `people.glb`, `people-colour.webp` and `people-form.webp` for one place. Each person has a body, face, hair and clothes of
 their own. Made for the House of the Vettii (PR 32) on 26 December 2026. Everything runs on an ordinary computer, without a graphics card.
 
-The clothes and hair for the House of the Vettii are in `tools/places/vettii/people.py` and `tools/places/ugarit/people.py`, which arrive with those places. The shared parts are here: `body.py`, `drape.py`, `dress.py`, `hair.py`, `look.py`, and the picture tools in `persepolis/people.py`.
+The clothes and hair for the House of the Vettii are in `tools/places/vettii/people.py` and `tools/places/figures.py`. The other shared parts are here: `body.py`, `drape.py`, `dress.py`, `hair.py`, `look.py`, and the picture tools in `persepolis/people.py`.
 
 ## Run it
 

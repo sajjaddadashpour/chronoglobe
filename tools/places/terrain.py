@@ -3,7 +3,7 @@
 
 Run once; the result is committed, so the model build needs no network:
     python3 -m pip install rasterio numpy
-    python3 tools/places/terrain.py ugarit
+    python3 tools/places/terrain.py vettii
 
 Settings are under "terrain" in tools/places/<slug>/site.json:
   zero    height above sea level of z = 0 in the plan

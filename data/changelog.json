@@ -718,6 +718,25 @@
    "pr": null
   },
   {
+   "id": "2026-12-29-house-of-the-vettii-3d",
+   "date": "2026-12-29",
+   "kind": "addition",
+   "summary": "The House of the Vettii is a new site on the map (about 62 to 79) and can be walked in 3D from its own card or at /place/vettii/3d/, at four times: before the house, about 78, on the first afternoon of the eruption of Vesuvius in 79, and as it was dug out in 1894 to 1896. It is one house in Pompeii, not the town; the card of Pompeii leads there too. Each time opens with a flight over Pompeii: its streets and house outlines are drawn after the same city map, the roofs and heights are ours. The plan is measured from a city map, and sizes, heights and paintings follow the excavator August Mau. Some wall paintings are photographs of the real walls; we painted others from his description. The upper parts, the furniture, the planting and all people are ours. Each part names its sources and carries its own label.",
+   "places": [],
+   "years": [],
+   "sites": [
+    "House of the Vettii",
+    "Pompeii"
+   ],
+   "sources": [
+    "August Mau, \"Scavi di Pompei 1894-95\", Roemische Mitteilungen 11, 1896, opened 2026-12-24: https://archive.org/stream/mitteilungendes01abtegoog/mitteilungendes01abtegoog_djvu.txt",
+    "August Mau, Pompeii: Its Life and Art, 1899, chapter XLI, opened 2026-12-24: https://archive.org/details/pompeiiitslifean42715gut",
+    "Pompeii Bibliography and Mapping Project, city map, opened 2026-12-24: https://digitalhumanities.umass.edu/pbmp/",
+    "English Wikipedia, \"House of the Vettii\", opened 2026-12-29: https://en.wikipedia.org/wiki/House_of_the_Vettii"
+   ],
+   "pr": 32
+  },
+  {
    "id": "2026-12-29-cities-south-america-1600",
    "date": "2026-12-29",
    "kind": "correction",

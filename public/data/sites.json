@@ -1051,5 +1051,22 @@
 "url": "https://en.wikipedia.org/wiki/Taosi",
 "desc": "Archaeological site in Xiangfen County, Shanxi, China",
 "curated": "Taosi"
+},
+{
+"title": "House of the Vettii",
+"qid": "Q1590855",
+"lat": 40.752081,
+"lng": 14.484639,
+"start": 62,
+"end": 79,
+"approx": true,
+"img": null,
+"url": "https://en.wikipedia.org/wiki/House_of_the_Vettii",
+"desc": "Roman town house in Pompeii, near Naples, Italy",
+"placed": {
+"name": "the city map of the Pompeii Bibliography and Mapping Project",
+"url": "https://digitalhumanities.umass.edu/pbmp/"
+},
+"curated": "House of the Vettii"
 }
 ]

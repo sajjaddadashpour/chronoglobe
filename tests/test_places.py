@@ -169,6 +169,11 @@ class Models(unittest.TestCase):
             large, small = {**folder(stones), **folder(s)}, {**folder(f'{stones}/small'), **folder(f'{s}/small')}
             self.assertEqual(set(small), {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
             shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'afar-', 'light-', 'nature-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
+            corner = (load(s, 'light.json')['view'].get('film') or {}).get('complete')  # pictures of film light come behind the walk, like the light for every spot (film() in render.mjs)
+            later = {f: shared.pop(f) for f in list(shared) if corner and re.match(re.escape(corner) + r'[-.]', f)}
+            for f in later:
+                small.pop(f, None)
+            self.assertLess(sum(later.values()), 3.2e6, s)
             small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-', 'crew-'))}
             for ph in load(s)['phases']:
                 fine = f'fine-{ph["id"]}.webp'

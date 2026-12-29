@@ -33,7 +33,7 @@ def listing():
     for p in INDEX:
         phases = _read(p['slug'], 'place.json')['phases']
         pic = f'img/places/{p["slug"]}.webp'
-        out.append({'slug': p['slug'], 'site': p['site'], 'year': next((x for x in phases if 'onward' in x or x['id'] == 'complete'), phases[0])['year'],
+        out.append({'slug': p['slug'], 'site': p['site'], **({'near': p['near']} if 'near' in p else {}), 'year': next((x for x in phases if 'onward' in x or x['id'] == 'complete'), phases[0])['year'],
                     'picture': '/' + pic if os.path.isfile(os.path.join(ROOT, 'public', pic)) else None})
     return out
 
@@ -66,7 +66,8 @@ def about(p, url):
     state = {'yes': '', 'excerpt': ' Read in part.', 'no': ' Not opened yet; nothing here rests on it.'}
     sources = ''.join(f'<li><a href="{E(s["url"])}">{E(s["cite"])}</a>.{state[s["opened"]]} <span class="fine">{E(s.get("note", ""))}</span></li>' for s in p['sources'])
     left = ''.join(f'<li>{E(x["name"])}: {E(x["why"])}</li>' for x in p['not_shown'])
-    phases = ''.join(f'<li><a href="?year={x["year"]}">{E(x["date"])}</a>: {E(x["text"])}</li>' for x in p['phases'])
+    phases = ''.join(f'<li><a href="?year={x["year"]}">{E(x["date"])}</a>: {E(x["text"])}'
+                     + ''.join(f' {E(r["title"])}: <a href="{E(r["url"])}">{E(r["name"])}</a>, {r["start"]} to {r["end"]} CE.' for r in x.get('rulers', [])) + '</li>' for x in p['phases'])
     return (f'<h1>{E(p["name"])} in 3D</h1><p>{E(p["summary"])}</p><p>{E(p["frame"]["placement"]["why"])}</p>'
             f'<h2>Phases</h2><ul>{phases}</ul><h2>Every part, its label and its sources</h2>'
             f'<table><tr><th>Part</th><th>Label</th><th>What the sources say</th></tr>{rows}</table>'
@@ -95,7 +96,7 @@ def page(slug):
             '<button id="lines" class="btn" type="button" aria-pressed="true" hidden>Real places</button>'
             '<button id="info" class="btn" type="button">Sources and citation</button></div>'
             '<div id="span"><label for="wide">Width of view</label><output id="wideness" for="wide">100%</output>'
-            '<input id="wide" type="range" min="70" max="150" step="5" value="100"><span>Closer</span><span>Wider</span></div><div id="goto"></div></section>'
+            '<input id="wide" type="range" min="70" max="150" step="5" value="100"><span>Closer</span><span>Wider</span></div><p id="ties" class="soft"></p><div id="goto"></div></section>'
             '<div id="finds" class="js"></div>'
             '<div id="years" class="sheet js" role="group" aria-label="Phase"></div>'
             '<section id="card" class="sheet js" aria-label="About this part" hidden></section><section id="evid" class="sheet js" aria-label="Evidence" hidden></section>'
