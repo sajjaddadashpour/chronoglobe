@@ -30,6 +30,69 @@
  ],
  "view": {
   "surfaces": true,
+  "steady": true,
+  "nature": {
+   "only": "water",
+   "calm": 1,
+   "waves": [
+    1.5,
+    0.13,
+    0,
+    0.12
+   ],
+   "soak": [
+    0.85,
+    0.34,
+    0.33
+   ],
+   "deep": [
+    0.012,
+    0.04,
+    0.043
+   ]
+  },
+  "edges": {
+   "limewash": [
+    0.035,
+    0.045,
+    0.45
+   ],
+   "ochrewash": [
+    0.035,
+    0.045,
+    0.45
+   ],
+   "pinkwash": [
+    0.035,
+    0.045,
+    0.45
+   ],
+   "mudplaster": [
+    0.05,
+    0.06,
+    0.2
+   ],
+   "stucco": [
+    0.014,
+    0.01,
+    0.15
+   ],
+   "citywall": [
+    0.03,
+    0.02,
+    0
+   ],
+   "sandstone": [
+    0.02,
+    0,
+    0
+   ],
+   "paving": [
+    0.02,
+    0,
+    0
+   ]
+  },
   "shadow": {
    "at": [
     0,
@@ -40,8 +103,8 @@
   },
   "air": 1,
   "flame": 0.8,
-  "exposure": 0.72,
-  "adapt": 1.25,
+  "exposure": 0.76,
+  "adapt": 0.95,
   "sight": true,
   "far": 90000,
   "ground": {
@@ -126,6 +189,69 @@
     ],
     "view": {
      "surfaces": true,
+     "steady": true,
+     "nature": {
+      "only": "water",
+      "calm": 1,
+      "waves": [
+       1.5,
+       0.13,
+       0,
+       0.12
+      ],
+      "soak": [
+       0.85,
+       0.34,
+       0.33
+      ],
+      "deep": [
+       0.012,
+       0.04,
+       0.043
+      ]
+     },
+     "edges": {
+      "limewash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "ochrewash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "pinkwash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "mudplaster": [
+       0.05,
+       0.06,
+       0.2
+      ],
+      "stucco": [
+       0.014,
+       0.01,
+       0.15
+      ],
+      "citywall": [
+       0.03,
+       0.02,
+       0
+      ],
+      "sandstone": [
+       0.02,
+       0,
+       0
+      ],
+      "paving": [
+       0.02,
+       0,
+       0
+      ]
+     },
      "shadow": {
       "at": [
        0,
@@ -136,8 +262,8 @@
      },
      "air": 1,
      "flame": 0.8,
-     "exposure": 0.72,
-     "adapt": 1.25,
+     "exposure": 0.76,
+     "adapt": 0.95,
      "sight": true,
      "far": 90000,
      "ground": {
@@ -211,6 +337,69 @@
     ],
     "view": {
      "surfaces": true,
+     "steady": true,
+     "nature": {
+      "only": "water",
+      "calm": 1,
+      "waves": [
+       1.5,
+       0.13,
+       0,
+       0.12
+      ],
+      "soak": [
+       0.85,
+       0.34,
+       0.33
+      ],
+      "deep": [
+       0.012,
+       0.04,
+       0.043
+      ]
+     },
+     "edges": {
+      "limewash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "ochrewash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "pinkwash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "mudplaster": [
+       0.05,
+       0.06,
+       0.2
+      ],
+      "stucco": [
+       0.014,
+       0.01,
+       0.15
+      ],
+      "citywall": [
+       0.03,
+       0.02,
+       0
+      ],
+      "sandstone": [
+       0.02,
+       0,
+       0
+      ],
+      "paving": [
+       0.02,
+       0,
+       0
+      ]
+     },
      "shadow": {
       "at": [
        -130,
@@ -221,8 +410,8 @@
      },
      "air": 1,
      "flame": 0.8,
-     "exposure": 0.72,
-     "adapt": 1.25,
+     "exposure": 0.76,
+     "adapt": 0.95,
      "sight": true,
      "far": 90000,
      "ground": {
@@ -308,6 +497,69 @@
     ],
     "view": {
      "surfaces": true,
+     "steady": true,
+     "nature": {
+      "only": "water",
+      "calm": 1,
+      "waves": [
+       1.5,
+       0.13,
+       0,
+       0.12
+      ],
+      "soak": [
+       0.85,
+       0.34,
+       0.33
+      ],
+      "deep": [
+       0.012,
+       0.04,
+       0.043
+      ]
+     },
+     "edges": {
+      "limewash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "ochrewash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "pinkwash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "mudplaster": [
+       0.05,
+       0.06,
+       0.2
+      ],
+      "stucco": [
+       0.014,
+       0.01,
+       0.15
+      ],
+      "citywall": [
+       0.03,
+       0.02,
+       0
+      ],
+      "sandstone": [
+       0.02,
+       0,
+       0
+      ],
+      "paving": [
+       0.02,
+       0,
+       0
+      ]
+     },
      "shadow": {
       "at": [
        0,
@@ -318,8 +570,8 @@
      },
      "air": 1,
      "flame": 0.8,
-     "exposure": 0.72,
-     "adapt": 1.25,
+     "exposure": 0.76,
+     "adapt": 0.95,
      "sight": true,
      "far": 90000,
      "ground": {
@@ -405,6 +657,69 @@
     ],
     "view": {
      "surfaces": true,
+     "steady": true,
+     "nature": {
+      "only": "water",
+      "calm": 1,
+      "waves": [
+       1.5,
+       0.13,
+       0,
+       0.12
+      ],
+      "soak": [
+       0.85,
+       0.34,
+       0.33
+      ],
+      "deep": [
+       0.012,
+       0.04,
+       0.043
+      ]
+     },
+     "edges": {
+      "limewash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "ochrewash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "pinkwash": [
+       0.035,
+       0.045,
+       0.45
+      ],
+      "mudplaster": [
+       0.05,
+       0.06,
+       0.2
+      ],
+      "stucco": [
+       0.014,
+       0.01,
+       0.15
+      ],
+      "citywall": [
+       0.03,
+       0.02,
+       0
+      ],
+      "sandstone": [
+       0.02,
+       0,
+       0
+      ],
+      "paving": [
+       0.02,
+       0,
+       0
+      ]
+     },
      "shadow": {
       "at": [
        0,
@@ -415,8 +730,8 @@
      },
      "air": 1,
      "flame": 0.8,
-     "exposure": 0.72,
-     "adapt": 1.25,
+     "exposure": 0.76,
+     "adapt": 0.95,
      "sight": true,
      "far": 90000,
      "ground": {
@@ -440,15 +755,15 @@
   }
  },
  "made_from": {
-  "before": "e28ee64215df60e8757d0486cf50d59e74a72fcade654f640288af09b3969752",
-  "complete": "e636b271c063aeac175771d81bfcee9a92d18b20367e3de7e9953cef0de0ff7e",
-  "city": "705397da7dcfcf5991d09150f23c50fce56308dcfa63a52086b08f3bc0644f48",
-  "siege": "e09135bb7643b880e8a5c6372fc88de0172039dd11fde2f09025c0d7cd473ab1",
-  "after": "0fa1b2f3efaf8d8bfc82ab0f3bfeeab16ced1e8c494c9fc4f98e09f80fc8c8ac"
+  "before": "69fcb776e467caf467f1f570589daed9632bb2fac2ba642377e11bf1cca2e421",
+  "complete": "109cacd8c2ed9f47c53bb61b8b990078ff2c3b6eacf593c827d552cf235afafb",
+  "city": "53bb03f5f3fd93d4fdfc7a8a3189e0f11e70c0af1ca0e04ebbbe808594741afe",
+  "siege": "2bac0dd179ba329ad985fc7c752e45060d816f79abb6a735590703e16b5a3074",
+  "after": "603522991428ece896aef96b16b0bb5ef06738bf5de8f81ea18d699dc78b2448"
  },
  "fine": {
-  "complete": "e636b271c063aeac175771d81bfcee9a92d18b20367e3de7e9953cef0de0ff7e",
-  "city": "705397da7dcfcf5991d09150f23c50fce56308dcfa63a52086b08f3bc0644f48",
-  "siege": "e09135bb7643b880e8a5c6372fc88de0172039dd11fde2f09025c0d7cd473ab1"
+  "complete": "109cacd8c2ed9f47c53bb61b8b990078ff2c3b6eacf593c827d552cf235afafb",
+  "city": "53bb03f5f3fd93d4fdfc7a8a3189e0f11e70c0af1ca0e04ebbbe808594741afe",
+  "siege": "2bac0dd179ba329ad985fc7c752e45060d816f79abb6a735590703e16b5a3074"
  }
 }

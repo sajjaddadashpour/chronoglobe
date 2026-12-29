@@ -27,14 +27,14 @@ export function life(S, land) {
     who('sailor', 6.4, 156.6, 0, 120); who('sailor', -6, 157, 0, 120);
     if (!war) { who('sailor', 9.2, -163.2, 11, -180); // the guard in the passage
       // the quay of the merchants
-      const Q = [['merchant', 24.4, -207.6, 27, -206], ['wife', 27, -206, 24.4, -207.6], ['porter', 36, -218, 30, -240], ['porter', 41, -231, 38, -210], ['youth', 21.6, -216, 27, -230], ['sailor', 23, -238, 10, -240], ['merchant', 39.5, -246, 36, -248], ['admiral', 36.6, -248, 39.5, -246], ['porter', 30, -272, 33, -240], ['girl', 40, -262, 37, -280], ['sailor', 21.5, -284, 10, -280], ['merchant', 26, -300, 24, -302], ['shipwright', 24, -302, 26, -300], ['porter', 38, -310, 30, -330], ['spinner', 43, -286, 36, -290]]; for (const [n, x, y, a, b] of Q) who(n, x, y, a, b);
+      const Q = [['merchant', 24.4, -207.6, 27, -206], ['wife', 27, -206, 24.4, -207.6], ['porter', 36, -218, 30, -240], ['porter', 41, -231, 38, -210], ['youth', 21.6, -216, 27, -230], ['sailor', 23, -238, 10, -240], ['merchant', 39.5, -246, 36, -248], ['admiral', 36.6, -248, 39.5, -246], ['porter', 30, -272, 33, -240], ['girl', 40, -262, 37, -280], ['sailor', 27.6, -284, 10, -280], ['merchant', 31, -300, 29, -302], ['shipwright', 29, -302, 31, -300], ['porter', 38, -310, 30, -330], ['spinner', 43, -286, 36, -290]]; for (const [n, x, y, a, b] of Q) who(n, x, y, a, b);
       beast('donkey', 34.6, -225.5, 1.9); beast('donkey', 36.2, -228.6, 1.7); beast('donkey', 31, -291, 4.4); beast('dog', 28.6, -211.6, 2.6); beast('dog', 40, -300, .4);
       lane([[29, -205], [33, -230], [31, -262], [33, -300], [30, -350], [33, -400]], .85, ['porter', 'donkey', 'youth', 'merchant', 'wife', 'donkey', 'sailor', 'girl'], 9, 21); kettle(22.4, -192.5); kettle(44, -272);
     } else { // the yard of weapons: everyone works
       for (const [n, x, y, a, b] of [['shorn', 40.2, -188.6, 43, -188.4], ['shorn', 44.6, -190.0, 43, -188.4], ['wife', 41.6, -190.2, 43, -188.4], ['shorn', 37.4, -188.7, 37, -190.2], ['spinner', 35.4, -191.6, 37, -190.2], ['shipwright', 39.4, -194.8, 41, -193.5], ['youth', 42.8, -195, 44.6, -196.5], ['admiral', 35.4, -198.3, 36.4, -196.8], ['shipwright', 38.0, -197.9, 36.4, -196.8], ['shorn', 33.0, -194.6, 29, -197], ['girl', 32.4, -198.4, 29, -198], ['merchant', 41.8, -203, 40.4, -201.6], ['priest', 39.2, -203, 40.4, -201.6], ['shipwright', 31.8, -190.6, 30, -189.4], ['shorn', 26.4, -193.6, 27, -196]]) who(n, x, y, a, b, .92);
       kettle(22.4, -192.5); lane([[29, -186], [33, -206], [40, -212], [33, -262], [31, -320]], .95, ['porter', 'shorn', 'youth', 'wife', 'shipwright'], 9, 15);
       // the diggers at the new mouth
-      for (const [i, n] of ['porter', 'shorn', 'wife', 'youth', 'girl', 'shipwright', 'porter', 'spinner'].entries()) for (const s of [-1, 1]) { if ((i + s) % 3 === 0) continue; const x = 156 + i * 6.2, y = s * (12.6 + (i * 1.7) % 3); who(n, x, y, x + 3, s * 9); } }
+      for (const [i, n] of ['porter', 'shorn', 'wife', 'youth', 'girl', 'shipwright', 'porter', 'spinner'].entries()) for (const s of [-1, 1]) { if ((i + s) % 3 === 0) continue; const x = 156 + i * 6.2, y = s * (19 + (i * 1.7) % 3); who(n, x, y, x + 3, s * 9); } }
     S.flocks.push([20, -60, 20, 70, 13], [60, -300, 18, 60, 11], [280, -100, 16, 60, 9]);
   }
   if (p === 'city') { // ---- the streets, the square, the house, the hill

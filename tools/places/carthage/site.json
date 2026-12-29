@@ -7,7 +7,9 @@
   "spots": {"rays": 256, "quality": [95, 92]}
  },
  "view": {
-  "surfaces": true, "shadow": {"at": [0, 0], "r": 110, "follow": true}, "air": 1, "flame": 0.8, "exposure": 0.72, "adapt": 1.25, "sight": true, "far": 90000,
+  "surfaces": true, "steady": true, "nature": {"only": "water", "calm": 1, "waves": [1.5, 0.13, 0, 0.12], "soak": [0.85, 0.34, 0.33], "deep": [0.012, 0.040, 0.043]},
+  "edges": {"limewash": [0.035, 0.045, 0.45], "ochrewash": [0.035, 0.045, 0.45], "pinkwash": [0.035, 0.045, 0.45], "mudplaster": [0.05, 0.06, 0.2], "stucco": [0.014, 0.01, 0.15], "citywall": [0.03, 0.02, 0], "sandstone": [0.02, 0, 0], "paving": [0.02, 0, 0]},
+  "shadow": {"at": [0, 0], "r": 110, "follow": true}, "air": 1, "flame": 0.8, "exposure": 0.76, "adapt": 0.95, "sight": true, "far": 90000,
   "ground": {"worn": [0, 0, 900, 0.5, 0.6], "fields": [900, 60000], "wooded": true, "bare": [[-206, 206, -206, 214], [-140, 60, -610, -140], [-430, 420, 214, 868], [-200, -60, 868, 990]]}
  },
  "hours": {

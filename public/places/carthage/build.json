@@ -1,18 +1,20 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/carthage/place.json": "b6b460e7aa800d6b6a6006c6ec7932af8e83e988b577ad4ed4cd6d6deccc8b5d",
+  "public/places/carthage/place.json": "856a271a472dd79966539201c53bf6c4e3f4ef2ed1018d810f7f20d871453f4b",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/carthage/model.mjs": "423ec2432366982e57cd8eee735e62bddb38d2123e70ca5792aabf6808928660",
+  "tools/places/carthage/model.mjs": "1be993578b83c9ea74783463b2289db2f9d2bc73e08027af6f6d9d080dbde811",
   "tools/places/carthage/terrain.json": "62c87c31507df28352b7e188a4d60906ef047bf3fc844dbf0873fadd1495c9cb",
   "public/places/carthage/reliefs.json": "2248a24a5031ec4491dd341b3dd33a9ecad82c6536edc5c6220bcf4c477fb8a1",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/carthage/city.mjs": "a15c07e1b4f59e7c629067563bbeb5fef4741707097c6baf9016fdbe0a91ad70",
-  "tools/places/carthage/harbour.mjs": "75673b9e09994e0ba2129bbc3c42bda0c07dabf3788792bab8ea22a9251e1208",
-  "tools/places/carthage/land.mjs": "cc44538e2d1013d6dbefdfd6734f4f207b1ba6e806c45721aa59a494cff095de",
-  "tools/places/carthage/life.mjs": "b48e369a23c9ddb543e9119fc2446e49b6f8fa428a74724a2637107fa5f9aa18",
-  "tools/places/carthage/shapes.mjs": "5f532afd63ebf868ec3f958de79aada777d2e67027e966045d91116b51b0355f",
+  "tools/places/carthage/city.mjs": "9d48b3342b198b554e491903f9ad78ed476b3c36da987c4d151fbc6de7039b27",
+  "tools/places/carthage/facade.mjs": "72bc5a3ce4338c8d5afb124614d2344042c340db57496b4bd5a7f7a42af54ecc",
+  "tools/places/carthage/harbour.mjs": "6a37ab042b54d067863256108a82af97ecefd7e19951e22da151777d9bdeb255",
+  "tools/places/carthage/land.mjs": "c962444b55953233e520ad8ea01d17276ed53d868ca78fb1be13d5c05ab9b0e0",
+  "tools/places/carthage/life.mjs": "3b12cf7a566f7b09f453b9091e0478da01f321758d30988932938cfc87f86174",
+  "tools/places/carthage/shapes.mjs": "6ca42662817f9e00ff34e77e79cea8bde7a79a3c0275fa6f31bdc249384645be",
   "tools/places/carthage/ships.mjs": "4fb3d1f712404862d06e0fa6799ef21e83a36c2d890d5244fa473156ba1da81a",
   "tools/places/carthage/siege.mjs": "beee52222e2728a565d0d4e8cac493df18481b7b962fedbc43e632b188266b8b",
   "tools/places/carthage/today.mjs": "5202a72035a936fda56376cda0f2bac49a73e409a1ffc7f18ad3de3f0134662e"
@@ -27,12 +29,13 @@
     "sea",
     "slips"
    ],
-   "triangles": 351338,
-   "bytes": 806600,
-   "shape": "e28ee64215df60e8757d0486cf50d59e74a72fcade654f640288af09b3969752",
+   "triangles": 354070,
+   "bytes": 809676,
+   "shape": "69fcb776e467caf467f1f570589daed9632bb2fac2ba642377e11bf1cca2e421",
    "files": {
-    "model-before.glb": "aac73b82e3a1d34c66f4c238c1b6da8ef09c0e976c38b56e80a42d9d9a58c9b6",
-    "walk-before.json": "80e865e01e90b33767f4a82388927f83f0867a66e7f231dcfb8412175e5b1750"
+    "model-before.glb": "905b955a55366799e13e62703ba7c68c916a9a5cc2b9100071dc7d0e867c579d",
+    "walk-before.json": "80e865e01e90b33767f4a82388927f83f0867a66e7f231dcfb8412175e5b1750",
+    "nature-before.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
   },
   "complete": {
@@ -64,12 +67,13 @@
     "tophet",
     "town"
    ],
-   "triangles": 14345619,
-   "bytes": 5415736,
-   "shape": "e636b271c063aeac175771d81bfcee9a92d18b20367e3de7e9953cef0de0ff7e",
+   "triangles": 40545907,
+   "bytes": 8068236,
+   "shape": "109cacd8c2ed9f47c53bb61b8b990078ff2c3b6eacf593c827d552cf235afafb",
    "files": {
-    "model-complete.glb": "df9a4cc625d9b3a0e0e8da7bfe9adf46570484cf8e051514d4be97dc541e3558",
-    "walk-complete.json": "d1a25b1038f099011b71cfc3bfeb4d2890ce3c2e1037f377cc05667ecd9d1bcb"
+    "model-complete.glb": "cf638736ea9a9c0f2ff8c5aec1227e1f56b3d869d0d5cbf0cc0dde87148caf57",
+    "walk-complete.json": "4c9c5f61b71cb090e9672c99b85691e6fe05296dc935d2fc2f90190b628543ac",
+    "nature-complete.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
   },
   "city": {
@@ -103,12 +107,13 @@
     "tophet",
     "town"
    ],
-   "triangles": 13599389,
-   "bytes": 4741856,
-   "shape": "705397da7dcfcf5991d09150f23c50fce56308dcfa63a52086b08f3bc0644f48",
+   "triangles": 39814583,
+   "bytes": 7620048,
+   "shape": "53bb03f5f3fd93d4fdfc7a8a3189e0f11e70c0af1ca0e04ebbbe808594741afe",
    "files": {
-    "model-city.glb": "bb47bd6d0a88eaeab7bf355ff52afe03d7839f1e0ef70c5be5d7c5be61c348bb",
-    "walk-city.json": "5205307c52f2fac7ed866ed02014170dab3871f83be6f32839464c6a342f45be"
+    "model-city.glb": "ed879645b0979c4e055cb57c50310727c90dea3f90efdf7bb4afccff98e58ca7",
+    "walk-city.json": "59423196fc883696c2c85e78914de107dc23e482d5f280b61ab4cace6d1b6dc5",
+    "nature-city.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
   },
   "siege": {
@@ -139,12 +144,13 @@
     "town",
     "workshops"
    ],
-   "triangles": 14208393,
-   "bytes": 5103980,
-   "shape": "e09135bb7643b880e8a5c6372fc88de0172039dd11fde2f09025c0d7cd473ab1",
+   "triangles": 40408143,
+   "bytes": 7776712,
+   "shape": "2bac0dd179ba329ad985fc7c752e45060d816f79abb6a735590703e16b5a3074",
    "files": {
-    "model-siege.glb": "394642e1bd4ba7d15fb6fdbb1c013dbe0d4d04361952d3f7201df82076fbedc5",
-    "walk-siege.json": "e77e303a727667a0d46749059588227df00cf2e188c7daaddd606b6264ba6ed5"
+    "model-siege.glb": "d5f89be944cf23373f7a8ab2c18b576e7ecf5ccd323c0700c9c64e73604e81e9",
+    "walk-siege.json": "ffe84472f469f432d0aaa7dbe6a340c09ebfde091982bf4449f782c402a10ceb",
+    "nature-siege.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
   },
   "after": {
@@ -157,12 +163,13 @@
     "tophet",
     "villas"
    ],
-   "triangles": 13720188,
-   "bytes": 1378848,
-   "shape": "0fa1b2f3efaf8d8bfc82ab0f3bfeeab16ced1e8c494c9fc4f98e09f80fc8c8ac",
+   "triangles": 13722936,
+   "bytes": 1378828,
+   "shape": "603522991428ece896aef96b16b0bb5ef06738bf5de8f81ea18d699dc78b2448",
    "files": {
-    "model-after.glb": "7c6e802a877f75a36ef623cc0c8e0efcce542a14f8e692f66a3af44c726dc099",
-    "walk-after.json": "7b2a3f7e2e72d5253ea42ebfdac32b902b4951ad6eb8724890a8601fd527ab8b"
+    "model-after.glb": "5c167cb8b91d833c043ee78d194b13bb5c0cdcf65f6dbb1cf238ab17049b05b1",
+    "walk-after.json": "7b2a3f7e2e72d5253ea42ebfdac32b902b4951ad6eb8724890a8601fd527ab8b",
+    "nature-after.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
   }
  }

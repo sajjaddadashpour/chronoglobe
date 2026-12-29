@@ -65,7 +65,21 @@
      14,
      -180,
      4
-    ]
+    ],
+    "above": {
+     "from": [
+      70,
+      -300,
+      150
+     ],
+     "look": [
+      -4,
+      -6,
+      0
+     ],
+     "secs": 12,
+     "r": 270
+    }
    },
    "sources": [
     "appian",
@@ -505,7 +519,7 @@
    "label": "debated",
    "what": "A long building of six sides in the middle of the island, with a deck above the roofs of the sheds.",
    "assumed": [
-    "Everything above the footings: rooms, stair, deck, parapet."
+    "Everything above the footings: rooms, pillars, slits, stair, deck, parapet."
    ],
    "sources": [
     {
@@ -563,7 +577,7 @@
    "label": "debated",
    "what": "Two high walls with a passage between them hide the war harbour.",
    "assumed": [
-    "Height, battlements and both doors. Nobody has dug this wall."
+    "Height, battlements, slits for archers, buttresses and both doors with their winged suns. Nobody has dug this wall."
    ],
    "sources": [
     {
@@ -588,7 +602,7 @@
    "label": "debated",
    "what": "Edges of big sandstone blocks along both basins.",
    "assumed": [
-    "Most of their length."
+    "Most of their length, the wooden posts against the ships, and how deep the walls go."
    ],
    "sources": [
     {
@@ -643,7 +657,7 @@
    "label": "debated",
    "what": "Stores, cranes and landing places round the southern basin.",
    "assumed": [
-    "The buildings. No plan of them is known."
+    "The buildings. No plan of them is known. Their walls follow the way of building that digs show: stone uprights with small stones between, plastered over. The lofts, hoists, doors and what lies in the rooms are ours."
    ],
    "sources": [
     {
@@ -727,7 +741,8 @@
    "what": "Houses wall to wall in straight streets, from the sea to the hill.",
    "assumed": [
     "Which house stood where. The plan of the town is a pattern of ours, turned the way the dug streets turn.",
-    "Heights. Appian writes of six storeys on the way to Byrsa; digs cannot prove it."
+    "Heights. Appian writes of six storeys on the way to Byrsa; digs cannot prove it.",
+    "Windows, shutters, wooden balconies, awnings and shop counters. Little of any house stands higher than a metre or two."
    ],
    "sources": [
     {
@@ -3351,5 +3366,10 @@
    "url": "https://www.metmuseum.org/art/collection/search/243446",
    "note": "Public domain."
   }
+ ],
+ "calls": [
+  0.28,
+  6,
+  45
  ]
 }

@@ -52,7 +52,7 @@ export class Land {
     for (let j = 0; j + 1 < ny; j++) for (let i = 0; i + 1 < nx; i++) {
       const Q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], H = Q.map(([a, b]) => h[b][a]), near = Math.abs(xs[i]) < 1300 && Math.abs(ys[j]) < 1500, x = (xs[i] + xs[i + 1]) / 2, y = (ys[j] + ys[j + 1]) / 2, face = (G, v) => { const [a, b, c, d] = v; (i + j) % 2 ? G.i.push(a, b, c, a, c, d) : G.i.push(a, b, d, b, c, d); };
       const drop = BEND * (x * x + y * y);
-      if (Math.max(...H) > -2.5 - drop) near ? face(g, Q.map(([a, b]) => put(F, g, a, b))) : face(far, Q.map(([a, b]) => put(N, far, a, b)));
+      if (Math.max(...H) > -4.4 - drop) near ? face(g, Q.map(([a, b]) => put(F, g, a, b))) : face(far, Q.map(([a, b]) => put(N, far, a, b)));
       if (Math.min(...H) < .3 && !harbour(x, y)) face(sea, Q.map(([a, b]) => put(W, sea, a, b, -BEND * (xs[a] ** 2 + ys[b] ** 2))));
     }
     S.mesh('land', 'ground').add(g); S.mesh('land', 'hills').add(far); S.mesh('sea', 'sea').add(sea);
