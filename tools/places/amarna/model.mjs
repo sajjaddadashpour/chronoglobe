@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import { Geo, carve as join, random } from '../lib.mjs';
 import { Mass, carry, hand } from './hand.mjs';
 import { materials as plants, planting } from '../plants.mjs';
+import { after, materials as dig, shut } from './after.mjs';
+import { FLOOR, before, materials as dawn } from './before.mjs';
 const terrain = JSON.parse(readFileSync(new URL('./terrain.json', import.meta.url)));
 
 // A material's colour multiplies the scan of its surface. on() finds the colour that gives the wanted one on that scan.
@@ -21,6 +23,8 @@ export const materials = {
   person: { colour: 'ffffff', surface: 'cloth', rough: .9 },
   picture: { colour: 'ffffff', surface: 'limewash', rough: .82, picture: 'flat' }, woven: { colour: 'ffffff', surface: 'cloth', rough: .9, picture: 'flat', bump: .8, tile: .4 },
 };
+
+export const added = { before: dawn(of), after: dig(of) }; // what only one date is made of
 
 const plan = JSON.parse(readFileSync(new URL('./plan.json', import.meta.url)));
 const F = .6, C = 3.7, ROOF = 4.05, EDGE = 4.55, HALL = 5.8, HALLTOP = 6.15, UP = 6.55; // z in metres above the ground outside
@@ -65,11 +69,10 @@ export function build(S) {
   // ---------- ground ----------
   const wx = [-1.5, 7.5], wy = [29.5, 38.5]; // the well's pit is left open in the ground
   const g = S.mesh('ground', 'sand'), mid = 90; // the ground by the house is flat and leaves the well's pit open; terrain.json gives the rest
-  for (const [a, b, c, d] of [[-mid, mid, -mid, wy[0]], [-mid, mid, wy[1], mid], [-mid, wx[0], ...wy], [wx[1], mid, ...wy]]) g.quad([a, c, 0], [b, c, 0], [b, d, 0], [a, d, 0]);
-  if (S.phase !== 'complete') g.quad([wx[0], wy[0], 0], [wx[1], wy[0], 0], [wx[1], wy[1], 0], [wx[0], wy[1], 0]); // no well before the city, and later it lies full of sand
+  if (S.phase === 'complete') for (const [a, b, c, d] of [[-mid, mid, -mid, wy[0]], [-mid, mid, wy[1], mid], [-mid, wx[0], ...wy], [wx[1], mid, ...wy]]) g.quad([a, c, 0], [b, c, 0], [b, d, 0], [a, d, 0]);
   land(S, g, mid);
 
-  if (S.phase === 'before') return;
+  if (S.phase === 'before') return void before(S, high, REINS);
   if (S.phase === 'after') { ruin(S, doors.filter(d => d[0] !== '15-12'), porch, stair, box, carve); return byHand(S, mass, .07); }
 
   // ---------- windows ----------
@@ -279,7 +282,7 @@ export function build(S) {
 function byHand(S, mass, r) {
   const HOUSE = new Set([...INSIDE, ...SHELL, 'enclosure']);
   for (const [k, g] of S.meshes) {
-    const [el, mat] = k.split('|'); if (!g.i.length || !HOUSE.has(el) || k.startsWith('garden-house|mud')) continue; // the ramp there has three-cornered faces
+    const [el, mat] = k.split('|'); if (g.asIs || !g.i.length || !HOUSE.has(el) || k.startsWith('garden-house|mud')) continue; // the ramp there has three-cornered faces
     if (mat === 'timber' || mat === 'upright') carry(g);
     else if (mat === 'mud' || mat === 'brick' || el === 'garden-house') hand(g, mass, { r: el === 'enclosure' ? r * 1.5 : r, step: el === 'enclosure' ? .8 : .4 });
     else if (mat === 'stone') hand(g, mass, { r: .018, step: .4 });
@@ -382,20 +385,19 @@ function furnish(S, R, hall, jar) {
 
 // Long after: what the excavators uncovered. Low walls, the stone bases, steps and slab; wood, paint and roofs are gone.
 function ruin(S, doors, porch, stair, box, carve) {
-  const { 12: under, 23: screened, ...R } = plan.rooms, H = plan.house, hall = R[8], rnd = random(5), po = [H[0], -6.1, H[3], 19.45], solids = [], cell = 1.85, nx = Math.round((H[1] - H[0]) / cell), ny = Math.round((po[3] - H[2]) / cell);
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x0 = H[0] + (H[1] - H[0]) * i / nx, x1 = H[0] + (H[1] - H[0]) * (i + 1) / nx, y0 = H[2] + (po[3] - H[2]) * j / ny, y1 = H[2] + (po[3] - H[2]) * (j + 1) / ny, z = F + 1.0 + .55 * rnd(); for (const q of [H, po]) { const b = [Math.max(x0, q[0]), Math.min(x1, q[1]), Math.max(y0, q[2]), Math.min(y1, q[3])]; if (b[1] - b[0] > .01 && b[3] - b[2] > .01) solids.push([...b, 0, z]); } }
-  const holes = [...Object.values(R).map(r => [...r, F, 9]), ...doors.map(([, d]) => [...d.slice(0, 4), F, 9])], c = carve(solids, holes, { lo: F + .66, hi: F + 1.7 });
-  S.mesh('walls', 'brick').add(c.geo); for (const b of c.stops) S.solid(...b, F, F + 2); S.floor(...H, F); S.floor(...po, F);
+  const { 12: under, 23: screened, ...R } = plan.rooms, H = plan.house, hall = R[8], po = [H[0], -6.1, H[3], 19.45];
+  const c = carve([[...H, 0, F + 1.3], [...po, 0, F + 1.3]], [...Object.values(R).map(r => [...r, F, 9]), ...doors.map(([, d]) => [...d.slice(0, 4), F, 9])], { lo: F + .66, hi: F + 1.7 }); // only for walking: after.mjs draws the worn walls
+  for (const b of c.stops) S.solid(...b, F, F + 2); S.floor(...H, F); S.floor(...po, F); const at = after(S, { rooms: plan.rooms, house: H, porch, doors, PIC, F, land: high }); shut(S, at);
   for (const r of [...Object.values(R)]) tiled(S, r);
   const base = (el, x, y, r) => { S.put(el, 'stone', `base${r}`, () => new Geo().lathe([[r * 1.55, 0], [r * 1.62, .06], [r * 1.5, .17], [0, .17]], 24), { x, y, z: F }); S.post(x, y, r * 1.62, F, F + .9); };
   for (const [k, el, r] of [[1, 'porch', .2], [3, 'north-loggia', .22], [8, 'hall', .27], [9, 'west-loggia', .22], [16, 'inner-room', .22]]) for (const [x, y] of plan.columns[k]) base(el, x, y, r);
-  box('hall', 'brick', 2.83, hall[1], -2.68, 2.42, F, F + .1); box('hall', 'stone', hall[0], hall[0] + 1.33, -1, 1, F, F + .16); S.floor(2.83, hall[1], -2.68, 2.42, F + .1); S.solid(hall[0], hall[0] + 1.33, -1, 1, F, F + .9);
+  box('hall', 'oldbrick', 2.83, hall[1], -2.68, 2.42, F, F + .1); box('hall', 'stone', hall[0], hall[0] + 1.33, -1, 1, F, F + .16); S.floor(2.83, hall[1], -2.68, 2.42, F + .1); S.solid(hall[0], hall[0] + 1.33, -1, 1, F, F + .9);
   box('inner-room', 'stone', -1.55, 0, R[16][2], R[16][2] + 1.2, F, F + .16);
-  const step = [-5.7, -.45, 14.1, 16.55]; for (let i = 0; i < 6; i++) box('porch', 'brick', po[1], step[1] - (step[1] - step[0]) * i / 6, step[2] - .24, step[3], F * i / 6, F * (i + 1) / 6);
+  const step = [-5.7, -.45, 14.1, 16.55]; for (let i = 0; i < 6; i++) box('porch', 'mud', po[1], step[1] - (step[1] - step[0]) * i / 6, step[2] - .24, step[3], F * i / 6, F * (i + 1) / 6);
   S.ramp(step[0], step[1], step[2] - .24, step[3], 'x', F, 0); S.floor(po[1], step[0], step[2] - .24, step[3], F);
-  for (let i = 0; i < 4; i++) box('side-steps', 'brick', -14.7, H[0], -7.4, -3.5 - 2.4 * i / 4, F * i / 4, F * (i + 1) / 4);
+  for (let i = 0; i < 4; i++) box('side-steps', 'mud', -14.7, H[0], -7.4, -3.5 - 2.4 * i / 4, F * i / 4, F * (i + 1) / 4);
   S.ramp(-14.7, H[0], -5.9, -3.5, 'y', F, 0); S.floor(-14.7, H[0], -7.4, -5.9, F);
-  const s0 = stair[0] + .55; for (let i = 0; i < 5; i++) { box('stairs', 'brick', s0 + i * .33, stair[1], stair[2], stair[3], F + i * .17, F + (i + 1) * .17); } S.solid(s0 + .3, stair[1], stair[2], stair[3], F, F + 1.5);
+  const s0 = stair[0] + .55; for (let i = 0; i < 5; i++) { box('stairs', 'mud', s0 + i * .33, stair[1], stair[2], stair[3], F + i * .17, F + (i + 1) * .17); } S.solid(s0 + .3, stair[1], stair[2], stair[3], F, F + 1.5);
 }
 
 // The great double doors stand open: planks on battens, folded back against the wall of the room behind.
@@ -439,6 +441,13 @@ function neighbours(S) {
   const P = planting(S, random(31), () => 0); for (const [x, y] of [[-36.5, -2], [-37, 26], [40.5, -2], [41, 24], [40.6, 60], [-8, 71], [8, 72], [2, -69], [64, -10], [-64, 4], [-62, 34], [66, 26]]) P.put(E, 'palm', x, y, 0, .95, false);
 }
 
+// Height of the wide land at any point.
+const REINS = [[.539, .102, FLOOR + 1.146], [.539, -.102, FLOOR + 1.146]]; // the king's two fists (founders.py prints them), in the frame of the chariot
+function high(x, y) {
+  const { xs, ys, h } = terrain, spot = (L, v) => { let i = 0; while (i + 2 < L.length && L[i + 1] < v) i++; return [i, Math.max(0, Math.min(1, (v - L[i]) / (L[i + 1] - L[i])))]; }, [c, p] = spot(xs, x), [r, q] = spot(ys, y);
+  return (h[r][c] * (1 - p) + h[r][c + 1] * p) * (1 - q) + (h[r + 1][c] * (1 - p) + h[r + 1][c + 1] * p) * q;
+}
+
 // The land from terrain.json (Copernicus DEM), outside the flat patch by the house. The steep edge of the high desert gets a rock surface.
 function land(S, sand, mid) {
   const { xs, ys, h } = terrain, W = xs.length, V = ys.length, H = (r, c) => h[Math.max(0, Math.min(V - 1, r))][Math.max(0, Math.min(W - 1, c))], rock = S.mesh('ground', 'cliff'), ids = new Map();
@@ -448,7 +457,7 @@ function land(S, sand, mid) {
     const q = [h[r][c], h[r][c + 1], h[r + 1][c], h[r + 1][c + 1]], steep = (Math.max(...q) - Math.min(...q)) / Math.hypot(xs[c + 1] - xs[c], ys[r + 1] - ys[r]), g = steep > .06 && Math.hypot(xs[c], ys[r]) > 1500 ? rock : sand;
     const a = vert(g, r, c), b = vert(g, r, c + 1), e = vert(g, r + 1, c + 1), f = vert(g, r + 1, c); g.i.push(a, b, e, a, e, f);
   }
-  const near = a => a.map((v, i) => [v, i]).filter(([v]) => Math.abs(v) < 1300).map(q => q[1]), kx = near(xs), ky = near(ys);
+  const near = a => a.map((v, i) => [v, i]).filter(([v]) => Math.abs(v) < ({ before: 6300, after: 1600 }[S.phase] || 1300)).map(q => q[1]), kx = near(xs), ky = near(ys);
   S.nav.terrain = { xs: kx.map(i => xs[i]), ys: ky.map(i => ys[i]), h: ky.map(r => kx.map(c => h[r][c])) };
 }
 
