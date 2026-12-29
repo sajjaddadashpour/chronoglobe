@@ -5,7 +5,7 @@
  "slug": "khortytsia",
  "name": "Church of the Intercession, Khortytsia",
  "site": "Khortytsia",
- "summary": "A wooden Cossack church on an island in the Dnipro, in Zaporizhzhia, Ukraine. Built in 2006 to 2009 in memory of the Zaporozhian Sich. A Russian drone set it on fire on 18 December 2026, and it burned down.",
+ "summary": "A wooden church in the Cossack style on an island in the Dnipro, in Zaporizhzhia, Ukraine, built in 2006 to 2009 as part of a reconstructed Cossack fort. It burned down on 18 December 2026 after a drone strike.",
  "reviewed": null,
  "frame": {
   "_doc": "Plan axes in metres: x to the east, y to the north, z up from the square. The zero point is the middle of the church.",
@@ -31,7 +31,7 @@
    "to": 2005,
    "year": 950,
    "date": "about 950 CE",
-   "text": "An island in the river Dnipro, in the south of today’s Ukraine. Boats of the Rus have come through the rapids, and the travellers give thanks under a great oak. The church and the fort round it were only built between 2004 and 2009.",
+   "text": "An island in the river Dnipro, in the south of today’s Ukraine, about 950. Boats of the Rus have come through the rapids, and the travellers make offerings under a great oak. The church and the fort round it were only built between 2004 and 2009.",
    "start": {
     "at": [
      -9,
@@ -95,7 +95,7 @@
    "to": null,
    "year": 2026,
    "date": "18 December 2026",
-   "text": "Zaporizhzhia, in the south of Ukraine, on the day the church burned down. A Russian drone hit the roof in the morning. Nobody was hurt. The two old stone crosses beside the church still stand.",
+   "text": "Zaporizhzhia, in the south of Ukraine, on the day the church burned down after a drone strike. Nobody was hurt. The two stone crosses beside the church still stand.",
    "start": {
     "at": [
      4.6,
@@ -376,16 +376,16 @@
    "building": "church",
    "name": "The screen of icons",
    "evidence": "survives",
-   "label": "debated",
+   "label": "confirmed",
    "what": "A carved screen of the 1700s. It came from a church in Zakarpattia, in the far west of Ukraine, and was set up here in December 2015. In September 2022 it was taken to safety, so it survived.",
    "assumed": [
-    "Every painting is our own drawing in the folk manner of that time. We copied none of the real icons.",
-    "Which feast stands where in the small row."
+    "The depth of the carving. We cut every board, column and arch out of flat photographs and gave it a body.",
+    "The size, to within a few centimetres, measured from the same photographs."
    ],
    "sources": [
     {
      "id": "photos-church",
-     "says": "Order of the rows and the carving."
+     "says": "The paintings, the inscriptions, the carving and the order of the rows."
     },
     {
      "id": "risu",
@@ -408,14 +408,15 @@
    "name": "Banners, flags and embroidered cloth",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "Church banners, two flags and rushnyky, the embroidered towels that hang over icons in Ukraine.",
+   "what": "Two church banners, two flags, and rushnyky, the embroidered towels that hang over icons in Ukraine.",
    "assumed": [
-    "The drawings and most of the places. The photographs show such things, not these."
+    "The flowers on the banners and both flags are our own drawings, with icons from the screen set into them. The church had other ones.",
+    "Where most of them hang."
    ],
    "sources": [
     {
      "id": "photos-church",
-     "says": "Banners, flags and towels hung in the church."
+     "says": "The red towel is the one that hung in the church. Banners and flags hung there too."
     }
    ],
    "phases": {
@@ -497,7 +498,7 @@
    "name": "What the fire left",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "On 18 December 2026 a Russian drone hit the roof. The church burned to its stone foot.",
+   "what": "On 18 December 2026 the church burned to its stone foot. The police found a piece of a Russian drone in the ruin and recorded its hit on the roof as the cause.",
    "assumed": [
     "Where each beam and sheet of metal lies.",
     "The bent cupola among the beams."
@@ -508,8 +509,12 @@
      "says": "Charred logs, twisted metal, smoke and water."
     },
     {
-     "id": "kyivindependent",
-     "says": "The strike, the fire and the collapse of the dome."
+     "id": "france24",
+     "says": "The police finding, and the fire."
+    },
+    {
+     "id": "unesco-list",
+     "says": "The church is number 205 on the list of verified damage."
     }
    ],
    "phases": {
@@ -1220,7 +1225,7 @@
    "name": "Flowers, benches and a well",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "Hollyhocks by white walls, benches, wheels and a sweep well: a village yard of Ukraine.",
+   "what": "Hollyhocks by the doors, wattle fences with pots drying on them, firewood, barrels, tools, carts, haystacks, and peppers, corn and onions hung up for the winter, as in old village yards of the Dnipro country.",
    "assumed": [
     "All of it."
    ],
@@ -1362,7 +1367,7 @@
     "alt": "The wooden church in flames behind a row of old cannons, with snow on the ground"
    },
    "text": [
-    "Taken by the police that morning, from beside these cannons. The tower still stands. Its cross is above the flames.",
+    "Taken that morning, from beside these cannons. The tower still stands. Its cross is above the flames.",
     "Look at the lower left of the picture: the small figures are firefighters."
    ],
    "sources": [
@@ -1399,57 +1404,12 @@
     "alt": "Two stone crosses in front of smoking black beams, mirrored in a pool of water"
    },
    "text": [
-    "Taken by the police on the same day, from about where you stand. Our ruin is built after this picture."
+    "Taken on the same day, from about where you stand. Our ruin is built after this picture."
    ],
    "sources": [
     {
      "id": "police-photo",
      "says": "The photograph itself."
-    }
-   ]
-  },
-  {
-   "id": "words",
-   "name": "The words of the bishop",
-   "phases": [
-    "after"
-   ],
-   "at": [
-    6.2,
-    15.4,
-    1.4
-   ],
-   "face": [
-    0.3,
-    0.95
-   ],
-   "reach": 12,
-   "kind": "text",
-   "label": "unchecked",
-   "text": [
-    "Bishop Fotiy of Zaporizhzhia wrote this on the day of the fire. The translation is ours."
-   ],
-   "lines": [
-    [
-     "Вогонь може знищити дерево,",
-     "Fire can destroy wood,",
-     "uk"
-    ],
-    [
-     "але він безсилий перед нашою молитвою,",
-     "but it is powerless before our prayer,",
-     "uk"
-    ],
-    [
-     "єдністю і пам’яттю.",
-     "our unity and our memory.",
-     "uk"
-    ]
-   ],
-   "sources": [
-    {
-     "id": "risu",
-     "says": "His words, December 2026."
     }
    ]
   },
@@ -2222,13 +2182,13 @@
    {
     "title": "An island on the great river",
     "at": [
-     -9,
-     -3
+     -16,
+     -8
     ],
     "look": [
      6,
      14,
-     5
+     6.4
     ],
     "via": [],
     "elements": [
@@ -2255,8 +2215,8 @@
      "oak",
      "offerings"
     ],
-    "text": "The emperor writes that a gigantic oak stood on this island. Round it the travellers set arrows upright in the ground. They laid down bread and meat, and whatever each of them had. They brought live birds, and threw lots to decide: should the birds be killed, eaten, or left alive? So long before any church stood here, people crossed this river in fear, and stopped on this island to say thank you. Hold on to that thought. It will come back.",
-    "know": "Where the oak stood is not known. We placed it where the church would stand a thousand years later. That is our choice."
+    "text": "The emperor’s book says that a gigantic oak stood on this island. The travellers set arrows upright in the ground round it. They laid down bread and meat, and something of whatever each of them had. They brought live birds, and threw lots to decide: should the birds be killed, eaten, or left alive? It is the oldest description we have of what people did on Khortytsia. An oak of this kind can live for more than five hundred years. This one may already have been old when the first boats came.",
+    "know": "Where the oak stood, and what it looked like, is not known. We placed it where the church would stand a thousand years later. That is our choice."
    }
   ],
   "complete": [
@@ -2276,8 +2236,8 @@
      "church",
      "land"
     ],
-    "text": "You are on Khortytsia, an island in the river Dnipro, in the city of Zaporizhzhia, in the south of Ukraine. Before you stands the Church of the Intercession. In Ukrainian: Pokrova. It is built of pine, with three towers in a row, twenty-seven metres high. It is young, finished in 2009. But it carries a very old memory. On the eighteenth of December 2026, a Russian drone set it on fire, and it burned down. We built this place so that you can still walk in, and so that nobody forgets what stood here.",
-    "know": "The day we show is the feast of Pokrova, in one of the years before the full war. The shape is measured from photographs."
+    "text": "You are on Khortytsia, an island in the river Dnipro, in the city of Zaporizhzhia, in the south of Ukraine. Before you stands the Church of the Intercession. In Ukrainian: Pokrova. It is built of pine, with three towers in a row, twenty-seven metres high. It is young, finished in 2009, in the style of Cossack churches of the seventeen hundreds. On the eighteenth of December 2026 it burned down after a drone strike. This walk shows it as it was, and tells who the Cossacks were, how their fort ended, and what is known about the fire.",
+    "know": "The day we show is the feast of Pokrova, in one of the years before 2022. The shape is measured from photographs."
    },
    {
     "title": "Who were the Cossacks?",
@@ -2296,7 +2256,7 @@
      "kurin-long",
      "palisade"
     ],
-    "text": "In the fifteen and sixteen hundreds, people came to these grasslands to be free. Some were runaway serfs, some hunters, some soldiers. The land belonged to no one's army, and raiders crossed it. So they armed themselves, and lived together below the rapids of the river. In Ukrainian, beyond the rapids is za porohamy. That gave them their name: the Zaporozhian Cossacks. Their fortified camp was called the Sich. For many Ukrainians, this is where the story of their freedom begins.",
+    "text": "From the fourteen hundreds on, people moved to the grasslands along the lower Dnipro, beyond the control of any state. Many were peasants who had fled serfdom. Others were hunters, fishermen and soldiers. They armed themselves, and lived together below the rapids of the river. In Ukrainian, beyond the rapids is za porohamy. That gave them their name: the Zaporozhian Cossacks. They guarded the border against raids from the Crimea, and they raided Ottoman ports themselves. They served the kings of Poland, and rose against them. Later they served the tsars. Their fortified camp was called the Sich.",
     "know": "The Sich moved several times. It never stood on this exact spot; this fort is a modern picture of it. An earlier castle of the 1550s stood on a small island close by, though its exact site is debated."
    },
    {
@@ -2316,8 +2276,8 @@
      "kurin-west",
      "chancellery"
     ],
-    "text": "Imagine this square full of men. Twice or three times a year they met in the open, beside the church, and chose their chief: the kish otaman. A man who was chosen had to refuse. They asked again, and he had to refuse again. Only the third time could he say yes. Then the oldest Cossacks put earth, or mud, on his head, so that he would not forget where he came from. And if he led them badly, the same square could send him home.",
-    "know": "Councils on New Year's Day and at Pokrova are described by writers of the 1700s. The refusals and the earth are told in the same tradition."
+    "text": "In the Sich, this square would fill with men for the council. They met in the open, beside the church, and chose their chief: the kish otaman. Writers of the seventeen hundreds tell how it was done. A man who was chosen had to refuse. They asked again, and he refused again. Only the third time could he say yes. Then the oldest Cossacks put earth, or mud, on his head. The council met on fixed days, among them New Year and the feast of Pokrova. It could also remove a chief.",
+    "know": "The days of the councils are well recorded. The refusals and the earth come from memories written down later."
    },
    {
     "title": "One house, one company",
@@ -2360,7 +2320,7 @@
      "kurin-long",
      "barracks"
     ],
-    "text": "This long house is a kurin. The word means the house, and also the company of men who lived in it. The last Sich had thirty-eight of them, set round the square. Everybody slept on the same boards and ate at the same tables. Noblemen and runaways had the same place. In the corner hung the icons, with an embroidered towel over them, just as in a village home. Many of these men had left a mother or a wife behind. The kurin was their family now.",
+    "text": "This long house is a kurin. The word means the house, and also the company of men who lived in it. The last Sich had thirty-eight of them, set round the square. The men of a kurin slept on the same boards, ate at the same tables, and chose their own leader. Women were not allowed to live in the Sich. In principle all Cossacks had equal rights. In practice, by the middle of the seventeen hundreds, some were rich and owned farms, and others worked for them.",
     "know": "Thirty-eight kurins are recorded for the Sich of 1734 to 1775. The furniture here is our picture."
    },
    {
@@ -2396,8 +2356,8 @@
      "guns",
      "gunnery"
     ],
-    "text": "These guns stand for a morning in June 1775. The Cossacks had fought beside Russia against the Ottoman Empire, and won. On the way home, the Russian army surrounded their fort, at night, on the order of empress Catherine the Second. Some Cossacks wanted to fight. Their priest, Volodymyr Sokalsky, held up a cross and begged them not to spill Christian blood. They gave up without a battle. The Sich was torn down. Many fled to the mouth of the Danube, and built a new one there.",
-    "know": "The Sich that fell stood about ninety kilometres down the river. The speech of the priest is a tradition written down later."
+    "text": "These guns stand for a morning in June 1775. The Cossacks had fought on the Russian side in a war against the Ottoman Empire, which ended in 1774. The next summer, General Tekeli and a Russian army surrounded their fort, on the order of empress Catherine the Second. The Cossacks gave up without a battle, and the Sich was torn down. In a manifesto that August, Catherine accused them of robbery, of taking land and people, and of disobeying her. Her empire was settling these grasslands, and it no longer needed them as a border guard. Several thousand Cossacks went to Ottoman land, at the mouth of the Danube, and built a new Sich there.",
+    "know": "The Sich that fell stood about ninety kilometres down the river. The new one, on the Danube, lasted until 1828."
    },
    {
     "title": "The man who paid for a church",
@@ -2419,11 +2379,11 @@
     "elements": [
      "church"
     ],
-    "text": "The last otaman was called Petro Kalnyshevsky. Two years before the end, he paid for a wooden church in his home village, Pustoviitivka. This church is modelled on that one. In 1775 Catherine had him arrested, and sent to a monastery in the far north, on an island in the White Sea. He was held there for twenty-five years, for a long time in a single cell. When he was pardoned at last, he was too old to go home. He died there in 1803. Today Ukraine honours him as a saint.",
-    "know": "It is often said that he lived to be 112. Researchers doubt it. The village church dates from 1773."
+    "text": "The last otaman was called Petro Kalnyshevsky. In 1773 a wooden church was built in his home village, Pustoviitivka, at his expense. This church is modelled on that one. In 1775 he was arrested, and the next year he was sent to the Solovetsky monastery, on an island in the White Sea. He was held there for about twenty-five years, for a long time in a single cell. In 1801 the new tsar, Alexander the First, pardoned him. He chose to stay, and died there in 1803. Two churches have since declared him a saint.",
+    "know": "It is often said that he lived to be 112. No record of his birth is known, and some historians doubt it. He was declared a saint by the Kyiv Patriarchate in 2008 and by the Ukrainian Orthodox Church of the Moscow Patriarchate in 2014."
    },
    {
-    "title": "A church for soldiers",
+    "title": "A church in use",
     "at": [
      0.6,
      -9.4
@@ -2443,31 +2403,36 @@
      "church",
      "stage"
     ],
-    "text": "Come closer. Look at the wood: brown under the roofs, grey where the rain reached it. This was a museum piece, but also a real church. Soldiers' families came here. Couples in uniform were married here. Young people were sworn in as Cossacks. And since 2014, and much more since 2022, people came to say goodbye to those who had been killed in the war. The priest who served here, Viktor Tkach, is a military chaplain.",
-    "know": "The church belonged to the Orthodox Church of Ukraine. Services, weddings, initiations and farewells are named in the reports of December 2026."
+    "text": "Come closer. Look at the wood: brown under the roofs, grey where the rain reached it. This building was part of a museum, and also a church with services. People were married here. Young people took part in Cossack ceremonies here. After 2014, and more often after 2022, funerals of soldiers were held here too. It was built with modern tools, but in the old way: pine logs laid flat on one another, locked at the corners, and covered with boards.",
+    "know": "The church was used by the Orthodox Church of Ukraine. Its uses are named in reports of December 2026."
    },
    {
     "title": "Under her veil",
     "at": [
-     -0.6,
-     1.3
+     0.25,
+     0.3
     ],
     "look": [
+     1.66,
      0,
-     5.1,
-     2.7
+     1.72
     ],
-    "via": [],
+    "via": [
+     [
+      0.25,
+      -4.26
+     ]
+    ],
     "elements": [
      "interior",
      "iconostasis",
      "cloths"
     ],
-    "text": "This is what the name means. Pokrova is a veil, and protection. The story comes from Constantinople, more than a thousand years ago. The city was in danger. People prayed all night in a church. And one man saw the Mother of God spread her veil over them all. The Cossacks loved this feast above others. In their icons, they painted themselves under the veil: moustaches, long lock of hair and all. Every Sich had its church of Pokrova.",
-    "know": "This icon is our own drawing, after a type that Cossack painters made in the 1700s. Since 2023 the Orthodox Church of Ukraine keeps the feast on the first of October. Before, it was the fourteenth."
+    "text": "This is what the name means. Pokrova is a veil, and protection. The feast goes back to a legend from Constantinople, more than a thousand years ago. The city was in danger, and people prayed all night in a church. A man called Andrew said that he saw the Mother of God spread her veil over them all. It became one of the great feasts of Ukraine, and the main church of the Sich was named after it. Painters of the seventeen hundreds sometimes put Cossacks under the veil: moustaches, long lock of hair and all.",
+    "know": "The icon under glass is the church's own icon of this feast, from a photograph taken there. Only the faces are painted; the rest is a cover of gilded foil. Since 2023 the Orthodox Church of Ukraine keeps the feast on the first of October. Before, it was the fourteenth."
    },
    {
-    "title": "The icons that got away",
+    "title": "The icons that were moved",
     "at": [
      -0.9,
      -0.5
@@ -2483,11 +2448,11 @@
      "bells",
      "candles"
     ],
-    "text": "The wall of icons before you is the oldest thing in the room. It was carved in the seventeen hundreds, for a village church in the mountains, at the other end of Ukraine. It came here in 2015, in about fifty pieces. In September 2022, seven months after Russia's full invasion, the people of the museum took it apart, and drove it to safety. The church kept its doors open, with bare walls here. That is why the icons still exist. Somebody looked ahead, and packed.",
-    "know": "We show it in place. The paintings are our own drawings, not copies of the real icons."
+    "text": "The wall of icons before you is older than the church. It was carved in the seventeen hundreds, for a village church in the Carpathian mountains, in the far west of Ukraine. It was set up here in December 2015, in about fifty pieces. In September 2022, during the war, the museum took it apart again and moved it to a safer place. From then on the church was used without it. So it was not in the building when the building burned.",
+    "know": "We show it in place, as it stood until 2022. Its pictures and carving come from photographs that visitors took in the church, most of all from one by Rostyslav Haponiuk of July 2020."
    },
    {
-    "title": "Flooded with light",
+    "title": "A tower of light",
     "at": [
      -1.6,
      -0.2
@@ -2501,8 +2466,8 @@
     "elements": [
      "interior"
     ],
-    "text": "Now look up. From outside, the tower looks heavy. From inside, it is a well of light. In 1929 the scholar Stefan Taranushenko measured the old village church that this one was modelled on. He wrote: the inside is flooded with light. In that same year, its wrecking began. The Soviet state had no use for it. But his drawings and photographs were left. From them, people built the church again, in the village, in 2006. So a church can come back, if someone has written down what it was.",
-    "know": "The village church stood in Pustoviitivka, in the Sumy region. It was consecrated again in October 2006."
+    "text": "Now look up. From outside, the tower looks heavy and closed. From inside, it is open to the very top, and lit by a ring of windows. In 1929 the scholar Stefan Taranushenko measured the old village church that this one was modelled on. He wrote that the inside is flooded with light. In the same year, under Soviet rule, people began to take that church down. His drawings and photographs were kept. The village church was built again from them, and consecrated in 2006.",
+    "know": "The village church stands in Pustoviitivka, in the Sumy region."
    },
    {
     "title": "Two old crosses",
@@ -2533,11 +2498,11 @@
      "stone-crosses",
      "church"
     ],
-    "text": "Two crosses of shell limestone. Cossacks set such stones on graves: heavy, plain, with short arms. Look at how rough they are. The stone was the floor of a sea once, and it is full of little shells. We don't know whose crosses these are, or where they came from. Remember their place, north of the church, side by side. You will see them once more.",
+    "text": "Two crosses of shell limestone. Cossacks set such stones on graves: heavy, plain, with short arms. Look at how rough they are. The stone formed on the floor of a sea, and it is full of little shells. We do not know whose crosses these are, or where they came from. Remember their place, north of the church, side by side. They appear again in the next part.",
     "know": "We found no record of where they came from. Their shape matches known Cossack grave crosses."
    },
    {
-    "title": "What the river remembers",
+    "title": "What the river covers",
     "at": [
      14.9,
      32.6
@@ -2570,11 +2535,11 @@
      "dam",
      "river"
     ],
-    "text": "From this tower you can see the dam. It was opened in 1932, and its lake drowned the rapids that had given the Cossacks their name. Further down the river, a second lake was made in the nineteen fifties. It covered the ground of five of their forts. In June 2023 that lower dam was destroyed, under Russian occupation. The lake ran out. And the old land of the Sich lay in the sun again, for the first time in almost seventy years.",
-    "know": "The lower dam is the Kakhovka dam. The height of this tower and its stair are our guess."
+    "text": "From this tower you can see the Dnipro dam. It was opened in 1932, and its lake covers the rapids that gave the Cossacks their name. Further down the river, a second lake was made in the nineteen fifties. It covered the ground of several of their forts. On the sixth of June 2023 that lower dam, at Kakhovka, broke. Within weeks most of the lake had run out, and ground that had been under water for almost seventy years was dry.",
+    "know": "The Kakhovka dam was held by Russian forces when it broke. Ukraine and Russia blame each other. Engineers asked by the New York Times found an explosion inside the dam the most likely cause. The height of this tower and its stair are our guess."
    },
    {
-    "title": "The last days",
+    "title": "December 2026",
     "at": [
      -9.6,
      14.2
@@ -2596,14 +2561,18 @@
      [
       15.6,
       27.1
+     ],
+     [
+      -9.3,
+      14.2
      ]
     ],
     "elements": [
      "church",
      "people"
     ],
-    "text": "In the winter of 2026 the war was close: the front was only some tens of kilometres away. On the thirteenth of December, drones destroyed the ship museum on this island. Three Cossack ships of the seventeen thirties burned. They had been raised from the river bed after more than two hundred and fifty years. Five days later, early on a Friday morning, a drone hit the roof of this church. If you are ready, go on to that day.",
-    "know": "The ships and the museum: reports of 13 December 2026. The next part shows the ruin, without people who were hurt: nobody was."
+    "text": "In December 2026 the front line of the war was about twenty kilometres from the city. On the thirteenth, drones hit the ship museum on this island, and it burned. It held boats from the bed of the river. The oldest were built for the Russian fleet that fought the Ottoman Empire here from 1736 to 1739. Five days later, on the morning of the eighteenth, this church caught fire. The next part shows the place on that day.",
+    "know": "UNESCO lists both the museum and the church among the damaged cultural sites that it has verified. Nobody was hurt at the church."
    }
   ],
   "after": [
@@ -2624,8 +2593,8 @@
      "stone-crosses",
      "embers"
     ],
-    "text": "This is the same place, on the afternoon of the eighteenth of December, 2026. The church is gone. In the morning a Russian drone hit its roof. The wood was dry, and three towers draw like three chimneys. The dome fell in. Thirty-one firefighters came, with eight engines. They had to stop for air raid alarms. By noon the fire was out, and nothing stood but the stone foot. No one was hurt. The two old crosses are still here, side by side, in the water of the fire hoses.",
-    "know": "After the photographs of the police from that day. Where each beam lies is our guess."
+    "text": "This is the same place, on the afternoon of the eighteenth of December, 2026. The fire began in the morning, in the roof. The church was all of pine, and the fire spread through it quickly. The dome fell in. Thirty-one firefighters came, with eight engines, and stopped several times for air raid alarms. By noon the fire was out. Only the stone foot was left, with burned beams on it. No one was hurt. The two stone crosses are still here, side by side, in the water of the fire hoses.",
+    "know": "After photographs taken that day. The numbers are those of the fire service. Where each beam lies is our guess."
    },
    {
     "title": "Why it burned",
@@ -2644,11 +2613,11 @@
      "embers",
      "people"
     ],
-    "text": "Let us write the reason down plainly. At first there was talk of a fault in the wiring. Then the police searched the ruin. They found a piece of a Russian drone, and wrote: its hit on the roof of the old church became the cause of the fire. The head of the region, Mykhailo Semikin, said: the Russians, who talk so much about faith, are destroying our holy places. We found no answer from Russia about this church. It was a museum and a place of prayer.",
-    "know": "Cause: National Police of Ukraine, 18 December 2026. The kind of drone was not named by the police. Whether the church itself was the target has not been said."
+    "text": "This is what is known about the cause. The first reports spoke of a fault in the wiring, and the police opened a case about fire safety. Then investigators searched the ruin. They found a piece of a Russian drone, and recorded that its hit on the roof had set the church on fire. UNESCO has added the church to its list of cultural sites damaged in the war. Not known are the type of drone, and whether the church was its target.",
+    "know": "The finding is that of the police in Zaporizhzhia, 18 December 2026. We found no Russian statement about this church, and no second investigation. If one comes, this text will change."
    },
    {
-    "title": "Not the only one",
+    "title": "One of 591",
     "at": [
      -15.6,
      -5.6
@@ -2668,11 +2637,11 @@
      "ruin",
      "snow"
     ],
-    "text": "Five days before, the ships were lost, on this same island. Maksym Ostapenko, who once led the reserve, said that nothing like them existed anywhere else in the world, and never would again. By the end of November 2026, Ukraine's ministry of culture had counted more than two thousand two hundred damaged or destroyed monuments, and more than two thousand seven hundred damaged theatres, libraries, museums and other houses of culture. This church is one line in that list. We wanted you to know one line well.",
-    "know": "2,234 heritage sites and 2,720 cultural institutions, as counted by the ministry in late November 2026."
+    "text": "The church was a young building, but it was in use, and it was a careful copy of an old way of building. By the twenty-second of December 2026, UNESCO had verified damage to five hundred and ninety-one cultural sites in Ukraine since February 2022. A hundred and seventy-three of them are religious sites. Forty-five are museums. The rest are historic buildings, monuments, libraries, archives and digs. The ship museum on this island is number two hundred and four on the list. This church is number two hundred and five.",
+    "know": "UNESCO counts only what it has checked against several sources. It calls the list preliminary. National counts are higher, because they count more kinds of places."
    },
    {
-    "title": "What was saved",
+    "title": "What is left",
     "at": [
      10.6,
      -9.8
@@ -2688,11 +2657,11 @@
      "stone-crosses",
      "guns"
     ],
-    "text": "Now what is left. The icons are safe, because they were taken away in 2022. The museum says that no object of its collection was lost here. The stone foot is left, and the crosses, and the other houses of the fort. The plans and hundreds of photographs are left. And the feast is left. The Sich was destroyed more than once, and each time, the Cossacks built the church of Pokrova again.",
-    "know": "The reserve reported that no museum objects were lost. One nearby building caught fire as well; we could not find out which."
+    "text": "Now what is left. The stone foot is left, and the two crosses, and the other houses of the fort. The icon wall was not here, because it had been moved in 2022. The reserve reported that no museum objects were lost in the fire. Plans and hundreds of photographs of the church exist, and so does the village church in Pustoviitivka that is built to the same design. A rebuilding has been spoken of. We found no plan or date for it.",
+    "know": "One nearby building caught fire as well; we could not find out which."
    },
    {
-    "title": "What they say now",
+    "title": "A thousand years, briefly",
     "at": [
      7.4,
      18.4
@@ -2717,8 +2686,8 @@
      "ruin",
      "people"
     ],
-    "text": "We end with the words of people who prayed here. The bishop of Zaporizhzhia, Fotiy, wrote: fire can destroy wood, but it is powerless before our prayer, our unity, and our memory. He said that the church will be rebuilt, after the victory. Its priest said the same. A thousand years ago, travellers stopped on this island, after the danger, to give thanks. One day people will do so again. Until then, you have been here. You have seen it. Tell somebody.",
-    "know": "Words of Bishop Fotiy Davydenko, Orthodox Church of Ukraine, December 2026. Our translation from Ukrainian."
+    "text": "Here is the whole story once more. About 950, a book tells of travellers and an oak on this island. From the fifteen hundreds the Cossacks lived along this river. In 1775 their last fort here was torn down. In 1932 the rapids went under water. From 2004 to 2009 a fort and a church were built here, to show how the Cossacks lived. On the eighteenth of December 2026 the church burned. Go back to the other times whenever you like, and look at the same ground again.",
+    "know": "The dates of the war are recent. We will correct this page when more is known."
    }
   ]
  },
@@ -2735,9 +2704,9 @@
    "id": "photos-church",
    "tier": "primary",
    "opened": "yes",
-   "cite": "Photographs of the church and the fort by visitors, Wikimedia Commons, CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/Category:Church_of_the_Intercession_(Khortytsia)",
-   "note": "We measured and looked; we copied no picture."
+   "cite": "Photographs of the church by Rostyslav Haponiuk, Serhii Polovko and Chakramka (CC BY-SA 4.0) and Adam Jones (CC BY-SA 2.0), Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/Category:Church_of_the_Intercession,_Khortytsia",
+   "note": "The icons, the carved screen, the icon on the stand and the red towel are cut out of these photographs, with their colours evened out. That sheet of pictures is under CC BY-SA 4.0 too. The building itself we measured from others in the same category."
   },
   {
    "id": "kyivindependent",
@@ -2757,23 +2726,9 @@
    "id": "risu",
    "tier": "news",
    "opened": "yes",
-   "cite": "Relihiina Pravda, the statement of Bishop Fotiy, 18 December 2026 (Ukrainian)",
+   "cite": "Relihiina Pravda, on the fire and the icon wall, 18 December 2026 (Ukrainian)",
    "url": "https://religionpravda.com.ua/?p=102324",
    "note": "The statement was written before the police named the drone; it still speaks of a short circuit."
-  },
-  {
-   "id": "svoboda",
-   "tier": "news",
-   "opened": "yes",
-   "cite": "Radio Svoboda, \"A painful loss for all of Zaporizhzhia\", 18 December 2026 (Ukrainian)",
-   "url": "https://radiosvoboda.org/a/news-vtrata-dlja-zaporizhzhia-ova-pro-znyshchennja-hramu-pokrovy/33923504.html"
-  },
-  {
-   "id": "unn",
-   "tier": "news",
-   "opened": "yes",
-   "cite": "UNN, on the statement of foreign minister Andrii Sybiha, December 2026",
-   "url": "https://unn.ua/en/news/destruction-of-the-religious-and-historical-heritage-on-khortytsia-island-official-kyiv-calls-on-the-world-to-take-decisive-action"
   },
   {
    "id": "inform",
@@ -2869,6 +2824,86 @@
    "opened": "yes",
    "cite": "UNESCO, Cossack’s songs of Dnipropetrovsk Region, list of 2016",
    "url": "https://ich.unesco.org/en/USL/cossacks-songs-of-dnipropetrovsk-region-01194"
+  },
+  {
+   "id": "unesco-list",
+   "tier": "official",
+   "opened": "yes",
+   "cite": "UNESCO, \"Damaged cultural sites in Ukraine verified by UNESCO\", as of 22 December 2026",
+   "url": "https://www.unesco.org/en/ukraine-war/damaged-cultural-sites",
+   "note": "591 sites. The ship museum is number 204, the church number 205. A preliminary list."
+  },
+  {
+   "id": "france24",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "France 24, on the ship museum and the church of Khortytsia, 22 December 2026",
+   "url": "https://www.newsbreak.com/france24-345686979/5085386744434-they-want-to-destroy-our-memory-russia-bombs-18th-century-ships-in-ukraine",
+   "note": "Read as reprinted by NewsBreak."
+  },
+  {
+   "id": "interfax",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Interfax-Ukraine, the police finding on the cause of the fire, 18 December 2026 (Russian)",
+   "url": "https://ru.interfax.com.ua/news/general/1254741.html",
+   "note": "The case was first opened for a breach of fire safety."
+  },
+  {
+   "id": "irishtimes",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "The Irish Times, on the boats in the museum of Khortytsia, 29 April 2026",
+   "url": "https://www.irishtimes.com/world/europe/2026/04/29/boats-as-fragile-as-oil-paintings-the-fight-to-save-historic-cossack-boats-from-war/",
+   "note": "The boats of 1736 to 1739 were built for the Russian fleet."
+  },
+  {
+   "id": "eou",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Encyclopedia of Ukraine, \"Zaporizhia, The\"",
+   "url": "https://www.encyclopediaofukraine.com/pages%5CZ%5CA%5CZaporizhiaThe.htm",
+   "note": "Origins, kurins, richer and poorer Cossacks, the end in 1775."
+  },
+  {
+   "id": "wiki-cossacks",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, \"Zaporozhian Cossacks\"",
+   "url": "https://en.wikipedia.org/wiki/Zaporozhian_Cossacks",
+   "note": "Raids on Ottoman ports, service to Poland, risings, the days of the councils."
+  },
+  {
+   "id": "manifesto",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Parlamentskaya Gazeta, on the manifesto of Catherine II of August 1775 (Russian)",
+   "url": "https://www.pnp.ru/social/ekaterina-ii-unichtozhila-zaporozhskuyu-sech-iz-za-naglosti-kazakov.html",
+   "note": "The reasons that the empress gave. Read in this article, not in the manifesto itself."
+  },
+  {
+   "id": "wiki-kaln",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, \"Petro Kalnyshevsky\"",
+   "url": "https://en.wikipedia.org/wiki/Petro_Kalnyshevsky",
+   "note": "Prison, pardon, two canonisations, the doubt about his age."
+  },
+  {
+   "id": "wiki-kakhovka",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, \"Destruction of the Kakhovka Dam\"",
+   "url": "https://en.wikipedia.org/wiki/Destruction_of_the_Kakhovka_Dam",
+   "note": "Who held it, what each side says, and what the engineers found."
+  },
+  {
+   "id": "front",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Euromaidan Press, on the front near Zaporizhzhia, 22 December 2026, citing the Institute for the Study of War",
+   "url": "https://euromaidanpress.com/2026/12/22/khersons-playbook-comes-to-zaporizhzhia-glide-bombs-and-drones-hit-a-city-russias-army-is-unlikely-to-threaten-directly/",
+   "note": "About 20 km."
   }
  ],
  "guide": {
@@ -2879,25 +2914,29 @@
    "112": "a hundred and twelve",
    "950": "nine fifty",
    "1734": "seventeen thirty-four",
+   "1736": "seventeen thirty-six",
+   "1739": "seventeen thirty-nine",
    "1773": "seventeen seventy-three",
+   "1774": "seventeen seventy-four",
    "1775": "seventeen seventy-five",
+   "1801": "eighteen oh one",
    "1803": "eighteen oh three",
+   "1828": "eighteen twenty-eight",
    "1929": "nineteen twenty-nine",
    "1932": "nineteen thirty-two",
+   "2004": "two thousand and four",
    "2006": "two thousand and six",
+   "2008": "two thousand and eight",
    "2009": "two thousand and nine",
    "2014": "twenty fourteen",
    "2015": "twenty fifteen",
+   "2020": "twenty twenty",
    "2022": "twenty twenty-two",
    "2023": "twenty twenty-three",
    "2026": "twenty twenty-six",
    "1550s": "fifteen fifties",
    "1700s": "seventeen hundreds",
-   "2,234": "two thousand two hundred and thirty-four",
-   "2,720": "two thousand seven hundred and twenty",
-   "18 December": "the eighteenth of December",
-   "13 December": "the thirteenth of December",
-   "14 October": "the fourteenth of October"
+   "18 December": "the eighteenth of December"
   }
  }
 }

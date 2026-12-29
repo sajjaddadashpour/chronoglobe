@@ -9,14 +9,14 @@
   0.288
  ],
  "sun_colour": [
-  3.9,
-  2.95,
-  1.95
+  3.7,
+  3.15,
+  2.5
  ],
  "zenith": [
-  0.26,
-  0.4,
-  0.68
+  0.27,
+  0.42,
+  0.74
  ],
  "horizon": [
   1.0,
@@ -24,9 +24,9 @@
   0.88
  ],
  "ground": [
-  0.2,
-  0.17,
-  0.11
+  0.3,
+  0.255,
+  0.18
  ],
  "view": {
   "surfaces": true,
@@ -50,10 +50,10 @@
    "r": 90,
    "follow": true
   },
-  "air": 0.9,
+  "air": 0.7,
   "flame": 0.06,
-  "exposure": 0.82,
-  "adapt": 1.12,
+  "exposure": 0.84,
+  "adapt": 1.24,
   "sight": true,
   "steady": false,
   "far": 30000,
@@ -71,7 +71,13 @@
    ],
    "wooded": true,
    "bare": []
-  }
+  },
+  "mood": [
+   0,
+   1.21,
+   1.02,
+   0
+  ]
  },
  "phases": {
   "before": {
@@ -134,10 +140,10 @@
       "r": 90,
       "follow": true
      },
-     "air": 0.9,
+     "air": 0.7,
      "flame": 0.06,
-     "exposure": 0.82,
-     "adapt": 1.12,
+     "exposure": 0.84,
+     "adapt": 1.24,
      "sight": true,
      "steady": false,
      "far": 30000,
@@ -155,7 +161,13 @@
       ],
       "wooded": true,
       "bare": []
-     }
+     },
+     "mood": [
+      0,
+      1.21,
+      1.02,
+      0
+     ]
     }
    }
   },
@@ -231,10 +243,10 @@
       "r": 90,
       "follow": true
      },
-     "air": 0.9,
+     "air": 0.7,
      "flame": 0.6,
      "exposure": 1.05,
-     "adapt": 1.12,
+     "adapt": 1.24,
      "sight": true,
      "steady": false,
      "far": 30000,
@@ -252,18 +264,24 @@
       ],
       "wooded": true,
       "bare": []
-     }
+     },
+     "mood": [
+      0,
+      1.21,
+      1.02,
+      0
+     ]
     }
    }
   }
  },
  "made_from": {
-  "before": "b0addb19ead71f2adecf8c3cd1c6d81eceed4157b64de5afd80bddb68d9b417d",
-  "complete": "68b8c30b3f9fd67037f490dc068627f003a3c77be6268b0773bdc35602ff9195",
-  "after": "877019f6a575b3df32010788391f844d931c0f3548b7e2247e3791eeaa3f153a"
+  "before": "eef2d03ed90d2140cb047d801eb96b32294e6a3b4759ca43f2c6bea713145463",
+  "complete": "5b84df8ce4f50b6a287102590f75315c1b3ffd1e7571f1ffd58a4020bf78c66d",
+  "after": "10c00c4a9dd0a79281148fffda65cb83dd67680c0c07cfa354701b3270f1404d"
  },
  "fine": {
-  "complete": "68b8c30b3f9fd67037f490dc068627f003a3c77be6268b0773bdc35602ff9195",
-  "after": "877019f6a575b3df32010788391f844d931c0f3548b7e2247e3791eeaa3f153a"
+  "complete": "5b84df8ce4f50b6a287102590f75315c1b3ffd1e7571f1ffd58a4020bf78c66d",
+  "after": "10c00c4a9dd0a79281148fffda65cb83dd67680c0c07cfa354701b3270f1404d"
  }
 }

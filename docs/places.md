@@ -439,6 +439,49 @@ The finished stones at midwinter sunset, where the walk opens, and the village a
 - To check: the volume on Durrington Walls that is announced for 2027. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
 
 
+## New in the shared viewer with Khortytsia
+
+All of this is off unless a place asks for it, so older places look as they did.
+
+### A great tree
+
+`tools/places/trees.mjs` grows a tree instead of drawing one. The order matters, and it is the order in which a real tree is made:
+
+1. `grow({ seed, height, spread, trunk, limbs, marks ... })`. The great limbs leave the trunk low, sag under their weight and turn up to the light, and fork again and again. Then small
+   branches grow toward points of free light round the crown and stop where another branch took the place (space colonisation, Runions and others 2007). The points stand in clouds, which gives
+   gaps to see the sky through. A crown of evenly spread leaves looks like a ball.
+2. Thickness comes last: every branch carries as much wood as all that it bears. Do not set it by hand.
+3. `bole(T, { hollow })` melts roots, trunk and heavy limbs into one skin; `boughs(T)` makes the thinner wood. Both carry metres round and along each limb, so the bark follows the limb.
+4. `sprig(k)` is a twig with folded leaves. Put it at every `T.leaves`, with `sprig(k, true)` (flat leaves) as the far copy. `acorns`, `twig` and `litter(T, n, ground)` are for near the feet.
+5. `plant(mesh, geometry, at)` puts a large shape into a mesh.
+6. `wood({ seed, height, spread ... }, { sort, size })` gives a smaller tree of height 1 with a near and a far copy, for woods where one shape stands hundreds of times. Give each shape one leaf
+   colour: a crown is stored once for every material it is used with (0.3 to 0.6 MB each).
+
+Materials: `bark: [width of a plate (m), depth, moss, 0]` for the wood; `leaf: 9` for leaves, with `through: [r, g, b]` for the light that comes through them. The shape of the leaf is in the
+model: `sort` 0 oak, 1 pointed and toothed, 2 round with five lobes, 3 a spray of small leaves for the distance.
+
+What went wrong first: bark drawn as stripes looked like a zebra, then like planks; plates must be long, uneven and split lengthwise. A trunk that is a cone looks like a post: it needs a flare
+of roots, and limbs as thick as small trees. The great oak costs about 3 MB.
+
+### Old boards
+
+`aged: [weathered, vary, grain, foot]` on a material that has `wood`. Rain and sun turn the open side of a board grey in long runs, no two boards have the same tone, and the foot is dark and damp.
+A `foot` of 1 or more is for logs that lie: the runs follow the log and the part above 1 is the damp. `foot: -1` means indoors: no runs, but knots with red sap round them and a grey film along the board. Keep the material's own colour nearly neutral. Our first wood was orange three times
+over: in its colour, in the sun, and in the light it threw back on itself (`WOOD` in `bake.py` now stands for that).
+
+### Reed roofs, worn lime, stains
+
+- `reed: [height of a course, depth, moss, 0]` with uv in metres round and up the roof (`thatch()` in `khortytsia/shapes.mjs`). Courses are nearly flat, about 3 cm; higher steps look like a cake.
+- `chips: [how much, 0, 0, 0]` on lime wash: flakes off the clay, most of it low on the wall.
+- `fray: [reach, half axis x, half axis z, softness]`: a stain on the ground, round the origin, that thins out in specks instead of ending in a line.
+
+### Carving and icons from photographs
+
+`khortytsia/photos.py` and `khortytsia/screen.mjs` turn one frontal photograph into a carved screen. The whole photograph goes on the sheet, colour evened out. The model then cuts it up: every
+board, column, cornice, arch and medallion is a shape of its own, set out by the photograph's own points and drawn with the piece that belongs there. Columns are half round, arches bulge, crests are
+cut along their outline. A relief worked out of the photograph's fine light and dark makes the carving catch the light. Needs a sharp photograph from straight in front, old works (public domain), and a
+licence that allows changes; with CC BY-SA the sheet itself becomes CC BY-SA, so say so in a CREDITS file.
+
 ## Khortytsia: sources and what still needs checking
 
 The Church of the Intercession in the rebuilt Sich on Khortytsia, Zaporizhzhia, on the feast of Pokrova (13 stops); the same ground on the afternoon of
@@ -447,17 +490,20 @@ The Church of the Intercession in the rebuilt Sich on Khortytsia, Zaporizhzhia, 
 - Say it plainly everywhere: the church and the fort were a modern picture of the Cossack past, built from 2004 to 2009. No Sich stood on this exact spot. The church followed
   the Trinity Church of Pustoviitivka (1773). What was lost in 2026 was a young building, and a parish church in use.
 - Cause of the fire: the National Police of Ukraine found a fragment of a Russian drone and named its hit on the roof as the cause. Early reports, and the bishop's statement of the same day,
-  still spoke of a short circuit; the guide says so. The police did not name the type of drone, and we found no Russian statement about the church. If the inquiry adds something, change stop 2 of `after`.
+  still spoke of a short circuit, before the fragment was found; the guide says whose finding the cause is. The police did not name the type of drone, and we found no Russian statement about the church. If the inquiry adds something, change stop 2 of `after`.
 - Plan: Overture Maps, release of 16 December 2026 (OpenStreetMap, ODbL). Heights of the land: Copernicus GLO-30. The church was measured by us from three open photographs, looked at and not copied.
   The published size is 18.7 by 10.8 m; the outline on the map is 20.5 m long, probably with the eaves or the flared foot. We follow the map, which also gives the published 27 m.
 - Two photographs by the National Police of Ukraine (CC BY 4.0, Wikimedia Commons) are shown on cards in the ruin, made smaller, with credit and link: `photos/CREDITS.md`. The test for finds therefore now
-  allows CC BY as well as CC0 and the public domain. No photograph is in the model.
+  allows CC BY as well as CC0 and the public domain.
 - Buildings of our time: article 22 of Ukraine's copyright law (2811-IX) allows free use of works of architecture in public places, with credit, unless the use has independent economic
   significance. Our reading, not legal advice. Check again if the site ever earns money.
-- The icons are our own drawings (`icons.mjs`, `icons.py`) in the manner of folk painting of the 1700s, not copies of the evacuated iconostasis.
+- The icons, the carved screen, the icon on the stand and the red towel are the church's own, cut out of four photographs on Wikimedia Commons (`photos.py`, `screen.mjs`). `relief-colour.webp` and
+  `relief-form.webp` are therefore under CC BY-SA 4.0; `photos/CREDITS.md` names each photograph. The screen dates from the 1700s and its painters are not known. Banners, flags and the notice are
+  our own drawings (`icons.mjs`). After September 2022 prints hung on the walls and a plain curtain in place of the screen; we show the room as it was before that.
 - The prayer (`voice.py`) is an old one, "Beneath thy mercy", in Ukrainian, sung by three computer voices (Piper, CC0) to a melody of ours. The music (`music.py`) is ours, in the scale of the dumy.
 - Guesses: the inside of the long kurin, the height of the river tower and its stair, small things in the yard, where each beam of the ruin lies, all people, faces and clothes, and where the oak stood.
-- Living people: only words they said in public are quoted, with a source, and no figure is a portrait of anybody.
+- The guide states facts and quotes nobody about blame or feelings. Where one side alone established something, it says once who found it and how. No figure is a portrait of anybody.
+- Which house had which tools, pots, fences, carts and flowers is our picture (`homes.mjs`), after yards in open-air museums.
 - To check: who the two stone crosses belonged to; which neighbouring building caught fire. No Ukrainian speaker, historian or member of the parish has read or heard this place yet, nobody has listened to
   the whole guide, and no real phone was used.
 

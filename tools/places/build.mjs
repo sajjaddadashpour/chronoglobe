@@ -14,6 +14,7 @@ const root = new URL('../../', import.meta.url), out = new URL(`public/places/${
 const inputs = [`public/places/${slug}/place.json`, 'tools/places/lib.mjs', 'tools/places/spread.mjs', `tools/places/${slug}/model.mjs`, `tools/places/${slug}/garden.mjs`, `tools/places/${slug}/terrain.json`, `public/places/${slug}/reliefs.json`].filter(f => existsSync(new URL(f, root)));
 const code = readFileSync(new URL(`tools/places/${slug}/model.mjs`, root), 'utf8'); if (code.includes("'../nature.mjs'")) inputs.push('tools/places/nature.mjs'); if (code.includes("'../plants.mjs'")) inputs.push('tools/places/plants.mjs'); // shared shapes
 for (const f of readdirSync(new URL(`tools/places/${slug}/`, root)).sort()) { const p = `tools/places/${slug}/${f}`; if (/\.(mjs|json)$/.test(f) && f !== 'site.json' && !inputs.includes(p)) inputs.push(p); }
+if (inputs.some(f => f.endsWith('.mjs') && readFileSync(new URL(f, root), 'utf8').includes("'../trees.mjs'"))) inputs.push('tools/places/trees.mjs'); // great trees
 const place = JSON.parse(readFileSync(new URL(inputs[0], root)));
 const { build, materials, fine } = await import(`./${slug}/model.mjs`);
 const sha = f => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex');

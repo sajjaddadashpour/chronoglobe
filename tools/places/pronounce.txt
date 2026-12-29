@@ -11,6 +11,7 @@ apadana ˌ æ p ə d ˈ ɑ n ə
 arabians ə ɹ ˈ A b j ə n z
 arachosians ˌ æ ɹ ə k ˈ O ʒ ə n z
 archaeologists ˌ ɑ ɹ k i ˈ ɑ l ə ʤ ᵻ s t s
+archives ˈ ɑ ɹ k I v z
 aretas ˈ æ ɹ ə t ə s
 arians ˈ ɛ ɹ i ə n z
 armies ˈ ɑ ɹ m i z
@@ -46,14 +47,17 @@ butternuts b ˈ ʌ ɾ ə ɹ n ˌ ʌ t s
 cappadocians k ˌ æ p ə d ˈ O ʃ ə n z
 caravans k ˈ æ ɹ ə v ˌ æ n z
 carians k ˈ ɛ ɹ i ə n z
+carpathian k ɑ ɹ p ˈ A θ i ə n
 carpets k ˈ ɑ ɹ p ə t s
 carries k ˈ ɛ ɹ i z
 catherine k ˈ æ θ ɹ ɪ n
 cemeteries s ˈ ɛ m ə t ˌ ɛ ɹ i z
 centimetres s ˈ ɛ n t ə m ˌ i ɾ ə ɹ z
 centuries s ˈ ɛ n ʧ ə ɹ i z
+ceremonies s ˈ ɛ ɹ ə m ˌ O n i z
 chariots ʧ ˈ ɛ ɹ i ə t s
 chitragupta ʧ ˌ ɪ t ɹ ə ɡ ˈ ʊ p t ə
+church's ʧ ˈ ɜ ɹ ʧ ᵻ z
 cilicians s ə l ˈ ɪ ʃ ə n z
 cities s ˈ ɪ ɾ i z
 city's s ˈ ɪ T i z
@@ -95,6 +99,7 @@ eaton ˈ i t ə n
 eaton's ˈ i t ə n z
 egyptians ə ʤ ˈ ɪ p ʃ ə n z
 eirik ˈ A ɹ ɪ k
+emperor's ˈ ɛ m p ə ɹ ə ɹ z
 engineers ˌ ɛ n ʤ ə n ˈ ɪ ɹ z
 engines ˈ ɛ n ʤ ə n z
 enslaved ᵻ n s l ˈ A v d
@@ -110,6 +115,7 @@ farewells f ˌ ɛ ɹ w ˈ ɛ l z
 father's f ˈ ɑ ð ə ɹ z
 fifties f ˈ ɪ f t i z
 firefighters f ˈ I ə ɹ f ˌ I ɾ ə ɹ z
+foil f ˈ Y l
 forests f ˈ ɔ ɹ ə s t s
 fotiy f ˈ O t i
 fountains f ˈ W n t ə n z
@@ -117,11 +123,13 @@ friedrich f ɹ ˈ i d ɹ ɪ k
 funerals f j ˈ u n ə ɹ ə l z
 galleries ɡ ˈ æ l ə ɹ i z
 gandarians ɡ æ n d ˈ ɛ ɹ i ə n z
+gilded ɡ ˈ ɪ l d ᵻ d
 glaize ɡ l ˈ ɛ z
 goldsmiths ɡ ˈ O l d s m ɪ θ s
 governors ɡ ˈ ʌ v ᵊ n ə ɹ z
 grasslands ɡ ɹ ˈ æ s l ˌ æ n d z
 gudrid ɡ ˈ u d ɹ ɪ d
+haponiuk h ˌ ɑ p ə n j ˈ u k
 heavens h ˈ ɛ v ə n z
 helge h ˈ ɛ l ɡ ə
 hiram h ˈ I ɹ ə m
@@ -133,6 +141,7 @@ ingstad ˈ ɪ ŋ s t ɑ d
 initiations ɪ n ˌ ɪ ʃ i ˈ A ʃ ə n z
 institutions ˌ ɪ n s t ə t ˈ u ʃ ə n z
 intihuatana ˌ ɪ n t i w ə t ˈ ɑ n ə
+investigators ɪ n v ˈ ɛ s t ə ɡ ˌ A T ə ɹ z
 ionians I ˈ O n i ə n z
 irdabama ˌ ɪ ɹ d ə b ˈ ɑ m ə
 jewels ʤ ˈ u ᵊ l z
@@ -170,6 +179,7 @@ man's m ˈ æ n z
 masons m ˈ A s ᵊ n z
 mau m ˈ W
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
+memories m ˈ ɛ m ə ɹ i z
 mended m ˈ ɛ n d ᵻ d
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
 minutes m ˈ ɪ n ə t s
@@ -212,6 +222,7 @@ pardoned p ˈ ɑ ɹ d ᵊ n d
 parthians p ˈ ɑ ɹ θ i ə n z
 pasargadae p ə s ˈ ɑ ɹ ɡ ə d ˌ i
 pasiphae p ə s ˈ ɪ f ə i
+peasants p ˈ ɛ z ᵊ n t s
 pedro p ˈ A d ɹ O
 pentheus p ˈ ɛ n θ i ə s
 persians p ˈ ɜ ɹ ʒ ᵊ n z
@@ -247,6 +258,7 @@ reports ɹ ə p ˈ ɔ ɹ t s
 researchers ɹ ˈ i s ˌ ɜ ɹ ʧ ə ɹ z
 restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 rivera ɹ ɪ v ˈ ɛ ɹ ə
+rostyslav ɹ ˌ ɔ s t ɪ s l ˈ ɑ v
 ruins ɹ ˈ u ˌ ɪ n z
 rus ɹ ˈ u s
 russia's ɹ ˈ ʌ ʃ ə z
@@ -268,6 +280,7 @@ snorri s n ˈ ɔ ɹ i
 sockets s ˈ ɑ k ᵻ t s
 sogdians s ˈ ɑ ɡ d i ə n z
 sokalsky s ɔ k ˈ ɑ l s k i
+solovetsky s ˌ ɔ l ə v ˈ ɛ t s k i
 solstices s ˈ O l s t ə s ᵻ z
 specialists s p ˈ ɛ ʃ ᵊ l ɪ s t s
 stallions s t ˈ æ l j ə n z
@@ -281,6 +294,7 @@ syllaeus s ᵻ l ˈ A ə s
 tamukkan t ˈ ɑ m ʊ k ˌ ɑ n
 taranushenko t ˌ ɑ ɹ ɑ n u ʃ ˈ ɛ ŋ k O
 taube t ˈ W b
+tekeli t ˈ ɛ k ɛ l i
 terraces t ˈ ɛ ɹ ə s ᵻ z
 tetitla t ɛ t ˈ i t l ə
 thaiis θ ˈ A ə s
@@ -292,6 +306,7 @@ towards t ˈ ɔ ɹ d z
 travellers t ɹ ˈ æ v ᵊ l ə ɹ z
 trilithon t ɹ ˈ I l ᵻ θ ˌ ɑ n
 tripods t ɹ ˈ I p ˌ ɑ d z
+tsars z ˈ ɑ ɹ z
 ubaydu u b ˈ I d u
 ukraine's j u k ɹ ˈ A n z
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
@@ -300,6 +315,7 @@ uprights ˈ ʌ p ɹ ˌ I t s
 uzza ˈ u z ə
 valleys v ˈ æ l i z
 verano v ə ɹ ˈ ɑ n O
+verified v ˈ ɛ ɹ ə f ˌ I d
 vettii v ˈ ɛ t i ˌ I
 viktor v ˈ ɪ k t ə ɹ
 villagra v i j ˈ ɑ ɡ ɹ ə
