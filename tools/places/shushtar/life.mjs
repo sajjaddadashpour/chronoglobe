@@ -2,11 +2,12 @@
 import { random } from '../lib.mjs';
 import { BAY, DECK, DONE, HIGH, on, S0, way } from './bridge.mjs';
 import { CREST, DAM, LANES, SMALL } from './city.mjs';
-import { footing, MILLS } from './gorge.mjs';
+import { footing, MILLS, WAY } from './gorge.mjs';
 import { DARIUN, toLine } from './land.mjs';
 
+const hash = (a, b) => { const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); }; // no two people equally tall, or turned quite the same way
 const kit = (S, at) => { const off = process.env.NOPEOPLE, r = v => +v.toFixed(2);
-  const who = (name, x, y, tx, ty, z = at(x, y)) => { if (off) return; S.statue('people', 'person', name, { x, y, z: z + .04, rot: Math.atan2(ty - y, tx - x) }, 22); S.post(x, y, .24, z - .3, z + 1.7); };
+  const who = (name, x, y, tx, ty, z = at(x, y)) => { if (off) return; S.statue('people', 'person', name, { x, y, z: z + .04, rot: Math.atan2(ty - y, tx - x) + .5 * (hash(x, y) - .5), s: .94 + .11 * hash(y, x) }, 22); S.post(x, y, .24, z - .3, z + 1.7); };
   const beast = (name, x, y, rot, s = 1, z = at(x, y)) => { S.statue('animals', 'hide', name, { x, y, z: z + .02, rot, s }, 26); if (name !== 'duck' && name !== 'dove') S.post(x, y, { ox: .62, horse: .6 }[name] || .32, z - .3, z + 1.3); };
   const route = (path, speed, list, z = at) => { if (off) return; const P = []; for (let i = 1; i < path.length; i++) { const l = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]), n = Math.max(1, Math.round(l / 4)); for (let j = 0; j < n; j++) { const x = path[i - 1][0] + (path[i][0] - path[i - 1][0]) * j / n, y = path[i - 1][1] + (path[i][1] - path[i - 1][1]) * j / n; P.push([r(x), r(y), r(z(x, y) + .04)]); } } const [x, y] = path.at(-1); P.push([r(x), r(y), r(z(x, y) + .04)]); S.troupes.push({ path: P, speed, who: list }); };
   const doves = (x, y, n, k, rnd, z) => { for (let i = 0; i < n; i++) { const a = rnd() * 6.283, d = k * Math.sqrt(rnd()), X = x + Math.cos(a) * d, Y = y + Math.sin(a) * d; beast('dove', X, Y, rnd() * 6.28, 1, z ?? at(X, Y)); } };
@@ -45,7 +46,9 @@ export function townsfolk(S, L) {
 }
 
 export function millers(S, L) {
-  const at = (x, y) => footing(x, y, L.at(x, y)), { who, beast, doves } = kit(S, at), rnd = random(1882);
+  const at = (x, y) => footing(x, y, L.at(x, y)), { who, beast, doves, route } = kit(S, at), rnd = random(1882);
+  // flour goes up to the town and grain comes down: along the way in the rock, over the dam's street, and between the mills
+  route([...WAY].reverse().map(([x, y]) => [x + .5, y]).concat([[-14, -52.5], [10, -53], [34, -53]]), .72, [['miller', 0, .3], ['miller', 2.6, -.4], ['miller', 21, .2], ['miller', 48, -.5], ['miller', 51, .4], ['miller', 83, 0]]); route([[34, -51], [8, -51.2], [-16, -51], [-30, -53], [-40, -63], [-51, -73], [-64, -86], [-70.5, -98]], .8, [['miller', 0, .4], ['miller', 14, -.4], ['miller', 37, .2], ['miller', 40, -.5], ['miller', 72, .3]]);
   MILLS.forEach(([x, y, , r, w, d], k) => { const c = Math.cos(r), s = Math.sin(r), P = (u, v) => [x + u * c - v * s, y + u * s + v * c], z = at(...P(0, -d / 2 - 1.2)); if (k % 3 === 0) who('miller', ...P(1.5, -d / 2 - 1.1), ...P(1.2, -d / 2 - 6), z); if (k % 5 === 2) who('miller', ...P(-1.5, -d / 2 - 1.3), ...P(3, -d / 2 - 1.6), z); if (k % 4 === 1) { const q = P(-1.7, -d / 2 - 1.0); beast('dove', ...q, 1, 1, z); beast('dove', q[0] + .4, q[1] + .3, 3, 1, z); } if (k === 1 || k === 10) who('miller', ...P(k % 2 ? -.2 : -.3, k === 10 ? 1.9 : .1), ...P(k % 2 ? 1 : -.9, .7), at(x, y) + .06); });
   doves(4.0, -84.5, 9, 2.2, rnd); for (let i = 0; i < 9; i++) beast('duck', -8 + 16 * rnd(), -176 + 40 * rnd(), rnd() * 6.28, 1, .0); S.flocks.push([0, -120, 26, 34, 26], [10, -60, 30, 40, 14]);
 }

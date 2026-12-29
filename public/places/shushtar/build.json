@@ -4,17 +4,19 @@
   "public/places/shushtar/place.json": "bbff84c8a2438227ae4b3f10589a2bfb78ffb522def6e3b3ce7d8da25e45d88f",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/shushtar/model.mjs": "fcf45e0a6dbc6d1b6463ee2f24ded1be130e008bbd393ade139ed03f54a87e03",
+  "tools/places/shushtar/model.mjs": "11d6cacec75c0dfe297244130c396b368f73c7aef44e89420be97580eff929f0",
   "public/places/shushtar/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/shushtar/bridge.mjs": "3cb949dc97553654e702e005b5c664e2baebc1e61b7a2bd3ddfc1da719962ca5",
-  "tools/places/shushtar/city.mjs": "6a1eac997632009d5766eac29f1a21df4b304181c965cab60d72922309ec27d1",
-  "tools/places/shushtar/gorge.mjs": "d0416af87a82f41eec22d862a58a282200a82903ce37e829c7b13d7a407df73b",
+  "tools/places/shushtar/bridge.mjs": "6a23e137f0963d0416c53ffef487d97f1c3fce2daa762b162a59afb58206c4f9",
+  "tools/places/shushtar/city.mjs": "25edb6527ad15036ad15becdf4434c44ab8401973f06635e619be6e695a0cb80",
+  "tools/places/shushtar/gorge.mjs": "1df0aadbfd87e7e63fc3346b743ff869c20d4914e5aef1b8297c077c1a26de74",
   "tools/places/shushtar/land.json": "558a33c3f6cbd266fed3d0e7825e6545e57f9291fb93816f4d80fba69f8208db",
   "tools/places/shushtar/land.mjs": "46b483bdeee17c7a1ec7f4be2d63354afaf90a556cf5446a1a1baa9b5fc9a66c",
-  "tools/places/shushtar/life.mjs": "d69b2fc93a45051223055662f10037d46a0c966b8e40df3b772e7833ac40453a",
-  "tools/places/shushtar/shapes.mjs": "d7ac23b613d3893301a724c4a1393c16be446c968b4eec21366b3653ce6474c0"
+  "tools/places/shushtar/ledge.mjs": "95171137ebbd3701ea113c092a6b1877e960f30743d75de764f811d236f17f84",
+  "tools/places/shushtar/life.mjs": "62906c461597ee96919214b9d02c92473c345cd3a92bc44fa451dde64416a681",
+  "tools/places/shushtar/pieces.json": "b40dd0cbfdd46b5b3f870168fc6fffc525c9d596b5f40599784a0488e4130675",
+  "tools/places/shushtar/shapes.mjs": "2b6ff8bb97a96eeeed009e819191d4591d9bba6c93023366ae6dee539f2b8ea0"
  },
  "phases": {
   "bridge": {
@@ -33,12 +35,12 @@
     "weir",
     "works"
    ],
-   "triangles": 2099018,
-   "bytes": 2936700,
-   "shape": "e3487abbcf2e46997863612190389357bec456b8d6faa983d76a4361bb9d6fbb",
+   "triangles": 2255866,
+   "bytes": 2646484,
+   "shape": "7bf3e94da54fcc58343fe01e96eb7ce98ef64bb6980e8f43ff8a28fab17f3ce5",
    "files": {
-    "model-bridge.glb": "35284d291fafbd4eff1da816ccac3c3e0456345a9197e8da078c2c1ad050dfcf",
-    "walk-bridge.json": "e8e86767f4d16c00864d27da90f817457e25d6f17ce8ad014e074014fbf4e4a5",
+    "model-bridge.glb": "c22b8990f7b36b8ab220b76c4fafba4279d11d3a86f07feb0df3fc1ea0efe2fb",
+    "walk-bridge.json": "fbe749f7a1096129accc6c31bba5122af87ef1eadde8d497119cd46df0898069",
     "nature-bridge.bin.gz": "1583e2ad0792b199c0237c3aebb6c0c6b08cde1f08165cc59641e194a1e54414"
    }
   },
@@ -57,13 +59,13 @@
     "splitter",
     "town"
    ],
-   "triangles": 1639418,
-   "bytes": 5545448,
-   "shape": "a9950b0a1e8a28c5ad4f8912e795019844ebfd2426367335916c6205c1900e14",
+   "triangles": 3622784,
+   "bytes": 4262924,
+   "shape": "ac23cdd6a8b366ef503a2f83a6d41770aa09ea0ba3c1725189317e11f7c8f020",
    "files": {
-    "model-city.glb": "706ce84c8ceaa39635e90d39f56a6364c81808b47717b1ea6404e10d6f0f2426",
-    "walk-city.json": "2080e867d605ec8d3ec509d129c868834d8de0464104f1d717bf75ec12e1d4e6",
-    "nature-city.bin.gz": "fb6e62316aab85304b425f45f97f707bce498ee4232f351cc82ae2aec22a99e7"
+    "model-city.glb": "ac12bea910ac2c44e055d80bcf8a767f0b6df1adc66cc5b2b627692e3619aa1f",
+    "walk-city.json": "f0cddb35dbee831f254df1ef05db32a9bb050bb6816aacf21ad817b8d155e029",
+    "nature-city.bin.gz": "75606cc601af235311990be9fe1df67b06119f2148b203f98453d5e3820c5233"
    }
   },
   "mills": {
@@ -87,12 +89,12 @@
     "tunnels",
     "way"
    ],
-   "triangles": 1912420,
-   "bytes": 5801392,
-   "shape": "8a4ac275039cb542b8e642d8109d35fddf32bfb7e702d5b2442012bafa70dbaa",
+   "triangles": 4167096,
+   "bytes": 5480784,
+   "shape": "2c1537a640fcefc1a904fad2622161fa7f58000d41241a9413ebf1eebdd5fcf7",
    "files": {
-    "model-mills.glb": "e892753949b9a662ccb870a86aaa71434987fe9f804f4e4271509345e183f21d",
-    "walk-mills.json": "64d4515aed82b2c633f82c47a467dbe88e6421fb27b1aef2e376dd5e046cc601",
+    "model-mills.glb": "ebe352ab5c095286420161d9375a7991ab1e0b777cd41edd3094f689ad740100",
+    "walk-mills.json": "34c2763c86188622055d2efec23323b8d5819a4af8d33c4ca196bfda2be1c79e",
     "nature-mills.bin.gz": "ff38a530e9a742be911ae4a1d1d015327ed0340a6836ccdb70a63b5299eca747"
    }
   }

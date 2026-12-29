@@ -29,6 +29,7 @@
   0.17
  ],
  "view": {
+  "flame": 0.35,
   "surfaces": true,
   "steady": true,
   "nature": {
@@ -60,6 +61,7 @@
     0
    ],
    "sea": 0.0,
+   "reach": 420,
    "waves": [
     2.6,
     0.1,
@@ -138,6 +140,79 @@
      0.09
     ]
    ]
+  },
+  "weather": {
+   "mudbrick": {
+    "foot": 1,
+    "rain": 0.9,
+    "over": [
+     "plaster",
+     0.53,
+     1,
+     [
+      0.97,
+      0.93,
+      0.86
+     ]
+    ]
+   },
+   "plasterwall": {
+    "foot": 0.9,
+    "rain": 0.9,
+    "over": [
+     "mudbrick",
+     0.62,
+     1,
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   "brickhouse": {
+    "foot": 0.8,
+    "rain": 0.8,
+    "over": [
+     "plaster",
+     0.6,
+     -1,
+     [
+      0.95,
+      0.92,
+      0.86
+     ]
+    ]
+   },
+   "paving": {
+    "floor": true,
+    "over": [
+     "earth",
+     0.52,
+     1,
+     [
+      0.92,
+      0.88,
+      0.82
+     ]
+    ]
+   },
+   "rubble": {
+    "foot": 0.9,
+    "rain": 0.8
+   },
+   "ashlar": {
+    "foot": 0.9,
+    "rain": 1
+   },
+   "brick": {
+    "foot": 0.5,
+    "rain": 0.5
+   },
+   "plaster": {
+    "foot": 0,
+    "rain": 0
+   }
   }
  },
  "phases": {
@@ -180,6 +255,7 @@
      0.17
     ],
     "view": {
+     "flame": 1.2,
      "surfaces": true,
      "steady": true,
      "nature": {
@@ -284,7 +360,79 @@
        ]
       ]
      },
-     "flame": 1.2
+     "weather": {
+      "mudbrick": {
+       "foot": 1,
+       "rain": 0.9,
+       "over": [
+        "plaster",
+        0.53,
+        1,
+        [
+         0.97,
+         0.93,
+         0.86
+        ]
+       ]
+      },
+      "plasterwall": {
+       "foot": 0.9,
+       "rain": 0.9,
+       "over": [
+        "mudbrick",
+        0.62,
+        1,
+        [
+         1,
+         1,
+         1
+        ]
+       ]
+      },
+      "brickhouse": {
+       "foot": 0.8,
+       "rain": 0.8,
+       "over": [
+        "plaster",
+        0.6,
+        -1,
+        [
+         0.95,
+         0.92,
+         0.86
+        ]
+       ]
+      },
+      "paving": {
+       "floor": true,
+       "over": [
+        "earth",
+        0.52,
+        1,
+        [
+         0.92,
+         0.88,
+         0.82
+        ]
+       ]
+      },
+      "rubble": {
+       "foot": 0.9,
+       "rain": 0.8
+      },
+      "ashlar": {
+       "foot": 0.9,
+       "rain": 1
+      },
+      "brick": {
+       "foot": 0.5,
+       "rain": 0.5
+      },
+      "plaster": {
+       "foot": 0,
+       "rain": 0
+      }
+     }
     }
    }
   },
@@ -327,6 +475,7 @@
      0.17
     ],
     "view": {
+     "flame": 1.2,
      "surfaces": true,
      "steady": true,
      "nature": {
@@ -431,7 +580,79 @@
        ]
       ]
      },
-     "flame": 1.2
+     "weather": {
+      "mudbrick": {
+       "foot": 1,
+       "rain": 0.9,
+       "over": [
+        "plaster",
+        0.53,
+        1,
+        [
+         0.97,
+         0.93,
+         0.86
+        ]
+       ]
+      },
+      "plasterwall": {
+       "foot": 0.9,
+       "rain": 0.9,
+       "over": [
+        "mudbrick",
+        0.62,
+        1,
+        [
+         1,
+         1,
+         1
+        ]
+       ]
+      },
+      "brickhouse": {
+       "foot": 0.8,
+       "rain": 0.8,
+       "over": [
+        "plaster",
+        0.6,
+        -1,
+        [
+         0.95,
+         0.92,
+         0.86
+        ]
+       ]
+      },
+      "paving": {
+       "floor": true,
+       "over": [
+        "earth",
+        0.52,
+        1,
+        [
+         0.92,
+         0.88,
+         0.82
+        ]
+       ]
+      },
+      "rubble": {
+       "foot": 0.9,
+       "rain": 0.8
+      },
+      "ashlar": {
+       "foot": 0.9,
+       "rain": 1
+      },
+      "brick": {
+       "foot": 0.5,
+       "rain": 0.5
+      },
+      "plaster": {
+       "foot": 0,
+       "rain": 0
+      }
+     }
     }
    }
   },
@@ -449,8 +670,8 @@
   }
  },
  "made_from": {
-  "bridge": "e3487abbcf2e46997863612190389357bec456b8d6faa983d76a4361bb9d6fbb",
-  "city": "a9950b0a1e8a28c5ad4f8912e795019844ebfd2426367335916c6205c1900e14",
-  "mills": "8a4ac275039cb542b8e642d8109d35fddf32bfb7e702d5b2442012bafa70dbaa"
+  "bridge": "7bf3e94da54fcc58343fe01e96eb7ce98ef64bb6980e8f43ff8a28fab17f3ce5",
+  "city": "fba50f4adf4d0ee6f3f65fdea869160025543acbd4bc5c510b225cd4a6114dec",
+  "mills": "2c1537a640fcefc1a904fad2622161fa7f58000d41241a9413ebf1eebdd5fcf7"
  }
 }

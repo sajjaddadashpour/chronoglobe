@@ -3,6 +3,7 @@
 // and half a metre high, tied with iron clamps set in lead. The line is ours, drawn along the weir on the map and through the river's old flood bed.
 import { Geo, random } from '../lib.mjs';
 import { clamp, curve, DOWN, ease, KARUN, mix, noise, stream, toLine } from './land.mjs';
+import { basket, firewood, jar, mat, sack, tent } from '../plain.mjs';
 import { arch, rough, wallWith } from './shapes.mjs';
 import { fire } from '../stonehenge/village.mjs';
 
@@ -66,8 +67,10 @@ function works(S, L, at) {
 }
 // The camp of the prisoners on the flood bank: tents of goat-hair cloth, in rows.
 export function camp(S, L) {
-  const tent = () => { const g = new Geo(), w = 1.9, l = 2.6, h = 2.0; for (const s of [-1, 1]) g.sheet(6, 8, (u, v) => { const y = (u * 2 - 1) * l * (s > 0 ? 1 : -1), t = 1 - v, sag = .16 * Math.sin(Math.PI * v) * (1 + .5 * Math.cos(u * 9)); return [s * w * t - s * sag * .6, y, h * v - sag * .4 - .02 - .10 * Math.sin(Math.PI * u) * v]; }); g.sheet(5, 5, (u, v) => [(u * 2 - 1) * w * (1 - v) * .98, l * .98, (h - .08) * v]); g.sheet(5, 5, (u, v) => [(1 - u * 2) * w * (1 - v) * .98, l * .96, (h - .08) * v]); return g; }, poles = () => new Geo().bar([[0, -2.62, -.3], [0, -2.62, 2.2]], .05, 6).bar([[0, 2.55, -.3], [0, 2.55, 2.15]], .05, 6).bar([[0, -2.7, 1.98], [0, 2.6, 1.98]], .04, 6);
-  const rnd = random(260); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) { const [x, y] = on(300 + i * 9.5 + rnd(), 46 + j * 11 + rnd()), z = L.at(x, y), rot = way(300) + Math.PI / 2 * (j % 2 ? 1 : 3) + .12 * (rnd() - .5); S.put('camp', i % 3 ? 'tent' : 'tentdark', 'tent', tent, { x, y, z, rot }, null); S.put('camp', 'timber', 'poles', poles, { x, y, z, rot }, null); S.post(x, y, 2.1, z - 1, z + 2); }
+  // six tents, no two cut alike; what belongs to a household lies before the door
+  const kinds = [{ l: 5.2, w: 3.9, h: 2.05 }, { l: 4.4, w: 3.6, h: 1.95, open: .35 }, { l: 6.2, w: 4.2, h: 2.2, open: .95 }, { l: 4.8, w: 3.8, h: 2.1, open: .6, eave: .6 }, { l: 5.6, w: 4.0, h: 2.0, open: .1 }, { l: 5.0, w: 4.1, h: 2.15, open: .85, eave: .82 }], made = [];
+  const rnd = random(260); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) { const [x, y] = on(300 + i * 9.5 + 2.2 * rnd(), 46 + j * 11 + 1.8 * rnd()), z = L.at(x, y), rot = way(300) + Math.PI / 2 * (j % 2 ? 1 : 3) + .5 * (rnd() - .5), k = (i * 5 + j * 3) % 6, T = made[k] ||= tent({ ...kinds[k], seed: k + 2 }), o = { x, y, z, rot, s: .92 + .14 * rnd() }; S.put('camp', ['tent', 'tentdark', 'tentpale'][(i + j * 2) % 3], 'tent' + k, () => T.cloth, o, null); S.put('camp', 'timber', 'tentpoles' + k, () => T.wood, o, null); S.put('camp', 'rope', 'tentropes' + k, () => T.rope, o, null); S.post(x, y, 2.1, z - 1, z + 2);
+    const c = Math.cos(rot), q = Math.sin(rot), P = (u, v) => { const X = x + u * c - v * q, Y = y + u * q + v * c; return { x: X, y: Y, z: L.at(X, Y) + .01, rot: rot + rnd() * 6 }; }; for (let n = 0; n < 4; n++) { const u = (n % 2 ? 1 : -1) * (.9 + 1.1 * rnd()), v = -3.2 - 1.1 * rnd(), w = Math.floor(rnd() * 6); w === 0 ? S.put('camp', 'timber', 'firewood', () => firewood(9, .8, 3), P(u, v), null) : w === 1 ? S.put('camp', 'clay', 'jar', () => jar(.62, .23, 2), P(u, v), null) : w === 2 ? S.put('camp', 'mat', 'basket', () => basket(.27, .27, 3), P(u, v), null) : w === 3 ? S.put('camp', 'sack', 'sack', () => sack(.7, .27, 4), P(u, v), null) : w === 4 ? S.put('camp', 'clay', 'pot', () => jar(.32, .17, 9), P(u, v), null) : S.put('camp', 'mat', 'mat', () => mat(1.7, 1.1, 5), P(u * .6, v), null); } }
   for (const i of [0, 1]) { const [x, y] = on(312 + i * 24, 62), z = L.at(x, y); fire(S, 'camp', L, x, y, .9);  S.post(x, y, .6, z - 1, z + .6); }
 }
 export function carry(S) { return (x, y, z) => { const { s, o } = along(x, y); if (s > 1 && s < S0 + (DONE + 1) * BAY && Math.abs(o) < 4.7) return DECK + .09; { const m = S0 + (DONE + 1) * BAY - 6.4; if (Math.abs(s - m) < 4.6 && o > -13 && o < -4) return DECK + .05; } if (S.ramp_) { for (let i = 0; i <= 60; i++) { const p = S.ramp_(i / 60); if (Math.hypot(p[0] - x, p[1] - y) < 2.1) return Math.max(z, p[2]); } } return z; }; }

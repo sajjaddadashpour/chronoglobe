@@ -12,7 +12,7 @@
   "slim": 0.05,
   "low": -2.5,
   "high": 28,
-  "lamp": [1.5, 2.2, 3.4],
+  "pale": 0.65, "lamp": [1.9, 2.9, 4.9],
   "sun": [
    -0.6,
    -0.6,
@@ -40,7 +40,7 @@
   ],
   "fine": 256
  },
- "view": {
+ "view": { "flame": 0.35,
   "surfaces": true,
   "steady": true,
   "nature": {
@@ -72,7 +72,7 @@
     0
    ],
    "sea": 0.0,
-   "waves": [
+   "reach": 420, "waves": [
     2.6,
     0.1,
     0,
@@ -150,6 +150,67 @@
      0.09
     ]
    ]
+  },
+  "weather": {
+   "mudbrick": {
+    "foot": 1,
+    "rain": 0.9,
+    "over": [
+     "plaster",
+     0.53,
+     1,
+     [
+      0.97,
+      0.93,
+      0.86
+     ]
+    ]
+   },
+   "plasterwall": {
+    "foot": 0.9,
+    "rain": 0.9,
+    "over": [
+     "mudbrick",
+     0.62,
+     1,
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   "brickhouse": {
+    "foot": 0.8,
+    "rain": 0.8,
+    "over": [
+     "plaster",
+     0.6,
+     -1,
+     [
+      0.95,
+      0.92,
+      0.86
+     ]
+    ]
+   },
+   "paving": { "floor": true, "over": ["earth", 0.52, 1, [0.92, 0.88, 0.82]] },
+   "rubble": {
+    "foot": 0.9,
+    "rain": 0.8
+   },
+   "ashlar": {
+    "foot": 0.9,
+    "rain": 1
+   },
+   "brick": {
+    "foot": 0.5,
+    "rain": 0.5
+   },
+   "plaster": {
+    "foot": 0,
+    "rain": 0
+   }
   }
  },
  "hours": {
