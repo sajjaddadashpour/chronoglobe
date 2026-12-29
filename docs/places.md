@@ -32,6 +32,8 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/sound.mjs` | wind, leaves, birds, the animals of the place, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
 | `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
 | `public/places/edges.mjs` | soft edges for walls that are stored as plain boxes, worked out while a place opens |
+| `public/places/nature.mjs`, `tools/places/nature.mjs` | living nature: grass, mud, shingle, water and solid wood (see below) |
+| `public/places/<slug>/nature-<phase>.bin.gz` | how bare, wet, grown and stony the ground is. Optional. Built |
 | `public/places/marks.mjs` | the glowing line on the ground round buildings that stood right there |
 | `public/places/<slug>/small/`, `surfaces/small/` | the same pictures at half size, for phones. Made by `tools/places/phones.py` |
 | `tools/places/pack.mjs` | packs a model for download, and unpacks it again |
@@ -135,7 +137,12 @@ stays exactly as it was.
 4. For wood, add `wood: [pith, grey, axe, ring]` to a material: how far the heart of the tree lies from the middle of the piece (metres; .09 for a
    board, .004 for a whole pole), how grey the weather made it (0 to 1), how deep the axe marks are (0 to 1) and how wide a year ring is (metres, .003). Rings,
    knots and cracks then run through each piece and show on its ends. Model each board as a piece of its own.
-5. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`.
+5. For turf that was laid and goes on growing (roofs, banks, what is left of old walls), add `grows: 1` to the material. Its surface then takes the colours
+   of the meadow, and the living grass stands on it too, leaning downhill. Nothing is added to the download: the viewer reads height and slope from the shape.
+6. For walls of cut sods, add `sods: [length, growth]` to a material: the length of a sod in metres, and 1 where grass and moss live on it or 0 indoors. Give each
+   corner `uv` as metres along the wall and courses up (13 cm each). Earth, roots, joints and the grass side that hangs over each joint are then drawn for every
+   sod. `walls()` in L'Anse aux Meadows' `turf.mjs` also pushes each sod in or out in the shape itself, and `fringe()` hangs real blades out of joints and eaves.
+7. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -152,6 +159,8 @@ Cost: the code is about 30 KB (11 KB as sent), and the map 0.13 to 0.15 MB for e
 card, in three rings round the visitor: about 0.6 million triangles near the feet are redrawn as the wind moves (0.07 million on a phone), and the
 rest belongs to the picture that is refined while the visitor stands still. Water also reads the finished picture, for the bed and the reflections. These counts are
 worked out, not measured: nobody has timed it on a real phone yet.
+
+With `steady: true` under `view`, a dark wall nearby does not open the eye while the visitor stands outdoors; without it the meadow beside our turf walls turned white. `glow` under `marks` also sets how bold the line itself is.
 
 Things to know: grass wants more than 500 blades to the square metre near the feet, or it looks like moss with hairs. Mud and wood look wrong as soon as they are too pale. A puddle
 needs a sharp edge and a dark rim. The glow beside the lines on the ground is weaker in such a place, so that it does not look like coloured earth.
@@ -237,6 +246,11 @@ phases and sources from it, so a correction shows in both.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
   latitude and longitude and the turn from true north.
 
+### The first stops
+
+Nobody has to know the place already. The first one or two stops say where on earth this is, in which year, who the people are, where they came from
+and why they are here, in plain words and before any story starts. Say what they did not come for as well, if visitors are likely to think so.
+
 ## Labels
 
 | Evidence | Labels allowed |
@@ -314,6 +328,26 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 - The house was dug again in 2024-26. We could not open those reports; they may correct the plan.
 - The music (`music.py`) is invented. The three Egyptian words (`words.py`) follow cuneiform spellings found at Amarna. Neither
   clip, nor the guide, has been listened to by a person yet.
+
+## L'Anse aux Meadows: sources and what still needs checking
+
+The Norse camp in Newfoundland in 1021 CE, with the empty terrace of about 1000 CE before it and the grown-over walls of 1960 after it.
+`plan.py` reads the plan of the buildings, `terrain.py` makes the land, `turf.mjs` the turf walls and roofs, `things.mjs` and `boats.mjs`
+the loose things, `soil()` in `land.mjs` the map for the living nature, `life.mjs` who stands where, `people.py` the eight people in Norse dress and `voice.py` the verse.
+
+- The year comes from three pieces of wood cut in 1021 (Kuitems and others, 2022, CC BY 4.0). `plan.py` traces the site plan printed
+  with that paper. To run it again, put the picture `41586_2021_3972_Fig4_ESM.jpg` in its work folder first.
+- The plan is accurate to about 10 m on the globe. Doorways are cut to 1.1 m so that a visitor fits through.
+- Only the lowest courses of the walls were found. All heights, roofs and frames are our guess, after the reports and Icelandic turf houses.
+- Which plants grew where, the ships, the drying racks and the log bridge are guesses. The loose things are common Norse goods, except
+  the few that were really found here, which are marked as finds.
+- That the camp was a base for exploring and for fetching wood, and not a farm, is Birgitta Wallace's reading: no barns were found.
+- The brown pools in the bog, and every plant, puddle and footprint, are placed by us.
+- The verse is Hávamál 68, written down some 250 years later. A computer speaks it with a modern Icelandic voice (Piper, "steinn", trained on
+  Talrómur, CC BY 4.0) from a phonetic text of ours. No specialist has checked the sounds.
+- Parks Canada lets its web texts and pictures be reproduced for non-commercial use. We copy none of them, and use no official symbol. We
+  found no rule that asks permission for a model built from published research (28 December 2026, not legal advice).
+- Nobody has listened to the whole guide, and no real phone was used.
 
 ## New in the shared viewer with Stonehenge
 
