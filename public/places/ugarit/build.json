@@ -4,12 +4,14 @@
   "public/places/ugarit/place.json": "ca78e56accc39a48d46d9b9e059064ec53f58ca80119814911d890950f537319",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/ugarit/model.mjs": "e9660769076fc15a4e1cb086d89ef57545749d830c4c32b798bad9ca08624208",
+  "tools/places/ugarit/model.mjs": "010242af233e3ccec5251570b218e264fc9abc61ac1d3862fe2b37bbb04ff9e0",
   "tools/places/ugarit/terrain.json": "b7fd8e81983c2282629ef067b92e588637097c4e47d1386136b70593ba604b82",
   "public/places/ugarit/reliefs.json": "bac5981e927a90c510f2f6f13ccba2ac5ea04b6625a32220043f9fef31b08631",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/ugarit/city.json": "e1889e27110d20ea68c1297df4f9fae3da734d446401089b1de582d9fd5339d8",
-  "tools/places/ugarit/city.mjs": "18200e1f0f86260a2d19f174c78bcac24e1ce765bc3de3fa8d39b13b11c5d671"
+  "tools/places/ugarit/city.mjs": "c57ec6fa67280e41b3b4849d8757a4f2cac3cc13d8862e25d7ed401e392ab2b8",
+  "tools/places/ugarit/front.mjs": "c3c88381dc9ff3af10534446307a85b74a2d04241b3a535c1b92756440a6c9e0"
  },
  "phases": {
   "before": {
@@ -20,11 +22,12 @@
     "sea"
    ],
    "triangles": 5079458,
-   "bytes": 852256,
-   "shape": "ba1a54c85e087d416b4d1f65cfa51150fb1235847ea1493a150f1908b1e2c336",
+   "bytes": 853264,
+   "shape": "967983b0f8ba22dfa289c6dbf436c0aad6aefc218f22e912e05e40c887b1142d",
    "files": {
-    "model-before.glb": "e5a70bbda72ad566b275ef43cb62bb362713e1d2945cc4e371e0c994c7126e72",
-    "walk-before.json": "b94c60561810f1008cf0e6be795ea437fbd31f917d69ce678cd322884bd337e0"
+    "model-before.glb": "59fb0ebc314d1c046e5a69df4ffb73d868a96a7c5d131769eadd6777565672b4",
+    "walk-before.json": "b94c60561810f1008cf0e6be795ea437fbd31f917d69ce678cd322884bd337e0",
+    "nature-before.bin.gz": "ab81c27ec0bf1742e44eaabda8d380b3b5a42690c13a95ded3c118ff17456594"
    }
   },
   "first": {
@@ -63,12 +66,13 @@
     "town-trees",
     "west-stairs"
    ],
-   "triangles": 78325785,
-   "bytes": 5647816,
-   "shape": "5fb404644bbaed78eb8fb6680ffb05157a548dc787408a2896692de5f3be47b8",
+   "triangles": 80188386,
+   "bytes": 10421392,
+   "shape": "aa000cb9918f981e13ca2d2d868e8be03449dec347c7afc0f67293ffd344d68b",
    "files": {
-    "model-first.glb": "d60b4cb689864b35036772e1b40ab7c07bab91fcf7a96557117196ec0c7ba114",
-    "walk-first.json": "df2ba4f5afbfdf41bc705388fc08d7217cdfbe9d2019aa3fb17c65e60c18401c"
+    "model-first.glb": "f2544e7e416914e4b617ff9a16c148ebd9fb56419699d364c976787e11f854df",
+    "walk-first.json": "52b7973cc2f5752079680eb9bc9a21a4307b7aa117b53ef8b1d73947644d2909",
+    "nature-first.bin.gz": "15070e298eeb1534d20b386518dde156dabd3c64aea26123280fde0e504fb763"
    }
   },
   "complete": {
@@ -108,12 +112,13 @@
     "town-trees",
     "west-stairs"
    ],
-   "triangles": 78321392,
-   "bytes": 5637876,
-   "shape": "d28d84c6abdeac4656733969dda87ff4dc2c47e78568874f2e5f388785f939d7",
+   "triangles": 80183993,
+   "bytes": 10411452,
+   "shape": "59490147836750c3107c3f8ff38a0dd2855a1fb66b715f380ceac6762824880c",
    "files": {
-    "model-complete.glb": "b0382f6ee24d127ac6f88a1b997facbb152fd50257d2e19e38d7ae74e52e1d40",
-    "walk-complete.json": "cb6a1f61b2e610ab6a83449d55376172cd186d161ae6f26c1a6812417431c402"
+    "model-complete.glb": "868899645494c8692ee4d17cf6428f8f3bec73a44140405e4a109897392d6897",
+    "walk-complete.json": "c3861910a60a38a43c90abefeb47d51e816fabd3418d697433e9e0b301946d92",
+    "nature-complete.bin.gz": "15070e298eeb1534d20b386518dde156dabd3c64aea26123280fde0e504fb763"
    }
   },
   "ruin": {
@@ -140,11 +145,12 @@
     "west-stairs"
    ],
    "triangles": 2178036,
-   "bytes": 2672728,
-   "shape": "3f5b89e53eccde152450081cbde83a1d3d88b13470d3ccd06ca57226972517c2",
+   "bytes": 2673736,
+   "shape": "cb76c166412fcad620d138aba52053efcd96d923dd7aa7b52dcd33c1823b88e8",
    "files": {
-    "model-ruin.glb": "f978619cc8232656c07355c3244b2a85c4644e8b28b9328eeff8e6e0573742b0",
-    "walk-ruin.json": "61687a8f573474f3831b8b0e338f4edd6c2b67518381a83e76a0662a13c90d04"
+    "model-ruin.glb": "4d0ddfe81d286d584a4611a3ae83604eef1a0cfb1e3d592a6c79259d762b61b5",
+    "walk-ruin.json": "61687a8f573474f3831b8b0e338f4edd6c2b67518381a83e76a0662a13c90d04",
+    "nature-ruin.bin.gz": "8e7a91aa288c82c7c2f08ee6f7d64b53395ad253e21e36fb0bb5bd288691d2f8"
    }
   }
  }
