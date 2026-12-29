@@ -26,7 +26,8 @@ async function page(b, w, h, phone) {
   return { errors, ev, until, cmd,
     go: async u => { await cmd('Page.navigate', { url: BASE + u }) },
     // A real press, so that anything lying on top of the target is caught.
-    press: async sel => { const [x, y] = await ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});e.scrollIntoView({block:'nearest',inline:'nearest'});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);
+    press: async sel => { const at = scroll => ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(${scroll})e.scrollIntoView({block:'nearest',inline:'nearest'});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);
+      let [x, y] = await at(true); for (let i = 0; i < 40; i++) { await wait(250); const [u, v] = await at(false), same = u === x && v === y && u > 0 && u < w; [x, y] = [u, v]; if (same) break; if (u <= 0 || u >= w) await at(true) } // the belt may still be settling
       if (phone) { await cmd('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await cmd('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) }
       else for (const type of ['mousePressed', 'mouseReleased']) await cmd('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }) },
     shot: async n => { const r = await cmd('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(OUT, n + '.png'), Buffer.from(r.data, 'base64')) } };

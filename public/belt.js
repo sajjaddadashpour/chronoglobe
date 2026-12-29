@@ -57,6 +57,6 @@ function makeBelt(nav, places, tile) {
   back.onclick = () => { stopped = true; glide(-far()); }; on.onclick = () => { stopped = true; glide(far()); };
   const seen = () => { const r = belt.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e && nav.contains(e); }; // not under the opening page or a card
   setInterval(() => { if (count > n && !stopped && !still.matches && !document.hidden && !over && !finger && !anim && seen()) glide(1); }, EVERY);
-  let wide = 0; new ResizeObserver(() => { if (belt.clientWidth !== wide) { wide = belt.clientWidth; draw(); } }).observe(belt);
-  draw();
+  draw(); // before the observer, whose first call would set the belt back under someone who already moved it
+  let wide = belt.clientWidth; new ResizeObserver(() => { if (belt.clientWidth !== wide) { wide = belt.clientWidth; draw(); } }).observe(belt);
 }
