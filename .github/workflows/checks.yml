@@ -117,6 +117,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: |
-          cd site; PORT=8080 python3 server.py > /dev/null 2>&1 &
+          (cd site; PORT=8080 python3 server.py > /dev/null 2>&1) &
           for i in $(seq 60); do curl -sf localhost:8080/healthz > /dev/null && break; sleep 1; done
           WHAT=${{ matrix.what }} node tool/tools/qa/tmp_look.cjs http://localhost:8080 look

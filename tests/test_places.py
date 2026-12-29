@@ -275,8 +275,16 @@ class Pages(unittest.TestCase):
         self.assertEqual([p['slug'] for p in shown], places3d.SLUGS)
         for p in shown:
             self.assertIn(p['year'], [x['year'] for x in load(p['slug'])['phases']])
-            if p['picture']:
-                self.assertTrue(os.path.isfile(os.path.join(ROOT, 'public', p['picture'].lstrip('/'))), p)
+
+    def test_every_place_brings_its_picture(self):
+        for p in places3d.listing():
+            f = f'public/img/places/{p["slug"]}.webp'
+            self.assertTrue(p['picture'], f'{p["site"]} has no picture for the main page: add {f}, 480 by 300 (docs/places.md, "The picture on the main page")')
+            with open(os.path.join(ROOT, f), 'rb') as fh:
+                b = fh.read(64)
+            self.assertEqual((b[:4], b[8:16]), (b'RIFF', b'WEBPVP8 '), f'{f} is no plain WebP picture')
+            self.assertEqual(tuple(n & 0x3fff for n in struct.unpack_from('<HH', b, 26)), (480, 300), f)
+            self.assertLess(os.path.getsize(os.path.join(ROOT, f)), 60_000, f'{f} is too heavy for the first page')
 
     def test_the_page_lists_every_part_and_can_be_cited(self):
         for s in places3d.SLUGS:
