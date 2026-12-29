@@ -46,7 +46,7 @@ def ox(G):  # the straight-backed, humpless cattle of the Levant, long in the ho
 
 def goat(G):
     M = mirror(G)
-    trunk = join(egg(G, (.20, 0, .58), (.27, .16, .20)), egg(G, (-.18, 0, .59), (.34, .17, .19)), .1) - .008 * ridges(G.y * .4 + G.x * .9 + G.z * .2, .035)
+    trunk = join(egg(G, (.20, 0, .58), (.27, .16, .20)), egg(G, (-.18, 0, .59), (.34, .175, .20)), .1) - .0028 * ridges(G.z * .8 + .05 * np.sin(G.x * 23 + 2 * np.sin(G.z * 17)) + G.x * .35, .052) - .006 * np.sin(G.x * 31 + 3 * np.sin(G.z * 19)) * np.clip((.56 - G.z) / .16, 0, 1)
     a, b, hoof = T.four(M, (.27, .48), (-.34, .52), .09, .028)
     neck = chain(G, [(.32, 0, .66, .12), (.47, 0, .88, .075)], .8)
     head = chain(G, [(.48, 0, .96, .070), (.60, 0, .90, .058), (.70, 0, .82, .038)], .78, k=.03)

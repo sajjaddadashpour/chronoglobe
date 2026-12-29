@@ -10,6 +10,7 @@ animals ˈ æ n ə m ᵊ l z
 ann ˈ æ n
 antipas ˈ æ n t ə p ˌ æ s
 apadana ˌ æ p ə d ˈ ɑ n ə
+appian ˈ æ p i ə n
 aqra ˈ ɑ k ɹ ə
 arabians ə ɹ ˈ A b j ə n z
 arachosians ˌ æ ɹ ə k ˈ O ʒ ə n z
@@ -21,12 +22,14 @@ armillas ɑ ɹ m ˈ i j ə s
 arrived ə ɹ ˈ I v d
 arrowheads ˈ æ ɹ O h ˌ ɛ d z
 arrows ˈ ɛ ɹ O z
+arsenals ˈ ɑ ɹ s ə n ᵊ l z
 artaxerxes ˌ ɑ ɹ t ə z ˈ ɜ ɹ k s i z
 athenodorus ˌ æ θ ə n ə d ˈ ɔ ɹ ə s
 attanu ə t ˈ ɑ n u
 aubrey ˈ ɔ b ɹ i
 aux ˈ O
 aztecs ˈ æ z t ˌ ɛ k s
+babies b ˈ A b i z
 babylonians b ˌ æ b ə l ˈ O n i ə n z
 bactrians b ˈ æ k t ɹ i ə n z
 bank's b ˈ æ ŋ k s
@@ -47,12 +50,17 @@ birgitta b ɪ ɹ ɡ ˈ i t ə
 bluestones b l ˈ u s t ˌ O n z
 bull's b ˈ ʊ l z
 butternuts b ˈ ʌ ɾ ə ɹ n ˌ ʌ t s
+byrsa b ˈ ɜ ɹ s ə
 callot k æ l ˈ O
 cappadocians k ˌ æ p ə d ˈ O ʃ ə n z
 caravans k ˈ æ ɹ ə v ˌ æ n z
 carians k ˈ ɛ ɹ i ə n z
 carpets k ˈ ɑ ɹ p ə t s
 carries k ˈ ɛ ɹ i z
+carthaginians k ˌ ɑ ɹ θ ə ʤ ˈ ɪ n i ə n z
+carthago k ɑ ɹ t ˈ ɑ ɡ O
+catapults k ˈ æ t ə p ˌ ʌ l t s
+cato k ˈ A t O
 cemeteries s ˈ ɛ m ə t ˌ ɛ ɹ i z
 centimetres s ˈ ɛ n t ə m ˌ i ɾ ə ɹ z
 centuries s ˈ ɛ n ʧ ə ɹ i z
@@ -78,9 +86,13 @@ daeza d ˈ A z ə
 dagan d ˈ ɑ ɡ ɑ n
 daguan d ɑ ɡ w ˈ ɑ n
 darius d ə ɹ ˈ I ə s
+days d ˈ A z
 decades d ˈ ɛ k ˌ A d z
+delenda d ə l ˈ ɛ n d ə
+demanded d ᵻ m ˈ æ n d ᵻ d
 depends d ᵻ p ˈ ɛ n d z
 described d ᵻ s k ɹ ˈ I b d
+describes d ᵻ s k ɹ ˈ I b z
 descriptions d ɪ s k ɹ ˈ ɪ p ʃ ə n z
 destroyed d ə s t ɹ ˈ Y d
 diego d i ˈ A ɡ O
@@ -101,6 +113,7 @@ eaton ˈ i t ə n
 eaton's ˈ i t ə n z
 egyptians ə ʤ ˈ ɪ p ʃ ə n z
 eirik ˈ A ɹ ɪ k
+elissa ɛ l ˈ ɪ s ə
 engineers ˌ ɛ n ʤ ə n ˈ ɪ ɹ z
 enslaved ᵻ n s l ˈ A v d
 erich ˈ ɛ ɹ ɪ k
@@ -120,20 +133,26 @@ friedrich f ɹ ˈ i d ɹ ɪ k
 funerals f j ˈ u n ə ɹ ə l z
 galleries ɡ ˈ æ l ə ɹ i z
 gandarians ɡ æ n d ˈ ɛ ɹ i ə n z
+generals ʤ ˈ ɛ n ə ɹ ᵊ l z
 gilibert ʒ ˌ i l i b ˈ ɛ ɹ
 glaize ɡ l ˈ ɛ z
 god's ɡ ˈ ɑ d z
 goldsmiths ɡ ˈ O l d s m ɪ θ s
 governors ɡ ˈ ʌ v ᵊ n ə ɹ z
 gudrid ɡ ˈ u d ɹ ɪ d
+hadasht h ə d ˈ ɑ ʃ t
 hani h ˈ ɑ n i
+hannibal's h ˈ æ n ᵻ b ə l z
+hasdrubal h ˈ æ z d ɹ u b ə l
 heavens h ˈ ɛ v ə n z
 helge h ˈ ɛ l ɡ ə
+hill's h ˈ ɪ l z
 hiram h ˈ I ɹ ə m
 histories h ˈ ɪ s t ə ɹ i z
 hittites h ˈ ɪ t ˌ I t s
 homelands h ˈ O m l ˌ æ n d z
 huayna w ˈ I n ə
+hurst's h ˈ ɜ ɹ s t s
 ibn ˈ ɪ b ə n
 ilimilku ˌ ɪ l i m ˈ ɪ l k u
 ingstad ˈ ɪ ŋ s t ɑ d
@@ -153,6 +172,7 @@ kuk k ˈ u k
 kurtash k ˈ ʊ ɹ t ɑ ʃ
 kurukshetra k ˌ ʊ ɹ ʊ k ʃ ˈ A t ɹ ə
 l'anse l ˈ æ n s
+lancel l ɑ n s ˈ ɛ l
 lanka l ˈ ɑ ŋ k ə
 leigh l ˈ i
 lifetimes l ˈ I f t ˌ I m z
@@ -163,11 +183,13 @@ lu l ˈ u
 lydians l ˈ ɪ d i ə n z
 macedon m ˈ æ s ə d ˌ ɑ n
 machu m ˈ ɑ ʧ u
+mago m ˈ A ɡ O
 makes m ˈ A k s
 mamy m ˈ ɑ m i
 mamy's m ˈ ɑ m i z
 man's m ˈ æ n z
 masons m ˈ A s ᵊ n z
+materials m ə t ˈ ɪ ɹ i ə l z
 mau m ˈ W
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 mended m ˈ ɛ n d ᵻ d
@@ -215,11 +237,13 @@ pentheus p ˈ ɛ n θ i ə s
 persians p ˈ ɜ ɹ ʒ ᵊ n z
 person's p ˈ ɜ ɹ s ᵊ n z
 pharaoh's f ˈ ɛ ɹ O z
+phoenicians f ə n ˈ ɪ ʃ ə n z
 picchu p ˈ i k ʧ u
 pig's p ˈ ɪ ɡ z
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
 poems p ˈ O ə m z
 poets p ˈ O ə t s
+polybius p ə l ˈ ɪ b i ə s
 prayers p ɹ ˈ ɛ ɹ z
 preseli p ɹ ə s ˈ ɛ l i
 prisoners p ɹ ˈ ɪ z ə n ə ɹ z
@@ -227,9 +251,11 @@ promised p ɹ ˈ ɑ m ᵻ s t
 provinces p ɹ ˈ ɑ v ᵊ n s ᵻ z
 puts p ˈ ʊ t s
 pytharchos p ˈ I θ ɑ ɹ k ˌ O s
+qart k ˈ ɑ ɹ t
 quarries k w ˈ ɔ ɹ i z
 ramilisonina ɹ ˌ ɑ m i l ˌ i s ʊ n ˈ i n ə
 ravana ɹ ˈ ɑ v ə n ə
+reasons ɹ ˈ i z ə n z
 recruited ɹ ə k ɹ ˈ u ɾ ᵻ d
 regions ɹ ˈ i ʤ ᵊ n z
 reliefs ɹ ə l ˈ i f s
@@ -242,8 +268,10 @@ replaced ɹ ə p l ˈ A s t
 reporters ɹ ᵻ p ˈ ɔ ɹ ɾ ə ɹ z
 requested ɹ ɪ k w ˈ ɛ s t ɪ d
 researchers ɹ ˈ i s ˌ ɜ ɹ ʧ ə ɹ z
+reshef ɹ ˈ ɛ ʃ ɛ f
 restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 returned ɹ ɪ t ˈ ɜ ɹ n d
+ringbauer ɹ ˈ ɪ ŋ b W ə ɹ
 rivera ɹ ɪ v ˈ ɛ ɹ ə
 ruins ɹ ˈ u ˌ ɪ n z
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
@@ -251,13 +279,17 @@ sarsens s ˈ ɑ ɹ s ᵊ n z
 satraps s ˈ A t ɹ ˌ æ p s
 schmidt ʃ m ˈ ɪ t
 scholar's s k ˈ ɑ l ə ɹ z
+schwartz ʃ w ˈ ɔ ɹ t s
+scipio s ˈ ɪ p i ˌ O
 scythians s ˈ ɪ θ i ə n z
 sealed s ˈ i ᵊ l d
 seals s ˈ i l z
 season's s ˈ i z ᵊ n z
 seasons s ˈ i z ə n z
+settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
 shapur ʃ ɑ p ˈ ʊ ɹ
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
+shouted ʃ ˈ W T ᵻ d
 shuban ʃ ˈ u b ɑ n
 skeletons s k ˈ ɛ l ə t ᵊ n z
 snorri s n ˈ ɔ ɹ i
@@ -273,6 +305,7 @@ swallows s w ˈ ɑ l O z
 syam s i ˈ ɑ m
 syllaeus s ᵻ l ˈ A ə s
 tamukkan t ˈ ɑ m ʊ k ˌ ɑ n
+tanit t ˈ ɑ n ɪ t
 taube t ˈ W b
 teacher's t ˈ i ʧ ə ɹ z
 temple's t ˈ ɛ m p ə l z
@@ -285,6 +318,7 @@ thorhall θ ˈ ɔ ɹ h ˌ ɔ l
 thresholds θ ɹ ˈ ɛ ʃ h ˌ O l d z
 today's t ə d ˈ A z
 towards t ˈ ɔ ɹ d z
+translated t ɹ ˈ æ n z l ˌ A T ᵻ d
 travellers t ɹ ˈ æ v ᵊ l ə ɹ z
 trilithon t ɹ ˈ I l ᵻ θ ˌ ɑ n
 tripods t ɹ ˈ I p ˌ ɑ d z
@@ -301,11 +335,14 @@ villagra v i j ˈ ɑ ɡ ɹ ə
 virgins v ˈ ɜ ɹ ʤ ə n z
 visitors v ˈ ɪ z ə ɾ ə ɹ z
 viziers v ə z ˈ ɪ ɹ z
+volumes v ˈ ɑ l j u m z
 waited w ˈ A ɾ ᵻ d
 wallace w ˈ ɔ l ə s
 wanted w ˈ ɑ n t ᵻ d
 wants w ˈ ɑ n t s
+warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
 washed w ˈ ɑ ʃ t
 washes w ˈ ɑ ʃ ɪ z
 workmen's w ˈ ɜ ɹ k m ə n z
+xella ʃ ˈ ɛ l ə
 xerxes z ˈ ɜ ɹ k s i z

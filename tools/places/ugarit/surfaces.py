@@ -181,17 +181,17 @@ def earth(S, rng):
 
 def reed(S, rng):
     """Reed and rush, side by side, tied across: mats, screens, ceilings."""
-    size, n = 1.2, 58
-    q = V * n + .30 * noise(rng, 1, 6, 1, 1, .4)
+    size, n = 1.2, 44
+    q = V * n + .10 * noise(rng, 1, 6, 1, 1, .4)
     i = np.floor(q).astype(int) % n
     f = q - np.floor(q)
     lv = rng.normal(0, 1, n)[i]
     round_ = np.sqrt(np.clip(1 - (2 * f - 1) ** 2, 0, 1))
     knot = np.exp(-(((U * 3 + rng.random(n)[i]) % 1 - .5) * size / 3 / .004) ** 2)
-    tie = np.exp(-(((U * 3) % 1 - .5) * size / 3 / .010) ** 2) * (.6 + .4 * np.sin(2 * np.pi * V * n))
+    tie = np.exp(-(((U * 3) % 1 - .5) * size / 3 / .016) ** 2) * (.6 + .4 * np.sin(2 * np.pi * V * n))
     c = np.ones((N, N, 3)) * (np.array((190, 160, 104)) / 255.) ** 2.2
-    c = shade(c, np.exp(.20 * lv + .06 * noise(rng, 6, 300, .5, .05, 1)), .50 + .5 * round_, 1 - .25 * knot)
-    c = paint(c, (128, 98, 60), .8 * np.clip(tie, 0, 1))
+    c = shade(c, np.exp(.13 * lv + .06 * noise(rng, 6, 300, .5, .05, 1)), .28 + .72 * round_, 1 - .25 * knot)
+    c = paint(c, (92, 66, 38), .95 * np.clip(tie, 0, 1))
     a, b = slopes(.0085 * round_ + .0012 * knot + .004 * np.clip(tie, 0, 1), size)
     return c, np.clip(a, -1.3, 1.3), np.clip(b, -1.3, 1.3), .35 + .65 * round_, size
 
@@ -203,7 +203,7 @@ def hide(S, rng):
     tuft = noise(rng, 7, 40, .7, .6, 1.2)
     c = np.ones((N, N, 3)) * .72 * (1 + .12 * hair + .07 * tuft + .05 * noise(rng, 1, 6, 1))[..., None]
     c = paint(c, (206, 190, 164), .22 * step(.7, 2.2, noise(rng, 2, 12, 1)))
-    a, b = slopes(.00009 * hair + .0007 * tuft, size)
+    a, b = slopes(.00009 * hair + .00022 * tuft, size)
     return c, np.clip(a, -.9, .9), np.clip(b, -.9, .9), .7 + .1 * hair, size
 
 

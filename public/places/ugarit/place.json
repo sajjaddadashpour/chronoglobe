@@ -539,9 +539,9 @@
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "Illustration: nothing like this can be dug up.",
-   "what": "Awnings, baskets of fruit, storage jars, copper slabs in the shape of a hide, dyed cloth on lines.",
+   "what": "Stalls with awnings: pots, grain and spices in sacks, folded cloth, bread and fruit, two woven rugs with small wares, copper slabs in the shape of a hide, dyed cloth on lines.",
    "assumed": [
-    "Everything."
+    "Everything: which goods lay here, the shape of the stalls, and the patterns and colours of the cloth, which are our own drawing."
    ],
    "sources": [
     {
@@ -935,13 +935,15 @@
   {
    "id": "furnishings",
    "building": "temple",
-   "name": "Braziers, jars, benches, a lyre and a curtain",
+   "name": "Braziers, jars, benches, a lyre and woven hangings",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
    "why": "Illustration: the furniture of the temple is not recorded.",
    "what": "Things a working temple needs.",
    "assumed": [
-    "Everything here. The lyre has nine strings because the tablet with the song needs nine."
+    "Everything here. The lyre has nine strings because the tablet with the song needs nine.",
+    "The hangings and rugs. Cloth rots away in this soil, so we drew the patterns ourselves.",
+    "The clay stands for incense and the bronze jugs."
    ],
    "sources": [
     {
@@ -965,7 +967,8 @@
    "what": "A large house between the two temples, where scribes learned and copied. The myths of Baal were found here on clay tablets.",
    "assumed": [
     "The rooms, doors and upper floor are ours. Only the outline is measured.",
-    "That it already stood while both towers did."
+    "That it already stood while both towers did.",
+    "The windows on the street, the wooden beam in the wall and the bench."
    ],
    "sources": [
     {
@@ -1055,9 +1058,10 @@
    "name": "Platform of the fallen temple",
    "evidence": "reconstructed",
    "label": "debated",
-   "what": "After the collapse the second temple was levelled into an open platform.",
+   "what": "After the collapse the second temple was levelled into an open platform. The lowest stones of its walls show in the ground.",
    "assumed": [
-    "Its height of about one metre, its steps and the loose stones."
+    "Its height of about one metre, its steps, the loose stones and the weeds.",
+    "That any stones of the walls could still be seen. We drew them on the outline of the first tower."
    ],
    "sources": [
     {
@@ -1803,8 +1807,8 @@
    {
     "title": "A letter from a hungry town",
     "at": [
-     -3.6,
-     0.2
+     -4.55,
+     -0.42
     ],
     "look": [
      -30,

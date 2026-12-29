@@ -7,6 +7,7 @@
 Drawn from the written descriptions of the stelae: who stands there, what is worn, what is held, and the size of the
 stone. They are drawings in the manner of the carvings, not copies, and are left the colour of the stone.
 """
+import math
 import os
 import sys
 
@@ -131,6 +132,22 @@ def written(P, lines, x0, y1, h, step, c, seed=1):
             P.groove([(x0, y + h * 1.18), (x, y + h * 1.18)], .0003, .0002, smooth=False)
 
 
+def wool(P, seed):
+    """Turn painted bands into cloth: threads of uneven dye, a ribbed weave, and colours that the sun has taken some of."""
+    rng, (h, w, _) = np.random.default_rng(seed), P.c.shape
+    y, x = np.mgrid[0:h, 0:w]
+    n = 150  # threads each way in 1.2 m; whole numbers, so that the pattern still meets itself
+    u, v = x / w * n, y / h * n
+    weft, warp = rng.normal(0, 1, n)[v.astype(int) % n], rng.normal(0, 1, n)[u.astype(int) % n]
+    slub = np.repeat(rng.normal(0, 1, (n, 24)), 1, 0)[v.astype(int) % n, (x * 24 // w) % 24]
+    over = np.sin(np.pi * (v % 1)) * (.62 + .38 * np.where((u.astype(int) + v.astype(int)) % 2, np.sin(np.pi * (u % 1)), .55))
+    grey = P.c @ np.array([.3, .5, .2], np.float32)
+    P.c[:] = .74 * P.c + .26 * (.55 * grey[..., None] + .45 * np.array((196, 176, 140), np.float32))
+    P.c *= (np.exp(.085 * weft + .035 * warp + .07 * slub) * (.62 + .46 * over))[..., None].astype(np.float32)
+    np.clip(P.c, 0, 250, out=P.c)
+    P.z += (.0016 * over).astype(np.float32)
+
+
 def make():
     S = {}
     c = CLAY
@@ -198,10 +215,23 @@ def make():
         x = .05 + i * .1
         P.part([(x - .045, .66, 1), (x, .73, 1), (x + .045, .66, 1), (x, .59, 1)], (226, 208, 164) if i % 2 else (196, 130, 62), .001, .004, smooth=False)
         P.part([(x - .04, .32, 1), (x, .44, 1), (x + .04, .32, 1)], (226, 208, 164), .001, .004, smooth=False)
+    wool(P, 3)
     S['textile'] = P
+    P = T.Panel(1.2, 1.2, 330, ground=(222, 206, 172))  # a second cloth: undyed wool with purple and blue bands, rows of rosettes
+    for y, h, col in ((.03, .07, (112, 44, 78)), (.13, .015, (60, 78, 112)), (.40, .02, (112, 44, 78)), (.45, .30, (58, 74, 108)), (.78, .02, (112, 44, 78)), (1.05, .015, (60, 78, 112)), (1.10, .07, (112, 44, 78))):
+        P.part([(0, y, 1), (1.2, y, 1), (1.2, y + h, 1), (0, y + h, 1)], col, .001, .004, smooth=False)
+    for i in range(6):
+        x = .1 + i * .2
+        for k in range(8):
+            a = k * math.pi / 4
+            P.part([(x + .075 * math.cos(a + d), .60 + .075 * math.sin(a + d), 1) for d in (-.28, 0, .28)] + [(x, .60, 1)], (226, 208, 164) if k % 2 else (206, 140, 66), .001, .004, smooth=False)
+        for y in (.27, .92):
+            P.part([(x - .06, y, 1), (x, y + .07, 1), (x + .06, y, 1), (x, y - .07, 1)], (112, 44, 78) if i % 2 else (60, 78, 112), .001, .004, smooth=False)
+    wool(P, 4)
+    S['textile2'] = P
     return S
 
 
-T.make, T.REPEAT = make, {'textile'}
+T.make, T.REPEAT = make, {'textile', 'textile2'}
 if __name__ == '__main__':
     T.main()

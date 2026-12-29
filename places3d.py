@@ -101,6 +101,7 @@ def page(slug):
             '<section id="stop" class="sheet js" aria-label="Guided path" hidden></section>'
             f'<section id="intro" class="sheet js" hidden><h2>Walk through {E(p["name"])}</h2><p id="when"></p>'
             '<p id="says" class="soft" hidden></p><div class="row"><button id="guide" class="btn main" type="button">Follow the guided path</button><button id="free" class="btn" type="button">Walk freely</button><button id="hark" class="btn" type="button" aria-pressed="false">Turn sound on</button></div>'
+            '<p id="thumbs">Slide your left thumb to walk and your right thumb to look. Tap a wall or a round mark to learn about it.</p>'
             '<dl><dt>Walk</dt><dd>W A S D or arrow keys, Shift to run. On a phone, slide your left thumb.</dd><dt>Look</dt><dd>Drag. On a phone, slide your right thumb.</dd>'
             '<dt>Ask</dt><dd>Tap any wall or column for its source and label. Tap a round mark for the real piece in a museum, or a text to read.</dd>'
             '<div id="key" hidden><dt>Lines</dt><dd>A glowing line on the ground: this building stood right here. No line: an educated guess.</dd></div></dl>'
