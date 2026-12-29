@@ -1,23 +1,48 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/shushtar/place.json": "497ce8bcaefa31f695150cd569a5859d1b198ab294e58f95243daff9168d709c",
+  "public/places/shushtar/place.json": "5a40de3865236b49482ad181ddeee7926c8e1710c9b94b677ae756cea2658a33",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/shushtar/model.mjs": "13dc0b5c8203b79978cb11d2484ab9611db1f3adb2e5fa62e7aace9a92a6ed8c",
+  "tools/places/shushtar/model.mjs": "09e00e08a54cd98e965383ee261526f1afa9744b2431abdbd352f89481354057",
   "public/places/shushtar/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/shushtar/bridge.mjs": "21be79afd93ae3fb5069a785249d9257c6244362c9a36cf987094469bc1efac9",
-  "tools/places/shushtar/city.mjs": "d07add97264941895e5eb5288d2e8cc83b9af126fd8ad09f279657492918a980",
+  "tools/places/shushtar/bridge.mjs": "0b6dca19a36a6197c1e4aacd26f0e231ce35b85819f564a4723d04ff263d38b5",
+  "tools/places/shushtar/city.mjs": "2c352aa702370198ecb9d042b9798a32238662d5edfa59026c484d1302695dc7",
   "tools/places/shushtar/gorge.mjs": "920fd28b30bea025b95b32479d20537c97e52fdff3053733ae01cc257ae85349",
   "tools/places/shushtar/land.json": "558a33c3f6cbd266fed3d0e7825e6545e57f9291fb93816f4d80fba69f8208db",
   "tools/places/shushtar/land.mjs": "46b483bdeee17c7a1ec7f4be2d63354afaf90a556cf5446a1a1baa9b5fc9a66c",
+  "tools/places/shushtar/life.mjs": "4acced836745d9f7dc1e256bf42dcd82bc0890ad86c198478abff79b686433a4",
   "tools/places/shushtar/shapes.mjs": "d7ac23b613d3893301a724c4a1393c16be446c968b4eec21366b3653ce6474c0"
  },
  "phases": {
+  "bridge": {
+   "elements": [
+    "animals",
+    "bridge",
+    "camp",
+    "dariun",
+    "gargar",
+    "land",
+    "palms",
+    "people",
+    "river",
+    "weir",
+    "works"
+   ],
+   "triangles": 1756298,
+   "bytes": 2775308,
+   "shape": "198a25edf40076b84f93ecb3e746c5265365ea30156b97f8481355f588d9b89b",
+   "files": {
+    "model-bridge.glb": "8a90b1d668a788936508afc821eda89cf8082c4d9e92a60b9470d0ed14a9c8d0",
+    "walk-bridge.json": "9908af9f4a5cb0ddae237d6fba93711619f3c839c70220696016e098a51372b7",
+    "nature-bridge.bin.gz": "1ca89f15d68b393ea4764bcf48137cf7110dcd53936eb7e790494b43789a66b0"
+   }
+  },
   "city": {
    "elements": [
+    "animals",
     "castle",
     "castlerock",
     "dariun",
@@ -25,18 +50,48 @@
     "intakes",
     "land",
     "palms",
+    "people",
     "river",
     "splitter",
-    "tower",
     "town"
    ],
-   "triangles": 1757604,
-   "bytes": 8255692,
-   "shape": "8e84a26dc227404a92b421db7d4ab3d954a12fd843de137917a8fa2bf77d99fb",
+   "triangles": 1729130,
+   "bytes": 7814860,
+   "shape": "a84f93991f379a617e8ce22e93ae153a447133e1ec9656454c998ef558d04ecd",
    "files": {
-    "model-city.glb": "6f6333f453c2391c2902af850018b38feec40a94ff9dd3c5026d0741378c70e8",
-    "walk-city.json": "dd96710724b3888d9584489fe9b21e856590ae92d7f1e9b9639d4d09a4e0c5f4",
+    "model-city.glb": "9e570f4ccfc8bff865c46e4e72d18bf45710c6e7aff50c83e5a6d4fa9974ba3c",
+    "walk-city.json": "f7ff1c9d9ff257ed5a74b7e432ffd70ee2a907f253da409802652285e14ac237",
     "nature-city.bin.gz": "6505821e6b488f29b283610baad5130fa3f6d2ae960b5dcf12a975ce0a1b11f7"
+   }
+  },
+  "mills": {
+   "elements": [
+    "animals",
+    "canals",
+    "dam",
+    "dariun",
+    "doublebridge",
+    "gargar",
+    "gorge",
+    "greatstair",
+    "land",
+    "mills",
+    "millstones",
+    "palms",
+    "people",
+    "pool",
+    "river",
+    "town",
+    "tunnels",
+    "way"
+   ],
+   "triangles": 1946692,
+   "bytes": 6363980,
+   "shape": "7a2987f6c4c65d052518f88e73dec208db69ca17ccd3db73cacd5694943cf8b8",
+   "files": {
+    "model-mills.glb": "ea822665f22ddc858c6c952935ac58ac58e2cbc277f0603263c23e7afb55b40f",
+    "walk-mills.json": "8d4b8dbc521e401ae57740507d9c74955ad3f45ed29ec40119fa2093d1b6acf2",
+    "nature-mills.bin.gz": "ff38a530e9a742be911ae4a1d1d015327ed0340a6836ccdb70a63b5299eca747"
    }
   }
  }

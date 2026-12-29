@@ -133,7 +133,8 @@ async function go(i) {
   const L = trail(), s = L[i]; if (!s) return; const back = i < tour.i; ringed = null;
   if (stopPhase(s) !== phase.id) { const same = tour, id = stopPhase(s); setYear(place.phases.find(p => p.id === id).year); await enter(id); if (phase.id !== id || tour) return; tour = same; moving = null; me = { x: 1e6, y: 1e6, z: 0 }; } // a road may lead through time
   tour.i = i; if (!tour.list) seen = i; tour.strayed = false; $('card').hidden = $('evid').hidden = true; mode(); showing(null); tour.line = null; tour.clip = null; tour.road ? tell(i) : stopCard(i); say(speaks() ? s.title : `${s.title}. ${s.text} ${s.know || ''}`);
-  const pts = still || (back && far(s) > 60) ? null : route(s); if (!pts) return arrive(s); let len = 0, p = [me.x, me.y]; for (const q of pts) { len += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } moving = { stop: s, pts, speed: Math.max(4, Math.min(11, len / 11)), looked: -9 };
+  if (s.above && !still && !back && far(s) > 60) { const { x, y } = me; land(); arrive(s); fly = { secs: 9, r: 250, look: s.look, over: s.look, from: [x, y, s.above], t: .001, cover: 0, tries: 0 }; view.wideShade(fly.over, fly.r); dirty = true; return; } // too far to walk: over the roofs
+  const pts = still || s.above || (back && far(s) > 60) ? null : route(s); if (!pts) return arrive(s); let len = 0, p = [me.x, me.y]; for (const q of pts) { len += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } moving = { stop: s, pts, speed: Math.max(4, Math.min(11, len / 11)), looked: -9 };
 }
 function stopCard(i) { // stop i of the guided path: captions while the guide speaks, else the whole text
   const L = trail(), s = L[i]; voiced(`${phase.id}-${i}`, () => stopCard(i)); const on = speaks(), finds = [...new Set((s.shows || []).map(q => q.find).filter(Boolean))], now = tour.show?.find;
@@ -159,7 +160,7 @@ function stray() {
   $('stop').querySelector('.main').onclick = () => resume(); $('stop').querySelector('.shut').onclick = stopTour;
 }
 // Straight to a stop. The way there is still walked, unseen, because it decides on which floor one arrives; a leg that is barred is stepped over.
-function arrive(s) { let p; if (!place.path[phase.id]?.includes(s)) p = walk.start(...s.at); else { p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { for (const [x, y] of [...t.via, t.at]) { const w = walk.way(p, [[x, y]]), q = w?.at(-1); p = q ? { x: q[0], y: q[1], z: q[2] } : w ? p : walk.start(x, y, p.z + 1.5); } if (t === s) break; } } me = p; moving = null; face(s.look); }
+function arrive(s) { let p; if (!place.path[phase.id]?.includes(s)) p = walk.start(...s.at); else { p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { if (t.above) p = walk.start(...t.at); for (const [x, y] of [...t.via, t.at]) { const w = walk.way(p, [[x, y]]), q = w?.at(-1); p = q ? { x: q[0], y: q[1], z: q[2] } : w ? p : walk.start(x, y, p.z + 1.5); } if (t === s) break; } } me = p; moving = null; face(s.look); }
 const turnTo = (a, k) => { yaw += Math.atan2(Math.sin(a - yaw), Math.cos(a - yaw)) * k; };
 function glide(dt) {
   const m = moving, ease = 1 - Math.exp(-dt * 2.6);

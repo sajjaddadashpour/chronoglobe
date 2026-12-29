@@ -5,6 +5,7 @@ import { materials as green, planting } from '../plants.mjs';
 import { CANALS, dig, falls, footing, gorge, MILLS, RIM } from './gorge.mjs';
 import { bridge, camp, carry, flood, on } from './bridge.mjs';
 import { city, CREST, DAM, LANES, site, SMALL, TOP } from './city.mjs';
+import { builders, millers, townsfolk } from './life.mjs';
 import { axis, curve, DARIUN, GARGAR, HEAD, KARUN, karunLevel, DAR, Land, natural, noise, rivers, stream, TAIL, toEdge, toLine } from './land.mjs';
 
 export const materials = {
@@ -13,7 +14,7 @@ export const materials = {
   brick: { colour: 'f6e6d2', surface: 'brick', rough: .92 }, mudbrick: { colour: 'dccfbc', surface: 'mudbrick', rough: .96, bump: 1.1 }, plasterwall: { colour: 'e2d6c2', surface: 'plaster', rough: .96 }, brickhouse: { colour: 'fff2de', surface: 'brick', rough: .93 }, plaster: { colour: 'f6e8d2', surface: 'plaster', rough: .95 }, timber: { colour: 'd8c0a0', surface: 'timber', rough: .85 }, sack: { colour: 'c9b48e', surface: 'cloth', rough: .95 },
   earthwork: { colour: 'd8c4a8', surface: 'earth', rough: .97 }, lead: { colour: 'a9adb4', surface: 'plaster', rough: .45, metal: 1 }, iron: { colour: '5a4a40', surface: 'plaster', rough: .6, metal: 1 }, rope: { colour: 'a08a62', surface: 'cloth', rough: .95 }, tent: { colour: '8a7a66', surface: 'cloth', rough: .95 }, tentdark: { colour: '54483e', surface: 'cloth', rough: .95 },
   charred: { colour: '3a322c', surface: 'timber', rough: .95 }, ember: { colour: 'ffa030', surface: 'cloth', rough: 1, glow: 16 }, flame: { colour: 'ffb060', surface: 'cloth', rough: 1, glow: 3 }, ash: { colour: 'c9c2b8', surface: 'earth', rough: 1 },
-  water: { colour: '4f7a70', surface: 'cloth', rough: .06 }, sea: { colour: '4f7a70', surface: 'cloth', rough: .06 }, person: { colour: 'ffffff', surface: 'cloth', rough: .9 },
+  water: { colour: '4f7a70', surface: 'cloth', rough: .06 }, sea: { colour: '4f7a70', surface: 'cloth', rough: .06 }, hide: { colour: 'ffffff', surface: 'cloth', rough: .92 }, person: { colour: 'ffffff', surface: 'cloth', rough: .9 },
   frond: green.frond, bark: { colour: 'c9b8a0', surface: 'palmbark', rough: .95, bump: 1.4 }, glossy: green.glossy, scarlet: green.scarlet, fruitleaf: green.fruitleaf, leaf: green.leaf,
 };
 
@@ -22,7 +23,7 @@ export function build(S) { return S.phase === 'bridge' ? works(S) : S.phase === 
 // The dam-bridge in its last season of building, and the camp of the men who build it.
 function works(S) {
   const xs = axis(-1192, -940, 2.2, 26, 1700), ys = axis(505, 990, 2.4, 26, 1700), wild = (x, y) => rivers(natural(x, y), x, y, S.phase), L = new Land(xs, ys, (x, y) => flood(wild(x, y), x, y)); L.wild = wild;
-  bridge(S, L); camp(S, L); L.draw(S, 'land', carry(S)); S.nav.cascades = S.nav.cascades.map(f => f.map(v => Math.round(v * 1000) / 1000));
+  bridge(S, L); camp(S, L); builders(S, L); L.draw(S, 'land', carry(S)); S.nav.cascades = S.nav.cascades.map(f => f.map(v => Math.round(v * 1000) / 1000));
   stream(S, 'gargar', GARGAR.map(([x, y, w]) => [x, y, w + 2, HEAD]), { scale: .5 }); stream(S, 'dariun', DARIUN.map(([x, y, w]) => [x, y, w + 1, DAR]), { scale: .5 });
   const rnd = random(9), P = planting(S, rnd, L.at); for (let i = 0; i < 620; i++) { const a = rnd() * 6.283, r = 70 + 620 * rnd() ** 1.2, x = -1040 + Math.cos(a) * r, y = 640 + Math.sin(a) * r, k = toLine(KARUN, x, y); if (k.d < k.v[0] + 14) continue; if (y < 1000 && y > 505 && Math.abs(x + 1040) < (y < 880 && y > 570 ? 120 : 60)) continue; if (Math.hypot(x + 965, y - 785) < 60) continue; const d = toLine(DARIUN, x, y); if (d.d < d.v[0] + 3) continue; if (rnd() < .3 && d.d > 60 && k.d > k.v[0] + 90) continue; P.wild('palms', 'palm', x, y, .8 + .5 * rnd()); }
   S.nature = chart([-1215, 500, -915, 1105], 1.25, (x, y) => { const z = L.at(x, y), k = toLine(KARUN, x, y), n = .5 + .5 * noise(x / 5, y / 5, 1), near = Math.exp(-Math.max(0, k.d - k.v[0] - 4) / 9), bed = z < 9.2 ? 1 : 0; const lush = Math.min(1, near * (.4 + .7 * n) + (bed ? .35 * Math.max(0, n - .55) : .5 * Math.max(0, n - .3))); return [Math.max(.05, .5 - lush), .08 + .6 * near * near, lush, bed ? .55 * (1 - near) * n : 0]; });
@@ -31,7 +32,7 @@ function works(S) {
 // The town where the river is divided.
 function divided(S) {
   const xs = axis(-830, 352, 3, 26, 1500), ys = axis(505, 762, 3, 26, 1500), wild = (x, y) => rivers(natural(x, y), x, y, S.phase), L = new Land(xs, ys, (x, y) => site(wild(x, y), x, y)); L.wild = wild;
-  city(S, L); L.draw(S, 'land', (x, y, z) => { const q = toLine(DAM, x, y); return q.d < 3.0 && q.s > 1 ? CREST + .07 : z; }); S.nav.cascades = S.nav.cascades.map(f => f.map(v => Math.round(v * 1000) / 1000));
+  city(S, L); townsfolk(S, L); L.draw(S, 'land', (x, y, z) => { const q = toLine(DAM, x, y); return q.d < 3.0 && q.s > 1 ? CREST + .07 : z; }); S.nav.cascades = S.nav.cascades.map(f => f.map(v => Math.round(v * 1000) / 1000));
   stream(S, 'river', KARUN.filter(p => p[0] > -1060).map(([x, y, w]) => [x, y, w + 8, TOP]), { scale: .4 }); { const G = GARGAR.map(([x, y, w]) => [x, y, w + 3, SMALL]); stream(S, 'gargar', G, { scale: .5 }); } stream(S, 'dariun', DARIUN.map(([x, y, w]) => [x, y, w + 1, DAR]), { scale: .5 });
   const rnd = random(12), P = planting(S, rnd, L.at), free = (x, y, m) => { const k = toLine(KARUN, x, y), g = toLine(GARGAR, x, y), d = toLine(DARIUN, x, y); return k.d > k.v[0] + 8 && g.d > g.v[0] + 4 && d.d > d.v[0] + 2.5 && toLine(DAM, x, y).d > 7 && L.at(x, y) > 9.5 && !LANES.some(l => toLine(l, x, y).d < 3) && !S.nav.posts.some(p => Math.hypot(p.c[0] - x, p.c[1] - y) < p.c[2] + m); };
   for (let i = 0; i < 900; i++) { const x = -1000 + 1500 * rnd(), y = 250 + 560 * rnd(); if (!free(x, y, 2) || (x > -770 && x < -575 && y > 575)) continue; const garden = toLine(DARIUN, x, y).d < 70 || toLine(GARGAR, x, y).d < 60; if (rnd() < (garden ? .75 : .22)) P.wild('palms', rnd() < .78 ? 'palm' : ['pomegranate', 'fig', 'almond'][i % 3], x, y, .8 + .45 * rnd()); }
@@ -41,7 +42,7 @@ function divided(S) {
 // The gorge of the mills as travellers drew it.
 function mills(S) {
   const xs = axis(-86, 66, 1.25, 26, 1500), ys = axis(-236, -40, 1.25, 26, 1500), wild = (x, y) => rivers(natural(x, y), x, y, S.phase), L = new Land(xs, ys, (x, y) => dig(wild(x, y), x, y)); L.wild = wild;
-  gorge(S, L, 1882); L.draw(S, 'land', footing); S.nav.cascades = falls.map(f => [f.x, f.y, f.z, f.to, f.dir, f.w, f.v].map(v => Math.round(v * 1000) / 1000));
+  gorge(S, L, 1882); millers(S, L); L.draw(S, 'land', footing); S.nav.cascades = falls.map(f => [f.x, f.y, f.z, f.to, f.dir, f.w, f.v].map(v => Math.round(v * 1000) / 1000));
   stream(S, 'river', KARUN.map(([x, y, w]) => [x, y, w + 8, karunLevel(x)]), { scale: .4 }); stream(S, 'gargar', GARGAR.map(([x, y, w]) => [x, y, w + 2, HEAD]), { scale: .5 }); stream(S, 'gargar', TAIL.filter(p => p[1] < -345).map(([x, y, w]) => [x, y, w + 2, .02]), { scale: .5 }); stream(S, 'dariun', DARIUN.map(([x, y, w]) => [x, y, w + 1, DAR]), { scale: .5 });
   const rnd = random(5), P = planting(S, rnd, L.at); for (const [x, y, s] of [[36, -87, 1.1], [44, -103, 1.2], [46, -124, 1.0], [41, -138, 1.15], [33, -176, 1.0], [-34, -96, 1.1], [-52, -140, 1.0], [-36, -163, 1.15], [-48, -168, .95], [-24, -182, 1.0], [-32, -76, 1.0], [35, -78, 1.0]]) P.wild('palms', 'palm', x, y, s);
   for (let i = 0; i < 700; i++) { const a = rnd() * 6.283, r = 60 + 700 * rnd() ** 1.3, x = -10 + Math.cos(a) * r, y = -130 + Math.sin(a) * r, e = toEdge(RIM, x, y); if (e > -3 || Math.abs(x) > 900) continue; const g = toLine(GARGAR, x, y), t = toLine(TAIL, x, y); if (g.d < g.v[0] + 3 || t.d < t.v[0] + 3 || toLine(KARUN, x, y).d < 100) continue; if (S.nav.posts.some(p => Math.hypot(p.c[0] - x, p.c[1] - y) < p.c[2] + 2.2)) continue; if (rnd() < .5 || g.d < 60 || t.d < 60) P.wild('palms', 'palm', x, y, .8 + .5 * rnd()); }

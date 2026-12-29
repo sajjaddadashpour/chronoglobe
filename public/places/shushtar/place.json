@@ -1,47 +1,145 @@
 {
- "_doc": "test",
+ "_doc": "Written for the guided walk. Shapes: tools/places/shushtar. How a place is made: docs/places.md.",
  "format": "chronoglobe-place",
  "format_version": 1,
  "slug": "shushtar",
  "name": "Shushtar",
  "site": "Shushtar",
- "summary": "A water test: the gorge of the mills at Shushtar, Iran.",
+ "summary": "In the south-west of Iran, about 268, a Persian king has a wild river tamed. Thousands of Roman prisoners were settled in this land, and old books say that they built its great bridge. Follow the water from the bridge to the castle, the fields, and the mills it still drove sixteen centuries later.",
  "reviewed": "2026-12-29",
  "frame": {
+  "_doc": "x to true east, y to true north, z in metres above the pool of the mills.",
   "origin": {
    "lat": 32.0455,
    "lng": 48.8585
   },
-  "plan_north": 0,
+  "plan_north_west_of_true_north_deg": 0,
   "placement": {
    "label": "unchecked",
-   "why": "",
+   "why": "Rivers, dams and canals lie as on the map of today. Heights come from a survey from space with a point every 30 metres. We have not checked either on the ground.",
    "sources": [
-    "unesco"
+    "osm",
+    "dem"
    ]
   }
  },
  "phases": [
   {
-   "id": "city",
-   "name": "The river divided",
-   "from": 270,
-   "to": 1000,
-   "year": 272,
-   "date": "about 272 CE",
-   "text": "x",
+   "id": "bridge",
+   "name": "The great bridge",
+   "from": null,
+   "to": 269,
+   "year": 268,
+   "date": "about 268 CE",
+   "text": "Shushtar in Khuzestan, in the south-west of Iran, under King Shapur the First. A stone bridge that is also a dam is nearly finished. The year is our choice: the bridge has never been dated in a laboratory.",
    "start": {
     "at": [
-     -14,
-     582
+     -1125,
+     860
     ],
     "look": [
-     180,
-     680,
-     10
-    ]
+     -1062,
+     930,
+     9
+    ],
+    "above": {
+     "from": [
+      -1270,
+      700,
+      95
+     ],
+     "look": [
+      -1035,
+      850,
+      8
+     ],
+     "secs": 13
+    }
+   },
+   "onward": {
+    "to": "city",
+    "say": "Go on to where the river divides"
    },
    "sources": [
+    "unesco",
+    "maresca"
+   ]
+  },
+  {
+   "id": "city",
+   "name": "The divided river",
+   "from": 270,
+   "to": 1880,
+   "year": 272,
+   "date": "about 272 CE",
+   "text": "Shushtar, in the south-west of Iran, a few years after the great bridge. A dam cuts the river in two, and tunnels under the castle lead water to the fields. The castle and the houses are our picture.",
+   "start": {
+    "at": [
+     118,
+     634
+    ],
+    "look": [
+     196,
+     684,
+     8
+    ],
+    "above": {
+     "from": [
+      330,
+      560,
+      80
+     ],
+     "look": [
+      120,
+      690,
+      8
+     ],
+     "secs": 11
+    }
+   },
+   "onward": {
+    "to": "mills",
+    "say": "Go on to the mills"
+   },
+   "sources": [
+    "unesco",
+    "sharifi"
+   ]
+  },
+  {
+   "id": "mills",
+   "name": "The mills",
+   "from": 1881,
+   "to": null,
+   "year": 1882,
+   "date": "January 1882",
+   "text": "Shushtar, in the south-west of Iran. The smaller arm of the river falls through the rock into a gorge full of mills, as the traveller Jane Dieulafoy saw them in January 1882. The water still falls here today.",
+   "start": {
+    "at": [
+     4.0,
+     -80.2
+    ],
+    "look": [
+     25,
+     -106,
+     3.4
+    ],
+    "above": {
+     "from": [
+      -34,
+      -205,
+      58
+     ],
+     "look": [
+      0,
+      -112,
+      3
+     ],
+     "secs": 11
+    }
+   },
+   "sources": [
+    "dieulafoy",
     "unesco"
    ]
   }
@@ -53,255 +151,1883 @@
   "disagree": "Specialists disagree",
   "illustration": "Illustration"
  },
- "buildings": [
-  {
-   "id": "land",
-   "name": "The land"
-  },
-  {
-   "id": "gorgeworks",
-   "name": "The water works"
-  },
-  {
-   "id": "town",
-   "name": "The town"
-  }
- ],
+ "buildings": {
+  "land": "The land",
+  "water": "The canals",
+  "bridge": "The dam-bridge",
+  "camp": "The camp",
+  "dam": "The dividing dam",
+  "castle": "The castle",
+  "town": "The town",
+  "mills": "The mills",
+  "life": "Daily life",
+  "sound": "Sound"
+ },
  "elements": [
   {
    "id": "land",
    "building": "land",
    "name": "The land",
-   "evidence": "reconstructed",
+   "evidence": "survives",
    "label": "unchecked",
-   "what": "The land.",
+   "what": "The plain of Khuzestan, where the Karun leaves the mountains.",
    "assumed": [
-    "The exact shape."
+    "Heights are measured from space every 30 metres. Banks, ledges and small hollows are ours.",
+    "How green the land was, and every tuft of grass."
    ],
    "sources": [
     {
-     "id": "unesco",
-     "says": "Named and measured in the file."
-    }
-   ],
-   "phases": {
-    "city": "standing"
-   }
-  },
-  {
-   "id": "town",
-   "building": "town",
-   "name": "The town",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The town.",
-   "assumed": [
-    "The exact shape."
-   ],
-   "sources": [
+     "id": "dem",
+     "says": "Heights of the ground."
+    },
     {
-     "id": "unesco",
-     "says": "Named and measured in the file."
+     "id": "osm",
+     "says": "Courses of the rivers and canals today."
     }
    ],
    "phases": {
-    "city": "standing"
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
    }
   },
   {
    "id": "river",
    "building": "land",
    "name": "The Karun",
-   "evidence": "reconstructed",
+   "evidence": "survives",
    "label": "unchecked",
-   "what": "The Karun.",
+   "what": "The great river of the region. Its larger arm runs west of the town.",
    "assumed": [
-    "The exact shape."
+    "We follow today’s banks. The river has moved since.",
+    "How high the water stood."
    ],
    "sources": [
     {
+     "id": "osm",
+     "says": "The banks of today."
+    },
+    {
      "id": "unesco",
-     "says": "Named and measured in the file."
+     "says": "The dam sends about four parts of the river west and two parts east."
     }
    ],
    "phases": {
-    "city": "standing"
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
    }
   },
   {
    "id": "gargar",
-   "building": "gorgeworks",
-   "name": "The Gargar canal",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The Gargar canal.",
+   "building": "water",
+   "name": "The Gargar",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The smaller, eastern arm of the river, cut into rock beside the town.",
    "assumed": [
-    "The exact shape."
+    "Its line is that of today.",
+    "That it already ran in 268. Some scholars date it to these kings, some earlier, and one study asks if it began as a natural stream."
    ],
    "sources": [
     {
      "id": "unesco",
-     "says": "Named and measured in the file."
+     "says": "About 20 to 90 metres wide. Pick marks still show in the rock."
+    },
+    {
+     "id": "soroush",
+     "says": "What it was dug for is still discussed."
     }
    ],
    "phases": {
-    "city": "standing"
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
    }
   },
   {
    "id": "dariun",
-   "building": "gorgeworks",
+   "building": "water",
    "name": "The Dariun canal",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The Dariun canal.",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Leaves the river through tunnels under the castle and waters the farmland south of the town.",
    "assumed": [
-    "The exact shape."
+    "Its line is that of today.",
+    "That it already ran in 268."
    ],
    "sources": [
     {
      "id": "unesco",
-     "says": "Named and measured in the file."
+     "says": "Its name is said to come from King Darius. The main tunnel is 135 metres long, about 4 by 4 metres."
+    },
+    {
+     "id": "chronicle",
+     "says": "A chronicle of the 600s names a canal of Darius here."
     }
    ],
    "phases": {
-    "city": "standing"
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
    }
   },
   {
    "id": "palms",
    "building": "land",
    "name": "Palms and fruit trees",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "Palms and fruit trees.",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Date palms, figs, pomegranates and almonds.",
    "assumed": [
-    "The exact shape."
+    "Where each tree stands. We chose kinds that grow here and are named in old books."
+   ],
+   "sources": [
+    {
+     "id": "muqaddasi",
+     "says": "Praised the grapes, oranges and dates of Shushtar in the 980s."
+    },
+    {
+     "id": "dieulafoy",
+     "says": "Saw palms and orange trees by the river in 1882."
+    }
+   ],
+   "phases": {
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "bridge",
+   "building": "bridge",
+   "name": "The dam-bridge",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A stone bridge of 44 large openings, 43 small ones between them, about 543 metres long. Ruins of it still stand.",
+   "assumed": [
+    "Its first arches are lost. We drew round ones; the pointed brick arches seen today are later repairs.",
+    "Its line, which we drew along the weir on the map.",
+    "That it was built from north to south.",
+    "The year 268. We found no laboratory date for the bridge."
    ],
    "sources": [
     {
      "id": "unesco",
-     "says": "Named and measured in the file."
+     "says": "Length, width of 10 to 15 metres, height of 8 metres, number of openings."
+    },
+    {
+     "id": "maresca",
+     "says": "Which parts are of the first building time."
     }
    ],
    "phases": {
-    "city": "standing"
+    "bridge": "standing",
+    "city": "absent",
+    "mills": "absent"
+   }
+  },
+  {
+   "id": "weir",
+   "building": "bridge",
+   "name": "The paved river bed",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The bed under the bridge is paved with stone, so that the water cannot dig the piers out. It also holds the river up, like a low dam.",
+   "assumed": [
+    "Its thickness and edge.",
+    "How much of the river ran over it."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Large slabs, held by iron and lead, pave the bed under the bridge."
+    }
+   ],
+   "phases": {
+    "bridge": "standing",
+    "city": "absent",
+    "mills": "absent"
+   }
+  },
+  {
+   "id": "works",
+   "building": "bridge",
+   "name": "The building yard",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Cut stones, a crane, timber frames under the new arches, a hearth for melting lead and heaps for mortar.",
+   "assumed": [
+    "All of it. Such a yard must have been here, but nothing of it was found or described.",
+    "The crane is a kind that Roman builders used."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "The blocks were tied by iron clamps set in lead."
+    },
+    {
+     "id": "vitruvius",
+     "says": "Describes a crane of two beams with a pulley and a drum."
+    }
+   ],
+   "phases": {
+    "bridge": "standing",
+    "city": "absent",
+    "mills": "absent"
+   }
+  },
+  {
+   "id": "camp",
+   "building": "camp",
+   "name": "The camp",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Tents for the men who build the bridge, and for their families.",
+   "assumed": [
+    "All of it. We do not know where the prisoners slept, or for how long."
+   ],
+   "sources": [
+    {
+     "id": "skz",
+     "says": "The king settled people from the Roman empire in Khuzestan."
+    }
+   ],
+   "phases": {
+    "bridge": "standing",
+    "city": "absent",
+    "mills": "absent"
    }
   },
   {
    "id": "splitter",
-   "building": "gorgeworks",
-   "name": "The splitting dam",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The splitting dam.",
+   "building": "dam",
+   "name": "The dividing dam",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A stone dam across the river’s eastern arm, called Mizan, “the balance”. Water passes through nine openings.",
    "assumed": [
-    "The exact shape."
+    "Its line is that of today. How the openings looked about 270 is ours.",
+    "That it stood by 272."
    ],
    "sources": [
     {
      "id": "unesco",
-     "says": "Named and measured in the file."
+     "says": "About 390 metres long, up to 4.5 metres high, with nine openings."
+    },
+    {
+     "id": "sharifi",
+     "says": "Another study gives 523 metres and ten openings."
     }
    ],
    "phases": {
-    "city": "standing"
+    "bridge": "absent",
+    "city": "standing",
+    "mills": "absent"
    }
   },
   {
-   "id": "tower",
-   "building": "gorgeworks",
-   "name": "The lookout tower",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The lookout tower.",
+   "id": "town",
+   "building": "town",
+   "name": "The town",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Low houses of mud brick with flat roofs, and in 1882 of brick.",
    "assumed": [
-    "The exact shape."
+    "Every house. We know that people lived here; we do not know their houses about 270."
    ],
    "sources": [
     {
-     "id": "unesco",
-     "says": "Named and measured in the file."
+     "id": "dieulafoy",
+     "says": "Describes the lanes and ruined houses of 1882."
     }
    ],
    "phases": {
-    "city": "standing"
+    "bridge": "absent",
+    "city": "standing",
+    "mills": "standing"
    }
   },
   {
    "id": "castle",
-   "building": "gorgeworks",
-   "name": "The castle",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The castle.",
+   "building": "castle",
+   "name": "The castle Salasel",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A castle on the rock above the river. The hall with one great vault follows palaces of the same kings elsewhere.",
    "assumed": [
-    "The exact shape."
+    "Its walls, towers, hall and rooms. Only the place, and parts of much later buildings, are known."
    ],
    "sources": [
     {
      "id": "unesco",
-     "says": "Named and measured in the file."
+     "says": "The castle area covers about 3.5 hectares today."
+    },
+    {
+     "id": "dieulafoy",
+     "says": "In 1882 the lower walls toward the town were of stone and held to be of these kings’ time."
     }
    ],
    "phases": {
-    "city": "standing"
+    "bridge": "absent",
+    "city": "standing",
+    "mills": "absent"
    }
   },
   {
    "id": "castlerock",
-   "building": "gorgeworks",
+   "building": "castle",
    "name": "The rock of the castle",
-   "evidence": "reconstructed",
+   "evidence": "survives",
    "label": "unchecked",
-   "what": "The rock of the castle.",
+   "what": "A low cliff above the river.",
    "assumed": [
-    "The exact shape."
+    "The shape of the cliff."
    ],
    "sources": [
     {
-     "id": "unesco",
-     "says": "Named and measured in the file."
+     "id": "osm",
+     "says": "Its place."
+    },
+    {
+     "id": "dieulafoy",
+     "says": "The castle stands on a rocky plateau."
     }
    ],
    "phases": {
-    "city": "standing"
+    "bridge": "absent",
+    "city": "standing",
+    "mills": "absent"
    }
   },
   {
    "id": "intakes",
-   "building": "gorgeworks",
-   "name": "The tunnels of the Dariun",
-   "evidence": "reconstructed",
-   "label": "unchecked",
-   "what": "The tunnels of the Dariun.",
+   "building": "castle",
+   "name": "The tunnels under the castle",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Openings in the cliff that let the river into the Dariun canal.",
    "assumed": [
-    "The exact shape."
+    "We show two of the eight openings, and a few metres of each tunnel.",
+    "That they were open by 272."
    ],
    "sources": [
     {
      "id": "unesco",
-     "says": "Named and measured in the file."
+     "says": "Eight openings along 150 metres of rock."
     }
    ],
    "phases": {
-    "city": "standing"
+    "bridge": "absent",
+    "city": "standing",
+    "mills": "absent"
+   }
+  },
+  {
+   "id": "gorge",
+   "building": "mills",
+   "name": "The gorge",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "A deep hollow in the rock below the town, where the water of the Gargar falls back to the river.",
+   "assumed": [
+    "Every ledge and crag. We had no survey of the rock."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "About 20 metres below the town."
+    },
+    {
+     "id": "osm",
+     "says": "The outline of the pool."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "tunnels",
+   "building": "mills",
+   "name": "The three tunnels",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Three tunnels lead water from above the dam, through the rock and under the town, to the mills.",
+   "assumed": [
+    "We show their mouths, not the whole tunnels."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "About 360, 150 and 100 metres long."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "canals",
+   "building": "mills",
+   "name": "The mill canals",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Open channels along the ledges bring water to each mill.",
+   "assumed": [
+    "Their exact lines and widths."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Plan of the mill area."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "pool",
+   "building": "mills",
+   "name": "The pool",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "All the water ends in one pool and flows on in the Gargar.",
+   "assumed": [
+    "Its depth."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Its outline."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "dam",
+   "building": "mills",
+   "name": "The Gargar dam",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A dam that is a bridge too. It lifts the water so that it runs into the tunnels.",
+   "assumed": [
+    "How it looked in 1882. It was rebuilt in later centuries and raised in the 1940s."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "83 metres long, 12 metres wide, 6 metres high."
+    },
+    {
+     "id": "dieulafoy",
+     "says": "Her picture shows it closing the gorge."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "way",
+   "building": "mills",
+   "name": "The way down",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Steps and paths between the ledges.",
+   "assumed": [
+    "Their course."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Old stairs lead down between the mills."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "greatstair",
+   "building": "mills",
+   "name": "The great stair",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A long stair cut in the rock, from the town down to the water.",
+   "assumed": [
+    "Its course and the size of the steps."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Old stairs lead down between the mills."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "doublebridge",
+   "building": "mills",
+   "name": "The footbridge",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A small bridge over a mill canal.",
+   "assumed": [
+    "Its shape."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Bridges join the ledges."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "mills",
+   "building": "mills",
+   "name": "The mills",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Small houses of stone and brick on the ledges. Water falls through a round shaft and turns a wheel under the floor.",
+   "assumed": [
+    "Where each mill stood, and its shape. We follow one published drawing and a picture printed in 1887.",
+    "Their number. Counts run from 14 to about 50."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Plan and section of a mill."
+    },
+    {
+     "id": "dieulafoy",
+     "says": "Describes long rows of mills, one above another."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "millstones",
+   "building": "mills",
+   "name": "The millstones",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Two round stones. The lower one lies still, the upper one turns.",
+   "assumed": [
+    "Their size, and the wooden box that holds the grain."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Section of a mill."
+    },
+    {
+     "id": "millsarchive",
+     "says": "How the mills of Shushtar worked."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Builders, prisoners, guards, townspeople and millers. They are nobody’s portrait.",
+   "assumed": [
+    "Faces, clothes and where they stand. The Persian dress follows rock carvings of these kings, the Roman dress pictures from Roman towns."
+   ],
+   "sources": [
+    {
+     "id": "skz",
+     "says": "Romans were settled here."
+    },
+    {
+     "id": "maresca",
+     "says": "Persian and Roman ways of building meet in the bridge."
+    }
+   ],
+   "phases": {
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Animals",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Oxen, horses, sheep, dogs, ducks and doves.",
+   "assumed": [
+    "Where they stand, and how many."
+   ],
+   "sources": [
+    {
+     "id": "dieulafoy",
+     "says": "Met large herds near the town in 1882."
+    }
+   ],
+   "phases": {
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
+   }
+  },
+  {
+   "id": "music",
+   "building": "sound",
+   "name": "Sound",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Water, wind and birds.",
+   "assumed": [
+    "All of it is made by a computer. It is loud where the water falls and soft away from it."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Calls the sound of the water the daily music of the townspeople’s lives."
+    }
+   ],
+   "phases": {
+    "bridge": "standing",
+    "city": "standing",
+    "mills": "standing"
    }
   }
  ],
- "guessed": [],
- "not_shown": [],
- "finds": [],
- "marks": [],
- "path": {},
+ "not_shown": [
+  {
+   "name": "The mills of Shapur’s time",
+   "why": "We found nothing that tells how they looked, or if they were already here. The first mention we found is from about 950.",
+   "sources": [
+    "unesco"
+   ]
+  },
+  {
+   "name": "The power station, the ice factory, the pump and the stair of the last century",
+   "why": "They were built in the gorge from the 1940s on, after the time that we show.",
+   "sources": [
+    "unesco"
+   ]
+  },
+  {
+   "name": "The eight-sided tower by the dividing dam",
+   "why": "It is much younger than 272. What it was for is debated.",
+   "sources": [
+    "unesco"
+   ]
+  },
+  {
+   "name": "The cellars and the Mandaean sanctuary",
+   "why": "Both are real. We tell of them and do not show them, because we had no measured drawings.",
+   "sources": [
+    "unesco"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "The dam-bridge",
+   "elements": [
+    "bridge"
+   ],
+   "found": true,
+   "phases": [
+    "bridge"
+   ],
+   "outline": [
+    [
+     -1108.16,
+     1087.05
+    ],
+    [
+     -1097.69,
+     1029.8
+    ],
+    [
+     -1080.96,
+     971.24
+    ],
+    [
+     -1062.39,
+     914.88
+    ],
+    [
+     -1047.77,
+     857
+    ],
+    [
+     -1035.59,
+     798.47
+    ],
+    [
+     -1026.23,
+     739.51
+    ],
+    [
+     -1018.49,
+     670.19
+    ],
+    [
+     -1007.33,
+     671.19
+    ],
+    [
+     -1015.13,
+     741
+    ],
+    [
+     -1024.58,
+     800.53
+    ],
+    [
+     -1036.85,
+     859.48
+    ],
+    [
+     -1051.62,
+     917.93
+    ],
+    [
+     -1070.58,
+     975.44
+    ],
+    [
+     -1086.74,
+     1032.17
+    ],
+    [
+     -1097.13,
+     1089.01
+    ]
+   ]
+  },
+  {
+   "name": "The dividing dam",
+   "elements": [
+    "splitter"
+   ],
+   "found": true,
+   "phases": [
+    "city"
+   ],
+   "outline": [
+    [
+     346,
+     746.6
+    ],
+    [
+     300,
+     723.6
+    ],
+    [
+     240,
+     694.6
+    ],
+    [
+     170,
+     664.6
+    ],
+    [
+     100,
+     638.6
+    ],
+    [
+     40,
+     610.6
+    ],
+    [
+     -18,
+     589
+    ],
+    [
+     -20,
+     595.4
+    ],
+    [
+     40,
+     617.4
+    ],
+    [
+     100,
+     645.4
+    ],
+    [
+     170,
+     671.4
+    ],
+    [
+     240,
+     701.4
+    ],
+    [
+     300,
+     730.4
+    ],
+    [
+     345,
+     753
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "works",
+  "camp",
+  "castle",
+  "town",
+  "people",
+  "animals",
+  "palms"
+ ],
+ "finds": [
+  {
+   "id": "cameo",
+   "name": "The capture, cut in stone",
+   "phases": [
+    "bridge"
+   ],
+   "at": [
+    -967.28,
+    798.35,
+    9.6
+   ],
+   "reach": 12,
+   "museum": {
+    "what": "Sardonyx cameo, about 10 cm wide",
+    "date": "about 260 CE",
+    "holder": "Bibliothèque nationale de France, Paris",
+    "number": "Babelon 360",
+    "credit": "Cabinet des Médailles",
+    "rights": "Photo: Marie-Lan Nguyen, CC BY 2.5, Wikimedia Commons.",
+    "url": "https://commons.wikimedia.org/wiki/File:Cameo_Shapur_Valerianus_Bab360_CdM_Paris.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Cameo_Shapur_Valerianus_Bab360_CdM_Paris.jpg",
+    "alt": "Two riders face to face; the one with the large round crown grips the wrist of the other"
+   },
+   "text": [
+    "A Persian king on the left grips the wrist of a Roman emperor. To take somebody by the wrist was to make them your prisoner.",
+    "It is usually read as Shapur and Valerian. We do not know who ordered it."
+   ],
+   "sources": [
+    {
+     "id": "cameo",
+     "says": "What it shows and where it is."
+    }
+   ]
+  },
+  {
+   "id": "pont",
+   "name": "The bridge, as a traveller saw it",
+   "phases": [
+    "bridge"
+   ],
+   "at": [
+    -1014.81,
+    704.69,
+    15.6
+   ],
+   "reach": 12,
+   "museum": {
+    "what": "Wood engraving in a book",
+    "date": "printed in 1887, after the journey of 1882",
+    "holder": "Jane Dieulafoy, La Perse, la Chaldée et la Susiane",
+    "credit": "Drawn by Barclay, engraved by Kohl, after a photograph",
+    "rights": "Public domain. Scan: Project Gutenberg.",
+    "url": "https://www.gutenberg.org/ebooks/62108",
+    "image": "/places/shushtar/pictures/pont.webp",
+    "alt": "A long, winding bridge of pointed arches over rushing water, with a town behind"
+   },
+   "text": [
+    "The arches are pointed here: later builders had repaired them. But the long curve, the stepped water and the castle on the far bank are the same.",
+    "Three years later, a flood broke the bridge for good."
+   ],
+   "sources": [
+    {
+     "id": "dieulafoy",
+     "says": "The picture and the visit."
+    },
+    {
+     "id": "unesco",
+     "says": "The last break in 1885."
+    }
+   ]
+  },
+  {
+   "id": "plate",
+   "name": "A king on silver",
+   "phases": [
+    "city"
+   ],
+   "at": [
+    -672,
+    640,
+    19
+   ],
+   "reach": 16,
+   "museum": {
+    "what": "Silver with gold, 21.9 cm across",
+    "date": "about 450 to 550 CE",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "34.33",
+    "credit": "Fletcher Fund, 1934",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/322973",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/322973/2485152/main-image",
+    "alt": "Round silver plate: a crowned king on a galloping horse shoots at rams"
+   },
+   "text": [
+    "The kings after Shapur sent plates like this to other courts. The king hunts, and never misses.",
+    "It is about two hundred years younger than this scene, and it is not from Shushtar."
+   ],
+   "sources": [
+    {
+     "id": "metplate",
+     "says": "Date, size and meaning."
+    }
+   ]
+  },
+  {
+   "id": "moulins",
+   "name": "The mills, as a traveller saw them",
+   "phases": [
+    "mills"
+   ],
+   "at": [
+    6.2,
+    -83.5,
+    9
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Wood engraving in a book",
+    "date": "printed in 1887, after the journey of 1882",
+    "holder": "Jane Dieulafoy, La Perse, la Chaldée et la Susiane",
+    "credit": "Drawn by Taylor, engraved by Hildibrand, after a photograph",
+    "rights": "Public domain. Scan: Project Gutenberg.",
+    "url": "https://www.gutenberg.org/ebooks/62108",
+    "image": "/places/shushtar/pictures/moulins.webp",
+    "alt": "A river gorge closed by a dam, small domed houses on the left bank, waterfalls from the cliffs"
+   },
+   "text": [
+    "The picture that we built this gorge from. The dam closes the far end, small houses with domes climb the left side, and water falls out of the rock."
+   ],
+   "sources": [
+    {
+     "id": "dieulafoy",
+     "says": "The picture and the visit."
+    }
+   ]
+  }
+ ],
+ "music": [],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
+  "respell": {
+   "half a kilometre": "half a kilometer",
+   "268": "two hundred and sixty eight",
+   "260": "two hundred and sixty",
+   "1885": "eighteen eighty five",
+   "1882": "eighteen eighty two",
+   "1000": "one thousand",
+   "641": "six forty one",
+   "933": "nine thirty three",
+   "1690": "sixteen ninety",
+   "1694": "sixteen ninety four",
+   "2009": "two thousand and nine",
+   "950": "nine fifty",
+   "800s": "eight hundreds",
+   "900s": "nine hundreds",
+   "270": "two hundred and seventy",
+   "135 metres": "one hundred and thirty five metres",
+   "UNESCO’s": "Unesco’s",
+   "UNESCO": "Unesco"
+  }
+ },
+ "voices": [],
+ "path": {
+  "bridge": [
+   {
+    "title": "Where are we?",
+    "at": [
+     -1125,
+     860
+    ],
+    "look": [
+     -1062,
+     930,
+     9
+    ],
+    "elements": [
+     "bridge",
+     "river"
+    ],
+    "text": "You are standing beside the river Karun, in the south-west of Iran. The land here is called Khuzestan. The town of Shushtar lies behind the river, to your right. The year is about 268. Rome rules the lands round the Mediterranean. Persia rules from here far into the east, and its king is Shapur the First. In front of you, his men are finishing something that this land has never seen. It is a bridge half a kilometre long. And it is a dam as well. Look at its feet. The river does not run under the bridge. It climbs over a floor of stone, and falls.",
+    "know": "The bridge still stands in part. Old writers tie it to King Shapur, and its oldest stones fit his time. No laboratory has dated it, so the year is our choice.",
+    "shows": [
+     {
+      "on": "The town of Shushtar",
+      "look": [
+       -700,
+       640,
+       16
+      ],
+      "lens": 1.6
+     },
+     {
+      "on": "In front of you",
+      "look": [
+       -1062,
+       930,
+       9
+      ]
+     },
+     {
+      "on": "It climbs over",
+      "look": [
+       -1076,
+       895,
+       6.5
+      ],
+      "lens": 1.7
+     }
+    ],
+    "via": []
+   },
+   {
+    "title": "Stone on stone",
+    "at": [
+     -1038.19,
+     647.96
+    ],
+    "look": [
+     -1017.21,
+     662.31,
+     13
+    ],
+    "elements": [
+     "works",
+     "bridge"
+    ],
+    "text": "The last arches are going up. First comes the wood. Carpenters build a frame in the shape of the arch, and the stones are laid on top of it. When the last stone is in, the arch holds itself, and the frame is pulled away. See the block hanging in the air? Some blocks here are two metres long. Men on a rope lift them. Below your feet, the river bed is dry. Before anyone could build, the water had to be led away. So this great bridge began with a hole in the ground, and with patience. The poet Ferdowsi says that it took three years.",
+    "know": "Blocks up to two metres long are recorded. The crane and the wooden frames are our picture of how such work was done. Ferdowsi wrote about the year 1000, more than seven centuries later.",
+    "shows": [
+     {
+      "on": "First comes the wood",
+      "look": [
+       -1014.13,
+       661.56,
+       11
+      ],
+      "lens": 1.6
+     },
+     {
+      "on": "See the block",
+      "look": [
+       -1016.41,
+       662.37,
+       14.2
+      ],
+      "lens": 2.4
+     },
+     {
+      "on": "Men on a rope",
+      "look": [
+       -1038.13,
+       660.58,
+       9.6
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "Below your feet",
+      "look": [
+       -1022.25,
+       632.19,
+       8.2
+      ]
+     }
+    ],
+    "via": [
+     [
+      -1053,
+      680
+     ]
+    ]
+   },
+   {
+    "title": "Iron and lead",
+    "at": [
+     -1017.95,
+     582.39
+    ],
+    "look": [
+     -1012.01,
+     584.73,
+     9.2
+    ],
+    "elements": [
+     "works",
+     "weir"
+    ],
+    "text": "Look closely at the newest stones. A bar of iron, as long as your forearm, ties each block to its neighbour. Its ends are bent and sit in holes. Then hot lead is poured round them. Why lead? Iron alone would rust and work loose, and a flood would find the gap. The lead closes it. The floor under the bridge is made in the same way. Water that falls wants to dig. Without that floor, it would eat the ground from under the piers. A river never stops trying. In 1885 a flood broke the bridge for the last time, after some sixteen hundred years.",
+    "know": "The clamps, the lead and the paved floor are recorded at the ruin. The bridge was broken and repaired many times. Its pointed brick arches of today are from later repairs.",
+    "shows": [
+     {
+      "on": "Look closely",
+      "look": [
+       -1012.01,
+       584.73,
+       9.25
+      ],
+      "lens": 2.2
+     },
+     {
+      "on": "The floor under",
+      "look": [
+       -1015.89,
+       624.53,
+       8.4
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "A river never stops",
+      "look": [
+       -1018.2,
+       684.24,
+       11
+      ]
+     }
+    ],
+    "via": []
+   },
+   {
+    "title": "The people who could not go home",
+    "at": [
+     -964.98,
+     792.09
+    ],
+    "look": [
+     -967.28,
+     798.35,
+     10
+    ],
+    "elements": [
+     "camp",
+     "people"
+    ],
+    "text": "Listen to them. They are far from home. Eight years ago, the Roman emperor Valerian marched against Persia with a great army. Near the city of Edessa he lost, and Shapur took him alive. No Roman emperor had ever been captured before. The king was proud of it. He had it cut in stone, in three languages. With our own hands, he says, we took him prisoner. Then he names the lands where he settled the people that he carried off. Khuzestan is one of them. These were not only soldiers. Whole families came from the towns that he took. They lost their homes. Here, they had to begin again.",
+    "know": "The king’s own words survive at Naqsh-e Rostam. They say that Romans were settled in Khuzestan. They do not say who built this bridge. That story comes from later books, and most scholars find it likely.",
+    "shows": [
+     {
+      "on": "Near the city of Edessa",
+      "look": [
+       -967.28,
+       798.35,
+       10
+      ],
+      "find": "cameo"
+     },
+     {
+      "on": "These were not only",
+      "look": [
+       -963.76,
+       773.16,
+       10
+      ],
+      "lens": 1.4
+     }
+    ],
+    "via": [
+     [
+      -1019.95,
+      672.39
+     ],
+     [
+      -965.95,
+      792.39
+     ]
+    ]
+   },
+   {
+    "title": "Did an emperor build this?",
+    "at": [
+     -1016.15,
+     708.56
+    ],
+    "look": [
+     -700,
+     640,
+     18
+    ],
+    "elements": [
+     "bridge",
+     "people"
+    ],
+    "text": "People here call an old dam of this river the emperor’s dam. For more than a thousand years, a story has been told. The captured emperor himself, it says, had to build it, and won his freedom. Is it true? We cannot say so. Nobody wrote it down until six centuries later. A Roman writer who hated Valerian tells a crueller tale, with no bridge in it. Ferdowsi tells a kinder one. In his poem, the builder is a captive called Baranush. The king says to him: we shall all return to dust, but the bridge will remain. Baranush builds it, and goes home. And look at the piers. They are shaped in a Persian way, by people who knew this river. It took both.",
+    "know": "That Valerian worked here is an old tradition, not a proven fact. The first books that tell it are from the 800s. The kinds of pier, and the choice of ground, point to local builders beside the Romans.",
+    "shows": [
+     {
+      "on": "The captured emperor",
+      "look": [
+       -1030.09,
+       799.5,
+       15.5
+      ]
+     },
+     {
+      "on": "In his poem",
+      "look": [
+       -986.94,
+       711.88,
+       12
+      ],
+      "find": "pont"
+     },
+     {
+      "on": "And look at the piers",
+      "look": [
+       -1029.97,
+       749.04,
+       14
+      ],
+      "lens": 1.2
+     }
+    ],
+    "via": [
+     [
+      -1024.98,
+      736.09
+     ],
+     [
+      -1031.78,
+      735.76
+     ],
+     [
+      -1029.66,
+      719.02
+     ],
+     [
+      -1027.83,
+      703.23
+     ],
+     [
+      -1026.15,
+      687.44
+     ],
+     [
+      -1024.62,
+      673.63
+     ],
+     [
+      -1021.55,
+      671.92
+     ],
+     [
+      -1015.08,
+      672.5
+     ],
+     [
+      -1014.22,
+      690.66
+     ]
+    ]
+   }
+  ],
+  "city": [
+   {
+    "title": "Cutting a river in two",
+    "at": [
+     118,
+     634
+    ],
+    "look": [
+     196,
+     684,
+     8
+    ],
+    "elements": [
+     "splitter",
+     "gargar",
+     "river"
+    ],
+    "text": "We have moved a few years on, and two kilometres up the river. This is where everything begins. The Karun comes down from the mountains, and here a dam cuts it in two. People call it Mizan, the balance. About four parts of the water go west, past the castle and down to the great bridge. About two parts go east, through these openings, into a channel cut beside the town. So Shushtar has a river on each side. Why go to such trouble? Because one wild river is a danger. Two quiet ones guard a town, turn its mills and water its fields.",
+    "know": "The dam and its shares of four and two are recorded. Its date is not certain. Some scholars think that the eastern channel is older than Shapur, and one asks if it began as a natural stream.",
+    "shows": [
+     {
+      "on": "The Karun comes down",
+      "look": [
+       120,
+       760,
+       10
+      ]
+     },
+     {
+      "on": "About two parts",
+      "look": [
+       196,
+       684,
+       8
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "So Shushtar has",
+      "look": [
+       -120,
+       520,
+       14
+      ]
+     }
+    ],
+    "via": []
+   },
+   {
+    "title": "The castle above the water",
+    "at": [
+     -671.5,
+     614
+    ],
+    "look": [
+     -672,
+     645,
+     23
+    ],
+    "elements": [
+     "castle",
+     "people"
+    ],
+    "text": "This is the castle, Salasel. Its hall is one great vault, open on the side of the court. The kings of Persia loved such halls. In the summer it can reach fifty degrees here, so people also cut rooms deep into the rock below, where the river keeps the air cool. In 1882, a traveller called Jane Dieulafoy came to Shushtar. Her guides showed her the castle and told her, as if it were last year, that the emperor Valerian had lived behind these walls for ten years. No old document says so. But sixteen centuries later, people here had not forgotten him.",
+    "know": "The place of the castle is known. These walls and this hall are our picture, after other palaces of the same kings. The cellars are real, but nobody has dated them, and we do not show them.",
+    "shows": [
+     {
+      "on": "Its hall is one",
+      "look": [
+       -672,
+       645,
+       23
+      ]
+     },
+     {
+      "on": "In 1882, a traveller",
+      "look": [
+       -700,
+       640,
+       20
+      ],
+      "find": "plate"
+     },
+     {
+      "on": "that the emperor",
+      "look": [
+       -668,
+       634,
+       19
+      ],
+      "lens": 1.3
+     }
+    ],
+    "via": [],
+    "above": 70
+   },
+   {
+    "title": "A river under the hill",
+    "at": [
+     -783,
+     592
+    ],
+    "look": [
+     -757,
+     602,
+     8.5
+    ],
+    "elements": [
+     "dariun",
+     "intakes",
+     "castlerock"
+    ],
+    "text": "Down there, water comes out of the hill. The great bridge holds the river up, by two or three metres. That is just enough. The water finds holes in the cliff under the castle, runs through the rock for more than a hundred metres, and comes out here as a canal. It carries the name of a king who was already long dead in Shapur’s time: Darius, who built Persepolis. A town with water under its walls has a weak place too. In about 641, an Arab army lay before Shushtar for a long time. Then somebody showed them the way of the water. Men went in through it by night, and opened the gates.",
+    "know": "The tunnel and its 135 metres are recorded. That it goes back to Darius rests on its name. A chronicle written within a generation of the siege, and later Arab books, tell how the town fell, each a little differently.",
+    "shows": [
+     {
+      "on": "Down there",
+      "look": [
+       -757,
+       602,
+       8
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "holes in the cliff",
+      "look": [
+       -700,
+       640,
+       24
+      ]
+     },
+     {
+      "on": "Men went in",
+      "look": [
+       -757,
+       602,
+       8
+      ],
+      "lens": 2.2
+     }
+    ],
+    "via": [
+     [
+      -671.4,
+      582
+     ],
+     [
+      -675.5,
+      575
+     ],
+     [
+      -745,
+      574
+     ],
+     [
+      -772,
+      582
+     ]
+    ]
+   },
+   {
+    "title": "What it was all for",
+    "at": [
+     -792,
+     574
+    ],
+    "look": [
+     -850,
+     530,
+     8
+    ],
+    "elements": [
+     "dariun",
+     "palms",
+     "animals"
+    ],
+    "text": "And this is what it was all for. Wheat, dates, grapes and green grass, in a land where it hardly rains from May to October. Everything that you have seen, the dam, the bridge and the tunnel, was made so that water would stand here, in a ditch, beside a palm. Seven hundred years after Shapur, a traveller called Muqaddasi wrote of the vines, the oranges and the dates of Shushtar. The town was famous for something else as well: fine woven silk. In 933, it was chosen to make the cloth that covers the Kaaba, in Mecca. All of it hung on stone, lead, and people who kept repairing.",
+    "know": "Which fields were sown about 270 is not known. We chose plants that old writers name for this land. Books from the 900s on name the silk; that the town was chosen in 933 we read in a modern summary.",
+    "shows": [
+     {
+      "on": "And this is what",
+      "look": [
+       -850,
+       530,
+       8
+      ]
+     },
+     {
+      "on": "the dam, the bridge",
+      "look": [
+       -745,
+       610,
+       16
+      ]
+     },
+     {
+      "on": "beside a palm",
+      "look": [
+       -815,
+       556,
+       9
+      ]
+     }
+    ],
+    "via": []
+   }
+  ],
+  "mills": [
+   {
+    "title": "A wall of water",
+    "at": [
+     4.0,
+     -80.2
+    ],
+    "look": [
+     25,
+     -106,
+     3.4
+    ],
+    "elements": [
+     "gorge",
+     "mills",
+     "tunnels",
+     "canals"
+    ],
+    "text": "Hear that? It is January 1882, sixteen hundred years later, and the water is still at work. Remember the smaller half of the river. A dam behind you stops it. It has only one way out: three tunnels, cut through the rock under the town. The longest is about three hundred and sixty metres long. Then the water shoots out here, high above the pool, and falls. On its way down, it has a job to do. Every one of those small houses is a mill. How the mills looked in Shapur’s time, nobody wrote down. So we show them as a traveller saw them.",
+    "know": "The tunnels, the dam and the pool are there today. The first mention of mills that we found is from about 950. Where each mill stood in 1882 is our reading of one picture and one plan.",
+    "shows": [
+     {
+      "on": "A dam behind you",
+      "look": [
+       6,
+       -50,
+       9
+      ]
+     },
+     {
+      "on": "Then the water shoots",
+      "look": [
+       25,
+       -106,
+       3.4
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "So we show them",
+      "look": [
+       -10,
+       -140,
+       5
+      ],
+      "find": "moulins"
+     }
+    ],
+    "via": []
+   },
+   {
+    "title": "Flour from a waterfall",
+    "at": [
+     6.95,
+     -77.35
+    ],
+    "look": [
+     5.16,
+     -75.83,
+     4.2
+    ],
+    "elements": [
+     "mills",
+     "millstones"
+    ],
+    "text": "Go in, and feel the floor shake. Behind the wall, water drops down a round shaft and shoots out at the bottom, against a wheel. The wheel lies flat, like a plate. A pole goes straight up from it, through the floor, to the upper stone. So there are no gears, and little that can break. Grain runs in at the top, and flour comes out at the side. In 1882, the flour of the whole region was made here, and it was very cheap. The town was poor in those years, and many houses stood empty, with storks on the walls. But these mills never stood still.",
+    "know": "Jane Dieulafoy writes of the cheap flour, the empty houses and the busy mills. How the wheel works follows a measured drawing of a mill here.",
+    "shows": [
+     {
+      "on": "A pole goes straight",
+      "look": [
+       5.16,
+       -75.83,
+       4.2
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "In 1882, the flour",
+      "look": [
+       5.9,
+       -74.7,
+       4.9
+      ]
+     }
+    ],
+    "via": []
+   },
+   {
+    "title": "When the water failed",
+    "at": [
+     33,
+     -119
+    ],
+    "look": [
+     8,
+     -122,
+     1.5
+    ],
+    "elements": [
+     "pool",
+     "dam",
+     "gargar"
+    ],
+    "text": "It could have ended otherwise. Around 1690, the governor of Shushtar, Fathali Khan, wanted to mend the broken bridge. To dry the river bed, he had holes cut in the dividing dam. It was the right way to begin. But in 1694, he was called to the capital, and the work stopped. Then came a flood. It tore the holes wide open. The river took the easy way, the Dariun canal fell dry, and farmers left their land. A system like this is never finished. It lives as long as somebody looks after it. The millers round you know that. They live from these channels, and they keep them clear.",
+    "know": "The story of the governor is told in local histories, which we read through a modern study. That the millers cleaned the channels themselves is our guess.",
+    "shows": [
+     {
+      "on": "To dry the river bed",
+      "look": [
+       5,
+       -52,
+       7
+      ]
+     },
+     {
+      "on": "Then came a flood",
+      "look": [
+       22,
+       -120,
+       2
+      ]
+     }
+    ],
+    "via": [
+     [
+      5.95,
+      -79.35
+     ],
+     [
+      34.95,
+      -107.35
+     ]
+    ]
+   },
+   {
+    "title": "Still falling",
+    "at": [
+     -25.5,
+     -120
+    ],
+    "look": [
+     18,
+     -112,
+     5
+    ],
+    "elements": [
+     "pool",
+     "gorge",
+     "town"
+    ],
+    "text": "The water is still falling here today. In 2009, UNESCO put these works on the list of world heritage, and called them a masterpiece of creative genius. For the people of Shushtar, they are simply home. The sound of the water, says the file, is the daily music of their lives. For the Mandaeans, whose faith is among the oldest in this land, flowing water is holy, and they baptise in rivers like this one to this day. An emperor lost a war. Families lost their homes. Out of that, and out of what the people of this river already knew, came something that has fed a town for more than seventeen centuries.",
+    "know": "A Mandaean sanctuary is cut in the rock beside this river. The words are from UNESCO’s list and from the file that Iran sent to it. Low water, salt and waste are the dangers of today, says Iran’s own report.",
+    "shows": [
+     {
+      "on": "The water is still",
+      "look": [
+       22,
+       -120,
+       3
+      ]
+     },
+     {
+      "on": "An emperor lost",
+      "look": [
+       -5,
+       -120,
+       3
+      ]
+     }
+    ],
+    "via": [
+     [
+      33,
+      -95
+     ],
+     [
+      -26,
+      -87
+     ],
+     [
+      -33,
+      -115
+     ]
+    ]
+   }
+  ]
+ },
  "sources": [
   {
    "id": "unesco",
-   "tier": 1,
+   "tier": "scholarly",
    "opened": "yes",
-   "cite": "Shushtar Historical Hydraulic System, nomination file, UNESCO 2009",
-   "url": "https://whc.unesco.org/en/list/1315",
-   "note": ""
+   "cite": "Shushtar Historical Hydraulic System, nomination file for the World Heritage List, 2008",
+   "url": "https://whc.unesco.org/uploads/nominations/1315.pdf",
+   "note": "Measures and plans. We measured from it and copied none of its pictures."
+  },
+  {
+   "id": "skz",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Shapur I, inscription at Naqsh-e Rostam, about 262, English translation",
+   "url": "https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/c/347/files/2020/01/NAQSH.pdf",
+   "note": "The king’s own account."
+  },
+  {
+   "id": "maresca",
+   "tier": "scholarly",
+   "opened": "partly",
+   "cite": "G. Maresca, on the dam-bridge of Shushtar, Mantua Humanistic Studies VII, 2019, pp. 245-273",
+   "url": "",
+   "note": "Which parts are old, and what is Persian in them."
+  },
+  {
+   "id": "suski",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "R. Suski, on the fate of Valerian, Historia i Świat, 2024",
+   "url": "https://czasopisma.uph.edu.pl/historiaswiat/article/download/3739/3463/8651",
+   "note": "Compares the later writers, Tabari among them."
+  },
+  {
+   "id": "ferdowsi",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Ferdowsi, Shahnameh, the reign of Shapur, about 1000",
+   "url": "https://ganjoor.net/ferdousi/shahname/shapoor/sh2",
+   "note": "The story of Baranush. In Persian."
+  },
+  {
+   "id": "dieulafoy",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "J. Dieulafoy, La Perse, la Chaldée et la Susiane, 1887",
+   "url": "https://www.gutenberg.org/cache/epub/62108/pg62108-images.html",
+   "note": "In Shushtar in January 1882. Public domain, in French."
+  },
+  {
+   "id": "chronicle",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Khuzistan Chronicle, 600s, in C. F. Robinson, The Conquest of Khuzistan",
+   "url": "https://archive.org/stream/TheConquestOfKhuzistan/RobinsonTheConquestOfKhuzistan_djvu.txt",
+   "note": "The canals and the siege."
+  },
+  {
+   "id": "soroush",
+   "tier": "scholarly",
+   "opened": "partly",
+   "cite": "M. Soroush, thesis on the Miyanab plain, New York University, 2016",
+   "url": "https://archive.nyu.edu/handle/2451/42115",
+   "note": "What the canals were for."
+  },
+  {
+   "id": "sharifi",
+   "tier": "scholarly",
+   "opened": "partly",
+   "cite": "Sharifi, on the dates of the dams of Shushtar, 2021",
+   "url": "https://ensani.ir/fa/article/download/469394",
+   "note": "In Persian."
+  },
+  {
+   "id": "iranica",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Encyclopaedia Iranica, Bridges",
+   "url": "https://www.iranicaonline.org/?p=7218",
+   "note": "Accepts that Roman prisoners built in this region."
+  },
+  {
+   "id": "muqaddasi",
+   "tier": "primary",
+   "opened": "no",
+   "cite": "Muqaddasi, The Best Divisions for Knowledge of the Regions, 980s",
+   "url": "",
+   "note": "Read through modern studies."
+  },
+  {
+   "id": "millsarchive",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "The mills of Shushtar, Mills Archive, 2024",
+   "url": "https://new.millsarchive.org/2024/07/01/the-mills-of-shushtar",
+   "note": "How the mills worked."
+  },
+  {
+   "id": "textiles",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Shushtar, Wikipedia, on its textiles, after a study by N. M. Pyne",
+   "url": "https://en.wikipedia.org/wiki/Shushtar",
+   "note": "Istakhri, Muqaddasi and Hafiz-i Abru on the silk; the cloth of 933."
+  },
+  {
+   "id": "list",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "UNESCO World Heritage List, no. 1315",
+   "url": "https://whc.unesco.org/en/list/1315/",
+   "note": "Listed in 2009."
+  },
+  {
+   "id": "vitruvius",
+   "tier": "primary",
+   "opened": "no",
+   "cite": "Vitruvius, On Architecture, book 10",
+   "url": "https://www.gutenberg.org/ebooks/20239",
+   "note": "Roman cranes."
+  },
+  {
+   "id": "cameo",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikimedia Commons, cameo of Shapur and Valerian, Babelon 360",
+   "url": "https://commons.wikimedia.org/wiki/File:Cameo_Shapur_Valerianus_Bab360_CdM_Paris.jpg",
+   "note": "Photo by Marie-Lan Nguyen, CC BY 2.5."
+  },
+  {
+   "id": "metplate",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, 34.33",
+   "url": "https://www.metmuseum.org/art/collection/search/322973",
+   "note": "Public domain."
+  },
+  {
+   "id": "report",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Iran’s periodic report to UNESCO on Shushtar",
+   "url": "https://whc.unesco.org/document/217743",
+   "note": "Dangers of today."
+  },
+  {
+   "id": "osm",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/#map=15/32.05/48.85",
+   "note": "Rivers, dams and streets. Open Database Licence."
+  },
+  {
+   "id": "dem",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Space Agency",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "note": "Heights. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA."
   }
  ]
 }
