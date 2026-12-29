@@ -1,19 +1,20 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/petra/place.json": "67c8fdc5ad0e58c248e45925f386d7f6c78e8c8ed84153df95f0d0885f85b36a",
+  "public/places/petra/place.json": "cad9c2163fc351c6e10c62c30af8cac633256e562f6feb816622b3c93b9c753b",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/petra/model.mjs": "768a302fc7644358e7bf3ed3e190dacdf71a640aa026a84ccb3393172f18d7f0",
+  "tools/places/petra/model.mjs": "11e978d28d03e25d579a4f0696a10b61dcfa7d416ae14ecd3bd77b831eb787b9",
   "tools/places/petra/terrain.json": "c285f8d816efe3295ec60a01484b8e98d15925976ad56e6878465b1070dfe5d2",
   "public/places/petra/reliefs.json": "30da260e1d90e26f523d315d5096bd4eba327f4b45c9853d8129b4eaa6c9c72d",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/petra/city.mjs": "3d9c8f143a8bf8e63ce5dfb843e63972b2d66648d374d7a6a1605ca0ab015315",
-  "tools/places/petra/land.mjs": "af8c0041625c529952ffaaebfc4e2cdb96df5879bdb8ba5611bb51f2e50352d7",
+  "tools/places/petra/city.mjs": "496875e1afb552e692f7dea9b14175ca433357c0535a5d95e32555a74ef3ba7c",
+  "tools/places/petra/houses.mjs": "38da4b2e51ae0e0ced4dd6c7ee1522a3a0fb0d4b9e59ef4c78ef8956653466ae",
+  "tools/places/petra/land.mjs": "b74d945468d59ec918bff1aa23281f3c4b2335293cd146171304e60b9099d34a",
   "tools/places/petra/life.mjs": "08f62e178124246e6a5933675a7f01554b4eee2c48b5bf1ba6a1d988340337d7",
   "tools/places/petra/lines.json": "556008f1e52cf38aac8798b663b16787aaa97cae3eed00e6fdb66f1706c3c92b",
   "tools/places/petra/map.mjs": "23a635f63fd832510bb4ff329d6e0d2fb4d0e9369946cc8d1de572c76630fc82",
-  "tools/places/petra/market.mjs": "bdba64ffc8fc2b6a5ed7c276456be21dd56cae147683b589db9e33afca501a11",
+  "tools/places/petra/market.mjs": "a0a82174262dca00d1b43f6ccb314a750bb442327b8d628bdf74ef0308599fe7",
   "tools/places/petra/shapes.mjs": "efa97f034e3bd573cad5b2c0a6b78e59958b6f2fbe64b40f77903a7ff2dde059",
   "tools/places/petra/siq.mjs": "5129994b8e7dc3ec7d90e987a3ce4f71c2dbf5e1dc821df45860e72dd478593e",
   "tools/places/petra/theatre.mjs": "eefb3700c8e477baa5780d5c2a67d0c33a85a724b0732d3a844b045c36542132",
@@ -28,10 +29,10 @@
     "people"
    ],
    "triangles": 640132,
-   "bytes": 2005228,
-   "shape": "80a4499886e6685cc76269c7527949c014ae6a84127404a27c99b16f091df51e",
+   "bytes": 2014340,
+   "shape": "66621eaab867fb6fe7089b6785bb4910d642763fb51765a3fecf73c5eb34dfab",
    "files": {
-    "model-before.glb": "b8ed48ec4b4f666cb20edc5251aca9ebcfdef5b095731478644288df3d61bd97",
+    "model-before.glb": "b8bf33104fe9341e2ac1f56a5a0b7b1ba9b0c01fd7ffb9ff81b402db3b8bd194",
     "walk-before.json": "e5488e443ce6364b46e9505d80623074bf5777cee1cf4ec88a8b1a2077293276"
    }
   },
@@ -69,12 +70,12 @@
     "trees",
     "winged-lions"
    ],
-   "triangles": 8690676,
-   "bytes": 7886056,
-   "shape": "1772504cdcaa5d1a5c726d27c10cb99d49af4d20ed4c84ee44caec0cb100d502",
+   "triangles": 16382313,
+   "bytes": 9285880,
+   "shape": "9fdd5f1bd7711e6099f57731a50309ca6378c463901d73100982f62b16695b3d",
    "files": {
-    "model-complete.glb": "1229bf47e29ca8dd14d462c47ce401127035d11badeb82c754e16070ad9ca34e",
-    "walk-complete.json": "9c7ff1cbbb5135b98d607495876e44ec040951887d74fe3db3c41ce7a67938e9"
+    "model-complete.glb": "be9d9140cea3ae49e3e387e57bd06a173547c3c117216de9292754a75325173d",
+    "walk-complete.json": "5768334b8ed30c864c627d7a25548d36390d27cb5a6cfe25beb5f4e574d13acf"
    }
   },
   "after": {
@@ -104,10 +105,10 @@
     "winged-lions"
    ],
    "triangles": 1534668,
-   "bytes": 5256444,
-   "shape": "03a216b65b994016087c7506fcb9881713546acba0f8d1fd4565ce7f7ef60a5a",
+   "bytes": 5265532,
+   "shape": "bf62e4bf7f428125252aae26756cdd3df380fe78c57c792d7a6735734ac91cca",
    "files": {
-    "model-after.glb": "7f84a97e6c640d73a58a884a3d3c60c3571d569823fca3428f02fae30f4bb2e7",
+    "model-after.glb": "824c83cf0306dce490e34f7d1f46bb3bc0c956a4900dabc60db57dcd57bf4468",
     "walk-after.json": "b7b0f77a4b1be632a1c41ded7559d3b3d8f1ee81d120fb04437ce8bf534bcfc9"
    }
   }

@@ -18,6 +18,7 @@ export const materials = {
   pavement: { colour: 'd9b596', surface: 'limestone', tile: 1.6, rough: .9, bump: 1.1, bands: [.55, 0, .4] },
   tombcut: { colour: 'c08463', surface: 'plaster', ...sand, bands: [1, .2, .5, 1], bump: 1.0 },
   housestone: { colour: 'd0a684', surface: 'ashlar', rough: .95, bands: [.5, 0, .4] },
+  blockstone: { colour: 'c9a07e', surface: 'plaster', rough: .95, bands: [.5, 0, .5, .6], bump: 1.1 },
   stucco: { colour: 'f2e4c8', surface: 'plaster', bands: [0, 0, 0.5], rough: .86 },
   lime: { colour: 'd9cdb8', surface: 'plaster', bands: [0, 0, 0.5], rough: .95 },
   terracotta: { colour: 'b5623c', surface: 'plaster', rough: .85, bump: .4 },

@@ -35,12 +35,16 @@ function tops() {
   if (high) return high; const n = 4, H = land.top.map(r => [...r]); for (let j = 0; j < ys.length; j++) for (let i = 0; i < xs.length; i++) { if (xs[i] < -760 || xs[i] > 470 || ys[j] < -420 || ys[j] > 960) continue; let m = -1e9; for (let b = -n; b <= n; b++) for (let a = -n; a <= n; a++) { const h = land.top[j + b]?.[i + a]; if (h > m && Math.abs(xs[i + a] - xs[i]) < 30 && Math.abs(ys[j + b] - ys[j]) < 30) m = h; } H[j][i] = m; }
   high = H.map((r, j) => r.map((v, i) => { let s = 0, k = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const h = H[j + b]?.[i + a]; if (h !== undefined) { s += h; k++; } } return s / k; })); return high;
 }
+// Steep land outside the two blocks is the same rock with the same domes, so that no straight edge shows from above. Weight 0 in and near the city.
+const lay = (x, y) => { const e = 9, a = (ground(x + e, y) - ground(x - e, y)) / (2 * e), b = (ground(x, y + e) - ground(x, y - e)) / (2 * e), off = Math.hypot(Math.max(-1200 - x, x + 300, 0), Math.max(300 - y, y - 1000, 0)); return ease(.2, .42, Math.hypot(a, b)) * ease(10, 70, off) * (1 - Math.max(ease(1040, 1118, Math.abs(x)), ease(1040, 1118, Math.abs(y)))); };
+const domes = (x, y) => Math.abs(noise(x / 23, y / 23, 3.3)) * 13 + Math.abs(noise(x / 9, y / 9, 8.1)) * 4.5;
+export const rough = (x, y) => { const w = lay(x, y); return w > 0 ? ground(x, y) + w * (domes(x, y) - 1.5) : ground(x, y); };
 // Where tombs stand in rows above each other, the rock must be higher than the highest row. The measured grid blurs these cliffs away.
 const RIDGES = [['south', [-190, 110], [-350, 118], 43], ['south', [-336, 150], [-402, 218], 33], ['north', [-192, 154], [-222, 246], 33], ['north', [-300, 372], [-286, 608], 21]].map(([name, a, b, h]) => {
   const L = lines[name], near = ([x, y]) => L.reduce((m, p, i) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(L[m][0] - x, L[m][1] - y) ? i : m, 0), [i, j] = [near(a), near(b)].sort((p, q) => p - q); return { p: L.slice(i, j + 1), h }; });
 function bearing(x, y, dome, v) { for (const { p, h } of RIDGES) { const d = toLine(p, x, y); if (d > 120) continue; let g = 0, k = 1e9; for (const [X, Y] of p) { const l = Math.hypot(X - x, Y - y); if (l < k) { k = l; g = ground(X, Y); } } v = Math.max(v, mix(v, g + h + dome * .35, 1 - ease(48, 120, d))); } return v; }
 export function crown(x, y) { // the mountain top, with the round domes that wind and rain cut from this sandstone
-  const gate = Math.hypot(x - 48, y - 4), t = Math.min(pick(tops(), x, y), 44 + Math.max(0, gate - 42) * 1.1), dome = Math.abs(noise(x / 23, y / 23, 3.3)) * 13 + Math.abs(noise(x / 9, y / 9, 8.1)) * 4.5 - 7, edge = Math.min(...open.map(l => toLine(l, x, y))); return bearing(x, y, dome, mix(ground(x, y), t + dome, ease(4, 110, edge)));
+  const gate = Math.hypot(x - 48, y - 4), t = Math.min(pick(tops(), x, y), 44 + Math.max(0, gate - 42) * 1.1), dome = Math.abs(noise(x / 23, y / 23, 3.3)) * 13 + Math.abs(noise(x / 9, y / 9, 8.1)) * 4.5 - 7, edge = Math.min(...open.map(l => toLine(l, x, y))); return bearing(x, y, dome, mix(rough(x, y), t + dome, ease(4, 110, edge)));
 }
 
 // Walk along a line in even steps: [x, y, along, into the rock x, y].
@@ -63,7 +67,7 @@ export function face(x, y, z, tight) {
 
 // One cliff. cuts: { from, to, z, o } along the line where people cut the rock flat; hole: a test that leaves out what a building fills.
 export function cliff(S, el, line, side, { step = 1.3, rows = 34, tight = () => false, cuts = [], hole = null, low = 9 } = {}) {
-  const P = pace(line, side, step), n = P.length, T = P.map(([x, y, , nx, ny]) => { const g = ground(x, y); return Math.max(low, Math.min(118, Math.max(crown(x + nx * 9, y + ny * 9), crown(x + nx * 18, y + ny * 18)) - g)); });
+  const P = pace(line, side, step), n = P.length, T = P.map(([x, y, s, nx, ny]) => { const g = ground(x, y); return Math.max(low * ease(0, 80, P.at(-1)[2] - s) + .4, Math.min(118, Math.max(crown(x + nx * 9, y + ny * 9), crown(x + nx * 18, y + ny * 18)) - g)); });
   const H = T.map((_, i) => { let s = 0, k = 0; for (let q = -3; q <= 3; q++) { const v = T[clamp(i + q, 0, n - 1)]; s += v; k++; } return s / k; }), g = S.mesh(el, 'cliff'), grid = [];
   // The way into the rock at each step, turned gradually round the corners. Round a spur these ways meet the other flank: `room` is half the rock
   // in between, and neither the weathering nor the top goes past it, or the two flanks would cross and stick out of each other.
@@ -92,8 +96,10 @@ export function cliff(S, el, line, side, { step = 1.3, rows = 34, tight = () => 
 
 // The mountains outside the walk. The measured grid rounds them off; this sandstone breaks into sheer steps, so they are cut into
 // steps again. Their mass is measured, each single step is ours.
+// The coarse land is drawn as flat triangles; this is their height. The fine squares meet it at their edge, so that no sky shows between.
+const flat = (x, y) => { const [i, u] = cell(xs, x), [j, v] = cell(ys, y), [a, b, c, d] = [land.h[j][i], land.h[j][i + 1], land.h[j + 1][i + 1], land.h[j + 1][i]]; return (i + j) % 2 ? (u > v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v) : (u + v < 1 ? a + (b - a) * u + (d - a) * v : c + (d - c) * (1 - u) + (b - c) * (1 - v)); };
 export function mesa(x, y) {
-  const h = ground(x, y), far = Math.max(ease(1120, 1230, Math.abs(x)), ease(1120, 1230, Math.abs(y))) * ease(-46, -30, h); if (far <= 0) return h;
+  const rim = ease(0, 260, Math.min(x + 2700, 1000 - x, y + 1000, 2400 - y)), h = mix(flat(x, y) + .3, ground(x, y), rim), far = Math.max(ease(1120, 1230, Math.abs(x)), ease(1120, 1230, Math.abs(y))) * ease(-46, -30, h) * rim; if (far <= 0) return h; // no step where the fine squares end
   const n = noise(x / 210, y / 210, 5.5) * 34 + noise(x / 60, y / 60, 2.5) * 15, step = 58, q = (h + n) / step, i = Math.floor(q), t = q - i, cut = (i + .16 * t + .84 * ease(.50, .72, t)) * step - n;
   return mix(h, cut + 9 * Math.abs(noise(x / 33, y / 33, 7.7)) + 3 * noise(x / 13, y / 13, 1.1), far);
 }
@@ -107,14 +113,14 @@ function rubble(S) {
 // Everything that is not a cliff: the ground to walk on and the mountains, in the squares of terrain.json.
 export function country(S, ruin) {
   const nx = xs.length, ny = ys.length, core = (x, y) => x > -760 && x < 470 && y > -420 && y < 960, where = ys.map(y => xs.map(x => { if (!core(x, y)) return [0, 99]; const s = inside(south, x, y), n = inside(north, x, y); return [s || n ? 1 : 0, Math.min(toLine(lines.south, x, y), toLine(lines.north, x, y))]; }));
-  const floor = new Geo(), rock = new Geo(), F = new Map(), R = new Map();
-  const slope = (f, x, y, e) => { const a = (f(x + e, y) - f(x - e, y)) / (2 * e), b = (f(x, y + e) - f(x, y - e)) / (2 * e), l = Math.hypot(a, b, 1); return [-a / l, -b / l, 1 / l]; };
-  const put = (M, g, f, i, j, dz) => { const k = j * nx + i; if (!M.has(k)) M.set(k, g.vert(xs[i], ys[j], f(xs[i], ys[j]) + dz, ...slope(f, xs[i], ys[j], 5))); return M.get(k); };
+  const floor = new Geo(), rock = new Geo(), F = new Map(), R = new Map(), E = new Map();
+  const slope = (f, x, y, e) => { const a = (f(x + e, y) - f(x - e, y)) / (2 * e), b = (f(x, y + e) - f(x, y - e)) / (2 * e), l = Math.hypot(a, b, 1); return [-a / l, -b / l, 1 / l]; }, soft = (n, x, y) => { const k = .45 + .55 * ease(0, 400, Math.min(x + 2700, 1000 - x, y + 1000, 2400 - y)), l = Math.hypot(n[0] * k, n[1] * k, n[2]); return [n[0] * k / l, n[1] * k / l, n[2] / l]; }; // far off, where one square is hundreds of metres wide, a steep corner would darken all of it
+  const put = (M, g, f, i, j, dz) => { const k = j * nx + i; if (!M.has(k)) M.set(k, g.vert(xs[i], ys[j], f(xs[i], ys[j]) + dz, ...soft(slope(f, xs[i], ys[j], 5), xs[i], ys[j]))); return M.get(k); };
   const box = [-2700, 1000, -1000, 2400], wide = (x, y) => x > box[0] && x < box[1] && y > box[2] && y < box[3] && (Math.abs(x) > 1118 || Math.abs(y) > 1118) && ground(x, y) > -50;
-  { const st = 16, W = Math.round((box[1] - box[0]) / st), D = Math.round((box[3] - box[2]) / st), V = new Map(), v = (i, j) => { const k = j * (W + 1) + i; if (!V.has(k)) { const x = box[0] + i * st, y = box[2] + j * st; V.set(k, rock.vert(x, y, mesa(x, y) - .3, ...slope(mesa, x, y, 9))); } return V.get(k); }; for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) { const x = box[0] + i * st, y = box[2] + j * st; if (![[0, 0], [1, 0], [0, 1], [1, 1]].some(([a, b]) => wide(x + a * st, y + b * st))) continue; const a = v(i, j), b = v(i + 1, j), c = v(i + 1, j + 1), d = v(i, j + 1); (i + j) % 2 ? rock.i.push(a, b, c, a, c, d) : rock.i.push(a, b, d, b, c, d); } }
+  { const st = 16, W = Math.round((box[1] - box[0]) / st), D = Math.round((box[3] - box[2]) / st), V = new Map(), v = (i, j) => { const k = j * (W + 1) + i; if (!V.has(k)) { const x = box[0] + i * st, y = box[2] + j * st; V.set(k, rock.vert(x, y, mesa(x, y) - .3, ...soft(slope(mesa, x, y, 9), x, y))); } return V.get(k); }; for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) { const x = box[0] + i * st, y = box[2] + j * st; if (![[0, 0], [1, 0], [0, 1], [1, 1]].some(([a, b]) => wide(x + a * st, y + b * st))) continue; const a = v(i, j), b = v(i + 1, j), c = v(i + 1, j + 1), d = v(i, j + 1); (i + j) % 2 ? rock.i.push(a, b, c, a, c, d) : rock.i.push(a, b, d, b, c, d); } }
   for (let j = 0; j + 1 < ny; j++) for (let i = 0; i + 1 < nx; i++) {
-    const Q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]]; if (Q.every(([a, b]) => wide(xs[a], ys[b]))) continue; const w = Q.map(([a, b]) => where[b][a]), out = w.some(q => !q[0] || q[1] < 9), deep = w.every(q => q[0] && q[1] > 14);
-    if (out) { const [a, b, c, d] = Q.map(([a, b]) => put(F, floor, ground, a, b, 0)); (i + j) % 2 ? floor.i.push(a, b, c, a, c, d) : floor.i.push(a, b, d, b, c, d); }
+    const Q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]]; if (Q.every(([a, b]) => wide(xs[a], ys[b]))) continue; const w = Q.map(([a, b]) => where[b][a]), out = w.some(q => !q[0] || q[1] < 9), deep = w.every(q => q[0] && q[1] > 14), steep = out && !w.some(q => q[1] < 9) && lay((xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2) > .45;
+    if (out) { const [a, b, c, d] = Q.map(([a, b]) => put(steep ? E : F, steep ? rock : floor, rough, a, b, 0)); (i + j) % 2 ? (steep ? rock : floor).i.push(a, b, c, a, c, d) : (steep ? rock : floor).i.push(a, b, d, b, c, d); }
     if (deep) { const [a, b, c, d] = Q.map(([a, b]) => put(R, rock, crown, a, b, 0)); (i + j) % 2 ? rock.i.push(a, b, c, a, c, d) : rock.i.push(a, b, d, b, c, d); }
   }
   rubble(S); S.mesh('land', 'ground').add(floor); S.mesh('land', 'cliff').add(rock);

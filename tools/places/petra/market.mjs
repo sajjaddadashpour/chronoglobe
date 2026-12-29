@@ -3,6 +3,7 @@
 import { carve, Geo, random } from '../lib.mjs';
 import { noise } from '../teotihuacan/hand.mjs';
 import { frame } from './city.mjs';
+import { courses } from './houses.mjs';
 import { ground, lines } from './land.mjs';
 import { PROFILE, scaled, sweep } from './shapes.mjs';
 
@@ -19,7 +20,7 @@ const windows = k => k.up ? [-k.w / 2 + 1.35, 0, k.w / 2 - 1.35].map(x => ({ x, 
 const headOf = h => h.arch ? h.t + h.r : h.t;
 
 function shop(n) {
-  const k = KINDS[n], m = k.w / 2, rnd = random(40 + n), G = {}, M = q => G[q] ||= new Geo(), wall = M(k.skin), stone = M('housestone'), trim = M(k.skin === 'housestone' ? 'housestone' : 'stucco'), wood = M('oldwood'), H = holes(k), V = windows(k), Z = SILL;
+  const k = KINDS[n], m = k.w / 2, rnd = random(40 + n), G = {}, M = q => G[q === 'housestone' ? 'blockstone' : q] ||= new Geo(), wall = M(k.skin), stone = M('housestone'), trim = M(k.skin === 'housestone' ? 'housestone' : 'stucco'), wood = M('oldwood'), H = holes(k), V = windows(k), Z = SILL;
   // the shell: back, sides, front with its openings
   const cuts = [...H.map(h => [h.x - h.r, h.x + h.r, -1, 1, Z + (h.b || 0), Z + (h.arch ? h.t : h.t)]), ...V.map(h => [h.x - h.r, h.x + h.r, -1, 1, h.b, h.t])];
   const y0 = k.skin === 'housestone' ? .06 : 0, top = k.h, arch = H.find(h => h.arch), front = arch ? [[-m, m, y0, WALL, -1.4, Z + arch.t], [-m, m, y0, WALL, Z + arch.t + arch.r + .02, top]] : [[-m, m, y0, WALL, -1.4, top]];
@@ -44,6 +45,8 @@ function shop(n) {
   const c = H[0]; if (k.front !== 'window') { const x = k.front === 'double' ? H[1].x : c.x + (n % 2 ? .62 : -.62) * 1, w = k.front === 'double' ? 1.0 : .66; stone.box(x - w, x + w, .75, 1.3, Z, Z + .78); wood.box(x - w - .06, x + w + .06, .68, 1.38, Z + .78, Z + .84); }
   // the top of the wall
   { const p = .62, dz = .12; for (const [a, b, c, d] of [[-m, m, .03, .38], [-m, -m + .34, .38, DEEP], [m - .34, m, .38, DEEP], [-m + .34, m - .34, DEEP - .34, DEEP]]) { wall.box(a, b, c, d, top - .001, top + p); trim.box(a - (a === -m ? .0 : 0), b, c - .07, d + .02, top + p, top + p + dz); } if (n % 3 === 0) sweep(trim, [[-m, 0], [m, 0]], top - .22, scaled(PROFILE.cornice(.26), .55)); else for (let x = -m + .4; x < m - .2; x += .72) beam(wood, [x, -.16 - .07 * rnd(), top - .2], [x, .2, top - .2], .068); if (k.up) sweep(trim, [[-m, 0], [m, 0]], 4.05, scaled(PROFILE.cornice(.24), .5)); trim.box(m - 1.1, m - .92, -.55, .2, top + .08, top + .14); trim.box(m - 1.1, m - 1.06, -.55, .2, top + .14, top + .2); trim.box(m - .96, m - .92, -.55, .2, top + .14, top + .2); if (n === 2 || n === 4) for (let q = 0; q < 5; q++) for (const s of [-1, 1]) { const x = s * (m - .05 - q * .22); wall.box(Math.min(x, x - s * .22), Math.max(x, x - s * .22), .03, .38, top + p + dz, top + p + dz + (5 - q) * .17); } }
+  // the back and the sides, which show from the lanes
+  { const back = new Geo(), s = new Geo(), t = new Geo(), up = top + .62, o = M('housestone'); courses(back, -m, m, -1.4, up, [], rnd); courses(s, .1, DEEP, -1.4, up, [], rnd); courses(t, -DEEP, -.1, -1.4, up, [], rnd); if (k.skin !== 'housestone') { o.box(-m, m, DEEP - .3, DEEP - .001, top, up); } o.add(back, { x: 0, y: DEEP, rot: Math.PI }); o.add(s, { x: m, y: 0, rot: Math.PI / 2 }); o.add(t, { x: -m, y: 0, rot: -Math.PI / 2 }); }
   // doors of planks, folded back
   if (k.front !== 'window') for (const s of [-1, 1]) for (const h of k.front === 'double' ? [H[s < 0 ? 0 : 1]] : H) { const x = h.x + s * (h.r - .05); wood.box(x - .035, x + .035, WALL, WALL + h.r * .8, Z + .02, Z + 2.02); for (const z of [.35, 1.1, 1.8]) wood.box(x - .06, x + .06, WALL + .04, WALL + h.r * .76, Z + z, Z + z + .1); }
   return G;
@@ -81,7 +84,7 @@ export function shops(S, ruin) {
       if (run === len) { s += 2.3; run = 0; } const n = [0, 1, 2, 3, 4, 1, 5, 6, 3, 0, 4, 6, 2, 1][(i * 5 + (side < 0 ? 0 : 4)) % 14], k = KINDS[n], m = k.w / 2, c = s + m, off = (side < 0 ? 8.4 : 9.0) + (rnd() - .5) * .12, x = A[0] + u[0] * c - u[1] * off * side, y = A[1] + u[1] * c + u[0] * off * side, F = frame(x, y, az + (side < 0 ? -90 : 90), 0); F.z0 = Math.max(...[-m, 0, m].map(q => ground(...F.at(q, 0)))) + .02;
       const o = (a = 0, b = 0, z = 0, t = 0) => { const [X, Y] = F.at(a, b); return { x: X, y: Y, z: F.z0 + z, rot: F.rot + t }; }, wall = (x0, y0, x1, y1, r, z = -1.5, h = 4) => S.nav.bars.push({ l: [...F.at(x0, y0), ...F.at(x1, y1), r].map(v => +v.toFixed(2)), z: +(F.z0 + z).toFixed(2), h: +(F.z0 + h).toFixed(2) });
       if (ruin) { if (side > 0) remains(S, o, wall, k, i); s += k.w; i++; run++; continue; }
-      const G = nearShop[n](), C = farOf[n]()[k.skin]; for (const mat of new Set([...Object.keys(G), k.skin])) S.put(el, mat, 'shop' + n, () => G[mat], o(), () => mat === k.skin ? C : new Geo().box(-.02, .02, 3, 3.04, -.5, -.46), 95);
+      const G = nearShop[n](), C = farOf[n]()[k.skin]; for (const mat of new Set([...Object.keys(G), k.skin])) S.put(el, mat, 'shop' + n, () => G[mat] || new Geo().box(-m + .1, -m + .12, .3, .32, -1, -.98).box(m - .12, m - .1, DEEP - .12, DEEP - .1, 3.4, 3.42), o(), () => mat === k.skin ? C : new Geo().box(-.02, .02, 3, 3.04, -.5, -.46), 95);
       // what stops a visitor: the walls, the arch, the counter
       const H = holes(k), Z = SILL; { let q = -m; for (const h of [...H.filter(h => !h.b), { x: m, r: 0 }]) { if (h.x - h.r - q > .2) wall(q + .2, .28, h.x - h.r - .22, .28, .2); q = h.x + h.r; } wall(-m + .2, .3, -m + .2, DEEP - .3, .2); wall(m - .2, .3, m - .2, DEEP - .3, .2); wall(-m, DEEP - .5, m, DEEP - .5, .4); wall(-m, 3.4, -m + .55, 3.4, .22, -1, 2); wall(m - .55, 3.4, m, 3.4, .22, -1, 2); }
       S.nav.courts.push({ poly: [F.at(-m + .3, -.02), F.at(m - .3, -.02), F.at(m - .3, DEEP - .3), F.at(-m + .3, DEEP - .3)].map(p => p.map(v => +v.toFixed(2))), z: +(F.z0 + Z).toFixed(2) });
