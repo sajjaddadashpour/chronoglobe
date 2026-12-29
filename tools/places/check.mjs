@@ -9,7 +9,7 @@ for (const phase of place.phases) {
   const w = new Walk(walls(phase.id)), stops = place.path[phase.id] || [];
   let p = w.start(...phase.start.at); const say = m => { bad++; console.error(`${phase.id}: ${m}`); };
   if (p.z === null || w.blocked(p.x, p.y, p.z)) say('the start is inside a wall');
-  for (const s of stops) { // the way from stop to stop, walked just as the viewer walks it
+  for (const s of stops) { if (s.far) p = w.start(...s.at); else // the way from stop to stop, walked just as the viewer walks it
     for (const a of [...s.via, s.at]) { const w1 = w.way(p, [a]), q = w1?.at(-1); if (!w1) say(`"${s.title}": the way is barred between ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)} and ${a}`); p = q ? { x: q[0], y: q[1], z: q[2] } : w1 ? p : w.start(...a, p.z + 1.5); }
     if (Math.hypot(p.x - s.at[0], p.y - s.at[1]) > .45) say(`"${s.title}": the walk ends beside the stop`); if (w.blocked(p.x, p.y, p.z)) say(`"${s.title}" is inside a wall`);
   }

@@ -15,13 +15,13 @@ const inputs = [`public/places/${slug}/place.json`, 'tools/places/lib.mjs', 'too
 const code = readFileSync(new URL(`tools/places/${slug}/model.mjs`, root), 'utf8'); if (code.includes("'../nature.mjs'")) inputs.push('tools/places/nature.mjs'); if (code.includes("'../plants.mjs'")) inputs.push('tools/places/plants.mjs'); // shared shapes
 for (const f of readdirSync(new URL(`tools/places/${slug}/`, root)).sort()) { const p = `tools/places/${slug}/${f}`; if (/\.(mjs|json)$/.test(f) && f !== 'site.json' && !inputs.includes(p)) inputs.push(p); }
 const place = JSON.parse(readFileSync(new URL(inputs[0], root)));
-const { build, materials, fine } = await import(`./${slug}/model.mjs`);
+const { build, materials, added, fine } = await import(`./${slug}/model.mjs`);
 const sha = f => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex');
 const report = { _doc: 'Written by tools/places/build.mjs. Do not edit.', inputs: Object.fromEntries(inputs.map(f => [f, sha(f)])), phases: {} };
 const round = v => typeof v === 'number' ? Math.round(v * 1000) / 1000 : Array.isArray(v) ? v.map(round) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, round(x)])) : v;
 let bad = 0;
 for (const { id } of place.phases) {
-  const S = new Scene(place, id, materials); build(S, place); if (fine) S.fine = fine(id);
+  const S = new Scene(place, id, { ...materials, ...added?.[id] }); build(S, place); if (fine) S.fine = fine(id);
   for (const [k, g] of [...S.meshes, ...[...S.inst].flatMap(([k, v]) => [[k, v.geo], [k + ' from afar', v.far]].filter(q => q[1]))]) if (g.p.some(v => !Number.isFinite(v))) { bad++; console.error(`${id}: ${k} has corners that are not a number, so it is not drawn`); }
   const m = glb(S, { place: slug, phase: id, element_records: 'place.json' });
   const want = place.elements.filter(e => e.phases[id] !== 'absent' && ![...place.voices || [], ...[].concat(place.music || []), ...place.crews || []].some(v => v?.element === e.id)).map(e => e.id).sort(), missing = want.filter(e => !m.elements.includes(e));
