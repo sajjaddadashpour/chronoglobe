@@ -113,7 +113,7 @@ function guideOn(dt) {
   rest = performance.now() - looked < 4000 ? 0 : rest + dt; if (rest > (here ? 17 : 3.5)) L[i + 1] ? go(i + 1) : onward();
 }
 const trail = () => tour?.list || place.path[phase.id]; // the stops being followed: the guide's, or those of a road
-const far = s => { const [x, y] = s.at, z = walk.start(...s.at).z ?? 0; return Math.hypot(x - me.x, y - me.y) + 3 * Math.abs(z - me.z); };
+const far = s => { const [x, y] = s.at, z = (stopPhase(s) === phase.id ? levels().get(s)?.z : null) ?? walk.start(...s.at).z ?? 0; return Math.hypot(x - me.x, y - me.y) + 3 * Math.abs(z - me.z); };
 const nearest = () => place.path[phase.id].reduce((m, s, i, L) => far(s) < far(L[m]) ? i : m, 0);
 // A path may lead on into another time (`onward` of a phase): the last stop then opens the next part, and the guide begins there.
 const leadsOn = () => !tour?.road && phase.onward;
@@ -148,10 +148,10 @@ function caption(title, html, i, n, last = ['end', 'Walk on freely'], first = nu
 // A way on foot from where the visitor stands to a stop: straight there, or along the guided path, which leads everywhere. Null: there is none.
 function route(s) {
   if (s.far) return null; const L = place.path[phase.id] || [], line = L.flatMap(q => [...q.via, q.at]), d = (q, x, y) => Math.hypot(q[0] - x, q[1] - y);
-  const straight = d(s.at, me.x, me.y) < 40 && walk.way(me, [s.at]); if (straight) return straight;
+  const straight = d(s.at, me.x, me.y) < 40 && walk.way(me, [s.at]), z = levels().get(s)?.z, right = w => z === undefined || Math.abs((w.at(-1)?.[2] ?? me.z) - z) < 1; if (straight && right(straight)) return straight; // not the floor above or below the stop
   const by = (x, y, n) => line.map((_, k) => k).sort((a, b) => d(line[a], x, y) - d(line[b], x, y)).slice(0, n), own = line.indexOf(s.at), ends = own < 0 ? by(...s.at, 4).filter(k => d(line[k], ...s.at) < 40) : [own];
   for (const end of ends) for (const k of by(me.x, me.y, own < 0 ? 5 : 10)) {
-    const way = k <= end ? line.slice(k, end + 1) : line.slice(end, k + 1).reverse(); if (own < 0) way.push(s.at); let len = d(line[k], me.x, me.y); way.forEach((a, n) => { if (n) len += d(a, ...way[n - 1]); }); const steps = len < 420 && walk.way(me, way); if (steps) return steps;
+    const way = k <= end ? line.slice(k, end + 1) : line.slice(end, k + 1).reverse(); if (own < 0) way.push(s.at); let len = d(line[k], me.x, me.y); way.forEach((a, n) => { if (n) len += d(a, ...way[n - 1]); }); const steps = len < 420 && walk.way(me, way); if (steps && right(steps)) return steps;
   } return null;
 }
 // The visitor takes over: the guided walk stops where it is, and waits.
@@ -161,7 +161,12 @@ function stray() {
 }
 // Straight to a stop. The way there is still walked, unseen, because it decides on which floor one arrives; a leg that is barred is stepped over.
 // A stop marked `far` lies too far off to walk to: one is set down on its highest floor, and the way goes on from there.
-function arrive(s) { let p; if (!place.path[phase.id]?.includes(s)) p = walk.start(...s.at); else { p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { if (t.far || t.above) p = walk.start(...t.at); if (!t.far) for (const [x, y] of [...t.via, t.at]) { const w = walk.way(p, [[x, y]]), q = w?.at(-1); p = q ? { x: q[0], y: q[1], z: q[2] } : w ? p : walk.start(x, y, p.z + 1.5); } if (t === s) break; } } me = p; moving = null; face(s.look); }
+function arrive(s) { me = place.path[phase.id]?.includes(s) ? { ...levels().get(s) } : walk.start(...s.at); moving = null; face(s.look); }
+// Where each stop of the guided path stands, with its height: one room can lie below another, so a place on the map alone does not say on which floor a stop is.
+function levels() {
+  if (walk.levels) return walk.levels; const L = place.path[phase.id] || [], out = walk.levels = new Map(); let p = L.length && walk.start(...L[0].at);
+  for (const t of L) { if (t.far || t.above) p = walk.start(...t.at); if (!t.far) for (const [x, y] of [...t.via, t.at]) { const w = walk.way(p, [[x, y]]), q = w?.at(-1); p = q ? { x: q[0], y: q[1], z: q[2] } : w ? p : walk.start(x, y, p.z + 1.5); } out.set(t, p); } return out;
+}
 const turnTo = (a, k) => { yaw += Math.atan2(Math.sin(a - yaw), Math.cos(a - yaw)) * k; };
 function glide(dt) {
   const m = moving, ease = 1 - Math.exp(-dt * 2.6);
@@ -169,7 +174,7 @@ function glide(dt) {
   else if (!m.pts.length) { const [x, y, z] = m.stop.look, a = Math.atan2(x - me.x, y - me.y), b = tilt(z, Math.hypot(x - me.x, y - me.y)); turnTo(a, ease); pitch += (b - pitch) * ease; if (Math.abs(Math.sin((a - yaw) / 2)) < .004 && Math.abs(b - pitch) < .005) moving = null; }
   if (!m.pts.length) return;
   for (let left = m.speed * dt; left > 0 && m.pts.length;) { const [x, y, z] = m.pts[0], d = Math.hypot(x - me.x, y - me.y); if (d <= left) { me = { x, y, z }; left -= d; m.pts.shift(); } else { const k = left / d; me = { x: me.x + (x - me.x) * k, y: me.y + (y - me.y) * k, z: me.z + (z - me.z) * k }; left = 0; } }
-  if (performance.now() / 1000 - m.looked < 2.5) return; const ahead = m.pts.find(([x, y]) => Math.hypot(x - me.x, y - me.y) > 3.5); if (ahead) turnTo(Math.atan2(ahead[0] - me.x, ahead[1] - me.y), ease); pitch += (.06 - pitch) * ease;
+  if (performance.now() / 1000 - m.looked < 2.5) return; const ahead = m.pts.find(([x, y]) => Math.hypot(x - me.x, y - me.y) > 3.5); if (ahead) turnTo(Math.atan2(ahead[0] - me.x, ahead[1] - me.y), ease); pitch += (.06 + (ahead ? Math.atan2(ahead[2] - me.z, Math.hypot(ahead[0] - me.x, ahead[1] - me.y)) * .8 : 0) - pitch) * ease; // on a stair the eyes follow the steps, down or up
 }
 
 // ---------- roads ----------

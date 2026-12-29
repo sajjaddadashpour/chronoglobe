@@ -31,7 +31,7 @@
    "to": 269,
    "year": 268,
    "date": "about 268 CE",
-   "text": "Shushtar in Khuzestan, in the south-west of Iran, under King Shapur the First. A stone bridge that is also a dam is nearly finished. The year is our choice: the bridge has never been dated in a laboratory.",
+   "text": "Shushtar in Khuzestan, in the south-west of Iran, under King Shapur the First. A stone bridge that is also a dam is nearly finished. Old writers say that he built it with his Roman prisoners. He took them in 260 and died about 270, so it must have been between those years if they are right: we show it about 268.",
    "start": {
     "at": [
      -1125,
@@ -72,7 +72,7 @@
    "to": 1880,
    "year": 272,
    "date": "about 272 CE",
-   "text": "Shushtar, in the south-west of Iran, a few years after the great bridge. A dam cuts the river in two, and tunnels under the castle lead water to the fields. The castle and the houses are our picture.",
+   "text": "Shushtar, in the south-west of Iran, a few years after the great bridge. A dam cuts the river in two, and tunnels under the castle lead water to the fields. Tradition gives the dam to King Shapur too. The dam and the tunnels are real; the castle and the houses are our picture.",
    "start": {
     "at": [
      138,
@@ -305,7 +305,7 @@
     "Its first arches are lost. We drew round ones; the pointed brick arches seen today are later repairs.",
     "Its line, which we drew along the weir on the map.",
     "That it was built from north to south.",
-    "The year 268. We found no laboratory date for the bridge."
+    "The year 268. It follows from the old story of King Shapur and his prisoners (260 to about 270). By the way it is built, the bridge belongs to his dynasty (224 to 651). No laboratory has tested it."
    ],
    "sources": [
     {
@@ -603,7 +603,7 @@
    "what": "A deep, cool room in the rock, of the kind called shavadun here, with a stair to the water that runs under the castle.",
    "assumed": [
     "Its place in the court, its measures and the shape of every arch. We had no measured drawing.",
-    "That it was there about 272. Nobody has dated the cellars.",
+    "That it was there about 272. Nobody knows how old the cellars are; they may be many centuries younger.",
     "The little brick house over the stair, the lamps, the jars and the mats."
    ],
    "sources": [
@@ -1511,7 +1511,7 @@
      "river"
     ],
     "text": "You are standing beside the river Karun, in the south-west of Iran. The land here is called Khuzestan. The town of Shushtar lies behind the river, to your right. The year is about 268. Rome rules the lands round the Mediterranean. Persia rules from here far into the east. Its king is Shapur the First. In front of you, his men are finishing something new to this land: a bridge half a kilometre long. And it is a dam as well. Look at its feet. The river does not run under the bridge. It climbs over a floor of stone, and falls.",
-    "know": "The bridge still stands in part. Old writers tie it to King Shapur, and its oldest stones fit his time. No laboratory has dated it, so the year is our choice.",
+    "know": "The bridge still stands in part. Old writers say that King Shapur built it with Roman prisoners. He captured the emperor in 260 and died about 270, which leaves about ten years. No laboratory has tested its age.",
     "shows": [
      {
       "on": "The town of Shushtar",
@@ -1865,7 +1865,7 @@
      "people"
     ],
     "text": "This is the castle, Salasel. Its hall is one great vault, open on the side of the court. The kings of Persia loved such halls. In the summer it can reach fifty degrees here, so people also cut rooms deep into the rock below, where the river keeps the air cool. In 1882, a traveller called Jane Dieulafoy came to Shushtar. Her guides showed her the castle and told her, as if it were last year, that the emperor Valerian had lived behind these walls for ten years. No old document says so. But sixteen centuries later, people here had not forgotten him.",
-    "know": "The place of the castle is known. These walls and this hall are our picture, after other palaces of the same kings. The cellars are real, but nobody has dated them.",
+    "know": "The place of the castle is known. These walls and this hall are our picture, after other palaces of the same kings. The cellars are real, but they may be centuries younger than the bridge.",
     "shows": [
      {
       "on": "Its hall is one",
@@ -1917,7 +1917,7 @@
      "people"
     ],
     "text": "Feel how the air has changed. You came down more than eight metres, step by step, into the rock itself. Up in the court a summer day can reach fifty degrees. Down here it stays near twenty five. People of this region call such a room a shavadun. Later generations tell how it was used: when the sun stood high, the whole family went down, with bread, water and mats, and slept until the evening. Look up. That small square of sky brings light, and it lets the warm air out. Sit in one of the arches, and wait for the evening.",
-    "know": "Five large cellars lie under this castle. One was cleared: it is cut into the rock and plastered, with a raised walk round the middle and shafts for light and air. Its place, its measures and its age are our guess. Most cellars that are known are later.",
+    "know": "Five large cellars lie under this castle. One was cleared: it is cut into the rock and plastered, with a raised walk round the middle and shafts for light and air. We drew this one after it, in a place of our choice. Nobody knows how old the cellars are. They may be many centuries younger than the bridge.",
     "shows": [
      {
       "on": "Down here it stays",

@@ -14,7 +14,7 @@ export class Walk {
   constructor(nav, readings = {}) { this.nav = nav; this.set(readings); }
   // readings: element id -> chosen reading. Parts drawn only under another reading do not block or carry.
   set(readings) {
-    const on = o => !o.r || Object.values(readings).includes(o.r); this.cells = new Map();
+    const on = o => !o.r || Object.values(readings).includes(o.r); this.cells = new Map(); this.levels = null;
     const file = (kind, o, [a, b, c, d]) => { for (let i = Math.floor((a - 1) / CELL); i <= Math.floor((b + 1) / CELL); i++) for (let j = Math.floor((c - 1) / CELL); j <= Math.floor((d + 1) / CELL); j++) { const k = i * 4096 + j; if (!this.cells.has(k)) this.cells.set(k, { floors: [], solids: [], posts: [], bars: [] }); this.cells.get(k)[kind].push(o); } };
     for (const o of this.nav.floors) if (on(o)) file('floors', o, o.b); for (const o of this.nav.solids) if (on(o)) file('solids', o, o.b); for (const o of this.nav.posts) if (on(o)) { const [x, y, r] = o.c; file('posts', o, [x - r, x + r, y - r, y + r]); }
     for (const o of this.nav.bars || []) if (on(o)) { const [a, b, c, d, r] = o.l; file('bars', o, [Math.min(a, c) - r, Math.max(a, c) + r, Math.min(b, d) - r, Math.max(b, d) + r]); }

@@ -30,7 +30,7 @@
     "Its king is Shapur the First."
    ],
    [
-    23.42,
+    23.43,
     "In front of you, his men are finishing something new to this land: a bridge half a kilometre long."
    ],
    [
@@ -55,15 +55,19 @@
    ],
    [
     42.41,
-    "Old writers tie it to King Shapur, and its oldest stones fit his time."
+    "Old writers say that King Shapur built it with Roman prisoners."
    ],
    [
-    47.15,
-    "No laboratory has dated it, so the year is our choice."
+    46.94,
+    "He captured the emperor in 260 and died about 270, which leaves about ten years."
+   ],
+   [
+    54.38,
+    "No laboratory has tested its age."
    ]
   ],
-  "seconds": 50.6,
-  "words": "f601f421ab94"
+  "seconds": 56.7,
+  "words": "c3bfbbca047e"
  },
  "bridge-1": {
   "at": [
@@ -418,40 +422,40 @@
     "The kings of Persia loved such halls."
    ],
    [
-    9.63,
+    9.64,
     "In the summer it can reach fifty degrees here, so people also cut rooms deep into the rock below, where the river keeps the air cool."
    ],
    [
-    17.96,
+    17.97,
     "In 1882, a traveller called Jane Dieulafoy came to Shushtar."
    ],
    [
-    22.59,
+    22.6,
     "Her guides showed her the castle and told her, as if it were last year, that the emperor Valerian had lived behind these walls for ten years."
    ],
    [
-    31.19,
+    31.2,
     "No old document says so."
    ],
    [
-    33.49,
+    33.5,
     "But sixteen centuries later, people here had not forgotten him."
    ],
    [
-    38.29,
+    38.3,
     "The place of the castle is known."
    ],
    [
-    40.84,
+    40.85,
     "These walls and this hall are our picture, after other palaces of the same kings."
    ],
    [
-    46.31,
-    "The cellars are real, but nobody has dated them."
+    46.32,
+    "The cellars are real, but they may be centuries younger than the bridge."
    ]
   ],
-  "seconds": 49.2,
-  "words": "3202a90fd225"
+  "seconds": 50.2,
+  "words": "a05b3dc743e2"
  },
  "city-2": {
   "at": [
@@ -501,15 +505,19 @@
    ],
    [
     47.61,
-    "Its place, its measures and its age are our guess."
+    "We drew this one after it, in a place of our choice."
    ],
    [
-    51.05,
-    "Most cellars that are known are later."
+    51.41,
+    "Nobody knows how old the cellars are."
+   ],
+   [
+    54.32,
+    "They may be many centuries younger than the bridge."
    ]
   ],
-  "seconds": 53.2,
-  "words": "276b12843b2e"
+  "seconds": 57.1,
+  "words": "b9f30d8f39a2"
  },
  "city-3": {
   "at": [
