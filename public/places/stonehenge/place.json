@@ -2870,8 +2870,8 @@
      "trilithons",
      "ring"
     ],
-    "text": "Twice a year the ropes come down, and thousands of people walk in among the stones to wait for the sun. They come from all over the island, and from much further. They eat and sing, and nobody can say exactly why this place matters to them so much. After four and a half thousand years, that part has not changed.",
-    "know": "English Heritage opens the stones to visitors for the solstices."
+    "text": "On the longest and the shortest day the ropes come down, and thousands walk in among the stones to wait for the sun. At midwinter there are seven or eight thousand. Ask them why, and they tell you. One woman brought her drums from Scotland. For her, the day is about life returning. A Druid comes to honour his ancestors. A man from Bristol called it the nearest thing he has to religion. Some come to sing together, some for a family tradition. The builders left us no words. But the dead, the returning sun, and being together may have mattered to them too.",
+    "know": "They said so to reporters, over the last twenty years. That the builders felt something like it is our own thought, drawn from the graves, the line of the sun and the feasts."
    }
   ]
  },
@@ -3057,6 +3057,46 @@
    "opened": "yes",
    "cite": "Live Science, Did druids build Stonehenge?, with C. Malone and R. Hutton",
    "url": "https://www.livescience.com/did-druids-build-stonehenge"
+  },
+  {
+   "id": "ap2006",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Dancing, drums greet solstice at Stonehenge, NBC News, June 2006",
+   "url": "https://www.nbcnews.com/id/wbna13457013",
+   "note": "Ray Meadows of Bristol and Daniel Estera on why they came."
+  },
+  {
+   "id": "ap2009",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Pagans, partygoers greet solstice at Stonehenge, NBC News, June 2009",
+   "url": "https://www.nbcnews.com/id/wbna31470918",
+   "note": "Frank Somers and other Druids came to honour their ancestors."
+  },
+  {
+   "id": "cbs2025",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Thousands gather for winter solstice celebrations at Stonehenge, CBS News, 21 December 2025",
+   "url": "https://www.cbsnews.com/news/winter-solstice-celebrations-stonehenge-uk",
+   "note": "Sophie McCarthy, from Scotland with drums: the day is about life returning."
+  },
+  {
+   "id": "itv2026",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Thousands celebrate winter solstice at Stonehenge, ITV News, 22 December 2026",
+   "url": "https://www.itv.com/news/2026-12-22/wonderful-atmosphere-as-thousands-celebrate-winter-solstice-at-stonehenge",
+   "note": "About 7,000 people, a figure from Wiltshire Police."
+  },
+  {
+   "id": "euronews2026",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Druids and visitors greet first post-solstice sunrise at Stonehenge, Euronews, 23 December 2026",
+   "url": "https://www.euronews.com/2026/12/23/druids-and-visitors-greet-first-post-solstice-sunrise-at-stonehenge",
+   "note": "A choir leader on singing together."
   }
  ]
 }
