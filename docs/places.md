@@ -155,7 +155,7 @@ stays exactly as it was.
 | Setting | What it does | Default |
 |---|---|---|
 | `soil` | tint of bare earth (red, green, blue), and how plain the prints of shoes in it are; `0` for a land without people | `[1, 1, 1, 1]` |
-| `thick` | 1 | how many times more blades of grass a phone draws. Phones get few by default; short spring grass on dark soil needs about 3 |
+| `thick` | how many times more blades of grass a phone draws. Short spring grass on dark soil needs about 3 | `1` |
 | `growth` | height in metres of low turf, tall grass and sedge | `[.11, .40, .34]` |
 | `green`, `straw`, `sedge` | colours of fresh, dry and bog growth. Change these first for another climate | late summer in the north |
 | `gust` | strength of the wind | `1` |
