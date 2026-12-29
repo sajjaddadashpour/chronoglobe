@@ -13,8 +13,8 @@ been built yet in the year shown.
 ## A new 3D place shows up by itself
 
 `places3d.py` answers `/places/list.json` from `public/places/index.json`, so whatever is published there is offered on the
-main page. For its picture, add `public/img/places/<slug>.webp`, 480 by 300, drawn from our own 3D model with nothing of the
-page on it. Without one the place still shows, on a plain ground.
+main page. Every place brings its picture, `public/img/places/<slug>.webp`, 480 by 300 and under 60 KB, drawn from our own 3D
+model with nothing of the page on it. The unit tests fail when a listed place has none.
 
 ## What used to be here
 
