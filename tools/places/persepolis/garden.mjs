@@ -85,7 +85,7 @@ export function gardens(S, { terrain, phase, PLAIN, LOW, FLOOR, HIGH, person }) 
   if (S.has('canal')) { const pts = []; for (let y = 780; y >= 324; y -= 8) { const z = -10.35 - (780 - y) * .0011; let x = -230; while (x < 60 && at(x, y) < z) x += 1; pts.push([x, y]); } for (let k = 0; k < 6; k++) for (let i = 1; i + 1 < pts.length; i++) pts[i][0] = (pts[i - 1][0] + 2 * pts[i][0] + pts[i + 1][0]) / 4; ditch('canal', pts, { half: .27, water: .16, bank: .3, stone: true }); }
   // The square cistern cut into the rock above the terrace: its low wall, and planks with an opening.
   if (S.has('cistern')) { const el = 'cistern', x = 285, y = -106, r = 2.075, z = Math.max(...[-r, r].flatMap(a => [-r, r].map(b => at(x + a, y + b)))) + .1, g = S.mesh(el, 'limestone'); for (const [a, b, c, d, t] of [[r, r + .55, -r - .55, r + .55, .55], [-r - .4, -r, -r - .4, r + .4, .12], [-r, r, r, r + .4, .12], [-r, r, -r - .4, -r, .12]]) g.box(x + a, x + b, y + c, y + d, z - 2.5, z + t); const w = S.mesh(el, 'cedar'); for (let i = 0; i < 14; i++) { const a = x - r + i * 2 * r / 14, b = a + 2 * r / 14 - .015; if (i > 4 && i < 9) { w.box(a, b, y - r, y - .6, z, z + .07); w.box(a, b, y + .6, y + r, z, z + .07); } else w.box(a, b, y - r, y + r, z, z + .07); } sheet(el, x - .65, x + .65, y - .65, y + .65, z - .25); }
-  if (!done) return;
+  if (!done) return { at, put, wild, ditch };
 
   // ---------- the palace garden: two beds inside a stone channel, as at Pasargadae ----------
   if (S.has('garden-palace')) {

@@ -24,7 +24,7 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/nature.mjs`, `tools/places/nature.mjs` | living nature: grass, mud, shingle, water and solid wood (see below) |
 | `public/places/<slug>/nature-<phase>.bin.gz` | how bare, wet, grown and stony the ground is. Optional. Built |
 | `public/places/strands.mjs` | hair on animals and straw on roofs, grown on their shapes when the place loads (see below) |
-| `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out |
+| `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out. `materials` are for every phase; `added` (`{ phase: { name: ... } }`, optional) for one alone, so that the other phases, and the light stored for them, stay as they are |
 | `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
 | `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json` |
 | `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
@@ -222,6 +222,8 @@ phases and sources from it, so a correction shows in both.
   view at a stop, like a longer lens. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
   is what the guide turns to while it speaks: `on` (how the sentence begins), `look`, `lens`, and `find`, the id of a museum
   piece or a text, which then appears on the caption.
+  A stop with `far: true` lies too far off to walk to: the guide sets the visitor down there, and the way goes on from there. A visitor can walk
+  1,100 m from the middle of the plan; `S.nav.reach` in the building code sets another limit.
 - `guide` (optional): the spoken guide. `voice`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
   `respell`, how to say numbers, dates and names. After any change of words run
   `python3 tools/places/narrate.py <models> <slug>`; a test compares the clips with the text. The clips are fetched one at a
@@ -230,7 +232,9 @@ phases and sources from it, so a correction shows in both.
 - `marks` (optional): the line on the ground. Each has a `name`, an `outline` in plan metres, the `elements` it stands for,
   `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
   one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
-  and their cards say so.
+  and their cards say so. For what is not built yet, give `to_come: true` and `rise`: thin lines of light in the air, upright at
+  `posts` (`[[x, y], ...]`) between the heights `from` and `to`, and along the outline at each height in `rings`. They fade within 125 m,
+  and nothing is drawn on the ground. Persepolis shows its terrace and great hall this way about 520 BCE.
 - `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
   (plan metres), `reach` (metres) and `element`, the record that gives its sources, its label and, for a synthetic voice,
   says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
