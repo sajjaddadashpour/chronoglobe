@@ -1,0 +1,191 @@
+{
+ "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
+ "light": {
+  "why": "Our choice: about four in the afternoon in the middle of October, the time of the feast of Pokrova. The sun then stands low in the south-west, over the river, and shines on the front of the church.",
+  "box": [
+   -46,
+   60,
+   -52,
+   50
+  ],
+  "step": 1.0,
+  "slim": 0.03,
+  "low": -3,
+  "high": 26,
+  "lamp": [
+   1.5,
+   1.25,
+   1.0
+  ],
+  "sun": [
+   -0.7955,
+   -0.533,
+   0.288
+  ],
+  "sun_colour": [
+   3.9,
+   2.95,
+   1.95
+  ],
+  "zenith": [
+   0.2,
+   0.34,
+   0.64
+  ],
+  "horizon": [
+   0.86,
+   0.82,
+   0.76
+  ],
+  "ground": [
+   0.2,
+   0.17,
+   0.11
+  ],
+  "fine": 256,
+  "spots": {
+   "rays": 256,
+   "quality": [
+    92,
+    90
+   ]
+  }
+ },
+ "view": {
+  "surfaces": true,
+  "nature": {
+   "green": [
+    0.105,
+    0.135,
+    0.036
+   ],
+   "straw": [
+    0.3,
+    0.225,
+    0.105
+   ]
+  },
+  "shadow": {
+   "at": [
+    0,
+    0
+   ],
+   "r": 90,
+   "follow": true
+  },
+  "air": 0.9,
+  "flame": 0.06,
+  "exposure": 0.72,
+  "adapt": 1.5,
+  "sight": true,
+  "steady": true,
+  "far": 30000,
+  "ground": {
+   "worn": [
+    0,
+    0,
+    100000,
+    -0.9,
+    0.9
+   ],
+   "fields": [
+    90000,
+    99000
+   ],
+   "wooded": true,
+   "bare": []
+  }
+ },
+ "hours": {
+  "before": {
+   "light": {
+    "why": "Our choice: a clear summer morning.",
+    "sun": [
+     0.7,
+     -0.35,
+     0.62
+    ],
+    "sun_colour": [
+     3.6,
+     3.2,
+     2.6
+    ],
+    "zenith": [
+     0.16,
+     0.32,
+     0.68
+    ],
+    "horizon": [
+     0.74,
+     0.82,
+     0.88
+    ],
+    "ground": [
+     0.16,
+     0.19,
+     0.08
+    ]
+   },
+   "view": {
+    "nature": {
+     "green": [
+      0.098,
+      0.142,
+      0.034
+     ],
+     "straw": [
+      0.3,
+      0.238,
+      0.112
+     ]
+    }
+   }
+  },
+  "after": {
+   "light": {
+    "why": "An overcast winter afternoon, as in the photographs of 18 December 2026.",
+    "sun": [
+     -0.62,
+     -0.55,
+     0.56
+    ],
+    "sun_colour": [
+     0.16,
+     0.16,
+     0.17
+    ],
+    "zenith": [
+     0.62,
+     0.66,
+     0.72
+    ],
+    "horizon": [
+     0.8,
+     0.82,
+     0.85
+    ],
+    "ground": [
+     0.3,
+     0.29,
+     0.28
+    ]
+   },
+   "view": {
+    "flame": 0.6,
+    "nature": {
+     "green": [
+      0.085,
+      0.095,
+      0.032
+     ],
+     "straw": [
+      0.23,
+      0.185,
+      0.105
+     ]
+    },
+    "exposure": 0.74
+   }
+  }
+ }
+}
