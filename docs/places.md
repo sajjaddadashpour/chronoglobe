@@ -155,6 +155,7 @@ stays exactly as it was.
 | Setting | What it does | Default |
 |---|---|---|
 | `soil` | tint of bare earth (red, green, blue), and how plain the prints of shoes in it are; `0` for a land without people | `[1, 1, 1, 1]` |
+| `thick` | 1 | how many times more blades of grass a phone draws. Phones get few by default; short spring grass on dark soil needs about 3 |
 | `growth` | height in metres of low turf, tall grass and sedge | `[.11, .40, .34]` |
 | `green`, `straw`, `sedge` | colours of fresh, dry and bog growth. Change these first for another climate | late summer in the north |
 | `gust` | strength of the wind | `1` |
@@ -492,3 +493,8 @@ publish no faith's age alone. Readers from the three faiths and an archaeologist
   `narrate.py` and `check.mjs` as for any place.
 - New for every place: `soil` under `view.nature` (see the table), `nav.brooks` in the walking map (`[x, y, z, 0, height]`: running water that is heard but not drawn as a jet), and clear water keeps its bed
   while the picture still glides after the opening flight. Before, a brook with clear water was black for the first seconds.
+
+The trees are grown with `tools/places/trees.mjs`. Evergreen oaks have leaves of only two to four centimetres, so near the eye each twig carries four cards that show a small spray (`growth.mjs`,
+`crown_`), and every card takes most of its light from the way out of the crown. Give such leaves `matte: 1`, or the rounded light shines blue at the rim. The far copy of a tree needs its own
+light wood of plain bars (`farWood`): the thinned limbs of a grown tree are still thousands of triangles. Rock that must look broken gets flat, tilted pieces (`broken` in `rocks.mjs`); a smooth
+shell of rock, such as the cave, is hidden under single beds.

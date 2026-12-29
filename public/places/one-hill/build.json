@@ -1,17 +1,18 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/one-hill/place.json": "d4331f0a4ea1dad6c5391cb8d84a68f35f0b425bbd8d2997fbc00b178ac34941",
+  "public/places/one-hill/place.json": "d5b1e61c7321177553793f35b6b929ac2dca61def042d865dc0f80bf8e42d058",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/one-hill/model.mjs": "563c98d4c3c7d539769df58d017934a93c630b9a67e94ffa11a6e3b963affa13",
+  "tools/places/one-hill/model.mjs": "7421f291ac3c8525c19d74ad60573316e053019b5e7b0c4ddc6af67b0cb66a96",
   "tools/places/one-hill/terrain.json": "8bd6b638a7cb4cec0769e4dfcb10a26b930338237329f0d8cefcaa98391291ba",
   "public/places/one-hill/reliefs.json": "87d063d796ca95df82f3df074517d81a4b69bb38b767b0ef2b41ad1b8cff528a",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/one-hill/contours.json": "a26e977bd467689758cd3cbb6a4a6cd5c0aacc2df1434efde5d72fc2c6486500",
-  "tools/places/one-hill/growth.mjs": "49a08f963b2394eb4e0f6e2b24d95b82cb37153bc505f95706bf7793cd11e9b6",
-  "tools/places/one-hill/land.mjs": "ba8b0d4ed0283be071a1116dffbfb359e7e3b0aa2f61af77b2fb706e4867f930",
-  "tools/places/one-hill/rocks.mjs": "e158f0e0c66efdc7fa775cad9be1cc5ec08fd3365c37c0f59c73afb13f335a2b"
+  "tools/places/one-hill/growth.mjs": "ba8be232bd641c5cd98885f68cf1a5849cf1445c52749d2c4a81f03c65ff970f",
+  "tools/places/one-hill/land.mjs": "4255f18d9a7203b4b538a7dc953c6ae644bd8b1b281cda8b113092a110a9da19",
+  "tools/places/one-hill/rocks.mjs": "b3472c965bd6bd54685d8695a55a5ffb1f9ca379022fad63e76bacfc7195bcdf",
+  "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8"
  },
  "phases": {
   "hill": {
@@ -27,13 +28,13 @@
     "summit",
     "woods"
    ],
-   "triangles": 15809014,
-   "bytes": 3287244,
-   "shape": "49cabe333133e3d590733f0f430a7155042e4348cc5c42211f754f097d5bc121",
+   "triangles": 74320288,
+   "bytes": 5579476,
+   "shape": "1e7d5535a077e67765bacf644b6e37d2822e8db601b55cf37bcc36a6bb124442",
    "files": {
-    "model-hill.glb": "02fac8ed71d05cc274e1f4dc51319664de16fbad30127d0287fb37b91b5673a0",
-    "walk-hill.json": "4c4c13d3d8c432f8f9f96775d31d6087c2d5871bc7565e30858790ab696ecfb6",
-    "nature-hill.bin.gz": "7e510839d1ac90e64a633cb9046e4ca99a0e09cc0e5415a59391bca7e9f54ae6"
+    "model-hill.glb": "6d3224466ee2892efe3dc7ee27c18dc2cbf7c8396e0fd8d93ae622ac27db8c0c",
+    "walk-hill.json": "2c7d3aec2eedcdb72f945480126bde006932acdf936d14b8462ae36d7c271867",
+    "nature-hill.bin.gz": "a9fa573d3a97e1804f623e5b7dda6732361dafd4ec3804c01be084b84d68849e"
    }
   }
  }

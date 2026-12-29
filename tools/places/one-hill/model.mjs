@@ -5,12 +5,13 @@ import { cover, downhill, draw, ground, noise, toLine, water } from './land.mjs'
 import { LEDGE, ledge, outcrops, spring, summit } from './rocks.mjs';
 import { flowers, rockFlowers, woods } from './growth.mjs';
 
-const leaf = plants.leaf, petal = colour => ({ colour, surface: 'cloth', rough: .7 });
+const leaf = plants.leaf, one = { surface: 'cloth', rough: .85, leaf: 9, matte: 1 }, petal = colour => ({ colour, surface: 'cloth', rough: .7 });
 export const materials = {
   ground: { colour: 'ffffff', surface: 'earth', rough: .97 },
-  karst: { colour: 'd3cfc6', surface: 'karst', rough: .95, bump: 1.4 }, karstwarm: { colour: 'd8c8ae', surface: 'karst', tile: 2.2, rough: .95, bump: 1.4 }, karstrock: { colour: 'd2c9ba', surface: 'karst', tile: 2.6, rough: .95, bump: 1.5 }, sakhra: { colour: 'cbc3b2', surface: 'karst', tile: 2.4, rough: .94, bump: 2.1 }, grotto: { colour: 'ffffff', surface: 'grotto', rough: .55, bump: 1.1 },
+  karst: { colour: 'd3cfc6', surface: 'karst', rough: .95, bump: 1.4 }, karstwarm: { colour: 'd8c8ae', surface: 'karst', tile: 2.2, rough: .95, bump: 1.4 }, karstrock: { colour: 'c0c6cf', surface: 'meleke', tile: 2.2, rough: .95, bump: 1.3 }, sakhra: { colour: 'cbc3b2', surface: 'karst', tile: 2.4, rough: .94, bump: 2.1 }, grotto: { colour: 'ffffff', surface: 'grotto', rough: .55, bump: 1.1 },
   water: { colour: '51645c', surface: 'cloth', rough: .06 },
-  oakleaf: { ...leaf, colour: '46592a' }, oakdeep: { ...leaf, colour: '3a4d26' }, mastic: { ...leaf, colour: '566b30' }, budding: { ...leaf, colour: '7d7a3a' }, sprout: { ...leaf, colour: '8aa04a' }, thorn: { ...leaf, colour: '6f7044' }, blossom: { colour: 'f6e2e6', surface: 'cloth', rough: .8, leaf: 3 }, bark: { colour: 'c9c2b4', surface: 'bark', rough: .95 },
+  oakleaf: { ...one, colour: '55663a' }, oakdeep: { ...one, colour: '485a32' }, mastic: { ...one, colour: '5c7236' }, budding: { ...one, colour: '67783c', through: [.52, .62, .2] }, farwood: { ...leaf, colour: '46592a' }, fardeep: { ...leaf, colour: '3a4d26' }, thorn: { ...leaf, colour: '6f7044' }, blossom: { colour: 'fbeeee', surface: 'cloth', rough: .8, leaf: 3 },
+  bark: { colour: '8f8a80', surface: 'bark', bark: [.040, .012, .10, 0], rough: .95 }, oakbark: { colour: '827e73', surface: 'bark', bark: [.034, .011, .30, 0], rough: .95 }, almondbark: { colour: '6e645c', surface: 'bark', bark: [.026, .009, .05, 0], rough: .95 },
   red: petal('c8201a'), white: petal('f4f0e4'), pink: petal('e6a4b8'), yellow: petal('e8c02a'), rose: petal('d884a4'),
   hide: { colour: 'ffffff', surface: 'hide', rough: .9 },
 };
@@ -19,7 +20,7 @@ export function build(S, place) {
   const stops = place.path[S.phase], P = [place.phases[0].start.at]; for (const s of stops) P.push(...s.via, s.at); const way = toLine(P), eyes = stops.map(s => [s.at, s.look]);
   const wobble = (x, y) => way(x, y), clear = (x, y) => way(x, y);
   // from each stop the view is open for a stretch towards what it speaks of
-  const open = (x, y) => eyes.some(([a, b]) => { const dx = x - a[0], dy = y - a[1], d = Math.hypot(dx, dy), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = (dx * (b[0] - a[0]) + dy * (b[1] - a[1])) / l; return d < 5 || (u > 0 && u < Math.min(l + 6, 95) && u / d > .86); });
+  const open = (x, y) => eyes.some(([a, b]) => { const dx = x - a[0], dy = y - a[1], d = Math.hypot(dx, dy), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = (dx * (b[0] - a[0]) + dy * (b[1] - a[1])) / l; const e = dx * .76 - dy * .65, f = Math.abs(dx * .65 + dy * .76); /* and no tree stands between the visitor and the sun */ return d < 5 || (e > 0 && e < 24 && f < 6) || (u > 0 && u < Math.min(l + 6, 95) && u / d > .86); });
   draw(S); water(S); spring(S); summit(S); ledge(S); outcrops(S, (x, y) => Math.hypot(x - LEDGE.x, y - LEDGE.y) < 11 ? 0 : open(x, y) ? Math.min(way(x, y), 3) : way(x, y)); const trees = woods(S, clear, open); flowers(S, clear); rockFlowers(S, [[-7.6, -4.2], [-7.4, 1.8], [-6.9, 5.8], [3.6, 9.4], [6.9, -5.2], [2.4, -9.6], [47.5, -516.4], [48.6, -523.8]]); cover(S, wobble, trees);
   const beast = (shape, x, y, rot, s = 1) => { S.statue('animals', 'hide', shape, { x, y, z: ground(x, y), rot, s }, 26); S.post(x, y, shape === 'chukar' ? .12 : .34, ground(x, y) - .3, ground(x, y) + 1.1); };
   for (const [k, x, y, r, s] of place.beasts[S.phase]) beast(k, x, y, r, s);
