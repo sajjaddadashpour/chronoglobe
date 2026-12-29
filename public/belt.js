@@ -21,7 +21,8 @@ function makeBelt(nav, places, tile) {
     if (turns) { if (anim) { anim.cancel(); anim = null; } go((count + first) * gap()); }
   }
   function home() { // back into the middle copy: the tiles there look the same, so nobody sees it
-    const s = gap(), all = s * count, x = belt.scrollLeft;
+    const s = gap(), all = s * count, x = belt.scrollLeft, a = document.activeElement;
+    if (belt.contains(a)) { const t = a.getBoundingClientRect(), b = belt.getBoundingClientRect(); if (t.left >= b.left - 2 && t.right <= b.right + 2) { first = Math.round(x / s) % count; return; } } // the tile that holds the keyboard has no focus in its copies: stay with it
     if (x < all - s / 2) go(x + all); else if (x >= 2 * all - s / 2) go(x - all);
     first = Math.round(belt.scrollLeft / s) % count;
   }
