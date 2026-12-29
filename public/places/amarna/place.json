@@ -42,7 +42,20 @@
      0,
      0,
      1.5
-    ]
+    ],
+    "above": {
+     "from": [
+      330,
+      -260,
+      190
+     ],
+     "look": [
+      -300,
+      150,
+      0
+     ],
+     "secs": 11
+    }
    },
    "sources": [
     "ap-history",
@@ -66,7 +79,38 @@
      2,
      34,
      1.5
-    ]
+    ],
+    "above": {
+     "from": [
+      150,
+      -200,
+      120
+     ],
+     "look": [
+      -80,
+      70,
+      0
+     ],
+     "over": [
+      -20,
+      30,
+      0
+     ],
+     "r": 360,
+     "secs": 13,
+     "by": [
+      [
+       96,
+       -50,
+       60
+      ],
+      [
+       52,
+       33,
+       13
+      ]
+     ]
+    }
    },
    "sources": [
     "coa1",
@@ -94,7 +138,21 @@
      -6,
      15.3,
      1.5
-    ]
+    ],
+    "above": {
+     "from": [
+      60,
+      -52,
+      52
+     ],
+     "look": [
+      -6,
+      16,
+      0
+     ],
+     "secs": 11,
+     "r": 150
+    }
    },
    "sources": [
     "coa1",
@@ -126,8 +184,7 @@
    "assumed": [
     "That the ground by the house is level.",
     "That the land looked then as it does today. Modern buildings are smoothed off.",
-    "Where exactly the house stands on it: our position is a likely match on the map, not a measurement.",
-    "The Nile and its fields, to the west, are not drawn."
+    "Where exactly the house stands on it: our position is a likely match on the map, not a measurement."
    ],
    "sources": [
     {
@@ -774,12 +831,17 @@
    "what": "Large and small houses of the same mud brick, across narrow lanes. Beyond them, smaller blocks stand for the rest of the city.",
    "assumed": [
     "The place, size and height of every one.",
-    "The palms between them."
+    "The palms between them.",
+    "From the air: the houses farther off, the ways between them, and the mats, jars and drying food on the roofs."
    ],
    "sources": [
     {
      "id": "coa1",
      "says": "Poorer people filled the spaces between the estates of the rich, and the cross streets were little more than passages between houses (p. 2). Plate III plans four houses near this one (K.51.1 to K.51.4), but not how far away they stood."
+    },
+    {
+     "id": "ap-maincity",
+     "says": "Closely packed houses along three long streets that run north to south."
     }
    ],
    "phases": {
@@ -820,6 +882,60 @@
     {
      "id": "dabbs-height",
      "says": "In the city's North Tombs Cemetery men were 160.8 cm tall on average and women 153.3 cm. Our six people are between 152 and 166 cm."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "nile",
+   "building": "site",
+   "afar": true,
+   "name": "The Nile, seen from above",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "what": "The river west of the city, seen on the way down from the air. Its banks are those of today, from satellite radar.",
+   "assumed": [
+    "That the river ran where it runs now. It may have been nearer the city, or farther away.",
+    "The colour of the water, and its height in the year.",
+    "The boats, and how many there are."
+   ],
+   "sources": [
+    {
+     "id": "ap-place",
+     "says": "The river seems to have followed much the same course as it does now."
+    },
+    {
+     "id": "copernicus",
+     "says": "Where the water lay when the satellites measured it, 2011 to 2015."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "riverside",
+   "building": "site",
+   "afar": true,
+   "name": "Fields and palms by the river",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Fields on the far bank, and palms along the water.",
+   "assumed": [
+    "The place, size and crop of every field.",
+    "Every palm and tree."
+   ],
+   "sources": [
+    {
+     "id": "ap-place",
+     "says": "Farmland and villages lay across the river, on the west. The green strip on the city's own side grew up later."
     }
    ],
    "phases": {
@@ -963,7 +1079,8 @@
   "garden-house",
   "yard",
   "furniture",
-  "neighbours"
+  "neighbours",
+  "riverside"
  ],
  "finds": [
   {
@@ -2039,6 +2156,14 @@
    "cite": "\"Tomb of Kha and Merit\", Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Tomb_of_Kha_and_Merit",
    "note": "Read with a web reader, 27 December 2026: the sections on furniture and personal possessions."
+  },
+  {
+   "id": "ap-place",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Amarna Project, \"Amarna: the place\"",
+   "url": "https://www.amarnaproject.com/amarna-the-place/",
+   "note": "Read with a web reader, 29 December 2026."
   }
  ],
  "voices": [
