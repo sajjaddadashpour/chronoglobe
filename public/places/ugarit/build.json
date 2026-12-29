@@ -2,11 +2,12 @@
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
   "public/places/ugarit/place.json": "ca78e56accc39a48d46d9b9e059064ec53f58ca80119814911d890950f537319",
-  "tools/places/lib.mjs": "932f66b72badf903e993af074136333892e1ff3b9467029d598c0fbe05465bc6",
-  "tools/places/ugarit/model.mjs": "f5db5c956dad44dca5a9e2cdef7490853ee0045b59fda5467fc4f2368f9e9da2",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/ugarit/model.mjs": "e9660769076fc15a4e1cb086d89ef57545749d830c4c32b798bad9ca08624208",
   "tools/places/ugarit/terrain.json": "b7fd8e81983c2282629ef067b92e588637097c4e47d1386136b70593ba604b82",
   "public/places/ugarit/reliefs.json": "bac5981e927a90c510f2f6f13ccba2ac5ea04b6625a32220043f9fef31b08631",
-  "tools/places/plants.mjs": "bb47d9d260c1a9937d6bc33cf0231be1e42ff07319cf51378404b4163fb4d570",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/ugarit/city.json": "e1889e27110d20ea68c1297df4f9fae3da734d446401089b1de582d9fd5339d8",
   "tools/places/ugarit/city.mjs": "18200e1f0f86260a2d19f174c78bcac24e1ce765bc3de3fa8d39b13b11c5d671"
  },
@@ -63,10 +64,10 @@
     "west-stairs"
    ],
    "triangles": 78325785,
-   "bytes": 5647800,
-   "shape": "0ebee88322ccc56d5de5522f146701cedeb1674e148a634f605333f76b9fb0d2",
+   "bytes": 5647816,
+   "shape": "5fb404644bbaed78eb8fb6680ffb05157a548dc787408a2896692de5f3be47b8",
    "files": {
-    "model-first.glb": "e14c12da0c296e0d24f6e26ffad968491d7726c85180c20994141c462009ae4d",
+    "model-first.glb": "d60b4cb689864b35036772e1b40ab7c07bab91fcf7a96557117196ec0c7ba114",
     "walk-first.json": "df2ba4f5afbfdf41bc705388fc08d7217cdfbe9d2019aa3fb17c65e60c18401c"
    }
   },
@@ -108,10 +109,10 @@
     "west-stairs"
    ],
    "triangles": 78321392,
-   "bytes": 5637864,
-   "shape": "d3b7fa6339b11649eeb75a4bc5a36c558423abeb1c08bb8b1824dfd28efdd982",
+   "bytes": 5637876,
+   "shape": "d28d84c6abdeac4656733969dda87ff4dc2c47e78568874f2e5f388785f939d7",
    "files": {
-    "model-complete.glb": "757b261d270c00a95c7293444d81f1c3635d2e91d2c4b5274cc9303ec3d518d9",
+    "model-complete.glb": "b0382f6ee24d127ac6f88a1b997facbb152fd50257d2e19e38d7ae74e52e1d40",
     "walk-complete.json": "cb6a1f61b2e610ab6a83449d55376172cd186d161ae6f26c1a6812417431c402"
    }
   },

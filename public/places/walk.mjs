@@ -7,6 +7,9 @@ const CELL = 8;
 
 export const inPoly = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 
+// The companies of figures of one phase (`crews` in place.json): their people and tables join the walls, so that nobody walks through them.
+export const crews = (place, phase, nav) => { const L = (place.crews || []).filter(c => c.phases.includes(phase)); for (const c of L) { for (const [, x, y, z] of c.who.filter(w => !c.things?.includes(w[0]))) nav.posts.push({ c: [x, y, .2], z, h: z + 1.7 }); for (const [a, b, d, e, z, h] of c.solids || []) nav.solids.push({ b: [a, b, d, e], z, h }); } return L.map(c => ({ ...c })); };
+
 export class Walk {
   constructor(nav, readings = {}) { this.nav = nav; this.set(readings); }
   // readings: element id -> chosen reading. Parts drawn only under another reading do not block or carry.
@@ -40,6 +43,11 @@ export class Walk {
     for (const s of near.bars) { if (s.h <= lo || s.z >= hi) continue; const [a, b, c, d, w] = s.l, ux = c - a, uy = d - b, t = Math.max(0, Math.min(1, ((x - a) * ux + (y - b) * uy) / (ux * ux + uy * uy))), r = w + RADIUS; if ((x - a - ux * t) ** 2 + (y - b - uy * t) ** 2 < r * r) return true; }
     // Platforms and stairs are solid underneath, unless they say how high their underside is: nobody walks into one that is higher than a step.
     return near.floors.some(f => (this.top(f, x, y) ?? -1e9) > lo && (f.u === undefined || this.top(f, x, y) - f.u < hi)) || this.nav.courts.some(c => c.z > lo && inPoly(c.poly, x, y)) && !near.floors.some(f => this.top(f, x, y) !== null);
+  }
+  // How far one can look from here towards (ux, uy) before a wall stands in the way, up to `far`. Posts do not count.
+  sight(x, y, z, ux, uy, far) {
+    for (let t = .4; t < far; t += .4) { const X = x + ux * t, Y = y + uy * t; if (this.near(X, Y).solids.some(s => s.z < z && s.h > z && X > s.b[0] && X < s.b[1] && Y > s.b[2] && Y < s.b[3])) return t; }
+    return far;
   }
   // Try to move; slides along walls. Returns the new place, or the old one.
   move(p, dx, dy) {

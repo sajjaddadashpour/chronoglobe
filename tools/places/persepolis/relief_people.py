@@ -24,6 +24,7 @@ LOTUS = {'L': P.FOLDED['L'], 'R': ((.06, -.12, -.24), (.30, -.10, 1.32))}
 STAFF = {'L': P.FOLDED['L'], 'R': ((.06, -.12, -.24), (.33, -.12, 1.20))}
 UP = {'L': ((.02, .27, .02), (.04, .33, 1.74)), 'R': ((.02, -.27, .02), (.04, -.33, 1.74))}
 STAB = {'L': ((.20, .08, .10), (.56, .06, 1.62)), 'R': ((.12, -.10, -.22), (.42, -.08, 1.14))}
+YOKE = {'L': P.FOLDED['L'], 'R': ((.10, -.16, -.10), (.26, -.10, 1.42))}
 CAST = {
     'persian': dict(ROBE, arms=P.SPEAR, carry='spear', cloth=((206, 160, 84), (236, 224, 190), (112, 62, 40)), trim=(98, 52, 88), seed=3),
     'mede': dict(TUNIC, arms=P.SPEAR, carry='spear', cloth=((122, 74, 84), (196, 150, 90), (60, 44, 60)), trim=(200, 160, 84), legs=(176, 136, 72), seed=4),
@@ -36,7 +37,8 @@ CAST = {
     'vase': dict(TUNIC, arms=P.HOLD, carry='vase', cloth=((170, 78, 58), (226, 200, 140), (90, 40, 36)), trim=(214, 176, 100), legs=(200, 180, 140), grip={'L': .35, 'R': .35}, palm=P.UPTURNED, seed=11),
     'cloth': dict(TUNIC, arms=P.HOLD, carry='cloth', cloth=((96, 126, 106), (214, 186, 120), (60, 80, 70)), trim=(196, 156, 84), legs=(150, 104, 64), grip={'L': .1, 'R': .1}, palm=P.UPTURNED, seed=12),
     'rings': dict(TUNIC, arms=P.HOLD, carry='rings', cloth=((196, 170, 112), (150, 80, 50), (110, 80, 60)), trim=(140, 60, 50), legs=(124, 66, 54), grip={'L': .7, 'R': .7}, palm={'L': (0, 0, 1), 'R': (0, 0, 1)}, seed=13),
-    'bare': dict(TUNIC, arms=P.HOLD, carry='bowl', hat='fillet', cloth=((224, 210, 180), (190, 160, 110), (150, 110, 70)), trim=(120, 70, 50), legs=(170, 118, 86), grip={'L': .35, 'R': .35}, palm=P.UPTURNED, seed=14),
+    'saka': dict(TUNIC, arms=P.HOLD, carry='rings', hat='pointed', cloth=((150, 96, 62), (222, 196, 140), (70, 60, 84)), trim=(176, 60, 46), legs=(96, 104, 130), grip={'L': .7, 'R': .7}, palm={'L': (0, 0, 1), 'R': (0, 0, 1)}, seed=14),
+    'baskets': dict(TUNIC, arms=YOKE, carry='yoke', hat='fillet', cloth=((206, 194, 170), (186, 160, 116), (150, 116, 84)), trim=(168, 70, 50), legs=(168, 116, 84), grip={'L': .3, 'R': .8}, tan=(.62, .50, .42), seed=17),
     'hero': dict(ROBE, arms=STAB, hat='fillet', carry='dagger', cloth=((116, 56, 92), (206, 164, 84), (220, 200, 170)), trim=(56, 84, 140), step=.05, seed=15),
     'atlas': dict(TUNIC, arms=UP, turn=0, cloth=((190, 150, 96), (120, 70, 46), (226, 206, 158)), trim=(80, 130, 100), legs=(150, 100, 60), grip={'L': .1, 'R': .1}, palm={'L': (1, 0, 0), 'R': (1, 0, 0)}, seed=16),
 }
@@ -63,6 +65,18 @@ def held(end, kind):
             for r in range(26):
                 a, b = r / 26 * 5.4 + .45, (r + 1) / 26 * 5.4 + .45
                 add(*P.rod(g + [.062 * np.cos(a), 0, .062 * np.sin(a)], g + [.062 * np.cos(b), 0, .062 * np.sin(b)], .012, .012), gold)
+    elif kind == 'yoke':  # a stick across the shoulder with a basket at each end, two jars in each
+        g = at('R')
+        turn = np.array([np.cos(.42), np.sin(.42), 0])  # along the wall, for a figure that is half turned
+        y = g + [0, 0, .02]
+        add(*P.rod(y - turn * .62, y + turn * .23, .013, .013), wood)
+        for q in (y - turn * .58, y + turn * .20):
+            low = q - [0, 0, .46]
+            for e in (-.085, .085):
+                add(*P.rod(q, low + turn * e + [0, 0, .10], .004, .004), wood)
+            add(*P.rod(low - [0, 0, .02], low + [0, 0, .08], .085, .11), (186, 140, 78))
+            for e in (-.045, .045):
+                add(*P.rod(low + turn * e + [0, 0, .06], low + turn * e + [0, 0, .17], .036, .022), gold)
     elif kind == 'dagger':
         g = at('R')
         add(*P.rod(g, g + [.42, 0, .05], .022, .006), (200, 202, 200))

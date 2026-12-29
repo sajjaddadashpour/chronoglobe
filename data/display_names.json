@@ -24,6 +24,28 @@
    "source": "https://en.wikipedia.org/wiki/Byelorussian_Soviet_Socialist_Republic"
   }
  ],
+ "United States of America": [
+  {
+   "from": -99999,
+   "to": 1775,
+   "name": "British America",
+   "source": "https://en.wikipedia.org/wiki/British_America"
+  },
+  {
+   "from": 1776,
+   "to": 99999,
+   "name": "United States",
+   "source": "https://en.wikipedia.org/wiki/United_States"
+  }
+ ],
+ "Bella": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Haida",
+   "source": "https://en.wikipedia.org/wiki/Haida_people"
+  }
+ ],
  "Korea, Democratic People's Republic of": [
   {
    "from": 1948,
@@ -312,12 +334,6 @@
  ],
  "Bangladesh": [
   {
-   "from": 1939,
-   "to": 1946,
-   "name": "East Bengal (part of Bengal Province, British India)",
-   "source": "https://en.wikipedia.org/wiki/Bengal_Province"
-  },
-  {
    "from": 1947,
    "to": 1954,
    "name": "East Bengal (Pakistan)",
@@ -396,7 +412,7 @@
   {
    "from": -99999,
    "to": 99999,
-   "name": "Hyderabad State (Nizam's Dominions)",
+   "name": "Hyderabad State",
    "source": "https://en.wikipedia.org/wiki/Hyderabad_State"
   }
  ],
@@ -578,7 +594,7 @@
  ],
  "Jordan": [
   {
-   "from": 1935,
+   "from": 1921,
    "to": 1945,
    "name": "Emirate of Transjordan",
    "source": "https://en.wikipedia.org/wiki/Emirate_of_Transjordan"
@@ -588,14 +604,6 @@
    "to": 1948,
    "name": "Hashemite Kingdom of Transjordan",
    "source": "https://en.wikipedia.org/wiki/Emirate_of_Transjordan"
-  }
- ],
- "Pakistan": [
-  {
-   "from": 1942,
-   "to": 1946,
-   "name": "British India (future Pakistan)",
-   "source": "https://en.wikipedia.org/wiki/Dominion_of_Pakistan"
   }
  ],
  "Belize": [
@@ -625,7 +633,7 @@
  "Haiti": [
   {
    "from": 1708,
-   "to": 1752,
+   "to": 1803,
    "name": "Saint-Domingue (French colony)",
    "source": "https://en.wikipedia.org/wiki/Saint-Domingue"
   }
@@ -636,6 +644,476 @@
    "to": 1953,
    "name": "Southern Rhodesia",
    "source": "https://en.wikipedia.org/wiki/Southern_Rhodesia"
+  }
+ ],
+ "Kingdom of Brazil": [
+  {
+   "from": 1822,
+   "to": 1888,
+   "name": "Empire of Brazil",
+   "source": "https://en.wikipedia.org/wiki/Empire_of_Brazil"
+  },
+  {
+   "from": 1889,
+   "to": 99999,
+   "name": "Brazil",
+   "source": "https://en.wikipedia.org/wiki/First_Brazilian_Republic"
+  }
+ ],
+ "Manchu Empire": [
+  {
+   "from": -99999,
+   "to": 1911,
+   "name": "Qing Empire",
+   "source": "https://en.wikipedia.org/wiki/Qing_dynasty"
+  },
+  {
+   "from": 1912,
+   "to": 99999,
+   "name": "Republic of China",
+   "source": "https://en.wikipedia.org/wiki/Republic_of_China_(1912–1949)"
+  }
+ ],
+ "Netherlands Indies": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Dutch East Indies",
+   "source": "https://en.wikipedia.org/wiki/Dutch_East_Indies"
+  }
+ ],
+ "Maori": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Māori",
+   "source": "https://en.wikipedia.org/wiki/Māori_people"
+  }
+ ],
+ "Maoris": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Māori",
+   "source": "https://en.wikipedia.org/wiki/Māori_people"
+  }
+ ],
+ "M?ori": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Māori",
+   "source": "https://en.wikipedia.org/wiki/Māori_people"
+  }
+ ],
+ "South Africa": [
+  {
+   "from": 1910,
+   "to": 1960,
+   "name": "Union of South Africa",
+   "source": "https://en.wikipedia.org/wiki/Union_of_South_Africa"
+  }
+ ],
+ "Libya": [
+  {
+   "from": 1911,
+   "to": 1942,
+   "name": "Libya (Italy)",
+   "source": "https://en.wikipedia.org/wiki/Italian_Libya"
+  }
+ ],
+ "Libya (IT)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Libya (Italy)",
+   "source": "https://en.wikipedia.org/wiki/Italian_Libya"
+  }
+ ],
+ "Cyraneica (UK Lybia)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Cyrenaica (British administration)",
+   "source": "https://en.wikipedia.org/wiki/British_Military_Administration_(Libya)"
+  }
+ ],
+ "Tripolitana (UK Lybia)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Tripolitania (British administration)",
+   "source": "https://en.wikipedia.org/wiki/British_Military_Administration_(Libya)"
+  }
+ ],
+ "Fezzan (Frech Lybia)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Fezzan (French administration)",
+   "source": "https://en.wikipedia.org/wiki/Fezzan-Ghadames_(French_Administration)"
+  }
+ ],
+ "Algeria (FR)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "French Algeria",
+   "source": "https://en.wikipedia.org/wiki/French_Algeria"
+  }
+ ],
+ "Algeria (France)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "French Algeria",
+   "source": "https://en.wikipedia.org/wiki/French_Algeria"
+  }
+ ],
+ "Algiers": [
+  {
+   "from": 1848,
+   "to": 1961,
+   "name": "French Algeria",
+   "source": "https://en.wikipedia.org/wiki/French_Algeria"
+  }
+ ],
+ "Algeria": [
+  {
+   "from": 1830,
+   "to": 1961,
+   "name": "French Algeria",
+   "source": "https://en.wikipedia.org/wiki/French_Algeria"
+  }
+ ],
+ "Madagascar": [
+  {
+   "from": 1897,
+   "to": 1958,
+   "name": "Madagascar (France)",
+   "source": "https://en.wikipedia.org/wiki/French_Madagascar"
+  }
+ ],
+ "Mozambique": [
+  {
+   "from": 1505,
+   "to": 1974,
+   "name": "Portuguese Mozambique",
+   "source": "https://en.wikipedia.org/wiki/Portuguese_Mozambique"
+  }
+ ],
+ "Mozambique (Portugal)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Portuguese Mozambique",
+   "source": "https://en.wikipedia.org/wiki/Portuguese_Mozambique"
+  }
+ ],
+ "Portuguese East Africa": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Portuguese Mozambique",
+   "source": "https://en.wikipedia.org/wiki/Portuguese_Mozambique"
+  }
+ ],
+ "Angola": [
+  {
+   "from": 1575,
+   "to": 1974,
+   "name": "Portuguese Angola",
+   "source": "https://en.wikipedia.org/wiki/Portuguese_Angola"
+  }
+ ],
+ "Angola (Portugal)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Portuguese Angola",
+   "source": "https://en.wikipedia.org/wiki/Portuguese_Angola"
+  }
+ ],
+ "Abyssinia": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Ethiopia",
+   "source": "https://en.wikipedia.org/wiki/Ethiopian_Empire"
+  }
+ ],
+ "Germany": [
+  {
+   "from": 1871,
+   "to": 1918,
+   "name": "German Empire",
+   "source": "https://en.wikipedia.org/wiki/German_Empire"
+  }
+ ],
+ "Italy": [
+  {
+   "from": 1861,
+   "to": 1945,
+   "name": "Kingdom of Italy",
+   "source": "https://en.wikipedia.org/wiki/Kingdom_of_Italy"
+  }
+ ],
+ "Mahratta states": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Maratha Confederacy",
+   "source": "https://en.wikipedia.org/wiki/Maratha_Confederacy"
+  }
+ ],
+ "Sind": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Sindh",
+   "source": "https://en.wikipedia.org/wiki/Sindh"
+  }
+ ],
+ "Oudh": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Awadh",
+   "source": "https://en.wikipedia.org/wiki/Awadh"
+  }
+ ],
+ "Golconda": [
+  {
+   "from": 1724,
+   "to": 1948,
+   "name": "Hyderabad State",
+   "source": "https://en.wikipedia.org/wiki/Hyderabad_State"
+  }
+ ],
+ "Mysore": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Kingdom of Mysore",
+   "source": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore"
+  }
+ ],
+ "Mysore (Indian princely state)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Kingdom of Mysore",
+   "source": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore"
+  }
+ ],
+ "Papua New Guinea": [
+  {
+   "from": -99999,
+   "to": 1883,
+   "name": "Papuans",
+   "source": "https://en.wikipedia.org/wiki/Papuan_people"
+  },
+  {
+   "from": 1884,
+   "to": 1918,
+   "name": "German New Guinea and Papua",
+   "source": "https://en.wikipedia.org/wiki/Papua_New_Guinea"
+  },
+  {
+   "from": 1919,
+   "to": 1974,
+   "name": "Papua and New Guinea (Australia)",
+   "source": "https://en.wikipedia.org/wiki/Territory_of_Papua_and_New_Guinea"
+  }
+ ],
+ "Japan": [
+  {
+   "from": 1603,
+   "to": 1867,
+   "name": "Tokugawa shogunate",
+   "source": "https://en.wikipedia.org/wiki/Tokugawa_shogunate"
+  }
+ ],
+ "Japan (USA)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Occupied Japan",
+   "source": "https://en.wikipedia.org/wiki/Occupation_of_Japan"
+  }
+ ],
+ "Imperial Japan": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Empire of Japan",
+   "source": "https://en.wikipedia.org/wiki/Empire_of_Japan"
+  }
+ ],
+ "French Indo-China": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "French Indochina",
+   "source": "https://en.wikipedia.org/wiki/French_Indochina"
+  }
+ ],
+ "United Kingdom of Great Britain and Ireland": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "United Kingdom",
+   "source": "https://en.wikipedia.org/wiki/United_Kingdom_of_Great_Britain_and_Ireland"
+  }
+ ],
+ "Gold Coast (GB)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Gold Coast",
+   "source": "https://en.wikipedia.org/wiki/Gold_Coast_(British_colony)"
+  }
+ ],
+ "British East India Company": [
+  {
+   "from": 1757,
+   "to": 1858,
+   "name": "Company rule in India",
+   "source": "https://en.wikipedia.org/wiki/Company_rule_in_India"
+  }
+ ],
+ "Rajputs": [
+  {
+   "from": 1500,
+   "to": 1857,
+   "name": "Rajput states",
+   "source": "https://en.wikipedia.org/wiki/Rajput"
+  }
+ ],
+ "Republic of Turkey": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Turkey",
+   "source": "https://en.wikipedia.org/wiki/Turkey"
+  }
+ ],
+ "German E. Africa (Tanganyika)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "German East Africa",
+   "source": "https://en.wikipedia.org/wiki/German_East_Africa"
+  }
+ ],
+ "Kamerun": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "German Kamerun",
+   "source": "https://en.wikipedia.org/wiki/Kamerun"
+  }
+ ],
+ "Togoland": [
+  {
+   "from": -99999,
+   "to": 1914,
+   "name": "German Togoland",
+   "source": "https://en.wikipedia.org/wiki/Togoland"
+  }
+ ],
+ "Djibouti": [
+  {
+   "from": 1896,
+   "to": 1966,
+   "name": "French Somaliland",
+   "source": "https://en.wikipedia.org/wiki/French_Somaliland"
+  }
+ ],
+ "Eritrea": [
+  {
+   "from": 1890,
+   "to": 1940,
+   "name": "Italian Eritrea",
+   "source": "https://en.wikipedia.org/wiki/Italian_Eritrea"
+  }
+ ],
+ "Eritrea (Italy)": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Italian Eritrea",
+   "source": "https://en.wikipedia.org/wiki/Italian_Eritrea"
+  }
+ ],
+ "Tunisia": [
+  {
+   "from": 1881,
+   "to": 1955,
+   "name": "French Tunisia",
+   "source": "https://en.wikipedia.org/wiki/French_protectorate_of_Tunisia"
+  }
+ ],
+ "Rio De Oro": [
+  {
+   "from": -99999,
+   "to": 1975,
+   "name": "Spanish Sahara",
+   "source": "https://en.wikipedia.org/wiki/Spanish_Sahara"
+  }
+ ],
+ "Equatorial Guinea": [
+  {
+   "from": -99999,
+   "to": 1967,
+   "name": "Spanish Guinea",
+   "source": "https://en.wikipedia.org/wiki/Spanish_Guinea"
+  }
+ ],
+ "Gambia, The": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Gambia",
+   "source": "https://en.wikipedia.org/wiki/The_Gambia"
+  }
+ ],
+ "Northern and Southern Nigeria": [
+  {
+   "from": -99999,
+   "to": 99999,
+   "name": "Northern and Southern Nigeria (British)",
+   "source": "https://en.wikipedia.org/wiki/Colonial_Nigeria"
+  }
+ ],
+ "Nepal": [
+  {
+   "from": 1482,
+   "to": 1767,
+   "name": "Nepal (hill kingdoms)",
+   "source": "https://countrystudies.us/nepal/8.htm"
+  }
+ ],
+ "New Zealand": [
+  {
+   "from": 1841,
+   "to": 1906,
+   "name": "New Zealand (British colony)",
+   "source": "https://en.wikipedia.org/wiki/Colony_of_New_Zealand"
+  }
+ ],
+ "Malaysia": [
+  {
+   "from": 1874,
+   "to": 1945,
+   "name": "British Malaya and Borneo",
+   "source": "https://en.wikipedia.org/wiki/British_Malaya"
+  },
+  {
+   "from": 1946,
+   "to": 1962,
+   "name": "Malaya and British Borneo",
+   "source": "https://en.wikipedia.org/wiki/Federation_of_Malaya"
   }
  ]
 }

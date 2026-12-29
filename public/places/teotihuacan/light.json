@@ -1,0 +1,105 @@
+{
+ "_doc": "Written by tools/places/bake.py. Do not edit.",
+ "step": 0.4,
+ "scale": 1.6,
+ "folded": true,
+ "sun": [
+  -0.751,
+  -0.0184,
+  0.66
+ ],
+ "sun_colour": [
+  4,
+  3.45,
+  2.7
+ ],
+ "zenith": [
+  0.17,
+  0.33,
+  0.7
+ ],
+ "horizon": [
+  0.78,
+  0.79,
+  0.76
+ ],
+ "ground": [
+  0.38,
+  0.31,
+  0.23
+ ],
+ "view": {
+  "surfaces": true,
+  "shadow": {
+   "at": [
+    5,
+    0
+   ],
+   "r": 112
+  },
+  "air": 1,
+  "flame": 0.24,
+  "exposure": 0.92,
+  "adapt": 1.2,
+  "ground": {
+   "worn": [
+    5,
+    0,
+    70,
+    1,
+    0.9
+   ],
+   "fields": [
+    330,
+    520
+   ],
+   "bare": []
+  }
+ },
+ "phases": {
+  "before": {
+   "origin": [
+    -15.0,
+    -22.1,
+    -0.68
+   ],
+   "size": [
+    104,
+    114,
+    23
+   ]
+  },
+  "complete": {
+   "origin": [
+    -15.0,
+    -22.1,
+    -0.68
+   ],
+   "size": [
+    104,
+    114,
+    23
+   ]
+  },
+  "after": {
+   "origin": [
+    -15.0,
+    -22.1,
+    -0.68
+   ],
+   "size": [
+    104,
+    114,
+    23
+   ]
+  }
+ },
+ "made_from": {
+  "before": "04c0da71b8884286b4b2ff41f2f6697d1485150710c69b05d2838d2fa27f0723",
+  "complete": "f12119086b8dd956bd8d9150b1c0195df66e419842814158e6d073a10e326dbd",
+  "after": "99eaf113d95b85645d8c83cc4f0ae3d80803c0665c138f5de58fdb917697ca74"
+ },
+ "fine": {
+  "complete": "f12119086b8dd956bd8d9150b1c0195df66e419842814158e6d073a10e326dbd"
+ }
+}

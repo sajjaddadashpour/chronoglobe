@@ -27,6 +27,18 @@ INDEX = _read('index.json')['places']
 SLUGS = [p['slug'] for p in INDEX]
 
 
+def listing():
+    """What the main page shows of each place: its name, the year it is shown in and a picture if there is one (docs/main-page.md)."""
+    out = []
+    for p in INDEX:
+        phases = _read(p['slug'], 'place.json')['phases']
+        pic = f'img/places/{p["slug"]}.webp'
+        out.append({'slug': p['slug'], 'site': p['site'], 'year': next((x for x in phases if 'onward' in x or x['id'] == 'complete'), phases[0])['year'],
+                    'picture': '/' + pic if os.path.isfile(os.path.join(ROOT, 'public', pic)) else None})
+    return out
+
+
+LIST = json.dumps({'places': listing()})
 STAMPS = {}
 
 
@@ -88,10 +100,11 @@ def page(slug):
             '<p id="heard" class="js" hidden></p>'
             '<section id="stop" class="sheet js" aria-label="Guided path" hidden></section>'
             f'<section id="intro" class="sheet js" hidden><h2>Walk through {E(p["name"])}</h2><p id="when"></p>'
+            '<p id="says" class="soft" hidden></p><div class="row"><button id="guide" class="btn main" type="button">Follow the guided path</button><button id="free" class="btn" type="button">Walk freely</button><button id="hark" class="btn" type="button" aria-pressed="false">Turn sound on</button></div>'
             '<dl><dt>Walk</dt><dd>W A S D or arrow keys, Shift to run. On a phone, slide your left thumb.</dd><dt>Look</dt><dd>Drag. On a phone, slide your right thumb.</dd>'
             '<dt>Ask</dt><dd>Tap any wall or column for its source and label. Tap a round mark for the real piece in a museum, or a text to read.</dd>'
             '<div id="key" hidden><dt>Lines</dt><dd>A glowing line on the ground: this building stood right here. No line: an educated guess.</dd></div></dl>'
-            '<div class="row"><button id="guide" class="btn main" type="button">Follow the guided path</button><button id="free" class="btn" type="button">Walk freely</button><button id="hark" class="btn" type="button" aria-pressed="false">Turn sound on</button></div></section>'
+            '</section>'
             '<div id="load" class="sheet js" role="status">Opening the place</div><div id="stick" class="js" hidden><i></i></div><div id="live" class="js" aria-live="polite" style="position:absolute;left:-9999px"></div>'
             f'<dialog id="about"><button class="btn close js" type="button">Close</button>{about(p, url)}</dialog>'
             '<script type="module" src="/places/viewer.mjs"></script></body></html>')
@@ -99,6 +112,8 @@ def page(slug):
 
 def route(path):
     """(status, content_type, body_or_location), or None if the path is not a 3D place."""
+    if path == '/places/list.json':
+        return 200, 'application/json', LIST
     m = re.fullmatch(r'/place/([a-z0-9-]+)/3d(/?)', path)
     if not m or m.group(1) not in SLUGS:
         return None

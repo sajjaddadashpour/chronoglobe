@@ -1,9 +1,37 @@
 <!doctype html><html><head><meta charset="utf-8"><title>About · Chronoglobe</title><link rel="icon" href="favicon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{background:#05070d;color:#e6e1d3;font:16px/1.6 Georgia,serif;max-width:720px;margin:0 auto;padding:40px 20px}a{color:#e8c27a}h1{font-weight:400;letter-spacing:.04em}h2{font-weight:400;color:#e8c27a;margin-top:2em}
-header{display:flex;align-items:center;gap:12px}header img{width:40px}small{color:#9a9384;font-family:system-ui}</style></head><body>
+header{display:flex;align-items:center;gap:12px}header img{width:40px}small{color:#9a9384;font-family:system-ui}
+.key{list-style:none;padding:0}.key li{margin:8px 0;padding-left:34px;position:relative}.key .sw,.key .mk{position:absolute;left:0;top:7px}.key .sw{width:18px;height:12px;border:1px solid #fff4d6}#labels+.key li{padding-left:0}
+.mk .dot{display:block;box-sizing:border-box;width:12px;height:12px;border-radius:50%;background:#ff9d3b;border:1.5px solid #fff}.mk.walk .dot{width:16px;height:16px;background:#ffc75a;border:2px solid #fff;box-shadow:0 0 0 3px #ffc75a55}.mk.site.empty .dot{background:none;border:2px solid #ffde94}.mk.site.intermittent .dot{background:none;border:2px dotted #ffde94}.mk.ruin .dot{background:#8a7a66}.mk.nat .dot{background:#5fd39a;border-radius:2px}.mk.inv .dot{background:#9fd3ff;border-radius:1px;transform:rotate(45deg)}
+.mk.lead .dot{background:none;border:2px solid #ffd27a}.mk.lead.debated .dot{border:2px dashed #ff9a76}.mk.lead.unconfirmed .dot{border:2px dotted #c9b8ff}.mk.lead.retracted .dot{border:3px double #9a9a9a}
+.clab{display:inline-block;font:600 11px/17px system-ui;text-transform:uppercase;padding:0 7px;border-radius:9px;border:1.5px solid;margin-right:4px}.clab-confirmed{color:#ffd27a}.clab-debated{color:#ff9a76;border-style:dashed}.clab-unconfirmed-lead{color:#c9b8ff;border-style:dotted}.clab-retracted{color:#b5b5b5;border-style:double;border-width:3px}.clab-unchecked{color:#9aa4b5}</style></head><body>
 <header><img src="logo.svg" alt=""><h1>Chronoglobe</h1></header>
-<p>Chronoglobe lets you turn back time on Earth: drag the time slider or type a year to see the world's polities, archaeological sites and Indigenous nations as they are recorded in open historical data. <a href="index.html">Open the globe →</a></p>
+<p>Chronoglobe lets you turn back time on Earth: drag the time slider, or search for a year, to see the world's polities, archaeological sites and Indigenous nations as they are recorded in open historical data. <a href="index.html">Open the globe →</a></p>
+<h2 id="marks">What the marks on the map mean</h2><ul class="key">
+<li><span class="mk walk"><span class="dot"></span></span><b>A place built in 3D.</b> Tap it, or its picture at the foot of the map, and walk through it. A dark centre: it had not been built yet in the year shown.</li>
+<li><span class="sw" style="background:hsla(30,70%,55%,.5)"></span>A country, empire or people. The colour only tells neighbours apart.</li>
+<li><span class="sw" style="background:rgba(232,194,122,.25)"></span><i>Cultural zone:</i> the approximate area of an archaeological culture, not a state.</li>
+<li><span class="sw" style="background:hsla(0,0%,72%,.45)"></span>Disputed territory, marked "disputed".</li>
+<li><span class="mk "><span class="dot"></span></span>Archaeological site, within its main dates. Some breaks are not recorded yet.</li>
+<li><span class="mk site empty"><span class="dot"></span></span>Site during a recorded break: its sources have nobody living there in this year.</li>
+<li><span class="mk site intermittent"><span class="dot"></span></span>Evidence of sporadic occupation in this period. The exact years are unknown.</li>
+<li><span class="mk ruin"><span class="dot"></span></span>Site after its main dates: mostly ruins; some were lived in again, and some still are. Faint and dashed: not built yet.</li>
+<li><span class="mk nat"><span class="dot"></span></span>Indigenous homeland. The location is approximate, and it is not a border.</li>
+<li><span class="mk inv"><span class="dot"></span></span>Invention or discovery. Faint: not yet invented there. "c.": an approximate date.</li>
+<li><span class="mk lead confirmed"><span class="dot"></span></span>Lead, confirmed: the place is checked on the ground. The card says if the new remote mapping was.</li>
+<li><span class="mk lead debated"><span class="dot"></span></span>Lead, debated: published, but specialists dispute it.</li>
+<li><span class="mk lead unconfirmed"><span class="dot"></span></span>Lead, unconfirmed lead: a new find seen remotely only, not a site.</li>
+<li><span class="mk lead retracted"><span class="dot"></span></span>Lead, retracted claim: published, then withdrawn by the publisher.</li>
+</ul>
+<h2 id="labels">Confidence labels on the cards</h2><ul class="key">
+<li><span class="clab clab-confirmed">confirmed</span> A scholarly or primary source that we opened supports this, and specialists do not dispute it.</li>
+<li><span class="clab clab-debated">debated</span> Published, but specialists or sources disagree about it. Every reading is kept, each with its sources.</li>
+<li><span class="clab clab-unconfirmed-lead">unconfirmed lead</span> Not independently checked yet: a find seen only in imagery, maps or a model, or a figure known only from later tradition.</li>
+<li><span class="clab clab-retracted">retracted claim</span> Published, then withdrawn by its publisher. Kept so the withdrawal is on record.</li>
+<li><span class="clab clab-unchecked">not yet checked</span> We have not yet read a scholarly or primary source for this. It comes from Wikipedia or Wikidata, so we do not give it a label we cannot stand behind.</li>
+</ul>
+<p>The labels describe what a card claims, not how exact a border is.</p>
 <h2>Honesty notes</h2><ul>
 <li>Borders are approximate snapshots (71 years from 123,000 BC to 2026), not every year. From 1700 to 1950 the slides are about 15–25 years apart where borders moved quickly. Ancient borders are especially uncertain.</li>
 <li>Where the <a href="https://github.com/sajjaddadashpour/chronoglobe-atlas">Chronoglobe Atlas</a> has a pass (Iran first), the card's rulers, capitals and governance come from that dataset, CC BY 4.0, with each fact's sources and confidence. Other cards still use Wikipedia (CC BY-SA) and Wikidata (CC0). Nothing is invented: if a fact isn't found, the card says so.</li>
@@ -12,10 +40,13 @@ header{display:flex;align-items:center;gap:12px}header img{width:40px}small{colo
 <li>Archaeological site dates are rounded, approximate occupation ranges.</li>
 <li>Indigenous homeland markers show approximate locations, not borders.</li>
 <li>Map submissions go into a review queue. Nothing is published automatically.</li></ul>
-<h2>Credits &amp; licenses</h2><ul>
+<h2 id="credits">Credits &amp; licenses</h2><ul>
 <li>Borders: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> by A. Ourednik and contributors, GPL-3.0</li>
 <li>Text: <a href="https://en.wikipedia.org">Wikipedia</a>, CC BY-SA 4.0. Each card links to its article.</li>
 <li>Data: <a href="https://www.wikidata.org">Wikidata</a>, CC0. Iran polity facts: <a href="https://github.com/sajjaddadashpour/chronoglobe-atlas">Chronoglobe Atlas</a> by Sajjad Dadashpour, CC BY 4.0 (code in that repo is MIT). Photos and portraits: <a href="https://commons.wikimedia.org">Wikimedia Commons</a>; each image links to its file page for author and license.</li>
+<li>Chronoglobe's own historical tables, homeland markers included, and its 3D places: CC BY-SA 4.0. Each 3D place lists its sources and credits under "Sources and citation".</li>
 <li>Earth imagery: NASA Blue Marble, public domain</li>
 <li>Rendering: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> and three.js, MIT</li></ul>
+<h2>Where to go next</h2>
+<p>Read the <a href="/changes/">change log</a> to see what we got wrong and fixed. Checked a date yourself? <a href="https://serai.one/">Tell the courtyard at Serai</a>. Want to see what it changed in you? <a href="https://civilcompass.one/">Go to your compass</a>.</p>
 <p><small>chronoglobe.si · <a href="submit.html">Submit a map</a></small></p></body></html>

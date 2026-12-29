@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOC = json.loads((ROOT / "public" / "data" / "leads.json").read_text(encoding="utf-8"))
 LABELS = {"confirmed", "debated", "unconfirmed lead", "retracted claim"}
 INDEX = (ROOT / "public" / "index.html").read_text(encoding="utf-8")
+ABOUT = (ROOT / "public" / "about.html").read_text(encoding="utf-8")
 METHODS = {"lidar", "satellite", "corona", "drone", "ai-assisted", "survey", "other"}
 REGIONS = {"Iran", "Korea", "South Asia", "Central Asia", "West Asia", "Europe", "Africa", "East Asia",
            "Southeast Asia", "Americas", "Oceania"}
@@ -93,12 +94,13 @@ class Leads(unittest.TestCase):
                 self.assertEqual(e["history"][-1]["label"], e["label"])
 
     def test_legend_shows_every_ring(self):
-        legend = INDEX[INDEX.index('<details id="legend">'):INDEX.index("</details>", INDEX.index('<details id="legend">'))]
+        legend = ABOUT[ABOUT.index('id="marks"'):ABOUT.index("</ul>", ABOUT.index('id="marks"'))]
         for cls, label in (("confirmed", "confirmed"), ("debated", "debated"), ("unconfirmed", "unconfirmed lead"),
                            ("retracted", "retracted claim")):
             self.assertIn(f'class="mk lead {cls}"', legend)
             self.assertIn(label, legend)
             self.assertIn(f".mk.lead.{cls} .dot" if cls != "confirmed" else ".mk.lead .dot", INDEX)
+            self.assertIn(f".mk.lead.{cls} .dot" if cls != "confirmed" else ".mk.lead .dot", ABOUT)
 
 
 if __name__ == "__main__":

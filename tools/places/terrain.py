@@ -40,7 +40,8 @@ def axis(rings, more=None):
         out.append(round(v))
     a = [-q for q in reversed(out[1:])] + out
     if more:
-        a = sorted([q for q in a if not more[0] - more[2] / 2 < q < more[1] + more[2] / 2] + list(np.arange(more[0], more[1] + 1, more[2])))
+        near = rings[-2][0]  # the fine ground round the visitor stays as it is
+        a = sorted([q for q in a if abs(q) <= near + 1 or not more[0] - more[2] / 2 < q < more[1] + more[2] / 2] + [q for q in np.arange(more[0], more[1] + 1, more[2]) if abs(q) > near + more[2] / 4])
     return np.array(a, float)
 
 

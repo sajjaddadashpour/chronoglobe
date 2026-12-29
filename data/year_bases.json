@@ -1,0 +1,16 @@
+{
+  "_doc": "Map years that Chronoglobe made by copying another year's map and redrawing part of it (tools/slides/build.py, ORDER). Key: the year. Value: the year it was copied from. The year page says so. tests/test_cite.py checks that this list and ORDER agree.",
+  "1720": 1715,
+  "1740": 1715,
+  "1765": 1783,
+  "1785": 1783,
+  "1810": 1800,
+  "1820": 1815,
+  "1840": 1815,
+  "1849": 1815,
+  "1857": 1815,
+  "1871": 1878,
+  "1890": 1880,
+  "1910": 1900,
+  "1947": 1945
+}

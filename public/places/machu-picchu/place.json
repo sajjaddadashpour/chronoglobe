@@ -1,0 +1,4610 @@
+{
+ "_doc": "Written by hand for the guided walk. Shapes: tools/places/machu-picchu. How a place is made: docs/places.md.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "machu-picchu",
+ "name": "Machu Picchu",
+ "site": "Machu Picchu",
+ "summary": "High in the Andes of Peru, on a June morning about 1450. The Inca king who built this mountain city as his country house is away, as he is most of the year. Meet the people from all over the empire who keep it ready for him.",
+ "reviewed": "2026-12-28",
+ "frame": {
+  "_doc": "x to true east, y to true north, z in metres above 2,433 m.",
+  "origin": {
+   "lat": -13.1637,
+   "lng": -72.5455
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "unchecked",
+   "why": "Outlines of houses, walls and ways come from OpenStreetMap, drawn from pictures from the air. Heights come from a survey from space with a point every 30 metres. We have not checked either on the ground.",
+   "sources": [
+    "osm",
+    "dem"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "Before the city",
+   "from": null,
+   "to": 1419,
+   "year": 1400,
+   "date": "before about 1420 CE",
+   "text": "The Andes of southern Peru: a ridge between two mountains, before the terraces. We found no record of this hill before the city. The slope is our guess: today’s ground with its steps smoothed away, under forest.",
+   "start": {
+    "at": [
+     131,
+     -176
+    ],
+    "look": [
+     40,
+     60,
+     -6
+    ]
+   },
+   "sources": [
+    "burger2021",
+    "dem"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "The king’s city",
+   "from": 1420,
+   "to": 1532,
+   "year": 1450,
+   "date": "about 1450 CE",
+   "text": "The Andes of southern Peru, in the empire of the Inca. This small city was built as a country house for their king. It is a June morning in the dry season. People live and work here, and parts are still being built. The king is not here.",
+   "start": {
+    "at": [
+     131.4,
+     -179.2
+    ],
+    "look": [
+     40,
+     60,
+     -6
+    ],
+    "above": {
+     "from": [
+      86,
+      -112,
+      425
+     ],
+     "look": [
+      80,
+      26,
+      0
+     ],
+     "secs": 12
+    }
+   },
+   "sources": [
+    "burger2021",
+    "wright-mdpi"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Today",
+   "from": 1533,
+   "to": null,
+   "year": 2026,
+   "date": "today",
+   "text": "The Andes of southern Peru. The city of the Inca king has been empty for almost five hundred years. The roofs are gone, but the walls, the terraces and the water have lasted. This is the place without its visitors.",
+   "start": {
+    "at": [
+     131.4,
+     -179.2
+    ],
+    "look": [
+     40,
+     60,
+     -6
+    ],
+    "above": {
+     "from": [
+      86,
+      -112,
+      425
+     ],
+     "look": [
+      80,
+      26,
+      0
+     ],
+     "secs": 12
+    }
+   },
+   "sources": [
+    "wiki-mp",
+    "wright-mdpi"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "The land",
+  "water": "The water",
+  "city": "The city",
+  "plaza": "The Sacred Plaza",
+  "rock": "The Sacred Rock",
+  "tower": "The tower",
+  "royal": "The Royal Residence",
+  "condor": "The Condor",
+  "life": "Daily life",
+  "sound": "Sound"
+ },
+ "elements": [
+  {
+   "id": "mountains",
+   "building": "land",
+   "name": "The mountains and the gorge",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "Huayna Picchu behind the city, Machu Picchu mountain at our back, and the gorge of the Urubamba river far below.",
+   "assumed": [
+    "The heights are measured from space every 30 metres. Every gully and crag narrower than about 60 metres is ours.",
+    "The space survey cuts off sharp summits. Huayna Picchu, Huchuy Picchu, Putucusi and Machu Picchu mountain have their mapped heights; how steeply they rise to them is ours.",
+    "We raised the small hill of the Intihuatana by up to seven metres for the same reason.",
+    "Where forest stops and bare rock begins, and the mist of this one morning."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "Heights of the ground."
+    },
+    {
+     "id": "osm",
+     "says": "The heights of the four summits, and the course of the river."
+    },
+    {
+     "id": "wiki-mp",
+     "says": "The site lies on a saddle between two mountains, above a bend of the river."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "terraces",
+   "building": "land",
+   "name": "The terraces",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "Steps of earth held by stone walls. They made fields, and they kept the mountain from sliding.",
+   "assumed": [
+    "The run of the walls is mapped. Their heights are worked out from the slope, not measured one by one.",
+    "The shape of every stone."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Where the walls run."
+    },
+    {
+     "id": "wright-hydro",
+     "says": "4.9 hectares of terraces, with layers of stone, gravel, sand and topsoil inside."
+    },
+    {
+     "id": "bingham1913",
+     "says": "The large terraces are about eight feet high."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "ways",
+   "building": "land",
+   "name": "Ways and stairs",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "Paved ways and more than a hundred flights of steps join the houses.",
+   "assumed": [
+    "The ways are mapped as visitors walk them today. Some may not follow the old lines.",
+    "The single steps.",
+    "One short stair west of the tower is ours, so that you can reach its door."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Where the ways and stairs run."
+    },
+    {
+     "id": "bingham1913",
+     "says": "Over a hundred stairways, some with more than 150 steps."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "fountains",
+   "building": "water",
+   "name": "The sixteen fountains",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A stair of sixteen small stone basins. Spring water falls from one into the next.",
+   "assumed": [
+    "The line is mapped, but we spaced the sixteen basins evenly along it.",
+    "The form of each basin. They differ in truth.",
+    "That they still run in 2026."
+   ],
+   "sources": [
+    {
+     "id": "wright-hydro",
+     "says": "Sixteen fountains fed by one spring and a canal 749 metres long."
+    },
+    {
+     "id": "wright-mdpi",
+     "says": "Fountain 1 stands beside the Royal Residence, at 2,437 metres."
+    },
+    {
+     "id": "bingham1913",
+     "says": "Basins about two and a half by one and a half feet, five or six inches deep."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "principal",
+   "building": "plaza",
+   "name": "The Principal Temple",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A room with three walls, open towards the plaza. The lowest course has blocks more than three and a half metres long.",
+   "assumed": [
+    "The joints between the smaller stones.",
+    "No roof. Bingham found no sign of one, and we follow him.",
+    "The house plan here is adjusted by us, because the map draws only an outline."
+   ],
+   "sources": [
+    {
+     "id": "bingham1913",
+     "says": "About 30 by 18 feet inside and 12 feet high, three blocks over 12 feet long, a stone altar 14 feet long."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "windows",
+   "building": "plaza",
+   "name": "The Temple of the Three Windows",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A hall whose east wall holds three great windows. They look out over the main square.",
+   "assumed": [
+    "The roof. Only the walls and a stone pillar stand.",
+    "The exact size of each window."
+   ],
+   "sources": [
+    {
+     "id": "bingham1913",
+     "says": "Three large windows in one wall, open side with a pillar."
+    },
+    {
+     "id": "wiki-mp",
+     "says": "It stands on the Sacred Plaza."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "chamber",
+   "building": "plaza",
+   "name": "The small chamber behind the temple",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "A finely built little room with a stone bench, behind the Principal Temple.",
+   "assumed": [
+    "The roof, the width of its open front and the bench."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Its place and outline."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "priest",
+   "building": "plaza",
+   "name": "The house on the south side",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "A large house that closes the Sacred Plaza. People call it the house of the priest.",
+   "assumed": [
+    "Its roof, height and doors. The name is modern."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Its place and outline."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "intihuatana",
+   "building": "plaza",
+   "name": "The Intihuatana",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A mass of living rock, cut into planes, with a short upright stone at the top.",
+   "assumed": [
+    "The planes are simplified. No open measured model could be used."
+   ],
+   "sources": [
+    {
+     "id": "wiki-inti",
+     "says": "The carved stone and its modern name."
+    },
+    {
+     "id": "wiki-mp",
+     "says": "It crowns the hill above the Sacred Plaza."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "sacredrock",
+   "building": "rock",
+   "name": "The Sacred Rock",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "A thin upright rock about seven metres long, with its upper edge like a line of mountains.",
+   "assumed": [
+    "Its outline is drawn from descriptions, not measured."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Its place."
+    },
+    {
+     "id": "wiki-mp",
+     "says": "A named place at the north end of the city."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "wayronas",
+   "building": "rock",
+   "name": "The two open halls",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "Two halls with one open side face each other beside the Sacred Rock.",
+   "assumed": [
+    "Their roofs, the pillar in the open side and the beam it carries."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Their places and outlines."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "tower",
+   "building": "tower",
+   "name": "The tower",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A curved wall of fitted stone round the top of a boulder. It has windows to the east and south-east.",
+   "assumed": [
+    "The pointed roof. Its form is not known.",
+    "The size of each window and niche."
+   ],
+   "sources": [
+    {
+     "id": "bingham1913",
+     "says": "A semicircular tower on a great boulder over a cave."
+    },
+    {
+     "id": "wiki-mp",
+     "says": "Three-dimensional studies found that it was no precise instrument."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "cave",
+   "building": "tower",
+   "name": "The cave under the tower",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The boulder is split. The gap was lined with cut stone, fitted into the living rock like a lock.",
+   "assumed": [
+    "How deep it is, and its niches.",
+    "The shape of the split."
+   ],
+   "sources": [
+    {
+     "id": "bingham1913",
+     "says": "A cave lined with fine cut stone below the tower."
+    },
+    {
+     "id": "magli",
+     "says": "The light of the June sunrise can enter it."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "princess",
+   "building": "tower",
+   "name": "The tall house beside the tower",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "A narrow house on two floors, joined to the tower. Its nickname, house of the princess, is modern.",
+   "assumed": [
+    "Its roof and its upper floor."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Its place and outline."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "royal",
+   "building": "royal",
+   "name": "The Royal Residence",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A closed group of rooms of the finest stone, next to the first fountain.",
+   "assumed": [
+    "The roofs and the inner doors.",
+    "That the king slept here. It is the best guess of scholars."
+   ],
+   "sources": [
+    {
+     "id": "wright-mdpi",
+     "says": "Called the Royal Residence; the first fountain is beside it."
+    },
+    {
+     "id": "osm",
+     "says": "Its place and outline."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "condor",
+   "building": "condor",
+   "name": "The Condor",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Two leaning rocks rise behind a flat stone cut like the head of a bird.",
+   "assumed": [
+    "The shape of the rocks and of the head. We drew them freely.",
+    "That a condor was meant."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The place of the yard."
+    },
+    {
+     "id": "wright-hydro",
+     "says": "The last fountain was private and belonged to this group."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "gate",
+   "building": "city",
+   "name": "The city gate",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "The main door into the city, under a heavy lintel.",
+   "assumed": [
+    "Its size, and the shape and place of every stone."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The way that leads through it."
+    },
+    {
+     "id": "bingham1913",
+     "says": "Gates had a stone ring above and holds for a bar at the sides."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "watch",
+   "building": "land",
+   "name": "The watch house and the carved rock",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "A small house with an open side, high above the city, and a carved boulder near it.",
+   "assumed": [
+    "The roof.",
+    "The boulder is drawn freely."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The place of the house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "quarry",
+   "building": "city",
+   "name": "The quarry",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A tongue of tumbled granite in the middle of the city. The builders cut their stone here.",
+   "assumed": [
+    "Where each boulder lies.",
+    "The block on its way, the ropes and rollers."
+   ],
+   "sources": [
+    {
+     "id": "masini2023",
+     "says": "A chaos of granite blocks was used as a quarry."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "upper",
+   "building": "city",
+   "name": "Houses of the upper city",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Houses along the main way, on terraces above the tower. Walls of field stone in clay, with steep roofs of mountain grass.",
+   "assumed": [
+    "Which side the doors are on, the height of the walls, the niches.",
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The place and outline of each house."
+    },
+    {
+     "id": "bingham1913",
+     "says": "Houses a storey and a half high, with ring-stones and pegs for a roof, and tapering niches."
+    },
+    {
+     "id": "kubicka",
+     "says": "Walls lean inwards by three to five degrees."
+    },
+    {
+     "id": "wright-hydro",
+     "says": "About 172 buildings, roofed with thatch."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "doors",
+   "building": "city",
+   "name": "The group of the Three Doorways",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Closed groups of houses on the east side of the main square. Walls of field stone in clay, with steep roofs of mountain grass.",
+   "assumed": [
+    "Which side the doors are on, the height of the walls, the niches.",
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The place and outline of each house."
+    },
+    {
+     "id": "bingham1913",
+     "says": "Houses a storey and a half high, with ring-stones and pegs for a roof, and tapering niches."
+    },
+    {
+     "id": "kubicka",
+     "says": "Walls lean inwards by three to five degrees."
+    },
+    {
+     "id": "wright-hydro",
+     "says": "About 172 buildings, roofed with thatch."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "north",
+   "building": "city",
+   "name": "Houses of the north side",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Long halls and houses near the Sacred Rock. Walls of field stone in clay, with steep roofs of mountain grass.",
+   "assumed": [
+    "Which side the doors are on, the height of the walls, the niches.",
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The place and outline of each house."
+    },
+    {
+     "id": "bingham1913",
+     "says": "Houses a storey and a half high, with ring-stones and pegs for a roof, and tapering niches."
+    },
+    {
+     "id": "kubicka",
+     "says": "Walls lean inwards by three to five degrees."
+    },
+    {
+     "id": "wright-hydro",
+     "says": "About 172 buildings, roofed with thatch."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "craft",
+   "building": "city",
+   "name": "The houses of the workshops",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Houses on the east slope. Two round basins are cut in rock in one of them. Walls of field stone in clay, with steep roofs of mountain grass.",
+   "assumed": [
+    "Which side the doors are on, the height of the walls, the niches.",
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The place and outline of each house."
+    },
+    {
+     "id": "bingham1913",
+     "says": "Houses a storey and a half high, with ring-stones and pegs for a roof, and tapering niches."
+    },
+    {
+     "id": "kubicka",
+     "says": "Walls lean inwards by three to five degrees."
+    },
+    {
+     "id": "wright-hydro",
+     "says": "About 172 buildings, roofed with thatch."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "lower",
+   "building": "city",
+   "name": "Houses above the gorge",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Houses round the Condor and on the lower slope. Walls of field stone in clay, with steep roofs of mountain grass.",
+   "assumed": [
+    "Which side the doors are on, the height of the walls, the niches.",
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The place and outline of each house."
+    },
+    {
+     "id": "bingham1913",
+     "says": "Houses a storey and a half high, with ring-stones and pegs for a roof, and tapering niches."
+    },
+    {
+     "id": "kubicka",
+     "says": "Walls lean inwards by three to five degrees."
+    },
+    {
+     "id": "wright-hydro",
+     "says": "About 172 buildings, roofed with thatch."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "stores",
+   "building": "city",
+   "name": "The storehouses",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Long houses on the farming terraces. Walls of field stone in clay, with steep roofs of mountain grass.",
+   "assumed": [
+    "Which side the doors are on, the height of the walls, the niches.",
+    "Roofs: no thatch survives. We follow the stone pegs and rings on the gables. The poles, how they are tied with grass rope, and the layers of grass are ours.",
+    "Where each stone lies."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The place and outline of each house."
+    },
+    {
+     "id": "bingham1913",
+     "says": "Houses a storey and a half high, with ring-stones and pegs for a roof, and tapering niches."
+    },
+    {
+     "id": "kubicka",
+     "says": "Walls lean inwards by three to five degrees."
+    },
+    {
+     "id": "wright-hydro",
+     "says": "About 172 buildings, roofed with thatch."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "forest",
+   "building": "land",
+   "name": "Cloud forest",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Forest on the steep slopes round the city.",
+   "assumed": [
+    "Every tree. The kinds are not named."
+   ],
+   "sources": [
+    {
+     "id": "wright-mdpi",
+     "says": "About 2,000 millimetres of rain fall in a year."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "why": "How much forest the Inca left standing is not known."
+  },
+  {
+   "id": "shrubs",
+   "building": "land",
+   "name": "Bushes",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Bushes between the walls.",
+   "assumed": [
+    "Every bush."
+   ],
+   "sources": [
+    {
+     "id": "wright-mdpi",
+     "says": "The place is wet and green."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "why": "Planting is ours."
+  },
+  {
+   "id": "fields",
+   "building": "land",
+   "name": "Maize and quinoa",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "June is the end of the harvest. Dry maize and red quinoa stand on some terraces.",
+   "assumed": [
+    "Which field held which plant.",
+    "That quinoa grew here."
+   ],
+   "sources": [
+    {
+     "id": "wright-mdpi",
+     "says": "The terraces could feed only about 55 people."
+    },
+    {
+     "id": "met-paccha",
+     "says": "Maize, foot plough and beer belong together in Inca art."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "No field here has a planting record."
+  },
+  {
+   "id": "household",
+   "building": "life",
+   "name": "Things in the rooms",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Jars, bowls, looms, sacks, beds and hearths.",
+   "assumed": [
+    "Where each thing stands.",
+    "The frame of the loom: two posts and pegs.",
+    "The colours. Real Inca jars were often painted with patterns."
+   ],
+   "sources": [
+    {
+     "id": "met-urpu",
+     "says": "The great jar with a pointed foot."
+    },
+    {
+     "id": "scinews2008",
+     "says": "Broken pots were mended and kept."
+    },
+    {
+     "id": "bingham1913",
+     "says": "The two round basins in a floor."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "The kinds of things are known, their places are not."
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "The people of the city",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People at work on a June morning. Men wear a tunic to the knee, women a long dress with a wide belt.",
+   "assumed": [
+    "Faces, clothes and tasks. They are nobody’s portrait."
+   ],
+   "sources": [
+    {
+     "id": "salazar2023",
+     "says": "People buried here came from many parts of the empire."
+    },
+    {
+     "id": "met-tunic",
+     "says": "The chessboard pattern of an Inca tunic."
+    },
+    {
+     "id": "wright-mdpi",
+     "says": "About 300 people lived here, and up to 1,000 when the king came."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "Who stood where on a morning about 1450 is not known."
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Llamas",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Llamas rest on the square and carry loads along the way.",
+   "assumed": [
+    "Their number, colours and loads."
+   ],
+   "sources": [
+    {
+     "id": "wright-mdpi",
+     "says": "Most food had to be brought from elsewhere."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "Llamas were the only pack animals of the Andes. This herd is ours."
+  },
+  {
+   "id": "voice-town",
+   "building": "sound",
+   "name": "A murmur of voices",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A very soft murmur, made of syllables from Quechua words.",
+   "assumed": [
+    "A computer made the voices. They say nothing: the syllables are shuffled.",
+    "That people here spoke Quechua to each other. They came from many lands."
+   ],
+   "sources": [
+    {
+     "id": "wiki-quechua",
+     "says": "The sounds and words of Quechua, the language the Inca state spread."
+    },
+    {
+     "id": "salazar2023",
+     "says": "The people came from far apart."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "No voice from that time can be heard."
+  },
+  {
+   "id": "music",
+   "building": "sound",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "With the sound on, a low flute, panpipes and a small drum play softly.",
+   "assumed": [
+    "The whole piece. We composed it, and a computer plays everything."
+   ],
+   "sources": [
+    {
+     "id": "wiki-mp",
+     "says": "No music of this place is known."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "why": "No Inca tune was written down in its own time."
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "The canal from the spring",
+   "why": "It runs 749 metres along the mountain. We show the water from the first fountain on.",
+   "sources": [
+    "wright-hydro"
+   ]
+  },
+  {
+   "name": "The graves",
+   "why": "More than a hundred people were buried in caves round the city. We tell of them and do not show them.",
+   "sources": [
+    "bingham1922",
+    "salazar2023"
+   ]
+  },
+  {
+   "name": "Visitors, signs and ropes of today",
+   "why": "The last time shows the old walls alone.",
+   "sources": [
+    "wiki-mp"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "The Principal Temple",
+   "elements": [
+    "principal"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     9.81,
+     5.71
+    ],
+    [
+     19.46,
+     11.4
+    ],
+    [
+     15.39,
+     18.29
+    ],
+    [
+     5.74,
+     12.6
+    ]
+   ]
+  },
+  {
+   "name": "The Temple of the Three Windows",
+   "elements": [
+    "windows"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     32.27,
+     7.49
+    ],
+    [
+     25.08,
+     15.88
+    ],
+    [
+     21.14,
+     11.82
+    ],
+    [
+     28.07,
+     3.86
+    ]
+   ]
+  },
+  {
+   "name": "The tower",
+   "elements": [
+    "tower"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     91.1,
+     -39.1
+    ],
+    [
+     90.85,
+     -37.7
+    ],
+    [
+     90.14,
+     -36.46
+    ],
+    [
+     89.05,
+     -35.55
+    ],
+    [
+     87.71,
+     -35.06
+    ],
+    [
+     86.29,
+     -35.06
+    ],
+    [
+     84.95,
+     -35.55
+    ],
+    [
+     83.86,
+     -36.46
+    ],
+    [
+     83.15,
+     -37.7
+    ],
+    [
+     82.9,
+     -39.1
+    ],
+    [
+     83.15,
+     -40.5
+    ],
+    [
+     83.86,
+     -41.74
+    ],
+    [
+     84.95,
+     -42.65
+    ],
+    [
+     86.29,
+     -43.14
+    ],
+    [
+     87.71,
+     -43.14
+    ],
+    [
+     89.05,
+     -42.65
+    ],
+    [
+     90.14,
+     -41.74
+    ],
+    [
+     90.85,
+     -40.5
+    ]
+   ]
+  },
+  {
+   "name": "The Royal Residence",
+   "elements": [
+    "royal"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     62.68,
+     -17.15
+    ],
+    [
+     65.77,
+     -22.4
+    ],
+    [
+     73.48,
+     -17.92
+    ],
+    [
+     70.64,
+     -13.1
+    ],
+    [
+     70.39,
+     -12.68
+    ]
+   ]
+  },
+  {
+   "name": "The Royal Residence",
+   "elements": [
+    "royal"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     68.49,
+     -24.97
+    ],
+    [
+     71.59,
+     -30.35
+    ],
+    [
+     77.7,
+     -26.89
+    ],
+    [
+     77.33,
+     -26.24
+    ],
+    [
+     74.6,
+     -21.5
+    ]
+   ]
+  },
+  {
+   "name": "The watch house",
+   "elements": [
+    "watch"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     138.18,
+     -175.17
+    ],
+    [
+     133.61,
+     -174.62
+    ],
+    [
+     132.95,
+     -180.22
+    ],
+    [
+     137.53,
+     -180.76
+    ]
+   ]
+  },
+  {
+   "name": "Open hall",
+   "elements": [
+    "wayronas"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -36.58,
+     226.73
+    ],
+    [
+     -44.11,
+     218.65
+    ],
+    [
+     -40.14,
+     215.01
+    ],
+    [
+     -32.62,
+     223.09
+    ]
+   ]
+  },
+  {
+   "name": "Open hall",
+   "elements": [
+    "wayronas"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -25.96,
+     217.54
+    ],
+    [
+     -31.98,
+     211.08
+    ],
+    [
+     -28.01,
+     207.44
+    ],
+    [
+     -21.99,
+     213.9
+    ]
+   ]
+  },
+  {
+   "name": "The tall house",
+   "elements": [
+    "princess"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     91.88,
+     -50.37
+    ],
+    [
+     95.66,
+     -49.04
+    ],
+    [
+     93.12,
+     -41.81
+    ],
+    [
+     89.33,
+     -43.14
+    ]
+   ]
+  },
+  {
+   "name": "House of the upper city",
+   "elements": [
+    "upper"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     42.94,
+     -100.74
+    ],
+    [
+     43.98,
+     -112.2
+    ],
+    [
+     41.08,
+     -112.47
+    ],
+    [
+     41.58,
+     -117.91
+    ],
+    [
+     46.19,
+     -117.5
+    ],
+    [
+     45.3,
+     -107.63
+    ],
+    [
+     46.57,
+     -107.52
+    ],
+    [
+     45.93,
+     -100.47
+    ]
+   ]
+  },
+  {
+   "name": "House of the upper city",
+   "elements": [
+    "upper"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     48.12,
+     -87.05
+    ],
+    [
+     50.87,
+     -107.1
+    ],
+    [
+     57.63,
+     -106.18
+    ],
+    [
+     54.88,
+     -86.13
+    ]
+   ]
+  },
+  {
+   "name": "House of the upper city",
+   "elements": [
+    "upper"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     36.93,
+     -85.19
+    ],
+    [
+     31.17,
+     -85.69
+    ],
+    [
+     32.05,
+     -95.73
+    ],
+    [
+     37.8,
+     -95.24
+    ]
+   ]
+  },
+  {
+   "name": "House of the upper city",
+   "elements": [
+    "upper"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     43.31,
+     -70.88
+    ],
+    [
+     35.25,
+     -72.61
+    ],
+    [
+     36.1,
+     -76.54
+    ],
+    [
+     44.17,
+     -74.8
+    ]
+   ]
+  },
+  {
+   "name": "House of the upper city",
+   "elements": [
+    "upper"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     50.21,
+     -64.38
+    ],
+    [
+     45.16,
+     -65.37
+    ],
+    [
+     48.27,
+     -81.03
+    ],
+    [
+     53.32,
+     -80.04
+    ]
+   ]
+  },
+  {
+   "name": "House of the upper city",
+   "elements": [
+    "upper"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     54.58,
+     -68.11
+    ],
+    [
+     59.84,
+     -66.21
+    ],
+    [
+     56.29,
+     -56.47
+    ],
+    [
+     51.02,
+     -58.37
+    ]
+   ]
+  },
+  {
+   "name": "House of the upper city",
+   "elements": [
+    "upper"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     57.61,
+     -50.97
+    ],
+    [
+     59.81,
+     -56.68
+    ],
+    [
+     67.38,
+     -53.82
+    ],
+    [
+     65.18,
+     -48.1
+    ]
+   ]
+  },
+  {
+   "name": "House of the upper city",
+   "elements": [
+    "upper"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     50.15,
+     -56.03
+    ],
+    [
+     55.43,
+     -54.13
+    ],
+    [
+     51.29,
+     -42.81
+    ],
+    [
+     46.02,
+     -44.71
+    ]
+   ]
+  },
+  {
+   "name": "House of the upper city",
+   "elements": [
+    "upper"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     53.88,
+     -41.26
+    ],
+    [
+     56.45,
+     -47.94
+    ],
+    [
+     64.01,
+     -45.06
+    ],
+    [
+     61.44,
+     -38.38
+    ]
+   ]
+  },
+  {
+   "name": "House of the Three Doorways",
+   "elements": [
+    "doors"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     44.39,
+     134.52
+    ],
+    [
+     35.38,
+     130.25
+    ],
+    [
+     38.58,
+     123.57
+    ],
+    [
+     47.59,
+     127.86
+    ]
+   ]
+  },
+  {
+   "name": "House of the Three Doorways",
+   "elements": [
+    "doors"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     48.05,
+     129.94
+    ],
+    [
+     52.44,
+     119.38
+    ],
+    [
+     59.55,
+     122.3
+    ],
+    [
+     55.16,
+     132.86
+    ]
+   ]
+  },
+  {
+   "name": "House of the Three Doorways",
+   "elements": [
+    "doors"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     53.18,
+     117.61
+    ],
+    [
+     57.73,
+     106.67
+    ],
+    [
+     64.84,
+     109.59
+    ],
+    [
+     60.29,
+     120.53
+    ]
+   ]
+  },
+  {
+   "name": "House of the Three Doorways",
+   "elements": [
+    "doors"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     65.54,
+     107.92
+    ],
+    [
+     58.42,
+     105.0
+    ],
+    [
+     63.16,
+     93.6
+    ],
+    [
+     70.28,
+     96.52
+    ]
+   ]
+  },
+  {
+   "name": "House of the Three Doorways",
+   "elements": [
+    "doors"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     61.49,
+     94.27
+    ],
+    [
+     52.55,
+     89.42
+    ],
+    [
+     55.88,
+     83.35
+    ],
+    [
+     64.82,
+     88.18
+    ]
+   ]
+  },
+  {
+   "name": "House of the Three Doorways",
+   "elements": [
+    "doors"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     47.82,
+     93.32
+    ],
+    [
+     42.66,
+     90.72
+    ],
+    [
+     48.77,
+     78.73
+    ],
+    [
+     53.94,
+     81.33
+    ]
+   ]
+  },
+  {
+   "name": "House of the Three Doorways",
+   "elements": [
+    "doors"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     64.76,
+     86.1
+    ],
+    [
+     54.87,
+     80.47
+    ],
+    [
+     58.91,
+     73.48
+    ],
+    [
+     59.4,
+     73.75
+    ],
+    [
+     68.8,
+     79.11
+    ]
+   ]
+  },
+  {
+   "name": "House of the north side",
+   "elements": [
+    "north"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     27.25,
+     161.22
+    ],
+    [
+     18.68,
+     152.85
+    ],
+    [
+     23.8,
+     147.67
+    ],
+    [
+     32.38,
+     156.05
+    ]
+   ]
+  },
+  {
+   "name": "House of the north side",
+   "elements": [
+    "north"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     69.42,
+     147.2
+    ],
+    [
+     61.85,
+     142.59
+    ],
+    [
+     74.5,
+     122.08
+    ],
+    [
+     82.06,
+     126.68
+    ]
+   ]
+  },
+  {
+   "name": "House of the north side",
+   "elements": [
+    "north"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     54.0,
+     146.2
+    ],
+    [
+     47.9,
+     153.71
+    ],
+    [
+     42.76,
+     149.6
+    ],
+    [
+     48.86,
+     142.08
+    ]
+   ]
+  },
+  {
+   "name": "House of the north side",
+   "elements": [
+    "north"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     31.59,
+     176.35
+    ],
+    [
+     27.26,
+     171.35
+    ],
+    [
+     39.17,
+     161.16
+    ],
+    [
+     43.51,
+     166.17
+    ]
+   ]
+  },
+  {
+   "name": "House of the north side",
+   "elements": [
+    "north"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     97.47,
+     98.52
+    ],
+    [
+     95.14,
+     83.93
+    ],
+    [
+     99.81,
+     83.2
+    ],
+    [
+     102.13,
+     97.79
+    ]
+   ]
+  },
+  {
+   "name": "House of the north side",
+   "elements": [
+    "north"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     87.15,
+     96.79
+    ],
+    [
+     86.27,
+     84.36
+    ],
+    [
+     92.42,
+     83.94
+    ],
+    [
+     93.44,
+     100.41
+    ]
+   ]
+  },
+  {
+   "name": "House of the workshops",
+   "elements": [
+    "craft"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     95.29,
+     81.19
+    ],
+    [
+     89.9,
+     70.2
+    ],
+    [
+     93.47,
+     68.49
+    ],
+    [
+     98.85,
+     79.46
+    ]
+   ]
+  },
+  {
+   "name": "House of the workshops",
+   "elements": [
+    "craft"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     99.28,
+     35.32
+    ],
+    [
+     95.58,
+     43.91
+    ],
+    [
+     89.33,
+     41.25
+    ],
+    [
+     93.04,
+     32.65
+    ]
+   ]
+  },
+  {
+   "name": "House of the workshops",
+   "elements": [
+    "craft"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     93.09,
+     54.01
+    ],
+    [
+     83.68,
+     49.77
+    ],
+    [
+     87.34,
+     41.76
+    ],
+    [
+     96.75,
+     46.02
+    ]
+   ]
+  },
+  {
+   "name": "House of the workshops",
+   "elements": [
+    "craft"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     107.94,
+     42.9
+    ],
+    [
+     105.02,
+     51.57
+    ],
+    [
+     97.3,
+     48.74
+    ],
+    [
+     101.3,
+     38.92
+    ]
+   ]
+  },
+  {
+   "name": "House of the workshops",
+   "elements": [
+    "craft"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     104.3,
+     55.97
+    ],
+    [
+     101.89,
+     67.76
+    ],
+    [
+     97.27,
+     66.61
+    ],
+    [
+     100.04,
+     54.32
+    ]
+   ]
+  },
+  {
+   "name": "House of the workshops",
+   "elements": [
+    "craft"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     110.95,
+     70.09
+    ],
+    [
+     106.48,
+     69.34
+    ],
+    [
+     108.37,
+     58.14
+    ],
+    [
+     112.85,
+     58.89
+    ]
+   ]
+  },
+  {
+   "name": "House above the gorge",
+   "elements": [
+    "lower"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     124.95,
+     -6.52
+    ],
+    [
+     119.2,
+     -16.77
+    ],
+    [
+     123.84,
+     -19.34
+    ],
+    [
+     129.59,
+     -9.08
+    ]
+   ]
+  },
+  {
+   "name": "House above the gorge",
+   "elements": [
+    "lower"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     116.29,
+     10.02
+    ],
+    [
+     109.16,
+     -0.66
+    ],
+    [
+     113.74,
+     -3.67
+    ],
+    [
+     114.39,
+     -2.7
+    ],
+    [
+     120.86,
+     7.01
+    ]
+   ]
+  },
+  {
+   "name": "House above the gorge",
+   "elements": [
+    "lower"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     130.25,
+     3.74
+    ],
+    [
+     125.45,
+     -5.79
+    ],
+    [
+     130.19,
+     -8.14
+    ],
+    [
+     134.69,
+     0.96
+    ]
+   ]
+  },
+  {
+   "name": "House above the gorge",
+   "elements": [
+    "lower"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     140.78,
+     -2.75
+    ],
+    [
+     135.62,
+     -14.32
+    ],
+    [
+     142.6,
+     -19.95
+    ],
+    [
+     148.92,
+     -9.55
+    ]
+   ]
+  },
+  {
+   "name": "House above the gorge",
+   "elements": [
+    "lower"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     135.62,
+     -14.32
+    ],
+    [
+     130.62,
+     -24.51
+    ],
+    [
+     136.79,
+     -28.26
+    ],
+    [
+     142.6,
+     -19.95
+    ]
+   ]
+  },
+  {
+   "name": "Storehouse",
+   "elements": [
+    "stores"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     201.84,
+     -136.11
+    ],
+    [
+     194.8,
+     -130.84
+    ],
+    [
+     191.62,
+     -135.03
+    ],
+    [
+     198.68,
+     -140.29
+    ]
+   ]
+  },
+  {
+   "name": "Storehouse",
+   "elements": [
+    "stores"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     207.59,
+     -131.71
+    ],
+    [
+     199.74,
+     -126.22
+    ],
+    [
+     196.9,
+     -130.21
+    ],
+    [
+     204.75,
+     -135.7
+    ]
+   ]
+  },
+  {
+   "name": "Storehouse",
+   "elements": [
+    "stores"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     222.2,
+     -121.96
+    ],
+    [
+     212.67,
+     -115.17
+    ],
+    [
+     210.1,
+     -118.73
+    ],
+    [
+     219.62,
+     -125.52
+    ]
+   ]
+  },
+  {
+   "name": "Storehouse",
+   "elements": [
+    "stores"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     231.13,
+     -117.33
+    ],
+    [
+     219.79,
+     -109.09
+    ],
+    [
+     216.63,
+     -113.39
+    ],
+    [
+     227.98,
+     -121.63
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "forest",
+  "shrubs",
+  "fields",
+  "household",
+  "people",
+  "animals",
+  "chamber",
+  "priest"
+ ],
+ "finds": [
+  {
+   "id": "urpu",
+   "name": "A real Inca jar",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -29.8,
+    219.2,
+    4.9
+   ],
+   "face": [
+    -0.7,
+    -0.7
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Painted clay, 21.9 cm high",
+    "date": "1400 to 1535 CE",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "1978.412.68",
+    "credit": "The Michael C. Rockefeller Memorial Collection, Purchase, Nelson A. Rockefeller Gift, 1961",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/310520",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/310520/2107203/main-image",
+    "alt": "Round clay jar with a long neck, two handles and a pointed foot"
+   },
+   "text": [
+    "Large jars of this shape held chicha, a beer of maize. The pointed foot was set into the earth, and a rope through the handles tied the jar to a porter’s back.",
+    "This one is small. It was made in the style of Cuzco. The museum does not say that it comes from Machu Picchu."
+   ],
+   "sources": [
+    {
+     "id": "met-urpu",
+     "says": "Shape, use, size and date."
+    }
+   ]
+  },
+  {
+   "id": "tunic",
+   "name": "A real chessboard tunic",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    19.6,
+    4.6,
+    11.0
+   ],
+   "face": [
+    0.2,
+    -1
+   ],
+   "reach": 12,
+   "museum": {
+    "what": "Tapestry of camelid wool, 52.4 by 41.9 cm",
+    "date": "1460 to 1626",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "2018.5",
+    "credit": "Purchase, Fletcher Fund, Claudia Quentin Gift, and Harris Brisbane Dick Fund, 2018",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/751900",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/751900/1741042/main-image",
+    "alt": "Small tunic with black and white squares and a red yoke"
+   },
+   "text": [
+    "Tunics with a chessboard pattern are linked to the soldiers of the Inca. This one is too small for a man. It probably dressed a sacred figure.",
+    "It does not come from Machu Picchu. It gave us the pattern for one of our figures."
+   ],
+   "sources": [
+    {
+     "id": "met-tunic",
+     "says": "Pattern, size, date and use."
+    }
+   ]
+  },
+  {
+   "id": "paccha",
+   "name": "Plough, maize and beer in one jar",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    104.4,
+    -151.8,
+    41.9
+   ],
+   "face": [
+    -0.7,
+    0.7
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Painted clay, 32 cm long",
+    "date": "1400 to 1535 CE",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "1986.383.2",
+    "credit": "Rogers Fund, 1986",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/314955",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/314955/2175951/main-image",
+    "alt": "Clay vessel in the form of a foot plough with an ear of maize and a jar"
+   },
+   "text": [
+    "A foot plough, an ear of maize and a beer jar are joined in one vessel. What you poured in ran out through the plough and into the ground.",
+    "So the whole year of the maize closes its circle in your hand. The museum does not say that it comes from Machu Picchu."
+   ],
+   "sources": [
+    {
+     "id": "met-paccha",
+     "says": "What is shown, and how it was used."
+    }
+   ]
+  },
+  {
+   "id": "tupu",
+   "name": "A real dress pin",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    49.6,
+    -73.6,
+    25.4
+   ],
+   "face": [
+    -0.3,
+    0.95
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Copper alloy, 29.2 cm long",
+    "date": "1400 to 1535 CE",
+    "holder": "The Metropolitan Museum of Art",
+    "number": "64.228.701",
+    "credit": "Gift of Mr. and Mrs. Nathan Cummings, 1964",
+    "rights": "Photo: public domain (CC0), from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/309227",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/309227/2182432/main-image",
+    "alt": "Long metal pin with a flat rounded head that ends in two spirals"
+   },
+   "text": [
+    "Women of the Andes closed their dress and shawl with a pin like this, a tupu. Some were handed down and made over for generations.",
+    "Our figures do not wear one. This pin does not come from Machu Picchu."
+   ],
+   "sources": [
+    {
+     "id": "met-tupu",
+     "says": "Use, size and date."
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "complete"
+   ]
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
+  "respell": {
+   "14 July 1902": "the fourteenth of July, nineteen o two",
+   "300": "three hundred",
+   "55": "fifty five",
+   "Agustín": "Agusteen",
+   "Lizárraga": "Lizarraga",
+   "1450": "fourteen fifty",
+   "2008": "two thousand and eight",
+   "2023": "twenty twenty three",
+   "2009": "two thousand and nine",
+   "1532": "fifteen thirty two",
+   "1913": "nineteen thirteen",
+   "1922": "nineteen twenty two",
+   "1902": "nineteen o two",
+   "1911": "nineteen eleven",
+   "1912": "nineteen twelve",
+   "1572": "fifteen seventy two",
+   "1420": "fourteen twenty",
+   "749 metres": "seven hundred and forty nine metres",
+   "1,000": "one thousand",
+   "2,000 millimetres": "two thousand millimetres",
+   "109 of 135": "one hundred and nine of one hundred and thirty five"
+  }
+ },
+ "voices": [
+  {
+   "file": "voice-town.mp3",
+   "element": "voice-town",
+   "at": [
+    [
+     -33,
+     217
+    ],
+    [
+     48.6,
+     -73
+    ],
+    [
+     103,
+     -151
+    ],
+    [
+     20,
+     3
+    ],
+    [
+     104,
+     44
+    ],
+    [
+     112,
+     -22
+    ]
+   ],
+   "reach": 13,
+   "volume": 0.1,
+   "pause": -1,
+   "phases": [
+    "complete"
+   ]
+  }
+ ],
+ "path": {
+  "complete": [
+   {
+    "title": "Where are we?",
+    "at": [
+     131,
+     -176
+    ],
+    "look": [
+     40,
+     60,
+     -6
+    ],
+    "via": [],
+    "elements": [
+     "mountains",
+     "watch"
+    ],
+    "text": "You are standing in the Andes, the great mountains of South America, in what is now the south of Peru. The year is about 1450, some forty years before Columbus. The people here belong to the empire of the Inca. The Inca are a mountain people. Their capital, Cusco, lies about eighty kilometres away, and more than a thousand metres higher. Not long ago they ruled little more than the land round that city. Now their king wins one valley after another, and he is making the largest empire in the Americas. Today this place is called Machu Picchu.",
+    "know": "The bones of the people date the city to between about 1420 and 1532. How a small kingdom grew into an empire so fast, we know mostly from stories that the Inca told the Spanish later.",
+    "shows": [
+     {
+      "on": "The Inca are a mountain",
+      "look": [
+       -53,
+       778,
+       150
+      ],
+      "lens": 1
+     },
+     {
+      "on": "Today this place",
+      "look": [
+       40,
+       60,
+       -6
+      ],
+      "lens": 1.5
+     }
+    ]
+   },
+   {
+    "title": "A house for a king",
+    "at": [
+     131.4,
+     -179.2
+    ],
+    "look": [
+     40,
+     60,
+     -6
+    ],
+    "via": [],
+    "elements": [
+     "watch",
+     "mountains"
+    ],
+    "text": "Why build a town on a ridge like this? Not to farm, for the fields are too few. And it was no fort, as far as we can tell. The king, Pachacuti, had conquered the valley below. Then, most scholars think, he had this built as his house in the country. It is milder here than in Cusco, and a spring gives clean water. But look for him, and you will not find him. He comes for a few weeks, with his whole court. The people down there live here all year, and keep his house ready. Some say the court comes in winter, and winter is now. So today, every eye turns to this road.",
+    "know": "Nobody wrote down why he chose this ridge. That it was a royal estate is what most scholars think. When in the year the court came is not settled.",
+    "shows": [
+     {
+      "on": "Why build a town",
+      "look": [
+       40,
+       60,
+       -6
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "The people down there",
+      "look": [
+       70,
+       -60,
+       8
+      ],
+      "lens": 2
+     },
+     {
+      "on": "So today, every eye",
+      "look": [
+       129,
+       -160,
+       48
+      ]
+     }
+    ],
+    "lens": 1.3
+   },
+   {
+    "title": "Bread from far away",
+    "at": [
+     104.9,
+     -149.6
+    ],
+    "look": [
+     104.2,
+     -152,
+     41.9
+    ],
+    "via": [
+     [
+      131.4,
+      -181.35
+     ],
+     [
+      138.6,
+      -182.7
+     ],
+     [
+      149.82,
+      -183.12
+     ],
+     [
+      157.5,
+      -186.3
+     ],
+     [
+      171.45,
+      -188.1
+     ],
+     [
+      175.5,
+      -189
+     ],
+     [
+      184.5,
+      -189.9
+     ],
+     [
+      185.4,
+      -189
+     ],
+     [
+      185.4,
+      -186.3
+     ],
+     [
+      164.7,
+      -166.5
+     ],
+     [
+      140.85,
+      -166.5
+     ],
+     [
+      130.08,
+      -157.98
+     ],
+     [
+      112.05,
+      -150.3
+     ]
+    ],
+    "elements": [
+     "terraces",
+     "fields",
+     "people"
+    ],
+    "text": "The maize is in. A family sorts the last cobs, red and gold. Steps of earth like these are the most famous thing the Inca ever built, so you would think that they fed the city. They did not. Engineers did the sums: all these fields together could feed about 55 people, and about 300 lived here. The rest came over the mountains on the backs of llamas and men. So what are the terraces for? Look at the wall beside you. Behind it lie big stones, then gravel, then sand, and good soil on top. Rain sinks through and runs away. Without these walls, the city would have slid into the river long ago.",
+    "know": "The layers were seen in digs. The number of people fed is a calculation. Which plants grew on which terrace is not known.",
+    "shows": [
+     {
+      "on": "A family sorts",
+      "look": [
+       104.4,
+       -151.8,
+       41.2
+      ],
+      "lens": 1.2,
+      "find": "paccha"
+     },
+     {
+      "on": "Look at the wall",
+      "look": [
+       96,
+       -146,
+       40
+      ]
+     },
+     {
+      "on": "Without these walls",
+      "look": [
+       150,
+       -120,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "title": "One door",
+    "at": [
+     49.4,
+     -124.5
+    ],
+    "look": [
+     49.8,
+     -112,
+     28.6
+    ],
+    "via": [
+     [
+      102.15,
+      -149.85
+     ],
+     [
+      101.25,
+      -147.6
+     ],
+     [
+      116.07,
+      -120.63
+     ],
+     [
+      119.25,
+      -114.75
+     ],
+     [
+      114.78,
+      -112.08
+     ],
+     [
+      102.15,
+      -106.65
+     ],
+     [
+      83.25,
+      -95.4
+     ],
+     [
+      60.33,
+      -117.42
+     ]
+    ],
+    "elements": [
+     "gate",
+     "people"
+    ],
+    "text": "This is the main door of the city, and you could close it. Look up as you pass under the stone. On the inner side a ring of stone stands out above the door, and there are holds for a bar in the wall. A heavy door hung here on ropes. Why does a city on a mountain top need a lock? There was probably no army to fear. The door was for deciding who came in. This was a private house, the size of a town.",
+    "know": "Bingham described the stone rings and the bar holds of such gates in 1913. What the door itself looked like, and who was turned away, is our guess.",
+    "shows": [
+     {
+      "on": "Look up as you pass",
+      "look": [
+       49.8,
+       -116.5,
+       31
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A mother and her daughter",
+    "at": [
+     48.2,
+     -69.4
+    ],
+    "look": [
+     50.8,
+     -75.6,
+     24.9
+    ],
+    "via": [
+     [
+      49.5,
+      -107.1
+     ],
+     [
+      47.25,
+      -85.05
+     ],
+     [
+      45.9,
+      -81
+     ],
+     [
+      36.93,
+      -81.03
+     ],
+     [
+      33.75,
+      -72.9
+     ],
+     [
+      33.75,
+      -71.55
+     ],
+     [
+      36,
+      -63.9
+     ],
+     [
+      37.32,
+      -64.32
+     ],
+     [
+      42.75,
+      -68.85
+     ],
+     [
+      44.07,
+      -69.27
+     ],
+     [
+      44.97,
+      -70.17
+     ],
+     [
+      46.32,
+      -72.87
+     ],
+     [
+      47.25,
+      -72.9
+     ],
+     [
+      47.7,
+      -72
+     ]
+    ],
+    "elements": [
+     "upper",
+     "household",
+     "people"
+    ],
+    "text": "In this house we let two people live who really existed. They were buried in the same cave outside the city. In 2023 scientists read their bones: very probably mother and daughter. The mother had grown up in the hot forest of the Amazon, far below these mountains. Her daughter had never lived there. She grew up in the highlands or on the coast. So the mother told her child about a home that the child had never seen. Look at the pot on the stand. Pots from home were mended here, and mended again. Perhaps they were keepsakes.",
+    "know": "The kinship and the homelands come from ancient DNA and from the chemistry of teeth. Which house they lived in, and what they looked like, is not known. The pot is ours, after a report on real mended ones.",
+    "shows": [
+     {
+      "on": "In this house we let",
+      "look": [
+       50.4,
+       -74.6,
+       25.2
+      ],
+      "lens": 1.1
+     },
+     {
+      "on": "So the mother told",
+      "look": [
+       49.8,
+       -73.6,
+       25.2
+      ],
+      "lens": 1.2,
+      "find": "tupu"
+     },
+     {
+      "on": "Look at the pot",
+      "look": [
+       50.7,
+       -72.2,
+       24.9
+      ],
+      "lens": 1.7
+     }
+    ]
+   },
+   {
+    "title": "Still building",
+    "at": [
+     31.5,
+     -42.5
+    ],
+    "look": [
+     27,
+     -47,
+     18.6
+    ],
+    "via": [
+     [
+      47.73,
+      -72.42
+     ],
+     [
+      47.25,
+      -72.9
+     ],
+     [
+      46.35,
+      -72.9
+     ],
+     [
+      44.58,
+      -69.78
+     ],
+     [
+      40.5,
+      -64.8
+     ],
+     [
+      40.47,
+      -59.43
+     ],
+     [
+      44.1,
+      -55.35
+     ]
+    ],
+    "elements": [
+     "quarry",
+     "people"
+    ],
+    "text": "Here you see what the city is made of. The mountain itself broke into this field of granite, and the builders simply began in the middle of it. They had no iron, and no wheels. They hit the stone with harder stones until it fitted. A block travels on wooden rollers, with ropes and with many hands. And yet the hardest work is the part you will never see. Engineers think that more than half of all the labour lies under the ground: foundations, and drains for the rain. On this morning the work is not finished. In truth, it never was.",
+    "know": "The quarry and its loose blocks are real. The block on its way is ours. How much work lies underground is an estimate by engineers.",
+    "shows": [
+     {
+      "on": "They hit the stone",
+      "look": [
+       24.6,
+       -45,
+       18.3
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "A block travels",
+      "look": [
+       28,
+       -47,
+       18.2
+      ],
+      "lens": 1.2
+     }
+    ]
+   },
+   {
+    "title": "Three windows, three walls",
+    "at": [
+     20.5,
+     2.5
+    ],
+    "look": [
+     13.5,
+     11,
+     11.4
+    ],
+    "via": [
+     [
+      30.18,
+      -36.93
+     ],
+     [
+      19.8,
+      -25.65
+     ],
+     [
+      19.38,
+      -24.33
+     ],
+     [
+      18.48,
+      -24.72
+     ],
+     [
+      11.25,
+      -30.6
+     ],
+     [
+      2.7,
+      -31.5
+     ],
+     [
+      2.25,
+      -30.6
+     ],
+     [
+      5.85,
+      -20.7
+     ],
+     [
+      7.65,
+      -19.8
+     ],
+     [
+      21.15,
+      -20.7
+     ],
+     [
+      24.27,
+      -18.03
+     ],
+     [
+      23.85,
+      -14.85
+     ],
+     [
+      19.8,
+      -4.05
+     ]
+    ],
+    "elements": [
+     "principal",
+     "windows",
+     "people",
+     "priest"
+    ],
+    "text": "This is the Sacred Plaza. In front of you is a temple with only three walls. The great blocks at the bottom are longer than two men lying head to foot. There are jars and cups of maize beer here, for the Inca shared their drink with the earth: a little for you, a little for the ground. Now turn to the hall on the right. Three great windows look down on the main square. Each has slanting sides and joints as thin as a leaf. No one knows what was done here. But whoever stood behind those windows wanted to see, and to be seen.",
+    "know": "Sizes are from the measurements of 1912. The names of the buildings are modern. Offerings of beer are known from other Inca places, not from this room.",
+    "shows": [
+     {
+      "on": "The great blocks",
+      "look": [
+       13,
+       14,
+       10.4
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "There are jars",
+      "look": [
+       13.6,
+       12.2,
+       11
+      ],
+      "lens": 1.6,
+      "find": "tunic"
+     },
+     {
+      "on": "Three great windows",
+      "look": [
+       26.5,
+       9.8,
+       11.4
+      ],
+      "lens": 1.1
+     }
+    ]
+   },
+   {
+    "title": "The stone without an answer",
+    "at": [
+     -14.5,
+     65
+    ],
+    "look": [
+     -20,
+     69,
+     17.8
+    ],
+    "via": [
+     [
+      21.12,
+      6.27
+     ],
+     [
+      20.25,
+      12.15
+     ],
+     [
+      12.15,
+      25.2
+     ],
+     [
+      4.05,
+      32.85
+     ],
+     [
+      3.57,
+      35.52
+     ],
+     [
+      8.1,
+      40.5
+     ],
+     [
+      -8.1,
+      59.4
+     ],
+     [
+      -11.7,
+      65.7
+     ],
+     [
+      -12.6,
+      65.7
+     ]
+    ],
+    "elements": [
+     "intihuatana",
+     "people"
+    ],
+    "text": "You are at the top of the city. Somebody took the peak of the hill, the living rock, and cut it into planes, until one short pillar stood up in the middle. Visitors are told that the Inca tied the sun to it, so that it would not run away in winter. That is a lovely story. Nobody has shown that it is true. The name Intihuatana was given to it in later times. What we can say is simpler. Look past the stone. In every direction there is a great mountain. The Inca prayed to mountains.",
+    "know": "The stone is real, and simplified in our model. No Inca source explains it. That it answers the mountains around is an old idea among scholars, and it cannot be proved.",
+    "shows": [
+     {
+      "on": "Somebody took the peak",
+      "look": [
+       -20,
+       69,
+       17.6
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "Look past the stone",
+      "look": [
+       -53,
+       778,
+       150
+      ],
+      "lens": 1.1
+     }
+    ]
+   },
+   {
+    "title": "The green in the middle",
+    "at": [
+     27,
+     60
+    ],
+    "look": [
+     36,
+     67,
+     3
+    ],
+    "via": [
+     [
+      -11.73,
+      66.12
+     ],
+     [
+      -5.85,
+      56.25
+     ],
+     [
+      8.1,
+      40.5
+     ],
+     [
+      3.15,
+      34.2
+     ],
+     [
+      15.3,
+      21.15
+     ],
+     [
+      21.15,
+      9
+     ],
+     [
+      21.12,
+      6.78
+     ],
+     [
+      28.35,
+      2.25
+     ],
+     [
+      34.62,
+      5.42
+     ],
+     [
+      42.3,
+      -7.2
+     ],
+     [
+      53.97,
+      0.42
+     ],
+     [
+      54,
+      8.1
+     ],
+     [
+      42.75,
+      20.25
+     ],
+     [
+      28.83,
+      43.17
+     ],
+     [
+      27.45,
+      51.75
+     ]
+    ],
+    "elements": [
+     "animals",
+     "terraces"
+    ],
+    "text": "Llamas rest on the main square. They carried the loads, they gave wool and meat, and they kept the grass short. Now think of what lies below them. When the builders came, there was a hollow full of broken granite. They took their stone out of it, and then they filled it with the chips that were left over. So the square is also a giant drain. Nearly 2,000 millimetres of rain fall here in a year, and after a storm this grass is soon dry. It is the cleverest building in the city, and it looks like a meadow.",
+    "know": "The hollow and the filling were found by digs and by radar from the surface. The llamas are ours. Real ones graze here today.",
+    "shows": [
+     {
+      "on": "Llamas rest",
+      "look": [
+       36,
+       67,
+       3
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "They took their stone",
+      "look": [
+       30,
+       30,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A rock like a mountain",
+    "at": [
+     -34.5,
+     214.5
+    ],
+    "look": [
+     -28.5,
+     225.5,
+     5.4
+    ],
+    "via": [
+     [
+      17.55,
+      70.2
+     ],
+     [
+      15.3,
+      76.05
+     ],
+     [
+      14.88,
+      89.97
+     ],
+     [
+      13.5,
+      92.7
+     ],
+     [
+      13.5,
+      119.7
+     ],
+     [
+      13.5,
+      125.1
+     ],
+     [
+      -3.15,
+      142.65
+     ],
+     [
+      -3.15,
+      148.05
+     ],
+     [
+      -24.75,
+      171.9
+     ],
+     [
+      -30.6,
+      181.8
+     ],
+     [
+      -33.75,
+      193.5
+     ],
+     [
+      -33.72,
+      208.32
+     ],
+     [
+      -35.1,
+      211.95
+     ]
+    ],
+    "elements": [
+     "sacredrock",
+     "wayronas",
+     "household",
+     "people"
+    ],
+    "text": "Look at the edge of this rock, and then at the mountains behind it. The lines are alike. Perhaps the builders saw a mountain in it and set it up as one. Two open halls face each other here, and today they are full. Jars of beer stand in rows. If the king is coming, he does not come alone. The city would grow from about 300 people to perhaps 1,000, and all of them must eat and drink. An Inca king ruled by being generous. A feast was not a pleasure beside the work of government. It was the work.",
+    "know": "The likeness is what many visitors see; no source confirms it. The number of people is an estimate. That the halls held feasts is likely, and the jars in them are ours.",
+    "shows": [
+     {
+      "on": "Two open halls",
+      "look": [
+       -26,
+       213.5,
+       5.2
+      ]
+     },
+     {
+      "on": "Jars of beer",
+      "look": [
+       -29.8,
+       219.2,
+       4.7
+      ],
+      "lens": 1.4,
+      "find": "urpu"
+     }
+    ]
+   },
+   {
+    "title": "Two eyes in the floor",
+    "at": [
+     104.6,
+     44
+    ],
+    "look": [
+     102.3,
+     45.2,
+     -13.6
+    ],
+    "via": [
+     [
+      -28.83,
+      216.42
+     ],
+     [
+      -25.65,
+      218.25
+     ],
+     [
+      -9.45,
+      209.25
+     ],
+     [
+      13.95,
+      182.25
+     ],
+     [
+      40.5,
+      155.25
+     ],
+     [
+      43.2,
+      153
+     ],
+     [
+      47.67,
+      154.82
+     ],
+     [
+      59.82,
+      139.98
+     ],
+     [
+      69.3,
+      118.35
+     ],
+     [
+      70.2,
+      117.9
+     ],
+     [
+      90.9,
+      127.35
+     ],
+     [
+      96.3,
+      114.75
+     ],
+     [
+      97.17,
+      107.58
+     ],
+     [
+      107.1,
+      111.15
+     ],
+     [
+      108.45,
+      108.9
+     ],
+     [
+      106.2,
+      87.3
+     ],
+     [
+      102.6,
+      74.7
+     ],
+     [
+      104.4,
+      63
+     ],
+     [
+      108.45,
+      45
+     ],
+     [
+      107.1,
+      44.1
+     ]
+    ],
+    "elements": [
+     "craft",
+     "household",
+     "people"
+    ],
+    "text": "Two round basins are cut into the rock of the floor. Bingham looked at them and saw a kitchen: mortars for grinding maize. Others say that they were filled with water, to look at the sky in them. The basins keep their secret. The woman who kneels here grinds in the usual way, with one stone on another. People here ate a lot of maize, yet their bones show no mark of heavy labour. They were servants of a king, and they were not worn out. Many were skilled hands, who made things of metal, cloth and stone.",
+    "know": "The basins are real. We set them in a house near their true place, and give them water. The health of the people comes from the study of skeletons, reported in 2008.",
+    "shows": [
+     {
+      "on": "Two round basins",
+      "look": [
+       102.1,
+       45.6,
+       -14
+      ],
+      "lens": 1.2
+     },
+     {
+      "on": "The woman who kneels",
+      "look": [
+       102.6,
+       41.4,
+       -13.6
+      ],
+      "lens": 1.3
+     }
+    ]
+   },
+   {
+    "title": "Wings of stone",
+    "at": [
+     107.5,
+     9
+    ],
+    "look": [
+     103,
+     14,
+     -15.2
+    ],
+    "via": [
+     [
+      108.87,
+      43.68
+     ],
+     [
+      108.9,
+      38.7
+     ],
+     [
+      108.48,
+      38.28
+     ],
+     [
+      113.4,
+      32.4
+     ],
+     [
+      113.82,
+      23.43
+     ],
+     [
+      114.72,
+      22.53
+     ],
+     [
+      114.32,
+      22.08
+     ],
+     [
+      112.53,
+      20.73
+     ],
+     [
+      111.63,
+      11.28
+     ],
+     [
+      108.45,
+      9.45
+     ]
+    ],
+    "elements": [
+     "condor",
+     "people"
+    ],
+    "text": "Look down first. A flat stone in the floor has a beak, and a pale collar round its neck. Now lift your eyes. Two great rocks lean apart behind it, and all at once there is a bird, landing with open wings. The builders did not make those wings. They found them. They only cut the head and set it where it belonged. You have seen this all morning. The Inca did not clear the mountain away to build a city. They looked at what was there, and finished it.",
+    "know": "The rocks and the carved stone are real; our shapes for them are free. That it is a condor is a modern reading, and a good one.",
+    "shows": [
+     {
+      "on": "A flat stone",
+      "look": [
+       103.2,
+       12.6,
+       -16.3
+      ],
+      "lens": 1.7
+     },
+     {
+      "on": "Two great rocks",
+      "look": [
+       103.4,
+       16.4,
+       -13.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sixteen basins",
+    "at": [
+     110.95,
+     -23.2
+    ],
+    "look": [
+     106.5,
+     -27,
+     -14.6
+    ],
+    "via": [
+     [
+      109.2,
+      18.48
+     ],
+     [
+      109.68,
+      18.96
+     ],
+     [
+      112.32,
+      20.4
+     ],
+     [
+      113.04,
+      21.12
+     ],
+     [
+      114.48,
+      20.88
+     ],
+     [
+      125.52,
+      8.64
+     ],
+     [
+      128.16,
+      6
+     ],
+     [
+      128.16,
+      5.04
+     ],
+     [
+      121.2,
+      -9.36
+     ],
+     [
+      116.88,
+      -16.08
+     ],
+     [
+      112.08,
+      -20.64
+     ]
+    ],
+    "elements": [
+     "fountains",
+     "people",
+     "ways"
+    ],
+    "text": "Listen. Water has run through the city all this time. Before anyone could live here, somebody found a spring on the mountain side. They led it here through a canal of 749 metres, hardly wider than your hand. The slope had to be right along the whole way. Too steep, and the water jumps out. Too flat, and it stands still. Then it falls through sixteen basins, one after the other. Each spout is shaped so that it throws a clean jet, just right for the neck of a jar. The people who planned it could not write a single number on paper. After five hundred years, it still works.",
+    "know": "The spring, the canal and the fountains were measured by water engineers. We spaced the basins evenly. The Inca kept numbers on knotted cords.",
+    "shows": [
+     {
+      "on": "Then it falls",
+      "look": [
+       106.5,
+       -27,
+       -14.6
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "Each spout is shaped",
+      "look": [
+       109,
+       -24,
+       -16.2
+      ],
+      "lens": 1.5
+     }
+    ],
+    "lens": 1.3
+   },
+   {
+    "title": "Stone poured into stone",
+    "at": [
+     95.2,
+     -39.8
+    ],
+    "look": [
+     91,
+     -37.8,
+     0.2
+    ],
+    "via": [
+     [
+      107.52,
+      -27.36
+     ],
+     [
+      104.64,
+      -30.24
+     ],
+     [
+      102.72,
+      -29.76
+     ],
+     [
+      102.48,
+      -29.76
+     ],
+     [
+      102.24,
+      -29.76
+     ],
+     [
+      101.76,
+      -30.24
+     ],
+     [
+      101.52,
+      -30.72
+     ],
+     [
+      101.28,
+      -30.96
+     ],
+     [
+      93.12,
+      -32.16
+     ],
+     [
+      92.88,
+      -32.64
+     ],
+     [
+      93.6,
+      -36.96
+     ]
+    ],
+    "elements": [
+     "cave",
+     "tower"
+    ],
+    "text": "A boulder has split open, and the gap is a room. Look at how it was closed on the side. Cut stones climb up the living rock and follow every bulge, as if they had been poured in. Bingham called it a royal tomb, but he found no body. What he had seen may have been a house for the dead kings all the same, for the Inca kept their dead rulers as mummies, dressed and fed like the living. Or it was a place for the sun: near the June solstice, the first light of the day can reach into this cave. That is this week.",
+    "know": "The masonry is real, our cave is simplified. A study of 2009 worked out the sunrise. The visit of a royal mummy is only a suggestion.",
+    "shows": [
+     {
+      "on": "Cut stones climb",
+      "look": [
+       92.4,
+       -37,
+       0.2
+      ],
+      "lens": 1.3
+     }
+    ]
+   },
+   {
+    "title": "The room round a rock",
+    "at": [
+     84.6,
+     -40.4
+    ],
+    "look": [
+     88.5,
+     -39.6,
+     2.8
+    ],
+    "via": [
+     [
+      91.82,
+      -32.88
+     ],
+     [
+      91.35,
+      -32.4
+     ],
+     [
+      82.83,
+      -31.92
+     ],
+     [
+      81.9,
+      -34.65
+     ],
+     [
+      82.32,
+      -39.12
+     ]
+    ],
+    "elements": [
+     "tower",
+     "people"
+    ],
+    "text": "You stand on the roof of the cave. The only curved wall in the city runs round the bare top of the boulder. Nobody lived in here, for there is hardly room to walk. The rock is the one who lives here. A window looks east. For a long time people said that it was an instrument, made to catch the June sun on an edge cut in the stone. Then the tower was measured with lasers, and it turned out to be no precise instrument. That does not make it less. Sunlight on a rock can be a feast day, and not a measurement.",
+    "know": "The wall, rock and windows are real, the roof is a guess. The survey with lasers is recent; some scholars still see a link with the sun.",
+    "shows": [
+     {
+      "on": "The only curved wall",
+      "look": [
+       89.6,
+       -40.2,
+       3
+      ],
+      "lens": 1
+     },
+     {
+      "on": "A window looks east",
+      "look": [
+       90.6,
+       -38,
+       3.3
+      ],
+      "lens": 1.5
+     }
+    ]
+   },
+   {
+    "title": "The empty seat",
+    "at": [
+     69.6,
+     -19.4
+    ],
+    "look": [
+     66.8,
+     -16.7,
+     2.6
+    ],
+    "via": [
+     [
+      81.84,
+      -38.4
+     ],
+     [
+      81.36,
+      -35.28
+     ],
+     [
+      79.68,
+      -31.44
+     ],
+     [
+      78.24,
+      -31.2
+     ],
+     [
+      74.88,
+      -31.68
+     ],
+     [
+      68.4,
+      -33.6
+     ],
+     [
+      67.92,
+      -32.4
+     ],
+     [
+      68.4,
+      -30.72
+     ],
+     [
+      66.72,
+      -24.48
+     ],
+     [
+      71.04,
+      -20.88
+     ],
+     [
+      70.8,
+      -20.16
+     ],
+     [
+      70.32,
+      -19.92
+     ],
+     [
+      70.08,
+      -20.16
+     ]
+    ],
+    "elements": [
+     "royal",
+     "people",
+     "household"
+    ],
+    "text": "We end in the finest rooms of all. If the king slept anywhere here, it was behind these walls. The floor is swept. The beds are made. The low seat is ready, and empty. It is said that whatever clothes he wore were burned, so that no one could ever touch them. When he was dying, he sang, the old story goes. I was born like a lily in the garden. I grew, my time came, I grew old and withered, and so I died. Outside, a woman looks up the road. Not yet. Perhaps tomorrow.",
+    "know": "That this was the house of the king is the best guess, from its stone and its place beside the water. A Spanish writer took down the song in 1572, a hundred years after his death. We shortened it.",
+    "shows": [
+     {
+      "on": "The low seat is ready",
+      "look": [
+       67.6,
+       -16.7,
+       2.2
+      ],
+      "lens": 1.8
+     },
+     {
+      "on": "Outside, a woman",
+      "look": [
+       71.5,
+       -22,
+       3.4
+      ]
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "title": "The same hill, today",
+    "at": [
+     131,
+     -176
+    ],
+    "look": [
+     40,
+     60,
+     -6
+    ],
+    "via": [],
+    "elements": [
+     "mountains",
+     "watch"
+    ],
+    "text": "This is Machu Picchu, in the mountains of Peru, some five hundred and seventy years later. We left out the crowds. About a century after it was begun, the city was left. The king was long dead, war and sickness had shaken the empire, and nobody was sent to keep the house any more. The grass roofs went first. The walls did not even lean. Most of what you see has stood since then, though much was also put back in the last hundred years. Even the name may be wrong. Old papers call the Inca town Huayna Picchu, after the smaller mountain. Machu Picchu is the big one behind you.",
+    "know": "The end is dated to about 1532 by the bones in the graves. Two researchers found the older name in maps, notes and old records.",
+    "shows": [
+     {
+      "on": "The walls did not",
+      "look": [
+       60,
+       -60,
+       8
+      ],
+      "lens": 1.8
+     },
+     {
+      "on": "Old papers call",
+      "look": [
+       -53,
+       778,
+       200
+      ],
+      "lens": 1.6
+     }
+    ],
+    "lens": 1.3
+   },
+   {
+    "title": "The nuns who never were",
+    "at": [
+     48.2,
+     -69.4
+    ],
+    "look": [
+     50.8,
+     -77,
+     26.2
+    ],
+    "via": [
+     [
+      121.95,
+      -167.85
+     ],
+     [
+      106.23,
+      -158.88
+     ],
+     [
+      90,
+      -143.55
+     ],
+     [
+      71.55,
+      -143.55
+     ],
+     [
+      70.2,
+      -141.75
+     ],
+     [
+      61.2,
+      -140.85
+     ],
+     [
+      54.9,
+      -137.7
+     ],
+     [
+      50.88,
+      -133.23
+     ],
+     [
+      49.05,
+      -121.95
+     ],
+     [
+      49.5,
+      -116.1
+     ],
+     [
+      48.6,
+      -94.05
+     ],
+     [
+      45.9,
+      -81
+     ],
+     [
+      36.93,
+      -81.03
+     ],
+     [
+      33.75,
+      -72.9
+     ],
+     [
+      33.75,
+      -71.55
+     ],
+     [
+      36,
+      -63.9
+     ],
+     [
+      37.32,
+      -64.32
+     ],
+     [
+      42.75,
+      -68.85
+     ],
+     [
+      44.07,
+      -69.27
+     ],
+     [
+      44.97,
+      -70.17
+     ],
+     [
+      46.32,
+      -72.87
+     ],
+     [
+      47.25,
+      -72.9
+     ],
+     [
+      47.7,
+      -72
+     ]
+    ],
+    "elements": [
+     "upper"
+    ],
+    "text": "After 1911, Hiram Bingham and his men opened more than a hundred graves in the caves round the city. The bone expert, George Eaton, looked at the skeletons and decided that 109 of 135 were women. From that, Bingham made a famous story: this was the last refuge of the Virgins of the Sun, the chosen women of the Inca. But the mountain people were small, and Eaton had taken small men for women. When the bones were studied again, there were about as many men as women, and there were children too. They were not nuns. They were families. For decades, a whole city was misread.",
+    "know": "Eaton’s count is in Bingham’s book of 1922. The new study was by John Verano. That size misled Eaton is the usual explanation.",
+    "shows": []
+   },
+   {
+    "title": "A name on the wall",
+    "at": [
+     20.5,
+     2.5
+    ],
+    "look": [
+     26.5,
+     9.8,
+     11.2
+    ],
+    "via": [
+     [
+      47.73,
+      -72.42
+     ],
+     [
+      47.25,
+      -72.9
+     ],
+     [
+      46.35,
+      -72.9
+     ],
+     [
+      44.58,
+      -69.78
+     ],
+     [
+      40.5,
+      -64.8
+     ],
+     [
+      40.5,
+      -59.4
+     ],
+     [
+      45.9,
+      -52.65
+     ],
+     [
+      43.23,
+      -43.23
+     ],
+     [
+      27,
+      -27.9
+     ],
+     [
+      23.85,
+      -27
+     ],
+     [
+      20.25,
+      -24.3
+     ],
+     [
+      17.55,
+      -24.75
+     ],
+     [
+      11.25,
+      -30.6
+     ],
+     [
+      4.08,
+      -31.02
+     ],
+     [
+      2.7,
+      -31.5
+     ],
+     [
+      2.25,
+      -30.6
+     ],
+     [
+      5.85,
+      -20.7
+     ],
+     [
+      7.65,
+      -19.8
+     ],
+     [
+      21.15,
+      -20.7
+     ],
+     [
+      24.27,
+      -18.03
+     ],
+     [
+      23.85,
+      -14.85
+     ],
+     [
+      19.8,
+      -4.05
+     ]
+    ],
+    "elements": [
+     "windows",
+     "principal"
+    ],
+    "text": "On 14 July 1902, a farmer from the valley climbed up here through the forest. His name was Agustín Lizárraga. Three companions were with him. On the wall with the three windows he wrote his name and the year in charcoal. Nine years later, Bingham arrived from Yale and saw it. He was led up by local people, and families were farming on the terraces when he came. But the world heard of only one discoverer. Lizárraga had only months to live. He drowned in the river below, in February 1912. The writing was cleaned off the wall. His name is worth keeping.",
+    "know": "The date, the companions and the drowning are as given in histories of Lizárraga. We do not draw the writing, because we have no free picture of it.",
+    "shows": [
+     {
+      "on": "On the wall with the three",
+      "look": [
+       26.5,
+       9.8,
+       11.4
+      ],
+      "lens": 1.3
+     }
+    ]
+   },
+   {
+    "title": "Who made it?",
+    "at": [
+     -14.5,
+     65
+    ],
+    "look": [
+     -20,
+     69,
+     18
+    ],
+    "via": [
+     [
+      20.7,
+      11.25
+     ],
+     [
+      12.15,
+      25.2
+     ],
+     [
+      4.05,
+      32.85
+     ],
+     [
+      3.57,
+      35.52
+     ],
+     [
+      8.1,
+      40.5
+     ],
+     [
+      -8.1,
+      59.4
+     ],
+     [
+      -11.7,
+      65.7
+     ],
+     [
+      -12.6,
+      65.7
+     ]
+    ],
+    "elements": [
+     "intihuatana",
+     "mountains"
+    ],
+    "text": "Look round once more. When we ask who made Machu Picchu, the answer is usually one name, Pachacuti. It is the only one that came down to us. But you have met the others. A woman from the Amazon and her daughter. The people who knew how steep a canal must be. The hands that hit stone on stone. A farmer who climbed up and signed his name. We do not know what they were called, except for the last. We know that they came from everywhere, that they were buried here side by side, and that what they built is still standing in the rain.",
+    "know": "The people in the graves came from the highlands, the coast and the Amazon. Their DNA shows that people of different origins were buried together.",
+    "shows": [
+     {
+      "on": "Look round once more",
+      "look": [
+       -53,
+       778,
+       150
+      ]
+     },
+     {
+      "on": "We know that they came",
+      "look": [
+       40,
+       120,
+       5
+      ],
+      "lens": 1.2
+     }
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "bingham1913",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "H. Bingham, In the Wonderland of Peru, National Geographic Magazine 24, April 1913",
+   "url": "https://archive.org/details/inwonderlandofpe00bing",
+   "note": "First measured description. Public domain."
+  },
+  {
+   "id": "bingham1922",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "H. Bingham, Inca Land, 1922",
+   "url": "https://www.gutenberg.org/ebooks/10772",
+   "note": "Holds the idea of the Virgins of the Sun. Public domain."
+  },
+  {
+   "id": "wright-hydro",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "K. R. Wright and others, papers on the water works of Machu Picchu, at waterhistory.org",
+   "url": "https://www.waterhistory.org/histories/machu/machu.pdf",
+   "note": "Spring, canal, fountains, terraces and drains."
+  },
+  {
+   "id": "wright-mdpi",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "K. R. Wright and others, on the water of Machu Picchu, Water 13 (21), 3049, 2021",
+   "url": "https://www.mdpi.com/2073-4441/13/21/3049",
+   "note": "CC BY."
+  },
+  {
+   "id": "masini2023",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "N. Masini and others, on the building phases of Machu Picchu, Scientific Reports 13, 2023",
+   "url": "https://www.nature.com/articles/s41598-023-43361-x",
+   "note": "A survey from the air and below the ground."
+  },
+  {
+   "id": "salazar2023",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "L. Salazar and others, Insights into the genetic histories and lifeways of Machu Picchu’s occupants, Science Advances 9, 2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11318671/",
+   "note": "Ancient DNA of 34 people. CC BY-NC."
+  },
+  {
+   "id": "burger2021",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Report on R. Burger and others, New AMS dates for Machu Picchu, Antiquity 95, 2021, at sci.news",
+   "url": "https://www.sci.news/archaeology/machu-picchu-09954.html",
+   "note": "We read this report, not the paper."
+  },
+  {
+   "id": "amado2021",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Report on D. Amado Gonzales and B. Bauer, The Ancient Inca Town Named Huayna Picchu, at ScienceDaily, 2022",
+   "url": "https://sciencedaily.com/releases/2022/03/220322150840.htm",
+   "note": "We read this report, not the paper."
+  },
+  {
+   "id": "scinews2008",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Science News, Machu Picchu’s far-flung residents (on work by B. Turner and others), 2008",
+   "url": "https://www.sciencenews.org/article/machu-picchus-far-flung-residents",
+   "note": "Bones, homelands and mended pots."
+  },
+  {
+   "id": "yale2002",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "B. Fellman, Rediscovering Machu Picchu, Yale Alumni Magazine, December 2002",
+   "url": "https://archives.yalealumnimagazine.com/issues/02_12/machupicchu.html",
+   "note": "The new count of men and women, and the visits of the court."
+  },
+  {
+   "id": "smith",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Smithsonian Magazine, Winter Palace",
+   "url": "https://www.smithsonianmag.com/travel/winter-palace-77490707/",
+   "note": "The royal rooms, the winter visits and the burned clothes."
+  },
+  {
+   "id": "kubicka",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "A. Kubicka and J. Kasinski, The metrological research of Machu Picchu settlement, Acta IMEKO 6, 2017",
+   "url": "https://acta.imeko.org/index.php/acta-imeko/article/view/IMEKO-ACTA-06%20%282017%29-03-08",
+   "note": "CC BY."
+  },
+  {
+   "id": "magli",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "On the layout and the sky at Machu Picchu, arXiv 0904.4882, 2009",
+   "url": "https://arxiv.org/abs/0904.4882",
+   "note": "The June sunrise and the cave."
+  },
+  {
+   "id": "wiki-mp",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia: Machu Picchu",
+   "url": "https://en.wikipedia.org/wiki/Machu_Picchu",
+   "note": "Where it lies, 80 kilometres north-west of Cusco and more than 1,000 metres lower, and the royal estate built after the valley was conquered."
+  },
+  {
+   "id": "wiki-inti",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia: Intihuatana, Machu Picchu",
+   "url": "https://en.wikipedia.org/wiki/Intihuatana"
+  },
+  {
+   "id": "wiki-pacha",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia: Pachacuti",
+   "url": "https://en.wikipedia.org/wiki/Pachacuti",
+   "note": "How the kingdom of Cusco became an empire. With the song that Sarmiento wrote down in 1572."
+  },
+  {
+   "id": "wiki-liza",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia: Agustín Lizárraga",
+   "url": "https://en.wikipedia.org/wiki/Agust%C3%ADn_Liz%C3%A1rraga"
+  },
+  {
+   "id": "wiki-quechua",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia: Classical Quechua",
+   "url": "https://en.wikipedia.org/wiki/Classical_Quechua"
+  },
+  {
+   "id": "met-urpu",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Met: Urpu (jar), 1978.412.68",
+   "url": "https://www.metmuseum.org/art/collection/search/310520"
+  },
+  {
+   "id": "met-tunic",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Met: Votive checkerboard tunic, 2018.5",
+   "url": "https://www.metmuseum.org/art/collection/search/751900"
+  },
+  {
+   "id": "met-paccha",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Met: Paccha (ritual vessel), 1986.383.2",
+   "url": "https://www.metmuseum.org/art/collection/search/314955"
+  },
+  {
+   "id": "met-tupu",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Met: Tupu (pin), 64.228.701",
+   "url": "https://www.metmuseum.org/art/collection/search/309227"
+  },
+  {
+   "id": "osm",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "OpenStreetMap contributors, through Overture Maps, release 2026-12-16",
+   "url": "https://www.openstreetmap.org/",
+   "note": "Outlines of houses, walls and ways. ODbL."
+  },
+  {
+   "id": "dem",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Space Agency",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "note": "Heights every 30 metres."
+  }
+ ]
+}
