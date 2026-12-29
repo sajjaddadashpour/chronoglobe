@@ -113,7 +113,7 @@ def standing(out):
     print('song ends at', round(e, 1))
     for i in range(12):  # the last run, over all the strings
         P.put(P.pluck(hz(i), 5, .6), 88 + i * .07, -.5 + i * .09, .22)
-    P.save(out, 2.4, .10, '96k')
+    P.save(out, 2.4, .10, '48k')
 
 
 def after(out):
@@ -126,7 +126,7 @@ def after(out):
     e = tell(P, 10, [(4, 2), (3, 1), (2, 1), (1, 1), (2, .5), (1, .5), (0, 3)], beat, .42, 7)
     e = tell(P, e + 5, [(0, .5), (1, .5), (2, 1), (4, 3), (5, 1), (4, 1), (3, .5), (2, .5), (1, 3)], beat, .42, 7)
     tell(P, e + 6, [(4, 1), (3, .5), (2, .5), (1, 1), (0, 4)], beat, .36, 7)
-    P.save(out, 3.4, .085, '96k')
+    P.save(out, 3.4, .085, '48k')
 
 
 standing(os.path.join(sys.argv[1], 'music.mp3'))

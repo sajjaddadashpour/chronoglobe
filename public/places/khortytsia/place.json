@@ -1,0 +1,2903 @@
+{
+ "_doc": "DRAFT, not reviewed. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs khortytsia after a change.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "khortytsia",
+ "name": "Church of the Intercession, Khortytsia",
+ "site": "Khortytsia",
+ "summary": "A wooden Cossack church on an island in the Dnipro, in Zaporizhzhia, Ukraine. Built in 2006 to 2009 in memory of the Zaporozhian Sich. A Russian drone set it on fire on 18 December 2026, and it burned down.",
+ "reviewed": null,
+ "frame": {
+  "_doc": "Plan axes in metres: x to the east, y to the north, z up from the square. The zero point is the middle of the church.",
+  "origin": {
+   "lat": 47.8567,
+   "lng": 35.0744
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "debated",
+   "why": "The outlines come from the open map. The church was measured from photographs, and scaled to its length on the map.",
+   "sources": [
+    "ovm",
+    "photos-church"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "The oak on the island",
+   "from": null,
+   "to": 2005,
+   "year": 950,
+   "date": "about 950 CE",
+   "text": "An island in the river Dnipro, in the south of today’s Ukraine. Boats of the Rus have come through the rapids, and the travellers give thanks under a great oak. The church and the fort round it were only built between 2004 and 2009.",
+   "start": {
+    "at": [
+     -9,
+     -3
+    ],
+    "look": [
+     6,
+     14,
+     5
+    ]
+   },
+   "sources": [
+    "dai"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "The church of the Cossacks",
+   "from": 2006,
+   "to": 2025,
+   "year": 2015,
+   "date": "2009 to 2026",
+   "text": "Zaporizhzhia, in the south of Ukraine. This wooden church and the fort round it were built from 2004 to 2009, in memory of the Zaporozhian Cossacks. It is the day of Pokrova, the feast of the church. The church stood until 18 December 2026.",
+   "start": {
+    "at": [
+     -15,
+     -15.5
+    ],
+    "look": [
+     0,
+     0,
+     9.5
+    ],
+    "above": {
+     "from": [
+      -95,
+      -120,
+      78
+     ],
+     "look": [
+      0,
+      0,
+      8
+     ],
+     "secs": 13
+    }
+   },
+   "onward": {
+    "to": "after",
+    "say": "Go on to 18 December 2026"
+   },
+   "sources": [
+    "unian2006",
+    "mind"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "After the drone strike",
+   "from": 2026,
+   "to": null,
+   "year": 2026,
+   "date": "18 December 2026",
+   "text": "Zaporizhzhia, in the south of Ukraine, on the day the church burned down. A Russian drone hit the roof in the morning. Nobody was hurt. The two old stone crosses beside the church still stand.",
+   "start": {
+    "at": [
+     4.6,
+     19.6
+    ],
+    "look": [
+     2.2,
+     9,
+     1.2
+    ]
+   },
+   "sources": [
+    "police-photo",
+    "kyivindependent"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Stands, or stood until December 2026",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "church": "The church",
+  "fort": "The fort",
+  "land": "Island and city",
+  "life": "People and sound"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "The north end of the island",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Khortytsia is a granite island in the Dnipro, about 12 km long. The fort stands on the plateau at its northern end.",
+   "assumed": [
+    "Small shapes nearer than about 30 m, which the measured heights do not hold.",
+    "Where each stone and tuft of grass lies.",
+    "How the plateau looked before the bank and the ditch were made."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Heights of the island and the banks."
+    },
+    {
+     "id": "ovm",
+     "says": "Shores, paths and the ditch."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "river",
+   "building": "land",
+   "name": "The Dnipro",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The river that carried the Rus to Constantinople and gave the Cossacks their name: Zaporozhians, the people beyond the rapids.",
+   "assumed": [
+    "The water level in the oldest scene. The rapids upstream now lie under the lake of the dam."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "The shores of today."
+    },
+    {
+     "id": "dai",
+     "says": "The Rus stopped here after the last of the rapids."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "dam",
+   "building": "land",
+   "name": "The dam",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The Dnipro hydroelectric dam, opened in 1932. Its lake covers the rapids. Seen from here, simplified.",
+   "assumed": [
+    "Piers, gates and machine halls are simplified.",
+    "Its damage in the present war is not shown."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its line on the map."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "bridges",
+   "building": "land",
+   "name": "Bridges",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The bridges between the island and the city, simplified.",
+   "assumed": [
+    "Piers, arches and cables."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Their lines on the map."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "city",
+   "building": "land",
+   "name": "Zaporizhzhia",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The city on both banks. Each block stands in its real place, as a plain box.",
+   "assumed": [
+    "Roofs, windows and colours. Heights are estimated where the map has none."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Outlines of the houses."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "woods",
+   "building": "land",
+   "name": "Woods",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Oak, elm and thorn grow on the island.",
+   "assumed": [
+    "Where each tree stands, and its kind."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Which areas are wooded."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "oak",
+   "building": "land",
+   "name": "The great oak",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The emperor Constantine VII wrote in the 900s that a giant oak stood on this island, and that travellers made offerings there.",
+   "assumed": [
+    "Where on the island it stood.",
+    "Its size and shape. The old oak shown to visitors today, in the village of Upper Khortytsia, is another tree on the river bank."
+   ],
+   "sources": [
+    {
+     "id": "dai",
+     "says": "A gigantic oak stands on the island."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "offerings",
+   "building": "land",
+   "name": "Offerings",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Arrows set upright in a ring, bread and meat, as the emperor’s book tells it.",
+   "assumed": [
+    "How they were laid out, and how many."
+   ],
+   "sources": [
+    {
+     "id": "dai",
+     "says": "They peg in arrows round about, and others bread and meat."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "church",
+   "building": "church",
+   "name": "The church, outside",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The Church of the Intercession, in Ukrainian Pokrova. Built of pine in 2006 to 2009, with three towers in a row, after a Cossack church of 1773. It was 27 metres high with its cross.",
+   "assumed": [
+    "Measured by us from three photographs and the length on the map. The published length, 18.7 m, is shorter than the 20.5 m of the map; we follow the map.",
+    "The north side follows the south side.",
+    "The pattern of the crosses is simplified."
+   ],
+   "sources": [
+    {
+     "id": "photos-church",
+     "says": "Shape, boards, windows, roofs and colours."
+    },
+    {
+     "id": "inform",
+     "says": "Pine, 2006 to 2009, 18.7 by 10.8 m, 27 m high with its cross."
+    },
+    {
+     "id": "mind",
+     "says": "27 metres with the cross; three towers; pine."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "interior",
+   "building": "church",
+   "name": "The church, inside",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "One tall room of pine logs, open to the lantern at the top of the tower.",
+   "assumed": [
+    "The east end behind the screen.",
+    "The stair and part of the choir.",
+    "Benches, stands and small things."
+   ],
+   "sources": [
+    {
+     "id": "photos-church",
+     "says": "Walls, tower, arch, rail and choir."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "iconostasis",
+   "building": "church",
+   "name": "The screen of icons",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A carved screen of the 1700s. It came from a church in Zakarpattia, in the far west of Ukraine, and was set up here in December 2015. In September 2022 it was taken to safety, so it survived.",
+   "assumed": [
+    "Every painting is our own drawing in the folk manner of that time. We copied none of the real icons.",
+    "Which feast stands where in the small row."
+   ],
+   "sources": [
+    {
+     "id": "photos-church",
+     "says": "Order of the rows and the carving."
+    },
+    {
+     "id": "risu",
+     "says": "Brought to safety in September 2022."
+    },
+    {
+     "id": "mind",
+     "says": "Set up in December 2015."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "cloths",
+   "building": "church",
+   "name": "Banners, flags and embroidered cloth",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Church banners, two flags and rushnyky, the embroidered towels that hang over icons in Ukraine.",
+   "assumed": [
+    "The drawings and most of the places. The photographs show such things, not these."
+   ],
+   "sources": [
+    {
+     "id": "photos-church",
+     "says": "Banners, flags and towels hung in the church."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "bells",
+   "building": "church",
+   "name": "Three bells inside",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Three small bells hung on a beam inside.",
+   "assumed": [
+    "Their size."
+   ],
+   "sources": [
+    {
+     "id": "photos-church",
+     "says": "Bells on a beam at the left."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "candles",
+   "building": "church",
+   "name": "Candles",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Thin wax candles before the icons, lit for the living and the dead.",
+   "assumed": [
+    "How many burn."
+   ],
+   "sources": [
+    {
+     "id": "photos-church",
+     "says": "Brass candle stands."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "stone-crosses",
+   "building": "church",
+   "name": "Two stone crosses",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Two heavy crosses of shell limestone, north of the church. They look like Cossack grave crosses. They still stood on the afternoon of 18 December 2026.",
+   "assumed": [
+    "The place is measured from one photograph, to about a metre.",
+    "We found no record of where they came from."
+   ],
+   "sources": [
+    {
+     "id": "police-photo",
+     "says": "Both crosses stand before the smoking ruin."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "ruin",
+   "building": "church",
+   "name": "What the fire left",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "On 18 December 2026 a Russian drone hit the roof. The church burned to its stone foot.",
+   "assumed": [
+    "Where each beam and sheet of metal lies.",
+    "The bent cupola among the beams."
+   ],
+   "sources": [
+    {
+     "id": "police-photo",
+     "says": "Charred logs, twisted metal, smoke and water."
+    },
+    {
+     "id": "kyivindependent",
+     "says": "The strike, the fire and the collapse of the dome."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "embers",
+   "building": "church",
+   "name": "Embers and smoke",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The ruin smoked and glowed for hours.",
+   "assumed": [
+    "Which spots glow."
+   ],
+   "sources": [
+    {
+     "id": "police-photo",
+     "says": "Smoke and red embers."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "snow",
+   "building": "land",
+   "name": "Snow",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Snow lay on the fort that morning. Near the fire it melted.",
+   "assumed": [
+    "Where the edge of the melted ground ran."
+   ],
+   "sources": [
+    {
+     "id": "police-photo",
+     "says": "Snow on roofs and ground, bare earth by the ruin."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "palisade",
+   "building": "fort",
+   "name": "The palisade",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A wall of pointed logs on a low bank, with a ditch outside.",
+   "assumed": [
+    "Height and thickness of the logs."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its line."
+    },
+    {
+     "id": "photos-church",
+     "says": "How it looks."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "entrance",
+   "building": "fort",
+   "name": "The gate tower",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The main gate: a stone foot, a log room above it and an open gallery for a watchman.",
+   "assumed": [
+    "Height, and the shape of the roof."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "How it looks."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "bell-gate",
+   "building": "fort",
+   "name": "The gate with the bells",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The gate between the fort and the outer yard, with bells under its roof.",
+   "assumed": [
+    "Most of its look. The map gives only its place and size."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "dnipro-tower",
+   "building": "fort",
+   "name": "The river tower",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A watchtower on the north side. You can climb it here.",
+   "assumed": [
+    "Its height, the stair and the platform."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "kurin-long",
+   "building": "fort",
+   "name": "The long kurin",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A kurin was the common house of a company of Cossacks, and the word for the company itself.",
+   "assumed": [
+    "Doors, windows and the height."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "How it looks."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "barracks",
+   "building": "fort",
+   "name": "Inside the kurin",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "One long room with sleeping boards, tables, a stove and a corner for icons.",
+   "assumed": [
+    "All of it. The real house holds a museum display that we did not see."
+   ],
+   "sources": [
+    {
+     "id": "ukma-sich",
+     "says": "The company lived, ate and slept together in its kurin."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "kurin-east",
+   "building": "fort",
+   "name": "Kurin with thatch",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A second company house.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "kurin-north",
+   "building": "fort",
+   "name": "North kurin",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A third company house.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "kurin-west",
+   "building": "fort",
+   "name": "West kurin",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A long company house with a gallery.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "treasury",
+   "building": "fort",
+   "name": "The house by the church",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A log house with a gabled porch. It stands behind the ruin in the photographs of 18 December.",
+   "assumed": [
+    "Doors, windows and the height.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "How it looks."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "gunnery",
+   "building": "fort",
+   "name": "The house of the guns",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A log house under thick thatch, beside the cannons.",
+   "assumed": [
+    "Doors, windows and the height.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "How it looks."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "otaman",
+   "building": "fort",
+   "name": "House of the otaman",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The house of the kish otaman, the elected head of the Sich.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "chancellery",
+   "building": "fort",
+   "name": "The chancellery",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Here the scribe kept the letters and lists of the Sich.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "war-chest",
+   "building": "fort",
+   "name": "House of the war chest",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The common money was kept in such a house.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "mamai",
+   "building": "fort",
+   "name": "White house",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A small whitewashed house by the square.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "school",
+   "building": "fort",
+   "name": "The school",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The Sich had schools for boys, with reading, singing and prayer.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "crafts",
+   "building": "fort",
+   "name": "Craft house",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Workshops for visitors.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "powder",
+   "building": "fort",
+   "name": "The powder house",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A thick vault of stone, half in the ground.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "greek",
+   "building": "fort",
+   "name": "House of the Greek",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Merchants from abroad traded outside the inner fort.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "tavern",
+   "building": "fort",
+   "name": "The tavern",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Wine and mead were sold in the outer yard.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "pottery",
+   "building": "fort",
+   "name": "The potter’s house",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Clay pots were made and sold in the outer yard.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "smithy",
+   "building": "fort",
+   "name": "The smithy",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Iron work for horses, carts and guns.",
+   "assumed": [
+    "We found no photograph under a free licence. Walls, roof, doors and colour follow the other houses.",
+    "What is inside; it is closed here."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "The fort in general, not this house."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "stage",
+   "building": "fort",
+   "name": "The stage",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "An open wooden stage south of the church, for concerts.",
+   "assumed": [
+    "Its look."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "How it looks."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "guns",
+   "building": "fort",
+   "name": "The cannons",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Five iron guns on heavy timber.",
+   "assumed": [
+    "Their exact places. Modern casts or old barrels: we do not know."
+   ],
+   "sources": [
+    {
+     "id": "ovm",
+     "says": "Its place, size and direction."
+    },
+    {
+     "id": "photos-church",
+     "says": "How it looks."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "garden",
+   "building": "fort",
+   "name": "Flowers, benches and a well",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Hollyhocks by white walls, benches, wheels and a sweep well: a village yard of Ukraine.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "photos-church",
+     "says": "Benches and flower beds near the church."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Guests of the feast, Cossacks of the show, a priest and a soldier; later the firefighters.",
+   "assumed": [
+    "Faces, dress and poses. Nobody here is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "kyivindependent",
+     "says": "Services, military weddings, Cossack initiations and farewells took place here."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "voice-church",
+   "building": "life",
+   "name": "A sung prayer",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A quiet prayer in the church.",
+   "assumed": [
+    "Three computer voices sing it. No recording of the parish is used.",
+    "The words are an old prayer, \"Beneath thy mercy\", in Ukrainian. The melody is ours."
+   ],
+   "sources": [
+    {
+     "id": "kyivindependent",
+     "says": "The church was used for services."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "music",
+   "building": "life",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A slow tune in the manner of the bandura, the many-stringed lute of the Cossack singers.",
+   "assumed": [
+    "Our own piece, played by a computer."
+   ],
+   "sources": [
+    {
+     "id": "unesco",
+     "says": "Cossack songs are living heritage."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  }
+ ],
+ "guessed": [
+  "garden",
+  "people",
+  "barracks",
+  "offerings",
+  "oak"
+ ],
+ "not_shown": [
+  {
+   "name": "The hours of the fire",
+   "why": "We show the place before and after, and the photographs of that morning on cards. We do not play the fire as a spectacle.",
+   "sources": [
+    "police-photo"
+   ]
+  },
+  {
+   "name": "The ship museum",
+   "why": "It stood in another part of the island and was destroyed on 13 December 2026. We found no open plan of the ships.",
+   "sources": [
+    "euromaidan"
+   ]
+  },
+  {
+   "name": "The rooms of the closed houses",
+   "why": "Many hold museum displays that we have not seen.",
+   "sources": [
+    "ovm"
+   ]
+  }
+ ],
+ "finds": [
+  {
+   "id": "photo-fire",
+   "name": "Photo: the church on fire",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    19.5,
+    -17,
+    1.6
+   ],
+   "face": [
+    -0.4,
+    0.9
+   ],
+   "reach": 30,
+   "museum": {
+    "what": "Photograph",
+    "date": "18 December 2026, morning",
+    "holder": "National Police of Ukraine",
+    "credit": "National Police of Ukraine, through Wikimedia Commons",
+    "rights": "Photo: CC BY 4.0. Made smaller.",
+    "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Intercession_on_Khortytsia_after_Russian_attack,_2026-12-18_(01).jpg",
+    "image": "/places/khortytsia/photos/police-01.webp",
+    "alt": "The wooden church in flames behind a row of old cannons, with snow on the ground"
+   },
+   "text": [
+    "Taken by the police that morning, from beside these cannons. The tower still stands. Its cross is above the flames.",
+    "Look at the lower left of the picture: the small figures are firefighters."
+   ],
+   "sources": [
+    {
+     "id": "police-photo",
+     "says": "The photograph itself."
+    }
+   ]
+  },
+  {
+   "id": "photo-ruin",
+   "name": "Photo: what was left",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    3.6,
+    17.6,
+    1.4
+   ],
+   "face": [
+    -0.4,
+    0.9
+   ],
+   "reach": 30,
+   "museum": {
+    "what": "Photograph",
+    "date": "18 December 2026",
+    "holder": "National Police of Ukraine",
+    "credit": "National Police of Ukraine, through Wikimedia Commons",
+    "rights": "Photo: CC BY 4.0. Made smaller.",
+    "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Intercession_on_Khortytsia_after_Russian_attack,_2026-12-18_(02).jpg",
+    "image": "/places/khortytsia/photos/police-02.webp",
+    "alt": "Two stone crosses in front of smoking black beams, mirrored in a pool of water"
+   },
+   "text": [
+    "Taken by the police on the same day, from about where you stand. Our ruin is built after this picture."
+   ],
+   "sources": [
+    {
+     "id": "police-photo",
+     "says": "The photograph itself."
+    }
+   ]
+  },
+  {
+   "id": "words",
+   "name": "The words of the bishop",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    6.2,
+    15.4,
+    1.4
+   ],
+   "face": [
+    0.3,
+    0.95
+   ],
+   "reach": 12,
+   "kind": "text",
+   "label": "unchecked",
+   "text": [
+    "Bishop Fotiy of Zaporizhzhia wrote this on the day of the fire. The translation is ours."
+   ],
+   "lines": [
+    [
+     "Вогонь може знищити дерево,",
+     "Fire can destroy wood,",
+     "uk"
+    ],
+    [
+     "але він безсилий перед нашою молитвою,",
+     "but it is powerless before our prayer,",
+     "uk"
+    ],
+    [
+     "єдністю і пам’яттю.",
+     "our unity and our memory.",
+     "uk"
+    ]
+   ],
+   "sources": [
+    {
+     "id": "risu",
+     "says": "His words, December 2026."
+    }
+   ]
+  },
+  {
+   "id": "ritual",
+   "name": "The emperor on the oak",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    1.6,
+    14.4,
+    1.3
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 10,
+   "kind": "text",
+   "label": "confirmed",
+   "text": [
+    "From the book of the emperor Constantine VII, written about 950 in Greek. English by R. J. H. Jenkins."
+   ],
+   "lines": [
+    [
+     "“because a gigantic oak-tree stands there; and they sacrifice live cocks.",
+     "On the island called St. Gregory, below the rapids. It is taken to be Khortytsia.",
+     "en"
+    ],
+    [
+     "Arrows, too, they peg in round about, and others bread and meat”",
+     "The passage goes on: and something of whatever each may have.",
+     "en"
+    ]
+   ],
+   "sources": [
+    {
+     "id": "dai",
+     "says": "Chapter 9."
+    }
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "Church of the Intercession",
+   "elements": [
+    "church"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -10.56,
+     -2.01
+    ],
+    [
+     -8.87,
+     -3.58
+    ],
+    [
+     -5.19,
+     -3.68
+    ],
+    [
+     -5.19,
+     -4.6
+    ],
+    [
+     -2.75,
+     -6.67
+    ],
+    [
+     2.75,
+     -6.67
+    ],
+    [
+     5.19,
+     -4.6
+    ],
+    [
+     5.19,
+     -3.68
+    ],
+    [
+     8.87,
+     -3.58
+    ],
+    [
+     10.56,
+     -2.01
+    ],
+    [
+     10.56,
+     2.01
+    ],
+    [
+     8.87,
+     3.58
+    ],
+    [
+     5.19,
+     3.68
+    ],
+    [
+     5.19,
+     4.6
+    ],
+    [
+     2.75,
+     6.67
+    ],
+    [
+     -2.75,
+     6.67
+    ],
+    [
+     -5.19,
+     4.6
+    ],
+    [
+     -5.19,
+     3.68
+    ],
+    [
+     -8.87,
+     3.58
+    ],
+    [
+     -10.56,
+     2.01
+    ]
+   ]
+  },
+  {
+   "name": "The gate tower",
+   "elements": [
+    "entrance"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     45.15,
+     -63.11
+    ],
+    [
+     50.83,
+     -57.62
+    ],
+    [
+     46.45,
+     -53.09
+    ],
+    [
+     40.77,
+     -58.58
+    ]
+   ]
+  },
+  {
+   "name": "The river tower",
+   "elements": [
+    "dnipro-tower"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     20.99,
+     30.48
+    ],
+    [
+     17.74,
+     36.34
+    ],
+    [
+     13.01,
+     33.72
+    ],
+    [
+     16.26,
+     27.86
+    ]
+   ]
+  },
+  {
+   "name": "Kurin with thatch",
+   "elements": [
+    "kurin-east"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     22.08,
+     9.9
+    ],
+    [
+     16.26,
+     19.59
+    ],
+    [
+     11.12,
+     16.5
+    ],
+    [
+     16.94,
+     6.81
+    ]
+   ]
+  },
+  {
+   "name": "The house by the church",
+   "elements": [
+    "treasury"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     27.95,
+     -6.13
+    ],
+    [
+     28.24,
+     2.26
+    ],
+    [
+     20.45,
+     2.53
+    ],
+    [
+     20.16,
+     -5.86
+    ]
+   ]
+  },
+  {
+   "name": "The long kurin",
+   "elements": [
+    "kurin-long"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     39.33,
+     -36.34
+    ],
+    [
+     26.22,
+     -18.3
+    ],
+    [
+     19.67,
+     -23.06
+    ],
+    [
+     32.78,
+     -41.1
+    ]
+   ]
+  },
+  {
+   "name": "The house of the guns",
+   "elements": [
+    "gunnery"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     40.2,
+     -21
+    ],
+    [
+     31.88,
+     -12.08
+    ],
+    [
+     26.4,
+     -17.2
+    ],
+    [
+     34.72,
+     -26.12
+    ]
+   ]
+  },
+  {
+   "name": "The powder house",
+   "elements": [
+    "powder"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     43.72,
+     -44.79
+    ],
+    [
+     39.57,
+     -39.66
+    ],
+    [
+     35.68,
+     -42.81
+    ],
+    [
+     39.83,
+     -47.94
+    ]
+   ]
+  },
+  {
+   "name": "The school",
+   "elements": [
+    "school"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -0.5,
+     -43
+    ],
+    [
+     -1.83,
+     -27.86
+    ],
+    [
+     -10.3,
+     -28.6
+    ],
+    [
+     -8.97,
+     -43.74
+    ]
+   ]
+  },
+  {
+   "name": "Craft house",
+   "elements": [
+    "crafts"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     17.03,
+     -38.08
+    ],
+    [
+     12.09,
+     -25.2
+    ],
+    [
+     3.97,
+     -28.32
+    ],
+    [
+     8.91,
+     -41.2
+    ]
+   ]
+  },
+  {
+   "name": "The stage",
+   "elements": [
+    "stage"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     9.2,
+     -9.87
+    ],
+    [
+     -4.1,
+     -9.63
+    ],
+    [
+     -4.2,
+     -15.73
+    ],
+    [
+     9.1,
+     -15.97
+    ]
+   ]
+  },
+  {
+   "name": "North kurin",
+   "elements": [
+    "kurin-north"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     2.49,
+     21.34
+    ],
+    [
+     3.57,
+     33.69
+    ],
+    [
+     -5.29,
+     34.46
+    ],
+    [
+     -6.37,
+     22.11
+    ]
+   ]
+  },
+  {
+   "name": "The gate with the bells",
+   "elements": [
+    "bell-gate"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -46.4,
+     40.65
+    ],
+    [
+     -38.83,
+     46.56
+    ],
+    [
+     -43.2,
+     52.15
+    ],
+    [
+     -50.77,
+     46.24
+    ]
+   ]
+  },
+  {
+   "name": "House of the Greek",
+   "elements": [
+    "greek"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -39.92,
+     62.12
+    ],
+    [
+     -47.47,
+     71.45
+    ],
+    [
+     -55.08,
+     65.28
+    ],
+    [
+     -47.53,
+     55.95
+    ]
+   ]
+  },
+  {
+   "name": "The tavern",
+   "elements": [
+    "tavern"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -55.82,
+     49.5
+    ],
+    [
+     -65.66,
+     60.82
+    ],
+    [
+     -71.78,
+     55.5
+    ],
+    [
+     -61.94,
+     44.18
+    ]
+   ]
+  },
+  {
+   "name": "The potter’s house",
+   "elements": [
+    "pottery"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -65.92,
+     67.27
+    ],
+    [
+     -56.83,
+     72.52
+    ],
+    [
+     -60.88,
+     79.53
+    ],
+    [
+     -69.97,
+     74.28
+    ]
+   ]
+  },
+  {
+   "name": "The smithy",
+   "elements": [
+    "smithy"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -80.03,
+     59.36
+    ],
+    [
+     -69.88,
+     64.76
+    ],
+    [
+     -73.97,
+     72.44
+    ],
+    [
+     -84.12,
+     67.04
+    ]
+   ]
+  },
+  {
+   "name": "The chancellery",
+   "elements": [
+    "chancellery"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -33.22,
+     13.54
+    ],
+    [
+     -38.76,
+     27.26
+    ],
+    [
+     -46.18,
+     24.26
+    ],
+    [
+     -40.64,
+     10.54
+    ]
+   ]
+  },
+  {
+   "name": "House of the otaman",
+   "elements": [
+    "otaman"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -30.66,
+     -5.88
+    ],
+    [
+     -31.45,
+     9.1
+    ],
+    [
+     -39.34,
+     8.68
+    ],
+    [
+     -38.55,
+     -6.3
+    ]
+   ]
+  },
+  {
+   "name": "West kurin",
+   "elements": [
+    "kurin-west"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -11.28,
+     28.7
+    ],
+    [
+     -25.07,
+     45.72
+    ],
+    [
+     -31.52,
+     40.5
+    ],
+    [
+     -17.73,
+     23.48
+    ]
+   ]
+  },
+  {
+   "name": "White house",
+   "elements": [
+    "mamai"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -15.05,
+     -26.01
+    ],
+    [
+     -22.49,
+     -18.03
+    ],
+    [
+     -26.95,
+     -22.19
+    ],
+    [
+     -19.51,
+     -30.17
+    ]
+   ]
+  },
+  {
+   "name": "House of the war chest",
+   "elements": [
+    "war-chest"
+   ],
+   "found": true,
+   "phases": [
+    "complete"
+   ],
+   "outline": [
+    [
+     -33.73,
+     -18.93
+    ],
+    [
+     -27.26,
+     -14.06
+    ],
+    [
+     -31.47,
+     -8.47
+    ],
+    [
+     -37.94,
+     -13.34
+    ]
+   ]
+  }
+ ],
+ "voices": [
+  {
+   "file": "voice-church.mp3",
+   "element": "voice-church",
+   "at": [
+    2.6,
+    0
+   ],
+   "inside": [
+    -9.4,
+    9.4,
+    -5.4,
+    5.4
+   ],
+   "reach": 16,
+   "volume": 0.34,
+   "pause": 20,
+   "phases": [
+    "complete"
+   ],
+   "text": "A quiet sung prayer. Computer voices and our own melody."
+  }
+ ],
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "complete"
+   ]
+  },
+  {
+   "file": "music-after.mp3",
+   "element": "music",
+   "volume": 0.2,
+   "phases": [
+    "after"
+   ]
+  }
+ ],
+ "path": {
+  "before": [
+   {
+    "title": "An island on the great river",
+    "at": [
+     -9,
+     -3
+    ],
+    "look": [
+     6,
+     14,
+     5
+    ],
+    "via": [],
+    "elements": [
+     "oak",
+     "land",
+     "river"
+    ],
+    "text": "This is Khortytsia, an island in the river Dnipro, in the south of what is now Ukraine. The year is about 950. There is no church here yet, and no fort. Boats of the Rus, traders and warriors from Kyiv, have just come through a dangerous stretch of river: a long row of rapids, where some of them had to carry their boats over land. This island was the first safe place after it. Here they stepped ashore, and they gave thanks.",
+    "know": "The story is in a book that a Byzantine emperor, Constantine the Seventh, had written for his son. The land is that of today, without its buildings."
+   },
+   {
+    "title": "The oak and the arrows",
+    "at": [
+     1.2,
+     10.6
+    ],
+    "look": [
+     6,
+     14,
+     2.2
+    ],
+    "via": [],
+    "elements": [
+     "oak",
+     "offerings"
+    ],
+    "text": "The emperor writes that a gigantic oak stood on this island. Round it the travellers set arrows upright in the ground. They laid down bread and meat, and whatever each of them had. They brought live birds, and threw lots to decide: should the birds be killed, eaten, or left alive? So long before any church stood here, people crossed this river in fear, and stopped on this island to say thank you. Hold on to that thought. It will come back.",
+    "know": "Where the oak stood is not known. We placed it where the church would stand a thousand years later. That is our choice."
+   }
+  ],
+  "complete": [
+   {
+    "title": "Where are we?",
+    "at": [
+     -15,
+     -15.5
+    ],
+    "look": [
+     0,
+     0,
+     9.5
+    ],
+    "via": [],
+    "elements": [
+     "church",
+     "land"
+    ],
+    "text": "You are on Khortytsia, an island in the river Dnipro, in the city of Zaporizhzhia, in the south of Ukraine. Before you stands the Church of the Intercession. In Ukrainian: Pokrova. It is built of pine, with three towers in a row, twenty-seven metres high. It is young, finished in 2009. But it carries a very old memory. On the eighteenth of December 2026, a Russian drone set it on fire, and it burned down. We built this place so that you can still walk in, and so that nobody forgets what stood here.",
+    "know": "The day we show is the feast of Pokrova, in one of the years before the full war. The shape is measured from photographs."
+   },
+   {
+    "title": "Who were the Cossacks?",
+    "at": [
+     -19,
+     -3
+    ],
+    "look": [
+     4,
+     4,
+     5
+    ],
+    "via": [],
+    "elements": [
+     "church",
+     "kurin-long",
+     "palisade"
+    ],
+    "text": "In the fifteen and sixteen hundreds, people came to these grasslands to be free. Some were runaway serfs, some hunters, some soldiers. The land belonged to no one's army, and raiders crossed it. So they armed themselves, and lived together below the rapids of the river. In Ukrainian, beyond the rapids is za porohamy. That gave them their name: the Zaporozhian Cossacks. Their fortified camp was called the Sich. For many Ukrainians, this is where the story of their freedom begins.",
+    "know": "The Sich moved several times. It never stood on this exact spot; this fort is a modern picture of it. An earlier castle of the 1550s stood on a small island close by, though its exact site is debated."
+   },
+   {
+    "title": "How a leader was chosen",
+    "at": [
+     -14.5,
+     4.5
+    ],
+    "look": [
+     -35,
+     1.4,
+     2
+    ],
+    "via": [],
+    "elements": [
+     "otaman",
+     "kurin-west",
+     "chancellery"
+    ],
+    "text": "Imagine this square full of men. Twice or three times a year they met in the open, beside the church, and chose their chief: the kish otaman. A man who was chosen had to refuse. They asked again, and he had to refuse again. Only the third time could he say yes. Then the oldest Cossacks put earth, or mud, on his head, so that he would not forget where he came from. And if he led them badly, the same square could send him home.",
+    "know": "Councils on New Year's Day and at Pokrova are described by writers of the 1700s. The refusals and the earth are told in the same tradition."
+   },
+   {
+    "title": "One house, one company",
+    "at": [
+     27.5,
+     -30.9
+    ],
+    "look": [
+     22.5,
+     -24.5,
+     1.3
+    ],
+    "via": [
+     [
+      -13.3,
+      1.5
+     ],
+     [
+      -0.7,
+      -8.7
+     ],
+     [
+      7.7,
+      -8.4
+     ],
+     [
+      23.6,
+      -22.5
+     ],
+     [
+      25.4,
+      -26.4
+     ],
+     [
+      27.2,
+      -29.34
+     ]
+    ],
+    "elements": [
+     "kurin-long",
+     "barracks"
+    ],
+    "text": "This long house is a kurin. The word means the house, and also the company of men who lived in it. The last Sich had thirty-eight of them, set round the square. Everybody slept on the same boards and ate at the same tables. Noblemen and runaways had the same place. In the corner hung the icons, with an embroidered towel over them, just as in a village home. Many of these men had left a mother or a wife behind. The kurin was their family now.",
+    "know": "Thirty-eight kurins are recorded for the Sich of 1734 to 1775. The furniture here is our picture."
+   },
+   {
+    "title": "The last day of the Sich",
+    "at": [
+     22,
+     -15.2
+    ],
+    "look": [
+     26,
+     -13,
+     1
+    ],
+    "via": [
+     [
+      29.5,
+      -28.1
+     ],
+     [
+      28,
+      -25.1
+     ],
+     [
+      22.3,
+      -20.9
+     ],
+     [
+      21.4,
+      -16.4
+     ]
+    ],
+    "elements": [
+     "guns",
+     "gunnery"
+    ],
+    "text": "These guns stand for a morning in June 1775. The Cossacks had fought beside Russia against the Ottoman Empire, and won. On the way home, the Russian army surrounded their fort, at night, on the order of empress Catherine the Second. Some Cossacks wanted to fight. Their priest, Volodymyr Sokalsky, held up a cross and begged them not to spill Christian blood. They gave up without a battle. The Sich was torn down. Many fled to the mouth of the Danube, and built a new one there.",
+    "know": "The Sich that fell stood about ninety kilometres down the river. The speech of the priest is a tradition written down later."
+   },
+   {
+    "title": "The man who paid for a church",
+    "at": [
+     -9.8,
+     -11.2
+    ],
+    "look": [
+     0,
+     -4,
+     12
+    ],
+    "via": [
+     [
+      -0.74,
+      -16.6
+     ]
+    ],
+    "elements": [
+     "church"
+    ],
+    "text": "The last otaman was called Petro Kalnyshevsky. Two years before the end, he paid for a wooden church in his home village, Pustoviitivka. This church is modelled on that one. In 1775 Catherine had him arrested, and sent to a monastery in the far north, on an island in the White Sea. He was held there for twenty-five years, for a long time in a single cell. When he was pardoned at last, he was too old to go home. He died there in 1803. Today Ukraine honours him as a saint.",
+    "know": "It is often said that he lived to be 112. Researchers doubt it. The village church dates from 1773."
+   },
+   {
+    "title": "A church for soldiers",
+    "at": [
+     0.6,
+     -9.4
+    ],
+    "look": [
+     0,
+     -3,
+     3.5
+    ],
+    "via": [
+     [
+      -2.1,
+      -9.1
+     ]
+    ],
+    "elements": [
+     "church",
+     "stage"
+    ],
+    "text": "Come closer. Look at the wood: brown under the roofs, grey where the rain reached it. This was a museum piece, but also a real church. Soldiers' families came here. Couples in uniform were married here. Young people were sworn in as Cossacks. And since 2014, and much more since 2022, people came to say goodbye to those who had been killed in the war. The priest who served here, Viktor Tkach, is a military chaplain.",
+    "know": "The church belonged to the Orthodox Church of Ukraine. Services, weddings, initiations and farewells are named in the reports of December 2026."
+   },
+   {
+    "title": "Under her veil",
+    "at": [
+     -0.6,
+     1.3
+    ],
+    "look": [
+     0,
+     5.1,
+     2.7
+    ],
+    "via": [],
+    "elements": [
+     "interior",
+     "iconostasis",
+     "cloths"
+    ],
+    "text": "This is what the name means. Pokrova is a veil, and protection. The story comes from Constantinople, more than a thousand years ago. The city was in danger. People prayed all night in a church. And one man saw the Mother of God spread her veil over them all. The Cossacks loved this feast above others. In their icons, they painted themselves under the veil: moustaches, long lock of hair and all. Every Sich had its church of Pokrova.",
+    "know": "This icon is our own drawing, after a type that Cossack painters made in the 1700s. Since 2023 the Orthodox Church of Ukraine keeps the feast on the first of October. Before, it was the fourteenth."
+   },
+   {
+    "title": "The icons that got away",
+    "at": [
+     -0.9,
+     -0.5
+    ],
+    "look": [
+     4.4,
+     0,
+     3.6
+    ],
+    "via": [],
+    "elements": [
+     "iconostasis",
+     "bells",
+     "candles"
+    ],
+    "text": "The wall of icons before you is the oldest thing in the room. It was carved in the seventeen hundreds, for a village church in the mountains, at the other end of Ukraine. It came here in 2015, in about fifty pieces. In September 2022, seven months after Russia's full invasion, the people of the museum took it apart, and drove it to safety. The church kept its doors open, with bare walls here. That is why the icons still exist. Somebody looked ahead, and packed.",
+    "know": "We show it in place. The paintings are our own drawings, not copies of the real icons."
+   },
+   {
+    "title": "Flooded with light",
+    "at": [
+     -1.6,
+     -0.2
+    ],
+    "look": [
+     -0.2,
+     0.1,
+     16
+    ],
+    "via": [],
+    "elements": [
+     "interior"
+    ],
+    "text": "Now look up. From outside, the tower looks heavy. From inside, it is a well of light. In 1929 the scholar Stefan Taranushenko measured the old village church that this one was modelled on. He wrote: the inside is flooded with light. In that same year, its wrecking began. The Soviet state had no use for it. But his drawings and photographs were left. From them, people built the church again, in the village, in 2006. So a church can come back, if someone has written down what it was.",
+    "know": "The village church stood in Pustoviitivka, in the Sumy region. It was consecrated again in October 2006."
+   },
+   {
+    "title": "Two old crosses",
+    "at": [
+     2.6,
+     16.6
+    ],
+    "look": [
+     3,
+     12,
+     1.1
+    ],
+    "via": [
+     [
+      0.2,
+      -6.2
+     ],
+     [
+      1.04,
+      -6.8
+     ],
+     [
+      11,
+      -1.1
+     ]
+    ],
+    "elements": [
+     "stone-crosses",
+     "church"
+    ],
+    "text": "Two crosses of shell limestone. Cossacks set such stones on graves: heavy, plain, with short arms. Look at how rough they are. The stone was the floor of a sea once, and it is full of little shells. We don't know whose crosses these are, or where they came from. Remember their place, north of the church, side by side. You will see them once more.",
+    "know": "We found no record of where they came from. Their shape matches known Cossack grave crosses."
+   },
+   {
+    "title": "What the river remembers",
+    "at": [
+     14.9,
+     32.6
+    ],
+    "look": [
+     900,
+     1200,
+     10
+    ],
+    "via": [
+     [
+      15.8,
+      27.8
+     ],
+     [
+      13.1,
+      32.6
+     ],
+     [
+      13.4,
+      32.9
+     ],
+     [
+      14.6,
+      32.9
+     ]
+    ],
+    "elements": [
+     "dnipro-tower",
+     "dam",
+     "river"
+    ],
+    "text": "From this tower you can see the dam. It was opened in 1932, and its lake drowned the rapids that had given the Cossacks their name. Further down the river, a second lake was made in the nineteen fifties. It covered the ground of five of their forts. In June 2023 that lower dam was destroyed, under Russian occupation. The lake ran out. And the old land of the Sich lay in the sun again, for the first time in almost seventy years.",
+    "know": "The lower dam is the Kakhovka dam. The height of this tower and its stair are our guess."
+   },
+   {
+    "title": "The last days",
+    "at": [
+     -9.6,
+     14.2
+    ],
+    "look": [
+     0,
+     0,
+     9
+    ],
+    "via": [
+     [
+      13.5,
+      33.1
+     ],
+     [
+      13.2,
+      32.5
+     ],
+     [
+      15.6,
+      27.1
+     ]
+    ],
+    "elements": [
+     "church",
+     "people"
+    ],
+    "text": "In the winter of 2026 the war was close: the front was only some tens of kilometres away. On the thirteenth of December, drones destroyed the ship museum on this island. Three Cossack ships of the seventeen thirties burned. They had been raised from the river bed after more than two hundred and fifty years. Five days later, early on a Friday morning, a drone hit the roof of this church. If you are ready, go on to that day.",
+    "know": "The ships and the museum: reports of 13 December 2026. The next part shows the ruin, without people who were hurt: nobody was."
+   }
+  ],
+  "after": [
+   {
+    "title": "18 December 2026",
+    "at": [
+     4.6,
+     19.6
+    ],
+    "look": [
+     2.2,
+     9,
+     1.2
+    ],
+    "via": [],
+    "elements": [
+     "ruin",
+     "stone-crosses",
+     "embers"
+    ],
+    "text": "This is the same place, on the afternoon of the eighteenth of December, 2026. The church is gone. In the morning a Russian drone hit its roof. The wood was dry, and three towers draw like three chimneys. The dome fell in. Thirty-one firefighters came, with eight engines. They had to stop for air raid alarms. By noon the fire was out, and nothing stood but the stone foot. No one was hurt. The two old crosses are still here, side by side, in the water of the fire hoses.",
+    "know": "After the photographs of the police from that day. Where each beam lies is our guess."
+   },
+   {
+    "title": "Why it burned",
+    "at": [
+     -12.4,
+     11.2
+    ],
+    "look": [
+     -2,
+     0,
+     1
+    ],
+    "via": [],
+    "elements": [
+     "ruin",
+     "embers",
+     "people"
+    ],
+    "text": "Let us write the reason down plainly. At first there was talk of a fault in the wiring. Then the police searched the ruin. They found a piece of a Russian drone, and wrote: its hit on the roof of the old church became the cause of the fire. The head of the region, Mykhailo Semikin, said: the Russians, who talk so much about faith, are destroying our holy places. We found no answer from Russia about this church. It was a museum and a place of prayer.",
+    "know": "Cause: National Police of Ukraine, 18 December 2026. The kind of drone was not named by the police. Whether the church itself was the target has not been said."
+   },
+   {
+    "title": "Not the only one",
+    "at": [
+     -15.6,
+     -5.6
+    ],
+    "look": [
+     0,
+     0,
+     1.5
+    ],
+    "via": [
+     [
+      -15.6,
+      -1.34
+     ]
+    ],
+    "elements": [
+     "ruin",
+     "snow"
+    ],
+    "text": "Five days before, the ships were lost, on this same island. Maksym Ostapenko, who once led the reserve, said that nothing like them existed anywhere else in the world, and never would again. By the end of November 2026, Ukraine's ministry of culture had counted more than two thousand two hundred damaged or destroyed monuments, and more than two thousand seven hundred damaged theatres, libraries, museums and other houses of culture. This church is one line in that list. We wanted you to know one line well.",
+    "know": "2,234 heritage sites and 2,720 cultural institutions, as counted by the ministry in late November 2026."
+   },
+   {
+    "title": "What was saved",
+    "at": [
+     10.6,
+     -9.8
+    ],
+    "look": [
+     1,
+     0,
+     1.2
+    ],
+    "via": [],
+    "elements": [
+     "ruin",
+     "stone-crosses",
+     "guns"
+    ],
+    "text": "Now what is left. The icons are safe, because they were taken away in 2022. The museum says that no object of its collection was lost here. The stone foot is left, and the crosses, and the other houses of the fort. The plans and hundreds of photographs are left. And the feast is left. The Sich was destroyed more than once, and each time, the Cossacks built the church of Pokrova again.",
+    "know": "The reserve reported that no museum objects were lost. One nearby building caught fire as well; we could not find out which."
+   },
+   {
+    "title": "What they say now",
+    "at": [
+     7.4,
+     18.4
+    ],
+    "look": [
+     2.4,
+     8,
+     1.6
+    ],
+    "via": [
+     [
+      11.6,
+      1.9
+     ],
+     [
+      8,
+      17.2
+     ]
+    ],
+    "elements": [
+     "stone-crosses",
+     "ruin",
+     "people"
+    ],
+    "text": "We end with the words of people who prayed here. The bishop of Zaporizhzhia, Fotiy, wrote: fire can destroy wood, but it is powerless before our prayer, our unity, and our memory. He said that the church will be rebuilt, after the victory. Its priest said the same. A thousand years ago, travellers stopped on this island, after the danger, to give thanks. One day people will do so again. Until then, you have been here. You have seen it. Tell somebody.",
+    "know": "Words of Bishop Fotiy Davydenko, Orthodox Church of Ukraine, December 2026. Our translation from Ukrainian."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "police-photo",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "National Police of Ukraine, two photographs of the church on 18 December 2026, Wikimedia Commons, CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Intercession_on_Khortytsia_after_Russian_attack,_2026-12-18_(02).jpg",
+   "note": "The burning church and the ruin. Shown on the cards, with credit."
+  },
+  {
+   "id": "photos-church",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Photographs of the church and the fort by visitors, Wikimedia Commons, CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/Category:Church_of_the_Intercession_(Khortytsia)",
+   "note": "We measured and looked; we copied no picture."
+  },
+  {
+   "id": "kyivindependent",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "The Kyiv Independent, \"Church on historic Khortytsia Island catches fire\", 18 December 2026",
+   "url": "https://kyivindependent.com/church-on-historic-khortytsia-island-catches-fire-just-days-after-russia-destroys-cossack-era-ships/"
+  },
+  {
+   "id": "mind",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Mind.ua, \"Why the Church of the Intercession mattered\", December 2026 (Ukrainian)",
+   "url": "https://mind.ua/news/20313681-rosijskij-dron-znishchiv-kozacku-cerkvu-na-hortici-chim-buv-vazhlivij-hram-pokrovi"
+  },
+  {
+   "id": "risu",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Relihiina Pravda, the statement of Bishop Fotiy, 18 December 2026 (Ukrainian)",
+   "url": "https://religionpravda.com.ua/?p=102324",
+   "note": "The statement was written before the police named the drone; it still speaks of a short circuit."
+  },
+  {
+   "id": "svoboda",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Radio Svoboda, \"A painful loss for all of Zaporizhzhia\", 18 December 2026 (Ukrainian)",
+   "url": "https://radiosvoboda.org/a/news-vtrata-dlja-zaporizhzhia-ova-pro-znyshchennja-hramu-pokrovy/33923504.html"
+  },
+  {
+   "id": "unn",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "UNN, on the statement of foreign minister Andrii Sybiha, December 2026",
+   "url": "https://unn.ua/en/news/destruction-of-the-religious-and-historical-heritage-on-khortytsia-island-official-kyiv-calls-on-the-world-to-take-decisive-action"
+  },
+  {
+   "id": "inform",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Inform.zp.ua, \"The church on Khortytsia: history, repair and the fate of its treasures\", 18 December 2026 (Ukrainian)",
+   "url": "https://www.inform.zp.ua/uk/2026/12/18/411815_czerkva-na-hortyczi-istoriya-rekonstrukcziya-dolya-svyatyn",
+   "note": "Size, years and use of the church."
+  },
+  {
+   "id": "ovm",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Overture Maps, release of 16 December 2026, with OpenStreetMap data (ODbL)",
+   "url": "https://overturemaps.org/",
+   "note": "Outlines of the buildings, shores, roads and houses."
+  },
+  {
+   "id": "copernicus",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Space Agency",
+   "url": "https://dataspace.copernicus.eu/",
+   "note": "One height every 30 m."
+  },
+  {
+   "id": "dai",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Constantine VII, De Administrando Imperio, chapter 9, translated by R. J. H. Jenkins, Dumbarton Oaks 1967",
+   "url": "https://faculty.washington.edu/dwaugh/rus/texts/constp.html"
+  },
+  {
+   "id": "ukma-sich",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, \"Nova Sich\" and \"Khortytsia\"",
+   "url": "https://en.wikipedia.org/wiki/Nova_Sich",
+   "note": "Used for the outline of events. We did not check its sources one by one."
+  },
+  {
+   "id": "korzh",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Radio Svoboda, \"How the Zaporozhian Cossacks kept the feast of Pokrova\", 2021 (Ukrainian), with the memories of Mykyta Korzh",
+   "url": "https://www.radiosvoboda.org/a/yak-zaporozki-kozaky-pokrovu-vidznachaly/31505421.html"
+  },
+  {
+   "id": "istpravda",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Istorychna Pravda, on Pokrova and the Cossacks, 2015 (Ukrainian)",
+   "url": "https://www.istpravda.com.ua/artefacts/2015/10/14/148628/"
+  },
+  {
+   "id": "localhistory",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Lokalna Istoriia, \"White nights of Petro Kalnyshevsky\" (Ukrainian)",
+   "url": "https://localhistory.org.ua/texts/statti/bili-nochi-petra-kalnishevskogo/"
+  },
+  {
+   "id": "vue",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Great Ukrainian Encyclopedia, \"Trinity Church in Pustoviitivka\" (Ukrainian)",
+   "url": "https://vue.gov.ua/%D0%A2%D1%80%D0%BE%D1%97%D1%86%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%B2_%D0%9F%D1%83%D1%81%D1%82%D0%BE%D0%B2%D1%96%D0%B9%D1%82%D1%96%D0%B2%D1%86%D1%96"
+  },
+  {
+   "id": "derev",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Derev.org.ua, a critical note on the fort (Ukrainian)",
+   "url": "https://derev.org.ua/inshi/khortytsia.htm"
+  },
+  {
+   "id": "euromaidan",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Euromaidan Press, on the Museum of Navigation, 13 December 2026",
+   "url": "https://euromaidanpress.com/2026/12/13/russian-strike-burns-the-khortytsia-hangar-of-centuries-old-boats-in-zaporizhzhia/"
+  },
+  {
+   "id": "unian-pokrova",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "UNIAN, on the date of Pokrova since 2023 (Ukrainian)",
+   "url": "https://www.unian.ua/lite/holidays/koli-pokrova-presvyatoji-bogorodici-data-za-novim-kalendarem-13132530.html"
+  },
+  {
+   "id": "unesco",
+   "tier": "official",
+   "opened": "yes",
+   "cite": "UNESCO, Cossack’s songs of Dnipropetrovsk Region, list of 2016",
+   "url": "https://ich.unesco.org/en/USL/cossacks-songs-of-dnipropetrovsk-region-01194"
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
+  "respell": {
+   "112": "a hundred and twelve",
+   "950": "nine fifty",
+   "1734": "seventeen thirty-four",
+   "1773": "seventeen seventy-three",
+   "1775": "seventeen seventy-five",
+   "1803": "eighteen oh three",
+   "1929": "nineteen twenty-nine",
+   "1932": "nineteen thirty-two",
+   "2006": "two thousand and six",
+   "2009": "two thousand and nine",
+   "2014": "twenty fourteen",
+   "2015": "twenty fifteen",
+   "2022": "twenty twenty-two",
+   "2023": "twenty twenty-three",
+   "2026": "twenty twenty-six",
+   "1550s": "fifteen fifties",
+   "1700s": "seventeen hundreds",
+   "2,234": "two thousand two hundred and thirty-four",
+   "2,720": "two thousand seven hundred and twenty",
+   "18 December": "the eighteenth of December",
+   "13 December": "the thirteenth of December",
+   "14 October": "the fourteenth of October"
+  }
+ }
+}

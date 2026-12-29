@@ -53,6 +53,12 @@ def dressed(name, who, B, P, cloth, img, trim, K, zb):
         band = np.maximum(step(.020, .016, np.abs(v[:, 2] - K * .80)), step(.014, .010, np.abs(v[:, 2] - K * .70)))
         edge = edge * 0.
         coat['over'] = (np.maximum(edge, band), np.where((band > .5)[:, None], np.array((222, 226, 120.)), col))
+    if who.get('skirt'):  # the shirt falls over the waistband in a soft fold, so that no gap shows
+        up_, c = v[:, 2] - zb, np.median(v[np.abs(v[:, 2] - zb) < .04][:, :2], 0)
+        far = np.abs(v[:, 1] - c[1]) < .19
+        r = (v[:, :2] - c) / (np.linalg.norm(v[:, :2] - c, axis=1, keepdims=True) + 1e-6)
+        fold = np.clip(1 - np.abs(up_ - .018) / .075, 0, 1) ** .7 * far
+        coat['v'] = v = v + np.c_[r * (fold * (.040 + .006 * np.sin(np.arctan2(r[:, 1], r[:, 0]) * 17)))[:, None], -.012 * fold]
     legs = by['legs']
     h = legs['v'][:, 2]
     n = P0.normals(legs['v'], legs['t'])

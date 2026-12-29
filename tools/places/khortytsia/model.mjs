@@ -29,4 +29,4 @@ export function build(S) {
 }
 // How finely light is stored for each part, in metres a point; 0 for the grid alone (fine.py).
 const NONE = new Set(['shingle', 'shingle2', 'shingle3', 'roof', 'roof2', 'roof3', 'sash', 'iron', 'gilt', 'thatch', 'snow', 'ground']);
-export const fine = phase => (el, mat, copies) => copies || NONE.has(mat) ? 0 : phase === 'complete' ? { interior: .11, iconostasis: .07, church: mat.startsWith('board') || mat === 'underroof' ? .20 : .12, barracks: .12, cloths: .08 }[el] || 0 : phase === 'after' ? { 'stone-crosses': .05 }[el] || 0 : 0;
+export const fine = phase => (el, mat, copies) => copies || NONE.has(mat) ? 0 : phase === 'complete' ? { interior: .07, iconostasis: .05, church: mat.startsWith('board') || mat === 'underroof' ? .14 : .10, barracks: .08, cloths: .06 }[el] || 0 : phase === 'after' ? { 'stone-crosses': .05 }[el] || 0 : 0;

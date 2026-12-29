@@ -1,0 +1,269 @@
+{
+ "_doc": "Written by tools/places/bake.py. Do not edit.",
+ "step": 1.0,
+ "scale": 1.6,
+ "folded": true,
+ "sun": [
+  -0.7955,
+  -0.533,
+  0.288
+ ],
+ "sun_colour": [
+  3.9,
+  2.95,
+  1.95
+ ],
+ "zenith": [
+  0.26,
+  0.4,
+  0.68
+ ],
+ "horizon": [
+  1.0,
+  0.96,
+  0.88
+ ],
+ "ground": [
+  0.2,
+  0.17,
+  0.11
+ ],
+ "view": {
+  "surfaces": true,
+  "nature": {
+   "green": [
+    0.105,
+    0.135,
+    0.036
+   ],
+   "straw": [
+    0.3,
+    0.225,
+    0.105
+   ]
+  },
+  "shadow": {
+   "at": [
+    0,
+    0
+   ],
+   "r": 90,
+   "follow": true
+  },
+  "air": 0.9,
+  "flame": 0.06,
+  "exposure": 0.82,
+  "adapt": 1.12,
+  "sight": true,
+  "steady": false,
+  "far": 30000,
+  "ground": {
+   "worn": [
+    0,
+    0,
+    100000,
+    -0.9,
+    0.9
+   ],
+   "fields": [
+    90000,
+    99000
+   ],
+   "wooded": true,
+   "bare": []
+  }
+ },
+ "phases": {
+  "before": {
+   "origin": [
+    -46.0,
+    -52.0,
+    -3.0
+   ],
+   "size": [
+    107,
+    103,
+    30
+   ],
+   "hour": {
+    "step": 1.0,
+    "sun": [
+     0.7,
+     -0.35,
+     0.62
+    ],
+    "sun_colour": [
+     3.6,
+     3.2,
+     2.6
+    ],
+    "zenith": [
+     0.16,
+     0.32,
+     0.68
+    ],
+    "horizon": [
+     0.74,
+     0.82,
+     0.88
+    ],
+    "ground": [
+     0.16,
+     0.19,
+     0.08
+    ],
+    "view": {
+     "surfaces": true,
+     "nature": {
+      "green": [
+       0.098,
+       0.142,
+       0.034
+      ],
+      "straw": [
+       0.3,
+       0.238,
+       0.112
+      ]
+     },
+     "shadow": {
+      "at": [
+       0,
+       0
+      ],
+      "r": 90,
+      "follow": true
+     },
+     "air": 0.9,
+     "flame": 0.06,
+     "exposure": 0.82,
+     "adapt": 1.12,
+     "sight": true,
+     "steady": false,
+     "far": 30000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       100000,
+       -0.9,
+       0.9
+      ],
+      "fields": [
+       90000,
+       99000
+      ],
+      "wooded": true,
+      "bare": []
+     }
+    }
+   }
+  },
+  "complete": {
+   "origin": [
+    -46.0,
+    -52.0,
+    -3.0
+   ],
+   "size": [
+    107,
+    103,
+    30
+   ]
+  },
+  "after": {
+   "origin": [
+    -46.0,
+    -52.0,
+    -3.0
+   ],
+   "size": [
+    107,
+    103,
+    30
+   ],
+   "hour": {
+    "step": 1.0,
+    "sun": [
+     -0.62,
+     -0.55,
+     0.56
+    ],
+    "sun_colour": [
+     0.16,
+     0.16,
+     0.17
+    ],
+    "zenith": [
+     0.62,
+     0.66,
+     0.72
+    ],
+    "horizon": [
+     0.8,
+     0.82,
+     0.85
+    ],
+    "ground": [
+     0.3,
+     0.29,
+     0.28
+    ],
+    "view": {
+     "surfaces": true,
+     "nature": {
+      "green": [
+       0.085,
+       0.095,
+       0.032
+      ],
+      "straw": [
+       0.23,
+       0.185,
+       0.105
+      ]
+     },
+     "shadow": {
+      "at": [
+       0,
+       0
+      ],
+      "r": 90,
+      "follow": true
+     },
+     "air": 0.9,
+     "flame": 0.6,
+     "exposure": 1.05,
+     "adapt": 1.12,
+     "sight": true,
+     "steady": false,
+     "far": 30000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       100000,
+       -0.9,
+       0.9
+      ],
+      "fields": [
+       90000,
+       99000
+      ],
+      "wooded": true,
+      "bare": []
+     }
+    }
+   }
+  }
+ },
+ "made_from": {
+  "before": "b0addb19ead71f2adecf8c3cd1c6d81eceed4157b64de5afd80bddb68d9b417d",
+  "complete": "68b8c30b3f9fd67037f490dc068627f003a3c77be6268b0773bdc35602ff9195",
+  "after": "877019f6a575b3df32010788391f844d931c0f3548b7e2247e3791eeaa3f153a"
+ },
+ "fine": {
+  "complete": "68b8c30b3f9fd67037f490dc068627f003a3c77be6268b0773bdc35602ff9195",
+  "after": "877019f6a575b3df32010788391f844d931c0f3548b7e2247e3791eeaa3f153a"
+ }
+}
