@@ -16,7 +16,6 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'places'))
 import cite  # noqa: E402
 import guide  # noqa: E402
-import narrate_fa  # noqa: E402
 import labels  # noqa: E402
 import places3d  # noqa: E402
 import speech  # noqa: E402
@@ -229,18 +228,6 @@ class Models(unittest.TestCase):
                 self.assertEqual(clips[k]['words'], guide.stamp(piece, p['guide']), f'{slug} {k}: run tools/places/narrate.py again')
                 self.assertEqual(' '.join(line for _, line in clips[k]['at']), guide.words(piece))
                 self.assertLess(os.path.getsize(os.path.join(here, f'{k}.mp3')), 260e3, k)  # fetched one at a time
-            for other in p['guide'].get('also', []):  # the guide in another language: sentence for sentence
-                self.assertIn('computer voice', other['credit'])
-                self.assertEqual(sorted(other['phases']), sorted(q['id'] for q in p['phases']))
-                there, told = os.path.join(PLACES, slug, other['lang']), load(slug, other['lang'] + '/guide.json')
-                script = narrate_fa.script(slug)
-                self.assertEqual(sorted(os.listdir(there)), sorted([f'{k}.mp3' for k in told] + ['guide.json']))
-                self.assertEqual(sorted(told), sorted(f'{ph}-{i}' for ph, stops in p['path'].items() for i in range(len(stops))))
-                for k, c in told.items():
-                    self.assertEqual(c['words'], narrate_fa.stamp(script[k]), f'{slug} {k}: run tools/places/narrate_fa.py again')
-                    self.assertEqual(len(c['at']), len(clips[k]['at']), f'{k}: one sentence for each English one')
-                    self.assertEqual(clips[k]['at'][c['know']][1], said[k][1][:len(clips[k]['at'][c['know']][1])], k)
-                    self.assertLess(os.path.getsize(os.path.join(there, f'{k}.mp3')), 260e3, k)
             finds = {f['id']: f['phases'] for f in p['finds']}
             for ph, stops in p['path'].items():
                 for i, s in enumerate(stops):
