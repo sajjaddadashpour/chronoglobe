@@ -337,8 +337,8 @@ STAFF = {'L': A.DOWN['L'], 'R': ((.03, -.13, -.25), (.24, -.22, 1.10))}
 STRAP = {'L': ((-.02, .10, -.26), (.19, .13, 1.12)), 'R': ((-.02, -.10, -.26), (.19, -.13, 1.12))}
 RAISE = {'L': ((-.02, .10, -.28), (.07, .285, .87)), 'R': ((.02, -.24, .05), (.02, -.16, 1.62))}
 SMOKE = {'L': A.DOWN['L'], 'R': ((.04, -.11, -.25), (.30, -.10, 1.10))}
-BASE = dict(A.BASE, dress='tunic', tan=(.74, .60, .50), locks=UP, hair=(28, 25, 25))
-OUTDOOR = (.62, .49, .39)
+BASE = dict(A.BASE, dress='tunic', tan=(.84, .71, .61), locks=UP, hair=(28, 25, 25))
+OUTDOOR = (.78, .65, .55)
 PEOPLE = {
     'mason': dict(BASE, sex='male', age=.42, build=(.6, .0), skin=MM, tall=1.62, dress='skirt', kneel=True, under=True, cloth=HEMP, trim=HEMP, long=.50, tunic=CREAM, band=WHITE, arms=STRIKE, palm=FIST, grip={'L': .9, 'R': .92}, carry='hammer', nod=.18, seed=12, tan=OUTDOOR,
         face=face(nose__width3_incr=.4, head__square=.5, cheek__bones_incr=.4)),
@@ -352,15 +352,15 @@ PEOPLE = {
         face=face(head__oval=.3, cheek__volume_incr=.3)),
     'scholar': dict(BASE, bag=0.2, sex='male', age=.30, build=(-.2, -.3), skin=YM, tall=1.70, long=1.14, wide=.45, tunic=WHITE, trim=WHITE, belt=((62, 78, 112), (54, 68, 100)), hat='gat', band=INK, arms=A.DOWN, beard=.045, seed=8, turn=.12,
         face=face(head__oval=.6, nose__scale_vert_incr=.3)),
-    'guard': dict(BASE, sex='male', age=.22, build=(.4, -.1), skin=YM, tall=1.70, long=.98, wide=.38, tunic=NAVY, trim=(170, 48, 42), belt=(INK, INK), cord=.42, hat='felt', band=INK, collar=(214, 206, 186), arms=STAFF, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, carry='spear', seed=21, tan=(.68, .54, .44),
+    'guard': dict(BASE, sex='male', age=.22, build=(.4, -.1), skin=YM, tall=1.70, long=.98, wide=.38, tunic=NAVY, trim=(170, 48, 42), belt=(INK, INK), cord=.42, hat='felt', band=INK, collar=(214, 206, 186), arms=STAFF, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, carry='spear', seed=21, tan=(.80, .67, .57),
         face=face(head__rectangular=.3, chin__width_incr=.2)),
     'elder': dict(BASE, bag=0.13, sex='male', age=.95, build=(-.4, -.4), skin=OM, tall=1.57, long=1.02, wide=.42, tunic=CREAM, trim=CREAM, belt=((206, 196, 172), (196, 186, 160)), hat='gat', band=INK, arms=SMOKE, palm={'L': (1, 0, .1), 'R': (.2, .3, 1)}, grip={'L': .3, 'R': .7}, carry='pipe', hair=(168, 164, 158), beard=.13, seed=5, nod=.05,
         face=face(head__age_incr=.6, cheek__volume_decr=.5, ears__scale_incr=.4)),
-    'farmer': dict(BASE, sex='male', age=.60, build=(.3, -.2), skin=MM, tall=1.59, long=.62, wide=.38, tunic=HEMP, trim=HEMP, hat='straw', arms=STRAP, palm=FIST, grip={'L': .9, 'R': .9}, carry='jige', step=.06, nod=.10, beard=.03, seed=17, tan=(.56, .44, .35),
+    'farmer': dict(BASE, sex='male', age=.60, build=(.3, -.2), skin=MM, tall=1.59, long=.62, wide=.38, tunic=HEMP, trim=HEMP, hat='straw', arms=STRAP, palm=FIST, grip={'L': .9, 'R': .9}, carry='jige', step=.06, nod=.10, beard=.03, seed=17, tan=(.72, .59, .49),
         face=face(head__age_incr=.3, cheek__bones_incr=.5)),
     'wife': dict(BASE, locks={}, sex='female', age=.35, build=(-.1, .1), skin=YW, tall=1.53, dress='skirt', under=True, cloth=INDIGO, trim=INDIGO, long=.40, wide=.36, tunic=WHITE, ribbon=(128, 52, 70), arms=A.HOLD, palm=A.CUP, grip={'L': .35, 'R': .35}, carry='jar', seed=9, tan=(.80, .66, .56), comb=dict(wave=.015), knot=.95,
         face=face(head__oval=.5, eyes__scale_incr=.2)),
-    'seller': dict(BASE, locks={}, sex='female', age=.62, build=(.1, .45), skin=MW, tall=1.50, dress='skirt', under=True, cloth=GREY, trim=GREY, long=.42, wide=.37, tunic=CREAM, arms=RAISE, palm={'L': (1, 0, .1), 'R': (0, 1, .4)}, grip={'L': .35, 'R': .4}, carry='bundle', bundle=(126, 74, 92), seed=15, hair=(60, 54, 52), tan=(.70, .56, .46), comb=dict(wave=.02), knot=1.,
+    'seller': dict(BASE, locks={}, sex='female', age=.62, build=(.1, .45), skin=MW, tall=1.50, dress='skirt', under=True, cloth=GREY, trim=GREY, long=.42, wide=.37, tunic=CREAM, arms=RAISE, palm={'L': (1, 0, .1), 'R': (0, 1, .4)}, grip={'L': .35, 'R': .4}, carry='bundle', bundle=(126, 74, 92), seed=15, hair=(60, 54, 52), tan=(.80, .67, .57), comb=dict(wave=.02), knot=1.,
         face=face(head__round=.4, cheek__volume_incr=.4)),
     'girl': dict(BASE, locks={}, sex='female', age=.0, build=(-.2, -.3), skin=YW, tall=1.44, dress='skirt', under=True, cloth=RED, trim=RED, long=.36, wide=.34, tunic=YELLOW, ribbon=RED, arms=A.DOWN, plait=.62, seed=11, tan=(.82, .68, .58), comb=dict(wave=.01), knot=.05, turn=-.12,
         face=face(head__round=.4, eyes__scale_incr=.4, chin__width_decr=.3)),
