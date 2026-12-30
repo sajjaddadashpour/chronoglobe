@@ -323,7 +323,21 @@ class Pages(unittest.TestCase):
         shown = json.loads(body)['places']
         self.assertEqual([p['slug'] for p in shown], places3d.SLUGS)
         for p in shown:
-            self.assertIn(p['year'], [x['year'] for x in load(p['slug'])['phases']])
+            phases = load(p['slug'])['phases']
+            self.assertIn(p['year'], [x['year'] for x in phases])
+            for x in phases:  # a place shows itself whole first, also when its guide begins earlier (Chang'an: 809, not 582)
+                if x['id'] == 'complete':
+                    self.assertEqual(p['year'], x['year'], p['slug'])
+        self.assertEqual({p['slug']: p['year'] for p in shown}['changan'], 809)
+
+    def test_a_place_without_a_complete_time_opens_where_its_story_starts(self):
+        a, b, c = {'id': 'bridge'}, {'id': 'city', 'onward': {}}, {'id': 'complete'}
+        self.assertEqual([places3d.opens(x) for x in ([a, b], [a], [b, c])], [b, a, c])
+
+    def test_every_page_can_start_from_the_beginning(self):
+        for s in places3d.SLUGS:
+            for button in ('begin', 'guide'):  # during the visit, and on the start card
+                self.assertRegex(places3d.page(s), f'<button id="{button}"[^>]*>Start from the beginning</button>')
 
     def test_every_place_brings_its_picture(self):
         for p in places3d.listing():

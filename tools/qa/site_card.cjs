@@ -22,7 +22,8 @@ const WANT=[
  ['Tepe Sialk',-1800,'nobody lived here, as far as the sources say'],['Tepe Sialk',-2700,'sources disagree about this year'],
  ['Tepe Sialk',-700,'!as far as'],['Skara Brae',-1800,'We have not looked for breaks'],['Skara Brae',-1800,'We have not checked who lived here later'],
  ['Jericho',2026,'People still live here'],['Godin Tepe',-600,'People did live here later'],['Çatalhöyük',-1800,'West Mound from about 6000'],
- ['Head-Smashed-In Buffalo Jump',-1500,'nobody hunted here'],['Shahr-e Sukhteh',-2050,'Debated dates']];
+ ['Head-Smashed-In Buffalo Jump',-1500,'nobody hunted here'],['Shahr-e Sukhteh',-2050,'Debated dates'],
+ ['Chang\'an',809,'Coordinates: set by hand'],['Chang\'an',809,'!Coordinates & photo: Wikidata'],['Tepe Sialk',-1800,'Coordinates & photo: Wikidata/Commons.']];
 let bad=0;
 for(const [t,y,w] of WANT){const no=w[0]==='!',has=words(t,y).includes(no?w.slice(1):w);if(has===no){bad++;console.log('FAIL',t,y,'should'+(no?' not':'')+' say:',w)}}
 const P=JSON.parse(fs.readFileSync('public/data/site_periods.json')).sites;
