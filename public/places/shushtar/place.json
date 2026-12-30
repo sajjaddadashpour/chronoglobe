@@ -1596,6 +1596,7 @@
  ],
  "guide": {
   "voice": "af_heart",
+  "reader": "sentence",
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
   "respell": {
