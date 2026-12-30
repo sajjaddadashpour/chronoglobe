@@ -224,11 +224,15 @@ phases and sources from it, so a correction shows in both.
   piece or a text, which then appears on the caption.
   A stop with `far: true` lies too far off to walk to: the guide sets the visitor down there, and the way goes on from there. A visitor can walk
   1,100 m from the middle of the plan; `S.nav.reach` in the building code sets another limit.
-- `guide` (optional): the spoken guide. `voice`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
+- `guide` (optional): the spoken guide. `voice`, `reader: "sentence"`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
   `respell`, how to say numbers, dates and names. After any change of words run
   `python3 tools/places/narrate.py <models> <slug>`; a test compares the clips with the text. The clips are fetched one at a
   time, and only after the visitor asked for the guide. Without sound, on "Read instead", or if a clip fails, the page shows the
   whole text. The guide also reads the cards of the `roads`; `tools/places/guide.py` lists every clip.
+  `reader: "sentence"` means that `tools/places/speech.py` found the sound of each word from its sentence ("they live here", "live
+  birds"; "one read it", "we can read it"). Guides recorded before 30 December 2026 lack it and say about one word in eight in the
+  wrong form, mostly "the", "a" and "to". To mend one, add the line to its `guide` and record it again. Names go in
+  `tools/places/pronounce.txt`; a word that still gets its other sound goes in `tools/places/phrases.txt`.
 - `marks` (optional): the line on the ground. Each has a `name`, an `outline` in plan metres, the `elements` it stands for,
   `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
   one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,

@@ -18,6 +18,7 @@ import cite  # noqa: E402
 import guide  # noqa: E402
 import labels  # noqa: E402
 import places3d  # noqa: E402
+import speech  # noqa: E402
 
 PLACES = os.path.join(ROOT, 'public', 'places')
 ALLOWED = {'survives': {'confirmed', 'debated', 'unchecked'}, 'excavated': {'confirmed', 'debated', 'unchecked'},
@@ -269,6 +270,12 @@ class Models(unittest.TestCase):
             self.assertEqual(load(s, 'light.json')['view'].get('aloft'), site.get('view', {}).get('aloft'), s)
 
     @unittest.skipUnless(shutil.which('node'), 'needs Node')
+    def test_every_phrase_for_the_voice_marks_one_word(self):
+        letters = set('AIOWYbdfhijklmnpstuvwzæðŋɑɔəɛɜɡɪɹʃʊʌʒʤʧθᵊᵻTˈˌ')
+        for phrase, word, sounds in speech.phrases():
+            self.assertTrue(word and word[1] in phrase, phrase)
+            self.assertLessEqual(set(sounds), letters, phrase)
+
     def test_the_guided_path_can_be_walked(self):
         for s in places3d.SLUGS:
             r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'places', 'check.mjs'), s], capture_output=True, text=True)
