@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/teotihuacan/place.json": "43f70ea0e50fe71a337adb14a4c5a7bf2338abd5861e61738568e8d02d35c0c1",
+  "public/places/teotihuacan/place.json": "11a8f7a7c7cac93a737ce44a564f9d92b5762dd3d19509320d856cc73f2434aa",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/teotihuacan/model.mjs": "c9b8ae92a2b192cb8214f48717c2389f0103a131c8fa734119514ab637b6e590",

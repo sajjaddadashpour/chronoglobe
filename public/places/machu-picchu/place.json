@@ -2712,6 +2712,7 @@
  ],
  "guide": {
   "voice": "af_heart",
+  "reader": "sentence",
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
   "respell": {
@@ -3102,7 +3103,7 @@
      "household",
      "people"
     ],
-    "text": "In this house we let two people live who really existed. They were buried in the same cave outside the city. In 2023 scientists read their bones: very probably mother and daughter. The mother had grown up in the hot forest of the Amazon, far below these mountains. Her daughter had never lived there. She grew up in the highlands or on the coast. So the mother told her child about a home that the child had never seen. Look at the pot on the stand. Pots from home were mended here, and mended again. Perhaps they were keepsakes.",
+    "text": "In this house we let two people live who really existed. They were buried in the same cave outside the city. In 2023 scientists read their bones: very probably mother and daughter. The mother had grown up in the hot forest of the Amazon, far below these mountains. Her daughter had never lived there. She grew up in the highlands or on the coast. Perhaps the mother told her about a home that she had never seen. Look at the pot on the stand. Pots from home were mended here, and mended again. Perhaps they were keepsakes.",
     "know": "The kinship and the homelands come from ancient DNA and from the chemistry of teeth. Which house they lived in, and what they looked like, is not known. The pot is ours, after a report on real mended ones.",
     "shows": [
      {
@@ -3115,7 +3116,7 @@
       "lens": 1.1
      },
      {
-      "on": "So the mother told",
+      "on": "Perhaps the mother told",
       "look": [
        49.8,
        -73.6,
