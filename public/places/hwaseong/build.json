@@ -9,13 +9,13 @@
   "public/places/hwaseong/reliefs.json": "f22e5e3ff3f439b9a9143b98548a8a0fc250587f3b9b3b4897f5099500a1d43b",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/hwaseong/brickwork.mjs": "7496c63874d1b8c2d0946bbb13eb1e012d72a23493408bf44a505ab34a842cb9",
-  "tools/places/hwaseong/city.mjs": "5bea2ccd33ea2d098cfd1e28e69743ead4ef44db9980c2447509455b372eefff",
+  "tools/places/hwaseong/city.mjs": "091285ccb9eb3de7d85bb416692d0031dfe6b27d38aff9624a20b12a97c84a68",
   "tools/places/hwaseong/gates.mjs": "2cdfdb762c736978d18f5c0f8c573f05d863f92cf114a7a6fe41bb26b75b253e",
   "tools/places/hwaseong/hanok.mjs": "b316d22e4c87703b7e300173222b62f000ee4e13cc29620268cc89b87aad3de8",
   "tools/places/hwaseong/homes.mjs": "03d030fe279ee87285b9e9284932d3fafd6d351ac284809b7c131782d1cc53cf",
   "tools/places/hwaseong/land.mjs": "2f93c70bb076afc2d151fc1315dad41b643c16a3835066c0991286003e94c1a7",
   "tools/places/hwaseong/life.mjs": "19f035c997ddee28910f484383de51a070d130d8879ff3f6d2e0a86c77bce44f",
-  "tools/places/hwaseong/meadow.mjs": "75fb9586ded853448c123b381ffcaf8a122f218630abb2221987e06e9e5695f1",
+  "tools/places/hwaseong/meadow.mjs": "af41f7551c5ada727cdb509e2d3071db5b37f9d1215cca1124246e41eb25238e",
   "tools/places/hwaseong/north.mjs": "21dabccf0a8f4e4090a20362e21d00bf4df67ebca42df384408105758c17e7de",
   "tools/places/hwaseong/plan.json": "fc05c4b48cbbc524bf0b7f838d108fc94829818a7de3d434a224718b409be3be",
   "tools/places/hwaseong/town.mjs": "c814189679faf95ed0135f3f5dab43a532c09ce1e49baf1a799b3791d7b44176",
@@ -51,12 +51,12 @@
     "workers",
     "works"
    ],
-   "triangles": 17102570,
-   "bytes": 9424968,
-   "shape": "718007c7a5286e83107526934da9d0ae2c907d3bc457ec34b2bb19097b90212e",
+   "triangles": 16977608,
+   "bytes": 9591592,
+   "shape": "519587f1a51bcde78f50290c13a0cf6d34770b550197093ae980c9b83fe8a6d0",
    "files": {
-    "model-building.glb": "04f2137d6de9e583ca4f3fab2f0f9e2e750ec1e18c7ba18add137a961f37f800",
-    "walk-building.json": "5615854a923d926cec2b1de056c625571cdb2c58ff279c194ebae09902cade8c",
+    "model-building.glb": "796ae28917438b95c48dc7265c635a57d4cec10e411dc826fd167e3a32276fff",
+    "walk-building.json": "9d69d1967898601ab1819842e4b88e32067944c7c24fd06d53b08a10d716b86d",
     "nature-building.bin.gz": "bfc21343690ac14fe10c7ddc80cc4edc0863c268033d9c9c314a95bfd9bd207f"
    }
   },
@@ -89,12 +89,12 @@
     "water-gate",
     "water-pavilion"
    ],
-   "triangles": 22022613,
-   "bytes": 11707152,
-   "shape": "1e9feadac283d74624da942bd787b72d1e3b65fae71aa004d2d294a68fa0b11d",
+   "triangles": 21654991,
+   "bytes": 11879608,
+   "shape": "dc0d9bb8ca50f9a8e1c4c8944457f93515795e21bc01303a7cbf648d4c66e3e2",
    "files": {
-    "model-complete.glb": "4584eb3bc2336f8e4beb2c0a6326c4f8b62e8416ea0ad90a9773dd86f8a06e0c",
-    "walk-complete.json": "c76da7bbefa779a294b5f34446c64c0787d3551dcc0710496e157a37cffa6472",
+    "model-complete.glb": "cfbe1a6535baaa0a2f007027a8bcee2480cb2e74e58172f9128d4e3e4814b176",
+    "walk-complete.json": "84b8f93d6763d30e95e14ab7a1820023e7ba8c9015173e89a4efa233caa22b65",
     "nature-complete.bin.gz": "c3fe13347e900b3d36fefe452c307379cff5cc552661bc7b0c2870adde17500a"
    }
   },
@@ -123,11 +123,11 @@
     "water-gate",
     "water-pavilion"
    ],
-   "triangles": 7528251,
-   "bytes": 9273988,
-   "shape": "2555104ecf68b8475463d94b290c954bb67a6f002634e6e46c4166555676ca1f",
+   "triangles": 7529657,
+   "bytes": 9276992,
+   "shape": "84dfd6ea428ce2b72bdab802950efeb072ae49a1c6964e47c99303935ef0d532",
    "files": {
-    "model-after.glb": "ea9340b6dff875accd2ce8f2bc8132b09964a586400ddf7fb0d2e779d967bcb3",
+    "model-after.glb": "defdf2705a330bdaf89ee9f905132b2432dbade61d59045f64e086d1977b4dce",
     "walk-after.json": "b88bd794ae217ec0b0fa407d314023c34a50b23c3cd0484a806aecd1b90c99bd",
     "nature-after.bin.gz": "8ff0427b84136b9fb4da86e221c4acfbe7be326238315f30618783e4e349183d"
    }
