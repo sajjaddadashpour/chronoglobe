@@ -363,6 +363,13 @@ indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 f
   and earns nothing, so we read this as not asking for one (28 December 2026, not legal advice). Congress passed a new version of the
   law in December 2026: check it once it is in force. **Before the site earns money, get INAH's permit** (form INAH-01-004,
   tramites@inah.gob.mx), or take this place down. If INAH asks us to take it down earlier, we do.
+- **The Pyramid of the Sun from close by** (about 500 CE; `sun.mjs`, the priests in `priests.py`): the guide flies there from the porch of the house and back.
+  Sizes, four stages, plaster, the west stair and the platforms with stone heads follow Sarabia (2020); the offerings and the god of fire follow Sarabia and Sugiyama (2013) and news reports of the dig.
+  Guesses, labelled so: the red, the shape and size of the temple on top, how the heads were set, the fire on top, all people and their dress (after the painted priests of Room 2).
+  The find on top suggests the base of a temple, not its plan. "Pyramid of the Sun" is the Aztecs' name, not the builders'.
+- `settle()` in `sun.mjs` levels the ground under the square, for the walk and for the view from above alike: use the same land in `model.mjs` and `afar.mjs`.
+- `aloft.seen: [x, y, metres]`: within that ring the parts of `afar-<time>.glb` show for a walker too, so that one can look over the city from a height.
+- A coloured block right under a pale top shows through from 150 m away. Draw its sides only.
 - Nobody has listened to the whole guide, and no real phone was used.
 
 ## Amarna: sources and what still needs checking

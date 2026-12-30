@@ -3,30 +3,32 @@
 // a broad stair on the west side from the second to the fourth stage, three platforms built on to the first stage with stone cats, feathered serpents and
 // wall paintings, a great platform 6 m high round it, and on top a base, probably of a temple, with the old god of fire and slabs of green stone under it.
 // Ours: every size below that is not in that list, the red (we follow other walls of the city), the pattern of the platforms, and the temple.
-import { Geo } from '../lib.mjs';
+import { Geo, random } from '../lib.mjs';
 
 export const SUN = { cx: -518.7, cy: -292.4, west: -735, inner: -707, front: -659, top: [-537.4, -499.9, -310.7, -274], high: 66 };
 export const STAGES = [
   [[-631.8, -405.5, -403.8, -180.9], [-603.5, -433.8, -376, -208.7], 0, 16.5], [[-596.5, -440.8, -368.9, -215.8], [-575.3, -462.1, -348.1, -236.6], 16.5, 33],
   [[-568.2, -469.1, -341.1, -243.6], [-550.5, -486.9, -323.7, -261], 33, 49.5], [[-547, -490.4, -320.2, -264.5], [-537.4, -499.9, -310.7, -274], 49.5, 66]];
+// The builders made one level floor under it all (ours: how high). The land falls 2.5 m in a hundred towards the south, and the terrain grid has no trace of their terrace.
+export const settle = land => { const f = land.xs, C = land.ys, mid = -1.09; return { ...land, h: land.h.map((r, j) => r.map((z, i) => f[i] > -790 && f[i] < -320 && C[j] > -500 && C[j] < -100 ? mid : z)) }; };
 const mix = (a, b, t) => a + (b - a) * t, C = SUN.cy;
-export const materials = { step: { colour: 'c9b79c', surface: 'plaster', rough: .9 }, jade: { colour: '5d8f78', surface: 'plaster', rough: .5 }, greenstone: { colour: '6f8671', surface: 'limestone', rough: .5 }, andesite: { colour: 'ffffff', surface: 'cloth', rough: .9 } };
+export const materials = { sunred: { over: 1, colour: '81382b', surface: 'limestone', rough: .8 }, sundark: { colour: '6d2f26', surface: 'limestone', rough: .8 }, step: { colour: 'd3c6b0', surface: 'limestone', rough: .88 }, jade: { colour: '5d8f78', surface: 'plaster', rough: .5 }, greenstone: { colour: '7d9580', surface: 'rock', rough: .55 }, andesite: { colour: 'ffffff', surface: 'cloth', rough: .9 } };
 
-const lie = g => { const q = new Geo(); q.i = [...g.i]; for (let k = 0; k < g.p.length; k += 3) { q.p.push(-g.p[k + 2], g.p[k + 1], g.p[k]); q.n.push(-g.n[k + 2], g.n[k + 1], g.n[k]); } return q; }; // a turned disc laid against a wall that faces west
+const lie = g => { const q = new Geo(); q.i = [...g.i]; for (let k = 0; k < g.p.length; k += 3) { q.p.push(-g.p[k + 1], g.p[k], g.p[k + 2]); q.n.push(-g.n[k + 1], g.n[k], g.n[k + 2]); } return q; }; // a turned disc laid against a wall that faces west
 
 // A stair that climbs towards the east between two sloping walls: real steps, about 30 cm each.
 function flight(S, G, x0, x1, y0, y1, z0, z1, side = 1.5, way = 1) {
-  const st = S.mesh('sun-pyramid', 'step'), red = S.mesh('sun-pyramid', 'redplaster'), pale = S.mesh('sun-pyramid', 'plaster'), n = Math.round((z1 - z0) / .30), X = t => way > 0 ? mix(x0, x1, t) : mix(x1, x0, t), Z = t => G + mix(z0, z1, t);
+  const st = S.mesh('sun-pyramid', 'step'), red = S.mesh('sun-pyramid', 'sunred'), pale = S.mesh('sun-pyramid', 'plaster'), n = Math.round((z1 - z0) / .30), X = t => way > 0 ? mix(x0, x1, t) : mix(x1, x0, t), Z = t => G + mix(z0, z1, t);
   for (let k = 0; k < n; k++) { const a = X(k / n), b = X((k + 1) / n), za = Z(k / n), zb = Z((k + 1) / n), q = way > 0 ? [[a, y1], [a, y0]] : [[a, y0], [a, y1]]; st.quad([...q[0], za], [...q[1], za], [...q[1], zb], [...q[0], zb]); st.quad([Math.min(a, b), y0, zb], [Math.max(a, b), y0, zb], [Math.max(a, b), y1, zb], [Math.min(a, b), y1, zb]); }
   for (const s of [-1, 1]) { const c = s > 0 ? y1 : y0 - side, d = c + side, lift = 1.05, foot = X(-1.4 / Math.abs(x1 - x0)), P = (x, y, z) => [x, y, z], za = G + z0, zb = G + z1, e = X(1), up = [foot, X(0), e], [f] = up;
-    const body = (g, y2, y3, l, w) => { const lo = za + l, hi = zb + l; const quad = (...p) => way > 0 ? g.quad(...p) : g.quad(...p.reverse()); quad(P(f, y2, lo), P(e, y2, hi), P(e, y3, hi), P(f, y3, lo)); quad(P(f, y3, za - .5), P(f, y3, lo), P(e, y3, hi), P(e, y3, zb - w)); quad(P(f, y2, za - .5), P(e, y2, zb - w), P(e, y2, hi), P(f, y2, lo)); quad(P(f, y3, za - .5), P(f, y2, za - .5), P(f, y2, lo), P(f, y3, lo)); quad(P(e, y2, zb - w), P(e, y3, zb - w), P(e, y3, hi), P(e, y2, hi)); };
-    body(red, c, d, lift, 4); body(pale, c - .06, c + .30, lift + .05, .3); body(pale, d - .30, d + .06, lift + .05, .3); }
+    const body = (g, y2, y3, l, w, u = -.5) => { const lo = za + l, hi = zb + l; const quad = (...p) => way > 0 ? g.quad(...p) : g.quad(...p.reverse()); quad(P(f, y2, lo), P(e, y2, hi), P(e, y3, hi), P(f, y3, lo)); quad(P(f, y3, za + u), P(f, y3, lo), P(e, y3, hi), P(e, y3, zb - w)); quad(P(f, y2, za + u), P(e, y2, zb - w), P(e, y2, hi), P(f, y2, lo)); quad(P(f, y3, za + u), P(f, y2, za + u), P(f, y2, lo), P(f, y3, lo)); quad(P(e, y2, zb - w), P(e, y3, zb - w), P(e, y3, hi), P(e, y2, hi)); };
+    body(red, c, d, lift, 4); for (const [a, b] of [[c - .07, c + .34], [d - .34, d + .07]]) body(pale, a, b, lift + .06, -(lift - .22), lift - .22); }
   S.nav.floors.push({ b: [Math.min(x0, x1), Math.max(x0, x1), y0, y1], a: 'x', z: way > 0 ? G + z0 : G + z1, z2: way > 0 ? G + z1 : G + z0 });
 }
 
 // One step of a platform in the manner of the city: a sloping foot, and over it an upright panel in a raised frame.
 function tier(S, G, x0, x1, y0, y1, z0, z1, { gap, heads } = {}) {
-  const red = S.mesh('sun-pyramid', 'redplaster'), dark = S.mesh('sun-pyramid', 'plainred'), pale = S.mesh('sun-pyramid', 'plaster'), jade = S.mesh('sun-pyramid', 'jade'), h = z1 - z0, foot = h * .42, lean = foot * .42, f = .34, deep = .34, zf = G + z0 + foot, zt = G + z1;
+  const red = S.mesh('sun-pyramid', 'sunred'), dark = S.mesh('sun-pyramid', 'sundark'), pale = S.mesh('sun-pyramid', 'plaster'), jade = S.mesh('sun-pyramid', 'jade'), h = z1 - z0, foot = h * .42, lean = foot * .42, f = .34, deep = .34, zf = G + z0 + foot, zt = G + z1;
   const o = [[x0 - lean, y0 - lean], [x1, y0 - lean], [x1, y1 + lean], [x0 - lean, y1 + lean]], i = [[x0 + .30, y0 + .30], [x1, y0 + .30], [x1, y1 - .30], [x0 + .30, y1 - .30]];
   for (const [a, b] of [[3, 0], [0, 1], [2, 3]]) red.quad([...o[a], G + z0], [...o[b], G + z0], [...i[b], zf], [...i[a], zf]);
   dark.box(x0 + deep, x1, y0 + deep, y1 - deep, zf, zt - .02); // the panel
@@ -34,13 +36,13 @@ function tier(S, G, x0, x1, y0, y1, z0, z1, { gap, heads } = {}) {
   for (const [e, g] of [[zf, zf + f], [zt - f, zt]]) { band(x0, x0 + deep + .02, y0, y1, e, g); band(x0, x1, y0, y0 + deep + .02, e, g); band(x0, x1, y1 - deep - .02, y1, e, g); }
   for (const y of [y0, y1 - f, ...(gap ? [C - gap - f, C + gap] : [])]) band(x0, x0 + deep + .02, y, y + f, zf + f, zt - f);
   pale.quad([x0, y0, zt + .012], [x1, y0, zt + .012], [x1, y1, zt + .012], [x0, y1, zt + .012]);
-  const disc = () => new Geo().lathe([[.0001, .05], [.055, .05], [.058, .035], [.10, .035], [.118, 0]], 18);
+  const disc = () => new Geo().lathe([[.118, 0], [.10, .035], [.058, .035], [.055, .05], [.0001, .05]], 18);
   for (const z of [zf + f / 2, zt - f / 2]) for (let y = y0 + .5; y < y1 - .3; y += .62) if (!gap || Math.abs(y - C) > gap) S.put('sun-pyramid', 'jade', 'disc', () => lie(disc()), { x: x0, y, z }, null, 60);
   if (heads) for (const s of [-1, 1]) { const a = gap + .9, b = (y1 - y0) / 2 - 1.0, n = Math.max(1, Math.round((b - a) / 2.6)); for (let k = 0; k <= n; k++) { const y = C + s * mix(a, b, k / n); S.statue('sun-pyramid', 'andesite', k % 2 ? 'serpent' : 'jaguar', { x: x0 + deep, y, z: (zf + zt) / 2, rot: Math.PI }, 60); } }
 }
 
 export function sun(S, G) {
-  const red = S.mesh('sun-pyramid', 'redplaster'), pale = S.mesh('sun-pyramid', 'plaster');
+  const red = S.mesh('sun-pyramid', 'sunred'), pale = S.mesh('sun-pyramid', 'plaster');
   // the rims of the stages, pale against the red
   for (const [f, [a, b, c, d], , z] of STAGES) { void f; for (const q of [[a - .4, b + .4, c - .4, c + 1.0], [a - .4, b + .4, d - 1.0, d + .4], [a - .4, a + 1.0, c, d], [b - 1.0, b + .4, c, d]]) pale.box(...q, G + z - .7, G + z + .18); }
   // the middle platform before the first stage: four steps, with a stair up its front; its top runs back to the first terrace
@@ -53,18 +55,23 @@ export function sun(S, G) {
   STAGES.slice(1).forEach(([f, t, z0, z1], i) => flight(S, G, f[0] - 1.2, t[0] + .3, C - [13, 10.5, 8][i], C + [13, 10.5, 8][i], z0 + .1, z1 + .1, 1.4));
   for (const [f, , , z] of [STAGES[1], STAGES[2], STAGES[3]].map((s, i) => [s[0], 0, 0, STAGES[i][3]])) S.floor(f[0] - 8, f[0] + .5, C - 40, C + 40, G + z + .1);
   // the great platform round it, 6 m high; a broad stair leads over its west side, from the street to the square
-  const out = [SUN.west, SUN.inner, C - 187.5, C + 187.5]; red.box(...out, G - 1, G + 5.6); pale.box(out[0] - .15, out[1] + .15, out[2] - .15, out[3] + .15, G + 5.6, G + 6); S.floor(...out, G + 6);
+  const out = [SUN.west, SUN.inner, C - 187.5, C + 187.5]; const east = SUN.cx + 187.5;
+  // the faces only, with no red top under the pale one: from far away it would show through
+  const wall = (x0, x1, y0, y1) => { const P = (x, y, z) => [x, y, z], lo = G - 1, hi = G + 5.62; red.quad(P(x0, y0, lo), P(x1, y0, lo), P(x1, y0, hi), P(x0, y0, hi)); red.quad(P(x1, y1, lo), P(x0, y1, lo), P(x0, y1, hi), P(x1, y1, hi)); red.quad(P(x0, y1, lo), P(x0, y0, lo), P(x0, y0, hi), P(x0, y1, hi)); red.quad(P(x1, y0, lo), P(x1, y1, lo), P(x1, y1, hi), P(x1, y0, hi)); };
+  const bank = (a, b, c, d) => { const nx = Math.max(1, Math.round((b - a) / 30)), ny = Math.max(1, Math.round((d - c) / 30)); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const q = [mix(a, b, i / nx), mix(a, b, (i + 1) / nx), mix(c, d, j / ny), mix(c, d, (j + 1) / ny)]; wall(...q); pale.box(q[0] - (i ? 0 : .15), q[1] + (i < nx - 1 ? 0 : .15), q[2] - (j ? 0 : .15), q[3] + (j < ny - 1 ? 0 : .15), G + 5.6, G + 6); } S.floor(a, b, c, d, G + 6); };
+  bank(...out); bank(SUN.inner, east, C - 187.5, C - 152.5); bank(SUN.inner, east, C + 152.5, C + 187.5); bank(east - 35, east, C - 152.5, C + 152.5);
   flight(S, G, SUN.west - 9, SUN.west, C - 20, C + 20, 0, 6, 1.6); flight(S, G, SUN.inner, SUN.inner + 9, C - 20, C + 20, 0, 6, 1.6, -1);
   // the floor of the square, and a low altar in its middle
-  const fl = S.mesh('sun-pyramid', 'courtfloor'); fl.quad([SUN.inner, C - 152.5, G + .05], [-600, C - 152.5, G + .05], [-600, C + 152.5, G + .05], [SUN.inner, C + 152.5, G + .05]); S.floor(SUN.inner, -632, C - 152.5, C + 152.5, G + .05);
+  const fl = S.mesh('sun-pyramid', 'courtfloor'); for (let i = 0; i < 10; i++) for (let j = 0; j < 9; j++) { const x = k => mix(SUN.inner, east - 35, k / 10), y = k => mix(C - 152.5, C + 152.5, k / 9); fl.quad([x(i), y(j), G + .12], [x(i + 1), y(j), G + .12], [x(i + 1), y(j + 1), G + .12], [x(i), y(j + 1), G + .12]); } S.floor(SUN.inner, -600, C - 152.5, C + 152.5, G + .12);
   for (const y of [C - 58, C + 58]) { red.box(-690, -682, y - 4, y + 4, G, G + 1.0); pale.box(-690.1, -681.9, y - 4.1, y + 4.1, G + 1.0, G + 1.25); }
   top(S, G + SUN.high);
+  crowd(S, G);
 }
-function tier2(S, G, x0, x1, y0, y1, z0, z1) { const c = SUN.cy; void c; const red = S.mesh('sun-pyramid', 'redplaster'), dark = S.mesh('sun-pyramid', 'plainred'), pale = S.mesh('sun-pyramid', 'plaster'), zf = G + mix(z0, z1, .42), zt = G + z1, l = .6; const o = [[x0 - l, y0 - l], [x1, y0 - l], [x1, y1 + l], [x0 - l, y1 + l]], i = [[x0 + .3, y0 + .3], [x1, y0 + .3], [x1, y1 - .3], [x0 + .3, y1 - .3]]; for (const [a, b] of [[3, 0], [0, 1], [2, 3]]) red.quad([...o[a], G + z0], [...o[b], G + z0], [...i[b], zf], [...i[a], zf]); dark.box(x0 + .34, x1, y0 + .34, y1 - .34, zf, zt - .02); for (const [e, g] of [[zf, zf + .34], [zt - .34, zt]]) { red.box(x0, x0 + .36, y0, y1, e, g); red.box(x0, x1, y0, y0 + .36, e, g); red.box(x0, x1, y1 - .36, y1, e, g); } for (const y of [y0, y1 - .34]) red.box(x0, x0 + .36, y, y + .34, zf, zt); pale.quad([x0, y0, zt + .01], [x1, y0, zt + .01], [x1, y1, zt + .01], [x0, y1, zt + .01]); }
+function tier2(S, G, x0, x1, y0, y1, z0, z1) { const c = SUN.cy; void c; const red = S.mesh('sun-pyramid', 'sunred'), dark = S.mesh('sun-pyramid', 'sundark'), pale = S.mesh('sun-pyramid', 'plaster'), zf = G + mix(z0, z1, .42), zt = G + z1, l = .6; const o = [[x0 - l, y0 - l], [x1, y0 - l], [x1, y1 + l], [x0 - l, y1 + l]], i = [[x0 + .3, y0 + .3], [x1, y0 + .3], [x1, y1 - .3], [x0 + .3, y1 - .3]]; for (const [a, b] of [[3, 0], [0, 1], [2, 3]]) red.quad([...o[a], G + z0], [...o[b], G + z0], [...i[b], zf], [...i[a], zf]); dark.box(x0 + .34, x1, y0 + .34, y1 - .34, zf, zt - .02); for (const [e, g] of [[zf, zf + .34], [zt - .34, zt]]) { red.box(x0, x0 + .36, y0, y1, e, g); red.box(x0, x1, y0, y0 + .36, e, g); red.box(x0, x1, y1 - .36, y1, e, g); } for (const y of [y0, y1 - .34]) red.box(x0, x0 + .36, y, y + .34, zf, zt); pale.quad([x0, y0, zt + .01], [x1, y0, zt + .01], [x1, y1, zt + .01], [x0, y1, zt + .01]); }
 
 // The top: a floor of plaster, a temple that faces west, the old god of fire with his bowl, two slabs of green stone.
 function top(S, z) {
-  const el = 'sun-top', [x0, x1, y0, y1] = SUN.top, red = S.mesh(el, 'redplaster'), pale = S.mesh(el, 'plaster'), dark = S.mesh(el, 'plainred'), wood = S.mesh(el, 'timber'), fl = S.mesh(el, 'courtfloor');
+  const el = 'sun-top', [x0, x1, y0, y1] = SUN.top, red = S.mesh(el, 'redplaster'), pale = S.mesh(el, 'plaster'), dark = S.mesh(el, 'plainred'), wood = S.mesh(el, 'timber'), fl = S.mesh(el, 'step');
   fl.quad([x0 + .2, y0 + .2, z + .19], [x1 - .2, y0 + .2, z + .19], [x1 - .2, y1 - .2, z + .19], [x0 + .2, y1 - .2, z + .19]); S.floor(x0, x1, y0, y1, z + .19); const F = z + .19;
   // its base: a sloping foot and a panel, with four steps to the west
   const B = [-522.5, -504, C - 8.5, C + 8.5], b = 1.5, l = .5; const o = [[B[0] - l, B[2] - l], [B[1] + l, B[2] - l], [B[1] + l, B[3] + l], [B[0] - l, B[3] + l]], i = [[B[0] + .2, B[2] + .2], [B[1] - .2, B[2] + .2], [B[1] - .2, B[3] - .2], [B[0] + .2, B[3] - .2]];
@@ -77,12 +84,28 @@ function top(S, z) {
   pale.box(W[0] - .05, W[1] + .05, W[2] - .05, W[3] + .05, f, f + .35); // a pale foot
   wood.box(W[0] - .1, W[0] + 1.1, W[2], W[3], f + h, f + h + .35); red.box(W[0] - .3, W[1] + .3, W[2] - .3, W[3] + .3, f + h + .35, f + h + 1.35); pale.box(W[0] - .42, W[1] + .42, W[2] - .42, W[3] + .42, f + h + 1.35, f + h + 1.6);
   S.mesh(el, 'plaster').box(W[0] + .02, W[1] - .02, W[2] + .02, W[3] - .02, f + h - .02, f + h + .3); for (let y = W[2] + .6; y < W[3]; y += .75) S.put(el, 'rafter', 'beam', () => new Geo().bar([[W[0] - .55, 0, 0], [mid + .2, 0, 0]], .10, 10), { x: 0, y, z: f + h - .10 });
-  for (let k = 0; k < 14; k++) S.put(el, 'jade', 'round', () => lie(new Geo().lathe([[.0001, .06], [.10, .06], [.105, .03], [.20, .03], [.23, 0]], 20)), { x: W[0] - .3, y: W[2] + .55 + k * .99, z: f + h + .85 });
+  for (let k = 0; k < 14; k++) S.put(el, 'jade', 'round', () => lie(new Geo().lathe([[.23, 0], [.20, .03], [.105, .03], [.10, .06], [.0001, .06]], 20)), { x: W[0] - .3, y: W[2] + .55 + k * .99, z: f + h + .85 });
   const merlon = () => { const g = new Geo(), s = [[.62, 0, .32], [.42, .32, .62], [.22, .62, .92]]; for (const [w, a, c] of s) g.box(-.14, .14, -w, w, a, c); return g; };
   for (let y = W[2] + .3; y < W[3]; y += 1.68) for (const x of [W[0] - .1, W[1] + .1]) S.put(el, 'plaster', 'merlon', merlon, { x, y, z: f + h + 1.6 }); for (let x = W[0] + 1.6; x < W[1] - .8; x += 1.68) for (const y of [W[2] - .1, W[3] + .1]) S.put(el, 'plaster', 'merlon', merlon, { x, y, z: f + h + 1.6, rot: Math.PI / 2 });
   // the old god, on a low block before the steps, with fire on his head; the green slabs stand at both sides
-  const A = [-529.2, C]; red.box(A[0] - 1.1, A[0] + 1.1, A[1] - 1.1, A[1] + 1.1, F, F + .62); pale.box(A[0] - 1.16, A[0] + 1.16, A[1] - 1.16, A[1] + 1.16, F + .62, F + .76); S.solid(A[0] - 1.16, A[0] + 1.16, A[1] - 1.16, A[1] + 1.16, F, F + 1.4);
-  S.statue(el, 'andesite', 'huehue', { x: A[0], y: A[1], z: F + .76, rot: Math.PI }, 60); S.put(el, 'flame', 'embers', () => new Geo().ball(0, 0, 0, .20, .20, .035, 14, 6), { x: A[0], y: A[1], z: F + .76 + .60 });
+  const A = [-529.2, C]; red.box(A[0] - 0.9, A[0] + 0.9, A[1] - 0.9, A[1] + 0.9, F, F + .62); pale.box(A[0] - 0.96, A[0] + 0.96, A[1] - 0.96, A[1] + 0.96, F + .62, F + .76); S.solid(A[0] - .96, A[0] + .96, A[1] - .96, A[1] + .96, F, F + 1.4);
+  S.statue(el, 'andesite', 'huehue', { x: A[0], y: A[1], z: F + .76, rot: Math.PI }, 60); S.put(el, 'flame', 'flame', () => new Geo().lathe([[.0001, 1.31], [.15, 1.30], [.13, 1.335], [.06, 1.36], [.0001, 1.365]], 18), { x: A[0], y: A[1], z: F + .76 + .575 - 1.31, s: 1 });
   const slab = (w, d, hi, sd) => { const g = new Geo(), N = 24; g.sheet(N, 30, (a, v) => { const q = a * Math.PI * 2, e = 1 - .10 * v - .55 * Math.max(0, v - .9) ** 1.4 * 3, r = (Math.abs(Math.cos(q)) ** 5 + Math.abs(Math.sin(q)) ** 5) ** -.2, wob = 1 + .03 * Math.sin(q * 3 + v * 5 + sd) + .02 * Math.sin(q * 7 - v * 11); return [Math.cos(q) * r * d * e * wob, Math.sin(q) * r * w * e * wob, hi * v]; }); g.cap(Array.from({ length: N }, (_, k) => { const q = k / N * Math.PI * 2, e = .765, r = (Math.abs(Math.cos(q)) ** 5 + Math.abs(Math.sin(q)) ** 5) ** -.2; return [Math.cos(q) * r * d * e, Math.sin(q) * r * w * e]; }), hi); return g; };
   S.put(el, 'greenstone', 'slab', () => slab(.42, .16, 2.36, 1), { x: -526.2, y: C + 5.2, z: F }); S.put(el, 'greenstone', 'slab2', () => slab(.30, .13, 1.30, 4), { x: -526.2, y: C - 5.2, z: F }); for (const s of [1, -1]) S.post(-526.2, C + 5.2 * s, .45, F, F + 2.4);
+}
+
+// People in the square, on the stairs and on the top, and incense on the altars. All of it is ours.
+function crowd(S, G) {
+  const el = 'square-people', F = G + .12, R = random(31), T = G + SUN.high + .19, who = (n, x, y, tx, ty, z = F) => { S.statue(el, 'person', n, { x, y, z, rot: Math.atan2(ty - y, tx - x) }, 30); S.post(x, y, .27, z - .2, z + 1.7); }, all = ['speaker', 'elder', 'farmer', 'weaver', 'mother'];
+  const lane = (path, speed, n, gap, off = [-.9, .8, 0, 1.3]) => { const P = []; for (let i = 1; i < path.length; i++) { const [a, b] = [path[i - 1], path[i]], m = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)); for (let k = i > 1 ? 1 : 0; k <= m; k++) P.push([0, 1, 2].map(j => +mix(a[j], b[j], k / m).toFixed(2))); } S.troupes.push({ path: P, speed, who: Array.from({ length: n }, (_, i) => [all[(i * 3 + n) % 5], i * gap + (i % 3) * 2.3, off[i % off.length]]) }); };
+  // small groups that talk or look up
+  for (const [x, y, n] of [[-688, C + 26, 3], [-679, C - 31, 4], [-668, C + 44, 3], [-694, C - 58, 2], [-672, C - 74, 3], [-690, C + 84, 3], [-664, C + 24.5, 2], [-701, C - 12, 2]]) { const t = R() * 6; for (let k = 0; k < n; k++) { const a = t + k * 6.283 / n + R() * .5, q = .75 + R() * .35; who(all[Math.floor(R() * 5)], x + Math.cos(a) * q, y + Math.sin(a) * q, n > 2 || k ? x : x - 9, y); } }
+  for (const y of [C - 58, C + 58]) for (let k = 0; k < 3; k++) who(['mother', 'elder', 'weaver'][k], -693.4 - k * .3, y - 2 + k * 2, -686, y); // before the altars
+  lane([[-704, C - 100, F], [-684, C - 40, F], [-676, C + 40, F], [-700, C + 110, F]], .85, 9, 15); lane([[-662, C + 120, F], [-690, C + 30, F], [-697, C - 30, F], [-664, C - 120, F]], .8, 8, 17); lane([[-716, C - 160, G + 6], [-720, C - 60, G + 6], [-720, C + 60, G + 6], [-716, C + 160, G + 6]], .75, 7, 21);
+  const fire = (x, y, z, s, h, r) => { S.put('sun-pyramid', 'flame', 'flame', () => new Geo().lathe([[.0001, 1.31], [.15, 1.30], [.13, 1.335], [.06, 1.36], [.0001, 1.365]], 18), { x, y, z: z - 1.084 * s, s }); (S.nav.smoke ||= []).push([x, y, z, h, r]); };
+  const bowl = () => new Geo().lathe([[.0001, 0], [.24, 0], [.20, .06], [.11, .14], [.12, .24], [.30, .36], [.36, .50], [.32, .50], [.26, .42], [.0001, .40]], 28);
+  for (const y of [C - 58, C + 58]) { S.put('sun-pyramid', 'andesite', 'censer', bowl, { x: -686, y, z: G + 1.25 }); fire(-686, y, G + 1.68, 1.2, 7, .34); }
+  for (const s of [-1, 1]) { const x = SUN.front + 1.2 + 3 * 3.4 + 1.6, y = C + s * 12.5, z = G + 16.53; S.put('sun-pyramid', 'andesite', 'censer', bowl, { x, y, z, s: 1.5 }); fire(x, y, z + .64, 1.7, 11, .5); }
+  S.nav.smoke.push([-529.2, C, T + 1.45, 6, .26]);
+who('mother', -523.6, C - 6.2, -529.2, C, T); who('farmer', -524.4, C + 7.4, -529.2, C, T); // the priest and the keeper of the fire are fetched near the top (crews in place.json)
 }
