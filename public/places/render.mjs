@@ -586,7 +586,12 @@ void main(){
   #ifdef LEAF
     ||true
   #endif
-  )) sh=shadow(vP,N0);
+  ))
+  #ifdef PERSON
+    sh=shadow(vP+uSun*.035,N0); // a round body under a low sun shades itself in dots without this
+  #else
+    sh=shadow(vP,N0);
+  #endif
   #ifdef EDGE
   else if(ndl>0.&&worn>0.) sh=shadow(vP+over*.06,normalize(N0+over))*worn; // the round of an edge catches the sun that the face behind it does not see
   #endif

@@ -232,12 +232,18 @@ def collar(bvh, B, end):
     up = np.where(petal, np.where(in_, .0024 + .0014 * np.cos(a * 3), .0006), up)
     col = np.where((h < .40)[..., None], np.array(LAPIS, float), np.where((h < .66)[..., None], np.array(WHITE, float), np.array(CARNELIAN, float)))
     rgb = np.where(petal[..., None], np.where(in_[..., None], col, np.array(GOLD, float) * .9), rgb)
+    ij = np.ix_(np.arange(0, nt + 1, 4), np.r_[0:ns:12, ns - 1])
+    light_ = (P + n * .0105)[ij]
+    lf = S.grid(*light_.shape[:2])
+    lv = light_.reshape(-1, 3)
+    if (np.cross(lv[lf[:, 1]] - lv[lf[:, 0]], lv[lf[:, 2]] - lv[lf[:, 0]]) * n[ij].reshape(-1, 3)[lf[:, 0]]).sum() < 0:
+        lf = lf[:, ::-1]
     P = P + n * (.0025 + up)[..., None]
     q = P.reshape(-1, 3)
     f = S.grid(nt + 1, ns)
     if (np.cross(q[f[:, 1]] - q[f[:, 0]], q[f[:, 2]] - q[f[:, 0]]) * n.reshape(-1, 3)[f[:, 0]]).sum() < 0:
         f = f[:, ::-1]
-    return dict(v=q, t=f, rgb=rgb.reshape(-1, 3), name='collar')
+    return dict(v=q, t=f, rgb=rgb.reshape(-1, 3), name='collar', under=(lv, lf, None))
 
 
 def hoop(bvh, a, b, at, wide, kind):
@@ -470,6 +476,8 @@ def cab():
         up = np.maximum(up,   .0052 * np.clip(1.25 - hand, 0, 1) * (lo > -.004))
         fingers = (np.abs(off) < .0125) & (along > long + .010) & (along < long + .034) & (np.abs((off / .0060) % 1 - .5) < .13)
         up = np.where(fingers, 0, up)
+        rim = field & (((hand > .98) & (hand < 1.40)) | (fingers & (hand < 1)))
+        c[rim] = CARNELIAN
     disc_ = R < .044
     up = np.where(disc_, .0030 + .0050 * np.sqrt(np.clip(1 - (R / .046) ** 2, 0, 1)), up)
     c[disc_ & (R < .037)] = CARNELIAN
@@ -481,7 +489,7 @@ def cab():
     p = p + .5 * (row % 2)
     ex, ez = (p % 1 - .5) * g, (q % 1 - .5) * g
     R, A = np.hypot(ex, ez), np.arctan2(ez, ex)
-    whole = side & (hi > g * (1 - q % 1) - .004) & (np.abs(s) > .36 + g * .5)
+    whole = side & (hi > g * (1 - q % 1) - .004) & (np.abs(s) - ex > .386)
     leaf = np.abs(np.cos(A * 4)) ** .5
     inlay(whole & (R < .0205) & (R > .0075) & (leaf > .52) & (np.floor(p) % 2 == 0), LAPIS)
     inlay(whole & (R < .0205) & (R > .0075) & (leaf > .52) & (np.floor(p) % 2 == 1), SKY)
@@ -566,10 +574,10 @@ PEOPLE = {
 }
 N.head_of = head_of
 P0.PEOPLE, P0.build = PEOPLE, build
-P0.LOW.update(S.COUNT, cab=2600, falcon=1500, crown=2600, cobra=1100, ribbons=500, collar=3000, jewels=2400, plaques=1100, sash=2600, skirt=2600, head=4200, hands=2200, body=3000)
+P0.LOW.update(S.COUNT, cab=2600, falcon=1500, crown=2600, cobra=1100, ribbons=500, collar=4000, jewels=2400, plaques=1100, sash=2600, skirt=2600, head=5200, hands=2200, body=5000)
 P0.FINE.update(cab=1.0, falcon=1.3, crown=1.7, cobra=1.9, collar=1.6, jewels=1.5, plaques=2.0, sash=1.2, head=2.4, coat=1.0, cloth=1.15, harness=1.35, plumes=.8, mane=.8, tail=.7)
 
-CELL = 1536
+CELL = 1280
 
 
 def pack():

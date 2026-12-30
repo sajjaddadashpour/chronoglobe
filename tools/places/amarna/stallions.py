@@ -217,6 +217,39 @@ def surface(fn, lo, hi, step, keep=None):
     return v, f
 
 
+def whole(v, f, least=400):
+    """One skin: points that lie on each other become one, and loose crumbs go."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    _, first, to = np.unique(np.round(v / 2e-5).astype(np.int64), axis=0, return_index=True, return_inverse=True)
+    v, f = v[first], to.ravel()[f]
+    f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    part = connected_components(coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), (len(v),) * 2))[1]
+    f = f[np.bincount(part[f[:, 0]])[part[f[:, 0]]] >= least]
+    used, f = np.unique(f, return_inverse=True)
+    return v[used], f.reshape(-1, 3)
+
+
+def wrap(v, f, h=.005, soft=1.1, least=.22, keep=60000):
+    """A smooth shape round loose hair, threads or feathers: the light copy of the figure is cut from it, and the strands are drawn on it."""
+    from scipy.ndimage import gaussian_filter
+    t = v[f]
+    b = np.random.default_rng(1).dirichlet((1, 1, 1), (len(f), 6))
+    p = np.concatenate([v, np.einsum('fki,fij->fkj', b, t).reshape(-1, 3)])
+    lo = v.min(0) - 5 * h
+    q = np.round((p - lo) / h).astype(int)
+    d = np.zeros(q.max(0) + 6, np.float32)
+    d[tuple(q.T)] = 1
+    d = gaussian_filter(d, soft)
+    a, g, _, _ = marching_cubes(d, least, spacing=(h,) * 3)
+    a = a + lo
+    x, y, z = (a[g[:, i]] for i in range(3))
+    if np.einsum('ij,ij->i', x - lo, np.cross(y - lo, z - lo)).sum() < 0:
+        g = g[:, ::-1]
+    a, g = whole(np.asarray(a, float), np.asarray(g, int), 60)
+    return a, g, None
+
+
 def noise(p, f, seed, n=5):
     q, out = np.asarray(p, float) * f, 0
     for i in range(n):
@@ -238,6 +271,7 @@ def solid():
         f = f[keep]
         w = v * [1, -1, 1]
         SOLID['v'], SOLID['f'] = np.concatenate([np.maximum(v, [-9, 0, -9]), np.minimum(w, [9, 0, 9])]), np.concatenate([f, f[:, ::-1] + len(v)])
+        SOLID['v'], SOLID['f'] = whole(SOLID['v'], SOLID['f'])
     return SOLID['v'], SOLID['f']
 
 
@@ -708,7 +742,13 @@ def stallion(name):
     for made, n in ((mane(h['hair'], h['seed']), 'mane'), (tail(h['hair'], h['seed']), 'tail')):
         parts.append(dict(v=put(made[0]), t=made[1], rgb=made[2], name=n))
     parts += [dict(p, v=put(p['v'])) for p in (harness()[0], *cloth(h['seed']), plumes(h['seed']))]
+    for p in parts:
+        if p['name'] in LOOSE:
+            p['under'] = wrap(p['v'], np.asarray(p['t']), *LOOSE[p['name']])
     return parts
+
+
+LOOSE = dict(mane=(.0050, 1.0, .20), tail=(.0050, 1.0, .20), fringe=(.0030, .9, .20), plumes=(.0045, 1.0, .20))
 
 
 COUNT = dict(coat=9000, hoof=500, mane=5200, tail=3400, harness=5200, cloth=2600, fringe=900, plumes=6500, **{'horse-eye': 160})

@@ -10,7 +10,7 @@
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/amarna/afar.mjs": "b46551a392e3e21528b5013ee38db27aa4e97c7eb48366a7890975a1ed070c98",
   "tools/places/amarna/after.mjs": "2b51fb2fe253d6db0472499710dd8536882731f6833ba1ae1fcf32e9cb116d80",
-  "tools/places/amarna/before.mjs": "2f765e47c536f5a863f0480c4de2abbfdc896544415975c59068a47a21170e7e",
+  "tools/places/amarna/before.mjs": "81c260221cf340d902ce5ef5753898792e852bbdf7f04a94eeb6f0834bc3a3d6",
   "tools/places/amarna/hand.mjs": "9de4d0a60305582d5425e544fcc539d817b655294fa8c0b359fc1106c5ef1441",
   "tools/places/amarna/plan.json": "67319e2ab5dade28edf673503a339c8a88e7a4913b325f9da4d8dc17ba555fbc",
   "tools/places/amarna/river.json": "c1538b78d9fbf65897015ba4c35c7e839988eb8eaa6fae63e2e0f2c7b4bf776a",
@@ -28,10 +28,10 @@
     "stela"
    ],
    "triangles": 926088,
-   "bytes": 1124404,
-   "shape": "b6a55a583f554a6401367a0db131bcfeaa69152977e6dae1693bd86842a712b6",
+   "bytes": 1112660,
+   "shape": "6949c4129518cf3fb332eca2507139fa34c0ec0068f998976df9b117ee0c2547",
    "files": {
-    "model-before.glb": "f21134f3c47f19d5794c56b6d9554b41dc25870bea52508fa540877da611767d",
+    "model-before.glb": "c90f439235e2cc8cbe399dd39cd204ed6b8724a1bf224605deb7b377bec0a23f",
     "walk-before.json": "78b2d4ce541051b27b4c153ed1326e431d398de103415ae1751b5c62c9442b8c",
     "afar-before.glb": "56ea2247eeb526e33b9778bd4fcbcc06a059366d78a22a289916690c6e037460"
    }

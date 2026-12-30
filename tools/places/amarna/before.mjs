@@ -55,7 +55,7 @@ export const HORSES = [[2.33, .50], [2.33, -.50]];
 const RINGS = [[[.225, .171, 1.363], [.225, -.152, 1.382], [1.026, .177, 1.427], [1.048, .069, 1.426]], [[.225, .171, 1.363], [.225, -.152, 1.382], [1.092, -.007, 1.456], [1.081, -.116, 1.455]]];
 function reins(put, hands) {
   const g = new Geo(); for (const [i, [hx, hy]] of HORSES.entries()) for (const s of [0, 1]) { const from = hands[i], at = q => [hx + q[0], hy + q[1], q[2]], ring = at(RINGS[i][s]), bit = at(RINGS[i][s + 2]), out = s ? -1 : 1;
-    rod(g, arc(t => t < .7 ? from.map((v, k) => mix(v, ring[k], t / .7) - (k === 2 ? .09 * Math.sin(t / .7 * Math.PI) : 0)) : ring.map((v, k) => { const q = (t - .7) / .3; return mix(v, bit[k], q) + (k === 1 ? out * .085 * Math.sin(q * Math.PI) ** .8 : k === 2 ? -.05 * Math.sin(q * Math.PI) : 0); }), 40), .0058, 6); }
+    rod(g, arc(t => t < .7 ? from.map((v, k) => mix(v, ring[k], t / .7) - (k === 2 ? .09 * Math.sin(t / .7 * Math.PI) : 0)) : ring.map((v, k) => { const q = (t - .7) / .3; return mix(v, bit[k], q) + (k === 1 ? out * .085 * Math.max(0, Math.sin(q * Math.PI)) ** .8 : k === 2 ? -.05 * Math.sin(q * Math.PI) : 0); }), 40), .0058, 6); }
   for (const h of hands) rod(g, arc(t => [h[0] - .02 - .05 * t, h[1] * (1 + .1 * t), h[2] - .02 - .30 * t + .03 * Math.sin(t * 6)], 14), .0058, 6); // the loose ends
   put('leather', g);
 }
