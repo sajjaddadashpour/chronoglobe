@@ -58,8 +58,10 @@ def problems(p):
             out.append(f'{i}: confirmed without an opened scholarly, primary or reference source')
         if e.get('evidence') == 'reconstructed' and e.get('dates') != 'reconstructed':
             out.append(f'{i}: reconstructed but does not say so in dates')
-        r = e.get('readings', [])
-        if (e.get('evidence') == 'disagree' and len(r) < 2) or any(not x.get('sources') or set(x['sources']) - set(src) for x in r):
+        r, leader = e.get('readings', []), next((x for x in p['elements'] if x['id'] == e.get('follows')), {})
+        if e.get('follows') and (r or len(leader.get('readings', [])) < 2):
+            out.append(f'{i}: follows a piece that has no readings, or has its own')
+        if (e.get('evidence') == 'disagree' and len(r) < 2 and not e.get('follows')) or any(not x.get('sources') or set(x['sources']) - set(src) for x in r):
             out.append(f'{i}: readings missing or unsourced')
         if set(e['phases']) != set(phases) or set(e['phases'].values()) - STATES:
             out.append(f'{i}: a phase has no state')

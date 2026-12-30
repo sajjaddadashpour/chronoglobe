@@ -98,13 +98,13 @@ PEOPLE = {
         face=face(nose__hump_incr=.4, cheek__bones_incr=.3)),
     'grandmother': dict(WOMAN, age=.95, build=(-.2, .3), skin=old('female'), tall=1.47, long=1.06, wide=.39, tunic=(96, 70, 62), tstripe=OCHRE, trim=CREAM, band=CREAM, belt=(CREAM, BROWN), arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, hair=(150, 144, 138), seed=9, turn=-.12, knot=1.0,
         face=face(head__age_incr=.7, nose__hump_incr=.6, cheek__volume_decr=.5)),
-    'reaper': dict(MAN, age=.25, build=(.55, -.2), skin=young('male'), tall=1.66, long=.80, tunic=CREAM, tstripe=BROWN, trim=BROWN, belt=(BROWN, OCHRE), arms=A.HOLD, palm=A.CUP, grip={'L': .8, 'R': .8}, step=.06, seed=2, beard=.35, band=CREAM,
+    'reaper': dict(MAN, bare=.70, age=.25, build=(.55, -.2), skin=young('male'), tall=1.66, long=.80, tunic=CREAM, tstripe=BROWN, trim=BROWN, belt=(BROWN, OCHRE), arms=A.HOLD, palm=A.CUP, grip={'L': .8, 'R': .8}, step=.06, seed=2, beard=.35, band=CREAM,
         face=face(nose__hump_incr=.7, head__rectangular=.3)),
-    'guard': dict(MAN, age=.40, build=(.65, .0), skin=middle('male'), tall=1.70, long=.84, tunic=(142, 48, 38), tstripe=('town', WHITE, BLUE), trim=WHITE, belt=(WHITE, BLUE), arms={'L': A.DOWN['L'], 'R': ((.04, -.12, -.26), (.27, -.22, 1.10))}, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, staff=1.95, seed=13, beard=.55, turn=-.1,
+    'guard': dict(MAN, bare=.70, age=.40, build=(.65, .0), skin=middle('male'), tall=1.70, long=.84, tunic=(142, 48, 38), tstripe=('town', WHITE, BLUE), trim=WHITE, belt=(WHITE, BLUE), arms={'L': A.DOWN['L'], 'R': ((.04, -.12, -.26), (.27, -.22, 1.10))}, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, staff=1.95, seed=13, beard=.55, turn=-.1,
         face=face(nose__hump_incr=.6, head__square=.4, cheek__bones_incr=.4)),
     'elder': dict(MAN, age=.93, build=(-.25, -.1), skin=old('male'), tall=1.61, long=1.04, tunic=(60, 78, 112), tstripe=('town', WHITE, RED), trim=RED, belt=(RED, WHITE), arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12}, hair=(168, 162, 154), seed=5, beard=.9, turn=.14, locks=dict(LOCKS, recede=.014),
         face=face(head__age_incr=.6, nose__hump_incr=.9, cheek__volume_decr=.4)),
-    'shepherd': dict(MAN, age=.0, build=(-.15, -.4), skin=young('male'), tall=1.52, long=.76, tunic=(166, 136, 96), tstripe=BROWN, trim=RED, belt=(RED, BROWN), arms={'L': A.DOWN['L'], 'R': ((.04, -.12, -.26), (.24, -.20, 1.02))}, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, staff=1.45, seed=11, step=.05, locks=dict(LOCKS, long=.05),
+    'shepherd': dict(MAN, bare=.62, age=.0, build=(-.15, -.4), skin=young('male'), tall=1.52, long=.76, tunic=(166, 136, 96), tstripe=BROWN, trim=RED, belt=(RED, BROWN), arms={'L': A.DOWN['L'], 'R': ((.04, -.12, -.26), (.24, -.20, 1.02))}, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, staff=1.45, seed=11, step=.05, locks=dict(LOCKS, long=.05),
         face=face(nose__hump_incr=.3, head__oval=.3)),
 }
 A.PEOPLE = P0.PEOPLE = PEOPLE

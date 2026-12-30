@@ -17,7 +17,7 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/<slug>/fine-<phase>.webp` | the same light, stored for every spot on walls, floors and columns. Optional. Built by `fine.py` |
 | `public/places/<slug>/sculptures.glb` | guardians, capitals and other statues, each in a near and a far version. Built by `sculptures.py` |
 | `public/places/<slug>/piece-*` | showpieces sculpted finer than the rest. Optional. Built by `pieces.py` from `pieces.json` |
-| `public/places/<slug>/crew-*` | figures that belong to one building, with pictures of their own. Optional. Listed as `crews` in place.json and fetched when a visitor is within `near` metres: `who` holds shape, x, y, z, turn and size, `things` the shapes that are no people, `solids` what blocks the way. The model and its stored light stay as they are. Example: `persepolis/treasury_people.py` |
+| `public/places/<slug>/crew-*` | figures that belong to one building, with pictures of their own. Optional. Listed as `crews` in place.json and fetched when a visitor is within `near` metres: `who` holds shape, x, y, z, turn and size, `things` the shapes that are no people, `reading` the reading they belong to, `solids` what blocks the way. The model and its stored light stay as they are. Example: `persepolis/treasury_people.py` |
 | `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
 | `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_court.py`, `relief_furniture.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
@@ -215,6 +215,9 @@ phases and sources from it, so a correction shows in both.
   - `assumed`: what the model had to choose that no source gives. Visitors see this list.
   - `bare`: optional list of materials that stay unpainted on this part even when the visitor has colour switched on.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
+  - `follows`: the id of a piece with readings. This piece then stands and goes with it, and has no switch of its own.
+  - `unroof` on a reading that takes a building away: `boxes` [x0, x1, y0, y1] and `like` [x, y, z]. Light stored inside the building is replaced there by the light of that open spot. Flames and smoke
+    (`[x, y, z, height, density, element, reading]`) go with their reading too.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
 - A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the phase with the most stops,
@@ -547,3 +550,16 @@ shell of rock, such as the cave, is hidden under single beds.
 - Keep numbers and verses out of the guide's words, or write them as words. A new entry in `guide.respell` records every clip of the place again.
 - A new age needs `fine.py` before its first pictures: without that file no crew is fetched.
 - In `Geo`, `p` and `n` are stored as x, height, minus y.
+
+## One Hill, the fifth age: the first Temple, told as about 950 BCE
+
+- `temple.mjs` holds the house, its court, the king's building site and the feast outside the gate. Every measure of the house, the pillars and the Sea comes from the first book of Kings, chapters 6 and 7, with a cubit of
+  52.5 cm; the altar's from the second book of Chronicles. The look comes from Motza, Ain Dara, Tayinat and the stone model of Khirbet Qeiyafa.
+- Nothing of this temple was ever found, and the guide says so at its first stop. The first reading is the book's house; the second is a hill where it does not stand yet. `follows` lets the inside, the court and the king's
+  yard go with it, so nothing is left behind.
+- Ours: the place on the rock, thick walls, podium, carving, paving, the court's plan, the gate, the building site, the booth, every person.
+- Solomon is honoured by Jews, Christians and Muslims (Sulayman in the Qur'an): he is spoken of and never shown. The inner room stays closed and the ark is not modelled. No offering is shown on the altar.
+- `ashlar()` lays dressed blocks along any line, with openings; `split()` turns a drawn height field into carved wood and the gold on what stands out of it. Both can serve other places.
+- Paving follows the ground as one mesh for each kind of stone: separate level slabs stood up like steps on a slope.
+- The twelve oxen under the Sea use the threshing ox as a plain mesh (`ox.json`).
+- The first stop must show the famous thing large: from the Mount of Olives this house was a few dots wide on a phone.

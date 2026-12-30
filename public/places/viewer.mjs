@@ -27,10 +27,12 @@ function look(m) { // how one part is dressed: natural, or by what is known of i
 }
 function dress() { // materials, and which readings are drawn
   const g = models[phase.id]; if (!g) return;
-  for (const m of g.userData.parts) { const r = m.userData.reading, l = look(m); m.material = view.skin(m, l); m.visible = (!m.userData.afar || !!g.userData.wide) && (!r || chosen(m.userData.element) === r) && !(m.userData.piece && !m.userData.piece.paint ? l.paint : m.userData.twin && !l.paint); /* the finest carving is bare stone; in colour our own painted statue stands there */ m.userData.solid = l.seeThrough === 1; }
-  walk.set(Object.fromEntries(place.elements.filter(e => e.readings).map(e => [e.id, chosen(e.id)]))); view.stale = dirty = true; view.reset();
+  const gone = place.elements.flatMap(e => e.readings?.find(r => r.id === chosen(e.id))?.unroof || []);
+  for (const m of g.userData.parts) { const r = m.userData.reading, l = look(m); if (m.userData.material === 'ground') { m.userData.traced ??= m.userData.fine; m.userData.fine = m.userData.traced && !gone.length; } /* the ground's own stored light still knows the building */ m.material = view.skin(m, l); m.visible = (!m.userData.afar || !!g.userData.wide) && (!r || chosen(m.userData.element) === r) && !(m.userData.piece && !m.userData.piece.paint ? l.paint : m.userData.twin && !l.paint); /* the finest carving is bare stone; in colour our own painted statue stands there */ m.userData.solid = l.seeThrough === 1; }
+  { const u = g.userData, stands = (el, r) => !r || chosen(el) === r; u.hot = u.fires.filter(f => stands(f.element, f.reading)).flatMap(f => f.at); if (u.nav?.smoke) { u.smokes ||= u.nav.smoke; if (u.smokes.some(q => q[5])) u.nav.smoke = u.smokes.filter(q => stands(q[5], q[6])); } view.unroof(g, gone); } // lamps, smoke and stored light go with the reading
+  walk.set(Object.fromEntries(place.elements.filter(e => e.readings || e.follows).map(e => [e.id, chosen(e.id)]))); view.stale = dirty = true; view.reset();
 }
-const chosen = id => reading[id] || byId[id].readings?.[0].id;
+const chosen = id => byId[id].follows ? chosen(byId[id].follows) : reading[id] || byId[id].readings?.[0].id; // `follows`: it stands and goes with another element
 async function model(id) {
   if (models[id]) return models[id]; const [g, nav] = await Promise.all([view.model(base, id), json(`${base}walk-${id}.json`)]);
   if (g.userData.parts.some(m => !byId[m.userData.element])) throw new Error('the model and its place file do not match'); g.userData.nav = nav; g.userData.crews = crews(place, id, nav); return models[id] = g;
@@ -68,7 +70,7 @@ const stood = e => { const m = (place.marks || []).find(m => m.elements.includes
 function showElement(id) {
   const e = byId[id], L = labels.labels.find(l => l.key === e.label); $('evid').hidden = true; $('card').hidden = false;
   $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(e.name)}</h2><p>${chip(e)} ${esc(place.evidence_kinds[e.evidence])}</p><p>${esc(e.what)}</p>${stood(e)}
-   <p class="soft">${esc(e.why || L.meaning)}</p>${e.readings ? picks(e) : ''}<h3>Sources</h3><ul>${e.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>
+   <p class="soft">${esc(e.why || L.meaning)}</p>${e.readings ? picks(e) : e.follows ? picks(byId[e.follows]) : ''}<h3>Sources</h3><ul>${e.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>
    ${e.assumed ? `<h3>Our estimate, not from a source</h3><ul>${e.assumed.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}`;
   $('card').scrollTop = 0; $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; if (tour) $('stop').hidden = false; }; hide(touch || innerWidth <= 900);
 }

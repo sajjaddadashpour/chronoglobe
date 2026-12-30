@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -144,7 +144,7 @@
    "id": "threshing",
    "name": "The threshing floor",
    "from": -1050,
-   "to": null,
+   "to": -961,
    "year": -1000,
    "date": "about 1000 BCE, a morning at the wheat threshing",
    "text": "The hill about 1000 BCE, the time of David: a small town, great walls whose age is argued, a ditch, and a farmer who threshes wheat beside the bare rock.",
@@ -177,6 +177,46 @@
     "radiocarbon",
     "steiner",
     "kjv",
+    "rodwell"
+   ]
+  },
+  {
+   "id": "temple",
+   "name": "The first Temple",
+   "from": -960,
+   "to": null,
+   "year": -950,
+   "date": "told as about 950 BCE, a morning at the autumn feast",
+   "text": "The hill as the book of Kings tells it, about 950 BCE: a great house of stone and cedar, the men who had to build it, and a feast. Nothing of the house has been found, and its date is argued.",
+   "start": {
+    "at": [
+     448,
+     -152
+    ],
+    "look": [
+     10,
+     -40,
+     0
+    ],
+    "above": {
+     "from": [
+      215,
+      -150,
+      60
+     ],
+     "look": [
+      26,
+      -6,
+      2
+     ],
+     "r": 420,
+     "secs": 16
+    }
+   },
+   "sources": [
+    "kjv",
+    "garfinkel",
+    "first-temple-dates",
     "rodwell"
    ]
   }
@@ -231,7 +271,8 @@
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "dates": "reconstructed"
   },
@@ -264,7 +305,8 @@
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "dates": "reconstructed"
   },
@@ -292,7 +334,8 @@
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -326,7 +369,8 @@
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "dates": "reconstructed"
   },
@@ -358,7 +402,8 @@
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "readings": [
     {
@@ -400,7 +445,8 @@
     "hill": "standing",
     "town": "absent",
     "letters": "absent",
-    "threshing": "absent"
+    "threshing": "absent",
+    "temple": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -424,7 +470,8 @@
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -452,7 +499,8 @@
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -480,7 +528,8 @@
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    }
   },
   {
@@ -503,7 +552,8 @@
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -532,7 +582,8 @@
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -557,7 +608,8 @@
     "hill": "standing",
     "town": "absent",
     "letters": "absent",
-    "threshing": "absent"
+    "threshing": "absent",
+    "temple": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -592,7 +644,8 @@
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "readings": [
     {
@@ -644,7 +697,8 @@
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "readings": [
     {
@@ -692,7 +746,8 @@
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "dates": "reconstructed"
   },
@@ -716,7 +771,8 @@
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -745,7 +801,8 @@
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -769,7 +826,8 @@
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -797,7 +855,8 @@
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -831,7 +890,8 @@
     "hill": "absent",
     "town": "absent",
     "letters": "standing",
-    "threshing": "absent"
+    "threshing": "absent",
+    "temple": "absent"
    }
   },
   {
@@ -854,7 +914,8 @@
     "hill": "absent",
     "town": "absent",
     "letters": "standing",
-    "threshing": "absent"
+    "threshing": "absent",
+    "temple": "absent"
    }
   },
   {
@@ -887,7 +948,8 @@
     "hill": "absent",
     "town": "absent",
     "letters": "standing",
-    "threshing": "absent"
+    "threshing": "absent",
+    "temple": "absent"
    }
   },
   {
@@ -917,7 +979,8 @@
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "readings": [
     {
@@ -984,7 +1047,8 @@
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    }
   },
   {
@@ -1007,6 +1071,10 @@
     {
      "id": "ditch-reading",
      "says": "In use by the late 9th century BCE at the latest."
+    },
+    {
+     "id": "ditch-doubt",
+     "says": "One author disputes the ditch: he reads the rock differently."
     }
    ],
    "why": "The ditch is certain. When it was begun is not.",
@@ -1014,7 +1082,8 @@
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "standing"
    },
    "dates": "reconstructed"
   },
@@ -1039,7 +1108,8 @@
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "absent"
    }
   },
   {
@@ -1072,7 +1142,270 @@
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
-    "threshing": "standing"
+    "threshing": "standing",
+    "temple": "absent"
+   }
+  },
+  {
+   "id": "first-temple",
+   "building": "land",
+   "name": "The first Temple",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A house of dressed stone, inside 60 cubits long, 20 wide and 30 high (about 31 by 10 by 16 metres), with a porch, two pillars of bronze, and three floors of small rooms round it.",
+   "assumed": [
+    "A cubit of 52.5 centimetres.",
+    "That the rock lies under the innermost room.",
+    "The thick walls, the high floor and its steps, the roof, the edge of stepped stones.",
+    "That the two pillars carry the roof of the porch.",
+    "All carving."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "1 Kings 6 and 7: every measure that we use."
+    },
+    {
+     "id": "garfinkel",
+     "says": "How the measures fit temples that were found."
+    },
+    {
+     "id": "first-temple-dates",
+     "says": "The dates that have been proposed."
+    },
+    {
+     "id": "where",
+     "says": "The places that have been proposed."
+    }
+   ],
+   "why": "It is known from books. No piece of the building has been found, and the hill has hardly been dug. That a temple stood here before the Babylonians came, hardly any scholar doubts. When it was built, by whom, and how large, is argued.",
+   "readings": [
+    {
+     "id": "house",
+     "name": "As the book of Kings describes it",
+     "says": "The book says that Solomon built it in seven years. Yosef Garfinkel and Madeleine Mumcuoglu hold that its plan belongs to this age. David Ussishkin thinks that it may have been small at first.",
+     "sources": [
+      "kjv",
+      "garfinkel",
+      "first-temple-dates"
+     ]
+    },
+    {
+     "id": "not-yet",
+     "name": "Not there yet",
+     "unroof": [
+      {
+       "boxes": [
+        [
+         -30,
+         94,
+         -42,
+         42
+        ],
+        [
+         -6,
+         62,
+         -126,
+         -72
+        ]
+       ],
+       "like": [
+        74,
+        -66,
+        3
+       ]
+      }
+     ],
+     "says": "Fabio Porzia and Corinne Bonnet think of the 8th century BCE; Israel Finkelstein and Neil Asher Silberman see no evidence that Solomon built it. On this reading the top of the hill is open on this morning.",
+     "sources": [
+      "first-temple-dates",
+      "remnants"
+     ]
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "standing"
+   }
+  },
+  {
+   "id": "temple-inside",
+   "building": "land",
+   "name": "The great room of the Temple",
+   "follows": "first-temple",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "Walls of cedar with cherubim, palms and open flowers, laid with gold; a floor of fir; ten lamp stands, a table with bread, a small altar; and a closed door.",
+   "assumed": [
+    "How the carving looked. Winged guardians beside a palm are known from ivories and stones of this age.",
+    "Gold only on what stands out. The book lays gold on everything, even the floor.",
+    "The five frames of the inner door, after the stone model of Qeiyafa.",
+    "The five steps."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "1 Kings 6:15 to 35 and 7:48 to 50."
+    },
+    {
+     "id": "garfinkel",
+     "says": "The frames of the doors and the higher inner room."
+    }
+   ],
+   "why": "Known only from the book. The door stays closed: we do not know what the inner room looked like, and it was not a place for visitors.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "standing"
+   }
+  },
+  {
+   "id": "temple-court",
+   "building": "land",
+   "name": "The court: the Sea, the ten basins, the altar",
+   "follows": "first-temple",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A great basin of bronze on twelve oxen, ten cubits wide and five high; ten basins on wheels; an altar; and a wall of three rows of dressed stone and one of cedar beams.",
+   "assumed": [
+    "The size and course of the court, and its southern gate.",
+    "The altar after the measure in Chronicles: 20 cubits square, 10 high. The book of Kings gives none.",
+    "The oxen, small working oxen of the hills."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "1 Kings 6:36 and 7:23 to 39; 2 Chronicles 4."
+    },
+    {
+     "id": "rodwell",
+     "says": "Sura 34: a fountain of molten brass, and dishes large as tanks."
+    }
+   ],
+   "why": "Known only from books. A court with an altar before the door was found at Motza.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "standing"
+   }
+  },
+  {
+   "id": "kings-yard",
+   "building": "land",
+   "name": "The king’s house, still being built",
+   "follows": "first-temple",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Walls of large dressed stones, pillars and beams of cedar, a stack of logs, a stone on a sledge.",
+   "assumed": [
+    "Its place. The book does not say where it stood.",
+    "Everything that is seen."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "1 Kings 7:1 to 12: thirteen years of work, a hall of 100 by 50 cubits, pillars and beams of cedar. 1 Kings 5 and 9: the men who had to work."
+    }
+   ],
+   "why": "Known only from the book.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "standing"
+   }
+  },
+  {
+   "id": "feast",
+   "building": "land",
+   "name": "A booth, a mat and a fig tree",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A family outside the gate, with bread, figs and a roof of green branches.",
+   "assumed": [
+    "All of it.",
+    "The tree, which is an olive tree."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "1 Kings 4:25 and 8:65 to 66. Booths at the autumn feast: Leviticus 23."
+    }
+   ],
+   "why": "A picture for a sentence in the book.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "standing"
+   }
+  },
+  {
+   "id": "temple-people",
+   "building": "land",
+   "name": "A family at the feast, and a stranger",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A mother and her child; a traveller.",
+   "assumed": [
+    "Every face, body and pose. None of them is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "1 Kings 5, 7, 8 and 9."
+    },
+    {
+     "id": "timna",
+     "says": "Woollen cloth of this time, with stripes of red and blue."
+    }
+   ],
+   "why": "We do not show King Solomon. He is honoured by Jews, Christians and Muslims, and what he looked like is not known.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "standing"
+   }
+  },
+  {
+   "id": "temple-keepers",
+   "building": "land",
+   "follows": "first-temple",
+   "name": "The men who built and served",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A stonecutter, a tired man, an overseer; a man who polishes bronze; a priest in white linen.",
+   "assumed": [
+    "Every face, body and pose. None of them is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "1 Kings 5, 7, 8 and 9."
+    },
+    {
+     "id": "timna",
+     "says": "Woollen cloth of this time, with stripes of red and blue."
+    }
+   ],
+   "why": "We do not show King Solomon. He is honoured by Jews, Christians and Muslims, and what he looked like is not known.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "standing"
    }
   }
  ],
@@ -1176,6 +1509,35 @@
    "sources": [
     "kjv"
    ]
+  },
+  {
+   "name": "King Solomon",
+   "why": "We speak of him and do not show him. No picture of him from his time is known, and many people hold that a prophet should not be pictured.",
+   "sources": [
+    "kjv",
+    "rodwell"
+   ]
+  },
+  {
+   "name": "The ark and the innermost room",
+   "why": "The book tells what stood behind the closed door: two cherubim, and the ark with two tables of stone. Nobody knows what they looked like, and the room was closed to visitors. So is ours.",
+   "sources": [
+    "kjv"
+   ]
+  },
+  {
+   "name": "The offerings on the altar",
+   "why": "The book counts thousands of sheep and oxen at the feast. We show the altar and its smoke, and leave out the killing.",
+   "sources": [
+    "kjv"
+   ]
+  },
+  {
+   "name": "Two old beams",
+   "why": "Among old timber from repairs of the Aqsa mosque, two beams are said to be about as old as the first Temple. In which house they were first used is not known.",
+   "sources": [
+    "beams"
+   ]
   }
  ],
  "marks": [],
@@ -1200,7 +1562,14 @@
   "great-house",
   "ditch",
   "threshing-floor",
-  "farm-people"
+  "farm-people",
+  "first-temple",
+  "temple-inside",
+  "temple-court",
+  "kings-yard",
+  "feast",
+  "temple-people",
+  "temple-keepers"
  ],
  "finds": [],
  "music": [],
@@ -1395,6 +1764,22 @@
     "gazelle-graze",
     42,
     -201,
+    3.6,
+    1
+   ]
+  ],
+  "temple": [
+   [
+    "gazelle",
+    360,
+    -196,
+    2.2,
+    1
+   ],
+   [
+    "gazelle-graze",
+    352,
+    -203,
     3.6,
     1
    ]
@@ -3055,6 +3440,369 @@
      }
     ]
    }
+  ],
+  "temple": [
+   {
+    "title": "A house on the hill",
+    "at": [
+     98,
+     -52
+    ],
+    "look": [
+     24,
+     -6,
+     3
+    ],
+    "via": [],
+    "elements": [
+     "first-temple",
+     "temple-court",
+     "kings-yard",
+     "houses",
+     "town-wall"
+    ],
+    "text": "This is Jerusalem, told as about nine hundred and fifty before the Common Era. You stand high on the hill. The town lies below you, further down the ridge. Now look up to the top. Where a farmer threshed his wheat, there is a great house. The book of Kings says that Solomon built it, the son of David: the first Temple. Before we go in, we must be honest. Not one stone of it has been found. The hill has hardly been dug, because it is holy to so many. What you see is the book’s own measures, built with the help of temples that were found nearby. Some scholars think it was smaller, or came later. Others think that the book remembers well.",
+    "know": "The year is counted from the book. The place on the hill is our choice among several.",
+    "shows": [
+     {
+      "on": "The town lies below",
+      "look": [
+       -10,
+       -490,
+       -60
+      ]
+     },
+     {
+      "on": "Now look up to",
+      "look": [
+       24,
+       -6,
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The men who carried",
+    "at": [
+     32.6,
+     -80.6
+    ],
+    "look": [
+     36.4,
+     -86.2,
+     -4.9
+    ],
+    "via": [
+     [
+      92,
+      -70
+     ],
+     [
+      74,
+      -82
+     ],
+     [
+      52,
+      -81
+     ]
+    ],
+    "elements": [
+     "kings-yard",
+     "temple-keepers"
+    ],
+    "text": "A second house is growing here, for the king himself. The book is proud of these works, and still it keeps the count: thirty thousand men sent to Lebanon in turns, seventy thousand who carried, eighty thousand who cut stone. It also says who had no choice. The children of the Amorites, the Hittites, the Jebusites were put to forced labour. How many were hurt, or never came home, no book says. When the king is dead, the people say to his son: Thy father made our yoke grievous. He will not listen, and the kingdom breaks in two. Look at this man’s hands. Whatever shines on this hill, hands like these have carried it.",
+    "know": "First book of Kings, chapters five, nine and twelve. The numbers are the book’s own.",
+    "shows": [
+     {
+      "on": "A second house is",
+      "look": [
+       30,
+       -94,
+       -3
+      ]
+     },
+     {
+      "on": "Look at this man",
+      "look": [
+       35.4,
+       -82.2,
+       -5.2
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Under the fig tree",
+    "at": [
+     58.2,
+     -50.4
+    ],
+    "look": [
+     59.6,
+     -44.2,
+     -4.6
+    ],
+    "via": [
+     [
+      46,
+      -79
+     ],
+     [
+      54,
+      -66
+     ]
+    ],
+    "elements": [
+     "feast",
+     "temple-people",
+     "first-temple"
+    ],
+    "text": "But today is a feast. In the autumn, the book says, the people came up and stayed for seven days, and then for seven more. This family has walked since yesterday. They have bread, and figs, and a roof of green branches. The same book that counts the carriers also says: Judah and Israel dwelt safely, every man under his vine and under his fig tree. Perhaps it was never quite like that. But somebody wrote it down as the best thing he could say about a time. Not that they had won. That nobody was afraid. And when the feast was over, they went home, joyful and glad of heart.",
+    "know": "First book of Kings, chapters four and eight. The family is ours.",
+    "shows": [
+     {
+      "on": "This family has walked",
+      "look": [
+       60.4,
+       -45.6,
+       -5.0
+      ]
+     },
+     {
+      "on": "And when the feast",
+      "look": [
+       53,
+       -33,
+       -2.5
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A sea of bronze",
+    "at": [
+     51.6,
+     -21.6
+    ],
+    "look": [
+     46,
+     -14.5,
+     -1.0
+    ],
+    "via": [
+     [
+      52.5,
+      -44
+     ],
+     [
+      52.5,
+      -34
+     ],
+     [
+      52.5,
+      -26
+     ]
+    ],
+    "elements": [
+     "temple-court",
+     "temple-keepers"
+    ],
+    "text": "Twelve oxen carry a sea. That is its name: the Sea. Ten cubits wide, cast in bronze, its brim like the flower of a lily. Here the priests washed. The book tells us who made it. No prince. Hiram, a widow’s son, whose father was a man of Tyre: half a foreigner, and a master of his craft. The Qur’an knows this work too. There, molten brass flows for Solomon, and the jinn make for him lofty halls, and dishes large as tanks. Two books, and both remember the metal, and the wonder. Nothing of it was found. A later king took away the oxen, and the Babylonians broke the rest.",
+    "know": "First book of Kings, chapter seven. Qur’an, Sura thirty-four. The altar behind you follows the book of Chronicles.",
+    "shows": [
+     {
+      "on": "Twelve oxen carry a",
+      "look": [
+       46,
+       -14.5,
+       -1.4
+      ]
+     },
+     {
+      "on": "Two books, and both",
+      "look": [
+       46.5,
+       -15,
+       -0.4
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Two pillars, and neighbours",
+    "at": [
+     47.2,
+     -4.6
+    ],
+    "look": [
+     34,
+     0,
+     3.6
+    ],
+    "via": [
+     [
+      53.4,
+      -15
+     ],
+     [
+      52.2,
+      -8
+     ]
+    ],
+    "elements": [
+     "first-temple"
+    ],
+    "text": "Two pillars of bronze, and each has a name: Jachin and Boaz. They carry lilies, and four hundred pomegranates. This house was not alone in the world. A porch, a long room, a small dark room at the end: the same plan was found at Tayinat and Ain Dara, far in the north, and at Motza, two hours on foot from here. At Ain Dara, lions stood by the door, and footprints a metre long were cut into the floor, as if a god had just walked in. For more than two and a half thousand years it lay under its hill. Then, in January two thousand and eighteen, it was bombed from the air. The nearest sister of this house was broken in our own time.",
+    "know": "What the names of the pillars mean is argued. Whether they carried a roof is argued too.",
+    "shows": [
+     {
+      "on": "Two pillars of bronze",
+      "look": [
+       33.5,
+       0,
+       7
+      ]
+     },
+     {
+      "on": "A porch, a long",
+      "look": [
+       29,
+       0,
+       1.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The closed door",
+    "at": [
+     18.6,
+     -0.7
+    ],
+    "look": [
+     5.6,
+     0,
+     1.5
+    ],
+    "via": [
+     [
+      45,
+      0
+     ],
+     [
+      40.5,
+      0
+     ],
+     [
+      34,
+      0
+     ],
+     [
+      28.4,
+      0
+     ],
+     [
+      23,
+      -0.4
+     ]
+    ],
+    "elements": [
+     "temple-inside",
+     "temple-keepers"
+    ],
+    "text": "Be still for a moment. While this house was in building, the book says, there was neither hammer nor axe heard in it. The stones came ready. Cedar, palms, open flowers, winged guardians, ten lamps. Behind that door lies a room as high as it is wide. In it, says the book, two cherubim spread their wings over the ark, and in the ark were two tables of stone, and nothing else. We do not open the door. It was not for visitors, and nobody knows how it looked. The king himself, the book says, stood outside and asked: Will God indeed dwell on the earth? Behold, the heaven of heavens cannot contain thee; how much less this house.",
+    "know": "First book of Kings, chapters six and eight. We shortened his words a little.",
+    "shows": [
+     {
+      "on": "Cedar, palms, open flowers",
+      "look": [
+       12,
+       4.9,
+       1.6
+      ]
+     },
+     {
+      "on": "Behind that door lies",
+      "look": [
+       5.6,
+       0,
+       2.2
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The stranger’s prayer",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     27,
+     -11,
+     2.6
+    ],
+    "via": [
+     [
+      23,
+      -0.4
+     ],
+     [
+      28.4,
+      0
+     ],
+     [
+      34,
+      0
+     ],
+     [
+      40.5,
+      0
+     ],
+     [
+      41.6,
+      -9
+     ],
+     [
+      39,
+      -19
+     ],
+     [
+      30,
+      -20.4
+     ],
+     [
+      20,
+      -20.2
+     ]
+    ],
+    "elements": [
+     "first-temple",
+     "temple-court",
+     "temple-people"
+    ],
+    "text": "We stand where we always stand. If we have guessed rightly, the rock is now inside this house. On the day of the feast, says the book, the king prayed for his people. And then for somebody else: for a stranger, that is not of thy people, but cometh out of a far country. Hear him too, he asks. Keep that sentence. We will need it. Soon the gold is gone: a Pharaoh comes and takes it, says the book. Did Solomon build this house, or a later king? Touch the wall, and you can take it away. That a temple stood here for a long time, and that people loved it, hardly any scholar doubts. How it ended, we will see.",
+    "know": "First book of Kings, chapters eight and fourteen.",
+    "shows": [
+     {
+      "on": "And then for somebody",
+      "look": [
+       14.4,
+       -20.2,
+       -1.0
+      ]
+     },
+     {
+      "on": "Did Solomon build this",
+      "look": [
+       24,
+       -12,
+       2.5
+      ]
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -3508,7 +4256,7 @@
    "opened": "yes",
    "cite": "The King James Version of the Bible, 1611, Project Gutenberg",
    "url": "https://www.gutenberg.org/ebooks/10",
-   "note": "Joshua 15:63; 2 Samuel 5, 12 and 24; 1 Chronicles 21; 2 Chronicles 3:1. The words we quote are from here."
+   "note": "Joshua 15:63; 2 Samuel 5, 12 and 24; 1 Kings 4 to 9, 12 and 14; 2 Kings 16 and 25; 1 Chronicles 21; 2 Chronicles 3 and 4. The words we quote are from here."
   },
   {
    "id": "rodwell",
@@ -3516,7 +4264,87 @@
    "opened": "yes",
    "cite": "J. M. Rodwell, The Koran, 1861, Project Gutenberg",
    "url": "https://www.gutenberg.org/ebooks/2800",
-   "note": "Sura 38, verses 20 to 25: the two men who come to David, the ninety-nine ewes and the one."
+   "note": "Sura 38, verses 20 to 25: the two men who come to David, the ninety-nine ewes and the one. Sura 34, verses 11 and 12: the molten brass and the lofty halls of Solomon."
+  },
+  {
+   "id": "garfinkel",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Y. Garfinkel and M. Mumcuoglu, The Temple of Solomon in Iron Age context, Religions 10, 2019",
+   "url": "https://www.mdpi.com/2077-1444/10/3/198",
+   "note": "The measures of the book of Kings beside the temples of Motza, Ain Dara and Tayinat and the stone model of Qeiyafa. The authors hold that the book remembers a real house of this age."
+  },
+  {
+   "id": "remnants",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Archaeological remnants of the Jerusalem Temple, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Archaeological_remnants_of_the_Jerusalem_Temple",
+   "note": "What has been found of the time of the first Temple, what is a forgery or doubtful, and who dates the building to when."
+  },
+  {
+   "id": "first-temple-dates",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Solomon’s Temple, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Solomon%27s_Temple",
+   "note": "Who thinks that it was built when, from the 10th century BCE to the 8th or later. We know the works of Porzia and Bonnet, Ussishkin, and Finkelstein and Silberman only from here."
+  },
+  {
+   "id": "mount-2007",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "First Temple-era artifacts found on the Temple Mount, The Times of Israel, 2016",
+   "url": "https://www.timesofisrael.com/archaeologists-reveal-first-solomons-temple-era-artifacts-ever-found-on-temple-mount/",
+   "note": "Pieces of bowls and jars, bones and olive stones of the 8th to 6th century BCE from a trench of 2007, about 120 metres from the rock."
+  },
+  {
+   "id": "motza-temple",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "A temple at Motza in the time of the first Temple, The Times of Israel, 2020",
+   "url": "https://www.timesofisrael.com/in-first-temple-era-judah-another-massive-temple-was-in-use-outside-jerusalem/",
+   "note": "The temple of the ninth century BCE at Motza, about two thirds as large as the one in the book, seven kilometres from the old town."
+  },
+  {
+   "id": "ain-dara",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ain Dara, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ain_Dara_(archaeological_site)",
+   "note": "The plan of the temple in northern Syria, its lions and footprints, and the damage by air strikes in January 2018."
+  },
+  {
+   "id": "where",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "On the location of the Temple, templemount.org",
+   "url": "https://templemount.org/theories.html",
+   "note": "Where the Temple may have stood: over the rock, about a hundred metres north of it, or south of it."
+  },
+  {
+   "id": "shoshenq",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "K. Wilson, The campaign of Pharaoh Shoshenq I in Palestine, The Bible and Interpretation",
+   "url": "https://bibleinterp.arizona.edu/node/3423",
+   "note": "The Pharaoh whom the book calls Shishak, and his list at Karnak."
+  },
+  {
+   "id": "beams",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "New life for ancient forgotten beams, Temple Mount Sifting Project, 2018",
+   "url": "https://tmsifting.org/en/2018/01/31/new-year-for-the-trees-new-life-for-ancient-forgotten-beams/",
+   "note": "Old beams from repairs of the Aqsa mosque. Two of them are said to be about as old as the first Temple. Where they were first used is not known."
+  },
+  {
+   "id": "ditch-doubt",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "An article on the walls of the Ophel, Palestine Exploration Quarterly, 2024",
+   "url": "https://doi.org/10.1080/00310328.2024.2370139",
+   "note": "The author disputes the ditch: the rock along the eastern edge would leave no room for it. We could read only parts."
   }
  ],
  "crews": [
@@ -3854,6 +4682,143 @@
      -17.24,
      -1.85,
      -0.43,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "temple",
+   "element": "temple-keepers",
+   "reading": "house",
+   "phases": [
+    "temple"
+   ],
+   "at": [
+    33,
+    -83
+   ],
+   "near": 70,
+   "who": [
+    [
+     "hewer",
+     36.0,
+     -83.55,
+     -5.53,
+     -0.98,
+     1
+    ],
+    [
+     "labourer",
+     33.7,
+     -85.0,
+     -5.58,
+     1.82,
+     1
+    ],
+    [
+     "foreman",
+     30.2,
+     -84.6,
+     -5.66,
+     -2.01,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "temple",
+   "element": "temple-people",
+   "phases": [
+    "temple"
+   ],
+   "at": [
+    56,
+    -32
+   ],
+   "near": 60,
+   "who": [
+    [
+     "mother",
+     60.0,
+     -44.9,
+     -6.08,
+     -0.61,
+     1
+    ],
+    [
+     "child",
+     61.2,
+     -45.3,
+     -6.2,
+     -2.94,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "temple",
+   "element": "temple-keepers",
+   "reading": "house",
+   "phases": [
+    "temple"
+   ],
+   "at": [
+    56,
+    -32
+   ],
+   "near": 60,
+   "who": [
+    [
+     "smith",
+     50.35,
+     -16.4,
+     -3.97,
+     2.73,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "temple",
+   "element": "temple-keepers",
+   "reading": "house",
+   "phases": [
+    "temple"
+   ],
+   "at": [
+    16,
+    -9
+   ],
+   "near": 60,
+   "who": [
+    [
+     "priest",
+     12.3,
+     1.5,
+     -0.53,
+     0.35,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "temple",
+   "element": "temple-people",
+   "phases": [
+    "temple"
+   ],
+   "at": [
+    16,
+    -9
+   ],
+   "near": 60,
+   "who": [
+    [
+     "stranger",
+     14.2,
+     -18.4,
+     -1.73,
+     1.25,
      1
     ]
    ]

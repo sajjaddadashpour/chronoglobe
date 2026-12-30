@@ -42,12 +42,20 @@ class OneHill(unittest.TestCase):
         """David is spoken of and never drawn: the place says so, and no figure of any company carries his name."""
         p = rules.load(SLUG)
         self.assertIn('King David', [n['name'] for n in p['not_shown']])
-        self.assertFalse([w[0] for c in p['crews'] for w in c['who'] if w[0].lower() in ('david', 'dawud', 'king')])
+        self.assertFalse([w[0] for c in p['crews'] for w in c['who'] if w[0].lower() in ('david', 'dawud', 'solomon', 'sulayman', 'king')])
+        self.assertTrue(any('Solomon' in n['name'] for n in p['not_shown']))
 
     def test_what_is_argued_about_the_time_of_david_can_be_switched(self):
         e = {x['id']: x for x in rules.load(SLUG)['elements']}
         for i in ('stepped-stones', 'great-house', 'spring-tower'):
             self.assertGreater(len(e[i]['readings']), 1, i)
+
+    def test_the_first_temple_can_be_switched_off_whole(self):
+        """Not one stone of it was found. Whoever doubts it can take it away, and then nothing of it stays behind."""
+        e = {x['id']: x for x in rules.load(SLUG)['elements']}
+        self.assertGreater(len(e['first-temple']['readings']), 1)
+        for i in ('temple-inside', 'temple-court', 'kings-yard', 'temple-keepers'):
+            self.assertEqual(e[i].get('follows'), 'first-temple', i)
 
 
 if __name__ == '__main__':

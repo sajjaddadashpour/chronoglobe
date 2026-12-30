@@ -121,9 +121,9 @@ GRIP = {'L': .9, 'R': .9}
 PEOPLE = {
     'farmer': dict(MAN, age=.74, build=(.15, .2), skin=N.middle('male'), tall=1.66, long=1.06, wide=.40, tunic=INDIGO, tstripe=(222, 210, 182), trim=MADDER, belt=(MADDER, CREAM), arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .10}, hair=(122, 114, 106), seed=41, beard=1.0, band=CREAM,
         face=face(nose__hump_incr=.6, head__oval=.4, cheek__bones_incr=.3)),
-    'winnower': dict(MAN, age=.22, build=(.6, -.2), skin=N.young('male'), tall=1.62, long=.80, tunic=UNDYED, tstripe=BROWN, trim=BROWN, belt=(BROWN, CREAM), arms={'L': ((.05, .03, -.25), (.40, .16, 1.30)), 'R': ((.03, -.10, -.26), (.24, -.16, .98))}, palm={'L': (0, -.3, 1), 'R': (0, .4, 1)}, grip=GRIP, fork=True, step=.10, seed=43, beard=.35, band=MADDER,
+    'winnower': dict(MAN, bare=.74, age=.22, build=(.6, -.2), skin=N.young('male'), tall=1.62, long=.80, tunic=UNDYED, tstripe=BROWN, trim=BROWN, belt=(BROWN, CREAM), arms={'L': ((.05, .03, -.25), (.40, .16, 1.30)), 'R': ((.03, -.10, -.26), (.24, -.16, .98))}, palm={'L': (0, -.3, 1), 'R': (0, .4, 1)}, grip=GRIP, fork=True, step=.10, seed=43, beard=.35, band=MADDER,
         face=face(nose__hump_incr=.5, head__rectangular=.3)),
-    'driver': dict(MAN, age=.0, build=(-.05, -.4), skin=N.young('male'), tall=1.44, long=.74, tunic=MADDER, tstripe=CREAM, trim=CREAM, belt=(CREAM, INDIGO), arms={'L': A.DOWN['L'], 'R': ((.04, -.12, -.26), (.26, -.20, .98))}, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, staff=1.55, seed=45, step=.08,
+    'driver': dict(MAN, bare=.62, age=.0, build=(-.05, -.4), skin=N.young('male'), tall=1.44, long=.74, tunic=MADDER, tstripe=CREAM, trim=CREAM, belt=(CREAM, INDIGO), arms={'L': A.DOWN['L'], 'R': ((.04, -.12, -.26), (.26, -.20, .98))}, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, staff=1.55, seed=45, step=.08,
         face=face(head__oval=.6, eyes__scale_incr=.3)),
     'sifter': dict(WOMAN, age=.34, build=(.15, .1), skin=N.young('female'), tall=1.57, long=1.10, wide=.38, tunic=CREAM, tstripe=('town', MADDER, INDIGO), trim=MADDER, band=MADDER, belt=(MADDER, CREAM), arms=A.HOLD, palm=A.CUP, grip={'L': .35, 'R': .35}, sieve=True, seed=47, nod=.22,
         face=face(cheek__bones_incr=.3, nose__hump_incr=.4)),

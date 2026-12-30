@@ -392,7 +392,7 @@ def build(name, who):
             out = cloth('shawl', hit, hf, v, f, frames=170, move=60, bend=.03, mass=.45, stiff=12, friction=30)
             garment('shawl', out, f, flat, woven(who['shawl'], who.get('sstripe')), lambda q: step(.313, .319, np.maximum(np.abs(q[..., 0]), np.abs(q[..., 1]))), who['trim2'])
         up = z0[faces]
-        bare = (np.abs(B.v[faces, 1]).min(1) > .17) & (up.min(1) > K * .75) | (up.max(1) < (.20 if kneel else .50)) | (up.min(1) > K * (.84 if who['dress'] == 'tunic' or who.get('under') else .66))  # what no cloth covers
+        bare = (np.abs(B.v[faces, 1]).min(1) > .17) & (up.min(1) > K * .75) | (up.max(1) < (.20 if kneel else who.get('bare', .50))) | (up.min(1) > K * (.84 if who['dress'] == 'tunic' or who.get('under') else .66))  # what no cloth covers
 
     # ---------- skin ----------
     skin = skin_of(who)

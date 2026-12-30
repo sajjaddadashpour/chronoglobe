@@ -8,7 +8,7 @@ const CELL = 8;
 export const inPoly = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 
 // The companies of figures of one phase (`crews` in place.json): their people and tables join the walls, so that nobody walks through them.
-export const crews = (place, phase, nav) => { const L = (place.crews || []).filter(c => c.phases.includes(phase)); for (const c of L) { for (const [, x, y, z] of c.who.filter(w => !c.things?.includes(w[0]))) nav.posts.push({ c: [x, y, .2], z, h: z + 1.7 }); for (const [a, b, d, e, z, h] of c.solids || []) nav.solids.push({ b: [a, b, d, e], z, h }); } return L.map(c => ({ ...c })); };
+export const crews = (place, phase, nav) => { const L = (place.crews || []).filter(c => c.phases.includes(phase)); for (const c of L) { for (const [, x, y, z] of c.who.filter(w => !c.things?.includes(w[0]))) nav.posts.push({ c: [x, y, .2], z, h: z + 1.7, ...(c.reading ? { r: c.reading } : {}) }); for (const [a, b, d, e, z, h] of c.solids || []) nav.solids.push({ b: [a, b, d, e], z, h }); } return L.map(c => ({ ...c })); };
 
 export class Walk {
   constructor(nav, readings = {}) { this.nav = nav; this.set(readings); }
