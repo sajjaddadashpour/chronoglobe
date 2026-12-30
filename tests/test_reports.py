@@ -13,7 +13,6 @@ from unittest import mock
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import reports  # noqa: E402
-import server  # noqa: E402
 
 BAGHDAD = {'at': '33.31,44.37', 'year': '1500', 'wrong': 'holder'}
 
@@ -21,6 +20,8 @@ BAGHDAD = {'at': '33.31,44.37', 'year': '1500', 'wrong': 'holder'}
 class Reports(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        global server
+        import server       # here and not above: test_submit.py sets the environment that server.py reads when it is first imported
         cls.srv = ThreadingHTTPServer(('127.0.0.1', 0), server.H)
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
 
