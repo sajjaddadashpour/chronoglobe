@@ -1,5 +1,5 @@
 {
- "_doc": "125 great cities, for tools/check/great_cities.py: 2538 readings between 1500 BC and 1960. Readers (AIs) wrote down who held each city before they saw any map: 26 cities on 27 December 2026, the others on 29 December. maps: year -> [who held it, what the map shows, verdict]. first: year -> [what the map showed when it was read, verdict then]. The sources of the readings that were wrong stand in data/changelog.json, in the entries of 2026-12-27 that begin with 'dynasties' and those of 2026-12-29 that begin with 'cities' or 'near-east', and those of 2026-12-30 that begin with 'names' or 'nameless', and those of 2026-12-30 that begin with 'names' or 'nameless'; the others rest on the readers' own knowledge, which was not checked line by line.",
+ "_doc": "125 great cities, for tools/check/great_cities.py: 2538 readings between 1500 BC and 1960. Readers (AIs) wrote down who held each city before they saw any map: 26 cities on 27 December 2026, the others on 29 December. maps: year -> [who held it, what the map shows, verdict]. first: year -> [what the map showed when it was read, verdict then]. The sources of the readings that were wrong stand in data/changelog.json, in the entries of 2026-12-27 that begin with 'dynasties' and those of 2026-12-29 that begin with 'cities' or 'near-east', and those of 2026-12-30 that begin with 'names', 'nameless' or 'finds', and those of 2026-12-30 that begin with 'names', 'nameless' or 'finds'; the others rest on the readers' own knowledge, which was not checked line by line.",
  "cities": {
   "Rome": {
    "lat": 41.89,
@@ -99,7 +99,7 @@
     "-400": ["Byzantion", "Odrysian Kingdom", "close"],
     "-323": ["Byzantion", "Empire of Alexander", "right"],
     "-300": ["Byzantion", "Kingdom of Lysimachus", "right"],
-    "-200": ["Byzantion", "?", "right"],
+    "-200": ["Byzantion", "Greek cities of the Black Sea", "right"],
     "-100": ["Byzantion", "Thracians", "close"],
     "-1": ["Roman Empire", "Odrysian Kingdom", "close"],
     "100": ["Roman Empire", "Roman Empire", "right"],
@@ -122,6 +122,7 @@
    },
    "first": {
     "-400": ["Achaemenid Empire", "wrong"],
+    "-200": ["?", "right"],
     "-100": ["Dacians", "wrong"],
     "1400": ["Ottoman Empire", "wrong"]
    }
@@ -1499,9 +1500,9 @@
     "-300": ["Saba", "Saba", "right"],
     "-200": ["Saba", "Saba", "right"],
     "-100": ["Saba", "Saba", "right"],
-    "-1": ["Saba", "Himyarite Kingdom", "close"],
-    "100": ["Saba", "Himyarite Kingdom", "close"],
-    "200": ["Saba", "Himyarite Kingdom", "close"],
+    "-1": ["Saba", "Saba", "right"],
+    "100": ["Saba", "Saba", "right"],
+    "200": ["Saba", "Saba", "right"],
     "300": ["Himyar", "Himyarite Kingdom", "right"],
     "400": ["Himyar", "Himyarite Kingdom", "right"],
     "500": ["Himyar", "Himyarite Kingdom", "right"],
@@ -1518,7 +1519,11 @@
     "1492": ["Zaydi Imamate", "Yemen", "right"],
     "1500": ["Zaydi Imamate", "Yemen", "right"]
    },
-   "first": {}
+   "first": {
+    "-1": ["Himyarite Kingdom", "close"],
+    "100": ["Himyarite Kingdom", "close"],
+    "200": ["Himyarite Kingdom", "close"]
+   }
   },
   "Jerusalem": {
    "lat": 31.78,
