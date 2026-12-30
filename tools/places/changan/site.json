@@ -1,4 +1,6 @@
 {
+ "solid": true,
+ "both": ["lantern-wheel|brocade", "wine-house|limewash", "office|limewash", "dou-shops|whitestone", "stalls|reedmat", "night-stalls|reedmat", "stalls|leaf", "goods|leaf", "charcoal-cart|basketry"],
  "_doc": "The hours, the traced light and the look of this place. bake.py copies view into light.json. The market is seen in the early afternoon in late spring, the lantern festival on a night with a full moon, the beginning in the morning, the end on a pale winter afternoon (hours).",
  "light": {
   "why": "Our choice: a clear day in late spring, soon after the drum has opened the market. The sun stands in the south-west.",

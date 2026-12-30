@@ -17,6 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault('PEOPLE_WORK', os.path.join(os.path.expanduser('~'), '.cache', 'chronoglobe-places', 'people-changan'))
 import numpy as np  # noqa: E402
+from scipy.spatial import cKDTree  # noqa: E402
 
 _s = importlib.util.spec_from_file_location('coast', os.path.join(HERE, '..', 'carthage', 'people.py'))
 C = importlib.util.module_from_spec(_s)
@@ -49,8 +50,16 @@ def hat(kind, E, k, skin):
         i = np.arange(n * (m - 1))
         e = i // n * n + (i + 1) % n
         out.append((v, tris(np.stack([i, e, e + n, i + n], 1)), np.array(col, float) * (.94 + .08 * np.sin(v[:, 1] * 160 + v[:, 2] * 90))[:, None]))
+    if kind == 'jin':  # a working man's square of hemp wound round the head and knotted behind
+        col = np.array((150, 134, 104), float)
+        wrapped(lambda a: .046 - .040 * step(.6, 1.3, np.abs(a)) - .080 * step(1.85, 2.5, np.abs(a)) + .004 * np.sin(a * 3), .150, .1225, .1005, col, .004)
+        v, t = P0.ring([-.012, 0, .034], .0930, .0085, [1, 0, -.30], [0, 1.0, 0], 60)
+        out.append((v, t, np.full((len(v), 3), col * .86, float)))
+        for s, long in ((1, .060), (-1, .045)):
+            v, t = rod((-.118, s * .006, .000), (-.140, s * .030, -long), .010, .006, 10)
+            out.append((v, t, np.full((len(v), 3), col * .92, float)))
     if kind == 'futou':  # black gauze over a topknot: a low front, a higher swelling behind, two ribbons at the nape
-        wrapped(lambda a: .040 - .036 * step(.6, 1.3, np.abs(a)) - .040 * step(1.7, 2.5, np.abs(a)), .128, .1205, .0985, BLACK)
+        wrapped(lambda a: .040 - .036 * step(.6, 1.3, np.abs(a)) - .078 * step(1.85, 2.5, np.abs(a)), .128, .1205, .0985, BLACK)
         a, h = np.meshgrid(np.linspace(-np.pi, np.pi, 80, endpoint=False), np.linspace(0, 1, 30))
         t = h * np.pi / 2
         r = np.cos(t) ** .5
@@ -254,6 +263,35 @@ def shawl(end, P, body, K, who, coat, coat_n):
     return dict(v=v2, t=np.concatenate([f, f[:, ::-1] + n * m, tris(edge)]), rgb=rgb, name='girdle')
 
 
+def head(b, B, P, who):
+    """A thin moustache whose ends hang beside the mouth and a pointed tuft on the chin, as men of the Tang are painted; the cheeks bare."""
+    parts, E, k = C.plain_head(b, B, P, who)
+    if not who.get('beard'):
+        return parts, E, k
+    f, fuv, keep = B.faces, B.fuv, A.head_skin(B, who)
+    rest, t, _ = refine(B.v, f[keep], B.uv[fuv[keep]], 3)
+    q = (rest - E) / k
+    x, s, z, L = q[:, 0], q[:, 1], q[:, 2], who['beard']
+    y, fine = np.abs(s), noise(q * [1, 1, .3], 210, 5)
+    out = np.clip((y - .004) / .027, 0, 1)
+    mid = -.0508 - .0045 * out - .022 * np.maximum(0, out - .72) ** 1.2 * 3
+    lip = np.exp(-((z - mid) / (.0034 - .0012 * out)) ** 4) * step(.0025, .005, y) * step(.034, .030, y) * step(-.012, -.002, x)
+    wide = np.interp(-z, [.074, .080, .092, .105, .125], [.004, .006, .0135, .0150, .012])
+    chin = step(1.15, .75, y / wide + .16 * fine) * step(-.0745, -.079, z) * step(-.135, -.118, z) * step(-.040, -.020, x)
+    streak = .5 + .5 * np.sin((s * 1.2 + x * .3) * 1500 + 3 * fine)
+    p = parts[0]
+    n = normals(p['v'], p['t'])
+    fall_ = chin * step(-.088, -.112, z) * np.exp(-(y / .0115) ** 2)
+    p['v'] = p['v'] + n * ((chin * .0032 + lip * .0020) * k * (.7 + .4 * streak))[:, None] + (fall_ * L * .046 * k * (.86 + .14 * streak))[:, None] * np.array([.10, 0, -1.])
+    have, col = p['over']
+    mine = np.clip(np.maximum(chin * (.80 + .20 * streak), lip * .92), 0, 1)
+    p['over'] = (np.maximum(have, mine), np.where((mine > have)[:, None], np.array(who['hair'], float) * (.55 + .5 * streak)[:, None], col))
+    return parts, E, k
+
+
+A.head = head
+
+
 def build(name, who):
     """All parts of a person: a robe or dress cut in one piece and tied at the waist or high under the arms, sleeves, trousers, boots, head."""
     B = C.make_body(who)
@@ -286,11 +324,11 @@ def build(name, who):
     rest = np.abs(B.v[:, 1])
     trunk = (body < INNER).all(1) & ~((rest[body].min(1) > .19) & (B.v[body, 2].min(1) > K * .52))  # the arms do not push the cloth
     # below the tie: cloth that hangs
-    v, f, pin, flat = P0.skirt(zb + .012, z0, (w[0] + .010, w[1] + .010), who.get('foot', (.200, .235) if woman else (.190, .215)), who.get('folds', 14 if woman else 7), .020 if woman else .013, seed=who['seed'])
+    v, f, pin, flat = P0.skirt(zb + .012, z0, (w[0] + .010, w[1] + .010), who.get('foot', (.200, .235) if woman else (.245, .290)), who.get('folds', 14 if woman else 10), .020 if woman else .022, seed=who['seed'])
     c = np.array([mid - .008, 0, 0]) * np.linspace(1, .3, len(v))[:, None]
-    out = cloth('skirt', [P, P], body[trunk], v + c, f, pins=pin, frames=60, move=2, bend=.12 if woman else .3, mass=.5, stiff=12, friction=5, gap=.017)
+    out = cloth('skirt' if woman else 'gown', [P, P], body[trunk], v + c, f, pins=pin, frames=60, move=2, bend=.12 if woman else .2, mass=.5, stiff=12, friction=5, gap=.017)
     long = zb + .012 - z0
-    parts.append(dict(kind='cloth', surf=P0.thick(out, f, flat, .003), sheet=P0.thick(out, f, flat, 0), img=img, name='skirt', trim=trim, hem=lambda q: step(long - .030, long - .027, q[..., 1]) * (1 if who.get('lapel') or who.get('edge') else 0)))
+    parts.append(dict(kind='cloth', surf=P0.thick(out, f, flat, .003), sheet=P0.thick(out, f, flat, 0), img=img, name='skirt', trim=trim if woman else np.array(ground, float) * .55, hem=lambda q: step(.0045, .0025, np.abs(q[..., 0] + .30 + .05 * q[..., 1])) + step(long - .012, long - .010, q[..., 1]) if not woman else step(long - .030, long - .027, q[..., 1]) * (1 if who.get('lapel') or who.get('edge') else 0)))
     bv, bt, bs = D.girdle(out, zb - .012, .026 if woman else .026, proud=.006)
     if not woman:  # a leather belt has no hanging knot
         bv, bt, bs = bv[:160 * 5], bt[(bt < 160 * 5).all(1)], bs[:160 * 5]
@@ -337,6 +375,29 @@ def build(name, who):
         s = np.stack([np.bincount(e[:, 0], q[e[:, 1], i], len(av)) for i in range(3)], 1) / np.maximum(deg, 1)[:, None]
         k = .6 * (1 - .75 * arm) * (used & ~border)
         q = q + (s - q) * k[:, None]
+    if not woman:  # a robe is cut wide and hangs from the shoulders to the belt: the chest does not show through it
+        cx, up_ = a0[:, 0] * 0 + mid, np.clip((a0[:, 2] - zb) / (K * .84 - zb), 0, 1)
+        core = arm < .3
+        lv_ = np.digitize(q[:, 2], np.linspace(zb, K * .92, 14))
+        ax_, ay_, cx_ = (np.zeros(16) for _ in range(3))
+        for i in range(16):
+            o = core & (lv_ == i) & used
+            if o.sum() > 9:
+                cx_[i], ax_[i], ay_[i] = (q[o, 0].max() + q[o, 0].min()) / 2, np.ptp(q[o, 0]) / 2, min(np.abs(q[o, 1]).max(), .175)
+        good = ax_ > 0
+        lvl = np.interp(np.arange(16), np.flatnonzero(good), ax_[good]), np.interp(np.arange(16), np.flatnonzero(good), ay_[good]), np.interp(np.arange(16), np.flatnonzero(good), cx_[good])
+        at_h = np.clip((q[:, 2] - zb) / (K * .92 - zb) * 13 + .5, 0, 15)
+        rx, ry, cx = (np.interp(at_h, np.arange(16), v) for v in lvl)
+        th = np.arctan2(q[:, 1] / ry, (q[:, 0] - cx) / rx)
+        sup = (np.abs(np.cos(th)) ** 2.4 + np.abs(np.sin(th)) ** 2.4) ** (-1 / 2.4)
+        blouse = 1.015 + .085 * np.sin(np.clip(up_ * 1.25, 0, 1) * np.pi) ** .8
+        want = np.stack([cx + np.cos(th) * sup * rx * blouse, np.sin(th) * sup * ry * blouse], 1)
+        k_ = (1 - arm) * step(K * .90, K * .80, a0[:, 2]) * used
+        wide_ = np.hypot(want[:, 0] - cx, want[:, 1]) > np.hypot(q[:, 0] - cx, q[:, 1])
+        q[:, :2] += (want - q[:, :2]) * (k_ * np.where(wide_, 1, .5))[:, None]
+        for _ in range(14):
+            s = np.stack([np.bincount(e[:, 0], q[e[:, 1], i], len(av)) for i in range(3)], 1) / np.maximum(deg, 1)[:, None]
+            q = q + (s - q) * (.5 * used * ~border)[:, None]
     u, elbow = np.clip((l - .150) / (wrist - .150), 0, 1), np.abs(B.head[B.names.index('lowerarm01.L'), 1])
     fold = np.sin(l * 150 + 2.4 * soft + 26 * (a0[:, 2] - K * .93)) * arm
     at = .30 + np.exp(-((l - elbow) / .045) ** 2) + .9 * step(.80, .95, u)
@@ -345,7 +406,8 @@ def build(name, who):
     pleat = np.sin(np.arctan2(a0[:, 1], a0[:, 0] - mid) * 13 + 2 * soft + 5 * h) * (1 - arm) * step(.26, .03, h)
     pull = np.sin((l * .8 + a0[:, 2]) * 120 + 2 * soft) * np.exp(-((l - .15) / .05) ** 2) * step(K * .80, K * .86, a0[:, 2]) * step(K * .95, K * .90, a0[:, 2])
     N = normals(q, at_)
-    off = .010 + .006 * arm - .0055 * step(.55, .95, u) + .0024 * fold * at + .0022 * soft + .014 * over + .0032 * pleat + .0026 * pull
+    loose = 0 if woman else .010 * step(.19, .30, l) * step(1.0, .55, u) + .010 * np.exp(-((l - elbow) / .07) ** 2) * (a0[:, 2] < 9)
+    off = loose + .010 + .006 * arm - .0055 * step(.55, .95, u) + (.0024 if woman else .0040) * fold * at + .0022 * soft + .014 * over + .0032 * pleat + .0026 * pull
     av = np.where(((av - q) * N).sum(1)[:, None] > 0, av, q) + N * off[:, None]
     av[:, 2] -= .012 * over
     cuff = step(.925, .935, u) * (1 if who.get('lapel') else 0)
@@ -354,7 +416,21 @@ def build(name, who):
         d = K * 1.0 - a0[:, 2]
         front = (a0[:, 0] > .02) * (1 - arm)
         paint = np.maximum(cuff, front * np.maximum(step(.017, .014, l), step(.010, .014, d) * step(.215, .205, d) * step(0, .003, a0[:, 1]) * step(.082, .079, a0[:, 1] + .30 * np.maximum(0, d - .05))))
-    parts.append(dict(v=av, t=at_, uv=np.stack([a0[:, 1], a0[:, 2]], 1)[at_] * 4.2, img=(flowers(P0.pattern('plain', who['blouse'], trim, trim), *who['sprigs']) if who.get('sprigs') else P0.pattern('plain', who['blouse'], trim, trim)) if woman else img, over=(paint, np.tile(trim, (len(av), 1))), laid=auv, name='sleeves'))
+    trims = np.tile(trim, (len(av), 1))
+    if who.get('crossed'):  # a monk's robe: two bands cross on the chest, the wearer's left one outside
+        d, y_ = K * 1.0 - a0[:, 2], a0[:, 1]
+        front = (a0[:, 0] > B.at('neck01')[0] - .05) * (1 - arm)
+        edge_ = .062 - .36 * d
+        inner = step(.013, .010, np.abs(y_ + edge_)) * (d < .19)
+        outer = step(.013, .010, np.abs(y_ - edge_))
+        inside = step(-.004, 0, edge_ - np.abs(y_))
+        paint = front * np.maximum(np.maximum(inner, outer), inside)
+        trims = np.where((inside > np.maximum(inner, outer))[:, None], np.array([214., 200, 172]), np.array(trim, float))
+    elif not woman and not who.get('lapel'):  # the front is lapped over to the wearer's right: its edge runs from the collar down to the belt
+        d = K * .985 - a0[:, 2]
+        paint = np.maximum(paint, (a0[:, 0] > B.at('neck01')[0] - .05) * (1 - arm) * step(.0040, .0022, np.abs(a0[:, 1] + .062 + .075 * step(0, .30, d))) * (d > -.02))
+        trims = np.tile(np.array(ground, float) * .55, (len(av), 1))
+    parts.append(dict(v=av, t=at_, uv=np.stack([a0[:, 1], a0[:, 2]], 1)[at_] * 4.2, img=(flowers(P0.pattern('plain', who['blouse'], trim, trim), *who['sprigs']) if who.get('sprigs') else P0.pattern('plain', who['blouse'], trim, trim)) if woman else img, over=(paint, trims), laid=auv, name='sleeves'))
     # the round collar
     nk = end.at('neck01')
     ring_ = av[(np.abs(a0[:, 1]) < .10) & (a0[:, 2] > K * .95)]
@@ -376,6 +452,29 @@ def build(name, who):
     i = np.arange(720)
     up = i // 10 * 10 + (i + 1) % 10
     parts.append(dict(v=cv, t=tris(np.stack([i, (i + 10) % 720, (up + 10) % 720, up], 1)), rgb=np.full((720, 3), who['trim'] if woman or who.get('lapel') else np.array(ground) * .82, float), name='girdle'))
+    if not woman or not who.get('shawl'):  # the edge of a white undershirt stands inside the collar and closes it round the neck
+        o = (np.abs(B.v[:, 2] - (K + .012)) < .035) & (np.abs(B.v[:, 1]) < .085) & (np.arange(len(B.v)) < INNER)
+        np_ = P[o]
+        r1 = np.array([np.median(np.sort(np.hypot(np_[:, 0] - c0[0], np_[:, 1])[np.abs(np.angle(np.exp(1j * (np.arctan2(np_[:, 1], np_[:, 0] - c0[0]) - g)))) < .5])[:12]) for g in ga])
+        r1 = np.convolve(np.r_[r1[-9:], r1, r1[:9]], ker, 'valid')
+        rows = [(rr - .001, zz_ - .006), (rr * .45 + r1 * .55 + .002, zz_ + .010), (r1 + .0065, zz_ + .024), (r1 + .0035, zz_ + .025), (r1 + .001, zz_ + .008)]
+        nv = np.concatenate([np.stack([c0[0] + np.cos(ga) * r, np.sin(ga) * r, h], 1) for r, h in rows])
+        i = np.arange(72 * 4)
+        j_ = i // 72 * 72 + (i + 1) % 72
+        parts.append(dict(v=nv, t=tris(np.stack([i, j_, j_ + 72, i + 72], 1)), rgb=np.full((len(nv), 3), (226, 218, 200), float), name='girdle'))
+    far_, ang, out_r = [], np.arctan2(av[:, 1], av[:, 0] - c0[0]), np.hypot(av[:, 0] - c0[0], av[:, 1])  # the cloth goes on under the collar
+    for g, r in zip(ga, rr):
+        o = (np.abs(np.angle(np.exp(1j * (ang - g)))) < .10) & (out_r > r + .016) & (out_r < r + .036) & (a0[:, 2] > K * .93)
+        far_.append(av[o].mean(0) if o.any() else [c0[0] + np.cos(g) * (r + .02), np.sin(g) * (r + .02), np.nan])
+    far_ = np.array(far_)
+    far_[:, 2] = np.where(np.isnan(far_[:, 2]), zz_ - .012, far_[:, 2])
+    far_ = np.stack([np.convolve(np.r_[c[-9:], c, c[:9]], ker, 'valid') for c in far_.T], 1) - [0, 0, .005]
+    far_[:, :2] -= .006 * np.stack([np.cos(ga), np.sin(ga)], 1)
+    near_ = np.stack([c0[0] + np.cos(ga) * (rr - .001), np.sin(ga) * (rr - .001), zz_ - .001], 1)
+    nv = np.concatenate([near_, near_ * .67 + far_ * .33, near_ * .33 + far_ * .67, far_])
+    i = np.arange(72 * 3)
+    j_ = i // 72 * 72 + (i + 1) % 72
+    parts.append(dict(v=nv, t=tris(np.stack([i, i + 72, j_ + 72, j_], 1)), rgb=np.full((len(nv), 3), np.array(who['blouse'] if woman else ground, float) * .9), name='girdle'))
     # legs: trousers in tall boots
     m = (z[body].max(1) < K * .46) & (z[body].min(1) > .050) & (body < 13380).all(1)
     lv, lt, luv = refine(P, body[m], B.uv[B.fuv[m]], 3)
@@ -383,6 +482,12 @@ def build(name, who):
     soft = noise(lv, 6, 2)
     boot = step(.345, .335, h) if who.get('boots', not woman) else 0 * h
     folds = np.sin(h * 62 + 2.2 * soft)
+    if not woman and who.get('hem', .17) > .25:  # wide trousers of hemp, tied above the ankle
+        tied = 0 if not who.get('boots', True) else .225
+        full = step(.115 + tied, .20 + tied * .95, h) * (1 - step(.40 + tied * .2, .62 - tied * .3, h)) * (1 - .8 * tied)
+        N[:, 2] *= 1 - full
+        lv = lv + N * ((.034 + .006 * np.sin(np.arctan2(N[:, 1], N[:, 0]) * 7 + 3 * h * 4) + .004 * np.sin(h * 40 + 2 * soft)) * full)[:, None]
+        lv[:, 2] -= .018 * step(.115, .17, h) * step(.30, .17, h) * (tied == 0)
     lv = lv + N * (.0125 - .005 * step(.13, .075, h) + .0022 * folds * (.3 + np.exp(-((h - .47) / .07) ** 2) + .8 * np.exp(-((h - .12) / .05) ** 2)) * (1 - .55 * boot) + .003 * boot * step(.325, .335, h))[:, None]
     q = np.array(who.get('legs', (206, 196, 176)), float) * (1 - boot[:, None]) + np.array(who.get('shoe', BLACK), float) * boot[:, None]
     parts.append(dict(v=lv, t=lt, rgb=q * (1 + .03 * folds)[:, None], laid=luv, name='legs'))
@@ -428,7 +533,18 @@ def build(name, who):
                 parts.append(blossom(spot, way, .040 * k, who['wears']) if kind_ == 'wears' else comb(spot, way, .034 * k))
     if who.get('hat'):
         cv, ct, cc = hat(who['hat'], E, k, None)
-        parts.append(dict(v=P0.follow_head(end, B, cv), t=ct, rgb=cc, name='cap'))
+        cv = P0.follow_head(end, B, cv)
+        skull = P0.follow_head(end, B, (E + np.array([-.085, 0, .030]) * k)[None])[0]
+        hv_ = next(p['v'] for p in heads if p.get('name') == 'head') - skull
+        rh = np.linalg.norm(hv_, axis=1)
+        tree, m_ = cKDTree(hv_ / rh[:, None]), 160 * 60  # the wound cloth goes round the head it sits on, not through it
+        d_ = cv[:m_] - skull
+        r_ = np.linalg.norm(d_, axis=1)
+        need = rh[tree.query(d_ / r_[:, None], 10)[1]].max(1) + .0045
+        need = (np.maximum(r_, need) - r_).reshape(60, 160)
+        need = np.array([np.convolve(np.r_[q_[-8:], q_, q_[:8]], np.ones(17) / 17, 'valid') for q_ in np.maximum(need, np.roll(need, 3, 1))]) + .0015 * (need > 0)
+        cv[:m_] += d_ / r_[:, None] * np.maximum(need.reshape(-1), np.maximum(0, rh[tree.query(d_ / r_[:, None], 4)[1]].max(1) + .002 - r_))[:, None]
+        parts.append(dict(v=cv, t=ct, rgb=cc, name='cap'))
     if who.get('shawl'):
         parts.append(shawl(end, P, body, K, who, av, normals(av, at_)))
     # what is carried
@@ -482,15 +598,15 @@ DANCE = {'L': ((.02, .26, -.06), (.12, .52, 1.47)), 'R': ((.10, -.20, -.18), (.3
 HOLDER = dict(arms=A.HOLD, palm=A.CUP, grip={'L': .35, 'R': .35})
 FOLDER = dict(arms=FOLD, palm={'L': (0, 0, 1), 'R': (0, 0, 1)}, grip={'L': .6, 'R': .6})
 TALKER = dict(arms=A.TALK, palm={'L': (1, 0, .1), 'R': (.3, .4, 1)}, grip={'L': .3, 'R': .12})
-MAN = dict(sex='male', kin=EAST, skin=YM, hair=(26, 22, 22), grip={'L': .3, 'R': .3}, palm=A.FLAT, seed=1, tan=(.84, .69, .57), age=.3, hat='futou', arms=A.DOWN, trim=(60, 48, 44), locks=dict(long=.012, curl=.1, trim=.030, nape=-.075))
-WOMAN = dict(MAN, sex='female', skin=YW, hat=None, hem=.045, comb=dict(knot=(-.075, 0, .125), wave=.02), high=1.15, knot=1.15, tan=(.92, .77, .66))
+MAN = dict(sex='male', kin=EAST, skin=YM, hair=(26, 22, 22), grip={'L': .3, 'R': .3}, palm=A.FLAT, seed=1, tan=(.84, .69, .57), age=.3, hat='futou', arms=A.DOWN, trim=(60, 48, 44), style='shaved', locks=dict(long=.004, curl=0, trim=.010, nape=-.070))
+WOMAN = dict(MAN, sex='female', style='locks', skin=YW, hat=None, hem=.045, comb=dict(knot=(-.075, 0, .125), wave=.02), high=1.15, knot=1.15, tan=(.92, .77, .66))
 CREAM, HEMP, INK, GREEN, BLUE, OCHRE, MADDER, PURPLE, WHITE, BROWN, ROSE, JADE = (222, 208, 176), (184, 164, 128), (62, 60, 68), (74, 100, 74), (74, 92, 124), (184, 140, 78), (152, 56, 44), (92, 48, 82), (234, 228, 212), (112, 84, 62), (200, 118, 102), (128, 152, 124)
 face = A.face
 PEOPLE = {
-    'official': dict(MAN, **FOLDER, age=.62, build=(.0, .45), skin=MM, tall=1.69, cloth=GREEN, seed=3, hem=.13, face=face(cheek__volume_incr=.4, head__square=.3)),
+    'official': dict(MAN, **FOLDER, age=.62, build=(.0, .45), skin=MM, tall=1.69, cloth=GREEN, seed=3, hem=.085, face=face(cheek__volume_incr=.4, head__square=.3)),
     'clerk': dict(MAN, **HOLDER, carry='scroll', age=.25, build=(-.2, -.1), tall=1.67, cloth=BLUE, seed=5, nod=.10, face=face(head__oval=.5)),
-    'townsman': dict(MAN, **TALKER, age=.80, build=(-.05, .2), skin=OM, tall=1.64, cloth=BROWN, seed=7, beard=1.1, goatee=True, hair=(120, 114, 108), hem=.20, turn=.12, face=face(cheek__volume_decr=.3, head__age_incr=.4)),
-    'porter': dict(MAN, **HOLDER, carry='silk', age=.12, build=(.6, -.35), tall=1.66, cloth=HEMP, seed=9, hem=.42, step=.05, hat='topknot', plates=False, belt=(150, 128, 92), legs=(150, 134, 106), boots=False, shoe=(120, 98, 66), tan=(.70, .55, .44), locks=dict(long=.030, curl=.1, trim=.040, nape=-.075), face=face(head__square=.4)),
+    'townsman': dict(MAN, **TALKER, age=.80, build=(-.05, .2), skin=OM, tall=1.64, cloth=BROWN, seed=7, beard=1.1, hair=(120, 114, 108), hem=.15, turn=.12, face=face(cheek__volume_decr=.3, head__age_incr=.4)),
+    'porter': dict(MAN, **HOLDER, carry='silk', age=.12, build=(.6, -.35), tall=1.66, cloth=HEMP, seed=9, hem=.42, step=.05, hat='jin', plates=False, belt=(150, 128, 92), legs=(150, 134, 106), boots=False, shoe=(120, 98, 66), tan=(.70, .55, .44), face=face(head__square=.4)),
     'guard': dict(MAN, carry='staff', arms=STAFF, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, age=.35, build=(.5, .0), tall=1.75, cloth=(120, 62, 48), seed=11, hem=.32, face=face(head__rectangular=.5, chin__width_incr=.3)),
     'drummer': dict(MAN, carry='mallet', arms=BEAT, palm=FIST, grip={'L': .5, 'R': .92}, age=.20, build=(.65, -.2), tall=1.70, cloth=MADDER, seed=13, hem=.36, step=.08, tan=(.74, .59, .48), face=face(cheek__bones_incr=.4)),
     'lady': dict(WOMAN, high=1.55, **FOLDER, shawl=(214, 186, 132), age=.18, build=(-.1, .0), tall=1.60, cloth=MADDER, stripe=CREAM, blouse=JADE, trim=OCHRE, seed=15, bloom=((240, 232, 212), (170, 66, 54)), sprigs=((226, 226, 204), (196, 150, 80), .34), wears=(206, 74, 92), comb_=1, face=face(head__round=.4, cheek__volume_incr=.3)),
@@ -500,12 +616,12 @@ PEOPLE = {
     'dancer': dict(WOMAN, arms=DANCE, palm={'L': (0, 0, -1), 'R': (0, 0, -1)}, grip={'L': .2, 'R': .2}, age=.12, build=(-.05, -.1), tall=1.60, cloth=(172, 40, 38), flowers=((232, 184, 88), (246, 226, 180), .66), sprigs=((206, 92, 70), (222, 168, 74), .34), bloom=((240, 226, 186), (212, 150, 66)), wears=(232, 120, 128), comb_=1, blouse=(236, 222, 190), trim=(206, 158, 62), shawl=(92, 146, 116), seed=29, high=1.65, nod=.10, turn=.22, step=.07, face=face(head__round=.3, cheek__volume_incr=.3)),
     'lutist': dict(WOMAN, carry='lute', arms={'L': ((.10, .15, -.19), (.325, .225, 1.335)), 'R': ((.08, -.15, -.21), (.355, -.075, 1.225))}, palm={'L': (-.6, 0, 1), 'R': (-1, .1, -.2)}, grip={'L': .62, 'R': .55}, age=.24, build=(-.1, .1), tall=1.60, cloth=(196, 122, 62), stripe=(236, 220, 186), blouse=(92, 122, 130), trim=(214, 176, 96), seed=37, high=1.6, nod=.12, turn=.18, shawl=(150, 62, 58), bloom=((240, 226, 190), (224, 164, 90)), sprigs=((222, 226, 214), (206, 160, 92), .34), wears=(226, 96, 84), comb_=1, face=face(head__oval=.3, cheek__volume_incr=.35)),
     'piper': dict(WOMAN, carry='pipe', arms={'L': ((.10, .13, -.22), (.215, .035, 1.345)), 'R': ((.10, -.13, -.24), (.255, -.030, 1.265))}, palm={'L': (-1, 0, .3), 'R': (-1, 0, .3)}, grip={'L': .62, 'R': .62}, age=.30, build=(-.1, .15), tall=1.59, cloth=(76, 94, 132), flowers=((226, 214, 180), (214, 150, 84), .60), blouse=(224, 196, 140), trim=(176, 74, 56), seed=39, high=1.5, nod=.06, shawl=(214, 206, 180), bloom=((150, 74, 70), (92, 124, 118)), wears=(238, 196, 120), comb_=1, face=face(head__round=.4, cheek__volume_incr=.3)),
-    'merchant': dict(MAN, **TALKER, age=.52, build=(.05, .55), skin=MM, tall=1.67, cloth=(70, 92, 108), weave='rosette', ca=(92, 116, 128), cb=(58, 78, 94), seed=23, beard=.8, goatee=True, hem=.15, turn=-.10, face=face(cheek__volume_incr=.5, head__round=.4)),
-    'carter': dict(MAN, carry='staff', arms=STAFF, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, age=.40, build=(.35, -.2), skin=MM, tall=1.67, cloth=(118, 104, 84), seed=25, beard=.4, goatee=True, hem=.40, step=.05, plates=False, belt=(140, 118, 84), boots=False, shoe=(120, 98, 66), legs=(142, 126, 98), tan=(.70, .55, .44), face=face(head__square=.4, cheek__bones_incr=.3)),
-    'poet': dict(MAN, **FOLDER, age=.45, build=(-.2, .05), skin=MM, tall=1.70, cloth=(226, 220, 204), seed=27, beard=.9, goatee=True, hem=.12, nod=.06, face=face(head__oval=.5, cheek__volume_decr=.2)),
-    'collier': dict(MAN, **HOLDER, age=.95, build=(-.15, -.35), skin=OM, tall=1.60, cloth=(104, 98, 90), seed=35, beard=1.5, goatee=True, hair=(188, 184, 178), hem=.44, nod=.22, hat='topknot', plates=False, belt=(96, 84, 66), legs=(92, 84, 74), boots=False, shoe=(70, 60, 48), tan=(.46, .37, .31), locks=dict(long=.045, curl=.2, trim=.050, nape=-.075), face=face(cheek__volume_decr=.5, head__age_incr=.6)),
-    'monk': dict(MAN, **FOLDER, age=.55, build=(-.1, .2), skin=MM, tall=1.65, cloth=(150, 104, 62), seed=31, hat=None, hair=(104, 84, 72), hem=.10, belt=(120, 84, 52), plates=False, boots=False, shoe=(96, 78, 58), locks=dict(long=.003, curl=0, trim=.045, nape=-.070), face=face(head__round=.4)),
-    'carpenter': dict(MAN, carry='axe', arms=CHOP, palm=FIST, grip={'L': .3, 'R': .92}, nod=.18, age=.50, build=(.5, -.1), skin=MM, tall=1.65, cloth=(150, 140, 118), seed=33, hem=.44, step=.06, hat='topknot', plates=False, belt=(110, 92, 68), legs=(132, 118, 94), boots=False, shoe=(110, 90, 62), tan=(.70, .55, .44), locks=dict(long=.030, curl=.1, trim=.040, nape=-.075), face=face(cheek__bones_incr=.4)),
+    'merchant': dict(MAN, **TALKER, age=.52, build=(.05, .55), skin=MM, tall=1.67, cloth=(70, 92, 108), weave='rosette', ca=(92, 116, 128), cb=(58, 78, 94), seed=23, beard=.8, hem=.10, turn=-.10, face=face(cheek__volume_incr=.5, head__round=.4)),
+    'carter': dict(MAN, carry='staff', arms=STAFF, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, age=.40, build=(.35, -.2), skin=MM, tall=1.67, cloth=(118, 104, 84), seed=25, beard=.4, hem=.40, step=.05, plates=False, belt=(140, 118, 84), boots=False, shoe=(120, 98, 66), legs=(142, 126, 98), tan=(.70, .55, .44), face=face(head__square=.4, cheek__bones_incr=.3)),
+    'poet': dict(MAN, **FOLDER, age=.45, build=(-.2, .05), skin=MM, tall=1.70, cloth=(226, 220, 204), seed=27, beard=.9, hem=.085, nod=.06, face=face(head__oval=.5, cheek__volume_decr=.2)),
+    'collier': dict(MAN, **HOLDER, age=.95, build=(-.15, -.35), skin=OM, tall=1.60, cloth=(104, 98, 90), seed=35, beard=1.5, hair=(188, 184, 178), hem=.44, nod=.22, hat='jin', plates=False, belt=(96, 84, 66), legs=(92, 84, 74), boots=False, shoe=(70, 60, 48), tan=(.62, .48, .38), face=face(cheek__volume_decr=.5, head__age_incr=.6)),
+    'monk': dict(MAN, **FOLDER, age=.55, build=(-.1, .2), skin=MM, tall=1.65, cloth=(150, 104, 62), crossed=1, trim=(92, 62, 40), seed=31, hat=None, hair=(168, 136, 116), brow=(40, 34, 32), hem=.10, belt=(120, 84, 52), plates=False, boots=False, shoe=(96, 78, 58), locks=dict(long=.003, curl=0, trim=.045, nape=-.070), face=face(head__round=.4)),
+    'carpenter': dict(MAN, carry='axe', arms=CHOP, palm=FIST, grip={'L': .3, 'R': .92}, nod=.18, age=.50, build=(.5, -.1), skin=MM, tall=1.65, cloth=(150, 140, 118), seed=33, hem=.44, step=.06, hat='jin', plates=False, belt=(110, 92, 68), legs=(132, 118, 94), boots=False, shoe=(110, 90, 62), tan=(.70, .55, .44), face=face(cheek__bones_incr=.4)),
 }
 A.PEOPLE = P0.PEOPLE = PEOPLE
 pose, head_of = A.pose, A.head_of

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { Scene, glb } from './lib.mjs';
 import { written } from './nature.mjs';
 import { pack } from './pack.mjs';
+import { both, solid } from './solid.mjs';
 
 const slug = process.argv[2];
 if (!/^[a-z0-9-]+$/.test(slug || '')) { console.error('usage: node tools/places/build.mjs <slug>'); process.exit(2); }
@@ -20,9 +21,10 @@ const afar = existsSync(new URL(`./${slug}/afar.mjs`, import.meta.url)) ? await 
 const sha = f => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex');
 const report = { _doc: 'Written by tools/places/build.mjs. Do not edit.', inputs: Object.fromEntries(inputs.map(f => [f, sha(f)])), phases: {} };
 const round = v => typeof v === 'number' ? Math.round(v * 1000) / 1000 : Array.isArray(v) ? v.map(round) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, round(x)])) : v;
+const site = existsSync(new URL(`tools/places/${slug}/site.json`, root)) ? JSON.parse(readFileSync(new URL(`tools/places/${slug}/site.json`, root))) : {}; if (site.solid) inputs.push('tools/places/solid.mjs'), report.inputs['tools/places/solid.mjs'] = sha('tools/places/solid.mjs');
 let bad = 0;
 for (const { id } of place.phases) {
-  const S = new Scene(place, id, { ...materials, ...added?.[id] }); build(S, place); if (fine) S.fine = fine(id);
+  const S = new Scene(place, id, { ...materials, ...added?.[id] }); build(S, place); if (fine) S.fine = fine(id); if (site.solid) for (const g of [...S.meshes.values(), ...[...S.inst.values()].map(v => v.geo)]) solid(g); if (site.both) for (const [k, g] of [...S.meshes, ...[...S.inst].map(([k, v]) => [k, v.geo])]) if (site.both.some(b => k.startsWith(b))) both(g); // sticks right side out, with ends
   for (const [k, g] of [...S.meshes, ...[...S.inst].flatMap(([k, v]) => [[k, v.geo], [k + ' from afar', v.far]].filter(q => q[1]))]) if (g.p.some(v => !Number.isFinite(v))) { bad++; console.error(`${id}: ${k} has corners that are not a number, so it is not drawn`); }
   const m = glb(S, { place: slug, phase: id, element_records: 'place.json' });
   const Y = afar && new Scene(place, id, { ...materials, ...afar.materials }); if (afar) afar.build(Y, place); const y = Y && (Y.meshes.size || Y.inst.size) ? glb(Y, { place: slug, phase: id, element_records: 'place.json' }) : null;
