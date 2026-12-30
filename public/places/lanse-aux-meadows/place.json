@@ -2257,7 +2257,7 @@
      "shore",
      "ships"
     ],
-    "text": "Did they come to farm, or to rob like Vikings? As far as we can tell, neither. There was nobody here to rob: no sign was found of other people in this bay at that time. And there were no barns, which every Norse farm needed. This was a base camp. From here they sailed on to explore, and to fetch what Greenland lacked, above all good wood. Here they repaired their ships and waited out the winter. Come and meet them. How we know the exact year, you will see in the mud.",
+    "text": "Did they come to farm, or to rob like Vikings? As far as we can tell, neither. Other people had camped around this bay for thousands of years. In 1021, ancestors of the Beothuk and of the Innu lived in Newfoundland and in Labrador. But in this bay, the excavators found no camp of theirs from the years of the Norse. They found no barns either, which every Norse farm needed. This was a base camp. From here they sailed on to explore, and to fetch what Greenland lacked, above all good wood. Here they repaired their ships and waited out the winter. Come and meet them. How we know the exact year, you will see in the mud.",
     "know": "That it was a base, not a farm, is the reading of Birgitta Wallace, who dug here. The missing barns are her strongest sign."
    },
    {
@@ -2832,6 +2832,7 @@
  ],
  "guide": {
   "voice": "af_heart",
+  "reader": "sentence",
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
   "respell": {
