@@ -1017,9 +1017,10 @@
    "name": "The king’s chariot",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "A light chariot of wood and leather, covered with electrum, a metal of gold and silver. Six spokes to a wheel and the axle at the back.",
+   "what": "A light chariot of wood and leather, covered with electrum, a metal of gold and silver. Six spokes to a wheel and the axle at the back. On its skin the disc of the sun sends out rays that end in hands, as the king’s god is shown. A gilded falcon stands on the pole.",
    "assumed": [
-    "All sizes and patterns. No picture of this chariot is known to us.",
+    "All sizes and patterns. No picture of this chariot on this day is known to us.",
+    "The disc with its rays, the spirals and the flowers follow the taste of these years. The falcon follows gilded ones from Tutankhamun’s tomb, about 20 years later.",
     "The bow cases on its sides.",
     "That it stood still here, beside the place of the later house."
    ],
@@ -1035,6 +1036,14 @@
     {
      "id": "wiki-chariotry",
      "says": "Flexible wood and leather, with the axle moved to the back."
+    },
+    {
+     "id": "carter-chariots",
+     "says": "Gilded falcons fixed to chariot poles, wheels with six spokes, saddles, rein rings and blinkers."
+    },
+    {
+     "id": "davies-amarna",
+     "says": "In a tomb at Amarna the king drives his chariot himself, under the disc with its rays."
     }
    ],
    "phases": {
@@ -1097,8 +1106,10 @@
    "label": "unconfirmed-lead",
    "what": "Akhenaten on his chariot, courtiers who praise him or bow, a scribe, horses, cattle and geese.",
    "assumed": [
-    "Every face, the king’s included.",
-    "The blue crown, the collar and the harness on this day.",
+    "Every face, the king’s included. The long face and full lips follow his statues.",
+    "That he wore the blue crown on this day. No such crown has ever been found; it is known from pictures only.",
+    "The collar, the gold bands, the sash and the harness, cloths and plumes of the horses.",
+    "The horses’ size. Horses buried in Egypt in these centuries stood about 1.35 to 1.42 metres high.",
     "Who stood where, and how many they were.",
     "The coats and garlands of the animals.",
     "The courtiers stand or bow here. The text has them lying on the ground."
@@ -1115,6 +1126,22 @@
     {
      "id": "met-horses",
      "says": "A pair of harnessed horses, carved in these years."
+    },
+    {
+     "id": "davies-amarna",
+     "says": "The king holds the reins himself. He wears his god’s names on his arms and a sash with cobras. The rein runs through a ring at the horse’s back pad."
+    },
+    {
+     "id": "wiki-khepresh",
+     "says": "The blue crown with the cobra, and that none has been found."
+    },
+    {
+     "id": "darnell-chariots",
+     "says": "Gilded headpieces with ostrich feathers, and decorated cloths for the horses."
+    },
+    {
+     "id": "soleb-horses",
+     "says": "The height of horses from Thebes and Soleb."
     }
    ],
    "phases": {
@@ -3113,6 +3140,46 @@
    "note": "Description of a real royal chariot, about 20 years younger than this day."
   },
   {
+   "id": "carter-chariots",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Howard Carter’s notes on the chariots of Tutankhamun, Griffith Institute, Oxford",
+   "url": "https://www.griffith.ox.ac.uk/gri/4tutchar.html",
+   "note": "Falcons on poles, saddles, rein rings, blinkers, straps, six spokes. About 20 years younger than this day."
+  },
+  {
+   "id": "davies-amarna",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "N. de G. Davies, The Rock Tombs of El Amarna, Part II, 1905",
+   "url": "https://archive.org/details/rocktombsofelama14davi",
+   "note": "Read as plain text. The king driving his chariot, his dress and the harness."
+  },
+  {
+   "id": "wiki-khepresh",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Khepresh\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Khepresh",
+   "note": "The blue crown."
+  },
+  {
+   "id": "darnell-chariots",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Colleen Darnell, \"Ancient Egyptian Chariots: An Introduction\"",
+   "url": "https://www.colleendarnell.com/blog/ancient-egyptian-chariots-an-introduction",
+   "note": "Plumes, cloths and harness of royal horses."
+  },
+  {
+   "id": "soleb-horses",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Study of horse remains of ancient Egypt and Nubia, Acta Archaeologica Academiae Scientiarum Hungaricae",
+   "url": "https://real.mtak.hu/190569/1/ACTAARCHEOLOGICA_45.pdf",
+   "note": "The height of horses from Thebes and Soleb."
+  },
+  {
    "id": "met-horses",
    "tier": "museum",
    "opened": "yes",
@@ -3194,14 +3261,14 @@
  ],
  "crews": [
   {
-   "name": "founding",
+   "name": "royal",
    "element": "founders",
    "phases": [
     "before"
    ],
    "at": [
-    44,
-    16
+    41,
+    16.5
    ],
    "near": 400,
    "who": [
@@ -3213,19 +3280,40 @@
      0.448
     ],
     [
-     "horse",
+     "stallion",
      41.883,
      17.46,
      0.016,
      0.448
     ],
     [
-     "horse",
+     "second",
      42.316,
      16.559,
      0.016,
      0.448
     ],
+    [
+     "cab",
+     40,
+     16,
+     0.016,
+     0.448
+    ]
+   ]
+  },
+  {
+   "name": "founding",
+   "element": "founders",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    44,
+    16
+   ],
+   "near": 400,
+   "who": [
     [
      "courtier",
      41.911,

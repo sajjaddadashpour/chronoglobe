@@ -442,7 +442,7 @@ function neighbours(S) {
 }
 
 // Height of the wide land at any point.
-const REINS = [[.539, .102, FLOOR + 1.146], [.539, -.102, FLOOR + 1.146]]; // the king's two fists (founders.py prints them), in the frame of the chariot
+const REINS = [[.54, .05, FLOOR + 1.169], [.54, -.05, FLOOR + 1.169]]; // the king's two fists (royal.py prints them), in the frame of the chariot
 function high(x, y) {
   const { xs, ys, h } = terrain, spot = (L, v) => { let i = 0; while (i + 2 < L.length && L[i + 1] < v) i++; return [i, Math.max(0, Math.min(1, (v - L[i]) / (L[i + 1] - L[i])))]; }, [c, p] = spot(xs, x), [r, q] = spot(ys, y);
   return (h[r][c] * (1 - p) + h[r][c + 1] * p) * (1 - q) + (h[r + 1][c] * (1 - p) + h[r + 1][c + 1] * p) * q;
