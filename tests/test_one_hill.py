@@ -99,6 +99,26 @@ class OneHill(unittest.TestCase):
         self.assertTrue(any('Jesus' in n['name'] for n in p['not_shown']))
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'herod' for w in c['who']}, {'widow', 'teacher', 'easterner', 'egyptian', 'galilean', 'boy', 'changer', 'priest', 'soldier'})
 
+    def test_the_fire_of_seventy_is_told_fairly(self):
+        """Who burned the house and how many died stay argued, no people is judged by a stone, the dead and the teachers are not drawn, and peace has the last word."""
+        p = rules.load(SLUG)
+        e = {x['id']: x for x in p['elements']}
+        for i in ('fallen-stones', 'legion-camp'):
+            self.assertEqual(len(e[i]['readings']), 2, i)
+        text = [s['text'] for s in p['path']['ashes']]
+        for i, words in ((0, 'We will show you no one dying'), (1, 'he owed Titus his life'), (2, 'Titus wanted it gone'), (2, 'Scholars still argue'), (3, 'Far fewer, say scholars today'), (3, 'Each of them had a name'), (4, 'Those under seventeen were sold'), (5, 'an earthquake did it'), (5, 'A stone in a street says nothing of the kind'), (6, 'We have left her place empty'), (7, 'deeds of loving kindness'), (7, 'nobody is shouting')):
+            self.assertIn(words, text[i])
+        hidden = ' '.join(n['name'] + ' ' + n.get('text', n.get('why', '')) for n in p['not_shown'])
+        for name in ('70', 'Yohanan', 'Joshua'):
+            self.assertIn(name, hidden)
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'ashes' for w in c['who']}, {'spearman', 'cloaked', 'digger', 'elder', 'younger', 'mother', 'girl', 'grandmother'})
+
+    def test_the_stone_of_the_trumpets_and_the_weight_are_written_as_they_were_found(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'ashes.mjs'), encoding='utf-8') as fh:
+            text = fh.read()
+        for line in ('לבית התקיעה להכ', 'קתרס'):
+            self.assertIn(line, text)
+
     def test_the_warning_stone_is_written_as_it_was_found(self):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'herod.mjs'), encoding='utf-8') as fh:
             text = fh.read()
@@ -107,7 +127,7 @@ class OneHill(unittest.TestCase):
 
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod'):
+        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
         for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
             self.assertEqual(a['to'] + 1, b['from'])

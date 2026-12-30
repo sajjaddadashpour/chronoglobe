@@ -162,6 +162,7 @@ stays exactly as it was.
 | Setting | What it does | Default |
 |---|---|---|
 | `soil` | tint of bare earth (red, green, blue), and how plain the prints of shoes in it are; `0` for a land without people | `[1, 1, 1, 1]` |
+| `slope` | tint of the rock that shows on steep ground: takes the moss out of it in a dry season | `[1, 1, 1]` |
 | `thick` | how many times more blades of grass a phone draws. Short spring grass on dark soil needs about 3 | `1` |
 | `growth` | height in metres of low turf, tall grass and sedge | `[.11, .40, .34]` |
 | `away` | height of the eye in metres from which no blade is drawn. From high up blades are smaller than a point and only sparkle | not set |
@@ -645,6 +646,15 @@ shell of rock, such as the cave, is hidden under single beds.
 - Peace has its own places: Hillel's answer, the daily sacrifice for the emperor, the necks laid bare, the full tables of the feast.
 - `laid` lays any plain wall in blocks, `flags` a floor in slabs, `column` a Corinthian column of any size, `letters` writes Greek on a wall. The crowd is made of simple figures (`figure`), meant for some metres away; those at the stops are in `herod_people.py`.
 - `upright` on a stop is the longer lens for a phone held upright, as `lens` is for a wide screen.
+
+## One Hill, the tenth age: the fire of 70 CE, late autumn
+
+- `ashes.mjs` builds `herod.mjs` again through a stand-in stage (`ruin`): each part keeps its place, and a height map (`left`, `houseLeft`) decides what still stands. So the ruin fits the Temple before it, stone for stone, and a change there comes through here.
+- Found: the heap in the western street, the stone "to the place of trumpeting", the drain with its pots, lamps and sword, the burnt house with the weight of the son of Kathros and the spear, the lowest courses of the walls. Ours: how high each wall was left, the soldiers' post, the shelter of the five who are left, their faces.
+- Argued and kept as `readings`: who threw the stones down (soldiers in 70, or the earthquake of 363), and where the Tenth Legion camped. Said by the guide: Josephus and Sulpicius Severus disagree on what Titus wanted; the number of the dead is Josephus' million or, for scholars today, far fewer.
+- Not shown: anyone dying or dead, the woman whose arm bone lay in the burnt house (her place is left empty), Yohanan ben Zakkai and Joshua. The guide says that Christians later used this fall against Jews, and that a stone says nothing of the kind.
+- Peace has the last word: the saying on deeds of loving kindness, Yavneh, the new village at Shuafat, a lamp and bread.
+- People: `ashes_people.py`. `wrap` hangs a mantle or cloak round a dressed figure, over the head if wanted, and lets it fall in the cloth solver. The faces of the garment below must look outward, or the mantle falls through it. `helmet`, `arms_of` and `shoes` fit a helmet, a soldier's belt and sandals to any figure. Merge small rods into one part: each part is baked by itself.
 
 ## Shushtar: sources and what still needs checking
 

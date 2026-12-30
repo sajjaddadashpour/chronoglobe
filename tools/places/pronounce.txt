@@ -10,6 +10,7 @@ akhet ˈ ɑ k ə t
 akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
 amarna ə m ˈ ɑ ɹ n ə
 amorites ˈ æ m ə ɹ ˌ I t s
+ananus ˈ æ n ə n ə s
 ancestors ˈ æ n s ˌ ɛ s t ə ɹ z
 anfu ɑ n f ˈ u
 animals ˈ æ n ə m ᵊ l z
@@ -38,6 +39,8 @@ artaxerxes ˌ ɑ ɹ t ə z ˈ ɜ ɹ k s i z
 athenodorus ˌ æ θ ə n ə d ˈ ɔ ɹ ə s
 aubrey ˈ ɔ b ɹ i
 aux ˈ O
+avigad ˌ ɑ v i ɡ ˈ ɑ d
+avot ɑ v ˈ O t
 azekah ə z ˈ i k ə
 aztecs ˈ æ z t ˌ ɛ k s
 babies b ˈ A b i z
@@ -265,6 +268,7 @@ juyi ʤ ˌ u ˈ i
 karl k ˈ ɑ ɹ l
 karlsefni k ˈ ɑ ɹ l s ˌ ɛ v n i
 karun k ɑ ɹ ˈ u n
+kathros k ˈ æ θ ɹ O s
 keepsakes k ˈ i p s ˌ A k s
 keunnomi k ˌ ʊ n n ˈ O m i
 khuzestan k ˌ u z ɛ s t ˈ ɑ n
@@ -333,11 +337,13 @@ muslims m ˈ ʊ z l ə m z
 na'aman n ˈ ɑ m ɑ n
 nabataeans n ˌ æ b ə t ˈ i ə n z
 nadav n ɑ d ˈ ɑ v
+nahman n ˈ ɑ h m ɑ n
 nakht n ˈ ɑ k t
 nakht's n ˈ ɑ k t s
 nakhtpaaten n ˌ ɑ k t p ə ˈ ɑ t ə n
 naqsh n ˈ ɑ k ʃ
 narseh n ˈ ɑ ɹ s ə
+natan n ɑ t ˈ ɑ n
 newcomers n ˈ u k ˌ ʌ m ə ɹ z
 nikon n ˈ I k ɑ n
 northwestern n ˌ ɔ ɹ θ w ˈ ɛ s t ə ɹ n
@@ -380,6 +386,7 @@ percy p ˈ ɜ ɹ s i
 peroz p ə ɹ ˈ O z
 persians p ˈ ɜ ɹ ʒ ᵊ n z
 person's p ˈ ɜ ɹ s ᵊ n z
+pesachim p ˌ ɛ s ə k ˈ i m
 pharaoh's f ˈ ɛ ɹ O z
 phoenicians f ə n ˈ ɪ ʃ ə n z
 picchu p ˈ i k ʧ u
@@ -445,6 +452,7 @@ seals s ˈ i l z
 season's s ˈ i z ᵊ n z
 settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
 seung s ˈ ʊ ŋ
+severus s ə v ˈ ɪ ɹ ə s
 shaphan ʃ ˈ A f ə n
 shapur ʃ ɑ p ˈ ʊ ɹ
 shapur's ʃ ɑ p ˈ ʊ ɹ z
@@ -454,6 +462,7 @@ shavadun ʃ ˌ ɑ v ə d ˈ u n
 sherds ʃ ˈ ɜ ɹ d z
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 shouted ʃ ˈ W T ᵻ d
+shuafat ʃ ˌ u ə f ˈ ɑ t
 shushtar ʃ u ʃ t ˈ ɑ ɹ
 shuwardata ʃ ˌ u w ɑ ɹ d ˈ ɑ t ə
 shuwardata's ʃ ˌ u w ɑ ɹ d ˈ ɑ t ə z
@@ -471,6 +480,7 @@ stonecutters s t ˈ O n k ˌ ʌ ɾ ə ɹ z
 storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
 su s ˈ u
+sulpicius s ʌ l p ˈ ɪ ʃ ə s
 suryavarman s ˌ ʊ ɹ j ə v ˈ ɑ ɹ m ə n
 suwon s ˈ u w ˌ ʌ n
 swindongi s w ˈ i n d ˌ O ŋ i
@@ -538,10 +548,12 @@ xi'an ʃ ˌ i ˈ ɑ n
 xuanzong ʃ w ˌ ɑ n z ˈ ʊ ŋ
 yan j ˈ ɛ n
 yaqar'am j ə k ˈ ɑ ɹ ɑ m
+yavneh j ˈ ɑ v n ə
 yazdegerd j ˈ ɑ z d ə ɡ ˌ ɜ ɹ d
 yehohanan j ə h O h ˈ ɑ n ə n
 yigal j ɪ ɡ ˈ ɑ l
 yining j ˌ i n ˈ ɪ ŋ
+yohanan j O h ˈ ɑ n ə n
 yong j ˈ O ŋ
 yongyeon j ˈ O ŋ j ˌ ʌ n
 yu j ˈ u

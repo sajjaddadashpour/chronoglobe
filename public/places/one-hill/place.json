@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -391,7 +391,7 @@
    "id": "herod",
    "name": "Herod’s Temple",
    "from": -20,
-   "to": null,
+   "to": 69,
    "year": 30,
    "date": "About 30 CE, a morning in spring",
    "text": "Herod’s Temple in the time of Jesus, a few days before Passover. Pilgrims come from the whole known world.",
@@ -439,6 +439,64 @@
     "gospels"
    ],
    "picture": "ages/herod.webp"
+  },
+  {
+   "id": "ashes",
+   "name": "After the fire",
+   "from": 70,
+   "to": null,
+   "year": 70,
+   "date": "70 CE, an afternoon in late autumn",
+   "text": "Some weeks after Rome burned the Temple and the city. We tell of the siege and of the dead, and show no one dying.",
+   "start": {
+    "at": [
+     425,
+     -336
+    ],
+    "look": [
+     60,
+     -120,
+     4
+    ],
+    "above": {
+     "from": [
+      -330,
+      -330,
+      130
+     ],
+     "look": [
+      20,
+      -60,
+      -4
+     ],
+     "r": 330,
+     "secs": 18,
+     "by": [
+      [
+       -130,
+       -470,
+       105
+      ],
+      [
+       110,
+       -520,
+       75
+      ],
+      [
+       310,
+       -470,
+       30
+      ]
+     ]
+    }
+   },
+   "sources": [
+    "josephus-fall",
+    "siege-70",
+    "street-stones",
+    "burnt-house-src"
+   ],
+   "picture": "ages/ashes.webp"
   }
  ],
  "evidence_kinds": {
@@ -497,7 +555,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "standing"
    },
    "dates": "reconstructed"
   },
@@ -536,7 +595,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -570,7 +630,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -610,7 +671,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "standing"
    },
    "dates": "reconstructed"
   },
@@ -648,7 +710,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "readings": [
     {
@@ -696,7 +759,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -726,7 +790,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -760,7 +825,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -794,7 +860,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -823,7 +890,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -858,7 +926,8 @@
     "fallen": "absent",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -889,7 +958,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -930,7 +1000,8 @@
     "fallen": "ruin",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "readings": [
     {
@@ -988,7 +1059,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "readings": [
     {
@@ -1042,7 +1114,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1072,7 +1145,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -1107,7 +1181,8 @@
     "fallen": "ruin",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -1137,7 +1212,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -1171,7 +1247,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -1211,7 +1288,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1240,7 +1318,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1279,7 +1358,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1315,7 +1395,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "readings": [
     {
@@ -1388,7 +1469,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1428,7 +1510,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1459,7 +1542,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1498,7 +1582,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1588,7 +1673,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1626,7 +1712,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1663,7 +1750,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1695,7 +1783,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1726,7 +1815,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1760,7 +1850,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1795,7 +1886,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1831,7 +1923,8 @@
     "fallen": "ruin",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1862,7 +1955,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1894,7 +1988,8 @@
     "fallen": "ruin",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1924,7 +2019,8 @@
     "fallen": "ruin",
     "return": "ruin",
     "lights": "ruin",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -1958,7 +2054,8 @@
     "fallen": "standing",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2003,7 +2100,8 @@
     "fallen": "ruin",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2043,7 +2141,8 @@
     "fallen": "ruin",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2087,7 +2186,8 @@
     "fallen": "ruin",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2123,7 +2223,8 @@
     "fallen": "ruin",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2153,7 +2254,8 @@
     "fallen": "standing",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2191,7 +2293,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2226,7 +2329,8 @@
     "fallen": "standing",
     "return": "absent",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2267,7 +2371,8 @@
     "fallen": "absent",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2300,7 +2405,8 @@
     "fallen": "absent",
     "return": "standing",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2330,7 +2436,8 @@
     "fallen": "absent",
     "return": "standing",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2368,7 +2475,8 @@
     "fallen": "absent",
     "return": "standing",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2398,7 +2506,8 @@
     "fallen": "absent",
     "return": "ruin",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2433,7 +2542,8 @@
     "fallen": "absent",
     "return": "ruin",
     "lights": "ruin",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2492,7 +2602,8 @@
     "fallen": "absent",
     "return": "standing",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2527,7 +2638,8 @@
     "fallen": "absent",
     "return": "standing",
     "lights": "absent",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2563,7 +2675,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2595,7 +2708,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2631,7 +2745,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2662,7 +2777,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2693,7 +2809,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2723,7 +2840,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "ruin",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2760,7 +2878,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "ruin",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2796,7 +2915,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2859,7 +2979,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2896,7 +3017,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2926,7 +3048,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2956,7 +3079,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -2986,7 +3110,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "standing",
-    "herod": "absent"
+    "herod": "absent",
+    "ashes": "absent"
    }
   },
   {
@@ -3026,7 +3151,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "ruin"
    }
   },
   {
@@ -3058,7 +3184,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "ruin"
    }
   },
   {
@@ -3094,7 +3221,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "standing"
    }
   },
   {
@@ -3126,7 +3254,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "standing"
    }
   },
   {
@@ -3157,7 +3286,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "standing"
    }
   },
   {
@@ -3188,7 +3318,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "standing"
    }
   },
   {
@@ -3223,7 +3354,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "ruin"
    }
   },
   {
@@ -3260,7 +3392,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "ruin"
    }
   },
   {
@@ -3290,7 +3423,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3322,7 +3456,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3354,7 +3489,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3387,7 +3523,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3419,7 +3556,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    }
   },
   {
@@ -3456,7 +3594,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    }
   },
   {
@@ -3491,7 +3630,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3527,7 +3667,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3563,7 +3704,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3624,7 +3766,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    }
   },
   {
@@ -3658,7 +3801,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3689,7 +3833,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3721,7 +3866,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "standing"
    }
   },
   {
@@ -3757,7 +3903,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3789,7 +3936,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "ruin"
    }
   },
   {
@@ -3823,7 +3971,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    }
   },
   {
@@ -3853,7 +4002,8 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
    }
   },
   {
@@ -3883,7 +4033,488 @@
     "fallen": "absent",
     "return": "absent",
     "lights": "absent",
-    "herod": "standing"
+    "herod": "standing",
+    "ashes": "absent"
+   }
+  },
+  {
+   "id": "ruined-courts",
+   "building": "land",
+   "name": "What is left of the courts",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Broken walls and gates, the altar as a heap of stones with lime on them, one of the stones with red letters still upright.",
+   "assumed": [
+    "The height of each wall, and which parts had fallen.",
+    "That a warning stone still stood here."
+   ],
+   "sources": [
+    {
+     "id": "josephus-fall",
+     "says": "The courts were taken, burnt and thrown down."
+    }
+   ],
+   "why": "Known only from texts.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "ruin"
+   }
+  },
+  {
+   "id": "ruined-halls",
+   "building": "land",
+   "name": "What is left of the halls",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Rows of broken columns, drums, capitals and burnt roof beams.",
+   "assumed": [
+    "Which columns stood and which had fallen."
+   ],
+   "sources": [
+    {
+     "id": "josephus-fall",
+     "says": "The halls were burnt, one after another. In the last one people had taken refuge."
+    }
+   ],
+   "why": "Broken columns were found below the walls, but not in their places.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "ruin"
+   }
+  },
+  {
+   "id": "burnt-city",
+   "building": "land",
+   "name": "The burnt city",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Houses without roofs, walls thrown down, and in the west three towers that were spared.",
+   "assumed": [
+    "Nearly every house and how much of it stood."
+   ],
+   "sources": [
+    {
+     "id": "josephus-fall",
+     "says": "The city was burnt and levelled; three towers and the western wall were kept."
+    }
+   ],
+   "why": "Burnt houses of this year were dug on the western hill; the rest is ours.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "ruin"
+   }
+  },
+  {
+   "id": "fallen-stones",
+   "building": "land",
+   "name": "The stones in the street",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "Hundreds of great stones that fell from the top of the wall onto the street, some of several tons.",
+   "assumed": [
+    "The place and turn of each stone.",
+    "That they had all fallen by this autumn."
+   ],
+   "sources": [
+    {
+     "id": "street-stones",
+     "says": "Hundreds of stones on the street, crushed shops, broken paving."
+    },
+    {
+     "id": "stones-363",
+     "says": "Two opinions on when they fell."
+    }
+   ],
+   "why": "Some of the heap was left as it was found, and can be visited.",
+   "readings": [
+    {
+     "text": "Thrown down by soldiers in or soon after 70: most scholars. The latest coins under the stones are of 69 CE. We show this.",
+     "sources": [
+      "stones-363",
+      "street-stones"
+     ]
+    },
+    {
+     "text": "Shaken down by the earthquake of 363: Shimon Gibson. On this reading the upper walls stood three centuries longer.",
+     "sources": [
+      "stones-363"
+     ]
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "ruin"
+   }
+  },
+  {
+   "id": "street-drain",
+   "building": "land",
+   "name": "The drain under the street",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A channel below the paving, with cooking pots, lamps black with soot, and a Roman sword in its sheath.",
+   "assumed": [
+    "That these things lay together, in this spot.",
+    "The opening in the paving here."
+   ],
+   "sources": [
+    {
+     "id": "drain-finds",
+     "says": "Whole pots, lamps and the sword were found in the drain."
+    },
+    {
+     "id": "josephus-fall",
+     "says": "People hid under the ground, and soldiers broke up the ground to find them."
+    }
+   ],
+   "why": "The drain is real and can be walked today. That these pots belonged to people in hiding is likely, not proved.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "standing"
+   }
+  },
+  {
+   "id": "burnt-house",
+   "building": "land",
+   "name": "The burnt house",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Rooms full of ash on the western hill: stone tables, a tall stone jar, mortars, ovens, a weight with a name, and a spear in the corner.",
+   "assumed": [
+    "The plan of the rooms, simplified.",
+    "Its place: some metres out.",
+    "Which thing lay where."
+   ],
+   "sources": [
+    {
+     "id": "burnt-house-src",
+     "says": "The finds, the name on the weight, the coins up to 69 CE."
+    }
+   ],
+   "why": "Dug in 1970. It can be visited.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "ruin"
+   }
+  },
+  {
+   "id": "siege-land",
+   "building": "land",
+   "name": "The land without trees",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Stumps on every slope, and a piece of the wall that Titus had built round the city.",
+   "assumed": [
+    "Every stump. The form and line of the wall: it has not been found with certainty."
+   ],
+   "sources": [
+    {
+     "id": "josephus-fall",
+     "says": "Trees cut for ninety stadia round the city; a wall of thirty-nine stadia built in three days."
+    }
+   ],
+   "why": "Told by Josephus.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "standing"
+   }
+  },
+  {
+   "id": "legion-post",
+   "building": "land",
+   "name": "A soldiers’ post",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Three leather tents, shields, spears, a hand mill, ropes and levers.",
+   "assumed": [
+    "That soldiers camped here on the platform.",
+    "Everything about the post. The kinds of things are known from other places."
+   ],
+   "sources": [
+    {
+     "id": "josephus-fall",
+     "says": "The Tenth Legion stayed as a guard."
+    },
+    {
+     "id": "legion-corner",
+     "says": "Some scholars have looked for the camp on the platform."
+    }
+   ],
+   "why": "A picture of what may have been.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "standing"
+   }
+  },
+  {
+   "id": "legion-camp",
+   "building": "land",
+   "name": "The camp of the Tenth Legion",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "Rows of tents behind a bank on the western hill, under the three towers.",
+   "assumed": [
+    "The size, the bank and every tent. Seen only from far away."
+   ],
+   "sources": [
+    {
+     "id": "josephus-fall",
+     "says": "The towers and the western wall were kept for a camp."
+    },
+    {
+     "id": "legion-camp-src",
+     "says": "The south-western hill."
+    },
+    {
+     "id": "legion-corner",
+     "says": "A corner of the camp may have been found."
+    }
+   ],
+   "why": "Tiles stamped by the Tenth Legion are found all over the city; the camp itself is still argued about.",
+   "readings": [
+    {
+     "text": "On the south-western hill, by the towers: most scholars. We show this.",
+     "sources": [
+      "legion-camp-src",
+      "legion-corner"
+     ]
+    },
+    {
+     "text": "Elsewhere, for example on the platform or in the north-west of the city.",
+     "sources": [
+      "legion-corner"
+     ]
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "standing"
+   }
+  },
+  {
+   "id": "survivors",
+   "building": "land",
+   "name": "A shelter in a ruined yard",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A cloth between a wall and two poles, bread, a jar, a lamp.",
+   "assumed": [
+    "That anyone lived in this yard.",
+    "The cloth, the poles and everything on the mat."
+   ],
+   "sources": [
+    {
+     "id": "shuafat",
+     "says": "A Jewish village was built north of the city after the fire."
+    },
+    {
+     "id": "yavneh",
+     "says": "Teachers gathered at Yavneh."
+    }
+   ],
+   "why": "That Jews went on living near the city is known. This yard is ours.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "standing"
+   }
+  },
+  {
+   "id": "ashes-soldiers",
+   "building": "land",
+   "name": "Soldiers of the Tenth",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Three men on duty, some weeks after the war here.",
+   "assumed": [
+    "Every face, body and pose."
+   ],
+   "sources": [
+    {
+     "id": "josephus-fall",
+     "says": "The Tenth Legion, with horsemen and footmen, stayed."
+    }
+   ],
+   "why": "Known from the texts only.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "standing"
+   }
+  },
+  {
+   "id": "ruined-temple",
+   "building": "land",
+   "name": "What is left of the house",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Stumps of walls, one high corner, burnt beams and a field of fallen stones.",
+   "assumed": [
+    "Everything about its look: how high each part still stood is ours.",
+    "That so much was left. Josephus writes that all was levelled."
+   ],
+   "sources": [
+    {
+     "id": "josephus-fall",
+     "says": "The fire, and the order to demolish the city and the Temple."
+    },
+    {
+     "id": "legion-camp-src",
+     "says": "Ruins of the Temple may still have stood in the court."
+    }
+   ],
+   "why": "Nothing of it was found that is agreed on. It stands where the house stood in the age before.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "ruin"
+   }
+  },
+  {
+   "id": "ashes-people",
+   "building": "land",
+   "name": "People who stayed near",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "An old man, a mother, a girl, a grandmother and a younger man.",
+   "assumed": [
+    "That these five were here.",
+    "Every face, body and pose. None of them is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "shuafat",
+     "says": "A Jewish village was built north of the city after the fire."
+    },
+    {
+     "id": "yavneh",
+     "says": "Teachers gathered at Yavneh."
+    }
+   ],
+   "why": "That Jews went on living near the city is known. These five are ours.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "standing"
    }
   }
  ],
@@ -4075,6 +4706,21 @@
    "sources": [
     "josephus-war"
    ]
+  },
+  {
+   "name": "The dead of the year 70",
+   "why": "Tens of thousands died here by hunger, sword and fire. We tell of them and show none of them. The place in the burnt house where a young woman was found is left empty.",
+   "sources": [
+    "josephus-fall",
+    "burnt-house-src"
+   ]
+  },
+  {
+   "name": "Yohanan ben Zakkai and Joshua",
+   "why": "Jews honour them as teachers. We tell what an old book says of them and show no one as them.",
+   "sources": [
+    "avot-natan"
+   ]
   }
  ],
  "marks": [],
@@ -4148,7 +4794,19 @@
   "herod-city",
   "feast-crowd",
   "altar-priests",
-  "herod-people"
+  "herod-people",
+  "ruined-house",
+  "ruined-temple",
+  "ruined-courts",
+  "ruined-halls",
+  "burnt-city",
+  "fallen-stones",
+  "siege-land",
+  "legion-post",
+  "legion-camp",
+  "survivors",
+  "ashes-people",
+  "ashes-soldiers"
  ],
  "finds": [],
  "music": [],
@@ -4368,7 +5026,8 @@
   "fallen": [],
   "return": [],
   "lights": [],
-  "herod": []
+  "herod": [],
+  "ashes": []
  },
  "path": {
   "hill": [
@@ -8581,6 +9240,539 @@
      }
     ]
    }
+  ],
+  "ashes": [
+   {
+    "title": "Forty years later",
+    "at": [
+     420,
+     -330
+    ],
+    "look": [
+     60,
+     -120,
+     4
+    ],
+    "via": [],
+    "elements": [
+     "siege-land",
+     "ruined-temple",
+     "burnt-city",
+     "herod-platform"
+    ],
+    "text": "Jerusalem, late autumn of the year seventy. Forty years after that spring, the mountain of white and gold is gone. Roman governors had stolen and killed. In the year sixty-six the people rose, and drove Rome out of the city. Then three parties of their own fought one another inside these walls, and burned each other’s grain. At Passover, with the city full of pilgrims, Titus came, the emperor’s son, with four legions. He shut it in with a wall. For sixteen kilometres around, his men cut down every tree. Whoever had known this land before, writes Josephus, would not have known it again. Now it is quiet. We will tell you what was done here. We will show you no one dying.",
+    "know": "Josephus, Wars five and six. He writes of ninety stadia, about sixteen kilometres.",
+    "shows": [
+     {
+      "on": "He shut it in",
+      "look": [
+       453,
+       -322,
+       -26.4
+      ]
+     },
+     {
+      "on": "Whoever had known this",
+      "look": [
+       396,
+       -300,
+       -42
+      ]
+     }
+    ],
+    "lens": 1.9,
+    "upright": 1.5
+   },
+   {
+    "title": "Supper under the street",
+    "at": [
+     -109.6,
+     -294.0
+    ],
+    "look": [
+     -112.3,
+     -297.5,
+     -26.9
+    ],
+    "via": [
+     [
+      372,
+      -334
+     ],
+     [
+      318,
+      -330
+     ],
+     [
+      250,
+      -334
+     ],
+     [
+      180,
+      -326
+     ],
+     [
+      120,
+      -308
+     ],
+     [
+      72,
+      -300
+     ],
+     [
+      30,
+      -294
+     ],
+     [
+      -40,
+      -293
+     ],
+     [
+      -90,
+      -292
+     ]
+    ],
+    "elements": [
+     "street-drain",
+     "south-square"
+    ],
+    "text": "First came hunger. A deep silence lay over the city, writes Josephus, and people looked at their dead with dry eyes. He was a Jew, a priest from this very city. He had fought Rome, was taken, and now stood outside beside Titus, begging his own people to give up. One of them hit him with a stone. Nearly all we know, we know from him. So listen with care: he owed Titus his life. But look down here. Under the paving runs a drain, as high as a person. In it lay cooking pots, still whole, and lamps black with soot, and a Roman sword in its leather. Josephus says that people hid under the ground. Perhaps these were their pots. Somebody carried food down here, and lit a lamp, and waited.",
+    "know": "Josephus, Wars five and six. The pots, lamps and the sword were found in this drain. Whose they were is not proved.",
+    "shows": [
+     {
+      "on": "But look down here",
+      "look": [
+       -112.3,
+       -297.5,
+       -26.9
+      ]
+     }
+    ],
+    "lens": 1.3,
+    "upright": 1.15
+   },
+   {
+    "title": "A shout nobody heard",
+    "at": [
+     56.0,
+     -58.3
+    ],
+    "look": [
+     52,
+     -30,
+     2
+    ],
+    "via": [
+     [
+      -40,
+      -292
+     ],
+     [
+      2,
+      -284
+     ],
+     [
+      -5,
+      -272
+     ],
+     [
+      -5,
+      -254
+     ],
+     [
+      -5,
+      -236
+     ],
+     [
+      -5,
+      -200
+     ],
+     [
+      -5,
+      -156
+     ],
+     [
+      20,
+      -110
+     ],
+     [
+      48,
+      -70
+     ]
+    ],
+    "elements": [
+     "ruined-courts",
+     "ruined-temple"
+    ],
+    "text": "Here is the low wall again, with its red letters. That summer, people fought across it for weeks. In July the daily offering stopped. There was no one left to bring it. Should the house burn? Titus asked his commanders, says Josephus, and said he would not make war on walls. Another writer says the opposite, that Titus wanted it gone. Scholars still argue. Then, on the tenth of the month of Ab, a soldier who had no order let a comrade lift him up, and threw fire through a golden window. Titus ran and shouted and waved his hand, Josephus writes. In the noise nobody heard him, or nobody would. Jews remember it on the ninth of Ab, with the fall of the first house. They fast on that day still.",
+    "know": "Josephus, Wars six. The other writer is Sulpicius Severus, more than three centuries later, perhaps after a lost page of Tacitus.",
+    "shows": [
+     {
+      "on": "Here is the low",
+      "look": [
+       55,
+       -55.2,
+       -4.5
+      ]
+     },
+     {
+      "on": "Then, on the tenth",
+      "look": [
+       18,
+       -18,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Woe to Jerusalem",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     8,
+     2,
+     7
+    ],
+    "via": [
+     [
+      58.3,
+      -60
+     ],
+     [
+      58.3,
+      -44
+     ],
+     [
+      58.3,
+      -32
+     ],
+     [
+      46,
+      -29
+     ],
+     [
+      24,
+      -25
+     ],
+     [
+      14,
+      -22
+     ]
+    ],
+    "elements": [
+     "ruined-temple",
+     "ruined-courts"
+    ],
+    "text": "Our place again. The first house burned here, and now the second. The whole hill seemed to boil up from its roots, says Josephus. In the last hall of the court stood about six thousand people, most of them women and children. A man had promised that God would save them there. The soldiers set it on fire. No one came out. For seven years a farmer, Jesus son of Ananus, had walked these streets and cried: Woe to Jerusalem! They beat him to the bone. He cursed no one, and thanked no one, and cried on. How many died in all? Over a million, says Josephus. Far fewer, say scholars today: perhaps twenty or thirty thousand. That is as many as lived here in a quiet year. Each of them had a name.",
+    "know": "Josephus, Wars six. The lower count is Guy Rogers’; how many lived here is argued as well. This Jesus is another man than Jesus of Nazareth.",
+    "shows": [
+     {
+      "on": "In the last hall",
+      "look": [
+       60,
+       -190,
+       -3
+      ]
+     },
+     {
+      "on": "For seven years a",
+      "look": [
+       11,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "What was carried away",
+    "at": [
+     -106,
+     20
+    ],
+    "look": [
+     -530,
+     -293,
+     44
+    ],
+    "via": [
+     [
+      14,
+      -22
+     ],
+     [
+      24,
+      -25
+     ],
+     [
+      46,
+      -29
+     ],
+     [
+      58.3,
+      -32
+     ],
+     [
+      58.3,
+      -44
+     ],
+     [
+      58.3,
+      -60
+     ],
+     [
+      20,
+      -66
+     ],
+     [
+      -50,
+      -66
+     ],
+     [
+      -84,
+      -30
+     ],
+     [
+      -100,
+      16
+     ]
+    ],
+    "elements": [
+     "legion-camp",
+     "legion-post",
+     "burnt-city",
+     "ashes-soldiers"
+    ],
+    "text": "In the west stand three towers. Titus spared them, so that people would see what a city he had taken. Below them the Tenth Legion makes its camp. The captives were sorted in the court behind you. The old and the weak were killed. Others went to the mines of Egypt, or to the beasts in the arenas. Those under seventeen were sold. So many were sold that a human being cost almost nothing. The tallest young men had to walk in the triumph in Rome, and there the crowd saw the golden lampstand go by. It is still there, carved on the arch of Titus. On a coin a woman sits under a palm tree, weeping. Then the emperor built a new temple in Rome, and put the golden vessels in it. He called it the temple of Peace.",
+    "know": "Josephus, Wars six and seven. The triumph was in the summer of seventy-one. Where the camp lay is argued.",
+    "shows": [
+     {
+      "on": "The captives were sorted",
+      "look": [
+       100,
+       0,
+       2
+      ]
+     },
+     {
+      "on": "Those under seventeen were",
+      "look": [
+       -565,
+       -239,
+       44
+      ]
+     }
+    ],
+    "lens": 2.6,
+    "upright": 2.4
+   },
+   {
+    "title": "To the place of trumpeting",
+    "at": [
+     -113.6,
+     -256.4
+    ],
+    "look": [
+     -113.5,
+     -236,
+     -21
+    ],
+    "via": [
+     [
+      -96,
+      -10
+     ],
+     [
+      -60,
+      -80
+     ],
+     [
+      -14,
+      -140
+     ],
+     [
+      -5,
+      -153
+     ],
+     [
+      -5,
+      -200
+     ],
+     [
+      -5,
+      -236
+     ],
+     [
+      -5,
+      -254
+     ],
+     [
+      -5,
+      -272
+     ],
+     [
+      2,
+      -284
+     ],
+     [
+      -40,
+      -290
+     ],
+     [
+      -90,
+      -288
+     ],
+     [
+      -112,
+      -280
+     ]
+    ],
+    "elements": [
+     "fallen-stones",
+     "trumpet-place",
+     "herod-street",
+     "robinson-arch"
+    ],
+    "text": "These stones once stood at the top of the wall. Some weigh as much as a truck. They crushed the shops and broke the paving. Most scholars think soldiers pushed them over the edge. One says an earthquake did it, three hundred years later. Part of the heap still lies in this street today. On one stone there are Hebrew letters: to the place of trumpeting. Up there a man stood every week and blew a trumpet, and a whole city put down its work and rested. Christians remembered that Jesus had said: not one stone upon another. Some said later that God had judged the Jews here, and for centuries people were hurt with those words. A stone in a street says nothing of the kind. It says that someone was told to push.",
+    "know": "The stones were dug out after 1967. The line of letters is broken off. When the stones fell is argued.",
+    "shows": [
+     {
+      "on": "On one stone there",
+      "look": [
+       -112.6,
+       -251.2,
+       -22.8
+      ]
+     },
+     {
+      "on": "Up there a man",
+      "look": [
+       -104.6,
+       -249.6,
+       -6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "An empty place",
+    "at": [
+     -195.0,
+     -257.4
+    ],
+    "look": [
+     -197.4,
+     -260.4,
+     -16.7
+    ],
+    "via": [
+     [
+      -114.5,
+      -262
+     ],
+     [
+      -128,
+      -262
+     ],
+     [
+      -150,
+      -260
+     ],
+     [
+      -172,
+      -259.5
+     ],
+     [
+      -180,
+      -258
+     ],
+     [
+      -191,
+      -257.4
+     ]
+    ],
+    "elements": [
+     "burnt-house"
+    ],
+    "text": "A month later the upper city burned as well. This house was found in nineteen seventy, exactly nineteen hundred years after. Ash lay over everything: stone tables, a tall jar, mortars, ovens. On a small weight stood a name, the son of Kathros. That was a family of high priests, rich and powerful. An old song complains of them: Woe is me because of the house of Kathros, because of their pens. In the corner leaned a spear. Nobody had come back to take it. And by a doorway lay the bones of an arm. She was a woman of about twenty-five. The people who found her stopped work, and she was buried. We do not know what she was called. We have left her place empty.",
+    "know": "Burnt House, dug by Nahman Avigad. The song is in the Talmud, Pesachim 57. The fire of the upper city: Josephus, Wars six.",
+    "shows": [
+     {
+      "on": "On a small weight",
+      "look": [
+       -196.38,
+       -260.62,
+       -16.5
+      ]
+     },
+     {
+      "on": "In the corner leaned",
+      "look": [
+       -203.2,
+       -262.2,
+       -16.4
+      ]
+     },
+     {
+      "on": "And by a doorway",
+      "look": [
+       -199.8,
+       -256.1,
+       -17.2
+      ]
+     }
+    ]
+   },
+   {
+    "title": "What cannot burn",
+    "at": [
+     -189.4,
+     -262.2
+    ],
+    "look": [
+     -113.3,
+     -219.3,
+     -13
+    ],
+    "via": [
+     [
+      -191,
+      -257.4
+     ],
+     [
+      -190,
+      -259
+     ]
+    ],
+    "elements": [
+     "survivors",
+     "ashes-people",
+     "herod-platform"
+    ],
+    "text": "An old story. Two teachers come past the ruins, Yohanan and Joshua. Woe to us, says Joshua. The place where our wrongs were forgiven is gone. Do not grieve, my son, says Yohanan. We have another way, and it is as good: deeds of loving kindness. In Yavneh, near the sea, he and others taught on. A table with bread and light, prayer instead of lambs, a book that anyone can carry. A house like that cannot burn. The followers of Jesus went on too. Just north of the city, Jews built a new village. They came back. Look at the wall below the ruins. It still stands. One day people from all over the world will lay a hand on it. This evening there is a lamp, and bread, and nobody is shouting.",
+    "know": "Avot de-Rabbi Natan, chapter four, written down centuries later. A court at Yavneh is likely. The village was found at Shuafat, and lived until about 130.",
+    "shows": [
+     {
+      "on": "A table with bread",
+      "look": [
+       -182.5,
+       -255.8,
+       -16.8
+      ]
+     },
+     {
+      "on": "Look at the wall",
+      "look": [
+       -113.3,
+       -219.3,
+       -13
+      ]
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -9627,6 +10819,118 @@
    "cite": "Tomb of Absalom, Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Tomb_of_Absalom",
    "note": "About 20 metres high, cut from the rock below and built above; first century CE."
+  },
+  {
+   "id": "josephus-fall",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Josephus, The Wars of the Jews, books 5, 6 and 7, in the words of Whiston, Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/2850",
+   "note": "The siege, the hunger, the fire, the captives, the triumph in Rome. Josephus was a Jewish priest who had fought Rome, was taken, and stood with Titus outside the walls. He owed Titus his life. His count of the dead, over a million, is not believed today."
+  },
+  {
+   "id": "dio-65",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Cassius Dio, Roman History, book 65, Loeb translation, LacusCurtius",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/65%2A.html",
+   "note": "Written more than a century later: tunnels, thirst, and people who held it victory to perish along with the Temple."
+  },
+  {
+   "id": "siege-70",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Siege of Jerusalem (70 CE), Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(70_CE)",
+   "note": "The armies, the three parties inside, what Titus wanted, and today’s far lower estimates of the dead: 20,000 to 30,000 after Guy Rogers."
+  },
+  {
+   "id": "street-stones",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ancient Herodian street along the Western Wall, Jewish Virtual Library",
+   "url": "https://www.jewishvirtuallibrary.org/ancient-herodian-street-along-the-western-wall",
+   "note": "Hundreds of stones of several tons each on the street, crushed shops, the corner stone with its line of letters."
+  },
+  {
+   "id": "stones-363",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Western Wall rubble caused by fourth-century earthquake?, Biblical Archaeology Society",
+   "url": "https://www.biblicalarchaeology.org/daily/news/western-wall-rubble-caused-by-fourth-century-earthquake/",
+   "note": "Shimon Gibson argues for the earthquake of 363; Ronny Reich and Leen Ritmeyer answer him: the latest coins under the stones are of 69 CE."
+  },
+  {
+   "id": "drain-finds",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Finds from the drain under the street, Ynet",
+   "url": "https://www.ynetnews.com/travel/article/rycqba00cc",
+   "note": "Whole pots, lamps with soot, a Roman sword in its leather sheath."
+  },
+  {
+   "id": "burnt-house-src",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Burnt House, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Burnt_House",
+   "note": "Dug in 1970 by Nahman Avigad: ash, stone tables, ovens, a weight with the name of the son of Kathros, a spear, the arm bones of a young woman, coins up to 69 CE."
+  },
+  {
+   "id": "legion-camp-src",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "The camp of the Legion X Fretensis, chapter 17 of Rome: An Empire of Many Nations, Cambridge University Press 2022",
+   "url": "https://core-cms.cambridgecore.org/core/product/AF8DA85224D4C1F7AC1A180A2CA7B3E3/core-reader",
+   "note": "For the south-western hill as the place of the camp; ruins of the Temple may still have stood in the court."
+  },
+  {
+   "id": "legion-corner",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Rome’s Tenth Legion camped in Jerusalem, Archaeology Magazine, November 2026",
+   "url": "https://archaeologymag.com/2026/11/romes-tenth-legion-camped-in-jerusalem/",
+   "note": "Shimon Gibson reads two walls dug in the 1970s as the south-western corner of the camp. Others have looked for it elsewhere, also on the platform."
+  },
+  {
+   "id": "judaea-coin",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Sestertius of Vespasian, 71 CE, Judaism and Rome",
+   "url": "https://heurist.huma-num.fr/judaism_and_rome/tpl/public-record/594",
+   "note": "A woman mourning under a palm tree, a bound captive, the words IVDAEA CAPTA."
+  },
+  {
+   "id": "titus-arch",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Arch of Titus project, Yeshiva University",
+   "url": "https://www.yu.edu/node/22505",
+   "note": "The carved lampstand once was painted yellow. The arch is of the time after Titus died in 81."
+  },
+  {
+   "id": "yavneh",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Yohanan ben Zakkai, Livius",
+   "url": "https://livius.org/articles/person/yohanan-ben-zakkai",
+   "note": "The teacher, the court at Yavneh, and which of the stories are legends."
+  },
+  {
+   "id": "avot-natan",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Avot de-Rabbi Natan, chapter 4, on a study page of Sefaria",
+   "url": "https://voices.sefaria.org/sheets/33161",
+   "note": "Joshua weeps at the ruins; Yohanan answers with deeds of loving kindness. Written down centuries later."
+  },
+  {
+   "id": "shuafat",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Shuafat, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Shuafat",
+   "note": "A Jewish village north of the city, founded after 70 and lived in until about 130: stone vessels, baths, coins, wine."
   }
  ],
  "crews": [
@@ -10755,6 +12059,150 @@
      -259.9,
      -20.180000000000003,
      -1.77,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "ashes",
+   "element": "ashes-soldiers",
+   "phases": [
+    "ashes"
+   ],
+   "at": [
+    -106,
+    20
+   ],
+   "near": 60,
+   "who": [
+    [
+     "spearman",
+     -108.6,
+     17.4,
+     -5.7,
+     -2.42,
+     1
+    ],
+    [
+     "cloaked",
+     -109.9,
+     21.6,
+     -5.7,
+     0.81,
+     1
+    ],
+    [
+     "digger",
+     -107.9,
+     23.6,
+     -5.7,
+     -2.23,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "ashes",
+   "element": "ashes-soldiers",
+   "phases": [
+    "ashes"
+   ],
+   "at": [
+    56,
+    -58
+   ],
+   "near": 60,
+   "who": [
+    [
+     "cloaked",
+     50.4,
+     -52.6,
+     -5.7,
+     1.37,
+     1
+    ],
+    [
+     "spearman",
+     62.2,
+     -52.4,
+     -5.7,
+     -1.98,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "ashes",
+   "element": "ashes-soldiers",
+   "phases": [
+    "ashes"
+   ],
+   "at": [
+    -113.6,
+    -256.4
+   ],
+   "near": 55,
+   "who": [
+    [
+     "digger",
+     -117.3,
+     -250.6,
+     -23.62,
+     -0.09,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "ashes",
+   "element": "ashes-people",
+   "phases": [
+    "ashes"
+   ],
+   "at": [
+    -187,
+    -257
+   ],
+   "near": 55,
+   "who": [
+    [
+     "elder",
+     -186.7,
+     -255.9,
+     -17.4,
+     -1.96,
+     1
+    ],
+    [
+     "mother",
+     -184.9,
+     -256.4,
+     -17.4,
+     -2.16,
+     1
+    ],
+    [
+     "girl",
+     -184.1,
+     -257.3,
+     -17.4,
+     -2.33,
+     1
+    ],
+    [
+     "grandmother",
+     -182.2,
+     -256.6,
+     -17.4,
+     -2.58,
+     1
+    ],
+    [
+     "younger",
+     -180.4,
+     -259.4,
+     -17.4,
+     0.3,
      1
     ]
    ]
