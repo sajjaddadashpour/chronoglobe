@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/amarna/place.json": "b6a2217e1e0133532f21e75222db8be6bc690629bf2bcd43ceaf0ea24bd4a927",
+  "public/places/amarna/place.json": "636db5893f38f05080af80ea1958c8084eddd250aec37a8eb4c51d9077d54a9a",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/amarna/model.mjs": "c584aad8ec4f0be14eea3cd4dabc2b6897d0eca630184356c78574cb963a5da5",
