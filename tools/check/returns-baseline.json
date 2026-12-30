@@ -39,8 +39,6 @@
   "Jammu and Kashmir|1871|1890": "drawing: some maps show the princely states apart, others one Raj",
   "Jammu and Kashmir|1890|1910": "drawing: some maps show the princely states apart, others one Raj",
   "Russian Empire|1785|1815": "drawing: 5 cells are Lake Baikal, cut out of the 1800 and 1810 maps as water; the other 15 are the end of Chukotka across the 180th meridian, unlabelled in those two years.",
-  "Denmark|1857|1938": "wording: Iceland is drawn as itself on some maps and as Denmark on others",
-  "Iceland|1930|1945": "wording: Iceland is drawn as itself on some maps and as Denmark on others",
   "Jammu and Kashmir|1910|1947": "drawing: A princely state under the Crown throughout; 1914–1938 draw one Raj. Standing apart in 1947 is right: it joined India only in October of that year.",
   "central Asian khanates|1740|1815": "cannot tell: The Qing took this land from the Dzungars in the 1750s and claimed it as far as Lake Balkhash until the treaty of 1864 (Noda, \"Reconsidering the Ili Crisis\"). Nobody has found a source for who held Issyk-Kul on the ground, so the maps of 1815–1857 stay as they are.",
   "Hyderabad State|1871|1890": "drawing: some maps show the princely states apart, others one Raj",
@@ -96,6 +94,9 @@
   "central Asian khanates|1600|1815": "cannot tell: a strip of the Tian Shan that the Qing claimed from the 1750s",
   "Kazan Khanate|1492|1530": "drawing: the line between Kazan and Moscow is drawn anew on each map",
   "Dutch Guiana|1785|1815": "true: Britain held it during the wars and gave it back after 1814; the maps of 1800 and 1810 say so in the name",
+  "Hanover|1800|1815": "true: most of it was in the Kingdom of Westphalia, and then France, until 1813",
+  "Prussia|1800|1815": "true: Prussia lost Poznań and its lands west of the Elbe in 1807 and had them back in 1815",
+  "Swiss Confederation|1785|1810": "true: the Helvetic Republic stood from 1798 to 1803",
   "Madagascar|1500|1960": "true: the island, then the Merina Kingdom and the French colony, then the republic",
   "Burma|1820|1938": "true: Arakan was Burmese from 1785 to 1826, then British, and part of Burma again when it left India in 1937"
  }
