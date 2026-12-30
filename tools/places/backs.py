@@ -1,16 +1,17 @@
 """Find faces that a visitor would see from behind:  python tools/places/backs.py <place> [phase]   (needs numpy, embreex)
 A surface is drawn from its front only. Seen from behind it is not there: a pole looks like a gutter, a roof loses its edge and its tiles
-hang in the air. This looks round from the guide's stops and from open ground near them, as a visitor on foot would, and lists the shapes
+hang in the air. This looks round from the guide's stops and from ground near them that a visitor can reach on foot (stand.mjs), and lists the shapes
 whose first visible surface is a back, with the share of the view they take. It also lists surfaces that lie in the same spot (closer than
 SAME metres, facing the same way): there the picture flickers between the two in broken triangles. Nothing is changed."""
 import json
+import subprocess
 import sys
 
 import numpy as np
 
 import bake
 
-EYE, AROUND, FAR, RAYS, SAME = 1.62, 22, 45, 30000, .004
+EYE, FAR, RAYS, SAME = 1.62, 45, 30000, .004
 
 
 def shapes(folder, phase, spots):
@@ -19,7 +20,7 @@ def shapes(folder, phase, spots):
     for n in j['nodes']:
         e, prim = n['extras'], j['meshes'][n['mesh']]['primitives'][0]
         m = j['materials'][prim['material']]['extras']
-        if n['name'].endswith('|far') or e['element'] == 'people' or m.get('leaf') or m.get('thin') or m.get('picture') or e['material'] in ('flame', 'lampflame'):
+        if n['name'].endswith('|far') or e['element'] == 'people' or m.get('leaf') or m.get('thin') or m.get('picture') or e['material'] in ('flame', 'lampflame', 'water', 'sea', 'pool'):
             continue
         p, f = read(prim['attributes']['POSITION']).astype(np.float32), read(prim['indices']).astype(np.int64).reshape(-1, 3)
         i = n.get('extensions', {}).get('EXT_mesh_gpu_instancing')
@@ -52,14 +53,7 @@ def main(slug, only=None, least=2e-5):
         P, W, names = shapes(folder, ph, stops)
         bake.begin(P)
         scene, rnd = bake.G['scene'], np.random.default_rng(4)
-        # open ground round the stops: a person fits there, with sky or a roof high above
-        o = np.concatenate([stops, np.repeat(stops, 14, 0) + rnd.uniform(-AROUND, AROUND, (14 * len(stops), 2))])
-        O = np.c_[o, np.full(len(o), 6.)].astype(np.float32)
-        O[:, 2] = 2.6
-        down = scene.run(O, np.tile(np.float32([0, 0, -1]), (len(O), 1)), query='INTERSECT', output=1)
-        z = O[:, 2] - np.where(down['primID'] >= 0, down['tfar'], 2.6)
-        keep = (z < 1.1) & (z > -1.2) | (np.arange(len(O)) < len(stops))
-        eyes = np.c_[o, z + EYE][keep].astype(np.float32)
+        eyes = np.array(json.loads(subprocess.run(['node', f'{bake.ROOT}/tools/places/stand.mjs', slug, ph], capture_output=True, check=True, text=True).stdout), np.float32) + np.float32([0, 0, EYE])
         d = rnd.normal(size=(RAYS, 3)).astype(np.float32)
         d /= np.linalg.norm(d, axis=1)[:, None]
         N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
