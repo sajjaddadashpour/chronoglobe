@@ -13,7 +13,7 @@ def cpath(kind,f):
     return b if os.path.exists(b) else w
 import threading,time
 import rulers_db,card_guard,atlas_db,labels,cite,places3d
-import point
+import point,reports
 RL={};RLK=threading.Lock()
 def limited(ip,n=5,win=3600):
     now=time.time()
@@ -215,7 +215,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
     def j(s,c,o):b=json.dumps(o).encode();s.send_response(c);s.send_header('Content-Type','application/json');s.send_header('Content-Length',len(b));s.end_headers();s.wfile.write(b)
     def cite(s,head=False):  # permanent place/year pages, change log, sitemap (docs/citing.md); True if it answered
-        u=urllib.parse.urlparse(s.path);r=places3d.route(u.path) or cite.route(u.path,u.query) or point.route(u.path,u.query)
+        u=urllib.parse.urlparse(s.path);r=places3d.route(u.path) or cite.route(u.path,u.query) or point.route(u.path,u.query) or reports.route(u.path)
         if not r:return False
         code,ct,body=r
         if ct=='location':s.send_response(code);s.send_header('Location',body);s.send_header('Content-Length','0');s.end_headers();return True
@@ -278,6 +278,14 @@ class H(http.server.SimpleHTTPRequestHandler):
             s.send_response(200);s.send_header('Content-Type',_ZT[ext]);s.send_header('Content-Encoding','gzip');s.send_header('Vary','Accept-Encoding');s.send_header('ETag',et);s.send_header('Content-Length',len(z));s.end_headers();s.wfile.write(z);return
         return super().do_GET()
     def do_POST(s):
+        if s.path=='/api/report':  # three choices about a place on a map (reports.py); the address is only counted, in memory
+            try:n=int(s.headers.get('Content-Length',0))
+            except ValueError:n=0
+            if n<=0 or n>reports.MAX_BODY:return s.j(413,{'error':'send at or place, year and wrong, and nothing else'})
+            body=s.rfile.read(n)
+            if limited('report '+client_ip(s),20):return s.j(429,{'error':'too many reports from your address; please try again in an hour'})
+            code,ct,out=reports.post(body,s.headers.get('Content-Type'));b=out.encode()
+            s.send_response(code);s.send_header('Content-Type',ct+'; charset=utf-8');s.send_header('Content-Length',len(b));s.end_headers();s.wfile.write(b);return
         if s.path!='/api/submit':return s.j(404,{'error':'not found'})
         if os.environ.get('SUBMIT_DISABLED')=='1':return s.j(503,{'error':'map submissions are paused; please try again later'})
         try:n=int(s.headers.get('Content-Length',0))
