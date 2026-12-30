@@ -5,6 +5,7 @@
  "slug": "amarna",
  "name": "Amarna: house of the vizier Nakht",
  "site": "Amarna",
+ "opens": "complete",
  "summary": "The home of Nakht, vizier of Akhenaten, one of the grandest houses of a brand-new city. The city was built, lived in and left within about a generation.",
  "reviewed": null,
  "frame": {
@@ -83,9 +84,9 @@
     ],
     "above": {
      "from": [
-      150,
-      -200,
-      120
+      200,
+      -270,
+      185
      ],
      "look": [
       -80,
