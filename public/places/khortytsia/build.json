@@ -34,10 +34,10 @@
     "woods"
    ],
    "triangles": 19230338,
-   "bytes": 6833024,
+   "bytes": 6452600,
    "shape": "c78afca898405489c95761d735f9755ca05379620fe4f0003ea2463c9297ed5b",
    "files": {
-    "model-before.glb": "b6afa182d13b8973a292cddb340ca5704f48f6bd621bb51a260f5e3d98664e09",
+    "model-before.glb": "e97b5d3e70b7b56bf7314ad969fdd0053ab821263cde8614771716aa57cd44e5",
     "walk-before.json": "1c7cbcba28fa3c2b2809b559d7985d6ebc42aecebd40de252ecca51488e7d07d",
     "nature-before.bin.gz": "811653115607ae732b660570fceff400028849523ef9c326343135fc2c1eb375"
    }
@@ -86,10 +86,10 @@
     "woods"
    ],
    "triangles": 13361298,
-   "bytes": 8961128,
+   "bytes": 8660436,
    "shape": "d0f3ee29e2f6fb4184e0e2851958b923ada9c618db422cd9b6aede0fc712f3fe",
    "files": {
-    "model-complete.glb": "1cbb6c1ba738b09ad943e0c4af32f2a0a6a27dd6cd796bd814f3898206abe5cd",
+    "model-complete.glb": "984cbd47160f7b587fb7494a2a38feac93afbf4a4af9499f97083c95c88e8859",
     "walk-complete.json": "13588062c88078b3c85049d8ec1bd77e86a5d81b5d68354286013cb8e97e35a9",
     "nature-complete.bin.gz": "afce4cb71ae025a208123a7669a6606573e4f0f0aec10a9b2822c7f5989a38ab"
    }
@@ -135,10 +135,10 @@
     "woods"
    ],
    "triangles": 7348332,
-   "bytes": 7305736,
+   "bytes": 7078020,
    "shape": "a70a185838dda45bd39c7f17b566677d3c2140e6f9b825f012f65d19179a01ce",
    "files": {
-    "model-after.glb": "60feaadd9e3c545841a84c43e38dd4a7a5750247a6b190915bd514e9a2bfc895",
+    "model-after.glb": "460054c7c80572098d60f45ed284c51081369cedf417f4c139e7eae1f6336c4c",
     "walk-after.json": "79cc1c8e5a05d031c232326611128fd1d810f8a6cd3176dbc2213fcc4ea38ce2",
     "nature-after.bin.gz": "7eb4a7b53366073e6c94ab40045131e6338257492eccb554297568ea0bcbb367"
    }

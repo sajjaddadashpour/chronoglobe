@@ -97,6 +97,8 @@ def triangles(folder, phase, close=False, without=()):
     j, read = glb(f'{folder}/model-{phase}.glb')
     layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/' + ('surfaces' if SITE.get('view', {}).get('surfaces') else '../surfaces') + '/surfaces.json'))['layers']}
     colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (WOOD if m['extras'].get('aged') else layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
+    pale = (SITE or {}).get('light', {}).get('pale', 0)  # rooms of warm stone turn orange after many bounces, where the eye would grow used to it: how much of the colour is left out of the bounces
+    colour = [c * (1 - pale) + pale * float(c @ [.3, .5, .2]) for c in colour]
     P, C = [], []
 
     def add(p, f, c):
@@ -134,6 +136,8 @@ def triangles(folder, phase, close=False, without=()):
         place(p, get(prim['indices']).astype(np.int64).reshape(-1, 3), mats[q['material']], a[:, [0, 2, 1]] * [1, 1, -1], spin(np.stack([h * 0, np.sin(h), h * 0, np.cos(h)], 1)), a[:, 4:5])
     lamps = [read(n['extensions']['EXT_mesh_gpu_instancing']['attributes']['TRANSLATION']) for n in j['nodes'] if n['extras']['material'] == 'flame']
     lamps = np.concatenate(lamps)[:, [0, 2, 1]] * [1, -1, 1] + [0, 0, 1.45] if lamps else np.zeros((0, 3))
+    # LIGHT['beacons'], [x, y, z, strength, reach]: light of many small lamps that hang close together, gathered in a few spots where nothing else is drawn
+    lamps = np.concatenate([np.concatenate([lamps, np.tile([1., REACH], (len(lamps), 1))], 1), np.array(((SITE or {}).get('light') or {}).get('beacons') or [], float).reshape(-1, 5)])
     return np.concatenate(P), np.concatenate(C), lamps.astype(np.float32)
 
 
@@ -192,16 +196,16 @@ def lamplight(job):
     of the grid, so there it counts for less: otherwise a column beside a fire is dark on the side that faces it."""
     o, lamps = job
     E, L = np.zeros((len(o), 3), np.float32), np.zeros((len(o), 3), np.float32)
-    for q in lamps:
-        v = q - o
+    for *q, power, reach in lamps:
+        v = np.array(q, np.float32) - o
         r = np.linalg.norm(v, axis=1)
-        k = np.flatnonzero(r < REACH)
+        k = np.flatnonzero(r < reach)
         if not len(k):
             continue
         u = (v[k] / np.maximum(r[k], .01)[:, None]).astype(np.float32)
         hit = G['scene'].run(o[k], u, query='INTERSECT', output=1)
         far = np.where(hit['primID'].reshape(-1) < 0, 1e9, hit['tfar'].reshape(-1))
-        f = (far > r[k] - .5) / (r[k] ** 2 + 1.) * np.clip(1 - (r[k] / REACH) ** 4, 0, 1) ** 2
+        f = (far > r[k] - .5) / (r[k] ** 2 + 1.) * np.clip(1 - (r[k] / reach) ** 4, 0, 1) ** 2 * power
         E[k] += f[:, None] * LAMP
         L[k] += (f * np.minimum(r[k] / (2 * STEP), 1))[:, None] * u * (LAMP @ np.array([.3, .5, .2], np.float32))
     return E, L
