@@ -418,7 +418,7 @@
     "200": ["Roman Empire", "Roman Empire", "right"],
     "300": ["Roman Empire", "Rome (Constantinus)", "right"],
     "400": ["Western Roman Empire", "Western Roman Empire", "right"],
-    "500": ["Franks", "Saxons", "close"],
+    "500": ["Franks", "Franks", "right"],
     "600": ["Franks", "Frankish Kingdom", "right"],
     "700": ["Franks", "Frankish Kingdom", "right"],
     "800": ["Frankish Empire", "Carolingian Empire", "right"],
@@ -440,7 +440,8 @@
     "100": ["no name", "nameless"],
     "200": ["no name", "nameless"],
     "300": ["no name", "nameless"],
-    "400": ["no name", "nameless"]
+    "400": ["no name", "nameless"],
+    "500": ["Saxons", "close"]
    }
   },
   "Vienna": {

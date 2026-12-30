@@ -399,6 +399,14 @@ UPPER_TIGRIS = land((35.6, 38.1), (38.4, 37.75), (45.2, 37.5), (45.2, 39.6), (35
 
 # (years, new name, article, shapes, over). Shapes: ALL, a drawn shape, or (year, name, ...) of another map,
 # or Shared or Less of two of those.
+RHINE_LEFT = land((7.6, 48.3), (8.2, 48.97), (8.35, 49.15), (8.45, 49.35), (8.45, 49.5), (8.37, 49.7), (8.4, 49.87), (8.27, 50.02), (7.95, 49.97), (7.75, 50.1),
+                  (7.6, 50.36), (7.4, 50.5), (7.2, 50.65), (7.1, 50.76), (6.98, 50.93), (6.9, 51.05), (6.78, 51.2), (6.72, 51.35), (6.7, 51.5), (6.45, 51.7),
+                  (6.15, 51.85), (5.6, 51.9), (5.2, 50.9), (5.6, 49.3))                                       # west of the Rhine, Alsace to Kleve
+ELBE_LEFT = land((5.5, 54.2), (8.8, 54.0), (9.4, 53.8), (9.9, 53.52), (10.7, 53.35), (11.2, 53.1), (11.6, 53.0), (11.9, 52.85), (12.1, 52.5), (11.85, 52.3),
+                 (11.68, 52.13), (11.9, 51.9), (12.6, 51.85), (12.6, 50.2), (5.5, 49.0))                       # west of the Elbe, with Magdeburg
+EAST_FRISIA = land((6.6, 53.9), (6.95, 53.33), (7.2, 53.18), (7.5, 53.08), (7.75, 53.25), (7.9, 53.45), (8.0, 53.9))
+POSEN_1807 = land((18.1, 51.2), (16.85, 51.6), (16.3, 51.8), (15.9, 52.25), (15.9, 52.6), (16.2, 52.9), (16.75, 53.1), (17.5, 53.25), (17.9, 53.38), (18.4, 53.47),
+                  (19.4, 53.42), (20.2, 53.2), (20.2, 51.0))                                                   # Poznań, Bydgoszcz, Toruń
 STEPS = [
     # India. 1815 had the Marathas from Hyderabad to Kashmir.
     ((1800, 1810, 1815), 'Durrani Empire', 'Durrani_Empire', ALL, ('Afghanistan',)),
@@ -1173,6 +1181,29 @@ STEPS = [
     ((1530, 1600, 1650, 1700, 1715, 1720, 1740, 1765, 1783, 1785, 1800, 1810), 'Tlingit', 'Tlingit', TLINGIT_COAST, ('Eyaq',)),        # Sitka
     ((1530, 1600, 1650, 1700, 1715, 1720, 1740), None, None, box(-129.6, 50.0, -126.0, 61.0), ('Eyaq',)),        # inland, up the Nass and the Skeena
     ((1871, 1878, 1880, 1890), GONE, None, (1871, 'United States of America'), ('Russian Empire',)),        # Alaska was drawn twice; sold in 1867
+    # Germany and Poland from 1765 to 1810 had the borders that the Congress of Vienna drew in 1815. The map of 1740 has the older
+    # ones, so the shapes come from there. The Empire's many small states stay one shape, as they are on that map.
+    ((1765, 1783, 1785, 1800), 'Prussia', 'East_Frisia', EAST_FRISIA, ('Mecklenburg-Strelitz', 'Hanover')),
+    ((1765, 1783, 1785, 1800), 'Prussia', 'Kingdom_of_Prussia', Shared([(1740, 'Brandenburg'), box(5.5, 51.0, 9.6, 53.0)]), ('Mecklenburg-Strelitz', 'Hanover')),
+    ((1765, 1783, 1785, 1800), 'Holy Roman Empire', 'Holy_Roman_Empire', Shared([(1740, 'Holy Roman Empire'), box(5.5, 51.0, 9.4, 53.3)]), ('Mecklenburg-Strelitz', 'Hanover')),
+    ((1765, 1783, 1785, 1800), 'Hanover', 'Electorate_of_Hanover', box(5.5, 51.0, 12.0, 54.3), ('Mecklenburg-Strelitz',)),
+    ((1765, 1783, 1785, 1800), 'Holy Roman Empire', 'Holy_Roman_Empire', Less([box(5.0, 48.8, 9.7, 52.6), (1740, 'Brandenburg', 'Hanover')]), ('Prussia',)),
+    ((1765, 1783, 1785), 'Holy Roman Empire', 'Holy_Roman_Empire', Less([box(5.0, 47.0, 14.5, 51.6), (1800, 'Bavaria')]), ('Bavaria',)),
+    ((1800,), 'Holy Roman Empire', 'Holy_Roman_Empire', ALL, ('Swabia',)),
+    ((1765, 1783, 1785), 'Prussia', 'Province_of_Silesia', box(14.5, 49.6, 19.6, 52.2), (None,)),
+    ((1800,), 'France', 'French_First_Republic', ALL, ('Austrian Netherlands', 'Luxembourg')),
+    ((1800,), 'France', 'French_First_Republic', RHINE_LEFT, ('Prussia', 'Holy Roman Empire')),
+    ((1810,), 'French Empire', 'First_French_Empire', ALL, ('Luxembourg',)),
+    ((1810,), 'French Empire', 'First_French_Empire', RHINE_LEFT, ('Prussia', 'Confederation of the Rhine')),
+    ((1810,), 'French Empire', 'First_French_Empire', box(5.4, 43.4, 10.2, 46.7), ('Kingdom of Sardinia',)),
+    ((1810,), 'Confederation of the Rhine', 'Confederation_of_the_Rhine', ELBE_LEFT, ('Prussia',)),
+    ((1810,), 'Confederation of the Rhine', 'Confederation_of_the_Rhine', ALL, ('Hanover', 'Brunswick')),
+    ((1810,), 'Duchy of Warsaw', 'Duchy_of_Warsaw', POSEN_1807, ('Prussia',)),
+    ((1810,), 'Duchy of Warsaw', 'Duchy_of_Warsaw', Shared([(1815, 'Russian Empire', 'Republic of Kraków'), box(17.4, 49.8, 24.3, 54.6)]), ('Prussia', 'Austrian Empire')),
+    ((1810,), 'Swiss Confederation', 'Act_of_Mediation', ALL, ('Helvetic Republic',)),
+    ((1720, 1740), 'Hanover', 'Electorate_of_Hanover', box(7.9, 52.6, 10.4, 54.1), ('Sweden',)),      # Bremen and Verden, by law since 1719
+    # Cologne was the seat of a Frankish king by 500.
+    ((500,), 'Franks', 'Franks', box(6.0, 50.3, 7.15, 51.3), ('Saxons',)),
 ]
 YEARS = sorted({y for s in STEPS for y in s[0]})
 
