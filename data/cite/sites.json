@@ -1,6 +1,5 @@
 {
 "_doc": "Permanent addresses of archaeological site pages (/site/<slug>/): slug to Wikidata id. Append-only, like places.json. Written by tools/cite/slugs.py; see docs/citing.md.",
-"notre-dame-de-paris": "Q2981",
 "sites": {
 "amarna": "Q5736",
 "angkor": "Q163607",
@@ -59,6 +58,7 @@
 "nan-madol": "Q846967",
 "newgrange": "Q339503",
 "nineveh": "Q5680",
+"notre-dame-de-paris": "Q2981",
 "pasargadae": "Q230025",
 "persepolis": "Q129072",
 "petra": "Q5788",
