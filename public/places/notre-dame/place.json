@@ -286,7 +286,7 @@
    "building": "church",
    "name": "The floor",
    "evidence": "illustration",
-   "label": "debated",
+   "label": "unconfirmed-lead",
    "what": "Slabs of limestone.",
    "assumed": [
     "Every slab. The floor of today was laid in the 18th century and later."
@@ -301,7 +301,8 @@
     "choir": "standing",
     "complete": "standing",
     "after": "standing"
-   }
+   },
+   "why": "The floor of that time lies under later ones. These slabs are ours."
   },
   {
    "id": "choir",
@@ -418,6 +419,10 @@
     "In 1182 we show the choir vaulted. The text of 1177 says that the vaults were still missing then."
    ],
    "sources": [
+    {
+     "id": "mcid",
+     "says": "By 1177 the choir was finished except for its vaults."
+    },
     {
      "id": "wiki-fr",
      "says": "Six-part vaults, 33 m high."
@@ -648,6 +653,10 @@
    ],
    "sources": [
     {
+     "id": "nd-portals",
+     "says": "The rose stands above the gallery of kings."
+    },
+    {
      "id": "wiki-fr",
      "says": "Its size and date."
     }
@@ -695,6 +704,10 @@
     "The figures and the glass are ours."
    ],
    "sources": [
+    {
+     "id": "mcid",
+     "says": "The south front, from about 1257."
+    },
     {
      "id": "nd-transept",
      "says": "Jean de Chelles began it, Pierre de Montreuil finished it."
@@ -829,6 +842,10 @@
    ],
    "sources": [
     {
+     "id": "mcid",
+     "says": "The south front, from about 1257."
+    },
+    {
      "id": "aubert",
      "says": "The words of the inscription."
     },
@@ -847,7 +864,7 @@
    "id": "scaffold",
    "building": "works",
    "name": "The scaffold",
-   "evidence": "reconstructed",
+   "evidence": "illustration",
    "label": "unconfirmed-lead",
    "what": "Poles tied with rope, and boards to stand on.",
    "assumed": [
@@ -864,7 +881,7 @@
     "complete": "standing",
     "after": "absent"
    },
-   "dates": "reconstructed"
+   "why": "No picture shows the scaffold of this church."
   },
   {
    "id": "lodge",
@@ -1307,7 +1324,7 @@
    "id": "cloister",
    "building": "town",
    "name": "The cloister of the canons",
-   "evidence": "reconstructed",
+   "evidence": "illustration",
    "label": "unconfirmed-lead",
    "what": "A quarter with walls and gates of its own. Each canon had a house and a garden.",
    "assumed": [
@@ -1332,7 +1349,7 @@
     "complete": "standing",
     "after": "absent"
    },
-   "dates": "reconstructed"
+   "why": "The quarter and its place are known. The houses are ours."
   },
   {
    "id": "stalls",
@@ -1500,7 +1517,7 @@
    "building": "town",
    "name": "The royal palace",
    "evidence": "reconstructed",
-   "label": "unconfirmed-lead",
+   "label": "debated",
    "what": "The palace of the kings at the western end of the island.",
    "assumed": [
     "Its form, except for its place."
@@ -1547,7 +1564,7 @@
    "building": "town",
    "name": "The city wall",
    "evidence": "reconstructed",
-   "label": "unconfirmed-lead",
+   "label": "debated",
    "what": "King Philippe Auguste had it built from 1190 on.",
    "assumed": [
     "Its line is approximate. Towers and gates are simplified."
@@ -1643,7 +1660,7 @@
    "building": "town",
    "name": "The Great Bridge",
    "evidence": "reconstructed",
-   "label": "unconfirmed-lead",
+   "label": "debated",
    "what": "The bridge to the right bank, with houses and mills.",
    "assumed": [
     "Its form."
@@ -1899,7 +1916,7 @@
    "label": "unconfirmed-lead",
    "what": "Long low notes with a second voice that moves above them.",
    "assumed": [
-    "The whole piece. It follows the way of organum and copies no old work."
+    "The whole piece. A computer made it. It follows the way of organum and copies no old work."
    ],
    "sources": [
     {
@@ -1922,7 +1939,7 @@
    "label": "unconfirmed-lead",
    "what": "A large bell, far up in the tower.",
    "assumed": [
-    "Its tone."
+    "Its tone. A computer made the sound."
    ],
    "sources": [
     {
@@ -2003,6 +2020,7 @@
   "gardens",
   "floor",
   "old-church",
+  "scaffold",
   "lodge",
   "lodge-work",
   "tracing",
@@ -2016,6 +2034,7 @@
   "graves",
   "rushes",
   "houses",
+  "cloister",
   "stalls",
   "ladder",
   "south-bank",
@@ -2162,16 +2181,40 @@
    ],
    "reach": 10,
    "label": "confirmed",
+   "lines": [
+    [
+     "No one may have more than one apprentice in his business, and if he has one he must keep him for six years of service.",
+     "One apprentice at a time, for six years at least.",
+     "en"
+    ],
+    [
+     "No one may practice his craft after Nones have been rung at Notre-Dame on Saturdays.",
+     "On Saturday the work ends about three in the afternoon, when the bell of this church rings.",
+     "en"
+    ],
+    [
+     "Masons and plasterers must do guard duty.",
+     "They take their turn to watch the city at night, like the other trades.",
+     "en"
+    ],
+    [
+     "Mortarers have been exempt from guard duty since the time of Charles Martel.",
+     "The mortar makers stay at home. They said that a ruler five hundred years earlier had given them that right.",
+     "en"
+    ]
+   ],
    "text": [
-    "A mason may have one apprentice, and must take him for at least six years.",
-    "On Saturday the masons stop work after vespers, the evening prayer.",
-    "Whoever sells false plaster pays a fine.",
-    "Masons need not stand guard in the city at night. They say that Charles Martel, five hundred years earlier, gave them that right."
+    "The rules were written in Old French about 1268, ten years after this day. The lines are shortened from a modern English version. In Lent the Saturday work went on until the evening prayer.",
+    "Whoever mixed false matter into plaster paid a fine."
    ],
    "sources": [
     {
-     "id": "metiers",
+     "id": "statutes",
      "says": "The statutes of the masons, stonecutters, plasterers and mortar makers."
+    },
+    {
+     "id": "metiers",
+     "says": "How the trades of Paris had their rules written down."
     }
    ]
   },
@@ -2193,7 +2236,7 @@
     0
    ],
    "reach": 8,
-   "label": "confirmed",
+   "label": "debated",
    "lines": [
     [
      "Viderunt omnes",
@@ -2245,7 +2288,7 @@
     "know": "The work began about 1160 to 1163. How far the nave had come on this day is our guess.",
     "shows": [
      {
-      "on": "behind that wall",
+      "on": "Nineteen years ago the work began",
       "look": [
        -7,
        0,
@@ -2669,14 +2712,6 @@
      [
       0,
       0.9
-     ],
-     [
-      -50.1,
-      21.9
-     ],
-     [
-      -52.1,
-      25.9
      ]
     ],
     "elements": [
@@ -2722,8 +2757,8 @@
      "cloister",
      "houses"
     ],
-    "text": "All this is the canons’ own quarter, with walls and gates. And they own land, whole villages, with the people on it. Seven years ago something happened here that Paris still talks about. The men of Orly and Châtenay would not pay a new demand. The canons locked up all their men. Then, the story says, they locked up the wives and children too, and in the heat some of them died. The king was away on a crusade, and his mother, Blanche of Castile, ruled France. She was past sixty. She came with armed men, and struck the first blow at the prison door with her own stick. That is how a chronicle tells it, and it did not love the canons. That something of the kind took place is certain. In five years the people of Orly will buy their freedom. More than two thousand others will do the same, and that money helps to pay for these walls.",
-    "know": "The year is 1251. Historians think the scene at the door was made more dramatic. The freedom of Orly is dated May 1263; 2,033 people were freed between 1242 and 1323. That it began over a new payment is the usual account.",
+    "text": "This is the canons’ own quarter. They own land too, whole villages, with the people on it. Seven years ago something happened here that Paris still talks about. The men of Orly and Châtenay would not pay a new demand, and the canons locked them up. Then, the story says, they locked up the wives and children too, and in the heat some of them died. The king was away on a crusade. His mother, Blanche of Castile, past sixty, ruled France. She came with armed men, and struck the first blow at the prison door with her own stick. In five years the people of Orly will buy their freedom. Two thousand people in all do the same, and that money helps to pay for these walls.",
+    "know": "It was in 1251. The scene at the door was probably made more dramatic by the writer, who did not love the canons. Orly became free in May 1263; 2,033 people were freed between 1242 and 1323.",
     "shows": []
    },
    {
@@ -2739,16 +2774,8 @@
     ],
     "via": [
      [
-      -52.5,
-      24.1
-     ],
-     [
-      -48,
-      18.6
-     ],
-     [
-      -0.5,
-      -18.9
+      -1,
+      24.6
      ]
     ],
     "elements": [
@@ -2798,7 +2825,7 @@
      "tracing",
      "workers"
     ],
-    "text": "This is the lodge of the masons. In the plaster at your feet somebody has scratched half a rose, with a compass as long as a man. That is how you build a window that no one has ever seen. You draw it, and from the drawing you cut moulds of thin board. They hang there on the wall. Each stonecutter gets a mould, puts it on his block, and cuts along it. So a hundred men who never talk to each other make pieces that fit, high up, to the width of a finger. The rules of the trade are being written down in these years. A mason may have one apprentice, and must keep him for six years at least. On Saturdays, after the evening prayer, they stop.",
+    "text": "This is the lodge of the masons. In the plaster at your feet somebody has scratched half a rose, with a compass as long as a man. That is how you build a window that no one has ever seen. You draw it, and from the drawing you cut moulds of thin board. They hang there on the wall. Each stonecutter gets a mould, puts it on his block, and cuts along it. So a hundred men who never talk to each other make pieces that fit, high up, to the width of a finger. The rules of the trade are being written down in these years. A mason may have one apprentice, and must keep him for six years at least. On Saturdays they stop in the afternoon, when the bell of Notre-Dame rings.",
     "know": "A lodge at Notre-Dame is named in old papers. The tracing floor is our addition, after floors that survive at other cathedrals. The rules are in the book of trades of about 1268.",
     "shows": [
      {
@@ -2975,7 +3002,7 @@
     "know": "Jean de Chelles died about 1258; some writers say 1265. That Pierre de Montreuil had the words carved is the usual reading, not a report.",
     "shows": [
      {
-      "on": "at the end the wall",
+      "on": "From here you see",
       "look": [
        2,
        -27,
@@ -3223,11 +3250,19 @@
   },
   {
    "id": "metiers",
-   "tier": "primary",
+   "tier": "scholarly",
    "opened": "yes",
-   "cite": "Étienne Boileau, Le livre des métiers (about 1268), Project Gutenberg 78623",
+   "cite": "Fred B. Millett, Craft-guilds of the thirteenth century in Paris, 1915 (on Étienne Boileau’s Livre des métiers), Project Gutenberg 78623",
    "url": "https://www.gutenberg.org/ebooks/78623",
    "note": "The rules of the trades of Paris: masons, mortar makers, bakers."
+  },
+  {
+   "id": "statutes",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Étienne Boileau, Le livre des métiers (about 1268), the statutes of the masons, in English in Guy Chassagnard, The Old Charges",
+   "url": "https://theoldcharges.com/chapter-2.html",
+   "note": "Apprentices, Saturday work, false plaster and guard duty."
   },
   {
    "id": "cries",

@@ -26,10 +26,12 @@ export const materials = {
   picture: { colour: 'ffffff', surface: 'plaster', rough: .8, bump: .3, picture: 'flat' }, carved: { colour: 'ffffff', surface: 'limestone', rough: .9, bump: .6, picture: 'carved' },
   citywall: { colour: 'd9d0bf', surface: 'masonry', rough: .97 }, oak: { colour: '958d82', ...oak }, iron: { colour: '3a3634', surface: 'polished', rough: .6, metal: .5 },
 };
+// today the figures of the doors are bare stone, and the land is a paved city
+export const added = { after: { painted: { colour: 'e6dfd0', surface: 'limestone', rough: .92, bump: .5, bare: 1 }, ground: { colour: 'aaa7a0', surface: 'plaster', rough: .95 }, hills: { colour: '9a9890', surface: 'plaster', tile: 40, rough: 1 } } };
 export function build(S) {
   const p = S.phase, old = p === 'choir', land = new Land(p); S.nav.bars ||= []; S.lamps = []; S.fires = []; land.draw(S);
   choir(S, { old, chapels: p === 'after' }); transept(S, { old, long: [!old, p === 'after'] }); const south = p === 'after' ? -CHAP : -20.7, north = old ? 20.7 : CHAP;
-  if (!old) { nave(S, {}); front(S, { today: p === 'after' }); end(S, 1, { el: 'rose-north' }); spire(S, { first: p !== 'after' }); }
+  if (!old) { nave(S, {}); front(S, { today: p === 'after' }); end(S, 1, { el: 'rose-north', open: [0, 1.35] }); for (const s of [-1, 1]) S.solid(-53.4, -52.2, s > 0 ? 20 : -25.4, s > 0 ? 25.4 : -20, -1, 12); spire(S, { first: p !== 'after' }); }
   if (p === 'after') end(S, -1, { el: 'rose-south', trumeau: 'bishop', open: [1.2, 1.2] }); else oldEnd(S, -1, { el: 'transept', open: [1.3, 1.3] });
   roofs(S, { x0: old ? 4 : -55, north, south });
   const P = FLOORPLAN(north, south).map(([x, y]) => old ? [Math.max(x, -7.3), y] : [x, y]).filter((q, i, L) => !i || Math.hypot(q[0] - L[i - 1][0], q[1] - L[i - 1][1]) > .01); S.mesh('floor', 'floor').prism(P, -.6, FL); (S.nav.courts ||= []).push({ poly: P, z: FL });

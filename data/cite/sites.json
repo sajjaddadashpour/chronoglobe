@@ -1,5 +1,6 @@
 {
 "_doc": "Permanent addresses of archaeological site pages (/site/<slug>/): slug to Wikidata id. Append-only, like places.json. Written by tools/cite/slugs.py; see docs/citing.md.",
+"notre-dame-de-paris": "Q2981",
 "sites": {
 "amarna": "Q5736",
 "angkor": "Q163607",

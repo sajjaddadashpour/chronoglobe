@@ -205,5 +205,30 @@ A.PEOPLE = P0.PEOPLE = L.PEOPLE = PEOPLE
 pose, head_of, make_body = A.pose, A.head_of, A.make_body
 P0.build, P0.pose = L.build, pose
 
+
+
+def snug(name):
+    """A coif sits close to the skull: draws the cap of a finished figure in by about a centimetre. Runs once for each figure, before `pack`."""
+    file, mark = (os.path.join(P0.WORK, name + e) for e in ('.npz', '.snug'))
+    if os.path.exists(mark) or not any(c[0] == 'coif' for c in PEOPLE[name].get('cover', ())):
+        return
+    d = {k: v for k, v in np.load(file).items()}
+    v = d[name + '|v']
+    top = v[v[:, 2] > v[:, 2].max() - .004].mean(0)  # the crown of the cap; its middle lies 128 mm lower
+    mid, size = top - [0, 0, .126], np.array([.1165, .095, .128])
+    for tag in ('', '_far'):
+        v = d[name + tag + '|v']
+        o = v - mid
+        r = np.linalg.norm(o / size, axis=1)
+        k = step(-.075, -.02, o[:, 2]) * (r < 1.35)
+        new = np.where(r > .82, .82 + (r - .82) * .50, r)
+        d[name + tag + '|v'] = mid + o * (1 + k * (new / np.maximum(r, 1e-6) - 1))[:, None]
+    np.savez(file, **d)
+    open(mark, 'w').close()
+
+
 if __name__ == '__main__':
+    if 'pack' in sys.argv:
+        for who in PEOPLE:
+            snug(who)
     P0.main([a for a in sys.argv[1:] if a != '--'])

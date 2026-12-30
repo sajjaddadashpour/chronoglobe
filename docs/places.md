@@ -759,3 +759,30 @@ The first stops say where this is, who built it and why.
 - King Jeongjo is not shown.
 - The murmur (`voices.py`): everyday Korean words in an order without sense, spoken by Supertonic 2, a Korean voice (model under OpenRAIL-M). No speaker of Korean has heard it, nor the Korean names in the guide. The music is ours.
 - To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
+
+## Gothic buildings (new with Notre-Dame)
+
+`tools/places/notre-dame/kit.mjs` draws Gothic work from a few measures, for any place. A wall has a plane of its own: `u` along it, `z` up, `d` into it; `on(u, z, d)` puts that plane into the place.
+
+- `pierced` (a wall with openings and their depth), `outline`, `foils`, `circle` (shapes of openings), `mould`, `roll`, `splay` (mouldings), `limb`, `rib`, `web`, `vault` (ribbed vaults), `window`, `rose` (tracery with panes), `pinnacle`, `gable`, `finial`, `crockets`, `rail`.
+- `Stone` keeps two parts: walls of laid blocks, and in `fine` what the carver cut from single pieces, without joints.
+- **`ashlar: [length, height]`** in a material draws the joints of laid stone on any wall, at true size in the place, so plain walls need no picture of their own.
+- **`stained: 1`** in a material makes glass that is coloured from inside and dark from outside; `slim` is the width of a pane. `view.stained` sets its strength and `view.stain` lists where the sun throws its colours on the floor. `bake.py` counts such panes as dimmed sky; `light.pale` says how much of it comes in.
+- **`view.dusty`** (0 to 1) sets the dust in the sun's beams. Behind stained glass the full amount lays a beige veil over a whole church; here it is .06.
+- **Look at the edge of every opening from inside and from outside.** For days the thickness of all our walls was drawn from the wrong side: from the square nothing showed, because mouldings hid it, but inside every window had a bright gap. One clean picture (30 frames) straight at a plain window shows it.
+- **`tools/places/route.mjs`** finds the way round for a leg of the guide that `check.mjs` calls barred, and prints the points for `via`.
+
+## Notre-Dame: sources and what still needs checking
+
+The cathedral of Paris on a June afternoon in 1258, four months after the first stone of its south front (14 stops); on 19 May 1182, when the high altar was made holy and the nave was a building site (5 stops);
+and today (4 stops). The first stops say where this is, who built it and why.
+
+- Main sources: the order of the work after Columbia University's *Mapping Gothic*; Marcel Aubert's book of the 1900s (public domain) for lodge, altar, screen and the first stone; the French ministry of culture on the screen found in 2022; CNRS on the iron staples; Lindsay Cook on the prisoners of Orly; FranceArchives on the square; the *Livre des métiers* for the rules of the trades. All are in `place.json`.
+- Outline of the church, island, river and today's city: Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Streets of the medieval island after Delagrive's plan of 1754. Heights: Copernicus DEM GLO-30, smoothed.
+- Everything is modelled by us (`church.mjs`, `front.mjs`, `interior.mjs`, `first.mjs` the church of 1182, `works.mjs` the yard, `town.mjs`, `market.mjs`, `afar.mjs`, `people.py`, `sculptures.py`, `paint.py`). No photograph, drawing or scan is in the model, and no figure copies a real one.
+- Law: Notre-Dame is not on the French list of national domains whose image needs a permit, and we found no rule on a model of one's own. A reading, not legal advice, and it holds for a free site.
+- Guesses: the state of the works in both years, the yard, crane, tracing floor and landing place, all houses and shops (the streets are placed after a much later plan), which colour was where, the scenes of the screen, the form of the first spire, stalls and stained glass, the wall of boards of 1182, clothes, and where people stand.
+- Simplified: today's church is shown without chairs, new altar, cranes and scaffolds, and today's city only as plain blocks.
+- Debated, and said so: the first year of the work, when Jean de Chelles died, whether four-part music belongs to Christmas 1198, how the scene at the prison door of 1251 went, how much hunger the eruption of 1257 caused, and how the heads of the kings came to be buried.
+- The music and singing are computed by us (`music.py`) in the manner of the time. No old piece is copied. The murmur (`voices.py`) is everyday French in an order without sense; it speaks as people do now.
+- To check: no specialist has read the texts, no French speaker has heard the names, nobody has listened to the whole guide, and no real phone was used.

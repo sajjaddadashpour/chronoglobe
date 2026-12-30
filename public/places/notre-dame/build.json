@@ -1,18 +1,18 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/notre-dame/place.json": "c731e432f70252e9edfac49bd832b922fad1034c1e95992ecda1b7136cad130f",
+  "public/places/notre-dame/place.json": "0e6323a84fff12dcd2324ea9d8292c7570ba5b8f14579868d1717d8e5fd6650f",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/notre-dame/model.mjs": "3dde9b5ac1df5bedacd8d810ca9c554a32faccb5b8e1c7f97b1417a05405d852",
+  "tools/places/notre-dame/model.mjs": "923eeb678c5b8452e7de22a7e46b367af0b7782dc47787344851b8aa0f1e8715",
   "tools/places/notre-dame/terrain.json": "9ce6264fb9df5ea71ca3b812e298fd194b38bb9ac3f507c812b98f87f3e26ad5",
   "public/places/notre-dame/reliefs.json": "15af4240b6f7efccae294ca357ff2c20ca7bba0fb55d7a83917f9364de2109e1",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/notre-dame/afar.mjs": "6529f1aa05da265ae10c4e8a4e25ad2fb0d56c6fad074b159d11fa6b813facd0",
-  "tools/places/notre-dame/church.mjs": "47cc6b973fd0f4e91ad53df0da83cba4a83259373f8d37f74bd1ec292678d0f7",
+  "tools/places/notre-dame/afar.mjs": "96369fd0d81518e43bebd710d2af6e19fafdebad3c045e690c886d6af480d8a7",
+  "tools/places/notre-dame/church.mjs": "a6176f94733e8226945e91ef3e5519a09e5fd03afc6b4cec60c158aea4c879f8",
   "tools/places/notre-dame/first.mjs": "a8103e32c8e5cda9c2c0c4542f137922ec049e349275f5a75b4c964772d3d160",
-  "tools/places/notre-dame/front.mjs": "17a08d9e70ce56e6287b8efa58da76da70fc743aa3560c0ab60d788d163af353",
-  "tools/places/notre-dame/interior.mjs": "1810b732efca3babc73575b57ac2883bf6fcb4725a20e7cc746cc0cea6bfbda1",
+  "tools/places/notre-dame/front.mjs": "da3c325d89d09fb13aac34dc5e52e03f1591563432c54f28a6fdf7fdefc8f80e",
+  "tools/places/notre-dame/interior.mjs": "65ced9e09465bb2d8b5f38cbaf9ad69c6efb1a2b6606ed37bed4fd9cf0a2798a",
   "tools/places/notre-dame/kit.mjs": "a0c683e8e8bbc25f946bedaf250d4e6cc1da62a2aa404972902137a563d3ef95",
   "tools/places/notre-dame/land.mjs": "d10d16f9b6d1ed9a40ddd129f0c108675aa02ecdc3847a39f770efea06b8f5fb",
   "tools/places/notre-dame/life.mjs": "6bcdac56d6eddcea879fc7920f9abf5f633128d8fa79c9aa50247f9c3c44a757",
@@ -53,11 +53,11 @@
     "transept",
     "vaults"
    ],
-   "triangles": 11599110,
-   "bytes": 10229884,
-   "shape": "7e540984abc8e6282cc84497af85a85b1cc2b7789a63f7ff20c4227342d99235",
+   "triangles": 11601322,
+   "bytes": 10245388,
+   "shape": "8cea7fda0db543dba400c3f7a891eae18953c45e75143181884517dd1358177b",
    "files": {
-    "model-choir.glb": "3c657b71a5fad9c13f0a24749f0ea4d9064254bc3c33eccf7e1405120452bb54",
+    "model-choir.glb": "731a30f2d22e4a30a0f73e8cf5f765ed4f77ee0d7669a2967bb09d15ca568f96",
     "walk-choir.json": "7cf3639dee91bc20b0c3090c6afbced49c00295ed116b3a5f0645ac5a805bed2",
     "afar-choir.glb": "46ef69281e85b2c2d9c6fe2dc39c5963ec6486440a4a2febaecf007ab00f54e4",
     "nature-choir.bin.gz": "667a43896b2aae6a46f02aba3b1d255454ddf4827d0414ab971149f19f8dec6d"
@@ -116,12 +116,12 @@
     "vaults",
     "yard"
    ],
-   "triangles": 12845386,
-   "bytes": 11536372,
-   "shape": "a7599d5985f5b58f30c548fbc2c50f1a5142da38741ab15da462cab52a36c28c",
+   "triangles": 12856850,
+   "bytes": 11610924,
+   "shape": "4f341c87571a86e39a78270220aa493569b08fe55879f541da9a7225967c0078",
    "files": {
-    "model-complete.glb": "42aa023b993264262dc1a136a54236329498ba62cd32f691f02907a459cda667",
-    "walk-complete.json": "e66f17116e5fd734003c0d65a7bc32997345537843f775c5baf9b201a3348f93",
+    "model-complete.glb": "e8ded532a6eff4b12c37293aec9d8e514170f3a026bd4d5c427c59c8fe71a8df",
+    "walk-complete.json": "76ad0f7b938fa76f100dc5f174dc288805ccfc85b58f30bd02d7c3dca00a6a08",
     "afar-complete.glb": "67e0e3ff45b293374b13b48817cdae5e8711dc1ca151cb2afbd9373970919831",
     "nature-complete.bin.gz": "667a43896b2aae6a46f02aba3b1d255454ddf4827d0414ab971149f19f8dec6d"
    }
@@ -154,13 +154,13 @@
     "transept",
     "vaults"
    ],
-   "triangles": 6445560,
-   "bytes": 5912360,
-   "shape": "4b7bd5827ef9595eab5adf07559ac9b01d16b61ad8e4b447ca9a432f8a6f8350",
+   "triangles": 6445548,
+   "bytes": 5912876,
+   "shape": "1a764f609b2a8a4286251eda43266012fa62684ae725967811ea78fa965dad9b",
    "files": {
-    "model-after.glb": "54346f639d2c82751f9decdb6049dca8fc384e5ab367fbb836cc09fe1833b277",
-    "walk-after.json": "a0698ca8651cd796c237e5586f9c3045b43698c031e635a60bd322ec5bd3c983",
-    "afar-after.glb": "96356f1dca61f24d999d72a6b886cc92545a155bcb081bb2e25aa399c1d42d85",
+    "model-after.glb": "d3afce58016459c9e46b23c6a09274a318c5a996fd77e2154d5f63240d9064ea",
+    "walk-after.json": "49dd2cff7853d74f2764b82b34cc84d2559996086b996a0cfa505fcb7772d04a",
+    "afar-after.glb": "4652d2867d9db130fecd91699f31decdedb704c8031298021c00ea4df5eb5903",
     "nature-after.bin.gz": "6cd530fe852b74a62d79bb7375705e77ac90197ce96ff7a5feb5002f59002873"
    }
   }

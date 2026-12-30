@@ -189,7 +189,7 @@ def music():
         put(dry, who(notes, tonic, rng, g), bar * 6 * beat, -.25 if who is bowed else .15)
     x = room(dry, 3.2, 1900, .55, rng)
     x[-4 * SR:] *= np.linspace(1, 0, 4 * SR)[:, None] ** 2
-    save('music.mp3', x, .085, '80k')
+    save('music.mp3', x, .085, '64k')
 
 
 def bell():

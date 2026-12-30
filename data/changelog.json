@@ -718,6 +718,17 @@
    "pr": null
   },
   {
+   "id": "2026-12-30-notre-dame",
+   "date": "2026-12-30",
+   "kind": "addition",
+   "summary": "Notre-Dame de Paris is on the map with a 3D walk through the cathedral while it was being built: a June afternoon in 1258, four months after the first stone of its new south front, with the building yard, the painted front, the choir screen that was broken up in the early 1700s, and the town on the island. It can also be walked in 1182, when only the choir was ready, and today. The map's first year, 1163, is the traditional one; the work may have begun a few years earlier.",
+   "places": [],
+   "years": [],
+   "sites": ["Notre-Dame de Paris"],
+   "sources": ["Mapping Gothic / Media Center for Art History, Columbia University, “Paris, Cathédrale Notre-Dame”, opened 2026-12-30: https://mcid.mcah.columbia.edu/node/64284", "Marcel Aubert, La cathédrale Notre-Dame de Paris, Paris (public domain), opened 2026-12-30: https://archive.org/download/lacathdraleno00aube/lacathdraleno00aube.pdf", "French Ministry of Culture, “Deux découvertes archéologiques majeures à Notre-Dame de Paris”, 2022 (in French), opened 2026-12-30: https://www.culture.gouv.fr/Regions/DRAC-Ile-de-France/Actualites/Actualite-a-la-une/Deux-decouvertes-archeologiques-majeures-a-Notre-Dame-de-Paris", "CNRS on L’Héritier and others, PLOS ONE, 2023: iron in Notre-Dame, opened 2026-12-30: https://www.cnrs.fr/en/notre-dame-first-gothic-cathedral-make-massive-use-iron"],
+   "pr": null
+  },
+  {
    "id": "2026-12-29-shushtar",
    "date": "2026-12-29",
    "kind": "addition",

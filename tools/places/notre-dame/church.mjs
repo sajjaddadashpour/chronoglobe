@@ -51,7 +51,7 @@ export const jamb = lo => { const g = G(); for (const u of [-.3, 0, .3]) shaft(g
 // ---------- vaults ----------
 // Six-part vault over two bays, each W wide; the middle at 0, 0.
 export const six = W => lo => { const web = G(), ribs = G(), n = lo ? 5 : 10, y = IN - .05; vault(web, ribs, { key: [0, 0, KEY], feet: [[-W, -y, SPRING], [0, -y, SPRING], [W, -y, SPRING], [W, y, SPRING], [0, y, SPRING], [-W, y, SPRING]], crowns: [31.6, 31.6, KEY - .35, 31.6, 31.6, KEY - .35], n, w: .36, h: .42, wall: .24 }); return { web, stone: ribs }; };
-export const four = (x, y, { feet = CAP, key = 10.75, crown = 10.55, w = .30 } = {}) => lo => { const web = G(), ribs = G(); vault(web, ribs, { key: [0, 0, key], feet: [[-x, -y, feet], [x, -y, feet], [x, y, feet], [-x, y, feet]], crowns: [crown, crown, crown, crown], n: lo ? 4 : 8, w, h: w * 1.2, wall: w * .85 }); return { web, stone: ribs }; };
+export const four = (x, y, { feet = CAP, key = 10.75, crown = 10.55, w = .30 } = {}) => lo => { const web = G(), ribs = G(); vault(web, ribs, { key: [0, 0, key], feet: [[-x, -y, feet], [x, -y, feet], [x, y, feet], [-x, y, feet]], crowns: Array.isArray(crown) ? crown : [crown, crown, crown, crown], n: lo ? 4 : 8, w, h: w * 1.2, wall: w * .85 }); return { web, stone: ribs }; };
 
 // ---------- outside ----------
 // Outer wall of the tribune, with a window; inside face at d = 0.
@@ -89,7 +89,7 @@ export function choir(S, { old, chapels }) {
     if (!chapels) set(S, 'choir', 'outer-choir', outer(W), { x, y: s * OUT, rot }, { els: E }); else { set(S, 'chapels', 'chapel-choir', chapel(W), { x, y: s * CHAP, rot }, { els: E }); set(S, 'choir', 'mouth-choir', mouth(W), { x, y: s * OUT, rot }); }
     set(S, 'choir', 'pier', pier(), { x: xs[i + 1], y: s * PIER, rot }); S.post(xs[i + 1], s * PIER, 1.0, 0, 20); set(S, 'choir', 'column', aislePier(false), { x: xs[i + 1], y: s * COL, rot }, { near: 35 }); S.post(xs[i + 1], s * COL, .7, 0, 20); if (!chapels) set(S, 'choir', 'jamb', jamb, { x: xs[i + 1], y: s * OUT, rot }, { near: 35 });
     set(S, 'flyers', `flyer-choir-${old}`, flyer({ y1: chapels ? CHAP + .4 : 23.4, plain: old }), { x: xs[i + 1], y: 0, rot: s > 0 ? 0 : R }, { near: 80 }); S.solid(xs[i + 1] - .7, xs[i + 1] + .7, s > 0 ? OUT : -CHAP - .8, s > 0 ? CHAP + .8 : -OUT, -1, 12); }
-  for (let k = 0; k < 2; k++) set(S, 'vaults', 'six-choir', six(W), { x: xs[2 * k + 1], y: 0 }, { near: 70 }); set(S, 'vaults', 'four-choir', four(W / 2, IN - .05, { feet: SPRING, key: KEY - .05, crown: 31.6, w: .36 }), { x: mid(4), y: 0 }, { near: 70 });
+  for (let k = 0; k < 2; k++) set(S, 'vaults', 'six-choir', six(W), { x: xs[2 * k + 1], y: 0 }, { near: 70 }); set(S, 'vaults', 'four-choir', four(W / 2, IN - .05, { feet: SPRING, key: KEY - .05, crown: [31.6, KEY - .02, 31.6, KEY - .3], w: .36 }), { x: mid(4), y: 0 }, { near: 70 });
   // the half round: five narrow bays on six piers, and a double way round them
   const A5 = Math.PI / 5, rIn = IN, chord = 2 * (rIn + .65) * Math.sin(A5 / 2), P = ring(PIER, 5), Q = ring(COL, 10), V = ring(OUT, 10);
   for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i + .5) * A5, d = (rIn + .30) * Math.cos(A5 / 2), k = `bay-apse-${st}`; set(S, 'choir', k, bay(chord, { style: st, lights: 2 }), { x: APSE + Math.cos(a) * d, y: Math.sin(a) * d, rot: a - Math.PI / 2 }, { els: E }); }

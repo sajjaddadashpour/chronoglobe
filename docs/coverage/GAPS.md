@@ -23,7 +23,7 @@ empires (Rashidun, Umayyad, Abbasid) are counted once each, under Iran.
 | South Asia | 95 | 36 | 38 | 13 | 1 | 6 | 0 |
 | Central Asia | 35 | 20 | 21 | 10 | 0 | 0 | 1 |
 | West Asia | 26 | 6 | 6 | 4 | 0 | 14 | 6 |
-| Europe | 113 | 12 | 23 | 12 | 0 | 7 | 7 |
+| Europe | 113 | 12 | 23 | 12 | 0 | 8 | 7 |
 | Africa | 98 | 14 | 21 | 7 | 0 | 8 | 1 |
 | East Asia | 9 | 1 | 1 | 0 | 0 | 9 | 4 |
 | Southeast Asia | 42 | 14 | 15 | 5 | 0 | 3 | 0 |
@@ -67,7 +67,7 @@ Each cell: polities active in that era / of those, with no source. A polity coun
 | South Asia | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Central Asia | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | West Asia | 9 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Europe | 4 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Europe | 4 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Africa | 0 | 2 | 4 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | East Asia | 4 | 4 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Southeast Asia | 0 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
