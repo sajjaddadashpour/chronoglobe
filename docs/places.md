@@ -216,6 +216,9 @@ the rest of the menu steps aside so the change can be seen.
 - **Explore stories** on the start card and in the menu lists the `roads`. A guided stop within 18 m of a road's `mark` offers its question too.
   A road that was entered from the guide keeps a button back to the very stop the visitor left.
 - Times joined by `onward` are the parts of one guide: the start card names them, and the count says "9 of 9, part 1 of 3".
+- **Start from the beginning** is always there: on the start card, and at the top right for the rest of the visit. It opens the first part of the guide
+  (Chang'an: 582, though the place opens at 809) with its flight from above, and speaks unless the visitor turned the sound off. A date whose guide stands alone starts
+  its own guide anew. When the place opens in the middle of its guide, the start card also offers **Start here** for that date.
 - **Hide the text** leaves the picture alone, with one button (or Escape) to bring everything back.
 - The last stop (`cg_walk_<slug>`) and the wish to read rather than listen (`cg_read`) are kept on the visitor's device and nowhere else. The start card then
   offers to go on from there, and the menu can forget it.
@@ -236,7 +239,8 @@ phases and sources from it, so a correction shows in both.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
-- A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the phase with the most stops,
+- A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the place's main phase: `complete`,
+  or without one the first with `onward`, or else the one with the most stops,
   unless the year is exactly the phase's own `year` (picked on the time line). "Guided path" leads there from a phase without stops.
 - At every phase the guided path starts at its first stop, also when the visitor changed the time in the middle of the place. Once begun, it picks up at the nearest stop; after its last stop it starts anew.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
@@ -461,8 +465,8 @@ All of these are optional. A place that does not ask for them looks as before (c
 
 - `hours` in `site.json`: another hour of the day for one phase, `{ "<phase>": { "light": {...}, "view": {...} } }`. Only what differs is written; `bake.py`
   and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
-- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The
-  phase that has `onward` is where the place opens, so one story can run through two times.
+- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`, so one
+  story can run through two times. The place still opens at `complete`, wherever in the story that lies; only a place without a `complete` phase opens at its first phase that has `onward`.
 - `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
 - `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
 - `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.
@@ -491,6 +495,160 @@ The finished stones at midwinter sunset, where the walk opens, and the village a
 - Nobody knows the language. The murmur (`voices.py`) is made of invented syllables.
 - To check: the volume on Durrington Walls that is announced for 2027. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
 
+
+## Khortytsia: sources and what still needs checking
+
+The Church of the Intercession in the rebuilt Sich on Khortytsia, Zaporizhzhia, on the feast of Pokrova (13 stops); the same ground on the afternoon of
+18 December 2026, after a Russian drone had set the church on fire (5 stops); and the island about 950, with the great oak of the emperor's book and the boats of the Rus (3 stops).
+
+- Say it plainly everywhere: the church and the fort were a modern picture of the Cossack past, built from 2004 to 2009. No Sich stood on this exact spot. The church followed
+  the Trinity Church of Pustoviitivka (1773). What was lost in 2026 was a young building, and a parish church in use.
+- Cause of the fire: the National Police of Ukraine found a fragment of a Russian drone and named its hit on the roof as the cause. Early reports, and the bishop's statement of the same day,
+  still spoke of a short circuit, before the fragment was found; the guide says whose finding the cause is. The police did not name the type of drone, and we found no Russian statement about the church. If the inquiry adds something, change stop 2 of `after`.
+- Plan: Overture Maps, release of 16 December 2026 (OpenStreetMap, ODbL). Heights of the land: Copernicus GLO-30. The church was measured by us from three open photographs, looked at and not copied.
+  The published size is 18.7 by 10.8 m; the outline on the map is 20.5 m long, probably with the eaves or the flared foot. We follow the map, which also gives the published 27 m.
+- Two photographs by the National Police of Ukraine (CC BY 4.0, Wikimedia Commons) are shown on cards in the ruin, made smaller, with credit and link: `photos/CREDITS.md`. The test for finds therefore now
+  allows CC BY as well as CC0 and the public domain.
+- Buildings of our time: article 22 of Ukraine's copyright law (2811-IX) allows free use of works of architecture in public places, with credit, unless the use has independent economic
+  significance. Our reading, not legal advice. Check again if the site ever earns money.
+- The icons, the carved screen, the icon on the stand and the red towel are the church's own, cut out of four photographs on Wikimedia Commons (`photos.py`, `screen.mjs`). `relief-colour.webp` and
+  `relief-form.webp` are therefore under CC BY-SA 4.0; `photos/CREDITS.md` names each photograph. The screen dates from the 1700s and its painters are not known. Banners, flags and the notice are
+  our own drawings (`icons.mjs`). After September 2022 prints hung on the walls and a plain curtain in place of the screen; we show the room as it was before that.
+- The prayer (`voice.py`) is an old one, "Beneath thy mercy", in Ukrainian, sung by three computer voices (Piper, CC0) to a melody of ours. The music (`music.py`) is ours, in the scale of the dumy.
+- The river: the shores and houses are from the map, the granite banks are put back by rule, trees are guessed. The water stands about 4 m lower about 950 and in 2026 than while the lower dam held.
+- Guesses: the shape and number of the boats; the inside of the long kurin, the height of the river tower and its stair, small things in the yard, where each beam of the ruin lies, all people, faces and clothes, and where the oak stood.
+- The guide states facts and quotes nobody about blame or feelings. Where one side alone established something, it says once who found it and how. No figure is a portrait of anybody.
+- Which house had which tools, pots, fences, carts and flowers is our picture (`homes.mjs`), after yards in open-air museums.
+- To check: who the two stone crosses belonged to; which neighbouring building caught fire. No Ukrainian speaker, historian or member of the parish has read or heard this place yet, nobody has listened to
+  the whole guide, and no real phone was used.
+
+`tools/places/ways.mjs <slug> --write` was made for this place: it finds the corners that a guided path needs to go round walls and up stairs, by the visitor's own rules, for any place.
+
+## Carthage: sources and what still needs checking
+
+The two harbours on a morning about 150 BCE, the town and the hill Byrsa on the afternoon of the same day (149), the siege (147), the channel with
+slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on to the town and to the siege.
+
+- Everything is modelled by us from published measures and descriptions. There is no photograph, scan or traced plan in it, except two museum pictures
+  behind the `finds` marks, which The Met gives away free. Tunisia's heritage code (law 94-35) was read in 2026: we found no rule that holds back a free site
+  with its own models. This is our reading, not legal advice; read it again before the site earns money.
+- Main sources: Appian, Punic Wars 93 to 131, who used Polybius, an eyewitness; what the British dig of the 1970s published about the island (Hurst); the French
+  dig on Byrsa (Lancel); the wreck of Marsala. `place.json` lists all of them with what each one supports.
+- Measured: the size of the ring and the island, the width of the berths, the slope of the ramps, the outline of the admiral's building, the plan of the houses.
+- Guessed: where the square and the temples stood, the pattern of the town, which house stood where, heights and roofs of the sheds, the double wall, the ships' colours,
+  the lie of the old shore and of the mouth dug in 147. Each is listed under `assumed`.
+- Debated, and said so in the guide: whether the stone sheds are older or younger than the war with Hannibal, how many ships they held, houses of six floors, the
+  tale of the oxhide, and above all the Tophet, where both readings are told and nothing is acted out.
+- Land: open elevation data (`terrain.py`), changed by hand near the old shore.
+- The Punic line is from the comedy Poenulus of Plautus (`voices.py`). Copyists handed it down badly; no specialist has checked our sounds.
+- `tools/places/carthage`: `terrain.py`, `surfaces.py`, `sculptures.py`, `people.py`, `voices.py` and `music.py` write what `build.mjs` does not.
+- To check: Hurst and Stager's paper of 1978 could not be opened by us, so measures come from later summaries. No specialist has read the texts, nobody has listened to the
+  whole guide, and no real phone was used.
+- After Sajjad's walk (29 December 2026) the houses, storehouses, walls and towers were built again (`facade.mjs`): uprights with small stones between, deep windows, framed doors,
+  beam ends, rooms to look into. Doors, thresholds, hollow cornices and this way of building a wall are known from digs; windows, shutters, balconies, lofts and hoists are ours.
+- `hammers.py` makes the hammering heard near the new ships in 147 BCE (Appian, section 121). Nothing was recorded.
+- Quays and the feet of the sheds go down to the bed of the harbour, because the water is clear enough to see them. A sheet that ends in the air shows at once: run `floating.py` (Petra's branch) here too.
+- The houses round the square have windows, floors, balconies and stone feet on every side, and broad kerbs lie on the slope below them. All of this is our guess, as is the clay on the roofs of the ship sheds.
+- `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
+  lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
+- On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
+
+
+## Shushtar: sources and what still needs checking
+
+The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills
+in January 1882, as Jane Dieulafoy saw it. Buttons at the last stop of each time lead on to the next.
+
+- Everything is modelled by us. No photograph, scan or traced plan is in the model. The two engravings of 1887 and the photographs behind the `finds` marks are shown on cards
+  only, made smaller, with maker, licence and link: `public/places/shushtar/pictures/CREDITS.md`. The test for finds therefore allows CC BY and CC BY-SA as well as CC0 and the public domain.
+- Main sources: the UNESCO nomination file 1315 (lengths, widths, numbers of openings; its pictures belong to Iran's heritage organization, so we measured and did not copy);
+  Shapur's inscription (SKZ); Dieulafoy 1887; Encyclopaedia Iranica. `place.json` lists all of them with what each one supports. Lines come from OpenStreetMap, heights from
+  open elevation data (`terrain.py`).
+- Told as confirmed: people from the Roman empire were settled in this region; Shapur says so himself. Told as likely: that prisoners worked on this bridge, which is written down only
+  centuries later. Told as a tale: that the emperor Valerian worked here in person.
+- Guessed: how the bridge looked when new, the yard and the camp, the castle and its garden, the town, every single mill, and that the canals already ran in 268. Each is listed under `assumed`.
+- `nav.cascades` holds broad waterfalls, drawn by `cascades.mjs` and heard by `roar` in `sound.mjs`: `[x, y, lip, foot, direction, width, speed]`. Falls of a few hands' width are in `falls.mjs`.
+- The cellar under the castle (`shushtar/cellar.mjs`) follows the UNESCO file (section 8.10): five large cellars lie there, one was cleared, and others lead to the tunnel. Its place, its measures and
+  its presence in 272 are our guess, and `place.json` says so.
+- `above` on a stop, in metres: when the stop before it is more than 60 m away, the visitor is flown there from that height, instead of walking for minutes. `check.mjs` then starts anew at that stop.
+- `lamp` in `site.json` may be three numbers, for red, green and blue: rooms of brick and brown stone turn red under the usual oil light.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used. We found no Iranian rule that holds back a free site with its own models. This
+  is our reading, not legal advice; writing to the office of the site before going live is a courtesy we suggest.
+
+## New in the shared tools with Shushtar: better plain things
+
+The bar for a whole place, not only its showpieces: a wall seen from close by has real shape; no two houses, trees or people look like copies; dirt, damp and wear lie where water
+and feet leave them; people move and work; and it still runs on a phone. Any place may use the parts below, and a place that asks for none of them stays as it was.
+
+- **Weather on plain walls** (`weather.mjs`, `WEATHER` in `render.mjs`; no download). `view.weather` in `site.json`, material by material: `foot` (damp and splashed mud), `rain` (marks under the
+  edge) and `over: [surface, threshold, metres, tint]`, a second surface that shows where the first has fallen off, such as plaster over brick. With `"floor": true` the second surface lies in
+  the hollows and beside the trodden middle of a pavement instead.
+- **Plain things** (`tools/places/plain.mjs`): poles, boards, ropes, doors, shutters, roof beams, spouts, arch stones, tents, jars, baskets, mats, sacks, firewood, millstones; `wear` rounds
+  the top of a wall and `drift` heaps earth against its foot. Each takes a `seed`, so that two are never alike. **Houses** (`houses.mjs`): `house(kind, …)` gives eight different houses in parts
+  by material, `afar(kind, …)` the light shape of the same house.
+- **Real stones** (`masonry.py`, and `shushtar/corner.py` as the example). For the wall or rock that visitors stand beside: single stones become one solid shape with a picture for
+  colour and one for form. In `pieces.json`: `plain` (no paint, so shown with and without the painted look), `quality`, `triangles: [computer, phone]`, `grain`, and a wet layer. It costs about 1 to 2 MB
+  for a building, so use it only where the guide stops. The light stand-in must have the same measures.
+- **Work in progress, stone by stone** (`shushtar/stones.mjs`). Where the guide speaks of building piece by piece, a wall pattern on a ready shape will not do: every block is a solid of its own.
+  `cut()` makes one stone with worn edges, `Pile` collects them in three tones with mortar, cobbles, iron and lead, `faces()` fits the courses to the curve of an arch, `wedges()` lays the arch
+  stones and `arching()` leaves the arch open for the last one. Set each kind as copies with a plain shape from afar (`lay()` in `bridge.mjs`): the whole bridge costs 1.7 MB more.
+- **Light in rooms of brown stone.** `light.pale` (0 to 1) leaves that share of the colour out of the light that bounces, because rooms of warm stone otherwise turn orange; give `lamp` more green
+  and blue as well. `view.flame` sets the size of flames.
+- **Far water.** `nature.reach`: up to how many metres water is drawn finely. Without it a hard line can show on wide water where the simple drawing begins.
+- **Ground.** Mix several slow and quick noises for grass, stones and bare earth, so that open ground is never one even brown. Trees keep clear of houses (`grove` in `shushtar/model.mjs`); `overlaps.mjs` checks it.
+- **Falling water and what it touches** (`cascades.mjs`). Beside each fall of `nav.cascades` the rock is dark, slick and mossy, the pool is white and full of air at the foot, rings run out from it and
+  foam hangs round every stone; nothing is needed for that. `nav.washes` (`[x, y, z of the water, direction, width, force]`) does the same for rushing water without a fall, such as the mouth of a tunnel. A
+  fall may take four more numbers for a stone that stands in it (how far below the lip, how far across, half its width, how far it throws the water): the sheet leaps over it and parts. `fallStones`
+  (`shushtar/shapes.mjs`) lays such stones and those at the foot. Photograph falls from where a visitor can stand: from below the water nothing of it is drawn.
+- **Mouths in rock.** `cliff()` (`shushtar/shapes.mjs`) cuts `holes` with a clean, arched edge.
+- **A stop under another floor.** The viewer knows the height of every guided stop from walking the path, and refuses a short cut that ends on the floor above it. `check.mjs` walks only the full path, so also press through
+  the guide in the viewer when a stop lies under or over another floor.
+- **Rooms under the rock.** `nature.cover: true` keeps the sun and the mirrored sky off rock and water that lie deep inside. Put plain rock some way behind hand-made walls that do not quite meet: a crack is
+  then dark and shows no sky. `light.spots` with an element in `fine` stores finer light for one room (`fine.py`).
+- **Land from above.** `aloft.farms` draws orchards, ditches and fields (2: a gravel river bed as well) during the opening flight; `shushtar/afar.mjs` adds date groves, villages and boats.
+- Never write `pow(x, 2.)` in a shader when `x` can be below zero: some phones then give no number, which showed as black marks.
+- Not known: how fast this runs on a real phone. In our test on a computer without a graphics card, set to a phone's screen, a view here took less time than one at Machu Picchu.
+- **Missing halves.** Surfaces are drawn on one side only. `python tools/places/halves.py <slug> [phase]` looks round from many spots near the stops and lists what a visitor sees from behind, where nothing
+  is drawn; run it for every place. Cloth takes `thin` in the place's materials: `true` draws both sides, and a share such as `.24` also lets the sun shine through. A new place calls `outward()`
+  (`plain.mjs`) in its `model.mjs`, because `bar()` otherwise draws the inside of a pole, as the older places and their stored light expect.
+- **Layered rock.** A material with `strata: 1` is drawn as beds of sandstone: paler and darker layers, seams, clefts, dark rain crust, dust on the ledges; `strata: 2` is the same rock beside water, with damp and moss.
+  `cliff(…, crag)` (`shushtar/shapes.mjs`) also cuts the shape along the same beds, so that hard layers stand out and soft ones are hollow, and returns `ledges`, points where bushes can grow. `level` (0 to 1) on a
+  material sets how flat a surface must be to be painted from above; lower it when the top of a rounded bank looks stretched.
+- **Other colours for one date.** `export const added = { <phase>: { <material>: … } }` in `model.mjs`, and `hours.<phase>.view.weather` in `site.json`.
+- **A town on a cliff** (`shushtar/rim.mjs`): houses on high leaning footings with piers, set along the edge of a gorge, after the photograph of 1885; sheds with barrel vaults, broken yard walls, storks' nests.
+- **Turban and great cloth** (`shushtar/mill_people.py`, the company `crew-mills`): a turban wound from seven turns, a long coat with sash and cloak, and a cloth over head and body that is laid over the outline
+  of the figure in a second instead of being draped for minutes. The dress follows Jane Dieulafoy's notes of January 1882. Look at one with `look.py shushtar out/ merchant --crew=mill`.
+- An arch or vault needs a wall under each foot: give the wall's inner face the arch's own half width, and look from inside as well as from the front.
+
+## Chang'an: sources and what still needs checking
+
+The festival of lanterns outside the Anfu Gate in 713, the West Market in the peony spring of 809, the city laid out on fields in 582, and the city taken apart in 904.
+It opens with a flight over the whole city at every date. It is told through the people of the city and what they wrote: Zhang Zhuo on the lantern wheel, Su Weidao's lantern poem, Bai Juyi on
+peonies, charcoal and sesame cakes, and the tale of Dou Yi, the boy who swept up elm seeds.
+
+- Everything is modelled by us from published measures. No museum piece is copied closely and no museum scan, photograph or traced plan is in it. We read China's
+  rules on relics in December 2026 and found nothing that holds back a free site with its own models. This is our reading, not legal advice; read it again before the site earns money.
+- Main sources: reports on the digs in the West Market (1959 to 2022), the Chang'an zhi, Zhang Zhuo's Chaoye qianzai (the lantern
+  wheel), poems by Su Weidao and Bai Juyi, the tale of Dou Yi, and the Zizhi tongjian (book 264). `place.json` lists what each one supports.
+- Measured: the size of the market and the width of its streets, the ditches with planks and posts, the wheel ruts, the stone slab bridge, the width and depth of the shops,
+  the sunken bone workshops, the grid of the wards.
+- Guessed: everything above the ground. The market tower, the office, the gate and the houses follow what is known of Tang timber building; goods, signs, stalls, faces, dress colours, every lantern
+  and which trade had which plot are ours. The books give the lantern wheel's height, silk, gold and fifty thousand lamps, but not its form: ours is rings on a mast with about six thousand. Each guess is listed under `assumed`.
+- Debated, and said so: whether Su Weidao's poem describes Chang'an or Luoyang. The verse on the wall of the wine house is our staging.
+- The point on the map is the West Market (34.2475, 108.91), set by hand. The point that Wikipedia gives lies 8 km to the north-west, in the older city of the Han.
+- The land is real relief (Copernicus): the plain rises 162 m to the tableland in the south-east, and the Qinling Mountains stand 2,200 m over the city.
+- `tools/places/changan`: `timber.mjs` is a kit for Tang timber buildings (columns, brackets, curved tiled roofs) that takes sizes, so other places can use it; `afar.mjs` makes the whole city seen
+  from the air, in three degrees of detail; `stalls.mjs` has carts with twenty-spoked wheels, market stalls, umbrellas, peonies, lanterns and flags; `lanterns.mjs` builds the festival;
+  `glyphs.py` turns the few signs into outlines, so that no font is sent; `surfaces.py`, `sculptures.py`, `people.py`, `terrain.py`, `voices.py`, `beats.py` and `music.py` write what `build.mjs` does not.
+- New in the shared tools: nights (`night`, `beacons`, an even `glow`, see above) and shadows over a whole city during a flight.
+- 23 marks open a card: 19 pieces from The Met and the Cleveland Museum of Art (free pictures, loaded from the museums, each with a link to its page), and four poems in Chinese with our own
+  English. The guide turns to them while it speaks. The figured silk, the ladies' flowers and combs, the lute and the tea tools are our own drawings of the same kinds of things, not copies of these pieces.
+- The tea stall follows Feng Yan (shops in the capital that boil tea and sell it for a coin) and the list of tools in Lu Yu's Classic of Tea; where such a shop stood is not known. The text on 713
+  names no instrument: the players on the stand are ours. `phones.py` has a line for this place (`TIGHT`), because its phone pictures must be smaller.
+- Things that people who know Tang China will look at first, so keep them right: robes and jackets close to the wearer's right; name boards read from right to left; a flag reads
+  the same from both sides; round end tiles, hollow tiles between them and, on great halls, square flying rafters over round ones; a working man covers his bound-up hair with a cloth.
+- To check: He Suili's full dig papers could not be opened, so measures come from later reports. The poem is heard in Middle Chinese, said by a computer voice
+  with a rough pronunciation that no specialist has checked. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
 
 ## New in the shared viewer with Khortytsia
 
@@ -559,89 +717,73 @@ board, column, cornice, arch and medallion is a shape of its own, set out by the
 cut along their outline. A relief worked out of the photograph's fine light and dark makes the carving catch the light. Needs a sharp photograph from straight in front, old works (public domain), and a
 licence that allows changes; with CC BY-SA the sheet itself becomes CC BY-SA, so say so in a CREDITS file.
 
-## Khortytsia: sources and what still needs checking
+## New in the shared tools with Shushtar: better plain things
 
-The Church of the Intercession in the rebuilt Sich on Khortytsia, Zaporizhzhia, on the feast of Pokrova (13 stops); the same ground on the afternoon of
-18 December 2026, after a Russian drone had set the church on fire (5 stops); and the island about 950, with the great oak of the emperor's book and the boats of the Rus (3 stops).
+The bar for a whole place, not only its showpieces: a wall seen from close by has real shape; no two houses, trees or people look like copies; dirt, damp and wear lie where water
+and feet leave them; people move and work; and it still runs on a phone. Any place may use the parts below, and a place that asks for none of them stays as it was.
 
-- Say it plainly everywhere: the church and the fort were a modern picture of the Cossack past, built from 2004 to 2009. No Sich stood on this exact spot. The church followed
-  the Trinity Church of Pustoviitivka (1773). What was lost in 2026 was a young building, and a parish church in use.
-- Cause of the fire: the National Police of Ukraine found a fragment of a Russian drone and named its hit on the roof as the cause. Early reports, and the bishop's statement of the same day,
-  still spoke of a short circuit, before the fragment was found; the guide says whose finding the cause is. The police did not name the type of drone, and we found no Russian statement about the church. If the inquiry adds something, change stop 2 of `after`.
-- Plan: Overture Maps, release of 16 December 2026 (OpenStreetMap, ODbL). Heights of the land: Copernicus GLO-30. The church was measured by us from three open photographs, looked at and not copied.
-  The published size is 18.7 by 10.8 m; the outline on the map is 20.5 m long, probably with the eaves or the flared foot. We follow the map, which also gives the published 27 m.
-- Two photographs by the National Police of Ukraine (CC BY 4.0, Wikimedia Commons) are shown on cards in the ruin, made smaller, with credit and link: `photos/CREDITS.md`. The test for finds therefore now
-  allows CC BY as well as CC0 and the public domain.
-- Buildings of our time: article 22 of Ukraine's copyright law (2811-IX) allows free use of works of architecture in public places, with credit, unless the use has independent economic
-  significance. Our reading, not legal advice. Check again if the site ever earns money.
-- The icons, the carved screen, the icon on the stand and the red towel are the church's own, cut out of four photographs on Wikimedia Commons (`photos.py`, `screen.mjs`). `relief-colour.webp` and
-  `relief-form.webp` are therefore under CC BY-SA 4.0; `photos/CREDITS.md` names each photograph. The screen dates from the 1700s and its painters are not known. Banners, flags and the notice are
-  our own drawings (`icons.mjs`). After September 2022 prints hung on the walls and a plain curtain in place of the screen; we show the room as it was before that.
-- The prayer (`voice.py`) is an old one, "Beneath thy mercy", in Ukrainian, sung by three computer voices (Piper, CC0) to a melody of ours. The music (`music.py`) is ours, in the scale of the dumy.
-- The river: the shores and houses are from the map, the granite banks are put back by rule, trees are guessed. The water stands about 4 m lower about 950 and in 2026 than while the lower dam held.
-- Guesses: the shape and number of the boats; the inside of the long kurin, the height of the river tower and its stair, small things in the yard, where each beam of the ruin lies, all people, faces and clothes, and where the oak stood.
-- The guide states facts and quotes nobody about blame or feelings. Where one side alone established something, it says once who found it and how. No figure is a portrait of anybody.
-- Which house had which tools, pots, fences, carts and flowers is our picture (`homes.mjs`), after yards in open-air museums.
-- To check: who the two stone crosses belonged to; which neighbouring building caught fire. No Ukrainian speaker, historian or member of the parish has read or heard this place yet, nobody has listened to
-  the whole guide, and no real phone was used.
+- **Weather on plain walls** (`weather.mjs`, `WEATHER` in `render.mjs`; no download). `view.weather` in `site.json`, material by material: `foot` (damp and splashed mud), `rain` (marks under the
+  edge) and `over: [surface, threshold, metres, tint]`, a second surface that shows where the first has fallen off, such as plaster over brick. With `"floor": true` the second surface lies in
+  the hollows and beside the trodden middle of a pavement instead.
+- **Plain things** (`tools/places/plain.mjs`): poles, boards, ropes, doors, shutters, roof beams, spouts, arch stones, tents, jars, baskets, mats, sacks, firewood, millstones; `wear` rounds
+  the top of a wall and `drift` heaps earth against its foot. Each takes a `seed`, so that two are never alike. **Houses** (`houses.mjs`): `house(kind, …)` gives eight different houses in parts
+  by material, `afar(kind, …)` the light shape of the same house.
+- **Real stones** (`masonry.py`, and `shushtar/corner.py` as the example). For the wall or rock that visitors stand beside: single stones become one solid shape with a picture for
+  colour and one for form. In `pieces.json`: `plain` (no paint, so shown with and without the painted look), `quality`, `triangles: [computer, phone]`, `grain`, and a wet layer. It costs about 1 to 2 MB
+  for a building, so use it only where the guide stops. The light stand-in must have the same measures.
+- **Light in rooms of brown stone.** `light.pale` (0 to 1) leaves that share of the colour out of the light that bounces, because rooms of warm stone otherwise turn orange; give `lamp` more green
+  and blue as well. `view.flame` sets the size of flames.
+- **Far water.** `nature.reach`: up to how many metres water is drawn finely. Without it a hard line can show on wide water where the simple drawing begins.
+- **Ground.** Mix several slow and quick noises for grass, stones and bare earth, so that open ground is never one even brown. Trees keep clear of houses (`grove` in `shushtar/model.mjs`); `overlaps.mjs` checks it.
+- **Falling water and what it touches** (`cascades.mjs`). Beside each fall of `nav.cascades` the rock is dark, slick and mossy, the pool is white and full of air at the foot, rings run out from it and
+  foam hangs round every stone; nothing is needed for that. `nav.washes` (`[x, y, z of the water, direction, width, force]`) does the same for rushing water without a fall, such as the mouth of a tunnel. A
+  fall may take four more numbers for a stone that stands in it (how far below the lip, how far across, half its width, how far it throws the water): the sheet leaps over it and parts. `fallStones`
+  (`shushtar/shapes.mjs`) lays such stones and those at the foot. Photograph falls from where a visitor can stand: from below the water nothing of it is drawn.
+- **Mouths in rock.** `cliff()` (`shushtar/shapes.mjs`) cuts `holes` with a clean, arched edge.
+- **A stop under another floor.** The viewer knows the height of every guided stop from walking the path, and refuses a short cut that ends on the floor above it. `check.mjs` walks only the full path, so also press through
+  the guide in the viewer when a stop lies under or over another floor.
+- **Rooms under the rock.** `nature.cover: true` keeps the sun and the mirrored sky off rock and water that lie deep inside. Put plain rock some way behind hand-made walls that do not quite meet: a crack is
+  then dark and shows no sky. `light.spots` with an element in `fine` stores finer light for one room (`fine.py`).
+- **Land from above.** `aloft.farms` draws orchards, ditches and fields (2: a gravel river bed as well) during the opening flight; `shushtar/afar.mjs` adds date groves, villages and boats.
+- Never write `pow(x, 2.)` in a shader when `x` can be below zero: some phones then give no number, which showed as black marks.
+- Not known: how fast this runs on a real phone. In our test on a computer without a graphics card, set to a phone's screen, a view here took less time than one at Machu Picchu.
+- **Missing halves.** Surfaces are drawn on one side only. `python tools/places/halves.py <slug> [phase]` looks round from many spots near the stops and lists what a visitor sees from behind, where nothing
+  is drawn; run it for every place. Cloth takes `thin` in the place's materials: `true` draws both sides, and a share such as `.24` also lets the sun shine through. A new place calls `outward()`
+  (`plain.mjs`) in its `model.mjs`, because `bar()` otherwise draws the inside of a pole, as the older places and their stored light expect.
+- **Layered rock.** A material with `strata: 1` is drawn as beds of sandstone: paler and darker layers, seams, clefts, dark rain crust, dust on the ledges; `strata: 2` is the same rock beside water, with damp and moss.
+  `cliff(…, crag)` (`shushtar/shapes.mjs`) also cuts the shape along the same beds, so that hard layers stand out and soft ones are hollow, and returns `ledges`, points where bushes can grow. `level` (0 to 1) on a
+  material sets how flat a surface must be to be painted from above; lower it when the top of a rounded bank looks stretched.
+- **Other colours for one date.** `export const added = { <phase>: { <material>: … } }` in `model.mjs`, and `hours.<phase>.view.weather` in `site.json`.
+- **A town on a cliff** (`shushtar/rim.mjs`): houses on high leaning footings with piers, set along the edge of a gorge, after the photograph of 1885; sheds with barrel vaults, broken yard walls, storks' nests.
+- **Turban and great cloth** (`shushtar/mill_people.py`, the company `crew-mills`): a turban wound from seven turns, a long coat with sash and cloak, and a cloth over head and body that is laid over the outline
+  of the figure in a second instead of being draped for minutes. The dress follows Jane Dieulafoy's notes of January 1882. Look at one with `look.py shushtar out/ merchant --crew=mill`.
+- An arch or vault needs a wall under each foot: give the wall's inner face the arch's own half width, and look from inside as well as from the front.
 
-`tools/places/ways.mjs <slug> --write` was made for this place: it finds the corners that a guided path needs to go round walls and up stairs, by the visitor's own rules, for any place.
+## New in the shared tools with Hwaseong
 
-## Carthage: sources and what still needs checking
+- **Earth that nobody walks under.** A field of `nav.fields` with `s: 1` is solid: a visitor who stands lower than its surface is stopped (`mound` and `blocked` in `walk.mjs`). Use it for every bank and heap that is drawn over the land. Without it the guide walks in under the grass, as it did here before the sixth stop. To check a place, walk each guided way and compare the feet with the drawn ground above them.
+- **`slim.mjs`** takes triangles out of a packed crowd (`people.glb`) and keeps pictures, normals and outline. Twelve people lost 30% of their triangles and 0.45 MB, and moved by less than 3 mm.
+- **`phone` in `site.json`** (`{ "slope-x": 58 … }`): how hard `phones.py` packs the surfaces of a place that is heavy.
+- **Stand inside every arch.** `backs.py` looks from open ground near the stops, so it does not enter a passage. All arch passages here were drawn from the wrong side and it said nothing. Photograph each vault from inside, and each wall that has a plain block behind its stones: the block hides stones that face the wrong way.
+- **`view.gaits` in `site.json`** says how a shape of this place walks when another place uses the same name for a different animal or dress (`"ox": "ox"`).
+- **`above` on a stop**: the way there is flown. The words wait until the visitor has landed, and "Skip the walk" ends the flight.
+- No stone may lie across a sharp corner of a wall: `corners()` in `hwaseong/wall.mjs` ends the courses there.
+- Worth copying into another place: single bricks, arch rings, vaults and doors with plates of iron (`hwaseong/brickwork.mjs`); houses put together bay by bay, so that no two are alike (`homes.mjs`); flooded rice fields, kitchen gardens, lotus, reeds and wild flowers (`meadow.mjs`). A patch of rice is stored once and set thousands of times, so all of `meadow.mjs` costs about 0.3 MB.
+- Models travel compressed, so count them as `tests/test_places.py` does. A list that looks long may cost nothing.
 
-The two harbours on a morning about 150 BCE, the town and the hill Byrsa on the afternoon of the same day (149), the siege (147), the channel with
-slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on to the town and to the siege.
+## Hwaseong: sources and what still needs checking
 
-- Everything is modelled by us from published measures and descriptions. There is no photograph, scan or traced plan in it, except two museum pictures
-  behind the `finds` marks, which The Met gives away free. Tunisia's heritage code (law 94-35) was read in 2026: we found no rule that holds back a free site
-  with its own models. This is our reading, not legal advice; read it again before the site earns money.
-- Main sources: Appian, Punic Wars 93 to 131, who used Polybius, an eyewitness; what the British dig of the 1970s published about the island (Hurst); the French
-  dig on Byrsa (Lancel); the wreck of Marsala. `place.json` lists all of them with what each one supports.
-- Measured: the size of the ring and the island, the width of the berths, the slope of the ramps, the outline of the admiral's building, the plan of the houses.
-- Guessed: where the square and the temples stood, the pattern of the town, which house stood where, heights and roofs of the sheds, the double wall, the ships' colours,
-  the lie of the old shore and of the mouth dug in 147. Each is listed under `assumed`.
-- Debated, and said so in the guide: whether the stone sheds are older or younger than the war with Hannibal, how many ships they held, houses of six floors, the
-  tale of the oxhide, and above all the Tophet, where both readings are told and nothing is acted out.
-- Land: open elevation data (`terrain.py`), changed by hand near the old shore.
-- The Punic line is from the comedy Poenulus of Plautus (`voices.py`). Copyists handed it down badly; no specialist has checked our sounds.
-- `tools/places/carthage`: `terrain.py`, `surfaces.py`, `sculptures.py`, `people.py`, `voices.py` and `music.py` write what `build.mjs` does not.
-- To check: Hurst and Stager's paper of 1978 could not be opened by us, so measures come from later summaries. No specialist has read the texts, nobody has listened to the
-  whole guide, and no real phone was used.
-- After Sajjad's walk (29 December 2026) the houses, storehouses, walls and towers were built again (`facade.mjs`): uprights with small stones between, deep windows, framed doors,
-  beam ends, rooms to look into. Doors, thresholds, hollow cornices and this way of building a wall are known from digs; windows, shutters, balconies, lofts and hoists are ours.
-- `hammers.py` makes the hammering heard near the new ships in 147 BCE (Appian, section 121). Nothing was recorded.
-- Quays and the feet of the sheds go down to the bed of the harbour, because the water is clear enough to see them. A sheet that ends in the air shows at once: run `floating.py` (Petra's branch) here too.
-- The houses round the square have windows, floors, balconies and stone feet on every side, and broad kerbs lie on the slope below them. All of this is our guess, as is the clay on the roofs of the ship sheds.
-- `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
-  lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
-- On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
+The north-east corner of Hwaseong Fortress in Suwon, Korea, and its north gate: the building site on an October morning of 1794 (7 stops),
+the finished wall on a June evening of 1797 (11 stops), and today (3 stops). The rest of the wall, 5.7 km, is there to be seen from the air and from the wall.
+The first stops say where this is, who built it and why.
 
-## Chang'an: sources and what still needs checking
-
-The festival of lanterns outside the Anfu Gate in 713, the West Market in the peony spring of 809, the city laid out on fields in 582, and the city taken apart in 904.
-It opens with a flight over the whole city at every date. It is told through the people of the city and what they wrote: Zhang Zhuo on the lantern wheel, Su Weidao's lantern poem, Bai Juyi on
-peonies, charcoal and sesame cakes, and the tale of Dou Yi, the boy who swept up elm seeds.
-
-- Everything is modelled by us from published measures. No museum piece is copied closely and no museum scan, photograph or traced plan is in it. We read China's
-  rules on relics in December 2026 and found nothing that holds back a free site with its own models. This is our reading, not legal advice; read it again before the site earns money.
-- Main sources: reports on the digs in the West Market (1959 to 2022), the Chang'an zhi, Zhang Zhuo's Chaoye qianzai (the lantern
-  wheel), poems by Su Weidao and Bai Juyi, the tale of Dou Yi, and the Zizhi tongjian (book 264). `place.json` lists what each one supports.
-- Measured: the size of the market and the width of its streets, the ditches with planks and posts, the wheel ruts, the stone slab bridge, the width and depth of the shops,
-  the sunken bone workshops, the grid of the wards.
-- Guessed: everything above the ground. The market tower, the office, the gate and the houses follow what is known of Tang timber building; goods, signs, stalls, faces, dress colours, every lantern
-  and which trade had which plot are ours. The books give the lantern wheel's height, silk, gold and fifty thousand lamps, but not its form: ours is rings on a mast with about six thousand. Each guess is listed under `assumed`.
-- Debated, and said so: whether Su Weidao's poem describes Chang'an or Luoyang. The verse on the wall of the wine house is our staging.
-- The point on the map is the West Market (34.2475, 108.91), set by hand. The point that Wikipedia gives lies 8 km to the north-west, in the older city of the Han.
-- The land is real relief (Copernicus): the plain rises 162 m to the tableland in the south-east, and the Qinling Mountains stand 2,200 m over the city.
-- `tools/places/changan`: `timber.mjs` is a kit for Tang timber buildings (columns, brackets, curved tiled roofs) that takes sizes, so other places can use it; `afar.mjs` makes the whole city seen
-  from the air, in three degrees of detail; `stalls.mjs` has carts with twenty-spoked wheels, market stalls, umbrellas, peonies, lanterns and flags; `lanterns.mjs` builds the festival;
-  `glyphs.py` turns the few signs into outlines, so that no font is sent; `surfaces.py`, `sculptures.py`, `people.py`, `terrain.py`, `voices.py`, `beats.py` and `music.py` write what `build.mjs` does not.
-- New in the shared tools: nights (`night`, `beacons`, an even `glow`, see above) and shadows over a whole city during a flight.
-- 23 marks open a card: 19 pieces from The Met and the Cleveland Museum of Art (free pictures, loaded from the museums, each with a link to its page), and four poems in Chinese with our own
-  English. The guide turns to them while it speaks. The figured silk, the ladies' flowers and combs, the lute and the tea tools are our own drawings of the same kinds of things, not copies of these pieces.
-- The tea stall follows Feng Yan (shops in the capital that boil tea and sell it for a coin) and the list of tools in Lu Yu's Classic of Tea; where such a shop stood is not known. The text on 713
-  names no instrument: the players on the stand are ours. `phones.py` has a line for this place (`TIGHT`), because its phone pictures must be smaller.
-- Things that people who know Tang China will look at first, so keep them right: robes and jackets close to the wearer's right; name boards read from right to left; a flag reads
-  the same from both sides; round end tiles, hollow tiles between them and, on great halls, square flying rafters over round ones; a working man covers his bound-up hair with a cloth.
-- To check: He Suili's full dig papers could not be opened, so measures come from later reports. The poem is heard in Middle Chinese, said by a computer voice
-  with a rough pronunciation that no specialist has checked. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
+- Main source: the building record of 1801 (*Hwaseong seongyeok uigwe*), volume of drawings, 43 scans on Wikimedia Commons (KOGL Type 1, free with credit). We read the measures and the machines on the scans ourselves; the translations are ours, and no specialist in classical Chinese has checked them. The pages of the gates were not among the scans: those measures come from the Gyeonggi cultural foundation's pages on the same record.
+- Line of the wall, gates, pond and streets: Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Heights: Copernicus DEM GLO-30, smoothed; single heights are ours.
+- Everything is modelled by us (`hanok.mjs` timber halls and roofs, `wall.mjs` the wall, `gates.mjs` and `north.mjs` the gates, `work.mjs` the machines and carts, `town.mjs` and `city.mjs` the houses, `brickwork.mjs` bricks and doors, `homes.mjs` single houses and shops, `meadow.mjs` rice fields, gardens and flowers, `trees.mjs` the pines and willows, `people.py` twelve people in Joseon dress, `life.mjs` who stands where, `paint.py` the painted beams and name boards). No photograph or scan is in the model.
+- Law: an older English text of Korea's Cultural Heritage Protection Act (WIPO Lex 497851, art. 34) asks permission for rubbings, photo prints and photography that may harm state heritage. We found no rule on a model of one's own. We could not reach the newer text. This is a reading, not legal advice, and it holds for a free site.
+- Guesses: how full the town was, the gap that lets the palace show from the pavilion, farmland inside the east wall, mist in the opening flight, all houses, shops and goods of the town, the fields' exact place, trees, where the building yard lay and what stood where in it, the measures of the hoist, the stair up to the north gate, the line of the steps from the secret gate to the pavilion (that there were stone stairs is recorded), the dragons painted in the arch of the north gate and the plates on the doors (after other Korean gates), colours of clothes, where people and animals stand, the carving and place of the dragon-head spout, the hand of the name boards (set in a free font, `signs.ttf`).
+- Simplified: in October 1794 the north gate is shown complete and its neighbours are not; the wall is shown in stages that we chose. The pond has today's outline with the small island of the record. The stones that were renewed after 1975 are not told apart.
+- Debated, and said so in the guide: whether Crown Prince Sado was ill or the victim of a plot.
+- King Jeongjo is not shown.
+- The murmur (`voices.py`): everyday Korean words in an order without sense, spoken by Supertonic 2, a Korean voice (model under OpenRAIL-M). No speaker of Korean has heard it, nor the Korean names in the guide. The music is ours.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.

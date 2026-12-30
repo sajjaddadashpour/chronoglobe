@@ -51,4 +51,6 @@ Two fields are optional. `still: true` on a `later` period without an end says t
 
 `dates_from` has `text` and `sources`: what the two main years stand for, such as a kingdom, a building or a
 radiocarbon model. Draw the shorter break when sources differ, and say so in the text. Open every source you list.
+`position_from` has `text` and `sources` too. A site needs it only when its point on the globe is not Wikidata's: it
+follows the numbers on the site page, in place of "from Wikidata".
 Check the file with `python3 tools/check/site_periods.py`. A change needs an entry in `data/changelog.json`.

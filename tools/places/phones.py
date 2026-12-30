@@ -1,6 +1,7 @@
 """Half-size pictures for phones: python3 tools/places/phones.py [slug ...]     needs pillow
 Writes small/<name>.webp beside each large picture, for the shared surfaces and for each place. The viewer draws phones at half
 size anyway, so they need not fetch the rest. Run it after textures.py, reliefs.py or people.py."""
+import json
 import os
 import sys
 from PIL import Image
@@ -15,13 +16,15 @@ def main(names):
     own = [f'{n}/surfaces' for n in names if os.path.isdir(os.path.join(HOME, n, 'surfaces'))]
     for folder in ['surfaces', *names, *own]:
         at = os.path.join(HOME, folder)
+        site = os.path.join(HOME, '..', '..', 'tools', 'places', folder.split('/')[0], 'site.json')
+        quality = {**QUALITY, **(json.load(open(site, encoding='utf-8')).get('phone', {}) if folder.endswith('/surfaces') and os.path.exists(site) else {})}  # "phone" in site.json: a place that is heavy may pack its own surfaces harder
         os.makedirs(os.path.join(at, 'small'), exist_ok=True)
         for f in sorted(os.listdir(at)):
             if not f.endswith('.webp') or f == 'stones.webp' or f.startswith(('fine-', 'piece-')):  # fine.py and pieces.py write their own
                 continue
             im = Image.open(os.path.join(at, f))
             to = os.path.join(at, 'small', f)
-            im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(to, quality={**QUALITY, **TIGHT.get(folder.split('/')[0], {})}.get(f[:-5], 76), alpha_quality=70, method=5)
+            im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(to, quality={**quality, **TIGHT.get(folder.split('/')[0], {})}.get(f[:-5], 76), alpha_quality=70, method=5)
             print(folder, f, os.path.getsize(os.path.join(at, f)) // 1000, 'KB ->', os.path.getsize(to) // 1000, 'KB')
 
 

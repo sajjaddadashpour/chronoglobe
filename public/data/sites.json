@@ -1053,6 +1053,19 @@
 "curated": "Taosi"
 },
 {
+"title": "Shushtar",
+"qid": "Q643386",
+"lat": 32.0457,
+"lng": 48.8567,
+"start": 260,
+"end": 2026,
+"approx": true,
+"img": "Panorama Watermill Array Shushtar.jpg",
+"url": "https://en.wikipedia.org/wiki/Shushtar",
+"desc": "City of dams, canals and water mills in Khuzestan, Iran",
+"curated": "Shushtar"
+},
+{
 "title": "Chang'an",
 "qid": "Q6501000",
 "lat": 34.2475,
@@ -1066,6 +1079,19 @@
 "curated": "Chang'an"
  },
  {
+"title": "Hwaseong Fortress",
+"qid": "Q482423",
+"lat": 37.280733,
+"lng": 127.010203,
+"start": 1794,
+"end": 2026,
+"approx": true,
+"img": "Banghwasuryujeong - Hwaseong Fortress - Daytime - 2008-10-17.JPG",
+"url": "https://en.wikipedia.org/wiki/Hwaseong_Fortress",
+"desc": "fortress in Suwon, South Korea",
+"curated": "Hwaseong Fortress"
+},
+ {
 "title": "Khortytsia",
 "qid": "Q914907",
 "lat": 47.82,
@@ -1077,5 +1103,5 @@
 "url": "https://en.wikipedia.org/wiki/Khortytsia",
 "desc": "Largest island of the Dnipro, in Zaporizhzhia, Ukraine",
 "curated": "Khortytsia"
-}
+ }
 ]

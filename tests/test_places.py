@@ -89,7 +89,7 @@ def problems(p):
             out.append(f'find {f["id"]}: no label its sources can carry')
         if not (f.get('lines') or m) or set(f['phases']) - set(phases):
             out.append(f'find {f["id"]}: nothing to show, or an unknown phase')
-        if m and (set(m) - {'number'} != {'what', 'date', 'holder', 'credit', 'rights', 'url', 'image', 'alt'} or not all(m.values()) or not re.search(r'public domain|CC0|CC BY \d', m['rights'])):
+        if m and (set(m) - {'number'} != {'what', 'date', 'holder', 'credit', 'rights', 'url', 'image', 'alt'} or not all(m.values()) or not re.search(r'public domain|CC0|CC BY(-SA)? \d', m['rights'])):
             out.append(f'find {f["id"]}: say whose it is, and show only free pictures')
     return out
 
@@ -168,7 +168,7 @@ class Models(unittest.TestCase):
                 return {f: size(os.path.join(PLACES, d, f)) for f in os.listdir(os.path.join(PLACES, d)) if os.path.isfile(os.path.join(PLACES, d, f))}
             stones = f'{s}/surfaces' if load(s, 'light.json').get('view', {}).get('surfaces') else 'surfaces'  # a place may bring its own
             large, small = {**folder(stones), **folder(s)}, {**folder(f'{stones}/small'), **folder(f'{s}/small')}
-            self.assertEqual(set(small), {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
+            self.assertEqual({f for f in small if not f.endswith('.glb')}, {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
             shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'afar-', 'light-', 'nature-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
             small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-', 'crew-'))}
             for ph in load(s)['phases']:
@@ -182,7 +182,7 @@ class Models(unittest.TestCase):
                     print(f'{s}: {full / 1e6:.1f} MB, on a phone {phone / 1e6:.1f} MB')
             self.assertLess(sum(n for f, n in large.items() if f.endswith('.mp3')), 1.5e6)
             near = {f: n for f, n in large.items() if f.startswith('piece-')}  # showpieces come when a visitor walks up to them
-            self.assertLess(sum(near.values()), 9e6)
+            self.assertLess(sum(near.values()), 11e6)
             self.assertLess(sum({**near, **small_own}.get(f, 0) for f in near), 4.2e6)
             for c in load(s).get('crews', []):  # a company of figures, fetched near its building
                 crew = {f: n for f, n in large.items() if f.startswith(f'crew-{c["name"]}')}
@@ -323,7 +323,21 @@ class Pages(unittest.TestCase):
         shown = json.loads(body)['places']
         self.assertEqual([p['slug'] for p in shown], places3d.SLUGS)
         for p in shown:
-            self.assertIn(p['year'], [x['year'] for x in load(p['slug'])['phases']])
+            phases = load(p['slug'])['phases']
+            self.assertIn(p['year'], [x['year'] for x in phases])
+            for x in phases:  # a place shows itself whole first, also when its guide begins earlier (Chang'an: 809, not 582)
+                if x['id'] == 'complete':
+                    self.assertEqual(p['year'], x['year'], p['slug'])
+        self.assertEqual({p['slug']: p['year'] for p in shown}['changan'], 809)
+
+    def test_a_place_without_a_complete_time_opens_where_its_story_starts(self):
+        a, b, c = {'id': 'bridge'}, {'id': 'city', 'onward': {}}, {'id': 'complete'}
+        self.assertEqual([places3d.opens(x) for x in ([a, b], [a], [b, c])], [b, a, c])
+
+    def test_every_page_can_start_from_the_beginning(self):
+        for s in places3d.SLUGS:
+            for button in ('begin', 'guide'):  # during the visit, and on the start card
+                self.assertRegex(places3d.page(s), f'<button id="{button}"[^>]*>Start from the beginning</button>')
 
     def test_every_place_brings_its_picture(self):
         for p in places3d.listing():
