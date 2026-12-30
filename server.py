@@ -283,8 +283,8 @@ class H(http.server.SimpleHTTPRequestHandler):
             except ValueError:n=0
             if n<=0 or n>reports.MAX_BODY:return s.j(413,{'error':'send at or place, year and wrong, and nothing else'})
             body=s.rfile.read(n)
-            if limited('report '+client_ip(s),20):return s.j(429,{'error':'too many reports from your address; please try again in an hour'})
-            code,ct,out=reports.post(body,s.headers.get('Content-Type'));b=out.encode()
+            ct=s.headers.get('Content-Type')
+            code,ct,out=reports.too_many(ct) if limited('report '+client_ip(s),reports.PER_HOUR) else reports.post(body,ct);b=out.encode()
             s.send_response(code);s.send_header('Content-Type',ct+'; charset=utf-8');s.send_header('Content-Length',len(b));s.end_headers();s.wfile.write(b);return
         if s.path!='/api/submit':return s.j(404,{'error':'not found'})
         if os.environ.get('SUBMIT_DISABLED')=='1':return s.j(503,{'error':'map submissions are paused; please try again later'})

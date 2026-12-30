@@ -82,10 +82,17 @@ class Reports(unittest.TestCase):
 
     def test_limits(self):
         self.assertEqual(self.ask('POST', '/api/report', {**BAGHDAD, 'x': 'y' * 3000})[0], 413)
-        codes = [self.ask('POST', '/api/report', BAGHDAD)[0] for _ in range(21)]
+        codes = [self.ask('POST', '/api/report', BAGHDAD)[0] for _ in range(reports.PER_HOUR + 1)]
         self.assertEqual((codes[0], codes[-1]), (200, 429))
         with mock.patch.object(reports, 'DAILY_MAX', 1), self.assertRaises(reports.Refused):
             reports.add({**BAGHDAD, 'wrong': 'late'})
+
+    def test_one_report_can_cover_several_maps(self):
+        self.assertEqual(self.ask('POST', '/api/report', {**BAGHDAD, 'until': '1600'}, data=True)[0], 200)
+        self.assertIn('maps of 1500 to 1600', self.ask('GET', '/reports/')[1])
+        self.assertEqual(self.ask('POST', '/api/report', {**BAGHDAD, 'until': '1400'}, data=True)[0], 400)
+        self.assertEqual(self.ask('POST', '/api/report', {**BAGHDAD, 'until': ''})[0], 200)
+        self.assertEqual([r.get('until') for r in reports.rows()], [1600, None])
 
     def test_the_list_says_when_the_map_has_changed(self):
         with open(os.path.join(self.tmp.name, 'reports.jsonl'), 'w', encoding='utf-8') as fh:
