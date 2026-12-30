@@ -296,6 +296,7 @@ meleke m ə l ˈ ɛ k ə
 memoirs m ˈ ɛ m w ˌ ɑ ɹ z
 men's m ˈ ɛ n z
 mended m ˈ ɛ n d ᵻ d
+middot m ɪ d ˈ O t
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
 ministers m ˈ ɪ n ə s t ə ɹ z
 minutes m ˈ ɪ n ə t s
@@ -360,6 +361,7 @@ pharaoh's f ˈ ɛ ɹ O z
 phoenicians f ə n ˈ ɪ ʃ ə n z
 picchu p ˈ i k ʧ u
 pig's p ˈ ɪ ɡ z
+pilate p ˈ I l ə t
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
 poems p ˈ O ə m z
 polybius p ə l ˈ ɪ b i ə s
@@ -453,6 +455,7 @@ tayinat t ˈ I ɪ n ˌ ɑ t
 terraces t ˈ ɛ ɹ ə s ᵻ z
 tetitla t ɛ t ˈ i t l ə
 thaiis θ ˈ A ə s
+theodotos θ i ˈ ɑ d ə t ə s
 thirties θ ˈ ɜ ɹ ɾ i z
 thorhall θ ˈ ɔ ɹ h ˌ ɔ l
 tickets t ˈ ɪ k ə t s
@@ -505,6 +508,7 @@ xuanzong ʃ w ˌ ɑ n z ˈ ʊ ŋ
 yan j ˈ ɛ n
 yaqar'am j ə k ˈ ɑ ɹ ɑ m
 yazdegerd j ˈ ɑ z d ə ɡ ˌ ɜ ɹ d
+yehohanan j ə h O h ˈ ɑ n ə n
 yigal j ɪ ɡ ˈ ɑ l
 yining j ˌ i n ˈ ɪ ŋ
 yong j ˈ O ŋ

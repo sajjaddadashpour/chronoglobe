@@ -1,7 +1,7 @@
 // One Hill, about 7000 BCE: the hill of Jerusalem before anyone built on it, on a morning in early March. Plan axes: y runs 8.5 degrees west of
 // true north, as the later platform does. z = 0 is the top of the rock. Sources, labels and guesses are in place.json.
 import { materials as plants } from '../plants.mjs';
-import { cover, downhill, draw, ground, noise, setAge, toLine, water } from './land.mjs';
+import { cover, downhill, draw, ground, noise, setAge, shape, toLine, water } from './land.mjs';
 import { LEDGE, ledge, outcrops, spring, summit } from './rocks.mjs';
 import { fig, flowers, olive, rockFlowers, woods } from './growth.mjs';
 import * as T from './town.mjs';
@@ -13,7 +13,8 @@ import * as FIRST from './temple.mjs';
 import * as CITY from './city.mjs';
 import * as RETURN from './return.mjs';
 import * as LIGHTS from './lights.mjs';
-import { GATE, PASS, STREET, TOWER, WAYOUT, POOL, PRESS, FLOOR, inBig, inCity, isReturn, inDitch, inMansion, inMantle, inTerrace, inRuler, span, toLane, within } from './townplan.mjs';
+import * as HEROD from './herod.mjs';
+import { GATE, PASS, STREET, TOWER, WAYOUT, POOL, PRESS, FLOOR, inBig, inCity, isReturn, isHerod, inDitch, inMansion, inMantle, inTerrace, inRuler, span, toLane, within } from './townplan.mjs';
 
 const leaf = plants.leaf, one = { surface: 'cloth', rough: .85, leaf: 9, matte: 1 }, petal = colour => ({ colour, surface: 'cloth', rough: .7 });
 export const materials = {
@@ -48,8 +49,10 @@ const veil = colour => ({ colour, surface: 'cloth', tile: .7, rough: .95, bump: 
 added.return = { ...added.city, bakedclay: added.fallen.bakedclay, scorched: { ...added.city.scorched, colour: '9c9284' }, oldwall: { colour: 'a29a88', surface: 'fieldstone', rough: .97, bump: 1.2 }, limewhite: { colour: 'fbf6ea', surface: 'mudplaster', rough: .9, bump: .5 }, limefloor: { colour: 'e6dcc6', surface: 'mudplaster', rough: .92, bump: .5 }, palewood: { colour: 'c89a66', surface: 'bark', bark: [.040, .012, .10, 0], rough: .92 }, silverfish: { colour: 'b4b2a6', surface: 'cloth', tile: .1, rough: .42 }, veilblue: veil('34507c'), veilpurple: veil('5e3054'), veilred: veil('983428'), veilwhite: veil('ece4d2') }; added.return.figleaf = { ...added.temple.figleaf, colour: '8a7a3a' }; added.return.vine = { ...added.city.vine, colour: 'a8742e' }; for (const k of ['gild', 'brass', 'flame', 'ember', 'loaf', 'ivory', 'wetclay']) delete added.return[k];
 
 added.lights = { ...added.return, scorched: { ...added.city.scorched, colour: '5e5752' }, ash: added.fallen.ash, iron: added.fallen.iron, flame: added.temple.flame, ember: added.temple.ember, loaf: added.temple.loaf, gild: added.temple.gild, brass: added.temple.brass, garnet: { colour: '6a0f1a', surface: 'cloth', tile: .3, rough: .16 }, glacis: { colour: 'e9dcc0', surface: 'mudplaster', tile: 3.4, rough: .95, bump: .9 }, lead: { colour: '6f7276', surface: 'cloth', tile: .3, rough: .55, metal: .3 }, oldbronze: { colour: '6f7a52', surface: 'cloth', tile: .3, rough: .55, metal: .35 }, sand: { colour: 'dcc79c', surface: 'gravel', tile: .5, rough: .98 }, palmleaf: { colour: '6d8a48', surface: 'cloth', rough: .75, leaf: 2 } };
+added.herod = (({ ...k }) => k)({ ...added.lights, ashlar: { colour: 'dcdfe8', surface: 'meleke', tile: 2.2, rough: .88, bump: .55 }, skin: { colour: '9c6a4c', surface: 'cloth', rough: .7 }, hairdark: { colour: '2c2220', surface: 'cloth', rough: .9 }, hairgrey: { colour: '9a948c', surface: 'cloth', rough: .9 }, robe1: { colour: 'e6dfcc', surface: 'cloth', rough: .95 }, robe2: { colour: 'b9a88a', surface: 'cloth', rough: .95 }, robe3: { colour: '7e4c40', surface: 'cloth', rough: .95 }, robe4: { colour: '56627a', surface: 'cloth', rough: .95 }, robe5: { colour: '7a6a4c', surface: 'cloth', rough: .95 }, robe6: { colour: '94724a', surface: 'cloth', rough: .95 }, ashlarwarm: { colour: 'dadce4', surface: 'meleke', tile: 2.2, rough: .88, bump: .55 }, ashlarpale: { colour: 'e4e9fa', surface: 'meleke', tile: 2.2, rough: .86, bump: .5 }, paving: { colour: 'd2d6e2', surface: 'meleke', tile: 2.8, rough: .7, bump: .45 }, paving2: { colour: 'dfe5f6', surface: 'meleke', tile: 3.3, rough: .7, bump: .45 }, paving3: { colour: 'c6c9d2', surface: 'meleke', tile: 2.4, rough: .74, bump: .5 }, courtstone: { colour: 'cfd2da', surface: 'meleke', tile: 2.4, rough: .6, bump: .35 }, whitestone: { colour: 'e2ebff', surface: 'meleke', tile: 3.4, rough: .55, bump: .25 }, marble: { colour: 'f8f4ea', surface: 'cloth', tile: 6, rough: .42, bump: .03 }, limewhite: { colour: 'efe9da', surface: 'cloth', tile: 5, rough: .9, bump: .12 }, marble2: { colour: 'ebe5d8', surface: 'cloth', tile: 6, rough: .46, bump: .03 }, gild: { colour: 'e6b352', surface: 'cloth', tile: .8, rough: .26, metal: .86, bump: .10 }, corinthian: { colour: 'd99a4e', surface: 'cloth', tile: .8, rough: .27, metal: .92, bump: .12 }, rooftile: { colour: 'b88a78', surface: 'mudplaster', tile: .9, rough: .85, bump: .6 }, redpaint: { colour: '9c2a1c', surface: 'mudplaster', tile: .4, rough: .85 }, redstone: { colour: 'a4543e', surface: 'meleke', tile: 1.4, rough: .5, bump: .2 }, bitumen: { colour: '3a3633', surface: 'meleke', tile: 1.2, rough: .55, bump: .3 }, cream: { colour: 'f0e4c8', surface: 'meleke', tile: 1.4, rough: .5, bump: .2 }, greystone: { colour: '9a9a98', surface: 'meleke', tile: 1.4, rough: .55, bump: .2 }, iron: { colour: '4a4440', surface: 'cloth', tile: .3, rough: .55, metal: .5 }, bronze: { colour: '9a6b38', surface: 'cloth', tile: .3, rough: .45, metal: .6 }, silver: { colour: 'c4c2ba', surface: 'cloth', rough: .34, metal: .7 } });
+shape(HEROD.cuts);
 export function build(S, place) {
-  setAge(S.phase); if (S.phase !== 'hill') return town(S, place, S.phase === 'letters', S.phase === 'threshing' || S.phase === 'temple' || isReturn(S.phase) || inCity(S.phase), S.phase === 'temple' || isReturn(S.phase) || inCity(S.phase));
+  setAge(S.phase); if (isHerod(S.phase)) return herod(S, place); if (S.phase !== 'hill') return town(S, place, S.phase === 'letters', S.phase === 'threshing' || S.phase === 'temple' || isReturn(S.phase) || inCity(S.phase), S.phase === 'temple' || isReturn(S.phase) || inCity(S.phase));
   const stops = place.path[S.phase], P = [place.phases[0].start.at]; for (const s of stops) P.push(...s.via, s.at); const way = toLine(P), eyes = stops.map(s => [s.at, s.look]);
   const wobble = (x, y) => way(x, y), clear = (x, y) => way(x, y);
   // from each stop the view is open for a stretch towards what it speaks of
@@ -59,6 +62,15 @@ export function build(S, place) {
   for (const [k, x, y, r, s] of place.beasts[S.phase]) beast(k, x, y, r, s);
   S.flocks.push([20, -10, 26, 46, 4], [285, -215, 6, 60, 5], [70, -470, -58, 50, 5], [10, -330, -4, 60, 3]); for (let i = 0; i < 40; i++) { const x = -4900 + 34 * (i % 8 - 4) + 9 * Math.sin(i * 7), y = 60 + 38 * (Math.floor(i / 8) - 2) + 8 * Math.cos(i * 5), z = ground(x, y); S.mesh('motza-town', 'karstwarm').box(x, x + 9, y, y + 7, z - 3, z + 3); } // the town of Motza, behind the hills
   S.nav.smoke = [[-4900, 60, -60, 1000, 3.6], [-4960, 180, -60, 760, 2.4]];
+}
+// about 30 CE: the platform hides the hill, so little of the older ages is left to see
+function herod(S, place) {
+  const stops = place.path.herod, P = [place.phases.find(p => p.id === 'herod').start.at]; for (const s of stops) P.push(...s.via, s.at); const way = toLine(P), eyes = stops.map(s => [s.at, s.look]);
+  const built = (x, y, m = 0) => HEROD.edge(x, y) > -16 - m || HEROD.inTown(x, y) || HEROD.inPlaza(x, y, m) || HEROD.inStreet(x, y, 4 + m) || (x > -160 && x < -50 && y > 225 && y < 300), clear = (x, y) => built(x, y) ? 0 : way(x, y);
+  const open = (x, y) => built(x, y, 12) || eyes.some(([a, b]) => { const dx = x - a[0], dy = y - a[1], d = Math.hypot(dx, dy), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = (dx * (b[0] - a[0]) + dy * (b[1] - a[1])) / l; return d < 6 || (u > 0 && u < 170 && u / d > .64); });
+  draw(S); water(S); outcrops(S, clear); const trees = woods(S, clear, open, true); HEROD.graves(S, way);
+  for (let i = 0; i < 90; i++) { const x = 372 + 26 * (i % 10) + 9 * Math.sin(i * 7.1), y = -170 + 30 * Math.floor(i / 10) + 9 * Math.cos(i * 4.3); if (clear(x, y) > 4 && !eyes.some(([a, b]) => { const dx = x - a[0], dy = y - a[1], d = Math.hypot(dx, dy), l = Math.hypot(b[0] - a[0], b[1] - a[1]); return d < 75 && (dx * (b[0] - a[0]) + dy * (b[1] - a[1])) / l / d > .80; })) { olive(S, 'fields', i % 2, x, y, 1 + .3 * Math.sin(i), i % 6); trees.push([x, y, 2.6]); } }
+  HEROD.build(S, way); cover(S, way, trees, (x, y) => built(x, y) ? 1.05 : way(x, y) < 1.2 ? .8 : 0); S.flocks.push([100, -40, 40, 60, 8], [420, -40, 10, 50, 5], [20, -300, 12, 40, 6]);
 }
 // kings: the town about 1000 BCE
 // first: the same town two generations later, with the first temple above it
@@ -76,4 +88,4 @@ function town(S, place, letters, kings, first) {
   for (const [k, x, y, r, s] of place.beasts[S.phase]) { S.statue('animals', 'hide', k, { x, y, z: ground(x, y), rot: r, s }, 26); S.post(x, y, .32, ground(x, y) - .3, ground(x, y) + 1.1); }
   S.flocks.push([20, -10, 26, 46, 4], [-40, -560, -40, 60, 6], [70, -470, -58, 50, 5]);
 }
-export const fine = phase => (el, mat) => phase !== 'hill' ? { sakhra: .3, karstrock: .5, ...(phase === 'threshing' && el === 'ditch' ? { poolrock: .8 } : {}) }[mat] || 0 : ({ sakhra: .16, grotto: .16, karstrock: .3 }[mat] || 0);
+export const fine = phase => (el, mat) => phase === 'herod' ? { 'herod-temple/marble': .16, 'herod-temple/ashlarpale': .3, 'great-altar/whitestone': .1, 'double-gate/ashlarwarm': .14, 'inner-courts/ashlarpale': .45, 'inner-courts/whitestone': .45, 'pilgrim-bath/limewhite': .08 }[`${el}/${mat}`] || 0 : phase !== 'hill' ? { sakhra: .3, karstrock: .5, ...(phase === 'threshing' && el === 'ditch' ? { poolrock: .8 } : {}) }[mat] || 0 : ({ sakhra: .16, grotto: .16, karstrock: .3 }[mat] || 0);

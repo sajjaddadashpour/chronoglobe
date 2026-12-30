@@ -1,18 +1,19 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/one-hill/place.json": "d19b08deecbc70d545af5cc7be0d6a81fe84ed3ad33f1161a28a66d7b9208332",
+  "public/places/one-hill/place.json": "770e917c84da5123fc9c04764e87c9fb421319b32f415f09f966829835eed717",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/one-hill/model.mjs": "60eb4188ba329ddc67c0dbb5c08892432a864539a5244660b296457bf47b922b",
+  "tools/places/one-hill/model.mjs": "3883d4e0adf90997bdfe7fa641bf576eea00a5cee9df4e399b10520ca48cbf7f",
   "tools/places/one-hill/terrain.json": "8bd6b638a7cb4cec0769e4dfcb10a26b930338237329f0d8cefcaa98391291ba",
   "public/places/one-hill/reliefs.json": "87d063d796ca95df82f3df074517d81a4b69bb38b767b0ef2b41ad1b8cff528a",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/one-hill/city.mjs": "7b92c854c25d79f5b43e33084b38c4804d634686fff3b06650fe80b821f4097b",
   "tools/places/one-hill/contours.json": "a26e977bd467689758cd3cbb6a4a6cd5c0aacc2df1434efde5d72fc2c6486500",
   "tools/places/one-hill/growth.mjs": "5f5476b13be5ca19bc1c5754809ddee8bbd9564d6d4bd7c3476d7f958a6797c0",
+  "tools/places/one-hill/herod.mjs": "5c4efd26f3f3b039920d7c55468e62a928f9ceac9389a5f4c4c6a850d3468c11",
   "tools/places/one-hill/household.mjs": "31271eee8eeb5e7094f16a5e1188f69a47035e061f62b34b1db5006b2424b421",
-  "tools/places/one-hill/land.mjs": "7c1320c3e3d587c46a52ca7d6b68edb733fa924293efecfcaa21871bde699fbc",
+  "tools/places/one-hill/land.mjs": "86e3fbddcce07f19a6393e15f80a7b9fa53bebebd7d1b906c7116f996e731a0e",
   "tools/places/one-hill/letters.mjs": "5f9ffe388ea36f0e521b8cfd40c50aa1a0ce4569e441c27e4dbba8df28a75296",
   "tools/places/one-hill/life.mjs": "819a5a8029fc4f2473fdde83c44db98a64f7913531fdfcddefc5d3913f94ee2c",
   "tools/places/one-hill/lights.mjs": "72d7502a1c55eb10e00c95021c895fc9d341c32d1c8533b07250d46bb8e298a6",
@@ -22,7 +23,7 @@
   "tools/places/one-hill/temple.mjs": "a3deb68e8538359b7353ae160d4c5aeed79529fb6548dfa9aa1035abee3a4b7e",
   "tools/places/one-hill/threshing.mjs": "c7956b7e39cecef4a3d42f977ed5e4a7d6fb599c1c2163a2f4ccae66bb611297",
   "tools/places/one-hill/town.mjs": "243a0202195ebad2e4b20622443f36c0c5aca65fb2e8607bca308325d25e984f",
-  "tools/places/one-hill/townplan.mjs": "61b86fd9a668cc487fceacd2724fc71b2437e6793f541edfaa3aa7ba185741ba",
+  "tools/places/one-hill/townplan.mjs": "e0e3a373b436366ade57d56bfbbce04f535c3c2cf6ccc6956f5f02b64c6225fa",
   "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8",
   "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
@@ -330,6 +331,49 @@
     "model-lights.glb": "6548004f840c23a31fd5ff8a307db54d443f8caf3db84b947fb163e1ba1df5ff",
     "walk-lights.json": "7c98a546be79401dd50f76ba47359f7b3f3047aad1d907c4ced296f87d5be97f",
     "nature-lights.bin.gz": "95f1ea8fdb2056ad542c09e2bdcb3ae65a037ce7bd90583d6fadfd35047549fe"
+   }
+  },
+  "herod": {
+   "elements": [
+    "altar-priests",
+    "antonia",
+    "coloured-floor",
+    "corban-chests",
+    "double-gate",
+    "feast-crowd",
+    "fields",
+    "golden-vine",
+    "great-altar",
+    "herod-city",
+    "herod-floor",
+    "herod-platform",
+    "herod-street",
+    "herod-temple",
+    "hill",
+    "inner-courts",
+    "kidron-tombs",
+    "money-tables",
+    "pilgrim-bath",
+    "porticoes",
+    "robinson-arch",
+    "rocks",
+    "royal-stoa",
+    "scrub",
+    "south-square",
+    "south-stairs",
+    "spring",
+    "temple-veil",
+    "trumpet-place",
+    "warning-wall",
+    "woods"
+   ],
+   "triangles": 79191279,
+   "bytes": 4298592,
+   "shape": "05df7a7268252cbc600b0c3d7d315973f88e4b0fa3245fd66932659213938853",
+   "files": {
+    "model-herod.glb": "72066ec0b665db26a341654e2ae4aa85268647ce2d34b21c4e69a2888495cfc7",
+    "walk-herod.json": "17559d868eb4cb559c791468606db646eacda9a21d379997dbacc8bfb617df8f",
+    "nature-herod.bin.gz": "1454dc93f26415ebcbf1d35fdc14ba5a40c5989b8521414202f540941af3e570"
    }
   }
  }

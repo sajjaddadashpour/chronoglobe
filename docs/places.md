@@ -630,6 +630,17 @@ shell of rock, such as the cave, is hidden under single beds.
 - The small jar of oil is told as what families tell, with the age of the text beside it, and not as a mistake. Judas is named and not shown. Nobody goes into the house: the stop is at the top of the steps.
 - Read the sounds of every sentence before recording: "bullets of lead" was first read as in "to lead" (now in phrases.txt).
 
+## One Hill, the ninth age: Herod's Temple in the time of Jesus, about 30 CE
+
+- `herod.mjs` holds it, with its own ground (`cuts`, handed to land.mjs by `shape`): the platform hides the hill, and streets and squares lie on fill. Found: the four walls, the southern stairs and gates, the spring of Robinson's arch and its pier,
+  the street, the stones that warn strangers, the stone of the trumpets, pieces of columns and cut floors. Of the house nothing was found that is agreed on: its measures are the Mishnah's (Middot), its splendour is Josephus'.
+- They differ: altar 32 cubits (Mishnah) or 50 (Josephus), door 40 by 20 cubits or 70 by 25. We draw the Mishnah's and say so. Three proposals for the place of the house are kept as `readings`.
+- Levels: we fitted twelve, fifteen and twelve steps to the known height of the outer court. So the rock lies inside the foundation of the house, and the stop on the same spot as in every age stands beside its southern wall.
+- Jesus is told in the words of the gospels and of Josephus, with their dates and doubts, and never drawn; nor are Pilate and Hillel. A Roman governor puts him to death: the guide blames no people. Of thousands crucified, one is named.
+- Peace has its own places: Hillel's answer, the daily sacrifice for the emperor, the necks laid bare, the full tables of the feast.
+- `laid` lays any plain wall in blocks, `flags` a floor in slabs, `column` a Corinthian column of any size, `letters` writes Greek on a wall. The crowd is made of simple figures (`figure`), meant for some metres away; those at the stops are in `herod_people.py`.
+- `upright` on a stop is the longer lens for a phone held upright, as `lens` is for a wide screen.
+
 ## Chang'an: sources and what still needs checking
 
 The festival of lanterns outside the Anfu Gate in 713, the West Market in the peony spring of 809, the city laid out on fields in 582, and the city taken apart in 904.

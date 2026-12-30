@@ -88,9 +88,26 @@ class OneHill(unittest.TestCase):
         self.assertTrue(any('Judas' in n['name'] for n in p['not_shown']))
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'lights' for w in c['who']}, {'lampgirl', 'slinger', 'oldpriest', 'gatewoman', 'soldier', 'cityman', 'ancient', 'ancient2'})
 
+    def test_herods_temple_is_told_fairly(self):
+        """Jesus is told in the words of the texts and never drawn, Rome's governor puts him to death, the place of the house stays argued, and peace has its stops."""
+        p = rules.load(SLUG)
+        e = {x['id']: x for x in p['elements']}
+        self.assertEqual([r['text'].split(':')[0] for r in e['herod-temple']['readings']], ['The rock under the inmost room', 'The rock under the altar', 'Further to the south-east'])
+        text = [s['text'] for s in p['path']['herod']]
+        for i, words in ((1, 'do not do to your neighbour'), (2, 'a sacrifice for the emperor and the people of Rome'), (3, 'Others hear anger'), (4, 'Nothing at all'), (5, 'took the images away'), (6, 'He was a Jew, among his own people'), (6, 'argued to this day'), (7, 'Pilate had Jesus nailed to a cross'), (7, 'Muslims honour him')):
+            self.assertIn(words, text[i])
+        self.assertTrue(any('Jesus' in n['name'] for n in p['not_shown']))
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'herod' for w in c['who']}, {'widow', 'teacher', 'easterner', 'egyptian', 'galilean', 'boy', 'changer', 'priest', 'soldier'})
+
+    def test_the_warning_stone_is_written_as_it_was_found(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'herod.mjs'), encoding='utf-8') as fh:
+            text = fh.read()
+        for line in ('ΜΗΘΕΝΑΑΛΛΟΓΕΝΗΕΙΣΠΟ', 'ΡΕΥΕΣΘΑΙΕΝΤΟΣΤΟΥΠΕ', 'ΡΙΤΟΙΕΡΟΝΤΡΥΦΑΚΤΟΥΚΑΙ', 'ΠΕΡΙΒΟΛΟΥΟΣΔΑΝΛΗ', 'ΦΘΗΕΑΥΤΩΙΑΙΤΙΟΣΕΣ', 'ΤΑΙΔΙΑΤΟΕΞΑΚΟΛΟΥ', 'ΘΕΙΝΘΑΝΑΤΟΝ'):
+            self.assertIn(line, text)
+
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen', 'return', 'lights'):
+        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
         for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
             self.assertEqual(a['to'] + 1, b['from'])

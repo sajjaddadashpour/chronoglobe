@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -351,7 +351,7 @@
    "id": "lights",
    "name": "The feast of lights",
    "from": -164,
-   "to": null,
+   "to": -21,
    "year": -164,
    "date": "164 BCE, a morning in December",
    "text": "The Temple is taken back and cleaned. The king’s soldiers still hold their fortress on the same hill.",
@@ -386,6 +386,59 @@
     "geva-2018"
    ],
    "picture": "ages/lights.webp"
+  },
+  {
+   "id": "herod",
+   "name": "Herod’s Temple",
+   "from": -20,
+   "to": null,
+   "year": 30,
+   "date": "About 30 CE, a morning in spring",
+   "text": "Herod’s Temple in the time of Jesus, a few days before Passover. Pilgrims come from the whole known world.",
+   "start": {
+    "at": [
+     566,
+     26
+    ],
+    "look": [
+     20,
+     0,
+     20
+    ],
+    "above": {
+     "from": [
+      250,
+      -290,
+      120
+     ],
+     "look": [
+      30,
+      -20,
+      4
+     ],
+     "r": 330,
+     "secs": 18,
+     "by": [
+      [
+       330,
+       -150,
+       100
+      ],
+      [
+       470,
+       -50,
+       55
+      ]
+     ]
+    }
+   },
+   "sources": [
+    "josephus-15",
+    "josephus-war",
+    "middot",
+    "gospels"
+   ],
+   "picture": "ages/herod.webp"
   }
  ],
  "evidence_kinds": {
@@ -443,7 +496,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "standing"
    },
    "dates": "reconstructed"
   },
@@ -481,7 +535,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    },
    "dates": "reconstructed"
   },
@@ -514,7 +569,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -553,7 +609,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "standing"
    },
    "dates": "reconstructed"
   },
@@ -590,7 +647,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "standing"
    },
    "readings": [
     {
@@ -637,7 +695,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -666,7 +725,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -699,7 +759,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -732,7 +793,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -760,7 +822,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -794,7 +857,8 @@
     "city": "standing",
     "fallen": "absent",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -824,7 +888,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -864,7 +929,8 @@
     "city": "standing",
     "fallen": "ruin",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    },
    "readings": [
     {
@@ -921,7 +987,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    },
    "readings": [
     {
@@ -974,7 +1041,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1003,7 +1071,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -1037,7 +1106,8 @@
     "city": "standing",
     "fallen": "ruin",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -1066,7 +1136,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -1099,7 +1170,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -1138,7 +1210,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1166,7 +1239,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1204,7 +1278,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1239,7 +1314,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    },
    "readings": [
     {
@@ -1311,7 +1387,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1350,7 +1427,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1380,7 +1458,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1418,7 +1497,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1507,7 +1587,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1544,7 +1625,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1580,7 +1662,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1611,7 +1694,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1641,7 +1725,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1674,7 +1759,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1708,7 +1794,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1743,7 +1830,8 @@
     "city": "standing",
     "fallen": "ruin",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1773,7 +1861,8 @@
     "city": "standing",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1804,7 +1893,8 @@
     "city": "standing",
     "fallen": "ruin",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1833,7 +1923,8 @@
     "city": "standing",
     "fallen": "ruin",
     "return": "ruin",
-    "lights": "ruin"
+    "lights": "ruin",
+    "herod": "absent"
    }
   },
   {
@@ -1866,7 +1957,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -1910,7 +2002,8 @@
     "city": "standing",
     "fallen": "ruin",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1949,7 +2042,8 @@
     "city": "standing",
     "fallen": "ruin",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -1992,7 +2086,8 @@
     "city": "standing",
     "fallen": "ruin",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -2027,7 +2122,8 @@
     "city": "standing",
     "fallen": "ruin",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -2056,7 +2152,8 @@
     "city": "standing",
     "fallen": "standing",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -2093,7 +2190,8 @@
     "city": "standing",
     "fallen": "absent",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -2127,7 +2225,8 @@
     "city": "absent",
     "fallen": "standing",
     "return": "absent",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -2167,7 +2266,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2199,7 +2299,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "standing",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2228,7 +2329,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "standing",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -2265,7 +2367,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "standing",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -2294,7 +2397,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "ruin",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -2328,7 +2432,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "ruin",
-    "lights": "ruin"
+    "lights": "ruin",
+    "herod": "absent"
    }
   },
   {
@@ -2386,7 +2491,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "standing",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -2420,7 +2526,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "standing",
-    "lights": "absent"
+    "lights": "absent",
+    "herod": "absent"
    }
   },
   {
@@ -2455,7 +2562,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2486,7 +2594,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2521,7 +2630,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2551,7 +2661,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2581,7 +2692,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2610,7 +2722,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "ruin"
+    "lights": "ruin",
+    "herod": "absent"
    }
   },
   {
@@ -2646,7 +2759,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "ruin"
+    "lights": "ruin",
+    "herod": "absent"
    }
   },
   {
@@ -2681,7 +2795,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2743,7 +2858,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2779,7 +2895,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2808,7 +2925,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2837,7 +2955,8 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
    }
   },
   {
@@ -2866,7 +2985,905 @@
     "city": "absent",
     "fallen": "absent",
     "return": "absent",
-    "lights": "standing"
+    "lights": "standing",
+    "herod": "absent"
+   }
+  },
+  {
+   "id": "herod-platform",
+   "building": "land",
+   "name": "The walls of the platform",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Four walls of great stones with a smooth margin round a flat face. The lower courses still stand; the western one is the wall where people pray today.",
+   "assumed": [
+    "The upper part with its flat pillars, after Herod’s building in Hebron and fallen pieces.",
+    "The size of each stone: here they are about one metre high.",
+    "The Triple Gate as three openings of one size."
+   ],
+   "sources": [
+    {
+     "id": "warren",
+     "says": "The plan and the heights of the walls."
+    },
+    {
+     "id": "robinson",
+     "says": "The wall by the arch was finished after 17 CE."
+    },
+    {
+     "id": "ldolphin-levels",
+     "says": "The heights of the gates and the court."
+    }
+   ],
+   "why": "The walls survive and have been measured.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "herod-floor",
+   "building": "land",
+   "name": "The open court",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A wide court paved with slabs of stone.",
+   "assumed": [
+    "The pattern and size of the slabs.",
+    "One level for the whole court."
+   ],
+   "sources": [
+    {
+     "id": "josephus-war",
+     "says": "The open court was laid with stones of all sorts."
+    }
+   ],
+   "why": "The level is known, the paving is not.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "double-gate",
+   "building": "land",
+   "name": "The Double Gate and its passage",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Two doors in the southern wall and a passage that climbs under the hall into the court. The first bays have flat domes with carved patterns.",
+   "assumed": [
+    "The way of the passage behind its first bays, and where it comes out.",
+    "The pattern of the domes: ours, after the kind that survives.",
+    "The lamps."
+   ],
+   "sources": [
+    {
+     "id": "south-stairs-src",
+     "says": "The gate and the stairs before it."
+    },
+    {
+     "id": "middot",
+     "says": "Two gates in the south, for coming in and going out."
+    }
+   ],
+   "why": "Parts of the gate and domes survive inside the platform; we have not measured them.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "south-stairs",
+   "building": "land",
+   "name": "The stairs of the pilgrims",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A broad flight of steps to the southern gates, a deep step after a narrow one.",
+   "assumed": [
+    "The number of steps shown, thirty.",
+    "Their exact place, some metres out."
+   ],
+   "sources": [
+    {
+     "id": "south-stairs-src",
+     "says": "About 61 metres wide, deep and narrow steps in turn."
+    }
+   ],
+   "why": "Dug after 1967 and partly restored.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "south-square",
+   "building": "land",
+   "name": "The square before the stairs",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A paved square on fill below the stairs.",
+   "assumed": [
+    "Its size and its level."
+   ],
+   "sources": [
+    {
+     "id": "south-stairs-src",
+     "says": "Paving and buildings before the stairs."
+    }
+   ],
+   "why": "Only parts were dug.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "pilgrim-bath",
+   "building": "land",
+   "name": "Baths for the pilgrims",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Stepped pools cut into the ground. One goes down on one side and comes up clean on the other.",
+   "assumed": [
+    "Where these three lie. Many were found here; the places are ours."
+   ],
+   "sources": [
+    {
+     "id": "south-stairs-src",
+     "says": "Baths beside the stairs."
+    }
+   ],
+   "why": "The kind is known, these three are examples.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "robinson-arch",
+   "building": "land",
+   "name": "Robinson’s Arch and its stairs",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "One great arch over the street, carrying stairs from the street to the royal hall.",
+   "assumed": [
+    "The smaller arches under the stairs, and how many there were."
+   ],
+   "sources": [
+    {
+     "id": "robinson",
+     "says": "The first stones in the wall, the pier and the span."
+    },
+    {
+     "id": "warren",
+     "says": "He found the pier."
+    }
+   ],
+   "why": "Its first stones still stand out of the wall.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "herod-street",
+   "building": "land",
+   "name": "The street and its shops",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A paved street along the western wall, with small shops.",
+   "assumed": [
+    "The front and upper floors of the shops.",
+    "The awnings.",
+    "The line further south, where we show it straight."
+   ],
+   "sources": [
+    {
+     "id": "robinson",
+     "says": "The street under the arch."
+    },
+    {
+     "id": "stepped-street",
+     "says": "A paved street down to the pool of Siloam, with coins up to 30 or 31 CE."
+    }
+   ],
+   "why": "Dug along the wall and further south.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "antonia",
+   "building": "land",
+   "name": "The fortress Antonia",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A square fortress with four towers, one higher than the rest. From here soldiers watched the courts.",
+   "assumed": [
+    "Its plan and height: after Josephus’ words only."
+   ],
+   "sources": [
+    {
+     "id": "josephus-war",
+     "says": "Four towers, the south-eastern one seventy cubits high."
+    }
+   ],
+   "why": "Its rock stands; its walls are gone, and its size is argued.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "porticoes",
+   "building": "land",
+   "name": "The halls round the court",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Two rows of white columns under a cedar roof, on three sides of the court. The eastern one was called Solomon’s.",
+   "assumed": [
+    "The distance between the columns.",
+    "Their capitals: we show the Corinthian kind everywhere."
+   ],
+   "sources": [
+    {
+     "id": "josephus-war",
+     "says": "Double rows, columns of 25 cubits, the halls thirty cubits deep, ceilings of cedar."
+    }
+   ],
+   "why": "Pieces of columns were found below the walls; their first places are not known.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "coloured-floor",
+   "building": "land",
+   "name": "Floors of coloured stone",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Stars and triangles of dark, red and pale stone under the roofs.",
+   "assumed": [
+    "The patterns: ours, from shapes and the measure of a Roman foot.",
+    "Which floors they belonged to."
+   ],
+   "sources": [
+    {
+     "id": "floor-tiles",
+     "says": "Over a hundred cut pieces, found in earth taken from the platform."
+    }
+   ],
+   "why": "Single pieces, sifted from moved earth.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "royal-stoa",
+   "building": "land",
+   "name": "The royal hall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A hall of 162 columns in four rows along the southern wall. Its middle walk is twice as high as the others.",
+   "assumed": [
+    "The windows of the middle part.",
+    "The pattern of the ceilings.",
+    "The tiled roof."
+   ],
+   "sources": [
+    {
+     "id": "josephus-15",
+     "says": "162 columns, Corinthian; walks 30, 45 and 30 feet wide; ceilings of carved wood."
+    }
+   ],
+   "why": "Known from Josephus, and from broken pieces under the wall.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "money-tables",
+   "building": "land",
+   "name": "Tables and cages",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Tables with small heaps of coins, scales, and cages with doves. One table stands alone, by the columns.",
+   "assumed": [
+    "That they stood in this hall: the gospels say only, in the Temple.",
+    "Everything about their look."
+   ],
+   "sources": [
+    {
+     "id": "gospels",
+     "says": "The tables of the moneychangers, and the seats of them that sold doves."
+    }
+   ],
+   "why": "Known only from the texts.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "warning-wall",
+   "building": "land",
+   "name": "The low wall and its red letters",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A low stone fence round the inner courts, with slabs that warn strangers in Greek.",
+   "assumed": [
+    "The fence itself: only two of the slabs were found.",
+    "Its line and the number of openings.",
+    "Its height, about 1.3 metres. Josephus says three cubits."
+   ],
+   "sources": [
+    {
+     "id": "warning-stone",
+     "says": "The words, and red paint in the letters."
+    },
+    {
+     "id": "josephus-war",
+     "says": "A partition of stone with pillars that carry the law in Greek and Latin."
+    }
+   ],
+   "why": "One whole slab and a piece of another survive.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "inner-courts",
+   "building": "land",
+   "name": "The inner courts and their gates",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A terrace, a high wall with gates, the Court of the Women with four corner rooms, fifteen round steps, and the great bronze gate.",
+   "assumed": [
+    "Every surface, column and roof.",
+    "That the levels are as we show them: we fitted twelve, fifteen and twelve steps to the known height of the outer court."
+   ],
+   "sources": [
+    {
+     "id": "middot",
+     "says": "The measures of the courts and the steps."
+    },
+    {
+     "id": "josephus-war",
+     "says": "Nine gates covered with gold and silver, one of Corinthian bronze."
+    }
+   ],
+   "why": "Nothing of them was found. Two old writers describe them.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "corban-chests",
+   "building": "land",
+   "name": "Thirteen chests",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Chests for gifts, with mouths like trumpets, and two very small coins.",
+   "assumed": [
+    "Their shape, and that they stood in one row.",
+    "The coins lie on the lid so that they can be seen."
+   ],
+   "sources": [
+    {
+     "id": "gospels",
+     "says": "Mark 12:41 to 44: two mites, which make a farthing."
+    },
+    {
+     "id": "middot",
+     "says": "The court they stood in."
+    }
+   ],
+   "why": "Known only from texts.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "great-altar",
+   "building": "land",
+   "name": "The altar",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Whole stones covered with white lime, a slope on the south, a bronze basin, and marble tables for the meat.",
+   "assumed": [
+    "Its size: 32 cubits as in the Mishnah. Josephus says 50.",
+    "The form of the basin."
+   ],
+   "sources": [
+    {
+     "id": "middot",
+     "says": "32 by 32 cubits below, whole stones, whitened twice a year, a red line round the middle."
+    },
+    {
+     "id": "josephus-war",
+     "says": "Fifty cubits square, with horns, and no iron touched it."
+    }
+   ],
+   "why": "Nothing of it was found; the two writers disagree.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "herod-temple",
+   "building": "land",
+   "name": "The house",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A house of white stone and gold, a hundred cubits high and broad in front, about 52 metres.",
+   "assumed": [
+    "Where it stood: we keep the rock under its inmost room, as the older houses here.",
+    "The half columns, bands and windows.",
+    "How much of it was covered with gold."
+   ],
+   "sources": [
+    {
+     "id": "middot",
+     "says": "A hundred cubits long, broad and high; narrow behind and broad in front, like a lion."
+    },
+    {
+     "id": "josephus-war",
+     "says": "Covered with plates of gold; golden spikes on its top."
+    },
+    {
+     "id": "temple-place",
+     "says": "Three proposals for its place."
+    }
+   ],
+   "why": "Not a stone of it has been found that is agreed on.",
+   "readings": [
+    {
+     "text": "The rock under the inmost room: Leen Ritmeyer and others. We show this.",
+     "sources": [
+      "temple-place"
+     ]
+    },
+    {
+     "text": "The rock under the altar: on this reading the whole house stands further west.",
+     "sources": [
+      "temple-place"
+     ]
+    },
+    {
+     "text": "Further to the south-east: Joseph Patrich reads the line of an old cistern as a trace of the altar and its water.",
+     "sources": [
+      "temple-place"
+     ]
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "golden-vine",
+   "building": "land",
+   "name": "The golden vine",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A vine of gold over the door, with clusters as tall as a man.",
+   "assumed": [
+    "Its poles, leaves and number of clusters."
+   ],
+   "sources": [
+    {
+     "id": "josephus-war",
+     "says": "Golden vines, from which clusters of grapes hung as tall as a man’s height."
+    },
+    {
+     "id": "middot",
+     "says": "A golden vine on poles; people gave it a leaf, a berry or a cluster."
+    }
+   ],
+   "why": "Known only from texts.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "temple-veil",
+   "building": "land",
+   "name": "The great curtain",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A curtain of blue, white, scarlet and purple, with silver stars.",
+   "assumed": [
+    "The order of the colours and the shape of the stars."
+   ],
+   "sources": [
+    {
+     "id": "josephus-war",
+     "says": "A Babylonian curtain of blue, fine linen, scarlet and purple, an image of the universe, with all of the heavens but the signs of the zodiac."
+    }
+   ],
+   "why": "Known only from Josephus.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "kidron-tombs",
+   "building": "land",
+   "name": "Tombs over the Kidron",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The tall tomb that people later called Absalom’s, and graves whitened with lime.",
+   "assumed": [
+    "The whitened graves: their number and places.",
+    "The place of the tall tomb, some metres out."
+   ],
+   "sources": [
+    {
+     "id": "absalom",
+     "says": "About 20 metres high, first century CE."
+    }
+   ],
+   "why": "The tall tomb still stands. It may be some years younger than this morning.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "herod-city",
+   "building": "land",
+   "name": "The city",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Houses on two hills, a wall, the palace of Herod with three towers in the west.",
+   "assumed": [
+    "Nearly every house.",
+    "The line of the second wall in the north.",
+    "The palace, seen only from far away."
+   ],
+   "sources": [
+    {
+     "id": "geva-20000",
+     "says": "About 20,000 people by a low estimate."
+    },
+    {
+     "id": "josephus-war",
+     "says": "The walls, the palace and its towers."
+    }
+   ],
+   "why": "Some fine houses of this age were dug; the rest is ours.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "trumpet-place",
+   "building": "land",
+   "name": "The place of trumpeting",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A corner high over the street, from where a trumpet told the city that the Sabbath begins.",
+   "assumed": [
+    "That it stood at this corner: the stone had fallen from above."
+   ],
+   "sources": [
+    {
+     "id": "south-stairs-src",
+     "says": "The stone with the words, to the place of trumpeting."
+    }
+   ],
+   "why": "The stone was found in the street below.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "herod-people",
+   "building": "land",
+   "name": "People of these days",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Pilgrims from near and far, a widow, a teacher, a man who changes money, a priest, a soldier.",
+   "assumed": [
+    "Every face, body and pose. None of them is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "gospels",
+     "says": "The kinds of people they tell of."
+    },
+    {
+     "id": "josephus-war",
+     "says": "Soldiers stood in the halls at the feasts."
+    }
+   ],
+   "why": "Jesus, Pilate and Hillel are told and not shown.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "feast-crowd",
+   "building": "land",
+   "name": "The crowd of the feast",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Pilgrims in tunics and mantles, in groups and on their way.",
+   "assumed": [
+    "Each figure, and their number: far fewer than there were."
+   ],
+   "sources": [
+    {
+     "id": "josephus-war",
+     "says": "Very many people came to the feasts."
+    }
+   ],
+   "why": "Simple figures, meant to be seen from some metres away.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
+   }
+  },
+  {
+   "id": "altar-priests",
+   "building": "land",
+   "name": "Priests and singers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Men in white linen by the altar and at the round steps.",
+   "assumed": [
+    "Each figure and its place."
+   ],
+   "sources": [
+    {
+     "id": "middot",
+     "says": "The Levites sang on the fifteen steps."
+    }
+   ],
+   "why": "Known from the texts only.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "standing"
    }
   }
  ],
@@ -3043,6 +4060,21 @@
    "sources": [
     "maccabees"
    ]
+  },
+  {
+   "name": "Jesus of Nazareth",
+   "why": "Hundreds of millions of people pray to him or honour him. We tell what the oldest texts say of his days in this place, and show no one as him.",
+   "sources": [
+    "gospels",
+    "josephus-15"
+   ]
+  },
+  {
+   "name": "The killing at the feast",
+   "why": "We tell of the dead and show none of them.",
+   "sources": [
+    "josephus-war"
+   ]
   }
  ],
  "marks": [],
@@ -3099,7 +4131,24 @@
   "acra",
   "gymnasium",
   "under-the-vine",
-  "lights-people"
+  "lights-people",
+  "herod-floor",
+  "south-square",
+  "antonia",
+  "porticoes",
+  "coloured-floor",
+  "royal-stoa",
+  "money-tables",
+  "inner-courts",
+  "corban-chests",
+  "great-altar",
+  "herod-temple",
+  "golden-vine",
+  "temple-veil",
+  "herod-city",
+  "feast-crowd",
+  "altar-priests",
+  "herod-people"
  ],
  "finds": [],
  "music": [],
@@ -3318,7 +4367,8 @@
   "city": [],
   "fallen": [],
   "return": [],
-  "lights": []
+  "lights": [],
+  "herod": []
  },
  "path": {
   "hill": [
@@ -7020,6 +8070,517 @@
      }
     ]
    }
+  ],
+  "herod": [
+   {
+    "title": "A mountain covered with snow",
+    "at": [
+     560,
+     24
+    ],
+    "look": [
+     20,
+     0,
+     20
+    ],
+    "via": [],
+    "elements": [
+     "herod-temple",
+     "herod-platform",
+     "porticoes",
+     "herod-city"
+    ],
+    "text": "Jerusalem, a morning in spring, about the year thirty. In a few days it is Passover. Look across the valley. The hill is gone. King Herod has hidden it inside a box of stone, almost five hundred metres long, and set a Temple on top. He was king by the will of Rome, feared by his people and by his own sons. And he built this. A thousand priests learned to cut stone and wood, says Josephus, for the holy part. Josephus knew this house, and he saw it burn. At sunrise it threw back a light so fiery that people turned their eyes away, he writes. And to strangers, still far off, it looked like a mountain covered with snow. Of that house, no stone has surely been found. But you can lay your hand on the walls below it today. Come down, with the pilgrims.",
+    "know": "Josephus, Antiquities fifteen and Wars five. He was born a few years after this morning. Where the house stood is argued.",
+    "shows": [
+     {
+      "on": "He was king by",
+      "look": [
+       -640,
+       -200,
+       60
+      ]
+     },
+     {
+      "on": "But you can lay",
+      "look": [
+       186,
+       -40,
+       -14
+      ]
+     }
+    ],
+    "lens": 2.3,
+    "upright": 2.2
+   },
+   {
+    "title": "In every language",
+    "at": [
+     3,
+     -277
+    ],
+    "look": [
+     -4,
+     -251,
+     -14
+    ],
+    "via": [
+     [
+      520,
+      -60
+     ],
+     [
+      440,
+      -160
+     ],
+     [
+      372,
+      -262
+     ],
+     [
+      318,
+      -330
+     ],
+     [
+      250,
+      -334
+     ],
+     [
+      180,
+      -326
+     ],
+     [
+      120,
+      -308
+     ],
+     [
+      72,
+      -300
+     ],
+     [
+      30,
+      -294
+     ],
+     [
+      8,
+      -284
+     ]
+    ],
+    "elements": [
+     "south-stairs",
+     "double-gate",
+     "pilgrim-bath",
+     "south-square"
+    ],
+    "text": "People have come from Parthia and Rome, from Egypt and Arabia, each with a language of their own. First they go down into the water, and come up clean. Then the stairs: a deep step, a narrow step, so that nobody can run. Near here stood a house with rooms and water for travellers from abroad. A man named Theodotos had that cut in stone, and the stone was found. In these courts teachers sit, and anyone may listen. They still speak of Hillel. A stranger once asked him to teach him the whole Law while he stood on one foot. What is hateful to you, do not do to your neighbour, said Hillel. That is the whole Law. The rest is commentary. Go and learn it.",
+    "know": "The stairs and baths were dug here. The story of Hillel was written down centuries later. The date of the Theodotos stone is argued.",
+    "shows": [
+     {
+      "on": "First they go down",
+      "look": [
+       40,
+       -281,
+       -25
+      ]
+     },
+     {
+      "on": "Then the stairs",
+      "look": [
+       -4,
+       -262,
+       -20
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The red letters",
+    "at": [
+     56.0,
+     -58.3
+    ],
+    "look": [
+     55,
+     -55.2,
+     -4.7
+    ],
+    "via": [
+     [
+      -5,
+      -272
+     ],
+     [
+      -5,
+      -254
+     ],
+     [
+      -5,
+      -236
+     ],
+     [
+      -5,
+      -200
+     ],
+     [
+      -5,
+      -156
+     ],
+     [
+      20,
+      -110
+     ],
+     [
+      48,
+      -70
+     ]
+    ],
+    "elements": [
+     "warning-wall",
+     "inner-courts"
+    ],
+    "text": "Up to this point everyone may come. Greeks, Syrians and Romans walk here, and marvel, and bring gifts. But at this low wall it ends. The red letters say: No stranger is to enter within the fence and the court round the temple. Whoever is caught will have himself to blame for the death that follows. One of these stones was found whole, a century and a half ago. It is cold to read. A house for all the world, with a line drawn through it. And yet, behind this line, twice every day, the priests offered a sacrifice for the emperor and the people of Rome. A people under a foreign army prayed for the ones who ruled it. That also happened here, on this hill, every day.",
+    "know": "The stone, found in 1871, is in Istanbul. The daily sacrifice: Josephus, Wars two.",
+    "shows": [
+     {
+      "on": "But at this low",
+      "look": [
+       55,
+       -55.2,
+       -4.5
+      ]
+     },
+     {
+      "on": "And yet, behind this",
+      "look": [
+       40,
+       -8,
+       26
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Two small coins",
+    "at": [
+     112.4,
+     23.8
+    ],
+    "look": [
+     116.6,
+     28.4,
+     -1.4
+    ],
+    "via": [
+     [
+      84,
+      -60
+     ],
+     [
+      116,
+      -60
+     ],
+     [
+      116,
+      -44
+     ],
+     [
+      116,
+      -33
+     ],
+     [
+      115,
+      -14
+     ],
+     [
+      113.5,
+      4
+     ]
+    ],
+    "elements": [
+     "corban-chests",
+     "inner-courts"
+    ],
+    "text": "The Court of the Women. Men and women, old and young, all of Israel stands here together. Along the wall are thirteen chests, with mouths like trumpets. The rich throw in much, and one hears it. Then, says the gospel of Mark, a poor widow comes, with two mites, the smallest coins there are. Jesus, a teacher from Galilee, sits and watches. She has given more than all the others, he tells his friends. They gave of their abundance. She gave all that she had, even all her living. Some people hear praise in these words. Others hear anger at a house of gold that takes the last coin of a widow. Nobody wrote down her name. For two thousand years, people have remembered what she gave.",
+    "know": "Mark, chapter twelve. The chests are known from the Mishnah. Two such coins lie on the lid of the middle one.",
+    "shows": [
+     {
+      "on": "Then, says the gospel",
+      "look": [
+       116.6,
+       28.4,
+       -1.4
+      ]
+     },
+     {
+      "on": "Others hear anger at",
+      "look": [
+       40,
+       4,
+       44
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Gold round an empty room",
+    "at": [
+     73.4,
+     25.4
+    ],
+    "look": [
+     38,
+     2,
+     23
+    ],
+    "via": [
+     [
+      108,
+      10
+     ],
+     [
+      98,
+      2
+     ],
+     [
+      90,
+      0
+     ],
+     [
+      80,
+      0
+     ],
+     [
+      76,
+      4
+     ],
+     [
+      75,
+      16
+     ]
+    ],
+    "elements": [
+     "herod-temple",
+     "great-altar",
+     "golden-vine",
+     "temple-veil"
+    ],
+    "text": "Every morning, at first light, priests open the gates. A lamb, some flour, oil and wine. Then trumpets, and singers on the fifteen round steps behind us. Before you is the altar, of stones that no iron has touched. Behind it, the house: plates of gold, and a vine of gold over the door, with clusters as tall as a man. Under it hangs the great curtain, blue, white, scarlet and purple, with the whole sky on it. Behind the curtain is a room with lamps and bread. And behind that, one more curtain, and one more room. What was in it? Nothing at all, says Josephus. All this stone and gold, all these roads and prayers, stand round an empty room. Only one man may go in, on one day of the year, to ask that everyone be forgiven.",
+    "know": "Josephus, Wars five; Mishnah, Middot. They disagree on the size of the altar and of the door. We follow the Mishnah.",
+    "shows": [
+     {
+      "on": "Before you is the",
+      "look": [
+       58,
+       -2,
+       6
+      ]
+     },
+     {
+      "on": "Behind it, the house",
+      "look": [
+       31,
+       0,
+       18.6
+      ]
+     },
+     {
+      "on": "Under it hangs the",
+      "look": [
+       30.5,
+       0,
+       11
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Necks laid bare",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     6.4,
+     -37,
+     5.6
+    ],
+    "via": [
+     [
+      75.6,
+      12
+     ],
+     [
+      75.4,
+      -14
+     ],
+     [
+      69,
+      -28
+     ],
+     [
+      44,
+      -27.4
+     ],
+     [
+      24,
+      -25
+     ],
+     [
+      14,
+      -22
+     ]
+    ],
+    "elements": [
+     "herod-temple",
+     "great-altar"
+    ],
+    "text": "Our place again. The rock is hidden now, under the house. When Herod lay dying, young men climbed up and cut down the golden eagle that he had set over the gate. He had them burned. That Passover, his son sent the army into this court, among people at their sacrifices. About three thousand died. Then came Roman governors. Pilate took money of the Temple for a water pipe. When people cried out, his men beat them with clubs, and many died. But once it went another way. Pilate had brought the emperor’s images into the city. A crowd walked to his palace at Caesarea, by the sea, and lay on the ground for five days. He threatened them with swords. They lay down, and bared their necks. And Pilate, amazed, took the images away. No one had lifted a hand.",
+    "know": "Josephus, Wars one and two; Antiquities seventeen and eighteen. He tells it as an insider of his people, who later lived in Rome.",
+    "shows": [
+     {
+      "on": "The rock is hidden",
+      "look": [
+       11,
+       -18.4,
+       4
+      ]
+     },
+     {
+      "on": "But once it went",
+      "look": [
+       6,
+       -60,
+       -3
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The tables",
+    "at": [
+     75.5,
+     -210.6
+    ],
+    "look": [
+     75.4,
+     -217.4,
+     -4.5
+    ],
+    "via": [
+     [
+      14,
+      -22
+     ],
+     [
+      24,
+      -26
+     ],
+     [
+      46,
+      -29
+     ],
+     [
+      58.3,
+      -32
+     ],
+     [
+      58.3,
+      -44
+     ],
+     [
+      58.3,
+      -60
+     ],
+     [
+      62,
+      -120
+     ],
+     [
+      74,
+      -190
+     ]
+    ],
+    "elements": [
+     "royal-stoa",
+     "money-tables",
+     "coloured-floor"
+    ],
+    "text": "The royal hall: a hundred and sixty-two columns, and three men can only just reach round one. Here, or somewhere in this court, sat the men who changed money, and the sellers of doves, the offering of the poor. In these days Jesus came up from Galilee with the crowds. He was a Jew, among his own people, at his people’s feast. All four gospels tell that he overthrew the tables. Is it not written, he said, My house shall be called of all nations the house of prayer? But ye have made it a den of thieves. What exactly made him angry is argued to this day. His friends looked up at the stones and marvelled. And he answered: There shall not be left one stone upon another.",
+    "know": "Mark, chapters eleven and thirteen, in the King James words; Josephus, Antiquities fifteen. The gospels were written some decades later.",
+    "shows": [
+     {
+      "on": "All four gospels tell",
+      "look": [
+       75.2,
+       -215.6,
+       -4.9
+      ]
+     },
+     {
+      "on": "His friends looked up",
+      "look": [
+       60,
+       -229,
+       22
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Before the feast",
+    "at": [
+     -14,
+     -255.4
+    ],
+    "look": [
+     -70,
+     -420,
+     -30
+    ],
+    "via": [
+     [
+      60,
+      -190
+     ],
+     [
+      20,
+      -160
+     ],
+     [
+      -5,
+      -156
+     ],
+     [
+      -5,
+      -200
+     ],
+     [
+      -5,
+      -236
+     ],
+     [
+      -5,
+      -253
+     ]
+    ],
+    "elements": [
+     "herod-city",
+     "south-stairs",
+     "herod-people"
+    ],
+    "text": "Within days, Pilate had Jesus nailed to a cross, outside the city wall. Many thousands died that way under Rome. Of all of them, one was found near this city: Yehohanan, a man with an iron nail still in his heel. His family had laid his bones in a small chest of stone, with his name on it. The friends of Jesus said that he had risen. Christians have believed it ever since, and Muslims honour him as a prophet. But this evening the city hardly knows. It is full. Families crowd round one lamb, and tell their children how slaves were set free. Strangers sleep on the roofs. That was peace here: a full table, and room for one more. It will last about forty years.",
+    "know": "The gospels; Josephus, Antiquities eighteen, in lines that Christian hands have changed. Yehohanan was found in 1968. How he was nailed is argued.",
+    "shows": [
+     {
+      "on": "But this evening the",
+      "look": [
+       -40,
+       -300,
+       -25
+      ]
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -7938,6 +9499,134 @@
    "cite": "Mount Gerizim Temple, Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Mount_Gerizim_Temple",
    "note": "Burnt by John Hyrcanus about 111 or 110 BCE. The Samaritans of today do not accept that it was a temple."
+  },
+  {
+   "id": "josephus-15",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Josephus, Antiquities of the Jews, books 4, 15, 17 and 18, in the words of Whiston, Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/2848",
+   "note": "Herod builds the Temple with ten thousand workmen and a thousand priests; the royal hall of 162 columns; Varus crucifies about two thousand; Pilate; Jesus. In the lines about Jesus Christian hands have changed something; how much is argued."
+  },
+  {
+   "id": "josephus-war",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Josephus, The Wars of the Jews, books 1, 2 and 5, in the words of Whiston, Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/2850",
+   "note": "The house, its gold, its curtain and its empty inmost room; the low wall with the stones in Greek and Latin; the golden eagle; the three thousand killed at Passover; the ensigns and the aqueduct of Pilate; the daily sacrifice for Caesar and the Roman people."
+  },
+  {
+   "id": "middot",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Mishnah, Middot, Soncino translation",
+   "url": "https://halakhah.com/pdf/kodoshim/Middoth.pdf",
+   "note": "The measures of the courts, the altar and the house. Written down about 200 CE, some 130 years after the fall. Josephus gives other figures for the altar and the door."
+  },
+  {
+   "id": "gospels",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Gospels, King James translation, Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/10",
+   "note": "Mark 11 to 13 and 15, Matthew 21 and 24, Luke 13, John 2. Most scholars hold that they were written some decades after these days."
+  },
+  {
+   "id": "warning-stone",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Temple Warning inscription, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Temple_Warning_inscription",
+   "note": "One whole stone, found in 1871, now in Istanbul; a piece, found in 1935, now in Jerusalem, with remains of red paint in its letters."
+  },
+  {
+   "id": "theodotos",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Theodotos inscription, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Theodotos_inscription",
+   "note": "A house for reading the Law, with rooms and water for travellers from abroad. Found in 1913 south of the platform."
+  },
+  {
+   "id": "south-stairs-src",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Southern Temple Mount, BiblePlaces",
+   "url": "https://www.bibleplaces.com/southerntm/",
+   "note": "The stairs, about 61 metres wide, with deep and narrow steps in turn; baths; the street; the stone of the place of trumpeting."
+  },
+  {
+   "id": "robinson",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Robinson’s Arch, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Robinson%27s_Arch",
+   "note": "A span of 15 metres, 15.2 metres wide. Coins of 17 or 18 CE lay under the wall beside it, so Herod did not live to see it finished."
+  },
+  {
+   "id": "stepped-street",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Stepped street (Jerusalem), Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stepped_street_(Jerusalem)",
+   "note": "Eight metres wide and about 600 metres long; its latest coins are of 30 or 31 CE."
+  },
+  {
+   "id": "floor-tiles",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "What the Temple Mount floor looked like, Biblical Archaeology Society",
+   "url": "https://www.biblicalarchaeology.org/daily/biblical-sites-places/temple-at-jerusalem/what-the-temple-mount-floor-looked-like/",
+   "note": "Pieces of coloured floors, cut to the Roman foot. The patterns are models."
+  },
+  {
+   "id": "temple-place",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Where the Temple stood, a comparison of proposals",
+   "url": "https://revnhill.github.io/herodian-temple/location",
+   "note": "The rock under the inmost room, the rock under the altar, or a house further to the south-east."
+  },
+  {
+   "id": "ldolphin-levels",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Levels of the Temple Mount, table after Warren",
+   "url": "https://www.ldolphin.org/templemount.org%20files/table1.html",
+   "note": "Heights of the gates, the arch and the court above the sea."
+  },
+  {
+   "id": "hillel",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Babylonian Talmud, Shabbat 31a, on a study page of Sefaria",
+   "url": "https://voices.sefaria.org/sheets/115120",
+   "note": "Hillel and the stranger who stood on one foot. Written down some centuries later."
+  },
+  {
+   "id": "geva-20000",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ancient Jerusalem: the village, the town, the city, Biblical Archaeology Society",
+   "url": "https://www.biblicalarchaeology.org/daily/biblical-sites-places/jerusalem/ancient-jerusalem/",
+   "note": "Hillel Geva’s low estimate: about 20,000 people in this age. Others count more."
+  },
+  {
+   "id": "jehohanan",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Jehohanan, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jehohanan",
+   "note": "Found in 1968 in a tomb north of the city: a bone chest with his name, a heel bone with an iron nail of 11.5 cm through it. First century CE."
+  },
+  {
+   "id": "absalom",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Tomb of Absalom, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tomb_of_Absalom",
+   "note": "About 20 metres high, cut from the rock below and built above; first century CE."
   }
  ],
  "crews": [
@@ -8800,6 +10489,272 @@
      -481.9,
      -56.94,
      2.84,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "herod",
+   "element": "herod-people",
+   "phases": [
+    "herod"
+   ],
+   "at": [
+    2,
+    -266
+   ],
+   "near": 60,
+   "who": [
+    [
+     "teacher",
+     3.4,
+     -264.6,
+     -21.71,
+     -2.1,
+     1
+    ],
+    [
+     "easterner",
+     1.4,
+     -266.8,
+     -22.42,
+     0.83,
+     1
+    ],
+    [
+     "egyptian",
+     2.9,
+     -267.3,
+     -22.58,
+     1.39,
+     1
+    ],
+    [
+     "boy",
+     -1.2,
+     -262.6,
+     -21.07,
+     1.78,
+     1
+    ],
+    [
+     "galilean",
+     -0.2,
+     -262.3,
+     -20.98,
+     1.84,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "herod",
+   "element": "herod-people",
+   "phases": [
+    "herod"
+   ],
+   "at": [
+    55,
+    -57
+   ],
+   "near": 50,
+   "who": [
+    [
+     "easterner",
+     57.6,
+     -57.5,
+     -5.68,
+     2.46,
+     1
+    ],
+    [
+     "soldier",
+     50.6,
+     -58.0,
+     -5.68,
+     -0.35,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "herod",
+   "element": "herod-people",
+   "phases": [
+    "herod"
+   ],
+   "at": [
+    116,
+    27
+   ],
+   "near": 50,
+   "who": [
+    [
+     "widow",
+     115.6,
+     27.3,
+     -2.53,
+     0.92,
+     1
+    ],
+    [
+     "egyptian",
+     119.4,
+     26.6,
+     -2.53,
+     2.68,
+     1
+    ],
+    [
+     "boy",
+     120.1,
+     27.3,
+     -2.53,
+     2.92,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "herod",
+   "element": "herod-people",
+   "phases": [
+    "herod"
+   ],
+   "at": [
+    68,
+    18
+   ],
+   "near": 60,
+   "who": [
+    [
+     "priest",
+     69.2,
+     20.0,
+     2.73,
+     0.96,
+     1
+    ],
+    [
+     "priest",
+     63.2,
+     10.4,
+     2.73,
+     -2.44,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "herod",
+   "element": "herod-people",
+   "phases": [
+    "herod"
+   ],
+   "at": [
+    9,
+    -26
+   ],
+   "near": 40,
+   "who": [
+    [
+     "priest",
+     8.6,
+     -27.6,
+     2.73,
+     1.28,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "herod",
+   "element": "herod-people",
+   "phases": [
+    "herod"
+   ],
+   "at": [
+    76,
+    -215
+   ],
+   "near": 55,
+   "who": [
+    [
+     "changer",
+     75.4,
+     -216.6,
+     -5.68,
+     1.63,
+     1
+    ],
+    [
+     "galilean",
+     73.4,
+     -214.5,
+     -5.68,
+     -0.63,
+     1
+    ],
+    [
+     "egyptian",
+     78.0,
+     -214.7,
+     -5.68,
+     -1.4,
+     1
+    ],
+    [
+     "soldier",
+     83.0,
+     -214.2,
+     -5.68,
+     2.71,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "herod",
+   "element": "herod-people",
+   "phases": [
+    "herod"
+   ],
+   "at": [
+    -16,
+    -259
+   ],
+   "near": 55,
+   "who": [
+    [
+     "boy",
+     -17.0,
+     -259.0,
+     -19.98,
+     -0.5,
+     1
+    ],
+    [
+     "galilean",
+     -15.9,
+     -259.9,
+     -20.180000000000003,
+     2.46,
+     1
+    ],
+    [
+     "egyptian",
+     -18.2,
+     -259.7,
+     -19.98,
+     0.19,
+     1
+    ],
+    [
+     "widow",
+     -11.9,
+     -259.9,
+     -20.180000000000003,
+     -1.77,
      1
     ]
    ]

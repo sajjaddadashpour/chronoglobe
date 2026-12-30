@@ -1218,7 +1218,7 @@ export class View {
   // glide: the view is on its way through the air. { up: metres above the ground, to: { x, y, z, yaw } where it will land }. What belongs to the landing place (near shadows, grass)
   // is made ready there at once and not again on the way.
   draw({ x, y, z, yaw, pitch, moving, ink = 0, time = 7, dt = 1 / 60, glide = null }) {
-    { const near = glide ? Math.max(.12, Math.min(30, (glide.up - 10) * .2)) : .12; if (Math.abs(this.camera.near - near) > 1e-6) { this.camera.near = near; this.camera.updateProjectionMatrix(); } } // from high up, a near edge of 12 cm leaves too few steps of depth: roofs and ground would fight for the front
+    { const near = glide ? Math.max(.12, Math.min(30, (glide.up - 10) * .2)) : this.zoom > 1.5 ? .12 * this.zoom ** 2 : .12; if (Math.abs(this.camera.near - near) > 1e-6) { this.camera.near = near; this.camera.updateProjectionMatrix(); } } // from high up, a near edge of 12 cm leaves too few steps of depth: roofs and ground would fight for the front; the same holds for a long lens
     if (this.aloft) { const t = glide ? Math.max(0, Math.min(1, (glide.up - 5) / 45)) : 0; this.raise(t * t * (3 - 2 * t)); }
     { const far = !!glide && glide.up > 3; if (far !== !!this.group.userData.wide) { this.group.userData.wide = far; for (const m of this.group.userData.parts) if (m.userData.afar) m.visible = far; this.cut = null; if (far) this.stale = true; } }
     this.bound = glide ? V3(glide.to.x, glide.to.y, glide.to.z) : null; if (glide) this.gliding = 45; const smooth = glide || this.gliding > 0, land = glide?.to || { x, y, z, yaw }, roam = glide ? Math.max(1.2, glide.up * .04) : 1.2;
