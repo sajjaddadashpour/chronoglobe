@@ -174,9 +174,9 @@ def reach(bvh, c, d, far):
     """How far the skin lies from c in the directions d."""
     out = np.full(len(d), np.nan)
     for i, e in enumerate(d):
-        hit = bvh.ray_cast(Vector(c + e * far), Vector(-e), far)
+        hit = bvh.ray_cast(Vector(c), Vector(e), far)  # from inside, or a hand held before the chest is met first
         if hit[0] is not None:
-            out[i] = far - hit[3]
+            out[i] = hit[3]
     return out
 
 
@@ -187,7 +187,7 @@ def collar(bvh, B, end):
     neck = end.at('neck01')
     c = neck + [.012, 0, -.055]
     th = np.linspace(0, 2 * np.pi, nt, endpoint=False)
-    ph = np.radians(np.linspace(14, 128, 120))
+    ph = np.radians(np.linspace(14, 158, 150))
     P = np.zeros((nt, ns, 3))
     lines, first = [], []
     for a in th:
@@ -580,6 +580,49 @@ P0.FINE.update(cab=1.0, falcon=1.3, crown=1.7, cobra=1.9, collar=1.6, jewels=1.5
 CELL = 1280
 
 
+def tuck(v, f, skin=.007, lift=.003):
+    """In the light figure the coarse chest came through the broad collar: press the skin in under it, and lift the collar a little."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    _, w = np.unique(np.round(v, 5), axis=0, return_inverse=True)
+    w = w.ravel()
+    g = w[f]
+    c = connected_components(coo_matrix((np.ones(len(g) * 2), (np.r_[g[:, 0], g[:, 1]], np.r_[g[:, 1], g[:, 2]])), shape=(w.max() + 1,) * 2), directed=False)[1]
+    part, face = c[w], c[g[:, 0]]
+    box = {k: (v[part == k].min(0), v[part == k].max(0), (face == k).sum()) for k in np.unique(face)}
+    own = [k for k, (a, b, n) in box.items() if n > 2000 and .10 < b[2] - a[2] < .20 and a[2] > 1.25]
+    assert len(own) == 1, box
+    own = own[0]
+    flesh = [k for k, (a, b, n) in box.items() if k != own and n > 1500 and a[2] < 1.40 and b[2] > 1.40 and b[1] - a[1] > .3]
+
+    def points(t, m, r=np.random.default_rng(1)):
+        a = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]])
+        size = np.linalg.norm(a, axis=1)
+        i, u = r.choice(len(t), m, p=size / size.sum()), r.random((m, 2))
+        u[u.sum(1) > 1] = 1 - u[u.sum(1) > 1]
+        return v[t[i, 0]] + (v[t[i, 1]] - v[t[i, 0]]) * u[:, :1] + (v[t[i, 2]] - v[t[i, 0]]) * u[:, 1:], a[i] / size[i][:, None]
+    v = v.copy()
+    sheet, out = points(f[face == own], 80000)
+    tree = cKDTree(sheet)
+    mine = np.flatnonzero(part == own)
+    v[mine] += out[tree.query(v[mine], 12)[1]].mean(1) * lift
+    for turn in range(4):
+        for k in flesh:
+            t = f[face == k]
+            s = np.unique(t)
+            d, i = tree.query(v[s])
+            h = ((v[s] - sheet[i]) * out[i]).sum(1)
+            on = (np.sqrt(np.maximum(d ** 2 - h ** 2, 0)) < .005) & (h > -skin * (1 + turn * .4)) & (h < .02)
+            v[s[on]] -= out[i[on]] * (h[on] + skin * (1 + turn * .4))[:, None]
+    p = np.concatenate([points(f[face == k], 40000)[0] for k in flesh])
+    d, i = tree.query(p)
+    h = ((p - sheet[i]) * out[i]).sum(1)
+    on = np.sqrt(np.maximum(d ** 2 - h ** 2, 0)) < .003
+    print('collar: skin above it', ((h > lift) & (h < .02) & on).sum(), 'of', on.sum(), 'points')
+    return v
+
+
 def pack():
     """The shared pictures, two by two. Alpha: 255 cloth and coat, about 180 skin, about 105 eyes, about 38 metal."""
     from PIL import Image
@@ -607,6 +650,8 @@ def pack():
             q = {k: z[f'{name}{tag}|{k}'] for k in ('v', 'uv', 'f', 'n')}
             u = q['uv'] / 65535
             q['uv'] = np.stack([(np.clip(u[:, 0], 0, 1) + c) / 2, (1 - np.clip(u[:, 1], 0, 1) + r) / 2], 1)
+            if name == 'king' and not tag:
+                q['v'] = tuck(q['v'], q['f'])
             shapes[name + tag] = q
     Image.fromarray(np.dstack([colour, alpha])).save(os.path.join(P0.OUT, 'crew-royal-colour.webp'), quality=86, alpha_quality=70, exact=True, method=6)
     Image.fromarray(form).save(os.path.join(P0.OUT, 'crew-royal-form.webp'), quality=82, method=6)
