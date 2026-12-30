@@ -3,11 +3,11 @@
 import { Geo, random } from '../lib.mjs';
 import { basket, board, noise, pole, sack } from '../plain.mjs';
 import { wheel } from '../hwaseong/work.mjs';
-import { Kit, TAU, beam3, once, tub } from './works.mjs';
+import { Kit, TAU, beam3, block, once, tub } from './works.mjs';
 import { mix } from './kit.mjs';
 
 const PI = Math.PI;
-export const WALL = 37.7, DOOR = -28, CART = [-33.6, 34.4, .10], WELL = [-22.6, 33.6], MERCY = [-79, -47]; // the south wall of the canons' house, and what stands before it
+export const WALL = 37.7, DOOR = -28, CART = [-33.6, 34.4, .10], WELL = [-25.6, 30.9], MERCY = [-79, -47]; // the south wall of the canons' house, and what stands before it
 
 // The door in a stone arch, its face to -y: seven planks, four straps with their nails, a ring, a bolt and a lock.
 function prison(K, locked = true) {
@@ -25,13 +25,28 @@ function prison(K, locked = true) {
 // A plate with its outline in the plane of the wall, from depth y0 to y1.
 function slab(P, y0, y1) { const g = new Geo(), n = P.length; let A = 0; for (let i = 0; i < n; i++) { const [a, b] = [P[i], P[(i + 1) % n]]; A += a[0] * b[1] - b[0] * a[1]; } const Q = A > 0 ? P : [...P].reverse(), c = Q.reduce((s, q) => [s[0] + q[0] / n, s[1] + q[1] / n], [0, 0]); for (let i = 0; i < n; i++) { const [a, b] = [Q[i], Q[(i + 1) % n]]; g.tri([a[0], y0, a[1]], [b[0], y0, b[1]], [c[0], y0, c[1]]); g.quad([b[0], y0, b[1]], [a[0], y0, a[1]], [a[0], y1, a[1]], [b[0], y1, b[1]]); } return g; }
 
-function cart() { // two spoked wheels, a bed of boards with ladders at the sides, shafts resting on a trestle; sacks of grain
+function cart(load = 'grain') { // two spoked wheels, a bed of boards with ladders at the sides, shafts resting on a trestle; sacks of grain
   const K = new Kit(), q = new Kit(), w = K.g('oldoak'), rnd = random(77); for (const y of [-1, 1]) wheel(q, [0, y * .78, .62], .62, .11, 12, 'oldoak'); q.g('iron').bar([[0, -.95, .62], [0, .95, .62]], .04, 9); K.add(q, {}, { barge: 'dark' });
   beam3(w, [0, -.66, .62], [0, .66, .62], .14, .15); for (const y of [-.42, .42]) beam3(w, [-1.35, y, .76], [2.75, y * .92, .82], .075, .09); for (let i = 0; i < 9; i++) w.add(board(-1.28 + i * .30, -1.28 + i * .30 + .285, -.56, .56, .81, .84, i + 60));
   for (const y of [-1, 1]) { for (let i = 0; i < 9; i++) w.add(pole([-1.2 + i * .32, y * .53, .80], [-1.22 + i * .33, y * .68, 1.34], .017, { seed: i + 9 * y, seg: 7 })); for (const [z, o] of [[1.32, .675], [1.06, .60]]) w.add(pole([-1.32, y * o, z], [1.52, y * o, z + .02], .024, { seed: 31 + y + z, seg: 8 })); }
   for (const e of [-1, 1]) w.add(pole([2.45, e * .12, .80], [2.52, e * .34, .02], .028, { seed: 44 + e, seg: 8 }));
+  if (load === 'stone') { for (const [x, y, z, i] of [[-.8, -.24, .84, 1], [-.8, .26, .84, 2], [.05, -.02, .84, 3], [.85, .05, .84, 4], [-.75, 0, 1.17, 5]]) K.g(['laid', 'laidb', 'laidc'][i % 3]).add(block(.66, .44, .32, i), { x, y, z, rot: i * .05 - .1 }); return K; }
+  if (load === 'goods') return goods(K);
   for (const [x, y, z, r, t] of [[-.95, -.26, .84, .2, 0], [-.92, .27, .84, -.3, 0], [-.38, -.24, .84, .5, 0], [-.36, .26, .84, 0, 0], [.22, -.25, .84, 1.2, 0], [.24, .24, .84, .1, 0], [.80, .02, .84, .4, 0]]) K.g('sacking').add(sack(.62 + .1 * rnd(), .24, x * 9 + 3), { x, y, z, rot: r + t });
   for (let i = 0; i < 46; i++) { const x = -.6 + 1.5 * rnd(), y = (rnd() - .5) * 1.0; K.g('strawbed').bar([[x, y, .845 + .02 * rnd()], [x + .16 * (rnd() - .5), y + .22 * (rnd() - .5), .85 + .03 * rnd()]], .0035, 3); } return K;
+}
+function goods(K) { // the things of a household: two chests, bedding in a roll, bundles, a pot, a stool, a jug, tied down with a rope
+  const w = K.g('newoak'), I = K.g('iron'), chest = (x, y, z, l, d, h, rot, k) => { const q = new Kit(), g = q.g(k % 2 ? 'newoak' : 'oldoak'); for (const e of [-1, 1]) for (let i = 0; i < 2; i++) { g.add(board(-l / 2, l / 2, e * d / 2 - .012, e * d / 2 + .012, i * h / 2 + .002, (i + 1) * h / 2 - .003, k + i)); } for (const e of [-1, 1]) g.box(e * l / 2 - .015, e * l / 2 + .015, -d / 2, d / 2, 0, h); g.sheet(8, 8, (u, v) => { const a = v * PI; return [mix(-l / 2 - .02, l / 2 + .02, u), -Math.cos(a) * (d / 2 + .02), h + Math.sin(a) * .10]; }); for (const e of [-.28, .28]) q.g('iron').bar(Array.from({ length: 9 }, (_, i) => { const a = i / 8 * PI; return [e * l, -Math.cos(a) * (d / 2 + .026), h + Math.sin(a) * .107]; }), .012, 5); q.g('iron').box(-.05, .05, -d / 2 - .03, -d / 2 - .01, h - .10, h + .02); K.add(q, { x, y, z, rot }); };
+  chest(-.72, -.02, .845, 1.0, .52, .42, 0, 1); chest(.62, .22, .845, .74, .44, .34, .12, 2);
+  for (const [x, y, z, r, m] of [[-.70, .02, 1.50, .15, 'awnb'], [-.72, -.28, 1.46, .12, 'awnc']]) { K.g(m).add(new Geo().sheet(22, 3, (u, v) => { const a = u * TAU; return [mix(-.52, .52, v), Math.cos(a) * r * (1 + .05 * Math.sin(a * 5)), Math.sin(a) * r]; }, true), { x, y, z }); for (const e of [-1, 1]) K.g(m).add(new Geo().ball(0, 0, 0, .02, r * .98, r * .98, 14, 8), { x: x + e * .52, y, z }); for (const e of [-.28, .28]) K.g('rope').bar(Array.from({ length: 15 }, (_, i) => [x + e, y + Math.cos(i / 14 * TAU) * (r * 1.04), z + Math.sin(i / 14 * TAU) * (r * 1.04)]), .010, 5); }
+  for (const [x, y, z, m, k] of [[.16, -.26, .84, 'sacking', 4], [.62, -.26, .84, 'awna', 6], [1.12, -.10, .84, 'sacking', 8], [.55, .20, 1.24, 'linen', 9]]) K.g(m).add(sack(.48, .23, k), { x, y, z, rot: k });
+  I.add(new Geo().lathe([[.001, 0], [.12, .02], [.20, .12], [.19, .24], [.15, .28], [.17, .30], [.15, .295], [.13, .27], [.001, .26]], 18), { x: 1.30, y: .30, z: .845 }); K.g('tileb').add(new Geo().lathe([[.001, 0], [.07, 0], [.11, .10], [.09, .22], [.055, .28], [.07, .33], [.05, .32], [.001, .30]], 16), { x: 1.33, y: -.36, z: .845 });
+  for (const [a, b] of [[-.16, -.12], [.16, -.12], [-.16, .12], [.16, .12]]) w.add(pole([.08 + a, .30 + b, 1.62], [.08 + a * 1.3, .30 + b * 1.3, 1.24], .015, { seed: a * 9 + b, seg: 6 })); w.box(-.12, .28, .14, .46, 1.215, 1.245); for (const x of [-.45, .30]) K.g('rope').bar([[x, -.66, .98], [x + .02, -.50, 1.42], [x, -.05, 1.66], [x - .02, .46, 1.40], [x, .66, .98]], .012, 5); return K;
+}
+// 1182, on the square: a family leaves with what fits on a cart, and stone of the old church goes the other way to the new one. Both are ours.
+export const LEAVING = [-71.6, 5.0, 2.85], STONES = [-68.6, -7.6, .06];
+export function leaving(S, land) {
+  for (const [[x, y, r], el, load] of [[LEAVING, 'leaving', 'goods'], [STONES, 'old-church', 'stone']]) { once(S, el, cart(load), { x, y, z: land.at(x, y), rot: r }); const c = Math.cos(r), s = Math.sin(r); S.nav.bars.push({ l: [x - 1.2 * c, y - 1.2 * s, x + 2.4 * c, y + 2.4 * s, .8], z: -1, h: 3 }); }
 }
 function well() { // a ring of cut stone, two posts and a roller with its rope and bucket
   const K = new Kit(), s = K.g('newstone'), w = K.g('oldoak'), n = 11; for (let q = 0; q < 3; q++) for (let i = 0; i < n; i++) { const a = (i + q * .5) / n * TAU + .012, b = (i + 1 + q * .5) / n * TAU - .012, R = .82 + .012 * noise(i, q), z0 = -.25 + q * .36, z1 = z0 + .352, g = [], at = (t, r, z) => [Math.cos(t) * r, Math.sin(t) * r, z], m = (a + b) / 2; for (const [t0, t1] of [[a, m], [m, b]]) { s.quad(at(t0, R, z0), at(t1, R, z0), at(t1, R, z1), at(t0, R, z1)); s.quad(at(t1, .58, z0), at(t0, .58, z0), at(t0, .58, z1), at(t1, .58, z1)); s.quad(at(t0, R, z1), at(t1, R, z1), at(t1, .58, z1), at(t0, .58, z1)); } void g; }

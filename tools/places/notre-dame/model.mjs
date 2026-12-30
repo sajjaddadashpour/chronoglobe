@@ -10,7 +10,7 @@ import { materials as goods, market } from './market.mjs';
 import { across } from './afar.mjs';
 import { first } from './first.mjs';
 import { life, materials as living, smoke } from './life.mjs';
-import { materials as yards, quarter } from './quarter.mjs';
+import { materials as yards, leaving, quarter } from './quarter.mjs';
 import { interior, materials as inside } from './interior.mjs';
 import { materials as green, trees } from './trees.mjs';
 import { inscription, landing, lodge, rising, scaffold, yard } from './works.mjs';
@@ -40,7 +40,7 @@ export function build(S) {
   if (p === 'complete') { rising(S); scaffold(S); lodge(S); yard(S, land); landing(S, land); market(S, land); } else if (p === 'after') inscription(S, 'rose-south');
   interior(S);
   if (old) first(S, land);
-  const T = town(S, land); if (p === 'complete') quarter(S, land); across(S, land); trees(S, land, T); life(S, land); smoke(S, T.houses, land);
+  const T = town(S, land); if (p === 'complete') quarter(S, land); else if (old) leaving(S, land); across(S, land); trees(S, land, T); life(S, land); smoke(S, T.houses, land);
   soil(S, land, { bare: [[YARD, .95], [PARVIS, .97], ...T.houses.filter(h => h.B.some(([x, y]) => x > -160 && x < 110 && y > -100 && y < 80)).map(h => [h.B, 1])] });
 }
 export const fine = () => () => 0;
