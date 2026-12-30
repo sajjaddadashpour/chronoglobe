@@ -15,7 +15,7 @@
   "tools/places/changan/land.mjs": "23b90a6cf5c164e3911f32e343106f2536d9f837235e0d75d5e407a36746108c",
   "tools/places/changan/lanterns.mjs": "5cd6c378a3a99d155ac0e1da76aff416e1728c2360fc30dab3a951f1d303913f",
   "tools/places/changan/life.mjs": "e233dda550e3a072bf5222f64eeadca864fd88d35e829120e629245ed745e485",
-  "tools/places/changan/market.mjs": "98a6533c5d1f5fc18c27d8ac779179435e53b27d0d80d02b3403df067fa85edd",
+  "tools/places/changan/market.mjs": "0079b7efb9a1aac0cc7987f0594248cdd61d4d41f8a6db3138dc753982a12096",
   "tools/places/changan/stalls.mjs": "8a352d6aa59f6b066e1677c711710dcffae254cd0a98c9e2398bb73567b34484",
   "tools/places/changan/timber.mjs": "69aec67534b45a0af6047a2a2937fea14f820628ea661b06f5345e8e0d97af55",
   "tools/places/changan/times.mjs": "e639f0f4fa8143cfd462fe54f81d9df6299300cf44380945a097a93e69c5dbb9",
@@ -104,9 +104,9 @@
    ],
    "triangles": 115889379,
    "bytes": 12597052,
-   "shape": "0a8ed76ad7a292aa9c91bd096a0a326cbb15d2bb23f1b01871f95dadae32c854",
+   "shape": "6616a597f7a5e912e251af75d55c9aef6230e8423a4dd6cb50f089c69263b105",
    "files": {
-    "model-complete.glb": "8b6480f4f02121f33f52f78af0f329f34c04ed875b8f49d4bf221ba8fc54ec45",
+    "model-complete.glb": "ba4c65fb936621c0a0887163a5ea919982eac8513395913ec24244e325d42e08",
     "walk-complete.json": "5b50a026113cd252a50f3d304edb063d273461b797f729f2c21ed50e397aae6c",
     "afar-complete.glb": "49872b4003809dc7b340f0e2df5f7f1d70bf7849536d8d3ec0ac638745732313",
     "nature-complete.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
@@ -132,9 +132,9 @@
    ],
    "triangles": 13222428,
    "bytes": 3155380,
-   "shape": "e8ceb960455fb768c629402928b2c1801e9753218140e6bdddbc5b95e5079517",
+   "shape": "70eeecfb21207845f483d535200863803567ff11bdace2320f92850deaf2f1bb",
    "files": {
-    "model-end.glb": "44c8d18e8d9a4a510b9d5d7ce92bbe98849f8738109af967280b6ec649918811",
+    "model-end.glb": "379f408df216a4fa81c72ea7ad9b766ffa7985378e0cffbe2a4c504f651f1fdd",
     "walk-end.json": "99d3ed2a2eb0a54e038a26bcbd09d2b8e6ad6d0151e34bce29e13fba3ffdbd07",
     "afar-end.glb": "74f67347cf7b52810f9a8076fbf6e1c7a5407b99afc95d504d178ade3b83c376",
     "nature-end.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
