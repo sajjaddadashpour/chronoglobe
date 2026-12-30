@@ -1,6 +1,6 @@
 import { field } from './hanok.mjs';
 import { Rampart, EAST, WEST, laid, layer } from './wall.mjs';
-import { DECK, HILL } from './land.mjs';
+import { DECK, HILL, clamp } from './land.mjs';
 import { NG } from './north.mjs';
 import { cheek } from './brickwork.mjs';
 export function ramparts(S, land, { stage }) {
@@ -15,6 +15,9 @@ export function ramparts(S, land, { stage }) {
   for (const [L, box] of [[E, [[33, -70], [185, 0]]], [W, [[-262, -20], [6, 172]]]]) field(S, box, (x, y) => L.stand(x, y), .75, { s: 1 });
   // beside the dark gate the bank ends behind a wall of brick on each hand, which goes down with it
   for (const [s, k] of [[dg0 + .02, 1], [dg1 - .02, -1]]) { const q = dgEnd(E, s, land), a = E.spot(s, -2.5), b = E.spot(s, -q.o); const top = t => q.at(2.5 + t) + .32, foot = t => { const p = E.spot(s, -2.5 - t); return land.at(p[0], p[1]); }, l = q.o - 2.5; k < 0 ? cheek(S, 'dark-gate', b, a, t => foot(l - t), t => top(l - t), { seed: 97 }) : cheek(S, 'dark-gate', a, b, foot, top, { seed: 98 }); }
+  // where the wall meets the bridge of the water gate it ends in a face of stones
+  for (const [L, s, k] of [[E, g1, 1], [W, w0, -1]]) { const q = dgEnd(L, s - k * .1, land), l = q.o - .02, o = t => k > 0 ? -.02 - t : t - q.o, hi = t => o(t) > -2.5 ? L.z(s) - .03 : Math.min(L.z(s) - .03, q.at(-o(t)) + .05), lo = t => { const p = L.spot(s, o(t)); return Math.min(land.at(p[0], p[1]), DECK) - 1.2; }, lean = z => .08 * (L.z(s) - z) + .05 * Math.sin(clamp((L.z(s) - z) / 5) * 3.14), P = (t, z, e = 0) => L.spot(s + k * (.03 - e), o(t) + lean(z) * clamp(1 + o(t) / 2), z); // its outer edge leans with the wall's face
+    laid(layer(S, 'wall'), (t, z) => P(t, z), 0, l, lo, hi, { seed: 101 + k, size: .7, rise: .45 }); const J = S.mesh('wall', 'joints'); for (let i = 0; i < 10; i++) { const a = l * i / 10, b = l * (i + 1) / 10, F = [P(a, lo(a), .05), P(b, lo(b), .05), P(b, hi(b), .05), P(a, hi(a), .05)]; J.quad(...F); J.quad(...F.reverse()); } }
   // behind the stair of the north gate there is no room for a bank: a wall of stones holds the earth, and the bank ends beside it
   { const l = w2 - w3, P = (u, z) => W.spot(w2 - u, -3.24, z), g = (u, o = -4.2) => { const p = W.spot(w2 - u, o); return land.at(p[0], p[1]); }; laid(layer(S, 'wall'), P, 0, l, u => g(u) - .4, u => W.z(w2 - u) - .02, { seed: 77, size: .8, rise: .48 }); const J = S.mesh('wall', 'joints'); for (let i = 0; i < 8; i++) { const a = l * i / 8, b = l * (i + 1) / 8, Q = (u, z) => W.spot(w2 - u, -3.19, z); J.quad(Q(a, g(a) - .4), Q(b, g(b) - .4), Q(b, W.z(w2 - b) - .03), Q(a, W.z(w2 - a) - .03)); }
     const s = w3 - .02, q = dgEnd(W, s - .1, land), a = W.spot(s, -3.2), b = W.spot(s, -q.o); cheek(S, 'wall', a, b, t => { const p = W.spot(s, -3.2 - t); return land.at(p[0], p[1]); }, t => q.at(3.2 + t) + .3, { seed: 99 }); }

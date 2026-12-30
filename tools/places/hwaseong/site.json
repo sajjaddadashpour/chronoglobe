@@ -1,7 +1,8 @@
 {
  "_doc": "The hours, the traced light and the look of this place. bake.py copies view into light.json.",
  "solid": true,
- "phone": { "slope-x": 58, "slope-y": 58, "hollow": 42, "colour": 76 },
+ "both": ["works|awning"],
+ "phone": { "slope-x": 55, "slope-y": 55, "hollow": 40, "colour": 75 },
  "light": {
   "why": "Our choice: about six on a clear evening in the middle of June. The sun stands in the west-north-west and reaches the outer side of the wall, which lies in shadow for most of the year.",
   "box": [

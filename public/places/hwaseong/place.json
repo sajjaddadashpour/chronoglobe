@@ -2500,6 +2500,7 @@
  "guide": {
   "voice": "af_heart",
   "pace": 0.84,
+  "reader": "sentence",
   "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
   "respell": {
    "1797": "seventeen ninety seven",
