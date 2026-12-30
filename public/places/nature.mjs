@@ -80,13 +80,14 @@ vec3 solidWood(vec4 g, float px, vec3 tint, float open, out float h, out vec2 ti
 
 const GRASS_VERT = `
 in vec4 stem; in vec2 cell; out vec3 vP, vN, vL; out vec4 vC; out float vDeep; flat out float vR; flat out vec2 vTurn; out vec2 vT;
-uniform sampler2D tRise, tTop; uniform vec4 uTop; uniform vec3 uEye; uniform float uCell, uTime, uPix, uWide, uGust; uniform vec4 uRing; uniform vec3 uGrowth;
+uniform sampler2D tRise, tTop; uniform vec4 uTop; uniform vec3 uEye; uniform float uCell, uTime, uPix, uWide, uGust; uniform vec4 uRing; uniform vec3 uGrowth; uniform float uAway;
 NOISE
 TONE
 vec4 rnd4(vec2 p){ vec4 q=fract(vec4(p.xyxy)*vec4(.1031,.1030,.0973,.1099)); q+=dot(q,q.wzxy+33.33); return fract((q.xxyz+q.yzzw)*q.zywx); }
 void main(){
   vec2 c=floor(uEye.xy/uCell)+cell; vec4 r=rnd4(c+uRing.w*17.+2000.), s=rnd4(c*1.7+stem.w*91.+500.); float turn=r.z*6.283, ct=cos(turn), sn=sin(turn); vec2 g=(c+r.xy)*uCell+vec2(stem.x*ct-stem.y*sn,stem.x*sn+stem.y*ct)*uCell;
-  vec4 K=maskAt(g); float d=length(g-uEye.xy), z=texture(tRise,(g-uMask.xy)*uMask.zw).r; vec4 Q=texture(tTop,(g-uTop.xy)*uTop.zw); vec2 slope=vec2(0.); if(Q.y>.5){ z=Q.x; slope=Q.zw; K=vec4(0.,.20,.24+.36*vnoise(g*.8+50.),0.); } float near=smoothstep(uRing.x-uRing.z,uRing.x,d+(r.w-.5)*uRing.z), gone=1.-smoothstep(uRing.y-uRing.z,uRing.y,d+(r.w-.5)*uRing.z); if(uRing.x<.1) near=1.;
+  vec4 K=maskAt(g); float d=length(g-uEye.xy), z=texture(tRise,(g-uMask.xy)*uMask.zw).r; vec4 Q=texture(tTop,(g-uTop.xy)*uTop.zw); vec2 slope=vec2(0.); if(Q.y>.5){ z=Q.x; slope=Q.zw; K=vec4(0.,.20,.24+.36*vnoise(g*.8+50.),0.); } float near=smoothstep(uRing.x-uRing.z,uRing.x,d+(r.w-.5)*uRing.z), gone=1.-smoothstep(uRing.y-uRing.z,uRing.y,d+(r.w-.5)*uRing.z); if(uRing.x<.1) near=1.; gone*=1.-smoothstep(uAway*.55,uAway,uEye.z-z); // from high up a blade is far smaller than a point of the picture and only sparkles: the ground's own colour takes over
+ 
   float wet=K.g, dry=dryAt(g,wet)-.14*step(.5,Q.y), clump=vnoise(g*.95+21.), tuft=vnoise(g*2.7+5.), grow=K.b*(1.-smoothstep(.22,.5,K.r))*(1.-smoothstep(.55,.95,K.a)); grow*=smoothstep(.02,.12,grow);
   float sedge=smoothstep(.40,.70,wet+.25*(clump-.5)), tall=smoothstep(.44,.72,clump*.62+tuft*.38+.18*(K.b-.5)); // tall stalks stand in clumps above the low turf
   float keep=step(s.x,mix(.93,.70,tall*(1.-sedge))*smoothstep(0.,.25,grow)), is=step(s.y,.16+.62*tall); float H=mix(uGrowth.x*(.55+.9*s.z),mix(uGrowth.y,uGrowth.z,sedge)*(.50+.62*s.z),is)*(.35+.65*smoothstep(0.,.8,grow))*(.86+.28*r.w);
@@ -180,7 +181,7 @@ export class Nature {
     const tex = (d, f, t) => { const q = new THREE.DataTexture(d, w, h, f, t); q.minFilter = q.magFilter = THREE.LinearFilter; q.needsUpdate = true; return q; }, rise = new Uint16Array(n), { xs, ys, h: Z } = terrain, find = (a, v, i) => { while (i < a.length - 2 && a[i + 1] <= v) i++; return i; };
     for (let j = 0, b = 0; j < h; j++) { const y = y0 + (j + .5) * step; b = find(ys, y, b); const v = Math.min(1, Math.max(0, (y - ys[b]) / (ys[b + 1] - ys[b]))); for (let i = 0, a = 0; i < w; i++) { const x = x0 + (i + .5) * step; a = find(xs, x, a); const u = Math.min(1, Math.max(0, (x - xs[a]) / (xs[a + 1] - xs[a]))); rise[j * w + i] = THREE.DataUtils.toHalfFloat((Z[b][a] * (1 - u) + Z[b][a + 1] * u) * (1 - v) + (Z[b + 1][a] * (1 - u) + Z[b + 1][a + 1] * u) * v); } }
     const V = a => ({ value: new THREE.Vector3(...a) }), T = view.touch, s = this.set; this.rings = T ? [[0, 4.5, .17, 16, 3], [4.5, 13, .36, 18, 2], [13, 34, .85, 16, 1]] : [[0, 7, .115, 18, 4], [7, 21, .25, 26, 2], [21, 62, .60, 24, 1]];
-    const U_ = this.uniforms = {}; Object.assign(U_, { tMask: { value: tex(px, THREE.RGBAFormat, THREE.UnsignedByteType) }, tRise: { value: tex(rise, THREE.RedFormat, THREE.HalfFloatType) }, uMask: { value: new THREE.Vector4(x0, y0, 1 / (w * step), 1 / (h * step)) }, uGreen: V(s.green), uStraw: V(s.straw), uSedge: V(s.sedge), uGrowth: V(s.growth), uSea: { value: s.sea ?? -1e4 }, uPebble: { value: new THREE.Vector4(...s.pebble) }, uReach: { value: this.rings[2][1] }, uGust: { value: s.gust }, uEye: { value: new THREE.Vector3() }, uPix: { value: .001 }, uTime: { value: 7 } });
+    const U_ = this.uniforms = {}; Object.assign(U_, { tMask: { value: tex(px, THREE.RGBAFormat, THREE.UnsignedByteType) }, tRise: { value: tex(rise, THREE.RedFormat, THREE.HalfFloatType) }, uMask: { value: new THREE.Vector4(x0, y0, 1 / (w * step), 1 / (h * step)) }, uGreen: V(s.green), uStraw: V(s.straw), uSedge: V(s.sedge), uGrowth: V(s.growth), uSea: { value: s.sea ?? -1e4 }, uPebble: { value: new THREE.Vector4(...s.pebble) }, uReach: { value: this.rings[2][1] }, uGust: { value: s.gust }, uAway: { value: s.away ?? 1e5 }, uEye: { value: new THREE.Vector3() }, uPix: { value: .001 }, uTime: { value: 7 } });
     Object.assign(U_, crown(group.userData.parts)); this.group = group; this.live = new THREE.Scene(); this.rest = new THREE.Group(); this.rest.matrixAutoUpdate = false; this.beds = [];
   }
   // Called once the shared parts of the picture are known: makes the blades, and takes the water out of the still picture.

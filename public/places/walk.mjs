@@ -26,14 +26,16 @@ export class Walk {
   }
   // Height of one floor or stair here, or null beside it.
   top(f, x, y) { const [a, b, d, e] = f.b; return x < a || x > b || y < d || y > e ? null : f.a ? f.z + (f.z2 - f.z) * (f.a === 'x' ? (x - a) / (b - a) : (y - d) / (e - d)) : f.z; }
+  // Height of a mound here (heights above its floor, in centimetres), or null beside it. `s`: solid earth, nobody walks in under it.
+  mound(f, x, y) {
+    const u = (x - f.x) / f.d, v = (y - f.y) / f.d, i = Math.floor(u), j = Math.floor(v); if (i < 0 || j < 0 || i >= f.w - 1 || j >= f.h.length / f.w - 1) return null; const p = u - i, q = v - j, k = j * f.w + i, h = (f.h[k] * (1 - p) + f.h[k + 1] * p) * (1 - q) + (f.h[k + f.w] * (1 - p) + f.h[k + f.w + 1] * p) * q; return h > 1 ? f.z + h / 100 : null;
+  }
   // Highest floor within reach of feet at height z, or null.
   floor(x, y, z) {
     let best = null; const take = f => { if (f <= z + STEP && (best === null || f > best)) best = f; };
     take(this.ground(x, y)); for (const c of this.nav.courts) if (inPoly(c.poly, x, y)) take(c.z);
     for (const f of this.near(x, y).floors) { const h = this.top(f, x, y); if (h !== null) take(h); }
-    for (const f of this.nav.fields) { // mounds: heights above their floor, in centimetres
-      const u = (x - f.x) / f.d, v = (y - f.y) / f.d, i = Math.floor(u), j = Math.floor(v); if (i < 0 || j < 0 || i >= f.w - 1 || j >= f.h.length / f.w - 1) continue; const p = u - i, q = v - j, k = j * f.w + i, h = (f.h[k] * (1 - p) + f.h[k + 1] * p) * (1 - q) + (f.h[k + f.w] * (1 - p) + f.h[k + f.w + 1] * p) * q; if (h > 1) take(f.z + h / 100);
-    }
+    for (const f of this.nav.fields) { const h = this.mound(f, x, y); if (h !== null) take(h); }
     return best;
   }
   blocked(x, y, z) {
@@ -41,6 +43,7 @@ export class Walk {
     for (const s of near.solids) { if (s.h <= lo || s.z >= hi) continue; const [a, b, d, e] = s.b, dx = Math.max(a - x, 0, x - b), dy = Math.max(d - y, 0, y - e); if (dx * dx + dy * dy < RADIUS * RADIUS) return true; }
     for (const p of near.posts) { if (p.h <= lo || p.z >= hi) continue; const r = p.c[2] + RADIUS; if ((x - p.c[0]) ** 2 + (y - p.c[1]) ** 2 < r * r) return true; }
     for (const s of near.bars) { if (s.h <= lo || s.z >= hi) continue; const [a, b, c, d, w] = s.l, ux = c - a, uy = d - b, t = Math.max(0, Math.min(1, ((x - a) * ux + (y - b) * uy) / (ux * ux + uy * uy))), r = w + RADIUS; if ((x - a - ux * t) ** 2 + (y - b - uy * t) ** 2 < r * r) return true; }
+    for (const f of this.nav.fields) if (f.s && (this.mound(f, x, y) ?? -1e9) > lo) return true;
     // Platforms and stairs are solid underneath, unless they say how high their underside is: nobody walks into one that is higher than a step.
     return near.floors.some(f => (this.top(f, x, y) ?? -1e9) > lo && (f.u === undefined || this.top(f, x, y) - f.u < hi)) || this.nav.courts.some(c => c.z > lo && inPoly(c.poly, x, y)) && !near.floors.some(f => this.top(f, x, y) !== null);
   }

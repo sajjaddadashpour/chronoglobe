@@ -19,7 +19,7 @@ empires (Rashidun, Umayyad, Abbasid) are counted once each, under Iran.
 | Region | Polities | No source | No rulers | No capitals | From Chronoglobe Atlas | Sites | Inventions |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Iran | 28 | 1 | 2 | 2 | 25 | 15 | 0 |
-| Korea | 16 | 4 | 4 | 2 | 16 | 0 | 0 |
+| Korea | 16 | 4 | 4 | 2 | 16 | 1 | 0 |
 | South Asia | 95 | 36 | 38 | 13 | 1 | 6 | 0 |
 | Central Asia | 35 | 20 | 21 | 10 | 0 | 0 | 1 |
 | West Asia | 26 | 6 | 6 | 4 | 0 | 14 | 6 |
@@ -63,7 +63,7 @@ Each cell: polities active in that era / of those, with no source. A polity coun
 | Region | before 3000 BC | 3000-1000 BC | 1000 BC-AD 1 | 1-500 | 500-1000 | 1000-1500 | 1500-1700 | 1700-1800 | 1800-1900 | 1900-2026 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Iran | 9 | 2 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Korea | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Korea | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | South Asia | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Central Asia | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | West Asia | 9 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
