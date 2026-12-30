@@ -18853,6 +18853,27 @@
  ],
  "crews": [
   {
+   "name": "bear",
+   "element": "wild",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    96,
+    -136
+   ],
+   "near": 160,
+   "who": [
+    [
+     "bear",
+     96,
+     -136,
+     31.754,
+     0
+    ]
+   ]
+  },
+  {
    "name": "forest",
    "element": "wild",
    "phases": [
@@ -18864,13 +18885,6 @@
    ],
    "near": 140,
    "who": [
-    [
-     "bear",
-     96,
-     -136,
-     31.754,
-     0
-    ],
     [
      "cock",
      122.075,

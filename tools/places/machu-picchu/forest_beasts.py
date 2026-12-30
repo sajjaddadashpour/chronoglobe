@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Animals of the cloud forest: an Andean bear at its meal, cocks-of-the-rock and a trainbearer.
+"""Animals of the cloud forest: cocks-of-the-rock and a trainbearer.
 
     python3.13 tools/places/machu-picchu/forest_beasts.py [name ... | pack]   # writes crew-forest.glb, -colour.webp, -form.webp; then node tools/places/pack.mjs on the .glb
 
@@ -24,24 +24,6 @@ P0 = T = getattr(N, 'P0', N)  # T: the name look.py asks for
 P0.STEM = 'crew-forest'
 COAT, CREAM, DARK = (34, 30, 29), (214, 190, 148), (12, 10, 10)
 RED, CINNAMON = (226, 58, 20), (128, 66, 38)
-
-
-def bear(G):
-    """An Andean bear that sits on its haunches and holds the heart of a bromeliad in both paws."""
-    from sculpt import chain, egg, join, mirror, moved, ridges
-    M = mirror(G)
-    trunk = join(join(egg(G, (-.06, 0, .40), (.31, .30, .37)), egg(G, (.02, 0, .74), (.245, .25, .28)), .16), egg(G, (.08, 0, .94), (.17, .18, .16)), .10) + .007 * np.sin(G.x * 23 + G.z * 9) * np.sin(G.z * 19 + G.y * 13)
-    thigh = chain(M, [(-.06, .21, .22, .165), (.22, .27, .27, .135), (.42, .27, .13, .085)], .9, k=.07)
-    foot = join(egg(M, (.51, .27, .10), (.075, .070, .085)), egg(M, (.55, .27, .17), (.045, .062, .075)), .04)
-    arm = chain(M, [(.06, .225, .84, .120), (.25, .285, .62, .092), (.40, .165, .70, .070)], .95, k=.05)
-    paw = egg(M, (.455, .105, .735), (.068, .055, .060))
-    head = join(join(egg(G, (.17, 0, 1.115), (.160, .150, .140)), egg(M, (.215, .080, 1.060), (.085, .062, .070)), .05), egg(G, (.10, 0, 1.02), (.15, .15, .13)), .08)
-    muzzle = join(egg(G, (.315, 0, 1.075), (.095, .066, .056)), egg(G, (.36, 0, 1.040), (.055, .046, .034)), .03)
-    ear = egg(moved(M, (.105, .122, 1.235), yaw=25), (0, 0, 0), (.024, .044, .046))
-    eye, nose = egg(M, (.302, .058, 1.140), (.011, .010, .011)), egg(G, (.402, 0, 1.098), (.022, .029, .020))
-    leaves = np.minimum.reduce([chain(G, [(.50, 0, .735, .022), (.55 + .06 * np.cos(a), .10 * np.sin(a), .84 + .03 * (i % 3), .016), (.57 + .15 * np.cos(a), .25 * np.sin(a), .90 + .05 * (i % 2), .004)], k=.01) for i, a in enumerate(np.linspace(0, 6.28, 10)[:-1])])
-    stump = egg(G, (.485, 0, .710), (.060, .052, .070)) - .003 * ridges(G.z, .03)
-    return [(trunk, COAT, .10), (thigh, COAT, .07), (foot, COAT, .03), (arm, COAT, .06), (paw, COAT, .03), (head, COAT, .08), (ear, COAT, .02), (muzzle, (178, 148, 110), .03), (eye, DARK, .001), (nose, DARK, .002), (leaves, (112, 138, 62), .001), (stump, (206, 204, 158), .004)]
 
 
 def rockbird(G, male):
@@ -73,7 +55,7 @@ def trainbearer(G):
     return [(body, g, .006), (tail, (26, 30, 34), .003), (wing, (72, 66, 70), .002), (bill, (20, 18, 18), .001), (eye, DARK, .0005)]
 
 
-BEASTS = {'bear': (bear, (-.44, -.46, -.004), (.80, .46, 1.32), .0088, 90000), 'cock': (lambda G: rockbird(G, True), (-.17, -.09, -.006), (.19, .09, .33), .0030, 50000), 'hen': (lambda G: rockbird(G, False), (-.17, -.09, -.006), (.19, .09, .33), .0030, 50000),
+BEASTS = {'cock': (lambda G: rockbird(G, True), (-.17, -.09, -.006), (.19, .09, .33), .0030, 50000), 'hen': (lambda G: rockbird(G, False), (-.17, -.09, -.006), (.19, .09, .33), .0030, 50000),
           'trainbearer': (trainbearer, (-.085, -.10, -.14), (.06, .10, .07), .0016, 40000)}
 
 
@@ -94,20 +76,11 @@ def sculpted(name):
     P = fn(Points(v.astype(np.float32)))
     far = np.stack([np.broadcast_to(np.asarray(p[0]).reshape(-1), len(v)) for p in P])
     paints, own = np.array([p[1] for p in P], float), far.argmin(0)
-    soft = np.array([paints[i].max() > 40 and i < (7 if name == 'bear' else 3) for i in range(len(P))])  # coats run into each other; eyes, noses and horn do not
-    w = np.exp(-np.clip(far - far.min(0), 0, None) / (.03 if name == 'bear' else .004)) * soft[:, None]
+    soft = np.array([paints[i].max() > 40 and i < 3 for i in range(len(P))])  # coats run into each other; eyes, noses and horn do not
+    w = np.exp(-np.clip(far - far.min(0), 0, None) / .004) * soft[:, None]
     rgb = np.where(soft[own][:, None], (w.T @ paints) / np.maximum(w.sum(0), 1e-9)[:, None], paints[own])
     x, y, z = v.T
-    if name == 'bear':  # pale rings that meet over the nose, and a pale bib; no two bears have the same
-        ya = np.abs(y)
-        ring = np.clip(1.5 - np.abs(np.hypot(ya - .058, (z - 1.150) * 1.05) - .050 - .008 * np.sin(z * 90)) / .012, 0, 1) * (x > .20) * (z > 1.075)
-        cheek = np.clip((.105 + .02 * np.sin(y * 60) - ya) / .02, 0, 1) * np.clip((1.055 - z) / .02, 0, 1) * np.clip((z - .86 - .03 * np.sin(y * 50 + 1)) / .03, 0, 1) * (x > .14)
-        dark = (rgb.max(1) < 60)
-        for w in (ring, cheek):
-            w = np.clip(w, 0, 1) * dark
-            rgb = rgb * (1 - .92 * w)[:, None] + np.array(CREAM, float) * (.92 * w)[:, None]
-        rgb = rgb * (1 + .22 * np.sin(x * 120 + z * 170 + np.sin(y * 80) * 2) * np.sin(y * 140 + z * 60))[:, None]
-    elif name in ('cock', 'hen'):
+    if name in ('cock', 'hen'):
         rgb = rgb * (1 + .07 * np.sin((x * .8 + z) * 420 + np.sin(y * 200)))[:, None]
     else:
         throat = (np.hypot(x - .026, z - .026) < .010) & (rgb[:, 1] > 100)
@@ -119,7 +92,7 @@ def build(name, who):
     return sculpted(name)
 
 
-P0.LOW.update(bear=9000, cock=3000, hen=3000, trainbearer=1800)
+P0.LOW.update(cock=3000, hen=3000, trainbearer=1800)
 PEOPLE = {n: dict(beast=True) for n in BEASTS}
 P0.PEOPLE, P0.build = PEOPLE, build
 
