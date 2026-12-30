@@ -199,6 +199,19 @@ The menu has a slider, "Width of view" (70 to 150 percent of the usual view), fo
 visitor's device (`cg_wide`) and nowhere else. A guided stop's own `lens` still works on top of it. While the slider moves,
 the rest of the menu steps aside so the change can be seen.
 
+## How the guide behaves
+
+- **Picture, words and voice agree.** Choosing a stop shows its title at once, with "On the way there" and **Skip the walk**. The text and the voice
+  begin when the visitor stands there and faces the thing. Choosing another stop on the way ends the earlier walk and its clip. A stop chosen while the
+  opening flight is still in the air ends the flight; only the first stop is told on the way down. With reduced motion there is no walk at all.
+- The guided walk and the flight go by the clock, so a slow computer shows fewer pictures of them but does not take longer.
+- **Explore stories** on the start card and in the menu lists the `roads`. A guided stop within 18 m of a road's `mark` offers its question too.
+  A road that was entered from the guide keeps a button back to the very stop the visitor left.
+- Times joined by `onward` are the parts of one guide: the start card names them, and the count says "9 of 9, part 1 of 3".
+- **Hide the text** leaves the picture alone, with one button (or Escape) to bring everything back.
+- The last stop (`cg_walk_<slug>`) and the wish to read rather than listen (`cg_read`) are kept on the visitor's device and nowhere else. The start card then
+  offers to go on from there, and the menu can forget it.
+
 ## The place file
 
 It is made to be shared: a video story and the 3D place about one site should read the same dates,

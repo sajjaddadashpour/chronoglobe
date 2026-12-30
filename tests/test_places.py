@@ -303,6 +303,13 @@ class Pages(unittest.TestCase):
         for p in ('/place/persepolis/', '/place/nowhere/3d/', '/place/../3d/'):
             self.assertIsNone(places3d.route(p), p)
 
+    def test_the_page_has_every_part_the_viewer_asks_for(self):
+        with open(os.path.join(PLACES, 'viewer.mjs'), encoding='utf-8') as fh:
+            js = fh.read()
+        html, made = places3d.page('persepolis'), {'line', 'piece', 'ring'}  # these the viewer makes itself
+        for name in set(re.findall(r"\$\('([a-z]+)'\)", js)) - made:
+            self.assertIn(f'id="{name}"', html)
+
     def test_the_main_page_lists_the_published_places(self):
         code, kind, body = places3d.route('/places/list.json')
         self.assertEqual((code, kind), (200, 'application/json'))
