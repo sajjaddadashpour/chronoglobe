@@ -273,6 +273,8 @@ def place_page(slug):
         b.append('</ul><p class="fine">Rulers, capitals and their sources for each year are on the globe card.</p>')
     b.append('<h2>Change log</h2>' + change_list(entries))
     if years:
+        import reports      # it reads this module
+        b.append(reports.form('place', slug, [(y, '') for y in years]))
         b.append(keep_block(title, url, f'on the map in {len(years)} years, {fmt_year(years[0])} to {fmt_year(years[-1])}'))
     b.append(cite_block(title, url, updated))
     meta = [('citation_title', title), ('citation_author', f'{AUTHOR[0]}, {AUTHOR[1]}'), ('citation_publisher', PUBLISHER), ('citation_public_url', url)]
@@ -354,9 +356,12 @@ def site_page(slug):
     src = SITE_PERIODS.get(s['qid'], {}).get('dates_from')
     b.append('<h2>What the two dates mean</h2><p>' + (f'{E(src["text"])} <span class="fine">{_refs(src["sources"])}</span>' if src else
              'We have not recorded which statement each year came from. They were rounded by hand from the article below.') + '</p>')
+    pos = SITE_PERIODS.get(s['qid'], {}).get('position_from')   # only for a point that is not Wikidata's
+    pos = (f'{E(pos["text"])} <span class="fine">{_refs(pos["sources"])}</span>' if pos else
+           f'from <a href="https://www.wikidata.org/wiki/{E(s["qid"])}">Wikidata {E(s["qid"])}</a>')
     basis = 'Background:' if s['qid'] in FIELD_CHECKS or s['qid'] == 'Q192522' else 'Dates curated from'
     b.append(f'<h2>Where it comes from</h2><ul><li>{basis} <a href="{E(s["url"])}">Wikipedia, {E(title)}</a></li>'
-             f'<li>Position: {s["lat"]:.4f}, {s["lng"]:.4f}, from <a href="https://www.wikidata.org/wiki/{E(s["qid"])}">Wikidata {E(s["qid"])}</a></li>'
+             f'<li>Position: {s["lat"]:.4f}, {s["lng"]:.4f}, {pos}</li>'
              f'<li>Record: <a href="/data/sites.json">data/sites.json</a>, "{E(title)}"</li></ul>')
     b.append('<h2>Change log</h2>' + change_list(entries))
     scope = ' (both mounds, West Mound model for the end)' if both_mounds else ''
