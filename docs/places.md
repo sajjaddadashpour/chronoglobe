@@ -216,6 +216,9 @@ the rest of the menu steps aside so the change can be seen.
 - **Explore stories** on the start card and in the menu lists the `roads`. A guided stop within 18 m of a road's `mark` offers its question too.
   A road that was entered from the guide keeps a button back to the very stop the visitor left.
 - Times joined by `onward` are the parts of one guide: the start card names them, and the count says "9 of 9, part 1 of 3".
+- **Start from the beginning** is always there: on the start card, and at the top right for the rest of the visit. It opens the first part of the guide
+  (Chang'an: 582, though the place opens at 809) with its flight from above, and speaks unless the visitor turned the sound off. A date whose guide stands alone starts
+  its own guide anew. When the place opens in the middle of its guide, the start card also offers **Start here** for that date.
 - **Hide the text** leaves the picture alone, with one button (or Escape) to bring everything back.
 - The last stop (`cg_walk_<slug>`) and the wish to read rather than listen (`cg_read`) are kept on the visitor's device and nowhere else. The start card then
   offers to go on from there, and the menu can forget it.
@@ -236,7 +239,8 @@ phases and sources from it, so a correction shows in both.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
-- A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the phase with the most stops,
+- A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the place's main phase: `complete`,
+  or without one the first with `onward`, or else the one with the most stops,
   unless the year is exactly the phase's own `year` (picked on the time line). "Guided path" leads there from a phase without stops.
 - At every phase the guided path starts at its first stop, also when the visitor changed the time in the middle of the place. Once begun, it picks up at the nearest stop; after its last stop it starts anew.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
@@ -461,8 +465,8 @@ All of these are optional. A place that does not ask for them looks as before (c
 
 - `hours` in `site.json`: another hour of the day for one phase, `{ "<phase>": { "light": {...}, "view": {...} } }`. Only what differs is written; `bake.py`
   and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
-- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The
-  phase that has `onward` is where the place opens, so one story can run through two times.
+- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`, so one
+  story can run through two times. The place still opens at `complete`, wherever in the story that lies; only a place without a `complete` phase opens at its first phase that has `onward`.
 - `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
 - `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
 - `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.
