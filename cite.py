@@ -273,6 +273,8 @@ def place_page(slug):
         b.append('</ul><p class="fine">Rulers, capitals and their sources for each year are on the globe card.</p>')
     b.append('<h2>Change log</h2>' + change_list(entries))
     if years:
+        import reports      # it reads this module
+        b.append(reports.form('place', slug, [(y, '') for y in years]))
         b.append(keep_block(title, url, f'on the map in {len(years)} years, {fmt_year(years[0])} to {fmt_year(years[-1])}'))
     b.append(cite_block(title, url, updated))
     meta = [('citation_title', title), ('citation_author', f'{AUTHOR[0]}, {AUTHOR[1]}'), ('citation_publisher', PUBLISHER), ('citation_public_url', url)]
