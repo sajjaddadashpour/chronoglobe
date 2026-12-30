@@ -1,5 +1,6 @@
 """One Hill is not on the site yet, so tests/test_places.py does not see it. This holds it to the same rules. Run:
 python3 -m unittest -v tests/test_one_hill.py"""
+import json
 import os
 import sys
 import unittest
@@ -65,11 +66,26 @@ class OneHill(unittest.TestCase):
         self.assertIn('dead', names)
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'babylon' for w in c['who']}, {'writer', 'lady', 'steward', 'watchman', 'kushite', 'vinedresser', 'boy', 'widow'})
 
+    def test_the_return_keeps_its_arguments_open(self):
+        """Whose wall it is can be switched, both voices about the foreign wives are read at one stop, and no one named in the books is drawn."""
+        p = rules.load(SLUG)
+        e = {x['id']: x for x in p['elements']}
+        self.assertEqual({r['id'] for r in e['mended-wall']['readings']}, {'ridge', 'open'})
+        gate = p['path']['return'][1]['text']
+        self.assertIn('send them away', gate)
+        self.assertIn('house of prayer for all people', gate)
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'return' for w in c['who']}, {'stranger', 'child', 'envoy', 'priest', 'fishwife', 'debtor', 'daughter', 'lender'})
+
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen'):
+        for i in ('temple', 'city', 'fallen', 'return'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
-        self.assertEqual(p['phases'][-2]['to'] + 1, p['phases'][-1]['from'])
+        for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
+            self.assertEqual(a['to'] + 1, b['from'])
+
+    def test_poles_and_beams_stand_right_side_out(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'site.json'), encoding='utf-8') as fh:
+            self.assertTrue(json.load(fh)['solid'])
 
 
 if __name__ == '__main__':

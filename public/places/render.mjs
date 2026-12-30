@@ -1012,6 +1012,13 @@ export class View {
     u.uBox0.value.set(o[0], o[2], -o[1]); u.uBox1.value.set((n[0] - 1) * st, (n[2] - 1) * st, -(n[1] - 1) * st); this.stale = true; this.nearAt = null; this.reset();
   }
   reset() { this.still = 0; }
+  // A time the visitor has left: its shapes, its stored light and its pictures go out of memory. What it shares with the time now shown is sent again by itself.
+  free(group) {
+    if (group === this.group) return; const { light, fine, nature, falls, parts } = group.userData, folk = new Set(parts.map(m => m.userData.folk).filter(Boolean)), used = new Set();
+    for (const m of parts) { m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); } for (const t of [light.a, light.b, fine, ...[...folk].flatMap(f => [f.colour, f.form])]) t?.dispose();
+    for (const own of [nature, falls]) if (own) { for (const o of [own.live, own.rest]) o?.traverse(m => { if (m.isMesh) { m.geometry.dispose(); m.material.dispose(); } }); for (const k of ['tMask', 'tRise', 'tTop']) own.uniforms[k]?.value?.dispose(); }
+    this.scene.traverse(m => { if (m.material) used.add(m.material); }); for (const [k, m] of this.mats) if (!used.has(m)) { m.dispose(); this.mats.delete(k); }
+  }
   // Seen from high above, the shadow picture covers the whole place, r metres each way round a spot; null: round the visitor again.
   wideShade(at, r) { if (!at && !this.whole) return; if (at) { this.whole ||= this.sunbox; this.sunbox = { at: [at[0], at[1]], r, level: at[2] }; } else { this.sunbox = this.whole; this.whole = null; } this.stale = true; this.melt = 1; this.reset(); }
   // A company of figures that belongs to one building (`crews` in place.json), with a model and pictures of its own, fetched when the visitor comes near.
@@ -1073,7 +1080,7 @@ export class View {
         if (a.swap) { if (keep ? (far ? k < edge * .85 - roam - .2 : k > edge * 1.15 + roam + .2) : far === k < edge) continue; a.mid.array.set(S.subarray(i * 4, i * 4 + 3), n * 4); a.mid.array[n * 4 + 3] = S[i * 4 + 3] * .6; a.swap.array[n] = far ? -edge : edge; }
         A.set(u.M.subarray(i * 16, i * 16 + 16), n * 16); if (u.spots) a.spot.array.set(u.spots.subarray(i * 2, i * 2 + 2), n * 2); n++;
       }
-      for (const q of [a.spot, a.mid, a.swap]) if (q) q.needsUpdate = true; m.count = n; m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, n * 16); m.instanceMatrix.needsUpdate = true;
+      for (const q of [a.spot, a.mid, a.swap]) if (q) { q.clearUpdateRanges(); q.addUpdateRange(0, n * q.itemSize); q.needsUpdate = true; } m.count = n; /* only what is drawn is sent */ m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, n * 16); m.instanceMatrix.needsUpdate = true;
     }
   }
   shadeInto(target, cam, u) { const parts = this.group.userData.parts, hid = []; for (const m of parts) if (m.visible && (m.userData.material === 'ash' || m.userData.solid === false || (this.nature && ['sea', 'water', 'pool'].includes(m.userData.material)))) { m.visible = false; hid.push(m); } this.dome.visible = false; const rest = this.nature?.rest; if (rest) rest.visible = false; for (const m of this.grass || []) m.visible = false; this.scene.overrideMaterial = this.depth; this.gl.setRenderTarget(target); this.gl.clear(); this.gl.render(this.scene, cam); this.gl.setRenderTarget(null); this.scene.overrideMaterial = null; this.dome.visible = true; if (rest) rest.visible = true; for (const m of this.grass || []) m.visible = true; hid.forEach(m => { m.visible = true; }); u.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); }
@@ -1126,6 +1133,6 @@ export class View {
   adjust(dt) { const k = Math.log(this.goal / this.expo); if (Math.abs(k) < .004) return false; this.expo *= Math.exp(k * (1 - Math.exp(-dt * 1.5))); return true; }
   size(w, h, ratio) {
     this.w = Math.max(2, Math.round(w * ratio)); this.h = Math.max(2, Math.round(h * ratio)); this.gl.setPixelRatio(1); this.gl.setSize(this.w, this.h, false); this.camera.aspect = w / h; this.wide = w < h ? 76 : 64; this.lens(this.zoom || 1); for (const t of [...(this.trail || []), this.main, this.post, this.sum, ...(this.blur || []), ...(this.spare || [])]) t?.dispose();
-    const T = (a, b, more = {}) => new THREE.WebGLRenderTarget(a, b, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...more }); this.main = T(this.w, this.h, { depthBuffer: true, samples: this.tier > 0 ? 4 : 0 }); this.main.depthTexture = new THREE.DepthTexture(this.w, this.h, THREE.UnsignedIntType); this.post = T(this.w, this.h); this.sum = T(this.w, this.h, { type: THREE.HalfFloatType }); this.stage?.dispose(); this.stage = T(this.w, this.h, { depthBuffer: true, samples: this.tier > 1 ? 4 : this.tier > 0 ? 2 : 0 }); this.empty = false; this.blaze?.dispose(); this.blaze = T(Math.max(2, this.w >> 1), Math.max(2, this.h >> 1)); this.blur = []; this.spare = []; for (let k = 1; k < 7; k++) { this.blur.push(T(Math.max(2, this.w >> k), Math.max(2, this.h >> k))); this.spare.push(T(Math.max(2, this.w >> k), Math.max(2, this.h >> k))); } this.trail = null; this.still = 0;
+    const T = (a, b, more = {}) => new THREE.WebGLRenderTarget(a, b, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...more }); this.main = T(this.w, this.h, { depthBuffer: true, samples: this.tier > 0 ? this.touch ? 2 : 4 : 0 }); this.main.depthTexture = new THREE.DepthTexture(this.w, this.h, THREE.UnsignedIntType); this.post = T(this.w, this.h); this.sum = T(this.w, this.h, { type: THREE.HalfFloatType }); this.stage?.dispose(); this.stage = T(this.w, this.h, { depthBuffer: true, samples: this.tier > 1 ? 4 : this.tier > 0 ? 2 : 0 }); this.empty = false; this.blaze?.dispose(); this.blaze = T(Math.max(2, this.w >> 1), Math.max(2, this.h >> 1)); this.blur = []; this.spare = []; for (let k = 1; k < 7; k++) { this.blur.push(T(Math.max(2, this.w >> k), Math.max(2, this.h >> k))); this.spare.push(T(Math.max(2, this.w >> k), Math.max(2, this.h >> k))); } this.trail = null; this.still = 0;
   }
 }

@@ -67,7 +67,8 @@ export class Sound {
     const [a, z] = this.jets; to(a.g, loud(one.d) * one.h); to(a.f, 1800 + 8000 / (1 + one.d / 5)); to(a.p, side(one.b) * Math.min(1, one.d / 1.5)); to(z.g, .8 * all); to(z.f, 1500 + 4500 / (1 + one.d / 6)); to(z.p, way * .7); to(this.fall.gain, this.telling ? .62 : 1);
   }
   // the spoken guide: one clip at a time, close to the ear, over everything else
-  clip(file) { let a = this.clips.get(file); if (!a) this.clips.set(file, a = fetch(file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => this.c.decodeAudioData(b)).catch(() => null)); return a; }
+  // a minute of speech takes some ten megabytes once it is unpacked, so only the last two clips are kept: a phone short of memory closes the page
+  clip(file) { let a = this.clips.get(file); if (a) { this.clips.delete(file); this.clips.set(file, a); } else this.clips.set(file, a = fetch(file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => this.c.decodeAudioData(b)).catch(() => null)); for (const k of this.clips.keys()) { if (this.clips.size <= 2) break; this.clips.delete(k); } return a; }
   async tell(file, from = 0) { this.hush(); const g = this.guide = { file, from, ended: false }, b = await this.clip(file); if (this.guide !== g) return; if (!b) { g.failed = g.ended = true; return; } const s = g.now = this.c.createBufferSource(); s.buffer = b; s.connect(this.voice); s.onended = () => { g.ended = true; }; s.start(0, from); g.t0 = this.c.currentTime - from; }
   hush() { const g = this.guide; this.guide = null; if (!g?.now) return g?.from || 0; const at = this.c.currentTime - g.t0; g.now.onended = null; g.now.stop(); return at; } // returns where it stopped, to go on from there
   get told() { const g = this.guide; return !g ? 0 : g.now ? this.c.currentTime - g.t0 : g.from; }

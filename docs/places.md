@@ -589,6 +589,18 @@ shell of rock, such as the cave, is hidden under single beds.
   houses of the western hill one by one, how the Temple and the palace looked, and how much of them stood after the fire.
 - How big the city was and how many died is argued or not known; the guide says so. The siege and the dead are told and never shown. Jeremiah is honoured by three faiths and is not shown.
 - After the fire a house has no tall openings in its low walls: `house()` leaves a real gap for the door. Holes higher than a broken wall leave thin posts in the air.
-- `bar()` in lib.mjs draws its faces to the inside. Nobody sees it on thin ropes; a thick beam looks like a gutter. Use the instanced `BEAM` shapes of `city.mjs`.
+- `bar()` in lib.mjs draws its faces to the inside. This place sets `"solid": true` in its site.json: `solid.mjs` turns every stick after the build and closes its ends.
 - Far houses are five shapes drawn many times; only those within 18 m of the guided way are built one by one. This place is close to the phone limit, so its small surface pictures are saved at a lower quality (`phones.py`).
 - Pictures of a stop need time for the figures: they come only once `fine-<phase>.webp` matches the model.
+
+## One Hill, the seventh age: the return and the second Temple, told as 407 BCE
+
+- `return.mjs` holds it. The second Temple is drawn by the first Temple's own builders through a stage that leaves out bronze, gold and carving and lays a row of timber after every three rows of stone (Ezra 6). Its size and look are ours;
+  the books give almost nothing. The year is chosen for the letter from Elephantine, dated 25 November 407 BCE, now in Berlin.
+- Found in the ground: people living in the ruined great house on the Givati dig, their fish bones, the jug with the face of Bes, the seal with false letters; the tower on the ridge and the two dogs under it. Ours: the roofs, the yard, the
+  porch where the letter is read, every person.
+- Argued: when this Temple was finished, how small the town was, and whether the wall on the ridge is Nehemiah's. The wall can be switched off (`ridge`, `open`).
+- Both voices about the foreign wives stand at one stop. The high priest, Ezra and Nehemiah are spoken of and not shown. Nobody is made the villain: the debts and the letting go of the debts are told together.
+- `python3 tools/places/backs.py <place> [phase]` lists what a visitor would see from behind and surfaces that lie in the same spot. Causes found here: a wall with a free end needs `ends` (masonry.mjs), and two walls of dressed stone must not
+  both reach the corner (`ashlar` now stops 2 cm short).
+- If a figure's size is changed, delete its files in the figures' cache folder first: stored cloth of another size stops the program.

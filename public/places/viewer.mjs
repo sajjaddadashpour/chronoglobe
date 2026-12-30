@@ -51,6 +51,7 @@ async function enter(id, keep) {
   const lie = (x, y) => { const z = Math.max(walk.ground(x, y), ...walk.nav.courts.filter(c => inPoly(c.poly, x, y)).map(c => c.z)); return walk.floor(x, y, z) ?? z; }; marks.glow = view.light.view?.nature ? .35 : 1; marks.set((place.marks || []).filter(m => m.phases.includes(id)), lie); $('lines').hidden = $('key').hidden = !marks.mesh;
   $('load').hidden = true; $('phase').textContent = `${phase.name}, ${phase.date}`; document.querySelectorAll('#years button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)); $('tour').hidden = !stopsOf(told()); $('paint').hidden = !!phase.bare; list(); finds();
   $('card').hidden = true; if (!$('evid').hidden) showEvidence(); say(`${phase.name}, ${phase.date}. ${phase.text}`); dirty = true; window.__place = { phase: id };
+  { const g = models[id]; delete models[id]; models[id] = g; for (const k of Object.keys(models).slice(0, touch ? -1 : -2)) { view.free(models[k]); delete models[k]; } } // the times last seen: one on a phone, two on a computer. A phone that runs out of memory closes the page
 }
 function setYear(y) { Q.set('year', y); history.replaceState(null, '', `${location.pathname}?${Q}`); }
 // the pitch that looks at height z. On a phone the caption covers the lower part of the picture, so the view tips down to keep its subject above the caption
@@ -273,7 +274,7 @@ function frame(t) {
   // A flight has its speed tried behind the start card, and then keeps its sharpness all the way down.
   if (busy && gap < 250 && (trial || !fly) && ++calm > (trial ? 24 : 90)) { slow = slow * .95 + gap * .05; if (slow > 42 && ratio > .56 * top()) { ratio *= .84; slow = 24; calm = 0; size(); if (trial) fly.tries = 60; } } draw(busy, dt); hear(); guideOn(gap / 1000);
 }
-const top = () => Math.min(devicePixelRatio || 1, 2);
+const top = () => Math.min(devicePixelRatio || 1, 2, touch ? Math.max(1, Math.sqrt(1.2e6 / (innerWidth * innerHeight))) : 2); // a phone holds the picture some fifteen times over while it is made
 const shelf = () => document.documentElement.style.setProperty('--years', $('years').offsetHeight + 'px'); new ResizeObserver(shelf).observe($('years')); // how high the row of dates stands, so that no card covers it
 function size() { shelf(); wide = innerWidth; tall = innerHeight; view.size(wide, tall, ratio); dirty = true; }
 // A phone reports a new size each time its address bar slides: wait until it has settled, and do nothing if nothing changed.
