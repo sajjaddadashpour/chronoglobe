@@ -10,6 +10,7 @@ import { materials as goods, market } from './market.mjs';
 import { across } from './afar.mjs';
 import { first } from './first.mjs';
 import { life, materials as living, smoke } from './life.mjs';
+import { materials as yards, quarter } from './quarter.mjs';
 import { interior, materials as inside } from './interior.mjs';
 import { materials as green, trees } from './trees.mjs';
 import { inscription, landing, lodge, rising, scaffold, yard } from './works.mjs';
@@ -17,7 +18,7 @@ import { inscription, landing, lodge, rising, scaffold, yard } from './works.mjs
 outward();
 const oak = { surface: 'cedar', rough: .84 }, stone = { surface: 'limestone', rough: .93, bump: 1.0 };
 export const materials = {
-  ...townstuff, ...goods, ...green, ...inside, ...living,
+  ...townstuff, ...goods, ...green, ...inside, ...living, ...yards,
   ground: { colour: 'd6d3cc', surface: 'earth', rough: .97 }, hills: { colour: '7f9358', surface: 'steppe', tile: 40, rough: 1 }, water: { colour: '4a6a62', surface: 'polished', rough: .06 },
   stone: { colour: 'eceae6', ...stone, ashlar: .34 }, smooth: { colour: 'efece6', ...stone }, web: { colour: 'efede8', ...stone, ashlar: .24 }, floor: { colour: 'd8ccb4', surface: 'ashlar', rough: .62, bump: .6 }, painted: { colour: 'ffffff', surface: 'plaster', rough: .74, bump: .35 },
   glass: { colour: 'ffffff', surface: 'polished', rough: .18, stained: .8, slim: true }, dark: { colour: '1c1a18', surface: 'plaster', rough: 1 }, lead: { colour: '8b9094', surface: 'polished', rough: .55, metal: .35 }, gold: { colour: 'd8a840', surface: 'polished', rough: .28, metal: 1 }, bronze: { colour: '6f5a34', surface: 'polished', rough: .45, metal: .8 },
@@ -39,7 +40,7 @@ export function build(S) {
   if (p === 'complete') { rising(S); scaffold(S); lodge(S); yard(S, land); landing(S, land); market(S, land); } else if (p === 'after') inscription(S, 'rose-south');
   interior(S);
   if (old) first(S, land);
-  const T = town(S, land); across(S, land); trees(S, land, T); life(S, land); smoke(S, T.houses, land);
+  const T = town(S, land); if (p === 'complete') quarter(S, land); across(S, land); trees(S, land, T); life(S, land); smoke(S, T.houses, land);
   soil(S, land, { bare: [[YARD, .95], [PARVIS, .97], ...T.houses.filter(h => h.B.some(([x, y]) => x > -160 && x < 110 && y > -100 && y < 80)).map(h => [h.B, 1])] });
 }
 export const fine = () => () => 0;

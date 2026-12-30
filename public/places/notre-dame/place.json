@@ -1235,7 +1235,8 @@
    "label": "debated",
    "what": "Halls for the sick between the square and the river. Sisters and brothers worked here.",
    "assumed": [
-    "The number of the halls, their windows and roofs."
+    "The number of the halls, their windows and roofs.",
+    "The table with bread, the pot and the washing."
    ],
    "sources": [
     {
@@ -2748,9 +2749,9 @@
      31.6
     ],
     "look": [
-     -26,
-     37,
-     4
+     -27.6,
+     37.2,
+     1.9
     ],
     "via": [],
     "elements": [
@@ -2810,11 +2811,11 @@
    {
     "title": "A window lies on the floor",
     "at": [
-     -27.2,
-     -36.9
+     -28.6,
+     -37.2
     ],
     "look": [
-     -27.2,
+     -26.9,
      -41.6,
      0.2
     ],
@@ -2901,6 +2902,10 @@
     ],
     "via": [
      [
+      -22.8,
+      -30
+     ],
+     [
       -21.8,
       -50.4
      ],
@@ -2944,13 +2949,13 @@
    {
     "title": "The year without a summer",
     "at": [
-     -66,
-     -46
+     -67.5,
+     -46.5
     ],
     "look": [
-     -104,
-     -46,
-     6
+     -79,
+     -49,
+     2.6
     ],
     "via": [],
     "elements": [
@@ -2970,11 +2975,20 @@
       "lens": 1.0
      },
      {
+      "on": "In a hungry year",
+      "look": [
+       -77,
+       -50.4,
+       1.2
+      ],
+      "lens": 1.5
+     },
+     {
       "on": "These long halls",
       "look": [
-       -104,
-       -46,
-       6
+       -79,
+       -47,
+       5
       ],
       "lens": 1.0
      }

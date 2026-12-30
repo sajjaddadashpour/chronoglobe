@@ -1,7 +1,7 @@
 {
  "_doc": "The hours, the traced light and the look of this place. bake.py copies view into light.json.",
  "solid": true,
- "both": [],
+ "both": ["gardens|herb", "gardens|rush"],
  "light": {
   "why": "Our choice: a little before five on a clear afternoon at the end of June. The sun stands in the west-south-west and reaches the west front and the south side.",
   "box": [
@@ -396,6 +396,7 @@
    ],
    "turf": 0.5
   },
+  "within": [-66.9, 58, -26, 24.6],
   "stain": [
    [
     1,
