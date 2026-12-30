@@ -718,6 +718,23 @@
    "pr": null
   },
   {
+   "id": "2026-12-29-shushtar",
+   "date": "2026-12-29",
+   "kind": "addition",
+   "summary": "Shushtar, in the south-west of Iran, is on the map with a 3D walk through its water system: the great dam-bridge of the 260s, the divided river, and the mills of 1882. It begins in 260, about when Shapur I captured the Roman emperor Valerian and settled people from the Roman empire in this region. That is a year for the water works, not for the first people in the city: some scholars think that the oldest canals are older.",
+   "places": [],
+   "years": [],
+   "sites": [
+    "Shushtar"
+   ],
+   "sources": [
+    "UNESCO World Heritage nomination 1315, Shushtar Historical Hydraulic System, opened 2026-12-28: https://whc.unesco.org/uploads/nominations/1315.pdf",
+    "Shapur I, inscription at the Kaaba of Zoroaster (SKZ)",
+    "Jane Dieulafoy, La Perse, la Chaldee et la Susiane, 1887, opened 2026-12-28: https://www.gutenberg.org/ebooks/62108"
+   ],
+    "pr": null
+   },
+   {
    "id": "2026-12-29-cities-south-america-1600",
    "date": "2026-12-29",
    "kind": "correction",
@@ -831,6 +848,17 @@
    "years": [-10000, -8000, -5000, -4000, -3000, -2000, -1500, -1000, -700, -500],
    "sites": [],
    "sources": ["Metropolitan Museum of Art, China, 8000–2000 B.C., opened 2026-12-30: https://82nd-and-fifth.metmuseum.org/toah/ht/02/eac.html", "Metropolitan Museum of Art, Central and North Asia, 8000–2000 B.C., opened 2026-12-30: https://www.metmuseum.org/toah/ht/02/nc.html", "Metropolitan Museum of Art, Mesopotamia, 8000–2000 B.C., opened 2026-12-30: https://www.metmuseum.org/toah/ht/02/wam.html", "Metropolitan Museum of Art, The Eastern Mediterranean and Syria, 8000–2000 B.C., opened 2026-12-30: https://www.metmuseum.org/toah/ht/02/wae.html", "Metropolitan Museum of Art, Iran, 8000–2000 B.C., opened 2026-12-30: https://www.metmuseum.org/toah/ht/02/wai.html", "Metropolitan Museum of Art, Egypt, 8000–2000 B.C., opened 2026-12-30: https://www.metmuseum.org/toah/ht/02/afe.html", "Metropolitan Museum of Art, Sudan, 8000–2000 B.C., opened 2026-12-30: https://www.metmuseum.org/toah/ht/02/afs.html", "Metropolitan Museum of Art, South Asia, 8000–2000 B.C., opened 2026-12-30: https://www.metmuseum.org/toah/ht/02/ssa.html", "Metropolitan Museum of Art, Southern Europe, 8000–2000 B.C., opened 2026-12-30: https://www.metmuseum.org/toah/ht/02/eus.html", "Metropolitan Museum of Art, South America, 8000–2000 B.C., opened 2026-12-30: https://www.metmuseum.org/toah/ht/02/sa.html", "Encyclopedia.com, Transition to Agriculture in Northern Europe, opened 2026-12-30: https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/transition-agriculture-northern-europe", "Current Anthropology, Holocene Population History in the Pacific Region, opened 2026-12-30: https://www.journals.uchicago.edu/doi/10.1086/658181", "Antiquity (University of the Philippines copy), Archaeology and the Austronesian expansion, opened 2026-12-30: https://pages.upd.edu.ph/sites/default/files/pawlik/files/spriggs_2011_archaeology_and_the_austronesian_expansion_antiquity.pdf", "University of Tokyo, Unearthing Japan's lesser-known past, opened 2026-12-30: https://www.u-tokyo.ac.jp/focus/en/features/z0508_00146.html", "Encyclopaedia Iranica, Fārs ix. Prehistoric Sequence, opened 2026-12-30: https://www.iranicaonline.org/articles/fars-ix/", "Encyclopaedia Iranica, Čoḡā Mīš, opened 2026-12-30: https://www.iranicaonline.org/articles/coga-mis-protohistoric-site/", "Urkesh.org, Urkesh and the Hurrians, opened 2026-12-30: https://urkesh.org/pages/013k.htm", "University of Neuchâtel, The Holocene Prehistory of Upper Nubia, opened 2026-12-30: https://libra.unine.ch/server/api/core/bitstreams/3f127cc8-f848-43ba-a884-0d4885dbddcf/content"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-30-changan-position",
+   "date": "2026-12-30",
+   "kind": "correction",
+   "summary": "The page of Chang'an said that its point on the map comes from Wikidata. It does not: the point was set by hand on the crossroads of the West Market, right to about a hundred metres. Wikidata's point lies about 8 km to the northwest, toward the older city of the Han. The point itself, the dates and the address of the page stay as they were.",
+   "places": [],
+   "years": [],
+   "sites": ["Chang'an"],
+   "sources": ["Wikidata, Chang'an, opened 2026-12-30: https://www.wikidata.org/wiki/Q6501000"],
    "pr": null
   },
   {

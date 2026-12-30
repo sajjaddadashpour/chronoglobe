@@ -28,7 +28,7 @@ export function overlaps(S, movers, still, allowed = () => false) {
 }
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const [, , slug, phase, most = 40, only] = process.argv; if (!/^[a-z0-9-]+$/.test(slug || '') || !phase) { console.error('usage: node tools/places/overlaps.mjs <slug> <phase> [how many to list] [only this line of apart]'); process.exit(2); }
-  const place = JSON.parse(readFileSync(new URL(`../../public/places/${slug}/place.json`, import.meta.url))), { build, materials, apart, allowed } = await import(`./${slug}/model.mjs`), S = new Scene(place, phase, materials); build(S, place); let all = 0;
+  const place = JSON.parse(readFileSync(new URL(`../../public/places/${slug}/place.json`, import.meta.url))), { build, materials, added, apart, allowed } = await import(`./${slug}/model.mjs`), S = new Scene(place, phase, { ...materials, ...added?.[phase] }); build(S, place); let all = 0;
   for (const [movers, still] of only ? [apart[only]] : apart) { const L = overlaps(S, movers, still, allowed); all += L.length; const kinds = new Map(); for (const h of L) { const k = `${h.a}  into  ${h.b}`; if (!kinds.has(k)) kinds.set(k, []); kinds.get(k).push(h.at); } console.log(`${movers.join(', ')} into ${still.join(', ')}: ${L.length} spots`); for (const [k, at] of [...kinds].sort((a, b) => b[1].length - a[1].length).slice(0, +most)) console.log('  ', String(at.length).padStart(4), k, '  e.g.', at.slice(0, 3).map(p => p.join(',')).join('  ')); }
   process.exit(all ? 1 : 0);
 }
