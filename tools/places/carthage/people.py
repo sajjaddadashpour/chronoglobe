@@ -54,6 +54,8 @@ def head(b, B, P, who):
     cheek = -.036 - .030 * step(-.058, .010, x) + .0016 * soft
     lips = np.exp(-(((z + .0635) / .0100) ** 4 + (y / .0250) ** 4)) * step(-.005, .005, x)
     grown = step(.006, -.008, z - cheek) * step(-.150, -.122, z + .10 * np.maximum(0, -x)) * step(-.084, -.066, x) * (1 - lips) * (1 - ear)
+    if who.get('goatee'):  # only on the chin and the lip, the cheeks bare
+        grown = grown * step(.032, .020, y) * step(-.030, -.005, x)
     N = A.normals(rest, t)
     lip = np.exp(-(((z + .0515 + .12 * np.maximum(0, y - .012)) / .0050) ** 4 + (np.maximum(0, y - .020) / .010) ** 4)) * step(.004, .014, x) * (1 - .8 * lips) * step(-.80, -.50, N[:, 2])
     low = grown * step(-.074, -.112, z) * step(-.050, .004, x)

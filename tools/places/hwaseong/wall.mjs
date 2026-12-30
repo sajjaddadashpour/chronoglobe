@@ -46,12 +46,14 @@ export class Rampart {
   spot(s, o = 0, z = 0) { const [a, b, t] = this.k(s); return [mix(a.x, b.x, t) + mix(a.o[0], b.o[0], t) * o, mix(a.y, b.y, t) + mix(a.o[1], b.o[1], t) * o, z]; }
   s(x, y) { return near(this.line, x, y).s; }
   rot(s) { const [a, b] = this.k(s); return Math.atan2(b.y - a.y, b.x - a.x); }
+  // Where the line turns sharply between s0 and s1: no stone may lie across such a corner.
+  corners(s0, s1) { const L = this.line, out = [s0]; let s = 0; for (let i = 1; i + 1 < L.length; i++) { const [a, b, c] = [L[i - 1], L[i], L[i + 1]], d = Math.atan2(c[1] - b[1], c[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0]); s += Math.hypot(b[0] - a[0], b[1] - a[1]); if (Math.abs(Math.atan2(Math.sin(d), Math.cos(d))) > .3 && s > s0 + .3 && s < s1 - .3) out.push(s); } return [...out, s1]; }
   // The outer face from s0 to s1. fine: single stones; otherwise a plain band with a picture of stones. up: 0 to 1, how much of it is built.
   face(S, el, s0, s1, fine, up = () => 1) {
     const foot = s => this.ground(s) - .5, top = s => mix(foot(s) + .3, this.z(s), up(s)), P = (s, z) => this.spot(s, .08 * (this.z(s) - z) + .05 * Math.sin(clamp((this.z(s) - z) / 5) * 3.14), z);
-    if (fine) { const put = layer(S, el); for (let s = s0; s < s1 - .5; s += 24) laid(put, P, s, Math.min(s1, s + 24), foot, top, { seed: Math.round(s * 7) + 3, size: .78, rise: .50, crook: .09 }); }
-    const g = S.mesh(el, fine ? 'joints' : 'wallstone'), back = fine ? .06 : 0, n = Math.max(1, Math.round((s1 - s0) / (fine ? 2 : 4)));
-    for (let i = 0; i < n; i++) { const a = mix(s0, s1, i / n), b = mix(s0, s1, (i + 1) / n), Q = (s, z) => { const p = P(s, z), o = this.spot(s, 0), e = this.spot(s, 1); return [p[0] - (e[0] - o[0]) * back, p[1] - (e[1] - o[1]) * back, z]; }; for (const [t0, t1] of [[0, .5], [.5, 1]]) g.quad(Q(a, mix(foot(a), top(a), t0)), Q(b, mix(foot(b), top(b), t0)), Q(b, mix(foot(b), top(b), t1)), Q(a, mix(foot(a), top(a), t1))); }
+    if (fine) { const put = layer(S, el); const C = this.corners(s0, s1); for (let c = 0; c + 1 < C.length; c++) for (let s = C[c]; s < C[c + 1] - .02; s += 24) laid(put, P, s, Math.min(C[c + 1], s + 24), foot, top, { seed: Math.round(s * 7) + 3, size: .78, rise: .50, crook: .09 }); }
+    const g = S.mesh(el, fine ? 'joints' : 'wallstone'), back = fine ? .06 : 0, C = fine ? this.corners(s0, s1) : [s0, s1], D = C.slice(1).flatMap((e, c) => { const n = Math.max(1, Math.round((e - C[c]) / (fine ? 1.2 : 4))); return Array.from({ length: n }, (_, i) => [mix(C[c], e, i / n), mix(C[c], e, (i + 1) / n)]); });
+    for (const [a, b] of D) { const Q = (s, z) => { const p = P(s, z), o = this.spot(s, 0), e = this.spot(s, 1); return [p[0] - (e[0] - o[0]) * back, p[1] - (e[1] - o[1]) * back, z]; }; for (const [t0, t1] of [[0, .5], [.5, 1]]) g.quad(Q(a, mix(foot(a), top(a), t0)), Q(b, mix(foot(b), top(b), t0)), Q(b, mix(foot(b), top(b), t1)), Q(a, mix(foot(a), top(a), t1))); }
   }
   // The walk on top, trodden earth, and the grass bank down to the ground inside. open: the bank is left out (beside a gate).
   bank(S, el, s0, s1, { wide = 3.4, up = () => 1, run = 1.45, coarse = false } = {}) {

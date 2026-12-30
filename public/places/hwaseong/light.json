@@ -30,6 +30,17 @@
  ],
  "view": {
   "surfaces": true,
+  "gaits": {
+   "ox": "ox",
+   "ox-free": "ox",
+   "cart": "still",
+   "duck": "still",
+   "drake": "still",
+   "official": "robe",
+   "scholar": "robe",
+   "elder": "robe",
+   "seller": "robe"
+  },
   "steady": true,
   "mood": [
    0.55,
@@ -238,6 +249,17 @@
     ],
     "view": {
      "surfaces": true,
+     "gaits": {
+      "ox": "ox",
+      "ox-free": "ox",
+      "cart": "still",
+      "duck": "still",
+      "drake": "still",
+      "official": "robe",
+      "scholar": "robe",
+      "elder": "robe",
+      "seller": "robe"
+     },
      "steady": true,
      "mood": [
       0.55,
@@ -459,6 +481,17 @@
     ],
     "view": {
      "surfaces": true,
+     "gaits": {
+      "ox": "ox",
+      "ox-free": "ox",
+      "cart": "still",
+      "duck": "still",
+      "drake": "still",
+      "official": "robe",
+      "scholar": "robe",
+      "elder": "robe",
+      "seller": "robe"
+     },
      "steady": true,
      "mood": [
       0.55,
@@ -630,9 +663,9 @@
   }
  },
  "made_from": {
-  "building": "ca50f8dbcbdf5710d512090326cef2b93993d872594d791ce96a39b24e723fdd",
-  "complete": "6ade4d6f58444357e923206deab0614b747307a77b4dc25ed861bb699a548adb",
-  "after": "9d46efb42c8e20e0463605bfc6f7fbb0ab1053980d7de17f340d6921ab27d422"
+  "building": "c068dbfa365958304775342f93060b1b3a5f60f2455704edbbb22b2e517addc3",
+  "complete": "dcc1bd34ba2f9d006ea747df372dde15484611a4e1352c624d81a3a586a464e5",
+  "after": "034f9361651d254363fb1cbc5a2acd3df25c74a15afeadf4a36235ce57d28ff7"
  },
  "fine": {}
 }

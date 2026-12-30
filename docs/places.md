@@ -126,6 +126,13 @@ from CC0 scans, and its `hand.mjs` bends walls and roughens paint edges: both ca
 inwards; `outward()` in Teotihuacan's `model.mjs` turns them round. Changing `bar()` itself would put the stored light of other
 places out of date.
 
+A face is drawn from its front only. Turned the wrong way, a pole is an open gutter and a roof loses its edge, so that its tiles hang in the
+air. `python3 tools/places/backs.py <place> [phase]` (numpy, embreex) looks round from the guide's stops and from open ground near them and
+lists every shape that a visitor would see from behind. It also lists surfaces that lie in the same spot, where the picture
+flickers in broken triangles. Two switches in `site.json` repair most of it when the place is built (`solid.mjs`):
+`"solid": true` turns poles, trunks and rods right side out and closes their ends, and `"both": ["element|material", ...]` gives thin things
+that hang in the open a second face. Both change the model, so bake its light again afterwards.
+
 ### Living nature
 
 Grass, herbs, mud, peat, shingle, sea, brooks, pools and solid wood, for any place. `public/places/nature.mjs` draws them and
@@ -400,6 +407,10 @@ All of it is optional: a place that does not ask for it looks as before.
   any other. The viewer hides them below 3 m. Examples: `amarna/afar.mjs` (the Nile, more houses), `teotihuacan/afar.mjs` (the great street, the Pyramid of the Moon).
 - `deep` on a layer in a place's `surfaces.json`, in metres: the joints of that wall lie so far behind its stones. The height of the stones is the blue channel of the layer's form picture. Only faces that look along
   one of the axes of the shape get it, it fades beyond 11 to 22 metres, and phones take fewer steps.
+- `night: true` under `view` in `site.json`: the light in the sky is the full moon, with stars. `sun` is then where the moon stands; give it, `zenith` and `horizon` small numbers.
+- `beacons` under `light` in `site.json`, `[[x, y, z, strength, reach], ...]`: lamplight for `bake.py` and `fine.py` where many small lamps hang close together. Nothing is drawn there. Other hours inherit
+  them: give those an empty list. A material with a `glow` below nought shines evenly, for lanterns of paper and small flames (-40 to -200); above nought it glows in flecks like embers. Example: the lanterns of `changan`.
+- `r` of a flight above 400 m lays shadows over a whole city (`changan`: 1,150 m). They are coarse, so the viewer moves them a little towards the sun to keep level ground clean.
 - `tilt` on a copy (`S.put`): leans it before it is turned, for things that lie on a roof. `bake.py` follows it.
 - `node tools/places/overlaps.mjs <slug> <phase>` lists where one material runs into another. `apart` in `model.mjs` says which may not meet, `allowed` takes out what is meant (a peg in its wall).
 - `build.mjs` stops with an error when a shape holds a corner that is not a number: such a shape is silently not drawn.
@@ -509,6 +520,36 @@ slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on
 - `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
   lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
 - On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
+
+## Chang'an: sources and what still needs checking
+
+The festival of lanterns outside the Anfu Gate in 713, the West Market in the peony spring of 809, the city laid out on fields in 582, and the city taken apart in 904.
+It opens with a flight over the whole city at every date. It is told through the people of the city and what they wrote: Zhang Zhuo on the lantern wheel, Su Weidao's lantern poem, Bai Juyi on
+peonies, charcoal and sesame cakes, and the tale of Dou Yi, the boy who swept up elm seeds.
+
+- Everything is modelled by us from published measures. No museum piece is copied closely and no museum scan, photograph or traced plan is in it. We read China's
+  rules on relics in December 2026 and found nothing that holds back a free site with its own models. This is our reading, not legal advice; read it again before the site earns money.
+- Main sources: reports on the digs in the West Market (1959 to 2022), the Chang'an zhi, Zhang Zhuo's Chaoye qianzai (the lantern
+  wheel), poems by Su Weidao and Bai Juyi, the tale of Dou Yi, and the Zizhi tongjian (book 264). `place.json` lists what each one supports.
+- Measured: the size of the market and the width of its streets, the ditches with planks and posts, the wheel ruts, the stone slab bridge, the width and depth of the shops,
+  the sunken bone workshops, the grid of the wards.
+- Guessed: everything above the ground. The market tower, the office, the gate and the houses follow what is known of Tang timber building; goods, signs, stalls, faces, dress colours, every lantern
+  and which trade had which plot are ours. The books give the lantern wheel's height, silk, gold and fifty thousand lamps, but not its form: ours is rings on a mast with about six thousand. Each guess is listed under `assumed`.
+- Debated, and said so: whether Su Weidao's poem describes Chang'an or Luoyang. The verse on the wall of the wine house is our staging.
+- The point on the map is the West Market (34.2475, 108.91), set by hand. The point that Wikipedia gives lies 8 km to the north-west, in the older city of the Han.
+- The land is real relief (Copernicus): the plain rises 162 m to the tableland in the south-east, and the Qinling Mountains stand 2,200 m over the city.
+- `tools/places/changan`: `timber.mjs` is a kit for Tang timber buildings (columns, brackets, curved tiled roofs) that takes sizes, so other places can use it; `afar.mjs` makes the whole city seen
+  from the air, in three degrees of detail; `stalls.mjs` has carts with twenty-spoked wheels, market stalls, umbrellas, peonies, lanterns and flags; `lanterns.mjs` builds the festival;
+  `glyphs.py` turns the few signs into outlines, so that no font is sent; `surfaces.py`, `sculptures.py`, `people.py`, `terrain.py`, `voices.py`, `beats.py` and `music.py` write what `build.mjs` does not.
+- New in the shared tools: nights (`night`, `beacons`, an even `glow`, see above) and shadows over a whole city during a flight.
+- 23 marks open a card: 19 pieces from The Met and the Cleveland Museum of Art (free pictures, loaded from the museums, each with a link to its page), and four poems in Chinese with our own
+  English. The guide turns to them while it speaks. The figured silk, the ladies' flowers and combs, the lute and the tea tools are our own drawings of the same kinds of things, not copies of these pieces.
+- The tea stall follows Feng Yan (shops in the capital that boil tea and sell it for a coin) and the list of tools in Lu Yu's Classic of Tea; where such a shop stood is not known. The text on 713
+  names no instrument: the players on the stand are ours. `phones.py` has a line for this place (`TIGHT`), because its phone pictures must be smaller.
+- Things that people who know Tang China will look at first, so keep them right: robes and jackets close to the wearer's right; name boards read from right to left; a flag reads
+  the same from both sides; round end tiles, hollow tiles between them and, on great halls, square flying rafters over round ones; a working man covers his bound-up hair with a cloth.
+- To check: He Suili's full dig papers could not be opened, so measures come from later reports. The poem is heard in Middle Chinese, said by a computer voice
+  with a rough pronunciation that no specialist has checked. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
 
 ## New in the shared viewer with Khortytsia
 
@@ -624,6 +665,10 @@ and feet leave them; people move and work; and it still runs on a phone. Any pla
 - **Earth that nobody walks under.** A field of `nav.fields` with `s: 1` is solid: a visitor who stands lower than its surface is stopped (`mound` and `blocked` in `walk.mjs`). Use it for every bank and heap that is drawn over the land. Without it the guide walks in under the grass, as it did here before the sixth stop. To check a place, walk each guided way and compare the feet with the drawn ground above them.
 - **`slim.mjs`** takes triangles out of a packed crowd (`people.glb`) and keeps pictures, normals and outline. Twelve people lost 30% of their triangles and 0.45 MB, and moved by less than 3 mm.
 - **`phone` in `site.json`** (`{ "slope-x": 58 … }`): how hard `phones.py` packs the surfaces of a place that is heavy.
+- **Stand inside every arch.** `backs.py` looks from open ground near the stops, so it does not enter a passage. All arch passages here were drawn from the wrong side and it said nothing. Photograph each vault from inside, and each wall that has a plain block behind its stones: the block hides stones that face the wrong way.
+- **`view.gaits` in `site.json`** says how a shape of this place walks when another place uses the same name for a different animal or dress (`"ox": "ox"`).
+- **`above` on a stop**: the way there is flown. The words wait until the visitor has landed, and "Skip the walk" ends the flight.
+- No stone may lie across a sharp corner of a wall: `corners()` in `hwaseong/wall.mjs` ends the courses there.
 - Worth copying into another place: single bricks, arch rings, vaults and doors with plates of iron (`hwaseong/brickwork.mjs`); houses put together bay by bay, so that no two are alike (`homes.mjs`); flooded rice fields, kitchen gardens, lotus, reeds and wild flowers (`meadow.mjs`). A patch of rice is stored once and set thousands of times, so all of `meadow.mjs` costs about 0.3 MB.
 - Models travel compressed, so count them as `tests/test_places.py` does. A list that looks long may cost nothing.
 

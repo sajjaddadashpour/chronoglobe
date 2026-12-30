@@ -3,8 +3,9 @@
 //   node tools/places/pack.mjs --open in.glb out.glb   the plain model again, for bake.py
 // The shapes stay whole: nothing is left out or simplified. Positions are rounded to a millimetre, corners are put in an order
 // that repeats itself, and meshoptimizer (MIT, tools/vendor and public/vendor/three/libs) stores what is left. Browsers open it
-// through GLTFLoader (EXT_meshopt_compression). Every attribute, name and extra is kept.
+// through GLTFLoader (EXT_meshopt_compression). A list that comes twice (where the walls and where the roofs of the same houses stand) is kept once. Every attribute, name and extra is kept.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { MeshoptEncoder as E } from '../vendor/meshopt_encoder.mjs';
 import { MeshoptDecoder as D } from '../../public/vendor/three/libs/meshopt_decoder.mjs';
@@ -18,9 +19,9 @@ const FINE = { POSITION: 10, TEXCOORD_0: 14, TEXCOORD_1: 15, TRANSLATION: 10, RO
 
 export const packed = b => !!parse(b)[0].extensionsUsed?.includes(EXT);
 export function pack(bytes) {
-  const [j, B] = parse(bytes); if (j.extensionsUsed?.includes(EXT)) return bytes; const views = [], chunks = [], done = new Map(); let off = 0, plain = 0;
+  const [j, B] = parse(bytes); if (j.extensionsUsed?.includes(EXT)) return bytes; const views = [], chunks = [], done = new Map(), twins = new Map(); let off = 0, plain = 0;
   const read = i => { const a = j.accessors[i], v = j.bufferViews[a.bufferView], T = KIND[a.componentType], w = WIDE[a.type], s = v.byteStride || T.BYTES_PER_ELEMENT * w, o = (v.byteOffset || 0) + (a.byteOffset || 0), out = new T(a.count * w), raw = new Uint8Array(out.buffer), n = T.BYTES_PER_ELEMENT * w; for (let k = 0; k < a.count; k++) raw.set(B.subarray(o + k * s, o + k * s + n), k * n); return out; };
-  const keep = (data, stride, count, mode, filter) => { const pad = (4 - data.length % 4) % 4; chunks.push(Buffer.from(data), Buffer.alloc(pad)); const size = stride * count; views.push({ buffer: 1, byteOffset: plain, byteLength: size, ...(mode === 'ATTRIBUTES' && filter !== null ? { byteStride: stride } : {}), extensions: { [EXT]: { buffer: 0, byteOffset: off, byteLength: data.length, byteStride: stride, count, mode, ...(filter ? { filter } : {}) } } }); off += data.length + pad; plain += size + (4 - size % 4) % 4; return views.length - 1; };
+  const keep = (data, stride, count, mode, filter) => { const id = createHash('sha1').update(data).update([stride, count, mode, filter].join()).digest('hex'); if (twins.has(id)) return twins.get(id); twins.set(id, views.length); const pad = (4 - data.length % 4) % 4; chunks.push(Buffer.from(data), Buffer.alloc(pad)); const size = stride * count; views.push({ buffer: 1, byteOffset: plain, byteLength: size, ...(mode === 'ATTRIBUTES' && filter !== null ? { byteStride: stride } : {}), extensions: { [EXT]: { buffer: 0, byteOffset: off, byteLength: data.length, byteStride: stride, count, mode, ...(filter ? { filter } : {}) } } }); off += data.length + pad; plain += size + (4 - size % 4) % 4; return views.length - 1; };
   // one list of values, in a new order if the corners were renumbered
   const store = (i, name, map, count) => {
     const a = j.accessors[i], src = read(i), w = WIDE[a.type], T = KIND[a.componentType], n = count ?? a.count, wide = T === Float32Array ? w : Math.ceil(w * T.BYTES_PER_ELEMENT / 4) * 4 / T.BYTES_PER_ELEMENT, d = new T(n * wide); for (let k = 0; k < a.count; k++) { const r = map ? map[k] : k; if (r < n) for (let q = 0; q < w; q++) d[r * wide + q] = src[k * w + q]; }
@@ -32,7 +33,7 @@ export function pack(bytes) {
     if (done.has(p.indices)) continue; done.set(p.indices, 1); const I = Uint32Array.from(read(p.indices)), names = Object.entries(p.attributes), total = j.accessors[p.attributes.POSITION].count, [map, count] = E.reorderMesh(I, true, true); for (const [name, i] of names) store(i, name, map, count);
     const a = j.accessors[p.indices], size = count > 65535 ? 4 : 2, raw = size === 4 ? I : Uint16Array.from(I); a.componentType = size === 4 ? 5125 : 5123; delete a.byteOffset; a.bufferView = keep(E.encodeIndexBuffer(new Uint8Array(raw.buffer), I.length, size), size, I.length, 'TRIANGLES', null); if (total < count) throw new Error('corners appeared from nowhere');
   }
-  for (const n of j.nodes) { const g = n.extensions?.EXT_mesh_gpu_instancing?.attributes; if (g) for (const [name, i] of Object.entries(g)) { if (done.has('i' + i)) continue; done.set('i' + i, 1); store(i, name); const v = views[views.length - 1]; if (v.byteStride) delete v.byteStride; } }
+  for (const n of j.nodes) { const g = n.extensions?.EXT_mesh_gpu_instancing?.attributes; if (g) for (const [name, i] of Object.entries(g)) { if (done.has('i' + i)) continue; done.set('i' + i, 1); store(i, name); const v = views[j.accessors[i].bufferView]; if (v.byteStride) delete v.byteStride; } }
   j.bufferViews = views; j.buffers = [{ byteLength: off }, { byteLength: plain, extensions: { [EXT]: { fallback: true } } }]; for (const k of ['extensionsUsed', 'extensionsRequired']) j[k] = [...new Set([...(j[k] || []), EXT])]; return write(j, chunks);
 }
 export function open(bytes) {

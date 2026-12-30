@@ -56,6 +56,7 @@
  },
  "view": {
   "surfaces": true,
+  "gaits": { "ox": "ox", "ox-free": "ox", "cart": "still", "duck": "still", "drake": "still", "official": "robe", "scholar": "robe", "elder": "robe", "seller": "robe" },
   "steady": true,
   "mood": [
    0.55,
