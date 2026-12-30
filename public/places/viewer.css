@@ -51,3 +51,7 @@ label.pick{display:block;margin:4px 0;padding-left:24px;text-indent:-24px}label.
 @media(max-height:500px){#stop.spoken{max-height:calc(100dvh - 172px);padding:6px 14px 8px}#stop.spoken h2{display:none}#stop.spoken p{margin-bottom:4px}#stop.spoken #line{min-height:2.9em}.shown{min-height:40px;margin-bottom:6px}.shown img{height:54px;width:30%}.shown>span{padding:4px 8px}#stop.spoken .row{position:sticky;bottom:-8px;background:var(--paper)}#stop.spoken .plain{padding-top:4px}}
 /* a phone held sideways: the first card keeps its buttons in sight */
 @media (max-height:480px){#intro.low{max-height:calc(100dvh - var(--years,68px) - 26px);padding:10px 16px 12px}#intro.low #thumbs,#intro.low #says{display:none}}
+/* the picture alone */
+.quiet .sheet,.quiet #tools,.quiet #finds,.quiet #heard{display:none!important}#unveil{position:fixed;left:16px;bottom:max(16px,env(safe-area-inset-bottom));opacity:.86}
+.voice{flex-wrap:wrap;column-gap:18px;row-gap:0}.plain.home{color:var(--accent);font-weight:bold}.ask.tale:not(.btn){background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:6px 10px;margin:0 0 10px;line-height:1.25}#stop .row .soft{line-height:1.2;text-align:right}
+#goon{margin-top:12px;width:100%}#intro.choosing>:not(#tales):not(h2){display:none!important}#tales h3{font-size:16px;font-weight:400;margin:4px 0 8px}#intro.low #goon,#intro.low #tales,#intro.low #parts{flex:none}

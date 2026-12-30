@@ -18,6 +18,7 @@ import cite  # noqa: E402
 import guide  # noqa: E402
 import labels  # noqa: E402
 import places3d  # noqa: E402
+import speech  # noqa: E402
 
 PLACES = os.path.join(ROOT, 'public', 'places')
 ALLOWED = {'survives': {'confirmed', 'debated', 'unchecked'}, 'excavated': {'confirmed', 'debated', 'unchecked'},
@@ -268,6 +269,12 @@ class Models(unittest.TestCase):
                 site = json.load(fh)
             self.assertEqual(load(s, 'light.json')['view'].get('aloft'), site.get('view', {}).get('aloft'), s)
 
+    def test_every_phrase_for_the_voice_marks_one_word(self):
+        letters = set('AIOWYbdfhijklmnpstuvwzæðŋɑɔəɛɜɡɪɹʃʊʌʒʤʧθᵊᵻTˈˌ')
+        for phrase, word, sounds in speech.phrases():
+            self.assertTrue(word and word[1] in phrase, phrase)
+            self.assertLessEqual(set(sounds), letters, phrase)
+
     @unittest.skipUnless(shutil.which('node'), 'needs Node')
     def test_teotihuacan_settlers_stand_where_the_model_puts_them(self):
         code = ("import{Scene}from'./tools/places/lib.mjs';import{build,materials,added}from'./tools/places/teotihuacan/model.mjs';import{readFileSync as r}from'node:fs';"
@@ -319,6 +326,13 @@ class Pages(unittest.TestCase):
         self.assertEqual(places3d.route('/place/persepolis/3d/')[0], 200)
         for p in ('/place/persepolis/', '/place/nowhere/3d/', '/place/../3d/'):
             self.assertIsNone(places3d.route(p), p)
+
+    def test_the_page_has_every_part_the_viewer_asks_for(self):
+        with open(os.path.join(PLACES, 'viewer.mjs'), encoding='utf-8') as fh:
+            js = fh.read()
+        html, made = places3d.page('persepolis'), {'line', 'piece', 'ring'}  # these the viewer makes itself
+        for name in set(re.findall(r"\$\('([a-z]+)'\)", js)) - made:
+            self.assertIn(f'id="{name}"', html)
 
     def test_the_main_page_lists_the_published_places(self):
         code, kind, body = places3d.route('/places/list.json')

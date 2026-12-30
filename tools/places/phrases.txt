@@ -1,0 +1,9 @@
+# Places where the reader (speech.py) still picks the wrong sound of a word: the phrase with the word between stars | its sounds. Any place may add to it.
+people down there *live* here | lˈɪv
+ones we *read* here | ɹˈid
+You *read* them from right | ɹˈid
+scholars *read* on it | ɹˈid
+scholars *read* the words on | ɹˈid
+which we *read* through a modern | ɹˈid
+from *house* to | hˈWs
+to *house* up to | hˈWs
