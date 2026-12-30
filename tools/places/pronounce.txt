@@ -11,6 +11,7 @@ antipas ˈ æ n t ə p ˌ æ s
 antiquities æ n t ˈ ɪ k w ə T i z
 apadana ˌ æ p ə d ˈ ɑ n ə
 appian ˈ æ p i ə n
+apu ˈ ɑ p u
 arabians ə ɹ ˈ A b j ə n z
 arachosians ˌ æ ɹ ə k ˈ O ʒ ə n z
 archaeologists ˌ ɑ ɹ k i ˈ ɑ l ə ʤ ᵻ s t s
@@ -98,6 +99,7 @@ diego d i ˈ A ɡ O
 diodorus d ˌ I ə d ˈ ɔ ɹ ə s
 dirce d ˈ ɜ ɹ s i
 directed d ə ɹ ˈ ɛ k t ə d
+directions d ə ɹ ˈ ɛ k ʃ ə n z
 diviners d ə v ˈ I n ə ɹ z
 dna d ˌ i ˌ ɛ n ˈ A
 dogs d ˈ ɔ ɡ z
@@ -146,7 +148,9 @@ hiram h ˈ I ɹ ə m
 histories h ˈ ɪ s t ə ɹ i z
 homelands h ˈ O m l ˌ æ n d z
 hour's ˈ W ə ɹ z
+huarcaya w ɑ ɹ k ˈ I ə
 huayna w ˈ I n ə
+huaytapallana w ˌ I t ə p ɑ j ˈ ɑ n ə
 hurst's h ˈ ɜ ɹ s t s
 ingstad ˈ ɪ ŋ s t ɑ d
 innu ˈ ɪ n u
@@ -187,6 +191,8 @@ matezzish m ˌ ɑ t ɛ z ˈ i ʃ
 mau m ˈ W
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 mended m ˈ ɛ n d ᵻ d
+menegat m ˈ ɛ n ə ɡ ˌ ɑ t
+menegat's m ˈ ɛ n ə ɡ ˌ ɑ t s
 meritaten m ˌ ɛ ɹ ɪ t ˈ ɑ t ə n
 mi'kmaw m ˈ ɪ ɡ m W
 mi'sel m ˈ i s ə l
@@ -237,6 +243,7 @@ phoenicians f ə n ˈ ɪ ʃ ə n z
 picchu p ˈ i k ʧ u
 pig's p ˈ ɪ ɡ z
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
+pillco p ˈ i l k O
 polybius p ə l ˈ ɪ b i ə s
 popocatepetl p ˌ O p ə k ə t ˈ ɛ p ɛ t ə l
 preseli p ɹ ə s ˈ ɛ l i
@@ -261,13 +268,17 @@ repairs ɹ ᵻ p ˈ ɛ ɹ z
 repeats ɹ ᵻ p ˈ i t s
 replaced ɹ ə p l ˈ A s t
 reporters ɹ ᵻ p ˈ ɔ ɹ ɾ ə ɹ z
+reports ɹ ə p ˈ ɔ ɹ t s
 researchers ɹ ˈ i s ˌ ɜ ɹ ʧ ə ɹ z
 reshef ɹ ˈ ɛ ʃ ɛ f
 restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 ringbauer ɹ ˈ ɪ ŋ b W ə ɹ
 rivera ɹ ɪ v ˈ ɛ ɹ ə
+rualdo ɹ u ˈ ɑ l d O
 ruins ɹ ˈ u ˌ ɪ n z
+ruthmery ɹ ˈ u t m ə ɹ i
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
+salapunku s ˌ ɑ l ə p ˈ u ŋ k u
 sarsens s ˈ ɑ ɹ s ᵊ n z
 satraps s ˈ A t ɹ ˌ æ p s
 schmidt ʃ m ˈ ɪ t
@@ -311,10 +322,13 @@ translated t ɹ ˈ æ n z l ˌ A T ᵻ d
 travellers t ɹ ˈ æ v ᵊ l ə ɹ z
 trilithon t ɹ ˈ I l ᵻ θ ˌ ɑ n
 tripods t ɹ ˈ I p ˌ ɑ d z
+tunki t ˈ u ŋ k i
 ubaydu u b ˈ I d u
+ukuku u k ˈ u k u
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unloaded ʌ n l ˈ O d ᵻ d
 uprights ˈ ʌ p ɹ ˌ I t s
+urubamba ˌ u ɹ u b ˈ ɑ m b ə
 uvadaicaya ˌ u v ə d ˌ I ʧ ə j ˈ ɑ
 uzza ˈ u z ə
 vahyazdata v ˌ ɑ h j ə z d ˈ ɑ t ə
@@ -327,7 +341,9 @@ visitors v ˈ ɪ z ə ɾ ə ɹ z
 viziers v ə z ˈ ɪ ɹ z
 volumes v ˈ ɑ l j u m z
 waited w ˈ A ɾ ᵻ d
+wakanki w ɑ k ˈ ɑ ŋ k i
 wallace w ˈ ɔ l ə s
+wanders w ˈ ɑ n d ə ɹ z
 wanted w ˈ ɑ n t ᵻ d
 warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
 washed w ˈ ɑ ʃ t

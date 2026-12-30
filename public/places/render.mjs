@@ -891,9 +891,9 @@ export class View {
   widen(s) { this.span = s; if (this.wide) this.lens(this.zoom || 1); }
   lens(k) { this.zoom = k; this.camera.fov = Math.atan(Math.tan(this.wide * Math.PI / 360) * (this.span || 1) / k) * 360 / Math.PI; this.camera.updateProjectionMatrix(); this.still = 0; this.cut = null; }
   // Those who walk, over the finished view. Returns whether any is in view.
-  folk(c, time) {
-    const g = this.gl, o = this.group.userData, people = o.parts.find(m => m.userData.material === 'person'); const runs = this.falls?.step(c, time, this.sum.texture); if (!o.troupes.length && !this.nature && !runs) return this.clear(); if (o.troupes.length) o.walkers ||= new Walkers(this, this.group); const n = o.walkers && people && !people.material.uniforms.uEvidence.value.w ? o.walkers.step(time, c) : 0; if (!n && !this.nature && !runs) return this.clear();
-    this.behind.tDepth.value = this.main.depthTexture; this.behind.uPx.value.set(1 / this.w, 1 / this.h); this.behind.uNF.value.set(c.near, c.far); this.wipe(this.stage); if (n) g.render(o.walkers.scene, c); if (this.nature) { this.nature.step(c, time, this.sum.texture); g.render(this.nature.live, c); } if (runs) g.render(this.falls.live, c); this.empty = false; return true;
+  folk(c, time, seen = this.sum.texture) { // seen: the finished picture under the water; in flight and just after it is not `sum`
+    const g = this.gl, o = this.group.userData, people = o.parts.find(m => m.userData.material === 'person'); const runs = this.falls?.step(c, time, seen); if (!o.troupes.length && !this.nature && !runs) return this.clear(); if (o.troupes.length) o.walkers ||= new Walkers(this, this.group); const n = o.walkers && people && !people.material.uniforms.uEvidence.value.w ? o.walkers.step(time, c) : 0; if (!n && !this.nature && !runs) return this.clear();
+    this.behind.tDepth.value = this.main.depthTexture; this.behind.uPx.value.set(1 / this.w, 1 / this.h); this.behind.uNF.value.set(c.near, c.far); this.wipe(this.stage); if (n) g.render(o.walkers.scene, c); if (this.nature) { this.nature.step(c, time, seen); g.render(this.nature.live, c); } if (runs) g.render(this.falls.live, c); this.empty = false; return true;
   }
   // Empty a layer by drawing over all of it. Safer than the clear command alone, which never reaches a multisampled layer.
   wipe(target) { const g = this.gl; this.sponge ||= new THREE.ShaderMaterial({ glslVersion: G, vertexShader: 'void main(){ gl_Position=vec4(position.xy,1.,1.); }', fragmentShader: 'precision mediump float; out vec4 c; void main(){ c=vec4(0.); }', blending: THREE.NoBlending, depthFunc: THREE.AlwaysDepth }); this.quad.material = this.sponge; g.setRenderTarget(target); g.setClearColor(0, 0); g.clear(); g.setClearColor(0, 1); g.render(this.flat, FULL); }
@@ -964,7 +964,7 @@ export class View {
     } else { this.copy.blending = i ? THREE.CustomBlending : THREE.NoBlending; run(this.copy, { tIn: img, uAlpha: 1 / (i + 1) }, this.sum); img = this.sum.texture; this.still++; }
     if (i === 0) this.meter(x, y, z, yaw); this.adjust(dt);
     if (i === 0 || i === 7 || i === N - 1) { let from = img; for (const b of this.blur) { run(this.down, { tIn: from, uPx: [.5 / b.width, .5 / b.height] }, b); from = b.texture; } for (let k = this.blur.length - 2; k >= 0; k--) { const b = this.blur[k]; run(this.up, { tIn: b.texture, tLow: this.blur[k + 1].texture === this.spare?.[k + 1]?.texture ? null : (k === this.blur.length - 2 ? this.blur[k + 1] : this.spare[k + 1]).texture, uPx: [1 / this.blur[k + 1].width, 1 / this.blur[k + 1].height] }, this.spare[k]); } }
-    c.clearViewOffset(); { const a = this.folk(c, time), b = this.fire(c, time); this.burning = a || b; } this.burnt = time;
+    c.clearViewOffset(); { const a = this.folk(c, time, img), b = this.fire(c, time); this.burning = a || b; } this.burnt = time;
     run(this.finish, { tFolk: this.empty ? this.none() : this.stage.texture, tIn: img, tBloom: this.spare[0].texture, tDepth: this.main.depthTexture, tFlag: this.main.texture, uPx: [1 / w, 1 / h], uExp: this.expo, uInk: ink, uSeed: turn % 7, uNF: nf }, null); this.soar(c); this.over?.(g, c, this.main.depthTexture, this.stage.texture, w, h); return true;
   }
   hold(w, h) { return new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); }

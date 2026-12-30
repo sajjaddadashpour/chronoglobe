@@ -31,9 +31,9 @@ in vec4 one, two, span; uniform vec2 uPx; flat out vec4 vS; out float vA; out ve
 void main(){ vS=span; vec4 a=projectionMatrix*viewMatrix*vec4(one.xyz,1.), b=projectionMatrix*viewMatrix*vec4(two.xyz,1.); if(a.w<.1||b.w<.1){ gl_Position=vec4(2.,2.,2.,1.); return; }
   vec2 d=normalize((b.xy/b.w-a.xy/a.w)/uPx+1e-6), n=vec2(-d.y,d.x); vec4 q=mix(a,b,position.x); q.xy+=n*position.y*uPx*4.5*q.w; gl_Position=q; vE=position.y; vA=mix(one.w,two.w,position.x); vP=mix(one.xyz,two.xyz,position.x); }`;
 const LIGHT = `
-precision highp float; in float vA, vE; in vec3 vP; out vec4 oC; uniform float uSea; uniform sampler2D tDepth, tCover; uniform vec2 uPx; uniform mat4 uBack; uniform vec3 uEye; uniform float uShow; flat in vec4 vS;
-void main(){ vec2 u=gl_FragCoord.xy*uPx; float z=texture(tDepth,u).r; if(z<1.){ vec4 q=uBack*vec4(u*2.-1.,z*2.-1.,1.); if(length(q.xyz/q.w-uEye)<length(vP-uEye)-.6) discard; }
-  float e=abs(vE)*4.5, core=1.-smoothstep(.45,1.35,e), halo=exp(-e*.75)*.34, far=length(vP-uEye); oC=vec4(mix(vec3(1.,.70,.26),vec3(1.,.95,.80),core),max(core*.85,halo)*vA*uShow*smoothstep(vS.x,vS.y,far)*(1.-smoothstep(vS.z,vS.w,far))*(1.-(vP.y>uSea?0.:clamp(texture(tCover,u).a,0.,1.)))); }`;
+precision highp float; in float vA, vE; in vec3 vP; out vec4 oC; uniform float uSea; uniform sampler2D tDepth, tCover; uniform vec2 uPx; uniform mat4 uBack; uniform vec3 uEye; uniform float uShow, uOver; flat in vec4 vS;
+void main(){ vec2 u=gl_FragCoord.xy*uPx; float z=texture(tDepth,u).r, seen=1.; if(z<1.){ vec4 q=uBack*vec4(u*2.-1.,z*2.-1.,1.); float back=length(vP-uEye)-length(q.xyz/q.w-uEye); if(back>.6){ seen=uOver*smoothstep(40.,14.,back); if(seen<=0.) discard; } } // uOver: a forest in front only dims the lines, a hill hides them
+  float e=abs(vE)*4.5, core=1.-smoothstep(.45,1.35,e), halo=exp(-e*.75)*.34, far=length(vP-uEye); oC=vec4(mix(vec3(1.,.70,.26),vec3(1.,.95,.80),core),max(core*.85,halo)*vA*seen*uShow*smoothstep(vS.x,vS.y,far)*(1.-smoothstep(vS.z,vS.w,far))*(1.-(vP.y>uSea?0.:clamp(texture(tCover,u).a,0.,1.)))); }`;
 
 export class Marks {
   // glow: how strongly the ground beside the line is tinted, and how bold the line itself is
@@ -60,7 +60,7 @@ export class Marks {
       for (const [x, y] of r.posts || []) add([x, y, r.from], [x, y, r.to], .55, 1); for (const z of r.rings || []) outline.forEach((a, i) => { const b = outline[(i + 1) % outline.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 20)), at = k => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, z]; for (let k = 0; k < n; k++) add(at(k), at(k + 1)); });
     }
     if (!A.length) return; const g = new THREE.InstancedBufferGeometry(); g.setIndex([0, 1, 2, 2, 1, 3]); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, -1, 0, 1, -1, 0, 0, 1, 0, 1, 1, 0]), 3)); g.setAttribute('one', new THREE.InstancedBufferAttribute(new Float32Array(A), 4)); g.setAttribute('two', new THREE.InstancedBufferAttribute(new Float32Array(B), 4)); g.setAttribute('span', new THREE.InstancedBufferAttribute(new Float32Array(C), 4)); g.instanceCount = A.length / 4;
-    this.air = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: RISE, fragmentShader: LIGHT, uniforms: { tDepth: { value: null }, tCover: { value: null }, uPx: { value: new THREE.Vector2() }, uBack: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, uShow: { value: 1 }, uSea: { value: 1e9 } }, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); this.air.frustumCulled = false; this.scene.add(this.air);
+    this.air = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: RISE, fragmentShader: LIGHT, uniforms: { tDepth: { value: null }, tCover: { value: null }, uPx: { value: new THREE.Vector2() }, uBack: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, uShow: { value: 1 }, uSea: { value: 1e9 }, uOver: { value: Math.max(0, ...list.map(m => m.rise.over || 0)) } }, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); this.air.frustumCulled = false; this.scene.add(this.air);
   }
   // After the finished picture is on the screen. depth: the depth it was drawn with; cover: walkers drawn on top of it; w by h.
   draw(gl, camera, depth, cover, w, h, aloft) {

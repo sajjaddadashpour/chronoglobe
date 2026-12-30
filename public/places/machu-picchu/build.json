@@ -1,19 +1,20 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/machu-picchu/place.json": "59586c830a48abe9ebee8fdc594550ee6c59472810f73e30de3b44bb719395e2",
+  "public/places/machu-picchu/place.json": "6331b63b5e9a306d7a1823c44369b358310ae98790f8c53979ebab899053ee36",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/machu-picchu/model.mjs": "ba307ecf20d664bdd121f76c22c29cd883a5521f355a7bae68559fb0c90b6e38",
+  "tools/places/machu-picchu/model.mjs": "d0f98b3de523086c89dc31cf4f07f98ea3d0f0ccea3c1577a61665f25e90c5cd",
   "tools/places/machu-picchu/terrain.json": "679ee18a44b67ef92c7e9922722bf2b8338714fb26f6819caac7d0ffd454b138",
   "public/places/machu-picchu/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/machu-picchu/before.mjs": "9a5470a5c8f6c22ed4fb432e065fb6d230035454c0891bab109062646dac0f98",
   "tools/places/machu-picchu/houses.mjs": "4bbe6c85c9b7a300a4aa813922c0e7c0cd96eef5c423f715853dea8554cf711f",
   "tools/places/machu-picchu/land.mjs": "6eb8dc089882a360ce9447d1e47262390601bd03088b55c90ee6635ec0ae1077",
   "tools/places/machu-picchu/life.mjs": "d9172e2e060b92219b1821718e617b5c581fea426f241bc77b8b78286ec884b9",
   "tools/places/machu-picchu/masonry.mjs": "ae02452a865783235ba1977fce77890702c57162a7811649e9b33cdfb208ecf0",
   "tools/places/machu-picchu/plan.json": "359f503bc4b4ec1a51b6cf8fee317c3b79c8e72aca8949bb9de182994e4883d7",
-  "tools/places/machu-picchu/plants.mjs": "dfdefa3b79feaa38384bad52ff385695e99d627dbe7867242678e497976d4368",
+  "tools/places/machu-picchu/plants.mjs": "0c819dd5b6b4d92529ed88fe085a3204c4fa33d6dfbbce08cb22b0e8ee9fdff8",
   "tools/places/machu-picchu/relief.json": "ad67880feee688af85513550385fca4b3392831e34ef08c4e6e1bd8cac7856a7",
   "tools/places/machu-picchu/rocks.mjs": "c36e963151ed79c02e0ee3ab6e86c6a50fc57c21eb870e15db0db55d7dfbcabc",
   "tools/places/machu-picchu/rooms.mjs": "905669eaa3eacf84e091d622aa980e1c51bb798105ee3339954524813ca7bbec",
@@ -24,15 +25,19 @@
    "elements": [
     "forest",
     "mountains",
+    "orchids",
     "quarry",
-    "shrubs"
+    "shrubs",
+    "spring",
+    "traces"
    ],
-   "triangles": 4965504,
-   "bytes": 2044196,
-   "shape": "adfc7865f2d34136004ebba129c277ff52b0ed40b0341cd47bf36e39be6dc260",
+   "triangles": 16124923,
+   "bytes": 2829900,
+   "shape": "df7818c9530c051068ce51196afaf7b0c829397e2be6fe11852b63b7b8c421e3",
    "files": {
-    "model-before.glb": "83674f2de58320cf396625921f684f662bd87539dfef6b818c697e9e2fed5fd2",
-    "walk-before.json": "4ceb78f3751d47305df48a0298342f075fb7dc63c8a44947464fbdf072667927"
+    "model-before.glb": "895b60d6c353a02d8249f88a9d4f4282fd37dddf1a5d32aa93b98f9ce926524e",
+    "walk-before.json": "07d48f798dda1ab06ad940e8c9cc74feed610cd2108d2ab272a1ded6840630e1",
+    "nature-before.bin.gz": "b01717a2f5267f9e69cdd8cb4a03bdabcb7e23cc342eb5a5f2838ceb6aad3827"
    }
   },
   "complete": {

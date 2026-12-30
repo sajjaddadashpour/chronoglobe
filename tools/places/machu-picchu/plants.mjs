@@ -19,15 +19,8 @@ const quinoa = seed => () => { const g = new Geo(), q = random(seed); for (let i
 const houses = plan.houses.map(h => [h.x, h.y, Math.hypot(h.long, h.wide) / 2 + 1]);
 export const clearOfHouses = (x, y, m = 0) => houses.every(([a, b, r]) => Math.hypot(a - x, b - y) > r + m);
 const tree = (S, x, y, z, k, s, rot) => { const o = { x, y, z, rot, s }; S.put('forest', k === 1 ? 'leafdark' : 'leafgreen', 'crown' + k, crown(520, HEADS[k], .62, 40 + k), o, crown(46, HEADS[k], 1.75, 50 + k, 0), 46); S.put('forest', 'bark', 'stem' + k, stem(3.6, .16), o, () => new Geo(), 60); };
-// Before the city: forest over the whole ridge, with a glade where the visitor stands and a gap to look through.
-function woods(S, rnd, slope) {
-  const [gx, gy] = [131, -176], open = (x, y) => { const dx = x - gx, dy = y - gy, d = Math.hypot(dx, dy); return d < 9 || (d < 95 && (dx * -.36 + dy * .93) / d > .9); };
-  let n = 0; for (let t = 0; t < 30000 && n < 3900; t++) { const near = t % 3 > 0, a = rnd() * 6.283, r = 60 + 470 * rnd() ** .8, x = near ? -55 + 282 * rnd() : 60 + Math.cos(a) * r, y = near ? -198 + 430 * rnd() : 20 + Math.sin(a) * r, core = inCore(x, y, 2), z = country(x, y); if (z < -190 || open(x, y) || (!near && core) || Math.hypot(x - 28, y + 47) < 24) continue; const s = slope(country, x, y, 6); if (s > 1.75 || noise(x / 45, y / 45, 3) < -.5) continue; n++; tree(S, x, y, z - .5 - s * (core ? .5 : 1.5), Math.floor(rnd() * 3), .8 + .75 * rnd(), rnd() * 6.283); }
-  const P = planting(S, rnd, ground); for (let m = 0; m < 260; m++) { const x = -55 + 282 * rnd(), y = -198 + 430 * rnd(); if (Math.hypot(x - gx, y - gy) > 4) P.wild('shrubs', 'shrub', x, y, .5 + .8 * rnd(), false); }
-}
 export function grow(S) {
   const ruin = S.phase === 'after', rnd = random(1450), slope = (f, x, y, e = 3) => Math.hypot(f(x + e, y) - f(x - e, y), f(x, y + e) - f(x, y - e)) / (2 * e);
-  if (S.phase === 'before') { woods(S, rnd, slope); return; }
   // the forest: thick on every slope that nobody farms; not on the ridge, the terraces and the sheer rock
   let n = 0; for (let t = 0; t < 30000 && n < 3400; t++) { const a = rnd() * 6.283, r = 60 + 470 * rnd() ** .8, x = 60 + Math.cos(a) * r, y = 20 + Math.sin(a) * r, core = inCore(x, y, 2), z = country(x, y); if (z < -190) continue; const s = slope(country, x, y, core ? 2.5 : 8); if (core && (s < .42 || toCut(x, y, 4) < 4 || !clearOfHouses(x, y, 5) || toWay(x, y, 8) < 7.5)) continue; if (!core && s > 1.75) continue; if (noise(x / 45, y / 45, 3) < -.42) continue; const k = Math.floor(rnd() * 3), size = (core ? .55 : .8) + .75 * rnd(), zz = z - (core ? .3 : 1.8 + s * 1.5), o = { x, y, z: zz, rot: rnd() * 6.283, s: size }; n++; tree(S, x, y, zz, k, size, o.rot); }
   // shrubs and grass clumps among rocks and at the feet of walls
