@@ -1526,6 +1526,7 @@
  ],
  "guide": {
   "voice": "af_heart",
+  "reader": "sentence",
   "pace": 0.84,
   "credit": "It is a computer voice. The words are ours, from the sources on this page.",
   "respell": {

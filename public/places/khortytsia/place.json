@@ -2324,7 +2324,7 @@
      "boats",
      "land"
     ],
-    "text": "Look down to the river. This was the road of the Rus, from Kyiv to the Black Sea and on to Constantinople. The emperor’s book tells how it was travelled. In winter, people in the forests far to the north cut great trees and hollowed them out. In spring, when the ice had melted, the hulls came down the river to Kyiv. From there the boats set out together. Seven rapids lay above this island. At the fourth, the travellers unloaded. For six miles they walked along the bank with their goods, and led enslaved people past in chains. After the last of the rapids came a ford, where mounted Pechenegs could attack. Then came this island, and rest.",
+    "text": "Look down to the river. This was the road of the Rus, from Kyiv to the Black Sea and on to Constantinople. The emperor’s book tells how it was travelled. In winter, people far to the north cut great trees and hollowed them out. In spring, when the ice had melted, the hulls came down the river to Kyiv. Seven rapids lay above this island. At the fourth, the travellers unloaded. For six miles they walked along the bank with their goods, and led enslaved people past in chains. After the last of the rapids came a ford, where mounted Pechenegs could attack. Then came this island, and rest.",
     "know": "The shape of the boats is ours. The book says that masts and sails were only set up near the mouth of the river, so here the men row. In 2023 a boat hollowed out of one oak, almost seven metres long, came out of the sand of this island. First guesses at its age ran from three hundred to more than a thousand years."
    }
   ],
@@ -3034,6 +3034,7 @@
  ],
  "guide": {
   "voice": "af_heart",
+  "reader": "sentence",
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
   "respell": {

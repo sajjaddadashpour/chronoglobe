@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/khortytsia/place.json": "7e0af8d41ffe62bc3db11a1c301066b3de710d03677bb166dc5e15085ae58c73",
+  "public/places/khortytsia/place.json": "5f8dca562f80b0c9cb8de5b7f24bf8a721d32bed3b6be828d3e72e56f8a3b7cc",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/khortytsia/model.mjs": "c6db8ccae2a4f9173416e936bcd10041fedb02dfb285b2a6cb08131c6ee00e30",
