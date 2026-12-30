@@ -42,7 +42,7 @@ export function rivers(h, x, y, phase) {
 }
 
 // ---------- the drawn ground: a grid, fine where a visitor walks, coarse far away ----------
-export const axis = (lo, hi, fine, mid, far, reach = 44000) => { const a = []; for (let v = lo; v <= hi + 1e-6; v += fine) a.push(v); for (const s of [1, -1]) { let v = s > 0 ? a.at(-1) : a[0], d = fine; while (Math.abs(v) < reach) { d = Math.min(d * 1.13, Math.abs(v) < far ? mid : 4000); v += s * d; s > 0 ? a.push(v) : a.unshift(v); } } return a.map(v => Math.round(v * 100) / 100); };
+export const axis = (lo, hi, fine, mid, far, reach = 44000, grow = 1.13) => { const a = []; for (let v = lo; v <= hi + 1e-6; v += fine) a.push(v); for (const s of [1, -1]) { let v = s > 0 ? a.at(-1) : a[0], d = fine; while (Math.abs(v) < reach) { d = Math.min(d * grow, Math.abs(v) < far ? mid : 4000); v += s * d; s > 0 ? a.push(v) : a.unshift(v); } } return a.map(v => Math.round(v * 100) / 100); };
 export class Land {
   constructor(xs, ys, f) { Object.assign(this, { xs, ys }); this.h = ys.map(y => xs.map(x => f(x, y))); this.at = this.at.bind(this); }
   cell(a, v) { let lo = 0, hi = a.length - 2; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (a[m] <= v) lo = m; else hi = m - 1; } return [lo, clamp((v - a[lo]) / (a[lo + 1] - a[lo]))]; }

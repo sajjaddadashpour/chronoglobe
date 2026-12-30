@@ -888,6 +888,29 @@
    }
   },
   {
+   "id": "millpeople",
+   "building": "life",
+   "name": "People of January 1882",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A well-off man in a turban of blue gauze and gold, a man of the Prophet’s family in a dark turban, a woman in checked cotton, blue and white, and a porter with a sack of flour.",
+   "assumed": [
+    "Their faces, where they stand and how their coats are cut. A visitor of that month names the turbans and the checked cotton, which was woven here. They are nobody’s portrait.",
+    "The woman’s face is bare. Many townswomen covered it out of doors; for the women of Shushtar our source does not say."
+   ],
+   "sources": [
+    {
+     "id": "dieulafoy",
+     "says": "In Shushtar on 19 and 20 January 1882: blue gauze turbans laced with gold, turbans of mourning, checked cotton woven here."
+    }
+   ],
+   "phases": {
+    "bridge": "absent",
+    "city": "absent",
+    "mills": "standing"
+   }
+  },
+  {
    "id": "animals",
    "building": "life",
    "name": "Animals",
@@ -960,6 +983,110 @@
    "why": "It is real. We tell of it and do not show it, because we had no measured drawings.",
    "sources": [
     "unesco"
+   ]
+  }
+ ],
+ "crews": [
+  {
+   "name": "mills",
+   "element": "millpeople",
+   "phases": [
+    "mills"
+   ],
+   "at": [
+    0,
+    -100
+   ],
+   "near": 160,
+   "who": [
+    [
+     "merchant",
+     7.8,
+     -80.8,
+     3.44,
+     3.07,
+     1
+    ],
+    [
+     "sayyid",
+     6.7,
+     -81.75,
+     3.49,
+     0.89,
+     1
+    ],
+    [
+     "weaver",
+     -22.9,
+     -116.8,
+     2.68,
+     0.3,
+     1
+    ],
+    [
+     "porter",
+     -34.0,
+     -138.7,
+     2.52,
+     1.76,
+     1
+    ],
+    [
+     "porter",
+     14.4,
+     -72.4,
+     3.34,
+     2.98,
+     1.02
+    ],
+    [
+     "porter",
+     1.2,
+     -64,
+     3.37,
+     -1.03,
+     0.98
+    ],
+    [
+     "merchant",
+     -46.1,
+     -122.9,
+     2.54,
+     1.75,
+     0.98
+    ],
+    [
+     "sayyid",
+     -47.2,
+     -121.4,
+     2.54,
+     -0.93,
+     1.03
+    ],
+    [
+     "weaver",
+     -35.3,
+     -110.4,
+     2.6,
+     -2.12,
+     0.97
+    ],
+    [
+     "porter",
+     33.6,
+     -136.9,
+     5.58,
+     1.62,
+     1
+    ],
+    [
+     "weaver",
+     45.1,
+     -120.3,
+     6.16,
+     1.66,
+     1.02
+    ]
    ]
   }
  ],
@@ -1118,6 +1245,7 @@
   "groves",
   "boats",
   "people",
+  "millpeople",
   "animals",
   "palms"
  ],

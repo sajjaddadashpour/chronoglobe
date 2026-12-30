@@ -4,6 +4,7 @@
 import { Geo, random } from '../lib.mjs';
 import { clamp, curve, ease, HEAD, inside, mix, natural, noise, stream, toEdge, toLine } from './land.mjs';
 import { dwell } from './city.mjs';
+import { brow, yards } from './rim.mjs';
 import { basket, beams, board, door, drift, jar, millstones, pole, sack } from '../plain.mjs';
 import { blockTurned, boulder, building, cliff, place, rough, terrace, tunnel, wallWith } from './shapes.mjs';
 
@@ -25,7 +26,7 @@ const BRIDGE = [[-71, -150.5, 5.8], [-57, -150.5, 5.8]], DOWNSTAIR = [[-57.6, -1
 export const STREET = [[-190, 0], [-130, -22], [-80, -40], [-42, -50, 0], [46, -56, 0], [80, -60], [130, -78], [200, -100]], ROAD = 13.5;
 
 // Ground inside the gorge.
-function floorAt(x, y, rim = 1.5) { // rim: how far in from the edge a ledge begins
+export function floorAt(x, y, rim = 1.5) { // rim: how far in from the edge a ledge begins
   let z = -1.9 + .35 * noise(x / 4, y / 4, 6); const e = toEdge(EAST, x, y), n = toEdge(NORTH, x, y), w = toEdge(WEST, x, y); if (e > rim) z = LE(x, y); else if (n > rim) z = LN; else if (w > rim) z = LW; if (z < 0) return z;
   z += .10 * noise(x / 2.3, y / 2.3, 5); for (const P of Object.values(CANALS)) { const q = toLine(P, x, y); if (q.d < q.v[0] + 1.3) z = Math.min(z, mix(q.v[1] - .75, z, ease(q.v[0] - .1, q.v[0] + .75, q.d))); } return z;
 }
@@ -40,17 +41,18 @@ export function dig(h, x, y) { // the drawn ground: natural height h becomes the
 const aside = () => { const M = new Map(); return { mesh: (el, mat) => M.get(mat) || M.set(mat, new Geo()).get(mat), stand: (S, el, name) => { for (const [mat, g] of M) S.put(el, mat, name, () => g, { x: 0, y: 0, z: 0, rot: 0 }); } }; };
 
 // ---------- the parts ----------
+export const growths = []; // ledges of the cliffs where a bush finds hold
 export const falls = []; // { x, y, z, to, dir, w, v }: lip, foot, the way it is thrown, width, speed
 const westward = Math.PI;
 export function gorge(S, L, year) {
   falls.length = 0; const rnd = random(411), low = (x, y) => floorAt(x, y), inRim = (x, y) => inside(RIM, x, y);
   // rock: the rim, and the three ledges
   const mouths = [{ x: 52, y: -91, z: 4.6, w: 3.2, h: 2.9, way: 0 }, { x: 52.2, y: -111, z: 4.6, w: 4.2, h: 3.6, way: 0 }, { x: 52, y: -131, z: 4.6, w: 3.6, h: 3.1, way: 0 }, { x: 48, y: -161, z: 4.4, w: 3.2, h: 2.8, way: -.25 }, { x: 44.5, y: -66, z: 7.2, w: 5.4, h: 4.6, way: .62 }];
-  cliff(S, 'gorge', RIM, { open: inRim, seed: 7, holes: mouths, top: (x, y) => Math.max(L.wild(x, y), 19) + .6 * noise(x / 6, y / 6, 2), foot: (x, y) => { const z = low(x, y); return (z < 0 ? -2.4 : z - .8); }, behind: (x, y) => Math.max(L.wild(x, y), L.at(x, y), 19), bulge: 1.7 });
+  growths.length = 0; growths.push(...cliff(S, 'gorge', RIM, { open: inRim, seed: 7, holes: mouths, top: (x, y) => Math.max(L.wild(x, y), 19) + .6 * noise(x / 6, y / 6, 2), foot: (x, y) => { const z = low(x, y); return (z < 0 ? -2.4 : z - .8); }, behind: (x, y) => Math.max(L.wild(x, y), L.at(x, y), 19), bulge: 1.7, crag: 1, limit: e => Math.min(toLine(WAY, e.x, e.y).d - 2.5, toLine(GREATSTAIR, e.x, e.y).d - 2.1) }).ledges);
   for (const m of mouths) tunnel(S, 'tunnels', { ...m, deep: 5 });
-  const front = (line, area, z, seed, S_ = S) => cliff(S_, 'gorge', line, { mat: 'wetrock', open: (x, y) => !inside(area, x, y), seed, holes: outlets.filter(o => o.on === seed), top: (x, y) => { let t = z(x, y); for (const P of Object.values(CANALS)) { const q = toLine(P, x, y); if (q.d < q.v[0] + .7) t = Math.min(t, mix(q.v[1] - .12, t, ease(q.v[0] - .05, q.v[0] + .7, q.d))); } return t + .10 * noise(x / 1.7, y / 1.7, 3); }, foot: () => -2.4, back: 3.2, step: .42, rise: .30, bulge: .85, behind: (x, y) => L.at(x, y) + .02 });
+  const front = (line, area, z, seed, S_ = S) => cliff(S_, 'gorge', line, { mat: 'wetrock', open: (x, y) => !inside(area, x, y), seed, holes: outlets.filter(o => o.on === seed), top: (x, y) => { let t = z(x, y); for (const P of Object.values(CANALS)) { const q = toLine(P, x, y); if (q.d < q.v[0] + .7) t = Math.min(t, mix(q.v[1] - .12, t, ease(q.v[0] - .05, q.v[0] + .7, q.d))); } return t + .10 * noise(x / 1.7, y / 1.7, 3); }, foot: () => -2.4, back: 3.2, step: .42, rise: .30, bulge: .85, crag: S_ === S ? .55 : 0, behind: (x, y) => Math.max(L.at(x, y), floorAt(x, y, 0)) + .02 });
   const outlets = [{ on: 21, x: 23.3, y: -99, z: 2.3, w: 1.5, h: 1.5 }, { on: 21, x: 22.4, y: -111, z: 1.9, w: 1.5, h: 1.6 }, { on: 21, x: 23.4, y: -123, z: 2.4, w: 1.6, h: 1.6 }, { on: 21, x: 21.2, y: -135, z: 2.0, w: 1.5, h: 1.5 }, { on: 21, x: 19.2, y: -147.5, z: 2.1, w: 1.5, h: 1.6 }, { on: 21, x: 17, y: -163.5, z: 1.8, w: 1.5, h: 1.5 }, { on: 13, x: -7, y: -83.2, z: 1.0, w: 1.4, h: 1.4 }, { on: 13, x: 5, y: -82.1, z: .9, w: 1.4, h: 1.4 }, { on: 17, x: -22.4, y: -113, z: .35, w: 1.3, h: 1.3 }, { on: 17, x: -18.6, y: -142, z: .35, w: 1.3, h: 1.3 }, { on: 17, x: -17.6, y: -169, z: .35, w: 1.3, h: 1.3 }];
-  const ledge = aside(); front(NORTHFRONT, NORTH, () => LN, 13, ledge); front(EASTFRONT, EAST, LE, 21); front(WESTFRONT, WEST, () => LW, 17); cliff(S, 'gorge', STEP_EAST, { mat: 'cliff', open: (x, y) => inside(NORTH, x, y), seed: 5, top: LE, foot: () => LN - .8, back: 3, step: .5, rise: .3, bulge: .7, behind: (x, y) => L.at(x, y) + .02 }); cliff(S, 'gorge', STEP_WEST, { mat: 'cliff', open: (x, y) => inside(WEST, x, y), seed: 6, top: () => LN, foot: () => LW - .8, back: 2.6, step: .5, rise: .25, bulge: .4, behind: (x, y) => L.at(x, y) + .02 });
+  const ledge = aside(); front(NORTHFRONT, NORTH, () => LN, 13, ledge); front(EASTFRONT, EAST, LE, 21); front(WESTFRONT, WEST, () => LW, 17); cliff(S, 'gorge', STEP_EAST, { mat: 'cliff', open: (x, y) => inside(NORTH, x, y), seed: 5, top: LE, foot: () => LN - .8, back: 3, step: .5, rise: .3, bulge: .7, crag: .5, behind: (x, y) => L.at(x, y) + .02 }); cliff(S, 'gorge', STEP_WEST, { mat: 'cliff', open: (x, y) => inside(WEST, x, y), seed: 6, top: () => LN, foot: () => LW - .8, back: 2.6, step: .5, rise: .25, bulge: .4, crag: .4, behind: (x, y) => L.at(x, y) + .02 });
   for (const o of outlets) { const way = o.on === 13 ? Math.PI / 2 : o.on === 21 ? 0 : Math.PI; tunnel(o.on === 13 ? ledge : S, 'tunnels', { ...o, way, deep: 2.6, mat: 'wetrock' }); falls.push({ x: o.x - Math.cos(way) * .55, y: o.y - Math.sin(way) * .55, z: o.z + .16, to: 0, dir: way + Math.PI, w: o.w * .8, v: 1.9 }); }
   ledge.stand(S, 'gorge', 'cornerrock');
   // the canals and what falls from their ends
@@ -61,7 +63,7 @@ export function gorge(S, L, year) {
   { const g = new Geo(); g.sheet(60, 90, (u, v) => [mix(-40, 76, u), mix(-352, -78, v), 0]); S.mesh('pool', 'sea').add(g); }
   // boulders at the foot of the ledges
   for (let i = 0; i < 70; i++) { const F = [EASTFRONT, NORTHFRONT, WESTFRONT][i % 3 === 0 ? 0 : i % 3], C = curve(F, 1), p = C[Math.floor(rnd() * (C.length - 2)) + 1], o = 1.2 + 2.6 * rnd(), side = F === EASTFRONT ? [-1, 0] : F === WESTFRONT ? [1, 0] : [0, -1]; boulder(S, 'gorge', p[0] + side[0] * o, p[1] + side[1] * o, -.55 + .35 * rnd(), .5 + 1.1 * rnd() ** 2, rnd, 'loosewet'); }
-  for (let i = 0; i < 60; i++) { const x = -74 + 124 * rnd(), y = -205 + 140 * rnd(), d = toEdge(RIM, x, y); if (d < 1.5 || d > 7) continue; const z = L.at(x, y); if (z < 1) continue; boulder(S, 'gorge', x, y, z + .05, .4 + 1.1 * rnd() ** 2, rnd); }
+  for (let i = 0; i < 620; i++) { const x = -78 + 132 * rnd(), y = -214 + 150 * rnd(), d = toEdge(RIM, x, y); if (d < .9 || d > 1.5 + 5.5 * rnd() || footing(x, y, -99) !== -99 || Object.values(CANALS).some(P => { const q = toLine(P, x, y); return q.d < q.v[0] + .9; })) continue; const z = L.at(x, y); if (z < 1) continue; boulder(S, 'gorge', x, y, z + .05, (.3 + 1.9 * rnd() ** 3) * (d < 3 ? 1 : .6), rnd); }
 
   // the dam with its street, and the arches the water comes out of
   const dam = (() => { const t = 12, len = 86, g = new Geo(), face = new Geo().add(wallWith(len, ROAD, 1.4, [{ u: 15.5, w: 3.4, spring: 3.6, rise: 1.5, point: .6 }, { u: 28.5, w: 3.0, spring: 3.5, rise: 1.4, point: .6 }, { u: 36.5, w: 3.0, spring: 3.4, rise: 1.4, point: .6 }], { z0: 1 }), { x: -43, y: -59 }); g.add(wallWith(len, ROAD, 1.2, [], { z0: 4 }), { x: -43, y: -48.2 }); for (const u of [15.5, 28.5, 36.5]) { const w = 3; g.quad([-43 + u - w / 2 - .3, -59, 1], [-43 + u - w / 2 - .3, -52, 1], [-43 + u - w / 2 - .3, -52, 6], [-43 + u - w / 2 - .3, -59, 6]); g.quad([-43 + u + w / 2 + .3, -52, 1], [-43 + u + w / 2 + .3, -59, 1], [-43 + u + w / 2 + .3, -59, 6], [-43 + u + w / 2 + .3, -52, 6]); g.quad([-43 + u + 2, -52.4, 1], [-43 + u - 2, -52.4, 1], [-43 + u - 2, -52.4, 6], [-43 + u + 2, -52.4, 6]); g.quad([-43 + u - 2, -52, 5.4], [-43 + u + 2, -52, 5.4], [-43 + u + 2, -59, 5.4], [-43 + u - 2, -59, 5.4]); } void t; return [g, face]; })();
@@ -75,7 +77,7 @@ export function gorge(S, L, year) {
   const stone = (x, y, s, z = L.at(x, y)) => { const k = Math.floor(rnd() * 5); S.put('gorge', k % 2 ? 'loosewet' : 'loose', 'stone' + k, () => { const q = random(900 + k), a = q() * 9, sx = .8 + .5 * q(), sy = .6 + .4 * q(); return new Geo().sheet(9, 6, (u, v) => { const t = u * 6.283, p = (v - .5) * 3.1416, n = 1 + .22 * noise(Math.cos(t) * 1.6 + a, Math.sin(t) * 1.6, Math.sin(p) * 1.6 + k); return [Math.cos(t) * Math.cos(p) * n * sx, Math.sin(t) * Math.cos(p) * n * sy, Math.sin(p) * n * (.42 + .1 * k)]; }, true); }, { x, y, z: z + s * .15, rot: rnd() * 6.28, s }, null, 70); };
   for (const P of Object.values(CANALS)) { const C = curve(P, .62); for (let i = 1; i < C.length - 1; i++) { const a = C[i - 1], b = C[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (const k of [-1, 1]) { if (rnd() < .45 + .5 * noise(C[i][0] / 3, C[i][1] / 3, k)) continue; const o = k * (C[i][2] + .30 + .55 * rnd()), x = C[i][0] - (b[1] - a[1]) / l * o, y = C[i][1] + (b[0] - a[0]) / l * o; if (Object.values(CANALS).some(Q => { if (Q === P) return false; const q = toLine(Q, x, y); return q.d < q.v[0] + .15; }) || footing(x, y, -99) !== -99) continue; stone(x, y, .10 + .24 * rnd() ** 2, C[i][3] + .04); } } }
   for (let i = 0; i < 1500; i++) { const x = -78 + 134 * rnd(), y = -208 + 146 * rnd(), d = toEdge(RIM, x, y); if (d < .6 || footing(x, y, -99) !== -99) continue; const z = L.at(x, y); if (z < 1) continue; const edge = Math.min(d, ...[EAST, WEST, NORTH].filter(A => inside(A, x, y)).map(A => toEdge(A, x, y))); if (rnd() > Math.exp(-edge / 3.2) + .16) continue; stone(x, y, .06 + .42 * rnd() ** 3, z); }
-  mills(S, L, year); town(S, L);
+  mills(S, L, year); yards(S, L); town(S, L, brow(S, L));
   for (const [line, area] of [[WESTFRONT, WEST], [EASTFRONT, EAST], [NORTHFRONT, NORTH]]) { const C = curve(line, 3).map(([x, y], i, A) => { const a = A[Math.max(0, i - 1)], b = A[Math.min(A.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, s = inside(area, x + nx, y + ny) ? 1.35 : -1.35; return [x + nx * s, y + ny * s]; }); for (let i = 1; i < C.length; i++) (S.nav.bars ||= []).push({ l: [...C[i - 1], ...C[i], .1], z: -3, h: 9 }); }
   for (const [x, y, z, rot] of SLABS) S.put('canals', 'stone', 'slab', () => rough(new Geo().box(-2.2, 2.2, -.6, .6, -.20, .12), { step: .5, amp: .03 }), { x, y, z: z + .06, rot }); // slabs laid over the canals
 }
@@ -106,8 +108,8 @@ function mill(S, { x, y, z, rot }, k) {
 }
 
 // The town above: brick houses with flat roofs round their yards, close to the edge. Only their outsides are drawn.
-function town(S, L) {
-  const rnd = random(77), done = []; for (let i = 0; i < 1500 && done.length < 120; i++) { const x = -190 + 370 * rnd(), y = -330 + 330 * rnd(), w = 9 + 7 * rnd(), d = 8 + 6 * rnd(), r = Math.hypot(w, d) / 2; const e = -toEdge(RIM, x, y); if (e < r + 2.5 || e > 95 || toLine(STREET, x, y).d < r + 4 || toLine(GREATSTAIR, x, y).d < r + 3) continue; if (done.some(q => Math.hypot(q[0] - x, q[1] - y) < (q[2] + r) * .86)) continue; done.push([x, y, r]); const rot = Math.round(rnd() * 3) * Math.PI / 2 + .25 * (rnd() - .5) + .3, h = 3.6 + (rnd() < .4 ? 3.1 : 0) + .5 * rnd(), kind = done.length % 8, two = h > 6, zs = [L.at(x - r * .6, y), L.at(x + r * .6, y), L.at(x, y - r * .6), L.at(x, y + r * .6)], z = Math.max(...zs) + .1;
+function town(S, L, done) {
+  const rnd = random(77), ranked = done.length; for (let i = 0; i < 1500 && done.length < ranked + 105; i++) { const x = -190 + 370 * rnd(), y = -330 + 330 * rnd(), w = 9 + 7 * rnd(), d = 8 + 6 * rnd(), r = Math.hypot(w, d) / 2; const e = -toEdge(RIM, x, y); if (e < r + 2.5 || e > 95 || toLine(STREET, x, y).d < r + 4 || toLine(GREATSTAIR, x, y).d < r + 3) continue; if (done.some(q => Math.hypot(q[0] - x, q[1] - y) < (q[2] + r) * .86)) continue; done.push([x, y, r]); const rot = Math.round(rnd() * 3) * Math.PI / 2 + .25 * (rnd() - .5) + .3, h = 3.6 + (rnd() < .4 ? 3.1 : 0) + .5 * rnd(), kind = done.length % 8, two = h > 6, zs = [L.at(x - r * .6, y), L.at(x + r * .6, y), L.at(x, y - r * .6), L.at(x, y + r * .6)], z = Math.max(...zs) + .1;
     dwell(S, 'town', kind % 3 ? 'brickhouse' : 'plasterwall', two ? kind % 3 : kind, { x, y, z, rot, s: [clamp(w / 11, .84, 1.25), clamp(d / 9, .86, 1.3), h / (two ? 6.9 : 3.8)] }, { two, h: 3.5, point: .7, doors: { w: 1.25, spring: 1.75, rise: .7 }, win: { w: .75, sill: 1.35, spring: 2.2, rise: .42 }, deep: .10, near: 75 }); S.nav.posts.push({ c: [x, y, Math.min(w, d) / 2], z: z - 2, h: z + h }); }
 }
 
@@ -119,6 +121,7 @@ export function footing(x, y, z) {
 export { BRIDGE, GREATSTAIR };
 // Slabs laid over the canals: [x, y, ledge, turn].
 const E_ = Math.PI / 2, SLABS = [[-53, -127, LW, .6], [-43.5, -143, LW, .55], [-39, -109.8, LW, .75], [-54, -105, LW, 1.75], [-62.6, -119, LW, 0], [-55.6, -181, LW, .9], [-30, -154.8, LW, E_], ...[[39, -92.4], [35, -105.6], [33, -116], [35, -128.3], [32, -156.4], [30, -138]].map(([x, y]) => [x, y, LE(x, y), E_]), [-25.2, -66, LN, .32], [-11, -66, LN, .59], [23.6, -71.4, LN, 2.19]];
+export { E_, SLABS, UPEAST, UPNORTH, DOWNSTAIR };
 const slabAt = (x, y) => { for (const [a, b, z, r] of SLABS) { const c = Math.cos(r), k = Math.sin(r), u = (x - a) * c + (y - b) * k, v = -(x - a) * k + (y - b) * c; if (Math.abs(u) < 2.2 && Math.abs(v) < .66) return z + .18; } return null; };
 // Stairs cut in the rock from ledge to ledge.
 const UPNORTH = [[-50.4, -90.6, LW + .05], [-49.6, -87], [-49, -83.6, LN + .05]].map((p, i, a) => i === 1 ? [...p, (a[0][2] + a[2][2]) / 2] : p), UPEAST = [[28.6, -79.6, LN + .05], [29.4, -83.6, (LN + 6.3) / 2], [30.2, -87.8, 6.34]];
