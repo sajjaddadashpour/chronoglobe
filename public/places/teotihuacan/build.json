@@ -1,13 +1,15 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/teotihuacan/place.json": "b20c45392b5a46b9372500960dc59545feeadf20ca5874e85bc4db62312ea7be",
+  "public/places/teotihuacan/place.json": "43f70ea0e50fe71a337adb14a4c5a7bf2338abd5861e61738568e8d02d35c0c1",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/teotihuacan/model.mjs": "be9edb500060e9d0431d46aaa30646fc7a48d2440bca81d7206f1028378ad599",
+  "tools/places/teotihuacan/model.mjs": "c9b8ae92a2b192cb8214f48717c2389f0103a131c8fa734119514ab637b6e590",
   "tools/places/teotihuacan/terrain.json": "5ff6e9b474c36094733c87de3c5dddd039085f0f9aadd86b86a9bcce56aec013",
   "public/places/teotihuacan/reliefs.json": "b07eafd0e5b16d8b1a13c5a6727ba3788248b4dde8d449ab296c08c1428e7925",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/teotihuacan/afar.mjs": "e4c3af2e17498e3e81a9d34ee20e8282d0d096b995db1f520a13389571807979",
+  "tools/places/teotihuacan/before.mjs": "887b15a8e69c525792d77937b8672557f073a1456a0e5826bc0b85d17113aba5",
   "tools/places/teotihuacan/hand.mjs": "96da1618af0633b421b5e45200456cdf21a9c7d24f57bcb737597c631d792a1a",
   "tools/places/teotihuacan/people.json": "c52040b1c0b12b2373d4815bc6df354a502b26d2177653350a640fa06d7fcc2c",
   "tools/places/teotihuacan/plan.json": "47861dd51bb1b9860b90d0764bdec3929b2f57191a3e9bc7344c9056daf6f828"
@@ -15,14 +17,25 @@
  "phases": {
   "before": {
    "elements": [
-    "ground"
+    "court",
+    "field",
+    "first-temple",
+    "first-town",
+    "ground",
+    "home-things",
+    "hut",
+    "mountains",
+    "newhut",
+    "stone-shop",
+    "trees"
    ],
-   "triangles": 8712,
-   "bytes": 43120,
-   "shape": "04c0da71b8884286b4b2ff41f2f6697d1485150710c69b05d2838d2fa27f0723",
+   "triangles": 14867163,
+   "bytes": 2786672,
+   "shape": "d2374ffa3e36cb6cbc37e3988cd0728c7e48180dcacc7ee06b65b50385e1e386",
    "files": {
-    "model-before.glb": "5adab51a7293ca5a520774fe48990ded56aebfb10f034ed946e530bf29323abf",
-    "walk-before.json": "f126bd777381fda1211673028c7b84f339cc7cce4a0c0d10fe9cf7cfe859e79f"
+    "model-before.glb": "dbfc782b539fce01e2c38f0a319c986788b0ef559d91833a1ee1ed3e23f734da",
+    "walk-before.json": "c54f30fe9d7a46ee15033a7b5e23466a6c4d165983e09ebb5a0c696bb98b93a0",
+    "nature-before.bin.gz": "95ebc80b8faf039d246ba8029c5bed84fe9373ef1b077e8f613ba31e747e0e31"
    }
   },
   "complete": {

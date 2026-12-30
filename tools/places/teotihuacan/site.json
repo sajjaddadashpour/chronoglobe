@@ -48,7 +48,70 @@
   }
  },
  "view": {
-  "aloft": {"clouds": 0.85, "fields": 0.9, "green": 0.75, "life": 1, "town": [-1500, 650, -1900, 1000], "land": [-80, 140], "horizon": [1.15, 1.35, 1.65], "zenith": [0.15, 0.42, 1.25], "air": 0.45, "mood": [0.4, 1.4, 1.2, 2], "tops": {"plaster": 1, "roof": 1, "ground": 2, "street": 3, "redplaster": 4}, "more": ["complete"], "exposure": 1.08, "fill": 0.8, "low": [0.35, 26, -6], "wisps": [0.4, 140], "hearths": [150, 34, 1.1], "clear": [-450, -100, 900]},
+  "aloft": {
+   "clouds": 0.85,
+   "fields": 0.9,
+   "green": 0.75,
+   "life": 1,
+   "town": [
+    -1500,
+    650,
+    -1900,
+    1000
+   ],
+   "land": [
+    -80,
+    140
+   ],
+   "horizon": [
+    1.15,
+    1.35,
+    1.65
+   ],
+   "zenith": [
+    0.15,
+    0.42,
+    1.25
+   ],
+   "air": 0.45,
+   "mood": [
+    0.4,
+    1.4,
+    1.2,
+    2
+   ],
+   "tops": {
+    "plaster": 1,
+    "roof": 1,
+    "ground": 2,
+    "street": 3,
+    "redplaster": 4
+   },
+   "more": [
+    "complete"
+   ],
+   "exposure": 1.08,
+   "fill": 0.8,
+   "low": [
+    0.35,
+    26,
+    -6
+   ],
+   "wisps": [
+    0.4,
+    140
+   ],
+   "hearths": [
+    150,
+    34,
+    1.1
+   ],
+   "clear": [
+    -450,
+    -100,
+    900
+   ]
+  },
   "surfaces": true,
   "shadow": {
    "at": [
@@ -74,6 +137,133 @@
     520
    ],
    "bare": []
+  }
+ },
+ "hours": {
+  "before": {
+   "light": {
+    "why": "Our choice: about nine o’clock on a June morning, when maize is knee to waist high. The sun stands in the east, behind a visitor who looks towards the later pyramid.",
+    "box": [
+     -14,
+     24,
+     -18,
+     15
+    ],
+    "step": 0.42,
+    "low": -0.5,
+    "high": 4.2,
+    "sun": [
+     0.64,
+     0.355,
+     0.68
+    ],
+    "sun_colour": [3.7, 3.25, 2.7],
+    "zenith": [
+     0.16,
+     0.32,
+     0.7
+    ],
+    "horizon": [
+     0.84,
+     0.8,
+     0.7
+    ],
+    "ground": [
+     0.28,
+     0.24,
+     0.15
+    ],
+    "spots": {}
+   },
+   "view": {
+    "nature": {"growth": [0.085, 0.27, 0.3], "green": [0.072, 0.105, 0.028], "straw": [0.2, 0.17, 0.066], "sedge": [0.07, 0.11, 0.03], "level": [0.444, 0.449], "gust": 0.7},
+    "air": 0.42,
+    "exposure": 0.95,
+    "shadow": {
+     "at": [
+      4,
+      -2
+     ],
+     "r": 60,
+     "follow": true
+    },
+    "ground": {
+     "worn": [
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     "fields": [
+      330,
+      520
+     ],
+     "bare": []
+    },
+    "aloft": {
+     "clouds": 0.85,
+     "fields": 0.9,
+     "green": 0.75,
+     "life": 1,
+     "town": [
+      -2700,
+      500,
+      -1700,
+      1800
+     ],
+     "land": [
+      -80,
+      140
+     ],
+     "horizon": [
+      1.15,
+      1.35,
+      1.65
+     ],
+     "zenith": [
+      0.15,
+      0.42,
+      1.25
+     ],
+     "air": 0.45,
+     "mood": [
+      0.4,
+      1.4,
+      1.2,
+      2
+     ],
+     "tops": {
+      "straw": 1,
+      "oldstraw": 1
+     },
+     "more": [
+      "before",
+      "complete"
+     ],
+     "exposure": 1.08,
+     "fill": 0.8,
+     "low": [
+      0.35,
+      26,
+      -6
+     ],
+     "wisps": [
+      0.4,
+      140
+     ],
+     "hearths": [
+      150,
+      30,
+      1.0
+     ],
+     "clear": [
+      60,
+      40,
+      420
+     ]
+    }
+   }
   }
  }
 }

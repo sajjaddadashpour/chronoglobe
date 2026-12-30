@@ -35,6 +35,7 @@ basins b ˈ A s ə n z
 baskets b ˈ æ s k ə t s
 bawuksamira b ə w ˌ ʊ k s ə m ˈ ɪ ɹ ə
 bayon b ˈ I ɑ n
+becomes b ᵻ k ˈ ʌ m z
 bedal b ə d ˈ ɑ l
 bedrooms b ˈ ɛ d ɹ ˌ u m z
 begins b ɪ ɡ ˈ ɪ n z
@@ -160,6 +161,7 @@ kuitems k ˈ Y t ə m z
 kuk k ˈ u k
 kurtash k ˈ ʊ ɹ t ɑ ʃ
 kurukshetra k ˌ ʊ ɹ ʊ k ʃ ˈ A t ɹ ə
+kwanalan k w ˌ ɑ n ɑ l ˈ ɑ n
 l'anse l ˈ æ n s
 lancel l ɑ n s ˈ ɛ l
 lanka l ˈ ɑ ŋ k ə
@@ -230,6 +232,7 @@ picchu p ˈ i k ʧ u
 pig's p ˈ ɪ ɡ z
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
 polybius p ə l ˈ ɪ b i ə s
+popocatepetl p ˌ O p ə k ə t ˈ ɛ p ɛ t ə l
 preseli p ɹ ə s ˈ ɛ l i
 prisoners p ɹ ˈ ɪ z ə n ə ɹ z
 promised p ɹ ˈ ɑ m ᵻ s t
@@ -288,6 +291,7 @@ syllaeus s ᵻ l ˈ A ə s
 tamukkan t ˈ ɑ m ʊ k ˌ ɑ n
 tanit t ˈ ɑ n ɪ t
 taube t ˈ W b
+teotihuacan t ˌ A ə t ˌ i w ɑ k ˈ ɑ n
 terraces t ˈ ɛ ɹ ə s ᵻ z
 tetitla t ɛ t ˈ i t l ə
 thaiis θ ˈ A ə s
@@ -321,5 +325,6 @@ wanted w ˈ ɑ n t ᵻ d
 warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
 washed w ˈ ɑ ʃ t
 workmen's w ˈ ɜ ɹ k m ə n z
+workshops w ˈ ɜ ɹ k ʃ ˌ ɑ p s
 xella ʃ ˈ ɛ l ə
 xerxes z ˈ ɜ ɹ k s i z

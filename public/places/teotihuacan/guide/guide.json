@@ -27,7 +27,7 @@
    ]
   ],
   "seconds": 22.3,
-  "words": "804ab32cb123"
+  "words": "e18d7d624e82"
  },
  "after-1": {
   "at": [
@@ -61,7 +61,7 @@
    ]
   ],
   "seconds": 21.3,
-  "words": "1f7947136216"
+  "words": "a12b6cec868c"
  },
  "after-2": {
   "at": [
@@ -99,7 +99,257 @@
    ]
   ],
   "seconds": 29.5,
-  "words": "9d7b80f1a38c"
+  "words": "d0302ec1ffda"
+ },
+ "before-0": {
+  "at": [
+   [
+    0.0,
+    "You are in the highlands of Mexico, about 50 BCE."
+   ],
+   [
+    4.12,
+    "One day this valley will hold one of the greatest cities on earth, Teotihuacan."
+   ],
+   [
+    9.37,
+    "There is no pyramid yet, no great street."
+   ],
+   [
+    12.82,
+    "There are farms like this one."
+   ],
+   [
+    15.05,
+    "The lines of light far off show where the Pyramid of the Sun will rise."
+   ],
+   [
+    20.1,
+    "No source tells what stood on this very spot."
+   ],
+   [
+    23.16,
+    "The farm follows huts dug up at Cuanalan, a village in the same valley."
+   ],
+   [
+    28.07,
+    "The pyramid stood here one to three centuries later."
+   ]
+  ],
+  "seconds": 31.0,
+  "words": "f91dabdb3976"
+ },
+ "before-1": {
+  "at": [
+   [
+    0.0,
+    "More families are coming, so a new hut goes up."
+   ],
+   [
+    3.38,
+    "Posts stand in the ground, with thin rods woven between them."
+   ],
+   [
+    7.61,
+    "The man presses wet mud onto the rods with his hands."
+   ],
+   [
+    11.64,
+    "The boy brings straw for the roof."
+   ],
+   [
+    14.01,
+    "A hut like this gives one family about 25 square metres."
+   ],
+   [
+    18.94,
+    "Size, poles and mud follow the huts of Cuanalan."
+   ],
+   [
+    22.72,
+    "At Teotihuacan itself no house of this time was found."
+   ],
+   [
+    26.8,
+    "They were probably built of things that rot."
+   ],
+   [
+    29.68,
+    "Roof and shape are ours."
+   ]
+  ],
+  "seconds": 31.4,
+  "words": "4c7e04b50b73"
+ },
+ "before-2": {
+  "at": [
+   [
+    0.0,
+    "Everything begins with maize."
+   ],
+   [
+    2.35,
+    "About 500 millimetres of rain fall here in a year, just enough for it."
+   ],
+   [
+    7.55,
+    "So people also turn to the springs."
+   ],
+   [
+    10.36,
+    "There are about 80 of them, down the valley, and the first canals may be as old as these fields."
+   ],
+   [
+    16.97,
+    "Rain, springs and early canals are from a study of water at Teotihuacan."
+   ],
+   [
+    22.28,
+    "The field, and the beans between the maize, are our guess."
+   ]
+  ],
+  "seconds": 25.8,
+  "words": "9eb9cad15b9b"
+ },
+ "before-3": {
+  "at": [
+   [
+    0.0,
+    "This man works obsidian, a black glass that volcanoes make."
+   ],
+   [
+    4.22,
+    "It breaks into very sharp edges."
+   ],
+   [
+    6.76,
+    "He strikes long blades from a core, for knives and scrapers."
+   ],
+   [
+    11.06,
+    "Hills with obsidian are close by."
+   ],
+   [
+    13.73,
+    "Later, blades from this city will travel all over Mexico and beyond."
+   ],
+   [
+    19.02,
+    "Nine possible small workshops of this time are known, at the western edge of the settlement."
+   ],
+   [
+    24.67,
+    "That one stood here is our guess, and so is every piece on the mat."
+   ]
+  ],
+  "seconds": 28.6,
+  "words": "ce655e877b20"
+ },
+ "before-4": {
+  "at": [
+   [
+    0.0,
+    "The old woman points to Popocatépetl, the smoking mountain."
+   ],
+   [
+    4.5,
+    "Its fire buried villages at its foot, with their houses and fields."
+   ],
+   [
+    9.2,
+    "Many who lost their homes may have come to this valley, and helped to make the town grow."
+   ],
+   [
+    15.06,
+    "When it happened is debated: some date the great eruption before this day, some about a century after it."
+   ],
+   [
+    21.96,
+    "One archaeologist thinks many fled here."
+   ],
+   [
+    25.04,
+    "Another sees no good evidence of people coming from far away."
+   ]
+  ],
+  "seconds": 29.0,
+  "words": "b0a36517bb6a"
+ },
+ "before-5": {
+  "at": [
+   [
+    0.0,
+    "Now you stand where the Pyramid of the Sun will be."
+   ],
+   [
+    3.34,
+    "The lines of light climb 66 metres above you."
+   ],
+   [
+    7.0,
+    "Today there is only a low building, faced with round stones."
+   ],
+   [
+    11.08,
+    "People already come here for something holy."
+   ],
+   [
+    13.95,
+    "One day the great pyramid will cover it all."
+   ],
+   [
+    17.44,
+    "Such a small building and a wall more than 13.5 m long were found under the pyramid."
+   ],
+   [
+    24.26,
+    "How old they are is not clear."
+   ],
+   [
+    26.57,
+    "What stood on top, and what people did here, is our guess."
+   ]
+  ],
+  "seconds": 30.1,
+  "words": "ef6354e60617"
+ },
+ "before-6": {
+  "at": [
+   [
+    0.0,
+    "These are the next houses, and there are many more."
+   ],
+   [
+    3.56,
+    "Look at the smoke over the plain."
+   ],
+   [
+    5.96,
+    "Within a hundred years, this becomes a town of at least 20,000 people."
+   ],
+   [
+    11.11,
+    "Why here?"
+   ],
+   [
+    12.47,
+    "Some say war, some trade, some a new faith and able leaders."
+   ],
+   [
+    17.03,
+    "Go on to the next date, and walk through a painted house on the ground where this farm stood."
+   ],
+   [
+    23.21,
+    "The number of people and the size, 6 to 8 square kilometres, are estimates from pots found on the ground."
+   ],
+   [
+    30.28,
+    "The huts, the fields and the neighbours you see are our guess."
+   ]
+  ],
+  "seconds": 33.7,
+  "words": "ec3d16a8a34e"
  },
  "complete-0": {
   "at": [
@@ -141,7 +391,7 @@
    ]
   ],
   "seconds": 28.3,
-  "words": "400fb7ec9a7b"
+  "words": "d64075dd6880"
  },
  "complete-1": {
   "at": [
@@ -183,7 +433,7 @@
    ]
   ],
   "seconds": 31.3,
-  "words": "9bd65252d428"
+  "words": "382e356eccf3"
  },
  "complete-2": {
   "at": [
@@ -221,7 +471,7 @@
    ]
   ],
   "seconds": 25.4,
-  "words": "a01f7d268961"
+  "words": "23cf76291f87"
  },
  "complete-3": {
   "at": [
@@ -271,7 +521,7 @@
    ]
   ],
   "seconds": 33.0,
-  "words": "76f40fda6a2a"
+  "words": "77f1ef2636e5"
  },
  "complete-4": {
   "at": [
@@ -313,7 +563,7 @@
    ]
   ],
   "seconds": 31.4,
-  "words": "2d07c757f1bf"
+  "words": "6fe923d6f05c"
  },
  "complete-5": {
   "at": [
@@ -335,7 +585,7 @@
    ]
   ],
   "seconds": 15.1,
-  "words": "918c1bebe19f"
+  "words": "ce2d9eec7df9"
  },
  "complete-6": {
   "at": [
@@ -369,7 +619,7 @@
    ]
   ],
   "seconds": 29.4,
-  "words": "a09907cec423"
+  "words": "bdb16014d7b5"
  },
  "complete-7": {
   "at": [
@@ -391,6 +641,6 @@
    ]
   ],
   "seconds": 17.0,
-  "words": "ce9730cbad07"
+  "words": "c8927ab27483"
  }
 }

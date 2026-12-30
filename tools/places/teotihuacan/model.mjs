@@ -4,6 +4,7 @@
 // of the real walls, straightened and hung where they stand. The people stand where people.json puts them.
 import { readFileSync } from 'node:fs';
 import { carve as cut3, Geo, random } from '../lib.mjs';
+import { before, materials as early } from './before.mjs'; // '../nature.mjs' draws its ground
 import { carry, drift, hand, Mass, noise } from './hand.mjs';
 
 export const materials = {
@@ -52,9 +53,11 @@ const R = v => Math.round(v * 1000) / 1000;
 // Turns the last piece of a shape inside out: bar() of lib.mjs, and a sheet drawn from left to right, show their inner side.
 const outward = (g, v, i) => { for (; v < g.p.length; v++) g.n[v] *= -1; for (; i < g.i.length; i += 3) [g.i[i + 1], g.i[i + 2]] = [g.i[i + 2], g.i[i + 1]]; return g; };
 
-// Three times: 'before' is open ground, 'complete' the painted house, 'after' the house as it may have looked when it was dug up.
+export const added = { before: early }; // what only the first date is made of
+
+// Three times: 'before' is a farmstead on open ground (before.mjs), 'complete' the painted house, 'after' the house as it may have looked when it was dug up.
 export function build(S) {
-  if (S.phase === 'before') return country(S);
+  if (S.phase === 'before') { country(S); return before(S, height); }
   const ruin = S.phase === 'after', rnd0 = random(1942), wallof = ruin ? 'rubble' : 'plaster', floorof = ruin ? 'oldfloor' : 'courtfloor';
   const walls = plan.walls.map(flip), courts = Object.values(plan.courts).map(flip), top = H.wall;
   const [bx0, bx1, by0, by1] = flip(plan.platform.body), [ax0, ax1, ay0, ay1] = flip(plan.platform.apron), [sx0, sx1, sy0, sy1] = flip(plan.platform.steps);
