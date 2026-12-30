@@ -535,6 +535,7 @@ peonies, charcoal and sesame cakes, and the tale of Dou Yi, the boy who swept up
 - Guessed: everything above the ground. The market tower, the office, the gate and the houses follow what is known of Tang timber building; goods, signs, stalls, faces, dress colours, every lantern
   and which trade had which plot are ours. The books give the lantern wheel's height, silk, gold and fifty thousand lamps, but not its form: ours is rings on a mast with about six thousand. Each guess is listed under `assumed`.
 - Debated, and said so: whether Su Weidao's poem describes Chang'an or Luoyang. The verse on the wall of the wine house is our staging.
+- The point on the map is the West Market (34.2475, 108.91), set by hand. The point that Wikipedia gives lies 8 km to the north-west, in the older city of the Han.
 - The land is real relief (Copernicus): the plain rises 162 m to the tableland in the south-east, and the Qinling Mountains stand 2,200 m over the city.
 - `tools/places/changan`: `timber.mjs` is a kit for Tang timber buildings (columns, brackets, curved tiled roofs) that takes sizes, so other places can use it; `afar.mjs` makes the whole city seen
   from the air, in three degrees of detail; `stalls.mjs` has carts with twenty-spoked wheels, market stalls, umbrellas, peonies, lanterns and flags; `lanterns.mjs` builds the festival;
