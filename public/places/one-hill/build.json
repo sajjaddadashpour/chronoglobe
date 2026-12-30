@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/one-hill/place.json": "10e6d96d630b6c897874c2288988071e62084a2b353315536aec81027fa38b50",
+  "public/places/one-hill/place.json": "d19b08deecbc70d545af5cc7be0d6a81fe84ed3ad33f1161a28a66d7b9208332",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/one-hill/model.mjs": "60eb4188ba329ddc67c0dbb5c08892432a864539a5244660b296457bf47b922b",
@@ -41,10 +41,10 @@
     "woods"
    ],
    "triangles": 74320288,
-   "bytes": 5579476,
+   "bytes": 5008392,
    "shape": "1e7d5535a077e67765bacf644b6e37d2822e8db601b55cf37bcc36a6bb124442",
    "files": {
-    "model-hill.glb": "6d3224466ee2892efe3dc7ee27c18dc2cbf7c8396e0fd8d93ae622ac27db8c0c",
+    "model-hill.glb": "31fc6468b7b820138c99787042062efd79bf34e32a659a65fcb07d8be4ed1238",
     "walk-hill.json": "2c7d3aec2eedcdb72f945480126bde006932acdf936d14b8462ae36d7c271867",
     "nature-hill.bin.gz": "a9fa573d3a97e1804f623e5b7dda6732361dafd4ec3804c01be084b84d68849e"
    }
@@ -70,10 +70,10 @@
     "woods"
    ],
    "triangles": 80448520,
-   "bytes": 6778768,
+   "bytes": 5743824,
    "shape": "80d86efa1b695b5e3af72d8cd865382048be8a5a925f7bb6c52d689c5c8093c3",
    "files": {
-    "model-town.glb": "224cdcf8c6168281233622fe07f2809892bbc9beef56f354e873443a0857107d",
+    "model-town.glb": "751e956503655f00b8228fb73ac290a7a7104056a22caebd3edc507d40f3bfd3",
     "walk-town.json": "318d5fcccf903b36d4f349829dd67941348fae5ecf69d607cce3078a6d4ec216",
     "nature-town.bin.gz": "7a3dcd4fc9c7fef8cec79a4881fe06f8cef8b0c18aac0c1f3677c0dd90f65bac"
    }
@@ -101,10 +101,10 @@
     "woods"
    ],
    "triangles": 92578640,
-   "bytes": 6805344,
+   "bytes": 5690200,
    "shape": "3ece75e93040d9f0c5c1bf24e9b82656dd1e3e521e46e1b1d4e3c931700057c2",
    "files": {
-    "model-letters.glb": "3b9024a369a652e243dfe556945dcc7fc297326150b0cb56398acf57ba82c746",
+    "model-letters.glb": "3f0153f23713c01cc3bc001eb2464f2191495da602a2ecd480b1fb7594386ad4",
     "walk-letters.json": "28765b0445ec0f9343aaca207e8514d2de06920d459bf7b177e80380858c025e",
     "nature-letters.bin.gz": "08ddf4b8788eeb1d39015595636fb4cf2b20ea46fe2779ad40c1293762f383b6"
    }
@@ -134,10 +134,10 @@
     "woods"
    ],
    "triangles": 78902122,
-   "bytes": 6814004,
+   "bytes": 5707972,
    "shape": "1c239dc4dcc6b116213f901441ad344be98a4a20bee5a0fbb022e1512a63aab9",
    "files": {
-    "model-threshing.glb": "87a2a6e00dfa7aea348a3264a2710d1a2c14b24ea3d51d7d8a7eee1867348107",
+    "model-threshing.glb": "f678138b8809c077c498c0bddb7b514f2561da589e4cd7787c07a29e3c5a3950",
     "walk-threshing.json": "a185b373b82b2acc0d044093d785370f56d434629f1236dec239aa31696caf05",
     "nature-threshing.bin.gz": "592bfd97a153fcf3a6acfa239a477b3f5937f8eae4d62a92ee99c079603a284b"
    }
@@ -170,10 +170,10 @@
     "woods"
    ],
    "triangles": 80004703,
-   "bytes": 7764828,
-   "shape": "13c36cdfc99ea8323e78b312c0a1e6ec72f2220a6c54ca172ff88b45369c2f24",
+   "bytes": 6535928,
+   "shape": "a2a490466225d8a6b5f853290b93aa9ad315b2c6a1a6695683d8766aff0f7a3d",
    "files": {
-    "model-temple.glb": "a6058e93069825db10d8e4292c5544a657efb5685b3743e6cadcfc4fe8f98741",
+    "model-temple.glb": "e238372bf35e4f8e66c2249fb5a4984871d59257d794b19d39b9141f1533be96",
     "walk-temple.json": "bf3a795bf8e709d38f119cf0aefae5bb370005e34f8b75f3012bcbb8839546bd",
     "nature-temple.bin.gz": "699862abd74b0b03b336f99dcd8d20f561760e2608c21af3ff12d6d30f5361d5"
    }
@@ -208,10 +208,10 @@
     "woods"
    ],
    "triangles": 85689190,
-   "bytes": 8637780,
+   "bytes": 7168324,
    "shape": "49c11989684fadac23b1c96c81b3e8a41eaf613a63872c2376354e28f955f4f1",
    "files": {
-    "model-city.glb": "aae916c8abceb30d3d6d25a949b9d9ac9401ad7a1aefa4d2be4d3cf3baf03730",
+    "model-city.glb": "9ad8544f0254a76a44476cb0699bf34957f349b58e4de39be69585b0bd4e63f4",
     "walk-city.json": "b163930a2c4fc4edde01183ef520603bdd5a17251a16329978792fc5b2d5fa65",
     "nature-city.bin.gz": "7492812150350bc74dd69cab6238c88efa8d4e1b3478932717f823ca12008932"
    }
@@ -244,10 +244,10 @@
     "woods"
    ],
    "triangles": 80857468,
-   "bytes": 7794752,
-   "shape": "73a9d515897f02bae9e984c5eec96095ea4f8735aa92efef1fe4ce6d95fd94f6",
+   "bytes": 6539840,
+   "shape": "2f591a06e8f0446f2fe6ee92690c807dfdec4b1922b89153887a6cb3d5a43ac9",
    "files": {
-    "model-fallen.glb": "cda1d383596fb49980541f95a7d4bb77de5789d2f34c60bbe3792219defe175f",
+    "model-fallen.glb": "d31b8f8b631076d25a431963b819ff63520480692a54bf5e526c887f1533bbde",
     "walk-fallen.json": "876513ab7407b64e3ed5aea5a4ebf69b70ef7ffea72a05d4f3165e17029ff5e6",
     "nature-fallen.bin.gz": "7d34e2d18b8212fc5c1e9c925fa300c3da8a660ad6658d186e293ba922d2b938"
    }
@@ -280,10 +280,10 @@
     "woods"
    ],
    "triangles": 79929844,
-   "bytes": 7589340,
-   "shape": "7a4769912213272e056c2a5ae0899bf35fe88764eb603cc21e87b689304b75b0",
+   "bytes": 6343700,
+   "shape": "aa3251dead9eb4b474f5a5b68f68a7750f948916fcf8fe4444a7758fec479f26",
    "files": {
-    "model-return.glb": "1b9ac9f455f30dda7e2b5460397b300699f0972f82143a3c9f1cde258d46e25b",
+    "model-return.glb": "00802f5db99f9c7bfcd709c9d106e471091c845a2cac30846ee0ce52653244c4",
     "walk-return.json": "a9caacfde761a3d3f59570f3d80fa0afb616341fe87452b2cffc7b5555b37ecd",
     "nature-return.bin.gz": "0a2c0f91eb324b73bb2955914a63fdd2a5108c466b3d81386751e59c30fa3645"
    }
@@ -324,10 +324,10 @@
     "woods"
    ],
    "triangles": 78220348,
-   "bytes": 7721320,
-   "shape": "49fb5b172b72ff8193550237b5eec165c5ed815e9bc7318a8257f013662dbf51",
+   "bytes": 6525944,
+   "shape": "8ccbace812874748a2913f0b7eb2a4bd0dfb04cc9327b2348905b74acc0b521f",
    "files": {
-    "model-lights.glb": "b6ada0776acdaf0c9dfccf850468765591ff8f1d70d99eeeb1214679222ed514",
+    "model-lights.glb": "6548004f840c23a31fd5ff8a307db54d443f8caf3db84b947fb163e1ba1df5ff",
     "walk-lights.json": "7c98a546be79401dd50f76ba47359f7b3f3047aad1d907c4ced296f87d5be97f",
     "nature-lights.bin.gz": "95f1ea8fdb2056ad542c09e2bdcb3ae65a037ce7bd90583d6fadfd35047549fe"
    }

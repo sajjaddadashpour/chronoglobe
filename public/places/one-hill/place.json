@@ -2559,7 +2559,7 @@
    "building": "land",
    "name": "The forest in the court",
    "evidence": "illustration",
-   "label": "debated",
+   "label": "unconfirmed-lead",
    "what": "Bushes that had grown up in the court, and a heap of what has been cut.",
    "assumed": [
     "Which bushes: mastic and young oak grow here by themselves.",
@@ -2589,7 +2589,7 @@
    "building": "land",
    "name": "The rooms of the priests, pulled down",
    "evidence": "illustration",
-   "label": "debated",
+   "label": "unconfirmed-lead",
    "what": "Stumps of small rooms along the southern wall of the court.",
    "assumed": [
     "Their place, number and size."
@@ -2654,7 +2654,7 @@
    "building": "land",
    "name": "A girl’s gold",
    "evidence": "excavated",
-   "label": "confirmed",
+   "label": "debated",
    "what": "Two small gold rings with a red stone, an earring with the head of a horned animal, a bead.",
    "assumed": [
     "That they lie together on a stone. They were found one by one, in and under the floors.",
@@ -2671,7 +2671,7 @@
      "says": "The size of the rings."
     }
    ],
-   "why": "Found; why they lay in the floors is an argument, and a good one.",
+   "why": "Found; we could read only news reports by and about the diggers. Why they lay in the floors is an argument, and a good one.",
    "phases": {
     "hill": "absent",
     "town": "absent",
