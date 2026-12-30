@@ -534,3 +534,16 @@ shell of rock, such as the cave, is hidden under single beds.
 - Found: his letters, in Egypt. In the ground of Jerusalem almost nothing of this age, and some say there was no town. The guide says both. Ours: the ruler's house, the press, every face and all clothes.
 - The words quoted are from P. Handcock's translation of 1920, which is free to use.
 - A screenshot taken before the crew has arrived shows an empty court: wait for `window.__crews()`.
+
+## One Hill, the fourth age: the threshing floor, about 1000 BCE
+
+- `threshing.mjs` holds what is new: the stepped stones (`stepped`), the great house on the ridge (`great`), the ditch (`ditch`), the threshing floor beside the rock (`threshing`) and the poor man's yard (`yard`). The
+  land for them is cut by `cuts` in `townplan.mjs`; `NORTH` opens a second way out of the wall in this age only.
+- David is honoured by Jews, Christians and Muslims. He is spoken of and never shown; a test holds that. What belongs to a book is told as the book's word, after the King James Version and Rodwell's Koran of 1861.
+- Found: the stepped stones, large walls above them, the ditch. Argued: the date of all three. The stones and the house can be switched off (`readings`: "Not there yet", "No such house"). Ours: the plan of the house,
+  the bank where the ditch is crossed, the threshing floor, every person. No find can show or deny the threshing floor.
+- The two oxen and the lamb belong to the crew (`threshing_people.py`), not to `sculptures.glb`, so the other ages do not grow by them. A crew may hold any carved shape: `beast` gives it as one coloured part.
+- Two companies may share one set of crew files: give both the same `name`, each with its own `at` and `near`.
+- Keep numbers and verses out of the guide's words, or write them as words. A new entry in `guide.respell` records every clip of the place again.
+- A new age needs `fine.py` before its first pictures: without that file no crew is fetched.
+- In `Geo`, `p` and `n` are stored as x, height, minus y.

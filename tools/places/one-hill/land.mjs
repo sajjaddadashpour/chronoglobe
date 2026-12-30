@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { Geo } from '../lib.mjs';
 import { chart } from '../nature.mjs';
-import { inPool, level, courtyard } from './townplan.mjs';
+import { cuts, inPool, level, courtyard } from './townplan.mjs';
 
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const hash = (x, y, z) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 2147483647 - 58) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); h = Math.imul(h ^ h >>> 16, 2246822519); return ((h ^ h >>> 13) >>> 0) / 2147483648 - 1; };
@@ -44,9 +44,9 @@ export const slope = (x, y, e = 2) => Math.hypot(ground(x + e, y) - ground(x - e
 const soft = new Map(); export const smooth = (x, y) => { const k = x + ',' + y; if (!soft.has(k)) { let z = 0, w = 0; for (let a = -9; a <= 9; a += 3) for (let b = -9; b <= 9; b += 3) { const g = Math.exp(-(a * a + b * b) / 50); z += g * plain(x + a, y + b); w += g; } soft.set(k, z / w); } return soft.get(k); };
 let CHART = [-70, -625, 450, 70], age = 'hill';
 export function setAge(phase) { // each age lies on the same rock; the town has cut terraces, lanes and a pool into it
-  if (phase === age) return; age = phase; const town = phase !== 'hill', pad = phase === 'letters';
-  xs = finer(raw.xs, town ? [[8, 60, 1], [-66, 8, 1.5], [-156, -66, 2.5]] : [[-16, 16, 1], [32, 76, 1]]); ys = finer(raw.ys, town ? [[-545, -490, 1], [-690, -545, 1.5], [-490, -430, 1.5], [-760, -690, 4], [-16, 16, 1]] : [[-620, -500, 1], [-16, 16, 1]]);
-  h = heights(town && ((x, y, z) => x < -170 || x > 80 || y < -775 || y > -415 ? z : pad ? courtyard(x, y, level(x, y, z, smooth(x, y))) : level(x, y, z, smooth(x, y)))); ground = look(xs, ys, h); CHART = town ? [-165, -770, 450, 70] : [-70, -625, 450, 70];
+  if (phase === age) return; age = phase; const town = phase !== 'hill', pad = phase === 'letters', kings = phase === 'threshing';
+  xs = finer(raw.xs, town ? [[8, 60, 1], [-66, 8, 1.5], [-156, -66, 2.5]] : [[-16, 16, 1], [32, 76, 1]]); ys = finer(raw.ys, town ? [[-545, -490, 1], [-690, -545, 1.5], [-490, -430, 1.5], [-760, -690, 4], ...(kings ? [[-430, -365, 1.5], [-26, -16, 1]] : []), [-16, 16, 1]] : [[-620, -500, 1], [-16, 16, 1]]);
+  h = heights(kings ? (x, y, z) => x < -170 || x > 80 || y < -775 || y > -5 ? z : cuts(x, y, y > -415 ? z : level(x, y, z, smooth(x, y))) : town && ((x, y, z) => x < -170 || x > 80 || y < -775 || y > -415 ? z : pad ? courtyard(x, y, level(x, y, z, smooth(x, y))) : level(x, y, z, smooth(x, y)))); ground = look(xs, ys, h); CHART = town ? [-165, -770, 450, 70] : [-70, -625, 450, 70];
 }
 
 export function draw(S) {

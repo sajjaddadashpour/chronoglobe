@@ -1,22 +1,23 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/one-hill/place.json": "d7885ca7df77822e8ec6733b4e6406326eff68439b5d7034440b896096b5f789",
+  "public/places/one-hill/place.json": "36ddc39b6c5a620fabec7eedba4440a51ea8c5edea832354c34a3eedb530dc68",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/one-hill/model.mjs": "01d0fd9f56abcc6093eecb998f9cf0584305b404b8b89083b75355d2f6106787",
+  "tools/places/one-hill/model.mjs": "937362a5dd0220ee00de5315147a878e67565dbd73cf5727d5dae87e718a150e",
   "tools/places/one-hill/terrain.json": "8bd6b638a7cb4cec0769e4dfcb10a26b930338237329f0d8cefcaa98391291ba",
   "public/places/one-hill/reliefs.json": "87d063d796ca95df82f3df074517d81a4b69bb38b767b0ef2b41ad1b8cff528a",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/one-hill/contours.json": "a26e977bd467689758cd3cbb6a4a6cd5c0aacc2df1434efde5d72fc2c6486500",
   "tools/places/one-hill/growth.mjs": "956bb9998617a3347220b9501d4f69c23fd53c7efbc9bb1e5dd3637feb432b53",
-  "tools/places/one-hill/household.mjs": "2e531e349e0e1e9d2df959b2ab76f985ad29950705b258973727aff1ecc07d10",
-  "tools/places/one-hill/land.mjs": "d79c09290704a5ba88ecff66b701c4cfc6b7e26d32d4a00713349d6b2140ff1a",
+  "tools/places/one-hill/household.mjs": "554c141a9b28f61cb12cdc21effaa5bd318275145deb88f64c76c87f7ef55ef2",
+  "tools/places/one-hill/land.mjs": "4a578bc2e79ddab1eec8afdd8c56b6c1b1ac25d2da4749aaa9829d4918d4a13a",
   "tools/places/one-hill/letters.mjs": "6f94fb765c42124c202e2beafbb26def745298113a986139e50db34cf8d8e963",
   "tools/places/one-hill/life.mjs": "819a5a8029fc4f2473fdde83c44db98a64f7913531fdfcddefc5d3913f94ee2c",
   "tools/places/one-hill/rocks.mjs": "26881b7adb147a78473886f9bdc97eb0ab74826e493a269dca7a00534ff7fc7f",
-  "tools/places/one-hill/town.mjs": "777e3bb52d8764e6d27cac5ccaa2fc47e94ccecfaf84d8b11999648cba18bea7",
-  "tools/places/one-hill/townplan.mjs": "36f145af8756cc270e5a1c02bbb5ba38cf5e3ac95eeb377f168f0b888235e98a",
+  "tools/places/one-hill/threshing.mjs": "9a1694ea3608e94100cce93d19d5dab699a4b2cc88838c6f0d5be140adccb9f5",
+  "tools/places/one-hill/town.mjs": "037498f07e80659154a5ff36ea697eb7bdfeaeeea711dd14cb5df9d406577e40",
+  "tools/places/one-hill/townplan.mjs": "f6e528c6e3d803b0a8263868b3b560f5dce0fc6b59ada8d906e53ebd829fbe71",
   "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8"
  },
  "phases": {
@@ -100,6 +101,39 @@
     "model-letters.glb": "89a60521b86371add4642bc4de123e72be65fc21c227b1234642d1d77c71a6df",
     "walk-letters.json": "28765b0445ec0f9343aaca207e8514d2de06920d459bf7b177e80380858c025e",
     "nature-letters.bin.gz": "08ddf4b8788eeb1d39015595636fb4cf2b20ea46fe2779ad40c1293762f383b6"
+   }
+  },
+  "threshing": {
+   "elements": [
+    "animals",
+    "ditch",
+    "fields",
+    "flowers",
+    "great-house",
+    "herds",
+    "hill",
+    "household",
+    "houses",
+    "lanes",
+    "people",
+    "rock-pool",
+    "rocks",
+    "scrub",
+    "spring",
+    "spring-tower",
+    "stepped-stones",
+    "summit",
+    "threshing-floor",
+    "town-wall",
+    "woods"
+   ],
+   "triangles": 78170742,
+   "bytes": 6801676,
+   "shape": "f25d4e2711e10da8eb5b61198fb31dc1403c0bec10410a0855db60618988febf",
+   "files": {
+    "model-threshing.glb": "2ef02242201c44bb68e48a0fe3110f9ad8e1978e54ae97922c8695a0655a7e0e",
+    "walk-threshing.json": "a185b373b82b2acc0d044093d785370f56d434629f1236dec239aa31696caf05",
+    "nature-threshing.bin.gz": "592bfd97a153fcf3a6acfa239a477b3f5937f8eae4d62a92ee99c079603a284b"
    }
   }
  }

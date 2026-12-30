@@ -18,6 +18,8 @@
    "shadow": {"at": [40, -520], "r": 95, "follow": true}
   }},
   "_doc2": "The letters: the same hour, on a morning in early September. The grass is dry and the grapes are ripe.",
-  "letters": {"light": {"sun_colour": [4.05, 3.4, 2.5]}, "view": {"nature": {"thick": 3, "growth": [0.04, 0.10, 0.17], "green": [0.215, 0.18, 0.075], "straw": [0.37, 0.29, 0.135], "sedge": [0.09, 0.115, 0.034], "gust": 0.7, "pebble": [3, 3.2, 1.4, 0.35], "soil": [1.12, 1.12, 1.12, 0], "brook": [0, 0.05, 0.55, 2.2], "peat": [1.0, 0.5, 0.62], "peatdeep": [0.03, 0.07, 0.06]}, "shadow": {"at": [40, -520], "r": 95, "follow": true}}}
+  "letters": {"light": {"sun_colour": [4.05, 3.4, 2.5]}, "view": {"nature": {"thick": 3, "growth": [0.04, 0.10, 0.17], "green": [0.215, 0.18, 0.075], "straw": [0.37, 0.29, 0.135], "sedge": [0.09, 0.115, 0.034], "gust": 0.7, "pebble": [3, 3.2, 1.4, 0.35], "soil": [1.12, 1.12, 1.12, 0], "brook": [0, 0.05, 0.55, 2.2], "peat": [1.0, 0.5, 0.62], "peatdeep": [0.03, 0.07, 0.06]}, "shadow": {"at": [40, -520], "r": 95, "follow": true}}},
+  "_doc3": "About 1000 BCE: the same hour, on a morning in early June, when the wheat is threshed. The grass is nearly dry.",
+  "threshing": {"light": {"sun_colour": [4.0, 3.42, 2.6]}, "view": {"nature": {"thick": 3, "growth": [0.05, 0.12, 0.20], "green": [0.16, 0.165, 0.055], "straw": [0.335, 0.265, 0.115], "sedge": [0.09, 0.115, 0.034], "gust": 0.7, "pebble": [3, 3.2, 1.4, 0.35], "soil": [1.12, 1.12, 1.12, 0], "brook": [0, 0.05, 0.55, 2.2], "peat": [1.0, 0.5, 0.62], "peatdeep": [0.03, 0.07, 0.06]}, "shadow": {"at": [40, -480], "r": 95, "follow": true}}}
  }
 }

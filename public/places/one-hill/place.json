@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -105,7 +105,7 @@
    "id": "letters",
    "name": "The letters to Egypt",
    "from": -1450,
-   "to": null,
+   "to": -1051,
    "year": -1350,
    "date": "about 1350 BCE, a morning at the grape harvest",
    "text": "The town about 1350 BCE, when its ruler wrote to Pharaoh for help. Almost nothing of it has been found in the ground, but we can read his letters.",
@@ -138,6 +138,46 @@
     "handcock",
     "naaman-shephelah",
     "it-is-there"
+   ]
+  },
+  {
+   "id": "threshing",
+   "name": "The threshing floor",
+   "from": -1050,
+   "to": null,
+   "year": -1000,
+   "date": "about 1000 BCE, a morning at the wheat threshing",
+   "text": "The hill about 1000 BCE, the time of David: a small town, great walls whose age is argued, a ditch, and a farmer who threshes wheat beside the bare rock.",
+   "start": {
+    "at": [
+     214,
+     -459
+    ],
+    "look": [
+     0,
+     -455,
+     -56
+    ],
+    "above": {
+     "from": [
+      240,
+      -690,
+      70
+     ],
+     "look": [
+      -10,
+      -440,
+      -62
+     ],
+     "r": 420,
+     "secs": 16
+    }
+   },
+   "sources": [
+    "radiocarbon",
+    "steiner",
+    "kjv",
+    "rodwell"
    ]
   }
  ],
@@ -190,7 +230,8 @@
    "phases": {
     "hill": "standing",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "dates": "reconstructed"
   },
@@ -222,7 +263,8 @@
    "phases": {
     "hill": "standing",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "dates": "reconstructed"
   },
@@ -249,7 +291,8 @@
    "phases": {
     "hill": "standing",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -282,7 +325,8 @@
    "phases": {
     "hill": "standing",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "dates": "reconstructed"
   },
@@ -313,7 +357,8 @@
    "phases": {
     "hill": "standing",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "readings": [
     {
@@ -354,7 +399,8 @@
    "phases": {
     "hill": "standing",
     "town": "absent",
-    "letters": "absent"
+    "letters": "absent",
+    "threshing": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -377,7 +423,8 @@
    "phases": {
     "hill": "standing",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -404,7 +451,8 @@
    "phases": {
     "hill": "standing",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -431,7 +479,8 @@
    "phases": {
     "hill": "standing",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    }
   },
   {
@@ -453,7 +502,8 @@
    "phases": {
     "hill": "absent",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -481,7 +531,8 @@
    "phases": {
     "hill": "absent",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -505,7 +556,8 @@
    "phases": {
     "hill": "standing",
     "town": "absent",
-    "letters": "absent"
+    "letters": "absent",
+    "threshing": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -539,7 +591,8 @@
    "phases": {
     "hill": "absent",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "readings": [
     {
@@ -590,7 +643,8 @@
    "phases": {
     "hill": "absent",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "readings": [
     {
@@ -637,7 +691,8 @@
    "phases": {
     "hill": "absent",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "dates": "reconstructed"
   },
@@ -660,7 +715,8 @@
    "phases": {
     "hill": "absent",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -688,7 +744,8 @@
    "phases": {
     "hill": "absent",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -711,7 +768,8 @@
    "phases": {
     "hill": "absent",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -738,7 +796,8 @@
    "phases": {
     "hill": "absent",
     "town": "standing",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -771,7 +830,8 @@
    "phases": {
     "hill": "absent",
     "town": "absent",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "absent"
    }
   },
   {
@@ -793,7 +853,8 @@
    "phases": {
     "hill": "absent",
     "town": "absent",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "absent"
    }
   },
   {
@@ -825,7 +886,193 @@
    "phases": {
     "hill": "absent",
     "town": "absent",
-    "letters": "standing"
+    "letters": "standing",
+    "threshing": "absent"
+   }
+  },
+  {
+   "id": "stepped-stones",
+   "building": "land",
+   "name": "The stepped stones",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A coat of field stones over the eastern slope, course behind course, 27 metres high or more and about 40 metres wide at the top.",
+   "assumed": [
+    "Every single stone.",
+    "The slope beneath it. On our ground the coat is less high than the real one.",
+    "How its edges looked."
+   ],
+   "sources": [
+    {
+     "id": "steiner",
+     "says": "Its size, and why she would date it later."
+    },
+    {
+     "id": "stepped",
+     "says": "Dates from the 12th to the 9th century BCE. The upper part may be much younger."
+    }
+   ],
+   "why": "That it is there is certain. When it was built is argued: before David, in David’s time, or a century after.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "standing"
+   },
+   "readings": [
+    {
+     "id": "early",
+     "name": "Already there, about 1000 BCE",
+     "says": "Jodi Magness, Amihai Mazar and Jane Cahill date it to the 12th or 11th century BCE; Kathleen Kenyon and Eilat Mazar to the 10th.",
+     "sources": [
+      "stepped"
+     ]
+    },
+    {
+     "id": "late",
+     "name": "Not there yet",
+     "says": "Margreet Steiner leans to the 9th century BCE. On this reading the slope below the wall is still bare on this morning.",
+     "sources": [
+      "steiner",
+      "stepped"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "great-house",
+   "building": "land",
+   "name": "The great house on the ridge",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "One house of two floors on walls of large stones, just behind the stepped stones.",
+   "assumed": [
+    "The whole plan, the height, the doors and the windows.",
+    "That the walls belong to one building."
+   ],
+   "sources": [
+    {
+     "id": "large",
+     "says": "Walls up to 7 metres thick, found from 2005 on, and four ways to read them."
+    },
+    {
+     "id": "mazar-palace",
+     "says": "The digger’s own question."
+    }
+   ],
+   "why": "Large walls were found here. Whose they were, how old they are, and whether they belong together is argued.",
+   "readings": [
+    {
+     "id": "one",
+     "name": "One great house, about 1000 BCE",
+     "says": "Eilat Mazar, who dug here, held that these walls were the palace of King David. Amihai Mazar thinks that they may be older: the stronghold of the Jebusites.",
+     "sources": [
+      "large",
+      "mazar-palace"
+     ]
+    },
+    {
+     "id": "none",
+     "name": "No such house",
+     "says": "Israel Finkelstein, David Ussishkin and others see pieces of several buildings, most of them from much later times. On this reading the place on the ridge is open on this morning.",
+     "sources": [
+      "large"
+     ]
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "standing"
+   }
+  },
+  {
+   "id": "ditch",
+   "building": "land",
+   "name": "The ditch",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A ditch through the ridge, about 30 metres wide and 6 to 9 metres deep, with steep sides cut in the rock. It was followed for at least 70 metres.",
+   "assumed": [
+    "That it was already there about 1000 BCE.",
+    "Its eastern end, and the bank where we cross.",
+    "The rubble on its floor."
+   ],
+   "sources": [
+    {
+     "id": "ditch-news",
+     "says": "Its size, and that its beginning is not dated."
+    },
+    {
+     "id": "ditch-reading",
+     "says": "In use by the late 9th century BCE at the latest."
+    }
+   ],
+   "why": "The ditch is certain. When it was begun is not.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "threshing-floor",
+   "building": "land",
+   "name": "The threshing floor",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A round floor of beaten earth with an edge of stones, wheat and straw, a sledge of boards, a fork, a balance with cut silver.",
+   "assumed": [
+    "All of it, and its place beside the rock."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "2 Samuel 24 and 1 Chronicles 21: the threshing floor of Araunah, also called Ornan, the Jebusite. 2 Chronicles 3:1 puts the Temple there."
+    }
+   ],
+   "why": "It is known from holy books, not from the ground. The rock has never been dug, so nothing can show or deny it.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "standing"
+   }
+  },
+  {
+   "id": "farm-people",
+   "building": "land",
+   "name": "The farmer and his company, the poor man, the girl and her lamb",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "An older farmer, a young man with a fork, a boy on the sledge, a woman with a sieve, two oxen. In the lane a poor man, a girl and a lamb.",
+   "assumed": [
+    "Every face, body and pose. None of them is a portrait.",
+    "That a woman worked with them. The book names four sons."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "Ornan was threshing wheat, and his four sons with him. The story of the one ewe lamb is in 2 Samuel 12."
+    },
+    {
+     "id": "rodwell",
+     "says": "The story of the one ewe, in Sura 38."
+    },
+    {
+     "id": "timna",
+     "says": "Woollen cloth of this time, with stripes of red and blue."
+    }
+   ],
+   "why": "We do not show King David. Jews, Christians and Muslims all honour him, and nobody knows what he looked like.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "standing"
    }
   }
  ],
@@ -900,6 +1147,35 @@
    "sources": [
     "regev"
    ]
+  },
+  {
+   "name": "King David",
+   "why": "We speak of him and do not show him. No picture of him from his time is known, and many people hold that a prophet should not be pictured.",
+   "sources": [
+    "kjv",
+    "rodwell"
+   ]
+  },
+  {
+   "name": "A town under the later platform",
+   "why": "Some scholars think that the oldest town did not lie by the spring but on the top of the hill, under the platform of today. Nobody can dig there, so it cannot be tested.",
+   "sources": [
+    "old-core"
+   ]
+  },
+  {
+   "name": "The first letters",
+   "why": "A jar from the 11th or 10th century BCE, found south of the platform, carries a few scratched letters. They have been read in at least seven ways.",
+   "sources": [
+    "pithos"
+   ]
+  },
+  {
+   "name": "How the town was taken",
+   "why": "The book speaks of a word that the King James Version gives as gutter. Some think of a shaft to the water. What it means is not settled.",
+   "sources": [
+    "kjv"
+   ]
   }
  ],
  "marks": [],
@@ -919,7 +1195,12 @@
   "people",
   "ruler-house",
   "press",
-  "court-people"
+  "court-people",
+  "stepped-stones",
+  "great-house",
+  "ditch",
+  "threshing-floor",
+  "farm-people"
  ],
  "finds": [],
  "music": [],
@@ -1098,6 +1379,22 @@
     "gazelle-graze",
     26,
     -219,
+    3.6,
+    1
+   ]
+  ],
+  "threshing": [
+   [
+    "gazelle",
+    46,
+    -196,
+    2.2,
+    1
+   ],
+   [
+    "gazelle-graze",
+    42,
+    -201,
     3.6,
     1
    ]
@@ -2336,6 +2633,428 @@
      }
     ]
    }
+  ],
+  "threshing": [
+   {
+    "title": "The most argued years",
+    "at": [
+     206,
+     -457
+    ],
+    "look": [
+     0,
+     -455,
+     -56
+    ],
+    "via": [],
+    "elements": [
+     "town-wall",
+     "houses",
+     "stepped-stones",
+     "great-house"
+    ],
+    "text": "This is Jerusalem, seen from the Mount of Olives, about one thousand before the Common Era. Three hundred and fifty years have passed since the letters. It is a small town, perhaps two thousand people. No other years of this hill are argued over so much, because this is the time of David. For Jews he is the king who sang the psalms. For Christians, the forefather of Jesus. For Muslims, the prophet Dawud. Nothing found so far names him in his own lifetime. So we will say each time what is found, what is argued, and what is believed. We speak of him, but we do not show him.",
+    "know": "The number of people is an estimate. A wall stood here long before, and whether it was still in use is not certain.",
+    "shows": [
+     {
+      "on": "It is a small town",
+      "look": [
+       -20,
+       -500,
+       -62
+      ]
+     },
+     {
+      "on": "So we will say each time",
+      "look": [
+       -4,
+       -452,
+       -52
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The stepped stones",
+    "at": [
+     25.6,
+     -477.4
+    ],
+    "look": [
+     11.5,
+     -468.5,
+     -66
+    ],
+    "via": [
+     [
+      180,
+      -462
+     ],
+     [
+      140,
+      -454
+     ],
+     [
+      108,
+      -458
+     ],
+     [
+      84,
+      -470
+     ],
+     [
+      66,
+      -484
+     ],
+     [
+      50,
+      -488
+     ],
+     [
+      34,
+      -484
+     ]
+    ],
+    "elements": [
+     "stepped-stones",
+     "great-house",
+     "town-wall"
+    ],
+    "text": "A coat of stones lies over the slope. This is found, and it still stands: twenty-seven metres high, and forty wide at the top. When it was built is argued. Some say before David, when the Jebusites held the town. Some say in his time, some a hundred years later. What it was for is clearer: it held the hill together, so that something heavy could stand above. Each stone was lifted by somebody, carried by somebody, and set down with care. About the names of the kings, people argue. For the names of the carriers, hardly anyone asks. So let us ask, and be quiet for a moment.",
+    "know": "Our coat is less high than the real one, because the old slope is known only roughly. The original can be visited.",
+    "shows": [
+     {
+      "on": "A coat of stones lies",
+      "look": [
+       11,
+       -466,
+       -65
+      ]
+     },
+     {
+      "on": "What it was for",
+      "look": [
+       6,
+       -464,
+       -57
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Two peoples, one lane",
+    "at": [
+     -13.5,
+     -503.9
+    ],
+    "look": [
+     -22,
+     -502.5,
+     -64
+    ],
+    "via": [
+     [
+      34,
+      -484
+     ],
+     [
+      40,
+      -492
+     ],
+     [
+      44,
+      -497.5
+     ],
+     [
+      28,
+      -500
+     ],
+     [
+      14,
+      -503
+     ],
+     [
+      2,
+      -503.5
+     ]
+    ],
+    "elements": [
+     "lanes",
+     "houses",
+     "people",
+     "household"
+    ],
+    "text": "The book of Samuel tells that David took this town from the Jebusites. How many people died that day, it does not say. In the ground, we know of no burnt layer that would show it. Somebody will have wept. In every war somebody does. But then comes a line that is easy to miss, in the book of Joshua: the Jebusites dwell with the children of Judah at Jerusalem unto this day. The town was not emptied. Both peoples lived in the same lanes and drank from the same spring. How it felt for those who had lost, we are not told. But they stayed, and they were neighbours.",
+    "know": "The line is in Joshua, chapter fifteen. The taking of the town is in the second book of Samuel, chapter five. The lane and the women are ours.",
+    "shows": [
+     {
+      "on": "But then comes a line",
+      "look": [
+       -18.1,
+       -504,
+       -64.9
+      ]
+     },
+     {
+      "on": "But they stayed",
+      "look": [
+       -18.1,
+       -504,
+       -64.9
+      ]
+     }
+    ]
+   },
+   {
+    "title": "One lamb",
+    "at": [
+     -31.9,
+     -503.9
+    ],
+    "look": [
+     -33.76,
+     -501.68,
+     -62.6
+    ],
+    "via": [
+     [
+      -20,
+      -504.4
+     ]
+    ],
+    "elements": [
+     "farm-people",
+     "houses",
+     "household"
+    ],
+    "text": "A poor man, his daughter and a lamb. Two holy books know this story. In the book of Samuel, a prophet tells it to King David. A rich man has many flocks. A poor man has nothing, save one little ewe lamb, that was unto him as a daughter. The rich man takes it. David is angry, until the prophet says: Thou art the man. In the Qur’an two men come to David. One has ninety-nine ewes, the other has one, and the first wants that too. David judges, sees that he is being tested, and bows down. Two books, one question for the powerful: what may you take from the weak?",
+    "know": "Second book of Samuel, chapter twelve. Qur’an, Sura thirty-eight. How David was tested, readers of the Qur’an explain in different ways.",
+    "shows": [
+     {
+      "on": "A poor man, his",
+      "look": [
+       -33.76,
+       -501.68,
+       -62.6
+      ]
+     },
+     {
+      "on": "In the Qur’an two men",
+      "look": [
+       -33.76,
+       -501.68,
+       -62.9
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A palace, or not",
+    "at": [
+     -49.5,
+     -453.2
+    ],
+    "look": [
+     -37,
+     -447.6,
+     -50.7
+    ],
+    "via": [
+     [
+      -34,
+      -505.2
+     ],
+     [
+      -52,
+      -507
+     ],
+     [
+      -72,
+      -508
+     ],
+     [
+      -67,
+      -484
+     ],
+     [
+      -61,
+      -463
+     ],
+     [
+      -54,
+      -455
+     ]
+    ],
+    "elements": [
+     "great-house",
+     "town-wall"
+    ],
+    "text": "Here on the ridge, in two thousand and five, the archaeologist Eilat Mazar found walls of great stones. She believed that this was the palace of King David. Others answered: a stronghold of the Jebusites, older than David. Others again: pieces of several houses, most of them later. We built it, and you can take it away: touch the house, and choose the other reading. There is one more witness, a stone from Dan, in the north. An enemy king had it cut, a century or two after this morning, to boast of his victories. Most scholars read on it: House of David. The oldest word about this family comes from an enemy.",
+    "know": "Everything above the lowest stones is ours. A few scholars read the words on the stone differently.",
+    "shows": [
+     {
+      "on": "Here on the ridge",
+      "look": [
+       -37.5,
+       -448.4,
+       -51.5
+      ]
+     },
+     {
+      "on": "We built it",
+      "look": [
+       -37,
+       -446.5,
+       -49.5
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The ditch",
+    "at": [
+     -30,
+     -403.2
+    ],
+    "look": [
+     -62,
+     -386,
+     -56.5
+    ],
+    "via": [
+     [
+      -52.5,
+      -440
+     ],
+     [
+      -52.4,
+      -428
+     ],
+     [
+      -44,
+      -412
+     ]
+    ],
+    "elements": [
+     "ditch"
+    ],
+    "text": "North of the town the ridge is cut in two. The ditch is thirty metres wide, and as deep as a house of two or three floors. About two hundred years after this morning it was there, at the latest. Who began it, and when, is open. Nature may have helped. On this side lies the town. On the other side lies the open hill, with the bare rock at its top. How people crossed, nobody has found; the bank to the right is our guess. A ditch says: up to here is us, and over there are the others. We are going across. On the other side, somebody is making bread.",
+    "know": "That it was already open in this century is possible, not shown.",
+    "shows": [
+     {
+      "on": "North of the town",
+      "look": [
+       -62,
+       -388,
+       -55
+      ]
+     },
+     {
+      "on": "We are going across",
+      "look": [
+       2,
+       -385,
+       -46
+      ]
+     }
+    ]
+   },
+   {
+    "title": "At a price",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     -3,
+     -15.5,
+     -1.2
+    ],
+    "via": [
+     [
+      -20,
+      -406
+     ],
+     [
+      -4,
+      -406
+     ],
+     [
+      4,
+      -402
+     ],
+     [
+      4,
+      -370
+     ],
+     [
+      2,
+      -352
+     ],
+     [
+      6,
+      -300
+     ],
+     [
+      22,
+      -226
+     ],
+     [
+      24,
+      -150
+     ],
+     [
+      28,
+      -70
+     ],
+     [
+      20,
+      -40
+     ]
+    ],
+    "elements": [
+     "threshing-floor",
+     "farm-people",
+     "summit",
+     "herds"
+    ],
+    "text": "The same rock, and beside it a farmer threshes wheat. The book of Samuel calls him Araunah the Jebusite. It tells of a plague, with seventy thousand dead, and that it stopped here. David comes up and asks for this floor. Take it, says the farmer, and the oxen too. But the king answers: Nay; but I will surely buy it of thee at a price. Fifty shekels of silver. Nothing in the ground can show that it happened. It is believed. For Jews and Christians, the story of the Temple begins here. Not with a battle. With wheat, and a fair price between two peoples. Remember this morning, too.",
+    "know": "Second book of Samuel, chapter twenty-four. In Chronicles he is called Ornan, and the price is higher. The number of the dead is the book’s own.",
+    "shows": [
+     {
+      "on": "The same rock, and beside",
+      "look": [
+       0,
+       -20.5,
+       -1.2
+      ]
+     },
+     {
+      "on": "Fifty shekels of silver",
+      "look": [
+       6.3,
+       -17.4,
+       -1.9
+      ]
+     },
+     {
+      "on": "It is believed",
+      "look": [
+       0,
+       0,
+       -0.7
+      ]
+     },
+     {
+      "on": "With wheat, and a fair",
+      "look": [
+       -2,
+       -19,
+       -1.2
+      ]
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -2694,6 +3413,110 @@
    "cite": "Military musicians showing Nubian and Egyptian styles, facsimile from the tomb of Tjeneny, The Metropolitan Museum of Art",
    "url": "https://www.metmuseum.org/art/collection/search/557733",
    "note": "Soldiers from Nubia in Egyptian service, about 1396 to 1386 BCE."
+  },
+  {
+   "id": "radiocarbon",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "J. Regev and others, Radiocarbon chronology of Iron Age Jerusalem, PNAS 2024",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11087761/",
+   "note": "103 dates from the old town. Almost a fifth fall between the 12th and the 10th century BCE. The authors write of widespread occupation of a character not yet known."
+  },
+  {
+   "id": "steiner",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "M. Steiner, Jerusalem in the tenth and ninth centuries BCE, The Bible and Interpretation",
+   "url": "https://bibleinterp.arizona.edu/articles/Steiner-10th-9th_Century",
+   "note": "Size of the stepped stones, a small town of not more than about two thousand people, and doubts about earlier dates."
+  },
+  {
+   "id": "stepped",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Stepped Stone Structure, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stepped_Stone_Structure",
+   "note": "The dates that have been proposed, and by whom."
+  },
+  {
+   "id": "large",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Large Stone Structure, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Large_Stone_Structure",
+   "note": "The dig of Eilat Mazar, the thick walls, and the answers of other archaeologists."
+  },
+  {
+   "id": "mazar-palace",
+   "tier": "general",
+   "opened": "excerpt",
+   "cite": "Did Eilat Mazar find David’s palace? Biblical Archaeology Review",
+   "url": "https://library.biblicalarchaeology.org/article/did-eilat-mazar-find-davids-palace/",
+   "note": "We could read only the opening."
+  },
+  {
+   "id": "ditch-news",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Giant moat found separating the City of David from the Temple Mount, HeritageDaily, 2024",
+   "url": "https://www.heritagedaily.com/2024/07/giant-moat-found-separating-the-city-of-david-from-temple-mount/152674",
+   "note": "Width, depth and length of the ditch, and that its beginning is not dated."
+  },
+  {
+   "id": "ditch-reading",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Jerusalem in Brief, Approaching Jerusalem",
+   "url": "https://approachingjerusalem.substack.com/p/jerusalem-in-brief-1",
+   "note": "A summary of the scholarly article of Gadot, Bocher, Freud and Shalev, 2023: in use by the late 9th century BCE at the latest."
+  },
+  {
+   "id": "old-core",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "I. Finkelstein, I. Koch and O. Lipschits, The mound on the mount, Journal of Hebrew Scriptures 11, 2011",
+   "url": "https://jhsonline.org/index.php/jhs/article/download/11527/8845",
+   "note": "The idea that the oldest town lay under the later platform."
+  },
+  {
+   "id": "dan",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Tel Dan stele, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tel_Dan_stele",
+   "note": "The stone of an enemy king, about 870 to 750 BCE, and the words that most scholars read as House of David."
+  },
+  {
+   "id": "timna",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "N. Sukenik and others, Early evidence of royal purple dyed textile from Timna Valley, PLOS ONE 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7842898",
+   "note": "Woollen cloth of about 1000 BCE: red and blue from plants, tassels, and purple for the very rich."
+  },
+  {
+   "id": "pithos",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ophel pithos, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ophel_pithos",
+   "note": "A few letters scratched on a jar, the oldest alphabet writing found in the city, and its many readings."
+  },
+  {
+   "id": "kjv",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The King James Version of the Bible, 1611, Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/10",
+   "note": "Joshua 15:63; 2 Samuel 5, 12 and 24; 1 Chronicles 21; 2 Chronicles 3:1. The words we quote are from here."
+  },
+  {
+   "id": "rodwell",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "J. M. Rodwell, The Koran, 1861, Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/2800",
+   "note": "Sura 38, verses 20 to 25: the two men who come to David, the ninety-nine ewes and the one."
   }
  ],
  "crews": [
@@ -2931,6 +3754,106 @@
      -494.6,
      -58.33,
      -1.33,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "threshing",
+   "element": "farm-people",
+   "phases": [
+    "threshing"
+   ],
+   "at": [
+    -16,
+    -505
+   ],
+   "near": 60,
+   "who": [
+    [
+     "father",
+     -34.75,
+     -501.95,
+     -62.99,
+     0.27,
+     1
+    ],
+    [
+     "girl",
+     -33.19,
+     -501.41,
+     -62.98,
+     -2.7,
+     1
+    ],
+    [
+     "lamb",
+     -33.76,
+     -501.68,
+     -62.98,
+     -0.16,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "threshing",
+   "element": "farm-people",
+   "phases": [
+    "threshing"
+   ],
+   "at": [
+    0,
+    -20
+   ],
+   "near": 150,
+   "who": [
+    [
+     "ox",
+     0.53,
+     -23.02,
+     -1.85,
+     0.96,
+     1
+    ],
+    [
+     "ox",
+     1.57,
+     -23.7,
+     -1.85,
+     0.98,
+     1
+    ],
+    [
+     "driver",
+     -0.54,
+     -25.62,
+     -1.72,
+     0.96,
+     1
+    ],
+    [
+     "winnower",
+     -3.84,
+     -17.57,
+     -1.85,
+     0.39,
+     1
+    ],
+    [
+     "sifter",
+     -6.02,
+     -20.14,
+     -1.85,
+     0.53,
+     1
+    ],
+    [
+     "farmer",
+     5.2,
+     -17.24,
+     -1.85,
+     -0.43,
      1
     ]
    ]

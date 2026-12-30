@@ -13,6 +13,7 @@ apadana ˌ æ p ə d ˈ ɑ n ə
 appian ˈ æ p i ə n
 arabians ə ɹ ˈ A b j ə n z
 arachosians ˌ æ ɹ ə k ˈ O ʒ ə n z
+araunah ə ɹ ˈ ɔ n ə
 archaeologists ˌ ɑ ɹ k i ˈ ɑ l ə ʤ ᵻ s t s
 aretas ˈ æ ɹ ə t ə s
 arguments ˈ ɑ ɹ ɡ j ə m ə n t s
@@ -50,6 +51,7 @@ bingham b ˈ ɪ ŋ ə m
 bingham's b ˈ ɪ ŋ ə m z
 birgitta b ɪ ɹ ɡ ˈ i t ə
 bluestones b l ˈ u s t ˌ O n z
+book's b ˈ ʊ k s
 bull's b ˈ ʊ l z
 butternuts b ˈ ʌ ɾ ə ɹ n ˌ ʌ t s
 byrsa b ˈ ɜ ɹ s ə
@@ -57,6 +59,7 @@ cappadocians k ˌ æ p ə d ˈ O ʃ ə n z
 caravans k ˈ æ ɹ ə v ˌ æ n z
 carians k ˈ ɛ ɹ i ə n z
 carpets k ˈ ɑ ɹ p ə t s
+carriers k ˈ æ ɹ i ə ɹ z
 carries k ˈ ɛ ɹ i z
 carthaginians k ˌ ɑ ɹ θ ə ʤ ˈ ɪ n i ə n z
 carthago k ɑ ɹ t ˈ ɑ ɡ O
@@ -86,6 +89,7 @@ cusco k ˈ u s k O
 daeza d ˈ A z ə
 daguan d ɑ ɡ w ˈ ɑ n
 darius d ə ɹ ˈ I ə s
+dawud d ɑ w ˈ u d
 days d ˈ A z
 decades d ˈ ɛ k ˌ A d z
 delenda d ə l ˈ ɛ n d ə
@@ -159,6 +163,8 @@ ingstad ˈ ɪ ŋ s t ɑ d
 intihuatana ˌ ɪ n t i w ə t ˈ ɑ n ə
 ionians I ˈ O n i ə n z
 irdabama ˌ ɪ ɹ d ə b ˈ ɑ m ə
+jebusite ʤ ˈ ɛ b j ə s ˌ I t
+jebusites ʤ ˈ ɛ b j ə s ˌ I t s
 jewels ʤ ˈ u ᵊ l z
 josephus ʤ O s ˈ i f ə s
 karl k ˈ ɑ ɹ l
@@ -191,6 +197,7 @@ masons m ˈ A s ᵊ n z
 materials m ə t ˈ ɪ ɹ i ə l z
 matezzish m ˌ ɑ t ɛ z ˈ i ʃ
 mau m ˈ W
+mazar m ə z ˈ ɑ ɹ
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 meleke m ə l ˈ ɛ k ə
 mended m ˈ ɛ n d ᵻ d
@@ -226,6 +233,7 @@ opens ˈ O p ə n z
 opinions ə p ˈ ɪ n j ə n z
 origins ˈ ɔ ɹ ə ʤ ə n z
 orkney ˈ ɔ ɹ k n i
+ornan ˈ ɔ ɹ n ə n
 outcasts ˈ W t k ˌ æ s t s
 ovens ˈ ʌ v ə n z
 pachacuti p ˌ ɑ ʧ ə k ˈ u t i
@@ -255,10 +263,12 @@ prisoners p ɹ ˈ ɪ z ə n ə ɹ z
 promised p ɹ ˈ ɑ m ᵻ s t
 promises p ɹ ˈ ɑ m ə s ᵻ z
 provinces p ɹ ˈ ɑ v ᵊ n s ᵻ z
+psalms s ˈ ɑ m z
 puts p ˈ ʊ t s
 pytharchos p ˈ I θ ɑ ɹ k ˌ O s
 qart k ˈ ɑ ɹ t
 quarries k w ˈ ɔ ɹ i z
+qur'an k ə ɹ ˈ ɑ n
 ramilisonina ɹ ˌ ɑ m i l ˌ i s ʊ n ˈ i n ə
 ravana ɹ ˈ ɑ v ə n ə
 reasons ɹ ˈ i z ə n z
@@ -346,6 +356,7 @@ volumes v ˈ ɑ l j u m z
 waited w ˈ A ɾ ᵻ d
 wallace w ˈ ɔ l ə s
 wanted w ˈ ɑ n t ᵻ d
+wants w ˈ ɑ n t s
 warren's w ˈ ɔ ɹ ə n z
 warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
 washed w ˈ ɑ ʃ t
