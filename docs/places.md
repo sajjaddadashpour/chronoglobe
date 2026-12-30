@@ -496,6 +496,34 @@ The finished stones at midwinter sunset, where the walk opens, and the village a
 - To check: the volume on Durrington Walls that is announced for 2027. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
 
 
+## Khortytsia: sources and what still needs checking
+
+The Church of the Intercession in the rebuilt Sich on Khortytsia, Zaporizhzhia, on the feast of Pokrova (13 stops); the same ground on the afternoon of
+18 December 2026, after a Russian drone had set the church on fire (5 stops); and the island about 950, with the great oak of the emperor's book and the boats of the Rus (3 stops).
+
+- Say it plainly everywhere: the church and the fort were a modern picture of the Cossack past, built from 2004 to 2009. No Sich stood on this exact spot. The church followed
+  the Trinity Church of Pustoviitivka (1773). What was lost in 2026 was a young building, and a parish church in use.
+- Cause of the fire: the National Police of Ukraine found a fragment of a Russian drone and named its hit on the roof as the cause. Early reports, and the bishop's statement of the same day,
+  still spoke of a short circuit, before the fragment was found; the guide says whose finding the cause is. The police did not name the type of drone, and we found no Russian statement about the church. If the inquiry adds something, change stop 2 of `after`.
+- Plan: Overture Maps, release of 16 December 2026 (OpenStreetMap, ODbL). Heights of the land: Copernicus GLO-30. The church was measured by us from three open photographs, looked at and not copied.
+  The published size is 18.7 by 10.8 m; the outline on the map is 20.5 m long, probably with the eaves or the flared foot. We follow the map, which also gives the published 27 m.
+- Two photographs by the National Police of Ukraine (CC BY 4.0, Wikimedia Commons) are shown on cards in the ruin, made smaller, with credit and link: `photos/CREDITS.md`. The test for finds therefore now
+  allows CC BY as well as CC0 and the public domain.
+- Buildings of our time: article 22 of Ukraine's copyright law (2811-IX) allows free use of works of architecture in public places, with credit, unless the use has independent economic
+  significance. Our reading, not legal advice. Check again if the site ever earns money.
+- The icons, the carved screen, the icon on the stand and the red towel are the church's own, cut out of four photographs on Wikimedia Commons (`photos.py`, `screen.mjs`). `relief-colour.webp` and
+  `relief-form.webp` are therefore under CC BY-SA 4.0; `photos/CREDITS.md` names each photograph. The screen dates from the 1700s and its painters are not known. Banners, flags and the notice are
+  our own drawings (`icons.mjs`). After September 2022 prints hung on the walls and a plain curtain in place of the screen; we show the room as it was before that.
+- The prayer (`voice.py`) is an old one, "Beneath thy mercy", in Ukrainian, sung by three computer voices (Piper, CC0) to a melody of ours. The music (`music.py`) is ours, in the scale of the dumy.
+- The river: the shores and houses are from the map, the granite banks are put back by rule, trees are guessed. The water stands about 4 m lower about 950 and in 2026 than while the lower dam held.
+- Guesses: the shape and number of the boats; the inside of the long kurin, the height of the river tower and its stair, small things in the yard, where each beam of the ruin lies, all people, faces and clothes, and where the oak stood.
+- The guide states facts and quotes nobody about blame or feelings. Where one side alone established something, it says once who found it and how. No figure is a portrait of anybody.
+- Which house had which tools, pots, fences, carts and flowers is our picture (`homes.mjs`), after yards in open-air museums.
+- To check: who the two stone crosses belonged to; which neighbouring building caught fire. No Ukrainian speaker, historian or member of the parish has read or heard this place yet, nobody has listened to
+  the whole guide, and no real phone was used.
+
+`tools/places/ways.mjs <slug> --write` was made for this place: it finds the corners that a guided path needs to go round walls and up stairs, by the visitor's own rules, for any place.
+
 ## Carthage: sources and what still needs checking
 
 The two harbours on a morning about 150 BCE, the town and the hill Byrsa on the afternoon of the same day (149), the siege (147), the channel with

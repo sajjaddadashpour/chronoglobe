@@ -1,0 +1,357 @@
+{
+ "_doc": "Written by tools/places/bake.py. Do not edit.",
+ "step": 1.0,
+ "scale": 1.6,
+ "folded": true,
+ "sun": [
+  -0.7955,
+  -0.533,
+  0.288
+ ],
+ "sun_colour": [
+  3.7,
+  3.15,
+  2.5
+ ],
+ "zenith": [
+  0.27,
+  0.42,
+  0.74
+ ],
+ "horizon": [
+  1.0,
+  0.96,
+  0.88
+ ],
+ "ground": [
+  0.3,
+  0.255,
+  0.18
+ ],
+ "view": {
+  "surfaces": true,
+  "nature": {
+   "green": [
+    0.105,
+    0.135,
+    0.036
+   ],
+   "straw": [
+    0.3,
+    0.225,
+    0.105
+   ],
+   "away": 30
+  },
+  "shadow": {
+   "at": [
+    0,
+    0
+   ],
+   "r": 90,
+   "follow": true
+  },
+  "air": 0.42,
+  "flame": 0.06,
+  "exposure": 0.84,
+  "adapt": 1.24,
+  "sight": true,
+  "steady": false,
+  "far": 30000,
+  "ground": {
+   "worn": [
+    0,
+    0,
+    100000,
+    -0.9,
+    0.9
+   ],
+   "fields": [
+    90000,
+    99000
+   ],
+   "wooded": true,
+   "bare": [],
+   "banks": [
+    -33.83,
+    0.75,
+    118,
+    0
+   ]
+  },
+  "mood": [
+   0,
+   1.21,
+   1.02,
+   0
+  ],
+  "aloft": {
+   "clouds": 0.8,
+   "life": 0,
+   "sea": 0,
+   "horizon": [
+    1.0,
+    1.3,
+    1.65
+   ],
+   "zenith": [
+    0.15,
+    0.42,
+    1.2
+   ],
+   "air": 0.42,
+   "mood": [
+    0.2,
+    1.32,
+    1.24,
+    0
+   ]
+  }
+ },
+ "phases": {
+  "before": {
+   "origin": [
+    -46.0,
+    -52.0,
+    -3.0
+   ],
+   "size": [
+    107,
+    103,
+    30
+   ],
+   "hour": {
+    "step": 1.0,
+    "sun": [
+     0.7,
+     -0.35,
+     0.62
+    ],
+    "sun_colour": [
+     3.6,
+     3.2,
+     2.6
+    ],
+    "zenith": [
+     0.16,
+     0.32,
+     0.68
+    ],
+    "horizon": [
+     0.74,
+     0.82,
+     0.88
+    ],
+    "ground": [
+     0.16,
+     0.19,
+     0.08
+    ],
+    "view": {
+     "surfaces": true,
+     "nature": {
+      "green": [
+       0.098,
+       0.142,
+       0.034
+      ],
+      "straw": [
+       0.3,
+       0.238,
+       0.112
+      ],
+      "away": 30
+     },
+     "shadow": {
+      "at": [
+       0,
+       0
+      ],
+      "r": 90,
+      "follow": true
+     },
+     "air": 0.42,
+     "flame": 0.06,
+     "exposure": 0.84,
+     "adapt": 1.24,
+     "sight": true,
+     "steady": false,
+     "far": 30000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       100000,
+       -0.9,
+       0.9
+      ],
+      "fields": [
+       90000,
+       99000
+      ],
+      "wooded": true,
+      "bare": [],
+      "banks": [
+       -37.83,
+       0,
+       118,
+       0
+      ]
+     },
+     "mood": [
+      0,
+      1.21,
+      1.02,
+      0
+     ],
+     "aloft": {
+      "clouds": 0.8,
+      "life": 0,
+      "sea": 0,
+      "horizon": [
+       1.0,
+       1.3,
+       1.65
+      ],
+      "zenith": [
+       0.15,
+       0.42,
+       1.2
+      ],
+      "air": 0.42,
+      "mood": [
+       0.2,
+       1.32,
+       1.24,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "complete": {
+   "origin": [
+    -46.0,
+    -52.0,
+    -3.0
+   ],
+   "size": [
+    107,
+    103,
+    30
+   ]
+  },
+  "after": {
+   "origin": [
+    -46.0,
+    -52.0,
+    -3.0
+   ],
+   "size": [
+    107,
+    103,
+    30
+   ],
+   "hour": {
+    "step": 1.0,
+    "sun": [
+     -0.62,
+     -0.55,
+     0.56
+    ],
+    "sun_colour": [
+     0.16,
+     0.16,
+     0.17
+    ],
+    "zenith": [
+     0.62,
+     0.66,
+     0.72
+    ],
+    "horizon": [
+     0.8,
+     0.82,
+     0.85
+    ],
+    "ground": [
+     0.3,
+     0.29,
+     0.28
+    ],
+    "view": {
+     "surfaces": true,
+     "nature": {
+      "green": [
+       0.125,
+       0.11,
+       0.05
+      ],
+      "straw": [
+       0.23,
+       0.185,
+       0.105
+      ],
+      "away": 30
+     },
+     "shadow": {
+      "at": [
+       0,
+       0
+      ],
+      "r": 90,
+      "follow": true
+     },
+     "air": 0.42,
+     "flame": 0.6,
+     "exposure": 1.05,
+     "adapt": 1.24,
+     "sight": true,
+     "steady": false,
+     "far": 30000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       100000,
+       -0.9,
+       0.9
+      ],
+      "fields": [
+       90000,
+       99000
+      ],
+      "wooded": true,
+      "bare": [],
+      "banks": [
+       -37.83,
+       1.9,
+       118,
+       1
+      ]
+     },
+     "mood": [
+      0,
+      1.21,
+      1.02,
+      0
+     ],
+     "aloft": {
+      "clouds": 0,
+      "life": 0,
+      "sea": 0
+     }
+    }
+   }
+  }
+ },
+ "made_from": {
+  "before": "c78afca898405489c95761d735f9755ca05379620fe4f0003ea2463c9297ed5b",
+  "complete": "d0f3ee29e2f6fb4184e0e2851958b923ada9c618db422cd9b6aede0fc712f3fe",
+  "after": "a70a185838dda45bd39c7f17b566677d3c2140e6f9b825f012f65d19179a01ce"
+ },
+ "fine": {
+  "complete": "d0f3ee29e2f6fb4184e0e2851958b923ada9c618db422cd9b6aede0fc712f3fe",
+  "after": "a70a185838dda45bd39c7f17b566677d3c2140e6f9b825f012f65d19179a01ce"
+ }
+}

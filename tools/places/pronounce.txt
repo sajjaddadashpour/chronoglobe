@@ -19,6 +19,7 @@ aretas ˈ æ ɹ ə t ə s
 arians ˈ ɛ ɹ i ə n z
 armies ˈ ɑ ɹ m i z
 armillas ɑ ɹ m ˈ i j ə s
+arrested ə ɹ ˈ ɛ s t ᵻ d
 arrived ə ɹ ˈ I v d
 arrows ˈ ɛ ɹ O z
 arsenals ˈ ɑ ɹ s ə n ᵊ l z
@@ -65,21 +66,25 @@ cao t s ˈ W
 cappadocians k ˌ æ p ə d ˈ O ʃ ə n z
 caravans k ˈ æ ɹ ə v ˌ æ n z
 carians k ˈ ɛ ɹ i ə n z
+carpathian k ɑ ɹ p ˈ A θ i ə n
 carpets k ˈ ɑ ɹ p ə t s
 carries k ˈ ɛ ɹ i z
 carrying k ˈ ɛ ɹ i ɪ ŋ
 carthaginians k ˌ ɑ ɹ θ ə ʤ ˈ ɪ n i ə n z
 carthago k ɑ ɹ t ˈ ɑ ɡ O
 catapults k ˈ æ t ə p ˌ ʌ l t s
+catherine k ˈ æ θ ɹ ɪ n
 cato k ˈ A t O
 cemeteries s ˈ ɛ m ə t ˌ ɛ ɹ i z
 centimetres s ˈ ɛ n t ə m ˌ i ɾ ə ɹ z
 centuries s ˈ ɛ n ʧ ə ɹ i z
+ceremonies s ˈ ɛ ɹ ə m ˌ O n i z
 chang'an ʧ ˌ ɑ ŋ ˈ ɑ n
 chariots ʧ ˈ ɛ ɹ i ə t s
 cheng ʧ ˈ ʌ ŋ
 chitragupta ʧ ˌ ɪ t ɹ ə ɡ ˈ ʊ p t ə
 chuke ʧ ˌ u k ˈ ʌ
+church's ʧ ˈ ɜ ɹ ʧ ᵻ z
 cilicians s ə l ˈ ɪ ʃ ə n z
 cities s ˈ ɪ ɾ i z
 city's s ˈ ɪ T i z
@@ -91,6 +96,7 @@ completed k ə m p l ˈ i ɾ ᵻ d
 computer's k ə m p j ˈ u ɾ ə ɹ z
 copied k ˈ ɑ p i d
 copies k ˈ ɑ p i z
+cossacks k ˈ ɑ s ˌ æ k s
 countries k ˈ ʌ n t ɹ i z
 cousins k ˈ ʌ z ə n z
 cremated k ɹ ˈ i m ˌ A ɾ ᵻ d
@@ -100,6 +106,7 @@ daeza d ˈ A z ə
 daguan d ɑ ɡ w ˈ ɑ n
 dariun d ˌ ɑ ɹ i ˈ u n
 darius d ə ɹ ˈ I ə s
+davydenko d ˌ ɑ v ᵻ d ˈ ɛ ŋ k O
 day's d ˈ A z
 days d ˈ A z
 decades d ˈ ɛ k ˌ A d z
@@ -150,12 +157,17 @@ excavator's ˈ ɛ k s k ə v ˌ A ɾ ə ɹ z
 existed ɪ ɡ z ˈ ɪ s t ᵻ d
 explains ɪ k s p l ˈ A n z
 families f ˈ æ m ə l i z
+farewells f ˌ ɛ ɹ w ˈ ɛ l z
 fathali f ˌ æ t h ə l ˈ i
 father's f ˈ ɑ ð ə ɹ z
 feng f ˈ ʌ ŋ
 ferdowsi f ˌ ɛ ɹ d O s ˈ i
+fifties f ˈ ɪ f t i z
+firefighters f ˈ I ə ɹ f ˌ I ɾ ə ɹ z
 floated f l ˈ O t ə d
+foil f ˈ Y l
 forests f ˈ ɔ ɹ ə s t s
+fotiy f ˈ O t i
 fountains f ˈ W n t ə n z
 friedrich f ɹ ˈ i d ɹ ɪ k
 funerals f j ˈ u n ə ɹ ə l z
@@ -168,15 +180,18 @@ gaozong ɡ ˌ W d z ˈ ʊ ŋ
 generals ʤ ˈ ɛ n ə ɹ ᵊ l z
 gets ɡ ˈ ɛ t s
 geun ɡ ˈ ʊ n
+gilded ɡ ˈ ɪ l d ᵻ d
 glaize ɡ l ˈ ɛ z
 goldsmiths ɡ ˈ O l d s m ɪ θ s
 governors ɡ ˈ ʌ v ᵊ n ə ɹ z
 grandparents ɡ ɹ ˈ æ n d p ˌ ɛ ɹ ə n t s
+grasslands ɡ ɹ ˈ æ s l ˌ æ n d z
 gudrid ɡ ˈ u d ɹ ɪ d
 hadasht h ə d ˈ ɑ ʃ t
 hairpins h ˈ ɛ ɹ p ˌ ɪ n z
 hannibal's h ˈ æ n ᵻ b ə l z
 hao h ˈ W
+haponiuk h ˌ ɑ p ə n j ˈ u k
 hasdrubal h ˈ æ z d ɹ u b ə l
 hated h ˈ A ɾ ᵻ d
 heavens h ˈ ɛ v ə n z
@@ -192,9 +207,13 @@ huayna w ˈ I n ə
 hurst's h ˈ ɜ ɹ s t s
 hwahongmun h w ˌ ɑ h O ŋ m ˈ u n
 hyegyeong h j ˈ ɛ ɡ j ʌ ŋ
+icons ˈ I k ˌ ɑ n z
 ingstad ˈ ɪ ŋ s t ɑ d
+initiations ɪ n ˌ ɪ ʃ i ˈ A ʃ ə n z
 innu ˈ ɪ n u
+institutions ˌ ɪ n s t ə t ˈ u ʃ ə n z
 intihuatana ˌ ɪ n t i w ə t ˈ ɑ n ə
+investigators ɪ n v ˈ ɛ s t ə ɡ ˌ A T ə ɹ z
 ionians I ˈ O n i ə n z
 iran's ɪ ɹ ˈ ɑ n z
 iranica ɪ ɹ ˈ ɑ n ɪ k ə
@@ -207,11 +226,14 @@ jewels ʤ ˈ u ᵊ l z
 johann j ˈ O h ɑ n
 josephus ʤ O s ˈ i f ə s
 juyi ʤ ˌ u ˈ i
+kakhovka k ə h ˈ ɔ v k ə
+kalnyshevsky k ˌ ɑ l n ᵻ ʃ ˈ ɛ v s k i
 karl k ˈ ɑ ɹ l
 karlsefni k ˈ ɑ ɹ l s ˌ ɛ v n i
 karun k ɑ ɹ ˈ u n
 keepsakes k ˈ i p s ˌ A k s
 keunnomi k ˌ ʊ n n ˈ O m i
+khortytsia h ɔ ɹ t ˈ ɪ t s i ə
 khuzestan k ˌ u z ɛ s t ˈ ɑ n
 kilometres k ə l ˈ ɑ m ə ɾ ə ɹ z
 king's k ˈ ɪ ŋ z
@@ -219,12 +241,15 @@ krefter k ɹ ˈ ɛ f t ə ɹ
 kucha k ˈ u ʧ ə
 kuitems k ˈ Y t ə m z
 kuk k ˈ u k
+kurin k u ɹ ˈ i n
+kurins k u ɹ ˈ i n z
 kurtash k ˈ ʊ ɹ t ɑ ʃ
 kurukshetra k ˌ ʊ ɹ ʊ k ʃ ˈ A t ɹ ə
 l'anse l ˈ æ n s
 lancel l ɑ n s ˈ ɛ l
 lanka l ˈ ɑ ŋ k ə
 leigh l ˈ i
+libraries l ˈ I b ɹ ˌ ɛ ɹ i z
 lifetimes l ˈ I f t ˌ I m z
 liquan l ˌ i ʧ w ˈ ɛ n
 lived l ˈ ɪ v d
@@ -237,6 +262,7 @@ macedon m ˈ æ s ə d ˌ ɑ n
 machu m ˈ ɑ ʧ u
 mago m ˈ A ɡ O
 makes m ˈ A k s
+maksym m ɑ k s ˈ ɪ m
 man's m ˈ æ n z
 mandaeans m æ n d ˈ i ə n z
 mangaji m ˈ ɑ ŋ ɑ ʤ i
@@ -248,6 +274,7 @@ matezzish m ˌ ɑ t ɛ z ˈ i ʃ
 mau m ˈ W
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 memoirs m ˈ ɛ m w ˌ ɑ ɹ z
+memories m ˈ ɛ m ə ɹ i z
 mended m ˈ ɛ n d ᵻ d
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
 ministers m ˈ ɪ n ə s t ə ɹ z
@@ -257,10 +284,12 @@ mizan m i z ˈ ɑ n
 monuments m ˈ ɑ n j ə m ə n t s
 morimoto m ˌ ɔ ɹ i m ˈ O t O
 mountains m ˈ W n t ə n z
+moustaches m ˈ ʌ s t ˌ æ ʃ ᵻ z
 mulberries m ˈ ʌ l b ˌ ɛ ɹ i z
 mummies m ˈ ʌ m i z
 muqaddasi m ʊ k ˌ ɑ d ə s ˈ i
 murals m j ˈ ʊ ɹ ᵊ l z
+mykhailo m ᵻ h ˈ I l O
 nabataeans n ˌ æ b ə t ˈ i ə n z
 nakht n ˈ ɑ k t
 nakht's n ˈ ɑ k t s
@@ -276,6 +305,7 @@ obodat ˌ O b O d ˈ ɑ t
 officers ˈ ɔ f ə s ə ɹ z
 offices ˈ ɔ f ə s ə z
 olives ˈ ɑ l ə v z
+one's w ˈ ʌ n z
 opened ˈ O p ə n d
 openings ˈ O p ə n ɪ ŋ z
 opens ˈ O p ə n z
@@ -283,6 +313,8 @@ opinions ə p ˈ ɪ n j ə n z
 oranges ˈ ɔ ɹ ᵊ n ʤ ᵻ z
 origins ˈ ɔ ɹ ə ʤ ə n z
 orkney ˈ ɔ ɹ k n i
+ostapenko ˌ ɔ s t ɑ p ˈ ɛ ŋ k O
+otaman ˌ ɔ t ɑ m ˈ ɑ n
 pachacuti p ˌ ɑ ʧ ə k ˈ u t i
 pagodas p ə ɡ ˈ O d ə z
 pairi p ˈ ɛ ɹ i
@@ -292,9 +324,12 @@ palms p ˈ ɑ l m z
 paramavishnuloka p ˌ ɑ ɹ ə m ə v ˌ ɪ ʃ n u l ˈ O k ə
 parasols p ˈ ɛ ɹ ə s ˌ ɔ l z
 pardis p ɑ ɹ d ˈ i s
+pardoned p ˈ ɑ ɹ d ᵊ n d
 parthians p ˈ ɑ ɹ θ i ə n z
 pasargadae p ə s ˈ ɑ ɹ ɡ ə d ˌ i
 pasiphae p ə s ˈ ɪ f ə i
+peasants p ˈ ɛ z ᵊ n t s
+pechenegs p ˈ ɛ ʧ ə n ˌ ɛ ɡ z
 pedro p ˈ A d ɹ O
 pentheus p ˈ ɛ n θ i ə s
 peonies p ˈ i ə n i z
@@ -307,22 +342,27 @@ picchu p ˈ i k ʧ u
 pig's p ˈ ɪ ɡ z
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
 poems p ˈ O ə m z
+pokrova p ɔ k ɹ ˈ ɔ v ə
 polybius p ə l ˈ ɪ b i ə s
+porohamy p ɔ ɹ ˈ ɔ h ɑ m i
 preseli p ɹ ə s ˈ ɛ l i
 prince's p ɹ ˈ ɪ n s ᵻ z
 prisoners p ɹ ˈ ɪ z ə n ə ɹ z
 promised p ɹ ˈ ɑ m ᵻ s t
 promises p ɹ ˈ ɑ m ə s ᵻ z
 provinces p ɹ ˈ ɑ v ᵊ n s ᵻ z
+pustoviitivka p ˌ u s t ɔ v ˈ i t ɪ v k ə
 puts p ˈ ʊ t s
 pytharchos p ˈ I θ ɑ ɹ k ˌ O s
 qart k ˈ ɑ ɹ t
 quanzhong ʧ w ˌ ɛ n ʤ ˈ ʊ ŋ
 quarries k w ˈ ɔ ɹ i z
 ramilisonina ɹ ˌ ɑ m i l ˌ i s ʊ n ˈ i n ə
+rapids ɹ ˈ æ p ə d z
 ravana ɹ ˈ ɑ v ə n ə
 reasons ɹ ˈ i z ə n z
 recruited ɹ ə k ɹ ˈ u ɾ ᵻ d
+refusals ɹ ə f j ˈ u z ᵊ l z
 regions ɹ ˈ i ʤ ᵊ n z
 reliefs ɹ ə l ˈ i f s
 remained ɹ ᵻ m ˈ A n d
@@ -332,13 +372,17 @@ repairs ɹ ᵻ p ˈ ɛ ɹ z
 repeats ɹ ᵻ p ˈ i t s
 replaced ɹ ə p l ˈ A s t
 reporters ɹ ᵻ p ˈ ɔ ɹ ɾ ə ɹ z
+reports ɹ ə p ˈ ɔ ɹ t s
 researchers ɹ ˈ i s ˌ ɜ ɹ ʧ ə ɹ z
 reshef ɹ ˈ ɛ ʃ ɛ f
 restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 ringbauer ɹ ˈ ɪ ŋ b W ə ɹ
 rivera ɹ ɪ v ˈ ɛ ɹ ə
 rostam ɹ O s t ˈ ɑ m
+rostyslav ɹ ˌ ɔ s t ɪ s l ˈ ɑ v
 ruins ɹ ˈ u ˌ ɪ n z
+rus ɹ ˈ u s
+russia's ɹ ˈ ʌ ʃ ə z
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
 salasel s ˌ ɑ l ɑ s ˈ ɛ l
 sarsens s ˈ ɑ ɹ s ᵊ n z
@@ -352,6 +396,8 @@ scythians s ˈ ɪ θ i ə n z
 sealed s ˈ i ᵊ l d
 seals s ˈ i l z
 season's s ˈ i z ᵊ n z
+semikin s ˈ ɛ m ᵻ k ᵻ n
+services s ˈ ɜ ɹ v ə s ᵻ z
 settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
 seung s ˈ ʊ ŋ
 shapur ʃ ɑ p ˈ ʊ ɹ
@@ -361,19 +407,24 @@ sherds ʃ ˈ ɜ ɹ d z
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 shouted ʃ ˈ W T ᵻ d
 shushtar ʃ u ʃ t ˈ ɑ ɹ
+sich s ˈ i ʧ
 sistan s ˌ ɪ s t ˈ ɑ n
 siwolsoe ʃ ˈ i w ʌ l s w ˌ ɛ
 skeletons s k ˈ ɛ l ə t ᵊ n z
 snorri s n ˈ ɔ ɹ i
 sockets s ˈ ɑ k ᵻ t s
 sogdians s ˈ ɑ ɡ d i ə n z
+sokalsky s ɔ k ˈ ɑ l s k i
+solovetsky s ˌ ɔ l ə v ˈ ɛ t s k i
 solstices s ˈ O l s t ə s ᵻ z
 specialists s p ˈ ɛ ʃ ᵊ l ɪ s t s
 spirits s p ˈ ɪ ɹ ə t s
 stallions s t ˈ æ l j ə n z
+stefan s t ɛ f ˈ ɑ n
 storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
 su s ˈ u
+surrounded s ə ɹ ˈ W n d ᵻ d
 suryavarman s ˌ ʊ ɹ j ə v ˈ ɑ ɹ m ə n
 suwon s ˈ u w ˌ ʌ n
 swindongi s w ˈ i n d ˌ O ŋ i
@@ -381,13 +432,16 @@ syam s i ˈ ɑ m
 syllaeus s ᵻ l ˈ A ə s
 tamukkan t ˈ ɑ m ʊ k ˌ ɑ n
 tanit t ˈ ɑ n ɪ t
+taranushenko t ˌ ɑ ɹ ɑ n u ʃ ˈ ɛ ŋ k O
 taube t ˈ W b
+tekeli t ˈ ɛ k ɛ l i
 terraces t ˈ ɛ ɹ ə s ᵻ z
 tetitla t ɛ t ˈ i t l ə
 thaiis θ ˈ A ə s
 thirties θ ˈ ɜ ɹ ɾ i z
 thorhall θ ˈ ɔ ɹ h ˌ ɔ l
 tickets t ˈ ɪ k ə t s
+tkach t k ˈ ɑ ʧ
 today's t ə d ˈ A z
 towards t ˈ ɔ ɹ d z
 tower's t ˈ W ə ɹ z
@@ -395,9 +449,11 @@ translated t ɹ ˈ æ n z l ˌ A T ᵻ d
 travellers t ɹ ˈ æ v ᵊ l ə ɹ z
 trilithon t ɹ ˈ I l ᵻ θ ˌ ɑ n
 tripods t ɹ ˈ I p ˌ ɑ d z
+tsars z ˈ ɑ ɹ z
 turfan t ˈ ʊ ɹ f ˌ ɑ n
 twenties t w ˈ ɛ n t i z
 ubaydu u b ˈ I d u
+ukraine's j u k ɹ ˈ A n z
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unesco j u n ˈ ɛ s k O
 unesco's j u n ˈ ɛ s k O z
@@ -409,17 +465,21 @@ uzza ˈ u z ə
 vahyazdata v ˌ ɑ h j ə z d ˈ ɑ t ə
 valleys v ˈ æ l i z
 verano v ə ɹ ˈ ɑ n O
+verified v ˈ ɛ ɹ ə f ˌ I d
 vettii v ˈ ɛ t i ˌ I
+viktor v ˈ ɪ k t ə ɹ
 villagra v i j ˈ ɑ ɡ ɹ ə
 virgins v ˈ ɜ ɹ ʤ ə n z
 visitors v ˈ ɪ z ə ɾ ə ɹ z
 visits v ˈ ɪ z ɪ t s
 viziers v ə z ˈ ɪ ɹ z
+volodymyr v ˌ ɔ l ɔ d ˈ ɪ m ᵻ ɹ
 volumes v ˈ ɑ l j u m z
 waited w ˈ A ɾ ᵻ d
 wallace w ˈ ɔ l ə s
 wanted w ˈ ɑ n t ᵻ d
 wants w ˈ ɑ n t s
+warriors w ˈ ɔ ɹ i ə ɹ z
 warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
 washed w ˈ ɑ ʃ t
 weidao w ˌ A d ˈ W
@@ -431,10 +491,14 @@ xi'an ʃ ˌ i ˈ ɑ n
 xuanzong ʃ w ˌ ɑ n z ˈ ʊ ŋ
 yan j ˈ ɛ n
 yazdegerd j ˈ ɑ z d ə ɡ ˌ ɜ ɹ d
+year's j ˈ ɪ ɹ z
 yining j ˌ i n ˈ ɪ ŋ
 yong j ˈ O ŋ
 yongyeon j ˈ O ŋ j ˌ ʌ n
 yu j ˈ u
+za z ˈ ɑ
+zaporizhzhia z ˌ ɑ p ɔ ɹ ˈ i ʒ ə
+zaporozhian z ˌ ɑ p ə ɹ ˈ O ʒ ə n
 zhang ʤ ˈ ɑ ŋ
 zhu ʤ ˈ u
 zhuo ʤ w ˈ ɔ
