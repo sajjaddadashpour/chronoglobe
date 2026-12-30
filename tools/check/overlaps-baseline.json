@@ -17,7 +17,7 @@
    "kind": "fuzzy frontier zone: needs a debated label"
   },
   {
-   "key": "-1000|Chavin|El Paraiso",
+   "key": "-1000|Chavin|Cupisnique and Manchay cultures",
    "area": 4.22,
    "kind": "fuzzy frontier zone: needs a debated label"
   },
@@ -27,7 +27,7 @@
    "kind": "fuzzy frontier zone: needs a debated label"
   },
   {
-   "key": "-700|Chavin|El Paraiso",
+   "key": "-700|Chavin|Cupisnique and Manchay cultures",
    "area": 4.22,
    "kind": "fuzzy frontier zone: needs a debated label"
   },
@@ -37,7 +37,7 @@
    "kind": "fuzzy frontier zone: needs a debated label"
   },
   {
-   "key": "-500|Chavin|El Paraiso",
+   "key": "-500|Chavin|Cupisnique and Manchay cultures",
    "area": 4.22,
    "kind": "fuzzy frontier zone: needs a debated label"
   },
@@ -102,22 +102,7 @@
    "kind": "fuzzy frontier zone: needs a debated label"
   },
   {
-   "key": "900|Avars|Bulgars",
-   "area": 1.74,
-   "kind": "fuzzy frontier zone: needs a debated label"
-  },
-  {
-   "key": "900|Avars|Magyars",
-   "area": 0.68,
-   "kind": "fuzzy frontier zone: needs a debated label"
-  },
-  {
-   "key": "900|Avars|Serbia",
-   "area": 2.05,
-   "kind": "fuzzy frontier zone: needs a debated label"
-  },
-  {
-   "key": "900|Bulgars|Magyars",
+   "key": "900|Bulgars|Pechenegs",
    "area": 1.14,
    "kind": "fuzzy frontier zone: needs a debated label"
   },
@@ -142,7 +127,7 @@
    "kind": "fuzzy frontier zone: needs a debated label"
   },
   {
-   "key": "900|Khazars|Magyars",
+   "key": "900|Khazars|Pechenegs",
    "area": 11.51,
    "kind": "fuzzy frontier zone: needs a debated label"
   },
@@ -162,17 +147,17 @@
    "kind": "nested shape: a smaller polity drawn inside a wider grouping"
   },
   {
-   "key": "1765|Amazon hunter-gatherers|British Guiana",
+   "key": "1765|Amazon hunter-gatherers|Dutch Guiana",
    "area": 1.59,
    "kind": "confirmed error: British Guiana drawn while the colonies were Dutch"
   },
   {
-   "key": "1783|Amazon hunter-gatherers|British Guiana",
+   "key": "1783|Amazon hunter-gatherers|Dutch Guiana",
    "area": 1.59,
    "kind": "confirmed error: British Guiana drawn while the colonies were Dutch"
   },
   {
-   "key": "1785|Amazon hunter-gatherers|British Guiana",
+   "key": "1785|Amazon hunter-gatherers|Dutch Guiana",
    "area": 1.59,
    "kind": "confirmed error: British Guiana drawn while the colonies were Dutch"
   },
@@ -222,24 +207,9 @@
    "kind": "real dispute: needs a debated label (Maynas, settled by the Rio Protocol 1942)"
   },
   {
-   "key": "1938|Emirate of Bin Shal'an|Saudi Arabia",
-   "area": 100.01,
-   "kind": "likely error: duplicate or stale shape, needs a source"
-  },
-  {
    "key": "1938|France|Switzerland",
    "area": 0.17,
    "kind": "border slip: neighbours digitised separately"
-  },
-  {
-   "key": "1938|Hail|Saudi Arabia",
-   "area": 10.26,
-   "kind": "confirmed error: stale or anachronistic shape on top (see the 2026-12-15 clash report)"
-  },
-  {
-   "key": "1938|Hejaz|Saudi Arabia",
-   "area": 38.45,
-   "kind": "confirmed error: stale or anachronistic shape on top (see the 2026-12-15 clash report)"
   },
   {
    "key": "1938|Israel|Mandatory Palestine (GB)",
