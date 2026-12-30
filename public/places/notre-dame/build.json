@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/notre-dame/place.json": "57a759cd2c009d40eda71baced7fe55cc0dfc2fda27954662bc811194887aeed",
+  "public/places/notre-dame/place.json": "c731e432f70252e9edfac49bd832b922fad1034c1e95992ecda1b7136cad130f",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/notre-dame/model.mjs": "3dde9b5ac1df5bedacd8d810ca9c554a32faccb5b8e1c7f97b1417a05405d852",
@@ -9,11 +9,11 @@
   "public/places/notre-dame/reliefs.json": "15af4240b6f7efccae294ca357ff2c20ca7bba0fb55d7a83917f9364de2109e1",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/notre-dame/afar.mjs": "6529f1aa05da265ae10c4e8a4e25ad2fb0d56c6fad074b159d11fa6b813facd0",
-  "tools/places/notre-dame/church.mjs": "3016827ce0e49e33c1dbd53de55b08c17ee0b0fc4e4fb12cc2df72055be739e2",
+  "tools/places/notre-dame/church.mjs": "47cc6b973fd0f4e91ad53df0da83cba4a83259373f8d37f74bd1ec292678d0f7",
   "tools/places/notre-dame/first.mjs": "a8103e32c8e5cda9c2c0c4542f137922ec049e349275f5a75b4c964772d3d160",
   "tools/places/notre-dame/front.mjs": "17a08d9e70ce56e6287b8efa58da76da70fc743aa3560c0ab60d788d163af353",
   "tools/places/notre-dame/interior.mjs": "1810b732efca3babc73575b57ac2883bf6fcb4725a20e7cc746cc0cea6bfbda1",
-  "tools/places/notre-dame/kit.mjs": "d8a67119acb729dc9802098350b0237639b1c52df250bf3499dbc921d14b9b98",
+  "tools/places/notre-dame/kit.mjs": "a0c683e8e8bbc25f946bedaf250d4e6cc1da62a2aa404972902137a563d3ef95",
   "tools/places/notre-dame/land.mjs": "d10d16f9b6d1ed9a40ddd129f0c108675aa02ecdc3847a39f770efea06b8f5fb",
   "tools/places/notre-dame/life.mjs": "6bcdac56d6eddcea879fc7920f9abf5f633128d8fa79c9aa50247f9c3c44a757",
   "tools/places/notre-dame/market.mjs": "4ff684a6fb7d6c1d1a6d938bfb6a2505a1d90dc86527643d630b35f2112013e0",
@@ -54,12 +54,12 @@
     "vaults"
    ],
    "triangles": 11599110,
-   "bytes": 10229648,
-   "shape": "1d045edcd1195b2bd0ae53f8b948bc58d90cf15ff7ecce9b4cd2acd85a62069d",
+   "bytes": 10229884,
+   "shape": "7e540984abc8e6282cc84497af85a85b1cc2b7789a63f7ff20c4227342d99235",
    "files": {
-    "model-choir.glb": "95d63fca40a203a8c96fd4b8552bb7a372f2b294d633e677af0f554d5c2230d3",
+    "model-choir.glb": "3c657b71a5fad9c13f0a24749f0ea4d9064254bc3c33eccf7e1405120452bb54",
     "walk-choir.json": "7cf3639dee91bc20b0c3090c6afbced49c00295ed116b3a5f0645ac5a805bed2",
-    "afar-choir.glb": "2fc9dd685186b0fa8ab3182f1a91c929f1f2579f6feea43517ae1aaad899a1c5",
+    "afar-choir.glb": "46ef69281e85b2c2d9c6fe2dc39c5963ec6486440a4a2febaecf007ab00f54e4",
     "nature-choir.bin.gz": "667a43896b2aae6a46f02aba3b1d255454ddf4827d0414ab971149f19f8dec6d"
    }
   },
@@ -117,12 +117,12 @@
     "yard"
    ],
    "triangles": 12845386,
-   "bytes": 11535992,
-   "shape": "72cf65d82143db3eb0f40fa41e6e5373ae4cf3813c8e2c9bf2f4b11dae7485b5",
+   "bytes": 11536372,
+   "shape": "a7599d5985f5b58f30c548fbc2c50f1a5142da38741ab15da462cab52a36c28c",
    "files": {
-    "model-complete.glb": "55ff7e38b973a5b918ca4c19e933b2815f930f74f41f80e0c4a035324562d08d",
+    "model-complete.glb": "42aa023b993264262dc1a136a54236329498ba62cd32f691f02907a459cda667",
     "walk-complete.json": "e66f17116e5fd734003c0d65a7bc32997345537843f775c5baf9b201a3348f93",
-    "afar-complete.glb": "c27265d1b52d0684c99bafcf4713e8cdfd5b109f942595fd1244322f0462496c",
+    "afar-complete.glb": "67e0e3ff45b293374b13b48817cdae5e8711dc1ca151cb2afbd9373970919831",
     "nature-complete.bin.gz": "667a43896b2aae6a46f02aba3b1d255454ddf4827d0414ab971149f19f8dec6d"
    }
   },
@@ -155,10 +155,10 @@
     "vaults"
    ],
    "triangles": 6445560,
-   "bytes": 5912112,
-   "shape": "f79750dffdcddd59517d457b02b5940975b85f0a9e342f467db1d55ebc99fb0e",
+   "bytes": 5912360,
+   "shape": "4b7bd5827ef9595eab5adf07559ac9b01d16b61ad8e4b447ca9a432f8a6f8350",
    "files": {
-    "model-after.glb": "b25c30f18ff70740d628edb6ac7e85d9c157f484f1e16505ea1becfc4e0c8bfa",
+    "model-after.glb": "54346f639d2c82751f9decdb6049dca8fc384e5ab367fbb836cc09fe1833b277",
     "walk-after.json": "a0698ca8651cd796c237e5586f9c3045b43698c031e635a60bd322ec5bd3c983",
     "afar-after.glb": "96356f1dca61f24d999d72a6b886cc92545a155bcb081bb2e25aa399c1d42d85",
     "nature-after.bin.gz": "6cd530fe852b74a62d79bb7375705e77ac90197ce96ff7a5feb5002f59002873"

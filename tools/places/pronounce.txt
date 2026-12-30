@@ -50,6 +50,7 @@ beothuk b i ˈ ɑ θ ə k
 bingham b ˈ ɪ ŋ ə m
 bingham's b ˈ ɪ ŋ ə m z
 birgitta b ɪ ɹ ɡ ˈ i t ə
+blanche b l ˈ ɑ n ʃ
 blankets b l ˈ æ ŋ k ᵻ t s
 bluestones b l ˈ u s t ˌ O n z
 bosi b ˈ O s ˌ i
@@ -76,13 +77,18 @@ centimetres s ˈ ɛ n t ə m ˌ i ɾ ə ɹ z
 centuries s ˈ ɛ n ʧ ə ɹ i z
 chang'an ʧ ˌ ɑ ŋ ˈ ɑ n
 chariots ʧ ˈ ɛ ɹ i ə t s
+chaussée ʃ O s ˈ A
+chelles ʃ ˈ ɛ l
 cheng ʧ ˈ ʌ ŋ
 chitragupta ʧ ˌ ɪ t ɹ ə ɡ ˈ ʊ p t ə
 chuke ʧ ˌ u k ˈ ʌ
+château ʃ æ t ˈ O
+châtenay ʃ ˌ ɑ t ᵊ n ˈ A
 cilicians s ə l ˈ ɪ ʃ ə n z
 cities s ˈ ɪ ɾ i z
 city's s ˈ ɪ T i z
 clerk's k l ˈ ɜ ɹ k s
+cluny k l ˈ u n i
 coedes s ˈ ɛ d ɛ s
 columns k ˈ ɑ l ə m z
 companions k ə m p ˈ æ n j ə n z
@@ -97,9 +103,12 @@ cupids k j ˈ u p ə d z
 cusco k ˈ u s k O
 daeza d ˈ A z ə
 daguan d ɑ ɡ w ˈ ɑ n
+dahm d ˈ ɑ m
+dantin d ɑ n t ˈ æ n
 darius d ə ɹ ˈ I ə s
 day's d ˈ A z
 days d ˈ A z
+de d ə
 decades d ˈ ɛ k ˌ A d z
 defenders d ə f ˈ ɛ n d ə ɹ z
 delenda d ə l ˈ ɛ n d ə
@@ -109,6 +118,7 @@ described d ᵻ s k ɹ ˈ I b d
 describes d ᵻ s k ɹ ˈ I b z
 destroyed d ə s t ɹ ˈ Y d
 diego d i ˈ A ɡ O
+dieu d j ˈ ɜ
 diodorus d ˌ I ə d ˈ ɔ ɹ ə s
 dirce d ˈ ɜ ɹ s i
 directed d ə ɹ ˈ ɛ k t ə d
@@ -173,6 +183,7 @@ hao h ˈ W
 hasdrubal h ˈ æ z d ɹ u b ə l
 heavens h ˈ ɛ v ə n z
 helge h ˈ ɛ l ɡ ə
+henri ɑ n ɹ ˈ i
 hill's h ˈ ɪ l z
 hiram h ˈ I ɹ ə m
 histories h ˈ ɪ s t ə ɹ i z
@@ -184,6 +195,7 @@ huayna w ˈ I n ə
 hurst's h ˈ ɜ ɹ s t s
 hwahongmun h w ˌ ɑ h O ŋ m ˈ u n
 hyegyeong h j ˈ ɛ ɡ j ʌ ŋ
+hôtel O t ˈ ɛ l
 ingstad ˈ ɪ ŋ s t ɑ d
 innu ˈ ɪ n u
 intihuatana ˌ ɪ n t i w ə t ˈ ɑ n ə
@@ -222,6 +234,7 @@ lizarraga l i s ˈ ɑ ɹ ə ɡ ə
 lu l ˈ u
 lushan l ˌ u ʃ ˈ ɑ n
 lydians l ˈ ɪ d i ə n z
+léonin l ˌ A O n ˈ æ n
 macedon m ˈ æ s ə d ˌ ɑ n
 machu m ˈ ɑ ʧ u
 mago m ˈ A ɡ O
@@ -229,11 +242,13 @@ makes m ˈ A k s
 man's m ˈ æ n z
 mangaji m ˈ ɑ ŋ ɑ ʤ i
 manseokgeo m ˈ ɑ n s ʌ k ɡ ˌ ʌ
+marçay m ɑ ɹ s ˈ A
 mason's m ˈ A s ᵊ n z
 masons m ˈ A s ᵊ n z
 materials m ə t ˈ ɪ ɹ i ə l z
 matezzish m ˌ ɑ t ɛ z ˈ i ʃ
 mau m ˈ W
+maurice m ɔ ɹ ˈ i s
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 memoirs m ˈ ɛ m w ˌ ɑ ɹ z
 mended m ˈ ɛ n d ᵻ d
@@ -241,6 +256,7 @@ millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
 ministers m ˈ ɪ n ə s t ə ɹ z
 minutes m ˈ ɪ n ə t s
 mithra m ˈ ɪ θ ɹ ə
+montreuil m ɔ n t ɹ ˈ Y
 monuments m ˈ ɑ n j ə m ə n t s
 morimoto m ˌ ɔ ɹ i m ˈ O t O
 mountains m ˈ W n t ə n z
@@ -256,8 +272,10 @@ newcomers n ˈ u k ˌ ʌ m ə ɹ z
 nikon n ˈ I k ɑ n
 northwestern n ˌ ɔ ɹ θ w ˈ ɛ s t ə ɹ n
 noticed n ˈ O ɾ ə s t
+notre n ˌ O t ɹ ə
 nyang n j ˈ ɑ ŋ
 obodat ˌ O b O d ˈ ɑ t
+ochre ˈ O k ə ɹ
 officers ˈ ɔ f ə s ə ɹ z
 offices ˈ ɔ f ə s ə z
 olives ˈ ɑ l ə v z
@@ -267,6 +285,7 @@ opens ˈ O p ə n z
 opinions ə p ˈ ɪ n j ə n z
 origins ˈ ɔ ɹ ə ʤ ə n z
 orkney ˈ ɔ ɹ k n i
+orly ɔ ɹ l ˈ i
 pachacuti p ˌ ɑ ʧ ə k ˈ u t i
 pagodas p ə ɡ ˈ O d ə z
 pairi p ˈ ɛ ɹ i
@@ -300,6 +319,7 @@ promises p ɹ ˈ ɑ m ə s ᵻ z
 provinces p ɹ ˈ ɑ v ᵊ n s ᵻ z
 puts p ˈ ʊ t s
 pytharchos p ˈ I θ ɑ ɹ k ˌ O s
+pérotin p ˌ ɛ ɹ O t ˈ æ n
 qart k ˈ ɑ ɹ t
 quanzhong ʧ w ˌ ɛ n ʤ ˈ ʊ ŋ
 quarries k w ˈ ɔ ɹ i z
@@ -322,7 +342,9 @@ restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 ringbauer ɹ ˈ ɪ ŋ b W ə ɹ
 rivera ɹ ɪ v ˈ ɛ ɹ ə
 ruins ɹ ˈ u ˌ ɪ n z
+rutebeuf ɹ ˌ u t ə b ˈ ɜ f
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
+samalas s ə m ˈ ɑ l ə s
 sarsens s ˈ ɑ ɹ s ᵊ n z
 sasanian s ə s ˈ A n i ə n
 satraps s ˈ A t ɹ ˌ æ p s
@@ -364,6 +386,7 @@ taube t ˈ W b
 terraces t ˈ ɛ ɹ ə s ᵻ z
 tetitla t ɛ t ˈ i t l ə
 thaiis θ ˈ A ə s
+theophilus θ i ˈ ɑ f ɪ l ə s
 thirties θ ˈ ɜ ɹ ɾ i z
 thorhall θ ˈ ɔ ɹ h ˌ ɔ l
 tickets t ˈ ɪ k ə t s
@@ -372,6 +395,7 @@ towards t ˈ ɔ ɹ d z
 tower's t ˈ W ə ɹ z
 translated t ɹ ˈ æ n z l ˌ A T ᵻ d
 travellers t ɹ ˈ æ v ᵊ l ə ɹ z
+treadwheels t ɹ ˈ ɛ d w ˌ i l z
 trilithon t ɹ ˈ I l ᵻ θ ˌ ɑ n
 tripods t ɹ ˈ I p ˌ ɑ d z
 turfan t ˈ ʊ ɹ f ˌ ɑ n
@@ -388,6 +412,7 @@ vahyazdata v ˌ ɑ h j ə z d ˈ ɑ t ə
 valleys v ˈ æ l i z
 verano v ə ɹ ˈ ɑ n O
 vettii v ˈ ɛ t i ˌ I
+vexin v ɛ k s ˈ æ n
 villagra v i j ˈ ɑ ɡ ɹ ə
 virgins v ˈ ɜ ɹ ʤ ə n z
 visitors v ˈ ɪ z ə ɾ ə ɹ z

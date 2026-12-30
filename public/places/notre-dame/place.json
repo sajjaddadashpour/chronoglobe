@@ -2616,7 +2616,12 @@
      0,
      1.6
     ],
-    "via": [],
+    "via": [
+     [
+      11.6,
+      0.4
+     ]
+    ],
     "elements": [
      "stalls-choir",
      "clergy",
@@ -2656,7 +2661,24 @@
      25.6,
      7.6
     ],
-    "via": [],
+    "via": [
+     [
+      11.6,
+      0.4
+     ],
+     [
+      0,
+      0.9
+     ],
+     [
+      -50.1,
+      21.9
+     ],
+     [
+      -52.1,
+      25.9
+     ]
+    ],
     "elements": [
      "rose-north",
      "cloister"
@@ -2715,7 +2737,20 @@
      -27.3,
      1.5
     ],
-    "via": [],
+    "via": [
+     [
+      -52.5,
+      24.1
+     ],
+     [
+      -48,
+      18.6
+     ],
+     [
+      -0.5,
+      -18.9
+     ]
+    ],
     "elements": [
      "inscription",
      "south-front",
@@ -2838,6 +2873,14 @@
      -4
     ],
     "via": [
+     [
+      -21.8,
+      -50.4
+     ],
+     [
+      -20.3,
+      -53.9
+     ],
      [
       -23.4,
       -60
@@ -3345,6 +3388,9 @@
   "reader": "sentence",
   "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
   "respell": {
+   "Anonymous IV": "Anonymous Four",
+   "Chaussée-d'Antin": "Chaussée Dantin",
+   "Notre-Dame": "Notre Dahm",
    "1258": "twelve fifty eight",
    "1257": "twelve fifty seven",
    "1198": "eleven ninety eight",
