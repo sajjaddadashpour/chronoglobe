@@ -2800,7 +2800,7 @@
  ],
  "guide": {
   "voice": "af_heart",
-  "pace": 0.84,
+  "reader": "sentence", "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
   "respell": {
    "710": "seven ten",
