@@ -5,8 +5,8 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE, before anyone built on it. Then the first town by the spring, about 1780 BCE.",
- "reviewed": "2026-12-29",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh.",
+ "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
   "origin": {
@@ -66,7 +66,7 @@
    "id": "town",
    "name": "The first town",
    "from": -1850,
-   "to": null,
+   "to": -1451,
    "year": -1780,
    "date": "about 1780 BCE, a morning at the barley harvest",
    "text": "The first town on the hill, about 1780 BCE: a small place on the lower ridge, close to its spring. The rock at the top is still bare.",
@@ -99,6 +99,45 @@
     "regev",
     "neaehl",
     "refaim"
+   ]
+  },
+  {
+   "id": "letters",
+   "name": "The letters to Egypt",
+   "from": -1450,
+   "to": null,
+   "year": -1350,
+   "date": "about 1350 BCE, a morning at the grape harvest",
+   "text": "The town about 1350 BCE, when its ruler wrote to Pharaoh for help. Almost nothing of it has been found in the ground, but we can read his letters.",
+   "start": {
+    "at": [
+     160,
+     -566
+    ],
+    "look": [
+     0,
+     -545,
+     -78
+    ],
+    "above": {
+     "from": [
+      300,
+      -380,
+      60
+     ],
+     "look": [
+      -40,
+      -540,
+      -70
+     ],
+     "r": 420,
+     "secs": 16
+    }
+   },
+   "sources": [
+    "handcock",
+    "naaman-shephelah",
+    "it-is-there"
    ]
   }
  ],
@@ -150,7 +189,8 @@
    ],
    "phases": {
     "hill": "standing",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "dates": "reconstructed"
   },
@@ -181,7 +221,8 @@
    ],
    "phases": {
     "hill": "standing",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "dates": "reconstructed"
   },
@@ -207,7 +248,8 @@
    ],
    "phases": {
     "hill": "standing",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -239,7 +281,8 @@
    ],
    "phases": {
     "hill": "standing",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "dates": "reconstructed"
   },
@@ -269,7 +312,8 @@
    ],
    "phases": {
     "hill": "standing",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "readings": [
     {
@@ -309,7 +353,8 @@
    ],
    "phases": {
     "hill": "standing",
-    "town": "absent"
+    "town": "absent",
+    "letters": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -331,7 +376,8 @@
    ],
    "phases": {
     "hill": "standing",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -357,7 +403,8 @@
    ],
    "phases": {
     "hill": "standing",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -383,7 +430,8 @@
    ],
    "phases": {
     "hill": "standing",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    }
   },
   {
@@ -404,7 +452,8 @@
    ],
    "phases": {
     "hill": "absent",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -431,7 +480,8 @@
    ],
    "phases": {
     "hill": "absent",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -454,7 +504,8 @@
    ],
    "phases": {
     "hill": "standing",
-    "town": "absent"
+    "town": "absent",
+    "letters": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -487,7 +538,8 @@
    ],
    "phases": {
     "hill": "absent",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "readings": [
     {
@@ -537,7 +589,8 @@
    ],
    "phases": {
     "hill": "absent",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "readings": [
     {
@@ -583,7 +636,8 @@
    ],
    "phases": {
     "hill": "absent",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "dates": "reconstructed"
   },
@@ -605,7 +659,8 @@
    ],
    "phases": {
     "hill": "absent",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -632,7 +687,8 @@
    ],
    "phases": {
     "hill": "absent",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -654,7 +710,8 @@
    ],
    "phases": {
     "hill": "absent",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -680,9 +737,96 @@
    ],
    "phases": {
     "hill": "absent",
-    "town": "standing"
+    "town": "standing",
+    "letters": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
+  },
+  {
+   "id": "ruler-house",
+   "name": "The ruler’s house",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Three wings round a yard, a porch on wooden posts, a clay bench with letters drying, a corner for baking.",
+   "assumed": [
+    "All of the house, its plan and its place.",
+    "Which pots stood in it. The shapes follow pots from Cyprus and Greece.",
+    "The signs on the tablets, which are only strokes."
+   ],
+   "sources": [
+    {
+     "id": "handcock",
+     "says": "He writes of his house, and of soldiers in it."
+    },
+    {
+     "id": "ea288",
+     "says": "The size of a tablet."
+    },
+    {
+     "id": "imports",
+     "says": "Pots from Cyprus and Greece reached tombs near the town."
+    }
+   ],
+   "why": "The letters speak of his house. No wall of it has been found.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "standing"
+   }
+  },
+  {
+   "id": "press",
+   "name": "The wine press",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A shallow floor cut into the rock, where grapes are trodden, and a basin that the juice runs into.",
+   "assumed": [
+    "The press, its place and its age."
+   ],
+   "sources": [
+    {
+     "id": "refaim",
+     "says": "A farming village of earlier centuries in the next valley."
+    }
+   ],
+   "why": "Presses like this are cut into the rock in many places in these hills. We know of none by this town that is dated to this time.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "standing"
+   }
+  },
+  {
+   "id": "court-people",
+   "name": "The ruler, the scribe, the soldiers and the women who are sent away",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Abdi-Heba and his scribe, two soldiers from Kush, and twenty-one young women on the path below the gate.",
+   "assumed": [
+    "Every face, body and pose. None of them is a portrait.",
+    "What they wear.",
+    "That the women left on foot, on one day, by this gate."
+   ],
+   "sources": [
+    {
+     "id": "handcock",
+     "says": "The letters name the ruler, soldiers of Kash, and twenty-one maidservants given as a present for the king."
+    },
+    {
+     "id": "musicians",
+     "says": "Soldiers from Nubia in Egyptian service."
+    },
+    {
+     "id": "benihasan",
+     "says": "Clothes of people from this part of the world, some five centuries earlier."
+    }
+   ],
+   "why": "The letters name them or count them. How they looked is not known.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "standing"
+   }
   }
  ],
  "not_shown": [
@@ -735,6 +879,27 @@
    "sources": [
     "refaim"
    ]
+  },
+  {
+   "name": "The tombs of this age",
+   "why": "Tombs on the Mount of Olives and north-west of the old town held pots of this age, some from Cyprus and Greece. We could not find their exact places.",
+   "sources": [
+    "imports"
+   ]
+  },
+  {
+   "name": "The scrap of a clay tablet",
+   "why": "A scrap of a tablet of this age was sieved from later soil south of the Temple Mount. Some read a letter from a king in it, others say that nobody can tell.",
+   "sources": [
+    "ophel-tablet"
+   ]
+  },
+  {
+   "name": "The years between",
+   "why": "Between 1780 and 1350 BCE lies a quiet time in the 17th century BCE, and then people building again. We go past them to the first years with a voice.",
+   "sources": [
+    "regev"
+   ]
   }
  ],
  "marks": [],
@@ -751,7 +916,10 @@
   "household",
   "fields",
   "herds",
-  "people"
+  "people",
+  "ruler-house",
+  "press",
+  "court-people"
  ],
  "finds": [],
  "music": [],
@@ -769,7 +937,16 @@
    "14 metres": "fourteen metres",
    "Genesis 14": "Genesis fourteen",
    "1900 BCE": "nineteen hundred B C E",
-   "1800 BCE": "eighteen hundred B C E"
+   "1800 BCE": "eighteen hundred B C E",
+   "1350 BCE": "thirteen fifty B C E",
+   "1780": "seventeen eighty",
+   "number 288": "number two eighty eight",
+   "letters 287 and 289": "letters two eighty seven and two eighty nine",
+   "Letter 286": "Letter two eighty six",
+   "1920": "nineteen twenty",
+   "numbers 280 and 366": "numbers two eighty and three sixty six",
+   "letter 287": "letter two eighty seven",
+   "letter 288": "letter two eighty eight"
   }
  },
  "voices": [],
@@ -906,6 +1083,22 @@
     31,
     -59.2,
     2.8,
+    1
+   ]
+  ],
+  "letters": [
+   [
+    "gazelle",
+    30,
+    -215,
+    2.2,
+    1
+   ],
+   [
+    "gazelle-graze",
+    26,
+    -219,
+    3.6,
     1
    ]
   ]
@@ -1718,6 +1911,431 @@
      }
     ]
    }
+  ],
+  "letters": [
+   {
+    "title": "A town with a voice",
+    "at": [
+     152,
+     -556
+    ],
+    "look": [
+     0,
+     -545,
+     -80
+    ],
+    "via": [],
+    "elements": [
+     "houses",
+     "town-wall",
+     "ruler-house"
+    ],
+    "text": "Jerusalem, about thirteen fifty before the Common Era, at the end of summer. More than four hundred years have passed. Canaan now belongs to Egypt, and this small hill town answers to Pharaoh. And for the first time, we can hear somebody from here. The ruler is called Abdi-Heba. His letters were found in Egypt, in the ruins of Pharaoh’s city. In the ground here, almost nothing of his town has been found. Some say there was no town, only an estate. Others answer that later builders cleared it away. So the houses you see are our picture. The words are his.",
+    "know": "His letters are the oldest known words sent from Jerusalem. They were found at Amarna, which you can also walk through on this map. The old wall may or may not have stood in his time.",
+    "shows": [
+     {
+      "on": "Canaan now belongs",
+      "look": [
+       -10,
+       -545,
+       -76
+      ]
+     },
+     {
+      "on": "So the houses",
+      "look": [
+       -40,
+       -560,
+       -66
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Grapes",
+    "at": [
+     76.2,
+     -551.4
+    ],
+    "look": [
+     69.2,
+     -547.3,
+     -105.1
+    ],
+    "via": [
+     [
+      134,
+      -546
+     ],
+     [
+      112,
+      -540
+     ],
+     [
+      96,
+      -546
+     ],
+     [
+      84,
+      -552
+     ]
+    ],
+    "elements": [
+     "press",
+     "fields",
+     "people"
+    ],
+    "text": "The grapes are ripe. They tread them with bare feet, in a floor cut into the rock, and the juice runs down into the basin. By evening somebody will be singing. Abdi-Heba writes only when there is trouble, so his letters make every year sound like war. No one wrote to Pharaoh to say: the grapes were good this year, and my daughter is getting married. Remember that in every age of this hill. What we can read is mostly the bad days. The good days went by in their thousands, and left us a basin in the rock.",
+    "know": "The press, the vines and the people are ours. Presses like this are common in these hills, and hard to date.",
+    "shows": [
+     {
+      "on": "The grapes are ripe",
+      "look": [
+       62,
+       -549,
+       -105.0
+      ]
+     },
+     {
+      "on": "The good days went by",
+      "look": [
+       72,
+       -547.3,
+       -105.4
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Twenty-one",
+    "at": [
+     20.8,
+     -507.4
+    ],
+    "look": [
+     37,
+     -498.6,
+     -88.2
+    ],
+    "via": [
+     [
+      70,
+      -536
+     ],
+     [
+      66,
+      -516
+     ],
+     [
+      58,
+      -505
+     ],
+     [
+      44,
+      -501.8
+     ],
+     [
+      32,
+      -504.4
+     ]
+    ],
+    "elements": [
+     "court-people",
+     "herds",
+     "town-wall"
+    ],
+    "text": "Look at the path. Abdi-Heba sends presents to Pharaoh, and counts them in a letter. Ten slaves. Prisoners. And twenty-one young women. He lists them the way another man would list oil. We show the twenty-one. No letter gives their names, or says whether one of them ever came home. When people speak of the price of this hill, they speak of battles. These women paid as well. He was not the only one: Pharaoh asked a neighbour of his for forty. So let us not ask what they were worth to a king. Let us ask who stood here that morning, and watched them go.",
+    "know": "The letter is number 288. The number of the prisoners is damaged and may be eighty. That the women walked out by this gate is our picture.",
+    "shows": [
+     {
+      "on": "Look at the path",
+      "look": [
+       44,
+       -497.5,
+       -90.4
+      ]
+     },
+     {
+      "on": "Let us ask who stood here",
+      "look": [
+       24.4,
+       -504.8,
+       -85.4
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fifty men",
+    "at": [
+     -93.6,
+     -489.2
+    ],
+    "look": [
+     -91.4,
+     -484.3,
+     -57.4
+    ],
+    "via": [
+     [
+      18,
+      -503.6
+     ],
+     [
+      14,
+      -503
+     ],
+     [
+      2,
+      -503.5
+     ],
+     [
+      -20,
+      -504.4
+     ],
+     [
+      -52,
+      -507
+     ],
+     [
+      -76,
+      -508
+     ],
+     [
+      -92,
+      -509
+     ],
+     [
+      -92,
+      -491.4
+     ]
+    ],
+    "elements": [
+     "court-people",
+     "ruler-house"
+    ],
+    "text": "The ruler’s house, as we imagine it. Soldiers of Pharaoh were posted in this town, and some came from Kush, far up the Nile. They were here to protect Abdi-Heba. But in one letter he says that the men of Kush almost killed him, in his own house. In another he begs for a new guard, to save the land. He asks for fifty men. That is how small these armies were. The soldiers had no scribe, so we do not have their side. They were strangers here, a very long way from home. On most mornings, we think, they ate the same bread as everybody else in this yard.",
+    "know": "The guard: letters 287 and 289. The shared bread is our picture. The clothes follow paintings of soldiers in Egyptian tombs.",
+    "shows": [
+     {
+      "on": "Soldiers of Pharaoh",
+      "look": [
+       -92.2,
+       -484.6,
+       -57.0
+      ]
+     },
+     {
+      "on": "On most mornings",
+      "look": [
+       -91.5,
+       -486.1,
+       -58.2
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Wet clay",
+    "at": [
+     -95.6,
+     -486.0
+    ],
+    "look": [
+     -95.8,
+     -482.9,
+     -57.5
+    ],
+    "via": [
+     [
+      -94.6,
+      -487.6
+     ]
+    ],
+    "elements": [
+     "court-people",
+     "ruler-house"
+    ],
+    "text": "The scribe holds clay from this hill. We know, because the clay was tested. He learned to write somewhere in the north. Below some letters he adds a line for his colleague, the scribe in Egypt: Bring clearly before the king, my lord, these words: All the lands of the king, my lord, are going to ruin. Abdi-Heba writes that neither his father nor his mother put him in this place, but the mighty hand of the king. He asks for archers. If an answer came, we do not know of it. The clay lies in Berlin today.",
+    "know": "Letter 286 in the translation of Percy Handcock, 1920. Letters from Pharaoh to other rulers in Canaan are known. The tablets here have the true size of letter 288. The signs on them are only strokes.",
+    "shows": [
+     {
+      "on": "The scribe holds",
+      "look": [
+       -94.2,
+       -483.8,
+       -57.0
+      ]
+     },
+     {
+      "on": "He asks for archers",
+      "look": [
+       -96.4,
+       -482.7,
+       -57.7
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The other side",
+    "at": [
+     -34,
+     -505.2
+    ],
+    "look": [
+     -20,
+     -600,
+     -76
+    ],
+    "via": [
+     [
+      -94.6,
+      -487.6
+     ],
+     [
+      -92,
+      -491
+     ],
+     [
+      -92,
+      -509
+     ],
+     [
+      -76,
+      -508
+     ],
+     [
+      -52,
+      -507
+     ]
+    ],
+    "elements": [
+     "houses",
+     "town-wall"
+    ],
+    "text": "Look out over the roofs. From here, Abdi-Heba writes: I am loyal, my neighbours are the rebels, and the Habiru are taking the land. Now the neighbour. Shuwardata ruled a town to the south-west. In one letter he says that he and Abdi-Heba stood together against the Habiru. In another he complains that Abdi-Heba is taking his towns. So each one says: I am loyal, the other began it. You will hear that sentence again on this hill, in many languages. And the Habiru, whom all of them blame? They were people without a town of their own. From them we have no letter at all.",
+    "know": "Shuwardata’s letters are numbers 280 and 366. Who the Habiru were is debated: bands of outcasts, fighters for hire, people who had left their towns.",
+    "shows": [
+     {
+      "on": "Look out over the roofs",
+      "look": [
+       -20,
+       -600,
+       -76
+      ]
+     },
+     {
+      "on": "Now the neighbour",
+      "look": [
+       -52,
+       -620,
+       -60
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The name that stayed",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     0,
+     0,
+     -0.7
+    ],
+    "via": [
+     [
+      -20,
+      -504.4
+     ],
+     [
+      2,
+      -503.5
+     ],
+     [
+      14,
+      -503
+     ],
+     [
+      28,
+      -500
+     ],
+     [
+      36,
+      -486
+     ],
+     [
+      31.4,
+      -466.8
+     ],
+     [
+      23,
+      -476
+     ],
+     [
+      14,
+      -466
+     ],
+     [
+      9,
+      -440
+     ],
+     [
+      5,
+      -400
+     ],
+     [
+      2,
+      -352
+     ],
+     [
+      6,
+      -300
+     ],
+     [
+      22,
+      -226
+     ],
+     [
+      24,
+      -150
+     ],
+     [
+      28,
+      -70
+     ],
+     [
+      20,
+      -40
+     ]
+    ],
+    "elements": [
+     "summit"
+    ],
+    "text": "The rock is still bare, as far as anyone can tell. What became of Abdi-Heba, we do not know. One historian thinks that news of an Egyptian army was enough, and the land grew calm. No burnt town is known here from these years, and no battle for this hill. Sometimes the frightened letters are followed by an ordinary spring. He once wrote: The king has set his name in the land of Jerusalem for ever. Pharaoh’s city in Egypt was soon given up, and the sand covered it. The name that stayed was the other one, the name of this small town. In his letters it is Urusalim.",
+    "know": "The calm after the crisis is the view of Nadav Na’aman. The sentence is from letter 287 in Handcock’s translation.",
+    "shows": [
+     {
+      "on": "The rock is still bare",
+      "look": [
+       0,
+       0,
+       -0.6
+      ]
+     },
+     {
+      "on": "The name that stayed was",
+      "look": [
+       -20,
+       -430,
+       -50
+      ]
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -1996,6 +2614,326 @@
    "cite": "Melchizedek, Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Melchizedek",
    "note": "How Jewish, Christian and Muslim readers have understood the king of Salem."
+  },
+  {
+   "id": "handcock",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "P. Handcock, Selections from the Tell el-Amarna letters, London 1920",
+   "url": "https://archive.org/details/selectionsfromte00handuoft",
+   "note": "The letters of the ruler of Jerusalem in English, with their numbers in Berlin. The words we quote are his translation."
+  },
+  {
+   "id": "syrian-scribe",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "King Abdi-Heba of Jerusalem commissions a Syrian scribe, TheTorah.com",
+   "url": "https://thetorah.com/article/king-abdi-heba-of-jerusalem-commissions-a-syrian-scribe",
+   "note": "One scribe with a northern training, clay from around Jerusalem, and the notes to the scribe in Egypt."
+  },
+  {
+   "id": "naaman-shephelah",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "N. Na’aman, The Shephelah according to the Amarna letters",
+   "url": "https://bibleinterp.arizona.edu/sites/bibleinterp.arizona.edu/files/docs/Naaman.pdf",
+   "note": "The order of events, the guard of about fifty men with soldiers from Kush, and how the land grew calm."
+  },
+  {
+   "id": "abdi-heba",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Abdi-Heba, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Abdi-Heba",
+   "note": "His name, and what his neighbour Shuwardata wrote about him."
+  },
+  {
+   "id": "ea288",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Amarna letter EA 288, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Amarna_letter_EA_288",
+   "note": "The size of the tablet, 16.2 by 10.5 centimetres, and its number in Berlin."
+  },
+  {
+   "id": "it-is-there",
+   "tier": "general",
+   "opened": "excerpt",
+   "cite": "J. Cahill, It is there: the archaeological evidence proves it, Biblical Archaeology Review",
+   "url": "https://library.biblicalarchaeology.org/article/it-is-there-the-archaeological-evidence-proves-it/",
+   "note": "Answers Margreet Steiner, who holds that there was no town here in this age. We could read the opening and the notes."
+  },
+  {
+   "id": "imports",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Greek imports early in Jerusalem’s history, Temple Mount Sifting Project, 2018",
+   "url": "https://tmsifting.org/en/2018/01/17/greek-imports-early-in-jerusalems-history/",
+   "note": "Pottery from Greece and Cyprus from the Temple Mount and from tombs near the city."
+  },
+  {
+   "id": "ophel-tablet",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Ch. Rollston, A fragmentary cuneiform tablet from the Ophel (Jerusalem)",
+   "url": "https://repositorio.uca.edu.ar/bitstream/123456789/6751/1/fragmentary-cuneiform-tablet-ophel-jerusalem.pdf",
+   "note": "A scrap of a clay tablet of this age, sieved from later soil. What kind of text it was is argued."
+  },
+  {
+   "id": "milkilu",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Milkilu, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Milkilu",
+   "note": "A letter from Pharaoh to a neighbour of Jerusalem that asks for forty women."
+  },
+  {
+   "id": "musicians",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Military musicians showing Nubian and Egyptian styles, facsimile from the tomb of Tjeneny, The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/art/collection/search/557733",
+   "note": "Soldiers from Nubia in Egyptian service, about 1396 to 1386 BCE."
+  }
+ ],
+ "crews": [
+  {
+   "name": "letters",
+   "element": "court-people",
+   "phases": [
+    "letters"
+   ],
+   "at": [
+    -20,
+    -500
+   ],
+   "near": 150,
+   "who": [
+    [
+     "maid",
+     15.54,
+     -503.03,
+     -82.45,
+     0.21,
+     0.97
+    ],
+    [
+     "cousin",
+     17.55,
+     -501.59,
+     -83.07,
+     0.23,
+     1.0
+    ],
+    [
+     "sister",
+     20.75,
+     -502.41,
+     -85.11,
+     0.18,
+     1.02
+    ],
+    [
+     "friend",
+     23.66,
+     -500.01,
+     -85.91,
+     0.26,
+     1.01
+    ],
+    [
+     "sister",
+     26.84,
+     -501.07,
+     -87.93,
+     0.15,
+     0.98
+    ],
+    [
+     "maid",
+     28.77,
+     -499.29,
+     -88.37,
+     0.23,
+     0.95
+    ],
+    [
+     "friend",
+     31.19,
+     -499.8,
+     -89.74,
+     0.06,
+     0.92
+    ],
+    [
+     "cousin",
+     34.14,
+     -499.02,
+     -90.93,
+     0.26,
+     0.92
+    ],
+    [
+     "friend",
+     37.42,
+     -498.37,
+     -92.24,
+     0.05,
+     0.94
+    ],
+    [
+     "maid",
+     40.24,
+     -498.28,
+     -93.45,
+     0.27,
+     0.98
+    ],
+    [
+     "sister",
+     42.37,
+     -497.69,
+     -94.18,
+     0.04,
+     1.01
+    ],
+    [
+     "cousin",
+     44.76,
+     -497.44,
+     -95.07,
+     -0.04,
+     1.02
+    ],
+    [
+     "maid",
+     47.72,
+     -498.55,
+     -96.49,
+     -0.27,
+     1.01
+    ],
+    [
+     "friend",
+     51.18,
+     -497.88,
+     -97.55,
+     -0.04,
+     0.98
+    ],
+    [
+     "sister",
+     53.62,
+     -499.89,
+     -98.8,
+     -0.26,
+     0.94
+    ],
+    [
+     "maid",
+     56.04,
+     -498.49,
+     -99.24,
+     -0.05,
+     0.92
+    ],
+    [
+     "cousin",
+     58.2,
+     -500.46,
+     -100.22,
+     -0.25,
+     0.93
+    ],
+    [
+     "friend",
+     61.3,
+     -500.8,
+     -101.07,
+     -0.78,
+     0.95
+    ],
+    [
+     "sister",
+     62.95,
+     -503.71,
+     -101.89,
+     -0.93,
+     0.99
+    ],
+    [
+     "cousin",
+     64.75,
+     -505.65,
+     -102.41,
+     -0.81,
+     1.01
+    ],
+    [
+     "maid",
+     66.31,
+     -507.21,
+     -102.86,
+     -1.18,
+     1.02
+    ],
+    [
+     "archer",
+     26.5,
+     -503.2,
+     -88.38,
+     0.3,
+     1
+    ],
+    [
+     "comrade",
+     12.4,
+     -505.6,
+     -81.54,
+     0.54,
+     1
+    ],
+    [
+     "ruler",
+     -97.4,
+     -484.0,
+     -58.32,
+     -0.35,
+     1
+    ],
+    [
+     "scribe",
+     -94.2,
+     -483.8,
+     -58.32,
+     -2.64,
+     1
+    ],
+    [
+     "comrade",
+     -92.3,
+     -484.5,
+     -58.32,
+     -1.25,
+     1
+    ],
+    [
+     "archer",
+     -90.6,
+     -484.2,
+     -58.32,
+     -2.25,
+     1
+    ],
+    [
+     "archer",
+     -94.6,
+     -494.6,
+     -58.33,
+     -1.33,
+     1
+    ]
+   ]
   }
  ]
 }

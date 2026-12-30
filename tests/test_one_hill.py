@@ -33,6 +33,11 @@ class OneHill(unittest.TestCase):
             for s in stops:
                 self.assertTrue(s['know'] and s['shows'], (phase, s['title']))
 
+    def test_twenty_one_are_sent_away(self):
+        """Letter 288 counts twenty-one young women. Whoever changes the people on the path keeps to the letter."""
+        crew = next(c for c in rules.load(SLUG)['crews'] if c['name'] == 'letters')
+        self.assertEqual(sum(w[0] in ('maid', 'sister', 'cousin', 'friend') for w in crew['who']), 21)
+
 
 if __name__ == '__main__':
     unittest.main()

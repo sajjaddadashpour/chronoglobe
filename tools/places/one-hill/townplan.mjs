@@ -25,3 +25,8 @@ export const level = (x, y, rough, smooth) => {
   const px = Math.max(POOL.x0 - x, x - POOL.x1), py = Math.max(POOL.y0 - y, y - POOL.y1), p = Math.max(px, py); if (p < .9) z = POOL.floor; // straight sides: the rock face in town.mjs hides this step
   return z;
 };
+// About 1350 BCE the ruler's house stands on the back of the ridge, on ground made level for it. Its place is ours.
+export const RULER = { x: -92, y: -482.6, a: 11.2, b: 11.4, z: -58.35 };
+export const inRuler = (x, y, m = 0) => Math.abs(x - RULER.x) < RULER.a + m && Math.abs(y - RULER.y) < RULER.b + m;
+export const courtyard = (x, y, z) => { const d = Math.max(Math.abs(x - RULER.x) - RULER.a, Math.abs(y - RULER.y) - RULER.b), e = Math.hypot(x - PRESS.x, y - PRESS.y); return z + (RULER.z - z) * ease(4.5, .8, d) + (PRESS.floor - z) * ease(8, 5, e); };
+export const PRESS = { x: 70, y: -548, rot: .35, floor: -105.0 }; // the wine press beside the vines

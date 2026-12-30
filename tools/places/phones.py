@@ -7,7 +7,8 @@ from PIL import Image
 
 HOME = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'public', 'places')
 Image.MAX_IMAGE_PIXELS = None
-QUALITY = {'colour': 82, 'hollow': 50, 'relief-colour': 72, 'relief-form': 70, 'people-colour': 84}
+QUALITY = {'colour': 82, 'hollow': 50, 'relief-colour': 72, 'relief-form': 70, 'people-colour': 84, 'crew-letters-form': 60, 'crew-letters-colour': 72}
+SLOPES = {'one-hill/surfaces': 71}  # a place with many ages, each of them close to the limit for phones
 
 
 def main(names):
@@ -20,7 +21,7 @@ def main(names):
                 continue
             im = Image.open(os.path.join(at, f))
             to = os.path.join(at, 'small', f)
-            im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(to, quality=QUALITY.get(f[:-5], 76), alpha_quality=70, method=5)
+            im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(to, quality=QUALITY.get(f[:-5], SLOPES.get(folder, 76)), alpha_quality=70, method=5)
             print(folder, f, os.path.getsize(os.path.join(at, f)) // 1000, 'KB ->', os.path.getsize(to) // 1000, 'KB')
 
 

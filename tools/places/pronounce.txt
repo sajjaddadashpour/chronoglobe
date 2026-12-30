@@ -1,8 +1,10 @@
+abdi ˈ ɑ b d i
 agusteen ˌ ɑ ɡ u s t ˈ i n
 ahkenahten ˌ ɑ k ə n ˈ ɑ t ə n
 ahten ˈ ɑ t ə n
 ahuramazda ə h ˌ ʊ ɹ ə m ˈ æ z d ə
 akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
+amarna ə m ˈ ɑ ɹ n ə
 ancestors ˈ æ n s ˌ ɛ s t ə ɹ z
 animals ˈ æ n ə m ᵊ l z
 ann ˈ æ n
@@ -134,13 +136,17 @@ glaize ɡ l ˈ ɛ z
 goldsmiths ɡ ˈ O l d s m ɪ θ s
 governors ɡ ˈ ʌ v ᵊ n ə ɹ z
 gudrid ɡ ˈ u d ɹ ɪ d
+habiru h ɑ b ˈ ɪ ɹ u
 hadasht h ə d ˈ ɑ ʃ t
+handcock h ˈ æ n d k ˌ ɑ k
+handcock's h ˈ æ n d k ˌ ɑ k s
 hannibal's h ˈ æ n ᵻ b ə l z
 haram h ˈ ɑ ɹ ə m
 hardens h ˈ ɑ ɹ d ᵊ n z
 hasan h ˈ ɑ s ɑ n
 hasdrubal h ˈ æ z d ɹ u b ə l
 heavens h ˈ ɛ v ə n z
+heba h ˈ ɛ b ə
 helge h ˈ ɛ l ɡ ə
 hill's h ˈ ɪ l z
 hiram h ˈ I ɹ ə m
@@ -201,7 +207,9 @@ mulberries m ˈ ʌ l b ˌ ɛ ɹ i z
 mummies m ˈ ʌ m i z
 murals m j ˈ ʊ ɹ ᵊ l z
 muslims m ˈ ʊ z l ə m z
+na'aman n ˈ ɑ m ɑ n
 nabataeans n ˌ æ b ə t ˈ i ə n z
+nadav n ɑ d ˈ ɑ v
 nakht n ˈ ɑ k t
 nakht's n ˈ ɑ k t s
 nakhtpaaten n ˌ ɑ k t p ə ˈ ɑ t ə n
@@ -218,6 +226,7 @@ opens ˈ O p ə n z
 opinions ə p ˈ ɪ n j ə n z
 origins ˈ ɔ ɹ ə ʤ ə n z
 orkney ˈ ɔ ɹ k n i
+outcasts ˈ W t k ˌ æ s t s
 ovens ˈ ʌ v ə n z
 pachacuti p ˌ ɑ ʧ ə k ˈ u t i
 pairi p ˈ ɛ ɹ i
@@ -232,6 +241,7 @@ pasargadae p ə s ˈ ɑ ɹ ɡ ə d ˌ i
 pasiphae p ə s ˈ ɪ f ə i
 pedro p ˈ A d ɹ O
 pentheus p ˈ ɛ n θ i ə s
+percy p ˈ ɜ ɹ s i
 persians p ˈ ɜ ɹ ʒ ᵊ n z
 person's p ˈ ɜ ɹ s ᵊ n z
 pharaoh's f ˈ ɛ ɹ O z
@@ -268,6 +278,7 @@ restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 ringbauer ɹ ˈ ɪ ŋ b W ə ɹ
 rivera ɹ ɪ v ˈ ɛ ɹ ə
 ruins ɹ ˈ u ˌ ɪ n z
+ruler's ɹ ˈ u l ə ɹ z
 rushalimum ɹ ˌ u ʃ ə l ˈ i m ʊ m
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
 sarsens s ˈ ɑ ɹ s ᵊ n z
@@ -286,6 +297,8 @@ shas'an ʃ ˈ ɑ s ɑ n
 sherds ʃ ˈ ɜ ɹ d z
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 shouted ʃ ˈ W T ᵻ d
+shuwardata ʃ ˌ u w ɑ ɹ d ˈ ɑ t ə
+shuwardata's ʃ ˌ u w ɑ ɹ d ˈ ɑ t ə z
 skeletons s k ˈ ɛ l ə t ᵊ n z
 snorri s n ˈ ɔ ɹ i
 sockets s ˈ ɑ k ᵻ t s
@@ -317,6 +330,7 @@ ubaydu u b ˈ I d u
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unloaded ʌ n l ˈ O d ᵻ d
 uprights ˈ ʌ p ɹ ˌ I t s
+urusalim ˌ u ɹ u s ɑ l ˈ i m
 ussishkin u s ˈ ɪ ʃ k ɪ n
 uvadaicaya ˌ u v ə d ˌ I ʧ ə j ˈ ɑ
 uzza ˈ u z ə

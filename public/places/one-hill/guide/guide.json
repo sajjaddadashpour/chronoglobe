@@ -10,7 +10,7 @@
     "The city does not exist."
    ],
    [
-    7.91,
+    7.9,
     "No wall, no road, no roof."
    ],
    [
@@ -43,7 +43,7 @@
    ]
   ],
   "seconds": 44.0,
-  "words": "683d54f0727e"
+  "words": "de2242ee369b"
  },
  "hill-1": {
   "at": [
@@ -52,7 +52,7 @@
     "This is the Kidron valley, the eastern edge of the hill."
    ],
    [
-    4.15,
+    4.14,
     "You could not stand here today."
    ],
    [
@@ -60,7 +60,7 @@
     "This floor is buried."
    ],
    [
-    8.38,
+    8.37,
     "In eighteen sixty-eight Charles Warren, a British officer, sank a shaft not far from here, and found the true bed of the valley more than eleven metres under the ground."
    ],
    [
@@ -85,7 +85,7 @@
    ]
   ],
   "seconds": 45.3,
-  "words": "63ae14f3cf10"
+  "words": "29c84c0a6602"
  },
  "hill-2": {
   "at": [
@@ -106,11 +106,11 @@
     "People will call it Gihon, from a word for bursting out, because for many centuries it came in pulses, now strong, now still."
    ],
    [
-    21.49,
+    21.48,
     "People will cut tunnels to it through the rock."
    ],
    [
-    24.34,
+    24.33,
     "Prisoners and pilgrims, soldiers and children will drink from it."
    ],
    [
@@ -118,7 +118,7 @@
     "This morning it belongs to the deer."
    ],
    [
-    31.62,
+    31.61,
     "The spring still runs."
    ],
    [
@@ -131,7 +131,7 @@
    ]
   ],
   "seconds": 39.8,
-  "words": "7f9442235c86"
+  "words": "4125da6b1a7c"
  },
  "hill-3": {
   "at": [
@@ -156,11 +156,11 @@
     "It is soft in the quarry, and hardens in the open air."
    ],
    [
-    18.74,
+    18.73,
     "From stone like this people will build the palaces, the great walls, the churches and the mosques."
    ],
    [
-    24.88,
+    24.87,
     "When a city is destroyed here, the next one picks up the same stones and builds again."
    ],
    [
@@ -173,7 +173,7 @@
    ]
   ],
   "seconds": 38.2,
-  "words": "aa6c431a0492"
+  "words": "58bcc96daa20"
  },
  "hill-4": {
   "at": [
@@ -194,7 +194,7 @@
     "Streets cover it today, and most people cross it without knowing."
    ],
    [
-    16.08,
+    16.09,
     "The two meet below you, in the south, so this ridge has steep sides and water at its foot."
    ],
    [
@@ -210,11 +210,11 @@
     "Others think that it began higher up, near the top of the hill."
    ],
    [
-    34.64,
+    34.63,
     "That ground cannot be dug, so the question stays open."
    ],
    [
-    39.14,
+    39.13,
     "Josephus wrote in the first century CE."
    ],
    [
@@ -223,7 +223,7 @@
    ]
   ],
   "seconds": 47.1,
-  "words": "a51f4e0a6118"
+  "words": "52dca7c07986"
  },
  "hill-5": {
   "at": [
@@ -236,52 +236,52 @@
     "A bare rock, about eighteen metres long and thirteen metres wide, and no higher than a person’s shoulders."
    ],
    [
-    9.02,
+    9.03,
     "It is still here."
    ],
    [
-    10.66,
+    10.68,
     "Today it lies under a golden dome."
    ],
    [
-    13.26,
+    13.27,
     "In Jewish tradition it is the Foundation Stone, where the making of the world began, and the place of the Temple."
    ],
    [
-    20.55,
+    20.56,
     "For Muslims it is the rock of the Prophet Muhammad’s ascent to heaven, on the Night Journey."
    ],
    [
-    26.65,
+    26.67,
     "For Christians this is the hill of the Temple where Jesus taught."
    ],
    [
-    30.94,
+    30.96,
     "We will hear each of them in their own words, when we come to their time."
    ],
    [
-    35.4,
+    35.42,
     "This morning there are no words yet."
    ],
    [
-    37.97,
+    37.99,
     "There is a rock, and the sun on it."
    ],
    [
-    40.93,
+    41.11,
     "Its shape before people cut it is our reconstruction."
    ],
    [
-    44.64,
+    44.82,
     "A cave lies under the rock today."
    ],
    [
-    47.14,
+    47.32,
     "Its age is debated, so we leave it out."
    ]
   ],
-  "seconds": 49.8,
-  "words": "04852b43b733"
+  "seconds": 49.9,
+  "words": "13f5b54ea565"
  },
  "hill-6": {
   "at": [
@@ -322,7 +322,7 @@
     "Remember this morning."
    ],
    [
-    39.45,
+    39.44,
     "Every later age had mornings like it too."
    ],
    [
@@ -330,12 +330,410 @@
     "The smoke is our picture."
    ],
    [
-    45.22,
+    45.21,
     "The arrowhead was found in soil that had been moved, so nobody can say where it was dropped."
    ]
   ],
   "seconds": 50.4,
-  "words": "6f77607630a9"
+  "words": "b101cef71682"
+ },
+ "letters-0": {
+  "at": [
+   [
+    0.0,
+    "Jerusalem, about thirteen fifty before the Common Era, at the end of summer."
+   ],
+   [
+    5.22,
+    "More than four hundred years have passed."
+   ],
+   [
+    8.08,
+    "Canaan now belongs to Egypt, and this small hill town answers to Pharaoh."
+   ],
+   [
+    13.05,
+    "And for the first time, we can hear somebody from here."
+   ],
+   [
+    16.79,
+    "The ruler is called Abdi-Heba."
+   ],
+   [
+    19.21,
+    "His letters were found in Egypt, in the ruins of Pharaoh’s city."
+   ],
+   [
+    23.66,
+    "In the ground here, almost nothing of his town has been found."
+   ],
+   [
+    27.6,
+    "Some say there was no town, only an estate."
+   ],
+   [
+    31.11,
+    "Others answer that later builders cleared it away."
+   ],
+   [
+    34.5,
+    "So the houses you see are our picture."
+   ],
+   [
+    37.38,
+    "The words are his."
+   ],
+   [
+    39.7,
+    "His letters are the oldest known words sent from Jerusalem."
+   ],
+   [
+    43.74,
+    "They were found at Amarna, which you can also walk through on this map."
+   ],
+   [
+    47.97,
+    "The old wall may or may not have stood in his time."
+   ]
+  ],
+  "seconds": 50.9,
+  "words": "b460c0062f01"
+ },
+ "letters-1": {
+  "at": [
+   [
+    0.0,
+    "The grapes are ripe."
+   ],
+   [
+    1.77,
+    "They tread them with bare feet, in a floor cut into the rock, and the juice runs down into the basin."
+   ],
+   [
+    8.35,
+    "By evening somebody will be singing."
+   ],
+   [
+    10.86,
+    "Abdi-Heba writes only when there is trouble, so his letters make every year sound like war."
+   ],
+   [
+    16.48,
+    "No one wrote to Pharaoh to say: the grapes were good this year, and my daughter is getting married."
+   ],
+   [
+    22.39,
+    "Remember that in every age of this hill."
+   ],
+   [
+    25.38,
+    "What we can read is mostly the bad days."
+   ],
+   [
+    28.52,
+    "The good days went by in their thousands, and left us a basin in the rock."
+   ],
+   [
+    33.93,
+    "The press, the vines and the people are ours."
+   ],
+   [
+    37.34,
+    "Presses like this are common in these hills, and hard to date."
+   ]
+  ],
+  "seconds": 41.1,
+  "words": "994e675675cf"
+ },
+ "letters-2": {
+  "at": [
+   [
+    0.0,
+    "Look at the path."
+   ],
+   [
+    1.72,
+    "Abdi-Heba sends presents to Pharaoh, and counts them in a letter."
+   ],
+   [
+    6.1,
+    "Ten slaves."
+   ],
+   [
+    7.65,
+    "Prisoners."
+   ],
+   [
+    9.1,
+    "And twenty-one young women."
+   ],
+   [
+    11.24,
+    "He lists them the way another man would list oil."
+   ],
+   [
+    14.5,
+    "We show the twenty-one."
+   ],
+   [
+    16.58,
+    "No letter gives their names, or says whether one of them ever came home."
+   ],
+   [
+    21.27,
+    "When people speak of the price of this hill, they speak of battles."
+   ],
+   [
+    25.46,
+    "These women paid as well."
+   ],
+   [
+    27.7,
+    "He was not the only one: Pharaoh asked a neighbour of his for forty."
+   ],
+   [
+    32.28,
+    "So let us not ask what they were worth to a king."
+   ],
+   [
+    35.42,
+    "Let us ask who stood here that morning, and watched them go."
+   ],
+   [
+    39.92,
+    "The letter is number 288."
+   ],
+   [
+    42.48,
+    "The number of the prisoners is damaged and may be eighty."
+   ],
+   [
+    46.24,
+    "That the women walked out by this gate is our picture."
+   ]
+  ],
+  "seconds": 49.2,
+  "words": "ba78a1d153db"
+ },
+ "letters-3": {
+  "at": [
+   [
+    0.0,
+    "The ruler’s house, as we imagine it."
+   ],
+   [
+    2.79,
+    "Soldiers of Pharaoh were posted in this town, and some came from Kush, far up the Nile."
+   ],
+   [
+    8.64,
+    "They were here to protect Abdi-Heba."
+   ],
+   [
+    11.59,
+    "But in one letter he says that the men of Kush almost killed him, in his own house."
+   ],
+   [
+    17.09,
+    "In another he begs for a new guard, to save the land."
+   ],
+   [
+    21.03,
+    "He asks for fifty men."
+   ],
+   [
+    23.13,
+    "That is how small these armies were."
+   ],
+   [
+    25.7,
+    "The soldiers had no scribe, so we do not have their side."
+   ],
+   [
+    29.65,
+    "They were strangers here, a very long way from home."
+   ],
+   [
+    32.91,
+    "On most mornings, we think, they ate the same bread as everybody else in this yard."
+   ],
+   [
+    38.79,
+    "The guard: letters 287 and 289."
+   ],
+   [
+    42.32,
+    "The shared bread is our picture."
+   ],
+   [
+    44.69,
+    "The clothes follow paintings of soldiers in Egyptian tombs."
+   ]
+  ],
+  "seconds": 48.3,
+  "words": "a353614ad898"
+ },
+ "letters-4": {
+  "at": [
+   [
+    0.0,
+    "The scribe holds clay from this hill."
+   ],
+   [
+    2.64,
+    "We know, because the clay was tested."
+   ],
+   [
+    5.39,
+    "He learned to write somewhere in the north."
+   ],
+   [
+    7.94,
+    "Below some letters he adds a line for his colleague, the scribe in Egypt: Bring clearly before the king, my lord, these words: All the lands of the king, my lord, are going to ruin."
+   ],
+   [
+    19.05,
+    "Abdi-Heba writes that neither his father nor his mother put him in this place, but the mighty hand of the king."
+   ],
+   [
+    25.58,
+    "He asks for archers."
+   ],
+   [
+    27.59,
+    "If an answer came, we do not know of it."
+   ],
+   [
+    30.41,
+    "The clay lies in Berlin today."
+   ],
+   [
+    33.4,
+    "Letter 286 in the translation of Percy Handcock, 1920."
+   ],
+   [
+    39.1,
+    "Letters from Pharaoh to other rulers in Canaan are known."
+   ],
+   [
+    42.77,
+    "The tablets here have the true size of letter 288."
+   ],
+   [
+    46.81,
+    "The signs on them are only strokes."
+   ]
+  ],
+  "seconds": 48.9,
+  "words": "c9bd2625e65e"
+ },
+ "letters-5": {
+  "at": [
+   [
+    0.0,
+    "Look out over the roofs."
+   ],
+   [
+    2.05,
+    "From here, Abdi-Heba writes: I am loyal, my neighbours are the rebels, and the Habiru are taking the land."
+   ],
+   [
+    9.16,
+    "Now the neighbour."
+   ],
+   [
+    10.83,
+    "Shuwardata ruled a town to the south-west."
+   ],
+   [
+    14.2,
+    "In one letter he says that he and Abdi-Heba stood together against the Habiru."
+   ],
+   [
+    19.23,
+    "In another he complains that Abdi-Heba is taking his towns."
+   ],
+   [
+    23.42,
+    "So each one says: I am loyal, the other began it."
+   ],
+   [
+    27.41,
+    "You will hear that sentence again on this hill, in many languages."
+   ],
+   [
+    31.96,
+    "And the Habiru, whom all of them blame?"
+   ],
+   [
+    34.72,
+    "They were people without a town of their own."
+   ],
+   [
+    37.64,
+    "From them we have no letter at all."
+   ],
+   [
+    40.64,
+    "Shuwardata’s letters are numbers 280 and 366."
+   ],
+   [
+    45.12,
+    "Who the Habiru were is debated: bands of outcasts, fighters for hire, people who had left their towns."
+   ]
+  ],
+  "seconds": 51.8,
+  "words": "b2b439816989"
+ },
+ "letters-6": {
+  "at": [
+   [
+    0.0,
+    "The rock is still bare, as far as anyone can tell."
+   ],
+   [
+    3.6,
+    "What became of Abdi-Heba, we do not know."
+   ],
+   [
+    6.6,
+    "One historian thinks that news of an Egyptian army was enough, and the land grew calm."
+   ],
+   [
+    12.43,
+    "No burnt town is known here from these years, and no battle for this hill."
+   ],
+   [
+    17.44,
+    "Sometimes the frightened letters are followed by an ordinary spring."
+   ],
+   [
+    22.09,
+    "He once wrote: The king has set his name in the land of Jerusalem for ever."
+   ],
+   [
+    26.98,
+    "Pharaoh’s city in Egypt was soon given up, and the sand covered it."
+   ],
+   [
+    31.46,
+    "The name that stayed was the other one, the name of this small town."
+   ],
+   [
+    35.95,
+    "In his letters it is Urusalim."
+   ],
+   [
+    39.16,
+    "The calm after the crisis is the view of Nadav Na’aman."
+   ],
+   [
+    43.25,
+    "The sentence is from letter 287 in Handcock’s translation."
+   ]
+  ],
+  "seconds": 47.6,
+  "words": "097fc866b760"
  },
  "town-0": {
   "at": [
@@ -348,7 +746,7 @@
     "More than five thousand years have passed."
    ],
    [
-    5.22,
+    5.23,
     "It is about seventeen eighty before the Common Era, early on a morning in May, and the hill carries a town."
    ],
    [
@@ -368,11 +766,11 @@
     "Of this town only pieces are left: part of a wall, a pool cut in the rock, a few floors."
    ],
    [
-    31.84,
+    31.85,
     "The streets and houses between them are our picture of it."
    ],
    [
-    35.66,
+    35.67,
     "The people who live here do not know what this place will become."
    ],
    [
@@ -389,7 +787,7 @@
    ]
   ],
   "seconds": 50.7,
-  "words": "6954a5cd1ece"
+  "words": "b3c74c40920c"
  },
  "town-1": {
   "at": [
@@ -410,44 +808,44 @@
     "In a grave nearby lay pots, and on the pots, pollen of myrtle and date palm."
    ],
    [
-    17.32,
+    17.3,
     "Neither grows wild in these hills."
    ],
    [
-    19.96,
+    19.95,
     "Somebody had planted them."
    ],
    [
-    22.15,
+    22.14,
     "So almost four thousand years ago, people here kept gardens, and brought something from the garden to their dead."
    ],
    [
-    28.86,
+    28.85,
     "This is what peace looks like."
    ],
    [
-    31.13,
+    31.12,
     "It leaves no monument, and hardly anyone writes it down: a harvest, a donkey, a boy who has to watch the goats."
    ],
    [
-    38.25,
+    38.24,
     "There were many mornings like this one."
    ],
    [
-    41.19,
+    41.18,
     "No field of this town has been found."
    ],
    [
-    44.02,
+    44.01,
     "The plots and the people are ours."
    ],
    [
-    46.73,
+    46.72,
     "The village and the grave lie to the south-west of Jerusalem."
    ]
   ],
   "seconds": 50.4,
-  "words": "dee6ce9bdedc"
+  "words": "5a64da9f89ec"
  },
  "town-2": {
   "at": [
@@ -480,7 +878,7 @@
     "The diggers answered that this one spot was repaired, or disturbed by water."
    ],
    [
-    33.14,
+    33.13,
     "We show you both."
    ],
    [
@@ -501,7 +899,7 @@
    ]
   ],
   "seconds": 50.6,
-  "words": "152d69cdbfae"
+  "words": "b01b36870a22"
  },
  "town-3": {
   "at": [
@@ -522,19 +920,19 @@
     "In these years, scribes in Egypt wrote the names of foreign towns and their rulers on clay, and broke it, to harm the people they had named."
    ],
    [
-    21.41,
+    21.42,
     "One of those towns is probably this one: Rushalimum."
    ],
    [
-    25.5,
+    25.51,
     "So this is how Jerusalem enters writing: as a name on a curse."
    ],
    [
-    30.21,
+    30.22,
     "The guard at the gate has most likely never heard of it."
    ],
    [
-    33.81,
+    33.82,
     "He is looking at the goats."
    ],
    [
@@ -542,11 +940,11 @@
     "The names are read from Egyptian signs, and the readings differ."
    ],
    [
-    40.67,
+    40.68,
     "Two of its rulers are named with it, perhaps Yaqar’am and Shas’an."
    ],
    [
-    45.26,
+    45.27,
     "A few scholars doubt that this town is meant."
    ],
    [
@@ -555,7 +953,7 @@
    ]
   ],
   "seconds": 51.9,
-  "words": "4a2ab1d533ef"
+  "words": "cf6c37cac618"
  },
  "town-4": {
   "at": [
@@ -576,19 +974,19 @@
     "Even with an enemy in the valley, the people inside could still drink."
    ],
    [
-    18.73,
+    18.72,
     "Think of the hands that cut this pit, basket after basket of stone, so that somebody else’s children would have water."
    ],
    [
-    26.2,
+    26.19,
     "Fear built these walls."
    ],
    [
-    28.26,
+    28.24,
     "But on most days, what came through here was people with jars, and talk, and news of who is getting married."
    ],
    [
-    34.8,
+    34.79,
     "In every age of this city you will find both."
    ],
    [
@@ -600,12 +998,12 @@
     "How it was used, and how high the water stood, is debated."
    ],
    [
-    47.59,
+    47.6,
     "The talk at the water is our picture."
    ]
   ],
   "seconds": 49.7,
-  "words": "cf1fb8d25925"
+  "words": "721a25c66fcc"
  },
  "town-5": {
   "at": [
@@ -614,56 +1012,56 @@
     "One yard, on an ordinary morning."
    ],
    [
-    2.64,
+    2.8,
     "Flour is rubbed between two stones, for hours."
    ],
    [
-    6.39,
+    6.55,
     "Cloth grows on the loom."
    ],
    [
-    8.46,
+    8.62,
     "The clothes follow an Egyptian painting, of families from this part of the world who arrive as visitors."
    ],
    [
-    14.87,
+    15.03,
     "And there is this."
    ],
    [
-    16.59,
+    16.75,
     "Under a floor in this town, archaeologists found a jar, and in it the bones of an infant."
    ],
    [
-    22.66,
+    22.82,
     "All over the land, parents buried their smallest children like that, inside the house, often with a little jug beside them."
    ],
    [
-    30.2,
+    30.34,
     "It is the one death from these years that we can tell you about here."
    ],
    [
-    34.37,
+    34.51,
     "Not a soldier, not a king."
    ],
    [
-    36.6,
+    36.74,
     "A child, kept close to home."
    ],
    [
-    39.46,
+    39.59,
     "The house, the yard and the people are ours."
    ],
    [
-    42.59,
+    42.73,
     "The painting is at Beni Hasan, about 1900 BCE."
    ],
    [
-    47.31,
+    47.45,
     "The reports we could read name one such burial in this town."
    ]
   ],
-  "seconds": 50.9,
-  "words": "4711da133da4"
+  "seconds": 51.0,
+  "words": "28f806e39750"
  },
  "town-6": {
   "at": [
@@ -680,7 +1078,7 @@
     "But believers tell of this age."
    ],
    [
-    7.73,
+    7.74,
     "In the Book of Genesis, Abraham, whom Jews, Christians and Muslims all honour, meets a king of Salem, who brings out bread and wine and blesses him."
    ],
    [
@@ -688,11 +1086,11 @@
     "Many hold that Salem is this town."
    ],
    [
-    20.03,
+    20.04,
     "Others do not."
    ],
    [
-    21.74,
+    21.73,
     "So one of the first stories told of Jerusalem is bread and wine, and the first writing we have of it is a curse."
    ],
    [
@@ -721,6 +1119,6 @@
    ]
   ],
   "seconds": 51.7,
-  "words": "ac7e58dff8f2"
+  "words": "f676b96a5b1c"
  }
 }

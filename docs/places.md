@@ -524,3 +524,13 @@ shell of rock, such as the cave, is hidden under single beds.
 - An age may have its own ground colours: `nature` under `view` of its hour in `site.json` now works. Before, the viewer read only the settings of the opening date.
 - The element that holds the people must have the id `people`: `bake.py` leaves them out by that name.
 - A guide clip of about 105 to 115 words stays under 260,000 bytes.
+
+## One Hill, the third age: the letters to Egypt, about 1350 BCE
+
+- The town of the second age, built again by the same code with other wishes: `settle` takes the number of houses, what to keep clear and a seed. Every fifth house is an empty one (`H.fell`): low walls without
+  a roof. Where houses are gone, vines grow (`gardens` in `letters.mjs`).
+- `letters.mjs` holds what is new: the ruler's house round a court, the clay bench with letters of true size, the wine press. `letters_people.py` makes the ruler, his scribe, two soldiers and four young women; they
+  are a crew (`crews` in `place.json`), fetched near the gate and the court. Twenty-one women walk down the path because his letter counts twenty-one; a test holds that number.
+- Found: his letters, in Egypt. In the ground of Jerusalem almost nothing of this age, and some say there was no town. The guide says both. Ours: the ruler's house, the press, every face and all clothes.
+- The words quoted are from P. Handcock's translation of 1920, which is free to use.
+- A screenshot taken before the crew has arrived shows an empty court: wait for `window.__crews()`.
