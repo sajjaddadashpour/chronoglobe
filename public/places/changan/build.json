@@ -1,22 +1,22 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/changan/place.json": "976097ab93bff90836cff4668fa5b20638ee99383d618c7ee41ba4702526f259",
+  "public/places/changan/place.json": "5a25703c4a4570bf905a646f372cfd51f5e06f3aab32a89b41dd93ce450a7c67",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/changan/model.mjs": "c1e49a6e8d5b58d13a48a5afd7f9e8cf6b62cc566bc8967eaf5e5af2621b0dc1",
+  "tools/places/changan/model.mjs": "270a927b210686837124ce6937e3c56544ff2d0fd12d2b344480e3a02c883472",
   "tools/places/changan/terrain.json": "b71a2c6f4551e0f955bc5bfd90388c04a0346413f831491d0f240069a0b96175",
   "public/places/changan/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/changan/afar.mjs": "a28169d9c2fd2b5a7d1c4dd0000f059f3162d23f4d664c4b020dbfb704f254ef",
+  "tools/places/changan/afar.mjs": "4264dbef6b95f636e3b7d5d34a088429b43fd7939b8f732acc868ffaabff2374",
   "tools/places/changan/glyphs.json": "f7cefa53572f938d5da997c6a7e4d697b2d5de6f8460dde346ef2b2da89d4de9",
   "tools/places/changan/goods.mjs": "c391bf8f4762acc66fcd12c308e4abda5069bcb28b74efa03ab07bc9e22bd66c",
   "tools/places/changan/land.mjs": "23b90a6cf5c164e3911f32e343106f2536d9f837235e0d75d5e407a36746108c",
-  "tools/places/changan/lanterns.mjs": "11f41edaaf24be547ad35c6cd35bc00e4a4d972cc0f9e8e8de266308e78691a1",
-  "tools/places/changan/life.mjs": "bb4c1e4ff08d62a3f9a98dfc86cc9c98258c25ebf6f459457690936de8c9e330",
-  "tools/places/changan/market.mjs": "b898ce6a14f17e5d8119c56c7e37dec6bc438188e7d741e71b4e04541c867d7b",
-  "tools/places/changan/stalls.mjs": "f27f0ad9ab69db4f3fb4614b63c3ede33a1f7727548a5be6407484cbf89982bb",
+  "tools/places/changan/lanterns.mjs": "52830a4b3330ecddae2e8b2443e74af880813d442a25acf664b2b51409f6b06c",
+  "tools/places/changan/life.mjs": "b8f51507a6027528744a1063763b47349b0af4b60721229ce2be709820a06628",
+  "tools/places/changan/market.mjs": "9529e2c6864ca9eed0485e155b74ef78d4803ed675c65d92de7c3d67c59140fc",
+  "tools/places/changan/stalls.mjs": "807501ff487706b9b0d2f326916faded812cd0224d3a5e90caf0d39c3cf4fe8e",
   "tools/places/changan/timber.mjs": "ce6f24e66bcb0ac8bc4026db533f4b91cfbe82e62487022c4e1bdd52ac494344",
   "tools/places/changan/times.mjs": "fb1a9fff1e2c9e36c453979fe3652ecbbb0e7c6d5309ba851df6b40ac02ee073"
  },
@@ -37,12 +37,12 @@
     "wells"
    ],
    "triangles": 5036650,
-   "bytes": 1355692,
-   "shape": "0bc4b334c2d9464b27b6aafef44fcabce54a6aacaa9eddaf55ec3a8341dfb37a",
+   "bytes": 1356196,
+   "shape": "eefe36cccc3bc79f2c88fefb936baf0488382209bcbb2f1105ec9ade1b552e57",
    "files": {
-    "model-before.glb": "c0248bedc63c47094ac163b41b918d1bd503640ee43ee01d8c08b2d830af01e7",
+    "model-before.glb": "b08d1739f4f3bd4b2536e43d2b9f33f402c582d4089d5ca679eaecf72d2c8ec4",
     "walk-before.json": "1e4b09a1ff4226bfb24f5d02189dd383a03021ad0694c2753851a54cacb1edf5",
-    "afar-before.glb": "2bbbc0e78f042c9784ea2c1317486db3a455fc6f6b5872caeff4208319ce81a7",
+    "afar-before.glb": "a6bedc2a43deb2212830ba9b9b904d81aee4949c6594cfc9e8923255eda33115",
     "nature-before.bin.gz": "1768c9889f74341c29ad1430388f9c2f32cdaff021de656a02fc9ca4fdde73c6"
    }
   },
@@ -61,16 +61,17 @@
     "palace-wall",
     "people",
     "poem-wall",
+    "stage",
     "ward-wall",
     "wine-house"
    ],
-   "triangles": 1303061,
-   "bytes": 4060424,
-   "shape": "eadbb516b6ac1e319247715964232a67f9af34487e1cd99fdf52139cf85b196e",
+   "triangles": 1317669,
+   "bytes": 4181048,
+   "shape": "00973996efdda31c83a19c5986871c873e72fe03f6bf26da1ab7704ad78155a7",
    "files": {
-    "model-lanterns.glb": "ec00ef07b4d9794a398b84611ffbff40619ff6f581ce7fdff0a5215d2f07d3a8",
-    "walk-lanterns.json": "60c23eb9fe82b2909411166e89e348ca942b98f6835c79fa16c3365b03e9ee15",
-    "afar-lanterns.glb": "2a5e8370b05d273d457ec5440ed2ada3e337c373a82577ea7b7e8792363037f5",
+    "model-lanterns.glb": "05ea4e73c9adad9f8d0cc6c9b0a94cce5ad864e0045ee0459c42089b7b39fc8e",
+    "walk-lanterns.json": "42350ed1ab183cc4cece757999fb049c14482faad5b99f05cad3272631a75869",
+    "afar-lanterns.glb": "ab56f436518b035c157abd783ef06f3fc7e5ff0e8ab22f3711c6acc8ca3445a5",
     "nature-lanterns.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
   },
@@ -97,15 +98,16 @@
     "silk-shop",
     "stalls",
     "street",
+    "tea-stall",
     "trees"
    ],
-   "triangles": 70027442,
-   "bytes": 9144580,
-   "shape": "92968f7a9d8424572035a93902559624e38e432077a249247a7dc4dbf0e54d8f",
+   "triangles": 70044702,
+   "bytes": 9379776,
+   "shape": "261ad4c403179dfab7c5674b4da5049bae6b8cabf077b149b2ff9adf9cacfb29",
    "files": {
-    "model-complete.glb": "506509f92d7303218f2db8932720c371f67c870add21554abced53c7e07fb65b",
-    "walk-complete.json": "469c435ff5b46d5527b533fb735462234015960dc6bea94e22ede843d36b81e7",
-    "afar-complete.glb": "2a8b71fa0d5ed4ffd5d8636a07306efd2e0cfcc59bd26b58b045dc559958ae07",
+    "model-complete.glb": "e9301ea3ad74523977c1e3337aae03bccecd72f2444b3cb3b991f515278bcb6e",
+    "walk-complete.json": "e1f9b1a7da5aac013f7b73f64158924dd3e544337c309c3d0d4b747ea8aa03af",
+    "afar-complete.glb": "596a2afe6937222bd583dca76aa3cbc29671287c35ddf6fa885a2b27bebec2eb",
     "nature-complete.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
   },
@@ -128,12 +130,12 @@
     "trees"
    ],
    "triangles": 12602672,
-   "bytes": 3016628,
-   "shape": "37bdec08a8d3141c356d8655be7931ccf38aee0e3d571d5f1ce58bb44a9b1497",
+   "bytes": 3017132,
+   "shape": "45ecb91c4118e56d28fa48b2fa74e07273c4078671a27585c58dfd18e7afc693",
    "files": {
-    "model-end.glb": "20497ca47d692e821992b717db47ab39af09f8ee8504218f5e69b8cc8b419cee",
+    "model-end.glb": "2642ef3fbdd969962aece9f3723e16fed6582132c3ed6c98ffdefd272158036c",
     "walk-end.json": "99d3ed2a2eb0a54e038a26bcbd09d2b8e6ad6d0151e34bce29e13fba3ffdbd07",
-    "afar-end.glb": "e996865606dc6726124b1a9246d49e75e2690b56a21fd07b1957fc559625489c",
+    "afar-end.glb": "30e29b7058f328235bbd585d573e661391cb020bef957bcacf190ccc3c44725a",
     "nature-end.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
   }

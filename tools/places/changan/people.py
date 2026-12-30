@@ -85,6 +85,107 @@ def stripes(a, b, n=512, bars=8):
     return np.clip(c * (1 - .16 * seam + .035 * np.sin(2 * np.pi * x * 90 / n) * np.sin(2 * np.pi * y * 90 / n))[..., None], 0, 255)
 
 
+def flowers(img, a, b, big=.5, n=512):
+    """Flowers printed or woven on a cloth of 24 cm a side: round ones of eight petals, small sprigs of four between them. The drawing is ours."""
+    y, x = np.mgrid[0:n, 0:n] / n
+    out, a, b = np.array(img, float), np.array(a, float), np.array(b, float)
+
+    def lay(cx, cy, r, petals, turn=0.):
+        dx, dy = (x - cx + .5) % 1 - .5, (y - cy + .5) % 1 - .5
+        q, w = np.hypot(dx, dy) / r, np.arctan2(dy, dx) + turn
+        edge = .74 + .26 * np.abs(np.cos(w * petals / 2)) ** .6
+        for m, c in ((step(edge, edge - .10, q), a), (step(edge * .70, edge * .70 - .08, q) * step(.30, .38, q), b), (step(.24, .16, q), a * .55 + b * .45)):
+            out[:] = out * (1 - m[..., None] * .92) + c * (m[..., None] * .92)
+    k = .25 * big
+    for cx, cy in ((.25, .25), (.75, .75)):
+        lay(cx, cy, k, 8)
+    for cx, cy in ((.75, .25), (.25, .75)):
+        lay(cx, cy, k * .52, 4, .8)
+    return np.clip(out * (1 + .03 * np.sin(2 * np.pi * x * 90) * np.sin(2 * np.pi * y * 90))[..., None], 0, 255)
+
+
+def blossom(at, away, size, col, heart=(226, 186, 84)):
+    """A flower for the hair, of silk or fresh: three rings of petals round a yellow heart."""
+    away = np.array(away, float) / np.linalg.norm(away)
+    e = np.cross(away, [0, 0, 1.])
+    e /= np.linalg.norm(e)
+    g, vs, ts, cs, j = np.cross(e, away), [], [], [], 0
+    for ring, (n, r, lift, tone) in enumerate(((7, 1., .10, 1.), (6, .74, .42, 1.07), (4, .44, .70, 1.14))):
+        for i in range(n):
+            w = i / n * 2 * np.pi + ring * .5
+            u, v = np.meshgrid(np.linspace(0, 1, 9), np.linspace(-1, 1, 9), indexing='ij')
+            half = .46 * np.sin(np.pi * np.clip(.12 + .80 * u, 0, 1)) ** .7 * (1 if ring < 2 else 1.2)
+            rad, h = u * r, lift * u ** .8 + .16 * v ** 2 * u + .05 * np.sin(v * 7 + i) * u ** 3
+            x, y = rad * np.cos(w) - half * v * r * np.sin(w), rad * np.sin(w) + half * v * r * np.cos(w)
+            p = (at + size * (x[..., None] * e + y[..., None] * g + h[..., None] * away)).reshape(-1, 3)
+            k = (np.arange(8)[:, None] * 9 + np.arange(8)).ravel()
+            f = tris(np.stack([k, k + 9, k + 10, k + 1], 1))
+            vs += [p, p - away * size * .03]
+            ts += [f + j, f[:, ::-1] + j + 81]
+            j += 162
+            cs += [np.tile((np.array(col, float) * (tone * (.80 + .30 * u))[..., None]).reshape(-1, 3), (2, 1))]
+    v, f = shell([(.001, .0), (.16, .05), (.20, .30), (.12, .62), (.001, .70)], 20, lambda a: .1 * np.sin(a * 6))
+    vs.append(at + size * (v[:, :1] * e + v[:, 1:2] * g + v[:, 2:] * away))
+    ts.append(tris(f) + j)
+    cs.append(np.full((len(v), 3), heart, float))
+    return dict(v=np.concatenate(vs), t=np.concatenate(ts), rgb=np.clip(np.concatenate(cs), 0, 255), name='girdle')
+
+
+def comb(at, away, size, col=(214, 168, 78)):
+    """The top of a comb: a half round of gold leaf with cut-out work, stuck in at the front of the knot."""
+    away = np.array(away, float) / np.linalg.norm(away)
+    e = np.cross(away, [0, 0, 1.])
+    e /= np.linalg.norm(e)
+    g = np.cross(e, away)
+    a, r = np.meshgrid(np.linspace(0, np.pi, 41), np.linspace(.05, 1, 14), indexing='ij')
+    x, y, m = np.cos(a) * r, np.sin(a) * r * .62, 14
+    p = np.concatenate([(at + size * (x[..., None] * e + y[..., None] * g) + s * away * .0014).reshape(-1, 3) for s in (1, -1)])
+    k = (np.arange(40)[:, None] * m + np.arange(m - 1)).ravel()
+    f = tris(np.stack([k, k + 1, k + m + 1, k + m], 1))
+    rim = np.concatenate([np.stack([i := np.arange(40) * m + c, i + m, i + m + 41 * m, i + 41 * m], 1) for c in (0, m - 1)])
+    cut = 1 - .55 * step(.5, .8, np.abs(np.sin(a * 9)) * np.abs(np.sin(r * 9))) * step(.96, .90, r)
+    return dict(v=p, t=np.concatenate([f[:, ::-1], f + 41 * m, tris(rim)]), rgb=np.tile(np.array(col, float) * cut.reshape(-1, 1), (2, 1)), name='girdle')
+
+
+def lute(neck, belly):
+    """A pear-shaped lute with four strings and a neck bent back, held level across the chest. neck, belly: where the hands are."""
+    d = neck - belly
+    d /= np.linalg.norm(d)
+    n = np.cross(d, [0, 0, 1.])
+    n *= np.sign(n[0]) / np.linalg.norm(n)  # its face looks away from the player
+    s, o, parts = np.cross(n, d), belly - n * .020, []
+    u, a = np.linspace(0, 1, 40), np.linspace(-np.pi, np.pi, 40, endpoint=False)
+    U_, A_ = np.meshgrid(u, a, indexing='ij')
+    wide = .004 + .098 * np.sin(np.pi * np.clip(U_ * 1.02, 0, 1) ** .62) ** .75 * (1 - .50 * U_ ** 2) + .012 * U_
+    back = np.minimum(np.sin(A_), 0) * .052 * np.sin(np.pi * np.clip(U_ + .03, 0, 1)) ** .5
+    p = (o + (U_ * .46 - .16)[..., None] * d + (np.cos(A_) * wide)[..., None] * s + back[..., None] * n + (.006 * (np.sin(A_) > 0))[..., None] * n).reshape(-1, 3)
+    i = np.arange(40 * 39)
+    e = i // 40 * 40 + (i + 1) % 40
+    top = (np.sin(A_) > -.02).reshape(-1)
+    wood = np.where(top[:, None], np.array([196, 158, 104.]), np.array([96, 48, 34.])) * (1 + .06 * np.sin(np.cos(A_) * wide * 420)).reshape(-1, 1)
+    band = (np.abs(U_ - .34) < .075).reshape(-1) & top
+    wood[band] = (52, 40, 34)  # leather where the plectrum strikes
+    f = tris(np.stack([i, e, e + 40, i + 40], 1))
+    if ((p[f[:, 1]] - p[f[:, 0]]) * 1).size and np.einsum('ij,ij', np.cross(p[f[:, 1]] - p[f[:, 0]], p[f[:, 2]] - p[f[:, 0]]), p[f].mean(1) - p.mean(0)) < 0:
+        f = f[:, ::-1]
+    parts.append(dict(v=p, t=f, rgb=wood, name='carried'))
+    P1, P2 = o + d * .29, o + d * .52
+    for A0, B0, r0, r1 in ((P1, P2, .017, .013), (P2 - d * .006, P2 - n * .115 + d * .018, .013, .009)):
+        v, t = rod(A0, B0, r0, r1)
+        parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), (84, 44, 32), float), name='tool'))
+    for q in (-1, 1):
+        for h in (.03, .07):
+            c = P2 - n * h + d * .006
+            v, t = rod(c - s * q * .008, c + s * q * .058, .0045, .007, 10)
+            parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), (214, 190, 140), float)))
+    for q in (-1.5, -.5, .5, 1.5):
+        v, t = rod(o - d * .10 + s * q * .010 + n * .011, P2 + s * q * .005 + n * .016, .0011, .0011, 6)
+        parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), (236, 224, 190), float)))
+    v, t = rod(o - d * .105 - s * .034 + n * .008, o - d * .105 + s * .034 + n * .008, .007, .007, 12)
+    parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), (70, 36, 28), float)))
+    return parts
+
+
 def shawl(end, P, body, K, who, coat, coat_n):
     """A long strip of thin silk: across the back, over both forearms, its ends hanging to the knee."""
     at, rnd = end.at, np.random.default_rng(who['seed'])
@@ -132,10 +233,24 @@ def shawl(end, P, body, K, who, coat, coat_n):
         g[1:-1] += .35 * ((g[:-2] + g[2:]) / 2 - g[1:-1])
         g[:, 1:-1] += .35 * ((g[:, :-2] + g[:, 2:]) / 2 - g[:, 1:-1])
         v = g.reshape(-1, 3)
+    if who.get('bloom'):  # closer points, to carry a row of flowers
+        from scipy.ndimage import zoom
+        g, n, m = v.reshape(n, m, 3), 660, 31
+        v = np.stack([zoom(g[..., k], (n / g.shape[0], m / g.shape[1]), order=1, mode='nearest', grid_mode=False) for k in range(3)], 2).reshape(-1, 3)
+        ends, w = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(ends)), ends), np.linspace(-1, 1, m)
+        i = (np.arange(n - 1)[:, None] * m + np.arange(m - 1)).ravel()
+        f = tris(np.stack([i, i + 1, i + m + 1, i + m], 1))
     nn = normals(v, f)
     v2 = np.concatenate([v + nn * .0012, v - nn * .0012])
     edge = np.concatenate([np.stack([a, b, b + n * m, a + n * m], 1) for a, b in ((np.arange(n - 1) * m, (np.arange(n - 1) + 1) * m), ((np.arange(n - 1) + 1) * m + m - 1, np.arange(n - 1) * m + m - 1))])
     rgb = np.tile(np.array(who['shawl'], float) * (1 - .10 * (np.abs(np.tile(w, n)) > .86))[:, None], (2, 1))
+    if who.get('bloom'):
+        run, across = np.meshgrid(np.linspace(0, t[-1], n) / .105, w * .55, indexing='ij')
+        for off, r, petals, col in ((0, .34, 8, who['bloom'][0]), (0, .20, 8, who['bloom'][1]), (.5, .15, 4, who['bloom'][1])):
+            dx = (run + off) % 1 - .5
+            q = np.hypot(dx, across) / (r * (.72 + .28 * np.abs(np.cos(np.arctan2(across, dx) * petals / 2))))
+            k = np.tile(step(1.05, .80, q).reshape(-1), 2)[:, None] * .9
+            rgb = rgb * (1 - k) + np.array(col, float) * k
     return dict(v=v2, t=np.concatenate([f, f[:, ::-1] + n * m, tris(edge)]), rgb=rgb, name='girdle')
 
 
@@ -157,12 +272,17 @@ def build(name, who):
         r = fall(*a, log=f'{name} {key}', **kw)
         np.save(f, r)
         return r
-    near = P[np.unique(body[(body < INNER).all(1)])]
+    near = np.unique(body[(body < INNER).all(1)])
+    if who.get('carry') in ('lute', 'pipe'):  # forearms held in front of the chest do not widen the skirt
+        near = near[np.abs(B.v[near, 1]) < .17]
+    near = P[near]
     near = near[(np.abs(near[:, 2] - zb) < .02) & (np.abs(near[:, 1]) < .19)]
     mid, w = (near[:, 0].max() + near[:, 0].min()) / 2, (np.ptp(near[:, 0]) / 2 + .008, min(near[:, 1].max(), .175) + .008)
     z0 = K * who.get('hem', .17)
     trim, ground = np.array(who['trim'], float), who['cloth']
     img = stripes(ground, who['stripe']) if who.get('stripe') else P0.pattern(who.get('weave', 'plain'), ground, who.get('ca', trim), who.get('cb', ground))
+    if who.get('flowers'):
+        img = flowers(img, *who['flowers'])
     rest = np.abs(B.v[:, 1])
     trunk = (body < INNER).all(1) & ~((rest[body].min(1) > .19) & (B.v[body, 2].min(1) > K * .52))  # the arms do not push the cloth
     # below the tie: cloth that hangs
@@ -186,7 +306,7 @@ def build(name, who):
     # above the tie: jacket or upper robe with narrow sleeves, shaped on the body itself, wider, with folds at elbow, armpit and belt
     y = np.abs(B.v[:, 1])
     wrist = np.abs(B.head[B.names.index('wrist.L'), 1])
-    m = (z[body].min(1) > zb - .055) & ~((z[body].max(1) > K * (.972 if woman else .988)) & (y[body].min(1) < .074)) & (z[body].max(1) < K * 1.045) & (y[body].max(1) < wrist + .035) & (body < 13380).all(1)
+    m = (z[body].min(1) > zb - .055) & ~((z[body].max(1) > K * np.where(woman, np.where(B.v[body, 0].mean(1) < B.at('neck01')[0] - .03, .995, .972), .988)) & (y[body].min(1) < .074)) & (z[body].max(1) < K * 1.045) & (y[body].max(1) < wrist + .035) & (body < 13380).all(1)
     if woman:
         m |= (y[body].min(1) > .17) & (z[body].min(1) > K * .74) & (y[body].max(1) < wrist + .035) & (body < 13380).all(1)
     av, at_, auv = refine(P, body[m], B.uv[B.fuv[m]], 3)
@@ -234,7 +354,7 @@ def build(name, who):
         d = K * 1.0 - a0[:, 2]
         front = (a0[:, 0] > .02) * (1 - arm)
         paint = np.maximum(cuff, front * np.maximum(step(.017, .014, l), step(.010, .014, d) * step(.215, .205, d) * step(0, .003, a0[:, 1]) * step(.082, .079, a0[:, 1] + .30 * np.maximum(0, d - .05))))
-    parts.append(dict(v=av, t=at_, uv=np.stack([a0[:, 1], a0[:, 2]], 1)[at_] * 4.2, img=P0.pattern('plain', who['blouse'], trim, trim) if woman else img, over=(paint, np.tile(trim, (len(av), 1))), laid=auv, name='sleeves'))
+    parts.append(dict(v=av, t=at_, uv=np.stack([a0[:, 1], a0[:, 2]], 1)[at_] * 4.2, img=(flowers(P0.pattern('plain', who['blouse'], trim, trim), *who['sprigs']) if who.get('sprigs') else P0.pattern('plain', who['blouse'], trim, trim)) if woman else img, over=(paint, np.tile(trim, (len(av), 1))), laid=auv, name='sleeves'))
     # the round collar
     nk = end.at('neck01')
     ring_ = av[(np.abs(a0[:, 1]) < .10) & (a0[:, 2] > K * .95)]
@@ -294,6 +414,18 @@ def build(name, who):
                 r = (p['v'] - q) @ np.array([[0, 0, 1.], [0, 1, 0], [-1., 0, 0]])
                 p['v'] = P0.follow_head(end, B, (np.array(who['comb']['knot']) * k + E)[None])[0] + r * who['high'] + [0, 0, .024 * k]
     parts += heads
+    if woman and who.get('high') and (who.get('wears') or who.get('comb_')):  # a peony and the gold top of a comb in the hair
+        q = np.concatenate([p['v'] for p in heads if p.get('name') in ('hair', 'cap')])
+        mid_ = np.array([-.075, 0, .150]) * k + E
+        for kind_, way in (('wears', (.62, .60, .55)), ('comb_', (.92, -.05, .42))):
+            if who.get(kind_):
+                way = np.array(way) / np.linalg.norm(way)
+                rel = q - mid_
+                far_ = rel @ way
+                close = np.linalg.norm(rel - far_[:, None] * way, axis=1) < .022
+                r = far_[close & (far_ > 0)].max() if (close & (far_ > 0)).any() else .07
+                spot = P0.follow_head(end, B, (mid_ + way * (r + (.0 if kind_ == 'wears' else .004)))[None])[0]
+                parts.append(blossom(spot, way, .040 * k, who['wears']) if kind_ == 'wears' else comb(spot, way, .034 * k))
     if who.get('hat'):
         cv, ct, cc = hat(who['hat'], E, k, None)
         parts.append(dict(v=P0.follow_head(end, B, cv), t=ct, rgb=cc, name='cap'))
@@ -308,6 +440,15 @@ def build(name, who):
         g = (end.at('finger3-2.R') + end.at('finger3-3.R') + end.at('wrist.R') * .6 + end.at('finger2-2.R') * .8 + end.at('finger1-3.R') * .6) / 4.
         v, t = rod((g[0], g[1], .01), (g[0], g[1], 1.92), .013, .012)
         parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), (112, 50, 36), float), name='tool'))
+    elif kind == 'lute':
+        parts += lute((end.at('finger3-1.L') + end.at('finger1-2.L')) / 2, (end.at('finger2-3.R') + end.at('finger1-3.R')) / 2)
+    elif kind == 'pipe':  # a short pipe with a double reed, blown straight on
+        lip = P0.follow_head(end, B, (E + np.array([.022, 0, -.072]) * k)[None])[0]
+        low = (end.at('finger2-3.R') + end.at('finger1-3.R')) / 2
+        d = (low - lip) / np.linalg.norm(low - lip)
+        for A0, B0, r0, r1, c in ((lip, lip + d * .045, .004, .006, (214, 180, 116)), (lip + d * .04, low + d * .05, .0105, .0115, (128, 78, 44))):
+            v, t = rod(A0, B0, r0, r1, 16)
+            parts.append(dict(v=v, t=t, rgb=np.full((len(v), 3), c, float), name='tool'))
     elif kind == 'jar':
         parts.append(A.turned(A.JAR, both + [.012, 0, -.07], (92, 104, 88)))
     elif kind == 'bowl':
@@ -352,11 +493,13 @@ PEOPLE = {
     'porter': dict(MAN, **HOLDER, carry='silk', age=.12, build=(.6, -.35), tall=1.66, cloth=HEMP, seed=9, hem=.42, step=.05, hat='topknot', plates=False, belt=(150, 128, 92), legs=(150, 134, 106), boots=False, shoe=(120, 98, 66), tan=(.70, .55, .44), locks=dict(long=.030, curl=.1, trim=.040, nape=-.075), face=face(head__square=.4)),
     'guard': dict(MAN, carry='staff', arms=STAFF, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, age=.35, build=(.5, .0), tall=1.75, cloth=(120, 62, 48), seed=11, hem=.32, face=face(head__rectangular=.5, chin__width_incr=.3)),
     'drummer': dict(MAN, carry='mallet', arms=BEAT, palm=FIST, grip={'L': .5, 'R': .92}, age=.20, build=(.65, -.2), tall=1.70, cloth=MADDER, seed=13, hem=.36, step=.08, tan=(.74, .59, .48), face=face(cheek__bones_incr=.4)),
-    'lady': dict(WOMAN, **FOLDER, shawl=(214, 186, 132), age=.18, build=(-.1, .0), tall=1.60, cloth=MADDER, stripe=CREAM, blouse=JADE, trim=OCHRE, seed=15, face=face(head__round=.4, cheek__volume_incr=.3)),
-    'seller': dict(WOMAN, **TALKER, age=.66, build=(.1, .5), skin=MW, tall=1.56, cloth=(104, 112, 92), blouse=OCHRE, trim=BROWN, seed=19, turn=-.10, high=.95, tan=(.80, .64, .53), hair=(70, 62, 58), face=face(head__round=.5, cheek__volume_incr=.4)),
+    'lady': dict(WOMAN, high=1.55, **FOLDER, shawl=(214, 186, 132), age=.18, build=(-.1, .0), tall=1.60, cloth=MADDER, stripe=CREAM, blouse=JADE, trim=OCHRE, seed=15, bloom=((240, 232, 212), (170, 66, 54)), sprigs=((226, 226, 204), (196, 150, 80), .34), wears=(206, 74, 92), comb_=1, face=face(head__round=.4, cheek__volume_incr=.3)),
+    'seller': dict(WOMAN, **TALKER, age=.66, build=(.1, .5), skin=MW, tall=1.56, cloth=(104, 112, 92), blouse=OCHRE, trim=BROWN, seed=19, sprigs=((236, 214, 160), (142, 70, 46), .36), turn=-.10, high=.95, tan=(.80, .64, .53), hair=(70, 62, 58), face=face(head__round=.5, cheek__volume_incr=.4)),
     'girl': dict(WOMAN, **HOLDER, carry='jar', age=.02, build=(-.2, -.25), tall=1.48, cloth=OCHRE, stripe=(150, 84, 58), blouse=CREAM, trim=MADDER, seed=21, high=.85, face=face(head__round=.4)),
-    'singer': dict(WOMAN, **TALKER, age=.22, build=(-.1, .1), tall=1.60, cloth=JADE, stripe=(224, 214, 184), blouse=ROSE, trim=CREAM, shawl=(232, 196, 96), seed=17, high=1.2, turn=.10, face=face(head__oval=.4, cheek__volume_incr=.3)),
-    'dancer': dict(WOMAN, arms=DANCE, palm={'L': (0, 0, -1), 'R': (0, 0, -1)}, grip={'L': .2, 'R': .2}, age=.12, build=(-.05, -.1), tall=1.60, cloth=(178, 44, 40), stripe=(222, 168, 74), blouse=(236, 222, 190), trim=(206, 158, 62), shawl=(92, 146, 116), seed=29, high=1.25, nod=.10, turn=.22, step=.07, face=face(head__round=.3, cheek__volume_incr=.3)),
+    'singer': dict(WOMAN, **TALKER, age=.22, build=(-.1, .1), tall=1.60, cloth=(82, 122, 112), flowers=((238, 226, 196), (212, 128, 104), .62), blouse=ROSE, trim=CREAM, shawl=(232, 196, 96), seed=17, bloom=((250, 240, 214), (176, 74, 58)), wears=(240, 214, 208), comb_=1, high=1.6, turn=.10, face=face(head__oval=.4, cheek__volume_incr=.3)),
+    'dancer': dict(WOMAN, arms=DANCE, palm={'L': (0, 0, -1), 'R': (0, 0, -1)}, grip={'L': .2, 'R': .2}, age=.12, build=(-.05, -.1), tall=1.60, cloth=(172, 40, 38), flowers=((232, 184, 88), (246, 226, 180), .66), sprigs=((206, 92, 70), (222, 168, 74), .34), bloom=((240, 226, 186), (212, 150, 66)), wears=(232, 120, 128), comb_=1, blouse=(236, 222, 190), trim=(206, 158, 62), shawl=(92, 146, 116), seed=29, high=1.65, nod=.10, turn=.22, step=.07, face=face(head__round=.3, cheek__volume_incr=.3)),
+    'lutist': dict(WOMAN, carry='lute', arms={'L': ((.10, .15, -.19), (.325, .225, 1.335)), 'R': ((.08, -.15, -.21), (.355, -.075, 1.225))}, palm={'L': (-.6, 0, 1), 'R': (-1, .1, -.2)}, grip={'L': .62, 'R': .55}, age=.24, build=(-.1, .1), tall=1.60, cloth=(196, 122, 62), stripe=(236, 220, 186), blouse=(92, 122, 130), trim=(214, 176, 96), seed=37, high=1.6, nod=.12, turn=.18, shawl=(150, 62, 58), bloom=((240, 226, 190), (224, 164, 90)), sprigs=((222, 226, 214), (206, 160, 92), .34), wears=(226, 96, 84), comb_=1, face=face(head__oval=.3, cheek__volume_incr=.35)),
+    'piper': dict(WOMAN, carry='pipe', arms={'L': ((.10, .13, -.22), (.215, .035, 1.345)), 'R': ((.10, -.13, -.24), (.255, -.030, 1.265))}, palm={'L': (-1, 0, .3), 'R': (-1, 0, .3)}, grip={'L': .62, 'R': .62}, age=.30, build=(-.1, .15), tall=1.59, cloth=(76, 94, 132), flowers=((226, 214, 180), (214, 150, 84), .60), blouse=(224, 196, 140), trim=(176, 74, 56), seed=39, high=1.5, nod=.06, shawl=(214, 206, 180), bloom=((150, 74, 70), (92, 124, 118)), wears=(238, 196, 120), comb_=1, face=face(head__round=.4, cheek__volume_incr=.3)),
     'merchant': dict(MAN, **TALKER, age=.52, build=(.05, .55), skin=MM, tall=1.67, cloth=(70, 92, 108), weave='rosette', ca=(92, 116, 128), cb=(58, 78, 94), seed=23, beard=.8, goatee=True, hem=.15, turn=-.10, face=face(cheek__volume_incr=.5, head__round=.4)),
     'carter': dict(MAN, carry='staff', arms=STAFF, palm={'L': (1, 0, .1), 'R': (0, 1, 0)}, grip={'L': .35, 'R': .92}, age=.40, build=(.35, -.2), skin=MM, tall=1.67, cloth=(118, 104, 84), seed=25, beard=.4, goatee=True, hem=.40, step=.05, plates=False, belt=(140, 118, 84), boots=False, shoe=(120, 98, 66), legs=(142, 126, 98), tan=(.70, .55, .44), face=face(head__square=.4, cheek__bones_incr=.3)),
     'poet': dict(MAN, **FOLDER, age=.45, build=(-.2, .05), skin=MM, tall=1.70, cloth=(226, 220, 204), seed=27, beard=.9, goatee=True, hem=.12, nod=.06, face=face(head__oval=.5, cheek__volume_decr=.2)),

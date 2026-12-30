@@ -516,5 +516,9 @@ peonies, charcoal and sesame cakes, and the tale of Dou Yi, the boy who swept up
   from the air, in three degrees of detail; `stalls.mjs` has carts with twenty-spoked wheels, market stalls, umbrellas, peonies, lanterns and flags; `lanterns.mjs` builds the festival;
   `glyphs.py` turns the few signs into outlines, so that no font is sent; `surfaces.py`, `sculptures.py`, `people.py`, `terrain.py`, `voices.py`, `beats.py` and `music.py` write what `build.mjs` does not.
 - New in the shared tools: nights (`night`, `beacons`, an even `glow`, see above) and shadows over a whole city during a flight.
+- 23 marks open a card: 19 pieces from The Met and the Cleveland Museum of Art (free pictures, loaded from the museums, each with a link to its page), and four poems in Chinese with our own
+  English. The guide turns to them while it speaks. The figured silk, the ladies' flowers and combs, the lute and the tea tools are our own drawings of the same kinds of things, not copies of these pieces.
+- The tea stall follows Feng Yan (shops in the capital that boil tea and sell it for a coin) and the list of tools in Lu Yu's Classic of Tea; where such a shop stood is not known. The text on 713
+  names no instrument: the players on the stand are ours. `phones.py` has a line for this place (`TIGHT`), because its phone pictures must be smaller.
 - To check: He Suili's full dig papers could not be opened, so measures come from later reports. The poem is heard in Middle Chinese, said by a computer voice
   with a rough pronunciation that no specialist has checked. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.

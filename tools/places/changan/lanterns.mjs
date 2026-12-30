@@ -4,22 +4,32 @@ import { carve, Geo, random } from '../lib.mjs';
 import { basket, jar, mat } from '../plain.mjs';
 import { bench, bowl, flask, sign, word } from './goods.mjs';
 import { ANFU } from './land.mjs';
-import { cutout, gatehouse, lay1, PAINTED, PLAIN, rammed, stamp, strip, WARM, yards } from './market.mjs';
+import { cutout, drum, gatehouse, lay1, PAINTED, PLAIN, rammed, stamp, strip, WARM, yards } from './market.mjs';
 import { cart, farLantern, farStall, flag, lantern, STALLS } from './stalls.mjs';
 import { bar, board, hall, Kit, lay, mix, noise, rough } from './timber.mjs';
 
-export const HOLES = [[1230, 1562, 2130, 2330]], WHEEL = [1452, 2230], HOUSE = { x: 1391.5, y: 2251.4 }, TALL = 52, RINGS = 17, TAU = Math.PI * 2;
+export const HOLES = [[1230, 1562, 2130, 2330]], WHEEL = [1452, 2230], HOUSE = { x: 1391.5, y: 2251.4 }, STAGE = { x: 1451.4, y: 2210.6, w: 3.3, d: 1.75, up: .52 }, TALL = 52, RINGS = 17, TAU = Math.PI * 2;
 export const ring = i => { const v = i / (RINGS - 1); return { z: 7.2 + v * (TALL - 9.4), r: 10.6 * Math.pow(1 - v, .72) * (.80 + .32 * Math.sin(Math.min(1, v * 3.2) * Math.PI * .5)) + 1.0 }; }; // like a tree in flower: full below, drawn in to a point
 const [WX, WY] = WHEEL, STRINGS = [], TREES = [[1428, 2208], [1428, 2252], [1476, 2205], [1476, 2255], [1408, 2221], [1405, 2242.5], [1372, 2212], [1360, 2246], [1500, 2212], [1500, 2248]];
 for (const x of [1384, 1408, 1428, 1478, 1500]) STRINGS.push([[x, 2192.4, 7.4], [x + 1, 2230, 6.2], [x, 2267.6, 7.4]]); for (const x of [1352, 1320, 1290]) STRINGS.push([[x, 2192.4, 7.2], [x, 2230, 6.0], [x, 2267.6, 7.2]]);
-export const BEACONS = [...Array.from({ length: 14 }, (_, i) => { const a = i * 2.4, k = ring(Math.floor(i * .8)), r = k.r + .6; return [WX + Math.cos(a) * r, WY + Math.sin(a) * r, k.z - .4 - (i % 2), 17, 75]; }), ...TREES.map(([x, y]) => [x, y, 5.4, 4.2, 26]), ...STRINGS.flatMap(P => [.18, .36, .64, .82].map(v => [P[0][0], mix(P[0][1], P[2][1], v), 5.9, 2.4, 22])), [HOUSE.x - 2.6, HOUSE.y - .6, 2.5, 2.6, 13], [HOUSE.x + 2.6, HOUSE.y - .6, 2.5, 2.6, 13], [HOUSE.x, HOUSE.y - 5.4, 2.7, 2.2, 15], ...[-13, 0, 13].map(d => [ANFU[0] - 17, ANFU[1] + d, 7.5, 9, 34]), ...[-12, -4, 4, 12].map(d => [ANFU[0] - 10.5, ANFU[1] + d, 13.2, 3, 22]), ...[2205, 2222, 2240, 2256].map(y => [1512, y, 3, 2.4, 18])].map(b => b.map(v => Math.round(v * 100) / 100));
+export const BEACONS = [...Array.from({ length: 14 }, (_, i) => { const a = i * 2.4, k = ring(Math.floor(i * .8)), r = k.r + .6; return [WX + Math.cos(a) * r, WY + Math.sin(a) * r, k.z - .4 - (i % 2), 17, 75]; }), ...TREES.map(([x, y]) => [x, y, 5.4, 4.2, 26]), ...STRINGS.flatMap(P => [.18, .36, .64, .82].map(v => [P[0][0], mix(P[0][1], P[2][1], v), 5.9, 2.4, 22])), [STAGE.x - 2, STAGE.y + 2.2, 3.0, 2.6, 13], [STAGE.x + 2, STAGE.y + 2.2, 3.0, 2.6, 13], [HOUSE.x - 2.6, HOUSE.y - .6, 2.5, 2.6, 13], [HOUSE.x + 2.6, HOUSE.y - .6, 2.5, 2.6, 13], [HOUSE.x, HOUSE.y - 5.4, 2.7, 2.2, 15], ...[-13, 0, 13].map(d => [ANFU[0] - 17, ANFU[1] + d, 7.5, 9, 34]), ...[-12, -4, 4, 12].map(d => [ANFU[0] - 10.5, ANFU[1] + d, 13.2, 3, 22]), ...[2205, 2222, 2240, 2256].map(y => [1512, y, 3, 2.4, 18])].map(b => b.map(v => Math.round(v * 100) / 100));
 
 export function festival(S, P) {
-  ground(S); walls(S); gate(S); wheel(S); street(S); wineHouse(S); void P;
+  ground(S); walls(S); gate(S); wheel(S); street(S); stage(S); wineHouse(S); void P;
 }
 function ground(S) {
   const el = 'night-street', g = S.mesh(el, 'street'), [[x0, x1, y0, y1]] = HOLES, f = (u, v) => .035 * noise(u / 5, v / 5, 2) + .012 * noise(u / .9, v / .9, 5); S.mesh('houses', 'lot').box(x0, 1470, 2270, y1, -.6, -.02); S.mesh('houses', 'lot').box(x0, 1470, y0, 2190, -.6, -.02); g.box(x0, 1340, 2190, 2270, -.6, -.03); g.box(1470, x1, y0, 2190, -.6, -.03); g.box(1470, x1, 2270, y1, -.6, -.03); g.box(1534, x1, 2190, 2270, -.6, -.03);
   for (let i = 0; i < 8; i++) strip(g, 'x', 1340, 1534, 2195 + i * 10, 5, 1.1, .5, (u, v) => { const y = 2195 + i * 10 + v; let z = f(u, y); for (let k = 0; k < 6; k++) { const c = 2204 + k * 10.4 + 1.2 * noise(u / 23, k * 5.1), d = (y - c) / .16; z -= .035 * Math.exp(-d * d) * (Math.hypot(u - WX, y - WY) > 17 ? 1 : 0); } return z + .01; });
+  // a carpet for the dancers, laid in a ring round the wheel
+  const R = S.mesh(el, 'rug'); for (const [r0, r1, m] of [[5.5, 11.2, R], [5.2, 5.5, S.mesh(el, 'brocadegold')], [11.2, 11.55, S.mesh(el, 'brocadegold')]]) lay(m, 72, r1 - r0 > 1 ? 6 : 1, (u, v) => { const a = -u * TAU, r = mix(r0, r1, v), x = WX + Math.cos(a) * r, y = WY + Math.sin(a) * r; return [x, y, f(x, y) + .032 + .006 * noise(x / .7, y / .7, 4)]; });
+}
+function stage(S) { // the players' stand: planks on trestles under a carpet, hung with silk, four poles with lanterns, two drums
+  const { x: X, y: Y, w, d, up } = STAGE, el = 'stage', K = new Kit(), L = []; K.g('timber').box(-w, w, -d, d, up - .12, up - .02); K.g('rug').box(-w + .05, w - .05, -d + .05, d - .05, up - .02, up); S.floor(X - w, X + w, Y - d, Y + d, up); S.solid(X - w, X + w, Y - d, Y + d, -1, up - .01);
+  const skirt = (a, b, n, m) => { for (let i = 0; i < n; i++) for (const back of [false, true]) lay(K.g(m[i % m.length]), 5, 4, (u, v) => { const q = mix(i / n, (i + 1) / n, u), t = .035 * Math.sin(q * n * TAU * 1.5) * (1 - v * .7), nx = b[1] - a[1], ny = a[0] - b[0], l = Math.hypot(nx, ny); return [mix(a[0], b[0], q) + nx / l * (.03 + t), mix(a[1], b[1], q) + ny / l * (.03 + t), mix(.05, up - .02, v)]; }, back); }; const M = ['silkred', 'brocadegold', 'silkgreen']; skirt([-w, -d], [w, -d], 9, M); skirt([w, d], [-w, d], 9, M); skirt([w, -d], [w, d], 5, M); skirt([-w, d], [-w, -d], 5, M);
+  for (const s of [-1, 1]) for (const t of [-1, 1]) { K.g('vermilion').add(bar([[s * w, t * d, -.3], [s * w, t * d, 3.5]], .055, 9)); K.g('gilt').ball(s * w, t * d, 3.55, .09, .09, .11, 9, 6); S.post(X + s * w, Y + t * d, .1, -1, 3); K.g('vermilion').add(bar([[s * w, t * d, 3.3], [s * (w - .6), t * d, 3.42]], .025, 6)); L.push({ x: X + s * (w - .55), y: Y + t * d, z: 3.05, rot: s, s: 1.6 }); }
+  for (const t of [-1, 1]) K.g('rope').add(bar(Array.from({ length: 13 }, (_, i) => { const v = i / 12; return [mix(-w, w, v), t * d, 3.3 - .5 * 4 * v * (1 - v)]; }), .012, 5)); for (let i = 1; i < 8; i++) { const v = i / 8; for (const t of [-1, 1]) L.push({ x: X + mix(-w, w, v), y: Y + t * d, z: 3.3 - 2 * v * (1 - v) - .32, rot: i, s: .85 }); }
+  { const D = drum(new Kit(), .52, .62); const B = new Kit(); for (const s of [-1, 1]) for (const t of [-1, 1]) B.g('vermilion').add(bar([[s * .30, t * .62, 0], [s * .24, t * .34, .55]], .035, 7)); B.g('vermilion').box(-.3, .3, -.44, -.36, .42, .5).box(-.3, .3, .36, .44, .42, .5); B.add(D, { z: .95 }); K.add(B, { x: 2.35, y: -.75, z: up, rot: 2.2 }); }
+  lay1(S, el, K, { x: X, y: Y }, PLAIN); hang(S, 'lamp-stands', L, 'lampred', 'red');
 }
 function walls(S) {
   rammed(S, 'ward-wall', [[1230, 2188.6], [1471.4, 2188.6], [1471.4, 2130]], { thick: 2.8, top: 1.9, tall: 3.0, step: 3, gates: [[0, 1330 - 1230 - 4.4, 1330 - 1230 + 4.4]] }); rammed(S, 'ward-wall', [[1230, 2271.4], [1471.4, 2271.4], [1471.4, 2330]], { thick: 2.8, top: 1.9, tall: 3.0, step: 3 });

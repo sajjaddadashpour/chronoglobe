@@ -188,14 +188,31 @@ def lacquer(S, rng):  # painted wood: thin mineral paint over the grain, rubbed 
     return c, a + .25 * w.sx, b + .25 * w.sy, 1 - .6 * split, size
 
 
-def silk(S, rng):  # figured silk: small lozenges that show only where light slides over them
-    size, n = .6, 10
-    x, y = (U * n) % 1 - .5, (V * n) % 1 - .5
-    d = np.abs(x) + np.abs(y)
-    fig = step(.44, .40, d) * step(.28, .32, d) + step(.17, .13, d)
-    thread = np.sin(2 * np.pi * U * 190)
-    c = np.ones((N, N, 3)) * .74 * (1 + .09 * (fig - .4) + .03 * thread + .02 * noise(rng, 2, 14, 1))[..., None]
-    a, b = slopes(.00018 * fig + .00004 * thread + .0010 * noise(rng, 2, 9), size)
+def silk(S, rng):  # figured silk: round flowers within flowers, small crosses of petals between them, as weavers of the time liked them; the drawing is ours
+    size = .6
+    c, fig = np.ones((N, N, 3)) * .60, np.zeros((N, N))
+
+    def ring(cx, cy, R, r, n, half, tone, turn=0., pointed=.0):  # n petals whose middles stand r away from the heart
+        x, y = (U - cx + .5) % 1 - .5, (V - cy + .5) % 1 - .5
+        q, w = np.hypot(x, y) / R, (np.arctan2(y, x) + turn) * n / (2 * np.pi)
+        side, out = ((w + .5) % 1 - .5) * 2 * np.pi / n * np.maximum(q, .02), q - r
+        d = np.hypot(side / half, out / (half * (1.15 + pointed * step(half, 0, np.abs(side)))))
+        for m, k in ((step(1.06, .98, d), .30), (step(.90, .82, d), tone), (step(.50, .40, d), .66 if tone is not CREAM else GOLD), (step(.20, .12, d), CREAM)):
+            c[:] = c * (1 - m[..., None]) + np.array(k) * m[..., None]
+        fig[:] = np.maximum(fig, step(1.0, .8, d))
+    CREAM, GOLD, LEAF = (1., .95, .80), (.96, .74, .40), (.52, .74, .62)
+    for cx, cy in ((.25, .25), (.75, .75)):
+        ring(cx, cy, .225, .80, 16, .155, LEAF, 0, .5)
+        ring(cx, cy, .225, .60, 8, .225, CREAM)
+        ring(cx, cy, .225, .33, 8, .125, GOLD, np.pi / 8)
+        ring(cx, cy, .225, .12, 6, .085, CREAM)
+    for cx, cy in ((.75, .25), (.25, .75)):
+        ring(cx, cy, .17, .72, 4, .20, LEAF, np.pi / 4, .9)
+        ring(cx, cy, .17, .44, 4, .25, GOLD)
+        ring(cx, cy, .17, .14, 4, .12, CREAM, np.pi / 4)
+    warp_, weft = np.sin(2 * np.pi * U * 220), np.sin(2 * np.pi * V * 170)
+    c *= (1 + .05 * warp_ * (1 - fig) + .06 * weft * fig + .03 * noise(rng, 2, 14, 1))[..., None]
+    a, b = slopes(.00022 * fig + .00004 * warp_ * (1 - fig) + .00004 * weft * fig + .0011 * noise(rng, 2, 9), size)
     return c, a, b, .8 + .2 * fig, size
 
 

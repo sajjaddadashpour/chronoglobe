@@ -702,6 +702,33 @@
    }
   },
   {
+   "id": "tea-stall",
+   "building": "market",
+   "name": "The tea seller",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Tea came as a hard cake. It was crushed to powder in a small mill and stirred into boiling water, with a little salt.",
+   "assumed": [
+    "The stall, the tools and the woman. That such shops stood in the capital is written; where they stood is not."
+   ],
+   "sources": [
+    {
+     "id": "fengyan",
+     "says": "Many shops in the capital boil tea and sell it."
+    },
+    {
+     "id": "chajing",
+     "says": "The tools: brazier, crushing roller, salt, scoop, bowls."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "absent"
+   }
+  },
+  {
    "id": "goods",
    "building": "market",
    "name": "Carts, jars and bales",
@@ -898,6 +925,33 @@
     {
      "id": "suweidao",
      "says": "The poem speaks of trees of fire and silver flowers."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "stage",
+   "building": "night",
+   "name": "The players’ stand",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A low stand hung with silk, where a lute, reed pipes and a drum play for the dancers.",
+   "assumed": [
+    "The stand, the players and their tunes. The text speaks of three days of song and dance and names no instrument."
+   ],
+   "sources": [
+    {
+     "id": "chaoye",
+     "says": "A thousand women and more sang and danced for three days and nights."
+    },
+    {
+     "id": "met-lute",
+     "says": "What a lute of the time looked like, and how it was held."
     }
    ],
    "phases": {
@@ -1743,6 +1797,8 @@
   "bone-workshop",
   "food",
   "charcoal-cart",
+  "tea-stall",
+  "stage",
   "goods",
   "houses",
   "lantern-wheel",
@@ -1762,7 +1818,973 @@
   "timber-heaps",
   "trees"
  ],
- "finds": [],
+ "finds": [
+  {
+   "id": "stone-lion",
+   "name": "A lion from this time",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -141,
+    498,
+    1.6
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "White marble, 79 cm high",
+    "date": "about 600",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1965.473",
+    "credit": "Purchase from the J. H. Wade Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1965.473",
+    "image": "https://openaccess-cdn.clevelandart.org/1965.473/1965.473_web.jpg",
+    "alt": "A white marble lion that sits upright"
+   },
+   "text": [
+    "Carved within a few years of the founding of this city. Lions like this one kept watch at temples and tombs.",
+    "We do not know where in China it stood."
+   ],
+   "sources": [
+    {
+     "id": "cma-lion",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "court-lady",
+   "name": "A lady with her hair up",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1424.6,
+    2220.2,
+    1.9
+   ],
+   "face": [
+    -1,
+    -0.4
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Clay with paint, 32 cm high",
+    "date": "about 700 to 750",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1983.25",
+    "credit": "Severance and Greta Millikin Purchase Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1983.25",
+    "image": "https://openaccess-cdn.clevelandart.org/1983.25/1983.25_web.jpg",
+    "alt": "A clay lady with a high knot of hair, a striped skirt and a long shawl"
+   },
+   "text": [
+    "She was made in the years of this festival: high hair, a skirt with thin red stripes tied far above the waist, a long shawl with white flowers.",
+    "The ladies in this street wear the same fashion. Their colours and patterns are ours, not hers."
+   ],
+   "sources": [
+    {
+     "id": "cma-lady",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "candle-stand",
+   "name": "A stand for one candle",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1428,
+    2208,
+    2.9
+   ],
+   "face": [
+    -0.4,
+    1
+   ],
+   "reach": 24,
+   "museum": {
+    "what": "White stoneware, 30 cm high",
+    "date": "600s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1930.322",
+    "credit": "Charles W. Harkness Endowment Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1930.322",
+    "image": "https://openaccess-cdn.clevelandart.org/1930.322/1930.322_web.jpg",
+    "alt": "A white stand with two dragons that wind round its stem"
+   },
+   "text": [
+    "Two dragons wind round the stem and hold the place for the candle. It is about a hundred years older than this night.",
+    "The festival’s own lamps are lost. No picture of the great wheel has come down to us."
+   ],
+   "sources": [
+    {
+     "id": "cma-candle",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "phoenixes",
+   "name": "Gold for a dress",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1449.2,
+    2220.8,
+    1.9
+   ],
+   "face": [
+    -0.6,
+    -0.8
+   ],
+   "reach": 18,
+   "museum": {
+    "what": "Beaten gold, 12 and 13 cm",
+    "date": "about 700s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1942.1083",
+    "credit": "Purchase from the J. H. Wade Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1942.1083",
+    "image": "https://openaccess-cdn.clevelandart.org/1942.1083/1942.1083_web.jpg",
+    "alt": "Two phoenixes cut from thin sheets of gold"
+   },
+   "text": [
+    "Two phoenixes of gold, thin as a leaf. The small holes show that they were sewn on cloth.",
+    "The writer of 713 is shocked by the price of the dancers’ dress. This is the kind of thing he may have had in mind. That is our guess."
+   ],
+   "sources": [
+    {
+     "id": "cma-phoenix",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "lute-player",
+   "name": "A lute player of clay",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1450.4,
+    2211.1,
+    2.15
+   ],
+   "face": [
+    -0.5,
+    0.6
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Clay with paint, 15 cm high",
+    "date": "late 600s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "23.180.4",
+    "credit": "Rogers Fund, 1923",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/44801",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DP337805.jpg",
+    "alt": "A small clay woman who sits and plays a lute"
+   },
+   "text": [
+    "She sits on her heels and holds the lute level across her body, as our players do. The pear-shaped lute, the pipa, was the great instrument of the age.",
+    "Small players like her were made for graves, often as a whole band."
+   ],
+   "sources": [
+    {
+     "id": "met-lute",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "harpist",
+   "name": "A harpist",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1453.4,
+    2211.0,
+    2.15
+   ],
+   "face": [
+    -0.5,
+    0.6
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Glazed clay, 32 cm high",
+    "date": "mid-700s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1931.450",
+    "credit": "Edward L. Whittemore Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1931.450",
+    "image": "https://openaccess-cdn.clevelandart.org/1931.450/1931.450_web.jpg",
+    "alt": "A glazed clay woman who sits with a harp"
+   },
+   "text": [
+    "The bow-shaped harp was played all over the Tang empire. Later it went out of use in China.",
+    "We have no harp on our stand. That is a gap, not a fact."
+   ],
+   "sources": [
+    {
+     "id": "cma-harp",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "clay-dancer",
+   "name": "A dancer of clay",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1446.4,
+    2221.6,
+    1.9
+   ],
+   "face": [
+    -0.3,
+    -1
+   ],
+   "reach": 18,
+   "museum": {
+    "what": "Clay with traces of paint, 15 cm high",
+    "date": "600s to 700s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "28.106.6",
+    "credit": "Fletcher Fund, 1928",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/62929",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/71268.jpg",
+    "alt": "A small clay woman who dances with long sleeves"
+   },
+   "text": [
+    "One of a set of nine dancers and players. A group like it was dug up in a family tomb near Luoyang, the second capital.",
+    "The long sleeves dance with her."
+   ],
+   "sources": [
+    {
+     "id": "met-dancer",
+     "says": "Title, date, material and credit line. A similar group from the Cen family tomb."
+    }
+   ]
+  },
+  {
+   "id": "clay-horse",
+   "name": "A horse for the grave",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1388.4,
+    2254.2,
+    1.5
+   ],
+   "face": [
+    0.4,
+    -1
+   ],
+   "reach": 9,
+   "museum": {
+    "what": "Clay with glaze in three colours, 77 cm high",
+    "date": "late 600s to 800",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1955.295",
+    "credit": "Anonymous Gift",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1955.295",
+    "image": "https://openaccess-cdn.clevelandart.org/1955.295/1955.295_web.jpg",
+    "alt": "A clay horse with saddle, glazed in amber, green and cream"
+   },
+   "text": [
+    "A horse of clay, made for a tomb. This is not the one with the poem under its foot. That one was found near Xi’an.",
+    "But it shows what kind of thing it was: a fine horse that nobody would ever turn over."
+   ],
+   "sources": [
+    {
+     "id": "cma-horse",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "silver-cup",
+   "name": "A cup for wine",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1396.0,
+    2249.6,
+    0.95
+   ],
+   "face": [
+    -1,
+    0.1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Silver, gilt inside, 9 cm high",
+    "date": "early 700s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1951.396",
+    "credit": "Edward L. Whittemore Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1951.396",
+    "image": "https://openaccess-cdn.clevelandart.org/1951.396/1951.396_web.jpg",
+    "alt": "A small silver cup on a foot, covered with fine engraving"
+   },
+   "text": [
+    "A cup on a foot, small enough for one hand, from the very years of this festival. The inside is gilt.",
+    "In a wine house like this one people drank from clay. Silver was for the rich."
+   ],
+   "sources": [
+    {
+     "id": "cma-cup",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "night-shining-white",
+   "name": "Night-Shining White",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1530,
+    2226.4,
+    2.5
+   ],
+   "face": [
+    -1,
+    -0.1
+   ],
+   "reach": 46,
+   "museum": {
+    "what": "Ink on paper, 31 by 34 cm",
+    "date": "about 750, by Han Gan",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1977.78",
+    "credit": "Purchase, The Dillon Fund Gift, 1977",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/39901",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DP153705.jpg",
+    "alt": "A white horse tied to a post, with wild eyes and a raised foot"
+   },
+   "text": [
+    "The emperor’s own horse, painted by Han Gan, a painter famous for his horses. It is tied to a post, its eye turned to us, its hooves dancing.",
+    "Over a thousand years, owners have pressed their red seals around it."
+   ],
+   "sources": [
+    {
+     "id": "met-horse",
+     "says": "A charger of Emperor Xuanzong. Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "flower-silk",
+   "name": "A real piece of such silk",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    15.6,
+    -12.1,
+    1.7
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Silk, 61 by 71 cm",
+    "date": "late 700s to early 800s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1996.103.1",
+    "credit": "Purchase, Joseph Pulitzer Bequest, 1996",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/39595",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DT4009.jpg",
+    "alt": "A cloth with large round flowers in many colours"
+   },
+   "text": [
+    "This cloth is as old as our market day. Round flowers made of flowers: people called them treasure flowers.",
+    "The cloth in our shop has a pattern of the same family. We drew it ourselves and did not copy this one."
+   ],
+   "sources": [
+    {
+     "id": "met-silk",
+     "says": "Title, date, material and credit line. The floral medallion was among the most popular patterns."
+    }
+   ]
+  },
+  {
+   "id": "bird-mirror",
+   "name": "A mirror full of birds",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    24.6,
+    -11.4,
+    1.6
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Bronze with silver and gold set in lacquer, 19 cm",
+    "date": "700s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1973.74",
+    "credit": "Leonard C. Hanna Jr. Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1973.74",
+    "image": "https://openaccess-cdn.clevelandart.org/1973.74/1973.74_web.jpg",
+    "alt": "The back of a round mirror with phoenixes, birds, butterflies and flowers in gold and silver"
+   },
+   "text": [
+    "The back of a mirror. Phoenixes, birds and butterflies fly among sprays of flowers, cut from thin gold and silver.",
+    "The front was polished bronze. In it somebody once looked at the flower in her or his hair."
+   ],
+   "sources": [
+    {
+     "id": "cma-mirror",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "gold-combs",
+   "name": "Combs with tops of gold",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -16.9,
+    12.3,
+    0.45
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Gold, 8.6 cm long",
+    "date": "700s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "23.212a, b",
+    "credit": "Rogers Fund, 1923",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/49583",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/23_212ab_54324.JPG",
+    "alt": "Two half-round comb tops of thin gold with cut-out patterns"
+   },
+   "text": [
+    "Only the gold tops are left. The teeth were of wood or bone or horn, and they are gone.",
+    "Look at the women in the street. They wear such combs in front of the knot of hair."
+   ],
+   "sources": [
+    {
+     "id": "met-combs",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "hairpin",
+   "name": "A pin of silver",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -15.9,
+    12.4,
+    0.45
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Silver with glass, 25 cm long",
+    "date": "618 to 907, or a little earlier",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1985.214.18",
+    "credit": "Gift of Ernest Erickson Foundation, 1985",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/61332",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DP-36995-001.jpg",
+    "alt": "A long hairpin of silver"
+   },
+   "text": [
+    "A pin as long as a hand and a half. A high knot of hair needed several.",
+    "The carver here made the same thing from bone, for people with less money."
+   ],
+   "sources": [
+    {
+     "id": "met-pin",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "bird-bowl",
+   "name": "A bowl with a bird",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -24.9,
+    -5.15,
+    1.05
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Glazed stoneware, 14 cm across",
+    "date": "800s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1986.97.3",
+    "credit": "Gift of Diane and Oscar Schafer, 1986",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/42399",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14609-104.jpg",
+    "alt": "A bowl with a bird painted in brown and green"
+   },
+   "text": [
+    "A quick brush, a bird, done. The kilns of Changsha, far in the south, made bowls like this one.",
+    "We think of the guests of this stall with such a bowl in their hands. That is a guess."
+   ],
+   "sources": [
+    {
+     "id": "met-changsha",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "white-bowl",
+   "name": "A white bowl from Xing",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -25.6,
+    -5.15,
+    1.05
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "White porcelain, 20 cm across",
+    "date": "800s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "18.56.42",
+    "credit": "Rogers Fund, 1918",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/49200",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/18_56_42_S1_sf.jpg",
+    "alt": "A plain white bowl whose rim is cut like petals"
+   },
+   "text": [
+    "Plain, white and thin, with a rim like a flower of petals. It comes from the kilns of Xing in the north.",
+    "White or green, which bowl makes the tea look better? People of the time cared about it."
+   ],
+   "sources": [
+    {
+     "id": "met-xing",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "ewer",
+   "name": "A jug for tea or wine",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -26.5,
+    -5.15,
+    1.1
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Glazed stoneware, 29 cm high",
+    "date": "800s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "2005.57",
+    "credit": "Edward L. Whittemore Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/2005.57",
+    "image": "https://openaccess-cdn.clevelandart.org/2005.57/2005.57_web.jpg",
+    "alt": "A brown-green jug with a short spout and a handle"
+   },
+   "text": [
+    "A jug with a short spout, for hot tea or for wine. It also comes from Changsha."
+   ],
+   "sources": [
+    {
+     "id": "cma-ewer",
+     "says": "Title, date, material and credit line. For tea or wine."
+    }
+   ]
+  },
+  {
+   "id": "clay-cart",
+   "name": "An ox cart of clay",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -46.6,
+    -4.9,
+    1.9
+   ],
+   "face": [
+    0.3,
+    1
+   ],
+   "reach": 12,
+   "museum": {
+    "what": "Clay, 28 cm high",
+    "date": "600s to 700s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "13.100.14a–c",
+    "credit": "John Stewart Kennedy Fund, 1913",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/53686",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/57308.jpg",
+    "alt": "A clay ox before a cart with two large wheels"
+   },
+   "text": [
+    "A cart with two high wheels and one ox, made for a grave. It carried people, not charcoal.",
+    "This is how the wheels that cut the ruts of this market looked."
+   ],
+   "sources": [
+    {
+     "id": "met-oxcart",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "nara-tile",
+   "name": "A roof tile from Nara",
+   "phases": [
+    "end"
+   ],
+   "at": [
+    -6,
+    -15,
+    1.3
+   ],
+   "face": [
+    0.6,
+    0.8
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Clay, 23 cm across",
+    "date": "710 to 794",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1975.268.421",
+    "credit": "The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Brisbane Dick, and Louis V. Bell Funds, Joseph Pulitzer Bequest, and The Annenberg Fund Inc. Gift, 1975",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/60931",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/207032.jpg",
+    "alt": "A round end tile with a lotus flower"
+   },
+   "text": [
+    "A lotus from the edge of a temple roof in Japan, from the time when Nara was the capital.",
+    "Roofs with round tiles like this came to Japan from the mainland, as did the plan of the city with its straight streets."
+   ],
+   "sources": [
+    {
+     "id": "met-tile",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "poem-lanterns",
+   "kind": "text",
+   "name": "The poem of the lanterns",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1389.3,
+    2255.3,
+    1.7
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 9,
+   "lines": [
+    [
+     "火樹銀花合",
+     "Fire trees, silver flowers join.",
+     "zh-Hant"
+    ],
+    [
+     "星橋鐵鎖開",
+     "The iron locks of the star bridge open.",
+     "zh-Hant"
+    ],
+    [
+     "暗塵隨馬去",
+     "Dark dust follows the horses.",
+     "zh-Hant"
+    ],
+    [
+     "明月逐人來",
+     "The bright moon walks with the people.",
+     "zh-Hant"
+    ]
+   ],
+   "text": [
+    "The first half of Su Weidao’s poem on the fifteenth night of the first month. Read it from the right, each column from top to bottom.",
+    "“Fire trees and silver flowers” is still what people in China say when they see fireworks. The English is ours."
+   ],
+   "sources": [
+    {
+     "id": "suweidao-luoyang",
+     "says": "The poem."
+    },
+    {
+     "id": "suweidao",
+     "says": "The same words under the foot of a clay horse."
+    }
+   ]
+  },
+  {
+   "id": "poem-flowers",
+   "kind": "text",
+   "name": "“Buying Flowers”",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    26.2,
+    -10.9,
+    2.0
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 9,
+   "lines": [
+    [
+     "帝城春欲暮",
+     "In the emperor’s city spring is nearly over.",
+     "zh-Hant"
+    ],
+    [
+     "喧喧車馬度",
+     "Carts and horses roar past.",
+     "zh-Hant"
+    ],
+    [
+     "共道牡丹時",
+     "It is peony time, everybody says,",
+     "zh-Hant"
+    ],
+    [
+     "相隨買花去",
+     "and together they go to buy flowers.",
+     "zh-Hant"
+    ],
+    [
+     "有一田舍翁",
+     "An old man from the fields",
+     "zh-Hant"
+    ],
+    [
+     "偶來買花處",
+     "came by chance to where the flowers are sold.",
+     "zh-Hant"
+    ],
+    [
+     "低頭獨長嘆",
+     "He bowed his head and sighed, alone,",
+     "zh-Hant"
+    ],
+    [
+     "此嘆無人喻",
+     "a sigh that nobody understood.",
+     "zh-Hant"
+    ],
+    [
+     "一叢深色花",
+     "One bunch of the deep red flowers:",
+     "zh-Hant"
+    ],
+    [
+     "十戶中人賦",
+     "the taxes of ten ordinary homes.",
+     "zh-Hant"
+    ]
+   ],
+   "text": [
+    "Beginning and end of the poem by Bai Juyi. In between he describes the price, the awnings and the mud round the roots.",
+    "The English is ours."
+   ],
+   "sources": [
+    {
+     "id": "bai-flowers",
+     "says": "The poem in Chinese, with translations."
+    }
+   ]
+  },
+  {
+   "id": "poem-cakes",
+   "kind": "text",
+   "name": "Cakes for a friend",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    34.8,
+    -11.1,
+    1.7
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 9,
+   "lines": [
+    [
+     "胡麻餅樣學京都",
+     "Sesame cakes, made as in the capital,",
+     "zh-Hant"
+    ],
+    [
+     "麵脆油香新出爐",
+     "crisp and fragrant with oil, fresh from the oven.",
+     "zh-Hant"
+    ],
+    [
+     "寄與飢饞楊大使",
+     "I send them to you, hungry Yang.",
+     "zh-Hant"
+    ],
+    [
+     "嘗看得似輔興無",
+     "Taste them: are they like those of the Fuxing ward?",
+     "zh-Hant"
+    ]
+   ],
+   "text": [
+    "Bai Juyi sent this with a parcel of cakes to his friend Yang, who governed Wanzhou, a town on the same river.",
+    "The Fuxing ward was a quarter of Chang’an. Its baker must have been known to both of them. The English is ours."
+   ],
+   "sources": [
+    {
+     "id": "hubing",
+     "says": "The poem and its story."
+    }
+   ]
+  },
+  {
+   "id": "poem-charcoal",
+   "kind": "text",
+   "name": "“The Old Charcoal Seller”",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -43.9,
+    -6.4,
+    2.0
+   ],
+   "face": [
+    0.4,
+    1
+   ],
+   "reach": 10,
+   "lines": [
+    [
+     "賣炭翁，伐薪燒炭南山中",
+     "The old charcoal seller cuts wood and burns charcoal in the southern mountains.",
+     "zh-Hant"
+    ],
+    [
+     "滿面塵灰煙火色，兩鬢蒼蒼十指黑",
+     "His face is dust and ash, the colour of smoke. His hair is grey, his ten fingers are black.",
+     "zh-Hant"
+    ],
+    [
+     "可憐身上衣正單，心憂炭賤願天寒",
+     "Poor man, his coat is thin. Yet he fears for the price and wishes for cold.",
+     "zh-Hant"
+    ],
+    [
+     "夜來城外一尺雪，曉駕炭車輾冰轍",
+     "In the night a foot of snow fell outside the city. At dawn he drives his cart over the icy ruts.",
+     "zh-Hant"
+    ],
+    [
+     "牛困人飢日已高，市南門外泥中歇",
+     "The ox is tired, the man is hungry, the sun is high. South of the market gate they rest in the mud.",
+     "zh-Hant"
+    ],
+    [
+     "半匹紅綃一丈綾，繫向牛頭充炭直",
+     "Half a bolt of red gauze and ten feet of silk, tied to the ox’s head: that is the price of the charcoal.",
+     "zh-Hant"
+    ]
+   ],
+   "text": [
+    "Six of the poem’s lines, by Bai Juyi. Children in China still learn it at school.",
+    "The English is ours."
+   ],
+   "sources": [
+    {
+     "id": "bai-charcoal",
+     "says": "The poem in Chinese, with translations."
+    }
+   ]
+  }
+ ],
  "music": [
   {
    "file": "music.mp3",
@@ -1781,6 +2803,8 @@
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
   "respell": {
+   "710": "seven ten",
+   "750": "seven fifty",
    "780s": "seven eighties",
    "800s": "eight hundreds",
    "780": "seven eighty",
@@ -2076,7 +3100,18 @@
      "lantern-wheel"
     ],
     "text": "Look up. A man who lived at this time, Zhang Zhuo, wrote down what stood here. Outside the Anfu Gate they put up a wheel of lamps, twenty zhang high. That is more than fifty metres. It was wrapped in brocade, and hung with gold and jade. Fifty thousand lamps burned on it, he says, all at once, like a tree in flower. Each one was probably a small bowl of oil with a wick, and somebody had to light it.",
-    "know": "Height, silk, gold and the number of lamps stand in the text. Its form does not. We drew rings on a mast, with about six thousand lamps."
+    "know": "Height, silk, gold and the number of lamps stand in the text. Its form does not. We drew rings on a mast, with about six thousand lamps.",
+    "shows": [
+     {
+      "on": "Each one was probably",
+      "find": "candle-stand",
+      "look": [
+       1428,
+       2208,
+       2.9
+      ]
+     }
+    ]
    },
    {
     "title": "Three days of dancing",
@@ -2085,9 +3120,9 @@
      2210.5
     ],
     "look": [
-     1450,
-     2217.5,
-     1.3
+     1450.5,
+     2215.6,
+     1.7
     ],
     "via": [
      [
@@ -2097,10 +3132,40 @@
     ],
     "elements": [
      "people",
+     "stage",
      "lantern-wheel"
     ],
-    "text": "A thousand women of the palace came out through that gate, in silk so thin that it moved like smoke. More than a thousand young women of the city joined them, chosen from its two counties. They linked their sleeves, sang, and stamped the time with their feet, under the lamps, for three days and three nights. One crown of flowers cost ten thousand coins, the writer complains. He also says that there had never been such joy.",
-    "know": "Zhang Zhuo gives the numbers and the prices. We show a few dozen dancers. Steps and dresses are ours."
+    "text": "A thousand women of the palace came out through that gate, in silk so thin that it moved like smoke. More than a thousand young women of the city joined them, chosen from its two counties. They linked their sleeves, sang, and stamped the time with their feet, under the lamps, for three days and three nights. One crown of flowers cost ten thousand coins, the writer complains. He also says that there had never been such joy. Look at the stand: a lute with four strings, reed pipes, a drum. We know such players well, because families put small clay ones into graves, so that the dead would not be without music. Clay dancers still swing their long sleeves in museums today.",
+    "know": "Zhang Zhuo gives the numbers and the prices. We show a few dozen dancers. Steps, dresses and players are ours. The text names no instrument.",
+    "shows": [
+     {
+      "on": "One crown of flowers",
+      "find": "phoenixes",
+      "look": [
+       1449.2,
+       2220.6,
+       1.9
+      ]
+     },
+     {
+      "on": "Look at the stand",
+      "find": "lute-player",
+      "look": [
+       1451.4,
+       2210.9,
+       1.8
+      ]
+     },
+     {
+      "on": "Clay dancers still",
+      "find": "clay-dancer",
+      "look": [
+       1446.6,
+       2221.2,
+       1.6
+      ]
+     }
+    ]
    },
    {
     "title": "Fire trees, silver flowers",
@@ -2134,7 +3199,27 @@
      "people"
     ],
     "text": "Step into the wine house. Guests liked to write poems on the walls, and this one everybody knew: Fire trees, silver flowers join. The iron locks of the star bridge open. Dark dust follows the horses. The bright moon walks with the people. It is by Su Weidao, who had died a few years before. How do we know that ordinary people loved it? In a tomb of this time near the city stood a clay horse. Under its foot, where nobody would look, someone had scratched these very words into the wet clay.",
-    "know": "The horse’s foot was dug up in 2017 and shown in September 2026. Some think that the poem was written about Luoyang, the second capital. The voice is a computer’s, in the reconstructed sounds of the time."
+    "know": "The horse’s foot was dug up in 2017 and shown in September 2026. Some think that the poem was written about Luoyang, the second capital. The voice is a computer’s, in the reconstructed sounds of the time.",
+    "shows": [
+     {
+      "on": "Guests liked to write",
+      "find": "poem-lanterns",
+      "look": [
+       1391.5,
+       2255.4,
+       2.0
+      ]
+     },
+     {
+      "on": "In a tomb of this time",
+      "find": "clay-horse",
+      "look": [
+       1388.4,
+       2254.4,
+       1.5
+      ]
+     }
+    ]
    },
    {
     "title": "The gate of the emperors",
@@ -2158,6 +3243,18 @@
      ],
      [
       1420,
+      2214
+     ],
+     [
+      1438,
+      2214.6
+     ],
+     [
+      1446,
+      2214.4
+     ],
+     [
+      1462,
       2212
      ],
      [
@@ -2170,8 +3267,19 @@
      "palace-wall",
      "night-stalls"
     ],
-    "text": "Behind this gate lie the offices of the state, and to the left the palace. In this very year two emperors live there, a father who has given up the throne and a son who sits on it. Before the summer is over, the son will have beaten his aunt in a struggle for power and will rule alone. His name is Xuanzong. He will reign for forty years, love music more than any emperor before him, and in the end lose this city to a rebel. Tonight nobody knows. Tonight they look at the lamps.",
-    "know": "Xuanzong had been emperor since 712 and won full power in July 713. The rebellion of An Lushan reached Chang’an in 756. Passages and hall of the gate are ours."
+    "text": "Behind this gate lie the offices of the state, and to the left the palace. In this very year two emperors live there, a father who has given up the throne and a son who sits on it. Before the summer is over, the son will have beaten his aunt in a struggle for power and will rule alone. His name is Xuanzong. He will reign for forty years, love music more than any emperor before him, and in the end lose this city to a rebel. He loves horses too, and has the best of them painted. One of them, Night-Shining White, still looks at us from a scroll, tied to a post and fighting the rope. But tonight nobody knows what will come. Tonight they look at the lamps.",
+    "know": "Xuanzong had been emperor since 712 and won full power in July 713. The rebellion of An Lushan reached Chang’an in 756. The horse was painted about 750 by Han Gan. Passages and hall of the gate are ours.",
+    "shows": [
+     {
+      "on": "One of them, Night-Shining",
+      "find": "night-shining-white",
+      "look": [
+       1530,
+       2226.4,
+       2.4
+      ]
+     }
+    ]
    }
   ],
   "complete": [
@@ -2316,8 +3424,19 @@
      "silk-shop",
      "people"
     ],
-    "text": "Silk was money. A bolt had a fixed size, and taxes, wages and loans were counted in bolts. Under the Tang you could pay for a house with it. Those who ran short of cash went to a pawn shop. We even have some of the tickets: far in the west, in Turfan, someone used waste paper from Chang’an to make the arms of small dancing dolls. When the paper was unrolled, it turned out to be the tickets of a pawn shop, with the names and streets of the customers.",
-    "know": "The pawn tickets were found in a grave at Turfan and speak of places in Chang’an. This shop, its cloth and its owner are ours."
+    "text": "Silk was money. A bolt had a fixed size, and taxes, wages and loans were counted in bolts. Under the Tang you could pay for a house with it. Look at the pattern: round flowers, built from smaller flowers. Weavers loved it, and a real piece from this very time has survived. Those who ran short of cash went to a pawn shop. We even have some of the tickets: far in the west, in Turfan, someone used waste paper from Chang’an to make the arms of small dancing dolls. When the paper was unrolled, it turned out to be the tickets of a pawn shop, with the names and streets of the customers.",
+    "know": "The pawn tickets were found in a grave at Turfan and speak of places in Chang’an. This shop, its cloth and its owner are ours. We drew the flowers ourselves.",
+    "shows": [
+     {
+      "on": "Look at the pattern",
+      "find": "flower-silk",
+      "look": [
+       15.6,
+       -12.2,
+       1.5
+      ]
+     }
+    ]
    },
    {
     "title": "The price of a flower",
@@ -2336,7 +3455,18 @@
      "people"
     ],
     "text": "In the last days of spring the whole city talks of one thing: peonies. Carts and horses roar through the streets, writes the poet Bai Juyi, and everybody goes to buy flowers. They stand under awnings, behind woven fences, their roots packed in mud. Then an old farmer comes by. He bows his head and sighs, and nobody understands why. One bunch of the deep red ones, says the poet, costs as much as the taxes of ten families.",
-    "know": "Bai Juyi lived in Chang’an and wrote “Buying Flowers” about 809, in a series on what was wrong in the capital. Awnings, fences and mud are in the poem. The shop is ours."
+    "know": "Bai Juyi lived in Chang’an and wrote “Buying Flowers” about 809, in a series on what was wrong in the capital. Awnings, fences and mud are in the poem. The shop is ours.",
+    "shows": [
+     {
+      "on": "Carts and horses roar",
+      "find": "poem-flowers",
+      "look": [
+       26.2,
+       -11.2,
+       1.6
+      ]
+     }
+    ]
    },
    {
     "title": "The bone carver",
@@ -2375,8 +3505,19 @@
      "bone-workshop",
      "people"
     ],
-    "text": "This workshop is sunk into the ground, warm in winter and cool in summer. The carver saws the ends off a bone, splits the shaft and scrapes it into hairpins, combs and dice. How do we know? They left their rubbish. Archaeologists counted one thousand four hundred and twelve pieces, most of them sawn-off ends, from cattle, horses, camels, and even an elephant. The women of Chang’an wore their hair high, and it took many pins.",
-    "know": "The real workshop lay near the South Street, about 330 metres to the south-west. We built one like it here so that you can see it."
+    "text": "This workshop is sunk into the ground, warm in winter and cool in summer. The carver saws the ends off a bone, splits the shaft and scrapes it into hairpins, combs and dice. How do we know? They left their rubbish. Archaeologists counted one thousand four hundred and twelve pieces, most of them sawn-off ends, from cattle, horses, camels, and even an elephant. The women of Chang’an wore their hair high, and it took many pins. Those who could pay wore silver ones, and combs with tops of thin gold.",
+    "know": "The real workshop lay near the South Street, about 330 metres to the south-west. We built one like it here so that you can see it.",
+    "shows": [
+     {
+      "on": "Those who could pay",
+      "find": "gold-combs",
+      "look": [
+       -16.6,
+       12.3,
+       0.3
+      ]
+     }
+    ]
    },
    {
     "title": "Cakes like in the capital",
@@ -2411,8 +3552,71 @@
      "food",
      "people"
     ],
-    "text": "Smell the bread. Round cakes with sesame, baked on the hot wall of a clay oven. When Bai Juyi was sent away to a small town on the Yangtze, he missed them so much that he found a baker who could make them, and mailed some to a friend with a poem: Sesame cakes in the style of the capital, crisp, fragrant with oil, fresh from the oven. Taste them, he asks. Are they as good as at home? In Xi’an people still eat bread like this today.",
-    "know": "He wrote that poem about ten years later. The shop is ours. Traces of food trades were found at the other end of the market."
+    "text": "Smell the bread. Round cakes with sesame, baked on the hot wall of a clay oven. When Bai Juyi was sent away to a small town on the Yangtze, he missed them so much that he found a baker who could make them, and mailed some to a friend with a poem: Sesame cakes in the style of the capital, crisp, fragrant with oil, fresh from the oven. Taste them, he asks. Are they like the ones from the Fuxing ward? So we even know where in the city he liked to buy his bread. In Xi’an people still eat bread like this today.",
+    "know": "He wrote that poem about ten years later. The shop is ours. Traces of food trades were found at the other end of the market.",
+    "shows": [
+     {
+      "on": "When Bai Juyi was sent",
+      "find": "poem-cakes",
+      "look": [
+       34.8,
+       -11.2,
+       1.5
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A coin for a bowl of tea",
+    "at": [
+     -25.8,
+     -2.3
+    ],
+    "look": [
+     -25.8,
+     -5.2,
+     1.0
+    ],
+    "via": [
+     [
+      30,
+      -5.5
+     ],
+     [
+      4,
+      -3.6
+     ],
+     [
+      -22,
+      -2.4
+     ]
+    ],
+    "elements": [
+     "tea-stall",
+     "people"
+    ],
+    "text": "Stop for a bowl of tea. A few generations ago, people here in the north hardly drank it. Now, writes Feng Yan, a man of this time, there are shops everywhere in the capital that boil tea and sell it. Nobody asks whether you are a monk or not. You throw down a coin and drink. The tea comes as a hard cake, like the ones on the cords. The woman crushes it in the small mill and stirs the powder into the boiling water, with a little salt. About fifty years ago a man called Lu Yu wrote a whole book about how to do it well. It was the first book about tea in the world.",
+    "know": "Feng Yan and Lu Yu are real, and their books survive in later copies. The stall and its tools are ours, after their words. That the book is the first about tea is what tea historians say.",
+    "shows": [
+     {
+      "on": "You throw down a coin",
+      "find": "bird-bowl",
+      "look": [
+       -25.0,
+       -5.1,
+       1.0
+      ]
+     },
+     {
+      "on": "About fifty years ago",
+      "find": "white-bowl",
+      "look": [
+       -25.6,
+       -5.1,
+       1.0
+      ]
+     }
+    ]
    },
    {
     "title": "The old charcoal seller",
@@ -2427,16 +3631,8 @@
     ],
     "via": [
      [
-      30,
-      -5.5
-     ],
-     [
-      4,
-      -3.6
-     ],
-     [
       -30,
-      -3.4
+      -3.0
      ]
     ],
     "elements": [
@@ -2445,7 +3641,27 @@
      "animals"
     ],
     "text": "One more poem by Bai Juyi. An old man cuts wood in the southern mountains, the ones you saw from the air, and burns it to charcoal. His face is grey with smoke, his ten fingers are black. His coat is thin, and yet he prays for cold, so that the price will rise. One night a foot of snow falls. At dawn he drives his cart over the icy ruts and rests in the mud outside the south gate of this market. Then two riders come from the palace. They read out an order, turn the ox to the north, and take a thousand pounds of charcoal. They pay with half a bolt of red gauze and a strip of silk, tied to the head of the ox.",
-    "know": "The poem was written about 809 against a real abuse, the “palace market”, when eunuchs took goods and paid almost nothing. It is set in winter. We show the old man in spring, inside the market."
+    "know": "The poem was written about 809 against a real abuse, the “palace market”, when eunuchs took goods and paid almost nothing. It is set in winter. We show the old man in spring, inside the market.",
+    "shows": [
+     {
+      "on": "His face is grey",
+      "find": "poem-charcoal",
+      "look": [
+       -44,
+       -7.1,
+       1.5
+      ]
+     },
+     {
+      "on": "At dawn he drives",
+      "find": "clay-cart",
+      "look": [
+       -47,
+       -5.9,
+       1.2
+      ]
+     }
+    ]
    }
   ],
   "end": [
@@ -2537,8 +3753,19 @@
      "houses",
      "land"
     ],
-    "text": "A smaller city grew again among the ruins, and it became Xi’an, where about thirteen million people live. The two Wild Goose pagodas still look over the roofs. Where you stand, there is a modern quarter called the Great Tang West Market, with a museum that keeps the old crossroads where it was found. The wheel tracks are still there. You can go and see them.",
-    "know": "The museum stands over part of the dug market in Xi’an. The number of people is that of the whole district of Xi’an, rounded."
+    "text": "A smaller city grew again among the ruins, and it became Xi’an, where about thirteen million people live. And far away its plan lived on. When Japan laid out a new capital at Nara in 710, it took Chang’an as the model, and you can still walk along those straight streets. Here, the two Wild Goose pagodas still look over the roofs. Where you stand, there is a modern quarter called the Great Tang West Market, with a museum that keeps the old crossroads where it was found. The wheel tracks are still there. You can go and see them.",
+    "know": "The museum stands over part of the dug market in Xi’an. The number of people is that of the whole district of Xi’an, rounded.",
+    "shows": [
+     {
+      "on": "When Japan laid out",
+      "find": "nara-tile",
+      "look": [
+       -6,
+       -15,
+       1.2
+      ]
+     }
+    ]
    }
   ]
  },
@@ -2726,6 +3953,182 @@
    "cite": "William Baxter and Laurent Sagart, Baxter-Sagart Old Chinese reconstruction, with Middle Chinese, 2014",
    "url": "https://ocbaxtersagart.lsait.lsa.umich.edu/BaxterSagartOCbyMandarinMC2014-09-20.pdf",
    "note": "Spellings of the sounds of Middle Chinese."
+  },
+  {
+   "id": "met-horse",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Night-Shining White”, Han Gan, 1977.78",
+   "url": "https://www.metmuseum.org/art/collection/search/39901",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-dancer",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Female dancer”, 28.106.6",
+   "url": "https://www.metmuseum.org/art/collection/search/62929",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-lute",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Female musician with lute”, 23.180.4",
+   "url": "https://www.metmuseum.org/art/collection/search/44801",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-oxcart",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Ox cart”, 13.100.14",
+   "url": "https://www.metmuseum.org/art/collection/search/53686",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-silk",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Textile with floral medallion”, 1996.103.1",
+   "url": "https://www.metmuseum.org/art/collection/search/39595",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-combs",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Comb Tops”, 23.212a, b",
+   "url": "https://www.metmuseum.org/art/collection/search/49583",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-pin",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Hairpin”, 1985.214.18",
+   "url": "https://www.metmuseum.org/art/collection/search/61332",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-xing",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Bowl with petal-shaped rim”, 18.56.42",
+   "url": "https://www.metmuseum.org/art/collection/search/49200",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-changsha",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Bowl with bird”, 1986.97.3",
+   "url": "https://www.metmuseum.org/art/collection/search/42399",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-tile",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Temple Eave Tile with Lotus Design”, 1975.268.421",
+   "url": "https://www.metmuseum.org/art/collection/search/60931",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-candle",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Candle Stand”, 1930.322",
+   "url": "https://clevelandart.org/art/1930.322",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-cup",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Stem Cup”, 1951.396",
+   "url": "https://clevelandart.org/art/1951.396",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-phoenix",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Pair of Phoenixes”, 1942.1083",
+   "url": "https://clevelandart.org/art/1942.1083",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-lady",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Court Lady with High Chignon”, 1983.25",
+   "url": "https://clevelandart.org/art/1983.25",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-horse",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Horse”, 1955.295",
+   "url": "https://clevelandart.org/art/1955.295",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-harp",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Harpist”, 1931.450",
+   "url": "https://clevelandart.org/art/1931.450",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-ewer",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Ewer”, 2005.57",
+   "url": "https://clevelandart.org/art/2005.57",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-mirror",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Mirror with Phoenixes, Birds, Butterflies, and Floral Sprays”, 1973.74",
+   "url": "https://clevelandart.org/art/1973.74",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-lion",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Guardian Lion”, 1965.473",
+   "url": "https://clevelandart.org/art/1965.473",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "fengyan",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "Feng Yan, Things Seen and Heard (封氏聞見記), about 800, on tea, quoted in an essay on the history of tea (in Chinese)",
+   "url": "https://www.sohu.com/a/683440053_121124794",
+   "note": "People in the north drank little tea at first. Then shops in the capital boiled it and sold it to anyone who threw down a coin."
+  },
+  {
+   "id": "chajing",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, “The Classic of Tea”",
+   "url": "https://en.wikipedia.org/wiki/The_Classic_of_Tea",
+   "note": "Lu Yu’s book of about 760, with the tools for tea: brazier, roller for crushing, salt, gourd scoop and bowls."
+  },
+  {
+   "id": "heijo",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, “Heijō Palace”",
+   "url": "https://en.wikipedia.org/wiki/Heij%C5%8D_Palace",
+   "note": "The capital at Nara and its palace were laid out largely after Chang’an."
   },
   {
    "id": "dem",
