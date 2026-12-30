@@ -1,5 +1,6 @@
 {
  "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
+ "solid": true,
  "light": {
   "why": "A clear January afternoon, about three o'clock: the sun stands in the south-west and falls on the eastern ledge.",
   "box": [

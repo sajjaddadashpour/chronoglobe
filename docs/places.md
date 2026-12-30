@@ -126,6 +126,13 @@ from CC0 scans, and its `hand.mjs` bends walls and roughens paint edges: both ca
 inwards; `outward()` in Teotihuacan's `model.mjs` turns them round. Changing `bar()` itself would put the stored light of other
 places out of date.
 
+A face is drawn from its front only. Turned the wrong way, a pole is an open gutter and a roof loses its edge, so that its tiles hang in the
+air. `python3 tools/places/backs.py <place> [phase]` (numpy, embreex) looks round from the guide's stops and from open ground near them and
+lists every shape that a visitor would see from behind. It also lists surfaces that lie in the same spot, where the picture
+flickers in broken triangles. Two switches in `site.json` repair most of it when the place is built (`solid.mjs`):
+`"solid": true` turns poles, trunks and rods right side out and closes their ends, and `"both": ["element|material", ...]` gives thin things
+that hang in the open a second face. Both change the model, so bake its light again afterwards.
+
 ### Living nature
 
 Grass, herbs, mud, peat, shingle, sea, brooks, pools and solid wood, for any place. `public/places/nature.mjs` draws them and
