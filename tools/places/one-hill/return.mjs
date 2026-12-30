@@ -83,9 +83,9 @@ export const YARD = [{ x: -79.7, y: -478, rot: Math.PI / 2, a: 3.7, b: 2.4, z: -
 export const inYard = (x, y, m = 0) => x > -77.4 - m && x < -69 + m && y > -486.2 - m && y < -470 + m;
 
 // ---------- the ruins of the great city, and stumps of its long wall ----------
-export function ruins(S, way) {
+export function ruins(S, way, skip = () => false) {
   const q = random(601), el = 'ruined-city', near = []; for (let gx = -735; gx < 104; gx += 10.5) for (let gy = -850; gy < 40; gy += 9.4) {
-    const x = gx + 3.2 * (q() - .5) + 3 * noise(gy / 40, 3), y = gy + 2.6 * (q() - .5) + 5 * noise(gx / 60, 7), r = q(), s = q(), k = inside(x, y); if (k < 7 || within(x, y) > -9 || (x > -172 && y < -414) || (x > -44 && y > -128 && !(x > 80 && x < 104 && y < -66)) || inPorch(x, y, 8) || inDitch(x, y) > -9 || inMansion(x, y, 8) || way(x, y) < 6 || Math.abs(((x * .93 + y * .37) / 47) % 1) < .10 || Math.abs(((y * .93 - x * .37) / 58) % 1) < .09 || r < .52 + .18 * noise(x / 60, y / 60, 5)) continue;
+    const x = gx + 3.2 * (q() - .5) + 3 * noise(gy / 40, 3), y = gy + 2.6 * (q() - .5) + 5 * noise(gx / 60, 7), r = q(), s = q(), k = inside(x, y); if (k < 7 || skip(x, y) || within(x, y) > -9 || (x > -172 && y < -414) || (x > -44 && y > -128 && !(x > 80 && x < 104 && y < -66)) || inPorch(x, y, 8) || inDitch(x, y) > -9 || inMansion(x, y, 8) || way(x, y) < 6 || Math.abs(((x * .93 + y * .37) / 47) % 1) < .10 || Math.abs(((y * .93 - x * .37) / 58) % 1) < .09 || r < .52 + .18 * noise(x / 60, y / 60, 5)) continue;
     const e = 4, rot = Math.atan2(ground(x, y + e) - ground(x, y - e), ground(x + e, y) - ground(x - e, y)) - Math.PI / 2 + .12 * (s - .5), z = Math.max(ground(x, y), (ground(x + 3, y) + ground(x - 3, y) + ground(x, y + 3) + ground(x, y - 3)) / 4) - .1;
     if (CITY.nearHouse(x, y) && way(x, y) < 17) { near.push({ x, y, rot, a: 2.9 + 1.1 * s, b: 2.3 + .7 * r, z: z + .2, seed: 700 + near.length, off: way(x, y) > 11, fell: .3 + .9 * s * r, step: .9, plaster: false }); continue; } const i = Math.floor(s * 3); S.put(el, 'oldwall', 'farruin' + i, CITY.FARRUIN(i), { x, y, z: z - .55 - .5 * r, rot }, null, 9999); }
   near.forEach(H => house(S, H, el)); for (const [i, H] of near.entries()) if (i % 4 === 1) (i % 8 === 1 ? fig : olive)(S, 'fields', ...(i % 8 === 1 ? [H.x, H.y, .8, i] : [0, H.x, H.y, .8, i % 6]));

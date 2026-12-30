@@ -9,9 +9,9 @@ import { loom, oven, pot, quern, vine } from './household.mjs';
 import { beast, who } from './life.mjs';
 import * as T from './temple.mjs';
 import { stepped } from './threshing.mjs';
-import { AHIEL, MANSION, MANTLE, SCRIBE, STREET, inDitch, inMansion, inTerrace, slopeAt, span, toLane, within } from './townplan.mjs';
+import { AHIEL, MANSION, MANTLE, SCRIBE, STREET, inDitch, inMansion, inTerrace, isReturn, slopeAt, span, toLane, within } from './townplan.mjs';
 
-const UP = Math.atan2(MANTLE.n[0], -MANTLE.n[1]), gone = S => S.phase === 'fallen' || S.phase === 'return';
+const UP = Math.atan2(MANTLE.n[0], -MANTLE.n[1]), gone = S => S.phase === 'fallen' || isReturn(S.phase);
 const box = () => new Geo().box(-.5, .5, -.5, .5, -.5, .5), slabs = (S, el, mat, x, y, z, size, rot = 0, tilt = 0) => S.put(el, mat, 'plainbox', box, { x, y, z, rot, s: size.map(v => +v.toFixed(3)), ...(tilt ? { tilt } : {}) }, null, 40);
 
 const BEAM = k => () => { const n = 9; return new Geo().sheet(9, n + 2, (u, v) => { const i = Math.round(v * (n + 2)), e = i === 0 || i === n + 2, t = clamp((i - 1) / n, 0, 1), a = -u * 6.2832, R = e ? .02 : (1.05 - .35 * t + .34 * noise(k * 5 + Math.cos(a) * 1.1, t * 5, Math.sin(a) * 1.1 + 3)) * (t > .97 || t < .03 ? .78 : 1); return [Math.cos(a) * R + .5 * noise(t * 3, k, 7), t - .5, Math.sin(a) * R + .5 * noise(t * 3, k, 9)]; }); };

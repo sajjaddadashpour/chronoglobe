@@ -76,9 +76,21 @@ class OneHill(unittest.TestCase):
         self.assertIn('house of prayer for all people', gate)
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'return' for w in c['who']}, {'stranger', 'child', 'envoy', 'priest', 'fishwife', 'debtor', 'daughter', 'lender'})
 
+    def test_the_feast_of_lights_tells_every_side(self):
+        """The fortress can stand elsewhere, the winners' own violence is told, the oil is told as a story people keep, and Judas is not drawn."""
+        p = rules.load(SLUG)
+        e = {x['id']: x for x in p['elements']}
+        self.assertEqual({r['id'] for r in e['acra']['readings']}, {'by-the-ditch', 'elsewhere'})
+        text = [s['text'] for s in p['path']['lights']]
+        for i, words in ((3, 'The winners wrote the books'), (3, 'other mothers waited'), (4, 'families tell to this day'), (4, 'written down centuries later'), (6, 'struck such people down'), (7, 'burned the holy place of their neighbours')):
+            self.assertIn(words, text[i])
+        self.assertIn('six times', ' '.join(e['girls-gold']['assumed']))
+        self.assertTrue(any('Judas' in n['name'] for n in p['not_shown']))
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'lights' for w in c['who']}, {'lampgirl', 'slinger', 'oldpriest', 'gatewoman', 'soldier', 'cityman', 'ancient', 'ancient2'})
+
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen', 'return'):
+        for i in ('temple', 'city', 'fallen', 'return', 'lights'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
         for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
             self.assertEqual(a['to'] + 1, b['from'])

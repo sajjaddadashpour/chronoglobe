@@ -1,27 +1,28 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/one-hill/place.json": "9412d5cd3e8148fa6078dc02f19205190e949621ee6ff5e3d3e158df880e5928",
+  "public/places/one-hill/place.json": "10e6d96d630b6c897874c2288988071e62084a2b353315536aec81027fa38b50",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/one-hill/model.mjs": "1983d8a0ee4f74b00eb7e554192abb115698332c57f058ac8d194665555d0d40",
+  "tools/places/one-hill/model.mjs": "60eb4188ba329ddc67c0dbb5c08892432a864539a5244660b296457bf47b922b",
   "tools/places/one-hill/terrain.json": "8bd6b638a7cb4cec0769e4dfcb10a26b930338237329f0d8cefcaa98391291ba",
   "public/places/one-hill/reliefs.json": "87d063d796ca95df82f3df074517d81a4b69bb38b767b0ef2b41ad1b8cff528a",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/one-hill/city.mjs": "d5361e8d320a012bd2f67d5741b0b033dc4acfcb711e3ba858e8baaadf17fde1",
+  "tools/places/one-hill/city.mjs": "7b92c854c25d79f5b43e33084b38c4804d634686fff3b06650fe80b821f4097b",
   "tools/places/one-hill/contours.json": "a26e977bd467689758cd3cbb6a4a6cd5c0aacc2df1434efde5d72fc2c6486500",
-  "tools/places/one-hill/growth.mjs": "6b9064e9a140c39699de97089da3c90d0908b8255aaa7bccd749b55db5b0e296",
-  "tools/places/one-hill/household.mjs": "442f2857a1768db09c0872230670ed58009d069af00b78f0e7605ffa0e603db9",
+  "tools/places/one-hill/growth.mjs": "5f5476b13be5ca19bc1c5754809ddee8bbd9564d6d4bd7c3476d7f958a6797c0",
+  "tools/places/one-hill/household.mjs": "31271eee8eeb5e7094f16a5e1188f69a47035e061f62b34b1db5006b2424b421",
   "tools/places/one-hill/land.mjs": "7c1320c3e3d587c46a52ca7d6b68edb733fa924293efecfcaa21871bde699fbc",
   "tools/places/one-hill/letters.mjs": "5f9ffe388ea36f0e521b8cfd40c50aa1a0ce4569e441c27e4dbba8df28a75296",
   "tools/places/one-hill/life.mjs": "819a5a8029fc4f2473fdde83c44db98a64f7913531fdfcddefc5d3913f94ee2c",
+  "tools/places/one-hill/lights.mjs": "72d7502a1c55eb10e00c95021c895fc9d341c32d1c8533b07250d46bb8e298a6",
   "tools/places/one-hill/ox.json": "ab1bb64a9fc4da8a9c9eceb2cc211c3973a9a30e9723ba5a58b57771e2c236fc",
-  "tools/places/one-hill/return.mjs": "bce12e540525bb4de92e6c84a698c02157f6fc4f245897874ec8b86b151a3fb8",
+  "tools/places/one-hill/return.mjs": "446fc816288875a36180568fc44ef8f1d3e4e68bf2ea5da9ea340c441f77b229",
   "tools/places/one-hill/rocks.mjs": "26881b7adb147a78473886f9bdc97eb0ab74826e493a269dca7a00534ff7fc7f",
   "tools/places/one-hill/temple.mjs": "a3deb68e8538359b7353ae160d4c5aeed79529fb6548dfa9aa1035abee3a4b7e",
   "tools/places/one-hill/threshing.mjs": "c7956b7e39cecef4a3d42f977ed5e4a7d6fb599c1c2163a2f4ccae66bb611297",
-  "tools/places/one-hill/town.mjs": "e73fc6ca4467955e526fa5a6f42342daa4a4f1818c0672b1075423c46ab5b8e5",
-  "tools/places/one-hill/townplan.mjs": "4d74e0e4920e6ffe346f52a0561d04955573082602f72a1b93bc1446f3ae169a",
+  "tools/places/one-hill/town.mjs": "243a0202195ebad2e4b20622443f36c0c5aca65fb2e8607bca308325d25e984f",
+  "tools/places/one-hill/townplan.mjs": "61b86fd9a668cc487fceacd2724fc71b2437e6793f541edfaa3aa7ba185741ba",
   "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8",
   "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
@@ -100,10 +101,10 @@
     "woods"
    ],
    "triangles": 92578640,
-   "bytes": 6744024,
-   "shape": "8bd0d9931e4dd5a0fb351fe354219896fe1c8a45e82852572a029eda25174d26",
+   "bytes": 6805344,
+   "shape": "3ece75e93040d9f0c5c1bf24e9b82656dd1e3e521e46e1b1d4e3c931700057c2",
    "files": {
-    "model-letters.glb": "9febf3255f6ce22802d025720a04bd4193696c520576a77c5b8c3fd8e9f73e65",
+    "model-letters.glb": "3b9024a369a652e243dfe556945dcc7fc297326150b0cb56398acf57ba82c746",
     "walk-letters.json": "28765b0445ec0f9343aaca207e8514d2de06920d459bf7b177e80380858c025e",
     "nature-letters.bin.gz": "08ddf4b8788eeb1d39015595636fb4cf2b20ea46fe2779ad40c1293762f383b6"
    }
@@ -285,6 +286,50 @@
     "model-return.glb": "1b9ac9f455f30dda7e2b5460397b300699f0972f82143a3c9f1cde258d46e25b",
     "walk-return.json": "a9caacfde761a3d3f59570f3d80fa0afb616341fe87452b2cffc7b5555b37ecd",
     "nature-return.bin.gz": "0a2c0f91eb324b73bb2955914a63fdd2a5108c466b3d81386751e59c30fa3645"
+   }
+  },
+  "lights": {
+   "elements": [
+    "acra",
+    "court-growth",
+    "court-house",
+    "crowns",
+    "ditch",
+    "fallen-chambers",
+    "fields",
+    "girls-gold",
+    "gymnasium",
+    "herds",
+    "hill",
+    "household",
+    "houses",
+    "laid-stones",
+    "lampstand",
+    "lanes",
+    "old-slope",
+    "palace",
+    "people",
+    "rock-pool",
+    "rocks",
+    "ruined-city",
+    "scrub",
+    "second-court",
+    "second-temple",
+    "shots",
+    "spring",
+    "spring-tower",
+    "stone-altar",
+    "summit",
+    "under-the-vine",
+    "woods"
+   ],
+   "triangles": 78220348,
+   "bytes": 7721320,
+   "shape": "49fb5b172b72ff8193550237b5eec165c5ed815e9bc7318a8257f013662dbf51",
+   "files": {
+    "model-lights.glb": "b6ada0776acdaf0c9dfccf850468765591ff8f1d70d99eeeb1214679222ed514",
+    "walk-lights.json": "7c98a546be79401dd50f76ba47359f7b3f3047aad1d907c4ced296f87d5be97f",
+    "nature-lights.bin.gz": "95f1ea8fdb2056ad542c09e2bdcb3ae65a037ce7bd90583d6fadfd35047549fe"
    }
   }
  }

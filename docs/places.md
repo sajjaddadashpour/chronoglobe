@@ -348,7 +348,8 @@ the exact position. Where buildings stand is labelled once for the whole place, 
 A place may ask `fine.py` for more in the `light` part of its `site.json`: `"spots": {"rays": 512, "quality": [100, 100]}`. Quality 100 packs the light without loss; below that, dim walls show faint coloured patches, because the viewer brightens them. Rooms lit
 only by small windows come out streaky at the usual 64 rays. Above 64, each fire also gets a width, so its shadows are soft.
 `FINE_WORKERS` (4) sets how many jobs run side by side. In the same part, `fine` is the number of rays `bake.py` sends from points
-indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 for a lamp).
+indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 for a lamp). `flames`
+gives an element its own size, where small lamps and a great fire burn in the same age. A flame is drawn 1.4 m above the foot of its shape if it is small.
 
 ## Teotihuacan: sources and what still needs checking
 
@@ -512,6 +513,8 @@ slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on
 - The houses round the square have windows, floors, balconies and stone feet on every side, and broad kerbs lie on the slope below them. All of this is our guess, as is the clay on the roofs of the ship sheds.
 - `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
   lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
+- The dates are a belt of tiles (`#years` in `viewer.mjs`), for every place. `picture` on a phase, a path below the place's folder, gives its tile a picture (372 by 186, under 20 KB). One tap on the arrow folds the belt into a small button.
+- A phone closes a page that sends its graphics card too much. `thin()` in `render.mjs` sends a list of copies only if it has changed, and never an empty one: a range of 0 means the whole list to WebGL.
 - On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
 
 ## One Hill (Jerusalem), the first age: the bare hill, about 7000 BCE
@@ -604,3 +607,13 @@ shell of rock, such as the cave, is hidden under single beds.
 - `python3 tools/places/backs.py <place> [phase]` lists what a visitor would see from behind and surfaces that lie in the same spot. Causes found here: a wall with a free end needs `ends` (masonry.mjs), and two walls of dressed stone must not
   both reach the corner (`ashlar` now stops 2 cm short).
 - If a figure's size is changed, delete its files in the figures' cache folder first: stored cloth of another size stops the program.
+
+## One Hill, the eighth age: the feast of lights, told as December 164 BCE
+
+- `lights.mjs` holds it. The plain second Temple stands again, taken back: scorched gate, bushes in the court, a new altar of whole stones, a lampstand seen through the open curtain. The Temple is known here from the books of the Maccabees
+  and from Josephus only; the lampstand has the shape on a coin struck about 120 years later. No find of the building.
+- Found in the ground: the thick wall, the tower and the slope by the old ditch, bullets and points; the burnt house of dressed stone, two small gold rings, an earring, a bead. The gold is shown six times larger, and the place says so.
+- Argued: where the fortress of the king stood (`by-the-ditch`, `elsewhere`; at least nine places have been named) and what the ban was about. On the second reading the fortress is not drawn.
+- Told together: the ban and its dead, the sons lost by the other army, the people of the city who held with the king and were struck down, the peace of 141, the burning of the Samaritans' holy place by the victors' own family, and Pompey.
+- The small jar of oil is told as what families tell, with the age of the text beside it, and not as a mistake. Judas is named and not shown. Nobody goes into the house: the stop is at the top of the steps.
+- Read the sounds of every sentence before recording: "bullets of lead" was first read as in "to lead" (now in phrases.txt).

@@ -7,7 +7,7 @@ const FIRSTRING = [[-12, -432], [2, -462], [9.5, -494], [9.5, -522], [5, -541], 
 const CITYRING = [[112, 44], [113, -50], [111, -120], [100, -190], [92, -250], [76, -310], [58, -360], [50, -405], [48, -440], [40, -468], [22, -488], ...FIRSTRING.slice(2, -7), [-120, -806], [-190, -856], [-300, -852], [-480, -770], [-655, -640], [-742, -500], [-734, -330], [-640, -258], [-470, -214], [-384, -188], [-374, -100], [-330, -88], [-150, -70], [-62, -20], [-34, 44]];
 export let RING = FIRSTRING;
 export const inCity = phase => phase === 'city' || phase === 'fallen';
-export const isReturn = phase => phase === 'return'; // 407 BCE: the small town lies on the old ridge again, the great city round it is in ruins
+export const isReturn = phase => phase === 'return' || phase === 'lights'; // 407 and 164 BCE: the small town lies on the old ridge again, the great city round it is in ruins
 export { CITYRING };
 export const setRing = phase => { RING = inCity(phase) ? CITYRING : FIRSTRING; CLOSED = [...RING, RING[0]]; };
 export const GATE = { x: 9.5, y: -503, wide: 2.6 }; // in the eastern wall, a few steps north of the way down to the spring

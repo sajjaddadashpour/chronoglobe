@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -60,7 +60,8 @@
    "sources": [
     "warren",
     "motza"
-   ]
+   ],
+   "picture": "ages/hill.webp"
   },
   {
    "id": "town",
@@ -99,7 +100,8 @@
     "regev",
     "neaehl",
     "refaim"
-   ]
+   ],
+   "picture": "ages/town.webp"
   },
   {
    "id": "letters",
@@ -138,7 +140,8 @@
     "handcock",
     "naaman-shephelah",
     "it-is-there"
-   ]
+   ],
+   "picture": "ages/letters.webp"
   },
   {
    "id": "threshing",
@@ -178,7 +181,8 @@
     "steiner",
     "kjv",
     "rodwell"
-   ]
+   ],
+   "picture": "ages/threshing.webp"
   },
   {
    "id": "temple",
@@ -218,7 +222,8 @@
     "garfinkel",
     "first-temple-dates",
     "rodwell"
-   ]
+   ],
+   "picture": "ages/temple.webp"
   },
   {
    "id": "city",
@@ -258,7 +263,8 @@
     "city-size",
     "ahiel-house",
     "vanilla"
-   ]
+   ],
+   "picture": "ages/city.webp"
   },
   {
    "id": "fallen",
@@ -298,13 +304,14 @@
     "siege-dates",
     "collapse",
     "exile-land"
-   ]
+   ],
+   "picture": "ages/fallen.webp"
   },
   {
    "id": "return",
    "name": "The return",
    "from": -520,
-   "to": null,
+   "to": -165,
    "year": -407,
    "date": "407 BCE, a morning in late November",
    "text": "A small town in the ruins of the great one, a plain second Temple, a letter from Egypt, and two quiet centuries.",
@@ -337,7 +344,48 @@
     "letter-407",
     "population",
     "kjv"
-   ]
+   ],
+   "picture": "ages/return.webp"
+  },
+  {
+   "id": "lights",
+   "name": "The feast of lights",
+   "from": -164,
+   "to": null,
+   "year": -164,
+   "date": "164 BCE, a morning in December",
+   "text": "The Temple is taken back and cleaned. The king’s soldiers still hold their fortress on the same hill.",
+   "start": {
+    "at": [
+     100,
+     -61
+    ],
+    "look": [
+     28,
+     -14,
+     2
+    ],
+    "above": {
+     "from": [
+      -330,
+      -560,
+      60
+     ],
+     "look": [
+      -20,
+      -190,
+      -30
+     ],
+     "r": 470,
+     "secs": 16
+    }
+   },
+   "sources": [
+    "maccabees",
+    "josephus-12",
+    "geva-2018"
+   ],
+   "picture": "ages/lights.webp"
   }
  ],
  "evidence_kinds": {
@@ -394,7 +442,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "dates": "reconstructed"
   },
@@ -431,7 +480,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "dates": "reconstructed"
   },
@@ -463,7 +513,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -501,7 +552,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "dates": "reconstructed"
   },
@@ -537,7 +589,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "readings": [
     {
@@ -583,7 +636,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -611,7 +665,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -643,7 +698,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -675,7 +731,8 @@
     "temple": "standing",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -702,7 +759,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -735,7 +793,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "absent",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -764,7 +823,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -803,7 +863,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "ruin",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    },
    "readings": [
     {
@@ -859,7 +920,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "readings": [
     {
@@ -911,7 +973,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "dates": "reconstructed"
   },
@@ -939,7 +1002,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -972,7 +1036,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "ruin",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -1000,7 +1065,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -1032,7 +1098,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -1070,7 +1137,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1097,7 +1165,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1134,7 +1203,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1168,7 +1238,8 @@
     "temple": "standing",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    },
    "readings": [
     {
@@ -1239,7 +1310,8 @@
     "temple": "standing",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1277,7 +1349,8 @@
     "temple": "standing",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    },
    "dates": "reconstructed"
   },
@@ -1306,7 +1379,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1343,7 +1417,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1431,7 +1506,8 @@
     "temple": "standing",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1467,7 +1543,8 @@
     "temple": "standing",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1502,7 +1579,8 @@
     "temple": "standing",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1532,7 +1610,8 @@
     "temple": "standing",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1561,7 +1640,8 @@
     "temple": "standing",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1593,7 +1673,8 @@
     "temple": "standing",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1626,7 +1707,8 @@
     "temple": "standing",
     "city": "absent",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1660,7 +1742,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "ruin",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1689,7 +1772,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1719,7 +1803,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "ruin",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1747,7 +1832,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "ruin",
-    "return": "ruin"
+    "return": "ruin",
+    "lights": "ruin"
    }
   },
   {
@@ -1779,7 +1865,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "standing",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    }
   },
   {
@@ -1822,7 +1909,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "ruin",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1860,7 +1948,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "ruin",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1902,7 +1991,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "ruin",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1936,7 +2026,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "ruin",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -1964,7 +2055,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "standing",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -2000,7 +2092,8 @@
     "temple": "absent",
     "city": "standing",
     "fallen": "absent",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -2033,7 +2126,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "standing",
-    "return": "absent"
+    "return": "absent",
+    "lights": "absent"
    }
   },
   {
@@ -2072,7 +2166,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    }
   },
   {
@@ -2103,7 +2198,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "standing"
+    "return": "standing",
+    "lights": "standing"
    }
   },
   {
@@ -2131,7 +2227,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "standing"
+    "return": "standing",
+    "lights": "absent"
    }
   },
   {
@@ -2167,7 +2264,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "standing"
+    "return": "standing",
+    "lights": "absent"
    }
   },
   {
@@ -2195,7 +2293,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "ruin"
+    "return": "ruin",
+    "lights": "absent"
    }
   },
   {
@@ -2228,7 +2327,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "ruin"
+    "return": "ruin",
+    "lights": "ruin"
    }
   },
   {
@@ -2285,7 +2385,8 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "standing"
+    "return": "standing",
+    "lights": "absent"
    }
   },
   {
@@ -2318,7 +2419,454 @@
     "temple": "absent",
     "city": "absent",
     "fallen": "absent",
-    "return": "standing"
+    "return": "standing",
+    "lights": "absent"
+   }
+  },
+  {
+   "id": "stone-altar",
+   "building": "land",
+   "name": "The new altar",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "An altar of whole field stones with a slope on its southern side, and the first fire on it.",
+   "assumed": [
+    "Its size: we kept near the place of the older one.",
+    "Which stones, and how they were laid."
+   ],
+   "sources": [
+    {
+     "id": "maccabees",
+     "says": "1 Maccabees 4:47: whole stones, a new altar like the former one."
+    },
+    {
+     "id": "kjv",
+     "says": "Exodus 20:25 and 26: no hewn stone, no steps."
+    }
+   ],
+   "why": "Known only from the book.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
+   }
+  },
+  {
+   "id": "laid-stones",
+   "building": "land",
+   "name": "The stones of the old altar",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "The stones of the altar that had been defiled, stacked aside.",
+   "assumed": [
+    "Where they lay: the book says only, in a convenient place on the hill of the Temple.",
+    "Their number and shape."
+   ],
+   "sources": [
+    {
+     "id": "maccabees",
+     "says": "1 Maccabees 4:44 to 46: until there should come a prophet."
+    }
+   ],
+   "why": "Known only from the book. No find.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
+   }
+  },
+  {
+   "id": "lampstand",
+   "building": "land",
+   "name": "The lamps behind the curtain",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "A lampstand with seven arms, the table with its bread, a wall of cedar.",
+   "assumed": [
+    "Its size and its foot, after one small coin struck about 120 years later.",
+    "The room: we show only what can be seen from the steps."
+   ],
+   "sources": [
+    {
+     "id": "maccabees",
+     "says": "1 Maccabees 4:49 to 51: they lit the lamps and spread the veils."
+    },
+    {
+     "id": "menorah-coin",
+     "says": "The shape."
+    }
+   ],
+   "why": "The lampstand of this very morning is known from the book alone.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
+   }
+  },
+  {
+   "id": "crowns",
+   "building": "land",
+   "name": "Crowns and shields on the front",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Wreaths of gold and round shields on the front of the house.",
+   "assumed": [
+    "Their number, shape and place."
+   ],
+   "sources": [
+    {
+     "id": "maccabees",
+     "says": "1 Maccabees 4:57."
+    }
+   ],
+   "why": "Known only from the book.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
+   }
+  },
+  {
+   "id": "court-growth",
+   "building": "land",
+   "name": "The forest in the court",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "Bushes that had grown up in the court, and a heap of what has been cut.",
+   "assumed": [
+    "Which bushes: mastic and young oak grow here by themselves.",
+    "How many are still standing on this morning."
+   ],
+   "sources": [
+    {
+     "id": "maccabees",
+     "says": "1 Maccabees 4:38: shrubs growing in the courts as in a forest."
+    }
+   ],
+   "why": "Known only from the book.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
+   }
+  },
+  {
+   "id": "fallen-chambers",
+   "building": "land",
+   "name": "The rooms of the priests, pulled down",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "Stumps of small rooms along the southern wall of the court.",
+   "assumed": [
+    "Their place, number and size."
+   ],
+   "sources": [
+    {
+     "id": "maccabees",
+     "says": "1 Maccabees 4:38."
+    }
+   ],
+   "why": "Known only from the book.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "ruin"
+   }
+  },
+  {
+   "id": "court-house",
+   "building": "land",
+   "name": "A fine house after the fire",
+   "evidence": "excavated",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "A house of dressed stone round a court, with floors of white plaster, burnt and open to the sky.",
+   "assumed": [
+    "Its plan: we had no drawing of it, only the words dressed stone, court and plaster floors.",
+    "The columns.",
+    "That it had burnt before this morning. The fire is found; its year is not."
+   ],
+   "sources": [
+    {
+     "id": "girls-rings",
+     "says": "The house and its floors."
+    },
+    {
+     "id": "girls-rings-2",
+     "says": "The fire, and the later building work above it."
+    }
+   ],
+   "why": "The house was dug in the Givati parking lot. What stands here is ours.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "ruin"
+   }
+  },
+  {
+   "id": "girls-gold",
+   "building": "land",
+   "name": "A girl’s gold",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Two small gold rings with a red stone, an earring with the head of a horned animal, a bead.",
+   "assumed": [
+    "That they lie together on a stone. They were found one by one, in and under the floors.",
+    "Their size here: six times the real one, so that they can be seen.",
+    "Finer details of the work."
+   ],
+   "sources": [
+    {
+     "id": "girls-rings",
+     "says": "The finds and what they may mean."
+    },
+    {
+     "id": "girls-rings-2",
+     "says": "The size of the rings."
+    }
+   ],
+   "why": "Found; why they lay in the floors is an argument, and a good one.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
+   }
+  },
+  {
+   "id": "acra",
+   "building": "land",
+   "name": "The fortress of the king, the Acra",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "Walls more than three metres thick, towers, a slope of plaster, long houses for the soldiers, jars of wine from the Aegean.",
+   "assumed": [
+    "Everything but the thick wall, the tower on the west and the slope below it.",
+    "The height of the walls.",
+    "The gate, the corner towers, the houses inside."
+   ],
+   "sources": [
+    {
+     "id": "maccabees",
+     "says": "1 Maccabees 1:33 to 36: a great and strong wall, mighty towers, a place to lie in wait against the sanctuary."
+    },
+    {
+     "id": "acra-dig",
+     "says": "The wall, the tower, the slope."
+    },
+    {
+     "id": "acra-places",
+     "says": "The other places."
+    },
+    {
+     "id": "ariel-2019",
+     "says": "Doubts about the date."
+    }
+   ],
+   "why": "That the fortress stood somewhere near the Temple nobody doubts. Where, is one of the oldest quarrels about this city.",
+   "readings": [
+    {
+     "id": "by-the-ditch",
+     "name": "Here, by the old ditch",
+     "says": "Doron Ben-Ami and Yana Tchekhanovets, who dug the wall and the tower, take them for the Acra.",
+     "sources": [
+      "acra-dig"
+     ]
+    },
+    {
+     "id": "elsewhere",
+     "name": "Not here",
+     "says": "Leen Ritmeyer and others hold that this spot is too low and too far away. They look for the fortress nearer to the Temple. On this reading the place by the ditch is empty.",
+     "sources": [
+      "acra-places",
+      "ariel-2019"
+     ]
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
+   }
+  },
+  {
+   "id": "shots",
+   "building": "land",
+   "name": "Bullets, points and a ball of stone",
+   "evidence": "excavated",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Lead bullets for slings, bronze arrowheads and a ball of stone, laid on a block.",
+   "assumed": [
+    "That they lie on this block.",
+    "Their exact shapes. The arrowheads are shown at twice their size.",
+    "That they were shot in these years: some may come from a siege of about 132 BCE."
+   ],
+   "sources": [
+    {
+     "id": "acra-dig",
+     "says": "The finds."
+    },
+    {
+     "id": "ariel-2019",
+     "says": "The later siege."
+    }
+   ],
+   "why": "Such things were found by the ditch. Their date is argued.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
+   }
+  },
+  {
+   "id": "gymnasium",
+   "building": "land",
+   "name": "The running ground",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Sand, a stone line to start from, a walk with columns, and a discus.",
+   "assumed": [
+    "All of it, also the place. The book says only: under the tower itself."
+   ],
+   "sources": [
+    {
+     "id": "maccabees",
+     "says": "2 Maccabees 4:9 to 15: a place of exercise, the game of discus, the hat."
+    }
+   ],
+   "why": "Never found.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
+   }
+  },
+  {
+   "id": "under-the-vine",
+   "building": "land",
+   "name": "A vine on poles",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "An old vine, bare in December, two stones to sit on, a jug.",
+   "assumed": [
+    "All of it. It stands for a sentence in the book."
+   ],
+   "sources": [
+    {
+     "id": "maccabees",
+     "says": "1 Maccabees 14:12."
+    }
+   ],
+   "why": "Ours, for the sake of the sentence.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
+   }
+  },
+  {
+   "id": "lights-people",
+   "building": "land",
+   "name": "People of this morning",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A girl with a lamp, a tired fighter, an old priest, a woman at the gate, a soldier of the garrison and a man of the city beside him, two old men in a yard.",
+   "assumed": [
+    "Every face, body and pose. None of them is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "maccabees",
+     "says": "The kinds of people the books tell of."
+    }
+   ],
+   "why": "Judas is named and not shown.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "standing"
    }
   }
  ],
@@ -2488,6 +3036,13 @@
    "sources": [
     "gerizim"
    ]
+  },
+  {
+   "name": "Judas, called the Maccabee",
+   "why": "The books name him and praise him. We tell what he did and show no one as him. No one is killed in this walk; the dead of both sides are told.",
+   "sources": [
+    "maccabees"
+   ]
   }
  ],
  "marks": [],
@@ -2534,7 +3089,17 @@
   "ruin-home",
   "ruined-city",
   "mended-wall",
-  "return-people"
+  "return-people",
+  "stone-altar",
+  "laid-stones",
+  "lampstand",
+  "crowns",
+  "court-growth",
+  "fallen-chambers",
+  "acra",
+  "gymnasium",
+  "under-the-vine",
+  "lights-people"
  ],
  "finds": [],
  "music": [],
@@ -2752,7 +3317,8 @@
   ],
   "city": [],
   "fallen": [],
-  "return": []
+  "return": [],
+  "lights": []
  },
  "path": {
   "hill": [
@@ -5993,6 +6559,467 @@
      }
     ]
    }
+  ],
+  "lights": [
+   {
+    "title": "A forest in the court",
+    "at": [
+     86,
+     -60
+    ],
+    "look": [
+     28,
+     -14,
+     2
+    ],
+    "via": [],
+    "elements": [
+     "second-temple",
+     "court-growth",
+     "crowns",
+     "ruined-city"
+    ],
+    "text": "Jerusalem, a morning in December, one hundred and sixty-four years before the Common Era. After Alexander, this hill has belonged to Greek kings: first in Egypt, now in Syria. For two or three years the God of this house could not be worshipped here. Now priests and farmers from the hills, led by Judas, called the Maccabee, have walked back in. They found the gates burned, says the first book of Maccabees, and shrubs growing in the courts as in a forest. They tore their clothes and wept. Then they cleared a space. Today the Temple opens again. But look down the ridge. The king’s soldiers have not left. They are still in their fortress, on the same hill.",
+    "know": "First Maccabees says three years, Second Maccabees two. How the house looked is ours.",
+    "shows": [
+     {
+      "on": "They found the gates",
+      "look": [
+       52.5,
+       -33,
+       -1
+      ]
+     },
+     {
+      "on": "But look down the",
+      "look": [
+       -70,
+       -345,
+       -36
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A king’s good letter",
+    "at": [
+     55.2,
+     -46.4
+    ],
+    "look": [
+     52.2,
+     -33,
+     -1.6
+    ],
+    "via": [
+     [
+      66,
+      -54
+     ],
+     [
+      58,
+      -50
+     ]
+    ],
+    "elements": [
+     "second-court",
+     "lights-people"
+    ],
+    "text": "It had not always been so. A generation ago, about two hundred, this king’s father wrote a letter about Jerusalem. Let all of that nation live according to the laws of their own country, it says. Timber for the Temple shall come free of tax, even from Lebanon. And those who were carried away and became slaves: we grant them and their children their freedom. A Greek king wrote that, and for about thirty years this gate stood open. Then a new king needed silver, and men of this city offered him silver, to be made high priest. Then came plunder, revolt, soldiers, fire. The black on these stones is from those days. The green branches are for today.",
+    "know": "Josephus, in Whiston’s words. How much of the letter is genuine is argued.",
+    "shows": [
+     {
+      "on": "The black on these",
+      "look": [
+       54.8,
+       -33.6,
+       -1.2
+      ]
+     },
+     {
+      "on": "The green branches are",
+      "look": [
+       57.6,
+       -39.2,
+       -3.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Stones that wait for a prophet",
+    "at": [
+     51.4,
+     -9.6
+    ],
+    "look": [
+     63.4,
+     0,
+     0
+    ],
+    "via": [
+     [
+      52.5,
+      -44
+     ],
+     [
+      52.5,
+      -34
+     ],
+     [
+      53.6,
+      -24
+     ],
+     [
+      53.4,
+      -15
+     ]
+    ],
+    "elements": [
+     "stone-altar",
+     "laid-stones"
+    ],
+    "text": "The king’s men had set another altar on top of the old one. What do you do with a holy thing that was used to hurt you? They talked about it. They did not want to keep it, and they did not dare to throw it away. So they took it apart, and laid up the stones until there should come a prophet to shew what should be done with them. There they lie. The book tells of no prophet who came. A question, carefully stacked, for people wiser than we are. This hill could use more heaps like that. Then they built a new altar, of whole stones that no iron had cut, with a slope and no steps. This is its first fire.",
+    "know": "First Maccabees, chapter four; Exodus, chapter twenty. Nothing of either altar was found.",
+    "shows": [
+     {
+      "on": "There they lie",
+      "look": [
+       57.0,
+       11.6,
+       -2.4
+      ]
+     },
+     {
+      "on": "Then they built a",
+      "look": [
+       63.4,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "What was forbidden",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     27,
+     -11,
+     2.6
+    ],
+    "via": [
+     [
+      52.5,
+      -22
+     ],
+     [
+      41.6,
+      -19.5
+     ],
+     [
+      30,
+      -20.4
+     ],
+     [
+      20,
+      -20.2
+     ]
+    ],
+    "elements": [
+     "second-temple",
+     "summit"
+    ],
+    "text": "Our place again, beside the rock. Now the hardest part. The king had forbidden the Sabbath, the feasts, the scrolls, and the sign that the sons of this people carry. Whoever kept the law should die. The book tells of mothers put to death with their children, and of a thousand people who would not fight on the Sabbath, and died together, men, women and children. Why the king did it is argued: against a faith, or against a revolt over taxes, or drawn into a quarrel inside the city. The winners wrote the books we have. But people did die for a day of rest, and for a scroll. And far away in Syria, other mothers waited for sons in the king’s army, who did not come back either.",
+    "know": "First Maccabees, chapters one and two. Sylvie Honigman argues that taxes came first.",
+    "shows": [
+     {
+      "on": "But people did die",
+      "look": [
+       -2,
+       -11,
+       2.0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lights",
+    "at": [
+     36.4,
+     0
+    ],
+    "look": [
+     26.2,
+     -0.6,
+     0.6499999999999999
+    ],
+    "via": [
+     [
+      20,
+      -20.2
+     ],
+     [
+      30,
+      -20.4
+     ],
+     [
+      41.6,
+      -19.5
+     ],
+     [
+      44.5,
+      -9
+     ],
+     [
+      43,
+      -1
+     ]
+    ],
+    "elements": [
+     "lampstand",
+     "crowns"
+    ],
+    "text": "They rose up early, and lit the lamps. We stay on the steps; only priests go in. Seven lights on one stand, as a coin from this city shows them later. The second book says how they made the first fire: they struck it out of stones. And there is the story that families tell to this day. Among all the spoiled oil they found one small jar, still sealed, enough for one day. It burned for eight. That was written down centuries later. The oldest books only say that for eight days they sang. Josephus calls the feast Lights, because freedom had appeared to them beyond all hope. It is kept to this day. In the darkest weeks of the year, people put small flames in the window.",
+    "know": "Second Maccabees, chapter ten; Josephus, Antiquities, book twelve; Talmud, Shabbat, page twenty-one.",
+    "shows": [
+     {
+      "on": "It is kept to",
+      "look": [
+       26.2,
+       -0.6,
+       1.05
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A girl’s gold",
+    "at": [
+     -43.7,
+     -350.1
+    ],
+    "look": [
+     -45.0,
+     -351.0,
+     -44.85
+    ],
+    "via": [
+     [
+      43,
+      -1
+     ],
+     [
+      44.5,
+      -9
+     ],
+     [
+      52.5,
+      -22
+     ],
+     [
+      52.5,
+      -34
+     ],
+     [
+      54,
+      -46
+     ],
+     [
+      62,
+      -70
+     ],
+     [
+      64,
+      -126
+     ],
+     [
+      48,
+      -180
+     ],
+     [
+      26,
+      -250
+     ],
+     [
+      4,
+      -300
+     ],
+     [
+      -18,
+      -335
+     ],
+     [
+      -31,
+      -350
+     ]
+    ],
+    "elements": [
+     "court-house",
+     "girls-gold"
+    ],
+    "text": "This was a beautiful house, with a court, dressed stone, and floors of white plaster. Then a fire went through it. In and under its floors, diggers found small things of gold. An earring with the head of a horned animal. A bead. And two rings with a dark red stone, so narrow that only a child could wear them. They were not lost, the diggers think. Greek girls gave the jewels of their childhood to a goddess before they married. Perhaps a family of Jerusalem did the same, at home, under its own floor. Was she Greek? Was she a Jew who loved Greek things? In the books, such people are strangers or traitors. Here she is a girl with thin fingers, and somebody loved her.",
+    "know": "Dug in the Givati parking lot; about two hundred. The gold is shown six times larger. The plan and columns are ours.",
+    "shows": [
+     {
+      "on": "Then a fire went",
+      "look": [
+       -51,
+       -346,
+       -43.6
+      ]
+     },
+     {
+      "on": "An earring with the",
+      "look": [
+       -44.9,
+       -351.0,
+       -44.75
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A bowshot away",
+    "at": [
+     -53.4,
+     -313.4
+    ],
+    "look": [
+     -68,
+     -330,
+     -39
+    ],
+    "via": [
+     [
+      -31,
+      -350
+     ],
+     [
+      -18,
+      -335
+     ],
+     [
+      -30,
+      -320
+     ],
+     [
+      -44,
+      -314
+     ]
+    ],
+    "elements": [
+     "acra",
+     "shots",
+     "gymnasium"
+    ],
+    "text": "The king’s fortress, the Acra. Inside are soldiers from far away, with wine from the Greek islands. With them are Jews of this city, who hold with the king, or are only afraid of their own cousins. The book calls them wicked, and says that Judas’s men struck such people down. Their own book we do not have. For more than twenty years they lived up there, within sight of the Temple, and people shot at each other. On this stone lie bullets of lead and points of bronze. In the end hunger came in. Many died; then the gate was opened, and the rest were let go. And that sand? There, a few years before, young men of this city had thrown the discus, in Greek hats. Where the fortress stood is argued. You can take it away and look again.",
+    "know": "First Maccabees one and thirteen; Second Maccabees four. At least nine places have been named for the Acra.",
+    "shows": [
+     {
+      "on": "On this stone lie",
+      "look": [
+       -54.6,
+       -315.4,
+       -46.6
+      ]
+     },
+     {
+      "on": "And that sand",
+      "look": [
+       -76,
+       -310,
+       -46
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Under the vine",
+    "at": [
+     -70.2,
+     -474.6
+    ],
+    "look": [
+     -72,
+     -482.4,
+     -55.6
+    ],
+    "via": [
+     [
+      -44,
+      -314
+     ],
+     [
+      -30,
+      -320
+     ],
+     [
+      -18,
+      -335
+     ],
+     [
+      2,
+      -352
+     ],
+     [
+      4,
+      -372
+     ],
+     [
+      4.4,
+      -404
+     ],
+     [
+      4.6,
+      -416.6
+     ],
+     [
+      -20,
+      -418.6
+     ],
+     [
+      -44,
+      -423.4
+     ],
+     [
+      -52,
+      -429
+     ],
+     [
+      -52.6,
+      -440
+     ],
+     [
+      -60.5,
+      -457
+     ],
+     [
+      -67.5,
+      -467
+     ]
+    ],
+    "elements": [
+     "houses",
+     "under-the-vine",
+     "lights-people"
+    ],
+    "text": "Twenty years later it grew quiet. And the book, so full of battles, suddenly says: The ancient men sat all in the streets, communing together of good things. Every man sat under his vine and his fig tree, and there was none to fray them. Perhaps that is all they had ever wanted. But the freed became kings, with armies of their own. Thirty years later they burned the holy place of their neighbours, the Samaritans. And in sixty-three, two brothers of that house fought over the crown, and both called Rome. Pompey broke into the Temple. Twelve thousand died, says Josephus, and the priests kept to their altars. He walked into the innermost room. It was empty. He touched nothing, and went out again.",
+    "know": "First Maccabees fourteen; Josephus, Antiquities fourteen; Tacitus, Histories five, for the empty room. The Samaritans of today say their holy place was no temple.",
+    "shows": [
+     {
+      "on": "Perhaps that is all",
+      "look": [
+       -72.4,
+       -481.6,
+       -55.4
+      ]
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -6799,6 +7826,118 @@
    "cite": "Josephus, Antiquities of the Jews 11.297 to 11.301, in the words of Whiston",
    "url": "https://lexundria.com/j_aj/11.297-11.303/wst",
    "note": "The high priest John kills his brother Jesus in the Temple; Bagoses goes in, and puts a tax on the daily lambs for seven years. Written about 500 years later. Whether Bagoses is the governor of the letter is argued."
+  },
+  {
+   "id": "maccabees",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The first and second books of the Maccabees, King James translation, Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/124",
+   "note": "1 Maccabees 1 to 4, 13 and 14; 2 Maccabees 4, 6 and 10. Written by friends of the winners. The two books do not agree on how long the Temple lay waste: three years, or two."
+  },
+  {
+   "id": "josephus-12",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Josephus, Antiquities of the Jews, books 12 and 14, in the words of Whiston, Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/2848",
+   "note": "The letter of the older King Antiochus about Jerusalem; the feast called Lights; the capture by Pompey, with twelve thousand dead."
+  },
+  {
+   "id": "seleucid-letter",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Josephus, Antiquities 12.129 to 12.146: Antiochus III conquers Jerusalem, Center for Online Judaic Studies",
+   "url": "https://cojs.org/josephus-_antiquities-_xii-_129-46-_antiochus_iii_conquers_jerusalem/",
+   "note": "The same letter, with a second notice that no stranger may enter the court. How much of it is genuine is argued."
+  },
+  {
+   "id": "shabbat-21b",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Babylonian Talmud, Shabbat 21b, on a study page of Sefaria",
+   "url": "https://voices.sefaria.org/sheets/280579",
+   "note": "The small jar of oil with the seal of the high priest. Written down some centuries after the event."
+  },
+  {
+   "id": "honigman",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Religious persecution or high taxes? The causes of the Maccabean revolt, The Bible and Interpretation",
+   "url": "https://bibleinterp.arizona.edu/node/3480",
+   "note": "Sylvie Honigman argues that taxes and a revolt came first, and that the books tell it as a war on the faith."
+  },
+  {
+   "id": "acra-dig",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Has the Acra from 2,000 years ago been found? Israel Antiquities Authority, 2015",
+   "url": "https://embassies.gov.il/MFA/IsraelExperience/history/Pages/Has-the-Acra-from-2000-years-ago-been-found-3-Nov-2015.aspx",
+   "note": "A thick wall, a tower of about 4 by 20 metres, a slope of earth, stone and plaster, bullets of lead, points of bronze, stamped jars from the Aegean."
+  },
+  {
+   "id": "acra-places",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Acra (fortress), Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Acra_(fortress)",
+   "note": "At least nine places have been proposed."
+  },
+  {
+   "id": "ariel-2019",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "D. T. Ariel on the walls and sieges of Jerusalem about 132 BCE, 2019",
+   "url": "https://ruj.uj.edu.pl/server/api/core/bitstreams/3c181ece-5576-4c9e-8f58-27f9b624b0c7/content",
+   "note": "The wall by the ditch is 3.4 metres thick and stands up to 3.7 metres high. A coin in the slope is younger than 162 BCE, so the slope may be younger than this morning; some arrowheads may come from a later siege."
+  },
+  {
+   "id": "girls-rings",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Rings before marriage in Hellenistic Jerusalem? Biblical Archaeology Society",
+   "url": "https://www.biblicalarchaeology.org/daily/ancient-cultures/rings-before-marriage-in-hellenistic-jerusalem/",
+   "note": "A house of dressed stone round a court, with plaster floors, late 3rd to early 2nd century BCE. In and under the floors two tiny gold rings, a gold earring, a bead, three bronze earrings; perhaps gifts before marriage in the Greek manner."
+  },
+  {
+   "id": "girls-rings-2",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Hellenistic gold rings found in Jerusalem, Greek Reporter, 2026",
+   "url": "https://greekreporter.com/2026/08/21/hellenistic-gold-rings-jerusalem-point-ancient-greek-coming-age-ritual/",
+   "note": "The rings measure about 1.2 and 1.6 cm. The house was damaged by a fire and later buried under building work."
+  },
+  {
+   "id": "geva-2018",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "H. Geva, Hasmonean Jerusalem in the light of archaeology, Journal of Hellenistic Pottery 3, 2018",
+   "url": "https://archaeopresspublishing.com/ojs/index.php/jhp/article/download/801/438/8403",
+   "note": "The town of this time lay on the old ridge. The western hill was settled again only from about the middle of the 2nd century BCE. At its height about 8,000 people."
+  },
+  {
+   "id": "menorah-coin",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "The coin with the Temple menorah, Arkeonews, 2026",
+   "url": "https://arkeonews.net/only-known-2000-year-old-jewish-coin-showing-the-temple-menorah-returns-to-israel-from-the-u-s/",
+   "note": "A bronze coin of Mattathias Antigonus, 40 to 37 BCE: the lampstand on one side, the table for the bread on the other."
+  },
+  {
+   "id": "tacitus",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Tacitus, The Histories, book 5, in the words of Fyfe, Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/16927",
+   "note": "Pompey entered the Temple by right of conquest; the sanctuary was empty."
+  },
+  {
+   "id": "gerizim-end",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Mount Gerizim Temple, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mount_Gerizim_Temple",
+   "note": "Burnt by John Hyrcanus about 111 or 110 BCE. The Samaritans of today do not accept that it was a temple."
   }
  ],
  "crews": [
@@ -7541,6 +8680,126 @@
      -476.9,
      -56.95,
      -0.49,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "lights",
+   "element": "lights-people",
+   "phases": [
+    "lights"
+   ],
+   "at": [
+    52,
+    -40
+   ],
+   "near": 60,
+   "who": [
+    [
+     "gatewoman",
+     51.4,
+     -41.0,
+     -5.15,
+     -0.96,
+     1
+    ],
+    [
+     "slinger",
+     49.6,
+     -40.2,
+     -4.96,
+     -0.92,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "lights",
+   "element": "lights-people",
+   "phases": [
+    "lights"
+   ],
+   "at": [
+    56,
+    -4
+   ],
+   "near": 60,
+   "who": [
+    [
+     "oldpriest",
+     56.2,
+     -5.6,
+     -3.75,
+     -2.45,
+     1
+    ],
+    [
+     "lampgirl",
+     44.6,
+     2.4,
+     -3.1,
+     -2.77,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "lights",
+   "element": "lights-people",
+   "phases": [
+    "lights"
+   ],
+   "at": [
+    -62,
+    -322
+   ],
+   "near": 70,
+   "who": [
+    [
+     "soldier",
+     -61.4,
+     -324.6,
+     -47.35,
+     0.96,
+     1
+    ],
+    [
+     "cityman",
+     -60.0,
+     -326.2,
+     -47.04,
+     1.11,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "lights",
+   "element": "lights-people",
+   "phases": [
+    "lights"
+   ],
+   "at": [
+    -72,
+    -482
+   ],
+   "near": 60,
+   "who": [
+    [
+     "ancient",
+     -72.9,
+     -481.4,
+     -56.96,
+     -0.1,
+     1
+    ],
+    [
+     "ancient2",
+     -71.0,
+     -481.9,
+     -56.94,
+     2.84,
      1
     ]
    ]
