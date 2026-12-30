@@ -958,6 +958,21 @@
   },
   "Q6501000": {
    "title": "Chang'an",
+   "position_from": {
+    "text": "set by hand on the crossroads of the West Market of the Tang city, right to about a hundred metres. Wikidata's point for Chang'an lies about 8 km to the northwest, toward the older city of the Han.",
+    "sources": [
+     {
+      "title": "Wikidata Q6501000",
+      "url": "https://www.wikidata.org/wiki/Q6501000",
+      "opened": "2026-12-30"
+     },
+     {
+      "title": "How the place in 3D is laid out",
+      "url": "/place/changan/3d/",
+      "opened": "2026-12-30"
+     }
+    ]
+   },
    "periods": [
     {
      "kind": "later",
