@@ -4,8 +4,9 @@
 import * as THREE from 'three';
 
 // How a shape walks: hip height, swing, where the fore and hind legs hang, width over which the two legs blend, knee.
-const STEP = { tunic: [.88, .31, 0, 0, .05, .75], robe: [.92, .25, 0, 0, .22, 0], horse: [.80, .30, .34, -.42, .05, .8], bull: [.76, .26, .34, -.42, .05, .7], ram: [.44, .30, .24, -.24, .04, .7], camel: [1.12, .26, .42, -.42, .05, .7], pig: [.42, .30, .28, -.36, .04, .8], dog: [.34, .34, .20, -.28, .03, .8], donkey: [.66, .28, .28, -.36, .05, .75], goat: [.42, .26, .18, -.24, .04, .7], llama: [.72, .28, .30, -.36, .05, .75] };
+const STEP = { tunic: [.88, .31, 0, 0, .05, .75], robe: [.92, .25, 0, 0, .22, 0], horse: [.80, .30, .34, -.42, .05, .8], bull: [.76, .26, .34, -.42, .05, .7], ram: [.44, .30, .24, -.24, .04, .7], camel: [1.12, .26, .42, -.42, .05, .7], pig: [.42, .30, .28, -.36, .04, .8], dog: [.34, .34, .20, -.28, .03, .8], donkey: [.66, .28, .28, -.36, .05, .75], goat: [.42, .26, .18, -.24, .04, .7], llama: [.72, .28, .30, -.36, .05, .75], ox: [.80, .25, .52, -.70, .05, .7], still: [9, 0, 0, 0, 1, 0] };
 const HOW = { guard: 'robe', guard2: 'robe', noble: 'robe', noble2: 'robe', horse: 'horse', bull: 'bull', ram: 'ram', camel: 'camel', pig: 'pig', 'pig-pale': 'pig', dog: 'dog', donkey: 'donkey', goat: 'goat', official: 'robe', lady: 'robe', peroz: 'robe', monk: 'robe', ox: 'bull', llama: 'llama', 'llama-brown': 'llama', 'llama-load': 'llama' };
+const gaitOf = (view, name) => view.light.view?.gaits?.[name] || HOW[name] || 'tunic'; // a place may say so for its own shapes: `view.gaits` in site.json
 
 export const GAIT = `
 in vec4 seat, gait; uniform vec4 uGait; uniform vec2 uGait2; out float vFade; out float vDeep;
@@ -24,7 +25,7 @@ export class Walkers {
     for (const t of group.userData.troupes) { const at = [0]; for (let i = 1; i < t.path.length; i++) at.push(at[i - 1] + Math.hypot(...t.path[i].map((v, k) => v - t.path[i - 1][k]))); t.at = at; t.length = at.at(-1); t.who.forEach(([shape, behind, aside = 0], i) => this.all.push({ t, shape, behind, aside, own: (i * .618) % 1, size: .97 + .06 * ((i * .37) % 1) })); }
     const N = {}; for (const w of this.all) N[w.shape] = (N[w.shape] || 0) + 1;
     for (const name in N) for (const far of [false, true]) {
-      const s = view.shapes[name + (far ? '_far' : '')], person = !s.geometry.attributes.paint, spec = group.userData.spec[person ? 'person' : 'hide'], g = s.geometry.clone(), n = N[name], [H, A, a, b, w, k] = STEP[HOW[name] || 'tunic'], walk = [H, A, a, b, w, k];
+      const s = view.shapes[name + (far ? '_far' : '')], person = !s.geometry.attributes.paint, spec = group.userData.spec[person ? 'person' : 'hide'], g = s.geometry.clone(), n = N[name], [H, A, a, b, w, k] = STEP[gaitOf(view, name)], walk = [H, A, a, b, w, k];
       const seat = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4).setUsage(THREE.DynamicDrawUsage), gait = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4).setUsage(THREE.DynamicDrawUsage); g.setAttribute('seat', seat); g.setAttribute('gait', gait); let body;
       for (const cast of [true, false]) { if (cast && !far) continue; const m = new THREE.InstancedMesh(g, null, n); m.userData = { spec, painted: !person }; m.material = view.skin(m, { paint: 1, seeThrough: 1, walk, cast }); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = cast ? 0 : 1; this.scene.add(m); if (cast) this.lastCast = m; else body = m; if (cast) m.count = 0; (this.casts ||= []); if (cast) this.casts.push({ m, name, seat, gait }); }
       this.sets.push({ name, far, m: body, seat, gait, shape: s.matrix, H, A });
@@ -35,7 +36,7 @@ export class Walkers {
   place(t, s) { let i = 1; while (i < t.at.length - 1 && t.at[i] < s) i++; const a = t.path[i - 1], b = t.path[i], k = Math.max(0, Math.min(1, (s - t.at[i - 1]) / (t.at[i] - t.at[i - 1] || 1))); return a.map((v, j) => v + (b[j] - v) * k); }
   // The few nearest walkers, for the ear: how far, in which direction, and the count of their steps.
   heard(time, x, y, reach = 26) {
-    const list = []; for (const w of this.all) { const { t } = w, s = (((time + 62) * t.speed - w.behind) % t.length + t.length) % t.length, p = this.place(t, s), d = Math.hypot(p[0] - x, p[1] - y); if (d > reach || (STEP[w.shape] && s > (t.stable ?? t.length))) continue; const [H, A] = STEP[HOW[w.shape] || 'tunic'], hoof = H !== STEP.tunic[0] && H !== STEP.robe[0]; list.push({ id: w, kind: w.shape, d, bearing: Math.atan2(p[0] - x, p[1] - y), hoof, beat: s / (2 * H * Math.sin(A)) * (hoof ? 2 : 1) + w.own * 2 }); }
+    const list = []; for (const w of this.all) { const { t } = w, s = (((time + 62) * t.speed - w.behind) % t.length + t.length) % t.length, p = this.place(t, s), d = Math.hypot(p[0] - x, p[1] - y); if (d > reach || (STEP[w.shape] && s > (t.stable ?? t.length))) continue; const [H, A] = STEP[gaitOf(this.view, w.shape)], hoof = H !== STEP.tunic[0] && H !== STEP.robe[0]; list.push({ id: w, kind: w.shape, d, bearing: Math.atan2(p[0] - x, p[1] - y), hoof, beat: s / (2 * H * Math.sin(A)) * (hoof ? 2 : 1) + w.own * 2 }); }
     return list.sort((a, b) => a.d - b.d).slice(0, 7);
   }
   // Where everyone is at this moment. Returns how many can be seen.
