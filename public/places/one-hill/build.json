@@ -1,27 +1,29 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/one-hill/place.json": "87d445b2d5f6b446dd6db1d9b72d748b1ffd99018bf7cac01278d33d8143479d",
+  "public/places/one-hill/place.json": "5d46684adbdaab245d907f4d88ae75230fc58e7483d46c268504208fa3bc9739",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/one-hill/model.mjs": "31ddb05b77731c10c7d2dd18200373a7c1101dd11ec377ecbb9dcbbe1aab75a3",
+  "tools/places/one-hill/model.mjs": "1983d8a0ee4f74b00eb7e554192abb115698332c57f058ac8d194665555d0d40",
   "tools/places/one-hill/terrain.json": "8bd6b638a7cb4cec0769e4dfcb10a26b930338237329f0d8cefcaa98391291ba",
   "public/places/one-hill/reliefs.json": "87d063d796ca95df82f3df074517d81a4b69bb38b767b0ef2b41ad1b8cff528a",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/one-hill/city.mjs": "30784d7b6b750e4e5b625c173b18c449c76223ffa7694f8c5718b13b76adab54",
+  "tools/places/one-hill/city.mjs": "d5361e8d320a012bd2f67d5741b0b033dc4acfcb711e3ba858e8baaadf17fde1",
   "tools/places/one-hill/contours.json": "a26e977bd467689758cd3cbb6a4a6cd5c0aacc2df1434efde5d72fc2c6486500",
   "tools/places/one-hill/growth.mjs": "6b9064e9a140c39699de97089da3c90d0908b8255aaa7bccd749b55db5b0e296",
   "tools/places/one-hill/household.mjs": "442f2857a1768db09c0872230670ed58009d069af00b78f0e7605ffa0e603db9",
-  "tools/places/one-hill/land.mjs": "bda4d7c3a683406e215855bec762c45cfaaeb5cf1dd8f1733125de4a41bb657e",
-  "tools/places/one-hill/letters.mjs": "6f94fb765c42124c202e2beafbb26def745298113a986139e50db34cf8d8e963",
+  "tools/places/one-hill/land.mjs": "7c1320c3e3d587c46a52ca7d6b68edb733fa924293efecfcaa21871bde699fbc",
+  "tools/places/one-hill/letters.mjs": "5f9ffe388ea36f0e521b8cfd40c50aa1a0ce4569e441c27e4dbba8df28a75296",
   "tools/places/one-hill/life.mjs": "819a5a8029fc4f2473fdde83c44db98a64f7913531fdfcddefc5d3913f94ee2c",
   "tools/places/one-hill/ox.json": "ab1bb64a9fc4da8a9c9eceb2cc211c3973a9a30e9723ba5a58b57771e2c236fc",
+  "tools/places/one-hill/return.mjs": "bce12e540525bb4de92e6c84a698c02157f6fc4f245897874ec8b86b151a3fb8",
   "tools/places/one-hill/rocks.mjs": "26881b7adb147a78473886f9bdc97eb0ab74826e493a269dca7a00534ff7fc7f",
-  "tools/places/one-hill/temple.mjs": "97e645b2c89bfd278f52de1c0254cf8a565e0389140a3776ba1d12c08f76c5ba",
+  "tools/places/one-hill/temple.mjs": "a3deb68e8538359b7353ae160d4c5aeed79529fb6548dfa9aa1035abee3a4b7e",
   "tools/places/one-hill/threshing.mjs": "c7956b7e39cecef4a3d42f977ed5e4a7d6fb599c1c2163a2f4ccae66bb611297",
-  "tools/places/one-hill/town.mjs": "82c2fad851e89b73f7a786e7c98aee6916ff00e51021981b6b0a0949c6a5332f",
-  "tools/places/one-hill/townplan.mjs": "0d11f654522bd9da8301845a59f8dc8a33aa3a1f8fbbb3212cc38ea5bcf6f90d",
-  "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8"
+  "tools/places/one-hill/town.mjs": "e73fc6ca4467955e526fa5a6f42342daa4a4f1818c0672b1075423c46ab5b8e5",
+  "tools/places/one-hill/townplan.mjs": "4d74e0e4920e6ffe346f52a0561d04955573082602f72a1b93bc1446f3ae169a",
+  "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8",
+  "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
  "phases": {
   "hill": {
@@ -66,11 +68,11 @@
     "town-wall",
     "woods"
    ],
-   "triangles": 79874706,
-   "bytes": 6766376,
-   "shape": "fcc7c2f0024a8f7d2e251925dcaeadc019e7d20c7c7e69d7912b1e7a1ad9541b",
+   "triangles": 80448520,
+   "bytes": 6778768,
+   "shape": "80d86efa1b695b5e3af72d8cd865382048be8a5a925f7bb6c52d689c5c8093c3",
    "files": {
-    "model-town.glb": "e292825c8635ed071cb82e4ba54478c0b4c946cb997fe7563de1f66fea71a39c",
+    "model-town.glb": "224cdcf8c6168281233622fe07f2809892bbc9beef56f354e873443a0857107d",
     "walk-town.json": "318d5fcccf903b36d4f349829dd67941348fae5ecf69d607cce3078a6d4ec216",
     "nature-town.bin.gz": "7a3dcd4fc9c7fef8cec79a4881fe06f8cef8b0c18aac0c1f3677c0dd90f65bac"
    }
@@ -97,11 +99,11 @@
     "town-wall",
     "woods"
    ],
-   "triangles": 91954024,
-   "bytes": 6733348,
-   "shape": "a4b779d35e7bb3e2bf11fa68b92d7beec27eb88aac9809ca88fc9f3efd01d296",
+   "triangles": 92578640,
+   "bytes": 6744024,
+   "shape": "8bd0d9931e4dd5a0fb351fe354219896fe1c8a45e82852572a029eda25174d26",
    "files": {
-    "model-letters.glb": "89a60521b86371add4642bc4de123e72be65fc21c227b1234642d1d77c71a6df",
+    "model-letters.glb": "9febf3255f6ce22802d025720a04bd4193696c520576a77c5b8c3fd8e9f73e65",
     "walk-letters.json": "28765b0445ec0f9343aaca207e8514d2de06920d459bf7b177e80380858c025e",
     "nature-letters.bin.gz": "08ddf4b8788eeb1d39015595636fb4cf2b20ea46fe2779ad40c1293762f383b6"
    }
@@ -130,11 +132,11 @@
     "town-wall",
     "woods"
    ],
-   "triangles": 78170742,
-   "bytes": 6801676,
-   "shape": "f25d4e2711e10da8eb5b61198fb31dc1403c0bec10410a0855db60618988febf",
+   "triangles": 78902122,
+   "bytes": 6814004,
+   "shape": "1c239dc4dcc6b116213f901441ad344be98a4a20bee5a0fbb022e1512a63aab9",
    "files": {
-    "model-threshing.glb": "2ef02242201c44bb68e48a0fe3110f9ad8e1978e54ae97922c8695a0655a7e0e",
+    "model-threshing.glb": "87a2a6e00dfa7aea348a3264a2710d1a2c14b24ea3d51d7d8a7eee1867348107",
     "walk-threshing.json": "a185b373b82b2acc0d044093d785370f56d434629f1236dec239aa31696caf05",
     "nature-threshing.bin.gz": "592bfd97a153fcf3a6acfa239a477b3f5937f8eae4d62a92ee99c079603a284b"
    }
@@ -166,11 +168,11 @@
     "town-wall",
     "woods"
    ],
-   "triangles": 79259430,
-   "bytes": 7745976,
-   "shape": "b1dd3137973d539e5766d1bb91dd8fc590bbd8169ece7e3609ec565f0cd18390",
+   "triangles": 80004703,
+   "bytes": 7764828,
+   "shape": "13c36cdfc99ea8323e78b312c0a1e6ec72f2220a6c54ca172ff88b45369c2f24",
    "files": {
-    "model-temple.glb": "5eb4c54b1d8306f153ffa3aa3e151a4e097f9e9e307063d048983b8ddc5f8195",
+    "model-temple.glb": "a6058e93069825db10d8e4292c5544a657efb5685b3743e6cadcfc4fe8f98741",
     "walk-temple.json": "bf3a795bf8e709d38f119cf0aefae5bb370005e34f8b75f3012bcbb8839546bd",
     "nature-temple.bin.gz": "699862abd74b0b03b336f99dcd8d20f561760e2608c21af3ff12d6d30f5361d5"
    }
@@ -204,11 +206,11 @@
     "western-city",
     "woods"
    ],
-   "triangles": 84889134,
-   "bytes": 8615552,
-   "shape": "b8c95e20192b60426af8905ea25621299a7605605beb7b65b606f6dd4af52b6b",
+   "triangles": 85689190,
+   "bytes": 8637780,
+   "shape": "49c11989684fadac23b1c96c81b3e8a41eaf613a63872c2376354e28f955f4f1",
    "files": {
-    "model-city.glb": "68b2062b9ae89f823682d1bc1604bfdd7adcca09298d645cf43abfc82e03d98a",
+    "model-city.glb": "aae916c8abceb30d3d6d25a949b9d9ac9401ad7a1aefa4d2be4d3cf3baf03730",
     "walk-city.json": "b163930a2c4fc4edde01183ef520603bdd5a17251a16329978792fc5b2d5fa65",
     "nature-city.bin.gz": "7492812150350bc74dd69cab6238c88efa8d4e1b3478932717f823ca12008932"
    }
@@ -240,13 +242,49 @@
     "western-city",
     "woods"
    ],
-   "triangles": 80063784,
-   "bytes": 7784088,
-   "shape": "7772bf3473b30908fab5a2737f3c9df66a67ed0b45e08fea0168adf19a2aa727",
+   "triangles": 80857468,
+   "bytes": 7794752,
+   "shape": "73a9d515897f02bae9e984c5eec96095ea4f8735aa92efef1fe4ce6d95fd94f6",
    "files": {
-    "model-fallen.glb": "67eae7d5aab5a856c8feac790ee99639038edbbaff226bbcdb0d93ddc84c78a9",
+    "model-fallen.glb": "cda1d383596fb49980541f95a7d4bb77de5789d2f34c60bbe3792219defe175f",
     "walk-fallen.json": "876513ab7407b64e3ed5aea5a4ebf69b70ef7ffea72a05d4f3165e17029ff5e6",
     "nature-fallen.bin.gz": "7d34e2d18b8212fc5c1e9c925fa300c3da8a660ad6658d186e293ba922d2b938"
+   }
+  },
+  "return": {
+   "elements": [
+    "ditch",
+    "fields",
+    "herds",
+    "hill",
+    "household",
+    "houses",
+    "lanes",
+    "mended-wall",
+    "old-slope",
+    "palace",
+    "people",
+    "priests-porch",
+    "rock-pool",
+    "rocks",
+    "ruin-home",
+    "ruined-city",
+    "ruined-house",
+    "scrub",
+    "second-court",
+    "second-temple",
+    "spring",
+    "spring-tower",
+    "summit",
+    "woods"
+   ],
+   "triangles": 79929844,
+   "bytes": 7589340,
+   "shape": "7a4769912213272e056c2a5ae0899bf35fe88764eb603cc21e87b689304b75b0",
+   "files": {
+    "model-return.glb": "1b9ac9f455f30dda7e2b5460397b300699f0972f82143a3c9f1cde258d46e25b",
+    "walk-return.json": "a9caacfde761a3d3f59570f3d80fa0afb616341fe87452b2cffc7b5555b37ecd",
+    "nature-return.bin.gz": "0a2c0f91eb324b73bb2955914a63fdd2a5108c466b3d81386751e59c30fa3645"
    }
   }
  }

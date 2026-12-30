@@ -868,16 +868,141 @@
      }
     }
    }
+  },
+  "return": {
+   "origin": [
+    -40.0,
+    -600.0,
+    -125.0
+   ],
+   "size": [
+    61,
+    81,
+    19
+   ],
+   "hour": {
+    "step": 8,
+    "sun": [
+     0.7,
+     -0.6,
+     0.39
+    ],
+    "sun_colour": [
+     4.05,
+     3.3,
+     2.35
+    ],
+    "zenith": [
+     0.18,
+     0.34,
+     0.66
+    ],
+    "horizon": [
+     0.8,
+     0.82,
+     0.84
+    ],
+    "ground": [
+     0.2,
+     0.2,
+     0.11
+    ],
+    "view": {
+     "surfaces": true,
+     "steady": true,
+     "nature": {
+      "thick": 3,
+      "growth": [
+       0.05,
+       0.12,
+       0.2
+      ],
+      "green": [
+       0.115,
+       0.165,
+       0.045
+      ],
+      "straw": [
+       0.26,
+       0.225,
+       0.1
+      ],
+      "sedge": [
+       0.09,
+       0.115,
+       0.034
+      ],
+      "gust": 0.7,
+      "pebble": [
+       3,
+       3.2,
+       1.4,
+       0.35
+      ],
+      "soil": [
+       1.0,
+       0.98,
+       0.98,
+       0
+      ],
+      "brook": [
+       0,
+       0.05,
+       0.55,
+       2.2
+      ],
+      "peat": [
+       1.0,
+       0.5,
+       0.62
+      ],
+      "peatdeep": [
+       0.03,
+       0.07,
+       0.06
+      ]
+     },
+     "shadow": {
+      "at": [
+       40,
+       -40
+      ],
+      "r": 95,
+      "follow": true
+     },
+     "air": 1,
+     "exposure": 0.72,
+     "adapt": 1.12,
+     "far": 26000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       100000,
+       -0.9,
+       0.9
+      ],
+      "fields": [
+       90000,
+       99000
+      ],
+      "wooded": true,
+      "turf": 0.3,
+      "bare": []
+     }
+    }
+   }
   }
  },
  "made_from": {
   "hill": "1e7d5535a077e67765bacf644b6e37d2822e8db601b55cf37bcc36a6bb124442",
-  "town": "fcc7c2f0024a8f7d2e251925dcaeadc019e7d20c7c7e69d7912b1e7a1ad9541b",
-  "letters": "a4b779d35e7bb3e2bf11fa68b92d7beec27eb88aac9809ca88fc9f3efd01d296",
-  "threshing": "f25d4e2711e10da8eb5b61198fb31dc1403c0bec10410a0855db60618988febf",
-  "temple": "b1dd3137973d539e5766d1bb91dd8fc590bbd8169ece7e3609ec565f0cd18390",
-  "city": "b8c95e20192b60426af8905ea25621299a7605605beb7b65b606f6dd4af52b6b",
-  "fallen": "7772bf3473b30908fab5a2737f3c9df66a67ed0b45e08fea0168adf19a2aa727"
+  "town": "80d86efa1b695b5e3af72d8cd865382048be8a5a925f7bb6c52d689c5c8093c3",
+  "letters": "8bd0d9931e4dd5a0fb351fe354219896fe1c8a45e82852572a029eda25174d26",
+  "threshing": "1c239dc4dcc6b116213f901441ad344be98a4a20bee5a0fbb022e1512a63aab9",
+  "temple": "13c36cdfc99ea8323e78b312c0a1e6ec72f2220a6c54ca172ff88b45369c2f24",
+  "city": "49c11989684fadac23b1c96c81b3e8a41eaf613a63872c2376354e28f955f4f1",
+  "fallen": "73a9d515897f02bae9e984c5eec96095ea4f8735aa92efef1fe4ce6d95fd94f6",
+  "return": "7a4769912213272e056c2a5ae0899bf35fe88764eb603cc21e87b689304b75b0"
  },
  "fine": {
   "town": "fcc7c2f0024a8f7d2e251925dcaeadc019e7d20c7c7e69d7912b1e7a1ad9541b",
@@ -885,6 +1010,7 @@
   "threshing": "f25d4e2711e10da8eb5b61198fb31dc1403c0bec10410a0855db60618988febf",
   "temple": "b1dd3137973d539e5766d1bb91dd8fc590bbd8169ece7e3609ec565f0cd18390",
   "city": "b8c95e20192b60426af8905ea25621299a7605605beb7b65b606f6dd4af52b6b",
-  "fallen": "7772bf3473b30908fab5a2737f3c9df66a67ed0b45e08fea0168adf19a2aa727"
+  "fallen": "7772bf3473b30908fab5a2737f3c9df66a67ed0b45e08fea0168adf19a2aa727",
+  "return": "7a4769912213272e056c2a5ae0899bf35fe88764eb603cc21e87b689304b75b0"
  }
 }

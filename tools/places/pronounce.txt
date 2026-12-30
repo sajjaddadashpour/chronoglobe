@@ -59,6 +59,8 @@ birgitta b ɪ ɹ ɡ ˈ i t ə
 bluestones b l ˈ u s t ˌ O n z
 boaz b ˈ O ˌ æ z
 book's b ˈ ʊ k s
+borrowed b ˈ ɑ ɹ O d
+bowed b ˈ W d
 breaketh b ɹ ˈ A k ə θ
 bull's b ˈ ʊ l z
 butternuts b ˈ ʌ ɾ ə ɹ n ˌ ʌ t s
@@ -124,6 +126,7 @@ eagle's ˈ i ɡ ə l z
 eaton ˈ i t ə n
 eaton's ˈ i t ə n z
 ebed ˈ ɛ b ɛ d
+edelman ˈ A d ə l m ə n
 egyptians ə ʤ ˈ ɪ p ʃ ə n z
 eirik ˈ A ɹ ɪ k
 elissa ɛ l ˈ ɪ s ə
@@ -135,11 +138,13 @@ europeans j ˌ ʊ ɹ ə p ˈ i ə n z
 events ᵻ v ˈ ɛ n t s
 excavated ˈ ɛ k s k ə v ˌ A ɾ ᵻ d
 excavator's ˈ ɛ k s k ə v ˌ A ɾ ə ɹ z
+exiles ˈ ɛ ɡ z ˌ I l z
 existed ɪ ɡ z ˈ ɪ s t ᵻ d
 explains ɪ k s p l ˈ A n z
 families f ˈ æ m ə l i z
 farmer's f ˈ ɑ ɹ m ə ɹ z
 father's f ˈ ɑ ð ə ɹ z
+finkelstein f ˈ ɪ ŋ k ə l s t ˌ I n
 footprints f ˈ ʊ t p ɹ ˌ ɪ n t s
 forests f ˈ ɔ ɹ ə s t s
 fountains f ˈ W n t ə n z
@@ -152,6 +157,7 @@ gemariahs ɡ ˌ ɛ m ə ɹ ˈ I ə z
 generals ʤ ˈ ɛ n ə ɹ ᵊ l z
 geva's ɡ ˈ A v ə z
 gihon ɡ ˈ i h ˌ O n
+givati ɡ i v ˈ ɑ t i
 glaize ɡ l ˈ ɛ z
 goldsmiths ɡ ˈ O l d s m ɪ θ s
 governors ɡ ˈ ʌ v ᵊ n ə ɹ z
@@ -184,6 +190,8 @@ irdabama ˌ ɪ ɹ d ə b ˈ ɑ m ə
 jachin ʤ ˈ A k ɪ n
 jebusite ʤ ˈ ɛ b j ə s ˌ I t
 jebusites ʤ ˈ ɛ b j ə s ˌ I t s
+jehohanan ʤ ə h ˌ O h ˈ A n ə n
+jerusalem's ʤ ə ɹ ˈ u s ə l ə m z
 jewels ʤ ˈ u ᵊ l z
 josephus ʤ O s ˈ i f ə s
 judahtown ʤ ˈ u d ə t ˌ W n
@@ -224,6 +232,7 @@ mazar m ə z ˈ ɑ ɹ
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 melech m ˈ ɛ l ɛ k
 meleke m ə l ˈ ɛ k ə
+men's m ˈ ɛ n z
 mended m ˈ ɛ n d ᵻ d
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
 minutes m ˈ ɪ n ə t s
@@ -290,6 +299,7 @@ promised p ɹ ˈ ɑ m ᵻ s t
 promises p ɹ ˈ ɑ m ə s ᵻ z
 provinces p ɹ ˈ ɑ v ᵊ n s ᵻ z
 psalms s ˈ ɑ m z
+purer p j ˈ ʊ ɹ ə ɹ
 puts p ˈ ʊ t s
 pytharchos p ˈ I θ ɑ ɹ k ˌ O s
 qart k ˈ ɑ ɹ t
@@ -345,6 +355,7 @@ sockets s ˈ ɑ k ᵻ t s
 sogdians s ˈ ɑ ɡ d i ə n z
 solstices s ˈ O l s t ə s ᵻ z
 specialists s p ˈ ɛ ʃ ᵊ l ɪ s t s
+spirits s p ˈ ɪ ɹ ə t s
 stallions s t ˈ æ l j ə n z
 stonecutters s t ˈ O n k ˌ ʌ ɾ ə ɹ z
 storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
@@ -392,6 +403,7 @@ wants w ˈ ɑ n t s
 warren's w ˈ ɔ ɹ ə n z
 warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
 washed w ˈ ɑ ʃ t
+whiston's w ˈ ɪ s t ə n z
 widow's w ˈ ɪ d O z
 workmen's w ˈ ɜ ɹ k m ə n z
 xella ʃ ˈ ɛ l ə

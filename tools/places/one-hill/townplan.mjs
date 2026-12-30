@@ -7,6 +7,8 @@ const FIRSTRING = [[-12, -432], [2, -462], [9.5, -494], [9.5, -522], [5, -541], 
 const CITYRING = [[112, 44], [113, -50], [111, -120], [100, -190], [92, -250], [76, -310], [58, -360], [50, -405], [48, -440], [40, -468], [22, -488], ...FIRSTRING.slice(2, -7), [-120, -806], [-190, -856], [-300, -852], [-480, -770], [-655, -640], [-742, -500], [-734, -330], [-640, -258], [-470, -214], [-384, -188], [-374, -100], [-330, -88], [-150, -70], [-62, -20], [-34, 44]];
 export let RING = FIRSTRING;
 export const inCity = phase => phase === 'city' || phase === 'fallen';
+export const isReturn = phase => phase === 'return'; // 407 BCE: the small town lies on the old ridge again, the great city round it is in ruins
+export { CITYRING };
 export const setRing = phase => { RING = inCity(phase) ? CITYRING : FIRSTRING; CLOSED = [...RING, RING[0]]; };
 export const GATE = { x: 9.5, y: -503, wide: 2.6 }; // in the eastern wall, a few steps north of the way down to the spring
 export const POOL = { x0: 13, x1: 29, y0: -532.2, y1: -522.2, floor: -102.6, water: -101.25 }; // cut into the rock south of the passage
@@ -62,3 +64,5 @@ export const cityCuts = (x, y, z) => {
   for (const [a, b, p, c, e, q] of STEPS) { const ux = c - a, uy = e - b, t = Math.max(0, Math.min(1, ((u - a) * ux + (d - b) * uy) / (ux * ux + uy * uy))), w = Math.hypot(u - a - ux * t, d - b - uy * t); z += (p + (q - p) * t - z) * ease(2.6, 1.2, w); }
   const M = MANSION, e = Math.max(M.x - M.a - x, x - M.x - M.a - 9, Math.abs(y - M.y) - M.b); z += (M.z - z) * ease(4, .5, e);
   const k = inDitch(x, y); if (k > 0) z += (Math.min(z, DITCH.floor(x)) - z) * ease(0, 1.3, k); return z; };
+// 407 BCE: the ditch and the floor of the ruined great house; the terraces of Ahiel's time lie under fallen stones again.
+export const returnCuts = (x, y, z) => { const M = MANSION, e = Math.max(M.x - M.a - x, x - M.x - M.a - 9, Math.abs(y - M.y) - M.b); z += (M.z - z) * ease(4, .5, e); const k = inDitch(x, y); if (k > 0) z += (Math.min(z, DITCH.floor(x)) - z) * ease(0, 1.3, k); return z; };

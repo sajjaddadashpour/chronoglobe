@@ -1,4 +1,5 @@
 {
+ "solid": true,
  "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
  "light": {
   "why": "Our choice: about half past eight on a clear morning in early March. The sun stands in the south-east, over the Mount of Olives, and shines on the slope that the visitor sees first.",
@@ -26,6 +27,8 @@
   "_doc5": "About 600 BCE: about half past eight on a clear morning in April. The hills are still green.",
   "city": {"light": {"sun": [0.72, -0.5, 0.48], "sun_colour": [4.0, 3.4, 2.55]}, "view": {"nature": {"thick": 3, "growth": [0.08, 0.17, 0.27], "green": [0.104, 0.155, 0.04], "straw": [0.23, 0.2, 0.075], "sedge": [0.09, 0.115, 0.034], "gust": 0.7, "pebble": [3, 3.2, 1.4, 0.35], "soil": [1.12, 1.12, 1.12, 0], "brook": [0, 0.05, 0.55, 2.2], "peat": [1.0, 0.5, 0.62], "peatdeep": [0.03, 0.07, 0.06]}, "shadow": {"at": [40, -40], "r": 95, "follow": true}}},
   "_doc6": "The autumn after the fire: about half past eight on a morning in November, after the first rain. A low sun through thin cloud, grey light, short new grass.",
-  "fallen": {"light": {"sun": [0.7, -0.62, 0.36], "sun_colour": [2.55, 2.2, 1.8], "zenith": [0.34, 0.4, 0.5], "horizon": [0.72, 0.73, 0.74]}, "view": {"nature": {"thick": 3, "growth": [0.03, 0.07, 0.12], "green": [0.150, 0.146, 0.062], "straw": [0.27, 0.225, 0.125], "sedge": [0.09, 0.115, 0.034], "gust": 0.7, "pebble": [3, 3.2, 1.4, 0.35], "soil": [0.92, 0.9, 0.9, 0], "brook": [0, 0.05, 0.55, 2.2], "peat": [1.0, 0.5, 0.62], "peatdeep": [0.03, 0.07, 0.06]}, "shadow": {"at": [40, -430], "r": 95, "follow": true}}}
+  "fallen": {"light": {"sun": [0.7, -0.62, 0.36], "sun_colour": [2.55, 2.2, 1.8], "zenith": [0.34, 0.4, 0.5], "horizon": [0.72, 0.73, 0.74]}, "view": {"nature": {"thick": 3, "growth": [0.03, 0.07, 0.12], "green": [0.150, 0.146, 0.062], "straw": [0.27, 0.225, 0.125], "sedge": [0.09, 0.115, 0.034], "gust": 0.7, "pebble": [3, 3.2, 1.4, 0.35], "soil": [0.92, 0.9, 0.9, 0], "brook": [0, 0.05, 0.55, 2.2], "peat": [1.0, 0.5, 0.62], "peatdeep": [0.03, 0.07, 0.06]}, "shadow": {"at": [40, -430], "r": 95, "follow": true}}},
+  "_doc7": "407 BCE: about nine o'clock on a clear morning in late November, after the first rains. The sun is low, the air washed; new grass between the dry stalks.",
+  "return": {"light": {"sun": [0.70, -0.60, 0.39], "sun_colour": [4.05, 3.3, 2.35], "zenith": [0.18, 0.34, 0.66], "horizon": [0.80, 0.82, 0.84]}, "view": {"nature": {"thick": 3, "growth": [0.05, 0.12, 0.20], "green": [0.115, 0.165, 0.045], "straw": [0.26, 0.225, 0.10], "sedge": [0.09, 0.115, 0.034], "gust": 0.7, "pebble": [3, 3.2, 1.4, 0.35], "soil": [1.0, 0.98, 0.98, 0], "brook": [0, 0.05, 0.55, 2.2], "peat": [1.0, 0.5, 0.62], "peatdeep": [0.03, 0.07, 0.06]}, "shadow": {"at": [40, -40], "r": 95, "follow": true}}}
  }
 }

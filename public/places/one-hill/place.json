@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -264,7 +264,7 @@
    "id": "fallen",
    "name": "After the fire",
    "from": -587,
-   "to": null,
+   "to": -521,
    "year": -586,
    "date": "586 BCE, or 587, a morning in the autumn after",
    "text": "The same streets a few months after the army of Babylon took the city: burnt houses, a broken Temple, and the people who were left.",
@@ -298,6 +298,45 @@
     "siege-dates",
     "collapse",
     "exile-land"
+   ]
+  },
+  {
+   "id": "return",
+   "name": "The return",
+   "from": -520,
+   "to": null,
+   "year": -407,
+   "date": "407 BCE, a morning in late November",
+   "text": "A small town in the ruins of the great one, a plain second Temple, a letter from Egypt, and two quiet centuries.",
+   "start": {
+    "at": [
+     100,
+     -61
+    ],
+    "look": [
+     28,
+     -14,
+     2
+    ],
+    "above": {
+     "from": [
+      262,
+      -420,
+      70
+     ],
+     "look": [
+      0,
+      -240,
+      -30
+     ],
+     "r": 520,
+     "secs": 16
+    }
+   },
+   "sources": [
+    "letter-407",
+    "population",
+    "kjv"
    ]
   }
  ],
@@ -354,7 +393,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "dates": "reconstructed"
   },
@@ -390,7 +430,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "dates": "reconstructed"
   },
@@ -421,7 +462,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -458,7 +500,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "dates": "reconstructed"
   },
@@ -493,7 +536,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "readings": [
     {
@@ -538,7 +582,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -565,7 +610,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -596,7 +642,8 @@
     "threshing": "standing",
     "temple": "absent",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -627,7 +674,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -653,7 +701,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -685,7 +734,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "standing"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -713,7 +763,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -751,7 +802,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "ruin"
+    "fallen": "ruin",
+    "return": "absent"
    },
    "readings": [
     {
@@ -806,7 +858,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "readings": [
     {
@@ -857,7 +910,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "dates": "reconstructed"
   },
@@ -884,7 +938,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -916,7 +971,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "ruin"
+    "fallen": "ruin",
+    "return": "standing"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -943,7 +999,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -974,7 +1031,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -1011,7 +1069,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1037,7 +1096,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1073,7 +1133,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1106,7 +1167,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    },
    "readings": [
     {
@@ -1176,7 +1238,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1213,7 +1276,8 @@
     "threshing": "standing",
     "temple": "standing",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    },
    "dates": "reconstructed"
   },
@@ -1241,7 +1305,8 @@
     "threshing": "standing",
     "temple": "absent",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1277,7 +1342,8 @@
     "threshing": "standing",
     "temple": "absent",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1364,7 +1430,8 @@
     "threshing": "absent",
     "temple": "standing",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1399,7 +1466,8 @@
     "threshing": "absent",
     "temple": "standing",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1433,7 +1501,8 @@
     "threshing": "absent",
     "temple": "standing",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1462,7 +1531,8 @@
     "threshing": "absent",
     "temple": "standing",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1490,7 +1560,8 @@
     "threshing": "absent",
     "temple": "standing",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1521,7 +1592,8 @@
     "threshing": "absent",
     "temple": "standing",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1553,7 +1625,8 @@
     "threshing": "absent",
     "temple": "standing",
     "city": "absent",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1586,7 +1659,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "ruin"
+    "fallen": "ruin",
+    "return": "absent"
    }
   },
   {
@@ -1614,7 +1688,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1643,7 +1718,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "ruin"
+    "fallen": "ruin",
+    "return": "absent"
    }
   },
   {
@@ -1670,7 +1746,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "ruin"
+    "fallen": "ruin",
+    "return": "ruin"
    }
   },
   {
@@ -1701,7 +1778,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "standing"
    }
   },
   {
@@ -1743,7 +1821,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "ruin"
+    "fallen": "ruin",
+    "return": "absent"
    }
   },
   {
@@ -1780,7 +1859,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "ruin"
+    "fallen": "ruin",
+    "return": "absent"
    }
   },
   {
@@ -1821,7 +1901,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "ruin"
+    "fallen": "ruin",
+    "return": "absent"
    }
   },
   {
@@ -1854,7 +1935,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "ruin"
+    "fallen": "ruin",
+    "return": "absent"
    }
   },
   {
@@ -1881,7 +1963,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "absent"
    }
   },
   {
@@ -1916,7 +1999,8 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "standing",
-    "fallen": "absent"
+    "fallen": "absent",
+    "return": "absent"
    }
   },
   {
@@ -1948,7 +2032,293 @@
     "threshing": "absent",
     "temple": "absent",
     "city": "absent",
-    "fallen": "standing"
+    "fallen": "standing",
+    "return": "absent"
+   }
+  },
+  {
+   "id": "second-temple",
+   "building": "land",
+   "name": "The second Temple",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "A plain house on the place of the first, with a row of timber on every three rows of stone, and a woven curtain in its door.",
+   "assumed": [
+    "Its look. We kept the plan and the height of the first house and left out the bronze, the gold and the carving.",
+    "The two plain piers in the porch.",
+    "The colours of the curtain; they are told of a later time."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "Ezra 6:3 and 4: sixty cubits high and sixty broad, three rows of great stones and a row of new timber."
+    },
+    {
+     "id": "second-temple",
+     "says": "The usual dates."
+    },
+    {
+     "id": "redating",
+     "says": "A later date, about 450 BCE."
+    }
+   ],
+   "why": "That a temple stood here in 407 BCE the letter from Egypt makes hard to doubt: it is written to the priests in Jerusalem. How it looked nobody has described, and nothing of it was found.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "standing"
+   }
+  },
+  {
+   "id": "second-court",
+   "building": "land",
+   "name": "The court and the altar",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "The altar in plain stone, wood for its fire, and the ring of stones on which the bronze Sea once stood.",
+   "assumed": [
+    "Its size and course.",
+    "That the ring of stones was left.",
+    "The fallen stones of the first house in the grass."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "Ezra 3: the altar is set upon its bases. Nehemiah 10:34: families bring the wood in turn."
+    }
+   ],
+   "why": "Known only from the book.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "standing"
+   }
+  },
+  {
+   "id": "priests-porch",
+   "building": "land",
+   "name": "A porch of the priests",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "An open room with a bench and a chest for rolls, beside the ruins of the king’s house.",
+   "assumed": [
+    "All of it. We needed a place where the letter could be read."
+   ],
+   "sources": [
+    {
+     "id": "letter-407",
+     "says": "The letter names the priests who are in Jerusalem."
+    }
+   ],
+   "why": "Ours, for the sake of the letter.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "standing"
+   }
+  },
+  {
+   "id": "ruin-home",
+   "building": "land",
+   "name": "A home in the ruins",
+   "evidence": "reconstructed",
+   "dates": "excavated",
+   "label": "debated",
+   "what": "A small house between the walls of the burnt great house, an oven, fish on a line, a jug with the face of Bes, a seal made at home.",
+   "assumed": [
+    "The plan of the small house.",
+    "The oven, the loom and the line for the fish.",
+    "The whole jug: only one piece of it was found.",
+    "That these things belonged to one family."
+   ],
+   "sources": [
+    {
+     "id": "bes",
+     "says": "The jug, and people in and beside the ruins."
+    },
+    {
+     "id": "seal-givati",
+     "says": "The seal, the fish bones, the small homes."
+    }
+   ],
+   "why": "That people lived here among the ruins is found. How their rooms looked is ours.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "standing"
+   }
+  },
+  {
+   "id": "ruined-house",
+   "building": "land",
+   "name": "The walls of the great house",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "What was left of the great house by the ditch, about 180 years after its fire.",
+   "assumed": [
+    "How high each wall stood."
+   ],
+   "sources": [
+    {
+     "id": "bes",
+     "says": "The house was not rebuilt."
+    }
+   ],
+   "why": "Dug in the Givati parking lot.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "ruin"
+   }
+  },
+  {
+   "id": "ruined-city",
+   "building": "land",
+   "name": "The ruins of the great city",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The western hill and the ridge, empty since the fire, and stumps of the long wall.",
+   "assumed": [
+    "Every single ruin.",
+    "How much was still to be seen. Some of it may have been carried off or covered by then."
+   ],
+   "sources": [
+    {
+     "id": "population",
+     "says": "The western hill stayed empty until the 2nd century BCE."
+    },
+    {
+     "id": "kjv",
+     "says": "Nehemiah 2: he rides round the broken wall by night."
+    }
+   ],
+   "why": "That the western hill lay empty is certain. What a visitor still saw of it is ours.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "ruin"
+   }
+  },
+  {
+   "id": "mended-wall",
+   "building": "land",
+   "name": "The mended wall and its tower",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A wall of picked-up stones round the small town, and a tower at its north-eastern corner.",
+   "assumed": [
+    "The course of the wall. We let it follow the old wall on the ridge.",
+    "Its height.",
+    "The heap of stones and the ladder."
+   ],
+   "sources": [
+    {
+     "id": "nehemiah-wall",
+     "says": "The tower, the layer below it, the dogs."
+    },
+    {
+     "id": "population",
+     "says": "Hillel Geva doubts the new line of the wall."
+    },
+    {
+     "id": "kjv",
+     "says": "Nehemiah 3 and 4."
+    }
+   ],
+   "why": "That a wall was mended is told in the book of Nehemiah. Which stones belong to it is argued.",
+   "readings": [
+    {
+     "id": "ridge",
+     "name": "A wall on the ridge, about 445 BCE",
+     "says": "Eilat Mazar, who dug the tower, held that Nehemiah’s people built it.",
+     "sources": [
+      "nehemiah-wall"
+     ]
+    },
+    {
+     "id": "open",
+     "name": "No such wall here",
+     "says": "Israel Finkelstein holds that the tower may be centuries younger, and that the wall of the book may never have been a large one. On this reading the town lies open.",
+     "sources": [
+      "nehemiah-wall",
+      "population"
+     ]
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "standing"
+   }
+  },
+  {
+   "id": "return-people",
+   "building": "land",
+   "name": "People of the small town",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A man with a letter from Egypt, a priest, a woman and a child at the gate, a woman with fish, a father, his daughter, and a lender.",
+   "assumed": [
+    "Every face, body and pose. None of them is a portrait.",
+    "That the letter was read here, and on such a morning."
+   ],
+   "sources": [
+    {
+     "id": "letter-407",
+     "says": "The letter and its bearer’s island."
+    },
+    {
+     "id": "kjv",
+     "says": "Ezra 10 and Nehemiah 5."
+    }
+   ],
+   "why": "The high priest is named and not shown.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "standing"
    }
   }
  ],
@@ -2103,6 +2473,21 @@
     "collapse",
     "sifting"
    ]
+  },
+  {
+   "name": "The high priest Jehohanan",
+   "why": "The letter names him and Josephus tells a dark story of a high priest called John. We tell both and show no one as him.",
+   "sources": [
+    "letter-407",
+    "brothers"
+   ]
+  },
+  {
+   "name": "The temple on Mount Gerizim",
+   "why": "The people of Samaria had a holy place of their own, 48 kilometres to the north. Their descendants, the Samaritans, pray there to this day. It lies outside this walk.",
+   "sources": [
+    "gerizim"
+   ]
   }
  ],
  "marks": [],
@@ -2142,7 +2527,14 @@
   "western-city",
   "cistern",
   "city-people",
-  "those-who-stayed"
+  "those-who-stayed",
+  "second-temple",
+  "second-court",
+  "priests-porch",
+  "ruin-home",
+  "ruined-city",
+  "mended-wall",
+  "return-people"
  ],
  "finds": [],
  "music": [],
@@ -2358,7 +2750,8 @@
    ]
   ],
   "city": [],
-  "fallen": []
+  "fallen": [],
+  "return": []
  },
  "path": {
   "hill": [
@@ -5165,6 +5558,440 @@
      }
     ]
    }
+  ],
+  "return": [
+   {
+    "title": "The second house",
+    "at": [
+     86,
+     -60
+    ],
+    "look": [
+     28,
+     -14,
+     2
+    ],
+    "via": [],
+    "elements": [
+     "second-temple",
+     "second-court",
+     "ruined-city",
+     "houses"
+    ],
+    "text": "This is Jerusalem, four hundred and seven years before the Common Era. Persia rules from Egypt to India. King Cyrus had let the exiles go home, says the Bible. Some came; many stayed in Babylon. They found a hill of broken stones, and people who had never left. How shall this city live, a man had asked before the ruins. Like this. Slowly, and small. On the old place they built again. Here it stands, the second Temple, about a hundred years old. No pillars of bronze. Three rows of great stones and a row of new timber. Around it lies a great city in ruins, and in the middle, a very small one, alive.",
+    "know": "Finished in five hundred and sixteen or fifteen; Diana Edelman says about four fifty.",
+    "shows": [
+     {
+      "on": "On the old place",
+      "look": [
+       24,
+       -6,
+       3
+      ]
+     },
+     {
+      "on": "Around it lies a",
+      "look": [
+       -300,
+       -330,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Who may come in?",
+    "at": [
+     55.2,
+     -46.4
+    ],
+    "look": [
+     52.2,
+     -40.6,
+     -3.4
+    ],
+    "via": [
+     [
+      66,
+      -54
+     ],
+     [
+      58,
+      -50
+     ]
+    ],
+    "elements": [
+     "return-people",
+     "second-court"
+    ],
+    "text": "At this gate people argue about who belongs. The book of Ezra tells of men who had married women of other peoples. They had to send them away, some with their children. The men’s names are written down, more than a hundred. The names of the wives are not, nor what they said. But the same Bible has kept another voice. The strangers that join themselves to the Lord, it says, even them will I bring to my holy mountain; for mine house shall be called an house of prayer for all people. And the book of Ruth gives King David a great-grandmother from Moab. Somebody kept all three books, side by side. The argument was not thrown away.",
+    "know": "Ezra ten; Isaiah fifty-six, shortened; Ruth four. How old each voice is, is argued.",
+    "shows": [
+     {
+      "on": "But the same Bible",
+      "look": [
+       34,
+       -6,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Weeping and joy",
+    "at": [
+     51.4,
+     -9.6
+    ],
+    "look": [
+     34,
+     0,
+     3.6
+    ],
+    "via": [
+     [
+      52.5,
+      -44
+     ],
+     [
+      52.5,
+      -34
+     ],
+     [
+      53.6,
+      -24
+     ],
+     [
+      53.4,
+      -15
+     ]
+    ],
+    "elements": [
+     "second-temple",
+     "second-court"
+    ],
+    "text": "When the first stones of this house were laid, says the Bible, the young shouted for joy. But the old, who had seen the first house, wept with a loud voice. And nobody could tell the noise of the joy from the noise of the weeping. Perhaps there is no better sentence about this hill. Is it not in your eyes as nothing, a prophet asked them. Look: that ring of stones is where the great bowl of bronze once stood. The altar is plain stone. Every morning there is a lamb, bread, smoke, and a song. And in the door, where another king might have hung gold, hangs a cloth that somebody wove.",
+    "know": "Ezra, chapter three; Haggai, chapter two. The colours of the curtain are ours, after later books.",
+    "shows": [
+     {
+      "on": "Look: that ring of",
+      "look": [
+       46,
+       -14.5,
+       -2.2
+      ]
+     },
+     {
+      "on": "The altar is plain",
+      "look": [
+       63.4,
+       0,
+       0
+      ]
+     },
+     {
+      "on": "And in the door",
+      "look": [
+       29.2,
+       0,
+       2.2
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The empty room",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     -2,
+     -11,
+     2.0
+    ],
+    "via": [
+     [
+      52.5,
+      -22
+     ],
+     [
+      41.6,
+      -19.5
+     ],
+     [
+      30,
+      -20.4
+     ],
+     [
+      20,
+      -20.2
+     ]
+    ],
+    "elements": [
+     "second-temple",
+     "summit"
+    ],
+    "text": "Our place again, beside the rock. Behind this wall lies the innermost room. In the first house, says the Bible, the ark stood there. It was gone, and nothing was put in its place. People bowed before an empty room. That is a brave thought. But it does not make anyone gentle by itself. In about these years, writes Josephus, the high priest John killed his own brother here, inside the Temple, in a quarrel over the office. When they wanted to keep the Persian governor out, he said: Am not I purer than he that was slain in the temple? No enemy had done it. It was one family, in its own holiest house.",
+    "know": "Josephus wrote about five hundred years later. The words are Whiston’s.",
+    "shows": [
+     {
+      "on": "But it does not",
+      "look": [
+       27,
+       -11,
+       2.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A letter from Egypt",
+    "at": [
+     67.6,
+     -92.4
+    ],
+    "look": [
+     73.4,
+     -93.2,
+     -5.9
+    ],
+    "via": [
+     [
+      20,
+      -20.2
+     ],
+     [
+      30,
+      -20.4
+     ],
+     [
+      41.6,
+      -19.5
+     ],
+     [
+      52.5,
+      -26
+     ],
+     [
+      52.5,
+      -34
+     ],
+     [
+      54,
+      -46
+     ],
+     [
+      62,
+      -70
+     ],
+     [
+      65,
+      -84
+     ]
+    ],
+    "elements": [
+     "priests-porch",
+     "return-people"
+    ],
+    "text": "Listen. This letter comes from an island in the Nile, where Jews have served as soldiers for generations. They had a temple of their own there, for the same God. Three years ago, the priests of a ram god and a Persian commander had it torn down. Since then we wear sackcloth, and fast; our wives are made as widows; we do not drink wine. We wrote to you before. Nobody answered. The letter is real. It lies in Berlin, and it has a date: the twenty-fifth of November, four hundred and seven. And this time, two rivals answered together, Judah and Samaria: Let the house be built again, where it was.",
+    "know": "Written to the governor of Judah; the first one also to the high priest Jehohanan. Words shortened. The porch is ours.",
+    "shows": [
+     {
+      "on": "The letter is real",
+      "look": [
+       73.0,
+       -91.9,
+       -5.9
+      ]
+     }
+    ]
+   },
+   {
+    "title": "At home in the ruins",
+    "at": [
+     -41.6,
+     -349.9
+    ],
+    "look": [
+     -50,
+     -349.5,
+     -44.2
+    ],
+    "via": [
+     [
+      64,
+      -126
+     ],
+     [
+      48,
+      -180
+     ],
+     [
+      26,
+      -250
+     ],
+     [
+      4,
+      -300
+     ],
+     [
+      -18,
+      -335
+     ]
+    ],
+    "elements": [
+     "ruin-home",
+     "ruined-house",
+     "return-people"
+    ],
+    "text": "You know these walls. Here stood the couch with the ivory roses. A hundred and eighty years later, people live between them. Nobody rebuilt the great house. They used what still stood, and laid a roof over a corner. We know them by what they dropped. Bones of fish, carried up from far away. A seal, scratched into a bit of broken pot, with signs that only look like letters. And a jug with a face. It is Bes, from Egypt, who frightens bad spirits away from mothers and children. The clay is from these hills. The Temple stands up there, and down here, to be safe, someone kept the jug.",
+    "know": "Dug in the Givati parking lot. One piece of the jug was found, seven centimetres wide. Why it was kept is our guess.",
+    "shows": [
+     {
+      "on": "Bones of fish",
+      "look": [
+       -48.4,
+       -353.7,
+       -44.0
+      ]
+     },
+     {
+      "on": "A seal, scratched into",
+      "look": [
+       -45.0,
+       -351.1,
+       -44.75
+      ]
+     },
+     {
+      "on": "And a jug with",
+      "look": [
+       -45.2,
+       -350.8,
+       -44.55
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A wall and two old dogs",
+    "at": [
+     4.6,
+     -416.6
+    ],
+    "look": [
+     -1.6,
+     -430,
+     -47.6
+    ],
+    "via": [
+     [
+      -18,
+      -335
+     ],
+     [
+      2,
+      -352
+     ],
+     [
+      4,
+      -372
+     ],
+     [
+      4.4,
+      -404
+     ]
+    ],
+    "elements": [
+     "mended-wall",
+     "ruined-city",
+     "ditch"
+    ],
+    "text": "Nehemiah poured the wine for the king of Persia. When he heard that Jerusalem’s wall lay broken, he asked for leave, and for timber. He rode round the ruins by night. In one place, his book says, there was no room for the beast under him to pass. Then they all built, each his own piece: goldsmiths, merchants, a man with his daughters. A neighbour laughed. If a fox go up, he said, he shall even break down their stone wall. Is this that wall? One digger thought so; others doubt it. You can take it away and look again. But below the tower lay two dogs. They had died of old age, and somebody had buried them.",
+    "know": "Nehemiah two to four; about four forty-five. Eilat Mazar dug the tower; Israel Finkelstein doubts its age.",
+    "shows": [
+     {
+      "on": "In one place, his",
+      "look": [
+       30,
+       -440,
+       -62
+      ]
+     },
+     {
+      "on": "Is this that wall",
+      "look": [
+       -1.6,
+       -430,
+       -47.6
+      ]
+     },
+     {
+      "on": "But below the tower",
+      "look": [
+       1.6,
+       -421,
+       -49.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The quiet years",
+    "at": [
+     -70.2,
+     -474.6
+    ],
+    "look": [
+     -77.2,
+     -479.6,
+     -55.9
+    ],
+    "via": [
+     [
+      -20,
+      -418.6
+     ],
+     [
+      -44,
+      -423.4
+     ],
+     [
+      -52,
+      -429
+     ],
+     [
+      -52.6,
+      -440
+     ],
+     [
+      -60.5,
+      -457
+     ],
+     [
+      -67.5,
+      -467
+     ]
+    ],
+    "elements": [
+     "houses",
+     "return-people",
+     "household"
+    ],
+    "text": "Once, in a year of hunger, the poor came to Nehemiah. We have borrowed money for the king’s tax, they said, and we bring our sons and our daughters into bondage; yet our flesh is as the flesh of our brethren. He called the lenders together. Restore, I pray you, their lands. And they gave them back, says the book. No monument marks that day. For about two hundred years, no source tells us surely of an army before this town. Children were born here who never saw a siege, and grew old, and died in bed. Peace leaves little behind: a jug, a fish bone, the grave of a dog. That is why we have to look for it more closely.",
+    "know": "Nehemiah, chapter five, shortened. From five thirty-nine to three thirty-two, by most counts.",
+    "shows": [
+     {
+      "on": "Children were born here",
+      "look": [
+       -77.0,
+       -481.0,
+       -55.9
+      ]
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -5618,7 +6445,7 @@
    "opened": "yes",
    "cite": "The King James Version of the Bible, 1611, Project Gutenberg",
    "url": "https://www.gutenberg.org/ebooks/10",
-   "note": "Joshua 15:63; 2 Samuel 5, 12 and 24; 1 Kings 4 to 9, 12 and 14; 2 Kings 16, 24 and 25; 1 Chronicles 21; 2 Chronicles 3 and 4; Numbers 6; Jeremiah 7, 29, 32, 36, 38, 40 and 52; Lamentations. The words we quote are from here."
+   "note": "Joshua 15:63; 2 Samuel 5, 12 and 24; 1 Kings 4 to 9, 12 and 14; 2 Kings 16, 24 and 25; 1 Chronicles 21; 2 Chronicles 3 and 4; Numbers 6; Jeremiah 7, 29, 32, 36, 38, 40 and 52; Lamentations; Ezra 3, 6 and 10; Nehemiah 2 to 5; Haggai 2; Isaiah 56; Ruth 4. The words we quote are from here."
   },
   {
    "id": "rodwell",
@@ -5883,6 +6710,94 @@
    "cite": "Commentaries on Qur’an 2:259, Quran.com",
    "url": "https://quran.com/2/259/tafsirs",
    "note": "Ibn Kathir gathers what early scholars said: many name the man Uzayr; Mujahid says that the town was Jerusalem after Nebuchadnezzar."
+  },
+  {
+   "id": "letter-407",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Petition of the Jews of Elephantine to the governor of Judah, papyrus P. 13495, Egyptian Museum and Papyrus Collection, Berlin",
+   "url": "https://elephantine.smb.museum/objects/object.php?o=100282",
+   "note": "Written on 20 Marheshvan in the 17th year of Darius II, 25 November 407 BCE. The temple of the God of Heaven on the island was torn down three years before; mourning; an earlier letter to the high priest Jehohanan had no answer."
+  },
+  {
+   "id": "answer-407",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The petition and the answer, in Ancient Near Eastern Texts, pages 491 and 492 (University of Michigan)",
+   "url": "https://courses.lsa.umich.edu/israel-palestine/wp-content/uploads/sites/142/2013/12/040.-ANET-491-492.pdf",
+   "note": "A note of what the governors of Judah and of Samaria said together: the house may be built again on its place, with grain offerings and incense as before. Burnt offerings are not named."
+  },
+  {
+   "id": "population",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "H. Geva, Jerusalem’s population in antiquity: a minimalist view, Tel Aviv 41, 2014",
+   "url": "https://www.academia.edu/13037871/",
+   "note": "In the Persian age only the old ridge was lived on, by not more than 1,000 people. Israel Finkelstein counts 400 to 500; Magen Broshi 4,500."
+  },
+  {
+   "id": "bes",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "A locally made Bes vessel from Jerusalem (Givati parking lot)",
+   "url": "https://www.academia.edu/122208416/AN_EGYPTIAN_DEITY_IN_PERSIAN_PERIOD_JUDEA_ON_A_LOCALLY_MADE_BES_VESSEL_FROM_JERUSALEM",
+   "note": "A piece of about 7 by 6 cm, from a layer of the 5th or early 4th century BCE. The clay comes from the hills of Jerusalem. The burnt great house was never rebuilt; people settled in and beside its ruins."
+  },
+  {
+   "id": "seal-givati",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Two seals from the time after the exile, The Times of Israel, 2020",
+   "url": "https://www.timesofisrael.com/2500-year-old-seals-may-show-jews-rebuilding-jerusalem-after-1st-temple-exile/amp/",
+   "note": "A home-made seal on a potsherd, with signs that are probably not writing; the print of a finer seal; small homes in the rubble of the great house; fish bones."
+  },
+  {
+   "id": "nehemiah-wall",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Is this Nehemiah’s wall? Armstrong Institute",
+   "url": "https://armstronginstitute.org/902-is-this-nehemiahs-wall",
+   "note": "A tower on the ridge, above a layer of Persian pottery and two buried dogs that had died of old age. Eilat Mazar dates it to about 445 BCE; Israel Finkelstein holds that it may be much later. The institute belongs to a church; we use it for what was dug."
+  },
+  {
+   "id": "redating",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "D. Edelman, Redating the building of the second Temple, The Bible and Interpretation",
+   "url": "https://bibleinterp.arizona.edu/node/3509",
+   "note": "She argues that the Temple was built only under Artaxerxes I, about the time of the wall. The Bible’s own dates give 516 or 515 BCE."
+  },
+  {
+   "id": "second-temple",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Second Temple, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Second_Temple",
+   "note": "The usual dates, the measure of sixty cubits, and what later writers say was missing: the ark first of all."
+  },
+  {
+   "id": "gerizim",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Samaritans and Judaism: the sanctuary on Mount Gerizim, Religions 11, 2020",
+   "url": "https://www.mdpi.com/2077-1444/11/2/73/htm",
+   "note": "A sacred court of about 96 by 98 metres near Shechem, from the 5th century BCE. No certain temple has been found in it. The people of Samaria and of Judah had not yet parted."
+  },
+  {
+   "id": "isaiah-56",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "R. de Hoop, The interpretation of Isaiah 56:1–9, 2008",
+   "url": "https://repository.up.ac.za/bitstream/2263/9897/1/DeHoop_Interpretation%282008%29.pdf",
+   "note": "Whether this chapter answers the books of Ezra and Nehemiah is argued."
+  },
+  {
+   "id": "brothers",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Josephus, Antiquities of the Jews 11.297 to 11.301, in the words of Whiston",
+   "url": "https://lexundria.com/j_aj/11.297-11.303/wst",
+   "note": "The high priest John kills his brother Jesus in the Temple; Bagoses goes in, and puts a tax on the daily lambs for seven years. Written about 500 years later. Whether Bagoses is the governor of the letter is argued."
   }
  ],
  "crews": [
@@ -6505,6 +7420,126 @@
      -54.0,
      -7.21,
      0.79,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "return",
+   "element": "return-people",
+   "phases": [
+    "return"
+   ],
+   "at": [
+    52,
+    -40
+   ],
+   "near": 60,
+   "who": [
+    [
+     "stranger",
+     52.6,
+     -40.9,
+     -5.24,
+     -1.13,
+     1
+    ],
+    [
+     "child",
+     51.8,
+     -41.3,
+     -5.19,
+     -0.97,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "return",
+   "element": "return-people",
+   "phases": [
+    "return"
+   ],
+   "at": [
+    73,
+    -93
+   ],
+   "near": 60,
+   "who": [
+    [
+     "envoy",
+     72.9,
+     -92.0,
+     -7.1,
+     -2.75,
+     1
+    ],
+    [
+     "priest",
+     73.2,
+     -94.6,
+     -7.1,
+     1.7,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "return",
+   "element": "return-people",
+   "phases": [
+    "return"
+   ],
+   "at": [
+    -47,
+    -351
+   ],
+   "near": 60,
+   "who": [
+    [
+     "fishwife",
+     -46.4,
+     -352.2,
+     -45.37,
+     0.46,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "return",
+   "element": "return-people",
+   "phases": [
+    "return"
+   ],
+   "at": [
+    -74,
+    -478
+   ],
+   "near": 60,
+   "who": [
+    [
+     "debtor",
+     -74.4,
+     -477.6,
+     -56.95,
+     -0.79,
+     1
+    ],
+    [
+     "daughter",
+     -74.9,
+     -478.4,
+     -56.95,
+     0.68,
+     1
+    ],
+    [
+     "lender",
+     -72.8,
+     -479.3,
+     -56.95,
+     2.32,
      1
     ]
    ]
