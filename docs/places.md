@@ -559,6 +559,9 @@ and feet leave them; people move and work; and it still runs on a phone. Any pla
 - **Real stones** (`masonry.py`, and `shushtar/corner.py` as the example). For the wall or rock that visitors stand beside: single stones become one solid shape with a picture for
   colour and one for form. In `pieces.json`: `plain` (no paint, so shown with and without the painted look), `quality`, `triangles: [computer, phone]`, `grain`, and a wet layer. It costs about 1 to 2 MB
   for a building, so use it only where the guide stops. The light stand-in must have the same measures.
+- **Work in progress, stone by stone** (`shushtar/stones.mjs`). Where the guide speaks of building piece by piece, a wall pattern on a ready shape will not do: every block is a solid of its own.
+  `cut()` makes one stone with worn edges, `Pile` collects them in three tones with mortar, cobbles, iron and lead, `faces()` fits the courses to the curve of an arch, `wedges()` lays the arch
+  stones and `arching()` leaves the arch open for the last one. Set each kind as copies with a plain shape from afar (`lay()` in `bridge.mjs`): the whole bridge costs 1.7 MB more.
 - **Light in rooms of brown stone.** `light.pale` (0 to 1) leaves that share of the colour out of the light that bounces, because rooms of warm stone otherwise turn orange; give `lamp` more green
   and blue as well. `view.flame` sets the size of flames.
 - **Far water.** `nature.reach`: up to how many metres water is drawn finely. Without it a hard line can show on wide water where the simple drawing begins.

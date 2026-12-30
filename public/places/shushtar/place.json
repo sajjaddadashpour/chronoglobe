@@ -303,6 +303,7 @@
    "what": "A stone bridge of 44 large openings, 43 small ones between them, about 543 metres long. Ruins of it still stand.",
    "assumed": [
     "Its first arches are lost. We drew round ones; the pointed brick arches seen today are later repairs.",
+    "Where each stone sits, and how far the unfinished arches had come. The size of the blocks and the cobbles in mortar behind them follow the UNESCO file.",
     "Its line, which we drew along the weir on the map.",
     "That it was built from north to south.",
     "The year 268. It follows from the old story of King Shapur and his prisoners (260 to about 270). By the way it is built, the bridge belongs to his dynasty (224 to 651). No laboratory has tested it."
@@ -1707,19 +1708,19 @@
    {
     "title": "Stone on stone",
     "at": [
-     -1038.19,
-     647.96
+     -1025,
+     649
     ],
     "look": [
-     -1017.21,
-     662.31,
-     13
+     -1015.5,
+     661,
+     12.3
     ],
     "elements": [
      "works",
      "bridge"
     ],
-    "text": "The last arches are going up. First comes the wood. Carpenters build a frame in the shape of the arch, and the stones are laid on top of it. When the last stone is in, the arch holds itself, and the frame is pulled away. See the block hanging in the air? Some blocks here are two metres long. Men on a rope lift them. Below your feet, the river bed is dry. Before anyone could build, the water had to be led away. So this great bridge began with a hole in the ground, and with patience. The poet Ferdowsi says that it took three years.",
+    "text": "The last arches are going up. First comes the wood. Carpenters build a frame in the shape of the arch, and the stones are laid on top of it. When the last stone is in, the arch holds itself, and the frame is pulled away. See the block hanging in the air? It is the last stone of this arch. Some blocks here are two metres long. Men on a rope lift them. Below your feet, the river bed is dry. Before anyone could build, the water had to be led away. So this great bridge began with a hole in the ground, and with patience. The poet Ferdowsi says that it took three years.",
     "know": "Blocks up to two metres long are recorded. The crane and the wooden frames are our picture of how such work was done. Ferdowsi wrote about the year 1000, more than seven centuries later.",
     "shows": [
      {

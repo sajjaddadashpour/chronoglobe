@@ -1,15 +1,15 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/shushtar/place.json": "1c5ebfbf3e376a6c20c8b81592ebb909b79fb5342cc19746c2c69fa366863464",
+  "public/places/shushtar/place.json": "e1948ec0c54038470b156ed2349377b7c3112de1e08fbcfa56c3d9bd3c3bea23",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/shushtar/model.mjs": "82448dd99f310da06f159d875b8c7bdeaaaf281e5bb1fbde2f5eeb7bd527ee44",
+  "tools/places/shushtar/model.mjs": "b8ed74ae0dee650399795e9308a50d1c022068a8860cfa189bac68e718bce21a",
   "public/places/shushtar/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/shushtar/afar.mjs": "e90607c3b1a743d135ec1f6d81d4212446ee11ffbe5b44bc5f97cb9304cb0328",
-  "tools/places/shushtar/bridge.mjs": "6d1bbfb3cb120155fff46ab8ae563f9d8173c7bf7297992f032fa623496563dc",
+  "tools/places/shushtar/bridge.mjs": "0cae74b4bbae7e5ce3b3d8eba7e4fe06a0838fee1457f9404184243a7545b53b",
   "tools/places/shushtar/cellar.mjs": "ad3d63e6fa59413e56ee123ae38c5cdc42552123a8e03bc7d1a3adf9649c596e",
   "tools/places/shushtar/city.mjs": "92b63badbe9cdb3d7264d5ebf1c08b1bd4e75b70c014e811a26cf948f123b147",
   "tools/places/shushtar/gorge.mjs": "05c0f1f8d47772122b8f7f1a66505e8c71624f0feec2910f7b12bd6ee3d3b8e6",
@@ -20,6 +20,7 @@
   "tools/places/shushtar/pieces.json": "b40dd0cbfdd46b5b3f870168fc6fffc525c9d596b5f40599784a0488e4130675",
   "tools/places/shushtar/rim.mjs": "9b75158ac2a21ffac29e5e134bb9f05287b10f8c0ecba2a06f3bb4bafbfb1ad2",
   "tools/places/shushtar/shapes.mjs": "274be1bb45490beb1bfb142b5a1ce70947e1d5e12b1564baf95d1940f6d39f32",
+  "tools/places/shushtar/stones.mjs": "0ecac320b09ffd9740f107d683faed323f760ac1a48812ac331182372c7d589a",
   "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
  "phases": {
@@ -39,12 +40,12 @@
     "weir",
     "works"
    ],
-   "triangles": 2280744,
-   "bytes": 2684764,
-   "shape": "7b0b0cdf2c1e2e97e21f481fe95d586dd379227bce0e62b37534900840ef6ed4",
+   "triangles": 2339258,
+   "bytes": 4385160,
+   "shape": "3f99ec3d1e4c2a13323cc726a755523d058e2530672c165d6b092bcb7aa19225",
    "files": {
-    "model-bridge.glb": "f1fd3b04498a40d798a20f70f421587eeac06c9cf502b64ce31c306bc04b61c0",
-    "walk-bridge.json": "a122c055cab0e7214702bee2d640fdf3616118a27524104ba00be5af02b88487",
+    "model-bridge.glb": "fbced53adad02df5cccb60c0eee60ab1d5f61effc3b77571b995748cf1548da3",
+    "walk-bridge.json": "64bd8dfacb1f23a351d0951ef256bd453237e73676e15449828382f5612c528e",
     "afar-bridge.glb": "de7fb14ef3ac6419eedeef7019ff62a3db494b64ec947dd6d1e3411ee6698a54",
     "nature-bridge.bin.gz": "1583e2ad0792b199c0237c3aebb6c0c6b08cde1f08165cc59641e194a1e54414"
    }
