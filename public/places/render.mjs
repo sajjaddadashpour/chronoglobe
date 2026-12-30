@@ -709,8 +709,9 @@ void main(){
   #endif
   N=normalize(N+m.n*uBump*bumpK);
   #endif
+  float metal=uMetal;
   #ifdef PERSON
-    float skin=0.; { vec4 who=texture(tPeople,vT); skin=smoothstep(.97,.74,who.a); float eye=smoothstep(.60,.45,who.a); rough=mix(mix(rough,.50,skin),.10,eye); vec3 f=texture(tPeopleForm,vT).xyz*2.-1., q=vec3(f.x,f.z,-f.y); q=vec3(q.x*vTurn.x-q.z*vTurn.y,q.y,q.x*vTurn.y+q.z*vTurn.x); if(!gl_FrontFacing) q=-q; q=normalize(mix(N0,q,smoothstep(-.1,.45,dot(q,N0)))); vec3 weave=m.n*uBump*smoothstep(9.,2.,far)*(1.-skin); N=normalize(normalize(q)+weave*.5); c=who.rgb*(.92+.16*vR); c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.78+.06*skin)*(1.+.10*skin); skin*=1.-eye; occ=1.; }
+    float skin=0.; { vec4 who=texture(tPeople,vT); skin=smoothstep(.97,.74,who.a); float eye=smoothstep(.60,.45,who.a); rough=mix(mix(rough,.50,skin),.10,eye); vec3 f=texture(tPeopleForm,vT).xyz*2.-1., q=vec3(f.x,f.z,-f.y); q=vec3(q.x*vTurn.x-q.z*vTurn.y,q.y,q.x*vTurn.y+q.z*vTurn.x); if(!gl_FrontFacing) q=-q; q=normalize(mix(N0,q,smoothstep(-.1,.45,dot(q,N0)))); vec3 weave=m.n*uBump*smoothstep(9.,2.,far)*(1.-skin); N=normalize(normalize(q)+weave*.5); c=who.rgb*(.92+.16*vR); c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.78+.06*skin)*(1.+.10*skin); skin*=1.-eye; occ=1.; metal=smoothstep(.34,.22,who.a); skin*=1.-metal; rough=mix(rough,.33,metal); }
   #elif defined(PICTURE)
     { vec2 dx=dFdx(vT), dy=dFdy(vT); vec4 pic=textureGrad(tPic,vT,dx,dy), f=textureGrad(tPicForm,vT,dx,dy); vec3 px=dFdx(vP), py=dFdy(vP); float det=dx.x*dy.y-dx.y*dy.x; vec3 T=normalize((px*dy.y-py*dx.y)*sign(det)), B=-normalize((py*dx.x-px*dy.x)*sign(det));
       #ifdef CARVED
@@ -785,7 +786,12 @@ ${WASH_ROCK}
   #ifdef LEAF
     ||true
   #endif
-  )) sh=shadow(vP,N0);
+  ))
+  #ifdef PERSON
+    sh=shadow(vP+uSun*.035,N0); // a round body under a low sun shades itself in dots without this
+  #else
+    sh=shadow(vP,N0);
+  #endif
   #ifdef EDGE
   else if(ndl>0.&&worn>0.) sh=shadow(vP+over*.06,normalize(N0+over))*worn; // the round of an edge catches the sun that the face behind it does not see
   #ifdef SHELTER
@@ -828,7 +834,7 @@ ${WASH_ROCK}
   #ifdef RELIEF
     e*=open_;
   #endif
-  vec3 dif=c*(1.-uMetal), f0=mix(vec3(.04),c,uMetal), H=normalize(E+uSun); float nh=max(dot(N,H),0.), nv=max(dot(N,E),.02), al=rough*rough, a2=al*al, D=a2/(3.14159*pow(nh*nh*(a2-1.)+1.,2.)), vis=.25/mix(max(ndl,.05)*nv*2.,max(ndl,.05)+nv,al)*2.; vec3 fr=f0+(1.-f0)*pow(1.-clamp(dot(H,E),0.,1.),5.);
+  vec3 dif=c*(1.-metal), f0=mix(vec3(.04),c,metal), H=normalize(E+uSun); float nh=max(dot(N,H),0.), nv=max(dot(N,E),.02), al=rough*rough, a2=al*al, D=a2/(3.14159*pow(nh*nh*(a2-1.)+1.,2.)), vis=.25/mix(max(ndl,.05)*nv*2.,max(ndl,.05)+nv,al)*2.; vec3 fr=f0+(1.-f0)*pow(1.-clamp(dot(H,E),0.,1.),5.);
   
   #ifdef MIRROR
     fr*=.35;
@@ -837,7 +843,7 @@ ${WASH_ROCK}
   #ifdef PERSON
     col+=uSunCol*sh*dif*skin*(clamp((ndl+vec3(.22,.12,.08))/vec3(1.22,1.12,1.08),0.,1.)-max(ndl,0.)); col+=dif*e*skin*vec3(.07,.02,.01); // light goes a little way into skin and comes out red
   #endif
-  col+=dif*e*occ; vec3 R=reflect(-E,N); vec3 rs=mix(skyBase(normalize(vec3(R.x,abs(R.y)*.9+.05,R.z))),e*1.1,clamp(1.-F.a*1.2+rough*.55,0.,1.)); if(R.y<0.) rs=mix(rs,e*.6,clamp(-R.y*3.,0.,1.)); if(uMetal>.5){ float g=vnoise(vec2(atan(R.z,R.x)*2.6+vP.x*.11,R.y*3.4+vP.z*.09)), k=smoothstep(.2,.95,g*.75+.35*R.y); vec3 room=e*(.12+3.4*k*k); rs=mix(rs,room,clamp(1.-F.a*1.6,0.,1.)); if(R.y<0.) rs*=mix(vec3(1.),vec3(.75,.55,.38),clamp(-R.y*2.,0.,1.)); } 
+  col+=dif*e*occ; vec3 R=reflect(-E,N); vec3 rs=mix(skyBase(normalize(vec3(R.x,abs(R.y)*.9+.05,R.z))),e*1.1,clamp(1.-F.a*1.2+rough*.55,0.,1.)); if(R.y<0.) rs=mix(rs,e*.6,clamp(-R.y*3.,0.,1.)); if(metal>.5){ float g=vnoise(vec2(atan(R.z,R.x)*2.6+vP.x*.11,R.y*3.4+vP.z*.09)), k=smoothstep(.2,.95,g*.75+.35*R.y); vec3 room=e*(.12+3.4*k*k); rs=mix(rs,room,clamp(1.-F.a*1.6,0.,1.)); if(R.y<0.) rs*=mix(vec3(1.),vec3(.75,.55,.38),clamp(-R.y*2.,0.,1.)); } 
   #ifdef MIRROR
     { vec3 L=normalize(vec3(R.x,abs(R.y)*.75+.20,R.z)); rs=skyBase(L)*vec3(.70,.84,1.); float t=R.y/max(length(R.xz),1e-3), az=atan(R.z,R.x), top=vT.x*(.82+.36*vnoise(vec2(az*46.,vT.x*3.))+.18*(vnoise(vec2(az*170.,1.))-.5)), k=smoothstep(top*1.12+.004,top*.72,t)*step(.0005,vT.x); vec3 bankc=uMirror*mix(.55,1.35,vnoise(vec2(az*70.,t*30.)))*(e*1.1+uSunCol*.16); rs=mix(rs,bankc,k*.92); }
   #endif
@@ -849,7 +855,7 @@ ${WASH_ROCK}
   #else
     float edge_=1.;
   #endif
-  vec3 fe=f0+(max(vec3(1.-rough),f0)-f0)*pow(max(1.-nv,0.),5.)*edge_; col+=rs*fe*occ*(1.-.55*rough)*(1.+uMetal*.9);
+  vec3 fe=f0+(max(vec3(1.-rough),f0)-f0)*pow(max(1.-nv,0.),5.)*edge_; col+=rs*fe*occ*(1.-.55*rough)*(1.+metal*.9);
   #if defined(SPRAY)&&SPRAY==9
     { vec3 t=pow(c,vec3(.72))*uLeafGlow*(1.-.45*veins); col+=t*uSunCol*sh*(through*.85+.10); col+=t*e*.55; } // sun and sky that come through the blade
   #elif defined(LEAF)
@@ -922,8 +928,8 @@ vec3 beams(vec3 p){ float L=min(length(p),34.); vec3 a=uCam[3].xyz, d=normalize(
 ${SANE}
 ${VEIL}
 void main(){ vec3 c=sane(texture(tIn,u).rgb,vec3(.02)); vec3 p=at(u); if(uVeil.x+uVeil.z>.001) c=veil(c,p); vec3 dust=sane(beams(p),vec3(0.)); if(-p.z>140.){ oC=vec4(c+dust,1.); return; }
-  vec3 a=at(u+vec2(uPx.x,0.))-p, a2=p-at(u-vec2(uPx.x,0.)), b=at(u+vec2(0.,uPx.y))-p, b2=p-at(u-vec2(0.,uPx.y)); vec3 n=normalize(cross(abs(a.z)<abs(a2.z)?a:a2,abs(b.z)<abs(b2.z)?b:b2)); float r=.75, s=min(r/(-p.z*uTan.y)*.5,.12), o=0., t0=fract(52.9829189*fract(dot(gl_FragCoord.xy+uSeed*5.588,vec2(.06711056,.00583715))))*6.283;
-  for(int i=0;i<TAPS;i++){ float k=(float(i)+.5)/float(TAPS), t=t0+float(i)*2.39996; vec3 v=at(u+vec2(cos(t)*uTan.y/uTan.x,sin(t))*s*k)-p; float d=length(v); o+=max(dot(v,n)/max(d,1e-4)-.09,0.)*smoothstep(r*1.6,r*.3,d); }
+  vec3 a=at(u+vec2(uPx.x,0.))-p, a2=p-at(u-vec2(uPx.x,0.)), b=at(u+vec2(0.,uPx.y))-p, b2=p-at(u-vec2(0.,uPx.y)); vec3 n=normalize(cross(abs(a.z)<abs(a2.z)?a:a2,abs(b.z)<abs(b2.z)?b:b2)); float r=.75, s=min(r/(-p.z*uTan.y)*.5,.12), o=0., g0=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))), t0=fract(g0+uSeed*.618034)*6.283, k0=fract(g0*7.+uSeed*.754878); // each picture turns the ring and moves it out or in, so that a hand before a chest leaves no weave of dots
+  for(int i=0;i<TAPS;i++){ float k=(float(i)+k0)/float(TAPS), t=t0+float(i)*2.39996; vec3 v=at(u+vec2(cos(t)*uTan.y/uTan.x,sin(t))*s*k)-p; float d=length(v); o+=max(dot(v,n)/max(d,1e-4)-.09,0.)*smoothstep(r*1.6,r*.3,d); }
   o=mix(1.-clamp(o/float(TAPS)*2.1,0.,.85),1.,smoothstep(70.,138.,-p.z)); float l=dot(c,vec3(.3,.5,.2)); oC=vec4(c*mix(o,1.,smoothstep(.7,2.4,l)*.7)+dust,1.); oC.rgb=sane(oC.rgb,c); }`;
 // Flames: upright pictures that turn to the visitor, drawn over the finished view so that they can move while all else rests.
 const FIREV = 'uniform vec3 uEye; out vec2 q; flat out float r; out float z; void main(){ vec3 b=instanceMatrix[3].xyz; float k=length(instanceMatrix[0].xyz); vec3 t=uEye-b; t=normalize(vec3(t.z,0.,-t.x)); q=vec2(position.x*2.,position.y); r=fract(b.x*.37+b.z*.71); vec4 p=viewMatrix*vec4(b+vec3(0.,1.0+(1.-k)*.42+position.y*1.05*k,0.)+t*position.x*.95*k,1.); z=-p.z; gl_Position=projectionMatrix*p; }';

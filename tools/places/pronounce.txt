@@ -6,6 +6,7 @@ ahkenahten ˌ ɑ k ə n ˈ ɑ t ə n
 ahten ˈ ɑ t ə n
 ahuramazda ə h ˌ ʊ ɹ ə m ˈ æ z d ə
 ain ˈ I n
+akhet ˈ ɑ k ə t
 akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
 amarna ə m ˈ ɑ ɹ n ə
 amorites ˈ æ m ə ɹ ˌ I t s
@@ -14,6 +15,7 @@ anfu ɑ n f ˈ u
 animals ˈ æ n ə m ᵊ l z
 ann ˈ æ n
 antipas ˈ æ n t ə p ˌ æ s
+antiquities æ n t ˈ ɪ k w ə T i z
 apadana ˌ æ p ə d ˈ ɑ n ə
 appian ˈ æ p i ə n
 arabians ə ɹ ˈ A b j ə n z
@@ -45,6 +47,7 @@ bai b ˈ I
 bakun b ˌ ɑ k ˈ u n
 banghwasuryujeong b ˌ ɑ ŋ h w ɑ s ˌ u ɹ j u ʤ ˈ ʌ ŋ
 bank's b ˈ æ ŋ k s
+baranush b ˌ ɑ ɹ ə n ˈ u ʃ
 basins b ˈ A s ə n z
 baskets b ˈ æ s k ə t s
 bawuksamira b ə w ˌ ʊ k s ə m ˈ ɪ ɹ ə
@@ -111,6 +114,7 @@ computer's k ə m p j ˈ u ɾ ə ɹ z
 copied k ˈ ɑ p i d
 copies k ˈ ɑ p i z
 countries k ˈ ʌ n t ɹ i z
+courtiers k ˈ ɔ ɹ t i ə ɹ z
 cousins k ˈ ʌ z ə n z
 cremated k ɹ ˈ i m ˌ A ɾ ᵻ d
 cubits k j ˈ u b ə t s
@@ -119,12 +123,14 @@ cusco k ˈ u s k O
 daeza d ˈ A z ə
 daguan d ɑ ɡ w ˈ ɑ n
 dara d ˈ ɑ ɹ ə
+dariun d ˌ ɑ ɹ i ˈ u n
 darius d ə ɹ ˈ I ə s
 dawud d ɑ w ˈ u d
 day's d ˈ A z
 days d ˈ A z
 decades d ˈ ɛ k ˌ A d z
 defenders d ə f ˈ ɛ n d ə ɹ z
+degrees d ə ɡ ɹ ˈ i z
 delenda d ə l ˈ ɛ n d ə
 demanded d ᵻ m ˈ æ n d ᵻ d
 depends d ᵻ p ˈ ɛ n d z
@@ -132,6 +138,7 @@ described d ᵻ s k ɹ ˈ I b d
 describes d ᵻ s k ɹ ˈ I b z
 destroyed d ə s t ɹ ˈ Y d
 diego d i ˈ A ɡ O
+dieulafoy d j ˌ ʊ l ə f w ˈ ɑ
 diodorus d ˌ I ə d ˈ ɔ ɹ ə s
 dirce d ˈ ɜ ɹ s i
 directed d ə ɹ ˈ ɛ k t ə d
@@ -151,6 +158,7 @@ eaton ˈ i t ə n
 eaton's ˈ i t ə n z
 ebed ˈ ɛ b ɛ d
 edelman ˈ A d ə l m ə n
+edessa ɪ d ˈ ɛ s ə
 egyptians ə ʤ ˈ ɪ p ʃ ə n z
 eighties ˈ A ɾ i z
 eirik ˈ A ɹ ɪ k
@@ -173,8 +181,10 @@ existed ɪ ɡ z ˈ ɪ s t ᵻ d
 explains ɪ k s p l ˈ A n z
 families f ˈ æ m ə l i z
 farmer's f ˈ ɑ ɹ m ə ɹ z
+fathali f ˌ æ t h ə l ˈ i
 father's f ˈ ɑ ð ə ɹ z
 feng f ˈ ʌ ŋ
+ferdowsi f ˌ ɛ ɹ d O s ˈ i
 finkelstein f ˈ ɪ ŋ k ə l s t ˌ I n
 floated f l ˈ O t ə d
 footprints f ˈ ʊ t p ɹ ˌ ɪ n t s
@@ -203,6 +213,7 @@ grandparents ɡ ɹ ˈ æ n d p ˌ ɛ ɹ ə n t s
 gudrid ɡ ˈ u d ɹ ɪ d
 habiru h ɑ b ˈ ɪ ɹ u
 hadasht h ə d ˈ ɑ ʃ t
+hagg h ˈ ɑ ɡ
 hairpins h ˈ ɛ ɹ p ˌ ɪ n z
 handcock h ˈ æ n d k ˌ ɑ k
 handcock's h ˈ æ n d k ˌ ɑ k s
@@ -213,6 +224,7 @@ haram h ˈ ɑ ɹ ə m
 hardens h ˈ ɑ ɹ d ᵊ n z
 hasan h ˈ ɑ s ɑ n
 hasdrubal h ˈ æ z d ɹ u b ə l
+hated h ˈ A ɾ ᵻ d
 heavens h ˈ ɛ v ə n z
 heba h ˈ ɛ b ə
 helge h ˈ ɛ l ɡ ə
@@ -233,6 +245,7 @@ ingstad ˈ ɪ ŋ s t ɑ d
 innu ˈ ɪ n u
 intihuatana ˌ ɪ n t i w ə t ˈ ɑ n ə
 ionians I ˈ O n i ə n z
+iran's ɪ ɹ ˈ ɑ n z
 iranica ɪ ɹ ˈ ɑ n ɪ k ə
 irdabama ˌ ɪ ɹ d ə b ˈ ɑ m ə
 jachin ʤ ˈ A k ɪ n
@@ -251,8 +264,10 @@ judahtown ʤ ˈ u d ə t ˌ W n
 juyi ʤ ˌ u ˈ i
 karl k ˈ ɑ ɹ l
 karlsefni k ˈ ɑ ɹ l s ˌ ɛ v n i
+karun k ɑ ɹ ˈ u n
 keepsakes k ˈ i p s ˌ A k s
 keunnomi k ˌ ʊ n n ˈ O m i
+khuzestan k ˌ u z ɛ s t ˈ ɑ n
 kidron k ˈ ɪ d ɹ ə n
 kilometres k ə l ˈ ɑ m ə ɾ ə ɹ z
 king's k ˈ ɪ ŋ z
@@ -282,6 +297,7 @@ machu m ˈ ɑ ʧ u
 mago m ˈ A ɡ O
 makes m ˈ A k s
 man's m ˈ æ n z
+mandaeans m æ n d ˈ i ə n z
 mangaji m ˈ ɑ ŋ ɑ ʤ i
 manseokgeo m ˈ ɑ n s ʌ k ɡ ˌ ʌ
 mason's m ˈ A s ᵊ n z
@@ -296,11 +312,13 @@ meleke m ə l ˈ ɛ k ə
 memoirs m ˈ ɛ m w ˌ ɑ ɹ z
 men's m ˈ ɛ n z
 mended m ˈ ɛ n d ᵻ d
+meritaten m ˌ ɛ ɹ ɪ t ˈ ɑ t ə n
 middot m ɪ d ˈ O t
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
 ministers m ˈ ɪ n ə s t ə ɹ z
 minutes m ˈ ɪ n ə t s
 mithra m ˈ ɪ θ ɹ ə
+mizan m i z ˈ ɑ n
 monuments m ˈ ɑ n j ə m ə n t s
 moriah m ə ɹ ˈ I ə
 morimoto m ˌ ɔ ɹ i m ˈ O t O
@@ -309,6 +327,7 @@ mountains m ˈ W n t ə n z
 muhammad's m O h ˈ ɑ m ə d z
 mulberries m ˈ ʌ l b ˌ ɛ ɹ i z
 mummies m ˈ ʌ m i z
+muqaddasi m ʊ k ˌ ɑ d ə s ˈ i
 murals m j ˈ ʊ ɹ ᵊ l z
 muslims m ˈ ʊ z l ə m z
 na'aman n ˈ ɑ m ɑ n
@@ -317,6 +336,7 @@ nadav n ɑ d ˈ ɑ v
 nakht n ˈ ɑ k t
 nakht's n ˈ ɑ k t s
 nakhtpaaten n ˌ ɑ k t p ə ˈ ɑ t ə n
+naqsh n ˈ ɑ k ʃ
 narseh n ˈ ɑ ɹ s ə
 newcomers n ˈ u k ˌ ʌ m ə ɹ z
 nikon n ˈ I k ɑ n
@@ -331,11 +351,13 @@ opened ˈ O p ə n d
 openings ˈ O p ə n ɪ ŋ z
 opens ˈ O p ə n z
 opinions ə p ˈ ɪ n j ə n z
+oranges ˈ ɔ ɹ ᵊ n ʤ ᵻ z
 origins ˈ ɔ ɹ ə ʤ ə n z
 orkney ˈ ɔ ɹ k n i
 ornan ˈ ɔ ɹ n ə n
 outcasts ˈ W t k ˌ æ s t s
 ovens ˈ ʌ v ə n z
+owner's ˈ O n ə ɹ z
 pachacuti p ˌ ɑ ʧ ə k ˈ u t i
 pagodas p ə ɡ ˈ O d ə z
 pairi p ˈ ɛ ɹ i
@@ -349,6 +371,7 @@ parents p ˈ ɛ ɹ ə n t s
 parthians p ˈ ɑ ɹ θ i ə n z
 pasargadae p ə s ˈ ɑ ɹ ɡ ə d ˌ i
 pasiphae p ə s ˈ ɪ f ə i
+patterns p ˈ æ T ə ɹ n z
 pedro p ˈ A d ɹ O
 pentheus p ˈ ɛ n θ i ə s
 peonies p ˈ i ə n i z
@@ -376,6 +399,7 @@ psalms s ˈ ɑ m z
 purer p j ˈ ʊ ɹ ə ɹ
 puts p ˈ ʊ t s
 pytharchos p ˈ I θ ɑ ɹ k ˌ O s
+qandil k æ n d ˈ i l
 qart k ˈ ɑ ɹ t
 quanzhong ʧ w ˌ ɛ n ʤ ˈ ʊ ŋ
 quarrels k w ˈ ɔ ɹ ə l z
@@ -402,10 +426,12 @@ restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 ringbauer ɹ ˈ ɪ ŋ b W ə ɹ
 rivera ɹ ɪ v ˈ ɛ ɹ ə
 rodwell ɹ ˈ ɑ d w ˌ ɛ l
+rostam ɹ O s t ˈ ɑ m
 ruins ɹ ˈ u ˌ ɪ n z
 ruler's ɹ ˈ u l ə ɹ z
 rushalimum ɹ ˌ u ʃ ə l ˈ i m ʊ m
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
+salasel s ˌ ɑ l ɑ s ˈ ɛ l
 sarsens s ˈ ɑ ɹ s ᵊ n z
 sasanian s ə s ˈ A n i ə n
 satraps s ˈ A t ɹ ˌ æ p s
@@ -421,11 +447,14 @@ settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
 seung s ˈ ʊ ŋ
 shaphan ʃ ˈ A f ə n
 shapur ʃ ɑ p ˈ ʊ ɹ
+shapur's ʃ ɑ p ˈ ʊ ɹ z
 sharif ʃ ə ɹ ˈ i f
 shas'an ʃ ˈ ɑ s ɑ n
+shavadun ʃ ˌ ɑ v ə d ˈ u n
 sherds ʃ ˈ ɜ ɹ d z
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 shouted ʃ ˈ W T ᵻ d
+shushtar ʃ u ʃ t ˈ ɑ ɹ
 shuwardata ʃ ˌ u w ɑ ɹ d ˈ ɑ t ə
 shuwardata's ʃ ˌ u w ɑ ɹ d ˈ ɑ t ə z
 sistan s ˌ ɪ s t ˈ ɑ n
@@ -458,6 +487,7 @@ thaiis θ ˈ A ə s
 theodotos θ i ˈ ɑ d ə t ə s
 thirties θ ˈ ɜ ɹ ɾ i z
 thorhall θ ˈ ɔ ɹ h ˌ ɔ l
+thutmose t ˈ u t m O s
 tickets t ˈ ɪ k ə t s
 today's t ə d ˈ A z
 towards t ˈ ɔ ɹ d z
@@ -471,6 +501,7 @@ twenties t w ˈ ɛ n t i z
 ubaydu u b ˈ I d u
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unesco j u n ˈ ɛ s k O
+unesco's j u n ˈ ɛ s k O z
 unloaded ʌ n l ˈ O d ᵻ d
 unrolled ə n ɹ ˈ O l d
 uprights ˈ ʌ p ɹ ˌ I t s
