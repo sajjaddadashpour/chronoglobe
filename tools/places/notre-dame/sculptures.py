@@ -134,6 +134,36 @@ def risen(kind):
     return f
 
 
+def crucified(G0):
+    """Christ on the cross, as the carvers of the 13th century made him: the head sunk to one side, one foot over the other. 1.9 m, looks to x."""
+    G = moved(G0, (0, 0, 0))
+    M = mirror(G)
+    bend = .035 * np.sin(np.clip(G.z / 1.4, 0, 1) * np.pi)
+    B = Points.__new__(Points)
+    B.x, B.y, B.z = G.x, G.y - bend, G.z
+    m = mirror(B)
+    ribs = .004 * ridges(B.z + .25 * np.abs(B.y), .045) * np.clip((B.z - 1.02) / .06, 0, 1) * np.clip((1.30 - B.z) / .06, 0, 1)
+    P = [(turned(B, [(.80, .105), (.92, .118), (1.04, .105), (1.20, .142), (1.34, .150), (1.42, .085), (1.47, .05)], (0, 0), .66, 1.10) - ribs, FLESH, .02),
+         (chain(m, [(.0, .065, .86, .082), (.075, .035, .47, .055), (.0, .020, .12, .036)], k=.03), FLESH, .02), (chain(m, [(.0, .015, .12, .032), (.075, .008, .045, .022)]), FLESH, .01),
+         (chain(M, [(0, .15, 1.37, .058), (-.02, .43, 1.475, .042), (-.035, .74, 1.60, .030)], k=.02), FLESH, .02), (egg(M, (-.03, .80, 1.625), (.016, .052, .030)), FLESH, .008), (egg(M, (-.008, .785, 1.62), (.014, .009, .009)), DARK, .002), (egg(G, (.085, .008, .075), (.014, .010, .010)), DARK, .002)]
+    a = np.arctan2(B.y, B.x)
+    cloth = turned(B, [(.50, .165), (.62, .155), (.80, .135), (.95, .128), (1.00, .118)], (.015, 0), .82, 1.06)
+    P += [(cloth - .010 * ridges(a * .16 + .5 * B.z, .035), WHITE, .006), (chain(moved(B, (.06, -.13, .90)), [(0, 0, 0, .030), (.02, -.03, -.13, .034), (.0, -.03, -.30, .024)]) - .004 * ridges(B.y, .02), WHITE, .01)]
+    P.append((chain(G, [(0, .02, 1.42, .046), (.05, -.01, 1.52, .040)]), FLESH, .02))
+    h = moved(G, (.075, -.035, 1.575), pitch=22, roll=20)
+    hm = mirror(h)
+    P += [(join(egg(h, (0, 0, .018), (.080, .066, .092)), egg(h, (.022, 0, -.045), (.054, .046, .052)), .03), FLESH, .012), (chain(h, [(.076, 0, .022, .007), (.094, 0, -.018, .011)]), FLESH, .01), (chain(hm, [(.074, .012, .030, .009), (.064, .042, .028, .008)]), FLESH, .01), (egg(hm, (.076, .026, .006), (.006, .013, .0025)), DARK, .001), (egg(h, (.074, 0, -.046), (.010, .018, .005)), ROSE, .003)]
+    wave = .006 * ridges(h.z + .4 * np.abs(h.y) + .15 * h.x, .024)
+    P += [(np.maximum(join(egg(h, (-.018, 0, .030), (.086, .078, .090)), chain(hm, [(-.02, .066, .0, .026), (-.025, .078, -.09, .026), (.0, .080, -.18, .018)], k=.03), .03) - wave, h.x - .036), BROWN, .008), (np.maximum(egg(h, (.036, 0, -.080), (.046, .046, .050)) - .004 * ridges(h.y, .014), -egg(h, (.088, 0, -.045), (.026, .022, .012))), BROWN, .006)]
+    P.append((np.maximum(np.abs(np.hypot(np.hypot(h.x + .004, h.y) - .082, h.z - .066 - .006 * np.sin(np.arctan2(h.y, h.x) * 7)) - .004) - .008, -1), GREEN, .002))
+    # the cross, with ends that widen
+    y, z = np.abs(G.y), np.abs(G.z - 1.62)
+    up = np.maximum(np.maximum(np.abs(G.x + .105) - .035, y - .085 - .05 * np.clip((np.abs(G.z - 1.0) - .80) / .12, 0, 1)), np.abs(G.z - 1.0) - 1.0)
+    arm = np.maximum(np.maximum(np.abs(G.x + .105) - .035, z - .085 - .05 * np.clip((y - .82) / .12, 0, 1)), y - 1.0)
+    P += [(np.minimum(up, arm), GREEN, .004), (np.maximum(np.minimum(up, arm) - .012, G.x + .100), GOLD, .003), (box(G, (-.02, 0, .035), (.05, .06, .03), .008), GOLD, .004)]
+    return P
+
+
 def chimera(G):
     """The winged thinker on the high gallery: a type of the restoration of the 1840s, not of the Middle Ages."""
     M = mirror(G)
@@ -183,6 +213,7 @@ SHAPES = {
     'risen': S(risen(0), lo=(-.32, -.48, -.005), hi=(.34, .48, 1.56), tris=(2400, 240)),
     'risen2': S(risen(1), lo=(-.32, -.40, -.005), hi=(.32, .40, 1.56), tris=(2400, 240)),
     'chimera': S(chimera, lo=(-.5, -.58, -.02), hi=(.46, .58, 1.42), v=.011, tris=(6000, 500)),
+    'crucified': S(crucified, lo=(-.18, -1.04, -.02), hi=(.22, 1.04, 2.04), v=.0078, tris=(9000, 900)),
     'hen': S(hen((150, 98, 62)), lo=(-.26, -.10, -.003), hi=(.22, .10, .42), v=.0032, tris=(2600, 260)),
     'cock': S(hen((172, 92, 46), True), lo=(-.32, -.10, -.003), hi=(.22, .10, .45), v=.0032, tris=(2800, 260)),
     'pigeon': S(pigeon, lo=(-.21, -.075, -.003), hi=(.155, .075, .23), v=.0026, tris=(1800, 180)),

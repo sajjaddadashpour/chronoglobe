@@ -207,6 +207,8 @@ def main():
     for i, fn in enumerate(KINDS):
         c, sx, sy, hollow, size = fn(S, np.random.default_rng(1258 + i))
         s, c = slice(i * N, (i + 1) * N), np.clip(c, 0, 1)
+        k = {'limestone': .62, 'masonry': .62, 'ashlar': .62, 'plaster': .62, 'cedar': .55, 'rooftile': .66, 'earth': .7}.get(fn.__name__, 1)  # the pale grey-gold of Paris stone, tiles gone brown with age
+        c = np.clip(c @ np.array([.3, .59, .11]), 0, 1)[..., None] * (1 - k) + c * k
         col[s] = c ** (1 / 2.2) * 255 + .5
         lo, hi = np.percentile(hollow, [1, 99])
         if fn in (limestone, polished, plaster):  # shallow hollows catch little dirt

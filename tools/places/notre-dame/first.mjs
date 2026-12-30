@@ -1,0 +1,44 @@
+// 1182: the choir is in use, and west of it the nave grows. Its outer walls end in steps, its columns stand at different heights, drum on drum. A wall of
+// boards keeps rain and dust out of the choir. In front, what is left of the old church is taken down. Which of it is known: place.json.
+import { Geo, random } from '../lib.mjs';
+import { board, pole } from '../plain.mjs';
+import { Stone, base, capital, mix } from './kit.mjs';
+import { CAP, COL, FL, NAVE, OUT, PIER } from './church.mjs';
+import { Kit, TAU, block, heap, laid, once, place, tub } from './works.mjs';
+
+const lathe = (P, n) => new Geo().lathe(P, n);
+// A round column in the making: drums of cut stone, each a little apart from the next in tone and in its joint. k: how many drums lie.
+const DRUM = .455, drums = (r, k, cap) => () => { const K = new Kit(), q = new Stone(); base(q, r, { h: .55, seg: 24 }); K.g('smooth').add(q).add(q.fine); for (let i = 0; i < k; i++) { const z = .55 + i * DRUM, c = .012; K.g(['laid', 'laidb', 'laidc'][(i * 7 + k) % 3]).add(lathe([[.001, 0], [r - c, 0], [r, c], [r + .002, DRUM * .5], [r, DRUM - c - .008], [r - c, DRUM - .008], [.001, DRUM - .008]], 26), { x: Math.sin(i * 5) * .004, y: Math.cos(i * 3) * .004, z }); }
+  if (cap) { const s = new Stone(); capital(s, r, 1.1, { z: .55 + k * DRUM, n: 8 }); K.g('newstone').add(s).add(s.fine); } else K.g('mortar').add(lathe([[r * .8, 0], [r * .5, .018], [.001, .022]], 14), { z: .55 + k * DRUM - .008 }); return K; };
+const FULL = Math.round((CAP - 1.1 - .55) / DRUM);
+export const HIGH = x => { const t = (x + 52) / 45; return .36 * Math.floor((1.0 + 8.2 * Math.max(0, Math.min(1, t * 1.15 - .12)) ** 1.25) / .36); }; // how far the outer walls have grown: they fall in steps to the west
+export function first(S, land) {
+  const el = 'nave-rising', rnd = random(1182), K = new Kit();
+  for (const s of [-1, 1]) { const on = (u, z, d) => [u, s * (OUT + d), z + FL], P = [NAVE[0] + 2, -8.2], n = 5; // the wall in lengths, a window opening in each bay
+    const holes = []; for (let i = 3; i < 8; i++) { const c = (NAVE[i] + NAVE[i + 1]) / 2; holes.push([c - 1.1, c + 1.1, 3.6, 7.2]); } for (let i = 0; i < n; i++) laid(K, { u0: mix(P[0], P[1], i / n), u1: mix(P[0], P[1], (i + 1) / n), d0: 0, d1: 1.2, z0: -.72, top: HIGH, holes: holes.map(h => [Math.max(h[0], mix(P[0], P[1], i / n)), Math.min(h[1], mix(P[0], P[1], (i + 1) / n)), h[2], h[3]]).filter(h => h[1] > h[0] + .05), on, seed: 11 + i + s, long: .86, face: .40 });
+    for (let i = 1; i < 8; i++) { const x = NAVE[i], h = HIGH(x + 1.5) - .36 * (i % 3); if (h < 1) continue; laid(K, { u0: x - .75, u1: x + .75, d0: 1.2, d1: 2.7, z0: -.72, top: () => h, on, seed: 60 + i + s, face: .5, faces: [0, 1] }); }
+    S.solid(P[0], P[1], Math.min(s * OUT, s * (OUT + 1.2)), Math.max(s * OUT, s * (OUT + 1.2)), -1, 9); }
+  const G = [0, 2, 4, 7, 11, FULL, FULL, FULL]; for (let i = 1; i < 8; i++) for (const s of [-1, 1]) { const k = Math.max(0, G[i] - (s > 0 && i < 5 ? 1 : 0)), c = Math.max(0, G[i] - 2 - (s < 0 && i < 5 ? 1 : 0)); place(S, el, `drums-${k}`, drums(.69, k, k === FULL), { x: NAVE[i], y: s * PIER, z: FL }); place(S, el, `slim-${c}`, drums(.50, c, false), { x: NAVE[i], y: s * COL, z: FL }); S.post(NAVE[i], s * PIER, .95, -1, 9); S.post(NAVE[i], s * COL, .75, -1, 9); }
+  // the wall of boards between the great piers and across the aisles
+  const B = K.g('newoak'), O = K.g('oldoak');
+  const wall = (y0, y1, z0, z1, x, door) => { const n = Math.round((y1 - y0) / .29); for (let i = 0; i < n; i++) { const a = mix(y0, y1, i / n) + .006, b = mix(y0, y1, (i + 1) / n) - .006, m = (a + b) / 2; let z = door && Math.abs(m - door[0]) < door[1] ? door[2] : z0; while (z < z1 - .1) { const e = Math.min(z1, z + 3.2 + 1.4 * rnd()), d = .015 * rnd(); (rnd() < .5 ? B : O).box(x - .025 - d, x + .02 - d, a, b, z + FL, e + FL - .006); z = e; } } for (let z = z0 + 1.4; z < z1; z += 2.6) { if (door && z < door[2]) { O.box(x + .02, x + .20, y0, door[0] - door[1], z + FL, z + FL + .2); O.box(x + .02, x + .20, door[0] + door[1], y1, z + FL, z + FL + .2); } else O.box(x + .02, x + .20, y0, y1, z + FL, z + FL + .2); } for (let y = y0 + .1; y <= y1; y += (y1 - y0 - .2) / Math.max(2, Math.round((y1 - y0) / 3.2))) O.box(x + .2, x + .42, y - .1, y + .1, FL + (door && Math.abs(y - door[0]) < door[1] ? door[2] : 0), z1 + FL); };
+  wall(-6.0, 6.0, 0, 32.4, -7.0, [0, 1.15, 2.7]); for (const s of [-1, 1]) { const [a, b] = s > 0 ? [8.4, 19.4] : [-19.4, -8.4]; wall(a, b, 0, 10.2, -7.55, null); S.solid(-7.7, -7.2, a, b, -1, 10); S.solid(-7.2, -6.7, s > 0 ? 1.15 : -6.2, s > 0 ? 6.2 : -1.15, -1, 10); }
+  once(S, el, K);
+  // scaffold round the two highest columns, a ladder, stone and mortar at hand
+  const Q = new Kit(), p = Q.g('polewood'); for (const s of [-1, 1]) for (const i of [4, 5]) { const x = NAVE[i], y = s * PIER; for (const a of [-1.15, 1.15]) for (const b of [-1.15, 1.15]) { p.add(pole([x + a, y + b, 0], [x + a * 1.02, y + b, 6.6 + rnd()], .066, { seed: a * 3 + b + i })); S.post(x + a, y + b, .1, 0, 6); } for (const z of [2.3, 4.6]) { for (const a of [-1.15, 1.15]) { p.add(pole([x - 1.5, y + a, z], [x + 1.5, y + a, z], .05, { seed: z + a })); p.add(pole([x + a, y - 1.5, z - .1], [x + a, y + 1.5, z - .1], .05, { seed: z * 2 + a })); } for (let j = 0; j < 9; j++) { const o = -1.35 + j * .30; if (Math.abs(o + .14) < .86) { Q.g('newoak').box(x - 1.45, x - .75, y + o, y + o + .27, z + .05, z + .09); Q.g('newoak').box(x + .75, x + 1.45, y + o, y + o + .27, z + .05, z + .09); } else Q.g('newoak').box(x - 1.45, x + 1.45, y + o, y + o + .27, z + .05, z + .09); } }
+    for (const e of [-.2, .2]) p.add(pole([x + e - 1.9, y - s * 1.6, 0], [x + e - 1.2, y - s * 1.35, 2.9], .03, { seed: e + i })); for (let z = .3; z < 2.7; z += .3) { const t = z / 2.9; p.add(pole([x - 2.12 + .7 * t, y - s * (1.6 - .25 * t), z], [x - 1.68 + .7 * t, y - s * (1.6 - .25 * t), z], .017, { seed: z, n: 3, seg: 6 })); } }
+  for (const [x, y, n] of [[-33.5, 2.8, 5], [-42, -3.2, 7], [-46.5, 10.4, 6], [-39, -10.5, 5], [-22, 10.2, 4]]) { for (let i = 0; i < n; i++) Q.g(['laid', 'laidb', 'laidc'][i % 3]).add(block(.86, .5, .40, i * 3 + n), { x: x + (i % 3) * .98, y: y + Math.floor(i / 3) * .6, z: 0, rot: (rnd() - .5) * .12 }); S.solid(x - .5, x + 2.5, y - .3, y + .3 + .6 * Math.floor((n - 1) / 3), -1, .6); }
+  for (const [x, y] of [[-37.4, -5.2], [-29, 10.9]]) { for (let i = 0; i < 3; i++) Q.g('laidb').add(lathe([[.001, 0], [.68, 0], [.69, .012], [.69, .43], [.68, .445], [.001, .445]], 24), { x: x + i * 1.55, y: y + .2 * (i % 2), z: 0 }); S.nav.bars.push({ l: [x, y, x + 3.1, y, .75], z: -1, h: .8 }); } tub(Q, -26.2, -4.0, 0, .28, .3, 'mortar'); tub(Q, -31.4, 4.7, 0, .3, .5, 'tubwater'); heap(Q, 'sand', -44.6, 4.6, 1.3, .7, 3); S.post(-44.6, 4.6, 1.1, -1, 1);
+  for (let i = 0; i < 260; i++) { const s = .015 + .05 * rnd() ** 3; Q.g('chips').add(new Geo().ball(0, 0, 0, s * 1.4, s, s * .55, 5, 3), { x: -50 + rnd() * 41, y: (rnd() - .5) * 36, z: .005, rot: rnd() * TAU }); }
+  once(S, el, Q, { z: FL - .12 });
+  old(S, land);
+}
+// What is left of the old church of the bishops in front: two long walls of small stones and a few columns, lower every month.
+function old(S, land) {
+  const K = new Kit(), z0 = land.at(-88, 0) - .3, rnd = random(5); for (const [y, seed, up] of [[-13.8, 3, 3.4], [13.6, 4, 4.6]]) { const on = (u, z, d) => [u, y + d, z + z0], top = u => Math.max(.44, up - 1.1 * Math.abs(Math.sin(u * .21 + seed)) - .10 * (u + 104) * (seed % 2 ? .7 : 1)); for (let i = 0; i < 3; i++) laid(K, { u0: -104 + i * 11, u1: -104 + (i + 1) * 11, d0: -.45, d1: .45, h: .22, top, on, seed: seed + i * 5, long: .40, face: .22, stone: 'laid' }); S.solid(-104, -71, y - .45, y + .45, -1, 4); }
+  for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { const x = -100 + i * 6.2, y = s * 5.6, h = [2.9, 3.6, .7, 1.5, .5][(i + (s > 0 ? 2 : 0)) % 5]; K.g('smooth').lathe([[.001, 0], [.42, 0], [.42, .16], [.30, .26], [.28, .34], [.265, h], [.001, h + .01]].map(([a, b]) => [a, b]), 18); move(K.m.smooth, x, y, z0 + .2); S.post(x, y, .45, -1, 3); }
+  for (const [x, y, r] of [[-79, -9.4, 2.4], [-95.5, 9.6, 1.9], [-74.6, 8.8, 1.6]]) { heap(K, 'rubble', x, y, r, .9, x); move(K.m.rubble, 0, 0, z0 + .3); for (let i = 0; i < 30; i++) { const a = rnd() * TAU, q = r * (.3 + .9 * Math.sqrt(rnd())); K.g(['laid', 'laidb', 'laidc'][i % 3]).add(block(.2 + .25 * rnd(), .18 + .1 * rnd(), .18, i), { x: x + Math.cos(a) * q, y: y + Math.sin(a) * q, z: z0 + .28 + Math.max(0, .8 * (1 - q / r)), rot: rnd() * TAU }); } S.post(x, y, r * .85, -1, 2); }
+  once(S, 'old-church', K);
+}
+// The last shape added sits at the origin: move only that one.
+const marks = new WeakMap(), move = (g, x, y, z) => { const a = marks.get(g) || 0; for (let i = a; i < g.p.length; i += 3) { g.p[i] += x; g.p[i + 1] += z; g.p[i + 2] -= y; } marks.set(g, g.p.length); return g; };
