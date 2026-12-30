@@ -277,6 +277,14 @@ class Models(unittest.TestCase):
         self.assertEqual(sorted(map(json.dumps, rows)), sorted(map(json.dumps, who)))
 
     @unittest.skipUnless(shutil.which('node'), 'needs Node')
+    def test_lanse_aux_meadows_animals_stand_where_the_model_puts_them(self):
+        code = ("import{Scene}from'./tools/places/lib.mjs';import{build,materials,added}from'./tools/places/lanse-aux-meadows/model.mjs';import{readFileSync as r}from'node:fs';"
+                "const P=JSON.parse(r('public/places/lanse-aux-meadows/place.json')),S=new Scene(P,'before',{...materials,...added.before});build(S,P);console.log(JSON.stringify(Object.values(S.rows)))")
+        rows = json.loads(subprocess.run(['node', '--input-type=module', '-e', code], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+        who = [c['who'] for c in load('lanse-aux-meadows')['crews'] if c['phases'] == ['before']]
+        self.assertEqual(sorted(map(json.dumps, rows)), sorted(map(json.dumps, who)))
+
+    @unittest.skipUnless(shutil.which('node'), 'needs Node')
     def test_the_guided_path_can_be_walked(self):
         for s in places3d.SLUGS:
             r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'places', 'check.mjs'), s], capture_output=True, text=True)

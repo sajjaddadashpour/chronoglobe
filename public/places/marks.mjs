@@ -27,13 +27,13 @@ void main(){ vec2 u=gl_FragCoord.xy*uPx; if(texture(tDepth,u).r>=1.) discard; ve
   float seen=uShow*(1.-smoothstep(140.,420.,far)); vec3 warm=vec3(1.,.62,.08), ink=vec3(.45,.20,.03); vec3 c=mix(mix(warm,ink,edge*.85),vec3(1.,.95,.78),core); float o=max(max(core*mix(.42,.96,uGlow),edge*mix(.18,.62,uGlow)),glow)*flat_*seen*(1.-clamp(texture(tCover,u).a,0.,1.)); oC=vec4(c,o); }`;
 
 const RISE = `
-in vec4 one, two; uniform vec2 uPx; out float vA; out vec3 vP; out float vE;
-void main(){ vec4 a=projectionMatrix*viewMatrix*vec4(one.xyz,1.), b=projectionMatrix*viewMatrix*vec4(two.xyz,1.); if(a.w<.1||b.w<.1){ gl_Position=vec4(2.,2.,2.,1.); return; }
+in vec4 one, two, span; uniform vec2 uPx; flat out vec4 vS; out float vA; out vec3 vP; out float vE;
+void main(){ vS=span; vec4 a=projectionMatrix*viewMatrix*vec4(one.xyz,1.), b=projectionMatrix*viewMatrix*vec4(two.xyz,1.); if(a.w<.1||b.w<.1){ gl_Position=vec4(2.,2.,2.,1.); return; }
   vec2 d=normalize((b.xy/b.w-a.xy/a.w)/uPx+1e-6), n=vec2(-d.y,d.x); vec4 q=mix(a,b,position.x); q.xy+=n*position.y*uPx*4.5*q.w; gl_Position=q; vE=position.y; vA=mix(one.w,two.w,position.x); vP=mix(one.xyz,two.xyz,position.x); }`;
 const LIGHT = `
-precision highp float; in float vA, vE; in vec3 vP; out vec4 oC; uniform sampler2D tDepth, tCover; uniform vec2 uPx; uniform mat4 uBack; uniform vec3 uEye; uniform float uShow; uniform vec2 uNear, uFar;
+precision highp float; in float vA, vE; in vec3 vP; out vec4 oC; uniform float uSea; uniform sampler2D tDepth, tCover; uniform vec2 uPx; uniform mat4 uBack; uniform vec3 uEye; uniform float uShow; flat in vec4 vS;
 void main(){ vec2 u=gl_FragCoord.xy*uPx; float z=texture(tDepth,u).r; if(z<1.){ vec4 q=uBack*vec4(u*2.-1.,z*2.-1.,1.); if(length(q.xyz/q.w-uEye)<length(vP-uEye)-.6) discard; }
-  float e=abs(vE)*4.5, core=1.-smoothstep(.45,1.35,e), halo=exp(-e*.75)*.34, far=length(vP-uEye); oC=vec4(mix(vec3(1.,.70,.26),vec3(1.,.95,.80),core),max(core*.85,halo)*vA*uShow*smoothstep(uNear.x,uNear.y,far)*(1.-smoothstep(uFar.x,uFar.y,far))*(1.-clamp(texture(tCover,u).a,0.,1.))); }`;
+  float e=abs(vE)*4.5, core=1.-smoothstep(.45,1.35,e), halo=exp(-e*.75)*.34, far=length(vP-uEye); oC=vec4(mix(vec3(1.,.70,.26),vec3(1.,.95,.80),core),max(core*.85,halo)*vA*uShow*smoothstep(vS.x,vS.y,far)*(1.-smoothstep(vS.z,vS.w,far))*(1.-(vP.y>uSea?0.:clamp(texture(tCover,u).a,0.,1.)))); }`;
 
 export class Marks {
   // glow: how strongly the ground beside the line is tinted, and how bold the line itself is
@@ -54,16 +54,16 @@ export class Marks {
   }
   // The lines of light in the air (rise).
   lift(list) { this.aloft = list.some(m => m.rise.aloft);
-    const A = [], B = [], add = (p, q, a = 1, b = 1) => { A.push(p[0], p[2], -p[1], a); B.push(q[0], q[2], -q[1], b); };
-    for (const { outline, rise: r } of list) {
+    const A = [], B = [], C = []; let span; const add = (p, q, a = 1, b = 1) => { C.push(...span); A.push(p[0], p[2], -p[1], a); B.push(q[0], q[2], -q[1], b); };
+    for (const { outline, rise: r } of list) { span = [...(r.near || [70, 125]), ...(r.far || [500, 900])]; // each mark fades at its own distances
       for (const l of r.lines || []) l.slice(1).forEach((q, i) => add(l[i], q));
       for (const [x, y] of r.posts || []) add([x, y, r.from], [x, y, r.to], .55, 1); for (const z of r.rings || []) outline.forEach((a, i) => { const b = outline[(i + 1) % outline.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 20)), at = k => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, z]; for (let k = 0; k < n; k++) add(at(k), at(k + 1)); });
     }
-    if (!A.length) return; const g = new THREE.InstancedBufferGeometry(); g.setIndex([0, 1, 2, 2, 1, 3]); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, -1, 0, 1, -1, 0, 0, 1, 0, 1, 1, 0]), 3)); g.setAttribute('one', new THREE.InstancedBufferAttribute(new Float32Array(A), 4)); g.setAttribute('two', new THREE.InstancedBufferAttribute(new Float32Array(B), 4)); g.instanceCount = A.length / 4;
-    this.air = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: RISE, fragmentShader: LIGHT, uniforms: { tDepth: { value: null }, tCover: { value: null }, uPx: { value: new THREE.Vector2() }, uBack: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, uShow: { value: 1 }, uNear: { value: new THREE.Vector2(...(list.find(m => m.rise.near)?.rise.near || [70, 125])) }, uFar: { value: new THREE.Vector2(...(list.find(m => m.rise.far)?.rise.far || [500, 900])) } }, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); this.air.frustumCulled = false; this.scene.add(this.air);
+    if (!A.length) return; const g = new THREE.InstancedBufferGeometry(); g.setIndex([0, 1, 2, 2, 1, 3]); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, -1, 0, 1, -1, 0, 0, 1, 0, 1, 1, 0]), 3)); g.setAttribute('one', new THREE.InstancedBufferAttribute(new Float32Array(A), 4)); g.setAttribute('two', new THREE.InstancedBufferAttribute(new Float32Array(B), 4)); g.setAttribute('span', new THREE.InstancedBufferAttribute(new Float32Array(C), 4)); g.instanceCount = A.length / 4;
+    this.air = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: RISE, fragmentShader: LIGHT, uniforms: { tDepth: { value: null }, tCover: { value: null }, uPx: { value: new THREE.Vector2() }, uBack: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, uShow: { value: 1 }, uSea: { value: 1e9 } }, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); this.air.frustumCulled = false; this.scene.add(this.air);
   }
   // After the finished picture is on the screen. depth: the depth it was drawn with; cover: walkers drawn on top of it; w by h.
   draw(gl, camera, depth, cover, w, h, aloft) {
-    if (!(this.mesh || this.air) || !this.show || aloft && !this.aloft) return; if (this.mesh) this.mesh.visible = !aloft; for (const m of [this.mesh, this.air]) if (m) { const u = m.material.uniforms; u.tDepth.value = depth; u.tCover.value = cover; u.uPx.value.set(1 / w, 1 / h); u.uBack.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse); u.uEye.value.copy(camera.position); u.uShow.value = this.show; if (u.uGlow) u.uGlow.value = this.glow; } gl.setRenderTarget(null); gl.render(this.scene, camera);
+    if (!(this.mesh || this.air) || !this.show || aloft && !this.aloft) return; if (this.mesh) this.mesh.visible = !aloft; for (const m of [this.mesh, this.air]) if (m) { const u = m.material.uniforms; u.tDepth.value = depth; u.tCover.value = cover; u.uPx.value.set(1 / w, 1 / h); u.uBack.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse); u.uEye.value.copy(camera.position); u.uShow.value = this.show; if (u.uGlow) u.uGlow.value = this.glow; if (u.uSea) u.uSea.value = this.sea ?? 1e9; } gl.setRenderTarget(null); gl.render(this.scene, camera);
   }
 }

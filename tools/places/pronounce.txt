@@ -64,12 +64,14 @@ cemeteries s ˈ ɛ m ə t ˌ ɛ ɹ i z
 centimetres s ˈ ɛ n t ə m ˌ i ɾ ə ɹ z
 centuries s ˈ ɛ n ʧ ə ɹ i z
 chariots ʧ ˈ ɛ ɹ i ə t s
+chief's ʧ ˈ i f s
 chitragupta ʧ ˌ ɪ t ɹ ə ɡ ˈ ʊ p t ə
 cilicians s ə l ˈ ɪ ʃ ə n z
 cities s ˈ ɪ ɾ i z
 city's s ˈ ɪ T i z
 clerk's k l ˈ ɜ ɹ k s
 coedes s ˈ ɛ d ɛ s
+colonies k ˈ ɑ l ə n i z
 columns k ˈ ɑ l ə m z
 companions k ə m p ˈ æ n j ə n z
 completed k ə m p l ˈ i ɾ ᵻ d
@@ -121,6 +123,7 @@ existed ɪ ɡ z ˈ ɪ s t ᵻ d
 explains ɪ k s p l ˈ A n z
 families f ˈ æ m ə l i z
 father's f ˈ ɑ ð ə ɹ z
+fireplaces f ˈ I ə ɹ p l ˌ A s ᵻ z
 forests f ˈ ɔ ɹ ə s t s
 fountains f ˈ W n t ə n z
 friedrich f ɹ ˈ i d ɹ ɪ k
@@ -146,6 +149,7 @@ hour's ˈ W ə ɹ z
 huayna w ˈ I n ə
 hurst's h ˈ ɜ ɹ s t s
 ingstad ˈ ɪ ŋ s t ɑ d
+innu ˈ ɪ n u
 intihuatana ˌ ɪ n t i w ə t ˈ ɑ n ə
 ionians I ˈ O n i ə n z
 irdabama ˌ ɪ ɹ d ə b ˈ ɑ m ə
@@ -184,6 +188,8 @@ mau m ˈ W
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 mended m ˈ ɛ n d ᵻ d
 meritaten m ˌ ɛ ɹ ɪ t ˈ ɑ t ə n
+mi'kmaw m ˈ ɪ ɡ m W
+mi'sel m ˈ i s ə l
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
 minutes m ˈ ɪ n ə t s
 mithra m ˈ ɪ θ ɹ ə
@@ -272,6 +278,7 @@ sealed s ˈ i ᵊ l d
 seals s ˈ i l z
 season's s ˈ i z ᵊ n z
 settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
+shanawdithit ʃ ˌ ɑ n ə d ˈ ɪ θ ɪ t
 shapur ʃ ɑ p ˈ ʊ ɹ
 sherds ʃ ˈ ɜ ɹ d z
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
@@ -328,3 +335,4 @@ workmen's w ˈ ɜ ɹ k m ə n z
 workshops w ˈ ɜ ɹ k ʃ ˌ ɑ p s
 xella ʃ ˈ ɛ l ə
 xerxes z ˈ ɜ ɹ k s i z
+year's j ˈ ɪ ɹ z
