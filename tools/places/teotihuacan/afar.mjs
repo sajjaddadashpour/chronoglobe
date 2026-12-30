@@ -4,7 +4,8 @@
 // platforms along the street and every compound are guesses on a regular grid; place.json says so.
 import { readFileSync } from 'node:fs';
 import { carve, Geo, random } from '../lib.mjs';
-const land = JSON.parse(readFileSync(new URL('./terrain.json', import.meta.url)));
+import { settle } from './sun.mjs';
+const land = settle(JSON.parse(readFileSync(new URL('./terrain.json', import.meta.url))));
 const height = (x, y) => { const f = v => { let i = 0; while (i < land.xs.length - 2 && land.xs[i + 1] <= v) i++; return [i, (v - land.xs[i]) / (land.xs[i + 1] - land.xs[i])]; }, [c, u] = f(x), [r, v] = f(y), h = land.h; return (h[r][c] * (1 - u) + h[r][c + 1] * u) * (1 - v) + (h[r + 1][c] * (1 - u) + h[r + 1][c + 1] * u) * v; };
 export const materials = { street: { colour: 'ddd2bd', surface: 'plaster', rough: .9 }, crown: { colour: '5d7439', surface: 'cloth', rough: .85 } };
 const STREET = -767, WIDE = 24;
@@ -24,13 +25,6 @@ export function build(S) {
         for (const s of [-1, 1]) { const s0 = s * half, s1 = s * (half + .12 * half + .5), [c, d] = s > 0 ? [s0, s1] : [s1, s0], l = .9; g.quad(P(r0 + .6, c, z0 + l), P(r0 + .6, d, z0 + l), P(r1, d, z1 + l), P(r1, c, z1 + l)); g.quad(P(r0 + .6, d, z0), P(r1, d, z1 - .5), P(r1, d, z1 + l), P(r0 + .6, d, z0 + l)); g.quad(P(r1, c, z1 - .5), P(r0 + .6, c, z0), P(r0 + .6, c, z0 + l), P(r1, c, z1 + l)); g.quad(P(r0 + .6, c, z0), P(r0 + .6, d, z0), P(r0 + .6, d, z0 + l), P(r0 + .6, c, z0 + l)); } }
     }
     if (temple && w) { const q = Math.max(1 - (n - 1 + lean) / n, .14), A = a * q * .62, B = b * q * .62, h = Math.min(5.5, 2.6 + A * .3), t = z + up; w.box(x - A, x + A, y - B, y + B, t, t + h); g.box(x - A - .25, x + A + .25, y - B - .25, y + B + .25, t + h, t + h + .9); g.box(x - A - .06, x + A + .06, y - B - .06, y + B + .06, t, t + .9); } };
-  if (S.has('sun-pyramid')) { // what can't be seen from the house: the stair on the west side, pale edges, and the west side of the platform round it
-    const w = S.mesh('sun-pyramid', 'plaster'), r = S.mesh('sun-pyramid', 'redplaster'), G = height(-518.7, -292.4), y0 = -292.4, tops = [[-603.5, -433.8, -376, -208.7, 16.5], [-575.3, -462.1, -348.1, -236.6, 33], [-550.5, -486.9, -323.7, -261, 49.5], [-537.4, -499.9, -310.7, -274, 66]], feet = [-631.8, -596.5, -568.2, -547];
-    for (const [a, b, c, d, z] of tops) for (const q of [[a - .5, b + .5, c - .5, c + 1.6], [a - .5, b + .5, d - 1.6, d + .5], [a - .5, a + 1.6, c, d], [b - 1.6, b + .5, c, d]]) w.box(...q, G + z - 1.6, G + z + .25);
-    tops.forEach(([a, , , , z], i) => { const x0 = feet[i] - 5, z0 = i ? tops[i - 1][4] : 0, half = [17, 14, 11, 8][i], m = 15; for (let k = 0; k < m; k++) { const p = x0 + (a + .4 - x0) * k / m, q = x0 + (a + .4 - x0) * (k + 1) / m, h0 = G + z0 + (z - z0) * k / m, h1 = G + z0 + (z - z0) * (k + 1) / m + .12; w.box(p, a + .5, y0 - half, y0 + half, h0, h1); }
-      for (const s of [-1, 1]) { const c = y0 + s * half, d = c + s * 2.4, lo = Math.min(c, d), hi = Math.max(c, d), l = 1.3; const A = [x0 + 1, G + z0], B = [a + .5, G + z]; r.quad([A[0], lo, A[1] + l], [B[0], lo, B[1] + l], [B[0], hi, B[1] + l], [A[0], hi, A[1] + l]); r.quad([A[0], hi, A[1]], [A[0], hi, A[1] + l], [B[0], hi, B[1] + l], [B[0], hi, B[1] - 2]); r.quad([A[0], lo, A[1]], [B[0], lo, B[1] - 2], [B[0], lo, B[1] + l], [A[0], lo, A[1] + l]); r.quad([A[0], hi, A[1]], [A[0], lo, A[1]], [A[0], lo, A[1] + l], [A[0], hi, A[1] + l]); } });
-    for (const q of [[y0 - 187.5, y0 - 34], [y0 + 34, y0 + 187.5]]) w.box(-706.2, -671.2, ...q, G - 1, G + 6);
-  }
   { const g = S.mesh('moon-pyramid', 'redplaster'), x = -770, y = 480, z = height(x, y); stepped(g, x, y, z - 1, 73.5, 65, 44, 4, { of: 'moon-pyramid', stair: 3 }); stepped(g, x, y - 76, z - 1, 23, 25, 20, 4, { of: 'moon-pyramid', stair: 3 }); }
   { const g = S.mesh('great-street', 'street'), r = S.mesh('great-street', 'redplaster'), n = 34; // a floor of plaster, and temple platforms on both sides
     for (let i = 0; i < n; i++) { const y0 = 330 - i * 62, y1 = y0 - 62, z0 = height(STREET, y0) + .35, z1 = height(STREET, y1) + .35; g.quad([STREET - WIDE, y1, z1], [STREET + WIDE, y1, z1], [STREET + WIDE, y0, z0], [STREET - WIDE, y0, z0]); }

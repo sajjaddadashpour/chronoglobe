@@ -87,6 +87,11 @@
     34,
     1.1
    ],
+   "seen": [
+    -620,
+    -292,
+    190
+   ],
    "clear": [
     -450,
     -100,
@@ -94,12 +99,22 @@
    ]
   },
   "surfaces": true,
+  "weather": {
+   "sunred": {
+    "foot": 0.25,
+    "rain": 0.9
+   },
+   "sundark": {
+    "rain": 0.6
+   }
+  },
   "shadow": {
    "at": [
     5,
     0
    ],
-   "r": 112
+   "r": 112,
+   "follow": true
   },
   "air": 1,
   "flame": 0.24,
@@ -223,6 +238,15 @@
       ]
      },
      "surfaces": true,
+     "weather": {
+      "sunred": {
+       "foot": 0.25,
+       "rain": 0.9
+      },
+      "sundark": {
+       "rain": 0.6
+      }
+     },
      "shadow": {
       "at": [
        4,
@@ -305,11 +329,11 @@
   }
  },
  "made_from": {
-  "before": "d2374ffa3e36cb6cbc37e3988cd0728c7e48180dcacc7ee06b65b50385e1e386",
-  "complete": "f12119086b8dd956bd8d9150b1c0195df66e419842814158e6d073a10e326dbd",
-  "after": "99eaf113d95b85645d8c83cc4f0ae3d80803c0665c138f5de58fdb917697ca74"
+  "before": "d10d0a61de3e062273f753a71ddb864c47a94fb875e05c3bf048109287fce88e",
+  "complete": "93cbacef1b7d3042ab46ef7b5c5096a0e2a9ae20f731f1a597dabe517de0e23d",
+  "after": "46fc6f65a75078ecc03bb4713ffff442f0777248d2b60a0218f0623e0bd10983"
  },
  "fine": {
-  "complete": "f12119086b8dd956bd8d9150b1c0195df66e419842814158e6d073a10e326dbd"
+  "complete": "93cbacef1b7d3042ab46ef7b5c5096a0e2a9ae20f731f1a597dabe517de0e23d"
  }
 }

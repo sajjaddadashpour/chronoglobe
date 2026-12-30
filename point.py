@@ -225,8 +225,10 @@ def page(lat, lon):
          f'<p class="fine"><a href="{address(lat, lon)[:-1]}.json">The same as data</a> · <a href="/at/">Another point</a></p>']
     if entries:
         b.append(f'<details><summary>Corrections that touch these places in these years ({len(entries)})</summary>{cite.change_list(entries)}</details>')
-    b.append('<p>Something wrong here? <a href="https://github.com/sajjaddadashpour/chronoglobe/blob/main/STARTER-TASKS.md">Starter task C12</a> says how to mend '
-             'a map, and what a correction needs: one place, one map year and two sources.</p>')
+    import reports      # it reads this module
+    b.append(reports.form('at', address(lat, lon)[4:-1], [(y, reports.words(s['shown'])) for s in rows for y in s['years']])
+             + '<p class="fine">Do you have two sources? <a href="https://github.com/sajjaddadashpour/chronoglobe/blob/main/STARTER-TASKS.md">Starter task C12</a> '
+             'says how to mend a map yourself.</p>')
     b.append(cite.keep_block(title, url, '; '.join(f'{cite.fmt_year(s["years"][0])}: {" and ".join(n or "no name" for n in s["shown"]) or "nothing"}' for s in rows)))
     b.append(cite.cite_block(title, url, cite.last_changed(entries)))
     return cite.page(title, url, ''.join(b), [('robots', 'noindex')])

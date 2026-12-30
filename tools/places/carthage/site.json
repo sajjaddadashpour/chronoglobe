@@ -1,4 +1,5 @@
 {
+ "solid": true,
  "_doc": "The hours, the traced light and the look of this place. bake.py copies view into light.json. The harbour is seen in the morning, the city on the afternoon of the same day (hours).",
  "light": {
   "why": "Our choice: about nine on a clear morning in late spring. The sun stands over the gulf in the east.",

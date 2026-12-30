@@ -37,24 +37,26 @@ function chariot(put) {
   const D = (t, k = 1) => { const a = (t - .5) * Math.PI; return [.02 + .50 * Math.cos(a) ** .55 * k, .50 * Math.sign(a) * Math.abs(Math.sin(a)) ** .8 * k]; };
   rod(g.wood, [...arc(t => [...D(t), FLOOR - .02], 36), [.02, -.5, FLOOR - .02]], .024, 10);
   g.hide.sheet(26, 10, (u, v) => { const [x, y] = D(u, 1), k = 1 - v; return [mix(.03, x, k), y * k, FLOOR - .012 + .004 * Math.sin(u * 90) * Math.sin(v * 40)]; }); g.hide.sheet(26, 4, (u, v) => { const [x, y] = D(1 - u, 1), k = 1 - v; return [mix(.03, x, k), y * k, FLOOR - .03]; });
-  // the body: a low curved wall covered with electrum, hammered into bands, spirals and rosettes
-  const top = t => FLOOR + .30 + .46 * ease(.02, .30, t) * ease(.98, .70, t), body = (off, f) => (u, v) => { const t = f ? 1 - u : u, [x, y] = D(t), z = mix(FLOOR - .01, top(t), v), n = [Math.cos((t - .5) * Math.PI), Math.sin((t - .5) * Math.PI)], h = z - FLOOR;
-    const p = t * 26, row = (z - FLOOR - .10) / .135, cx = (p + .5 * (Math.floor(row) & 1)) % 1 - .5, cy = row % 1 - .5, r = Math.hypot(cx, cy) * 2, ros = off > 0 && h > .10 && z < top(t) - .06 ? .0055 * Math.exp(-(((r - .55) / .16) ** 2)) + .007 * Math.exp(-((r / .20) ** 2)) + .003 * Math.cos(Math.atan2(cy, cx) * 8) * Math.exp(-(((r - .34) / .12) ** 2)) : 0, line = off > 0 ? .006 * (Math.exp(-(((h - .05) / .011) ** 2)) + Math.exp(-(((top(t) - z - .035) / .011) ** 2))) : 0;
-    return [x + n[0] * (off + ros + line), y + n[1] * (off + ros + line), z]; };
-  g.el.sheet(300, 46, body(.012, 0)); g.red.sheet(40, 5, body(-.004, 1));
-  rod(g.gold, arc(t => { const [x, y] = D(t); return [x, y, top(t)]; }, 60), .017, 10); for (const t of [.22, .5, .78]) { const [x, y] = D(t); rod(g.gold, [[x * 1.03, y * 1.03, FLOOR - .02], [x * 1.035, y * 1.035, top(t)]], .013, 8); }
+  // the body: a low curved wall. Its hammered and inlaid skin, with the disc of the sun, lies over it (royal.py)
+  const top = t => FLOOR + .30 + .46 * ease(.02, .30, t) * ease(.98, .70, t), body = (off, f) => (u, v) => { const t = f ? 1 - u : u, [x, y] = D(t), n = [Math.cos((t - .5) * Math.PI), Math.sin((t - .5) * Math.PI)]; return [x + n[0] * off, y + n[1] * off, mix(FLOOR - .01, top(t), v)]; };
+  g.el.sheet(60, 6, body(.009, 0)); g.red.sheet(40, 5, body(-.004, 1));
+  rod(g.gold, arc(t => { const [x, y] = D(t); return [x, y, top(t)]; }, 60), .017, 10);
   // the pole: under the floor, then up to the yoke
-  const pole = arc(t => [mix(.02, 2.55, t), 0, mix(W + .03, 1.36, ease(.18, 1.02, t))], 24); rod(g.wood, pole, arc(t => .036 - .012 * t, 24), 12); for (const k of [6, 8, 23]) rod(g.gold, [pole[k], pole[k + 1]], .033, 12);
-  rod(g.wood, arc(t => { const y = mix(-.86, .86, t); return [2.55 - .10 * Math.abs(y) ** 2, y, 1.39 + .05 * Math.cos(y * 4.4)]; }, 30), arc(t => .026 - .010 * Math.abs(t * 2 - 1) ** 3, 30), 12); for (const s of [-1, 1]) rod(g.gold, [[2.48, s * .86, 1.35], [2.46, s * .90, 1.37], [2.46, s * .93, 1.42]], [.02, .024, .008], 10);
+  const pole = arc(t => [mix(.02, 2.55, t), 0, mix(W + .03, 1.43, ease(.18, 1.02, t))], 24); rod(g.wood, pole, arc(t => .036 - .012 * t, 24), 12); for (const k of [6, 8, 23]) rod(g.gold, [pole[k], pole[k + 1]], .033, 12);
+  rod(g.wood, arc(t => { const y = mix(-.86, .86, t); return [2.55 - .10 * Math.abs(y) ** 2, y, 1.46 + .05 * Math.cos(y * 4.4)]; }, 30), arc(t => .026 - .010 * Math.abs(t * 2 - 1) ** 3, 30), 12); for (const s of [-1, 1]) rod(g.gold, [[2.48, s * .86, 1.42], [2.46, s * .90, 1.44], [2.46, s * .93, 1.49]], [.02, .024, .008], 10);
   // a bow case and a quiver on the sides
   for (const s of [-1, 1]) g.hide.sheet(16, 14, (u, v) => { const a = u * 6.2832, w = .5 + .5 * Math.sin(v * Math.PI) ** .7, x = mix(-.12, .52, v), z = mix(FLOOR + .02, FLOOR + .72, v); return [x + Math.cos(a) * .075 * w, s * .555 + Math.sin(a) * .026 * w * 1.1, z - Math.cos(a) * .06 * w]; }, true), rod(g.gold, [[-.10, s * .555, FLOOR + .04], [-.13, s * .555, FLOOR + .01]], [.042, .03], 10);
   put('chariotwood', g.wood); put('electrum', g.el); put('gold', g.gold); put('leather', g.hide); put('redpaint', g.red);
 }
 
-// Reins from the king's hands to the bits of the two horses. hands and bits are in the frame of the chariot.
+// Reins from the king's hands, through the ring at each saddle, to the bits. hands is in the frame of the chariot; RINGS holds, for each horse,
+// the left and right ring of the saddle and of the bit in the frame of that horse (stallions.py, fastenings()).
 export const HORSES = [[2.33, .50], [2.33, -.50]];
+const RINGS = [[[.225, .171, 1.363], [.225, -.152, 1.382], [1.026, .177, 1.427], [1.048, .069, 1.426]], [[.225, .171, 1.363], [.225, -.152, 1.382], [1.092, -.007, 1.456], [1.081, -.116, 1.455]]];
 function reins(put, hands) {
-  const g = new Geo(); for (const [i, [hx, hy]] of HORSES.entries()) for (const s of [-1, 1]) { const from = hands[i], ring = [hx + .26, hy + s * .03, 1.50], bit = [hx + 1.17, hy + s * .062, 1.47]; rod(g, arc(t => t < .7 ? from.map((v, k) => mix(v, ring[k], t / .7) - (k === 2 ? .10 * Math.sin(t / .7 * Math.PI) : 0)) : ring.map((v, k) => mix(v, bit[k], (t - .7) / .3) + (k === 1 ? s * .10 * Math.sin((t - .7) / .3 * Math.PI) : 0)), 30), .0058, 6); }
+  const g = new Geo(); for (const [i, [hx, hy]] of HORSES.entries()) for (const s of [0, 1]) { const from = hands[i], at = q => [hx + q[0], hy + q[1], q[2]], ring = at(RINGS[i][s]), bit = at(RINGS[i][s + 2]), out = s ? -1 : 1;
+    rod(g, arc(t => t < .7 ? from.map((v, k) => mix(v, ring[k], t / .7) - (k === 2 ? .09 * Math.sin(t / .7 * Math.PI) : 0)) : ring.map((v, k) => { const q = (t - .7) / .3; return mix(v, bit[k], q) + (k === 1 ? out * .085 * Math.max(0, Math.sin(q * Math.PI)) ** .8 : k === 2 ? -.05 * Math.sin(q * Math.PI) : 0); }), 40), .0058, 6); }
+  for (const h of hands) rod(g, arc(t => [h[0] - .02 - .05 * t, h[1] * (1 + .1 * t), h[2] - .02 - .30 * t + .03 * Math.sin(t * 6)], 14), .0058, 6); // the loose ends
   put('leather', g);
 }
 
@@ -124,7 +126,8 @@ export function company(at) {
   const r = q => q.map(v => typeof v === 'number' ? Math.round(v * 1000) / 1000 : v), camp = (name, u, v, tu, tv, up = 0) => { const [x, y] = inCamp(u, v), [a, b] = inCamp(tu, tv); return r([name, x, y, at(x, y) + up, Math.atan2(b - y, a - x)]); }, [cx, cy] = CAMP, cz = at(cx, cy);
   const plain = (name, x, y, tx, ty) => r([name, x, y, at(x, y), Math.atan2(ty - y, tx - x)]), rock = (name, u, d, tu, td, up) => { const [x, y] = atStela(u, d), [a, b] = atStela(tu, td); return r([name, x, y, STELA.z + up, Math.atan2(b - y, a - x)]); };
   return {
-    camp: [r(['king', ...inCamp(.16, 0), cz + FLOOR, TURN]), ...HORSES.map(([u, v]) => r(['horse', ...inCamp(u, v), cz, TURN])), camp('courtier', 3.9, 3.7, .3, 0), camp('courtier', 2.0, 4.6, .3, 0), camp('bowing', 5.4, 4.5, .3, 0), camp('bowing', .4, 4.3, .3, 0), camp('scribe', -1.5, 2.9, .3, .3),
+    royal: [r(['king', ...inCamp(.16, 0), cz + FLOOR, TURN]), ...HORSES.map(([u, v], i) => r([['stallion', 'second'][i], ...inCamp(u, v), cz, TURN])), r(['cab', cx, cy, cz, TURN])],
+    camp: [camp('courtier', 3.9, 3.7, .3, 0), camp('courtier', 2.0, 4.6, .3, 0), camp('bowing', 5.4, 4.5, .3, 0), camp('bowing', .4, 4.3, .3, 0), camp('scribe', -1.5, 2.9, .3, .3),
       camp('longhorn', 13.6, -9.6, 8, -5.5), camp('longhorn', 16.0, -8.6, 10, -4), camp('shorthorn', 11.2, -11.4, 7, -6), camp('shorthorn', 17.2, -11.4, 11, -7), ...[[8.9, 7.9, 0], [9.5, 8.6, 2], [8.5, 8.8, 4], [9.9, 7.7, 5], [9.1, 9.4, 1]].map(([u, v, t]) => camp('goose', u, v, u + Math.cos(t), v + Math.sin(t))),
       plain('measurer', 11.55, 14.35, -6, 13.86), plain('measurer', -4.6, 14.3, 13, 13.86)],
     cliff: [rock('upper', 0, -PANEL.deep + .035, 0, 9, PANEL.foot + PANEL.high / 2), rock('lower', 0, -PANEL.deep + .035, 0, 9, PANEL.foot), rock('carver', -.12, .085, -.12, -3, STAGE), rock('scribe', -1.9, 2.5, -.6, 0, 0)],

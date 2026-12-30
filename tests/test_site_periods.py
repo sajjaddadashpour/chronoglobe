@@ -72,6 +72,12 @@ class Page(unittest.TestCase):
         self.assertIn('We have not recorded which statement', cite.site_page('skara-brae'))
         self.assertIn('None recorded here yet', cite.site_page('skara-brae'))
 
+    def test_where_the_point_comes_from(self):
+        page = cite.site_page('chang-an')
+        self.assertIn('Position: 34.2475, 108.9100, set by hand', page)
+        self.assertNotIn('108.9100, from', page)
+        self.assertIn(', from <a href="https://www.wikidata.org/wiki/Q1581555">Wikidata', cite.site_page('tepe-sialk'))
+
     def test_every_site_page_still_builds(self):
         for slug in cite.SITE_SLUGS:
             self.assertIn('Breaks and later people', cite.site_page(slug) or 'Breaks and later people')
