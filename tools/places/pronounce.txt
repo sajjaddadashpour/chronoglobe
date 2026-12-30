@@ -30,6 +30,7 @@ aztecs ˈ æ z t ˌ ɛ k s
 babies b ˈ A b i z
 babylonians b ˌ æ b ə l ˈ O n i ə n z
 bactrians b ˈ æ k t ɹ i ə n z
+baekje b ˈ ɛ k ʤ ˌ ɛ
 bai b ˈ I
 bakun b ˌ ɑ k ˈ u n
 banghwasuryujeong b ˌ ɑ ŋ h w ɑ s ˌ u ɹ j u ʤ ˈ ʌ ŋ
@@ -52,6 +53,7 @@ bingham's b ˈ ɪ ŋ ə m z
 birgitta b ɪ ɹ ɡ ˈ i t ə
 blankets b l ˈ æ ŋ k ᵻ t s
 bluestones b l ˈ u s t ˌ O n z
+bodhisena b ˌ O d i s ˈ A n ə
 bosi b ˈ O s ˌ i
 brackets b ɹ ˈ æ k ə t s
 bueong b ˈ u ʌ ŋ
@@ -78,6 +80,7 @@ chang'an ʧ ˌ ɑ ŋ ˈ ɑ n
 chariots ʧ ˈ ɛ ɹ i ə t s
 cheng ʧ ˈ ʌ ŋ
 chitragupta ʧ ˌ ɪ t ɹ ə ɡ ˈ ʊ p t ə
+chogen ʧ ˈ O ɡ ɛ n
 chuke ʧ ˌ u k ˈ ʌ
 cilicians s ə l ˈ ɪ ʃ ə n z
 cities s ˈ ɪ ɾ i z
@@ -163,9 +166,11 @@ gets ɡ ˈ ɛ t s
 geun ɡ ˈ ʊ n
 glaize ɡ l ˈ ɛ z
 goldsmiths ɡ ˈ O l d s m ɪ θ s
+goodwin ɡ ˈ ʊ d w ɪ n
 governors ɡ ˈ ʌ v ᵊ n ə ɹ z
 grandparents ɡ ɹ ˈ æ n d p ˌ ɛ ɹ ə n t s
 gudrid ɡ ˈ u d ɹ ɪ d
+gyoki ɡ j ˈ O k i
 hadasht h ə d ˈ ɑ ʃ t
 hairpins h ˈ ɛ ɹ p ˌ ɪ n z
 hannibal's h ˈ æ n ᵻ b ə l z
@@ -203,11 +208,17 @@ karlsefni k ˈ ɑ ɹ l s ˌ ɛ v n i
 keepsakes k ˈ i p s ˌ A k s
 keunnomi k ˌ ʊ n n ˈ O m i
 kilometres k ə l ˈ ɑ m ə ɾ ə ɹ z
+kimimaro k ˌ i m i m ˈ ɑ ɹ O
 king's k ˈ ɪ ŋ z
+kokei k ˈ O k A
+kokei’s k ˈ O k A z
+koken k ˈ O k ɛ n
+komyo k ˈ O m j O
 krefter k ɹ ˈ ɛ f t ə ɹ
 kucha k ˈ u ʧ ə
 kuitems k ˈ Y t ə m z
 kuk k ˈ u k
+kuninaka k ˌ u n i n ˈ ɑ k ə
 kurtash k ˈ ʊ ɹ t ɑ ʃ
 kurukshetra k ˌ ʊ ɹ ʊ k ʃ ˈ A t ɹ ə
 l'anse l ˈ æ n s
@@ -215,6 +226,7 @@ lancel l ɑ n s ˈ ɛ l
 lanka l ˈ ɑ ŋ k ə
 leigh l ˈ i
 lifetimes l ˈ I f t ˌ I m z
+lin-yi l ˈ ɪ n ˈ i
 liquan l ˌ i ʧ w ˈ ɛ n
 lived l ˈ ɪ v d
 livingstone l ˈ ɪ v ɪ ŋ s t ə n
@@ -226,6 +238,7 @@ macedon m ˈ æ s ə d ˌ ɑ n
 machu m ˈ ɑ ʧ u
 mago m ˈ A ɡ O
 makes m ˈ A k s
+mamaro m ˈ ɑ m ə ɹ ˌ O
 man's m ˈ æ n z
 mangaji m ˈ ɑ ŋ ɑ ʤ i
 manseokgeo m ˈ ɑ n s ʌ k ɡ ˌ ʌ
@@ -247,12 +260,15 @@ mountains m ˈ W n t ə n z
 mulberries m ˈ ʌ l b ˌ ɛ ɹ i z
 mummies m ˈ ʌ m i z
 murals m j ˈ ʊ ɹ ᵊ l z
+mutsu m ˈ u t s u
 nabataeans n ˌ æ b ə t ˈ i ə n z
 nakht n ˈ ɑ k t
 nakht's n ˈ ɑ k t s
 nakhtpaaten n ˌ ɑ k t p ə ˈ ɑ t ə n
 narseh n ˈ ɑ ɹ s ə
 newcomers n ˈ u k ˌ ʌ m ə ɹ z
+nigatsu-do n i ɡ ˈ ɑ t s u d ˌ O
+nihongi n i h ˈ ɔ ŋ ɡ i
 nikon n ˈ I k ɑ n
 northwestern n ˌ ɔ ɹ θ w ˈ ɛ s t ə ɹ n
 noticed n ˈ O ɾ ə s t
@@ -260,6 +276,7 @@ nyang n j ˈ ɑ ŋ
 obodat ˌ O b O d ˈ ɑ t
 officers ˈ ɔ f ə s ə ɹ z
 offices ˈ ɔ f ə s ə z
+okuni O k ˈ u n i
 olives ˈ ɑ l ə v z
 opened ˈ O p ə n d
 openings ˈ O p ə n ɪ ŋ z
@@ -322,6 +339,7 @@ restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 ringbauer ɹ ˈ ɪ ŋ b W ə ɹ
 rivera ɹ ɪ v ˈ ɛ ɹ ə
 ruins ɹ ˈ u ˌ ɪ n z
+rushana ɹ u ʃ ˈ ɑ n ə
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
 sarsens s ˈ ɑ ɹ s ᵊ n z
 sasanian s ə s ˈ A n i ə n
@@ -339,7 +357,11 @@ seung s ˈ ʊ ŋ
 shapur ʃ ɑ p ˈ ʊ ɹ
 sherds ʃ ˈ ɜ ɹ d z
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
+shoku ʃ ˈ O k u
+shomu ʃ ˈ O m u
+shosoin ʃ ˈ O s O ˌ ɪ n
 shouted ʃ ˈ W T ᵻ d
+shuni-e ʃ ˈ u n i ˌ A
 sistan s ˌ ɪ s t ˈ ɑ n
 siwolsoe ʃ ˈ i w ʌ l s w ˌ ɛ
 skeletons s k ˈ ɛ l ə t ᵊ n z
@@ -358,6 +380,7 @@ suwon s ˈ u w ˌ ʌ n
 swindongi s w ˈ i n d ˌ O ŋ i
 syam s i ˈ ɑ m
 syllaeus s ᵻ l ˈ A ə s
+takechi t ɑ k ˈ A ʧ i
 tamukkan t ˈ ɑ m ʊ k ˌ ɑ n
 tanit t ˈ ɑ n ɪ t
 taube t ˈ W b
@@ -367,6 +390,7 @@ thaiis θ ˈ A ə s
 thirties θ ˈ ɜ ɹ ɾ i z
 thorhall θ ˈ ɔ ɹ h ˌ ɔ l
 tickets t ˈ ɪ k ə t s
+todaiji t ˈ O d I ʤ i
 today's t ə d ˈ A z
 towards t ˈ ɔ ɹ d z
 tower's t ˈ W ə ɹ z

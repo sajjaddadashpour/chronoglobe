@@ -127,7 +127,7 @@ def triangles(folder, phase, close=False, without=()):
     shapes = {n['name']: n for n in s['nodes']}
     mats = {m['name']: c for m, c in zip(j['materials'], colour)}
     for q in j['scenes'][0]['extras']['props']:
-        if q['element'] in ('people', 'workers') or q['shape'] in without:
+        if q['element'] in ('people', 'workers') or q['shape'] in without or q['shape'] + '_far' not in shapes:  # what is not among the sculptures is a person, who moves
             continue
         n = shapes[q['shape'] + '_far']
         prim, a = s['meshes'][n['mesh']]['primitives'][0], np.array(q['at'], np.float32)

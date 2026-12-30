@@ -1,0 +1,8 @@
+{
+ "_doc": "The Great Buddha, for tools/places/pieces.py. buddha.py sculpts it in three states, each into its own folder: python3.13 tools/places/todaiji/buddha.py. instead: our simple figure, which stands there until the fine one has loaded.",
+ "pieces": [
+  { "name": "buddha-new", "groups": ["buddha-new-head", "buddha-new-body"], "instead": "greatbuddha", "element": "buddha", "material": "figure", "at": [0, 1.5, 6.95], "phases": ["complete"], "near": 400, "plain": true, "pixels": 2048, "quality": { "colour": 80, "form": 66 } },
+  { "name": "buddha-clay", "groups": ["buddha-clay-head", "buddha-clay-body"], "instead": "greatbuddha", "element": "buddha-clay", "material": "figureclay", "at": [0, 1.5, 6.95], "phases": ["building"], "near": 400, "plain": true, "pixels": 2048, "quality": { "colour": 80, "form": 66 } },
+  { "name": "buddha-now", "groups": ["buddha-now-head", "buddha-now-body"], "instead": "greatbuddha-now", "element": "buddha-now", "material": "figureold", "at": [0, 1.5, 6.95], "phases": ["after"], "near": 400, "plain": true, "pixels": 2048, "quality": { "colour": 80, "form": 66 } }
+ ]
+}

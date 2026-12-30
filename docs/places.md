@@ -688,3 +688,20 @@ The first stops say where this is, who built it and why.
 - King Jeongjo is not shown.
 - The murmur (`voices.py`): everyday Korean words in an order without sense, spoken by Supertonic 2, a Korean voice (model under OpenRAIL-M). No speaker of Korean has heard it, nor the Korean names in the guide. The music is ours.
 - To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
+
+## Todaiji: sources and what still needs checking
+
+Todaiji in Nara, Japan, and its Great Buddha: the casting yard on an autumn morning of 748 (8 stops), the day the eyes were painted, 26 May 752 (11 stops), and today (6 stops).
+Each date opens with a flight over the wooded hills, with the capital Heijo (or the Nara of today) on the plain. It is told through the people of Japan who made it: Emperor Shomu's
+letter that asks for "one twig, one handful of earth", the monk Gyoki, the master Kuninaka no Kimimaro and the casters, after the smallpox of 735 to 737.
+
+- Size and shape of the first Buddha and the columns of the hall: the study of the Ikeuchi laboratory, University of Tokyo. The hall: the old tablet as printed in later studies (29 by 17 jo). How high it was is debated: about 37 or about 47 metres. We show the second and say so.
+- The day of 752 (order, counts, cord, brush, seats): a Japanese study of the ceremony, linked in `place.json`. The casting in eight rings behind a bank of earth: a study of the University of Tokyo. We read these in Japanese ourselves; no specialist has checked it.
+- Heights: Copernicus DEM GLO-30, smoothed. The capital: the published plan, squares of about 533 metres; every house is a guess.
+- Everything is modelled by us (`buddha.py` the figure in clay, new bronze and as it is now; `hall.mjs` both halls; `court.mjs` corridors, gates, stage, towers; `yard.mjs` the casting; `things.mjs` lotus, lantern, banners; `paint.py` the engraved petals; `people.py` 22 people; `life.mjs` who is where; `afar.mjs` city and woods; `sounds.py` and `music.py`). No photograph or scan is in the model, and no mask, lantern or petal is a copy of a real one.
+- The temple's own site says that images of Todaiji may not be used commercially. This walk uses none, and it holds for a free site. It is our reading, not legal advice.
+- Guesses: the place of furnaces, sheds and people, how the eyes were reached, how the cord ran and that it had four ends, colours of robes, how full the court was (the record counts about 10,000, we show some hundreds), which petals were engraved in 752, how far the gilding was.
+- Not shown, out of respect or because nobody knows: the old emperor, the empress, the monk with the brush.
+- The chant and the song of the bellows have no words and are ours. Nobody who knows Buddhist chant has judged them, and no speaker of Japanese has heard the names in the guide.
+- To check: no specialist has read the texts, and no real phone was used.
+- New in the shared tools: `aloft.land` may now lie below nought (`render.mjs`), so that hills above a plain keep free of fields. `clump()` in `todaiji/afar.mjs` draws woods as a bird sees them. `seated()` and `kesa()` in `todaiji/people.py` sit a figure down and lay a sewn mantle over one shoulder.

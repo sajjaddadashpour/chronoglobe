@@ -1,0 +1,111 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/todaiji/place.json": "aac333cf638da2448f61d34605f61a41a778b503a797500f12f17ae9a4a8f70c",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/todaiji/model.mjs": "e258436c628e8b30d1bd01cc450d9fd4d21e16864632ce934ae9f19cc953f47c",
+  "tools/places/todaiji/terrain.json": "ab9cabe6a2ea2aa9ccb10cd7033e08aaebc75cf78c14cd3d3ae1c5e3605cfa28",
+  "public/places/todaiji/reliefs.json": "4167a511fea82f15a7958c86c967ea56b3084a4405c91ac859fc87e6339fc3ed",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/todaiji/afar.mjs": "d84b9dee29e29447834056e816d4e216376f5c150a93f47717605bc0e62b48a4",
+  "tools/places/todaiji/court.mjs": "da08fc6ceffd7341ac9497ab5f7a9798de808729d310d297b1c01427165366a1",
+  "tools/places/todaiji/curls.json": "264fca2c707fb86fa4c010cbd939e0b390bf2a2c65c9faa2b7fb5ddd9e5a0ade",
+  "tools/places/todaiji/hall.mjs": "f18717b2fa08bd24673bb00b66fd5bfb0443c1511b42c5a26d39fd433fb12fe6",
+  "tools/places/todaiji/land.mjs": "4b170c2d7fb7ab0e5d7a8b1b85e3337fdbae7211b4677309cf8571e40461b889",
+  "tools/places/todaiji/life.mjs": "2635954f0d41720f06381e42de8c511c97587e84b7cec4e9919682c4d0955b79",
+  "tools/places/todaiji/outline.json": "596c9d8ecaf985a39f07cee4b17e0863220dab764766d6b78234408a29848f24",
+  "tools/places/todaiji/pieces.json": "5385443d2a06ecf99fe9f6eab5bfb33e408831ccdcb823dd4d26547a9c7047eb",
+  "tools/places/todaiji/things.mjs": "da22822743949a6dbe07133c47a35f3c31cccb21fa9c97376920116f82c7e652",
+  "tools/places/todaiji/trees.mjs": "2679d64c773b95b83b7d46b51d39f1bfc9eb1b5242d691d102a9da06f27c9e4d",
+  "tools/places/todaiji/yard.mjs": "1317bd9c62f9a4061a9f08da5817421fb7dc00660d663451c0c08c366c71e474",
+  "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8",
+  "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
+ },
+ "phases": {
+  "building": {
+   "elements": [
+    "bank",
+    "buddha-clay",
+    "furnaces",
+    "hokkedo",
+    "land",
+    "mould",
+    "planting",
+    "scaffold",
+    "sheds",
+    "stores",
+    "timber-yard",
+    "workers"
+   ],
+   "triangles": 4285128,
+   "bytes": 3267672,
+   "shape": "0f642a40a47ca3985ff41c13711460ad1e83f0f5f73767e8660657a4c716ac1a",
+   "files": {
+    "model-building.glb": "1e4c2e887734558102cb2813c33ca88646939fb654a1801368490a58ca85db35",
+    "walk-building.json": "9ea86a66bed8335ac0d181acac7ebe0f33179661effd728dddf0602b87f06d9d",
+    "afar-building.glb": "4836f0b269f7aaa451dd2684406f09998b1fb018ca508b0bcd9d710035d74772",
+    "nature-building.bin.gz": "91729ff3d9c74b6003eedb50149a07023645bd71abc0114481c99d3f400d2b8c"
+   }
+  },
+  "complete": {
+   "elements": [
+    "altar",
+    "banners",
+    "brush",
+    "buddha",
+    "cord",
+    "corridors",
+    "dancers",
+    "hall",
+    "hall-height",
+    "hokkedo",
+    "land",
+    "lantern",
+    "lotus",
+    "middle-gate",
+    "monks",
+    "offerings",
+    "people",
+    "planting",
+    "stage",
+    "west-tower"
+   ],
+   "triangles": 7978926,
+   "bytes": 4751116,
+   "shape": "73f9d27d678fc804099a6a7de301dfcace7acf2d049a5491473450464b8c658f",
+   "files": {
+    "model-complete.glb": "dede7fe8f83ed4361ad0410a31a5e7688a80012f5748593cb8a28599854b20ec",
+    "walk-complete.json": "dbba03e3999aa507cac3589e2b525918e1fc78e2c417f39ef0cc35b5adc97064",
+    "afar-complete.glb": "4af6dcf54ba751e74d6a51a15e0a00ecbd1f82bd627bd30b340a1d6d79a4d458",
+    "nature-complete.bin.gz": "f4be59f237f61f3e322e8ec8994ac2d4dad9264ceecd4b2d166ab603bbe755dd"
+   }
+  },
+  "after": {
+   "elements": [
+    "altar-now",
+    "animals",
+    "buddha-now",
+    "corridors-now",
+    "gate-now",
+    "hall-now",
+    "halo",
+    "hokkedo",
+    "land",
+    "lantern-now",
+    "lotus-now",
+    "planting",
+    "visitors"
+   ],
+   "triangles": 6950236,
+   "bytes": 4033944,
+   "shape": "05a443146b1ac12acd71297058bb0bc8a5ff07f21d6dbbbf10a0c25a81a3a542",
+   "files": {
+    "model-after.glb": "77778e8b4620281379515a64679018408023a864c23273e98c80f6f5836d1c1f",
+    "walk-after.json": "cb68fa37212e206df5e8042eba3be3b7e773b427850261837747790795c4a4a8",
+    "afar-after.glb": "b6c024e2a6b25ca61bc7fa07917501c8ab3049683ab0b9ef61bf98aebd07fc23",
+    "nature-after.bin.gz": "f8641210238d543633ebf163032e1c99a256226fb5018d804fdb5e30d2579045"
+   }
+  }
+ }
+}
