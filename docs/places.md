@@ -206,6 +206,19 @@ The menu has a slider, "Width of view" (70 to 150 percent of the usual view), fo
 visitor's device (`cg_wide`) and nowhere else. A guided stop's own `lens` still works on top of it. While the slider moves,
 the rest of the menu steps aside so the change can be seen.
 
+## How the guide behaves
+
+- **Picture, words and voice agree.** Choosing a stop shows its title at once, with "On the way there" and **Skip the walk**. The text and the voice
+  begin when the visitor stands there and faces the thing. Choosing another stop on the way ends the earlier walk and its clip. A stop chosen while the
+  opening flight is still in the air ends the flight; only the first stop is told on the way down. With reduced motion there is no walk at all.
+- The guided walk and the flight go by the clock, so a slow computer shows fewer pictures of them but does not take longer.
+- **Explore stories** on the start card and in the menu lists the `roads`. A guided stop within 18 m of a road's `mark` offers its question too.
+  A road that was entered from the guide keeps a button back to the very stop the visitor left.
+- Times joined by `onward` are the parts of one guide: the start card names them, and the count says "9 of 9, part 1 of 3".
+- **Hide the text** leaves the picture alone, with one button (or Escape) to bring everything back.
+- The last stop (`cg_walk_<slug>`) and the wish to read rather than listen (`cg_read`) are kept on the visitor's device and nowhere else. The start card then
+  offers to go on from there, and the menu can forget it.
+
 ## The place file
 
 It is made to be shared: a video story and the 3D place about one site should read the same dates,
@@ -231,11 +244,15 @@ phases and sources from it, so a correction shows in both.
   piece or a text, which then appears on the caption.
   A stop with `far: true` lies too far off to walk to: the guide sets the visitor down there, and the way goes on from there. A visitor can walk
   1,100 m from the middle of the plan; `S.nav.reach` in the building code sets another limit.
-- `guide` (optional): the spoken guide. `voice`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
+- `guide` (optional): the spoken guide. `voice`, `reader: "sentence"`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
   `respell`, how to say numbers, dates and names. After any change of words run
   `python3 tools/places/narrate.py <models> <slug>`; a test compares the clips with the text. The clips are fetched one at a
   time, and only after the visitor asked for the guide. Without sound, on "Read instead", or if a clip fails, the page shows the
   whole text. The guide also reads the cards of the `roads`; `tools/places/guide.py` lists every clip.
+  `reader: "sentence"` means that `tools/places/speech.py` found the sound of each word from its sentence ("they live here", "live
+  birds"; "one read it", "we can read it"). Guides recorded before 30 December 2026 lack it and say about one word in eight in the
+  wrong form, mostly "the", "a" and "to". To mend one, add the line to its `guide` and record it again. Names go in
+  `tools/places/pronounce.txt`; a word that still gets its other sound goes in `tools/places/phrases.txt`.
 - `marks` (optional): the line on the ground. Each has a `name`, an `outline` in plan metres, the `elements` it stands for,
   `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
   one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
