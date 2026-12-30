@@ -26,7 +26,7 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/strands.mjs` | hair on animals and straw on roofs, grown on their shapes when the place loads (see below) |
 | `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out. `materials` are for every phase; `added` (`{ phase: { name: ... } }`, optional) for one alone, so that the other phases, and the light stored for them, stay as they are |
 | `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
-| `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json` |
+| `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json`. `"solid": true` has `build.mjs` turn poles, trunks and rods right side out and close their ends (`solid.mjs`); bake the light again after setting it |
 | `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
 | `public/places/walkers.mjs` | people and animals that walk along a line, listed in the building code with `S.troupes.push` |
 | `public/places/sound.mjs` | wind, leaves, birds, the animals of the place, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |

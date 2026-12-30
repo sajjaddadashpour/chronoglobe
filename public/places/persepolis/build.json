@@ -9,7 +9,8 @@
   "tools/places/persepolis/terrain.json": "a6658b2f601c1d6275bdf6eb9c6c75c8143b1393a6b9aba162b09f33a5c5e42b",
   "public/places/persepolis/reliefs.json": "d28bccfa30ffc03282bdd9c7359dff79df98a47b58045ec8cf9c821d99c78ef5",
   "tools/places/persepolis/before.mjs": "79088382cb76dca9b345d1f9142183de86a3d9e6109bc55025ceea169ff30da8",
-  "tools/places/persepolis/pieces.json": "f8e4bb56c900d454984d470666a230d6412df218116ab81c5a83444871f511ce"
+  "tools/places/persepolis/pieces.json": "f8e4bb56c900d454984d470666a230d6412df218116ab81c5a83444871f511ce",
+  "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
  "phases": {
   "before": {
@@ -24,11 +25,11 @@
     "plants",
     "survey"
    ],
-   "triangles": 1812465,
-   "bytes": 2442520,
-   "shape": "36fd0818cb5c0a377edd98326823de16ea43c808dfddd089966f609092239654",
+   "triangles": 1833483,
+   "bytes": 2453788,
+   "shape": "167c54433f0f104fdeb61c64fee0c5e08a5b5766bd6dde7f4d14db6c58f30bdb",
    "files": {
-    "model-before.glb": "54df9138f724ec94aa1667fddfad12c8285e6bdc169cee936cccaa0e8f4484e3",
+    "model-before.glb": "ce0c5aa5bf0ec56f324790c23c3652868a2d4f125820f2e54ce53f424135e68a",
     "walk-before.json": "0dabe894f2abdb8b75f7b05c8b1086d2210257c61d280436adea09cd7003ee2d"
    }
   },
@@ -55,11 +56,11 @@
     "treasury",
     "tripylon-base"
    ],
-   "triangles": 5700092,
-   "bytes": 1791780,
-   "shape": "dd8e7a00c5333bdafca858a435ed2295540d55bc8c3354ef6798094a1b608fa0",
+   "triangles": 5741746,
+   "bytes": 1798900,
+   "shape": "2596bd8041efd7b2e78762a1cac7bc79dec8a43721d1b725a26d14464cb33a66",
    "files": {
-    "model-building.glb": "ddbdfd5d08d45647e40a849c87d4bbb27c1f917ff2905a8b3d24a5cd7b451074",
+    "model-building.glb": "5a654984ed9d78b4b4dc6e98e3376abd00d51a79dc920bd8d5f25e1cba8c47f5",
     "walk-building.json": "a1db85d0a474413d7ba8c81ee680d14e370dcf3ae5fb8c6cf28e2be9c576e1c1"
    }
   },
@@ -121,11 +122,11 @@
     "tripylon-frames",
     "tripylon-walls"
    ],
-   "triangles": 11618200,
-   "bytes": 4606536,
-   "shape": "ce607aca94eef5b539603a411d9251bf2367c3143e407e146ab70f773b771428",
+   "triangles": 11669826,
+   "bytes": 4638748,
+   "shape": "1154323a42c1ffda11428a6492a8c2491c060bee2b08a67713f83fd026f6dbf5",
    "files": {
-    "model-complete.glb": "810b060c911a5b32a59e1b0775ae66976bd906bda7495c59edc4c91a6074e337",
+    "model-complete.glb": "bfeb459fa2e606fea8dc6a10be1f1fc15056b53c43a7d0ee62722ec278457969",
     "walk-complete.json": "fd68b6c8d4ddb60aeab87f3e38627947f0ae6fa0a33fec72405af040dc239a9e"
    }
   },
@@ -172,11 +173,11 @@
     "tripylon-walls",
     "unfinished-gate"
    ],
-   "triangles": 7417394,
-   "bytes": 3557972,
-   "shape": "fa4d1c47175ed0a64941b0d1d59118409cf638c66da22544a8918b65e3612b6d",
+   "triangles": 7622410,
+   "bytes": 3573316,
+   "shape": "e1bd9b57b0eb609dcc18cf5880f851602588e1b647bfecbf069c971dfddace22",
    "files": {
-    "model-burned.glb": "44ff141e6087ea80ebd571292e0528754bc93ce1ef26175c939e1b02a2ad88df",
+    "model-burned.glb": "0311adf5c2af872093faa13ee061c6913310ee957246b65d9ce0f738546cd6a9",
     "walk-burned.json": "9d205ac78290c49a699973106a501e019f8972d1784f7359894b08669eb35f2a"
    }
   }

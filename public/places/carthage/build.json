@@ -11,13 +11,14 @@
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/carthage/city.mjs": "04dbda339f711b8d21eba74bb7a990c83f5b332b22ce4c648fdb481c91e09af7",
   "tools/places/carthage/facade.mjs": "72bc5a3ce4338c8d5afb124614d2344042c340db57496b4bd5a7f7a42af54ecc",
-  "tools/places/carthage/harbour.mjs": "c5dcfbccc39bd94e7c9737e3ee3da081199841684205f22c2d3c50985f4a89db",
+  "tools/places/carthage/harbour.mjs": "ef3dadc4556b765990ec70216ba55861e998cc5696cd167ade1ba996de450f82",
   "tools/places/carthage/land.mjs": "c962444b55953233e520ad8ea01d17276ed53d868ca78fb1be13d5c05ab9b0e0",
   "tools/places/carthage/life.mjs": "3b12cf7a566f7b09f453b9091e0478da01f321758d30988932938cfc87f86174",
   "tools/places/carthage/shapes.mjs": "6ca42662817f9e00ff34e77e79cea8bde7a79a3c0275fa6f31bdc249384645be",
   "tools/places/carthage/ships.mjs": "4fb3d1f712404862d06e0fa6799ef21e83a36c2d890d5244fa473156ba1da81a",
   "tools/places/carthage/siege.mjs": "beee52222e2728a565d0d4e8cac493df18481b7b962fedbc43e632b188266b8b",
-  "tools/places/carthage/today.mjs": "5202a72035a936fda56376cda0f2bac49a73e409a1ffc7f18ad3de3f0134662e"
+  "tools/places/carthage/today.mjs": "5202a72035a936fda56376cda0f2bac49a73e409a1ffc7f18ad3de3f0134662e",
+  "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
  "phases": {
   "before": {
@@ -29,11 +30,11 @@
     "sea",
     "slips"
    ],
-   "triangles": 354070,
-   "bytes": 809860,
-   "shape": "33a99bcc4c5a44fc5602bf718052f8c29351d9a5114287bf6582dfccac78b7ce",
+   "triangles": 362404,
+   "bytes": 853700,
+   "shape": "4dfcf88ab4875362593615f8d228c0cf5b59ef9b73201dac2539b73c1a5d07b1",
    "files": {
-    "model-before.glb": "b46b78dca7a84a1f7c47c9736495cc99ba93cf02750fb0184dd27e149bb2c850",
+    "model-before.glb": "94e44915d1af25bc6534fb7715caad93191220d52566194dcf775a0b5785b18c",
     "walk-before.json": "80e865e01e90b33767f4a82388927f83f0867a66e7f231dcfb8412175e5b1750",
     "nature-before.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
@@ -67,11 +68,11 @@
     "tophet",
     "town"
    ],
-   "triangles": 97909051,
-   "bytes": 8508848,
-   "shape": "90ceca4bc72d58b4f31256bf033be810a8758813e35c3bfeddbf0cbd307a3736",
+   "triangles": 102056159,
+   "bytes": 8712076,
+   "shape": "754daeb1c86ea5691251dec77087c9b3cd948b10d7749dea825d4b04430d0cd5",
    "files": {
-    "model-complete.glb": "e29e5a267fb8d664019c641f3ad145be98057e6393329442c9361aa15d6591fa",
+    "model-complete.glb": "19954ed6c9fd7bf4b36f8e6828485b7faf83ecd71f1ab92fb3ad082a9746d165",
     "walk-complete.json": "4c9c5f61b71cb090e9672c99b85691e6fe05296dc935d2fc2f90190b628543ac",
     "nature-complete.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
@@ -107,11 +108,11 @@
     "tophet",
     "town"
    ],
-   "triangles": 97053157,
-   "bytes": 8060524,
-   "shape": "e24ba1189cebcd8f783790c1e05276e23f6532ee7f8e4f9b741aacdd1d78dcf4",
+   "triangles": 101149989,
+   "bytes": 8267380,
+   "shape": "9436d7e5088a12e031894a5de90d3ac070e193e4874dd9486eb515a9f4987831",
    "files": {
-    "model-city.glb": "d880fee6515e7154a3cb610b9b6e4447a26f75852af1ef20ec3068060fd4482d",
+    "model-city.glb": "874d894b90da00d45087307dd39727060202388d94007e79f86c3e5e3e9430f4",
     "walk-city.json": "59423196fc883696c2c85e78914de107dc23e482d5f280b61ab4cace6d1b6dc5",
     "nature-city.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
@@ -144,11 +145,11 @@
     "town",
     "workshops"
    ],
-   "triangles": 97771287,
-   "bytes": 8217320,
-   "shape": "dc57885c8f12bf31b429610ab22c9ef086799186e64f3fcaf36ff0fc5cb3b57c",
+   "triangles": 101928791,
+   "bytes": 8454092,
+   "shape": "3e8c78e257c4462b91bf746299f43df94d3cb4fef914ca8237fb88fa172b571a",
    "files": {
-    "model-siege.glb": "45cf0730113e2051bb4057d7f02a6ec57b498f239d0e93a3fec30993a9743c2d",
+    "model-siege.glb": "560f2aaa10ed04d0c7f5decf0395bed0420a0a91e7527cbd591a0a93319b5afe",
     "walk-siege.json": "ffe84472f469f432d0aaa7dbe6a340c09ebfde091982bf4449f782c402a10ceb",
     "nature-siege.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
@@ -163,11 +164,11 @@
     "tophet",
     "villas"
    ],
-   "triangles": 13722936,
-   "bytes": 1379012,
-   "shape": "33b97d6fa79703c4ce40ed370ab4e8c2a73d642a71c0e80388a0ed8964f224af",
+   "triangles": 13787400,
+   "bytes": 1382212,
+   "shape": "a1f2415c5d288a2b14bf9daa0ea70c53a0a2217b445aaa50bf54970cf501a95e",
    "files": {
-    "model-after.glb": "02e75eef7ae2788fb2521546a72b39205c8bbd26375d172a727baff940be90f3",
+    "model-after.glb": "1898a02955ca9f90cb4c0c29c137351aa0b1cf8550518868e31da6c32478d1e1",
     "walk-after.json": "7b2a3f7e2e72d5253ea42ebfdac32b902b4951ad6eb8724890a8601fd527ab8b",
     "nature-after.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
