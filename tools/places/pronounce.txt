@@ -5,6 +5,7 @@ ahuramazda ə h ˌ ʊ ɹ ə m ˈ æ z d ə
 akhet ˈ ɑ k ə t
 akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
 ancestors ˈ æ n s ˌ ɛ s t ə ɹ z
+anfu ɑ n f ˈ u
 animals ˈ æ n ə m ᵊ l z
 ann ˈ æ n
 antipas ˈ æ n t ə p ˌ æ s
@@ -12,6 +13,7 @@ antiquities æ n t ˈ ɪ k w ə T i z
 apadana ˌ æ p ə d ˈ ɑ n ə
 appian ˈ æ p i ə n
 arabians ə ɹ ˈ A b j ə n z
+arabs ˈ ɛ ɹ ə b z
 arachosians ˌ æ ɹ ə k ˈ O ʒ ə n z
 archaeologists ˌ ɑ ɹ k i ˈ ɑ l ə ʤ ᵻ s t s
 aretas ˈ æ ɹ ə t ə s
@@ -29,6 +31,7 @@ aztecs ˈ æ z t ˌ ɛ k s
 babies b ˈ A b i z
 babylonians b ˌ æ b ə l ˈ O n i ə n z
 bactrians b ˈ æ k t ɹ i ə n z
+bai b ˈ I
 bakun b ˌ ɑ k ˈ u n
 bank's b ˈ æ ŋ k s
 basins b ˈ A s ə n z
@@ -48,14 +51,20 @@ bingham b ˈ ɪ ŋ ə m
 bingham's b ˈ ɪ ŋ ə m z
 birgitta b ɪ ɹ ɡ ˈ i t ə
 bluestones b l ˈ u s t ˌ O n z
+bosi b ˈ O s ˌ i
+brackets b ɹ ˈ æ k ə t s
+bukhara b u k ˈ ɑ ɹ ə
 bull's b ˈ ʊ l z
 butternuts b ˈ ʌ ɾ ə ɹ n ˌ ʌ t s
+buzheng b ˌ u ʤ ˈ ʌ ŋ
 byrsa b ˈ ɜ ɹ s ə
+cao t s ˈ W
 cappadocians k ˌ æ p ə d ˈ O ʃ ə n z
 caravans k ˈ æ ɹ ə v ˌ æ n z
 carians k ˈ ɛ ɹ i ə n z
 carpets k ˈ ɑ ɹ p ə t s
 carries k ˈ ɛ ɹ i z
+carrying k ˈ ɛ ɹ i ɪ ŋ
 carthaginians k ˌ ɑ ɹ θ ə ʤ ˈ ɪ n i ə n z
 carthago k ɑ ɹ t ˈ ɑ ɡ O
 catapults k ˈ æ t ə p ˌ ʌ l t s
@@ -63,8 +72,10 @@ cato k ˈ A t O
 cemeteries s ˈ ɛ m ə t ˌ ɛ ɹ i z
 centimetres s ˈ ɛ n t ə m ˌ i ɾ ə ɹ z
 centuries s ˈ ɛ n ʧ ə ɹ i z
+chang'an ʧ ˌ ɑ ŋ ˈ ɑ n
 chariots ʧ ˈ ɛ ɹ i ə t s
 chitragupta ʧ ˌ ɪ t ɹ ə ɡ ˈ ʊ p t ə
+chuke ʧ ˌ u k ˈ ʌ
 cilicians s ə l ˈ ɪ ʃ ə n z
 cities s ˈ ɪ ɾ i z
 city's s ˈ ɪ T i z
@@ -73,6 +84,7 @@ coedes s ˈ ɛ d ɛ s
 columns k ˈ ɑ l ə m z
 companions k ə m p ˈ æ n j ə n z
 completed k ə m p l ˈ i ɾ ᵻ d
+computer's k ə m p j ˈ u ɾ ə ɹ z
 copied k ˈ ɑ p i d
 copies k ˈ ɑ p i z
 countries k ˈ ʌ n t ɹ i z
@@ -100,6 +112,7 @@ diviners d ə v ˈ I n ə ɹ z
 dna d ˌ i ˌ ɛ n ˈ A
 dogs d ˈ ɔ ɡ z
 doorways d ˈ ɔ ɹ w ˌ A z
+dou d ˈ O
 doubted d ˈ W t ᵻ d
 druids d ɹ ˈ u ᵻ d z
 durrington d ˈ ʌ ɹ ɪ ŋ t ə n
@@ -108,11 +121,14 @@ eagle's ˈ i ɡ ə l z
 eaton ˈ i t ə n
 eaton's ˈ i t ə n z
 egyptians ə ʤ ˈ ɪ p ʃ ə n z
+eighties ˈ A ɾ i z
 eirik ˈ A ɹ ɪ k
 elissa ɛ l ˈ ɪ s ə
+emperor's ˈ ɛ m p ə ɹ ə ɹ z
 engineers ˌ ɛ n ʤ ə n ˈ ɪ ɹ z
 enslaved ᵻ n s l ˈ A v d
 erich ˈ ɛ ɹ ɪ k
+eunuchs j ˈ u n ə k s
 europeans j ˌ ʊ ɹ ə p ˈ i ə n z
 events ᵻ v ˈ ɛ n t s
 excavated ˈ ɛ k s k ə v ˌ A ɾ ᵻ d
@@ -121,12 +137,17 @@ existed ɪ ɡ z ˈ ɪ s t ᵻ d
 explains ɪ k s p l ˈ A n z
 families f ˈ æ m ə l i z
 father's f ˈ ɑ ð ə ɹ z
+feng f ˈ ʌ ŋ
+floated f l ˈ O t ə d
 forests f ˈ ɔ ɹ ə s t s
 fountains f ˈ W n t ə n z
 friedrich f ɹ ˈ i d ɹ ɪ k
 funerals f j ˈ u n ə ɹ ə l z
+fuxing f ˌ u ʃ ˈ ɪ ŋ
 galleries ɡ ˈ æ l ə ɹ i z
+gan ɡ ˈ ɑ n
 gandarians ɡ æ n d ˈ ɛ ɹ i ə n z
+gaozong ɡ ˌ W d z ˈ ʊ ŋ
 generals ʤ ˈ ɛ n ə ɹ ᵊ l z
 glaize ɡ l ˈ ɛ z
 goldsmiths ɡ ˈ O l d s m ɪ θ s
@@ -134,6 +155,7 @@ governors ɡ ˈ ʌ v ᵊ n ə ɹ z
 gudrid ɡ ˈ u d ɹ ɪ d
 hadasht h ə d ˈ ɑ ʃ t
 hagg h ˈ ɑ ɡ
+hairpins h ˈ ɛ ɹ p ˌ ɪ n z
 hannibal's h ˈ æ n ᵻ b ə l z
 hasdrubal h ˈ æ z d ɹ u b ə l
 heavens h ˈ ɛ v ə n z
@@ -142,22 +164,27 @@ hill's h ˈ ɪ l z
 hiram h ˈ I ɹ ə m
 histories h ˈ ɪ s t ə ɹ i z
 homelands h ˈ O m l ˌ æ n d z
+horse's h ˈ ɔ ɹ s ə z
 hour's ˈ W ə ɹ z
+hu h ˈ u
 huayna w ˈ I n ə
 hurst's h ˈ ɜ ɹ s t s
 ingstad ˈ ɪ ŋ s t ɑ d
 innu ˈ ɪ n u
 intihuatana ˌ ɪ n t i w ə t ˈ ɑ n ə
 ionians I ˈ O n i ə n z
+iranica ɪ ɹ ˈ ɑ n ɪ k ə
 irdabama ˌ ɪ ɹ d ə b ˈ ɑ m ə
 jewels ʤ ˈ u ᵊ l z
 josephus ʤ O s ˈ i f ə s
+juyi ʤ ˌ u ˈ i
 karl k ˈ ɑ ɹ l
 karlsefni k ˈ ɑ ɹ l s ˌ ɛ v n i
 keepsakes k ˈ i p s ˌ A k s
 kilometres k ə l ˈ ɑ m ə ɾ ə ɹ z
 king's k ˈ ɪ ŋ z
 krefter k ɹ ˈ ɛ f t ə ɹ
+kucha k ˈ u ʧ ə
 kuitems k ˈ Y t ə m z
 kuk k ˈ u k
 kurtash k ˈ ʊ ɹ t ɑ ʃ
@@ -167,10 +194,12 @@ lancel l ɑ n s ˈ ɛ l
 lanka l ˈ ɑ ŋ k ə
 leigh l ˈ i
 lifetimes l ˈ I f t ˌ I m z
+liquan l ˌ i ʧ w ˈ ɛ n
 lived l ˈ ɪ v d
 livingstone l ˈ ɪ v ɪ ŋ s t ə n
 lizarraga l i s ˈ ɑ ɹ ə ɡ ə
 lu l ˈ u
+lushan l ˌ u ʃ ˈ ɑ n
 lydians l ˈ ɪ d i ə n z
 macedon m ˈ æ s ə d ˌ ɑ n
 machu m ˈ ɑ ʧ u
@@ -185,6 +214,7 @@ measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 mended m ˈ ɛ n d ᵻ d
 meritaten m ˌ ɛ ɹ ɪ t ˈ ɑ t ə n
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
+ministers m ˈ ɪ n ə s t ə ɹ z
 minutes m ˈ ɪ n ə t s
 mithra m ˈ ɪ θ ɹ ə
 monuments m ˈ ɑ n j ə m ə n t s
@@ -197,12 +227,14 @@ nabataeans n ˌ æ b ə t ˈ i ə n z
 nakht n ˈ ɑ k t
 nakht's n ˈ ɑ k t s
 nakhtpaaten n ˌ ɑ k t p ə ˈ ɑ t ə n
+narseh n ˈ ɑ ɹ s ə
 newcomers n ˈ u k ˌ ʌ m ə ɹ z
 nikon n ˈ I k ɑ n
 northwestern n ˌ ɔ ɹ θ w ˈ ɛ s t ə ɹ n
 noticed n ˈ O ɾ ə s t
 obodat ˌ O b O d ˈ ɑ t
 officers ˈ ɔ f ə s ə ɹ z
+offices ˈ ɔ f ə s ə z
 olives ˈ ɑ l ə v z
 opened ˈ O p ə n d
 openings ˈ O p ə n ɪ ŋ z
@@ -212,6 +244,7 @@ origins ˈ ɔ ɹ ə ʤ ə n z
 orkney ˈ ɔ ɹ k n i
 owner's ˈ O n ə ɹ z
 pachacuti p ˌ ɑ ʧ ə k ˈ u t i
+pagodas p ə ɡ ˈ O d ə z
 pairi p ˈ ɛ ɹ i
 palaces p ˈ æ l ə s ᵻ z
 palms p ˈ ɑ l m z
@@ -224,6 +257,8 @@ pasiphae p ə s ˈ ɪ f ə i
 patterns p ˈ æ T ə ɹ n z
 pedro p ˈ A d ɹ O
 pentheus p ˈ ɛ n θ i ə s
+peonies p ˈ i ə n i z
+peroz p ə ɹ ˈ O z
 persians p ˈ ɜ ɹ ʒ ᵊ n z
 person's p ˈ ɜ ɹ s ᵊ n z
 pharaoh's f ˈ ɛ ɹ O z
@@ -231,6 +266,7 @@ phoenicians f ə n ˈ ɪ ʃ ə n z
 picchu p ˈ i k ʧ u
 pig's p ˈ ɪ ɡ z
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
+poems p ˈ O ə m z
 polybius p ə l ˈ ɪ b i ə s
 preseli p ɹ ə s ˈ ɛ l i
 prisoners p ɹ ˈ ɪ z ə n ə ɹ z
@@ -241,6 +277,7 @@ puts p ˈ ʊ t s
 pytharchos p ˈ I θ ɑ ɹ k ˌ O s
 qandil k æ n d ˈ i l
 qart k ˈ ɑ ɹ t
+quanzhong ʧ w ˌ ɛ n ʤ ˈ ʊ ŋ
 quarries k w ˈ ɔ ɹ i z
 ramilisonina ɹ ˌ ɑ m i l ˌ i s ʊ n ˈ i n ə
 ravana ɹ ˈ ɑ v ə n ə
@@ -262,6 +299,7 @@ rivera ɹ ɪ v ˈ ɛ ɹ ə
 ruins ɹ ˈ u ˌ ɪ n z
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
 sarsens s ˈ ɑ ɹ s ᵊ n z
+sasanian s ə s ˈ A n i ə n
 satraps s ˈ A t ɹ ˌ æ p s
 schmidt ʃ m ˈ ɪ t
 schwartz ʃ w ˈ ɔ ɹ t s
@@ -275,6 +313,7 @@ shapur ʃ ɑ p ˈ ʊ ɹ
 sherds ʃ ˈ ɜ ɹ d z
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 shouted ʃ ˈ W T ᵻ d
+sistan s ˌ ɪ s t ˈ ɑ n
 skeletons s k ˈ ɛ l ə t ᵊ n z
 snorri s n ˈ ɔ ɹ i
 sockets s ˈ ɑ k ᵻ t s
@@ -284,6 +323,7 @@ specialists s p ˈ ɛ ʃ ᵊ l ɪ s t s
 stallions s t ˈ æ l j ə n z
 storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
+su s ˈ u
 suryavarman s ˌ ʊ ɹ j ə v ˈ ɑ ɹ m ə n
 syam s i ˈ ɑ m
 syllaeus s ᵻ l ˈ A ə s
@@ -296,15 +336,19 @@ thaiis θ ˈ A ə s
 thirties θ ˈ ɜ ɹ ɾ i z
 thorhall θ ˈ ɔ ɹ h ˌ ɔ l
 thutmose t ˈ u t m O s
+tickets t ˈ ɪ k ə t s
 today's t ə d ˈ A z
 towards t ˈ ɔ ɹ d z
+tower's t ˈ W ə ɹ z
 translated t ɹ ˈ æ n z l ˌ A T ᵻ d
 travellers t ɹ ˈ æ v ᵊ l ə ɹ z
 trilithon t ɹ ˈ I l ᵻ θ ˌ ɑ n
 tripods t ɹ ˈ I p ˌ ɑ d z
+turfan t ˈ ʊ ɹ f ˌ ɑ n
 ubaydu u b ˈ I d u
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unloaded ʌ n l ˈ O d ᵻ d
+unrolled ə n ɹ ˈ O l d
 uprights ˈ ʌ p ɹ ˌ I t s
 uvadaicaya ˌ u v ə d ˌ I ʧ ə j ˈ ɑ
 uzza ˈ u z ə
@@ -320,8 +364,21 @@ volumes v ˈ ɑ l j u m z
 waited w ˈ A ɾ ᵻ d
 wallace w ˈ ɔ l ə s
 wanted w ˈ ɑ n t ᵻ d
+wants w ˈ ɑ n t s
 warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
 washed w ˈ ɑ ʃ t
+weidao w ˌ A d ˈ W
 workmen's w ˈ ɜ ɹ k m ə n z
 xella ʃ ˈ ɛ l ə
 xerxes z ˈ ɜ ɹ k s i z
+xi'an ʃ ˌ i ˈ ɑ n
+xuanzong ʃ w ˌ ɑ n z ˈ ʊ ŋ
+yan j ˈ ɛ n
+yazdegerd j ˈ ɑ z d ə ɡ ˌ ɜ ɹ d
+yining j ˌ i n ˈ ɪ ŋ
+yu j ˈ u
+zhang ʤ ˈ ɑ ŋ
+zhu ʤ ˈ u
+zhuo ʤ w ˈ ɔ
+zong d z ˈ ʊ ŋ
+zoroastrians z ˌ ɔ ɹ O ˈ æ s t ɹ i ə n z

@@ -1,0 +1,4142 @@
+{
+ "_doc": "The shared place file for Tang Chang’an: phases, parts, labels, sources, guided path. Rules: docs/places.md. Plan metres from the middle of the north-east crossroads of the West Market.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "changan",
+ "name": "Chang’an, the Tang capital",
+ "site": "Chang'an",
+ "summary": "Walk through Tang Chang’an, once probably the largest city on earth: the lantern festival of 713 under a wheel of fifty thousand lamps, the West Market in the peony spring of 809 with the poems of Bai Juyi, the city laid out in 582 and taken apart in 904.",
+ "reviewed": null,
+ "frame": {
+  "_doc": "Plan axes in metres: x to the east, y to the north, z up from the street. The zero point is the middle of the north-east crossroads of the West Market.",
+  "origin": {
+   "lat": 34.2475,
+   "lng": 108.91
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "debated",
+   "why": "The market, its streets and the bridge follow the measures of the dig. The point on the globe is ours, right to about a hundred metres. Shops, tower, gate hall and wine house have no known place.",
+   "sources": [
+    "dig2022",
+    "subai"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "name": "A city drawn on fields",
+   "from": null,
+   "to": 582,
+   "year": 582,
+   "date": "582",
+   "text": "The plain near today’s Xi’an, China. An emperor has ordered a new capital on open land. Ropes mark the streets, and the first walls of rammed earth go up.",
+   "start": {
+    "at": [
+     -140,
+     450.4
+    ],
+    "look": [
+     -112,
+     500,
+     1
+    ],
+    "above": {
+     "from": [
+      -40,
+      790,
+      150
+     ],
+     "look": [
+      -140,
+      440,
+      0
+     ],
+     "secs": 12,
+     "r": 300
+    }
+   },
+   "sources": [
+    "washington",
+    "changanzhi",
+    "heng1995"
+   ],
+   "onward": {
+    "to": "lanterns",
+    "say": "See the city at its brightest, on a night in 713"
+   }
+  },
+  {
+   "id": "lanterns",
+   "name": "The night of the lanterns",
+   "from": 583,
+   "to": 760,
+   "year": 713,
+   "date": "713, the fifteenth night of the first month",
+   "text": "Chang’an, near today’s Xi’an in China, capital of the Tang empire. For three nights there is no curfew. Outside the Anfu Gate stands a wheel of fifty thousand lamps, and a thousand women dance.",
+   "start": {
+    "at": [
+     1414,
+     2212
+    ],
+    "look": [
+     1452,
+     2230,
+     16
+    ],
+    "above": {
+     "from": [
+      1130,
+      2060,
+      105
+     ],
+     "look": [
+      1452,
+      2230,
+      20
+     ],
+     "secs": 15,
+     "r": 620,
+     "over": [
+      1420,
+      2200,
+      0
+     ]
+    }
+   },
+   "sources": [
+    "chaoye",
+    "suweidao",
+    "subai"
+   ],
+   "onward": {
+    "to": "complete",
+    "say": "Go to the market, a century later"
+   }
+  },
+  {
+   "id": "complete",
+   "name": "Peony spring in the West Market",
+   "from": 761,
+   "to": 903,
+   "year": 809,
+   "date": "809, noon in late spring",
+   "text": "Chang’an, near today’s Xi’an in China, capital of the Tang empire and probably the largest city on earth. The drum opens the West Market. The whole city is buying peonies, and the poet Bai Juyi writes down what they cost.",
+   "start": {
+    "at": [
+     2.2,
+     -5.2
+    ],
+    "look": [
+     -19,
+     -20,
+     6.5
+    ],
+    "above": {
+     "from": [
+      30,
+      -850,
+      62
+     ],
+     "look": [
+      126,
+      -1500,
+      30
+     ],
+     "secs": 16,
+     "r": 1150,
+     "over": [
+      60,
+      -700,
+      0
+     ]
+    }
+   },
+   "sources": [
+    "dig2022",
+    "bai-flowers",
+    "doyi"
+   ],
+   "onward": {
+    "to": "end",
+    "say": "See how the city ended"
+   }
+  },
+  {
+   "id": "end",
+   "name": "The city is taken apart",
+   "from": 904,
+   "to": null,
+   "year": 904,
+   "date": "904",
+   "text": "A warlord moves the court to Luoyang and has Chang’an pulled down for its timber. The same crossroads of the West Market, with roofs stripped and beams stacked for the river. The last stop tells what is here today.",
+   "start": {
+    "at": [
+     1.8,
+     -5.6
+    ],
+    "look": [
+     -18,
+     -18,
+     6
+    ],
+    "above": {
+     "from": [
+      -560,
+      700,
+      260
+     ],
+     "look": [
+      120,
+      -500,
+      0
+     ],
+     "secs": 13,
+     "r": 900,
+     "over": [
+      -80,
+      80,
+      0
+     ]
+    }
+   },
+   "sources": [
+    "zztj",
+    "dig2022"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "Land",
+  "start": "The beginning, 582",
+  "night": "The lantern festival, 713",
+  "market": "The West Market",
+  "ward": "The wards",
+  "finish": "The end, 904",
+  "far": "The city from above",
+  "life": "Life",
+  "sound": "Sound"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "The land",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Yellow earth that rises from the Wei River in steps, six low ridges and then a tableland in the south-east. The city was laid over the ridges on purpose.",
+   "assumed": [
+    "Heights are today’s, with modern buildings smoothed away. Slopes round the market and round the gate were made level."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "Heights measured from space."
+    },
+    {
+     "id": "changan-wiki",
+     "says": "The city lay on the plain south of the Wei."
+    },
+    {
+     "id": "subai",
+     "says": "The ground of the city falls by more than thirty metres from the south-east to the north-west, over six ridges."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "hills",
+   "building": "land",
+   "name": "The Qinling Mountains",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A wall of mountains south of the city, more than 2,000 metres above the sea.",
+   "assumed": [
+    "The green on them."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "Heights measured from space."
+    },
+    {
+     "id": "changan-wiki",
+     "says": "The mountains south of the city."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "trees",
+   "building": "land",
+   "name": "Trees",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Scholar trees and elms stood in rows along the great avenues, willows by the water.",
+   "assumed": [
+    "Their places."
+   ],
+   "sources": [
+    {
+     "id": "heng1995",
+     "says": "The roads were of beaten earth and lined with trees."
+    },
+    {
+     "id": "changan-wiki",
+     "says": "Scholar trees, elms and pines on the avenues."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "street",
+   "building": "market",
+   "name": "The streets of the market",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Four main streets, about 16 metres wide, crossing like the sign 井. Wheels cut deep ruts into them.",
+   "assumed": [
+    "Where each rut runs.",
+    "The height of the street’s middle."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Four streets about 16 metres wide, with dense wheel ruts."
+    },
+    {
+     "id": "dig2006",
+     "says": "More than 2,500 square metres of the north-east crossroads were uncovered."
+    },
+    {
+     "id": "museum2010",
+     "says": "The crossroads and the ruts can be seen in the museum over the site."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "ditches",
+   "building": "market",
+   "name": "Ditches along the streets",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Open ditches on both sides of each street carried the rain away. In the early years planks and posts held their sides. Later they were lined with brick.",
+   "assumed": [
+    "The planks that cross them, and their places.",
+    "Which stretch had wood and which had brick in 809."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Ditches on both sides, first with planks and posts, later with brick, about 90 cm to a metre wide."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "bridge",
+   "building": "market",
+   "name": "The stone bridge",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "Seven stone slabs, held together with iron, lay over the ditch north of the crossroads. Together they are 5.5 metres long and 1.75 metres wide.",
+   "assumed": [
+    "On which side of the street it lay.",
+    "That it was already there in 809."
+   ],
+   "sources": [
+    {
+     "id": "dig2006",
+     "says": "A bridge of seven stone slabs joined with iron, north of the crossroads."
+    },
+    {
+     "id": "dig2022",
+     "says": "5.5 by 1.75 metres."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "market-wall",
+   "building": "market",
+   "name": "The market wall and its gates",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A wall of rammed earth ran round the market, 1,031 metres from north to south and 927 from east to west.",
+   "assumed": [
+    "Its height, about 4 metres.",
+    "The gatehouses.",
+    "The small roof of tiles on top."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Size of the market, and a wall about 4 metres thick at its base."
+    },
+    {
+     "id": "changanzhi",
+     "says": "Each market had two gates on every side (said of the East Market)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "shops",
+   "building": "market",
+   "name": "The shops",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Shops stood side by side along all the streets. The dig found them 2.5 to 9 metres wide and a little more than 3 metres deep.",
+   "assumed": [
+    "Everything above the ground: posts, roofs, colours.",
+    "What each shop sold.",
+    "The signboards. We wrote them in a modern hand."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Rows of small shops of one to three bays, and finds of many trades."
+    },
+    {
+     "id": "nanchan",
+     "says": "How timbers were joined in the oldest hall that stands."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "stalls",
+   "building": "market",
+   "name": "Stalls in the street",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Tables under big umbrellas and mats on poles, with vegetables, pots, baskets, cloth and hot food.",
+   "assumed": [
+    "All of them. That people sold from the ground and from tables is likely, but nobody drew this market."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Finds of many trades along the streets."
+    },
+    {
+     "id": "bai-flowers",
+     "says": "Flowers were sold in the open, under awnings and behind woven fences."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "drum-tower",
+   "building": "market",
+   "name": "The market tower",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A tower with a drum. Trade began at noon with 300 beats of the drum and ended before sunset with 300 beats of the gong.",
+   "assumed": [
+    "The whole building, its place and its height.",
+    "The sign, which says “market office”."
+   ],
+   "sources": [
+    {
+     "id": "liudian",
+     "says": "300 drum beats at noon and 300 gong beats shortly before sunset."
+    },
+    {
+     "id": "dig2022",
+     "says": "The market had offices in its middle block."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "office",
+   "building": "market",
+   "name": "The market office",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Officials watched prices, weights and measures.",
+   "assumed": [
+    "The building. The office lay in the middle block, some 100 metres from here; we moved it close to the tower.",
+    "Scales, weights and measures on the table."
+   ],
+   "sources": [
+    {
+     "id": "changanzhi",
+     "says": "The market office, and the office for level prices, stood in the West Market."
+    },
+    {
+     "id": "liudian",
+     "says": "Rules for the officers of the markets."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "dou-shops",
+   "building": "market",
+   "name": "The shops of the Dou family",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Dou Yi filled in a swampy hole in the West Market and built twenty shops on it. The tale says that they still stood when it was written down.",
+   "assumed": [
+    "The buildings and their place. The tale puts them south of the lane of the scale makers, which nobody has found.",
+    "The sign, which says “Dou family shops”."
+   ],
+   "sources": [
+    {
+     "id": "doyi",
+     "says": "He bought the little pond for 30,000 coins, filled it, and built twenty shops, called the shops of the Dou family."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "silk-shop",
+   "building": "market",
+   "name": "The silk shop",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Silk was cloth and also money. Taxes, pay and loans were counted in bolts.",
+   "assumed": [
+    "The shop and its colours."
+   ],
+   "sources": [
+    {
+     "id": "hansen-trade",
+     "says": "Prices and loans counted in bolts of silk. A camel cost 14 bolts in 673."
+    },
+    {
+     "id": "dig2022",
+     "says": "Shops of one to three bays."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "flower-shop",
+   "building": "market",
+   "name": "The flower seller",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "In late spring the city went mad for peonies. The poet Bai Juyi wrote that one deep red plant cost as much as the taxes of ten families.",
+   "assumed": [
+    "The shop and its place.",
+    "Shape and colour of each flower."
+   ],
+   "sources": [
+    {
+     "id": "bai-flowers",
+     "says": "Peonies for sale under awnings, watered and packed in mud, and an old farmer who sighs at the price."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "bone-workshop",
+   "building": "market",
+   "name": "The bone carver’s workshop",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Hairpins, combs and dice were cut here from bone. The workshop was sunk about 70 cm into the ground.",
+   "assumed": [
+    "We built one like it near the crossroads. The real one lay near the South Street, about 330 metres to the south-west.",
+    "The roof, the benches and the tools."
+   ],
+   "sources": [
+    {
+     "id": "bone2022",
+     "says": "1,412 pieces, of which 891 are sawn-off waste, from ten kinds of animals."
+    },
+    {
+     "id": "dig2022",
+     "says": "Workshops sunk about 70 cm into the ground."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "food",
+   "building": "market",
+   "name": "The bakery",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Round cakes with sesame, crisp and shining with oil, baked on the wall of a clay oven.",
+   "assumed": [
+    "The shop, the oven and the cakes."
+   ],
+   "sources": [
+    {
+     "id": "hubing",
+     "says": "Bai Juyi praises cakes made in the style of the capital: crisp, oily and fresh from the oven."
+    },
+    {
+     "id": "dig2022",
+     "says": "Finds of food trades at the east end of the South Street."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "charcoal-cart",
+   "building": "market",
+   "name": "The charcoal cart",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "An ox cart loaded with charcoal, as in Bai Juyi’s poem.",
+   "assumed": [
+    "The cart, the ox and the man. The poem is a story, not a report."
+   ],
+   "sources": [
+    {
+     "id": "bai-charcoal",
+     "says": "An old man brings a cart of charcoal to the south gate of the market."
+    },
+    {
+     "id": "wheels",
+     "says": "How Chinese cartwheels were made."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "tea-stall",
+   "building": "market",
+   "name": "The tea seller",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Tea came as a hard cake. It was crushed to powder in a small mill and stirred into boiling water, with a little salt.",
+   "assumed": [
+    "The stall, the tools and the woman. That such shops stood in the capital is written; where they stood is not."
+   ],
+   "sources": [
+    {
+     "id": "fengyan",
+     "says": "Many shops in the capital boil tea and sell it."
+    },
+    {
+     "id": "chajing",
+     "says": "The tools: brazier, crushing roller, salt, scoop, bowls."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "goods",
+   "building": "market",
+   "name": "Carts, jars and bales",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Things that stand about in any market.",
+   "assumed": [
+    "Each object and its place."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Ruts of many carts, and broken pots by the thousand."
+    },
+    {
+     "id": "wheels",
+     "says": "How Chinese cartwheels were made."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "standing",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "houses",
+   "building": "ward",
+   "name": "Houses behind the streets",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Low houses of timber and earth with tiled roofs, set round small yards.",
+   "assumed": [
+    "All of them. Few houses of Chang’an have been dug."
+   ],
+   "sources": [
+    {
+     "id": "buzheng2026",
+     "says": "Two joined yards with rammed-earth walls, wells and brick cellars in the next ward."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "night-street",
+   "building": "night",
+   "name": "The street before the gate",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Two broad streets of beaten earth met outside the Anfu Gate.",
+   "assumed": [
+    "Their exact edges."
+   ],
+   "sources": [
+    {
+     "id": "subai",
+     "says": "The plan of the city, with its gates and streets."
+    },
+    {
+     "id": "heng1995",
+     "says": "Broad avenues of beaten earth between the walled wards."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "anfu-gate",
+   "building": "night",
+   "name": "The Anfu Gate",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The west gate at the end of the street that ran between the palace and the offices of the state.",
+   "assumed": [
+    "The whole building: three passages, brick at the foot, a hall on top.",
+    "The sign."
+   ],
+   "sources": [
+    {
+     "id": "subai",
+     "says": "The gate on the plan of the city."
+    },
+    {
+     "id": "chaoye",
+     "says": "The lantern wheel stood outside this gate."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "palace-wall",
+   "building": "night",
+   "name": "The wall of the Imperial City",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A thick wall of rammed earth, with the offices of the state behind it.",
+   "assumed": [
+    "Its height."
+   ],
+   "sources": [
+    {
+     "id": "subai",
+     "says": "The walls of the Imperial City and the palace."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "ward-wall",
+   "building": "night",
+   "name": "Walls and a gate of the wards",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Every quarter had its own wall and gates. On other nights they were shut when the drums had sounded.",
+   "assumed": [
+    "Height, thickness, and the gatehouse."
+   ],
+   "sources": [
+    {
+     "id": "heng1995",
+     "says": "Wards behind walls, with gates that opened and closed by the beat of drums."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "lantern-wheel",
+   "building": "night",
+   "name": "The lantern wheel",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "For the festival of 713 a wheel of lamps twenty zhang high was put up outside the Anfu Gate, dressed in silk and gold, with fifty thousand lamps. It looked, says the writer, like a tree in flower.",
+   "assumed": [
+    "Its whole form. We drew it as rings of lamps on a mast, one above the other. Nobody knows how a lantern wheel of this size was built.",
+    "We draw about six thousand lamps, not fifty thousand.",
+    "Twenty zhang is about 50 to 60 metres, by the short or the long foot of the time. We made it 52 metres high."
+   ],
+   "sources": [
+    {
+     "id": "chaoye",
+     "says": "Twenty zhang high, wrapped in brocade and adorned with gold and jade, with fifty thousand lamps, like a tree in flower."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "lamp-stands",
+   "building": "night",
+   "name": "Lanterns in the street",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Lanterns of paper and silk on poles and strings, and small trees of lamps.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "chaoye",
+     "says": "The lamps of the festival."
+    },
+    {
+     "id": "suweidao",
+     "says": "The poem speaks of trees of fire and silver flowers."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "stage",
+   "building": "night",
+   "name": "The players’ stand",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A low stand hung with silk, where a lute, reed pipes and a drum play for the dancers.",
+   "assumed": [
+    "The stand, the players and their tunes. The text speaks of three days of song and dance and names no instrument."
+   ],
+   "sources": [
+    {
+     "id": "chaoye",
+     "says": "A thousand women and more sang and danced for three days and nights."
+    },
+    {
+     "id": "met-lute",
+     "says": "What a lute of the time looked like, and how it was held."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "wine-house",
+   "building": "night",
+   "name": "The wine house",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A house where wine was sold, open for the night.",
+   "assumed": [
+    "The whole building and its place. By law, trade belonged into the two markets; small inns and wine sellers in other wards are known from tales.",
+    "The wall with the poem. That guests wrote verses on walls is well known."
+   ],
+   "sources": [
+    {
+     "id": "suweidao",
+     "says": "A poem that ordinary people of Chang’an knew by heart."
+    },
+    {
+     "id": "heng1995",
+     "says": "Shops and gates in the wards."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "poem-wall",
+   "building": "night",
+   "name": "The poem on the wall",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "“Fire trees, silver flowers join.” Lines by Su Weidao, who died in the early 700s.",
+   "assumed": [
+    "That it was written on this wall. The writing is a modern hand."
+   ],
+   "sources": [
+    {
+     "id": "suweidao",
+     "says": "Lines of the poem were scratched under a clay horse from a tomb of this time in Xi’an."
+    },
+    {
+     "id": "suweidao-luoyang",
+     "says": "Some think that the poem describes Luoyang."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "night-stalls",
+   "building": "night",
+   "name": "Stalls of the night",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Sellers of lanterns, cakes and hot soup.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "chaoye",
+     "says": "A crowd of many thousands."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "first-wall",
+   "building": "start",
+   "name": "A wall of rammed earth",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Workers pour loose earth between boards and beat it hard, layer upon layer. The walls of Chang’an were made like this.",
+   "assumed": [
+    "The state of this wall in 582.",
+    "Ladders, baskets and rammers."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "The market wall was of rammed earth."
+    },
+    {
+     "id": "heng1995",
+     "says": "City and wards were laid out as a grid."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "absent",
+    "complete": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "ropes",
+   "building": "start",
+   "name": "Pegs and ropes",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "They mark where streets will run.",
+   "assumed": [
+    "All of it. We know the grid, not how it was staked out."
+   ],
+   "sources": [
+    {
+     "id": "heng1995",
+     "says": "The regular grid of wards and streets."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "absent",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "wells",
+   "building": "start",
+   "name": "Sweet-water wells",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Seven wells with sweet water were found here when the city was begun, so the ward was called Liquan, Sweet Spring.",
+   "assumed": [
+    "Their places, their kerbs and the lifting pole."
+   ],
+   "sources": [
+    {
+     "id": "changanzhi",
+     "says": "Seven sweet wells were found in 582, and the ward was named after them."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "absent",
+    "complete": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "fields",
+   "building": "start",
+   "name": "Fields of millet",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The new city was laid over farmland.",
+   "assumed": [
+    "The crop and every field."
+   ],
+   "sources": [
+    {
+     "id": "washington",
+     "says": "An entirely new city was built south of the old one."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "absent",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "camp",
+   "building": "start",
+   "name": "Tents of the workers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Many hands were needed.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "washington",
+     "says": "An entirely new city was built."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "absent",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "village",
+   "building": "start",
+   "name": "Farmhouses",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People already lived on this land.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "washington",
+     "says": "The new city lay south of the old one."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "absent",
+    "complete": "absent",
+    "end": "absent"
+   }
+  },
+  {
+   "id": "timber-heaps",
+   "building": "finish",
+   "name": "Beams and broken tiles",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Houses were taken down and their timber was carried to the river.",
+   "assumed": [
+    "Each stack, cart and ladder."
+   ],
+   "sources": [
+    {
+     "id": "zztj",
+     "says": "The palaces, offices and homes were torn down, and the timber floated down the Wei."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "absent",
+    "complete": "absent",
+    "end": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Officials, porters, women, monks, sellers, dancers, a drummer, an old charcoal burner, a poet.",
+   "assumed": [
+    "Who they are and where they stand.",
+    "Faces and bodies. They are nobody’s portrait, not even the poet.",
+    "Colour and cut of each dress."
+   ],
+   "sources": [
+    {
+     "id": "chaoye",
+     "says": "A thousand palace women and more than a thousand young women of the city sang and danced under the lamps."
+    },
+    {
+     "id": "bai-charcoal",
+     "says": "The old man, his face grey with ash and smoke."
+    },
+    {
+     "id": "liudian",
+     "says": "Officers of the market."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "standing"
+   },
+   "why": "We know who was here, not who stood where."
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Animals",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Oxen, donkeys, horses, a few camels, and dogs.",
+   "assumed": [
+    "Each animal."
+   ],
+   "sources": [
+    {
+     "id": "bone2022",
+     "says": "Bones of cattle, donkey, horse and camel."
+    },
+    {
+     "id": "bai-charcoal",
+     "says": "The ox before the cart."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "standing"
+   },
+   "why": "They were here. These ones are ours."
+  },
+  {
+   "id": "fires",
+   "building": "life",
+   "name": "Fires and lamps",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Ovens, a cooking fire, lamps.",
+   "assumed": [
+    "Each fire."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Workshops and food trades."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "absent"
+   },
+   "why": "Fires were part of daily life. These are ours."
+  },
+  {
+   "id": "city",
+   "building": "far",
+   "name": "The city of Chang’an",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "More than a hundred wards inside a wall, about 9.7 km from east to west and 8.6 km from north to south. About 84 square kilometres, home to several hundred thousand people, perhaps a million.",
+   "assumed": [
+    "Every house, yard, garden and tree.",
+    "The lines of the wards, to some tens of metres."
+   ],
+   "sources": [
+    {
+     "id": "subai",
+     "says": "The plan of the city."
+    },
+    {
+     "id": "washington",
+     "says": "84 square kilometres."
+    },
+    {
+     "id": "changan-wiki",
+     "says": "More than a hundred wards, and 800,000 to a million people by most estimates."
+    }
+   ],
+   "phases": {
+    "before": "started",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed",
+   "afar": true
+  },
+  {
+   "id": "palace",
+   "building": "far",
+   "name": "The Taiji Palace and the Imperial City",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The old palace in the middle of the north side, with the offices of the state in front of it.",
+   "assumed": [
+    "Every hall."
+   ],
+   "sources": [
+    {
+     "id": "subai",
+     "says": "Palace City and Imperial City in the middle of the north side."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed",
+   "afar": true
+  },
+  {
+   "id": "daming",
+   "building": "far",
+   "name": "The Daming Palace",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The palace on the ridge north of the wall, where the emperors lived from 663 on. Its hall of audience looked down on the city from a terrace.",
+   "assumed": [
+    "The form of every hall. Only the size and place of the greatest are known."
+   ],
+   "sources": [
+    {
+     "id": "changan-wiki",
+     "says": "The palace north-east of the city wall, begun in 634, and its Hanyuan Hall."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed",
+   "afar": true
+  },
+  {
+   "id": "pagoda",
+   "building": "far",
+   "name": "The Great Wild Goose Pagoda",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Built in 652 for the books that the monk Xuanzang had brought from India, and rebuilt higher about 704. It still stands.",
+   "assumed": [
+    "Its form: seven storeys, as it stands today, without the brick coat added later."
+   ],
+   "sources": [
+    {
+     "id": "changan-wiki",
+     "says": "The pagoda, first built in 652, still stands in Xi’an."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "small-pagoda",
+   "building": "far",
+   "name": "The Small Wild Goose Pagoda",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Fifteen storeys of brick, finished about 709. It still stands, without its two top storeys.",
+   "assumed": [
+    "The two lost storeys."
+   ],
+   "sources": [
+    {
+     "id": "changan-wiki",
+     "says": "The pagoda of 707 to 709."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "wood-pagoda",
+   "building": "far",
+   "name": "The two great wooden pagodas",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "In the south-west corner of the city two pagodas of timber stood side by side. The books give one of them a height of 330 feet, almost a hundred metres.",
+   "assumed": [
+    "Their whole form.",
+    "That the second was as high as the first."
+   ],
+   "sources": [
+    {
+     "id": "changanzhi",
+     "says": "The wooden pagoda of the Zhuangyan Temple, 330 feet high and 120 paces round, finished in 611, and the Zongchi Temple beside it."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed",
+   "afar": true
+  },
+  {
+   "id": "monasteries",
+   "building": "far",
+   "name": "Monasteries",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "More than a hundred monasteries stood in the city. South of the market the Dayun Temple had two pagodas that faced each other.",
+   "assumed": [
+    "Every building and tree.",
+    "The heights of the pagodas."
+   ],
+   "sources": [
+    {
+     "id": "changanzhi",
+     "says": "Two pagodas that face each other from east and west in the Dayun Temple, and a wooden pagoda of 150 feet in the Jingfa Temple."
+    },
+    {
+     "id": "changan-wiki",
+     "says": "More than a hundred Buddhist temples."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "ruin"
+   },
+   "dates": "reconstructed",
+   "afar": true
+  },
+  {
+   "id": "canal",
+   "building": "far",
+   "name": "The canals",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Canals brought water, and later timber and charcoal, into the city.",
+   "assumed": [
+    "They are drawn straight.",
+    "The trees along them."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "A branch of the canal, traced for about 140 metres."
+    },
+    {
+     "id": "changanzhi",
+     "says": "A pond in the north-west of the market was fed from the Yong’an Canal."
+    },
+    {
+     "id": "subai",
+     "says": "The courses of the canals."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "lake",
+   "building": "far",
+   "name": "The Serpentine Lake",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A lake with willows in the south-east corner, where the people of the city walked in spring.",
+   "assumed": [
+    "Its outline."
+   ],
+   "sources": [
+    {
+     "id": "changan-wiki",
+     "says": "A park with a lake in the south-east corner."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "river",
+   "building": "far",
+   "name": "The Wei River",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The river north of the city. In 904 the timber of Chang’an floated down it.",
+   "assumed": [
+    "Its course at that time. Rivers move."
+   ],
+   "sources": [
+    {
+     "id": "changan-wiki",
+     "says": "The Wei River north of the city."
+    },
+    {
+     "id": "zztj",
+     "says": "The timber was floated down the Wei."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "voice-crowd",
+   "building": "sound",
+   "name": "Voices",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A faint murmur of many voices. It says nothing.",
+   "assumed": [
+    "All of it. A computer made the voices."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "A market full of people."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "absent"
+   },
+   "why": "Nobody recorded this city."
+  },
+  {
+   "id": "drum-sound",
+   "building": "sound",
+   "name": "The drum",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The great drum opens the market.",
+   "assumed": [
+    "The sound. A computer made it. We play a few of the 300 beats."
+   ],
+   "sources": [
+    {
+     "id": "liudian",
+     "says": "300 beats at noon."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "work-sound",
+   "building": "sound",
+   "name": "The sound of work",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Rammers beat the earth in 582. Mallets take the houses apart in 904.",
+   "assumed": [
+    "All of it. A computer made the sounds from nothing but sums."
+   ],
+   "sources": [
+    {
+     "id": "dig2022",
+     "says": "Walls of rammed earth."
+    },
+    {
+     "id": "zztj",
+     "says": "Homes torn down for their timber."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "absent",
+    "complete": "absent",
+    "end": "standing"
+   }
+  },
+  {
+   "id": "voice-poem",
+   "building": "sound",
+   "name": "A poem in the Chinese of the Tang, spoken",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "In the wine house a voice says four lines by Su Weidao: Fire trees, silver flowers join; the iron locks of the star bridge open. Dark dust follows the horses; the bright moon walks with the people.",
+   "assumed": [
+    "A computer made the voice.",
+    "The sounds, worked out by scholars from old rhyme books.",
+    "How high and low the voice went. Tang Chinese had tones, but their melody is not known."
+   ],
+   "sources": [
+    {
+     "id": "suweidao-luoyang",
+     "says": "The poem."
+    },
+    {
+     "id": "baxter",
+     "says": "The sounds of Middle Chinese."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "lanterns": "standing",
+    "complete": "absent",
+    "end": "absent"
+   },
+   "dates": "reconstructed",
+   "why": "The words are old. Their sound is worked out."
+  },
+  {
+   "id": "music",
+   "building": "sound",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Plucked strings, a flute and a small drum play softly when the sound is on.",
+   "assumed": [
+    "The whole piece. We composed it, and a computer plays every instrument."
+   ],
+   "sources": [
+    {
+     "id": "changan-wiki",
+     "says": "A capital full of music."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "lanterns": "standing",
+    "complete": "standing",
+    "end": "standing"
+   },
+   "why": "It is not a Tang tune. It is ours."
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "Inside the monasteries",
+   "why": "Chang’an had more than a hundred temples and monasteries. You see some from the air, but not their halls. They deserve a walk of their own.",
+   "sources": [
+    "changan-wiki"
+   ]
+  },
+  {
+   "name": "The execution place",
+   "why": "The Record of Chang’an says that a lone willow in the West Market marked the place where people were put to death. We tell it here and do not act it out.",
+   "sources": [
+    "changanzhi"
+   ]
+  },
+  {
+   "name": "The merchants from abroad",
+   "why": "Many foreigners lived round the West Market. This walk is about the people of the city itself, so they only pass by in the notes.",
+   "sources": [
+    "hansen-trade"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "The north-east crossroads",
+   "elements": [
+    "street",
+    "ditches"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "end"
+   ],
+   "outline": [
+    [
+     -6.7,
+     -60
+    ],
+    [
+     6.7,
+     -60
+    ],
+    [
+     6.7,
+     -6.7
+    ],
+    [
+     60,
+     -6.7
+    ],
+    [
+     60,
+     6.7
+    ],
+    [
+     6.7,
+     6.7
+    ],
+    [
+     6.7,
+     60
+    ],
+    [
+     -6.7,
+     60
+    ],
+    [
+     -6.7,
+     6.7
+    ],
+    [
+     -60,
+     6.7
+    ],
+    [
+     -60,
+     -6.7
+    ],
+    [
+     -6.7,
+     -6.7
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "shops",
+  "stalls",
+  "drum-tower",
+  "office",
+  "dou-shops",
+  "silk-shop",
+  "flower-shop",
+  "bone-workshop",
+  "food",
+  "charcoal-cart",
+  "tea-stall",
+  "stage",
+  "goods",
+  "houses",
+  "lantern-wheel",
+  "lamp-stands",
+  "wine-house",
+  "night-stalls",
+  "ward-wall",
+  "people",
+  "animals",
+  "fires",
+  "first-wall",
+  "ropes",
+  "wells",
+  "fields",
+  "camp",
+  "village",
+  "timber-heaps",
+  "trees"
+ ],
+ "finds": [
+  {
+   "id": "stone-lion",
+   "name": "A lion from this time",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -141,
+    498,
+    1.6
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "White marble, 79 cm high",
+    "date": "about 600",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1965.473",
+    "credit": "Purchase from the J. H. Wade Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1965.473",
+    "image": "https://openaccess-cdn.clevelandart.org/1965.473/1965.473_web.jpg",
+    "alt": "A white marble lion that sits upright"
+   },
+   "text": [
+    "Carved within a few years of the founding of this city. Lions like this one kept watch at temples and tombs.",
+    "We do not know where in China it stood."
+   ],
+   "sources": [
+    {
+     "id": "cma-lion",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "court-lady",
+   "name": "A lady with her hair up",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1424.6,
+    2220.2,
+    1.9
+   ],
+   "face": [
+    -1,
+    -0.4
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Clay with paint, 32 cm high",
+    "date": "about 700 to 750",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1983.25",
+    "credit": "Severance and Greta Millikin Purchase Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1983.25",
+    "image": "https://openaccess-cdn.clevelandart.org/1983.25/1983.25_web.jpg",
+    "alt": "A clay lady with a high knot of hair, a striped skirt and a long shawl"
+   },
+   "text": [
+    "She was made in the years of this festival: high hair, a skirt with thin red stripes tied far above the waist, a long shawl with white flowers.",
+    "The ladies in this street wear the same fashion. Their colours and patterns are ours, not hers."
+   ],
+   "sources": [
+    {
+     "id": "cma-lady",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "candle-stand",
+   "name": "A stand for one candle",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1428,
+    2208,
+    2.9
+   ],
+   "face": [
+    -0.4,
+    1
+   ],
+   "reach": 24,
+   "museum": {
+    "what": "White stoneware, 30 cm high",
+    "date": "600s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1930.322",
+    "credit": "Charles W. Harkness Endowment Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1930.322",
+    "image": "https://openaccess-cdn.clevelandart.org/1930.322/1930.322_web.jpg",
+    "alt": "A white stand with two dragons that wind round its stem"
+   },
+   "text": [
+    "Two dragons wind round the stem and hold the place for the candle. It is about a hundred years older than this night.",
+    "The festival’s own lamps are lost. No picture of the great wheel has come down to us."
+   ],
+   "sources": [
+    {
+     "id": "cma-candle",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "phoenixes",
+   "name": "Gold for a dress",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1449.2,
+    2220.8,
+    1.9
+   ],
+   "face": [
+    -0.6,
+    -0.8
+   ],
+   "reach": 18,
+   "museum": {
+    "what": "Beaten gold, 12 and 13 cm",
+    "date": "about 700s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1942.1083",
+    "credit": "Purchase from the J. H. Wade Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1942.1083",
+    "image": "https://openaccess-cdn.clevelandart.org/1942.1083/1942.1083_web.jpg",
+    "alt": "Two phoenixes cut from thin sheets of gold"
+   },
+   "text": [
+    "Two phoenixes of gold, thin as a leaf. The small holes show that they were sewn on cloth.",
+    "The writer of 713 is shocked by the price of the dancers’ dress. This is the kind of thing he may have had in mind. That is our guess."
+   ],
+   "sources": [
+    {
+     "id": "cma-phoenix",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "lute-player",
+   "name": "A lute player of clay",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1450.4,
+    2211.1,
+    2.15
+   ],
+   "face": [
+    -0.5,
+    0.6
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Clay with paint, 15 cm high",
+    "date": "late 600s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "23.180.4",
+    "credit": "Rogers Fund, 1923",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/44801",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DP337805.jpg",
+    "alt": "A small clay woman who sits and plays a lute"
+   },
+   "text": [
+    "She sits on her heels and holds the lute level across her body, as our players do. The pear-shaped lute, the pipa, was the great instrument of the age.",
+    "Small players like her were made for graves, often as a whole band."
+   ],
+   "sources": [
+    {
+     "id": "met-lute",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "harpist",
+   "name": "A harpist",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1453.4,
+    2211.0,
+    2.15
+   ],
+   "face": [
+    -0.5,
+    0.6
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Glazed clay, 32 cm high",
+    "date": "mid-700s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1931.450",
+    "credit": "Edward L. Whittemore Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1931.450",
+    "image": "https://openaccess-cdn.clevelandart.org/1931.450/1931.450_web.jpg",
+    "alt": "A glazed clay woman who sits with a harp"
+   },
+   "text": [
+    "The bow-shaped harp was played all over the Tang empire. Later it went out of use in China.",
+    "We have no harp on our stand. That is a gap, not a fact."
+   ],
+   "sources": [
+    {
+     "id": "cma-harp",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "clay-dancer",
+   "name": "A dancer of clay",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1446.4,
+    2221.6,
+    1.9
+   ],
+   "face": [
+    -0.3,
+    -1
+   ],
+   "reach": 18,
+   "museum": {
+    "what": "Clay with traces of paint, 15 cm high",
+    "date": "600s to 700s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "28.106.6",
+    "credit": "Fletcher Fund, 1928",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/62929",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/71268.jpg",
+    "alt": "A small clay woman who dances with long sleeves"
+   },
+   "text": [
+    "One of a set of nine dancers and players. A group like it was dug up in a family tomb near Luoyang, the second capital.",
+    "The long sleeves dance with her."
+   ],
+   "sources": [
+    {
+     "id": "met-dancer",
+     "says": "Title, date, material and credit line. A similar group from the Cen family tomb."
+    }
+   ]
+  },
+  {
+   "id": "clay-horse",
+   "name": "A horse for the grave",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1388.4,
+    2254.2,
+    1.5
+   ],
+   "face": [
+    0.4,
+    -1
+   ],
+   "reach": 9,
+   "museum": {
+    "what": "Clay with glaze in three colours, 77 cm high",
+    "date": "late 600s to 800",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1955.295",
+    "credit": "Anonymous Gift",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1955.295",
+    "image": "https://openaccess-cdn.clevelandart.org/1955.295/1955.295_web.jpg",
+    "alt": "A clay horse with saddle, glazed in amber, green and cream"
+   },
+   "text": [
+    "A horse of clay, made for a tomb. This is not the one with the poem under its foot. That one was found near Xi’an.",
+    "But it shows what kind of thing it was: a fine horse that nobody would ever turn over."
+   ],
+   "sources": [
+    {
+     "id": "cma-horse",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "silver-cup",
+   "name": "A cup for wine",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1396.0,
+    2249.6,
+    0.95
+   ],
+   "face": [
+    -1,
+    0.1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Silver, gilt inside, 9 cm high",
+    "date": "early 700s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1951.396",
+    "credit": "Edward L. Whittemore Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1951.396",
+    "image": "https://openaccess-cdn.clevelandart.org/1951.396/1951.396_web.jpg",
+    "alt": "A small silver cup on a foot, covered with fine engraving"
+   },
+   "text": [
+    "A cup on a foot, small enough for one hand, from the very years of this festival. The inside is gilt.",
+    "In a wine house like this one people drank from clay. Silver was for the rich."
+   ],
+   "sources": [
+    {
+     "id": "cma-cup",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "night-shining-white",
+   "name": "Night-Shining White",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1530,
+    2226.4,
+    2.5
+   ],
+   "face": [
+    -1,
+    -0.1
+   ],
+   "reach": 46,
+   "museum": {
+    "what": "Ink on paper, 31 by 34 cm",
+    "date": "about 750, by Han Gan",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1977.78",
+    "credit": "Purchase, The Dillon Fund Gift, 1977",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/39901",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DP153705.jpg",
+    "alt": "A white horse tied to a post, with wild eyes and a raised foot"
+   },
+   "text": [
+    "The emperor’s own horse, painted by Han Gan, a painter famous for his horses. It is tied to a post, its eye turned to us, its hooves dancing.",
+    "Over a thousand years, owners have pressed their red seals around it."
+   ],
+   "sources": [
+    {
+     "id": "met-horse",
+     "says": "A charger of Emperor Xuanzong. Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "flower-silk",
+   "name": "A real piece of such silk",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    15.6,
+    -12.1,
+    1.7
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Silk, 61 by 71 cm",
+    "date": "late 700s to early 800s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1996.103.1",
+    "credit": "Purchase, Joseph Pulitzer Bequest, 1996",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/39595",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DT4009.jpg",
+    "alt": "A cloth with large round flowers in many colours"
+   },
+   "text": [
+    "This cloth is as old as our market day. Round flowers made of flowers: people called them treasure flowers.",
+    "The cloth in our shop has a pattern of the same family. We drew it ourselves and did not copy this one."
+   ],
+   "sources": [
+    {
+     "id": "met-silk",
+     "says": "Title, date, material and credit line. The floral medallion was among the most popular patterns."
+    }
+   ]
+  },
+  {
+   "id": "bird-mirror",
+   "name": "A mirror full of birds",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    24.6,
+    -11.4,
+    1.6
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Bronze with silver and gold set in lacquer, 19 cm",
+    "date": "700s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1973.74",
+    "credit": "Leonard C. Hanna Jr. Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1973.74",
+    "image": "https://openaccess-cdn.clevelandart.org/1973.74/1973.74_web.jpg",
+    "alt": "The back of a round mirror with phoenixes, birds, butterflies and flowers in gold and silver"
+   },
+   "text": [
+    "The back of a mirror. Phoenixes, birds and butterflies fly among sprays of flowers, cut from thin gold and silver.",
+    "The front was polished bronze. In it somebody once looked at the flower in her or his hair."
+   ],
+   "sources": [
+    {
+     "id": "cma-mirror",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "gold-combs",
+   "name": "Combs with tops of gold",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -16.9,
+    12.3,
+    0.45
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Gold, 8.6 cm long",
+    "date": "700s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "23.212a, b",
+    "credit": "Rogers Fund, 1923",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/49583",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/23_212ab_54324.JPG",
+    "alt": "Two half-round comb tops of thin gold with cut-out patterns"
+   },
+   "text": [
+    "Only the gold tops are left. The teeth were of wood or bone or horn, and they are gone.",
+    "Look at the women in the street. They wear such combs in front of the knot of hair."
+   ],
+   "sources": [
+    {
+     "id": "met-combs",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "hairpin",
+   "name": "A pin of silver",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -15.9,
+    12.4,
+    0.45
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 8,
+   "museum": {
+    "what": "Silver with glass, 25 cm long",
+    "date": "618 to 907, or a little earlier",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1985.214.18",
+    "credit": "Gift of Ernest Erickson Foundation, 1985",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/61332",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DP-36995-001.jpg",
+    "alt": "A long hairpin of silver"
+   },
+   "text": [
+    "A pin as long as a hand and a half. A high knot of hair needed several.",
+    "The carver here made the same thing from bone, for people with less money."
+   ],
+   "sources": [
+    {
+     "id": "met-pin",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "bird-bowl",
+   "name": "A bowl with a bird",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -24.9,
+    -5.15,
+    1.05
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Glazed stoneware, 14 cm across",
+    "date": "800s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1986.97.3",
+    "credit": "Gift of Diane and Oscar Schafer, 1986",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/42399",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14609-104.jpg",
+    "alt": "A bowl with a bird painted in brown and green"
+   },
+   "text": [
+    "A quick brush, a bird, done. The kilns of Changsha, far in the south, made bowls like this one.",
+    "We think of the guests of this stall with such a bowl in their hands. That is a guess."
+   ],
+   "sources": [
+    {
+     "id": "met-changsha",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "white-bowl",
+   "name": "A white bowl from Xing",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -25.6,
+    -5.15,
+    1.05
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "White porcelain, 20 cm across",
+    "date": "800s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "18.56.42",
+    "credit": "Rogers Fund, 1918",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/49200",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/18_56_42_S1_sf.jpg",
+    "alt": "A plain white bowl whose rim is cut like petals"
+   },
+   "text": [
+    "Plain, white and thin, with a rim like a flower of petals. It comes from the kilns of Xing in the north.",
+    "White or green, which bowl makes the tea look better? People of the time cared about it."
+   ],
+   "sources": [
+    {
+     "id": "met-xing",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "ewer",
+   "name": "A jug for tea or wine",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -26.5,
+    -5.15,
+    1.1
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Glazed stoneware, 29 cm high",
+    "date": "800s",
+    "holder": "The Cleveland Museum of Art",
+    "number": "2005.57",
+    "credit": "Edward L. Whittemore Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/2005.57",
+    "image": "https://openaccess-cdn.clevelandart.org/2005.57/2005.57_web.jpg",
+    "alt": "A brown-green jug with a short spout and a handle"
+   },
+   "text": [
+    "A jug with a short spout, for hot tea or for wine. It also comes from Changsha."
+   ],
+   "sources": [
+    {
+     "id": "cma-ewer",
+     "says": "Title, date, material and credit line. For tea or wine."
+    }
+   ]
+  },
+  {
+   "id": "clay-cart",
+   "name": "An ox cart of clay",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -46.6,
+    -4.9,
+    1.9
+   ],
+   "face": [
+    0.3,
+    1
+   ],
+   "reach": 12,
+   "museum": {
+    "what": "Clay, 28 cm high",
+    "date": "600s to 700s",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "13.100.14a–c",
+    "credit": "John Stewart Kennedy Fund, 1913",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/53686",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/57308.jpg",
+    "alt": "A clay ox before a cart with two large wheels"
+   },
+   "text": [
+    "A cart with two high wheels and one ox, made for a grave. It carried people, not charcoal.",
+    "This is how the wheels that cut the ruts of this market looked."
+   ],
+   "sources": [
+    {
+     "id": "met-oxcart",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "nara-tile",
+   "name": "A roof tile from Nara",
+   "phases": [
+    "end"
+   ],
+   "at": [
+    -6,
+    -15,
+    1.3
+   ],
+   "face": [
+    0.6,
+    0.8
+   ],
+   "reach": 14,
+   "museum": {
+    "what": "Clay, 23 cm across",
+    "date": "710 to 794",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1975.268.421",
+    "credit": "The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Brisbane Dick, and Louis V. Bell Funds, Joseph Pulitzer Bequest, and The Annenberg Fund Inc. Gift, 1975",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/60931",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/207032.jpg",
+    "alt": "A round end tile with a lotus flower"
+   },
+   "text": [
+    "A lotus from the edge of a temple roof in Japan, from the time when Nara was the capital.",
+    "Roofs with round tiles like this came to Japan from the mainland, as did the plan of the city with its straight streets."
+   ],
+   "sources": [
+    {
+     "id": "met-tile",
+     "says": "Title, date, material and credit line."
+    }
+   ]
+  },
+  {
+   "id": "poem-lanterns",
+   "kind": "text",
+   "name": "The poem of the lanterns",
+   "phases": [
+    "lanterns"
+   ],
+   "at": [
+    1389.3,
+    2255.3,
+    1.7
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 9,
+   "lines": [
+    [
+     "火樹銀花合",
+     "Fire trees, silver flowers join.",
+     "zh-Hant"
+    ],
+    [
+     "星橋鐵鎖開",
+     "The iron locks of the star bridge open.",
+     "zh-Hant"
+    ],
+    [
+     "暗塵隨馬去",
+     "Dark dust follows the horses.",
+     "zh-Hant"
+    ],
+    [
+     "明月逐人來",
+     "The bright moon walks with the people.",
+     "zh-Hant"
+    ]
+   ],
+   "text": [
+    "The first half of Su Weidao’s poem on the fifteenth night of the first month. Read it from the right, each column from top to bottom.",
+    "“Fire trees and silver flowers” is still what people in China say when they see fireworks. The English is ours."
+   ],
+   "sources": [
+    {
+     "id": "suweidao-luoyang",
+     "says": "The poem."
+    },
+    {
+     "id": "suweidao",
+     "says": "The same words under the foot of a clay horse."
+    }
+   ]
+  },
+  {
+   "id": "poem-flowers",
+   "kind": "text",
+   "name": "“Buying Flowers”",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    26.2,
+    -10.9,
+    2.0
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 9,
+   "lines": [
+    [
+     "帝城春欲暮",
+     "In the emperor’s city spring is nearly over.",
+     "zh-Hant"
+    ],
+    [
+     "喧喧車馬度",
+     "Carts and horses roar past.",
+     "zh-Hant"
+    ],
+    [
+     "共道牡丹時",
+     "It is peony time, everybody says,",
+     "zh-Hant"
+    ],
+    [
+     "相隨買花去",
+     "and together they go to buy flowers.",
+     "zh-Hant"
+    ],
+    [
+     "有一田舍翁",
+     "An old man from the fields",
+     "zh-Hant"
+    ],
+    [
+     "偶來買花處",
+     "came by chance to where the flowers are sold.",
+     "zh-Hant"
+    ],
+    [
+     "低頭獨長嘆",
+     "He bowed his head and sighed, alone,",
+     "zh-Hant"
+    ],
+    [
+     "此嘆無人喻",
+     "a sigh that nobody understood.",
+     "zh-Hant"
+    ],
+    [
+     "一叢深色花",
+     "One bunch of the deep red flowers:",
+     "zh-Hant"
+    ],
+    [
+     "十戶中人賦",
+     "the taxes of ten ordinary homes.",
+     "zh-Hant"
+    ]
+   ],
+   "text": [
+    "Beginning and end of the poem by Bai Juyi. In between he describes the price, the awnings and the mud round the roots.",
+    "The English is ours."
+   ],
+   "sources": [
+    {
+     "id": "bai-flowers",
+     "says": "The poem in Chinese, with translations."
+    }
+   ]
+  },
+  {
+   "id": "poem-cakes",
+   "kind": "text",
+   "name": "Cakes for a friend",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    34.8,
+    -11.1,
+    1.7
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 9,
+   "lines": [
+    [
+     "胡麻餅樣學京都",
+     "Sesame cakes, made as in the capital,",
+     "zh-Hant"
+    ],
+    [
+     "麵脆油香新出爐",
+     "crisp and fragrant with oil, fresh from the oven.",
+     "zh-Hant"
+    ],
+    [
+     "寄與飢饞楊大使",
+     "I send them to you, hungry Yang.",
+     "zh-Hant"
+    ],
+    [
+     "嘗看得似輔興無",
+     "Taste them: are they like those of the Fuxing ward?",
+     "zh-Hant"
+    ]
+   ],
+   "text": [
+    "Bai Juyi sent this with a parcel of cakes to his friend Yang, who governed Wanzhou, a town on the same river.",
+    "The Fuxing ward was a quarter of Chang’an. Its baker must have been known to both of them. The English is ours."
+   ],
+   "sources": [
+    {
+     "id": "hubing",
+     "says": "The poem and its story."
+    }
+   ]
+  },
+  {
+   "id": "poem-charcoal",
+   "kind": "text",
+   "name": "“The Old Charcoal Seller”",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -43.9,
+    -6.4,
+    2.0
+   ],
+   "face": [
+    0.4,
+    1
+   ],
+   "reach": 10,
+   "lines": [
+    [
+     "賣炭翁，伐薪燒炭南山中",
+     "The old charcoal seller cuts wood and burns charcoal in the southern mountains.",
+     "zh-Hant"
+    ],
+    [
+     "滿面塵灰煙火色，兩鬢蒼蒼十指黑",
+     "His face is dust and ash, the colour of smoke. His hair is grey, his ten fingers are black.",
+     "zh-Hant"
+    ],
+    [
+     "可憐身上衣正單，心憂炭賤願天寒",
+     "Poor man, his coat is thin. Yet he fears for the price and wishes for cold.",
+     "zh-Hant"
+    ],
+    [
+     "夜來城外一尺雪，曉駕炭車輾冰轍",
+     "In the night a foot of snow fell outside the city. At dawn he drives his cart over the icy ruts.",
+     "zh-Hant"
+    ],
+    [
+     "牛困人飢日已高，市南門外泥中歇",
+     "The ox is tired, the man is hungry, the sun is high. South of the market gate they rest in the mud.",
+     "zh-Hant"
+    ],
+    [
+     "半匹紅綃一丈綾，繫向牛頭充炭直",
+     "Half a bolt of red gauze and ten feet of silk, tied to the ox’s head: that is the price of the charcoal.",
+     "zh-Hant"
+    ]
+   ],
+   "text": [
+    "Six of the poem’s lines, by Bai Juyi. Children in China still learn it at school.",
+    "The English is ours."
+   ],
+   "sources": [
+    {
+     "id": "bai-charcoal",
+     "says": "The poem in Chinese, with translations."
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "before",
+    "lanterns",
+    "complete",
+    "end"
+   ]
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "reader": "sentence", "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
+  "respell": {
+   "710": "seven ten",
+   "750": "seven fifty",
+   "780s": "seven eighties",
+   "800s": "eight hundreds",
+   "780": "seven eighty",
+   "800,000": "eight hundred thousand",
+   "800": "eight hundred",
+   "582": "five eighty two",
+   "611": "six eleven",
+   "618": "six eighteen",
+   "652": "six fifty two",
+   "673": "six seventy three",
+   "704": "seven oh four",
+   "709": "seven oh nine",
+   "713": "seven thirteen",
+   "712": "seven twelve",
+   "738": "seven thirty eight",
+   "756": "seven fifty six",
+   "809": "eight oh nine",
+   "904": "nine oh four",
+   "2006": "two thousand and six",
+   "2017": "twenty seventeen",
+   "2026": "twenty twenty six",
+   "300": "three hundred",
+   "330": "three hundred and thirty",
+   "100": "one hundred",
+   "1.8": "one point eight",
+   "2.5": "two and a half"
+  }
+ },
+ "voices": [
+  {
+   "file": "voice-poem.mp3",
+   "element": "voice-poem",
+   "at": [
+    1391.5,
+    2255
+   ],
+   "inside": [
+    1384.6,
+    1398.4,
+    2246.6,
+    2257
+   ],
+   "reach": 11,
+   "volume": 0.4,
+   "pause": 32,
+   "phases": [
+    "lanterns"
+   ],
+   "text": "Chinese of the Tang: “Fire trees, silver flowers join. The iron locks of the star bridge open. Dark dust follows the horses. The bright moon walks with the people.” A computer voice. The pronunciation is a rough reconstruction."
+  },
+  {
+   "file": "voice-crowd.mp3",
+   "element": "voice-crowd",
+   "at": [
+    [
+     0,
+     0
+    ],
+    [
+     24,
+     -6
+    ],
+    [
+     -20,
+     -28
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     -40,
+     -4
+    ],
+    [
+     1420,
+     2215
+    ],
+    [
+     1450,
+     2230
+    ],
+    [
+     1490,
+     2225
+    ]
+   ],
+   "reach": 40,
+   "volume": 0.05,
+   "pause": -1.6,
+   "phases": [
+    "complete",
+    "lanterns"
+   ]
+  },
+  {
+   "file": "voice-drum.mp3",
+   "element": "drum-sound",
+   "at": [
+    [
+     -21.4,
+     -21.4
+    ],
+    [
+     1466,
+     2204
+    ]
+   ],
+   "reach": 75,
+   "volume": 0.3,
+   "pause": 26,
+   "phases": [
+    "complete",
+    "lanterns"
+   ]
+  },
+  {
+   "file": "voice-ram.mp3",
+   "element": "work-sound",
+   "at": [
+    -123,
+    478
+   ],
+   "reach": 45,
+   "volume": 0.3,
+   "pause": 4,
+   "phases": [
+    "before"
+   ]
+  },
+  {
+   "file": "voice-axes.mp3",
+   "element": "work-sound",
+   "at": [
+    [
+     14,
+     9
+    ],
+    [
+     -5,
+     20
+    ],
+    [
+     -21,
+     -21
+    ]
+   ],
+   "reach": 45,
+   "volume": 0.28,
+   "pause": 5,
+   "phases": [
+    "end"
+   ]
+  }
+ ],
+ "calls": [
+  0.28,
+  6,
+  45
+ ],
+ "path": {
+  "before": [
+   {
+    "title": "Where are we?",
+    "at": [
+     -140,
+     450.4
+    ],
+    "look": [
+     -112,
+     500,
+     1
+    ],
+    "via": [],
+    "elements": [
+     "land",
+     "ropes",
+     "fields",
+     "people"
+    ],
+    "text": "You are standing on a plain in the middle of China, near today’s city of Xi’an. The year is 582. China has been divided for almost three hundred years, and one man is about to join it again: Emperor Wen of the Sui. The old capital, a few kilometres to the north-west, is worn out. So he has ordered a new one, on open land. What you see is a field. Within a year it will be the capital.",
+    "know": "The new city was ordered in 582 and the court moved in the next spring. Tang, the dynasty that followed in 618, kept the city and called it Chang’an, Lasting Peace."
+   },
+   {
+    "title": "How to make a wall",
+    "at": [
+     -127.2,
+     468.4
+    ],
+    "look": [
+     -122.6,
+     478,
+     1.3
+    ],
+    "via": [
+     [
+      -135,
+      454
+     ]
+    ],
+    "elements": [
+     "first-wall",
+     "people"
+    ],
+    "text": "This whole city is made of earth. Workers set up two rows of boards, pour in loose yellow soil, and beat it with heavy rammers until it rings. Then they raise the boards and begin again. Each layer is about as thick as your hand is wide. A wall like this can stand for more than a thousand years. When archaeologists look for the city today, these thin layers are what they find.",
+    "know": "The walls of the market and of the wards were found as rammed earth. The boards, ladders and baskets here are ours, after the way such walls are still made."
+   },
+   {
+    "title": "A city drawn with rope",
+    "at": [
+     -139.2,
+     494.4
+    ],
+    "look": [
+     -150,
+     560,
+     0.5
+    ],
+    "via": [
+     [
+      -149.5,
+      483
+     ]
+    ],
+    "elements": [
+     "ropes",
+     "people"
+    ],
+    "text": "Look at the pegs. Before there was one house, there was a plan: straight streets, and between them more than a hundred walled quarters, called wards. At noon this pole throws its shadow exactly to the north, and so the streets can be drawn straight. The street in front of you will be eleven metres wide. The avenue behind you, a hundred and twenty. Nobody had ever planned a city so large. It would cover eighty four square kilometres.",
+    "know": "The plan is known from digs and old books. Pole, table and ropes are our picture of the work."
+   },
+   {
+    "title": "Seven sweet wells",
+    "at": [
+     -115.4,
+     504.2
+    ],
+    "look": [
+     -112,
+     507,
+     1
+    ],
+    "via": [],
+    "elements": [
+     "wells",
+     "people",
+     "village"
+    ],
+    "text": "Good water was hard to find on this plain. Much of it tasted of salt. But when they began to dig here, they found seven wells with sweet water. So this quarter got its name: Liquan, the Sweet Spring. Where the farmers now cut their millet, just south of here, the West Market will open, and people will come from the whole city to buy silk, bread, flowers and charcoal.",
+    "know": "The Record of Chang’an tells of the seven wells and of the name. Where exactly they were is not known."
+   }
+  ],
+  "lanterns": [
+   {
+    "title": "A night without a curfew",
+    "at": [
+     1414,
+     2212
+    ],
+    "look": [
+     1452,
+     2230,
+     16
+    ],
+    "via": [],
+    "elements": [
+     "lantern-wheel",
+     "night-street",
+     "people",
+     "land"
+    ],
+    "text": "You are standing in Chang’an, near today’s city of Xi’an, in the middle of China. It is the year 713, the fifteenth night of the first month, and the first full moon of the year is up. On any other night this street would be empty. When the drums sound at dusk, every quarter of the city is locked, and guards arrest whoever is still outside. But for three nights now the gates stand open, and the whole city comes out to look at the lanterns.",
+    "know": "The three nights and the open gates are told by many Tang writers. The full moon belongs to the date: the first month began with a new moon, so the fifteenth night was bright."
+   },
+   {
+    "title": "A tree of fifty thousand lamps",
+    "at": [
+     1431,
+     2224
+    ],
+    "look": [
+     1452,
+     2230,
+     24
+    ],
+    "via": [
+     [
+      1424,
+      2217
+     ]
+    ],
+    "elements": [
+     "lantern-wheel"
+    ],
+    "text": "Look up. A man who lived at this time, Zhang Zhuo, wrote down what stood here. Outside the Anfu Gate they put up a wheel of lamps, twenty zhang high. That is more than fifty metres. It was wrapped in brocade, and hung with gold and jade. Fifty thousand lamps burned on it, he says, all at once, like a tree in flower. Each one was probably a small bowl of oil with a wick, and somebody had to light it.",
+    "know": "Height, silk, gold and the number of lamps stand in the text. Its form does not. We drew rings on a mast, with about six thousand lamps.",
+    "shows": [
+     {
+      "on": "Each one was probably",
+      "find": "candle-stand",
+      "look": [
+       1428,
+       2208,
+       2.9
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Three days of dancing",
+    "at": [
+     1442,
+     2210.5
+    ],
+    "look": [
+     1450.5,
+     2215.6,
+     1.7
+    ],
+    "via": [
+     [
+      1433,
+      2213
+     ]
+    ],
+    "elements": [
+     "people",
+     "stage",
+     "lantern-wheel"
+    ],
+    "text": "A thousand women of the palace came out through that gate, in silk so thin that it moved like smoke. More than a thousand young women of the city joined them, chosen from its two counties. They linked their sleeves, sang, and stamped the time with their feet, under the lamps, for three days and three nights. One crown of flowers cost ten thousand coins, the writer complains. He also says that there had never been such joy. Look at the stand: a lute with four strings, reed pipes, a drum. We know such players well, because families put small clay ones into graves, so that the dead would not be without music. Clay dancers still swing their long sleeves in museums today.",
+    "know": "Zhang Zhuo gives the numbers and the prices. We show a few dozen dancers. Steps, dresses and players are ours. The text names no instrument.",
+    "shows": [
+     {
+      "on": "One crown of flowers",
+      "find": "phoenixes",
+      "look": [
+       1449.2,
+       2220.6,
+       1.9
+      ]
+     },
+     {
+      "on": "Look at the stand",
+      "find": "lute-player",
+      "look": [
+       1451.4,
+       2210.9,
+       1.8
+      ]
+     },
+     {
+      "on": "Clay dancers still",
+      "find": "clay-dancer",
+      "look": [
+       1446.6,
+       2221.2,
+       1.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fire trees, silver flowers",
+    "at": [
+     1391.5,
+     2250.6
+    ],
+    "look": [
+     1391.5,
+     2256.3,
+     2.0
+    ],
+    "via": [
+     [
+      1420,
+      2214
+     ],
+     [
+      1391.5,
+      2232
+     ],
+     [
+      1391.5,
+      2245
+     ]
+    ],
+    "elements": [
+     "wine-house",
+     "poem-wall",
+     "voice-poem",
+     "people"
+    ],
+    "text": "Step into the wine house. Guests liked to write poems on the walls, and this one everybody knew: Fire trees, silver flowers join. The iron locks of the star bridge open. Dark dust follows the horses. The bright moon walks with the people. It is by Su Weidao, who had died a few years before. How do we know that ordinary people loved it? In a tomb of this time near the city stood a clay horse. Under its foot, where nobody would look, someone had scratched these very words into the wet clay.",
+    "know": "The horse’s foot was dug up in 2017 and shown in September 2026. Some think that the poem was written about Luoyang, the second capital. The voice is a computer’s, in the reconstructed sounds of the time.",
+    "shows": [
+     {
+      "on": "Guests liked to write",
+      "find": "poem-lanterns",
+      "look": [
+       1391.5,
+       2255.4,
+       2.0
+      ]
+     },
+     {
+      "on": "In a tomb of this time",
+      "find": "clay-horse",
+      "look": [
+       1388.4,
+       2254.4,
+       1.5
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The gate of the emperors",
+    "at": [
+     1494,
+     2222
+    ],
+    "look": [
+     1536,
+     2230,
+     9
+    ],
+    "via": [
+     [
+      1391.5,
+      2245
+     ],
+     [
+      1391.5,
+      2232
+     ],
+     [
+      1420,
+      2214
+     ],
+     [
+      1438,
+      2214.6
+     ],
+     [
+      1446,
+      2214.4
+     ],
+     [
+      1462,
+      2212
+     ],
+     [
+      1470,
+      2212
+     ]
+    ],
+    "elements": [
+     "anfu-gate",
+     "palace-wall",
+     "night-stalls"
+    ],
+    "text": "Behind this gate lie the offices of the state, and to the left the palace. In this very year two emperors live there, a father who has given up the throne and a son who sits on it. Before the summer is over, the son will have beaten his aunt in a struggle for power and will rule alone. His name is Xuanzong. He will reign for forty years, love music more than any emperor before him, and in the end lose this city to a rebel. He loves horses too, and has the best of them painted. One of them, Night-Shining White, still looks at us from a scroll, tied to a post and fighting the rope. But tonight nobody knows what will come. Tonight they look at the lamps.",
+    "know": "Xuanzong had been emperor since 712 and won full power in July 713. The rebellion of An Lushan reached Chang’an in 756. The horse was painted about 750 by Han Gan. Passages and hall of the gate are ours.",
+    "shows": [
+     {
+      "on": "One of them, Night-Shining",
+      "find": "night-shining-white",
+      "look": [
+       1530,
+       2226.4,
+       2.4
+      ]
+     }
+    ]
+   }
+  ],
+  "complete": [
+   {
+    "title": "Where are we?",
+    "at": [
+     2.2,
+     -5.2
+    ],
+    "look": [
+     -19,
+     -20,
+     6.5
+    ],
+    "via": [],
+    "elements": [
+     "street",
+     "drum-tower",
+     "people",
+     "land"
+    ],
+    "text": "You are standing in the middle of China, near today’s city of Xi’an. It is late spring in the year 809. This is Chang’an, capital of the Tang empire and probably the largest city on earth. Perhaps a million people live inside its walls. We are in the West Market, where the city does its shopping. It is noon. Until now, nobody was allowed to trade. The drum has just begun to beat. After three hundred beats, the market opens.",
+    "know": "Estimates run from about eight hundred thousand to a million people. The rule of 300 beats stands in a Tang law book of 738. The tower’s place and form are ours."
+   },
+   {
+    "title": "The tower and the scales",
+    "at": [
+     -19.5,
+     -31.6
+    ],
+    "look": [
+     -18.6,
+     -35.6,
+     1
+    ],
+    "via": [
+     [
+      -14.3,
+      -28
+     ]
+    ],
+    "elements": [
+     "office",
+     "drum-tower",
+     "people"
+    ],
+    "text": "The state watched every sale. Officials checked the scales and wrote down the prices of goods. Look at the table: weights, measures for grain, and rolls of silk. When the sun sank, a gong sounded three hundred times, and everyone had to leave. There was no night market here by law. The widow with her eggs and the great silk merchant heard the same drum.",
+    "know": "The rules are written in the Six Statutes of the Tang. The market office lay in the middle block, about 100 metres from here. We moved it close to the tower."
+   },
+   {
+    "title": "Ruts and a bridge",
+    "at": [
+     4.6,
+     17.6
+    ],
+    "look": [
+     7.4,
+     22.5,
+     0
+    ],
+    "via": [
+     [
+      -10,
+      -18.5
+     ]
+    ],
+    "elements": [
+     "street",
+     "ditches",
+     "bridge"
+    ],
+    "text": "Look down. These ruts are real. In 2006 archaeologists opened this very crossroads, and the wheel tracks were still there, cut deep into the street and crossing each other. Beside them ran the ditch for rain, first held by planks and later by brick. And here lay this small bridge: seven slabs of stone, held together with iron, worn smooth by feet and hooves.",
+    "know": "The streets, the ruts, the ditches and the bridge are known from the dig. On which side of the street the bridge lay, and whether it was there in 809, we could not find out."
+   },
+   {
+    "title": "The boy who swept up seeds",
+    "at": [
+     20.4,
+     27.4
+    ],
+    "look": [
+     30.6,
+     28.4,
+     2.4
+    ],
+    "via": [
+     [
+      4.4,
+      22.7
+     ],
+     [
+      10,
+      22.75
+     ],
+     [
+      17,
+      22.75
+     ]
+    ],
+    "elements": [
+     "dou-shops",
+     "people",
+     "animals"
+    ],
+    "text": "This yard belongs to a man who began with a broom. As a boy, Dou Yi saw the seeds of the elm trees blow through the streets of Chang’an. He swept up a sackful, planted them in the yard of a temple, and sold the young trees as firewood, then as poles, then as wood for wheels and carts. Later he bought a stinking pond in the West Market that nobody wanted. He set a flag in the middle and gave a pancake to every child who hit it with a broken tile. Soon the pond was full. He built twenty shops on it, and they made him rich.",
+    "know": "The tale was written down in the 800s and puts the pond into the early 780s. It is a story with a moral, but it knows the streets of the market well. The buildings are ours."
+   },
+   {
+    "title": "Money you can wear",
+    "at": [
+     15.2,
+     -8.6
+    ],
+    "look": [
+     16.6,
+     -12.4,
+     1.3
+    ],
+    "via": [
+     [
+      17,
+      22.75
+     ],
+     [
+      10,
+      22.75
+     ],
+     [
+      3,
+      22.7
+     ],
+     [
+      2.4,
+      3
+     ],
+     [
+      13.6,
+      -5
+     ]
+    ],
+    "elements": [
+     "silk-shop",
+     "people"
+    ],
+    "text": "Silk was money. A bolt had a fixed size, and taxes, wages and loans were counted in bolts. Under the Tang you could pay for a house with it. Look at the pattern: round flowers, built from smaller flowers. Weavers loved it, and a real piece from this very time has survived. Those who ran short of cash went to a pawn shop. We even have some of the tickets: far in the west, in Turfan, someone used waste paper from Chang’an to make the arms of small dancing dolls. When the paper was unrolled, it turned out to be the tickets of a pawn shop, with the names and streets of the customers.",
+    "know": "The pawn tickets were found in a grave at Turfan and speak of places in Chang’an. This shop, its cloth and its owner are ours. We drew the flowers ourselves.",
+    "shows": [
+     {
+      "on": "Look at the pattern",
+      "find": "flower-silk",
+      "look": [
+       15.6,
+       -12.2,
+       1.5
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The price of a flower",
+    "at": [
+     25.2,
+     -9.2
+    ],
+    "look": [
+     26.1,
+     -11.8,
+     0.9
+    ],
+    "via": [],
+    "elements": [
+     "flower-shop",
+     "people"
+    ],
+    "text": "In the last days of spring the whole city talks of one thing: peonies. Carts and horses roar through the streets, writes the poet Bai Juyi, and everybody goes to buy flowers. They stand under awnings, behind woven fences, their roots packed in mud. Then an old farmer comes by. He bows his head and sighs, and nobody understands why. One bunch of the deep red ones, says the poet, costs as much as the taxes of ten families.",
+    "know": "Bai Juyi lived in Chang’an and wrote “Buying Flowers” about 809, in a series on what was wrong in the capital. Awnings, fences and mud are in the poem. The shop is ours.",
+    "shows": [
+     {
+      "on": "Carts and horses roar",
+      "find": "poem-flowers",
+      "look": [
+       26.2,
+       -11.2,
+       1.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The bone carver",
+    "at": [
+     -15.6,
+     9.5
+    ],
+    "look": [
+     -17,
+     13.2,
+     -0.2
+    ],
+    "via": [
+     [
+      25,
+      -8.9
+     ],
+     [
+      22.6,
+      -6
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      -12,
+      5
+     ],
+     [
+      -14.6,
+      8.4
+     ]
+    ],
+    "elements": [
+     "bone-workshop",
+     "people"
+    ],
+    "text": "This workshop is sunk into the ground, warm in winter and cool in summer. The carver saws the ends off a bone, splits the shaft and scrapes it into hairpins, combs and dice. How do we know? They left their rubbish. Archaeologists counted one thousand four hundred and twelve pieces, most of them sawn-off ends, from cattle, horses, camels, and even an elephant. The women of Chang’an wore their hair high, and it took many pins. Those who could pay wore silver ones, and combs with tops of thin gold.",
+    "know": "The real workshop lay near the South Street, about 330 metres to the south-west. We built one like it here so that you can see it.",
+    "shows": [
+     {
+      "on": "Those who could pay",
+      "find": "gold-combs",
+      "look": [
+       -16.6,
+       12.3,
+       0.3
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Cakes like in the capital",
+    "at": [
+     36.0,
+     -8.9
+    ],
+    "look": [
+     35.5,
+     -12.4,
+     0.9
+    ],
+    "via": [
+     [
+      -14.6,
+      6
+     ],
+     [
+      -4,
+      3.4
+     ],
+     [
+      12,
+      -3
+     ],
+     [
+      31,
+      -5.5
+     ]
+    ],
+    "elements": [
+     "food",
+     "people"
+    ],
+    "text": "Smell the bread. Round cakes with sesame, baked on the hot wall of a clay oven. When Bai Juyi was sent away to a small town on the Yangtze, he missed them so much that he found a baker who could make them, and mailed some to a friend with a poem: Sesame cakes in the style of the capital, crisp, fragrant with oil, fresh from the oven. Taste them, he asks. Are they like the ones from the Fuxing ward? So we even know where in the city he liked to buy his bread. In Xi’an people still eat bread like this today.",
+    "know": "He wrote that poem about ten years later. The shop is ours. Traces of food trades were found at the other end of the market.",
+    "shows": [
+     {
+      "on": "When Bai Juyi was sent",
+      "find": "poem-cakes",
+      "look": [
+       34.8,
+       -11.2,
+       1.5
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A coin for a bowl of tea",
+    "at": [
+     -25.8,
+     -2.3
+    ],
+    "look": [
+     -25.8,
+     -5.2,
+     1.0
+    ],
+    "via": [
+     [
+      30,
+      -5.5
+     ],
+     [
+      4,
+      -3.6
+     ],
+     [
+      -22,
+      -2.4
+     ]
+    ],
+    "elements": [
+     "tea-stall",
+     "people"
+    ],
+    "text": "Stop for a bowl of tea. A few generations ago, people here in the north hardly drank it. Now, writes Feng Yan, a man of this time, there are shops everywhere in the capital that boil tea and sell it. Nobody asks whether you are a monk or not. You throw down a coin and drink. The tea comes as a hard cake, like the ones on the cords. The woman crushes it in the small mill and stirs the powder into the boiling water, with a little salt. About fifty years ago a man called Lu Yu wrote a whole book about how to do it well. It was the first book about tea in the world.",
+    "know": "Feng Yan and Lu Yu are real, and their books survive in later copies. The stall and its tools are ours, after their words. That the book is the first about tea is what tea historians say.",
+    "shows": [
+     {
+      "on": "You throw down a coin",
+      "find": "bird-bowl",
+      "look": [
+       -25.0,
+       -5.1,
+       1.0
+      ]
+     },
+     {
+      "on": "About fifty years ago",
+      "find": "white-bowl",
+      "look": [
+       -25.6,
+       -5.1,
+       1.0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The old charcoal seller",
+    "at": [
+     -41.2,
+     -4.7
+    ],
+    "look": [
+     -45.6,
+     -6.7,
+     1.25
+    ],
+    "via": [
+     [
+      -30,
+      -3.0
+     ]
+    ],
+    "elements": [
+     "charcoal-cart",
+     "people",
+     "animals"
+    ],
+    "text": "One more poem by Bai Juyi. An old man cuts wood in the southern mountains, the ones you saw from the air, and burns it to charcoal. His face is grey with smoke, his ten fingers are black. His coat is thin, and yet he prays for cold, so that the price will rise. One night a foot of snow falls. At dawn he drives his cart over the icy ruts and rests in the mud outside the south gate of this market. Then two riders come from the palace. They read out an order, turn the ox to the north, and take a thousand pounds of charcoal. They pay with half a bolt of red gauze and a strip of silk, tied to the head of the ox.",
+    "know": "The poem was written about 809 against a real abuse, the “palace market”, when eunuchs took goods and paid almost nothing. It is set in winter. We show the old man in spring, inside the market.",
+    "shows": [
+     {
+      "on": "His face is grey",
+      "find": "poem-charcoal",
+      "look": [
+       -44,
+       -7.1,
+       1.5
+      ]
+     },
+     {
+      "on": "At dawn he drives",
+      "find": "clay-cart",
+      "look": [
+       -47,
+       -5.9,
+       1.2
+      ]
+     }
+    ]
+   }
+  ],
+  "end": [
+   {
+    "title": "The city is taken apart",
+    "at": [
+     1.8,
+     -5.6
+    ],
+    "look": [
+     -18,
+     -18,
+     6
+    ],
+    "via": [],
+    "elements": [
+     "drum-tower",
+     "timber-heaps",
+     "people",
+     "street"
+    ],
+    "text": "The same crossroads, ninety five years later. It is the first month of 904. There is no war in the streets today and no fire. A warlord, Zhu Quanzhong, has the emperor in his hands and is moving him to Luoyang. And he wants the timber. So palaces, offices and homes are pulled down, beam by beam. Look at the tower where the drum hung. Its bones are still standing. Its roof lies on the ground.",
+    "know": "The Comprehensive Mirror gives the month and the order. How far the work had come in the West Market on any day is not known."
+   },
+   {
+    "title": "Floated down the river",
+    "at": [
+     2.4,
+     10.4
+    ],
+    "look": [
+     5,
+     15,
+     0.8
+    ],
+    "via": [],
+    "elements": [
+     "timber-heaps",
+     "people",
+     "animals"
+    ],
+    "text": "A house of this kind is a kit. Posts, beams and brackets are held by joints, not nails, so it can be taken apart and put up again somewhere else. The stacks here are sorted by length. Carts take them to the Wei River, and rafts carry them down to the Yellow River and on to the new capital. The people had to walk. The chronicle says that they wept on the road and cursed the ministers who had called the warlord in.",
+    "know": "That the timber was floated down the Wei and that the people were driven out stands in the chronicle. The stacks and carts are ours."
+   },
+   {
+    "title": "What the earth kept",
+    "at": [
+     4.6,
+     17.6
+    ],
+    "look": [
+     7.4,
+     22.5,
+     0
+    ],
+    "via": [
+     [
+      3,
+      17.5
+     ]
+    ],
+    "elements": [
+     "bridge",
+     "ditches",
+     "street"
+    ],
+    "text": "They took the wood. They left what was not worth carrying: broken tiles, sawn bones, lost beads, this bridge. Dust and mud covered the ruts in the street. In the end, the market lay about two metres deep under fields. The chronicle has one line for it: From then on Chang’an was a wasteland of mounds.",
+    "know": "The street lies 1.8 to 2.5 metres below today’s ground. The bridge, the ruts, and the finds from the shops are real. That is why we know this market at all."
+   },
+   {
+    "title": "And today",
+    "at": [
+     -1.6,
+     -10.4
+    ],
+    "look": [
+     -40,
+     -60,
+     6
+    ],
+    "via": [
+     [
+      2.5,
+      16.5
+     ]
+    ],
+    "elements": [
+     "shops",
+     "houses",
+     "land"
+    ],
+    "text": "A smaller city grew again among the ruins, and it became Xi’an, where about thirteen million people live. And far away its plan lived on. When Japan laid out a new capital at Nara in 710, it took Chang’an as the model, and you can still walk along those straight streets. Here, the two Wild Goose pagodas still look over the roofs. Where you stand, there is a modern quarter called the Great Tang West Market, with a museum that keeps the old crossroads where it was found. The wheel tracks are still there. You can go and see them.",
+    "know": "The museum stands over part of the dug market in Xi’an. The number of people is that of the whole district of Xi’an, rounded.",
+    "shows": [
+     {
+      "on": "When Japan laid out",
+      "find": "nara-tile",
+      "look": [
+       -6,
+       -15,
+       1.2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "changanzhi",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Song Minqiu, Record of Chang’an (長安志), 1076, chapters 8 and 10",
+   "url": "https://zh.wikisource.org/wiki/%E9%95%B7%E5%AE%89%E5%BF%97_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B710",
+   "note": "A gazetteer of the city, ward by ward, written four centuries later from older records. In Chinese."
+  },
+  {
+   "id": "dig2022",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "He Suili, “The West Market of Tang Chang’an, dug and studied”, 2022 (in Chinese)",
+   "url": "https://news.qq.com/rain/a/20221009A037KN00",
+   "note": "A summary by the leader of the dig: size, streets, ditches, shops, bridge, finds."
+  },
+  {
+   "id": "dig2006",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Sina News, report on the dig of the north-east crossroads, 29 November 2006 (in Chinese)",
+   "url": "https://news.sina.com.cn/s/2006-11-29/102910638235s.shtml",
+   "note": "The crossroads, the ruts, the stone bridge."
+  },
+  {
+   "id": "bone2022",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "“The bone workshop in the West Market”, 2022 (in Chinese)",
+   "url": "https://www.sohu.com/a/620119259_121119016",
+   "note": "1,412 pieces of bone counted, by kind and by animal."
+  },
+  {
+   "id": "heng1995",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Heng Chye Kiang and others, “Modelling Tang Chang’an”, CAAD Futures 1995",
+   "url": "https://papers.cumincad.org/data/works/att/5aec.content.pdf",
+   "note": "Avenues, wards, gates and drums, from the digs and the old books."
+  },
+  {
+   "id": "buzheng2026",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Global Times, on the dig in the Buzheng ward, March 2026",
+   "url": "https://www.globaltimes.cn/page/202603/1357359.shtml",
+   "note": "A street, houses, wells and a small stone bodhisattva in the ward east of Liquan."
+  },
+  {
+   "id": "liudian",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "Six Statutes of the Tang (唐六典), 738, rules for markets, quoted in an essay on Tang markets (in Chinese)",
+   "url": "https://www.aisixiang.com/data/124798.html",
+   "note": "300 drum beats at noon, 300 gong beats before sunset."
+  },
+  {
+   "id": "hansen-trade",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Valerie Hansen, “The Impact of the Silk Road Trade on a Local Community: The Turfan Oasis, 500–800”",
+   "url": "https://history.yale.edu/sites/default/files/files/hansen-silk-road-trade.pdf",
+   "note": "Silk as money, the price of a camel, and pawn tickets from Chang’an (p. 287)."
+  },
+  {
+   "id": "nanchan",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Study of the bracket sets of the main hall of Nanchan Temple, BioResources",
+   "url": "https://bioresources.cnr.ncsu.edu/resources/simulation-study-on-the-static-characteristics-of-five-tier-outer-eave-column-head-dougong-bracket-from-the-main-hall-of-nanchan-temple-in-tang-dynasty/",
+   "note": "Sizes of the timbers of the oldest hall that still stands, 782."
+  },
+  {
+   "id": "zztj",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Sima Guang, Comprehensive Mirror (資治通鑑), chapter 264, 1084",
+   "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7264",
+   "note": "The order to take the city apart, first month of 904. In Chinese."
+  },
+  {
+   "id": "changan-wiki",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, “Chang’an”",
+   "url": "https://en.wikipedia.org/wiki/Chang%27an",
+   "note": "Size, walls, wards and people of the city, with its own sources."
+  },
+  {
+   "id": "washington",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "University of Washington, Silk Road Seattle, “Xi’an”",
+   "url": "https://depts.washington.edu/silkroad/cities/china/xian/xian.html",
+   "note": "A new city south of the old one; 84 square kilometres."
+  },
+  {
+   "id": "subai",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Su Bai, “Chang’an and Luoyang in Sui and Tang times”, Kaogu 1978 (in Chinese)",
+   "url": "https://ygx.sxu.edu.cn/static/xzts/1/%E9%9A%8B%E5%94%90%E9%95%BF%E5%AE%89%E5%9F%8E%E5%92%8C%E6%B4%9B%E9%98%B3%E5%9F%8E_%E5%AE%BF%E7%99%BD.pdf",
+   "note": "The plan of the city and its wards."
+  },
+  {
+   "id": "museum2010",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Sina News on the opening of the Tang West Market Museum, 28 April 2010 (in Chinese)",
+   "url": "https://news.sina.cn/sa/2010-04-28/detail-ikmyaawa2817231.d.html",
+   "note": "The crossroads, the ruts, the stone bridge, footings of shops and drains are kept where they were found."
+  },
+  {
+   "id": "chaoye",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Zhang Zhuo, Draft Notes from the Court and the Country (朝野僉載), early 8th century, chapter 3",
+   "url": "https://zh.wikisource.org/wiki/%E6%9C%9D%E9%87%8E%E5%83%89%E8%BC%89/%E5%8D%B7%E4%B8%89",
+   "note": "The lantern wheel of 713, by a man who lived at that time. In Chinese."
+  },
+  {
+   "id": "suweidao",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Xinhua, on the words “fire trees, silver flowers” found in a Tang tomb in Xi’an, 18 September 2026 (in Chinese)",
+   "url": "https://www.news.cn/20260918/3f205b66084a4d59a24072acae5057cd/c.html",
+   "note": "Someone scratched lines of Su Weidao’s lantern poem under the foot of a clay horse."
+  },
+  {
+   "id": "suweidao-luoyang",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "The News Lens, on Su Weidao’s lantern poem, 2020 (in Chinese)",
+   "url": "https://www.thenewslens.com/article/129391",
+   "note": "The poem, the three nights without curfew, and the view that it describes Luoyang in 701."
+  },
+  {
+   "id": "doyi",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "“Dou Yi”, a Tang tale from the Ganzhuanzi, 9th century, as kept in the Taiping Guangji (in Chinese)",
+   "url": "https://m.guwendao.net/guwen/bookv_0bebc292f51d.aspx",
+   "note": "The boy with the elm seeds, the pond and the twenty shops in the West Market."
+  },
+  {
+   "id": "bai-charcoal",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Bai Juyi, “The Old Charcoal Seller”, about 809, with translations",
+   "url": "https://tangshi.tuxfamily.org/baijuyi/0037.html",
+   "note": "The poem in Chinese, French and English."
+  },
+  {
+   "id": "bai-flowers",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Bai Juyi, “Buying Flowers”, about 809, with translations",
+   "url": "https://tangshi.tuxfamily.org/baijuyi/0029.html",
+   "note": "The poem in Chinese, French and English."
+  },
+  {
+   "id": "hubing",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "The Paper, on hu cakes and how they became everyday food, 2022 (in Chinese)",
+   "url": "https://m.thepaper.cn/baijiahao_18129295",
+   "note": "Bai Juyi’s poem about cakes “in the style of the capital”."
+  },
+  {
+   "id": "wheels",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Joost Crouwel, Gail Brownrigg and Katheryn Linduff, From Chariot to Carriage, Sino-Platonic Papers 344, 2024",
+   "url": "https://sino-platonic.org/complete/spp344_chariot_to_carriage_in_ancient_china.pdf",
+   "note": "Chinese wheels of earlier times: 18 to 30 spokes, naves about half a metre long, a rim of ten pieces, and wheels shaped like a shallow dish from the Han on."
+  },
+  {
+   "id": "baxter",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "William Baxter and Laurent Sagart, Baxter-Sagart Old Chinese reconstruction, with Middle Chinese, 2014",
+   "url": "https://ocbaxtersagart.lsait.lsa.umich.edu/BaxterSagartOCbyMandarinMC2014-09-20.pdf",
+   "note": "Spellings of the sounds of Middle Chinese."
+  },
+  {
+   "id": "met-horse",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Night-Shining White”, Han Gan, 1977.78",
+   "url": "https://www.metmuseum.org/art/collection/search/39901",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-dancer",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Female dancer”, 28.106.6",
+   "url": "https://www.metmuseum.org/art/collection/search/62929",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-lute",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Female musician with lute”, 23.180.4",
+   "url": "https://www.metmuseum.org/art/collection/search/44801",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-oxcart",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Ox cart”, 13.100.14",
+   "url": "https://www.metmuseum.org/art/collection/search/53686",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-silk",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Textile with floral medallion”, 1996.103.1",
+   "url": "https://www.metmuseum.org/art/collection/search/39595",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-combs",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Comb Tops”, 23.212a, b",
+   "url": "https://www.metmuseum.org/art/collection/search/49583",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-pin",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Hairpin”, 1985.214.18",
+   "url": "https://www.metmuseum.org/art/collection/search/61332",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-xing",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Bowl with petal-shaped rim”, 18.56.42",
+   "url": "https://www.metmuseum.org/art/collection/search/49200",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-changsha",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Bowl with bird”, 1986.97.3",
+   "url": "https://www.metmuseum.org/art/collection/search/42399",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "met-tile",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, New York, “Temple Eave Tile with Lotus Design”, 1975.268.421",
+   "url": "https://www.metmuseum.org/art/collection/search/60931",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-candle",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Candle Stand”, 1930.322",
+   "url": "https://clevelandart.org/art/1930.322",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-cup",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Stem Cup”, 1951.396",
+   "url": "https://clevelandart.org/art/1951.396",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-phoenix",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Pair of Phoenixes”, 1942.1083",
+   "url": "https://clevelandart.org/art/1942.1083",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-lady",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Court Lady with High Chignon”, 1983.25",
+   "url": "https://clevelandart.org/art/1983.25",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-horse",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Horse”, 1955.295",
+   "url": "https://clevelandart.org/art/1955.295",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-harp",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Harpist”, 1931.450",
+   "url": "https://clevelandart.org/art/1931.450",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-ewer",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Ewer”, 2005.57",
+   "url": "https://clevelandart.org/art/2005.57",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-mirror",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Mirror with Phoenixes, Birds, Butterflies, and Floral Sprays”, 1973.74",
+   "url": "https://clevelandart.org/art/1973.74",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "cma-lion",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, “Guardian Lion”, 1965.473",
+   "url": "https://clevelandart.org/art/1965.473",
+   "note": "Title, date, material and credit line."
+  },
+  {
+   "id": "fengyan",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "Feng Yan, Things Seen and Heard (封氏聞見記), about 800, on tea, quoted in an essay on the history of tea (in Chinese)",
+   "url": "https://www.sohu.com/a/683440053_121124794",
+   "note": "People in the north drank little tea at first. Then shops in the capital boiled it and sold it to anyone who threw down a coin."
+  },
+  {
+   "id": "chajing",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, “The Classic of Tea”",
+   "url": "https://en.wikipedia.org/wiki/The_Classic_of_Tea",
+   "note": "Lu Yu’s book of about 760, with the tools for tea: brazier, roller for crushing, salt, gourd scoop and bowls."
+  },
+  {
+   "id": "heijo",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, “Heijō Palace”",
+   "url": "https://en.wikipedia.org/wiki/Heij%C5%8D_Palace",
+   "note": "The capital at Nara and its palace were laid out largely after Chang’an."
+  },
+  {
+   "id": "dem",
+   "tier": "data",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Union and ESA",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/",
+   "note": "Heights of the land."
+  }
+ ]
+}
