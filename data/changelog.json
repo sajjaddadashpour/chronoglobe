@@ -817,6 +817,17 @@
    "pr": null
   },
   {
+   "id": "2026-12-30-changan-position",
+   "date": "2026-12-30",
+   "kind": "correction",
+   "summary": "The page of Chang'an said that its point on the map comes from Wikidata. It does not: the point was set by hand on the crossroads of the West Market, right to about a hundred metres. Wikidata's point lies about 8 km to the northwest, toward the older city of the Han. The point itself, the dates and the address of the page stay as they were.",
+   "places": [],
+   "years": [],
+   "sites": ["Chang'an"],
+   "sources": ["Wikidata, Chang'an, opened 2026-12-30: https://www.wikidata.org/wiki/Q6501000"],
+   "pr": null
+  },
+  {
    "id": "2026-12-30-names-1500-bc-to-200",
    "date": "2026-12-30",
    "kind": "correction",
