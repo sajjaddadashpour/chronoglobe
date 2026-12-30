@@ -38,10 +38,10 @@
     "wells"
    ],
    "triangles": 5343801,
-   "bytes": 1425816,
-   "shape": "2a5d8c7550c9a9e1fd7337f9f348ba5aa3a73203f5a48bf967028154c86d5ed7",
+   "bytes": 1425956,
+   "shape": "f8d0e7dbb5681a041c38b8c9699738a727fc406ec953e5c9f9b634a974534621",
    "files": {
-    "model-before.glb": "10b6714b2541f442481897682e65768914d14c47b9a31e461f79546ac867924e",
+    "model-before.glb": "39b61ba66a054daa1429d62f93e0b77a2d23ad95c56d46e5d028d55757438063",
     "walk-before.json": "1e4b09a1ff4226bfb24f5d02189dd383a03021ad0694c2753851a54cacb1edf5",
     "afar-before.glb": "c3ef02c1f01fffe7f3680f0eb84b04638f66631ea3a93db8734a02ee03e9f99c",
     "nature-before.bin.gz": "1768c9889f74341c29ad1430388f9c2f32cdaff021de656a02fc9ca4fdde73c6"
@@ -102,11 +102,11 @@
     "tea-stall",
     "trees"
    ],
-   "triangles": 115889379,
-   "bytes": 12597052,
-   "shape": "6616a597f7a5e912e251af75d55c9aef6230e8423a4dd6cb50f089c69263b105",
+   "triangles": 115907451,
+   "bytes": 12602688,
+   "shape": "d403c8cceb70704386878aef7ba920721f87a329c34fb3ce2a52d0c3395907af",
    "files": {
-    "model-complete.glb": "ba4c65fb936621c0a0887163a5ea919982eac8513395913ec24244e325d42e08",
+    "model-complete.glb": "6aa6ddc3123557ff52361d89e51ba5c9e4976a251e70b4f40e0b7b2a8d64d352",
     "walk-complete.json": "5b50a026113cd252a50f3d304edb063d273461b797f729f2c21ed50e397aae6c",
     "afar-complete.glb": "49872b4003809dc7b340f0e2df5f7f1d70bf7849536d8d3ec0ac638745732313",
     "nature-complete.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"

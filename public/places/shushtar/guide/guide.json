@@ -1,0 +1,900 @@
+{
+ "bridge-0": {
+  "at": [
+   [
+    0.0,
+    "You are standing beside the river Karun, in the south-west of Iran."
+   ],
+   [
+    4.84,
+    "The land here is called Khuzestan."
+   ],
+   [
+    7.52,
+    "The town of Shushtar lies behind the river, to your right."
+   ],
+   [
+    11.54,
+    "The year is about 268."
+   ],
+   [
+    14.76,
+    "Rome rules the lands round the Mediterranean."
+   ],
+   [
+    18.0,
+    "Persia rules from here far into the east."
+   ],
+   [
+    20.97,
+    "Its king is Shapur the First."
+   ],
+   [
+    23.34,
+    "In front of you, his men are finishing something new to this land: a bridge half a kilometre long."
+   ],
+   [
+    30.01,
+    "And it is a dam as well."
+   ],
+   [
+    32.23,
+    "Look at its feet."
+   ],
+   [
+    33.91,
+    "The river does not run under the bridge."
+   ],
+   [
+    36.7,
+    "It climbs over a floor of stone, and falls."
+   ],
+   [
+    40.23,
+    "The bridge still stands in part."
+   ],
+   [
+    42.57,
+    "Old writers say that King Shapur built it with Roman prisoners."
+   ],
+   [
+    46.95,
+    "He captured the emperor in 260 and died about 270, which leaves about ten years."
+   ],
+   [
+    55.14,
+    "No laboratory has tested its age."
+   ]
+  ],
+  "seconds": 57.4,
+  "words": "155b044ef033"
+ },
+ "bridge-1": {
+  "at": [
+   [
+    0.0,
+    "The last arches are going up."
+   ],
+   [
+    2.45,
+    "First comes the wood."
+   ],
+   [
+    4.35,
+    "Carpenters build a frame in the shape of the arch, and the stones are laid on top of it."
+   ],
+   [
+    10.06,
+    "When the last stone is in, the arch holds itself, and the frame is pulled away."
+   ],
+   [
+    15.28,
+    "See the block hanging in the air?"
+   ],
+   [
+    17.59,
+    "It is the last stone of this arch."
+   ],
+   [
+    20.03,
+    "Some blocks here are two metres long."
+   ],
+   [
+    22.74,
+    "Men on a rope lift them."
+   ],
+   [
+    24.76,
+    "Below your feet, the river bed is dry."
+   ],
+   [
+    27.72,
+    "Before anyone could build, the water had to be led away."
+   ],
+   [
+    31.74,
+    "So this great bridge began with a hole in the ground, and with patience."
+   ],
+   [
+    36.59,
+    "The poet Ferdowsi says that it took three years."
+   ],
+   [
+    40.57,
+    "Blocks up to two metres long are recorded."
+   ],
+   [
+    43.62,
+    "The crane and the wooden frames are our picture of how such work was done."
+   ],
+   [
+    48.76,
+    "Ferdowsi wrote about the year 1000, more than seven centuries later."
+   ]
+  ],
+  "seconds": 53.7,
+  "words": "ed01dfb6c02c"
+ },
+ "bridge-2": {
+  "at": [
+   [
+    0.0,
+    "Look closely at the newest stones."
+   ],
+   [
+    2.57,
+    "A bar of iron, as long as your forearm, ties each block to its neighbour."
+   ],
+   [
+    7.71,
+    "Its ends are bent and sit in holes."
+   ],
+   [
+    10.43,
+    "Then hot lead is poured round them."
+   ],
+   [
+    12.99,
+    "Why lead?"
+   ],
+   [
+    14.38,
+    "Iron alone would rust and work loose, and a flood would find the gap."
+   ],
+   [
+    19.29,
+    "The lead closes it."
+   ],
+   [
+    21.24,
+    "The floor under the bridge is made in the same way."
+   ],
+   [
+    24.72,
+    "Water that falls wants to dig."
+   ],
+   [
+    27.17,
+    "Without that floor, it would eat the ground from under the piers."
+   ],
+   [
+    31.39,
+    "A river never stops trying."
+   ],
+   [
+    33.78,
+    "In 1885 a flood broke the bridge for the last time, after some sixteen hundred years."
+   ],
+   [
+    41.34,
+    "The clamps, the lead and the paved floor are recorded at the ruin."
+   ],
+   [
+    45.81,
+    "The bridge was broken and repaired many times."
+   ],
+   [
+    49.31,
+    "Its pointed brick arches of today are from later repairs."
+   ]
+  ],
+  "seconds": 53.2,
+  "words": "624e06330e55"
+ },
+ "bridge-3": {
+  "at": [
+   [
+    0.0,
+    "Listen to them."
+   ],
+   [
+    1.66,
+    "They are far from home."
+   ],
+   [
+    3.61,
+    "Eight years ago, the Roman emperor Valerian marched against Persia with a great army."
+   ],
+   [
+    9.6,
+    "Near the city of Edessa he lost, and Shapur took him alive."
+   ],
+   [
+    14.09,
+    "No Roman emperor had ever been captured before."
+   ],
+   [
+    17.88,
+    "The king was proud of it."
+   ],
+   [
+    19.91,
+    "He had it cut in stone, in three languages."
+   ],
+   [
+    23.23,
+    "With our own hands, he says, we took him prisoner."
+   ],
+   [
+    26.75,
+    "Then he names the lands where he settled the people that he carried off."
+   ],
+   [
+    31.51,
+    "Khuzestan is one of them."
+   ],
+   [
+    33.84,
+    "These were not only soldiers."
+   ],
+   [
+    36.26,
+    "Whole families came from the towns that he took."
+   ],
+   [
+    39.52,
+    "They lost their homes."
+   ],
+   [
+    41.45,
+    "Here, they had to begin again."
+   ],
+   [
+    44.31,
+    "The king’s own words survive at Naqsh-e Rostam."
+   ],
+   [
+    47.93,
+    "They say that Romans were settled in Khuzestan."
+   ],
+   [
+    51.31,
+    "They do not say who built this bridge."
+   ],
+   [
+    53.88,
+    "That story comes from later books, and most scholars find it likely."
+   ]
+  ],
+  "seconds": 58.1,
+  "words": "bc425fb8a090"
+ },
+ "bridge-4": {
+  "at": [
+   [
+    0.0,
+    "People here call an old dam of this river the emperor’s dam."
+   ],
+   [
+    4.13,
+    "For more than a thousand years, a story has been told."
+   ],
+   [
+    8.1,
+    "The captured emperor himself, it says, had to build it, and won his freedom."
+   ],
+   [
+    13.07,
+    "Is it true?"
+   ],
+   [
+    14.56,
+    "We cannot say so."
+   ],
+   [
+    16.4,
+    "Nobody wrote it down until six centuries later."
+   ],
+   [
+    20.19,
+    "A Roman writer who hated Valerian tells a crueller tale, with no bridge in it."
+   ],
+   [
+    25.8,
+    "Ferdowsi tells a kinder one."
+   ],
+   [
+    28.38,
+    "In his poem, the builder is a captive called Baranush."
+   ],
+   [
+    32.28,
+    "The king says to him: we shall all return to dust, but the bridge will remain."
+   ],
+   [
+    37.85,
+    "Baranush builds it, and goes home."
+   ],
+   [
+    40.53,
+    "And look at the piers."
+   ],
+   [
+    42.39,
+    "They are shaped in a Persian way, by people who knew this river."
+   ],
+   [
+    46.57,
+    "It took both."
+   ],
+   [
+    48.57,
+    "That Valerian worked here is an old tradition, not a proven fact."
+   ],
+   [
+    53.38,
+    "The first books that tell it are from the 800s."
+   ],
+   [
+    56.93,
+    "The kinds of pier, and the choice of ground, point to local builders beside the Romans."
+   ]
+  ],
+  "seconds": 62.5,
+  "words": "05993739e891"
+ },
+ "city-0": {
+  "at": [
+   [
+    0.0,
+    "We have moved a few years on, and two kilometres up the river."
+   ],
+   [
+    4.24,
+    "This is where everything begins."
+   ],
+   [
+    6.87,
+    "The Karun comes down from the mountains, and here a dam cuts it in two."
+   ],
+   [
+    11.85,
+    "People call it Mizan, the balance."
+   ],
+   [
+    14.53,
+    "About four parts of the water go west, past the castle and down to the great bridge."
+   ],
+   [
+    20.41,
+    "About two parts go east, through these openings, into a channel cut beside the town."
+   ],
+   [
+    26.4,
+    "So Shushtar has a river on each side."
+   ],
+   [
+    29.26,
+    "Why go to such trouble?"
+   ],
+   [
+    31.2,
+    "Because one wild river is a danger."
+   ],
+   [
+    33.97,
+    "Two quiet ones guard a town, turn its mills and water its fields."
+   ],
+   [
+    39.35,
+    "The dam and its shares of four and two are recorded."
+   ],
+   [
+    42.87,
+    "Its date is not certain."
+   ],
+   [
+    45.05,
+    "Some scholars think that the eastern channel is older than Shapur, and one asks if it began as a natural stream."
+   ]
+  ],
+  "seconds": 52.5,
+  "words": "a6c17531d88e"
+ },
+ "city-1": {
+  "at": [
+   [
+    0.0,
+    "This is the castle, Salasel."
+   ],
+   [
+    2.62,
+    "Its hall is one great vault, open on the side of the court."
+   ],
+   [
+    6.92,
+    "The kings of Persia loved such halls."
+   ],
+   [
+    9.73,
+    "In the summer it can reach fifty degrees here, so people also cut rooms deep into the rock below, where the river keeps the air cool."
+   ],
+   [
+    18.4,
+    "In 1882, a traveller called Jane Dieulafoy came to Shushtar."
+   ],
+   [
+    23.59,
+    "Her guides showed her the castle and told her, as if it were last year, that the emperor Valerian had lived behind these walls for ten years."
+   ],
+   [
+    33.37,
+    "No old document says so."
+   ],
+   [
+    35.64,
+    "But sixteen centuries later, people here had not forgotten him."
+   ],
+   [
+    40.6,
+    "The place of the castle is known."
+   ],
+   [
+    42.98,
+    "These walls and this hall are our picture, after other palaces of the same kings."
+   ],
+   [
+    48.85,
+    "The cellars are real, but they may be centuries younger than the bridge."
+   ]
+  ],
+  "seconds": 53.0,
+  "words": "2b920772ea2c"
+ },
+ "city-2": {
+  "at": [
+   [
+    0.0,
+    "Feel how the air has changed."
+   ],
+   [
+    2.28,
+    "You came down more than eight metres, step by step, into the rock itself."
+   ],
+   [
+    7.63,
+    "Up in the court a summer day can reach fifty degrees."
+   ],
+   [
+    11.55,
+    "Down here it stays near twenty five."
+   ],
+   [
+    14.28,
+    "People of this region call such a room a shavadun."
+   ],
+   [
+    17.9,
+    "Later generations tell how it was used: when the sun stood high, the whole family went down, with bread, water and mats, and slept until the evening."
+   ],
+   [
+    28.43,
+    "Look up."
+   ],
+   [
+    29.79,
+    "That small square of sky brings light, and it lets the warm air out."
+   ],
+   [
+    34.61,
+    "Sit in one of the arches, and wait for the evening."
+   ],
+   [
+    38.58,
+    "Five large cellars lie under this castle."
+   ],
+   [
+    41.56,
+    "One was cleared: it is cut into the rock and plastered, with a raised walk round the middle and shafts for light and air."
+   ],
+   [
+    49.36,
+    "We drew this one after it, in a place of our choice."
+   ],
+   [
+    52.87,
+    "Nobody knows how old the cellars are."
+   ],
+   [
+    55.78,
+    "They may be many centuries younger than the bridge."
+   ]
+  ],
+  "seconds": 58.8,
+  "words": "a058dd671ac6"
+ },
+ "city-3": {
+  "at": [
+   [
+    0.0,
+    "Listen."
+   ],
+   [
+    1.33,
+    "This is the river, under the hill."
+   ],
+   [
+    4.03,
+    "The great bridge holds the water up, by two or three metres, and that is just enough."
+   ],
+   [
+    9.59,
+    "It finds holes in the cliff, runs through the rock for more than a hundred metres, and leaves on the other side as a canal."
+   ],
+   [
+    17.61,
+    "From the cellars, stairs go down to it."
+   ],
+   [
+    20.67,
+    "So the castle had water that no enemy could see."
+   ],
+   [
+    24.02,
+    "But a town with water under its walls has a weak place too."
+   ],
+   [
+    28.36,
+    "In about 641, an Arab army lay before Shushtar for a long time."
+   ],
+   [
+    34.13,
+    "Then somebody showed them the way of the water."
+   ],
+   [
+    37.1,
+    "Men went in through it by night, and opened the gates."
+   ],
+   [
+    41.07,
+    "The tunnel, its 135 metres and the stairs to it are recorded; this stair is our picture of one."
+   ],
+   [
+    49.16,
+    "A chronicle written within a generation of the siege, and later Arab books, tell how the town fell, each a little differently."
+   ]
+  ],
+  "seconds": 56.9,
+  "words": "36b70bf5bf5d"
+ },
+ "city-4": {
+  "at": [
+   [
+    0.0,
+    "Down there, the water comes back into the light."
+   ],
+   [
+    3.35,
+    "Behind that dark arch, it has run under the whole castle."
+   ],
+   [
+    7.36,
+    "Men cut the tunnel with picks, by the light of small lamps, and it is about as high as two people."
+   ],
+   [
+    13.87,
+    "From here on it is a canal."
+   ],
+   [
+    16.14,
+    "It carries the name of a king who was already long dead in Shapur’s time: Darius, who built Persepolis."
+   ],
+   [
+    23.53,
+    "If the name is right, somebody led water through this hill more than seven hundred years before the great bridge."
+   ],
+   [
+    30.74,
+    "Then Shapur’s people did not begin with nothing."
+   ],
+   [
+    34.24,
+    "They took an old idea, and made it large."
+   ],
+   [
+    37.81,
+    "The tunnel and its measures are recorded."
+   ],
+   [
+    40.83,
+    "That it goes back to Darius rests on its name."
+   ],
+   [
+    44.1,
+    "How the mouth looked about 272 is our picture."
+   ]
+  ],
+  "seconds": 48.2,
+  "words": "59147a4cb634"
+ },
+ "city-5": {
+  "at": [
+   [
+    0.0,
+    "And this is what it was all for."
+   ],
+   [
+    2.62,
+    "Wheat, dates, grapes and green grass, in a land where it hardly rains from May to October."
+   ],
+   [
+    9.11,
+    "Everything that you have seen, the dam, the bridge and the tunnel, was made so that water would stand here, in a ditch, beside a palm."
+   ],
+   [
+    17.91,
+    "Seven hundred years after Shapur, a traveller called Muqaddasi wrote of the vines, the oranges and the dates of Shushtar."
+   ],
+   [
+    26.49,
+    "The town was famous for something else as well: fine woven silk."
+   ],
+   [
+    31.15,
+    "In 933, it was chosen to make the cloth that covers the Kaaba, in Mecca."
+   ],
+   [
+    37.38,
+    "All of it hung on stone, lead, and people who kept repairing."
+   ],
+   [
+    42.49,
+    "Which fields were sown about 270 is not known."
+   ],
+   [
+    46.84,
+    "We chose plants that old writers name for this land."
+   ],
+   [
+    50.54,
+    "Books from the 900s on name the silk; that the town was chosen in 933 we read in a modern summary."
+   ]
+  ],
+  "seconds": 58.8,
+  "words": "36fc5f476c3a"
+ },
+ "mills-0": {
+  "at": [
+   [
+    0.0,
+    "Hear that?"
+   ],
+   [
+    1.41,
+    "It is January 1882, sixteen hundred years later, and the water is still at work."
+   ],
+   [
+    8.26,
+    "Remember the smaller half of the river."
+   ],
+   [
+    10.95,
+    "A dam behind you stops it."
+   ],
+   [
+    13.19,
+    "It has only one way out: three tunnels, cut through the rock under the town."
+   ],
+   [
+    18.42,
+    "The longest is about three hundred and sixty metres long."
+   ],
+   [
+    22.49,
+    "Then the water shoots out here, high above the pool, and falls."
+   ],
+   [
+    26.78,
+    "On its way down, it has a job to do."
+   ],
+   [
+    29.91,
+    "Every one of those small houses is a mill."
+   ],
+   [
+    32.99,
+    "How the mills looked in Shapur’s time, nobody wrote down."
+   ],
+   [
+    37.16,
+    "So we show them as a traveller saw them."
+   ],
+   [
+    40.51,
+    "The tunnels, the dam and the pool are there today."
+   ],
+   [
+    43.86,
+    "The first mention of mills that we found is from about 950."
+   ],
+   [
+    48.39,
+    "Where each mill stood in 1882 is our reading of one picture and one plan."
+   ]
+  ],
+  "seconds": 54.0,
+  "words": "44ef033b6353"
+ },
+ "mills-1": {
+  "at": [
+   [
+    0.0,
+    "Go in, and feel the floor shake."
+   ],
+   [
+    2.61,
+    "Behind the wall, water drops down a round shaft and shoots out at the bottom, against a wheel."
+   ],
+   [
+    8.95,
+    "The wheel lies flat, like a plate."
+   ],
+   [
+    11.62,
+    "A pole goes straight up from it, through the floor, to the upper stone."
+   ],
+   [
+    15.98,
+    "So there are no gears, and little that can break."
+   ],
+   [
+    19.27,
+    "Grain runs in at the top, and flour comes out at the side."
+   ],
+   [
+    23.45,
+    "In 1882, the flour of the whole region was made here, and it was very cheap."
+   ],
+   [
+    29.46,
+    "The town was poor in those years, and many houses stood empty, with storks on the walls."
+   ],
+   [
+    35.54,
+    "But these mills never stood still."
+   ],
+   [
+    38.53,
+    "Jane Dieulafoy writes of the cheap flour, the empty houses and the busy mills."
+   ],
+   [
+    44.01,
+    "How the wheel works follows a measured drawing of a mill here."
+   ]
+  ],
+  "seconds": 47.3,
+  "words": "f2e7c8fc8b88"
+ },
+ "mills-2": {
+  "at": [
+   [
+    0.0,
+    "It could have ended otherwise."
+   ],
+   [
+    2.24,
+    "Around 1690, the governor of Shushtar, Fathali Khan, wanted to mend the broken bridge."
+   ],
+   [
+    9.19,
+    "To dry the river bed, he had holes cut in the dividing dam."
+   ],
+   [
+    13.62,
+    "It was the right way to begin."
+   ],
+   [
+    15.9,
+    "But in 1694, he was called to the capital, and the work stopped."
+   ],
+   [
+    21.08,
+    "Then came a flood."
+   ],
+   [
+    22.85,
+    "It tore the holes wide open."
+   ],
+   [
+    25.09,
+    "The river took the easy way, the Dariun canal fell dry, and farmers left their land."
+   ],
+   [
+    31.42,
+    "A system like this is never finished."
+   ],
+   [
+    34.39,
+    "It lives as long as somebody looks after it."
+   ],
+   [
+    37.61,
+    "The millers round you know that."
+   ],
+   [
+    39.89,
+    "They live from these channels, and they keep them clear."
+   ],
+   [
+    43.86,
+    "The story of the governor is told in local histories, which we read through a modern study."
+   ],
+   [
+    50.06,
+    "That the millers cleaned the channels themselves is our guess."
+   ]
+  ],
+  "seconds": 53.3,
+  "words": "e6cb382b7add"
+ },
+ "mills-3": {
+  "at": [
+   [
+    0.0,
+    "The water is still falling here today."
+   ],
+   [
+    2.66,
+    "In 2009, UNESCO put these works on the list of world heritage, and called them a masterpiece of creative genius."
+   ],
+   [
+    11.77,
+    "For the people of Shushtar, they are simply home."
+   ],
+   [
+    14.98,
+    "The sound of the water, says the file, is the daily music of their lives."
+   ],
+   [
+    20.18,
+    "For the Mandaeans, whose faith is among the oldest in this land, flowing water is holy, and they baptise in rivers like this one to this day."
+   ],
+   [
+    30.15,
+    "An emperor lost a war."
+   ],
+   [
+    32.3,
+    "Families lost their homes."
+   ],
+   [
+    34.58,
+    "Out of that, and out of what the people of this river already knew, came something that has fed a town for more than seventeen centuries."
+   ],
+   [
+    43.52,
+    "A Mandaean sanctuary is cut in the rock beside this river."
+   ],
+   [
+    47.77,
+    "The words are from UNESCO’s list and from the file that Iran sent to it."
+   ],
+   [
+    52.77,
+    "Low water, salt and waste are the dangers of today, says Iran’s own report."
+   ]
+  ],
+  "seconds": 58.0,
+  "words": "4ba053e5e8c5"
+ }
+}

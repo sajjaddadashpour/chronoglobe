@@ -216,6 +216,9 @@ the rest of the menu steps aside so the change can be seen.
 - **Explore stories** on the start card and in the menu lists the `roads`. A guided stop within 18 m of a road's `mark` offers its question too.
   A road that was entered from the guide keeps a button back to the very stop the visitor left.
 - Times joined by `onward` are the parts of one guide: the start card names them, and the count says "9 of 9, part 1 of 3".
+- **Start from the beginning** is always there: on the start card, and at the top right for the rest of the visit. It opens the first part of the guide
+  (Chang'an: 582, though the place opens at 809) with its flight from above, and speaks unless the visitor turned the sound off. A date whose guide stands alone starts
+  its own guide anew. When the place opens in the middle of its guide, the start card also offers **Start here** for that date.
 - **Hide the text** leaves the picture alone, with one button (or Escape) to bring everything back.
 - The last stop (`cg_walk_<slug>`) and the wish to read rather than listen (`cg_read`) are kept on the visitor's device and nowhere else. The start card then
   offers to go on from there, and the menu can forget it.
@@ -236,7 +239,8 @@ phases and sources from it, so a correction shows in both.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
-- A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the phase with the most stops,
+- A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the place's main phase: `complete`,
+  or without one the first with `onward`, or else the one with the most stops,
   unless the year is exactly the phase's own `year` (picked on the time line). "Guided path" leads there from a phase without stops.
 - At every phase the guided path starts at its first stop, also when the visitor changed the time in the middle of the place. Once begun, it picks up at the nearest stop; after its last stop it starts anew.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
@@ -462,8 +466,8 @@ All of these are optional. A place that does not ask for them looks as before (c
 
 - `hours` in `site.json`: another hour of the day for one phase, `{ "<phase>": { "light": {...}, "view": {...} } }`. Only what differs is written; `bake.py`
   and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
-- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The
-  phase that has `onward` is where the place opens, so one story can run through two times.
+- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`, so one
+  story can run through two times. The place still opens at `complete`, wherever in the story that lies; only a place without a `complete` phase opens at its first phase that has `onward`.
 - `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
 - `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
 - `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.
@@ -521,6 +525,73 @@ slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on
 - `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
   lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
 - On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
+
+
+## Shushtar: sources and what still needs checking
+
+The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills
+in January 1882, as Jane Dieulafoy saw it. Buttons at the last stop of each time lead on to the next.
+
+- Everything is modelled by us. No photograph, scan or traced plan is in the model. The two engravings of 1887 and the photographs behind the `finds` marks are shown on cards
+  only, made smaller, with maker, licence and link: `public/places/shushtar/pictures/CREDITS.md`. The test for finds therefore allows CC BY and CC BY-SA as well as CC0 and the public domain.
+- Main sources: the UNESCO nomination file 1315 (lengths, widths, numbers of openings; its pictures belong to Iran's heritage organization, so we measured and did not copy);
+  Shapur's inscription (SKZ); Dieulafoy 1887; Encyclopaedia Iranica. `place.json` lists all of them with what each one supports. Lines come from OpenStreetMap, heights from
+  open elevation data (`terrain.py`).
+- Told as confirmed: people from the Roman empire were settled in this region; Shapur says so himself. Told as likely: that prisoners worked on this bridge, which is written down only
+  centuries later. Told as a tale: that the emperor Valerian worked here in person.
+- Guessed: how the bridge looked when new, the yard and the camp, the castle and its garden, the town, every single mill, and that the canals already ran in 268. Each is listed under `assumed`.
+- `nav.cascades` holds broad waterfalls, drawn by `cascades.mjs` and heard by `roar` in `sound.mjs`: `[x, y, lip, foot, direction, width, speed]`. Falls of a few hands' width are in `falls.mjs`.
+- The cellar under the castle (`shushtar/cellar.mjs`) follows the UNESCO file (section 8.10): five large cellars lie there, one was cleared, and others lead to the tunnel. Its place, its measures and
+  its presence in 272 are our guess, and `place.json` says so.
+- `above` on a stop, in metres: when the stop before it is more than 60 m away, the visitor is flown there from that height, instead of walking for minutes. `check.mjs` then starts anew at that stop.
+- `lamp` in `site.json` may be three numbers, for red, green and blue: rooms of brick and brown stone turn red under the usual oil light.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used. We found no Iranian rule that holds back a free site with its own models. This
+  is our reading, not legal advice; writing to the office of the site before going live is a courtesy we suggest.
+
+## New in the shared tools with Shushtar: better plain things
+
+The bar for a whole place, not only its showpieces: a wall seen from close by has real shape; no two houses, trees or people look like copies; dirt, damp and wear lie where water
+and feet leave them; people move and work; and it still runs on a phone. Any place may use the parts below, and a place that asks for none of them stays as it was.
+
+- **Weather on plain walls** (`weather.mjs`, `WEATHER` in `render.mjs`; no download). `view.weather` in `site.json`, material by material: `foot` (damp and splashed mud), `rain` (marks under the
+  edge) and `over: [surface, threshold, metres, tint]`, a second surface that shows where the first has fallen off, such as plaster over brick. With `"floor": true` the second surface lies in
+  the hollows and beside the trodden middle of a pavement instead.
+- **Plain things** (`tools/places/plain.mjs`): poles, boards, ropes, doors, shutters, roof beams, spouts, arch stones, tents, jars, baskets, mats, sacks, firewood, millstones; `wear` rounds
+  the top of a wall and `drift` heaps earth against its foot. Each takes a `seed`, so that two are never alike. **Houses** (`houses.mjs`): `house(kind, …)` gives eight different houses in parts
+  by material, `afar(kind, …)` the light shape of the same house.
+- **Real stones** (`masonry.py`, and `shushtar/corner.py` as the example). For the wall or rock that visitors stand beside: single stones become one solid shape with a picture for
+  colour and one for form. In `pieces.json`: `plain` (no paint, so shown with and without the painted look), `quality`, `triangles: [computer, phone]`, `grain`, and a wet layer. It costs about 1 to 2 MB
+  for a building, so use it only where the guide stops. The light stand-in must have the same measures.
+- **Work in progress, stone by stone** (`shushtar/stones.mjs`). Where the guide speaks of building piece by piece, a wall pattern on a ready shape will not do: every block is a solid of its own.
+  `cut()` makes one stone with worn edges, `Pile` collects them in three tones with mortar, cobbles, iron and lead, `faces()` fits the courses to the curve of an arch, `wedges()` lays the arch
+  stones and `arching()` leaves the arch open for the last one. Set each kind as copies with a plain shape from afar (`lay()` in `bridge.mjs`): the whole bridge costs 1.7 MB more.
+- **Light in rooms of brown stone.** `light.pale` (0 to 1) leaves that share of the colour out of the light that bounces, because rooms of warm stone otherwise turn orange; give `lamp` more green
+  and blue as well. `view.flame` sets the size of flames.
+- **Far water.** `nature.reach`: up to how many metres water is drawn finely. Without it a hard line can show on wide water where the simple drawing begins.
+- **Ground.** Mix several slow and quick noises for grass, stones and bare earth, so that open ground is never one even brown. Trees keep clear of houses (`grove` in `shushtar/model.mjs`); `overlaps.mjs` checks it.
+- **Falling water and what it touches** (`cascades.mjs`). Beside each fall of `nav.cascades` the rock is dark, slick and mossy, the pool is white and full of air at the foot, rings run out from it and
+  foam hangs round every stone; nothing is needed for that. `nav.washes` (`[x, y, z of the water, direction, width, force]`) does the same for rushing water without a fall, such as the mouth of a tunnel. A
+  fall may take four more numbers for a stone that stands in it (how far below the lip, how far across, half its width, how far it throws the water): the sheet leaps over it and parts. `fallStones`
+  (`shushtar/shapes.mjs`) lays such stones and those at the foot. Photograph falls from where a visitor can stand: from below the water nothing of it is drawn.
+- **Mouths in rock.** `cliff()` (`shushtar/shapes.mjs`) cuts `holes` with a clean, arched edge.
+- **A stop under another floor.** The viewer knows the height of every guided stop from walking the path, and refuses a short cut that ends on the floor above it. `check.mjs` walks only the full path, so also press through
+  the guide in the viewer when a stop lies under or over another floor.
+- **Rooms under the rock.** `nature.cover: true` keeps the sun and the mirrored sky off rock and water that lie deep inside. Put plain rock some way behind hand-made walls that do not quite meet: a crack is
+  then dark and shows no sky. `light.spots` with an element in `fine` stores finer light for one room (`fine.py`).
+- **Land from above.** `aloft.farms` draws orchards, ditches and fields (2: a gravel river bed as well) during the opening flight; `shushtar/afar.mjs` adds date groves, villages and boats.
+- Never write `pow(x, 2.)` in a shader when `x` can be below zero: some phones then give no number, which showed as black marks.
+- Not known: how fast this runs on a real phone. In our test on a computer without a graphics card, set to a phone's screen, a view here took less time than one at Machu Picchu.
+- **Missing halves.** Surfaces are drawn on one side only. `python tools/places/halves.py <slug> [phase]` looks round from many spots near the stops and lists what a visitor sees from behind, where nothing
+  is drawn; run it for every place. Cloth takes `thin` in the place's materials: `true` draws both sides, and a share such as `.24` also lets the sun shine through. A new place calls `outward()`
+  (`plain.mjs`) in its `model.mjs`, because `bar()` otherwise draws the inside of a pole, as the older places and their stored light expect.
+- **Layered rock.** A material with `strata: 1` is drawn as beds of sandstone: paler and darker layers, seams, clefts, dark rain crust, dust on the ledges; `strata: 2` is the same rock beside water, with damp and moss.
+  `cliff(…, crag)` (`shushtar/shapes.mjs`) also cuts the shape along the same beds, so that hard layers stand out and soft ones are hollow, and returns `ledges`, points where bushes can grow. `level` (0 to 1) on a
+  material sets how flat a surface must be to be painted from above; lower it when the top of a rounded bank looks stretched.
+- **Other colours for one date.** `export const added = { <phase>: { <material>: … } }` in `model.mjs`, and `hours.<phase>.view.weather` in `site.json`.
+- **A town on a cliff** (`shushtar/rim.mjs`): houses on high leaning footings with piers, set along the edge of a gorge, after the photograph of 1885; sheds with barrel vaults, broken yard walls, storks' nests.
+- **Turban and great cloth** (`shushtar/mill_people.py`, the company `crew-mills`): a turban wound from seven turns, a long coat with sash and cloak, and a cloth over head and body that is laid over the outline
+  of the figure in a second instead of being draped for minutes. The dress follows Jane Dieulafoy's notes of January 1882. Look at one with `look.py shushtar out/ merchant --crew=mill`.
+- An arch or vault needs a wall under each foot: give the wall's inner face the arch's own half width, and look from inside as well as from the front.
 
 ## Chang'an: sources and what still needs checking
 
