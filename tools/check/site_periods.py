@@ -42,6 +42,10 @@ def validate(data, sites):
             if not rec['dates_from'].get('text'):
                 errs.append(f'{w}: dates_from has no text')
             errs += _sources(f'{w}, dates_from', rec['dates_from'].get('sources'))
+        if 'position_from' in rec:
+            if not rec['position_from'].get('text'):
+                errs.append(f'{w}: position_from has no text')
+            errs += _sources(f'{w}, position_from', rec['position_from'].get('sources'))
         away = []
         for p in rec.get('periods', []):
             k, a, b = p.get('kind'), p.get('from'), p.get('to')

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The people of the day the city was founded, about 1347 BCE: the king with his reins, two courtiers, a scribe, a stone carver and a
+"""The people of the day the city was founded, about 1347 BCE: two courtiers, a scribe, a stone carver and a
 man with a measuring cord.
 
     python3.13 tools/places/amarna/founders.py [name ... | pack]   # writes crew-founding.glb, -colour.webp, -form.webp
@@ -181,8 +181,8 @@ PRESSED = {  # the two figures on the stela
     'queen': dict(N.PEOPLE['lady'], arms=PRAISE, palm={'L': (1, 0, .2), 'R': (1, 0, .2)}, grip={'L': .08, 'R': .08}, turn=0),
 }
 PEOPLE.update({n: dict(stela=n) for n in ('upper', 'lower')})
-PEOPLE.update({n: dict(beast=True) for n in ('horse', 'longhorn', 'shorthorn', 'goose')})
-P0.LOW.update(horse=9000, longhorn=8000, shorthorn=7000, goose=2200)
+PEOPLE.update({n: dict(beast=True) for n in ('longhorn', 'shorthorn', 'goose')})
+P0.LOW.update(longhorn=8000, shorthorn=7000, goose=2200)
 N.pose, N.head_of = pose, head_of
 P0.PEOPLE, P0.build = PEOPLE, build
 

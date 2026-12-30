@@ -1,20 +1,21 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/amarna/place.json": "3f3aee0b08bcfbc05ef4279ae4c97c34b825a8e48b5fb9619ca4e8a77f66dd5b",
+  "public/places/amarna/place.json": "636db5893f38f05080af80ea1958c8084eddd250aec37a8eb4c51d9077d54a9a",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/amarna/model.mjs": "d4847db6aafe74fc65009bf3d3380e01b2458f73e306e5514e71c8e733c43bdd",
+  "tools/places/amarna/model.mjs": "c584aad8ec4f0be14eea3cd4dabc2b6897d0eca630184356c78574cb963a5da5",
   "tools/places/amarna/terrain.json": "89400ba2a1378843a8b1422510a5447bd7a4b3c6dd3a474e2c2b5d5577a6c9ab",
   "public/places/amarna/reliefs.json": "138efe0933b79f26254fec3e8406e7ca6f36ae2aaf7835df4dd90948e72a13e5",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
   "tools/places/amarna/afar.mjs": "b46551a392e3e21528b5013ee38db27aa4e97c7eb48366a7890975a1ed070c98",
   "tools/places/amarna/after.mjs": "2b51fb2fe253d6db0472499710dd8536882731f6833ba1ae1fcf32e9cb116d80",
-  "tools/places/amarna/before.mjs": "afdd3da247aa29a51b44c9f2d356f8a9eebd2876fce9dbc4ca4ef3261675a05a",
+  "tools/places/amarna/before.mjs": "81c260221cf340d902ce5ef5753898792e852bbdf7f04a94eeb6f0834bc3a3d6",
   "tools/places/amarna/hand.mjs": "9de4d0a60305582d5425e544fcc539d817b655294fa8c0b359fc1106c5ef1441",
   "tools/places/amarna/plan.json": "67319e2ab5dade28edf673503a339c8a88e7a4913b325f9da4d8dc17ba555fbc",
   "tools/places/amarna/river.json": "c1538b78d9fbf65897015ba4c35c7e839988eb8eaa6fae63e2e0f2c7b4bf776a",
-  "tools/places/amarna/sand.mjs": "eba36bfb816a853123662ce6530f8e8d4cc6b4e682a11bb0591c598dde3bb63b"
+  "tools/places/amarna/sand.mjs": "eba36bfb816a853123662ce6530f8e8d4cc6b4e682a11bb0591c598dde3bb63b",
+  "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
  "phases": {
   "before": {
@@ -26,11 +27,11 @@
     "offering",
     "stela"
    ],
-   "triangles": 950794,
-   "bytes": 1213188,
-   "shape": "04c13215f62b4ae95c446e7bf013947a5407baaf1060ac98d30a8a0ad9c59b35",
+   "triangles": 926088,
+   "bytes": 1112660,
+   "shape": "6949c4129518cf3fb332eca2507139fa34c0ec0068f998976df9b117ee0c2547",
    "files": {
-    "model-before.glb": "85be7555e01cfde549c975c6603aa3dbb5ace9b1d6261e700fd01398653c651c",
+    "model-before.glb": "c90f439235e2cc8cbe399dd39cd204ed6b8724a1bf224605deb7b377bec0a23f",
     "walk-before.json": "78b2d4ce541051b27b4c153ed1326e431d398de103415ae1751b5c62c9442b8c",
     "afar-before.glb": "56ea2247eeb526e33b9778bd4fcbcc06a059366d78a22a289916690c6e037460"
    }
@@ -64,13 +65,13 @@
     "west-loggia",
     "yard"
    ],
-   "triangles": 426605,
-   "bytes": 2030780,
-   "shape": "bab9c362ed0fd240f14e5683c610bc7239fee5e58ac4cdb140611c9e3014dffe",
+   "triangles": 431783,
+   "bytes": 1980664,
+   "shape": "d3af6672d01cb2b12ba3d87c66a8f2573289837371413a4d592a97a232f1b5e8",
    "files": {
-    "model-complete.glb": "0f061e567a471f7b572b630db4ce881020d2b948e52fbf4525d46159f8083ef1",
+    "model-complete.glb": "65b1638f76a6e34b7edc63f6f4341c3f96f0aa939f9caffbf4ddb0f2e046bf57",
     "walk-complete.json": "8032955af46d30aa70e1f21aafad2b20a7858644195834275af7a56de874521d",
-    "afar-complete.glb": "2a3fb5f57c5fb5cd6ce5a3dd644000f168fe0a9e0f23c7ff294196e6351026d2"
+    "afar-complete.glb": "66227ff1fa7830c13e477c3b10a082bbefc9a8cd3c115bf8faa9bfa5a05d2630"
    }
   },
   "after": {
@@ -89,11 +90,11 @@
     "west-loggia",
     "workshop"
    ],
-   "triangles": 467892,
-   "bytes": 1663256,
-   "shape": "c3bdaaadc05d5be87a6d1da01ff4899c5a495afce34aabcfdd36de85d6703232",
+   "triangles": 470584,
+   "bytes": 1651712,
+   "shape": "012da93f1c6b96275c4874b7818815ada439d86f46c7de4fbfd30b2c15bbfb53",
    "files": {
-    "model-after.glb": "468db3fec312cbf7ee990218166d949f5e4e1605de8ebebfd392bedea6cfbc0b",
+    "model-after.glb": "10dfb1cd40cc65b284f4933e44b51113ae3d51b3f6a933668c616965d558cd80",
     "walk-after.json": "e08d6741029c0672ce1ed5672f13bba191e1fa4f5fdd479c2fad88549324b62c",
     "afar-after.glb": "06f7312d082aa26edf1e95f5a5d0ac23750286e9559fe836f5b3564bbb70f4de"
    }

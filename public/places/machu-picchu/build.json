@@ -32,10 +32,10 @@
     "traces"
    ],
    "triangles": 16124923,
-   "bytes": 2829900,
+   "bytes": 2430420,
    "shape": "df7818c9530c051068ce51196afaf7b0c829397e2be6fe11852b63b7b8c421e3",
    "files": {
-    "model-before.glb": "895b60d6c353a02d8249f88a9d4f4282fd37dddf1a5d32aa93b98f9ce926524e",
+    "model-before.glb": "8a0d7b9e06b723cbd97762ca27a679df36bacf736c0254e5bed4f98f55914bc0",
     "walk-before.json": "07d48f798dda1ab06ad940e8c9cc74feed610cd2108d2ab272a1ded6840630e1",
     "nature-before.bin.gz": "b01717a2f5267f9e69cdd8cb4a03bdabcb7e23cc342eb5a5f2838ceb6aad3827"
    }
@@ -75,10 +75,10 @@
     "windows"
    ],
    "triangles": 11881821,
-   "bytes": 9258904,
+   "bytes": 8401428,
    "shape": "c3e50c78f0e0728007315da15a98d65cadd5006b6336c4e469be0e633d9aff3c",
    "files": {
-    "model-complete.glb": "78c96044fa34e8285f23deda2f6241bd5d5fb042578a50f0f75025fe85f76b12",
+    "model-complete.glb": "f205b051842b46e63d99b4e307921766d97c0d75d5ed4f9e5058897e54c2dc40",
     "walk-complete.json": "94d34db4478c2eb9f2ce7470cf9dfd00f3882b7ed413c0e0b6501ffdd5287cc3"
    }
   },
@@ -113,10 +113,10 @@
     "windows"
    ],
    "triangles": 6125051,
-   "bytes": 7067772,
+   "bytes": 6696148,
    "shape": "2eac17a802dcbae5d058bf8c377c8006a3634fa843099705f4bfd06a6ed830ed",
    "files": {
-    "model-after.glb": "8a94f6afb48026a3e47e8b5be398a128b9a0507a915d6c78209d5418d61a4962",
+    "model-after.glb": "93abeb45ec0209dc954202e9f2cf90fc64866afe864f79e24030a8781a93a6cb",
     "walk-after.json": "0818fac1624c28b9b55897678f2c039e508605545feb784a72b813090bdbdf1f"
    }
   }

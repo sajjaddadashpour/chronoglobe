@@ -27,7 +27,7 @@
    ]
   ],
   "seconds": 23.0,
-  "words": "7a0ca8047a2e"
+  "words": "479dd568f2c6"
  },
  "after-1": {
   "at": [
@@ -61,7 +61,7 @@
    ]
   ],
   "seconds": 20.6,
-  "words": "ff91179337e5"
+  "words": "34ff4ac29472"
  },
  "after-2": {
   "at": [
@@ -99,7 +99,7 @@
    ]
   ],
   "seconds": 30.1,
-  "words": "ace17fdecd0b"
+  "words": "9fe19b841d75"
  },
  "before-0": {
   "at": [
@@ -137,7 +137,7 @@
    ]
   ],
   "seconds": 31.7,
-  "words": "ccffae4e6c8c"
+  "words": "68428887133f"
  },
  "before-1": {
   "at": [
@@ -179,7 +179,7 @@
    ]
   ],
   "seconds": 32.6,
-  "words": "3dff51ea9445"
+  "words": "c19d5a3dc1f2"
  },
  "before-2": {
   "at": [
@@ -209,7 +209,7 @@
    ]
   ],
   "seconds": 26.6,
-  "words": "fd0f08104c31"
+  "words": "3010d8a5a7a2"
  },
  "before-3": {
   "at": [
@@ -243,7 +243,7 @@
    ]
   ],
   "seconds": 30.2,
-  "words": "7c1bfca33f6e"
+  "words": "b6ade47d59e1"
  },
  "before-4": {
   "at": [
@@ -273,7 +273,7 @@
    ]
   ],
   "seconds": 29.6,
-  "words": "04ddaa0e52e9"
+  "words": "ee20dec4543c"
  },
  "before-5": {
   "at": [
@@ -311,7 +311,7 @@
    ]
   ],
   "seconds": 30.2,
-  "words": "e62426b99d78"
+  "words": "f7b74e5cb45d"
  },
  "before-6": {
   "at": [
@@ -349,7 +349,7 @@
    ]
   ],
   "seconds": 34.0,
-  "words": "27efcd03902d"
+  "words": "5cf77a815738"
  },
  "complete-0": {
   "at": [
@@ -366,32 +366,32 @@
     "Far away in Tikal, a Maya city, an altar was painted in the style of this city."
    ],
    [
-    13.55,
+    13.56,
     "This court lay at the heart of one house."
    ],
    [
-    16.26,
+    16.27,
     "Several families may have shared it."
    ],
    [
-    18.82,
+    18.83,
     "The steps climb to a temple."
    ],
    [
-    20.99,
+    21.01,
     "Its height is our guess."
    ],
    [
-    23.45,
+    23.47,
     "The court is drawn on the published plan."
    ],
    [
-    26.22,
+    26.23,
     "The number of people is one careful estimate."
    ]
   ],
   "seconds": 29.1,
-  "words": "3f468a0dcf06"
+  "words": "17fbe1a840a8"
  },
  "complete-1": {
   "at": [
@@ -416,178 +416,26 @@
     "They told that the gods once met here in the dark."
    ],
    [
-    16.6,
+    16.59,
     "A rich god was afraid of the fire."
    ],
    [
-    19.35,
+    19.33,
     "A poor, sick god jumped first, and became the sun."
    ],
    [
-    23.61,
+    23.6,
     "This is an Aztec story, written down in the 1500s."
    ],
    [
-    28.01,
+    28.0,
     "The view depends on wall heights we had to guess."
    ]
   ],
   "seconds": 31.0,
-  "words": "fff9fa1b0655"
+  "words": "8d1f68ece7de"
  },
- "complete-2": {
-  "at": [
-   [
-    0.0,
-    "Small painted people play and swim around a mountain of water."
-   ],
-   [
-    4.44,
-    "The scholar who named it saw the paradise of the rain god."
-   ],
-   [
-    8.3,
-    "Others see a feast, a great ball game, or even a sacrifice."
-   ],
-   [
-    12.92,
-    "Nobody has settled it."
-   ],
-   [
-    15.09,
-    "These are photographs of the real wall."
-   ],
-   [
-    17.79,
-    "Where the paint is lost, we leave plain red."
-   ],
-   [
-    21.36,
-    "The painting survives in part."
-   ],
-   [
-    23.77,
-    "What it means is debated."
-   ]
-  ],
-  "seconds": 25.4,
-  "words": "202375dbacbb"
- },
- "complete-3": {
-  "at": [
-   [
-    0.0,
-    "Come close."
-   ],
-   [
-    1.5,
-    "The curls at their mouths are speech, and some carry a sign."
-   ],
-   [
-    5.65,
-    "Four players make a chain, each with an arm between the legs."
-   ],
-   [
-    10.02,
-    "The sign beside them is a centipede."
-   ],
-   [
-    13.06,
-    "Another flaps his arms with one leg tied up."
-   ],
-   [
-    16.44,
-    "His sign is a knot and a bird."
-   ],
-   [
-    18.92,
-    "One runs to kick a seated player."
-   ],
-   [
-    21.62,
-    "His sign is a leg and a bone that sounds."
-   ],
-   [
-    24.75,
-    "They may be saying the names of their games."
-   ],
-   [
-    28.05,
-    "Karl Taube proposed this in 2000."
-   ],
-   [
-    31.08,
-    "He calls it probable, not certain."
-   ]
-  ],
-  "seconds": 33.1,
-  "words": "5b997e3c0943"
- },
- "complete-4": {
-  "at": [
-   [
-    0.0,
-    "Look up."
-   ],
-   [
-    1.36,
-    "This great figure has changed names many times."
-   ],
-   [
-    4.99,
-    "First it was the rain god."
-   ],
-   [
-    7.23,
-    "Then a goddess of flowers, then Spider Woman, then the Great Goddess of the whole city."
-   ],
-   [
-    13.11,
-    "In 2007 one scholar argued that this Great Goddess never existed, and that here we see a goddess of water."
-   ],
-   [
-    21.82,
-    "A tree with two twisted trunks grows above her."
-   ],
-   [
-    25.21,
-    "Only pieces of it are left."
-   ],
-   [
-    27.94,
-    "The names come from published studies."
-   ],
-   [
-    30.62,
-    "Which one is right is debated."
-   ]
-  ],
-  "seconds": 32.5,
-  "words": "d3db4bfcee85"
- },
- "complete-5": {
-  "at": [
-   [
-    0.0,
-    "Here small figures move among trees in flower, above a woven pattern."
-   ],
-   [
-    5.26,
-    "The plan lists a painting of fields on this wall."
-   ],
-   [
-    9.06,
-    "The painting survives in part."
-   ],
-   [
-    11.46,
-    "That it belongs on this wall is our own reading of the photographs."
-   ]
-  ],
-  "seconds": 15.4,
-  "words": "a8c125a33cb9"
- },
- "complete-6": {
+ "complete-10": {
   "at": [
    [
     0.0,
@@ -619,9 +467,9 @@
    ]
   ],
   "seconds": 30.0,
-  "words": "ee57cea7d656"
+  "words": "e95e3e521c9e"
  },
- "complete-7": {
+ "complete-11": {
   "at": [
    [
     0.0,
@@ -641,6 +489,306 @@
    ]
   ],
   "seconds": 17.3,
-  "words": "e093394b33e3"
+  "words": "3b9079f4d07b"
+ },
+ "complete-2": {
+  "at": [
+   [
+    0.0,
+    "This is the Pyramid of the Sun, one of the largest buildings of its time."
+   ],
+   [
+    5.12,
+    "It stands 66 metres high, faced with volcanic stone and thick plaster."
+   ],
+   [
+    10.8,
+    "The Aztecs found it in ruins and gave it its name."
+   ],
+   [
+    14.71,
+    "What its builders called it, nobody knows."
+   ],
+   [
+    17.74,
+    "Its red colour is our guess, after the painted walls of this city."
+   ],
+   [
+    22.86,
+    "The size, the four stages, the plaster and the platforms in front come from the archaeologist Alejandro Sarabia."
+   ],
+   [
+    31.28,
+    "The width of the stairs and the pattern of the platforms are ours."
+   ]
+  ],
+  "seconds": 35.4,
+  "words": "862078df7621"
+ },
+ "complete-3": {
+  "at": [
+   [
+    0.0,
+    "Stone cats and feathered serpents look out from the front."
+   ],
+   [
+    3.76,
+    "Before the building began, people laid gifts in the ground."
+   ],
+   [
+    7.78,
+    "Among them were a face carved from green stone, eleven pots with the face of the rain god, and the bones of an eagle."
+   ],
+   [
+    16.05,
+    "They buried people here too."
+   ],
+   [
+    18.33,
+    "Of four graves that were found, three held children."
+   ],
+   [
+    22.03,
+    "No grave of a ruler has been found."
+   ],
+   [
+    25.28,
+    "Stone cats, feathered serpents and wall paintings were found at these platforms."
+   ],
+   [
+    30.77,
+    "The heads you see are our own shapes, and so are their number and places."
+   ]
+  ],
+  "seconds": 35.3,
+  "words": "d852b479f8b8"
+ },
+ "complete-4": {
+  "at": [
+   [
+    0.0,
+    "We are on the top."
+   ],
+   [
+    1.7,
+    "An old man of stone carries a bowl of fire on his head."
+   ],
+   [
+    5.78,
+    "In 2012 archaeologists found such a figure here, in a pit, together with two tall slabs of green stone."
+   ],
+   [
+    13.87,
+    "They were buried about the year 500."
+   ],
+   [
+    16.76,
+    "This priest scatters with one hand and holds a bag in the other, like the priests on a wall of the house we came from."
+   ],
+   [
+    25.35,
+    "The figure was 58 cm high and weighed about 190 kg."
+   ],
+   [
+    31.47,
+    "He is the old god of fire, whom the Aztecs later called Huehueteotl."
+   ],
+   [
+    36.71,
+    "That a temple stood here is likely; its look is ours."
+   ]
+  ],
+  "seconds": 40.1,
+  "words": "e7b7503dc564"
+ },
+ "complete-5": {
+  "at": [
+   [
+    0.0,
+    "Now look out."
+   ],
+   [
+    1.57,
+    "The great street runs for more than two kilometres, straight through the city."
+   ],
+   [
+    6.3,
+    "At its end stands the Pyramid of the Moon."
+   ],
+   [
+    9.47,
+    "Most people live in walled houses, side by side, and each house holds several families."
+   ],
+   [
+    16.05,
+    "About fifty years from now the heart of the city will burn."
+   ],
+   [
+    20.12,
+    "We go back to one of those houses, to see what its people painted."
+   ],
+   [
+    24.89,
+    "The line of the street and the places of the pyramids are measured."
+   ],
+   [
+    29.25,
+    "The houses are drawn as a pattern, not from a plan."
+   ]
+  ],
+  "seconds": 32.4,
+  "words": "11b085e0bd1a"
+ },
+ "complete-6": {
+  "at": [
+   [
+    0.0,
+    "Small painted people play and swim around a mountain of water."
+   ],
+   [
+    4.44,
+    "The scholar who named it saw the paradise of the rain god."
+   ],
+   [
+    8.3,
+    "Others see a feast, a great ball game, or even a sacrifice."
+   ],
+   [
+    12.92,
+    "Nobody has settled it."
+   ],
+   [
+    15.09,
+    "These are photographs of the real wall."
+   ],
+   [
+    17.8,
+    "Where the paint is lost, we leave plain red."
+   ],
+   [
+    21.37,
+    "The painting survives in part."
+   ],
+   [
+    23.78,
+    "What it means is debated."
+   ]
+  ],
+  "seconds": 25.4,
+  "words": "003b1161e467"
+ },
+ "complete-7": {
+  "at": [
+   [
+    0.0,
+    "Come close."
+   ],
+   [
+    1.49,
+    "The curls at their mouths are speech, and some carry a sign."
+   ],
+   [
+    5.64,
+    "Four players make a chain, each with an arm between the legs."
+   ],
+   [
+    10.02,
+    "The sign beside them is a centipede."
+   ],
+   [
+    13.05,
+    "Another flaps his arms with one leg tied up."
+   ],
+   [
+    16.44,
+    "His sign is a knot and a bird."
+   ],
+   [
+    18.92,
+    "One runs to kick a seated player."
+   ],
+   [
+    21.62,
+    "His sign is a leg and a bone that sounds."
+   ],
+   [
+    24.74,
+    "They may be saying the names of their games."
+   ],
+   [
+    28.04,
+    "Karl Taube proposed this in 2000."
+   ],
+   [
+    31.07,
+    "He calls it probable, not certain."
+   ]
+  ],
+  "seconds": 33.1,
+  "words": "a1a8237f7a8e"
+ },
+ "complete-8": {
+  "at": [
+   [
+    0.0,
+    "Look up."
+   ],
+   [
+    1.36,
+    "This great figure has changed names many times."
+   ],
+   [
+    4.99,
+    "First it was the rain god."
+   ],
+   [
+    7.24,
+    "Then a goddess of flowers, then Spider Woman, then the Great Goddess of the whole city."
+   ],
+   [
+    13.14,
+    "In 2007 one scholar argued that this Great Goddess never existed, and that here we see a goddess of water."
+   ],
+   [
+    21.84,
+    "A tree with two twisted trunks grows above her."
+   ],
+   [
+    25.23,
+    "Only pieces of it are left."
+   ],
+   [
+    27.96,
+    "The names come from published studies."
+   ],
+   [
+    30.64,
+    "Which one is right is debated."
+   ]
+  ],
+  "seconds": 32.5,
+  "words": "2f2ab2a8f24e"
+ },
+ "complete-9": {
+  "at": [
+   [
+    0.0,
+    "Here small figures move among trees in flower, above a woven pattern."
+   ],
+   [
+    5.26,
+    "The plan lists a painting of fields on this wall."
+   ],
+   [
+    9.06,
+    "The painting survives in part."
+   ],
+   [
+    11.46,
+    "That it belongs on this wall is our own reading of the photographs."
+   ]
+  ],
+  "seconds": 15.4,
+  "words": "72496d4abf6f"
  }
 }
