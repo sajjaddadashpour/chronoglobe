@@ -1825,14 +1825,14 @@
    "name": "The island today",
    "evidence": "survives",
    "label": "debated",
-   "what": "The wide square, the new hospital and the houses of today.",
+   "what": "The wide square, and stone houses in blocks round it and on the island of Saint-Louis, simplified.",
    "assumed": [
-    "The heights and all fronts."
+    "Where each house stands, its height and its front. The hospital and the law courts are shown as plain houses."
    ],
    "sources": [
     {
      "id": "osm",
-     "says": "Every building and street."
+     "says": "The banks, the islands and the course of the main streets."
     }
    ],
    "phases": {
@@ -1847,9 +1847,9 @@
    "name": "The banks today",
    "evidence": "survives",
    "label": "debated",
-   "what": "Bridges and houses along the river.",
+   "what": "Bridges, and the Sainte-Chapelle in its place.",
    "assumed": [
-    "Simplified."
+    "Their look, which is simplified."
    ],
    "sources": [
     {
@@ -1871,12 +1871,12 @@
    "label": "debated",
    "what": "The city to the horizon, with a few of its landmarks.",
    "assumed": [
-    "Simplified."
+    "All house blocks: only the landmarks, bridges, parks and the river stand in their real places."
    ],
    "sources": [
     {
      "id": "osm",
-     "says": "Buildings and streets."
+     "says": "The river, the bridges and the places of the landmarks."
     }
    ],
    "phases": {

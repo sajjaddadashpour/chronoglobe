@@ -2,13 +2,26 @@
 // windows, a cart with grain from the chapter's villages, a well and beds of herbs. That there was a prison, and gardens, is known; form and place are ours.
 import { Geo, random } from '../lib.mjs';
 import { basket, board, noise, pole, sack } from '../plain.mjs';
-import { wheel } from '../hwaseong/work.mjs';
 import { Kit, TAU, beam3, block, once, tub } from './works.mjs';
 import { mix } from './kit.mjs';
 
 const PI = Math.PI;
 export const WALL = 37.7, DOOR = -28, CART = [-33.6, 34.4, .10], WELL = [-25.6, 30.9], MERCY = [-79, -47]; // the south wall of the canons' house, and what stands before it
 
+// The cart wheel of hwaseong/work.mjs: a wheel in the plane of x and z round c: whole wood, or spoked with cut felloes.
+function wheel(K, c, r, w, spokes = 0, wood = 'timber') {
+  const g = K.g(wood), at = (a, q, y) => [c[0] + Math.cos(a) * q, c[1] + y, c[2] + Math.sin(a) * q];
+  if (!spokes) { const n = 26, P = Array.from({ length: n }, (_, i) => [c[0] + Math.cos(i / n * TAU) * r, c[2] + Math.sin(i / n * TAU) * r]); g.slab(P, 'x', c[1] - w / 2, c[1] + w / 2); for (const s of [-1, 1]) for (const e of [-.5, .5]) g.box(c[0] - r * .7, c[0] + r * .7, Math.min(c[1] + s * w / 2, c[1] + s * (w / 2 + .025)), Math.max(c[1] + s * w / 2, c[1] + s * (w / 2 + .025)), c[2] + e * r - .04, c[2] + e * r + .04); }
+  else { // cut felloes, each set a hair differently, with a dark joint between; spokes that taper and are let into a turned nave; a tyre of iron plates with nails
+    const N = Math.max(5, Math.round(spokes / 2.5)), h = r > .6 ? .15 : .09, r0 = r - h, dark = K.g('barge'), iron = K.g('iron'), ring = (G, a, b, ra, rb, y, m) => { for (let i = 0; i < m; i++) { const p = mix(a, b, i / m), q = mix(a, b, (i + 1) / m); G.quad(at(p, rb, -y), at(p, rb, y), at(q, rb, y), at(q, rb, -y)); G.quad(at(p, ra, y), at(p, ra, -y), at(q, ra, -y), at(q, ra, y)); G.quad(at(p, ra, -y), at(p, rb, -y), at(q, rb, -y), at(q, ra, -y)); G.quad(at(p, rb, y), at(p, ra, y), at(q, ra, y), at(q, rb, y)); } };
+    ring(dark, 0, TAU, r0 + .012, r - .012, w / 2 - .012, N * 4);
+    for (let i = 0; i < N; i++) { const a = i / N * TAU + .014 / r, b = (i + 1) / N * TAU - .014 / r, e = .004 * Math.sin(i * 2.7), y = w / 2 + .003 * Math.cos(i * 4.1); ring(g, a, b, r0 + e, r - .008, y, 6); for (const [E, F] of [[a, r0 + e], [b, r0 + e]]) { const q = [at(E, F, -y), at(E, r - .008, -y), at(E, r - .008, y), at(E, F, y)]; g.quad(...q); g.quad(...q.reverse()); }
+      const o = Math.PI / N; ring(iron, a + o, b + o, r - .02, r + .012, w / 2 - .02, 6); for (let k = 0; k < 5; k++) for (const d of [-1, 1]) { const c0 = at(a + o + (b - a) * (k + .5) / 5, r + .014, d * (w / 2 - .045)); iron.ball(...c0, .012, .012, .012, 6, 4); } }
+    for (let i = 0; i < spokes; i++) { const a = i / spokes * TAU, d = (i % 2 ? 1 : -1) * w * .10, k = r > .6 ? 1 : .7; g.bar([at(a, .12, d), at(a, .12 + (r0 - .12) * .3, d * .8), at(a, r0 + .02, 0)], [.038 * k, .031 * k, .025 * k], 7); }
+    const v = K.g(wood), prof = [[0, -1.62], [.10, -1.62], [.115, -1.5], [.12, -1.0], [.165, -.55], [.175, 0], [.165, .55], [.12, 1.0], [.115, 1.5], [.10, 1.62], [0, 1.62]], M = 18; for (let i = 0; i + 1 < prof.length; i++) for (let k = 0; k < M; k++) { const [p, q] = [prof[i], prof[i + 1]], a = k / M * TAU, b = (k + 1) / M * TAU; v.quad(at(a, p[0], p[1] * w), at(a, q[0], q[1] * w), at(b, q[0], q[1] * w), at(b, p[0], p[1] * w)); }
+    for (const e of [-1.32, -.86, .86, 1.32]) iron.bar([[c[0], c[1] + (e - .1) * w, c[2]], [c[0], c[1] + (e + .1) * w, c[2]]], Math.abs(e) > 1 ? .126 : .150, M); return; }
+  K.g(wood).bar([[c[0], c[1] - w * 1.5, c[2]], [c[0], c[1] + w * 1.5, c[2]]], [.13, .13], 12); for (const s of [-1, 1]) K.g('iron').bar([[c[0], c[1] + s * w * 1.45, c[2]], [c[0], c[1] + s * (w * 1.5 + .02), c[2]]], [.135, .10], 12);
+}
 // The door in a stone arch, its face to -y: seven planks, four straps with their nails, a ring, a bolt and a lock.
 function prison(K, locked = true) {
   const s = K.g('newstone'), w = K.g('oldoak'), I = K.g('iron'), a = .92, b = 2.05, r = a, arch = (R, n = 14) => [[-R, 0], ...Array.from({ length: n + 1 }, (_, i) => { const t = PI - i / n * PI; return [Math.cos(t) * R, b + Math.sin(t) * R]; }), [R, 0]];

@@ -16,7 +16,7 @@ export function stick(g, a, b, w, h = w, seed = 0) {
   for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const A = R[i], B = R[i + 1], m = (k + 1) % 4; g.quad(A[k], A[m], B[m], B[k]); } g.quad(R[0][3], R[0][2], R[0][1], R[0][0]); g.quad(...R[n]); return g;
 }
 // A wheel in the plane of x and z round c: whole wood, or spoked with cut felloes.
-export function wheel(K, c, r, w, spokes = 0, wood = 'timber') {
+function wheel(K, c, r, w, spokes = 0, wood = 'timber') {
   const g = K.g(wood), at = (a, q, y) => [c[0] + Math.cos(a) * q, c[1] + y, c[2] + Math.sin(a) * q];
   if (!spokes) { const n = 26, P = Array.from({ length: n }, (_, i) => [c[0] + Math.cos(i / n * TAU) * r, c[2] + Math.sin(i / n * TAU) * r]); g.slab(P, 'x', c[1] - w / 2, c[1] + w / 2); for (const s of [-1, 1]) for (const e of [-.5, .5]) g.box(c[0] - r * .7, c[0] + r * .7, Math.min(c[1] + s * w / 2, c[1] + s * (w / 2 + .025)), Math.max(c[1] + s * w / 2, c[1] + s * (w / 2 + .025)), c[2] + e * r - .04, c[2] + e * r + .04); }
   else { // cut felloes, each set a hair differently, with a dark joint between; spokes that taper and are let into a turned nave; a tyre of iron plates with nails
