@@ -955,6 +955,40 @@
      ]
     }
    ]
+  },
+  "Q6501000": {
+   "title": "Chang'an",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 904,
+     "to": null,
+     "still": true,
+     "text": "A smaller town went on inside the old city after 904. It grew into Xi'an, where people live today.",
+     "sources": [
+      {
+       "title": "Wikipedia, Chang'an",
+       "url": "https://en.wikipedia.org/wiki/Chang%27an",
+       "opened": "2026-12-29"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "The city of the Sui and Tang, from the order to build it in 582 to 904, when its houses were taken apart and its people were moved to Luoyang. The Chang'an of the Han dynasty was a different, older city to the northwest.",
+    "sources": [
+     {
+      "title": "Wikipedia, Chang'an",
+      "url": "https://en.wikipedia.org/wiki/Chang%27an",
+      "opened": "2026-12-29"
+     },
+     {
+      "title": "Zizhi tongjian, book 264",
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7264",
+      "opened": "2026-12-29"
+     }
+    ]
+   }
   }
  }
 }

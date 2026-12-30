@@ -197,7 +197,7 @@ function strayed() {
   $('stop').querySelector('.main').onclick = () => resume(); $('stop').querySelector('.shut').onclick = stopTour;
 }
 // Straight to a stop. The way there is still walked, unseen, because it decides on which floor one arrives; a leg that is barred is stepped over.
-// A stop marked `far` lies too far off to walk to: one is set down on its highest floor, and the way goes on from there.
+// A stop marked `far`, or reached by a flight (`above`), lies too far off to walk to: one is set down on its highest floor, and the way goes on from there.
 function arrive(s) { put(s); if (tour && !tour.strayed && trail()[tour.i] === s) { tour.away = false; tour.road ? tell(tour.i) : stopCard(tour.i); told1(s); face(s.look); } } // the caption comes first: how tall it is decides how far the view tips
 function put(s) { me = place.path[phase.id]?.includes(s) ? { ...levels().get(s) } : walk.start(...s.at); moving = null; face(s.look); }
 // Where each stop of the guided path stands, with its height: one room can lie below another, so a place on the map alone does not say on which floor a stop is.

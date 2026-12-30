@@ -1064,5 +1064,18 @@
 "url": "https://en.wikipedia.org/wiki/Shushtar",
 "desc": "City of dams, canals and water mills in Khuzestan, Iran",
 "curated": "Shushtar"
+},
+{
+"title": "Chang'an",
+"qid": "Q6501000",
+"lat": 34.2475,
+"lng": 108.91,
+"start": 582,
+"end": 904,
+"approx": true,
+"img": "Giant Wild Goose Pagoda.jpg",
+"url": "https://en.wikipedia.org/wiki/Chang%27an",
+"desc": "Sui and Tang capital of China, under today's Xi'an, Shaanxi",
+"curated": "Chang'an"
 }
 ]

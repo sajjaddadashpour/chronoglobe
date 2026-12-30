@@ -41,12 +41,12 @@
     "works"
    ],
    "triangles": 2339258,
-   "bytes": 4385160,
+   "bytes": 3904324,
    "shape": "3f99ec3d1e4c2a13323cc726a755523d058e2530672c165d6b092bcb7aa19225",
    "files": {
-    "model-bridge.glb": "fbced53adad02df5cccb60c0eee60ab1d5f61effc3b77571b995748cf1548da3",
+    "model-bridge.glb": "13c328c1bf182d1e7a648d45f019ce2267762195f9cfe7cbfd2849590d30e24f",
     "walk-bridge.json": "64bd8dfacb1f23a351d0951ef256bd453237e73676e15449828382f5612c528e",
-    "afar-bridge.glb": "de7fb14ef3ac6419eedeef7019ff62a3db494b64ec947dd6d1e3411ee6698a54",
+    "afar-bridge.glb": "c9c78337789996d4e84036199df586408630fb8e7ee6e642ff6ff46a2f3e3e88",
     "nature-bridge.bin.gz": "1583e2ad0792b199c0237c3aebb6c0c6b08cde1f08165cc59641e194a1e54414"
    }
   },
@@ -67,12 +67,12 @@
     "town"
    ],
    "triangles": 3741480,
-   "bytes": 4931096,
+   "bytes": 4747356,
    "shape": "a1b0f188f26a19712213ad9e60e22463f5d7ba8f9229082c86b160e23b9027c4",
    "files": {
-    "model-city.glb": "f0cf3772e25c6f304557a8fc400304f6405933ba96b8866fb1644509ae0d73db",
+    "model-city.glb": "40f29ca373b260cc2996bfdedf411364335f8a2e604b3d1d1c1d20a7e0af428e",
     "walk-city.json": "8470c6a0d36e05810eef36ebf19a53d72df2a03c64acf93c6e32919bcc86c6fc",
-    "afar-city.glb": "38452cc9712cf8dce4b01ce79c41f2c4aff3359e282a5c22cceba1dc4b0e3dce",
+    "afar-city.glb": "f582e71a9394ad324602fca95811b83e1ddeea56e623a75b940f84115a3c8418",
     "nature-city.bin.gz": "d8e71f059bfaf31a1e255fc145e5b1aec6476e49b63f1d5a79e9944ec63ef976"
    }
   },
@@ -98,12 +98,12 @@
     "way"
    ],
    "triangles": 4378766,
-   "bytes": 5924464,
+   "bytes": 5564720,
    "shape": "6f7442f30498f425f04397859250fdedebe828f81b708f859ea430b5aceb3deb",
    "files": {
-    "model-mills.glb": "8c8d09ee580802d2fec82b34b00ff32efb2761c49bb66df88aa6eaa8aa131763",
+    "model-mills.glb": "244131b7040d184c6d9b5193338a472f57950c1bcce59dacd35f6bedfeb55c9a",
     "walk-mills.json": "442f17a4abe4103e7c530a649d294e621f34ff455d439e25a034b8ffda8617cd",
-    "afar-mills.glb": "20dbf0fd901e28d85e60d8b7f958c77bbd824941aca6a98b4bcae61875049c4e",
+    "afar-mills.glb": "d572b7680d7e0603d20e5d62b4745c92ce264233791215b5fd263039f2d93f8c",
     "nature-mills.bin.gz": "dd4c2bc9f678109c63ebed377771d794dd8fcfa89436c4e3361b8523abf70eca"
    }
   }
