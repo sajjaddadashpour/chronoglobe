@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/notre-dame/place.json": "0e6323a84fff12dcd2324ea9d8292c7570ba5b8f14579868d1717d8e5fd6650f",
+  "public/places/notre-dame/place.json": "1eb80cd86c71e75206ee763ac300f1d6b171c60bb1cdde44bae89c06f5d90de4",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/notre-dame/model.mjs": "923eeb678c5b8452e7de22a7e46b367af0b7782dc47787344851b8aa0f1e8715",
@@ -32,6 +32,7 @@
     "baptistery",
     "candles",
     "choir",
+    "clergy",
     "cloister",
     "crossing",
     "floor",
@@ -51,14 +52,15 @@
     "south-bank",
     "stalls-choir",
     "transept",
-    "vaults"
+    "vaults",
+    "workers"
    ],
    "triangles": 11601322,
-   "bytes": 10245388,
-   "shape": "8cea7fda0db543dba400c3f7a891eae18953c45e75143181884517dd1358177b",
+   "bytes": 10250800,
+   "shape": "5db2b0ea4b45b644bc7bdccbbb62ed64a4db39eab4241e4be4d1ee20d4064d29",
    "files": {
-    "model-choir.glb": "731a30f2d22e4a30a0f73e8cf5f765ed4f77ee0d7669a2967bb09d15ca568f96",
-    "walk-choir.json": "7cf3639dee91bc20b0c3090c6afbced49c00295ed116b3a5f0645ac5a805bed2",
+    "model-choir.glb": "74616701e2be0625f1ff6727c587a8b7747d6a6abc870c7c19838b51a26ab7a4",
+    "walk-choir.json": "e97eec51cf93363f0271303ca198788be673d2960e2d78f77049dd463f4c7f4a",
     "afar-choir.glb": "46ef69281e85b2c2d9c6fe2dc39c5963ec6486440a4a2febaecf007ab00f54e4",
     "nature-choir.bin.gz": "667a43896b2aae6a46f02aba3b1d255454ddf4827d0414ab971149f19f8dec6d"
    }
@@ -73,6 +75,7 @@
     "chapel-altars",
     "chapels",
     "choir",
+    "clergy",
     "cloister",
     "crane",
     "crossing",
@@ -93,6 +96,7 @@
     "lodge-work",
     "nave",
     "palace",
+    "people",
     "portals",
     "river",
     "roofs",
@@ -114,14 +118,15 @@
     "tracing",
     "transept",
     "vaults",
+    "workers",
     "yard"
    ],
    "triangles": 12856850,
-   "bytes": 11610924,
-   "shape": "4f341c87571a86e39a78270220aa493569b08fe55879f541da9a7225967c0078",
+   "bytes": 11618548,
+   "shape": "4ce5459377a72c0c19c4aa2bfc74a71063fc18accf10f430e4030367263929a8",
    "files": {
-    "model-complete.glb": "e8ded532a6eff4b12c37293aec9d8e514170f3a026bd4d5c427c59c8fe71a8df",
-    "walk-complete.json": "76ad0f7b938fa76f100dc5f174dc288805ccfc85b58f30bd02d7c3dca00a6a08",
+    "model-complete.glb": "7d0ad8e22b436f39171635a6025b7fb78a2019fc18c79feedb4f63aa92ea49d6",
+    "walk-complete.json": "37111bcc9ce7b5e5177a018e02c37475d51ad01b0f9644de8df6249e53f2329b",
     "afar-complete.glb": "67e0e3ff45b293374b13b48817cdae5e8711dc1ca151cb2afbd9373970919831",
     "nature-complete.bin.gz": "667a43896b2aae6a46f02aba3b1d255454ddf4827d0414ab971149f19f8dec6d"
    }

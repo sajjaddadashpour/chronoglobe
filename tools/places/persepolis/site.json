@@ -1,4 +1,5 @@
 {
+ "solid": true,
  "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
  "light": {
   "why": "Our choice: about a quarter to six in the evening at midsummer, worked out for this latitude. The low sun comes from plan north-west, rakes across the northern stairway of the Apadana and leaves the east sides in shade.",
