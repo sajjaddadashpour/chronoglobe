@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/one-hill/place.json": "275893eb92d0cc5be86738c3c0f531baee95371e5fa67ee39aa9d2781d61f948",
+  "public/places/one-hill/place.json": "87d445b2d5f6b446dd6db1d9b72d748b1ffd99018bf7cac01278d33d8143479d",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/one-hill/model.mjs": "31ddb05b77731c10c7d2dd18200373a7c1101dd11ec377ecbb9dcbbe1aab75a3",
@@ -240,13 +240,13 @@
     "western-city",
     "woods"
    ],
-   "triangles": 80044490,
-   "bytes": 7782608,
-   "shape": "0ea9c5dff815e899ecf8e7e33ae7cf269492bdf97d96986927221e8891d73a2b",
+   "triangles": 80063784,
+   "bytes": 7784088,
+   "shape": "7772bf3473b30908fab5a2737f3c9df66a67ed0b45e08fea0168adf19a2aa727",
    "files": {
-    "model-fallen.glb": "460babe3279ee3f4589bc36d546d441a7139de7499902c5579a900fd5c59c919",
-    "walk-fallen.json": "9946ef5529413c420d1d7f166329959a3eac7db5b64d0aac0292501ee2893205",
-    "nature-fallen.bin.gz": "35fe5ddef9c8b3740424ec4f2c08f8563801f4a9b2d9acc86d11725b8dac337c"
+    "model-fallen.glb": "67eae7d5aab5a856c8feac790ee99639038edbbaff226bbcdb0d93ddc84c78a9",
+    "walk-fallen.json": "876513ab7407b64e3ed5aea5a4ebf69b70ef7ffea72a05d4f3165e17029ff5e6",
+    "nature-fallen.bin.gz": "7d34e2d18b8212fc5c1e9c925fa300c3da8a660ad6658d186e293ba922d2b938"
    }
   }
  }
