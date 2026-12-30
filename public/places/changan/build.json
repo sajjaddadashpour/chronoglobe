@@ -17,7 +17,7 @@
   "tools/places/changan/life.mjs": "e233dda550e3a072bf5222f64eeadca864fd88d35e829120e629245ed745e485",
   "tools/places/changan/market.mjs": "98a6533c5d1f5fc18c27d8ac779179435e53b27d0d80d02b3403df067fa85edd",
   "tools/places/changan/stalls.mjs": "8a352d6aa59f6b066e1677c711710dcffae254cd0a98c9e2398bb73567b34484",
-  "tools/places/changan/timber.mjs": "0e165485100abcfd81ab52029350f7cdebf0c690d776b7ac7afa3254430333ff",
+  "tools/places/changan/timber.mjs": "69aec67534b45a0af6047a2a2937fea14f820628ea661b06f5345e8e0d97af55",
   "tools/places/changan/times.mjs": "e639f0f4fa8143cfd462fe54f81d9df6299300cf44380945a097a93e69c5dbb9",
   "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
@@ -37,11 +37,11 @@
     "village",
     "wells"
    ],
-   "triangles": 5328401,
-   "bytes": 1410136,
-   "shape": "f9c56d3a2f110571e670cc1665a5348374635be08e3ec397ab4b59f5c7b77a82",
+   "triangles": 5343801,
+   "bytes": 1425816,
+   "shape": "2a5d8c7550c9a9e1fd7337f9f348ba5aa3a73203f5a48bf967028154c86d5ed7",
    "files": {
-    "model-before.glb": "b5b5369f3b386852cdaed824c89b8f559389e149c39fdce74c7071d75fcbfb4b",
+    "model-before.glb": "10b6714b2541f442481897682e65768914d14c47b9a31e461f79546ac867924e",
     "walk-before.json": "1e4b09a1ff4226bfb24f5d02189dd383a03021ad0694c2753851a54cacb1edf5",
     "afar-before.glb": "c3ef02c1f01fffe7f3680f0eb84b04638f66631ea3a93db8734a02ee03e9f99c",
     "nature-before.bin.gz": "1768c9889f74341c29ad1430388f9c2f32cdaff021de656a02fc9ca4fdde73c6"
@@ -66,13 +66,13 @@
     "ward-wall",
     "wine-house"
    ],
-   "triangles": 1746892,
-   "bytes": 5611368,
-   "shape": "2da2389f2148ba616294c8e3bcbc27261f4b253cdff357697846bf7eee5d354a",
+   "triangles": 1908710,
+   "bytes": 5957096,
+   "shape": "b349c3fa058af1be920d9aea7467d8a50d361ecaf8116ddb1dc14b490d0ef432",
    "files": {
-    "model-lanterns.glb": "7daf0086562b4472d04b23133ee63d9b10c4b14ca22a2e89f1030b4e780685c0",
+    "model-lanterns.glb": "07d4f30b67ed1925002dbf8b87a6a6e4f379bcd98e1143f699fa3a1224df4fde",
     "walk-lanterns.json": "5e366299abae12563cd6299dfcc88a8f7dc92bf11194219b05e08ec6e77dece8",
-    "afar-lanterns.glb": "462ad2fc0d1269d9d066197c7efe643b29be7279c0b37eb09425730cedeb16ed",
+    "afar-lanterns.glb": "86aca9c69099098ade3ac5727c4be83c1b51e4f8d88d86c92dfd763d4f350181",
     "nature-lanterns.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
   },
@@ -102,13 +102,13 @@
     "tea-stall",
     "trees"
    ],
-   "triangles": 102558793,
-   "bytes": 11940636,
-   "shape": "9c74c7f8278b2c5ff4dd361465beff93f59ac7582bd23fc78d8068c7db8ae887",
+   "triangles": 115889379,
+   "bytes": 12597052,
+   "shape": "0a8ed76ad7a292aa9c91bd096a0a326cbb15d2bb23f1b01871f95dadae32c854",
    "files": {
-    "model-complete.glb": "8379c0d13d821bb9ddfc8ce58dee9c54ea41805b4a22c3577d64604d1945cf22",
+    "model-complete.glb": "8b6480f4f02121f33f52f78af0f329f34c04ed875b8f49d4bf221ba8fc54ec45",
     "walk-complete.json": "5b50a026113cd252a50f3d304edb063d273461b797f729f2c21ed50e397aae6c",
-    "afar-complete.glb": "86ad026b27e69e7fddf3ffe8ce1fc0a25f3423eec0756572e962481a63b6f414",
+    "afar-complete.glb": "49872b4003809dc7b340f0e2df5f7f1d70bf7849536d8d3ec0ac638745732313",
     "nature-complete.bin.gz": "ee890b14c74641ac86ab1e0cc526c1a9542c07c35730b50b5f808f79f0894175"
    }
   },
