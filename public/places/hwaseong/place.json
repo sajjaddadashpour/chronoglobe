@@ -6,7 +6,7 @@
  "name": "Hwaseong Fortress",
  "site": "Hwaseong Fortress",
  "summary": "Korea, 1797. A king whose father died in a rice chest has built a city to be near his grave, and written down the name of every craftsman who worked on it. Walk along its wall, or go back to 1794 and meet them.",
- "reviewed": "2026-12-29",
+ "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Plan axes in metres: x to the east, y to the north, z up from 55.5 m above the sea. The zero point is the middle of the northern water gate, on the line of the wall.",
   "origin": {
@@ -278,9 +278,10 @@
    "name": "Willows, pines and gardens",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "Weeping willows round the pond, pines on the rock and the hills, fruit trees by the houses.",
+   "what": "Weeping willows round the pond, pines on the rock and the hills, shade trees by the houses, lotus and reeds in the pond, tall grass and shrubs along the wall.",
    "assumed": [
-    "Where each tree stands, and most kinds."
+    "Where each tree and bush stands, and most kinds.",
+    "The lotus and the reeds."
    ],
    "sources": [
     {
@@ -491,9 +492,12 @@
    "name": "The northern dark gate",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "A small gate of brick, hidden below the hill. Food and weapons could be brought in here without being seen.",
+   "what": "A small gate of brick, hidden below the hill. Food and weapons could be brought in here without being seen. Steps of stone lead up to the pavilion.",
    "assumed": [
-    "Its measures."
+    "Its measures.",
+    "The line and the form of the steps up the hill.",
+    "The doors: planks covered with plates of iron, as at other Korean gates.",
+    "The low walls of brick that hold the earth on each side."
    ],
    "sources": [
     {
@@ -503,6 +507,10 @@
     {
      "id": "osm",
      "says": "Its place."
+    },
+    {
+     "id": "aks-dark-gate",
+     "says": "An entrance and side walls of brick that curve with the ground, and stone stairs."
     }
    ],
    "phases": {
@@ -541,12 +549,17 @@
    "label": "confirmed",
    "what": "A tower of brick that juts out of the wall. Guns on three levels covered the foot of the wall.",
    "assumed": [
-    "Where the holes sit."
+    "The carving on the shutters and the painting.",
+    "The single bricks, their colours and their wear."
    ],
    "sources": [
     {
      "id": "ggcf",
      "says": "27.5 feet high, walls 6 feet thick."
+    },
+    {
+     "id": "uigwe-plates",
+     "says": "A drawing of the tower: the rows of holes for guns and arrows, the shutters with faces of beasts, the door and the roof."
     }
    ],
    "phases": {
@@ -563,7 +576,9 @@
    "label": "debated",
    "what": "The main gate, on the side of the capital. A tower of two storeys stands on a stone base with one arch.",
    "assumed": [
-    "The bracket sets are simplified. The painting is ours."
+    "The bracket sets are simplified. The painting is ours.",
+    "The dragons on the ceiling of the passage and the plates of iron on the doors. Other Korean gates have them.",
+    "The stair at the back."
    ],
    "sources": [
     {
@@ -699,7 +714,8 @@
    "assumed": [
     "How many houses there were and where each one stood. We left a gap so that the palace shows from the hill.",
     "Every garden wall, bed of vegetables and jar.",
-    "The mist seen from above."
+    "The mist seen from above.",
+    "How each house is built: clay between posts, doors of paper on a lattice, straw roofs tied with ropes, after old Korean houses that still stand."
    ],
    "sources": [
     {
@@ -726,7 +742,8 @@
    "label": "unconfirmed-lead",
    "what": "Two rows of shops along the street inside the north gate, with cloth, brass bowls, pots, rice, straw shoes and fruit.",
    "assumed": [
-    "Every stall and all goods."
+    "Every stall and all goods.",
+    "The shades of straw and the counters."
    ],
    "sources": [
     {
@@ -747,9 +764,9 @@
    "name": "Rice fields",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "Rice fields and vegetable plots beyond the wall.",
+   "what": "Rice fields beyond the wall, under water in June with the young rice just set in rows, and kitchen gardens between the houses.",
    "assumed": [
-    "Every field."
+    "Every field, every bank of earth and every garden."
    ],
    "sources": [
     {
@@ -1503,8 +1520,24 @@
     ],
     "via": [
      [
-      75.6,
-      -15.4
+      48,
+      2
+     ],
+     [
+      72,
+      0.5
+     ],
+     [
+      80,
+      -3
+     ],
+     [
+      90,
+      -12
+     ],
+     [
+      97,
+      -24
      ]
     ],
     "elements": [
@@ -1529,12 +1562,36 @@
     ],
     "via": [
      [
-      91.7,
-      -38.5
+      95,
+      -36.5
      ],
      [
-      85.4,
+      90.6,
       -40.6
+     ],
+     [
+      86.4,
+      -44.6
+     ],
+     [
+      84.4,
+      -45.6
+     ],
+     [
+      80.6,
+      -42.4
+     ],
+     [
+      74.4,
+      -34.4
+     ],
+     [
+      69.2,
+      -25
+     ],
+     [
+      65,
+      -22
      ],
      [
       63.7,
@@ -1604,38 +1661,22 @@
    {
     "title": "A tower made of books",
     "at": [
-     -94,
-     86
+     -71,
+     123
     ],
     "look": [
      -86.5,
      102,
-     8
+     5.5
     ],
-    "via": [
-     [
-      62.3,
-      -17.5
-     ],
-     [
-      20.3,
-      -20.3
-     ],
-     [
-      2.1,
-      -19.6
-     ],
-     [
-      1.5,
-      -15.5
-     ]
-    ],
+    "via": [],
     "elements": [
      "nw-tower",
      "wall",
-     "parapet"
+     "parapet",
+     "fields"
     ],
-    "text": "This tower is made of brick, and that was modern. Korea had built its walls of stone or earth. For this one, the king’s scholars read Chinese books, and also a book by a European priest about machines. They wanted walls that could stand up to cannon, and towers that stick out, so that no one could hide at the foot. One of these scholars was Jeong Yak-yong, thirty years old, and the king’s favourite. When the king died, his enemies came for him. In 1801 one of his brothers was killed for being a Christian. Jeong himself was sent away for eighteen years. He used them to write hundreds of books.",
+    "text": "We are outside the wall now, among the rice fields, on the side where an enemy would come. This tower is made of brick, and that was modern. Korea had built its walls of stone or earth. For this one, the king’s scholars read Chinese books, and also a book by a European priest about machines. They wanted walls that could stand up to cannon, and towers that stick out, so that no one could hide at the foot. One of these scholars was Jeong Yak-yong, thirty years old, and the king’s favourite. When the king died, his enemies came for him. In 1801 one of his brothers was killed for being a Christian. Jeong himself was sent away for eighteen years. He used them to write hundreds of books.",
     "know": "His plan for the wall and its machines is known from his writings. The European book is thought to be the one on machines by Johann Schreck, printed in Chinese in 1627.",
     "shows": [
      {
@@ -1647,7 +1688,8 @@
       ],
       "lens": 1.3
      }
-    ]
+    ],
+    "above": 48
    },
    {
     "title": "The gate of long peace",
@@ -1660,12 +1702,7 @@
      131,
      10
     ],
-    "via": [
-     [
-      -247.8,
-      77.7
-     ]
-    ],
+    "via": [],
     "elements": [
      "north-gate",
      "market",
@@ -1692,6 +1729,69 @@
       ],
       "lens": 1.6
      }
+    ],
+    "above": 48
+   },
+   {
+    "title": "Inside the half-moon",
+    "at": [
+     -291,
+     149
+    ],
+    "look": [
+     -282,
+     131,
+     10
+    ],
+    "via": [
+     [
+      -270,
+      111
+     ],
+     [
+      -274,
+      118
+     ],
+     [
+      -289,
+      142
+     ]
+    ],
+    "elements": [
+     "north-gate",
+     "barbican",
+     "people"
+    ],
+    "text": "Turn round. You have come out through the gate, under painted dragons, between two doors covered with plates of iron. This is the face that it shows to the road. The stones are cut to fit each other. Above them stand two storeys of red posts, and under the eaves every beam is painted, green and blue and gold. Look at the shutters. A beast looks out of each one, to frighten whoever comes in anger. And look at the round wall of brick that holds you. Whoever broke in through its little gate stood in this yard, with archers above on all sides. For a friend it was a welcome. For an enemy it was a trap. Now let us go back in, and climb.",
+    "know": "The half-moon wall is in the record of 1801, seventeen feet high. The dragons in the arch and the plates of the doors follow other Korean gates. They are our guess.",
+    "shows": [
+     {
+      "on": "Look at the shutters",
+      "look": [
+       -282,
+       131,
+       16
+      ],
+      "lens": 1.7
+     },
+     {
+      "on": "And look at the round wall",
+      "look": [
+       -300,
+       140,
+       6
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "Now let us go back",
+      "look": [
+       -282,
+       131,
+       6
+      ],
+      "lens": 1.0
+     }
     ]
    },
    {
@@ -1707,12 +1807,28 @@
     ],
     "via": [
      [
-      -263.2,
-      138.6
+      -289,
+      142
+     ],
+     [
+      -274,
+      118
+     ],
+     [
+      -258,
+      130
+     ],
+     [
+      -258.2,
+      139.5
      ],
      [
       -261.8,
       144.2
+     ],
+     [
+      -273,
+      139
      ]
     ],
     "elements": [
@@ -2053,20 +2169,64 @@
     ],
     "via": [
      [
-      75.6,
-      -15.4
+      37,
+      16
+     ],
+     [
+      48,
+      2
+     ],
+     [
+      72,
+      0.5
+     ],
+     [
+      80,
+      -3
+     ],
+     [
+      90,
+      -12
+     ],
+     [
+      97,
+      -24
      ],
      [
       96.8,
       -35
      ],
      [
-      91.7,
-      -38.5
+      95,
+      -36.5
      ],
      [
-      85.4,
+      90.6,
       -40.6
+     ],
+     [
+      86.4,
+      -44.6
+     ],
+     [
+      84.4,
+      -45.6
+     ],
+     [
+      80.6,
+      -42.4
+     ],
+     [
+      74.4,
+      -34.4
+     ],
+     [
+      69.2,
+      -25
+     ],
+     [
+      65,
+      -22
      ],
      [
       63.7,
@@ -2103,28 +2263,7 @@
      131,
      10
     ],
-    "via": [
-     [
-      62.3,
-      -17.5
-     ],
-     [
-      20.3,
-      -20.3
-     ],
-     [
-      2.1,
-      -19.6
-     ],
-     [
-      -94,
-      86
-     ],
-     [
-      -249.2,
-      78.4
-     ]
-    ],
+    "via": [],
     "elements": [
      "north-gate",
      "today"
@@ -2141,7 +2280,8 @@
       ],
       "lens": 1.6
      }
-    ]
+    ],
+    "above": 60
    }
   ]
  },
@@ -2281,6 +2421,14 @@
    "cite": "Encyclopedia of Korean Culture, “Manseokgeo” (Academy of Korean Studies)",
    "url": "https://encykorea.aks.ac.kr/Article/E0017620",
    "note": "The drought of 1794, the pause in the work, and the reservoir of 1795."
+  },
+  {
+   "id": "aks-dark-gate",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Heritage wiki, “Hwaseong, Suwon: Bugammun” (Academy of Korean Studies, in Korean)",
+   "url": "https://dh.aks.ac.kr/~heritage/wiki/index.php/수원_화성_-_북암문",
+   "note": "The entrance and the side walls are of brick and curve with the ground; stone stairs inside and outside; built in 1796, repaired in 1972."
   },
   {
    "id": "wiki-sado",

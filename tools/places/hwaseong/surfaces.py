@@ -206,7 +206,7 @@ def main():
             lo = lo - 1.2 * (hi - lo)
         if fn.__name__ in ('cloth', 'polished', 'thatch'):  # grain finer than anybody sees: it would only make the file heavy
             hollow = gaussian_filter(hollow, 1.6, mode='wrap')
-        if fn.__name__ == 'ashlar':  # no material of this place uses this layer; it keeps its number
+        if fn.__name__ in ('ashlar', 'mudbrick'):  # no material of this place uses these layers; they keep their numbers
             col[s], sx, sy, hollow = np.uint8(np.clip(c.mean((0, 1)), 0, 1) ** (1 / 2.2) * 255), sx * 0, sy * 0, hollow * 0
         for k, a in enumerate((sx * .5 + .5, sy * .5 + .5, (hollow - lo) / (hi - lo + 1e-9))):
             form[k, s] = np.clip(a, 0, 1) * 255 + .5

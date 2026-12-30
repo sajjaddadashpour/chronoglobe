@@ -287,6 +287,117 @@ def ceiling():
     return p.done(13)
 
 
+def cloud(p, x, y, s, c, flip=1):
+    """A cloud as temple painters draw it: curls in steps of one colour, with a tail."""
+    for q, (dark, r) in enumerate(((WHITE, 1), (c, .9), (tuple(min(255, int(v * 1.35 + 24)) for v in c), .62), (WHITE, .34))):
+        for dx, dy, k in ((0, 0, 1), (-.95, .28, .74), (.95, .26, .78), (-.45, -.55, .7), (.5, -.5, .66), (1.65, .5, .5), (-1.6, .5, .46)):
+            p.oval(x + flip * dx * s, y + dy * s, s * k * r, s * k * r * .82, dark)
+    p.poly([(x + flip * 1.5 * s, y + .7 * s), (x + flip * 2.9 * s, y + .95 * s), (x + flip * 4.0 * s, y + .7 * s), (x + flip * 2.8 * s, y + 1.12 * s), (x + flip * 1.3 * s, y + .95 * s)], c)
+
+
+def dragon(p, path, wide, body, belly, mane):
+    """One dragon along a line of points, head at the first."""
+    P = []
+    for i in range(len(path) - 1):  # a smooth line through the points
+        a, b, c, d = path[max(0, i - 1)], path[i], path[i + 1], path[min(len(path) - 1, i + 2)]
+        for q in range(24):
+            t = q / 24
+            P.append(tuple(.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3) for k in (0, 1)))
+    P.append(path[-1])
+    n = len(P)
+    w = [wide * max(.16, (.74 + .42 * math.sin(math.pi * min(1, i / n * 1.3))) * (1 - .86 * max(0, i / n - .4) / .6)) for i in range(n)]
+    T = []
+    for i in range(n):
+        a, b = P[max(0, i - 2)], P[min(n - 1, i + 2)]
+        m = math.hypot(b[0] - a[0], b[1] - a[1]) or 1
+        T.append(((b[0] - a[0]) / m, (b[1] - a[1]) / m))
+    at = lambda i, o: (P[i][0] - T[i][1] * o * w[i], P[i][1] + T[i][0] * o * w[i])
+    dark = tuple(int(v * .45) for v in body)
+    light = tuple(min(255, int(v * 1.4 + 26)) for v in body)
+    for i in range(10, n - 4, 5):  # the comb on the back
+        x, y = at(i, -.92)
+        p.poly([at(max(0, i - 4), -.8), (x - T[i][1] * -w[i] * .62 + T[i][0] * w[i] * .5, y + T[i][0] * -w[i] * .62 + T[i][1] * w[i] * .5), at(min(n - 1, i + 3), -.8)], mane)
+    legs = ((.22, 1), (.30, -1), (.66, 1), (.73, -1))
+    for t, s in legs:
+        i = int(t * n)
+        x, y = at(i, s * .7)
+        o = (-T[i][1] * s, T[i][0] * s)
+        k = (x + o[0] * wide * 1.3 - T[i][0] * wide * .9, y + o[1] * wide * 1.3 - T[i][1] * wide * .9)
+        f = (k[0] + o[0] * wide * .9 - T[i][0] * wide * 1.0 * (1 if s > 0 else -1), k[1] + o[1] * wide * .9 - T[i][1] * wide * 1.0 * (1 if s > 0 else -1))
+        for q, c in ((1, dark), (.74, body)):
+            p.line([(x, y), k], wide * .85 * q, c)
+            p.oval(*k, wide * .42 * q, wide * .42 * q, c)
+            p.line([k, f], wide * .55 * q, c)
+        for e in (-.9, -.3, .3, .9):
+            a = math.atan2(f[1] - k[1], f[0] - k[0]) + e
+            g = (f[0] + math.cos(a) * wide * .75, f[1] + math.sin(a) * wide * .75)
+            p.line([f, g], wide * .20, dark)
+            p.line([g, (g[0] + math.cos(a + .7) * wide * .36, g[1] + math.sin(a + .7) * wide * .36)], wide * .11, WHITE)
+        for e in (-.5, .1):
+            p.petal(*k, wide * 1.5, wide * .22, math.atan2(o[0], -o[1]) + math.pi + e, mane)
+    p.poly([at(i, -1) for i in range(n)] + [at(i, 1) for i in range(n - 1, -1, -1)], dark)
+    p.poly([at(i, -.9) for i in range(n)] + [at(i, .9) for i in range(n - 1, -1, -1)], body)
+    for i in range(6, n - 3, 3):  # scales
+        for o in ((-.62, -.18, .26) if (i // 3) % 2 else (-.4, .04, .42)):
+            x, y = at(i, o)
+            r = w[i] * .24
+            p.oval(x, y, r, r, dark)
+            p.oval(x - T[i][0] * r * .28, y - T[i][1] * r * .28, r * .8, r * .8, light if o < 0 else body)
+    p.poly([at(i, .56) for i in range(n)] + [at(i, .92) for i in range(n - 1, -1, -1)], belly)
+    for i in range(4, n - 2, 3):
+        p.line([at(i, .56), at(i + 1, .92)], 1.2, dark)
+    for e in (-.8, -.4, 0, .4, .8):
+        p.petal(*P[-1], wide * 1.7, wide * .3, math.atan2(T[-1][0], -T[-1][1]) + e, mane)
+    # the head, seen from the side
+    x, y = P[0]
+    f, s = (-T[0][0], -T[0][1]), (-T[0][1], T[0][0])
+    H = lambda u, v: (x + (f[0] * u + s[0] * v) * wide, y + (f[1] * u + s[1] * v) * wide)
+    for i, e in enumerate((-2.2, -1.75, -1.3, 1.3, 1.75, 2.2, -.9 - 1.9)):
+        p.petal(*H(.1, 0), wide * (2.6 - .15 * i), wide * .34, math.atan2(f[0], -f[1]) + e + math.pi * 0, (mane, YELLOW)[i % 2])
+    for c, k in ((dark, 1.0), (body, .88)):
+        p.poly([H(-.5 * k, -1.05 * k), H(.7 * k, -1.1 * k), H(1.5 * k, -.62 * k), H(2.5 * k, -.72 * k), H(2.75 * k, -.3 * k), H(2.5 * k, .02), H(1.2, .10), H(.7 * k, .62 * k), H(-.5 * k, 1.0 * k)], c)
+        p.poly([H(.5, .45), H(1.3 * k, .55), H(2.2 * k, .62 + .1 * k), H(2.35 * k, .85 * k), H(1.2 * k, 1.12 * k), H(.1, 1.0 * k)], c)
+    p.poly([H(1.0, .16), H(2.35, .06), H(2.1, .62), H(1.15, .52)], RED)
+    p.petal(*H(1.0, .4), wide * 1.5, wide * .13, math.atan2(f[0], -f[1]) + .1, PINK)
+    for u in (1.35, 1.65, 1.95, 2.25):
+        p.poly([H(u, .04), H(u + .2, .04), H(u + .12, .26)], WHITE)
+        p.poly([H(u - .1, .60), H(u + .08, .60), H(u, .40)], WHITE)
+    p.oval(*H(.85, -.62), wide * .34, wide * .34, WHITE)
+    p.oval(*H(.9, -.60), wide * .19, wide * .19, BLACK)
+    p.line([H(.35, -.95), H(.9, -1.15), H(1.4, -.8)], wide * .2, mane)
+    p.oval(*H(2.45, -.62), wide * .2, wide * .17, belly)
+    for v in (-1.15, -.8):  # horns
+        p.line([H(.1, v), H(-.9, v - .75), H(-1.7, v - .8), H(-2.3, v - 1.2)], wide * .22, WHITE)
+        p.line([H(-.9, v - .75), H(-1.2, v - 1.3)], wide * .16, WHITE)
+    for v in (-1, 1):  # whiskers
+        p.line([H(2.5, -.3), H(3.2, -.3 + v * .7), H(3.0, -.3 + v * 1.7), H(3.7, -.3 + v * 2.3)], wide * .10, YELLOW)
+
+
+def sky():
+    """The ceiling of the great gate: two dragons, a yellow and a blue one, round a burning pearl in the clouds. Such ceilings are known from Korean gates; this one is ours."""
+    w = h = 760
+    p = Panel(w, h, (44, 92, 96))
+    boards(p, w, h, 14, (46, 92, 98), 51)
+    c = w / 2
+    r = random.Random(52)
+    for i in range(30):
+        a, d = i * 2.399, 60 + 330 * math.sqrt((i + .5) / 30)
+        cloud(p, c + math.cos(a) * d, c + math.sin(a) * d, r.uniform(15, 25), r.choice((JADE, SKY, ORANGE, PINK, (120, 150, 140))), r.choice((-1, 1)))
+    ring = lambda a0: [(c + math.cos(a0 + q) * R, c + math.sin(a0 + q) * R * 1.0) for q, R in ((0, 128), (.42, 196), (.85, 262), (1.28, 236), (1.68, 268), (2.08, 300), (2.45, 262), (2.78, 300))]
+    dragon(p, ring(.25), 27, (206, 150, 52), (236, 220, 176), RED)
+    dragon(p, ring(.25 + math.pi), 27, (44, 86, 142), (228, 226, 206), ORANGE)
+    for i in range(12):
+        p.petal(c, c, 62 + 12 * (i % 2), 9, i * math.pi / 6 + .2, ORANGE if i % 2 else RED)
+    p.oval(c, c, 34, 34, WHITE)
+    p.oval(c, c, 30, 30, YELLOW)
+    p.oval(c - 7, c - 8, 13, 12, (250, 236, 190))
+    for i, col in enumerate((RED, WHITE, GREEN, WHITE, WINE)):
+        b, e = i * 7, i * 7 + (7 if i % 2 == 0 else 3)
+        for x0, y0, x1, y1 in ((b, b, w - b, e), (b, h - e, w - b, h - b), (b, b, e, h - b), (w - e, b, w - b, h - b)):
+            p.box(x0, y0, x1, y1, col)
+    return p.done(53)
+
+
 def spray(seed=14):
     """The plaster between the brackets: a pot of flowers on cream."""
     p = Panel(256, 160, (224, 208, 172))
@@ -340,7 +451,7 @@ def main():
     todo = [('gate', gate()), ('lattice', lattice()), ('door', lattice(foot=.28, seed=21)), ('housedoor', lattice(foot=.2, seed=22, colour=wood)), ('housewindow', lattice(256, 256, 6, ((.04, .3), (.38, .62), (.7, .96)), 0, 23, wood)), ('fret', fret()), ('beast', beast()),
             ('beam', beam()), ('beamred', beam(JADE, seed=2)), ('taegeuk', taegeuk()), ('panel', panel()), ('ceiling', ceiling()), ('spray', spray()), ('spray2', spray(15)), ('rosette', rosette()), ('rafterend', rafterend()),
             ('hwahongmun', board('華虹門', 640, 224, WHITE, BLACK, WINE, 31)), ('janganmun', board('長安門', 512, 224, BLACK, WHITE, RED, 32)), ('pavilion', board('訪花隨柳亭', 720, 176, BLACK, WHITE, WINE, 33, .6)),
-            ('flagred', banner(YELLOW, RED)), ('flagblue', banner(WHITE, BLUE)), ('flagyellow', banner(RED, YELLOW))]
+            ('flagred', banner(YELLOW, RED)), ('flagblue', banner(WHITE, BLUE)), ('flagyellow', banner(RED, YELLOW)), ('dragon', sky().resize((640, 640), Image.LANCZOS))]
     x = y = tall = 0
     for name, im in todo:
         w, h = im.width + 2 * GAP, im.height + 2 * GAP

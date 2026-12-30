@@ -89,11 +89,16 @@ def slim():
     return (SITE or {}).get('light', {}).get('slim', .4)
 
 
+WOOD = np.array([.52, .46, .395])  # what the viewer's drawn wood throws back on average, before the material's own colour (weathered boards, `aged`)
+
+
 def triangles(folder, phase, close=False, without=()):
     """Every triangle of a phase in plan axes, and the colour it throws back. close: shapes that store their own light in full detail."""
     j, read = glb(f'{folder}/model-{phase}.glb')
     layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/' + ('surfaces' if SITE.get('view', {}).get('surfaces') else '../surfaces') + '/surfaces.json'))['layers']}
-    colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
+    colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (WOOD if m['extras'].get('aged') else layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
+    pale = (SITE or {}).get('light', {}).get('pale', 0)  # rooms of warm stone turn orange after many bounces, where the eye would grow used to it: how much of the colour is left out of the bounces
+    colour = [c * (1 - pale) + pale * float(c @ [.3, .5, .2]) for c in colour]
     P, C = [], []
 
     def add(p, f, c):

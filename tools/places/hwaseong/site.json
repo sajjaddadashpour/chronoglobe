@@ -1,5 +1,6 @@
 {
  "_doc": "The hours, the traced light and the look of this place. bake.py copies view into light.json.",
+ "phone": { "slope-x": 58, "slope-y": 58, "hollow": 42, "colour": 76 },
  "light": {
   "why": "Our choice: about six on a clear evening in the middle of June. The sun stands in the west-north-west and reaches the outer side of the wall, which lies in shadow for most of the year.",
   "box": [
@@ -92,16 +93,8 @@
     0.03
    ],
    "gust": 0.7,
-   "peat": [
-    1.1,
-    0.55,
-    0.7
-   ],
-   "peatdeep": [
-    0.018,
-    0.034,
-    0.026
-   ],
+   "peat": [0.95, 0.8, 1.25],
+   "peatdeep": [0.034, 0.040, 0.026],
    "calm": 1,
    "pebble": [
     12,
@@ -211,16 +204,8 @@
       0.035
      ],
      "gust": 0.7,
-     "peat": [
-      1.1,
-      0.55,
-      0.7
-     ],
-     "peatdeep": [
-      0.018,
-      0.034,
-      0.026
-     ],
+     "peat": [0.95, 0.8, 1.25],
+     "peatdeep": [0.034, 0.040, 0.026],
      "calm": 1,
      "pebble": [
       12,

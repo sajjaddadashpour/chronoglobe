@@ -26,19 +26,20 @@ export function sweep(g, path, w, h, down = 0) {
 // o: { L, W, z, rise, over (eaves beyond the wall line), up (lift of the corners), g (how far in the gable stands; g = W gives a hipped roof),
 //      at: [x, y], turn: true (ridge along y), others: [roofs that run into this one], beasts, plain (thatch or poor tiles: no paint) }
 export class Roof {
-  constructor(o) { Object.assign(this, { up: .5, over: 1.2, g: 1.3, at: [0, 0], turn: false, others: [], pitch: .3, out: .28, sag: .4, beasts: 0, white: true, half: 0, fine: true }, o); this.R = Math.min(this.W * 1.15, this.L); }
+  constructor(o) { Object.assign(this, { up: .5, over: 1.2, g: 1.3, at: [0, 0], turn: false, others: [], pitch: .3, out: .28, sag: .4, beasts: 0, white: true, half: 0, fine: true }, o.far ? { pitch: .56 } : {}, o); this.R = Math.min(this.W * 1.15, this.L); }
   w(x, y, z) { return this.turn ? [this.at[0] - y, this.at[1] + x, z] : [this.at[0] + x, this.at[1] + y, z]; }
   l(X, Y) { const x = X - this.at[0], y = Y - this.at[1]; return this.turn ? [y, -x] : [x, y]; }
   lz(d, c) { const { W, rise, up, R, z, sag } = this, t = clamp(d / W, -.2); return z + rise * ((1 - sag) * t + sag * t * t) + up * clamp(1 - c / R) ** 2.3 * clamp(1 - t) ** 1.4; }
-  p(x, y, dz = 0) { const { L, W, R, out } = this, a = L - Math.abs(x), b = W - Math.abs(y), o = c => out * clamp(1 - c / R) ** 2, side = a < b && a < this.g; const z = side ? this.lz(a, b) : this.lz(b, a); return this.w(x + Math.sign(x) * o(b) * clamp(1 - a / W) ** 2, y + Math.sign(y) * o(a) * clamp(1 - b / W) ** 2, z + dz); }
+  G(s) { return s < 0 ? this.g0 ?? this.g : this.g; } // how far in the gable stands at this end of the ridge
+  p(x, y, dz = 0) { const { L, W, R, out } = this, a = L - Math.abs(x), b = W - Math.abs(y), o = c => out * clamp(1 - c / R) ** 2, side = a < b && a < this.G(x); const z = side ? this.lz(a, b) : this.lz(b, a); return this.w(x + Math.sign(x) * o(b) * clamp(1 - a / W) ** 2, y + Math.sign(y) * o(a) * clamp(1 - b / W) ** 2, z + dz); }
   // Height of the tiles over a spot of the plan, or null beside the roof.
-  top(X, Y) { const [x, y] = this.l(X, Y), a = this.L - Math.abs(x), b = this.W - Math.abs(y); if (a < 0 || b < 0) return null; return a < b && a < this.g ? this.lz(a, b) : this.lz(b, a); }
+  top(X, Y) { const [x, y] = this.l(X, Y), a = this.L - Math.abs(x), b = this.W - Math.abs(y); if (a < 0 || b < 0) return null; return a < b && a < this.G(x) ? this.lz(a, b) : this.lz(b, a); }
   hid(q, slack = .1) { return this.others.some(o => { const z = o.top(q[0], q[1]); return z !== null && z > q[2] + slack; }); }
   build(K) { this.tiles(K); this.ridges(K); if (!this.thatch) this.eaves(K); return K; }
   tiles(K) {
     const { L, W, g, pitch: P } = this, tile = K.g(this.tile || 'rooftile'), end = K.g('rooftile'), H = this.far ? [[-.5, 0], [-.2, .10], [.2, .10], [.5, 0]] : this.fine ? [[-.5, 0], [-.27, .034], [-.21, .088], [0, .126], [.21, .088], [.27, .034], [.5, 0]] : [[-.5, 0], [-.22, .07], [0, .12], [.22, .07], [.5, 0]];
     const row = (f, D) => { // f(u, d) is a spot of this face: u across the row, d up the slope
-      const n = Math.max(2, Math.ceil(D / (this.far ? 2.2 : this.fine ? .55 : 1.1))), at = tile.p.length / 3, keep = [];
+      const n = Math.max(2, Math.ceil(D / (this.far ? 2.2 : this.fine ? .85 : 1.3))), at = tile.p.length / 3, keep = [];
       for (let j = 0; j <= n; j++) { const d = D * j / n, m = f(0, d); keep.push(!this.hid(m)); for (const [u, h] of H) { const q = f(u * P, d), a = f((u + .04) * P, d), b = f((u - .04) * P, d), c = f(u * P, d + .05), e = f(u * P, d - .05), U = sub(a, b), V = sub(c, e), N = [U[1] * V[2] - U[2] * V[1], U[2] * V[0] - U[0] * V[2], U[0] * V[1] - U[1] * V[0]], l = len(N) * Math.sign(N[2]) || 1, k = u ? Math.sign(u) * Math.min(1, Math.abs(u) * 4.4) * (Math.abs(u) > .45 ? 0 : 1) * .82 : 0, lu = len(U) || 1; const nn = N.map((v, i) => v / l * Math.sqrt(1 - k * k) + U[i] / lu * k); tile.vert(q[0], q[1], q[2] + h, ...nn); } }
       const m = H.length, up = (() => { const a = f(0, 0), b = f(.1, 0), c = f(0, .1); return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0; })();
       for (let j = 0; j < n; j++) if (keep[j] || keep[j + 1]) for (let i = 0; i + 1 < m; i++) { const a = at + j * m + i, b = a + 1, c = b + m, d = a + m; up ? tile.i.push(a, b, c, a, c, d) : tile.i.push(a, c, b, a, d, c); }
@@ -51,29 +52,30 @@ export class Roof {
     const n = Math.floor(2 * L / P), m = Math.floor(2 * W / P);
     for (const s of [-1, 1]) {
       if (this.half && s !== this.half) continue; // only one slope (a lean-to)
-      for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * P, c = L - Math.abs(x); row((u, d) => this.face(x + u * -s, s * (W - d), 'y'), c < g ? Math.max(.2, c) : W); }
-      for (let i = 0; i < m; i++) { const y = (i - (m - 1) / 2) * P, c = W - Math.abs(y); row((u, d) => this.face(s * (L - d), y + u * s, 'x'), Math.max(.2, Math.min(g + .25, c))); }
+      for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * P, c = L - Math.abs(x); row((u, d) => this.face(x + u * -s, s * (W - d), 'y'), c < this.G(x) ? Math.max(.2, c) : W); }
+      if (this.G(s) > .3) for (let i = 0; i < m; i++) { const y = (i - (m - 1) / 2) * P, c = W - Math.abs(y); row((u, d) => this.face(s * (L - d), y + u * s, 'x'), Math.max(.2, Math.min(this.G(s) + .25, c))); }
     }
   }
   face(x, y, k) { const { L, W, R, out } = this, a = L - Math.abs(x), b = W - Math.abs(y), o = c => out * clamp(1 - c / R) ** 2, z = k === 'x' ? this.lz(a, b) : this.lz(b, a); return this.w(x + Math.sign(x) * o(b) * clamp(1 - a / W) ** 2, y + Math.sign(y) * o(a) * clamp(1 - b / W) ** 2, z); }
   ridges(K) {
-    const { L, W, g } = this, big = this.fine, w = this.ridge || .30, h = w * 1.35, X = L - g, body = K.g(this.white ? 'lime' : 'rooftile'), cap = K.g('rooftile'), hipped = g >= W - .01, rise = x => .16 * Math.abs(x / Math.max(X, .1)) ** 3;
+    const { L, W } = this, big = this.fine, w = this.ridge || .30, h = w * 1.35, body = K.g(this.white ? 'lime' : 'rooftile'), cap = K.g('rooftile'), XX = [-1, 1].map(s => L - this.G(s)), rise = x => .16 * Math.abs(x / Math.max(XX[x < 0 ? 0 : 1], .1)) ** 3;
     const line = (P, w, h) => { let run = []; const flush = () => { if (run.length > 1) { sweep(body, run, w, h, .1); sweep(cap, run.map(p => [p[0], p[1], p[2] + h]), w + .07, .05); sweep(cap, run.map(p => [p[0], p[1], p[2] + h + .05]), w * .62, .07); } run = []; }; for (const p of P) { if (this.hid(p, .25)) flush(); else run.push(p); } flush(); };
-    if (X > .2) line(Array.from({ length: 13 }, (_, i) => { const x = X * (i / 6 - 1), p = this.p(x, 0); return [p[0], p[1], p[2] + rise(x) + .02]; }), w, h);
+    if (XX[0] + XX[1] > .4) line(Array.from({ length: 13 }, (_, i) => { const x = -XX[0] + (XX[0] + XX[1]) * i / 12, p = this.p(x, 0); return [p[0], p[1], p[2] + rise(x) + .02]; }), w, h);
     const ends = [];
-    for (const s of [-1, 1]) { ends.push([s * X, 0, s, 1]);
+    for (const s of [-1, 1]) { const g = this.G(s), X = L - g, hipped = g >= W - .01, bare = g <= .3; ends.push([s * X, 0, s, 1]);
       for (const t of [-1, 1]) {
-        const hip = Array.from({ length: 9 }, (_, i) => { const d = .30 + (g - .30) * i / 8; return this.p(s * (L - d), t * (W - d), .06); }); line(hip, w * .86, h * .8); ends.push([s * (L - .32), t * (W - .32), Math.atan2(t, s), .62]);
-        if (this.beasts) for (let i = 0; i < this.beasts; i++) { const d = .8 + i * .36, q = this.p(s * (L - d), t * (W - d), .06 + h * .8 + .1), v = K.g('rooftile'); if (d < g - .3) { v.ball(q[0], q[1], q[2] + .08, .07, .07, .10, 7, 5); v.ball(q[0], q[1], q[2] + .22, .05, .05, .055, 7, 4); } }
+        if (!bare) { const hip = Array.from({ length: 9 }, (_, i) => { const d = .30 + (g - .30) * i / 8; return this.p(s * (L - d), t * (W - d), .06); }); line(hip, w * .86, h * .8); ends.push([s * (L - .32), t * (W - .32), Math.atan2(t, s), .62]); }
+        if (this.beasts && !bare) for (let i = 0; i < this.beasts; i++) { const d = .8 + i * .36, q = this.p(s * (L - d), t * (W - d), .06 + h * .8 + .1), v = K.g('rooftile'); if (d < g - .3) { v.ball(q[0], q[1], q[2] + .08, .07, .07, .10, 7, 5); v.ball(q[0], q[1], q[2] + .22, .05, .05, .055, 7, 4); } }
         if (!hipped) { line(Array.from({ length: 7 }, (_, i) => { const d = g - .1 + (W - .15 - g) * i / 6; return this.p(s * (X - .02), t * (W - d), .06); }), w * .86, h * .8); ends.push([s * X, t * (W - g + .05), t * Math.PI / 2, .7]); }
       }
       if (!hipped) { // the wall in the gable: brick, in a frame of boards
-        const x = s * (X - .16), n = 10, wall = K.g(this.gable || 'brick'), b = K.g('barge'), at = (y, dz) => { const p = this.p(s * (X - .01), y); return this.w(x, y, p[2] + dz); }, zb = this.lz(g, W) - .02, base = y => this.w(x, y, zb), E = W - g;
-        for (let i = 0; i < n; i++) { const a = -E + 2 * E * i / n, c = -E + 2 * E * (i + 1) / n; if (this.hid(at((a + c) / 2, -.2), .3)) continue; const q = [base(a), base(c), at(c, -.05), at(a, -.05)]; s > 0 ? wall.quad(...q) : wall.quad(q[1], q[0], q[3], q[2]); }
+        const x = s * (X - (bare ? .62 : .16)), n = 10, wall = K.g(this.gable || 'brick'), b = K.g('barge'), at = (y, dz) => { const p = this.p(s * (X - .01), y); return this.w(x, y, p[2] + dz); }, zb = this.lz(g, W) - .02, base = y => this.w(x, y, zb), E = W - g;
+        for (let i = 0; i < (bare ? 0 : n); i++) { const a = -E + 2 * E * i / n, c = -E + 2 * E * (i + 1) / n; if (this.hid(at((a + c) / 2, -.2), .3)) continue; const q = [base(a), base(c), at(c, -.05), at(a, -.05)]; s > 0 ? wall.quad(...q) : wall.quad(q[1], q[0], q[3], q[2]); }
+        if (bare) { const u = K.g('limewash'), at = (e, y) => { const p = this.p(s * (X - .01), y); return this.w(s * (X - e), y, p[2] - .07); }; for (let i = 0; i < 16; i++) { const a = -W + 2 * W * i / 16, c = -W + 2 * W * (i + 1) / 16, q = [at(1.4, a), at(1.4, c), at(.0, c), at(.0, a)]; u.quad(...q); u.quad(q[3], q[2], q[1], q[0]); } } // the underside of the roof beyond an open gable
         for (const t of [-1, 1]) for (let i = 0; i < 6; i++) { const a = t * E * i / 6, c = t * E * (i + 1) / 6, o = s * .10, q = (y, dz, e) => { const p = this.p(s * (X - .01), y); return this.w(x + e, y, p[2] + dz); }; if (this.hid(q(a, -.2, o), .3)) continue; const F = [q(a, -.42, o), q(c, -.42, o), q(c, -.04, o), q(a, -.04, o)]; b.quad(...F); b.quad(F[3], F[2], F[1], F[0]); const G = [q(a, -.42, 0), q(c, -.42, 0), q(c, -.42, o), q(a, -.42, o)]; b.quad(...G); b.quad(G[3], G[2], G[1], G[0]); }
       }
     }
-    if (big && this.heads !== false) for (const [x, y, a, k] of ends) { const p = this.p(x, y, k === 1 ? rise(X) + h * .4 : h * .62), ang = typeof a === 'number' && k === 1 ? (a > 0 ? 0 : Math.PI) : a; if (this.hid(p, .1)) continue; K.g('rooftile').add(k === 1 ? tail() : dragon(), { x: p[0], y: p[1], z: p[2], rot: ang + (this.turn ? Math.PI / 2 : 0), s: (k === 1 ? 1 : .8) * w / .30 }); }
+    if (big && this.heads !== false) for (const [x, y, a, k] of ends) { const p = this.p(x, y, k === 1 ? .16 + h * .4 : h * .62), ang = typeof a === 'number' && k === 1 ? (a > 0 ? 0 : Math.PI) : a; if (this.hid(p, .1)) continue; K.g('rooftile').add(k === 1 ? tail() : dragon(), { x: p[0], y: p[1], z: p[2], rot: ang + (this.turn ? Math.PI / 2 : 0), s: (k === 1 ? 1 : .8) * w / .30 }); }
   }
   // Round rafters, square ones above them, lime between them, a board along the edge.
   eaves(K) {
@@ -89,7 +91,7 @@ export class Roof {
       }
       for (let i = 0; i < m; i++) { const s0 = -len + 2 * len * i / m, s1 = -len + 2 * len * (i + 1) / m; let prev = null; for (const d of [.02, .5, 1.1, over + .5]) { const lim = s => Math.min(d, len - Math.abs(s) + .02), P = [at(s0, lim(s0)), at(s1, lim(s1))].map(p => [p[0], p[1], p[2] - .07]); if (prev && !this.hid([P[0][0], P[0][1], P[0][2] - .4], -.25)) { const a = [prev[0], prev[1], P[1], P[0]]; soffit.quad(...a); soffit.quad(a[3], a[2], a[1], a[0]); } prev = P; } const [a, b] = [E[i], E[i + 1]]; if (!this.hid([a[0][0], a[0][1], a[0][2] - .5], -.25)) { edge.quad(a[1], b[1], b[0], a[0]); edge.quad(a[0], b[0], b[1], a[1]); } }
     };
-    for (const s of [-1, 1]) { if (this.half && s !== this.half) continue; side(L, W, (x, d) => this.face(x, s * (W - d), 'y')); side(W, L, (y, d) => this.face(s * (L - d), y, 'x')); }
+    for (const s of [-1, 1]) { if (this.half && s !== this.half) continue; side(L, W, (x, d) => this.face(x, s * (W - d), 'y')); if (this.G(s) > .3) side(W, L, (y, d) => this.face(s * (L - d), y, 'x')); }
   }
 }
 const len3 = v => Math.hypot(v[0], v[1], v[2]) || 1, norm = v => { const l = len3(v); return v.map(x => x / l); };
@@ -139,7 +141,7 @@ export function hall(K, o) {
   if (!beams) return { cols, top, purlin: top + hb };
   const bh = Math.max(.24, r * 1.7), name = bare ? null : 'beam', body = bare ? 'newwood' : 'green', runs = []; for (const y of [Y0, Y1]) for (let i = 0; i + 1 < xs.length; i++) runs.push([[xs[i], y], [xs[i + 1], y], y === Y0 ? -1 : 1, 0]); for (const x of [X0, X1]) for (let i = 0; i + 1 < ys.length; i++) runs.push([[x, ys[i]], [x, ys[i + 1]], x === X0 ? -1 : 1, 1]);
   for (const [a, b] of runs) beam(K, a, b, top - bh, bh, .15, name, body); if (dap) for (const [a, b] of runs) beam(K, a, b, top, .13, .30, bare ? null : 'beamred', bare ? 'newwood' : 'jade'); const zb = top + (dap ? .13 : 0), zp = zb + hb;
-  const set = dap ? bracket(...o.brackets) : wing(o.brackets === 'wings'), corner = dap ? bracket(...o.brackets) : set, turn = { '0-1': 0, '01': Math.PI, '1-1': -Math.PI / 2, '11': Math.PI / 2 };
+  const stub = () => new Kit().box('green', -.16, .16, -.40, .22, .04, .26).box('redbright', -.05, .05, -.46, -.40, .08, .22), set = roof?.far ? stub() : dap ? bracket(...o.brackets) : wing(o.brackets === 'wings'), corner = dap ? bracket(...o.brackets) : set, turn = { '0-1': 0, '01': Math.PI, '1-1': -Math.PI / 2, '11': Math.PI / 2 };
   if (!bare || o.sets) { const put = (g, x, y, rot) => { for (const [mat, q] of g.m) K.g(bare ? 'newwood' : mat).add(q, { x, y, z: zb, rot }); }; for (const [x, y] of cols) { const sx = x === X0 ? -1 : x === X1 ? 1 : 0, sy = y === Y0 ? -1 : y === Y1 ? 1 : 0; if (sx && sy) { put(corner, x, y, Math.atan2(sy, sx) + Math.PI / 2); if (dap || true) { put(set, x, y, sy < 0 ? 0 : Math.PI); put(set, x, y, sx < 0 ? -Math.PI / 2 : Math.PI / 2); } } else if (sy) put(set, x, y, sy < 0 ? 0 : Math.PI); else if (sx) put(set, x, y, sx < 0 ? -Math.PI / 2 : Math.PI / 2); }
     const per = o.between ?? (dap ? 1 : 0); runs.forEach(([a, b, s, v], ri) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(0, Math.round(l / (dap ? 1.35 : 9)) - 1) || (per ? 1 : 0); for (let i = 1; i <= n; i++) put(set, a[0] + (b[0] - a[0]) * i / (n + 1), a[1] + (b[1] - a[1]) * i / (n + 1), turn[`${v}${s}`]);
       // plaster between the sets, with flowers
@@ -169,4 +171,4 @@ export class Frame {
   // A floor of any outline: hit(u, v) gives its height in the building's own measures, or null.
   field([u0, u1, v0, v1], hit, d = .3) { field(this.S, [this.w(u0, v0), this.w(u1, v0), this.w(u1, v1), this.w(u0, v1)], (x, y) => { const z = hit(...this.l(x, y)); return z === null || z === undefined ? null : z + this.z; }, d); }
 }
-export function field(S, corners, hit, d = .3) { const X = corners.map(p => p[0]), Y = corners.map(p => p[1]), x = Math.min(...X) - d, y = Math.min(...Y) - d, w = Math.ceil((Math.max(...X) - x) / d) + 2, n = Math.ceil((Math.max(...Y) - y) / d) + 2, Z = []; let low = 1e9; for (let j = 0; j < n; j++) for (let i = 0; i < w; i++) { const z = hit(x + i * d, y + j * d); Z.push(z); if (z !== null) low = Math.min(low, z); } low = Math.floor(low) - 6; S.nav.fields.push({ x, y, d, w, z: low, h: Z.map(z => z === null ? 0 : Math.round((z - low) * 100)) }); }
+export function field(S, corners, hit, d = .3, more = {}) { const X = corners.map(p => p[0]), Y = corners.map(p => p[1]), x = Math.min(...X) - d, y = Math.min(...Y) - d, w = Math.ceil((Math.max(...X) - x) / d) + 2, n = Math.ceil((Math.max(...Y) - y) / d) + 2, Z = []; let low = 1e9; for (let j = 0; j < n; j++) for (let i = 0; i < w; i++) { const z = hit(x + i * d, y + j * d); Z.push(z); if (z !== null) low = Math.min(low, z); } low = Math.floor(low) - 6; S.nav.fields.push({ x, y, d, w, z: low, h: Z.map(z => z === null ? 0 : Math.round((z - low) * 100)), ...more }); }
