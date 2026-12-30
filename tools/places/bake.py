@@ -92,12 +92,13 @@ def slim():
 WOOD = np.array([.52, .46, .395])  # what the viewer's drawn wood throws back on average, before the material's own colour (weathered boards, `aged`)
 
 
-def triangles(folder, phase, close=False, without=()):
+def triangles(folder, phase, close=False, without=(), glass=False):
     """Every triangle of a phase in plan axes, and the colour it throws back. close: shapes that store their own light in full detail."""
     j, read = glb(f'{folder}/model-{phase}.glb')
     layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/' + ('surfaces' if SITE.get('view', {}).get('surfaces') else '../surfaces') + '/surfaces.json'))['layers']}
     colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (WOOD if m['extras'].get('aged') else layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
     pale = (SITE or {}).get('light', {}).get('pale', 0)  # rooms of warm stone turn orange after many bounces, where the eye would grow used to it: how much of the colour is left out of the bounces
+    colour = [c * 0 + 2. if m['extras'].get('stained') and glass else c for c, m in zip(colour, j['materials'])]  # marked: bake() takes the panes out of the walls
     colour = [c * (1 - pale) + pale * float(c @ [.3, .5, .2]) for c in colour]
     P, C = [], []
 
@@ -114,7 +115,7 @@ def triangles(folder, phase, close=False, without=()):
         if n['name'].removesuffix('|far') in exact and n['name'].endswith('|far'):
             continue
         e, prim = n['extras'], j['meshes'][n['mesh']]['primitives'][0]
-        if 'near' in e and n['name'] not in exact or 'merlon' in n['name'] or 'brazier' in n['name'] or e['element'] == 'people' or e['material'] == 'flame' or j['materials'][prim['material']]['extras'].get('leaf') or j['materials'][prim['material']]['extras'].get('slim'):
+        if 'near' in e and n['name'] not in exact or 'merlon' in n['name'] or 'brazier' in n['name'] or e['element'] == 'people' or e['material'] == 'flame' or j['materials'][prim['material']]['extras'].get('leaf') or (j['materials'][prim['material']]['extras'].get('slim') and not (glass and j['materials'][prim['material']]['extras'].get('stained'))):
             continue  # leaves let light through; their shadows are drawn by the viewer. slim: trunks, too thin for a grid this wide
         p, f, c = read(prim['attributes']['POSITION']).astype(np.float32), read(prim['indices']).astype(np.int64).reshape(-1, 3), colour[prim['material']]
         i = n.get('extensions', {}).get('EXT_mesh_gpu_instancing')
@@ -158,6 +159,21 @@ def begin(P):
     G['mesh'] = TriangleMesh(G['scene'], P)
 
 
+GLASS = np.array([.15, .13, .24], np.float32)  # what stained glass lets through on average (material extra `stained`)
+
+
+def through(o, sun):
+    """How much of the sun reaches each point: 0 behind a wall, a coloured share behind one window of stained glass."""
+    d = np.broadcast_to(sun, (len(o), 3)).copy()
+    r = G['scene'].run(o, d, query='INTERSECT', output=1)
+    prim, t = r['primID'].reshape(-1), r['tfar'].reshape(-1)
+    out = (prim < 0).astype(np.float32)
+    k = np.flatnonzero((prim >= 0) & G['glass'][prim])
+    if len(k):
+        out[k] = GLASS.mean() * (G['scene'].run(o[k] + d[k] * (t[k, None] + .05), d[k], query='OCCLUDED') < 0)
+    return out
+
+
 def trace(job):
     """For one batch of grid points: what each ray hits, how far, and whether the sun reaches that spot."""
     o, d = job
@@ -176,12 +192,16 @@ def trace(job):
     lit = np.zeros(len(O), np.float32)
     k = np.flatnonzero(cos > 0)
     if len(k):
-        lit[k] = cos[k] * (G['scene'].run(at[k] + nm[k] * .03, np.broadcast_to(sun, (len(k), 3)).copy(), query='OCCLUDED') < 0)
+        lit[k] = cos[k] * (G['scene'].run(at[k] + nm[k] * .03, np.broadcast_to(sun, (len(k), 3)).copy(), query='OCCLUDED') < 0) if G.get('glass') is None else cos[k] * through(at[k] + nm[k] * .03, sun)
     # where to look up the light of the last round, half a cell off the surface
     q = (at + nm * STEP * .5 - G['lo']) / STEP
     ijk = np.clip(np.rint(q), 0, np.array(G['dim']) - 1).astype(np.int32)
     cell = np.where(hit, ijk[:, 0] + G['dim'][0] * (ijk[:, 1] + G['dim'][1] * ijk[:, 2]), -1).astype(np.int32)
-    return (cell.reshape(n, -1), np.round(np.where(hit[:, None], C[prim], 0) * 255).astype(np.uint8).reshape(n, -1, 3), np.round(lit * 255).astype(np.uint8).reshape(n, -1),
+    col = np.where(hit[:, None], C[prim], 0 if G.get('glass') is None else 1)
+    if G.get('glass') is not None:  # stained glass: the sky behind it, dimmed and coloured
+        pane = hit & G['glass'][prim]
+        cell[pane], col[pane], lit[pane] = -1, GLASS, 0
+    return (cell.reshape(n, -1), np.round(col * 255).astype(np.uint8).reshape(n, -1, 3), np.round(lit * 255).astype(np.uint8).reshape(n, -1),
             np.round(nm * 100).astype(np.int8).reshape(n, -1, 3), np.maximum(back.reshape(n, -1).mean(1), behind.reshape(n, -1).mean(1) > .85).astype(np.float32))  # the second: inside a slim column
 
 
@@ -216,7 +236,7 @@ def E_dark(E, least):
 
 
 def bake(folder, phase, place):
-    P, C, lamps = triangles(folder, phase)
+    P, C, lamps = triangles(folder, phase, glass=True)
     ring, room = (np.array(SITE['light']['box'], float).reshape(2, 2).T, 0) if SITE else (np.array(place['terrace_outline']), 24)
     lo = np.array([ring[:, 0].min() - room, ring[:, 1].min() - room, LOW])
     dim = [int(np.ceil((ring[:, k].max() + room - lo[k]) / STEP)) + 1 for k in (0, 1)] + [int((HIGH - LOW) / STEP) + 1]
@@ -226,7 +246,7 @@ def bake(folder, phase, place):
     size = np.linalg.norm(N, axis=1)
     keep = size > 1e-7
     P, C, N = P[keep], C[keep], (N[keep] / size[keep, None]).astype(np.float32)
-    G.update(N=N, C=C.astype(np.float32), lo=lo, dim=dim, thin=(size[keep] < slim()))
+    G.update(N=N, C=C.astype(np.float32), lo=lo, dim=dim, thin=(size[keep] < slim()), glass=(C[:, 0] > 1.5) if (C[:, 0] > 1.5).any() else None)
     d = directions(RAYS)
     g = np.stack(np.meshgrid(*[np.arange(n) for n in dim], indexing='ij'), -1).reshape(-1, 3, order='A')
     g = g[np.lexsort((g[:, 0], g[:, 1], g[:, 2]))]
@@ -236,7 +256,7 @@ def bake(folder, phase, place):
         out = pool.map(trace, [(o[k:k + batch], d) for k in range(0, len(o), batch)], chunksize=1)
     cell, alb, lit, nm, back = (np.concatenate([q[k] for q in out]) for k in range(5))
     bad, S, sunc = back > .22, sky(d), np.array(LIGHT['sun_colour'], np.float32)
-    seen = cell < 0
+    seen = cell < 0 if G['glass'] is None else (cell < 0) & (alb[..., 0] == 255)
     dim_ = np.flatnonzero(~bad & (seen.mean(1) < .2))
     fine_d = directions(FINE)
     with mp.get_context('fork').Pool(4, begin, (P,)) as pool:
@@ -256,7 +276,7 @@ def bake(folder, phase, place):
         def gather(rows, cell, alb, lit, nm, d, S):
             c = np.maximum(cell, 0)
             fall = E[c] * np.clip(1 + (L1[c] * nm / 100.).sum(-1, keepdims=True), 0, 2.5)
-            rad = np.where((cell < 0)[..., None], S, alb / 255. * (lit[..., None] / 255. * sunc + fall))
+            rad = np.where((cell < 0)[..., None], S if G['glass'] is None else S * alb / 255., alb / 255. * (lit[..., None] / 255. * sunc + fall))
             nE[rows] = rad.mean(1)
             lum = rad @ np.array([.3, .5, .2], np.float32)
             nL[rows] = 2 * np.einsum('nr,rk->nk', lum, d) / len(d) / np.maximum(lum.mean(1), 1e-4)[:, None]

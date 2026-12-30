@@ -1,0 +1,826 @@
+{
+ "_doc": "draft",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "notre-dame",
+ "name": "Notre-Dame, Paris",
+ "site": "Notre-Dame de Paris",
+ "summary": "x",
+ "reviewed": "2026-12-30",
+ "frame": {
+  "origin": {
+   "lat": 48.85299,
+   "lng": 2.34996
+  },
+  "plan_north_west_of_true_north_deg": -25.12,
+  "placement": {
+   "label": "confirmed",
+   "why": "x",
+   "sources": [
+    "osm"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "choir",
+   "name": "choir",
+   "from": null,
+   "to": 1240,
+   "year": 1182,
+   "date": "1182",
+   "text": "x",
+   "start": {
+    "at": [
+     -100,
+     -6
+    ],
+    "look": [
+     -60,
+     0,
+     22
+    ],
+    "above": {
+     "from": [
+      -260,
+      -160,
+      120
+     ],
+     "look": [
+      -20,
+      0,
+      20
+     ],
+     "secs": 20
+    }
+   },
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "complete",
+   "from": 1240,
+   "to": 1800,
+   "year": 1258,
+   "date": "1258",
+   "text": "x",
+   "start": {
+    "at": [
+     -100,
+     -6
+    ],
+    "look": [
+     -60,
+     0,
+     22
+    ],
+    "above": {
+     "from": [
+      -260,
+      -160,
+      120
+     ],
+     "look": [
+      -20,
+      0,
+      20
+     ],
+     "secs": 20
+    }
+   },
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "after",
+   "from": 1800,
+   "to": null,
+   "year": 2026,
+   "date": "2026",
+   "text": "x",
+   "start": {
+    "at": [
+     -100,
+     -6
+    ],
+    "look": [
+     -60,
+     0,
+     22
+    ],
+    "above": {
+     "from": [
+      -260,
+      -160,
+      120
+     ],
+     "look": [
+      -20,
+      0,
+      20
+     ],
+     "secs": 20
+    }
+   },
+   "sources": [
+    "osm"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "b": "B"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "b",
+   "name": "land",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "river",
+   "building": "b",
+   "name": "river",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "floor",
+   "building": "b",
+   "name": "floor",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "choir",
+   "building": "b",
+   "name": "choir",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "nave",
+   "building": "b",
+   "name": "nave:xss",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "chapels",
+   "building": "b",
+   "name": "chapels:xss",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "flyers",
+   "building": "b",
+   "name": "flyers",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "vaults",
+   "building": "b",
+   "name": "vaults",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "crossing",
+   "building": "b",
+   "name": "crossing",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "transept",
+   "building": "b",
+   "name": "transept",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "roofs",
+   "building": "b",
+   "name": "roofs",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "spire",
+   "building": "b",
+   "name": "spire:xss",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "glass",
+   "building": "b",
+   "name": "glass",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "facade",
+   "building": "b",
+   "name": "facade:xss",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "portals",
+   "building": "b",
+   "name": "portals:xss",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "kings",
+   "building": "b",
+   "name": "kings:xss",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "rose-west",
+   "building": "b",
+   "name": "rose-west:xss",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "towers",
+   "building": "b",
+   "name": "towers:xss",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "rose-north",
+   "building": "b",
+   "name": "rose-north:xss",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "rose-south",
+   "building": "b",
+   "name": "rose-south:xxs",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "today",
+   "building": "b",
+   "name": "today:xxs",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "south-front",
+   "building": "b",
+   "name": "south-front:xsx",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "inscription",
+   "building": "b",
+   "name": "inscription:xss",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "scaffold",
+   "building": "b",
+   "name": "scaffold:xsx",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "lodge",
+   "building": "b",
+   "name": "lodge:xsx",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "lodge-work",
+   "building": "b",
+   "name": "lodge-work:xsx",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "tracing",
+   "building": "b",
+   "name": "tracing:xsx",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "yard",
+   "building": "b",
+   "name": "yard:xsx",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "crane",
+   "building": "b",
+   "name": "crane:xsx",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "boats",
+   "building": "b",
+   "name": "boats:xsx",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "x",
+   "assumed": [
+    "x"
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "x"
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  }
+ ],
+ "not_shown": [],
+ "marks": [],
+ "guessed": [],
+ "finds": [],
+ "path": {
+  "choir": [],
+  "complete": [],
+  "after": []
+ },
+ "sources": [
+  {
+   "id": "osm",
+   "cite": "x",
+   "url": "https://x",
+   "opened": "yes"
+  }
+ ],
+ "guide": {},
+ "music": [],
+ "voices": []
+}

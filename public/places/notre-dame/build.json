@@ -1,0 +1,117 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/notre-dame/place.json": "88adc0776d76dd0ce19b32f9c7f5f4aad55129cc540bad363f547aa885572027",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/notre-dame/model.mjs": "c2d4ee45273bdb42acd173b753433a9c65795f6edbb874d18c4bf1798e65f2e5",
+  "tools/places/notre-dame/terrain.json": "9ce6264fb9df5ea71ca3b812e298fd194b38bb9ac3f507c812b98f87f3e26ad5",
+  "public/places/notre-dame/reliefs.json": "15af4240b6f7efccae294ca357ff2c20ca7bba0fb55d7a83917f9364de2109e1",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/notre-dame/church.mjs": "3016827ce0e49e33c1dbd53de55b08c17ee0b0fc4e4fb12cc2df72055be739e2",
+  "tools/places/notre-dame/front.mjs": "17a08d9e70ce56e6287b8efa58da76da70fc743aa3560c0ab60d788d163af353",
+  "tools/places/notre-dame/kit.mjs": "d8a67119acb729dc9802098350b0237639b1c52df250bf3499dbc921d14b9b98",
+  "tools/places/notre-dame/land.mjs": "ddf1faf943a9a5f2f1cfa8d612a9f841c1934fa5a054d2c9fd9eae8a6a7e2cc3",
+  "tools/places/notre-dame/plan.json": "13e6586fd20a8f6e724328183d6fa74a72e777b5fb379af483fc2e7ae51f6c48",
+  "tools/places/notre-dame/works.mjs": "7c8703ee33da37ae8d900ecb95e2b5eff7c9942929ce7e803061d5063e2f55be",
+  "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
+ },
+ "phases": {
+  "choir": {
+   "elements": [
+    "choir",
+    "crossing",
+    "floor",
+    "flyers",
+    "glass",
+    "land",
+    "river",
+    "roofs",
+    "transept",
+    "vaults"
+   ],
+   "triangles": 896732,
+   "bytes": 1946748,
+   "shape": "3f6e9764212281b77aa016f4111def0935d3d2b506423489a2de1f0d755c6b81",
+   "files": {
+    "model-choir.glb": "e090abc713945da7206a2030c5650051bbf7db400e7bfee187744126efb209cd",
+    "walk-choir.json": "cf0f894fb0747c6ae35b2f3525cce0fa6cb228f12cfc0fcd83400f453afe1a19",
+    "nature-choir.bin.gz": "5d85e45bc3499ec8140201cf57134e962e58215c9da93d29bc5b29670225439d"
+   }
+  },
+  "complete": {
+   "elements": [
+    "boats",
+    "chapels",
+    "choir",
+    "crane",
+    "crossing",
+    "facade",
+    "floor",
+    "flyers",
+    "glass",
+    "inscription",
+    "kings",
+    "land",
+    "lodge",
+    "lodge-work",
+    "nave",
+    "portals",
+    "river",
+    "roofs",
+    "rose-north",
+    "rose-west",
+    "scaffold",
+    "south-front",
+    "spire",
+    "towers",
+    "tracing",
+    "transept",
+    "vaults",
+    "yard"
+   ],
+   "triangles": 2404220,
+   "bytes": 5740796,
+   "shape": "bbad452cf4eb1909118b81b5130fb72f0c9ed6fbbbe9d04e409fa754ceeb67ff",
+   "files": {
+    "model-complete.glb": "f435835af121932ca3b16c17aef02b8eb8694f4df9b3b7d324a9573ec49cc12d",
+    "walk-complete.json": "877a5c7af474db2a295d0c467dc6deff9a72a233982f45d2639b2fba48ae2562",
+    "nature-complete.bin.gz": "5d85e45bc3499ec8140201cf57134e962e58215c9da93d29bc5b29670225439d"
+   }
+  },
+  "after": {
+   "elements": [
+    "chapels",
+    "choir",
+    "crossing",
+    "facade",
+    "floor",
+    "flyers",
+    "glass",
+    "inscription",
+    "kings",
+    "land",
+    "nave",
+    "portals",
+    "river",
+    "roofs",
+    "rose-north",
+    "rose-south",
+    "rose-west",
+    "spire",
+    "today",
+    "towers",
+    "transept",
+    "vaults"
+   ],
+   "triangles": 2513054,
+   "bytes": 4823260,
+   "shape": "e79237e8d41ecbcfa94f4ceb602d5b7ad7634b4effb51c7204f938b4340ada6c",
+   "files": {
+    "model-after.glb": "b649fca1bfe2880e53846da2c1a39438c07e268e01a6afb729022c3a8af293dd",
+    "walk-after.json": "8eed9b1e9cf0c0416f0cd2aa4916dc4245032adffe4e65825eff246ea3d62030",
+    "nature-after.bin.gz": "016d5ef1e6b16d8a5f009fd192a343956017c0f1ba20274af4d1d101d8d3f752"
+   }
+  }
+ }
+}
