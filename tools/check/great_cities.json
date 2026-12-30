@@ -1,5 +1,5 @@
 {
- "_doc": "125 great cities, for tools/check/great_cities.py: 2538 readings between 1500 BC and 1960. Readers (AIs) wrote down who held each city before they saw any map: 26 cities on 27 December 2026, the others on 29 December. maps: year -> [who held it, what the map shows, verdict]. first: year -> [what the map showed when it was read, verdict then]. The sources of the readings that were wrong stand in data/changelog.json, in the entries of 2026-12-27 that begin with 'dynasties' and those of 2026-12-29 that begin with 'cities' or 'near-east'; the others rest on the readers' own knowledge, which was not checked line by line.",
+ "_doc": "125 great cities, for tools/check/great_cities.py: 2538 readings between 1500 BC and 1960. Readers (AIs) wrote down who held each city before they saw any map: 26 cities on 27 December 2026, the others on 29 December. maps: year -> [who held it, what the map shows, verdict]. first: year -> [what the map showed when it was read, verdict then]. The sources of the readings that were wrong stand in data/changelog.json, in the entries of 2026-12-27 that begin with 'dynasties' and those of 2026-12-29 that begin with 'cities' or 'near-east', and those of 2026-12-30 that begin with 'names' or 'nameless', and those of 2026-12-30 that begin with 'names' or 'nameless'; the others rest on the readers' own knowledge, which was not checked line by line.",
  "cities": {
   "Rome": {
    "lat": 41.89,
@@ -62,7 +62,7 @@
     "-500": ["Athens", "Greek city-states", "right"],
     "-400": ["Athens", "Greek city-states", "right"],
     "-323": ["Athens", "Empire of Alexander", "right"],
-    "-300": ["Athens", "no name", "nameless"],
+    "-300": ["Athens", "Athens", "right"],
     "-200": ["Athens", "Macedon and Hellenic League", "close"],
     "-100": ["Roman Republic", "Roman Republic", "right"],
     "-1": ["Roman Empire", "Roman Empire", "right"],
@@ -85,10 +85,10 @@
     "1500": ["Ottoman Empire", "Ottoman Empire", "right"]
    },
    "first": {
+    "-300": ["Kingdom of Antigonus", "right"],
     "1279": ["Byzantine Empire", "wrong"],
     "1300": ["Byzantine Empire", "wrong"],
-    "1400": ["Byzantine Empire", "wrong"],
-    "-300": ["Kingdom of Antigonus", "right"]
+    "1400": ["Byzantine Empire", "wrong"]
    }
   },
   "Constantinople": {
@@ -221,11 +221,11 @@
    "lat": 37.89,
    "lon": -4.78,
    "maps": {
-    "-500": ["Turdetani", "no name", "nameless"],
+    "-500": ["Turdetani", "Iberians", "close"],
     "-400": ["Turdetani", "Iberians", "right"],
     "-323": ["Turdetani", "Iberians", "right"],
     "-300": ["Turdetani", "Iberians", "right"],
-    "-200": ["Roman Republic", "no name", "nameless"],
+    "-200": ["Roman Republic", "Rome", "right"],
     "-100": ["Roman Republic", "Roman Republic", "right"],
     "-1": ["Roman Empire", "Roman Empire", "right"],
     "100": ["Roman Empire", "Roman Empire", "right"],
@@ -247,9 +247,11 @@
     "1500": ["Castile", "Castille", "right"]
    },
    "first": {
+    "-500": ["no name", "nameless"],
     "-400": ["Hallstatt culture", "wrong"],
     "-323": ["Carthaginian Empire", "wrong"],
     "-300": ["Carthaginian Empire", "wrong"],
+    "-200": ["no name", "nameless"],
     "700": ["Umayyad Caliphate", "wrong"]
    }
   },
@@ -260,8 +262,8 @@
     "-500": ["Carpetani", "no name", "nameless"],
     "-400": ["Carpetani", "Iberians", "right"],
     "-323": ["Carpetani", "no name", "nameless"],
-    "-300": ["Carpetani", "no name", "nameless"],
-    "-200": ["Carpetani", "no name", "nameless"],
+    "-300": ["Carpetani", "Carpetani", "right"],
+    "-200": ["Carpetani", "Carpetani", "right"],
     "-100": ["Roman Republic", "Roman Republic", "right"],
     "-1": ["Roman Empire", "Roman Empire", "right"],
     "100": ["Roman Empire", "Roman Empire", "right"],
@@ -284,6 +286,8 @@
    },
    "first": {
     "-400": ["Hallstatt culture", "wrong"],
+    "-300": ["no name", "nameless"],
+    "-200": ["no name", "nameless"],
     "700": ["Umayyad Caliphate", "wrong"],
     "1100": ["Almoravid dynasty", "wrong"],
     "1200": ["Almohad Caliphate", "wrong"]
@@ -294,11 +298,11 @@
    "lon": 2.35,
    "maps": {
     "-500": ["Parisii", "no name", "nameless"],
-    "-400": ["Parisii", "Hallstatt culture", "close"],
-    "-323": ["Parisii", "no name", "nameless"],
-    "-300": ["Parisii", "no name", "nameless"],
-    "-200": ["Parisii", "no name", "nameless"],
-    "-100": ["Parisii", "no name", "nameless"],
+    "-400": ["Parisii", "La Tène culture", "close"],
+    "-323": ["Parisii", "La Tène culture", "close"],
+    "-300": ["Parisii", "La Tène culture", "close"],
+    "-200": ["Parisii", "La Tène culture", "close"],
+    "-100": ["Parisii", "La Tène culture", "close"],
     "-1": ["Roman Empire", "Roman Empire", "right"],
     "100": ["Roman Empire", "Roman Empire", "right"],
     "200": ["Roman Empire", "Roman Empire", "right"],
@@ -318,19 +322,24 @@
     "1492": ["France", "France", "right"],
     "1500": ["France", "France", "right"]
    },
-   "first": {}
+   "first": {
+    "-323": ["no name", "nameless"],
+    "-300": ["no name", "nameless"],
+    "-200": ["no name", "nameless"],
+    "-100": ["no name", "nameless"]
+   }
   },
   "London": {
    "lat": 51.51,
    "lon": -0.12,
    "maps": {
-    "-500": ["Britons", "no name", "nameless"],
+    "-500": ["Britons", "British Iron Age", "close"],
     "-400": ["Britons", "Celts", "right"],
     "-323": ["Britons", "Celts", "right"],
     "-300": ["Britons", "Celts", "right"],
     "-200": ["Britons", "Celts", "right"],
     "-100": ["Britons", "Celts", "right"],
-    "-1": ["Britons", "no name", "nameless"],
+    "-1": ["Britons", "Celts", "right"],
     "100": ["Roman Empire", "Roman Empire", "right"],
     "200": ["Roman Empire", "Roman Empire", "right"],
     "300": ["Roman Empire", "Rome (Constantinus)", "right"],
@@ -350,6 +359,8 @@
     "1500": ["England", "England", "right"]
    },
    "first": {
+    "-500": ["no name", "nameless"],
+    "-1": ["no name", "nameless"],
     "700": ["Cantia", "wrong"],
     "900": ["Essex", "wrong"]
    }
@@ -358,20 +369,20 @@
    "lat": 53.96,
    "lon": -1.08,
    "maps": {
-    "-500": ["Brigantes", "no name", "nameless"],
+    "-500": ["Brigantes", "British Iron Age", "close"],
     "-400": ["Brigantes", "Celts", "right"],
     "-323": ["Brigantes", "Celts", "right"],
     "-300": ["Brigantes", "Celts", "right"],
     "-200": ["Brigantes", "Celts", "right"],
     "-100": ["Brigantes", "Celts", "right"],
-    "-1": ["Brigantes", "no name", "nameless"],
+    "-1": ["Brigantes", "Celts", "close"],
     "100": ["Roman Empire", "Roman Empire", "right"],
     "200": ["Roman Empire", "Roman Empire", "right"],
     "300": ["Roman Empire", "Rome (Constantinus)", "right"],
-    "400": ["Western Roman Empire", "no name", "nameless"],
+    "400": ["Western Roman Empire", "Western Roman Empire", "right"],
     "500": ["Britons", "Anglo-Saxons", "open"],
-    "600": ["Deira", "no name", "nameless"],
-    "700": ["Northumbria", "no name", "nameless"],
+    "600": ["Deira", "Deira", "right"],
+    "700": ["Northumbria", "Northumbria", "right"],
     "800": ["Northumbria", "Northumbria", "right"],
     "900": ["Viking York", "Northumbria", "right"],
     "1000": ["England", "England", "right"],
@@ -383,23 +394,29 @@
     "1492": ["England", "England", "right"],
     "1500": ["England", "England", "right"]
    },
-   "first": {}
+   "first": {
+    "-500": ["no name", "nameless"],
+    "-1": ["no name", "nameless"],
+    "400": ["no name", "nameless"],
+    "600": ["no name", "nameless"],
+    "700": ["no name", "nameless"]
+   }
   },
   "Cologne": {
    "lat": 50.94,
    "lon": 6.96,
    "maps": {
     "-500": ["Celts", "no name", "nameless"],
-    "-400": ["Celts", "Hallstatt culture", "close"],
-    "-323": ["Celts", "no name", "nameless"],
-    "-300": ["Celts", "no name", "nameless"],
-    "-200": ["Celts", "no name", "nameless"],
-    "-100": ["Celts", "no name", "nameless"],
+    "-400": ["Celts", "La Tène culture", "close"],
+    "-323": ["Celts", "La Tène culture", "close"],
+    "-300": ["Celts", "La Tène culture", "close"],
+    "-200": ["Celts", "La Tène culture", "close"],
+    "-100": ["Celts", "La Tène culture", "close"],
     "-1": ["Roman Empire", "Roman Empire", "right"],
-    "100": ["Roman Empire", "no name", "nameless"],
-    "200": ["Roman Empire", "no name", "nameless"],
-    "300": ["Roman Empire", "no name", "nameless"],
-    "400": ["Western Roman Empire", "no name", "nameless"],
+    "100": ["Roman Empire", "Roman Empire", "right"],
+    "200": ["Roman Empire", "Roman Empire", "right"],
+    "300": ["Roman Empire", "Rome (Constantinus)", "right"],
+    "400": ["Western Roman Empire", "Western Roman Empire", "right"],
     "500": ["Franks", "Saxons", "close"],
     "600": ["Franks", "Frankish Kingdom", "right"],
     "700": ["Franks", "Frankish Kingdom", "right"],
@@ -414,18 +431,27 @@
     "1492": ["Holy Roman Empire", "Holy Roman Empire", "right"],
     "1500": ["Holy Roman Empire", "Holy Roman Empire", "right"]
    },
-   "first": {}
+   "first": {
+    "-323": ["no name", "nameless"],
+    "-300": ["no name", "nameless"],
+    "-200": ["no name", "nameless"],
+    "-100": ["no name", "nameless"],
+    "100": ["no name", "nameless"],
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "400": ["no name", "nameless"]
+   }
   },
   "Vienna": {
    "lat": 48.21,
    "lon": 16.37,
    "maps": {
-    "-500": ["Celts", "no name", "nameless"],
-    "-400": ["Celts", "Hallstatt culture", "close"],
-    "-323": ["Celts", "no name", "nameless"],
-    "-300": ["Celts", "no name", "nameless"],
-    "-200": ["Celts", "no name", "nameless"],
-    "-100": ["Celts", "no name", "nameless"],
+    "-500": ["Celts", "Hallstatt culture", "close"],
+    "-400": ["Celts", "La Tène culture", "close"],
+    "-323": ["Celts", "La Tène culture", "right"],
+    "-300": ["Celts", "La Tène culture", "right"],
+    "-200": ["Celts", "La Tène culture", "right"],
+    "-100": ["Celts", "La Tène culture", "right"],
     "-1": ["Noricum", "Boihaenum", "close"],
     "100": ["Roman Empire", "Roman Empire", "right"],
     "200": ["Roman Empire", "Roman Empire", "right"],
@@ -467,6 +493,11 @@
     "1960": ["Austria", "Austria", "right"]
    },
    "first": {
+    "-500": ["no name", "nameless"],
+    "-323": ["no name", "nameless"],
+    "-300": ["no name", "nameless"],
+    "-200": ["no name", "nameless"],
+    "-100": ["no name", "nameless"],
     "100": ["Boihaenum", "wrong"],
     "200": ["Boihaenum", "wrong"],
     "600": ["Ostrogoths", "wrong"],
@@ -489,11 +520,11 @@
     "-100": [null, "Milograd culture", "open"],
     "-1": [null, "Milograd culture", "open"],
     "100": [null, "Milograd culture", "open"],
-    "200": [null, "no name", "nameless"],
-    "300": [null, "no name", "nameless"],
+    "200": [null, "Kyiv culture", "close"],
+    "300": [null, "Kyiv culture", "close"],
     "400": [null, "Hunnic Empire", "open"],
-    "500": [null, "no name", "nameless"],
-    "600": ["Slavs", "no name", "nameless"],
+    "500": [null, "Antes", "close"],
+    "600": ["Slavs", "Antes", "close"],
     "700": ["Slavs", "Severians", "close"],
     "800": ["Slavs", "Slavonic tribes", "right"],
     "900": ["Kievan Rus", "Kyivan Rus", "right"],
@@ -528,6 +559,10 @@
     "1960": ["Soviet Union", "USSR", "right"]
    },
    "first": {
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "500": ["no name", "nameless"],
+    "600": ["no name", "nameless"],
     "1740": ["Tsardom of Muscovy", "wrong"]
    }
   },
@@ -535,7 +570,7 @@
    "lat": 58.52,
    "lon": 31.28,
    "maps": {
-    "-500": ["Finnic peoples", "no name", "nameless"],
+    "-500": ["Finnic peoples", "Textile Ware culture", "close"],
     "-400": ["Finnic peoples", "no name", "nameless"],
     "-323": ["Finnic peoples", "no name", "nameless"],
     "-300": ["Finnic peoples", "no name", "nameless"],
@@ -546,8 +581,8 @@
     "200": ["Finnic peoples", "no name", "nameless"],
     "300": ["Finnic peoples", "no name", "nameless"],
     "400": ["Finnic peoples", "no name", "nameless"],
-    "500": ["Finnic peoples", "no name", "nameless"],
-    "600": [null, "no name", "nameless"],
+    "500": ["Finnic peoples", "Finnic peoples", "right"],
+    "600": [null, "Finnic peoples", "right"],
     "700": [null, "Kryvichs", "open"],
     "800": ["Slavs", "Rus' Khaganate", "close"],
     "900": ["Kievan Rus", "Kyivan Rus", "right"],
@@ -560,7 +595,11 @@
     "1492": ["Muscovy", "Grand Duchy of Moscow", "right"],
     "1500": ["Muscovy", "Grand Duchy of Moscow", "right"]
    },
-   "first": {}
+   "first": {
+    "-500": ["no name", "nameless"],
+    "500": ["no name", "nameless"],
+    "600": ["no name", "nameless"]
+   }
   },
   "Fez": {
    "lat": 34.03,
@@ -577,8 +616,8 @@
     "200": ["Roman Empire", "Roman Empire", "right"],
     "300": ["Berbers", "Mauri", "right"],
     "400": ["Berbers", "Mauri", "right"],
-    "500": ["Berbers", "no name", "nameless"],
-    "600": ["Berbers", "no name", "nameless"],
+    "500": ["Berbers", "Mauri", "close"],
+    "600": ["Berbers", "Mauri", "close"],
     "700": ["Berbers", "Mauri", "right"],
     "800": ["Idrisids", "Idrisid Caliphate", "right"],
     "900": ["Idrisids", "Idrisid Caliphate", "right"],
@@ -597,7 +636,9 @@
     "-323": ["Carthaginian Empire", "wrong"],
     "-300": ["Carthaginian Empire", "wrong"],
     "300": ["Rome (Maximian)", "wrong"],
-    "400": ["Western Roman Empire", "wrong"]
+    "400": ["Western Roman Empire", "wrong"],
+    "500": ["no name", "nameless"],
+    "600": ["no name", "nameless"]
    }
   },
   "Palermo": {
@@ -656,7 +697,7 @@
     "800": ["Pala Empire", "Palas", "right"],
     "900": ["Pala Empire", "Palas", "right"],
     "1000": ["Pala Empire", "Palas and Pratiharas", "close"],
-    "1100": ["Pala Empire", "no name", "nameless"],
+    "1100": ["Pala Empire", "Palas", "right"],
     "1200": ["Delhi Sultanate", "Ghurid Sultanate", "right"],
     "1279": ["Delhi Sultanate", "Sultanate of Delhi", "right"],
     "1300": ["Delhi Sultanate", "Sultanate of Delhi", "right"],
@@ -686,7 +727,7 @@
     "-1": [null, "Hindu kingdoms", "open"],
     "100": ["Kushan Empire", "Hindu kingdoms", "open"],
     "200": ["Kushan Empire", "Kushan Empire", "right"],
-    "300": ["Yaudheyas", "no name", "nameless"],
+    "300": ["Yaudheyas", "Yaudheyas", "right"],
     "400": ["Gupta Empire", "Gupta Empire", "right"],
     "500": [null, "Gupta Empire", "open"],
     "600": ["Pushyabhuti", "Chauhans", "open"],
@@ -922,13 +963,13 @@
     "-400": ["Jomon", "Yayoi", "right"],
     "-323": ["Yayoi", "Yayoi", "right"],
     "-300": ["Yayoi", "Yayoi", "right"],
-    "-200": ["Yayoi", "no name", "nameless"],
-    "-100": ["Yayoi", "no name", "nameless"],
-    "-1": ["Yayoi", "no name", "nameless"],
+    "-200": ["Yayoi", "Yayoi", "right"],
+    "-100": ["Yayoi", "Yayoi", "right"],
+    "-1": ["Yayoi", "Yayoi", "right"],
     "100": ["Yayoi", "Yayoi", "right"],
-    "200": ["Yayoi", "no name", "nameless"],
-    "300": ["Yamato", "no name", "nameless"],
-    "400": ["Yamato", "no name", "nameless"],
+    "200": ["Yayoi", "Yayoi", "right"],
+    "300": ["Yamato", "Yamato", "right"],
+    "400": ["Yamato", "Yamato", "right"],
     "500": ["Yamato", "Yamato", "right"],
     "600": ["Yamato", "Yamato", "right"],
     "700": ["Yamato", "Yamato", "right"],
@@ -936,7 +977,7 @@
     "900": ["Japan", "Yamato", "close"],
     "1000": ["Japan", "Imperial Japan (Fujiwara)", "right"],
     "1100": ["Japan", "Imperial Japan (Fujiwara)", "right"],
-    "1200": ["Japan", "Imperial Japan (Fujiwara)", "close"],
+    "1200": ["Japan", "Shogun Japan (Kamakura)", "right"],
     "1279": ["Japan", "Shogun Japan (Kamakura)", "right"],
     "1300": ["Japan", "Shogun Japan (Kamakura)", "right"],
     "1400": ["Japan", "Japan (Ashikaga)", "right"],
@@ -944,6 +985,12 @@
     "1500": ["Japan", "Japan", "right"]
    },
    "first": {
+    "-200": ["no name", "nameless"],
+    "-100": ["no name", "nameless"],
+    "-1": ["no name", "nameless"],
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "400": ["no name", "nameless"],
     "1400": ["Shogun Japan (Kamakura)", "wrong"]
    }
   },
@@ -956,7 +1003,7 @@
     "-323": ["Gojoseon", "Gojoseon", "right"],
     "-300": ["Gojoseon", "Gojoseon", "right"],
     "-200": ["Gojoseon", "Gojoseon", "right"],
-    "-100": ["Han", "no name", "nameless"],
+    "-100": ["Han", "Han Empire", "right"],
     "-1": ["Han", "Han", "right"],
     "100": ["Han", "Han", "right"],
     "200": ["Han", "Han", "right"],
@@ -977,6 +1024,7 @@
     "1500": ["Joseon", "Joseon", "right"]
    },
    "first": {
+    "-100": ["no name", "nameless"],
     "-1": ["Goguryeo", "wrong"],
     "700": ["Goguryeo", "wrong"]
    }
@@ -985,20 +1033,20 @@
    "lat": 13.41,
    "lon": 103.87,
    "maps": {
-    "-500": [null, "no name", "nameless"],
+    "-500": [null, "Austro-Asiatic rice cultures", "close"],
     "-400": [null, "Austro-Asiatic rice cultures", "open"],
     "-323": [null, "Austro-Asiatic rice cultures", "open"],
     "-300": [null, "Austro-Asiatic rice cultures", "open"],
     "-200": [null, "Mon-Khmer", "open"],
-    "-100": [null, "no name", "nameless"],
-    "-1": [null, "no name", "nameless"],
-    "100": ["Funan", "no name", "nameless"],
-    "200": ["Funan", "no name", "nameless"],
-    "300": ["Funan", "no name", "nameless"],
-    "400": ["Funan", "no name", "nameless"],
+    "-100": [null, "Mon-Khmer", "close"],
+    "-1": [null, "Mon-Khmer", "close"],
+    "100": ["Funan", "Mon-Khmer", "close"],
+    "200": ["Funan", "Mon-Khmer", "close"],
+    "300": ["Funan", "Funan", "right"],
+    "400": ["Funan", "Funan", "right"],
     "500": ["Funan", "Funan", "right"],
-    "600": ["Chenla", "no name", "nameless"],
-    "700": ["Chenla", "no name", "nameless"],
+    "600": ["Chenla", "Chen-La", "right"],
+    "700": ["Chenla", "Chen-La", "right"],
     "800": ["Chenla", "Chen-La", "right"],
     "900": ["Khmer Empire", "Khmer Empire", "right"],
     "1000": ["Khmer Empire", "Khmer Empire", "right"],
@@ -1010,7 +1058,17 @@
     "1492": ["Khmer", "Ayutthaya", "open"],
     "1500": ["Khmer", "Ayutthaya", "open"]
    },
-   "first": {}
+   "first": {
+    "-500": ["no name", "nameless"],
+    "-100": ["no name", "nameless"],
+    "-1": ["no name", "nameless"],
+    "100": ["no name", "nameless"],
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "400": ["no name", "nameless"],
+    "600": ["no name", "nameless"],
+    "700": ["no name", "nameless"]
+   }
   },
   "Isfahan": {
    "lat": 32.65,
@@ -1056,8 +1114,8 @@
     "1880": ["Qajar Persia", "Persia", "right"],
     "1900": ["Qajar Persia", "Persia", "right"],
     "1914": ["Qajar Persia", "Persia", "right"],
-    "1920": ["Qajar Persia", "Iran", "right"],
-    "1930": ["Iran", "Iran", "right"],
+    "1920": ["Qajar Persia", "Persia", "right"],
+    "1930": ["Iran", "Persia", "right"],
     "1938": ["Iran", "Iran", "right"],
     "1945": ["Iran", "Iran", "right"],
     "1960": ["Iran", "Iran", "right"]
@@ -1108,8 +1166,8 @@
     "1880": ["Qajar Persia", "Persia", "right"],
     "1900": ["Qajar Persia", "Persia", "right"],
     "1914": ["Qajar Persia", "Persia", "right"],
-    "1920": ["Qajar Persia", "Iran", "right"],
-    "1930": ["Iran", "Iran", "right"],
+    "1920": ["Qajar Persia", "Persia", "right"],
+    "1930": ["Iran", "Persia", "right"],
     "1938": ["Iran", "Iran", "right"],
     "1945": ["Iran", "Iran", "right"],
     "1960": ["Iran", "Iran", "right"]
@@ -1193,17 +1251,17 @@
     "-300": ["Seleucid Empire", "Seleucid Kingdom", "right"],
     "-200": ["Greco-Bactrian Kingdom", "Bactria", "right"],
     "-100": ["Kangju", "Yuezhi", "right"],
-    "-1": ["Kangju", "no name", "nameless"],
+    "-1": ["Kangju", "Kangju", "right"],
     "100": ["Kangju", "Kushan Empire", "right"],
-    "200": ["Kangju", "no name", "nameless"],
-    "300": ["Sogdiana", "no name", "nameless"],
-    "400": ["Sogdiana", "no name", "nameless"],
-    "500": ["Hephthalite", "no name", "nameless"],
-    "600": ["Western Turkic Khaganate", "no name", "nameless"],
+    "200": ["Kangju", "Kangju", "right"],
+    "300": ["Sogdiana", "Sogdiana", "close"],
+    "400": ["Sogdiana", "Sogdiana", "close"],
+    "500": ["Hephthalite", "Sogdiana", "close"],
+    "600": ["Western Turkic Khaganate", "Western Gokturk Khaganate", "right"],
     "700": ["Sogdiana", "Western Gokturk Khaganate", "close"],
     "800": ["Abbasid Caliphate", "Abbasid Caliphate", "right"],
     "900": ["Samanid", "Samanid Empire", "right"],
-    "1000": ["Karakhanid", "no name", "nameless"],
+    "1000": ["Karakhanid", "Karkhanids", "right"],
     "1100": ["Karakhanid", "Karkhanids", "right"],
     "1200": ["Karakhanid", "Kara Khitai Khaganate", "right"],
     "1279": ["Chagatai Khanate", "Chagatai Khanate", "right"],
@@ -1234,6 +1292,13 @@
     "1960": ["Soviet Union", "USSR", "right"]
    },
    "first": {
+    "-1": ["no name", "nameless"],
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "400": ["no name", "nameless"],
+    "500": ["no name", "nameless"],
+    "600": ["no name", "nameless"],
+    "1000": ["no name", "nameless"],
     "1492": ["Chagatai Khanate", "wrong"],
     "1500": ["Chagatai Khanate", "wrong"],
     "1530": ["Khiva Khanate", "wrong"],
@@ -1375,20 +1440,20 @@
     "1500": ["Mamluk Sultanate", "Mamluke Sultanate", "right"]
    },
    "first": {
-    "-300": ["Kingdom of Antigonus", "wrong"],
     "-1500": ["Kingdom of David and Solomon", "wrong"],
     "-1000": ["Kingdom of David and Solomon", "wrong"],
-    "-700": ["Kingdom of David and Solomon", "wrong"]
+    "-700": ["Kingdom of David and Solomon", "wrong"],
+    "-300": ["Kingdom of Antigonus", "wrong"]
    }
   },
   "Mecca": {
    "lat": 21.42,
    "lon": 39.83,
    "maps": {
-    "-500": ["Arab tribes", "no name", "nameless"],
-    "-400": ["Arab tribes", "no name", "nameless"],
-    "-323": ["Arab tribes", "no name", "nameless"],
-    "-300": ["Arab tribes", "no name", "nameless"],
+    "-500": ["Arab tribes", "Arabs", "right"],
+    "-400": ["Arab tribes", "Arabs", "right"],
+    "-323": ["Arab tribes", "Arabs", "right"],
+    "-300": ["Arab tribes", "Arabs", "right"],
     "-200": ["Arab tribes", "Arabs", "right"],
     "-100": ["Arab tribes", "Arabs", "right"],
     "-1": ["Arab tribes", "Arabs", "right"],
@@ -1396,7 +1461,7 @@
     "200": ["Arab tribes", "Arabs", "right"],
     "300": ["Arab tribes", "Arabs", "right"],
     "400": ["Arab tribes", "Himyarite Kingdom", "open"],
-    "500": ["Arab tribes", "no name", "nameless"],
+    "500": ["Arab tribes", "Arabs", "right"],
     "600": ["Arab tribes", "Hejaz", "right"],
     "700": ["Umayyad Caliphate", "Umayyad Caliphate", "right"],
     "800": ["Abbasid Caliphate", "Abbasid Caliphate", "right"],
@@ -1411,12 +1476,17 @@
     "1500": ["Sharifate of Mecca", "Mamluke Sultanate", "right"]
    },
    "first": {
+    "-500": ["no name", "nameless"],
+    "-400": ["no name", "nameless"],
+    "-323": ["no name", "nameless"],
+    "-300": ["no name", "nameless"],
     "-200": ["Maan", "wrong"],
     "-100": ["Maan", "wrong"],
     "-1": ["Himyarite Kingdom", "wrong"],
     "100": ["Himyarite Kingdom", "wrong"],
     "200": ["Himyarite Kingdom", "wrong"],
-    "300": ["Himyarite Kingdom", "wrong"]
+    "300": ["Himyarite Kingdom", "wrong"],
+    "500": ["no name", "nameless"]
    }
   },
   "Sanaa": {
@@ -1483,10 +1553,10 @@
     "1500": ["Mamluk Sultanate", "Mamluke Sultanate", "right"]
    },
    "first": {
-    "-300": ["Kingdom of Antigonus", "wrong"],
     "-1500": ["Kingdom of David and Solomon", "wrong"],
     "-1000": ["Kingdom of David and Solomon", "close"],
-    "-700": ["Kingdom of David and Solomon", "wrong"]
+    "-700": ["Kingdom of David and Solomon", "wrong"],
+    "-300": ["Kingdom of Antigonus", "wrong"]
    }
   },
   "Konya": {
@@ -1528,12 +1598,12 @@
    "lat": 41.7,
    "lon": 44.8,
    "maps": {
-    "-500": ["Kartvelian tribes", "no name", "nameless"],
-    "-400": ["Kartvelian tribes", "no name", "nameless"],
-    "-323": ["Kartvelian tribes", "no name", "nameless"],
-    "-300": ["Iberia", "no name", "nameless"],
-    "-200": ["Iberia", "minor states", "close"],
-    "-100": ["Iberia", "minor states", "close"],
+    "-500": ["Kartvelian tribes", "Proto-Georgian tribes", "right"],
+    "-400": ["Kartvelian tribes", "Proto-Georgian tribes", "right"],
+    "-323": ["Kartvelian tribes", "Proto-Georgian tribes", "right"],
+    "-300": ["Iberia", "Kingdom of Iberia", "right"],
+    "-200": ["Iberia", "Kingdom of Iberia", "right"],
+    "-100": ["Iberia", "Kingdom of Iberia", "right"],
     "-1": ["Iberia", "Armenia", "open"],
     "100": ["Iberia", "Armenia", "open"],
     "200": ["Iberia", "Armenia", "open"],
@@ -1554,6 +1624,12 @@
     "1500": ["Kartli", "Aq Qoyunlu", "open"]
    },
    "first": {
+    "-500": ["no name", "nameless"],
+    "-400": ["no name", "nameless"],
+    "-323": ["no name", "nameless"],
+    "-300": ["no name", "nameless"],
+    "-200": ["minor states", "close"],
+    "-100": ["minor states", "close"],
     "800": ["Khazars", "wrong"],
     "900": ["Khazars", "wrong"]
    }
@@ -1578,12 +1654,12 @@
     "700": ["Aksum", "Axum", "right"],
     "800": ["Aksum", "Axum", "right"],
     "900": ["Aksum", "Axum", "right"],
-    "1000": ["Aksum", "no name", "nameless"],
-    "1100": ["Zagwe", "no name", "nameless"],
+    "1000": ["Aksum", "Christian kingdom of Ethiopia", "close"],
+    "1100": ["Zagwe", "Christian kingdom of Ethiopia", "close"],
     "1200": ["Zagwe", "Zagwe kingdom", "right"],
-    "1279": ["Ethiopian Empire", "no name", "nameless"],
-    "1300": ["Ethiopian Empire", "no name", "nameless"],
-    "1400": ["Ethiopian Empire", "no name", "nameless"],
+    "1279": ["Ethiopian Empire", "Ethiopia", "right"],
+    "1300": ["Ethiopian Empire", "Ethiopia", "right"],
+    "1400": ["Ethiopian Empire", "Ethiopia", "right"],
     "1492": ["Ethiopian Empire", "Ethiopia", "right"],
     "1500": ["Ethiopian Empire", "Ethiopia", "right"]
    },
@@ -1594,7 +1670,12 @@
     "-300": ["Damot", "wrong"],
     "-200": ["West African cereal farmers", "wrong"],
     "-100": ["West African cereal farmers", "wrong"],
-    "1200": ["Ifat", "wrong"]
+    "1000": ["no name", "nameless"],
+    "1100": ["no name", "nameless"],
+    "1200": ["Ifat", "wrong"],
+    "1279": ["no name", "nameless"],
+    "1300": ["no name", "nameless"],
+    "1400": ["no name", "nameless"]
    }
   },
   "Meroe": {
@@ -1645,17 +1726,17 @@
     "-200": ["Songhai people", "Saharan pastoral nomads", "right"],
     "-100": ["Songhai people", "no name", "nameless"],
     "-1": ["Songhai people", "no name", "nameless"],
-    "100": ["Songhai people", "no name", "nameless"],
-    "200": ["Songhai people", "no name", "nameless"],
-    "300": ["Songhai people", "no name", "nameless"],
-    "400": ["Songhai people", "no name", "nameless"],
-    "500": ["Songhai people", "no name", "nameless"],
-    "600": ["Songhai people", "no name", "nameless"],
+    "100": ["Songhai people", "Middle Niger towns", "close"],
+    "200": ["Songhai people", "Middle Niger towns", "close"],
+    "300": ["Songhai people", "Middle Niger towns", "close"],
+    "400": ["Songhai people", "Middle Niger towns", "close"],
+    "500": ["Songhai people", "Middle Niger towns", "close"],
+    "600": ["Songhai people", "Middle Niger towns", "close"],
     "700": ["Gao", "Saharan Nomadic Tribes", "close"],
-    "800": ["Gao", "no name", "nameless"],
+    "800": ["Gao", "Gao", "right"],
     "900": ["Gao", "Gao", "right"],
-    "1000": ["Gao", "no name", "nameless"],
-    "1100": ["Gao", "no name", "nameless"],
+    "1000": ["Gao", "Gao", "right"],
+    "1100": ["Gao", "Gao", "right"],
     "1200": ["Gao", "Gao", "right"],
     "1279": ["Gao", "Mali", "right"],
     "1300": ["Mali", "Mali", "right"],
@@ -1664,7 +1745,16 @@
     "1500": ["Songhai Empire", "Songhai", "right"]
    },
    "first": {
+    "100": ["no name", "nameless"],
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "400": ["no name", "nameless"],
+    "500": ["no name", "nameless"],
+    "600": ["no name", "nameless"],
+    "800": ["no name", "nameless"],
     "900": ["Tuaregs", "wrong"],
+    "1000": ["no name", "nameless"],
+    "1100": ["no name", "nameless"],
     "1200": ["Berber Tribes", "wrong"]
    }
   },
@@ -1677,19 +1767,19 @@
     "-323": ["Middle Niger peoples", "Saharan pastoral nomads", "right"],
     "-300": ["Middle Niger peoples", "Saharan pastoral nomads", "right"],
     "-200": ["Middle Niger peoples", "Saharan pastoral nomads", "right"],
-    "-100": ["Middle Niger peoples", "no name", "nameless"],
-    "-1": ["Middle Niger peoples", "no name", "nameless"],
-    "100": ["Middle Niger peoples", "no name", "nameless"],
-    "200": ["Middle Niger peoples", "no name", "nameless"],
-    "300": ["Middle Niger peoples", "no name", "nameless"],
-    "400": ["Middle Niger peoples", "no name", "nameless"],
-    "500": ["Middle Niger peoples", "no name", "nameless"],
-    "600": ["Middle Niger peoples", "no name", "nameless"],
+    "-100": ["Middle Niger peoples", "Middle Niger towns", "right"],
+    "-1": ["Middle Niger peoples", "Middle Niger towns", "right"],
+    "100": ["Middle Niger peoples", "Middle Niger towns", "right"],
+    "200": ["Middle Niger peoples", "Middle Niger towns", "right"],
+    "300": ["Middle Niger peoples", "Middle Niger towns", "right"],
+    "400": ["Middle Niger peoples", "Middle Niger towns", "right"],
+    "500": ["Middle Niger peoples", "Middle Niger towns", "right"],
+    "600": ["Middle Niger peoples", "Middle Niger towns", "right"],
     "700": ["Middle Niger peoples", "Saharan Nomadic Tribes", "right"],
-    "800": ["Middle Niger peoples", "no name", "nameless"],
+    "800": ["Middle Niger peoples", "Middle Niger towns", "right"],
     "900": ["Middle Niger peoples", "Berbers", "right"],
     "1000": ["Tuareg", "no name", "nameless"],
-    "1100": ["Tuareg", "no name", "nameless"],
+    "1100": ["Tuareg", "Tuaregs", "right"],
     "1200": ["Tuareg", "Berber Tribes", "right"],
     "1279": ["Mali", "Mali", "right"],
     "1300": ["Mali", "Mali", "right"],
@@ -1700,14 +1790,14 @@
     "1600": ["Pashalik of Timbuktu", "Pashalik of Timbuktu", "right"],
     "1650": ["Pashalik of Timbuktu", "Morocco", "close"],
     "1700": ["Pashalik of Timbuktu", "Morocco", "close"],
-    "1715": ["Pashalik of Timbuktu", "no name", "right"],
-    "1740": ["Pashalik of Timbuktu", "no name", "right"],
+    "1715": ["Pashalik of Timbuktu", "no name", "nameless"],
+    "1740": ["Pashalik of Timbuktu", "no name", "nameless"],
     "1765": ["Pashalik of Timbuktu", "Segu", "open"],
     "1783": ["Pashalik of Timbuktu", "Segu", "open"],
     "1800": [null, "Segu", "open"],
     "1815": [null, "no name", "right"],
-    "1840": ["Massina Empire", "no name", "right"],
-    "1857": ["Massina Empire", "no name", "right"],
+    "1840": ["Massina Empire", "Massina Empire", "right"],
+    "1857": ["Massina Empire", "Massina Empire", "right"],
     "1871": [null, "no name", "right"],
     "1880": [null, "no name", "right"],
     "1900": ["French West Africa", "French West Africa", "right"],
@@ -1719,6 +1809,16 @@
     "1960": ["Mali", "Mali", "right"]
    },
    "first": {
+    "-100": ["no name", "nameless"],
+    "-1": ["no name", "nameless"],
+    "100": ["no name", "nameless"],
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "400": ["no name", "nameless"],
+    "500": ["no name", "nameless"],
+    "600": ["no name", "nameless"],
+    "800": ["no name", "nameless"],
+    "1100": ["no name", "nameless"],
     "1600": ["Songhai", "wrong"],
     "1715": ["None", "nameless"],
     "1740": ["None", "nameless"],
@@ -1750,7 +1850,7 @@
     "700": ["Bantu farmers", "Bantu peoples", "right"],
     "800": ["Bantu farmers", "Bantu peoples", "right"],
     "900": ["Bantu farmers", "Bantu peoples", "right"],
-    "1000": ["Bantu farmers", "Great Zimbabwe", "close"],
+    "1000": ["Bantu farmers", "Bantu peoples", "right"],
     "1100": ["Gumanye (early Shona)", "Great Zimbabwe", "close"],
     "1200": ["Zimbabwe", "Great Zimbabwe", "right"],
     "1279": ["Zimbabwe", "Great Zimbabwe", "right"],
@@ -1771,12 +1871,12 @@
     "-300": ["Chanapata culture", "Manioc farmers", "close"],
     "-200": ["Chanapata culture", "Manioc farmers", "close"],
     "-100": ["Chanapata culture", "Manioc farmers", "close"],
-    "-1": ["Chanapata culture", "no name", "nameless"],
-    "100": ["Chanapata culture", "no name", "nameless"],
-    "200": ["Qotakalli", "no name", "nameless"],
-    "300": ["Qotakalli", "no name", "nameless"],
-    "400": ["Qotakalli", "no name", "nameless"],
-    "500": ["Qotakalli", "no name", "nameless"],
+    "-1": ["Chanapata culture", "Chanapata culture", "right"],
+    "100": ["Chanapata culture", "Chanapata culture", "right"],
+    "200": ["Qotakalli", "Qotakalli culture", "right"],
+    "300": ["Qotakalli", "Qotakalli culture", "right"],
+    "400": ["Qotakalli", "Qotakalli culture", "right"],
+    "500": ["Qotakalli", "Qotakalli culture", "right"],
     "600": ["Qotakalli", "Huari Empire", "close"],
     "700": ["Wari", "Huari Empire", "right"],
     "800": ["Wari", "Huari Empire", "right"],
@@ -1812,6 +1912,12 @@
     "1960": ["Peru", "Peru", "right"]
    },
    "first": {
+    "-1": ["no name", "nameless"],
+    "100": ["no name", "nameless"],
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "400": ["no name", "nameless"],
+    "500": ["no name", "nameless"],
     "1200": ["Huari Empire", "wrong"]
    }
   },
@@ -1838,9 +1944,9 @@
     "1000": ["Toltec", "Toltec Empire", "right"],
     "1100": ["Toltec", "Toltec Empire", "right"],
     "1200": ["Culhuacan", "Toltec Empire", "close"],
-    "1279": ["Culhuacan", "no name", "nameless"],
-    "1300": ["Culhuacan", "no name", "nameless"],
-    "1400": ["Tepanec Empire (Azcapotzalco)", "no name", "nameless"],
+    "1279": ["Culhuacan", "Culhuacan and other city-states", "right"],
+    "1300": ["Culhuacan", "Culhuacan and other city-states", "right"],
+    "1400": ["Tepanec Empire (Azcapotzalco)", "Tepanec Empire", "right"],
     "1492": ["Aztec Empire", "Aztec Empire", "right"],
     "1500": ["Aztec Empire", "Aztec Empire", "right"],
     "1530": ["New Spain", "Viceroyalty of New Spain", "right"],
@@ -1869,7 +1975,10 @@
     "-323": ["Teotihuacan", "wrong"],
     "-300": ["Teotihuacan", "wrong"],
     "-200": ["Teotihuacan", "wrong"],
-    "700": ["Teotihuacan", "wrong"]
+    "700": ["Teotihuacan", "wrong"],
+    "1279": ["no name", "nameless"],
+    "1300": ["no name", "nameless"],
+    "1400": ["no name", "nameless"]
    }
   },
   "Tikal": {
@@ -1892,16 +2001,20 @@
     "700": ["Maya", "Maya states", "right"],
     "800": ["Maya", "Maya city-states", "right"],
     "900": ["Maya", "Maya city-states", "right"],
-    "1000": ["Maya", "no name", "nameless"],
-    "1100": ["Maya", "no name", "nameless"],
-    "1200": ["Maya", "no name", "nameless"],
+    "1000": ["Maya", "Maya city-states", "right"],
+    "1100": ["Maya", "Maya city-states", "right"],
+    "1200": ["Maya", "Maya city-states", "right"],
     "1279": ["Maya", "Maya city-states", "right"],
     "1300": ["Maya", "Maya city-states", "right"],
     "1400": ["Maya", "Maya city-states", "right"],
     "1492": ["Maya", "Maya city-states", "right"],
     "1500": ["Maya", "Maya city-states", "right"]
    },
-   "first": {}
+   "first": {
+    "1000": ["no name", "nameless"],
+    "1100": ["no name", "nameless"],
+    "1200": ["no name", "nameless"]
+   }
   },
   "Cahokia": {
    "lat": 38.66,
@@ -1943,7 +2056,7 @@
    "lat": 29.65,
    "lon": 91.13,
    "maps": {
-    "-500": ["Tibetan peoples", "no name", "nameless"],
+    "-500": ["Tibetan peoples", "Proto-Tibetan cultures", "close"],
     "-400": ["Tibetan peoples", "Proto-Tibetan cultures", "right"],
     "-323": ["Tibetan peoples", "Proto-Tibetan cultures", "right"],
     "-300": ["Tibetan peoples", "Proto-Tibetan cultures", "right"],
@@ -1955,7 +2068,7 @@
     "300": ["Tibetan peoples", "no name", "nameless"],
     "400": ["Tibetan peoples", "no name", "nameless"],
     "500": ["Yarlung Tibetans", "no name", "nameless"],
-    "600": ["Yarlung Tibetans", "no name", "nameless"],
+    "600": ["Yarlung Tibetans", "Yarlung Kingdom", "right"],
     "700": ["Tibetan Empire", "Tibetan Empire", "right"],
     "800": ["Tibetan Empire", "Tibetan Empire", "right"],
     "900": ["Tibetan states", "Tibet", "right"],
@@ -1990,7 +2103,9 @@
     "1960": ["People's Republic of China", "China", "right"]
    },
    "first": {
+    "-500": ["no name", "nameless"],
     "-200": ["Thai", "wrong"],
+    "600": ["no name", "nameless"],
     "900": ["Tibetan Empire", "wrong"],
     "1960": ["Tibet", "wrong"]
    }
@@ -2004,18 +2119,18 @@
     "-323": ["Saka", "Proto-Tibetan cultures", "open"],
     "-300": ["Saka", "Proto-Tibetan cultures", "open"],
     "-200": ["Shule", "Bactria", "open"],
-    "-100": ["Shule", "no name", "nameless"],
-    "-1": ["Han Empire", "no name", "nameless"],
-    "100": ["Han Empire", "no name", "nameless"],
-    "200": ["Shule", "no name", "nameless"],
-    "300": ["Shule (Kashgar)", "no name", "nameless"],
-    "400": ["Shule (Kashgar)", "no name", "nameless"],
-    "500": ["Shule", "no name", "nameless"],
-    "600": ["Western Turkic Khaganate", "no name", "nameless"],
+    "-100": ["Shule", "Shule (Kashgar)", "right"],
+    "-1": ["Han Empire", "Han", "right"],
+    "100": ["Han Empire", "Han", "right"],
+    "200": ["Shule", "Shule (Kashgar)", "right"],
+    "300": ["Shule (Kashgar)", "Shule (Kashgar)", "right"],
+    "400": ["Shule (Kashgar)", "Shule (Kashgar)", "right"],
+    "500": ["Shule", "Shule (Kashgar)", "right"],
+    "600": ["Western Turkic Khaganate", "Western Gokturk Khaganate", "right"],
     "700": ["Tang Empire", "Tang Empire", "right"],
     "800": ["Tibetan Empire", "Tibetan Empire", "open"],
     "900": ["Karakhanid", "no name", "nameless"],
-    "1000": ["Karakhanid", "no name", "nameless"],
+    "1000": ["Karakhanid", "Karkhanids", "right"],
     "1100": ["Karakhanid", "Karkhanids", "right"],
     "1200": ["Qara Khitai", "Kara Khitai Khaganate", "right"],
     "1279": ["Chagatai Khanate", "Chagatai Khanate", "right"],
@@ -2025,28 +2140,37 @@
     "1500": ["Moghulistan", "Chagatai Khanate", "right"]
    },
    "first": {
+    "-100": ["no name", "nameless"],
+    "-1": ["no name", "nameless"],
+    "100": ["no name", "nameless"],
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "400": ["no name", "nameless"],
+    "500": ["no name", "nameless"],
+    "600": ["no name", "nameless"],
     "700": ["Tufan Empire", "wrong"],
-    "900": ["Tibetan Empire", "wrong"]
+    "900": ["Tibetan Empire", "wrong"],
+    "1000": ["no name", "nameless"]
    }
   },
   "Bagan": {
    "lat": 21.17,
    "lon": 94.86,
    "maps": {
-    "-500": ["Iron Age peoples of Burma", "no name", "nameless"],
+    "-500": ["Iron Age peoples of Burma", "Austro-Asiatic rice cultures", "close"],
     "-400": ["Iron Age peoples of Burma", "Austro-Asiatic rice cultures", "close"],
     "-323": ["Iron Age peoples of Burma", "Austro-Asiatic rice cultures", "close"],
     "-300": ["Iron Age peoples of Burma", "Austro-Asiatic rice cultures", "close"],
     "-200": ["Pyu city-states", "Pyu city-states", "right"],
-    "-100": ["Pyu city-states", "no name", "nameless"],
-    "-1": ["Pyu city-states", "no name", "nameless"],
-    "100": ["Pyu city-states", "no name", "nameless"],
-    "200": ["Pyu city-states", "no name", "nameless"],
-    "300": ["Pyu city-states", "no name", "nameless"],
-    "400": ["Pyu city-states", "no name", "nameless"],
-    "500": ["Pyu city-states", "no name", "nameless"],
-    "600": ["Pyu city-states", "no name", "nameless"],
-    "700": ["Pyu city-states", "no name", "nameless"],
+    "-100": ["Pyu city-states", "Pyu city-states", "right"],
+    "-1": ["Pyu city-states", "Pyu city-states", "right"],
+    "100": ["Pyu city-states", "Pyu city-states", "right"],
+    "200": ["Pyu city-states", "Pyu city-states", "right"],
+    "300": ["Pyu city-states", "Pyu city-states", "right"],
+    "400": ["Pyu city-states", "Pyu city-states", "right"],
+    "500": ["Pyu city-states", "Pyu city-states", "right"],
+    "600": ["Pyu city-states", "Pyu city-states", "right"],
+    "700": ["Pyu city-states", "Pyu city-states", "right"],
     "800": ["Pyu city-states", "Pyu state", "right"],
     "900": ["Pyu", "Pagan Kingdom", "right"],
     "1000": ["Pagan", "Pagan Kingdom", "right"],
@@ -2059,7 +2183,17 @@
     "1500": ["Ava", "Burmese kingdoms", "close"]
    },
    "first": {
+    "-500": ["no name", "nameless"],
     "-200": ["Thai", "wrong"],
+    "-100": ["no name", "nameless"],
+    "-1": ["no name", "nameless"],
+    "100": ["no name", "nameless"],
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "400": ["no name", "nameless"],
+    "500": ["no name", "nameless"],
+    "600": ["no name", "nameless"],
+    "700": ["no name", "nameless"],
     "1100": ["Pyu state", "wrong"],
     "1200": ["Pyu state", "wrong"],
     "1400": ["Pagan", "wrong"]
@@ -2074,13 +2208,13 @@
     "-323": ["Malay peoples", "Austronesians", "right"],
     "-300": ["Malay peoples", "Austronesians", "right"],
     "-200": ["Malay peoples", "Malays", "right"],
-    "-100": ["Malay peoples", "no name", "nameless"],
-    "-1": ["Malay peoples", "no name", "nameless"],
-    "100": ["Malay peoples", "no name", "nameless"],
-    "200": ["Malay peoples", "no name", "nameless"],
-    "300": ["Malay peoples", "no name", "nameless"],
-    "400": ["Malay peoples", "no name", "nameless"],
-    "500": ["Malay peoples", "no name", "nameless"],
+    "-100": ["Malay peoples", "Austronesians", "close"],
+    "-1": ["Malay peoples", "Austronesians", "close"],
+    "100": ["Malay peoples", "Austronesians", "close"],
+    "200": ["Malay peoples", "Austronesians", "close"],
+    "300": ["Malay peoples", "Austronesians", "close"],
+    "400": ["Malay peoples", "Austronesians", "close"],
+    "500": ["Malay peoples", "Austronesians", "close"],
     "600": ["Malay peoples", "minor states under Indian influence", "close"],
     "700": ["Srivijaya", "minor states under Indian influence", "close"],
     "800": ["Srivijaya", "Srivijaya Empire", "right"],
@@ -2095,6 +2229,13 @@
     "1500": ["Palembang", "Malaysian Islamic states", "close"]
    },
    "first": {
+    "-100": ["no name", "nameless"],
+    "-1": ["no name", "nameless"],
+    "100": ["no name", "nameless"],
+    "200": ["no name", "nameless"],
+    "300": ["no name", "nameless"],
+    "400": ["no name", "nameless"],
+    "500": ["no name", "nameless"],
     "1400": ["Srivijaya Empire", "wrong"]
    }
   },
@@ -2150,7 +2291,7 @@
     "1880": ["Ottoman Empire", "Ottoman Empire", "right"],
     "1900": ["Ottoman Empire", "Ottoman Empire", "right"],
     "1914": ["Ottoman Empire", "Ottoman Empire", "right"],
-    "1920": ["Ottoman Empire", "no name", "right"],
+    "1920": ["Ottoman Empire", "Zone of the Straits (Allied)", "close"],
     "1930": ["Turkey", "Turkey", "right"],
     "1938": ["Turkey", "Turkey", "right"],
     "1945": ["Turkey", "Turkey", "right"],
@@ -2307,15 +2448,15 @@
    "lat": 0.32,
    "lon": 32.58,
    "maps": {
-    "1530": ["Buganda", "no name", "right"],
-    "1600": ["Buganda", "no name", "right"],
-    "1650": ["Buganda", "no name", "right"],
-    "1700": ["Buganda", "no name", "right"],
-    "1715": ["Buganda", "no name", "right"],
-    "1740": ["Buganda", "no name", "right"],
-    "1765": ["Buganda", "no name", "right"],
-    "1783": ["Buganda", "no name", "right"],
-    "1800": ["Buganda", "no name", "right"],
+    "1530": ["Buganda", "no name", "nameless"],
+    "1600": ["Buganda", "no name", "nameless"],
+    "1650": ["Buganda", "Buganda", "right"],
+    "1700": ["Buganda", "Buganda", "right"],
+    "1715": ["Buganda", "Buganda", "right"],
+    "1740": ["Buganda", "Buganda", "right"],
+    "1765": ["Buganda", "Buganda", "right"],
+    "1783": ["Buganda", "Buganda", "right"],
+    "1800": ["Buganda", "Buganda", "right"],
     "1815": ["Buganda", "Buganda", "right"],
     "1840": ["Buganda", "Buganda", "right"],
     "1857": ["Buganda", "Buganda", "right"],
@@ -2347,8 +2488,8 @@
    "maps": {
     "1530": ["Portuguese Empire", "Islamic city-states", "close"],
     "1600": ["Portuguese Empire", "Islamic city-states", "close"],
-    "1650": ["Portuguese Empire", "no name", "right"],
-    "1700": ["Oman", "no name", "right"],
+    "1650": ["Portuguese Empire", "no name", "nameless"],
+    "1700": ["Oman", "no name", "nameless"],
     "1715": ["Oman", "Zanzibar", "close"],
     "1740": ["Oman", "Zanzibar", "close"],
     "1765": ["Oman", "Zanzibar", "close"],
@@ -2387,7 +2528,7 @@
     "1800": [null, "no name", "right"],
     "1815": [null, "no name", "right"],
     "1840": [null, "no name", "right"],
-    "1857": ["South African Republic", "no name", "right"],
+    "1857": ["South African Republic", "Transvaal", "right"],
     "1871": ["South African Republic", "Transvaal", "right"],
     "1880": ["Transvaal Colony", "Transvaal", "right"],
     "1900": ["South African Republic", "Transvaal", "right"],
@@ -2589,7 +2730,7 @@
    "lat": 14.6,
    "lon": 120.98,
    "maps": {
-    "1530": ["Maynila", "no name", "right"],
+    "1530": ["Maynila", "no name", "nameless"],
     "1600": ["Spanish East Indies", "Philippines", "right"],
     "1650": ["Spanish East Indies", "Philippines", "right"],
     "1700": ["Spanish East Indies", "Philippines", "right"],
@@ -2677,7 +2818,7 @@
    "lat": 43.82,
    "lon": 87.62,
    "maps": {
-    "1530": ["Moghulistan", "no name", "right"],
+    "1530": ["Moghulistan", "no name", "nameless"],
     "1600": [null, "central Asian khanates", "open"],
     "1650": ["Dzungar Khanate", "Dzungar Khanate", "right"],
     "1700": ["Dzungar Khanate", "Dzungar Khanate", "right"],
@@ -2976,8 +3117,8 @@
    "lat": 35.69,
    "lon": -105.94,
    "maps": {
-    "1530": ["Pueblo peoples", "Pewa", "close"],
-    "1600": ["New Spain (New Mexico)", "Pewa", "close"],
+    "1530": ["Pueblo peoples", "Tewa", "close"],
+    "1600": ["New Spain (New Mexico)", "Tewa", "close"],
     "1650": ["New Spain (New Mexico)", "Viceroyalty of New Spain", "right"],
     "1700": ["New Spain (New Mexico)", "Viceroyalty of New Spain", "right"],
     "1715": ["New Spain (New Mexico)", "Viceroyalty of New Spain", "right"],
@@ -2999,6 +3140,8 @@
     "1960": ["United States", "United States", "right"]
    },
    "first": {
+    "1530": ["Pewa", "close"],
+    "1600": ["Pewa", "close"],
     "1840": ["Republic of Texas", "wrong"]
    }
   },
@@ -3009,9 +3152,9 @@
     "1530": [null, "Choctaw", "close"],
     "1600": [null, "Choctaw", "close"],
     "1650": [null, "no name", "right"],
-    "1700": ["French Louisiana", "no name", "right"],
-    "1715": ["French Louisiana", "no name", "right"],
-    "1740": ["French Louisiana", "no name", "right"],
+    "1700": ["French Louisiana", "no name", "nameless"],
+    "1715": ["French Louisiana", "no name", "nameless"],
+    "1740": ["French Louisiana", "Louisiana", "right"],
     "1765": ["Spanish Louisiana", "Luisiana", "right"],
     "1783": ["Spanish Louisiana", "Luisiana", "right"],
     "1800": ["Spanish Louisiana", "Luisiana", "right"],
@@ -3071,12 +3214,12 @@
    "lat": 45.5,
    "lon": -73.57,
    "maps": {
-    "1530": ["St Lawrence Iroquoians", "no name", "right"],
+    "1530": ["St Lawrence Iroquoians", "no name", "nameless"],
     "1600": [null, "Subarctic forest hunter-gatherers", "open"],
-    "1650": ["New France", "no name", "right"],
-    "1700": ["New France", "no name", "right"],
-    "1715": ["New France", "no name", "right"],
-    "1740": ["New France", "no name", "right"],
+    "1650": ["New France", "New France", "right"],
+    "1700": ["New France", "New France", "right"],
+    "1715": ["New France", "New France", "right"],
+    "1740": ["New France", "New France", "right"],
     "1765": ["British Quebec", "Quebec", "right"],
     "1783": ["British Quebec", "Quebec", "right"],
     "1800": ["British Quebec", "Quebec", "right"],
@@ -3133,7 +3276,7 @@
    "lat": 10.4,
    "lon": -75.55,
    "maps": {
-    "1530": ["Native peoples", "no name", "nameless"],
+    "1530": ["Native peoples", "Calamarí", "right"],
     "1600": ["New Kingdom of Granada (Spain)", "Viceroyalty of Peru", "right"],
     "1650": ["New Kingdom of Granada (Spain)", "Viceroyalty of Peru", "right"],
     "1700": ["New Kingdom of Granada (Spain)", "Viceroyalty of Peru", "right"],
@@ -3192,7 +3335,7 @@
    "lat": -19.58,
    "lon": -65.75,
    "maps": {
-    "1530": ["Inca Empire", "no name", "right"],
+    "1530": ["Inca Empire", "no name", "nameless"],
     "1600": ["Peru (Spain)", "Viceroyalty of Peru", "right"],
     "1650": ["Peru (Spain)", "Viceroyalty of Peru", "right"],
     "1700": ["Peru (Spain)", "Viceroyalty of Peru", "right"],
@@ -3227,7 +3370,7 @@
    "lat": -12.97,
    "lon": -38.5,
    "maps": {
-    "1530": ["Tupinamba", "no name", "right"],
+    "1530": ["Tupinamba", "no name", "nameless"],
     "1600": ["Brazil (Portugal)", "Portuguese Brazil", "right"],
     "1650": ["Brazil (Portugal)", "Portuguese Brazil", "right"],
     "1700": ["Brazil (Portugal)", "Portuguese Brazil", "right"],
@@ -3258,7 +3401,7 @@
    "lat": -23.55,
    "lon": -46.63,
    "maps": {
-    "1530": ["Tupi peoples", "no name", "right"],
+    "1530": ["Tupi peoples", "no name", "nameless"],
     "1600": ["Brazil (Portugal)", "Portuguese Brazil", "right"],
     "1650": ["Brazil (Portugal)", "Portuguese Brazil", "right"],
     "1700": ["Brazil (Portugal)", "Portuguese Brazil", "right"],
@@ -3319,7 +3462,7 @@
    "lat": -33.45,
    "lon": -70.65,
    "maps": {
-    "1530": ["Inca Empire", "no name", "right"],
+    "1530": ["Inca Empire", "no name", "nameless"],
     "1600": ["Chile (Spain)", "Viceroyalty of Peru", "right"],
     "1650": ["Chile (Spain)", "Viceroyalty of Peru", "close"],
     "1700": ["Chile (Spain)", "Viceroyalty of Peru", "close"],
@@ -3673,7 +3816,7 @@
    "lon": 28.04,
    "maps": {
     "-1500": ["Assuwa/ Arzawa lands", "Arzawa", "right"],
-    "-1000": ["Local Lydians (Maeonia)", "no name", "nameless"],
+    "-1000": ["Local Lydians (Maeonia)", "Lydia", "right"],
     "-700": ["Lydia (Gyges begins c.680)", "Lydia", "right"]
    },
    "first": {
