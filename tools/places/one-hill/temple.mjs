@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { Geo, random } from '../lib.mjs';
 import { clamp, ease, ground, mix, noise } from './land.mjs';
 import { bar, block, pole } from './town.mjs';
+import { inCity } from './townplan.mjs';
 import { oven, pot, quern } from './household.mjs';
 import { beast, who } from './life.mjs';
 
@@ -41,8 +42,8 @@ const FLOWER = (x, z) => { const r = Math.hypot(x, z), a = Math.atan2(z, x); ret
 const split = (w, h, fn, nu, nv, gold, frame = .055) => () => { const H = (x, z) => { const e = Math.min(x + w / 2, w / 2 - x, z, h - z); return e < .004 ? 0 : e < frame ? .022 : fn(x, z); }, all = new Geo().sheet(nu, nv, (u, v) => { const x = (u - .5) * w, z = v * h; return [x, -H(x, z), z]; }), g = new Geo(), map = new Map(), id = i => { if (!map.has(i)) { map.set(i, g.p.length / 3); g.p.push(all.p[3 * i], all.p[3 * i + 1], all.p[3 * i + 2]); g.n.push(all.n[3 * i], all.n[3 * i + 1], all.n[3 * i + 2]); } return map.get(i); };
   for (let k = 0; k < all.i.length; k += 3) { const t = [all.i[k], all.i[k + 1], all.i[k + 2]], up = Math.max(...t.map(i => all.p[3 * i + 2])) > .006; if (up === gold) g.i.push(...t.map(id)); } return g; };
 const PANELS = { palm: [1.42, 3.05, PALM, 64, 132, 22, 44], cherub: [1.42, 3.05, CHERUB, 72, 146, 24, 48], flower: [.525, .525, FLOWER, 26, 26, 8, 8] };
-const panel = (S, el, kind, x, y, z, rot, s = 1) => { const [w, h, fn, a, b, d, e] = PANELS[kind], f = kind === 'flower' ? (x, z) => fn(x, z - .2625) : fn, r = kind === 'flower' ? .008 : .055; S.put(el, 'cedar', kind + 'wood', split(w, h, f, a, b, false, r), { x, y, z, rot, s }, split(w, h, f, d, e, false, r), 13); S.put(el, 'gild', kind + 'gold', split(w, h, f, a, b, true, r), { x, y, z, rot, s }, split(w, h, f, d, e, true, r), 13); };
-const board = (S, el, mat, x, y, z, size, rot = 0) => S.put(el, mat, 'board', HEW, { x, y, z, rot, s: size }, box, 14);
+export const panel = (S, el, kind, x, y, z, rot, s = 1) => { const [w, h, fn, a, b, d, e] = PANELS[kind], f = kind === 'flower' ? (x, z) => fn(x, z - .2625) : fn, r = kind === 'flower' ? .008 : .055; S.put(el, 'cedar', kind + 'wood', split(w, h, f, a, b, false, r), { x, y, z, rot, s }, split(w, h, f, d, e, false, r), 13); S.put(el, 'gild', kind + 'gold', split(w, h, f, a, b, true, r), { x, y, z, rot, s }, split(w, h, f, d, e, true, r), 13); };
+export const board = (S, el, mat, x, y, z, size, rot = 0) => S.put(el, mat, 'board', HEW, { x, y, z, rot, s: size }, box, 14);
 
 // ---------- the house ----------
 const WINDOWS = [9.4, 13.1, 16.8, 20.5, 24.2];
@@ -80,7 +81,7 @@ export function house(S) {
   for (const s of [-1, 1]) pillar(S, X.front - 1.18, s * 2.75, F); inside(S); mark(S, from); S.reading = null;
 }
 const mark = (S, from) => S.nav.bars.slice(from).forEach(b => { b.r = S.reading; });
-function rim(S, el, [A, B], z, seed) { ashlar(S, el, A, B, z, z + .95, { tall: .48, seed, deep: .5 }); const L = Math.hypot(B[0] - A[0], B[1] - A[1]), U = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], N = [U[1], -U[0]], rot = Math.atan2(U[1], U[0]), n = Math.round(L / 1.5); for (let i = 0; i < n; i++) { const t = (i + .5) * L / n, x = A[0] + U[0] * t - N[0] * .25, y = A[1] + U[1] * t - N[1] * .25; hewn(S, el, 'ashlarpale', x, y, z + 1.14, [.86, .5, .38], rot); hewn(S, el, 'ashlarpale', x, y, z + 1.47, [.42, .5, .30], rot); } }
+export function rim(S, el, [A, B], z, seed) { ashlar(S, el, A, B, z, z + .95, { tall: .48, seed, deep: .5 }); const L = Math.hypot(B[0] - A[0], B[1] - A[1]), U = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], N = [U[1], -U[0]], rot = Math.atan2(U[1], U[0]), n = Math.round(L / 1.5); for (let i = 0; i < n; i++) { const t = (i + .5) * L / n, x = A[0] + U[0] * t - N[0] * .25, y = A[1] + U[1] * t - N[1] * .25; hewn(S, el, 'ashlarpale', x, y, z + 1.14, [.86, .5, .38], rot); hewn(S, el, 'ashlarpale', x, y, z + 1.47, [.42, .5, .30], rot); } }
 
 // ---------- Jachin and Boaz ----------
 const fair = (P, n = 5) => P.flatMap((p, i) => i === P.length - 1 ? [p] : Array.from({ length: n }, (_, k) => { const t = k / n, a = P[Math.max(0, i - 1)], b = P[i + 1], d = P[Math.min(P.length - 1, i + 2)]; return p.map((v, c) => .5 * (2 * v + (b[c] - a[c]) * t + (2 * a[c] - 5 * v + 4 * b[c] - d[c]) * t * t + (3 * v - a[c] - 3 * b[c] + d[c]) * t ** 3)); })); // a round line through these points
@@ -134,7 +135,8 @@ export function court(S) {
   { const { x, y } = SEA, z = ground(x, y) + .20, R = c(5), H = c(5), b = 1.24, P = [[.001, 0], [R * .42, .02], [R * .72, .16], [R * .90, .48], [R * .955, 1.0], [R * .95, 1.7], [R * .94, 2.1], [R * .97, 2.36], [R, H], [R - .03, H + .03], [R - .10, H - .02], [R * .90, 2.2], [R * .87, 1.9]]; S.put(el, 'brass', 'sea', () => new Geo().lathe([...fair(P.slice(0, 8)), ...P.slice(8)], 96), { x, y, z: z + b }, () => new Geo().lathe(P.filter((_, i) => i % 2 === 0), 28), 60); S.mesh(el, 'stillwater').add(new Geo().sheet(48, 2, (u, v) => { const a = u * 6.2832, r = v * R * .895; return [x + Math.cos(a) * r, y + Math.sin(a) * r, z + b + 2.12]; }, true));
     for (const h of [2.02, 1.88]) for (let i = 0; i < 100; i++) { const a = (i + (h < 2 ? .5 : 0)) / 100 * 6.2832; S.put(el, 'brass', 'knop', () => new Geo().ball(0, 0, 0, .055, .055, .060, 8, 5), { x: x + Math.cos(a) * R * .95, y: y + Math.sin(a) * R * .95, z: z + b + h }, null, 16); }
     for (let i = 0; i < 24; i++) { const a = i / 24 * 6.2832; S.put(el, 'brass', 'petal', () => new Geo().sheet(8, 8, (u, v) => { const w = .30 * Math.sin(v * 2.7 + .35), t = (u - .5) * 2; return [R * (.945 + .075 * v ** 2) + .012 + .02 * (1 - t * t), t * w, 2.20 + .46 * v]; }), { x, y, z: z + b, rot: a }, null, 30); }
-    for (let k = 0; k < 4; k++) for (let i = -1; i <= 1; i++) { const a = k * Math.PI / 2, u = 1.45 - .12 * Math.abs(i), v = i * .80; S.put(el, 'brass', 'brassox', oxen('near'), { x: x + Math.cos(a) * u - Math.sin(a) * v, y: y + Math.sin(a) * u + Math.cos(a) * v, z, rot: a, s: [1, 1, 1] }, oxen('far'), 26); } for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832; hewn(S, el, STONE[i % 4], x + Math.cos(a) * 2.6, y + Math.sin(a) * 2.6, z - .22, [2.6, 1.12, .46], a, 40); } S.mesh(el, 'mortar').add(new Geo().lathe([[2.4, z - .6], [2.4, z - .01], [.001, z - .01]], 24), { x, y }); S.post(x, y, 3.9, z - 2, z + 4); }
+    if (inCity(S.phase)) for (let i = 0; i < 20; i++) { const a = i / 20 * 6.2832; for (const [r, h] of [[1.95, .22], [1.72, .74]]) hewn(S, el, STONE[i % 4], x + Math.cos(a + r) * r, y + Math.sin(a + r) * r, z + h, [.9, .66, .5], a + r, 40); } // King Ahaz took the oxen away and 'put it upon a pavement of stones'
+    else for (let k = 0; k < 4; k++) for (let i = -1; i <= 1; i++) { const a = k * Math.PI / 2, u = 1.45 - .12 * Math.abs(i), v = i * .80; S.put(el, 'brass', 'brassox', oxen('near'), { x: x + Math.cos(a) * u - Math.sin(a) * v, y: y + Math.sin(a) * u + Math.cos(a) * v, z, rot: a, s: [1, 1, 1] }, oxen('far'), 26); } for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832; hewn(S, el, STONE[i % 4], x + Math.cos(a) * 2.6, y + Math.sin(a) * 2.6, z - .22, [2.6, 1.12, .46], a, 40); } S.mesh(el, 'mortar').add(new Geo().lathe([[2.4, z - .6], [2.4, z - .01], [.001, z - .01]], 24), { x, y }); S.post(x, y, 3.9, z - 2, z + 4); }
   // ten bases on wheels, each with its basin
   for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const x = 1.5 + 6.2 * i, y = s * 15.4, z = ground(x, y) + .02; S.put(el, 'brass', 'base', BASE, { x, y, z, rot: 0 }, BASEFAR, 26); S.post(x, y, 1.35, z - 1, z + 2.6); }
   // the altar, after the measure in Chronicles: 20 cubits square and 10 high, steps on the east

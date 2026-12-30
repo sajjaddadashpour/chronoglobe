@@ -563,3 +563,15 @@ shell of rock, such as the cave, is hidden under single beds.
 - Paving follows the ground as one mesh for each kind of stone: separate level slabs stood up like steps on a slope.
 - The twelve oxen under the Sea use the threshing ox as a plain mesh (`ox.json`).
 - The first stop must show the famous thing large: from the Mount of Olives this house was a few dots wide on a phone.
+
+## One Hill, the sixth age: the end of the first Temple, about 600 and 586 BCE
+
+- One age in two scenes, `city` and `fallen`: the same streets on a morning in April about 600 BCE, and in the autumn after the fire. The year is 587 or 586; the guide says that both are argued.
+- `city.mjs` holds both. `veil(S, broken)` hands the first Temple's own builders a stage that renames their parts and, in the ruin, leaves out what burns and everything above a broken line, `left(x, y)`.
+- Found in the ground: Ahiel's house and the room of 53 seals (excavations of Yigal Shiloh), the great house by the ditch with its ivory and wine jars, arrowheads, the wide wall. Ours: every floor above the ground, furniture, rugs, faces, the
+  houses of the western hill one by one, how the Temple and the palace looked, and how much of them stood after the fire.
+- How big the city was and how many died is argued or not known; the guide says so. The siege and the dead are told and never shown. Jeremiah is honoured by three faiths and is not shown.
+- After the fire a house has no tall openings in its low walls: `house()` leaves a real gap for the door. Holes higher than a broken wall leave thin posts in the air.
+- `bar()` in lib.mjs draws its faces to the inside. Nobody sees it on thin ropes; a thick beam looks like a gutter. Use the instanced `BEAM` shapes of `city.mjs`.
+- Far houses are five shapes drawn many times; only those within 18 m of the guided way are built one by one. This place is close to the phone limit, so its small surface pictures are saved at a lower quality (`phones.py`).
+- Pictures of a stop need time for the figures: they come only once `fine-<phase>.webp` matches the model.

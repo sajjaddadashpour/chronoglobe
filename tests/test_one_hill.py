@@ -57,6 +57,20 @@ class OneHill(unittest.TestCase):
         for i in ('temple-inside', 'temple-court', 'kings-yard', 'temple-keepers'):
             self.assertEqual(e[i].get('follows'), 'first-temple', i)
 
+    def test_the_end_of_the_first_temple_shows_no_dead_and_no_prophet(self):
+        """The same streets before and after the fire. The dead are spoken of, never drawn, and so is Jeremiah."""
+        p = rules.load(SLUG)
+        names = ' '.join(n['name'] + ' ' + n.get('text', n.get('why', '')) for n in p['not_shown']).lower()
+        self.assertIn('jeremiah', names)
+        self.assertIn('dead', names)
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'babylon' for w in c['who']}, {'writer', 'lady', 'steward', 'watchman', 'kushite', 'vinedresser', 'boy', 'widow'})
+
+    def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
+        p = rules.load(SLUG)
+        for i in ('temple', 'city', 'fallen'):
+            self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
+        self.assertEqual(p['phases'][-2]['to'] + 1, p['phases'][-1]['from'])
+
 
 if __name__ == '__main__':
     unittest.main()

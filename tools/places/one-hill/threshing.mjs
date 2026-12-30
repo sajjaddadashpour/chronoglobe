@@ -11,14 +11,14 @@ const at = (u, d) => [M.x + M.u[0] * u + M.n[0] * d, M.y + M.u[1] * u + M.n[1] *
 // The stepped stones: a coat of boulders over the slope, course behind course. Its top follows the foot of the wall.
 const crown = u => Math.min(-51.7, smooth(...at(u, 1)) + 5.2), coat = (u, d) => Math.max(crown(u) - .80 * (d - 1.8), ground(...at(u, d)) + .55);
 const mark = (S, from) => S.nav.bars.slice(from).forEach(b => { b.r = S.reading; }); // walls that stand only in one reading
-export function stepped(S) {
+export function stepped(S, lo = M.from) { // lo: where they begin; later houses stand on their upper part
   const from = S.nav.bars.length;
-  S.reading = 'early'; const q = random(1961), nu = 40, nd = 44, g = new Geo(), el = 'stepped-stones';
-  g.sheet(nu, nd, (a, b) => { const u = mix(-M.half + .25, M.half - .25, a), d = mix(M.from - .6, M.to + 1.2, b), [x, y] = at(u, d); return [x, y, b > .93 ? ground(x, y) - 1.2 : coat(u, d) - .46]; }); S.mesh(el, 'fieldstone').add(g);
-  for (let d = M.from, r = 0; d < M.to; r++) { const deep = .74 + .22 * q(); for (let u = -M.half - .1 + .4 * q(); u < M.half - .3;) { const l = .52 + .62 * q() * q() + (q() < .1 ? .35 : 0), m = u + l / 2, dd = d + deep / 2 + .16 * noise(m * .3, d * .3, 4), z = coat(m, dd), [x, y] = at(m, dd); u += l * .97; const h = .46 + .16 * q(); if (q() < .012) continue;
+  S.reading = lo > M.from ? null : 'early'; const q = random(1961), nu = 40, nd = 44, g = new Geo(), el = 'stepped-stones';
+  g.sheet(nu, nd, (a, b) => { const u = mix(-M.half + .25, M.half - .25, a), d = mix(lo - .6, M.to + 1.2, b), [x, y] = at(u, d); return [x, y, b > .93 ? ground(x, y) - 1.2 : coat(u, d) - .46]; }); S.mesh(el, 'fieldstone').add(g);
+  for (let d = lo, r = 0; d < M.to; r++) { const deep = .74 + .22 * q(); for (let u = -M.half - .1 + .4 * q(); u < M.half - .3;) { const l = .52 + .62 * q() * q() + (q() < .1 ? .35 : 0), m = u + l / 2, dd = d + deep / 2 + .16 * noise(m * .3, d * .3, 4), z = coat(m, dd), [x, y] = at(m, dd); u += l * .97; const h = .46 + .16 * q(); if (q() < .012) continue;
     block(S, el, q() < .55 ? 'karst' : q() < .6 ? 'karstrock' : 'wallstone', x, y, z - h / 2 + .10 * q(), [l * 1.04, deep * 1.18, h], ROT + (q() - .5) * .16, Math.floor(q() * 7), 30); } d += deep * .92; }
-  for (const s of [-1, 1]) { const u = s * M.half, A = at(u, M.from), B = at(u, M.to), P = s > 0 ? [A, B] : [B, A], D = t => s > 0 ? mix(M.from, M.to, t) : mix(M.to, M.from, t); face(S, el, ...(s > 0 ? [B, A] : [A, B]), t => ground(...at(u, D(1 - t))) - .2, t => coat(u * .99, D(1 - t)) + .05, { size: [.6, 1.1], tall: .55, deep: .7, seed: 60 + s, lean: 0 }); }
-  const C = [[-M.half, M.from + .4], [M.half, M.from + .4], [M.half, M.to], [-M.half, M.to]].map(p => at(...p)); for (const [a, b] of [[1, 2], [2, 3], [3, 0]]) bar(S, C[a], C[b], .5, -90, -48); mark(S, from); S.reading = null;
+  for (const s of [-1, 1]) { const u = s * M.half, A = at(u, lo), B = at(u, M.to), P = s > 0 ? [A, B] : [B, A], D = t => s > 0 ? mix(lo, M.to, t) : mix(M.to, lo, t); face(S, el, ...(s > 0 ? [B, A] : [A, B]), t => ground(...at(u, D(1 - t))) - .2, t => coat(u * .99, D(1 - t)) + .05, { size: [.6, 1.1], tall: .55, deep: .7, seed: 60 + s, lean: 0 }); }
+  const C = [[-M.half, lo + .4], [M.half, lo + .4], [M.half, M.to], [-M.half, M.to]].map(p => at(...p)); for (const [a, b] of [[1, 2], [2, 3], [3, 0]]) bar(S, C[a], C[b], .5, -90, -48); mark(S, from); S.reading = null;
 }
 // The great house. The digger found only large walls and a few corners; here they carry one house of two floors. A visitor can choose the other reading, in
 // which no such house stood here: then the place lies empty.

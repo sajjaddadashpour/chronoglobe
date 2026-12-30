@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -184,7 +184,7 @@
    "id": "temple",
    "name": "The first Temple",
    "from": -960,
-   "to": null,
+   "to": -701,
    "year": -950,
    "date": "told as about 950 BCE, a morning at the autumn feast",
    "text": "The hill as the book of Kings tells it, about 950 BCE: a great house of stone and cedar, the men who had to build it, and a feast. Nothing of the house has been found, and its date is argued.",
@@ -218,6 +218,86 @@
     "garfinkel",
     "first-temple-dates",
     "rodwell"
+   ]
+  },
+  {
+   "id": "city",
+   "name": "The last city",
+   "from": -700,
+   "to": -588,
+   "year": -600,
+   "date": "about 600 BCE, a morning in April",
+   "text": "Jerusalem at its largest before Babylon, about 600 BCE: the Temple, a house with four pillars, a room full of letters, a great house with wine and ivory.",
+   "start": {
+    "at": [
+     100,
+     -61
+    ],
+    "look": [
+     28,
+     -14,
+     2
+    ],
+    "above": {
+     "from": [
+      262,
+      -420,
+      70
+     ],
+     "look": [
+      0,
+      -240,
+      -30
+     ],
+     "r": 520,
+     "secs": 16
+    }
+   },
+   "sources": [
+    "kjv",
+    "city-size",
+    "ahiel-house",
+    "vanilla"
+   ]
+  },
+  {
+   "id": "fallen",
+   "name": "After the fire",
+   "from": -587,
+   "to": null,
+   "year": -586,
+   "date": "586 BCE, or 587, a morning in the autumn after",
+   "text": "The same streets a few months after the army of Babylon took the city: burnt houses, a broken Temple, and the people who were left.",
+   "start": {
+    "at": [
+     84,
+     -440
+    ],
+    "look": [
+     20,
+     -446,
+     -57
+    ],
+    "above": {
+     "from": [
+      262,
+      -420,
+      70
+     ],
+     "look": [
+      0,
+      -240,
+      -30
+     ],
+     "r": 520,
+     "secs": 16
+    }
+   },
+   "sources": [
+    "kjv",
+    "siege-dates",
+    "collapse",
+    "exile-land"
    ]
   }
  ],
@@ -272,7 +352,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "dates": "reconstructed"
   },
@@ -306,7 +388,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "dates": "reconstructed"
   },
@@ -335,7 +419,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -370,7 +456,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "dates": "reconstructed"
   },
@@ -403,7 +491,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "readings": [
     {
@@ -446,7 +536,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "absent",
-    "temple": "absent"
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -471,7 +563,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -500,7 +594,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "absent"
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -529,7 +625,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -553,7 +651,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -583,7 +683,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "absent"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -609,7 +711,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "absent",
-    "temple": "absent"
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -645,7 +749,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "ruin"
    },
    "readings": [
     {
@@ -698,7 +804,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "readings": [
     {
@@ -747,7 +855,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "dates": "reconstructed"
   },
@@ -772,7 +882,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -802,7 +914,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "ruin"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -827,7 +941,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -856,7 +972,9 @@
     "town": "standing",
     "letters": "standing",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -891,7 +1009,9 @@
     "town": "absent",
     "letters": "standing",
     "threshing": "absent",
-    "temple": "absent"
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -915,7 +1035,9 @@
     "town": "absent",
     "letters": "standing",
     "threshing": "absent",
-    "temple": "absent"
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -949,7 +1071,9 @@
     "town": "absent",
     "letters": "standing",
     "threshing": "absent",
-    "temple": "absent"
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -980,7 +1104,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "absent",
+    "fallen": "absent"
    },
    "readings": [
     {
@@ -1048,7 +1174,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -1083,7 +1211,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "standing",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "standing",
+    "fallen": "standing"
    },
    "dates": "reconstructed"
   },
@@ -1109,7 +1239,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "standing",
-    "temple": "absent"
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -1143,7 +1275,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "standing",
-    "temple": "absent"
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -1228,7 +1362,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "absent",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -1261,7 +1397,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "absent",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -1293,7 +1431,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "absent",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -1320,7 +1460,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "absent",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -1346,7 +1488,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "absent",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -1375,7 +1519,9 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "absent",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "absent",
+    "fallen": "absent"
    }
   },
   {
@@ -1405,7 +1551,404 @@
     "town": "absent",
     "letters": "absent",
     "threshing": "absent",
-    "temple": "standing"
+    "temple": "standing",
+    "city": "absent",
+    "fallen": "absent"
+   }
+  },
+  {
+   "id": "late-temple",
+   "building": "land",
+   "name": "The Temple in its last years",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "The same house as in the age before. After the fire: walls of uneven height, burnt beams, ash.",
+   "assumed": [
+    "That it still looked as the book of Kings describes the first building. Kings repaired and changed it.",
+    "How high each wall stood after the fire."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "2 Kings 24 and 25; Jeremiah 7 and 52."
+    },
+    {
+     "id": "sifting",
+     "says": "One arrowhead and a seal from the earth of the hill."
+    }
+   ],
+   "why": "That a temple stood here in 600 BCE hardly any scholar doubts. No layer of its fire has been dug, because the hill has hardly been dug at all.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "ruin"
+   }
+  },
+  {
+   "id": "late-temple-inside",
+   "building": "land",
+   "name": "The great room",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Cedar, lamps and a closed door; after the fire, bare walls.",
+   "assumed": [
+    "All of it, after the book."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "2 Kings 24:13: gold cut in pieces in 597 BCE. 2 Kings 25:9 to 17."
+    }
+   ],
+   "why": "Known only from the book. In 597 BCE, it says, the Babylonians had already taken gold from here.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "absent"
+   }
+  },
+  {
+   "id": "late-court",
+   "building": "land",
+   "name": "The court, and the Sea without its oxen",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "The bronze Sea on a base of stones, the altar, the ten basins. After the fire only the stone parts are left, and scraps of bronze.",
+   "assumed": [
+    "Its size and course.",
+    "That the altar kept its shape. King Ahaz had built a new one."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "2 Kings 16:17: Ahaz took the Sea down from the oxen and put it on stones. 25:13: the Babylonians broke the bronze and carried it away."
+    }
+   ],
+   "why": "Known only from the book.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "ruin"
+   }
+  },
+  {
+   "id": "palace",
+   "building": "land",
+   "name": "The king’s house",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A large block of dressed stone with small pillars in its windows.",
+   "assumed": [
+    "Its place, its size and its look."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "2 Kings 25:9: the king’s house was burnt too."
+    }
+   ],
+   "why": "Known only from the book. Window rails of small stone pillars were found in a palace at Ramat Rahel, south of the city.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "ruin"
+   }
+  },
+  {
+   "id": "old-slope",
+   "building": "land",
+   "name": "The old stepped stones, under the houses",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "The lower part of the stepped stones of the age before. Houses now stand on the upper part.",
+   "assumed": [
+    "Single stones."
+   ],
+   "sources": [
+    {
+     "id": "steiner",
+     "says": "The size and the stones of the coat, from the digs."
+    },
+    {
+     "id": "ahiel-house",
+     "says": "The house stood on the old stepped stones."
+    }
+   ],
+   "why": "The stones and the houses on them were dug.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "standing"
+   }
+  },
+  {
+   "id": "ahiel-house",
+   "building": "land",
+   "name": "Ahiel’s house",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A house of about 8 by 8 metres with four pillars, a stair outside, side rooms, and a stone seat over a pit.",
+   "assumed": [
+    "Everything above the lowest courses: roofs, the upper room.",
+    "The order of the rooms, which we simplified.",
+    "Jars, oven and loom.",
+    "Its place, read off small plans; it may be some metres out."
+   ],
+   "sources": [
+    {
+     "id": "ahiel-model",
+     "says": "Its size and its pillars."
+    },
+    {
+     "id": "ahiel-house",
+     "says": "The name on two sherds, the stair, the seat."
+    },
+    {
+     "id": "toilets",
+     "says": "What the pit held."
+    },
+    {
+     "id": "cahill",
+     "says": "The pollen in the pit: wild herbs, hardly any grain."
+    }
+   ],
+   "why": "The ground floor was dug by Yigal Shiloh. That it was Ahiel’s is read from two sherds with this name.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "ruin"
+   }
+  },
+  {
+   "id": "scribe-room",
+   "building": "land",
+   "name": "The room of the clay seals",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A room where dozens of clay seals lay on the floor. They had closed letters and contracts. After the fire: ash, seals, arrowheads.",
+   "assumed": [
+    "The open front, the shelves, the rolls, the chest.",
+    "Its size.",
+    "That it was an office and not a private archive."
+   ],
+   "sources": [
+    {
+     "id": "collapse",
+     "says": "The seals and the arrowheads."
+    },
+    {
+     "id": "gemariah",
+     "says": "The seal of Gemariah, son of Shaphan."
+    },
+    {
+     "id": "kjv",
+     "says": "Jeremiah 36: a Gemariah, son of Shaphan, whose room stood in the upper court of the Temple."
+    }
+   ],
+   "why": "The seals were dug here; the rolls are gone. Many scholars think that this Gemariah is the man of the book. It cannot be proved.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "ruin"
+   }
+  },
+  {
+   "id": "mansion",
+   "building": "land",
+   "name": "The great house by the ditch",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A house of two floors with plastered rooms, jars for wine with a stamped rosette, and inlays of ivory. After the fire: fallen floors, broken jars.",
+   "assumed": [
+    "Its plan, its open front and its pillars.",
+    "The couch: only the ivory pieces were found.",
+    "That the pieces belonged to one couch."
+   ],
+   "sources": [
+    {
+     "id": "fire-100",
+     "says": "How it burnt."
+    },
+    {
+     "id": "vanilla",
+     "says": "The jars and what they held."
+    },
+    {
+     "id": "ivories",
+     "says": "The splinters of ivory."
+    },
+    {
+     "id": "collapse",
+     "says": "The rooms and the beams."
+    }
+   ],
+   "why": "Dug in the Givati parking lot since 2007. The diggers link its fire to the year 586 BCE; the study calls that likely, not certain.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "ruin"
+   }
+  },
+  {
+   "id": "western-city",
+   "building": "land",
+   "name": "The western hill and the ridge",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The city at its largest: houses up to the temple and over the western hill.",
+   "assumed": [
+    "Every single house and lane.",
+    "The line of the wall in the west and south.",
+    "The broad wall is drawn thinner than it was."
+   ],
+   "sources": [
+    {
+     "id": "city-size",
+     "says": "The area inside the walls and the number of people."
+    },
+    {
+     "id": "broad-wall",
+     "says": "The wall on the western hill."
+    }
+   ],
+   "why": "That the western hill was walled and lived on is certain. How densely is argued.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "ruin"
+   }
+  },
+  {
+   "id": "cistern",
+   "building": "land",
+   "name": "A cistern",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A round mouth of stone over a dark pit; later a rope beside it.",
+   "assumed": [
+    "Its place. The city had very many."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "Jeremiah 38: the pit with mud and no water."
+    }
+   ],
+   "why": "A picture for a story in the book.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "standing"
+   }
+  },
+  {
+   "id": "city-people",
+   "building": "land",
+   "name": "People of the last city",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A scribe, a woman with a silver amulet, a steward, a watchman.",
+   "assumed": [
+    "Every face, body and pose. None of them is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "ketef",
+     "says": "The silver rolls."
+    },
+    {
+     "id": "vanilla",
+     "says": "The wine."
+    },
+    {
+     "id": "lachish-letters",
+     "says": "The signals."
+    }
+   ],
+   "why": "We do not show the prophet Jeremiah. Many people hold that a prophet should not be pictured.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "standing",
+    "fallen": "absent"
+   }
+  },
+  {
+   "id": "those-who-stayed",
+   "building": "land",
+   "name": "Those who were left",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A man from Kush with a rope, a woman among stones, a vinedresser and a child.",
+   "assumed": [
+    "Every face, body and pose. None of them is a portrait.",
+    "The vines so near the ruined Temple."
+   ],
+   "sources": [
+    {
+     "id": "kjv",
+     "says": "Jeremiah 38 and 40; 2 Kings 25:12."
+    },
+    {
+     "id": "exile-land",
+     "says": "The land was not empty."
+    }
+   ],
+   "why": "The dead are spoken of and not shown.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "standing"
    }
   }
  ],
@@ -1538,6 +2081,28 @@
    "sources": [
     "beams"
    ]
+  },
+  {
+   "name": "The siege and the killing",
+   "why": "The book tells of hunger, of men killed and led away. We tell it and do not act it out. No dead are shown.",
+   "sources": [
+    "kjv"
+   ]
+  },
+  {
+   "name": "The prophet Jeremiah",
+   "why": "He is honoured by Jews, Christians and Muslims. We quote the book that bears his name and do not show him.",
+   "sources": [
+    "kjv"
+   ]
+  },
+  {
+   "name": "A layer of the fire on the hill itself",
+   "why": "None has been dug. Burnt houses were found on the slope, by the ditch and on the western hill, not at the Temple.",
+   "sources": [
+    "collapse",
+    "sifting"
+   ]
   }
  ],
  "marks": [],
@@ -1569,7 +2134,15 @@
   "kings-yard",
   "feast",
   "temple-people",
-  "temple-keepers"
+  "temple-keepers",
+  "late-temple",
+  "late-temple-inside",
+  "late-court",
+  "palace",
+  "western-city",
+  "cistern",
+  "city-people",
+  "those-who-stayed"
  ],
  "finds": [],
  "music": [],
@@ -1783,7 +2356,9 @@
     3.6,
     1
    ]
-  ]
+  ],
+  "city": [],
+  "fallen": []
  },
  "path": {
   "hill": [
@@ -3803,6 +4378,793 @@
      }
     ]
    }
+  ],
+  "city": [
+   {
+    "title": "The house has grown old",
+    "at": [
+     86,
+     -60
+    ],
+    "look": [
+     28,
+     -14,
+     2
+    ],
+    "via": [],
+    "elements": [
+     "late-temple",
+     "late-court",
+     "palace",
+     "western-city"
+    ],
+    "text": "This is Jerusalem, about six hundred before the Common Era. The great house on the hill has stood here for generations. Children were lifted up to see it who later lifted up their own. And look how the city has grown. It has climbed over the ridge and on to the western hill, behind a wall seven metres thick. Perhaps six thousand people live here, perhaps many more; scholars argue. It is a small capital between two giants, Egypt and Babylon. Soon we will see how this ended. But first we want to meet it alive. A city is not only the place where it fell. Come in. It is a morning in spring, and there is bread in the ovens.",
+    "know": "The number of people is Hillel Geva’s low estimate. The year is ours.",
+    "shows": [
+     {
+      "on": "And look how the",
+      "look": [
+       -300,
+       -330,
+       0
+      ]
+     },
+     {
+      "on": "But first we want",
+      "look": [
+       24,
+       -6,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A blessing you can wear",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     27,
+     -11,
+     2.6
+    ],
+    "via": [
+     [
+      66,
+      -50
+     ],
+     [
+      54,
+      -44
+     ],
+     [
+      52.5,
+      -34
+     ],
+     [
+      52.5,
+      -26
+     ],
+     [
+      41.6,
+      -19.5
+     ],
+     [
+      30,
+      -20.4
+     ],
+     [
+      20,
+      -20.2
+     ]
+    ],
+    "elements": [
+     "late-temple",
+     "late-court",
+     "city-people"
+    ],
+    "text": "Here we stand again, beside the rock. At this gate, says the Bible, the prophet Jeremiah stood and spoke against his own people’s pride. This house will not save you, he said, if you oppress the stranger, the fatherless, and the widow. Now look at what this woman wears. A small roll of silver, thin as a leaf. Two like it were found in a grave across the valley. When they were opened, after three years of work, there was writing inside: The Lord bless thee, and keep thee, and give thee peace. Parents still say these words over their children.",
+    "know": "Book of Jeremiah, chapter seven, shortened. Numbers, chapter six. A few scholars date the silver later.",
+    "shows": [
+     {
+      "on": "Now look at what",
+      "look": [
+       14.1,
+       -18.9,
+       -2.1
+      ]
+     },
+     {
+      "on": "Parents still say these",
+      "look": [
+       27,
+       -11,
+       2.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Wine with vanilla",
+    "at": [
+     -41.6,
+     -349.9
+    ],
+    "look": [
+     -45.6,
+     -352.4,
+     -44.6
+    ],
+    "via": [
+     [
+      20,
+      -20.2
+     ],
+     [
+      30,
+      -20.4
+     ],
+     [
+      41.6,
+      -19.5
+     ],
+     [
+      52.5,
+      -26
+     ],
+     [
+      52.5,
+      -34
+     ],
+     [
+      54,
+      -46
+     ],
+     [
+      62,
+      -70
+     ],
+     [
+      64,
+      -126
+     ],
+     [
+      48,
+      -180
+     ],
+     [
+      26,
+      -250
+     ],
+     [
+      4,
+      -300
+     ],
+     [
+      -18,
+      -335
+     ]
+    ],
+    "elements": [
+     "mansion",
+     "city-people"
+    ],
+    "text": "Whoever lived here was rich. Two floors, white plaster, a couch set with small roses of ivory, like the ones that Assyrian kings lay on. And good wine. The jars were found in our time. In the clay, chemists found traces of wine, and in some, of vanilla, which had come from India or East Africa. Think how far that is. The rose on the handles was the mark of the king’s stores. Woe to them that lie upon beds of ivory, a prophet had said long before, thinking of those who had nothing. Both are true of a city: that it can make a rose out of ivory, and for whom.",
+    "know": "The great house by the ditch, dug since two thousand and seven. The couch is ours; the ivory was found. Amos, chapter six.",
+    "shows": [
+     {
+      "on": "Two floors, white plaster",
+      "look": [
+       -45.4,
+       -353.2,
+       -44.9
+      ]
+     },
+     {
+      "on": "The jars were found",
+      "look": [
+       -46,
+       -344.8,
+       -44.9
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Ahiel’s house",
+    "at": [
+     11.9,
+     -448.37
+    ],
+    "look": [
+     7.22,
+     -448.47,
+     -54.7
+    ],
+    "via": [
+     [
+      -18,
+      -335
+     ],
+     [
+      2,
+      -352
+     ],
+     [
+      4,
+      -372
+     ],
+     [
+      3,
+      -406
+     ],
+     [
+      -8,
+      -432
+     ],
+     [
+      -14.02,
+      -444.55
+     ],
+     [
+      0.09,
+      -442.21
+     ],
+     [
+      8.3,
+      -439.04
+     ]
+    ],
+    "elements": [
+     "ahiel-house",
+     "houses",
+     "old-slope"
+    ],
+    "text": "Come in, this door is open. The house is eight steps long and eight steps wide. Four pillars of stone, a yard for the oven, rooms for jars, a stair up to the roof, where one could sleep in summer. We even know a name: Ahiel. It was written on two pieces of pottery. And behind the wall they had something fine, a seat of stone with a hole in it, over a plastered pit. Most people had none. Do not envy them. In the pit, scientists found the eggs of worms, and a small creature that gives fever and cramps. The rich were ill as well. This is history too: who ground the flour, who fetched the water, whose stomach ached at night.",
+    "know": "Dug by Yigal Shiloh around nineteen eighty. Upper floor, oven and jars are ours.",
+    "shows": [
+     {
+      "on": "Four pillars of stone",
+      "look": [
+       6.22,
+       -446.98,
+       -54.8
+      ]
+     },
+     {
+      "on": "And behind the wall",
+      "look": [
+       9.37,
+       -452.94,
+       -55.4
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The room of letters",
+    "at": [
+     20.98,
+     -442.73
+    ],
+    "look": [
+     17.45,
+     -443.87,
+     -57.2
+    ],
+    "via": [
+     [
+      8.3,
+      -439.04
+     ],
+     [
+      19.76,
+      -434.3
+     ],
+     [
+      21.72,
+      -437.72
+     ]
+    ],
+    "elements": [
+     "scribe-room",
+     "city-people"
+    ],
+    "text": "Here somebody writes. Rolls of papyrus, tied with string, closed with a lump of clay, and a name pressed into it. One of these names is Gemariah, son of Shaphan. The Bible knows a man of this name, a scribe with a room at the Temple. In that room, it says, a book of warnings was read aloud to the people. When the king heard of it, he sat by his fire, for it was winter. After every few columns he cut off a strip with a knife and burnt it. Three men begged him to stop. One of them was Gemariah. Afterwards the prophet took another roll and had it all written again. Remember this small room. It has a strange future.",
+    "know": "Book of Jeremiah, chapter thirty-six. That the two Gemariahs are one man is likely, not proved.",
+    "shows": [
+     {
+      "on": "Rolls of papyrus, tied",
+      "look": [
+       15.7,
+       -444.34,
+       -57.1
+      ]
+     },
+     {
+      "on": "One of these names",
+      "look": [
+       18.76,
+       -442.4,
+       -57.7
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The signal fires",
+    "at": [
+     56.5,
+     -420.4
+    ],
+    "look": [
+     118,
+     -640,
+     -62
+    ],
+    "via": [
+     [
+      21.72,
+      -437.72
+     ],
+     [
+      19.76,
+      -434.3
+     ],
+     [
+      21,
+      -433.3
+     ],
+     [
+      19.6,
+      -431
+     ],
+     [
+      21,
+      -428
+     ],
+     [
+      28,
+      -424.2
+     ],
+     [
+      36,
+      -424
+     ],
+     [
+      45,
+      -424.2
+     ],
+     [
+      49,
+      -424
+     ]
+    ],
+    "elements": [
+     "town-wall",
+     "city-people",
+     "hill"
+    ],
+    "text": "Step out through the small gate, and look to the hills. There watchmen lit fires, and others answered. In a few years, an officer south-west of here will write on a broken pot: We look for the signals of Lachish, he says; we do not see Azekah any more. One fire less on the horizon. In five hundred and ninety-seven, the king of Babylon stands before this wall, takes the city, and leads its young king away with thousands. His own chronicle says so, on clay. The houses stay standing. Ten years later the city rises against him, and he comes back. Turn round once more, and look at the smoke from the ovens.",
+    "know": "Letters from the gate of Lachish, about five hundred and eighty-nine. The words are shortened.",
+    "shows": [
+     {
+      "on": "Step out through the",
+      "look": [
+       118,
+       -640,
+       -62
+      ]
+     },
+     {
+      "on": "Turn round once more",
+      "look": [
+       10,
+       -440,
+       -50
+      ]
+     }
+    ]
+   }
+  ],
+  "fallen": [
+   {
+    "title": "The same city",
+    "at": [
+     27.6,
+     -401.4
+    ],
+    "look": [
+     -60,
+     -380,
+     -42
+    ],
+    "via": [],
+    "elements": [
+     "town-wall",
+     "houses",
+     "western-city",
+     "hill"
+    ],
+    "text": "This is Jerusalem again, in the autumn after. The year is five hundred and eighty-seven or five hundred and eighty-six before the Common Era; the books can be counted both ways. For a year and a half, perhaps longer, the army of Nebuchadnezzar lay outside this wall. There were men on both sides of it, far from home or too near to it. The Bible does not speak of glory. The young children ask bread, it says, and no man breaketh it unto them. Then the wall was broken, and the city was set on fire. How many people died, we do not know. We will not show it. We will walk the way we walked before, and look.",
+    "know": "The number of dead is not recorded. Lamentations, chapter four. Long parts of the wall stayed up.",
+    "shows": [
+     {
+      "on": "For a year and",
+      "look": [
+       48,
+       -425,
+       -60
+      ]
+     },
+     {
+      "on": "We will walk the",
+      "look": [
+       4,
+       -450,
+       -53
+      ]
+     }
+    ]
+   },
+   {
+    "title": "What the fire kept",
+    "at": [
+     20.98,
+     -442.73
+    ],
+    "look": [
+     18.87,
+     -443.65,
+     -58.0
+    ],
+    "via": [
+     [
+      30,
+      -412
+     ],
+     [
+      28,
+      -424.2
+     ],
+     [
+      21,
+      -428
+     ],
+     [
+      19.6,
+      -431
+     ],
+     [
+      21,
+      -433.3
+     ],
+     [
+      19.76,
+      -434.3
+     ],
+     [
+      21.72,
+      -437.72
+     ]
+    ],
+    "elements": [
+     "scribe-room"
+    ],
+    "text": "The room of letters. Every roll is gone. All that was written here, the contracts, the quarrels, the love, if there was any: ash. But look down. The little lumps of clay, with the names. Clay that is only dried falls apart in wet earth. Fire bakes it hard. The fire that destroyed the letters has saved the names of those who closed them. They lay here for two and a half thousand years, until a digger brushed them clean, and there he was: Gemariah, son of Shaphan, who had begged a king not to burn a book. Beside them lay arrowheads. Some have three edges, a kind that came with the riders of the east.",
+    "know": "About fifty seals were found here in nineteen eighty-two, and arrowheads near them.",
+    "shows": [
+     {
+      "on": "But look down",
+      "look": [
+       19.37,
+       -443.56,
+       -58.1
+      ]
+     },
+     {
+      "on": "Beside them lay arrowheads",
+      "look": [
+       18.74,
+       -442.2,
+       -58.1
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Ahiel’s house, again",
+    "at": [
+     11.9,
+     -448.37
+    ],
+    "look": [
+     7.22,
+     -448.47,
+     -55.0
+    ],
+    "via": [
+     [
+      21.72,
+      -437.72
+     ],
+     [
+      19.76,
+      -434.3
+     ],
+     [
+      8.3,
+      -439.04
+     ]
+    ],
+    "elements": [
+     "ahiel-house",
+     "houses"
+    ],
+    "text": "You know this door. Here stood the oven, and there the jars. The pillars still stand; you can visit some of them today. What became of Ahiel, no text tells us. Perhaps he died in the siege. Perhaps he was led away. The Bible says that all the houses were burnt. The ground says: many, not all. And it says something that no king wrote down. In the pit behind this wall there was much pollen of wild herbs, and hardly any of grain. It may be the last thing they ate: what still grew between the stones. A siege is made of hunger, long before it is made of fire.",
+    "know": "That the herbs speak of the siege is possible, not certain. One pit, one sample.",
+    "shows": [
+     {
+      "on": "Here stood the oven",
+      "look": [
+       5.1,
+       -448.53,
+       -55.3
+      ]
+     },
+     {
+      "on": "In the pit behind",
+      "look": [
+       9.37,
+       -452.94,
+       -55.4
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A rose in the ash",
+    "at": [
+     -41.6,
+     -349.9
+    ],
+    "look": [
+     -46.2,
+     -350.4,
+     -44.8
+    ],
+    "via": [
+     [
+      8.3,
+      -439.04
+     ],
+     [
+      0.09,
+      -442.21
+     ],
+     [
+      -14.02,
+      -444.55
+     ],
+     [
+      -8,
+      -432
+     ],
+     [
+      3,
+      -406
+     ],
+     [
+      4,
+      -372
+     ],
+     [
+      2,
+      -352
+     ],
+     [
+      -18,
+      -335
+     ]
+    ],
+    "elements": [
+     "mansion"
+    ],
+    "text": "The rich house burnt like the poor one. Scientists have read this fire, stone by stone and lump by lump. It was lit in several places, on both floors; most likely by hand, on purpose. The upper floor came down on the lower. The jars broke, and the wine ran out into the ash. Somebody gave the order for this, and somebody carried the torch from room to room, perhaps a farmer’s son from the Euphrates, who wanted to go home. We do not know what he thought. In the ash lay about fifteen hundred splinters of ivory. Now that they are put together again, one can see what they were: small roses.",
+    "know": "That the fire belongs to this year is likely, not certain. The man with the torch is our thought; no source speaks of him.",
+    "shows": [
+     {
+      "on": "It was lit in",
+      "look": [
+       -49,
+       -347,
+       -44.2
+      ]
+     },
+     {
+      "on": "In the ash lay",
+      "look": [
+       -44.8,
+       -352.3,
+       -45.2
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Thirty men and some old rags",
+    "at": [
+     37.2,
+     -207.6
+    ],
+    "look": [
+     35.0,
+     -204.1,
+     -13.6
+    ],
+    "via": [
+     [
+      -18,
+      -335
+     ],
+     [
+      4,
+      -300
+     ],
+     [
+      22,
+      -250
+     ],
+     [
+      36,
+      -215
+     ]
+    ],
+    "elements": [
+     "cistern",
+     "those-who-stayed"
+    ],
+    "text": "One story from the siege is about a rope. The prophet Jeremiah had told the people to give up the city and live. For this, some officers let him down into a pit. There was no water in it, only mud, and he sank. One man went to the king for him: Ebed-melech, a man from Kush, from what is now Sudan, a stranger at the court. He took thirty men, and he thought of something else as well. He fetched old rags, and called down: Put these under thine armholes, under the cords. So that the ropes should not cut him. In the middle of a dying city, somebody thought of that. It belongs to those days as much as the fire.",
+    "know": "Book of Jeremiah, chapter thirty-eight. Which cistern it was is not known; this one is ours.",
+    "shows": [
+     {
+      "on": "One man went to",
+      "look": [
+       35.6,
+       -203.3,
+       -14.4
+      ]
+     },
+     {
+      "on": "He fetched old rags",
+      "look": [
+       35.6,
+       -205.3,
+       -15.0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Those who stayed",
+    "at": [
+     74.6,
+     -56.8
+    ],
+    "look": [
+     58,
+     -36,
+     -3
+    ],
+    "via": [
+     [
+      48,
+      -180
+     ],
+     [
+      64,
+      -126
+     ],
+     [
+      62,
+      -70
+     ],
+     [
+      70,
+      -60
+     ]
+    ],
+    "elements": [
+     "those-who-stayed",
+     "late-temple",
+     "fields"
+    ],
+    "text": "Thousands were led away to Babylon. The poor were left, says the Bible, as vinedressers. So the land was not empty. They gathered wine and summer fruits very much. And those far away? A letter reached them from here. Build ye houses, it said, and plant gardens; and seek the peace of the city where you are captives. Many did. On clay tablets we can read their contracts, from a village called Judahtown: dates, barley, debts, a wedding. During the siege Jeremiah had bought a field, with silver, though the enemy stood on it. It looked like madness. Houses and fields and vineyards, he said, shall be possessed again in this land.",
+    "know": "Second Kings twenty-five; Jeremiah twenty-nine, thirty-two and forty.",
+    "shows": [
+     {
+      "on": "So the land was",
+      "look": [
+       69.8,
+       -52.4,
+       -7.0
+      ]
+     },
+     {
+      "on": "It looked like madness",
+      "look": [
+       74,
+       -60,
+       -8
+      ]
+     }
+    ]
+   },
+   {
+    "title": "How shall this live again?",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     27,
+     -11,
+     1.6
+    ],
+    "via": [
+     [
+      54,
+      -46
+     ],
+     [
+      52.5,
+      -34
+     ],
+     [
+      52.5,
+      -26
+     ],
+     [
+      41.6,
+      -19.5
+     ],
+     [
+      30,
+      -20.4
+     ],
+     [
+      20,
+      -20.2
+     ]
+    ],
+    "elements": [
+     "late-temple",
+     "late-court",
+     "summit"
+    ],
+    "text": "We stand where we always stand. The gold is gone, the bronze was broken up and carried off, and the door that we did not open is no longer there. On this hill itself, no ash of that fire has been dug. We know it from the books, and from the burnt houses below. How doth the city sit solitary, that was full of people. Jews read these words every summer, sitting on the floor. The Qur’an tells of a man who passed by a city laid in ruins. How, said he, shall God give life to this city, after she hath been dead? Some of the oldest teachers of Islam say that it was this one. Keep his question. We will meet it again.",
+    "know": "Lamentations, chapter one. Qur’an, Sura two, in the words of Rodwell; other teachers name other towns.",
+    "shows": [
+     {
+      "on": "How doth the city",
+      "look": [
+       -60,
+       -200,
+       -24
+      ]
+     },
+     {
+      "on": "Keep his question",
+      "look": [
+       27,
+       -11,
+       1.6
+      ]
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -4256,7 +5618,7 @@
    "opened": "yes",
    "cite": "The King James Version of the Bible, 1611, Project Gutenberg",
    "url": "https://www.gutenberg.org/ebooks/10",
-   "note": "Joshua 15:63; 2 Samuel 5, 12 and 24; 1 Kings 4 to 9, 12 and 14; 2 Kings 16 and 25; 1 Chronicles 21; 2 Chronicles 3 and 4. The words we quote are from here."
+   "note": "Joshua 15:63; 2 Samuel 5, 12 and 24; 1 Kings 4 to 9, 12 and 14; 2 Kings 16, 24 and 25; 1 Chronicles 21; 2 Chronicles 3 and 4; Numbers 6; Jeremiah 7, 29, 32, 36, 38, 40 and 52; Lamentations. The words we quote are from here."
   },
   {
    "id": "rodwell",
@@ -4264,7 +5626,7 @@
    "opened": "yes",
    "cite": "J. M. Rodwell, The Koran, 1861, Project Gutenberg",
    "url": "https://www.gutenberg.org/ebooks/2800",
-   "note": "Sura 38, verses 20 to 25: the two men who come to David, the ninety-nine ewes and the one. Sura 34, verses 11 and 12: the molten brass and the lofty halls of Solomon."
+   "note": "Sura 38, verses 20 to 25: the two men who come to David, the ninety-nine ewes and the one. Sura 34, verses 11 and 12: the molten brass and the lofty halls of Solomon. Sura 2: the man before a ruined city."
   },
   {
    "id": "garfinkel",
@@ -4345,6 +5707,182 @@
    "cite": "An article on the walls of the Ophel, Palestine Exploration Quarterly, 2024",
    "url": "https://doi.org/10.1080/00310328.2024.2370139",
    "note": "The author disputes the ditch: the rock along the eastern edge would leave no room for it. We could read only parts."
+  },
+  {
+   "id": "chronicle",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Babylonian chronicle of the first years of Nebuchadnezzar (BM 21946), on Livius",
+   "url": "https://www.livius.org/sources/content/mesopotamian-chronicles-content/ABC-5-jerusalem-chronicle?level=2",
+   "note": "The seventh year: the king of Babylon besieges “the city of Judah”, takes it on the second day of Addaru (March 597 BCE), and captures its king. It does not reach the second siege."
+  },
+  {
+   "id": "siege-dates",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Siege of Jerusalem (587 BC), Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(587_BC)",
+   "note": "Why some scholars count 587 and others 586, and a siege of 18 or of 30 months."
+  },
+  {
+   "id": "ahiel-model",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ahiel’s House, Learning Sites",
+   "url": "https://www.learningsites.com/Jerusalem/Ahiel_home.php",
+   "note": "About 8 by 8 metres, four pillars, the seat of stone."
+  },
+  {
+   "id": "ahiel-house",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "House of Ahiel, Madain Project",
+   "url": "https://madainproject.com/house_of_ahiel",
+   "note": "The sherds with the name, the stair outside, the side rooms, the pit under the seat."
+  },
+  {
+   "id": "toilets",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Giardia and other parasites in the toilets of Iron Age Jerusalem, Parasitology, 2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10410378",
+   "note": "What was found in the pit under the stone seat: whipworm, tapeworm, and a gut parasite that brings fever and cramps."
+  },
+  {
+   "id": "cahill",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "J. Cahill, K. Reinhard, D. Tarler and P. Warnock, It had to happen, Biblical Archaeology Review 17:3, 1991",
+   "url": "https://cojs.org/it_had_to_happen-_jane_m-_cahill-_karl_reinhard-_david_tarler_and_peter_warnock-_bar_17-03-_may-jun_1991/",
+   "note": "The pit under the seat in Ahiel’s house: eggs of worms, pollen of wild or garden herbs, hardly any of grain. The authors link this with the siege, with care."
+  },
+  {
+   "id": "ivories",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ivory plaques from a mansion in Jerusalem, Dawn, 2022",
+   "url": "https://www.dawn.com/news/1708648",
+   "note": "About 1,500 fragments: rosettes, trees, lotus flowers; probably from wooden furniture."
+  },
+  {
+   "id": "vanilla",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Wine with vanilla in jars of Jerusalem, PLOS ONE, 2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8963535",
+   "note": "Thirteen jars from houses burnt in 586 BCE. Most held wine, some of it with vanilla; five handles bear the stamp of a rosette."
+  },
+  {
+   "id": "fire-100",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "How Building 100 burnt, The Jerusalem Post, 2023",
+   "url": "https://www.jpost.com/archaeology/article-753210",
+   "note": "A study of the fire in a great house near the ditch: lit at several places on both floors, probably on purpose."
+  },
+  {
+   "id": "collapse",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "The archaeology of Jerusalem’s collapse, Armstrong Institute",
+   "url": "https://armstronginstitute.org/1179-the-archaeology-of-jerusalems-historic-collapse",
+   "note": "A list of the burnt houses, arrowheads and letters. The institute belongs to a church; we use it for what was dug, not for how it reads the Bible."
+  },
+  {
+   "id": "arrowheads",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Israelite Tower, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israelite_Tower",
+   "note": "A tower in the north of the city, and four arrowheads in the ash at its foot: one of iron, three of bronze."
+  },
+  {
+   "id": "east-wall",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "The eastern wall found unbroken, The Times of Israel, 2021",
+   "url": "https://www.timesofisrael.com/first-temple-era-walls-razed-in-biblical-account-found-unbreached-in-jerusalem/",
+   "note": "About 200 metres of the wall on the eastern slope, five metres thick, still standing after 586 BCE; smashed jars beside it."
+  },
+  {
+   "id": "ketef",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ketef Hinnom scrolls, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ketef_Hinnom_scrolls",
+   "note": "Two small rolls of silver with a blessing, from a grave. Most date them to just before 586 BCE; Renz and Röllig doubted that the writing can be dated so closely."
+  },
+  {
+   "id": "lachish-letters",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "S. Noegel, The letters from Lachish, 2006",
+   "url": "https://faculty.washington.edu/snoegel/PDFs/articles/Noegel%2049%20-%20ANEHST%202006d.pdf",
+   "note": "Letters on potsherds from the gate of Lachish, about 589 BCE: the signals of Azekah are no longer seen."
+  },
+  {
+   "id": "city-size",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ancient Jerusalem: the village, the town, the city, Biblical Archaeology Society",
+   "url": "https://www.biblicalarchaeology.org/daily/biblical-sites-places/jerusalem/ancient-jerusalem/",
+   "note": "Hillel Geva’s numbers: about 65 hectares inside the walls, about 6,000 people at the end; about 1,000 afterwards. Israel Finkelstein: 400 to 500."
+  },
+  {
+   "id": "broad-wall",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Broad Wall, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Broad_Wall_(Jerusalem)",
+   "note": "A wall seven metres thick on the western hill, 65 metres of it dug."
+  },
+  {
+   "id": "sifting",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "What we learned from sifting the earth of the Temple Mount, TheTorah.com",
+   "url": "https://thetorah.com/what-we-learned-from-sifting-the-earth-of-the-temple-mount/",
+   "note": "From earth dug out of the hill in 1999, without its layers: one Babylonian arrowhead, and a seal of a son of Immer."
+  },
+  {
+   "id": "boxwood",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "A burnt piece of fine furniture, City of David",
+   "url": "https://cityofdavid.org.il/en/burnt-item-of-luxury-furniture-eng/",
+   "note": "Carved boxwood, a tree of northern Syria and Turkey, from the burnt room."
+  },
+  {
+   "id": "gemariah",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "The scribe Gemariah uncovered, Armstrong Institute",
+   "url": "https://armstronginstitute.org/107-the-scribe-gemariah-uncovered",
+   "note": "Fifty-three clay seals from one house, among them that of Gemariah, son of Shaphan."
+  },
+  {
+   "id": "exile-land",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "The empty land and the exile, The Bible and Interpretation",
+   "url": "https://bibleinterp.arizona.edu/node/3401",
+   "note": "The land was not empty: Mizpah and Bethel went on. In Babylon, King Jehoiachin received rations; people of Judah had farms."
+  },
+  {
+   "id": "yahudu",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "The Al-Yahudu tablets, Tyndale House",
+   "url": "https://tyndale.cam.ac.uk/explore/articles/the-al-yahudu-tablets/",
+   "note": "Contracts from a Babylonian village named after Judah. They were not dug up by scholars, so where they were found is not certain."
+  },
+  {
+   "id": "mujahid",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Commentaries on Qur’an 2:259, Quran.com",
+   "url": "https://quran.com/2/259/tafsirs",
+   "note": "Ibn Kathir gathers what early scholars said: many name the man Uzayr; Mujahid says that the town was Jerusalem after Nebuchadnezzar."
   }
  ],
  "crews": [
@@ -4819,6 +6357,154 @@
      -18.4,
      -1.73,
      1.25,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "babylon",
+   "element": "city-people",
+   "phases": [
+    "city"
+   ],
+   "at": [
+    -45,
+    -352
+   ],
+   "near": 60,
+   "who": [
+    [
+     "steward",
+     -44.6,
+     -349.0,
+     -45.36,
+     -0.28,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "babylon",
+   "element": "city-people",
+   "phases": [
+    "city"
+   ],
+   "at": [
+    17,
+    -442
+   ],
+   "near": 60,
+   "who": [
+    [
+     "writer",
+     18.8,
+     -444.59,
+     -58.14,
+     1.29,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "babylon",
+   "element": "city-people",
+   "phases": [
+    "city"
+   ],
+   "at": [
+    13,
+    -20
+   ],
+   "near": 60,
+   "who": [
+    [
+     "lady",
+     14.1,
+     -18.9,
+     -1.74,
+     -2.95,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "babylon",
+   "element": "city-people",
+   "phases": [
+    "city"
+   ],
+   "at": [
+    56,
+    -423
+   ],
+   "near": 60,
+   "who": [
+    [
+     "watchman",
+     54.9,
+     -423.6,
+     -62.12,
+     -1.32,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "babylon",
+   "element": "those-who-stayed",
+   "phases": [
+    "fallen"
+   ],
+   "at": [
+    34,
+    -205
+   ],
+   "near": 70,
+   "who": [
+    [
+     "kushite",
+     35.7,
+     -203.4,
+     -14.39,
+     -1.33,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "babylon",
+   "element": "those-who-stayed",
+   "phases": [
+    "fallen"
+   ],
+   "at": [
+    66,
+    -49
+   ],
+   "near": 70,
+   "who": [
+    [
+     "vinedresser",
+     70.3,
+     -52.0,
+     -7.37,
+     -0.82,
+     1
+    ],
+    [
+     "boy",
+     69.0,
+     -51.7,
+     -7.19,
+     -0.61,
+     1
+    ],
+    [
+     "widow",
+     68.4,
+     -54.0,
+     -7.21,
+     0.79,
      1
     ]
    ]
