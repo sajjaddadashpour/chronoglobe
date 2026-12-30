@@ -117,7 +117,7 @@ function guideOn(dt) {
   rest = performance.now() - looked < 4000 ? 0 : rest + dt; if (rest > (here ? 17 : 3.5)) L[i + 1] ? go(i + 1) : onward();
 }
 const trail = () => tour?.list || place.path[phase.id]; // the stops being followed: the guide's, or those of a road
-const far = s => { const [x, y] = s.at, z = walk.start(...s.at).z ?? 0; return Math.hypot(x - me.x, y - me.y) + 3 * Math.abs(z - me.z); };
+const far = s => { const [x, y] = s.at, z = (stopPhase(s) === phase.id ? levels().get(s)?.z : null) ?? walk.start(...s.at).z ?? 0; return Math.hypot(x - me.x, y - me.y) + 3 * Math.abs(z - me.z); };
 const nearest = () => place.path[phase.id].reduce((m, s, i, L) => far(s) < far(L[m]) ? i : m, 0);
 // A path may lead on into another time (`onward` of a phase): the last stop then opens the next part, and the guide begins there.
 const leadsOn = () => !tour?.road && phase.onward;
@@ -139,13 +139,14 @@ async function go(i) {
   const L = trail(), s = L[i]; if (!s) return; const back = i < tour.i; ringed = null;
   if (stopPhase(s) !== phase.id) { const same = tour, id = stopPhase(s); setYear(place.phases.find(p => p.id === id).year); await enter(id); if (phase.id !== id || tour) return; tour = same; moving = null; me = { x: 1e6, y: 1e6, z: 0 }; } // a road may lead through time
   if (tour.i >= 0 || i) land(); /* only the very first stop is told on the way down from above */ tour.i = i; if (!tour.list) { seen = i; kept(noted, JSON.stringify({ phase: phase.id, i })); forgets(); } tour.strayed = false; $('card').hidden = $('evid').hidden = true; mode(); showing(null); tour.line = null; tour.clip = null; tour.away = false;
-  if (s.above && !still && !back && far(s) > 60) { const { x, y } = me; land(); arrive(s); fly = { secs: 9, r: 250, look: s.look, over: s.look, from: [x, y, s.above], t: .001, cover: 0, tries: 0 }; view.wideShade(fly.over, fly.r); dirty = true; return; } // too far to walk: over the roofs
-  const pts = still || s.above || (back && far(s) > 60) ? null : route(s); if (!pts) return arrive(s); tour.card = () => tour.road ? tell(i) : stopCard(i); let len = 0, p = [me.x, me.y]; for (const q of pts) { len += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } moving = { stop: s, pts, speed: Math.max(4, Math.min(11, len / 11)), looked: -9 };
+  tour.card = () => tour.road ? tell(i) : stopCard(i);
+  if (s.above && !still && !back && far(s) > 60) { const { x, y } = me; put(s); tour.away = true; tour.card(); say(`${s.title}. On the way there.`); fly = { secs: 9, r: 250, look: s.look, over: s.look, from: [x, y, s.above], t: .001, cover: 0, tries: 0, leg: true }; view.wideShade(fly.over, fly.r); dirty = true; return; } // too far to walk: over the roofs
+  const pts = still || s.above || (back && far(s) > 60) ? null : route(s); if (!pts) return arrive(s); let len = 0, p = [me.x, me.y]; for (const q of pts) { len += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } moving = { stop: s, pts, speed: Math.max(4, Math.min(11, len / 11)), looked: -9 };
   tour.away = pts.length > 12; tour.card(); tour.away ? say(`${s.title}. On the way there.`) : told1(s);
 }
 // The words wait until the visitor stands there and faces the thing. Until then the caption shows the title and a way to skip the walk.
 const told1 = s => say(speaks() ? s.title : [s.title + '.', ...[].concat(s.text), s.know || ''].join(' '));
-function settled() { if (!tour?.away || moving?.stop === trail()[tour.i] && !moving.near) return; tour.away = false; const open = !$('card').hidden || !$('evid').hidden; tour.card?.(); if (open) hide(touch || innerWidth <= 900); told1(trail()[tour.i]); }
+function settled() { if (!tour?.away || fly?.leg || moving?.stop === trail()[tour.i] && !moving.near) return; tour.away = false; const open = !$('card').hidden || !$('evid').hidden; tour.card?.(); if (open) hide(touch || innerWidth <= 900); told1(trail()[tour.i]); }
 const onWay = () => '<p class="soft">On the way there.</p><p><button class="btn" type="button" data-do="skip">Skip the walk</button></p>';
 function stopCard(i) { // stop i of the guided path: captions while the guide speaks, else the whole text
   const L = trail(), s = L[i]; voiced(`${phase.id}-${i}`, () => stopCard(i)); if (tour.away) return caption(s.title, onWay(), i, L.length, leadsOn() ? ['onward', phase.onward.say] : undefined); const on = speaks(), tales = (place.roads || []).filter(r => r.phase === phase.id && Math.hypot(r.mark.at[0] - s.at[0], r.mark.at[1] - s.at[1]) < TALE), finds = [...new Set((s.shows || []).map(q => q.find).filter(Boolean))], now = tour.show?.find;
@@ -160,10 +161,10 @@ function caption(title, html, i, n, last = ['end', 'Walk on freely'], first = nu
 // A way on foot from where the visitor stands to a stop: straight there, or along the guided path, which leads everywhere. Null: there is none.
 function route(s) {
   if (s.far) return null; const L = place.path[phase.id] || [], line = L.flatMap(q => [...q.via, q.at]), d = (q, x, y) => Math.hypot(q[0] - x, q[1] - y);
-  const straight = d(s.at, me.x, me.y) < 40 && walk.way(me, [s.at]); if (straight) return straight;
+  const straight = d(s.at, me.x, me.y) < 40 && walk.way(me, [s.at]), z = levels().get(s)?.z, right = w => z === undefined || Math.abs((w.at(-1)?.[2] ?? me.z) - z) < 1; if (straight && right(straight)) return straight; // not the floor above or below the stop
   const by = (x, y, n) => line.map((_, k) => k).sort((a, b) => d(line[a], x, y) - d(line[b], x, y)).slice(0, n), own = line.indexOf(s.at), ends = own < 0 ? by(...s.at, 4).filter(k => d(line[k], ...s.at) < 40) : [own];
   for (const end of ends) for (const k of by(me.x, me.y, own < 0 ? 5 : 10)) {
-    const way = k <= end ? line.slice(k, end + 1) : line.slice(end, k + 1).reverse(); if (own < 0) way.push(s.at); let len = d(line[k], me.x, me.y); way.forEach((a, n) => { if (n) len += d(a, ...way[n - 1]); }); const steps = len < 420 && walk.way(me, way); if (steps) return steps;
+    const way = k <= end ? line.slice(k, end + 1) : line.slice(end, k + 1).reverse(); if (own < 0) way.push(s.at); let len = d(line[k], me.x, me.y); way.forEach((a, n) => { if (n) len += d(a, ...way[n - 1]); }); const steps = len < 420 && walk.way(me, way); if (steps && right(steps)) return steps;
   } return null;
 }
 // The visitor takes over: the guided walk stops where it is, and waits.
@@ -172,9 +173,14 @@ function stray() {
   $('stop').querySelector('.main').onclick = () => resume(); $('stop').querySelector('.shut').onclick = stopTour;
 }
 // Straight to a stop. The way there is still walked, unseen, because it decides on which floor one arrives; a leg that is barred is stepped over.
-// A stop marked `far`, or reached by a flight (`above`), lies too far off to walk to: one is set down on its highest floor, and the way goes on from there.
-function arrive(s) { put(s); if (tour && !tour.strayed && trail()[tour.i] === s) { tour.away = false; tour.road ? tell(tour.i) : stopCard(tour.i); told1(s); face(s.look); } } // the caption comes first: how tall it is decides how far the view tips
-function put(s) { let p; if (!place.path[phase.id]?.includes(s)) p = walk.start(...s.at); else { p = walk.start(...place.path[phase.id][0].at); for (const t of place.path[phase.id]) { if (t.far || t.above) p = walk.start(...t.at); else for (const [x, y] of [...t.via, t.at]) { const w = walk.way(p, [[x, y]]), q = w?.at(-1); p = q ? { x: q[0], y: q[1], z: q[2] } : w ? p : walk.start(x, y, p.z + 1.5); } if (t === s) break; } } me = p; moving = null; face(s.look); }
+// A stop marked `far` lies too far off to walk to: one is set down on its highest floor, and the way goes on from there.
+function arrive(s) { if (fly?.leg) land(); put(s); if (tour && !tour.strayed && trail()[tour.i] === s) { tour.away = false; tour.road ? tell(tour.i) : stopCard(tour.i); told1(s); face(s.look); } } // the caption comes first: how tall it is decides how far the view tips
+function put(s) { me = place.path[phase.id]?.includes(s) ? { ...levels().get(s) } : walk.start(...s.at); moving = null; face(s.look); }
+// Where each stop of the guided path stands, with its height: one room can lie below another, so a place on the map alone does not say on which floor a stop is.
+function levels() {
+  if (walk.levels) return walk.levels; const L = place.path[phase.id] || [], out = walk.levels = new Map(); let p = L.length && walk.start(...L[0].at);
+  for (const t of L) { if (t.far || t.above) p = walk.start(...t.at); if (!t.far) for (const [x, y] of [...t.via, t.at]) { const w = walk.way(p, [[x, y]]), q = w?.at(-1); p = q ? { x: q[0], y: q[1], z: q[2] } : w ? p : walk.start(x, y, p.z + 1.5); } out.set(t, p); } return out;
+}
 const turnTo = (a, k) => { yaw += Math.atan2(Math.sin(a - yaw), Math.cos(a - yaw)) * k; };
 function glide(dt) {
   const m = moving, ease = 1 - Math.exp(-dt * 2.6);
@@ -182,7 +188,7 @@ function glide(dt) {
   else if (!m.pts.length) { const [x, y, z] = m.stop.look, a = Math.atan2(x - me.x, y - me.y), b = tilt(z, Math.hypot(x - me.x, y - me.y)); turnTo(a, ease); pitch += (b - pitch) * ease; if (Math.abs(Math.sin((a - yaw) / 2)) < .12 && Math.abs(b - pitch) < .2) m.near = true; if (Math.abs(Math.sin((a - yaw) / 2)) < .004 && Math.abs(b - pitch) < .005) moving = null; }
   if (!m.pts.length) return;
   for (let left = m.speed * dt; left > 0 && m.pts.length;) { const [x, y, z] = m.pts[0], d = Math.hypot(x - me.x, y - me.y); if (d <= left) { me = { x, y, z }; left -= d; m.pts.shift(); } else { const k = left / d; me = { x: me.x + (x - me.x) * k, y: me.y + (y - me.y) * k, z: me.z + (z - me.z) * k }; left = 0; } }
-  if (performance.now() / 1000 - m.looked < 2.5) return; const ahead = m.pts.find(([x, y]) => Math.hypot(x - me.x, y - me.y) > 3.5); if (ahead) turnTo(Math.atan2(ahead[0] - me.x, ahead[1] - me.y), ease); pitch += (.06 - pitch) * ease;
+  if (performance.now() / 1000 - m.looked < 2.5) return; const ahead = m.pts.find(([x, y]) => Math.hypot(x - me.x, y - me.y) > 3.5); if (ahead) turnTo(Math.atan2(ahead[0] - me.x, ahead[1] - me.y), ease); pitch += (.06 + (ahead ? Math.atan2(ahead[2] - me.z, Math.hypot(ahead[0] - me.x, ahead[1] - me.y)) * .8 : 0) - pitch) * ease; // on a stair the eyes follow the steps, down or up
 }
 
 // ---------- roads ----------
@@ -332,8 +338,8 @@ function point() { // where each mark falls on the screen; seen only from the si
 function showFind(f) {
   const m = f.museum; $('evid').hidden = true; $('card').hidden = false; closeMenu(); $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(f.name)}</h2>${m?.image ? `<a class="photo" href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.image)}" alt="${esc(m.alt)}" referrerpolicy="no-referrer"></a>` : ''}
    ${m ? `<p class="soft">${esc(m.what)}, ${esc(m.date)}. ${esc(m.holder)}${m.number ? `, ${esc(m.number)}` : ''}. ${esc(m.credit)}. ${esc(m.rights)}</p>` : ''}${f.lines ? `<div class="lines">${f.lines.map(([a, b, lang = 'peo-Latn']) => `<p><i lang="${esc(lang)}">${esc(a)}</i><br>${esc(b)}</p>`).join('')}</div>` : ''}${f.text.map(t => `<p>${esc(t)}</p>`).join('')}
-   ${m ? `<p><a href="${esc(m.url)}" target="_blank" rel="noopener">See it at the museum</a></p>` : ''}${f.label ? `<p>${chip(f)}</p>` : ''}<h3>Sources</h3><ul>${f.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>`;
-  const img = $('card').querySelector('img'); if (img) img.onerror = () => { img.closest('a').replaceWith(Object.assign(document.createElement('p'), { className: 'soft', textContent: 'The museum’s photo did not load here. Use the link below to see it.' })); };
+   ${m ? `<p><a href="${esc(m.url)}" target="_blank" rel="noopener">${m.what === 'Photograph' ? 'See the original photograph and its licence' : 'See it at the museum'}</a></p>` : ''}${f.label ? `<p>${chip(f)}</p>` : ''}<h3>Sources</h3><ul>${f.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>`;
+  const img = $('card').querySelector('img'); if (img) img.onerror = () => { img.closest('a').replaceWith(Object.assign(document.createElement('p'), { className: 'soft', textContent: 'The photo did not load here. Use the link below to see it.' })); };
   $('card').scrollTop = 0; $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; if (tour) $('stop').hidden = false; }; hide(touch || innerWidth <= 900);
 }
 
