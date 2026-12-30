@@ -1,7 +1,8 @@
 // Lines on the ground: which buildings stood exactly here, and which are an educated guess. place.json gives them:
 //   marks: [{ name, elements: [...], found: true, phases: [...], outline: [[x, y], ...] }]     (plan metres, any direction)
 // With rise: { from, to, posts: [[x, y], ...], rings: [z, ...] } a mark also stands up in the air as thin lines of light: upright ones at the
-// posts between the two heights, and the outline at each height in rings, with nothing on the ground. This shows from afar what is not built yet; it fades as one comes near.
+// posts between the two heights, and the outline at each height in rings, with nothing on the ground. This shows from afar what is not built yet; it fades as one comes near
+// (between 125 and 70 metres; near: [3, 9] in rise keeps it until 9 to 3 metres, for something as small as a house).
 // found true: remains were dug up or stand in this spot (an unbroken line). found false: the spot is worked out, not dug
 // (a broken line). No mark: an educated guess, drawn in kind only (list such elements under "guessed"). Drawn over the finished picture from its depth, so that a line
 // follows steps and slopes, is hidden by whatever stands in front, and adds nothing to download.
@@ -29,9 +30,9 @@ in vec4 one, two; uniform vec2 uPx; out float vA; out vec3 vP; out float vE;
 void main(){ vec4 a=projectionMatrix*viewMatrix*vec4(one.xyz,1.), b=projectionMatrix*viewMatrix*vec4(two.xyz,1.); if(a.w<.1||b.w<.1){ gl_Position=vec4(2.,2.,2.,1.); return; }
   vec2 d=normalize((b.xy/b.w-a.xy/a.w)/uPx+1e-6), n=vec2(-d.y,d.x); vec4 q=mix(a,b,position.x); q.xy+=n*position.y*uPx*4.5*q.w; gl_Position=q; vE=position.y; vA=mix(one.w,two.w,position.x); vP=mix(one.xyz,two.xyz,position.x); }`;
 const LIGHT = `
-precision highp float; in float vA, vE; in vec3 vP; out vec4 oC; uniform sampler2D tDepth, tCover; uniform vec2 uPx; uniform mat4 uBack; uniform vec3 uEye; uniform float uShow;
+precision highp float; in float vA, vE; in vec3 vP; out vec4 oC; uniform sampler2D tDepth, tCover; uniform vec2 uPx; uniform mat4 uBack; uniform vec3 uEye; uniform float uShow; uniform vec2 uNear;
 void main(){ vec2 u=gl_FragCoord.xy*uPx; float z=texture(tDepth,u).r; if(z<1.){ vec4 q=uBack*vec4(u*2.-1.,z*2.-1.,1.); if(length(q.xyz/q.w-uEye)<length(vP-uEye)-.6) discard; }
-  float e=abs(vE)*4.5, core=1.-smoothstep(.45,1.35,e), halo=exp(-e*.75)*.34, far=length(vP-uEye); oC=vec4(mix(vec3(1.,.70,.26),vec3(1.,.95,.80),core),max(core*.85,halo)*vA*uShow*smoothstep(70.,125.,far)*(1.-smoothstep(500.,900.,far))*(1.-clamp(texture(tCover,u).a,0.,1.))); }`;
+  float e=abs(vE)*4.5, core=1.-smoothstep(.45,1.35,e), halo=exp(-e*.75)*.34, far=length(vP-uEye); oC=vec4(mix(vec3(1.,.70,.26),vec3(1.,.95,.80),core),max(core*.85,halo)*vA*uShow*smoothstep(uNear.x,uNear.y,far)*(1.-smoothstep(500.,900.,far))*(1.-clamp(texture(tCover,u).a,0.,1.))); }`;
 
 export class Marks {
   // glow: how strongly the ground beside the line is tinted, and how bold the line itself is
@@ -57,7 +58,7 @@ export class Marks {
       for (const [x, y] of r.posts || []) add([x, y, r.from], [x, y, r.to], .55, 1); for (const z of r.rings || []) outline.forEach((a, i) => { const b = outline[(i + 1) % outline.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 20)), at = k => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, z]; for (let k = 0; k < n; k++) add(at(k), at(k + 1)); });
     }
     if (!A.length) return; const g = new THREE.InstancedBufferGeometry(); g.setIndex([0, 1, 2, 2, 1, 3]); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, -1, 0, 1, -1, 0, 0, 1, 0, 1, 1, 0]), 3)); g.setAttribute('one', new THREE.InstancedBufferAttribute(new Float32Array(A), 4)); g.setAttribute('two', new THREE.InstancedBufferAttribute(new Float32Array(B), 4)); g.instanceCount = A.length / 4;
-    this.air = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: RISE, fragmentShader: LIGHT, uniforms: { tDepth: { value: null }, tCover: { value: null }, uPx: { value: new THREE.Vector2() }, uBack: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, uShow: { value: 1 } }, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); this.air.frustumCulled = false; this.scene.add(this.air);
+    this.air = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: RISE, fragmentShader: LIGHT, uniforms: { tDepth: { value: null }, tCover: { value: null }, uPx: { value: new THREE.Vector2() }, uBack: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, uShow: { value: 1 }, uNear: { value: new THREE.Vector2(...(list.find(m => m.rise.near)?.rise.near || [70, 125])) } }, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); this.air.frustumCulled = false; this.scene.add(this.air);
   }
   // After the finished picture is on the screen. depth: the depth it was drawn with; cover: walkers drawn on top of it; w by h.
   draw(gl, camera, depth, cover, w, h) {

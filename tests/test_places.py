@@ -39,6 +39,8 @@ def problems(p):
         a, points = x['start'].get('above'), lambda v: isinstance(v, list) and len(v) == 3 and all(isinstance(q, (int, float)) for q in v)
         if a is not None and not (points(a.get('from')) and points(a.get('look')) and points(a.get('over', a['look'])) and a['from'][2] > a['look'][2] and 4 <= a.get('secs', 11) <= 20):
             out.append(f'phase {x["id"]}: the opening flight needs from, look (x, y, z; from the higher one) and 4 to 20 secs')
+    if 'opens' in p and not p['path'].get(p['opens']):
+        out.append('opens must name a time with a guided path')
     ids = [e['id'] for e in p['elements']]
     if len(ids) != len(set(ids)):
         out.append('two elements share an id')
@@ -121,6 +123,7 @@ class PlaceFiles(unittest.TestCase):
         self.assertIn('confirmed without', broken(lambda e, p: e['terrace'].update(sources=[{'id': 'livius', 'says': 'x'}])))
         self.assertIn('no opened source', broken(lambda e, p: p['finds'][0].update(sources=[])))
         self.assertIn('free pictures', broken(lambda e, p: p['finds'][2]['museum'].update(rights='')))
+        self.assertIn('opens must name', broken(lambda e, p: p.update(opens='nowhere')))
         self.assertIn('opening flight', broken(lambda e, p: p['phases'][1]['start'].update(above={'from': [0, 0, 300], 'look': [0, 0]})))
         self.assertIn('gap', broken(lambda e, p: p['phases'][1].update(to=-480)))
 
