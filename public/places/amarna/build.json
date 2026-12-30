@@ -1,30 +1,39 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/amarna/place.json": "c0d8356deea4732a5a1c5845a2203ec9f4948052ab2eed7a161bef63ceb3000e",
+  "public/places/amarna/place.json": "636db5893f38f05080af80ea1958c8084eddd250aec37a8eb4c51d9077d54a9a",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/amarna/model.mjs": "d5816c7919a17e8ecdd8e894d9d2245a76591172cdac295bc1190b6b5fd498f6",
+  "tools/places/amarna/model.mjs": "c584aad8ec4f0be14eea3cd4dabc2b6897d0eca630184356c78574cb963a5da5",
   "tools/places/amarna/terrain.json": "89400ba2a1378843a8b1422510a5447bd7a4b3c6dd3a474e2c2b5d5577a6c9ab",
   "public/places/amarna/reliefs.json": "138efe0933b79f26254fec3e8406e7ca6f36ae2aaf7835df4dd90948e72a13e5",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/amarna/afar.mjs": "bf904d75b340bc52dcf7ee74c16881ed7ca7b3a12deffc30994664caac869e19",
+  "tools/places/amarna/afar.mjs": "b46551a392e3e21528b5013ee38db27aa4e97c7eb48366a7890975a1ed070c98",
+  "tools/places/amarna/after.mjs": "2b51fb2fe253d6db0472499710dd8536882731f6833ba1ae1fcf32e9cb116d80",
+  "tools/places/amarna/before.mjs": "81c260221cf340d902ce5ef5753898792e852bbdf7f04a94eeb6f0834bc3a3d6",
   "tools/places/amarna/hand.mjs": "9de4d0a60305582d5425e544fcc539d817b655294fa8c0b359fc1106c5ef1441",
   "tools/places/amarna/plan.json": "67319e2ab5dade28edf673503a339c8a88e7a4913b325f9da4d8dc17ba555fbc",
-  "tools/places/amarna/river.json": "c1538b78d9fbf65897015ba4c35c7e839988eb8eaa6fae63e2e0f2c7b4bf776a"
+  "tools/places/amarna/river.json": "c1538b78d9fbf65897015ba4c35c7e839988eb8eaa6fae63e2e0f2c7b4bf776a",
+  "tools/places/amarna/sand.mjs": "eba36bfb816a853123662ce6530f8e8d4cc6b4e682a11bb0591c598dde3bb63b",
+  "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
  "phases": {
   "before": {
    "elements": [
-    "ground"
+    "bearers",
+    "chariot",
+    "ground",
+    "measuring",
+    "offering",
+    "stela"
    ],
-   "triangles": 20548,
-   "bytes": 104692,
-   "shape": "3d434ff4c9bc24f1f5ee210c5f1646aa00fa4c33b9b466fcfac1f7141a426255",
+   "triangles": 926088,
+   "bytes": 1112660,
+   "shape": "6949c4129518cf3fb332eca2507139fa34c0ec0068f998976df9b117ee0c2547",
    "files": {
-    "model-before.glb": "84a3cd5a57253f329110ad74d9a3005b76a60f6258820ce123321002a29f5367",
-    "walk-before.json": "929edd4d34086cf22d6b3f7e934eb323067f60b15c3b92c85ba8350f0db8d27f",
-    "afar-before.glb": "d68fd4c0805e314ba23654bcb126333b56cc2b4460010e525c52da414baa86f0"
+    "model-before.glb": "c90f439235e2cc8cbe399dd39cd204ed6b8724a1bf224605deb7b377bec0a23f",
+    "walk-before.json": "78b2d4ce541051b27b4c153ed1326e431d398de103415ae1751b5c62c9442b8c",
+    "afar-before.glb": "56ea2247eeb526e33b9778bd4fcbcc06a059366d78a22a289916690c6e037460"
    }
   },
   "complete": {
@@ -56,17 +65,19 @@
     "west-loggia",
     "yard"
    ],
-   "triangles": 426605,
-   "bytes": 2030780,
-   "shape": "bab9c362ed0fd240f14e5683c610bc7239fee5e58ac4cdb140611c9e3014dffe",
+   "triangles": 431783,
+   "bytes": 1980664,
+   "shape": "d3af6672d01cb2b12ba3d87c66a8f2573289837371413a4d592a97a232f1b5e8",
    "files": {
-    "model-complete.glb": "0f061e567a471f7b572b630db4ce881020d2b948e52fbf4525d46159f8083ef1",
+    "model-complete.glb": "65b1638f76a6e34b7edc63f6f4341c3f96f0aa939f9caffbf4ddb0f2e046bf57",
     "walk-complete.json": "8032955af46d30aa70e1f21aafad2b20a7858644195834275af7a56de874521d",
-    "afar-complete.glb": "2a3fb5f57c5fb5cd6ce5a3dd644000f168fe0a9e0f23c7ff294196e6351026d2"
+    "afar-complete.glb": "66227ff1fa7830c13e477c3b10a082bbefc9a8cd3c115bf8faa9bfa5a05d2630"
    }
   },
   "after": {
    "elements": [
+    "around",
+    "digging",
     "ground",
     "hall",
     "inner-room",
@@ -76,15 +87,16 @@
     "side-steps",
     "stairs",
     "walls",
-    "west-loggia"
+    "west-loggia",
+    "workshop"
    ],
-   "triangles": 90530,
-   "bytes": 417904,
-   "shape": "8cc9afcb9971eb16fbb87a8314271bd5b2fc1a6821128e8726232d1d56a762bd",
+   "triangles": 470584,
+   "bytes": 1651712,
+   "shape": "012da93f1c6b96275c4874b7818815ada439d86f46c7de4fbfd30b2c15bbfb53",
    "files": {
-    "model-after.glb": "36a0cc39d656b096b6c106e18c7403cdda0a02233073d9dd48a79c88521d390d",
-    "walk-after.json": "1fb3203170801fb618f19fe5f0b68ca2a229ddb69becd592e0f090d31ec4a374",
-    "afar-after.glb": "7d0f4f91ddbb57a3f587bfb03742e1441ca32e91faa4c787e117773e10ad8d0b"
+    "model-after.glb": "10dfb1cd40cc65b284f4933e44b51113ae3d51b3f6a933668c616965d558cd80",
+    "walk-after.json": "e08d6741029c0672ce1ed5672f13bba191e1fa4f5fdd479c2fad88549324b62c",
+    "afar-after.glb": "06f7312d082aa26edf1e95f5a5d0ac23750286e9559fe836f5b3564bbb70f4de"
    }
   }
  }

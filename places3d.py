@@ -27,13 +27,18 @@ INDEX = _read('index.json')['places']
 SLUGS = [p['slug'] for p in INDEX]
 
 
+def opens(phases):
+    """The time a place opens at: the one it is known for, also when its guide begins earlier. The same rule as `main` in viewer.mjs."""
+    return next((x for x in phases if x['id'] == 'complete'), None) or next((x for x in phases if 'onward' in x), phases[0])
+
+
 def listing():
     """What the main page shows of each place: its name, the year it is shown in and a picture if there is one (docs/main-page.md)."""
     out = []
     for p in INDEX:
         phases = _read(p['slug'], 'place.json')['phases']
         pic = f'img/places/{p["slug"]}.webp'
-        out.append({'slug': p['slug'], 'site': p['site'], 'year': next((x for x in phases if 'onward' in x or x['id'] == 'complete'), phases[0])['year'],
+        out.append({'slug': p['slug'], 'site': p['site'], 'year': opens(phases)['year'],
                     'picture': '/' + pic if os.path.isfile(os.path.join(ROOT, 'public', pic)) else None})
     return out
 
@@ -86,7 +91,7 @@ def page(slug):
             '<noscript><style>body{overflow:auto}#about{display:block;position:static;max-height:none;margin:24px auto}.js{display:none!important}</style></noscript></head>'
             f'<body data-place="{E(slug)}" data-files="{stamp(slug)}" data-surfaces="{stamp("surfaces")}"><canvas id="view" class="js" tabindex="0" aria-label="3D view of {E(p["name"])}. Arrow keys walk and turn."></canvas>'
             f'<header id="head" class="sheet js"><a id="back" href="/">Back to the globe</a><h1>{E(p["name"])}</h1><p id="phase"></p></header>'
-            '<div id="tools" class="js"><button id="tour" class="btn" type="button" aria-pressed="false">Guided path</button>'
+            '<div id="tools" class="js"><button id="tour" class="btn" type="button" aria-pressed="false">Guided path</button><button id="begin" class="btn" type="button" hidden>Start from the beginning</button>'
             '<button id="more" class="btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">…</button></div>'
             '<section id="menu" class="sheet js" aria-label="Menu" hidden><button class="shut" type="button" aria-label="Close">×</button>'
             '<div class="switches"><button id="ear" class="btn" type="button" aria-pressed="false">Sound off</button>'
@@ -102,7 +107,7 @@ def page(slug):
             '<p id="heard" class="js" hidden></p>'
             '<section id="stop" class="sheet js" aria-label="Guided path" hidden></section><button id="unveil" class="btn js" type="button" hidden>Show the text</button>'
             f'<section id="intro" class="sheet js" hidden><h2>Walk through {E(p["name"])}</h2><p id="when"></p><p id="parts" hidden></p><button id="goon" class="btn main" type="button" hidden></button><div id="tales" hidden></div>'
-            '<p id="says" class="soft" hidden></p><div class="row"><button id="guide" class="btn main" type="button">Follow the guided path</button><button id="explore" class="btn" type="button" aria-expanded="false" hidden>Explore stories</button><button id="free" class="btn" type="button">Walk freely</button><button id="hark" class="btn" type="button" aria-pressed="false">Turn sound on</button></div>'
+            '<p id="says" class="soft" hidden></p><div class="row"><button id="guide" class="btn main" type="button">Start from the beginning</button><button id="here" class="btn" type="button" hidden></button><button id="explore" class="btn" type="button" aria-expanded="false" hidden>Explore stories</button><button id="free" class="btn" type="button">Walk freely</button><button id="hark" class="btn" type="button" aria-pressed="false">Turn sound on</button></div>'
             '<p id="thumbs">Slide your left thumb to walk and your right thumb to look. Tap a wall or a round mark to learn about it.</p>'
             '<dl><dt>Walk</dt><dd>W A S D or arrow keys, Shift to run. On a phone, slide your left thumb.</dd><dt>Look</dt><dd>Drag. On a phone, slide your right thumb.</dd>'
             '<dt>Ask</dt><dd>Tap any wall or column for its source and label. Tap a round mark for the real piece in a museum, or a text to read.</dd>'

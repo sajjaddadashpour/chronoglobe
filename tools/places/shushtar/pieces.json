@@ -1,0 +1,8 @@
+{
+ "_doc": "The corner beside the first waterfall, built stone by stone (corner.py, tools/places/masonry.py) and packed by pieces.py. at: where the model's zero lies. instead: our light shape of the same thing, seen from afar and until the piece has loaded. plain: a wall or rock without paint, shown with and without the painted look. quality: how strongly the pictures are packed, and how large the carving's picture is. triangles: at most, for each group, on a computer and on a phone. grain: how much of the stone's scanned grain is laid over it close up.",
+ "pieces": [
+  { "name": "mills", "groups": ["mill-west", "mill-east"], "instead": "cornermill", "element": "mills", "material": "sand", "at": [0, -76, 0], "phases": ["mills"], "near": 95, "pixels": 2048, "quality": { "colour": 66, "form": 36, "pixels": 1536 }, "triangles": [60000, 22000], "plain": true, "grain": 0.7 },
+  { "name": "ledge", "groups": ["ledge"], "instead": "cornerrock", "element": "gorge", "material": "sand", "at": [0, -83, 0], "phases": ["mills"], "near": 120, "pixels": 2048, "quality": { "colour": 66, "form": 36, "pixels": 1536 }, "triangles": [60000, 22000], "plain": true, "grain": 0.8 },
+  { "name": "dam", "groups": ["dam-west", "dam-east"], "instead": "cornerdam", "element": "dam", "material": "sand", "at": [0, -59, 0], "phases": ["mills"], "near": 130, "pixels": 2048, "quality": { "colour": 66, "form": 36, "pixels": 1536 }, "triangles": [60000, 22000], "plain": true, "grain": 0.7 }
+ ]
+}
