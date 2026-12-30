@@ -229,6 +229,13 @@ phases and sources from it, so a correction shows in both.
   `python3 tools/places/narrate.py <models> <slug>`; a test compares the clips with the text. The clips are fetched one at a
   time, and only after the visitor asked for the guide. Without sound, on "Read instead", or if a clip fails, the page shows the
   whole text. The guide also reads the cards of the `roads`; `tools/places/guide.py` lists every clip.
+- `guide.also` (optional): the guide in other languages, one entry each: `lang`, `name` (as its speakers write it), `place`, `credit` and, for every
+  phase, `date`, `text` and `onward`. The visitor chooses on the first sheet or on the guide's card; a browser set to that language gets it at once. The words
+  round the captions are in `public/places/tongues.mjs`. What is said is in `tools/places/<slug>/<lang>.txt`, **one sentence for each English
+  sentence, in the same order**, because what the guide turns to (`shows`) is found by the number of the sentence. Persian: `tools/places/narrate_fa.py`
+  writes `<slug>/fa/`. It needs the pronunciation written out, since Persian script leaves out short vowels; it speaks each sentence several times and
+  keeps the take that a machine understood best. Cards, labels, sources and roads stay English. So far only Shushtar has a second language, and no
+  Persian editor has checked it yet.
 - `marks` (optional): the line on the ground. Each has a `name`, an `outline` in plan metres, the `elements` it stands for,
   `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
   one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,

@@ -71,6 +71,7 @@ def about(p, url):
             f'<h2>Phases</h2><ul>{phases}</ul><h2>Every part, its label and its sources</h2>'
             f'<table><tr><th>Part</th><th>Label</th><th>What the sources say</th></tr>{rows}</table>'
             f'<h2>Left out</h2><ul>{left}</ul><h2>Sources</h2><ol>{sources}</ol>'
+            + ''.join(f'<p class="fine">{E(a["credit"])}</p>' for a in p.get('guide', {}).get('also', []))
             + cite.cite_block(f'{p["name"]} in 3D', url, p['reviewed']))
 
 
