@@ -67,6 +67,9 @@ def pose(b0, who, t):
             a = b.at('foot.' + s)
             b.aim('upperleg01.' + s, 'foot.' + s, [a[0] * .5 + who.get('step', 0) * q, q * .085, a[2]])
             b.rotate('foot.' + s, turn([0, 0, 1], -.08 * q))
+        if who.get('lean'):
+            for j in ('spine05', 'spine03', 'spine01'):
+                b.rotate(j, turn([0, 1, 0], who['lean'] * t))
     for s, q in (('L', 1), ('R', -1)):
         up, hand = who['arms'][s]
         sh, k1 = b.at('upperarm01.' + s), min(1, t * 1.35)
@@ -352,6 +355,11 @@ def head(b, B, P, who):
     ear = np.exp(-(((x + .073) / .024) ** 2 + ((z + .016) / .032) ** 2) ** 3) * step(.060, .067, y)
     up, hair, shade = combed_up(q, at, who.get('recede', .010), who.get('tight', 1.), who['seed'])
     hair, up = hair * (1 - ear), up * (1 - ear)
+    crop = who.get('crop')  # 1: cut to a finger's width; 0: shaven, with only a shadow left
+    if crop is not None:
+        speck = .5 + .5 * smooth_noise(q, 420, 9)
+        up, hair = up * (.18 + .75 * crop), hair * (.16 + .80 * crop) * (.75 + .25 * speck)
+        shade = .62 + .5 * speck
     fine = smooth_noise(q * [.4, 1, .4], 150, 5)
     arch = .0155 + .0065 * np.sin(np.clip((y - .008) / .046, 0, 1) * np.pi) - .10 * np.maximum(0, y - .036)
     brow = np.exp(-((z - arch) / (.0036 if man else .0026)) ** 2) * step(.007, .013, y) * step(.054, .046, y) * step(-.02, .0, x)
@@ -369,8 +377,17 @@ def head(b, B, P, who):
     col = np.where((brow > hair)[:, None], tone * .8, col)
     parts = [dict(v=hv, t=ht, uv=huv, img=None, over=(np.maximum(hair, brow * (.45 + .35 * tuft)), col), name='head', kind=.5)]
     s = who.get('knot', 1.0)
-    v, t, rgb = coil(at, s, who.get('turns', 2.6), tone, lean, who['seed'])
-    parts.append(dict(v=P0.follow_head(b, B, v * k + E), t=t, rgb=rgb, name='knot'))
+    if crop is None:
+        v, t, rgb = coil(at, s, who.get('turns', 2.6), tone, lean, who['seed'])
+        parts.append(dict(v=P0.follow_head(b, B, v * k + E), t=t, rgb=rgb, name='knot'))
+    if who.get('hat'):
+        kind_, tint = who['hat']
+        L = {'helmet': [(.001, .098), (.050, .092), (.088, .068), (.106, .030), (.110, .004), (.132, -.004), (.133, -.009), (.106, -.004), (.100, .028), (.001, .08)],
+             'straw': [(.001, .118), (.045, .114), (.084, .100), (.096, .060), (.102, .026), (.128, .012), (.178, -.006), (.180, -.010), (.128, .006), (.098, .016), (.001, .10)]}[kind_]
+        v, f = shell(L, 90)
+        v = v * [1.10, .92, 1] @ turn([0, 1, 0], -.10).T + H.SKULL + [0, 0, .022]
+        weave = 1 + (.10 * np.sin(np.arctan2(v[:, 1], v[:, 0]) * 60) * np.sin(v[:, 2] * 900) if kind_ == 'straw' else 0 * v[:, 0])
+        parts.append(dict(v=P0.follow_head(b, B, v * k + E), t=tris(f), rgb=np.array(tint, float) * weave[:, None], name='hat'))
     if who.get('pin'):  # a pin or a band of gold thread round the foot of the knot
         a = np.linspace(0, 2 * np.pi, 70, endpoint=False)
         ring = [np.stack([np.cos(a) * (.033 * s + o) * 1.06, np.sin(a) * (.033 * s + o), np.full(70, h)], 1) for h, o in ((-.008, .001), (-.007, .006), (.004, .006), (.005, .001))]
@@ -434,6 +451,31 @@ def eyes(end, B, who):
     return dict(v=ev, t=tris(ef), uv=np.concatenate([euv[efu][:, [0, 1, 2]], euv[efu][:, [0, 2, 3]]]), img=np.asarray(face_image('eyes_darkbrown.png').convert('RGB')).astype(float), name='eyes', kind=1.)
 
 
+def garment(P, B, faces, field, off, rgb, seed, loose=26, crease=.004):
+    """A sewn garment: the skin where `field` (metres inside its edge, for every point of the body at rest) is above zero, moved outwards and made smooth."""
+    m = (field[faces].max(1) > -.03)
+    uv = B.uv[B.fuv[m]]
+    hv, ht, _ = refine(P, faces[m], uv, 2)
+    rest = refine(B.v, faces[m], uv, 2)[0]
+    F = refine(np.stack([field, field, field], 1), faces[m], uv, 2)[0][:, 0]
+    on = step(.0, .005, F)
+    hv = hv + (soften(hv, ht, loose) - hv) * (.85 * step(0, .05, F))[:, None]
+    n = smooth_noise(rest, 6, seed)
+    ph = rest[:, 2] * 42 + 7 * n + 9 * np.abs(rest[:, 1])
+    fold = (np.abs(np.sin(ph)) ** .7 * 1.5 - .9) * step(-.4, .4, smooth_noise(rest, 9, seed + 3)) + .6 * np.sin(np.arctan2(rest[:, 1], rest[:, 0]) * 9 + 3 * n)
+    v = hv + normals(hv, ht) * (((off(rest) if callable(off) else off) + crease * fold) * on - .012 * (1 - on))[:, None]
+    seam = np.exp(-((F - .022) / .0018) ** 2)
+    c = rgb(rest) if callable(rgb) else np.tile(np.array(rgb, float), (len(v), 1))
+    return dict(v=v, t=ht, rgb=c * (.93 + .07 * fold - .22 * seam)[:, None])
+
+
+def checked(rgb, n=300):
+    """The small checks of a krama, the cotton scarf of the Khmer countryside, on a band made of rows of n points."""
+    i = np.arange(len(rgb))
+    a, b = (i % n) // 5 % 2, (i // n) // 5 % 2
+    return np.where((a + b)[:, None] == 0, np.array((236, 230, 220.)), rgb * np.where((a + b)[:, None] == 2, .8, 1.12))
+
+
 def build(name, who):
     B = make_body(who)
     K = B.at('neck01')[2]
@@ -475,6 +517,28 @@ def build(name, who):
         q = mid_ + np.stack([np.cos(a), np.sin(a)], 1) * (np.interp(a, aa, prof) + off)[:, None]
         return np.concatenate([p[:, :2] * (1 - k) + q * k, p[:, 2:]], 1)
     up, side = z0[faces], np.abs(B.v[faces, 1])
+    modern = who['dress'] == 'sewn'
+    if modern:  # shirt and trousers of today, or a skirt cloth under a blouse
+        limb = np.array([B.names[B.bone[B.off[i]:B.off[i + 1]][B.val[B.off[i]:B.off[i + 1]].argmax()]] if i < INNER else 'x' for i in range(len(P))])
+        arm_ = np.array([a.startswith(('upperarm', 'lowerarm', 'wrist', 'finger', 'metacarpal')) for a in limb])
+        along = np.zeros(len(P))
+        for s in 'LR':
+            a, b = B.at('upperarm01.' + s), B.at('wrist.' + s)
+            m = arm_ & (B.v[:, 1] * (1 if s == 'L' else -1) > 0)
+            along[m] = np.linalg.norm(B.v[m] - a, axis=1) / np.linalg.norm(b - a)
+        reach_ = np.linalg.norm(B.at('wrist.L') - B.at('upperarm01.L'))
+        neck = K * 1.005 - z0 - .30 * np.maximum(0, B.v[:, 0])
+        top_ = np.minimum(np.minimum(z0 - K * who.get('shirt', .60), neck), np.where(arm_, (who.get('sleeve', .40) - along) * reach_, 1))
+        top_[INNER:] = -1
+        parts.append(dict(garment(P, B, faces[core], top_, .020, who['top'], who['seed']), name='shirt'))
+        if not who.get('sarong'):
+            low_ = np.where(arm_, -1, np.minimum(z0 - who.get('leg', .075), K * .70 - z0))
+            low_[INNER:] = -1
+            parts.append(dict(garment(P, B, faces[core], low_, lambda q: .015 - .012 * step(K * .55, K * .60, q[:, 2]), who['cloth'], who['seed'] + 5, 14, .0035), name='trousers'))
+        if who.get('shoes'):
+            sole = np.where(arm_ | (z0 > .3), -1, .072 - z0)
+            sole[INNER:] = -1
+            parts.append(dict(garment(P, B, faces[core], sole, lambda q: .006 + .004 * (q[:, 2] < .018), who['shoes'], who['seed'] + 9, 10, .0004), name='shoes'))
     if who['dress'] == 'hips':  # a strip of cloth round the waist and between the legs
         img = np.array(who['cloth'], float)
         m = (up.max(1) < K * .705) & (up.min(1) > K * .485) & core & (side.max(1) < .26)
@@ -506,7 +570,7 @@ def build(name, who):
             hh, uu = h.ravel(), u.ravel()
             rgb = np.where(((hh > .86) & (hh < .94))[:, None], trim, img) * (.92 + .08 * np.sin(ph.ravel()))[:, None]
             parts.append(dict(v=np.concatenate([v, v - [sd * .004, 0, 0]]), t=np.concatenate([tris(f), tris(f[:, ::-1]) + len(v)]), rgb=np.concatenate([rgb, rgb]), name='end'))
-    if who['dress'] == 'hips':
+    if who['dress'] == 'hips' or modern and not who.get('sarong'):
         covered = np.zeros(len(faces), bool)
     else:  # a wide cloth wrapped round the hips, to the knee or the ankle
         limb = np.array([a.startswith(('upperarm', 'lowerarm', 'wrist', 'finger', 'metacarpal', 'neck', 'head')) for a in B.names])
@@ -531,13 +595,20 @@ def build(name, who):
         covered = (up.max(1) < zb - .03) & (up.min(1) > (.16 if kneel else low + .06))
         if kneel:
             covered = (up.max(1) < zb - .03) & (up.min(1) > .14)
+    if modern:
+        covered = covered | ((top_[faces].min(1) > .02) | (0 if who.get('sarong') else low_[faces].min(1) > .02))
+        if who.get('krama'):  # wound round the waist or laid round the neck
+            v, t, rgb = girdle(trunk, zb + .03, .085, .040, who['krama'], who['seed'])
+            parts.append(dict(v=v, t=t, rgb=checked(rgb), name='belt'))
     v, t, rgb = girdle(trunk, zb + .003, .050, .032 if who['dress'] == 'wrap' and kneel else .023 if who['dress'] == 'wrap' else .015, trim, who['seed'])
-    parts.append(dict(v=v, t=t, rgb=rgb, name='belt'))
+    if not modern:
+        parts.append(dict(v=v, t=t, rgb=rgb, name='belt'))
+    woman = woman and not modern and not who.get('robe')
     if woman:
         v, t, rgb = chest_cloth(trunk, K, who)
         parts.append(dict(v=v, t=t, rgb=rgb, name='chest'))
     if woman or who.get('shoulder'):
-        v, t, rgb = shoulder_cloth(trunk, K, who, trim, .005 if woman else 0)
+        v, t, rgb = shoulder_cloth(trunk, K, who, trim, .005 if woman else who.get('over', 0))
         parts.append(dict(v=v, t=t, rgb=rgb, name='sash'))
     if woman:
         covered |= (up.min(1) > K * .715) & (up.max(1) < K * .850) & (side.max(1) < .140)
@@ -593,6 +664,47 @@ def build(name, who):
             v, f = shell([(.001, -.004), (.014, .004), (.022, .022), (.020, .044), (.010, .064), (.001, .074)], 40, lambda a: .07 * np.abs(np.cos(a * 4)))
             tone = np.array((232, 190, 196), float) * (1 - .25 * step(.05, .0, v[:, 2]))[:, None] + np.array((-20, 20, -20)) * step(.02, .0, v[:, 2])[:, None]
             parts.append(dict(v=v + tip, t=tris(f), rgb=tone, name='carried'))
+    elif who.get('carry') == 'pole':  # through both hands, on past them by so much at each end
+        a, b = grip('L'), grip('R')
+        d = (a - b) / np.linalg.norm(a - b)
+        more = who['reach']
+        stick(b - d * more[0], a + d * more[1], who.get('thick', .024), who.get('thick', .024) * .82, who.get('stick', (176, 152, 98)))
+        if who.get('broom'):
+            e = a + d * more[1]
+            rng = np.random.default_rng(4)
+            for i in range(46):
+                o = rng.normal(0, 1, 3) * [.10, .07, .02]
+                stick(e, e + d * .42 + o, .0035, .0018, (150, 118, 70))
+    elif who.get('carry') == 'yoke':  # a pole on the shoulder with a basket at each end
+        sh = end.at('upperarm01.R') * .5 + end.at('neck01') * .5 + [0, 0, .062]
+        g = grip('R')
+        d = np.array([1., (g[1] - sh[1]) * .5, 0])
+        for q in (-1, 1):
+            m = [sh + d * q * a + [0, 0, -.10 * a * a] for a in (0, .4, .8)]
+            stick(m[0], m[1], .021, .019, (178, 152, 98))
+            stick(m[1], m[2], .019, .015, (178, 152, 98))
+            foot = m[2] + [0, 0, -.88]
+            parts.append(basket(foot))
+            v, f = shell([(.001, .10), (.125, .105), (.140, .125), (.09, .175), (.04, .200), (.001, .205)], 40, lambda a: .05 * np.sin(a * 5))
+            parts.append(dict(v=v + foot, t=tris(f), rgb=np.array((168, 104, 66), float) * (1 + .12 * smooth_noise(v, 40, 3))[:, None], name='carried'))
+            for a in np.arange(4) * np.pi / 2 + .4:
+                stick(foot + [np.cos(a) * .172, np.sin(a) * .172, .16], m[2] - [0, 0, .01], .005, .005, (150, 122, 82))
+    elif who.get('carry') == 'brush':  # a brush in one hand, a cup of lacquer in the other
+        a, b, d = grip('L'), grip('R'), np.array([.93, .0, .36])
+        stick(b - d * .09, b + d * .10, .0045, .0035, (150, 116, 74))
+        stick(b + d * .10, b + d * .135, .0060, .0015, (30, 22, 20))
+        v, f = shell([(.001, -.03), (.028, -.028), (.040, .0), (.042, .026), (.038, .026), (.034, .004), (.001, .008)], 40)
+        parts.append(dict(v=v + a + [.02, 0, .02], t=tris(f), rgb=np.tile(np.array((108, 40, 30), float), (len(v), 1)), name='carried'))
+    elif who.get('carry') == 'incense':
+        g = (grip('L') + grip('R')) / 2
+        for y in (-.012, 0, .012):
+            stick(g + [0, y, -.08], g + [.05, y * 2.2, .22], .0022, .0022, (150, 60, 44))
+    elif who.get('carry') == 'bowl':  # an alms bowl
+        v, f = shell([(.001, -.085), (.05, -.080), (.092, -.045), (.102, 0), (.094, .045), (.078, .064), (.074, .060), (.09, .04), (.001, .03)], 60)
+        parts.append(dict(v=v + mid + [.05, 0, .02], t=tris(f), rgb=np.tile(np.array((46, 42, 42), float), (len(v), 1)), name='carried'))
+    elif who.get('carry') == 'casket':  # a small lidded box of gold on an open palm
+        v, f = shell([(.001, 0), (.040, .0), (.046, .012), (.050, .034), (.052, .036), (.046, .052), (.022, .066), (.008, .070), (.010, .082), (.001, .092)], 60, lambda a: .03 * np.abs(np.cos(a * 6)))
+        parts.append(dict(v=v + mid + [.02, 0, .028], t=tris(f), rgb=np.array((214, 168, 82), float) * (1 + .08 * np.sin(v[:, 2] * 700))[:, None], name='carried'))
     elif who.get('carry') == 'ladle':  # half a coconut shell on a stick
         g = grip('R')
         d = np.array([.62, .05, -.78])

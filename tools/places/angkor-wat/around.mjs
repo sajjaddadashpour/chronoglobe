@@ -2,6 +2,7 @@
 // grounds, and the land out to the hills. Where the stone parts stand is mapped (OpenStreetMap); the heights that Glaize gives are
 // kept. Shapes are simpler than in the gallery itself: no carving is copied here. suite() makes the halls that a visitor can enter. Broken towers are drawn whole, as we think they
 // were. Homes follow the grid that the laser survey found, but each one, and every tree, is ours (see place.json).
+import { later } from './later.mjs';
 import { readFileSync } from 'node:fs';
 import { carve, random } from '../lib.mjs';
 import { chart } from '../nature.mjs';
@@ -250,7 +251,7 @@ export function around(S, z, K) {
     stop(a, X3[0] - 1.3, c, -m); stop(a, X3[0] - 1.3, m, d); stop(X3[1] + 1.3, b, c, -m); stop(X3[1] + 1.3, b, m, d); stop(a, cx - m, c, Y3[0] - 1.3); stop(cx + m, b, c, Y3[0] - 1.3); stop(a, cx - m, Y3[1] + 1.3, d); stop(cx + m, b, Y3[1] + 1.3, d);
     const run = 5.4, w = 3.1; S.ramp(X3[0] - 1.2 - run * 1.6, X3[0] - 1.2, -w, w, 'x', HIGH2, HIGH3); S.ramp(X3[1] + 1.2, X3[1] + 1.2 + run, -w, w, 'x', HIGH3, HIGH2); S.ramp(cx - w, cx + w, Y3[0] - 1.2 - run, Y3[0] - 1.2, 'y', HIGH2, HIGH3); S.ramp(cx - w, cx + w, Y3[1] + 1.2, Y3[1] + 1.2 + run, 'y', HIGH3, HIGH2); }
 
-  if (half_built) raising(S, z, { ...K, EDGE, HIGH2, HIGH3, moulding, rect });
+  later(S, z, { P, HIGH3, wallFace: K.wallFace }); if (half_built) raising(S, z, { ...K, EDGE, HIGH2, HIGH3, moulding, rect });
 
   // ---------- the cross-shaped terrace, the entrance road, its libraries and pools ----------
   S.hush = !S.has('precinct'); const pre = 'precinct', deck = (a, b, c, d, lo, hi) => { const m = moulding(S.mesh(pre, 'sandstone'), rect(a, b, c, d), [[.45, lo], [.45, lo + .2], [.2, lo + .34], [.12, lo + .5], [.12, hi - .5], [.3, hi - .34], [.4, hi - .2], [.4, hi]]); S.mesh(pre, 'sandstone').cap(m(.4), hi); };
@@ -276,7 +277,7 @@ export function around(S, z, K) {
   for (const y of [-106, 107.6]) cross(pre, -540.5, y, 0, 23, 3.6, 21, 4, z + .5, 6, 2.4, { base: .5, windows: 3 });
 
   // ---------- the moat: steps down to the water all round, and the two crossings ----------
-  S.hush = false; const level = z - 2.3; for (const [a, b, c, d] of water) { S.mesh('moat', 'earth').quad([a, c, z - 4.1], [b, c, z - 4.1], [b, d, z - 4.1], [a, d, z - 4.1]); S.mesh('moat', 'pool').quad([a, c, level], [b, c, level], [b, d, level], [a, d, level]); S.solid(a, b, c, d, z - 3, z + 1.2); S.nav.wet.push([a, b, c, d]); }
+  S.hush = false; const level = z - 2.3; for (const [a, b, c, d] of water) { S.mesh('moat', 'earth').quad([a, c, z - 4.1], [b, c, z - 4.1], [b, d, z - 4.1], [a, d, z - 4.1]); { const m = Math.ceil((b - a) / 48), n = Math.ceil((d - c) / 48), X = i => a + (b - a) * i / m, Y = i => c + (d - c) * i / n; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) S.mesh('moat', 'pool').quad([X(i), Y(j), level], [X(i + 1), Y(j), level], [X(i + 1), Y(j + 1), level], [X(i), Y(j + 1), level]); } /* in small pieces: one sheet a kilometre long, seen edge-on, shone through walls */ S.solid(a, b, c, d, z - 3, z + 1.2); S.nav.wet.push([a, b, c, d]); }
   // The stone steps: those of the west front are as old as the temple, the others were probably added under a later king (Uchida and others 2025). Before that the banks are earth.
   { const W_ = 3, lined = S.phase === 'building' ? 0 : S.phase === 'complete' ? 1 : 2, all = [0, 1, 2, 3], Q = [rect(o0, o1, o2, o3), rect(i0, i1, i2, i3).reverse()];
     for (const poly of Q) { const west = all.filter(i => Math.abs(poly[i][0] - poly[(i + 1) % 4][0]) < .1 && poly[i][0] < 0)[0], stone = lined === 2 ? all : lined ? [west] : [], n = 7, R_ = [...poly].reverse(), at = i => all.find(j => { const a = R_[j], b = R_[(j + 1) % 4], p = poly[i], q = poly[(i + 1) % 4]; return a === q && b === p; });

@@ -7,7 +7,7 @@ import { pole, rope as cord, basket } from '../plain.mjs';
 import { Geo } from './shape.mjs';
 
 export const buildingMaterials = {
-  raw: { colour: 'f6f2ea', surface: 'limestone', rough: .9 }, rawdark: { colour: 'd9d6d0', surface: 'limestone', rough: .92 }, lat: { colour: 'b9785a', surface: 'earth', rough: .97, bump: 1.1 }, latdark: { colour: '9c6248', surface: 'earth', rough: .97, bump: 1.1 },
+  raw: { colour: 'f6f2ea', surface: 'limestone', rough: .9 }, rawdark: { colour: 'd9d6d0', surface: 'limestone', rough: .92 }, lat: { colour: 'a9826c', surface: 'earth', rough: .97, bump: 1.1 }, latdark: { colour: '8f6a57', surface: 'earth', rough: .97, bump: 1.1 },
   bamboo: { colour: 'c9b27c', surface: 'cedar', rough: .7 }, coir: { colour: 'a98a5c', surface: 'cloth', rough: .95 }, sandy: { colour: 'f0e2c6', surface: 'earth', rough: .98, bump: .5 }, hole: { colour: '2c2926', surface: 'limestone', rough: 1 },
 };
 
@@ -47,8 +47,8 @@ export function mason(S, el, seed = 7) {
 }
 
 // Bamboo scaffolding along a face: uprights, two rows of rails, and boards to stand on. p: foot at its left end, rot: along, L long, up high.
-export function scaffold(S, el, x, y, z, rot, L, up, { deep = 1.3, floor = 2.0, seed = 1 } = {}) {
-  const g = S.mesh(el, 'bamboo'), t = S.mesh(el, 'coir'), c = Math.cos(rot), s = Math.sin(rot), at = (u, v, h) => [x + u * c - v * s, y + u * s + v * c, z + h], n = Math.max(1, Math.round(L / 2.1)), floors = Math.floor(up / floor), q = random(seed * 91);
+export function scaffold(S, el, x, y, z, rot, L, up, { deep = 1.3, floor = 2.0, seed = 1, mat = 'bamboo' } = {}) {
+  const g = S.mesh(el, mat), t = S.mesh(el, 'coir'), c = Math.cos(rot), s = Math.sin(rot), at = (u, v, h) => [x + u * c - v * s, y + u * s + v * c, z + h], n = Math.max(1, Math.round(L / 2.1)), floors = Math.floor(up / floor), q = random(seed * 91);
   const stick = (a, b, r, k) => g.add(pole(a, b, r, { thin: .8, bend: .006, seg: 7, seed: k }));
   for (let i = 0; i <= n; i++) for (const v of [0, deep]) { const u = i * L / n; stick(at(u + (q() - .5) * .1, v, -.05), at(u + (q() - .5) * .14, v + (q() - .5) * .06, up + .5 + q() * .8), .052, i * 7 + v); }
   for (let f = 1; f <= floors; f++) { const h = f * floor; for (const v of [-.06, deep + .06]) { stick(at(-.5, v, h), at(L + .5, v, h + .02), .042, f * 13 + v); if (v > 0) stick(at(-.4, v, h + 1), at(L + .4, v, h + 1.0), .034, f * 17); }
@@ -59,8 +59,8 @@ export function scaffold(S, el, x, y, z, rot, L, up, { deep = 1.3, floor = 2.0, 
 }
 
 // A lifting frame of bamboo: two legs and a boom, a block on ropes, and the rope that a team pulls.
-export function hoist(S, el, x, y, z, rot, up, { lift = 1.1, pull = [-5, -1.2] } = {}) {
-  const c = Math.cos(rot), s = Math.sin(rot), at = (u, v, h) => [x + u * c - v * s, y + u * s + v * c, z + h], g = S.mesh(el, 'bamboo'), r = S.mesh(el, 'coir');
+export function hoist(S, el, x, y, z, rot, up, { lift = 1.1, pull = [-5, -1.2], mat = 'bamboo' } = {}) {
+  const c = Math.cos(rot), s = Math.sin(rot), at = (u, v, h) => [x + u * c - v * s, y + u * s + v * c, z + h], g = S.mesh(el, mat), r = S.mesh(el, 'coir');
   for (const v of [-1.1, 1.1]) { g.add(pole(at(-1.6, v, 0), at(.05, v * .10, up), .085, { thin: .8, bend: .004, seg: 9, seed: v + 5 })); g.add(pole(at(1.7, v, 0), at(-.05, v * .10, up), .085, { thin: .8, bend: .004, seg: 9, seed: v + 9 })); }
   for (const u of [-1.05, 1.1]) g.add(pole(at(u, -.95, up * .32), at(u, .95, up * .32), .05, { seg: 7, seed: 3 }));
   for (let i = 0; i < 7; i++) r.ball(...at(0, 0, up - .10 + i * .045), .15, .15, .04, 9, 5); r.ball(...at(0, 0, up - .32), .10, .10, .13, 9, 7);
@@ -87,7 +87,6 @@ export function raising(S, z, K) {
     const top = x => clamp(Math.floor((LX[1] - x) / 4.2) * .43 + .86, 0, P); for (const [y, f] of [[SO + 1.05, -1], [N + .35, 1]]) M.wall([face, y], [LX[1], y], .7, 0, u => top(face + u), { h: .43, lat: true, long: .95, stop: false, face: f });
     for (let i = 0; i < 10; i++) { const x0 = face + i * (LX[1] - face) / 10, x1 = face + (i + 1) * (LX[1] - face) / 10, h = Math.min(top(x0), top(x1 - .01)) - .02; S.mesh(el, 'sandy').box(x0, x1, SO + 1.38, N + .02, 0, h); if (h >= P - .1) S.floor(x0, x1, SO + .7, N + .7, P); S.solid(x0, x1, SO + .7, N + .7, 0, h - .3); }
     M.wall([face, SO + .42], [-16, SO + .42], .56, 0, u => clamp(P - .5 - u * .16, 0, P), { h: .46, stop: false }); // sandstone goes in front of it, block by block
-    const n = 9; for (let i = 0; i < n; i++) { const x = face + 2 + i * 1.9; M.block(x, SO + 1.0 + .2 * M.q(), P * .0 + .24, .1, .1, .1); }
   }
   S.floor(W0, face, SO + .7, N + .7, P); S.solid(W0, face, SO + .7, N + .7, 0, P - .3);
   const built = u => { const x = W0 + u; return x < -62 ? P + 4.3 : P + clamp((-24 - x) / 38, 0, 1) * 4.3; }; M.wall([W0, (wallFace + N) / 2], [-20, (wallFace + N) / 2], N - wallFace, P, built, { h: .43, long: 1.25 });
@@ -122,7 +121,7 @@ export function raising(S, z, K) {
   // ---------- the stone yard on the terrace ----------
   for (const [x, y, n, r] of [[-30, -112, 6, 0], [-22, -114, 6, .1], [-37, -118, 5, -.1], [-14, -119, 6, .05], [-52, -116, 6, 0], [-4, -112, 4, .3], [28, -112, 6, 0], [36, -117, 6, .1], [-64, -119, 5, .1], [48, -112, 5, -.2]]) Y.pile(x, y, 0, n, r, { lat: x > 25 });
   { const at = [-26, -106.6]; Y.block(at[0], at[1], .62, 1.35, .7, .5, 0, { holes: false }); Y.block(at[0], at[1], .18, 1.5, .9, .36, 0, { lat: true }); Y.block(at[0] + .1, at[1], 1.09, 1.25, .66, .44, .03, { holes: true }); S.solid(at[0] - .8, at[0] + .8, at[1] - .5, at[1] + .5, 0, 1.4); // two blocks rubbed one on the other
-    const g = S.mesh(yard, 'bamboo'); for (const s of [-1, 1]) g.add(pole([at[0] + s * .3 - 1.4, at[1] - .42, 1.2], [at[0] + s * .3 + .9, at[1] - .42, 1.2], .035, { seg: 7, seed: s + 3 })); }
+    const g = S.mesh(yard, 'bamboo'); for (const s of [-1, 1]) g.add(pole([at[0] - 1.75, at[1] + s * .40, 1.08], [at[0] + 1.75, at[1] + s * .40, 1.08], .030, { seg: 8, seed: s + 3, thin: .9 })); }
   for (let i = 0; i < 70; i++) { const a = Y.q() * TAU, d = 1 + Y.q() * 5; S.put(yard, 'rawdark', 'chip', () => new Geo().ball(0, 0, 0, 1, .7, .4, 5, 3), { x: -26 + Math.cos(a) * d, y: -108 + Math.sin(a) * d * .6, z: .02, rot: a, s: .03 + Y.q() * .07 }, nothing, 25); }
   for (const [x, y] of [[-28.6, -108.2], [12, -118], [20.8, -140], [-31, -109]]) { S.put(yard, 'basket', 'load', () => basket(.24, .26, 3), { x, y, z: y < EDGE.south ? z : 0, rot: x }); }
   { const l = hoist(S, yard, -40, -92.6, 0, 0, 5.6, { lift: 2.2, pull: [-7, -1.6, 1.1] }); Y.block(...l.stone, 1.25, .7, .6, .1); }
@@ -134,4 +133,23 @@ export function raising(S, z, K) {
     for (let i = 0; i < n; i++) { const m = mason(S, 'raft', 60 + i + Math.round(x)); m.block(x - 2 + i * 1.9, y, water + .62, 1.45, 1.0, .62, .04 * i); } S.nav.floors.push({ b: [x - 4.4, x + 4.4, y - 1.6, y + 1.6], z: water + .3 }); }
   Y.pile(LX0 + 12, LY + 7, z, 6, .1); Y.pile(LX0 - 8, LY + 6, z, 6, 0); Y.pile(LX0 - 9, LY + 10, z, 5, .1);
   { const y = -430, at = sledge(S, yard, 14, y, z + .03, H2); Y.block(...at(0, 0, .71), 1.45, .85, .62, H2); S.solid(13.3, 14.7, y - 1.2, y + 1.3, z, z + 1.1); }
+
+  // ---------- the rest of the yard: roofs of palm leaf over the stonecutters, heaps of sand, earth and laterite, jars of water ----------
+  for (const [x, y, w, d, r] of [[-46, -108, 7, 4.2, .05], [-8, -106.5, 6, 4, -.04], [36, -107, 6.5, 4, .03]]) shelter(S, yard, x, y, 0, w, d, r);
+  for (const [x, y, r, h, m] of [[-58, -109, 2.6, 1.1, 'sandy'], [24.5, -119, 2.8, 1.3, 'sandy'], [44, -122.5, 3.2, 1.4, 'lat'], [22.6, -111, 1.6, .8, 'sandy']]) heap(S, yard, x, y, 0, r, h, m);
+  for (const [x, y] of [[-42.2, -110.6], [-11.4, -108.9], [32.4, -109.3], [19.9, -134]]) { S.put(yard, 'clay', 'water-jar', () => jar(.34, .62), { x, y, z: y < EDGE.south ? z : 0 }); S.post(x, y, .36, -2, 1); }
+  for (const [x, y, w] of [[-47.4, -108, 1.4], [-44.6, -108.4, 1.2], [-9, -106.4, 1.3]]) { Y.block(x, y, .30, w, .72, .56, .1 * w, { holes: true }); S.solid(x - .7, x + .7, y - .4, y + .4, 0, .6); }
+  for (let i = 0; i < 130; i++) { const [cx, cy] = [[-46, -108], [-8, -106.5], [36, -107]][i % 3], a = Y.q() * TAU, d = 1 + Y.q() * 3.4; S.put(yard, i % 4 ? 'rawdark' : 'raw', 'chip', () => new Geo().ball(0, 0, 0, 1, .7, .4, 5, 3), { x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d * .6, z: .02, rot: a, s: .02 + Y.q() * .06 }, nothing, 25); }
+  // ---------- elephants: one drags a trunk along the road from the south, one waits at the landing ----------
+  if (S.has('elephants')) { const el = 'elephants', e = (n, x, y, h, rot) => { S.statue(el, 'hide', n, { x, y, z: h, rot, s: 1 }, 45); S.solid(x - (Math.abs(Math.cos(rot)) * 1.7 + .7), x + (Math.abs(Math.cos(rot)) * 1.7 + .7), y - (Math.abs(Math.sin(rot)) * 1.7 + .7), y + (Math.abs(Math.sin(rot)) * 1.7 + .7), h, h + 2.6); };
+    e('elephant', 23.5, -160, z, H2 + .15); e('elephant-pull', 24, -430, z, 2.6); S.mesh(el, 'timber').add(pole([24.6, -170, z + .24], [23.9, -164.6, z + .34], .24, { seg: 12, thin: .8, seed: 5 })); for (const s of [-1, 1]) S.mesh(el, 'coir').add(cord([23.9, -164.9, z + .5], [23.4 + s * .62, -159.2, z + 1.55], .12, .022)); }
 }
+
+// A roof of palm leaf on six posts.
+function shelter(S, el, x, y, z, w, d, rot) {
+  const c = Math.cos(rot), s = Math.sin(rot), at = (u, v, h) => [x + u * c - v * s, y + u * s + v * c, z + h], g = S.mesh(el, 'bamboo'), t = S.mesh(el, 'thatch');
+  for (const u of [-w / 2, 0, w / 2]) for (const v of [-d / 2, d / 2]) { g.add(pole(at(u, v, -.1), at(u, v, 2.35), .06, { seg: 8, seed: u + v })); S.post(...at(u, v, 0).slice(0, 2), .1, z, z + 2.3); } for (const v of [-d / 2, 0, d / 2]) g.add(pole(at(-w / 2 - .4, v, v ? 2.35 : 3.5), at(w / 2 + .4, v, v ? 2.35 : 3.5), .05, { seg: 7, seed: v + 9 })); for (const u of [-w / 2, w / 2]) g.add(pole(at(u, 0, 2.3), at(u, 0, 3.5), .05, { seg: 7 }));
+  for (const k of [-1, 1]) for (const lift of [0, -.13]) { const up = k > 0 === !lift; t.sheet(up ? 14 : 8, up ? 8 : 14, (a, b) => { const [u, r] = up ? [a, b] : [b, a]; return at((u - .5) * (w + 1.2), k * (d / 2 + .55) * (1 - r), 2.12 + 1.5 * r + lift + .05 * Math.sin(u * 23 + k) * (1 - r)); }); }
+}
+function heap(S, el, x, y, z, r, h, mat) { const q = random(Math.round(x * 7 + y)), n = 22, a = Array.from({ length: n + 1 }, () => .86 + q() * .28); a[n] = a[0]; S.mesh(el, mat).sheet(n, 6, (u, t) => { const i = Math.min(n - 1, Math.floor(u * n)), f = u * n - i, k = r * (a[i] + (a[i + 1] - a[i]) * f) * (1 - t); return [x + Math.cos(u * TAU) * k, y + Math.sin(u * TAU) * k, z - .03 + h * (1 - (1 - t) ** 1.4)]; }); S.solid(x - r * .7, x + r * .7, y - r * .7, y + r * .7, z, z + h); }
+const jar = (r, h) => new Geo().lathe([[0, 0], [r * .45, 0], [r * .9, h * .35], [r, h * .55], [r * .72, h * .82], [r * .52, h * .9], [r * .62, h], [r * .5, h], [r * .42, h * .88], [r * .6, h * .5], [0, h * .5]], 24);

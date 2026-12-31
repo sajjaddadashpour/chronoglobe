@@ -11,6 +11,8 @@ import os
 import sys
 
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
@@ -37,6 +39,24 @@ def disc(c, r, d=(1, 0, 0)):
 
 def conch(c):
     return lathe([(.004, -.07), (.022, -.045), (.042, -.005), (.036, .025), (.020, .045), (.012, .070), (.003, .085)], c, (0, 0, 1), 18, lambda a: .10 * np.sin(a * 2))
+
+
+def slab(S, d):
+    """A cloth with two sides: the grid S, d metres thick towards x."""
+    ring = lambda a: np.concatenate([a[:, :1], a, a[:, -1:]], 1)
+    front, back = ring(S + [d / 2, 0, 0]), ring(S - [d / 2, 0, 0])
+    loop = np.concatenate([front, back[:, ::-1], front[:, :1]], 1)
+    return sheet(loop)
+
+
+def outwards(v, t):
+    """Turn every separate piece so that its faces look out."""
+    n, part = connected_components(coo_matrix((np.ones(len(t) * 3), (t.ravel(), np.roll(t, 1, 1).ravel())), (len(v), len(v))), False)
+    p = part[t[:, 0]]
+    mid = np.stack([np.bincount(part, v[:, k], n) for k in range(3)], 1) / np.bincount(part, minlength=n)[:, None]
+    a, b, c = (v[t[:, k]] - mid[p] for k in range(3))
+    vol = np.bincount(p, np.einsum('ij,ij->i', a, np.cross(b, c)), n)
+    return v, np.where((vol[p] < 0)[:, None], t[:, ::-1], t)
 
 
 def lift(parts, z0=None):
@@ -94,12 +114,11 @@ def seat():
     """Sitting with crossed legs, the right hand touching the earth, the left in the lap."""
     b = posed('man', feet=((.27, -.16, -.055), (.32, .15, -.075)), knees=((.55, 1, .05), (.55, -1, .05)), arms=((.24, -.02, .055), (.40, -.30, .03)), elbows=((-.5, 1, -.6), (-.5, -1, -.4)), twist=0., look=0., nod=.10, grip=(.12, .1), toes=((.2, -1, -.1), (.2, 1, -.1)))
     p = [skin(b), eyes(b)] + curls(b) + robe(b)
+    low = b.posed()[:SKIN][:, 2].min()
     u, h = np.meshgrid(np.linspace(-1, 1, 25), np.linspace(0, 1, 9))  # the cloth spread before the shins
-    p.append(sheet(np.stack([.30 + .16 * h - .04 * u * u, u * (.12 + .22 * h), -.085 + .06 * (1 - h) ** 2 + .006 * np.sin(u * 22)], 2)))
+    p.append(sheet(np.stack([.30 + .16 * h - .04 * u * u, u * (.12 + .22 * h), low + .012 + .05 * (1 - h) ** 2 + .006 * np.sin(u * 22)], 2)))
     v, t = lift(p)
     L = [(.001, -.26), (.50, -.26), (.50, -.21), (.44, -.18), (.40, -.13), (.44, -.08), (.50, -.05), (.48, 0), (.001, 0)]
-    q = [(np.array(L)[:, 0].max(),)]
-    del q
     lotus = lathe(L, (.10, 0, .012), n=48, wave=lambda a: .05 * np.abs(np.cos(a * 8)))
     lotus[0][:, 0] = (lotus[0][:, 0] - .1) * .86 + .1
     return merge([(v, t), lotus])
@@ -119,27 +138,34 @@ def stand():
         y = (w[1] * (1 - u) + e[1] * u) * (1 - h) + q * (.26 * (1 - u) + .13 * u) * h
         z = (w[2] * (1 - u) + e[2] * u) * (1 - h) + (foot + .20 + .10 * u) * h
         S = np.stack([x + .010 * np.sin(u * 15 + 2 * h), y, z], 2)
-        p.append(sheet(S if q > 0 else S[:, ::-1]))
-        p.append(sheet((S + [.012, 0, 0])[:, ::-1] if q > 0 else S + [.012, 0, 0]))
+        p.append(slab(S, .030))
     v, t = lift(p)
     return merge([(v, t), base(.24, .30, .16)])
+
+
+def reach_cloth():
+    """The gold cloth that people tie round the statue: a skirt and a sash from the left shoulder."""
+    b = posed('strong', arms=((.30, .30, .02), (.30, -.30, .02)), elbows=((-1, .5, -.4), (-1, -.5, -.4)), grip=(.9, .9), **FEET)
+    foot, low = b.posed()[:SKIN][:, 2].min(), .05
+    v, t = skirt(b, low=low, high=.80, folds=9, flare=.05)
+    return v * [1.10, 1.10, 1] - [0, 0, foot], t
 
 
 GREY, PINK = V((112, 102, 94)), V((176, 140, 126))
 
 
 def beast(trunk, stride, load=False):
-    p = elephant(trunk, stride, cloth=False)
-    return (p + howdah()) if load else p
+    p = elephant(trunk, stride, cloth=False, harness=False)
+    return merge((p + howdah()) if load else p)
 
 
-SHAPES = {'vishnu': (vishnu, 26000, None), 'reach': (lambda: vishnu(True), 34000, None), 'seat': (seat, 15000, None), 'stand': (stand, 17000, None),
+SHAPES = {'vishnu': (vishnu, 26000, None), 'reach': (lambda: vishnu(True), 34000, None), 'reach-cloth': (reach_cloth, 5000, None), 'seat': (seat, 15000, None), 'stand': (stand, 17000, None),
           'elephant': (lambda: beast('low', .38), 15000, 'skin'), 'elephant-pull': (lambda: beast('grab', .62), 15000, 'skin')}
 
 
 def made(name):
     f, most, paint = SHAPES[name]
-    v, t = f()
+    v, t = outwards(*f())
     v, t = v.astype(np.float32), t.astype(np.int32)
     out = []
     for goal in (most, most // 9):
@@ -168,7 +194,7 @@ if __name__ == '__main__':
     M = {}
     for n in sys.argv[1:] or SHAPES:
         near, far = made(n)
-        M[n], M[n + '-far'] = near, far
+        M[n], M[n + '_far'] = near, far
     if sys.argv[1:]:
         np.save('/tmp/statues.npy', M, allow_pickle=True)
     else:

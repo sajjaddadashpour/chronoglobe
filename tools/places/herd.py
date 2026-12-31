@@ -34,7 +34,7 @@ TRUNKS = {
 }
 
 
-def elephant(trunk='up', stride=.5, nod=0., cloth=True, seed=0):
+def elephant(trunk='up', stride=.5, nod=0., cloth=True, seed=0, harness=True):
     """A war elephant with its net cap, rug, ropes and bells."""
     T = smooth(TRUNKS[trunk])
 
@@ -78,8 +78,10 @@ def elephant(trunk='up', stride=.5, nod=0., cloth=True, seed=0):
         for x, z in ((.70 + .66 * a, .08 + .10 * max(a, 0)), (-.84 - .66 * a, .08)):
             out += [ball((x + .17 * np.cos(q), s * .34 - .19 * np.sin(q), z - .10), (.045, .03, .055), 7) for q in (.1, .55, 1.0, 1.5)]
     for s in (-1, 1):
-        out.append(line([(1.62, s * .22, 1.64), (1.90, s * .30, 1.50), (2.16, s * .30, 1.52), (2.36, s * .25, 1.68)], [.075, .068, .052, .008], 10))
+        out.append(line([(1.62, s * .22, 1.64), (1.76, s * .265, 1.55), (1.90, s * .295, 1.50), (2.04, s * .305, 1.495), (2.16, s * .30, 1.52), (2.27, s * .28, 1.59), (2.36, s * .25, 1.68)], [.075, .072, .068, .060, .050, .032, .008], 10))
         out += [ball((1.52, s * .315, 2.02), (.040, .02, .030), 8), line([(1.45, s * .325, 2.02), (1.50, s * .335, 2.062), (1.56, s * .325, 2.045), (1.60, s * .31, 2.01)], .012, 6), line([(1.45, s * .325, 2.02), (1.51, s * .333, 1.985), (1.60, s * .31, 2.01)], .010, 6)]
+        if not harness:
+            continue
         # breast rope and girth with bells
         a = np.linspace(0, 1, 15)
         rope = np.stack([.62 + .52 * a, 0 * a + s * .72, 1.95 - .85 * np.sin(a * np.pi * .62)], 1)

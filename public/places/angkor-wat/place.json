@@ -1,12 +1,12 @@
 {
- "_doc": "DRAFT. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Positions along the carved wall are placeholders until photographs are measured; see docs/angkor-wat-plan.md.",
+ "_doc": "DRAFT. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md.",
  "format": "chronoglobe-place",
  "format_version": 1,
  "slug": "angkor-wat",
  "name": "Angkor Wat",
  "site": "Angkor",
  "qid": "Q43473",
- "summary": "Angkor Wat about 1150 CE: the king's procession, the walls of the great stories, the temple to its top, and a family home in its grounds.",
+ "summary": "Angkor Wat in four ages: a building site about 1130, the finished temple about 1150, the visit of a queen mother in 1577, and the living temple of today.",
  "reviewed": "2026-12-27",
  "frame": {
   "_doc": "Plan axes in metres: x to plan east, y to plan north, z up from the ground in front of the gallery. The origin is the middle of the temple's outer gallery.",
@@ -31,45 +31,96 @@
    "from": null,
    "to": 1144,
    "year": 1130,
-   "date": "about 1130 CE",
-   "text": "King Suryavarman II has probably died, and his procession is carved on the temple wall. Families live on mounds beside ponds inside the temple grounds.",
+   "date": "a February morning about 1130",
+   "text": "Angkor, the capital of the Khmer kings, in what is now Cambodia. King Suryavarman the Second is having a temple built for the god Vishnu. The work began about ten or fifteen years ago.",
    "start": {
     "at": [
-     -70,
-     -112
+     9.4,
+     -424.5
     ],
     "look": [
-     -45,
-     -86,
-     5
-    ]
+     14,
+     -440,
+     0
+    ],
+    "above": {
+     "from": [
+      250,
+      -900,
+      170
+     ],
+     "look": [
+      10,
+      -60,
+      0
+     ],
+     "by": [
+      [
+       120,
+       -690,
+       82
+      ],
+      [
+       48,
+       -560,
+       30
+      ]
+     ],
+     "secs": 16,
+     "r": 300
+    }
    },
    "sources": [
     "glaize",
-    "dharma298",
-    "castillo2020",
-    "carter2019"
+    "holes",
+    "uchida2013"
    ],
    "invite": "a temple going up, stone by stone"
   },
   {
    "id": "complete",
-   "name": "The king’s wall",
+   "name": "The king’s temple",
    "from": 1145,
    "to": 1545,
    "year": 1150,
-   "date": "about 1150 CE",
-   "text": "King Suryavarman II has probably died, and his procession is carved on the temple wall. Families live on mounds beside ponds inside the temple grounds.",
+   "date": "a January afternoon about 1150",
+   "text": "Angkor, the capital of the Khmer kings, in what is now Cambodia. The great temple is standing. King Suryavarman the Second has probably just died.",
    "start": {
     "at": [
-     -70,
-     -112
+     -176,
+     -9
     ],
     "look": [
-     -45,
-     -86,
-     5
-    ]
+     -104,
+     -2,
+     13
+    ],
+    "above": {
+     "from": [
+      -930,
+      -470,
+      205
+     ],
+     "look": [
+      10,
+      0,
+      22
+     ],
+     "by": [
+      [
+       -600,
+       -230,
+       96
+      ],
+      [
+       -330,
+       -62,
+       30
+      ]
+     ],
+     "secs": 17,
+     "r": 300
+    }
    },
    "sources": [
     "glaize",
@@ -86,22 +137,47 @@
    "to": 1900,
    "year": 1577,
    "date": "July 1577",
-   "text": "King Suryavarman II has probably died, and his procession is carved on the temple wall. Families live on mounds beside ponds inside the temple grounds.",
+   "text": "Angkor Wat, in the rains. The kings of Cambodia live further south now, but people never stopped praying here. The temple belongs to the Buddha, and the royal family has come back.",
    "start": {
     "at": [
-     -70,
-     -112
+     -232,
+     -1
     ],
     "look": [
-     -45,
-     -86,
-     5
-    ]
+     -104,
+     -1,
+     14
+    ],
+    "above": {
+     "from": [
+      -900,
+      450,
+      190
+     ],
+     "look": [
+      10,
+      0,
+      22
+     ],
+     "by": [
+      [
+       -640,
+       250,
+       92
+      ],
+      [
+       -370,
+       60,
+       26
+      ]
+     ],
+     "secs": 16,
+     "r": 300
+    }
    },
    "sources": [
-    "glaize",
-    "dharma298",
-    "castillo2020",
+    "walker",
+    "kim",
     "carter2019"
    ],
    "invite": "a mother’s words on a pillar"
@@ -112,24 +188,54 @@
    "from": 1901,
    "to": null,
    "year": 2026,
-   "date": "today",
-   "text": "King Suryavarman II has probably died, and his procession is carved on the temple wall. Families live on mounds beside ponds inside the temple grounds.",
+   "date": "today, a March morning",
+   "text": "Angkor Wat, near the town of Siem Reap in Cambodia. It is on the country’s flag. It is a holy place, a home of monks, and one of the best known buildings in the world.",
    "start": {
     "at": [
-     -70,
-     -112
+     -546.6,
+     -34.6
     ],
     "look": [
-     -45,
-     -86,
-     5
-    ]
+     -539.4,
+     -33,
+     1.8
+    ],
+    "above": {
+     "from": [
+      470,
+      560,
+      205
+     ],
+     "look": [
+      10,
+      0,
+      24
+     ],
+     "by": [
+      [
+       120,
+       470,
+       130
+      ],
+      [
+       -330,
+       380,
+       84
+      ],
+      [
+       -640,
+       80,
+       34
+      ]
+     ],
+     "secs": 19,
+     "r": 300
+    }
    },
    "sources": [
-    "glaize",
-    "dharma298",
-    "castillo2020",
-    "carter2019"
+    "tareach",
+    "park",
+    "apsara"
    ],
    "invite": "who looks after it now"
   }
@@ -145,7 +251,9 @@
   "site": "The temple grounds",
   "temple": "The whole temple",
   "gallery": "Gallery of the procession",
-  "home": "A family home"
+  "home": "A family home",
+  "works": "The building site",
+  "later": "What later centuries added"
  },
  "elements": [
   {
@@ -434,14 +542,14 @@
    "id": "relief",
    "building": "gallery",
    "name": "The king's procession",
-   "evidence": "survives",
+   "evidence": "reconstructed",
    "label": "confirmed",
    "what": "One carved panel about 90 m long and 2 m high. From left to right: the king's audience on a mountain with the palace women below, the army and its chiefs on elephants, the king on his elephant, the priests with the sacred fire, and the allied troops at the head.",
    "assumed": [
+    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
+    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "The exact place of each group along the wall. The palace women stand at the left end and the officer with the plumed troops near the right end, as on the real wall. The rest of the order is ours.",
     "How far to the right the king sits in the upper row, and the heights of the two rows there.",
-    "Where a photograph stops below the top of the wall, the leaves above are mirrored from below.",
-    "The depth of the carving. A computer model read the rounding of the figures from the photographs. Nobody scanned the wall for us.",
     "How dark the ground between the figures is. We gave it more shade, because our depth misses most of the small, deep-cut leaves that cover it."
    ],
    "sources": [
@@ -455,19 +563,19 @@
     },
     {
      "id": "tausch",
-     "says": "Straight-on photographs of the army, its chiefs, the horsemen and the plumed troops. Seven panels are carved from them."
+     "says": "Photographs of the real wall, which we looked at to understand it."
     },
     {
      "id": "eichmann",
-     "says": "The king on his throne under parasols and fans. His panel is carved from it."
+     "says": "Photographs of the real wall, which we looked at to understand it."
     },
     {
      "id": "konsek",
-     "says": "The palace women under the trees at the left end. Their panel is carved from it."
+     "says": "Photographs of the real wall, which we looked at to understand it."
     },
     {
      "id": "iseas",
-     "says": "Shows soldiers above and officials with palace women below at the left end, and the king on Mount Shivapada further along the upper row."
+     "says": "Photographs of the real wall, which we looked at to understand it."
     }
    ],
    "phases": {
@@ -481,7 +589,7 @@
    "id": "relief-fill",
    "building": "gallery",
    "name": "Stretches without a picture",
-   "evidence": "illustration",
+   "evidence": "reconstructed",
    "label": "unconfirmed-lead",
    "what": "The real wall is carved from end to end. We have straight pictures of about 16 metres of it. Here those pictures repeat to fill the rest, so this stretch does not show what is really carved in this spot.",
    "sources": [
@@ -501,6 +609,8 @@
     "after": "standing"
    },
    "assumed": [
+    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
+    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "Everything in these stretches. They repeat carvings from other parts of the same wall."
    ]
   },
@@ -540,15 +650,14 @@
    "id": "story-wall",
    "building": "gallery",
    "name": "The story walls",
-   "evidence": "survives",
+   "evidence": "reconstructed",
    "label": "confirmed",
    "what": "Three more carved walls of the first gallery and the wall of heavens and hells: the Sea of Milk in the east, two great battles in the west, and the judgement of the dead in the south.",
    "assumed": [
+    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
+    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "The exact place of each scene along its wall. The main scenes stand in the order that Glaize describes.",
-    "The depth of the carving. A computer model read the rounding of the figures from the photographs. Nobody scanned these walls for us.",
-    "The joins. Some panels are put together from two or three photographs, and in the battle on the west side the upper and lower part of a panel may come from different spots of the same wall.",
-    "The height of 2.4 m. Glaize gives about 2 m for all the carved walls; we filled the space between base and cornice.",
-    "Two dark holes in the stone of today, which we closed."
+    "The height of 2.4 m. Glaize gives about 2 m for all the carved walls; we filled the space between base and cornice."
    ],
    "sources": [
     {
@@ -561,19 +670,19 @@
     },
     {
      "id": "tausch",
-     "says": "Straight-on photographs of the heavens and hells. Four panels are carved from them."
+     "says": "Photographs of the real wall, which we looked at to understand it."
     },
     {
      "id": "gje",
-     "says": "Photographs of the hells, the Sea of Milk and the two battles."
+     "says": "Photographs of the real wall, which we looked at to understand it."
     },
     {
      "id": "dalbera",
-     "says": "Photographs of the Sea of Milk: Vishnu, the leaders and the long rows of pullers."
+     "says": "Photographs of the real wall, which we looked at to understand it."
     },
     {
      "id": "gunther",
-     "says": "Two photographs of the hells."
+     "says": "Photographs of the real wall, which we looked at to understand it."
     }
    ],
    "phases": {
@@ -587,10 +696,12 @@
    "id": "story-fill",
    "building": "gallery",
    "name": "Repeated stretches of the story walls",
-   "evidence": "illustration",
+   "evidence": "reconstructed",
    "label": "unconfirmed-lead",
    "what": "The real walls are carved from end to end, and no two stretches are the same. We have straight pictures of about 65 metres of these four walls. Between them the same panels stand again, some turned round.",
    "assumed": [
+    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
+    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "Everything in these stretches. They repeat carvings from other parts of the same wall."
    ],
    "sources": [
@@ -867,18 +978,24 @@
   },
   {
    "id": "rising",
-   "building": "temple",
-   "name": "rising",
-   "evidence": "illustration",
+   "building": "works",
+   "name": "The temple going up",
+   "evidence": "reconstructed",
    "label": "unconfirmed-lead",
-   "what": "TODO",
+   "what": "The temple about ten or fifteen years after the work began. The terraces of earth and laterite stand. The south gallery shows every step of the work at once: finished in the west, not begun in the east.",
    "assumed": [
-    "TODO"
+    "How far the work had come in any year. No source tells it.",
+    "That one gallery was built from one end to the other. We chose this so that every step can be seen side by side.",
+    "The size of each block."
    ],
    "sources": [
     {
      "id": "glaize",
-     "says": "TODO"
+     "says": "Describes how the temples were built: a core of sand and laterite, a face of sandstone laid without mortar."
+    },
+    {
+     "id": "holes",
+     "says": "The small round holes in the blocks held wooden rods for lifting."
     }
    ],
    "phases": {
@@ -890,18 +1007,24 @@
   },
   {
    "id": "yard",
-   "building": "temple",
-   "name": "yard",
+   "building": "works",
+   "name": "The stone yard, the ramp and the scaffolds",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "TODO",
+   "what": "Where blocks were cut, rubbed together and pulled up. Nobody wrote down how it was done.",
    "assumed": [
-    "TODO"
+    "The ramp of earth, the sledge, the rollers, the frames for lifting and the bamboo scaffolds. Builders could use such things, but none has been found here.",
+    "Where the yard lay, the roofs of palm leaf, the heaps and the jars.",
+    "Rubbing two blocks together on a stand. That faces were ground to fit is seen on the stones; how it was done is a guess."
    ],
    "sources": [
     {
+     "id": "holes",
+     "says": "Blocks were rubbed against each other, and rods in the holes helped to lift them."
+    },
+    {
      "id": "glaize",
-     "says": "TODO"
+     "says": "Doubts that any one method explains the work, and says that its tools are not known."
     }
    ],
    "phases": {
@@ -913,18 +1036,19 @@
   },
   {
    "id": "raft",
-   "building": "site",
-   "name": "raft",
-   "evidence": "illustration",
-   "label": "unconfirmed-lead",
-   "what": "TODO",
+   "building": "works",
+   "name": "The landing at the moat",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Rafts of bamboo bring sandstone from the foot of Mount Kulen, more than thirty kilometres away.",
    "assumed": [
-    "TODO"
+    "The landing itself, and that the blocks crossed the moat here.",
+    "The rafts. That the stone came by water is a proposal from old canals and quarries, and most people accept it."
    ],
    "sources": [
     {
-     "id": "glaize",
-     "says": "TODO"
+     "id": "uchida2013",
+     "says": "Found the quarries and a way of 34 km by canal and river."
     }
    ],
    "phases": {
@@ -936,18 +1060,23 @@
   },
   {
    "id": "later-wall",
-   "building": "temple",
-   "name": "later-wall",
-   "evidence": "illustration",
-   "label": "unconfirmed-lead",
-   "what": "TODO",
+   "building": "gallery",
+   "name": "The two late walls",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Two long walls in the north-east corner stood bare for four hundred years. Carvers finished them between 1546 and 1564.",
    "assumed": [
-    "TODO"
+    "Every figure. We carved these walls anew after descriptions of the real ones, so no figure is a copy.",
+    "The order of the smaller scenes."
    ],
    "sources": [
     {
+     "id": "kim",
+     "says": "Two inscriptions give the dates and the reason."
+    },
+    {
      "id": "glaize",
-     "says": "TODO"
+     "says": "Describes both walls: Krishna against the demon Bana, and a battle of gods and demons."
     }
    ],
    "phases": {
@@ -959,18 +1088,18 @@
   },
   {
    "id": "later-fill",
-   "building": "temple",
-   "name": "later-fill",
+   "building": "gallery",
+   "name": "Repeated stretches of the late walls",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "TODO",
+   "what": "Soldiers that stand in for parts we did not carve one by one.",
    "assumed": [
-    "TODO"
+    "Every figure on these stretches."
    ],
    "sources": [
     {
      "id": "glaize",
-     "says": "TODO"
+     "says": "Says that long parts of these walls are rows of fighters."
     }
    ],
    "phases": {
@@ -979,19 +1108,352 @@
     "queen": "standing",
     "after": "standing"
    }
+  },
+  {
+   "id": "elephants",
+   "building": "works",
+   "name": "Elephants at work",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Two elephants drag tree trunks for rollers and scaffolds.",
+   "assumed": [
+    "That elephants worked on this temple. The wall shows them in war and in processions, never at work."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "Describes the war elephants on the walls."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "queen": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "vishnu",
+   "building": "temple",
+   "name": "The god of the middle chamber",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A statue of Vishnu with four arms. In his hands he holds a disc, a shell, a ball for the earth, and a club.",
+   "assumed": [
+    "The whole statue. The real one is lost. That it was Vishnu is the common view.",
+    "Its size and its face. It is a new figure in the Khmer way, not a copy."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "The chamber was open on four sides and held the main image."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "queen": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "buddhas",
+   "building": "later",
+   "name": "The images of the covered walks",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Images of the Buddha, given by pilgrims over hundreds of years. Cambodians call this hall Preah Poan, the Thousand Buddhas.",
+   "assumed": [
+    "Which images stood here in 1577, and where. The gifts went on for centuries.",
+    "Every image. They are new figures of two kinds, not copies.",
+    "How many are left today, and their places."
+   ],
+   "sources": [
+    {
+     "id": "poan",
+     "says": "Tells of the images, about thirty inscriptions, and the move of many images in the 1970s."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "words",
+   "building": "later",
+   "name": "The queen mother’s pillar",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A pillar in the top gallery carries the words of the queen mother, from 1577.",
+   "assumed": [
+    "The letters. We only show where the writing is and how small. The strokes are ours.",
+    "Which pillar it is. The source says just west of the middle tower."
+   ],
+   "sources": [
+    {
+     "id": "walker",
+     "says": "Gives the place, the date and the whole text."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "offering",
+   "building": "later",
+   "name": "A new image",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The image of the Buddha that the queen mother had made, with lacquer mixed from the ash of her hair.",
+   "assumed": [
+    "How the image looked and where exactly it stood.",
+    "That we see it half ready, with a craftsman still at work.",
+    "The offerings, the mats and the parasol."
+   ],
+   "sources": [
+    {
+     "id": "walker",
+     "says": "She burned her hair to ash for lacquer, and placed the image in this gallery."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "monastery",
+   "building": "later",
+   "name": "The monks’ hall",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "An open hall of wood with a tiled roof, where monks meet and teach.",
+   "assumed": [
+    "The hall, its place, its size and its form. Wood does not last here, and nothing of it was found."
+   ],
+   "sources": [
+    {
+     "id": "carter2019",
+     "says": "People lived and worshipped here through these centuries."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "banners",
+   "building": "later",
+   "name": "White banners",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Long flags of cloth along the road for a day of offerings.",
+   "assumed": [
+    "The banners. Cambodians hang such flags at festivals now; for 1577 it is a guess."
+   ],
+   "sources": [
+    {
+     "id": "walker",
+     "says": "The visit was a day of offering and prayer."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "reach",
+   "building": "later",
+   "name": "Ta Reach",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "An old statue with eight arms in the western gate. It was made as Vishnu. People honour him as Ta Reach, a protector.",
+   "assumed": [
+    "The figure is ours, not a copy of the real statue. It is simpler, and its face is another.",
+    "The altar, the parasols and the offerings, which change every day."
+   ],
+   "sources": [
+    {
+     "id": "tareach",
+     "says": "Tells the history of the statue and what people ask of him."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "repair",
+   "building": "later",
+   "name": "The restorers’ workshop",
+   "evidence": "illustration",
+   "label": "debated",
+   "what": "Stones of a stair laid out with numbers, a steel scaffold and a frame for lifting.",
+   "assumed": [
+    "Its place and its size. Such work moves from one part of the temple to another."
+   ],
+   "sources": [
+    {
+     "id": "apsara",
+     "says": "Stairs on the east and south sides were taken apart and set up again from 2023."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "builders",
+   "building": "works",
+   "name": "The builders",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People who pull, lift, cut, rub and carry.",
+   "assumed": [
+    "How many they were, who they were, and if they were paid, called up or forced. Nothing about them is written down.",
+    "Their clothes, which follow the common people on the carved walls."
+   ],
+   "sources": [
+    {
+     "id": "zhou",
+     "says": "In 1296 people went barefoot and wore a cloth round the waist."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "queen": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "court",
+   "building": "later",
+   "name": "The queen mother and the monks",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The queen mother, a woman of her house, monks, a novice and a craftsman.",
+   "assumed": [
+    "Every face and every piece of clothing. No picture of her is known.",
+    "That she wears white and has her hair cut short on this day. The words say that she cut off her topknot."
+   ],
+   "sources": [
+    {
+     "id": "walker",
+     "says": "Her own account of what she did."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "now",
+   "building": "later",
+   "name": "People of today",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Workers, a gardener, people who pray and visitors.",
+   "assumed": [
+    "None of them is a real person."
+   ],
+   "sources": [
+    {
+     "id": "park",
+     "says": "People who live and work at Angkor speak about it."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "ink",
+   "building": "later",
+   "name": "Ink from Japan",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Lines of ink on a pillar, left by a pilgrim from Japan in 1632.",
+   "assumed": [
+    "The strokes. They show the place and the size of the writing, not its real signs.",
+    "Which pillar it is."
+   ],
+   "sources": [
+    {
+     "id": "ishizawa",
+     "says": "Reads and describes the Japanese texts of the temple."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "closed",
+   "building": "later",
+   "name": "The closed doors of the middle chamber",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Walls of stone in the four openings, each with a standing Buddha.",
+   "assumed": [
+    "The figures, which are ours.",
+    "That all four are closed. One was opened again in 1908."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "Describes the closed openings and their Buddhas."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "absent",
+    "after": "standing"
+   }
   }
  ],
  "not_shown": [
   {
-   "name": "The other carved walls",
-   "why": "Five of the long carved walls of the first gallery stand here. Two walls in the north, one in the north-east and the scenes in the corner rooms are left plain, and so are the many hundreds of heavenly women on the walls of the temple.",
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
    "sources": [
     "glaize"
    ]
   },
   {
-   "name": "Bhishma, Krishna and Hanuman at war",
-   "why": "Glaize names Bhishma dying under arrows and Krishna as a driver in the western battle. We found no straight, free photograph of them, so they are missing from our wall.",
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
    "sources": [
     "glaize"
    ]
@@ -1025,11 +1487,10 @@
    ]
   },
   {
-   "name": "Ink, paint and names from later centuries",
-   "why": "Japanese pilgrims wrote on the pillars, and someone painted elephants and boats on the walls, some 400 to 500 years after this scene. We tell about them, but leave the stone clean.",
+   "name": "The nine gilded points",
+   "why": "The king had the tower gilded in 1579, two years after our scene, so it is not gold yet.",
    "sources": [
-    "ishizawa",
-    "tan2014"
+    "kim"
    ]
   }
  ],
@@ -1066,18 +1527,31 @@
   }
  ],
  "guessed": [
+  "banners",
+  "buddhas",
+  "builders",
+  "court",
+  "elephants",
   "gallery-ceiling",
-  "house",
-  "hearth",
   "garden",
-  "housework",
-  "people",
-  "voice",
-  "mound",
-  "pond",
+  "hearth",
   "homes",
+  "house",
+  "housework",
   "land",
-  "trees"
+  "monastery",
+  "mound",
+  "now",
+  "offering",
+  "people",
+  "pond",
+  "raft",
+  "repair",
+  "rising",
+  "trees",
+  "vishnu",
+  "voice",
+  "yard"
  ],
  "voices": [
   {
@@ -1656,7 +2130,7 @@
     },
     {
      "id": "gje",
-     "says": "The photograph from which this panel is carved."
+     "says": "A photograph of the real wall, which we looked at."
     }
    ],
    "lines": [
@@ -1672,10 +2146,10 @@
    "kind": "text",
    "name": "Ink on a pillar",
    "phases": [
-    "complete"
+    "after"
    ],
    "at": [
-    -72.9,
+    -72.75,
     -9.5,
     5.2
    ],
@@ -1709,7 +2183,7 @@
    "kind": "text",
    "name": "Paintings nobody saw",
    "phases": [
-    "complete"
+    "after"
    ],
    "at": [
     -46.4,
@@ -1745,7 +2219,7 @@
    "kind": "text",
    "name": "Two leaves of gold",
    "phases": [
-    "complete"
+    "after"
    ],
    "at": [
     14.1,
@@ -1814,435 +2288,294 @@
   }
  ],
  "path": {
-  "complete": [
+  "building": [
    {
-    "title": "From the temple grounds",
+    "id": "landing",
+    "title": "Stone from the mountain",
     "at": [
-     -70,
-     -112
+     9.4,
+     -424.5
     ],
     "look": [
-     -45,
-     -86,
-     5
+     15.5,
+     -440,
+     -0.6
     ],
     "via": [],
     "lens": 1,
-    "text": "Angkor Wat was a temple, and also a place where people lived. Around it lay many low mounds with homes on them. We will visit one carved wall first, and then one home. It is a dry afternoon in January, about the year 1150.",
+    "text": "This is Angkor, in the middle of Cambodia, on a February morning about the year 1130. Rafts of bamboo come in with blocks of sandstone. They were cut at the foot of Mount Kulen, more than thirty kilometres away. King Suryavarman the Second wants a temple for the god Vishnu, larger than any before it. Let us follow one stone.",
     "elements": [
-     "ground",
-     "terrace"
+     "raft",
+     "builders",
+     "elephants",
+     "moat"
     ],
-    "know": "A laser survey from the air showed the mounds and ponds under the trees, and digging showed that people lived on them. Angkor Wat is still a holy place today."
+    "know": "More than fifty old quarries were found below Mount Kulen, and traces of canals that lead here. The rafts and this landing are our picture."
    },
    {
-    "title": "The long gallery",
+    "id": "ramp",
+    "title": "Twelve people and one block",
     "at": [
-     -89,
-     -83.2
+     9.6,
+     -137
     ],
     "look": [
-     -60,
-     -83.0,
-     5
+     15.5,
+     -124,
+     3.2
     ],
     "via": [
      [
-      -99,
-      -102
+      12,
+      -416
      ],
      [
-      -99,
-      -92
+      12,
+      -394
      ],
-     [
-      -99,
-      -83.2
-     ]
-    ],
-    "lens": 1,
-    "text": "This passage is less than two and a half metres wide, so everyone walks close to the carvings. The pillars let in light from the south. Above you hangs a wooden ceiling with golden lotus flowers.",
-    "elements": [
-     "gallery-walls",
-     "gallery-ceiling"
-    ],
-    "know": "The walls, pillars and stone roof still stand. The wooden ceiling is gone. A few remains of it were found, and we rebuilt it from them. Its colours are our guess."
-   },
-   {
-    "title": "A king gathers his army",
-    "at": [
-     -83.4,
-     -83.9
-    ],
-    "look": [
-     -82.9,
-     -82,
-     5.5
-    ],
-    "via": [],
-    "lens": 1,
-    "text": "King Suryavarman the Second sits on a mountain under many parasols. Below him walk the women of the palace. The words beside him say that he stays on Mount Shivapada to gather his army.",
-    "elements": [
-     "relief",
-     "captions"
-    ],
-    "know": "The words use a name that the king received only after his death. So they were probably cut after he died. We carved this wall from photographs of the real one. The depth is our estimate.",
-    "shows": [
-     {
-      "on": "The words use",
-      "find": "k298-2"
-     }
-    ]
-   },
-   {
-    "title": "Count the parasols",
-    "at": [
-     -40,
-     -83.6
-    ],
-    "look": [
-     -40,
-     -82,
-     5
-    ],
-    "via": [],
-    "lens": 1,
-    "text": "The king comes again, now on his war elephant. More parasols mean a higher rank, and the king has fifteen. Beside many of the chiefs, small lines of Old Khmer give their names.",
-    "elements": [
-     "relief",
-     "captions"
-    ],
-    "know": "There are 28 of these short texts on the wall. The words here are the real ones, but the letters come from a modern typeface. Which chief has which name is partly our guess.",
-    "shows": [
-     {
-      "on": "There are 28",
-      "find": "k298-17"
-     }
-    ]
-   },
-   {
-    "title": "The carvers",
-    "at": [
-     -24.6,
-     -83.6
-    ],
-    "look": [
-     -22.8,
-     -82.2,
-     4.6
-    ],
-    "via": [],
-    "lens": 1,
-    "text": "Two carvers are finishing the wall. First they drew the figures on the smooth stone. Then they cut round them, gave them body, and at last cut the jewels and leaves with a fine chisel.",
-    "elements": [
-     "people",
-     "relief-fill"
-    ],
-    "know": "Unfinished walls at another temple, the Bayon, show these steps. That men were still at work on this wall in 1150 is our guess."
-   },
-   {
-    "title": "The sacred fire",
-    "at": [
-     -18,
-     -83.6
-    ],
-    "look": [
-     -18,
-     -82,
-     5
-    ],
-    "via": [],
-    "lens": 1,
-    "text": "On the real wall, priests come next, ringing small bells. The royal priest is carried behind the ark of the sacred fire, and musicians and jesters go before it.",
-    "elements": [
-     "relief-fill",
-     "captions"
-    ],
-    "know": "Two short texts name the royal priest and the sacred fire. We have no straight picture of this part, so what you see on the stone here is repeated from other parts of the wall.",
-    "shows": [
-     {
-      "on": "Two short texts",
-      "find": "k298-22"
-     }
-    ]
-   },
-   {
-    "title": "Who were the Syam Kuk?",
-    "at": [
-     0.9,
-     -83.6
-    ],
-    "look": [
-     1.1,
-     -82,
-     5.1
-    ],
-    "via": [],
-    "lens": 1,
-    "text": "At the head of the army march soldiers with feathers in their hair and skirts shaped like bells. The words call them the Syam Kuk. They came to fight beside the Khmer.",
-    "elements": [
-     "relief",
-     "captions"
-    ],
-    "know": "The name survives on the wall. Many people have read it as Siamese, but who they were is still debated.",
-    "shows": [
-     {
-      "on": "The name survives",
-      "find": "k298-27"
-     }
-    ]
-   },
-   {
-    "title": "Two roads",
-    "at": [
-     28.4,
-     -83.8
-    ],
-    "look": [
-     26.6,
-     -82,
-     5.4
-    ],
-    "via": [
      [
       14,
-      -83.2
+      -300
+     ],
+     [
+      14,
+      -200
+     ],
+     [
+      10,
+      -160
      ]
     ],
     "lens": 1,
-    "text": "Another wall begins here, sixty metres long. It shows what happens after death. Two roads lead up to the heavens, and people walk there calmly. One road leads down to the hells, and there the dead are dragged along.",
+    "text": "A block like this weighs more than a big elephant can carry. Twelve people pull, two push from behind, and wooden rollers turn under it. Then they rest, carry the rollers to the front, and pull again. The temple needs hundreds of thousands of blocks. For each of them, somebody bent their back.",
     "elements": [
-     "story-wall",
-     "captions"
+     "yard",
+     "builders",
+     "rising"
     ],
-    "know": "Old Khmer words beside the roads name them. We carved this from photographs of the real wall. Where we had no straight photograph the panels repeat, and their cards say so.",
-    "shows": [
-     {
-      "on": "Old Khmer words",
-      "find": "k299-roads"
-     }
-    ]
+    "know": "How the stones went up is not known. No text tells it and no carving shows it. A long ramp of earth is one good guess, and we chose it."
    },
    {
-    "title": "The judge of the dead",
+    "id": "holes",
+    "title": "Holes the size of a toe",
     "at": [
-     36.2,
-     -83.9
+     -4,
+     -114.9
     ],
     "look": [
-     36.2,
-     -82,
-     5.6
-    ],
-    "via": [],
-    "lens": 1,
-    "text": "This is Yama, who judges the dead. He has many arms and rides on a buffalo. Two helpers, Dharma and Chitragupta, know what each person did. With their word, some go up and some are thrown down.",
-    "elements": [
-     "story-wall",
-     "captions"
-    ],
-    "know": "The three names are cut into the real wall. The story comes from India, but the clothes, the fans and the parasols are those of the Khmer court.",
-    "shows": [
-     {
-      "on": "The three names",
-      "find": "k299-yama"
-     }
-    ]
-   },
-   {
-    "title": "What was a crime?",
-    "at": [
-     47.6,
-     -83.9
-    ],
-    "look": [
-     47,
-     -82,
-     4.9
-    ],
-    "via": [],
-    "lens": 1,
-    "text": "Each hell has its own fault. People who destroyed gardens, houses, ponds and wells have their bones broken. Others felled trees without need, or stole umbrellas and sandals. And officials who stole from the poor have a hell of their own.",
-    "elements": [
-     "story-wall",
-     "story-fill",
-     "captions"
-    ],
-    "know": "All this stands in the short texts on the wall. There are thirty two hells and thirty seven heavens. Nobody stays for ever, because after its time in hell a soul is born again.",
-    "shows": [
-     {
-      "on": "All this stands",
-      "find": "k299-14"
-     }
-    ]
-   },
-   {
-    "title": "A snake for a rope",
-    "at": [
-     102.5,
-     -74.8
-    ],
-    "look": [
-     100.9,
-     -76,
-     5.3
+     -4,
+     -112.2,
+     0.45
     ],
     "via": [
-     [
-      88,
-      -83.2
-     ],
-     [
-      102.2,
-      -83.4
-     ]
-    ],
-    "lens": 1,
-    "text": "We have turned the corner. On this wall a giant snake is used as a rope. Demons pull at its head, ninety two of them. The large one who holds the heads has many heads himself. He is probably Ravana, king of the demons.",
-    "elements": [
-     "story-wall",
-     "story-fill"
-    ],
-    "know": "Ravana does not belong to this story in the old Indian books. A photographer who studied the wall calls him a Khmer addition. So the Khmer told the story in their own way."
-   },
-   {
-    "title": "The Sea of Milk",
-    "at": [
-     102.55,
-     -53.9
-    ],
-    "look": [
-     100.9,
-     -53.9,
-     5.4
-    ],
-    "via": [],
-    "lens": 1,
-    "text": "Vishnu stands in the middle. Gods and demons turn a mountain in the Sea of Milk, and a turtle carries the mountain on its back. They pull for more than a thousand years, to win a drink that keeps death away. Heavenly dancers are born from the foam.",
-    "elements": [
-     "story-wall",
-     "story-fill"
-    ],
-    "know": "Glaize, who cared for these temples, counted eighty eight gods on the right side. At their end stands the monkey Hanuman. In the story poison comes up first, and the god Shiva drinks it to save the world."
-   },
-   {
-    "title": "A family home",
-    "at": [
-     -62,
-     -166
-    ],
-    "look": [
-     -66,
-     -176,
-     1.3
-    ],
-    "via": [
-     [
-      102.3,
-      -83
-     ],
-     [
-      102.3,
-      -100
-     ],
-     [
-      99,
-      -105.7
-     ],
-     [
-      20,
-      -105.8
-     ],
-     [
-      15.5,
-      -110
-     ],
-     [
-      15.5,
-      -125
-     ],
-     [
-      15.5,
-      -131
-     ],
      [
       10,
       -148.5
      ],
      [
-      -20,
-      -152
+      4,
+      -140
      ],
      [
-      -44,
-      -166
+      4,
+      -122
      ]
     ],
-    "lens": 1,
-    "text": "Now a home in the temple grounds. It stands on a mound that keeps it dry in the rains. By the hearth an old man stirs the soup. Three stones, one pot for rice and one for soup are all the kitchen needs.",
+    "lens": 1.25,
+    "text": "Look at the small round holes in these blocks. Workers put short wooden rods into them, and tied their ropes to the rods. When the stone lay in its place, the holes had no more use, and many can still be seen. An old story explains them in another way. The god Indra built this temple, it says, and the holes are the marks of his fingers.",
     "elements": [
-     "mound",
-     "house",
-     "hearth",
-     "people"
+     "yard",
+     "builders"
     ],
-    "know": "Diggers found mounds like this one, with cooking pots, water jars and holes of posts. A Chinese visitor described such a hearth in 1296. The shape of the house is our best guess."
+    "know": "A Khmer archaeologist, Im Sokrithy, describes the holes as about the size of a toe. The story of Indra is still told."
    },
    {
-    "title": "Rice and cotton",
+    "id": "rubbing",
+    "title": "No mortar",
     "at": [
-     -63.4,
-     -177.4
+     -26,
+     -110.4
     ],
     "look": [
-     -68,
-     -179.2,
-     0.4
+     -26,
+     -106.6,
+     0.95
     ],
     "via": [
      [
-      -63.4,
-      -170
+      -14,
+      -115.2
      ]
     ],
-    "lens": 1,
-    "text": "A woman pounds rice in a wooden mortar to free it from its husk. In the shade under the house another woman weaves. Her loom is tied to a post at one end and round her waist at the other.",
+    "lens": 1.1,
+    "text": "Between these stones there will be nothing to hold them, no mortar at all. So they must fit. The upper block is pushed to and fro on the lower one, with sand and water, until the two faces match. It takes hours. The joint will be so fine that after nine hundred years it is hard to slip a sheet of paper into it.",
     "elements": [
-     "housework",
-     "people"
+     "yard",
+     "builders"
     ],
-    "know": "Rice husks and cotton seeds were found in the soil of the temple grounds. The mortar and the loom are described by the Chinese visitor. The people and their clothes are our picture."
+    "know": "That the faces were ground against each other can be seen on the stones themselves. The bars and the stand are our guess."
    },
    {
-    "title": "The pond and the garden",
+    "id": "gallery",
+    "title": "Every step at once",
     "at": [
-     -54,
-     -163
+     -33.4,
+     -100.6
     ],
     "look": [
-     -48,
-     -158,
-     0
+     -42,
+     -83,
+     4.6
     ],
     "via": [
      [
-      -63.4,
-      -170
-     ],
-     [
-      -60,
-      -166
+      -31,
+      -104
      ]
     ],
     "lens": 1,
-    "text": "Most mounds had a pond beside them, to the north-east. Around the house grow bananas, palms, citrus and long pepper. So we know some of what this family may have grown and eaten.",
+    "text": "Read this gallery from right to left. On the right there is only red laterite, a rough stone full of holes. It makes the inside. Then comes a skin of grey sandstone. On the left the wall is up, and the first pillars stand. That wall is smooth and empty. Masons built it, and they will probably never meet the people who carve it.",
     "elements": [
-     "pond",
-     "garden"
+     "rising",
+     "yard",
+     "builders"
     ],
-    "know": "Tiny remains of these plants were found in the soil. Where each plant stood is not known, and the lotus comes from the Chinese visitor."
+    "know": "Laterite inside and sandstone outside is how the temple is really made. That the work moved from one end to the other is our choice, so that you can see each step."
    },
    {
+    "id": "nobody",
+    "title": "Who were they?",
+    "at": [
+     7.2,
+     -151.5
+    ],
+    "look": [
+     14,
+     -122,
+     3
+    ],
+    "via": [
+     [
+      -22,
+      -112
+     ],
+     [
+      -6,
+      -117
+     ],
+     [
+      4,
+      -124
+     ],
+     [
+      4,
+      -140
+     ]
+    ],
+    "lens": 1,
+    "text": "We know the king by name. We know his battles and his titles. About the people on this ramp we know nothing. Were they farmers who came after the harvest? Were they paid, or called, or forced? How many were hurt? No stone tells it. So when someone says how many workers there were, ask how they know.",
+    "elements": [
+     "builders",
+     "yard"
+    ],
+    "know": "Numbers that you may read, such as three hundred thousand workers, have no old source that we could find."
+   },
+   {
+    "id": "middle",
+    "title": "Under the middle tower",
+    "at": [
+     2.6,
+     -17.4
+    ],
+    "look": [
+     13.5,
+     -2,
+     25
+    ],
+    "via": [
+     [
+      15.5,
+      -150
+     ],
+     [
+      13.4,
+      -140
+     ],
+     [
+      13.2,
+      -120
+     ],
+     [
+      13.2,
+      -80
+     ],
+     [
+      14.6,
+      -54
+     ],
+     [
+      14.1,
+      -44
+     ],
+     [
+      14.1,
+      -34
+     ],
+     [
+      8,
+      -28
+     ]
+    ],
+    "lens": 1,
+    "text": "This is the highest floor, and the middle tower has just begun. It will rise more than sixty metres above the road. The king was young when he took the throne. An inscription says that he leapt onto the head of an enemy king’s elephant and killed him. Now he is building the house where his god will live. He may not live to see it finished.",
+    "elements": [
+     "rising",
+     "yard",
+     "builders"
+    ],
+    "know": "He became king in 1113. How long the building took is not known. Thirty years or more is a common estimate."
+   },
+   {
+    "id": "empty-corner",
+    "title": "The last corner",
+    "at": [
+     47.4,
+     22
+    ],
+    "look": [
+     99,
+     56,
+     2.5
+    ],
+    "via": [
+     [
+      8,
+      -28
+     ],
+     [
+      24,
+      -13
+     ],
+     [
+      32,
+      0
+     ],
+     [
+      42,
+      14
+     ]
+    ],
+    "lens": 1.7,
+    "text": "Look down to the far corner, in the north-east. There the walls have hardly left the ground. Remember that corner. It will be built, but it will stand smooth and empty, long after the king and his masons are gone. A work as large as this is never the work of one life.",
+    "elements": [
+     "rising"
+    ],
+    "know": "Two walls in that corner were indeed left without carving. That they were also the last to be built is our guess."
+   }
+  ],
+  "complete": [
+   {
+    "id": "west-front",
     "title": "The west front",
     "at": [
      -176,
@@ -2253,49 +2586,17 @@
      -2,
      13
     ],
-    "via": [
-     [
-      -44,
-      -166
-     ],
-     [
-      -20,
-      -152
-     ],
-     [
-      10,
-      -148.5
-     ],
-     [
-      15.5,
-      -131
-     ],
-     [
-      15.5,
-      -125
-     ],
-     [
-      12,
-      -107
-     ],
-     [
-      -139,
-      -107
-     ],
-     [
-      -160,
-      -60
-     ]
-    ],
+    "via": [],
     "lens": 1,
-    "text": "This is the great front of the temple. A stone road, three hundred and fifty metres long, runs to it from the western gates. Three galleries rise one behind the other, and five towers stand above them.",
+    "text": "This is Angkor Wat, in Cambodia, on a dry January afternoon about the year 1150. It is a house for the god Vishnu, and the largest temple the Khmer ever built. Five towers stand for Mount Meru, the mountain of the gods. The moat round it is the ocean at the edge of the world. The king who wanted it, Suryavarman the Second, has probably just died.",
     "elements": [
      "temple",
      "precinct"
     ],
-    "know": "The road, the galleries and the towers still stand. Some of the towers have lost their tops, and we drew those whole."
+    "know": "The road, the galleries and the towers still stand. Some towers have lost their tops, and we drew those whole. The year of the king’s death is not known. He is last heard of about 1150."
    },
    {
+    "id": "cousins-war",
     "title": "A war between cousins",
     "at": [
      -100.2,
@@ -2338,7 +2639,7 @@
      "story-wall",
      "story-fill"
     ],
-    "know": "The poem is far older than the temple. But the carvers knew real armies, so the wall also shows how Khmer soldiers looked. Some spots shine like bronze, perhaps from the hands of many visitors.",
+    "know": "The poem is far older than the temple. But the carvers knew real armies, so the wall also shows how Khmer soldiers looked. We carved all these walls anew, after the real ones. No figure is a copy.",
     "shows": [
      {
       "on": "Some spots shine",
@@ -2347,6 +2648,7 @@
     ]
    },
    {
+    "id": "lanka",
     "title": "Monkeys against a demon king",
     "at": [
      -100.2,
@@ -2382,6 +2684,7 @@
     ]
    },
    {
+    "id": "covered-walks",
     "title": "Covered walks",
     "at": [
      -83,
@@ -2410,54 +2713,21 @@
     "know": "The walks and the tanks still stand. Whether the tanks ever held water is not certain, so we show them dry. The wooden ceiling is gone, but pieces of it were found."
    },
    {
-    "title": "A son from Japan",
-    "at": [
-     -74.6,
-     -7.6
-    ],
-    "look": [
-     -72.6,
-     -10,
-     5.2
-    ],
-    "via": [
-     [
-      -78,
-      -0.2
-     ],
-     [
-      -74.6,
-      -3
-     ]
-    ],
-    "lens": 1,
-    "text": "Nearly five hundred years after our scene, in 1632, a man called Morimoto came here from Japan by sea. He brought four images of the Buddha. He prayed for his father, and for his mother, who had died. Then he wrote it down in ink on a pillar.",
-    "elements": [
-     "temple"
-    ],
-    "know": "Fourteen such Japanese texts are known in this temple. By then it was a Buddhist temple, and pilgrims came from far away. We leave the pillars clean, because our scene is much earlier.",
-    "shows": [
-     {
-      "on": "Fourteen such",
-      "find": "morimoto"
-     }
-    ]
-   },
-   {
+    "id": "middle-chamber",
     "title": "The middle chamber",
     "at": [
-     10.4,
+     8.8,
      0
     ],
     "look": [
      14.1,
      0,
-     21.2
+     22.5
     ],
     "via": [
      [
-      -74.6,
-      -3
+      -78,
+      -0.2
      ],
      [
       -74.6,
@@ -2481,13 +2751,15 @@
      ]
     ],
     "lens": 1,
-    "text": "We are now at the top, under the highest tower. The room in the middle is small, less than five metres wide. Here stood the statue of a god, most likely Vishnu. The room was open on four sides.",
+    "text": "We are at the top, under the highest tower. The room in the middle is small, less than five metres wide. This is what all the stone outside is for. Here stands Vishnu, who keeps the world in balance. In his four hands he holds a disc, a shell, the earth and a club. Only a few people were ever allowed to stand where you stand now.",
     "elements": [
+     "vishnu",
      "temple"
     ],
-    "know": "The statue is gone. Later, Buddhist monks closed the four openings with stone, and one was opened again in 1908. The plain base here is our guess."
+    "know": "The real statue is lost, and nobody described it. That it was Vishnu is the common view. This figure is ours, made in the Khmer way."
    },
    {
+    "id": "from-the-top",
     "title": "From the top",
     "at": [
      -16.6,
@@ -2508,69 +2780,1318 @@
      "land"
     ],
     "know": "The stairs, the road and the moat are real. The homes, the trees and the fields are our picture of the land at that time."
-   }
-  ],
-  "building": [
+   },
    {
-    "title": "x",
+    "id": "long-gallery",
+    "title": "The long gallery",
     "at": [
-     -70,
-     -112
+     -89,
+     -83.2
     ],
     "look": [
-     -45,
-     -86,
+     -60,
+     -83.0,
+     5
+    ],
+    "via": [
+     [
+      -17,
+      0
+     ],
+     [
+      -30,
+      0
+     ],
+     [
+      -48,
+      -0.2
+     ],
+     [
+      -60,
+      -0.2
+     ],
+     [
+      -74.6,
+      -0.2
+     ],
+     [
+      -88,
+      -0.2
+     ],
+     [
+      -99.9,
+      -0.4
+     ],
+     [
+      -99.9,
+      -30
+     ],
+     [
+      -99.9,
+      -76
+     ],
+     [
+      -99.4,
+      -83.2
+     ]
+    ],
+    "lens": 1,
+    "text": "This passage is less than two and a half metres wide, so everyone walks close to the carvings. The pillars let in light from the south. Above you hangs a wooden ceiling with golden lotus flowers.",
+    "elements": [
+     "gallery-walls",
+     "gallery-ceiling"
+    ],
+    "know": "The walls, pillars and stone roof still stand. The wooden ceiling is gone. A few remains of it were found, and we rebuilt it from them. Its colours are our guess."
+   },
+   {
+    "id": "king-on-mountain",
+    "title": "A king gathers his army",
+    "at": [
+     -83.4,
+     -83.9
+    ],
+    "look": [
+     -82.9,
+     -82,
+     5.5
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "King Suryavarman the Second sits on a mountain under many parasols. Below him walk the women of the palace. The words beside him say that he stays on Mount Shivapada to gather his army.",
+    "elements": [
+     "relief",
+     "captions"
+    ],
+    "know": "The words use a name that the king received only after his death. So they were probably cut after he died.",
+    "shows": [
+     {
+      "on": "The words use",
+      "find": "k298-2"
+     }
+    ]
+   },
+   {
+    "id": "parasols",
+    "title": "Count the parasols",
+    "at": [
+     -40,
+     -83.6
+    ],
+    "look": [
+     -40,
+     -82,
      5
     ],
     "via": [],
     "lens": 1,
-    "text": "x",
+    "text": "The king comes again, now on his war elephant. More parasols mean a higher rank, and the king has fifteen. Beside many of the chiefs, small lines of Old Khmer give their names.",
     "elements": [
-     "ground"
+     "relief",
+     "captions"
     ],
-    "know": "x"
+    "know": "There are 28 of these short texts on the wall. The words here are the real ones, but the letters come from a modern typeface. Which chief has which name is partly our guess.",
+    "shows": [
+     {
+      "on": "There are 28",
+      "find": "k298-17"
+     }
+    ]
+   },
+   {
+    "id": "carvers",
+    "title": "The carvers",
+    "at": [
+     -24.6,
+     -83.6
+    ],
+    "look": [
+     -22.8,
+     -82.2,
+     4.6
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "Two carvers are finishing the wall. First they drew the figures on the smooth stone. Then they cut round them, gave them body, and at last cut the jewels and leaves with a fine chisel.",
+    "elements": [
+     "people",
+     "relief-fill"
+    ],
+    "know": "Unfinished walls at another temple, the Bayon, show these steps. That men were still at work on this wall in 1150 is our guess."
+   },
+   {
+    "id": "sacred-fire",
+    "title": "The sacred fire",
+    "at": [
+     -18,
+     -83.6
+    ],
+    "look": [
+     -18,
+     -82,
+     5
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "Further along the real wall go the priests, ringing small bells. The royal priest is carried behind the ark of the sacred fire, and musicians and jesters go before it. War was also a ceremony.",
+    "elements": [
+     "relief-fill",
+     "captions"
+    ],
+    "know": "Two short texts name the royal priest and the sacred fire. We did not carve this part one figure at a time, so what you see here is repeated from other parts of the wall.",
+    "shows": [
+     {
+      "on": "Two short texts",
+      "find": "k298-22"
+     }
+    ]
+   },
+   {
+    "id": "syam-kuk",
+    "title": "Who were the Syam Kuk?",
+    "at": [
+     0.9,
+     -83.6
+    ],
+    "look": [
+     1.1,
+     -82,
+     5.1
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "At the head of the army march soldiers with feathers in their hair and skirts shaped like bells. The words call them the Syam Kuk. They came to fight beside the Khmer.",
+    "elements": [
+     "relief",
+     "captions"
+    ],
+    "know": "The name survives on the wall. Many people have read it as Siamese, but who they were is still debated.",
+    "shows": [
+     {
+      "on": "The name survives",
+      "find": "k298-27"
+     }
+    ]
+   },
+   {
+    "id": "two-roads",
+    "title": "Two roads",
+    "at": [
+     28.4,
+     -83.8
+    ],
+    "look": [
+     26.6,
+     -82,
+     5.4
+    ],
+    "via": [
+     [
+      14,
+      -83.2
+     ]
+    ],
+    "lens": 1,
+    "text": "Another wall begins here, sixty metres long. It shows what happens after death. Two roads lead up to the heavens, and people walk there calmly. One road leads down to the hells, and there the dead are dragged along.",
+    "elements": [
+     "story-wall",
+     "captions"
+    ],
+    "know": "Old Khmer words beside the roads name them. There are thirty six such texts on this wall.",
+    "shows": [
+     {
+      "on": "Old Khmer words",
+      "find": "k299-roads"
+     }
+    ]
+   },
+   {
+    "id": "judge",
+    "title": "The judge of the dead",
+    "at": [
+     36.2,
+     -83.9
+    ],
+    "look": [
+     36.2,
+     -82,
+     5.6
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "This is Yama, who judges the dead. He has many arms and rides on a buffalo. Two helpers, Dharma and Chitragupta, know what each person did. With their word, some go up and some are thrown down.",
+    "elements": [
+     "story-wall",
+     "captions"
+    ],
+    "know": "The three names are cut into the real wall. The story comes from India, but the clothes, the fans and the parasols are those of the Khmer court.",
+    "shows": [
+     {
+      "on": "The three names",
+      "find": "k299-yama"
+     }
+    ]
+   },
+   {
+    "id": "crimes",
+    "title": "What was a crime?",
+    "at": [
+     47.6,
+     -83.9
+    ],
+    "look": [
+     47,
+     -82,
+     4.9
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "Each hell has its own fault. People who destroyed gardens, houses, ponds and wells have their bones broken. Others felled trees without need, or stole umbrellas and sandals. And officials who stole from the poor have a hell of their own.",
+    "elements": [
+     "story-wall",
+     "story-fill",
+     "captions"
+    ],
+    "know": "All this stands in the short texts on the wall. There are thirty two hells and thirty seven heavens. Nobody stays for ever, because after its time in hell a soul is born again.",
+    "shows": [
+     {
+      "on": "All this stands",
+      "find": "k299-14"
+     }
+    ]
+   },
+   {
+    "id": "snake-rope",
+    "title": "A snake for a rope",
+    "at": [
+     102.5,
+     -74.8
+    ],
+    "look": [
+     100.9,
+     -76,
+     5.3
+    ],
+    "via": [
+     [
+      88,
+      -83.2
+     ],
+     [
+      102.2,
+      -83.4
+     ]
+    ],
+    "lens": 1,
+    "text": "We have turned the corner. On this wall a giant snake is used as a rope. Demons pull at its head, ninety two of them. The large one who holds the heads has many heads himself. He is probably Ravana, king of the demons.",
+    "elements": [
+     "story-wall",
+     "story-fill"
+    ],
+    "know": "Ravana does not belong to this story in the old Indian books. Someone who studied the wall closely calls him a Khmer addition. So the Khmer told the story in their own way."
+   },
+   {
+    "id": "sea-of-milk",
+    "title": "The Sea of Milk",
+    "at": [
+     102.55,
+     -53.9
+    ],
+    "look": [
+     100.9,
+     -53.9,
+     5.4
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "Vishnu stands in the middle. Gods and demons turn a mountain in the Sea of Milk, and a turtle carries the mountain on its back. They pull for more than a thousand years, to win a drink that keeps death away. Heavenly dancers are born from the foam.",
+    "elements": [
+     "story-wall",
+     "story-fill"
+    ],
+    "know": "Glaize, who cared for these temples, counted eighty eight gods on the right side. At their end stands the monkey Hanuman. In the story poison comes up first, and the god Shiva drinks it to save the world."
+   },
+   {
+    "id": "bare-walls",
+    "title": "Two empty walls",
+    "at": [
+     102.6,
+     52
+    ],
+    "look": [
+     99.3,
+     56,
+     5.2
+    ],
+    "via": [
+     [
+      102.55,
+      -30
+     ],
+     [
+      102.4,
+      0
+     ],
+     [
+      102.4,
+      30
+     ]
+    ],
+    "lens": 1,
+    "text": "We are in the north-east corner, and here the pictures stop. This wall is smooth. So is the next one, round the corner. Nobody wrote down why. Perhaps the king died and the money went elsewhere. Perhaps the carvers were sent to another place. Put your hand near the stone. It is ready, and it is waiting for somebody.",
+    "elements": [
+     "temple"
+    ],
+    "know": "Two walls here were left without pictures. We know it because carvers of a much later time wrote on them that they had finished the work."
+   },
+   {
+    "id": "family-home",
+    "title": "A family home",
+    "at": [
+     -62,
+     -166
+    ],
+    "look": [
+     -66,
+     -176,
+     1.3
+    ],
+    "via": [
+     [
+      102.4,
+      30
+     ],
+     [
+      102.4,
+      0
+     ],
+     [
+      102.55,
+      -30
+     ],
+     [
+      102.3,
+      -83
+     ],
+     [
+      102.3,
+      -100
+     ],
+     [
+      99,
+      -105.7
+     ],
+     [
+      20,
+      -105.8
+     ],
+     [
+      15.5,
+      -110
+     ],
+     [
+      15.5,
+      -125
+     ],
+     [
+      15.5,
+      -131
+     ],
+     [
+      10,
+      -148.5
+     ],
+     [
+      -20,
+      -152
+     ],
+     [
+      -44,
+      -166
+     ]
+    ],
+    "lens": 1,
+    "text": "Now a home in the temple grounds. Cooks, sweepers, dancers and their families lived in rows of houses like this. It stands on a mound that keeps it dry in the rains. By the hearth an old man stirs the soup. Three stones, one pot for rice and one for soup are all the kitchen needs.",
+    "elements": [
+     "mound",
+     "house",
+     "hearth",
+     "people"
+    ],
+    "know": "Diggers found mounds like this one, with cooking pots, water jars and holes of posts. A Chinese visitor described such a hearth in 1296. The shape of the house is our best guess."
+   },
+   {
+    "id": "rice-and-cotton",
+    "title": "Rice and cotton",
+    "at": [
+     -63.4,
+     -177.4
+    ],
+    "look": [
+     -68,
+     -179.2,
+     0.4
+    ],
+    "via": [
+     [
+      -63.4,
+      -170
+     ]
+    ],
+    "lens": 1,
+    "text": "A woman pounds rice in a wooden mortar to free it from its husk. In the shade under the house another woman weaves. Her loom is tied to a post at one end and round her waist at the other.",
+    "elements": [
+     "housework",
+     "people"
+    ],
+    "know": "Rice husks and cotton seeds were found in the soil of the temple grounds. The mortar and the loom are described by the Chinese visitor. The people and their clothes are our picture."
+   },
+   {
+    "id": "pond-and-garden",
+    "title": "The pond and the garden",
+    "at": [
+     -54,
+     -163
+    ],
+    "look": [
+     -48,
+     -158,
+     0
+    ],
+    "via": [
+     [
+      -63.4,
+      -170
+     ],
+     [
+      -60,
+      -166
+     ]
+    ],
+    "lens": 1,
+    "text": "Most mounds had a pond beside them, to the north-east. Around the house grow bananas, palms, citrus and long pepper. A king can order a temple. But a temple lives only as long as somebody sweeps it, cooks in it and prays in it. People like these did that, and they stayed when the kings had gone.",
+    "elements": [
+     "pond",
+     "garden"
+    ],
+    "know": "Tiny remains of these plants were found in the soil, and people went on living on such mounds, with some breaks, for centuries. Where each plant stood is not known, and the lotus comes from the Chinese visitor."
    }
   ],
   "queen": [
    {
-    "title": "x",
+    "id": "white-banners",
+    "title": "Four hundred years later",
     "at": [
-     -70,
-     -112
+     -232,
+     -1
     ],
     "look": [
-     -45,
-     -86,
-     5
+     -104,
+     -1,
+     14
     ],
     "via": [],
     "lens": 1,
-    "text": "x",
+    "text": "It is the summer of 1577, in the rains, and Angkor Wat is more than four hundred years old. The kings of Cambodia live further south now. The great city around the temple is mostly forest and fields. But the temple was never left empty. It belongs to the Buddha now, and monks walk where the priests of Vishnu once walked. Today a queen is coming.",
     "elements": [
-     "ground"
+     "temple",
+     "precinct",
+     "banners",
+     "court"
     ],
-    "know": "x"
+    "know": "Digging shows that people lived inside the temple walls in these centuries too. The banners are our picture of a feast day."
+   },
+   {
+    "id": "monks-hall",
+    "title": "A hall of wood",
+    "at": [
+     -138.6,
+     38.2
+    ],
+    "look": [
+     -152,
+     46.4,
+     2.8
+    ],
+    "via": [
+     [
+      -218,
+      -1
+     ],
+     [
+      -186,
+      -1
+     ],
+     [
+      -181,
+      6
+     ],
+     [
+      -172,
+      24
+     ],
+     [
+      -146,
+      34
+     ]
+    ],
+    "lens": 1,
+    "text": "Beside the old stone stands a hall of wood. Here the monks eat, teach and sleep. Boys come to learn to read. Their books are strips of palm leaf, tied together with a string. The builders of the temple made houses of stone only for gods. People, even kings, lived in wood, and so nothing is left of their houses.",
+    "elements": [
+     "monastery",
+     "court"
+    ],
+    "know": "No trace of this hall was found. We placed one here because monks need such a house. Its form follows later halls in Cambodia."
+   },
+   {
+    "id": "thousand-buddhas",
+    "title": "The Thousand Buddhas",
+    "at": [
+     -83,
+     -0.2
+    ],
+    "look": [
+     -95,
+     -1.6,
+     4.5
+    ],
+    "via": [
+     [
+      -146,
+      30
+     ],
+     [
+      -160,
+      12
+     ],
+     [
+      -178,
+      -0.4
+     ],
+     [
+      -165,
+      -0.4
+     ],
+     [
+      -140,
+      -0.4
+     ],
+     [
+      -104,
+      -0.4
+     ]
+    ],
+    "lens": 1,
+    "text": "These are the covered walks between the first level and the second. Pilgrims have begun to bring images of the Buddha, of gold, lacquer, wood and stone. A poor family may bring a small one, a lord a large one. Each is a wish, for a dead mother, for a good next life. In time there will be so many that Cambodians call this place Preah Poan, the Thousand Buddhas.",
+    "elements": [
+     "buddhas",
+     "court"
+    ],
+    "know": "The gifts came over several hundred years. How many stood here in 1577 is not known. The images are ours, not copies."
+   },
+   {
+    "id": "finished-wall",
+    "title": "The empty walls",
+    "at": [
+     102.6,
+     52
+    ],
+    "look": [
+     99.3,
+     50,
+     5.3
+    ],
+    "via": [
+     [
+      -78,
+      -0.2
+     ],
+     [
+      -60,
+      -0.2
+     ],
+     [
+      -48,
+      -0.2
+     ],
+     [
+      -44,
+      -6
+     ],
+     [
+      -36,
+      -37
+     ],
+     [
+      -24,
+      -39.5
+     ],
+     [
+      8,
+      -39.5
+     ],
+     [
+      55,
+      -39.5
+     ],
+     [
+      57,
+      -6
+     ],
+     [
+      60,
+      0
+     ],
+     [
+      66,
+      0
+     ]
+    ],
+    "lens": 1,
+    "text": "Do you remember a smooth wall in the north-east corner? It has a picture now. In 1546 a king of Cambodia sent carvers here. The words they left say that the king of old had not finished two walls, and so they would do it. It took them eighteen years. The man in charge was called Mahadhara. Four hundred years lie between the masons of this wall and its carvers.",
+    "elements": [
+     "later-wall",
+     "later-fill"
+    ],
+    "know": "Two inscriptions on the walls give the dates, 1546 and 1564. The figures you see are ours, made after descriptions of the real wall."
+   },
+   {
+    "id": "other-hands",
+    "title": "Other hands",
+    "at": [
+     56,
+     85
+    ],
+    "look": [
+     54,
+     82.6,
+     5.2
+    ],
+    "via": [
+     [
+      102.6,
+      76
+     ],
+     [
+      101,
+      84.6
+     ],
+     [
+      92,
+      84.6
+     ]
+    ],
+    "lens": 1,
+    "text": "Look closely, and you may see that these are other hands. The rows are not so deep, and the same soldier comes again and again. Many visitors have called this wall poorer than the old ones. One can also see it in another way. These carvers had no great empire behind them. They had a promise, made by someone else, and they kept it.",
+    "elements": [
+     "later-wall",
+     "later-fill"
+    ],
+    "know": "That the late walls are less finely carved is an old judgement of scholars such as Glaize. The second thought is ours."
+   },
+   {
+    "id": "her-words",
+    "title": "A mother’s words",
+    "at": [
+     -4.0,
+     -0.55
+    ],
+    "look": [
+     -4.19,
+     1.17,
+     21.85
+    ],
+    "via": [
+     [
+      92,
+      84.6
+     ],
+     [
+      101,
+      84.6
+     ],
+     [
+      102.6,
+      76
+     ],
+     [
+      102.4,
+      52
+     ],
+     [
+      102.4,
+      2
+     ],
+     [
+      95.7,
+      -0.6
+     ],
+     [
+      86,
+      0
+     ],
+     [
+      66,
+      0
+     ],
+     [
+      52,
+      0
+     ],
+     [
+      42,
+      0
+     ],
+     [
+      34,
+      0
+     ],
+     [
+      22,
+      -0.0
+     ],
+     [
+      20,
+      0
+     ]
+    ],
+    "lens": 1.25,
+    "text": "We are back at the top. On this pillar, just west of the middle tower, a woman speaks. She is Sujata, the king’s mother. She writes that her son has rebuilt the temple of Preah Bisnulok, just as it was in days of old. She has seen it with her own eyes, and her heart is full of joy. Then she tells us what she did.",
+    "elements": [
+     "words",
+     "court"
+    ],
+    "know": "The real inscription has a date in the old calendar, a Saturday at the end of June 1577. We only show where the writing stands, not her real letters."
+   },
+   {
+    "id": "hair-and-lacquer",
+    "title": "She cut off her hair",
+    "at": [
+     -3.5,
+     -0.75
+    ],
+    "look": [
+     -7.3,
+     0.9,
+     21.2
+    ],
+    "via": [],
+    "lens": 1.15,
+    "text": "She cut off her long hair, the pride of a queen. She burned it to ash. The ash went into the lacquer, and the lacquer covered an image of the Buddha that she had made for this place. So something of her own body stays here. She asked for one thing: to be born in the time of the Buddha who is still to come, to hear him, and to be free.",
+    "elements": [
+     "offering",
+     "words",
+     "court"
+    ],
+    "know": "All this stands in her own words. The image is lost. How it looked, who was present and what she wore are our picture."
+   },
+   {
+    "id": "evening-west",
+    "title": "The same view",
+    "at": [
+     -16.6,
+     0
+    ],
+    "look": [
+     -110,
+     0,
+     5
+    ],
+    "via": [
+     [
+      -10,
+      0.0
+     ]
+    ],
+    "lens": 1,
+    "text": "This is the western door, and the sun goes down over the road. She must have stood here too. The queen mother did not build this temple, and she knew it. She repaired it, she gave it a part of herself, and she signed her name. That is another way to belong to a great work.",
+    "elements": [
+     "temple",
+     "precinct"
+    ],
+    "know": "The king had the middle tower gilded two years after her visit, and showed the temple his first son."
    }
   ],
   "after": [
    {
-    "title": "x",
+    "id": "ta-reach",
+    "title": "Ta Reach",
     "at": [
-     -70,
-     -112
+     -545.6,
+     -34.4
     ],
     "look": [
-     -45,
-     -86,
-     5
+     -539.4,
+     -33,
+     2.0
     ],
     "via": [],
     "lens": 1,
-    "text": "x",
+    "text": "This is Angkor Wat today, near the town of Siem Reap in Cambodia. We begin in the western gate, with the one whom many Cambodians greet first. The statue was made as the god Vishnu. People call him Ta Reach, a protector, and they come to ask for health, for work, for children. They bring incense, lotus flowers and food. Please walk softly here.",
     "elements": [
-     "ground"
+     "reach",
+     "now"
     ],
-    "know": "x"
+    "know": "The real statue is old, but its age is debated. Our figure is simpler, and it is not a copy."
+   },
+   {
+    "id": "head-fell",
+    "title": "The night the head fell",
+    "at": [
+     -543.9,
+     -30.8
+    ],
+    "look": [
+     -539.4,
+     -33,
+     2.9
+    ],
+    "via": [
+     [
+      -545,
+      -32.4
+     ]
+    ],
+    "lens": 1.3,
+    "text": "He has been broken and mended for centuries. In 1985 thieves came in the night to steal him. They cut through his neck, and the head fell to the floor with a loud bang. The police heard it, and the thieves ran. The head went to a museum, and he wore a copy made of cement. Years later the people here asked for his own head back, and they got it.",
+    "elements": [
+     "reach",
+     "now"
+    ],
+    "know": "Told by Long Nary, who works for APSARA, the Cambodian authority that cares for Angkor. The true head went back after 2003."
+   },
+   {
+    "id": "morning-pond",
+    "title": "Morning at the pond",
+    "at": [
+     -285.4,
+     58.6
+    ],
+    "look": [
+     -60,
+     8,
+     20
+    ],
+    "via": [
+     [
+      -545,
+      -32.4
+     ],
+     [
+      -545.5,
+      -2
+     ],
+     [
+      -548,
+      -1.2
+     ],
+     [
+      -541,
+      -1.2
+     ],
+     [
+      -523.5,
+      -0.9
+     ],
+     [
+      -505,
+      -0.9
+     ],
+     [
+      -300,
+      -0.9
+     ],
+     [
+      -299,
+      8
+     ],
+     [
+      -297,
+      40
+     ]
+    ],
+    "lens": 1,
+    "text": "Every morning people wait at this pond for the sun to rise behind the towers. They come from all over the world. For Cambodians it is more than a beautiful view. These towers stand on their flag. In a war, and after a time of terror when nearly two million people died, the flag changed again and again. The temple stayed on it.",
+    "elements": [
+     "temple",
+     "precinct",
+     "now"
+    ],
+    "know": "Angkor Wat has been on almost every flag of Cambodia since the 1800s. The number of the dead under the Khmer Rouge, from 1975 to 1979, is an estimate by historians."
+   },
+   {
+    "id": "son-from-japan",
+    "title": "A son from Japan",
+    "at": [
+     -74.6,
+     -7.6
+    ],
+    "look": [
+     -72.7,
+     -9.6,
+     5.2
+    ],
+    "via": [
+     [
+      -297,
+      40
+     ],
+     [
+      -299,
+      8
+     ],
+     [
+      -296,
+      -0.9
+     ],
+     [
+      -186,
+      -0.9
+     ],
+     [
+      -178,
+      -0.4
+     ],
+     [
+      -165,
+      -0.4
+     ],
+     [
+      -140,
+      -0.4
+     ],
+     [
+      -104,
+      -0.4
+     ],
+     [
+      -83,
+      -0.2
+     ],
+     [
+      -78,
+      -0.2
+     ],
+     [
+      -74.6,
+      -3
+     ]
+    ],
+    "lens": 1,
+    "text": "Now to the covered walks. In 1632 a man called Morimoto came here from Japan by sea. He brought four images of the Buddha. He prayed for his father, and for his mother, who had died. Then he wrote it in ink on this pillar. Soon after, Japan closed its harbours, and nobody could make such a journey any more. The ink is still here.",
+    "elements": [
+     "ink",
+     "buddhas"
+    ],
+    "know": "Fourteen such Japanese texts are known in this temple. The strokes that you see are ours. They only show where such writing stands."
+   },
+   {
+    "id": "fewer-buddhas",
+    "title": "Where are the thousand?",
+    "at": [
+     -84.2,
+     -0.2
+    ],
+    "look": [
+     -95,
+     1.4,
+     4.6
+    ],
+    "via": [
+     [
+      -74.6,
+      -3
+     ],
+     [
+      -78,
+      -0.2
+     ]
+    ],
+    "lens": 1,
+    "text": "Once many hundreds of images stood in this hall. In the war of the 1970s many were carried away to keep them safe, and others were broken or stolen. Only a few are left. But look at the mats. A monk still sits here and gives a blessing to whoever asks. He ties a red thread round your wrist, and you may be anybody.",
+    "elements": [
+     "buddhas",
+     "court"
+    ],
+    "know": "Restorers mended twenty three of the pillars in this hall in 2021. How the images stand here is ours."
+   },
+   {
+    "id": "refuge",
+    "title": "A refuge from the war",
+    "at": [
+     -100.0,
+     -46
+    ],
+    "look": [
+     -98.4,
+     -60,
+     5.0
+    ],
+    "via": [
+     [
+      -99.9,
+      -0.4
+     ],
+     [
+      -99.9,
+      -30
+     ]
+    ],
+    "lens": 1,
+    "text": "In the early 1970s there was war all around. Families from the villages took what they could carry and came here. They thought that nobody would shoot at Angkor Wat. They slept in these galleries, cooked on these floors, and hung their clothes between the pillars. The smoke began to harm the carvings, and in time they moved into simple houses near by. The old stones had been a home again.",
+    "elements": [
+     "temple",
+     "story-wall"
+    ],
+    "know": "A French scholar, Jean Boulbet, took photographs of them. How many people came is not certain."
+   },
+   {
+    "id": "gold-leaves",
+    "title": "Two leaves of gold",
+    "at": [
+     6.6,
+     0
+    ],
+    "look": [
+     11.2,
+     0,
+     21.8
+    ],
+    "via": [
+     [
+      -99.9,
+      -30
+     ],
+     [
+      -99.9,
+      -0.4
+     ],
+     [
+      -83,
+      -0.2
+     ],
+     [
+      -74.6,
+      -0.2
+     ],
+     [
+      -60,
+      -0.2
+     ],
+     [
+      -48,
+      -0.2
+     ],
+     [
+      -30,
+      0
+     ],
+     [
+      -17,
+      0
+     ],
+     [
+      -8,
+      0
+     ]
+    ],
+    "lens": 1.1,
+    "text": "Long ago monks closed the four doors of the middle chamber, and gave each a Buddha who stands and calms the world with his raised hands. In 1934 a dig went down under the tower, deep below this floor. At the bottom lay two round leaves of gold, no wider than a hand is long, with two white crystals. The builders had put them there, where no one would ever see them.",
+    "elements": [
+     "closed",
+     "temple"
+    ],
+    "know": "The dig was led by Henri Marchal. The shaft went down more than twenty metres. One door is open again today; we show all of them closed."
+   },
+   {
+    "id": "numbered-stones",
+    "title": "Stones with numbers",
+    "at": [
+     126.4,
+     30.0
+    ],
+    "look": [
+     121.5,
+     35.6,
+     0.6
+    ],
+    "via": [
+     [
+      -8,
+      0
+     ],
+     [
+      -10.4,
+      4
+     ],
+     [
+      -11,
+      12
+     ],
+     [
+      -11,
+      20
+     ],
+     [
+      -9,
+      25.4
+     ],
+     [
+      10,
+      25.4
+     ],
+     [
+      38,
+      25.4
+     ],
+     [
+      39,
+      12
+     ],
+     [
+      39,
+      0
+     ],
+     [
+      44,
+      0
+     ],
+     [
+      52,
+      0
+     ],
+     [
+      66,
+      0
+     ],
+     [
+      86,
+      0
+     ],
+     [
+      95.7,
+      -0.6
+     ],
+     [
+      104,
+      -0.6
+     ],
+     [
+      112,
+      -0.6
+     ],
+     [
+      118,
+      -0.6
+     ],
+     [
+      124,
+      4
+     ],
+     [
+      129,
+      16
+     ],
+     [
+      129.4,
+      28
+     ]
+    ],
+    "lens": 1,
+    "text": "Rain gets into the joints, and trees push the stones apart. So a stair is taken down, block by block. Each stone gets a number and waits here on the ground. The earth below is made firm, and then every block goes back to its own place. Look at the small round holes. They were made for the first builders, and this is the second time in nine hundred years that these stones are lifted.",
+    "elements": [
+     "repair",
+     "now"
+    ],
+    "know": "Cambodian teams of the APSARA authority have rebuilt stairs on the east and south sides since 2023. This workshop is our picture of such work."
+   },
+   {
+    "id": "people-of-angkor",
+    "title": "Those who stayed",
+    "at": [
+     108.6,
+     63.4
+    ],
+    "look": [
+     113.4,
+     62.5,
+     1.2
+    ],
+    "via": [
+     [
+      129.4,
+      28
+     ],
+     [
+      130,
+      48
+     ],
+     [
+      118,
+      60
+     ]
+    ],
+    "lens": 1,
+    "text": "More than a hundred thousand people live in the park of Angkor. Some of their families have been here for longer than anyone can say. Loun Lorng, a gardener and keeper, told a newspaper that five generations of his family had lived at Angkor. Living near a wonder also brings rules and worries, about houses, land and work. For them this is not a ruin. It is the place where their grandparents are buried.",
+    "elements": [
+     "now",
+     "trees"
+    ],
+    "know": "The man with the broom is not Loun Lorng. His words come from an article of the paper Cambodianess. The number of people is an estimate."
+   },
+   {
+    "id": "morning-wall",
+    "title": "The wall that was finished",
+    "at": [
+     102.6,
+     48.4
+    ],
+    "look": [
+     99.3,
+     53,
+     5.2
+    ],
+    "via": [
+     [
+      116,
+      63.6
+     ],
+     [
+      126,
+      46
+     ],
+     [
+      125,
+      8
+     ],
+     [
+      118,
+      -0.6
+     ],
+     [
+      108,
+      -0.6
+     ],
+     [
+      103,
+      -0.6
+     ],
+     [
+      102.4,
+      8
+     ],
+     [
+      102.4,
+      30
+     ]
+    ],
+    "lens": 1,
+    "text": "One last time we stand before the wall in the north-east corner. Most visitors walk past it. Masons raised it for a king they may never have seen. It stood empty for four hundred years. Then others came and carved it, who never met the ones who began. And today someone will sweep this floor, before the first visitors come. Nobody ever finished Angkor Wat. That may be why it is still alive.",
+    "elements": [
+     "later-wall",
+     "later-fill",
+     "now"
+    ],
+    "know": "The dates come from the inscriptions on the wall. The last thought is ours."
    }
   ]
  },
@@ -2746,6 +4267,94 @@
    "cite": "Michael Gunther, Hell Scene Angkor Wat 0740 and Raurava Hell Angkor Wat 0741, Wikimedia Commons",
    "url": "https://commons.wikimedia.org/wiki/File:Raurava_Hell_Angkor_Wat_0741.jpg",
    "note": "CC BY-SA 4.0. Changed: two carved panels were made from them, and those panels are shared under the same licence."
+  },
+  {
+   "id": "holes",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Why temple stones have holes and locks, Cambodianess, with Im Sokrithy of the APSARA National Authority",
+   "url": "https://cambodianess.com/index.php/article/why-temple-stones-have-holes-and-locks",
+   "note": "On the round holes, the wooden rods and the legend of Indra’s fingers."
+  },
+  {
+   "id": "uchida2013",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Etsuo Uchida and Ichita Shimoda, Quarries and transportation routes of Angkor monument sandstone blocks, Journal of Archaeological Science 40, 2013; reported by Live Science",
+   "url": "https://www.livescience.com/24440-angkor-wat-canals.html",
+   "note": "More than fifty quarries at the foot of Mount Kulen and a shorter way by canal. We read the report, not the paper itself."
+  },
+  {
+   "id": "walker",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Trent Walker, on the Middle Khmer inscriptions of Angkor Wat, Hualin International Journal of Buddhist Studies 8.2, pp. 154-163",
+   "url": "https://glorisunglobalnetwork.org/wp-content/uploads/2026/02/hualin8.2_walker.pdf",
+   "note": "Translates the words of the queen mother. We retell them in our own words."
+  },
+  {
+   "id": "kim",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Jinah Kim, Unfinished business: Buddhist reuse of Angkor Wat and its historical and political significance, pp. 78-89",
+   "url": "https://courtauld.ac.uk/wp-content/uploads/2022/06/JinahKimAngkorWat.pdf",
+   "note": "On the two late walls, their dates and the kings of the 1500s."
+  },
+  {
+   "id": "tareach",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Protecting the Angkor protector, Cambodianess, with Long Nary of the APSARA National Authority",
+   "url": "https://cambodianess.com/article/protecting-the-angkor-protector",
+   "note": "The history of Ta Reach: broken, mended, attacked in 1985, given back its head after 2003."
+  },
+  {
+   "id": "refuge",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "When Angkor became a refuge from war, Cambodianess, on the photographs of Jean Boulbet",
+   "url": "https://cambodianess.com/article/when-angkor-became-a-refuge-from-war",
+   "note": "Families who lived in the galleries in the early 1970s."
+  },
+  {
+   "id": "poan",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Preah Poan, Hall of a Thousand Buddhas, Hello Angkor",
+   "url": "https://helloangkor.com/attractions/angkor-wat-preah-poan-hall-of-a-thousand-buddhas",
+   "note": "The images of the covered walks, their inscriptions, and what became of them."
+  },
+  {
+   "id": "well",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Does Angkor Wat have a secret underground chamber?, Hello Angkor, after the reports of Henri Marchal",
+   "url": "https://helloangkor.com/does-angkor-wat-have-a-secret-underground-chamber",
+   "note": "The dig of 1934 and 1935 under the middle tower."
+  },
+  {
+   "id": "park",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Angkor park, a living heritage, Cambodianess",
+   "url": "https://cambodianess.com/index.php/article/the-angkor-park-a-living-heritage",
+   "note": "Families, monks and scholars speak about living at Angkor."
+  },
+  {
+   "id": "apsara",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "APSARA National Authority, reports of repairs at Angkor Wat, 2024 and 2025",
+   "url": "https://apsaraauthority.gov.kh",
+   "note": "Stairs, balustrades and pillars taken apart, mended and set up again."
+  },
+  {
+   "id": "uchida2025",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Uchida, Kobayashi, Sasaki, Kuriyama and Saitoh on the stone lining of the moat of Angkor Wat, 2025",
+   "url": "https://angkordatabase.asia",
+   "note": "Only the west side of the lining is as old as the temple. We read a summary."
   }
  ],
  "roads": [
@@ -3056,8 +4665,690 @@
    "1934": "nineteen thirty four",
    "25": "twenty five",
    "150": "one hundred and fifty",
-   "Cœdès": "Coedes"
-  }
+   "Cœdès": "Coedes",
+   "1130": "eleven thirty",
+   "1577": "fifteen seventy seven",
+   "1546": "fifteen forty six",
+   "1985": "nineteen eighty five",
+   "1970s": "nineteen seventies",
+   "1113": "eleven thirteen"
+  },
+  "reader": "sentence"
  },
- "opens": "complete"
+ "opens": "complete",
+ "crews": [
+  {
+   "name": "builders",
+   "element": "builders",
+   "phases": [
+    "building"
+   ],
+   "at": [
+    14,
+    -446
+   ],
+   "near": 90,
+   "who": [
+    [
+     "raftman",
+     22.4,
+     -456.2,
+     -3.2,
+     2.9
+    ],
+    [
+     "raftman",
+     -3.7,
+     -460,
+     -3.2,
+     0.2
+    ],
+    [
+     "raftman",
+     32.0,
+     -465,
+     -3.2,
+     0.4
+    ],
+    [
+     "lever",
+     13.55,
+     -432.6,
+     -1.2,
+     1.571
+    ],
+    [
+     "lever",
+     14.6,
+     -432.5,
+     -1.2,
+     1.571
+    ],
+    [
+     "foreman",
+     10.6,
+     -428.6,
+     -1.2,
+     -0.5
+    ],
+    [
+     "yoke",
+     5.2,
+     -431,
+     -1.2,
+     2.4
+    ],
+    [
+     "hewer",
+     21.4,
+     -434.6,
+     -1.2,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "name": "builders",
+   "element": "builders",
+   "phases": [
+    "building"
+   ],
+   "at": [
+    2,
+    -116
+   ],
+   "near": 110,
+   "who": [
+    [
+     "hauler",
+     15.93,
+     -129.2,
+     1.369,
+     1.571
+    ],
+    [
+     "haulerb",
+     15.07,
+     -128.65,
+     1.431,
+     1.571
+    ],
+    [
+     "haulerb",
+     16.31,
+     -128.08,
+     1.495,
+     1.571
+    ],
+    [
+     "hauler",
+     14.69,
+     -127.53,
+     1.557,
+     1.571
+    ],
+    [
+     "hauler",
+     15.93,
+     -126.96,
+     1.621,
+     1.571
+    ],
+    [
+     "haulerb",
+     15.07,
+     -126.41,
+     1.683,
+     1.571
+    ],
+    [
+     "haulerb",
+     16.31,
+     -125.84,
+     1.748,
+     1.571
+    ],
+    [
+     "hauler",
+     14.69,
+     -125.29,
+     1.81,
+     1.571
+    ],
+    [
+     "hauler",
+     15.93,
+     -124.72,
+     1.874,
+     1.571
+    ],
+    [
+     "haulerb",
+     15.07,
+     -124.17,
+     1.936,
+     1.571
+    ],
+    [
+     "haulerb",
+     16.31,
+     -123.6,
+     2.0,
+     1.571
+    ],
+    [
+     "hauler",
+     14.69,
+     -123.05,
+     2.062,
+     1.571
+    ],
+    [
+     "lever",
+     15.05,
+     -134.6,
+     0.761,
+     1.571
+    ],
+    [
+     "lever",
+     16.0,
+     -134.5,
+     0.772,
+     1.571
+    ],
+    [
+     "foreman",
+     18.4,
+     -126,
+     1.73,
+     3.142
+    ],
+    [
+     "yoke",
+     12.8,
+     -117,
+     2.744,
+     1.571
+    ],
+    [
+     "yoke",
+     12.7,
+     -101,
+     4.546,
+     -1.571
+    ],
+    [
+     "yoke",
+     18.3,
+     -109,
+     3.645,
+     1.571
+    ],
+    [
+     "rubber",
+     -27.75,
+     -106.6,
+     0,
+     0
+    ],
+    [
+     "rubber",
+     -24.25,
+     -106.6,
+     0,
+     3.142
+    ],
+    [
+     "hewer",
+     -47.4,
+     -109.15,
+     0,
+     1.571
+    ],
+    [
+     "hewer",
+     -44.4,
+     -107.25,
+     0,
+     -1.571
+    ],
+    [
+     "hewer",
+     -9.1,
+     -107.55,
+     0,
+     1.571
+    ],
+    [
+     "yoke",
+     -17,
+     -111,
+     0,
+     0.3
+    ],
+    [
+     "foreman",
+     -34.6,
+     -105.4,
+     0,
+     2.0
+    ],
+    [
+     "hauler",
+     -46.67,
+     -94.31,
+     0,
+     3.362
+    ],
+    [
+     "yoke",
+     2,
+     -119,
+     0,
+     2.8
+    ]
+   ]
+  },
+  {
+   "name": "builders",
+   "element": "builders",
+   "phases": [
+    "building"
+   ],
+   "at": [
+    4,
+    -6
+   ],
+   "near": 60,
+   "who": [
+    [
+     "hauler",
+     -7.52,
+     -9.33,
+     20.3,
+     -0.35
+    ],
+    [
+     "foreman",
+     -9.2,
+     -3.4,
+     20.3,
+     -0.9
+    ],
+    [
+     "hewer",
+     3.3,
+     -12.2,
+     20.3,
+     -1.571
+    ],
+    [
+     "hewer",
+     -5.2,
+     7.3,
+     20.3,
+     2.0
+    ],
+    [
+     "yoke",
+     0.8,
+     3.6,
+     20.3,
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "court",
+   "element": "court",
+   "phases": [
+    "queen"
+   ],
+   "at": [
+    -6,
+    0
+   ],
+   "near": 60,
+   "who": [
+    [
+     "sujata",
+     -7.25,
+     -0.92,
+     20.312,
+     1.571
+    ],
+    [
+     "monksit",
+     -8.35,
+     -0.86,
+     20.4,
+     1.371
+    ],
+    [
+     "novice",
+     -6.2,
+     -0.95,
+     20.4,
+     1.771
+    ],
+    [
+     "gilder",
+     -6.36,
+     1.08,
+     20.312,
+     3.142
+    ],
+    [
+     "maid",
+     -5.35,
+     -0.75,
+     20.3,
+     2.6
+    ],
+    [
+     "monk",
+     -9.7,
+     0.5,
+     20.3,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "name": "court",
+   "element": "court",
+   "phases": [
+    "queen",
+    "after"
+   ],
+   "at": [
+    -91,
+    -0.2
+   ],
+   "near": 45,
+   "who": [
+    [
+     "monksit",
+     -91.8,
+     -1.45,
+     3.442,
+     -1.571
+    ],
+    [
+     "novice",
+     -91.2,
+     1.0,
+     3.442,
+     1.571
+    ]
+   ]
+  },
+  {
+   "name": "court",
+   "element": "court",
+   "phases": [
+    "queen"
+   ],
+   "at": [
+    -150,
+    46
+   ],
+   "near": 80,
+   "who": [
+    [
+     "monk",
+     -146.2,
+     47.6,
+     1.35,
+     3.142
+    ],
+    [
+     "monksit",
+     -151.6,
+     45.0,
+     1.362,
+     3.142
+    ],
+    [
+     "monksit",
+     -151.6,
+     47.0,
+     1.362,
+     3.142
+    ],
+    [
+     "novice",
+     -149.2,
+     44.6,
+     1.362,
+     3.142
+    ],
+    [
+     "novice",
+     -149.1,
+     46.1,
+     1.362,
+     3.142
+    ],
+    [
+     "novice",
+     -149.2,
+     47.5,
+     1.362,
+     3.142
+    ]
+   ]
+  },
+  {
+   "name": "court",
+   "element": "court",
+   "phases": [
+    "queen"
+   ],
+   "at": [
+    -215,
+    -1
+   ],
+   "near": 90,
+   "who": [
+    [
+     "monk",
+     -214,
+     -2.4,
+     0.3,
+     0
+    ],
+    [
+     "monk",
+     -216.4,
+     -2.5,
+     0.3,
+     0.05
+    ],
+    [
+     "maid",
+     -222,
+     0.9,
+     0.3,
+     3.142
+    ],
+    [
+     "maid",
+     -223.2,
+     0.1,
+     0.3,
+     3.042
+    ],
+    [
+     "monk",
+     -204,
+     -1.6,
+     0.3,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "now",
+   "element": "now",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -543,
+    -33
+   ],
+   "near": 60,
+   "who": [
+    [
+     "pilgrim",
+     -543.0,
+     -33.3,
+     -0.088,
+     0
+    ],
+    [
+     "keeper",
+     -541.4,
+     -31.3,
+     -0.1,
+     -0.75
+    ],
+    [
+     "visitorm",
+     -546.1,
+     -31.6,
+     -0.1,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "name": "now",
+   "element": "now",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -285,
+    60
+   ],
+   "near": 70,
+   "who": [
+    [
+     "visitor",
+     -283.2,
+     55.6,
+     -1.2,
+     -0.35
+    ],
+    [
+     "visitorm",
+     -283.4,
+     53.4,
+     -1.2,
+     -0.1
+    ],
+    [
+     "child",
+     -282.8,
+     54.6,
+     -1.2,
+     -0.2
+    ],
+    [
+     "gardener",
+     -287.2,
+     66.4,
+     -1.2,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "now",
+   "element": "now",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    121,
+    31
+   ],
+   "near": 70,
+   "who": [
+    [
+     "setter",
+     122.0,
+     33.0,
+     0,
+     1.571
+    ],
+    [
+     "worker",
+     120.6,
+     29.6,
+     0,
+     -0.8
+    ],
+    [
+     "worker",
+     123.3,
+     26.6,
+     0,
+     2.4
+    ],
+    [
+     "setter",
+     126.2,
+     32.8,
+     0,
+     1.571
+    ],
+    [
+     "visitor",
+     131.5,
+     27.2,
+     0,
+     2.9
+    ]
+   ]
+  },
+  {
+   "name": "now",
+   "element": "now",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    108,
+    58
+   ],
+   "near": 60,
+   "who": [
+    [
+     "gardener",
+     113.4,
+     62.5,
+     0,
+     2.8
+    ],
+    [
+     "child",
+     103.2,
+     45.2,
+     3.43,
+     2.4
+    ],
+    [
+     "keeper",
+     103.3,
+     46.2,
+     3.43,
+     2.8
+    ]
+   ]
+  }
+ ]
 }

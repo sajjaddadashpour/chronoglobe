@@ -259,16 +259,16 @@
   },
   "after": {
    "light": {
-    "why": "Our choice: about half past seven in the morning in March, near the equinox. The sun has just risen behind the towers and shines on the galleries of the east side.",
+    "why": "Our choice: about seven in the morning in March, near the equinox. The sun has just risen behind the towers and shines on the galleries of the east side.",
     "sun": [
-     0.928,
-     -0.075,
-     0.365
+     0.951,
+     -0.085,
+     0.297
     ],
     "sun_colour": [
-     4.4,
-     3.2,
-     1.95
+     4.6,
+     3.0,
+     1.6
     ],
     "zenith": [
      0.18,
@@ -276,9 +276,9 @@
      0.62
     ],
     "horizon": [
-     0.92,
-     0.82,
-     0.7
+     1.0,
+     0.78,
+     0.56
     ]
    }
   }
