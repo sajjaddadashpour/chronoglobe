@@ -236,6 +236,7 @@ khmer k ə m ˈ ɛ ɹ
 khuzestan k ˌ u z ɛ s t ˈ ɑ n
 kilometres k ə l ˈ ɑ m ə ɾ ə ɹ z
 king's k ˈ ɪ ŋ z
+kong k ˈ ɔ ŋ
 krefter k ɹ ˈ ɛ f t ə ɹ
 kucha k ˈ u ʧ ə
 kuitems k ˈ Y t ə m z
@@ -416,6 +417,7 @@ sockets s ˈ ɑ k ᵻ t s
 sogdians s ˈ ɑ ɡ d i ə n z
 sokrithy s ˌ O k ɹ ɪ t ˈ i
 solstices s ˈ O l s t ə s ᵻ z
+sopheap s ˌ O p ˈ i ə p
 specialists s p ˈ ɛ ʃ ᵊ l ɪ s t s
 spirits s p ˈ ɪ ɹ ə t s
 stallions s t ˈ æ l j ə n z

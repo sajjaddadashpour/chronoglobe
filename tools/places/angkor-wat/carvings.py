@@ -1218,11 +1218,11 @@ PANELS = {'relief': {'chief-a': chief_a, 'chief-d': chief_d, 'chief-b': chief_b,
 def pack(name):
     """All panels of a sheet beside each other, with the light that falls between the figures."""
     if name == 'relief':
-        info = write([(n, np.load(os.path.join(WORK, f'relief-{n}.npy')), K, *(['under'] if n == 'audience' else [])) for n in PANELS[name]], os.path.join(OUT, 'relief'), 64, os.path.join(OUT, 'small', 'relief'))
+        info = write([(n, np.load(os.path.join(WORK, f'relief-{n}.npy')), K, *(['under'] if n == 'audience' else [])) for n in PANELS[name]], os.path.join(OUT, 'relief'), 44, os.path.join(OUT, 'small', 'relief'), form_quality=40)
         head = {'size': [4096, 4096], 'slope': SLOPE, 'low': LOW, 'span': SPAN}
         to = os.path.join(OUT, 'reliefs.json')
     else:
-        info = write([(n, np.load(os.path.join(WORK, f'{name}-{n}.npy')), KS[name]) for n in PANELS[name]], os.path.join(OUT, f'piece-{name}'), 66, os.path.join(OUT, 'small', f'piece-{name}'))
+        info = write([(n, np.load(os.path.join(WORK, f'{name}-{n}.npy')), KS[name]) for n in PANELS[name]], os.path.join(OUT, f'piece-{name}'), 34, os.path.join(OUT, 'small', f'piece-{name}'), form_quality=28)
         head, to = {}, os.path.join(HERE, f'walls-{name}.json')
     with open(to, 'w', encoding='utf-8') as fh:
         json.dump({'_doc': 'Written by tools/places/angkor-wat/carvings.py. Do not edit.', **head, 'panels': info}, fh, indent=1)

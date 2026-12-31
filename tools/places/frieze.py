@@ -550,7 +550,7 @@ def rake(gx, gy, k, much=.95):
     return 1 + much * np.tanh(s * 1.5) * .62
 
 
-def write(panels, out, quality=76, small=None, size=4096, paint=None):
+def write(panels, out, quality=76, small=None, size=4096, paint=None, form_quality=None):
     """panels: (name, heights in metres, pixels to the metre). Writes <out>-colour.webp (alpha: soft light) and <out>-form.webp (slope
     across, slope up and height, one below the other), and tells where each panel lies. small: the same at half size, for phones."""
     from PIL import Image
@@ -583,8 +583,8 @@ def write(panels, out, quality=76, small=None, size=4096, paint=None):
     print('used', bottom, 'of', H)
     for name, a in (('colour', col), ('form', form)):
         im = Image.fromarray(a)
-        im.save(f'{out}-{name}.webp', quality=quality, alpha_quality=quality - 8, method=4, exact=True)
+        im.save(f'{out}-{name}.webp', quality=quality if name == 'colour' else form_quality or quality, alpha_quality=quality - 6, method=4, exact=True)
         if small:
-            im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(f'{small}-{name}.webp', quality=70, alpha_quality=66, method=5, exact=True)
+            im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(f'{small}-{name}.webp', quality=36, alpha_quality=30, method=5, exact=True)
         print(name, os.path.getsize(f'{out}-{name}.webp') // 1024, 'KB', os.path.getsize(f'{small}-{name}.webp') // 1024 if small else '')
     return info

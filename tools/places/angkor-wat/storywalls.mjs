@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { caption, captionWide } from './captions.mjs';
 
 const read = n => JSON.parse(readFileSync(new URL(`./walls-${n}.json`, import.meta.url))).panels;
-export const storyMaterials = Object.fromEntries([['milk', 'milk'], ['hells', 'hells'], ['battle', 'battles'], ['later', 'later']].map(([k, sheet]) => [k, { colour: 'eef2fb', surface: 'plaster', rough: .62, picture: 'carved', sheet }]));
+export const storyMaterials = Object.fromEntries([['milk', 'milk'], ['hells', 'hells'], ['battle', 'battles'], ['later', 'later']].map(([k, sheet]) => [k, { colour: 'f8eaf6', surface: 'plaster', rough: .62, picture: 'carved', sheet }]));
 export const HIGH = 2.4;
 
 // put: a function (u, v, z) -> plan point, u metres from the left end of a wall and v metres in front of it; long: the length of the wall.
@@ -43,7 +43,7 @@ export function storyWalls(S, { hell, sea, kuru, lanka }) {
   }
 
   // ---------- two battles: the armies come from both ends and meet in the middle ----------
-  row(kuru, 'battle', B, ['kuru-march', 'kuru-chariot', 'kuru-elephant', 'kuru-march', 'kuru-fight', 'kuru-chariot', 'kuru-fight', '-kuru-fight', '-kuru-elephant', 'kuru-fight', '-kuru-chariot', '-kuru-march', '-kuru-elephant', '-kuru-chariot', '-kuru-march'], m, kuru.long - m);
+  row(kuru, 'battle', B, ['kuru-march', 'kuru-chariot', 'kuru-elephant', 'kuru-march', 'kuru-fight', 'kuru-chariot', 'kuru-fight', '-kuru-chariot', '-kuru-elephant', 'kuru-fight', '-kuru-march', '-kuru-march', '-kuru-elephant', '-kuru-chariot', '-kuru-march'], m, kuru.long - m);
   row(lanka, 'battle', B, ['lanka-monkeys', '-lanka-fight', 'lanka-chariot', '-lanka-monkeys', 'lanka-fight', 'rama', 'lanka-monkeys', 'lanka-fight', 'ravana-chariot', '-lanka-chariot', 'lanka-monkeys', '-lanka-fight', '-lanka-monkeys'], m, lanka.long - m);
   const near = (sheet, w) => (S.pieces ||= []).push({ sheet, at: w.at(w.long / 2, 0).slice(0, 2).map(v => +v.toFixed(1)), near: w.near });
   near('milk', { ...sea, near: 46 }); near('hells', { ...hell, near: 62 }); near('battles', { ...kuru, near: 50 }); near('battles', { ...lanka, near: 50 });

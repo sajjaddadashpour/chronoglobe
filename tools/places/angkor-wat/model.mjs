@@ -18,7 +18,7 @@ import { storyMaterials } from './storywalls.mjs';
 export const materials = {
   ground: { colour: 'ffffff', surface: 'steppe', rough: .98 }, sand: { colour: 'f4ece0', surface: 'earth', rough: .97, bump: .6 }, earth: { colour: 'dcd6d0', surface: 'earth', rough: .96, bump: .7 },
   sandstone: { colour: 'eaeef6', surface: 'ashlar', rough: .84 }, smooth: { colour: 'e6eaf2', surface: 'limestone', rough: .74 },
-  roof: { colour: 'd8dce2', surface: 'limestone', rough: .88 }, carving: { colour: 'eef2fb', surface: 'plaster', rough: .62, picture: 'carved' },
+  roof: { colour: 'd8dce2', surface: 'limestone', rough: .88 }, carving: { colour: 'f8eaf6', surface: 'plaster', rough: .62, picture: 'carved' },
   wood: { colour: '8a4b2f', surface: 'cedar', rough: .6 }, gilt: { colour: 'c99a45', surface: 'polished', rough: .35, metal: .8 },
   ...homeMaterials, ...gardenMaterials, ...workMaterials, ...captionMaterials, ...folkMaterials, ...aroundMaterials, ...storyMaterials, ...buildingMaterials, ...laterMaterials,
 };

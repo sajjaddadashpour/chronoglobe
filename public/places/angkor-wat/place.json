@@ -45,25 +45,25 @@
     ],
     "above": {
      "from": [
-      250,
-      -900,
-      170
+      330,
+      470,
+      175
      ],
      "look": [
-      10,
-      -60,
-      0
+      0,
+      -30,
+      4
      ],
      "by": [
       [
-       120,
-       -690,
-       82
+       215,
+       110,
+       96
       ],
       [
-       48,
-       -560,
-       30
+       95,
+       -230,
+       46
       ]
      ],
      "secs": 16,
@@ -87,13 +87,13 @@
    "text": "Angkor, the capital of the Khmer kings, in what is now Cambodia. The great temple is standing. King Suryavarman the Second has probably just died.",
    "start": {
     "at": [
-     -176,
-     -9
+     -236,
+     -0.9
     ],
     "look": [
      -104,
-     -2,
-     13
+     -1,
+     13.5
     ],
     "above": {
      "from": [
@@ -114,8 +114,8 @@
       ],
       [
        -330,
-       -62,
-       30
+       -14,
+       22
       ]
      ],
      "secs": 17,
@@ -197,13 +197,13 @@
    "text": "Angkor Wat, near the town of Siem Reap in Cambodia. It is on the country’s flag. It is a holy place, a home of monks, and one of the best known buildings in the world.",
    "start": {
     "at": [
-     -568,
+     -576,
      -1.5
     ],
     "look": [
      -541,
-     -9,
-     5
+     -6,
+     6.0
     ],
     "above": {
      "from": [
@@ -553,7 +553,7 @@
    "building": "gallery",
    "name": "The king's procession",
    "evidence": "reconstructed",
-   "label": "confirmed",
+   "label": "debated",
    "what": "One carved panel about 90 m long and 2 m high. From left to right: the king's audience on a mountain with the palace women below, the army and its chiefs on elephants, the king on his elephant, the priests with the sacred fire, and the allied troops at the head.",
    "assumed": [
     "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
@@ -592,15 +592,16 @@
     "complete": "standing",
     "queen": "standing",
     "after": "standing"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "relief-fill",
    "building": "gallery",
-   "name": "Stretches without a picture",
-   "evidence": "reconstructed",
+   "name": "Repeated stretches of the procession",
+   "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "The real wall is carved from end to end. We have straight pictures of about 16 metres of it. Here those pictures repeat to fill the rest, so this stretch does not show what is really carved in this spot.",
+   "what": "The real wall is carved from end to end, and no two stretches are the same. Here panels that we carved for other parts stand again, some turned round, so this stretch does not show what is really carved in this spot.",
    "sources": [
     {
      "id": "glaize",
@@ -659,7 +660,7 @@
    "building": "gallery",
    "name": "The story walls",
    "evidence": "reconstructed",
-   "label": "confirmed",
+   "label": "debated",
    "what": "Three more carved walls of the first gallery and the wall of heavens and hells: the Sea of Milk in the east, two great battles in the west, and the judgement of the dead in the south.",
    "assumed": [
     "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
@@ -697,15 +698,16 @@
     "complete": "standing",
     "queen": "standing",
     "after": "standing"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "story-fill",
    "building": "gallery",
    "name": "Repeated stretches of the story walls",
-   "evidence": "reconstructed",
+   "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "The real walls are carved from end to end, and no two stretches are the same. We have straight pictures of about 65 metres of these four walls. Between them the same panels stand again, some turned round.",
+   "what": "The real wall is carved from end to end, and no two stretches are the same. Here panels that we carved for other parts stand again, some turned round, so this stretch does not show what is really carved in this spot.",
    "assumed": [
     "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "Everything in these stretches. They repeat carvings from other parts of the same wall."
@@ -986,7 +988,7 @@
    "id": "rising",
    "building": "works",
    "name": "The temple going up",
-   "evidence": "reconstructed",
+   "evidence": "illustration",
    "label": "unconfirmed-lead",
    "what": "The temple about ten or fifteen years after the work began. The terraces of earth and laterite stand. The south gallery shows every step of the work at once: finished in the west, not begun in the east.",
    "assumed": [
@@ -1062,7 +1064,8 @@
     "complete": "absent",
     "queen": "absent",
     "after": "absent"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "later-wall",
@@ -1160,7 +1163,8 @@
     "complete": "standing",
     "queen": "absent",
     "after": "absent"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "buddhas",
@@ -1185,7 +1189,8 @@
     "complete": "absent",
     "queen": "standing",
     "after": "standing"
-   }
+   },
+   "dates": "reconstructed"
   },
   {
    "id": "words",
@@ -1311,7 +1316,7 @@
    "building": "later",
    "name": "The restorers’ workshop",
    "evidence": "illustration",
-   "label": "debated",
+   "label": "unconfirmed-lead",
    "what": "Stones of a stair laid out with numbers, a steel scaffold and a frame for lifting.",
    "assumed": [
     "Its place and its size. Such work moves from one part of the temple to another."
@@ -1474,163 +1479,32 @@
     "queen": "standing",
     "after": "standing"
    }
+  },
+  {
+   "id": "porters",
+   "building": "home",
+   "name": "People on the road",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Porters with yokes and an overseer on the long road to the temple.",
+   "assumed": [
+    "All of them. The temple needed food, cloth and flowers every day, but nobody described who carried them here."
+   ],
+   "sources": [
+    {
+     "id": "zhou",
+     "says": "In 1296 men and women tied their hair in a knot, went barefoot and wore a cloth round the waist."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "queen": "absent",
+    "after": "absent"
+   }
   }
  ],
  "not_shown": [
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
-  {
-   "name": "The corner rooms, one wall and the heavenly women",
-   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
-   "sources": [
-    "glaize"
-   ]
-  },
   {
    "name": "The corner rooms, one wall and the heavenly women",
    "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
@@ -2950,13 +2824,13 @@
     "id": "west-front",
     "title": "The west front",
     "at": [
-     -176,
-     -9
+     -236,
+     -0.9
     ],
     "look": [
      -104,
-     -2,
-     13
+     -1,
+     13.5
     ],
     "via": [],
     "lens": 1,
@@ -2981,20 +2855,24 @@
     ],
     "via": [
      [
-      -131,
-      -24.5
+      -191,
+      -0.9
+     ],
+     [
+      -146,
+      -24.4
      ],
      [
       -105,
-      -25.5
+      -25.4
      ],
      [
       -99.5,
-      -51
+      -49.9
      ],
      [
-      -100,
-      -55
+      -99.5,
+      -55.4
      ]
     ],
     "lens": 1,
@@ -3077,10 +2955,10 @@
     "look": [
      14.1,
      0,
-     22.5
+     22.7
     ],
     "via": [],
-    "lens": 1,
+    "lens": 1.5,
     "text": "We are at the top, under the highest tower. The room in the middle is small, less than five metres wide. This is what all the stone outside is for. Here stands Vishnu, who keeps the world in balance. In his four hands he holds a disc, a shell, the earth and a club. Only a few people were ever allowed to stand where you stand now.",
     "elements": [
      "vishnu",
@@ -3837,13 +3715,13 @@
     "id": "still-here",
     "title": "Nearly nine hundred years",
     "at": [
-     -568,
+     -576,
      -1.5
     ],
     "look": [
      -541,
-     -7,
-     5.6
+     -6,
+     6.0
     ],
     "via": [],
     "lens": 1,
@@ -3869,7 +3747,7 @@
     "via": [
      [
       -543,
-      -5.5
+      -4.5
      ],
      [
       -545.5,
@@ -3898,7 +3776,7 @@
     ],
     "via": [],
     "lens": 1.3,
-    "text": "He has been broken and mended for centuries. In 1985 thieves tried to steal his head. It fell hard to the ground, with a loud bang, and the police near the temple heard it. The thieves got nothing. The head went to the National Museum, and he wore a copy made of cement. After 2003 the people who care for Angkor asked for his own head, and it came back to him.",
+    "text": "He has been broken and mended for centuries. Thieves came in 1985, and tried to steal his head. It fell hard to the ground, with a loud bang, and the police near the temple heard it. The thieves got nothing. The head went to the National Museum, and he wore a copy made of cement. After 2003 the people who care for Angkor asked for his own head, and it came back to him.",
     "elements": [
      "reach",
      "now"
@@ -3919,36 +3797,36 @@
     ],
     "via": [
      [
-      -515.91,
-      -32.82
+      -515.4,
+      -32.8
      ],
      [
-      -470.91,
-      -15.82
+      -470.4,
+      -15.3
      ],
      [
-      -461.41,
-      -3.82
+      -461.4,
+      -3.8
      ],
      [
-      -416.41,
-      -0.82
+      -416.4,
+      -0.8
      ],
      [
-      -406.91,
-      9.68
+      -406.4,
+      9.7
      ],
      [
-      -361.91,
-      44.18
+      -361.4,
+      44.7
      ],
      [
-      -316.91,
-      45.68
+      -316.4,
+      45.7
      ],
      [
-      -286.91,
-      58.18
+      -286.9,
+      58.2
      ]
     ],
     "lens": 1,
@@ -4040,7 +3918,7 @@
     "text": "Once many hundreds of images stood in this hall. In the war of the 1970s many were carried away to keep them safe, and others were broken or stolen. Only a few are left. But look at the mats. A monk still sits here and gives a blessing to whoever asks. He ties a red thread round your wrist, and you may be anybody.",
     "elements": [
      "buddhas",
-     "court"
+     "monks"
     ],
     "know": "Restorers mended twenty three of the pillars in this hall in 2021. How the images stand here is ours."
    },
@@ -5167,6 +5045,48 @@
    ]
   },
   {
+   "name": "builders",
+   "element": "porters",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -215,
+    -1
+   ],
+   "near": 80,
+   "who": [
+    [
+     "yoke",
+     -213,
+     -2.6,
+     0.3,
+     0
+    ],
+    [
+     "foreman",
+     -222,
+     1.2,
+     0.3,
+     3.142
+    ],
+    [
+     "yoke",
+     -196,
+     0.8,
+     0.3,
+     3.142
+    ],
+    [
+     "yoke",
+     -188.5,
+     -2.2,
+     0.3,
+     0.1
+    ]
+   ]
+  },
+  {
    "name": "court",
    "element": "court",
    "phases": [
@@ -5388,6 +5308,48 @@
      -31.6,
      -0.1,
      -0.4
+    ]
+   ]
+  },
+  {
+   "name": "now",
+   "element": "now",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -560,
+    -2
+   ],
+   "near": 60,
+   "who": [
+    [
+     "visitorm",
+     -562.5,
+     -3.6,
+     0.3,
+     0
+    ],
+    [
+     "visitor",
+     -563.4,
+     -2.7,
+     0.3,
+     0.1
+    ],
+    [
+     "keeper",
+     -558.6,
+     0.9,
+     0.3,
+     0.1
+    ],
+    [
+     "gardener",
+     -566.4,
+     2.0,
+     0.3,
+     2.2
     ]
    ]
   },

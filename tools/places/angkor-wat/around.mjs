@@ -150,7 +150,8 @@ export function around(S, z, K) {
   for (const h of homes) holes.push([h.pond[0] - 7, h.pond[0] + 7, h.pond[1] - 6.5, h.pond[1] + 6.5]); holes.push(HOME.pond, ...PONDS);
   const [o0, o1, o2, o3] = MOAT.out, [i0, i1, i2, i3] = MOAT.in, [w0, w1] = MOAT.west, [e0, e1] = MOAT.east, water = [[o0, i0, w1, i3], [o0, i0, i2, w0], [i1, o1, e1, i3], [i1, o1, i2, e0], [o0, o1, i3, o3], [o0, o1, o2, i2]];
   { // strips from south to north, each cut where a hole lies
-    const all = [...holes, ...water, [EDGE.west, EDGE.east, EDGE.south, EDGE.north]], ys = [...new Set([-by, by, ...all.flatMap(q => [q[2], q[3]])])].filter(v => Math.abs(v) <= by).sort((p, q) => p - q);
+    const open = [...(S.has('homes') ? homes.map(h => [h.pond[0] - 7, h.pond[0] + 7, h.pond[1] - 6.5, h.pond[1] + 6.5]) : []), HOME.pond, ...(S.has('precinct') ? PONDS : [])]; // a pond that is not there in this age leaves no hole in the ground
+    const all = [...open, ...water, [EDGE.west, EDGE.east, EDGE.south, EDGE.north]], ys = [...new Set([-by, by, ...all.flatMap(q => [q[2], q[3]])])].filter(v => Math.abs(v) <= by).sort((p, q) => p - q);
     for (let j = 0; j + 1 < ys.length; j++) { const [c, d] = [ys[j], ys[j + 1]], cut = all.filter(q => q[2] < d - 1e-6 && q[3] > c + 1e-6).sort((p, q) => p[0] - q[0]); let x = -bx; for (const q of [...cut, [bx, bx]]) { if (q[0] > x + 1e-6) g.quad([x, c, z], [q[0], c, z], [q[0], d, z], [x, d, z]); x = Math.max(x, q[1]); } }
     g.quad([EDGE.west, EDGE.south, 0], [EDGE.east, EDGE.south, 0], [EDGE.east, EDGE.north, 0], [EDGE.west, EDGE.north, 0]);
   }
@@ -299,9 +300,10 @@ export function around(S, z, K) {
   }
 
   // ---------- how bare, wet and overgrown the ground is (nature.mjs) ----------
-  { const lush = { building: .34, complete: .42, queen: .9, after: .3 }[S.phase], [dry, seed] = [waves(51), waves(52)], seg = PATHS.flatMap(([L, w]) => L.slice(1).map((b, i) => [L[i], b, w])), pond = [...PONDS, HOME.pond, ...homes.map(h => [h.pond[0] - 7, h.pond[0] + 7, h.pond[1] - 6.5, h.pond[1] + 6.5])], round = homes.filter(h => S.has('homes'));
+  { const lush = { building: .34, complete: .42, queen: .9, after: .3 }[S.phase], [dry, seed] = [waves(51), waves(52)], seg = PATHS.flatMap(([L, w]) => L.slice(1).map((b, i) => [L[i], b, w])), pond = [...(S.has('precinct') ? PONDS : []), HOME.pond, ...(S.has('homes') ? homes : []).map(h => [h.pond[0] - 7, h.pond[0] + 7, h.pond[1] - 6.5, h.pond[1] + 6.5])], round = homes.filter(h => S.has('homes'));
     const near = (q, x, y) => Math.hypot(Math.max(q[0] - x, 0, x - q[1]), Math.max(q[2] - y, 0, y - q[3])), wall = [...water, [EDGE.west - 1, EDGE.east + 1, EDGE.south - 1, EDGE.north + 1], ...(S.has('precinct') ? [[RD[0], RD[1], RD[2] - 4, RD[3] + 4]] : [])], base = S.has('mound') ? [HOME.mound] : [], trodden = S.phase === 'building' ? [[16, -434, 26, 13], [14, -146, 30, 17], [16, -300, 5, 150], [-50, -139, 60, 9]] : S.phase === 'after' ? [[-285.5, 58, 4.5, 27]] : []; // where people work and wait, no grass is left
     S.nature = chart([-598, -462, 555, 468], 1.5, (x, y) => {
+      if (x < -595 || x > 552 || y < -459 || y > 465) return [1, 0, 0, 0]; // the edge goes on over the moat
       if (wall.some(q => near(q, x, y) < .4)) return [1, 0, 0, 0]; let bare = .06 + .5 * smooth(clamp((dry(x / 14, y / 14) - .56) * 4, 0, 1)) * (1 - lush * .6), wet = 0;
       for (const [a, b, w] of seg) { const L = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, t = clamp(((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / L, 0, 1), d = Math.hypot(a[0] + (b[0] - a[0]) * t - x, a[1] + (b[1] - a[1]) * t - y); if (d < w + 2.5) bare = Math.max(bare, clamp(1 - (d - w * .75) / 1.8, 0, 1)); }
       for (const q of pond) if (Math.min(x - q[0], q[1] - x, y - q[2], q[3] - y) > 1.2) return [1, .5, 0, 0]; // under water nothing grows
