@@ -32,7 +32,7 @@ class Point(unittest.TestCase):
         self.assertEqual(got[1815], ['Company rule in India'])       # the display name, not the source map's
         self.assertEqual(got[1945], ['British Raj'])
         html = point.route('/at/28.65,77.22/')[2]
-        self.assertIn('href="/place/maratha-confederacy/"', html)
+        self.assertIn('href="/place/mahratta-states/"', html)         # the address keeps the source map's name
         self.assertIn('2026-12-25-india-1815', html)
 
     def test_sea_and_land_without_a_name(self):

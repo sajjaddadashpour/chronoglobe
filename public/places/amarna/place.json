@@ -5,6 +5,7 @@
  "slug": "amarna",
  "name": "Amarna: house of the vizier Nakht",
  "site": "Amarna",
+ "opens": "complete",
  "summary": "The home of Nakht, vizier of Akhenaten, one of the grandest houses of a brand-new city. The city was built, lived in and left within about a generation.",
  "reviewed": null,
  "frame": {
@@ -27,30 +28,46 @@
  "phases": [
   {
    "id": "before",
-   "name": "Empty desert",
+   "invite": "the day the king founded this city",
+   "name": "The founding day",
    "from": null,
    "to": -1347,
-   "year": -1360,
-   "date": "before about 1346 BCE",
-   "text": "Bare sand beside the Nile. The king chose this place for his new city in the fifth year of his reign.",
+   "year": -1347,
+   "date": "about 1347 BCE",
+   "text": "Empty desert beside the Nile. In the fifth year of his reign King Akhenaten comes here on a golden chariot, makes a great offering to his god and tells his courtiers: this will be my city.",
    "start": {
     "at": [
-     24,
-     34
+     50.5,
+     24.5
     ],
     "look": [
-     0,
-     0,
-     1.5
-    ]
+     37,
+     13,
+     1.7
+    ],
+    "above": {
+     "from": [
+      122,
+      78,
+      46
+     ],
+     "look": [
+      -10,
+      -10,
+      0
+     ],
+     "secs": 12
+    }
    },
    "sources": [
-    "ap-history",
-    "wiki-amarna"
+    "ap-stelae",
+    "stevens2016",
+    "ap-history"
    ]
   },
   {
    "id": "complete",
+   "invite": "the vizier’s house, with people in it",
    "name": "Lived in",
    "from": -1346,
    "to": -1332,
@@ -66,7 +83,38 @@
      2,
      34,
      1.5
-    ]
+    ],
+    "above": {
+     "from": [
+      200,
+      -270,
+      185
+     ],
+     "look": [
+      -80,
+      70,
+      0
+     ],
+     "over": [
+      -20,
+      30,
+      0
+     ],
+     "r": 360,
+     "secs": 13,
+     "by": [
+      [
+       96,
+       -50,
+       60
+      ],
+      [
+       52,
+       33,
+       13
+      ]
+     ]
+    }
    },
    "sources": [
     "coa1",
@@ -79,27 +127,43 @@
   },
   {
    "id": "after",
-   "name": "Left to the sand",
+   "invite": "the dig that found the house again",
+   "name": "Dug out of the sand",
    "from": -1331,
    "to": null,
    "year": 1922,
    "date": "as uncovered in 1922",
-   "text": "The city was given up soon after the king died. When the excavators uncovered this house in 1922 its walls stood about 1.5 m high, with the stone bases of its columns.",
+   "text": "The city was given up soon after the king died. When this house was dug out in 1922 its walls stood about 1.5 m high, with the stone bases of its columns. Men, women and children of the villages beside it did the digging.",
    "start": {
     "at": [
-     1.5,
-     17.5
+     17.5,
+     20.5
     ],
     "look": [
-     -6,
-     15.3,
-     1.5
-    ]
+     0,
+     0,
+     0.8
+    ],
+    "above": {
+     "from": [
+      60,
+      -52,
+      52
+     ],
+     "look": [
+      -6,
+      16,
+      0
+     ],
+     "secs": 11,
+     "r": 150
+    }
    },
    "sources": [
     "coa1",
     "ap-survey",
-    "ap-history"
+    "ap-history",
+    "cam-history"
    ]
   }
  ],
@@ -113,7 +177,9 @@
  "buildings": {
   "site": "The city",
   "house": "House of Nakht",
-  "grounds": "Garden and yard"
+  "grounds": "Garden and yard",
+  "founding": "The founding day",
+  "dig": "The dig of 1922"
  },
  "elements": [
   {
@@ -124,10 +190,10 @@
    "label": "unconfirmed-lead",
    "what": "A sandy plain that rises gently to the east, closed in by the high desert 4 to 6 km away.",
    "assumed": [
+    "The mist and the shadows of clouds seen from the air.",
     "That the ground by the house is level.",
     "That the land looked then as it does today. Modern buildings are smoothed off.",
-    "Where exactly the house stands on it: our position is a likely match on the map, not a measurement.",
-    "The Nile and its fields, to the west, are not drawn."
+    "Where exactly the house stands on it: our position is a likely match on the map, not a measurement."
    ],
    "sources": [
     {
@@ -183,7 +249,7 @@
     "Every height: the ceiling of the loggias and small rooms is set at 3.1 m.",
     "The colour of the outside, left as bare mud plaster.",
     "The report's text calls the Central Hall about 8 m square. Its own plan gives 9.6 by 8.6 m, and we follow the plan.",
-    "In the view of 1922: how high each stretch of wall stood, set between 1.0 and 1.55 m.",
+    "In the view of 1922: how high each stretch of wall stood, set between about 0.9 and 1.6 m, how the bricks are worn, and where sand lay.",
     "Chopped straw in this house's plaster, and how smooth or worn plaster and whitewash look. The clay is a modern scan, not from Amarna.",
     "White borders round the windows outside. In one house the edge of such a window was found whitewashed."
    ],
@@ -216,7 +282,8 @@
    "what": "Shallow steps run up along the north wall to a whitewashed lobby with two columns. The stone door frame was yellow, its signs filled with bright blue.",
    "assumed": [
     "The height and roof of the porch.",
-    "The number of steps."
+    "The number of steps.",
+    "In the view of 1922: how high the piece of the door frame stood, and that three lines were left on it."
    ],
    "sources": [
     {
@@ -445,6 +512,10 @@
     {
      "id": "coa1",
      "says": "Two rows of three columns supported the blue-painted ceiling (p. 7)."
+    },
+    {
+     "id": "jea2026",
+     "says": "A small jar was set into the floor before the niche in the south wall. It was seen in 1922, and still there in 2026."
     }
    ],
    "phases": {
@@ -774,12 +845,17 @@
    "what": "Large and small houses of the same mud brick, across narrow lanes. Beyond them, smaller blocks stand for the rest of the city.",
    "assumed": [
     "The place, size and height of every one.",
-    "The palms between them."
+    "The palms between them.",
+    "From the air: the houses farther off, the ways between them, the mats, jars and drying food on the roofs, and where smoke rises."
    ],
    "sources": [
     {
      "id": "coa1",
      "says": "Poorer people filled the spaces between the estates of the rich, and the cross streets were little more than passages between houses (p. 2). Plate III plans four houses near this one (K.51.1 to K.51.4), but not how far away they stood."
+    },
+    {
+     "id": "ap-maincity",
+     "says": "Closely packed houses along three long streets that run north to south."
     }
    ],
    "phases": {
@@ -826,6 +902,60 @@
     "before": "absent",
     "complete": "standing",
     "after": "absent"
+   }
+  },
+  {
+   "id": "nile",
+   "building": "site",
+   "afar": true,
+   "name": "The Nile, seen from above",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "dates": "reconstructed",
+   "what": "The river west of the city, seen on the way down from the air. Its banks are those of today, from satellite radar.",
+   "assumed": [
+    "That the river ran where it runs now. It may have been nearer the city, or farther away.",
+    "The colour of the water, and its height in the year.",
+    "The boats, and how many there are."
+   ],
+   "sources": [
+    {
+     "id": "ap-place",
+     "says": "The river seems to have followed much the same course as it does now."
+    },
+    {
+     "id": "copernicus",
+     "says": "Where the water lay when the satellites measured it, 2011 to 2015."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "riverside",
+   "building": "site",
+   "afar": true,
+   "name": "Fields and palms by the river",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Fields on the far bank, and palms along the water.",
+   "assumed": [
+    "The place, size and crop of every field.",
+    "Every palm and tree."
+   ],
+   "sources": [
+    {
+     "id": "ap-place",
+     "says": "Farmland and villages lay across the river, on the west. The green strip on the city's own side grew up later."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
    }
   },
   {
@@ -884,6 +1014,323 @@
     "complete": "standing",
     "after": "absent"
    }
+  },
+  {
+   "id": "chariot",
+   "building": "founding",
+   "name": "The king’s chariot",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A light chariot of wood and leather, covered with electrum, a metal of gold and silver. Six spokes to a wheel and the axle at the back. On its skin the disc of the sun sends out rays that end in hands, as the king’s god is shown. A gilded falcon stands on the pole.",
+   "assumed": [
+    "All sizes and patterns. No picture of this chariot on this day is known to us.",
+    "The disc with its rays, the spirals and the flowers follow the taste of these years. The falcon follows gilded ones from Tutankhamun’s tomb, about 20 years later.",
+    "The bow cases on its sides.",
+    "That it stood still here, beside the place of the later house."
+   ],
+   "sources": [
+    {
+     "id": "ap-stelae",
+     "says": "A great chariot of electrum; year 5, fourth month of winter, day 13."
+    },
+    {
+     "id": "tut-chariot",
+     "says": "Six-spoked wheels, leather tyres, a floor of leather thongs, gilded spirals."
+    },
+    {
+     "id": "wiki-chariotry",
+     "says": "Flexible wood and leather, with the axle moved to the back."
+    },
+    {
+     "id": "carter-chariots",
+     "says": "Gilded falcons fixed to chariot poles, wheels with six spokes, saddles, rein rings and blinkers."
+    },
+    {
+     "id": "davies-amarna",
+     "says": "In a tomb at Amarna the king drives his chariot himself, under the disc with its rays."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "offering",
+   "building": "founding",
+   "name": "The great offering",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Five tables with bread, beer, fruit, fresh plants and cakes, jars of wine, and incense on two stands.",
+   "assumed": [
+    "How many tables there were, their shape, and how everything lay on them.",
+    "Which fruits and plants: the text says only fruit and all sorts of fresh plants.",
+    "Where it stood. The text puts it before the mountain."
+   ],
+   "sources": [
+    {
+     "id": "ap-stelae",
+     "says": "Bread, beer, long-horned and short-horned cattle, fowl, wine, fruit, incense and all sorts of fresh plants, offered before the mountain of Akhet-Aten."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "bearers",
+   "building": "founding",
+   "name": "Offering bearers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Men who bring trays and jars to the tables.",
+   "assumed": [
+    "All of them: number, dress and faces. They are the same figures as in the household of 1340 BCE."
+   ],
+   "sources": [
+    {
+     "id": "ap-stelae",
+     "says": "A great offering was made that day."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "founders",
+   "building": "founding",
+   "name": "The king, his courtiers and the animals",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Akhenaten on his chariot, courtiers who praise him or bow, a scribe, horses, cattle and geese.",
+   "assumed": [
+    "Every face, the king’s included. The long face and full lips follow his statues.",
+    "That he wore the blue crown on this day. No such crown has ever been found; it is known from pictures only.",
+    "The collar, the gold bands, the sash and the harness, cloths and plumes of the horses.",
+    "The horses’ size. Horses buried in Egypt in these centuries stood about 1.35 to 1.42 metres high.",
+    "Who stood where, and how many they were.",
+    "The coats and garlands of the animals.",
+    "The courtiers stand or bow here. The text has them lying on the ground."
+   ],
+   "sources": [
+    {
+     "id": "brown-stela",
+     "says": "The courtiers lay on their bellies before him and kissed the ground."
+    },
+    {
+     "id": "ap-stelae",
+     "says": "The king spoke to his gathered courtiers. Cattle and fowl were among the offerings."
+    },
+    {
+     "id": "met-horses",
+     "says": "A pair of harnessed horses, carved in these years."
+    },
+    {
+     "id": "davies-amarna",
+     "says": "The king holds the reins himself. He wears his god’s names on his arms and a sash with cobras. The rein runs through a ring at the horse’s back pad."
+    },
+    {
+     "id": "wiki-khepresh",
+     "says": "The blue crown with the cobra, and that none has been found."
+    },
+    {
+     "id": "darnell-chariots",
+     "says": "Gilded headpieces with ostrich feathers, and decorated cloths for the horses."
+    },
+    {
+     "id": "soleb-horses",
+     "says": "The height of horses from Thebes and Soleb."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "measuring",
+   "building": "founding",
+   "name": "Cords and pegs",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Two men measure out the walls of a house with pegs and a cord.",
+   "assumed": [
+    "The whole scene, and the day of it. No text tells how plots were laid out here.",
+    "The outline itself is that of the house dug up in 1922."
+   ],
+   "sources": [
+    {
+     "id": "stevens2016",
+     "says": "The houses grew up with little sign of overall planning."
+    },
+    {
+     "id": "coa1",
+     "says": "The plan of the house, plate III."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "stela",
+   "building": "founding",
+   "name": "A stela in the northern cliffs",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The king’s words are cut into the rock: a picture on top, rows of writing below. The masons have marked the rows in red.",
+   "assumed": [
+    "Which spot of the northern cliffs. The first northern stela is called X; we did not find its exact place.",
+    "The whole picture and its size. It is our own drawing, not a copy.",
+    "The signs: only the date, the name of the city and the name of its god, repeated.",
+    "The platform, the ladder and the paint."
+   ],
+   "sources": [
+    {
+     "id": "ap-stelae",
+     "says": "The earliest stelae, K, M and X, were cut into the cliffs of the east bank, K and M in the south and X in the north."
+    }
+   ],
+   "phases": {
+    "before": "started",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "cliff-crew",
+   "building": "founding",
+   "name": "The stone carver and the scribe",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A carver with a mallet and a bronze chisel, and a scribe who reads the text to him.",
+   "assumed": [
+    "Both of them, their tools and the way they work."
+   ],
+   "sources": [
+    {
+     "id": "ap-stelae",
+     "says": "The text was cut into the rock."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "around",
+   "building": "dig",
+   "name": "Low ruins of other houses",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Mounds with the stumps of walls, all around the house.",
+   "assumed": [
+    "Every one of them: place, plan and height. Only that the house stood among others is known.",
+    "The bricked-up door in the house to the north. A real one was found at another house, P.46.10."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "The house P.46.10: its entrance had been closed by a wall one brick thick when the place was left (p. 31)."
+    },
+    {
+     "id": "ap-maincity",
+     "says": "The Main City and its suburbs are fields of house ruins."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "digging",
+   "building": "dig",
+   "name": "Heaps of dug earth and tools",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Heaps of sand and rubble with broken pots, baskets of palm leaf, hoes, and a striped measuring staff.",
+   "assumed": [
+    "Where the heaps lay and how high they were.",
+    "All tools."
+   ],
+   "sources": [
+    {
+     "id": "coa1",
+     "says": "The house was cleared in the season of 1922."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "diggers",
+   "building": "dig",
+   "name": "The people of the dig",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Men with hoes, boys and girls who carry the earth away in baskets, and a foreman.",
+   "assumed": [
+    "Every face, their clothes and where they stand. They are nobody’s portrait."
+   ],
+   "sources": [
+    {
+     "id": "cam-history",
+     "says": "The excavations of 1921 to 1936 relied on men, women and children of the villages El-Till and El-Hagg Qandil."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "workshop",
+   "building": "dig",
+   "name": "The sculptor’s workshop",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The ruins of the houses P.47.1 to 3, where the sculptor Thutmose worked, with a wide well in the court. The painted bust of Nefertiti came out of the sand here in 1912.",
+   "assumed": [
+    "The rooms: we have not used the real plan.",
+    "Where it lies, worked out from the grid of the dig, right to about 200 m.",
+    "Its exact pose in the earth, and that it still lies here. It was found ten years before the date of this view."
+   ],
+   "sources": [
+    {
+     "id": "laboury2020",
+     "says": "A court with a great well; an ivory blinker found on 17 December 1912 names Thutmose."
+    },
+    {
+     "id": "smb-bust",
+     "says": "Found on 6 December 1912 in house P.47.2, 20 cm from the east wall and 35 cm from the north wall, in the time of foreman Mohammed es-Senussi. First a skin-coloured neck with red ribbons came out, above it the lower part of the bust, below it the back of the crown. The finds were shared out on 20 January 1913."
+    },
+    {
+     "id": "aljazeera-bust",
+     "says": "Zahi Hawass, a former antiquities minister of Egypt, started a petition for its return in September 2024."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "absent",
+    "after": "ruin"
+   }
   }
  ],
  "not_shown": [
@@ -895,10 +1342,10 @@
    ]
   },
   {
-   "name": "Results of the new excavation, 2024-26",
-   "why": "The house was dug again. We have not been able to open those reports, and they may correct this plan.",
+   "name": "The house since 2024",
+   "why": "The house was dug again from 2024 to 2026, and its walls were then covered with new brick. We tell it in the guide, but show the house as it was in 1922.",
    "sources": [
-    "jea2025",
+    "jea2026",
     "ap-survey"
    ]
   },
@@ -908,6 +1355,20 @@
    "sources": [
     "wiki-egyptian",
     "rendsburg2022"
+   ]
+  },
+  {
+   "name": "Queen Nefertiti and Princess Meritaten on the founding day",
+   "why": "The king’s text names both beside him. We found no word on where they stood, so we do not show them as if they had not come: the guide says so.",
+   "sources": [
+    "ap-stelae"
+   ]
+  },
+  {
+   "name": "The real lines of the stelae",
+   "why": "The signs on our stela are only the date, the name of the city and the name of the god. We have not copied the real text sign by sign.",
+   "sources": [
+    "ap-stelae"
    ]
   }
  ],
@@ -953,6 +1414,97 @@
      19.45
     ]
    ]
+  },
+  {
+   "name": "The house of Nakht to come",
+   "elements": [
+    "measuring"
+   ],
+   "found": true,
+   "to_come": true,
+   "phases": [
+    "before"
+   ],
+   "outline": [
+    [
+     -13.05,
+     -15.14
+    ],
+    [
+     12.96,
+     -15.14
+    ],
+    [
+     12.96,
+     13.86
+    ],
+    [
+     -6.1,
+     13.86
+    ],
+    [
+     -6.1,
+     19.45
+    ],
+    [
+     -13.05,
+     19.45
+    ]
+   ],
+   "rise": {
+    "from": 0,
+    "to": 4.05,
+    "near": [
+     3,
+     9
+    ],
+    "rings": [
+     0.6,
+     4.05
+    ],
+    "posts": [
+     [
+      -13.05,
+      -15.14
+     ],
+     [
+      12.96,
+      -15.14
+     ],
+     [
+      12.96,
+      13.86
+     ],
+     [
+      -6.1,
+      13.86
+     ],
+     [
+      -6.1,
+      19.45
+     ],
+     [
+      -13.05,
+      19.45
+     ],
+     [
+      -4.96,
+      -4.96
+     ],
+     [
+      4.96,
+      -4.96
+     ],
+     [
+      4.96,
+      4.96
+     ],
+     [
+      -4.96,
+      4.96
+     ]
+    ]
+   }
   }
  ],
  "guessed": [
@@ -963,7 +1515,18 @@
   "garden-house",
   "yard",
   "furniture",
-  "neighbours"
+  "neighbours",
+  "riverside",
+  "chariot",
+  "offering",
+  "bearers",
+  "stela",
+  "founders",
+  "cliff-crew",
+  "around",
+  "digging",
+  "diggers",
+  "workshop"
  ],
  "finds": [
   {
@@ -1394,6 +1957,86 @@
      "says": "How the bed was made up, the lamp stands, the chests and the discovery."
     }
    ]
+  },
+  {
+   "id": "real-horses",
+   "name": "Horses from these years",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    42.48,
+    15.92,
+    1.75
+   ],
+   "face": [
+    0.43,
+    -0.9
+   ],
+   "reach": 9,
+   "museum": {
+    "what": "Limestone with paint, 23 by 52 cm",
+    "date": "about 1347-1330 BCE",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "1985.328.18",
+    "credit": "Gift of Norbert Schimmel, 1985",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/544062",
+    "image": "https://images.metmuseum.org/CRDImages/eg/web-large/DT8203.jpg",
+    "alt": "Painted relief of two harnessed horses, one bending its head to its leg"
+   },
+   "text": [
+    "A pair of horses harnessed to a chariot, carved in the time of King Akhenaten. One of them nibbles at its leg.",
+    "The stone probably comes from a building in this city."
+   ],
+   "sources": [
+    {
+     "id": "met-horses",
+     "says": "Date, material, size and probable origin."
+    }
+   ]
+  },
+  {
+   "id": "clay-letter",
+   "name": "A letter to the king",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -20.65,
+    44.620000000000005,
+    1.75
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 9,
+   "museum": {
+    "what": "Unfired clay, 7.7 by 5.2 cm",
+    "date": "about 1347-1330 BCE",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "24.2.12",
+    "credit": "Rogers Fund, 1924",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/544696",
+    "image": "https://images.metmuseum.org/CRDImages/eg/web-large/24.2.12_EGDP021809.jpg",
+    "alt": "Small clay tablet covered with wedge-shaped writing"
+   },
+   "text": [
+    "Abi-milku, prince of Tyre, wrote this letter to the king of Egypt.",
+    "It probably comes from this city. It was not found in this house."
+   ],
+   "sources": [
+    {
+     "id": "met-letter",
+     "says": "Writer, date, material and size."
+    },
+    {
+     "id": "stevens2016",
+     "says": "In 1887 villagers came upon nearly 400 tablets."
+    }
+   ]
   }
  ],
  "music": [
@@ -1408,9 +2051,30 @@
  ],
  "guide": {
   "voice": "af_heart",
+  "reader": "sentence",
   "pace": 0.84,
   "credit": "It is a computer voice. The words are ours, from the sources on this page.",
   "respell": {
+   "Akhet-Aten": "Akhetaten",
+   "1347 BCE": "thirteen forty seven B C",
+   "1887": "eighteen eighty seven",
+   "6 December 1912": "the sixth of December, nineteen twelve",
+   "1912": "nineteen twelve",
+   "1913": "nineteen thirteen",
+   "1922": "nineteen twenty two",
+   "2024": "twenty twenty four",
+   "2026": "twenty twenty six",
+   "20,000": "twenty thousand",
+   "50,000": "fifty thousand",
+   "6 km": "six kilometres",
+   "1.5 m": "one and a half metres",
+   "200 m": "two hundred metres",
+   "200": "two hundred",
+   "400": "four hundred",
+   "4 to 16": "four to sixteen",
+   "year 5": "year five",
+   "day 13": "day thirteen",
+   "5 to six": "five to six",
    "1.33": "one point three three",
    "1923": "nineteen twenty three",
    "2 metres": "two metres",
@@ -1794,6 +2458,397 @@
      }
     ]
    }
+  ],
+  "before": [
+   {
+    "title": "Nobody’s land",
+    "at": [
+     50.5,
+     24.5
+    ],
+    "look": [
+     37,
+     13,
+     1.7
+    ],
+    "via": [],
+    "elements": [
+     "founders",
+     "measuring",
+     "ground"
+    ],
+    "text": "You are in the desert of Egypt, on the east bank of the Nile, about 1347 BCE. No town stands here. Today the king himself has come, to found one. The lines of light behind him show a house to come. In a few years Nakht, the king’s vizier, will live there.",
+    "know": "No real settlement from before this king is known here. The lines follow the plan dug up in 1922. Where the house lies on the map is our best match, not a measurement."
+   },
+   {
+    "title": "The mountain of the sun",
+    "at": [
+     26.55,
+     13.97
+    ],
+    "look": [
+     2306.55,
+     1963.97,
+     95
+    ],
+    "via": [
+     [
+      46,
+      31.5
+     ],
+     [
+      30,
+      25
+     ]
+    ],
+    "elements": [
+     "ground"
+    ],
+    "text": "Look east, where the sun comes up over the cliffs. A great valley cuts a gap in them. In Egyptian writing, the sun between two hills means the horizon. The king names his city after it: Akhet-Aten, the Horizon of the Aten.",
+    "know": "That the shape of this gap gave the king his idea is a suggestion of archaeologists. The cliffs are 5 to 6 km away, and their heights come from satellite measurements.",
+    "lens": 1.9
+   },
+   {
+    "title": "The king arrives",
+    "at": [
+     45.85,
+     15.15
+    ],
+    "look": [
+     40.77,
+     16.48,
+     1.55
+    ],
+    "via": [],
+    "elements": [
+     "chariot",
+     "founders"
+    ],
+    "text": "Here he is: Akhenaten, king of Egypt, in the fifth year of his reign. He stands on a great chariot of electrum, a metal of gold and silver. He has turned to one god above all others, the Aten, the disc of the sun.",
+    "know": "His own text gives the day, year 5, fourth month of winter, day 13, and the chariot. It names Queen Nefertiti and Princess Meritaten too. We do not show them. The crown, the faces and the patterns are ours.",
+    "shows": [
+     {
+      "on": "He stands on",
+      "find": "real-horses"
+     }
+    ]
+   },
+   {
+    "title": "A feast for the Aten",
+    "at": [
+     47.67,
+     17.58
+    ],
+    "look": [
+     52.47,
+     18.67,
+     0.75
+    ],
+    "via": [],
+    "elements": [
+     "offering",
+     "bearers",
+     "founders"
+    ],
+    "text": "A great offering is laid out for the god: bread and beer, fruit and fresh plants, wine and incense. Cattle with long horns and with short horns wait beside the tables, and geese. All of it is for the sun.",
+    "know": "The list is the king’s own, cut into the cliffs. How it was laid out, and what the tables looked like, is our guess."
+   },
+   {
+    "title": "“My father advised me”",
+    "at": [
+     42.12,
+     14.13
+    ],
+    "look": [
+     40.97,
+     21.13,
+     1.35
+    ],
+    "via": [],
+    "elements": [
+     "founders"
+    ],
+    "text": "The king calls his courtiers together. No official, he says, ever advised me about this place. It was the Aten, my father. And the courtiers answer: May his lordship govern from Akhet-Aten.",
+    "know": "These words are from his text, shortened here. It says that the courtiers lay on their bellies and kissed the ground. It is the king’s own account. We have no other."
+   },
+   {
+    "title": "Words in the rock",
+    "at": [
+     -1494.82,
+     5229.34
+    ],
+    "look": [
+     -1500.04,
+     5229.91,
+     6.35
+    ],
+    "via": [],
+    "elements": [
+     "stela",
+     "cliff-crew"
+    ],
+    "text": "These are the cliffs at the northern end of the plain. Here the king has his words cut into the rock, as a border of his city. On top, he prays to the sun, and its rays end in small hands. The red signs are still to be cut.",
+    "know": "Three stelae carry this first text, two in the south and this one in the north. Its exact place and this picture are ours. The signs give only the date and the names of the city and its god.",
+    "far": true
+   },
+   {
+    "title": "A city drawn in sand",
+    "at": [
+     6.6,
+     17.6
+    ],
+    "look": [
+     11.8,
+     13.6,
+     1
+    ],
+    "via": [],
+    "elements": [
+     "measuring"
+    ],
+    "text": "Men measure a house with pegs and a cord. Soon 20,000 people or more will live on this plain. The king orders his tomb in the eastern mountain. But about twelve years after this day, most of the people have gone again.",
+    "know": "Estimates run from 20,000 to 50,000 people. The houses grew close together with little sign of a plan, so this scene of measuring is a guess.",
+    "far": true
+   }
+  ],
+  "after": [
+   {
+    "title": "What the sand kept",
+    "at": [
+     17.5,
+     20.5
+    ],
+    "look": [
+     0,
+     2,
+     0.6
+    ],
+    "via": [],
+    "elements": [
+     "walls",
+     "around"
+    ],
+    "text": "This is the same place in 1922, more than three thousand years later. The city was left within about a generation, and the sand came back. These low walls are all that is left of the house of Nakht, the king’s vizier.",
+    "know": "The house was dug out in 1922. Its walls stood about 1.5 m high. The other ruins around it are our guess."
+   },
+   {
+    "title": "The people who dug",
+    "at": [
+     14.4,
+     1.0
+    ],
+    "look": [
+     19.6,
+     9.6,
+     1.0
+    ],
+    "via": [
+     [
+      14.8,
+      12.4
+     ],
+     [
+      14.4,
+      4.5
+     ]
+    ],
+    "elements": [
+     "diggers",
+     "digging"
+    ],
+    "text": "Men, women and children from the two villages beside the ruins did the digging. They carried the sand away in baskets. They were not the first. Somebody had cleared this house down to the floor before, and left no record of it.",
+    "know": "The villages are El-Till and El-Hagg Qandil. These people, their clothes and the heaps are ours. That somebody dug here before is in the report of 1923."
+   },
+   {
+    "title": "A name at the door",
+    "at": [
+     -3.4,
+     15.35
+    ],
+    "look": [
+     -6.05,
+     15.9,
+     1.05
+    ],
+    "via": [
+     [
+      13.5,
+      21.5
+     ],
+     [
+      3,
+      20.6
+     ],
+     [
+      0.6,
+      17
+     ],
+     [
+      0.2,
+      15.35
+     ]
+    ],
+    "elements": [
+     "porch"
+    ],
+    "text": "At the front door, a piece of the stone frame still stood almost in its place. Blue signs on yellow gave the owner’s name: Nakht. Without this stone, nobody would know whose house it was.",
+    "know": "The report calls the stone virtually in its place. The signs here follow the copies printed in 1923. How high the piece stood is our guess."
+   },
+   {
+    "title": "Stones without columns",
+    "at": [
+     -0.2,
+     3.3
+    ],
+    "look": [
+     0,
+     -3,
+     0.7
+    ],
+    "via": [
+     [
+      -5.4,
+      15.3
+     ],
+     [
+      -7.8,
+      14.7
+     ],
+     [
+      -9.05,
+      13.6
+     ],
+     [
+      -9.05,
+      12.2
+     ],
+     [
+      -7.6,
+      11.95
+     ],
+     [
+      -5.6,
+      11.9
+     ],
+     [
+      -2.86,
+      11.85
+     ],
+     [
+      -2.86,
+      9.1
+     ],
+     [
+      -0.19,
+      6.4
+     ]
+    ],
+    "elements": [
+     "hall"
+    ],
+    "text": "Four round stones lie in the middle of the great hall. Each one carried a tall wooden column. The wood is gone: white ants ate it. More stones like these lay outside the north wall. They must have fallen from an upper floor.",
+    "know": "The ants, the four bases and the fallen ones are in the report of 1923. That there was an upper floor is its conclusion, and it is debated."
+   },
+   {
+    "title": "A small jar",
+    "at": [
+     -8.95,
+     -2.75
+    ],
+    "look": [
+     -8.9,
+     -4.6,
+     0.62
+    ],
+    "via": [
+     [
+      -3.9,
+      3.35
+     ],
+     [
+      -5.4,
+      3.35
+     ],
+     [
+      -8.95,
+      3.2
+     ],
+     [
+      -8.95,
+      -1.5
+     ]
+    ],
+    "elements": [
+     "west-loggia"
+    ],
+    "text": "In this room there were traces of red and yellow paint. A small jar had been set into the floor, in front of a niche in the south wall. The diggers of 1922 saw it. When archaeologists came back a century later, it was still there.",
+    "know": "The report of 2026 describes the jar again. The jar you see is our own, and what it was for is not said.",
+    "lens": 1.3
+   },
+   {
+    "title": "The sculptor’s workshop",
+    "at": [
+     464,
+     1074.45
+    ],
+    "look": [
+     465.75,
+     1075.45,
+     4.12
+    ],
+    "via": [],
+    "elements": [
+     "workshop"
+    ],
+    "text": "This is another ruin, about a kilometre away: the workshop of the sculptor Thutmose. In December 1912 diggers saw a painted neck with red ribbons in the earth. It was Queen Nefertiti, upside down. Her bust is in Berlin today. In 2024 a former antiquities minister of Egypt started a petition to bring it home.",
+    "know": "Found on 6 December 1912, and given to the German side when the finds were shared out in 1913. By 1922 it was long gone: we show the moment of the find. The rooms are not the real plan, and the place is right to about 200 m.",
+    "far": true
+   },
+   {
+    "title": "A door walled up",
+    "at": [
+     -20.8,
+     40.97
+    ],
+    "look": [
+     -22,
+     45.17,
+     1.35
+    ],
+    "via": [],
+    "elements": [
+     "around"
+    ],
+    "text": "Some people closed their front door with bricks when they left, as if they might come back. In other houses, strangers moved in. And in 1887 villagers found nearly 400 clay letters here, from kings and princes of other lands.",
+    "know": "A walled-up door was found at one house in the city, and signs of squatters at another. That they hoped to come back is only one way to read it. The letters lay in an office near the palace, not here.",
+    "far": true,
+    "shows": [
+     {
+      "on": "And in 1887",
+      "find": "clay-letter"
+     }
+    ]
+   },
+   {
+    "title": "The house today",
+    "at": [
+     17.2,
+     -9.5
+    ],
+    "look": [
+     0,
+     0,
+     0.8
+    ],
+    "via": [],
+    "elements": [
+     "walls",
+     "digging"
+    ],
+    "text": "Since 1922, wind and time have taken most of these walls: only three rows of brick were left. Archaeologists dug here again from 2024. In 2026 they covered the old walls with new brick to protect them. About 200 children came by almost every day, on their way to school and back.",
+    "know": "All of this is in the report of 2026. The children were 4 to 16 years old.",
+    "far": true
+   }
   ]
  },
  "sources": [
@@ -2039,6 +3094,150 @@
    "cite": "\"Tomb of Kha and Merit\", Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Tomb_of_Kha_and_Merit",
    "note": "Read with a web reader, 27 December 2026: the sections on furniture and personal possessions."
+  },
+  {
+   "id": "ap-place",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Amarna Project, \"Amarna: the place\"",
+   "url": "https://www.amarnaproject.com/amarna-the-place/",
+   "note": "Read with a web reader, 29 December 2026."
+  },
+  {
+   "id": "ap-stelae",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Barry Kemp, \"Boundary Stelae\", Amarna Project",
+   "url": "https://www.amarnaproject.com/amarna-the-place/boundary-stelae/",
+   "note": "Read with a web reader, with its translation of the king’s text. Short quotations only."
+  },
+  {
+   "id": "stevens2016",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Anna Stevens, \"Tell el-Amarna\", UCLA Encyclopedia of Egyptology, 2016",
+   "url": "https://escholarship.org/uc/item/1k66566f",
+   "note": "Overview of the city: founding, plan, size, end and the history of the digs."
+  },
+  {
+   "id": "brown-stela",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Translation of the earlier proclamation of Akhenaten, course reading, Brown University",
+   "url": "https://webhelper.brown.edu/joukowsky/courses/historyofegyptone11/files/19109010.pdf",
+   "note": "Read for the answer of the courtiers."
+  },
+  {
+   "id": "wiki-chariotry",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Chariotry in ancient Egypt\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chariotry_in_ancient_Egypt",
+   "note": "Light build of wood and leather, axle at the back."
+  },
+  {
+   "id": "tut-chariot",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Ceremonial Chariot of Tutankhamun\", Egypt Museum",
+   "url": "https://egypt-museum.com/ceremonial-chariot-of-tutankhamun",
+   "note": "Description of a real royal chariot, about 20 years younger than this day."
+  },
+  {
+   "id": "carter-chariots",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Howard Carter’s notes on the chariots of Tutankhamun, Griffith Institute, Oxford",
+   "url": "https://www.griffith.ox.ac.uk/gri/4tutchar.html",
+   "note": "Falcons on poles, saddles, rein rings, blinkers, straps, six spokes. About 20 years younger than this day."
+  },
+  {
+   "id": "davies-amarna",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "N. de G. Davies, The Rock Tombs of El Amarna, Part II, 1905",
+   "url": "https://archive.org/details/rocktombsofelama14davi",
+   "note": "Read as plain text. The king driving his chariot, his dress and the harness."
+  },
+  {
+   "id": "wiki-khepresh",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Khepresh\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Khepresh",
+   "note": "The blue crown."
+  },
+  {
+   "id": "darnell-chariots",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Colleen Darnell, \"Ancient Egyptian Chariots: An Introduction\"",
+   "url": "https://www.colleendarnell.com/blog/ancient-egyptian-chariots-an-introduction",
+   "note": "Plumes, cloths and harness of royal horses."
+  },
+  {
+   "id": "soleb-horses",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Study of horse remains of ancient Egypt and Nubia, Acta Archaeologica Academiae Scientiarum Hungaricae",
+   "url": "https://real.mtak.hu/190569/1/ACTAARCHEOLOGICA_45.pdf",
+   "note": "The height of horses from Thebes and Soleb."
+  },
+  {
+   "id": "met-horses",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "Horses Harnessed to a Chariot, The Metropolitan Museum of Art, 1985.328.18",
+   "url": "https://www.metmuseum.org/art/collection/search/544062",
+   "note": "Public domain picture. Probably from Amarna."
+  },
+  {
+   "id": "jea2026",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Report on the work at the house of Nakht, Journal of Egyptian Archaeology, 2026",
+   "url": "https://doi.org/10.1177/03075133261505872",
+   "note": "Read with a web reader. The house was dug again from 2024 to 2026."
+  },
+  {
+   "id": "cam-history",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "\"History of Research at Amarna\", Department of Archaeology, University of Cambridge",
+   "url": "https://www.arch.cam.ac.uk/research/projects/current-projects/amarna-egyptian-archaeological-heritage/history-research-amarna",
+   "note": "Read for who did the digging, then and now."
+  },
+  {
+   "id": "laboury2020",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Dimitri Laboury on the workshop of the sculptor Thutmose at Amarna, 2020",
+   "url": "https://orbi.uliege.be/handle/2268/256390",
+   "note": "Read for the buildings P.47.1 to 3 and the blinker that names him."
+  },
+  {
+   "id": "smb-bust",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "The bust of Nefertiti: discovery and share-out, Ägyptisches Museum, Staatliche Museen zu Berlin",
+   "url": "https://www.smb.museum/en/museums-institutions/aegyptisches-museum-und-papyrussammlung/collection-research/bust-of-nefertiti/discovery-and-partage/",
+   "note": "Read for the day, the foreman and the place of the find."
+  },
+  {
+   "id": "aljazeera-bust",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Egyptian archaeologist urges German museum to return Nefertiti’s bust\", Al Jazeera, 8 September 2024",
+   "url": "https://www.aljazeera.com/news/2024/9/8/egyptian-archaeologist-urges-german-museum-to-return-nefertitis-bust",
+   "note": "On the petition of Zahi Hawass, a former antiquities minister of Egypt, for its return."
+  },
+  {
+   "id": "met-letter",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "Letter from Abi-milku of Tyre to the king of Egypt, The Metropolitan Museum of Art, 24.2.12",
+   "url": "https://www.metmuseum.org/art/collection/search/544696",
+   "note": "Public domain picture. Probably from Amarna."
   }
  ],
  "voices": [
@@ -2062,6 +3261,285 @@
     "complete"
    ],
    "text": "Egyptian, as clerks of this time spelled it: tasbu, the stool; pusbiu, the door; namsha, a jar. A computer voice. The exact sound is debated."
+  }
+ ],
+ "crews": [
+  {
+   "name": "royal",
+   "element": "founders",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    41,
+    16.5
+   ],
+   "near": 400,
+   "who": [
+    [
+     "king",
+     40.144,
+     16.069,
+     0.616,
+     0.448
+    ],
+    [
+     "stallion",
+     41.883,
+     17.46,
+     0.016,
+     0.448
+    ],
+    [
+     "second",
+     42.316,
+     16.559,
+     0.016,
+     0.448
+    ],
+    [
+     "cab",
+     40,
+     16,
+     0.016,
+     0.448
+    ]
+   ]
+  },
+  {
+   "name": "founding",
+   "element": "founders",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    44,
+    16
+   ],
+   "near": 400,
+   "who": [
+    [
+     "courtier",
+     41.911,
+     21.025,
+     0.009,
+     -1.894
+    ],
+    [
+     "courtier",
+     39.809,
+     21.012,
+     0.001,
+     -1.476
+    ],
+    [
+     "bowing",
+     42.916,
+     22.396,
+     0.012,
+     -1.97
+    ],
+    [
+     "bowing",
+     38.497,
+     20.048,
+     0,
+     -1.146
+    ],
+    [
+     "scribe",
+     37.391,
+     17.963,
+     0.005,
+     -0.517
+    ],
+    [
+     "longhorn",
+     56.417,
+     13.243,
+     0.024,
+     2.958
+    ],
+    [
+     "longhorn",
+     58.146,
+     15.185,
+     0.04,
+     2.936
+    ],
+    [
+     "shorthorn",
+     55.034,
+     10.581,
+     0.012,
+     2.68
+    ],
+    [
+     "shorthorn",
+     60.442,
+     13.182,
+     0.043,
+     2.973
+    ],
+    [
+     "goose",
+     44.596,
+     26.977,
+     0.009,
+     0.448
+    ],
+    [
+     "goose",
+     44.834,
+     27.868,
+     0.009,
+     2.448
+    ],
+    [
+     "goose",
+     43.846,
+     27.615,
+     0.005,
+     -1.835
+    ],
+    [
+     "goose",
+     45.584,
+     27.23,
+     0.009,
+     -0.835
+    ],
+    [
+     "goose",
+     44.127,
+     28.415,
+     0.005,
+     1.448
+    ],
+    [
+     "measurer",
+     11.55,
+     14.35,
+     0.056,
+     -3.114
+    ],
+    [
+     "measurer",
+     -4.6,
+     14.3,
+     0.055,
+     -0.025
+    ]
+   ]
+  },
+  {
+   "name": "founding",
+   "element": "cliff-crew",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -1500,
+    5230
+   ],
+   "near": 200,
+   "who": [
+    [
+     "upper",
+     -1500.47,
+     5230.209,
+     6.7,
+     -0.419
+    ],
+    [
+     "lower",
+     -1500.47,
+     5230.209,
+     4.75,
+     -0.419
+    ],
+    [
+     "carver",
+     -1499.971,
+     5229.856,
+     4.66,
+     2.723
+    ],
+    [
+     "scribe",
+     -1498.489,
+     5227.247,
+     3.6,
+     2.243
+    ]
+   ],
+   "things": [
+    "upper",
+    "lower"
+   ]
+  },
+  {
+   "name": "dig",
+   "element": "diggers",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    18,
+    6
+   ],
+   "near": 140,
+   "who": [
+    [
+     "digger",
+     16.2,
+     6.6,
+     0.015,
+     -2.111
+    ],
+    [
+     "digger",
+     15.7,
+     -1.6,
+     0.014,
+     -2.196
+    ],
+    [
+     "boy",
+     18.4,
+     8.6,
+     0.047,
+     0.983
+    ],
+    [
+     "girl",
+     19.7,
+     11,
+     0.056,
+     0.949
+    ],
+    [
+     "boy",
+     21,
+     7.2,
+     0.126,
+     -2.572
+    ],
+    [
+     "girl",
+     17.4,
+     2.6,
+     0.039,
+     0.959
+    ],
+    [
+     "foreman",
+     18.6,
+     4.4,
+     0.067,
+     2.881
+    ]
+   ]
   }
  ]
 }

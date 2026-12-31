@@ -31,15 +31,22 @@ SCALE = 1.6  # brightest value that fits
 SITE = {}  # tools/places/<slug>/site.json, where a place sets its own hour, grid and view
 
 
-def settings(slug):
+OIL = LAMP.copy()
+
+
+def settings(slug, phase=None):
+    """The place's own hour, grid and view; and those of one phase, if site.json gives it an hour of its own ("hours")."""
     global STEP, LOW, HIGH, FINE
     f = f'{ROOT}/tools/places/{slug}/site.json'
     if os.path.exists(f):
         SITE.update(json.load(open(f, encoding='utf-8')))
+        own = SITE.get('hours', {}).get(phase, {})
+        SITE['light'] = {**SITE['light'], **own.get('light', {})}
+        SITE['view'] = {**SITE['view'], **own.get('view', {})}
         s = SITE['light']
         LIGHT.update({k: s[k] for k in LIGHT})
         STEP, LOW, HIGH, FINE = s['step'], s['low'], s['high'], s.get('fine', FINE)  # fine: rays from points indoors
-        LAMP[:] *= s.get('lamp', 1.)
+        LAMP[:] = OIL * s.get('lamp', 1.)
 
 
 def fold(raw):
@@ -66,17 +73,15 @@ def glb(path):
         a = j['accessors'][i]
         v, t, w = j['bufferViews'][a['bufferView']], np.dtype(kind[a['componentType']]), wide[a['type']]
         s, o = v.get('byteStride') or t.itemsize * w, at + v.get('byteOffset', 0) + a.get('byteOffset', 0)
-        return np.ndarray((a['count'], w), t, b, o, (s, t.itemsize)).copy()
+        out = np.ndarray((a['count'], w), t, b, o, (s, t.itemsize)).copy()
+        return out.astype(np.float32) / np.iinfo(t).max if a.get('normalized') else out  # sculptures keep their points as whole numbers
     return j, read
 
 
 def spin(q):
-    """Turns about the upright axis only, as build.mjs writes them."""
-    s, c = 2 * q[:, 1] * q[:, 3], 1 - 2 * q[:, 1] ** 2
-    m = np.zeros((len(q), 3, 3), np.float32)
-    m[:, 0, 0] = m[:, 2, 2] = c
-    m[:, 0, 2], m[:, 2, 0], m[:, 1, 1] = s, -s, 1
-    return m
+    """The turn of each copy as a matrix: about the upright axis, and tilted where build.mjs laid it on a slope."""
+    x, y, z, w = np.asarray(q, np.float32).T
+    return np.stack([1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w), 2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w), 2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)], 1).reshape(-1, 3, 3)
 
 
 def slim():
@@ -84,11 +89,16 @@ def slim():
     return (SITE or {}).get('light', {}).get('slim', .4)
 
 
+WOOD = np.array([.52, .46, .395])  # what the viewer's drawn wood throws back on average, before the material's own colour (weathered boards, `aged`)
+
+
 def triangles(folder, phase, close=False, without=()):
     """Every triangle of a phase in plan axes, and the colour it throws back. close: shapes that store their own light in full detail."""
     j, read = glb(f'{folder}/model-{phase}.glb')
     layers = {q['name']: np.array(q['mean']) for q in json.load(open(f'{folder}/' + ('surfaces' if SITE.get('view', {}).get('surfaces') else '../surfaces') + '/surfaces.json'))['layers']}
-    colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
+    colour = [np.array(m['pbrMetallicRoughness']['baseColorFactor'][:3]) * (WOOD if m['extras'].get('aged') else layers[m['extras']['surface']] * (.5 if m['extras'].get('leaf') else 1) if not m['extras'].get('picture') else .42) for m in j['materials']]
+    pale = (SITE or {}).get('light', {}).get('pale', 0)  # rooms of warm stone turn orange after many bounces, where the eye would grow used to it: how much of the colour is left out of the bounces
+    colour = [c * (1 - pale) + pale * float(c @ [.3, .5, .2]) for c in colour]
     P, C = [], []
 
     def add(p, f, c):
@@ -97,7 +107,7 @@ def triangles(folder, phase, close=False, without=()):
         C.append(np.broadcast_to(np.asarray(c, np.float32), (len(p), 3)))
 
     def place(p, f, c, t, r, s):
-        q = np.einsum('nij,vj->nvi', r, p) * s[:, None] + t[:, None]
+        q = np.einsum('nij,nvj->nvi', r, p[None] * s[:, None]) + t[:, None]  # its size along its own axes, then its turn
         add(q.reshape(-1, 3), (f[None] + (np.arange(len(t)) * len(p))[:, None, None]).reshape(-1), c)
     exact = {n['name'] for n in j['nodes'] if close and 'TEXCOORD_1' in j['meshes'][n['mesh']]['primitives'][0]['attributes']}
     for n in j['nodes']:
@@ -117,7 +127,7 @@ def triangles(folder, phase, close=False, without=()):
     shapes = {n['name']: n for n in s['nodes']}
     mats = {m['name']: c for m, c in zip(j['materials'], colour)}
     for q in j['scenes'][0]['extras']['props']:
-        if q['element'] == 'people' or q['shape'] in without:
+        if q['element'] in ('people', 'workers') or q['material'] == 'person' or q['shape'] in without:
             continue
         n = shapes[q['shape'] + '_far']
         prim, a = s['meshes'][n['mesh']]['primitives'][0], np.array(q['at'], np.float32)
@@ -126,6 +136,8 @@ def triangles(folder, phase, close=False, without=()):
         place(p, get(prim['indices']).astype(np.int64).reshape(-1, 3), mats[q['material']], a[:, [0, 2, 1]] * [1, 1, -1], spin(np.stack([h * 0, np.sin(h), h * 0, np.cos(h)], 1)), a[:, 4:5])
     lamps = [read(n['extensions']['EXT_mesh_gpu_instancing']['attributes']['TRANSLATION']) for n in j['nodes'] if n['extras']['material'] == 'flame']
     lamps = np.concatenate(lamps)[:, [0, 2, 1]] * [1, -1, 1] + [0, 0, 1.45] if lamps else np.zeros((0, 3))
+    # LIGHT['beacons'], [x, y, z, strength, reach]: light of many small lamps that hang close together, gathered in a few spots where nothing else is drawn
+    lamps = np.concatenate([np.concatenate([lamps, np.tile([1., REACH], (len(lamps), 1))], 1), np.array(((SITE or {}).get('light') or {}).get('beacons') or [], float).reshape(-1, 5)])
     return np.concatenate(P), np.concatenate(C), lamps.astype(np.float32)
 
 
@@ -184,16 +196,16 @@ def lamplight(job):
     of the grid, so there it counts for less: otherwise a column beside a fire is dark on the side that faces it."""
     o, lamps = job
     E, L = np.zeros((len(o), 3), np.float32), np.zeros((len(o), 3), np.float32)
-    for q in lamps:
-        v = q - o
+    for *q, power, reach in lamps:
+        v = np.array(q, np.float32) - o
         r = np.linalg.norm(v, axis=1)
-        k = np.flatnonzero(r < REACH)
+        k = np.flatnonzero(r < reach)
         if not len(k):
             continue
         u = (v[k] / np.maximum(r[k], .01)[:, None]).astype(np.float32)
         hit = G['scene'].run(o[k], u, query='INTERSECT', output=1)
         far = np.where(hit['primID'].reshape(-1) < 0, 1e9, hit['tfar'].reshape(-1))
-        f = (far > r[k] - .5) / (r[k] ** 2 + 1.) * np.clip(1 - (r[k] / REACH) ** 4, 0, 1) ** 2
+        f = (far > r[k] - .5) / (r[k] ** 2 + 1.) * np.clip(1 - (r[k] / reach) ** 4, 0, 1) ** 2 * power
         E[k] += f[:, None] * LAMP
         L[k] += (f * np.minimum(r[k] / (2 * STEP), 1))[:, None] * u * (LAMP @ np.array([.3, .5, .2], np.float32))
     return E, L
@@ -279,7 +291,10 @@ def main(slug, only):
     out = {'_doc': 'Written by tools/places/bake.py. Do not edit.', 'step': STEP, 'scale': SCALE, 'folded': True, **LIGHT, **({'view': SITE['view']} if SITE else {}), 'phases': {}, 'made_from': {}}
     for p in place['phases']:
         if only in (None, p['id']):
+            settings(slug, p['id'])
             out['phases'][p['id']] = bake(folder, p['id'], place)
+            if p['id'] in SITE.get('hours', {}):  # this phase is seen at another hour of the day
+                out['phases'][p['id']]['hour'] = {'step': STEP, **LIGHT, 'view': SITE['view']}
             out['made_from'][p['id']] = json.load(open(f'{folder}/build.json'))['phases'][p['id']]['shape']
     with open(f'{folder}/light.json', 'a+', encoding='utf-8') as fh:  # phases may be baked side by side: one writes at a time
         fcntl.flock(fh, fcntl.LOCK_EX)

@@ -218,30 +218,48 @@
  "phases": [
   {
    "id": "before",
-   "name": "Before the terrace",
+   "invite": "the hill before the palace",
+   "name": "Before the palace",
    "from": null,
    "to": -519,
-   "year": -550,
-   "date": "before c. 518 BCE",
-   "text": "The place had not been built yet. This is the bare slope, filled in as a guess from the ground around the terrace.",
+   "year": -520,
+   "date": "c. 520 BCE",
+   "text": "The terrace does not exist yet. Herders use the slope, and a gate copied from Babylon already stands out on the plain. The camp and the slope are filled in as a guess.",
    "start": {
     "at": [
-     -140,
-     40
+     -131,
+     56
     ],
     "look": [
-     60,
-     20,
-     4
-    ]
+     10,
+     4,
+     7
+    ],
+    "above": {
+     "from": [
+      -400,
+      -40,
+      150
+     ],
+     "look": [
+      30,
+      10,
+      0
+     ],
+     "r": 330,
+     "secs": 12
+    }
    },
    "sources": [
-    "copernicus",
-    "iranica"
+    "iranica",
+    "livius-dpf",
+    "ajori-ew",
+    "copernicus"
    ]
   },
   {
    "id": "building",
+   "invite": "the palace going up",
    "name": "Under construction",
    "from": -518,
    "to": -476,
@@ -257,7 +275,21 @@
      18,
      -225,
      -3
-    ]
+    ],
+    "above": {
+     "from": [
+      -330,
+      -250,
+      150
+     ],
+     "look": [
+      40,
+      -10,
+      0
+     ],
+     "r": 330,
+     "secs": 13
+    }
    },
    "sources": [
     "iranica",
@@ -266,6 +298,7 @@
   },
   {
    "id": "complete",
+   "invite": "the palace, finished",
    "name": "Complete",
    "from": -475,
    "to": -331,
@@ -281,7 +314,21 @@
      -40,
      125.5,
      1
-    ]
+    ],
+    "above": {
+     "from": [
+      -400,
+      -40,
+      150
+     ],
+     "look": [
+      30,
+      10,
+      0
+     ],
+     "r": 330,
+     "secs": 13
+    }
    },
    "sources": [
     "schmidt1953",
@@ -291,6 +338,7 @@
   },
   {
    "id": "burned",
+   "invite": "what the fire left",
    "name": "Burned",
    "from": -330,
    "to": null,
@@ -306,7 +354,21 @@
      -40,
      125.5,
      4
-    ]
+    ],
+    "above": {
+     "from": [
+      -400,
+      -40,
+      140
+     ],
+     "look": [
+      30,
+      10,
+      0
+     ],
+     "r": 330,
+     "secs": 13
+    }
    },
    "sources": [
     "iranica",
@@ -344,6 +406,8 @@
    "label": "confirmed",
    "what": "The plain of Marvdasht and the slope of Kuh-e Rahmat, cut from a satellite height model.",
    "assumed": [
+    "The mist and the shadows of clouds seen from the air.",
+    "Seen from the air: the fields and trees on the plain beyond the gardens, and what lies on the roofs.",
     "Modern trees and buildings are smoothed off the plain.",
     "The slope under the terrace, seen only before 518 BCE, is filled in from the ground around it. It is a guess.",
     "The colour and grain of the soil and the dry grass."
@@ -388,6 +452,280 @@
     "building": "standing",
     "complete": "standing",
     "burned": "standing"
+   }
+  },
+  {
+   "id": "outcrops",
+   "building": "site",
+   "name": "Bare rock on the slope",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "The stone is real, its places are our guess.",
+   "what": "Grey limestone in beds, with loose blocks below them.",
+   "assumed": [
+    "Where each ledge and block lies.",
+    "Their shapes. The hill that is there today was cut away when the terrace was built."
+   ],
+   "sources": [
+    {
+     "id": "iranica",
+     "says": "The terrace was partly cut from the natural rock of the hill, and its hollows were filled."
+    },
+    {
+     "id": "isac-terrace",
+     "says": "The ruins sit at the foot of Kuh-i-Rahmat."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "camp",
+   "building": "site",
+   "name": "The herders’ camp",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: herders are known from a text, this camp is ours.",
+   "what": "Three tents of woven goat hair, a hearth, storage bags, jars, a goatskin for making butter and a pen of cut thorn.",
+   "assumed": [
+    "The whole camp. None has been found at this place.",
+    "Tents of black goat hair. They follow those of later herders in the region.",
+    "The rugs. Their pattern is ours."
+   ],
+   "sources": [
+    {
+     "id": "herodotus1",
+     "says": "Some Persian tribes worked the soil, others were wandering herdsmen (1.125)."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "flock",
+   "building": "site",
+   "name": "Sheep, dogs, camels and horses",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the animals belong to the region, this scene is ours.",
+   "what": "A flock on the slope and in its pen, with two dogs, two camels and three saddle horses.",
+   "assumed": [
+    "Their number and places.",
+    "Their breeds. They are drawn as on the later carvings of Persepolis."
+   ],
+   "sources": [
+    {
+     "id": "herodotus1",
+     "says": "Cyrus fed the Persians with his father’s goats, sheep and oxen (1.126)."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "Rams, camels and horses are carved on the Apadana stairway (pp. 85-90)."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "camp-people",
+   "building": "site",
+   "name": "Women at the camp",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: people like them lived here, these women are ours.",
+   "what": "One spins wool, one carries folded cloth, and an older woman stands by the hearth.",
+   "assumed": [
+    "Everything about them: faces, dress and work. No picture of a herder’s family from this time is known to us."
+   ],
+   "sources": [
+    {
+     "id": "iranica-clothing",
+     "says": "Describes the dress of the time."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "hill-people",
+   "building": "site",
+   "name": "Men on the hill",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the work began about 518 BCE, this scene is ours.",
+   "what": "A herder with his staff, two men with a stake, a mallet and a cord, a man in court dress who directs them, and a clerk.",
+   "assumed": [
+    "The scene. No text tells how the line of the walls was laid out.",
+    "Their faces. Their dress follows the carvings of Persepolis."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "The court robe, and the coat, trousers and felt cap, as carved (pp. 83-85, 111)."
+    },
+    {
+     "id": "livius-dpf",
+     "says": "Darius says that he had this place built."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "survey",
+   "building": "site",
+   "name": "Stakes and cords",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "The line is that of the real wall. The stakes and cords are ours.",
+   "what": "Stakes with a cord between them, along the line where the west wall of the terrace will stand.",
+   "assumed": [
+    "The method: stake and cord are our guess.",
+    "That the line was marked before the first stone. The line itself is the wall that was built."
+   ],
+   "sources": [
+    {
+     "id": "schmidt1953",
+     "says": "The plan of the terrace and its west wall (fig. 21)."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "bakun",
+   "building": "site",
+   "name": "The old mound, Tall-i Bakun",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A low mound 2.5 km south of the terrace, with washed-out house walls and painted sherds. People lived here long before the Persians.",
+   "assumed": [
+    "The height and exact outline of the mound.",
+    "That walls and whole pots lay open on this day. Excavators found them below the surface; sherds lay on top.",
+    "The plan of the walls: rooms set close together, as in the excavation, but not copied from it."
+   ],
+   "sources": [
+    {
+     "id": "oip59",
+     "says": "Two flat, long mounds two and a half kilometres south of Persepolis, with many prehistoric sherds on the surface."
+    },
+    {
+     "id": "met-bakun-vase",
+     "says": "Painted pottery of about 4500 to 4100 BCE; many whole vessels were found in 1932."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "gate-ajori",
+   "building": "site",
+   "name": "The gate at Tol-e Ajori",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "The brick mass of a gate 39 by 29 metres, with a passage, a room and low benches, 3.5 km west of the terrace.",
+   "assumed": [
+    "Its height, about ten and a half metres with the battlements.",
+    "The vaults over the passage and the battlements.",
+    "How the room was covered. We leave it open so that daylight falls in.",
+    "The floor of baked brick: the excavators infer it, later people took it away.",
+    "The exact spot, to within a few hundred metres."
+   ],
+   "sources": [
+    {
+     "id": "ajori2017",
+     "says": "Plan and sizes: 39.07 by 29.05 m, room 8 by 14.36 m, corridors 4.56 by 12.36 m, benches along the long walls."
+    },
+    {
+     "id": "ajori-ew",
+     "says": "The gate stood 3.5 km west of the terrace and is dated between 539 and 518 BCE."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "gate-bricks",
+   "building": "site",
+   "name": "Its glazed bricks",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "why": "Pieces of these bricks were dug up here. How they were put together is worked out from Babylon.",
+   "dates": "reconstructed",
+   "what": "Blue walls with bands of rosettes and squares, and rows of bulls and dragons in relief, turned both ways.",
+   "assumed": [
+    "How many rows of animals there were, and the upper part of the wall.",
+    "Each line of the animals. We drew them anew, in the manner of Babylon.",
+    "The exact shades. Traces of blue were measured in the glaze; the eye can no longer see it."
+   ],
+   "sources": [
+    {
+     "id": "ajori2017",
+     "says": "Five dark courses, a band of yellow, white and dark squares between yellow courses, then open rosettes (p. 234). Relief bricks of bulls and mushkhushshu dragons that face both ways (pp. 233-234)."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "gate-park",
+   "building": "site",
+   "name": "Around the gate",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Walls, ditches and gardens are known here, their places are partly our guess.",
+   "what": "A brick wall that meets the gate at a right angle, two ditches, and rows of trees.",
+   "assumed": [
+    "The length of the wall, and every tree.",
+    "The course of the ditches."
+   ],
+   "sources": [
+    {
+     "id": "ajori-ew",
+     "says": "A mud-brick wall meets the gate at a right angle, two drainage canals lay to the south-east, and gardens belonged to this part of the plain."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "building": "absent",
+    "complete": "absent",
+    "burned": "absent"
    }
   },
   {
@@ -1698,7 +2036,7 @@
    "what": "Stone frames. In the north doors the king receives a report under his canopy, above five rows of ten guards. In the south doors his throne rests on rows of men. In the side doors a hero fights monsters. Two colossal bulls stand at the porch.",
    "assumed": [
     "The door carvings are our own work, shaped in 3D and pressed into relief: who stands where, and what each holds, follows Schmidt's plates. Faces, folds and patterns are ours. The bulls are modelled anew.",
-    "The south doors are simpler here than the real ones: the symbol of the god floating above the king is left out.",
+    "The south doors are simpler here than the real ones: the winged figure above the king, often read as the god Ahuramazda, is left out.",
     "The ground behind the door carvings is left as bare stone: we read of no paint found on it.",
     "The paint. Where the blue lay on the bulls, and the red and gold, are our guess. The menu can show bare stone instead."
    ],
@@ -2196,7 +2534,7 @@
     "How the robe was cut. We follow Herzfeld's reading, as Schmidt reports it: one wide cloth with a slit for the head, open at the sides and belted. Other scholars think of a cape and a skirt.",
     "The patterns on the robes. We drew them in the manner of the glazed brick guards of Susa, and did not copy a single brick.",
     "The felt of the caps and hoods, the border down the front of the coats, and the fall of the overcoat.",
-    "Faces, bodies, ages and skin. They are nobody's portrait. No women are shown because the carvings here show none; women did live and work at Persepolis."
+    "Faces, bodies, ages and skin. They are nobody's portrait. Only men are shown among them, as on the carvings. Women are shown at work in the Treasury, whose lists count them."
    ],
    "sources": [
     {
@@ -2223,6 +2561,50 @@
    "phases": {
     "before": "absent",
     "building": "standing",
+    "complete": "standing",
+    "burned": "absent"
+   }
+  },
+  {
+   "id": "treasury-people",
+   "building": "treasury",
+   "name": "Clerks and women in the Treasury",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "why": "Illustration: the lists, the two kinds of writing, the cloth and the spindle whorls are attested; the people and the scene are ours.",
+   "what": "Two clerks at a table, one writing on clay with a stylus and one with ink on leather, and four women with cloth and wool. The lists found here count women among the paid workers.",
+   "assumed": [
+    "What the women do. The tablet that counts 552 women does not say what work they did. We show spinning and folding cloth because burned cloth and spindle whorls lay in this building.",
+    "That the work was done in this hall. The cloth was found in other rooms of the Treasury.",
+    "Their dress. No picture of a working woman at Persepolis is known. Pictures from elsewhere in the empire show long dresses with wide sleeves, a long plait or a veil, and an open face. The plain cut and the colours are ours.",
+    "The dress of the clerks, the table, the balance, the bench and the baskets.",
+    "Faces, bodies, ages and skin. They are nobody's portrait."
+   ],
+   "sources": [
+    {
+     "id": "cameron1948",
+     "says": "Tablet 39 counts 552 women among the workers paid at Persepolis in the winter of 466 BCE (pp. 145-146)."
+    },
+    {
+     "id": "hallock1969",
+     "says": "Hides went to the treasuries, probably as writing material; there are \"Babylonian scribes (writing) on hides\", presumably in Aramaic (pp. 4 and 14; PF 1810, PF 1947)."
+    },
+    {
+     "id": "schmidt1953",
+     "says": "A pile of charred cloth and a clay whorl in the north-east rooms of the Treasury (p. 185), charred cloth in the archive rooms (pp. 173, 175), and two plain spindle whorls of clay and stone in one room (p. 192). The excavator did not take the whorls as a sign of what that room was for."
+    },
+    {
+     "id": "iranica-women-art",
+     "says": "Women on seals and pendants wear a long dress with wide sleeves, and their hair in a long braid or under a veil."
+    },
+    {
+     "id": "iranica-clothing",
+     "says": "The hair of women often hangs in a single plait behind. Some wear a cloth over head and neck, but the face is always uncovered."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "building": "absent",
     "complete": "standing",
     "burned": "absent"
    }
@@ -2413,11 +2795,1217 @@
     }
    ],
    "phases": {
-    "before": "absent",
+    "before": "standing",
     "building": "absent",
     "complete": "standing",
     "burned": "absent"
    }
+  }
+ ],
+ "crews": [
+  {
+   "name": "treasury",
+   "element": "treasury-people",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    176,
+    -93
+   ],
+   "near": 60,
+   "who": [
+    [
+     "desk",
+     164.9,
+     -94.9,
+     -2.93,
+     0
+    ],
+    [
+     "clerk",
+     164.0,
+     -94.55,
+     -2.93,
+     0
+    ],
+    [
+     "inkman",
+     163.95,
+     -95.45,
+     -2.93,
+     0.12
+    ],
+    [
+     "folder",
+     166.5,
+     -93.95,
+     -2.93,
+     -2.5
+    ],
+    [
+     "elder",
+     166.9,
+     -95.95,
+     -2.93,
+     2.7
+    ],
+    [
+     "stores",
+     177.4,
+     -99.55,
+     -2.93,
+     1.5708
+    ],
+    [
+     "spinner",
+     175.5,
+     -99.1,
+     -2.93,
+     0.7
+    ],
+    [
+     "folder",
+     178.1,
+     -98.25,
+     -2.93,
+     3.5
+    ],
+    [
+     "elder",
+     179.7,
+     -99.1,
+     -2.93,
+     2.7
+    ],
+    [
+     "chief",
+     192.3,
+     -96.0,
+     -2.93,
+     0.25
+    ],
+    [
+     "spinner",
+     190.6,
+     -95.3,
+     -2.93,
+     -0.3
+    ]
+   ],
+   "things": [
+    "desk",
+    "stores"
+   ],
+   "solids": [
+    [
+     164.5,
+     165.3,
+     -95.8,
+     -94.0,
+     -2.93,
+     -2.1
+    ],
+    [
+     176.6,
+     178.2,
+     -100.1,
+     -99.2,
+     -2.93,
+     -2.2
+    ]
+   ]
+  },
+  {
+   "name": "treasury",
+   "element": "camp-people",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -106,
+    98
+   ],
+   "near": 120,
+   "who": [
+    [
+     "elder",
+     -109.1,
+     98.3,
+     -8.765,
+     -1.2
+    ],
+    [
+     "spinner",
+     -105.6,
+     95.6,
+     -8.6,
+     2.9
+    ],
+    [
+     "folder",
+     -103.0,
+     101.3,
+     -8.536,
+     -2.3
+    ]
+   ]
+  },
+  {
+   "name": "hill",
+   "element": "hill-people",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -90,
+    40
+   ],
+   "near": 300,
+   "who": [
+    [
+     "herder",
+     -114.2,
+     86.0,
+     -8.958,
+     2.5
+    ],
+    [
+     "herder",
+     -84.5,
+     57.5,
+     -7.501,
+     -2.6
+    ],
+    [
+     "cordman",
+     -63.25,
+     -9.6,
+     -6.241,
+     -1.5708
+    ],
+    [
+     "hammerer",
+     -63.23,
+     -8.4,
+     -6.243,
+     1.5708
+    ],
+    [
+     "planner",
+     -61.5,
+     -5.2,
+     -6.17,
+     1.9
+    ]
+   ]
+  },
+  {
+   "name": "gate",
+   "element": "gate-bricks",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -3313,
+    1128
+   ],
+   "near": 99999,
+   "who": [
+    [
+     "tall_back",
+     -3335.089,
+     1127.122,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall_back",
+     -3332.492,
+     1125.034,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall_back",
+     -3329.894,
+     1122.946,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall_back",
+     -3327.296,
+     1120.857,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall_back",
+     -3324.699,
+     1118.769,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall",
+     -3322.101,
+     1116.68,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall",
+     -3319.504,
+     1114.592,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall",
+     -3316.906,
+     1112.503,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall",
+     -3314.309,
+     1110.415,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall",
+     -3311.711,
+     1108.326,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall",
+     -3309.114,
+     1106.238,
+     -14.915,
+     -0.677
+    ],
+    [
+     "corner",
+     -3336.854,
+     1128.542,
+     -14.915,
+     -0.677
+    ],
+    [
+     "corner",
+     -3307.349,
+     1104.819,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall_back",
+     -3331.405,
+     1136.284,
+     -14.915,
+     4.035
+    ],
+    [
+     "tall_back",
+     -3333.494,
+     1133.687,
+     -14.915,
+     4.035
+    ],
+    [
+     "tall_back",
+     -3335.582,
+     1131.089,
+     -14.915,
+     4.035
+    ],
+    [
+     "front",
+     -3330.007,
+     1138.023,
+     -14.915,
+     4.035
+    ],
+    [
+     "front",
+     -3336.972,
+     1129.361,
+     -14.915,
+     4.035
+    ],
+    [
+     "tall",
+     -3325.043,
+     1144.197,
+     -14.915,
+     4.035
+    ],
+    [
+     "tall",
+     -3322.955,
+     1146.795,
+     -14.915,
+     4.035
+    ],
+    [
+     "tall",
+     -3320.866,
+     1149.392,
+     -14.915,
+     4.035
+    ],
+    [
+     "front",
+     -3326.442,
+     1142.458,
+     -14.915,
+     4.035
+    ],
+    [
+     "front",
+     -3319.477,
+     1151.12,
+     -14.915,
+     4.035
+    ],
+    [
+     "arch",
+     -3328.224,
+     1140.241,
+     -14.915,
+     4.035
+    ],
+    [
+     "short",
+     -3322.243,
+     1132.506,
+     -14.915,
+     2.464
+    ],
+    [
+     "short",
+     -3324.84,
+     1134.594,
+     -14.915,
+     2.464
+    ],
+    [
+     "short",
+     -3327.438,
+     1136.683,
+     -14.915,
+     2.464
+    ],
+    [
+     "pass_",
+     -3320.484,
+     1131.092,
+     -14.915,
+     2.464
+    ],
+    [
+     "pass_",
+     -3329.193,
+     1138.094,
+     -14.915,
+     2.464
+    ],
+    [
+     "short_back",
+     -3319.385,
+     1136.06,
+     -14.915,
+     -0.677
+    ],
+    [
+     "short_back",
+     -3321.983,
+     1138.148,
+     -14.915,
+     -0.677
+    ],
+    [
+     "short_back",
+     -3324.58,
+     1140.236,
+     -14.915,
+     -0.677
+    ],
+    [
+     "pass_",
+     -3317.627,
+     1134.646,
+     -14.915,
+     -0.677
+    ],
+    [
+     "pass_",
+     -3326.336,
+     1141.648,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall",
+     -3319.403,
+     1128.015,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall",
+     -3316.805,
+     1125.927,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall_back",
+     -3314.208,
+     1123.838,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall_back",
+     -3311.61,
+     1121.75,
+     -14.915,
+     2.464
+    ],
+    [
+     "side",
+     -3320.902,
+     1129.221,
+     -14.915,
+     2.464
+    ],
+    [
+     "side",
+     -3310.111,
+     1120.545,
+     -14.915,
+     2.464
+    ],
+    [
+     "jamb",
+     -3320.294,
+     1130.387,
+     -14.915,
+     0.894
+    ],
+    [
+     "jamb",
+     -3320.833,
+     1129.717,
+     -14.915,
+     0.894
+    ],
+    [
+     "jamb",
+     -3316.898,
+     1134.611,
+     -14.915,
+     0.894
+    ],
+    [
+     "jamb",
+     -3316.359,
+     1135.281,
+     -14.915,
+     0.894
+    ],
+    [
+     "arch",
+     -3318.596,
+     1132.499,
+     -14.915,
+     0.894
+    ],
+    [
+     "merlon",
+     -3336.206,
+     1128.406,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3334.165,
+     1126.764,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3332.123,
+     1125.122,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3330.081,
+     1123.481,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3328.039,
+     1121.839,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3325.997,
+     1120.197,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3323.955,
+     1118.556,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3321.913,
+     1116.914,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3319.872,
+     1115.272,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3317.83,
+     1113.631,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3315.788,
+     1111.989,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3313.746,
+     1110.347,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3311.704,
+     1108.705,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3309.662,
+     1107.064,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3307.62,
+     1105.422,
+     -5.352,
+     -0.677
+    ],
+    [
+     "merlon",
+     -3335.378,
+     1130.864,
+     -5.352,
+     4.035
+    ],
+    [
+     "merlon",
+     -3333.737,
+     1132.906,
+     -5.352,
+     4.035
+    ],
+    [
+     "merlon",
+     -3332.095,
+     1134.948,
+     -5.352,
+     4.035
+    ],
+    [
+     "merlon",
+     -3330.453,
+     1136.99,
+     -5.352,
+     4.035
+    ],
+    [
+     "merlon",
+     -3328.811,
+     1139.032,
+     -5.352,
+     4.035
+    ],
+    [
+     "merlon",
+     -3327.17,
+     1141.074,
+     -5.352,
+     4.035
+    ],
+    [
+     "merlon",
+     -3325.528,
+     1143.116,
+     -5.352,
+     4.035
+    ],
+    [
+     "merlon",
+     -3323.886,
+     1145.157,
+     -5.352,
+     4.035
+    ],
+    [
+     "merlon",
+     -3322.245,
+     1147.199,
+     -5.352,
+     4.035
+    ],
+    [
+     "merlon",
+     -3320.603,
+     1149.241,
+     -5.352,
+     4.035
+    ],
+    [
+     "tall",
+     -3316.886,
+     1149.762,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall",
+     -3314.289,
+     1147.674,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall",
+     -3311.691,
+     1145.585,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall",
+     -3309.094,
+     1143.497,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall",
+     -3306.496,
+     1141.408,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall",
+     -3303.899,
+     1139.32,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall_back",
+     -3301.301,
+     1137.231,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall_back",
+     -3298.704,
+     1135.143,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall_back",
+     -3296.106,
+     1133.054,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall_back",
+     -3293.508,
+     1130.966,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall_back",
+     -3290.911,
+     1128.878,
+     -14.915,
+     2.464
+    ],
+    [
+     "corner",
+     -3318.651,
+     1151.181,
+     -14.915,
+     2.464
+    ],
+    [
+     "corner",
+     -3289.146,
+     1127.458,
+     -14.915,
+     2.464
+    ],
+    [
+     "tall",
+     -3300.957,
+     1111.803,
+     -14.915,
+     0.894
+    ],
+    [
+     "tall",
+     -3303.045,
+     1109.205,
+     -14.915,
+     0.894
+    ],
+    [
+     "tall",
+     -3305.134,
+     1106.608,
+     -14.915,
+     0.894
+    ],
+    [
+     "front",
+     -3299.558,
+     1113.542,
+     -14.915,
+     0.894
+    ],
+    [
+     "front",
+     -3306.523,
+     1104.88,
+     -14.915,
+     0.894
+    ],
+    [
+     "tall_back",
+     -3294.595,
+     1119.716,
+     -14.915,
+     0.894
+    ],
+    [
+     "tall_back",
+     -3292.506,
+     1122.313,
+     -14.915,
+     0.894
+    ],
+    [
+     "tall_back",
+     -3290.418,
+     1124.911,
+     -14.915,
+     0.894
+    ],
+    [
+     "front",
+     -3295.993,
+     1117.977,
+     -14.915,
+     0.894
+    ],
+    [
+     "front",
+     -3289.028,
+     1126.639,
+     -14.915,
+     0.894
+    ],
+    [
+     "arch",
+     -3297.776,
+     1115.759,
+     -14.915,
+     0.894
+    ],
+    [
+     "short_back",
+     -3306.615,
+     1119.94,
+     -14.915,
+     2.464
+    ],
+    [
+     "short_back",
+     -3304.017,
+     1117.852,
+     -14.915,
+     2.464
+    ],
+    [
+     "short_back",
+     -3301.42,
+     1115.764,
+     -14.915,
+     2.464
+    ],
+    [
+     "pass_",
+     -3308.373,
+     1121.354,
+     -14.915,
+     2.464
+    ],
+    [
+     "pass_",
+     -3299.664,
+     1114.352,
+     -14.915,
+     2.464
+    ],
+    [
+     "short",
+     -3303.757,
+     1123.494,
+     -14.915,
+     -0.677
+    ],
+    [
+     "short",
+     -3301.16,
+     1121.406,
+     -14.915,
+     -0.677
+    ],
+    [
+     "short",
+     -3298.562,
+     1119.317,
+     -14.915,
+     -0.677
+    ],
+    [
+     "pass_",
+     -3305.516,
+     1124.908,
+     -14.915,
+     -0.677
+    ],
+    [
+     "pass_",
+     -3296.807,
+     1117.906,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall_back",
+     -3314.39,
+     1134.25,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall_back",
+     -3311.792,
+     1132.162,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall",
+     -3309.195,
+     1130.073,
+     -14.915,
+     -0.677
+    ],
+    [
+     "tall",
+     -3306.597,
+     1127.985,
+     -14.915,
+     -0.677
+    ],
+    [
+     "side",
+     -3315.889,
+     1135.455,
+     -14.915,
+     -0.677
+    ],
+    [
+     "side",
+     -3305.098,
+     1126.779,
+     -14.915,
+     -0.677
+    ],
+    [
+     "jamb",
+     -3309.102,
+     1121.389,
+     -14.915,
+     4.035
+    ],
+    [
+     "jamb",
+     -3309.641,
+     1120.719,
+     -14.915,
+     4.035
+    ],
+    [
+     "jamb",
+     -3305.706,
+     1125.613,
+     -14.915,
+     4.035
+    ],
+    [
+     "jamb",
+     -3305.167,
+     1126.283,
+     -14.915,
+     4.035
+    ],
+    [
+     "arch",
+     -3307.404,
+     1123.501,
+     -14.915,
+     4.035
+    ],
+    [
+     "merlon",
+     -3318.38,
+     1150.578,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3316.338,
+     1148.936,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3314.296,
+     1147.295,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3312.254,
+     1145.653,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3310.212,
+     1144.011,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3308.17,
+     1142.369,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3306.128,
+     1140.728,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3304.087,
+     1139.086,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3302.045,
+     1137.444,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3300.003,
+     1135.803,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3297.961,
+     1134.161,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3295.919,
+     1132.519,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3293.877,
+     1130.878,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3291.835,
+     1129.236,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3289.794,
+     1127.594,
+     -5.352,
+     2.464
+    ],
+    [
+     "merlon",
+     -3305.397,
+     1106.759,
+     -5.352,
+     0.894
+    ],
+    [
+     "merlon",
+     -3303.755,
+     1108.801,
+     -5.352,
+     0.894
+    ],
+    [
+     "merlon",
+     -3302.114,
+     1110.843,
+     -5.352,
+     0.894
+    ],
+    [
+     "merlon",
+     -3300.472,
+     1112.884,
+     -5.352,
+     0.894
+    ],
+    [
+     "merlon",
+     -3298.83,
+     1114.926,
+     -5.352,
+     0.894
+    ],
+    [
+     "merlon",
+     -3297.189,
+     1116.968,
+     -5.352,
+     0.894
+    ],
+    [
+     "merlon",
+     -3295.547,
+     1119.01,
+     -5.352,
+     0.894
+    ],
+    [
+     "merlon",
+     -3293.905,
+     1121.052,
+     -5.352,
+     0.894
+    ],
+    [
+     "merlon",
+     -3292.263,
+     1123.094,
+     -5.352,
+     0.894
+    ],
+    [
+     "merlon",
+     -3290.622,
+     1125.136,
+     -5.352,
+     0.894
+    ]
+   ],
+   "things": [
+    "tall",
+    "tall_back",
+    "short",
+    "short_back",
+    "corner",
+    "front",
+    "pass_",
+    "side",
+    "jamb",
+    "arch",
+    "merlon"
+   ]
   }
  ],
  "not_shown": [
@@ -2879,6 +4467,570 @@
      -75.4
     ]
    ]
+  },
+  {
+   "name": "The terrace to come",
+   "elements": [
+    "survey"
+   ],
+   "found": true,
+   "to_come": true,
+   "phases": [
+    "before"
+   ],
+   "outline": [
+    [
+     -39.5,
+     235.5
+    ],
+    [
+     -48.3,
+     230.5
+    ],
+    [
+     -54.5,
+     211.7
+    ],
+    [
+     -47.5,
+     208.2
+    ],
+    [
+     -47.5,
+     190.5
+    ],
+    [
+     -54.5,
+     190.5
+    ],
+    [
+     -54.5,
+     168.2
+    ],
+    [
+     -47,
+     168.2
+    ],
+    [
+     -47,
+     160.7
+    ],
+    [
+     -39.7,
+     160.7
+    ],
+    [
+     -39.7,
+     90
+    ],
+    [
+     -46.5,
+     90
+    ],
+    [
+     -46.5,
+     83
+    ],
+    [
+     -53.5,
+     83
+    ],
+    [
+     -53.5,
+     62
+    ],
+    [
+     -64.2,
+     62
+    ],
+    [
+     -62,
+     -64
+    ],
+    [
+     -53,
+     -64
+    ],
+    [
+     -51.5,
+     -150
+    ],
+    [
+     -46.7,
+     -150
+    ],
+    [
+     -46.2,
+     -173
+    ],
+    [
+     -34.7,
+     -173
+    ],
+    [
+     -32,
+     -189.5
+    ],
+    [
+     -24.7,
+     -188.5
+    ],
+    [
+     -21,
+     -208.7
+    ],
+    [
+     -14.2,
+     -207
+    ],
+    [
+     -14,
+     -215.5
+    ],
+    [
+     -7.7,
+     -215.5
+    ],
+    [
+     -7.7,
+     -223
+    ],
+    [
+     40,
+     -226
+    ],
+    [
+     40.7,
+     -234.5
+    ],
+    [
+     102.5,
+     -234.7
+    ],
+    [
+     102.5,
+     -227
+    ],
+    [
+     182,
+     -226.5
+    ],
+    [
+     183.7,
+     -243
+    ],
+    [
+     236,
+     -240
+    ],
+    [
+     236,
+     154
+    ],
+    [
+     229,
+     153.7
+    ],
+    [
+     176,
+     164
+    ],
+    [
+     101,
+     174
+    ],
+    [
+     102.5,
+     188
+    ],
+    [
+     89.5,
+     190.5
+    ],
+    [
+     90,
+     197
+    ],
+    [
+     64,
+     201
+    ],
+    [
+     65.7,
+     208
+    ],
+    [
+     57.7,
+     209.5
+    ],
+    [
+     59.5,
+     216
+    ]
+   ],
+   "rise": {
+    "rings": [
+     0
+    ]
+   }
+  },
+  {
+   "name": "The great hall to come",
+   "elements": [
+    "survey"
+   ],
+   "found": true,
+   "to_come": true,
+   "phases": [
+    "before"
+   ],
+   "outline": [
+    [
+     -50.65,
+     -52.55
+    ],
+    [
+     63.65,
+     -52.55
+    ],
+    [
+     63.65,
+     -38.75
+    ],
+    [
+     73.3,
+     -38.75
+    ],
+    [
+     73.3,
+     43.95
+    ],
+    [
+     63.65,
+     43.95
+    ],
+    [
+     63.65,
+     57.6
+    ],
+    [
+     46.95,
+     57.6
+    ],
+    [
+     46.95,
+     67.8
+    ],
+    [
+     -35.75,
+     67.8
+    ],
+    [
+     -35.75,
+     57.6
+    ],
+    [
+     -50.65,
+     57.6
+    ]
+   ],
+   "rise": {
+    "from": 2.7,
+    "to": 21.96,
+    "posts": [
+     [
+      -15.12,
+      -19.88
+     ],
+     [
+      -15.12,
+      -11.23
+     ],
+     [
+      -15.12,
+      -2.58
+     ],
+     [
+      -15.12,
+      6.08
+     ],
+     [
+      -15.12,
+      14.73
+     ],
+     [
+      -15.12,
+      23.38
+     ],
+     [
+      -6.48,
+      -19.88
+     ],
+     [
+      -6.48,
+      -11.23
+     ],
+     [
+      -6.48,
+      -2.58
+     ],
+     [
+      -6.48,
+      6.08
+     ],
+     [
+      -6.48,
+      14.73
+     ],
+     [
+      -6.48,
+      23.38
+     ],
+     [
+      2.17,
+      -19.88
+     ],
+     [
+      2.17,
+      -11.23
+     ],
+     [
+      2.17,
+      -2.58
+     ],
+     [
+      2.17,
+      6.08
+     ],
+     [
+      2.17,
+      14.73
+     ],
+     [
+      2.17,
+      23.38
+     ],
+     [
+      10.82,
+      -19.88
+     ],
+     [
+      10.82,
+      -11.23
+     ],
+     [
+      10.82,
+      -2.58
+     ],
+     [
+      10.82,
+      6.08
+     ],
+     [
+      10.82,
+      14.73
+     ],
+     [
+      10.82,
+      23.38
+     ],
+     [
+      19.48,
+      -19.88
+     ],
+     [
+      19.48,
+      -11.23
+     ],
+     [
+      19.48,
+      -2.58
+     ],
+     [
+      19.48,
+      6.08
+     ],
+     [
+      19.48,
+      14.73
+     ],
+     [
+      19.48,
+      23.38
+     ],
+     [
+      28.12,
+      -19.88
+     ],
+     [
+      28.12,
+      -11.23
+     ],
+     [
+      28.12,
+      -2.58
+     ],
+     [
+      28.12,
+      6.08
+     ],
+     [
+      28.12,
+      14.73
+     ],
+     [
+      28.12,
+      23.38
+     ],
+     [
+      -15.12,
+      45.5
+     ],
+     [
+      -15.12,
+      54.4
+     ],
+     [
+      -6.48,
+      45.5
+     ],
+     [
+      -6.48,
+      54.4
+     ],
+     [
+      2.17,
+      45.5
+     ],
+     [
+      2.17,
+      54.4
+     ],
+     [
+      10.82,
+      45.5
+     ],
+     [
+      10.82,
+      54.4
+     ],
+     [
+      19.48,
+      45.5
+     ],
+     [
+      19.48,
+      54.4
+     ],
+     [
+      28.12,
+      45.5
+     ],
+     [
+      28.12,
+      54.4
+     ],
+     [
+      50.7,
+      -19.68
+     ],
+     [
+      50.7,
+      -11.03
+     ],
+     [
+      50.7,
+      -2.38
+     ],
+     [
+      50.7,
+      6.28
+     ],
+     [
+      50.7,
+      14.93
+     ],
+     [
+      50.7,
+      23.57
+     ],
+     [
+      59.6,
+      -19.68
+     ],
+     [
+      59.6,
+      -11.03
+     ],
+     [
+      59.6,
+      -2.38
+     ],
+     [
+      59.6,
+      6.28
+     ],
+     [
+      59.6,
+      14.93
+     ],
+     [
+      59.6,
+      23.57
+     ],
+     [
+      -46.35,
+      -21.07
+     ],
+     [
+      -46.35,
+      -12.43
+     ],
+     [
+      -46.35,
+      -3.78
+     ],
+     [
+      -46.35,
+      4.88
+     ],
+     [
+      -46.35,
+      13.53
+     ],
+     [
+      -46.35,
+      22.18
+     ],
+     [
+      -37.45,
+      -21.07
+     ],
+     [
+      -37.45,
+      -12.43
+     ],
+     [
+      -37.45,
+      -3.78
+     ],
+     [
+      -37.45,
+      4.88
+     ],
+     [
+      -37.45,
+      13.53
+     ],
+     [
+      -37.45,
+      22.18
+     ]
+    ],
+    "rings": [
+     2.7
+    ]
+   }
   }
  ],
  "guessed": [
@@ -2891,7 +5043,13 @@
   "furnishings",
   "people",
   "animals",
-  "voice-court"
+  "voice-court",
+  "camp",
+  "flock",
+  "camp-people",
+  "hill-people",
+  "gate-park",
+  "outcrops"
  ],
  "voices": [
   {
@@ -3005,6 +5163,7 @@
    "element": "music",
    "volume": 0.3,
    "phases": [
+    "before",
     "complete"
    ],
    "where": "outdoors"
@@ -3711,10 +5870,129 @@
      "says": "Eight stone doorways carved with reliefs."
     }
    ]
+  },
+  {
+   "id": "met-bakun-cup",
+   "name": "A painted cup from this mound",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -1043.65,
+    -2187.5,
+    -17.45
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 18,
+   "museum": {
+    "what": "Bowl, painted pottery",
+    "date": "about 4500 to 4100 BCE",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "51.25.23",
+    "credit": "Rogers Fund and Gifts of Lucy W. Drexel, Theodore M. Davis, Helen Miller Gould, Albert Gallatin, Egypt Exploration Fund and Egyptian Research Account, by exchange, 1950",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/324137",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/324137/690032/main-image",
+    "alt": "Small clay bowl with a dark painted pattern"
+   },
+   "text": [
+    "A cup of thin clay, not eight centimetres high, painted by hand. It probably held a drink.",
+    "The cups on the ground here are drawn after pieces like this one."
+   ],
+   "sources": [
+    {
+     "id": "met-bakun-cup",
+     "says": "Title, date, size and place of finding; the museum thinks it was a drinking cup."
+    }
+   ]
+  },
+  {
+   "id": "met-bakun-vase",
+   "name": "A vase shaped like a cone",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -1043.3,
+    -2187.3,
+    -17.35
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 18,
+   "museum": {
+    "what": "Vase with a geometric pattern, painted pottery",
+    "date": "about 4500 to 4100 BCE",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "51.25.22",
+    "credit": "Rogers Fund and Gifts of Lucy W. Drexel, Theodore M. Davis, Helen Miller Gould, Albert Gallatin, Egypt Exploration Fund and Egyptian Research Account, by exchange, 1950",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/324136",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/324136/1519882/main-image",
+    "alt": "Tall cone of pale clay with dark painted bands and shapes"
+   },
+   "text": [
+    "A vase with a pointed foot: it can’t stand by itself, so it was held, or set in a ring or in the ground.",
+    "So many whole vessels were found in the houses that the people may have left in a hurry."
+   ],
+   "sources": [
+    {
+     "id": "met-bakun-vase",
+     "says": "Title, date, size, and the many whole vessels in the village."
+    }
+   ]
+  },
+  {
+   "id": "met-babylon-lion",
+   "name": "Glazed bricks from Babylon itself",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -3339.6,
+    1132.9,
+    -12.9
+   ],
+   "face": [
+    -0.779,
+    0.627
+   ],
+   "reach": 30,
+   "museum": {
+    "what": "Panel with a striding lion, glazed brick",
+    "date": "about 604 to 562 BCE",
+    "holder": "The Metropolitan Museum of Art, New York",
+    "number": "31.13.1",
+    "credit": "Fletcher Fund, 1931",
+    "rights": "Photo: public domain, from the museum.",
+    "url": "https://www.metmuseum.org/art/collection/search/322585",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/322585/1629474/main-image",
+    "alt": "White and yellow lion walking on a blue wall of glazed bricks"
+   },
+   "text": [
+    "A lion from the street that led to the Ishtar Gate in Babylon. King Nebuchadnezzar had it made.",
+    "The bricks were pressed in moulds, glazed and fired, and then put together like a puzzle. The gate near Persepolis was made in the same way."
+   ],
+   "sources": [
+    {
+     "id": "met-lion-babylon",
+     "says": "Title, date, size, and the street of glazed lions before the Ishtar Gate."
+    },
+    {
+     "id": "ajori2017",
+     "says": "The relief bricks of Tol-e Ajori are of the same kind as those of Babylon (pp. 232-234)."
+    }
+   ]
   }
  ],
  "guide": {
   "voice": "af_heart",
+  "reader": "sentence",
   "pace": 0.84,
   "credit": "It is a computer voice. The words are ours, from the sources on this page.",
   "respell": {
@@ -5022,6 +7300,336 @@
     ],
     "know": "Both men left their words on this palace. That is how we know that they came."
    }
+  ],
+  "before": [
+   {
+    "title": "The hill before the palace",
+    "at": [
+     -131,
+     56
+    ],
+    "look": [
+     10,
+     4,
+     7
+    ],
+    "lens": 1.1,
+    "via": [],
+    "text": "You are in southern Iran, at the foot of the mountain where Persepolis will rise. The work begins in about two years. The lines of light show what is to come: a stone terrace, and a hall with columns almost twenty metres high. Now there is only grass, and a flock of sheep. Meet the people who were here first, and see why a king chose this hill.",
+    "elements": [
+     "survey",
+     "flock",
+     "outcrops"
+    ],
+    "know": "The lines follow walls and columns whose remains stand here today. King Darius himself says that nothing had been built on this spot before him.",
+    "shows": [
+     {
+      "on": "Now there is only grass",
+      "look": [
+       -92,
+       62,
+       -7.5
+      ]
+     }
+    ]
+   },
+   {
+    "title": "People of the flocks",
+    "at": [
+     -109.6,
+     92.6
+    ],
+    "look": [
+     -104.6,
+     99.5,
+     -7.6
+    ],
+    "via": [
+     [
+      -124,
+      72
+     ],
+     [
+      -116,
+      80
+     ]
+    ],
+    "text": "Some Persian tribes ploughed the land. Others moved with their animals, from one pasture to the next. This family sleeps in tents of woven goat hair. One woman spins wool. The goatskin on three sticks is swung to and fro until the milk in it turns to butter. Cyrus, who made the Persians masters of an empire, won these tribes with a trick: one day of hard work clearing thorns, and the next day a feast.",
+    "elements": [
+     "camp",
+     "camp-people",
+     "flock"
+    ],
+    "know": "Herodotus tells the story of Cyrus, and names the wandering tribes. No camp was found on this spot. The tents follow those of later herders, and the people are ours.",
+    "shows": [
+     {
+      "on": "The goatskin on three sticks",
+      "look": [
+       -101.4,
+       97.6,
+       -7.8
+      ]
+     },
+     {
+      "on": "One woman spins wool",
+      "look": [
+       -105.6,
+       95.6,
+       -7.4
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A village older than Persia",
+    "far": true,
+    "at": [
+     -1045.3,
+     -2188.9
+    ],
+    "look": [
+     -1043.3,
+     -2187.1,
+     -17.45
+    ],
+    "lens": 1.2,
+    "via": [],
+    "text": "You are now a half hour’s walk to the south. This low mound was already very old when the Persians came. Under the grass lie the houses of a village from more than three thousand years before them. Its people painted their cups and bowls with great care. When archaeologists dug here, whole pots still stood in the houses. Perhaps the people left in a hurry.",
+    "elements": [
+     "bakun"
+    ],
+    "know": "The mound is called Tall-i Bakun. Painted sherds covered it when the archaeologists came. That whole cups lay in the open on this day is our picture.",
+    "shows": [
+     {
+      "on": "Its people painted",
+      "find": "met-bakun-cup",
+      "look": [
+       -1043.6,
+       -2187.4,
+       -17.5
+      ]
+     },
+     {
+      "on": "When archaeologists dug here",
+      "find": "met-bakun-vase",
+      "look": [
+       -1043.3,
+       -2187.3,
+       -17.4
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Babylon on the plain",
+    "far": true,
+    "at": [
+     -3340.5,
+     1156.5
+    ],
+    "look": [
+     -3323,
+     1137,
+     -9.6
+    ],
+    "via": [],
+    "text": "This gate stands on the plain, a little over three kilometres west of the hill, and it is older than Persepolis. Blue bricks, bulls and dragons: it copies the Ishtar Gate of Babylon, and it is even a little larger. Cyrus the Great had conquered Babylon. He may have built this gate to celebrate that at home. Then it was forgotten, until archaeologists dug it up in this century.",
+    "elements": [
+     "gate-ajori",
+     "gate-bricks",
+     "gate-park"
+    ],
+    "know": "The plan, the bricks, the bands and the animals come from the dig. The height, and the number of rows of animals, are our guess.",
+    "shows": [
+     {
+      "on": "Blue bricks, bulls and dragons",
+      "find": "met-babylon-lion"
+     }
+    ]
+   },
+   {
+    "title": "The room of bulls and dragons",
+    "at": [
+     -3316.8,
+     1131.6
+    ],
+    "look": [
+     -3307.6,
+     1127.4,
+     -12.4
+    ],
+    "via": [
+     [
+      -3331.7,
+      1142.9
+     ],
+     [
+      -3320.8,
+      1134.2
+     ]
+    ],
+    "text": "Whoever came through the gate crossed this room, with low benches along its walls. The bulls belong to Adad, the god of storms. The dragons belong to Marduk, the great god of Babylon. Each has the head of a snake, the front paws of a lion, the claws of a bird and the sting of a scorpion. Babylonians lived in the town nearby, and some of them may have made these bricks.",
+    "elements": [
+     "gate-ajori",
+     "gate-bricks"
+    ],
+    "know": "The room and its benches were dug up, and so were pieces of both animals. Nothing is left of the roof, so we leave the room open to the sky. That Babylonians made the bricks is likely, not proven.",
+    "shows": [
+     {
+      "on": "The dragons belong",
+      "look": [
+       -3308.9,
+       1133.2,
+       -10.6
+      ]
+     },
+     {
+      "on": "Whoever came through the gate",
+      "look": [
+       -3311.2,
+       1123.6,
+       -14.4
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The other king",
+    "far": true,
+    "at": [
+     -57.6,
+     -17.4
+    ],
+    "look": [
+     -51.2,
+     -15.2,
+     -5.6
+    ],
+    "via": [],
+    "text": "Back on the hill, horses wait for the men of the new king, Darius. When he took the throne, his own homeland rose against him. A Persian called Vahyazdata said that he was the true son of Cyrus, and many believed him. The army of Darius beat him twice within two months. Then Darius had him put to death in a town that probably lay on this very plain. And beside that town he chose to build.",
+    "elements": [
+     "flock",
+     "hill-people"
+    ],
+    "know": "Darius had this story carved into the rock at Behistun. We have only his side of it. He calls the town Uvadaicaya. Scholars link it to Matezzish, the town beside Persepolis.",
+    "shows": [
+     {
+      "on": "Back on the hill",
+      "look": [
+       -51.2,
+       -15.2,
+       -5.6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A hill made of good stone",
+    "at": [
+     27.2,
+     -37.4
+    ],
+    "look": [
+     32,
+     -33.6,
+     -1.1
+    ],
+    "via": [
+     [
+      -40,
+      -24
+     ],
+     [
+      -10,
+      -32
+     ],
+     [
+      10,
+      -36
+     ],
+     [
+      20,
+      -37
+     ]
+    ],
+    "text": "Why here? Look at the rock. This grey limestone lies in beds, so big blocks can be split from the hill itself. The builders will cut away the high places, fill the hollows with rubble, and close the edge with huge blocks. They will use no mortar, only clamps of metal. The mountain behind was later called the mountain of Mithra, a god of light and of promises. Today it is the Mountain of Mercy.",
+    "elements": [
+     "outcrops"
+    ],
+    "know": "Part of the terrace is living rock, cut to shape, and one can still see it there. The Persians may have held this mountain holy before they built. Where each ledge lay is our guess.",
+    "shows": [
+     {
+      "on": "This grey limestone",
+      "look": [
+       27.4,
+       -42.6,
+       -1.4
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The first line",
+    "at": [
+     -67.4,
+     -6.6
+    ],
+    "look": [
+     -62.6,
+     -7.4,
+     -6.1
+    ],
+    "via": [
+     [
+      10,
+      -36
+     ],
+     [
+      -10,
+      -32
+     ],
+     [
+      -40,
+      -22
+     ],
+     [
+      -58,
+      -12
+     ],
+     [
+      -61.5,
+      -10.9
+     ],
+     [
+      -66.5,
+      -11
+     ]
+    ],
+    "text": "Two men pull a cord tight, along the line where the western wall will stand. A man from the court shows them the way. Later Darius had words cut into the southern wall: on this terrace no palace had stood before him, and he built it by the grace of Ahuramazda. He ended with a wish, that nobody should ever think ill of it. Now watch his palace grow.",
+    "elements": [
+     "hill-people",
+     "survey"
+    ],
+    "know": "The words are those of Darius, told in short. The cord lies on the line of the real wall. How the builders marked it is our guess.",
+    "shows": [
+     {
+      "on": "Two men pull a cord tight",
+      "look": [
+       -63.2,
+       -10.5,
+       -6
+      ]
+     },
+     {
+      "on": "A man from the court",
+      "look": [
+       -61.5,
+       -5.2,
+       -6
+      ]
+     }
+    ]
+   }
   ]
  },
  "stories": [],
@@ -5258,6 +7866,14 @@
    "note": "Read on 2026-12-26 with a web reader that returns summaries and short quotes."
   },
   {
+   "id": "iranica-women-art",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Achaemenid visual representations of women\", Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/articles/achaemenid-visual-representations-of-women/",
+   "note": "Read on 2026-12-27 with a web reader that returns summaries and short quotes."
+  },
+  {
    "id": "iranica-music",
    "tier": "reference",
    "opened": "yes",
@@ -5341,7 +7957,7 @@
    "opened": "yes",
    "cite": "George G. Cameron, Persepolis Treasury Tablets, OIP 65, 1948",
    "url": "https://isac-assets.s3.amazonaws.com/isac-publications/oip65.pdf",
-   "note": "The wages paid in silver by the treasury, free from its publisher. Opened, and read for tablets 9 and 24."
+   "note": "The wages paid in silver by the treasury, free from its publisher. Opened, and read for tablets 9, 15, 24, 39 and 79 and the chapters on pay."
   },
   {
    "id": "hallock1969",
@@ -5349,7 +7965,7 @@
    "opened": "yes",
    "cite": "Richard T. Hallock, Persepolis Fortification Tablets, OIP 92, 1969",
    "url": "https://isac-assets.s3.amazonaws.com/isac-publications/oip92.pdf",
-   "note": "The rations, herds and journeys, free from its publisher. Opened, and read for the camels and the sheep taken as tax."
+   "note": "The rations, herds and journeys, free from its publisher. Opened, and read for the camels, the sheep taken as tax, and the rations of workers and mothers."
   },
   {
    "id": "iranica-satrapies",
@@ -5425,6 +8041,111 @@
    "tier": "reference",
    "opened": "yes",
    "note": "It speaks the guide."
+  },
+  {
+   "id": "iranica-class",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Pierre Briant, \"Class System ii. In the Median and Achaemenid Periods\", Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/?p=9786",
+   "note": "Read on 2026-12-27 with a web reader that returns summaries and short quotes."
+  },
+  {
+   "id": "iranica-barda",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Muhammad A. Dandamayev, \"Barda and Barda-dari i. Achaemenid Period\", Encyclopaedia Iranica",
+   "url": "https://iranicaonline.org/articles/barda-i",
+   "note": "Read on 2026-12-27 with a web reader that returns summaries."
+  },
+  {
+   "id": "pytharchos",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "National Hellenic Research Foundation, Greek graffiti of the quarry at Persepolis, Iranohellenica",
+   "url": "https://iranohellenica.eie.gr/node/2260",
+   "note": "A preliminary draft page, which lists the scholarly editions. Read on 2026-12-27 with a web reader."
+  },
+  {
+   "id": "livius-dpf",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Livius.org, \"DPf\", Elamite inscription of Darius I on the southern terrace wall",
+   "url": "https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpf-g/",
+   "note": "Darius says that he built here, where nothing had been built before."
+  },
+  {
+   "id": "livius-db-vahyazdata",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Livius.org, \"Behistun T 28\", inscription of Darius I at Behistun, column 3",
+   "url": "https://www.livius.org/sources/content/behistun-persian-text/behistun-t-28/"
+  },
+  {
+   "id": "livius-vahyazdata",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Livius.org, \"Vahyazdâta\"",
+   "url": "https://www.livius.org/articles/person/vahyazdata"
+  },
+  {
+   "id": "ajori2017",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "A. Askari Chaverdi, P. Callieri and E. Matin, on the monumental gate at Tol-e Ajori, Iranica Antiqua 52, 2017",
+   "url": "https://cris.unibo.it/retrieve/handle/11585/659179/e1dcb334-897d-7715-e053-1705fe0a6cc9/IA52017.pdf",
+   "note": "The excavators’ report on plan, bricks and reliefs. Its pictures are described here, never copied."
+  },
+  {
+   "id": "ajori-ew",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "A. Askari Chaverdi and P. Callieri, on Tol-e Ajori and the plain of Persepolis before Darius, East and West, new series 1",
+   "url": "https://cris.unibo.it/bitstream/11585/801282/1/Askari%2c%20Callieri%20EW%20vol1%20no1.pdf",
+   "note": "The date between 539 and 518 BCE, Cyrus as the likely builder, and the older town of Matezzish."
+  },
+  {
+   "id": "oip59",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "A. Langsdorff and D. E. McCown, Tall-i-Bakun A, Season of 1932, OIP 59, 1942",
+   "url": "https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oip59.pdf",
+   "note": "Free from its publisher. Read and described, its pictures are not copied."
+  },
+  {
+   "id": "met-bakun-cup",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, \"Bowl\", 51.25.23",
+   "url": "https://www.metmuseum.org/art/collection/search/324137"
+  },
+  {
+   "id": "met-bakun-vase",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, \"Cone-shaped vase with geometric decoration\", 51.25.22",
+   "url": "https://www.metmuseum.org/art/collection/search/324136"
+  },
+  {
+   "id": "met-lion-babylon",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, \"Panel with striding lion\", 31.13.1",
+   "url": "https://www.metmuseum.org/art/collection/search/322585"
+  },
+  {
+   "id": "met-dragon",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Metropolitan Museum of Art, \"Panel with mushhushshu dragon\", L.1995.48.1",
+   "url": "https://www.metmuseum.org/art/collection/search/328299"
+  },
+  {
+   "id": "herodotus1",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Herodotus, Histories 1.125-126, translated by A. D. Godley",
+   "url": "https://cts.perseids.org/read/greekLit/tlg0016/tlg001/perseus-eng2/1.125.1-1.126.6"
   }
  ],
  "roads": [
@@ -6106,6 +8827,475 @@
         {
          "id": "schmidt1953",
          "says": "Gardens \"undoubtedly existed at all feasible spots on the Terrace\" (p. 42)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hands",
+   "name": "Who built Persepolis?",
+   "phase": "complete",
+   "choose": "Choose what to follow",
+   "mark": {
+    "name": "Who built all this?",
+    "at": [
+     161.9,
+     -94.9,
+     -1.5
+    ],
+    "face": [
+     1,
+     0
+    ],
+    "reach": 26
+   },
+   "lead": [
+    {
+     "title": "Whose hands?",
+     "at": [
+      -149,
+      125.5
+     ],
+     "look": [
+      -40,
+      125.5,
+      1
+     ],
+     "via": [],
+     "label": "debated",
+     "text": "The words carved behind these walls name kings. Xerxes built this gate, they say, and Darius built that palace. The ones we read here do not name a single worker. But somebody cut the stone, carried it up and baked the bread. Let us look for them.",
+     "elements": [
+      "terrace"
+     ],
+     "sources": [
+      {
+       "id": "livius-xpa",
+       "says": "Xerxes on the gate: he built it, and so did his father."
+      },
+      {
+       "id": "livius-dpa",
+       "says": "The inscription over the doors of the Palace of Darius names the king who built it."
+      },
+      {
+       "id": "schmidt1953",
+       "says": "The building inscriptions, place by place. That no worker is named is our own reading of the texts shown on this walk, not of every text at the site."
+      }
+     ]
+    },
+    {
+     "title": "More than eleven hundred men",
+     "at": [
+      112,
+      40
+     ],
+     "look": [
+      150,
+      14,
+      8
+     ],
+     "via": [],
+     "lens": 1.1,
+     "label": "debated",
+     "text": "One clay tablet gives us a crowd. In the days of king Artaxerxes, more than eleven hundred men were paid for work at Persepolis, on something that led to a columned hall. The man who read the tablet thought of this great hall, or of the gate in front of it. The clerk wrote down how many they were. He did not write their names.",
+     "elements": [
+      "hundred-columns"
+     ],
+     "sources": [
+      {
+       "id": "cameron1948",
+       "says": "Tablet 79, year 5 of Artaxerxes I, about 459 BCE: 1,149 men by the scholar's count, \"employed perhaps on a gateway leading to the 'Hundred-Column Hall'\" (pp. 194-196). He gives other readings too."
+      }
+     ]
+    }
+   ],
+   "hub": {
+    "title": "The pay lists",
+    "at": [
+     171.2,
+     -94.9
+    ],
+    "look": [
+     150,
+     -94.9,
+     -1
+    ],
+    "via": [],
+    "label": "confirmed",
+    "text": "This is where the answer lay. More than 750 clay tablets and pieces were found in this Treasury, and thousands more in a corner of the terrace. They are not stories. They are lists: who worked, for how long, and what they were given. Ask them a question.",
+    "elements": [
+     "treasury",
+     "treasury-people"
+    ],
+    "sources": [
+     {
+      "id": "cameron1948",
+      "says": "More than 750 tablets and fragments from the Treasury."
+     },
+     {
+      "id": "iranica-tablets",
+      "says": "The Fortification archive, 509-494 BCE, with 20,000 to 25,000 tablets, and the Treasury archive, 492-457 BCE."
+     }
+    ],
+    "asks": [
+     {
+      "ask": "Who were they?",
+      "label": "confirmed",
+      "text": [
+       "People from many lands. The lists name Egyptians who cut stone, Syrians, Greeks from Ionia, and Babylonians. Carians, from the southwest of Turkey, worked the gold.",
+       "Local people surely worked here too, but the lists do not always say where someone came from. Often the clerk wrote one word, kurtash, and a number. It means something like workers."
+      ],
+      "sources": [
+       {
+        "id": "cameron1948",
+        "says": "Egyptian stone workers in tablet 9, Syrians, Egyptians and Ionians in tablet 15, Carian goldworkers in tablet 37 (pp. 14-15, 95-96, 110-111)."
+       },
+       {
+        "id": "hallock1969",
+        "says": "Babylonian workers at a place called Kurra (PF 868, p. 251). Many groups have no word for their origin (p. 28)."
+       },
+       {
+        "id": "schmidt1953",
+        "says": "\"In addition to native artisans and workmen\" the tablets mention Egyptians, Syrians, Carians and Ionians (p. 161, note 34)."
+       }
+      ]
+     },
+     {
+      "ask": "Were they slaves?",
+      "label": "debated",
+      "text": [
+       "Scholars do not agree. One says that they were not enslaved prisoners. The state recruited them and paid them.",
+       "Another says that it was mixed. Some were prisoners of war held as slaves, some were free and earned wages, and some were working off a duty to the king. The tablets almost never tell us which."
+      ],
+      "sources": [
+       {
+        "id": "iranica-class",
+        "says": "Pierre Briant: \"workers who were recruited and paid by the state\"."
+       },
+       {
+        "id": "iranica-barda",
+        "says": "Muhammad Dandamayev: their legal status varied, and in time the word came to mean simply \"worker\"."
+       },
+       {
+        "id": "hallock1969",
+        "says": "Some workers are called conscripted: \"why should slaves be conscripted?\" (p. 34)."
+       }
+      ]
+     },
+     {
+      "ask": "What did they earn?",
+      "label": "confirmed",
+      "text": [
+       "First of all, food. A man's usual share was thirty quarts of grain a month, about a litre a day. Stone workers at Persepolis got just that. Women usually got less, and children less again.",
+       "Later lists count in silver, but much of it was handed over as sheep and wine. A sheep stood for 3 shekels, and a jar of wine for one."
+      ],
+      "sources": [
+       {
+        "id": "hallock1969",
+        "says": "\"The usual monthly ration for men is 3 BAR (30 quarts)\" (p. 5). Men moved to Persepolis as stonemasons received 3 BAR each (PF 1825 and 1852, pp. 501 and 509). The litre a day is our arithmetic."
+       },
+       {
+        "id": "cameron1948",
+        "says": "\"One sheep for three shekels\", one jar of wine for one shekel (for example tablet 15, p. 110)."
+       }
+      ]
+     },
+     {
+      "ask": "What is still not known?",
+      "label": "debated",
+      "text": [
+       "What the workers themselves would say. Every one of these lists was written by an office, for an office. It counts people, and it does not listen to them.",
+       "We also have only about fifty years of lists, and many words in the lists are still guesses. Nobody can say how many people built Persepolis."
+      ],
+      "sources": [
+       {
+        "id": "iranica-tablets",
+        "says": "The years of the two archives."
+       },
+       {
+        "id": "hallock1969",
+        "says": "Many words are marked as uncertain, among them the names of whole trades."
+       }
+      ]
+     }
+    ]
+   },
+   "ways": [
+    {
+     "id": "women",
+     "name": "The women on the lists",
+     "hint": "Equal pay, a chief, a lady with her own workers, and grain for a new baby",
+     "stops": [
+      {
+       "title": "More women than men",
+       "at": [
+        171.2,
+        -98.4
+       ],
+       "look": [
+        196,
+        -98.4,
+        -1
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "In one winter month, in the time of Xerxes, this Treasury paid more than thirteen hundred workers at Persepolis. The biggest group was the women, more than five hundred of them. The rest were men, boys and girls. About three hundred women got five shekels each. About two hundred and seventy men got exactly the same.",
+       "elements": [
+        "treasury",
+        "treasury-people"
+       ],
+       "sources": [
+        {
+         "id": "cameron1948",
+         "says": "Tablet 39, January to February 466 BCE: 307 men, 552 women, 256 boys and 233 girls. 303 women and 276 men at 5 shekels each (pp. 145-146). The tablet does not say what work each group did. A few men got more, up to 7½; a few women got 6¼."
+        }
+       ]
+      },
+      {
+       "title": "A woman called chief",
+       "at": [
+        196.2,
+        -94.9
+       ],
+       "look": [
+        168,
+        -103,
+        -3.6
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Some women led. On a list of treasury workers from Shiraz, one woman is called chief, and she draws fifty quarts of grain a month. A man's usual share was thirty. In more than thirty tablets, some women are given more than the men beside them. The scholar who read them thought that these women were in charge, or had a special skill.",
+       "elements": [
+        "treasury",
+        "treasury-people"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "PF 865: \"1 woman, a chief, 5\" BAR (p. 249). One man on the same list, the keeper of a store, got 6. In 35 of 37 tablets of one kind women get more than the men; the chiefs \"presumably in all cases\" are supervisors (p. 29)."
+        }
+       ]
+      },
+      {
+       "title": "The lady and her workers",
+       "at": [
+        115.1,
+        -143
+       ],
+       "look": [
+        108,
+        -128,
+        0
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "The excavator called this wing the harem, a place where royal women live shut away. The tablets show something else. A lady called Irdabama had workers of her own. In a single month, nearly five hundred of them drew grain at Shiraz. She was most likely a relative of king Darius, but nobody knows how.",
+       "elements": [
+        "harem-main"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "PF 1028: 480 workers of Irdabama at Shiraz, in the 22nd year of Darius (pp. 297-298); the parts add up to 490. \"Evidently a relative of Darius\" (p. 29), \"whose relationship is unknown\" (p. 24)."
+        },
+        {
+         "id": "iranica",
+         "says": "The name harem is Schmidt’s reading."
+        }
+       ]
+      },
+      {
+       "title": "Grain for a new mother",
+       "at": [
+        22,
+        -85.5
+       ],
+       "look": [
+        30,
+        -66,
+        3
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Here is the most human list of all. At Persepolis, twenty three Greek women had just had a baby, and each was given extra grain. For a boy it was twenty quarts, and for a girl ten. That was the rule. It is unfair to our eyes, but it tells us that they lived here, worked here and raised children here.",
+       "elements": [
+        "garden-palace"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "PF 1224, 22nd year of Darius: Ionian mothers at Persepolis, 9 with boys at 2 BAR and 14 with girls at 1 BAR (p. 349). Mothers of boys \"invariably receive twice as much\"; the payments \"reflect an interest of the state in the increase of the work force\" (p. 37). They were perhaps water workers, so we tell it in the garden; the place is our choice."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "names",
+     "name": "The ones who left a mark",
+     "hint": "Egyptians, a Greek name in a quarry, and signs under the columns",
+     "stops": [
+      {
+       "title": "From Egypt, to cut stone",
+       "at": [
+        -20.8,
+        -79
+       ],
+       "look": [
+        -26.2,
+        -66,
+        8.6
+       ],
+       "via": [],
+       "lens": 1.2,
+       "label": "confirmed",
+       "text": "Look above the doors and windows. The curved top with its rows of leaves is a shape from Egypt. The hands may have come from there too. One tablet pays stone workers who came from Egypt to Persepolis, to make the writing for a columned hall. They were paid in sheep.",
+       "elements": [
+        "tachara-frames"
+       ],
+       "sources": [
+        {
+         "id": "schmidt1953",
+         "says": "\"Fluted, Egyptianized cornices crown the lintels of all niches, windows, and doorways\" (p. 222)."
+        },
+        {
+         "id": "cameron1948",
+         "says": "Tablet 9: Egyptians, \"stone-workers, (who) from Egypt came to Parsa\", \"making the inscription(s) (on) the columned hall\", late in the reign of Darius (pp. 95-96). It does not name the building, so we cannot say that they worked on this one."
+        }
+       ]
+      },
+      {
+       "title": "“I belong to Pytharchos”",
+       "at": [
+        306,
+        140.6
+       ],
+       "look": [
+        305,
+        124,
+        14
+       ],
+       "via": [],
+       "label": "debated",
+       "text": "In a real quarry, just off the corner of the terrace, someone cut a few Greek letters. They say: I belong to Pytharchos. Close by, another man left his name, Nikon. Perhaps Pytharchos ran this rock face with his men, and the rock itself is speaking. This quarry is our picture. The letters are still in the real one.",
+       "elements": [
+        "quarry"
+       ],
+       "sources": [
+        {
+         "id": "pytharchos",
+         "says": "Πυθάρχο εἰμί, \"I am of Pytharchos\", and \"Nikon wrote\", in the quarry off the northeast corner of the terrace. Usually dated to about 500 BCE; some of the letters may be later. The reading as a quarryman’s or contractor’s mark is a suggestion."
+        }
+       ]
+      },
+      {
+       "title": "Signs under the columns",
+       "at": [
+        180.5,
+        -94.9
+       ],
+       "look": [
+        182,
+        -96.7,
+        -2.6
+       ],
+       "via": [],
+       "lens": 1.5,
+       "label": "confirmed",
+       "text": "The masons who cut the bases of these columns left small signs in the stone. The excavator believed that each sign was one man. Some signs turn up in every part of this Treasury, which was built in three stages. So a few men may have worked here for much of their lives. We have not drawn the signs on our bases.",
+       "elements": [
+        "treasury"
+       ],
+       "sources": [
+        {
+         "id": "schmidt1953",
+         "says": "\"We believe that each of these symbols identified an individual worker.\" The same masons worked \"during all three phases of its construction\", and as many as four men on one base (p. 161)."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bread",
+     "name": "How to feed a building site",
+     "hint": "A hall going up, a long road, and pay that came late",
+     "stops": [
+      {
+       "title": "A building site",
+       "at": [
+        57,
+        1.9
+       ],
+       "look": [
+        20,
+        1.9,
+        8
+       ],
+       "via": [],
+       "phase": "building",
+       "label": "confirmed",
+       "text": "We have jumped back to 500 BCE. The great Apadana is still going up. Now do the sum of the storekeeper. One man eats about a litre of grain a day. A thousand men need a thousand litres, every day, before a single stone is lifted. That is why there are so many tablets.",
+       "elements": [
+        "apadana-columns"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "Thirty quarts of grain a month for a man (p. 5). The sum for a thousand men is ours."
+        },
+        {
+         "id": "iranica-tablets",
+         "says": "The Fortification archive records the movement and handing out of food."
+        }
+       ]
+      },
+      {
+       "title": "Workers on the road",
+       "at": [
+        -90,
+        138
+       ],
+       "look": [
+        -60,
+        128,
+        -9
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Workers moved from place to place, and the king's stores fed them on the way. One day a guide came to a store with five hundred and forty seven Egyptian workers and a sealed letter. They were given wine, about a third of a litre each. They were on their way to a place called Tamukkan, and not to Persepolis.",
+       "elements": [
+        "grand-stair"
+       ],
+       "sources": [
+        {
+         "id": "hallock1969",
+         "says": "PF 1557, 21st year of Darius: 18 marris of wine for 547 Egyptian workers and an \"elite guide\", with a sealed document (p. 435). A marris is about ten quarts; the share of each is our arithmetic. The place where we tell it is our choice."
+        }
+       ]
+      },
+      {
+       "title": "Paid in sheep, and late",
+       "at": [
+        4.4,
+        26.2
+       ],
+       "look": [
+        4.4,
+        -10,
+        8
+       ],
+       "via": [],
+       "label": "confirmed",
+       "text": "Two hundred and one Syrians, Egyptians and Greeks worked for half a year on a columned hall like this one. Their pay was counted in silver, but it came as sheep and wine. And it came late. The orders to pay were written one to six months after the work was done. Some things have not changed.",
+       "elements": [
+        "apadana-columns"
+       ],
+       "sources": [
+        {
+         "id": "cameron1948",
+         "says": "Tablet 15, third year of Xerxes: 201 workmen, months 7 to 12, paid in sheep and wine (pp. 110-111). It does not say which hall. In seven tablets with two dates, all but one order came \"anywhere from one to six months after the work\" (p. 35)."
         }
        ]
       }

@@ -4,8 +4,11 @@
 import { readFileSync } from 'node:fs';
 import { Geo, carve, random } from '../lib.mjs';
 import { gardens, materials as garden } from './garden.mjs';
+import { before, materials as early } from './before.mjs';
 
 // surface: the layer of surfaces/ it is drawn with. tile: metres for one repeat, if not the surface's own.
+// Only the earliest time needs these, so the other times keep their files, and the light stored for them.
+export const added = { before: { ...early, brickfloor: { colour: 'c4a586', surface: 'plaster', rough: .88, bump: .7 } } };
 export const materials = {
   ground: { colour: 'cfcfd2', surface: 'steppe', rough: .98 }, court: { colour: 'c6c5c5', surface: 'earth', rough: .95, bump: .5 }, terrace: { colour: 'b4b8bb', surface: 'masonry', rough: .86, stone: .85 }, rock: { colour: 'ffffff', surface: 'rock', rough: .95 },
   limestone: { colour: 'e3e2de', surface: 'limestone', rough: .74, stone: 1 }, blocks: { colour: 'e3e2de', surface: 'limestone', rough: .74, stone: 1, courses: 2.05 }, ashlar: { colour: 'e3e2de', surface: 'ashlar', rough: .74, stone: .88 }, darkstone: { colour: 'dedbd6', surface: 'polished', rough: .24, stone: .55, seat: 3 }, statue: { colour: 'd6d5d1', surface: 'limestone', rough: .66, stone: .9 },
@@ -48,7 +51,7 @@ export function build(S, place) {
     const H = (r, c) => h[clamp(r, 0, ys.length - 1)][clamp(c, 0, W - 1)];
     ys.forEach((y, r) => xs.forEach((x, c) => { const dx = (H(r, c + 1) - H(r, c - 1)) / (xs[Math.min(c + 1, W - 1)] - xs[Math.max(c - 1, 0)]), dy = (H(r + 1, c) - H(r - 1, c)) / (ys[Math.min(r + 1, ys.length - 1)] - ys[Math.max(r - 1, 0)]), l = Math.hypot(dx, dy, 1); at.push(g.vert(x, y, h[r][c], -dx / l, -dy / l, 1 / l)); }));
     for (let r = 0; r + 1 < ys.length; r++) for (let c = 0; c + 1 < W; c++) { const a = at[r * W + c], b = a + 1, d = a + W, e = d + 1; g.i.push(a, b, e, a, e, d); }
-    const keep = xs.map((x, i) => [x, i]).filter(([x]) => Math.abs(x) < 1500).map(q => q[1]); S.nav.terrain = { xs: keep.map(i => xs[i]), ys: keep.map(i => ys[i]), h: keep.map(r => keep.map(c => h[r][c])) };
+    const keep = xs.map((x, i) => [x, i]).filter(([x]) => Math.abs(x) < (phase === 'before' ? 4500 : 1500)).map(q => q[1]); S.nav.terrain = { xs: keep.map(i => xs[i]), ys: keep.map(i => ys[i]), h: keep.map(r => keep.map(c => h[r][c])) };
   }
 
   // ---------- walls ----------
@@ -254,7 +257,7 @@ export function build(S, place) {
   }
 
   // ---------- the place ----------
-  ground(); gardens(S, { terrain, phase, PLAIN, LOW, FLOOR, HIGH, person }); if (phase === 'before') return;
+  ground(); const tools = gardens(S, { terrain, phase, PLAIN, LOW, FLOOR, HIGH, person }); if (phase === 'before') { S.sheetOf = sheet; return before(S, { ...tools, spread }); }
 
   // The platform: the low south court, the north court, and the palace level, each with its own edge.
   const north = [...T.slice(0, 15), [-64.2, 62], [-62.3, -50.5], [102.5, -50.5], [102.5, -70], [236, -70], ...T.slice(T.findIndex(p => p[0] === 236 && p[1] === 154))];

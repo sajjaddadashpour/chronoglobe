@@ -17,17 +17,23 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/<slug>/fine-<phase>.webp` | the same light, stored for every spot on walls, floors and columns. Optional. Built by `fine.py` |
 | `public/places/<slug>/sculptures.glb` | guardians, capitals and other statues, each in a near and a far version. Built by `sculptures.py` |
 | `public/places/<slug>/piece-*` | showpieces sculpted finer than the rest. Optional. Built by `pieces.py` from `pieces.json` |
+| `public/places/<slug>/crew-*` | figures that belong to one building, with pictures of their own. Optional. Listed as `crews` in place.json and fetched when a visitor is within `near` metres: `who` holds shape, x, y, z, turn and size, `things` the shapes that are no people, `solids` what blocks the way. The model and its stored light stay as they are. Example: `persepolis/treasury_people.py` In the colour picture, alpha says what the surface is: 255 cloth and coat, about 180 skin, about 105 an eye, about 38 polished metal (`tools/places/amarna/royal.py`) |
 | `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
 | `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_court.py`, `relief_furniture.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
-| `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out |
+| `public/places/nature.mjs`, `tools/places/nature.mjs` | living nature: grass, mud, shingle, water and solid wood (see below) |
+| `public/places/<slug>/nature-<phase>.bin.gz` | how bare, wet, grown and stony the ground is. Optional. Built |
+| `public/places/strands.mjs` | hair on animals and straw on roofs, grown on their shapes when the place loads (see below) |
+| `tools/places/<slug>/model.mjs` | the building code: measurements in, shapes out. `materials` are for every phase; `added` (`{ phase: { name: ... } }`, optional) for one alone, so that the other phases, and the light stored for them, stay as they are |
 | `tools/places/<slug>/terrain.json` | the ground, cut once from Copernicus DEM by `terrain.py` |
-| `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json` |
+| `tools/places/<slug>/site.json` | the hour and the light: sun, sky, haze, colour, exposure. `bake.py` copies it into `light.json`. `"solid": true` has `build.mjs` turn poles, trunks and rods right side out and close their ends (`solid.mjs`); bake the light again after setting it |
 | `public/places/viewer.mjs`, `walk.mjs`, `viewer.css` | the viewer, the same for every place |
 | `public/places/walkers.mjs` | people and animals that walk along a line, listed in the building code with `S.troupes.push` |
 | `public/places/sound.mjs` | wind, leaves, birds, the animals of the place, water, fire and footsteps, made in the browser, plus any recorded `voices` the place lists |
 | `public/places/render.mjs` | how it is drawn: sun, shadows, baked light, sky, haze and finish |
 | `public/places/edges.mjs` | soft edges for walls that are stored as plain boxes, worked out while a place opens |
+| `public/places/nature.mjs`, `tools/places/nature.mjs` | living nature: grass, mud, shingle, water and solid wood (see below) |
+| `public/places/<slug>/nature-<phase>.bin.gz` | how bare, wet, grown and stony the ground is. Optional. Built |
 | `public/places/marks.mjs` | the glowing line on the ground round buildings that stood right there |
 | `public/places/<slug>/small/`, `surfaces/small/` | the same pictures at half size, for phones. Made by `tools/places/phones.py` |
 | `tools/places/pack.mjs` | packs a model for download, and unpacks it again |
@@ -36,7 +42,7 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 After changing `place.json` or the building code (`build.mjs` packs the models itself):
 
     node tools/places/build.mjs persepolis     # Node 18 or later, no packages, no network
-    node tools/places/check.mjs persepolis     # walks the guided path with the visitor's own rules
+    node tools/places/check.mjs persepolis     # walks from stop to stop just as the viewer does; fails if one is not reached
     python3 tools/places/bake.py persepolis complete   # only if a model changed; once for each phase
     python3 tools/places/fine.py persepolis complete   # after bake.py, for a place whose model.mjs exports `fine`; about 12 minutes
     node tools/places/pack.mjs public/places/persepolis/people.glb   # only after people.py or sculptures.py wrote the file anew
@@ -60,6 +66,14 @@ copies are made with `phones.py <slug>`, and the size test counts the place's ow
 
 `"sight": true` under `view` stops the eye from measuring light that lies behind a wall. Without it, a visitor who faces a wall in a
 shaded gallery sees it too dark whenever the far side of the wall is in the sun.
+
+### The picture on the main page
+
+**A place is not finished without `public/img/places/<slug>.webp`.** It is what people see on the main page before they go in:
+480 by 300, under 60 KB, drawn from our own model, with no button, label or text of the page on it, and light enough in the
+middle to be told apart at the size of a stamp. `test_every_place_brings_its_picture` fails without it. To make one, open the
+place with `window.__hold = true`, hide everything but the canvas, stand somewhere good with `__stand(x, y, [x, y, z], true, 20)` or
+fly there with `__fly(t, 20)`, take a picture of the page and scale it.
 
 ### Light stored for every spot
 
@@ -111,6 +125,73 @@ keeps flat faces and only loses its knife edge. `bake.py` copies `view` into `li
 A material with `stone` gets the beds, stains and healed cracks of the local limestone, worked out in the shader; `courses` adds the
 joints of large blocks of that height, in metres.
 
+Walls cut into many small triangles, as in Teotihuacan, are taken for slim things, and light leaks through them. Set `slim` under
+`light` in `site.json` to about .03 for such a place (the default is .4). Teotihuacan's `surfaces.py` makes a place's own surfaces
+from CC0 scans, and its `hand.mjs` bends walls and roughens paint edges: both can be reused. `bar()` in `lib.mjs` turns its faces
+inwards; `outward()` in Teotihuacan's `model.mjs` turns them round. Changing `bar()` itself would put the stored light of other
+places out of date.
+
+A face is drawn from its front only. Turned the wrong way, a pole is an open gutter and a roof loses its edge, so that its tiles hang in the
+air. `python3 tools/places/backs.py <place> [phase]` (numpy, embreex) looks round from the guide's stops and from open ground near them and
+lists every shape that a visitor would see from behind. It also lists surfaces that lie in the same spot, where the picture
+flickers in broken triangles. Two switches in `site.json` repair most of it when the place is built (`solid.mjs`):
+`"solid": true` turns poles, trunks and rods right side out and closes their ends, and `"both": ["element|material", ...]` gives thin things
+that hang in the open a second face. Both change the model, so bake its light again afterwards.
+
+### Living nature
+
+Grass, herbs, mud, peat, shingle, sea, brooks, pools and solid wood, for any place. `public/places/nature.mjs` draws them and
+`tools/places/nature.mjs` stores the map they need. L'Anse aux Meadows was the first to use it. A place that does not ask for it
+stays exactly as it was.
+
+1. In `site.json`, under `view`, write `"nature": true`, or an object with your own settings (the list is below).
+2. In `model.mjs`, `import { chart } from '../nature.mjs'` and give the scene a map of its ground, in plan metres:
+
+       S.nature = chart([x0, y0, x1, y1], .5, (x, y) => [bare, wet, growth, shingle]);   // each from 0 to 1
+
+   `bare` is trodden or open soil. `wet` of .3 is damp; from about .5 puddles stand in the mud and sedge takes the place of grass. `growth` is how high
+   things grow: put 0 inside houses and in water. `shingle` is beach stones. Outside the map the ground counts as plain heath. `soil()` in
+   L'Anse aux Meadows' `land.mjs` shows how paths, doorways, yards, banks and a beach become such a map.
+3. Name the ground's material `ground`. Name water `sea` (waves, swash and foam at the shore), `water` (flowing: give it `uv`, metres along the stream and -1 to 1
+   across it) or `pool` (still, brown). The land has to go on under the water, because the visitor sees the bed.
+4. For wood, add `wood: [pith, grey, axe, ring]` to a material: how far the heart of the tree lies from the middle of the piece (metres; .09 for a
+   board, .004 for a whole pole), how grey the weather made it (0 to 1), how deep the axe marks are (0 to 1) and how wide a year ring is (metres, .003). Rings,
+   knots and cracks then run through each piece and show on its ends. Model each board as a piece of its own.
+5. For turf that was laid and goes on growing (roofs, banks, what is left of old walls), add `grows: 1` to the material. Its surface then takes the colours
+   of the meadow, and the living grass stands on it too, leaning downhill. Nothing is added to the download: the viewer reads height and slope from the shape.
+6. For walls of cut sods, add `sods: [length, growth]` to a material: the length of a sod in metres, and 1 where grass and moss live on it or 0 indoors. Give each
+   corner `uv` as metres along the wall and courses up (13 cm each). Earth, roots, joints and the grass side that hangs over each joint are then drawn for every
+   sod. `walls()` in L'Anse aux Meadows' `turf.mjs` also pushes each sod in or out in the shape itself, and `fringe()` hangs real blades out of joints and eaves.
+7. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`. A date with other land gives its own `nature` under `hours.<phase>.view` in `site.json`.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `growth` | height in metres of low turf, tall grass and sedge | `[.11, .40, .34]` |
+| `away` | height of the eye in metres from which no blade is drawn. From high up blades are smaller than a point and only sparkle | not set |
+| `green`, `straw`, `sedge` | colours of fresh, dry and bog growth. Change these first for another climate | late summer in the north |
+| `gust` | strength of the wind | `1` |
+| `level` | how bright the place's own pictures of turf (number 8) and soil (number 7) are on average. A place with pale pictures of its own needs its own numbers, or its grass land turns yellow | `[.13, .075]` |
+| `beyond` | how much of the grass goes on outside the map, 0 to 1. A map that ends above a deep valley needs `0`, or grass hangs in the air there | `1` |
+| `sea` | height of the sea in metres. Without it no beach gets wet | none |
+| `waves` | length (smaller is longer), steepness, unused, how far the swash climbs | `[.62, .30, 0, .10]` |
+| `brook`, `pool` | the same for flowing water (unused, steepness, speed, fineness across) and still water | |
+| `soak`, `deep` | what sea water swallows of red, green and blue in a metre, and its own colour | clear and cold |
+| `only` | `"water"`: only the water comes alive; the ground stays as the place draws it and no grass grows. The map of the ground can then be a stub | none |
+| `calm` | from 0 to 1, for harbours and lakes: no glitter far away, softer mirror images, hardly any foam | `0` |
+| `smooth` | from 0 to 1: a far shore is mirrored in the water only faintly. Without it, a shore some 50 m away can show as torn grey bars | `0` |
+| `lanes` | from 0 to 1: seen from high up, lanes of wind on the water and sparks of sun that swell and fade | `0` |
+| `peat`, `peatdeep` | the same for brook and pools. Lower numbers give clear water. Give the bed shingle and not much wet in the map, or puddles are drawn under the water | brown bog water |
+
+Cost: the code is about 30 KB (11 KB as sent), and the map 0.13 to 0.15 MB for each phase at 280 by 250 m. No pictures are added. The blades are worked out by the graphics
+card, in three rings round the visitor: about 0.6 million triangles near the feet are redrawn as the wind moves (0.07 million on a phone), and the
+rest belongs to the picture that is refined while the visitor stands still. Water also reads the finished picture, for the bed and the reflections. These counts are
+worked out, not measured: nobody has timed it on a real phone yet.
+
+With `steady: true` under `view`, a dark wall nearby does not open the eye while the visitor stands outdoors; without it the meadow beside our turf walls turned white. `glow` under `marks` also sets how bold the line itself is.
+
+Things to know: grass wants more than 500 blades to the square metre near the feet, or it looks like moss with hairs. Mud and wood look wrong as soon as they are too pale. A puddle
+needs a sharp edge and a dark rim. The glow beside the lines on the ground is weaker in such a place, so that it does not look like coloured earth.
+
 ## Size and speed
 
 A place costs the globe nothing: its files are fetched when a visitor opens it. Opening one phase stays under
@@ -120,6 +201,8 @@ keep it small:
 - Models are packed with meshopt (`EXT_meshopt_compression`, MIT), in steps of about 1 mm. The scene's extras and every
   extra vertex attribute are kept. `build.json` records the hash of the unpacked shape, so packing never asks for a new bake.
 - The baked light is stored as differences between layers (`fold()` in `bake.py`), without loss.
+- A place opens as soon as its model, its light and its colours are there. The people and the grain of the surfaces come after that (`rest()` in `render.mjs`), and
+  whoever lost the connection meanwhile gets them on the next try. On a phone that is 3 to 7.5 MB before the place opens.
 - Phones get the pictures at half size, from `small/`.
 - Every file is asked for with a stamp of its folder's content (`?v=...`), and the server lets browsers keep it for a year.
   A second visit downloads almost nothing, and a changed file gets a new address.
@@ -129,6 +212,32 @@ asks for less motion. Sound is off until the visitor turns it on. Phones get sho
 smaller surfaces, fewer blades of grass and simpler shapes sooner. The viewer lowers its resolution
 when frames get slow. `?tier=1` shows the phone version on a computer, `?tier=2` the full one. While a
 visitor stands still, the picture is refined over about 20 frames.
+
+The menu has a slider, "Width of view" (70 to 150 percent of the usual view), for every place. The choice is kept on the
+visitor's device (`cg_wide`) and nowhere else. A guided stop's own `lens` still works on top of it. While the slider moves,
+the rest of the menu steps aside so the change can be seen.
+
+## How the guide behaves
+
+- **Picture, words and voice agree.** Choosing a stop shows its title at once, with "On the way there" and **Skip the walk**. The text and the voice
+  begin when the visitor stands there and faces the thing. Choosing another stop on the way ends the earlier walk and its clip. A stop chosen while the
+  opening flight is still in the air ends the flight; only the first stop is told on the way down. With reduced motion there is no walk at all.
+- The guided walk and the flight go by the clock, so a slow computer shows fewer pictures of them but does not take longer.
+- **Explore stories** on the start card and in the menu lists the `roads`. A guided stop within 18 m of a road's `mark` offers its question too.
+  A road that was entered from the guide keeps a button back to the very stop the visitor left.
+- **One guide leads through every date.** "Walk with the guide" starts at the time the place opens at, goes back to what came before and then on to what came after,
+  so the whole picture grows round the place at its height. The last stop of each date has a button to the next one, and the voice goes there by itself. Each new date begins
+  with its flight from above. The count says "9 of 9, part 1 of 4". Whoever begins at another date is led to all those not yet told.
+- `story` in `place.json` sets another order, as a list of every phase's `id` (Stonehenge: the stones, then the village on the same day, then back to 2900 BCE).
+- `invite` in a phase says in a few words what waits there ("the day the king founded this city"). The button puts the date before it. `onward.say` wins when the next date is the one it names.
+  Never let a spoken line name "the next date": the two orders differ.
+- **Start from the beginning** is always there: on the start card, and at the top right for the rest of the visit. It tells every date in order of time, from the earliest.
+  Phases therefore stand in that order in `place.json`.
+- A date without guided stops of its own still belongs to the story: it gets one stop, with the words of its date.
+- A date left behind goes out of memory (`free()` in `render.mjs`): a phone keeps one, a computer two.
+- **Hide the text** leaves the picture alone, with one button (or Escape) to bring everything back.
+- The last stop (`cg_walk_<slug>`) and the wish to read rather than listen (`cg_read`) are kept on the visitor's device and nowhere else. The start card then
+  offers to go on from there, and the menu can forget it.
 
 ## The place file
 
@@ -146,24 +255,42 @@ phases and sources from it, so a correction shows in both.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
+- A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the place's main phase: `complete`,
+  or without one the first with `onward`, or else the one with the most stops,
+  unless the year is exactly the phase's own `year` (picked on the time line). "Guided path" leads there from a phase without stops.
+- At every phase the guided path starts at its first stop, also when the visitor changed the time in the middle of the place. Once begun, it picks up at the nearest stop; after its last stop it starts anew.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
-  view at a stop, like a longer lens. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
+  view at a stop, like a longer lens. `eye` (1.5 or so) brightens the picture at a stop whose dark painting must be read. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
   is what the guide turns to while it speaks: `on` (how the sentence begins), `look`, `lens`, and `find`, the id of a museum
   piece or a text, which then appears on the caption.
-- `guide` (optional): the spoken guide. `voice`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
+  A stop with `far: true` lies too far off to walk to: the guide sets the visitor down there, and the way goes on from there. A visitor can walk
+  1,100 m from the middle of the plan, and 500 m from where the date begins; `S.nav.reach` in the building code sets another limit.
+- Changing the year keeps a visitor on the same spot, so that two dates can be compared. Is that spot more than 150 m from the start and every stop
+  of the new date, in a wall, under the earth or on ground of another height, the visitor goes to that date's own start (`kept` in `walk.mjs`).
+- `guide` (optional): the spoken guide. `voice`, `reader: "sentence"`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
   `respell`, how to say numbers, dates and names. After any change of words run
   `python3 tools/places/narrate.py <models> <slug>`; a test compares the clips with the text. The clips are fetched one at a
   time, and only after the visitor asked for the guide. Without sound, on "Read instead", or if a clip fails, the page shows the
   whole text. The guide also reads the cards of the `roads`; `tools/places/guide.py` lists every clip.
+  `reader: "sentence"` means that `tools/places/speech.py` found the sound of each word from its sentence ("they live here", "live
+  birds"; "one read it", "we can read it"). Guides recorded before 30 December 2026 lack it and say about one word in eight in the
+  wrong form, mostly "the", "a" and "to". To mend one, add the line to its `guide` and record it again. Names go in
+  `tools/places/pronounce.txt`; a word that still gets its other sound goes in `tools/places/phrases.txt`.
 - `marks` (optional): the line on the ground. Each has a `name`, an `outline` in plan metres, the `elements` it stands for,
   `phases`, and `found`: `true` draws an unbroken line (the building stood right here, by the plan of the dig), `false` a broken
   one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
-  and their cards say so.
+  and their cards say so. For what is not built yet, give `to_come: true` and `rise`: thin lines of light in the air, upright at
+  `posts` (`[[x, y], ...]`) between the heights `from` and `to`, and along the outline at each height in `rings`. They fade within 125 m (`near: [3, 9]` keeps them until 9 m, for a single house),
+  and nothing is drawn on the ground. `lines` (`[[[x, y, z], ...], ...]`) adds lines of any shape, `far: [1100, 1900]` shows them from further away, and
+  `near` and `far` count for each mark on its own. For a thing whose remains nobody can see at this date or this spot (a guessed tent, rings in a tree), add `gone: true`: its card then says so.
+  `over` (0 to 1) says how strongly the lines show behind something close in front of them, such as trees: Machu Picchu's city before it was built is seen through the forest. Without it such lines are hidden.
+  `aloft: true` shows them during the opening flight too: Teotihuacan draws the pyramid to come this way about 50 BCE. Persepolis shows its terrace and great hall this way about 520 BCE.
 - `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
   (plan metres), `reach` (metres) and `element`, the record that gives its sources, its label and, for a synthetic voice,
   says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
   `inside` (`[x0, x1, y0, y1]`: heard only within that room, from the start each time the visitor steps in) and `text`, shown
   while the visitor is near. `at` may be a list of points; the nearest counts. A file is fetched the first time the visitor comes within its reach.
+- `calls` (optional): `[how loud, how many times rarer, quiet seconds at the start]` for the animals, birds and hooves, when they get in the way. Carthage uses `[0.28, 6, 45]`.
 - `music` (optional): a quiet piece under everything, as `{"file", "element", "volume", "phases", "where"}`, or a list of them.
   `where` may be `indoors` or `outdoors`; one gives way to the other at the door. It loops, and drops while a voice speaks in a
   room. Its record says what is known of the music and that ours is invented. Under a roof the wind, leaves, animals and the
@@ -181,6 +308,7 @@ phases and sources from it, so a correction shows in both.
   - `ways`: the roads onward, each with `name`, `hint` and its own stops. A stop may name another `phase`: the road then jumps in time;
   - `peoples` (optional): the groups of figures on a carving, by their number `d`. The model gives their places as `groups` in
     `walk-<phase>.json`, so a tap on the carving finds the group. `peoples_sources` is the source they share.
+    A place may have several roads; the menu lists them all. Each group belongs to one road only.
   All of it speaks through the one caption at the foot of the picture; never add a second panel. The address
   `/place/<slug>/3d/?year=<year>&road=<id>` opens the road at its first stop without the start card, so a film can end on that same view.
 - A phase with `bare: true` shows the carvings without paint.
@@ -188,6 +316,11 @@ phases and sources from it, so a correction shows in both.
   offers **Watch the story**. Link to a phase from a story with the permanent address.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
   latitude and longitude and the turn from true north.
+
+### The first stops
+
+Nobody has to know the place already. The first one or two stops say where on earth this is, in which year, who the people are, where they came from
+and why they are here, in plain words and before any story starts. Say what they did not come for as well, if visitors are likely to think so.
 
 ## Labels
 
@@ -245,6 +378,23 @@ only by small windows come out streaky at the usual 64 rays. Above 64, each fire
 `FINE_WORKERS` (4) sets how many jobs run side by side. In the same part, `fine` is the number of rays `bake.py` sends from points
 indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 for a lamp).
 
+## Teotihuacan: sources and what still needs checking
+
+- Sources, labels and assumptions of the painted house of Tepantitla are in its `place.json`. The heights of walls, doors and roofs are our guess.
+- The walls carry photographs of the real paintings: see `public/places/teotihuacan/photos/CREDITS.md`.
+- **Mexico asks for a permit for commercial reproduction of its monuments** (federal law on monuments, article 17). Chronoglobe is free
+  and earns nothing, so we read this as not asking for one (28 December 2026, not legal advice). Congress passed a new version of the
+  law in December 2026: check it once it is in force. **Before the site earns money, get INAH's permit** (form INAH-01-004,
+  tramites@inah.gob.mx), or take this place down. If INAH asks us to take it down earlier, we do.
+- **The Pyramid of the Sun from close by** (about 500 CE; `sun.mjs`, the priests in `priests.py`): the guide flies there from the porch of the house and back.
+  Sizes, four stages, plaster, the west stair and the platforms with stone heads follow Sarabia (2020); the offerings and the god of fire follow Sarabia and Sugiyama (2013) and news reports of the dig.
+  Guesses, labelled so: the red, the shape and size of the temple on top, how the heads were set, the fire on top, all people and their dress (after the painted priests of Room 2).
+  The find on top suggests the base of a temple, not its plan. "Pyramid of the Sun" is the Aztecs' name, not the builders'.
+- `settle()` in `sun.mjs` levels the ground under the square, for the walk and for the view from above alike: use the same land in `model.mjs` and `afar.mjs`.
+- `aloft.seen: [x, y, metres]`: within that ring the parts of `afar-<time>.glb` show for a walker too, so that one can look over the city from a height.
+- A coloured block right under a pale top shows through from 150 m away. Draw its sides only.
+- Nobody has listened to the whole guide, and no real phone was used.
+
 ## Amarna: sources and what still needs checking
 
 The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The City of Akhenaten* I, 1923).
@@ -256,6 +406,393 @@ The house of the vizier Nakht, K.50.1, after the report of the dig of 1922 (*The
 - The house was dug again in 2024-26. We could not open those reports; they may correct the plan.
 - The music (`music.py`) is invented. The three Egyptian words (`words.py`) follow cuneiform spellings found at Amarna. Neither
   clip, nor the guide, has been listened to by a person yet.
+
+## New in the shared viewer with Machu Picchu
+
+All of it is optional: a place that does not ask for it looks as before.
+
+- `forest` under `view.ground`, `[x, y, clear radius, height where the trees stop]`: cloud forest on far slopes, with crowns shaded towards the sun and bare, streaked cliffs where the land is steep.
+- `S.nav.mask` in a model, `{ x0, y0, step, rows }`: where no tufts of grass grow (one bit a point, four to a letter), for places with many houses and ways on grass.
+- `llama`, `llama-load` and `llama-brown` can walk in a `troupes` group.
+- Terraced land: `terrain.py` keeps the lines where the ground may jump, and `land.mjs` puts a leaning stone face on each. Where two such lines meet, a sheet of earth lies below, or the sky would show through.
+- `relief` under `view`, `{"box": [west, east, south, north], "mist": [how thick, height, how fast it thins above, how uneven]}`: real mountains round a place. The viewer then loads
+  `relief.webp` (0.44 MB, 0.22 MB for phones), which holds the slope of the land within 2 and 15 km, the shadows the mountains throw, how much open sky each spot sees, and the river; outside `box`, where the
+  model's own ground ends, land and trees take their light from it. With `forest` the slopes also get rounded tree crowns (drawn when the page loads, no download), streaked cliffs with scrub on the
+  ledges, and mountain grass above the trees. `machu-picchu/relief.py` makes the file, and the heights for the model, from Copernicus DEM and the rivers of OpenStreetMap. It also shows two traps: a
+  30 m height grid cuts sharp summits off (Huayna Picchu by 140 m), and water that always takes the steepest of eight ways leaves a fan of straight gullies. Run it again when the hour changes.
+- `fitted()` in `machu-picchu/masonry.mjs`: large stones cut to fit one another, each a shape of its own with crooked joints and rounded rims. For walls a visitor walks up to.
+- `"opens": "complete"` in `place.json`: every visit begins at this time, whatever year the globe stands at (a date picked on the time line stays). Amarna uses it, so that the whole city is seen first.
+- `start.above` on a phase in `place.json`: the visit opens with a flight. `{"from": [x, y, z], "look": [x, y, z], "secs": 12}` in plan metres: the picture starts at `from`, looks at `look`, and
+  sinks to the eyes of the visitor, who already stands at the start. While the start card is open the place is seen from above and the card sits low; the flight begins when the card closes, and the guide speaks
+  on the way down. A tap or a key makes it quicker. Optional: `over`, the middle of the shadows during the flight, and `r`, how many metres round it they reach (250). Visitors who asked their device for less movement stand on
+  the ground at once. The viewer keeps the flight steady: each picture is laid over the last ones (`GLIDE` in `render.mjs`), shadows and grass at the landing are made ready before it starts, and the
+  sharpness is tried behind the start card and then kept. `__film(t, dt)` draws the next picture of the flight, to compare neighbours. Choose `from` so that the whole place fits in the picture, and look at it with `__fly(t, n)` in the console (`t` from 0 to 1).
+  `by`, `[[x, y, z], ...]`: way-points for a long flight; it then follows a curve through them and no longer keeps clear of roofs by itself, so look at it along the whole way. Every time of every place needs a flight (a test asks for it).
+- `aloft` under `view` in `site.json` (and the same in `light.json`, since `bake.py` copies it): the look from high above. It is full at 50 m over the ground, gone at 5 m, so the walk stays as it was made.
+  `clouds`, `sea`, `fields`, `roofs`, `town`, `horizon`, `zenith` as in `vista`; `air`, `mood`, `cloud`, `exposure`, `fill` (strength of the drawn sky's light beyond the stored light) are what these become up there;
+  `land` `[lowest, highest]` ground that has fields; `green` 0 to 1, how lush; `life` 0 to 1, how much lies on roofs and open ground; `tops` `{"plaster": 1, "ground": 2, "street": 3}`: which materials
+  carry it (1 a flat roof, 2 open ground, 3 a paved street with people, 4 the painted slopes of a pyramid); `more`: the times that have an `afar-<time>.glb`. A place that already has `vista` needs no `aloft`.
+  Air to look through: `low` [how thick, how high it reaches, height of the ground], a mist in the low places; `wisps` [how thick, their height], thin cloud below the camera's start;
+  `clear` [x, y, how far], a spot that both leave clear, so that the place itself is always sharp. `hearths` [how many, how high, how thick]: smoke over houses marked `neighbours` whose
+  material is a flat roof. Mist and smoke are guesses: say so under `assumed`. Look at the result: L'Anse aux Meadows, Machu Picchu and Stonehenge looked better without more mist.
+- `tools/places/<slug>/afar.mjs`, if a place has one, builds what is seen only from the air: the rest of a city, a river, the far side of a pyramid. It exports `materials` and `build(S, place)` like `model.mjs`.
+  `build.mjs` writes it to `afar-<time>.glb`, apart from the model, so the stored light stays valid and nothing has to be baked again. New elements there carry `"afar": true` in `place.json`, with sources and `assumed` like
+  any other. The viewer hides them below 3 m. Examples: `amarna/afar.mjs` (the Nile, more houses), `teotihuacan/afar.mjs` (the great street, the Pyramid of the Moon).
+- `deep` on a layer in a place's `surfaces.json`, in metres: the joints of that wall lie so far behind its stones. The height of the stones is the blue channel of the layer's form picture. Only faces that look along
+  one of the axes of the shape get it, it fades beyond 11 to 22 metres, and phones take fewer steps.
+- `night: true` under `view` in `site.json`: the light in the sky is the full moon, with stars. `sun` is then where the moon stands; give it, `zenith` and `horizon` small numbers.
+- `beacons` under `light` in `site.json`, `[[x, y, z, strength, reach], ...]`: lamplight for `bake.py` and `fine.py` where many small lamps hang close together. Nothing is drawn there. Other hours inherit
+  them: give those an empty list. A material with a `glow` below nought shines evenly, for lanterns of paper and small flames (-40 to -200); above nought it glows in flecks like embers. Example: the lanterns of `changan`.
+- `r` of a flight above 400 m lays shadows over a whole city (`changan`: 1,150 m). They are coarse, so the viewer moves them a little towards the sun to keep level ground clean.
+- `tilt` on a copy (`S.put`): leans it before it is turned, for things that lie on a roof. `bake.py` follows it.
+- `node tools/places/overlaps.mjs <slug> <phase>` lists where one material runs into another. `apart` in `model.mjs` says which may not meet, `allowed` takes out what is meant (a peg in its wall).
+- `build.mjs` stops with an error when a shape holds a corner that is not a number: such a shape is silently not drawn.
+- `nav.falls` and `nav.rills` in a model: water that falls into basins and runs on in channels (`falls.mjs`). A fall is `[x, y, floor of the basin, direction the
+  water runs, height of the spout]`, with a sixth number for one that falls into open water without a basin (how thick the jet is, 1 as from a spout), a rill a line of `[x, y, z]`. Jet, basin, drops and wet stone are made in the browser and cost no download. They are drawn
+  over the finished picture, within 60 m and only while in sight. The same list feeds the sound (`water()` in `sound.mjs`): the nearest fall by itself, the others behind it.
+- `streak: 1` in a material of `site.json`: rain streaks and lichen on bare rock.
+- `crag()` in `machu-picchu/rocks.mjs`: a mass of split granite from its outline seen from the front. `mason()` there lays fitted stones against it.
+- `row` in `machu-picchu/land.mjs`: one even fall for a row of basins; walls and kerbs stop short of it and each basin gets a sunk place in the ground.
+
+## Machu Picchu: sources and what still needs checking
+
+A morning in June, about 1450 (16 guided stops; the first two say where this is and why it was built), and the ruin of today (4 stops).
+
+- Plan: footprints of the buildings, ways and walls from Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Heights: Copernicus DEM GLO-30. The 30 m grid is too coarse for terraces, so `terrain.py` works out their steps from the mapped lines; single heights are therefore ours.
+- Everything is modelled by us. There is no photograph and no scan in the model, and none was traced. The four museum pieces are public domain pictures of The Met. We found no rule in Peruvian law, or in the ministry's published lists of permits and fees, that covers a model of our own (28 December 2026, not legal advice).
+- Measures of the fine buildings: Bingham 1913. Water, terraces and drains: the papers of the Wrights and later engineers. People: Salazar and others 2023, Burger and others 2021. All sources, with what each supports, are in `public/places/machu-picchu/place.json`.
+- Guesses: roofs, their poles, ropes and heights, where each single stone lies, which house was used for what, crops on each terrace, clothes, colours, where people and animals stand, the block on its rollers, the jars and offerings, and the roof of the tower, which stands on posts here so that light comes in.
+- Debated, and said so in the guide: the season of the king's visits, the two basins, the Intihuatana, the Sacred Rock as a likeness, the condor, the tower and the sun, the original name of the town.
+- The mother and her daughter are real people from one grave; that they lived in this house is our invention, and the guide says so.
+- Simplified: the sixteen fountains stand at even distances, the cave, the condor rocks and the basins are built after the look of the real ones, without measurements, the sound of the water is made by computer, the ruin of today is not a survey of each wall, and what was rebuilt in modern times is not marked.
+- The murmur (`voices.py`) shuffles syllables of Quechua words. No speaker of Quechua has heard it. The music is ours.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
+
+## L'Anse aux Meadows: sources and what still needs checking
+
+The Norse camp in Newfoundland in 1021 CE, with the empty terrace of about 1000 CE before it and the grown-over walls of 1960 after it.
+`plan.py` reads the plan of the buildings, `terrain.py` makes the land, `turf.mjs` the turf walls and roofs, `things.mjs` and `boats.mjs`
+the loose things, `soil()` in `land.mjs` the map for the living nature, `life.mjs` who stands where, `people.py` the eight people in Norse dress and `voice.py` the verse.
+
+- The year comes from three pieces of wood cut in 1021 (Kuitems and others, 2022, CC BY 4.0). `plan.py` traces the site plan printed
+  with that paper. To run it again, put the picture `41586_2021_3972_Fig4_ESM.jpg` in its work folder first.
+- The plan is accurate to about 10 m on the globe. Doorways are cut to 1.1 m so that a visitor fits through.
+- Only the lowest courses of the walls were found. All heights, roofs and frames are our guess, after the reports and Icelandic turf houses.
+- Which plants grew where, the ships, the drying racks and the log bridge are guesses. The loose things are common Norse goods, except
+  the few that were really found here, which are marked as finds.
+- That the camp was a base for exploring and for fetching wood, and not a farm, is Birgitta Wallace's reading: no barns were found.
+- The brown pools in the bog, and every plant, puddle and footprint, are placed by us.
+- The verse is Hávamál 68, written down some 250 years later. A computer speaks it with a modern Icelandic voice (Piper, "steinn", trained on
+  Talrómur, CC BY 4.0) from a phonetic text of ours. No specialist has checked the sounds.
+- Parks Canada lets its web texts and pictures be reproduced for non-commercial use. We copy none of them, and use no official symbol. We
+  found no rule that asks permission for a model built from published research (28 December 2026, not legal advice).
+- Nobody has listened to the whole guide, and no real phone was used.
+
+## New in the shared viewer with Stonehenge
+
+All of these are optional. A place that does not ask for them looks as before (checked against Persepolis, Amarna and Teotihuacan).
+
+- `hours` in `site.json`: another hour of the day for one phase, `{ "<phase>": { "light": {...}, "view": {...} } }`. Only what differs is written; `bake.py`
+  and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
+- `onward` in a phase of `place.json`: the words of the button when the guide goes from here to that phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The place still opens at `complete`, wherever in the story that lies; only a place without a `complete` phase opens at its first phase that has `onward`.
+- `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
+- `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
+- `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.
+- What a place is famous for belongs in the first stop of the guide. The walk opened in the village at first, and visitors missed the stones.
+- `strands.mjs`: hair and straw as real strands, grown on a shape when the place loads, so nothing is downloaded for them. For animals: `view.fur` in `site.json`, by shape: `n` strands, `long`, `wide` (metres), `lift` (how far they
+  stand off the skin), `stray`, `tone` [darkest, brightest], `mane` [half width along the back, how much longer], `clear` (no hair below this height), `nose` (none in front of this). For roofs: `strands: {...}` on a material in `model.mjs`,
+  with `blunt` and `down` for cut straw that points down the slope. Phones grow half of them.
+- `view.hearth: true`: outdoor wood fires with several tongues, and smoke without bands. `pebble` in the settings of the living nature: `[layer, metres, how pale the soil, how much broken chalk lies in it]`.
+- `start.above` on a phase in `place.json`: the visit opens with a flight. `{"from": [x, y, z], "look": [x, y, z], "secs": 12}` in plan metres: the picture starts at `from`, looks at `look`, and
+  sinks to the eyes of the visitor, who already stands at the start. While the start card is open the place is seen from above and the card sits low; the flight begins when the card closes, and the guide speaks
+  on the way down. A tap or a key makes it quicker. Optional: `over`, the middle of the shadows during the flight, and `r`, how many metres round it they reach (250). Visitors who asked their device for less movement stand on
+  the ground at once. The viewer keeps the flight steady: each picture is laid over the last ones (`GLIDE` in `render.mjs`), shadows and grass at the landing are made ready before it starts, and the
+  sharpness is tried behind the start card and then kept. `__film(t, dt)` draws the next picture of the flight, to compare neighbours. Choose `from` so that the whole place fits in the picture, and look at it with `__fly(t, n)` in the console (`t` from 0 to 1).
+- `public/places/<slug>/surfaces`: a place's own materials (`tools/places/stonehenge/surfaces.py`), beside the shared ones.
+
+## Stonehenge: sources and what still needs checking
+
+The finished stones at midwinter sunset, where the walk opens, and the village at Durrington Walls on the morning of the same day, about 2500 BCE; also the first ring (about 2900 BCE) and today's ruin.
+
+- Everything is modelled by us from published plans, measures and reports. There is no photograph and no scan in it, neither from English Heritage nor from anybody
+  else, and none was traced. English Heritage asks for consent before photographs taken at its sites are used commercially; that does not touch this work (28 December 2026, not legal advice).
+- Land: open elevation data (`terrain.py`). The village and the stones stand about three kilometres apart; the visitor goes from one to the other with a button.
+- Guesses: heights of the timber posts, roofs, clothes, colours, hair, the number of houses in view, where people and animals stand, and the music. Each is listed under `assumed`.
+- Debated, and said so in the guide: stones or posts in the Aubrey Holes, when the bluestones were set in the double arc, whether the circle was ever complete, and the idea that wood stood for the living and stone for the dead.
+- The fallen stones of today are placed by eye, not from a survey.
+- Nobody knows the language. The murmur (`voices.py`) is made of invented syllables.
+- To check: the volume on Durrington Walls that is announced for 2027. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
+
+
+## Carthage: sources and what still needs checking
+
+The two harbours on a morning about 150 BCE, the town and the hill Byrsa on the afternoon of the same day (149), the siege (147), the channel with
+slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on to the town and to the siege.
+
+- Everything is modelled by us from published measures and descriptions. There is no photograph, scan or traced plan in it, except two museum pictures
+  behind the `finds` marks, which The Met gives away free. Tunisia's heritage code (law 94-35) was read in 2026: we found no rule that holds back a free site
+  with its own models. This is our reading, not legal advice; read it again before the site earns money.
+- Main sources: Appian, Punic Wars 93 to 131, who used Polybius, an eyewitness; what the British dig of the 1970s published about the island (Hurst); the French
+  dig on Byrsa (Lancel); the wreck of Marsala. `place.json` lists all of them with what each one supports.
+- Measured: the size of the ring and the island, the width of the berths, the slope of the ramps, the outline of the admiral's building, the plan of the houses.
+- Guessed: where the square and the temples stood, the pattern of the town, which house stood where, heights and roofs of the sheds, the double wall, the ships' colours,
+  the lie of the old shore and of the mouth dug in 147. Each is listed under `assumed`.
+- Debated, and said so in the guide: whether the stone sheds are older or younger than the war with Hannibal, how many ships they held, houses of six floors, the
+  tale of the oxhide, and above all the Tophet, where both readings are told and nothing is acted out.
+- Land: open elevation data (`terrain.py`), changed by hand near the old shore.
+- The Punic line is from the comedy Poenulus of Plautus (`voices.py`). Copyists handed it down badly; no specialist has checked our sounds.
+- `tools/places/carthage`: `terrain.py`, `surfaces.py`, `sculptures.py`, `people.py`, `voices.py` and `music.py` write what `build.mjs` does not.
+- To check: Hurst and Stager's paper of 1978 could not be opened by us, so measures come from later summaries. No specialist has read the texts, nobody has listened to the
+  whole guide, and no real phone was used.
+- After Sajjad's walk (29 December 2026) the houses, storehouses, walls and towers were built again (`facade.mjs`): uprights with small stones between, deep windows, framed doors,
+  beam ends, rooms to look into. Doors, thresholds, hollow cornices and this way of building a wall are known from digs; windows, shutters, balconies, lofts and hoists are ours.
+- `hammers.py` makes the hammering heard near the new ships in 147 BCE (Appian, section 121). Nothing was recorded.
+- Quays and the feet of the sheds go down to the bed of the harbour, because the water is clear enough to see them. A sheet that ends in the air shows at once: run `floating.py` (Petra's branch) here too.
+- The houses round the square have windows, floors, balconies and stone feet on every side, and broad kerbs lie on the slope below them. All of this is our guess, as is the clay on the roofs of the ship sheds.
+- `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
+  lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
+- On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
+
+
+## Shushtar: sources and what still needs checking
+
+The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills
+in January 1882, as Jane Dieulafoy saw it. Buttons at the last stop of each time lead on to the next.
+
+- Everything is modelled by us. No photograph, scan or traced plan is in the model. The two engravings of 1887 and the photographs behind the `finds` marks are shown on cards
+  only, made smaller, with maker, licence and link: `public/places/shushtar/pictures/CREDITS.md`. The test for finds therefore allows CC BY and CC BY-SA as well as CC0 and the public domain.
+- Main sources: the UNESCO nomination file 1315 (lengths, widths, numbers of openings; its pictures belong to Iran's heritage organization, so we measured and did not copy);
+  Shapur's inscription (SKZ); Dieulafoy 1887; Encyclopaedia Iranica. `place.json` lists all of them with what each one supports. Lines come from OpenStreetMap, heights from
+  open elevation data (`terrain.py`).
+- Told as confirmed: people from the Roman empire were settled in this region; Shapur says so himself. Told as likely: that prisoners worked on this bridge, which is written down only
+  centuries later. Told as a tale: that the emperor Valerian worked here in person.
+- Guessed: how the bridge looked when new, the yard and the camp, the castle and its garden, the town, every single mill, and that the canals already ran in 268. Each is listed under `assumed`.
+- `nav.cascades` holds broad waterfalls, drawn by `cascades.mjs` and heard by `roar` in `sound.mjs`: `[x, y, lip, foot, direction, width, speed]`. Falls of a few hands' width are in `falls.mjs`.
+- The cellar under the castle (`shushtar/cellar.mjs`) follows the UNESCO file (section 8.10): five large cellars lie there, one was cleared, and others lead to the tunnel. Its place, its measures and
+  its presence in 272 are our guess, and `place.json` says so.
+- `above` on a stop, in metres: when the stop before it is more than 60 m away, the visitor is flown there from that height, instead of walking for minutes. `check.mjs` then starts anew at that stop.
+- `lamp` in `site.json` may be three numbers, for red, green and blue: rooms of brick and brown stone turn red under the usual oil light.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used. We found no Iranian rule that holds back a free site with its own models. This
+  is our reading, not legal advice; writing to the office of the site before going live is a courtesy we suggest.
+
+## New in the shared tools with Shushtar: better plain things
+
+The bar for a whole place, not only its showpieces: a wall seen from close by has real shape; no two houses, trees or people look like copies; dirt, damp and wear lie where water
+and feet leave them; people move and work; and it still runs on a phone. Any place may use the parts below, and a place that asks for none of them stays as it was.
+
+- **Weather on plain walls** (`weather.mjs`, `WEATHER` in `render.mjs`; no download). `view.weather` in `site.json`, material by material: `foot` (damp and splashed mud), `rain` (marks under the
+  edge) and `over: [surface, threshold, metres, tint]`, a second surface that shows where the first has fallen off, such as plaster over brick. With `"floor": true` the second surface lies in
+  the hollows and beside the trodden middle of a pavement instead.
+- **Plain things** (`tools/places/plain.mjs`): poles, boards, ropes, doors, shutters, roof beams, spouts, arch stones, tents, jars, baskets, mats, sacks, firewood, millstones; `wear` rounds
+  the top of a wall and `drift` heaps earth against its foot. Each takes a `seed`, so that two are never alike. **Houses** (`houses.mjs`): `house(kind, …)` gives eight different houses in parts
+  by material, `afar(kind, …)` the light shape of the same house.
+- **Real stones** (`masonry.py`, and `shushtar/corner.py` as the example). For the wall or rock that visitors stand beside: single stones become one solid shape with a picture for
+  colour and one for form. In `pieces.json`: `plain` (no paint, so shown with and without the painted look), `quality`, `triangles: [computer, phone]`, `grain`, and a wet layer. It costs about 1 to 2 MB
+  for a building, so use it only where the guide stops. The light stand-in must have the same measures.
+- **Work in progress, stone by stone** (`shushtar/stones.mjs`). Where the guide speaks of building piece by piece, a wall pattern on a ready shape will not do: every block is a solid of its own.
+  `cut()` makes one stone with worn edges, `Pile` collects them in three tones with mortar, cobbles, iron and lead, `faces()` fits the courses to the curve of an arch, `wedges()` lays the arch
+  stones and `arching()` leaves the arch open for the last one. Set each kind as copies with a plain shape from afar (`lay()` in `bridge.mjs`): the whole bridge costs 1.7 MB more.
+- **Light in rooms of brown stone.** `light.pale` (0 to 1) leaves that share of the colour out of the light that bounces, because rooms of warm stone otherwise turn orange; give `lamp` more green
+  and blue as well. `view.flame` sets the size of flames.
+- **Far water.** `nature.reach`: up to how many metres water is drawn finely. Without it a hard line can show on wide water where the simple drawing begins.
+- **Ground.** Mix several slow and quick noises for grass, stones and bare earth, so that open ground is never one even brown. Trees keep clear of houses (`grove` in `shushtar/model.mjs`); `overlaps.mjs` checks it.
+- **Falling water and what it touches** (`cascades.mjs`). Beside each fall of `nav.cascades` the rock is dark, slick and mossy, the pool is white and full of air at the foot, rings run out from it and
+  foam hangs round every stone; nothing is needed for that. `nav.washes` (`[x, y, z of the water, direction, width, force]`) does the same for rushing water without a fall, such as the mouth of a tunnel. A
+  fall may take four more numbers for a stone that stands in it (how far below the lip, how far across, half its width, how far it throws the water): the sheet leaps over it and parts. `fallStones`
+  (`shushtar/shapes.mjs`) lays such stones and those at the foot. Photograph falls from where a visitor can stand: from below the water nothing of it is drawn.
+- **Mouths in rock.** `cliff()` (`shushtar/shapes.mjs`) cuts `holes` with a clean, arched edge.
+- **A stop under another floor.** The viewer knows the height of every guided stop from walking the path, and refuses a short cut that ends on the floor above it. `check.mjs` walks only the full path, so also press through
+  the guide in the viewer when a stop lies under or over another floor.
+- **Rooms under the rock.** `nature.cover: true` keeps the sun and the mirrored sky off rock and water that lie deep inside. Put plain rock some way behind hand-made walls that do not quite meet: a crack is
+  then dark and shows no sky. `light.spots` with an element in `fine` stores finer light for one room (`fine.py`).
+- **Land from above.** `aloft.farms` draws orchards, ditches and fields (2: a gravel river bed as well) during the opening flight; `shushtar/afar.mjs` adds date groves, villages and boats.
+- Never write `pow(x, 2.)` in a shader when `x` can be below zero: some phones then give no number, which showed as black marks.
+- Not known: how fast this runs on a real phone. In our test on a computer without a graphics card, set to a phone's screen, a view here took less time than one at Machu Picchu.
+- **Missing halves.** Surfaces are drawn on one side only. `python tools/places/halves.py <slug> [phase]` looks round from many spots near the stops and lists what a visitor sees from behind, where nothing
+  is drawn; run it for every place. Cloth takes `thin` in the place's materials: `true` draws both sides, and a share such as `.24` also lets the sun shine through. A new place calls `outward()`
+  (`plain.mjs`) in its `model.mjs`, because `bar()` otherwise draws the inside of a pole, as the older places and their stored light expect.
+- **Layered rock.** A material with `strata: 1` is drawn as beds of sandstone: paler and darker layers, seams, clefts, dark rain crust, dust on the ledges; `strata: 2` is the same rock beside water, with damp and moss.
+  `cliff(…, crag)` (`shushtar/shapes.mjs`) also cuts the shape along the same beds, so that hard layers stand out and soft ones are hollow, and returns `ledges`, points where bushes can grow. `level` (0 to 1) on a
+  material sets how flat a surface must be to be painted from above; lower it when the top of a rounded bank looks stretched.
+- **Other colours for one date.** `export const added = { <phase>: { <material>: … } }` in `model.mjs`, and `hours.<phase>.view.weather` in `site.json`.
+- **A town on a cliff** (`shushtar/rim.mjs`): houses on high leaning footings with piers, set along the edge of a gorge, after the photograph of 1885; sheds with barrel vaults, broken yard walls, storks' nests.
+- **Turban and great cloth** (`shushtar/mill_people.py`, the company `crew-mills`): a turban wound from seven turns, a long coat with sash and cloak, and a cloth over head and body that is laid over the outline
+  of the figure in a second instead of being draped for minutes. The dress follows Jane Dieulafoy's notes of January 1882. Look at one with `look.py shushtar out/ merchant --crew=mill`.
+- An arch or vault needs a wall under each foot: give the wall's inner face the arch's own half width, and look from inside as well as from the front.
+
+## Chang'an: sources and what still needs checking
+
+The festival of lanterns outside the Anfu Gate in 713, the West Market in the peony spring of 809, the city laid out on fields in 582, and the city taken apart in 904.
+It opens with a flight over the whole city at every date. It is told through the people of the city and what they wrote: Zhang Zhuo on the lantern wheel, Su Weidao's lantern poem, Bai Juyi on
+peonies, charcoal and sesame cakes, and the tale of Dou Yi, the boy who swept up elm seeds.
+
+- Everything is modelled by us from published measures. No museum piece is copied closely and no museum scan, photograph or traced plan is in it. We read China's
+  rules on relics in December 2026 and found nothing that holds back a free site with its own models. This is our reading, not legal advice; read it again before the site earns money.
+- Main sources: reports on the digs in the West Market (1959 to 2022), the Chang'an zhi, Zhang Zhuo's Chaoye qianzai (the lantern
+  wheel), poems by Su Weidao and Bai Juyi, the tale of Dou Yi, and the Zizhi tongjian (book 264). `place.json` lists what each one supports.
+- Measured: the size of the market and the width of its streets, the ditches with planks and posts, the wheel ruts, the stone slab bridge, the width and depth of the shops,
+  the sunken bone workshops, the grid of the wards.
+- Guessed: everything above the ground. The market tower, the office, the gate and the houses follow what is known of Tang timber building; goods, signs, stalls, faces, dress colours, every lantern
+  and which trade had which plot are ours. The books give the lantern wheel's height, silk, gold and fifty thousand lamps, but not its form: ours is rings on a mast with about six thousand. Each guess is listed under `assumed`.
+- Debated, and said so: whether Su Weidao's poem describes Chang'an or Luoyang. The verse on the wall of the wine house is our staging.
+- The point on the map is the West Market (34.2475, 108.91), set by hand. The point that Wikipedia gives lies 8 km to the north-west, in the older city of the Han.
+- The land is real relief (Copernicus): the plain rises 162 m to the tableland in the south-east, and the Qinling Mountains stand 2,200 m over the city.
+- `tools/places/changan`: `timber.mjs` is a kit for Tang timber buildings (columns, brackets, curved tiled roofs) that takes sizes, so other places can use it; `afar.mjs` makes the whole city seen
+  from the air, in three degrees of detail; `stalls.mjs` has carts with twenty-spoked wheels, market stalls, umbrellas, peonies, lanterns and flags; `lanterns.mjs` builds the festival;
+  `glyphs.py` turns the few signs into outlines, so that no font is sent; `surfaces.py`, `sculptures.py`, `people.py`, `terrain.py`, `voices.py`, `beats.py` and `music.py` write what `build.mjs` does not.
+- New in the shared tools: nights (`night`, `beacons`, an even `glow`, see above) and shadows over a whole city during a flight.
+- 23 marks open a card: 19 pieces from The Met and the Cleveland Museum of Art (free pictures, loaded from the museums, each with a link to its page), and four poems in Chinese with our own
+  English. The guide turns to them while it speaks. The figured silk, the ladies' flowers and combs, the lute and the tea tools are our own drawings of the same kinds of things, not copies of these pieces.
+- The tea stall follows Feng Yan (shops in the capital that boil tea and sell it for a coin) and the list of tools in Lu Yu's Classic of Tea; where such a shop stood is not known. The text on 713
+  names no instrument: the players on the stand are ours. `phones.py` has a line for this place (`TIGHT`), because its phone pictures must be smaller.
+- Things that people who know Tang China will look at first, so keep them right: robes and jackets close to the wearer's right; name boards read from right to left; a flag reads
+  the same from both sides; round end tiles, hollow tiles between them and, on great halls, square flying rafters over round ones; a working man covers his bound-up hair with a cloth.
+- To check: He Suili's full dig papers could not be opened, so measures come from later reports. The poem is heard in Middle Chinese, said by a computer voice
+  with a rough pronunciation that no specialist has checked. No specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
+
+## New in the shared viewer with Khortytsia
+
+All of this is off unless a place asks for it, so older places look as they did.
+
+### A great tree
+
+`tools/places/trees.mjs` grows a tree instead of drawing one. The order matters, and it is the order in which a real tree is made:
+
+1. `grow({ seed, height, spread, trunk, limbs, marks ... })`. The great limbs leave the trunk low, sag under their weight and turn up to the light, and fork again and again. Then small
+   branches grow toward points of free light round the crown and stop where another branch took the place (space colonisation, Runions and others 2007). The points stand in clouds, which gives
+   gaps to see the sky through. A crown of evenly spread leaves looks like a ball.
+2. Thickness comes last: every branch carries as much wood as all that it bears. Do not set it by hand.
+3. `bole(T, { hollow })` melts roots, trunk and heavy limbs into one skin; `boughs(T)` makes the thinner wood. Both carry metres round and along each limb, so the bark follows the limb.
+4. `sprig(k)` is a twig with folded leaves. Put it at every `T.leaves`, with `sprig(k, true)` (flat leaves) as the far copy. `acorns`, `twig` and `litter(T, n, ground)` are for near the feet.
+5. `plant(mesh, geometry, at)` puts a large shape into a mesh.
+6. `wood({ seed, height, spread ... }, { sort, size })` gives a smaller tree of height 1 with a near and a far copy, for woods where one shape stands hundreds of times. Give each shape one leaf
+   colour: a crown is stored once for every material it is used with (0.3 to 0.6 MB each).
+
+Materials: `bark: [width of a plate (m), depth, moss, 0]` for the wood; `leaf: 9` for leaves, with `through: [r, g, b]` for the light that comes through them. The shape of the leaf is in the
+model: `sort` 0 oak, 1 pointed and toothed, 2 round with five lobes, 3 a spray of small leaves for the distance.
+
+What went wrong first: bark drawn as stripes looked like a zebra, then like planks; plates must be long, uneven and split lengthwise. A trunk that is a cone looks like a post: it needs a flare
+of roots, and limbs as thick as small trees. The great oak costs about 3 MB.
+
+### Old boards
+
+`aged: [weathered, vary, grain, foot]` on a material that has `wood`. Rain and sun turn the open side of a board grey in long runs, no two boards have the same tone, and the foot is dark and damp.
+A `foot` of 1 or more is for logs that lie: the runs follow the log and the part above 1 is the damp. `foot: -1` means indoors: no runs, but knots with red sap round them and a grey film along the board. Keep the material's own colour nearly neutral. Our first wood was orange three times
+over: in its colour, in the sun, and in the light it threw back on itself (`WOOD` in `bake.py` now stands for that).
+
+### Reed roofs, worn lime, stains
+
+- `reed: [height of a course, depth, moss, 0]` with uv in metres round and up the roof (`thatch()` in `khortytsia/shapes.mjs`). Courses are nearly flat, about 3 cm; higher steps look like a cake.
+- `chips: [how much, 0, 0, 0]` on lime wash: flakes off the clay, most of it low on the wall.
+- `fray: [reach, half axis x, half axis z, softness]`: a stain on the ground, round the origin, that thins out in specks instead of ending in a line.
+
+### A river and its far bank
+
+Visitors on a height look at the land across the water all the time, so it needs as much care as the near ground. `tools/places/khortytsia/river.mjs` holds the shapes, `render.mjs` the surfaces.
+
+- `view.ground.banks: [height of the water, season, distance, snow]` in site.json covers the ground beyond that distance (m) with steppe grass, woods with shade between the crowns, granite where it is
+  steep, sand and reeds by the water, and trodden ground between houses. Season: 0 summer, 1 autumn, 2 bare, with old snow. The ground mesh carries `uv = [how wooded, how built-up]`. Snow: 1 covers
+  the open ground nearer by too, outside the snow modelled round this fort (`snowed()`; its rectangle is written there).
+- `grove()` decides once where woods stand. Both the crowns and the ground below them ask it, so gaps between crowns stay dark.
+- `crown: [how bare, 0]` on a material breaks the outline of a simple rounded shape into leaves. `facade: [height of a floor, width of a bay]` puts windows on plain boxes.
+- `mirror: [r, g, b]` on a material with `water: 2` mirrors the bank. The water mesh carries `uv = [slope from the eye's side up to the top of the bank behind, depth]`, worked out in `water()`.
+- `cliffs()` stands the banks up again: a height map of 30 m makes every cliff a gentle slope.
+- A sprig (`leaf: 9` with a simple twin) that would be smaller than a point is drawn up to 2.2 times larger. Without that a great crown looks bare on the flight from above.
+
+What went wrong first: the surfaces read `uv` only where the vertex shader hands it on (the list at `vT=uv`), and without it everything looked like pale mud. Waves drawn at full strength far off
+turn into grey grain, so they flatten with the angle of view. A bank without its own mirror image looks pasted on.
+
+### Broken points, and birds
+
+A shader can give a colour that is no number (0/0, the root of a negative number); phones and computers differ in where. Blended into the picture that is kept from frame to frame, such a point stays
+black for good, and turning the view draws a row of black marks (seen on an iPhone, 29 December 2026). `sane()` stops them at the end of every pass, and a first picture replaces the kept one without
+blending. Use it in every new pass that writes to a kept picture. It reads the bits, because a compiler may leave out `isnan()`.
+
+Birds are drawn straight onto the finished picture (`soar()`), and layers are wiped by drawing over them (`wipe()`).
+
+### Carving and icons from photographs
+
+`khortytsia/photos.py` and `khortytsia/screen.mjs` turn one frontal photograph into a carved screen. The whole photograph goes on the sheet, colour evened out. The model then cuts it up: every
+board, column, cornice, arch and medallion is a shape of its own, set out by the photograph's own points and drawn with the piece that belongs there. Columns are half round, arches bulge, crests are
+cut along their outline. A relief worked out of the photograph's fine light and dark makes the carving catch the light. Needs a sharp photograph from straight in front, old works (public domain), and a
+licence that allows changes; with CC BY-SA the sheet itself becomes CC BY-SA, so say so in a CREDITS file.
+
+## New in the shared tools with Shushtar: better plain things
+
+The bar for a whole place, not only its showpieces: a wall seen from close by has real shape; no two houses, trees or people look like copies; dirt, damp and wear lie where water
+and feet leave them; people move and work; and it still runs on a phone. Any place may use the parts below, and a place that asks for none of them stays as it was.
+
+- **Weather on plain walls** (`weather.mjs`, `WEATHER` in `render.mjs`; no download). `view.weather` in `site.json`, material by material: `foot` (damp and splashed mud), `rain` (marks under the
+  edge) and `over: [surface, threshold, metres, tint]`, a second surface that shows where the first has fallen off, such as plaster over brick. With `"floor": true` the second surface lies in
+  the hollows and beside the trodden middle of a pavement instead.
+- **Plain things** (`tools/places/plain.mjs`): poles, boards, ropes, doors, shutters, roof beams, spouts, arch stones, tents, jars, baskets, mats, sacks, firewood, millstones; `wear` rounds
+  the top of a wall and `drift` heaps earth against its foot. Each takes a `seed`, so that two are never alike. **Houses** (`houses.mjs`): `house(kind, …)` gives eight different houses in parts
+  by material, `afar(kind, …)` the light shape of the same house.
+- **Real stones** (`masonry.py`, and `shushtar/corner.py` as the example). For the wall or rock that visitors stand beside: single stones become one solid shape with a picture for
+  colour and one for form. In `pieces.json`: `plain` (no paint, so shown with and without the painted look), `quality`, `triangles: [computer, phone]`, `grain`, and a wet layer. It costs about 1 to 2 MB
+  for a building, so use it only where the guide stops. The light stand-in must have the same measures.
+- **Light in rooms of brown stone.** `light.pale` (0 to 1) leaves that share of the colour out of the light that bounces, because rooms of warm stone otherwise turn orange; give `lamp` more green
+  and blue as well. `view.flame` sets the size of flames.
+- **Far water.** `nature.reach`: up to how many metres water is drawn finely. Without it a hard line can show on wide water where the simple drawing begins.
+- **Ground.** Mix several slow and quick noises for grass, stones and bare earth, so that open ground is never one even brown. Trees keep clear of houses (`grove` in `shushtar/model.mjs`); `overlaps.mjs` checks it.
+- **Falling water and what it touches** (`cascades.mjs`). Beside each fall of `nav.cascades` the rock is dark, slick and mossy, the pool is white and full of air at the foot, rings run out from it and
+  foam hangs round every stone; nothing is needed for that. `nav.washes` (`[x, y, z of the water, direction, width, force]`) does the same for rushing water without a fall, such as the mouth of a tunnel. A
+  fall may take four more numbers for a stone that stands in it (how far below the lip, how far across, half its width, how far it throws the water): the sheet leaps over it and parts. `fallStones`
+  (`shushtar/shapes.mjs`) lays such stones and those at the foot. Photograph falls from where a visitor can stand: from below the water nothing of it is drawn.
+- **Mouths in rock.** `cliff()` (`shushtar/shapes.mjs`) cuts `holes` with a clean, arched edge.
+- **A stop under another floor.** The viewer knows the height of every guided stop from walking the path, and refuses a short cut that ends on the floor above it. `check.mjs` walks only the full path, so also press through
+  the guide in the viewer when a stop lies under or over another floor.
+- **Rooms under the rock.** `nature.cover: true` keeps the sun and the mirrored sky off rock and water that lie deep inside. Put plain rock some way behind hand-made walls that do not quite meet: a crack is
+  then dark and shows no sky. `light.spots` with an element in `fine` stores finer light for one room (`fine.py`).
+- **Land from above.** `aloft.farms` draws orchards, ditches and fields (2: a gravel river bed as well) during the opening flight; `shushtar/afar.mjs` adds date groves, villages and boats.
+- Never write `pow(x, 2.)` in a shader when `x` can be below zero: some phones then give no number, which showed as black marks.
+- Not known: how fast this runs on a real phone. In our test on a computer without a graphics card, set to a phone's screen, a view here took less time than one at Machu Picchu.
+- **Missing halves.** Surfaces are drawn on one side only. `python tools/places/halves.py <slug> [phase]` looks round from many spots near the stops and lists what a visitor sees from behind, where nothing
+  is drawn; run it for every place. Cloth takes `thin` in the place's materials: `true` draws both sides, and a share such as `.24` also lets the sun shine through. A new place calls `outward()`
+  (`plain.mjs`) in its `model.mjs`, because `bar()` otherwise draws the inside of a pole, as the older places and their stored light expect.
+- **Layered rock.** A material with `strata: 1` is drawn as beds of sandstone: paler and darker layers, seams, clefts, dark rain crust, dust on the ledges; `strata: 2` is the same rock beside water, with damp and moss.
+  `cliff(…, crag)` (`shushtar/shapes.mjs`) also cuts the shape along the same beds, so that hard layers stand out and soft ones are hollow, and returns `ledges`, points where bushes can grow. `level` (0 to 1) on a
+  material sets how flat a surface must be to be painted from above; lower it when the top of a rounded bank looks stretched.
+- **Other colours for one date.** `export const added = { <phase>: { <material>: … } }` in `model.mjs`, and `hours.<phase>.view.weather` in `site.json`.
+- **A town on a cliff** (`shushtar/rim.mjs`): houses on high leaning footings with piers, set along the edge of a gorge, after the photograph of 1885; sheds with barrel vaults, broken yard walls, storks' nests.
+- **Turban and great cloth** (`shushtar/mill_people.py`, the company `crew-mills`): a turban wound from seven turns, a long coat with sash and cloak, and a cloth over head and body that is laid over the outline
+  of the figure in a second instead of being draped for minutes. The dress follows Jane Dieulafoy's notes of January 1882. Look at one with `look.py shushtar out/ merchant --crew=mill`.
+- An arch or vault needs a wall under each foot: give the wall's inner face the arch's own half width, and look from inside as well as from the front.
+
+## New in the shared tools with Hwaseong
+
+- **Earth that nobody walks under.** A field of `nav.fields` with `s: 1` is solid: a visitor who stands lower than its surface is stopped (`mound` and `blocked` in `walk.mjs`). Use it for every bank and heap that is drawn over the land. Without it the guide walks in under the grass, as it did here before the sixth stop. To check a place, walk each guided way and compare the feet with the drawn ground above them.
+- **`slim.mjs`** takes triangles out of a packed crowd (`people.glb`) and keeps pictures, normals and outline. Twelve people lost 30% of their triangles and 0.45 MB, and moved by less than 3 mm.
+- **`phone` in `site.json`** (`{ "slope-x": 58 … }`): how hard `phones.py` packs the surfaces of a place that is heavy.
+- **Stand inside every arch.** `backs.py` looks from open ground near the stops, so it does not enter a passage. All arch passages here were drawn from the wrong side and it said nothing. Photograph each vault from inside, and each wall that has a plain block behind its stones: the block hides stones that face the wrong way.
+- **`view.gaits` in `site.json`** says how a shape of this place walks when another place uses the same name for a different animal or dress (`"ox": "ox"`).
+- **`above` on a stop**: the way there is flown. The words wait until the visitor has landed, and "Skip the walk" ends the flight.
+- No stone may lie across a sharp corner of a wall: `corners()` in `hwaseong/wall.mjs` ends the courses there.
+- Worth copying into another place: single bricks, arch rings, vaults and doors with plates of iron (`hwaseong/brickwork.mjs`); houses put together bay by bay, so that no two are alike (`homes.mjs`); flooded rice fields, kitchen gardens, lotus, reeds and wild flowers (`meadow.mjs`). A patch of rice is stored once and set thousands of times, so all of `meadow.mjs` costs about 0.3 MB.
+- Models travel compressed, so count them as `tests/test_places.py` does. A list that looks long may cost nothing.
+
+## Hwaseong: sources and what still needs checking
+
+The north-east corner of Hwaseong Fortress in Suwon, Korea, and its north gate: the building site on an October morning of 1794 (7 stops),
+the finished wall on a June evening of 1797 (11 stops), and today (3 stops). The rest of the wall, 5.7 km, is there to be seen from the air and from the wall.
+The first stops say where this is, who built it and why.
+
+- Main source: the building record of 1801 (*Hwaseong seongyeok uigwe*), volume of drawings, 43 scans on Wikimedia Commons (KOGL Type 1, free with credit). We read the measures and the machines on the scans ourselves; the translations are ours, and no specialist in classical Chinese has checked them. The pages of the gates were not among the scans: those measures come from the Gyeonggi cultural foundation's pages on the same record.
+- Line of the wall, gates, pond and streets: Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Heights: Copernicus DEM GLO-30, smoothed; single heights are ours.
+- Everything is modelled by us (`hanok.mjs` timber halls and roofs, `wall.mjs` the wall, `gates.mjs` and `north.mjs` the gates, `work.mjs` the machines and carts, `town.mjs` and `city.mjs` the houses, `brickwork.mjs` bricks and doors, `homes.mjs` single houses and shops, `meadow.mjs` rice fields, gardens and flowers, `trees.mjs` the pines and willows, `people.py` twelve people in Joseon dress, `life.mjs` who stands where, `paint.py` the painted beams and name boards). No photograph or scan is in the model.
+- Law: an older English text of Korea's Cultural Heritage Protection Act (WIPO Lex 497851, art. 34) asks permission for rubbings, photo prints and photography that may harm state heritage. We found no rule on a model of one's own. We could not reach the newer text. This is a reading, not legal advice, and it holds for a free site.
+- Guesses: how full the town was, the gap that lets the palace show from the pavilion, farmland inside the east wall, mist in the opening flight, all houses, shops and goods of the town, the fields' exact place, trees, where the building yard lay and what stood where in it, the measures of the hoist, the stair up to the north gate, the line of the steps from the secret gate to the pavilion (that there were stone stairs is recorded), the dragons painted in the arch of the north gate and the plates on the doors (after other Korean gates), colours of clothes, where people and animals stand, the carving and place of the dragon-head spout, the hand of the name boards (set in a free font, `signs.ttf`).
+- Simplified: in October 1794 the north gate is shown complete and its neighbours are not; the wall is shown in stages that we chose. The pond has today's outline with the small island of the record. The stones that were renewed after 1975 are not told apart.
+- Debated, and said so in the guide: whether Crown Prince Sado was ill or the victim of a plot.
+- King Jeongjo is not shown.
+- The murmur (`voices.py`): everyday Korean words in an order without sense, spoken by Supertonic 2, a Korean voice (model under OpenRAIL-M). No speaker of Korean has heard it, nor the Korean names in the guide. The music is ours.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
+
+## Animals and people that stand a close look
+`tools/places/amarna/stallions.py` and `royal.py` hold the horses, the king and the skin of the chariot. What they taught:
+- Loose hair, threads and feathers need a smooth shape for the light figure (`under`, made by `wrap()`), or the picture breaks up into thousands of scraps.
+- Points that lie on each other must be made one (`whole()`) before a shape is made lighter.
+- A thin collar or cloth on skin needs its light shape a centimetre out, or the lighter body hides it.
 
 ## Angkor Wat: sources and what still needs checking
 

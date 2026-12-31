@@ -1,0 +1,14 @@
+{
+ "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
+ "light": {
+  "why": "Our choice: about four on an afternoon in early September. The sun stands over the bay in the west-south-west and shines on the seaward walls. The dated trees were cut in more than one season, so no source gives a month.",
+  "box": [-90, 26, -71, 77], "step": 1.0, "slim": 0.03, "low": -4, "high": 8, "lamp": [1.5, 1.9, 2.5],
+  "sun": [-0.859, -0.33, 0.391], "sun_colour": [3.7, 2.95, 2.1], "zenith": [0.2, 0.36, 0.68], "horizon": [0.82, 0.84, 0.82], "ground": [0.16, 0.16, 0.08], "fine": 320,
+  "spots": {"rays": 384, "quality": [97, 95]}
+ },
+ "view": {
+  "aloft": {"clouds": 0.85, "life": 0, "horizon": [1.2, 1.65, 2.25], "zenith": [0.18, 0.5, 1.45], "air": 0.9, "mood": [0.4, 1.36, 1.42, 1]},
+  "surfaces": true, "nature": {"sea": -4.2, "calm": 0.6, "smooth": 1}, "shadow": {"at": [-20, 4], "r": 110, "follow": true}, "air": 1, "flame": 0.8, "exposure": 0.7, "adapt": 1.65, "sight": true, "steady": true, "far": 90000,
+  "ground": {"worn": [0, 0, 100000, -0.9, 0.9], "fields": [90000, 99000], "wooded": true, "bare": []}
+ }
+}

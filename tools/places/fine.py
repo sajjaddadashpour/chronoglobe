@@ -122,7 +122,7 @@ def look(job):
     n, D = len(at), W['ways'][which]
     side = np.where(np.abs(nn[:, 2:3]) > .9, np.array([[1, 0, 0]], np.float32), np.array([[0, 0, 1]], np.float32))
     u = np.cross(side, nn)
-    u /= np.linalg.norm(u, axis=1, keepdims=True)
+    u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-9)
     v = np.cross(nn, u)
     d = (D[..., :1] * u[:, None] + D[..., 1:2] * v[:, None] + D[..., 2:] * nn[:, None]).reshape(-1, 3).astype(np.float32)
     o = np.repeat(at + nn * .012, RAYS, 0).astype(np.float32)
@@ -150,17 +150,17 @@ def look(job):
     hidden, light = hidden.reshape(n, RAYS).mean(1) > .3, out.reshape(n, RAYS, 3).mean(1)
     # a fire has a width, so its shadows have soft edges: neighbouring spots look at different places in it
     turn = which[:, None] * 2.4 + np.arange(4) * np.pi / 2 if RAYS > 64 else np.zeros((n, 1))
-    for p, k0 in ((p, k0) for p in W['lamps'] for k0 in range(turn.shape[1])):
+    for p, power, reached, k0 in ((q[:3], q[3], q[4], k0) for q in W['lamps'] for k0 in range(turn.shape[1])):
         share, size = 1 / turn.shape[1], 0 if turn.shape[1] == 1 else .22 if p[2] < 1.2 else .04
         reach = size * np.sqrt((which + .5) / 16)
         w = p + np.stack([np.cos(turn[:, k0]) * reach, np.sin(turn[:, k0]) * reach, np.zeros(n)], 1) - at
         far = np.linalg.norm(w, axis=1)
-        k = np.flatnonzero((far < bake.REACH) & ((w * nn).sum(1) > 0))
+        k = np.flatnonzero((far < reached) & ((w * nn).sum(1) > 0))
         if len(k):
             way = (w[k] / far[k, None]).astype(np.float32)
             g = S.run(at[k] + nn[k] * .012, way, query='INTERSECT', output=1)
             free = (g['primID'].reshape(-1) < 0) | (g['tfar'].reshape(-1) > far[k] - .5)
-            light[k] += (share * free * 4 * np.clip((way * nn[k]).sum(1), 0, 1) / (far[k] ** 2 + 1) * np.clip(1 - (far[k] / bake.REACH) ** 4, 0, 1) ** 2)[:, None] * bake.LAMP
+            light[k] += (share * free * 4 * np.clip((way * nn[k]).sum(1), 0, 1) / (far[k] ** 2 + 1) * np.clip(1 - (far[k] / reached) ** 4, 0, 1) ** 2 * power)[:, None] * bake.LAMP
     return light, hidden
 
 
@@ -226,7 +226,7 @@ def main(slug, phase, part=''):
     global RAYS, QUALITY
     t0 = time.time()
     folder = f'{bake.ROOT}/public/places/{slug}'
-    bake.settings(slug)
+    bake.settings(slug, phase)
     s = bake.SITE['light'].get('spots', {})
     RAYS, QUALITY = s.get('rays', RAYS), s.get('quality', QUALITY)
     pages, x, y, at, nn = spots(folder, phase)

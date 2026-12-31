@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Great cities: who does each map to 1500 say held them?
+"""Great cities: who does each map say held them, from 500 BC to 1960?
 
 Anyone who opens the map looks for a place they know, so a mistake at Baghdad or Xi'an is seen by more people than one in
-a desert. A reader (an AI) first wrote down who held 26 cities on 24 maps, from 500 BC to 1500, without seeing the maps,
-and only then compared. This keeps each of those 624 readings where it was judged: a map that changes at one of the
-cities has to be judged there again.
+a desert. Readers (AIs) first wrote down who held 96 cities, without seeing the maps, and only then compared: 52 of them on
+the 24 maps to 1500, and 57 on 21 maps from 1530 to 1960. This keeps each of those 2,445 readings where it was judged: a
+map that changes at one of the cities has to be judged there again.
 
     python3 tools/check/great_cities.py             # counts; exit 1 when a reading changed
     python3 tools/check/great_cities.py Palermo     # one city: held by, map, verdict

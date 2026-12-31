@@ -1,0 +1,4037 @@
+{
+ "_doc": "Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "teotihuacan",
+ "name": "Teotihuacan: the painted house of Tepantitla",
+ "site": "Teotihuacan",
+ "summary": "A painted residential compound about 600 m east of the top of the Pyramid of the Sun, shown about 500 CE.",
+ "reviewed": "2026-12-27",
+ "frame": {
+  "_doc": "Plan axes in metres: x to the building's east, y to its north, z up from the floor of the main court. Measured data with y to the south: plan/plan.json.",
+  "origin": {
+   "lat": 19.693655,
+   "lng": -98.838015
+  },
+  "plan_north_west_of_true_north_deg": -16,
+  "placement": {
+   "label": "debated",
+   "why": "The rooms stand where the published plan puts them, read to about 0.1 m. The plan's 10 m scale bar agrees with the outline on OpenStreetMap to about 5%. The plan turns the house 16 degrees east of true north, the map outline about 18.",
+   "sources": [
+    "evans2016",
+    "osm"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "before",
+   "invite": "the first farming families",
+   "name": "The first families",
+   "from": null,
+   "to": 149,
+   "year": -50,
+   "date": "about 50 BCE",
+   "text": "Before the pyramids. Farming families live here in huts of poles, mud and straw. In a hundred years a scatter of homes grows into a town of 20,000 people. No source tells what stood on this very spot, so this farm is our guess, after huts dug up in the same valley.",
+   "start": {
+    "at": [
+     11.6,
+     4.9
+    ],
+    "look": [
+     -3,
+     -1.2,
+     1.0
+    ],
+    "above": {
+     "from": [
+      150,
+      112,
+      58
+     ],
+     "look": [
+      -190,
+      -105,
+      8
+     ],
+     "secs": 12
+    }
+   },
+   "sources": [
+    "cowgill2015",
+    "manzanilla2022"
+   ]
+  },
+  {
+   "id": "complete",
+   "invite": "the painted house",
+   "name": "Lived in",
+   "from": 150,
+   "to": 550,
+   "year": 500,
+   "date": "about 500 CE",
+   "text": "The house with its murals complete. Walled houses of this kind first appear between about 150 and 350. We found no scholarly date for the start of this one, and its paintings are later. Specialists date them differently, so 500 CE is our choice.",
+   "start": {
+    "at": [
+     -3,
+     -4
+    ],
+    "look": [
+     7,
+     0,
+     1.6
+    ],
+    "above": {
+     "from": [
+      -1000,
+      -780,
+      190
+     ],
+     "look": [
+      -200,
+      60,
+      0
+     ],
+     "over": [
+      -600,
+      -200,
+      0
+     ],
+     "r": 600,
+     "secs": 17,
+     "by": [
+      [
+       -740,
+       -610,
+       130
+      ],
+      [
+       -330,
+       -420,
+       85
+      ],
+      [
+       -90,
+       -110,
+       38
+      ]
+     ]
+    }
+   },
+   "sources": [
+    "evans2016",
+    "smith2019",
+    "sload2020",
+    "buckley2023"
+   ]
+  },
+  {
+   "id": "after",
+   "invite": "how the paintings were found",
+   "name": "Dug up again",
+   "from": 551,
+   "to": null,
+   "year": 1942,
+   "date": "as it may have looked in 1942",
+   "text": "Around 550 the centre of the city burned, and many houses were left. We have not found when people left this one. Farmers planting agave found a painted wall, and in 1942 the digging began. Wall heights are our guess.",
+   "start": {
+    "at": [
+     -3,
+     -4
+    ],
+    "look": [
+     12,
+     9,
+     1.2
+    ],
+    "above": {
+     "from": [
+      -1000,
+      -780,
+      190
+     ],
+     "look": [
+      -200,
+      60,
+      0
+     ],
+     "over": [
+      -600,
+      -200,
+      0
+     ],
+     "r": 600,
+     "secs": 17,
+     "by": [
+      [
+       -740,
+       -610,
+       130
+      ],
+      [
+       -330,
+       -420,
+       85
+      ],
+      [
+       -90,
+       -110,
+       38
+      ]
+     ]
+    }
+   },
+   "sources": [
+    "buckley2023",
+    "ibanez2022",
+    "photos-pm",
+    "villagra1951"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "site": "The site",
+  "house": "The house",
+  "north-east": "The painted portico and room",
+  "south-east": "The court with corner piers",
+  "city": "The city around it",
+  "first-families": "The first families",
+  "far-land": "The land around"
+ },
+ "elements": [
+  {
+   "id": "house-walls",
+   "building": "house",
+   "name": "Walls and rooms",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "The rooms, porticoes and corridors round the main court, from the published plan.",
+   "assumed": [
+    "Wall heights. The plan gives none, so 3.35 m from the court floor to the beams is a guess.",
+    "The plain red band at the foot of the walls.",
+    "Where the plan breaks off, the walls end or are closed as a guess.",
+    "The small stepped court in the east is not measured yet.",
+    "Door height (2.05 m) and timber lintels.",
+    "The low stone edge of the small painted patio, and its depth, read by eye from photographs.",
+    "For the view of 1942: how high each wall still stood. We found no measurement.",
+    "How uneven the walls, floors and edges are, and the exact shade of the plaster and the red. We found no measurement, so they are ours. The surfaces come from scans of modern plaster, stone and wood.",
+    "That this house was built like the others: we found nothing on the materials of Tepantitla itself."
+   ],
+   "sources": [
+    {
+     "id": "ford2019",
+     "says": "For the city in general: walls of volcanic stone under a clay mix and lime plaster; floors of crushed tepetate, clay mix and lime plaster; roofs, posts and lintels of wood, usually pine."
+    },
+    {
+     "id": "evans2016",
+     "says": "Plan with a 10 m scale bar (p. 151), adapted from Fuente 1995."
+    },
+    {
+     "id": "manzanilla2009",
+     "says": "Proposes that Tepantitla was more than a home: the centre of a neighbourhood (pp. 24, 29)."
+    },
+    {
+     "id": "ibanez2022",
+     "says": "In 1942 Pedro Armillas and José R. Pérez uncovered patios and rooms here, and the mural."
+    },
+    {
+     "id": "villagra1951",
+     "says": "The owners of the field found a painted wall while planting agave, and a worker told Pedro Armillas (p. 67). The height of the painted wall was set only roughly, from its decoration (p. 68). The roof put over it is for protection, not a copy of the old one (p. 69)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "main-court",
+   "building": "house",
+   "name": "Main court",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "An open court of about 12.4 by 13.7 m by the plan's scale bar. About 100,000 people may have lived in the city around it.",
+   "assumed": [
+    "How far its floor lies below the rooms: 0.45 m is a guess."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Drawn on the plan (p. 151)."
+    },
+    {
+     "id": "smith2019",
+     "says": "Most compounds of this kind have a central courtyard, probably shared by their households (p. 9)."
+    },
+    {
+     "id": "manzanilla2009",
+     "says": "Table 2.1 (p. 36) gives about 182 square metres. Ours measures about 169, some 7% less, so the two do not agree exactly."
+    },
+    {
+     "id": "smith2019",
+     "says": "The estimate for the number of people in the city."
+    },
+    {
+     "id": "roman2025",
+     "says": "The painted altar at Tikal. An inscription there is read as a probable conquest linked to Teotihuacan in 378. Whether the painters came from this city cannot be settled."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "platform",
+   "building": "house",
+   "name": "Platform 1",
+   "evidence": "excavated",
+   "label": "confirmed",
+   "what": "A platform on the east side of the main court, with steps up from the court.",
+   "assumed": [
+    "Its height (1.2 m) and its five steps.",
+    "Its sloping and framed faces, taken from the city's usual style.",
+    "For the view of 1942: that the platform kept its shape."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Named and drawn on the plan (p. 151)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "temple",
+   "building": "house",
+   "name": "The temple on the platform",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A temple with an open porch facing the court. A published table gives this house a main temple room of about 153 square metres.",
+   "assumed": [
+    "That this room stood on Platform 1. The article does not say so. The platform measures about 157 square metres on the plan, which fits.",
+    "Its walls, porch, posts, doorway, heights, roof and ornaments."
+   ],
+   "sources": [
+    {
+     "id": "manzanilla2009",
+     "says": "Table 2.1 (p. 36): main temple room about 153 square metres. At Teopancazco, a similar centre, the temple stood east of the court and faced west (p. 25)."
+    },
+    {
+     "id": "evans2016",
+     "says": "The platform, drawn on the plan (p. 151)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "roofs",
+   "building": "house",
+   "name": "Flat roofs and roof ornaments",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Flat roofs on wooden beams over the rooms and porticoes, open above the courts, with carved ornaments along the edge.",
+   "assumed": [
+    "All sizes, and how many beams and poles there are.",
+    "The bends of the logs and the uneven edge of the roof.",
+    "The roof is modelled on the rebuilt Quetzalpapalotl palace, a grander building. Nothing we read describes the roof of Tepantitla.",
+    "The stepped shape of the ornaments, their number and their red colour. None is known to us from this house."
+   ],
+   "sources": [
+    {
+     "id": "medina2020",
+     "says": "The rebuilt palace has beams and poles carrying an earthen roof, and stone ornaments above the patio (pp. 197-198)."
+    },
+    {
+     "id": "smith2019",
+     "says": "Roof ornaments (almenas) were found more often at high-status houses (p. 4)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "mural-portico2-3",
+   "building": "north-east",
+   "name": "The water mountain, often called Tlalocan",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A great frontal deity with attendants above. Below, a mountain with water and many small people at play. Curls at their mouths stand for speech, and some curls carry a sign that may name the game. The deity has been called the rain god, a flower goddess, Spider Woman, a hill god, the Great Goddess of the city, and a goddess of water.",
+   "assumed": [
+    "The size of the painting: from the plan and the photographs together, to a few centimetres.",
+    "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs.",
+    "For the view of 1942: the upper picture is left out, because we do not know how much of it was still on the wall."
+   ],
+   "readings": [
+    {
+     "id": "paradise",
+     "name": "Paradise of the rain god",
+     "sources": [
+      "inah2026"
+     ],
+     "says": "Alfonso Caso saw the paradise of the rain god, Tlalocan."
+    },
+    {
+     "id": "feast",
+     "name": "A feast on earth",
+     "sources": [
+      "inah2026"
+     ],
+     "says": "Jaime Delgado Rubio proposes a real festival, close to the later Etzalcualiztli. The institute calls the question open."
+    },
+    {
+     "id": "games",
+     "name": "A great gathering for ball games",
+     "says": "María Teresa Uriarte sees games with hip, foot and stick, played by guests from many lands.",
+     "sources": [
+      "uriarte2005"
+     ]
+    },
+    {
+     "id": "sacrifice",
+     "name": "Not only a happy scene",
+     "says": "Nadia Giral Sancho sees a sacrifice in the four people who hold a man by his arms and legs, and doubts that this is paradise.",
+     "sources": [
+      "giral"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Portico 2, mural 3 (pp. 151-153)."
+    },
+    {
+     "id": "inah2026",
+     "says": "About 30% of the original paint is left. Two readings of the scene."
+    },
+    {
+     "id": "photos-pm",
+     "says": "Photographs of the wall as it is today."
+    },
+    {
+     "id": "photo-dge",
+     "says": "A nearly straight view of the middle of the wall."
+    },
+    {
+     "id": "taube2000",
+     "says": "The signs in the speech curls: a centipede for four linked players, a knot and a bird for the one with a bound leg, a leg and a sounding bone for the kick. The author calls this probable (pp. 30-32)."
+    },
+    {
+     "id": "paulinyi2007",
+     "says": "The names given to the deity over the years. The author argues that she is a goddess of water, and that one Great Goddess of the whole city never existed."
+    },
+    {
+     "id": "villagra1951",
+     "says": "The lower painting had been covered on purpose with lime. The fallen pieces were joined on tables and set back in a rebuilt wall (p. 68)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "mural-portico2-2",
+   "building": "north-east",
+   "name": "The partner of the water mountain",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The painting on the other side of the doorway: small people below, a framed band with a masked face, and a painted border round the door. More ball games are known from this wall, one of them with sticks. No ball court in the city is certain.",
+   "assumed": [
+    "The size of the painting: from the plan and the photographs together, to a few centimetres.",
+    "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs.",
+    "Only its southern part is shown. The rest survives in small pieces that we could not place exactly."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Portico 2, mural 2, the pendant of mural 3 (pp. 151-153)."
+    },
+    {
+     "id": "photos-pm",
+     "says": "Photographs of the wall as it is today."
+    },
+    {
+     "id": "uriarte2005",
+     "says": "Compares the ways of playing: with the hip, the foot and two kinds of stick."
+    },
+    {
+     "id": "gomez2015",
+     "says": "Proposes that a building at the Ciudadela was an early ball court. A stick game with a burning ball was still played in Michoacán in recent times."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "mural-portico2-6",
+   "building": "north-east",
+   "name": "The fields",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "Flowering trees and small figures above a woven pattern.",
+   "assumed": [
+    "That these photographs show this wall. We matched them by their subject and by the doorway beside them.",
+    "Its size and its place along the wall: by the camera alone, the least sure of our walls.",
+    "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Portico 2, mural 6, fields with figures (pp. 151-153)."
+    },
+    {
+     "id": "photos-pm",
+     "says": "Photographs of the wall as it is today."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "mural-room2",
+   "building": "north-east",
+   "name": "The sowing priests",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Richly dressed figures in procession scatter seeds, framed by a border of feathered serpents.",
+   "assumed": [
+    "The size of the painting: from the plan and the photographs together, to a few centimetres.",
+    "Lost areas are left plain red, not invented. Light and colour casts of the photographs are evened out, and the paint is shown lighter than in the dim photographs."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Room 2, murals 2 and 3 (pp. 151-153)."
+    },
+    {
+     "id": "photos-pm",
+     "says": "Photographs of the wall as it is today."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "mural-patio9",
+   "building": "south-east",
+   "name": "Figures with darts",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Frontal figures with darts under a net of diamonds.",
+   "assumed": [
+    "Only its red ground is drawn. None of our photographs shows this painting clearly.",
+    "Its height on the wall."
+   ],
+   "sources": [
+    {
+     "id": "evans2016",
+     "says": "Patio 9, mural 3 (pp. 151-153)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "sun-pyramid",
+   "building": "city",
+   "name": "Pyramid of the Sun",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "One of the largest pyramids of the ancient Americas. Today it is 66 m high on a base of 224 m, built in four great stages, with a broad stair on its west side. Three platforms were built on to its front, and a great platform 6 m high runs round it. About 900 years after the great fire the Aztecs visited these ruins to worship. They gave the city the name we use, and told that the sun was born here.",
+   "assumed": [
+    "The red colour of its plaster. We follow the painted walls of the city; no source we opened gives the colour of the pyramid.",
+    "How the 66 m are shared between the four stages, and the width and slope of the stairs.",
+    "The pattern of the platforms at its front: a sloping foot with a framed panel over it, as elsewhere in the city. The green discs are ours.",
+    "The shapes, the number and the places of the stone heads. Cats and feathered serpents of stone were found; these copy no single piece.",
+    "The square before it, its two altars and the stair over the great platform's west side in their details.",
+    "The great platform is drawn 375 m a side, between the published 350 and 400 m.",
+    "For the view of 1942: the same shape without its plaster. The real mound was worn, and partly rebuilt in modern times."
+   ],
+   "sources": [
+    {
+     "id": "sarabia2020",
+     "says": "Size, four stages, a facing of volcanic stone under thick plaster, the west stair from the second to the fourth stage, three platforms built on to the first stage with stone cats, feathered serpents and wall paintings, and the great platform with its main stair on the west (pp. 47, 55)."
+    },
+    {
+     "id": "osm",
+     "says": "Its position, and the outline of each stage. The mapped base is about 226 by 223 m."
+    },
+    {
+     "id": "sload2020",
+     "says": "Most specialists date the building to the Tzacualli phase, in the first century CE. The study also reports a rival date of 170 to 310."
+    },
+    {
+     "id": "matos1993",
+     "says": "Aztec rulers and priests came to make offerings, and old objects from this city were buried again at their own great temple (pp. 157-159). They also told that giants or gods had built the pyramids."
+    },
+    {
+     "id": "sahagun",
+     "says": "The story of Nanahuatzin, who jumped into the fire and became the sun. Written down in the 1500s. It is an Aztec belief, not a record of the builders."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "sun-top",
+   "building": "city",
+   "name": "The top of the Pyramid of the Sun",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "In 2012 archaeologists found a pit on the top, under a base that probably carried a temple. In it lay the old god of fire, a stone figure 58 cm high of about 190 kg, and two slabs of green stone. They probably stood on the top about 1,500 years ago.",
+   "assumed": [
+    "The temple: its size, walls, porch, roof and ornaments. Only its base is suggested by the find.",
+    "Where the figure and the slabs stood. We set them in front of the temple.",
+    "The figure's shape. It follows the usual form of the old fire god in this city, and copies no single piece."
+   ],
+   "sources": [
+    {
+     "id": "firegod2013",
+     "says": "The figure, its size and weight, the pit, the platform over it that was probably the base of a temple, and the two slabs of green stone."
+    },
+    {
+     "id": "opinion2013",
+     "says": "Sizes of the slabs: 2.56 m and 1.40 m."
+    },
+    {
+     "id": "sarabia2020",
+     "says": "Offerings lay on the top, at the corners and along the middle lines."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "square-people",
+   "building": "city",
+   "name": "People at the Pyramid of the Sun",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Men and women meet in the square, pass by, and burn incense on low altars. Two people stand near the temple on the top.",
+   "assumed": [
+    "Who came here, how many, where they stood and what they did.",
+    "The altars, the fires and the smoke.",
+    "Body heights, faces, hair and every colour of the cloth."
+   ],
+   "sources": [
+    {
+     "id": "photos-pm",
+     "says": "The small painted men on this house's own wall wear hip cloths with hanging ends or short belted kilts, and headbands. Their feet are bare."
+    },
+    {
+     "id": "hagerman2018",
+     "says": "Clay figurines of women wear a long tunic, or a skirt with a shoulder cloth. Some men wear a long tunic. Ear ornaments are common. The author warns that figurines are not an accurate record of real dress."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "sun-priests",
+   "building": "city",
+   "name": "The priest and the keeper of the fire",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "On the top a priest in a crown of green feathers scatters an offering, and a keeper of the fire holds a bowl. They serve the old god of fire.",
+   "assumed": [
+    "That anyone served the god in this way, who they were and what they did.",
+    "Faces, body heights, every colour of the cloth, and the cut of the great feather crowns."
+   ],
+   "sources": [
+    {
+     "id": "photos-pm",
+     "says": "The priests on the wall of Room 2 wear feather headdresses and jewels, carry a bag and scatter with one hand."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "ground",
+   "building": "city",
+   "name": "The ground and the hills",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "The shape of the land out to 15 km, from satellite measurements of today's ground. The large hill to the north is Cerro Gordo.",
+   "assumed": [
+    "The mist and the shadows of clouds seen from the air.",
+    "Seen from the air: every field and tree round the city.",
+    "That the hills had the same shape in 500 CE.",
+    "The ground close to the house, which we made level.",
+    "The ground within 1.5 km: we smoothed away today's buildings and the ruins.",
+    "All colours, and the green on the hills."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Heights of the land every 30 m, measured between 2011 and 2015."
+    },
+    {
+     "id": "osm",
+     "says": "The distance from the house to the pyramid."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "neighbours",
+   "building": "city",
+   "name": "Neighbouring compounds",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Walled compounds along straight streets, in three simple shapes repeated.",
+   "assumed": [
+    "All of their plans, heights and courts. We have not read the map that shows the real ones.",
+    "The regular grid of streets.",
+    "The open plot east of the house.",
+    "From the air: the compounds farther off, everything that lies on the roofs, and where smoke rises."
+   ],
+   "sources": [
+    {
+     "id": "smith2019",
+     "says": "Most of about 100,000 people lived in walled compounds of several households."
+    },
+    {
+     "id": "met-teo",
+     "says": "The city had 2,000 to 2,300 compounds, most of them about 60 m along each side."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "people",
+   "building": "house",
+   "name": "People of the house",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Six people: a farmer with a jar, two men talking, a woman with a bowl, a woman at the steps of the portico and a woman grinding.",
+   "assumed": [
+    "Who stood where, and what each person is doing.",
+    "Body heights and builds, ages, faces, hair, every colour and stripe of the cloth, and the ear ornaments' colour.",
+    "That the grinding woman wears a short tunic over her skirt."
+   ],
+   "sources": [
+    {
+     "id": "photos-pm",
+     "says": "The small painted men on this house's own wall wear hip cloths with hanging ends or short belted kilts, and headbands. Their feet are bare."
+    },
+    {
+     "id": "hagerman2018",
+     "says": "Clay figurines of women wear a long tunic, or a skirt with a shoulder cloth. Some men wear a long tunic. Ear ornaments are common. The author warns that figurines are not an accurate record of real dress."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "daily-life",
+   "building": "house",
+   "name": "Plants and household things",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Jars, bowls, grinding stones and reed mats stand about the house, with a plot of maize, agave and prickly pear outside.",
+   "assumed": [
+    "Where every one of these stood.",
+    "That there was a planted plot beside this house.",
+    "The two clay fire bowls that light the painted room and the temple.",
+    "The shapes of the jars, bowls, grinding stones and mats.",
+    "The plant study is of tunnels used after 600 CE. Its authors find the plants broadly similar to those of the earlier city.",
+    "That these grinding stones were for maize. At Teopancazco most were used for plaster, pigment and fibres.",
+    "That maize was dried on a mat in this court."
+   ],
+   "sources": [
+    {
+     "id": "mcclung2026",
+     "says": "Maize, agave and prickly pear are among the plants found (pp. 163-171)."
+    },
+    {
+     "id": "evans2016",
+     "says": "The murals show people, flowering plants and fields."
+    },
+    {
+     "id": "manzanilla2009",
+     "says": "Households in such compounds had their own kitchen, storeroom and courtyards (p. 24). Nearly all had maize, beans, squash, dog and turkey (p. 36). Grinding stones and their uses (p. 27)."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "moon-pyramid",
+   "building": "city",
+   "afar": true,
+   "name": "Pyramid of the Moon, seen from above",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "dates": "reconstructed",
+   "what": "The second great pyramid, at the north end of the main street, in a plain shape for the view from the air.",
+   "assumed": [
+    "Four even steps. The real building is more complicated.",
+    "The red paint over the whole of it.",
+    "The platforms round its square: their number, place and size."
+   ],
+   "sources": [
+    {
+     "id": "wiki-moon",
+     "says": "43 m high on a base of about 147 by 130 m. Its last stage dates to about 400 CE. A square with platforms lies in front."
+    },
+    {
+     "id": "osm",
+     "says": "Where it stands."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "great-street",
+   "building": "city",
+   "afar": true,
+   "name": "The Street of the Dead, seen from above",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The main street, from the Pyramid of the Moon southward, lined with low platforms.",
+   "assumed": [
+    "The number, size and spacing of the platforms along it.",
+    "Its even, plastered surface."
+   ],
+   "sources": [
+    {
+     "id": "met-teo",
+     "says": "The street ran for about 2.4 km and was about 40 m wide on average."
+    },
+    {
+     "id": "osm",
+     "says": "Its line."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "ciudadela",
+   "building": "city",
+   "afar": true,
+   "name": "The Ciudadela, seen from above",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A great walled square in the south of the city, with small temple platforms on its walls and the Feathered Serpent Pyramid inside.",
+   "assumed": [
+    "Its heights, and the plain shape of the pyramid.",
+    "The place of each platform."
+   ],
+   "sources": [
+    {
+     "id": "met-teo",
+     "says": "Fifteen temple platforms stood round the square."
+    },
+    {
+     "id": "osm",
+     "says": "Where it stands."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "hut",
+   "building": "first-families",
+   "name": "A hut of poles, mud and straw",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A home for one family: posts in the ground, rods woven between them, mud pressed over the rods, and a thick roof of straw.",
+   "assumed": [
+    "That a farmstead stood on this very spot. No source tells.",
+    "The shape of the roof, the height and the round corners.",
+    "Only the size, the poles and the mud follow the finds at Cuanalan."
+   ],
+   "sources": [
+    {
+     "id": "manzanilla2022",
+     "says": "Huts of about 25 square metres, of poles and mud, round courts laid with pebbles, at Cuanalan in this valley (400 to 80 BCE)."
+    },
+    {
+     "id": "cowgill2015",
+     "says": "No houses of this time were found at Teotihuacan itself; they were probably built of materials that rot."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "newhut",
+   "building": "first-families",
+   "name": "A hut being built",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The same kind of hut, half done: you can see the posts, the woven rods and the wet mud.",
+   "assumed": [
+    "The whole scene, and the order of the work."
+   ],
+   "sources": [
+    {
+     "id": "manzanilla2022",
+     "says": "Huts of about 25 square metres, of poles and mud, round courts laid with pebbles, at Cuanalan in this valley (400 to 80 BCE)."
+    }
+   ],
+   "phases": {
+    "before": "started",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "court",
+   "building": "first-families",
+   "name": "The pebbled court",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The place between the huts, laid with small stones, where the family cooked and worked.",
+   "assumed": [
+    "Its size, its round shape and the pattern of the stones."
+   ],
+   "sources": [
+    {
+     "id": "manzanilla2022",
+     "says": "Huts of about 25 square metres, of poles and mud, round courts laid with pebbles, at Cuanalan in this valley (400 to 80 BCE)."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "home-things",
+   "building": "first-families",
+   "name": "Hearth, store and tools",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A fire between three stones, clay pots, a pit full of maize cobs with a stone lid, and what the builders need.",
+   "assumed": [
+    "Every object and its place.",
+    "The pit shows only its mouth. Below the ground it would widen like a bell."
+   ],
+   "sources": [
+    {
+     "id": "manzanilla2022",
+     "says": "Pits shaped like a bell beside the huts at Cuanalan."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "stone-shop",
+   "building": "first-families",
+   "name": "The place of the stone worker",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A roof of straw on four posts, a mat, and black volcanic glass: raw blocks, cores, long blades and sharp waste.",
+   "assumed": [
+    "That it stood here. The nine possible small workshops known lay at the western edge of the settlement.",
+    "Every piece on the mat."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "Nine possible small obsidian workshops of this time, on the western edge."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "field",
+   "building": "first-families",
+   "name": "The maize field",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Young maize in rows, beans between it, agave along the edge, and prickly pears.",
+   "assumed": [
+    "Its place, its size and the pattern of the furrows.",
+    "Beans between the maize are an old way of planting in Mexico; for this field it is our guess."
+   ],
+   "sources": [
+    {
+     "id": "evansnichols2016",
+     "says": "About 500 mm of rain a year, just enough for maize, the most important crop."
+    },
+    {
+     "id": "siebe1996",
+     "says": "Furrows of fields were found under the ash of the volcano."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "first-temple",
+   "building": "first-families",
+   "name": "A small temple, long before the pyramid",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A low building faced with round stones, and a wall more than 13.5 m long. Remains of both lie under the Pyramid of the Sun.",
+   "assumed": [
+    "The size, the steps and the two levels of the building.",
+    "The hut on top and the bowl of fire.",
+    "That it stood by 50 BCE: its date is not clear.",
+    "Where the wall ran."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "A small structure faced with cobbles and a wall over 13.5 m long lie under the pyramid. Their dates are unclear."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "readings": [
+    {
+     "id": "before",
+     "name": "Older than the pyramid by a century or more",
+     "says": "It could belong to the first town of about 100 to 1 BCE, as we show it.",
+     "sources": [
+      "cowgill2015"
+     ]
+    },
+    {
+     "id": "just-before",
+     "name": "Built shortly before the pyramid",
+     "says": "Its date is not clear. It may also be from the century after, when the great buildings began.",
+     "sources": [
+      "cowgill2015"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first-town",
+   "building": "first-families",
+   "name": "The first town",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Groups of huts, fields and trees across the plain to the west.",
+   "assumed": [
+    "Every hut, every field and every tree. Only the size of the settlement and the number of people are estimates of archaeologists."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "Six to eight square kilometres and at least 20,000 people by the end of the century."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "trees",
+   "building": "far-land",
+   "name": "Trees near the farm",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Round, low trees, as oaks and mesquites grow in the highlands.",
+   "assumed": [
+    "Every tree. Which kinds grew on this spot is not known."
+   ],
+   "sources": [
+    {
+     "id": "mcclung2026",
+     "says": "Plant remains found at Teotihuacan, though from later centuries."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "mountains",
+   "building": "far-land",
+   "name": "Popocatépetl and Iztaccíhuatl",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "Two volcanoes on the horizon, 78 and 61 km away.",
+   "assumed": [
+    "Their shapes, simplified. Direction and height above the horizon are worked out from maps.",
+    "The snow line, and the thin smoke of that day."
+   ],
+   "sources": [
+    {
+     "id": "siebe1996",
+     "says": "The volcano had great eruptions within the last thousands of years."
+    },
+    {
+     "id": "gvp",
+     "says": "Position and height of Iztaccíhuatl, 5,230 m."
+    },
+    {
+     "id": "popowiki",
+     "says": "Position and height of Popocatépetl, 5,393 m."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "settlers",
+   "building": "first-families",
+   "name": "The family, a neighbour and the animals",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People who build, sow, grind, carry water and work stone, with a dog and turkeys.",
+   "assumed": [
+    "Every face, their clothes and what each one does.",
+    "They are nobody’s portrait."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "Most people here probably came from the valley itself and a little beyond it."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "next-homes",
+   "building": "first-families",
+   "name": "The neighbours",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People of the next houses: they carry water, grind maize and mind the birds.",
+   "assumed": [
+    "All of them, and where they stand."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "Most people here probably came from the valley itself and a little beyond it."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "hill-people",
+   "building": "first-families",
+   "name": "People at the small temple",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "An old woman, a woman with a jar and a man who works on the wall.",
+   "assumed": [
+    "All of them. Who served at the temple is not known."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "A small structure faced with cobbles lies under the pyramid."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  }
+ ],
+ "guessed": [
+  "ground",
+  "neighbours",
+  "people",
+  "daily-life",
+  "great-street",
+  "ciudadela",
+  "hut",
+  "newhut",
+  "court",
+  "home-things",
+  "stone-shop",
+  "field",
+  "first-town",
+  "settlers",
+  "hill-people",
+  "trees"
+ ],
+ "not_shown": [
+  {
+   "name": "Spoken words of the time",
+   "why": "Which language the city spoke is debated. We play no invented speech. The background sound is wind, birds, fire and a grinding stone, all made by the page and none of it recorded there.",
+   "sources": [
+    "helmke2025"
+   ]
+  },
+  {
+   "name": "Other painted walls of the house",
+   "why": "Paintings in Corridor 2 and Rooms 3, 5, 7 and 8 are known, but we have no photograph we can place with certainty.",
+   "sources": [
+    "evans2016"
+   ]
+  },
+  {
+   "name": "The great street and the pyramids about 50 BCE",
+   "why": "They were built later. The first small Pyramid of the Moon, 23.5 m wide, came at the end of this time or just after it, so we leave it out.",
+   "sources": [
+    "cowgill2015"
+   ]
+  }
+ ],
+ "finds": [
+  {
+   "id": "cma-mural",
+   "name": "A painted lord from another house",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    17.2,
+    7.6,
+    1.5
+   ],
+   "face": [
+    0.7,
+    1
+   ],
+   "reach": 6,
+   "museum": {
+    "what": "Piece of a painted wall, 83 by 116 cm",
+    "date": "500 to 550 CE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1963.252",
+    "credit": "Purchase from the J. H. Wade Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1963.252",
+    "image": "https://openaccess-cdn.clevelandart.org/1963.252/1963.252_web.jpg",
+    "alt": "Red wall painting of a man in a feathered headdress, with a curling sign for speech before his mouth"
+   },
+   "text": [
+    "A richly dressed man walks in line, as the figures on this wall do. A curl at his mouth stands for a chant or prayer, and flowers fall from his hand.",
+    "It comes from a patio in another wealthy house of the city, perhaps the one called Tlacuilapaxco. The museum bought it from a gallery in 1963. Its record does not say how the piece left Mexico."
+   ],
+   "sources": [
+    {
+     "id": "cma-mural",
+     "says": "Description, probable house, date and the 1963 purchase."
+    }
+   ]
+  },
+  {
+   "id": "cma-basin",
+   "name": "A basin with a feathered serpent",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -12.6,
+    3.6,
+    0.95
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Painted clay basin, 34.5 cm across",
+    "date": "400 to 550 CE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1965.20",
+    "credit": "Purchase from the J. H. Wade Fund",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1965.20",
+    "image": "https://openaccess-cdn.clevelandart.org/1965.20/1965.20_web.jpg",
+    "alt": "Wide clay basin on slab feet, painted green and red with a feathered serpent"
+   },
+   "text": [
+    "A serpent with green feathers runs round this basin, above what the museum reads as four human hearts.",
+    "It is far finer than the plain bowls we show here. Its find place is not recorded beyond the Teotihuacan style."
+   ],
+   "sources": [
+    {
+     "id": "cma-basin",
+     "says": "Description, size, date and style."
+    }
+   ]
+  },
+  {
+   "id": "cma-head",
+   "name": "A small clay face",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    0.4,
+    8.5,
+    1.2
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Head of a clay figurine, 9 cm high",
+    "date": "150 to 350 CE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1921.1709",
+    "credit": "Gift of Edward B. Greene",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1921.1709",
+    "image": "https://openaccess-cdn.clevelandart.org/1921.1709/1921.1709_web.jpg",
+    "alt": "Clay head with round ear ornaments and a folded headdress"
+   },
+   "text": [
+    "Clay figurines like this were made in great numbers in the city. The museum thinks they may have been used in rituals at home.",
+    "Such figurines are our main source for how women dressed here. This one is at least a century older than the day we show."
+   ],
+   "sources": [
+    {
+     "id": "cma-head",
+     "says": "Description, date, and the possible use in household rituals."
+    }
+   ]
+  },
+  {
+   "id": "cma-ears",
+   "name": "Green stone ear ornaments",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    3.3,
+    -4.2,
+    1.8
+   ],
+   "face": [
+    -1,
+    1
+   ],
+   "reach": 6,
+   "museum": {
+    "what": "Pair of ear ornaments, 5.6 cm across",
+    "date": "150 to 200 CE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1990.264",
+    "credit": "Gift of Mr. and Mrs. James C. Gruener",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1990.264",
+    "image": "https://openaccess-cdn.clevelandart.org/1990.264/1990.264_web.jpg",
+    "alt": "Two polished green stone rings for the ears"
+   },
+   "text": [
+    "The people we show wear round ear ornaments. These real ones are of polished green stone, a costly material.",
+    "They are about three centuries older than the day we show. We do not know that anyone in this house owned such stone."
+   ],
+   "sources": [
+    {
+     "id": "cma-ears",
+     "says": "Material, size, date and style."
+    }
+   ]
+  },
+  {
+   "id": "cma-vessel",
+   "name": "A vessel with a butterfly headdress",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    19.4,
+    -1.2,
+    2.5
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 7,
+   "museum": {
+    "what": "Clay vessel with painted plaster, 15.5 cm high",
+    "date": "1 to 550 CE",
+    "holder": "The Cleveland Museum of Art",
+    "number": "1990.231",
+    "credit": "Gift of Mr. and Mrs. James C. Gruener",
+    "rights": "Photo: CC0, from the museum.",
+    "url": "https://clevelandart.org/art/1990.231",
+    "image": "https://openaccess-cdn.clevelandart.org/1990.231/1990.231_web.jpg",
+    "alt": "Three-legged clay vessel with a painted face and headdress in green, white and red"
+   },
+   "text": [
+    "Thin painted plaster covers this clay vessel. The museum sees a headdress that joins a serpent’s mouth with a butterfly.",
+    "The plaster has been repaired. Nobody knows which building it came from, so its place in this temple is only for looking."
+   ],
+   "sources": [
+    {
+     "id": "cma-vessel",
+     "says": "Description, repair, size and date."
+    }
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "The house of Tepantitla",
+   "elements": [
+    "house-walls",
+    "main-court",
+    "platform"
+   ],
+   "found": true,
+   "phases": [
+    "complete",
+    "after"
+   ],
+   "outline": [
+    [
+     -14,
+     -20.75
+    ],
+    [
+     24.3,
+     -20.75
+    ],
+    [
+     24.3,
+     7.5
+    ],
+    [
+     24.8,
+     7.5
+    ],
+    [
+     24.8,
+     18
+    ],
+    [
+     5.2,
+     18
+    ],
+    [
+     5.2,
+     20
+    ],
+    [
+     -14,
+     21.7
+    ]
+   ]
+  },
+  {
+   "name": "The Pyramid of the Sun to come",
+   "elements": [
+    "first-temple"
+   ],
+   "found": true,
+   "to_come": true,
+   "phases": [
+    "before"
+   ],
+   "outline": [
+    [
+     -631.8,
+     -403.8
+    ],
+    [
+     -405.5,
+     -403.8
+    ],
+    [
+     -405.5,
+     -180.9
+    ],
+    [
+     -631.8,
+     -180.9
+    ]
+   ],
+   "rise": {
+    "from": 0,
+    "to": 0,
+    "aloft": true,
+    "near": [
+     3,
+     9
+    ],
+    "far": [
+     1100,
+     1900
+    ],
+    "lines": [
+     [
+      [
+       -631.8,
+       -403.8,
+       -1.07
+      ],
+      [
+       -617.65,
+       -389.9,
+       7.18
+      ],
+      [
+       -603.5,
+       -376.0,
+       15.43
+      ],
+      [
+       -596.5,
+       -368.9,
+       15.43
+      ],
+      [
+       -585.9,
+       -358.5,
+       23.68
+      ],
+      [
+       -575.3,
+       -348.1,
+       31.93
+      ],
+      [
+       -568.2,
+       -341.1,
+       31.93
+      ],
+      [
+       -550.5,
+       -323.7,
+       48.43
+      ],
+      [
+       -547.0,
+       -320.2,
+       48.43
+      ],
+      [
+       -537.4,
+       -310.7,
+       64.93
+      ]
+     ],
+     [
+      [
+       -405.5,
+       -403.8,
+       -1.07
+      ],
+      [
+       -419.65,
+       -389.9,
+       7.18
+      ],
+      [
+       -433.8,
+       -376.0,
+       15.43
+      ],
+      [
+       -440.8,
+       -368.9,
+       15.43
+      ],
+      [
+       -451.45,
+       -358.5,
+       23.68
+      ],
+      [
+       -462.1,
+       -348.1,
+       31.93
+      ],
+      [
+       -469.1,
+       -341.1,
+       31.93
+      ],
+      [
+       -486.9,
+       -323.7,
+       48.43
+      ],
+      [
+       -490.4,
+       -320.2,
+       48.43
+      ],
+      [
+       -499.9,
+       -310.7,
+       64.93
+      ]
+     ],
+     [
+      [
+       -405.5,
+       -180.9,
+       -1.07
+      ],
+      [
+       -419.65,
+       -194.8,
+       7.18
+      ],
+      [
+       -433.8,
+       -208.7,
+       15.43
+      ],
+      [
+       -440.8,
+       -215.8,
+       15.43
+      ],
+      [
+       -451.45,
+       -226.2,
+       23.68
+      ],
+      [
+       -462.1,
+       -236.6,
+       31.93
+      ],
+      [
+       -469.1,
+       -243.6,
+       31.93
+      ],
+      [
+       -486.9,
+       -261.0,
+       48.43
+      ],
+      [
+       -490.4,
+       -264.5,
+       48.43
+      ],
+      [
+       -499.9,
+       -274.0,
+       64.93
+      ]
+     ],
+     [
+      [
+       -631.8,
+       -180.9,
+       -1.07
+      ],
+      [
+       -617.65,
+       -194.8,
+       7.18
+      ],
+      [
+       -603.5,
+       -208.7,
+       15.43
+      ],
+      [
+       -596.5,
+       -215.8,
+       15.43
+      ],
+      [
+       -585.9,
+       -226.2,
+       23.68
+      ],
+      [
+       -575.3,
+       -236.6,
+       31.93
+      ],
+      [
+       -568.2,
+       -243.6,
+       31.93
+      ],
+      [
+       -550.5,
+       -261.0,
+       48.43
+      ],
+      [
+       -547.0,
+       -264.5,
+       48.43
+      ],
+      [
+       -537.4,
+       -274.0,
+       64.93
+      ]
+     ],
+     [
+      [
+       -631.8,
+       -403.8,
+       -1.07
+      ],
+      [
+       -611.23,
+       -403.8,
+       -1.07
+      ],
+      [
+       -590.65,
+       -403.8,
+       -1.07
+      ],
+      [
+       -570.08,
+       -403.8,
+       -1.07
+      ],
+      [
+       -549.51,
+       -403.8,
+       -1.07
+      ],
+      [
+       -528.94,
+       -403.8,
+       -1.07
+      ],
+      [
+       -508.36,
+       -403.8,
+       -1.07
+      ],
+      [
+       -487.79,
+       -403.8,
+       -1.07
+      ],
+      [
+       -467.22,
+       -403.8,
+       -1.07
+      ],
+      [
+       -446.65,
+       -403.8,
+       -1.07
+      ],
+      [
+       -426.07,
+       -403.8,
+       -1.07
+      ],
+      [
+       -405.5,
+       -403.8,
+       -1.07
+      ],
+      [
+       -405.5,
+       -383.54,
+       -1.07
+      ],
+      [
+       -405.5,
+       -363.27,
+       -1.07
+      ],
+      [
+       -405.5,
+       -343.01,
+       -1.07
+      ],
+      [
+       -405.5,
+       -322.75,
+       -1.07
+      ],
+      [
+       -405.5,
+       -302.48,
+       -1.07
+      ],
+      [
+       -405.5,
+       -282.22,
+       -1.07
+      ],
+      [
+       -405.5,
+       -261.95,
+       -1.07
+      ],
+      [
+       -405.5,
+       -241.69,
+       -1.07
+      ],
+      [
+       -405.5,
+       -221.43,
+       -1.07
+      ],
+      [
+       -405.5,
+       -201.16,
+       -1.07
+      ],
+      [
+       -405.5,
+       -180.9,
+       -1.07
+      ],
+      [
+       -426.07,
+       -180.9,
+       -1.07
+      ],
+      [
+       -446.65,
+       -180.9,
+       -1.07
+      ],
+      [
+       -467.22,
+       -180.9,
+       -1.07
+      ],
+      [
+       -487.79,
+       -180.9,
+       -1.07
+      ],
+      [
+       -508.36,
+       -180.9,
+       -1.07
+      ],
+      [
+       -528.94,
+       -180.9,
+       -1.07
+      ],
+      [
+       -549.51,
+       -180.9,
+       -1.07
+      ],
+      [
+       -570.08,
+       -180.9,
+       -1.07
+      ],
+      [
+       -590.65,
+       -180.9,
+       -1.07
+      ],
+      [
+       -611.23,
+       -180.9,
+       -1.07
+      ],
+      [
+       -631.8,
+       -180.9,
+       -1.07
+      ],
+      [
+       -631.8,
+       -201.16,
+       -1.07
+      ],
+      [
+       -631.8,
+       -221.43,
+       -1.07
+      ],
+      [
+       -631.8,
+       -241.69,
+       -1.07
+      ],
+      [
+       -631.8,
+       -261.95,
+       -1.07
+      ],
+      [
+       -631.8,
+       -282.22,
+       -1.07
+      ],
+      [
+       -631.8,
+       -302.48,
+       -1.07
+      ],
+      [
+       -631.8,
+       -322.75,
+       -1.07
+      ],
+      [
+       -631.8,
+       -343.01,
+       -1.07
+      ],
+      [
+       -631.8,
+       -363.27,
+       -1.07
+      ],
+      [
+       -631.8,
+       -383.54,
+       -1.07
+      ],
+      [
+       -631.8,
+       -403.8,
+       -1.07
+      ]
+     ],
+     [
+      [
+       -603.5,
+       -376,
+       15.43
+      ],
+      [
+       -582.29,
+       -376.0,
+       15.43
+      ],
+      [
+       -561.08,
+       -376.0,
+       15.43
+      ],
+      [
+       -539.86,
+       -376.0,
+       15.43
+      ],
+      [
+       -518.65,
+       -376.0,
+       15.43
+      ],
+      [
+       -497.44,
+       -376.0,
+       15.43
+      ],
+      [
+       -476.23,
+       -376.0,
+       15.43
+      ],
+      [
+       -455.01,
+       -376.0,
+       15.43
+      ],
+      [
+       -433.8,
+       -376.0,
+       15.43
+      ],
+      [
+       -433.8,
+       -355.09,
+       15.43
+      ],
+      [
+       -433.8,
+       -334.18,
+       15.43
+      ],
+      [
+       -433.8,
+       -313.26,
+       15.43
+      ],
+      [
+       -433.8,
+       -292.35,
+       15.43
+      ],
+      [
+       -433.8,
+       -271.44,
+       15.43
+      ],
+      [
+       -433.8,
+       -250.52,
+       15.43
+      ],
+      [
+       -433.8,
+       -229.61,
+       15.43
+      ],
+      [
+       -433.8,
+       -208.7,
+       15.43
+      ],
+      [
+       -455.01,
+       -208.7,
+       15.43
+      ],
+      [
+       -476.23,
+       -208.7,
+       15.43
+      ],
+      [
+       -497.44,
+       -208.7,
+       15.43
+      ],
+      [
+       -518.65,
+       -208.7,
+       15.43
+      ],
+      [
+       -539.86,
+       -208.7,
+       15.43
+      ],
+      [
+       -561.08,
+       -208.7,
+       15.43
+      ],
+      [
+       -582.29,
+       -208.7,
+       15.43
+      ],
+      [
+       -603.5,
+       -208.7,
+       15.43
+      ],
+      [
+       -603.5,
+       -229.61,
+       15.43
+      ],
+      [
+       -603.5,
+       -250.52,
+       15.43
+      ],
+      [
+       -603.5,
+       -271.44,
+       15.43
+      ],
+      [
+       -603.5,
+       -292.35,
+       15.43
+      ],
+      [
+       -603.5,
+       -313.26,
+       15.43
+      ],
+      [
+       -603.5,
+       -334.18,
+       15.43
+      ],
+      [
+       -603.5,
+       -355.09,
+       15.43
+      ],
+      [
+       -603.5,
+       -376.0,
+       15.43
+      ]
+     ],
+     [
+      [
+       -596.5,
+       -368.9,
+       15.43
+      ],
+      [
+       -577.04,
+       -368.9,
+       15.43
+      ],
+      [
+       -557.58,
+       -368.9,
+       15.43
+      ],
+      [
+       -538.11,
+       -368.9,
+       15.43
+      ],
+      [
+       -518.65,
+       -368.9,
+       15.43
+      ],
+      [
+       -499.19,
+       -368.9,
+       15.43
+      ],
+      [
+       -479.73,
+       -368.9,
+       15.43
+      ],
+      [
+       -460.26,
+       -368.9,
+       15.43
+      ],
+      [
+       -440.8,
+       -368.9,
+       15.43
+      ],
+      [
+       -440.8,
+       -349.76,
+       15.43
+      ],
+      [
+       -440.8,
+       -330.62,
+       15.43
+      ],
+      [
+       -440.8,
+       -311.49,
+       15.43
+      ],
+      [
+       -440.8,
+       -292.35,
+       15.43
+      ],
+      [
+       -440.8,
+       -273.21,
+       15.43
+      ],
+      [
+       -440.8,
+       -254.07,
+       15.43
+      ],
+      [
+       -440.8,
+       -234.94,
+       15.43
+      ],
+      [
+       -440.8,
+       -215.8,
+       15.43
+      ],
+      [
+       -460.26,
+       -215.8,
+       15.43
+      ],
+      [
+       -479.73,
+       -215.8,
+       15.43
+      ],
+      [
+       -499.19,
+       -215.8,
+       15.43
+      ],
+      [
+       -518.65,
+       -215.8,
+       15.43
+      ],
+      [
+       -538.11,
+       -215.8,
+       15.43
+      ],
+      [
+       -557.58,
+       -215.8,
+       15.43
+      ],
+      [
+       -577.04,
+       -215.8,
+       15.43
+      ],
+      [
+       -596.5,
+       -215.8,
+       15.43
+      ],
+      [
+       -596.5,
+       -234.94,
+       15.43
+      ],
+      [
+       -596.5,
+       -254.07,
+       15.43
+      ],
+      [
+       -596.5,
+       -273.21,
+       15.43
+      ],
+      [
+       -596.5,
+       -292.35,
+       15.43
+      ],
+      [
+       -596.5,
+       -311.49,
+       15.43
+      ],
+      [
+       -596.5,
+       -330.62,
+       15.43
+      ],
+      [
+       -596.5,
+       -349.76,
+       15.43
+      ],
+      [
+       -596.5,
+       -368.9,
+       15.43
+      ]
+     ],
+     [
+      [
+       -575.3,
+       -348.1,
+       31.93
+      ],
+      [
+       -556.43,
+       -348.1,
+       31.93
+      ],
+      [
+       -537.57,
+       -348.1,
+       31.93
+      ],
+      [
+       -518.7,
+       -348.1,
+       31.93
+      ],
+      [
+       -499.83,
+       -348.1,
+       31.93
+      ],
+      [
+       -480.97,
+       -348.1,
+       31.93
+      ],
+      [
+       -462.1,
+       -348.1,
+       31.93
+      ],
+      [
+       -462.1,
+       -329.52,
+       31.93
+      ],
+      [
+       -462.1,
+       -310.93,
+       31.93
+      ],
+      [
+       -462.1,
+       -292.35,
+       31.93
+      ],
+      [
+       -462.1,
+       -273.77,
+       31.93
+      ],
+      [
+       -462.1,
+       -255.18,
+       31.93
+      ],
+      [
+       -462.1,
+       -236.6,
+       31.93
+      ],
+      [
+       -480.97,
+       -236.6,
+       31.93
+      ],
+      [
+       -499.83,
+       -236.6,
+       31.93
+      ],
+      [
+       -518.7,
+       -236.6,
+       31.93
+      ],
+      [
+       -537.57,
+       -236.6,
+       31.93
+      ],
+      [
+       -556.43,
+       -236.6,
+       31.93
+      ],
+      [
+       -575.3,
+       -236.6,
+       31.93
+      ],
+      [
+       -575.3,
+       -255.18,
+       31.93
+      ],
+      [
+       -575.3,
+       -273.77,
+       31.93
+      ],
+      [
+       -575.3,
+       -292.35,
+       31.93
+      ],
+      [
+       -575.3,
+       -310.93,
+       31.93
+      ],
+      [
+       -575.3,
+       -329.52,
+       31.93
+      ],
+      [
+       -575.3,
+       -348.1,
+       31.93
+      ]
+     ],
+     [
+      [
+       -568.2,
+       -341.1,
+       31.93
+      ],
+      [
+       -548.38,
+       -341.1,
+       31.93
+      ],
+      [
+       -528.56,
+       -341.1,
+       31.93
+      ],
+      [
+       -508.74,
+       -341.1,
+       31.93
+      ],
+      [
+       -488.92,
+       -341.1,
+       31.93
+      ],
+      [
+       -469.1,
+       -341.1,
+       31.93
+      ],
+      [
+       -469.1,
+       -321.6,
+       31.93
+      ],
+      [
+       -469.1,
+       -302.1,
+       31.93
+      ],
+      [
+       -469.1,
+       -282.6,
+       31.93
+      ],
+      [
+       -469.1,
+       -263.1,
+       31.93
+      ],
+      [
+       -469.1,
+       -243.6,
+       31.93
+      ],
+      [
+       -488.92,
+       -243.6,
+       31.93
+      ],
+      [
+       -508.74,
+       -243.6,
+       31.93
+      ],
+      [
+       -528.56,
+       -243.6,
+       31.93
+      ],
+      [
+       -548.38,
+       -243.6,
+       31.93
+      ],
+      [
+       -568.2,
+       -243.6,
+       31.93
+      ],
+      [
+       -568.2,
+       -263.1,
+       31.93
+      ],
+      [
+       -568.2,
+       -282.6,
+       31.93
+      ],
+      [
+       -568.2,
+       -302.1,
+       31.93
+      ],
+      [
+       -568.2,
+       -321.6,
+       31.93
+      ],
+      [
+       -568.2,
+       -341.1,
+       31.93
+      ]
+     ],
+     [
+      [
+       -550.5,
+       -323.7,
+       48.43
+      ],
+      [
+       -529.3,
+       -323.7,
+       48.43
+      ],
+      [
+       -508.1,
+       -323.7,
+       48.43
+      ],
+      [
+       -486.9,
+       -323.7,
+       48.43
+      ],
+      [
+       -486.9,
+       -302.8,
+       48.43
+      ],
+      [
+       -486.9,
+       -281.9,
+       48.43
+      ],
+      [
+       -486.9,
+       -261.0,
+       48.43
+      ],
+      [
+       -508.1,
+       -261.0,
+       48.43
+      ],
+      [
+       -529.3,
+       -261.0,
+       48.43
+      ],
+      [
+       -550.5,
+       -261.0,
+       48.43
+      ],
+      [
+       -550.5,
+       -281.9,
+       48.43
+      ],
+      [
+       -550.5,
+       -302.8,
+       48.43
+      ],
+      [
+       -550.5,
+       -323.7,
+       48.43
+      ]
+     ],
+     [
+      [
+       -547,
+       -320.2,
+       48.43
+      ],
+      [
+       -528.13,
+       -320.2,
+       48.43
+      ],
+      [
+       -509.27,
+       -320.2,
+       48.43
+      ],
+      [
+       -490.4,
+       -320.2,
+       48.43
+      ],
+      [
+       -490.4,
+       -301.63,
+       48.43
+      ],
+      [
+       -490.4,
+       -283.07,
+       48.43
+      ],
+      [
+       -490.4,
+       -264.5,
+       48.43
+      ],
+      [
+       -509.27,
+       -264.5,
+       48.43
+      ],
+      [
+       -528.13,
+       -264.5,
+       48.43
+      ],
+      [
+       -547.0,
+       -264.5,
+       48.43
+      ],
+      [
+       -547.0,
+       -283.07,
+       48.43
+      ],
+      [
+       -547.0,
+       -301.63,
+       48.43
+      ],
+      [
+       -547.0,
+       -320.2,
+       48.43
+      ]
+     ],
+     [
+      [
+       -537.4,
+       -310.7,
+       64.93
+      ],
+      [
+       -518.65,
+       -310.7,
+       64.93
+      ],
+      [
+       -499.9,
+       -310.7,
+       64.93
+      ],
+      [
+       -499.9,
+       -292.35,
+       64.93
+      ],
+      [
+       -499.9,
+       -274.0,
+       64.93
+      ],
+      [
+       -518.65,
+       -274.0,
+       64.93
+      ],
+      [
+       -537.4,
+       -274.0,
+       64.93
+      ],
+      [
+       -537.4,
+       -292.35,
+       64.93
+      ],
+      [
+       -537.4,
+       -310.7,
+       64.93
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "path": {
+  "before": [
+   {
+    "title": "Before the pyramids",
+    "at": [
+     11.6,
+     4.9
+    ],
+    "look": [
+     -3,
+     -1.2,
+     1.0
+    ],
+    "via": [],
+    "elements": [
+     "hut",
+     "newhut",
+     "court",
+     "settlers"
+    ],
+    "text": "You are in the highlands of Mexico, about 50 BCE. One day this valley will hold one of the greatest cities on earth, Teotihuacan. There is no pyramid yet, no great street. There are farms like this one. The lines of light far off show where the Pyramid of the Sun will rise.",
+    "know": "No source tells what stood on this very spot. The farm follows huts dug up at Cuanalan, a village in the same valley. The pyramid stood here one to three centuries later."
+   },
+   {
+    "title": "A house goes up",
+    "at": [
+     3.4,
+     -3.4
+    ],
+    "look": [
+     -1.0,
+     -7.2,
+     1.0
+    ],
+    "via": [],
+    "elements": [
+     "newhut",
+     "settlers"
+    ],
+    "text": "More families are coming, so a new hut goes up. Posts stand in the ground, with thin rods woven between them. The man presses wet mud onto the rods with his hands. The boy brings straw for the roof. A hut like this gives one family about 25 square metres.",
+    "know": "Size, poles and mud follow the huts of Cuanalan. At Teotihuacan itself no house of this time was found. They were probably built of things that rot. Roof and shape are ours."
+   },
+   {
+    "title": "Maize first",
+    "at": [
+     15.6,
+     -10.6
+    ],
+    "look": [
+     18.6,
+     -17.6,
+     0.6
+    ],
+    "via": [
+     [
+      6.5,
+      -2.8
+     ],
+     [
+      12.4,
+      -7.2
+     ]
+    ],
+    "elements": [
+     "field",
+     "settlers"
+    ],
+    "text": "Everything begins with maize. About 500 millimetres of rain fall here in a year, just enough for it. So people also turn to the springs. There are about 80 of them, down the valley, and the first canals may be as old as these fields.",
+    "know": "Rain, springs and early canals are from a study of water at Teotihuacan. The field, and the beans between the maize, are our guess."
+   },
+   {
+    "title": "Black glass",
+    "at": [
+     7.82,
+     10.39
+    ],
+    "look": [
+     5.7,
+     9.63,
+     0.55
+    ],
+    "via": [
+     [
+      12.4,
+      -7.2
+     ],
+     [
+      8.4,
+      -1.5
+     ],
+     [
+      8.2,
+      4.6
+     ]
+    ],
+    "elements": [
+     "stone-shop",
+     "settlers"
+    ],
+    "text": "This man works obsidian, a black glass that volcanoes make. It breaks into very sharp edges. He strikes long blades from a core, for knives and scrapers. Hills with obsidian are close by. Later, blades from this city will travel all over Mexico and beyond.",
+    "know": "Nine possible small workshops of this time are known, at the western edge of the settlement. That one stood here is our guess, and so is every piece on the mat."
+   },
+   {
+    "title": "The smoking mountain",
+    "at": [
+     6.4,
+     -1.66
+    ],
+    "look": [
+     11.8,
+     -10.05,
+     2.2
+    ],
+    "via": [
+     [
+      8.2,
+      4.6
+     ],
+     [
+      8.4,
+      1.0
+     ]
+    ],
+    "elements": [
+     "mountains",
+     "settlers"
+    ],
+    "text": "The old woman points to Popocatépetl, the smoking mountain. Its fire buried villages at its foot, with their houses and fields. Many who lost their homes may have come to this valley, and helped to make the town grow.",
+    "know": "When it happened is debated: some date the great eruption before this day, some about a century after it. One archaeologist thinks many fled here. Another sees no good evidence of people coming from far away.",
+    "lens": 1.9
+   },
+   {
+    "title": "The first small temple",
+    "at": [
+     -503.4,
+     -285.4
+    ],
+    "look": [
+     -519,
+     -293,
+     2.4
+    ],
+    "via": [],
+    "elements": [
+     "first-temple",
+     "hill-people"
+    ],
+    "text": "Now you stand where the Pyramid of the Sun will be. The lines of light climb 66 metres above you. Today there is only a low building, faced with round stones. People already come here for something holy. One day the great pyramid will cover it all.",
+    "know": "Such a small building and a wall more than 13.5 m long were found under the pyramid. How old they are is not clear. What stood on top, and what people did here, is our guess.",
+    "far": true
+   },
+   {
+    "title": "Twenty thousand people",
+    "at": [
+     -107.6,
+     85.7
+    ],
+    "look": [
+     -122,
+     101,
+     2.2
+    ],
+    "via": [],
+    "elements": [
+     "first-town",
+     "next-homes",
+     "ground"
+    ],
+    "text": "These are the next houses, and there are many more. Look at the smoke over the plain. Within a hundred years, this becomes a town of at least 20,000 people. Why here? Some say war, some trade, some a new faith and able leaders.",
+    "know": "The number of people and the size, 6 to 8 square kilometres, are estimates from pots found on the ground. The huts, the fields and the neighbours you see are our guess.",
+    "far": true
+   }
+  ],
+  "complete": [
+   {
+    "title": "The main court",
+    "at": [
+     -3,
+     -4
+    ],
+    "look": [
+     7,
+     0,
+     1.6
+    ],
+    "via": [],
+    "elements": [
+     "main-court",
+     "platform"
+    ],
+    "text": "You are in the middle of one of the great cities of its time. About 100,000 people may have lived here. Far away in Tikal, a Maya city, an altar was painted in the style of this city. This court lay at the heart of one house. Several families may have shared it. The steps climb to a temple. Its height is our guess.",
+    "know": "The court is drawn on the published plan. The number of people is one careful estimate.",
+    "finds": [
+     "cma-ears",
+     "cma-head"
+    ]
+   },
+   {
+    "title": "The temple porch",
+    "at": [
+     8.35,
+     0.65
+    ],
+    "look": [
+     -518,
+     -292,
+     40
+    ],
+    "via": [
+     [
+      5,
+      0.3
+     ]
+    ],
+    "elements": [
+     "platform",
+     "temple",
+     "sun-pyramid"
+    ],
+    "text": "Turn round in the porch. The Pyramid of the Sun may have shown above the roofs. Some 900 years after the city burned, the Aztecs came here to pray. They did not know who had built it. They told that the gods once met here in the dark. A rich god was afraid of the fire. A poor, sick god jumped first, and became the sun.",
+    "know": "This is an Aztec story, written down in the 1500s. The view depends on wall heights we had to guess.",
+    "finds": [
+     "cma-vessel"
+    ]
+   },
+   {
+    "title": "The red mountain",
+    "at": [
+     -699,
+     -258
+    ],
+    "look": [
+     -602,
+     -292,
+     29
+    ],
+    "via": [],
+    "above": 70,
+    "elements": [
+     "sun-pyramid",
+     "square-people"
+    ],
+    "text": "This is the Pyramid of the Sun, one of the largest buildings of its time. It stands 66 metres high, faced with volcanic stone and thick plaster. The Aztecs found it in ruins and gave it its name. What its builders called it, nobody knows. Its red colour is our guess, after the painted walls of this city.",
+    "know": "The size, the four stages, the plaster and the platforms in front come from the archaeologist Alejandro Sarabia. The width of the stairs and the pattern of the platforms are ours.",
+    "shows": [
+     {
+      "on": "It stands 66",
+      "look": [
+       -530,
+       -292,
+       62
+      ],
+      "lens": 1.5
+     }
+    ]
+   },
+   {
+    "title": "Gifts under the mountain",
+    "at": [
+     -668.5,
+     -276.5
+    ],
+    "look": [
+     -656,
+     -281.5,
+     3.2
+    ],
+    "via": [
+     [
+      -690,
+      -262
+     ]
+    ],
+    "elements": [
+     "sun-pyramid"
+    ],
+    "text": "Stone cats and feathered serpents look out from the front. Before the building began, people laid gifts in the ground. Among them were a face carved from green stone, eleven pots with the face of the rain god, and the bones of an eagle. They buried people here too. Of four graves that were found, three held children. No grave of a ruler has been found.",
+    "know": "Stone cats, feathered serpents and wall paintings were found at these platforms. The heads you see are our own shapes, and so are their number and places.",
+    "shows": [
+     {
+      "on": "Stone cats and",
+      "look": [
+       -656,
+       -281.5,
+       2.5
+      ],
+      "lens": 2.0
+     }
+    ]
+   },
+   {
+    "title": "The old god of fire",
+    "at": [
+     -532.9,
+     -290.2,
+     65.1
+    ],
+    "look": [
+     -529.0,
+     -292.7,
+     66.254
+    ],
+    "via": [],
+    "above": 95,
+    "elements": [
+     "sun-top",
+     "sun-priests"
+    ],
+    "text": "We are on the top. An old man of stone carries a bowl of fire on his head. In 2012 archaeologists found such a figure here, in a pit, together with two tall slabs of green stone. They were buried about the year 500. This priest scatters with one hand and holds a bag in the other, like the priests on a wall of the house we came from.",
+    "know": "The figure was 58 cm high and weighed about 190 kg. He is the old god of fire, whom the Aztecs later called Huehueteotl. That a temple stood here is likely; its look is ours.",
+    "shows": [
+     {
+      "on": "An old man",
+      "look": [
+       -529.2,
+       -292.4,
+       66.154
+      ],
+      "lens": 2.4
+     },
+     {
+      "on": "In 2012 archaeologists",
+      "look": [
+       -526.2,
+       -287.2,
+       66.304
+      ],
+      "lens": 1.6
+     },
+     {
+      "on": "This priest",
+      "look": [
+       -529.5,
+       -294.6,
+       66.454
+      ],
+      "lens": 1.7
+     }
+    ]
+   },
+   {
+    "title": "The city at your feet",
+    "at": [
+     -535.6,
+     -290.5
+    ],
+    "look": [
+     -770,
+     40,
+     -10
+    ],
+    "via": [],
+    "elements": [
+     "sun-top",
+     "great-street",
+     "moon-pyramid",
+     "neighbours"
+    ],
+    "text": "Now look out. The great street runs for more than two kilometres, straight through the city. At its end stands the Pyramid of the Moon. Most people live in walled houses, side by side, and each house holds several families. About fifty years from now the heart of the city will burn. We go back to one of those houses, to see what its people painted.",
+    "know": "The line of the street and the places of the pyramids are measured. The houses are drawn as a pattern, not from a plan.",
+    "shows": [
+     {
+      "on": "At its end",
+      "look": [
+       -770,
+       470,
+       15
+      ],
+      "lens": 2.0
+     }
+    ]
+   },
+   {
+    "title": "The water mountain",
+    "at": [
+     13.5,
+     8.5
+    ],
+    "look": [
+     15.8,
+     8.6,
+     1.1
+    ],
+    "lens": 1.2,
+    "eye": 1.9,
+    "via": [
+     [
+      5,
+      0.3
+     ],
+     [
+      5.5,
+      6.2
+     ],
+     [
+      7,
+      7.9
+     ],
+     [
+      9,
+      8.4
+     ],
+     [
+      10.6,
+      8.4
+     ]
+    ],
+    "elements": [
+     "mural-portico2-3"
+    ],
+    "text": "Small painted people play and swim around a mountain of water. The scholar who named it saw the paradise of the rain god. Others see a feast, a great ball game, or even a sacrifice. Nobody has settled it. These are photographs of the real wall. Where the paint is lost, we leave plain red.",
+    "know": "The painting survives in part. What it means is debated.",
+    "above": 75
+   },
+   {
+    "title": "What the players say",
+    "at": [
+     14.8,
+     8.5
+    ],
+    "look": [
+     15.8,
+     8.6,
+     0.95
+    ],
+    "via": [],
+    "lens": 1.6,
+    "eye": 1.9,
+    "elements": [
+     "mural-portico2-3"
+    ],
+    "text": "Come close. The curls at their mouths are speech, and some carry a sign. Four players make a chain, each with an arm between the legs. The sign beside them is a centipede. Another flaps his arms with one leg tied up. His sign is a knot and a bird. One runs to kick a seated player. His sign is a leg and a bone that sounds. They may be saying the names of their games.",
+    "know": "Karl Taube proposed this in 2000. He calls it probable, not certain.",
+    "shows": [
+     {
+      "on": "Four players",
+      "look": [
+       15.8,
+       8.57,
+       0.99
+      ],
+      "lens": 2.6
+     },
+     {
+      "on": "Another flaps",
+      "look": [
+       15.8,
+       8.25,
+       0.99
+      ],
+      "lens": 2.6
+     },
+     {
+      "on": "One runs",
+      "look": [
+       15.8,
+       8.64,
+       0.82
+      ],
+      "lens": 2.6
+     }
+    ]
+   },
+   {
+    "title": "The goddess of many names",
+    "at": [
+     12.6,
+     9.1
+    ],
+    "look": [
+     15.8,
+     9.12,
+     2.35
+    ],
+    "via": [],
+    "elements": [
+     "mural-portico2-3"
+    ],
+    "text": "Look up. This great figure has changed names many times. First it was the rain god. Then a goddess of flowers, then Spider Woman, then the Great Goddess of the whole city. In 2007 one scholar argued that this Great Goddess never existed, and that here we see a goddess of water. A tree with two twisted trunks grows above her. Only pieces of it are left.",
+    "know": "The names come from published studies. Which one is right is debated."
+   },
+   {
+    "title": "Trees in flower",
+    "at": [
+     12.9,
+     15.5
+    ],
+    "look": [
+     10.4,
+     15.2,
+     1.4
+    ],
+    "via": [
+     [
+      14.7,
+      9.4
+     ],
+     [
+      14.7,
+      15.4
+     ]
+    ],
+    "elements": [
+     "mural-portico2-6"
+    ],
+    "text": "Here small figures move among trees in flower, above a woven pattern. The plan lists a painting of fields on this wall.",
+    "know": "The painting survives in part. That it belongs on this wall is our own reading of the photographs."
+   },
+   {
+    "title": "The sowing priests",
+    "at": [
+     19,
+     11
+    ],
+    "look": [
+     19,
+     7.5,
+     1.4
+    ],
+    "via": [
+     [
+      14.7,
+      15.4
+     ],
+     [
+      14.8,
+      12.3
+     ],
+     [
+      17,
+      12.3
+     ]
+    ],
+    "elements": [
+     "mural-room2"
+    ],
+    "text": "Figures in rich dress walk in line and scatter seeds. Feathered serpents frame them. Walls like these were also cut up and sold. Paintings from another house appeared in a magazine in 1940, after they had left Mexico. The painter Diego Rivera knew the buyer, and told the archaeologists.",
+    "know": "This painting survives in part. Agustín Villagra, who copied the murals, tells the story of the other house, called Tetitla.",
+    "finds": [
+     "cma-mural"
+    ]
+   },
+   {
+    "title": "Figures with darts",
+    "at": [
+     13.5,
+     -6.6
+    ],
+    "look": [
+     13.8,
+     -4.2,
+     1.5
+    ],
+    "via": [
+     [
+      17,
+      12.3
+     ],
+     [
+      14.8,
+      12.3
+     ],
+     [
+      10.6,
+      8.4
+     ],
+     [
+      7,
+      7.9
+     ],
+     [
+      5.5,
+      6.2
+     ],
+     [
+      5.5,
+      -5.4
+     ],
+     [
+      9,
+      -5.4
+     ]
+    ],
+    "elements": [
+     "mural-patio9"
+    ],
+    "text": "On the side of this platform the plan marks a painting of figures with darts under a net of diamonds. We have no clear photograph of it, so we leave the wall plain red.",
+    "know": "The painting is listed and placed by the published plan. Its picture is not shown here."
+   }
+  ],
+  "after": [
+   {
+    "title": "A wall in a field",
+    "at": [
+     -3,
+     -4
+    ],
+    "look": [
+     12,
+     9,
+     1.2
+    ],
+    "via": [],
+    "elements": [
+     "house-walls"
+    ],
+    "text": "This was a field. Its owners were planting agave when they found a wall with painted figures. A worker told the archaeologist Pedro Armillas. In 1942 the digging began, and a painter came to copy what they found.",
+    "know": "Agustín Villagra, that painter, tells it himself. How high the walls stood is our guess."
+   },
+   {
+    "title": "Hidden under lime",
+    "at": [
+     12.4,
+     9
+    ],
+    "look": [
+     15.8,
+     9.2,
+     1.0
+    ],
+    "via": [
+     [
+      5,
+      0.3
+     ],
+     [
+      5.5,
+      6.2
+     ],
+     [
+      7,
+      7.9
+     ],
+     [
+      9,
+      8.4
+     ],
+     [
+      10.6,
+      8.4
+     ]
+    ],
+    "elements": [
+     "mural-portico2-3"
+    ],
+    "text": "The small painted people were hidden when he came. Someone had covered them with lime, on purpose. He does not say who, or when, or why. Water did not take it off. So they cleaned the wall dry, until the figures could be copied.",
+    "know": "This is from his own report. A little of the lime stayed on the wall."
+   },
+   {
+    "title": "A puzzle in plaster",
+    "at": [
+     12.6,
+     9.6
+    ],
+    "look": [
+     15.8,
+     9.2,
+     2.0
+    ],
+    "via": [],
+    "elements": [
+     "mural-portico2-3"
+    ],
+    "text": "The upper wall had fallen into countless pieces. They laid them on large tables and joined them one by one, like a puzzle. Then the wall was built up again and the pieces were set back in it. Nobody knew its true height. They worked it out roughly from the pattern. So the wall that visitors see today is partly rebuilt.",
+    "know": "The work in this house took three years. We leave the upper wall empty here, because we do not know what was still in place."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "evans2016",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Susan Toby Evans, \"Teotihuacan Murals: An Appendix\", Occasional Papers in Anthropology 33, 2016, pp. 122-153",
+   "url": "https://journals.psu.edu/opa/article/download/60111/59996/62231",
+   "note": "Main source for the plan and the list of murals. Measured, never copied."
+  },
+  {
+   "id": "smith2019",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Michael E. Smith and others, \"Apartment Compounds, Households, and Population in the Ancient City of Teotihuacan, Mexico\", Ancient Mesoamerica, 2019",
+   "url": "https://doi.org/10.1017/S0956536118000573",
+   "note": "Does not analyse Tepantitla itself."
+  },
+  {
+   "id": "sarabia2020",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Alejandro Sarabia González, \"Los 'túneles arqueológicos' en la pirámide del Sol de Teotihuacán\", Arqueología 61, 2020",
+   "url": "https://revistas.inah.gob.mx/index.php/arqueologia/article/download/18327/19713/39517"
+  },
+  {
+   "id": "medina2020",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "José Humberto Medina González, \"Exploraciones y reconstrucciones realizadas de 1960 a 1962 en Teotihuacan\", Arqueología 62, 2020",
+   "url": "https://revistas.inah.gob.mx/index.php/arqueologia/article/download/19321/20793/41374"
+  },
+  {
+   "id": "inah2026",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "INAH, Boletín 200, 14 May 2026",
+   "url": "https://inah.gob.mx/images/boletines/2026/200/Boletin_200.pdf"
+  },
+  {
+   "id": "helmke2025",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Magnus Pharao Hansen and Christophe Helmke, \"The Language of Teotihuacan Writing\", Current Anthropology 66(5), 2025",
+   "url": "https://doi.org/10.1086/737863",
+   "note": "Proposes an early Uto-Aztecan language. Read only in search excerpts."
+  },
+  {
+   "id": "ford2019",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Molly Ford, \"Construction\", Ancient Engineering Technologies, University of Wisconsin-Madison, 2019",
+   "url": "https://ancientengrtech.wisc.edu/teotihuacan/construction/",
+   "note": "A student's course page that sums up published studies. It does not name Tepantitla."
+  },
+  {
+   "id": "osm",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "OpenStreetMap contributors, ways 157052915 and 251373327, relation 3373254",
+   "url": "https://www.openstreetmap.org/way/157052915",
+   "note": "Open Database License. Credit needed."
+  },
+  {
+   "id": "photos-pm",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Álvaro de la Paz Franco, \"Pinturas murales en Palacio de Tepantitla\", photographs, Wikimedia Commons (CC0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Pinturas_murales_en_Palacio_de_Tepantitla_01.jpg"
+  },
+  {
+   "id": "photo-dge",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Dge, photograph of the Tepantitla murals, Wikimedia Commons (CC BY-SA 4.0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Teotihuac%C3%A1n_(Tepantitla)_(13).jpg"
+  },
+  {
+   "id": "mcclung2026",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Emily McClung de Tapia and others, Latin American Antiquity 37, 2026, pp. 163-171",
+   "url": "https://doi.org/10.1017/laq.2025.13",
+   "note": "CC BY 4.0. Plant remains from quarry tunnels at Teotihuacan, 600 CE and later."
+  },
+  {
+   "id": "manzanilla2009",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Linda R. Manzanilla, \"Corporate Life in Apartment and Barrio Compounds at Teotihuacan, Central Mexico\", in Domestic Life in Prehispanic Capitals, Memoirs of the Museum of Anthropology 46, University of Michigan, 2009, pp. 21-42",
+   "url": "https://www.iia.unam.mx/sites/default/files/archivos/MANL510125/2009_Manzanilla_Libro_Michigan.pdf",
+   "note": "Read as text, without its pictures."
+  },
+  {
+   "id": "hagerman2018",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Kiri Hagerman, \"Transformations in Representations of Gender During the Emergence of the Teotihuacan State\", Cambridge Archaeological Journal 28(4), 2018, pp. 689-711",
+   "url": "https://doi.org/10.1017/S0959774318000288",
+   "note": "Read as web text; the last third only as a summary."
+  },
+  {
+   "id": "copernicus",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, tile N19 W099, European Space Agency",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "note": "Free to use. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  {
+   "id": "buckley2023",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Gina M. Buckley and others, \"Refining Ceramic Chronology and Epiclassic Reoccupation at La Ventilla, Teotihuacan Using Trapezoidal Bayesian Modeling\", Radiocarbon 65(3), 2023, pp. 617-641",
+   "url": "https://doi.org/10.1017/RDC.2023.21",
+   "note": "CC BY 4.0. Dates of the city’s phases, the fire of about 550, and houses left and settled again. About another quarter, not Tepantitla."
+  },
+  {
+   "id": "sload2020",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Rebecca Sload, \"The Cave Beneath the Sun Pyramid, Teotihuacan\", University of Pittsburgh, Center for Comparative Archaeology, 2020",
+   "url": "https://sites.pitt.edu/~ccapubs/pdfdownloads/PITTmem26-Sload_2020.pdf",
+   "note": "Read only where it dates the pyramid and the walled houses."
+  },
+  {
+   "id": "ibanez2022",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Silvia Ibáñez Bravo, \"Laurette Séjourné: la construcción de la idea de ciudad arqueológica y el estudio de los conjuntos departamentales de Teotihuacan\", Saberes 5(12), 2022",
+   "url": "https://portal.amelica.org/ameli/journal/787/7874161007/html/",
+   "note": "Read in part: the introduction, on the find of 1942."
+  },
+  {
+   "id": "cma-mural",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, object 1963.252, Open Access record",
+   "url": "https://clevelandart.org/art/1963.252"
+  },
+  {
+   "id": "cma-basin",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, object 1965.20, Open Access record",
+   "url": "https://clevelandart.org/art/1965.20"
+  },
+  {
+   "id": "cma-head",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, object 1921.1709, Open Access record",
+   "url": "https://clevelandart.org/art/1921.1709"
+  },
+  {
+   "id": "cma-ears",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, object 1990.264, Open Access record",
+   "url": "https://clevelandart.org/art/1990.264"
+  },
+  {
+   "id": "cma-vessel",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "The Cleveland Museum of Art, object 1990.231, Open Access record",
+   "url": "https://clevelandart.org/art/1990.231"
+  },
+  {
+   "id": "villagra1951",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Agustín Villagra, \"Teotihuacán, sus pinturas murales\", Anales del INAH, tomo V, 1951, pp. 67-74",
+   "url": "https://revistas.inah.gob.mx/index.php/anales/article/view/7141/7984",
+   "note": "The painter who copied the walls of this house from 1942 on tells how they were found, cleaned and joined."
+  },
+  {
+   "id": "taube2000",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Karl A. Taube, \"The Writing System of Ancient Teotihuacan\", Ancient America 1, 2000",
+   "url": "https://www.mesoweb.com/bearc/caa/AA01.pdf"
+  },
+  {
+   "id": "uriarte2005",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "María Teresa Uriarte, \"Teotihuacán y Bonampak: relaciones más allá del tiempo y la distancia\", Anales del Instituto de Investigaciones Estéticas 86, 2005",
+   "url": "https://www.analesiie.unam.mx/index.php/analesiie/article/download/2187/2145/2192"
+  },
+  {
+   "id": "gomez2015",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Sergio Gómez Chávez and Julie Gazzola, on a possible ball court at the Ciudadela, Anales de Antropología 49(1), 2015, pp. 113-133",
+   "url": "https://doi.org/10.1016/S0185-1225(15)71646-2",
+   "note": "We did not read its ending."
+  },
+  {
+   "id": "giral",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Nadia Giral Sancho, \"El mural del Tlalocan de Teotihuacan, ¿verdadera representación mítica del Paraíso de Tlaloc?\", Expedicionario, EAHNM",
+   "url": "https://revistas.inah.gob.mx/index.php/expedicionario/article/download/16669/17683/34769",
+   "note": "We could not find its year."
+  },
+  {
+   "id": "paulinyi2007",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Zoltán Paulinyi, \"La Diosa de Tepantitla en Teotihuacan: una nueva interpretación\", Cuicuilco 14(41), 2007",
+   "url": "https://revistas.inah.gob.mx/index.php/cuicuilco/article/download/4440/4394/6966"
+  },
+  {
+   "id": "matos1993",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Eduardo Matos Moctezuma and Leonardo López Luján, \"Teotihuacan and Its Mexica Legacy\", in Teotihuacan: Art from the City of the Gods, 1993, pp. 156-165",
+   "url": "https://www.mesoweb.com/es/articulos/sub/Mexica_Legacy.pdf"
+  },
+  {
+   "id": "sahagun",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Bernardino de Sahagún and Nahua scholars, Florentine Codex, Book 7, translated by Arthur J. O. Anderson and Charles E. Dibble, 1953, pp. 3-9",
+   "url": "https://ethicsofsuicide.lib.utah.edu/tradition/indigenous-cultures/central-and-south-american-native-cultures/aztec3/",
+   "note": "Read as an excerpt on a university page."
+  },
+  {
+   "id": "roman2025",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Edwin Román Ramírez and others, \"A Teotihuacan altar at Tikal, Guatemala\", Antiquity 99(404), 2025, pp. 462-480",
+   "url": "https://doi.org/10.15184/aqy.2025.3"
+  },
+  {
+   "id": "wiki-moon",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "\"Pyramid of the Moon\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon",
+   "note": "Read with a web reader, 29 December 2026."
+  },
+  {
+   "id": "met-teo",
+   "tier": "museum",
+   "opened": "yes",
+   "cite": "\"Teotihuacan\", Heilbrunn Timeline of Art History, The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/de/essays/teotihuacan",
+   "note": "Read with a web reader, 29 December 2026."
+  },
+  {
+   "id": "cowgill2015",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "George L. Cowgill, Ancient Teotihuacan, Cambridge University Press, 2015, chapter 4, \"Teotihuacan Takes Off: 100-1 BCE\"",
+   "url": "https://doi.org/10.1017/CBO9781139046817.004",
+   "note": "Size, people, workshops and the first public buildings of the last century BCE."
+  },
+  {
+   "id": "manzanilla2022",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Linda R. Manzanilla, chapter 7 in From House Societies to States, 2022",
+   "url": "https://www.iia.unam.mx/sites/default/files/2025-10/2022_Manzanilla-Chapter-7-in-From-House-%20Societies-to-States.pdf",
+   "note": "Huts, courts and pits of Cuanalan in the same valley, and the people who came after the eruption."
+  },
+  {
+   "id": "siebe1996",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Claus Siebe and others, \"Repeated volcanic disasters in Prehispanic time at Popocatépetl, central Mexico\", Geology 24, 1996",
+   "url": "https://doi.org/10.1130/0091-7613(1996)024%3C0399:RVDIPT%3E2.3.CO;2",
+   "note": "Dates the great eruption by charcoal; buried fields, houses and tools. Claims no direct link with the growth of Teotihuacan."
+  },
+  {
+   "id": "tetimpa1998",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Mexico’s Pompeii\" on Tetimpa, Archaeology magazine, abstract, 1998",
+   "url": "https://archive.archaeology.org/9807/abstracts/volcano.html",
+   "note": "Houses of poles and mud round a court, small shrines in the shape of a smoking volcano, buried by ash about 80 CE."
+  },
+  {
+   "id": "evansnichols2016",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Susan Toby Evans and Deborah L. Nichols, \"Water Temples and Civil Engineering at Teotihuacan\", 2016",
+   "url": "https://anth.la.psu.edu/wp-content/uploads/sites/3/2022/06/Evans-Nichols-2016-Water-temples-Teotihuacan.pdf",
+   "note": "Rain, springs, early canals, and maize as the main crop."
+  },
+  {
+   "id": "gvp",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Smithsonian Institution, Global Volcanism Program, \"Iztaccihuatl\"",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=341082",
+   "note": "Position and height."
+  },
+  {
+   "id": "popowiki",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, \"Popocatépetl\"",
+   "url": "https://en.wikipedia.org/wiki/Popocat%C3%A9petl",
+   "note": "Position, height, and dates of the great eruptions."
+  },
+  {
+   "id": "firegod2013",
+   "cite": "Archaeology Magazine, \"Fire God Found at the Pyramid of the Sun\", 14 February 2013",
+   "url": "https://archaeology.org/news/2013/02/14/130214-mexico-teotihuacan-fire-god/",
+   "note": "The find on the top of the pyramid.",
+   "tier": "press",
+   "opened": "yes"
+  },
+  {
+   "id": "opinion2013",
+   "cite": "La Opinión, on the figure of Huehuetéotl found at the Pyramid of the Sun, February 2013",
+   "url": "https://laopinion.com/?p=335333",
+   "note": "Sizes of the figure and the slabs, in Spanish.",
+   "tier": "press",
+   "opened": "yes"
+  },
+  {
+   "id": "under2012",
+   "cite": "Archaeology Magazine, \"Under the Pyramid of the Sun\", March/April 2012",
+   "url": "https://archaeology.org/issues/march-april-2012/digs-discoveries/under-the-pyramid-of-the-sun/",
+   "note": "The gifts laid down before the building began, and the burials.",
+   "tier": "press",
+   "opened": "yes"
+  },
+  {
+   "id": "sugiyama2013",
+   "cite": "Nawa Sugiyama, Saburo Sugiyama and Alejandro Sarabia, \"Inside the Sun Pyramid at Teotihuacan, Mexico: 2008-2011 Excavations and Preliminary Results\", Latin American Antiquity 24, 2013",
+   "url": "https://www.cambridge.org/core/journals/latin-american-antiquity/article/inside-the-sun-pyramid-at-teotihuacan-mexico-20082011-excavations-and-preliminary-results/4232E8BB232F387DD12FF3516A9C4EA6",
+   "note": "Read as a summary: the pyramid about 170 to 310 CE, and a tunnel made by people under it, about 140 to 240 CE.",
+   "tier": "scholarly",
+   "opened": "excerpt"
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "reader": "sentence",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
+  "respell": {
+   "50 BCE": "fifty B C",
+   "500 millimetres": "five hundred millimetres",
+   "66 metres": "sixty six metres",
+   "20,000": "twenty thousand",
+   "25 square": "twenty five square",
+   "about 80": "about eighty",
+   "Cuanalan": "Kwanalan",
+   "13.5 m": "thirteen and a half metres",
+   "6 to 8": "six to eight",
+   "Popocatépetl": "Popocatepetl",
+   "600": "six hundred",
+   "100,000": "one hundred thousand",
+   "900": "nine hundred",
+   "1500s": "fifteen hundreds",
+   "2000": "two thousand",
+   "2007": "two thousand seven",
+   "1940": "nineteen forty",
+   "1942": "nineteen forty two",
+   "Agustín": "Agusteen",
+   "2012": "twenty twelve",
+   "500.": "five hundred.",
+   "190 kg": "one hundred and ninety kilos",
+   "58 cm": "fifty eight centimetres"
+  }
+ },
+ "crews": [
+  {
+   "name": "priests",
+   "element": "sun-priests",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -529,
+    -292
+   ],
+   "near": 160,
+   "who": [
+    [
+     "priest",
+     -529.35,
+     -294.35,
+     65.104,
+     1.75
+    ],
+    [
+     "keeper",
+     -527.4,
+     -291.8,
+     65.104,
+     3.0
+    ]
+   ]
+  },
+  {
+   "name": "settlers",
+   "element": "settlers",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    2,
+    0
+   ],
+   "near": 330,
+   "who": [
+    [
+     "dauber",
+     0.928,
+     -9.12,
+     -0.32,
+     -2.982
+    ],
+    [
+     "boy",
+     1.2,
+     -5,
+     -0.32,
+     -2.246
+    ],
+    [
+     "grinder",
+     -1.3,
+     -0.5,
+     -0.32,
+     -0.188
+    ],
+    [
+     "girl",
+     0.35,
+     2,
+     -0.32,
+     -0.608
+    ],
+    [
+     "elder",
+     9.6,
+     -4.6,
+     -0.32,
+     -0.998
+    ],
+    [
+     "water",
+     10.8,
+     1.2,
+     -0.32,
+     -3.051
+    ],
+    [
+     "knapper",
+     5.327,
+     9.536,
+     -0.3,
+     0.362
+    ],
+    [
+     "sower",
+     18.2,
+     -15.6,
+     -0.29,
+     -1.571
+    ],
+    [
+     "dog",
+     2.6,
+     -2.7,
+     -0.32,
+     0.415
+    ],
+    [
+     "turkey",
+     -3.4,
+     1.1,
+     -0.32,
+     0.496
+    ],
+    [
+     "turkey",
+     -4.3,
+     0.1,
+     -0.32,
+     -2.419
+    ],
+    [
+     "turkey",
+     -2.7,
+     3.7,
+     -0.32,
+     1.125
+    ]
+   ]
+  },
+  {
+   "name": "settlers",
+   "element": "hill-people",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -514,
+    -292
+   ],
+   "near": 200,
+   "who": [
+    [
+     "elder",
+     -509.9,
+     -290.7,
+     -1.026,
+     -2.951
+    ],
+    [
+     "water",
+     -510.5,
+     -292.7,
+     -1.026,
+     3.105
+    ],
+    [
+     "dauber",
+     -516.1,
+     -298.6,
+     -1.026,
+     1.571
+    ]
+   ]
+  },
+  {
+   "name": "settlers",
+   "element": "next-homes",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -112,
+    91
+   ],
+   "near": 200,
+   "who": [
+    [
+     "water",
+     -105.5,
+     85.5,
+     -0.31,
+     2.544
+    ],
+    [
+     "grinder",
+     -114.2,
+     92.5,
+     -0.31,
+     -0.559
+    ],
+    [
+     "girl",
+     -111.7,
+     93.6,
+     -0.31,
+     -2.627
+    ],
+    [
+     "boy",
+     -108.4,
+     91.8,
+     -0.31,
+     2.709
+    ],
+    [
+     "elder",
+     -119.5,
+     95.2,
+     -0.31,
+     -0.533
+    ],
+    [
+     "sower",
+     -103,
+     92.5,
+     -0.31,
+     2.322
+    ],
+    [
+     "dog",
+     -110.4,
+     88.4,
+     -0.31,
+     -0.418
+    ],
+    [
+     "turkey",
+     -116.5,
+     89.5,
+     -0.31,
+     -2.356
+    ],
+    [
+     "turkey",
+     -117.6,
+     90.6,
+     -0.31,
+     -0.785
+    ],
+    [
+     "turkey",
+     -109.4,
+     96.4,
+     -0.31,
+     2.196
+    ]
+   ]
+  }
+ ]
+}

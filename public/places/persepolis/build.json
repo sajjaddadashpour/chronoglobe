@@ -1,27 +1,36 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/persepolis/place.json": "533336f96ebfda9c483031ddaf83e58b5a854678399a9c419b17a7c61dc86a4e",
-  "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
+  "public/places/persepolis/place.json": "186d299e5ae8a9ae057a9b71c4e5ea0e9229742748397bafd8dcfa10f508365d",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/persepolis/model.mjs": "c4ba9b8f896bd8635e56ad280b824e4742436be59cf0c4ba9f800e70d044ca84",
-  "tools/places/persepolis/garden.mjs": "a03207cd89b70ca309bddd5e3fe453ec403596b6f52f14909d5f5e7751e0ca1c",
+  "tools/places/persepolis/model.mjs": "2442ecae34b82707bb6ed19bfc7cc7cb5b3703eb71a983139ff73517b6eccd07",
+  "tools/places/persepolis/garden.mjs": "f2033b347ce29e133e5a8e535ff3ac1c9494add8aea703e3ea7d9023ee2301c7",
   "tools/places/persepolis/terrain.json": "a6658b2f601c1d6275bdf6eb9c6c75c8143b1393a6b9aba162b09f33a5c5e42b",
   "public/places/persepolis/reliefs.json": "d28bccfa30ffc03282bdd9c7359dff79df98a47b58045ec8cf9c821d99c78ef5",
-  "tools/places/persepolis/pieces.json": "f8e4bb56c900d454984d470666a230d6412df218116ab81c5a83444871f511ce"
+  "tools/places/persepolis/before.mjs": "79088382cb76dca9b345d1f9142183de86a3d9e6109bc55025ceea169ff30da8",
+  "tools/places/persepolis/pieces.json": "f8e4bb56c900d454984d470666a230d6412df218116ab81c5a83444871f511ce",
+  "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
  "phases": {
   "before": {
    "elements": [
+    "bakun",
+    "camp",
+    "flock",
+    "gate-ajori",
+    "gate-park",
     "ground",
-    "plants"
+    "outcrops",
+    "plants",
+    "survey"
    ],
-   "triangles": 401392,
-   "bytes": 256308,
-   "shape": "6c11c1218475730d805d57118c996bf9cab04e2db3c3ab262c77b7a6f8a9567e",
+   "triangles": 1833483,
+   "bytes": 2413868,
+   "shape": "167c54433f0f104fdeb61c64fee0c5e08a5b5766bd6dde7f4d14db6c58f30bdb",
    "files": {
-    "model-before.glb": "0c135739beb1a15da2652d548396ac8aaeb26b85793d4fecd3bd5bef8630f426",
-    "walk-before.json": "a565052fdfd56859405881bcf87663643f9db6f60eb38af472b1681a9e8d43ce"
+    "model-before.glb": "c0ce081bcecf69f5d9383527efe21bafa32426e9bc3b6f2e413863dfb84940f7",
+    "walk-before.json": "0dabe894f2abdb8b75f7b05c8b1086d2210257c61d280436adea09cd7003ee2d"
    }
   },
   "building": {
@@ -47,11 +56,11 @@
     "treasury",
     "tripylon-base"
    ],
-   "triangles": 5700092,
-   "bytes": 1791780,
-   "shape": "dd8e7a00c5333bdafca858a435ed2295540d55bc8c3354ef6798094a1b608fa0",
+   "triangles": 5741746,
+   "bytes": 1616460,
+   "shape": "2596bd8041efd7b2e78762a1cac7bc79dec8a43721d1b725a26d14464cb33a66",
    "files": {
-    "model-building.glb": "ddbdfd5d08d45647e40a849c87d4bbb27c1f917ff2905a8b3d24a5cd7b451074",
+    "model-building.glb": "b611b45dfd27efbaecc2c0178cc8c75a30b8bb7c0840648201ba6dcfb0d0f88c",
     "walk-building.json": "a1db85d0a474413d7ba8c81ee680d14e370dcf3ae5fb8c6cf28e2be9c576e1c1"
    }
   },
@@ -113,11 +122,11 @@
     "tripylon-frames",
     "tripylon-walls"
    ],
-   "triangles": 11618200,
-   "bytes": 4606536,
-   "shape": "ce607aca94eef5b539603a411d9251bf2367c3143e407e146ab70f773b771428",
+   "triangles": 11669826,
+   "bytes": 3983932,
+   "shape": "1154323a42c1ffda11428a6492a8c2491c060bee2b08a67713f83fd026f6dbf5",
    "files": {
-    "model-complete.glb": "810b060c911a5b32a59e1b0775ae66976bd906bda7495c59edc4c91a6074e337",
+    "model-complete.glb": "6a2716c5f9c58c3c505c3caa7d8ccc0ed05076945c6de2f025eb84295ee8e17b",
     "walk-complete.json": "fd68b6c8d4ddb60aeab87f3e38627947f0ae6fa0a33fec72405af040dc239a9e"
    }
   },
@@ -164,11 +173,11 @@
     "tripylon-walls",
     "unfinished-gate"
    ],
-   "triangles": 7417394,
-   "bytes": 3557972,
-   "shape": "fa4d1c47175ed0a64941b0d1d59118409cf638c66da22544a8918b65e3612b6d",
+   "triangles": 7622410,
+   "bytes": 3082872,
+   "shape": "e1bd9b57b0eb609dcc18cf5880f851602588e1b647bfecbf069c971dfddace22",
    "files": {
-    "model-burned.glb": "44ff141e6087ea80ebd571292e0528754bc93ce1ef26175c939e1b02a2ad88df",
+    "model-burned.glb": "8bf8116750d9390f24864c718d44d3938b63f4f089a6ff0f86062577cd18d8c6",
     "walk-burned.json": "9d205ac78290c49a699973106a501e019f8972d1784f7359894b08669eb35f2a"
    }
   }

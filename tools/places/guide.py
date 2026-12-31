@@ -24,4 +24,4 @@ def words(piece):
 
 def stamp(piece, guide):
     """Changes when the words change, or the way they are spoken."""
-    return hashlib.sha1(json.dumps([words(piece), guide['voice'], guide['pace'], guide['respell']]).encode()).hexdigest()[:12]
+    return hashlib.sha1(json.dumps([words(piece), guide['voice'], guide['pace'], guide['respell'], *([guide['reader']] if 'reader' in guide else [])]).encode()).hexdigest()[:12]
