@@ -299,6 +299,19 @@ class Models(unittest.TestCase):
 
 
 class Pages(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'needs Node')
+    def test_every_date_begins_where_one_can_walk_and_a_year_change_stays_near(self):
+        code = ("import{readFileSync as r}from'node:fs';import{Walk,crews}from'./public/places/walk.mjs';const bad=[];"
+                "for(const s of process.argv.slice(1)){const d='public/places/'+s+'/',p=JSON.parse(r(d+'place.json')),W={},at=q=>[q.start.at,...(p.path[q.id]||[]).map(t=>t.at)];"
+                "for(const q of p.phases){const n=JSON.parse(r(d+'walk-'+q.id+'.json'));crews(p,q.id,n);const w=W[q.id]=new Walk(n);w.home=q.start.at;const a=w.start(...q.start.at);"
+                "if(![0,1,2,3,4,5,6,7].some(k=>w.move(a,Math.cos(k*.785)*.1,Math.sin(k*.785)*.1)!==a))bad.push(s+' '+q.id+': no way to walk from the start')}"
+                "for(const a of p.phases)for(const b of p.phases)if(a!==b)for(const t of at(a)){const k=W[b.id].kept(W[a.id].start(...t),at(b));"
+                "if(k&&(W[b.id].ground(k.x,k.y)>k.z+2.65||!at(b).some(([x,y])=>Math.hypot(x-k.x,y-k.y)<150)))bad.push(s+' '+a.id+' to '+b.id+' at '+t)}"
+                "if(s==='shushtar'&&W.city.kept(W.bridge.start(-1125,860),at(p.phases[1])))bad.push('shushtar: the bridge spot is kept in the city')}"
+                "console.log(JSON.stringify(bad))")
+        out = subprocess.run(['node', '--input-type=module', '-e', code, *places3d.SLUGS], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), [])
+
     def test_a_road_names_the_carved_groups(self):
         for s in places3d.SLUGS:
             p = load(s)
