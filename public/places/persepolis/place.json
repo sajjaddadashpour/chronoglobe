@@ -218,6 +218,7 @@
  "phases": [
   {
    "id": "before",
+   "invite": "the hill before the palace",
    "name": "Before the palace",
    "from": null,
    "to": -519,
@@ -258,6 +259,7 @@
   },
   {
    "id": "building",
+   "invite": "the palace going up",
    "name": "Under construction",
    "from": -518,
    "to": -476,
@@ -296,6 +298,7 @@
   },
   {
    "id": "complete",
+   "invite": "the palace, finished",
    "name": "Complete",
    "from": -475,
    "to": -331,
@@ -335,6 +338,7 @@
   },
   {
    "id": "burned",
+   "invite": "what the fire left",
    "name": "Burned",
    "from": -330,
    "to": null,
@@ -2032,7 +2036,7 @@
    "what": "Stone frames. In the north doors the king receives a report under his canopy, above five rows of ten guards. In the south doors his throne rests on rows of men. In the side doors a hero fights monsters. Two colossal bulls stand at the porch.",
    "assumed": [
     "The door carvings are our own work, shaped in 3D and pressed into relief: who stands where, and what each holds, follows Schmidt's plates. Faces, folds and patterns are ours. The bulls are modelled anew.",
-    "The south doors are simpler here than the real ones: the symbol of the god floating above the king is left out.",
+    "The south doors are simpler here than the real ones: the winged figure above the king, often read as the god Ahuramazda, is left out.",
     "The ground behind the door carvings is left as bare stone: we read of no paint found on it.",
     "The paint. Where the blue lay on the bulls, and the red and gold, are our guess. The menu can show bare stone instead."
    ],
@@ -7601,7 +7605,7 @@
       -11
      ]
     ],
-    "text": "Two men pull a cord tight, along the line where the western wall will stand. A man from the court shows them the way. Later Darius had words cut into the southern wall: on this terrace no palace had stood before him, and he built it by the grace of Ahuramazda. He ended with a wish, that nobody should ever think ill of it. Now choose the next date, and watch his palace grow.",
+    "text": "Two men pull a cord tight, along the line where the western wall will stand. A man from the court shows them the way. Later Darius had words cut into the southern wall: on this terrace no palace had stood before him, and he built it by the grace of Ahuramazda. He ended with a wish, that nobody should ever think ill of it. Now watch his palace grow.",
     "elements": [
      "hill-people",
      "survey"

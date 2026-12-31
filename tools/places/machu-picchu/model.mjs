@@ -1,11 +1,12 @@
 // Machu Picchu about 1450: a king's estate on a ridge, with the city, its terraces and the mountains round it; and the ruin of today.
 // The plan is mapped (plan.json), the heights are worked out in terrain.py. Sources, labels and guesses are in place.json.
 import { materials as plants } from '../plants.mjs';
-import { draw, faces, land, mountains, natural, paving, plan, ridge, toCut, toWay } from './land.mjs';
+import { draw, faces, land, mountains, natural, paving, plan, toCut, toWay } from './land.mjs';
 import { byNumber, goods, house } from './houses.mjs';
 import { grow } from './plants.mjs';
-import { boulders, setClear, temples } from './temples.mjs';
+import { setClear, temples } from './temples.mjs';
 import { life } from './life.mjs';
+import { before, materials as older } from './before.mjs';
 import { rooms } from './rooms.mjs';
 
 const leaf = plants.leaf, stone = (surface, colour, more = {}) => ({ colour, surface, rough: .9, ...more });
@@ -25,8 +26,9 @@ export const QUARTERS = {
   upper: [140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172],
   doors: [35, 36, 37, 38, 47, 48, 49, 51, 52, 53, 58, 59, 60, 61, 62, 63, 75, 76], north: [33, 34, 39, 40, 41, 42, 43, 44, 45, 46, 50, 54, 55, 56, 57], craft: [64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74], lower: [82, 83, 84, 89, 90, 91, 92, 93, 94, 95, 96, 97, 158, 162], stores: [133, 134, 135, 136, 137, 138, 139],
 };
+export const added = { before: older };
 export function build(S) {
-  natural(S.phase === 'before'); if (S.phase === 'before') { ridge(S); mountains(S); setClear(() => 99); boulders(S); grow(S); return; }
+  natural(S.phase === 'before'); if (S.phase === 'before') { before(S); return; }
   const ruin = S.phase === 'after'; draw(S); faces(S, ruin); paving(S); mountains(S); setClear((x, y) => Math.min(toWay(x, y), ...plan.houses.map(h => Math.hypot(h.x - x, h.y - y) - h.long / 2 - 1), Math.hypot(x - 28, y + 47) - 3.4)); const F = temples(S), built = {};
   for (const [el, L] of Object.entries(QUARTERS)) for (const n of L) { const h = byNumber.get(n); if (!h) throw new Error(`no house ${n}`); built[n] = house(S, h, { el, ...(rooms.shape[n] || {}) }); if (!ruin && !rooms.shape[n]?.own) goods(S, 'household', built[n], n); }
   S.nav.mask = mask(); grow(S); if (!ruin) life(S, rooms.fill(S, built, F));

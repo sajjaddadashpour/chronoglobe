@@ -60,16 +60,20 @@ def stamp(folder):
     return STAMPS[folder]
 
 
+def link(url, text):
+    return f'<a href="{E(url)}">{text}</a>' if url else text  # a source on paper only has no address
+
+
 def about(p, url):
     src = {s['id']: s for s in p['sources']}
     rows = ''.join(
         f'<tr><td>{E(e["name"])}<br><span class="fine">{E(p["evidence_kinds"][e["evidence"]])}</span></td>'
         f'<td><span class="chip k-{E(e["label"])}">{E(labels.NAMES[e["label"]])}</span></td><td>'
-        + '<br>'.join(f'{E(s["says"])} <a href="{E(src[s["id"]]["url"])}">[{list(src).index(s["id"]) + 1}]</a>' for s in e['sources'])
+        + '<br>'.join(f'{E(s["says"])} ' + link(src[s["id"]]["url"], f'[{list(src).index(s["id"]) + 1}]') for s in e['sources'])
         + (f'<br><span class="fine">Our estimate: {E(" ".join(e["assumed"]))}</span>' if e.get('assumed') else '') + '</td></tr>'
         for e in p['elements'])
     state = {'yes': '', 'excerpt': ' Read in part.', 'no': ' Not opened yet; nothing here rests on it.'}
-    sources = ''.join(f'<li><a href="{E(s["url"])}">{E(s["cite"])}</a>.{state[s["opened"]]} <span class="fine">{E(s.get("note", ""))}</span></li>' for s in p['sources'])
+    sources = ''.join(f'<li>{link(s["url"], E(s["cite"]))}.{state[s["opened"]]} <span class="fine">{E(s.get("note", ""))}</span></li>' for s in p['sources'])
     left = ''.join(f'<li>{E(x["name"])}: {E(x["why"])}</li>' for x in p['not_shown'])
     phases = ''.join(f'<li><a href="?year={x["year"]}">{E(x["date"])}</a>: {E(x["text"])}</li>' for x in p['phases'])
     return (f'<h1>{E(p["name"])} in 3D</h1><p>{E(p["summary"])}</p><p>{E(p["frame"]["placement"]["why"])}</p>'
@@ -91,7 +95,7 @@ def page(slug):
             '<noscript><style>body{overflow:auto}#about{display:block;position:static;max-height:none;margin:24px auto}.js{display:none!important}</style></noscript></head>'
             f'<body data-place="{E(slug)}" data-files="{stamp(slug)}" data-surfaces="{stamp("surfaces")}"><canvas id="view" class="js" tabindex="0" aria-label="3D view of {E(p["name"])}. Arrow keys walk and turn."></canvas>'
             f'<header id="head" class="sheet js"><a id="back" href="/">Back to the globe</a><h1>{E(p["name"])}</h1><p id="phase"></p></header>'
-            '<div id="tools" class="js"><button id="tour" class="btn" type="button" aria-pressed="false">Guided path</button><button id="begin" class="btn" type="button" hidden>Start from the beginning</button>'
+            '<div id="tools" class="js"><button id="tour" class="btn" type="button">Guided path</button><button id="begin" class="btn" type="button" hidden>Start from the beginning</button>'
             '<button id="more" class="btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">…</button></div>'
             '<section id="menu" class="sheet js" aria-label="Menu" hidden><button class="shut" type="button" aria-label="Close">×</button>'
             '<div class="switches"><button id="ear" class="btn" type="button" aria-pressed="false">Sound off</button>'
@@ -107,7 +111,7 @@ def page(slug):
             '<p id="heard" class="js" hidden></p>'
             '<section id="stop" class="sheet js" aria-label="Guided path" hidden></section><button id="unveil" class="btn js" type="button" hidden>Show the text</button>'
             f'<section id="intro" class="sheet js" hidden><h2>Walk through {E(p["name"])}</h2><p id="when"></p><p id="parts" hidden></p><button id="goon" class="btn main" type="button" hidden></button><div id="tales" hidden></div>'
-            '<p id="says" class="soft" hidden></p><div class="row"><button id="guide" class="btn main" type="button">Start from the beginning</button><button id="here" class="btn" type="button" hidden></button><button id="explore" class="btn" type="button" aria-expanded="false" hidden>Explore stories</button><button id="free" class="btn" type="button">Walk freely</button><button id="hark" class="btn" type="button" aria-pressed="false">Turn sound on</button></div>'
+            '<p id="says" class="soft" hidden></p><div class="row"><button id="guide" class="btn main" type="button">Walk with the guide</button><button id="here" class="btn" type="button" hidden>Start from the beginning</button><button id="explore" class="btn" type="button" aria-expanded="false" hidden>Explore stories</button><button id="free" class="btn" type="button">Walk freely</button><button id="hark" class="btn" type="button" aria-pressed="false">Turn sound on</button></div>'
             '<p id="thumbs">Slide your left thumb to walk and your right thumb to look. Tap a wall or a round mark to learn about it.</p>'
             '<dl><dt>Walk</dt><dd>W A S D or arrow keys, Shift to run. On a phone, slide your left thumb.</dd><dt>Look</dt><dd>Drag. On a phone, slide your right thumb.</dd>'
             '<dt>Ask</dt><dd>Tap any wall or column for its source and label. Tap a round mark for the real piece in a museum, or a text to read.</dd>'
@@ -122,6 +126,8 @@ def route(path):
     """(status, content_type, body_or_location), or None if the path is not a 3D place."""
     if path == '/places/list.json':
         return 200, 'application/json', LIST
+    if path in ('/places', '/places/'):  # the places are chosen on the globe
+        return 301, 'location', '/'
     m = re.fullmatch(r'/place/([a-z0-9-]+)/3d(/?)', path)
     if not m or m.group(1) not in SLUGS:
         return None

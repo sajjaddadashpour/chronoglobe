@@ -1,15 +1,16 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/lanse-aux-meadows/place.json": "2559dc13dfe95324af653a7e2b056acfe2389da7c7382e83b0a9dce564879048",
+  "public/places/lanse-aux-meadows/place.json": "31c47eb0c0b12e0c2e297db839bd0026683d821942f88f3a67023b7aaea031d8",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/lanse-aux-meadows/model.mjs": "88f0d97798363bb8c552b598611d53917f481aceec15cedbd678d3e5fed17311",
+  "tools/places/lanse-aux-meadows/model.mjs": "bdabfaf3e5e36dc25bea779d244a1d7898f06ccac652b36d0454d8ec01d1e840",
   "tools/places/lanse-aux-meadows/terrain.json": "4737e5e05150cb07ee2fee781b5916f4349da63792b54ba8f6b2aa87682086eb",
   "public/places/lanse-aux-meadows/reliefs.json": "2248a24a5031ec4491dd341b3dd33a9ecad82c6536edc5c6220bcf4c477fb8a1",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
+  "tools/places/lanse-aux-meadows/before.mjs": "42f74ed5144eb6ad7041f059231f6daf3fde948c2aa2a5004b0116c8274662aa",
   "tools/places/lanse-aux-meadows/boats.mjs": "dc6f2eba5bb2a37eb53cf5e91083e5592f858dbf05fc6c5c1191106ebc0ee483",
-  "tools/places/lanse-aux-meadows/land.mjs": "32c481b0f2022fe0b8f325c7d5c7bb9f139a61734453d97331340a8ae475e955",
+  "tools/places/lanse-aux-meadows/land.mjs": "69c0b937179301fe995d32c078a58e26a10e2ff7c9c501f80fd0c043afcab43d",
   "tools/places/lanse-aux-meadows/life.mjs": "e8baf675f8a0f76011fc4ef3aca01e3748f6ef00e8eee84fc616c67050259b18",
   "tools/places/lanse-aux-meadows/plan.json": "ee33745366da27f6fc775680e0c8cb50d9bc103a0eb98f4864ebbc315e83f305",
   "tools/places/lanse-aux-meadows/things.mjs": "e3e5ab80257f303d50b69bb7b1f63d04da83e9441dcc7752336a537befe25195",
@@ -20,17 +21,20 @@
    "elements": [
     "bog",
     "brook",
+    "fire-bed",
     "land",
+    "marked-fir",
     "shore",
+    "south-camp",
     "woods"
    ],
-   "triangles": 5003622,
-   "bytes": 1004964,
-   "shape": "1802a5502d7dda4e5a447a7df3c3778468d348bc24351f61067de09404cfdfc3",
+   "triangles": 5077462,
+   "bytes": 1155296,
+   "shape": "7700ec66a85cee994f29aaec95825213ca898f2bbb14599e233a70a905451289",
    "files": {
-    "model-before.glb": "73a5f7b2086cc8edfa2bfea5f39f289d2a50d7636a7337cf7b3bb27c01ad20ae",
-    "walk-before.json": "202ddfc1ec36002c264926d8d938e6f71b6ffc7c3e5d8b75dba6acf0a4a6d77e",
-    "nature-before.bin.gz": "5adcd6f6550456d0f2ba1a086b9ca3361c828e1a81de80d827f8881a4e549d73"
+    "model-before.glb": "3fbb067bf8616ad9c413538b5dccac78333cfca4455e741281c35de7232b914f",
+    "walk-before.json": "cd09e68b613f5c23816deec1b442128a62f362bf277ed45720ddaacc42b90b31",
+    "nature-before.bin.gz": "ecda3269d47e694e36be2f375bb36bcd3d5321c53e15b86b4c72cefec5c83cea"
    }
   },
   "complete": {
@@ -62,10 +66,10 @@
     "yard"
    ],
    "triangles": 5800490,
-   "bytes": 4132624,
+   "bytes": 3538860,
    "shape": "32432a1d592e9512af3ca59296021aa0d457e1c23bc848f10b6b5e0666c394fc",
    "files": {
-    "model-complete.glb": "1fca9eb9b6fb94fcc248f4d50d4524a87841238fcdad594dd7804dab7e64d2e0",
+    "model-complete.glb": "d3d85676ec070ce7fcdd677eef278b9c6f1d9ed9012ea4d530d1620bc34e1af0",
     "walk-complete.json": "5925c92f95d41e64db3b3d55ed91c74aaa6c61284e3ca64b33cec700046a2fbc",
     "nature-complete.bin.gz": "6b76bbb11f11075f9814b9ebd72e33c255f866a211fbdb5728c5d243c4deeddd"
    }
@@ -87,10 +91,10 @@
     "woods"
    ],
    "triangles": 1761618,
-   "bytes": 959988,
+   "bytes": 881964,
    "shape": "02d1812ba463dd0b94c17a4e0b4be25f7508f37cb332f32fade88938b02082cd",
    "files": {
-    "model-after.glb": "2a4067ef14c95dabe2491041ab8a609788218d64a78367c29c9425d5ef9af6c2",
+    "model-after.glb": "176a873d66d791d11f3e19a8f8ca7356bebb536b29d4ff834fb08ada5febb367",
     "walk-after.json": "d1d0cee896301ad19fd3cc35e08751d92de90c6f20a6c2c543025a218daa9297",
     "nature-after.bin.gz": "f58a118befd0862e563730bb6b421724070f0d6d03f242b9b87316a9f1917b67"
    }
