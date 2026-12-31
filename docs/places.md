@@ -233,7 +233,6 @@ the rest of the menu steps aside so the change can be seen.
 - **Listen, Read, Look** stand in every caption, always in sight. Listen: the words pass by as captions. Read: the whole text. Look: one line with the title, the voice goes on and the picture is free; from there
   "Hide everything" leaves the picture alone, with one button (or Escape) to bring all back. The line above the title counts: part 1 of 4, stop 3 of 12.
 - **`sure` on a stop**: one short line under the title that says what is written down, what is rebuilt and what is imagined, such as "Documented event · Reconstructed hall · Imagined figure". A tap opens the `know` of the stop.
-- **Check every flight before anyone walks a place**: start the server, then `node tools/qa/flights.cjs <slug> --port <port>`. It fails if an opening flight goes through something drawn.
 - **`welcome`** in place.json: `{text, guide, begin, free}`, the words of the first card and of its three buttons (the guide, all dates in order of time, walking freely).
 - **`stay: true`** in place.json: who walks freely and taps another date stays on the spot and keeps the direction, and the old time melts into the new one. `Walk.kept(…, loose)` finds the ground of that date, at most six metres aside.
 - **People who stay where they are but are alive**: `S.troupes.push({ path: [[x, y, z], [a step ahead]], speed: 0, idle, who: [[shape, 0, 0]] })`. idle 1: looks about; 2: treads a board; 3: works, bending; 4: dances. See `lively` in `todaiji/life.mjs`.
