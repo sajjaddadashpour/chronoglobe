@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { carve as cut3, Geo, random } from '../lib.mjs';
 import { before, materials as early } from './before.mjs'; // '../nature.mjs' draws its ground
 import { carry, drift, hand, Mass, noise } from './hand.mjs';
+import { around, house } from './houses.mjs'; // the compounds and temples of the city
 import { sun as front, materials as close, settle } from './sun.mjs'; // the Pyramid of the Sun from close by
 
 export const materials = {
@@ -184,15 +185,10 @@ export function build(S) {
 
   byHand(S, mass, .035);
 
-  // ---------- neighbouring compounds: three simple shapes on a regular grid (an illustration, not a plan) ----------
-  const block = k => () => {
-    const w = 28, yards = [[[-8, 8, -8, 8], [14, 22, 12, 21], [-22, -14, -20, -12]], [[-18, -4, -6, 9], [8, 20, -18, -8], [9, 17, 10, 20]], [[-6, 10, 2, 17], [-21, -13, -19, -9], [6, 16, -20, -12]]][k];
-    return carve([[-w, w, -w, w, 0, 4], [-w, w, -w, -w + .4, 4, 4.4], [-w, w, w - .4, w, 4, 4.4], [-w, -w + .4, -w, w, 4, 4.4], [w - .4, w, -w, w, 4, 4.4], ...(k ? [[-27, -19, 14, 26, 4, 5.2]] : [[16, 26, -26, -14, 4, 5.4]])], yards.map(y => [...y, .3, 9])).geo;
-  }, rnd = random(500), redBand = () => { const g = new Geo(), w = 28; for (const q of [[-w - .03, w + .03, -w - .03, -w], [-w - .03, w + .03, w, w + .03], [-w - .03, -w, -w, w], [w, w + .03, -w, w]]) g.box(...q, -.5, 1.15); return g; };
-  for (let i = -4; i <= 4; i++) for (let j = -5; j <= 5; j++) {
-    if (!i && !j || i === 1 && j === 0) continue; // the house itself, and an open plot east of it
-    const k = Math.floor(rnd() * 3), x = 5.4 + i * 60.5, y = .5 + j * 60.5, turn = Math.floor(rnd() * 4) * Math.PI / 2;
-    const z = Math.min(...[-28, 28].flatMap(a => [-28, 28].map(b => height(x + a, y + b)))); S.put('neighbours', 'plaster', 'block' + k, block(k), { x, y, z, rot: turn }); S.put('neighbours', 'redplaster', 'redband', redBand, { x, y, z, rot: turn }); S.solid(x - 28, x + 28, y - 28, y + 28, z - .1, z + 4.3);
+  // ---------- neighbouring compounds: three plans of our own, where the survey map shows buildings (an illustration, not a plan) ----------
+  const rnd = random(500); for (let i = 0; i < 194; i++) rnd(); // so that the plants below stay where they were
+  for (const { x, y, kind, rot, s } of around()) {
+    const r = 28 * s, z = Math.min(...[-r, r].flatMap(a => [-r, r].map(b => height(x + a, y + b)))); house(S, 'neighbours', kind, { x, y, z, rot, s: [s, s, 1] }); S.solid(x - r, x + r, y - r, y + r, z - .1, z + 4.3);
   }
 
   // ---------- plants and household things (illustration) ----------

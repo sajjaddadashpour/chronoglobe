@@ -39,6 +39,11 @@ def problems(p):
         a, points = x['start'].get('above'), lambda v: isinstance(v, list) and len(v) == 3 and all(isinstance(q, (int, float)) for q in v)
         if a is not None and not (points(a.get('from')) and points(a.get('look')) and points(a.get('over', a['look'])) and a['from'][2] > a['look'][2] and 4 <= a.get('secs', 11) <= 20):
             out.append(f'phase {x["id"]}: the opening flight needs from, look (x, y, z; from the higher one) and 4 to 20 secs')
+    for ph, stops in p['path'].items():
+        for x in stops:
+            way = x.get('by')
+            if way is not None and not (x.get('above') and way and all(isinstance(v, list) and len(v) == 3 and all(isinstance(q, (int, float)) for q in v) for v in way) and 4 <= x.get('secs', 9) <= 20):
+                out.append(f'path {ph}, {x["title"]}: a way through the air (by) needs above, points x, y, z and 4 to 20 secs')
     if 'opens' in p and not p['path'].get(p['opens']):
         out.append('opens must name a time with a guided path')
     ids = [e['id'] for e in p['elements']]
@@ -125,6 +130,7 @@ class PlaceFiles(unittest.TestCase):
         self.assertIn('free pictures', broken(lambda e, p: p['finds'][2]['museum'].update(rights='')))
         self.assertIn('opens must name', broken(lambda e, p: p.update(opens='nowhere')))
         self.assertIn('opening flight', broken(lambda e, p: p['phases'][1]['start'].update(above={'from': [0, 0, 300], 'look': [0, 0]})))
+        self.assertIn('through the air', broken(lambda e, p: next(iter(p['path'].values()))[1].update(above=70, by=[[0, 0]])))
         self.assertIn('gap', broken(lambda e, p: p['phases'][1].update(to=-480)))
 
     def test_site_card_exists(self):
