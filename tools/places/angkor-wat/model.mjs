@@ -25,7 +25,7 @@ export const materials = {
 
 // The same stone, older: new and pale while it is being built, greyer after four centuries, dark with lichen after nine. The wooden ceilings are gone today, and the eye meets stone.
 const stone = (a, b, c, d, e) => ({ sandstone: { colour: a, surface: 'ashlar', rough: .9 }, smooth: { colour: b, surface: 'limestone', rough: .84 }, roof: { colour: c, surface: 'limestone', rough: .94 }, laterite: { colour: d, surface: 'masonry', rough: .97 }, ...(e ? { carving: { ...materials.carving, colour: e } } : {}) });
-export const added = { queen: stone('cfcfc6', 'cfcdc4', 'b2b2a8', 'a5786a'), after: { ...stone('b4b2a8', 'bdb8ac', '8b8b84', '8f6c5c'), wood: { colour: '9c978c', surface: 'limestone', rough: .95 } } };
+export const added = { queen: { ...stone('cfcfc6', 'cfcdc4', 'b2b2a8', 'a5786a'), wood: { colour: '74523a', surface: 'cedar', rough: .75 } }, after: { ...stone('b4b2a8', 'bdb8ac', '8b8b84', '8f6c5c'), wood: { colour: '9c978c', surface: 'limestone', rough: .95 } } };
 
 
 // How finely light is stored for each part, in metres a point; 0 for the grid alone.

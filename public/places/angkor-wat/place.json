@@ -35,13 +35,13 @@
    "text": "Angkor, the capital of the Khmer kings, in what is now Cambodia. King Suryavarman the Second is having a temple built for the god Vishnu. The work began about ten or fifteen years ago.",
    "start": {
     "at": [
-     9.4,
-     -424.5
+     9.0,
+     -437.6
     ],
     "look": [
-     14,
-     -440,
-     0
+     16,
+     -452,
+     -1.2
     ],
     "above": {
      "from": [
@@ -547,7 +547,6 @@
    "what": "One carved panel about 90 m long and 2 m high. From left to right: the king's audience on a mountain with the palace women below, the army and its chiefs on elephants, the king on his elephant, the priests with the sacred fire, and the allied troops at the head.",
    "assumed": [
     "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
-    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "The exact place of each group along the wall. The palace women stand at the left end and the officer with the plumed troops near the right end, as on the real wall. The rest of the order is ours.",
     "How far to the right the king sits in the upper row, and the heights of the two rows there.",
     "How dark the ground between the figures is. We gave it more shade, because our depth misses most of the small, deep-cut leaves that cover it."
@@ -610,7 +609,6 @@
    },
    "assumed": [
     "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
-    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "Everything in these stretches. They repeat carvings from other parts of the same wall."
    ]
   },
@@ -654,7 +652,6 @@
    "label": "confirmed",
    "what": "Three more carved walls of the first gallery and the wall of heavens and hells: the Sea of Milk in the east, two great battles in the west, and the judgement of the dead in the south.",
    "assumed": [
-    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "The exact place of each scene along its wall. The main scenes stand in the order that Glaize describes.",
     "The height of 2.4 m. Glaize gives about 2 m for all the carved walls; we filled the space between base and cornice."
@@ -700,7 +697,6 @@
    "label": "unconfirmed-lead",
    "what": "The real walls are carved from end to end, and no two stretches are the same. We have straight pictures of about 65 metres of these four walls. Between them the same panels stand again, some turned round.",
    "assumed": [
-    "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "Every figure. We carved the wall anew, after the real one and the descriptions of it. The scenes, their order and the way of carving follow the real wall. No figure is a copy.",
     "Everything in these stretches. They repeat carvings from other parts of the same wall."
    ],
@@ -1441,9 +1437,127 @@
     "queen": "absent",
     "after": "standing"
    }
+  },
+  {
+   "id": "monks",
+   "building": "later",
+   "name": "Monks and novices",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Monks and novices who pray, teach and walk to the temple.",
+   "assumed": [
+    "Their number, their places and the exact cut and colour of their robes. Buddhist monks have lived beside this temple for centuries."
+   ],
+   "sources": [
+    {
+     "id": "park",
+     "says": "The head monk of a temple beside Angkor Wat speaks about living there."
+    },
+    {
+     "id": "carter2019",
+     "says": "Buddhist use of the temple through these centuries."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "standing",
+    "after": "standing"
+   }
   }
  ],
  "not_shown": [
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
   {
    "name": "The corner rooms, one wall and the heavenly women",
    "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
@@ -1540,6 +1654,7 @@
   "housework",
   "land",
   "monastery",
+  "monks",
   "mound",
   "now",
   "offering",
@@ -2255,7 +2370,8 @@
    "kind": "text",
    "name": "The sun on the tower",
    "phases": [
-    "complete"
+    "complete",
+    "after"
    ],
    "at": [
     -167.6,
@@ -2285,6 +2401,257 @@
      "en"
     ]
    ]
+  },
+  {
+   "id": "indra",
+   "kind": "text",
+   "name": "Fingers of a god",
+   "phases": [
+    "building"
+   ],
+   "at": [
+    -5.9,
+    -113.75,
+    0.5
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 9,
+   "label": "debated",
+   "lines": [
+    [
+     "Indra",
+     "The god who, in the story, built this temple in one night with his architect.",
+     "en"
+    ]
+   ],
+   "text": [
+    "The holes are so round and so deep that people looked for a story. The fingers of Indra pressed them, some say, when the stone was still soft like clay.",
+    "Archaeologists see the marks of wooden rods. Both explanations are told at Angkor today."
+   ],
+   "sources": [
+    {
+     "id": "holes",
+     "says": "The size and use of the holes, and the story."
+    }
+   ]
+  },
+  {
+   "id": "laterite",
+   "kind": "text",
+   "name": "A stone like a sponge",
+   "phases": [
+    "building"
+   ],
+   "at": [
+    -31.5,
+    -91.4,
+    1.2
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 9,
+   "label": "confirmed",
+   "lines": [
+    [
+     "Laterite",
+     "Soft when it is dug, hard after some time in the air.",
+     "en"
+    ]
+   ],
+   "text": [
+    "It is cut from the ground with simple tools and then left to dry. It is too rough to carve, so it does the heavy work inside, where nobody will see it."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "On the building stones of Angkor."
+    }
+   ]
+  },
+  {
+   "id": "syam-date",
+   "kind": "text",
+   "name": "Why a stone sinks and a raft does not",
+   "phases": [
+    "building"
+   ],
+   "at": [
+    14.2,
+    -447.5,
+    -0.6
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 12,
+   "label": "debated",
+   "lines": [
+    [
+     "34 kilometres",
+     "The shorter way from the quarries, by canal and river.",
+     "en"
+    ]
+   ],
+   "text": [
+    "The way that people used to imagine went down the river to the great lake and back up again, about ninety kilometres. Old canals seen from space show a way of about thirty four.",
+    "A shorter way means more journeys in one dry season."
+   ],
+   "sources": [
+    {
+     "id": "uchida2013",
+     "says": "Compares the two ways."
+    }
+   ]
+  },
+  {
+   "id": "eight-september",
+   "kind": "text",
+   "name": "A Wednesday in 1546",
+   "phases": [
+    "queen",
+    "after"
+   ],
+   "at": [
+    99.8,
+    60.5,
+    5.6
+   ],
+   "face": [
+    1,
+    0
+   ],
+   "reach": 9,
+   "label": "confirmed",
+   "lines": [
+    [
+     "8 September 1546",
+     "The day on which the work on these walls began again.",
+     "en"
+    ]
+   ],
+   "text": [
+    "The words name a king who ordered the work, and a craftsman, Brah Mahadhara. It is one of the few times that a maker is named in this temple.",
+    "The second text gives the end of the work, in 1564."
+   ],
+   "sources": [
+    {
+     "id": "kim",
+     "says": "The two inscriptions, their dates and names."
+    }
+   ]
+  },
+  {
+   "id": "topknot",
+   "kind": "text",
+   "name": "Ash and lacquer",
+   "phases": [
+    "queen"
+   ],
+   "at": [
+    -7.3,
+    0.65,
+    21.1
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 9,
+   "label": "debated",
+   "lines": [
+    [
+     "Metteyya",
+     "The Buddha who is still to come.",
+     "en"
+    ]
+   ],
+   "text": [
+    "Lacquer is the juice of a tree. It dries black and hard, and gold leaf holds on it. Mixed with ash it becomes a paste that fills and shapes.",
+    "She asks to be born again as a man of learning and virtue when the next Buddha comes. That is how the wish was often made in her time."
+   ],
+   "sources": [
+    {
+     "id": "walker",
+     "says": "Her act and her wish, translated and explained."
+    }
+   ]
+  },
+  {
+   "id": "flag",
+   "kind": "text",
+   "name": "On every flag",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -279.4,
+    57,
+    -0.4
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 14,
+   "label": "confirmed",
+   "lines": [
+    [
+     "Angkor Wat",
+     "“The city that is a temple.”",
+     "en"
+    ]
+   ],
+   "text": [
+    "Flags of a kingdom, of republics and of a time under the United Nations came and went. Nearly all of them showed these towers, with three or with five of them.",
+    "The name itself is younger than the temple. Its first name is not known."
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "On the name and the towers."
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "kind": "text",
+   "name": "A number for every stone",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    122.4,
+    35.2,
+    0.5
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 9,
+   "label": "confirmed",
+   "lines": [
+    [
+     "Anastylosis",
+     "Taking a building apart and putting it together again with its own stones.",
+     "en"
+    ]
+   ],
+   "text": [
+    "Before a stone is moved, it is drawn, photographed and numbered. Lost pieces are looked for in the grass around. Only where nothing is left does new stone come in, and it is left plain so that everyone can see it."
+   ],
+   "sources": [
+    {
+     "id": "apsara",
+     "says": "Reports of repairs in 2023, 2024 and 2025."
+    }
+   ]
   }
  ],
  "path": {
@@ -2293,13 +2660,13 @@
     "id": "landing",
     "title": "Stone from the mountain",
     "at": [
-     9.4,
-     -424.5
+     15.2,
+     -444.5
     ],
     "look": [
-     15.5,
-     -440,
-     -0.6
+     23.0,
+     -458,
+     -3.0
     ],
     "via": [],
     "lens": 1,
@@ -2326,24 +2693,32 @@
     ],
     "via": [
      [
-      12,
-      -416
+      16.18,
+      -399.47
      ],
      [
-      12,
-      -394
+      16.68,
+      -354.47
      ],
      [
-      14,
-      -300
+      18.18,
+      -309.47
      ],
      [
-      14,
-      -200
+      18.18,
+      -264.47
      ],
      [
-      10,
-      -160
+      18.18,
+      -219.47
+     ],
+     [
+      18.18,
+      -174.47
+     ],
+     [
+      9.18,
+      -137.47
      ]
     ],
     "lens": 1,
@@ -2359,28 +2734,15 @@
     "id": "holes",
     "title": "Holes the size of a toe",
     "at": [
-     -4,
-     -114.9
+     -5.2,
+     -115.3
     ],
     "look": [
-     -4,
-     -112.2,
-     0.45
+     -5.9,
+     -113.2,
+     0.5
     ],
-    "via": [
-     [
-      10,
-      -148.5
-     ],
-     [
-      4,
-      -140
-     ],
-     [
-      4,
-      -122
-     ]
-    ],
+    "via": [],
     "lens": 1.25,
     "text": "Look at the small round holes in these blocks. Workers put short wooden rods into them, and tied their ropes to the rods. When the stone lay in its place, the holes had no more use, and many can still be seen. An old story explains them in another way. The god Indra built this temple, it says, and the holes are the marks of his fingers.",
     "elements": [
@@ -2401,12 +2763,7 @@
      -106.6,
      0.95
     ],
-    "via": [
-     [
-      -14,
-      -115.2
-     ]
-    ],
+    "via": [],
     "lens": 1.1,
     "text": "Between these stones there will be nothing to hold them, no mortar at all. So they must fit. The upper block is pushed to and fro on the lower one, with sand and water, until the two faces match. It takes hours. The joint will be so fine that after nine hundred years it is hard to slip a sheet of paper into it.",
     "elements": [
@@ -2427,12 +2784,7 @@
      -83,
      4.6
     ],
-    "via": [
-     [
-      -31,
-      -104
-     ]
-    ],
+    "via": [],
     "lens": 1,
     "text": "Read this gallery from right to left. On the right there is only red laterite, a rough stone full of holes. It makes the inside. Then comes a skin of grey sandstone. On the left the wall is up, and the first pillars stand. That wall is smooth and empty. Masons built it, and they will probably never meet the people who carve it.",
     "elements": [
@@ -2446,32 +2798,15 @@
     "id": "nobody",
     "title": "Who were they?",
     "at": [
-     7.2,
-     -151.5
+     5.6,
+     -148.4
     ],
     "look": [
      14,
      -122,
      3
     ],
-    "via": [
-     [
-      -22,
-      -112
-     ],
-     [
-      -6,
-      -117
-     ],
-     [
-      4,
-      -124
-     ],
-     [
-      4,
-      -140
-     ]
-    ],
+    "via": [],
     "lens": 1,
     "text": "We know the king by name. We know his battles and his titles. About the people on this ramp we know nothing. Were they farmers who came after the harvest? Were they paid, or called, or forced? How many were hurt? No stone tells it. So when someone says how many workers there were, ask how they know.",
     "elements": [
@@ -2494,36 +2829,24 @@
     ],
     "via": [
      [
-      15.5,
-      -150
-     ],
-     [
-      13.4,
-      -140
-     ],
-     [
-      13.2,
-      -120
-     ],
-     [
-      13.2,
-      -80
-     ],
-     [
-      14.6,
-      -54
+      13.1,
+      -144.9
      ],
      [
       14.1,
-      -44
+      -99.9
      ],
      [
       14.1,
-      -34
+      -54.9
      ],
      [
-      8,
-      -28
+      9.6,
+      -30.4
+     ],
+     [
+      3.1,
+      -17.9
      ]
     ],
     "lens": 1,
@@ -2539,32 +2862,15 @@
     "id": "empty-corner",
     "title": "The last corner",
     "at": [
-     47.4,
-     22
+     45.4,
+     21
     ],
     "look": [
      99,
      56,
      2.5
     ],
-    "via": [
-     [
-      8,
-      -28
-     ],
-     [
-      24,
-      -13
-     ],
-     [
-      32,
-      0
-     ],
-     [
-      42,
-      14
-     ]
-    ],
+    "via": [],
     "lens": 1.7,
     "text": "Look down to the far corner, in the north-east. There the walls have hardly left the ground. Remember that corner. It will be built, but it will stand smooth and empty, long after the king and his masons are gone. A work as large as this is never the work of one life.",
     "elements": [
@@ -2609,28 +2915,20 @@
     ],
     "via": [
      [
-      -178,
-      -0.4
+      -131,
+      -24.5
      ],
      [
-      -165,
-      -0.4
+      -105,
+      -25.5
      ],
      [
-      -140,
-      -0.4
+      -99.5,
+      -51
      ],
      [
-      -104,
-      -0.4
-     ],
-     [
-      -99.9,
-      -4
-     ],
-     [
-      -99.9,
-      -30
+      -100,
+      -55
      ]
     ],
     "lens": 1,
@@ -2659,16 +2957,7 @@
      46.8,
      5.3
     ],
-    "via": [
-     [
-      -99.9,
-      -30
-     ],
-     [
-      -99.9,
-      30
-     ]
-    ],
+    "via": [],
     "lens": 1,
     "text": "The demon king Ravana stole Sita, the wife of Prince Rama. Now an army of monkeys helps Rama to win her back. They wrestle, bite, and throw rocks and trees. Ravana stands on his war chariot. Count his heads and his arms.",
     "elements": [
@@ -2697,12 +2986,12 @@
     ],
     "via": [
      [
-      -99.9,
-      30
+      -99.2,
+      2
      ],
      [
-      -99.9,
-      -0.4
+      -83.7,
+      0
      ]
     ],
     "lens": 1,
@@ -2724,32 +3013,7 @@
      0,
      22.5
     ],
-    "via": [
-     [
-      -78,
-      -0.2
-     ],
-     [
-      -74.6,
-      -0.2
-     ],
-     [
-      -60,
-      -0.2
-     ],
-     [
-      -48,
-      -0.2
-     ],
-     [
-      -30,
-      0
-     ],
-     [
-      -17,
-      0
-     ]
-    ],
+    "via": [],
     "lens": 1,
     "text": "We are at the top, under the highest tower. The room in the middle is small, less than five metres wide. This is what all the stone outside is for. Here stands Vishnu, who keeps the world in balance. In his four hands he holds a disc, a shell, the earth and a club. Only a few people were ever allowed to stand where you stand now.",
     "elements": [
@@ -2795,44 +3059,32 @@
     ],
     "via": [
      [
-      -17,
-      0
+      -61.6,
+      -0.5
      ],
      [
-      -30,
-      0
+      -73.1,
+      -4
      ],
      [
-      -48,
-      -0.2
+      -79.1,
+      -24
      ],
      [
-      -60,
-      -0.2
+      -99.6,
+      -35.5
      ],
      [
-      -74.6,
-      -0.2
+      -99.6,
+      -80.5
      ],
      [
-      -88,
-      -0.2
+      -93.1,
+      -83.5
      ],
      [
-      -99.9,
-      -0.4
-     ],
-     [
-      -99.9,
-      -30
-     ],
-     [
-      -99.9,
-      -76
-     ],
-     [
-      -99.4,
-      -83.2
+      -89.6,
+      -83.5
      ]
     ],
     "lens": 1,
@@ -2984,12 +3236,7 @@
      -82,
      5.4
     ],
-    "via": [
-     [
-      14,
-      -83.2
-     ]
-    ],
+    "via": [],
     "lens": 1,
     "text": "Another wall begins here, sixty metres long. It shows what happens after death. Two roads lead up to the heavens, and people walk there calmly. One road leads down to the hells, and there the dead are dragged along.",
     "elements": [
@@ -3073,12 +3320,16 @@
     ],
     "via": [
      [
-      88,
-      -83.2
+      92.58,
+      -83.4
      ],
      [
-      102.2,
-      -83.4
+      100.58,
+      -81.4
+     ],
+     [
+      102.08,
+      -75.4
      ]
     ],
     "lens": 1,
@@ -3122,20 +3373,7 @@
      56,
      5.2
     ],
-    "via": [
-     [
-      102.55,
-      -30
-     ],
-     [
-      102.4,
-      0
-     ],
-     [
-      102.4,
-      30
-     ]
-    ],
+    "via": [],
     "lens": 1,
     "text": "We are in the north-east corner, and here the pictures stop. This wall is smooth. So is the next one, round the corner. Nobody wrote down why. Perhaps the king died and the money went elsewhere. Perhaps the carvers were sent to another place. Put your hand near the stone. It is ready, and it is waiting for somebody.",
     "elements": [
@@ -3157,56 +3395,36 @@
     ],
     "via": [
      [
-      102.4,
-      30
+      102.1,
+      6.96
      ],
      [
-      102.4,
-      0
+      70.6,
+      -24.04
      ],
      [
-      102.55,
-      -30
+      54.1,
+      -69.04
      ],
      [
-      102.3,
-      -83
+      14.6,
+      -77.04
      ],
      [
-      102.3,
-      -100
+      12.1,
+      -122.04
      ],
      [
-      99,
-      -105.7
+      10.1,
+      -130.04
      ],
      [
-      20,
-      -105.8
+      -34.9,
+      -162.04
      ],
      [
-      15.5,
-      -110
-     ],
-     [
-      15.5,
-      -125
-     ],
-     [
-      15.5,
-      -131
-     ],
-     [
-      10,
-      -148.5
-     ],
-     [
-      -20,
-      -152
-     ],
-     [
-      -44,
-      -166
+      -61.4,
+      -165.54
      ]
     ],
     "lens": 1,
@@ -3231,12 +3449,7 @@
      -179.2,
      0.4
     ],
-    "via": [
-     [
-      -63.4,
-      -170
-     ]
-    ],
+    "via": [],
     "lens": 1,
     "text": "A woman pounds rice in a wooden mortar to free it from its husk. In the shade under the house another woman weaves. Her loom is tied to a post at one end and round her waist at the other.",
     "elements": [
@@ -3257,16 +3470,7 @@
      -158,
      0
     ],
-    "via": [
-     [
-      -63.4,
-      -170
-     ],
-     [
-      -60,
-      -166
-     ]
-    ],
+    "via": [],
     "lens": 1,
     "text": "Most mounds had a pond beside them, to the north-east. Around the house grow bananas, palms, citrus and long pepper. A king can order a temple. But a temple lives only as long as somebody sweeps it, cooks in it and prays in it. People like these did that, and they stayed when the kings had gone.",
     "elements": [
@@ -3304,34 +3508,30 @@
     "id": "monks-hall",
     "title": "A hall of wood",
     "at": [
-     -138.6,
-     38.2
+     -141.4,
+     47.8
     ],
     "look": [
-     -152,
-     46.4,
-     2.8
+     -151,
+     45.8,
+     2.3
     ],
     "via": [
      [
-      -218,
-      -1
+      -187,
+      2
      ],
      [
-      -186,
-      -1
+      -142,
+      38.5
      ],
      [
-      -181,
-      6
+      -138,
+      45.5
      ],
      [
-      -172,
-      24
-     ],
-     [
-      -146,
-      34
+      -141,
+      47.5
      ]
     ],
     "lens": 1,
@@ -3356,28 +3556,16 @@
     ],
     "via": [
      [
-      -146,
-      30
+      -116.36,
+      22.77
      ],
      [
-      -160,
-      12
+      -104.86,
+      21.77
      ],
      [
-      -178,
-      -0.4
-     ],
-     [
-      -165,
-      -0.4
-     ],
-     [
-      -140,
-      -0.4
-     ],
-     [
-      -104,
-      -0.4
+      -83.36,
+      -0.23
      ]
     ],
     "lens": 1,
@@ -3402,48 +3590,40 @@
     ],
     "via": [
      [
-      -78,
-      -0.2
+      -74,
+      7.3
      ],
      [
-      -60,
-      -0.2
+      -73.5,
+      34.3
      ],
      [
-      -48,
-      -0.2
+      -31.5,
+      55.3
      ],
      [
-      -44,
-      -6
+      13.5,
+      55.3
      ],
      [
-      -36,
-      -37
+      58.5,
+      55.3
      ],
      [
-      -24,
-      -39.5
+      91.5,
+      23.8
      ],
      [
-      8,
-      -39.5
+      98.5,
+      24.3
      ],
      [
-      55,
-      -39.5
+      102,
+      40.8
      ],
      [
-      57,
-      -6
-     ],
-     [
-      60,
-      0
-     ],
-     [
-      66,
-      0
+      102.5,
+      51.3
      ]
     ],
     "lens": 1,
@@ -3468,16 +3648,16 @@
     ],
     "via": [
      [
-      102.6,
-      76
+      101.6,
+      80
      ],
      [
-      101,
-      84.6
+      81.6,
+      84.5
      ],
      [
-      92,
-      84.6
+      56.6,
+      84.5
      ]
     ],
     "lens": 1,
@@ -3502,55 +3682,35 @@
     ],
     "via": [
      [
-      92,
-      84.6
+      16.5,
+      84
      ],
      [
-      101,
-      84.6
+      -10.5,
+      55
      ],
      [
-      102.6,
-      76
+      -55.5,
+      55
      ],
      [
-      102.4,
-      52
+      -74,
+      33
      ],
      [
-      102.4,
-      2
+      -73.5,
+      27.5
      ],
      [
-      95.7,
-      -0.6
+      -51.5,
+      22
      ],
      [
-      86,
-      0
+      -27,
+      -0.5
      ],
      [
-      66,
-      0
-     ],
-     [
-      52,
-      0
-     ],
-     [
-      42,
-      0
-     ],
-     [
-      34,
-      0
-     ],
-     [
-      22,
-      -0.0
-     ],
-     [
-      20,
+      -4.5,
       0
      ]
     ],
@@ -3596,12 +3756,7 @@
      0,
      5
     ],
-    "via": [
-     [
-      -10,
-      0.0
-     ]
-    ],
+    "via": [],
     "lens": 1,
     "text": "This is the western door, and the sun goes down over the road. She must have stood here too. The queen mother did not build this temple, and she knew it. She repaired it, she gave it a part of herself, and she signed her name. That is another way to belong to a great work.",
     "elements": [
@@ -3645,12 +3800,7 @@
      -33,
      2.9
     ],
-    "via": [
-     [
-      -545,
-      -32.4
-     ]
-    ],
+    "via": [],
     "lens": 1.3,
     "text": "He has been broken and mended for centuries. In 1985 thieves came in the night to steal him. They cut through his neck, and the head fell to the floor with a loud bang. The police heard it, and the thieves ran. The head went to a museum, and he wore a copy made of cement. Years later the people here asked for his own head back, and they got it.",
     "elements": [
@@ -3663,50 +3813,50 @@
     "id": "morning-pond",
     "title": "Morning at the pond",
     "at": [
-     -285.4,
-     58.6
+     -282.0,
+     57.6
     ],
     "look": [
      -60,
      8,
-     20
+     9
     ],
     "via": [
      [
-      -545,
-      -32.4
+      -518.43,
+      -32.85
      ],
      [
-      -545.5,
-      -2
+      -473.43,
+      -17.85
      ],
      [
-      -548,
-      -1.2
+      -463.93,
+      -7.85
      ],
      [
-      -541,
-      -1.2
+      -461.43,
+      -3.35
      ],
      [
-      -523.5,
-      -0.9
+      -416.43,
+      -1.85
      ],
      [
-      -505,
-      -0.9
+      -406.93,
+      9.65
      ],
      [
-      -300,
-      -0.9
+      -361.93,
+      16.15
      ],
      [
-      -299,
-      8
+      -316.93,
+      41.65
      ],
      [
-      -297,
-      40
+      -282.43,
+      57.15
      ]
     ],
     "lens": 1,
@@ -3732,48 +3882,36 @@
     ],
     "via": [
      [
-      -297,
-      40
+      -259.54,
+      23.56
      ],
      [
-      -299,
-      8
+      -242.54,
+      5.56
      ],
      [
-      -296,
-      -0.9
+      -241.04,
+      2.06
      ],
      [
-      -186,
-      -0.9
+      -196.04,
+      2.06
      ],
      [
-      -178,
-      -0.4
+      -151.04,
+      1.06
      ],
      [
-      -165,
-      -0.4
+      -106.04,
+      -0.44
      ],
      [
-      -140,
-      -0.4
+      -76.04,
+      -3.44
      ],
      [
-      -104,
-      -0.4
-     ],
-     [
-      -83,
-      -0.2
-     ],
-     [
-      -78,
-      -0.2
-     ],
-     [
-      -74.6,
-      -3
+      -75.04,
+      -6.94
      ]
     ],
     "lens": 1,
@@ -3798,12 +3936,12 @@
     ],
     "via": [
      [
-      -74.6,
-      -3
+      -79.1,
+      -0.6
      ],
      [
-      -78,
-      -0.2
+      -83.6,
+      -0.6
      ]
     ],
     "lens": 1,
@@ -3828,12 +3966,16 @@
     ],
     "via": [
      [
-      -99.9,
-      -0.4
+      -98.66,
+      -2.23
      ],
      [
-      -99.9,
-      -30
+      -100.16,
+      -27.23
+     ],
+     [
+      -99.66,
+      -45.73
      ]
     ],
     "lens": 1,
@@ -3858,39 +4000,23 @@
     ],
     "via": [
      [
-      -99.9,
-      -30
+      -99,
+      -26
      ],
      [
-      -99.9,
-      -0.4
+      -75.5,
+      -20.5
      ],
      [
-      -83,
-      -0.2
+      -71.5,
+      -2
      ],
      [
-      -74.6,
-      -0.2
+      -26.5,
+      -0.5
      ],
      [
-      -60,
-      -0.2
-     ],
-     [
-      -48,
-      -0.2
-     ],
-     [
-      -30,
-      0
-     ],
-     [
-      -17,
-      0
-     ],
-     [
-      -8,
+      6,
       0
      ]
     ],
@@ -3900,7 +4026,7 @@
      "closed",
      "temple"
     ],
-    "know": "The dig was led by Henri Marchal. The shaft went down more than twenty metres. One door is open again today; we show all of them closed."
+    "know": "Georges Trouvé dug here in 1934 and 1935, more than twenty metres down. One door is open again today; we show all of them closed."
    },
    {
     "id": "numbered-stones",
@@ -3916,84 +4042,48 @@
     ],
     "via": [
      [
-      -8,
-      0
+      -38.4,
+      -0.5
      ],
      [
-      -10.4,
-      4
+      -50.4,
+      -2.5
      ],
      [
-      -11,
-      12
+      -72.9,
+      -28
      ],
      [
-      -11,
-      20
+      -73.9,
+      -34.5
      ],
      [
-      -9,
-      25.4
+      -35.9,
+      -53.5
      ],
      [
-      10,
-      25.4
+      9.1,
+      -53.5
      ],
      [
-      38,
-      25.4
+      54.1,
+      -53.5
      ],
      [
-      39,
-      12
+      92.1,
+      -24
      ],
      [
-      39,
-      0
+      120.1,
+      -23
      ],
      [
-      44,
-      0
+      122.6,
+      22
      ],
      [
-      52,
-      0
-     ],
-     [
-      66,
-      0
-     ],
-     [
-      86,
-      0
-     ],
-     [
-      95.7,
-      -0.6
-     ],
-     [
-      104,
-      -0.6
-     ],
-     [
-      112,
-      -0.6
-     ],
-     [
-      118,
-      -0.6
-     ],
-     [
-      124,
-      4
-     ],
-     [
-      129,
-      16
-     ],
-     [
-      129.4,
-      28
+      126.1,
+      29.5
      ]
     ],
     "lens": 1,
@@ -4018,16 +4108,12 @@
     ],
     "via": [
      [
-      129.4,
-      28
+      119.9,
+      34
      ],
      [
-      130,
-      48
-     ],
-     [
-      118,
-      60
+      108.9,
+      63
      ]
     ],
     "lens": 1,
@@ -4052,36 +4138,16 @@
     ],
     "via": [
      [
-      116,
-      63.6
+      119.6,
+      85.4
      ],
      [
-      126,
-      46
+      102.1,
+      72.4
      ],
      [
-      125,
-      8
-     ],
-     [
-      118,
-      -0.6
-     ],
-     [
-      108,
-      -0.6
-     ],
-     [
-      103,
-      -0.6
-     ],
-     [
-      102.4,
-      8
-     ],
-     [
-      102.4,
-      30
+      102.1,
+      48.9
      ]
     ],
     "lens": 1,
@@ -4188,7 +4254,7 @@
    "opened": "yes",
    "cite": "Olaf Tausch, photographs of the south gallery, Angkor Wat Dritte Galerie 01, 03, 04, 05, 07, 09, 10, 12, 14, 16 and 18, Wikimedia Commons",
    "url": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_Dritte_Galerie_09.jpg",
-   "note": "CC BY 3.0. Changed: eleven carved panels were made from them."
+   "note": "Only looked at, to understand the scenes and the way of carving. We carved the walls anew; nothing here is a copy of the photographs."
   },
   {
    "id": "eichmann",
@@ -4196,7 +4262,7 @@
    "opened": "yes",
    "cite": "Gerd Eichmann, photograph of the king's audience, 2007, Wikimedia Commons",
    "url": "https://commons.wikimedia.org/wiki/File:Angkor_Wat-Sued-Galerie-Huldigungszug-18-2007-gje.jpg",
-   "note": "CC BY-SA 4.0. Changed: a carved panel was made from it, and that panel is shared under the same licence."
+   "note": "Only looked at, to understand the scenes and the way of carving. We carved the walls anew; nothing here is a copy of the photographs."
   },
   {
    "id": "konsek",
@@ -4204,7 +4270,7 @@
    "opened": "yes",
    "cite": "Marcin Konsek, photograph of the palace women, 2016, Wikimedia Commons",
    "url": "https://commons.wikimedia.org/wiki/File:2016_Angkor,_Angkor_Wat,_G%C5%82%C3%B3wna_%C5%9Bwi%C4%85tynia,_Zewn%C4%99trzna_galeria,_P%C5%82askorze%C5%BAby_(35).jpg",
-   "note": "CC BY-SA 4.0. Changed: a carved panel was made from it, and that panel is shared under the same licence."
+   "note": "Only looked at, to understand the scenes and the way of carving. We carved the walls anew; nothing here is a copy of the photographs."
   },
   {
    "id": "iseas",
@@ -4250,7 +4316,7 @@
    "opened": "yes",
    "cite": "Gerd Eichmann, photographs of the south, east and west galleries, 2007, Wikimedia Commons",
    "url": "https://commons.wikimedia.org/wiki/Category:Reliefs_of_Angkor_Wat_by_gallery",
-   "note": "CC BY-SA 4.0. Changed: carved panels were made from twenty of them, and those panels are shared under the same licence. Each file is named in tools/places/angkor-wat/walls.json."
+   "note": "Only looked at, to understand the scenes and the way of carving. We carved the walls anew; nothing here is a copy of the photographs."
   },
   {
    "id": "dalbera",
@@ -4258,7 +4324,7 @@
    "opened": "yes",
    "cite": "Jean-Pierre Dalbéra, photographs of the Sea of Milk, Le barattage de la Mer de Lait (Angkor Vat), Wikimedia Commons",
    "url": "https://commons.wikimedia.org/wiki/File:Le_barattage_de_la_Mer_de_Lait_(Angkor_Vat)_(6931912859).jpg",
-   "note": "CC BY 2.0. Changed: carved panels were made from six of them."
+   "note": "Only looked at, to understand the scenes and the way of carving. We carved the walls anew; nothing here is a copy of the photographs."
   },
   {
    "id": "gunther",
@@ -4266,7 +4332,7 @@
    "opened": "yes",
    "cite": "Michael Gunther, Hell Scene Angkor Wat 0740 and Raurava Hell Angkor Wat 0741, Wikimedia Commons",
    "url": "https://commons.wikimedia.org/wiki/File:Raurava_Hell_Angkor_Wat_0741.jpg",
-   "note": "CC BY-SA 4.0. Changed: two carved panels were made from them, and those panels are shared under the same licence."
+   "note": "Only looked at, to understand the scenes and the way of carving. We carved the walls anew; nothing here is a copy of the photographs."
   },
   {
    "id": "holes",
@@ -4929,6 +4995,13 @@
     ],
     [
      "foreman",
+     -7.9,
+     -113.0,
+     0,
+     -0.5
+    ],
+    [
+     "foreman",
      -34.6,
      -105.4,
      0,
@@ -5057,7 +5130,7 @@
   },
   {
    "name": "court",
-   "element": "court",
+   "element": "monks",
    "phases": [
     "queen",
     "after"
@@ -5086,7 +5159,7 @@
   },
   {
    "name": "court",
-   "element": "court",
+   "element": "monks",
    "phases": [
     "queen"
    ],
@@ -5142,7 +5215,7 @@
   },
   {
    "name": "court",
-   "element": "court",
+   "element": "monks",
    "phases": [
     "queen"
    ],
@@ -5238,29 +5311,29 @@
    "who": [
     [
      "visitor",
-     -283.2,
-     55.6,
+     -282.3,
+     51.6,
      -1.2,
-     -0.35
+     -0.2
     ],
     [
      "visitorm",
-     -283.4,
-     53.4,
+     -282.6,
+     49.6,
      -1.2,
      -0.1
     ],
     [
      "child",
-     -282.8,
-     54.6,
+     -282.1,
+     50.6,
      -1.2,
-     -0.2
+     -0.15
     ],
     [
      "gardener",
      -287.2,
-     66.4,
+     68.4,
      -1.2,
      1.0
     ]

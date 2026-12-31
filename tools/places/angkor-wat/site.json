@@ -259,26 +259,38 @@
   },
   "after": {
    "light": {
-    "why": "Our choice: about seven in the morning in March, near the equinox. The sun has just risen behind the towers and shines on the galleries of the east side.",
+    "why": "Our choice: about a quarter past seven on a morning in early March, in the dry season. The sun has just risen over the towers, seen from the pond in the west, and shines on the galleries of the east side.",
     "sun": [
-     0.951,
-     -0.085,
-     0.297
+     0.955,
+     -0.17,
+     0.236
     ],
     "sun_colour": [
-     4.6,
-     3.0,
-     1.6
+     4.7,
+     2.9,
+     1.45
     ],
     "zenith": [
-     0.18,
-     0.33,
-     0.62
+     0.17,
+     0.3,
+     0.58
     ],
     "horizon": [
+     1.15,
+     0.8,
+     0.5
+    ]
+   },
+   "view": {
+    "cloud": [
      1.0,
-     0.78,
-     0.56
+     0.72,
+     0.52
+    ],
+    "glow": [
+     1.0,
+     0.62,
+     0.3
     ]
    }
   }

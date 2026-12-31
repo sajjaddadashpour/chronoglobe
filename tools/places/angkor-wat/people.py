@@ -698,7 +698,7 @@ def build(name, who):
     elif who.get('carry') == 'incense':
         g = (grip('L') + grip('R')) / 2
         for y in (-.012, 0, .012):
-            stick(g + [0, y, -.08], g + [.05, y * 2.2, .22], .0022, .0022, (150, 60, 44))
+            stick(g + [0, y, -.08], g + [.05, y * 2.2, .22], .0042, .0040, (150, 60, 44))
     elif who.get('carry') == 'bowl':  # an alms bowl
         v, f = shell([(.001, -.085), (.05, -.080), (.092, -.045), (.102, 0), (.094, .045), (.078, .064), (.074, .060), (.09, .04), (.001, .03)], 60)
         parts.append(dict(v=v + mid + [.05, 0, .02], t=tris(f), rgb=np.tile(np.array((46, 42, 42), float), (len(v), 1)), name='carried'))
@@ -717,6 +717,7 @@ def build(name, who):
         v, t = rod(a + d * .030, a + d * .044, .031, .032, 40)
         parts.append(dict(v=v, t=t, rgb=np.tile(np.array((206, 164, 84), float), (len(v), 1)), name='ring'))
 
+    parts = [p for p in parts if 'v' not in p or np.ptp(p['v'], 0).max() > .008]  # a body wholly under its clothes leaves only a speck
     drop = P[np.unique(faces[core]), 2].min()
     for p in parts:  # stand on the ground
         for key in ('surf', 'sheet'):

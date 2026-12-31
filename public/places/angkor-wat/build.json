@@ -1,22 +1,22 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/angkor-wat/place.json": "37caf77d8fabfe54d51cd33218c0f74a4c186b38631a4ef0012fbc2ef70b53cc",
+  "public/places/angkor-wat/place.json": "fc75bdb30e4e752b0ea28c4bcb949dfa30ecaf7cb6cff341588a8732aee8420b",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/angkor-wat/model.mjs": "c07620ae396691450cd1c5a0bfdace53c61d4f478ba502d3b3dcbee5babf5e57",
+  "tools/places/angkor-wat/model.mjs": "6fe6e4b0b43dd5388ba487eb7e9cee5e4dea3878f87711b632f99738d43286f3",
   "tools/places/angkor-wat/garden.mjs": "f12fb99f7e56abd10977f65cb29b5376878d37a67939aadcf20a386c5ae1a3b9",
   "tools/places/angkor-wat/terrain.json": "14ebcec3832febbad5affaa26af213101d9e2a7dbe92100eac4847ad23240fee",
   "public/places/angkor-wat/reliefs.json": "8e108e2522827761eb36d093de2210ba9bf30c1a227e798dbc1cc6c54fbd7860",
-  "tools/places/angkor-wat/around.mjs": "9a3c261e4b22c6bb9f59e3fc10b5d326669194a440711934d9de3232260a7ba4",
-  "tools/places/angkor-wat/building.mjs": "24ce21ff8a3d6143bacea5cf08711e9209a923f0dc437b737ebd537374db43f8",
+  "tools/places/angkor-wat/around.mjs": "b014ae70c6048282bd610b8ff709366be9829fa9c3526933970b15ee38f84f3e",
+  "tools/places/angkor-wat/building.mjs": "a0bcc6b9e34dad1eff7601f482403901a95e09437276825fecc60da4da4edd43",
   "tools/places/angkor-wat/captions.json": "825ffc52f35cbd7ab7d8078776b149a99827a4fec2afe5e3f1922ed163d89792",
   "tools/places/angkor-wat/captions.mjs": "90896ffcd5b99c28b136f67272d59e3b636a50cf2355e7311b5a55441e1d87fa",
   "tools/places/angkor-wat/carved.mjs": "da9f29477a210f22f584abbd219291d64a1d07d3a459a37dc507b9e0dd08b7c1",
   "tools/places/angkor-wat/folk.mjs": "dbdccb24757a017058688fd98e3eb78edddf241cd5acf9c3dadb7e984d74b75f",
   "tools/places/angkor-wat/home.mjs": "921a7c5feffa605b09576e3d0a24dd0bffea4643508d6bac84aa96f63e5f85cd",
   "tools/places/angkor-wat/housework.mjs": "96d8b2314c6328bde082aad74764de6dff0b3b4ff28fa7939bf2e3f50328aa3b",
-  "tools/places/angkor-wat/later.mjs": "717ea973e6d08ef120a99171d16b9872e2ecd7d79980f52b125119385a09a5b6",
+  "tools/places/angkor-wat/later.mjs": "ea1f4ef3af583e9f9fe640f33b2b3318b187ac98c343bcb293f0632e7c151a26",
   "tools/places/angkor-wat/shape.mjs": "242864df0301c39a685966d73301a3b84830ded3f0cfcab6b0cfab939521d200",
   "tools/places/angkor-wat/storywalls.mjs": "57521cc929ce0d910d48471c8aad36b0250641060310246ef01b319ad90f94e5",
   "tools/places/angkor-wat/traces.json": "4c44f9e8151e56ab30290c51bb72e33cd6395e66f7fad80bcb03622ec78947b6",
@@ -42,13 +42,13 @@
     "trees",
     "yard"
    ],
-   "triangles": 13042808,
-   "bytes": 2120764,
-   "shape": "f9ba3a064a5edc105b6a2589819ee071841e69fa7f4a123be410a477168a9d00",
+   "triangles": 13049782,
+   "bytes": 2167776,
+   "shape": "777633654a12f01ce81132bafdfcb4fc61af423cdbe598dcf30bce460883a818",
    "files": {
-    "model-building.glb": "4c9957c32be28d38cf4e3bfc163e34eb46391b8ef3465d926f1421d44ddd6597",
-    "walk-building.json": "6025a8f38f4d44e218833ec6528c4d1518d5d0f0aae9ede31d427730f5534ebc",
-    "nature-building.bin.gz": "014237ea434898e931065bf1d0c095c45c6ef4c94822c2d3427705b3c660fdba"
+    "model-building.glb": "62fae2e86ae60e1988b8b13d04ab99ba92096c31babaaca98e057d81be9ab79e",
+    "walk-building.json": "69a9db4455233bd5822f2e7d39de1134cebeade1f912bd6fb61069602cbb6473",
+    "nature-building.bin.gz": "fbcb87c7f84fee72a8d7376824e112f39adf202dd27933e2821dca5da6976d80"
    }
   },
   "complete": {
@@ -114,11 +114,11 @@
     "trees",
     "words"
    ],
-   "triangles": 18323031,
-   "bytes": 4196768,
-   "shape": "47049cd81df9e765a0a515de1d86fce0afce160f4e307ff79d6a785353735e98",
+   "triangles": 18328311,
+   "bytes": 4231692,
+   "shape": "543894af5f33af83d82c34c06df2397916098d62ba5ae860ebc6f7e98d1d1fc3",
    "files": {
-    "model-queen.glb": "cdca530b410eb199e12ecd062736f77c3bcf807f87c893ad7bba47d95a8b5f20",
+    "model-queen.glb": "78d57ece4dca663e6ab6acb1f7d44f51d902928578771f23550e3a1f29fb3cdc",
     "walk-queen.json": "c611fdd8d7233d9721c82fcb8c7c03888a161a8991e389d12517184971cbb32f",
     "nature-queen.bin.gz": "d543c8412ac63186b4b5ab8bbb1b0d174debeb9a6f0825ee2edffd9680afba5d"
    }
@@ -155,7 +155,7 @@
    "files": {
     "model-after.glb": "0b34dfda051a13292f3226c0afb2b9b68de3b270cecd8afa7f2199d194e7ed4e",
     "walk-after.json": "373167412fd4c92a1bda43c0056f9fcd03e88cb833d740d42779492bfb5c56c8",
-    "nature-after.bin.gz": "3c6d9048230d3753959a8a9cf083a759e2984af1fc197031e5a391ecf6b31087"
+    "nature-after.bin.gz": "2850b7138f6fa8fbe5377ab7c1c713ced95bd4f2cd308901f924821f87cfdded"
    }
   }
  }

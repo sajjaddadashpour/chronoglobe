@@ -507,24 +507,24 @@
    "hour": {
     "step": 1.3,
     "sun": [
-     0.928,
-     -0.075,
-     0.365
+     0.955,
+     -0.17,
+     0.236
     ],
     "sun_colour": [
-     4.4,
-     3.2,
-     1.95
+     4.7,
+     2.9,
+     1.45
     ],
     "zenith": [
-     0.18,
-     0.33,
-     0.62
+     0.17,
+     0.3,
+     0.58
     ],
     "horizon": [
-     0.92,
-     0.82,
-     0.7
+     1.15,
+     0.8,
+     0.5
     ],
     "ground": [
      0.3,
@@ -535,14 +535,14 @@
      "surfaces": true,
      "air": 1.6,
      "glow": [
-      0.6,
-      0.48,
+      1.0,
+      0.62,
       0.3
      ],
      "cloud": [
-      0.64,
-      0.67,
-      0.74
+      1.0,
+      0.72,
+      0.52
      ],
      "mood": [
       0.6,
@@ -659,12 +659,15 @@
   }
  },
  "made_from": {
-  "building": "c11ca8430aa8602cf4d74d5e699ba3941d97f7c926fb7fbd18c1d1b73cfdda31",
-  "complete": "7e7fc8a041387137d46d46cc842298fb2f32b1755e6bc5377b3fc1b7be0d66e2",
-  "queen": "a3cd9b49b985a35f52ca373d494040e93717840bd04a0c4f98f1b9d20ae38171",
-  "after": "ca6f5bfe1745affaf2a9ff0ec02f82c760a2ad416c0f7469f0646b43d0c36fe6"
+  "building": "777633654a12f01ce81132bafdfcb4fc61af423cdbe598dcf30bce460883a818",
+  "complete": "4a922cac2b90eb0439fb1694fea28058f1d0c0cb967e3e41b8b6597afda30dee",
+  "queen": "543894af5f33af83d82c34c06df2397916098d62ba5ae860ebc6f7e98d1d1fc3",
+  "after": "ce715922d90f045ca56d1655f6bab993821270ecd7e59fb50d1fcf354161797f"
  },
  "fine": {
-  "procession": "23d7c7f392c918b4b2800cbeaf1c77a2ca07389f670e8f532a0c6f8a649d2c50"
+  "procession": "23d7c7f392c918b4b2800cbeaf1c77a2ca07389f670e8f532a0c6f8a649d2c50",
+  "queen": "543894af5f33af83d82c34c06df2397916098d62ba5ae860ebc6f7e98d1d1fc3",
+  "after": "ce715922d90f045ca56d1655f6bab993821270ecd7e59fb50d1fcf354161797f",
+  "complete": "4a922cac2b90eb0439fb1694fea28058f1d0c0cb967e3e41b8b6597afda30dee"
  }
 }
