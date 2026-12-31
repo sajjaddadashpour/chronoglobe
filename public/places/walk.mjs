@@ -55,7 +55,7 @@ export class Walk {
   // Try to move; slides along walls. Returns the new place, or the old one.
   move(p, dx, dy) {
     for (const [mx, my] of [[dx, dy], [dx, 0], [0, dy]]) {
-      if (!mx && !my) continue; const x = p.x + mx, y = p.y + my; const edge = this.nav.reach || 1100; if (Math.abs(x) > edge || Math.abs(y) > edge) continue;
+      if (!mx && !my) continue; const x = p.x + mx, y = p.y + my; const edge = this.nav.reach || 1100, h = this.home; if ((Math.abs(x) > edge || Math.abs(y) > edge) && !(h && Math.hypot(x - h[0], y - h[1]) < 500)) continue; // home: where this date begins, for a date that lies far from the middle of the plan
       const z = this.floor(x, y, p.z); if (z === null || p.z - z > STEP || this.blocked(x, y, z)) continue; return { x, y, z };
     }
     return p;
@@ -69,5 +69,11 @@ export class Walk {
     } return out;
   }
   to(p, dx, dy) { const x = p.x + dx, y = p.y + dy, z = this.floor(x, y, p.z); return z === null || p.z - z > STEP || this.blocked(x, y, z) ? null : { x, y, z }; }
+  // The same spot in this date for a visitor who comes from another one at p, or null when it is no place to stand: far from everything this date shows (`near`: its start
+  // and its stops), inside a wall, under the earth, or on ground that lies much higher or lower than before.
+  kept(p, near) {
+    const s = this.start(p.x, p.y, p.z + 2); if (s.z === null || Math.abs(s.z - p.z) >= 4 || this.ground(p.x, p.y) > s.z + STEP + 2) return null;
+    return near.some(([x, y]) => Math.hypot(x - p.x, y - p.y) < 150) && !this.blocked(s.x, s.y, s.z) ? s : null;
+  }
   start(x, y, z = 1e6) { return { x, y, z: this.floor(x, y, z) }; } // without z: the highest floor here
 }
