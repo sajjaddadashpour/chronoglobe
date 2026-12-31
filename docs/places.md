@@ -248,7 +248,9 @@ phases and sources from it, so a correction shows in both.
   is what the guide turns to while it speaks: `on` (how the sentence begins), `look`, `lens`, and `find`, the id of a museum
   piece or a text, which then appears on the caption.
   A stop with `far: true` lies too far off to walk to: the guide sets the visitor down there, and the way goes on from there. A visitor can walk
-  1,100 m from the middle of the plan; `S.nav.reach` in the building code sets another limit.
+  1,100 m from the middle of the plan, and 500 m from where the date begins; `S.nav.reach` in the building code sets another limit.
+- Changing the year keeps a visitor on the same spot, so that two dates can be compared. Is that spot more than 150 m from the start and every stop
+  of the new date, in a wall, under the earth or on ground of another height, the visitor goes to that date's own start (`kept` in `walk.mjs`).
 - `guide` (optional): the spoken guide. `voice`, `reader: "sentence"`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
   `respell`, how to say numbers, dates and names. After any change of words run
   `python3 tools/places/narrate.py <models> <slug>`; a test compares the clips with the text. The clips are fetched one at a
