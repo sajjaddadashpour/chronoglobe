@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/hwaseong/place.json": "28ad78dd0bd6dff65c9f9cbcac591cec1edae9f6e4b28aaebeae50d19b83258f",
+  "public/places/hwaseong/place.json": "74234b9b15a14e550e978a706e530deacb8c1062d19f4501c42b1500864fa2b9",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/hwaseong/model.mjs": "c58f5e85c17ab4d019d127ada473699bf1d8ac6f2a5e2daaff3641d1e4600d27",
@@ -21,7 +21,7 @@
   "tools/places/hwaseong/town.mjs": "a2a0b408714b4eee61c87f5236e62788870fda8bbb579ee4e77dac4aa297e675",
   "tools/places/hwaseong/trees.mjs": "d9783a81d94f349fa48d2c6c300b01d89e5ae20e3a1123c1f3e3cd9b2e8bfaaf",
   "tools/places/hwaseong/wall.mjs": "b9e1ddffe8dc9f3abcfd6227499c9334494a285dfca732284acddac6e71a08e9",
-  "tools/places/hwaseong/work.mjs": "2108e684834483d41a62d46446da513c71799870deede7fa891ad83c6140a635",
+  "tools/places/hwaseong/work.mjs": "6efbea55f22338d9f895c4e4e0b9a8fca21bae45b8b14428e6369d02069e5396",
   "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8",
   "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
@@ -95,7 +95,7 @@
    "shape": "dcc1bd34ba2f9d006ea747df372dde15484611a4e1352c624d81a3a586a464e5",
    "files": {
     "model-complete.glb": "59cb0ef42f10dc1f93b8c5f47af6818a71a06e29cff67da211bced746a624af9",
-    "walk-complete.json": "d0c8c95fea014bc3741d39761a7ea2513aafc48f61b1d4ea31a049b142fd667b",
+    "walk-complete.json": "fe359c37a8a2ae9dc6ab37aa97173eb347287f1f352992f4bd5c009425ba8901",
     "nature-complete.bin.gz": "c3fe13347e900b3d36fefe452c307379cff5cc552661bc7b0c2870adde17500a"
    }
   },
@@ -129,7 +129,7 @@
    "shape": "034f9361651d254363fb1cbc5a2acd3df25c74a15afeadf4a36235ce57d28ff7",
    "files": {
     "model-after.glb": "9a5c9a7d8cf42d408a5f60c9c89803771ef0265afbd331fc4ffd2fbec7866ca2",
-    "walk-after.json": "3d5ef51bdb68af676bc3dff9802f56cf9594a746d28b5b6edc66caba0a254bb3",
+    "walk-after.json": "d38b2fc294cca790960476954a0818c78eb8dca49570e0cd866cd9a31446d528",
     "nature-after.bin.gz": "8ff0427b84136b9fb4da86e221c4acfbe7be326238315f30618783e4e349183d"
    }
   }

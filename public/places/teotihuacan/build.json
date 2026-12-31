@@ -1,28 +1,42 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/teotihuacan/place.json": "cf582b440a6e819b4184e6dae73c30d7fed4542cafd0034729e87e184425b7f1",
+  "public/places/teotihuacan/place.json": "e1daf3e11accf78b86d57aaf09f7af562b713f9d7fea5a0d69e4f163b369c20b",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/teotihuacan/model.mjs": "be9edb500060e9d0431d46aaa30646fc7a48d2440bca81d7206f1028378ad599",
+  "tools/places/teotihuacan/model.mjs": "9fb850dbd47370b215a8a058aa927a24e2a1a092d7654d2334830609298e6c3e",
   "tools/places/teotihuacan/terrain.json": "5ff6e9b474c36094733c87de3c5dddd039085f0f9aadd86b86a9bcce56aec013",
   "public/places/teotihuacan/reliefs.json": "b07eafd0e5b16d8b1a13c5a6727ba3788248b4dde8d449ab296c08c1428e7925",
-  "tools/places/teotihuacan/afar.mjs": "e4c3af2e17498e3e81a9d34ee20e8282d0d096b995db1f520a13389571807979",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
+  "tools/places/teotihuacan/afar.mjs": "ec6faf1b3f7a6d3ffc6e6786b4ea6e9f281710dbec4977116cb4653468c41000",
+  "tools/places/teotihuacan/before.mjs": "887b15a8e69c525792d77937b8672557f073a1456a0e5826bc0b85d17113aba5",
   "tools/places/teotihuacan/hand.mjs": "96da1618af0633b421b5e45200456cdf21a9c7d24f57bcb737597c631d792a1a",
   "tools/places/teotihuacan/people.json": "c52040b1c0b12b2373d4815bc6df354a502b26d2177653350a640fa06d7fcc2c",
-  "tools/places/teotihuacan/plan.json": "47861dd51bb1b9860b90d0764bdec3929b2f57191a3e9bc7344c9056daf6f828"
+  "tools/places/teotihuacan/plan.json": "47861dd51bb1b9860b90d0764bdec3929b2f57191a3e9bc7344c9056daf6f828",
+  "tools/places/teotihuacan/sun.mjs": "eb2bc122b3a97218cc81ee8e6967f71502557e9bc3a34b84f10b6a951ce3e60d"
  },
  "phases": {
   "before": {
    "elements": [
-    "ground"
+    "court",
+    "field",
+    "first-temple",
+    "first-town",
+    "ground",
+    "home-things",
+    "hut",
+    "mountains",
+    "newhut",
+    "stone-shop",
+    "trees"
    ],
-   "triangles": 8712,
-   "bytes": 43120,
-   "shape": "04c0da71b8884286b4b2ff41f2f6697d1485150710c69b05d2838d2fa27f0723",
+   "triangles": 14867163,
+   "bytes": 2526032,
+   "shape": "d10d0a61de3e062273f753a71ddb864c47a94fb875e05c3bf048109287fce88e",
    "files": {
-    "model-before.glb": "5adab51a7293ca5a520774fe48990ded56aebfb10f034ed946e530bf29323abf",
-    "walk-before.json": "f126bd777381fda1211673028c7b84f339cc7cce4a0c0d10fe9cf7cfe859e79f"
+    "model-before.glb": "2cac6280356ba6150afe75247825a4fa74a3e2cc669c7a1dddf24280f80c16bc",
+    "walk-before.json": "c54f30fe9d7a46ee15033a7b5e23466a6c4d165983e09ebb5a0c696bb98b93a0",
+    "nature-before.bin.gz": "95ebc80b8faf039d246ba8029c5bed84fe9373ef1b077e8f613ba31e747e0e31"
    }
   },
   "complete": {
@@ -40,16 +54,18 @@
     "people",
     "platform",
     "roofs",
+    "square-people",
     "sun-pyramid",
+    "sun-top",
     "temple"
    ],
-   "triangles": 452034,
-   "bytes": 1624580,
-   "shape": "f12119086b8dd956bd8d9150b1c0195df66e419842814158e6d073a10e326dbd",
+   "triangles": 500432,
+   "bytes": 1711228,
+   "shape": "93cbacef1b7d3042ab46ef7b5c5096a0e2a9ae20f731f1a597dabe517de0e23d",
    "files": {
-    "model-complete.glb": "1fed6d99da48126099800b14b148cec7dbeb9998ba394cf8191f93d8d2d4c85f",
-    "walk-complete.json": "dfa9c99f49a89e35f74d38af34793774c418dde5dbf823edd44f33a7cbeba5b7",
-    "afar-complete.glb": "bb6c6270dd0e3b16afe6141cf91c6706d55791614c6f7e0f0d302e6bf17edc7d"
+    "model-complete.glb": "64ebb775ee535556adcef09e5e712734bb3ec6d58fd02ac27b31db2ba36ae3aa",
+    "walk-complete.json": "d52f10d6b188baf257da5f5269b576f3af8161e7530ac51125966f0c3ffc8c20",
+    "afar-complete.glb": "f45c5dd5a0cc4521f1ba49205155c3ffaf30b5eea3148d257e425dc8998c52d5"
    }
   },
   "after": {
@@ -66,10 +82,10 @@
     "sun-pyramid"
    ],
    "triangles": 87806,
-   "bytes": 414380,
-   "shape": "99eaf113d95b85645d8c83cc4f0ae3d80803c0665c138f5de58fdb917697ca74",
+   "bytes": 414556,
+   "shape": "46fc6f65a75078ecc03bb4713ffff442f0777248d2b60a0218f0623e0bd10983",
    "files": {
-    "model-after.glb": "87f58e4b0cbd3fd8916e073285ad5f50e4dbde254ae7d731da1c96d32581a7c4",
+    "model-after.glb": "f049c4f6a1d300a48462491a944b7afec6fcd0c37d6fa04142e47443c0a73079",
     "walk-after.json": "4f9661d775b02cf3c9a380bc49c72fc9901e6ee4878e4d62c88937d6ff11f6a9"
    }
   }

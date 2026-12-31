@@ -26,6 +26,7 @@
  "phases": [
   {
    "id": "before",
+   "invite": "a city drawn on fields",
    "name": "A city drawn on fields",
    "from": null,
    "to": 582,
@@ -69,6 +70,7 @@
   },
   {
    "id": "lanterns",
+   "invite": "the night of fifty thousand lamps",
    "name": "The night of the lanterns",
    "from": 583,
    "to": 760,
@@ -117,12 +119,13 @@
   },
   {
    "id": "complete",
+   "invite": "the West Market at noon",
    "name": "Peony spring in the West Market",
    "from": 761,
    "to": 903,
    "year": 809,
    "date": "809, noon in late spring",
-   "text": "Chang’an, near today’s Xi’an in China, capital of the Tang empire and probably the largest city on earth. The drum opens the West Market. The whole city is buying peonies, and the poet Bai Juyi writes down what they cost.",
+   "text": "Chang’an, near today’s Xi’an in China, capital of the Tang empire and, with Baghdad, one of the two largest cities on earth. The drum opens the West Market. The whole city is buying peonies, and the poet Bai Juyi writes down what they cost.",
    "start": {
     "at": [
      2.2,
@@ -154,6 +157,7 @@
     }
    },
    "sources": [
+    "largest-cities",
     "dig2022",
     "bai-flowers",
     "doyi"
@@ -165,6 +169,7 @@
   },
   {
    "id": "end",
+   "invite": "how the city ended",
    "name": "The city is taken apart",
    "from": 904,
    "to": null,
@@ -1459,7 +1464,7 @@
    "name": "Monasteries",
    "evidence": "reconstructed",
    "label": "debated",
-   "what": "More than a hundred monasteries stood in the city. South of the market the Dayun Temple had two pagodas that faced each other.",
+   "what": "More than a hundred monasteries stood in the city. South of the market the Dayun Temple had two pagodas that faced each other. Not far to the south-east stood Ximing, a great Buddhist monastery that the emperor founded in 656. In the ward just north of the market was Sandong, a Daoist house of nuns.",
    "assumed": [
     "Every building and tree.",
     "The heights of the pagodas."
@@ -1467,7 +1472,7 @@
    "sources": [
     {
      "id": "changanzhi",
-     "says": "Two pagodas that face each other from east and west in the Dayun Temple, and a wooden pagoda of 150 feet in the Jingfa Temple."
+     "says": "Two pagodas that face each other from east and west in the Dayun Temple, and a wooden pagoda of 150 feet in the Jingfa Temple. Ximing Temple in the south-west corner of the Yankang ward, founded in 656 when the crown prince had recovered from an illness; the Sandong convent of Daoist nuns in the Liquan ward, there since 648."
     },
     {
      "id": "changan-wiki",
@@ -3301,8 +3306,8 @@
      "people",
      "land"
     ],
-    "text": "You are standing in the middle of China, near today’s city of Xi’an. It is late spring in the year 809. This is Chang’an, capital of the Tang empire and probably the largest city on earth. Perhaps a million people live inside its walls. We are in the West Market, where the city does its shopping. It is noon. Until now, nobody was allowed to trade. The drum has just begun to beat. After three hundred beats, the market opens.",
-    "know": "Estimates run from about eight hundred thousand to a million people. The rule of 300 beats stands in a Tang law book of 738. The tower’s place and form are ours."
+    "text": "You are standing in the middle of China, near today’s city of Xi’an. It is late spring in the year 809. This is Chang’an, capital of the Tang empire. With Baghdad, it is one of the two largest cities on earth. Perhaps a million people live inside its walls. We are in the West Market, where the city does its shopping. It is noon. Until now, nobody was allowed to trade. The drum has just begun to beat. After three hundred beats, the market opens.",
+    "know": "Estimates run from about eight hundred thousand to a million people. Most put either this city or Baghdad first. The rule of 300 beats stands in a Tang law book of 738. The tower’s place and form are ours."
    },
    {
     "title": "The tower and the scales",
@@ -3683,7 +3688,7 @@
      "people",
      "street"
     ],
-    "text": "The same crossroads, ninety five years later. It is the first month of 904. There is no war in the streets today and no fire. A warlord, Zhu Quanzhong, has the emperor in his hands and is moving him to Luoyang. And he wants the timber. So palaces, offices and homes are pulled down, beam by beam. Look at the tower where the drum hung. Its bones are still standing. Its roof lies on the ground.",
+    "text": "This is the crossroads of the West Market, in the first month of 904. There is no war in the streets today and no fire. A warlord, Zhu Quanzhong, has the emperor in his hands and is moving him to Luoyang. And he wants the timber. So palaces, offices and homes are pulled down, beam by beam. Look at the tower where the drum hung. Its bones are still standing. Its roof lies on the ground.",
     "know": "The Comprehensive Mirror gives the month and the order. How far the work had come in the West Market on any day is not known."
    },
    {
@@ -3857,6 +3862,14 @@
    "cite": "Wikipedia, “Chang’an”",
    "url": "https://en.wikipedia.org/wiki/Chang%27an",
    "note": "Size, walls, wards and people of the city, with its own sources."
+  },
+  {
+   "id": "largest-cities",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, “List of largest cities throughout history”",
+   "url": "https://en.wikipedia.org/wiki/List_of_largest_cities_throughout_history",
+   "note": "For the year 800, Morris and Modelski put Chang’an first and Chandler puts Baghdad first; for 900, Morris puts Chang’an first, the other two Baghdad."
   },
   {
    "id": "washington",
