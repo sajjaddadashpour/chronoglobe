@@ -578,7 +578,7 @@
    "assumed": [
     "The red colour of its plaster. We follow the painted walls of the city; no source we opened gives the colour of the pyramid.",
     "How the 66 m are shared between the four stages, and the width and slope of the stairs.",
-    "The pattern of the platforms at its front: a sloping foot with a framed panel over it, as elsewhere in the city. The green discs are ours.",
+    "The pattern of the platforms at its front and of the great platform round it: a sloping foot with a framed panel over it, as elsewhere in the city. The green discs are ours, and so are the pale lines along the slopes and the blocks at the head of the stairs.",
     "The shapes, the number and the places of the stone heads. Cats and feathered serpents of stone were found; these copy no single piece.",
     "The square before it, its two altars and the stair over the great platform's west side in their details.",
     "The great platform is drawn 375 m a side, between the published 350 and 400 m.",
@@ -620,7 +620,7 @@
    "label": "debated",
    "what": "In 2012 archaeologists found a pit on the top, under a base that probably carried a temple. In it lay the old god of fire, a stone figure 58 cm high of about 190 kg, and two slabs of green stone. They probably stood on the top about 1,500 years ago.",
    "assumed": [
-    "The temple: its size, walls, porch, roof and ornaments. Only its base is suggested by the find.",
+    "The temple: its size, walls, porch, roof and every ornament: the green rings, the steps and hooks, the feathers and the stepped stones on the roof. Only its base is suggested by the find.",
     "Where the figure and the slabs stood. We set them in front of the temple.",
     "The figure's shape. It follows the usual form of the old fire god in this city, and copies no single piece."
    ],
@@ -734,11 +734,12 @@
    "name": "Neighbouring compounds",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "Walled compounds along straight streets, in three simple shapes repeated.",
+   "what": "Walled compounds along straight streets, with courts, porches and a small shrine. We use three plans of our own again and again. Farther off, nearly all of them stand where a survey map shows buildings.",
    "assumed": [
-    "All of their plans, heights and courts. We have not read the map that shows the real ones.",
+    "All of their plans, heights, courts, porches and shrines. A few houses stand where mapped ruins are, but their inside is ours too.",
+    "Which squares of the city were full of houses: we read it by eye and computer from a small picture of the survey map, good to about 20 m. Round the painted house, and in some gaps beside the great street, we filled the grid ourselves.",
     "The regular grid of streets.",
-    "The open plot east of the house.",
+    "The open plot east of the house, and the gardens and trees between the compounds.",
     "From the air: the compounds farther off, everything that lies on the roofs, and where smoke rises."
    ],
    "sources": [
@@ -749,6 +750,14 @@
     {
      "id": "met-teo",
      "says": "The city had 2,000 to 2,300 compounds, most of them about 60 m along each side."
+    },
+    {
+     "id": "sugiyama2021",
+     "says": "Figure 1 shows the city map of the 1960s with its built-up parts. We read from it where houses stood."
+    },
+    {
+     "id": "osm",
+     "says": "The outlines of a few excavated houses, such as Tetitla, Atetelco and Zacuala."
     }
    ],
    "phases": {
@@ -829,11 +838,12 @@
    "evidence": "reconstructed",
    "label": "unchecked",
    "dates": "reconstructed",
-   "what": "The second great pyramid, at the north end of the main street, in a plain shape for the view from the air.",
+   "what": "The second great pyramid, at the north end of the main street. It rises in sloping stages behind a front platform with a stair. Temples on stepped platforms stand round the square before it.",
    "assumed": [
-    "Four even steps. The real building is more complicated.",
+    "Five even stages with a framed band along the head of each. The real building is more complicated.",
+    "The temple on its top.",
     "The red paint over the whole of it.",
-    "The platforms round its square: their number, place and size."
+    "The height of the platforms round its square, their stairs and their temples. Their places are mapped."
    ],
    "sources": [
     {
@@ -842,7 +852,7 @@
     },
     {
      "id": "osm",
-     "says": "Where it stands."
+     "says": "Where it and its front platform stand, and the outlines of the platforms round its square."
     }
    ],
    "phases": {
@@ -858,9 +868,11 @@
    "name": "The Street of the Dead, seen from above",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "The main street, from the Pyramid of the Moon southward, lined with low platforms.",
+   "what": "The main street, from the Pyramid of the Moon southward, lined with temples on stepped platforms. Most of the platforms stand where ruins are mapped today. To the south, stairs cross the street where the ground falls.",
    "assumed": [
-    "The number, size and spacing of the platforms along it.",
+    "The height of each platform, its number of steps, its stair, and the way it faces.",
+    "The low platforms in the gaps, where no ruin is mapped.",
+    "All the temples: their size, porches, red and white colours, and the stepped stones on their roofs. The sloping foot with a framed panel over it is the known style of the city.",
     "Its even, plastered surface."
    ],
    "sources": [
@@ -870,7 +882,11 @@
     },
     {
      "id": "osm",
-     "says": "Its line."
+     "says": "Its line, and the outlines of the platforms along it."
+    },
+    {
+     "id": "sugiyama2021",
+     "says": "A laser survey of the ground shows walls that cross the street in its southern part (figure 1)."
     }
    ],
    "phases": {
@@ -886,10 +902,13 @@
    "name": "The Ciudadela, seen from above",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "A great walled square in the south of the city, with small temple platforms on its walls and the Feathered Serpent Pyramid inside.",
+   "what": "A great walled square in the south of the city. Fifteen temple platforms stand on its walls. Inside is the Feathered Serpent Pyramid, with stone heads on its sides and a later platform built against its front.",
    "assumed": [
-    "Its heights, and the plain shape of the pyramid.",
-    "The place of each platform."
+    "Its heights, and the seven steps of the pyramid.",
+    "The shape, number and colour of the stone heads, drawn small and simple.",
+    "That no temple stood on the pyramid at this date.",
+    "The temples on the platforms, and the two houses beside the pyramid.",
+    "The width of its walls."
    ],
    "sources": [
     {
@@ -898,7 +917,11 @@
     },
     {
      "id": "osm",
-     "says": "Where it stands."
+     "says": "Where it stands, and the outlines of its platforms and of the pyramid."
+    },
+    {
+     "id": "sugiyama2021",
+     "says": "A laser survey shows its walls and the way they lie (figure 1)."
     }
    ],
    "phases": {
@@ -3108,7 +3131,7 @@
      "neighbours"
     ],
     "text": "Now look out. The great street runs for more than two kilometres, straight through the city. At its end stands the Pyramid of the Moon. Most people live in walled houses, side by side, and each house holds several families. About fifty years from now the heart of the city will burn. We go back to one of those houses, to see what its people painted.",
-    "know": "The line of the street and the places of the pyramids are measured. The houses are drawn as a pattern, not from a plan.",
+    "know": "The line of the street and the places of the pyramids are measured. Away from the painted house, nearly all the houses stand where a survey map shows buildings. The plan of each house is ours.",
     "shows": [
      {
       "on": "At its end",
@@ -3746,6 +3769,14 @@
    "note": "The gifts laid down before the building began, and the burials.",
    "tier": "press",
    "opened": "yes"
+  },
+  {
+   "id": "sugiyama2021",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Nawa Sugiyama, Saburo Sugiyama, Tanya Catignani, Adrian S. Z. Chase and Juan C. Fernandez-Diaz, \"Humans as geomorphic agents: Lidar detection of the past, present and future of the Teotihuacan Valley, Mexico\", PLOS ONE 16(9), 2021",
+   "url": "https://doi.org/10.1371/journal.pone.0257550",
+   "note": "CC BY 4.0. We measured its figure 1."
   },
   {
    "id": "sugiyama2013",

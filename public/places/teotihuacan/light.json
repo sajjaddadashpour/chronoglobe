@@ -35,10 +35,10 @@
    "green": 0.75,
    "life": 1,
    "town": [
-    -1500,
-    650,
-    -1900,
-    1000
+    -1010,
+    300,
+    -1640,
+    330
    ],
    "land": [
     -80,
@@ -65,8 +65,7 @@
     "plaster": 1,
     "roof": 1,
     "ground": 2,
-    "street": 3,
-    "redplaster": 4
+    "street": 3
    },
    "more": [
     "complete"
@@ -102,10 +101,10 @@
   "weather": {
    "sunred": {
     "foot": 0.25,
-    "rain": 0.9
+    "rain": 0.3
    },
    "sundark": {
-    "rain": 0.6
+    "rain": 0.25
    }
   },
   "shadow": {
@@ -138,8 +137,8 @@
  "phases": {
   "before": {
    "origin": [
-    -14.0,
-    -18.0,
+    -14,
+    -18,
     -0.5
    ],
    "size": [
@@ -229,7 +228,7 @@
       "hearths": [
        150,
        30,
-       1.0
+       1
       ],
       "clear": [
        60,
@@ -241,10 +240,10 @@
      "weather": {
       "sunred": {
        "foot": 0.25,
-       "rain": 0.9
+       "rain": 0.3
       },
       "sundark": {
-       "rain": 0.6
+       "rain": 0.25
       }
      },
      "shadow": {
@@ -317,7 +316,7 @@
   },
   "after": {
    "origin": [
-    -15.0,
+    -15,
     -22.1,
     -0.68
    ],
@@ -330,10 +329,10 @@
  },
  "made_from": {
   "before": "d10d0a61de3e062273f753a71ddb864c47a94fb875e05c3bf048109287fce88e",
-  "complete": "93cbacef1b7d3042ab46ef7b5c5096a0e2a9ae20f731f1a597dabe517de0e23d",
+  "complete": "099c958f830fde9a32066fd1df0b9eb58da164877c6f7cc62705194837c3edcd",
   "after": "46fc6f65a75078ecc03bb4713ffff442f0777248d2b60a0218f0623e0bd10983"
  },
  "fine": {
-  "complete": "93cbacef1b7d3042ab46ef7b5c5096a0e2a9ae20f731f1a597dabe517de0e23d"
+  "complete": "099c958f830fde9a32066fd1df0b9eb58da164877c6f7cc62705194837c3edcd"
  }
 }
