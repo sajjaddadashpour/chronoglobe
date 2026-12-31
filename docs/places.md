@@ -226,7 +226,7 @@ the rest of the menu steps aside so the change can be seen.
 - **One guide leads through every date.** "Walk with the guide" starts at the time the place opens at, goes back to what came before and then on to what came after,
   so the whole picture grows round the place at its height. The last stop of each date has a button to the next one, and the voice goes there by itself. Each new date begins
   with its flight from above. The count says "9 of 9, part 1 of 4". Whoever begins at another date is led to all those not yet told.
-- `story` in `place.json` sets another order, as a list of every phase's `id` (Stonehenge: the stones, then the village on the same day, then back to 2900 BCE).
+- `story` in `place.json` sets another order, as a list of every phase's `id` (Stonehenge: the stones, then the village on the same day, then back to 2900 BCE). A `story` in order of time (One Hill) goes on from the date where a visitor came in, and only then back to the earlier ones.
 - `invite` in a phase says in a few words what waits there ("the day the king founded this city"). The button puts the date before it. `onward.say` wins when the next date is the one it names.
   Never let a spoken line name "the next date": the two orders differ.
 - **Start from the beginning** is always there: on the start card, and at the top right for the rest of the visit. It tells every date in order of time, from the earliest.

@@ -133,7 +133,7 @@ const nearest = () => place.path[phase.id].reduce((m, s, i, L) => far(s) < far(L
 let byDate = false; const toldTimes = new Set(); // the times whose last stop has been reached
 const story = () => { const L = place.phases, a = L.find(p => p.id === place.opens) || told(); return place.story ? place.story.map(id => L.find(p => p.id === id)) : [a, ...L.filter(p => p !== a)]; };
 const order = () => byDate ? place.phases : story();
-const following = () => { const L = order(); return byDate ? L[L.indexOf(phase) + 1] : L.find(p => p !== phase && !toldTimes.has(p.id)); }; // a story begun at another time comes back to those it has not told
+const following = () => { const L = order(); if (byDate) return L[L.indexOf(phase) + 1]; const open = L.filter(p => p !== phase && !toldTimes.has(p.id)), dated = place.story && L.every((p, i) => p === place.phases[i]); return dated && open.find(p => L.indexOf(p) > L.indexOf(phase)) || open[0]; }; // a story begun at another time comes back to those it has not told; one that runs by date first goes on from where it stands
 const leadsOn = () => tour?.road || !stopsOf(told()) ? undefined : following();
 const when = p => p.to === null && /^today/.test(p.date) ? 'today' : (/^(about|before about|c\.|400s)/.test(p.date) ? 'about ' : '') + (/\d+ BCE/.exec(p.date)?.[0] || (p.year < 1000 ? fmt(p.year) : p.year)); // the date as the place tells it: two scenes of one day have years of their own
 function invites(p) { // what the last button says: where the guide goes next
