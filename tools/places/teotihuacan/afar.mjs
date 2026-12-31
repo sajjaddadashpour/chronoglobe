@@ -1,49 +1,83 @@
-// What a visitor sees of Teotihuacan only from high above, on the flight at the start: the great street, the Pyramid of the Moon, the Ciudadela and
-// the compounds of the city round them. build.mjs writes it to afar-<time>.glb, apart from the model, so the stored light does not depend on it.
-// Positions of the street, the pyramid and the Ciudadela are read from the Copernicus DEM (30 m), where all three show; heights from the same grid, rounded. The
-// platforms along the street and every compound are guesses on a regular grid; place.json says so.
+// What a visitor sees of Teotihuacan only from high above, on the flight at the start and from the top of the Pyramid of the Sun: the great street with its temples,
+// the Pyramid of the Moon, the Ciudadela and the compounds of the city round them. build.mjs writes it to afar-<time>.glb, apart from the model, so the stored light does not depend on it.
+// city.json holds what is known of the plan: where mapped platforms and houses stand (OpenStreetMap) and which squares of the city were built up (a survey map, to about 20 m).
+// Heights, storeys, stairs, temples, colours, the way platforms face where no plaza tells it, and every plan of a compound are guesses; place.json says so.
 import { readFileSync } from 'node:fs';
-import { carve, Geo, random } from '../lib.mjs';
+import { Geo, random } from '../lib.mjs';
 import { settle } from './sun.mjs';
+import { around, built, city, house, KINDS, kit, place, platform, stair, storey } from './houses.mjs';
 const land = settle(JSON.parse(readFileSync(new URL('./terrain.json', import.meta.url))));
 const height = (x, y) => { const f = v => { let i = 0; while (i < land.xs.length - 2 && land.xs[i + 1] <= v) i++; return [i, (v - land.xs[i]) / (land.xs[i + 1] - land.xs[i])]; }, [c, u] = f(x), [r, v] = f(y), h = land.h; return (h[r][c] * (1 - u) + h[r][c + 1] * u) * (1 - v) + (h[r + 1][c] * (1 - u) + h[r + 1][c + 1] * u) * v; };
-export const materials = { street: { colour: 'ddd2bd', surface: 'plaster', rough: .9 }, crown: { colour: '5d7439', surface: 'cloth', rough: .85 } };
-const STREET = -767, WIDE = 24;
+export const materials = { street: { colour: 'ddd2bd', surface: 'plaster', rough: .9 }, crown: { colour: '5d7439', surface: 'cloth', rough: .85, crown: [0, 0] }, crop: { colour: '66723a', surface: 'cloth', rough: .9 }, agave: { colour: '768871', surface: 'cloth', rough: .85 } };
+const STREET = -767, WIDE = 24, EAST = 0, NORTH = 1, WEST = 2, SOUTH = 3;
+// Three-temple groups away from the street: each temple faces the court they share.
+const FACE = { 1073687061: EAST, 1073687062: NORTH, 1073687063: SOUTH, 1073687064: SOUTH, 1073687065: WEST, 1073687067: NORTH, 1073687068: SOUTH, 1073687066: EAST, 1073687069: NORTH, 1073687070: SOUTH };
+const TALL = { 1073687061: 14, 1073687062: 11, 1073687063: 11, 1073687065: 12, 1073687066: 12 }; // the large mounds of these groups
 
 export function build(S) {
   if (S.phase !== 'complete') return;
-  const rnd = random(150), between = (a, b) => a + (b - a) * rnd();
-  // Stages with sloping sides, as at the Pyramid of the Sun in model.mjs: from [half widths] at the foot to the top.
-  // a stepped pyramid with a pale edge on every stage, a stair on one side (0 east, 1 north, 2 west, 3 south) and, if asked, a small temple on top
-  const stepped = (g, x, y, z, a, b, up, n, { lean = .62, stair, temple, of } = {}) => {
-    const w = of && S.mesh(of, 'plaster'), tier = i => { const p = Math.max(1 - i / n, .14), q = Math.max(1 - (i + lean) / n, .14); return [p, q, z + up * i / n, z + up * (i + 1) / n]; }, at = (k, h) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => [x + s * a * k, y + t * b * k, h]);
-    for (let i = 0; i < n; i++) { const [p, q, z0, z1] = tier(i), lo = at(p, z0), hi = at(q, z1), e = Math.min(1.6, .13 * up / n + .25); lo.forEach((v, j) => { const k = (j + 1) % 4; g.quad(v, lo[k], hi[k], hi[j]); }); g.quad(...hi);
-      if (w) { const A = a * q, B = b * q, o = .35; for (const c of [[-A - o, A + o, -B - o, -B + e], [-A - o, A + o, B - e, B + o], [-A - o, -A + e, -B, B], [A - e, A + o, -B, B]]) w.box(x + c[0], x + c[1], y + c[2], y + c[3], z1 - e, z1 + .15); } }
-    if (stair !== undefined && w) { // steps climb each stage straight on, between two pale ramps
-      const [ux, uy] = [[1, 0], [0, 1], [-1, 0], [0, -1]][stair], R = ux ? a : b, half = Math.min(.26 * (ux ? b : a), 11), P = (r, s, h) => [x + ux * r - uy * s, y + uy * r + ux * s, h];
-      for (let i = 0; i < n; i++) { const [p, q, z0, z1] = tier(i), r0 = R * p + (z1 - z0) * .32 + 1, r1 = R * q - .5, m = Math.max(3, Math.min(9, Math.round((z1 - z0) / 1.1))); for (let k = 0; k < m; k++) { const f = k / m, f2 = (k + 1) / m, ra = r0 + (r1 - r0) * f, rb = r0 + (r1 - r0) * f2, h0 = z0 + (z1 - z0) * f, h1 = z0 + (z1 - z0) * f2 + .1; w.quad(P(ra, -half, h0), P(ra, half, h0), P(ra, half, h1), P(ra, -half, h1)); w.quad(P(ra, -half, h1), P(ra, half, h1), P(rb, half, h1), P(rb, -half, h1)); }
-        for (const s of [-1, 1]) { const s0 = s * half, s1 = s * (half + .12 * half + .5), [c, d] = s > 0 ? [s0, s1] : [s1, s0], l = .9; g.quad(P(r0 + .6, c, z0 + l), P(r0 + .6, d, z0 + l), P(r1, d, z1 + l), P(r1, c, z1 + l)); g.quad(P(r0 + .6, d, z0), P(r1, d, z1 - .5), P(r1, d, z1 + l), P(r0 + .6, d, z0 + l)); g.quad(P(r1, c, z1 - .5), P(r0 + .6, c, z0), P(r0 + .6, c, z0 + l), P(r1, c, z1 + l)); g.quad(P(r0 + .6, c, z0), P(r0 + .6, d, z0), P(r0 + .6, d, z0 + l), P(r0 + .6, c, z0 + l)); } }
-    }
-    if (temple && w) { const q = Math.max(1 - (n - 1 + lean) / n, .14), A = a * q * .62, B = b * q * .62, h = Math.min(5.5, 2.6 + A * .3), t = z + up; w.box(x - A, x + A, y - B, y + B, t, t + h); g.box(x - A - .25, x + A + .25, y - B - .25, y + B + .25, t + h, t + h + .9); g.box(x - A - .06, x + A + .06, y - B - .06, y + B + .06, t, t + .9); } };
-  { const g = S.mesh('moon-pyramid', 'redplaster'), x = -770, y = 480, z = height(x, y); stepped(g, x, y, z - 1, 73.5, 65, 44, 4, { of: 'moon-pyramid', stair: 3 }); stepped(g, x, y - 76, z - 1, 23, 25, 20, 4, { of: 'moon-pyramid', stair: 3 }); }
-  { const g = S.mesh('great-street', 'street'), r = S.mesh('great-street', 'redplaster'), n = 34; // a floor of plaster, and temple platforms on both sides
-    for (let i = 0; i < n; i++) { const y0 = 330 - i * 62, y1 = y0 - 62, z0 = height(STREET, y0) + .35, z1 = height(STREET, y1) + .35; g.quad([STREET - WIDE, y1, z1], [STREET + WIDE, y1, z1], [STREET + WIDE, y0, z0], [STREET - WIDE, y0, z0]); }
-    { const z = height(-770, 330) + .6; g.box(-838, -702, 262, 398, z - 3, z); for (const [x, y] of [[-856, 380], [-856, 322], [-856, 268], [-684, 380], [-684, 322], [-684, 268]]) stepped(r, x, y, z - 1, 19, 19, 11, 3, { of: 'great-street', stair: x < -770 ? 0 : 2, temple: true }); stepped(r, -770, 330, z - .1, 10, 10, 3, 1, { of: 'great-street', stair: 1 }); }
-    for (let y = 214; y > -1660; y -= 46) for (const s of [-1, 1]) { const w = between(13, 19), h = between(4, 9.5), x = STREET + s * (WIDE + w + 2), z = height(x, y) - 1; if (s > 0 && y < -90 && y > -500) continue; if (s > 0 && y < -1250) continue; stepped(rnd() < .8 ? r : S.mesh('great-street', 'plaster'), x, y, z, w, between(13, 19), h + 1, h > 6 ? 2 : 1, { of: 'great-street', stair: s < 0 ? 0 : 2, temple: rnd() < .72 }); } }
-  { const g = S.mesh('ciudadela', 'plaster'), r = S.mesh('ciudadela', 'redplaster'), x0 = -685, x1 = -305, y0 = -1683, y1 = -1267, z = height(-500, -1480) - .5, t = 62, h = 6.5; // four broad platforms round a court, small temples on them, and the Feathered Serpent's pyramid
-    for (const q of [[x0, x0 + 40, y0, y1], [x1 - t, x1, y0, y1], [x0 + 40, x1 - t, y0, y0 + t], [x0 + 40, x1 - t, y1 - t, y1]]) g.box(...q, z - 2, z + h); stepped(r, -455, -1475, z, 33, 33, 19, 6, { of: 'ciudadela', stair: 2 }); stepped(r, -512, -1475, z, 22, 24, 7, 2, { of: 'ciudadela', stair: 2 });
-    for (let i = 0; i < 4; i++) for (const y of [y0 + 31, y1 - 31]) stepped(r, x0 + 78 + i * 72, y, z + h, 13, 13, 6, 2, { of: 'ciudadela', stair: 0, temple: true }); for (let i = 0; i < 3; i++) stepped(r, x1 - 31, -1575 + i * 100, z + h, 13, 13, 6, 2, { of: 'ciudadela', stair: 0, temple: true }); }
-  // Compounds: the same regular grid as near the house, broken by yards and open plots, thinner towards the edge of the city.
-  const block = (yards, more, w, d) => () => carve([[-w, w, -d, d, -3, 4], [-w, w, -d, -d + .4, 4, 4.4], [-w, w, d - .4, d, 4, 4.4], [-w, -w + .4, -d, d, 4, 4.4], [w - .4, w, -d, d, 4, 4.4], ...more], yards.map(y => [...y, .3, 9])).geo;
-  const tree = () => { const g = new Geo(); for (const [x, y, z, a] of [[0, 0, 4, 2.7], [1.5, .8, 3.1, 2]]) g.ball(x, y, z, a, a, a * .8, 6, 4); return g.bar([[0, 0, -1], [0, 0, 3]], [.3, .2], 3); };
-  for (let i = 0; i < 5200; i++) { const x = between(-2300, 900), y = between(-2300, 1300), grove = Math.sin(x * .009 + y * .004) + Math.sin(y * .011 - x * .003), i0 = (x - 5.4) / 60.5, j0 = (y - .5) / 60.5, edge = Math.max(Math.abs(i0 - Math.round(i0)), Math.abs(j0 - Math.round(j0))), town = Math.hypot((x + 560) / 1350, (y + 420) / 1750) < .8; if (grove < (town ? -.6 : .15) || (town && edge < .47) || Math.abs(x - STREET) < 70 || (Math.abs(x + 518) < 200 && Math.abs(y + 292) < 200) || Math.hypot(x, y) < 330) continue; S.put('neighbours', 'crown', 'far-tree', tree, { x, y, z: height(x, y), rot: rnd() * 6.28, s: between(.6, 1.25) }); }
-  const kinds = [block([[-9, 7, -8, 8], [13, 22, 10, 21], [-23, -14, -21, -12], [-23, -15, 10, 20]], [[16, 26, -26, -14, 4, 5.4], [-12, -4, 12, 22, 4, 5.6]], 28, 28), block([[-19, -5, -6, 9], [8, 20, -18, -7], [8, 17, 10, 21]], [[-27, -17, 14, 26, 4, 5.3], [0, 8, -3, 6, 4, 5.6]], 28, 27), block([[-7, 10, 2, 17], [-22, -13, -20, -9], [6, 17, -20, -11], [-22, -14, 8, 18]], [[14, 25, 4, 15, 4, 5.4]], 27, 28), block([[-10, 8, -9, 6], [-15, -10, 11, 16]], [[10, 17, -14, -5, 4, 5.5]], 19, 20), block([[-9, 6, -5, 8]], [[-15, -9, 9, 15, 4, 5.2]], 16, 17)];
-  const band = () => { const g = new Geo(), w = 28.03; for (const q of [[-w, w, -w, -w + .04], [-w, w, w - .04, w], [-w, -w + .04, -w, w], [w - .04, w, -w, w]]) g.box(...q, -1, 1.15); return g; };
-  for (let i = -34; i <= 20; i++) for (let j = -42; j <= 32; j++) {
-    const x = 5.4 + i * 60.5, y = .5 + j * 60.5, a = rnd(), b = rnd(), c = rnd(), e = rnd(); if (Math.abs(i) <= 4 && Math.abs(j) <= 5) continue;
-    if (Math.abs(x + 518.7) < 225 && Math.abs(y + 292.4) < 225) continue; if (Math.abs(x - STREET) < 92 && y > -1720 && y < 600) continue; if (Math.abs(x + 770) < 135 && y > 200 && y < 600) continue; if (x > -730 && x < -262 && y > -1730 && y < -1222) continue;
-    const far = Math.hypot((x + 560) / 1350, (y + 420) / 1750), dense = 1.02 - .95 * Math.max(0, far - .42) + .28 * Math.sin(x * .0052 + 1) * Math.sin(y * .0043); if (a > dense) continue;
-    const small = c > .62 + .5 * (1 - far), k = small ? 3 + Math.floor(b * 2) : Math.floor(b * 3), px = x + (small ? (e - .5) * 18 : 0), py = y + (small ? (a - .5) * 14 : 0), z = Math.min(...[-24, 24].flatMap(u => [-24, 24].map(v => height(px + u, py + v)))); S.put('neighbours', 'plaster', 'far-block' + k, kinds[k], { x: px, y: py, z, rot: Math.floor(e * 4) * Math.PI / 2 });
-    if (!small && far < .8) S.put('neighbours', 'redplaster', 'far-band', band, { x: px, y: py, z });
+  const rnd = random(150), between = (a, b) => a + (b - a) * rnd(), taken = [], free = (x, y, a, b, gap = 2) => !taken.some(q => Math.abs(x - q[0]) < a + q[2] + gap && Math.abs(y - q[1]) < b + q[3] + gap), take = (x, y, a, b) => taken.push([x, y, a, b]);
+  const low = (x, y, a, b) => Math.min(...[-1, 0, 1].flatMap(u => [-1, 0, 1].map(v => height(x + u * a, y + v * b))));
+  const set = (el, x, y, z, turn, a, b, H, n, o) => { const T = kit(), q = turn % 2 ? [b, a] : [a, b]; platform(T, ...q, H, n, o); place(S, el, T, { x, y, z, rot: turn * Math.PI / 2 }); };
+  take(-518.7, -292.4, 217, 189); take(20, 0, 80, 60); for (const q of around()) take(q.x, q.y, 28 * q.s, 28 * q.s);
+
+  { // The Pyramid of the Moon: five sloping stages, a front platform of four storeys, and one long line of stairs towards the street.
+    const x = -778, y = 465, z = height(x, y) - 1, T = kit(), H = 44, n = 5, lean = 8.4, ledge = 2.6, tall = H / n; let a = 65, b = 72; // a: half its depth, b: half its width
+    for (let k = 0; k < n; k++) { const z0 = k * tall, z1 = z0 + tall, zm = z1 - 1.9, m = (zm - z0) / tall * lean, lo = [[-a, -b], [a, -b], [a, b], [-a, b]], up = [[m - a, m - b], [a - m, m - b], [a - m, b - m], [m - a, b - m]];
+      for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; T.red.quad([...lo[i], z0], [...lo[j], z0], [...up[j], zm], [...up[i], zm]); }
+      const q = [m - a + .4, a - m - .4, m - b + .4, b - m - .4]; storey(T, q, zm - .5, z1, 2); if (k) stair(T, q[1] + .1, a + 1.2, z0, z1, 11 - k * 1.1, 1.5, 0, z0 - 2);
+      a = q[1] - ledge; b = q[3] - ledge; }
+    place(S, 'moon-pyramid', T, { x, y, z, rot: -Math.PI / 2 }); take(x, y, 74, 67);
+    set('moon-pyramid', x, 396, z, SOUTH, 23, 25, 17.5, 4, { top: false, discs: 1.5, wide: .38 }); take(x, 390, 24, 26);
+    set('moon-pyramid', x, y + 1, z + H, SOUTH, b * .8, a * .82, 1.6, 1, {});
   }
+  { // The great street: a floor of plaster, with cross platforms and stairs where the ground falls away to the south.
+    const g = S.mesh('great-street', 'street'), pale = S.mesh('great-street', 'plaster'); for (let i = 0; i < 68; i++) { const y0 = 200 - i * 31, y1 = y0 - 31, z0 = height(STREET, y0) + .35, z1 = height(STREET, y1) + .35; g.quad([STREET - WIDE, y1, z1], [STREET + WIDE, y1, z1], [STREET + WIDE, y0, z0], [STREET - WIDE, y0, z0]); }
+    const z = height(-778, 280) + .6; pale.box(-838, -716, 200, 376, z - 3, z);
+    for (const y of [-558, -654, -782, -878, -1015]) { const T = kit(), B = kit(), H = 2.6, at = { x: STREET, y, z: height(STREET, y) + .3 }; storey(T, [-4.5, 4.5, -WIDE, WIDE], 0, H, 0); for (const q of [T, B]) stair(q, 4.4, 9, 0, H, 13, 1.2); place(S, 'great-street', T, { ...at, rot: Math.PI / 2 }); place(S, 'great-street', B, { ...at, rot: -Math.PI / 2 }); }
+  }
+  // Mapped platforms. Their storeys follow their size.
+  const inside = (x, y) => x > -735 && x < -325 && y > -1700 && y < -1270;
+  for (const [id, x, y, a, b] of city.platforms) { if (inside(x, y)) continue;
+    const m = Math.min(a, b), long = Math.max(a, b) / m, turn = FACE[id] ?? (x < STREET ? EAST : WEST), z = low(x, y, a, b) - .3; take(x, y, a, b);
+    if (Math.abs(x - STREET) < 14) { set('great-street', x, y, z + .5, SOUTH, a * .8, b * .8, 2.6, 1, { top: false }); continue; } // altars in the middle of the way
+    if (m < 5 || long > 2.6) { const T = kit(); storey(T, [-a, a, -b, b], 0, 2.4, 0); T.red.box(-a, a, -b, b, -3, .02); place(S, 'great-street', T, { x, y, z }); continue; }
+    const moon = y > 180 && y < 380 && x > -880 && x < -680, H = TALL[id] || (moon ? 10.5 : Math.min(8.5, 1.4 + m * .42)) * (.93 + .14 * rnd()), n = TALL[id] || moon ? 4 : H > 6 ? 3 : H > 3.6 ? 2 : 1;
+    set('great-street', x, y, z, turn, a, b, H, n, { look: moon ? 0 : [0, 0, 2, 1][Math.floor(rnd() * 4)], discs: Math.abs(y) < 420 || moon ? 1.5 : 0 }); }
+  // Between them, where nothing is mapped, lower platforms close the line of the street.
+  for (let y = 190; y > -1240; y -= 9) for (const s of [-1, 1]) { const a = between(10, 12.5), b = between(9, 12.5), x = STREET + s * (WIDE + a + 1); if (!free(x, y, a, b, 3)) continue; take(x, y, a, b); const H = between(2.6, 4.6); set('great-street', x, y, low(x, y, a, b) - .3, s < 0 ? EAST : WEST, a, b, H, H > 3.6 ? 2 : 1, { look: Math.floor(rnd() * 3), top: rnd() < .75 }); }
+  // Mapped houses and palaces, cut into parts of about 55 m where they are larger.
+  const homes = (x, y, a, b, z) => { const nx = Math.max(1, Math.round(a / 30)), ny = Math.max(1, Math.round(b / 30)); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const px = x - a + a * (2 * i + 1) / nx, py = y - b + b * (2 * j + 1) / ny, k = Math.floor(rnd() * KINDS), turn = Math.floor(rnd() * 2) * 2; house(S, 'neighbours', k, { x: px, y: py, z: z ?? low(px, py, a / nx, b / ny), rot: turn * Math.PI / 2, s: [a / nx / 28, b / ny / 28, 1] }); } };
+  for (const [, x, y, a, b] of city.houses) { take(x, y, a, b); homes(x, y, a, b); }
+
+  { // The Ciudadela: four broad platforms round a court, fifteen temples on them, the pyramid of the Feathered Serpent with its front platform, and two compounds beside it.
+    const el = 'ciudadela', x0 = -722, x1 = -330, y0 = -1688, y1 = -1284, h = 6, z = low(-525, -1486, 150, 150) - .3, T = kit(); take((x0 + x1) / 2, (y0 + y1) / 2, 200, 206);
+    for (const q of [[x0, x0 + 30, y0, y1], [x1 - 50, x1, y0, y1], [x0 + 27, x1 - 47, y0, y0 + 48], [x0 + 27, x1 - 47, y1 - 48, y1]]) { storey(T, q, 0, h / 2, 0); storey(T, [q[0] + .9, q[1] - .9, q[2] + .9, q[3] - .9], h / 2, h, 0); T.red.box(...q, -6, .02); }
+    place(S, el, T, { x: 0, y: 0, z }); S.mesh(el, 'street').quad([x0 + 25, y0 + 40, z + .1], [x1 - 45, y0 + 40, z + .1], [x1 - 45, y1 - 40, z + .1], [x0 + 25, y1 - 40, z + .1]);
+    for (const [turn, x] of [[WEST, x0 - 4], [EAST, x0 + 34]]) { const F = kit(); stair(F, -5, 5, 0, h, 15, 1.6); place(S, el, F, { x, y: -1486, z, rot: turn * Math.PI / 2 }); }
+    for (const [, x, y, a, b] of city.platforms) if (inside(x, y) && Math.hypot(x + 603, y + 1487) > 20) set(el, x, y, z + h, y > -1330 ? SOUTH : y < -1640 ? NORTH : x < -680 ? EAST : WEST, a, b, 5.4, 2, { discs: 1.5 });
+    set(el, -603, -1487, z, EAST, 11, 11, 2.6, 1, { top: false });
+    // its stone heads, on the sides that the front platform left free; there is no temple on the top
+    const heads = (q, a, b) => { const [u0, u1, v0, v1] = q, zh = (a + (b - a) * .42 + b) / 2, spots = []; for (let u = u0 + 2; u < u1 - 1; u += 3.1) spots.push([u, v0, 3], [u, v1, 1]); for (let v = v0 + 2; v < v1 - 1; v += 3.1) spots.push([u0, v, 2]);
+      spots.forEach(([u, v, turn], k) => { for (const [m, make] of [['plaster', snout], ['jade', ruff]]) S.put(el, m, 'head' + k % 2, () => make(k % 2), { x: -462 - u, y: -1486 - v, z: z + zh, rot: Math.PI + turn * Math.PI / 2 }, () => new Geo().box(-.1, .9, -.5, .5, -.4, .4), 260); }); };
+    const P = kit(); platform(P, 34, 32.5, 19.4, 7, { top: false, wide: .22, heads }); place(S, el, P, { x: -462, y: -1486, z, rot: Math.PI }); set(el, -512, -1486, z, WEST, 21, 25, 9.5, 4, { top: false });
+    for (const s of [-1, 1]) homes(-455, -1486 + s * 78, 38, 36, z + .1);
+  }
+  // The two wide wings of the Great Compound, across the street from the Ciudadela.
+  for (const [y0, y1] of [[-1352, -1168], [-1790, -1606]]) { const T = kit(), q = [-1176, -808, y0, y1], z = low(-990, (y0 + y1) / 2, 180, 90) - .3; storey(T, q, 0, 3.4, 0); T.red.box(...q, -6, .02); place(S, 'neighbours', T, { x: 0, y: 0, z }); take(-992, (y0 + y1) / 2, 186, 94); homes(-992, (y0 + y1) / 2, 172, 82, z + 3.4); }
+  // Compounds: on the same regular grid as near the house, but only where the survey shows buildings.
+  for (let i = -56; i <= 49; i++) for (let j = -56; j <= 42; j++) {
+    const x = 5.4 + i * 60.5, y = .5 + j * 60.5, c = built(x, y), a = rnd(), b = rnd(), e = rnd(), k = Math.floor(b * KINDS), rot = Math.floor(e * 4) * Math.PI / 2; if (Math.abs(i) <= 4 && Math.abs(j) <= 5) continue;
+    if (c === '.' && !(a < .5 && Math.abs(x - STREET) < 190 && y > -1240 && y < 330)) continue; const part = c === '#' ? .98 : between(.55, .9), s = [part, c === '#' ? part : between(.55, .9)];
+    let done = false; for (const dx of [0, 14, -14, 28, -28]) for (const f of [1, .62]) { const r = 28 * Math.max(...s) * f; if (done || !free(x + dx, y, r, r, 3)) continue; take(x + dx, y, r, r); house(S, 'neighbours', k, { x: x + dx, y, z: low(x + dx, y, r, r), rot, s: [s[0] * f, s[1] * f, f < 1 ? .92 : 1] }); done = true; }
+  }
+  // Gardens on the open ground between them: rows of maize and of agave, both found at the city; where they lay is our guess.
+  const rows = (n, w, h, gap, parts = 4) => () => { const g = new Geo(); for (let k = 0; k < n; k++) { const y = (k - (n - 1) / 2) * gap; for (let q = 0; q < parts; q++) { const x = -10 + q * 5 + (k * 7 + q * 3) % 5 * .12, z = h * (.85 + ((k * 5 + q * 3) % 7) * .05); g.slab([[y - w, 0], [y + w, 0], [y + w * .5, z], [y - w * .5, z]], 'y', -x - 20 / parts + .3, -x); } } return g; };
+  for (let i = 0; i < 2600; i++) { const x = between(-1700, 700), y = between(-1900, 900), agave = rnd() < .35, s = between(.8, 1.25), field = Math.sin(x * .011 + 1) + Math.sin(y * .013 - x * .004); if (field < -.7 || Math.hypot(x - STREET, 0) < 60 || !free(x, y, 11 * s, 9 * s, 2)) continue; take(x, y, 11 * s, 9 * s); const at = { x, y, z: height(x, y) - .1, rot: rnd() < .5 ? Math.PI : 0, s }; agave ? S.put('neighbours', 'agave', 'agave', rows(6, .75, .9, 2.6), at, rows(6, .75, .9, 2.6, 1), 260) : S.put('neighbours', 'crop', 'maize', rows(12, .42, 1.7, 1.25), at, rows(12, .42, 1.7, 1.25, 1), 260); }
+  const bush = () => new Geo().ball(.05, .1, 3.75, 2.75, 2.75, 2.3, 5, 3); // the same tree from far away
+  const tree = () => { const g = new Geo(); for (const [x, y, z, a] of [[0, 0, 4.3, 2.2], [1.7, .7, 3.4, 1.7], [-1.3, 1.1, 3.6, 1.6], [-.3, -1.6, 3.2, 1.6]]) g.ball(x, y, z, a * 1.12, a * 1.12, a * .85, 8, 5); return g.bar([[0, 0, -1], [0, 0, 3]], [.3, .2], 3); };
+  for (let i = 0; i < 7000; i++) { const x = between(-2900, 1900), y = between(-2900, 1500), grove = Math.sin(x * .009 + y * .004) + Math.sin(y * .011 - x * .003), town = built(x, y) !== '.'; if (grove < (town ? -.8 : .1) || Math.abs(x - STREET) < 50 || !free(x, y, 1.5, 1.5, 0) || Math.hypot(x, y) < 200) continue; S.put('neighbours', 'crown', 'far-tree', tree, { x, y, z: height(x, y), rot: rnd() * 6.28, s: between(.6, 1.25) }, bush, 210); }
 }
+// A head for the Feathered Serpent's pyramid, seen from hundreds of metres: a snout in a ring of feathers, or a square mask with two rings.
+const snout = kind => { const g = new Geo(); if (kind) { g.box(0, .75, -.62, .62, -.55, .55); g.box(.75, .95, -.5, .5, -.5, -.2); } else { g.box(0, 1.15, -.4, .4, -.3, .22); g.box(.2, .8, -.46, .46, .22, .5); g.box(0, 1, -.34, .34, -.55, -.38); } return g; };
+const ruff = kind => { const g = new Geo(); if (kind) for (const y of [-.32, .32]) for (let k = 0; k < 8; k++) { const a = k * .7854, b = a + .7854, r = .24; g.tri([.78, y, .16], [.78, y + Math.cos(a) * r, .16 + Math.sin(a) * r], [.78, y + Math.cos(b) * r, .16 + Math.sin(b) * r]); } else for (let k = 0; k < 10; k++) { const a = k * .6283, b = a + .6283; g.tri([.12, 0, 0], [.04, Math.cos(a) * .95, Math.sin(a) * .8], [.04, Math.cos(b) * .95, Math.sin(b) * .8]); } return g; };

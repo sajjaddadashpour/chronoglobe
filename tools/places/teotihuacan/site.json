@@ -54,10 +54,10 @@
    "green": 0.75,
    "life": 1,
    "town": [
-    -1500,
-    650,
-    -1900,
-    1000
+    -1010,
+    300,
+    -1640,
+    330
    ],
    "land": [
     -80,
@@ -84,8 +84,7 @@
     "plaster": 1,
     "roof": 1,
     "ground": 2,
-    "street": 3,
-    "redplaster": 4
+    "street": 3
    },
    "more": [
     "complete"
@@ -115,8 +114,8 @@
   },
   "surfaces": true,
   "weather": {
-   "sunred": {"foot": 0.25, "rain": 0.9},
-   "sundark": {"rain": 0.6}
+   "sunred": {"foot": 0.25, "rain": 0.3},
+   "sundark": {"rain": 0.25}
   },
   "shadow": {
    "at": [
