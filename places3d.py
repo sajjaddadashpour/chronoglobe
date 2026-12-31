@@ -60,16 +60,20 @@ def stamp(folder):
     return STAMPS[folder]
 
 
+def link(url, text):
+    return f'<a href="{E(url)}">{text}</a>' if url else text  # a source on paper only has no address
+
+
 def about(p, url):
     src = {s['id']: s for s in p['sources']}
     rows = ''.join(
         f'<tr><td>{E(e["name"])}<br><span class="fine">{E(p["evidence_kinds"][e["evidence"]])}</span></td>'
         f'<td><span class="chip k-{E(e["label"])}">{E(labels.NAMES[e["label"]])}</span></td><td>'
-        + '<br>'.join(f'{E(s["says"])} <a href="{E(src[s["id"]]["url"])}">[{list(src).index(s["id"]) + 1}]</a>' for s in e['sources'])
+        + '<br>'.join(f'{E(s["says"])} ' + link(src[s["id"]]["url"], f'[{list(src).index(s["id"]) + 1}]') for s in e['sources'])
         + (f'<br><span class="fine">Our estimate: {E(" ".join(e["assumed"]))}</span>' if e.get('assumed') else '') + '</td></tr>'
         for e in p['elements'])
     state = {'yes': '', 'excerpt': ' Read in part.', 'no': ' Not opened yet; nothing here rests on it.'}
-    sources = ''.join(f'<li><a href="{E(s["url"])}">{E(s["cite"])}</a>.{state[s["opened"]]} <span class="fine">{E(s.get("note", ""))}</span></li>' for s in p['sources'])
+    sources = ''.join(f'<li>{link(s["url"], E(s["cite"]))}.{state[s["opened"]]} <span class="fine">{E(s.get("note", ""))}</span></li>' for s in p['sources'])
     left = ''.join(f'<li>{E(x["name"])}: {E(x["why"])}</li>' for x in p['not_shown'])
     phases = ''.join(f'<li><a href="?year={x["year"]}">{E(x["date"])}</a>: {E(x["text"])}</li>' for x in p['phases'])
     return (f'<h1>{E(p["name"])} in 3D</h1><p>{E(p["summary"])}</p><p>{E(p["frame"]["placement"]["why"])}</p>'
@@ -122,6 +126,8 @@ def route(path):
     """(status, content_type, body_or_location), or None if the path is not a 3D place."""
     if path == '/places/list.json':
         return 200, 'application/json', LIST
+    if path in ('/places', '/places/'):  # the places are chosen on the globe
+        return 301, 'location', '/'
     m = re.fullmatch(r'/place/([a-z0-9-]+)/3d(/?)', path)
     if not m or m.group(1) not in SLUGS:
         return None

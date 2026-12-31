@@ -70,18 +70,19 @@ const stood = e => { const m = (place.marks || []).find(m => m.elements.includes
 function showElement(id) {
   const e = byId[id], L = labels.labels.find(l => l.key === e.label); $('evid').hidden = true; $('card').hidden = false;
   $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(e.name)}</h2><p>${chip(e)} ${esc(place.evidence_kinds[e.evidence])}</p><p>${esc(e.what)}</p>${stood(e)}
-   <p class="soft">${esc(e.why || L.meaning)}</p>${e.readings ? picks(e) : ''}<h3>Sources</h3><ul>${e.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>
+   <p class="soft">${esc(e.why || L.meaning)}</p>${e.readings ? picks(e) : ''}<h3>Sources</h3><ul>${e.sources.map(s => `<li>${esc(s.says)} ${linkTo(s)}</li>`).join('')}</ul>
    ${e.assumed ? `<h3>Our estimate, not from a source</h3><ul>${e.assumed.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}`;
   $('card').scrollTop = 0; $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; if (tour) $('stop').hidden = false; }; hide(touch || innerWidth <= 900);
 }
 const hide = small => { if (small) $('stop').hidden = true; };
 function showEvidence() {
   const now = place.elements.filter(e => e.phases[phase.id] !== 'absent'), how = { survives: 'Solid, close to its natural colour', excavated: 'Solid, tinted', reconstructed: 'Pale and see-through', disagree: 'Striped', illustration: 'Faint' };
-  $('card').hidden = true; $('evid').hidden = false; $('evid').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>What is known, and how</h2><p>Colour shows the label. Tap any part for its sources.</p>${['confirmed', 'debated', 'unconfirmed-lead', 'unchecked'].map(k => `<div><span class="sw" style="background:#${LABEL[k].toString(16)}"></span>${esc(labels.labels.find(l => l.key === k).name)} <span class="soft">(${now.filter(e => e.label === k).length})</span></div>`).join('')}
+  $('card').hidden = true; $('evid').hidden = false; $('evid').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>What is known, and how</h2><p>Colour shows how sure we are: how well the sources were checked, and whether specialists agree. How solid a part looks shows what it rests on, as listed below. Tap any part for its sources.</p>${['confirmed', 'debated', 'unconfirmed-lead', 'unchecked'].map(k => `<div><span class="sw" style="background:#${LABEL[k].toString(16)}"></span>${esc(labels.labels.find(l => l.key === k).name)} <span class="soft">(${now.filter(e => e.label === k).length})</span></div>`).join('')}
    <h3>How it looks</h3><ul>${Object.entries(how).map(([k, t]) => `<li>${esc(place.evidence_kinds[k])}: ${t.toLowerCase()}</li>`).join('')}</ul><p class="soft">${esc(place.frame.placement.why)}</p>${now.filter(e => e.readings).map(e => `<h3>${esc(e.name)}</h3>${picks(e).replace('<h3>Readings</h3>', '')}`).join('')}`;
   $('evid').querySelector('.shut').onclick = () => { $('evid').hidden = true; if (tour) $('stop').hidden = false; }; hide(touch || innerWidth <= 900);
 }
 document.addEventListener('change', e => { const t = e.target; if (t.dataset?.el) { reading[t.dataset.el] = t.value; dress(); } });
+function linkTo(s) { const q = src(s.id), t = esc(q.cite.split(',').slice(0, 2).join(',')); return q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener">${t}</a>` : t; }
 function setEvidence(on) { evidence = on; $('evb').setAttribute('aria-pressed', on); dress(); on ? showEvidence() : $('evid').hidden = true; }
 
 // ---------- guided path ----------
@@ -193,7 +194,7 @@ function stray() {
 // Straight to a stop. The way there is still walked, unseen, because it decides on which floor one arrives; a leg that is barred is stepped over.
 // A stop marked `far` lies too far off to walk to: one is set down on its highest floor, and the way goes on from there.
 function arrive(s) { if (fly?.leg) land(); put(s); if (tour && !tour.strayed && trail()[tour.i] === s) { tour.away = false; tour.road ? tell(tour.i) : stopCard(tour.i); told1(s); face(s.look); } } // the caption comes first: how tall it is decides how far the view tips
-function put(s) { me = place.path[phase.id]?.includes(s) ? { ...levels().get(s) } : walk.start(...s.at); moving = null; face(s.look); }
+function put(s) { const was = me; me = place.path[phase.id]?.includes(s) ? { ...levels().get(s) } : walk.start(...s.at); moving = null; face(s.look); if (was && Math.hypot(me.x - was.x, me.y - was.y) > 3) view.cutTo(); }
 // Where each stop of the guided path stands, with its height: one room can lie below another, so a place on the map alone does not say on which floor a stop is.
 function levels() {
   if (walk.levels) return walk.levels; const L = place.path[phase.id] || [], out = walk.levels = new Map(); let p = L.length && walk.start(...L[0].at);
@@ -212,7 +213,7 @@ function glide(dt) {
 // ---------- roads ----------
 // A road starts from one question about one thing. It walks there, answers from the sources, and then the visitor chooses how to go on. See docs/places.md.
 let ringed = null; // the group of figures that was tapped
-const walked = new Set(), linkTo = s => `<a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a>`;
+const walked = new Set();
 const backing = s => `<details class="backing"><summary>${s.label ? chip(s) : ''}How we know</summary><ul>${s.sources.map(q => `<li>${esc(q.says)} ${linkTo(q)}</li>`).join('')}</ul></details>`;
 const paras = t => [].concat(t).map(q => `<p>${esc(q)}</p>`).join('');
 function takeRoad(r, there) { closeMenu(); $('intro').hidden = true; const list = [...r.lead, r.hub]; const from = tour?.road ? tour.from : tour ? { phase: phase.id, i: Math.max(0, tour.i) } : seen >= 0 ? { phase: phase.id, i: seen } : null; tour = { i: -1, road: r, list, from }; if (there) return go(list.length - 1); go(0); }
@@ -289,7 +290,7 @@ function aloft(z) {
 // Guided stops may ask for a longer lens; it eases in on arrival and out again as soon as the visitor moves on.
 function lens(dt) { const s = tour && !tour.strayed && !(moving && moving.pts.length) ? trail()[tour.i] : null, want = tour?.show?.lens || s?.lens, goal = s && want && innerWidth > innerHeight ? want : 1, d = goal - view.zoom; if (Math.abs(d) < .002) return; view.lens(Math.abs(d) < .006 || still ? goal : view.zoom + d * (1 - Math.exp(-dt * 2.2))); dirty = true; }
 let last = 0, eye = null, ratio = 1, slow = 0, calm = 0, wide = 0, tall = 0, later = 0;
-function draw(busy = false, dt = 1 / 60, real = dt) { eye = eye === null || Math.abs(me.z - eye) > 2.5 ? me.z : eye + (me.z - eye) * (1 - Math.exp(-dt * 20)); if (Math.abs(me.z - eye) > .004) busy = true; const more = view.draw({ ...(fly ? aloft(eye + EYE) : { x: me.x, y: me.y, z: eye + EYE, yaw, pitch }), moving: busy, dt, real, ink: evidence ? .8 : 0, time: still ? 7 : performance.now() / 1000 % 3600 }); point(); return busy || more; }
+function draw(busy = false, dt = 1 / 60, real = dt) { eye = eye === null || Math.abs(me.z - eye) > 2.5 ? me.z : eye + (me.z - eye) * (1 - Math.exp(-dt * 20)); if (Math.abs(me.z - eye) > .004) busy = true; view.eye = !fly && !moving && tour && !tour.strayed && trail()[tour.i]?.eye || 1; const more = view.draw({ ...(fly ? aloft(eye + EYE) : { x: me.x, y: me.y, z: eye + EYE, yaw, pitch }), moving: busy, dt, real, ink: evidence ? .8 : 0, time: still ? 7 : performance.now() / 1000 % 3600 }); point(); return busy || more; }
 function frame(t) {
   requestAnimationFrame(frame); const gap = t - last, dt = Math.min(.05, gap / 1000); last = t; if (!phase || document.hidden || window.__hold || lost) return; const real = Math.min(1, gap / 1000); dirty = false; step(dt, real); lens(dt); const trial = fly?.tries > 0 && !$('intro').hidden; if (trial) { fly.tries--; dirty = true; } const busy = dirty;
   // A slow device gets a slightly softer picture, once or twice, and keeps it. Going back and forth would show as a flash each time.
@@ -356,7 +357,7 @@ function point() { // where each mark falls on the screen; seen only from the si
 function showFind(f) {
   const m = f.museum; $('evid').hidden = true; $('card').hidden = false; closeMenu(); $('card').innerHTML = `<button class="shut" type="button" aria-label="Close">×</button><h2>${esc(f.name)}</h2>${m?.image ? `<a class="photo" href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.image)}" alt="${esc(m.alt)}" referrerpolicy="no-referrer"></a>` : ''}
    ${m ? `<p class="soft">${esc(m.what)}, ${esc(m.date)}. ${esc(m.holder)}${m.number ? `, ${esc(m.number)}` : ''}. ${esc(m.credit)}. ${esc(m.rights)}</p>` : ''}${f.lines ? `<div class="lines">${f.lines.map(([a, b, lang = 'peo-Latn']) => `<p><i lang="${esc(lang)}">${esc(a)}</i><br>${esc(b)}</p>`).join('')}</div>` : ''}${f.text.map(t => `<p>${esc(t)}</p>`).join('')}
-   ${m ? `<p><a href="${esc(m.url)}" target="_blank" rel="noopener">${m.what === 'Photograph' ? 'See the original photograph and its licence' : 'See it at the museum'}</a></p>` : ''}${f.label ? `<p>${chip(f)}</p>` : ''}<h3>Sources</h3><ul>${f.sources.map(s => `<li>${esc(s.says)} <a href="${esc(src(s.id).url)}" target="_blank" rel="noopener">${esc(src(s.id).cite.split(',').slice(0, 2).join(','))}</a></li>`).join('')}</ul>`;
+   ${m ? `<p><a href="${esc(m.url)}" target="_blank" rel="noopener">${m.what === 'Photograph' ? 'See the original photograph and its licence' : 'See it at the museum'}</a></p>` : ''}${f.label ? `<p>${chip(f)}</p>` : ''}<h3>Sources</h3><ul>${f.sources.map(s => `<li>${esc(s.says)} ${linkTo(s)}</li>`).join('')}</ul>`;
   const img = $('card').querySelector('img'); if (img) img.onerror = () => { img.closest('a').replaceWith(Object.assign(document.createElement('p'), { className: 'soft', textContent: 'The photo did not load here. Use the link below to see it.' })); };
   $('card').scrollTop = 0; $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; if (tour) $('stop').hidden = false; }; hide(touch || innerWidth <= 900);
 }
@@ -380,7 +381,7 @@ if (place.roads?.length) {
   $('tales').querySelectorAll('[data-tale]').forEach(b => { b.onclick = () => { show(false); voiceOn(); takeRoad(place.roads.find(r => r.id === b.dataset.tale)); }; });
 }
 $('guide').disabled = $('free').disabled = true; const film = (place.stories || []).find(s => s.phase === opening(first).id && /^(https:\/\/|\/)/.test(s.url || '')); if (film) $('intro').querySelector('.row').insertAdjacentHTML('beforeend', `<a class="btn" href="${esc(film.url)}">Watch the story</a>`);
-if (opening(first) !== phaseFor(first)) setYear(opening(first).year); await enter(opening(first).id); if (phase) { $('when').textContent = `${phase.date[0].toUpperCase()}${phase.date.slice(1)}: ${phase.text}${first > 0 && phase.to === null && first !== phase.year ? ` This is not how the ruins look in ${fmt(first)}.` : ''}`; $('guide').hidden = $('begin').hidden = !stopsOf(told()); $('guide').disabled = $('free').disabled = false; const way = (place.roads || []).find(r => r.id === Q.get('road') && r.phase === phase.id); if (way) takeRoad(way); else {
+if (opening(first) !== phaseFor(first)) setYear(opening(first).year); await enter(opening(first).id); if (phase) { $('when').textContent = `${phase.date[0].toUpperCase()}${phase.date.slice(1)}: ${phase.text}${first > 0 && phase.to === null && first !== phase.year ? ` This is not how the ruins look in ${fmt(first)}.` : ''}${Q.get('year') && phase !== phaseFor(first) ? ` You came from ${fmt(first)}. The visit opens at another time; the row of dates leads to the others.` : ''}`; $('guide').hidden = $('begin').hidden = !stopsOf(told()); $('guide').disabled = $('free').disabled = false; const way = (place.roads || []).find(r => r.id === Q.get('road') && r.phase === phase.id); if (way) takeRoad(way); else {
     if (place.phases.length > 1 && stopsOf(told())) { // the two ways through time
       const L = [phase, ...story().filter(p => p !== phase)], same = L.every((p, i) => p === place.phases[i]), way = esc(L.filter((p, i) => !L.slice(0, i).some(q => Math.abs(q.year - p.year) < 2)).map(when).join(', ')); $('here').hidden = same; $('parts').hidden = false;
       $('parts').innerHTML = same ? `The guide leads you through every date in order<span>: ${way}</span>.` : `The guide starts here and leads you through every date<span>: ${way}</span>. “Start from the beginning” takes them in order of time.`;

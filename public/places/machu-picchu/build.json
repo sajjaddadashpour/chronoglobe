@@ -16,7 +16,7 @@
   "tools/places/machu-picchu/plants.mjs": "dfdefa3b79feaa38384bad52ff385695e99d627dbe7867242678e497976d4368",
   "tools/places/machu-picchu/relief.json": "ad67880feee688af85513550385fca4b3392831e34ef08c4e6e1bd8cac7856a7",
   "tools/places/machu-picchu/rocks.mjs": "c36e963151ed79c02e0ee3ab6e86c6a50fc57c21eb870e15db0db55d7dfbcabc",
-  "tools/places/machu-picchu/rooms.mjs": "905669eaa3eacf84e091d622aa980e1c51bb798105ee3339954524813ca7bbec",
+  "tools/places/machu-picchu/rooms.mjs": "f361f64253f1214b699dcfa72129ca5a485dc49292250a183a1d44128309244a",
   "tools/places/machu-picchu/temples.mjs": "17d3b26a693b92eb912af38e26c9c12d965a963845573df3ef370b7870ebfb54"
  },
  "phases": {
@@ -28,10 +28,10 @@
     "shrubs"
    ],
    "triangles": 4965504,
-   "bytes": 2044196,
+   "bytes": 1877348,
    "shape": "adfc7865f2d34136004ebba129c277ff52b0ed40b0341cd47bf36e39be6dc260",
    "files": {
-    "model-before.glb": "83674f2de58320cf396625921f684f662bd87539dfef6b818c697e9e2fed5fd2",
+    "model-before.glb": "bfe64945b66a54f1d58f141b749824238c7fc0454552fd07e34f76fe1598cfec",
     "walk-before.json": "4ceb78f3751d47305df48a0298342f075fb7dc63c8a44947464fbdf072667927"
    }
   },
@@ -69,11 +69,11 @@
     "ways",
     "windows"
    ],
-   "triangles": 11881821,
-   "bytes": 9258904,
-   "shape": "c3e50c78f0e0728007315da15a98d65cadd5006b6336c4e469be0e633d9aff3c",
+   "triangles": 11913393,
+   "bytes": 8407140,
+   "shape": "d15dff6c44b630e6e170e14a130343bc524acdd8cf98036d88ed02a83160d585",
    "files": {
-    "model-complete.glb": "78c96044fa34e8285f23deda2f6241bd5d5fb042578a50f0f75025fe85f76b12",
+    "model-complete.glb": "c091795f44a057468f4779c6dc169f5f3e818063cbf71fbd140cec2c8ac0848f",
     "walk-complete.json": "94d34db4478c2eb9f2ce7470cf9dfd00f3882b7ed413c0e0b6501ffdd5287cc3"
    }
   },
@@ -108,10 +108,10 @@
     "windows"
    ],
    "triangles": 6125051,
-   "bytes": 7067772,
+   "bytes": 6696148,
    "shape": "2eac17a802dcbae5d058bf8c377c8006a3634fa843099705f4bfd06a6ed830ed",
    "files": {
-    "model-after.glb": "8a94f6afb48026a3e47e8b5be398a128b9a0507a915d6c78209d5418d61a4962",
+    "model-after.glb": "93abeb45ec0209dc954202e9f2cf90fc64866afe864f79e24030a8781a93a6cb",
     "walk-after.json": "0818fac1624c28b9b55897678f2c039e508605545feb784a72b813090bdbdf1f"
    }
   }

@@ -193,6 +193,8 @@ keep it small:
 - Models are packed with meshopt (`EXT_meshopt_compression`, MIT), in steps of about 1 mm. The scene's extras and every
   extra vertex attribute are kept. `build.json` records the hash of the unpacked shape, so packing never asks for a new bake.
 - The baked light is stored as differences between layers (`fold()` in `bake.py`), without loss.
+- A place opens as soon as its model, its light and its colours are there. The people and the grain of the surfaces come after that (`rest()` in `render.mjs`), and
+  whoever lost the connection meanwhile gets them on the next try. On a phone that is 3 to 7.5 MB before the place opens.
 - Phones get the pictures at half size, from `small/`.
 - Every file is asked for with a stamp of its folder's content (`?v=...`), and the server lets browsers keep it for a year.
   A second visit downloads almost nothing, and a changed file gets a new address.
@@ -250,7 +252,7 @@ phases and sources from it, so a correction shows in both.
   unless the year is exactly the phase's own `year` (picked on the time line). "Guided path" leads there from a phase without stops.
 - At every phase the guided path starts at its first stop, also when the visitor changed the time in the middle of the place. Once begun, it picks up at the nearest stop; after its last stop it starts anew.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
-  view at a stop, like a longer lens. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
+  view at a stop, like a longer lens. `eye` (1.5 or so) brightens the picture at a stop whose dark painting must be read. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
   is what the guide turns to while it speaks: `on` (how the sentence begins), `look`, `lens`, and `find`, the id of a museum
   piece or a text, which then appears on the caption.
   A stop with `far: true` lies too far off to walk to: the guide sets the visitor down there, and the way goes on from there. A visitor can walk
@@ -428,7 +430,7 @@ All of it is optional: a place that does not ask for it looks as before.
 - `node tools/places/overlaps.mjs <slug> <phase>` lists where one material runs into another. `apart` in `model.mjs` says which may not meet, `allowed` takes out what is meant (a peg in its wall).
 - `build.mjs` stops with an error when a shape holds a corner that is not a number: such a shape is silently not drawn.
 - `nav.falls` and `nav.rills` in a model: water that falls into basins and runs on in channels (`falls.mjs`). A fall is `[x, y, floor of the basin, direction the
-  water runs, height of the spout]`, a rill a line of `[x, y, z]`. Jet, basin, drops and wet stone are made in the browser and cost no download. They are drawn
+  water runs, height of the spout]`, with a sixth number for one that falls into open water without a basin (how thick the jet is, 1 as from a spout), a rill a line of `[x, y, z]`. Jet, basin, drops and wet stone are made in the browser and cost no download. They are drawn
   over the finished picture, within 60 m and only while in sight. The same list feeds the sound (`water()` in `sound.mjs`): the nearest fall by itself, the others behind it.
 - `streak: 1` in a material of `site.json`: rain streaks and lichen on bare rock.
 - `crag()` in `machu-picchu/rocks.mjs`: a mass of split granite from its outline seen from the front. `mason()` there lays fitted stones against it.

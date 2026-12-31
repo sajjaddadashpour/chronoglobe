@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/teotihuacan/place.json": "a1d861a3fbe95107f845b504cf077491437954cc8f3004b3b4a2377313693359",
+  "public/places/teotihuacan/place.json": "fc3e24208ab5297bbbc211cc9330840cc92f737782415605830c88f9ef4c1fb9",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/teotihuacan/model.mjs": "be9edb500060e9d0431d46aaa30646fc7a48d2440bca81d7206f1028378ad599",
@@ -44,12 +44,12 @@
     "temple"
    ],
    "triangles": 452034,
-   "bytes": 1624580,
+   "bytes": 1621664,
    "shape": "f12119086b8dd956bd8d9150b1c0195df66e419842814158e6d073a10e326dbd",
    "files": {
-    "model-complete.glb": "1fed6d99da48126099800b14b148cec7dbeb9998ba394cf8191f93d8d2d4c85f",
+    "model-complete.glb": "d0d4c2cfd97e8bdc5b24490f9d16dce597605199aee1322d81e4a1592733cb8b",
     "walk-complete.json": "dfa9c99f49a89e35f74d38af34793774c418dde5dbf823edd44f33a7cbeba5b7",
-    "afar-complete.glb": "bb6c6270dd0e3b16afe6141cf91c6706d55791614c6f7e0f0d302e6bf17edc7d"
+    "afar-complete.glb": "e75692922f1650d94475f94727c6c49ce27b6fcafd7213a7baef3a9fb4d6ee9c"
    }
   },
   "after": {
@@ -66,10 +66,10 @@
     "sun-pyramid"
    ],
    "triangles": 87806,
-   "bytes": 414380,
+   "bytes": 413596,
    "shape": "99eaf113d95b85645d8c83cc4f0ae3d80803c0665c138f5de58fdb917697ca74",
    "files": {
-    "model-after.glb": "87f58e4b0cbd3fd8916e073285ad5f50e4dbde254ae7d731da1c96d32581a7c4",
+    "model-after.glb": "9bcafc6ebdead97f423fb4e97b2e1dd7d7ea76eb1dc28de2cfc3ec0ed556da15",
     "walk-after.json": "4f9661d775b02cf3c9a380bc49c72fc9901e6ee4878e4d62c88937d6ff11f6a9"
    }
   }
