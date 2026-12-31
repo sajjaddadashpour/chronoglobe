@@ -1,4 +1,11 @@
 {
+ "welcome": {
+  "text": "One church, five days. In 1258 masons are building it and singers fill it. In 1455 a mother comes to ask for the truth about her daughter. In 2019 it burns, and Paris sings. Today it is open again. You stand among the people who made it, lost it and gave it back.",
+  "guide": "Walk with the guide, from 1258",
+  "begin": "All five dates in order, from 1182",
+  "free": "Look around on your own"
+ },
+ "stay": true,
  "_doc": "Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs notre-dame after a change.",
  "format": "chronoglobe-place",
  "format_version": 1,
@@ -683,6 +690,10 @@
     {
      "id": "wiki-fr",
      "says": "The first spire was taken down between 1786 and 1792. The new one was finished in 1859, fell in 2019 and was made again."
+    },
+    {
+     "id": "rooster",
+     "says": "A sheet with about two thousand names lies in the rooster."
     }
    ],
    "phases": {
@@ -2152,10 +2163,10 @@
   {
    "id": "crowd",
    "building": "life",
-   "name": "The people who spoke with her",
+   "name": "The people who spoke with her, as we drew them",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "Friends from Orléans, and people of Paris who joined in her cry.",
+   "what": "That a crowd pressed in and cried out with her is in the reports of the day. The persons you see here are invented.",
    "assumed": [
     "Every person, and where each one stood."
    ],
@@ -2206,10 +2217,10 @@
   {
    "id": "burning",
    "building": "today",
-   "name": "The burning roof",
+   "name": "The burning roof, as we drew it",
    "evidence": "reconstructed",
    "label": "unchecked",
-   "what": "On the evening of 15 April 2019 the oak under the lead burned from one end to the other. The spire fell at about ten to eight.",
+   "what": "The fire is well recorded. How far these flames reach at this minute is our estimate. On the evening of 15 April 2019 the oak under the lead burned from one end to the other. The spire fell at about ten to eight.",
    "assumed": [
     "Every beam and every flame.",
     "How far the fire had come in each part at this minute."
@@ -2290,10 +2301,10 @@
   {
    "id": "watchers",
    "building": "today",
-   "name": "Those who watched and sang",
+   "name": "Those who watched and sang, as we drew them",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "People on the bridges and quays, silent, praying, singing.",
+   "what": "That people stood on the bridges and quays, silent, praying and singing, is well recorded and was filmed. The persons you see here are invented.",
    "assumed": [
     "Every person. Most stood farther along the bank and on the bridges."
    ],
@@ -2499,6 +2510,10 @@
     {
      "id": "perotin",
      "says": "Music in two, three and four voices was made for this church."
+    },
+    {
+     "id": "polyphony",
+     "says": "Singing in two voices is centuries older than this church."
     }
    ],
    "phases": {
@@ -4359,7 +4374,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Documented building · Its state on this day estimated · Imagined people"
    },
    {
     "id": "stone-drums",
@@ -4400,7 +4416,8 @@
       "lens": 1.0
      }
     ],
-    "lens": 1.2
+    "lens": 1.2,
+    "sure": "Documented methods · Reconstructed yard · Imagined masons"
    },
    {
     "id": "altar-hallowed",
@@ -4441,11 +4458,12 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Documented day · Imagined procession and faces"
    },
    {
     "id": "making-room",
-    "title": "What had to make room",
+    "title": "What else ended that spring",
     "at": [
      -57,
      1.2
@@ -4462,7 +4480,7 @@
      "leaving",
      "workers"
     ],
-    "text": "Turn your back to the choir and look west. Those walls are the old cathedral, Saint Stephen’s. Its stones go into the new one. And something else ends this spring. A few steps down the road the Jews of Paris have their synagogue. Their families lived here before this cathedral was begun. In April King Philip ordered them all to leave his lands by the end of June, and he keeps their houses. That is a wrong, and we do not want to walk past it. Sixteen years later some of them come back, and build a new life in the city. Their scholars, with their books, make Paris a great place of learning for the whole Jewish world.",
+    "text": "Now look west. Those walls are the old cathedral, Saint Stephen’s. Its stones go into the new one. And something else ends this spring. A few steps down the road the Jews of Paris have their synagogue. Their families lived here before this cathedral was begun. In April King Philip ordered them all to leave his lands by the end of June, and he keeps their houses. It is not the building that drives them out. It is the king. That is a wrong, and we do not want to walk past it. Sixteen years later some of them come back, and build a new life in the city. Their scholars, with their books, make Paris a great place of learning for the whole Jewish world.",
     "know": "The order of 1182 and what became of the synagogue are recorded; it was given to the bishop in 1183 or before. The Jewish school of Paris was famous again by about 1200 to 1240. How much of Saint Stephen’s still stood is not known.",
     "shows": [
      {
@@ -4492,7 +4510,8 @@
       ],
       "lens": 1.7
      }
-    ]
+    ],
+    "sure": "Documented order of the king · Estimated ruins of the old church"
    },
    {
     "id": "first-two-lines",
@@ -4519,7 +4538,8 @@
     ],
     "text": "Come back in, for the evening. Somewhere among these men sits a singer called Léonin. We know next to nothing about him. But in these years, and in this new building, he begins to write songs in two lines. One voice holds the old tune, very slowly. The other one moves above it, freely, like a bird over a roof. Why here? Perhaps the building had a part in it. A note stays in the air for seconds under a vault like this, and meets the next one. So the masons made something that they never planned: a place where a new kind of music could be heard. Half a century later people will still sing from his book. They will call it the great book. Nobody in this choir knows yet what has begun.",
     "know": "Léonin’s name comes from one writer about a hundred years later. That the building shaped the music is an idea of today, not a report.",
-    "shows": []
+    "shows": [],
+    "sure": "Documented music · Its link to the building is an idea of today"
    }
   ],
   "complete": [
@@ -4553,7 +4573,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Documented building · Chosen hour · Imagined people"
    },
    {
     "id": "books-and-bread",
@@ -4593,7 +4614,8 @@
       ],
       "lens": 2.0
      }
-    ]
+    ],
+    "sure": "Documented trades and song · Reconstructed square · Imagined people"
    },
    {
     "id": "stone-kings",
@@ -4633,7 +4655,8 @@
       ],
       "lens": 1.5
      }
-    ]
+    ],
+    "sure": "Documented statues · Colours and faces are ours"
    },
    {
     "id": "high-vault",
@@ -4674,7 +4697,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Measured height · Reconstructed inside · Imagined visitors"
    },
    {
     "id": "stone-screen",
@@ -4723,7 +4747,8 @@
       ],
       "lens": 1.5
      }
-    ]
+    ],
+    "sure": "Real pieces found in 2022 · The order of the scenes is ours"
    },
    {
     "id": "four-voices",
@@ -4748,8 +4773,8 @@
      "clergy",
      "voice-choir"
     ],
-    "text": "Listen. For hundreds of years church song in Europe was one line, sung by all together. Here, in this choir, somebody wrote down something else. One group holds a note, on and on, and above it another voice begins to dance. A student from England has left us two names: Léonin, who made a great book of such songs, and Pérotin, who made them bolder. For Christmas 1198, it seems, Pérotin wrote for four voices at once. As far as we know nobody had written that before. To write it, they needed signs for how long a note lasts. Every choir, every orchestra and every band that plays from a page still uses that idea. A handful of singers gave us this, because they wanted to hear what would happen.",
-    "know": "Both names come from one writer, whom we call Anonymous IV, late in the 13th century. The link to Christmas 1198 is likely, not proved. What you hear is ours, made in that manner.",
+    "text": "Listen. Most church song in Europe is one line, sung together. Singers have long known how to add a second voice. Here they go further. One group holds a long note, and above it another voice begins to dance. A student from England has left us two names: Léonin, who made a great book of such songs, and Pérotin, who made them bolder. For Christmas 1198, it seems, Pérotin wrote for four voices. To write it, they needed signs for how long a note lasts. Every orchestra that plays from a page still uses that idea. A handful of singers gave us this, just to hear what would happen.",
+    "know": "The oldest piece in two voices found so far was written down about the year 900. Both names come from one writer, whom we call Anonymous IV, late in the 13th century. The link to Christmas 1198 is likely, not proved. What you hear is ours, made in that manner.",
     "shows": [
      {
       "on": "One group holds",
@@ -4769,7 +4794,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Documented music · Newly made sound · Imagined singers"
    },
    {
     "id": "theophilus-paper",
@@ -4818,7 +4844,8 @@
       ],
       "lens": 2.2
      }
-    ]
+    ],
+    "sure": "Documented carving and play · Our own figures"
    },
    {
     "id": "broken-door",
@@ -4837,8 +4864,8 @@
      "cloister",
      "houses"
     ],
-    "text": "This is the canons’ own quarter. They own whole villages, with the people on them. Seven years ago the farmers of Orly and Châtenay said no to a new demand, and the canons locked them up. The king was far away, and his mother, Blanche of Castile, ruled France. She asked the canons to let them go. They refused. So she came with her guards, and, the story says, struck the first blow at the door with her own stick. The men and women came out, and asked her to protect them. And they saved, coin by coin. In five years the people of Orly will buy their freedom. In all, more than two thousand people do it.",
-    "know": "It was in 1251. The scene at the door was probably made more dramatic by the writer, who did not love the canons. Orly became free in May 1263; 2,033 people were freed between 1242 and 1323. Their payments helped to pay for the building.",
+    "text": "This is the canons’ own quarter. They own whole villages, with the people on them. Seven years ago the farmers of Orly and Châtenay said no to a new demand, and the canons locked them up. The king was away, and his mother, Blanche of Castile, ruled. She asked the canons to let them go. They refused. So she came with her guards, and, the story says, struck the first blow at the door with her stick. The men and women came out. They save, coin by coin. In five years the people of Orly will buy their freedom. More than two thousand people do it.",
+    "know": "It was in 1251. The scene at the door was probably made more dramatic by the writer, who did not love the canons. Orly became free in May 1263; 2,033 people were freed between 1242 and 1323. The money went to the church, and could be used for building. Nobody can follow it to one stone.",
     "shows": [
      {
       "on": "Seven years ago",
@@ -4858,7 +4885,8 @@
       ],
       "lens": 2.2
      }
-    ]
+    ],
+    "sure": "Documented quarrel · The scene at the door is one writer’s story"
    },
    {
     "id": "first-stone",
@@ -4905,7 +4933,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Real words, still there · Estimated height of the wall"
    },
    {
     "id": "drawn-window",
@@ -4956,7 +4985,8 @@
       ],
       "lens": 1.4
      }
-    ]
+    ],
+    "sure": "Documented lodge · Imagined tracing floor"
    },
    {
     "id": "walking-wheel",
@@ -5002,7 +5032,8 @@
       ],
       "lens": 1.5
      }
-    ]
+    ],
+    "sure": "Known kind of crane · Its place here is imagined"
    },
    {
     "id": "stone-boats",
@@ -5060,7 +5091,8 @@
       ],
       "lens": 1.2
      }
-    ]
+    ],
+    "sure": "Documented quarries · Imagined landing place and boats"
    },
    {
     "id": "open-hospital",
@@ -5079,8 +5111,8 @@
      "hospital",
      "people"
     ],
-    "text": "Enjoy the sun. This year it is rare. All over western Europe people write of cold, clouds and rain. They cannot know the reason. On the other side of the earth a volcano called Samalas blew up last summer, and its dust hangs over the whole world. So people are hungry, and they come here. These long halls are the Hôtel-Dieu, the house of God. Whoever is sick and poor may come in, and women who are about to have a child. The sisters wash the sheets in the river. Neighbours give an old blanket. This hospital has cared for people beside this church for more than a thousand years. It is still open.",
-    "know": "The eruption is dated to 1257, and the bad weather of 1258 is well recorded. How much of the hunger it caused is debated. Only people with leprosy were sent on, to houses of their own. The hospital moved to the other side of the square in the 1870s.",
+    "text": "Enjoy the sun. This year it is rare. All over western Europe people write of cold and rain. On the other side of the earth a volcano called Samalas blew up last year, and its dust hangs over the whole world. Where people were hungry before, it gets harder. And whoever has nothing can come here. These long halls are the Hôtel-Dieu, the house of God. The sick and the poor may come in, and women about to have a child. The sisters wash the sheets in the river. This hospital has cared for people beside this church for more than a thousand years. It is still open.",
+    "know": "The eruption is dated to 1257, and the bad weather of 1258 is well recorded. A study of 2017 finds that it made hunger worse where it had already begun, and did not start it. Only people with leprosy were sent on, to houses of their own. The hospital moved to the other side of the square in the 1870s.",
     "shows": [
      {
       "on": "On the other side",
@@ -5092,7 +5124,7 @@
       "lens": 1.0
      },
      {
-      "on": "So people are hungry",
+      "on": "And whoever has nothing",
       "look": [
        -77,
        -50.4,
@@ -5109,7 +5141,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Documented hospital and weather · Reconstructed halls"
    },
    {
     "id": "while-living",
@@ -5142,7 +5175,8 @@
       ],
       "lens": 1.6
      }
-    ]
+    ],
+    "sure": "Real words · Who had them carved is an old reading"
    }
   ],
   "mother": [
@@ -5176,7 +5210,8 @@
       ],
       "lens": 1.3
      }
-    ]
+    ],
+    "sure": "Documented day and family · Imagined faces"
    },
    {
     "id": "i-had-a-daughter",
@@ -5190,7 +5225,16 @@
      0.1,
      1.2
     ],
-    "via": [],
+    "via": [
+     [
+      -20,
+      -0.1
+     ],
+     [
+      -9.8,
+      -0.1
+     ]
+    ],
     "elements": [
      "isabelle",
      "judges",
@@ -5217,7 +5261,8 @@
       ],
       "lens": 1.4
      }
-    ]
+    ],
+    "sure": "Her words, shortened from the record · Imagined faces"
    },
    {
     "id": "one-great-cry",
@@ -5258,7 +5303,8 @@
       ],
       "lens": 1.2
      }
-    ]
+    ],
+    "sure": "Documented crowd and cry · Where each person stood is imagined"
    },
    {
     "id": "villon-mother",
@@ -5272,12 +5318,21 @@
      -17.2,
      1.5
     ],
-    "via": [],
+    "via": [
+     [
+      -9.8,
+      -0.1
+     ],
+     [
+      -19,
+      -0.2
+     ]
+    ],
     "elements": [
      "chapel-altars",
      "candle-woman"
     ],
-    "text": "In the same city, in the same year, there is another mother with a child in trouble. Her son is a young man of the university, called François Villon. This summer he killed a priest in a street fight, and ran away. He will become one of the greatest poets of France. He once wrote a prayer for her, in her own voice, to Our Lady. I am a woman, poor and old, it says. I never read a letter. In my church I see a painted heaven, with harps and lutes, and a hell, where the damned are boiled. One gives me fear, the other joy. And her son, who had given her so much grief, found the words that she could not write.",
+    "text": "Now leave Isabelle for a moment. In the same city lives another mother with a child in trouble. We know her only from a poem. Her son is a young man of the university, called François Villon. This summer he killed a priest in a street fight, and ran away. He will become a great poet. He once wrote a prayer for her, in her own voice, to Our Lady. I am a woman, poor and old, it says. I never read a letter. In my church I see a painted heaven, with harps and lutes, and a hell, where the damned are boiled. One gives me fear, the other joy. And her son, who had given her so much grief, found the words that she could not write.",
     "know": "Villon killed Philippe Sermoise on 5 June 1455 and was pardoned in January 1456. The poem is in his Testament, of about 1461. Which church she went to is not known; she probably had her own parish. The woman you see is ours.",
     "shows": [
      {
@@ -5289,7 +5344,8 @@
       ],
       "lens": 1.8
      }
-    ]
+    ],
+    "sure": "Real poem · Imagined woman and place"
    },
    {
     "id": "judgment",
@@ -5326,7 +5382,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Documented judgment · Imagined faces"
    }
   ],
   "fire": [
@@ -5379,7 +5436,8 @@
       ],
       "lens": 1.3
      }
-    ]
+    ],
+    "sure": "Documented fire · Estimated flames · Imagined watchers"
    },
    {
     "id": "hand-chain",
@@ -5412,7 +5470,8 @@
       ],
       "lens": 1.4
      }
-    ]
+    ],
+    "sure": "Documented rescue · Imagined faces"
    },
    {
     "id": "north-tower",
@@ -5433,7 +5492,7 @@
      "helpers",
      "rescuers"
     ],
-    "text": "Now look up at the tower on the left. Behind those openings hang eight bells, in a frame of wood. The fire has reached the frame. If it burns through, the bells fall, and they take the tower with them. Then the other tower would go, and then the front. The generals know it. They ask for people who will go up. One group says no, because there may be no way back, and nobody can blame them. Another group says yes. About twenty climb the narrow stair, in the dark, and drag their hoses behind them. Parts of a wall and of the floor are burning. A step cracks, and one of them almost falls through. They reach the height of the bells, and stand there, with the fire in front and nothing behind, and they do not move. By a quarter to ten the flames begin to sink. Before morning the fire is out. Nobody has died.",
+    "text": "Now look up at the tower on the left. Behind those openings hang eight bells, in a frame of wood. The fire has reached the frame. The generals fear that if it burns through, the bells will fall and break the tower. Then the other tower could go too, and the front. They ask for people who will go up. One group says no, because there may be no way back, and nobody can blame them. Another group says yes. About twenty climb the narrow stair, in the dark, and drag their hoses behind them. Parts of a wall and of the floor are burning. A step cracks, and one of them almost falls through. They reach the height of the bells, and stand there, with the fire in front and nothing behind, and they do not move. By a quarter to ten the flames begin to sink. Before morning the fire is out. Nobody has died.",
     "know": "The number and the climb are from newspapers that spoke with the crew. One firefighter and two police officers were hurt.",
     "shows": [
      {
@@ -5454,7 +5513,8 @@
       ],
       "lens": 1.6
      }
-    ]
+    ],
+    "sure": "Documented climb · Reported by those who were there"
    },
    {
     "id": "river-song",
@@ -5483,7 +5543,7 @@
      "burning",
      "river"
     ],
-    "text": "And here is the thing that many remember best. We are back among the people by the river. Some young ones kneel down on the stones. One begins to sing, very softly, an old song to Mary. The others join in. Then strangers join in. They sing for hours, while the sparks go up. They cannot hold a hose. They cannot save a beam. They do what people have done at this place since 1182. A note goes up, and another voice joins it. In the morning somebody opens the great door and looks in. There is a hill of black beams on the floor, and a hole full of sky. And behind it, at the far end, the golden cross is still standing in the light.",
+    "text": "And here is the thing that many remember best. We are back among the people by the river. Some young ones kneel down on the stones. One begins to sing, very softly, an old song to Mary. The others join in. Then strangers join in. They sing for hours, while the sparks go up. They cannot hold a hose. They cannot save a beam. They do what people have done at this place since 1182. A note goes up, and another voice joins it. The night goes by. In the morning somebody opens the great door and looks in. There is a hill of black beams on the floor, and a hole full of sky. And behind it, at the far end, the golden cross is still standing in the light.",
     "know": "The singing was filmed by many people. It was heard on several bridges and banks; this spot is our choice. We made the soft voices you hear with a computer; they follow the old melody of the Ave Maria, which is centuries old.",
     "shows": [
      {
@@ -5504,7 +5564,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Documented singing · Imagined faces · Newly made voices"
    }
   ],
   "after": [
@@ -5538,7 +5599,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Documented numbers · The church as it stands"
    },
    {
     "id": "buried-heads",
@@ -5569,7 +5631,8 @@
       ],
       "lens": 2.0
      }
-    ]
+    ],
+    "sure": "Real heads, found in 1977 · Our own copies in their style"
    },
    {
     "id": "white-stone",
@@ -5606,7 +5669,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "The church as it stands · Works of living artists left out"
    },
    {
     "id": "carpenter-wedding",
@@ -5638,7 +5702,8 @@
       ],
       "lens": 1.6
      }
-    ]
+    ],
+    "sure": "Documented wedding · Imagined faces"
    },
    {
     "id": "rooster-names",
@@ -5667,8 +5732,8 @@
      "rose-south",
      "spire"
     ],
-    "text": "Here are the letters. More than seven hundred and sixty years of rain, and you can still read them: begun while master Jean, the stonemason of Chelles, was living. He was one man with a name, among thousands without. Now look up, to the top of the new spire. There sits a rooster of gilded copper. In it lies a list with about two thousand names: everyone who worked on the repair. This time somebody wrote them all down. So, why begin a thing that you will never see finished? The bishop, the singers, the mother, the people on the stair of the tower, all gave the same answer, each in their own way. Because it is worth it, and because somebody comes after you. Tonight there will be singing in there again. Thank you for walking with us.",
-    "know": "The inscription is still there, low on the wall behind a fence. The list of names was put into the rooster in December 2023.",
+    "text": "Here are the letters, low on the wall. More than seven hundred and sixty years of rain, and you can still read them: begun while master Jean, the stonemason of Chelles, was living. He was one man with a name, among thousands without. Now look up, all the way to the top of the new spire. There sits a golden rooster. Inside it lies a sheet with the names of about two thousand people of our own time, who worked for this church or gave to it. So, why begin a thing that you will never see finished? You have met many people here, and each had a reason of their own. If you could bring one of them back, to see the church tonight, who would it be? And where would you take them first?",
+    "know": "The inscription is still there, behind a fence. The sheet of names was put into the rooster in December 2023, with three relics, while the work was still going on. We do not know who is on it and who is missing. Our rooster is a plain old kind, not a copy.",
     "shows": [
      {
       "on": "Here are the letters",
@@ -5684,11 +5749,36 @@
       "look": [
        0,
        0,
-       90
+       98.4
       ],
-      "lens": 1.6
+      "lens": 1,
+      "from": [
+       -5.2,
+       -6.6,
+       97.5
+      ],
+      "by": [
+       [
+        -15,
+        -36,
+        88
+       ],
+       [
+        -12,
+        -66,
+        42
+       ],
+       [
+        -5,
+        -47,
+        11
+       ]
+      ],
+      "secs": 15,
+      "offer": "Follow the names up"
      }
-    ]
+    ],
+    "sure": "Real inscription and list of names · Our own rooster"
    }
   ]
  },
@@ -6052,6 +6142,22 @@
    "cite": "Medievalists.net on women workers on medieval building sites",
    "url": "https://www.medievalists.net/2010/07/women-workers-could-be-found-on-the-medieval-construction-site-study-finds/",
    "note": "Women named in tax lists and accounts."
+  },
+  {
+   "id": "rooster",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Aleteia, “Rooster-shaped reliquary once again atop Notre Dame in Paris”, 19 December 2023",
+   "url": "https://aleteia.org/2023/12/19/rooster-shaped-reliquary-once-again-atop-notre-dame-in-paris/",
+   "note": "What lies in the golden rooster: three relics, and the names of about two thousand people."
+  },
+  {
+   "id": "polyphony",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "University of Cambridge, “Earliest known piece of polyphonic music discovered”",
+   "url": "https://www.cam.ac.uk/research/news/earliest-known-piece-of-polyphonic-music-discovered",
+   "note": "A song in two voices, written down about the year 900."
   },
   {
    "id": "hotel-dieu",

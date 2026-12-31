@@ -222,7 +222,7 @@ the rest of the menu steps aside so the change can be seen.
   A road that was entered from the guide keeps a button back to the very stop the visitor left.
 - **One guide leads through every date.** "Walk with the guide" starts at the time the place opens at, goes back to what came before and then on to what came after,
   so the whole picture grows round the place at its height. The last stop of each date has a button to the next one, and the voice goes there by itself. Each new date begins
-  with its flight from above. The count says "9 of 9, part 1 of 4". Whoever begins at another date is led to all those not yet told.
+  with its flight from above. The count says "9 of 9, part 1 of 4". Whoever begins at another date is led forward in time first, and then to the earlier dates not yet told (`following()`): from 2019 to today, not back to 1258.
 - `story` in `place.json` sets another order, as a list of every phase's `id` (Stonehenge: the stones, then the village on the same day, then back to 2900 BCE).
 - `invite` in a phase says in a few words what waits there ("the day the king founded this city"). The button puts the date before it. `onward.say` wins when the next date is the one it names.
   Never let a spoken line name "the next date": the two orders differ.
@@ -230,7 +230,20 @@ the rest of the menu steps aside so the change can be seen.
   Phases therefore stand in that order in `place.json`.
 - A date without guided stops of its own still belongs to the story: it gets one stop, with the words of its date.
 - A date left behind goes out of memory (`free()` in `render.mjs`): a phone keeps one, a computer two.
-- **Hide the text** leaves the picture alone, with one button (or Escape) to bring everything back.
+- **Listen, Read, Look** stand in every caption, always in sight. Listen: the words pass by as captions. Read: the whole text. Look: one line with the title, the voice goes on and the picture is free; from there
+  "Hide everything" leaves the picture alone, with one button (or Escape) to bring all back. The line above the title counts: part 1 of 4, stop 3 of 12.
+- **Lift the visitor within a stop** (Notre-Dame, last stop): an entry of `shows` with `from: [x, y, height]` raises the camera from the ground to that spot at its sentence, looking at `look`; `by` lists the points of the way from the top down, `secs` how long it takes, `offer` the words of the button
+  for those who read instead of listening. The next entry without `from`, a step, or the button brings them down again. With reduced motion it is a cut. Check that nothing stands in the way.
+- **Short years**: on a narrow screen a long date in the row shows only its year, if no other date there has the same one.
+- **`sure` on a stop**: one short line under the title that says what is written down, what is rebuilt and what is imagined, such as "Documented event · Reconstructed hall · Imagined figure". A tap opens the `know` of the stop.
+- **Check every flight before anyone walks a place**: start the server, then `node tools/qa/flights.cjs <slug> --port <port>`. It fails if an opening flight goes through something drawn.
+- **`welcome`** in place.json: `{text, guide, begin, free}`, the words of the first card and of its three buttons (the guide, all dates in order of time, walking freely).
+- **`stay: true`** in place.json: who walks freely and taps another date stays on the spot and keeps the direction, and the old time melts into the new one. `Walk.kept(…, loose)` finds the ground of that date, at most six metres aside.
+- **People who stay where they are but are alive**: `S.troupes.push({ path: [[x, y, z], [a step ahead]], speed: 0, idle, who: [[shape, 0, 0]] })`. idle 1: looks about; 2: treads a board; 3: works, bending; 4: dances. See `lively` in `todaiji/life.mjs`.
+  They are drawn again in every frame: use it for those near the way, not for a crowd of hundreds.
+- **Painted timber**: `wood: [...]` together with `paint: .34` on a material. The grain of the solid wood, along each beam, stands through the paint; `paint` says how strongly.
+- **Smoothness while turning** (render.mjs, `draw`): a moving picture is blended with the one before it, moved to where it now belongs; near shadows are drawn round the visitor, not in front of the view, so that turning never draws them again; on a slow
+  device the view first drops its costliest finish (`lean`) and only then its sharpness.
 - The last stop (`cg_walk_<slug>`) and the wish to read rather than listen (`cg_read`) are kept on the visitor's device and nowhere else. The start card then
   offers to go on from there, and the menu can forget it.
 
@@ -803,7 +816,7 @@ The first stops say where this is, who built it and why.
 ## Notre-Dame: sources and what still needs checking
 
 The cathedral of Paris on a June afternoon in 1258, four months after the first stone of its south front (14 stops); on 19 May 1182, when the high altar was made holy and the nave was a building site (5 stops);
-and today (4 stops). The first stops say where this is, who built it and why.
+on 7 November 1455, when Joan of Arc's mother stood before the bishops (5 stops); on the evening of 15 April 2019, when the roof burned (4 stops); and today (5 stops). The first stops say where this is, who built it and why.
 
 - Main sources: the order of the work after Columbia University's *Mapping Gothic*; Marcel Aubert's book of the 1900s (public domain) for lodge, altar, screen and the first stone; the French ministry of culture on the screen found in 2022; CNRS on the iron staples; Lindsay Cook on the prisoners of Orly; FranceArchives on the square; the *Livre des métiers* for the rules of the trades. All are in `place.json`.
 - Outline of the church, island, river and today's city: Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Streets of the medieval island after Delagrive's plan of 1754. Heights: Copernicus DEM GLO-30, smoothed.
@@ -812,6 +825,7 @@ and today (4 stops). The first stops say where this is, who built it and why.
 - Guesses: the state of the works in both years, the yard, crane, tracing floor and landing place, all houses and shops (the streets are placed after a much later plan), which colour was where, the scenes of the screen, the form of the first spire, stalls and stained glass, the wall of boards of 1182, clothes, and where people stand.
 - Simplified: today's church is shown without chairs, new altar, cranes and scaffolds, and today's city only as plain blocks.
 - Debated, and said so: the first year of the work, when Jean de Chelles died, whether four-part music belongs to Christmas 1198, how the scene at the prison door of 1251 went, how much hunger the eruption of 1257 caused, and how the heads of the kings came to be buried.
+- The sheet with about two thousand names in the rooster of the new spire, and its three relics: Aleteia, 19 December 2023. That singing in two voices is older than this church: University of Cambridge, on a piece written down about 900. The weathercock (`rooster()` in `church.mjs`) is our own, not a copy.
 - The music and singing are computed by us (`music.py`) in the manner of the time. No old piece is copied. The murmur (`voices.py`) is everyday French in an order without sense; it speaks as people do now.
 - To check: no specialist has read the texts, no French speaker has heard the names, nobody has listened to the whole guide, and no real phone was used.
 
