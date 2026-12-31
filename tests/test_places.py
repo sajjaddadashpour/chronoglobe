@@ -247,10 +247,16 @@ class Models(unittest.TestCase):
                 self.assertEqual((b[:4], struct.unpack_from('<I', b, 8)[0]), (b'glTF', len(b)))
                 g = json.loads(b[20:20 + struct.unpack_from('<I', b, 12)[0]])
                 there = {e['id'] for e in p['elements'] if e['phases'][ph['id']] != 'absent'} - {v['element'] for v in [*p.get('voices', []), *tunes(p)]}  # a sound has a record but no shape
-                there -= {c['element'] for c in p.get('crews', [])}  # a crew has its own files, fetched when a visitor comes near
+                apart = {c['element'] for c in p.get('crews', [])}  # a crew has its own files, fetched when a visitor comes near; the model may hold more of the same, such as leaves round a flower
+                for e in p['elements']:  # one file that every date shares, such as the mountains round a place
+                    if e.get('shared'):
+                        apart.add(e['id'])
+                        for half in ('', 'small'):
+                            self.assertTrue(os.path.exists(os.path.join(PLACES, s, half, e['shared'])), e['shared'])
                 seen = {n['extras']['element'] for n in g['nodes']} | {q['element'] for q in g['scenes'][0]['extras']['props']}
                 afar = {e['id'] for e in p['elements'] if e.get('afar') and e['id'] in there}  # drawn only on the flight from above, in a file of its own
-                self.assertEqual(seen, there - afar, ph['id'])
+                self.assertEqual(seen - apart, there - afar - apart, ph['id'])
+                self.assertLessEqual(seen, there, ph['id'])
                 f = os.path.join(PLACES, s, f'afar-{ph["id"]}.glb')
                 self.assertEqual(os.path.exists(f), ph['id'] in ((load(s, 'light.json')['view'].get('aloft') or {}).get('more') or []), ph['id'])
                 if os.path.exists(f):

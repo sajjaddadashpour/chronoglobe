@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/three/libs/meshopt_decoder.mjs';
 import { GAIT, Walkers } from './walkers.mjs';
+import { STIR, Stirring } from './stirring.mjs';
 import { soften } from './edges.mjs';
 import { lie, weather } from './weather.mjs';
 import { grain, GROUND, Nature, SEEN, SODS, WOOD } from './nature.mjs';
@@ -34,15 +35,74 @@ float hash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); retu
 float vnoise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
 float canopy(vec2 p){ return vnoise(p*.105)+vnoise(p*.27+5.)*.55; } // a forest seen from afar
 float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }`;
-// The mountains round a place, as its relief.webp holds them (view.relief): slope, sun and open sky near by and far off, the river, and a tile of tree crowns drawn at load.
+// The mountains round a place, as its relief.webp holds them (view.relief): slope, sun and open sky in three squares, each wider and coarser; the river; hollows and ribs; and a tile of tree crowns drawn at load.
 const HILLS = `
 uniform highp sampler2DArray tHill; uniform vec4 uHill, uHillBox, uMist; uniform float uTime;
 float beyond(vec3 p){ return max(max(uHillBox.x-p.x,p.x-uHillBox.y),max(uHillBox.z+p.z,-p.z-uHillBox.w)); }
-float within(vec3 p){ return smoothstep(uHill.x*.98,uHill.x*.86,max(abs(p.x),abs(p.z))); }
-vec4 hills(vec3 p){ vec4 w=texture(tHill,vec3(p.xz/(2.*uHill.y)+.5,1.)), n=texture(tHill,vec3(p.xz/(2.*uHill.x)+.5,0.)); return mix(w,n,within(p)); }
-float river(vec3 p){ return mix(texture(tHill,vec3(p.xz/(2.*uHill.y)+.5,2.)).g,texture(tHill,vec3(p.xz/(2.*uHill.x)+.5,2.)).r,within(p)); }
+vec2 within(vec3 p){ float m=max(abs(p.x),abs(p.z)); return smoothstep(uHill.xy*.985,uHill.xy*.86,vec2(m)); }
+vec2 spot(vec3 p, float r){ return p.xz/(2.*r)+.5; }
+vec4 hills(vec3 p){ vec2 k=within(p); return mix(mix(texture(tHill,vec3(spot(p,uHill.z),2.)),texture(tHill,vec3(spot(p,uHill.y),1.)),k.y),texture(tHill,vec3(spot(p,uHill.x),0.)),k.x); }
+// [river, how hollow the land is: above .5 a hollow, below it a rib]
+vec2 wet(vec3 p){ vec2 k=within(p), a=texture(tHill,vec3(spot(p,uHill.x),3.)).rb, b=texture(tHill,vec3(spot(p,uHill.y),3.)).ga; return mix(mix(vec2(0.,.5),b,k.y),a,k.x); }
+float river(vec3 p){ return wet(p).x; }
 // Morning mist lies in the valleys: thick below a height, thinner above it, its top uneven and slowly drifting.
-vec3 mist(vec3 c, vec3 ro, vec3 p, float lit){ if(uMist.x<=0.||min(ro.y,p.y)>uMist.y+uMist.w+5.*uMist.z) return c; vec2 q=p.xz*.0011+vec2(uTime*.0016,uTime*.0007); float n=vnoise(q)*.6+vnoise(q*2.7+3.)*.28+vnoise(q*7.1+9.)*.12, base=uMist.y+uMist.w*(n-.5)*2.; float H=uMist.z, a=exp(-max(ro.y-base,0.)/H), b=exp(-max(p.y-base,0.)/H), dy=ro.y-p.y, L=length(p-ro), k=abs(dy)>1.?abs(H*(b-a)/dy):b; k+=max(0.,min(base-p.y,abs(dy)))/max(abs(dy),1.)*step(p.y,base); float t=1.-exp(-uMist.x*L*k); vec3 d=(p-ro)/max(L,1e-3); vec3 m=mix(uHorizon,uZenith,.25)*.80+uSunCol*(.10+.22*pow(max(dot(d,uSun),0.),4.))*lit; return mix(c,m,t); }`;
+float billow(vec2 q){ return vnoise(q)*.52+vnoise(q*2.3+3.)*.27+vnoise(q*5.9+9.)*.14+vnoise(q*13.+1.)*.07; }
+vec3 mist(vec3 c, vec3 ro, vec3 p, float lit){ if(uMist.x<=0.) return c; float H=uMist.z, L=length(p-ro); vec3 d=(p-ro)/max(L,1e-3); vec2 drift_=vec2(uTime*.0016,uTime*.0007), s2=normalize(uSun.xz)*.075;
+  vec3 veil=mix(uHorizon,uZenith,.18)*.86+uSunCol*(.19+.24*pow(max(dot(d,uSun),0.),4.))*lit;
+  if(min(ro.y,p.y)>uMist.y+uMist.w+5.*H) return c;
+  float dy=ro.y-p.y; vec3 top=ro.y>uMist.y&&p.y<uMist.y?mix(ro,p,(ro.y-uMist.y)/dy):p; vec2 q=top.xz*.0011+drift_; float n=billow(q), base=uMist.y+uMist.w*(n-.5)*2.4; // where the eye meets the top of the mist, not where it meets the ground
+  float a=exp(-max(ro.y-base,0.)/H), b=exp(-max(p.y-base,0.)/H), k=abs(dy)>1.?abs(H*(b-a)/dy):b; k+=max(0.,min(base-p.y,abs(dy)))/max(abs(dy),1.)*step(p.y,base); float t=1.-exp(-uMist.x*L*k);
+  float swell=clamp((n-billow(q+s2))*3.2,-.5,.5)*smoothstep(-.02,-.25,d.y); veil*=1.+swell*vec3(1.,.93,.82); // the sun models the top of the mist
+  return mix(c,veil,t); }`;
+
+// The mountains themselves (hills.glb): ribbed rock with scrub in its cracks and on its ledges, forest seen from above, high grassland, snow. After photographs of the Urubamba gorge.
+const HILLSIDE = `
+#ifdef LITE
+#define TURNS 2
+#else
+#define TURNS 3
+#endif
+// one coat laid on from three sides, like cloth: value and slope of tForm, stretched downhill
+vec4 rock(vec3 P, vec3 w, float sc, float tall, out vec3 n){ vec4 r=vec4(0.); n=vec3(0.); vec3 gx=dFdx(P), gy=dFdy(P); const vec3 Y=vec3(.3,.5,.2);
+  if(w.x>.04){ vec3 q=vec3(P.z*sc,P.y*sc*tall,9.); vec2 a=vec2(gx.z,gx.y*tall)*sc, b=vec2(gy.z,gy.y*tall)*sc; vec4 t=textureGrad(tForm,q,a,b); r+=vec4(t.rgb,dot(textureGrad(tColour,q,a,b).rgb,Y))*w.x; n+=vec3(0.,(t.y*2.-1.)*tall,t.x*2.-1.)*w.x; }
+  if(w.y>.04){ vec3 q=vec3(P.xz*sc,9.); vec2 a=gx.xz*sc, b=gy.xz*sc; vec4 t=textureGrad(tForm,q,a,b); r+=vec4(t.rgb,dot(textureGrad(tColour,q,a,b).rgb,Y))*w.y; n+=vec3(t.x*2.-1.,0.,t.y*2.-1.)*w.y; }
+  if(w.z>.04){ vec3 q=vec3(P.x*sc+.37,P.y*sc*tall,9.); vec2 a=vec2(gx.x,gx.y*tall)*sc, b=vec2(gy.x,gy.y*tall)*sc; vec4 t=textureGrad(tForm,q,a,b); r+=vec4(t.rgb,dot(textureGrad(tColour,q,a,b).rgb,Y))*w.z; n+=vec3(t.x*2.-1.,(t.y*2.-1.)*tall,0.)*w.z; }
+  r.a=clamp(r.a/max(dot(textureLod(tColour,vec3(.5,.5,9.),12.).rgb,Y),.02),.3,1.9); return r; }
+vec4 trees(vec3 P, vec3 w, float sc, mat2 tw, vec3 gx, vec3 gy, inout vec3 cn, float k){ vec4 r=vec4(0.);
+  if(w.y>.05){ vec4 t=textureGrad(tHill,vec3(tw*P.xz*sc,4.),tw*gx.xz*sc,tw*gy.xz*sc); vec2 e=(t.xy*2.-1.)*tw; r+=t*w.y; cn+=vec3(e.x,0.,e.y)*w.y*k; }
+  if(w.x>.05){ vec4 t=textureGrad(tHill,vec3(tw*P.zy*sc+.31,4.),tw*gx.zy*sc,tw*gy.zy*sc); vec2 e=(t.xy*2.-1.)*tw; r+=t*w.x; cn+=vec3(0.,e.y,e.x)*w.x*k; }
+  if(w.z>.05){ vec4 t=textureGrad(tHill,vec3(tw*P.xy*sc+.57,4.),tw*gx.xy*sc,tw*gy.xy*sc); vec2 e=(t.xy*2.-1.)*tw; r+=t*w.z; cn+=vec3(e.x,e.y,0.)*w.z*k; } return r*k; }
+void hillside(inout Mat m, vec3 P, vec3 N, float far, vec4 hl, float hk, inout float rough){
+  vec2 q=P.xz, wt=wet(P); float slope=1.-N.y, rib=.5-wt.y, big=vnoise(q*.0053+9.)*.6+vnoise(q*.017+4.)*.4, wide=vnoise(q*.0013+2.);
+  vec3 A=abs(N), w=A*A; w*=w; w/=w.x+w.y+w.z; vec3 side=vec3(A.x*A.x,0.,A.z*A.z); side/=max(side.x+side.z,1e-4);
+  // the rock: long vertical ribs and chimneys, broken by joints
+  vec2 fx=vec2(P.z*.045,P.y*.0075), fz=vec2(P.x*.045+7.,P.y*.0075); float bend=vnoise(vec2((P.x+P.z)*.011,P.y*.013))*1.6; fx.x+=bend; fz.x+=bend;
+  float streak=(vnoise(fx)*.5+vnoise(fx*vec2(2.9,2.3))*.3+vnoise(fx*vec2(7.7,4.))*.2)*side.x+(vnoise(fz)*.5+vnoise(fz*vec2(2.9,2.3))*.3+vnoise(fz*vec2(7.7,4.))*.2)*side.z;
+  float chim=1.-smoothstep(.0,.085,abs((vnoise(fx*vec2(1.7,.8)+11.)*side.x+vnoise(fz*vec2(1.7,.8)+11.)*side.z)-.5)), joint=(1.-smoothstep(.0,.05,abs(vnoise(vec2((P.x-P.z)*.031+bend*2.,P.y*.047+bend*1.7))-.5)))*smoothstep(.45,.6,vnoise(vec2((P.x+P.z)*.021+5.,P.y*.018)));
+  vec3 rn, rn2; vec4 r1=rock(P,w,1./58.,.55,rn), r2=rock(P,w,1./17.,.7,rn2);
+  float cling=vnoise(vec2((P.x+P.z)*.028,P.y*.024))*.45+vnoise(vec2((P.x-P.z)*.075+3.,P.y*.062))*.33+vnoise(q*.19+P.y*.07)*.22;
+  float cliff=smoothstep(.445,.555,slope+.60*rib+.30*(streak-.5)-.85*(cling-.46)-.20*chim-.08*joint+.12*(r1.b-.5)-.12*(wide-.5)-.07*smoothstep(900.,3000.,far));
+  // plants
+  vec3 cn=vec3(0.), gx=dFdx(P), gy=dFdy(P); float pick=smoothstep(.44,.56,vnoise(q*.011+21.)*.7+vnoise(q*.047)*.3);
+  #ifdef LITE
+    vec3 tw3=w.y>=max(w.x,w.z)?vec3(0.,1.,0.):w.x>w.z?vec3(1.,0.,0.):vec3(0.,0.,1.); vec4 cr=pick>.5?trees(P,tw3,1./150.,mat2(1.,0.,0.,1.),gx,gy,cn,1.):trees(P,tw3,1./97.,mat2(.809,.588,-.588,.809),gx,gy,cn,1.);
+  #else
+    vec4 cr=vec4(0.); if(pick>.02) cr+=trees(P,w,1./150.,mat2(1.,0.,0.,1.),gx,gy,cn,pick); if(pick<.98) cr+=trees(P,w,1./97.,mat2(.809,.588,-.588,.809),gx,gy,cn,1.-pick);
+  #endif
+  float high=smoothstep(uForest.w,uForest.w*1.5,P.y+420.*(vnoise(q*.0017)-.5)+220.*(big-.5)-200.*rib);
+  float wood=smoothstep(.40,.62,big*.7+wide*.3+.9*(wt.y-.5)+.38*(.42-slope)+.10*(cr.b-.5)+.12); // forest fills the hollows and the gentler slopes, scrub and grass keep the ribs
+  vec3 leaves=mix(mix(vec3(.026,.052,.016),vec3(.070,.104,.028),cr.a),mix(vec3(.048,.072,.022),vec3(.112,.122,.038),cr.a),smoothstep(.45,.75,vnoise(q*.0071+2.)*.6+vnoise(q*.031+5.)*.4)); leaves*=mix(.18,1.12,smoothstep(.10,.85,cr.b)); leaves=mix(leaves,vec3(.165,.160,.115),.55*step(.93,cr.a)*smoothstep(.5,.8,cr.b)); // here and there a silver tree
+  float tuft=vnoise(q*.31)*.5+vnoise(q*.83+P.y*.4)*.5; vec3 scrub=mix(mix(vec3(.058,.074,.026),vec3(.118,.124,.044),tuft),vec3(.185,.160,.075),.60*smoothstep(.45,.70,vnoise(q*.013+P.y*.006+5.)*.6+vnoise(q*.06)*.4)); scrub*=.62+.65*tuft;
+  vec3 green=mix(scrub,leaves,wood);
+  vec3 stone=mix(vec3(.350,.335,.295),vec3(.190,.188,.172),smoothstep(.36,.66,streak)); stone=mix(stone,vec3(.40,.335,.255),.45*smoothstep(.55,.75,vnoise(vec2((P.x+P.z)*.013,P.y*.021)+3.)))*(.25+.75*r1.a)*(.30+.70*r2.a)*(.62+.6*r1.b); stone*=1.-.25*smoothstep(1200.,5000.,far); stone*=(1.-.5*chim*smoothstep(.35,.6,cling+.1))*(1.-.28*joint); stone=mix(stone,vec3(.080,.100,.038)*(.6+.8*r2.b),.80*smoothstep(.44,.58,cling+.22*chim+.2*joint-.25*rib));
+  vec3 puna=mix(vec3(.225,.195,.095),vec3(.150,.150,.070),vnoise(q*.006))*(.70+.55*vnoise(q*.05)); puna=mix(puna,stone,smoothstep(.20,.34,slope+.35*rib+.2*(big-.5)));
+  vec3 c=mix(green,puna,high); float rock_=cliff*(1.-high); c=mix(c,stone,rock_);
+  float snow=smoothstep(2330.,2620.,P.y+380.*(vnoise(q*.0011+4.)-.5)+160.*(vnoise(q*.006)-.5)-520.*smoothstep(.22,.5,slope)); c=mix(c,vec3(.78,.81,.86),snow);
+  float k=(1.-rock_)*(1.-high)*(1.-snow); vec3 n=cn*1.25*wood*k; n+=(rn*1.6+rn2*1.15*smoothstep(2600.,500.,far))*max(rock_,high*.4)*(1.-snow); n+=vec3(streak-.5,0.,streak-.5)*rock_*.9;
+  n+=vec3(vnoise(q*.31+.4)-vnoise(q*.31-.4),0.,vnoise(q.yx*.31+.4)-vnoise(q.yx*.31-.4))*.8*(1.-wood)*k*smoothstep(900.,120.,far);
+  float ro=.95, h=mix(.5,.4+.5*cr.b,wood*k), rv=smoothstep(.30,.62,wt.x); if(rv>0.){ float foam=smoothstep(.52,.74,vnoise(q*.13)*.5+vnoise(q*.37)*.5); c=mix(c,mix(vec3(.105,.120,.090),vec3(.52,.54,.50),foam*.75),rv); n*=1.-rv; ro=mix(ro,.30+.4*foam,rv); }
+  c*=.55+.9*wt.y; // little light finds its way into a hollow; a rib stands clear of it
+  m.c=mix(m.c,c,hk); m.n=mix(m.n,n,hk); m.h=mix(m.h,h,hk); rough=mix(rough,ro,hk); }`;
 
 // A forest from above, 150 m wide, that repeats without a seam: round crowns side by side. [lean x, lean y, height, tone of the tree]
 const crowns = n => {
@@ -74,7 +134,9 @@ in vec2 rise; out vec2 vW;
 in vec4 grain; out vec4 vG;
 #endif
 uniform float uTime;
-#ifdef WALK
+#ifdef STIR
+${STIR}
+#elif defined(WALK)
 ${GAIT}
 #endif
 #ifdef CAST
@@ -263,6 +325,9 @@ float shadow(vec3 p, vec3 n){
   if(edge>.86) v=mix(v,shadowFar(p+n*(.22+.25*(1.-max(d,0.)))),(edge-.86)/.12); return v; }
 #ifdef RELIEF
 ${HILLS}
+#ifdef HILL
+${HILLSIDE}
+#endif
 #endif
 vec4 fall(vec3 p, vec3 n){ // light from everywhere but the sun: rgb, and how much sky is in view
   vec3 q=((p+n*uHalf)-uBox0)/uBox1, k=(q*(uGrid-1.)+.5)/uGrid; float out_=max(max(-q.x,q.x-1.),max(-q.z,q.z-1.)); vec4 L=texture(tLight,k.xzy); vec3 a=(texture(tLean,k.xzy).xyz*2.-1.)*2.; vec3 pn=vec3(n.x,-n.z,n.y);
@@ -291,6 +356,10 @@ bool twig(vec2 u, float id){
     float n=mod(floor(u.x*.5),14.), x=(mod(u.x,2.)-.5)*2., a=abs(x), y=u.y, t=clamp((y-.08)/.92,0.,1.); if(y<.10){ leafy=.9; return a<.05; } // the oak leaf: a short stalk, four or five round lobes a side, widest above the middle (trees.mjs folds it and gives it a number)
     float env=.94*pow(sin(3.1416*pow(t,1.30)),.72)+.03, lobe=abs(sin(3.1416*(t*4.6-a*.75+.13*sin(n*2.1)+.10*sign(x)))), w=env*(.56+.44*pow(lobe,.5)); if(a>w||t>.995) return false;
     float side=abs(fract(t*4.6-a*.95+.10*sign(x)+.5+.13*sin(n*2.1))-.5), rib=smoothstep(.030,.008,a)+.55*smoothstep(.07,.02,side)*smoothstep(w,w*.55,a); veins=rib; leafy=(.74+.52*fract(n*.618))*(1.+.10*sin(a*40.+y*90.)*.4); return true;
+  #elif SPRAY==7
+    float s=abs(u.x-.5); if(s<.012*(1.2-u.y)&&u.y<.86){ leafy=.42; return true; } // a sprig: a thin stalk, and whole pointed leaves with a pale rib that no edge of the card cuts off
+    for(int l=0;l<3;l++){ vec2 q=u*4.+vec2(float(l)*.37,float(l)*.61), c=floor(q), f=fract(q)-.5, m=(c+.5-vec2(float(l)*.37,float(l)*.61))/4.; float h=hash(c+id*31.+float(l)*9.); if(max(abs(m.x-.5),abs(m.y-.5))>.375||length((m-.5)*vec2(1.,.9))>.26+.17*h) continue;
+      float a=atan(m.y-.30,m.x-.5)+(h-.5)*1.9; f=mat2(cos(a),-sin(a),sin(a),cos(a))*f; float t=clamp(f.x+.5,0.,1.), w=.23*pow(sin(3.1416*pow(t,.80)),.85); if(t>.01&&t<.99&&abs(f.y)<w){ float r=smoothstep(.030,.008,abs(f.y)); leafy=(.66+.56*fract(h*7.3))*(1.+.35*r)*(1.+.22*sign(f.y)*(1.-r)*(fract(h*3.7)-.3)); return true; } } return false;
   #elif SPRAY==6
     float x=u.x*2.-1.; leafy=.7+.45*u.y; return abs(x)<.55*pow(1.-u.y,.6)*min(1.,u.y*4.+.5); // one blade
   #else
@@ -481,7 +550,12 @@ void main(){
     { vec2 q=vP.xz; float e=uFray.x-length(q/uFray.yz)+.30*(vnoise(q*.42+3.)-.5)+.26*(vnoise(q*1.5+9.)-.5)+.22*(vnoise(q*4.7)-.5)+.16*(vnoise(q*15.)-.5)+.10*(vnoise(q*47.)-.5); if(e<uFray.w*(ign(gl_FragCoord.xy+uSeed*5.588)-.5)) discard; } // a stain on the ground that thins out in flakes and specks
   #endif
   #ifdef WALK
-    { float d=texture(tDepth,gl_FragCoord.xy*uPx).r*2.-1., z=2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x)); if(vFade<.99&&vFade<ign(gl_FragCoord.xy)) discard;
+    { float d=texture(tDepth,gl_FragCoord.xy*uPx).r*2.-1., z=2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x)); 
+      #ifdef STIR
+        if(vFade<.99&&vFade<ign(gl_FragCoord.xy+vR*173.)) discard;
+      #else
+        if(vFade<.99&&vFade<ign(gl_FragCoord.xy)) discard;
+      #endif
       #ifdef CAST
         if(abs(z-vDeep)>.12+.02*z) discard; float s=shadow(vP,vec3(0.,1.,0.)); if(s<.02) discard; vec3 sky=fall(vP,vec3(0.,1.,0.)).rgb; float a=dot(uSunCol,vec3(.3,.5,.2))*uSun.y; oC=vec4(0.,0.,0.,s*a/(a+dot(sky,vec3(.3,.5,.2)))); return;
       #else
@@ -493,6 +567,9 @@ void main(){
     if(!twig(vT,fract(dot(floor(vL*1.7),vec3(.37,.71,.13)))+vR)) discard;
   #endif
   vec3 N=normalize(vN), N0, E=cameraPosition-vP; float far=length(E); E/=far;
+  #ifdef WOODS
+    { float e=abs(dot(N,E)), k=vnoise(vL.xy*2.3+vR*31.)*.5+vnoise(vL.zy*2.9+vR*17.)*.5, k2=vnoise((vL.xz+vL.yy)*7.+vR*9.); if(e<.62*smoothstep(1500.,500.,far)*(.45*k+.75*k2)) discard; } // the outline of a crown is ragged: twigs with sky between them
+  #endif
   #if defined(LEAF)||defined(PARTS)
     if(far<2.&&smoothstep(.9,2.,far)<=ign(gl_FragCoord.xy+uSeed*5.588)) discard; // leaves and stalks give way before they would fill the view
   #endif
@@ -500,7 +577,13 @@ void main(){
     if(!gl_FrontFacing) N=-N;
   #endif
   #ifdef RELIEF
-    vec4 hl=hills(vP); float hw=smoothstep(4.,45.,beyond(vP))*smoothstep(uHill.y*.985,uHill.y*.96,max(abs(vP.x),abs(vP.z)));
+    vec4 hl=hills(vP);
+    #if defined(HILL)&&!defined(RIM)
+      float hw=smoothstep(-3.,3.,beyond(vP));
+    #else
+      float hw=smoothstep(4.,45.,beyond(vP));
+    #endif
+    hw*=smoothstep(uHill.z*.995,uHill.z*.98,max(abs(vP.x),abs(vP.z)));
     #ifdef GROUND
       { vec2 hn=hl.xy*2.-1.; N=normalize(mix(N,vec3(hn.x,sqrt(max(1.-dot(hn,hn),.01)),-hn.y),hw)); }
     #endif
@@ -508,6 +591,13 @@ void main(){
   N0=N; vec3 A=abs(N); Mat m=Mat(vec3(0.),vec3(0.),0.); vec3 P=vP; float occ=1., rough=uRough, bumpK=1., worn=0.; vec3 over=vec3(0.);
   #ifdef LOCAL
     P=vL+vR*7.3;
+  #endif
+  #ifdef HILL
+    #ifdef NATURE
+      float hk=smoothstep(-26.,-8.,beyond(vP)+9.*(vnoise(vP.xz*.045)-.5+.5*(vnoise(vP.xz*.17)-.5))+60.*min(1.-N.y-.12,.2)); hk=max(hk,.80*smoothstep(90.,300.,distance(cameraPosition,vP))); if(hk<1.) { // before anyone cleared the ridge, the forest came up to the brow
+    #else
+    float hk=smoothstep(uHill.w,uHill.w*2.2,beyond(vP)+uHill.w*(vnoise(vP.xz*.045)-.5+.5*(vnoise(vP.xz*.17)-.5))); if(hk<1.) {
+    #endif
   #endif
   // the surface itself, projected along the main axis it faces
   #if (defined(GROUND)||defined(GROWN))&&defined(NATURE)
@@ -545,9 +635,9 @@ void main(){
             w=w.y>=max(w.x,w.z)?vec3(0.,1.,0.):w.x>w.z?vec3(1.,0.,0.):vec3(0.,0.,1.); pick=step(.5,pick); // a phone looks each spot up once
           #endif
           for(int i=0;i<2;i++){ float ww=i==0?pick:1.-pick; if(ww<.02) continue; float sc=i==0?1./150.:1./97.; mat2 tw=i==0?mat2(1.,0.,0.,1.):mat2(.809,.588,-.588,.809);
-            if(w.y>.06){ vec4 t=textureGrad(tHill,vec3(tw*P.xz*sc,3.),tw*gx.xz*sc,tw*gy.xz*sc); vec2 e=(t.xy*2.-1.)*tw; cr+=t*w.y*ww; cn+=vec3(e.x,0.,e.y)*w.y*ww; }
-            if(w.x>.06){ vec4 t=textureGrad(tHill,vec3(tw*P.zy*sc+.31,3.),tw*gx.zy*sc,tw*gy.zy*sc); vec2 e=(t.xy*2.-1.)*tw; cr+=t*w.x*ww; cn+=vec3(0.,e.y,e.x)*w.x*ww; }
-            if(w.z>.06){ vec4 t=textureGrad(tHill,vec3(tw*P.xy*sc+.57,3.),tw*gx.xy*sc,tw*gy.xy*sc); vec2 e=(t.xy*2.-1.)*tw; cr+=t*w.z*ww; cn+=vec3(e.x,e.y,0.)*w.z*ww; } }
+            if(w.y>.06){ vec4 t=textureGrad(tHill,vec3(tw*P.xz*sc,4.),tw*gx.xz*sc,tw*gy.xz*sc); vec2 e=(t.xy*2.-1.)*tw; cr+=t*w.y*ww; cn+=vec3(e.x,0.,e.y)*w.y*ww; }
+            if(w.x>.06){ vec4 t=textureGrad(tHill,vec3(tw*P.zy*sc+.31,4.),tw*gx.zy*sc,tw*gy.zy*sc); vec2 e=(t.xy*2.-1.)*tw; cr+=t*w.x*ww; cn+=vec3(0.,e.y,e.x)*w.x*ww; }
+            if(w.z>.06){ vec4 t=textureGrad(tHill,vec3(tw*P.xy*sc+.57,4.),tw*gx.xy*sc,tw*gy.xy*sc); vec2 e=(t.xy*2.-1.)*tw; cr+=t*w.z*ww; cn+=vec3(e.x,e.y,0.)*w.z*ww; } }
           float cling=vnoise(vec2((P.x+P.z)*.028,P.y*.024))*.5+vnoise(vec2((P.x-P.z)*.075+3.,P.y*.062))*.3+vnoise(q*.19)*.2, cliff=smoothstep(.39,.50,slope+.30*(big-.5)+.18*(streak-.5)-.80*(cling-.42)+.10*(cr.b-.5)); // scrub and trees cling to every ledge
           float k=off*(1.-cliff*.93)*(1.-high)*smoothstep(.13,.24,big+.25*hill);
           vec3 leaves=mix(mix(vec3(.030,.058,.018),vec3(.078,.112,.030),cr.a),mix(vec3(.052,.078,.024),vec3(.120,.128,.042),cr.a),smoothstep(.45,.75,vnoise(q*.0071+2.)*.6+vnoise(q*.031+5.)*.4)); leaves*=mix(.30,1.22,smoothstep(.10,.85,cr.b));
@@ -584,6 +674,12 @@ void main(){
         #endif
         lay(q*(uLayer<1.5?1.9:1.25),uLayer>3.5?7.:0.,U,W,q1,1.,1.,0.); float k=smoothstep(16.,4.,far)*(uLayer==1.?.25:1.); m.n+=q1.n*.5*k; m.c*=mix(1.,clamp(dot(q1.c,vec3(.3,.5,.2))/(uLayer>3.5?.44:.41),.55,1.5),.6*k); } // close up, a finer piece of the scan
       vec2 st=A.y>.5?P.xz:vec2(P.x+P.z,P.y*.35); float age=vnoise(st*.23)*.5+vnoise(st*.9)*.3+vnoise(st*3.7)*.2; m.c*=.86+.28*age; if(uLayer<.5||(uLayer>1.5&&uLayer<3.5)) m.c=mix(vec3(dot(m.c,vec3(.3,.5,.2)))*vec3(1.04,1.,.93),m.c,.62); } // slow change of tone, so repeats do not show
+  #endif
+  #ifdef WOODS
+    { float a=vR, b=fract(vR*7.31), f=vnoise(vL.xz*1.7+vR*40.)*.5+vnoise(vL.xy*2.9+vR*20.)*.3+vnoise(vL.zy*6.)*.2, up=smoothstep(-.4,.9,N0.y); m.c=mix(mix(vec3(.030,.060,.018),vec3(.082,.118,.030),a),mix(vec3(.062,.086,.026),vec3(.130,.134,.044),a),smoothstep(.55,.9,b)); if(b>.95) m.c=vec3(.170,.168,.125); m.c*=(.26+.80*up)*(.30+1.25*f)/uTint; m.n=vec3(f-.5,f-.4,vnoise(vL.zy*3.1+vR*9.)-.5)*2.2; m.h=.6; rough=.95; }
+  #endif
+  #ifdef HILL
+    } if(hk>0.) hillside(m,P,N0,far,hl,hk,rough);
   #endif
   #if defined(BANDS) && !defined(GROUND)
     { float l=dot(m.c,vec3(.3,.5,.2))/uBands.z; vec3 k=mix(uTint*.85,banded(vP,N0,far),uBands.x); m.c=k*mix(1.,clamp(l,.45,1.6),.55);
@@ -754,6 +850,9 @@ void main(){
     #endif
     #ifdef SPRAY
       c*=leafy;
+      #if SPRAY==7&&defined(LOCAL)
+        c*=mix(.85,1.75,smoothstep(2.5,8.,vL.y))*mix(vec3(1.),vec3(1.10,1.04,.80),smoothstep(5.,9.,vL.y)); // young leaves on top of the crown, old ones below
+      #endif
     #endif
     #if !defined(SPRAY) || (SPRAY!=3&&SPRAY!=9)
       c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,.74)*mix(vec3(1.06,1.,.80),vec3(.86,.96,.90),vnoise(vP.xz*.6+vP.y)); // living green is duller than paint, and no two sprays agree
@@ -838,6 +937,9 @@ ${WASH_ROCK}
   }
   #ifdef RELIEF
     e*=open_;
+    #if (defined(HILL)&&!defined(RIM))||defined(WOODS)
+      e=e*1.25+uSunCol*vec3(.052,.056,.036)*hl.w*hw; // the sunlit side of the gorge lights the shaded one
+    #endif
   #endif
   vec3 dif=c*(1.-metal), f0=mix(vec3(.04),c,metal), H=normalize(E+uSun); float nh=max(dot(N,H),0.), nv=max(dot(N,E),.02), al=rough*rough, a2=al*al, D=a2/(3.14159*pow(nh*nh*(a2-1.)+1.,2.)), vis=.25/mix(max(ndl,.05)*nv*2.,max(ndl,.05)+nv,al)*2.; vec3 fr=f0+(1.-f0)*pow(1.-clamp(dot(H,E),0.,1.),5.);
   
@@ -1017,7 +1119,7 @@ export class View {
     const flat = (d, srgb, w = cw, h = ch) => { const t = new THREE.DataTexture(d, w, h); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
     const col = v => new THREE.Vector3(...v), cube = (fmt) => { const t = new THREE.Data3DTexture(new Uint8Array(4), 1, 1, 1); t.format = THREE.RGBAFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
     this.sky = { uSun: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Vector3() }, uZenith: { value: new THREE.Vector3() }, uHorizon: { value: new THREE.Vector3() }, uAir: { value: 1 }, uOpen: { value: new THREE.Vector3(1, 1, 1) }, uHalo: { value: new THREE.Vector3() }, uCloud: { value: new THREE.Vector3() }, uNight: { value: 0 } }; this.hand = light.view?.edges || null; this.wear = light.view?.weather || null; const land = this.hour(light);
-    this.shared = { ...this.sky, tColour: { value: stack(flip(c.data, s, s, n), true) }, tForm: { value: stack(new Uint8Array([128, 128, 185, 255]), false, 1, 1) /* smooth, until rest() */ }, tPic: { value: flat(new Uint8Array(pc.data.buffer), true) }, tPicForm: { value: flat(F) }, tPeople: { value: flat(new Uint8Array(4), true, 1, 1) }, tPeopleForm: { value: flat(new Uint8Array(4), false, 1, 1) }, tWash: { value: null }, uWashBox: { value: new THREE.Vector4() }, uWashT: { value: 7 }, tFine: { value: null }, uFine: { value: 0 }, tLight: { value: cube() }, tLean: { value: cube() }, tFar: { value: null }, tNear: { value: null }, uFar: { value: new THREE.Matrix4() }, uNear: { value: new THREE.Matrix4() }, uTexel: { value: new THREE.Vector4() }, uBox0: { value: new THREE.Vector3() }, uBox1: { value: new THREE.Vector3(1, 1, 1) }, uGrid: { value: new THREE.Vector3(1, 1, 1) }, uScale: { value: light.scale }, uHalf: { value: light.step * .475 }, uWorn: { value: new THREE.Vector4(...land.worn.slice(0, 4)) }, uLand: { value: new THREE.Vector3(...land.fields, land.worn[4] || 0) }, uTurf: { value: land.turf || 0 }, uForest: { value: new THREE.Vector4(...(land.forest || [0, 0, 0, 0])) }, uLamp: { value: .05 }, uDim: { value: .2 }, uSeed: { value: 0 }, uTime: { value: 0 }, tHill: { value: null }, uHill: { value: new THREE.Vector4(2048, 15360, 0, 0) }, uHillBox: { value: new THREE.Vector4() }, uMist: { value: new THREE.Vector4() }, uVista: { value: new THREE.Vector4() }, uTown: { value: new THREE.Vector4() }, uAloft: { value: new THREE.Vector4(1.6, 1e9, 0, 0) } }; if (light.view?.relief) this.shared.tHill.value = await this.hills(base + half + 'relief.webp', small, aniso); this.hour(light);
+    this.shared = { ...this.sky, tColour: { value: stack(flip(c.data, s, s, n), true) }, tForm: { value: stack(new Uint8Array([128, 128, 185, 255]), false, 1, 1) /* smooth, until rest() */ }, tPic: { value: flat(new Uint8Array(pc.data.buffer), true) }, tPicForm: { value: flat(F) }, tPeople: { value: flat(new Uint8Array(4), true, 1, 1) }, tPeopleForm: { value: flat(new Uint8Array(4), false, 1, 1) }, tWash: { value: null }, uWashBox: { value: new THREE.Vector4() }, uWashT: { value: 7 }, tFine: { value: null }, uFine: { value: 0 }, tLight: { value: cube() }, tLean: { value: cube() }, tFar: { value: null }, tNear: { value: null }, uFar: { value: new THREE.Matrix4() }, uNear: { value: new THREE.Matrix4() }, uTexel: { value: new THREE.Vector4() }, uBox0: { value: new THREE.Vector3() }, uBox1: { value: new THREE.Vector3(1, 1, 1) }, uGrid: { value: new THREE.Vector3(1, 1, 1) }, uScale: { value: light.scale }, uHalf: { value: light.step * .475 }, uWorn: { value: new THREE.Vector4(...land.worn.slice(0, 4)) }, uLand: { value: new THREE.Vector3(...land.fields, land.worn[4] || 0) }, uTurf: { value: land.turf || 0 }, uForest: { value: new THREE.Vector4(...(land.forest || [0, 0, 0, 0])) }, uLamp: { value: .05 }, uDim: { value: .2 }, uSeed: { value: 0 }, uTime: { value: 0 }, tHill: { value: null }, uHill: { value: new THREE.Vector4(1536, 6144, 30720, 8) }, uHillBox: { value: new THREE.Vector4() }, uMist: { value: new THREE.Vector4() }, uVista: { value: new THREE.Vector4() }, uTown: { value: new THREE.Vector4() }, uAloft: { value: new THREE.Vector4(1.6, 1e9, 0, 0) } }; if (light.view?.relief) this.shared.tHill.value = await this.hills(base + half + 'relief.webp', small, aniso); this.hour(light);
     this.slope = carved.slope; this.shapes = {}; const take = scene => { const mine = {}; scene.updateMatrixWorld(true); scene.traverse(o => { if (o.isMesh) { const q = o.geometry; if (q.attributes.color) q.setAttribute('paint', q.attributes.color); mine[o.name] = { geometry: q, matrix: o.matrixWorld.clone() }; } });
       for (const [name, set] of Object.entries(light.view?.fur || {})) { const q = mine[name]; if (q) Object.assign(q, { geometry: comb(q.geometry, set, { matrix: q.matrix, less: this.touch ? .55 : 1 }), matrix: new THREE.Matrix4() }); } Object.assign(this.shapes, mine); };
     take(sculpt.scene); this.waiting = []; const put = (k, t) => { this.shared[k].value.dispose(); this.shared[k].value = t; };
@@ -1034,11 +1136,30 @@ export class View {
     const dv = 'void main(){ vec4 p=vec4(position,1.);\n#ifdef USE_INSTANCING\np=instanceMatrix*p;\n#endif\ngl_Position=projectionMatrix*viewMatrix*modelMatrix*p; }'; this.depth = new THREE.ShaderMaterial({ glslVersion: G, vertexShader: dv, fragmentShader: 'precision mediump float; out vec4 c; void main(){ c=vec4(1.); }', side: THREE.DoubleSide });
     this.blank = new THREE.ShaderMaterial({ glslVersion: G, vertexShader: dv, fragmentShader: 'precision mediump float; out vec4 c; void main(){ c=vec4(1.); }' });
   }
-  // relief.webp (see machu-picchu/relief.py), unpacked into layers: near by and far off [slope east, slope north, sun, open sky], the river [near by, far off], and tree crowns.
+  // relief.webp (see machu-picchu/relief.py), unpacked into layers: three squares of [slope east, slope north, sun, open sky], then [river near by, river further off, hollows near by, hollows further off], and tree crowns.
   async hills(url, small, aniso) {
-    const n = 1024 / small, a = await pixels(url, n * 2, n * 3), out = new Uint8Array(n * n * 16), h = n >> 1, src = a.data, W = n * 2; const half = (tx, ty, x, y) => { const u = Math.min(h - 1.001, Math.max(0, (x - .5) / 2)), v = Math.min(h - 1.001, Math.max(0, (y - .5) / 2)), i = Math.floor(u), j = Math.floor(v), s = u - i, t = v - j, p = (i, j) => src[((ty + j) * W + tx + i) * 4]; return (p(i, j) * (1 - s) + p(i + 1, j) * s) * (1 - t) + (p(i, j + 1) * (1 - s) + p(i + 1, j + 1) * s) * t; };
-    for (let l = 0; l < 2; l++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const o = ((l * n + y) * n + x) * 4, i = ((l * n + y) * W + x) * 4; out[o] = src[i]; out[o + 1] = src[i + n * 4]; out[o + 2] = half(l * n, 2 * n, x, y); out[o + 3] = half(l * n + h, 2 * n, x, y); out[(2 * n * n + y * n + x) * 4 + l] = half(l * h, 2 * n + h, x, y); }
-    out.set(crowns(n), 3 * n * n * 4); const t = new THREE.DataArrayTexture(out, n, n, 4); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; t.needsUpdate = true; return t;
+    const n = 1536 / small, a = await pixels(url, n * 3, n * 3), Q = n * n * 4, out = new Uint8Array(Q * 5), h = n >> 1, src = a.data, W = n * 3;
+    const half = (tx, ty, to) => { for (let y = 0; y < n; y++) { const v = Math.min(h - 1.001, Math.max(0, (y - .5) / 2)), j = Math.floor(v), t = v - j; for (let x = 0; x < n; x++) { const u = Math.min(h - 1.001, Math.max(0, (x - .5) / 2)), i = Math.floor(u), s = u - i, o = ((ty + j) * W + tx + i) * 4, b = o + W * 4; out[to + (y * n + x) * 4] = (src[o] * (1 - s) + src[o + 4] * s) * (1 - t) + (src[b] * (1 - s) + src[b + 4] * s) * t; } } };
+    for (let l = 0; l < 3; l++) { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const o = l * Q + (y * n + x) * 4, i = ((l * n + y) * W + x) * 4; out[o] = src[i]; out[o + 1] = src[i + n * 4]; } half(2 * n, l * n, l * Q + 2); half(2 * n, l * n + h, l * Q + 3); if (l < 2) { half(2 * n + h, l * n, 3 * Q + l); half(2 * n + h, l * n + h, 3 * Q + 2 + l); } await 0; }
+    out.set(crowns(n), 4 * Q); const t = new THREE.DataArrayTexture(out, n, n, 5); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; t.needsUpdate = true; return t;
+  }
+  // Trees that stand on the mountains further off, so that a ridge ends in crowns and not in a line: where, from the land itself. No two times differ in them.
+  woods(g, n, keep) {
+    let s = 77; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, p = g.attributes.position.array, I = g.index.array, N = I.length / 3, sum = new Float64Array(N + 1), out = [], a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), q = new THREE.Vector3(), t = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), box = this.shared.uHillBox.value, wave = (x, y) => Math.sin(x * .013 + Math.sin(y * .009) * 2) * Math.sin(y * .015 + Math.sin(x * .007) * 2.3);
+    for (let i = 0; i < N; i++) { const [A, B, C] = [I[i * 3] * 3, I[i * 3 + 1] * 3, I[i * 3 + 2] * 3], w = Math.abs((p[B] - p[A]) * (p[C + 2] - p[A + 2]) - (p[C] - p[A]) * (p[B + 2] - p[A + 2])), d = Math.hypot((p[A] + p[B] + p[C]) / 3, (p[A + 2] + p[B + 2] + p[C + 2]) / 3); sum[i + 1] = sum[i] + (d < 1450 ? w * Math.min(1, 420 / (d + 40)) : 0); }
+    for (let k = 0; k < n * 8 && out.length < n; k++) {
+      const r = rnd() * sum[N]; let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (sum[m] <= r) lo = m; else hi = m; } a.fromArray(p, I[lo * 3] * 3); b.fromArray(p, I[lo * 3 + 1] * 3); c.fromArray(p, I[lo * 3 + 2] * 3); let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; } b.sub(a); c.sub(a); q.copy(a).addScaledVector(b, u).addScaledVector(c, v); const slope = 1 - Math.abs(b.cross(c).normalize().y);
+      const off = Math.max(box.x - q.x, q.x - box.y, box.z + q.z, -q.z - box.w); if (off < keep || q.y < -300 || slope > .40 + .12 * rnd() || wave(q.x, q.z) < -.25 + .5 * rnd()) continue;
+      const k2 = (1.9 + 3.2 * rnd() ** 1.8) * (1 - .9 * slope); q.y += k2 * .25; out.push(new THREE.Matrix4().compose(q, t.setFromAxisAngle(Y, rnd() * 6.283), new THREE.Vector3(k2, k2 * (.75 + .5 * rnd()), k2)));
+    } return out;
+  }
+  crown(fine) { // one round, uneven crown
+    const g = new THREE.IcosahedronGeometry(1, fine), P = g.attributes.position, v = new THREE.Vector3(), seen = new Map(), q = [], idx = [], bump = v => { let d = 0; for (const [x, y, z, r] of [[.6, .5, .3, .5], [-.5, .55, .45, .45], [.1, .8, -.5, .5], [-.55, .2, -.55, .5], [.65, 0, -.45, .42], [0, .1, .85, .45], [-.1, .95, .1, .4]]) d = Math.max(d, 1 - (v.x - x) ** 2 / r - (v.y - y) ** 2 / r - (v.z - z) ** 2 / r); return .66 + .42 * Math.max(0, d); };
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const k = v.toArray().map(e => e.toFixed(3)).join(); if (!seen.has(k)) { seen.set(k, q.length / 3); const d = bump(v); q.push(v.x * d, Math.max(v.y, -.55) * d, v.z * d); } idx.push(seen.get(k)); } const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); o.setIndex(idx); o.computeVertexNormals(); return o;
+  }
+  // hills.glb: the mountains as triangles, one land for all the times of a place.
+  async mountains(url) {
+    const { scene } = await shape(url), out = []; scene.updateMatrixWorld(true); scene.traverse(o => { if (!o.isMesh) return; const a = o.geometry.attributes.position, p = new Float32Array(a.count * 3), v = new THREE.Vector3(); for (let i = 0; i < a.count; i++) v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).toArray(p, i * 3); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setIndex(o.geometry.index); g.computeVertexNormals(); g.computeBoundingSphere(); out.push(g); }); return out;
   }
   // The hour of the day: sun, sky, and what a place may set in light.json under view (or, for one phase that is seen at another hour, under phases, hour).
   // view: mood [split of cool shade and warm light, contrast, colour, grain], exposure, adapt (how far the eye opens in the dark), sight (true: light behind a wall does not count for the eye), steady (true: under an open sky a dark wall nearby does not open it), open (colour of the sky's light outside the light box, for a warm haze), nature (true, or the settings of nature.mjs), glow (round the sun), night (true: the light in the sky is the full moon, among stars), cloud (its shaded side), ground { worn: [x, y, radius, strength, level part], fields: [from, to], wooded, forest [x, y, clear radius, height where trees stop] (cloud forest on the slopes), bare, turf (how closely grass covers the soil: 0 for a steppe, .25 for pasture), tufts [[red, green, blue, height] of tall, low and watered grass] }, vista { clouds, sea, fields, roofs: how strong each is, 0 to 1, town: [x0, x1, y0, y1], horizon, zenith: the drawn sky, where it should be clearer than the one the light was traced with } (the look from afar: shadows of clouds, lanes of wind and sparks on the sea, orchards outside the town, roofs that differ), shadow { at, r, follow (true: it moves along with the visitor) }, far, air, flame (its size: 1 for a brazier, .13 for a lamp). Unset: as at Persepolis.
@@ -1078,6 +1199,8 @@ export class View {
     for (const m of list) { const u = m.userData, ud = { element: u.element, material: u.material, reading: u.reading, spec: spec[u.material], kind: m.name, painted: !!u.strands, fine: pages > 0 && !!m.geometry.attributes.uv1, spots: u.spots && new Float32Array(u.spots), ...(u.afar ? { afar: true } : {}) }; if (m.isInstancedMesh) { const all = Array.from({ length: m.count }, (_, i) => { const q = new THREE.Matrix4(); m.getMatrixAt(i, q); return q; }); crowd(m.geometry, all, ud, u.near, u.far, m.name.replace(/\W?far$/, '')); } else { const q = new THREE.Mesh(m.geometry, this.blank); q.userData = ud; q.matrixAutoUpdate = false; group.add(q); parts.push(q); } }
     if (this.hand) soften([...new Set(parts.filter(m => !m.isInstancedMesh && this.hand[m.userData.material] && !m.geometry.attributes.uv && m.geometry.index).map(m => m.geometry))]);
     if ((this.light.phases?.[id]?.hour || this.light).view?.nature) grain([...new Set(parts.filter(m => m.userData.spec.extras.wood).map(m => m.geometry))]);
+    if (this.light.view?.relief) { const all = await (this.high_ ||= this.mountains(`${base}${this.touch ? 'small/' : ''}hills.glb`)), T = this.touch, w = this.wood_ ||= { at: this.woods(all[0], T ? 7000 : 24000, 14), near: this.crown(T ? 1 : 2), far: this.crown(T ? 0 : 1) }, ud = { element: 'mountains', material: 'crowns', spec: { name: 'crowns', pbrMetallicRoughness: { baseColorFactor: [.085, .118, .036, 1], roughnessFactor: 1, metallicFactor: 0 }, extras: { surface: 'cloth', forest: 1 } }, painted: false, fine: false, hill: true }; crowd(w.near, w.at, { ...ud, kind: 'crowns' }, 420, undefined, 'crowns'); crowd(w.far, w.at, { ...ud, kind: 'crowns' }, undefined, 420, 'crowns');
+    for (const g of all) { const q = new THREE.Mesh(g, this.blank); q.userData = { element: 'mountains', material: 'ground', spec: { ...spec.ground, extras: { ...spec.ground.extras, hill: 1 } }, kind: 'hills', painted: false, fine: false, hill: true }; q.matrixAutoUpdate = false; group.add(q); parts.push(q); } }
     const twins = new Map(parts.filter(m => m.userData.near !== undefined).map(m => [[m.name, m.userData.all].join('|'), m])); for (const m of parts) if (m.userData.far !== undefined) { const n = twins.get([m.name, m.userData.all].join('|')); if (n) { m.userData.mate = n; m.userData.S = n.userData.S; } }
     const lamps = parts.filter(m => m.userData.material === 'flame'), hot = []; hot.of = []; for (const m of lamps) for (let i = 0; i < m.userData.all; i++) hot.of.push(m) && hot.push(...new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(m.userData.M, i * 16)));
     const Y = new THREE.Vector3(0, 1, 0); const stand = (p, far) => { const s = this.shapes[p.shape + (far ? '_far' : '')]; if (!s) { if (this.peopled) throw new Error('no sculpture ' + p.shape); return this.waiting.push(() => stand(p, far)); } crowd(s.geometry, p.at.map(([x, y, z, r, k]) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromAxisAngle(Y, r), new THREE.Vector3(k, k, k)).multiply(s.matrix)), { element: p.element, material: p.material, reading: p.reading, spec: spec[p.material], painted: !!s.geometry.attributes.paint, kind: p.shape }, far ? undefined : p.near, far ? p.near : undefined, [p.element, p.material, p.reading, p.shape].join('|')); }; for (const p of root.userData.props || []) for (const far of [false, true]) stand(p, far);
@@ -1109,8 +1232,8 @@ export class View {
   }
   // material for one part. look: { label colour, strength, seeThrough, hatch, paint }
   skin(m, look) {
-    const s = m.userData.spec, x = s.extras, inst = m.isInstancedMesh, field = inst && m.userData.element === 'fields', pic = !!m.geometry.attributes.uv && !!x.picture, key = [s.name, inst, field, pic, !!m.userData.painted, m.userData.piece?.name, !!m.userData.fine, !!m.geometry.attributes.swap, !!m.geometry.attributes.edge, !!m.geometry.attributes.rise, JSON.stringify(look), this.nature?.id].join('|'); if (this.mats.has(key)) return this.mats.get(key);
-    const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], top = !m.userData.piece && this.aloft?.tops?.[s.name], d = { REACH: (this.light.view?.nature?.reach || SEEN).toFixed(1), ...((this.vista || this.aloft) && !m.userData.piece ? { VISTA: 1 } : {}), ...(top ? { TOPS: top } : {}), ...(this.aloft?.farms ? { FARMS: this.aloft.farms } : {}), ...(this.light.view?.nature?.cover ? { SHELTER: 1 } : {}), ...(this.group?.userData.wash ? { WASH: 1 } : {}), SOFT: this.touch ? 6 : 10, ...(this.touch ? { LITE: 1 } : {}), ...(this.shared.tHill.value ? { RELIEF: 1 } : {}) }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (x.strands && m.userData.painted) d.STRANDS = 1; if (inst) d.LOCAL = 1; else if (L.deep && !pic && !m.userData.piece) { d.DEEP = L.deep.toFixed(4); d.DEEPER = this.touch ? 7 : 14; } if (m.geometry.attributes.swap) d.SWAP = 1; if (m.userData.fine) d.FINE = 1; const hand = this.hand?.[s.name]; if (hand && !pic && !m.userData.piece) { d.HAND = 1; if (m.geometry.attributes.edge) d.EDGE = 1; } if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; if (this.land.forest) d.FOREST = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (m.userData.piece) { d.PIECE = 1; if (m.userData.piece.paint) d.COPIES = 1; else if (m.userData.piece.grain) d.GRAIN = m.userData.piece.grain.toFixed(2); } else if (x.stone) { d.STONE = 1; if (x.courses) d.COURSES = 1; } if (x.lime && !inst) d.LIME = 1; if (x.clean) d.CLEAN = 1; const wear = m.geometry.attributes.rise && !pic && !m.userData.piece && this.wear?.[s.name], over = wear?.over && this.layers.findIndex(l => l.name === wear.over[0]); if (wear) { d[wear.floor ? 'TRODDEN' : 'WEATHER'] = 1; if (over >= 0) d.OVER = 1; } if (x.streak) d.STREAK = x.streak.toFixed(2); if (x.bands) d.BANDS = 1; if (x.bark && m.geometry.attributes.uv) d.BARK = 1; if (x.reed && m.geometry.attributes.uv) d.REED = 1; if (x.fray) d.FRAY = 1; if (x.crown && inst) d.CROWN = d.TWOSIDED = 1; if (x.facade && inst) d.FACADE = 1; if (x.mirror && m.geometry.attributes.uv) d.MIRROR = 1; if (d.GROUND && this.land.banks && m.geometry.attributes.uv) d.BANKS = 1; if (x.chips) d.CHIPS = 1; if (x.strata) d.STRATA = x.strata; if (x.level) d.FLAT = x.level.toFixed(2); if (x.thin) d.TWOSIDED = 1; if (x.thin > 0 && x.thin !== true) d.CLOTH = x.thin.toFixed(2); if (field) d.PARTS = 1; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (this.nature && (d.WATER || (d.GROUND && this.nature.set.only !== 'water'))) d.NATURE = 1; if (this.nature && x.grows) d.NATURE = d.GROWN = 1; if (x.sods && m.geometry.attributes.uv) d.SODS = 1; if (x.wood && m.geometry.attributes.grain) { d.WOOD = 1; if (x.aged) d.AGED = 1; } if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; }
+    const s = m.userData.spec, x = s.extras, inst = m.isInstancedMesh, field = inst && m.userData.element === 'fields', pic = !!m.geometry.attributes.uv && !!x.picture, key = [s.name, x.hill, inst, field, pic, !!m.userData.painted, m.userData.piece?.name, !!m.userData.fine, !!m.geometry.attributes.swap, !!m.geometry.attributes.edge, !!m.geometry.attributes.rise, JSON.stringify(look), this.nature?.id].join('|'); if (this.mats.has(key)) return this.mats.get(key);
+    const layer = this.layers.findIndex(l => l.name === x.surface), L = this.layers[layer], top = !m.userData.piece && this.aloft?.tops?.[s.name], d = { REACH: (this.light.view?.nature?.reach || SEEN).toFixed(1), ...((this.vista || this.aloft) && !m.userData.piece ? { VISTA: 1 } : {}), ...(top ? { TOPS: top } : {}), ...(this.aloft?.farms ? { FARMS: this.aloft.farms } : {}), ...(this.light.view?.nature?.cover ? { SHELTER: 1 } : {}), ...(this.group?.userData.wash ? { WASH: 1 } : {}), SOFT: this.touch ? 6 : 10, ...(this.touch ? { LITE: 1 } : {}), ...(this.shared.tHill.value ? { RELIEF: 1 } : {}) }, person = s.name === 'person'; if (pic) { d.PICTURE = 1; if (x.picture === 'carved') d.CARVED = 1; } if (x.strands && m.userData.painted) d.STRANDS = 1; if (inst) d.LOCAL = 1; else if (L.deep && !pic && !m.userData.piece) { d.DEEP = L.deep.toFixed(4); d.DEEPER = this.touch ? 7 : 14; } if (m.geometry.attributes.swap) d.SWAP = 1; if (m.userData.fine) d.FINE = 1; const hand = this.hand?.[s.name]; if (hand && !pic && !m.userData.piece) { d.HAND = 1; if (m.geometry.attributes.edge) d.EDGE = 1; } if (x.hill) d.HILL = 1; else if (s.name === 'ground' && d.RELIEF && this.nature) d.HILL = d.RIM = 1; if (x.forest) d.WOODS = 1; if (s.name === 'ground') { d.GROUND = 1; if (this.land.wooded) d.WOODED = 1; if (this.land.forest) d.FOREST = 1; } if (x.coat && (x.coat === 4 || m.geometry.attributes.uv)) d.COAT = x.coat; if (m.userData.piece) { d.PIECE = 1; if (m.userData.piece.paint) d.COPIES = 1; else if (m.userData.piece.grain) d.GRAIN = m.userData.piece.grain.toFixed(2); } else if (x.stone) { d.STONE = 1; if (x.courses) d.COURSES = 1; } if (x.lime && !inst) d.LIME = 1; if (x.clean) d.CLEAN = 1; const wear = m.geometry.attributes.rise && !pic && !m.userData.piece && this.wear?.[s.name], over = wear?.over && this.layers.findIndex(l => l.name === wear.over[0]); if (wear) { d[wear.floor ? 'TRODDEN' : 'WEATHER'] = 1; if (over >= 0) d.OVER = 1; } if (x.streak) d.STREAK = x.streak.toFixed(2); if (x.bands) d.BANDS = 1; if (x.bark && m.geometry.attributes.uv) d.BARK = 1; if (x.reed && m.geometry.attributes.uv) d.REED = 1; if (x.fray) d.FRAY = 1; if (x.crown && inst) d.CROWN = d.TWOSIDED = 1; if (x.facade && inst) d.FACADE = 1; if (x.mirror && m.geometry.attributes.uv) d.MIRROR = 1; if (d.GROUND && this.land.banks && m.geometry.attributes.uv) d.BANKS = 1; if (x.chips) d.CHIPS = 1; if (x.strata) d.STRATA = x.strata; if (x.level) d.FLAT = x.level.toFixed(2); if (x.thin) d.TWOSIDED = 1; if (x.thin > 0 && x.thin !== true) d.CLOTH = x.thin.toFixed(2); if (field) d.PARTS = 1; if (x.leaf) { d.LEAF = 1; d.TWOSIDED = 1; if (m.geometry.attributes.uv) d.SPRAY = x.leaf; } if (s.name === 'textile' || (!inst && ['plaster', 'mudbrick', 'limestone', 'ashlar', 'terrace', 'cedar'].includes(s.name))) d.TWOSIDED = 1; if (d.TWOSIDED && !x.leaf && s.name !== 'textile') d.WALL = 1; if (s.name === 'water' || x.water) d.WATER = x.water || 1; if (s.name === 'turf') d.TURF = 1; if (this.nature && (d.WATER || (d.GROUND && this.nature.set.only !== 'water'))) d.NATURE = 1; if (this.nature && x.grows) d.NATURE = d.GROWN = 1; if (x.sods && m.geometry.attributes.uv) d.SODS = 1; if (x.wood && m.geometry.attributes.grain) { d.WOOD = 1; if (x.aged) d.AGED = 1; } if (m.userData.painted) d.PAINT = 1; if (person) { d.PICTURE = 1; d.PERSON = 1; d.TWOSIDED = 1; } if (look.seeThrough < 1) d.SEETHROUGH = 1; if (look.hatch) d.HATCH = 1; if (look.walk) { d.WALK = 1; if (look.cast) d.CAST = 1; if (look.stir) d.STIR = 1; }
     const p = s.pbrMetallicRoughness, u = { ...this.shared, ...(d.NATURE ? this.nature.uniforms : {}), ...(d.WOOD ? { uWood: { value: new THREE.Vector4(...x.wood) } } : {}), ...(d.REED ? { uReed: { value: new THREE.Vector4(...x.reed) } } : {}), ...(d.CROWN ? { uCrown: { value: new THREE.Vector2(...x.crown) } } : {}), ...(d.FACADE ? { uFacade: { value: new THREE.Vector2(...x.facade) } } : {}), ...(d.MIRROR ? { uMirror: { value: new THREE.Vector3(...x.mirror) } } : {}), ...(d.BANKS ? { uBanks: { value: new THREE.Vector4(...this.land.banks) } } : {}), ...(d.FRAY ? { uFray: { value: new THREE.Vector4(...x.fray) } } : {}), ...(d.CHIPS ? { uChips: { value: new THREE.Vector4(...x.chips) } } : {}), ...(d.AGED ? { uAged: { value: new THREE.Vector4(...x.aged) } } : {}), uTint: { value: new THREE.Vector3(...p.baseColorFactor.slice(0, 3)) }, uLayer: { value: layer }, uSize: { value: x.tile || L.size }, uRough: { value: p.roughnessFactor ?? 1 }, uMetal: { value: p.metallicFactor ?? 1 }, uPaint: { value: look.paint }, uBumpPic: { value: this.slope }, uBump: { value: x.bump ?? 1 }, uGlow: { value: x.glow || 0 }, ...(x.bands ? { uBands: { value: new THREE.Vector4(...x.bands, 0) } } : {}), uEvidence: { value: new THREE.Vector4(...(look.colour || [0, 0, 0]), look.strength || 0) }, uKind: { value: person || s.name === 'hide' || x.dyed ? 2 : 0 }, uAge: { value: look.seeThrough }, ...(wear ? { uWear: { value: new THREE.Vector4(wear.foot ?? 1, wear.rain ?? 1, 0, 0) }, uOver: { value: new THREE.Vector4(over >= 0 ? over : 0, over >= 0 ? this.layers[over].size : 1, wear.over?.[1] ?? 1, wear.over?.[2] ?? 1) }, uOverTint: { value: new THREE.Vector3(...(wear.over?.[3] || [1, 1, 1])) } } : {}), ...(hand ? { uHand: { value: new THREE.Vector3(...hand) } } : {}), ...(m.userData.piece ? { tOwn: { value: m.userData.piece.colour }, tOwnForm: { value: m.userData.piece.form }, tOwnLight: { value: m.userData.piece.light || null }, tOwnPaint: { value: m.userData.piece.paint || null }, uGrain: { value: L.mean[0] * .3 + L.mean[1] * .5 + L.mean[2] * .2 } } : {}), ...(d.BARK ? { uBark: { value: new THREE.Vector4(...x.bark) } } : {}), ...(x.leaf === 9 ? { uLeafGlow: { value: new THREE.Vector3(...(x.through || [.62, .74, .20])) } } : {}), ...(d.SODS ? { uSods: { value: new THREE.Vector3(...x.sods, .13) }, uLime: { value: new THREE.Vector3(...L.mean) } } : {}), ...(x.lime ? { uLime: { value: new THREE.Vector3(...L.mean.map((v, i) => v * p.baseColorFactor[i])) } } : {}), ...(x.stone ? { uStone: { value: new THREE.Vector4(x.stone, x.seat || 0, L.mean[0] * .3 * p.baseColorFactor[0] + L.mean[1] * .5 * p.baseColorFactor[1] + L.mean[2] * .2 * p.baseColorFactor[2], x.courses || 1) } } : {}), ...(look.walk ? { uGait: { value: new THREE.Vector4(...look.walk.slice(0, 4)) }, uGait2: { value: new THREE.Vector2(...look.walk.slice(4)) }, ...this.behind } : {}) };
     if (look.walk) d.TWOSIDED = 1;
     if (look.folk) { u.tPeople = { value: m.userData.folk.colour }; u.tPeopleForm = { value: m.userData.folk.form }; } // a crew wears its own pictures
@@ -1175,12 +1298,13 @@ export class View {
   }
   async fetchCrew({ base }, group, c) {
     const at = base + (this.touch ? 'small/' : ''), old = this.shared.tPeople.value, tex = (d, srgb) => { const t = new THREE.DataTexture(new Uint8Array(d.data.buffer), d.width, d.height); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = old.anisotropy; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
-    const [glb, colour, form] = await Promise.all([shape(`${base}crew-${c.name}.glb`), ...['colour', 'form'].map(k => pixels(`${at}crew-${c.name}-${k}.webp`))]), folk = { name: c.name, colour: tex(colour, true), form: tex(form) }, Y = new THREE.Vector3(0, 1, 0); glb.scene.updateMatrixWorld(true);
+    const [glb, colour, form] = await Promise.all([shape(`${base}crew-${c.name}.glb`), ...['colour', 'form'].map(k => pixels(`${at}crew-${c.name}-${k}.webp`))]), folk = { name: c.name, colour: tex(colour, true), form: tex(form) }, Y = new THREE.Vector3(0, 1, 0); glb.scene.updateMatrixWorld(true); const alive = c.stir || {};
     for (const kind of new Set(c.who.map(w => w[0]))) for (const far of [false, true]) {
       const s = glb.scene.getObjectByName(kind + (far ? '_far' : '')); if (!s) throw new Error('no figure ' + kind);
-      group.userData.crowd(s.geometry, c.who.filter(w => w[0] === kind).map(([, x, y, z, turn = 0, size = 1]) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromAxisAngle(Y, turn), new THREE.Vector3(size, size, size)).multiply(s.matrixWorld)), { element: c.element, material: 'person', spec: group.userData.spec.person, kind, folk }, far ? undefined : 14, far ? 14 : undefined, `${c.name}|${kind}`);
+      group.userData.crowd(s.geometry, c.who.filter(w => w[0] === kind).map(([, x, y, z, turn = 0, size = 1]) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromAxisAngle(Y, turn), new THREE.Vector3(size, size, size)).multiply(s.matrixWorld)), { element: c.element, material: 'person', spec: group.userData.spec.person, kind, folk, ...(alive[kind] ? { stirs: true } : {}) }, far ? undefined : 14, far ? 14 : undefined, `${c.name}|${kind}`);
     }
     const mine = group.userData.parts.filter(m => m.userData.folk === folk); for (const m of mine) if (m.userData.far !== undefined) { const n = mine.find(q => q.name === m.name && q.userData.near !== undefined); m.userData.mate = n; m.userData.S = n.userData.S; }
+    for (const kind in alive) { const s = ['', '_far'].map(k => glb.scene.getObjectByName(kind + k)); (group.userData.stirring ||= new Stirring(this)).add(...s, c.who.filter(w => w[0] === kind).map(w => w.slice(1)), alive[kind], group.userData.spec.person, folk); } // these move, so they are drawn over the finished view; their resting shapes only show where the evidence is coloured in
     c.here = true; this.stale = true; this.nearAt = this.cut = null; this.dressed?.(); this.reset();
   }
   // A longer lens for staged views: 1 is the plain view, 2 shows half as much.
@@ -1189,8 +1313,8 @@ export class View {
   lens(k) { this.zoom = k; this.camera.fov = Math.atan(Math.tan(this.wide * Math.PI / 360) * (this.span || 1) / k) * 360 / Math.PI; this.camera.updateProjectionMatrix(); this.still = 0; this.cut = null; }
   // Those who walk, over the finished view. Returns whether any is in view.
   folk(c, time) {
-    const g = this.gl, o = this.group.userData, people = o.parts.find(m => m.userData.material === 'person'); this.shared.uWashT.value = time; const runs = this.falls?.step(c, time, this.shown || this.sum.texture), pours = this.cascades?.step(c, time, this.shown || this.sum.texture); const troop = this.peopled && o.troupes.length; if (!troop && !this.nature && !runs && !pours) return this.clear(); if (troop) o.walkers ||= new Walkers(this, this.group); const n = o.walkers && people && !people.material.uniforms.uEvidence.value.w ? o.walkers.step(time, c) : 0; if (!n && !this.nature && !runs && !pours) return this.clear();
-    this.behind.tDepth.value = this.main.depthTexture; this.behind.uPx.value.set(1 / this.w, 1 / this.h); this.behind.uNF.value.set(c.near, c.far); this.wipe(this.stage); if (n) g.render(o.walkers.scene, c); if (this.nature) { this.nature.step(c, time, this.shown || this.sum.texture); g.render(this.nature.live, c); } if (runs) g.render(this.falls.live, c); if (pours) g.render(this.cascades.live, c); this.empty = false; return true;
+    const g = this.gl, o = this.group.userData, people = o.parts.find(m => m.userData.material === 'person'); this.shared.uWashT.value = time; const runs = this.falls?.step(c, time, this.shown || this.sum.texture), pours = this.cascades?.step(c, time, this.shown || this.sum.texture); const troop = this.peopled && o.troupes.length, told = !!people?.material.uniforms?.uEvidence?.value.w; if (o.stirring && o.told !== told) { o.told = told; for (const m of o.parts) if (m.userData.stirs) m.visible = told; this.still = 0; } const alive = o.stirring && !told ? o.stirring.step(time, c) : 0; if (!troop && !this.nature && !runs && !pours && !alive) return this.clear(); if (troop) o.walkers ||= new Walkers(this, this.group); const n = o.walkers && people && !people.material.uniforms.uEvidence.value.w ? o.walkers.step(time, c) : 0; if (!n && !this.nature && !runs && !pours && !alive) return this.clear();
+    this.behind.tDepth.value = this.main.depthTexture; this.behind.uPx.value.set(1 / this.w, 1 / this.h); this.behind.uNF.value.set(c.near, c.far); this.wipe(this.stage); if (n) g.render(o.walkers.scene, c); if (alive) g.render(o.stirring.scene, c); if (this.nature) { this.nature.step(c, time, this.shown || this.sum.texture); g.render(this.nature.live, c); } if (runs) g.render(this.falls.live, c); if (pours) g.render(this.cascades.live, c); this.empty = false; return true;
   }
   // Empty a layer by drawing over all of it. Safer than the clear command alone, which never reaches a multisampled layer.
   wipe(target) { const g = this.gl; this.sponge ||= new THREE.ShaderMaterial({ glslVersion: G, vertexShader: 'void main(){ gl_Position=vec4(position.xy,1.,1.); }', fragmentShader: 'precision mediump float; out vec4 c; void main(){ c=vec4(0.); }', blending: THREE.NoBlending, depthFunc: THREE.AlwaysDepth }); this.quad.material = this.sponge; g.setRenderTarget(target); g.setClearColor(0, 0); g.clear(); g.setClearColor(0, 1); g.render(this.flat, FULL); }
@@ -1230,7 +1354,7 @@ export class View {
       for (const q of [a.spot, a.mid, a.swap]) if (q) q.needsUpdate = true; m.count = n; m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, n * 16); m.instanceMatrix.needsUpdate = true;
     }
   }
-  shadeInto(target, cam, u) { const parts = this.group.userData.parts, hid = []; for (const m of parts) if (m.visible && (m.userData.material === 'ash' || m.userData.solid === false || (this.nature && ['sea', 'water', 'pool'].includes(m.userData.material)))) { m.visible = false; hid.push(m); } this.dome.visible = false; const rest = this.nature?.rest; if (rest) rest.visible = false; for (const m of this.grass || []) m.visible = false; this.scene.overrideMaterial = this.depth; this.gl.setRenderTarget(target); this.gl.clear(); this.gl.render(this.scene, cam); this.gl.setRenderTarget(null); this.scene.overrideMaterial = null; this.dome.visible = true; if (rest) rest.visible = true; for (const m of this.grass || []) m.visible = true; hid.forEach(m => { m.visible = true; }); u.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); }
+  shadeInto(target, cam, u) { const parts = this.group.userData.parts, hid = []; for (const m of parts) if (m.visible && (m.userData.material === 'ash' || m.userData.solid === false || m.userData.hill || (this.nature && ['sea', 'water', 'pool'].includes(m.userData.material)))) { m.visible = false; hid.push(m); } this.dome.visible = false; const rest = this.nature?.rest; if (rest) rest.visible = false; for (const m of this.grass || []) m.visible = false; this.scene.overrideMaterial = this.depth; this.gl.setRenderTarget(target); this.gl.clear(); this.gl.render(this.scene, cam); this.gl.setRenderTarget(null); this.scene.overrideMaterial = null; this.dome.visible = true; if (rest) rest.visible = true; for (const m of this.grass || []) m.visible = true; hid.forEach(m => { m.visible = true; }); u.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); }
   // glide: the view is on its way through the air. { up: metres above the ground, to: { x, y, z, yaw } where it will land }. What belongs to the landing place (near shadows, grass)
   // is made ready there at once and not again on the way.
   draw({ x, y, z, yaw, pitch, moving, ink = 0, time = 7, dt = 1 / 60, real = dt, glide = null }) {
@@ -1238,7 +1362,7 @@ export class View {
     if (this.aloft) { const t = glide ? Math.max(0, Math.min(1, (glide.up - 5) / 45)) : 0; this.raise(t * t * (3 - 2 * t)); }
     { const seen = this.aloft?.seen, far = !!glide && glide.up > 3 || !!seen && Math.hypot(x - seen[0], y - seen[1]) < seen[2]; if (far !== !!this.group.userData.wide) { this.group.userData.wide = far; for (const m of this.group.userData.parts) if (m.userData.afar) m.visible = far; this.cut = null; if (far) this.stale = true; } }
     this.bound = glide ? V3(glide.to.x, glide.to.y, glide.to.z) : null; if (glide) this.gliding = LAST; const smooth = glide || this.gliding > 0, land = glide?.to || { x, y, z, yaw }, roam = glide ? Math.max(1.2, glide.up * .04) : 1.2;
-    const g = this.gl, c = this.camera, w = this.w, h = this.h, u = this.shared; c.position.copy(V3(x, y, z)); c.rotation.set(pitch, -yaw, 0); c.clearViewOffset(); c.updateMatrixWorld(true); g.info.reset(); this.approach(x, y); this.company(x, y); if (this.height) this.meadow(this.height);
+    const g = this.gl, c = this.camera, w = this.w, h = this.h, u = this.shared; c.position.copy(V3(x, y, z)); c.rotation.set(pitch, -yaw, 0); c.clearViewOffset(); c.updateMatrixWorld(true); g.info.reset(); this.approach(x, y); this.company(x, y); if (this.height) this.meadow(this.height); if (this.nature) this.nature.up = glide?.up || 0;
     if (this.group.userData.fine && u.uFine.value < 1) { u.uFine.value = Math.min(1, u.uFine.value + dt / 1.5); this.still = 0; } // the finer light grows in, so the walls do not jump when it arrives
     const key = [x, y, z, yaw, pitch].map(v => v.toFixed(4)).join() + ink; if (key !== this.key) { this.key = key; this.still = 0; } if (smooth) this.still = 0;
     const N = moving ? 1 : this.touch ? 12 : 20; if (this.still >= N && !this.stale) { const easing = this.adjust(dt); if (easing || (this.burning && Math.abs(time - this.burnt) > (this.touch ? .045 : .03))) { this.burnt = time; this.finish.uniforms.uExp.value = this.expo; this.folk(c, time); this.fire(c, time); this.quad.material = this.finish; g.setRenderTarget(null); g.render(this.flat, FULL); this.soar(c); this.over?.(g, c, this.main.depthTexture, this.stage.texture, w, h); } return easing; }

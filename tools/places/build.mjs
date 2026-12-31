@@ -31,7 +31,7 @@ for (const { id } of place.phases) {
   const Y = afar && new Scene(place, id, { ...materials, ...afar.materials }); if (afar) afar.build(Y, place); const y = Y && (Y.meshes.size || Y.inst.size) ? glb(Y, { place: slug, phase: id, element_records: 'place.json' }) : null;
   for (const e of place.elements) if (e.afar && e.phases[id] !== 'absent' && !y?.elements.includes(e.id)) { bad++; console.error(`${id}: no shape from afar for ${e.id}`); }
   if (y) writeFileSync(new URL(`afar-${id}.glb`, out), pack(y.bytes)); else rmSync(new URL(`afar-${id}.glb`, out), { force: true });
-  const want = place.elements.filter(e => e.phases[id] !== 'absent' && !e.afar && ![...place.voices || [], ...[].concat(place.music || []), ...place.crews || []].some(v => v?.element === e.id)).map(e => e.id).sort(), missing = want.filter(e => !m.elements.includes(e));
+  const want = place.elements.filter(e => e.phases[id] !== 'absent' && !e.afar && !e.shared && ![...place.voices || [], ...[].concat(place.music || []), ...place.crews || []].some(v => v?.element === e.id)).map(e => e.id).sort(), missing = want.filter(e => !m.elements.includes(e));
   if (missing.length) { bad++; console.error(`${id}: no shape for ${missing.join(', ')}`); }
   const small = pack(m.bytes); writeFileSync(new URL(`model-${id}.glb`, out), small); writeFileSync(new URL(`walk-${id}.json`, out), JSON.stringify(round(S.nav)) + '\n');
   if (S.nature) writeFileSync(new URL(`nature-${id}.bin.gz`, out), written(S.nature)); // how bare, wet, grown and stony the ground is (nature.mjs)

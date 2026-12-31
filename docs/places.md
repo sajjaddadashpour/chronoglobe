@@ -410,11 +410,18 @@ All of it is optional: a place that does not ask for it looks as before.
 - `S.nav.mask` in a model, `{ x0, y0, step, rows }`: where no tufts of grass grow (one bit a point, four to a letter), for places with many houses and ways on grass.
 - `llama`, `llama-load` and `llama-brown` can walk in a `troupes` group.
 - Terraced land: `terrain.py` keeps the lines where the ground may jump, and `land.mjs` puts a leaning stone face on each. Where two such lines meet, a sheet of earth lies below, or the sky would show through.
-- `relief` under `view`, `{"box": [west, east, south, north], "mist": [how thick, height, how fast it thins above, how uneven]}`: real mountains round a place. The viewer then loads
-  `relief.webp` (0.44 MB, 0.22 MB for phones), which holds the slope of the land within 2 and 15 km, the shadows the mountains throw, how much open sky each spot sees, and the river; outside `box`, where the
-  model's own ground ends, land and trees take their light from it. With `forest` the slopes also get rounded tree crowns (drawn when the page loads, no download), streaked cliffs with scrub on the
-  ledges, and mountain grass above the trees. `machu-picchu/relief.py` makes the file, and the heights for the model, from Copernicus DEM and the rivers of OpenStreetMap. It also shows two traps: a
-  30 m height grid cuts sharp summits off (Huayna Picchu by 140 m), and water that always takes the steepest of eight ways leaves a fan of straight gullies. Run it again when the hour changes.
+- `relief` under `view`, `{"box": [west, east, south, north], "mist": [how thick, height, how fast it thins above, how uneven]}`: real mountains round a place, in every date. `machu-picchu/relief.py`
+  (about a minute) makes them from Copernicus DEM (two tiles, S13 and S14) and the river of OpenStreetMap, in three steps: within 1.5 km every 3 m, within 6 km every 12 m, within 30 km every 60 m. A 30 m
+  height grid cuts sharp summits off (Huayna Picchu by 140 m) and rounds every cliff, so the script gives named summits (`PEAKS`) their mapped heights and steep sides, ribs and ledges to rock walls,
+  and gullies to slopes. `hills.mjs` thins the land to triangles where it is flat or cannot be seen: `hills.glb` (1 MB, 0.4 MB for phones). `relief.webp` (1.1 MB, 0.4 MB for phones) holds, for each step,
+  the slope, the sun and open sky each spot sees, and the river and hollows. The viewer draws ribbed rock, forest, grass, snow and a sea of mist on it (`HILLS` and `HILLSIDE` in `render.mjs`), sets up to
+  24,000 tree crowns (7,000 on phones) on the slopes that can be seen, and lets the hand-made ground end in the forest. Run it again when the hour changes.
+- `"shared": "hills.glb"` on an element in `place.json`: its shape lies in a file of its own that every date loads once, not in the models.
+- `stir` on a crew in `place.json`, for small animals that stay in one place and are alive (`stirring.mjs`): `{"cock": {"how": "bow", "hip": [forward, height], "neck": [forward, height], "voice": "tunki"}}`. `bow`
+  bows with lifted wings and rests, `look` only looks round, `hover` (with `"wing": [from the middle, height]` and `"visits": [[x, y, z, turn], ...]`) hangs in the air like a hummingbird and darts between
+  the places. `voice` is a call in `sound.mjs`. They are drawn over the finished view, so all else can rest; with reduced motion they hold still.
+- `lofty` under `nature`: from this height in the opening flight single blades of grass melt into the ground.
+- `leaf: 7` on a material: a sprig of whole pointed leaves on each card, for broad-leaved trees seen from near.
 - `fitted()` in `machu-picchu/masonry.mjs`: large stones cut to fit one another, each a shape of its own with crooked joints and rounded rims. For walls a visitor walks up to.
 - `"opens": "complete"` in `place.json`: every visit begins at this time, whatever year the globe stands at (a date picked on the time line stays). Amarna uses it, so that the whole city is seen first.
 - `start.above` on a phase in `place.json`: the visit opens with a flight. `{"from": [x, y, z], "look": [x, y, z], "secs": 12}` in plan metres: the picture starts at `from`, looks at `look`, and
@@ -456,6 +463,7 @@ A morning in June, about 1450 (16 guided stops; the first two say where this is 
 - Plan: footprints of the buildings, ways and walls from Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Heights: Copernicus DEM GLO-30. The 30 m grid is too coarse for terraces, so `terrain.py` works out their steps from the mapped lines; single heights are therefore ours.
 - Everything is modelled by us. There is no photograph and no scan in the model, and none was traced. The four museum pieces are public domain pictures of The Met. We found no rule in Peruvian law, or in the ministry's published lists of permits and fees, that covers a model of our own (28 December 2026, not legal advice).
 - Measures of the fine buildings: Bingham 1913. Water, terraces and drains: the papers of the Wrights and later engineers. People: Salazar and others 2023, Burger and others 2021. All sources, with what each supports, are in `public/places/machu-picchu/place.json`.
+- The first time (about 1400): `forest_beasts.py` sculpts the cocks-of-the-rock and the hummingbird, `forest_flowers.py` the orchids petal by petal; `before.mjs` says where each one stands (`crews` in `place.json`, a test compares them). Kinds, sizes, colours and the birds' bows follow the sources; every place, pose and petal is ours.
 - Guesses: roofs, their poles, ropes and heights, where each single stone lies, which house was used for what, crops on each terrace, clothes, colours, where people and animals stand, the block on its rollers, the jars and offerings, and the roof of the tower, which stands on posts here so that light comes in.
 - Debated, and said so in the guide: the season of the king's visits, the two basins, the Intihuatana, the Sacred Rock as a likeness, the condor, the tower and the sun, the original name of the town.
 - The mother and her daughter are real people from one grave; that they lived in this house is our invention, and the guide says so.
