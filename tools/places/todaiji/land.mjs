@@ -13,7 +13,7 @@ const cell = (a, v) => { let lo = 0, hi = a.length - 2; while (lo < hi) { const 
 const finer = (a, lo, hi, step) => [...a.filter(v => v < lo), ...Array.from({ length: Math.round((hi - lo) / step) + 1 }, (_, i) => lo + i * step), ...a.filter(v => v > hi)];
 // The court inside the corridors: 54.6 by 65 jo. The hall stands in it with its side wings.
 export const COURT = { x: 81, y0: -118, y1: 74 }, GATE = -118;
-export const WAYS = { before: [[[0, -300], [0, -96], [0, -34]], [[0, -60], [-34, -46], [-58, -20], [-60, 14]], [[0, -52], [40, -44], [60, -16], [58, 22]], [[-160, -84], [-70, -74], [0, -70], [66, -72], [130, -60]]], court: [[[0, -420], [0, 30]], [[-60, -132], [60, -132]]] };
+export const WAYS = { before: [[[0, -300], [0, -96], [0, -34]], [[0, -60], [-34, -46], [-58, -20], [-60, 14]], [[0, -52], [40, -44], [60, -16], [58, 22]], [[-160, -84], [-70, -74], [0, -70], [66, -72], [130, -60]]], court: [[[0, -420], [0, 30]], [[-60, -132], [60, -132]]], hill: [[[80, -22], [112, -20], [150, -6], [215, 6], [300, 12], [372, 14]]], winter: [[[0, -300], [0, -30]], [[0, -58], [-20, -62], [-39, -52]], [[0, -58], [22, -52], [43, -50]]] };
 export class Land {
   constructor(phase) {
     this.phase = phase; this.at = this.at.bind(this); const from = (x, y) => { const [i, u] = cell(all.xs, x), [j, v] = cell(all.ys, y), h = all.h; return mix(mix(h[j][i], h[j][i + 1], u), mix(h[j + 1][i], h[j + 1][i + 1], u), v); }, raw = phase === 'building';
@@ -30,9 +30,10 @@ export class Land {
 }
 // What grows and what is trodden. In the court of the temple nothing grows: raked earth and gravel.
 export function soil(S) {
-  const p = S.phase, ways = p === 'building' ? WAYS.before : WAYS.court; S.nature = chart([-260, -330, 260, 170], 1, (x, y) => {
-    const n = noise(x / 7, y / 7, 3) * .5 + noise(x / 2.3, y / 2.3, 5) * .3; let b = 0; for (const w of ways) b = Math.max(b, 1 - ease(p === 'building' ? 2.4 : 7, p === 'building' ? 6 : 12, near(w, x, y) + 1.6 * n));
+  const p = S.phase, ways = p === 'building' ? WAYS.before : p === 'snow' ? WAYS.winter : p === 'after' ? [...WAYS.court, ...WAYS.hill] : WAYS.court; S.nature = chart([-260, -330, 260, 170], 1, (x, y) => {
+    const n = noise(x / 7, y / 7, 3) * .5 + noise(x / 2.3, y / 2.3, 5) * .3; let b = 0; for (const w of ways) { const thin = p === 'building' ? 2.4 : w === WAYS.hill[0] ? 1.8 : 7; b = Math.max(b, 1 - ease(thin, thin * 1.7 + 1, near(w, x, y) + 1.6 * n)); };
     if (p === 'building') { const r = Math.hypot(x, y); b = Math.max(b, 1 - ease(58, 92, r + 9 * n)); const mud = clamp((noise(x / 5.2, y / 5.2, 11) - .22) * 2.2) * (1 - ease(40, 70, r)); return [clamp(b + .10 * n), .16 + .42 * mud, clamp((1 - b) * (.45 + .5 * n)), 0]; }
+    if (p === 'snow') { let k = 0; for (const w of ways) k = Math.max(k, 1 - ease(1.6, 4.2, near(w, x, y) + 1.4 * n)); return [clamp(k + .12 * n), .30 + .25 * clamp(noise(x / 6, y / 6, 11)), clamp((1 - k) * (.30 + .34 * n)), 0]; }
     const inner = Math.max(Math.abs(x) - COURT.x - 7, y - COURT.y1 - 7, COURT.y0 - 14 - y); if (inner < 0) { if (p === 'after' && Math.abs(x) > 12 && y < -44 && y > -104 && Math.abs(x) < 70) { const e = Math.min(Math.abs(x) - 12, 70 - Math.abs(x), -44 - y, y + 104); return [1 - ease(0, .8, e), .22, .16 * ease(0, .8, e), 0]; } return [1, 0, 0, 0]; }
-    b = Math.max(b, 1 - ease(0, 9, inner + 3 * n)); return [clamp(b + .06 * n), .18, clamp((1 - b) * (p === 'after' ? .10 + .16 * n : .42 + .5 * n)), 0]; });
+    b = Math.max(b, 1 - ease(0, 9, inner + 3 * n)); return [clamp(b + .06 * n), .18, clamp((1 - b) * (p === 'after' ? .30 + .30 * n : .42 + .5 * n)), 0]; });
 }

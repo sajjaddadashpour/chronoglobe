@@ -1,24 +1,25 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/todaiji/place.json": "aac333cf638da2448f61d34605f61a41a778b503a797500f12f17ae9a4a8f70c",
+  "public/places/todaiji/place.json": "11343820a29a4c642700ce3215d315f7b9589e65e8e2e3d2a30160f959f8aa64",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/todaiji/model.mjs": "a9f7291f6a9acf44dd5e1f1a06add36ac06bbf4f6f415868ffdbf1ecb9492888",
+  "tools/places/todaiji/model.mjs": "b2d7374541d326f5fbafe38360ce48bb8d0f27cb10f59771b9e3ccc498782c1a",
   "tools/places/todaiji/terrain.json": "ab9cabe6a2ea2aa9ccb10cd7033e08aaebc75cf78c14cd3d3ae1c5e3605cfa28",
   "public/places/todaiji/reliefs.json": "4167a511fea82f15a7958c86c967ea56b3084a4405c91ac859fc87e6339fc3ed",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/todaiji/afar.mjs": "d84b9dee29e29447834056e816d4e216376f5c150a93f47717605bc0e62b48a4",
-  "tools/places/todaiji/court.mjs": "da08fc6ceffd7341ac9497ab5f7a9798de808729d310d297b1c01427165366a1",
+  "tools/places/todaiji/afar.mjs": "e490a668eedf4e7e3aaacd9565b2ba53273d8c2fe948c5f3f0905c2cd1b8869e",
+  "tools/places/todaiji/court.mjs": "670e51fc5d5639bb381c249895cfbe770fa3e736f5b709fb44938b1148e2e1a7",
   "tools/places/todaiji/curls.json": "264fca2c707fb86fa4c010cbd939e0b390bf2a2c65c9faa2b7fb5ddd9e5a0ade",
-  "tools/places/todaiji/hall.mjs": "f18717b2fa08bd24673bb00b66fd5bfb0443c1511b42c5a26d39fd433fb12fe6",
-  "tools/places/todaiji/land.mjs": "4b170c2d7fb7ab0e5d7a8b1b85e3337fdbae7211b4677309cf8571e40461b889",
-  "tools/places/todaiji/life.mjs": "2c1bc1ff02c24c7d55b144f564f8c7698b1b632168e394ebbe60251293d9eca7",
+  "tools/places/todaiji/hall.mjs": "c6c35aab51aa59cf1c1943c201769bde07a843aa4c0585e36095f846004e192c",
+  "tools/places/todaiji/land.mjs": "728a8660198edbc030b40dde28fbc239476253afd99f101096b3b1d7393cd998",
+  "tools/places/todaiji/life.mjs": "639cacdd4bd65080c081d41ec6db200b65febd494e087076ac9ae7fcd47f8ddf",
   "tools/places/todaiji/outline.json": "596c9d8ecaf985a39f07cee4b17e0863220dab764766d6b78234408a29848f24",
-  "tools/places/todaiji/pieces.json": "5385443d2a06ecf99fe9f6eab5bfb33e408831ccdcb823dd4d26547a9c7047eb",
-  "tools/places/todaiji/things.mjs": "da22822743949a6dbe07133c47a35f3c31cccb21fa9c97376920116f82c7e652",
-  "tools/places/todaiji/trees.mjs": "2679d64c773b95b83b7d46b51d39f1bfc9eb1b5242d691d102a9da06f27c9e4d",
-  "tools/places/todaiji/yard.mjs": "e64735ad00815bc50244d34429563b563781d407944516ce0fcda42076bcab38",
+  "tools/places/todaiji/pieces.json": "98a958be47926d86b1c862f76c30e368dc5beffe7e8b0825207c4ea0ab4444c1",
+  "tools/places/todaiji/things.mjs": "62b5bd508c84deed5d852ef6bc84eccb0de745fcf5f3737c4ff91c25ccfdd947",
+  "tools/places/todaiji/trees.mjs": "0dd52859a7ad1d53e926dc3accdb80e559d726bc1e57084f8843c79933e9896c",
+  "tools/places/todaiji/winter.mjs": "a389946455a81c1a08a0e4c03ed98a5011b0a34aa2d93dd437327678d3d1a300",
+  "tools/places/todaiji/yard.mjs": "a7e30836938f38af5564408bb74d12185a2cd00b3f0baec0e7d711098300509f",
   "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8",
   "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
@@ -27,9 +28,12 @@
    "elements": [
     "bank",
     "buddha-clay",
+    "clutter",
+    "eaters",
     "furnaces",
     "hokkedo",
     "land",
+    "meal",
     "mould",
     "planting",
     "scaffold",
@@ -38,14 +42,14 @@
     "timber-yard",
     "workers"
    ],
-   "triangles": 4287576,
-   "bytes": 3272924,
-   "shape": "03f55ee4f0711bb330550acd3a9f49a0702b49cdfca6c55c8f5a97caf3cf0a7c",
+   "triangles": 15603322,
+   "bytes": 3497432,
+   "shape": "d93b695f8555b4cc0fccaf1bc6ce62a64640861538da00ae77e765523d62b6a1",
    "files": {
-    "model-building.glb": "184d0006bfe6d10424dbb0a9e0aeb7e570235a5e2f640fbe4c560ddf8017f3bc",
-    "walk-building.json": "9ea86a66bed8335ac0d181acac7ebe0f33179661effd728dddf0602b87f06d9d",
-    "afar-building.glb": "87620a86637d219760ddf21e6a6e83d4f68342428f7bca3fc1d9fc3cf826abb2",
-    "nature-building.bin.gz": "91729ff3d9c74b6003eedb50149a07023645bd71abc0114481c99d3f400d2b8c"
+    "model-building.glb": "b92662cf458c916d2c4b366a18d7e7127ab583f76c9a576f1da6fc1d2fccd2a2",
+    "walk-building.json": "e205139305de2754062506926d36369ef1d12bcd58883ed67dc0082a5338450a",
+    "afar-building.glb": "0e6563e4c024e8b25a2766c71f505abaa8af413369751f3d4c2beb6fc591d582",
+    "nature-building.bin.gz": "a8983b5cbf44b05d29d21c4fa0754608211465789317485e9483c1ba7b7c9a5b"
    }
   },
   "complete": {
@@ -54,15 +58,18 @@
     "banners",
     "brush",
     "buddha",
+    "chairs",
     "cord",
     "corridors",
     "dancers",
     "hall",
     "hall-height",
+    "healers",
     "hokkedo",
     "land",
     "lantern",
     "lotus",
+    "medicine",
     "middle-gate",
     "monks",
     "offerings",
@@ -71,14 +78,41 @@
     "stage",
     "west-tower"
    ],
-   "triangles": 7978926,
-   "bytes": 4751124,
-   "shape": "dbeaeee6389a7f622a10695ec26c8644dcf6f471a6505615325aa59fa0061387",
+   "triangles": 18939516,
+   "bytes": 4989060,
+   "shape": "be15808b89d152e7c7b50f8678b1d93ec61e1bbc83a9a1daab46cc4d2ee64842",
    "files": {
-    "model-complete.glb": "b4e8d4a3bfc3e5e981efe7663dc23322043e575d121b40770d5283f5a09d2639",
-    "walk-complete.json": "dbba03e3999aa507cac3589e2b525918e1fc78e2c417f39ef0cc35b5adc97064",
-    "afar-complete.glb": "f4a0e90cdb8f1a80172b8bdf75900cff7ad0d46154e3b625a36cde5dc3758667",
-    "nature-complete.bin.gz": "f4be59f237f61f3e322e8ec8994ac2d4dad9264ceecd4b2d166ab603bbe755dd"
+    "model-complete.glb": "d3a915c39faa43babcf3300bd0b313c525ac1e37c86b4cac6927caa728d9d0ef",
+    "walk-complete.json": "039e2d87f11742d3253adcc1543a0f53cbab1e9b21612df96ab55d57f5c2ad73",
+    "afar-complete.glb": "14eb563999fc1ce4eeeb2c20ea067cd896fc4880cebd70bcdb3961ac666eea19",
+    "nature-complete.bin.gz": "01359cee4b400db1f70a909c17e83bfb2b94ec532d789b83a69e1d449a2a0a5b"
+   }
+  },
+  "snow": {
+   "elements": [
+    "animals",
+    "beggars",
+    "buddha-snow",
+    "founders",
+    "gifts",
+    "hokkedo",
+    "huts",
+    "land",
+    "lantern-snow",
+    "lotus-snow",
+    "old-base",
+    "planting",
+    "poet",
+    "repair-yard"
+   ],
+   "triangles": 14449588,
+   "bytes": 3116076,
+   "shape": "aab81ff3da6bf994f78fa1828d3bc02d19398d640f0ae905c02d48b6e2219e9b",
+   "files": {
+    "model-snow.glb": "02017b758305363d6685f9aaff6a5a9bc2aad67f4ce6bbd37fcd5c0b7cc30efe",
+    "walk-snow.json": "24e2b1f09484f1af14162dc8c3eef38b8eeb65f9a23294e12c4ff8c22863763c",
+    "afar-snow.glb": "614150d6f39337e18dad7747fd43cbe4e433eaff61c1280a90bd7df6379dc131",
+    "nature-snow.bin.gz": "e6a154db998e81538e2e50590692a6a7394262fe31fcdcc43c7229661eb9e097"
    }
   },
   "after": {
@@ -91,20 +125,22 @@
     "hall-now",
     "halo",
     "hokkedo",
+    "hole",
     "land",
     "lantern-now",
     "lotus-now",
+    "nigatsudo",
     "planting",
     "visitors"
    ],
-   "triangles": 6950236,
-   "bytes": 4033956,
-   "shape": "891bc31c402fb3322f1e0e584cce4675d4368c7d7bfa1aa6fa9f79d5d8562976",
+   "triangles": 17952612,
+   "bytes": 5485784,
+   "shape": "1e1384d06c82b3c9aa4462b53f85cab7b48196664e47ada630b3abb65df0a8ce",
    "files": {
-    "model-after.glb": "f9bc804a781a18906a8e6e76db21750f2462b8938f84797be8eb4ec4686d1a44",
-    "walk-after.json": "cb68fa37212e206df5e8042eba3be3b7e773b427850261837747790795c4a4a8",
-    "afar-after.glb": "12c584b8d9db1f759787e605d904901d487bdca3135e85d642bd0e6acdec9548",
-    "nature-after.bin.gz": "f8641210238d543633ebf163032e1c99a256226fb5018d804fdb5e30d2579045"
+    "model-after.glb": "f4591d0a4f7d5bf19f739f4a9e9b2065288f94799a0da1d6dfcc96f1021a38ef",
+    "walk-after.json": "b1ea69a33bbe1464b98406b58c2de4cb4a081928c9b8c2fef87705fac44fdf43",
+    "afar-after.glb": "2ecdc52c6d0fcaacba24869255abec7e5e376731bb5bc409e0a4f79cd7799858",
+    "nature-after.bin.gz": "f75e56774bb4ff15b03fc44dbaa58d5fc0b33b58a6eab3e886e9d7a3c6e3d594"
    }
   }
  }
