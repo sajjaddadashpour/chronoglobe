@@ -8,7 +8,7 @@
   "tools/places/angkor-wat/garden.mjs": "f12fb99f7e56abd10977f65cb29b5376878d37a67939aadcf20a386c5ae1a3b9",
   "tools/places/angkor-wat/terrain.json": "14ebcec3832febbad5affaa26af213101d9e2a7dbe92100eac4847ad23240fee",
   "public/places/angkor-wat/reliefs.json": "8e108e2522827761eb36d093de2210ba9bf30c1a227e798dbc1cc6c54fbd7860",
-  "tools/places/angkor-wat/around.mjs": "a1ea71d79778d1083e142ab48caed7e53d78c99b8000fdde6bb7d26e462402bf",
+  "tools/places/angkor-wat/around.mjs": "8be4ca1c99ad1a16f4429dbbe72e2f67cda57a7e491d683bc19f625ae6492218",
   "tools/places/angkor-wat/building.mjs": "bae819af0ebe297a09667f9fe53d28a64a3616f2d2ef90d29148ef56fb6d5762",
   "tools/places/angkor-wat/captions.json": "825ffc52f35cbd7ab7d8078776b149a99827a4fec2afe5e3f1922ed163d89792",
   "tools/places/angkor-wat/captions.mjs": "90896ffcd5b99c28b136f67272d59e3b636a50cf2355e7311b5a55441e1d87fa",
@@ -40,12 +40,13 @@
     "trees",
     "yard"
    ],
-   "triangles": 13027422,
-   "bytes": 2049584,
-   "shape": "e82f790f70130f783ec6a5139df4b2ad782a198a907b4a80cd4307d7ecf6a252",
+   "triangles": 13027194,
+   "bytes": 2049300,
+   "shape": "c11ca8430aa8602cf4d74d5e699ba3941d97f7c926fb7fbd18c1d1b73cfdda31",
    "files": {
-    "model-building.glb": "369c744cd5a823b8625c8f71b5c76990b1897229a60f5bc0917f685baa221819",
-    "walk-building.json": "1eeb55b4a369e8d637bdedea51b0c1feafe03c2e7b2b7aba8dc308c1bf1894ae"
+    "model-building.glb": "923e77887acbc93deb94293d02f92cc39e29067997ba6aaad4fc3ca9921857fe",
+    "walk-building.json": "1eeb55b4a369e8d637bdedea51b0c1feafe03c2e7b2b7aba8dc308c1bf1894ae",
+    "nature-building.bin.gz": "014237ea434898e931065bf1d0c095c45c6ef4c94822c2d3427705b3c660fdba"
    }
   },
   "complete": {
@@ -74,12 +75,13 @@
     "terrace",
     "trees"
    ],
-   "triangles": 18349105,
-   "bytes": 4235124,
-   "shape": "c08d7f8a844afe6a80b08722a7e434d01f1990f4208da6c060626edc4b1e6b55",
+   "triangles": 18348941,
+   "bytes": 4237452,
+   "shape": "7e7fc8a041387137d46d46cc842298fb2f32b1755e6bc5377b3fc1b7be0d66e2",
    "files": {
-    "model-complete.glb": "9ff7db050ae579b685f7cfbb427d44a142ea322f2e86ee3e38209e0d1b6fe2ba",
-    "walk-complete.json": "d683306ac0eaaf97a6ead1f8f5fa717a46d1fe996f31080b102402a2bd973f07"
+    "model-complete.glb": "f6156e73a5d5e494bb93b64c3e3ac9eb7d40cee7f3500fc15493669379c233b9",
+    "walk-complete.json": "d683306ac0eaaf97a6ead1f8f5fa717a46d1fe996f31080b102402a2bd973f07",
+    "nature-complete.bin.gz": "4685181e882e3ab15e146b465a1b956cc5e9ba6b1f960d2bb9b783ba288c8bda"
    }
   },
   "queen": {
@@ -104,12 +106,13 @@
     "terrace",
     "trees"
    ],
-   "triangles": 18272379,
-   "bytes": 3932636,
-   "shape": "4430abf87a7c63438a41c683ab0d2fafdfe691a64af00456cf158b8fc954c246",
+   "triangles": 18272395,
+   "bytes": 3936060,
+   "shape": "a3cd9b49b985a35f52ca373d494040e93717840bd04a0c4f98f1b9d20ae38171",
    "files": {
-    "model-queen.glb": "b2d9db25dd6946549d9b51efdf5ec508d35f92e4c7f79a8300093a510348c3dc",
-    "walk-queen.json": "43d62d5a08c047af055c4d147d6681028b1cf6992c1f1a0be126ce908211b6ad"
+    "model-queen.glb": "1da135074c9ff30159629eefc6a6f3f0a86c82b39c741a83c674d9d29ea8c894",
+    "walk-queen.json": "43d62d5a08c047af055c4d147d6681028b1cf6992c1f1a0be126ce908211b6ad",
+    "nature-queen.bin.gz": "d543c8412ac63186b4b5ab8bbb1b0d174debeb9a6f0825ee2edffd9680afba5d"
    }
   },
   "after": {
@@ -132,12 +135,13 @@
     "terrace",
     "trees"
    ],
-   "triangles": 17499727,
-   "bytes": 3618436,
-   "shape": "204fe66f6b3e92487170f8d446f70f82ac41232d718c29634c15ae460060a28c",
+   "triangles": 17499743,
+   "bytes": 3619920,
+   "shape": "ca6f5bfe1745affaf2a9ff0ec02f82c760a2ad416c0f7469f0646b43d0c36fe6",
    "files": {
-    "model-after.glb": "4b90908b0804455a2fc19d97984570e5e02247b69b546fc15b603b93dea4c0c1",
-    "walk-after.json": "e254dbb20798696d2956220d5c344d0b934be2a2dee6b416d8e41ee380b43f77"
+    "model-after.glb": "ada8a1de0e4ff2753a2bb66b0bb3e5f50e0adc7d28269a0fbbe78442c3bb1a60",
+    "walk-after.json": "e254dbb20798696d2956220d5c344d0b934be2a2dee6b416d8e41ee380b43f77",
+    "nature-after.bin.gz": "3c6d9048230d3753959a8a9cf083a759e2984af1fc197031e5a391ecf6b31087"
    }
   }
  }

@@ -4,6 +4,7 @@
 // were. Homes follow the grid that the laser survey found, but each one, and every tree, is ours (see place.json).
 import { readFileSync } from 'node:fs';
 import { carve, random } from '../lib.mjs';
+import { chart } from '../nature.mjs';
 import { buildingMaterials, raising } from './building.mjs';
 import { Geo } from './shape.mjs';
 import { bar, doorPost, eaveLeaf, gable, leaf, lintel, moulding } from './carved.mjs';
@@ -13,7 +14,7 @@ import { laterWalls, storyWalls } from './storywalls.mjs';
 
 export const aroundMaterials = {
   laterite: { colour: 'b98468', surface: 'masonry', rough: .95 }, hollow: { colour: '3a342c', surface: 'limestone', rough: 1 }, way: { colour: 'e2d6c8', surface: 'earth', rough: .97, bump: .6 },
-  moat: { colour: '46564a', surface: 'polished', rough: .1, water: 1 }, wood_far: { colour: '6f8046', surface: 'steppe', rough: 1 },
+  wood_far: { colour: '6f8046', surface: 'steppe', rough: 1 },
 };
 
 const TAU = Math.PI * 2, land = JSON.parse(readFileSync(new URL('./terrain.json', import.meta.url)));
@@ -163,7 +164,7 @@ export function around(S, z, K) {
   for (const [x, w] of [[15.5, 4.6], [-139, 3.6], [124.5, 3.6]]) { S.floor(x - w, x + w, EDGE.south - .46, EDGE.south + .3, 0); S.floor(x - w, x + w, EDGE.north - .3, EDGE.north + .46, 0); } S.floor(EDGE.east - .3, EDGE.east + .46, -3.6, 3.6, 0);
 
   // ---------- paths of trodden earth: raised a little in the middle, ragged at the sides ----------
-  const soft = waves(4), path = (L, w, h) => { // L: corner points
+  const soft = waves(4), PATHS = [], path = (L, w, h) => { PATHS.push([L, w]); // L: corner points
     const pts = []; for (let i = 0; i + 1 < L.length; i++) { const [a, b] = [L[i], L[i + 1]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3.6); for (let k = i ? 1 : 0; k <= n; k++) pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
     S.mesh('ground', 'way').sheet(4, pts.length - 1, (u, v) => { const i = Math.round(v * (pts.length - 1)), p = pts[i], a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, s = 2 * u - 1, k = w * s * (.78 + .5 * soft(p[0] * .37 + 9 * Math.sign(s), p[1] * .37)) , e = Math.abs(s); return [p[0] + (b[1] - a[1]) / l * k, p[1] - (b[0] - a[0]) / l * k, h + (e > .99 ? -.03 : .035 + .05 * (1 - e))]; });
   };
@@ -261,7 +262,7 @@ export function around(S, z, K) {
   for (const s of [-1, 1]) { const y = s < 0 ? RD[2] + .5 : RD[3] - .5; for (let i = 0; i < stops.length; i++) naga(pre, stops[i] + 2.7, y, i + 1 < stops.length ? stops[i + 1] - 2.7 : EDGE.west - 2, y, ROAD); }
   for (const y of [-33.5, 31]) library(pre, -354.8, y, z, 1.9, 36, 4.4, 24, 3.8, 4.2);
   const bank = (Q, top, bottom, k) => { const n = 7, L = []; for (let i = 0; i < n; i++) { const a = top + (bottom - top) * i / n, d = i * k; L.push([-d, a], [-d - k, a]); L.push([-d - k, top + (bottom - top) * (i + 1) / n]); } return moulding(S.mesh(Q.el, 'sandstone'), [...Q.poly].reverse(), L.reverse().map(([d, h]) => [-d, h])); };
-  for (const [a, b, c, d] of PONDS) { bank({ el: pre, poly: rect(a, b, c, d) }, z + .02, z - 1.9, .5); S.mesh(pre, 'moat').quad([a + 1, c + 1, z - .95], [b - 1, c + 1, z - .95], [b - 1, d - 1, z - .95], [a + 1, d - 1, z - .95]); S.solid(a + .3, b - .3, c + .3, d - .3, z - 2, z + 1.2); S.nav.wet.push([a, b, c, d]); }
+  for (const [a, b, c, d] of PONDS) { bank({ el: pre, poly: rect(a, b, c, d) }, z + .02, z - 1.9, .5); S.mesh(pre, 'earth').quad([a + .6, c + .6, z - 1.9], [b - .6, c + .6, z - 1.9], [b - .6, d - .6, z - 1.9], [a + .6, d - .6, z - 1.9]); S.mesh(pre, 'pool').quad([a + 1, c + 1, z - .95], [b - 1, c + 1, z - .95], [b - 1, d - 1, z - .95], [a + 1, d - 1, z - .95]); S.solid(a + .3, b - .3, c + .3, d - .3, z - 2, z + 1.2); S.nav.wet.push([a, b, c, d]); }
 
   // ---------- the outer wall with its gates; the long entrance on the west ----------
   const wall = (x0, y0, x1, y1) => { const a = Math.min(x0, x1), b = Math.max(x0, x1), c = Math.min(y0, y1), d = Math.max(y0, y1), side = b - a < .1, q = side ? [a - .5, b + .5, c, d] : [a, b, c - .5, d + .5], t = z + WALL.high; moulding(S.mesh(pre, 'laterite'), rect(...q), [[.3, z - .1], [.3, z + .5], [0, z + .7], [0, t - .5], [.22, t - .36], [.22, t - .1], [-.1, t + .1], [-.3, t + .5]]); S.mesh(pre, 'laterite').cap(rect(q[0] + .3, q[1] - .3, q[2] + .3, q[3] - .3), t + .5); S.solid(...q, z, t); };
@@ -275,8 +276,13 @@ export function around(S, z, K) {
   for (const y of [-106, 107.6]) cross(pre, -540.5, y, 0, 23, 3.6, 21, 4, z + .5, 6, 2.4, { base: .5, windows: 3 });
 
   // ---------- the moat: steps down to the water all round, and the two crossings ----------
-  S.hush = false; const level = z - 2.3; for (const [a, b, c, d] of water) { S.mesh('moat', 'moat').quad([a, c, level], [b, c, level], [b, d, level], [a, d, level]); S.solid(a, b, c, d, z - 3, z + 1.2); S.nav.wet.push([a, b, c, d]); }
-  bank({ el: 'moat', poly: rect(o0, o1, o2, o3) }, z + .04, z - 3, .42); bank({ el: 'moat', poly: rect(i0, i1, i2, i3).reverse() }, z + .04, z - 3, .42);
+  S.hush = false; const level = z - 2.3; for (const [a, b, c, d] of water) { S.mesh('moat', 'earth').quad([a, c, z - 4.1], [b, c, z - 4.1], [b, d, z - 4.1], [a, d, z - 4.1]); S.mesh('moat', 'pool').quad([a, c, level], [b, c, level], [b, d, level], [a, d, level]); S.solid(a, b, c, d, z - 3, z + 1.2); S.nav.wet.push([a, b, c, d]); }
+  // The stone steps: those of the west front are as old as the temple, the others were probably added under a later king (Uchida and others 2025). Before that the banks are earth.
+  { const W_ = 3, lined = S.phase === 'building' ? 0 : S.phase === 'complete' ? 1 : 2, all = [0, 1, 2, 3], Q = [rect(o0, o1, o2, o3), rect(i0, i1, i2, i3).reverse()];
+    for (const poly of Q) { const west = all.filter(i => Math.abs(poly[i][0] - poly[(i + 1) % 4][0]) < .1 && poly[i][0] < 0)[0], stone = lined === 2 ? all : lined ? [west] : [], n = 7, R_ = [...poly].reverse(), at = i => all.find(j => { const a = R_[j], b = R_[(j + 1) % 4], p = poly[i], q = poly[(i + 1) % 4]; return a === q && b === p; });
+      const L = []; for (let i = 0; i < n; i++) { const a = z + .04 + (-W_ - .04) * i / n, d = i * .42; L.push([-d, a], [-d - .42, a], [-d - .42, z + .04 + (-W_ - .04) * (i + 1) / n]); }
+      if (stone.length) moulding(S.mesh('moat', 'sandstone'), R_, [...L].reverse().map(([d, h]) => [-d, h]), { flat: all.filter(i => !stone.includes(i)).map(at) });
+      if (stone.length < 4) moulding(S.mesh('moat', 'earth'), R_, [[5.2, z - 4.1], [3.6, z - 3.0], [2.2, z - 1.7], [1.0, z - .5], [.4, z - .1], [-.6, z + .05]], { flat: stone.map(at) }); } }
   S.hush = !S.has('precinct'); deck(o0 - 12, -563.2, w0, w1, z - 3.2, ROAD); S.floor(o0 - 12, -562.8, w0, w1, ROAD); naga(pre, o0 - 8, w0 + .5, i0, w0 + .5, ROAD); naga(pre, o0 - 8, w1 - .5, i0, w1 - .5, ROAD); for (let x = o0 + 2; x < i0 - 1; x += 3.2) for (const y of [w0 - .35, w1 + .35]) put(pre, 'smooth', 'pier', () => new Geo().lathe([[.3, 0], [.3, .3], [.2, .45], [.2, 2.7], [.32, 3], [.32, 3.3]], 9), { x, y, z: z - 3.2, rot: 0 });
   S.hush = false; S.mesh('ground', 'way').slab([[e0 - 7, z - 3.4], [e1 + 7, z - 3.4], [e1, z + .06], [e0, z + .06]], 'y', -o1 - 1, -i1 + 1);
 
@@ -287,9 +293,19 @@ export function around(S, z, K) {
   const dip = (n, m) => () => new Geo().sheet(n, m, (u, v) => { const a = u * TAU, c = Math.cos(a), s = Math.sin(a), sq = 1 / Math.max(Math.abs(c), Math.abs(s)), k = (Math.abs(c) ** 3 + Math.abs(s) ** 3) ** (-1 / 3) * (.92 + .03 * Math.sin(a * 3 + 1) + .02 * Math.sin(a * 7)), w = Math.max(0, v * (m + 1) / m - 1 / m), r = v < .5 / m ? sq * 1.004 : k * (1 - w * .62); return [7 * c * r, 6.5 * s * r, v < .5 / m ? 0 : -1.5 * smooth(w)]; }, true); // corners fall on 45 degrees, so n is a multiple of eight
   if (S.has('homes')) for (const h of homes) {
     const [px, py] = h.pond, e = 'homes', a = { x: h.x, y: h.y, z, rot: 0, s: 1 }; put(e, 'earth', 'mound', bump(26, 24), a, bump(12, 10), 45); S.floor(h.x - mw, h.x + mw, h.y - mh, h.y + mh, z + 1); S.ramp(h.x - mw - sl, h.x - mw, h.y - mh, h.y + mh, 'x', z, z + 1); S.ramp(h.x + mw, h.x + mw + sl, h.y - mh, h.y + mh, 'x', z + 1, z); S.ramp(h.x - mw, h.x + mw, h.y - mh - sl, h.y - mh, 'y', z, z + 1); S.ramp(h.x - mw, h.x + mw, h.y + mh, h.y + mh + sl, 'y', z + 1, z);
-    put(e, 'earth', 'dip', dip(40, 6), { x: px, y: py, z, rot: 0, s: 1 }, dip(24, 3), 45); put(e, 'moat', 'pool', () => new Geo().quad([-6.4, -5.9, 0], [6.4, -5.9, 0], [6.4, 5.9, 0], [-6.4, 5.9, 0]), { x: px, y: py, z: z - .75, rot: 0, s: 1 }); S.solid(px - 6.6, px + 6.6, py - 6.1, py + 6.1, z - 2, z + 1.2); S.nav.wet.push([px - 7, px + 7, py - 6.5, py + 6.5]);
+    put(e, 'earth', 'dip', dip(40, 6), { x: px, y: py, z, rot: 0, s: 1 }, dip(24, 3), 45); S.mesh(e, 'pool').quad([px - 6.4, py - 5.9, z - .75], [px + 6.4, py - 5.9, z - .75], [px + 6.4, py + 5.9, z - .75], [px - 6.4, py + 5.9, z - .75]); S.solid(px - 6.6, px + 6.6, py - 6.1, py + 6.1, z - 2, z + 1.2); S.nav.wet.push([px - 7, px + 7, py - 6.5, py + 6.5]);
     if (!h.house) continue; for (const m of ['timber', 'mat', 'thatch']) put(e, m, 'hut', () => pieces()[m], { x: h.x, y: h.y, z: z + .98, rot: h.rot, s: h.k }, far[m], 48); const c = h.rot ? -1 : 1, hx = h.x + c * ((hx0 + hx1) / 2 + ox) * h.k, hy = h.y + c * ((hy0 + hy1) / 2 + oy) * h.k; S.solid(hx - 4.2, hx + 4.2, hy - 3.2, hy + 3.2, z, z + 5);
   }
+
+  // ---------- how bare, wet and overgrown the ground is (nature.mjs) ----------
+  { const lush = { building: .34, complete: .42, queen: .9, after: .3 }[S.phase], [dry, seed] = [waves(51), waves(52)], seg = PATHS.flatMap(([L, w]) => L.slice(1).map((b, i) => [L[i], b, w])), pond = [...PONDS, HOME.pond, ...homes.map(h => [h.pond[0] - 7, h.pond[0] + 7, h.pond[1] - 6.5, h.pond[1] + 6.5])], round = homes.filter(h => S.has('homes'));
+    const near = (q, x, y) => Math.hypot(Math.max(q[0] - x, 0, x - q[1]), Math.max(q[2] - y, 0, y - q[3])), wall = [...water, [EDGE.west - 1, EDGE.east + 1, EDGE.south - 1, EDGE.north + 1], ...(S.has('precinct') ? [[RD[0], RD[1], RD[2] - 4, RD[3] + 4]] : [])], base = S.has('mound') ? [HOME.mound] : [];
+    S.nature = chart([-598, -462, 555, 468], 1.5, (x, y) => {
+      if (wall.some(q => near(q, x, y) < .4)) return [1, 0, 0, 0]; let bare = .06 + .5 * smooth(clamp((dry(x / 14, y / 14) - .56) * 4, 0, 1)) * (1 - lush * .6), wet = 0;
+      for (const [a, b, w] of seg) { const L = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, t = clamp(((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / L, 0, 1), d = Math.hypot(a[0] + (b[0] - a[0]) * t - x, a[1] + (b[1] - a[1]) * t - y); if (d < w + 2.5) bare = Math.max(bare, clamp(1 - (d - w * .75) / 1.8, 0, 1)); }
+      for (const q of pond) { const d = near(q, x, y); if (d < 2.6) wet = Math.max(wet, .32 * (1 - d / 2.6)); }
+      for (const h of round) { const d = Math.hypot((x - h.x) / 15, (y - h.y) / 13.5); if (d < 1.15) bare = Math.max(bare, clamp((1.12 - d) * 3, 0, .92)); } for (const q of base) { const d = near(q, x, y); if (d < 4) bare = Math.max(bare, .9 * (1 - d / 4)); }
+      return [bare, wet, clamp(lush * (.45 + 1.1 * seed(x / 9, y / 9)) * (1 - bare), 0, 1), 0]; }); }
 
   // ---------- trees: round the homes, along the terrace, and over the land outside the moat ----------
   if (!S.has('trees')) return; const { set, free } = planter(S, rnd, 'trees'), clear = (x, y, r) => free.every(f => Math.abs(f[0] - x) > r || Math.abs(f[1] - y) > r || Math.hypot(f[0] - x, f[1] - y) > r), pick = L => { let q = rnd(); for (const [k, p] of L) if ((q -= p) < 0) return k; return L[0][0]; };

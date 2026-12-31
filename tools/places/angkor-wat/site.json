@@ -2,12 +2,285 @@
  "_doc": "The hour, the traced light and the look of this place. bake.py copies view into light.json.",
  "light": {
   "why": "Our choice: about three in the afternoon in January, in the dry season, worked out for this latitude. The sun stands in the south-west, reaches in between the pillars and lights the floor, and the light thrown back from the floor and the terrace shows the carving.",
-  "box": [-120, 118, -200, 100], "spots": { "rays": 512, "quality": [99, 97] }, "step": 1.3, "low": -2.35, "high": 27.0, "slim": 0.03, "sealed": 0.03,
-  "sun": [-0.645, -0.504, 0.574], "sun_colour": [4.3, 3.7, 2.85],
-  "zenith": [0.17, 0.32, 0.64], "horizon": [0.8, 0.82, 0.82], "ground": [0.3, 0.24, 0.17]
+  "box": [
+   -120,
+   118,
+   -200,
+   100
+  ],
+  "spots": {
+   "rays": 512,
+   "quality": [
+    99,
+    97
+   ]
+  },
+  "step": 1.3,
+  "low": -2.35,
+  "high": 27.0,
+  "slim": 0.03,
+  "sealed": 0.03,
+  "sun": [
+   -0.645,
+   -0.504,
+   0.574
+  ],
+  "sun_colour": [
+   4.3,
+   3.7,
+   2.85
+  ],
+  "zenith": [
+   0.17,
+   0.32,
+   0.64
+  ],
+  "horizon": [
+   0.8,
+   0.82,
+   0.82
+  ],
+  "ground": [
+   0.3,
+   0.24,
+   0.17
+  ]
  },
  "view": {
-  "surfaces": true, "air": 1.6, "glow": [0.6, 0.48, 0.3], "cloud": [0.64, 0.67, 0.74], "mood": [0.6, 1.24, 1.2, 3], "exposure": 1.35, "adapt": 1.0, "sight": true,
-  "far": 14000, "shadow": { "at": [-30, -60], "r": 165 }, "ground": { "worn": [0, 0, 9000, -0.75, 0.9], "fields": [840, 900], "wooded": true, "bare": [] }
+  "surfaces": true,
+  "air": 1.6,
+  "glow": [
+   0.6,
+   0.48,
+   0.3
+  ],
+  "cloud": [
+   0.64,
+   0.67,
+   0.74
+  ],
+  "mood": [
+   0.6,
+   1.24,
+   1.2,
+   3
+  ],
+  "exposure": 1.35,
+  "adapt": 1.0,
+  "sight": true,
+  "far": 14000,
+  "shadow": {
+   "at": [
+    -30,
+    -60
+   ],
+   "r": 165
+  },
+  "ground": {
+   "worn": [
+    0,
+    0,
+    9000,
+    -0.75,
+    0.9
+   ],
+   "fields": [
+    840,
+    900
+   ],
+   "wooded": true,
+   "bare": []
+  },
+  "nature": {
+   "growth": [
+    0.06,
+    0.2,
+    0.42
+   ],
+   "green": [
+    0.12,
+    0.15,
+    0.04
+   ],
+   "straw": [
+    0.27,
+    0.215,
+    0.09
+   ],
+   "sedge": [
+    0.09,
+    0.14,
+    0.035
+   ],
+   "gust": 0.6,
+   "calm": 1,
+   "peat": [
+    1.05,
+    0.82,
+    0.6
+   ],
+   "peatdeep": [
+    0.07,
+    0.05,
+    0.03
+   ]
+  },
+  "aloft": {
+   "clouds": 0.6,
+   "fields": 1,
+   "green": 0.75,
+   "life": 0,
+   "sea": 0.7,
+   "town": [
+    -640,
+    600,
+    -505,
+    505
+   ],
+   "land": [
+    -30,
+    60
+   ],
+   "horizon": [
+    1.15,
+    1.35,
+    1.65
+   ],
+   "zenith": [
+    0.15,
+    0.4,
+    1.12
+   ],
+   "air": 0.6,
+   "mood": [
+    0.42,
+    1.36,
+    1.38,
+    1.5
+   ],
+   "low": [
+    0.25,
+    14,
+    -1.2
+   ],
+   "clear": [
+    0,
+    0,
+    420
+   ]
+  }
+ },
+ "hours": {
+  "building": {
+   "light": {
+    "why": "Our choice: about nine in the morning in February, in the dry season, when the work was easiest. The sun stands in the south-east.",
+    "sun": [
+     0.655,
+     -0.55,
+     0.518
+    ],
+    "sun_colour": [
+     4.3,
+     3.6,
+     2.7
+    ]
+   }
+  },
+  "queen": {
+   "light": {
+    "why": "About five in the afternoon in early July, in the rains. The inscription gives the day: the 14th day of the waxing moon of Asadha. A shower has just passed, and the sun is back, low in the west-north-west.",
+    "sun": [
+     -0.838,
+     0.301,
+     0.455
+    ],
+    "sun_colour": [
+     4.1,
+     3.2,
+     2.1
+    ],
+    "zenith": [
+     0.2,
+     0.33,
+     0.58
+    ],
+    "horizon": [
+     0.86,
+     0.84,
+     0.8
+    ],
+    "ground": [
+     0.17,
+     0.2,
+     0.1
+    ]
+   },
+   "view": {
+    "nature": {
+     "growth": [
+      0.06,
+      0.2,
+      0.42
+     ],
+     "green": [
+      0.06,
+      0.135,
+      0.022
+     ],
+     "straw": [
+      0.13,
+      0.17,
+      0.035
+     ],
+     "sedge": [
+      0.09,
+      0.14,
+      0.035
+     ],
+     "gust": 0.6,
+     "calm": 1,
+     "peat": [
+      1.05,
+      0.82,
+      0.6
+     ],
+     "peatdeep": [
+      0.07,
+      0.05,
+      0.03
+     ]
+    },
+    "cloud": [
+     0.95,
+     0.93,
+     0.95
+    ]
+   }
+  },
+  "after": {
+   "light": {
+    "why": "Our choice: about half past seven in the morning in March, near the equinox. The sun has just risen behind the towers and shines on the galleries of the east side.",
+    "sun": [
+     0.928,
+     -0.075,
+     0.365
+    ],
+    "sun_colour": [
+     4.4,
+     3.2,
+     1.95
+    ],
+    "zenith": [
+     0.18,
+     0.33,
+     0.62
+    ],
+    "horizon": [
+     0.92,
+     0.82,
+     0.7
+    ]
+   }
+  }
  }
 }
