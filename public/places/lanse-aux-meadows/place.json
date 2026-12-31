@@ -26,6 +26,7 @@
  "phases": [
   {
    "id": "before",
+   "invite": "the shore before the camp",
    "name": "Before the camp",
    "from": null,
    "to": 1020,
@@ -64,6 +65,7 @@
   },
   {
    "id": "complete",
+   "invite": "the Norse camp",
    "name": "The Norse camp",
    "from": 1021,
    "to": 1050,
@@ -103,6 +105,7 @@
   },
   {
    "id": "after",
+   "invite": "how the houses were found",
    "name": "Under the grass",
    "from": 1051,
    "to": null,

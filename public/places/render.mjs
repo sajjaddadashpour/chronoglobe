@@ -1140,7 +1140,10 @@ export class View {
     for (const m of group.userData.parts) if (m.userData.kind?.split('|').pop() === p.instead && m.userData.element === p.element) { m.userData.twin = true; m.userData.gone = p.plain; } this.dressed?.();
   }
   lay(group) { const t = group.userData.fine; this.shared.tFine.value = t || (this.blankPage ||= Object.assign(new THREE.DataArrayTexture(new Uint8Array(4), 1, 1, 1), { needsUpdate: true })); if (!t) this.shared.uFine.value = 0; this.reset(); }
+  // The next picture owes nothing to the last one: the eyes are set down somewhere else, or in another time. Without this, pieces of the old view smear across the new one.
+  cutTo() { this.was = null; this.melt = 0; this.expo = 0; this.reset(); }
   show(group) {
+    if (group !== this.group) this.cutTo();
     if (this.wear && !group.userData.weathered && group.userData.nav?.terrain) { group.userData.weathered = true; weather(group.userData.parts.filter(m => this.wear[m.userData.material] && !m.userData.piece), lie(group.userData.nav.terrain)); }
     if (this.nature) this.scene.remove(this.nature.rest); this.nature = group.userData.chart ? group.userData.nature ||= Object.assign(new Nature(this, group, group.userData.chart, group.userData.nav.terrain), { id: this.natures = (this.natures || 0) + 1 }) : null;
     if (group.userData.nav?.cascades?.length || group.userData.nav?.washes?.length) { const q = group.userData.wash ||= washes(group.userData.nav); this.shared.tWash.value = q.t; this.shared.uWashBox.value.set(...q.box); }
@@ -1153,6 +1156,13 @@ export class View {
     u.uBox0.value.set(o[0], o[2], -o[1]); u.uBox1.value.set((n[0] - 1) * st, (n[2] - 1) * st, -(n[1] - 1) * st); this.stale = true; this.nearAt = null; this.reset();
   }
   reset() { this.still = 0; }
+  // A time the visitor has left: its shapes, its stored light and its pictures go out of memory. What it shares with the time now shown is sent again by itself.
+  free(group) {
+    if (group === this.group) return; const { light, fine, nature, falls, parts } = group.userData, folk = new Set(parts.map(m => m.userData.folk).filter(Boolean)), used = new Set();
+    for (const m of parts) { m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); } for (const t of [light.a, light.b, fine, ...[...folk].flatMap(f => [f.colour, f.form])]) t?.dispose();
+    for (const own of [nature, falls]) if (own) { for (const o of [own.live, own.rest]) o?.traverse(m => { if (m.isMesh) { m.geometry.dispose(); m.material.dispose(); } }); for (const k of ['tMask', 'tRise', 'tTop']) own.uniforms[k]?.value?.dispose(); }
+    this.scene.traverse(m => { if (m.material) used.add(m.material); }); for (const [k, m] of this.mats) if (!used.has(m)) { m.dispose(); this.mats.delete(k); }
+  }
   // Seen from high above, the shadow picture covers the whole place, r metres each way round a spot; null: round the visitor again.
   wideShade(at, r) { if (!at && !this.whole) return; if (at) { this.whole ||= this.sunbox; this.sunbox = { at: [at[0], at[1]], r, level: at[2] }; } else { this.sunbox = this.whole; this.whole = null; } this.stale = true; this.melt = 1; this.reset(); }
   // A company of figures that belongs to one building (`crews` in place.json), with a model and pictures of its own, fetched when the visitor comes near.
