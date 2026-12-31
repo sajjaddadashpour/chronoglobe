@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { Geo, random } from '../lib.mjs';
 import { chart } from '../nature.mjs';
 import { noise } from '../teotihuacan/hand.mjs';
+import { worn as older } from './before.mjs';
 
 const read = f => JSON.parse(readFileSync(new URL(f, import.meta.url)));
 export const land = read('./terrain.json'), plan = read('./plan.json'), { xs, ys, sea } = land;
@@ -73,8 +74,8 @@ const soil = (S, onBeach, line) => {
 export function country(S) {
   const g = new Geo(), core = (x, y) => x > -180 && x < 130 && y > -170 && y < 160, rim = (x, y) => .28 * noise(x / 6, y / 6, 2) + .12 * noise(x / 1.7, y / 1.7, 5);
   const onBeach = (x, y) => x < -28 && core(x, y) && toLine(brook.slice(28), x, y) > 6, line = (x, y) => ground(x, y) - BEACH - rim(x, y);
-  patch(g, xs, ys, () => 1, ground, { e: 1 }); S.mesh('land', 'ground').add(g);
-  S.nature = chart([-150, -140, 100, 140], .5, soil(S, onBeach, line));
+  const bed = S.phase === 'before' ? (x, y) => { const z = ground(x, y); return z < sea ? z - .4 * ease(0, .10, sea - z) : z; } : ground; patch(g, xs, ys, () => 1, bed, { e: 1 }); /* a little deeper off the beach, or the waves lay the bottom bare far out */ S.mesh('land', 'ground').add(g);
+  S.nature = chart([S.phase === 'before' ? -250 : -150, -140, 100, 140], .5, S.phase === 'before' ? older(soil(S, onBeach, line)) : soil(S, onBeach, line));
   const x0 = -70000; { // the sea: rings that sink with the curve of the earth
     const w = new Geo(), R = [0, 60, 140, 300, 700, 1600, 3500, 7000, 12000, 20000, 32000, 48000, 70000], n = 48, id = R.map((r, i) => Array.from({ length: n }, (_, k) => { const a = k / n * 6.28318; return w.vert(Math.cos(a) * r - 60, Math.sin(a) * r + 60, sea - r * r * land.bend, 0, 0, 1); })); for (let i = 0; i + 1 < R.length; i++) for (let k = 0; k < n; k++) { const l = (k + 1) % n; w.i.push(id[i][k], id[i + 1][k], id[i + 1][l], id[i][k], id[i + 1][l], id[i][l]); } S.mesh('shore', 'sea').add(w); }
   { const w = new Geo(), L = land.brook, P = L.map(([x, y, z, h], i) => { const a = L[Math.max(0, i - 1)], b = L[Math.min(L.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x, y, z, h + 1.1, -(b[1] - a[1]) / l, (b[0] - a[0]) / l]; }); let run = 0; const along = P.map((p, i) => i ? run += Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0); w.t = [-1, 1].flatMap(side => along.flatMap(s => [s, side])); /* in the order of sheet(): first one bank from end to end, then the other */ w.sheet(P.length - 1, 1, (u, v) => { const [x, y, z, h, nx, ny] = P[Math.round(u * (P.length - 1))], s = (v - .5) * 2 * h; return [x + nx * s, y + ny * s, z]; }); S.mesh('brook', 'water').add(w); for (let i = 0; i < P.length; i += 4) { const [x, y, , h] = P[i]; if (Math.hypot(x, y) < 260) S.nav.wet.push([x - h, x + h, y - h, y + h]); } }

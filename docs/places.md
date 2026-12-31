@@ -157,7 +157,7 @@ stays exactly as it was.
 6. For walls of cut sods, add `sods: [length, growth]` to a material: the length of a sod in metres, and 1 where grass and moss live on it or 0 indoors. Give each
    corner `uv` as metres along the wall and courses up (13 cm each). Earth, roots, joints and the grass side that hangs over each joint are then drawn for every
    sod. `walls()` in L'Anse aux Meadows' `turf.mjs` also pushes each sod in or out in the shape itself, and `fringe()` hangs real blades out of joints and eaves.
-7. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`.
+7. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`. A date with other land gives its own `nature` under `hours.<phase>.view` in `site.json`.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -165,14 +165,17 @@ stays exactly as it was.
 | `away` | height of the eye in metres from which no blade is drawn. From high up blades are smaller than a point and only sparkle | not set |
 | `green`, `straw`, `sedge` | colours of fresh, dry and bog growth. Change these first for another climate | late summer in the north |
 | `gust` | strength of the wind | `1` |
+| `level` | how bright the place's own pictures of turf (number 8) and soil (number 7) are on average. A place with pale pictures of its own needs its own numbers, or its grass land turns yellow | `[.13, .075]` |
+| `beyond` | how much of the grass goes on outside the map, 0 to 1. A map that ends above a deep valley needs `0`, or grass hangs in the air there | `1` |
 | `sea` | height of the sea in metres. Without it no beach gets wet | none |
 | `waves` | length (smaller is longer), steepness, unused, how far the swash climbs | `[.62, .30, 0, .10]` |
 | `brook`, `pool` | the same for flowing water (unused, steepness, speed, fineness across) and still water | |
 | `soak`, `deep` | what sea water swallows of red, green and blue in a metre, and its own colour | clear and cold |
 | `only` | `"water"`: only the water comes alive; the ground stays as the place draws it and no grass grows. The map of the ground can then be a stub | none |
 | `calm` | from 0 to 1, for harbours and lakes: no glitter far away, softer mirror images, hardly any foam | `0` |
+| `smooth` | from 0 to 1: a far shore is mirrored in the water only faintly. Without it, a shore some 50 m away can show as torn grey bars | `0` |
 | `lanes` | from 0 to 1: seen from high up, lanes of wind on the water and sparks of sun that swell and fade | `0` |
-| `peat`, `peatdeep` | the same for brook and pools. Lower numbers give clear water | brown bog water |
+| `peat`, `peatdeep` | the same for brook and pools. Lower numbers give clear water. Give the bed shingle and not much wet in the map, or puddles are drawn under the water | brown bog water |
 
 Cost: the code is about 30 KB (11 KB as sent), and the map 0.13 to 0.15 MB for each phase at 280 by 250 m. No pictures are added. The blades are worked out by the graphics
 card, in three rings round the visitor: about 0.6 million triangles near the feet are redrawn as the wind moves (0.07 million on a phone), and the
@@ -193,6 +196,8 @@ keep it small:
 - Models are packed with meshopt (`EXT_meshopt_compression`, MIT), in steps of about 1 mm. The scene's extras and every
   extra vertex attribute are kept. `build.json` records the hash of the unpacked shape, so packing never asks for a new bake.
 - The baked light is stored as differences between layers (`fold()` in `bake.py`), without loss.
+- A place opens as soon as its model, its light and its colours are there. The people and the grain of the surfaces come after that (`rest()` in `render.mjs`), and
+  whoever lost the connection meanwhile gets them on the next try. On a phone that is 3 to 7.5 MB before the place opens.
 - Phones get the pictures at half size, from `small/`.
 - Every file is asked for with a stamp of its folder's content (`?v=...`), and the server lets browsers keep it for a year.
   A second visit downloads almost nothing, and a changed file gets a new address.
@@ -215,10 +220,16 @@ the rest of the menu steps aside so the change can be seen.
 - The guided walk and the flight go by the clock, so a slow computer shows fewer pictures of them but does not take longer.
 - **Explore stories** on the start card and in the menu lists the `roads`. A guided stop within 18 m of a road's `mark` offers its question too.
   A road that was entered from the guide keeps a button back to the very stop the visitor left.
-- Times joined by `onward` are the parts of one guide: the start card names them, and the count says "9 of 9, part 1 of 3".
-- **Start from the beginning** is always there: on the start card, and at the top right for the rest of the visit. It opens the first part of the guide
-  (Chang'an: 582, though the place opens at 809) with its flight from above, and speaks unless the visitor turned the sound off. A date whose guide stands alone starts
-  its own guide anew. When the place opens in the middle of its guide, the start card also offers **Start here** for that date.
+- **One guide leads through every date.** "Walk with the guide" starts at the time the place opens at, goes back to what came before and then on to what came after,
+  so the whole picture grows round the place at its height. The last stop of each date has a button to the next one, and the voice goes there by itself. Each new date begins
+  with its flight from above. The count says "9 of 9, part 1 of 4". Whoever begins at another date is led to all those not yet told.
+- `story` in `place.json` sets another order, as a list of every phase's `id` (Stonehenge: the stones, then the village on the same day, then back to 2900 BCE).
+- `invite` in a phase says in a few words what waits there ("the day the king founded this city"). The button puts the date before it. `onward.say` wins when the next date is the one it names.
+  Never let a spoken line name "the next date": the two orders differ.
+- **Start from the beginning** is always there: on the start card, and at the top right for the rest of the visit. It tells every date in order of time, from the earliest.
+  Phases therefore stand in that order in `place.json`.
+- A date without guided stops of its own still belongs to the story: it gets one stop, with the words of its date.
+- A date left behind goes out of memory (`free()` in `render.mjs`): a phone keeps one, a computer two.
 - **Hide the text** leaves the picture alone, with one button (or Escape) to bring everything back.
 - The last stop (`cg_walk_<slug>`) and the wish to read rather than listen (`cg_read`) are kept on the visitor's device and nowhere else. The start card then
   offers to go on from there, and the menu can forget it.
@@ -244,11 +255,13 @@ phases and sources from it, so a correction shows in both.
   unless the year is exactly the phase's own `year` (picked on the time line). "Guided path" leads there from a phase without stops.
 - At every phase the guided path starts at its first stop, also when the visitor changed the time in the middle of the place. Once begun, it picks up at the nearest stop; after its last stop it starts anew.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
-  view at a stop, like a longer lens. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
+  view at a stop, like a longer lens. `eye` (1.5 or so) brightens the picture at a stop whose dark painting must be read. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
   is what the guide turns to while it speaks: `on` (how the sentence begins), `look`, `lens`, and `find`, the id of a museum
   piece or a text, which then appears on the caption.
   A stop with `far: true` lies too far off to walk to: the guide sets the visitor down there, and the way goes on from there. A visitor can walk
-  1,100 m from the middle of the plan; `S.nav.reach` in the building code sets another limit.
+  1,100 m from the middle of the plan, and 500 m from where the date begins; `S.nav.reach` in the building code sets another limit.
+- Changing the year keeps a visitor on the same spot, so that two dates can be compared. Is that spot more than 150 m from the start and every stop
+  of the new date, in a wall, under the earth or on ground of another height, the visitor goes to that date's own start (`kept` in `walk.mjs`).
 - `guide` (optional): the spoken guide. `voice`, `reader: "sentence"`, `pace` (.84 is calm), `credit` (it must say that this is a computer voice) and
   `respell`, how to say numbers, dates and names. After any change of words run
   `python3 tools/places/narrate.py <models> <slug>`; a test compares the clips with the text. The clips are fetched one at a
@@ -263,7 +276,10 @@ phases and sources from it, so a correction shows in both.
   one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
   and their cards say so. For what is not built yet, give `to_come: true` and `rise`: thin lines of light in the air, upright at
   `posts` (`[[x, y], ...]`) between the heights `from` and `to`, and along the outline at each height in `rings`. They fade within 125 m (`near: [3, 9]` keeps them until 9 m, for a single house),
-  and nothing is drawn on the ground. Persepolis shows its terrace and great hall this way about 520 BCE.
+  and nothing is drawn on the ground. `lines` (`[[[x, y, z], ...], ...]`) adds lines of any shape, `far: [1100, 1900]` shows them from further away, and
+  `near` and `far` count for each mark on its own. For a thing whose remains nobody can see at this date or this spot (a guessed tent, rings in a tree), add `gone: true`: its card then says so.
+  `over` (0 to 1) says how strongly the lines show behind something close in front of them, such as trees: Machu Picchu's city before it was built is seen through the forest. Without it such lines are hidden.
+  `aloft: true` shows them during the opening flight too: Teotihuacan draws the pyramid to come this way about 50 BCE. Persepolis shows its terrace and great hall this way about 520 BCE.
 - `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
   (plan metres), `reach` (metres) and `element`, the record that gives its sources, its label and, for a synthetic voice,
   says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
@@ -365,6 +381,13 @@ indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 f
   and earns nothing, so we read this as not asking for one (28 December 2026, not legal advice). Congress passed a new version of the
   law in December 2026: check it once it is in force. **Before the site earns money, get INAH's permit** (form INAH-01-004,
   tramites@inah.gob.mx), or take this place down. If INAH asks us to take it down earlier, we do.
+- **The Pyramid of the Sun from close by** (about 500 CE; `sun.mjs`, the priests in `priests.py`): the guide flies there from the porch of the house and back.
+  Sizes, four stages, plaster, the west stair and the platforms with stone heads follow Sarabia (2020); the offerings and the god of fire follow Sarabia and Sugiyama (2013) and news reports of the dig.
+  Guesses, labelled so: the red, the shape and size of the temple on top, how the heads were set, the fire on top, all people and their dress (after the painted priests of Room 2).
+  The find on top suggests the base of a temple, not its plan. "Pyramid of the Sun" is the Aztecs' name, not the builders'.
+- `settle()` in `sun.mjs` levels the ground under the square, for the walk and for the view from above alike: use the same land in `model.mjs` and `afar.mjs`.
+- `aloft.seen: [x, y, metres]`: within that ring the parts of `afar-<time>.glb` show for a walker too, so that one can look over the city from a height.
+- A coloured block right under a pale top shows through from 150 m away. Draw its sides only.
 - Nobody has listened to the whole guide, and no real phone was used.
 
 ## Amarna: sources and what still needs checking
@@ -420,7 +443,7 @@ All of it is optional: a place that does not ask for it looks as before.
 - `node tools/places/overlaps.mjs <slug> <phase>` lists where one material runs into another. `apart` in `model.mjs` says which may not meet, `allowed` takes out what is meant (a peg in its wall).
 - `build.mjs` stops with an error when a shape holds a corner that is not a number: such a shape is silently not drawn.
 - `nav.falls` and `nav.rills` in a model: water that falls into basins and runs on in channels (`falls.mjs`). A fall is `[x, y, floor of the basin, direction the
-  water runs, height of the spout]`, a rill a line of `[x, y, z]`. Jet, basin, drops and wet stone are made in the browser and cost no download. They are drawn
+  water runs, height of the spout]`, with a sixth number for one that falls into open water without a basin (how thick the jet is, 1 as from a spout), a rill a line of `[x, y, z]`. Jet, basin, drops and wet stone are made in the browser and cost no download. They are drawn
   over the finished picture, within 60 m and only while in sight. The same list feeds the sound (`water()` in `sound.mjs`): the nearest fall by itself, the others behind it.
 - `streak: 1` in a material of `site.json`: rain streaks and lichen on bare rock.
 - `crag()` in `machu-picchu/rocks.mjs`: a mass of split granite from its outline seen from the front. `mason()` there lays fitted stones against it.
@@ -466,8 +489,7 @@ All of these are optional. A place that does not ask for them looks as before (c
 
 - `hours` in `site.json`: another hour of the day for one phase, `{ "<phase>": { "light": {...}, "view": {...} } }`. Only what differs is written; `bake.py`
   and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
-- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`, so one
-  story can run through two times. The place still opens at `complete`, wherever in the story that lies; only a place without a `complete` phase opens at its first phase that has `onward`.
+- `onward` in a phase of `place.json`: the words of the button when the guide goes from here to that phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The place still opens at `complete`, wherever in the story that lies; only a place without a `complete` phase opens at its first phase that has `onward`.
 - `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
 - `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
 - `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.

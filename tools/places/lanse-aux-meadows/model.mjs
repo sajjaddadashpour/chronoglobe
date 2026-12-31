@@ -2,6 +2,7 @@
 // (the grassy ridges that were found in 1960). Sources, labels and guesses are in place.json.
 import { Geo, random } from '../lib.mjs'; // the ground itself: '../nature.mjs', in land.mjs
 import { noise } from '../teotihuacan/hand.mjs';
+import { before, materials as early } from './before.mjs';
 import { hull as _, rowboat, ship } from './boats.mjs';
 import { life } from './life.mjs';
 import { country, ease, ground, mix, patch, PATHS, plan, sd, steps, toLine } from './land.mjs';
@@ -21,9 +22,10 @@ export const materials = {
 };
 const IDS = { A: 'hall-a', B: 'house-b', C: 'hut-c', D: 'hall-d', E: 'hut-e', F: 'hall-f', G: 'hut-g', J: 'hut-j' }, G0 = (x, y) => ground(x, y) + .035;
 
+export const added = { before: early };
 export function build(S) {
   country(S);
-  if (S.phase === 'before') return;
+  if (S.phase === 'before') return before(S);
   if (S.phase === 'after') { for (const k in IDS) ridge(S, IDS[k], k, k === 'J' ? .3 : .45); return; }
   const H = Object.fromEntries(Object.keys(IDS).map(k => [k, new House(k, k === 'J' ? { eave: 1.0, base: -1.0, pitch: .5, lift: .55 } : k === 'C' ? { round: true, eave: 1.25, lift: .95 } : 'GEB'.includes(k) ? { eave: 1.85, pitch: .7 } : {})]));
   for (const k in H) { const h = H[k], el = IDS[k]; h.shell(S, el); h.rooms.forEach(r => h.floor(S, el, r.ring)); h.doors.forEach((d, i) => { if (k !== 'J') h.door(S, el, i, { leaf: h.gates.includes(d), side: LEAF[k + i] ?? 1, high: k === 'C' ? 1.75 : 1.8 }); for (const t of [d]) threshold(S, el, t); }); }

@@ -26,43 +26,45 @@
  "phases": [
   {
    "id": "before",
-   "name": "Before the walled houses",
+   "invite": "the first farming families",
+   "name": "The first families",
    "from": null,
    "to": 149,
    "year": -50,
    "date": "about 50 BCE",
-   "text": "Open ground. We found no record of what stood on this spot before the house, so we show nothing. The Pyramid of the Sun was not built yet: most specialists place it in the first century CE, one study between 170 and 310.",
+   "text": "Before the pyramids. Farming families live here in huts of poles, mud and straw. In a hundred years a scatter of homes grows into a town of 20,000 people. No source tells what stood on this very spot, so this farm is our guess, after huts dug up in the same valley.",
    "start": {
     "at": [
-     30,
-     2
+     11.6,
+     4.9
     ],
     "look": [
-     0,
-     0,
-     1.5
+     -3,
+     -1.2,
+     1.0
     ],
     "above": {
      "from": [
-      330,
-      -260,
-      170
+      150,
+      112,
+      58
      ],
      "look": [
-      -150,
-      120,
-      0
+      -190,
+      -105,
+      8
      ],
-     "secs": 11
+     "secs": 12
     }
    },
    "sources": [
-    "sload2020",
-    "buckley2023"
+    "cowgill2015",
+    "manzanilla2022"
    ]
   },
   {
    "id": "complete",
+   "invite": "the painted house",
    "name": "Lived in",
    "from": 150,
    "to": 550,
@@ -125,6 +127,7 @@
   },
   {
    "id": "after",
+   "invite": "how the paintings were found",
    "name": "Dug up again",
    "from": 551,
    "to": null,
@@ -198,7 +201,9 @@
   "house": "The house",
   "north-east": "The painted portico and room",
   "south-east": "The court with corner piers",
-  "city": "The city around it"
+  "city": "The city around it",
+  "first-families": "The first families",
+  "far-land": "The land around"
  },
  "elements": [
   {
@@ -569,20 +574,20 @@
    "name": "Pyramid of the Sun",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "Seen to the west. Today 66 m high on a base of 224 m, built in four great stages. About 900 years after the great fire the Aztecs visited these ruins to worship. They gave the city the name we use, and told that the sun was born here.",
+   "what": "One of the largest pyramids of the ancient Americas. Today it is 66 m high on a base of 224 m, built in four great stages, with a broad stair on its west side. Three platforms were built on to its front, and a great platform 6 m high runs round it. About 900 years after the great fire the Aztecs visited these ruins to worship. They gave the city the name we use, and told that the sun was born here.",
    "assumed": [
-    "The temple on top is not shown.",
-    "Seen from the air: the width of the stair on its west side, the pale edges of the stages, and the opening in the great platform.",
-    "The red colour of its plaster.",
-    "How the 66 m are shared between the four stages.",
-    "How much of it could be seen above the roofs. This depends on our guessed wall heights and on flat ground.",
-    "The great platform round it is drawn 375 m a side, between the published 350 and 400 m, and its west side is left out.",
+    "The red colour of its plaster. We follow the painted walls of the city; no source we opened gives the colour of the pyramid.",
+    "How the 66 m are shared between the four stages, and the width and slope of the stairs.",
+    "The pattern of the platforms at its front: a sloping foot with a framed panel over it, as elsewhere in the city. The green discs are ours.",
+    "The shapes, the number and the places of the stone heads. Cats and feathered serpents of stone were found; these copy no single piece.",
+    "The square before it, its two altars and the stair over the great platform's west side in their details.",
+    "The great platform is drawn 375 m a side, between the published 350 and 400 m.",
     "For the view of 1942: the same shape without its plaster. The real mound was worn, and partly rebuilt in modern times."
    ],
    "sources": [
     {
      "id": "sarabia2020",
-     "says": "Size, four stages, a facing of volcanic stone under thick plaster. It was probably a few metres higher (pp. 47, 55)."
+     "says": "Size, four stages, a facing of volcanic stone under thick plaster, the west stair from the second to the fourth stage, three platforms built on to the first stage with stone cats, feathered serpents and wall paintings, and the great platform with its main stair on the west (pp. 47, 55)."
     },
     {
      "id": "osm",
@@ -605,6 +610,90 @@
     "before": "absent",
     "complete": "standing",
     "after": "ruin"
+   }
+  },
+  {
+   "id": "sun-top",
+   "building": "city",
+   "name": "The top of the Pyramid of the Sun",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "In 2012 archaeologists found a pit on the top, under a base that probably carried a temple. In it lay the old god of fire, a stone figure 58 cm high of about 190 kg, and two slabs of green stone. They probably stood on the top about 1,500 years ago.",
+   "assumed": [
+    "The temple: its size, walls, porch, roof and ornaments. Only its base is suggested by the find.",
+    "Where the figure and the slabs stood. We set them in front of the temple.",
+    "The figure's shape. It follows the usual form of the old fire god in this city, and copies no single piece."
+   ],
+   "sources": [
+    {
+     "id": "firegod2013",
+     "says": "The figure, its size and weight, the pit, the platform over it that was probably the base of a temple, and the two slabs of green stone."
+    },
+    {
+     "id": "opinion2013",
+     "says": "Sizes of the slabs: 2.56 m and 1.40 m."
+    },
+    {
+     "id": "sarabia2020",
+     "says": "Offerings lay on the top, at the corners and along the middle lines."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "square-people",
+   "building": "city",
+   "name": "People at the Pyramid of the Sun",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Men and women meet in the square, pass by, and burn incense on low altars. Two people stand near the temple on the top.",
+   "assumed": [
+    "Who came here, how many, where they stood and what they did.",
+    "The altars, the fires and the smoke.",
+    "Body heights, faces, hair and every colour of the cloth."
+   ],
+   "sources": [
+    {
+     "id": "photos-pm",
+     "says": "The small painted men on this house's own wall wear hip cloths with hanging ends or short belted kilts, and headbands. Their feet are bare."
+    },
+    {
+     "id": "hagerman2018",
+     "says": "Clay figurines of women wear a long tunic, or a skirt with a shoulder cloth. Some men wear a long tunic. Ear ornaments are common. The author warns that figurines are not an accurate record of real dress."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "sun-priests",
+   "building": "city",
+   "name": "The priest and the keeper of the fire",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "On the top a priest in a crown of green feathers scatters an offering, and a keeper of the fire holds a bowl. They serve the old god of fire.",
+   "assumed": [
+    "That anyone served the god in this way, who they were and what they did.",
+    "Faces, body heights, every colour of the cloth, and the cut of the great feather crowns."
+   ],
+   "sources": [
+    {
+     "id": "photos-pm",
+     "says": "The priests on the wall of Room 2 wear feather headdresses and jewels, carry a bag and scatter with one hand."
+    }
+   ],
+   "phases": {
+    "before": "absent",
+    "complete": "standing",
+    "after": "absent"
    }
   },
   {
@@ -817,6 +906,337 @@
     "complete": "standing",
     "after": "absent"
    }
+  },
+  {
+   "id": "hut",
+   "building": "first-families",
+   "name": "A hut of poles, mud and straw",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A home for one family: posts in the ground, rods woven between them, mud pressed over the rods, and a thick roof of straw.",
+   "assumed": [
+    "That a farmstead stood on this very spot. No source tells.",
+    "The shape of the roof, the height and the round corners.",
+    "Only the size, the poles and the mud follow the finds at Cuanalan."
+   ],
+   "sources": [
+    {
+     "id": "manzanilla2022",
+     "says": "Huts of about 25 square metres, of poles and mud, round courts laid with pebbles, at Cuanalan in this valley (400 to 80 BCE)."
+    },
+    {
+     "id": "cowgill2015",
+     "says": "No houses of this time were found at Teotihuacan itself; they were probably built of materials that rot."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "newhut",
+   "building": "first-families",
+   "name": "A hut being built",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The same kind of hut, half done: you can see the posts, the woven rods and the wet mud.",
+   "assumed": [
+    "The whole scene, and the order of the work."
+   ],
+   "sources": [
+    {
+     "id": "manzanilla2022",
+     "says": "Huts of about 25 square metres, of poles and mud, round courts laid with pebbles, at Cuanalan in this valley (400 to 80 BCE)."
+    }
+   ],
+   "phases": {
+    "before": "started",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "court",
+   "building": "first-families",
+   "name": "The pebbled court",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The place between the huts, laid with small stones, where the family cooked and worked.",
+   "assumed": [
+    "Its size, its round shape and the pattern of the stones."
+   ],
+   "sources": [
+    {
+     "id": "manzanilla2022",
+     "says": "Huts of about 25 square metres, of poles and mud, round courts laid with pebbles, at Cuanalan in this valley (400 to 80 BCE)."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "home-things",
+   "building": "first-families",
+   "name": "Hearth, store and tools",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A fire between three stones, clay pots, a pit full of maize cobs with a stone lid, and what the builders need.",
+   "assumed": [
+    "Every object and its place.",
+    "The pit shows only its mouth. Below the ground it would widen like a bell."
+   ],
+   "sources": [
+    {
+     "id": "manzanilla2022",
+     "says": "Pits shaped like a bell beside the huts at Cuanalan."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "stone-shop",
+   "building": "first-families",
+   "name": "The place of the stone worker",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A roof of straw on four posts, a mat, and black volcanic glass: raw blocks, cores, long blades and sharp waste.",
+   "assumed": [
+    "That it stood here. The nine possible small workshops known lay at the western edge of the settlement.",
+    "Every piece on the mat."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "Nine possible small obsidian workshops of this time, on the western edge."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "field",
+   "building": "first-families",
+   "name": "The maize field",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Young maize in rows, beans between it, agave along the edge, and prickly pears.",
+   "assumed": [
+    "Its place, its size and the pattern of the furrows.",
+    "Beans between the maize are an old way of planting in Mexico; for this field it is our guess."
+   ],
+   "sources": [
+    {
+     "id": "evansnichols2016",
+     "says": "About 500 mm of rain a year, just enough for maize, the most important crop."
+    },
+    {
+     "id": "siebe1996",
+     "says": "Furrows of fields were found under the ash of the volcano."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "first-temple",
+   "building": "first-families",
+   "name": "A small temple, long before the pyramid",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "A low building faced with round stones, and a wall more than 13.5 m long. Remains of both lie under the Pyramid of the Sun.",
+   "assumed": [
+    "The size, the steps and the two levels of the building.",
+    "The hut on top and the bowl of fire.",
+    "That it stood by 50 BCE: its date is not clear.",
+    "Where the wall ran."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "A small structure faced with cobbles and a wall over 13.5 m long lie under the pyramid. Their dates are unclear."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "readings": [
+    {
+     "id": "before",
+     "name": "Older than the pyramid by a century or more",
+     "says": "It could belong to the first town of about 100 to 1 BCE, as we show it.",
+     "sources": [
+      "cowgill2015"
+     ]
+    },
+    {
+     "id": "just-before",
+     "name": "Built shortly before the pyramid",
+     "says": "Its date is not clear. It may also be from the century after, when the great buildings began.",
+     "sources": [
+      "cowgill2015"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first-town",
+   "building": "first-families",
+   "name": "The first town",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Groups of huts, fields and trees across the plain to the west.",
+   "assumed": [
+    "Every hut, every field and every tree. Only the size of the settlement and the number of people are estimates of archaeologists."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "Six to eight square kilometres and at least 20,000 people by the end of the century."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "trees",
+   "building": "far-land",
+   "name": "Trees near the farm",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Round, low trees, as oaks and mesquites grow in the highlands.",
+   "assumed": [
+    "Every tree. Which kinds grew on this spot is not known."
+   ],
+   "sources": [
+    {
+     "id": "mcclung2026",
+     "says": "Plant remains found at Teotihuacan, though from later centuries."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "mountains",
+   "building": "far-land",
+   "name": "Popocatépetl and Iztaccíhuatl",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "Two volcanoes on the horizon, 78 and 61 km away.",
+   "assumed": [
+    "Their shapes, simplified. Direction and height above the horizon are worked out from maps.",
+    "The snow line, and the thin smoke of that day."
+   ],
+   "sources": [
+    {
+     "id": "siebe1996",
+     "says": "The volcano had great eruptions within the last thousands of years."
+    },
+    {
+     "id": "gvp",
+     "says": "Position and height of Iztaccíhuatl, 5,230 m."
+    },
+    {
+     "id": "popowiki",
+     "says": "Position and height of Popocatépetl, 5,393 m."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "settlers",
+   "building": "first-families",
+   "name": "The family, a neighbour and the animals",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People who build, sow, grind, carry water and work stone, with a dog and turkeys.",
+   "assumed": [
+    "Every face, their clothes and what each one does.",
+    "They are nobody’s portrait."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "Most people here probably came from the valley itself and a little beyond it."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "next-homes",
+   "building": "first-families",
+   "name": "The neighbours",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People of the next houses: they carry water, grind maize and mind the birds.",
+   "assumed": [
+    "All of them, and where they stand."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "Most people here probably came from the valley itself and a little beyond it."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "hill-people",
+   "building": "first-families",
+   "name": "People at the small temple",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "An old woman, a woman with a jar and a man who works on the wall.",
+   "assumed": [
+    "All of them. Who served at the temple is not known."
+   ],
+   "sources": [
+    {
+     "id": "cowgill2015",
+     "says": "A small structure faced with cobbles lies under the pyramid."
+    }
+   ],
+   "phases": {
+    "before": "standing",
+    "complete": "absent",
+    "after": "absent"
+   }
   }
  ],
  "guessed": [
@@ -825,7 +1245,17 @@
   "people",
   "daily-life",
   "great-street",
-  "ciudadela"
+  "ciudadela",
+  "hut",
+  "newhut",
+  "court",
+  "home-things",
+  "stone-shop",
+  "field",
+  "first-town",
+  "settlers",
+  "hill-people",
+  "trees"
  ],
  "not_shown": [
   {
@@ -840,6 +1270,13 @@
    "why": "Paintings in Corridor 2 and Rooms 3, 5, 7 and 8 are known, but we have no photograph we can place with certainty.",
    "sources": [
     "evans2016"
+   ]
+  },
+  {
+   "name": "The great street and the pyramids about 50 BCE",
+   "why": "They were built later. The first small Pyramid of the Moon, 23.5 m wide, came at the end of this time or just after it, so we leave it out.",
+   "sources": [
+    "cowgill2015"
    ]
   }
  ],
@@ -1082,9 +1519,1409 @@
      21.7
     ]
    ]
+  },
+  {
+   "name": "The Pyramid of the Sun to come",
+   "elements": [
+    "first-temple"
+   ],
+   "found": true,
+   "to_come": true,
+   "phases": [
+    "before"
+   ],
+   "outline": [
+    [
+     -631.8,
+     -403.8
+    ],
+    [
+     -405.5,
+     -403.8
+    ],
+    [
+     -405.5,
+     -180.9
+    ],
+    [
+     -631.8,
+     -180.9
+    ]
+   ],
+   "rise": {
+    "from": 0,
+    "to": 0,
+    "aloft": true,
+    "near": [
+     3,
+     9
+    ],
+    "far": [
+     1100,
+     1900
+    ],
+    "lines": [
+     [
+      [
+       -631.8,
+       -403.8,
+       -1.07
+      ],
+      [
+       -617.65,
+       -389.9,
+       7.18
+      ],
+      [
+       -603.5,
+       -376.0,
+       15.43
+      ],
+      [
+       -596.5,
+       -368.9,
+       15.43
+      ],
+      [
+       -585.9,
+       -358.5,
+       23.68
+      ],
+      [
+       -575.3,
+       -348.1,
+       31.93
+      ],
+      [
+       -568.2,
+       -341.1,
+       31.93
+      ],
+      [
+       -550.5,
+       -323.7,
+       48.43
+      ],
+      [
+       -547.0,
+       -320.2,
+       48.43
+      ],
+      [
+       -537.4,
+       -310.7,
+       64.93
+      ]
+     ],
+     [
+      [
+       -405.5,
+       -403.8,
+       -1.07
+      ],
+      [
+       -419.65,
+       -389.9,
+       7.18
+      ],
+      [
+       -433.8,
+       -376.0,
+       15.43
+      ],
+      [
+       -440.8,
+       -368.9,
+       15.43
+      ],
+      [
+       -451.45,
+       -358.5,
+       23.68
+      ],
+      [
+       -462.1,
+       -348.1,
+       31.93
+      ],
+      [
+       -469.1,
+       -341.1,
+       31.93
+      ],
+      [
+       -486.9,
+       -323.7,
+       48.43
+      ],
+      [
+       -490.4,
+       -320.2,
+       48.43
+      ],
+      [
+       -499.9,
+       -310.7,
+       64.93
+      ]
+     ],
+     [
+      [
+       -405.5,
+       -180.9,
+       -1.07
+      ],
+      [
+       -419.65,
+       -194.8,
+       7.18
+      ],
+      [
+       -433.8,
+       -208.7,
+       15.43
+      ],
+      [
+       -440.8,
+       -215.8,
+       15.43
+      ],
+      [
+       -451.45,
+       -226.2,
+       23.68
+      ],
+      [
+       -462.1,
+       -236.6,
+       31.93
+      ],
+      [
+       -469.1,
+       -243.6,
+       31.93
+      ],
+      [
+       -486.9,
+       -261.0,
+       48.43
+      ],
+      [
+       -490.4,
+       -264.5,
+       48.43
+      ],
+      [
+       -499.9,
+       -274.0,
+       64.93
+      ]
+     ],
+     [
+      [
+       -631.8,
+       -180.9,
+       -1.07
+      ],
+      [
+       -617.65,
+       -194.8,
+       7.18
+      ],
+      [
+       -603.5,
+       -208.7,
+       15.43
+      ],
+      [
+       -596.5,
+       -215.8,
+       15.43
+      ],
+      [
+       -585.9,
+       -226.2,
+       23.68
+      ],
+      [
+       -575.3,
+       -236.6,
+       31.93
+      ],
+      [
+       -568.2,
+       -243.6,
+       31.93
+      ],
+      [
+       -550.5,
+       -261.0,
+       48.43
+      ],
+      [
+       -547.0,
+       -264.5,
+       48.43
+      ],
+      [
+       -537.4,
+       -274.0,
+       64.93
+      ]
+     ],
+     [
+      [
+       -631.8,
+       -403.8,
+       -1.07
+      ],
+      [
+       -611.23,
+       -403.8,
+       -1.07
+      ],
+      [
+       -590.65,
+       -403.8,
+       -1.07
+      ],
+      [
+       -570.08,
+       -403.8,
+       -1.07
+      ],
+      [
+       -549.51,
+       -403.8,
+       -1.07
+      ],
+      [
+       -528.94,
+       -403.8,
+       -1.07
+      ],
+      [
+       -508.36,
+       -403.8,
+       -1.07
+      ],
+      [
+       -487.79,
+       -403.8,
+       -1.07
+      ],
+      [
+       -467.22,
+       -403.8,
+       -1.07
+      ],
+      [
+       -446.65,
+       -403.8,
+       -1.07
+      ],
+      [
+       -426.07,
+       -403.8,
+       -1.07
+      ],
+      [
+       -405.5,
+       -403.8,
+       -1.07
+      ],
+      [
+       -405.5,
+       -383.54,
+       -1.07
+      ],
+      [
+       -405.5,
+       -363.27,
+       -1.07
+      ],
+      [
+       -405.5,
+       -343.01,
+       -1.07
+      ],
+      [
+       -405.5,
+       -322.75,
+       -1.07
+      ],
+      [
+       -405.5,
+       -302.48,
+       -1.07
+      ],
+      [
+       -405.5,
+       -282.22,
+       -1.07
+      ],
+      [
+       -405.5,
+       -261.95,
+       -1.07
+      ],
+      [
+       -405.5,
+       -241.69,
+       -1.07
+      ],
+      [
+       -405.5,
+       -221.43,
+       -1.07
+      ],
+      [
+       -405.5,
+       -201.16,
+       -1.07
+      ],
+      [
+       -405.5,
+       -180.9,
+       -1.07
+      ],
+      [
+       -426.07,
+       -180.9,
+       -1.07
+      ],
+      [
+       -446.65,
+       -180.9,
+       -1.07
+      ],
+      [
+       -467.22,
+       -180.9,
+       -1.07
+      ],
+      [
+       -487.79,
+       -180.9,
+       -1.07
+      ],
+      [
+       -508.36,
+       -180.9,
+       -1.07
+      ],
+      [
+       -528.94,
+       -180.9,
+       -1.07
+      ],
+      [
+       -549.51,
+       -180.9,
+       -1.07
+      ],
+      [
+       -570.08,
+       -180.9,
+       -1.07
+      ],
+      [
+       -590.65,
+       -180.9,
+       -1.07
+      ],
+      [
+       -611.23,
+       -180.9,
+       -1.07
+      ],
+      [
+       -631.8,
+       -180.9,
+       -1.07
+      ],
+      [
+       -631.8,
+       -201.16,
+       -1.07
+      ],
+      [
+       -631.8,
+       -221.43,
+       -1.07
+      ],
+      [
+       -631.8,
+       -241.69,
+       -1.07
+      ],
+      [
+       -631.8,
+       -261.95,
+       -1.07
+      ],
+      [
+       -631.8,
+       -282.22,
+       -1.07
+      ],
+      [
+       -631.8,
+       -302.48,
+       -1.07
+      ],
+      [
+       -631.8,
+       -322.75,
+       -1.07
+      ],
+      [
+       -631.8,
+       -343.01,
+       -1.07
+      ],
+      [
+       -631.8,
+       -363.27,
+       -1.07
+      ],
+      [
+       -631.8,
+       -383.54,
+       -1.07
+      ],
+      [
+       -631.8,
+       -403.8,
+       -1.07
+      ]
+     ],
+     [
+      [
+       -603.5,
+       -376,
+       15.43
+      ],
+      [
+       -582.29,
+       -376.0,
+       15.43
+      ],
+      [
+       -561.08,
+       -376.0,
+       15.43
+      ],
+      [
+       -539.86,
+       -376.0,
+       15.43
+      ],
+      [
+       -518.65,
+       -376.0,
+       15.43
+      ],
+      [
+       -497.44,
+       -376.0,
+       15.43
+      ],
+      [
+       -476.23,
+       -376.0,
+       15.43
+      ],
+      [
+       -455.01,
+       -376.0,
+       15.43
+      ],
+      [
+       -433.8,
+       -376.0,
+       15.43
+      ],
+      [
+       -433.8,
+       -355.09,
+       15.43
+      ],
+      [
+       -433.8,
+       -334.18,
+       15.43
+      ],
+      [
+       -433.8,
+       -313.26,
+       15.43
+      ],
+      [
+       -433.8,
+       -292.35,
+       15.43
+      ],
+      [
+       -433.8,
+       -271.44,
+       15.43
+      ],
+      [
+       -433.8,
+       -250.52,
+       15.43
+      ],
+      [
+       -433.8,
+       -229.61,
+       15.43
+      ],
+      [
+       -433.8,
+       -208.7,
+       15.43
+      ],
+      [
+       -455.01,
+       -208.7,
+       15.43
+      ],
+      [
+       -476.23,
+       -208.7,
+       15.43
+      ],
+      [
+       -497.44,
+       -208.7,
+       15.43
+      ],
+      [
+       -518.65,
+       -208.7,
+       15.43
+      ],
+      [
+       -539.86,
+       -208.7,
+       15.43
+      ],
+      [
+       -561.08,
+       -208.7,
+       15.43
+      ],
+      [
+       -582.29,
+       -208.7,
+       15.43
+      ],
+      [
+       -603.5,
+       -208.7,
+       15.43
+      ],
+      [
+       -603.5,
+       -229.61,
+       15.43
+      ],
+      [
+       -603.5,
+       -250.52,
+       15.43
+      ],
+      [
+       -603.5,
+       -271.44,
+       15.43
+      ],
+      [
+       -603.5,
+       -292.35,
+       15.43
+      ],
+      [
+       -603.5,
+       -313.26,
+       15.43
+      ],
+      [
+       -603.5,
+       -334.18,
+       15.43
+      ],
+      [
+       -603.5,
+       -355.09,
+       15.43
+      ],
+      [
+       -603.5,
+       -376.0,
+       15.43
+      ]
+     ],
+     [
+      [
+       -596.5,
+       -368.9,
+       15.43
+      ],
+      [
+       -577.04,
+       -368.9,
+       15.43
+      ],
+      [
+       -557.58,
+       -368.9,
+       15.43
+      ],
+      [
+       -538.11,
+       -368.9,
+       15.43
+      ],
+      [
+       -518.65,
+       -368.9,
+       15.43
+      ],
+      [
+       -499.19,
+       -368.9,
+       15.43
+      ],
+      [
+       -479.73,
+       -368.9,
+       15.43
+      ],
+      [
+       -460.26,
+       -368.9,
+       15.43
+      ],
+      [
+       -440.8,
+       -368.9,
+       15.43
+      ],
+      [
+       -440.8,
+       -349.76,
+       15.43
+      ],
+      [
+       -440.8,
+       -330.62,
+       15.43
+      ],
+      [
+       -440.8,
+       -311.49,
+       15.43
+      ],
+      [
+       -440.8,
+       -292.35,
+       15.43
+      ],
+      [
+       -440.8,
+       -273.21,
+       15.43
+      ],
+      [
+       -440.8,
+       -254.07,
+       15.43
+      ],
+      [
+       -440.8,
+       -234.94,
+       15.43
+      ],
+      [
+       -440.8,
+       -215.8,
+       15.43
+      ],
+      [
+       -460.26,
+       -215.8,
+       15.43
+      ],
+      [
+       -479.73,
+       -215.8,
+       15.43
+      ],
+      [
+       -499.19,
+       -215.8,
+       15.43
+      ],
+      [
+       -518.65,
+       -215.8,
+       15.43
+      ],
+      [
+       -538.11,
+       -215.8,
+       15.43
+      ],
+      [
+       -557.58,
+       -215.8,
+       15.43
+      ],
+      [
+       -577.04,
+       -215.8,
+       15.43
+      ],
+      [
+       -596.5,
+       -215.8,
+       15.43
+      ],
+      [
+       -596.5,
+       -234.94,
+       15.43
+      ],
+      [
+       -596.5,
+       -254.07,
+       15.43
+      ],
+      [
+       -596.5,
+       -273.21,
+       15.43
+      ],
+      [
+       -596.5,
+       -292.35,
+       15.43
+      ],
+      [
+       -596.5,
+       -311.49,
+       15.43
+      ],
+      [
+       -596.5,
+       -330.62,
+       15.43
+      ],
+      [
+       -596.5,
+       -349.76,
+       15.43
+      ],
+      [
+       -596.5,
+       -368.9,
+       15.43
+      ]
+     ],
+     [
+      [
+       -575.3,
+       -348.1,
+       31.93
+      ],
+      [
+       -556.43,
+       -348.1,
+       31.93
+      ],
+      [
+       -537.57,
+       -348.1,
+       31.93
+      ],
+      [
+       -518.7,
+       -348.1,
+       31.93
+      ],
+      [
+       -499.83,
+       -348.1,
+       31.93
+      ],
+      [
+       -480.97,
+       -348.1,
+       31.93
+      ],
+      [
+       -462.1,
+       -348.1,
+       31.93
+      ],
+      [
+       -462.1,
+       -329.52,
+       31.93
+      ],
+      [
+       -462.1,
+       -310.93,
+       31.93
+      ],
+      [
+       -462.1,
+       -292.35,
+       31.93
+      ],
+      [
+       -462.1,
+       -273.77,
+       31.93
+      ],
+      [
+       -462.1,
+       -255.18,
+       31.93
+      ],
+      [
+       -462.1,
+       -236.6,
+       31.93
+      ],
+      [
+       -480.97,
+       -236.6,
+       31.93
+      ],
+      [
+       -499.83,
+       -236.6,
+       31.93
+      ],
+      [
+       -518.7,
+       -236.6,
+       31.93
+      ],
+      [
+       -537.57,
+       -236.6,
+       31.93
+      ],
+      [
+       -556.43,
+       -236.6,
+       31.93
+      ],
+      [
+       -575.3,
+       -236.6,
+       31.93
+      ],
+      [
+       -575.3,
+       -255.18,
+       31.93
+      ],
+      [
+       -575.3,
+       -273.77,
+       31.93
+      ],
+      [
+       -575.3,
+       -292.35,
+       31.93
+      ],
+      [
+       -575.3,
+       -310.93,
+       31.93
+      ],
+      [
+       -575.3,
+       -329.52,
+       31.93
+      ],
+      [
+       -575.3,
+       -348.1,
+       31.93
+      ]
+     ],
+     [
+      [
+       -568.2,
+       -341.1,
+       31.93
+      ],
+      [
+       -548.38,
+       -341.1,
+       31.93
+      ],
+      [
+       -528.56,
+       -341.1,
+       31.93
+      ],
+      [
+       -508.74,
+       -341.1,
+       31.93
+      ],
+      [
+       -488.92,
+       -341.1,
+       31.93
+      ],
+      [
+       -469.1,
+       -341.1,
+       31.93
+      ],
+      [
+       -469.1,
+       -321.6,
+       31.93
+      ],
+      [
+       -469.1,
+       -302.1,
+       31.93
+      ],
+      [
+       -469.1,
+       -282.6,
+       31.93
+      ],
+      [
+       -469.1,
+       -263.1,
+       31.93
+      ],
+      [
+       -469.1,
+       -243.6,
+       31.93
+      ],
+      [
+       -488.92,
+       -243.6,
+       31.93
+      ],
+      [
+       -508.74,
+       -243.6,
+       31.93
+      ],
+      [
+       -528.56,
+       -243.6,
+       31.93
+      ],
+      [
+       -548.38,
+       -243.6,
+       31.93
+      ],
+      [
+       -568.2,
+       -243.6,
+       31.93
+      ],
+      [
+       -568.2,
+       -263.1,
+       31.93
+      ],
+      [
+       -568.2,
+       -282.6,
+       31.93
+      ],
+      [
+       -568.2,
+       -302.1,
+       31.93
+      ],
+      [
+       -568.2,
+       -321.6,
+       31.93
+      ],
+      [
+       -568.2,
+       -341.1,
+       31.93
+      ]
+     ],
+     [
+      [
+       -550.5,
+       -323.7,
+       48.43
+      ],
+      [
+       -529.3,
+       -323.7,
+       48.43
+      ],
+      [
+       -508.1,
+       -323.7,
+       48.43
+      ],
+      [
+       -486.9,
+       -323.7,
+       48.43
+      ],
+      [
+       -486.9,
+       -302.8,
+       48.43
+      ],
+      [
+       -486.9,
+       -281.9,
+       48.43
+      ],
+      [
+       -486.9,
+       -261.0,
+       48.43
+      ],
+      [
+       -508.1,
+       -261.0,
+       48.43
+      ],
+      [
+       -529.3,
+       -261.0,
+       48.43
+      ],
+      [
+       -550.5,
+       -261.0,
+       48.43
+      ],
+      [
+       -550.5,
+       -281.9,
+       48.43
+      ],
+      [
+       -550.5,
+       -302.8,
+       48.43
+      ],
+      [
+       -550.5,
+       -323.7,
+       48.43
+      ]
+     ],
+     [
+      [
+       -547,
+       -320.2,
+       48.43
+      ],
+      [
+       -528.13,
+       -320.2,
+       48.43
+      ],
+      [
+       -509.27,
+       -320.2,
+       48.43
+      ],
+      [
+       -490.4,
+       -320.2,
+       48.43
+      ],
+      [
+       -490.4,
+       -301.63,
+       48.43
+      ],
+      [
+       -490.4,
+       -283.07,
+       48.43
+      ],
+      [
+       -490.4,
+       -264.5,
+       48.43
+      ],
+      [
+       -509.27,
+       -264.5,
+       48.43
+      ],
+      [
+       -528.13,
+       -264.5,
+       48.43
+      ],
+      [
+       -547.0,
+       -264.5,
+       48.43
+      ],
+      [
+       -547.0,
+       -283.07,
+       48.43
+      ],
+      [
+       -547.0,
+       -301.63,
+       48.43
+      ],
+      [
+       -547.0,
+       -320.2,
+       48.43
+      ]
+     ],
+     [
+      [
+       -537.4,
+       -310.7,
+       64.93
+      ],
+      [
+       -518.65,
+       -310.7,
+       64.93
+      ],
+      [
+       -499.9,
+       -310.7,
+       64.93
+      ],
+      [
+       -499.9,
+       -292.35,
+       64.93
+      ],
+      [
+       -499.9,
+       -274.0,
+       64.93
+      ],
+      [
+       -518.65,
+       -274.0,
+       64.93
+      ],
+      [
+       -537.4,
+       -274.0,
+       64.93
+      ],
+      [
+       -537.4,
+       -292.35,
+       64.93
+      ],
+      [
+       -537.4,
+       -310.7,
+       64.93
+      ]
+     ]
+    ]
+   }
   }
  ],
  "path": {
+  "before": [
+   {
+    "title": "Before the pyramids",
+    "at": [
+     11.6,
+     4.9
+    ],
+    "look": [
+     -3,
+     -1.2,
+     1.0
+    ],
+    "via": [],
+    "elements": [
+     "hut",
+     "newhut",
+     "court",
+     "settlers"
+    ],
+    "text": "You are in the highlands of Mexico, about 50 BCE. One day this valley will hold one of the greatest cities on earth, Teotihuacan. There is no pyramid yet, no great street. There are farms like this one. The lines of light far off show where the Pyramid of the Sun will rise.",
+    "know": "No source tells what stood on this very spot. The farm follows huts dug up at Cuanalan, a village in the same valley. The pyramid stood here one to three centuries later."
+   },
+   {
+    "title": "A house goes up",
+    "at": [
+     3.4,
+     -3.4
+    ],
+    "look": [
+     -1.0,
+     -7.2,
+     1.0
+    ],
+    "via": [],
+    "elements": [
+     "newhut",
+     "settlers"
+    ],
+    "text": "More families are coming, so a new hut goes up. Posts stand in the ground, with thin rods woven between them. The man presses wet mud onto the rods with his hands. The boy brings straw for the roof. A hut like this gives one family about 25 square metres.",
+    "know": "Size, poles and mud follow the huts of Cuanalan. At Teotihuacan itself no house of this time was found. They were probably built of things that rot. Roof and shape are ours."
+   },
+   {
+    "title": "Maize first",
+    "at": [
+     15.6,
+     -10.6
+    ],
+    "look": [
+     18.6,
+     -17.6,
+     0.6
+    ],
+    "via": [
+     [
+      6.5,
+      -2.8
+     ],
+     [
+      12.4,
+      -7.2
+     ]
+    ],
+    "elements": [
+     "field",
+     "settlers"
+    ],
+    "text": "Everything begins with maize. About 500 millimetres of rain fall here in a year, just enough for it. So people also turn to the springs. There are about 80 of them, down the valley, and the first canals may be as old as these fields.",
+    "know": "Rain, springs and early canals are from a study of water at Teotihuacan. The field, and the beans between the maize, are our guess."
+   },
+   {
+    "title": "Black glass",
+    "at": [
+     7.82,
+     10.39
+    ],
+    "look": [
+     5.7,
+     9.63,
+     0.55
+    ],
+    "via": [
+     [
+      12.4,
+      -7.2
+     ],
+     [
+      8.4,
+      -1.5
+     ],
+     [
+      8.2,
+      4.6
+     ]
+    ],
+    "elements": [
+     "stone-shop",
+     "settlers"
+    ],
+    "text": "This man works obsidian, a black glass that volcanoes make. It breaks into very sharp edges. He strikes long blades from a core, for knives and scrapers. Hills with obsidian are close by. Later, blades from this city will travel all over Mexico and beyond.",
+    "know": "Nine possible small workshops of this time are known, at the western edge of the settlement. That one stood here is our guess, and so is every piece on the mat."
+   },
+   {
+    "title": "The smoking mountain",
+    "at": [
+     6.4,
+     -1.66
+    ],
+    "look": [
+     11.8,
+     -10.05,
+     2.2
+    ],
+    "via": [
+     [
+      8.2,
+      4.6
+     ],
+     [
+      8.4,
+      1.0
+     ]
+    ],
+    "elements": [
+     "mountains",
+     "settlers"
+    ],
+    "text": "The old woman points to Popocatépetl, the smoking mountain. Its fire buried villages at its foot, with their houses and fields. Many who lost their homes may have come to this valley, and helped to make the town grow.",
+    "know": "When it happened is debated: some date the great eruption before this day, some about a century after it. One archaeologist thinks many fled here. Another sees no good evidence of people coming from far away.",
+    "lens": 1.9
+   },
+   {
+    "title": "The first small temple",
+    "at": [
+     -503.4,
+     -285.4
+    ],
+    "look": [
+     -519,
+     -293,
+     2.4
+    ],
+    "via": [],
+    "elements": [
+     "first-temple",
+     "hill-people"
+    ],
+    "text": "Now you stand where the Pyramid of the Sun will be. The lines of light climb 66 metres above you. Today there is only a low building, faced with round stones. People already come here for something holy. One day the great pyramid will cover it all.",
+    "know": "Such a small building and a wall more than 13.5 m long were found under the pyramid. How old they are is not clear. What stood on top, and what people did here, is our guess.",
+    "far": true
+   },
+   {
+    "title": "Twenty thousand people",
+    "at": [
+     -107.6,
+     85.7
+    ],
+    "look": [
+     -122,
+     101,
+     2.2
+    ],
+    "via": [],
+    "elements": [
+     "first-town",
+     "next-homes",
+     "ground"
+    ],
+    "text": "These are the next houses, and there are many more. Look at the smoke over the plain. Within a hundred years, this becomes a town of at least 20,000 people. Why here? Some say war, some trade, some a new faith and able leaders.",
+    "know": "The number of people and the size, 6 to 8 square kilometres, are estimates from pots found on the ground. The huts, the fields and the neighbours you see are our guess.",
+    "far": true
+   }
+  ],
   "complete": [
    {
     "title": "The main court",
@@ -1138,16 +2975,165 @@
     ]
    },
    {
+    "title": "The red mountain",
+    "at": [
+     -699,
+     -258
+    ],
+    "look": [
+     -602,
+     -292,
+     29
+    ],
+    "via": [],
+    "above": 70,
+    "elements": [
+     "sun-pyramid",
+     "square-people"
+    ],
+    "text": "This is the Pyramid of the Sun, one of the largest buildings of its time. It stands 66 metres high, faced with volcanic stone and thick plaster. The Aztecs found it in ruins and gave it its name. What its builders called it, nobody knows. Its red colour is our guess, after the painted walls of this city.",
+    "know": "The size, the four stages, the plaster and the platforms in front come from the archaeologist Alejandro Sarabia. The width of the stairs and the pattern of the platforms are ours.",
+    "shows": [
+     {
+      "on": "It stands 66",
+      "look": [
+       -530,
+       -292,
+       62
+      ],
+      "lens": 1.5
+     }
+    ]
+   },
+   {
+    "title": "Gifts under the mountain",
+    "at": [
+     -668.5,
+     -276.5
+    ],
+    "look": [
+     -656,
+     -281.5,
+     3.2
+    ],
+    "via": [
+     [
+      -690,
+      -262
+     ]
+    ],
+    "elements": [
+     "sun-pyramid"
+    ],
+    "text": "Stone cats and feathered serpents look out from the front. Before the building began, people laid gifts in the ground. Among them were a face carved from green stone, eleven pots with the face of the rain god, and the bones of an eagle. They buried people here too. Of four graves that were found, three held children. No grave of a ruler has been found.",
+    "know": "Stone cats, feathered serpents and wall paintings were found at these platforms. The heads you see are our own shapes, and so are their number and places.",
+    "shows": [
+     {
+      "on": "Stone cats and",
+      "look": [
+       -656,
+       -281.5,
+       2.5
+      ],
+      "lens": 2.0
+     }
+    ]
+   },
+   {
+    "title": "The old god of fire",
+    "at": [
+     -532.9,
+     -290.2,
+     65.1
+    ],
+    "look": [
+     -529.0,
+     -292.7,
+     66.254
+    ],
+    "via": [],
+    "above": 95,
+    "elements": [
+     "sun-top",
+     "sun-priests"
+    ],
+    "text": "We are on the top. An old man of stone carries a bowl of fire on his head. In 2012 archaeologists found such a figure here, in a pit, together with two tall slabs of green stone. They were buried about the year 500. This priest scatters with one hand and holds a bag in the other, like the priests on a wall of the house we came from.",
+    "know": "The figure was 58 cm high and weighed about 190 kg. He is the old god of fire, whom the Aztecs later called Huehueteotl. That a temple stood here is likely; its look is ours.",
+    "shows": [
+     {
+      "on": "An old man",
+      "look": [
+       -529.2,
+       -292.4,
+       66.154
+      ],
+      "lens": 2.4
+     },
+     {
+      "on": "In 2012 archaeologists",
+      "look": [
+       -526.2,
+       -287.2,
+       66.304
+      ],
+      "lens": 1.6
+     },
+     {
+      "on": "This priest",
+      "look": [
+       -529.5,
+       -294.6,
+       66.454
+      ],
+      "lens": 1.7
+     }
+    ]
+   },
+   {
+    "title": "The city at your feet",
+    "at": [
+     -535.6,
+     -290.5
+    ],
+    "look": [
+     -770,
+     40,
+     -10
+    ],
+    "via": [],
+    "elements": [
+     "sun-top",
+     "great-street",
+     "moon-pyramid",
+     "neighbours"
+    ],
+    "text": "Now look out. The great street runs for more than two kilometres, straight through the city. At its end stands the Pyramid of the Moon. Most people live in walled houses, side by side, and each house holds several families. About fifty years from now the heart of the city will burn. We go back to one of those houses, to see what its people painted.",
+    "know": "The line of the street and the places of the pyramids are measured. The houses are drawn as a pattern, not from a plan.",
+    "shows": [
+     {
+      "on": "At its end",
+      "look": [
+       -770,
+       470,
+       15
+      ],
+      "lens": 2.0
+     }
+    ]
+   },
+   {
     "title": "The water mountain",
     "at": [
-     12.4,
-     9
+     13.5,
+     8.5
     ],
     "look": [
      15.8,
-     9.6,
-     1.5
+     8.6,
+     1.1
     ],
+    "lens": 1.2,
+    "eye": 1.9,
     "via": [
      [
       5,
@@ -1174,7 +3160,8 @@
      "mural-portico2-3"
     ],
     "text": "Small painted people play and swim around a mountain of water. The scholar who named it saw the paradise of the rain god. Others see a feast, a great ball game, or even a sacrifice. Nobody has settled it. These are photographs of the real wall. Where the paint is lost, we leave plain red.",
-    "know": "The painting survives in part. What it means is debated."
+    "know": "The painting survives in part. What it means is debated.",
+    "above": 75
    },
    {
     "title": "What the players say",
@@ -1189,6 +3176,7 @@
     ],
     "via": [],
     "lens": 1.6,
+    "eye": 1.9,
     "elements": [
      "mural-portico2-3"
     ],
@@ -1678,6 +3666,94 @@
    "cite": "\"Teotihuacan\", Heilbrunn Timeline of Art History, The Metropolitan Museum of Art",
    "url": "https://www.metmuseum.org/de/essays/teotihuacan",
    "note": "Read with a web reader, 29 December 2026."
+  },
+  {
+   "id": "cowgill2015",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "George L. Cowgill, Ancient Teotihuacan, Cambridge University Press, 2015, chapter 4, \"Teotihuacan Takes Off: 100-1 BCE\"",
+   "url": "https://doi.org/10.1017/CBO9781139046817.004",
+   "note": "Size, people, workshops and the first public buildings of the last century BCE."
+  },
+  {
+   "id": "manzanilla2022",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Linda R. Manzanilla, chapter 7 in From House Societies to States, 2022",
+   "url": "https://www.iia.unam.mx/sites/default/files/2025-10/2022_Manzanilla-Chapter-7-in-From-House-%20Societies-to-States.pdf",
+   "note": "Huts, courts and pits of Cuanalan in the same valley, and the people who came after the eruption."
+  },
+  {
+   "id": "siebe1996",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Claus Siebe and others, \"Repeated volcanic disasters in Prehispanic time at Popocatépetl, central Mexico\", Geology 24, 1996",
+   "url": "https://doi.org/10.1130/0091-7613(1996)024%3C0399:RVDIPT%3E2.3.CO;2",
+   "note": "Dates the great eruption by charcoal; buried fields, houses and tools. Claims no direct link with the growth of Teotihuacan."
+  },
+  {
+   "id": "tetimpa1998",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Mexico’s Pompeii\" on Tetimpa, Archaeology magazine, abstract, 1998",
+   "url": "https://archive.archaeology.org/9807/abstracts/volcano.html",
+   "note": "Houses of poles and mud round a court, small shrines in the shape of a smoking volcano, buried by ash about 80 CE."
+  },
+  {
+   "id": "evansnichols2016",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Susan Toby Evans and Deborah L. Nichols, \"Water Temples and Civil Engineering at Teotihuacan\", 2016",
+   "url": "https://anth.la.psu.edu/wp-content/uploads/sites/3/2022/06/Evans-Nichols-2016-Water-temples-Teotihuacan.pdf",
+   "note": "Rain, springs, early canals, and maize as the main crop."
+  },
+  {
+   "id": "gvp",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Smithsonian Institution, Global Volcanism Program, \"Iztaccihuatl\"",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=341082",
+   "note": "Position and height."
+  },
+  {
+   "id": "popowiki",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikipedia, \"Popocatépetl\"",
+   "url": "https://en.wikipedia.org/wiki/Popocat%C3%A9petl",
+   "note": "Position, height, and dates of the great eruptions."
+  },
+  {
+   "id": "firegod2013",
+   "cite": "Archaeology Magazine, \"Fire God Found at the Pyramid of the Sun\", 14 February 2013",
+   "url": "https://archaeology.org/news/2013/02/14/130214-mexico-teotihuacan-fire-god/",
+   "note": "The find on the top of the pyramid.",
+   "tier": "press",
+   "opened": "yes"
+  },
+  {
+   "id": "opinion2013",
+   "cite": "La Opinión, on the figure of Huehuetéotl found at the Pyramid of the Sun, February 2013",
+   "url": "https://laopinion.com/?p=335333",
+   "note": "Sizes of the figure and the slabs, in Spanish.",
+   "tier": "press",
+   "opened": "yes"
+  },
+  {
+   "id": "under2012",
+   "cite": "Archaeology Magazine, \"Under the Pyramid of the Sun\", March/April 2012",
+   "url": "https://archaeology.org/issues/march-april-2012/digs-discoveries/under-the-pyramid-of-the-sun/",
+   "note": "The gifts laid down before the building began, and the burials.",
+   "tier": "press",
+   "opened": "yes"
+  },
+  {
+   "id": "sugiyama2013",
+   "cite": "Nawa Sugiyama, Saburo Sugiyama and Alejandro Sarabia, \"Inside the Sun Pyramid at Teotihuacan, Mexico: 2008-2011 Excavations and Preliminary Results\", Latin American Antiquity 24, 2013",
+   "url": "https://www.cambridge.org/core/journals/latin-american-antiquity/article/inside-the-sun-pyramid-at-teotihuacan-mexico-20082011-excavations-and-preliminary-results/4232E8BB232F387DD12FF3516A9C4EA6",
+   "note": "Read as a summary: the pyramid about 170 to 310 CE, and a tunnel made by people under it, about 140 to 240 CE.",
+   "tier": "scholarly",
+   "opened": "excerpt"
   }
  ],
  "guide": {
@@ -1686,6 +3762,16 @@
   "pace": 0.84,
   "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
   "respell": {
+   "50 BCE": "fifty B C",
+   "500 millimetres": "five hundred millimetres",
+   "66 metres": "sixty six metres",
+   "20,000": "twenty thousand",
+   "25 square": "twenty five square",
+   "about 80": "about eighty",
+   "Cuanalan": "Kwanalan",
+   "13.5 m": "thirteen and a half metres",
+   "6 to 8": "six to eight",
+   "Popocatépetl": "Popocatepetl",
    "600": "six hundred",
    "100,000": "one hundred thousand",
    "900": "nine hundred",
@@ -1694,7 +3780,258 @@
    "2007": "two thousand seven",
    "1940": "nineteen forty",
    "1942": "nineteen forty two",
-   "Agustín": "Agusteen"
+   "Agustín": "Agusteen",
+   "2012": "twenty twelve",
+   "500.": "five hundred.",
+   "190 kg": "one hundred and ninety kilos",
+   "58 cm": "fifty eight centimetres"
   }
- }
+ },
+ "crews": [
+  {
+   "name": "priests",
+   "element": "sun-priests",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -529,
+    -292
+   ],
+   "near": 160,
+   "who": [
+    [
+     "priest",
+     -529.35,
+     -294.35,
+     65.104,
+     1.75
+    ],
+    [
+     "keeper",
+     -527.4,
+     -291.8,
+     65.104,
+     3.0
+    ]
+   ]
+  },
+  {
+   "name": "settlers",
+   "element": "settlers",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    2,
+    0
+   ],
+   "near": 330,
+   "who": [
+    [
+     "dauber",
+     0.928,
+     -9.12,
+     -0.32,
+     -2.982
+    ],
+    [
+     "boy",
+     1.2,
+     -5,
+     -0.32,
+     -2.246
+    ],
+    [
+     "grinder",
+     -1.3,
+     -0.5,
+     -0.32,
+     -0.188
+    ],
+    [
+     "girl",
+     0.35,
+     2,
+     -0.32,
+     -0.608
+    ],
+    [
+     "elder",
+     9.6,
+     -4.6,
+     -0.32,
+     -0.998
+    ],
+    [
+     "water",
+     10.8,
+     1.2,
+     -0.32,
+     -3.051
+    ],
+    [
+     "knapper",
+     5.327,
+     9.536,
+     -0.3,
+     0.362
+    ],
+    [
+     "sower",
+     18.2,
+     -15.6,
+     -0.29,
+     -1.571
+    ],
+    [
+     "dog",
+     2.6,
+     -2.7,
+     -0.32,
+     0.415
+    ],
+    [
+     "turkey",
+     -3.4,
+     1.1,
+     -0.32,
+     0.496
+    ],
+    [
+     "turkey",
+     -4.3,
+     0.1,
+     -0.32,
+     -2.419
+    ],
+    [
+     "turkey",
+     -2.7,
+     3.7,
+     -0.32,
+     1.125
+    ]
+   ]
+  },
+  {
+   "name": "settlers",
+   "element": "hill-people",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -514,
+    -292
+   ],
+   "near": 200,
+   "who": [
+    [
+     "elder",
+     -509.9,
+     -290.7,
+     -1.026,
+     -2.951
+    ],
+    [
+     "water",
+     -510.5,
+     -292.7,
+     -1.026,
+     3.105
+    ],
+    [
+     "dauber",
+     -516.1,
+     -298.6,
+     -1.026,
+     1.571
+    ]
+   ]
+  },
+  {
+   "name": "settlers",
+   "element": "next-homes",
+   "phases": [
+    "before"
+   ],
+   "at": [
+    -112,
+    91
+   ],
+   "near": 200,
+   "who": [
+    [
+     "water",
+     -105.5,
+     85.5,
+     -0.31,
+     2.544
+    ],
+    [
+     "grinder",
+     -114.2,
+     92.5,
+     -0.31,
+     -0.559
+    ],
+    [
+     "girl",
+     -111.7,
+     93.6,
+     -0.31,
+     -2.627
+    ],
+    [
+     "boy",
+     -108.4,
+     91.8,
+     -0.31,
+     2.709
+    ],
+    [
+     "elder",
+     -119.5,
+     95.2,
+     -0.31,
+     -0.533
+    ],
+    [
+     "sower",
+     -103,
+     92.5,
+     -0.31,
+     2.322
+    ],
+    [
+     "dog",
+     -110.4,
+     88.4,
+     -0.31,
+     -0.418
+    ],
+    [
+     "turkey",
+     -116.5,
+     89.5,
+     -0.31,
+     -2.356
+    ],
+    [
+     "turkey",
+     -117.6,
+     90.6,
+     -0.31,
+     -0.785
+    ],
+    [
+     "turkey",
+     -109.4,
+     96.4,
+     -0.31,
+     2.196
+    ]
+   ]
+  }
+ ]
 }
