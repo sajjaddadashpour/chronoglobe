@@ -3010,6 +3010,8 @@
     ],
     "via": [],
     "above": 70,
+    "secs": 16,
+    "by": [[4.5, 0.2, 3.9], [-1, 1, 9], [-60, 40, 42], [-330, -55, 72], [-560, -72, 60], [-678, -112, 44], [-708, -180, 24], [-705, -232, 8]],
     "elements": [
      "sun-pyramid",
      "square-people"
@@ -3076,6 +3078,8 @@
     ],
     "via": [],
     "above": 95,
+    "secs": 13,
+    "by": [[-682, -279, 7], [-704, -287, 30], [-700, -291, 66], [-640, -291, 90], [-575, -290.5, 82]],
     "elements": [
      "sun-top",
      "sun-priests"
@@ -3184,7 +3188,9 @@
     ],
     "text": "Small painted people play and swim around a mountain of water. The scholar who named it saw the paradise of the rain god. Others see a feast, a great ball game, or even a sacrifice. Nobody has settled it. These are photographs of the real wall. Where the paint is lost, we leave plain red.",
     "know": "The painting survives in part. What it means is debated.",
-    "above": 75
+    "above": 75,
+    "secs": 15,
+    "by": [[-541, -276, 71.5], [-524, -254, 78], [-430, -212, 74], [-230, -125, 50], [-60, -20, 28], [8, 15, 15], [12.3, 13.2, 8], [12.4, 12.2, 4.4], [12.4, 11, 2.4], [12.4, 9.5, 2.15]]
    },
    {
     "title": "What the players say",
