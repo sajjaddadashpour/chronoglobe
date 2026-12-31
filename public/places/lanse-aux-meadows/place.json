@@ -6,7 +6,7 @@
  "name": "L'Anse aux Meadows",
  "site": "L'Anse aux Meadows",
  "summary": "A base camp on the northern tip of Newfoundland, Canada. In 1021, Norse people from Greenland lived here in halls of turf, to explore and to fetch wood. It is the first place in the Americas where we can prove that Europeans lived.",
- "reviewed": null,
+ "checked_by_us": null,
  "frame": {
   "_doc": "Plan axes in metres: x to the east, y to the north, z up from the terrace of the halls. The zero point is the spot in the bog where the dated wood lay.",
   "origin": {

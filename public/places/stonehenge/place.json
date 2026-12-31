@@ -6,7 +6,7 @@
  "name": "Stonehenge",
  "site": "Stonehenge",
  "summary": "Stonehenge, a circle of great stones in the south of England, on the shortest day of the year, about 2500 BCE. Begin among the finished stones at sunset, then meet their builders in the village where they feast on pigs from all over Britain.",
- "reviewed": "2026-12-28",
+ "checked_by_us": "2026-12-28",
  "frame": {
   "_doc": "x to true east, y to true north. The village and the stones lie 2.8 km apart and are shown one at a time, each on its own plan.",
   "origin": {

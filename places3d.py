@@ -64,6 +64,17 @@ def link(url, text):
     return f'<a href="{E(url)}">{text}</a>' if url else text  # a source on paper only has no address
 
 
+def review_note(p):
+    """Who has looked at this place. `checked_by_us` is our own work; only `expert_reviews` names people from outside, who agreed to it."""
+    ours = p.get('checked_by_us', p.get('reviewed'))  # `reviewed` is the old name, still used in places that are being built
+    own = f'We last checked it ourselves on {ours}. ' if ours else ''
+    seen = p.get('expert_reviews') or []
+    if not seen:
+        return ('<h2>Who has checked this</h2><p>' + own + 'No outside expert has reviewed this place yet. The labels are our own reading of the sources.</p>')
+    rows = ''.join(f'<li>{E(r["name"])}, {E(r["role"])}, {E(r["date"])}. Looked at: {E(r["scope"])}</li>' for r in seen)
+    return f'<h2>Who has checked this</h2><p>{own}Reviewed by experts from outside:</p><ul>{rows}</ul>'
+
+
 def about(p, url):
     src = {s['id']: s for s in p['sources']}
     rows = ''.join(
@@ -80,7 +91,7 @@ def about(p, url):
             f'<h2>Phases</h2><ul>{phases}</ul><h2>Every part, its label and its sources</h2>'
             f'<table><tr><th>Part</th><th>Label</th><th>What the sources say</th></tr>{rows}</table>'
             f'<h2>Left out</h2><ul>{left}</ul><h2>Sources</h2><ol>{sources}</ol>'
-            + cite.cite_block(f'{p["name"]} in 3D', url, p['reviewed']))
+            + review_note(p) + cite.cite_block(f'{p["name"]} in 3D', url, p.get('checked_by_us', p.get('reviewed'))))
 
 
 def page(slug):

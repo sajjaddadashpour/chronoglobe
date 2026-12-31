@@ -6,7 +6,7 @@
  "name": "Carthage",
  "site": "Carthage",
  "summary": "Carthage, in what is now Tunisia, about 150 BCE: a round harbour for warships, hidden behind a double wall, in a city that had promised Rome to keep only ten.",
- "reviewed": null,
+ "checked_by_us": null,
  "frame": {
   "_doc": "Plan axes in metres: x to the east, y to the north, z up from the sea of 150 BCE, about half a metre below ours. The zero point is the middle of the round harbour’s island.",
   "origin": {

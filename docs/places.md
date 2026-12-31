@@ -311,6 +311,10 @@ phases and sources from it, so a correction shows in both.
   offers **Watch the story**. Link to a phase from a story with the permanent address.
 - `frame`: plan metres, x to plan east, y to plan north, z up from the court, with the origin in
   latitude and longitude and the turn from true north.
+- `checked_by_us`: the day we last compared the place with its sources ourselves, or null. It is not a review by an expert.
+- `expert_reviews` (optional): people from outside who looked at the place, each with `name`, `role`, `date` and `scope` (what they looked at).
+  Add somebody only when they agreed to be named, and never write `scope` wider than what they really checked. While the list is
+  empty, the page says that no outside expert has reviewed the place yet.
 
 ### The first stops
 

@@ -6,7 +6,7 @@
  "name": "Machu Picchu",
  "site": "Machu Picchu",
  "summary": "High in the Andes of Peru, on a June morning about 1450. The Inca king who built this mountain city as his country house is away, as he is most of the year. Meet the people from all over the empire who keep it ready for him.",
- "reviewed": "2026-12-28",
+ "checked_by_us": "2026-12-28",
  "frame": {
   "_doc": "x to true east, y to true north, z in metres above 2,433 m.",
   "origin": {
