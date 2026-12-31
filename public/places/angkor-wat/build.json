@@ -2,12 +2,12 @@
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
   "public/places/angkor-wat/place.json": "150d8bed08e5a1ce52596209ee503e5329f6f21e3dad4ea1a4f6baf0afa94e05",
-  "tools/places/lib.mjs": "7229ee3011570398cddf968ea7636abb1cd61adf76b4e76fe82d6100a7e740c1",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/angkor-wat/model.mjs": "cbc8386ae1de80a416a81cad40eebb9aa4580ae1aaf8c024c4e0dbf700926579",
   "tools/places/angkor-wat/garden.mjs": "f12fb99f7e56abd10977f65cb29b5376878d37a67939aadcf20a386c5ae1a3b9",
   "tools/places/angkor-wat/terrain.json": "14ebcec3832febbad5affaa26af213101d9e2a7dbe92100eac4847ad23240fee",
-  "public/places/angkor-wat/reliefs.json": "8c0f5f1aa7d4bec7b83d7fc34739a7b3c61611ad58d4c8d34f7bae55ecbe9403",
+  "public/places/angkor-wat/reliefs.json": "8e108e2522827761eb36d093de2210ba9bf30c1a227e798dbc1cc6c54fbd7860",
   "tools/places/angkor-wat/around.mjs": "d799dde686e2978a7d7bd798ba6025fc8d6718ad27030259f8fb4bf42c70ee63",
   "tools/places/angkor-wat/captions.json": "825ffc52f35cbd7ab7d8078776b149a99827a4fec2afe5e3f1922ed163d89792",
   "tools/places/angkor-wat/captions.mjs": "90896ffcd5b99c28b136f67272d59e3b636a50cf2355e7311b5a55441e1d87fa",
@@ -50,10 +50,10 @@
     "trees"
    ],
    "triangles": 18349105,
-   "bytes": 4499068,
-   "shape": "23d7c7f392c918b4b2800cbeaf1c77a2ca07389f670e8f532a0c6f8a649d2c50",
+   "bytes": 4229924,
+   "shape": "56ff90a7a217b902fb512977be87dc736faa7d4379c63d66de59197078ce5a18",
    "files": {
-    "model-procession.glb": "13b3cee978d0489afa7d2a225320e049a0dbf7222fa2ea0c2e0188bf78cfcc77",
+    "model-procession.glb": "acf14ff19e8361cc99724e472c1363c006a67b3934cd0a91772722656d93fb0b",
     "walk-procession.json": "d683306ac0eaaf97a6ead1f8f5fa717a46d1fe996f31080b102402a2bd973f07"
    }
   }

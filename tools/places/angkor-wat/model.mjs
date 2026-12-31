@@ -143,8 +143,8 @@ export function build(S) {
   }
   // Captions: text, left edge from the left of its panel, top above the foot of the carving, size of the letters.
   if (S.has('captions')) {
-    const left = Object.fromEntries(own), put = (n, x, up, s = .04) => caption(S, n, x, y - .004, z0 + up, s);
-    put(2, kx - captionWide(2, .03) - .03, 1.96, .03); put(10, left['chief-a'] + 1.75, 1.62); put(12, left['chief-b'] + .07, 1.72); put(17, left['chief-d'] + .5, 1.5);
+    const left = Object.fromEntries(own), put = (n, x, up, s = .04) => caption(S, n, x, y - .006, z0 + up, s);
+    put(2, kx + .03, 1.95, .03); put(10, left['chief-a'] + 1.75, 1.62); put(12, left['chief-b'] + .07, 1.72); put(17, left['chief-d'] + .5, 1.5);
     put(23, left['chief-c'] + 1.35, 1.72); put(27, left['riders-b'] + .75, 1.72, .05); put(28, left.officer + 1.42, 1.6);
   }
 
