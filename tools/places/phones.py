@@ -9,7 +9,7 @@ from PIL import Image
 HOME = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'public', 'places')
 Image.MAX_IMAGE_PIXELS = None
 QUALITY = {'colour': 82, 'hollow': 50, 'relief-colour': 72, 'relief-form': 70, 'people-colour': 84, 'people-form': 58, 'crew-letters-form': 60, 'crew-letters-colour': 72}
-TIGHT = {'amarna': {'crew-royal-colour': 66, 'crew-royal-form': 64}, 'one-hill': {'slope-x': 50, 'slope-y': 50, 'colour': 66, 'hollow': 38}, 'changan': {'slope-x': 47, 'slope-y': 47, 'colour': 70, 'hollow': 36, 'people-form': 46, 'people-colour': 76}}  # a place so full that its phone pictures must be smaller
+TIGHT = {'amarna': {'crew-royal-colour': 66, 'crew-royal-form': 64}, 'one-hill': {'slope-x': 48, 'slope-y': 48, 'colour': 64, 'hollow': 38, 'more-slope-x': 32, 'more-slope-y': 32, 'more-colour': 50, 'more-hollow': 30}, 'changan': {'slope-x': 47, 'slope-y': 47, 'colour': 70, 'hollow': 36, 'people-form': 46, 'people-colour': 76}}  # a place so full that its phone pictures must be smaller
 
 
 def main(names):

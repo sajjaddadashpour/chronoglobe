@@ -636,6 +636,12 @@ shell of rock, such as the cave, is hidden under single beds.
 - Far houses are five shapes drawn many times; only those within 18 m of the guided way are built one by one. This place is close to the phone limit, so its small surface pictures are saved at a lower quality (`phones.py`).
 - Pictures of a stop need time for the figures: they come only once `fine-<phase>.webp` matches the model.
 
+### Ruins that stand a close look (`tools/places/one-hill/ruin.mjs`, `burnt.py`)
+- `burnt.py` draws two surfaces, a bed of ash and charred wood, into `surfaces/more-*.webp`. The viewer joins them to the first fifteen: one picture may not be taller than 16,383 pixels, so a place can have a second set.
+- `lying` (a cracked, charred beam), `litter` (small broken things), `heaps` (drifts of ash), `courses` (a broken wall of laid stones), `skinOf` (what is left of its plaster), `crown` (loose stones along a broken top), `FARRUIN` (a whole burnt house in one piece, for afar).
+- A broken wall needs its thickness and a solid core set well behind its face, or one sees through it. Ash thins out under the ground at its edge; a cut edge looks like paper.
+- `box` floors are cut up only where something is missing: cut everywhere, the steps of one court were 1.2 million faces.
+
 ## One Hill, the seventh age: the return and the second Temple, told as 407 BCE
 
 - `return.mjs` holds it. The second Temple is drawn by the first Temple's own builders through a stage that leaves out bronze, gold and carving and lays a row of timber after every three rows of stone (Ezra 6). Its size and look are ours;
@@ -917,3 +923,11 @@ The first stops say where this is, who built it and why.
 - Loose hair, threads and feathers need a smooth shape for the light figure (`under`, made by `wrap()`), or the picture breaks up into thousands of scraps.
 - Points that lie on each other must be made one (`whole()`) before a shape is made lighter.
 - A thin collar or cloth on skin needs its light shape a centimetre out, or the lighter body hides it.
+
+## Where every copy stands (`stock` in `render.mjs`)
+Trees, stones and houses that repeat are stored once and drawn many times. Which copies are drawn near, far or not at all changes as the visitor moves.
+- Where a copy stands goes to the graphics card once, as one picture of numbers (`tStock`). While the visitor moves only the numbers of the copies change (`ids`), and only those that differ. Before, every list of positions was written again: 13,551 writes and 56 MB in one flight of 77 pictures; now 159.
+- `getMatrixAt` of such a crowd reads the stock; its own matrix list holds a single entry.
+- On a touch screen a new time is fetched first, then the old one is let go, then the new one is unpacked (`ready`, `leave`). Pictures are unpacked one at a time.
+- A visit on a phone that ended without a goodbye makes the next one lighter for a week (`cg_open`, `cg_light` in the browser's own storage; nothing is sent).
+- Measured in desktop WebKit and Chromium. Whether it ends the closing on a real iPhone is not confirmed yet.

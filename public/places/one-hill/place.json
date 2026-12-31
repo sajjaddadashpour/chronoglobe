@@ -61,7 +61,8 @@
     "warren",
     "motza"
    ],
-   "picture": "ages/hill.webp"
+   "picture": "ages/hill.webp",
+   "invite": "the hill before anyone built on it"
   },
   {
    "id": "town",
@@ -101,7 +102,8 @@
     "neaehl",
     "refaim"
    ],
-   "picture": "ages/town.webp"
+   "picture": "ages/town.webp",
+   "invite": "the first town, and its spring"
   },
   {
    "id": "letters",
@@ -141,7 +143,8 @@
     "naaman-shephelah",
     "it-is-there"
    ],
-   "picture": "ages/letters.webp"
+   "picture": "ages/letters.webp",
+   "invite": "letters sent to Egypt from here"
   },
   {
    "id": "threshing",
@@ -182,7 +185,8 @@
     "kjv",
     "rodwell"
    ],
-   "picture": "ages/threshing.webp"
+   "picture": "ages/threshing.webp",
+   "invite": "a threshing floor, and a king"
   },
   {
    "id": "temple",
@@ -223,7 +227,8 @@
     "first-temple-dates",
     "rodwell"
    ],
-   "picture": "ages/temple.webp"
+   "picture": "ages/temple.webp",
+   "invite": "the first Temple, on a feast day"
   },
   {
    "id": "city",
@@ -264,11 +269,12 @@
     "ahiel-house",
     "vanilla"
    ],
-   "picture": "ages/city.webp"
+   "picture": "ages/city.webp",
+   "invite": "the last years of that city"
   },
   {
    "id": "fallen",
-   "name": "After the fire",
+   "name": "After Babylon’s fire",
    "from": -587,
    "to": -521,
    "year": -586,
@@ -305,7 +311,8 @@
     "collapse",
     "exile-land"
    ],
-   "picture": "ages/fallen.webp"
+   "picture": "ages/fallen.webp",
+   "invite": "the summer after the fire"
   },
   {
    "id": "return",
@@ -345,7 +352,8 @@
     "population",
     "kjv"
    ],
-   "picture": "ages/return.webp"
+   "picture": "ages/return.webp",
+   "invite": "the people who came back"
   },
   {
    "id": "lights",
@@ -385,7 +393,8 @@
     "josephus-12",
     "geva-2018"
    ],
-   "picture": "ages/lights.webp"
+   "picture": "ages/lights.webp",
+   "invite": "the first feast of lights"
   },
   {
    "id": "herod",
@@ -438,11 +447,12 @@
     "middot",
     "gospels"
    ],
-   "picture": "ages/herod.webp"
+   "picture": "ages/herod.webp",
+   "invite": "the Temple Jesus knew"
   },
   {
    "id": "ashes",
-   "name": "After the fire",
+   "name": "After Rome’s fire",
    "from": 70,
    "to": null,
    "year": 70,
@@ -496,7 +506,8 @@
     "street-stones",
     "burnt-house-src"
    ],
-   "picture": "ages/ashes.webp"
+   "picture": "ages/ashes.webp",
+   "invite": "an autumn after the second fire"
   }
  ],
  "evidence_kinds": {
@@ -12207,5 +12218,19 @@
     ]
    ]
   }
+ ],
+ "opens": "hill",
+ "story": [
+  "hill",
+  "town",
+  "letters",
+  "threshing",
+  "temple",
+  "city",
+  "fallen",
+  "return",
+  "lights",
+  "herod",
+  "ashes"
  ]
 }
