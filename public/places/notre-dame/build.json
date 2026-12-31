@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/notre-dame/place.json": "7a0ce9e09e67e22e817e9458dbb5500625b430ffdab2701f08a9a9b89f2765fd",
+  "public/places/notre-dame/place.json": "e6330abc0dcbff992c74f29c115131bf7368343a42c73f74924a80e408449291",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/notre-dame/model.mjs": "6970e04537411a77e9b51ce703766dc1e2ef4e06afbe7be33ef62d8d32c3bf48",
