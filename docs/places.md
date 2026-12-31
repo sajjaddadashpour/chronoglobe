@@ -157,7 +157,7 @@ stays exactly as it was.
 6. For walls of cut sods, add `sods: [length, growth]` to a material: the length of a sod in metres, and 1 where grass and moss live on it or 0 indoors. Give each
    corner `uv` as metres along the wall and courses up (13 cm each). Earth, roots, joints and the grass side that hangs over each joint are then drawn for every
    sod. `walls()` in L'Anse aux Meadows' `turf.mjs` also pushes each sod in or out in the shape itself, and `fringe()` hangs real blades out of joints and eaves.
-7. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`.
+7. Run `build.mjs`, which writes `nature-<phase>.bin.gz`, and `bake.py`, which copies the settings into `light.json`. A date with other land gives its own `nature` under `hours.<phase>.view` in `site.json`.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -165,14 +165,17 @@ stays exactly as it was.
 | `away` | height of the eye in metres from which no blade is drawn. From high up blades are smaller than a point and only sparkle | not set |
 | `green`, `straw`, `sedge` | colours of fresh, dry and bog growth. Change these first for another climate | late summer in the north |
 | `gust` | strength of the wind | `1` |
+| `level` | how bright the place's own pictures of turf (number 8) and soil (number 7) are on average. A place with pale pictures of its own needs its own numbers, or its grass land turns yellow | `[.13, .075]` |
+| `beyond` | how much of the grass goes on outside the map, 0 to 1. A map that ends above a deep valley needs `0`, or grass hangs in the air there | `1` |
 | `sea` | height of the sea in metres. Without it no beach gets wet | none |
 | `waves` | length (smaller is longer), steepness, unused, how far the swash climbs | `[.62, .30, 0, .10]` |
 | `brook`, `pool` | the same for flowing water (unused, steepness, speed, fineness across) and still water | |
 | `soak`, `deep` | what sea water swallows of red, green and blue in a metre, and its own colour | clear and cold |
 | `only` | `"water"`: only the water comes alive; the ground stays as the place draws it and no grass grows. The map of the ground can then be a stub | none |
 | `calm` | from 0 to 1, for harbours and lakes: no glitter far away, softer mirror images, hardly any foam | `0` |
+| `smooth` | from 0 to 1: a far shore is mirrored in the water only faintly. Without it, a shore some 50 m away can show as torn grey bars | `0` |
 | `lanes` | from 0 to 1: seen from high up, lanes of wind on the water and sparks of sun that swell and fade | `0` |
-| `peat`, `peatdeep` | the same for brook and pools. Lower numbers give clear water | brown bog water |
+| `peat`, `peatdeep` | the same for brook and pools. Lower numbers give clear water. Give the bed shingle and not much wet in the map, or puddles are drawn under the water | brown bog water |
 
 Cost: the code is about 30 KB (11 KB as sent), and the map 0.13 to 0.15 MB for each phase at 280 by 250 m. No pictures are added. The blades are worked out by the graphics
 card, in three rings round the visitor: about 0.6 million triangles near the feet are redrawn as the wind moves (0.07 million on a phone), and the
@@ -271,7 +274,10 @@ phases and sources from it, so a correction shows in both.
   one (it stood about here). Everything else a visitor sees without a line is an educated guess; list those parts in `guessed`,
   and their cards say so. For what is not built yet, give `to_come: true` and `rise`: thin lines of light in the air, upright at
   `posts` (`[[x, y], ...]`) between the heights `from` and `to`, and along the outline at each height in `rings`. They fade within 125 m (`near: [3, 9]` keeps them until 9 m, for a single house),
-  and nothing is drawn on the ground. Persepolis shows its terrace and great hall this way about 520 BCE.
+  and nothing is drawn on the ground. `lines` (`[[[x, y, z], ...], ...]`) adds lines of any shape, `far: [1100, 1900]` shows them from further away, and
+  `near` and `far` count for each mark on its own. For a thing whose remains nobody can see at this date or this spot (a guessed tent, rings in a tree), add `gone: true`: its card then says so.
+  `over` (0 to 1) says how strongly the lines show behind something close in front of them, such as trees: Machu Picchu's city before it was built is seen through the forest. Without it such lines are hidden.
+  `aloft: true` shows them during the opening flight too: Teotihuacan draws the pyramid to come this way about 50 BCE. Persepolis shows its terrace and great hall this way about 520 BCE.
 - `voices` (optional): recorded voices, played only when sound is on. Each has `file` (in the place's folder), `at`
   (plan metres), `reach` (metres) and `element`, the record that gives its sources, its label and, for a synthetic voice,
   says so. It may have `volume` (.5), `pause` (12 seconds between plays; less than 0 lets a murmur overlap itself), `phases`,
@@ -373,6 +379,13 @@ indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 f
   and earns nothing, so we read this as not asking for one (28 December 2026, not legal advice). Congress passed a new version of the
   law in December 2026: check it once it is in force. **Before the site earns money, get INAH's permit** (form INAH-01-004,
   tramites@inah.gob.mx), or take this place down. If INAH asks us to take it down earlier, we do.
+- **The Pyramid of the Sun from close by** (about 500 CE; `sun.mjs`, the priests in `priests.py`): the guide flies there from the porch of the house and back.
+  Sizes, four stages, plaster, the west stair and the platforms with stone heads follow Sarabia (2020); the offerings and the god of fire follow Sarabia and Sugiyama (2013) and news reports of the dig.
+  Guesses, labelled so: the red, the shape and size of the temple on top, how the heads were set, the fire on top, all people and their dress (after the painted priests of Room 2).
+  The find on top suggests the base of a temple, not its plan. "Pyramid of the Sun" is the Aztecs' name, not the builders'.
+- `settle()` in `sun.mjs` levels the ground under the square, for the walk and for the view from above alike: use the same land in `model.mjs` and `afar.mjs`.
+- `aloft.seen: [x, y, metres]`: within that ring the parts of `afar-<time>.glb` show for a walker too, so that one can look over the city from a height.
+- A coloured block right under a pale top shows through from 150 m away. Draw its sides only.
 - Nobody has listened to the whole guide, and no real phone was used.
 
 ## Amarna: sources and what still needs checking

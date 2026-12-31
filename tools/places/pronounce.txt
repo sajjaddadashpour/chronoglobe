@@ -4,6 +4,7 @@ ahten ˈ ɑ t ə n
 ahuramazda ə h ˌ ʊ ɹ ə m ˈ æ z d ə
 akhet ˈ ɑ k ə t
 akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
+alejandro ˌ ɑ l ə h ˈ ɑ n d ɹ O
 ancestors ˈ æ n s ˌ ɛ s t ə ɹ z
 anfu ɑ n f ˈ u
 animals ˈ æ n ə m ᵊ l z
@@ -12,6 +13,7 @@ antipas ˈ æ n t ə p ˌ æ s
 antiquities æ n t ˈ ɪ k w ə T i z
 apadana ˌ æ p ə d ˈ ɑ n ə
 appian ˈ æ p i ə n
+apu ˈ ɑ p u
 arabians ə ɹ ˈ A b j ə n z
 arabs ˈ ɛ ɹ ə b z
 arachosians ˌ æ ɹ ə k ˈ O ʒ ə n z
@@ -41,6 +43,7 @@ basins b ˈ A s ə n z
 baskets b ˈ æ s k ə t s
 bawuksamira b ə w ˌ ʊ k s ə m ˈ ɪ ɹ ə
 bayon b ˈ I ɑ n
+becomes b ᵻ k ˈ ʌ m z
 bedal b ə d ˈ ɑ l
 bedrooms b ˈ ɛ d ɹ ˌ u m z
 begins b ɪ ɡ ˈ ɪ n z
@@ -80,6 +83,7 @@ centuries s ˈ ɛ n ʧ ə ɹ i z
 chang'an ʧ ˌ ɑ ŋ ˈ ɑ n
 chariots ʧ ˈ ɛ ɹ i ə t s
 cheng ʧ ˈ ʌ ŋ
+chief's ʧ ˈ i f s
 chitragupta ʧ ˌ ɪ t ɹ ə ɡ ˈ ʊ p t ə
 chuke ʧ ˌ u k ˈ ʌ
 cilicians s ə l ˈ ɪ ʃ ə n z
@@ -87,6 +91,7 @@ cities s ˈ ɪ ɾ i z
 city's s ˈ ɪ T i z
 clerk's k l ˈ ɜ ɹ k s
 coedes s ˈ ɛ d ɛ s
+colonies k ˈ ɑ l ə n i z
 columns k ˈ ɑ l ə m z
 companions k ə m p ˈ æ n j ə n z
 completed k ə m p l ˈ i ɾ ᵻ d
@@ -119,6 +124,7 @@ dieulafoy d j ˌ ʊ l ə f w ˈ ɑ
 diodorus d ˌ I ə d ˈ ɔ ɹ ə s
 dirce d ˈ ɜ ɹ s i
 directed d ə ɹ ˈ ɛ k t ə d
+directions d ə ɹ ˈ ɛ k ʃ ə n z
 diviners d ə v ˈ I n ə ɹ z
 dna d ˌ i ˌ ɛ n ˈ A
 dogs d ˈ ɔ ɡ z
@@ -157,6 +163,7 @@ fathali f ˌ æ t h ə l ˈ i
 father's f ˈ ɑ ð ə ɹ z
 feng f ˈ ʌ ŋ
 ferdowsi f ˌ ɛ ɹ d O s ˈ i
+fireplaces f ˈ I ə ɹ p l ˌ A s ᵻ z
 floated f l ˈ O t ə d
 forests f ˈ ɔ ɹ ə s t s
 fountains f ˈ W n t ə n z
@@ -192,7 +199,10 @@ homelands h ˈ O m l ˌ æ n d z
 horse's h ˈ ɔ ɹ s ə z
 hour's ˈ W ə ɹ z
 hu h ˈ u
+huarcaya w ɑ ɹ k ˈ I ə
 huayna w ˈ I n ə
+huaytapallana w ˌ I t ə p ɑ j ˈ ɑ n ə
+huehueteotl w ˌ A w ə t ˈ A O t ə l
 hurst's h ˈ ɜ ɹ s t s
 hwahongmun h w ˌ ɑ h O ŋ m ˈ u n
 hyegyeong h j ˈ ɛ ɡ j ʌ ŋ
@@ -225,6 +235,7 @@ kuitems k ˈ Y t ə m z
 kuk k ˈ u k
 kurtash k ˈ ʊ ɹ t ɑ ʃ
 kurukshetra k ˌ ʊ ɹ ʊ k ʃ ˈ A t ɹ ə
+kwanalan k w ˌ ɑ n ɑ l ˈ ɑ n
 l'anse l ˈ æ n s
 lancel l ɑ n s ˈ ɛ l
 lanka l ˈ ɑ ŋ k ə
@@ -253,7 +264,11 @@ mau m ˈ W
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 memoirs m ˈ ɛ m w ˌ ɑ ɹ z
 mended m ˈ ɛ n d ᵻ d
+menegat m ˈ ɛ n ə ɡ ˌ ɑ t
+menegat's m ˈ ɛ n ə ɡ ˌ ɑ t s
 meritaten m ˌ ɛ ɹ ɪ t ˈ ɑ t ə n
+mi'kmaw m ˈ ɪ ɡ m W
+mi'sel m ˈ i s ə l
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
 ministers m ˈ ɪ n ə s t ə ɹ z
 minutes m ˈ ɪ n ə t s
@@ -313,8 +328,10 @@ phoenicians f ə n ˈ ɪ ʃ ə n z
 picchu p ˈ i k ʧ u
 pig's p ˈ ɪ ɡ z
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
+pillco p ˈ i l k O
 poems p ˈ O ə m z
 polybius p ə l ˈ ɪ b i ə s
+popocatepetl p ˌ O p ə k ə t ˈ ɛ p ɛ t ə l
 preseli p ɹ ə s ˈ ɛ l i
 prince's p ɹ ˈ ɪ n s ᵻ z
 prisoners p ɹ ˈ ɪ z ə n ə ɹ z
@@ -340,15 +357,20 @@ repairs ɹ ᵻ p ˈ ɛ ɹ z
 repeats ɹ ᵻ p ˈ i t s
 replaced ɹ ə p l ˈ A s t
 reporters ɹ ᵻ p ˈ ɔ ɹ ɾ ə ɹ z
+reports ɹ ə p ˈ ɔ ɹ t s
 researchers ɹ ˈ i s ˌ ɜ ɹ ʧ ə ɹ z
 reshef ɹ ˈ ɛ ʃ ɛ f
 restorers ɹ ᵻ s t ˈ ɔ ɹ ə ɹ z
 ringbauer ɹ ˈ ɪ ŋ b W ə ɹ
 rivera ɹ ɪ v ˈ ɛ ɹ ə
 rostam ɹ O s t ˈ ɑ m
+rualdo ɹ u ˈ ɑ l d O
 ruins ɹ ˈ u ˌ ɪ n z
+ruthmery ɹ ˈ u t m ə ɹ i
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
+salapunku s ˌ ɑ l ə p ˈ u ŋ k u
 salasel s ˌ ɑ l ɑ s ˈ ɛ l
+sarabia s ˌ ɑ ɹ ə b ˈ i ə
 sarsens s ˈ ɑ ɹ s ᵊ n z
 sasanian s ə s ˈ A n i ə n
 satraps s ˈ A t ɹ ˌ æ p s
@@ -362,6 +384,7 @@ seals s ˈ i l z
 season's s ˈ i z ᵊ n z
 settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
 seung s ˈ ʊ ŋ
+shanawdithit ʃ ˌ ɑ n ə d ˈ ɪ θ ɪ t
 shapur ʃ ɑ p ˈ ʊ ɹ
 shapur's ʃ ɑ p ˈ ʊ ɹ z
 shavadun ʃ ˌ ɑ v ə d ˈ u n
@@ -390,6 +413,7 @@ syllaeus s ᵻ l ˈ A ə s
 tamukkan t ˈ ɑ m ʊ k ˌ ɑ n
 tanit t ˈ ɑ n ɪ t
 taube t ˈ W b
+teotihuacan t ˌ A ə t ˌ i w ɑ k ˈ ɑ n
 terraces t ˈ ɛ ɹ ə s ᵻ z
 tetitla t ɛ t ˈ i t l ə
 thaiis θ ˈ A ə s
@@ -404,15 +428,18 @@ translated t ɹ ˈ æ n z l ˌ A T ᵻ d
 travellers t ɹ ˈ æ v ᵊ l ə ɹ z
 trilithon t ɹ ˈ I l ᵻ θ ˌ ɑ n
 tripods t ɹ ˈ I p ˌ ɑ d z
+tunki t ˈ u ŋ k i
 turfan t ˈ ʊ ɹ f ˌ ɑ n
 twenties t w ˈ ɛ n t i z
 ubaydu u b ˈ I d u
+ukuku u k ˈ u k u
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unesco j u n ˈ ɛ s k O
 unesco's j u n ˈ ɛ s k O z
 unloaded ʌ n l ˈ O d ᵻ d
 unrolled ə n ɹ ˈ O l d
 uprights ˈ ʌ p ɹ ˌ I t s
+urubamba ˌ u ɹ u b ˈ ɑ m b ə
 uvadaicaya ˌ u v ə d ˌ I ʧ ə j ˈ ɑ
 uzza ˈ u z ə
 vahyazdata v ˌ ɑ h j ə z d ˈ ɑ t ə
@@ -426,7 +453,9 @@ visits v ˈ ɪ z ɪ t s
 viziers v ə z ˈ ɪ ɹ z
 volumes v ˈ ɑ l j u m z
 waited w ˈ A ɾ ᵻ d
+wakanki w ɑ k ˈ ɑ ŋ k i
 wallace w ˈ ɔ l ə s
+wanders w ˈ ɑ n d ə ɹ z
 wanted w ˈ ɑ n t ᵻ d
 wants w ˈ ɑ n t s
 warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
@@ -434,12 +463,14 @@ washed w ˈ ɑ ʃ t
 weidao w ˌ A d ˈ W
 widths w ˈ ɪ d θ s
 workmen's w ˈ ɜ ɹ k m ə n z
+workshops w ˈ ɜ ɹ k ʃ ˌ ɑ p s
 xella ʃ ˈ ɛ l ə
 xerxes z ˈ ɜ ɹ k s i z
 xi'an ʃ ˌ i ˈ ɑ n
 xuanzong ʃ w ˌ ɑ n z ˈ ʊ ŋ
 yan j ˈ ɛ n
 yazdegerd j ˈ ɑ z d ə ɡ ˌ ɜ ɹ d
+year's j ˈ ɪ ɹ z
 yining j ˌ i n ˈ ɪ ŋ
 yong j ˈ O ŋ
 yongyeon j ˈ O ŋ j ˌ ʌ n
