@@ -30,9 +30,11 @@
    ]
   }
  },
+ "story": ["complete", "village", "before", "after"],
  "phases": [
   {
    "id": "before",
+   "invite": "the first ring, before the great stones",
    "name": "The first ring",
    "from": null,
    "to": -2536,
@@ -71,6 +73,7 @@
   },
   {
    "id": "village",
+   "invite": "the builders in their village",
    "name": "The village",
    "from": -2535,
    "to": -2500,
@@ -110,6 +113,7 @@
   },
   {
    "id": "complete",
+   "invite": "the great stones at sunset",
    "name": "The stones",
    "from": -2499,
    "to": -1501,
@@ -151,6 +155,7 @@
   },
   {
    "id": "after",
+   "invite": "what is left of the stones",
    "name": "The ruin",
    "from": -1500,
    "to": null,
@@ -2153,7 +2158,7 @@
      "valley",
      "people"
     ],
-    "text": "Three kilometres from the stones, in a valley by the river. It is the morning of the same day, and the sun has just come up behind you. This road of beaten flint leads from the river to a village of small houses. Its name today is Durrington Walls. The people here keep cattle and pigs, and their tools are made of stone and bone. Thousands may have gathered in this place in the middle of winter, to feast together and to help raise the great circle.",
+    "text": "Three kilometres from the stones, in a valley by the river. It is the morning of the shortest day of the year, and the sun has just come up behind you. This road of beaten flint leads from the river to a village of small houses. Its name today is Durrington Walls. The people here keep cattle and pigs, and their tools are made of stone and bone. Thousands may have gathered in this place in the middle of winter, to feast together and to help raise the great circle.",
     "know": "That this was the builders’ own village is the best explanation, not a proof. It was used for a short time, perhaps only ten or twenty years, some time between 2535 and 2475 BCE or soon after.",
     "shows": [
      {
@@ -2810,7 +2815,7 @@
      "trilithons",
      "people"
     ],
-    "text": "Within a few centuries most of them were gone. Around 2450 BCE new people came from the continent, with metal, and with another kind of pot. Old bones show what happened. The ancestry of the people who built this was replaced by about nine tenths. Was it disease, or war? Nobody knows. Even their language is lost. But the newcomers did not pull the stones down. They moved the small ones, they carved axes on the great ones, and they buried their own dead within sight of them. It had become their place too. Now meet the builders themselves, on the morning of this same day.",
+    "text": "Within a few centuries most of them were gone. Around 2450 BCE new people came from the continent, with metal, and with another kind of pot. Old bones show what happened. The ancestry of the people who built this was replaced by about nine tenths. Was it disease, or war? Nobody knows. Even their language is lost. But the newcomers did not pull the stones down. They moved the small ones, they carved axes on the great ones, and they buried their own dead within sight of them. It had become their place too.",
     "know": "The change is measured in ancient DNA from many graves. The carvings of axes are centuries younger than our year, so you do not see them here.",
     "shows": [
      {

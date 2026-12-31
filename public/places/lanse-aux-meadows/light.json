@@ -29,10 +29,31 @@
   0.08
  ],
  "view": {
+  "aloft": {
+   "clouds": 0.85,
+   "life": 0,
+   "horizon": [
+    1.2,
+    1.65,
+    2.25
+   ],
+   "zenith": [
+    0.18,
+    0.5,
+    1.45
+   ],
+   "air": 0.9,
+   "mood": [
+    0.4,
+    1.36,
+    1.42,
+    1
+   ]
+  },
   "surfaces": true,
   "nature": {
    "sea": -4.2,
-   "calm": 0.6
+   "calm": 0.6, "smooth": 1
   },
   "shadow": {
    "at": [
@@ -63,27 +84,6 @@
    ],
    "wooded": true,
    "bare": []
-  },
-  "aloft": {
-   "clouds": 0.85,
-   "life": 0,
-   "horizon": [
-    1.2,
-    1.65,
-    2.25
-   ],
-   "zenith": [
-    0.18,
-    0.5,
-    1.45
-   ],
-   "air": 0.9,
-   "mood": [
-    0.4,
-    1.36,
-    1.42,
-    1
-   ]
   }
  },
  "phases": {
@@ -125,7 +125,7 @@
   }
  },
  "made_from": {
-  "before": "1802a5502d7dda4e5a447a7df3c3778468d348bc24351f61067de09404cfdfc3",
+  "before": "7700ec66a85cee994f29aaec95825213ca898f2bbb14599e233a70a905451289",
   "complete": "32432a1d592e9512af3ca59296021aa0d457e1c23bc848f10b6b5e0666c394fc",
   "after": "02d1812ba463dd0b94c17a4e0b4be25f7508f37cb332f32fade88938b02082cd"
  },

@@ -26,6 +26,7 @@
  "phases": [
   {
    "id": "bridge",
+   "invite": "the great bridge",
    "name": "The great bridge",
    "from": null,
    "to": 269,
@@ -67,12 +68,13 @@
   },
   {
    "id": "city",
+   "invite": "where the river divides",
    "name": "The divided river",
    "from": 270,
    "to": 1880,
    "year": 272,
    "date": "about 272 CE",
-   "text": "Shushtar, in the south-west of Iran, a few years after the great bridge. A dam cuts the river in two, and tunnels under the castle lead water to the fields. Tradition gives the dam to King Shapur too. The dam and the tunnels are real; the castle and the houses are our picture.",
+   "text": "Shushtar, in the south-west of Iran, a few years after the great bridge. A dam cuts the river in two, and tunnels under the castle lead water to the fields. Tradition gives the dam to King Shapur too. The dam and the tunnels are real; the castle and the houses are our picture. We found too little to draw the centuries up to 1880 one by one, so this view stands for all of them.",
    "start": {
     "at": [
      138,
@@ -108,6 +110,7 @@
   },
   {
    "id": "mills",
+   "invite": "the mills",
    "name": "The mills",
    "from": 1881,
    "to": null,
@@ -2474,8 +2477,8 @@
    "id": "maresca",
    "tier": "scholarly",
    "opened": "excerpt",
-   "cite": "G. Maresca, on the dam-bridge of Shushtar, Mantua Humanistic Studies VII, 2019, pp. 245-273",
-   "url": "",
+   "cite": "G. Maresca, “I ponti di epoca sasanide in Iran nel contesto dei contatti culturali tra la Persia e Roma”, Mantua Humanistic Studies VII, 2019, pp. 245-273",
+   "url": "https://unora.unior.it//retrieve/handle/11574/190439/64913/OK8%20Maresca%202019%20MHS%20VII_245-273.pdf",
    "note": "Which parts are old, and what is Persian in them."
   },
   {

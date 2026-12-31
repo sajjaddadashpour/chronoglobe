@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/shushtar/place.json": "275db85a9f282d5d9b78b9e1c650926fe7f1511c383c3ce04c44e8dce07902ef",
+  "public/places/shushtar/place.json": "b58769c96cd67688948a1a3f69bf26c128c983abef56bfb6e56b3d59a98212fa",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/shushtar/model.mjs": "b8ed74ae0dee650399795e9308a50d1c022068a8860cfa189bac68e718bce21a",

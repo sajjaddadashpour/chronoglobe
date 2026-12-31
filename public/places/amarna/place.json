@@ -28,6 +28,7 @@
  "phases": [
   {
    "id": "before",
+   "invite": "the day the king founded this city",
    "name": "The founding day",
    "from": null,
    "to": -1347,
@@ -66,6 +67,7 @@
   },
   {
    "id": "complete",
+   "invite": "the vizier’s house, with people in it",
    "name": "Lived in",
    "from": -1346,
    "to": -1332,
@@ -125,6 +127,7 @@
   },
   {
    "id": "after",
+   "invite": "the dig that found the house again",
    "name": "Dug out of the sand",
    "from": -1331,
    "to": null,
@@ -2603,7 +2606,7 @@
     "elements": [
      "measuring"
     ],
-    "text": "Men measure a house with pegs and a cord. Soon 20,000 people or more will live on this plain. The king orders his tomb in the eastern mountain. But about twelve years after this day, most of the people have gone again. Go on to the next date, and walk into the house they are measuring.",
+    "text": "Men measure a house with pegs and a cord. Soon 20,000 people or more will live on this plain. The king orders his tomb in the eastern mountain. But about twelve years after this day, most of the people have gone again.",
     "know": "Estimates run from 20,000 to 50,000 people. The houses grew close together with little sign of a plan, so this scene of measuring is a guess.",
     "far": true
    }

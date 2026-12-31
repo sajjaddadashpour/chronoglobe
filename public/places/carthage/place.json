@@ -23,9 +23,11 @@
    ]
   }
  },
+ "story": ["complete", "city", "before", "siege", "after"],
  "phases": [
   {
    "id": "before",
+   "invite": "the marsh, before the round harbour",
    "name": "Before the round harbour",
    "from": null,
    "to": -202,
@@ -64,6 +66,7 @@
   },
   {
    "id": "complete",
+   "invite": "the two harbours",
    "name": "The harbour",
    "from": -201,
    "to": -150,
@@ -107,6 +110,7 @@
   },
   {
    "id": "city",
+   "invite": "the streets behind the harbour",
    "name": "The city",
    "from": -149,
    "to": -149,
@@ -150,6 +154,7 @@
   },
   {
    "id": "siege",
+   "invite": "the war with Rome",
    "name": "The siege",
    "from": -148,
    "to": -146,
@@ -187,6 +192,7 @@
   },
   {
    "id": "after",
+   "invite": "what is left of Carthage",
    "name": "Today",
    "from": -145,
    "to": null,
@@ -1067,13 +1073,13 @@
    "dates": "reconstructed",
    "readings": [
     {
-     "says": "Children were killed for the gods, at least at times.",
+     "says": "One reading: children were given to the gods, at least at times.",
      "sources": [
       "xella2013"
      ]
     },
     {
-     "says": "It was above all a cemetery for infants who died by themselves.",
+     "says": "Another reading: it was above all a cemetery for infants who died by themselves.",
      "sources": [
       "schwartz2017"
      ]

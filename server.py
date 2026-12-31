@@ -222,6 +222,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         b=body.encode();s.send_response(code);s.send_header('Content-Type',ct+'; charset=utf-8');s.send_header('Content-Length',len(b));s.end_headers()
         if not head:s.wfile.write(b)
         return True
+    def list_directory(s,path):s.send_error(404)  # folders have no page of their own
     def do_HEAD(s):
         if s.cite(head=True):return
         return super().do_HEAD()

@@ -274,13 +274,30 @@ class Models(unittest.TestCase):
                 site = json.load(fh)
             self.assertEqual(load(s, 'light.json')['view'].get('aloft'), site.get('view', {}).get('aloft'), s)
 
-    @unittest.skipUnless(shutil.which('node'), 'needs Node')
     def test_every_phrase_for_the_voice_marks_one_word(self):
         letters = set('AIOWYbdfhijklmnpstuvwzæðŋɑɔəɛɜɡɪɹʃʊʌʒʤʧθᵊᵻTˈˌ')
         for phrase, word, sounds in speech.phrases():
             self.assertTrue(word and word[1] in phrase, phrase)
             self.assertLessEqual(set(sounds), letters, phrase)
 
+    @unittest.skipUnless(shutil.which('node'), 'needs Node')
+    def test_teotihuacan_settlers_stand_where_the_model_puts_them(self):
+        code = ("import{Scene}from'./tools/places/lib.mjs';import{build,materials,added}from'./tools/places/teotihuacan/model.mjs';import{readFileSync as r}from'node:fs';"
+                "const P=JSON.parse(r('public/places/teotihuacan/place.json')),S=new Scene(P,'before',{...materials,...added.before});build(S,P);console.log(JSON.stringify(Object.values(S.rows)))")
+        rows = json.loads(subprocess.run(['node', '--input-type=module', '-e', code], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+        who = [c['who'] for c in load('teotihuacan')['crews'] if c['name'] == 'settlers']
+        self.assertEqual(sorted(map(json.dumps, rows)), sorted(map(json.dumps, who)))
+
+    @unittest.skipUnless(shutil.which('node'), 'needs Node')
+    def test_animals_stand_where_the_model_puts_them(self):
+        for slug in ('lanse-aux-meadows', 'machu-picchu'):
+            code = (f"import{{Scene}}from'./tools/places/lib.mjs';import{{build,materials,added}}from'./tools/places/{slug}/model.mjs';import{{readFileSync as r}}from'node:fs';"
+                    f"const P=JSON.parse(r('public/places/{slug}/place.json')),S=new Scene(P,'before',{{...materials,...added.before}});build(S,P);console.log(JSON.stringify(Object.values(S.rows)))")
+            rows = json.loads(subprocess.run(['node', '--input-type=module', '-e', code], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+            who = [c['who'] for c in load(slug)['crews'] if c['phases'] == ['before']]
+            self.assertEqual(sorted(map(json.dumps, rows)), sorted(map(json.dumps, who)), slug)
+
+    @unittest.skipUnless(shutil.which('node'), 'needs Node')
     def test_the_guided_path_can_be_walked(self):
         for s in places3d.SLUGS:
             r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'places', 'check.mjs'), s], capture_output=True, text=True)
@@ -301,6 +318,19 @@ class Models(unittest.TestCase):
 
 
 class Pages(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'needs Node')
+    def test_every_date_begins_where_one_can_walk_and_a_year_change_stays_near(self):
+        code = ("import{readFileSync as r}from'node:fs';import{Walk,crews}from'./public/places/walk.mjs';const bad=[];"
+                "for(const s of process.argv.slice(1)){const d='public/places/'+s+'/',p=JSON.parse(r(d+'place.json')),W={},at=q=>[q.start.at,...(p.path[q.id]||[]).map(t=>t.at)];"
+                "for(const q of p.phases){const n=JSON.parse(r(d+'walk-'+q.id+'.json'));crews(p,q.id,n);const w=W[q.id]=new Walk(n);w.home=q.start.at;const a=w.start(...q.start.at);"
+                "if(![0,1,2,3,4,5,6,7].some(k=>w.move(a,Math.cos(k*.785)*.1,Math.sin(k*.785)*.1)!==a))bad.push(s+' '+q.id+': no way to walk from the start')}"
+                "for(const a of p.phases)for(const b of p.phases)if(a!==b)for(const t of at(a)){const k=W[b.id].kept(W[a.id].start(...t),at(b));"
+                "if(k&&(W[b.id].ground(k.x,k.y)>k.z+2.65||!at(b).some(([x,y])=>Math.hypot(x-k.x,y-k.y)<150)))bad.push(s+' '+a.id+' to '+b.id+' at '+t)}"
+                "if(s==='shushtar'&&W.city.kept(W.bridge.start(-1125,860),at(p.phases[1])))bad.push('shushtar: the bridge spot is kept in the city')}"
+                "console.log(JSON.stringify(bad))")
+        out = subprocess.run(['node', '--input-type=module', '-e', code, *places3d.SLUGS], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), [])
+
     def test_a_road_names_the_carved_groups(self):
         for s in places3d.SLUGS:
             p = load(s)
@@ -341,8 +371,21 @@ class Pages(unittest.TestCase):
 
     def test_every_page_can_start_from_the_beginning(self):
         for s in places3d.SLUGS:
-            for button in ('begin', 'guide'):  # during the visit, and on the start card
+            for button in ('begin', 'here'):  # during the visit, and on the start card
                 self.assertRegex(places3d.page(s), f'<button id="{button}"[^>]*>Start from the beginning</button>')
+
+    def test_the_guide_leads_through_every_time(self):
+        for s in places3d.SLUGS:
+            p = load(s)
+            ids = [x['id'] for x in p['phases']]
+            years = [x['year'] for x in p['phases']]
+            self.assertEqual(years, sorted(years), f'{s}: "Start from the beginning" tells the times in the order they stand in')
+            if 'story' in p:
+                self.assertEqual(sorted(p['story']), sorted(ids), f'{s}: the story names every time once')
+            for x in p['phases']:
+                self.assertLessEqual(len(x.get('invite', '')), 45, f'{s} {x["id"]}: the invitation stands on a button')
+                for stop in p['path'].get(x['id'], [])[-1:]:
+                    self.assertNotRegex(stop['text'], r'(?i)next date|another date', f'{s} {x["id"]}: the button names the date that follows, which is not the same in both orders')
 
     def test_every_place_brings_its_picture(self):
         for p in places3d.listing():
