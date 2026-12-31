@@ -5,8 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { Geo, random } from '../lib.mjs';
 import { settle } from './sun.mjs';
-import { house, KINDS, kit, place, platform, stair, storey } from './houses.mjs';
-const city = JSON.parse(readFileSync(new URL('./city.json', import.meta.url)));
+import { around, built, city, house, KINDS, kit, place, platform, stair, storey } from './houses.mjs';
 const land = settle(JSON.parse(readFileSync(new URL('./terrain.json', import.meta.url))));
 const height = (x, y) => { const f = v => { let i = 0; while (i < land.xs.length - 2 && land.xs[i + 1] <= v) i++; return [i, (v - land.xs[i]) / (land.xs[i + 1] - land.xs[i])]; }, [c, u] = f(x), [r, v] = f(y), h = land.h; return (h[r][c] * (1 - u) + h[r][c + 1] * u) * (1 - v) + (h[r + 1][c] * (1 - u) + h[r + 1][c + 1] * u) * v; };
 export const materials = { street: { colour: 'ddd2bd', surface: 'plaster', rough: .9 }, crown: { colour: '5d7439', surface: 'cloth', rough: .85, crown: [0, 0] }, crop: { colour: '66723a', surface: 'cloth', rough: .9 }, agave: { colour: '768871', surface: 'cloth', rough: .85 } };
@@ -18,9 +17,9 @@ const TALL = { 1073687061: 14, 1073687062: 11, 1073687063: 11, 1073687065: 12, 1
 export function build(S) {
   if (S.phase !== 'complete') return;
   const rnd = random(150), between = (a, b) => a + (b - a) * rnd(), taken = [], free = (x, y, a, b, gap = 2) => !taken.some(q => Math.abs(x - q[0]) < a + q[2] + gap && Math.abs(y - q[1]) < b + q[3] + gap), take = (x, y, a, b) => taken.push([x, y, a, b]);
-  const low = (x, y, a, b) => Math.min(...[-1, 0, 1].flatMap(u => [-1, 0, 1].map(v => height(x + u * a, y + v * b)))), built = (x, y) => city.built[Math.floor((y - city.y0) / city.step)]?.[Math.floor((x - city.x0) / city.step)] || '.';
+  const low = (x, y, a, b) => Math.min(...[-1, 0, 1].flatMap(u => [-1, 0, 1].map(v => height(x + u * a, y + v * b))));
   const set = (el, x, y, z, turn, a, b, H, n, o) => { const T = kit(), q = turn % 2 ? [b, a] : [a, b]; platform(T, ...q, H, n, o); place(S, el, T, { x, y, z, rot: turn * Math.PI / 2 }); };
-  take(-518.7, -292.4, 217, 189); take(0, 0, 60, 60);
+  take(-518.7, -292.4, 217, 189); take(20, 0, 80, 60); for (const q of around()) take(q.x, q.y, 28 * q.s, 28 * q.s);
 
   { // The Pyramid of the Moon: five sloping stages, a front platform of four storeys, and one long line of stairs towards the street.
     const x = -778, y = 465, z = height(x, y) - 1, T = kit(), H = 44, n = 5, lean = 8.4, ledge = 2.6, tall = H / n; let a = 65, b = 72; // a: half its depth, b: half its width
@@ -74,9 +73,10 @@ export function build(S) {
   }
   // Gardens on the open ground between them: rows of maize and of agave, both found at the city; where they lay is our guess.
   const rows = (n, w, h, gap, parts = 4) => () => { const g = new Geo(); for (let k = 0; k < n; k++) { const y = (k - (n - 1) / 2) * gap; for (let q = 0; q < parts; q++) { const x = -10 + q * 5 + (k * 7 + q * 3) % 5 * .12, z = h * (.85 + ((k * 5 + q * 3) % 7) * .05); g.slab([[y - w, 0], [y + w, 0], [y + w * .5, z], [y - w * .5, z]], 'y', -x - 20 / parts + .3, -x); } } return g; };
-  for (let i = 0; i < 2600; i++) { const x = between(-1700, 700), y = between(-1900, 900), agave = rnd() < .35, s = between(.8, 1.25), field = Math.sin(x * .011 + 1) + Math.sin(y * .013 - x * .004); if (field < -.7 || Math.hypot(x - STREET, 0) < 60 || Math.abs(x) < 275 && Math.abs(y) < 335 || !free(x, y, 11 * s, 9 * s, 2)) continue; take(x, y, 11 * s, 9 * s); const at = { x, y, z: height(x, y) - .1, rot: rnd() < .5 ? Math.PI : 0, s }; agave ? S.put('neighbours', 'agave', 'agave', rows(6, .75, .9, 2.6), at, rows(6, .75, .9, 2.6, 1), 260) : S.put('neighbours', 'crop', 'maize', rows(12, .42, 1.7, 1.25), at, rows(12, .42, 1.7, 1.25, 1), 260); }
+  for (let i = 0; i < 2600; i++) { const x = between(-1700, 700), y = between(-1900, 900), agave = rnd() < .35, s = between(.8, 1.25), field = Math.sin(x * .011 + 1) + Math.sin(y * .013 - x * .004); if (field < -.7 || Math.hypot(x - STREET, 0) < 60 || !free(x, y, 11 * s, 9 * s, 2)) continue; take(x, y, 11 * s, 9 * s); const at = { x, y, z: height(x, y) - .1, rot: rnd() < .5 ? Math.PI : 0, s }; agave ? S.put('neighbours', 'agave', 'agave', rows(6, .75, .9, 2.6), at, rows(6, .75, .9, 2.6, 1), 260) : S.put('neighbours', 'crop', 'maize', rows(12, .42, 1.7, 1.25), at, rows(12, .42, 1.7, 1.25, 1), 260); }
+  const bush = () => new Geo().ball(.05, .1, 3.75, 2.75, 2.75, 2.3, 5, 3); // the same tree from far away
   const tree = () => { const g = new Geo(); for (const [x, y, z, a] of [[0, 0, 4.3, 2.2], [1.7, .7, 3.4, 1.7], [-1.3, 1.1, 3.6, 1.6], [-.3, -1.6, 3.2, 1.6]]) g.ball(x, y, z, a * 1.12, a * 1.12, a * .85, 8, 5); return g.bar([[0, 0, -1], [0, 0, 3]], [.3, .2], 3); };
-  for (let i = 0; i < 7000; i++) { const x = between(-2900, 1900), y = between(-2900, 1500), grove = Math.sin(x * .009 + y * .004) + Math.sin(y * .011 - x * .003), town = built(x, y) !== '.'; if (grove < (town ? -.8 : .1) || Math.abs(x - STREET) < 50 || !free(x, y, 1.5, 1.5, 0) || Math.hypot(x, y) < 330) continue; S.put('neighbours', 'crown', 'far-tree', tree, { x, y, z: height(x, y), rot: rnd() * 6.28, s: between(.6, 1.25) }); }
+  for (let i = 0; i < 7000; i++) { const x = between(-2900, 1900), y = between(-2900, 1500), grove = Math.sin(x * .009 + y * .004) + Math.sin(y * .011 - x * .003), town = built(x, y) !== '.'; if (grove < (town ? -.8 : .1) || Math.abs(x - STREET) < 50 || !free(x, y, 1.5, 1.5, 0) || Math.hypot(x, y) < 200) continue; S.put('neighbours', 'crown', 'far-tree', tree, { x, y, z: height(x, y), rot: rnd() * 6.28, s: between(.6, 1.25) }, bush, 210); }
 }
 // A head for the Feathered Serpent's pyramid, seen from hundreds of metres: a snout in a ring of feathers, or a square mask with two rings.
 const snout = kind => { const g = new Geo(); if (kind) { g.box(0, .75, -.62, .62, -.55, .55); g.box(.75, .95, -.5, .5, -.5, -.2); } else { g.box(0, 1.15, -.4, .4, -.3, .22); g.box(.2, .8, -.46, .46, .22, .5); g.box(0, 1, -.34, .34, -.55, -.38); } return g; };

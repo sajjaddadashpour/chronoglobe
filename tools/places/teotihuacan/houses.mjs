@@ -2,7 +2,11 @@
 // sloping walls, the temple with a pillared porch, and the walled compound with courts, porches and a shrine. afar.mjs and model.mjs place them.
 // Known: the profile itself, and that compounds have courts, porches and shrines (place.json gives the sources). Ours: every size, the colours and the plans.
 // Every shape faces +x. T holds one Geo for each material: red, dark (the panels), pale, step, jade.
+import { readFileSync } from 'node:fs';
 import { carve, Geo, random } from '../lib.mjs';
+
+export const city = JSON.parse(readFileSync(new URL('./city.json', import.meta.url)));
+export const built = (x, y) => city.built[Math.floor((y - city.y0) / city.step)]?.[Math.floor((x - city.x0) / city.step)] || '.'; // what the survey map shows there
 
 export const MAT = { red: 'redplaster', dark: 'sundark', pale: 'plaster', step: 'step', jade: 'jade' };
 export const kit = () => Object.fromEntries(Object.keys(MAT).map(k => [k, new Geo()]));
@@ -88,10 +92,22 @@ export function compound(kind, seed = kind) {
 export function plain(kind) {
   const p = PLANS[kind], T = kit(), courts = [p.main, ...p.yards], [x, y, turn] = p.shrine, [a, b] = turn % 2 ? [4.6, 3.2] : [3.2, 4.6];
   T.pale.add(carve([[-W, W, -W, W, -3, ROOF + .3], ...p.high.map(([a, b, c, d, h]) => [a, b, c, d, ROOF, ROOF + .3 + h]), [x - a, x + a, y - b, y + b, ROOF, ROOF + 4.4]], courts.map(q => [...q, .3, 12])).geo);
-  for (const q of [[-W - .05, W + .05, -W - .05, -W], [-W - .05, W + .05, W, W + .05], [-W - .05, -W, -W, W], [W, W + .05, -W, W]]) T.red.box(...q, -1, 1.15); T.red.box(x - a - .1, x + a + .1, y - b - .1, y + b + .1, ROOF + 2.9, ROOF + 3.8);
-  for (const [a, b, c, d] of courts) for (const q of [[a, a + .08, c, d], [b - .08, b, c, d], [a, b, c, c + .08], [a, b, d - .08, d]]) T.dark.box(...q, .5, 3.4);
+  const wall = (g, [x0, y0], [x1, y1], z0, z1) => g.quad([x0, y0, z0], [x1, y1, z0], [x1, y1, z1], [x0, y0, z1]), o = W + .05; for (const [p, q] of [[[-o, -o], [o, -o]], [[o, -o], [o, o]], [[o, o], [-o, o]], [[-o, o], [-o, -o]]]) wall(T.red, p, q, -1, 1.15); T.red.box(x - a - .1, x + a + .1, y - b - .1, y + b + .1, ROOF + 2.9, ROOF + 3.8);
+  for (const [a, b, c, d] of courts.map(([a, b, c, d]) => [a + .08, b - .08, c + .08, d - .08])) for (const [p, q] of [[[a, c], [a, d]], [[b, d], [b, c]], [[b, c], [a, c]], [[a, d], [b, d]]]) wall(T.dark, p, q, .5, 3.4); // only the sides that look into the court
   return T;
 }
 // Puts one compound; near: how close, in metres, the full shape is drawn.
 const made = new Map(), once = (k, f) => { if (!made.has(k)) made.set(k, f()); return made.get(k); };
 export function house(S, el, kind, at, near = 330) { for (const k of ['pale', 'red', 'dark', 'step', 'jade']) { const T = once('c' + kind, () => compound(kind)), F = once('p' + kind, () => plain(kind)); if (T[k].i.length) S.put(el, MAT[k], 'house' + kind, () => T[k], at, () => F[k], near); } }
+
+// The compounds near the painted house, which a walker sees too (model.mjs builds them, afar.mjs leaves their places free). They lie on a regular grid of ours. The eight squares right
+// round the house are all full, so its streets are closed on both sides; farther out a house stands only where the survey map shows buildings, smaller where it shows few.
+export function around() {
+  const rnd = random(500), size = random(501), out = [];
+  for (let i = -4; i <= 4; i++) for (let j = -5; j <= 5; j++) {
+    if (!i && !j || i === 1 && j === 0) continue; // the house itself, and an open plot east of it
+    const kind = Math.floor(rnd() * KINDS), rot = Math.floor(rnd() * 4) * Math.PI / 2, part = .62 + .3 * size(), x = 5.4 + i * 60.5, y = .5 + j * 60.5, c = Math.abs(i) < 2 && Math.abs(j) < 2 ? '#' : built(x, y);
+    if (c !== '.') out.push({ x, y, kind, rot, s: c === '#' ? 1 : part });
+  }
+  return out;
+}
