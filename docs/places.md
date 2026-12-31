@@ -103,7 +103,7 @@ than 4 cm. The sources are kept with the project (`persepolis-capital-bull.zip`,
 
 Long carved walls that are not all needed at once can come late too. A material with `sheet: "<name>"` in model.mjs takes its picture from
 `piece-<name>-colour.webp` and `piece-<name>-form.webp` (laid out like the relief), and an entry `{ sheet, at, near }` among the scene's pieces
-says from which distance they are fetched. Until then the wall is plain stone. Worked example: `walls.py` and `storywalls.mjs` in
+says from which distance they are fetched. Until then the wall is plain stone. Worked example: `carvings.py` and `storywalls.mjs` in
 `tools/places/angkor-wat/`. A sheet counts as a showpiece in the size test.
 
 ### Soft edges and hand-laid plaster
@@ -794,35 +794,33 @@ The first stops say where this is, who built it and why.
 - Points that lie on each other must be made one (`whole()`) before a shape is made lighter.
 - A thin collar or cloth on skin needs its light shape a centimetre out, or the lighter body hides it.
 
-## Angkor Wat: sources and what still needs checking
+## Angkor Wat: four dates, sources and what still needs checking
 
-- What is built: the temple with its galleries, five of its carved walls (the king's procession, the heavens and hells, the Sea of Milk,
-  and the battles of Kurukshetra and Lanka), and one home in the temple grounds, about 1150 CE.
-  Its measurements come from the outline in OpenStreetMap, from Glaize's guide and from two photographs. The home follows the
-  published excavations for its mound, pond, hearth and plants; the house itself is a reconstruction.
-- Around it stand the rest of the temple, its entrance road, wall and moat, the neighbours' homes and the land out to the hills
-  (`around.mjs`). Where the stone parts stand is mapped (OpenStreetMap, ODbL: keep the credit). The temple is open to walk in, but its
-  walls outside the five carved ones are left plain. The homes follow the grid that the laser survey found, but each one is ours. The hills come from Copernicus DEM
-  GLO-30 (`terrain.py`; keep the credit in place.json). Fields, groves and hamlets are an unconfirmed lead.
-- Thin trunks far away are marked `slim`, so that `bake.py` leaves them out of the light grid; they came out black before.
-- The carving is made from openly licensed photographs of the real wall (Olaf Tausch, CC BY 3.0; Marcin Konsek and Gerd Eichmann,
-  CC BY-SA 4.0). `reliefs.py` makes shapes from them: outlines traced by hand, rounding read by a free depth model (`depth.py`,
-  Depth Anything V2 Small, Apache 2.0) and fine lines from light and dark. It is an estimate, not a scan. The photographs' colours are
-  not used. The soft light inside the carving is worked out by the same script, from the directions that light has in this gallery, and
-  kept with the relief's colour. The ground between the figures gets extra shade there (`SHADE`, `HARD`), so that the figures read from
-  the middle of the gallery: our choice, and the relief's card says so. **The panels `women` and `audience` must stay under CC BY-SA 4.0**, and the credits in place.json must stay with them.
-- The four other walls are made the same way by `walls.py` from the list in `walls.json`: which photograph, which corners, which stretch.
-  Twenty-five panels, about 65 metres, come from photographs by Olaf Tausch (CC BY 3.0), Jean-Pierre Dalbéra (CC BY 2.0), Gerd Eichmann and
-  Michael Gunther (both CC BY-SA 4.0). **Panels that use a picture by Eichmann or Gunther must stay under CC BY-SA 4.0.** The panels
-  `kuru-elephant` and `kuru-fight` join photographs of different parts of the same wall.
-- Nine of the 36 short texts of the heavens and hells (K. 299, DHARMA database, CC BY-SA 4.0) hang there. Which hell has which text is our choice.
-- Told, not shown: the Japanese ink texts, the later paintings, the dig under the middle tower. "Was this temple a tomb?" is a question to follow; the
-  answer stays open.
-- Of the procession we have straight pictures of about 16 of the 90 metres. They repeat to fill the rest, and the cards of those stretches say so.
-- The captions of the procession are seven of the 28 real ones (K. 298, DHARMA database, CC BY-SA 4.0). The letters are a present-day typeface, Moul
-  (SIL Open Font License), not the hand of the carvers.
-- The Old Khmer voice is a computer voice trained on CC0 recordings of Persian. The words are real. How they sounded is our attempt,
-  and a scholar of Old Khmer should check it.
-- Paint: we found no study of colour on this wall, so it is bare stone.
-- Angkor Wat is a living place of worship. The APSARA National Authority looks after it: ask it about the use of pictures of the
-  wall before this place goes live.
+- One idea holds the four dates together: **each age took up the work that the last one left**. The object to follow is one bare wall in the
+  north-east corner: it has hardly left the ground about 1130, stands smooth about 1150, is carved by 1564 and seen in 1577, and catches the
+  morning sun today. About 1150 is told first; the others go back and then forward.
+- What is built: the temple with its galleries, all the long carved walls but one, one home in the temple grounds about 1150, the building site about
+  1130 (`building.mjs`), and what later centuries added (`later.mjs`). Measurements come from OpenStreetMap (ODbL: keep the credit), from Glaize's
+  guide and from two photographs. The hills come from Copernicus DEM GLO-30 (`terrain.py`; keep the credit).
+- **Every carved figure is ours.** `carvings.py` carves the walls from nothing with the workshop below, after the real walls and the descriptions of
+  them. Photographs were looked at to understand the scenes and the way of carving; no picture, outline or depth of them is in the files.
+- Texts on the walls: 7 of 28 captions of the procession (K. 298) and 9 of 36 of the heavens and hells (K. 299), DHARMA database, CC BY-SA 4.0. The letters
+  are a present-day typeface, Moul (SIL Open Font License). The queen mother's pillar and the Japanese ink show strokes only, not the real signs.
+- Guesses, all marked in place.json: how stones were pulled and lifted, which part of the temple was built first, how many people worked, the statue in the middle
+  chamber, the monks' hall, the banners, how the queen mother's image looked, which images stood in the covered walk in 1577.
+- The Old Khmer voice is a computer voice trained on CC0 recordings of Persian. The words are real, the sound is an attempt.
+- Not checked yet: no reader of Old or Middle Khmer and no specialist has looked at this place.
+- Angkor Wat is a living place of worship. The APSARA National Authority looks after it. We wrote to it, and this place does not go live before an answer.
+  Ta Reach is shown as a figure of our own, not as a copy, and the guide asks visitors to walk softly there.
+
+### The workshop that Angkor Wat added
+- `frieze.py` and `herd.py`: carved walls full of people, elephants, horses, chariots and boats, made from simple solids in rows, with a height picture,
+  its shade and its wear. Any place whose walls carry rows of figures can use them. `carvings.py` is the worked example.
+- `when(S, el, make)` in `angkor-wat/shape.mjs` makes a part only at the dates where its element stands, while `S.hush` keeps the chance numbers in
+  step, so that a wall doesn't change its stones from one date to the next.
+- `mason(S, el, seed)` in `building.mjs` lays a wall block by block to any height, with an unfinished end that stops in steps; `pile`, `scaffold` and `hoist` go with it.
+- `statues.py`: statues in the round with a near and a far shape, and gold cloth over them.
+- `crowd.py`: people in companies (`crews` in place.json) with sewn shirts, trousers, helmets, straw hats, checked scarves, robes, poles, yokes, brooms, bowls. One company can serve several dates.
+  If a figure comes out with hundreds of thousands of triangles, a body part wholly under its clothes has shrunk to a speck: leave that part out.
+- Wide water is cut into pieces of 48 m: one huge sheet shows as a bright line at the horizon.
+- At a date with low sun, brighten `zenith`, `horizon` and `ground` under `hours`, or pillars that face away from the light turn black.

@@ -7,12 +7,14 @@ akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
 alejandro ˌ ɑ l ə h ˈ ɑ n d ɹ O
 ancestors ˈ æ n s ˌ ɛ s t ə ɹ z
 anfu ɑ n f ˈ u
+angkor ˈ æ ŋ k ɔ ɹ
 animals ˈ æ n ə m ᵊ l z
 ann ˈ æ n
 antipas ˈ æ n t ə p ˌ æ s
 antiquities æ n t ˈ ɪ k w ə T i z
 apadana ˌ æ p ə d ˈ ɑ n ə
 appian ˈ æ p i ə n
+apsara ˈ ɑ p s ə ɹ ə
 apu ˈ ɑ p u
 arabians ə ɹ ˈ A b j ə n z
 arabs ˈ ɛ ɹ ə b z
@@ -56,9 +58,11 @@ beothuk b i ˈ ɑ θ ə k
 bingham b ˈ ɪ ŋ ə m
 bingham's b ˈ ɪ ŋ ə m z
 birgitta b ɪ ɹ ɡ ˈ i t ə
+bisnulok b ˌ ɪ s n u l ˈ O k
 blankets b l ˈ æ ŋ k ᵻ t s
 bluestones b l ˈ u s t ˌ O n z
 bosi b ˈ O s ˌ i
+boulbet b u l b ˈ A
 brackets b ɹ ˈ æ k ə t s
 bueong b ˈ u ʌ ŋ
 bukhara b u k ˈ ɑ ɹ ə
@@ -66,6 +70,7 @@ bull's b ˈ ʊ l z
 butternuts b ˈ ʌ ɾ ə ɹ n ˌ ʌ t s
 buzheng b ˌ u ʤ ˈ ʌ ŋ
 byrsa b ˈ ɜ ɹ s ə
+cambodianess k æ m b ˈ O d i ə n ˌ ɛ s
 cao t s ˈ W
 cappadocians k ˌ æ p ə d ˈ O ʃ ə n z
 caravans k ˈ æ ɹ ə v ˌ æ n z
@@ -206,6 +211,7 @@ huehueteotl w ˌ A w ə t ˈ A O t ə l
 hurst's h ˈ ɜ ɹ s t s
 hwahongmun h w ˌ ɑ h O ŋ m ˈ u n
 hyegyeong h j ˈ ɛ ɡ j ʌ ŋ
+indra ˈ ɪ n d ɹ ə
 ingstad ˈ ɪ ŋ s t ɑ d
 innu ˈ ɪ n u
 intihuatana ˌ ɪ n t i w ə t ˈ ɑ n ə
@@ -226,6 +232,7 @@ karlsefni k ˈ ɑ ɹ l s ˌ ɛ v n i
 karun k ɑ ɹ ˈ u n
 keepsakes k ˈ i p s ˌ A k s
 keunnomi k ˌ ʊ n n ˈ O m i
+khmer k ə m ˈ ɛ ɹ
 khuzestan k ˌ u z ɛ s t ˈ ɑ n
 kilometres k ə l ˈ ɑ m ə ɾ ə ɹ z
 king's k ˈ ɪ ŋ z
@@ -233,6 +240,7 @@ krefter k ɹ ˈ ɛ f t ə ɹ
 kucha k ˈ u ʧ ə
 kuitems k ˈ Y t ə m z
 kuk k ˈ u k
+kulen k ˈ u l ɛ n
 kurtash k ˈ ʊ ɹ t ɑ ʃ
 kurukshetra k ˌ ʊ ɹ ʊ k ʃ ˈ A t ɹ ə
 kwanalan k w ˌ ɑ n ɑ l ˈ ɑ n
@@ -245,12 +253,15 @@ liquan l ˌ i ʧ w ˈ ɛ n
 lived l ˈ ɪ v d
 livingstone l ˈ ɪ v ɪ ŋ s t ə n
 lizarraga l i s ˈ ɑ ɹ ə ɡ ə
+lorng l ˈ ɔ ŋ
+loun l ˈ u n
 lu l ˈ u
 lushan l ˌ u ʃ ˈ ɑ n
 lydians l ˈ ɪ d i ə n z
 macedon m ˈ æ s ə d ˌ ɑ n
 machu m ˈ ɑ ʧ u
 mago m ˈ A ɡ O
+mahadhara m ə h ˌ ɑ d ˈ ɑ ɹ ə
 makes m ˈ A k s
 man's m ˈ æ n z
 mandaeans m æ n d ˈ i ə n z
@@ -267,6 +278,7 @@ mended m ˈ ɛ n d ᵻ d
 menegat m ˈ ɛ n ə ɡ ˌ ɑ t
 menegat's m ˈ ɛ n ə ɡ ˌ ɑ t s
 meritaten m ˌ ɛ ɹ ɪ t ˈ ɑ t ə n
+meru m ˈ ɛ ɹ u
 mi'kmaw m ˈ ɪ ɡ m W
 mi'sel m ˈ i s ə l
 millimetres m ˈ ɪ l ə m ˌ i t ə ɹ z
@@ -287,6 +299,7 @@ nakht's n ˈ ɑ k t s
 nakhtpaaten n ˌ ɑ k t p ə ˈ ɑ t ə n
 naqsh n ˈ ɑ k ʃ
 narseh n ˈ ɑ ɹ s ə
+nary n ˈ ɑ ɹ i
 newcomers n ˈ u k ˌ ʌ m ə ɹ z
 nikon n ˈ I k ɑ n
 northwestern n ˌ ɔ ɹ θ w ˈ ɛ s t ə ɹ n
@@ -329,9 +342,11 @@ picchu p ˈ i k ʧ u
 pig's p ˈ ɪ ɡ z
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
 pillco p ˈ i l k O
+poan p ˈ O ə n
 poems p ˈ O ə m z
 polybius p ə l ˈ ɪ b i ə s
 popocatepetl p ˌ O p ə k ə t ˈ ɛ p ɛ t ə l
+preah p ɹ ˈ i ə
 preseli p ɹ ə s ˈ ɛ l i
 prince's p ɹ ˈ ɪ n s ᵻ z
 prisoners p ɹ ˈ ɪ z ə n ə ɹ z
@@ -392,12 +407,14 @@ sherds ʃ ˈ ɜ ɹ d z
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 shouted ʃ ˈ W T ᵻ d
 shushtar ʃ u ʃ t ˈ ɑ ɹ
+siem s ˈ i ə m
 sistan s ˌ ɪ s t ˈ ɑ n
 siwolsoe ʃ ˈ i w ʌ l s w ˌ ɛ
 skeletons s k ˈ ɛ l ə t ᵊ n z
 snorri s n ˈ ɔ ɹ i
 sockets s ˈ ɑ k ᵻ t s
 sogdians s ˈ ɑ ɡ d i ə n z
+sokrithy s ˌ O k ɹ ɪ t ˈ i
 solstices s ˈ O l s t ə s ᵻ z
 specialists s p ˈ ɛ ʃ ᵊ l ɪ s t s
 spirits s p ˈ ɪ ɹ ə t s
@@ -405,6 +422,7 @@ stallions s t ˈ æ l j ə n z
 storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
 su s ˈ u
+sujata s u ʤ ˈ ɑ t ə
 suryavarman s ˌ ʊ ɹ j ə v ˈ ɑ ɹ m ə n
 suwon s ˈ u w ˌ ʌ n
 swindongi s w ˈ i n d ˌ O ŋ i
@@ -428,6 +446,7 @@ translated t ɹ ˈ æ n z l ˌ A T ᵻ d
 travellers t ɹ ˈ æ v ᵊ l ə ɹ z
 trilithon t ɹ ˈ I l ᵻ θ ˌ ɑ n
 tripods t ɹ ˈ I p ˌ ɑ d z
+trouvé t ɹ u v ˈ A
 tunki t ˈ u ŋ k i
 turfan t ˈ ʊ ɹ f ˌ ɑ n
 twenties t w ˈ ɛ n t i z

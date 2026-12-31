@@ -528,7 +528,7 @@ def build(name, who):
             along[m] = np.linalg.norm(B.v[m] - a, axis=1) / np.linalg.norm(b - a)
         reach_ = np.linalg.norm(B.at('wrist.L') - B.at('upperarm01.L'))
         neck = K * 1.005 - z0 - .30 * np.maximum(0, B.v[:, 0])
-        top_ = np.minimum(np.minimum(z0 - K * who.get('shirt', .60), neck), np.where(arm_, (who.get('sleeve', .40) - along) * reach_, 1))
+        top_ = np.minimum(np.minimum(z0 - (zb - .02 if kneel and who.get('sarong') else K * who.get('shirt', .60)), neck), np.where(arm_, (who.get('sleeve', .40) - along) * reach_, 1))
         top_[INNER:] = -1
         parts.append(dict(garment(P, B, faces[core], top_, .020, who['top'], who['seed']), name='shirt'))
         if not who.get('sarong'):

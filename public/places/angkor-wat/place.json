@@ -166,9 +166,14 @@
        92
       ],
       [
-       -370,
-       60,
-       26
+       -390,
+       40,
+       30
+      ],
+      [
+       -300,
+       2,
+       15
       ]
      ],
      "secs": 16,
@@ -192,13 +197,13 @@
    "text": "Angkor Wat, near the town of Siem Reap in Cambodia. It is on the country’s flag. It is a holy place, a home of monks, and one of the best known buildings in the world.",
    "start": {
     "at": [
-     -546.6,
-     -34.6
+     -568,
+     -1.5
     ],
     "look": [
-     -539.4,
-     -33,
-     1.8
+     -541,
+     -9,
+     5
     ],
     "above": {
      "from": [
@@ -220,12 +225,17 @@
       [
        -330,
        380,
-       84
+       88
       ],
       [
-       -640,
-       80,
-       34
+       -660,
+       150,
+       44
+      ],
+      [
+       -650,
+       20,
+       20
       ]
      ],
      "secs": 19,
@@ -1573,6 +1583,62 @@
    ]
   },
   {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
+   "name": "The corner rooms, one wall and the heavenly women",
+   "why": "One long wall in the north, the scenes in the corner rooms, and the many hundreds of heavenly women on the walls of the temple are left plain.",
+   "sources": [
+    "glaize"
+   ]
+  },
+  {
    "name": "The gold on the seated king",
    "why": "Glaize says it was added later.",
    "sources": [
@@ -2722,7 +2788,7 @@
      ]
     ],
     "lens": 1,
-    "text": "A block like this weighs more than a big elephant can carry. Twelve people pull, two push from behind, and wooden rollers turn under it. Then they rest, carry the rollers to the front, and pull again. The temple needs hundreds of thousands of blocks. For each of them, somebody bent their back.",
+    "text": "A block like this weighs more than a big elephant can carry. Twelve people pull, two push from behind, and wooden rollers turn under it. Then they rest, carry the rollers to the front, and pull again. The temple needs hundreds of thousands of blocks, perhaps millions. For each of them, somebody bent their back.",
     "elements": [
      "yard",
      "builders",
@@ -2765,7 +2831,7 @@
     ],
     "via": [],
     "lens": 1.1,
-    "text": "Between these stones there will be nothing to hold them, no mortar at all. So they must fit. The upper block is pushed to and fro on the lower one, with sand and water, until the two faces match. It takes hours. The joint will be so fine that after nine hundred years it is hard to slip a sheet of paper into it.",
+    "text": "Between these stones there will be nothing to hold them, no mortar at all. So they must fit. The upper block is pushed to and fro on the lower one, with sand and water, until the two faces match. It must take hours. The joint will be so fine that after nine hundred years it is hard to slip a sheet of paper into it.",
     "elements": [
      "yard",
      "builders"
@@ -3661,7 +3727,7 @@
      ]
     ],
     "lens": 1,
-    "text": "Look closely, and you may see that these are other hands. The rows are not so deep, and the same soldier comes again and again. Many visitors have called this wall poorer than the old ones. One can also see it in another way. These carvers had no great empire behind them. They had a promise, made by someone else, and they kept it.",
+    "text": "Look closely, and you may see that these are other hands. The rows are not so deep, and the same soldier comes again and again. Many visitors have said that this wall is not as good as the old ones. One can also see it in another way. These carvers had no great empire behind them. They had a promise, made by someone else, and they kept it.",
     "elements": [
      "later-wall",
      "later-fill"
@@ -3768,6 +3834,27 @@
   ],
   "after": [
    {
+    "id": "still-here",
+    "title": "Nearly nine hundred years",
+    "at": [
+     -568,
+     -1.5
+    ],
+    "look": [
+     -541,
+     -7,
+     5.6
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "This is Angkor Wat today, near the town of Siem Reap in Cambodia. We stand on the bridge over the moat, on a morning in March, before the western gate. Nearly everyone comes in here. Some come from the other side of the world to see it once. Others come from the next village, with flowers, because it is a holy day. A head monk who lives near by says that many Cambodians feel they should come here at least once in their life.",
+    "elements": [
+     "precinct",
+     "moat"
+    ],
+    "know": "The monk is Kong Sopheap, of the northern monastery beside the temple. The newspaper Cambodianess wrote down his words."
+   },
+   {
     "id": "ta-reach",
     "title": "Ta Reach",
     "at": [
@@ -3779,9 +3866,18 @@
      -33,
      2.0
     ],
-    "via": [],
+    "via": [
+     [
+      -543,
+      -5.5
+     ],
+     [
+      -545.5,
+      -34
+     ]
+    ],
     "lens": 1,
-    "text": "This is Angkor Wat today, near the town of Siem Reap in Cambodia. We begin in the western gate, with the one whom many Cambodians greet first. The statue was made as the god Vishnu. People call him Ta Reach, a protector, and they come to ask for health, for work, for children. They bring incense, lotus flowers and food. Please walk softly here.",
+    "text": "Inside the western gate stands the one whom many Cambodians greet first. The statue was made as the god Vishnu. People call him Ta Reach, a protector, and they come to ask for health and happiness, and now and then for a lucky number in the lottery. They bring incense, flowers and food. Please walk softly here.",
     "elements": [
      "reach",
      "now"
@@ -3802,61 +3898,57 @@
     ],
     "via": [],
     "lens": 1.3,
-    "text": "He has been broken and mended for centuries. In 1985 thieves came in the night to steal him. They cut through his neck, and the head fell to the floor with a loud bang. The police heard it, and the thieves ran. The head went to a museum, and he wore a copy made of cement. Years later the people here asked for his own head back, and they got it.",
+    "text": "He has been broken and mended for centuries. In 1985 thieves tried to steal his head. It fell hard to the ground, with a loud bang, and the police near the temple heard it. The thieves got nothing. The head went to the National Museum, and he wore a copy made of cement. After 2003 the people who care for Angkor asked for his own head, and it came back to him.",
     "elements": [
      "reach",
      "now"
     ],
-    "know": "Told by Long Nary, who works for APSARA, the Cambodian authority that cares for Angkor. The true head went back after 2003."
+    "know": "Told by Long Nary, who works for APSARA, the Cambodian authority that cares for Angkor. He also says that the water, powder and smoke of the offerings slowly wear the old stone."
    },
    {
     "id": "morning-pond",
     "title": "Morning at the pond",
     "at": [
-     -282.0,
-     57.6
+     -286.6,
+     58.2
     ],
     "look": [
      -60,
      8,
-     9
+     8
     ],
     "via": [
      [
-      -518.43,
-      -32.85
+      -515.91,
+      -32.82
      ],
      [
-      -473.43,
-      -17.85
+      -470.91,
+      -15.82
      ],
      [
-      -463.93,
-      -7.85
+      -461.41,
+      -3.82
      ],
      [
-      -461.43,
-      -3.35
+      -416.41,
+      -0.82
      ],
      [
-      -416.43,
-      -1.85
+      -406.91,
+      9.68
      ],
      [
-      -406.93,
-      9.65
+      -361.91,
+      44.18
      ],
      [
-      -361.93,
-      16.15
+      -316.91,
+      45.68
      ],
      [
-      -316.93,
-      41.65
-     ],
-     [
-      -282.43,
-      57.15
+      -286.91,
+      58.18
      ]
     ],
     "lens": 1,
@@ -3882,36 +3974,36 @@
     ],
     "via": [
      [
-      -259.54,
-      23.56
+      -260.1,
+      24.2
      ],
      [
-      -242.54,
-      5.56
+      -242.6,
+      5.7
      ],
      [
-      -241.04,
-      2.06
+      -241.1,
+      2.2
      ],
      [
-      -196.04,
-      2.06
+      -196.1,
+      2.2
      ],
      [
-      -151.04,
-      1.06
+      -151.1,
+      0.7
      ],
      [
-      -106.04,
-      -0.44
+      -106.1,
+      -0.3
      ],
      [
-      -76.04,
-      -3.44
+      -75.6,
+      -4.3
      ],
      [
-      -75.04,
-      -6.94
+      -74.6,
+      -7.3
      ]
     ],
     "lens": 1,
@@ -3979,12 +4071,12 @@
      ]
     ],
     "lens": 1,
-    "text": "In the early 1970s there was war all around. Families from the villages took what they could carry and came here. They thought that nobody would shoot at Angkor Wat. They slept in these galleries, cooked on these floors, and hung their clothes between the pillars. The smoke began to harm the carvings, and in time they moved into simple houses near by. The old stones had been a home again.",
+    "text": "In the early 1970s there was war all around. Thousands of people took what they could carry and came to the temples where they had always prayed. They slept in these galleries and cooked on these floors. They set up a market, a place for the sick, and a school. When the smoke began to harm the carvings, they moved into simple houses near by. For a while the old stones had been a home again.",
     "elements": [
      "temple",
      "story-wall"
     ],
-    "know": "A French scholar, Jean Boulbet, took photographs of them. How many people came is not certain."
+    "know": "A French scholar, Jean Boulbet, took photographs of them. How many people came is not certain; those who studied it say thousands."
    },
    {
     "id": "gold-leaves",
@@ -4098,13 +4190,13 @@
     "id": "people-of-angkor",
     "title": "Those who stayed",
     "at": [
-     108.6,
-     63.4
+     119.2,
+     58.6
     ],
     "look": [
-     113.4,
-     62.5,
-     1.2
+     111.6,
+     65.2,
+     1.5
     ],
     "via": [
      [
@@ -4112,17 +4204,17 @@
       34
      ],
      [
-      108.9,
-      63
+      119.4,
+      58
      ]
     ],
     "lens": 1,
-    "text": "More than a hundred thousand people live in the park of Angkor. Some of their families have been here for longer than anyone can say. Loun Lorng, a gardener and keeper, told a newspaper that five generations of his family had lived at Angkor. Living near a wonder also brings rules and worries, about houses, land and work. For them this is not a ruin. It is the place where their grandparents are buried.",
+    "text": "About a hundred thousand people were living around the temples when Angkor became World Heritage in 1992. Loun Lorng is one of them, a gardener and temple keeper in his sixties. His family has lived at Angkor for five generations. He grows rice and fruit, he has nine children, and he misses the monkeys and the bats, which have become few. For people like him this is not a ruin. It is home.",
     "elements": [
      "now",
      "trees"
     ],
-    "know": "The man with the broom is not Loun Lorng. His words come from an article of the paper Cambodianess. The number of people is an estimate."
+    "know": "The man with the broom is not Loun Lorng. What we tell about Loun Lorng comes from an article of the paper Cambodianess."
    },
    {
     "id": "morning-wall",
@@ -4138,16 +4230,16 @@
     ],
     "via": [
      [
-      119.6,
-      85.4
+      119.21,
+      86.06
      ],
      [
-      102.1,
-      72.4
+      102.21,
+      72.56
      ],
      [
-      102.1,
-      48.9
+      102.21,
+      49.06
      ]
     ],
     "lens": 1,
@@ -4737,7 +4829,9 @@
    "1546": "fifteen forty six",
    "1985": "nineteen eighty five",
    "1970s": "nineteen seventies",
-   "1113": "eleven thirteen"
+   "1113": "eleven thirteen",
+   "1992": "nineteen ninety two",
+   "2003": "two thousand and three"
   },
   "reader": "sentence"
  },
@@ -5114,10 +5208,10 @@
     ],
     [
      "maid",
-     -5.35,
-     -0.75,
+     -5.0,
+     2.3,
      20.3,
-     2.6
+     -2.7
     ],
     [
      "monk",
@@ -5311,22 +5405,22 @@
    "who": [
     [
      "visitor",
-     -282.3,
-     51.6,
+     -283.0,
+     53.6,
      -1.2,
      -0.2
     ],
     [
      "visitorm",
-     -282.6,
-     49.6,
+     -283.2,
+     51.9,
      -1.2,
      -0.1
     ],
     [
      "child",
-     -282.1,
-     50.6,
+     -282.6,
+     52.7,
      -1.2,
      -0.15
     ],
@@ -5402,10 +5496,10 @@
    "who": [
     [
      "gardener",
-     113.4,
-     62.5,
+     113.6,
+     62.2,
      0,
-     2.8
+     -0.5
     ],
     [
      "child",

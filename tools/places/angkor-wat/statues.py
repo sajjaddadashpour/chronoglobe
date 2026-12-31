@@ -147,8 +147,8 @@ def reach_cloth():
     """The gold cloth that people tie round the statue: a skirt and a sash from the left shoulder."""
     b = posed('strong', arms=((.30, .30, .02), (.30, -.30, .02)), elbows=((-1, .5, -.4), (-1, -.5, -.4)), grip=(.9, .9), **FEET)
     foot, low = b.posed()[:SKIN][:, 2].min(), .05
-    v, t = skirt(b, low=low, high=.80, folds=9, flare=.05)
-    return v * [1.10, 1.10, 1] - [0, 0, foot], t
+    v, t = skirt(b, low=low, high=.80, folds=15, flare=.10)
+    return v * [1.30, 1.14, 1] - [0, 0, foot], t
 
 
 GREY, PINK = V((112, 102, 94)), V((176, 140, 126))
