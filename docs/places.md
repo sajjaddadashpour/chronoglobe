@@ -286,6 +286,7 @@ phases and sources from it, so a correction shows in both.
   `inside` (`[x0, x1, y0, y1]`: heard only within that room, from the start each time the visitor steps in) and `text`, shown
   while the visitor is near. `at` may be a list of points; the nearest counts. A file is fetched the first time the visitor comes within its reach.
 - `calls` (optional): `[how loud, how many times rarer, quiet seconds at the start]` for the animals, birds and hooves, when they get in the way. Carthage uses `[0.28, 6, 45]`.
+  While the guide speaks no animal calls at all, and birds and hooves sink to a third. A donkey in a troupe brays too: give the place `calls` if it passes by often.
 - `music` (optional): a quiet piece under everything, as `{"file", "element", "volume", "phases", "where"}`, or a list of them.
   `where` may be `indoors` or `outdoors`; one gives way to the other at the door. It loops, and drops while a voice speaks in a
   room. Its record says what is known of the music and that ours is invented. Under a roof the wind, leaves, animals and the
