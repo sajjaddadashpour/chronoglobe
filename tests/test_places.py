@@ -406,6 +406,18 @@ class Pages(unittest.TestCase):
             for f in re.findall(r'(?:src|href)="(/(?:places|vendor)/[^"]+)"', h):
                 self.assertTrue(os.path.isfile(os.path.join(ROOT, 'public', f.lstrip('/'))), f)
 
+    def test_the_page_says_who_has_checked_the_place(self):
+        for s in places3d.SLUGS:
+            p = load(s)
+            self.assertNotIn('reviewed', p, f'{s}: our own check is `checked_by_us`; only people from outside go in `expert_reviews`')
+            self.assertIn('checked_by_us', p, s)
+            for r in p.get('expert_reviews', []):
+                self.assertTrue(all(r.get(k) for k in ('name', 'role', 'date', 'scope')), s)
+            self.assertEqual('No outside expert has reviewed this place yet' in places3d.page(s), not p.get('expert_reviews'), s)
+        note = places3d.review_note({'checked_by_us': None, 'expert_reviews': [{'name': 'A <b>', 'role': 'historian', 'date': '2027-01-02', 'scope': 'the dates'}]})
+        self.assertIn('A &lt;b&gt;, historian, 2027-01-02. Looked at: the dates', note)
+        self.assertNotIn('No outside expert', note)
+
     def test_every_label_has_a_style(self):
         with open(os.path.join(PLACES, 'viewer.css'), encoding='utf-8') as fh:
             css = fh.read()

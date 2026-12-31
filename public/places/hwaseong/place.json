@@ -6,7 +6,7 @@
  "name": "Hwaseong Fortress",
  "site": "Hwaseong Fortress",
  "summary": "Korea, 1797. A king whose father died in a rice chest has built a city to be near his grave, and written down the name of every craftsman who worked on it. Walk along its wall, or go back to 1794 and meet them.",
- "reviewed": "2026-12-30",
+ "checked_by_us": "2026-12-30",
  "frame": {
   "_doc": "Plan axes in metres: x to the east, y to the north, z up from 55.5 m above the sea. The zero point is the middle of the northern water gate, on the line of the wall.",
   "origin": {

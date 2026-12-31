@@ -6,7 +6,7 @@
  "name": "Teotihuacan: the painted house of Tepantitla",
  "site": "Teotihuacan",
  "summary": "A painted residential compound about 600 m east of the top of the Pyramid of the Sun, shown about 500 CE.",
- "reviewed": "2026-12-27",
+ "checked_by_us": "2026-12-27",
  "frame": {
   "_doc": "Plan axes in metres: x to the building's east, y to its north, z up from the floor of the main court. Measured data with y to the south: plan/plan.json.",
   "origin": {

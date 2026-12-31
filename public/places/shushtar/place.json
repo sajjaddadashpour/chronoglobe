@@ -6,7 +6,7 @@
  "name": "Shushtar",
  "site": "Shushtar",
  "summary": "In the south-west of Iran, about 268, a Persian king has a wild river tamed. Thousands of Roman prisoners were settled in this land, and old books say that they built its great bridge. Follow the water from the bridge to the castle, the fields, and the mills it still drove sixteen centuries later.",
- "reviewed": "2026-12-29",
+ "checked_by_us": "2026-12-29",
  "frame": {
   "_doc": "x to true east, y to true north, z in metres above the pool of the mills.",
   "origin": {

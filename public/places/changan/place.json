@@ -6,7 +6,7 @@
  "name": "Chang’an, the Tang capital",
  "site": "Chang'an",
  "summary": "Walk through Tang Chang’an, once probably the largest city on earth: the lantern festival of 713 under a wheel of fifty thousand lamps, the West Market in the peony spring of 809 with the poems of Bai Juyi, the city laid out in 582 and taken apart in 904.",
- "reviewed": null,
+ "checked_by_us": null,
  "frame": {
   "_doc": "Plan axes in metres: x to the east, y to the north, z up from the street. The zero point is the middle of the north-east crossroads of the West Market.",
   "origin": {
