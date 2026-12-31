@@ -1,29 +1,54 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/angkor-wat/place.json": "150d8bed08e5a1ce52596209ee503e5329f6f21e3dad4ea1a4f6baf0afa94e05",
+  "public/places/angkor-wat/place.json": "dd3de0166ee6e90fd0ee3d4339c564f98128c596e6e5e324aa52c3c594c99bef",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/angkor-wat/model.mjs": "cbc8386ae1de80a416a81cad40eebb9aa4580ae1aaf8c024c4e0dbf700926579",
+  "tools/places/angkor-wat/model.mjs": "49c4635e2df8e22e858baf79a520703796e9253a1c96f6982b946a1af5bdd4bf",
   "tools/places/angkor-wat/garden.mjs": "f12fb99f7e56abd10977f65cb29b5376878d37a67939aadcf20a386c5ae1a3b9",
   "tools/places/angkor-wat/terrain.json": "14ebcec3832febbad5affaa26af213101d9e2a7dbe92100eac4847ad23240fee",
   "public/places/angkor-wat/reliefs.json": "8e108e2522827761eb36d093de2210ba9bf30c1a227e798dbc1cc6c54fbd7860",
-  "tools/places/angkor-wat/around.mjs": "d799dde686e2978a7d7bd798ba6025fc8d6718ad27030259f8fb4bf42c70ee63",
+  "tools/places/angkor-wat/around.mjs": "a1ea71d79778d1083e142ab48caed7e53d78c99b8000fdde6bb7d26e462402bf",
+  "tools/places/angkor-wat/building.mjs": "bae819af0ebe297a09667f9fe53d28a64a3616f2d2ef90d29148ef56fb6d5762",
   "tools/places/angkor-wat/captions.json": "825ffc52f35cbd7ab7d8078776b149a99827a4fec2afe5e3f1922ed163d89792",
   "tools/places/angkor-wat/captions.mjs": "90896ffcd5b99c28b136f67272d59e3b636a50cf2355e7311b5a55441e1d87fa",
   "tools/places/angkor-wat/carved.mjs": "da9f29477a210f22f584abbd219291d64a1d07d3a459a37dc507b9e0dd08b7c1",
   "tools/places/angkor-wat/folk.mjs": "dbdccb24757a017058688fd98e3eb78edddf241cd5acf9c3dadb7e984d74b75f",
-  "tools/places/angkor-wat/home.mjs": "159aba9b1263f93759d9265e470b1ffc7fbc5a96fbba4118041bfd4a44111110",
+  "tools/places/angkor-wat/home.mjs": "921a7c5feffa605b09576e3d0a24dd0bffea4643508d6bac84aa96f63e5f85cd",
   "tools/places/angkor-wat/housework.mjs": "96d8b2314c6328bde082aad74764de6dff0b3b4ff28fa7939bf2e3f50328aa3b",
-  "tools/places/angkor-wat/shape.mjs": "a2e1b277fe01e4f9431294807583b3e6fa6c818c123c4c04a0e00aac50ba4522",
-  "tools/places/angkor-wat/storywalls.mjs": "81ec5912ef1a89bf5778074d3fd7dbf19e180868922c0aad7f77704a51bbda4e",
+  "tools/places/angkor-wat/shape.mjs": "242864df0301c39a685966d73301a3b84830ded3f0cfcab6b0cfab939521d200",
+  "tools/places/angkor-wat/storywalls.mjs": "57521cc929ce0d910d48471c8aad36b0250641060310246ef01b319ad90f94e5",
   "tools/places/angkor-wat/traces.json": "4c44f9e8151e56ab30290c51bb72e33cd6395e66f7fad80bcb03622ec78947b6",
-  "tools/places/angkor-wat/walls-battles.json": "5c58b5d67f0e01d1cc735872ad77e1c7152e4e8b5ae168f37c0ac067ed157fa0",
+  "tools/places/angkor-wat/walls-battles.json": "2c2e6fc1cf397d2707671345eb12723e9c2f710ca2cca982a8e3d6f3bf9a44a3",
+  "tools/places/angkor-wat/walls-hells.json": "003e0ac5e433910c7eca4b50379db427954cf4956e25c6e1a2da63e9977825cd",
+  "tools/places/angkor-wat/walls-later.json": "64e4162b849658c6aa66cae0f582f51e23907d27dfac96ef5782b4cc9acd7140",
+  "tools/places/angkor-wat/walls-milk.json": "5a6d764c9e1f83ffaf3af1787ee1776e2f105ea8c8a6ef73b7553d16cf4192b3",
   "tools/places/angkor-wat/walls-stories.json": "ea369e460fdf0abd896dfb00f593952778ee6e8c79e71b317435e6cef3356d5c",
   "tools/places/angkor-wat/walls.json": "6ae98d5a40b436ba70b5e0c61b4e14151d727c190251c4aee73ef2d2b3fa4b92"
  },
  "phases": {
-  "procession": {
+  "building": {
+   "elements": [
+    "ground",
+    "homes",
+    "land",
+    "moat",
+    "pond",
+    "raft",
+    "rising",
+    "terrace",
+    "trees",
+    "yard"
+   ],
+   "triangles": 13027422,
+   "bytes": 2049584,
+   "shape": "e82f790f70130f783ec6a5139df4b2ad782a198a907b4a80cd4307d7ecf6a252",
+   "files": {
+    "model-building.glb": "369c744cd5a823b8625c8f71b5c76990b1897229a60f5bc0917f685baa221819",
+    "walk-building.json": "1eeb55b4a369e8d637bdedea51b0c1feafe03c2e7b2b7aba8dc308c1bf1894ae"
+   }
+  },
+  "complete": {
    "elements": [
     "captions",
     "gallery-ceiling",
@@ -50,11 +75,69 @@
     "trees"
    ],
    "triangles": 18349105,
-   "bytes": 4229924,
-   "shape": "56ff90a7a217b902fb512977be87dc736faa7d4379c63d66de59197078ce5a18",
+   "bytes": 4235124,
+   "shape": "c08d7f8a844afe6a80b08722a7e434d01f1990f4208da6c060626edc4b1e6b55",
    "files": {
-    "model-procession.glb": "acf14ff19e8361cc99724e472c1363c006a67b3934cd0a91772722656d93fb0b",
-    "walk-procession.json": "d683306ac0eaaf97a6ead1f8f5fa717a46d1fe996f31080b102402a2bd973f07"
+    "model-complete.glb": "9ff7db050ae579b685f7cfbb427d44a142ea322f2e86ee3e38209e0d1b6fe2ba",
+    "walk-complete.json": "d683306ac0eaaf97a6ead1f8f5fa717a46d1fe996f31080b102402a2bd973f07"
+   }
+  },
+  "queen": {
+   "elements": [
+    "captions",
+    "gallery-ceiling",
+    "gallery-roof",
+    "gallery-walls",
+    "ground",
+    "homes",
+    "land",
+    "later-fill",
+    "later-wall",
+    "moat",
+    "pond",
+    "precinct",
+    "relief",
+    "relief-fill",
+    "story-fill",
+    "story-wall",
+    "temple",
+    "terrace",
+    "trees"
+   ],
+   "triangles": 18272379,
+   "bytes": 3932636,
+   "shape": "4430abf87a7c63438a41c683ab0d2fafdfe691a64af00456cf158b8fc954c246",
+   "files": {
+    "model-queen.glb": "b2d9db25dd6946549d9b51efdf5ec508d35f92e4c7f79a8300093a510348c3dc",
+    "walk-queen.json": "43d62d5a08c047af055c4d147d6681028b1cf6992c1f1a0be126ce908211b6ad"
+   }
+  },
+  "after": {
+   "elements": [
+    "captions",
+    "gallery-roof",
+    "gallery-walls",
+    "ground",
+    "land",
+    "later-fill",
+    "later-wall",
+    "moat",
+    "pond",
+    "precinct",
+    "relief",
+    "relief-fill",
+    "story-fill",
+    "story-wall",
+    "temple",
+    "terrace",
+    "trees"
+   ],
+   "triangles": 17499727,
+   "bytes": 3618436,
+   "shape": "204fe66f6b3e92487170f8d446f70f82ac41232d718c29634c15ae460060a28c",
+   "files": {
+    "model-after.glb": "4b90908b0804455a2fc19d97984570e5e02247b69b546fc15b603b93dea4c0c1",
+    "walk-after.json": "e254dbb20798696d2956220d5c344d0b934be2a2dee6b416d8e41ee380b43f77"
    }
   }
  }

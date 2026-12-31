@@ -26,10 +26,37 @@
  },
  "phases": [
   {
-   "id": "procession",
-   "name": "The king's procession",
+   "id": "building",
+   "name": "Half built",
    "from": null,
-   "to": null,
+   "to": 1144,
+   "year": 1130,
+   "date": "about 1130 CE",
+   "text": "King Suryavarman II has probably died, and his procession is carved on the temple wall. Families live on mounds beside ponds inside the temple grounds.",
+   "start": {
+    "at": [
+     -70,
+     -112
+    ],
+    "look": [
+     -45,
+     -86,
+     5
+    ]
+   },
+   "sources": [
+    "glaize",
+    "dharma298",
+    "castillo2020",
+    "carter2019"
+   ],
+   "invite": "a temple going up, stone by stone"
+  },
+  {
+   "id": "complete",
+   "name": "The king’s wall",
+   "from": 1145,
+   "to": 1545,
    "year": 1150,
    "date": "about 1150 CE",
    "text": "King Suryavarman II has probably died, and his procession is carved on the temple wall. Families live on mounds beside ponds inside the temple grounds.",
@@ -49,7 +76,62 @@
     "dharma298",
     "castillo2020",
     "carter2019"
-   ]
+   ],
+   "invite": "a king’s army in stone"
+  },
+  {
+   "id": "queen",
+   "name": "The queen mother",
+   "from": 1546,
+   "to": 1900,
+   "year": 1577,
+   "date": "July 1577",
+   "text": "King Suryavarman II has probably died, and his procession is carved on the temple wall. Families live on mounds beside ponds inside the temple grounds.",
+   "start": {
+    "at": [
+     -70,
+     -112
+    ],
+    "look": [
+     -45,
+     -86,
+     5
+    ]
+   },
+   "sources": [
+    "glaize",
+    "dharma298",
+    "castillo2020",
+    "carter2019"
+   ],
+   "invite": "a mother’s words on a pillar"
+  },
+  {
+   "id": "after",
+   "name": "Today",
+   "from": 1901,
+   "to": null,
+   "year": 2026,
+   "date": "today",
+   "text": "King Suryavarman II has probably died, and his procession is carved on the temple wall. Families live on mounds beside ponds inside the temple grounds.",
+   "start": {
+    "at": [
+     -70,
+     -112
+    ],
+    "look": [
+     -45,
+     -86,
+     5
+    ]
+   },
+   "sources": [
+    "glaize",
+    "dharma298",
+    "castillo2020",
+    "carter2019"
+   ],
+   "invite": "who looks after it now"
   }
  ],
  "evidence_kinds": {
@@ -89,7 +171,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "standing",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -117,7 +202,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "standing",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -147,7 +235,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -173,7 +264,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -197,7 +291,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "standing",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -224,7 +321,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "standing",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "absent"
    }
   },
   {
@@ -249,7 +349,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "standing",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -273,7 +376,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -293,7 +399,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -315,7 +424,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "absent"
    }
   },
   {
@@ -359,7 +471,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -380,7 +495,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    },
    "assumed": [
     "Everything in these stretches. They repeat carvings from other parts of the same wall."
@@ -408,7 +526,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    },
    "assumed": [
     "The shapes of the letters: a present-day Khmer typeface called Moul, not the hand of the carvers. It has no spiral sign, so two dots stand for the spirals of the wall.",
@@ -456,7 +577,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -476,7 +600,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -500,7 +627,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "absent",
+    "after": "absent"
    }
   },
   {
@@ -530,7 +660,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "absent",
+    "after": "absent"
    }
   },
   {
@@ -558,7 +691,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "absent",
+    "after": "absent"
    }
   },
   {
@@ -586,7 +722,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "standing",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -614,7 +753,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "absent",
+    "after": "absent"
    }
   },
   {
@@ -634,7 +776,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "standing",
+    "complete": "standing",
+    "queen": "standing",
+    "after": "standing"
    }
   },
   {
@@ -660,7 +805,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "absent",
+    "after": "absent"
    }
   },
   {
@@ -686,7 +834,10 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "absent",
+    "after": "absent"
    }
   },
   {
@@ -708,7 +859,125 @@
     }
    ],
    "phases": {
-    "procession": "standing"
+    "building": "absent",
+    "complete": "standing",
+    "queen": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "rising",
+   "building": "temple",
+   "name": "rising",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "TODO",
+   "assumed": [
+    "TODO"
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "TODO"
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "queen": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "yard",
+   "building": "temple",
+   "name": "yard",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "TODO",
+   "assumed": [
+    "TODO"
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "TODO"
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "queen": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "raft",
+   "building": "site",
+   "name": "raft",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "TODO",
+   "assumed": [
+    "TODO"
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "TODO"
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "queen": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "later-wall",
+   "building": "temple",
+   "name": "later-wall",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "TODO",
+   "assumed": [
+    "TODO"
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "TODO"
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "later-fill",
+   "building": "temple",
+   "name": "later-fill",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "TODO",
+   "assumed": [
+    "TODO"
+   ],
+   "sources": [
+    {
+     "id": "glaize",
+     "says": "TODO"
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "queen": "standing",
+    "after": "standing"
    }
   }
  ],
@@ -774,7 +1043,7 @@
    ],
    "found": true,
    "phases": [
-    "procession"
+    "complete"
    ],
    "outline": [
     [
@@ -822,7 +1091,7 @@
    "volume": 0.4,
    "pause": 20,
    "phases": [
-    "procession"
+    "complete"
    ],
    "text": "Old Khmer, from the wall beside the king: “His Majesty Paramavishnuloka, while he stays on Mount Shivapada to gather the army.” A computer voice. The words are real, the pronunciation is an attempt."
   },
@@ -837,7 +1106,7 @@
    "volume": 0.4,
    "pause": 18,
    "phases": [
-    "procession"
+    "complete"
    ],
    "text": "Old Khmer, from the wall beside the king on his elephant: “His Majesty Paramavishnuloka.” A computer voice. The words are real, the pronunciation is an attempt."
   },
@@ -852,7 +1121,7 @@
    "volume": 0.4,
    "pause": 16,
    "phases": [
-    "procession"
+    "complete"
    ],
    "text": "Old Khmer, from the wall beside the plumed soldiers: “These are the Syam Kuk.” A computer voice. The words are real, the pronunciation is an attempt."
   }
@@ -864,7 +1133,7 @@
    "kind": "text",
    "name": "The king on the mountain",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     -82.8,
@@ -899,7 +1168,7 @@
    "kind": "text",
    "name": "The king on his elephant",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     -40,
@@ -938,7 +1207,7 @@
    "kind": "text",
    "name": "The sacred fire",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     -18,
@@ -982,7 +1251,7 @@
    "kind": "text",
    "name": "The Syam Kuk",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     0.5,
@@ -1021,7 +1290,7 @@
    "kind": "text",
    "name": "A battle of one day",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     -46.5,
@@ -1057,7 +1326,7 @@
    "kind": "text",
    "name": "The words at the two roads",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     26.9,
@@ -1097,7 +1366,7 @@
    "kind": "text",
    "name": "Three names",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     37.6,
@@ -1146,7 +1415,7 @@
    "kind": "text",
    "name": "The hell of broken bones",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     46,
@@ -1182,7 +1451,7 @@
    "kind": "text",
    "name": "A hell for officials",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     42.6,
@@ -1217,7 +1486,7 @@
    "kind": "text",
    "name": "Umbrellas, sandals and debts",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     47.9,
@@ -1252,7 +1521,7 @@
    "kind": "text",
    "name": "Flowers from a garden",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     49.8,
@@ -1291,7 +1560,7 @@
    "kind": "text",
    "name": "The god with the scarred throat",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     100.95,
@@ -1327,7 +1596,7 @@
    "kind": "text",
    "name": "Stone that shines",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     -98.45,
@@ -1363,7 +1632,7 @@
    "kind": "text",
    "name": "Rama and his friends",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     -98.45,
@@ -1403,7 +1672,7 @@
    "kind": "text",
    "name": "Ink on a pillar",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     -72.9,
@@ -1440,7 +1709,7 @@
    "kind": "text",
    "name": "Paintings nobody saw",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     -46.4,
@@ -1476,7 +1745,7 @@
    "kind": "text",
    "name": "Two leaves of gold",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     14.1,
@@ -1512,7 +1781,7 @@
    "kind": "text",
    "name": "The sun on the tower",
    "phases": [
-    "procession"
+    "complete"
    ],
    "at": [
     -167.6,
@@ -1545,7 +1814,7 @@
   }
  ],
  "path": {
-  "procession": [
+  "complete": [
    {
     "title": "From the temple grounds",
     "at": [
@@ -2240,6 +2509,69 @@
     ],
     "know": "The stairs, the road and the moat are real. The homes, the trees and the fields are our picture of the land at that time."
    }
+  ],
+  "building": [
+   {
+    "title": "x",
+    "at": [
+     -70,
+     -112
+    ],
+    "look": [
+     -45,
+     -86,
+     5
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "x",
+    "elements": [
+     "ground"
+    ],
+    "know": "x"
+   }
+  ],
+  "queen": [
+   {
+    "title": "x",
+    "at": [
+     -70,
+     -112
+    ],
+    "look": [
+     -45,
+     -86,
+     5
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "x",
+    "elements": [
+     "ground"
+    ],
+    "know": "x"
+   }
+  ],
+  "after": [
+   {
+    "title": "x",
+    "at": [
+     -70,
+     -112
+    ],
+    "look": [
+     -45,
+     -86,
+     5
+    ],
+    "via": [],
+    "lens": 1,
+    "text": "x",
+    "elements": [
+     "ground"
+    ],
+    "know": "x"
+   }
   ]
  },
  "stories": [],
@@ -2420,7 +2752,7 @@
   {
    "id": "tomb",
    "name": "Was this temple a tomb?",
-   "phase": "procession",
+   "phase": "complete",
    "choose": "Choose your road",
    "mark": {
     "name": "Was this a tomb?",
@@ -2726,5 +3058,6 @@
    "150": "one hundred and fifty",
    "Cœdès": "Coedes"
   }
- }
+ },
+ "opens": "complete"
 }

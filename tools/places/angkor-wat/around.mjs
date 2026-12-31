@@ -4,11 +4,12 @@
 // were. Homes follow the grid that the laser survey found, but each one, and every tree, is ours (see place.json).
 import { readFileSync } from 'node:fs';
 import { carve, random } from '../lib.mjs';
+import { buildingMaterials, raising } from './building.mjs';
 import { Geo } from './shape.mjs';
 import { bar, doorPost, eaveLeaf, gable, leaf, lintel, moulding } from './carved.mjs';
 import { planter } from './garden.mjs';
 import { HOME, hut } from './home.mjs';
-import { storyWalls } from './storywalls.mjs';
+import { laterWalls, storyWalls } from './storywalls.mjs';
 
 export const aroundMaterials = {
   laterite: { colour: 'b98468', surface: 'masonry', rough: .95 }, hollow: { colour: '3a342c', surface: 'limestone', rough: 1 }, way: { colour: 'e2d6c8', surface: 'earth', rough: .97, bump: .6 },
@@ -73,7 +74,7 @@ export function around(S, z, K) {
 
   // Tower with many corners: a cross-shaped plan stepped in, storeys that shrink, and a crown of lotus petals.
   const RED = (() => { const q = [[1, .40], [.90, .40], [.90, .60], [.77, .60], [.77, .77], [.60, .77], [.60, .90], [.40, .90], [.40, 1]]; return [0, 1, 2, 3].flatMap(i => q.map(p => turn(...p, i * Math.PI / 2))); })();
-  const tower = (r, body, tall, floors, plain, hollow) => () => { // hollow: the lowest part is left to suite(), which cuts rooms into it
+  const tower = (r, body, tall, floors, plain, hollow, lost) => () => { // hollow: the lowest part is left to suite(), which cuts rooms into it; lost: how many storeys, and the crown, have fallen
     // r: half width; body: height of the walls; tall: height of the whole
     const g = new Geo(), rings = (L, P0) => { for (let i = 0; i + 1 < L.length; i++) for (let j = 0; j < P0.length; j++) { const a = P0[j], b = P0[(j + 1) % P0.length], [r0, z0] = L[i], [r1, z1] = L[i + 1]; g.quad([a[0] * r0, a[1] * r0, z0], [b[0] * r0, b[1] * r0, z0], [b[0] * r1, b[1] * r1, z1], [a[0] * r1, a[1] * r1, z1]); } };
     const storey = (r0, r1, z0, H, foot) => { const at = t => z0 + H * t; rings([[r0 * 1.05, z0], [r0 * 1.05, at(foot * .5)], [r0, at(foot)], [r0, at(.60)], [r0 * 1.05, at(.65)], [r0 * 1.02, at(.70)], [r0 * 1.11, at(.79)], [r0 * 1.11, at(.86)], [r0 * 1.03, at(.92)], [r1 * 1.05, at(1)]], RED); };
@@ -81,6 +82,7 @@ export function around(S, z, K) {
     const crownAt = body + (tall - body) * .74, R = Array.from({ length: floors + 1 }, (_, i) => r * (1 - .50 * (i / floors) ** 1.55)), W = Array.from({ length: floors }, (_, i) => 1.18 - .36 * i / (floors - 1)), sum = W.reduce((a, b) => a + b, 0);
     if (hollow) rings([[r, body * .60], [r * 1.05, body * .65], [r * 1.02, body * .70], [r * 1.11, body * .79], [r * 1.11, body * .86], [r * 1.03, body * .92], [R[0] * .97 * 1.05, body]], RED); else storey(r, R[0] * .97, 0, body, .12); let h = body;
     for (let i = 0; i < floors; i++) {
+      if (lost && i >= floors - lost) { g.cap(RED.map(([a, b]) => [a * R[i] * .97, b * R[i] * .97]), h); const q = random(41); for (let k = 0; k < 26; k++) { const a = q() * TAU, d = R[i] * .8 * Math.sqrt(q()), w = .3 + q() * .5; g.box(Math.cos(a) * d - w, Math.cos(a) * d + w, Math.sin(a) * d - w * .7, Math.sin(a) * d + w * .7, h - .1, h + .2 + q() * .9 * (1 - d / R[i] / 1.2)); } return g; }
       const H = (crownAt - body) * W[i] / sum, k = R[i] * .97; storey(k, R[i + 1] * .97, h, H, .1);
       for (const [n, p] of RED.entries()) { const m = Math.hypot(...p), a = Math.atan2(p[1], p[0]) + Math.PI / 2; if (!plain && n % 9 % 2 === 0) flame(p[0] * k * 1.08, p[1] * k * 1.08, h + H * .84, a, H * .44, k * .085 / m); }
       for (let q = 0; q < 4; q++) { const a = q * Math.PI / 2, [x, y] = turn(0, -k * 1.03, a), face = new Geo().slab([[-.42 * k, 0], [.42 * k, 0], [.44 * k, H * .52], [.27 * k, H * .74], [0, H * 1.06], [-.27 * k, H * .74], [-.44 * k, H * .52]], 'x', -.05 * k, .16 * k); if (!plain) { face.box(-.2 * k, .2 * k, -.09 * k, 0, H * .05, H * .5); leaf(face, [0, H * .56], [0, 1], H * .36, .1 * k, -.05 * k, .05 * k); } g.add(face, { x, y, z: h, rot: a }); }
@@ -174,6 +176,7 @@ export function around(S, z, K) {
   for (const h of homes) path([[h.x, h.y - 13], [h.x + 1, h.y - 18], [h.x + (rnd() - .5) * 8, h.y - (h.y < 0 ? 26 : 25)]], .55, z);
 
   // ---------- the rest of the first gallery ----------
+  const half_built = !S.has('temple'), el = half_built ? 'rising' : 'temple', ruin = S.phase === 'after'; /* the towers of the second gallery and of the west gate have lost their tops */ S.hush = half_built;
   const wing = (el, x, y, rot, L, low = 0) => { // as the south gallery: solid wall on the court side, open rows of pillars outside
     const Y = v => v - K.N, sec = q => q.map(([a, b]) => [Y(a), b]), B = new Geo(), F = new Geo(), O = new Geo(), run = (m, q) => m.slab(sec(q), 'y', -L / 2, L / 2), top = P + 4.3, sill = P + 3.24;
     run(B, [...STEP.map(([d, h]) => [K.SO + d, h]), [K.N + .9, P], ...STEP.filter(([d]) => d < .6).reverse().map(([d, h]) => [K.N + .9 - d, h])]); run(B, [[K.wallFace, P], [K.N, P], [K.N, top], [K.wallFace, top]]);
@@ -191,9 +194,8 @@ export function around(S, z, K) {
     for (let i = 0; i <= n; i++) for (const v of [(K.inner + K.innerS) / 2, (K.outer + K.outerS) / 2]) { const p = at(-L / 2 + .25 + (L - .5) * i / n, v); S.post(p.x, p.y, .24, P + low, P + low + 2.8); }
     return { long: L, at: (u, z, off = .015) => { const p = at(u - L / 2, K.wallFace - off); return [p.x, p.y, P + low + .82 + z]; } }; // a point on the wall, from its left end and the foot of its carving
   };
-  const el = 'temple';
-  const hell = wing(el, 57.225, -80.9, 0, 75.55); wing(el, -40.85, 82.2, Math.PI, 100.9); wing(el, 56.7, 82.2, Math.PI, 76.6);
-  const kuru = wing(el, -97.3, -55.75, -H2, 50.3), lanka = wing(el, -97.3, 53.825, -H2, 48.85), sea = wing(el, 99.8, -53.875, H2, 46.55); storyWalls(S, { hell: { ...hell, from: 5 }, sea, kuru, lanka }); wing(el, 99.8, 53.825, H2, 48.85);
+  const hell = wing(el, 57.225, -80.9, 0, 75.55); wing(el, -40.85, 82.2, Math.PI, 100.9); const north = wing(el, 56.7, 82.2, Math.PI, 76.6);
+  const kuru = wing(el, -97.3, -55.75, -H2, 50.3), lanka = wing(el, -97.3, 53.825, -H2, 48.85), sea = wing(el, 99.8, -53.875, H2, 46.55); storyWalls(S, { hell: { ...hell, from: 5 }, sea, kuru, lanka }); const east = wing(el, 99.8, 53.825, H2, 48.85); if (S.has('later-wall')) laterWalls(S, { east, north });
   const stair = (e, x, y, rot, w, high = P, low = 0, tread) => steps(e, 'sandstone', x, y, rot, w, high, low, tread), G1 = { wall: 5.2, rise: 2.1, base: 3.2 }, beside = v => ({ v, w: .72 });
   // corner pavilions: two halls that cross, with a door to each gallery and a stair on each outer side
   suite(el, P, 4, [{ x: -100.8, y: 86.3, r: 0, L: 19, w: 3.6, ends: [1, beside(-1.8)], ...G1 }, { x: -98.6, y: 87.5, r: H2, L: 18.5, w: 3.6, ends: [beside(1.25), 1], ...G1 }]); stair(el, -111.7, 86.3, -H2, 1.3); stair(el, -98.6, 98.15, Math.PI, 1.3);
@@ -219,21 +221,21 @@ export function around(S, z, K) {
 
   // ---------- the second gallery with its corner towers, then the high pyramid ----------
   const base = (a, b, c, d, prof, top) => { const Q = moulding(S.mesh(el, 'sandstone'), rect(a, b, c, d), prof); S.mesh(el, 'sandstone').cap(Q(prof[prof.length - 1][0]), top); };
-  base(-53, 67.2, -50, 51.6, [[2.6, .4], [2.6, 1.6], [2.1, 2.3], [1.9, 3.4], [1.9, 4.6], [2.3, 5.3], [2.3, 5.9], [1.5, 6.8], [1.3, 7.8], [1.3, 8.6], [1.7, 9.2], [1.7, HIGH2]], HIGH2);
-  const C2 = [[-50.4, -47.2], [64.6, -47.2], [-50.4, 48.6], [64.6, 48.6]], g2 = { w: 1.85, wall: 4.4, rise: 1.8, windows: 3.1 }, a2 = { w: 3, wall: 5, rise: 2.1 }, c2 = { L: 8, w: 2.6, wall: 5, rise: 2 };
+  S.hush = false; base(-53, 67.2, -50, 51.6, [[2.6, .4], [2.6, 1.6], [2.1, 2.3], [1.9, 3.4], [1.9, 4.6], [2.3, 5.3], [2.3, 5.9], [1.5, 6.8], [1.3, 7.8], [1.3, 8.6], [1.7, 9.2], [1.7, HIGH2]], HIGH2);
+  S.hush = half_built; const C2 = [[-50.4, -47.2], [64.6, -47.2], [-50.4, 48.6], [64.6, 48.6]], g2 = { w: 1.85, wall: 4.4, rise: 1.8, windows: 3.1 }, a2 = { w: 3, wall: 5, rise: 2.1 }, c2 = { L: 8, w: 2.6, wall: 5, rise: 2 };
   suite(el, HIGH2, 3.4, [ // closed to the outside, where the windows are false; barred windows to the court
     { x: 7.2, y: -47.2, r: 0, L: 112, sides: ['false', 'windows'], ...g2 }, { x: 7.2, y: 48.6, r: 0, L: 112, sides: ['windows', 'false'], ...g2 }, { x: -50.4, y: .6, r: H2, L: 94, sides: ['windows', 'false'], ...g2 }, { x: 64.6, y: .6, r: H2, L: 94, sides: ['false', 'windows'], ...g2 },
     ...C2.flatMap(([x, y]) => [{ x, y, r: 0, ...c2, ends: [x < 0 ? 'blind' : 1, x < 0 ? 1 : 'blind'] }, { x, y, r: H2, ...c2, ends: [y < 0 ? 'blind' : 1, y < 0 ? 1 : 'blind'] }]),
     ...CY.map(y => ({ x: -47.9, y, r: 0, L: 12.8, ...a2 })), { x: 14.6, y: -47.4, r: H2, L: 7.8, ends: ['blind', 1], ...a2 }, { x: 14.6, y: 48.8, r: H2, L: 7.8, ends: [1, 'blind'], ...a2 }, { x: 64.75, y: 0, r: 0, L: 7.6, ends: [1, 'blind'], ...a2 }], C2.map(([x, y]) => ({ x, y, r: 3.7, body: 7.6 })));
-  for (const [x, y] of C2) put(el, 'sandstone', 'tower2', tower(3.7, 7.6, 19.5, 4, false, true), { x, y, z: HIGH2, rot: 0 }, tower(3.7, 7.6, 19.5, 4, true, true), 120);
-  S.floor(-54.9, 68.9, -51.7, 53.3, HIGH2); S.solid(-55.2, 69.4, -52.2, 53.8, z, 7.6);
-  for (const y of [-15.4, 13.6]) library(el, -33.4, y, HIGH2, 1.4, 17, 2.1, 11, 1.8, 3);
-  const cx = 14.1, X3 = [-17.6, 45.8], Y3 = [-31.8, 31.8]; // the third level
+  for (const [x, y] of C2) put(el, 'sandstone', 'tower2', tower(3.7, 7.6, 19.5, 4, false, true, ruin && 3), { x, y, z: HIGH2, rot: 0 }, tower(3.7, 7.6, 19.5, 4, true, true, ruin && 3), 120);
+  S.hush = false; S.floor(-54.9, 68.9, -51.7, 53.3, HIGH2); if (half_built) { S.solid(-55.2, 11.5, -52.2, 53.8, z, 7.6); S.solid(19.5, 69.4, -52.2, 53.8, z, 7.6); } else S.solid(-55.2, 69.4, -52.2, 53.8, z, 7.6);
+  S.hush = half_built; for (const y of [-15.4, 13.6]) library(el, -33.4, y, HIGH2, 1.4, 17, 2.1, 11, 1.8, 3);
+  S.hush = false; const cx = 14.1, X3 = [-17.6, 45.8], Y3 = [-31.8, 31.8]; // the third level
   base(...X3, ...Y3, [[4.3, HIGH2], [4.3, HIGH2 + .7], [3.9, HIGH2 + 1.1], [3.5, HIGH2 + 1.9], [3.5, HIGH2 + 2.7], [3.8, HIGH2 + 3.1], [3.8, HIGH2 + 3.7], [3.3, HIGH2 + 4.3], [3.2, HIGH2 + 5.1], [2.0, HIGH2 + 5.1], [2.0, HIGH2 + 5.8], [1.6, HIGH2 + 6.2], [1.3, HIGH2 + 7], [1.3, HIGH2 + 8.1], [1.7, HIGH2 + 8.6], [1.7, HIGH2 + 9.3], [1.1, HIGH2 + 9.8], [.9, HIGH3]], HIGH3);
   const C3 = [[-11, -25.4], [39, -25.4], [-11, 25.4], [39, 25.4]], climb = () => { const q = new Geo(), n = 36, H = HIGH3 - HIGH2, D = 5.4; for (let i = 0; i < n; i++) q.box(-1.9, 1.9, -D + (i / n) * D, 3, H * i / n, H * (i + 1) / n); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) q.box(s < 0 ? -2.7 : 1.9, s < 0 ? -1.9 : 2.7, -D - .3 + i / 4 * D, 3, H * i / 4, H * (i + 1) / 4 - (i > 2 ? .1 : 0)); return q; };
   for (const [r, out, L] of [[0, -Y3[0], [-11, cx, 39]], [Math.PI, Y3[1], [-11, cx, 39]]]) for (const x of L) put(el, 'sandstone', 'climb', climb, { x, y: r ? out + 1.2 : -out - 1.2, z: HIGH2, rot: r, s: x === cx ? [1.7, 1, 1] : 1 });
   for (const [r, x] of [[-H2, X3[0] - 1.2], [H2, X3[1] + 1.2]]) for (const y of [-25.4, 0, 25.4]) put(el, 'sandstone', 'climb', climb, { x, y, z: HIGH2, rot: r, s: y ? 1 : [1.7, r < 0 ? 1.6 : 1, 1] }); // the west stair is less steep: about 50 degrees (Glaize)
-  const g3 = { L: 58, w: 1.75, wall: 4.4, rise: 1.9, windows: 2.7 }, n3 = { w: 3.2, room: 2.45, wall: 4.8, rise: 2.4, sides: ['pillars', 'pillars'], rows: 1.35 };
+  S.hush = half_built; const g3 = { L: 58, w: 1.75, wall: 4.4, rise: 1.9, windows: 2.7 }, n3 = { w: 3.2, room: 2.45, wall: 4.8, rise: 2.4, sides: ['pillars', 'pillars'], rows: 1.35 };
   suite(el, HIGH3, 3.4, [ // open to both sides: windows outside, pillars to the four small courts
     { x: cx, y: -25.4, r: 0, sides: ['windows', 'pillars'], ...g3 }, { x: cx, y: 25.4, r: 0, sides: ['pillars', 'windows'], ...g3 }, { x: -11, y: 0, r: H2, sides: ['pillars', 'windows'], ...g3 }, { x: 39, y: 0, r: H2, sides: ['windows', 'pillars'], ...g3 },
     ...C3.flatMap(([x, y]) => [0, H2].flatMap(r => [{ x, y, r, L: 14, w: 2.9, wall: 4.8, rise: 2.1, windows: 9 }, { x, y, r, L: 12.6, w: 3.3, room: 2.3, wall: 6.8, rise: 2.4, windows: 9 }])),
@@ -242,13 +244,15 @@ export function around(S, z, K) {
   for (const [x, y] of C3) put(el, 'sandstone', 'tower3', tower(5.3, 9.6, 43.3 - HIGH3, 4, false, true), { x, y, z: HIGH3, rot: 0 }, tower(5.3, 9.6, 43.3 - HIGH3, 4, true, true), 150); put(el, 'sandstone', 'tower1', tower(7.7, 15.6, 42, 4, false, true), { x: cx, y: 0, z: HIGH3, rot: 0 });
   // The chamber in the middle was open on four sides. The statue is gone; only a plain base stands here.
   { const q = new Geo(); for (const [r, a, b] of [[.95, 0, .16], [.85, .16, .3], [.7, .3, .42], [.62, .42, .7], [.7, .7, .8], [.85, .8, .92], [.95, .92, 1.08]]) q.box(-r, r, -r, r, a, b); S.mesh(el, 'smooth').add(q, { x: cx, y: 0, z: HIGH3 }); S.solid(cx - .9, cx + .9, -.9, .9, HIGH3, HIGH3 + 1.1); }
-  S.floor(X3[0] - 1.2, X3[1] + 1.2, Y3[0] - 1.2, Y3[1] + 1.2, HIGH3);
+  S.hush = false; S.floor(X3[0] - 1.2, X3[1] + 1.2, Y3[0] - 1.2, Y3[1] + 1.2, HIGH3);
   { const [a, b, c, d] = [X3[0] - 3.9, X3[1] + 3.9, Y3[0] - 3.9, Y3[1] + 3.9], m = 3.3, stop = (...q) => S.solid(...q, HIGH2, HIGH2 + 5); // the foot of the pyramid, open where the four middle stairs climb
     stop(a, X3[0] - 1.3, c, -m); stop(a, X3[0] - 1.3, m, d); stop(X3[1] + 1.3, b, c, -m); stop(X3[1] + 1.3, b, m, d); stop(a, cx - m, c, Y3[0] - 1.3); stop(cx + m, b, c, Y3[0] - 1.3); stop(a, cx - m, Y3[1] + 1.3, d); stop(cx + m, b, Y3[1] + 1.3, d);
     const run = 5.4, w = 3.1; S.ramp(X3[0] - 1.2 - run * 1.6, X3[0] - 1.2, -w, w, 'x', HIGH2, HIGH3); S.ramp(X3[1] + 1.2, X3[1] + 1.2 + run, -w, w, 'x', HIGH3, HIGH2); S.ramp(cx - w, cx + w, Y3[0] - 1.2 - run, Y3[0] - 1.2, 'y', HIGH2, HIGH3); S.ramp(cx - w, cx + w, Y3[1] + 1.2, Y3[1] + 1.2 + run, 'y', HIGH3, HIGH2); }
 
+  if (half_built) raising(S, z, { ...K, EDGE, HIGH2, HIGH3, moulding, rect });
+
   // ---------- the cross-shaped terrace, the entrance road, its libraries and pools ----------
-  const pre = 'precinct', deck = (a, b, c, d, lo, hi) => { const m = moulding(S.mesh(pre, 'sandstone'), rect(a, b, c, d), [[.45, lo], [.45, lo + .2], [.2, lo + .34], [.12, lo + .5], [.12, hi - .5], [.3, hi - .34], [.4, hi - .2], [.4, hi]]); S.mesh(pre, 'sandstone').cap(m(.4), hi); };
+  S.hush = !S.has('precinct'); const pre = 'precinct', deck = (a, b, c, d, lo, hi) => { const m = moulding(S.mesh(pre, 'sandstone'), rect(a, b, c, d), [[.45, lo], [.45, lo + .2], [.2, lo + .34], [.12, lo + .5], [.12, hi - .5], [.3, hi - .34], [.4, hi - .2], [.4, hi]]); S.mesh(pre, 'sandstone').cap(m(.4), hi); };
   for (const [a, b, c, d, h] of [[-161, -124.5, -4.6, 3.8, 2.4], [-147.2, -138, -11.2, 9.8, 2.4], [-168, -119, -8, 7.2, 1.2], [-151, -134, -16, 14.6, 1.2]]) { deck(a, b, c, d, 0, h); S.floor(a, b, c, d, h); } deck(-124.5, -112, -3.8, 3, 0, 2.6); S.floor(-124.5, -112, -3.8, 3, 2.6);
   steps(pre, 'sandstone', -168.4, -.4, -H2, 2.2, 1.2, 0); steps(pre, 'sandstone', -161.4, -.4, -H2, 2.2, 2.4, 1.2); S.floor(-168.5, -167.9, -2.6, 1.8, 1.2); S.floor(-161.5, -160.9, -2.6, 1.8, 2.4);
   for (const s of [-1, 1]) { const y = s < 0 ? -11 : 9.6; naga(pre, -160.6, s < 0 ? -4.3 : 3.5, -147.6, s < 0 ? -4.3 : 3.5, 2.4); naga(pre, -137.6, s < 0 ? -4.3 : 3.5, -124.8, s < 0 ? -4.3 : 3.5, 2.4); naga(pre, -146.8, y, -146.8, y - s * 5, 2.4); naga(pre, -138.4, y, -138.4, y - s * 5, 2.4); }
@@ -267,14 +271,14 @@ export function around(S, z, K) {
   { const q = { base: 1.1, rise: 2.2 }, mid = -1.2, side = [-33, 31.5], T = y => y === mid ? [4.8, 9.6, 24] : [4.1, 8.8, 21];
     suite(pre, z + 1.1, 4, [{ x: -541.5, y: -.9, r: H2, L: 76, w: 3.4, wall: 5.4, ends: [beside(-1.55), beside(-1.55)], ...q }, { x: -543, y: mid, r: 0, L: 37, w: 3.7, wall: 6.4, ends: [{ v: 0, w: 1.3 }, { v: 0, w: 1.3 }], ...q }, ...side.map(y => ({ x: -540, y, r: 0, L: 23, w: 3.7, wall: 5.8, ...q }))], [mid, ...side].map(y => ({ x: -541, y, r: T(y)[0], body: T(y)[1] })));
     for (const y of side) { steps(pre, 'sandstone', -552.9, y, -H2, 1.5, z + 1.1, z); steps(pre, 'sandstone', -527.1, y, H2, 1.5, z + 1.1, z); }
-    for (const y of [mid, ...side]) put(pre, 'sandstone', y === mid ? 'gate-tower' : 'side-tower', tower(...T(y), 4, false, true), { x: -541, y, z: z + 1.1, rot: 0 }, tower(...T(y), 4, true, true), 120); }
+    for (const y of [mid, ...side]) put(pre, 'sandstone', y === mid ? 'gate-tower' : 'side-tower', tower(...T(y), 4, false, true, ruin && 3), { x: -541, y, z: z + 1.1, rot: 0 }, tower(...T(y), 4, true, true, ruin && 3), 120); }
   for (const y of [-106, 107.6]) cross(pre, -540.5, y, 0, 23, 3.6, 21, 4, z + .5, 6, 2.4, { base: .5, windows: 3 });
 
   // ---------- the moat: steps down to the water all round, and the two crossings ----------
-  const level = z - 2.3; for (const [a, b, c, d] of water) { S.mesh('moat', 'moat').quad([a, c, level], [b, c, level], [b, d, level], [a, d, level]); S.solid(a, b, c, d, z - 3, z + 1.2); S.nav.wet.push([a, b, c, d]); }
+  S.hush = false; const level = z - 2.3; for (const [a, b, c, d] of water) { S.mesh('moat', 'moat').quad([a, c, level], [b, c, level], [b, d, level], [a, d, level]); S.solid(a, b, c, d, z - 3, z + 1.2); S.nav.wet.push([a, b, c, d]); }
   bank({ el: 'moat', poly: rect(o0, o1, o2, o3) }, z + .04, z - 3, .42); bank({ el: 'moat', poly: rect(i0, i1, i2, i3).reverse() }, z + .04, z - 3, .42);
-  deck(o0 - 12, -563.2, w0, w1, z - 3.2, ROAD); S.floor(o0 - 12, -562.8, w0, w1, ROAD); naga(pre, o0 - 8, w0 + .5, i0, w0 + .5, ROAD); naga(pre, o0 - 8, w1 - .5, i0, w1 - .5, ROAD); for (let x = o0 + 2; x < i0 - 1; x += 3.2) for (const y of [w0 - .35, w1 + .35]) put(pre, 'smooth', 'pier', () => new Geo().lathe([[.3, 0], [.3, .3], [.2, .45], [.2, 2.7], [.32, 3], [.32, 3.3]], 9), { x, y, z: z - 3.2, rot: 0 });
-  S.mesh('ground', 'way').slab([[e0 - 7, z - 3.4], [e1 + 7, z - 3.4], [e1, z + .06], [e0, z + .06]], 'y', -o1 - 1, -i1 + 1);
+  S.hush = !S.has('precinct'); deck(o0 - 12, -563.2, w0, w1, z - 3.2, ROAD); S.floor(o0 - 12, -562.8, w0, w1, ROAD); naga(pre, o0 - 8, w0 + .5, i0, w0 + .5, ROAD); naga(pre, o0 - 8, w1 - .5, i0, w1 - .5, ROAD); for (let x = o0 + 2; x < i0 - 1; x += 3.2) for (const y of [w0 - .35, w1 + .35]) put(pre, 'smooth', 'pier', () => new Geo().lathe([[.3, 0], [.3, .3], [.2, .45], [.2, 2.7], [.32, 3], [.32, 3.3]], 9), { x, y, z: z - 3.2, rot: 0 });
+  S.hush = false; S.mesh('ground', 'way').slab([[e0 - 7, z - 3.4], [e1 + 7, z - 3.4], [e1, z + .06], [e0, z + .06]], 'y', -o1 - 1, -i1 + 1);
 
   // ---------- the neighbours' homes ----------
   const pieces = () => once.hut ||= (() => { const M = {}, mesh = (e, m) => M[m] ||= new Geo(), own = { mesh, put: (e, m, k, make, at) => mesh(e, m).add(make(), at), post() {}, solid() {} }; hut(own, 0); const c = [-(HOME.mound[0] + HOME.mound[1]) / 2, -(HOME.mound[2] + HOME.mound[3]) / 2]; return Object.fromEntries(Object.entries(M).map(([m, q]) => [m, new Geo().add(q, { x: c[0], y: c[1] })])); })();

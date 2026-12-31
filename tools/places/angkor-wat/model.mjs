@@ -2,8 +2,9 @@
 // public/places/angkor-wat/place.json. A number that no source gives is in GUESS below, and is listed there under "assumed".
 import { readFileSync } from 'node:fs';
 import { carve } from '../lib.mjs';
-import { Geo, ours } from './shape.mjs';
+import { Geo, ours, when } from './shape.mjs';
 import { around, aroundMaterials } from './around.mjs';
+import { buildingMaterials } from './building.mjs';
 import { bar, doorPost, eaveLeaf, gable, lintel, moulding } from './carved.mjs';
 import { caption, captionMaterials, captionWide } from './captions.mjs';
 import { folk, folkMaterials } from './folk.mjs';
@@ -18,7 +19,7 @@ export const materials = {
   sandstone: { colour: 'eaeef6', surface: 'ashlar', rough: .84 }, smooth: { colour: 'e6eaf2', surface: 'limestone', rough: .74 },
   roof: { colour: 'd8dce2', surface: 'limestone', rough: .88 }, carving: { colour: 'eef2fb', surface: 'plaster', rough: .62, picture: 'carved' },
   wood: { colour: '8a4b2f', surface: 'cedar', rough: .6 }, gilt: { colour: 'c99a45', surface: 'polished', rough: .35, metal: .8 },
-  ...homeMaterials, ...gardenMaterials, ...workMaterials, ...captionMaterials, ...folkMaterials, ...aroundMaterials, ...storyMaterials,
+  ...homeMaterials, ...gardenMaterials, ...workMaterials, ...captionMaterials, ...folkMaterials, ...aroundMaterials, ...storyMaterials, ...buildingMaterials,
 };
 
 // How finely light is stored for each part, in metres a point; 0 for the grid alone.
@@ -103,13 +104,19 @@ function pavilion(S, cx, wide, south, doors) {
 }
 
 export function build(S) {
-  ours(S);
-  pavilion(S, -98.9, 5.95, -95.5, { west: false, east: true, north: [-100.6, -98.6] }); pavilion(S, 14.15, 5.3, -102, { west: true, east: false, on: true, north: [13.3, 15] }); // on: beyond the middle gate the gallery runs on
+  ours(S); when(S, 'gallery-walls', () => { pavilion(S, -98.9, 5.95, -95.5, { west: false, east: true, north: [-100.6, -98.6] }); pavilion(S, 14.15, 5.3, -102, { west: true, east: false, on: true, north: [13.3, 15] }); }); // on: beyond the middle gate the gallery runs on
   const along = (g, shape, x0 = W, x1 = E) => g.slab(shape, 'y', -x1, -x0); // a section in (y, z), drawn out along the gallery
 
   // ---------- ground and terrace ----------
   home(S, -1.2); garden(S, -1.2); housework(S, -1.2); folk(S, -1.2, P, wallFace); around(S, -1.2, { P, STEP, inner, innerS, outer, outerS, SO, wallFace, N, ogive, half, pillar, stairs });
 
+  when(S, 'gallery-walls', () => gallery(S, along));
+  // A single corner that is not a number makes the viewer hide the whole piece from some places, so none may pass.
+  for (const [k, g] of [...S.meshes, ...[...S.inst].map(([k, v]) => [k, v.geo])]) if (g.p.some(v => !Number.isFinite(v)) || g.n.some(v => !Number.isFinite(v))) throw new Error(k + ' has a corner that is not a number');
+}
+
+// The long south gallery itself, west of the middle gate.
+function gallery(S, along) {
   // ---------- base: a moulded plinth ----------
   const stone = S.mesh('gallery-walls', 'sandstone'), smooth = S.mesh('gallery-walls', 'smooth');
   const step = STEP;
@@ -123,7 +130,7 @@ export function build(S) {
   along(smooth, [[wallFace, sill], [wallFace - .06, sill + .03], [wallFace - .06, sill + .12], [wallFace - .12, sill + .18], [wallFace - .12, sill + .3], [wallFace - .05, sill + .36], [wallFace - .05, sill + .6], [wallFace - .16, sill + .7], [wallFace - .16, sill + .84], [wallFace - .24, sill + .94], [wallFace - .24, top], [wallFace, top]]);
 
   // ---------- the carved panel ----------
-  // Panels come from photographs of the real wall (reliefs.py). riders-a runs on into chief-c, and riders-b into officer, without a break.
+  // Panels are carved by carvings.py, after the real wall. riders-a runs on into chief-c, and riders-b into officer, without a break.
   // Their order within the row is ours, except that the officer with the plumed troops marches near the head, at the right.
   const x0 = G.reliefWest, x1 = x0 + FOUND.relief, z0 = P + G.dado, y = wallFace - .015, R = JSON.parse(readFileSync(new URL('../../../public/places/angkor-wat/reliefs.json', import.meta.url))).panels, wide = n => R[n].m[0];
   const hang = (n, x, el = 'relief') => { S.mesh(el, 'carving').card([x, y, z0], [x + wide(n), y, z0], [x + wide(n), y, z0 + FOUND.reliefHigh], [x, y, z0 + FOUND.reliefHigh], R[n].uv); return x + wide(n); };
@@ -174,6 +181,4 @@ export function build(S) {
   const c = P + G.ceiling, c0 = inner + .3, c1 = wallFace - .32, m = Math.round((E - W) / 1.2), wood = S.mesh('gallery-ceiling', 'wood'); wood.box(W, E, c0, c1, c, c + .05);
   for (let i = 0; i <= m; i++) { const x = W + i * (E - W) / m; wood.box(x - .05, x + .05, c0, c1, c - .07, c); if (i < m) for (const f of [.27, .73]) S.put('gallery-ceiling', 'gilt', 'lotus', lotus, { x: x + (E - W) / m / 2, y: c0 + (c1 - c0) * f, z: c }); }
   wood.box(W, E, (c0 + c1) / 2 - .05, (c0 + c1) / 2 + .05, c - .07, c);
-  // A single corner that is not a number makes the viewer hide the whole piece from some places, so none may pass.
-  for (const [k, g] of [...S.meshes, ...[...S.inst].map(([k, v]) => [k, v.geo])]) if (g.p.some(v => !Number.isFinite(v)) || g.n.some(v => !Number.isFinite(v))) throw new Error(k + ' has a corner that is not a number');
 }

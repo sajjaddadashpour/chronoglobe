@@ -1,6 +1,6 @@
 // Angkor Wat: one family home in the temple grounds. No house plan is known here. Posts, flat stones, pots, the mound and the
 // pond to the north-east come from excavation and laser survey; every size and position below is ours (see "assumed" in place.json).
-import { Geo } from './shape.mjs';
+import { Geo, when } from './shape.mjs';
 
 export const homeMaterials = {
   timber: { colour: '8f8878', surface: 'cedar', rough: .8 }, thatch: { colour: 'e2dcd2', surface: 'thatch', rough: .97 }, mat: { colour: 'efe9df', surface: 'bamboo', rough: .8 },
@@ -25,16 +25,16 @@ export function home(S, z) {
     const x = a - s - .5 + u * L, y = c - s - .5 + v * M, k = Math.hypot(Math.max(a - x, 0, x - b), Math.max(c - y, 0, y - d)), w = Math.sin(x * 1.3 + 2) * Math.sin(y * 1.1) + .6 * Math.sin(x * 2.9) * Math.sin(y * 2.3 + 1), soft = (q, r) => q > r ? q : q < -r ? 0 : (q + r) ** 2 / (4 * r);
     return [x, y, top - soft(k - .25 + .22 * w, .6) * HOME.high / (s - .1) + .018 * w - (k > s + .2 ? .12 : 0)];
   });
-  S.floor(a, b, c, d, top); S.ramp(a - s, a, c, d, 'x', z, top); S.ramp(b, b + s, c, d, 'x', top, z); S.ramp(a, b, c - s, c, 'y', z, top); S.ramp(a, b, d, d + s, 'y', top, z);
+  when(S, 'mound', () => { S.floor(a, b, c, d, top); S.ramp(a - s, a, c, d, 'x', z, top); S.ramp(b, b + s, c, d, 'x', top, z); S.ramp(a, b, c - s, c, 'y', z, top); S.ramp(a, b, d, d + s, 'y', top, z); });
 
-  hut(S, top);
+  when(S, 'house', () => hut(S, top));
 
   // ---------- the cooking place: three stones, a pot for rice and a pot for soup, and a water jar ----------
   const hx = -65.5, hy = -174.5, pot = k => () => new Geo().lathe([[0, 0], [.1, .01], [.17, .09], [.18, .15], [.13, .23], [.1, .26], [.14, .3], [.12, .3], [.08, .26]].map(q => q.map(v => v * k)), 18);
   for (let i = 0; i < 3; i++) { const q = i / 3 * Math.PI * 2 + .4; S.put('hearth', 'smooth', 'stone', () => new Geo().ball(0, 0, .06, .11, .09, .1, 9, 6), { x: hx + Math.cos(q) * .2, y: hy + Math.sin(q) * .2, z: top, rot: q }); }
   S.mesh('hearth', 'char').ball(hx, hy, top, .42, .38, .03, 16, 6);
   S.put('hearth', 'clay', 'pot', pot(1), { x: hx, y: hy, z: top + .13 }); S.put('hearth', 'clay', 'pot', pot(1), { x: hx + .1, y: hy + .85, z: top });
-  S.put('hearth', 'clay', 'jar', pot(1.9), { x: hx + .5, y: hy - .9, z: top }); S.post(hx, hy, .4, top, top + .6);
+  S.put('hearth', 'clay', 'jar', pot(1.9), { x: hx + .5, y: hy - .9, z: top }); if (S.has('hearth')) S.post(hx, hy, .4, top, top + .6);
 }
 
 // The house on posts, standing on a mound whose top is at `top`.
