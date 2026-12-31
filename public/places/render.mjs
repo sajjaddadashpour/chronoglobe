@@ -615,7 +615,7 @@ void main(){
       if(N0.y>.75&&uLayer>3.5&&uLayer<5.5) c*=mix(vec3(1.),mix(vec3(.78,.68,.58),vec3(1.12,1.07,1.0),smoothstep(.15,.85,fract(vR*7.13))),uVista.w); // some roofs are fresh lime, others old clay
     #endif
     #ifdef TOPS
-      if(uAloft.w>.001&&(N0.y>.75||TOPS==4)){ float px=max(length(dFdx(vP.xz)),length(dFdy(vP.xz))); vec2 g=vec2(vP.x,-vP.z); c=mix(c,tops(c,g+floor(vR*61.),px,N0),uAloft.w);
+      if(uAloft.w>.001&&(N0.y>.75||TOPS==4)){ float px=max(length(dFdx(vP.xz)),length(dFdy(vP.xz))); vec2 g=vec2(vP.x,-vP.z); c=mix(c,tops(c,g+floor(vR*61.),px,N0),uAloft.w*smoothstep(20.,70.,far));
         #if TOPS==2&&!defined(GROUND)
           if(uVista.z>.001) c=orchards(c,g,max(px,.001),vP.y);
         #endif
@@ -1246,8 +1246,8 @@ export class View {
   // glide: the view is on its way through the air. { up: metres above the ground, to: { x, y, z, yaw } where it will land }. What belongs to the landing place (near shadows, grass)
   // is made ready there at once and not again on the way.
   draw({ x, y, z, yaw, pitch, moving, ink = 0, time = 7, dt = 1 / 60, real = dt, glide = null }) {
-    { const near = glide ? Math.max(.12, Math.min(30, (glide.up - 10) * .2)) : .12; if (Math.abs(this.camera.near - near) > 1e-6) { this.camera.near = near; this.camera.updateProjectionMatrix(); } } // from high up, a near edge of 12 cm leaves too few steps of depth: roofs and ground would fight for the front
-    if (this.aloft) { const t = glide ? Math.max(0, Math.min(1, (glide.up - 5) / 45)) : 0; this.raise(t * t * (3 - 2 * t)); }
+    { const near = glide ? Math.max(.12, Math.min(30, (glide.up - 10) * .2, (glide.by ?? 1e9) * .2)) : .12; /* by: how far the nearest place where one stands is. On top of a pyramid the land lies far below, yet the floor is close */ if (Math.abs(this.camera.near - near) > 1e-6) { this.camera.near = near; this.camera.updateProjectionMatrix(); } } // from high up, a near edge of 12 cm leaves too few steps of depth: roofs and ground would fight for the front
+    if (this.aloft) { const t = glide ? Math.max(0, Math.min(1, (glide.up - 5) / 45)) : 0; this.raise(t * t * (3 - 2 * t)); const s = this.aloft.seen, up = s && Math.hypot(x - s[0], y - s[1]) < s[2] ? Math.max(0, Math.min(1, (z - 10) / 30)) : 0; if (up) { const q = this.shared, a = this.aloft; q.uAloft.value.w = Math.max(q.uAloft.value.w, a.life * up); q.uVista.value.z = Math.max(q.uVista.value.z, a.fields * up); q.uVista.value.w = Math.max(q.uVista.value.w, a.roofs * up); this.high = null; } } // a visitor on a high place inside `seen` keeps the detail of the city below
     { const seen = this.aloft?.seen, far = !!glide && glide.up > 3 || !!seen && Math.hypot(x - seen[0], y - seen[1]) < seen[2]; if (far !== !!this.group.userData.wide) { this.group.userData.wide = far; for (const m of this.group.userData.parts) if (m.userData.afar) m.visible = far; this.cut = null; if (far) this.stale = true; } }
     this.bound = glide ? V3(glide.to.x, glide.to.y, glide.to.z) : null; if (glide) this.gliding = LAST; const smooth = glide || this.gliding > 0, land = glide?.to || { x, y, z, yaw }, roam = glide ? Math.max(1.2, glide.up * .04) : 1.2;
     const g = this.gl, c = this.camera, w = this.w, h = this.h, u = this.shared; c.position.copy(V3(x, y, z)); c.rotation.set(pitch, -yaw, 0); c.clearViewOffset(); c.updateMatrixWorld(true); g.info.reset(); this.approach(x, y); this.company(x, y); if (this.height) this.meadow(this.height);

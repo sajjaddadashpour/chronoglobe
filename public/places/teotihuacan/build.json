@@ -1,19 +1,21 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/teotihuacan/place.json": "e1daf3e11accf78b86d57aaf09f7af562b713f9d7fea5a0d69e4f163b369c20b",
+  "public/places/teotihuacan/place.json": "edbbd813188c4c545e2233c4086acf49a897fa17bb0195f24e1bb8f219532ffc",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/teotihuacan/model.mjs": "9fb850dbd47370b215a8a058aa927a24e2a1a092d7654d2334830609298e6c3e",
+  "tools/places/teotihuacan/model.mjs": "cb9c6992c231db4e5bc379bebfc8f958037d3384ca6441481d5df17fbfb49f2a",
   "tools/places/teotihuacan/terrain.json": "5ff6e9b474c36094733c87de3c5dddd039085f0f9aadd86b86a9bcce56aec013",
   "public/places/teotihuacan/reliefs.json": "b07eafd0e5b16d8b1a13c5a6727ba3788248b4dde8d449ab296c08c1428e7925",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
-  "tools/places/teotihuacan/afar.mjs": "ec6faf1b3f7a6d3ffc6e6786b4ea6e9f281710dbec4977116cb4653468c41000",
+  "tools/places/teotihuacan/afar.mjs": "214bac522f75efb809304edf2c119c2a87462d091fc7df0e0367215a5a2a1c21",
   "tools/places/teotihuacan/before.mjs": "887b15a8e69c525792d77937b8672557f073a1456a0e5826bc0b85d17113aba5",
+  "tools/places/teotihuacan/city.json": "19ad2a7f1ba02a89b77ca69e0a2b5361e0a601215b3ecd28b9ad3c7a034231e2",
   "tools/places/teotihuacan/hand.mjs": "96da1618af0633b421b5e45200456cdf21a9c7d24f57bcb737597c631d792a1a",
+  "tools/places/teotihuacan/houses.mjs": "8bf5d8dd6f811c8e3319a35b3d75060e1910f10bafb73f387f83dcc31c54b154",
   "tools/places/teotihuacan/people.json": "c52040b1c0b12b2373d4815bc6df354a502b26d2177653350a640fa06d7fcc2c",
   "tools/places/teotihuacan/plan.json": "47861dd51bb1b9860b90d0764bdec3929b2f57191a3e9bc7344c9056daf6f828",
-  "tools/places/teotihuacan/sun.mjs": "eb2bc122b3a97218cc81ee8e6967f71502557e9bc3a34b84f10b6a951ce3e60d"
+  "tools/places/teotihuacan/sun.mjs": "874d08835be2857bca344313c6f9c8e7d97107da5f527a9cdc9dd2c4e0800270"
  },
  "phases": {
   "before": {
@@ -59,13 +61,13 @@
     "sun-top",
     "temple"
    ],
-   "triangles": 500432,
-   "bytes": 1711228,
-   "shape": "93cbacef1b7d3042ab46ef7b5c5096a0e2a9ae20f731f1a597dabe517de0e23d",
+   "triangles": 696636,
+   "bytes": 1882260,
+   "shape": "3c1889deb444d6e9f037d924a0c30a4091276d10291f839d519b8b5fe787aab5",
    "files": {
-    "model-complete.glb": "64ebb775ee535556adcef09e5e712734bb3ec6d58fd02ac27b31db2ba36ae3aa",
-    "walk-complete.json": "d52f10d6b188baf257da5f5269b576f3af8161e7530ac51125966f0c3ffc8c20",
-    "afar-complete.glb": "f45c5dd5a0cc4521f1ba49205155c3ffaf30b5eea3148d257e425dc8998c52d5"
+    "model-complete.glb": "28de1429b6f5ff33338d92da0094daf39f2346b15b8e2753b0ba003fddbbc3bf",
+    "walk-complete.json": "eba878d9294e12dde02d1be5ff82535cb7c0d4e3193686dc66294951b21ad22f",
+    "afar-complete.glb": "6b90116b0af0a416002d7a4341117d96385ce6bfce7ea64a9ca02a4c074bb9a2"
    }
   },
   "after": {
