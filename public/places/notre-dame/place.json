@@ -4656,7 +4656,7 @@
       "lens": 1.0
      },
      {
-      "on": "so the builders",
+      "on": "Stone that high",
       "look": [
        -30,
        14,
@@ -5069,7 +5069,7 @@
      "hospital",
      "people"
     ],
-    "text": "Enjoy the sun. This year it is rare. All over western Europe people write of cold, clouds and rain. They cannot know the reason. On the other side of the earth a volcano called Samalas blew up last summer, and its dust hangs over the whole world. So people are hungry, and they come here. These long halls are the Hôtel-Dieu, the house of God. Whoever is sick and poor may come in, and women who are about to have a child. The sisters wash the sheets in the river, also in winter. Neighbours give an old blanket. This hospital has cared for people beside this church for more than a thousand years. It is still here, and it is still open.",
+    "text": "Enjoy the sun. This year it is rare. All over western Europe people write of cold, clouds and rain. They cannot know the reason. On the other side of the earth a volcano called Samalas blew up last summer, and its dust hangs over the whole world. So people are hungry, and they come here. These long halls are the Hôtel-Dieu, the house of God. Whoever is sick and poor may come in, and women who are about to have a child. The sisters wash the sheets in the river. Neighbours give an old blanket. This hospital has cared for people beside this church for more than a thousand years. It is still open.",
     "know": "The eruption is dated to 1257, and the bad weather of 1258 is well recorded. How much of the hunger it caused is debated. Only people with leprosy were sent on, to houses of their own. The hospital moved to the other side of the square in the 1870s.",
     "shows": [
      {
@@ -5267,7 +5267,7 @@
      "chapel-altars",
      "candle-woman"
     ],
-    "text": "In the same city, in the same year, there is another mother with a child in trouble. Her son is a young man of the university, called François Villon. This summer he killed a priest in a street fight, and ran away. He will become one of the greatest poets of France. He once wrote a prayer for her, in her own voice, to Our Lady. I am a woman, poor and old, it says. I never read a letter. In my church I see a painted heaven, with harps and lutes, and a hell, where the damned are boiled. One gives me fear, the other joy. That is who these pictures were made for. And her son, who had given her so much grief, sat down and found the words that she could not write.",
+    "text": "In the same city, in the same year, there is another mother with a child in trouble. Her son is a young man of the university, called François Villon. This summer he killed a priest in a street fight, and ran away. He will become one of the greatest poets of France. He once wrote a prayer for her, in her own voice, to Our Lady. I am a woman, poor and old, it says. I never read a letter. In my church I see a painted heaven, with harps and lutes, and a hell, where the damned are boiled. One gives me fear, the other joy. And her son, who had given her so much grief, found the words that she could not write.",
     "know": "Villon killed Philippe Sermoise on 5 June 1455 and was pardoned in January 1456. The poem is in his Testament, of about 1461. Which church she went to is not known; she probably had her own parish. The woman you see is ours.",
     "shows": [
      {
@@ -5520,7 +5520,7 @@
     "know": "Numbers as published for the opening on 7 and 8 December 2024.",
     "shows": [
      {
-      "on": "its roof burned",
+      "on": "On the evening",
       "look": [
        0,
        0,
@@ -5534,12 +5534,12 @@
     "id": "buried-heads",
     "title": "The stone heads under the bank",
     "at": [
-     -76.4,
-     2.2
+     -87,
+     8.5
     ],
     "look": [
      -67,
-     0,
+     1.5,
      18.6
     ],
     "via": [],
@@ -5573,7 +5573,12 @@
      0,
      18
     ],
-    "via": [],
+    "via": [
+     [
+      -76.4,
+      2.2
+     ]
+    ],
     "elements": [
      "nave",
      "vaults",
