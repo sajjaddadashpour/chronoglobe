@@ -141,7 +141,7 @@ function resume(i) {
   const here = L.map((s, n) => [s, n]).filter(([s]) => stopPhase(s) === phase.id); go(here.length ? here.reduce((m, q) => far(q[0]) < far(m[0]) ? q : m)[1] : 0); // on a road: its nearest stop
 }
 function stopTour() { if (document.body.classList.contains('quiet')) quiet(false); if (tour) showing(null); tour = moving = ringed = null; held = 0; ear?.hush(); $('stop').hidden = true; mode(); }
-function mode() { const on = !!tour && !tour.strayed; $('tour').setAttribute('aria-pressed', on); $('tour').textContent = on ? 'Walk freely' : seen < 0 ? 'Guided path' : 'Back to the guide'; }
+function mode() { const on = !!tour && !tour.strayed; $('tour').textContent = on ? 'Walk freely' : seen < 0 ? 'Guided path' : 'Back to the guide'; }
 const stopPhase = s => s.phase || tour?.road?.phase || phase.id;
 async function go(i) {
   const L = trail(), s = L[i]; if (!s) return; const back = i < tour.i; ringed = null;
@@ -279,15 +279,15 @@ function aloft(z) {
 // Guided stops may ask for a longer lens; it eases in on arrival and out again as soon as the visitor moves on.
 function lens(dt) { const s = tour && !tour.strayed && !(moving && moving.pts.length) ? trail()[tour.i] : null, want = tour?.show?.lens || s?.lens, goal = s && want && innerWidth > innerHeight ? want : 1, d = goal - view.zoom; if (Math.abs(d) < .002) return; view.lens(Math.abs(d) < .006 || still ? goal : view.zoom + d * (1 - Math.exp(-dt * 2.2))); dirty = true; }
 let last = 0, eye = null, ratio = 1, slow = 0, calm = 0, wide = 0, tall = 0, later = 0;
-function draw(busy = false, dt = 1 / 60) { eye = eye === null || Math.abs(me.z - eye) > 2.5 ? me.z : eye + (me.z - eye) * (1 - Math.exp(-dt * 20)); if (Math.abs(me.z - eye) > .004) busy = true; const more = view.draw({ ...(fly ? aloft(eye + EYE) : { x: me.x, y: me.y, z: eye + EYE, yaw, pitch }), moving: busy, dt, ink: evidence ? .8 : 0, time: still ? 7 : performance.now() / 1000 % 3600 }); point(); return busy || more; }
+function draw(busy = false, dt = 1 / 60, real = dt) { eye = eye === null || Math.abs(me.z - eye) > 2.5 ? me.z : eye + (me.z - eye) * (1 - Math.exp(-dt * 20)); if (Math.abs(me.z - eye) > .004) busy = true; const more = view.draw({ ...(fly ? aloft(eye + EYE) : { x: me.x, y: me.y, z: eye + EYE, yaw, pitch }), moving: busy, dt, real, ink: evidence ? .8 : 0, time: still ? 7 : performance.now() / 1000 % 3600 }); point(); return busy || more; }
 function frame(t) {
-  requestAnimationFrame(frame); const gap = t - last, dt = Math.min(.05, gap / 1000); last = t; if (!phase || document.hidden || window.__hold || lost) return; dirty = false; step(dt, Math.min(.25, gap / 1000)); lens(dt); const trial = fly?.tries > 0 && !$('intro').hidden; if (trial) { fly.tries--; dirty = true; } const busy = dirty;
+  requestAnimationFrame(frame); const gap = t - last, dt = Math.min(.05, gap / 1000); last = t; if (!phase || document.hidden || window.__hold || lost) return; const real = Math.min(1, gap / 1000); dirty = false; step(dt, real); lens(dt); const trial = fly?.tries > 0 && !$('intro').hidden; if (trial) { fly.tries--; dirty = true; } const busy = dirty;
   // A slow device gets a slightly softer picture, once or twice, and keeps it. Going back and forth would show as a flash each time.
   // A flight has its speed tried behind the start card, and then keeps its sharpness all the way down.
-  if (busy && gap < 250 && (trial || !fly) && ++calm > (trial ? 24 : 90)) { slow = slow * .95 + gap * .05; if (slow > 42 && ratio > .56 * top()) { ratio *= .84; slow = 24; calm = 0; size(); if (trial) fly.tries = 60; } } draw(busy, dt); hear(); guideOn(gap / 1000);
+  if (busy && gap < 250 && (trial || !fly) && ++calm > (trial ? 24 : 90)) { slow = slow * .95 + gap * .05; if (slow > 42 && ratio > .56 * top()) { ratio *= .84; slow = 24; calm = 0; size(); if (trial) fly.tries = 60; } } draw(busy, dt, real); hear(); guideOn(gap / 1000);
 }
 const top = () => Math.min(devicePixelRatio || 1, 2);
-const shelf = () => document.documentElement.style.setProperty('--years', $('years').offsetHeight + 'px'); new ResizeObserver(shelf).observe($('years')); // how high the row of dates stands, so that no card covers it
+const shelf = () => { const y = $('years').getBoundingClientRect(), css = document.documentElement.style; css.setProperty('--years', $('years').offsetHeight + 'px'); css.setProperty('--lift', y.width && y.left < 412 ? `${y.height + 28}px` : '16px'); }; /* a long row of dates reaches under the caption: the caption then stands above it */ new ResizeObserver(shelf).observe($('years')); // how high the row of dates stands, so that no card covers it
 function size() { shelf(); wide = innerWidth; tall = innerHeight; view.size(wide, tall, ratio); dirty = true; }
 // A phone reports a new size each time its address bar slides: wait until it has settled, and do nothing if nothing changed.
 addEventListener('resize', () => { clearTimeout(later); later = setTimeout(() => { if (innerWidth !== wide || innerHeight !== tall) size(); }, innerWidth === wide ? 350 : 60); });

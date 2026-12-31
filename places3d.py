@@ -91,7 +91,7 @@ def page(slug):
             '<noscript><style>body{overflow:auto}#about{display:block;position:static;max-height:none;margin:24px auto}.js{display:none!important}</style></noscript></head>'
             f'<body data-place="{E(slug)}" data-files="{stamp(slug)}" data-surfaces="{stamp("surfaces")}"><canvas id="view" class="js" tabindex="0" aria-label="3D view of {E(p["name"])}. Arrow keys walk and turn."></canvas>'
             f'<header id="head" class="sheet js"><a id="back" href="/">Back to the globe</a><h1>{E(p["name"])}</h1><p id="phase"></p></header>'
-            '<div id="tools" class="js"><button id="tour" class="btn" type="button" aria-pressed="false">Guided path</button><button id="begin" class="btn" type="button" hidden>Start from the beginning</button>'
+            '<div id="tools" class="js"><button id="tour" class="btn" type="button">Guided path</button><button id="begin" class="btn" type="button" hidden>Start from the beginning</button>'
             '<button id="more" class="btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">…</button></div>'
             '<section id="menu" class="sheet js" aria-label="Menu" hidden><button class="shut" type="button" aria-label="Close">×</button>'
             '<div class="switches"><button id="ear" class="btn" type="button" aria-pressed="false">Sound off</button>'
