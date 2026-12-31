@@ -18,7 +18,7 @@ from scipy.ndimage import gaussian_filter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 import textures as T  # noqa: E402
-from textures import N, U, V, cells, cracks, mudbrick, noise, paint, shade, slopes, steppe, step, warp  # noqa: E402
+from textures import N, U, V, cells, cracks, noise, paint, shade, slopes, steppe, step, warp  # noqa: E402
 
 OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'notre-dame', 'surfaces')
 
@@ -92,6 +92,30 @@ def ashlar(S, rng):  # the floor: big worn slabs
 
 def rubble(S, rng):  # yard and garden walls: small stones set in lime
     return courses(S, rng, 3.2, [1, .8, .95, .75, .9, .8, 1, .85, .7, .9], [9, 11, 10, 12, 9, 11, 9, 11, 12, 10], .016, .005, (202, 188, 158), .014, .024, .009, .13, .6)
+
+
+def mudbrick(S, rng):  # its name in the viewer; here the paving of Philip Augustus: great slabs of sandstone, worn round by wheels, dung and mud in the joints
+    size = 5.2
+    dist, who, k, px, py, name = T.blocks(rng, [1, 1.16, .86, 1.08, .94, 1.12], [6, 5, 6, 5, 7, 5], .03, .010)
+    s, g = S['sand'], S['gravel']
+    d = dist * size + .010 * noise(rng, 5, 40, .8) + .004 * noise(rng, 40, 240, .6)
+    lv, warm, tx, ty = (rng.normal(0, 1, k)[who] for _ in range(4))
+    bed = 1 - step(.012, .040, d)
+    dome = step(0, .26, d) ** .6
+    pit = step(1.3, 2.4, noise(rng, 24, 160, .7))
+    crack = cracks(rng, 9, .0022, 2, 30, 50) * step(.7, 1.4, noise(rng, 2, 7))
+    H = np.clip(.42 + .42 * dome + .07 * lv + .07 * (tx * px + ty * py) + .06 * noise(rng, 6, 50, 1) - .10 * pit - .18 * crack, 0, 1) * (1 - bed) + bed * np.clip(.10 + .07 * noise(rng, 20, 160, .8), 0, .3)
+    c = s.coat((166, 158, 142), .55, .3)
+    c = shade(c, np.exp(.16 * lv), 1 + .05 * noise(rng, 60, 400, .5))
+    c = c * (1 + .06 * warm[..., None] * np.array([1, .1, -1.2]))
+    c = shade(c, 1 - .28 * pit, 1 - .45 * crack)
+    mud = np.clip(bed + .55 * step(.10, .0, d - .03) + .55 * step(.5, 1.9, noise(rng, 2, 14, 1)), 0, 1)
+    c = paint(c, (92, 76, 56), .80 * mud)
+    c = paint(c, (206, 198, 180), .22 * dome * step(-.2, 1.4, noise(rng, 2, 10, 1)))  # polished pale where feet and wheels go
+    straw = step(2.2, 2.9, noise(rng, 50, 300, .3, 1, .10)) + step(2.2, 2.9, noise(rng, 50, 300, .3, .10, 1))
+    c = paint(c, (178, 150, 92), .55 * straw * step(-.2, .8, mud + .3 * noise(rng, 3, 20, 1)))
+    a, b = slopes(.034 * gaussian_filter(H, 1.2, mode='wrap') + .0012 * straw, size)
+    return c, np.clip(a, -.8, .8) + .22 * s.sx * (1 - bed) + .4 * bed * g.sx, np.clip(b, -.8, .8) + .22 * s.sy * (1 - bed) + .4 * bed * g.sy, H, size
 
 
 def tile(S, rng):  # plain clay roof tiles, 16 cm wide and 10 cm showing, each its own colour
@@ -207,7 +231,7 @@ def main():
     for i, fn in enumerate(KINDS):
         c, sx, sy, hollow, size = fn(S, np.random.default_rng(1258 + i))
         s, c = slice(i * N, (i + 1) * N), np.clip(c, 0, 1)
-        k = {'limestone': .62, 'masonry': .62, 'ashlar': .62, 'plaster': .62, 'cedar': .55, 'rooftile': .66, 'earth': .7}.get(fn.__name__, 1)  # the pale grey-gold of Paris stone, tiles gone brown with age
+        k = {'limestone': .62, 'masonry': .62, 'ashlar': .62, 'plaster': .62, 'cedar': .55, 'rooftile': .66, 'earth': .7, 'mudbrick': .7}.get(fn.__name__, 1)  # the pale grey-gold of Paris stone, tiles gone brown with age
         c = np.clip(c @ np.array([.3, .59, .11]), 0, 1)[..., None] * (1 - k) + c * k
         col[s] = c ** (1 / 2.2) * 255 + .5
         lo, hi = np.percentile(hollow, [1, 99])
@@ -215,11 +239,13 @@ def main():
             lo = lo - 1.2 * (hi - lo)
         if fn.__name__ in ('cloth', 'polished', 'thatch'):  # grain finer than anybody sees: it would only make the file heavy
             hollow = gaussian_filter(hollow, 1.6, mode='wrap')
-        if fn.__name__ in ('mudbrick', 'rock'):  # no material of this place uses these layers; they keep their numbers
+        if fn.__name__ == 'rock':  # no material of this place uses this layer; it keeps its number
             col[s], sx, sy, hollow = np.uint8(np.clip(c.mean((0, 1)), 0, 1) ** (1 / 2.2) * 255), sx * 0, sy * 0, hollow * 0
         for k, a in enumerate((sx * .5 + .5, sy * .5 + .5, (hollow - lo) / (hi - lo + 1e-9))):
             form[k, s] = np.clip(a, 0, 1) * 255 + .5
         meta.append({'name': fn.__name__, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))]})
+        if fn is mudbrick:
+            meta[-1]['deep'] = .034
         print(fn.__name__, meta[-1], 'slope', round(float(sx.std()), 3), flush=True)
     Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=72, method=6)
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):

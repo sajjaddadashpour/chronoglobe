@@ -1,5 +1,6 @@
 // Who stands and walks where, animals, birds, smoke. That such people did such things here is known; who they were and on which spot is ours. No named person
 // is shown.
+import { modern } from './when.mjs';
 import { random } from '../lib.mjs';
 import { APSE, CHAP, FL, NAVE, OUT, PIER } from './church.mjs';
 import { SOUTH } from './front.mjs';
@@ -9,12 +10,12 @@ import { BOATS, CRANE, LODGE, PIT } from './works.mjs';
 
 export const materials = { person: { colour: 'ffffff', surface: 'cloth', rough: .9 }, hide: { colour: 'ffffff', surface: 'cloth', rough: .88 } };
 export function life(S, land) {
-  const p = S.phase, q = random(1258), old = p === 'choir', inside = (x, y) => Math.abs(y) < (Math.abs(x) < 6.6 && y > 0 ? 25 : Math.abs(x) < 6.6 && old ? 20.7 : old ? OUT : CHAP) && x > (old ? -7.3 : -65.5) && x < APSE + 18, floor = (x, y) => inside(x, y) ? FL : old && x > -51 && x <= -7.3 && Math.abs(y) < 19.4 ? FL - .12 : land.at(x, y);
+  const p = S.phase, q = random(1258), old = p === 'choir', inside = (x, y) => Math.abs(y) < (Math.abs(x) < 6.6 && y > 0 ? 25 : Math.abs(x) < 6.6 && old ? 20.7 : old ? OUT : CHAP) && x > (old ? -7.3 : -65.5) && x < APSE + 18, floor = (x, y) => inside(x, y) ? FL : old && x > -51 && x <= -7.3 && Math.abs(y) < 19.4 ? FL - .12 : land.at(x, y) + (S.lift ? S.lift(x, y) : 0);
   const put = (el, n, x, y, tx, ty, z) => { if (process.env.NOPEOPLE) return; const Z = z ?? floor(x, y); S.statue(el, 'person', n, { x, y, z: Z + .01, rot: Math.atan2(ty - y, tx - x) }, 20); S.post(x, y, .27, Z - .3, Z + 1.7); };
   const beast = (n, x, y, rot, s = 1, z) => { const Z = z ?? floor(x, y); S.statue('animals', 'hide', n, { x, y, z: Z, rot, s }, 13); };
   const way = (P, step = 3) => { const R = []; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)); for (let k = i > 1 ? 1 : 0; k <= n; k++) { const x = mix(a[0], b[0], k / n), y = mix(a[1], b[1], k / n); R.push([x, y, floor(x, y) + .02]); } } return R; };
   const troupe = (path, speed, list) => { if (!process.env.NOPEOPLE) S.troupes.push({ path: way(path), speed, who: list }); };
-  S.troupes ||= []; S.flocks ||= []; if (p === 'after') { S.flocks.push([-60, 0, 60, 36, 12], [-90, -40, 26, 40, 9]); return; }
+  S.troupes ||= []; S.flocks ||= []; if (p === 'fire') return; if (p === 'after') { S.flocks.push([-60, 0, 60, 36, 12], [-90, -40, 26, 40, 9]); return; }
   S.flocks.push(old ? [10, 0, 52, 34, 9] : [-60, 0, 74, 34, 12], [-20, -90, 18, 50, 8]);
 
   // the canons in their stalls, the singers at the lectern
@@ -35,6 +36,9 @@ export function life(S, land) {
   beast('pig', -101.4, 9.2, .4); beast('pig-pale', -102.6, 8.6, 2.0); beast('dog', -82.3, 15.9, 1.3); beast('dog', -93.7, -7.2, 4); { const [x, y] = by('poultry', -2.1, -1.4); beast('hen', x, y, 1); beast('hen', x + .5, y - .4, 4); beast('cock', x - .3, y - .8, 2.4); } for (let i = 0; i < 16; i++) beast('pigeon', -84 + (q() - .5) * 9, 3 + (q() - .5) * 8, q() * 6.28);
   troupe([[-150, 1.4], [-112, 1.6], [-96, 2.6], [-80, 1.2], [-76, -7.5], [-88, -8.2], [-104, -4], [-114, -.6], [-150, -.6]], .8, [['student', 0, 0], ['student', 1.1, .5], ['townswoman', 11, 0], ['carrier', 23, .2], ['sister', 38, 0], ['sister', 39, .55], ['oldman', 52, 0], ['canon', 66, .1], ['puller', 88, 0], ['donkey', 90, .1], ['baker', 108, 0]]);
 
+  if (p === 'mother') { // 7 November 1455: people of Paris stand in the nave and listen; the mother, the widow and the bishops are the crew 'petition'
+    for (const [n, x, y] of [['townswoman', -11.6, 2.9], ['oldman', -12.4, 4.0], ['student', -13.1, 2.2], ['sister', -13.9, 3.4], ['carrier', -14.6, 1.9], ['townswoman', -15.2, 3.1], ['baker', -16.2, 2.4], ['oldman', -17.0, 3.8], ['student', -17.6, 1.7], ['eggwife', -18.3, 3.0], ['oldman', -11.9, -2.9], ['townswoman', -12.9, -3.7], ['mason', -13.6, -2.3], ['student', -14.6, -3.3], ['eggwife', -15.6, -2.2], ['bookseller', -16.3, -3.6], ['townswoman', -17.2, -2.7], ['canon', -9.6, 4.6], ['canon', -9.4, -4.4], ['warden', -6.4, 4.9], ['canon', -5.0, 4.7], ['student', -4.6, -4.8], ['townswoman', -19.4, -4.4], ['carrier', -20.0, 3.5]]) put('crowd', n, x, y, -5.4, 0);
+    for (const [n, x, y, a, b] of [['canon', -40, 27.2, -30, 28], ['student', -38.8, 28.2, -40, 27.2]]) put('people', n, x, y, a, b); return; }
   // ---- in the church
   for (const [n, x, y, a, b] of [['townswoman', -9.8, 3.8, -8.7, 4.6], ['oldman', -9.4, 5.6, -8.7, 4.6], ['sister', 3.6, -4.3, 5.6, -5.45], ['townswoman', 3.9, -5.6, 5.6, -5.45], ['warden', 6.6, 1.7, -10, 0], ['student', -30.5, -2.0, -67, 0], ['mason', -31.6, -1.2, -30.5, -2], ['canon', -20.4, 12.6, -18, 20], ['townswoman', -40.2, 20.0, -38, 22], ['oldman', -26.4, -20.2, -24, -22]]) put('people', n, x, y, a, b);
 
@@ -49,4 +53,4 @@ export function life(S, land) {
   for (const [n, x, y, a, b] of [['sister', -116.5, -69.5, -118, -74], ['sister', -114.8, -70.2, -116, -75], ['canon', -40, 27.2, -30, 28], ['student', -38.8, 28.2, -40, 27.2]]) put('people', n, x, y, a, b); for (const [n, x, y, a, b] of [['sister', -77.1, -50.0, -74, -50], ['sister', -77.0, -51.4, -74, -51.6], ['townswoman', -74.7, -50.3, -77, -50.2], ['oldman', -74.4, -51.5, -77, -51.3], ['apprentice', -73.7, -50.8, -76, -50.8], ['oldman', -72.8, -49.9, -76, -50.5], ['townswoman', -72.1, -50.9, -76, -50.6], ['student', -71.2, -50.2, -76, -50.4], ['sister', -77.2, -46.2, -75, -45.6], ['oldman', -76.1, -45.5, -78.5, -46.6]]) put('people', n, x, y, a, b);
   for (const [n, x, y, a, b] of [['carrier', -30.0, 35.4, -28.4, 34.6], ['oldman', -29.5, 34.2, -28.2, 34.7], ['canon', -28.1, 34.9, -29.8, 34.8], ['warden', -26.6, 36.4, -28, 34], ['townswoman', -24.5, 30.2, -25.6, 30.9]]) put('people', n, x, y, a, b); beast('hen', -33.6, 30.6, 1); beast('hen', -33, 31.2, 3); beast('cock', -34.2, 31.6, 5);
 }
-export function smoke(S, houses, land) { const q = random(77), n = houses.length; if (S.phase === 'after') return; for (let i = 0; i < 46; i++) { const h = houses[Math.floor(i * n / 46)], B = h.B, x = B.reduce((s, c) => s + c[0], 0) / B.length, y = B.reduce((s, c) => s + c[1], 0) / B.length; (S.nav.smoke ||= []).push([x, y, land.at(x, y) + 10, 12 + q() * 9, .20 + q() * .16]); } }
+export function smoke(S, houses, land) { const q = random(77), n = houses.length; if (modern(S.phase)) return; for (let i = 0; i < 46; i++) { const h = houses[Math.floor(i * n / 46)], B = h.B, x = B.reduce((s, c) => s + c[0], 0) / B.length, y = B.reduce((s, c) => s + c[1], 0) / B.length; (S.nav.smoke ||= []).push([x, y, land.at(x, y) + 10, 12 + q() * 9, .20 + q() * .16]); } }

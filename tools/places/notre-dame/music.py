@@ -1,10 +1,11 @@
-"""Soft music and the sounds of Notre-Dame:  python3 tools/places/notre-dame/music.py [music] [choir] [bell] [hammers]   (needs numpy, scipy, ffmpeg)
+"""Soft music and the sounds of Notre-Dame:  python3 tools/places/notre-dame/music.py [music] [choir] [bell] [hammers] [ave] [fire]   (needs numpy, scipy, ffmpeg)
 
 Everything is computed; nothing is recorded, and no old piece is copied.
 music    a harp with gut strings, a bowed fiddle over its own drone and a low flute, in the slow three-part time of Paris about 1200.
 choir    song in the way of organum: three men hold a note of a chant for a long time, a higher voice moves above it, a third joins near the end. The voices are
          sums of overtones shaped like the vowels a, e and o; the room answers for six seconds.
 bell     one stroke of a large bell, heard from below. hammers  iron on limestone, near and far.
+ave      a crowd sings a slow evening hymn by the river, computed the same way.  fire  a large fire far off.
 """
 import os
 import subprocess
@@ -119,7 +120,7 @@ def choir():
     put(dry, voice(third, tonic, rng, -3, 1.02) * .40, 0, -.25)
     x = room(dry, 5.6, 1500, .85, rng)
     x[-3 * SR:] *= np.linspace(1, 0, 3 * SR)[:, None] ** 2
-    save('voice-choir.mp3', x.mean(1), .11, '56k')
+    save('voice-choir.mp3', x.mean(1), .11, '32k')
 
 
 def harp(f, loud, rng):
@@ -189,7 +190,7 @@ def music():
         put(dry, who(notes, tonic, rng, g), bar * 6 * beat, -.25 if who is bowed else .15)
     x = room(dry, 3.2, 1900, .55, rng)
     x[-4 * SR:] *= np.linspace(1, 0, 4 * SR)[:, None] ** 2
-    save('music.mp3', x, .085, '64k')
+    save('music.mp3', x, .085, '56k')
 
 
 def bell():
@@ -203,7 +204,7 @@ def bell():
         put(x, (s * np.clip(t / .004, 0, 1) + .25 * band(500, 3000, rng.normal(size=n)) * np.exp(-t * 30)) * g, at, 0)
     x = room(x, 2.6, 1200, .5, rng)
     x[-4 * SR:] *= np.linspace(1, 0, 4 * SR)[:, None] ** 2
-    save('voice-bell.mp3', x.mean(1), .10, '40k')
+    save('voice-bell.mp3', x.mean(1), .10, '32k')
 
 
 def hammers():
@@ -231,9 +232,50 @@ def hammers():
                 at += beat * g.uniform(.92, 1.08)
             at += g.uniform(1.6, 4.5)
     out *= .6 / abs(out).max()
-    save('voice-hammers.mp3', out[:SR * secs], np.sqrt((out ** 2).mean()), '40k')
+    save('voice-hammers.mp3', out[:SR * secs], np.sqrt((out ** 2).mean()), '32k')
+
+
+def ave():
+    """The crowd by the river: one soft voice begins the old Ave Maria of the first mode, others join. Vowels only, no words can be made out."""
+    rng = np.random.default_rng(2019)
+    keep, SCALE[5] = SCALE[5], 792
+    line = [(1, .8, 'a'), (0, .8, 'a'), (0, .5, 'e'), (4, .9, 'e'), (5, .6, 'e'), (4, 1.2, 'a'), (3, .6, 'e'), (4, .8, 'e'), (4, 2., 'a'), (None, .8, ''),
+            (4, .9, 'a'), (3, .6, 'e'), (2, .6, 'e'), (3, 1., 'a'), (3, .6, 'e'), (4, .6, 'e'), (3, .8, 'e'), (0, 2.1, 'a'), (None, .9, ''),
+            (2, 1., 'o'), (1, .8, 'e'), (0, .9, 'o'), (3, .7, 'e'), (4, .5, 'e'), (5, .6, 'e'), (4, 2.6, 'o'), (None, 1.4, '')]
+    notes, at = [], .6
+    for _ in range(2):
+        for step, n, v in line:
+            if step is not None:
+                notes.append((at, n * .98, step, v))
+            at += n * 1.05
+    secs = int(at + 4)
+    dry = np.zeros((secs * SR, 2))
+    half = notes[len(notes) // 2][0]
+    for i in range(15):  # many ordinary voices, not together to a hair, not in tune to a hair
+        late, high, enter = rng.uniform(-.05, .16), i % 3 != 0, 0 if i == 1 else [5, 9, 14, 20][i % 4] if i < 8 else half * rng.uniform(.6, 1.05)
+        mine = [(max(0, a + late + rng.normal(0, .025)), b, st, v) for a, b, st, v in notes if a >= enter]
+        put(dry, voice(mine, 220. if high else 110., rng, rng.normal(0, 11), 1.14 if high else .98) * (.42 if i == 1 else .20), 0, rng.uniform(-.8, .8))
+    SCALE[5] = keep
+    x = room(dry, 1.6, 2200, .42, rng)
+    x[-3 * SR:] *= np.linspace(1, 0, 3 * SR)[:, None] ** 2
+    save('voice-ave.mp3', x.mean(1), .10, '32k')
+
+
+def fire():
+    """A great fire heard from the street: a deep breath of air, and wood that cracks far up."""
+    rng = np.random.default_rng(415)
+    n = 26 * SR
+    t = np.arange(n) / SR
+    slow = lambda f: np.interp(t, np.arange(0, 27, 1 / f), rng.uniform(.55, 1, len(np.arange(0, 27, 1 / f))))
+    x = band(60, 420, rng.normal(size=n)) * slow(1.3) * .9 + band(500, 2400, rng.normal(size=n)) * slow(3) * .10
+    for _ in range(330):
+        i, k = int(rng.uniform(0, 25.6) * SR), int(rng.uniform(.004, .05) * SR)
+        x[i:i + k] += band(700, 6000, rng.normal(size=k)) * np.exp(-np.linspace(0, 6, k)) * rng.uniform(.2, 1.4) ** 2
+    e = SR
+    x[:e] = x[:e] * np.linspace(0, 1, e) + x[-e:] * np.linspace(1, 0, e)
+    save('voice-fire.mp3', x[:-e], .085, '32k')
 
 
 if __name__ == '__main__':
-    for name in sys.argv[1:] or ('music', 'choir', 'bell', 'hammers'):
+    for name in sys.argv[1:] or ('music', 'choir', 'bell', 'hammers', 'ave', 'fire'):
         globals()[name]()

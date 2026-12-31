@@ -492,7 +492,10 @@ All of these are optional. A place that does not ask for them looks as before (c
   and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
 - `onward` in a phase of `place.json`: the words of the button when the guide goes from here to that phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The place still opens at `complete`, wherever in the story that lies; only a place without a `complete` phase opens at its first phase that has `onward`.
 - `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
-- `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
+- `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`. A sixth number makes it dark smoke that a great fire lights from below (0 to about 2).
+- `S.nav.blaze` in a model: the flames of a burning building, a list of `[x, y, foot, height]` in metres, at most about 100. They are seen from any distance, not only within 90 m.
+- `S.nav.wade` in a model: a height in metres below which nobody can walk, such as the bed of a river whose banks slope.
+- `view.dusk` in `site.json`: a colour that the sunlit side of the clouds is multiplied with. Without it, clouds after sunset shine as at noon.
 - `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.
 - What a place is famous for belongs in the first stop of the guide. The walk opened in the village at first, and visitors missed the stones.
 - `strands.mjs`: hair and straw as real strands, grown on a shape when the place loads, so nothing is downloaded for them. For animals: `view.fur` in `site.json`, by shape: `n` strands, `long`, `wide` (metres), `lift` (how far they

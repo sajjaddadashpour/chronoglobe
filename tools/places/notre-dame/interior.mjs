@@ -1,5 +1,6 @@
 // Inside the church: the painted choir screen, the stalls of the canons, the high altar, the crown of lights, the altars of the chapels, grave stones and
 // strewn rushes. Which of it is known and which is ours: place.json.
+import { modern } from './when.mjs';
 import { Geo, random } from '../lib.mjs';
 import { board, noise } from '../plain.mjs';
 import { Stone, base, circle, foils, mix, mould, outline, pierced, roll, shaft } from './kit.mjs';
@@ -123,7 +124,7 @@ export function floorThings(S) {
   spikes(S, 'candles', -8.7, 4.6, 26, 3); spikes(S, 'candles', 4.6, -4.9, 20, 6); const g2 = S.mesh('chapel-altars', 'smooth'); g2.box(5.35, 5.95, -5.75, -5.15, FL, FL + 1.05); S.statue('chapel-altars', 'painted', 'virgin', { x: 5.6, y: -5.45, z: FL + 1.05, rot: Math.PI - .5, s: 1.05 }, 30); S.post(5.6, -5.45, .5, 0, 3);
 }
 export function interior(S) {
-  const p = S.phase; if (p === 'after') return; stalls(S, p === 'choir'); highAltar(S, p === 'choir'); crown(S, 'candles', 16.6, 0, FL + 5.0, 1.55, 24, 31.5);
-  if (p === 'complete') { screen(S); chapels(S); floorThings(S); crown(S, 'candles', -2, 0, FL + 6.2, 1.9, 28, 31.5); }
+  const p = S.phase; if (modern(p)) return; stalls(S, p === 'choir'); highAltar(S, p === 'choir'); crown(S, 'candles', 16.6, 0, FL + 5.0, 1.55, 24, 31.5);
+  if (p !== 'choir') { screen(S); chapels(S); floorThings(S); crown(S, 'candles', -2, 0, FL + 6.2, 1.9, 28, 31.5); }
 }
 void base; void noise; void APSE; void CHOIR; void IN;

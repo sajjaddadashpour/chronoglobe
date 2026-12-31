@@ -138,6 +138,7 @@ directions d ə ɹ ˈ ɛ k ʃ ə n z
 diviners d ə v ˈ I n ə ɹ z
 dna d ˌ i ˌ ɛ n ˈ A
 dogs d ˈ ɔ ɡ z
+domrémy d ˌ ɔ m ɹ A m ˈ i
 doorways d ˈ ɔ ɹ w ˌ A z
 dou d ˈ O
 doubted d ˈ W t ᵻ d
@@ -177,6 +178,7 @@ fireplaces f ˈ I ə ɹ p l ˌ A s ᵻ z
 floated f l ˈ O t ə d
 forests f ˈ ɔ ɹ ə s t s
 fountains f ˈ W n t ə n z
+françois f ɹ ˌ ɑ n s w ˈ ɑ
 friedrich f ɹ ˈ i d ɹ ɪ k
 funerals f j ˈ u n ə ɹ ə l z
 fuxing f ˌ u ʃ ˈ ɪ ŋ
@@ -225,11 +227,14 @@ ionians I ˈ O n i ə n z
 iran's ɪ ɹ ˈ ɑ n z
 iranica ɪ ɹ ˈ ɑ n ɪ k ə
 irdabama ˌ ɪ ɹ d ə b ˈ ɑ m ə
+isabelle ˌ ɪ z ə b ˈ ɛ l
 jageunnomi ʤ ˌ ɑ ɡ ʊ n n ˈ O m i
 janganmun ʤ ˈ ɑ ŋ ɑ n m ˌ u n
+jeanne ʒ ˈ ɑ n
 jeong ʤ ˈ ʌ ŋ
 jeongjo ʤ ˈ ʌ ŋ ʤ ˌ O
 jewels ʤ ˈ u ᵊ l z
+joan ʤ ˈ O n
 johann j ˈ O h ɑ n
 josephus ʤ O s ˈ i f ə s
 juyi ʤ ˌ u ˈ i
@@ -322,6 +327,7 @@ oranges ˈ ɔ ɹ ᵊ n ʤ ᵻ z
 origins ˈ ɔ ɹ ə ʤ ə n z
 orkney ˈ ɔ ɹ k n i
 orly ɔ ɹ l ˈ i
+orléans ˌ ɔ ɹ l A ˈ ɑ n
 owner's ˈ O n ə ɹ z
 pachacuti p ˌ ɑ ʧ ə k ˈ u t i
 pagodas p ə ɡ ˈ O d ə z
@@ -343,6 +349,7 @@ peroz p ə ɹ ˈ O z
 persians p ˈ ɜ ɹ ʒ ᵊ n z
 person's p ˈ ɜ ɹ s ᵊ n z
 pharaoh's f ˈ ɛ ɹ O z
+philippe f ɪ l ˈ i p
 phoenicians f ə n ˈ ɪ ʃ ə n z
 picchu p ˈ i k ʧ u
 pig's p ˈ ɪ ɡ z
@@ -404,6 +411,7 @@ scythians s ˈ ɪ θ i ə n z
 sealed s ˈ i ᵊ l d
 seals s ˈ i l z
 season's s ˈ i z ᵊ n z
+sermoise s ɜ ɹ m w ˈ ɑ z
 settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
 seung s ˈ ʊ ŋ
 shanawdithit ʃ ˌ ɑ n ə d ˈ ɪ θ ɪ t
@@ -472,6 +480,7 @@ verano v ə ɹ ˈ ɑ n O
 vettii v ˈ ɛ t i ˌ I
 vexin v ɛ k s ˈ æ n
 villagra v i j ˈ ɑ ɡ ɹ ə
+villon v i j ˈ O n
 virgins v ˈ ɜ ɹ ʤ ə n z
 visitors v ˈ ɪ z ə ɾ ə ɹ z
 visits v ˈ ɪ z ɪ t s
