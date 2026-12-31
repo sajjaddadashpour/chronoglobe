@@ -26,6 +26,7 @@
  "phases": [
   {
    "id": "before",
+   "invite": "the hill before the city",
    "name": "Before the city",
    "from": null,
    "to": 1419,
@@ -63,6 +64,7 @@
   },
   {
    "id": "complete",
+   "invite": "the king’s city",
    "name": "The king’s city",
    "from": 1420,
    "to": 1532,
@@ -100,6 +102,7 @@
   },
   {
    "id": "after",
+   "invite": "what still stands",
    "name": "Today",
    "from": 1533,
    "to": null,
@@ -4089,7 +4092,7 @@
      "mountains",
      "watch"
     ],
-    "text": "This is Machu Picchu, in the mountains of Peru, some five hundred and seventy years later. We left out the crowds. About a century after it was begun, the city was left. The king was long dead, war and sickness had shaken the empire, and nobody was sent to keep the house any more. The grass roofs went first. The walls did not even lean. Most of what you see has stood since then, though much was also put back in the last hundred years. Even the name may be wrong. Old papers call the Inca town Huayna Picchu, after the smaller mountain. Machu Picchu is the big one behind you.",
+    "text": "This is Machu Picchu, in the mountains of Peru, more than five hundred years after the king’s city was built. We left out the crowds. About a century after it was begun, the city was left. The king was long dead, war and sickness had shaken the empire, and nobody was sent to keep the house any more. The grass roofs went first. The walls did not even lean. Most of what you see has stood since then, though much was also put back in the last hundred years. Even the name may be wrong. Old papers call the Inca town Huayna Picchu, after the smaller mountain. Machu Picchu is the big one behind you.",
     "know": "The end is dated to about 1532 by the bones in the graves. Two researchers found the older name in maps, notes and old records.",
     "shows": [
      {
