@@ -1125,7 +1125,10 @@ export class View {
     for (const m of group.userData.parts) if (m.userData.kind?.split('|').pop() === p.instead && m.userData.element === p.element) { m.userData.twin = true; m.userData.gone = p.plain; } this.dressed?.();
   }
   lay(group) { const t = group.userData.fine; this.shared.tFine.value = t || (this.blankPage ||= Object.assign(new THREE.DataArrayTexture(new Uint8Array(4), 1, 1, 1), { needsUpdate: true })); if (!t) this.shared.uFine.value = 0; this.reset(); }
+  // The next picture owes nothing to the last one: the eyes are set down somewhere else, or in another time. Without this, pieces of the old view smear across the new one.
+  cutTo() { this.was = null; this.melt = 0; this.expo = 0; this.reset(); }
   show(group) {
+    if (group !== this.group) this.cutTo();
     if (this.wear && !group.userData.weathered && group.userData.nav?.terrain) { group.userData.weathered = true; weather(group.userData.parts.filter(m => this.wear[m.userData.material] && !m.userData.piece), lie(group.userData.nav.terrain)); }
     if (this.nature) this.scene.remove(this.nature.rest); this.nature = group.userData.chart ? group.userData.nature ||= Object.assign(new Nature(this, group, group.userData.chart, group.userData.nav.terrain), { id: this.natures = (this.natures || 0) + 1 }) : null;
     if (group.userData.nav?.cascades?.length || group.userData.nav?.washes?.length) { const q = group.userData.wash ||= washes(group.userData.nav); this.shared.tWash.value = q.t; this.shared.uWashBox.value.set(...q.box); }

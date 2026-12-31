@@ -128,7 +128,7 @@ const story = () => { const L = place.phases, a = L.find(p => p.id === place.ope
 const order = () => byDate ? place.phases : story();
 const following = () => { const L = order(); return byDate ? L[L.indexOf(phase) + 1] : L.find(p => p !== phase && !toldTimes.has(p.id)); }; // a story begun at another time comes back to those it has not told
 const leadsOn = () => tour?.road || !stopsOf(told()) ? undefined : following();
-const when = p => p.to === null && /^today/.test(p.date) ? 'today' : (/^(about|before about|c\.|400s)/.test(p.date) ? 'about ' : '') + (p.year < 1000 ? fmt(p.year) : p.year);
+const when = p => p.to === null && /^today/.test(p.date) ? 'today' : (/^(about|before about|c\.|400s)/.test(p.date) ? 'about ' : '') + (/\d+ BCE/.exec(p.date)?.[0] || (p.year < 1000 ? fmt(p.year) : p.year)); // the date as the place tells it: two scenes of one day have years of their own
 function invites(p) { // what the last button says: where the guide goes next
   if (phase.onward?.to === p.id) return phase.onward.say; const what = p.invite || p.name[0].toLowerCase() + p.name.slice(1), gap = p.year - phase.year;
   return Math.abs(gap) < 2 ? `Go on to ${what}` : `Go ${gap < 0 ? 'back' : 'on'} to ${when(p)}: ${what}`;
@@ -273,7 +273,7 @@ let landed = -1e9; // when the flight ended: the lines on the ground come in aft
 let fly = null; // { from, look, over, secs, t }: t runs from 0 (above) to 1 (on the ground), and waits at 0 while the card is open
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 function land() { if (!fly) return; fly = null; landed = performance.now(); view.wideShade(null); dirty = true; $('intro').classList.remove('low'); }
-function rise() { const a = phase.start.above; if (!a || still) return; fly = { secs: 11, over: a.look, r: 250, ...a, t: 0, cover: 0, tries: 60 }; $('intro').classList.add('low'); view.wideShade(fly.over, fly.r); dirty = true; }
+function rise() { const a = phase.start.above; if (!a || still) return; fly = { secs: 11, over: a.look, r: 250, ...a, t: 0, cover: 0, tries: 60 }; $('intro').classList.add('low'); view.wideShade(fly.over, fly.r); view.cutTo(); dirty = true; }
 function sink(dt) { if (!$('intro').hidden) return; dirty = true; fly.t += dt / fly.secs * (fly.fast ? 5 : 1); if (fly.by && !fly.near && fly.t > (fly.shade || .6)) { fly.near = true; view.wideShade(null); } /* a long flight: from here on the shadows belong to where it lands */ if (fly.t >= 1) land(); }
 // A smooth way through some points in space, at an even pace: s runs from 0 to 1. For a landing where the straight way down is barred, as in a canyon (`by`).
 function along(P, s) {

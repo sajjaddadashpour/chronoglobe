@@ -215,10 +215,16 @@ the rest of the menu steps aside so the change can be seen.
 - The guided walk and the flight go by the clock, so a slow computer shows fewer pictures of them but does not take longer.
 - **Explore stories** on the start card and in the menu lists the `roads`. A guided stop within 18 m of a road's `mark` offers its question too.
   A road that was entered from the guide keeps a button back to the very stop the visitor left.
-- Times joined by `onward` are the parts of one guide: the start card names them, and the count says "9 of 9, part 1 of 3".
-- **Start from the beginning** is always there: on the start card, and at the top right for the rest of the visit. It opens the first part of the guide
-  (Chang'an: 582, though the place opens at 809) with its flight from above, and speaks unless the visitor turned the sound off. A date whose guide stands alone starts
-  its own guide anew. When the place opens in the middle of its guide, the start card also offers **Start here** for that date.
+- **One guide leads through every date.** "Walk with the guide" starts at the time the place opens at, goes back to what came before and then on to what came after,
+  so the whole picture grows round the place at its height. The last stop of each date has a button to the next one, and the voice goes there by itself. Each new date begins
+  with its flight from above. The count says "9 of 9, part 1 of 4". Whoever begins at another date is led to all those not yet told.
+- `story` in `place.json` sets another order, as a list of every phase's `id` (Stonehenge: the stones, then the village on the same day, then back to 2900 BCE).
+- `invite` in a phase says in a few words what waits there ("the day the king founded this city"). The button puts the date before it. `onward.say` wins when the next date is the one it names.
+  Never let a spoken line name "the next date": the two orders differ.
+- **Start from the beginning** is always there: on the start card, and at the top right for the rest of the visit. It tells every date in order of time, from the earliest.
+  Phases therefore stand in that order in `place.json`.
+- A date without guided stops of its own still belongs to the story: it gets one stop, with the words of its date.
+- A date left behind goes out of memory (`free()` in `render.mjs`): a phone keeps one, a computer two.
 - **Hide the text** leaves the picture alone, with one button (or Escape) to bring everything back.
 - The last stop (`cg_walk_<slug>`) and the wish to read rather than listen (`cg_read`) are kept on the visitor's device and nowhere else. The start card then
   offers to go on from there, and the menu can forget it.
@@ -468,8 +474,7 @@ All of these are optional. A place that does not ask for them looks as before (c
 
 - `hours` in `site.json`: another hour of the day for one phase, `{ "<phase>": { "light": {...}, "view": {...} } }`. Only what differs is written; `bake.py`
   and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
-- `onward` in a phase of `place.json`: at the end of its guided path a button leads to the next phase, `{ "to": "<phase>", "say": "Go on to the stones" }`, so one
-  story can run through two times. The place still opens at `complete`, wherever in the story that lies; only a place without a `complete` phase opens at its first phase that has `onward`.
+- `onward` in a phase of `place.json`: the words of the button when the guide goes from here to that phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The place still opens at `complete`, wherever in the story that lies; only a place without a `complete` phase opens at its first phase that has `onward`.
 - `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
 - `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
 - `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.
