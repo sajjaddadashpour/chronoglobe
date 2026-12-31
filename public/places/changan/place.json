@@ -26,6 +26,7 @@
  "phases": [
   {
    "id": "before",
+   "invite": "a city drawn on fields",
    "name": "A city drawn on fields",
    "from": null,
    "to": 582,
@@ -69,6 +70,7 @@
   },
   {
    "id": "lanterns",
+   "invite": "the night of fifty thousand lamps",
    "name": "The night of the lanterns",
    "from": 583,
    "to": 760,
@@ -117,6 +119,7 @@
   },
   {
    "id": "complete",
+   "invite": "the West Market at noon",
    "name": "Peony spring in the West Market",
    "from": 761,
    "to": 903,
@@ -165,6 +168,7 @@
   },
   {
    "id": "end",
+   "invite": "how the city ended",
    "name": "The city is taken apart",
    "from": 904,
    "to": null,
@@ -3683,7 +3687,7 @@
      "people",
      "street"
     ],
-    "text": "The same crossroads, ninety five years later. It is the first month of 904. There is no war in the streets today and no fire. A warlord, Zhu Quanzhong, has the emperor in his hands and is moving him to Luoyang. And he wants the timber. So palaces, offices and homes are pulled down, beam by beam. Look at the tower where the drum hung. Its bones are still standing. Its roof lies on the ground.",
+    "text": "This is the crossroads of the West Market, in the first month of 904. There is no war in the streets today and no fire. A warlord, Zhu Quanzhong, has the emperor in his hands and is moving him to Luoyang. And he wants the timber. So palaces, offices and homes are pulled down, beam by beam. Look at the tower where the drum hung. Its bones are still standing. Its roof lies on the ground.",
     "know": "The Comprehensive Mirror gives the month and the order. How far the work had come in the West Market on any day is not known."
    },
    {

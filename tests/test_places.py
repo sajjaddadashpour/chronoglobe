@@ -339,8 +339,21 @@ class Pages(unittest.TestCase):
 
     def test_every_page_can_start_from_the_beginning(self):
         for s in places3d.SLUGS:
-            for button in ('begin', 'guide'):  # during the visit, and on the start card
+            for button in ('begin', 'here'):  # during the visit, and on the start card
                 self.assertRegex(places3d.page(s), f'<button id="{button}"[^>]*>Start from the beginning</button>')
+
+    def test_the_guide_leads_through_every_time(self):
+        for s in places3d.SLUGS:
+            p = load(s)
+            ids = [x['id'] for x in p['phases']]
+            years = [x['year'] for x in p['phases']]
+            self.assertEqual(years, sorted(years), f'{s}: "Start from the beginning" tells the times in the order they stand in')
+            if 'story' in p:
+                self.assertEqual(sorted(p['story']), sorted(ids), f'{s}: the story names every time once')
+            for x in p['phases']:
+                self.assertLessEqual(len(x.get('invite', '')), 45, f'{s} {x["id"]}: the invitation stands on a button')
+                for stop in p['path'].get(x['id'], [])[-1:]:
+                    self.assertNotRegex(stop['text'], r'(?i)next date|another date', f'{s} {x["id"]}: the button names the date that follows, which is not the same in both orders')
 
     def test_every_place_brings_its_picture(self):
         for p in places3d.listing():

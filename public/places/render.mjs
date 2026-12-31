@@ -1138,6 +1138,13 @@ export class View {
     u.uBox0.value.set(o[0], o[2], -o[1]); u.uBox1.value.set((n[0] - 1) * st, (n[2] - 1) * st, -(n[1] - 1) * st); this.stale = true; this.nearAt = null; this.reset();
   }
   reset() { this.still = 0; }
+  // A time the visitor has left: its shapes, its stored light and its pictures go out of memory. What it shares with the time now shown is sent again by itself.
+  free(group) {
+    if (group === this.group) return; const { light, fine, nature, falls, parts } = group.userData, folk = new Set(parts.map(m => m.userData.folk).filter(Boolean)), used = new Set();
+    for (const m of parts) { m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); } for (const t of [light.a, light.b, fine, ...[...folk].flatMap(f => [f.colour, f.form])]) t?.dispose();
+    for (const own of [nature, falls]) if (own) { for (const o of [own.live, own.rest]) o?.traverse(m => { if (m.isMesh) { m.geometry.dispose(); m.material.dispose(); } }); for (const k of ['tMask', 'tRise', 'tTop']) own.uniforms[k]?.value?.dispose(); }
+    this.scene.traverse(m => { if (m.material) used.add(m.material); }); for (const [k, m] of this.mats) if (!used.has(m)) { m.dispose(); this.mats.delete(k); }
+  }
   // Seen from high above, the shadow picture covers the whole place, r metres each way round a spot; null: round the visitor again.
   wideShade(at, r) { if (!at && !this.whole) return; if (at) { this.whole ||= this.sunbox; this.sunbox = { at: [at[0], at[1]], r, level: at[2] }; } else { this.sunbox = this.whole; this.whole = null; } this.stale = true; this.melt = 1; this.reset(); }
   // A company of figures that belongs to one building (`crews` in place.json), with a model and pictures of its own, fetched when the visitor comes near.

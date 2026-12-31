@@ -26,6 +26,7 @@
  "phases": [
   {
    "id": "building",
+   "invite": "the people who built the wall",
    "name": "The building site",
    "from": null,
    "to": 1795,
@@ -64,6 +65,7 @@
   },
   {
    "id": "complete",
+   "invite": "the finished fortress",
    "name": "The finished fortress",
    "from": 1796,
    "to": 1909,
@@ -119,6 +121,7 @@
   },
   {
    "id": "after",
+   "invite": "the fortress in a modern city",
    "name": "Today",
    "from": 1910,
    "to": null,
@@ -1854,7 +1857,7 @@
      "north-gate",
      "fields"
     ],
-    "text": "From up here you can see what one man’s grief has built. King Jeongjo has three years left. He will die in the summer of 1800, forty-seven years old, and will be buried beside his father, near here. The year after, a book comes off the press. It is the record of how this city was made. It gives every stone, every nail, every sack of rice. It has drawings of the towers and the machines. And it gives the names of the workers, one by one, with the days that they worked. Kings have built walls everywhere. Hardly any of them wrote down who carried the stones. Choose another date, and you can meet them.",
+    "text": "From up here you can see what one man’s grief has built. King Jeongjo has three years left. He will die in the summer of 1800, forty-seven years old, and will be buried beside his father, near here. The year after, a book comes off the press. It is the record of how this city was made. It gives every stone, every nail, every sack of rice. It has drawings of the towers and the machines. And it gives the names of the workers, one by one, with the days that they worked. Kings have built walls everywhere. Hardly any of them wrote down who carried the stones. You can meet them on the building site.",
     "know": "Jeongjo died on 18 August 1800. The record has ten volumes. It was printed in the ninth month of 1801.",
     "shows": [
      {

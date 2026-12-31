@@ -26,6 +26,7 @@
  "phases": [
   {
    "id": "before",
+   "invite": "the open ground before the house",
    "name": "Before the walled houses",
    "from": null,
    "to": 149,
@@ -63,6 +64,7 @@
   },
   {
    "id": "complete",
+   "invite": "the painted house",
    "name": "Lived in",
    "from": 150,
    "to": 550,
@@ -125,6 +127,7 @@
   },
   {
    "id": "after",
+   "invite": "how the paintings were found",
    "name": "Dug up again",
    "from": 551,
    "to": null,
