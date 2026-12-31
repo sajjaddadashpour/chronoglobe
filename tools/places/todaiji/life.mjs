@@ -8,6 +8,7 @@ import { MEAL, WORK, TOP, ground } from './yard.mjs';
 import { BEG, FORGE } from './winter.mjs';
 import { CURE } from './things.mjs';
 import { EDO, HOLE } from './hall.mjs';
+import { strands } from './cordline.mjs';
 
 const { PI } = Math, hour = JSON.parse(readFileSync(new URL('../../../public/places/todaiji/place.json', import.meta.url))).path;
 const mat = () => { const g = new Geo(), n = 7; for (let i = 0; i < n; i++) g.box(-.55, .55, -.52 + i * .149, -.52 + (i + 1) * .149 - .012, .0, .035 + .004 * (i % 2)); return g; };
@@ -16,7 +17,10 @@ export function life(S, land) {
   if (process.env.NOPEOPLE) return; // to look at a place before its people are ready
   const p = S.phase, q = random(752), stops = Array.isArray(hour[p]) ? hour[p] : hour[p].stops, way = stops.flatMap(s => [...(s.via || []), s.at]);
   const at = (x, y) => p === 'building' ? ground(land, x, y) : land.at(x, y), free = (x, y, r = .95) => near(way, x, y) > r && stops.every(s => Math.hypot(x - s.at[0], y - s.at[1]) > 1.7);
-  const who = (el, n, x, y, tx, ty, z, big = 1) => { if (!free(x, y)) return false; const Z = z ?? at(x, y); S.statue(el, 'person', n, { x, y, z: Z + .01, rot: Math.atan2(ty - y, tx - x), s: big }, 16); S.post(x, y, .3, Z - .3, Z + 1.7); return true; };
+  // Most of those who stand are alive (walkers.mjs, `idle`): they look about, work, dance. The first of each element stays a statue, so that the element has a body of its own; so do those far from the way.
+  const once = new Set(), lively = (n, x, y, z, rot, idle, own) => S.troupes.push({ path: [[x, y, z], [x + Math.cos(rot), y + Math.sin(rot), z]].map(v => v.map(k => +k.toFixed(3))), speed: 0, idle, who: [[n, 0, 0, ...(own === undefined ? [] : [own])]] });
+  const does = { carpenter: 3, founder: 3, 'gigaku-red': 4, 'gigaku-beard': 4 };
+  const who = (el, n, x, y, tx, ty, z, big = 1) => { if (!free(x, y)) return false; const Z = z ?? at(x, y); if (once.has(el) && big === 1 && near(way, x, y) < 32) { lively(n, x, y, Z + .01, Math.atan2(ty - y, tx - x), does[n] || 1); S.post(x, y, .3, Z - .3, Z + 1.7); return true; } once.add(el); S.statue(el, 'person', n, { x, y, z: Z + .01, rot: Math.atan2(ty - y, tx - x), s: big }, 16); S.post(x, y, .3, Z - .3, Z + 1.7); return true; };
   const fine = (P, step = 3) => { const L = []; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)); for (let k = 0; k < n; k++) { const x = mix(a[0], b[0], k / n), y = mix(a[1], b[1], k / n); L.push([x, y, at(x, y) + .01]); } } const e = P.at(-1); L.push([...e, at(...e) + .01]); return L; };
   const troupe = (P, speed, list) => S.troupes.push({ path: fine(P), speed, who: list });
 
@@ -45,7 +49,7 @@ export function life(S, land) {
   if (p === 'building') {
     const W = WORK, el = 'workers', w = (n, x, y, tx, ty, z) => who(el, n, x, y, tx, ty, z);
     // men on the bellows: two rows back to back; they tread the board, and hold on to ropes, one in each hand
-    for (const [bx, by, a, bz] of W.bellows) { const c = Math.cos(a + PI / 2), s = Math.sin(a + PI / 2); for (const side of [1, -1]) for (const u of [-1.5, -.9, -.3, .3, .9, 1.5]) { const v = .40 * side, x = bx + c * u - s * v, y = by + s * u + c * v; S.statue(el, 'person', 'treader', { x, y, z: bz + .405 + .10 * u, rot: side > 0 ? a + PI : a, s: .985 + .03 * q() }, 16); } }
+    for (const [bx, by, a, bz] of W.bellows) { const c = Math.cos(a + PI / 2), s = Math.sin(a + PI / 2); for (const side of [1, -1]) for (const u of [-1.5, -.9, -.3, .3, .9, 1.5]) { const v = .40 * side, x = bx + c * u - s * v, y = by + s * u + c * v; lively('treader', x, y, bz + .405 + .10 * u, side > 0 ? a + PI : a, 2, u < 0 ? 0 : .5); } }
     // the masters, by the furnaces and on the rim
     W.furnaces.forEach(([x, y, a], i) => { const o = [x + Math.cos(a + 1.35) * 1.75, y + Math.sin(a + 1.35) * 1.75]; w(i % 3 === 1 ? 'founder' : 'porter', ...o, x, y); if (i % 3 === 0) w('founder', x + Math.cos(a - 1.35) * 1.8, y + Math.sin(a - 1.35) * 1.8, x, y); });
     w('official', 1.6, -9.4, 6.9, -6.6); w('founder', 3.0, -9.9, 6.9, -6.6); w('monk', .3, -9.0, 6.9, -6.6); w('founder', -9.8, 1.6, -5, 1); w('carpenter', -10.3, -.2, -6, 0); w('founder', -10.2, 4.0, -12.4, 4); w('porter', -11.6, -7.6, -10.4, -6);
@@ -73,8 +77,7 @@ export function life(S, land) {
   // the reader and the lecturer on their high seats
   for (const s of [-1, 1]) S.statue('monks', 'person', 'monk-seat-old', { x: s * 9.5, y: -39, z: 1.625, rot: -PI / 2 }, 20);
   // those who hold the cord: monks, officials, ladies
-  const X0 = [-4.6, -1.5, 1.5, 4.6], hold = ['monk-cord', 'official-cord', 'monk-young', 'lady-cord', 'monk-cord', 'monk-young']; let n = 0;
-  X0.forEach((X, k) => { for (let y = -37.2, i = 0; y > -53.6; y -= 2.1, i++) { const x = X * (1.05 + (-y - 25) * .035) + .14 * Math.sin(y * .4 + k), s = (i + k) % 2 ? 1 : -1; if (Math.hypot(x, y + 47) < 2.6) { n++; continue; } who('people', hold[n++ % 6], x + s * .35, y, x, y); } });
+  for (const { who: held } of strands(at)) for (const h of held) { S.statue('people', 'person', h.name, { x: h.x, y: h.y, z: h.z + .01, rot: h.rot, s: 1 }, 16); S.post(h.x, h.y, .3, h.z - .3, h.z + 1.7); if (near(way, h.x, h.y) < .8) console.warn('a holder of the cord stands in the way of the guide:', h.name, h.x.toFixed(1), h.y.toFixed(1)); }
   // the court, on the east side before the terrace
   for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) who('people', i % 6 === 2 || (i === 4 && j % 2) ? 'lady' : 'official', 12.6 + i * 1.1 + .25 * (j % 2), -34.0 - j * 1.5 - .2 * q(), 6, -30);
   for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) who('people', j === 1 && i % 2 ? 'lady' : i % 3 ? 'official' : 'monk', -13.0 - i * 1.15, -34.2 - j * 1.6 - .2 * q(), -5, -30);

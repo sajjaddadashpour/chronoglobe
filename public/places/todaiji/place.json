@@ -7,6 +7,13 @@
  "site": "Tōdai-ji",
  "summary": "Japan, 752. After years of sickness an emperor asked his people for one twig or one handful of earth, and made a bronze Buddha with them. Be there on the day his eyes are opened, in the yard where he was cast, and in the snow of 1689, when he had no roof.",
  "reviewed": "2026-12-31",
+ "stay": true,
+ "welcome": {
+  "text": "Japan, 752. Thousands of people have gathered round a statue that took years to make. In a few moments, a monk will paint its eyes. Many of those standing outside will never see the brush. But they are holding something that ties them to it.",
+  "guide": "Witness the ceremony",
+  "begin": "Discover how it was built",
+  "free": "Explore freely"
+ },
  "frame": {
   "_doc": "Plan axes in metres: x to the east, y to the north, z up from about 102 m above the sea. The zero point is the middle of the Great Buddha Hall.",
   "origin": {
@@ -118,13 +125,23 @@
       ],
       [
        170,
-       -330,
-       120
+       -310,
+       125
       ],
       [
-       10,
-       -230,
-       46
+       14,
+       -200,
+       66
+      ],
+      [
+       4,
+       -132,
+       40
+      ],
+      [
+       1,
+       -108,
+       24
       ]
      ],
      "secs": 20,
@@ -752,7 +769,8 @@
    "label": "debated",
    "what": "A high platform before the face. From here a monk painted the pupils with a large brush.",
    "assumed": [
-    "The platform. Nobody says how the monk came up to the eyes."
+    "The platform and the gangway. Nobody says how the monk came up to the eyes.",
+    "Where the cord was tied."
    ],
    "sources": [
     {
@@ -780,7 +798,7 @@
    "label": "confirmed",
    "what": "A cord of blue silk was tied to the brush. People in the crowd held it, so that all of them painted the eyes together.",
    "assumed": [
-    "The way it ran, and how many cords hung from the brush. Ours are four."
+    "The way it ran, and how many cords hung from the brush. Ours are three."
    ],
    "sources": [
     {
@@ -1007,7 +1025,7 @@
    "what": "Officials and ladies of the court, musicians, guards.",
    "assumed": [
     "Each person and where they stand.",
-    "We do not draw the old emperor, the empress or the monk with the brush."
+    "We do not draw the old emperor or the empress."
    ],
    "sources": [
     {
@@ -1022,6 +1040,30 @@
     "after": "absent"
    },
    "why": "The record names groups. It does not say how they looked."
+  },
+  {
+   "id": "painter",
+   "building": "people",
+   "name": "The monk who paints the eyes",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Bodhisena, a monk from India. The old emperor was too weak to hold the brush, so Bodhisena did it.",
+   "assumed": [
+    "His face, his robe, the way he stood. We show him from behind."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "The monk Bodhisena took the brush and painted the eyes."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "That he did it is on record. No picture of him from his own time is known to us."
   },
   {
    "id": "dancers",
@@ -1076,7 +1118,7 @@
    "name": "The Great Buddha today",
    "evidence": "survives",
    "label": "confirmed",
-   "what": "14.98 metres high. The head is from 1692. The hands are older repairs. Parts of the legs and of the seat are still from the eighth century.",
+   "what": "14.98 metres high. The head was cast around 1690, and the eyes were opened in 1692. The hands are older repairs. Parts of the legs and of the seat are still from the eighth century.",
    "assumed": [
     "Our shape is not a scan. It follows the published measures."
    ],
@@ -1937,6 +1979,7 @@
  "marks": [],
  "guessed": [
   "planting",
+  "painter",
   "sheds",
   "scaffold",
   "timber-yard",
@@ -1983,6 +2026,7 @@
    "1709": "seventeen oh nine",
    "2023": "twenty twenty three",
    "1690": "sixteen ninety",
+   "1692": "sixteen ninety two",
    "855": "eight fifty five",
    "2015": "twenty fifteen"
   }
@@ -2094,7 +2138,8 @@
       ],
       "lens": 1.8
      }
-    ]
+    ],
+    "sure": "Documented day · Reconstructed temple · Imagined faces"
    },
    {
     "id": "smallpox",
@@ -2120,7 +2165,8 @@
     ],
     "text": "Look at the people here. Everyone over twenty remembers the sickness. Seventeen years ago smallpox came to Japan. In two years it killed about one person in four, perhaps one in three. It took farmers and it took ministers. The emperor, Shomu, was in his thirties. He believed that a ruler’s faults could bring disaster on his people, and he said that the blame was his. Then came famine and a revolt. He moved the capital again and again. In the end he turned to the Buddha for help. And he asked his people to make this great statue together with him.",
     "know": "The numbers of the dead are a modern estimate from tax records. That he took the blame on himself is in his own edicts.",
-    "lens": 1.6
+    "lens": 1.6,
+    "sure": "Documented history · Imagined people"
    },
    {
     "id": "dance-stage",
@@ -2142,7 +2188,8 @@
     ],
     "text": "This stage belongs to the whole world that Nara knows. First came the old songs of Japan, sung by the court. Then warriors danced with shields. Then the guests: music from China, from the kingdoms of Korea, and from a land called Lin-yi, in what is now Vietnam. These dancers wear masks that cover the whole head. Their play is loud, and it makes people laugh. We know that they danced today, because some of their masks still exist. Inside them somebody wrote the name of this temple, and the date of this day.",
     "know": "Which dances were given is on record. The masks here are our own simple shapes.",
-    "lens": 1.7
+    "lens": 1.7,
+    "sure": "Documented dances · Reconstructed stage · Simplified masks"
    },
    {
     "id": "octagonal-lantern",
@@ -2170,7 +2217,8 @@
      "lantern"
     ],
     "text": "Here is something you can still visit. This bronze lantern is as tall as three people, one on the other’s shoulders. Walk round it if you like. On four of its sides a heavenly musician stands in the clouds, with a flute or small cymbals. On the doors lions run. When a flame burns inside, the light falls out between them. Remember it. In the next thousand years this court will burn twice. The hall will fall, the gate will fall. The lantern will still be standing here, on the same spot, when you come back in our own time.",
-    "know": "It is thought to have been given for this day. Our musicians are simpler than the real ones."
+    "know": "It is thought to have been given for this day. Our musicians are simpler than the real ones.",
+    "sure": "The real lantern still stands · Our own model of it"
    },
    {
     "id": "empress-medicine",
@@ -2196,7 +2244,8 @@
     ],
     "text": "Not everything here is made of bronze. Look at this table. There are jars, small chests, and bags of silk with labels. They are medicines, and they cost nothing. Empress Komyo, Shomu’s wife, opened a house where the poor could get them, and another house for hungry people and for children without parents. A lady of her household is giving them out today. Komyo also wrote poems. Once it snowed, and her husband was away. She wrote: If we were looking at it together, you and I, how glad this falling snow would make me. When he dies, she will give sixty kinds of medicine to the Great Buddha, and write that anyone who is ill may have them. Some of them still exist.",
     "know": "The house for medicines dates from 730, the poem is number 1658 of the Man’yoshu, the gift is from 756. The translation is ours. That medicine was given out at this table today is our idea.",
-    "lens": 1.15
+    "lens": 1.15,
+    "sure": "Documented medicines and poem · Imagined encounter"
    },
    {
     "id": "blue-cord",
@@ -2246,7 +2295,8 @@
       ],
       "lens": 1.4
      }
-    ]
+    ],
+    "sure": "Documented cord · Its path and the people are imagined"
    },
    {
     "id": "empty-seats",
@@ -2273,7 +2323,8 @@
     ],
     "text": "These three seats are for the family that began all this. We leave them empty, because nobody knows what their faces looked like. The first is for Shomu. He was the emperor, but he has given up the throne. He is fifty-one, he is ill, and he has become a monk. The second is for his wife, Komyo. The third is for their daughter, Koken, who rules Japan now. Shomu wanted to hold the brush himself, and he was too weak. Nine years ago he wrote the letter that began it. He said: I have the wealth of the land, and I have the power. With them I could easily make this statue. But then it would have no heart. So he asked for help. If someone wants to give even one twig, or one handful of earth, he wrote, let them. And no official may force them.",
     "know": "The words are shortened from the edict of 743. That the three were here is on record. The seats are our own drawing.",
-    "lens": 1.1
+    "lens": 1.1,
+    "sure": "Documented guests · Imagined seats"
    },
    {
     "id": "new-buddha",
@@ -2300,7 +2351,8 @@
     ],
     "text": "Take a moment. This Buddha is called Rushana. The holy text that is read today, a sutra, says that his light reaches every world there is. The statue is almost sixteen metres high, although he is sitting down. Each eye is longer than a child of five is tall. He wears no jewels, only a monk’s robe that falls open on his chest. One hand is raised. It means: do not be afraid. The other lies open on his knee. It means: ask, and I will give. Only the face is covered with gold so far. The gilders have just begun, and it will take them years.",
     "know": "The size is in the old record. The first face is lost, so this one is our own, after statues of the same age.",
-    "lens": 1.25
+    "lens": 1.25,
+    "sure": "Documented size · The first face is lost, this one is ours"
    },
    {
     "id": "engraved-petals",
@@ -2329,7 +2381,8 @@
     ],
     "text": "He sits on a lotus. It grows out of mud and comes up clean, so it stands for a mind that wakes. Now look at one petal. It is twice as tall as you are, and somebody has covered it with lines as thin as hair. At the top a Buddha is teaching. Under him lie worlds upon worlds, each with its own sun, its own mountain and its own sea. That is what the sutra says. Every petal holds a universe, and in every universe there is a Buddha, and all of them are this one. Some of these petals are still here today, with their lines.",
     "know": "Some scholars think that the petals were made in the years after 752. The lines on ours are our own drawing.",
-    "lens": 1.2
+    "lens": 1.2,
+    "sure": "Real petals survive · Our own drawing · Their date is debated"
    },
    {
     "id": "casters",
@@ -2366,7 +2419,8 @@
      "hall"
     ],
     "text": "Who can make such a thing? The man in charge was Kuninaka no Kimimaro. His grandfather had fled to Japan from Korea, when the kingdom of Baekje fell. The bronze casters tried and failed. The old record says that nobody dared to go on, until Kimimaro found a way. They cast the statue in eight rings, one on top of the other, over three years. If you look along the chest, you can see the seams. Then others spent years closing the holes that were left. The gold was laid on with mercury. Its smoke is poison, and we do not know how many men it made ill.",
-    "know": "His family and his part are in the chronicles. That the smoke made people ill is likely. No old text that we read says so."
+    "know": "His family and his part are in the chronicles. That the smoke made people ill is likely. No old text that we read says so.",
+    "sure": "Documented names and method · The harm to the gilders is likely, not recorded"
    },
    {
     "id": "eye-opening",
@@ -2399,8 +2453,8 @@
      "buddha",
      "cord"
     ],
-    "text": "Up on that platform stands the monk with the brush. His name is Bodhisena. He was born in India and he has lived in Nara for sixteen years. Below him a man reads out the sutra, and another explains it. Two hundred voices sing. Monks throw flowers in the air, and the petals come down slowly. Then it grows quiet. The brush touches the metal, once for each eye, and outside the blue cord moves in people’s hands. A chronicle from that century says: since the teaching of the Buddha came to the east, there has never been a feast as great as this.",
-    "know": "The order of the day is on record. We do not draw the monk himself. The chronicle is the Shoku Nihongi, in our own short translation.",
+    "text": "Do you see him, up there beside the face? That is the monk with the brush. His name is Bodhisena. He was born in India and he has lived in Nara for sixteen years. The eye in front of him is longer than his arm. Below him a man reads out the sutra, and another explains it. Two hundred voices sing. Monks throw flowers in the air, and the petals come down slowly. Then it grows quiet. The brush touches the metal, once for each eye, and outside the blue cord moves in people’s hands. A chronicle from that century says: since the teaching of the Buddha came to the east, there has never been a feast as great as this.",
+    "know": "The order of the day is on record. The monk’s figure and his gangway are imagined: nobody wrote down what he looked like or how he came up to the eyes, so we show him from behind. The chronicle is the Shoku Nihongi, in our own short translation.",
     "lens": 1.3,
     "shows": [
      {
@@ -2412,7 +2466,8 @@
       ],
       "lens": 1.7
      }
-    ]
+    ],
+    "sure": "Documented event · Reconstructed hall · Imagined figure of the monk"
    },
    {
     "id": "west-pagoda",
@@ -2442,7 +2497,8 @@
     ],
     "text": "Go to the edge of the terrace and look over the roofs. Do you see the scaffold? That will be a pagoda of seven storeys, and there will be another one on the right. The work goes on for twenty years more. It is a heavy load for a country that has just been ill. Shomu will not see the end of it. He dies four years from now. His wife Komyo gives his things to the Buddha: his lutes, his mirrors, his cups of glass. They are still kept near here too. And it all began with baskets of earth, and with a Buddha made of clay.",
     "know": "The pagodas were finished in the years after. Both are gone.",
-    "lens": 2.3
+    "lens": 2.3,
+    "sure": "Documented work · Imagined view of the scaffold"
    }
   ],
   "building": [
@@ -2465,7 +2521,8 @@
      "furnaces"
     ],
     "text": "This is Nara, the capital of Japan, on an autumn morning in the year 748. You are at the foot of the hills on the east side of the city. In front of you stands a hill that was not here two years ago. People carried it here in baskets. And at the top you see the head of a statue. The rest of it is buried in the hill. It is a Buddha, sitting down, almost sixteen metres high. Now it is made of clay. When the work is done, it will be made of bronze, and we know of no larger one before it. The emperor wants it. But he did not simply order it. Come to the bars of copper, and I will tell you what he did.",
-    "know": "Casting ran from autumn 747 to autumn 749. The month, the morning and the plan of the yard are our choice. That no larger bronze had been cast is our reading."
+    "know": "Casting ran from autumn 747 to autumn 749. The month, the morning and the plan of the yard are our choice. That no larger bronze had been cast is our reading.",
+    "sure": "Documented casting · Reconstructed method · Imagined yard"
    },
    {
     "id": "copper-and-earth",
@@ -2490,7 +2547,8 @@
      "workers"
     ],
     "text": "Thirteen years ago smallpox came to Japan. It killed about one person in four. Emperor Shomu asked himself what a ruler can do after that. In 743 he wrote a letter to the whole country. I hold the riches of the land, he said. It would be easy to make this statue with them. But it would be hard to give it a heart. So he asked everyone to join him, even with one twig, or one handful of earth. This copper came from mines in the west. That boy has brought his handful of earth in a basket. A poet called Okura, who had children himself, wrote twenty years ago: Silver, gold, jewels, what are they to me? No treasure is worth as much as a child.",
-    "know": "The edict is in the chronicle Shoku Nihongi. We have shortened it. Whether the officials obeyed is another question. The poem is number 803 of the Man’yoshu, from 728, in our own translation. The boy is ours."
+    "know": "The edict is in the chronicle Shoku Nihongi. We have shortened it. Whether the officials obeyed is another question. The poem is number 803 of the Man’yoshu, from 728, in our own translation. The boy is ours.",
+    "sure": "Documented letter and poem · Imagined encounter"
    },
    {
     "id": "gyoki",
@@ -2526,7 +2584,8 @@
       ],
       "lens": 1.0
      }
-    ]
+    ],
+    "sure": "Documented life · Imagined people"
    },
    {
     "id": "workers-meal",
@@ -2547,7 +2606,8 @@
     ],
     "text": "It is the middle of the morning, and somebody has cooked. Smell the smoke and the rice. The men sit down on the straw in two rows, and for a little while nobody carries anything. We know what such people ate, because Japan kept the lists. They are from the office where monks copied holy books. A man who worked there got about a kilo of rice a day, with seaweed, vegetables, and a salty paste of beans. Some asked for a day off because their clothes had to be washed. Some asked for a little wine, as medicine, they said, because their legs hurt from sitting. It is a building site, and it is hard. But there was also this: a full bowl, the sun on your back, and somebody next to you who tells a story.",
     "know": "The lists are from the office that copied sutras, in the years round 760. No list of meals from the casting yard is known to us. The kitchen and the people are ours.",
-    "lens": 1.1
+    "lens": 1.1,
+    "sure": "Documented food, from another office · Imagined meal"
    },
    {
     "id": "clay-buddha",
@@ -2586,7 +2646,8 @@
     ],
     "text": "Now you are on top, and he looks over your head. This is how it works. First you build a frame of wood and bamboo, and you put clay on it, until you have the whole Buddha. That alone took more than a year. Then you press more clay on the outside, in thick plates. That is the mould. You take the plates off and burn them hard. You scrape the figure down by the width of three fingers. You put the plates back. Now there is a gap all around him, and you fill the gap with bronze. It sounds simple. But you cannot pour a statue as high as a house in one go.",
     "know": "The method is worked out from old records and from the seams on the statue itself. The thickness differs from place to place.",
-    "lens": 1.15
+    "lens": 1.15,
+    "sure": "Reconstructed method"
    },
    {
     "id": "casting-rings",
@@ -2612,7 +2673,8 @@
     ],
     "text": "So they do it in rings, eight of them, from the bottom up. Four are done. They are under your feet, buried in the earth. After each ring the workers heap earth against it, up to the rim, and then they stand on the earth to make the next one. That is why there is a hill. Look down into the gap here, where two plates are still missing. The bright line is the edge of the fourth ring. On that edge the fifth will be poured, and it must bite into the cold metal below. If it does not, the seam stays open. In many places it did stay open. They will spend years closing the holes.",
     "know": "Eight rings are on record, and the seams can be seen. That the fifth is being prepared on this day is our choice.",
-    "lens": 1.25
+    "lens": 1.25,
+    "sure": "Documented rings · Reconstructed scene"
    },
    {
     "id": "treadle-bellows",
@@ -2653,7 +2715,8 @@
       ],
       "lens": 1.5
      }
-    ]
+    ],
+    "sure": "Reconstructed furnaces · Bellows and song are likely, not recorded"
    },
    {
     "id": "kimimaro",
@@ -2678,7 +2741,8 @@
      "workers"
     ],
     "text": "The man who leads this is Kuninaka no Kimimaro. His grandfather came to Japan by ship from Baekje, a kingdom in Korea that had lost a war. Eighty years later the grandson is making the largest statue in the country. The old record says that the casters did not dare to try, until he showed them how. With him work Takechi no Okuni and Takechi no Mamaro, the masters of bronze, and hundreds whose names were never written down. The old lists speak of two million days of work. Some scholars doubt that number. But someone carried every basket of this hill, and someone carried it away again.",
-    "know": "The names are in the old records. Doubt about the numbers: see Goodwin in the sources."
+    "know": "The names are in the old records. Doubt about the numbers: see Goodwin in the sources.",
+    "sure": "Documented names · The numbers are doubted"
    },
    {
     "id": "gold-from-mutsu",
@@ -2704,7 +2768,8 @@
      "land"
     ],
     "text": "From up here you see the older halls on the slope, and the hills. One thing is missing, and it worries everyone. A Buddha should shine, and Japan has no gold. Then, next spring, a messenger will come from the far north. They have found gold in a river there. The emperor will be so glad that he changes the name of the year. And a poet, Yakamochi, will write: So that our emperor’s time may blossom, in the mountains of the far north flowers of gold have opened. Then they will take this hill away again, basket by basket. They will build a hall round the statue, as high as a tower, and call the whole country to see its eyes painted.",
-    "know": "Gold was reported from Mutsu in 749. Gyoki died that year, on the second day of the second month. The poem is number 4097 of the Man’yoshu, in our own translation."
+    "know": "Gold was reported from Mutsu in 749. Gyoki died that year, on the second day of the second month. The poem is number 4097 of the Man’yoshu, in our own translation.",
+    "sure": "Documented news and poem · Imagined morning"
    }
   ],
   "snow": [
@@ -2737,7 +2802,8 @@
       ],
       "lens": 1.5
      }
-    ]
+    ],
+    "sure": "Documented winter · Imagined hour"
    },
    {
     "id": "burned-hall",
@@ -2769,7 +2835,8 @@
      "old-base"
     ],
     "text": "Look at the stones in the snow. Each of them carried a post, thicker than you can put your arms around. There were eighty-four in the first hall. In 1180 two great families were at war, and soldiers set fire to the city. People had fled into the hall, up to the upper floor, because they thought that nobody would burn the Buddha. Many of them died there. Then a monk of sixty, called Chogen, went out and asked the country for help, and the hall stood again. In 1567 two armies fought inside this temple, at night, and it burned a second time. This time the statue lost its head. People patched it with sheets of copper. And then the money ended, and the grass came.",
-    "know": "The two fires are on record. The old accounts give different numbers of dead for 1180. How the fire of 1567 began is not certain. The stones we show follow the first hall, and the black stumps are ours."
+    "know": "The two fires are on record. The old accounts give different numbers of dead for 1180. How the fire of 1567 began is not certain. The stones we show follow the first hall, and the black stumps are ours.",
+    "sure": "Documented fires · Reconstructed ruins"
    },
    {
     "id": "kokei-promise",
@@ -2799,7 +2866,8 @@
     ],
     "text": "Stand where a boy once stood. His name was Kokei, and he had just become a monk. He was twelve years old. It was a winter day like this, but it was raining. The story says that he looked up, and saw the water running over the Buddha, and could not bear it. So he promised that he would build him a roof. It is easy to promise that when you are twelve. He had no money and no power. He studied, and he grew up, and he did not forget. Twenty-four years later he went to the government in Edo, which is Tokyo now, and asked if he might collect gifts. They said yes. That was five years ago.",
     "know": "He was born in 1648 and became a monk in 1660. The leave to collect came in 1684. The story of the rain was told after his death.",
-    "lens": 1.2
+    "lens": 1.2,
+    "sure": "Documented life · A story told after his death"
    },
    {
     "id": "repair-workshop",
@@ -2825,7 +2893,8 @@
     ],
     "text": "Here is the fire that you saw from far away. Before you build a roof, you must mend the one who will sit under it. The founders began three years ago. They close the cracks in the back and in the arms. They pour new plates, and they join them to metal that is nine hundred years old. The copper is a gift, like everything here. A merchant from Osaka alone gave more than half a tonne. The head has to be made new. How far they had come this winter, we do not know, so we show the head as it is today. In three years they will be ready. Then somebody will paint the eyes, once more, and thousands will come to see it, once more.",
     "know": "Work on the statue began in 1686, and the eyes were opened in 1692. The merchant’s gift was 900 kin of copper, about 540 kilos. The workshop is ours.",
-    "lens": 1.05
+    "lens": 1.05,
+    "sure": "Documented repair · Imagined workshop"
    },
    {
     "id": "half-a-coin",
@@ -2867,7 +2936,8 @@
     ],
     "text": "How do you pay for the largest wooden hall in the country, if you are a monk with a bowl? You ask everyone. Kokei says: give one sheet of paper, or half a coin. Nobody is so poor that they can’t have a part in it. Nine hundred and forty-six years earlier an emperor asked for one twig, or one handful of earth, for this same statue. It is the same thought, and now it comes from below. Kokei goes from province to province. In the end the small coins became eleven thousand pieces of gold. The monk with the bowl is one of his helpers. Kokei himself is not in our picture.",
     "know": "“One sheet of paper, half a coin” is an old phrase that Kokei used. The sum was collected by early 1691. The booth and the people are ours.",
-    "lens": 1.2
+    "lens": 1.2,
+    "sure": "Documented appeal · Imagined booth and people"
    },
    {
     "id": "basho-poem",
@@ -2913,7 +2983,8 @@
       "lens": 1.2
      }
     ],
-    "lens": 1.1
+    "lens": 1.1,
+    "sure": "Documented poem · Imagined encounter"
    },
    {
     "id": "pine-beams",
@@ -2943,7 +3014,8 @@
     ],
     "text": "The answer to the poet was: twenty years. In all of Japan it was hard to find two trees long enough for the great beams. They were found at last, two pines, far in the south, on the island of Kyushu. It took a hundred thousand days of work to bring them here. Kokei never saw them in their place. He died in 1705, on a journey to Edo, with the work half done. Four years later the hall was finished, and the posts stood, and the tiles were on. So when it snows in Nara now, the Buddha sits in the dry. A boy had promised it to him.",
     "know": "The hall was finished in 1709. The beams came in 1704. Kokei was 57 when he died in Edo.",
-    "lens": 1.05
+    "lens": 1.05,
+    "sure": "Documented history"
    }
   ],
   "after": [
@@ -2966,7 +3038,8 @@
      "visitors"
     ],
     "text": "This is Nara in our own time, and these are its deer. More than a thousand of them live around the temple. They are wild, and they go where they like. For the shrine next door they are messengers of the gods. They bow to visitors, because they have learned that people who bow back have biscuits. Behind the gate stands the Great Buddha Hall. If you have seen it in the year 752, look carefully. Something is different.",
-    "know": "1,465 deer were counted in 2025. Visitors usually enter at the side of this gate."
+    "know": "1,465 deer were counted in 2025. Visitors usually enter at the side of this gate.",
+    "sure": "The place as it is today · Our own model"
    },
    {
     "id": "hall-of-1709",
@@ -2995,8 +3068,8 @@
      "corridors-now",
      "visitors"
     ],
-    "text": "This is the third hall on this spot. The first two burned in wars, one in 1180 and one in 1567. This one was finished in 1709, with money that a monk called Kokei had begged for, all over Japan. It was not enough for a hall like the first. Count the spaces between the posts. The first hall had eleven of them, side by side. This one has seven. So it is a third narrower. And it is still one of the largest buildings of wood in the world.",
-    "know": "Dates and measures are the temple’s own. Kokei died in 1705, before the hall was ready.",
+    "text": "This is the third hall on this spot. The first two burned in wars, one in 1180 and one in 1567. This one was finished in 1709, with money that a monk called Kokei had begged for, all over Japan. It was not enough for a hall like the first. Count the spaces between the posts. The first hall had eleven of them, side by side. This one has seven. In metres, a third of the width is gone. And it is still one of the largest buildings of wood in the world.",
+    "know": "Dates and measures are the temple’s own. The temple says about sixty per cent of the first width. By the measures it is 57 metres after about 86, which is two thirds. Kokei died in 1705, before the hall was ready.",
     "shows": [
      {
       "on": "This one has seven",
@@ -3007,7 +3080,8 @@
       ],
       "lens": 1.1
      }
-    ]
+    ],
+    "sure": "Measured building · Our own model"
    },
    {
     "id": "lantern-today",
@@ -3031,7 +3105,8 @@
      "lantern-now"
     ],
     "text": "This lantern of bronze is the oldest thing that stands in this court. It was here in 752, when the eyes of the Great Buddha were painted for the first time. The bronze has turned green and brown. But it is the same one. It stood here when the first hall burned, and when the second hall burned. The musicians are still playing. The halls and the gate were built again by someone. The lantern was only mended.",
-    "know": "Parts of it were repaired. It is thought to date from 752."
+    "know": "Parts of it were repaired. It is thought to date from 752.",
+    "sure": "The real lantern · Our own model of it"
    },
    {
     "id": "mended-buddha",
@@ -3059,9 +3134,10 @@
      "buddha-now",
      "halo"
     ],
-    "text": "It is the same statue, and it is not. In 855 an earthquake shook its head off, and people made a new one. In the wars it burned twice. The head that you see was cast around 1690. The hands are older. Down at the knees and in the folds, some of the bronze is still from the time of Shomu. Each time the statue broke, someone went out and asked for help, as Gyoki had done. The big shining wheel behind him was made after the hall. In 2015 researchers counted the curls of the hair with a laser. The old books say nine hundred and sixty-six. There are four hundred and ninety-two. The temple had asked them to count, because visitors kept saying that there were too few.",
+    "text": "It is the same statue, and it is not. In 855 an earthquake shook its head off, and people made a new one. In the wars it burned twice. The head that you see was cast around 1690, and its eyes were painted in 1692. The hands are older. Down at the knees and in the folds, some of the bronze is still from the time of Shomu. Each time the statue broke, someone went out and asked for help, as Gyoki had done. The big shining wheel behind him was made after the hall. In 2015 researchers counted the curls of the hair with a laser. The old books say nine hundred and sixty-six. There are four hundred and ninety-two. The temple had asked them to count, because visitors kept saying that there were too few.",
     "know": "Which part belongs to which century is known only roughly. The temple’s pamphlet gives the repairs.",
-    "lens": 1.2
+    "lens": 1.2,
+    "sure": "Documented repairs · Which part is how old is known only roughly"
    },
    {
     "id": "old-petals",
@@ -3090,7 +3166,8 @@
     ],
     "text": "Come down to the petals. The statue sits on a flower, a lotus, and some of these petals of bronze are still the first ones. Fire went over them twice, and you can still find the lines that were cut into them: a Buddha who teaches, and many worlds below him, one above the other. Everybody looks up at the face, and the face is new. The oldest drawing in the room is down here.",
     "know": "Which petals are old is not marked in our model. The lines here are our own drawing.",
-    "lens": 1.2
+    "lens": 1.2,
+    "sure": "Real petals survive · Our own drawing"
    },
    {
     "id": "pillar-hole",
@@ -3124,7 +3201,8 @@
     ],
     "text": "Behind the Buddha there is a queue, and it is mostly children. Look at the foot of this post. Somebody has cut a hole through it. It is thirty-seven centimetres wide and thirty high. People say that it is as big as the statue’s nostril. And they say that whoever can crawl through it will have good luck, or will one day understand what the Buddha understood. So children lie down on the floor and wriggle. Grown-ups try it too. Some get stuck, and strangers pull them out by the hands, and everybody laughs. It was closed for three years, when a new sickness went round the world. In 2023 they opened it again. The emperor who asked for this statue after a sickness would have understood the queue, I think.",
     "know": "Measures from a guide to the temple. Why the hole was cut is not known. The last sentence is our own thought.",
-    "lens": 1.3
+    "lens": 1.3,
+    "sure": "A living custom · Its beginning is not known"
    },
    {
     "id": "nigatsudo-names",
@@ -3188,9 +3266,10 @@
      "nigatsudo",
      "land"
     ],
-    "text": "Look up the hill. The hall that stands out on tall posts is the Nigatsu-do, the Hall of the Second Month. Every March, eleven monks of this temple pray there for two weeks. They say sorry, on behalf of everyone, for what people have done wrong. They ask that sickness may end and that the harvest may be good. The temple says that this has not stopped in a single year since 752. On two nights a monk reads out a long list of names. It begins with Emperor Shomu. Gyoki is on it, the monk who brought the people. So are the monks who built the hall again. And so are the workers, two million six hundred thousand of them, in one line. One twig, one handful of earth. They are still being thanked.",
-    "know": "The rite is called Shuni-e. The hall burned in 1667 and was built again in 1669. The list of names is from a local guide’s account, not from the temple itself.",
-    "lens": 2.3
+    "text": "Look up the hill. The hall that stands out on tall posts is the Nigatsu-do, the Hall of the Second Month. Every March, eleven monks of this temple pray there for two weeks. They say sorry, on behalf of everyone, for what people have done wrong. They ask that sickness may end and that the harvest may be good. The temple says that this has not stopped in a single year since 752. On two nights a monk reads out a long list of names. It begins with Emperor Shomu. Gyoki is on it, the monk who brought the people. So are the monks who built the hall again. And so are all who gave and all who worked, two million six hundred thousand of them, in one line. One twig, one handful of earth. They are still being thanked.",
+    "know": "The rite is called Shuni-e. The list is from a local guide’s account. Its number adds up gifts and days of work, so many people are in it more than once.",
+    "lens": 2.3,
+    "sure": "A living rite · The list as a local guide tells it"
    }
   ]
  },

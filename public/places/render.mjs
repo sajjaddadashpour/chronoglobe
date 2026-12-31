@@ -636,7 +636,7 @@ void main(){
   #ifdef WOOD
     { float h; vec2 t; float px=length(fwidth(vG.xyz)); 
       #ifdef COATED
-        c=solidWood(vG,px,vec3(1.),0.,h,t); { float l=clamp(dot(c,vec3(.3,.5,.2))/.36,.25,1.8), worn_=smoothstep(.60,.86,vnoise(vG.xy*vec2(.7,5.)+vG.w*3.)*.6+vnoise(vG.xz*vec2(3.,31.)+7.)*.4)*smoothstep(30.,6.,far); c=mix(uTint*(.94+.12*vnoise(vP.xz*.35+vP.y*.21))*mix(1.,l,COATED),c*vec3(.95,.85,.76),.22*worn_); t*=.62; } // thin paint: the grain stands through it, and on edges and weather sides it is rubbed to the wood
+        c=solidWood(vG,px,vec3(1.),0.,h,t); { float l=clamp(dot(c,vec3(.3,.5,.2))/.36,.25,1.8), worn_=smoothstep(.60,.86,vnoise(vG.xy*vec2(.7,5.)+vG.w*3.)*.6+vnoise(vG.xz*vec2(3.,31.)+7.)*.4)*smoothstep(30.,6.,far); c=mix(uTint*(.70+.14*vnoise(vP.xz*.35+vP.y*.21))*mix(1.,l,COATED),c*vec3(.95,.85,.76),.22*worn_); t*=.62; } // thin paint: the grain stands through it, and on edges and weather sides it is rubbed to the wood
       #else
         c=solidWood(vG,px,uTint,fall(vP,N0).a,h,t);
       #endif
