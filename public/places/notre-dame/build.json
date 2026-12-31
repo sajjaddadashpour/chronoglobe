@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/notre-dame/place.json": "302fe4fcccb4b21786e4258036fb92bb0d29710ed1cac0dfa82da9d7c4bbeb38",
+  "public/places/notre-dame/place.json": "1a21687caea76ddb31d0a019cfb2fb57b1a5517cf530fb259d1e663034f1b159",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/notre-dame/model.mjs": "6970e04537411a77e9b51ce703766dc1e2ef4e06afbe7be33ef62d8d32c3bf48",
@@ -19,7 +19,7 @@
   "tools/places/notre-dame/interior.mjs": "20feb7a6ddf78f18fec77e1c0e017b504e1dfda7a69c5ac324087c7d1dc552f3",
   "tools/places/notre-dame/kit.mjs": "a0c683e8e8bbc25f946bedaf250d4e6cc1da62a2aa404972902137a563d3ef95",
   "tools/places/notre-dame/land.mjs": "09fe3f00a85c5cda9f4df0be6933bfdcb040d5069780a7f1617caed01033910e",
-  "tools/places/notre-dame/life.mjs": "ead73be29ccd8de79402cb77f23a43ea3e8da18e7e53bfe2a1b6601103f2be6a",
+  "tools/places/notre-dame/life.mjs": "c7cb31e952c4798bb1c0713a3bf3921fb4f8f6d6b1a174f49ef515c6962c7687",
   "tools/places/notre-dame/market.mjs": "cc31520d8b64261ba934f603187b455a3a5523b7c0e5f6c97fa109b4b7aa4118",
   "tools/places/notre-dame/plan.json": "13e6586fd20a8f6e724328183d6fa74a72e777b5fb379af483fc2e7ae51f6c48",
   "tools/places/notre-dame/quarter.mjs": "5a28c0f4ea0b88848ebe54f5b6502d08053d2af85636351a210d6db0ca9fe343",
@@ -191,9 +191,9 @@
    ],
    "triangles": 13979858,
    "bytes": 10806796,
-   "shape": "06a2f8206dd6d297c49832a4c9ed746e5eea5873412debcd4bb429197bbcb9f2",
+   "shape": "e6b09150a0dc058d4a89ba90389fc469a86e7bab97640eb4593646f2a0d0a4e6",
    "files": {
-    "model-mother.glb": "a8bba6660d4e5c18ba0ec934af7989e7ed2574f401af8c570f932020fe00fd6a",
+    "model-mother.glb": "882de1c09ee9640aa4217e8537ace6ef84301aae8c08875c0470eacef4c9bb06",
     "walk-mother.json": "0ca512c36970bbfe2e7ac91577aa5577f0bb5d27afca5c361e99feb0fc03f176",
     "afar-mother.glb": "7ac8e28ab0f104d611149ab27f7371881780aec5c3fbe6777a5189b873a4c596",
     "nature-mother.bin.gz": "667a43896b2aae6a46f02aba3b1d255454ddf4827d0414ab971149f19f8dec6d"
