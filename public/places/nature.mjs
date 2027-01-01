@@ -205,8 +205,8 @@ export class Nature {
   }
   // which blades can be in view, before the still picture is drawn
   aim(c) {
-    const U = this.uniforms, d = c.getWorldDirection(new THREE.Vector3()), yaw = Math.atan2(d.x, -d.z), half = Math.atan(Math.tan(c.fov * Math.PI / 360) * c.aspect), flat = Math.min(1, Math.max(0, (Math.abs(d.y) - .45) * 3)); U.uEye.value.set(c.position.x, -c.position.z, c.position.y); U.uPix.value = 2 * Math.tan(c.fov * Math.PI / 360) / this.view.h;
-    for (const q of [...this.live.children, ...this.rest.children]) if (q.userData.mid !== undefined) { const t = Math.abs(((q.userData.mid - yaw) % 6.28319 + 9.42478) % 6.28319 - 3.14159); q.visible = t < half + .30 + flat * 3.2 + (q.userData.inner ? 0 : .35); }
+    const U = this.uniforms, d = c.getWorldDirection(new THREE.Vector3()), yaw = Math.atan2(d.x, -d.z), half = Math.atan(Math.tan(c.fov * Math.PI / 360) * c.aspect), flat = Math.min(1, Math.max(0, (Math.abs(d.y) - .45) * 3)); U.uEye.value.set(c.position.x, -c.position.z, c.position.y); U.uPix.value = 2 * Math.tan(c.fov * Math.PI / 360) / this.view.h; if (this.set.lofty) { const t = Math.max(0, Math.min(1, (this.up - 30) / (this.set.lofty - 30))); U.uPix.value *= (1 - t) ** 2; } /* `lofty`: seen from this height, single blades melt into the ground instead of lying on it as bright dots */
+    for (const q of [...this.live.children, ...this.rest.children]) if (q.userData.mid !== undefined) { const t = Math.abs(((q.userData.mid - yaw) % 6.28319 + 9.42478) % 6.28319 - 3.14159); q.visible = !(this.set.lofty && this.up > this.set.lofty) && t < half + .30 + flat * 3.2 + (q.userData.inner ? 0 : .35); }
   }
   // the parts that move, over the finished view
   step(c, time, below) {
