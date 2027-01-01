@@ -1177,6 +1177,29 @@
    "dates": "reconstructed"
   },
   {
+   "id": "waterside",
+   "building": "water",
+   "name": "Jetties, nets and boats at the door",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Every house has its boat, and a few boards to step into it. A net on a long lever goes down into the river and comes up with fish.",
+   "assumed": [
+    "Every jetty, net and trap. Thai rivers still have such things; where they stood here, and how they looked then, is our guess."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "Houses stand on piles at the water."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
    "id": "junk",
    "building": "water",
    "name": "A junk at anchor",
@@ -1748,6 +1771,7 @@
   "temple-wall",
   "towers",
   "visitors",
+  "waterside",
   "your-boat"
  ],
  "finds": [],

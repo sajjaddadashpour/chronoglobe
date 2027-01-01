@@ -878,3 +878,11 @@ Ayutthaya, the old capital of Siam, at the river corner of Bang Kaja, south-east
 - Guesses: which way the hall faced in 1685, the hall itself before 1767, the scaffold of 1324, how the temple looked in 1767, where the market lay, the colours of the boats, every face and every house.
 - The murmur is made of Siamese-like syllables without sense, spoken by Chinese voices of a free model, because no free Siamese voice was found. No speaker of Thai has heard it, nor the Thai names in the guide. The music is ours and follows no Siamese piece.
 - To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
+
+## Where every copy stands (`stock` in `render.mjs`)
+Trees, stones and houses that repeat are stored once and drawn many times. Which copies are drawn near, far or not at all changes as the visitor moves.
+- Where a copy stands goes to the graphics card once, as one picture of numbers (`tStock`). While the visitor moves only the numbers of the copies change (`ids`), and only those that differ. Before, every list of positions was written again: 13,551 writes and 56 MB in one flight of 77 pictures; now 159.
+- `getMatrixAt` of such a crowd reads the stock; its own matrix list holds a single entry.
+- On a touch screen a new time is fetched first, then the old one is let go, then the new one is unpacked (`ready`, `leave`). There, pictures are unpacked one at a time.
+- A visit on a phone that ended without a goodbye makes the next one lighter for a week (`cg_open`, `cg_light` in the browser's own storage; nothing is sent).
+- Measured in desktop WebKit and Chromium; the test page for one heavy place ran to the end on its owner's device on 1 January 2027.
