@@ -106,7 +106,7 @@ class OneHill(unittest.TestCase):
         for i in ('fallen-stones', 'legion-camp'):
             self.assertEqual(len(e[i]['readings']), 2, i)
         text = [s['text'] for s in p['path']['ashes']]
-        for i, words in ((0, 'We will show you no one dying'), (1, 'he owed Titus his life'), (2, 'Titus wanted it gone'), (2, 'Scholars still argue'), (3, 'Far fewer, say scholars today'), (3, 'Each of them had a name'), (4, 'Those under seventeen were sold'), (5, 'an earthquake did it'), (5, 'A stone in a street says nothing of the kind'), (6, 'We have left her place empty'), (7, 'deeds of loving kindness'), (7, 'nobody is shouting')):
+        for i, words in ((0, 'We will show you no one dying'), (1, 'he owed Titus his life'), (2, 'Titus wanted it gone'), (2, 'Scholars still argue'), (3, 'Scholars today say perhaps twenty or thirty thousand'), (3, 'he is not Jesus of Nazareth'), (3, 'Each of them had a name'), (4, 'Those under seventeen were sold'), (5, 'an earthquake did it'), (5, 'A stone in a street says nothing of the kind'), (6, 'We have left her place empty'), (7, 'deeds of loving kindness'), (7, 'nobody is shouting')):
             self.assertIn(words, text[i])
         hidden = ' '.join(n['name'] + ' ' + n.get('text', n.get('why', '')) for n in p['not_shown'])
         for name in ('70', 'Yohanan', 'Joshua'):
