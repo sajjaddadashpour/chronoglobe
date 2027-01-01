@@ -141,6 +141,21 @@ class PlaceFiles(unittest.TestCase):
 
 
 class Models(unittest.TestCase):
+    def test_skies(self):
+        """One sky is fetched with a place: every kind has all heights of the sun, small enough to come on top of the place's own files."""
+        folder = os.path.join(PLACES, 'surfaces', 'skies')
+        with open(os.path.join(PLACES, 'sky.mjs'), encoding='utf-8') as fh:
+            suns = re.search(r'SUNS = \[([^\]]+)\]', fh.read()).group(1).replace(' ', '').split(',')
+        kinds = {'fair'}
+        for s in places3d.SLUGS:
+            L = load(s, 'light.json')
+            for view in [L.get('view') or {}] + [(ph.get('hour') or {}).get('view') or {} for ph in (L.get('phases') or {}).values()]:
+                kinds.add((view.get('sky') or {}).get('kind', 'fair'))
+        for kind in kinds:
+            for sun in suns:
+                self.assertLess(os.path.getsize(os.path.join(folder, f'{kind}-{sun}.webp')), 270e3, 'run python3 tools/places/skies.py')
+                self.assertLess(os.path.getsize(os.path.join(folder, 'small', f'{kind}-{sun}.webp')), 100e3)
+
     def test_models_were_built_from_these_files(self):
         for s in places3d.SLUGS:
             b, p = load(s, 'build.json'), load(s)

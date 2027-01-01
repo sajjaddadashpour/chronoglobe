@@ -136,6 +136,23 @@
     0,
     0
    ]
+  },
+  "sky": {
+   "kind": "high"
+  },
+  "nature": {
+   "only": "water",
+   "calm": 1,
+   "peat": [
+    3.0,
+    1.5,
+    1.6
+   ],
+   "peatdeep": [
+    0.018,
+    0.05,
+    0.05
+   ]
   }
  },
  "phases": {
@@ -302,6 +319,23 @@
      },
      "shadow": {
       "follow": true
+     },
+     "sky": {
+      "kind": "high"
+     },
+     "nature": {
+      "only": "water",
+      "calm": 1,
+      "peat": [
+       3.0,
+       1.5,
+       1.6
+      ],
+      "peatdeep": [
+       0.018,
+       0.05,
+       0.05
+      ]
      }
     }
    }

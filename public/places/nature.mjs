@@ -165,7 +165,7 @@ WASH_POOL
   #endif
   float high=uLanes*smoothstep(60.,150.,far); if(high>0.){ vec2 w=vP.xz; float lane=smoothstep(.32,.72,vnoise(vec2(w.x*.011+w.y*.004,w.y*.031-w.x*.010)+uTime*.006)*.62+vnoise(w*.055+uTime*.02)*.38); col+=lit*mix(vec3(.002,.018,.026),vec3(.004,.042,.046),lane)*high; } // from high up: lanes of wind on clear water
   // the sky and whatever stands behind, mirrored
-  vec3 R=reflect(-E,N); R.y=abs(R.y)+.01; R=normalize(R); vec3 sky=skyBase(normalize(R+vec3(0.,lost*.16,0.)))*mix(dim*.8,vec3(1.),roof); 
+  vec3 R=reflect(-E,N); R.y=abs(R.y)+.01; R=normalize(R); vec3 sky=skyBase(normalize(R+vec3(0.,lost*.16,0.))); if(uSky.x>.5){ vec4 k=cloudAt(normalize(R+vec3(0.,lost*.16,0.)),2.); sky=mix(sky,k.rgb,k.a); } sky*=mix(dim*.8,vec3(1.),roof); 
   #if MIRROR>0
     { vec3 o=vP, ray=normalize(vec3(R.x,max(R.y,.015),R.z)); float flat_=uSmooth*smoothstep(18.,55.,far); if(flat_>0.){ vec3 F=reflect(-E,normalize(mix(N,vec3(0.,1.,0.),.88*flat_))); ray=normalize(vec3(F.x,max(abs(F.y),.015),F.z)); } /* far ripples are finer than the picture: a far shore is mirrored faintly, not in torn bars */ float len=max(.35,far*.10); for(int i=0;i<MIRROR;i++){ o+=ray*len; len*=1.42; vec4 c=uProj*vec4(o,1.); if(c.w<=0.) break; vec2 m=c.xy/c.w*.5+.5; if(any(lessThan(m,vec2(0.)))||any(greaterThan(m,vec2(1.)))) break; float z=lin(m); if(z<c.w&&c.w-z<len*1.7+.5&&z>vDeep*.6&&mix(cameraPosition.y,o.y,z/c.w)>vP.y-.03){ /* only what stands above the water is mirrored in it, never its own bed */ vec2 rim=smoothstep(vec2(0.),vec2(.08),m)*smoothstep(vec2(1.),vec2(.92),m); sky=mix(sky,textureLod(tIn,m,0.).rgb,rim.x*rim.y*mix(.94,.62,uCalm)*(1.-.86*flat_)); break; } } }
   #endif
@@ -190,10 +190,10 @@ export class Nature {
     Object.assign(U_, crown(group.userData.parts)); this.group = group; this.live = new THREE.Scene(); this.rest = new THREE.Group(); this.rest.matrixAutoUpdate = false; this.beds = [];
   }
   // Called once the shared parts of the picture are known: makes the blades, and takes the water out of the still picture.
-  plant(header, noise, sky) {
+  plant(header, noise, sky, clouds) {
     this.planted = true;
     const view = this.view, T = view.touch, SECT = 12, U = this.uniforms, base = { ...view.shared, ...view.behind, ...U }; let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const weave = s => s.replace('NOISE', noise).replace('TONE', TONE).replace('SKY', sky).replace('WASHES', () => WASH).replace('WASH_POOL', () => WASH_POOL);
+    const weave = s => s.replace('NOISE', noise).replace('TONE', TONE).replace('SKY', () => sky + clouds).replace('WASHES', () => WASH).replace('WASH_POOL', () => WASH_POOL);
     if (this.set.only !== 'water') this.rings.forEach(([a, b, cell, blades, seg], k) => {
       const P = [], S = [], I = []; for (let i = 0; i < blades; i++) { const at = P.length / 3, ang = i * 2.39996, r = Math.sqrt((i + .5) / blades) * .72, q = [Math.cos(ang) * r, Math.sin(ang) * r, 0, rnd()]; for (let j = 0; j < seg; j++) { const t = seg === 1 ? 0 : j / seg * (seg > 2 ? 1 : 1.1); P.push(-1, t, 0, 1, t, 0); S.push(...q, ...q); if (j) { const o = at + j * 2; I.push(o - 2, o - 1, o + 1, o - 2, o + 1, o); } } const o = at + seg * 2; P.push(0, 1, 0); S.push(...q); I.push(o - 2, o - 1, o); }
       const pos = new THREE.Float32BufferAttribute(P, 3), stem = new THREE.Float32BufferAttribute(S, 4), sectors = Array.from({ length: SECT }, () => []), R = Math.ceil(b / cell) + 1; for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const d = Math.hypot(i + .5, j + .5) * cell; if (d > b + cell || d < a - cell * 2 - 2) continue; sectors[Math.floor((Math.atan2(i + .5, j + .5) / 6.28319 + 1) % 1 * SECT)].push(i, j); }

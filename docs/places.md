@@ -187,6 +187,25 @@ With `steady: true` under `view`, a dark wall nearby does not open the eye while
 Things to know: grass wants more than 500 blades to the square metre near the feet, or it looks like moss with hairs. Mud and wood look wrong as soon as they are too pale. A puddle
 needs a sharp edge and a dark rim. The glow beside the lines on the ground is weaker in such a place, so that it does not look like coloured earth.
 
+## Skies, shade and what lies on the ground (every place)
+
+One set of changes in the shared viewer, so every place gets them without doing anything.
+
+- **Skies** (`sky.mjs`). The clouds are worked out beforehand by `python3 tools/places/skies.py`: it builds clouds with real thickness and follows the sunlight
+  through them (`skies.c`, needs a C compiler; about two minutes a picture). The result is one grey picture for each kind of sky and each of five heights of the sun, in
+  `public/places/surfaces/skies/` (about 250 KB, 90 KB for phones). The viewer fetches the one that fits, turns it to the sun and colours it with the sun and sky of the place. Water mirrors it. One sky is
+  kept in memory (6 MB on a computer, 1.4 MB on a phone). No photograph of a sky is used. A place chooses in `site.json`, under `view` or `hours.<phase>.view`:
+  `"sky": { "kind": "fair", "much": 1, "bright": 1, "tint": [1, 1, 1] }`. `fair` (the default) is a summer sky with heaped clouds; `high` has few clouds and thin veils, for dry countries.
+  `"sky": false` keeps the plain drawn clouds. Nights and snow keep them too, unless they ask for a sky.
+- **Shade** (the `AO` pass). Two rings are looked at, half a metre and two and a half metres round each spot: narrow corners and whole rooms, eaves and street sides. The shade is a little warm. Grooves get darker
+  and edges a little lighter. `FINISH` then lifts differences between neighbouring parts of the picture, held within 20 per cent.
+- **Leaves.** The side away from the sun lives from light that comes through the leaves, and crowns against the sun glow. Crowns far off have dark hollows between lit tufts, or a wooded hill looks like pale foam.
+- **Meadows far off** (`sward()`): tufts, drier and lusher patches where single blades are no longer drawn.
+- **Bare ground** (`grit()`): pebbles, grit and bits of straw within 19 m of the eye, two layers on a phone and four on a computer. It works on the land, on outdoor floors of the surface `earth`, and on
+  the material `mud`. `grit: 1` in a material adds it, `grit: 0` leaves it out.
+- **Bark.** Trees from `plants.mjs` had smooth grey stems. `rind()` in `render.mjs` gives every stem without `uv` its bark while it loads, and palms the scars of cut fronds (`scars`). Models stay as they are.
+- **Water without `uv`.** A place without `nature` draws its water as a plain sheet. `"nature": { "only": "water" }` and a stub map (see Persepolis' `model.mjs`) turn on real water, with its bed and mirror images.
+
 ## Size and speed
 
 A place costs the globe nothing: its files are fetched when a visitor opens it. Opening one phase stays under

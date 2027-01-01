@@ -47,7 +47,7 @@
    ]
   }
  },
- "view": {
+ "view": { "sky": {"kind": "high"},
   "aloft": {
    "clouds": 0.85,
    "fields": 0.9,
