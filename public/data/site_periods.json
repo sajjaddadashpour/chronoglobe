@@ -1004,6 +1004,39 @@
      }
     ]
    }
+  },
+  "Q1025100": {
+   "title": "Ayutthaya",
+   "periods": [
+    {
+     "kind": "later",
+     "from": 1767,
+     "to": null,
+     "text": "The city burned in 1767 and the capital moved down the river. People came back: the great Buddha of Wat Phanan Choeng was repaired in 1854 and 1901, and a town lives round the ruins today.",
+     "sources": [
+      {
+       "title": "History of Ayutthaya, Wat Phanan Choeng",
+       "url": "https://www.ayutthaya-history.com/wat-phanan-choeng.html",
+       "opened": "2027-01-01"
+      }
+     ]
+    }
+   ],
+   "dates_from": {
+    "text": "1351 and 1767 are the founding and the fall of the royal city. They are not when people came or left: a chronicle has the great Buddha of Wat Phanan Choeng set up in 1324, before the city.",
+    "sources": [
+     {
+      "title": "The Luang Prasoet chronicle, translated by O. Frankfurter, Journal of the Siam Society 6.3",
+      "url": "https://thesiamsociety.org/wp-content/uploads/2020/02/JSS_006_3b_Frankfurter_EventsInAyuddhyaChulasakaraj686to966.pdf",
+      "opened": "2027-01-01"
+     },
+     {
+      "title": "Wikipedia, Ayutthaya Historical Park",
+      "url": "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park",
+      "opened": "2027-01-01"
+     }
+    ]
+   }
   }
  }
 }
