@@ -864,6 +864,15 @@ More that other places may borrow, all in `tools/places/ayutthaya/`:
 - The guide starts to speak while the opening flight is still on its way.
 - Try the guide from the very spot where the last stop ends, leg by leg. Ways found from a nearby point can be barred.
 
+## The water's edge: plants, landings, boats and palm roofs for any place (`tools/places/waterside.mjs`)
+- `fringe(S, el, { box, ground, water, free, kinds, mats, ... })` plants a bank. Each kind grows only where it can, by the height of the ground over the water: reeds and bulrush stand in it, taro and tall grass above it, lotus, lilies, lettuce and creepers float. Give `kinds` only what grew there at that date.
+- Every leaf is a real, bent blade. Its material needs `leaf: 9` and, for the glow when the sun is behind it, `through`. In `render.mjs`, `leaf: 9` sorts leaves by their number: sort 4 means that the shape itself is the leaf, sort 5 draws three feathered sprays on one card (tamarind, neem, rain tree). A crown then needs few cards: `wood(shape, { sort: 5, farsort: 5, leaves: 5, size: .84 })`.
+- `thatch()` is a roof of palm leaf whose strips hang free; `ayutthaya/thai.mjs`, `palmroof()`, shows a whole one with its ridge.
+- `stagework({ x0, x1, y0, y1, z, open })` turns a plain floating stage into a landing: posts with a turned head, rope round them, beams, an edge board, jars, baskets and a fish trap. `jetty`, `plank`, `liftnet`, `trap`, `stakes` and `coil` are the rest. Nobody recorded these at Bang Kaja, so there they are marked as an illustration.
+- Look whether the stage lies clear of the mud: the bank can rise through the boards. `landing()` in `ayutthaya/temple.mjs` lengthens the stair until it does.
+- Roof tiles that face inward are easy to miss: one sees the boards under them and dark gaps. `lay()` finds the way a sheet faces from two points near its middle, so a sheet must be smooth there, never a jump from one edge to the other.
+- A plain `Geo.bar()` has its faces inside out unless `outward()` was called.
+
 ## Ayutthaya: sources and what still needs checking
 
 Ayutthaya, the old capital of Siam, at the river corner of Bang Kaja, south-east of the city island: the morning of 4 November 1685, when the King passed with his golden boats (11 stops, told first), 1324, before the city (4 stops), April 1767, after the fall (5 stops), and today (6 stops). Visitors go by boat. One question runs through it: who keeps a city when the city is gone? One great Buddha sits at Wat Phanan Choeng at all four dates.
@@ -873,7 +882,7 @@ Ayutthaya, the old capital of Siam, at the river corner of Bang Kaja, south-east
 - 4 November 1685: the journals of the Abbe de Choisy (more than 200 boats, about 200,000 people who bow) and of Father Tachard (159 boats, their order, windows shut; he dates it 28 October), read in French with an automatic reader. Which bends the King passed is not recorded: that he passes Bang Kaja is our choice. We show about a third of the boats, with fewer paddlers, and nobody sees the King, as nobody was allowed to look at him.
 - The city from the air (`capital.mjs`): the great temples stand where their ruins stand, after our own reading of the map, and were not measured again; their heights are rough, and every small temple, house and garden is a guess.
 - Everything is modelled by us (`barges.mjs` the King's boats, `buddha.py` and `sculptures.py` the figures, `temple.mjs` the halls, `fort.mjs`, `boats.mjs`, `town.mjs`, `afar.mjs`, `people.py` 20 people, `life.mjs` who is where, `music.py`, `voices.py`). No photograph or scan is in the model. Our Buddha is our own and copies no real image; the small ones too.
-- Thai law (the Act of 1961 as amended in 1992) speaks of copies of listed antiquities. We read it as not touching a free rebuild with our own sculptures. That is our reading, not legal advice, and we have not asked the Fine Arts Department.
+- Thai law (the Act of 1961 as amended in 1992) speaks of copies of listed antiquities. We read it as not touching a free rebuild with our own sculptures. That is our reading, not legal advice, and a courtesy letter went to the Fine Arts Department on 1 January 2027, not answered yet.
 - Respect: nobody stands on or above a Buddha, and the tears of 1767 are told as what people said. The siege is told without villains, and the last word at 1767 belongs to the people who were led away and to the village in Myanmar where their families still keep the memory.
 - Guesses: which way the hall faced in 1685, the hall itself before 1767, the scaffold of 1324, how the temple looked in 1767, where the market lay, the colours of the boats, every face and every house.
 - The murmur is made of Siamese-like syllables without sense, spoken by Chinese voices of a free model, because no free Siamese voice was found. No speaker of Thai has heard it, nor the Thai names in the guide. The music is ours and follows no Siamese piece.

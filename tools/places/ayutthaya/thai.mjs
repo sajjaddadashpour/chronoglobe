@@ -13,7 +13,7 @@ export const face = (g, a, b, c, d, out) => { const u = c.map((v, i) => v - a[i]
 
 // ---------- roofs ----------
 // The horn on the tip of a gable, a slender bird's neck; it leans to -y. Foot at 0, height h.
-export const horn = (h = 1.6, n = 14, seg = 8) => { const P = [], R = []; for (let i = 0; i <= n; i++) { const t = i / n; P.push([0, -h * (.10 + .34 * Math.sin(t * 2.5) * (1 - t * .25) - .16 * t * t), h * (t - .04)]); R.push(h * mix(.085, .008, t ** .8) * (1 + .5 * Math.exp(-(((t - .30) / .09) ** 2)))); } const g = bar(P, R, seg); if (seg > 5) g.add(bar([[0, -h * .30, h * .30], [0, -h * .50, h * .27], [0, -h * .60, h * .33]], [h * .05, h * .028, h * .004], 7)); return g; };
+export const horn = (h = 1.6, n = 11, seg = 7) => { const P = [], R = []; for (let i = 0; i <= n; i++) { const t = i / n; P.push([0, -h * (.10 + .34 * Math.sin(t * 2.5) * (1 - t * .25) - .16 * t * t), h * (t - .04)]); R.push(h * mix(.085, .008, t ** .8) * (1 + .5 * Math.exp(-(((t - .30) / .09) ** 2)))); } const g = bar(P, R, seg); if (seg > 5) g.add(bar([[0, -h * .30, h * .30], [0, -h * .50, h * .27], [0, -h * .60, h * .33]], [h * .05, h * .028, h * .004], 7)); return g; };
 // The upturned end at the foot of a gable board: a small crest of three flames; it turns out to +x.
 export const crest = (h = .9) => { const g = new Geo(); for (const [k, a] of [[1, 0], [.68, .22], [.42, .40]]) g.add(bar([[a * h * .2, 0, 0], [(.25 + a) * h * .8, 0, .25 * h * k], [(.38 + a) * h * .8, 0, .62 * h * k], [(.28 + a) * h * .8, 0, h * k]], [h * .10 * k, h * .09 * k, h * .05 * k, .004], 7)); return g; };
 const tooth = s => new Geo().slab([[0, 0], [.17 * s, .02 * s], [.20 * s, .16 * s], [.10 * s, .36 * s], [.12 * s, .20 * s], [0, .13 * s]], 'x', -.035, .035);

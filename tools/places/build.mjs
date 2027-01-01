@@ -16,6 +16,7 @@ const inputs = [`public/places/${slug}/place.json`, 'tools/places/lib.mjs', 'too
 const code = readFileSync(new URL(`tools/places/${slug}/model.mjs`, root), 'utf8'); if (code.includes("'../nature.mjs'")) inputs.push('tools/places/nature.mjs'); if (code.includes("'../plants.mjs'")) inputs.push('tools/places/plants.mjs'); // shared shapes
 for (const f of readdirSync(new URL(`tools/places/${slug}/`, root)).sort()) { const p = `tools/places/${slug}/${f}`; if (/\.(mjs|json)$/.test(f) && f !== 'site.json' && !inputs.includes(p)) inputs.push(p); }
 if (inputs.some(f => f.endsWith('.mjs') && readFileSync(new URL(f, root), 'utf8').includes("'../trees.mjs'"))) inputs.push('tools/places/trees.mjs'); // great trees
+if (inputs.some(f => f.endsWith('.mjs') && readFileSync(new URL(f, root), 'utf8').includes("'../waterside.mjs'"))) inputs.push('tools/places/waterside.mjs'); // plants, landings and palm roofs at the water
 const place = JSON.parse(readFileSync(new URL(inputs[0], root)));
 const { build, materials, added, fine } = await import(`./${slug}/model.mjs`);
 const afar = existsSync(new URL(`./${slug}/afar.mjs`, import.meta.url)) ? await import(`./${slug}/afar.mjs`) : null; // what is seen only on the flight from above: its own file, outside the stored light

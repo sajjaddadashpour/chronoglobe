@@ -16,12 +16,13 @@
   "tools/places/ayutthaya/life.mjs": "74dd9d9d3205cb5eaf30b898b3c523136e84a1e414a600b4402dc17f84784932",
   "tools/places/ayutthaya/pieces.json": "a199e4148f9082406efce9f170edc576183a222dd08221df4ccc8ffbf68ba2f2",
   "tools/places/ayutthaya/plan.json": "c0a1ca35882dfa7b1630cf2265143f46dbe5685e1980876fa819eba0f5934281",
-  "tools/places/ayutthaya/temple.mjs": "1de3f3463024ec2250b8b77a179e5226431ec1a1b6a94a8bab8d4c1437bdb9c6",
-  "tools/places/ayutthaya/thai.mjs": "3450def75453badbf9a9110a8cb324316688469432a83fbd153fe01d1f5f3895",
+  "tools/places/ayutthaya/temple.mjs": "a00ed6f3c871e5ca7a79a08ff350f46646ff8ea953b2ae5d74ea2134b33d9355",
+  "tools/places/ayutthaya/thai.mjs": "a54dfa3d88fe399b28fd1f4e65e742a0fde62ad66bc1beb4a2865affbc2e9ad3",
   "tools/places/ayutthaya/town.mjs": "8cb104e8d21313d25c740bc8b48c5e367dc47d98a9168ba8d64963ad9d028bc0",
-  "tools/places/ayutthaya/trees.mjs": "eff0abdca52ee18446e510771596cff3611383c4a4a22fe4f5595923cdf9abf5",
+  "tools/places/ayutthaya/trees.mjs": "9c2b2bfe7b1b1996a03ed52b7ae3ad4014d6254a6f8c6dd6de0ee0780f1d84fc",
   "tools/places/ayutthaya/yard.mjs": "596a8b91660a9f5a12f67a095204dbe96d96500bf4753bceee0f1008c80b097c",
   "tools/places/trees.mjs": "189f4d1bfea153e6a5109d0ae2c2b30467d974bdfe6a7d6ab967bf1963c89be1",
+  "tools/places/waterside.mjs": "2b6c3cdb08810e8dd32cdad986ea6fd6cc728cfc2020ff6599509e275bc301be",
   "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
  "phases": {
@@ -44,11 +45,11 @@
     "waterside",
     "your-boat"
    ],
-   "triangles": 13943428,
-   "bytes": 3723660,
-   "shape": "9c220934a6c95342bbd615e33d91fb2a8ab1ccd4d21e906151e7792505a311d7",
+   "triangles": 11799802,
+   "bytes": 3369912,
+   "shape": "4836f39bc832c8029c8c066bfe29f14db76e24171c8d9fed7080eaab76588df6",
    "files": {
-    "model-first.glb": "b75df4bb0fdc634acb668d3b0761e18c89df43a1f37625ac25660e1188c584b2",
+    "model-first.glb": "1a1892739a9806496b11a0700bb073c193060147ea5a0f6df8baada082208898",
     "walk-first.json": "bcf22cb7509651797307d5782f6abbf57b9c6a9fb56b040f653ec3481b57568c",
     "afar-first.glb": "40af3c0a7fb6105bde033fdc144623a9fc345e564155a98369dd786a05331597",
     "nature-first.bin.gz": "265ba35c6f5a668e738bc52529af841876c61da00d50c831513fdc7e6a16848c"
@@ -98,11 +99,11 @@
     "waterside",
     "your-boat"
    ],
-   "triangles": 18048817,
-   "bytes": 6962580,
-   "shape": "536a0fa85e0503eed0a2488864ad1a0673f21f6cc9fc3702e6f98abb3b10f0cd",
+   "triangles": 15693603,
+   "bytes": 6489200,
+   "shape": "e39defbb5d680b4efa26e5d3c8a9e3aa812c3d9d1146c8843c84f108f24ab093",
    "files": {
-    "model-complete.glb": "27631831ca1b05f2e66d1e988e6c254b81d8c9f56a84f9db685d03e092efbf3f",
+    "model-complete.glb": "bdadefac7f758e6cc8327d861b7b9453cb6abb3d28ec1a07bfb59d302884c734",
     "walk-complete.json": "8f214cd8948a8ecb12c9cee2cf505be697d0cf8e9fb79de5c922a9c3271a43c3",
     "afar-complete.glb": "9ae765b7abf5d15df409894ab640c5afa9fb114ea08cc68c4ed5e17b4d1b90c7",
     "nature-complete.bin.gz": "a4d34b9317e7eddc59719c55bb9d2e3d2b1fbdaafb5a28409fde587bb9d8bdc2"
@@ -134,11 +135,11 @@
     "vihara",
     "your-boat"
    ],
-   "triangles": 8462285,
-   "bytes": 4223104,
-   "shape": "f5a2ed1d29d3553c4d96847f2417f5492702a076e7e8d5b4c60b82a15ef93f98",
+   "triangles": 7044671,
+   "bytes": 3866516,
+   "shape": "073ea0cc301823780edd6d5e72a20cfafb0293fe39b4b43cb71e2fc0d59fc9c4",
    "files": {
-    "model-fall.glb": "619b4ed5b159a6e574d0cdab3932010cfcb1ebfe665ba8dcc85dfed0b24e17e5",
+    "model-fall.glb": "76c3cf35f45123f7decc1c41640b8e07438253c2cd7c5313a4120746b063ed38",
     "walk-fall.json": "66a2777400968aed97efece264f2a3b1519afd2a570a372672b8e41a3d5015f1",
     "afar-fall.glb": "00854dcac0bbd170ec0d8159ee20d0fb2d18c5bda5bbd99a50c15e2ac130ee76",
     "nature-fall.bin.gz": "02438b37ae5ca96b8372e120af1c78afcdb24438a3cee9f5d0fe6e33f25a94e2"
@@ -170,11 +171,11 @@
     "visitors",
     "your-boat"
    ],
-   "triangles": 8511853,
-   "bytes": 6875884,
-   "shape": "1c344a173c0a5cd4e93deec1d0d5a2f894b80931a2a7c2b2d651e5b1b2ba503e",
+   "triangles": 7422295,
+   "bytes": 6516420,
+   "shape": "37c6203eb539902e229d17e5465c0385ed0238262564621a53e1e19d5b66c4aa",
    "files": {
-    "model-after.glb": "01b1c094025742e9076e433f0e2266de537c709178d0aa1bbe57190e9b19a59d",
+    "model-after.glb": "5aa60dbe798b1bdbb1ce7739b2897e922f62196c9aa8970860ddd0aeec2f9cd7",
     "walk-after.json": "26fc9d2177edd4cb82daba70e008e52750a8def73ac0309ddda862cc529ee7c0",
     "afar-after.glb": "708f22309bef464beffcc46ed6ae4d8ed456ae003d7c7c465b91691e024e5b39",
     "nature-after.bin.gz": "f58162149bd303bdef9267c747356027fd2c31cc6ba4621a23b89deca3bb2d5c"

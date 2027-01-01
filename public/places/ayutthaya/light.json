@@ -278,6 +278,9 @@
     "view": {
      "surfaces": true,
      "steady": true,
+     "fleet": [
+      "complete"
+     ],
      "finish": {
       "run-king-gold": "gilt",
       "run-state-gold": "gilt",
@@ -478,10 +481,7 @@
       "wooded": true,
       "bare": [],
       "turf": 0.4
-     },
-     "fleet": [
-      "complete"
-     ]
+     }
     }
    }
   },
@@ -538,6 +538,9 @@
     "view": {
      "surfaces": true,
      "steady": true,
+     "fleet": [
+      "complete"
+     ],
      "finish": {
       "run-king-gold": "gilt",
       "run-state-gold": "gilt",
@@ -738,10 +741,7 @@
       "wooded": true,
       "bare": [],
       "turf": 0.4
-     },
-     "fleet": [
-      "complete"
-     ]
+     }
     }
    }
   },
@@ -786,6 +786,9 @@
     "view": {
      "surfaces": true,
      "steady": true,
+     "fleet": [
+      "complete"
+     ],
      "finish": {
       "run-king-gold": "gilt",
       "run-state-gold": "gilt",
@@ -986,24 +989,21 @@
       "wooded": true,
       "bare": [],
       "turf": 0.4
-     },
-     "fleet": [
-      "complete"
-     ]
+     }
     }
    }
   }
  },
  "made_from": {
-  "first": "e9aa100b6ccfccea50a9d3cb5253356e2207f9a26b0d6b1fc4ff4580ae314bbc",
-  "complete": "01fda155c9fba66d3b7887d8ed1624705a668138c82c56359e1524f15e5a2776",
-  "fall": "7e94561ea479dfe4916e4d4b5e61ae34265f433807bbb35574ea37ea258a442d",
-  "after": "534b56c8b42493f80ab98549e88760dbff3fd12710aa30c7c4862ddaa4764b96"
+  "first": "4836f39bc832c8029c8c066bfe29f14db76e24171c8d9fed7080eaab76588df6",
+  "complete": "e39defbb5d680b4efa26e5d3c8a9e3aa812c3d9d1146c8843c84f108f24ab093",
+  "fall": "073ea0cc301823780edd6d5e72a20cfafb0293fe39b4b43cb71e2fc0d59fc9c4",
+  "after": "37c6203eb539902e229d17e5465c0385ed0238262564621a53e1e19d5b66c4aa"
  },
  "fine": {
-  "complete": "01fda155c9fba66d3b7887d8ed1624705a668138c82c56359e1524f15e5a2776",
-  "after": "534b56c8b42493f80ab98549e88760dbff3fd12710aa30c7c4862ddaa4764b96",
-  "fall": "7e94561ea479dfe4916e4d4b5e61ae34265f433807bbb35574ea37ea258a442d",
-  "first": "e9aa100b6ccfccea50a9d3cb5253356e2207f9a26b0d6b1fc4ff4580ae314bbc"
+  "complete": "e39defbb5d680b4efa26e5d3c8a9e3aa812c3d9d1146c8843c84f108f24ab093",
+  "after": "37c6203eb539902e229d17e5465c0385ed0238262564621a53e1e19d5b66c4aa",
+  "fall": "073ea0cc301823780edd6d5e72a20cfafb0293fe39b4b43cb71e2fc0d59fc9c4",
+  "first": "4836f39bc832c8029c8c066bfe29f14db76e24171c8d9fed7080eaab76588df6"
  }
 }
