@@ -44,6 +44,61 @@ def plain(v, f, count, size, rgb):
     return {'v': v * size, 'n': N, 'f': f, 'rgb': np.tile(np.array(rgb, np.uint8), (len(v), 1)), 'ao': np.clip(.72 + .28 * N[:, 2], .35, 1)}
 
 
+def sheet(nu, nv, at, rgb, shut=False):
+    """A skin given by at(u, v) -> x, y, z (arrays), seen from both sides."""
+    u, w = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(0, 1, nv + 1), indexing='ij')
+    v = np.stack(np.broadcast_arrays(*at(u, w)), 2).reshape(-1, 3).astype(float)
+    i = (np.arange(nu)[:, None] * (nv + 1) + np.arange(nv)).ravel()
+    f = np.concatenate([np.stack([i, i + nv + 1, i + nv + 2], 1), np.stack([i, i + nv + 2, i + 1], 1)])
+    n = np.zeros_like(v)
+    c = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    for k in range(3):
+        np.add.at(n, f[:, k], c)
+    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
+    col = np.array(rgb, float) * (.9 + .1 * np.sin(w.reshape(-1, 1) * 40) * np.cos(u.reshape(-1, 1) * 23))
+    one = {'v': v, 'n': n, 'f': f, 'rgb': col}
+    back = {'v': v - n * .012, 'n': -n, 'f': f[:, ::-1], 'rgb': col * .8}
+    return [one, back]
+
+
+def joined(parts):
+    k, F = 0, []
+    for q in parts:
+        F.append(q['f'] + k)
+        k += len(q['v'])
+    v, n = np.concatenate([q['v'] for q in parts]), np.concatenate([q['n'] for q in parts])
+    return {'v': v, 'n': n, 'f': np.concatenate(F), 'rgb': np.clip(np.concatenate([q['rgb'] for q in parts]), 0, 255).astype(np.uint8), 'ao': np.clip(.78 + .22 * n[:, 2], .4, 1)}
+
+
+def passing(L, B, D, draft, kind, fine=True):
+    """A boat under way, for the line of walkers (S.troupes). It points along +x, water at z = 0. kind: what lies in it."""
+    k = 1 if fine else .4
+    half = lambda u: B / 2 * np.maximum(0, 1 - np.abs(u) ** 2.2) ** .72
+    rail = lambda u: D - draft + .30 * np.abs(u) ** 3.2
+    wood = (112, 88, 66) if kind != 'ferry' else (196, 60, 44)
+
+    def hull(s):
+        def at(u, w):
+            U, a = (2 * u - 1) * s, w * np.pi / 2
+            return U * L / 2, s * half(U) * np.sin(a) ** .6, -draft + .24 * np.abs(U) ** 4 + (rail(U) + draft - .24 * np.abs(U) ** 4) * (1 - np.cos(a)) ** .8
+        return sheet(int(26 * k), int(7 * k) + 2, at, wood)
+    parts = hull(1) + hull(-1)
+    parts += sheet(int(20 * k), 1, lambda u, w: ((2 * u - 1) * L * .44, (2 * w - 1) * half((2 * u - 1) * .88) * .8, 0 * u - draft + .16 + .12 * np.abs(2 * u - 1) ** 4), (96, 76, 58))
+    blob = lambda x, y, z, r, rgb, q=1.: sheet(max(5, int(14 * k)), max(4, int(8 * k)), lambda u, w: (x + r * np.cos(-u * 2 * np.pi) * np.sin(w * np.pi), y + r * np.sin(-u * 2 * np.pi) * np.sin(w * np.pi), z + r * q * np.cos(w * np.pi)), rgb)[:1]
+    rng = np.random.default_rng(5)
+    if kind == 'goods':
+        for i in range(16):
+            parts += blob(-.1 + .38 * (i % 6), (-1) ** i * .2, .02 + .2 * (i > 9), .17, [(112, 128, 58), (172, 92, 60), (196, 176, 130)][i % 3], .9)
+    if kind == 'covered':
+        parts += sheet(int(16 * k), int(12 * k), lambda u, w: (-.5 + 2.6 * u, -np.cos(w * np.pi) * B * .46, D - draft - .05 + np.sin(w * np.pi) * .95), (176, 146, 96))
+    if kind == 'ferry':
+        parts += sheet(8, 4, lambda u, w: (-L * .34 + L * .66 * u, (2 * w - 1) * B * .52, 2.05 - .18 * (2 * w - 1) ** 2), (70, 128, 176))
+        for x in np.linspace(-.33, .31, 4):
+            for y in (-1, 1):
+                parts += sheet(1, 5, lambda u, w, x=x, y=y: (x * L + .03 * np.cos(w * 2 * np.pi), y * B * .46 + .03 * np.sin(w * 2 * np.pi), .2 + 1.75 * u), (226, 224, 216))[:1]
+    return joined(parts)
+
+
 def turn(folder, state):
     to = f'{folder}/{state}-turned'
     os.makedirs(to, exist_ok=True)
@@ -85,5 +140,7 @@ if __name__ == '__main__':
         for name, size, a, b, rgb in (('greatbuddha', 1, 12000, 3000, (255, 255, 255)), ('smallbuddha', 1 / h, 1500, 220, (255, 255, 255)), ('middlebuddha', 1 / h, 9000, 900, (255, 255, 255))):
             shapes[name], shapes[name + '_far'] = plain(v, f, a, size, rgb), plain(v, f, b, size, rgb)
             print(name, [len(shapes[name + t]['f']) for t in ('', '_far')])
+        for name, a in (('run-goods', (6.2, 1.15, .46, .16, 'goods')), ('run-covered', (8.4, 1.7, .62, .2, 'covered')), ('run-ferry', (8.8, 1.9, .72, .22, 'ferry')), ('run-empty', (5.4, 1.05, .44, .14, ''))):
+            shapes[name], shapes[name + '_far'] = passing(*a), passing(*a, fine=False)
         write(OUT, shapes, 'Chronoglobe, CC BY-SA 4.0')
         print(os.path.getsize(OUT) / 1e6, 'MB')

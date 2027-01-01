@@ -11,6 +11,7 @@ import { Land, soil } from './land.mjs';
 import { BUDDHA, cells, COURT, greatHall, hall, landing, LANDING, offerings, SEAT, three, throne, towers, TURN, UBO, VIH, yardWall } from './temple.mjs';
 import { bar, board, Kit, place as set, pole } from './thai.mjs';
 import { trees } from './trees.mjs';
+import { court, fortYard, lights } from './yard.mjs';
 const extra = existsSync(new URL('./life.mjs', import.meta.url)) ? await import('./life.mjs') : null;
 
 const wash = { surface: 'plaster', rough: .92, bump: .8 }, wood = { surface: 'cedar', rough: .78, wood: [.03, .1, .06, .002] }, cloth = { surface: 'cloth', rough: .9 }, clay = { surface: 'plaster', tile: .9, rough: .85, bump: .5 }, fruit = { surface: 'plaster', tile: .3, rough: .55, bump: .3 }, modern = { surface: 'plaster', rough: .9, bump: .3 };
@@ -47,6 +48,7 @@ export function build(S) {
   if (S.has('homes')) homes(S, 'homes', land, list); if (S.has('burnt-homes')) burnt(S, 'burnt-homes', land, list);
   if (S.has('raft-houses')) rafts(S, 'raft-houses', land); if (S.has('floating-market')) market(S, 'floating-market', land); ships(S, land); if (S.has('shops')) shops(S, 'shops', land); if (S.has('city')) skyline(S, 'city'); if (S.has('town-today')) today(S, 'town-today', land); if (S.has('barge-tow')) tow(S, 'barge-tow', land);
   const boat = small(5.6, { mine: true }); set(S, 'your-boat', boat, { x: S.pier.stage[0] + 3.9, y: S.pier.ye - 1.2, z: land.water, rot: -.1 }); S.nav.boat = [S.pier.stage[0] + 3.9, S.pier.ye - 1.2, -.1].map(v => +v.toFixed(3));
+  if (S.has('court')) court(S, 'court'); if (S.has('hall-lamps')) lights(S, 'hall-lamps'); if (S.has('fort-yard')) fortYard(S, 'fort-yard');
   trees(S, land, [[WAY, 4], ...ways]); extra?.life(S, land); soil(S, land, { ways, bare: open, homes: [] }); void FACE;
 }
 // 1324: a bamboo scaffold on two sides, a lime pit, brick stacks, pots of lacquer, a shelter of palm leaves for those who work

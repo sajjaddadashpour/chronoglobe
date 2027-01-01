@@ -1,0 +1,2973 @@
+{
+ "_doc": "DRAFT, not reviewed. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs ayutthaya after a change.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "ayutthaya",
+ "name": "Ayutthaya",
+ "site": "Ayutthaya",
+ "summary": "Siam, 1685. Two rivers meet below a fort called Diamond, and a whole market floats on the water. Across the river sits a golden Buddha who is older than the city. Travel by boat, and see what he saw: the forest, the capital, the fire, and the people who still come to him.",
+ "reviewed": "2027-01-01",
+ "stay": true,
+ "opens": "complete",
+ "story": [
+  "complete",
+  "first",
+  "fall",
+  "after"
+ ],
+ "welcome": {
+  "text": "Siam, 1685. This city has more boats than streets have carts. Its houses stand on legs or float. And across the river sits a golden Buddha who was here before the first house. Step into a boat, and ask him a question: who keeps a city, when the city is gone?",
+  "guide": "Cross the river",
+  "begin": "Start before the city",
+  "free": "Explore freely"
+ },
+ "frame": {
+  "_doc": "Plan axes in metres: x to the east, y to the north, z up from the yard of the fort, about 4 m above the sea. The zero point is in the yard of Pom Phet.",
+  "origin": {
+   "lat": 14.3462,
+   "lng": 100.5765
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "confirmed",
+   "why": "The ruin of the fort and the temple stand in their old places on the two banks.",
+   "sources": [
+    "osm",
+    "pom-phet",
+    "phanan-choeng"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "first",
+   "name": "Before the city",
+   "from": null,
+   "to": 1350,
+   "year": 1324,
+   "invite": "the Buddha before there was a city",
+   "date": "a morning early in 1324",
+   "text": "A river bend in the forest. People finish a great Buddha. The city does not exist yet.",
+   "start": {
+    "at": [
+     8,
+     -36
+    ],
+    "look": [
+     120,
+     -190,
+     6
+    ],
+    "above": {
+     "from": [
+      330,
+      60,
+      150
+     ],
+     "look": [
+      242,
+      -222,
+      10
+     ],
+     "by": [
+      [
+       190,
+       -60,
+       70
+      ],
+      [
+       90,
+       -70,
+       26
+      ]
+     ],
+     "secs": 14,
+     "r": 320
+    }
+   },
+   "sources": [
+    "chronicle",
+    "renown"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "A city on the water",
+   "from": 1351,
+   "to": 1766,
+   "year": 1685,
+   "invite": "the city that lived with its river",
+   "date": "a morning early in December 1685",
+   "text": "Ayutthaya, the capital of Siam. The flood is going down, and the market is full.",
+   "start": {
+    "at": [
+     8,
+     -36
+    ],
+    "look": [
+     120,
+     -190,
+     6
+    ],
+    "above": {
+     "from": [
+      -620,
+      420,
+      300
+     ],
+     "look": [
+      60,
+      -60,
+      0
+     ],
+     "by": [
+      [
+       -330,
+       130,
+       170
+      ],
+      [
+       -120,
+       -130,
+       80
+      ],
+      [
+       -20,
+       -120,
+       26
+      ]
+     ],
+     "secs": 18,
+     "r": 420
+    }
+   },
+   "sources": [
+    "la-loubere",
+    "markets"
+   ]
+  },
+  {
+   "id": "fall",
+   "name": "The spring after the fire",
+   "from": 1767,
+   "to": 1853,
+   "year": 1767,
+   "invite": "the last spring of the city",
+   "date": "an afternoon in April 1767",
+   "text": "The city has burnt. At the landing of the temple, people wait to be led away.",
+   "start": {
+    "at": [
+     8,
+     -36
+    ],
+    "look": [
+     120,
+     -190,
+     6
+    ],
+    "above": {
+     "from": [
+      -330,
+      190,
+      150
+     ],
+     "look": [
+      60,
+      -90,
+      0
+     ],
+     "by": [
+      [
+       -130,
+       10,
+       70
+      ],
+      [
+       -20,
+       -70,
+       24
+      ]
+     ],
+     "secs": 14,
+     "r": 320
+    }
+   },
+   "sources": [
+    "siege"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Today",
+   "from": 1854,
+   "to": null,
+   "year": 2026,
+   "invite": "the Buddha and his people today",
+   "date": "today",
+   "text": "A town lives on the island again. The same Buddha sits across the river.",
+   "start": {
+    "at": [
+     8,
+     -36
+    ],
+    "look": [
+     120,
+     -190,
+     6
+    ],
+    "above": {
+     "from": [
+      -380,
+      240,
+      190
+     ],
+     "look": [
+      120,
+      -140,
+      0
+     ],
+     "by": [
+      [
+       -160,
+       20,
+       90
+      ],
+      [
+       -20,
+       -70,
+       26
+      ]
+     ],
+     "secs": 14,
+     "r": 320
+    }
+   },
+   "sources": [
+    "osm",
+    "robe"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "Land and water",
+  "temple": "Wat Phanan Choeng",
+  "city": "The fort and the city",
+  "water": "Life on the water",
+  "today": "The corner today",
+  "people": "People",
+  "sound": "Sound"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "The plain and the river banks",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Ayutthaya lies on a plain so flat that the river decides everything. Every autumn it rises over its banks and leaves mud on the fields.",
+   "assumed": [
+    "That the banks at this corner ran as they do today. The river has gnawed at them since.",
+    "The height of the banks above the water at each date."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    },
+    {
+     "id": "copernicus",
+     "says": "Heights of the plain."
+    },
+    {
+     "id": "pom-phet",
+     "says": "The river has damaged the bank at the fort."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "plain-afar",
+   "building": "land",
+   "name": "Fields, canals and roofs far away",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "What one sees from high above: rice fields, canals, tree-lined villages.",
+   "assumed": [
+    "All of it. Only the large temples stand in their true places."
+   ],
+   "sources": [
+    {
+     "id": "description",
+     "says": "Names villages and canals round the city."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "river",
+   "building": "land",
+   "name": "The river",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Three rivers meet round this island. In 1685 the water here came from the Lopburi and the Pa Sak. Only in 1857 was the great Chao Phraya led past this bank.",
+   "assumed": [
+    "The level of the water: high in December 1685, very low in April 1767."
+   ],
+   "sources": [
+    {
+     "id": "river-1857",
+     "says": "The rivers round the island and the cut of 1857."
+    },
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "planting",
+   "building": "land",
+   "name": "Palms, bamboo, bananas and shade trees",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Coconut and banana by the houses, bamboo on the banks, old shade trees in the temple court. Water hyacinth floats here only today: it reached Thailand about 1901.",
+   "assumed": [
+    "Where each plant stands."
+   ],
+   "sources": [
+    {
+     "id": "markets",
+     "says": "Coconuts, bananas, areca and betel came to the markets by boat."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "your-boat",
+   "building": "land",
+   "name": "Your boat",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A small boat of planks for one or two people.",
+   "assumed": [
+    "Its shape. We followed small boats of the last two centuries."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "Everyone went about by boat."
+    },
+    {
+     "id": "description",
+     "says": "Twenty-two ferry crossings round the city."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "fort-landing",
+   "building": "land",
+   "name": "The landing below the fort",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A landing of wood and bamboo where your boat waits.",
+   "assumed": [
+    "The landing itself. The old list of ferries names six landings on this side."
+   ],
+   "sources": [
+    {
+     "id": "description",
+     "says": "Six ferry landings on the southern side."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "landing",
+   "building": "temple",
+   "name": "The landing of the temple",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A ferry ran from the city to this temple. Its landing lay near here.",
+   "assumed": [
+    "The shape of the stage and the small roof over the steps."
+   ],
+   "sources": [
+    {
+     "id": "description",
+     "says": "A ferry from the Iron Workshop Market to this temple."
+    },
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "buddha",
+   "building": "temple",
+   "name": "The great Buddha in gold",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "He sits with one hand reaching down to the earth, which he calls as his witness. In 1655 a Dutch visitor wrote that he looked more like a golden mountain than a human figure.",
+   "assumed": [
+    "Our Buddha is a sculpture of our own, made to the known height and width. It is not a copy of the face that people pray to.",
+    "That he looked in 1685 much as he does today."
+   ],
+   "sources": [
+    {
+     "id": "phanan-choeng",
+     "says": "Fourteen metres at the lap, nineteen metres high."
+    },
+    {
+     "id": "renown",
+     "says": "Brick and mortar, gilded."
+    },
+    {
+     "id": "chronicle",
+     "says": "Set up in the year 686, which is 1324 or 1325."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "buddha-first",
+   "building": "temple",
+   "name": "The Buddha under the open sky",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "He is twenty-six years older than the city. At first he had no roof.",
+   "assumed": [
+    "Our Buddha is a sculpture of our own, made to the known height and width. It is not a copy of the face that people pray to.",
+    "That he was white with lime before he was gilded.",
+    "The scaffold and the state of the work on this morning."
+   ],
+   "sources": [
+    {
+     "id": "chronicle",
+     "says": "Set up in the year 686, before the founding of the city."
+    },
+    {
+     "id": "renown",
+     "says": "He stood outside, because the hall had not been built yet."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "absent",
+    "fall": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "buddha-scarred",
+   "building": "temple",
+   "name": "The Buddha after the siege",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People tell that tears ran down his face when the city was lost.",
+   "assumed": [
+    "Our Buddha is a sculpture of our own, made to the known height and width. It is not a copy of the face that people pray to.",
+    "The smoke on the gold and the missing leaf. We know of no report of how he looked that spring."
+   ],
+   "sources": [
+    {
+     "id": "phanan-choeng",
+     "says": "The story of the tears."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "absent",
+    "fall": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "buddha-now",
+   "building": "temple",
+   "name": "The Buddha today",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "People call him Luang Pho To, the great reverend father. Visitors of Chinese descent call him Sam Po Kong.",
+   "assumed": [
+    "Our Buddha is a sculpture of our own, made to the known height and width. It is not a copy of the face that people pray to."
+   ],
+   "sources": [
+    {
+     "id": "phanan-choeng",
+     "says": "Fourteen metres at the lap, nineteen metres high."
+    },
+    {
+     "id": "renown",
+     "says": "Brick and mortar, gilded."
+    },
+    {
+     "id": "temple-wiki",
+     "says": "The name given by King Mongkut in 1854."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "absent",
+    "fall": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "throne",
+   "building": "temple",
+   "name": "The seat of the Buddha",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "A seat of brick with lotus mouldings.",
+   "assumed": [
+    "Its height and its mouldings."
+   ],
+   "sources": [
+    {
+     "id": "renown",
+     "says": "Brick and mortar."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "scaffold",
+   "building": "temple",
+   "name": "Scaffold, bricks and lime",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Thin bricks laid in lime, smoothed over with plaster: that is how large images were made here.",
+   "assumed": [
+    "The bamboo scaffold, the piles of brick, the pit of lime, the shelter. Nobody described this yard."
+   ],
+   "sources": [
+    {
+     "id": "renown",
+     "says": "Brick and mortar."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "absent",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "makers",
+   "building": "people",
+   "name": "The people who made him",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "No text says who they were or who paid them.",
+   "assumed": [
+    "Everyone you see here, their dress, their number and their work."
+   ],
+   "sources": [
+    {
+     "id": "chronicle",
+     "says": "One line: the image was set up. Nothing about the makers."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "absent",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "hall",
+   "building": "temple",
+   "name": "The great hall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "In 1655 it was already called a very old and exceptionally high temple with two roofs, one above the other.",
+   "assumed": [
+    "How it looked in 1685. Gijsbert Heeck wrote of a double roof, one above the other. The rest follows other Thai halls.",
+    "That its front looked west to the river, as it does today in our reading of the outline.",
+    "That it still stood in the spring of 1767."
+   ],
+   "sources": [
+    {
+     "id": "phanan-choeng",
+     "says": "Heeck in 1655 on the hall and its roofs."
+    },
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "hall-now",
+   "building": "temple",
+   "name": "The great hall today",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A high hall with thick round columns, red and gold. It was repaired in 1854 and again after the fire of 1901.",
+   "assumed": [
+    "The height of the roof and many details, read from photographs."
+   ],
+   "sources": [
+    {
+     "id": "phanan-choeng",
+     "says": "Repairs and the fire."
+    },
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "absent",
+    "fall": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "niches",
+   "building": "temple",
+   "name": "Hundreds of small Buddhas",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The inner walls hold hundreds of niches, and in each one sits a small Buddha.",
+   "assumed": [
+    "That they were there in 1685.",
+    "Their number in our model."
+   ],
+   "sources": [
+    {
+     "id": "phanan-choeng",
+     "says": "Hundreds of niches, each with Buddha images."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "hall-lamps",
+   "building": "temple",
+   "name": "Lamps in the hall",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Small flames in front of a wall of gold.",
+   "assumed": [
+    "Every lamp. We added them so that you can see."
+   ],
+   "sources": [
+    {
+     "id": "phanan-choeng",
+     "says": "The hall and its image."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "offerings",
+   "building": "temple",
+   "name": "Candles, lotus and incense",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A candle for light, incense for the air, a flower because it fades.",
+   "assumed": [
+    "The table and what stands on it."
+   ],
+   "sources": [
+    {
+     "id": "robe",
+     "says": "People bring gifts to this image."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "ubosot",
+   "building": "temple",
+   "name": "The ordination hall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Here monks are ordained. Eight pairs of leaf-shaped stones mark the holy ground round it.",
+   "assumed": [
+    "Its look in 1685. The outline is that of today."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    },
+    {
+     "id": "renown",
+     "says": "The hall and its three images."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "three-images",
+   "building": "temple",
+   "name": "Three Buddhas side by side",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "One of gold, one of stucco, one of a pink alloy of gold. All three touch the earth.",
+   "assumed": [
+    "That they stood here in 1685.",
+    "Their shape is our own."
+   ],
+   "sources": [
+    {
+     "id": "temple-wiki",
+     "says": "Gold, stucco and pink gold."
+    },
+    {
+     "id": "renown",
+     "says": "Three very old images on a raised seat."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "vihara",
+   "building": "temple",
+   "name": "The assembly hall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A smaller hall where people and monks met.",
+   "assumed": [
+    "Its look and its age."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "towers",
+   "building": "temple",
+   "name": "White towers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Small bell-shaped towers of the kind that hold ashes or relics.",
+   "assumed": [
+    "Their number and their places."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "temple-wall",
+   "building": "temple",
+   "name": "The low wall of the temple",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A low white wall keeps the court apart from the noise outside.",
+   "assumed": [
+    "Its line and its height."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "court",
+   "building": "temple",
+   "name": "Bell tower, lotus jars and the old tree",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The bell tells when to wake, when to eat and when to chant.",
+   "assumed": [
+    "All of it. Thai temples have such things; where they stood here is our guess."
+   ],
+   "sources": [
+    {
+     "id": "phanan-choeng",
+     "says": "The temple and its buildings."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "monks-homes",
+   "building": "temple",
+   "name": "The homes of the monks",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Small houses of wood on posts, one for each monk or two.",
+   "assumed": [
+    "Their places and their number."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "Houses stand on piles because of the flood."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "fort",
+   "building": "city",
+   "name": "The fort called Diamond",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Pom Phet means Diamond Fort. It closed the river to the south. The Thai text gives its height as three fathoms and two cubits, about six metres.",
+   "assumed": [
+    "Its six corners. Older maps draw it round; some think French engineers gave it its corners after 1685.",
+    "The parapet, the gates and the stair."
+   ],
+   "sources": [
+    {
+     "id": "pom-phet",
+     "says": "Size, guns, the six-sided plan and what is left."
+    },
+    {
+     "id": "description",
+     "says": "Built of laterite, across from the village at Bang Kaja."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "ruin",
+    "after": "ruin"
+   }
+  },
+  {
+   "id": "fort-guns",
+   "building": "city",
+   "name": "Guns on the wall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Eight guns above and sixteen below are named in the old description.",
+   "assumed": [
+    "Their shape and where each one stood. The lower sixteen are only openings here."
+   ],
+   "sources": [
+    {
+     "id": "pom-phet",
+     "says": "Eight guns above and sixteen below."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "fort-yard",
+   "building": "city",
+   "name": "The yard of the fort",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A guard house, a small house for powder, water jars, spears in a rack.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "pom-phet",
+     "says": "The fort and its garrison."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "city-wall",
+   "building": "city",
+   "name": "The wall of the city",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Brick and laterite, all round the island. Later its bricks were taken away on boats to build Bangkok.",
+   "assumed": [
+    "Its height, its battlements and its exact line here."
+   ],
+   "sources": [
+    {
+     "id": "city-walls",
+     "says": "The wall and its end."
+    },
+    {
+     "id": "la-loubere",
+     "says": "The island is enclosed within its walls."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "ruin",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "city",
+   "building": "city",
+   "name": "Towers over the trees",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The great temples of the city stand where their ruins stand today.",
+   "assumed": [
+    "Their shape from far away."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    },
+    {
+     "id": "heritage",
+     "says": "The historic city."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "ruin",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "shops",
+   "building": "city",
+   "name": "Brick shops across the river",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Merchants from many countries lived south of the city. Brick shops of two floors are named near here.",
+   "assumed": [
+    "Their look and their place."
+   ],
+   "sources": [
+    {
+     "id": "markets",
+     "says": "Sixteen brick shops of two floors."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "homes",
+   "building": "water",
+   "name": "Houses on posts",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Bamboo, wood and palm leaf on posts as thick as a leg. When the flood comes, the water goes under the house and the family stays at home.",
+   "assumed": [
+    "The place of each house."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "The piles are of bamboo and keep the house out of the flood."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "raft-houses",
+   "building": "water",
+   "name": "Houses that float",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "House and shop in one, on a raft of bamboo.",
+   "assumed": [
+    "Their number and their places."
+   ],
+   "sources": [
+    {
+     "id": "markets",
+     "says": "The Thai text speaks of twenty thousand floating houses and shops."
+    },
+    {
+     "id": "pom-phet",
+     "says": "The maps of the seventeenth century draw none."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "floating-market",
+   "building": "water",
+   "name": "The market on the water",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The Thai text names a great floating market at the whirlpool of Bang Kaja, in front of this temple.",
+   "assumed": [
+    "That it was already here in 1685: the text was written after 1767.",
+    "Each boat and what it carries."
+   ],
+   "sources": [
+    {
+     "id": "markets",
+     "says": "The floating market in front of the temple, and the goods that came by boat."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "junk",
+   "building": "water",
+   "name": "A junk at anchor",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Junks from China came with the winds of spring and left with those of summer. They anchored close to this corner.",
+   "assumed": [
+    "Her shape. She stands for many.",
+    "That junks lay here on a December day."
+   ],
+   "sources": [
+    {
+     "id": "description",
+     "says": "This corner is close to where the junks anchor."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "barges",
+   "building": "water",
+   "name": "Boats with a roof of bamboo",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "From the north they brought rice, sugar, cotton and wax. Whole families lived on them.",
+   "assumed": [
+    "Their shape."
+   ],
+   "sources": [
+    {
+     "id": "markets",
+     "says": "Boats from the north and their cargo."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "royal-barge",
+   "building": "water",
+   "name": "A barge of the King",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "One tree, hollowed out and widened, up to twenty fathoms long. The paddlers sat two by two with crossed legs.",
+   "assumed": [
+    "The bird at its bow and its colours follow later barges."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "A boat made of a single tree, sixteen to twenty fathoms long, with a hundred paddlers or more."
+    },
+    {
+     "id": "gervaise",
+     "says": "Processions of more than one hundred and fifty boats."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "burnt-homes",
+   "building": "water",
+   "name": "What is left of the houses",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Posts burnt down to stumps, and jars that nobody could carry.",
+   "assumed": [
+    "Each of them."
+   ],
+   "sources": [
+    {
+     "id": "siege",
+     "says": "The city and its surroundings were destroyed."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "absent",
+    "fall": "ruin",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "town-today",
+   "building": "today",
+   "name": "The town today",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Houses, schools and workshops stand on and round the island.",
+   "assumed": [
+    "Heights, colours and roofs. The outlines are real."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "absent",
+    "fall": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "barge-tow",
+   "building": "today",
+   "name": "Barges behind a tug",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Heavy barges still pass this corner in long rows.",
+   "assumed": [
+    "These barges and their place today."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The outline of today."
+    },
+    {
+     "id": "river-1857",
+     "says": "The Chao Phraya passes here since 1857."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "absent",
+    "fall": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "robe-cloth",
+   "building": "today",
+   "name": "The long robe",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Worshippers give a robe, and it is draped over the great Buddha.",
+   "assumed": [
+    "How the cloth runs, and that the people under it hold it up as you see here."
+   ],
+   "sources": [
+    {
+     "id": "robe",
+     "says": "Ceremonies to drape a large robe over the image."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "absent",
+    "fall": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "market-people",
+   "building": "people",
+   "name": "People in the market boats",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Most sellers were women.",
+   "assumed": [
+    "Faces, colours and places are ours. Nobody here is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "One painted cloth round the hips, bare feet, hair cut short at the ears for men and women."
+    },
+    {
+     "id": "markets",
+     "says": "Who came by boat and with what."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "river-people",
+   "building": "people",
+   "name": "People of the river",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Families at their doors, a step above the water.",
+   "assumed": [
+    "Faces, colours and places are ours. Nobody here is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "One painted cloth round the hips, bare feet, hair cut short at the ears for men and women."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "paddlers",
+   "building": "people",
+   "name": "Paddlers of the King",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "They paddle and sing together, and one of them gives the beat with a shout.",
+   "assumed": [
+    "Faces, colours and places are ours. Nobody here is a portrait.",
+    "That they wear red."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "Paddlers sit two by two, keep time and sing."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "envoy",
+   "building": "people",
+   "name": "The ambassador",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Ok-phra Wisut Sunthon, whom we know as Kosa Pan. The white shirt and the tall white hat were worn on days of state.",
+   "assumed": [
+    "Faces, colours and places are ours. Nobody here is a portrait.",
+    "That he sits in this barge on this morning."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "The high white pointed cap of the ambassadors."
+    },
+    {
+     "id": "kosa-pan",
+     "says": "His life."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "sailors",
+   "building": "people",
+   "name": "The crew of the junk",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Men who wait for the wind.",
+   "assumed": [
+    "Faces, colours and places are ours. Nobody here is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "description",
+     "says": "Junks anchored here."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "guards",
+   "building": "people",
+   "name": "Soldiers of the fort",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "They watch the river.",
+   "assumed": [
+    "Faces, colours and places are ours. Nobody here is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "pom-phet",
+     "says": "The fort guarded the river."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "faithful",
+   "building": "people",
+   "name": "People in the temple",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "They come with flowers, with worries and with children.",
+   "assumed": [
+    "Faces, colours and places are ours. Nobody here is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "One painted cloth round the hips, bare feet, hair cut short at the ears for men and women."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "monks",
+   "building": "people",
+   "name": "Monks",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Many men were monks for a part of their lives.",
+   "assumed": [
+    "Faces, colours and places are ours. Nobody here is a portrait."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "Describes monks and their homes."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "captives",
+   "building": "people",
+   "name": "People who are led away",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Some sources speak of thirty thousand. Nobody knows all their names.",
+   "assumed": [
+    "Faces, colours and places are ours. Nobody here is a portrait.",
+    "That a group waited at this landing."
+   ],
+   "sources": [
+    {
+     "id": "siege",
+     "says": "The survivors were taken to the Burmese capital."
+    },
+    {
+     "id": "sack",
+     "says": "The Burmese poem also speaks of captives."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "absent",
+    "fall": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "visitors",
+   "building": "people",
+   "name": "Visitors of today",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Families, pupils and neighbours.",
+   "assumed": [
+    "Everyone. None of them is a real person."
+   ],
+   "sources": [
+    {
+     "id": "robe",
+     "says": "What people come and wish for."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "absent",
+    "fall": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "music",
+   "building": "sound",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Soft tones of wood and bronze.",
+   "assumed": [
+    "A computer made it. The tune is ours, in the spirit of Thai gong and xylophone music, and no old piece."
+   ],
+   "sources": [
+    {
+     "id": "la-loubere",
+     "says": "Describes instruments and prints a Siamese song."
+    }
+   ],
+   "phases": {
+    "first": "standing",
+    "complete": "standing",
+    "fall": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "voice-market",
+   "building": "sound",
+   "name": "Voices on the water",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A murmur, no words.",
+   "assumed": [
+    "A computer made the voices. Nobody knows how this market sounded."
+   ],
+   "sources": [
+    {
+     "id": "markets",
+     "says": "The market."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "The true face of Luang Pho To",
+   "why": "People pray to him. We made a Buddha of our own instead of a copy, and nobody can climb on him here.",
+   "sources": [
+    "robe"
+   ]
+  },
+  {
+   "name": "King Narai, the last king and the Burmese commanders",
+   "why": "They were real people. The guide says what they did, and we show no faces.",
+   "sources": [
+    "siege",
+    "chronicle"
+   ]
+  },
+  {
+   "name": "The palace and the great temples of the city",
+   "why": "They stand two kilometres away. You see only their towers.",
+   "sources": [
+    "heritage"
+   ]
+  },
+  {
+   "name": "The quarters of the foreigners",
+   "why": "Dutch, Japanese, Portuguese and others lived farther down the river. This walk is about the people of Ayutthaya.",
+   "sources": [
+    "la-loubere"
+   ]
+  },
+  {
+   "name": "The Chinese shrine beside the temple",
+   "why": "It tells the story of a princess named Soi Dok Mak. We found no early source, and no measures good enough to build it.",
+   "sources": [
+    "phanan-choeng"
+   ]
+  }
+ ],
+ "marks": [],
+ "guessed": [
+  "buddha-scarred",
+  "burnt-homes",
+  "captives",
+  "court",
+  "envoy",
+  "faithful",
+  "fort-landing",
+  "fort-yard",
+  "guards",
+  "hall-lamps",
+  "makers",
+  "market-people",
+  "monks",
+  "monks-homes",
+  "offerings",
+  "paddlers",
+  "planting",
+  "river-people",
+  "sailors",
+  "scaffold",
+  "shops",
+  "temple-wall",
+  "towers",
+  "visitors",
+  "your-boat"
+ ],
+ "finds": [],
+ "path": {
+  "complete": [
+   {
+    "id": "fort-landing",
+    "title": "A city on the water",
+    "at": [
+     8,
+     -35.5
+    ],
+    "look": [
+     110,
+     -185,
+     9
+    ],
+    "via": [],
+    "elements": [
+     "river",
+     "hall",
+     "fort-landing"
+    ],
+    "text": "This is Ayutthaya, in what is now Thailand, on a morning early in December 1685. People here call their country after this city, and strangers call it Siam. You are standing on a landing at the corner of an island. Behind you lies one of the great cities of Asia, with more canals than roads. All autumn the river stood in the fields and under the houses. Nobody fled. They had built for it. Now the water is going down, the rice is nearly ripe, and everybody is out in a boat. Look across the river, at the high roof over the trees. Somebody is sitting under it who is older than the city. We are going to visit him. First, let me show you why the city stands here.",
+    "know": "The flood of the rivers is in every old report. That it was falling in early December is the usual year, not a record of this day.",
+    "sure": "Documented city · Reconstructed corner · Chosen morning",
+    "shows": [
+     {
+      "on": "Look across",
+      "look": [
+       225,
+       -215,
+       16
+      ],
+      "lens": 1.9
+     }
+    ]
+   },
+   {
+    "id": "diamond-fort",
+    "title": "Where the waters meet",
+    "at": [
+     2.5,
+     -18.2
+    ],
+    "look": [
+     60,
+     -110,
+     0
+    ],
+    "via": [
+     [
+      3,
+      9.48
+     ],
+     [
+      -7.5,
+      21.48
+     ],
+     [
+      -31,
+      10.48
+     ],
+     [
+      2,
+      -18.02
+     ]
+    ],
+    "elements": [
+     "fort",
+     "fort-guns",
+     "river",
+     "junk"
+    ],
+    "text": "From up here you can see the secret of this place. Rivers come down on both sides of the island, and right below us they join and run to the sea. Whoever holds this corner holds the door. So they built a fort here and called it Diamond. Every ship from the sea had to stop in front of these guns. But look how much came in through that door. Rice and sugar from the north. Silk, copper, pots and people from far beyond the sea. A city can be rich because of its walls. This one was rich because of its water. Now come down with me. Nobody sees Ayutthaya on foot.",
+    "know": "The fort is real, and its ruin still stands. Its six corners are debated: older maps draw it round.",
+    "sure": "Excavated fort · Debated shape · Imagined soldiers"
+   },
+   {
+    "id": "floating-market",
+    "title": "The market that comes to you",
+    "at": [
+     66,
+     -91.4
+    ],
+    "look": [
+     74,
+     -97,
+     -0.6
+    ],
+    "via": [
+     [
+      -23.05,
+      -5.18
+     ],
+     [
+      -30.55,
+      13.82
+     ],
+     [
+      -7.05,
+      21.32
+     ],
+     [
+      8.45,
+      -18.18
+     ],
+     [
+      51.95,
+      -63.18
+     ],
+     [
+      65.95,
+      -90.68
+     ]
+    ],
+    "elements": [
+     "floating-market",
+     "market-people",
+     "your-boat"
+    ],
+    "text": "Hold on to the side of the boat, and smell this. Ripe bananas. Smoke. Wet rope. In other cities you walk to the market. Here the market floats past, and you wave. That boat sells limes and mangoes. The next one sells pots, and the one behind it coconuts that came up the river with the tide. See who is selling. Most of them are women. They know the price of everything and the business of everyone. A man in the next century remembered this very market, in front of this very temple. He had lost his city by then. He wrote down what was sold at which bridge, street by street, as if he could build it up again with a list. Keep him in mind. We will need him later.",
+    "know": "The list exists. Nobody knows who wrote it, or when. Most scholars think it was made after 1767 from the memories of survivors, so we cannot be sure that the market was already here in 1685.",
+    "sure": "Written from memory · Imagined boats and faces"
+   },
+   {
+    "id": "house-that-floats",
+    "title": "A house that is never flooded",
+    "at": [
+     100,
+     -109.5
+    ],
+    "look": [
+     101,
+     -84,
+     1.2
+    ],
+    "via": [],
+    "elements": [
+     "raft-houses",
+     "river-people",
+     "homes"
+    ],
+    "text": "How do you live in a place that drowns every year? You could build a dam and fight. Or you could think like the people in front of you. This house stands on a raft of bamboo. When the river climbs, the house climbs too. When the family wants new neighbours, they untie it. Other houses stand on tall legs. In the dry months the buffalo sleeps below. In the wet months the water does, and you tie your boat to the stairs. And the rice does the same. Here they sow a kind that grows with the flood, so that its head stays above the water. The house, the rice and the people all had one plan. Do not stop the river. Rise with it.",
+    "know": "Houses on posts are described by every visitor. Houses on rafts are debated: the Thai text counts twenty thousand, but no map of the seventeenth century draws them.",
+    "sure": "Documented houses on posts · Debated rafts"
+   },
+   {
+    "id": "golden-mountain",
+    "title": "The roof over the trees",
+    "at": [
+     168,
+     -167.5
+    ],
+    "look": [
+     222,
+     -222,
+     15
+    ],
+    "via": [
+     [
+      126,
+      -124
+     ],
+     [
+      160,
+      -138
+     ],
+     [
+      168,
+      -149
+     ]
+    ],
+    "elements": [
+     "landing",
+     "hall",
+     "faithful"
+    ],
+    "text": "Here we step ashore. Mind the wet boards. People come across all day long. Some bring flowers, some bring a sick child, and some only want an hour of quiet. Take off your shoes in your mind, and lower your voice a little. Thirty years ago a doctor from Holland walked up this same path. He called the hall very old and exceptionally high, with two roofs, one above the other. Then he looked inside. What sat there, he wrote, looked more like a golden mountain than a human figure. He did not know what people here could have told him. The mountain was here first.",
+    "know": "The doctor was Gijsbert Heeck, who came in 1655. We do not know at which landing he stepped ashore.",
+    "sure": "Documented words · Reconstructed hall"
+   },
+   {
+    "id": "sitting-name",
+    "title": "The one who sits",
+    "at": [
+     205,
+     -224.5
+    ],
+    "look": [
+     240,
+     -222,
+     9
+    ],
+    "via": [
+     [
+      168,
+      -184
+     ],
+     [
+      168,
+      -200
+     ],
+     [
+      172,
+      -221
+     ]
+    ],
+    "elements": [
+     "hall",
+     "court",
+     "monks",
+     "towers"
+    ],
+    "text": "Listen to the name of this temple. Wat Phanan Choeng. In an older form, Phanaeng Choeng. People have argued for a long time about what it means. One old explanation is the simplest. It means to sit with your legs crossed. Think about that. The city has a long and splendid name full of gods and kings. The neighbours called this place the one who sits. Kings have come and gone over there. There was war, and there was sickness. There were good harvests and weddings. And every morning, when the mist went up from the river, he was still sitting here. Go up the steps now. Let your eyes get used to the dark.",
+    "know": "The reading of the name comes from a Thai study of 1973. Others look for it in the languages of the Mon and the Khmer.",
+    "sure": "Debated name · Reconstructed court"
+   },
+   {
+    "id": "great-buddha",
+    "title": "Older than the city",
+    "at": [
+     238.56,
+     -223.39
+    ],
+    "look": [
+     257.19,
+     -221.71,
+     11
+    ],
+    "via": [
+     [
+      222,
+      -222.3
+     ],
+     [
+      230.1,
+      -224.16
+     ]
+    ],
+    "elements": [
+     "buddha",
+     "niches",
+     "offerings",
+     "hall-lamps"
+    ],
+    "text": "Look up. Take your time. He is as high as a house of six floors, made of brick and plaster, and covered with gold. His left hand lies open in his lap. His right hand reaches down and touches the earth. That is a moment from the life of the Buddha. He was alone, and the powers of fear came to drive him from his seat. They asked who could bear witness for him. He had nobody. So he put his fingers to the ground, and the earth itself answered. For the people on these mats that is no story about long ago. Everybody has a night when nobody will speak for them. Remember that hand. He keeps it there through everything that is going to happen. And now the strange thing. He was set up twenty-six years before this city was founded.",
+    "know": "Height, material and year are well known. The face is our own work, because this image is sacred to many people and we did not want to copy it.",
+    "sure": "Documented image · Our own sculpture · Imagined light",
+    "shows": [
+     {
+      "on": "His right hand",
+      "look": [
+       252.43,
+       -217.92,
+       6
+      ],
+      "lens": 1.7
+     }
+    ]
+   },
+   {
+    "id": "monks-rice",
+    "title": "The boat of the morning",
+    "at": [
+     188,
+     -288
+    ],
+    "look": [
+     203,
+     -294,
+     2
+    ],
+    "via": [
+     [
+      230.1,
+      -224.16
+     ],
+     [
+      222,
+      -222.3
+     ],
+     [
+      205,
+      -226
+     ],
+     [
+      176,
+      -229
+     ],
+     [
+      171,
+      -250
+     ],
+     [
+      174,
+      -272
+     ]
+    ],
+    "elements": [
+     "monks-homes",
+     "monks",
+     "planting"
+    ],
+    "text": "Behind the halls it is quiet. This is where the monks live. A monk owns almost nothing. He may not grow food, and he may not store it. Every morning somebody has to fill his bowl, or he does not eat. That sounds like a weakness. Look at what it does. A whole town gets up before the sun and cooks a little more than it needs. Rich and poor put the same spoon of rice into the same bowl. And the monk teaches their sons to read. Many men here wear this robe for a few months or years and then go home again. So nearly every family has somebody who once sat on these steps. That is how a temple stays alive. Gold does not do it. Rice does.",
+    "know": "The morning round for alms is a living custom and is told by visitors of the seventeenth century. These houses are our guess.",
+    "sure": "Living custom · Imagined houses"
+   },
+   {
+    "id": "junk-at-anchor",
+    "title": "Waiting for the wind",
+    "at": [
+     4,
+     -146
+    ],
+    "look": [
+     -26,
+     -151,
+     5
+    ],
+    "via": [
+     [
+      187.55,
+      -287.39
+     ],
+     [
+      174.05,
+      -269.39
+     ],
+     [
+      171,
+      -250
+     ],
+     [
+      172,
+      -221
+     ],
+     [
+      168,
+      -200
+     ],
+     [
+      168,
+      -184
+     ],
+     [
+      168,
+      -167
+     ],
+     [
+      168,
+      -149
+     ],
+     [
+      160,
+      -138
+     ],
+     [
+      126,
+      -124
+     ],
+     [
+      92,
+      -106
+     ],
+     [
+      40,
+      -112
+     ],
+     [
+      14,
+      -132
+     ]
+    ],
+    "elements": [
+     "junk",
+     "sailors",
+     "barges",
+     "shops"
+    ],
+    "text": "Look at the painted eye. A ship has to see where she is going. She came down from China on the winter wind. Now she must wait until the wind turns, in early summer, before she can go home. So her crew has months to spend. Some learn to cook with coconut. Some find a wife. This is how the world came to live in Ayutthaya. The kings gave every people a piece of river bank, and their own headman, and let them keep their own gods. Across the water you can see roofs of brick and roofs of palm leaf side by side. A ship like this carries cups, silk and copper. What she really brings is cousins.",
+    "know": "That junks anchored near this corner is in the Thai text. Ours lies here as an example, and in December she may already have been waiting a long time or may just have come.",
+    "sure": "Documented trade · Reconstructed ship"
+   },
+   {
+    "id": "ambassador",
+    "title": "The man who will sail away",
+    "at": [
+     17,
+     -172.5
+    ],
+    "look": [
+     26.5,
+     -177.5,
+     1
+    ],
+    "via": [
+     [
+      8,
+      -150
+     ]
+    ],
+    "elements": [
+     "royal-barge",
+     "envoy",
+     "paddlers"
+    ],
+    "text": "This boat was once a single tree. Nearly forty men wait with their paddles on their knees. When they move, they will move together, and they will sing. Look at the man in the middle, with the tall white hat. His name is Pan. People say that his mother nursed the King when he was a baby, so the King trusts him. In a few days he will leave on a journey to the other side of the world, to France. He is curious about everything. He will write down what he sees, room by room. Most of those pages are lost. What is left of them covers two weeks in one harbour. Think of it. A man looks at the whole world, and what remains is fourteen days. What would be left of this city, if it had to live in somebody's notes?",
+    "know": "Kosa Pan is a real person. He left the mouth of the river on 22 December 1685. His face, this barge and this morning are ours. We mean no portrait.",
+    "sure": "Documented person · Imagined scene",
+    "shows": [
+     {
+      "on": "Look at the man",
+      "look": [
+       26.0,
+       -175.3,
+       1.0
+      ],
+      "lens": 2.2
+     }
+    ]
+   },
+   {
+    "id": "question-on-the-river",
+    "title": "A question on the river",
+    "at": [
+     2,
+     -112
+    ],
+    "look": [
+     -20,
+     40,
+     12
+    ],
+    "via": [
+     [
+      8,
+      -150
+     ]
+    ],
+    "elements": [
+     "fort",
+     "city",
+     "river",
+     "city-wall"
+    ],
+    "text": "Let the boat drift for a moment. There is the whole of it. The fort called Diamond. The long wall. And over the trees, far off, the towers of the great temples, white in the sun. If you asked anybody here how long it will stand, they would laugh at you. It has stood for more than three hundred years. But a few years ago the King had somebody put the old records in order. He wanted to know how it all began. And the very first line of that book is not about a king, and not about the city. It is about him, over there, under the roof. So let us read that line. Let us go back to the morning it speaks of, when this bank was forest.",
+    "know": "The chronicle was ordered in the year 1042 of the Thai count, about five years before this morning. Its first entry is the year 686, which is 1324 or 1325.",
+    "sure": "Documented book · Reconstructed view"
+   }
+  ],
+  "first": [
+   {
+    "id": "no-city-yet",
+    "title": "No city yet",
+    "at": [
+     8,
+     -35.5
+    ],
+    "look": [
+     110,
+     -185,
+     9
+    ],
+    "via": [],
+    "elements": [
+     "river",
+     "planting",
+     "homes"
+    ],
+    "text": "It is early in the year 1324. This is the same landing, and the same bend of the river, in the land that will one day be called Siam. Turn round. There is no fort. There is no wall. The great city of Ayutthaya will be founded here in twenty-six years, and nobody on this river knows it. But the place is not empty. Boats pass, because rivers meet here. Smoke goes up from a few roofs. Traders stop for the night. And over the trees on the other bank stands something that you can see from every boat. People who had no capital, and no king we can name, made that. Let us go across and see how.",
+    "know": "The year is in the chronicle. The houses, the boats and the forest are our picture of a place that must have had a village, because somebody made this image.",
+    "sure": "Documented year · Imagined river",
+    "shows": [
+     {
+      "on": "Turn round",
+      "look": [
+       -10,
+       10,
+       5
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "But the place",
+      "look": [
+       110,
+       -185,
+       9
+      ],
+      "lens": 1.0
+     }
+    ]
+   },
+   {
+    "id": "basket-by-basket",
+    "title": "Basket by basket",
+    "at": [
+     196,
+     -212.5
+    ],
+    "look": [
+     236,
+     -222,
+     7
+    ],
+    "via": [
+     [
+      34,
+      -62
+     ],
+     [
+      62,
+      -88
+     ],
+     [
+      126,
+      -124
+     ],
+     [
+      160,
+      -138
+     ],
+     [
+      168,
+      -149
+     ],
+     [
+      168,
+      -167
+     ],
+     [
+      168,
+      -200
+     ],
+     [
+      176,
+      -213
+     ]
+    ],
+    "elements": [
+     "makers",
+     "landing",
+     "buddha-first"
+    ],
+    "text": "Step out of the way, they are carrying. Every brick here was once mud from this river. Somebody dug it, somebody shaped it, and somebody cut the wood to burn it. Then it came by boat, and then in a basket, on a shoulder, up this path. Nobody carries a mountain. Everybody can carry a basket. We do not know their names. We do not know if a lord ordered this, or if a village decided it one evening and began. There are legends, and they came much later. What we do know is the size. Work like this takes hundreds of hands and a very long breath. And most of those who began it must have known that it would outlive them.",
+    "know": "No early text says who made the Buddha or who paid. The legends of a king and a Chinese princess were written down centuries later.",
+    "sure": "Unknown makers · Imagined workers"
+   },
+   {
+    "id": "open-sky",
+    "title": "A Buddha without a roof",
+    "at": [
+     236.44,
+     -222.08
+    ],
+    "look": [
+     257.19,
+     -221.71,
+     11
+    ],
+    "via": [
+     [
+      222,
+      -221
+     ]
+    ],
+    "elements": [
+     "buddha-first",
+     "scaffold",
+     "makers",
+     "throne"
+    ],
+    "text": "There he is. White, and new, and out in the rain. He has no hall yet. He sits under the open sky. So for a time the first thing that a traveller saw at this bend of the river was a face above the trees. See the hand that reaches down to the earth. Inside it there is only brick, laid in lime. Then comes plaster, smoothed by hand while it is wet. Somebody is up there now, and is working on a fingertip that nobody on the ground will ever see clearly. Why do it well, then? Ask anybody who loves their work.",
+    "know": "That he stood in the open at first is told at the temple. White lime and the scaffold are our guess.",
+    "sure": "Documented image · Imagined work",
+    "shows": [
+     {
+      "on": "See the hand",
+      "look": [
+       252.43,
+       -217.92,
+       6
+      ],
+      "lens": 1.7
+     }
+    ]
+   },
+   {
+    "id": "first-line",
+    "title": "The first line of the book",
+    "at": [
+     206,
+     -233
+    ],
+    "look": [
+     244,
+     -222,
+     9
+    ],
+    "via": [
+     [
+      222,
+      -221
+     ]
+    ],
+    "elements": [
+     "buddha-first",
+     "makers",
+     "monks-homes"
+    ],
+    "text": "Here is everything that was ever written down about this day. One sentence. In the year 686 of the old count, the year of the rat, the Buddha of Phanaeng Choeng was first set up. That is all. Somebody kept that line for more than three hundred and fifty years. They copied it when the paper grew old. Then a king asked for the old records, and they put it at the very top, before the founding of the city, before all the kings. The people with the baskets got no line of their own. They left us something else. They left the one thing in this whole story that never went away. Look at him once more in this clean light, before the city comes.",
+    "know": "The line stands in the chronicle that is named after Luang Prasoet, who found it in 1907. The English follows the translation of 1909.",
+    "sure": "Documented sentence"
+   }
+  ],
+  "fall": [
+   {
+    "id": "after-the-fire",
+    "title": "The quiet after",
+    "at": [
+     8,
+     -35.5
+    ],
+    "look": [
+     110,
+     -185,
+     7
+    ],
+    "via": [],
+    "elements": [
+     "river",
+     "fort",
+     "burnt-homes"
+    ],
+    "text": "This is the same landing, on an afternoon in April 1767. Be gentle with this one. For fourteen months an army from Burma stood round the island. The people inside ate what they had, and then what they could find. In autumn the river rose, and they hoped that it would drive the army away. It always had. This time the army stayed, in boats and on high ground. A few nights ago the wall broke, far from here, and the city burned. Ayutthaya was four hundred and seventeen years old. Now it is quiet. The water is low. There is no market. Smell the smoke, and listen for a moment to what is missing. Then come across with me. There are still people.",
+    "know": "The city fell on 7 April 1767, and the wall was broken in the north-east. The siege had lasted about fourteen months.",
+    "sure": "Documented siege · Reconstructed corner"
+   },
+   {
+    "id": "empty-river",
+    "title": "What stays behind",
+    "at": [
+     100,
+     -109.5
+    ],
+    "look": [
+     118,
+     -84,
+     -1
+    ],
+    "via": [
+     [
+      34,
+      -62
+     ],
+     [
+      62,
+      -88
+     ]
+    ],
+    "elements": [
+     "burnt-homes",
+     "river",
+     "planting"
+    ],
+    "text": "You were here before. This is where the floating house was, and the children at the door. A house of wood and palm leaf burns in the time that it takes to say so. What stays is posts, and jars. They are heavy, so nobody takes a jar. I could tell you now about kings and commanders, and who was to blame. People argued about it for generations, on both sides. But the woman who lived here did not start this war. Neither did the boy from a village in Burma who carried a torch, far away from his own mother's house. Let us go on to the temple. That is where some of them are.",
+    "know": "The woman and the boy are imagined. That the houses round the city were lost is in the reports.",
+    "sure": "Documented destruction · Imagined people"
+   },
+   {
+    "id": "those-who-left",
+    "title": "The people at the landing",
+    "at": [
+     168.2,
+     -166.5
+    ],
+    "look": [
+     172.5,
+     -173,
+     1
+    ],
+    "via": [
+     [
+      126,
+      -124
+     ],
+     [
+      160,
+      -138
+     ],
+     [
+      168,
+      -149
+     ]
+    ],
+    "elements": [
+     "captives",
+     "landing"
+    ],
+    "text": "They are waiting for boats. Tens of thousands of people were led away to Burma that spring. Princes and princesses. Goldsmiths, weavers, doctors, boat builders. Dancers and musicians. Most of them never came back. Look at what they carry. It is not much. You cannot carry a house or a field. But a weaver has the pattern in her fingers. A dancer has the whole play in his body, every step and every word. A grandmother has the songs. Those weigh nothing, and no soldier can find them. So the city is standing right here, on this landing. It is only in pieces, and every piece has a name and a face.",
+    "know": "Some sources speak of thirty thousand captives, others of many more. That a group waited at this landing is our guess.",
+    "sure": "Documented captivity · Imagined place"
+   },
+   {
+    "id": "tears",
+    "title": "Somebody saw him weep",
+    "at": [
+     238.56,
+     -223.39
+    ],
+    "look": [
+     257.19,
+     -221.71,
+     11
+    ],
+    "via": [
+     [
+      168,
+      -184
+     ],
+     [
+      168,
+      -200
+     ],
+     [
+      172,
+      -221
+     ],
+     [
+      222,
+      -222.3
+     ],
+     [
+      230.1,
+      -224.16
+     ]
+    ],
+    "elements": [
+     "buddha-scarred",
+     "offerings",
+     "niches"
+    ],
+    "text": "He is still here. People tell that when the city was lost, tears ran from his eyes, down to his lap. I cannot tell you that it happened. I can tell you that people have handed it on for generations, and I think I know why. When something is too big to cry about alone, you need somebody who will cry with you. Who should it be? The King was dead. The neighbours were gone. But everybody had known this face since they were a child. Look at his hand. It is still on the earth. He had asked the earth to be his witness. Now he was the witness.",
+    "know": "The tears are a story that is told at the temple. Smoke and missing gold on our figure are imagined. We found no report that the temple burned in 1767.",
+    "sure": "Told story · Imagined damage",
+    "shows": [
+     {
+      "on": "Look at his hand",
+      "look": [
+       252.43,
+       -217.92,
+       6
+      ],
+      "lens": 1.7
+     }
+    ]
+   },
+   {
+    "id": "a-letter",
+    "title": "Not even once",
+    "at": [
+     169.5,
+     -187.5
+    ],
+    "look": [
+     168,
+     -140,
+     0
+    ],
+    "via": [
+     [
+      230.1,
+      -224.16
+     ],
+     [
+      222,
+      -222.3
+     ],
+     [
+      172,
+      -221
+     ],
+     [
+      168,
+      -200
+     ]
+    ],
+    "elements": [
+     "captives",
+     "landing",
+     "river"
+    ],
+    "text": "I want you to hear one voice from that time. It is a letter in verse, from a woman who had danced at the palace. She is remembered as Yai Chan Usa. She writes to a man whom she had loved when they were young. Until the city was lost, she says, and my heart is bitter. Since then we have not seen each other's faces. Not even once. That is what the end of a city is. It is not a date. It is two people who never found out what became of each other. Others wrote too. They wrote down the markets and the bridges, the gates and the ferries, all from memory. They could not save the city. So they saved the way through it. And now, let us see if anybody still knows the way.",
+    "know": "The letter was printed in 1917 under her name. The English is ours. We cannot prove that she wrote every word.",
+    "sure": "Handed down under her name · Our translation"
+   }
+  ],
+  "after": [
+   {
+    "id": "same-corner",
+    "title": "The same corner",
+    "at": [
+     8,
+     -35.5
+    ],
+    "look": [
+     110,
+     -185,
+     12
+    ],
+    "via": [],
+    "elements": [
+     "fort",
+     "hall-now",
+     "town-today"
+    ],
+    "text": "Good afternoon. This is Ayutthaya today, in Thailand, an hour or so north of Bangkok. Turn round for a moment. That low ring of brick is what is left of the fort called Diamond. Most of its stones went down the river on boats, to build the new capital. Bangkok has Ayutthaya in its walls. And now look across. There is the roof. The trees are different, the boats are louder, and behind every window somebody is cooking supper. A city was lost here, and people live here. Both are true. Let us see whether he is at home.",
+    "know": "The bricks of Ayutthaya were used in Bangkok from 1782 on. The outlines of today come from open maps.",
+    "sure": "Survives today · Simplified houses",
+    "shows": [
+     {
+      "on": "Turn round",
+      "look": [
+       -6,
+       0,
+       2
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "And now look",
+      "look": [
+       225,
+       -215,
+       16
+      ],
+      "lens": 1.7
+     }
+    ]
+   },
+   {
+    "id": "rice-goes-past",
+    "title": "The river still works",
+    "at": [
+     4,
+     -104
+    ],
+    "look": [
+     -28,
+     -130,
+     2
+    ],
+    "via": [
+     [
+      8,
+      -60
+     ]
+    ],
+    "elements": [
+     "barge-tow",
+     "river",
+     "planting"
+    ],
+    "text": "Wait. Let them pass. They cannot stop quickly. Long rows of barges still come round this corner behind one small boat. Somewhere on board there is usually a dog, a pot of basil and a line of washing. The river has changed. In 1857 a new cut led the great Chao Phraya past this bank, so the water under you once ran somewhere else. Even the green islands with the purple flowers are newcomers. They arrived a hundred and some years ago as a pretty garden plant, and they never left. But the idea is the old one. The land gives, the river carries, and this is the corner where everything meets.",
+    "know": "These barges are an example. Water hyacinth came to Thailand about 1901.",
+    "sure": "Living river · Example boats"
+   },
+   {
+    "id": "three-together",
+    "title": "Three who sit together",
+    "at": [
+     161.0,
+     -226.5
+    ],
+    "look": [
+     152,
+     -240,
+     2.5
+    ],
+    "via": [
+     [
+      8,
+      -60
+     ],
+     [
+      34,
+      -62
+     ],
+     [
+      62,
+      -88
+     ],
+     [
+      126,
+      -124
+     ],
+     [
+      160,
+      -138
+     ],
+     [
+      168,
+      -149
+     ],
+     [
+      168,
+      -167
+     ],
+     [
+      168,
+      -200
+     ],
+     [
+      168,
+      -222
+     ]
+    ],
+    "elements": [
+     "ubosot",
+     "three-images",
+     "landing"
+    ],
+    "text": "Before we go to him, come past this small hall. Inside sit three Buddhas, side by side. One is made of gold, one of plaster, and one of a pink gold that is mixed with copper. They are worth very different things in a shop. Nobody here sets them apart. They share one seat and one row of candles. The stones round the hall mark holy ground. A man who becomes a monk steps across that line with a shaved head and a borrowed robe, and leaves his old name outside. He might be a teacher or a driver, and he might stay for two weeks. The line has been crossed here for hundreds of years, and somebody will cross it this year too.",
+    "know": "The three images are real. Ours are our own small sculptures. Who owned them first is not known.",
+    "sure": "Survives today · Our own sculptures"
+   },
+   {
+    "id": "mended",
+    "title": "Mended again and again",
+    "at": [
+     224,
+     -224.2
+    ],
+    "look": [
+     238,
+     -222,
+     10
+    ],
+    "via": [
+     [
+      172,
+      -221
+     ]
+    ],
+    "elements": [
+     "hall-now",
+     "visitors",
+     "towers"
+    ],
+    "text": "You might think that he lasted because he is strong. Look a little closer. He is brick and plaster. He is not strong at all. In 1854 he was repaired. In 1901 there was a fire, and he was repaired again. Once, at the new year festival, people loved him so much that they splashed him with water until the gold came off. So they mended that too, and they put a smaller Buddha outside for the water. Every few generations he would have been gone, if somebody had said that it is too much work. So I had it the wrong way round. I asked who he has been watching over. All this time, they have been looking after him.",
+    "know": "The repairs of 1854 and after the fire of December 1901 are well known. The festival water was told by the writer S. Phlainoi.",
+    "sure": "Documented repairs"
+   },
+   {
+    "id": "the-long-robe",
+    "title": "Under the robe",
+    "at": [
+     236.57,
+     -223.57
+    ],
+    "look": [
+     252.01,
+     -222.18,
+     6
+    ],
+    "via": [
+     [
+      229,
+      -222.5
+     ],
+     [
+      230.1,
+      -224.16
+     ]
+    ],
+    "elements": [
+     "buddha-now",
+     "robe-cloth",
+     "visitors",
+     "offerings"
+    ],
+    "text": "You have come at a good moment. They are giving him a robe. Somebody brought the cloth because a child got well, or because of an exam, or for a mother who died in spring. It goes up over his knees, and the rest of it runs out over the people below. Everybody under it holds it up with both hands. For a minute they are all in the same golden light, strangers and families, and none of them lets go. Do you see the old hand under the cloth, still on the earth? Seven hundred years. First the baskets, and now this. Nobody ever carried the whole of it. They only held the piece that was above their own head.",
+    "know": "Ceremonies in which a large robe is draped over the image are held at the temple. How the cloth runs over the people is our picture of it, and these people are imagined.",
+    "sure": "Living custom · Imagined moment"
+   },
+   {
+    "id": "who-keeps-a-city",
+    "title": "Who keeps a city?",
+    "at": [
+     168.2,
+     -160
+    ],
+    "look": [
+     40,
+     -60,
+     6
+    ],
+    "via": [
+     [
+      230.1,
+      -224.16
+     ],
+     [
+      222,
+      -222.3
+     ],
+     [
+      172,
+      -221
+     ],
+     [
+      168,
+      -200
+     ],
+     [
+      168,
+      -184
+     ]
+    ],
+    "elements": [
+     "landing",
+     "river",
+     "town-today",
+     "fort"
+    ],
+    "text": "One last thing, before you take the boat back. Far away in Myanmar there is a village called Sukha. Some families there know that they come from Ayutthaya. Their people were on those boats. They still build small pagodas of sand at the festival. They still use a few words for sweet things. And they kept it up for more than two hundred and fifty years, in a country that had another name for everything. One of them, Daw Tin Htwe, was over eighty. She told a visitor that she had prayed at the old shrine, and had asked if she could come back to Ayutthaya again. And she came. So who keeps a city, when the city is gone? You have met them. The one who made a list. The one who wrote a letter. The one who brought rice, and the one who held up the cloth. And perhaps, now, a little bit of it is with you.",
+    "know": "Daw Tin Htwe of Sukha village was brought to Thailand by the researcher Pannapat Kumnueng and told this to Thai PBS World.",
+    "sure": "Documented words · Living memory"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "pom-phet",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Tricky Vandenberg, \"Pom Phet\", History of Ayutthaya",
+   "url": "https://ayutthaya-history.com/pom-phet.html",
+   "note": "Size, guns, gates and building history of the fort, with the old maps."
+  },
+  {
+   "id": "city-walls",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Tricky Vandenberg, \"City walls\", History of Ayutthaya",
+   "url": "https://ayutthaya-history.com/city-walls.html",
+   "note": "The wall, its gates and its end."
+  },
+  {
+   "id": "description",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Chris Baker, \"Final Part of the Description of Ayutthaya\", Journal of the Siam Society 102 (2014)",
+   "url": "https://so06.tci-thaijo.org/index.php/pub_jss/article/download/158166/114582/433160",
+   "note": "A Thai text written from memory after 1767 by someone we cannot name: forts, gates, ferries, bridges."
+  },
+  {
+   "id": "markets",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Chris Baker, \"Markets and Production in the City of Ayutthaya before 1767\", Journal of the Siam Society 99 (2011)",
+   "url": "https://so06.tci-thaijo.org/index.php/pub_jss/article/view/158377",
+   "note": "The same Thai text on markets, goods, boats and craft villages."
+  },
+  {
+   "id": "chronicle",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Luang Prasoet chronicle, translated by O. Frankfurter, \"Events in Ayuddhya\", Journal of the Siam Society 6.3 (1909)",
+   "url": "https://thesiamsociety.org/wp-content/uploads/2020/02/JSS_006_3b_Frankfurter_EventsInAyuddhyaChulasakaraj686to966.pdf",
+   "note": "Compiled by order of King Narai in the year 1042 of the Thai count, 1680 or 1681. Its first line is about this Buddha."
+  },
+  {
+   "id": "phanan-choeng",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Tricky Vandenberg, \"Wat Phanan Choeng\", History of Ayutthaya",
+   "url": "https://www.ayutthaya-history.com/wat-phanan-choeng.html",
+   "note": "Measures, the words of Gijsbert Heeck in 1655 and of Engelbert Kaempfer in 1690, the repairs, the niches, the story of the tears."
+  },
+  {
+   "id": "renown",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Wat Phanan Choeng\", Renown Travel",
+   "url": "https://renown-travel.com/historicalsites/ayutthaya/wat-phanan-choeng.html",
+   "note": "The Buddha of brick and mortar stood outside at first. The three images of the ordination hall."
+  },
+  {
+   "id": "temple-wiki",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Wat Phanan Choeng\", Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wat_Phanan_Choeng",
+   "note": "The three images of the ordination hall are of gold, of stucco and of a pink alloy of gold."
+  },
+  {
+   "id": "name",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Silpa Wattanatham magazine on the name of Wat Phanan Choeng, in Thai",
+   "url": "https://www.silpa-mag.com/?p=127781",
+   "note": "After a study of the Fine Arts Department of 1973: an old word for sitting with crossed legs."
+  },
+  {
+   "id": "songkran",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Silpa Wattanatham magazine on the damage by festival water, in Thai",
+   "url": "https://www.silpa-mag.com/?p=129382",
+   "note": "After S. Phlainoi: people splashed the Buddha with water until the surface suffered. He was mended and gilded again."
+  },
+  {
+   "id": "robe",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Thairath English on the temple and its worshippers",
+   "url": "https://en.thairath.co.th/horoscope/belief/2910149",
+   "note": "Ceremonies to drape a large robe over the image, and what people wish for."
+  },
+  {
+   "id": "la-loubere",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Simon de La Loubere, A New Historical Relation of the Kingdom of Siam, London 1693",
+   "url": "https://ota.bodleian.ox.ac.uk/repository/xmlui/bitstream/handle/20.500.12024/A48403/A48403.html",
+   "note": "A visitor of 1687 and 1688 on dress, hair, houses on bamboo piles, canals and boats."
+  },
+  {
+   "id": "gervaise",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "Nicolas Gervaise, The Natural and Political History of the Kingdom of Siam, Paris 1688",
+   "url": "https://en.wikipedia.org/wiki/Royal_Barge_Procession",
+   "note": "Read in extracts: a procession of more than one hundred and fifty boats."
+  },
+  {
+   "id": "kosa-pan",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Kosa Pan\", Wikipedia, after Michael Smithies and Edward van Roy",
+   "url": "https://en.wikipedia.org/wiki/Kosa_Pan",
+   "note": "The ambassador, his mother, his journal and his end."
+  },
+  {
+   "id": "embassy",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Michael Smithies on the embassies of 1685 to 1688, Journal of the Siam Society 101 (2013)",
+   "url": "https://so06.tci-thaijo.org/index.php/pub_jss/article/download/158256/114642",
+   "note": "The ships with the ambassadors left the river mouth on 22 December 1685."
+  },
+  {
+   "id": "siege",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "\"Siege of Ayutthaya (1766-1767)\", Wikipedia, after Chris Baker and Pasuk Phongpaichit",
+   "url": "https://en.wikipedia.org/wiki/Siege_of_Ayutthaya_(1766%E2%80%931767)",
+   "note": "The siege, the night the city fell, the people who were led away."
+  },
+  {
+   "id": "sack",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Thaw Kaung and Yee Yee Khin, \"The Myanmar Poetic Account of Ayutthaya Vanquished\", Journal of the Siam Society 99 (2011)",
+   "url": "https://so06.tci-thaijo.org/index.php/pub_jss/article/download/158375/114736/433877",
+   "note": "The same events told by a Burmese poem."
+  },
+  {
+   "id": "poems",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wipha Chiraphaphaisan, \"How the people of Ayutthaya wrote about Ayutthaya\", Silpa Wattanatham magazine, in Thai",
+   "url": "https://www.silpa-mag.com/?p=85438",
+   "note": "Verses of Prince Maha Surasinghanat, 1793, and the letter in verse handed down under the name of Yai Chan Usa. The English is ours."
+  },
+  {
+   "id": "yodia",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Veena Thoopkrajae, \"The Yodia homecoming\", Thai PBS World",
+   "url": "https://www.thaipbsworld.com/culture/the-yodia-homecoming",
+   "note": "People of Sukha village in Myanmar on what their families kept."
+  },
+  {
+   "id": "river-1857",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Tricky Vandenberg on the rivers of Ayutthaya, History of Ayutthaya",
+   "url": "https://ayutthaya-history.com/pom-phet.html",
+   "note": "How the rivers ran round the island, and the cut of 1857 that led the Chao Phraya here."
+  },
+  {
+   "id": "osm",
+   "tier": "survey",
+   "opened": "yes",
+   "cite": "OpenStreetMap contributors and Overture Maps Foundation",
+   "url": "https://www.openstreetmap.org/#map=16/14.3462/100.5765",
+   "note": "Outlines of river banks, temple buildings, the fort and the houses of today. Open Database License."
+  },
+  {
+   "id": "copernicus",
+   "tier": "survey",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Space Agency",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "note": "Height of the plain and of the far hills."
+  },
+  {
+   "id": "heritage",
+   "tier": "official",
+   "opened": "yes",
+   "cite": "UNESCO World Heritage Centre, Historic City of Ayutthaya",
+   "url": "https://whc.unesco.org/en/list/576",
+   "note": "The city, founded in 1350 and destroyed in the eighteenth century."
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "reader": "sentence",
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
+  "respell": {
+   "1685": "sixteen eighty five",
+   "1324": "thirteen twenty four",
+   "1767": "seventeen sixty seven",
+   "1854": "eighteen fifty four",
+   "1901": "nineteen oh one",
+   "1857": "eighteen fifty seven",
+   "1793": "seventeen ninety three",
+   "1655": "sixteen fifty five",
+   "1350": "thirteen fifty",
+   "1686": "sixteen eighty six",
+   "1699": "sixteen ninety nine"
+  }
+ },
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "first",
+    "complete",
+    "fall",
+    "after"
+   ]
+  }
+ ],
+ "voices": [
+  {
+   "file": "voice-market.mp3",
+   "element": "voice-market",
+   "at": [
+    [
+     92,
+     -106
+    ],
+    [
+     60,
+     -80
+    ],
+    [
+     126,
+     -124
+    ]
+   ],
+   "reach": 60,
+   "volume": 0.1,
+   "pause": 3,
+   "phases": [
+    "complete"
+   ]
+  }
+ ]
+}
