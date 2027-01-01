@@ -196,6 +196,7 @@ One set of changes in the shared viewer, so every place gets them without doing 
   `public/places/surfaces/skies/` (about 250 KB, 90 KB for phones). The viewer fetches the one that fits, turns it to the sun and colours it with the sun and sky of the place. Water mirrors it. One sky is
   kept in memory (6 MB on a computer, 1.4 MB on a phone). No photograph of a sky is used. A place chooses in `site.json`, under `view` or `hours.<phase>.view`:
   `"sky": { "kind": "fair", "much": 1, "bright": 1, "tint": [1, 1, 1] }`. `fair` (the default) is a summer sky with heaped clouds; `high` has few clouds and thin veils, for dry countries.
+  Every other date shows its sky mirrored, left and right of the sun, so that the dates differ; `"mirror": true` or `false` decides it by hand.
   `"sky": false` keeps the plain drawn clouds. Nights and snow keep them too, unless they ask for a sky.
 - **Shade** (the `AO` pass). Two rings are looked at, half a metre and two and a half metres round each spot: narrow corners and whole rooms, eaves and street sides. The shade is a little warm. Grooves get darker
   and edges a little lighter. `FINISH` then lifts differences between neighbouring parts of the picture, held within 20 per cent.
