@@ -1,14 +1,14 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/angkor-wat/place.json": "aa7a9f2d51102dedcb3e7158ab195d80396fce218d07d9003ef55b8e2bd1851b",
+  "public/places/angkor-wat/place.json": "b5459d25161c2a6b7fbed69c45c8d8586ef14df5e7f11be9e5a2e90f8282a5bb",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/angkor-wat/model.mjs": "6fe6e4b0b43dd5388ba487eb7e9cee5e4dea3878f87711b632f99738d43286f3",
+  "tools/places/angkor-wat/model.mjs": "76ed3655769a281c0baea1aafd7150e2ee8ebbf43b44eb05235d88edb710eff9",
   "tools/places/angkor-wat/garden.mjs": "f12fb99f7e56abd10977f65cb29b5376878d37a67939aadcf20a386c5ae1a3b9",
   "tools/places/angkor-wat/terrain.json": "14ebcec3832febbad5affaa26af213101d9e2a7dbe92100eac4847ad23240fee",
   "public/places/angkor-wat/reliefs.json": "8e108e2522827761eb36d093de2210ba9bf30c1a227e798dbc1cc6c54fbd7860",
-  "tools/places/angkor-wat/around.mjs": "1882dd5e3d4e1d875094a2e70d74ed2ed498659119989c74446845e4dcafbd76",
+  "tools/places/angkor-wat/around.mjs": "bf40afbc2e731464ce0880767d9e417ff37ea0c07ad916af4b4e8a538bf38e1a",
   "tools/places/angkor-wat/building.mjs": "a0bcc6b9e34dad1eff7601f482403901a95e09437276825fecc60da4da4edd43",
   "tools/places/angkor-wat/captions.json": "825ffc52f35cbd7ab7d8078776b149a99827a4fec2afe5e3f1922ed163d89792",
   "tools/places/angkor-wat/captions.mjs": "90896ffcd5b99c28b136f67272d59e3b636a50cf2355e7311b5a55441e1d87fa",
@@ -18,14 +18,11 @@
   "tools/places/angkor-wat/housework.mjs": "96d8b2314c6328bde082aad74764de6dff0b3b4ff28fa7939bf2e3f50328aa3b",
   "tools/places/angkor-wat/later.mjs": "ea1f4ef3af583e9f9fe640f33b2b3318b187ac98c343bcb293f0632e7c151a26",
   "tools/places/angkor-wat/shape.mjs": "242864df0301c39a685966d73301a3b84830ded3f0cfcab6b0cfab939521d200",
-  "tools/places/angkor-wat/storywalls.mjs": "57521cc929ce0d910d48471c8aad36b0250641060310246ef01b319ad90f94e5",
-  "tools/places/angkor-wat/traces.json": "4c44f9e8151e56ab30290c51bb72e33cd6395e66f7fad80bcb03622ec78947b6",
+  "tools/places/angkor-wat/storywalls.mjs": "ffbf9619151b7737f6b01b8fe4fa213c259d1b0cd93a97e4e91eff6c40d7a770",
   "tools/places/angkor-wat/walls-battles.json": "2c2e6fc1cf397d2707671345eb12723e9c2f710ca2cca982a8e3d6f3bf9a44a3",
   "tools/places/angkor-wat/walls-hells.json": "003e0ac5e433910c7eca4b50379db427954cf4956e25c6e1a2da63e9977825cd",
   "tools/places/angkor-wat/walls-later.json": "64e4162b849658c6aa66cae0f582f51e23907d27dfac96ef5782b4cc9acd7140",
-  "tools/places/angkor-wat/walls-milk.json": "5a6d764c9e1f83ffaf3af1787ee1776e2f105ea8c8a6ef73b7553d16cf4192b3",
-  "tools/places/angkor-wat/walls-stories.json": "ea369e460fdf0abd896dfb00f593952778ee6e8c79e71b317435e6cef3356d5c",
-  "tools/places/angkor-wat/walls.json": "6ae98d5a40b436ba70b5e0c61b4e14151d727c190251c4aee73ef2d2b3fa4b92"
+  "tools/places/angkor-wat/walls-milk.json": "5a6d764c9e1f83ffaf3af1787ee1776e2f105ea8c8a6ef73b7553d16cf4192b3"
  },
  "phases": {
   "building": {
@@ -42,13 +39,13 @@
     "trees",
     "yard"
    ],
-   "triangles": 13049782,
-   "bytes": 2167776,
-   "shape": "777633654a12f01ce81132bafdfcb4fc61af423cdbe598dcf30bce460883a818",
+   "triangles": 13049746,
+   "bytes": 2167416,
+   "shape": "a158707109e9d4cb22300f19ef4e5f285f827e1d796e0c508695c352415c8a3e",
    "files": {
-    "model-building.glb": "62fae2e86ae60e1988b8b13d04ab99ba92096c31babaaca98e057d81be9ab79e",
+    "model-building.glb": "f82e56784345ff801b82419fff789ec343e89eddc71461351729939f80bddb1e",
     "walk-building.json": "69a9db4455233bd5822f2e7d39de1134cebeade1f912bd6fb61069602cbb6473",
-    "nature-building.bin.gz": "85b5b95a4ca5aa810e87e481aaab6f81daa23a3410f4c3db78477322618e8a8e"
+    "nature-building.bin.gz": "bc7d5cbef566d2d8dbc9fd16138c064a8e88a2fd23291853cf8dfd35b587f663"
    }
   },
   "complete": {
@@ -79,12 +76,12 @@
     "vishnu"
    ],
    "triangles": 18352685,
-   "bytes": 4265628,
-   "shape": "4a922cac2b90eb0439fb1694fea28058f1d0c0cb967e3e41b8b6597afda30dee",
+   "bytes": 4265632,
+   "shape": "2790c024faf7eb584a5f78f3fffb8db26f3fab515f6ad9aeaa859931d4eb29f6",
    "files": {
-    "model-complete.glb": "3df6fde6b2988bbe5428f72417e9c1c1e5192e8a7e621c937fa8d04c51022780",
+    "model-complete.glb": "b619d6bcb268b3c61b97634e8be555be0dee933db2789709dc766c6bf47f1959",
     "walk-complete.json": "d683306ac0eaaf97a6ead1f8f5fa717a46d1fe996f31080b102402a2bd973f07",
-    "nature-complete.bin.gz": "fa63b05f5899341a9bff88334347724b0e42a1241c72ea9b0c5828db2c5c0b36"
+    "nature-complete.bin.gz": "653efbc91c89c621ac285478a25578ceb53d140107971d7d50a3bd8938fbc934"
    }
   },
   "queen": {
@@ -115,12 +112,12 @@
     "words"
    ],
    "triangles": 18328311,
-   "bytes": 4231692,
-   "shape": "543894af5f33af83d82c34c06df2397916098d62ba5ae860ebc6f7e98d1d1fc3",
+   "bytes": 4231700,
+   "shape": "ef4f1d857c8fc0072b01c5a1a5cc0856ecf7b556a21ca61e35491bbe8214599d",
    "files": {
-    "model-queen.glb": "78d57ece4dca663e6ab6acb1f7d44f51d902928578771f23550e3a1f29fb3cdc",
+    "model-queen.glb": "ad6a768582e4e953bda036cf6eea0a221b725999cfe917bbcec9db71e93d24d1",
     "walk-queen.json": "c611fdd8d7233d9721c82fcb8c7c03888a161a8991e389d12517184971cbb32f",
-    "nature-queen.bin.gz": "8de7941557fe26b190b431d01138a719a54c05fc3277c26f9f11057c027850fc"
+    "nature-queen.bin.gz": "44a6fcd184661eeb66bf3424899d877dfb9120b7484c6d5473fb61d905e12895"
    }
   },
   "after": {
@@ -149,13 +146,13 @@
     "trees",
     "words"
    ],
-   "triangles": 17530581,
-   "bytes": 3807800,
-   "shape": "ce715922d90f045ca56d1655f6bab993821270ecd7e59fb50d1fcf354161797f",
+   "triangles": 17522283,
+   "bytes": 3730496,
+   "shape": "a13abafcc0862c861df0a80d30f887610a7e1dda8a8feca3aa15ad3565cdb6e3",
    "files": {
-    "model-after.glb": "0b34dfda051a13292f3226c0afb2b9b68de3b270cecd8afa7f2199d194e7ed4e",
+    "model-after.glb": "2aef11a2f1eca5a63ddae11c3776e51be1b6a7d00bf30f1572452f6fd154d40e",
     "walk-after.json": "373167412fd4c92a1bda43c0056f9fcd03e88cb833d740d42779492bfb5c56c8",
-    "nature-after.bin.gz": "b834cc3fb6c9c2d7f92499c83432c4901fbf6661460e9643ceb2013aee1cf4fd"
+    "nature-after.bin.gz": "b51c009727d851c8ea16e7438c3f849cb8f9cd3733a0f689ece51d81d319db60"
    }
   }
  }
