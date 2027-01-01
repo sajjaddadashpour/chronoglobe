@@ -10,7 +10,7 @@ export const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Ma
 export class Kit { constructor() { this.m = {}; } g(k) { return this.m[k] ||= new Geo(); } add(o, at = {}, names = {}) { for (const [k, g] of Object.entries(o.m || o)) this.g(names[k] || k).add(g, at); return this; } }
 
 export const outward = g => { for (let k = 0; k < g.n.length; k++) g.n[k] *= -1; for (let i = 0; i < g.i.length; i += 3) [g.i[i + 1], g.i[i + 2]] = [g.i[i + 2], g.i[i + 1]]; return g; };
-export const bar = (path, r, seg = 6) => outward(new Geo().bar(path, r, seg)); // a round stick, right side out
+export const bar = (path, r, seg = 6) => Geo.outward ? new Geo().bar(path, r, seg) : outward(new Geo().bar(path, r, seg)); // a round stick, right side out (plain.mjs, outward: bars are made right already)
 // A smooth sheet whose face looks up (or down): the order of its points is worked out here.
 export function lay(g, nu, nv, at, down = false) {
   const e = .02, p = at(.5, .5), a = at(.5 + e, .5), b = at(.5, .5 + e), z = (a[0] - p[0]) * (b[1] - p[1]) - (a[1] - p[1]) * (b[0] - p[0]);

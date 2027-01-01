@@ -21,7 +21,10 @@ export class Walk {
     for (const o of this.nav.bars || []) if (on(o)) { const [a, b, c, d, r] = o.l; file('bars', o, [Math.min(a, c) - r, Math.max(a, c) + r, Math.min(b, d) - r, Math.max(b, d) + r]); }
   }
   near(x, y) { return this.cells.get(Math.floor(x / CELL) * 4096 + Math.floor(y / CELL)) || { floors: [], solids: [], posts: [], bars: [] }; }
-  ground(x, y) {
+  // sail: the level of water that is travelled by boat (in the walk file of a place that has one). Where the bed lies well below it, one sits in a boat.
+  ground(x, y) { const b = this.bed(x, y), w = this.nav.sail; return w !== undefined && b < w - .4 ? w + .1 : b; }
+  afloat(p) { const w = this.nav.sail; return w !== undefined && Math.abs(p.z - w - .1) < .06 && this.bed(p.x, p.y) < w - .4; }
+  bed(x, y) {
     const { xs, ys, h } = this.nav.terrain, at = (a, v) => { let i = 0; while (i < a.length - 2 && a[i + 1] <= v) i++; return [i, Math.max(0, Math.min(1, (v - a[i]) / (a[i + 1] - a[i])))]; };
     const [i, u] = at(xs, x), [j, v] = at(ys, y); return (h[j][i] * (1 - u) + h[j][i + 1] * u) * (1 - v) + (h[j + 1][i] * (1 - u) + h[j + 1][i + 1] * u) * v;
   }

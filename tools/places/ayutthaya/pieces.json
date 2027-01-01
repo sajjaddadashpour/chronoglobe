@@ -1,0 +1,9 @@
+{
+ "_doc": "The great Buddha, for tools/places/pieces.py. buddha.py sculpts it in three states, sculptures.py turns it to the river; the folders are <out>/gilt-turned, first-turned and scarred-turned. instead: the simple figure that stands there until the fine one has loaded.",
+ "pieces": [
+  { "name": "buddha-gilt", "groups": ["buddha-gilt-head", "buddha-gilt-body"], "instead": "greatbuddha", "element": "buddha", "material": "figuregilt", "at": [257.187, -221.712, 1.95], "phases": ["complete"], "near": 400, "plain": true, "pixels": 2048, "quality": { "colour": 80, "form": 66 } },
+  { "name": "buddha-first", "groups": ["buddha-first-head", "buddha-first-body"], "instead": "greatbuddha", "element": "buddha-first", "material": "figurelime", "at": [257.187, -221.712, 2.0], "phases": ["first"], "near": 400, "plain": true, "pixels": 2048, "quality": { "colour": 80, "form": 66 } },
+  { "name": "buddha-scarred", "groups": ["buddha-scarred-head", "buddha-scarred-body"], "instead": "greatbuddha", "element": "buddha-scarred", "material": "figurelime", "at": [257.187, -221.712, 1.95], "phases": ["fall"], "near": 400, "plain": true, "pixels": 2048, "quality": { "colour": 80, "form": 66 } },
+  { "name": "buddha-now", "groups": ["buddha-gilt-head", "buddha-gilt-body"], "instead": "greatbuddha", "element": "buddha-now", "material": "figuregilt", "at": [257.187, -221.712, 1.95], "phases": ["after"], "near": 400, "plain": true, "pixels": 2048, "quality": { "colour": 80, "form": 66 } }
+ ]
+}

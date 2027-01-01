@@ -845,6 +845,49 @@ on 7 November 1455, when Joan of Arc's mother stood before the bishops (5 stops)
 - Points that lie on each other must be made one (`whole()`) before a shape is made lighter.
 - A thin collar or cloth on skin needs its light shape a centimetre out, or the lighter body hides it.
 
+## New in the shared viewer with Ayutthaya: a river that is travelled by boat
+Four small things, and a place without them is not touched:
+- `S.nav.sail = <level of the water>`: where the ground lies more than 40 cm under that level, a visitor sits in a boat instead of standing in the river (`walk.mjs`: `bed` is the ground, `ground` is where one stands or sits). One sits lower and goes faster, and the guide rows too.
+- `S.nav.boat = [x, y, turn]` and an element called `your-boat`: the visitor's own boat. It lies there until it is used, goes along under the visitor, turns slowly, rocks a little, and stays where one steps ashore (`render.mjs`, `boat`).
+- Landings are ordinary floors and ramps: a stage that floats 30 cm over the water, and a stair up the bank. `tools/places/check.mjs` walks and rows every way of the guide.
+- Other boats that move are troupes (`S.troupes`) whose figures are boats with people in them (`run-...` in `ayutthaya/sculptures.py`).
+
+More that other places may borrow, all in `tools/places/ayutthaya/`:
+- `thai.mjs`: `planks()` (a wall of single boards, each with its own grain), `scrolls()` (carved tendrils on a gable), `slope()` (a curved roof in overlapping layers; `skirt` closes the gap to the roof below), `capital()`.
+- Polished metal: give a small statue `bump: .06`. With the usual bump it looks like marble. Take its normals from the fine figure (`sculptures.py`, `both`), not from the light mesh.
+- `town.mjs`: today's houses from real outlines. Windows, frames and rails are copies of one shape, which brought one date from 22 MB down to 6.
+- `tools/places/lighter.py <place> <triangles>`: thins the figures that stand near in `people.glb` by no more than 4 mm. For a place that is over the size limit.
+- The scene does not work out world matrices by itself. A part that is moved in the browser needs `updateMatrixWorld(true)`, or it stays where it was while everything else says it moved.
+- Great boats with crews: a troupe with `long`, `reach`, `crew` and `cue` (walkers.mjs). Near by, real figures take the seats; farther off the `_far` shape has simple paddlers baked in; what is marked with ao 1 keeps the stroke. `cue` starts the clock when the visitor sets out, so that the guide can speak of what is passing. `view.finish` gives a moving shape a material of the place (gold), and `view.fleet` loads `fleet-<phase>.glb` only for the dates that need it.
+- Shapes from lib.mjs hold their points as glTF does (x, height, -y). Turn them back before sculpt.py writes them, or a boat hangs upside down under the water and only its flat parts show.
+- Do not thin a whole boat with fast_simplification: flags, umbrellas and hull sides vanish. Build a lighter one instead.
+- The guide starts to speak while the opening flight is still on its way.
+- Try the guide from the very spot where the last stop ends, leg by leg. Ways found from a nearby point can be barred.
+
+## The water's edge: plants, landings, boats and palm roofs for any place (`tools/places/waterside.mjs`)
+- `fringe(S, el, { box, ground, water, free, kinds, mats, ... })` plants a bank. Each kind grows only where it can, by the height of the ground over the water: reeds and bulrush stand in it, taro and tall grass above it, lotus, lilies, lettuce and creepers float. Give `kinds` only what grew there at that date.
+- Every leaf is a real, bent blade. Its material needs `leaf: 9` and, for the glow when the sun is behind it, `through`. In `render.mjs`, `leaf: 9` sorts leaves by their number: sort 4 means that the shape itself is the leaf, sort 5 draws three feathered sprays on one card (tamarind, neem, rain tree). A crown then needs few cards: `wood(shape, { sort: 5, farsort: 5, leaves: 5, size: .84 })`.
+- `thatch()` is a roof of palm leaf whose strips hang free; `ayutthaya/thai.mjs`, `palmroof()`, shows a whole one with its ridge.
+- `stagework({ x0, x1, y0, y1, z, open })` turns a plain floating stage into a landing: posts with a turned head, rope round them, beams, an edge board, jars, baskets and a fish trap. `jetty`, `plank`, `liftnet`, `trap`, `stakes` and `coil` are the rest. Nobody recorded these at Bang Kaja, so there they are marked as an illustration.
+- Look whether the stage lies clear of the mud: the bank can rise through the boards. `landing()` in `ayutthaya/temple.mjs` lengthens the stair until it does.
+- Roof tiles that face inward are easy to miss: one sees the boards under them and dark gaps. `lay()` finds the way a sheet faces from two points near its middle, so a sheet must be smooth there, never a jump from one edge to the other.
+- A plain `Geo.bar()` has its faces inside out unless `outward()` was called.
+
+## Ayutthaya: sources and what still needs checking
+
+Ayutthaya, the old capital of Siam, at the river corner of Bang Kaja, south-east of the city island: the morning of 4 November 1685, when the King passed with his golden boats (11 stops, told first), 1324, before the city (4 stops), April 1767, after the fall (5 stops), and today (6 stops). Visitors go by boat. One question runs through it: who keeps a city when the city is gone? One great Buddha sits at Wat Phanan Choeng at all four dates.
+
+- The place: river banks, fort, temple and today's houses after OpenStreetMap (© OpenStreetMap contributors, ODbL) and Overture Maps; heights after Copernicus DEM GLO-30, smoothed. The river ran otherwise before 1857, so today's map is not a map of 1685. Where the old banks lay is a guess.
+- The fort Pom Phet, the walls and the Buddha's measures: the pages of History of Ayutthaya, and for 1655 the words of Gijsbert Heeck quoted there. 1324: first entry of the Luang Prasoet chronicle. Markets and raft houses: the "Description of Ayutthaya" (Chris Baker), which was written from memory after 1767, so they are marked as debated. All sources are in `place.json`.
+- 4 November 1685: the journals of the Abbe de Choisy (more than 200 boats, about 200,000 people who bow) and of Father Tachard (159 boats, their order, windows shut; he dates it 28 October), read in French with an automatic reader. Which bends the King passed is not recorded: that he passes Bang Kaja is our choice. We show about a third of the boats, with fewer paddlers, and nobody sees the King, as nobody was allowed to look at him.
+- The city from the air (`capital.mjs`): the great temples stand where their ruins stand, after our own reading of the map, and were not measured again; their heights are rough, and every small temple, house and garden is a guess.
+- Everything is modelled by us (`barges.mjs` the King's boats, `buddha.py` and `sculptures.py` the figures, `temple.mjs` the halls, `fort.mjs`, `boats.mjs`, `town.mjs`, `afar.mjs`, `people.py` 20 people, `life.mjs` who is where, `music.py`, `voices.py`). No photograph or scan is in the model. Our Buddha is our own and copies no real image; the small ones too.
+- Thai law (the Act of 1961 as amended in 1992) speaks of copies of listed antiquities. We read it as not touching a free rebuild with our own sculptures. That is our reading, not legal advice, and a courtesy letter went to the Fine Arts Department on 1 January 2027, not answered yet.
+- Respect: nobody stands on or above a Buddha, and the tears of 1767 are told as what people said. The siege is told without villains, and the last word at 1767 belongs to the people who were led away and to the village in Myanmar where their families still keep the memory.
+- Guesses: which way the hall faced in 1685, the hall itself before 1767, the scaffold of 1324, how the temple looked in 1767, where the market lay, the colours of the boats, every face and every house.
+- The murmur is made of Siamese-like syllables without sense, spoken by Chinese voices of a free model, because no free Siamese voice was found. No speaker of Thai has heard it, nor the Thai names in the guide. The music is ours and follows no Siamese piece.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
+
 ## Where every copy stands (`stock` in `render.mjs`)
 Trees, stones and houses that repeat are stored once and drawn many times. Which copies are drawn near, far or not at all changes as the visitor moves.
 - Where a copy stands goes to the graphics card once, as one picture of numbers (`tStock`). While the visitor moves only the numbers of the copies change (`ids`), and only those that differ. Before, every list of positions was written again: 13,551 writes and 56 MB in one flight of 77 pictures; now 159.

@@ -222,6 +222,9 @@ KINDS = [limestone, polished, masonry, ashlar, plaster, mudbrick, cedar, earth, 
 TONE = {'earth': (.52, .415, .285), 'mudbrick': (.52, .405, .265), 'plaster': (.76, .715, .62), 'cedar': (.50, .345, .245), 'steppe': (.42, .37, .19)}  # the pale yellow earth of the plain; whitewash; plain wood
 
 
+QUALITY = [78, 66, 66, 42]  # colour, the two slopes, hollows: a place with many large shapes may pack its pictures harder
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     tar = T.scans()
@@ -247,9 +250,9 @@ def main():
             form[k, s] = np.clip(a, 0, 1) * 255 + .5
         meta.append({'name': fn.__name__, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))]})
         print(fn.__name__, meta[-1], 'slope', round(float(sx.std()), 3), flush=True)
-    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=78, method=5)
+    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=QUALITY[0], method=5)
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):
-        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(66, 66, 42)[k], method=5)
+        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=QUALITY[k + 1], method=5)
     Image.fromarray(np.concatenate(T.STONES).astype(np.uint8)).save(os.path.join(OUT, 'stones.webp'), lossless=True, method=6)
     with open(os.path.join(OUT, 'surfaces.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'_doc': 'Written by tools/places/changan/surfaces.py. Do not edit.', 'px': N, 'layers': meta}, fh, indent=1)

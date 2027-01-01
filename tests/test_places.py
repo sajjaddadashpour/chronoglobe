@@ -178,11 +178,11 @@ class Models(unittest.TestCase):
             stones = f'{s}/surfaces' if load(s, 'light.json').get('view', {}).get('surfaces') else 'surfaces'  # a place may bring its own
             large, small = {**folder(stones), **folder(s)}, {**folder(f'{stones}/small'), **folder(f'{s}/small')}
             self.assertEqual({f for f in small if not f.endswith('.glb')}, {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
-            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'afar-', 'light-', 'nature-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
+            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'afar-', 'fleet-', 'light-', 'nature-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
             small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-', 'crew-'))}
             for ph in load(s)['phases']:
                 fine = f'fine-{ph["id"]}.webp'
-                own = sum(large[f] for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json')) + large.get(f'nature-{ph["id"]}.bin.gz', 0) + large.get(f'afar-{ph["id"]}.glb', 0)
+                own = sum(large[f] for f in (f'model-{ph["id"]}.glb', f'light-{ph["id"]}.bin.gz', f'walk-{ph["id"]}.json')) + large.get(f'nature-{ph["id"]}.bin.gz', 0) + large.get(f'afar-{ph["id"]}.glb', 0) + large.get(f'fleet-{ph["id"]}.glb', 0)
                 full, phone = own + sum(shared.values()), own + small_own.get(fine, 0) + sum({**shared, **small}.values())
                 self.assertLess(full, 19e6, ph['id'])
                 self.assertLess(large.get(fine, 0), 2e6, ph['id'])  # the light for every spot follows once the visitor is inside
@@ -191,8 +191,16 @@ class Models(unittest.TestCase):
                     print(f'{s}: {full / 1e6:.1f} MB, on a phone {phone / 1e6:.1f} MB')
             self.assertLess(sum(n for f, n in large.items() if f.endswith('.mp3')), 1.5e6)
             near = {f: n for f, n in large.items() if f.startswith('piece-')}  # showpieces come when a visitor walks up to them
-            self.assertLess(sum(near.values()), 11e6)
-            self.assertLess(sum({**near, **small_own}.get(f, 0) for f in near), 4.2e6)
+            plan = os.path.join(ROOT, 'tools', 'places', s, 'pieces.json')
+            made = []
+            if os.path.exists(plan):
+                with open(plan, encoding='utf-8') as fh:
+                    made = json.load(fh)['pieces']
+            for ph in [x['id'] for x in load(s)['phases']]:  # a visitor fetches the showpieces of the date one walks in, and no others
+                mine = [q for q in made if ph in q['phases']]
+                here = [f for f in near if not made or any(f == f'piece-{q["name"]}.glb' or f.startswith(tuple(f'piece-{g}-' for g in q['groups'])) for q in mine) and ('-light-' not in f or f.endswith(f'-light-{ph}.webp'))]
+                self.assertLess(sum(near[f] for f in here), 11e6, ph)
+                self.assertLess(sum({**near, **small_own}[f] for f in here), 4.2e6, ph)
             for c in load(s).get('crews', []):  # a company of figures, fetched near its building
                 crew = {f: n for f, n in large.items() if f.startswith(f'crew-{c["name"]}')}
                 self.assertEqual(len(crew), 3, c['name'])

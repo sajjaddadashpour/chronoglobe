@@ -801,6 +801,25 @@
    "pr": null
   },
   {
+   "id": "2027-01-01-ayutthaya",
+   "date": "2027-01-01",
+   "kind": "addition",
+   "summary": "Ayutthaya, the old capital of Siam, is on the map with a 3D walk at the river corner of Bang Kaja: 1324, 1685, 1767 and today. It opens on 4 November 1685, when two French visitors saw the King pass with his golden boats. One great Buddha stands at all four dates. It is the first 3D walk in Thailand, and the first in which visitors cross a river by boat.",
+   "places": [],
+   "years": [],
+   "sites": [
+    "Ayutthaya"
+   ],
+   "sources": [
+    "The Luang Prasoet chronicle, translated by O. Frankfurter, \"Events in Ayuddhya\", Journal of the Siam Society 6.3 (1909), opened 2027-01-01: https://thesiamsociety.org/wp-content/uploads/2020/02/JSS_006_3b_Frankfurter_EventsInAyuddhyaChulasakaraj686to966.pdf",
+    "Tricky Vandenberg, \"Wat Phanan Choeng\", History of Ayutthaya, opened 2027-01-01: https://www.ayutthaya-history.com/wat-phanan-choeng.html",
+    "Chris Baker, \"Final Part of the Description of Ayutthaya\", Journal of the Siam Society 102 (2014), opened 2027-01-01: https://so06.tci-thaijo.org/index.php/pub_jss/article/download/158166/114582/433160",
+    "Abbe de Choisy, Journal du voyage de Siam, 4 November 1685, opened 2027-01-01: https://memoires-de-siam.net/ambassade85/choisy/choisy_novembre85.html",
+    "UNESCO World Heritage Centre, Historic City of Ayutthaya, opened 2027-01-01: https://whc.unesco.org/en/list/576"
+   ],
+   "pr": 118
+  },
+  {
    "id": "2026-12-30-todaiji",
    "date": "2026-12-30",
    "kind": "addition",

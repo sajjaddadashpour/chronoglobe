@@ -1116,5 +1116,18 @@
 "url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
 "desc": "Cathedral of Paris, on an island in the Seine, France",
 "curated": "Notre-Dame de Paris"
+},
+{
+"title": "Ayutthaya",
+"qid": "Q1025100",
+"lat": 14.34778,
+"lng": 100.56056,
+"start": 1351,
+"end": 1767,
+"approx": true,
+"img": "Wat Chaiwatthanaram 3, Ayutthaya, Thailand.jpg",
+"url": "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park",
+"desc": "Old capital of Siam, on an island between rivers, Thailand",
+"curated": "Ayutthaya Historical Park"
 }
 ]

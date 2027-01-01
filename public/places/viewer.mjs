@@ -225,7 +225,7 @@ function glide(dt) {
   if (performance.now() / 1000 - m.looked < 2.5) { if (!m.pts.length) moving = null; } // the visitor is looking about: walk on, leave the head alone
   else if (!m.pts.length) { const [x, y, z] = m.stop.look, a = Math.atan2(x - me.x, y - me.y), b = tilt(z, Math.hypot(x - me.x, y - me.y)); turnTo(a, ease); pitch += (b - pitch) * ease; if (Math.abs(Math.sin((a - yaw) / 2)) < .12 && Math.abs(b - pitch) < .2) m.near = true; if (Math.abs(Math.sin((a - yaw) / 2)) < .004 && Math.abs(b - pitch) < .005) moving = null; }
   if (!m.pts.length) return;
-  for (let left = m.speed * dt; left > 0 && m.pts.length;) { const [x, y, z] = m.pts[0], d = Math.hypot(x - me.x, y - me.y); if (d <= left) { me = { x, y, z }; left -= d; m.pts.shift(); } else { const k = left / d; me = { x: me.x + (x - me.x) * k, y: me.y + (y - me.y) * k, z: me.z + (z - me.z) * k }; left = 0; } }
+  for (let left = m.speed * dt * (row() ? 1.5 : 1); left > 0 && m.pts.length;) { const [x, y, z] = m.pts[0], d = Math.hypot(x - me.x, y - me.y); if (d <= left) { me = { x, y, z }; left -= d; m.pts.shift(); } else { const k = left / d; me = { x: me.x + (x - me.x) * k, y: me.y + (y - me.y) * k, z: me.z + (z - me.z) * k }; left = 0; } }
   if (performance.now() / 1000 - m.looked < 2.5) return; const ahead = m.pts.find(([x, y]) => Math.hypot(x - me.x, y - me.y) > 3.5); if (ahead) turnTo(Math.atan2(ahead[0] - me.x, ahead[1] - me.y), ease); pitch += (.06 + (ahead ? Math.atan2(ahead[2] - me.z, Math.hypot(ahead[0] - me.x, ahead[1] - me.y)) * .8 : 0) - pitch) * ease; // on a stair the eyes follow the steps, down or up
 }
 
@@ -279,11 +279,13 @@ canvas.addEventListener('pointermove', e => { const f = fingers.get(e.pointerId)
 const up = e => { const f = fingers.get(e.pointerId); fingers.delete(e.pointerId); if (f?.stick) { stick = null; $('stick').hidden = true; } if (f && !f.far && e.type === 'pointerup' && performance.now() - f.t < 600) pick(e.clientX, e.clientY); };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 const ray = new THREE.Raycaster(); function pick(x, y) { if (!phase || fly || !view.group) return; ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera); const h = ray.intersectObjects(models[phase.id].userData.parts.filter(m => m.visible || m.userData.stirs), false)[0]; if (h && tapped(h.point)) return; ringed = null; dirty = true; h ? showElement(h.object.userData.element) : $('card').hidden = true; }
-function step(dt, real = dt) { move(dt, real); settled(); }
+const row = () => !!walk?.afloat(me); // on a river that is travelled by boat (nav.sail), one sits lower and goes faster
+function step(dt, real = dt) { const was = me; move(dt, real); if (walk?.nav.boat) { const on = !fly && row(), dx = me.x - was.x, dy = me.y - was.y; if (on) { if (Math.hypot(dx, dy) > .001) course = Math.atan2(dy, dx); view.boat(me.x, me.y, course ?? Math.PI / 2 - yaw, dt, still); dirty = true; } } settled(); }
+let course = null;
 function move(dt, real) { // real: the time that truly passed, so that a guided walk and the flight take no longer on a slow computer
   if (fly) sink(real); if (moving) { glide(real); dirty = true; return; } const K = c => keys.has(c) ? 1 : 0, turn = K('ArrowRight') + K('KeyE') - K('ArrowLeft') - K('KeyQ'); if (turn) { yaw += turn * dt * 1.6; dirty = true; }
   if (fly) return; let f = K('KeyW') + K('ArrowUp') - K('KeyS') - K('ArrowDown') - (stick?.dy || 0), s = K('KeyD') - K('KeyA') + (stick?.dx || 0); const l = Math.hypot(f, s); if (l < .08) return; if (l > 1) { f /= l; s /= l; }
-  const v = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 9 : 4.2) * dt, n = Math.ceil(v / .15), dx = (Math.sin(yaw) * f + Math.cos(yaw) * s) * v / n, dy = (Math.cos(yaw) * f - Math.sin(yaw) * s) * v / n; for (let i = 0; i < n; i++) me = walk.move(me, dx, dy); dirty = true;
+  const v = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 9 : 4.2) * dt * (row() ? 1.7 : 1), n = Math.ceil(v / .15), dx = (Math.sin(yaw) * f + Math.cos(yaw) * s) * v / n, dy = (Math.cos(yaw) * f - Math.sin(yaw) * s) * v / n; for (let i = 0; i < n; i++) me = walk.move(me, dx, dy); dirty = true;
 }
 // ---------- arriving from above ----------
 // A place may show itself whole before the walk: with `above` in a time's `start` (place.json) the visit opens high over it, behind the card, and once the
@@ -314,7 +316,7 @@ function aloft(z) {
 // Guided stops may ask for a longer lens; it eases in on arrival and out again as soon as the visitor moves on.
 function lens(dt) { const s = tour && !tour.strayed && !(moving && moving.pts.length) ? trail()[tour.i] : null, want = tour?.show?.lens || s?.lens, goal = s && want && innerWidth > innerHeight ? want : 1, d = goal - view.zoom; if (Math.abs(d) < .002) return; view.lens(Math.abs(d) < .006 || still ? goal : view.zoom + d * (1 - Math.exp(-dt * 2.2))); dirty = true; }
 let last = 0, eye = null, ratio = 1, slow = 0, calm = 0, wide = 0, tall = 0, later = 0;
-function draw(busy = false, dt = 1 / 60, real = dt) { eye = eye === null || Math.abs(me.z - eye) > 2.5 ? me.z : eye + (me.z - eye) * (1 - Math.exp(-dt * 20)); if (Math.abs(me.z - eye) > .004) busy = true; view.eye = !fly && !moving && tour && !tour.strayed && trail()[tour.i]?.eye || 1; const more = view.draw({ ...(fly ? aloft(eye + EYE) : { x: me.x, y: me.y, z: eye + EYE, yaw, pitch }), moving: busy, dt, real, ink: evidence ? .8 : 0, time: still ? 7 : performance.now() / 1000 % 3600 }); point(); return busy || more; }
+function draw(busy = false, dt = 1 / 60, real = dt) { const low = me.z - (row() ? .58 : 0); eye = eye === null || Math.abs(low - eye) > 2.5 ? low : eye + (low - eye) * (1 - Math.exp(-dt * (row() ? 5 : 20))); if (Math.abs(low - eye) > .004) busy = true; view.eye = !fly && !moving && tour && !tour.strayed && trail()[tour.i]?.eye || 1; const more = view.draw({ ...(fly ? aloft(eye + EYE) : { x: me.x, y: me.y, z: eye + EYE, yaw, pitch }), moving: busy, dt, real, ink: evidence ? .8 : 0, time: still ? 7 : performance.now() / 1000 % 3600 }); point(); return busy || more; }
 function frame(t) {
   requestAnimationFrame(frame); const gap = t - last, dt = Math.min(.05, gap / 1000); last = t; if (!phase || document.hidden || window.__hold || lost || !view.group) return; const real = Math.min(1, gap / 1000); dirty = false; step(dt, real); lens(dt); const trial = fly?.tries > 0 && !$('intro').hidden; if (trial) { fly.tries--; dirty = true; } const busy = dirty;
   // A slow device gets a slightly softer picture, once or twice, and keeps it. Going back and forth would show as a flash each time.
