@@ -718,6 +718,17 @@
    "pr": null
   },
   {
+   "id": "2026-12-30-notre-dame",
+   "date": "2026-12-30",
+   "kind": "addition",
+   "summary": "Notre-Dame de Paris is on the map with a 3D walk through the cathedral while it was being built: a June afternoon in 1258, four months after the first stone of its new south front, with the building yard, the painted front, the choir screen that was broken up in the early 1700s, and the town on the island. It can also be walked in 1182, when only the choir was ready, and today. The map's first year, 1163, is the traditional one; the work may have begun a few years earlier.",
+   "places": [],
+   "years": [],
+   "sites": ["Notre-Dame de Paris"],
+   "sources": ["Mapping Gothic / Media Center for Art History, Columbia University, “Paris, Cathédrale Notre-Dame”, opened 2026-12-30: https://mcid.mcah.columbia.edu/node/64284", "Marcel Aubert, La cathédrale Notre-Dame de Paris, Paris (public domain), opened 2026-12-30: https://archive.org/download/lacathdraleno00aube/lacathdraleno00aube.pdf", "French Ministry of Culture, “Deux découvertes archéologiques majeures à Notre-Dame de Paris”, 2022 (in French), opened 2026-12-30: https://www.culture.gouv.fr/Regions/DRAC-Ile-de-France/Actualites/Actualite-a-la-une/Deux-decouvertes-archeologiques-majeures-a-Notre-Dame-de-Paris", "CNRS on L’Héritier and others, PLOS ONE, 2023: iron in Notre-Dame, opened 2026-12-30: https://www.cnrs.fr/en/notre-dame-first-gothic-cathedral-make-massive-use-iron"],
+   "pr": null
+  },
+  {
    "id": "2026-12-29-shushtar",
    "date": "2026-12-29",
    "kind": "addition",
@@ -787,6 +798,23 @@
    "years": [-323, -300, -200, 700, 1100, 1200, 1279, 1300],
    "sites": [],
    "sources": ["UNESCO, Cahokia Mounds, opened 2026-12-29: https://whc.unesco.org/en/list/198/", "Wikipedia, Cahokia, opened 2026-12-29: https://en.wikipedia.org/wiki/Cahokia", "Metropolitan Museum, Central America 1000 BC to AD 1, opened 2026-12-29: https://82nd-and-fifth.metmuseum.org/toah/ht/04/cam.html", "Metropolitan Museum, Mexico AD 500 to 1000, opened 2026-12-29: https://metmuseum.org/toah/ht/06/cam.html", "Wikipedia, Teotihuacan, opened 2026-12-29: https://en.wikipedia.org/wiki/Teotihuacan", "Metropolitan Museum, Central and Southern Andes AD 500 to 1000, opened 2026-12-29: https://metmuseum.org/toah/ht/06/sac.html", "Wikipedia, Wari culture, opened 2026-12-29: https://en.wikipedia.org/wiki/Wari_culture"],
+   "pr": null
+  },
+  {
+   "id": "2026-12-30-todaiji",
+   "date": "2026-12-30",
+   "kind": "addition",
+   "summary": "Todaiji in Nara is on the map with a 3D walk: the casting of the Great Buddha in 748, the day his eyes were painted in 752, and today. It is the first 3D walk in Japan.",
+   "places": [],
+   "years": [],
+   "sites": [
+    "Tōdai-ji"
+   ],
+   "sources": [
+    "Study of the eye-opening ceremony, with the counts of people, opened 2026-12-30: https://tsurumi-u.repo.nii.ac.jp/record/314/files/B24_02_04.pdf",
+    "Todaiji, pamphlet of the temple, opened 2026-12-30: https://www.todaiji.or.jp/pdf/panflet.pdf",
+    "Wikipedia, the Great Buddha Hall, opened 2026-12-30: https://ja.wikipedia.org/wiki/東大寺大仏殿"
+   ],
    "pr": null
   },
   {

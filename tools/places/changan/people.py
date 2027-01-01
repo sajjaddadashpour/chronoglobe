@@ -311,7 +311,7 @@ def build(name, who):
         np.save(f, r)
         return r
     near = np.unique(body[(body < INNER).all(1)])
-    if who.get('carry') in ('lute', 'pipe'):  # forearms held in front of the chest do not widen the skirt
+    if who.get('carry') in ('lute', 'pipe') or who.get('slim'):  # forearms held in front of the chest do not widen the skirt
         near = near[np.abs(B.v[near, 1]) < .17]
     near = P[near]
     near = near[(np.abs(near[:, 2] - zb) < .02) & (np.abs(near[:, 1]) < .19)]

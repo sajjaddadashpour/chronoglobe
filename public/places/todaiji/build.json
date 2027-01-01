@@ -1,0 +1,149 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/todaiji/place.json": "a68089e58f8cc4766a619de2eee0186353c2b6812cd3d397ecbeb89c1d9cf772",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/todaiji/model.mjs": "b680a13be811da6a9cac08dcc7b0b96b6dd893444768e4098ac4ef30cbe60613",
+  "tools/places/todaiji/terrain.json": "ab9cabe6a2ea2aa9ccb10cd7033e08aaebc75cf78c14cd3d3ae1c5e3605cfa28",
+  "public/places/todaiji/reliefs.json": "4167a511fea82f15a7958c86c967ea56b3084a4405c91ac859fc87e6339fc3ed",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/todaiji/afar.mjs": "e490a668eedf4e7e3aaacd9565b2ba53273d8c2fe948c5f3f0905c2cd1b8869e",
+  "tools/places/todaiji/cordline.mjs": "b02d110389476c140e51ecc6a4db4d36d920cda8c5a15f9dde9b7ec71091089b",
+  "tools/places/todaiji/court.mjs": "670e51fc5d5639bb381c249895cfbe770fa3e736f5b709fb44938b1148e2e1a7",
+  "tools/places/todaiji/curls.json": "264fca2c707fb86fa4c010cbd939e0b390bf2a2c65c9faa2b7fb5ddd9e5a0ade",
+  "tools/places/todaiji/hall.mjs": "d2304e78195b50ece7cd2495fd8a7e60c5171caacee50f88ea62a61e3ec9f5d6",
+  "tools/places/todaiji/land.mjs": "728a8660198edbc030b40dde28fbc239476253afd99f101096b3b1d7393cd998",
+  "tools/places/todaiji/life.mjs": "7c324c8dc2af1516e7003da18fa3d7027b3dc7480ece6349bd50fb785a415c1a",
+  "tools/places/todaiji/outline.json": "596c9d8ecaf985a39f07cee4b17e0863220dab764766d6b78234408a29848f24",
+  "tools/places/todaiji/pieces.json": "98a958be47926d86b1c862f76c30e368dc5beffe7e8b0825207c4ea0ab4444c1",
+  "tools/places/todaiji/things.mjs": "62b5bd508c84deed5d852ef6bc84eccb0de745fcf5f3737c4ff91c25ccfdd947",
+  "tools/places/todaiji/trees.mjs": "0dd52859a7ad1d53e926dc3accdb80e559d726bc1e57084f8843c79933e9896c",
+  "tools/places/todaiji/winter.mjs": "a389946455a81c1a08a0e4c03ed98a5011b0a34aa2d93dd437327678d3d1a300",
+  "tools/places/todaiji/yard.mjs": "a7e30836938f38af5564408bb74d12185a2cd00b3f0baec0e7d711098300509f",
+  "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8",
+  "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
+ },
+ "phases": {
+  "building": {
+   "elements": [
+    "bank",
+    "buddha-clay",
+    "clutter",
+    "eaters",
+    "furnaces",
+    "hokkedo",
+    "land",
+    "meal",
+    "mould",
+    "planting",
+    "scaffold",
+    "sheds",
+    "stores",
+    "timber-yard",
+    "workers"
+   ],
+   "triangles": 15603322,
+   "bytes": 3502152,
+   "shape": "572be8ac9adccc33053ec9748b5f5655a9643454053cadac6b4c97b822e978ff",
+   "files": {
+    "model-building.glb": "6d26cd18bc7e456fad4b5a23f286970beb7067d2bc4b556036219951cff4fce9",
+    "walk-building.json": "e205139305de2754062506926d36369ef1d12bcd58883ed67dc0082a5338450a",
+    "afar-building.glb": "1e5c9cf279039e6aa8145ba16356a6a54973997fbc35703e7d827e9179e2b233",
+    "nature-building.bin.gz": "a8983b5cbf44b05d29d21c4fa0754608211465789317485e9483c1ba7b7c9a5b"
+   }
+  },
+  "complete": {
+   "elements": [
+    "altar",
+    "banners",
+    "brush",
+    "buddha",
+    "chairs",
+    "cord",
+    "corridors",
+    "dancers",
+    "hall",
+    "hall-height",
+    "healers",
+    "hokkedo",
+    "land",
+    "lantern",
+    "lotus",
+    "medicine",
+    "middle-gate",
+    "monks",
+    "offerings",
+    "painter",
+    "people",
+    "planting",
+    "stage",
+    "west-tower"
+   ],
+   "triangles": 18965026,
+   "bytes": 5069652,
+   "shape": "e3a5330c2bf749374410d27f0a923a43ea87c4f2f18dc0e38bfc1c85fbfa31bc",
+   "files": {
+    "model-complete.glb": "6cdd18f358c2c14183ad7694c9208fa885379ea93d87e8390d2f13d635cea062",
+    "walk-complete.json": "cd10f7e8150b59ae9a696d6bdb32cc438b574782536885637fa9d72d5cfa23e1",
+    "afar-complete.glb": "15e94d1a03f5f64c6380c71519acf254d9662d419c48718c6d7e70e183250d9b",
+    "nature-complete.bin.gz": "01359cee4b400db1f70a909c17e83bfb2b94ec532d789b83a69e1d449a2a0a5b"
+   }
+  },
+  "snow": {
+   "elements": [
+    "animals",
+    "beggars",
+    "buddha-snow",
+    "founders",
+    "gifts",
+    "hokkedo",
+    "huts",
+    "land",
+    "lantern-snow",
+    "lotus-snow",
+    "old-base",
+    "planting",
+    "poet",
+    "repair-yard"
+   ],
+   "triangles": 14449588,
+   "bytes": 3116664,
+   "shape": "da55e9f069f5adb20f799281f3086bf422c0ab3986d0a5fb38f3bd4ffa496b60",
+   "files": {
+    "model-snow.glb": "c19eb6fb08c07c661894d6f5294cef90c8d0ef1d7c6e100b651f9c8f16e43071",
+    "walk-snow.json": "24e2b1f09484f1af14162dc8c3eef38b8eeb65f9a23294e12c4ff8c22863763c",
+    "afar-snow.glb": "3117171725f66f9dcf4eed2ffa2bb71c2a108a6a7f192a4755326ae09d17b2dd",
+    "nature-snow.bin.gz": "e6a154db998e81538e2e50590692a6a7394262fe31fcdcc43c7229661eb9e097"
+   }
+  },
+  "after": {
+   "elements": [
+    "altar-now",
+    "animals",
+    "buddha-now",
+    "corridors-now",
+    "gate-now",
+    "hall-now",
+    "halo",
+    "hokkedo",
+    "hole",
+    "land",
+    "lantern-now",
+    "lotus-now",
+    "nigatsudo",
+    "planting",
+    "visitors"
+   ],
+   "triangles": 17975332,
+   "bytes": 5594332,
+   "shape": "39360019aca0ba83295f1072a71db9f09173501a7b45944f1b15371ec4b7edd8",
+   "files": {
+    "model-after.glb": "0e7c697ca781730d6b7d70e849b40a5dcd2e867f25aa9a32c8eec4b0fdf1508c",
+    "walk-after.json": "b1ea69a33bbe1464b98406b58c2de4cb4a081928c9b8c2fef87705fac44fdf43",
+    "afar-after.glb": "991a8a5ee6e0840d986c11451de409c20cbb1a988476f5ce191f5f721b0a9887",
+    "nature-after.bin.gz": "f75e56774bb4ff15b03fc44dbaa58d5fc0b33b58a6eab3e886e9d7a3c6e3d594"
+   }
+  }
+ }
+}

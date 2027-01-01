@@ -43,12 +43,13 @@ def pack(name):
 
 
 def frame(sex, age, kin=None, muscle=0., weight=0., proportions=.6):
-    """The large shapes of one person: age 0 young .. 1 old; kin: shares of MakeHuman's three heads, as {'caucasian': .7, 'african': .3};
+    """The large shapes of one person: age -1 a child of about ten, 0 young .. 1 old; kin: shares of MakeHuman's three heads, as {'caucasian': .7, 'african': .3};
     muscle and weight from -1 (little) to 1 (much), 0 is average. For Body(), together with the small shapes of the face."""
     kin = kin or {'caucasian': 1}
-    out = {f'macrodetails/{k}-{sex}-{a}': v * w for k, v in kin.items() for a, w in (('young', 1 - age), ('old', age))}
+    ages = (('young', 1 - age), ('old', age)) if age >= 0 else (('young', 1 + age), ('child', -age))
+    out = {f'macrodetails/{k}-{sex}-{a}': v * w for k, v in kin.items() for a, w in ages}
     three = lambda x, word: {'min' + word: max(0, -x), 'average' + word: 1 - abs(x), 'max' + word: max(0, x)}
-    for a, wa in (('young', 1 - age), ('old', age)):
+    for a, wa in ages:
         for m, wm in three(muscle, 'muscle').items():
             for w, ww in three(weight, 'weight').items():
                 k = wa * wm * ww

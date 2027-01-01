@@ -1,21 +1,22 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/machu-picchu/place.json": "ac3e35e8b4f9d88c27391e6946c35ecdcfaeb700c09a8cd2dc3aea7b258779c4",
+  "public/places/machu-picchu/place.json": "22794385f3227ec04cae48f5c18d18a3334af4b74d3247cce631dd12abba8ab0",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/machu-picchu/model.mjs": "d0f98b3de523086c89dc31cf4f07f98ea3d0f0ccea3c1577a61665f25e90c5cd",
+  "tools/places/machu-picchu/model.mjs": "73280a30333d08136f492e2b676a0c9a9c9174cfe333bccbc1cbbac4873bbe6e",
   "tools/places/machu-picchu/terrain.json": "679ee18a44b67ef92c7e9922722bf2b8338714fb26f6819caac7d0ffd454b138",
   "public/places/machu-picchu/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/machu-picchu/before.mjs": "681a7bdf032819edb01b8efc98cb64779ea9f007227346840fde1abd147b81fb",
+  "tools/places/machu-picchu/before.mjs": "f5f98f178a83d6cbb9856e3eb386e40c443a53c05b03ef8ecae6cca25df0dd7e",
+  "tools/places/machu-picchu/hills.mjs": "33bc75d98e2d746ba31c5badf0f1dcf17bd8b892939184cdbe3496d4454a90eb",
   "tools/places/machu-picchu/houses.mjs": "4bbe6c85c9b7a300a4aa813922c0e7c0cd96eef5c423f715853dea8554cf711f",
-  "tools/places/machu-picchu/land.mjs": "6eb8dc089882a360ce9447d1e47262390601bd03088b55c90ee6635ec0ae1077",
+  "tools/places/machu-picchu/land.mjs": "ad0efd701a6753cc8a1fc05959f7b52e119cff26084dd5b8afaf50e3b1e9b708",
   "tools/places/machu-picchu/life.mjs": "d9172e2e060b92219b1821718e617b5c581fea426f241bc77b8b78286ec884b9",
   "tools/places/machu-picchu/masonry.mjs": "ae02452a865783235ba1977fce77890702c57162a7811649e9b33cdfb208ecf0",
   "tools/places/machu-picchu/plan.json": "359f503bc4b4ec1a51b6cf8fee317c3b79c8e72aca8949bb9de182994e4883d7",
   "tools/places/machu-picchu/plants.mjs": "0c819dd5b6b4d92529ed88fe085a3204c4fa33d6dfbbce08cb22b0e8ee9fdff8",
-  "tools/places/machu-picchu/relief.json": "ad67880feee688af85513550385fca4b3392831e34ef08c4e6e1bd8cac7856a7",
+  "tools/places/machu-picchu/relief.json": "7fc46cf5ae6c561f547e2ac820a9b7d2e93cdec7b95f2a4da7da42372b3623f7",
   "tools/places/machu-picchu/rocks.mjs": "c36e963151ed79c02e0ee3ab6e86c6a50fc57c21eb870e15db0db55d7dfbcabc",
   "tools/places/machu-picchu/rooms.mjs": "f361f64253f1214b699dcfa72129ca5a485dc49292250a183a1d44128309244a",
   "tools/places/machu-picchu/temples.mjs": "17d3b26a693b92eb912af38e26c9c12d965a963845573df3ef370b7870ebfb54"
@@ -31,12 +32,12 @@
     "spring",
     "traces"
    ],
-   "triangles": 16124923,
-   "bytes": 2430420,
-   "shape": "df7818c9530c051068ce51196afaf7b0c829397e2be6fe11852b63b7b8c421e3",
+   "triangles": 37672434,
+   "bytes": 2569312,
+   "shape": "70c237d7f7ff01a10073d3af701b03202acd395baffbe97470a851903a7d775b",
    "files": {
-    "model-before.glb": "8a0d7b9e06b723cbd97762ca27a679df36bacf736c0254e5bed4f98f55914bc0",
-    "walk-before.json": "07d48f798dda1ab06ad940e8c9cc74feed610cd2108d2ab272a1ded6840630e1",
+    "model-before.glb": "54a3daa1bd55d4efedc5f13a00491c8f0b0a792415da1c2c8cea7d8e08f19bfe",
+    "walk-before.json": "b998997cddffc1964727bc34e0ca0b243e294c0af8f6a83fa7952649a8484c51",
     "nature-before.bin.gz": "b01717a2f5267f9e69cdd8cb4a03bdabcb7e23cc342eb5a5f2838ceb6aad3827"
    }
   },
@@ -55,7 +56,6 @@
     "household",
     "intihuatana",
     "lower",
-    "mountains",
     "north",
     "people",
     "priest",
@@ -74,11 +74,11 @@
     "ways",
     "windows"
    ],
-   "triangles": 11913393,
-   "bytes": 8407140,
-   "shape": "d15dff6c44b630e6e170e14a130343bc524acdd8cf98036d88ed02a83160d585",
+   "triangles": 11745993,
+   "bytes": 7589076,
+   "shape": "29ec043b31689f12fac28f736cd985ab82877d614cd9e372b67554ab0d58cc16",
    "files": {
-    "model-complete.glb": "c091795f44a057468f4779c6dc169f5f3e818063cbf71fbd140cec2c8ac0848f",
+    "model-complete.glb": "87e8670202eba0417b12ae64a463d0d436ec8f6c0e1dc2caf0bc186f307a9743",
     "walk-complete.json": "94d34db4478c2eb9f2ce7470cf9dfd00f3882b7ed413c0e0b6501ffdd5287cc3"
    }
   },
@@ -94,7 +94,6 @@
     "gate",
     "intihuatana",
     "lower",
-    "mountains",
     "north",
     "priest",
     "princess",
@@ -112,11 +111,11 @@
     "ways",
     "windows"
    ],
-   "triangles": 6125051,
-   "bytes": 6696148,
-   "shape": "2eac17a802dcbae5d058bf8c377c8006a3634fa843099705f4bfd06a6ed830ed",
+   "triangles": 5956379,
+   "bytes": 5882296,
+   "shape": "b27f3fcf1c835f14b1dd2733687c8e6e0d1b29e7850194b0f7d996f8b0cdbf78",
    "files": {
-    "model-after.glb": "93abeb45ec0209dc954202e9f2cf90fc64866afe864f79e24030a8781a93a6cb",
+    "model-after.glb": "0788fb94e928e5da0342528070beb8c983b13334bcc4f1aba2dfadafc00c0f2c",
     "walk-after.json": "0818fac1624c28b9b55897678f2c039e508605545feb784a72b813090bdbdf1f"
    }
   }

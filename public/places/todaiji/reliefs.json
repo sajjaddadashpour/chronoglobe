@@ -1,0 +1,28 @@
+{
+ "_doc": "Written by tools/places/todaiji/paint.py. Do not edit.",
+ "size": [
+  2048,
+  2048
+ ],
+ "slope": 1.0,
+ "low": 0,
+ "span": 0.2,
+ "panels": {
+  "world": {
+   "uv": [
+    0.003906,
+    0.003906,
+    0.667969,
+    0.484375
+   ]
+  },
+  "worldold": {
+   "uv": [
+    0.003906,
+    0.492188,
+    0.667969,
+    0.972656
+   ]
+  }
+ }
+}

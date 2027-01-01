@@ -1,7 +1,7 @@
 // Machu Picchu about 1450: a king's estate on a ridge, with the city, its terraces and the mountains round it; and the ruin of today.
 // The plan is mapped (plan.json), the heights are worked out in terrain.py. Sources, labels and guesses are in place.json.
 import { materials as plants } from '../plants.mjs';
-import { draw, faces, land, mountains, natural, paving, plan, toCut, toWay } from './land.mjs';
+import { draw, faces, land, natural, paving, plan, toCut, toWay } from './land.mjs';
 import { byNumber, goods, house } from './houses.mjs';
 import { grow } from './plants.mjs';
 import { setClear, temples } from './temples.mjs';
@@ -17,7 +17,7 @@ export const materials = {
   thatch: { colour: 'ffffff', surface: 'ichu', rough: .96, bump: 1.4 }, timber: { colour: '9aa4a8', surface: 'timber', tile: .7, rough: .9 }, rope: { colour: 'c0a878', surface: 'ichu', tile: .2, rough: .95 }, mat: { colour: 'd8c490', surface: 'ichu', tile: .5, rough: .95 }, basket: { colour: 'c8a870', surface: 'ichu', tile: .24, rough: .92 }, charred: { colour: '2c241e', surface: 'bark', tile: .5, rough: .95 }, dye: { colour: 'a83a2c', surface: 'cloth', rough: .95 }, wool: { colour: 'e8dcc4', surface: 'cloth', tile: .3, rough: .95 },
   pottery: { colour: 'b06a42', surface: 'clayfloor', tile: .9, rough: .62, bump: .3 }, bronze: { colour: '8a6a3a', surface: 'cloth', rough: .4, metal: 1 },
   water: { colour: '51645c', surface: 'cloth', rough: .06 }, fall: { colour: 'cfdcdc', surface: 'cloth', rough: .15 },
-  leafgreen: { ...leaf, colour: '4c6a30' }, leafdark: { ...leaf, colour: '3c5a2c' }, leaf, bark: { colour: 'c8c0b0', surface: 'bark', rough: .95 }, maize: { colour: 'c8a860', surface: 'ichu', tile: .5, rough: .9 }, quinoared: { colour: 'a04a3c', surface: 'hide', tile: .25, rough: .95 }, quinoagold: { colour: 'c89a48', surface: 'hide', tile: .25, rough: .95 },
+  leafgreen: { ...leaf, colour: '56742f', leaf: 7 }, leafdark: { ...leaf, colour: '42602e', leaf: 7 }, leaf, bark: { colour: 'c8c0b0', surface: 'bark', rough: .95 }, maize: { colour: 'c8a860', surface: 'ichu', tile: .5, rough: .9 }, quinoared: { colour: 'a04a3c', surface: 'hide', tile: .25, rough: .95 }, quinoagold: { colour: 'c89a48', surface: 'hide', tile: .25, rough: .95 },
   person: { colour: 'ffffff', surface: 'cloth', rough: .9 }, hide: { colour: 'ffffff', surface: 'hide', rough: .92 }, flame: { colour: 'ffb060', surface: 'cloth', rough: 1, glow: 3 },
 };
 
@@ -28,8 +28,9 @@ export const QUARTERS = {
 };
 export const added = { before: older };
 export function build(S) {
+  /* swallows hunt over the ridge and the terraces */ S.flocks.push(...(S.phase === 'before' ? [[112, -140, 62, 45, 12], [20, 10, 28, 55, 11]] : [[-10, 40, 24, 60, 13], [70, 170, 12, 50, 9], [-80, 120, 2, 45, 8]]));
   natural(S.phase === 'before'); if (S.phase === 'before') { before(S); return; }
-  const ruin = S.phase === 'after'; draw(S); faces(S, ruin); paving(S); mountains(S); setClear((x, y) => Math.min(toWay(x, y), ...plan.houses.map(h => Math.hypot(h.x - x, h.y - y) - h.long / 2 - 1), Math.hypot(x - 28, y + 47) - 3.4)); const F = temples(S), built = {};
+  const ruin = S.phase === 'after'; draw(S); faces(S, ruin); paving(S); setClear((x, y) => Math.min(toWay(x, y), ...plan.houses.map(h => Math.hypot(h.x - x, h.y - y) - h.long / 2 - 1), Math.hypot(x - 28, y + 47) - 3.4)); const F = temples(S), built = {};
   for (const [el, L] of Object.entries(QUARTERS)) for (const n of L) { const h = byNumber.get(n); if (!h) throw new Error(`no house ${n}`); built[n] = house(S, h, { el, ...(rooms.shape[n] || {}) }); if (!ruin && !rooms.shape[n]?.own) goods(S, 'household', built[n], n); }
   S.nav.mask = mask(); grow(S); if (!ruin) life(S, rooms.fill(S, built, F));
   for (const g of [...S.meshes.values(), ...[...S.inst.values()].flatMap(k => [k.geo, k.far].filter(Boolean))]) mend(g);
