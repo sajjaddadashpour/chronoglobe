@@ -205,6 +205,8 @@ One set of changes in the shared viewer, so every place gets them without doing 
   the material `mud`. `grit: 1` in a material adds it, `grit: 0` leaves it out.
 - **Bark.** Trees from `plants.mjs` had smooth grey stems. `rind()` in `render.mjs` gives every stem without `uv` its bark while it loads, and palms the scars of cut fronds (`scars`). Models stay as they are.
 - **Water without `uv`.** A place without `nature` draws its water as a plain sheet. `"nature": { "only": "water" }` and a stub map (see Persepolis' `model.mjs`) turn on real water, with its bed and mirror images.
+  Water that gives no direction of flow (no `uv`, or the name `pool`) lies still and has no tide.
+- **Outdoor walls** get faint rain runs under their top edge and a little soot, except surfaces that have weather or a picture of their own.
 
 ## Size and speed
 
