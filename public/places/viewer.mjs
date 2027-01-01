@@ -10,8 +10,6 @@ const slug = document.body.dataset.place, base = `/places/${slug}/`, Q = new URL
 const touch = matchMedia('(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const json = async u => { const r = await fetch(stamp(u)); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const EYE = 1.62;
-// The game (public/game/) opens a place in a frame and stages a scene in it: it may add figures (`crews`) and drives the visitor through the few calls handed over in `stage.ready` at the end of this file.
-const stage = Q.has('play') && window.parent !== window ? window.parent.__stage : null; let frozen = false;
 const LABEL = { confirmed: 0xb8861f, debated: 0xc25a35, 'unconfirmed-lead': 0x7a68bd, unchecked: 0x7d8794, retracted: 0x8d8d8d };
 const fmt = y => y < 0 ? `${-y} BCE` : `${y} CE`;
 
@@ -35,7 +33,7 @@ function dress() { // materials, and which readings are drawn
 const chosen = id => reading[id] || byId[id].readings?.[0].id;
 async function model(id) {
   if (models[id]) return models[id]; const [g, nav] = await Promise.all([view.model(base, id), json(`${base}walk-${id}.json`)]);
-  if (g.userData.parts.some(m => !byId[m.userData.element])) throw new Error('the model and its place file do not match'); g.userData.nav = nav; if (stage) { const w = new Walk(nav); for (const c of stage.crews) for (const q of c.who) q[3] ??= w.start(q[1], q[2]).z; } g.userData.crews = crews(place, id, nav); return models[id] = g;
+  if (g.userData.parts.some(m => !byId[m.userData.element])) throw new Error('the model and its place file do not match'); g.userData.nav = nav; g.userData.crews = crews(place, id, nav); return models[id] = g;
 }
 
 // ---------- phases ----------
@@ -261,11 +259,11 @@ canvas.addEventListener('pointermove', e => { const f = fingers.get(e.pointerId)
   looked = performance.now(); if (moving) moving.looked = looked / 1000; const k = (e.pointerType === 'touch' ? 1.5 : 1) * 1.15 / innerHeight; yaw -= dx * k; pitch = Math.max(-1.3, Math.min(1.3, pitch + dy * k)); dirty = true; });
 const up = e => { const f = fingers.get(e.pointerId); fingers.delete(e.pointerId); if (f?.stick) { stick = null; $('stick').hidden = true; } if (f && !f.far && e.type === 'pointerup' && performance.now() - f.t < 600) pick(e.clientX, e.clientY); };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-const ray = new THREE.Raycaster(); function pick(x, y) { if (!phase || fly || stage) return; ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera); const h = ray.intersectObjects(models[phase.id].userData.parts.filter(m => m.visible), false)[0]; if (h && tapped(h.point)) return; ringed = null; dirty = true; h ? showElement(h.object.userData.element) : $('card').hidden = true; }
+const ray = new THREE.Raycaster(); function pick(x, y) { if (!phase || fly) return; ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera); const h = ray.intersectObjects(models[phase.id].userData.parts.filter(m => m.visible), false)[0]; if (h && tapped(h.point)) return; ringed = null; dirty = true; h ? showElement(h.object.userData.element) : $('card').hidden = true; }
 function step(dt, real = dt) { move(dt, real); settled(); }
 function move(dt, real) { // real: the time that truly passed, so that a guided walk and the flight take no longer on a slow computer
   if (fly) sink(real); if (moving) { glide(real); dirty = true; return; } const K = c => keys.has(c) ? 1 : 0, turn = K('ArrowRight') + K('KeyE') - K('ArrowLeft') - K('KeyQ'); if (turn) { yaw += turn * dt * 1.6; dirty = true; }
-  if (fly || frozen) return; let f = K('KeyW') + K('ArrowUp') - K('KeyS') - K('ArrowDown') - (stick?.dy || 0), s = K('KeyD') - K('KeyA') + (stick?.dx || 0); const l = Math.hypot(f, s); if (l < .08) return; if (l > 1) { f /= l; s /= l; }
+  if (fly) return; let f = K('KeyW') + K('ArrowUp') - K('KeyS') - K('ArrowDown') - (stick?.dy || 0), s = K('KeyD') - K('KeyA') + (stick?.dx || 0); const l = Math.hypot(f, s); if (l < .08) return; if (l > 1) { f /= l; s /= l; }
   const v = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 9 : 4.2) * dt, n = Math.ceil(v / .15), dx = (Math.sin(yaw) * f + Math.cos(yaw) * s) * v / n, dy = (Math.cos(yaw) * f - Math.sin(yaw) * s) * v / n; for (let i = 0; i < n; i++) me = walk.move(me, dx, dy); dirty = true;
 }
 // ---------- arriving from above ----------
@@ -366,7 +364,6 @@ function showFind(f) {
 
 // ---------- start ----------
 [place, labels] = await Promise.all([json(base + 'place.json'), json('/data/labels.json')]).catch(e => { fail('The place file did not load. Check your connection and reload the page.'); throw e; });
-if (stage) { place.crews = [...(place.crews || []), ...stage.crews]; document.body.classList.add('play'); }
 for (const e of place.elements) byId[e.id] = e;
 if (place.phases.some(stopsOf)) for (const p of place.phases) if (!stopsOf(p)) place.path[p.id] = [{ title: p.name, at: p.start.at, look: p.start.look, via: [], elements: [], text: p.text, brief: true }]; // a time without a guide of its own still belongs to the story: one stop, with the words of its date
 if (place.guide) { clips = await json(base + 'guide/guide.json').catch(() => null); if (clips) { $('says').hidden = false; $('says').textContent = `The guide speaks and leads the way. You can pause, read instead, or walk off at any time. ${place.guide.credit}`; again(); } }
@@ -392,14 +389,7 @@ if (opening(first) !== phaseFor(first)) setYear(opening(first).year); await ente
     if (clips && !aloud) $('says').textContent = 'You chose to read last time, so the guide shows its words in writing. Tap “Hear the guide” to listen.';
     const n = note(); if (n && (n.i || n.phase !== phase.id)) { const s = place.path[n.phase][n.i]; $('goon').hidden = false; $('goon').textContent = `Go on from “${s.title}”`; $('guide').classList.remove('main'); $('goon').onclick = async () => { voiceOn(); byDate = !!n.byDate; toldTimes.clear(); for (const id of n.told || []) toldTimes.add(id); $('intro').hidden = true; if (phase.id !== n.phase) { setYear(place.phases.find(p => p.id === n.phase).year); await enter(n.phase); if (phase.id !== n.phase || tour) return; } land(); tour = { i: -1 }; put(s); go(n.i); }; }
     forgets(); $('intro').hidden = false; rise();
-    if (stage) { if (stage.at) { me = walk.start(...stage.at); face(stage.look); } $('intro').hidden = true; if (!fly) land(); }
   } requestAnimationFrame(frame); view.rest(); }
 // For checks: hold the clock, stand somewhere, look somewhere, draw n frames of the finish.
 const shot = n => { view.expo = 0; view.reset(); eye = null; for (let i = 0; i < n; i++) draw(); return { ...me, calls: view.calls, triangles: view.tris, exposure: view.expo }; };
 window.__me = () => ({ ...me, yaw, pitch, tour: tour && { i: tour.i, strayed: tour.strayed, road: tour.road?.id, way: tour.way?.id }, moving: !!moving, ratio, expo: view.expo }); window.__late = () => view.late; window.__crews = () => view.peopled && (models[phase.id].userData.crews || []).every(c => c.here) && (models[phase.id].userData.pieces || []).every(p => !p.asked || p.here || p.failed); window.__run = secs => { let t = 0; for (; t < secs && (moving || fly); t += 1 / 30) { step(1 / 30); lens(1 / 30); } for (let i = 0; i < 90; i++) lens(1 / 30); return { still: !moving, took: Math.round(t) }; }; window.__tick = (dt, { walk: k = 0, yaw: a = 0 }) => { yaw += a; if (k) me = walk.move(me, Math.sin(yaw) * k, Math.cos(yaw) * k); return draw(!!(k || a), dt); }; window.__road = async (id, at = '', w = null, i = 0) => { const r = place.roads.find(r => r.id === id); $('intro').hidden = true; if (w) { tour = { i: -1, road: r, way: r.ways.find(q => q.id === w) }; tour.list = tour.way.stops; await go(i); } else { tour = { i: -1, road: r, list: [...r.lead, r.hub] }; await go(r.lead.length); } arrive(trail()[tour.i]); if (at) hub(at); if (ringed) face(ringed.look); return { ...me }; }; window.__fly = (t, n = 1) => { if (!fly) rise(); if (!fly) return null; fly.t = t; return { ...shot(n), ...aloft(me.z + EYE) }; }; window.__film = (t, dt = 1 / 30) => { if (fly) fly.t = t; if (t >= 1) land(); if (dt) draw(true, dt); return fly && aloft(me.z + EYE); }; window.__put = (x, y) => { me = walk.start(x, y); }; window.__stand = (x, y, at, hide, n = 1, z, k = 1) => { land(); view.lens(k); me = walk.start(x, y, z); face(at); moving = null; if (hide) $('intro').hidden = true; return shot(n); }; window.__go = (i, n = 1) => { land(); if (!tour) { $('intro').hidden = true; tour = { i: -1 }; } go(i); arrive(place.path[phase.id][i]); seen = i; view.lens(place.path[phase.id][i].lens || 1); return shot(n); };
-if (stage && phase) stage.ready({
-  place, me: () => ({ ...me, yaw, pitch }), flying: () => !!fly, busy: () => !!moving, hurry: () => { if (fly) fly.fast = true; }, freeze: on => { frozen = on; if (on) { keys.clear(); if (moving?.pts.length) moving = null; } }, focus: () => canvas.focus(),
-  look: at => { moving = { stop: { look: at }, pts: [], looked: -9 }; }, stand: (x, y, at) => { land(); me = walk.start(x, y); face(at); view.cutTo(); },
-  walk: (x, y, at) => { const pts = still ? null : walk.way(me, [[x, y]]); if (!pts) { land(); me = walk.start(x, y); face(at); view.cutTo(); return; } moving = { stop: { look: at }, pts, speed: Math.max(3, Math.min(9, pts.length * .12 / 8)), looked: -9 }; },
-  sound: on => { if (!!ear?.on !== on) $('ear').click(); }, seen: (x, y, z) => { seat.set(x, z ?? walk.ground(x, y) + 2.1, -y).project(camera); return seat.z < 1 && Math.abs(seat.x) < 1 && Math.abs(seat.y) < 1 ? [(seat.x + 1) / 2 * innerWidth, (1 - seat.y) / 2 * innerHeight] : null; },
-});

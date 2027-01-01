@@ -1174,7 +1174,6 @@ export class View {
     for (const c of g.userData.crews || []) if (!c.asked && Math.hypot(x - c.at[0], y - c.at[1]) < c.near) { c.asked = true; this.fetchCrew(q, g, c).catch(e => { c.asked = false; console.warn(e.message); }); }
   }
   async fetchCrew({ base }, group, c) {
-    if (c.shared) return this.sharedCrew(group, c); // figures the place has already
     const at = base + (this.touch ? 'small/' : ''), old = this.shared.tPeople.value, tex = (d, srgb) => { const t = new THREE.DataTexture(new Uint8Array(d.data.buffer), d.width, d.height); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = old.anisotropy; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
     const [glb, colour, form] = await Promise.all([shape(`${base}crew-${c.name}.glb`), ...['colour', 'form'].map(k => pixels(`${at}crew-${c.name}-${k}.webp`))]), folk = { name: c.name, colour: tex(colour, true), form: tex(form) }, Y = new THREE.Vector3(0, 1, 0); glb.scene.updateMatrixWorld(true);
     for (const kind of new Set(c.who.map(w => w[0]))) for (const far of [false, true]) {
@@ -1182,13 +1181,6 @@ export class View {
       group.userData.crowd(s.geometry, c.who.filter(w => w[0] === kind).map(([, x, y, z, turn = 0, size = 1]) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromAxisAngle(Y, turn), new THREE.Vector3(size, size, size)).multiply(s.matrixWorld)), { element: c.element, material: 'person', spec: group.userData.spec.person, kind, folk }, far ? undefined : 14, far ? 14 : undefined, `${c.name}|${kind}`);
     }
     const mine = group.userData.parts.filter(m => m.userData.folk === folk); for (const m of mine) if (m.userData.far !== undefined) { const n = mine.find(q => q.name === m.name && q.userData.near !== undefined); m.userData.mate = n; m.userData.S = n.userData.S; }
-    c.here = true; this.stale = true; this.nearAt = this.cut = null; this.dressed?.(); this.reset();
-  }
-  // More of the people a place has already (`shared` in a crew): nothing is fetched.
-  sharedCrew(group, c) {
-    const Y = new THREE.Vector3(0, 1, 0); if (!this.peopled) { c.asked = false; return; } const before = new Set(group.userData.parts);
-    for (const kind of new Set(c.who.map(w => w[0]))) for (const far of [false, true]) { const s = this.shapes[kind + (far ? '_far' : '')]; if (!s) throw new Error('no figure ' + kind); group.userData.crowd(s.geometry, c.who.filter(w => w[0] === kind).map(([, x, y, z, turn = 0, size = 1]) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromAxisAngle(Y, turn), new THREE.Vector3(size, size, size)).multiply(s.matrix)), { element: c.element, material: 'person', spec: group.userData.spec.person, painted: !!s.geometry.attributes.paint, kind }, far ? undefined : 14, far ? 14 : undefined, `${c.name}|${kind}`); }
-    const mine = group.userData.parts.filter(m => !before.has(m)); for (const m of mine) if (m.userData.far !== undefined) { const n = mine.find(q => q.name === m.name && q.userData.near !== undefined); m.userData.mate = n; m.userData.S = n.userData.S; }
     c.here = true; this.stale = true; this.nearAt = this.cut = null; this.dressed?.(); this.reset();
   }
   // A longer lens for staged views: 1 is the plain view, 2 shows half as much.
