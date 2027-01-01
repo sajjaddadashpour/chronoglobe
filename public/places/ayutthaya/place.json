@@ -5,7 +5,7 @@
  "slug": "ayutthaya",
  "name": "Ayutthaya",
  "site": "Ayutthaya",
- "summary": "Siam, 1685. Two rivers meet below a fort called Diamond, and a whole market floats on the water. Across the river sits a golden Buddha who is older than the city. Travel by boat, and see what he saw: the forest, the capital, the fire, and the people who still come to him.",
+ "summary": "Siam, 4 November 1685. The King passes with his golden boats, and a city that visitors called larger than Paris goes down on its knees. Across the river sits a golden Buddha who is older than the city. Travel by boat, and see what he saw: the forest, the capital, the fire, and the people who still come to him.",
  "reviewed": "2027-01-01",
  "stay": true,
  "opens": "complete",
@@ -16,7 +16,7 @@
   "after"
  ],
  "welcome": {
-  "text": "Siam, 1685. This city has more boats than streets have carts. Its houses stand on legs or float. And across the river sits a golden Buddha who was here before the first house. Step into a boat, and ask him a question: who keeps a city, when the city is gone?",
+  "text": "Siam, 4 November 1685. Today the King goes out on the river with more than a hundred golden boats, and all Ayutthaya kneels on the banks. It is one of the greatest cities in the world. Eighty-two years from now it will be gone. Step into a boat, and ask the golden Buddha across the water: who keeps a city, when the city is gone?",
   "guide": "Cross the river",
   "begin": "Start before the city",
   "free": "Explore freely"
@@ -96,52 +96,49 @@
    "from": 1351,
    "to": 1766,
    "year": 1685,
-   "invite": "the city that lived with its river",
-   "date": "a morning early in December 1685",
-   "text": "Ayutthaya, the capital of Siam. The flood is going down, and the market is full.",
+   "invite": "the day the golden boats passed",
+   "date": "the morning of 4 November 1685",
+   "text": "Ayutthaya, the capital of Siam, on its great day. The King passes with his golden boats, and the whole city bows.",
    "start": {
     "at": [
      8,
      -36
     ],
     "look": [
-     120,
-     -190,
-     6
+     -46,
+     -50,
+     3
     ],
     "above": {
      "from": [
-      -620,
       420,
-      300
+      -520,
+      250
      ],
      "look": [
-      60,
-      -60,
+      -620,
+      420,
       0
      ],
      "by": [
       [
+       190,
        -330,
-       130,
-       170
+       120
       ],
       [
-       -120,
-       -130,
-       80
-      ],
-      [
-       -20,
-       -120,
-       26
+       60,
+       -150,
+       44
       ]
      ],
-     "secs": 18,
+     "secs": 20,
      "r": 420
     }
    },
    "sources": [
+    "choisy",
+    "tachard",
     "la-loubere",
     "markets"
    ]
@@ -330,7 +327,7 @@
    "label": "debated",
    "what": "Three rivers meet round this island. In 1685 the water here came from the Lopburi and the Pa Sak. Only in 1857 was the great Chao Phraya led past this bank.",
    "assumed": [
-    "The level of the water: high in December 1685, very low in April 1767."
+    "The level of the water: high in November 1685, very low in April 1767."
    ],
    "sources": [
     {
@@ -1188,7 +1185,7 @@
    "what": "Junks from China came with the winds of spring and left with those of summer. They anchored close to this corner.",
    "assumed": [
     "Her shape. She stands for many.",
-    "That junks lay here on a December day."
+    "That junks lay here on a November day."
    ],
    "sources": [
     {
@@ -1231,14 +1228,24 @@
   {
    "id": "royal-barge",
    "building": "water",
-   "name": "A barge of the King",
+   "name": "The barges of the King",
    "evidence": "reconstructed",
    "label": "debated",
    "what": "One tree, hollowed out and widened, up to twenty fathoms long. The paddlers sat two by two with crossed legs.",
    "assumed": [
-    "The bird at its bow and its colours follow later barges."
+    "The birds at the bows and the colours follow later barges. The eyewitnesses saw shapes of sea horses and dragons.",
+    "That they passed this bend, and in what places; we show about a third of them, with fewer paddlers.",
+    "Nobody was allowed to look at the King, so neither do we: his curtains are closed."
    ],
    "sources": [
+    {
+     "id": "tachard",
+     "says": "The order of 4 November 1685, and the boat of the King, gilded down to the water."
+    },
+    {
+     "id": "choisy",
+     "says": "More than 200 boats in order of rank."
+    },
     {
      "id": "la-loubere",
      "says": "A boat made of a single tree, sixteen to twenty fathoms long, with a hundred paddlers or more."
@@ -1478,16 +1485,48 @@
    }
   },
   {
+   "id": "crowd",
+   "building": "people",
+   "name": "People who bow to the King",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "They kneel in their boats and on the banks with their hands joined. Two visitors guessed 200,000 of them along the way.",
+   "assumed": [
+    "Faces, colours and places are ours. Nobody here is a portrait.",
+    "How many knelt at this bend."
+   ],
+   "sources": [
+    {
+     "id": "choisy",
+     "says": "About 200,000 people along the river, who bow low."
+    },
+    {
+     "id": "tachard",
+     "says": "Hands joined and faces to the ground."
+    }
+   ],
+   "phases": {
+    "first": "absent",
+    "complete": "standing",
+    "fall": "absent",
+    "after": "absent"
+   }
+  },
+  {
    "id": "guards",
    "building": "people",
    "name": "Soldiers of the fort",
    "evidence": "illustration",
    "label": "unconfirmed-lead",
-   "what": "They watch the river.",
+   "what": "They watch the river. Today nobody stands on the wall, for nobody may be higher than the King.",
    "assumed": [
     "Faces, colours and places are ours. Nobody here is a portrait."
    ],
    "sources": [
+    {
+     "id": "tachard",
+     "says": "Windows, doors and gun ports were shut, and people sent out."
+    },
     {
      "id": "pom-phet",
      "says": "The fort guarded the river."
@@ -1688,6 +1727,7 @@
   "burnt-homes",
   "captives",
   "court",
+  "crowd",
   "envoy",
   "faithful",
   "fort-landing",
@@ -1715,28 +1755,29 @@
   "complete": [
    {
     "id": "fort-landing",
-    "title": "A city on the water",
+    "title": "The day of the golden boats",
     "at": [
      8,
      -35.5
     ],
     "look": [
-     110,
-     -185,
-     9
+     -46,
+     -50,
+     3
     ],
     "via": [],
     "elements": [
+     "royal-barge",
+     "crowd",
      "river",
-     "hall",
      "fort-landing"
     ],
-    "text": "This is Ayutthaya, in what is now Thailand, on a morning early in December 1685. People here call their country after this city, and strangers call it Siam. You are standing on a landing at the corner of an island. Behind you lies one of the great cities of Asia, with more canals than roads. All autumn the river stood in the fields and under the houses. Nobody fled. They had built for it. Now the water is going down, the rice is nearly ripe, and everybody is out in a boat. Look across the river, at the high roof over the trees. Somebody is sitting under it who is older than the city. We are going to visit him. First, let me show you why the city stands here.",
-    "know": "The flood of the rivers is in every old report. That it was falling in early December is the usual year, not a record of this day.",
-    "sure": "Documented city · Reconstructed corner · Chosen morning",
+    "text": "Kneel down, and look up only a little. The King of Siam is passing. It is the fourth of November 1685, and this is Ayutthaya, in what is now Thailand. A visitor counts a hundred and fifty-nine boats, each cut from a single tree. More than ten thousand men row with one stroke. Gold on the bows, gold on the paddles. And in the tallest boat, behind curtains, sits one man whom nobody may look at. All along the river, two hundred thousand people bow. This is one of the greatest cities in the world. A Frenchman called it larger than Paris. How did so much gold, and so many people, come to one bend of a river? I will show you. And across the water, under that high roof, sits somebody who saw all of it, before and after.",
+    "know": "Two French visitors, the Abbe de Choisy and Father Tachard, wrote down this day. Their numbers are guesses. That the King passes this very bend is our choice.",
+    "sure": "Documented day and procession · Imagined place on the river",
     "shows": [
      {
-      "on": "Look across",
+      "on": "And across the water",
       "look": [
        225,
        -215,
@@ -1744,11 +1785,12 @@
       ],
       "lens": 1.9
      }
-    ]
+    ],
+    "lens": 1.5
    },
    {
     "id": "diamond-fort",
-    "title": "Where the waters meet",
+    "title": "Why here?",
     "at": [
      2.5,
      -18.2
@@ -1782,9 +1824,9 @@
      "river",
      "junk"
     ],
-    "text": "From up here you can see the secret of this place. Rivers come down on both sides of the island, and right below us they join and run to the sea. Whoever holds this corner holds the door. So they built a fort here and called it Diamond. Every ship from the sea had to stop in front of these guns. But look how much came in through that door. Rice and sugar from the north. Silk, copper, pots and people from far beyond the sea. A city can be rich because of its walls. This one was rich because of its water. Now come down with me. Nobody sees Ayutthaya on foot.",
-    "know": "The fort is real, and its ruin still stands. Its six corners are debated: older maps draw it round.",
-    "sure": "Excavated fort · Debated shape · Imagined soldiers"
+    "text": "The King's own boat is past, so we may stand up here again. While he goes by, nobody may be higher than he is. Now look down, and you have your answer. Rivers come down on both sides of the island, and right below us they join and run to the sea. Whoever holds this corner holds the door. So they built a fort here and called it Diamond. Every ship from the sea had to stop in front of these guns. But look how much came in through that door. Rice and sugar from the north. Silk, copper, pots and people from far beyond the sea. All that gold came by water. A city can be rich because of its walls. This one was rich because of its river. Now come down with me. Nobody sees Ayutthaya on foot.",
+    "know": "The fort is real, and its ruin still stands. Its six corners are debated: older maps draw it round. Father Tachard tells that even windows were shut while the King passed.",
+    "sure": "Excavated fort · Debated shape · Documented custom"
    },
    {
     "id": "floating-market",
@@ -1845,8 +1887,8 @@
      "market-people",
      "your-boat"
     ],
-    "text": "Hold on to the side of the boat, and smell this. Ripe bananas. Smoke. Wet rope. In other cities you walk to the market. Here the market floats past, and you wave. That boat sells limes and mangoes. The next one sells pots, and the one behind it coconuts that came up the river with the tide. See who is selling. Most of them are women. They know the price of everything and the business of everyone. A man in the next century remembered this very market, in front of this very temple. He had lost his city by then. He wrote down what was sold at which bridge, street by street, as if he could build it up again with a list. Keep him in mind. We will need him later.",
-    "know": "The list exists. Nobody knows who wrote it, or when. Most scholars think it was made after 1767 from the memories of survivors, so we cannot be sure that the market was already here in 1685.",
+    "text": "This is the quieter side of the corner. Hold on to the side of the boat, and smell this. Ripe bananas. Smoke. Wet rope. In other cities you walk to the market. Here the market floats past, and you wave. That boat sells limes and mangoes. The next one sells pots, and the one behind it coconuts. See who is selling. Most of them are women. They know the price of everything and the business of everyone. A man in the next century remembered this very market, in front of this very temple. He had lost his city by then. He wrote down what was sold at which bridge, street by street, as if he could build it up again with a list. We will need him later.",
+    "know": "Nobody knows who wrote the list. Most scholars think it was made after 1767 from memory, so we cannot be sure that the market was already here in 1685, or open on this day.",
     "sure": "Written from memory · Imagined boats and faces"
    },
    {
@@ -2105,7 +2147,7 @@
      "shops"
     ],
     "text": "Look at the painted eye. A ship has to see where she is going. She came down from China on the winter wind. Now she must wait until the wind turns, in early summer, before she can go home. So her crew has months to spend. Some learn to cook with coconut. Some find a wife. This is how the world came to live in Ayutthaya. The kings gave every people a piece of river bank, and their own headman, and let them keep their own gods. Across the water you can see roofs of brick and roofs of palm leaf side by side. A ship like this carries cups, silk and copper. What she really brings is cousins.",
-    "know": "That junks anchored near this corner is in the Thai text. Ours lies here as an example, and in December she may already have been waiting a long time or may just have come.",
+    "know": "That junks anchored near this corner is in the Thai text. Ours lies here as an example, and in November she may already have been waiting a long time or may just have come.",
     "sure": "Documented trade · Reconstructed ship"
    },
    {
@@ -2131,7 +2173,7 @@
      "envoy",
      "paddlers"
     ],
-    "text": "This boat was once a single tree. Nearly forty men wait with their paddles on their knees. When they move, they will move together, and they will sing. Look at the man in the middle, with the tall white hat. His name is Pan. People say that his mother nursed the King when he was a baby, so the King trusts him. In a few days he will leave on a journey to the other side of the world, to France. He is curious about everything. He will write down what he sees, room by room. Most of those pages are lost. What is left of them covers two weeks in one harbour. Think of it. A man looks at the whole world, and what remains is fourteen days. What would be left of this city, if it had to live in somebody's notes?",
+    "text": "This boat was once a single tree. This one waits, and nearly forty men wait in it with their paddles on their knees. When they move, they will move together, and they will sing. Look at the man in the middle, with the tall white hat. His name is Pan. People say that his mother nursed the King when he was a baby, so the King trusts him. Before this year is out he will leave on a journey to the other side of the world, to France. He is curious about everything. He will write down what he sees, room by room. Most of those pages are lost. What is left of them covers two weeks in one harbour. Think of it. A man looks at the whole world, and what remains is fourteen days. What would be left of this city, if it had to live in somebody's notes?",
     "know": "Kosa Pan is a real person. He left the mouth of the river on 22 December 1685. His face, this barge and this morning are ours. We mean no portrait.",
     "sure": "Documented person · Imagined scene",
     "shows": [
@@ -2335,8 +2377,8 @@
      "makers",
      "monks-homes"
     ],
-    "text": "Here is everything that was ever written down about this day. One sentence. In the year 686 of the old count, the year of the rat, the Buddha of Phanaeng Choeng was first set up. That is all. Somebody kept that line for more than three hundred and fifty years. They copied it when the paper grew old. Then a king asked for the old records, and they put it at the very top, before the founding of the city, before all the kings. The people with the baskets got no line of their own. They left us something else. They left the one thing in this whole story that never went away. Look at him once more in this clean light, before the city comes.",
-    "know": "The line stands in the chronicle that is named after Luang Prasoet, who found it in 1907. The English follows the translation of 1909.",
+    "text": "Here is everything that was ever written down about this day. One sentence. In the year 686 of the old count, the year of the rat, the Buddha of Phanaeng Choeng was first set up. Somebody kept that line for more than three hundred and fifty years, and copied it when the paper grew old. The people with the baskets got no line. They left us the one thing in this whole story that never went away. Twenty-six years later, a king founded a city on the island across the water. Why there? Boats from three rivers met at this bend, and the sea was near enough for trade, but too far for an enemy's great ships. He gave it a name that means: the city that cannot be conquered. And for more than four hundred years it stood. Look at him once more in this clean light, before the city comes.",
+    "know": "The line stands in the chronicle of Luang Prasoet, translated in 1909. Why the city was founded here is how historians explain it today.",
     "sure": "Documented sentence"
    }
   ],
@@ -2758,9 +2800,9 @@
      "town-today",
      "fort"
     ],
-    "text": "One last thing, before you take the boat back. Far away in Myanmar there is a village called Sukha. Some families there know that they come from Ayutthaya. Their people were on those boats. They still build small pagodas of sand at the festival. They still use a few words for sweet things. And they kept it up for more than two hundred and fifty years, in a country that had another name for everything. One of them, Daw Tin Htwe, was over eighty. She told a visitor that she had prayed at the old shrine, and had asked if she could come back to Ayutthaya again. And she came. So who keeps a city, when the city is gone? You have met them. The one who made a list. The one who wrote a letter. The one who brought rice, and the one who held up the cloth. And perhaps, now, a little bit of it is with you.",
-    "know": "Daw Tin Htwe of Sukha village was brought to Thailand by the researcher Pannapat Kumnueng and told this to Thai PBS World.",
-    "sure": "Documented words · Living memory"
+    "text": "One last thing. Far away in Myanmar there is a village called Sukha. Some families there know that their people were on those boats. For more than two hundred and fifty years they have kept a festival, and a few words for sweet things. One of them, Daw Tin Htwe, was over eighty. She had prayed that she might come back to Ayutthaya. And she came. The water comes back too. In 2011 it stood in these streets, and it will come again. So this is what we learned, while we built this place for you. We began with the gold, because on that great day it looked as if gold would last. It went first. What came through the fire was what somebody did again the next year: a bowl of rice, a robe, a word. Nobody can keep a whole city. But everybody can keep one thing, and hand it on. Which one will be yours?",
+    "know": "Daw Tin Htwe told this to Thai PBS World. The last thought is our own.",
+    "sure": "Documented words · Documented flood · Our own thought"
    }
   ]
  },
@@ -2860,6 +2902,30 @@
    "cite": "Simon de La Loubere, A New Historical Relation of the Kingdom of Siam, London 1693",
    "url": "https://ota.bodleian.ox.ac.uk/repository/xmlui/bitstream/handle/20.500.12024/A48403/A48403.html",
    "note": "A visitor of 1687 and 1688 on dress, hair, houses on bamboo piles, canals and boats."
+  },
+  {
+   "id": "choisy",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Abbe de Choisy, Journal du voyage de Siam, entry of 4 November 1685",
+   "url": "https://memoires-de-siam.net/ambassade85/choisy/choisy_novembre85.html",
+   "note": "An eyewitness: more than 200 boats in order of rank, about 200,000 people who bow low, and the race home that the boat of the King won. French; read with an automatic reader."
+  },
+  {
+   "id": "tachard",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Guy Tachard, Voyage de Siam, 1686, on the King going out on the river",
+   "url": "https://memoires-de-siam.net/ambassade85/tachard/tachard12.html",
+   "note": "An eyewitness: the order of the boats, 159 of them by his count, gold down to the water, a seat shaped like a pyramid, windows and gun ports shut. He gives the date as 28 October. French; read with an automatic reader."
+  },
+  {
+   "id": "flood-2011",
+   "tier": "official",
+   "opened": "yes",
+   "cite": "UNESCO, a plan against floods for Ayutthaya, 2013",
+   "url": "https://whc.unesco.org/en/news/1040",
+   "note": "The flood of 2011 struck the historic city hard. A plan against the next one was begun."
   },
   {
    "id": "gervaise",

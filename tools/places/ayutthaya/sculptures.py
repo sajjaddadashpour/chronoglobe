@@ -8,11 +8,14 @@ Both come from our own sculpture (buddha.py); no image of a real temple was copi
 import json
 import os
 import struct
+import subprocess
 import sys
 
 import numpy as np
 from PIL import Image
 import fast_simplification
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -107,6 +110,69 @@ def passing(L, B, D, draft, kind, fine=True):
     return joined(parts)
 
 
+def rower():
+    """Our own oarsman (people.glb), thinned to a hundred faces for boats seen from afar: where, faces, colours, and which faces are gold. Once as he is, his paddle to the left, and once mirrored."""
+    b = open(os.path.join(os.path.dirname(OUT), 'people.glb'), 'rb').read()
+    size = struct.unpack('<I', b[12:16])[0]
+    j, at = json.loads(b[20:20 + size]), 28 + size
+    N = next(q for q in j['nodes'] if q['name'] == 'oarsman_far')
+    p = j['meshes'][N['mesh']]['primitives'][0]
+    a, i = j['accessors'][p['attributes']['POSITION']], j['accessors'][p['indices']]
+    w, x = j['bufferViews'][a['bufferView']], j['bufferViews'][i['bufferView']]
+    raw = np.frombuffer(b[at + w['byteOffset']:at + w['byteOffset'] + w['byteStride'] * a['count']], np.int16).reshape(a['count'], -1)[:, :3]
+    f = np.frombuffer(b[at + x['byteOffset']:at + x['byteOffset'] + i['count'] * 2], np.uint16).reshape(-1, 3)
+    u, m = np.unique(raw, axis=0, return_inverse=True)
+    f = m.ravel()[f]
+    q = u / 32767 * np.array(N['scale']) + N['translation']
+    q = np.stack([q[:, 0], -q[:, 2], q[:, 1]], 1)
+    e = np.concatenate([f[:, :2], f[:, 1:]])
+    k, c = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(u),) * 2), directed=False)
+    V, F, C, G, n = [], [], [], [], 0
+    for one in range(k):
+        g = f[c[f[:, 0]] == one]
+        if len(g) < 16:
+            continue
+        used, g = np.unique(g, return_inverse=True)
+        v, g = q[used], g.reshape(-1, 3)
+        hi, lo = v.max(0), v.min(0)
+        blade, pole = lo[2] < -.2, lo[2] < .02 and hi[2] > .6
+        v, g = fast_simplification.simplify(v.astype(np.float32), g.astype(np.uint32), target_count=12 if blade else 8 if pole else max(10, len(g) // 12))
+        colour = np.tile((255, 255, 255) if blade else (196, 150, 66) if pole else (190, 48, 42), (len(v), 1))
+        if lo[2] > .65:  # the head, and the cap of gold plates that Tachard saw
+            colour[:] = (150, 104, 78)
+            colour[v[:, 2] > .99] = (226, 176, 74)
+        V.append(v), F.append(g + n), C.append(colour), G.append(np.full(len(g), blade))
+        n += len(v)
+    v, f, c, g = np.concatenate(V).astype(float), np.concatenate(F), np.concatenate(C), np.concatenate(G)
+    return [(v * (1, s, 1), f if s > 0 else f[:, ::-1], c, g) for s in (1, -1)]
+
+
+def procession():
+    """The King's boats, built by barges.mjs from the same hull as the barge at rest. What moves with the stroke has ao 1, all else less."""
+    made = json.loads(subprocess.run(['node', os.path.join(HERE, 'barges.mjs')], capture_output=True, check=True).stdout)
+    men, out = rower(), {}
+
+    def lit(v, f):
+        k, x = np.zeros_like(v), np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+        for i in range(3):
+            np.add.at(k, f[:, i], x)
+        return k / (np.linalg.norm(k, axis=1, keepdims=True) + 1e-9)
+    for name, m in made.items():
+        v, f, c = np.array(m['p'], float).reshape(-1, 3)[:, [0, 2, 1]] * (1, -1, 1), np.array(m['i']).reshape(-1, 3), np.array(m['c']).reshape(-1, 3)
+        n = lit(v, f)
+        V, N, F, C, A, k = [v], [n], [f], [c], [np.clip(.76 + .20 * n[:, 2], .4, .96)], len(v)
+        for x, y, z in m['seats']:
+            a, g, rgb, gold = men[0 if y > 0 else 1]
+            used, g = np.unique(g[gold == ('-gold' in name)], return_inverse=True)
+            g = g.reshape(-1, 3)
+            V.append(a[used] + (x, y, z)), N.append(lit(a[used], g)), F.append(g + k), C.append(rgb[used]), A.append(np.ones(len(used)))
+            k += len(used)
+        f = np.concatenate(F)
+        out[name] = {'v': np.concatenate(V), 'n': np.concatenate(N), 'f': f, 'rgb': np.concatenate(C).astype(np.uint8), 'ao': np.concatenate(A)}
+        print(name, len(f))
+    return out
+
+
 def turn(folder, state):
     to = f'{folder}/{state}-turned'
     os.makedirs(to, exist_ok=True)
@@ -150,5 +216,6 @@ if __name__ == '__main__':
             print(name, [len(shapes[name + t]['f']) for t in ('', '_far')])
         for name, a in (('run-goods', (6.2, 1.15, .46, .16, 'goods')), ('run-covered', (8.4, 1.7, .62, .2, 'covered')), ('run-ferry', (8.8, 1.9, .72, .22, 'ferry')), ('run-empty', (5.4, 1.05, .44, .14, ''))):
             shapes[name], shapes[name + '_far'] = passing(*a), passing(*a, fine=False)
+        write(OUT.replace('sculptures.glb', 'fleet-complete.glb'), procession(), 'Chronoglobe, CC BY-SA 4.0')  # the King's boats pass in 1685 only
         write(OUT, shapes, 'Chronoglobe, CC BY-SA 4.0')
         print(os.path.getsize(OUT) / 1e6, 'MB')

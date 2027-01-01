@@ -1,4 +1,4 @@
-// Ayutthaya, the river corner at Bang Kaja. Four times: 'first' (1324, the Buddha is set up, before the city), 'complete' (December 1685), 'fall' (April 1767)
+// Ayutthaya, the river corner at Bang Kaja. Four times: 'first' (1324, the Buddha is set up, before the city), 'complete' (4 November 1685), 'fall' (April 1767)
 // and 'after' (today). Sources, labels and guesses are in place.json.
 import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';

@@ -14,7 +14,7 @@ export const inside = (p, x, y) => { let c = false; for (let i = 0, j = p.length
 export const near = (p, x, y, shut = false) => { let r = { d: 1e9, s: 0 }, s = 0; for (let i = 0, n = p.length - (shut ? 0 : 1); i < n; i++) { const a = p[i], b = p[(i + 1) % p.length], ux = b[0] - a[0], uy = b[1] - a[1], l = Math.hypot(ux, uy) || 1e-9, t = clamp(((x - a[0]) * ux + (y - a[1]) * uy) / (l * l)), d = Math.hypot(x - a[0] - ux * t, y - a[1] - uy * t); if (d < r.d) r = { d, s: s + t * l, i, t, rot: Math.atan2(uy, ux) }; s += l; } return r; };
 export const sd = (p, x, y) => near(p, x, y, true).d * (inside(p, x, y) ? -1 : 1);
 
-// The height of the water on each day. 1685: early December, the flood going down. 1767: April, the driest time of the year. 1324: the cool season.
+// The height of the water on each day. 1685: 4 November, the fields have just come out of the flood (Choisy, 15 November). 1767: April, the driest time of the year. 1324: the cool season.
 export const WATER = { first: -1.7, complete: -1.15, fall: -3.0, after: -2.1 };
 // Canals of the old city and of the block of the Dutch lodge, as La Loubère's plan has them; their lines are those of today. Each with half its width.
 export const CANALS = [
