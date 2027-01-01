@@ -49,6 +49,22 @@ def granite(S, rng):  # grey and faintly pink, large grains, small chisel pits
     return c, a + .35 * r.sx, b + .35 * r.sy, np.clip(1 - .5 * chisel, 0, 1), size
 
 
+def bedrock(S, rng):  # the bare granite of the hills: smooth skins a few metres wide, dark streaks where rain runs, lichen, hairline cracks, and the thin edge where a skin has peeled off
+    size, r = 7.0, S['rock']
+    broad, mid, g = noise(rng, 1, 7, 1.3), noise(rng, 4, 30, 1.0), noise(rng, 70, 300, .2)
+    c = r.coat((178, 158, 142), .35, .12)
+    c = paint(c, (202, 184, 166), .55 * step(.2, 1.6, broad))
+    c = paint(c, (170, 132, 112), .45 * step(.4, 1.7, noise(rng, 2, 11, 1.2)))
+    c = paint(c, (70, 66, 64), .55 * step(.7, 2.0, noise(rng, 2, 14, 1.1) + .5 * mid))
+    c = paint(c, (122, 126, 100), .40 * step(1.2, 2.2, noise(rng, 6, 40, .9)))
+    c = paint(c, (88, 80, 76), .35 * step(1.0, 1.7, g))
+    edge = np.clip(1 - np.abs(noise(rng, 1, 6, 1.4) - .45) * 16, 0, 1)
+    split = T.cracks(rng, 6, .0013, 1, 30, 22)
+    c = shade(c, 1 - .30 * edge, 1 - .62 * split)
+    a, b = slopes(.010 * broad + .0016 * mid + .0003 * g - .010 * edge - .012 * split, size)
+    return c, a + .22 * r.sx, b + .22 * r.sy, np.clip(1 - .5 * split - .35 * edge, 0, 1), size
+
+
 def prints(rng, n, size):  # bare feet: a sole and five toes pressed into the ground, heaped a little at the edge
     H = np.zeros(U.shape)
     for _ in range(n):
@@ -102,7 +118,7 @@ def plaster(S, rng):  # mud and cow dung over a frame of sticks, smoothed by han
 
 B_ROCK, B_PLASTER = B.rock, B.plaster
 B.sandstone, B.earth, B.steppe, B.rock, B.plaster = sandstone, earth, steppe, rock, plaster
-B.KINDS = [sandstone, granite, B.rubble, B.ashlar, plaster, B.brick, B.timber, earth, steppe, rock, B.cloth, C.silk, B.palmbark, B.reed, C.polished]  # the silk and the metal of Chang'an: figured cloth and gold
+B.KINDS = [sandstone, granite, B.rubble, B.ashlar, plaster, bedrock, B.timber, earth, steppe, rock, B.cloth, C.silk, B.palmbark, B.reed, C.polished]  # the silk and the metal of Chang'an: figured cloth and gold
 
 if __name__ == '__main__':
     B.main()

@@ -68,6 +68,7 @@ bosi b ˈ O s ˌ i
 brackets b ɹ ˈ æ k ə t s
 bueong b ˈ u ʌ ŋ
 bukhara b u k ˈ ɑ ɹ ə
+bukka b ˈ ʊ k ə
 bull's b ˈ ʊ l z
 butternuts b ˈ ʌ ɾ ə ɹ n ˌ ʌ t s
 buzheng b ˌ u ʤ ˈ ʌ ŋ
@@ -86,6 +87,7 @@ cato k ˈ A t O
 cemeteries s ˈ ɛ m ə t ˌ ɛ ɹ i z
 centimetres s ˈ ɛ n t ə m ˌ i ɾ ə ɹ z
 centuries s ˈ ɛ n ʧ ə ɹ i z
+cesare ʧ ˈ A z ə ɹ ˌ A
 chang'an ʧ ˌ ɑ ŋ ˈ ɑ n
 chariots ʧ ˈ ɛ ɹ i ə t s
 chaussée ʃ O s ˈ A
@@ -126,8 +128,10 @@ day's d ˈ A z
 days d ˈ A z
 de d ə
 decades d ˈ ɛ k ˌ A d z
+deccan d ˈ ɛ k ə n
 defenders d ə f ˈ ɛ n d ə ɹ z
 degrees d ə ɡ ɹ ˈ i z
+dehorao d ˌ A h O ɹ ˈ W
 delenda d ə l ˈ ɛ n d ə
 demanded d ᵻ m ˈ æ n d ᵻ d
 depends d ᵻ p ˈ ɛ n d z
@@ -180,6 +184,7 @@ explains ɪ k s p l ˈ A n z
 families f ˈ æ m ə l i z
 fathali f ˌ æ t h ə l ˈ i
 father's f ˈ ɑ ð ə ɹ z
+federici f ˌ ɛ d ə ɹ ˈ i ʧ i
 feng f ˈ ʌ ŋ
 ferdowsi f ˌ ɛ ɹ d O s ˈ i
 fireplaces f ˈ I ə ɹ p l ˌ A s ᵻ z
@@ -193,6 +198,7 @@ fuxing f ˌ u ʃ ˈ ɪ ŋ
 galleries ɡ ˈ æ l ə ɹ i z
 gan ɡ ˈ ɑ n
 gandarians ɡ æ n d ˈ ɛ ɹ i ə n z
+ganesha ɡ ə n ˈ A ʃ ə
 gangaji ɡ ˈ ɑ ŋ ɑ ʤ i
 gaozong ɡ ˌ W d z ˈ ʊ ŋ
 generals ʤ ˈ ɛ n ə ɹ ᵊ l z
@@ -211,6 +217,7 @@ hairpins h ˈ ɛ ɹ p ˌ ɪ n z
 hampi h ˈ ʌ m p i
 hannibal's h ˈ æ n ᵻ b ə l z
 hao h ˈ W
+harihara h ˌ ʌ ɹ i h ˈ ʌ ɹ ə
 hasdrubal h ˈ æ z d ɹ u b ə l
 hated h ˈ A ɾ ᵻ d
 heavens h ˈ ɛ v ə n z
@@ -292,6 +299,7 @@ léonin l ˌ A O n ˈ æ n
 macedon m ˈ æ s ə d ˌ ɑ n
 machu m ˈ ɑ ʧ u
 mago m ˈ A ɡ O
+mahanavami m ə h ˌ ɑ n ˈ ʌ v ə m i
 makes m ˈ A k s
 mamaro m ˈ ɑ m ə ɹ ˌ O
 man's m ˈ æ n z
@@ -433,6 +441,7 @@ ruthmery ɹ ˈ u t m ə ɹ i
 sagartians s ə ɡ ˈ ɑ ɹ ʃ ə n z
 salapunku s ˌ ɑ l ə p ˈ u ŋ k u
 salasel s ˌ ɑ l ɑ s ˈ ɛ l
+saluva s ˈ ɑ l u v ə
 samalas s ə m ˈ ɑ l ə s
 sarabia s ˌ ɑ ɹ ə b ˈ i ə
 sarsens s ˈ ɑ ɹ s ᵊ n z
@@ -455,6 +464,7 @@ shapur ʃ ɑ p ˈ ʊ ɹ
 shapur's ʃ ɑ p ˈ ʊ ɹ z
 shavadun ʃ ˌ ɑ v ə d ˈ u n
 sherds ʃ ˈ ɜ ɹ d z
+shiva ʃ ˈ i v ə
 shivapada ʃ ˌ i v ə p ˈ ɑ d ə
 shoku ʃ ˈ O k u
 shomu ʃ ˈ O m u
@@ -471,6 +481,7 @@ sogdians s ˈ ɑ ɡ d i ə n z
 solstices s ˈ O l s t ə s ᵻ z
 specialists s p ˈ ɛ ʃ ᵊ l ɪ s t s
 spirits s p ˈ ɪ ɹ ə t s
+srinivas s ɹ ˈ i n ɪ v ˌ ɑ s
 stallions s t ˈ æ l j ə n z
 storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
@@ -484,6 +495,7 @@ takechi t ɑ k ˈ A ʧ i
 tamukkan t ˈ ɑ m ʊ k ˌ ɑ n
 tanit t ˈ ɑ n ɪ t
 taube t ˈ W b
+telugu t ˈ ɛ l ə ɡ ˌ u
 teotihuacan t ˌ A ə t ˌ i w ɑ k ˈ ɑ n
 terraces t ˈ ɛ ɹ ə s ᵻ z
 tetitla t ɛ t ˈ i t l ə
@@ -493,6 +505,7 @@ thirties θ ˈ ɜ ɹ ɾ i z
 thorhall θ ˈ ɔ ɹ h ˌ ɔ l
 thutmose t ˈ u t m O s
 tickets t ˈ ɪ k ə t s
+timma t ˈ ɪ m ə
 todaiji t ˈ O d I ʤ i
 today's t ə d ˈ A z
 towards t ˈ ɔ ɹ d z

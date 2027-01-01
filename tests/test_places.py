@@ -194,8 +194,8 @@ class Models(unittest.TestCase):
             self.assertLess(sum(near.values()), 11e6)
             self.assertLess(sum({**near, **small_own}.get(f, 0) for f in near), 4.2e6)
             for c in load(s).get('crews', []):  # a company of figures, fetched near its building
-                crew = {f: n for f, n in large.items() if f.startswith(f'crew-{c["name"]}')}
-                self.assertEqual(len(crew), 3, c['name'])
+                crew = {f: n for f, n in large.items() if f.startswith((f'crew-{c["name"]}.', f'crew-{c["name"]}-'))}
+                self.assertEqual(len(crew), 1 if c.get('painted') else 3, c['name'])  # painted: its colours are in the shapes, so it has no pictures
                 self.assertLess(sum(crew.values()), 3.5e6)
                 self.assertLess(sum({**crew, **small_own}.get(f, 0) for f in crew), 1.8e6)
                 self.assertIn(c['element'], {e['id'] for e in load(s)['elements']})

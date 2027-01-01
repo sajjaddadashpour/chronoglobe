@@ -2145,7 +2145,7 @@
      "follow": true
     },
     "flame": 0.9,
-    "exposure": 1.0,
+    "exposure": 1.22,
     "adapt": 1.1,
     "vista": {
      "clouds": 0.35,
@@ -2726,7 +2726,7 @@
   },
   "after": {
    "light": {
-    "why": "A hazy morning after rain: pale sun from the south-east on bare stone.",
+    "why": "Late afternoon after rain: warm, hazy sun from the south-west on the bare stone.",
     "box": [
      -104,
      46,
@@ -2737,14 +2737,14 @@
     "low": -1,
     "high": 16,
     "sun": [
-     0.5,
-     -0.62,
-     0.6
+     -0.74,
+     -0.42,
+     0.52
     ],
     "sun_colour": [
-     3.5,
-     3.05,
-     2.5
+     4.3,
+     3.4,
+     2.4
     ],
     "zenith": [
      0.22,

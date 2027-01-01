@@ -5,7 +5,7 @@
  "slug": "hampi",
  "name": "Hampi",
  "site": "Hampi",
- "summary": "About 1521, a king who was also a poet has a valley closed with a wall of earth and red stone, to make a lake for his capital. Thousands carry it there in baskets. It has already burst. Walk among the builders at the lake works near Hampi, in southern India.",
+ "summary": "It is the last night of a feast of nine nights, about 1520. Lamps on every wall, elephants in velvet, dancers, and a king in white who also writes poems: this is Vijayanagara, the City of Victory, one of the largest cities in the world. Walk in, and follow it from a bare hill to an empty court, and to the water that still runs.",
  "reviewed": "2027-01-01",
  "frame": {
   "_doc": "x along the bank towards the north-east hill, y to the side below the bank, z in metres above the ground there.",
@@ -22,18 +22,143 @@
     "archaeology",
     "dem"
    ]
-  }
+  },
+  "phases_note": "The court, the hill and the city share a second plan: x east, y north, zero in the middle of the great platform, about 15.3186 N 76.4713 E, right to within about a hundred metres."
  },
  "phases": [
+  {
+   "id": "founding",
+   "invite": "the hill before the city",
+   "name": "The hill before the city",
+   "from": null,
+   "to": 1509,
+   "year": 1336,
+   "date": "about 1336",
+   "text": "A granite hill above the river Tungabhadra, with a few small shrines. Two brothers, Harihara and Bukka, begin a city here.",
+   "start": {
+    "at": [
+     -1216,
+     1652
+    ],
+    "look": [
+     -1330,
+     1815,
+     -6
+    ],
+    "above": {
+     "from": [
+      -1080,
+      2420,
+      120
+     ],
+     "look": [
+      -1230,
+      1640,
+      8
+     ],
+     "by": [
+      [
+       -1180,
+       2120,
+       85
+      ],
+      [
+       -1290,
+       1880,
+       48
+      ],
+      [
+       -1252,
+       1712,
+       26
+      ]
+     ],
+     "secs": 15,
+     "r": 300
+    }
+   },
+   "sources": [
+    "nuniz",
+    "ncert",
+    "tirtha"
+   ]
+  },
+  {
+   "id": "festival",
+   "invite": "the night of the festival",
+   "name": "The ninth night",
+   "from": 1510,
+   "to": 1520,
+   "year": 1520,
+   "date": "about 1520",
+   "text": "The feast of nine nights in the court of King Krishnadevaraya, in Vijayanagara, the City of Victory. Domingo Paes, a visitor from Portugal, stood in this court and wrote down what he saw.",
+   "start": {
+    "at": [
+     -75,
+     -2
+    ],
+    "look": [
+     0,
+     0,
+     9
+    ],
+    "above": {
+     "from": [
+      -1790,
+      1990,
+      150
+     ],
+     "look": [
+      -260,
+      380,
+      12
+     ],
+     "by": [
+      [
+       -1420,
+       1850,
+       120
+      ],
+      [
+       -1000,
+       1720,
+       110
+      ],
+      [
+       -640,
+       1180,
+       120
+      ],
+      [
+       -330,
+       480,
+       105
+      ],
+      [
+       -150,
+       60,
+       48
+      ]
+     ],
+     "secs": 20,
+     "r": 500
+    }
+   },
+   "sources": [
+    "paes",
+    "nuniz",
+    "longhurst"
+   ]
+  },
   {
    "id": "lake",
    "invite": "the lake that kept breaking",
    "name": "The lake works",
-   "from": null,
-   "to": null,
+   "from": 1521,
+   "to": 1564,
    "year": 1521,
    "date": "about 1521",
-   "text": "The lake works of Vijayanagara, the great city at Hampi in southern India, under King Krishnadevaraya. A bank of earth and red stone is to close a valley. It has broken, and thousands of people build it again. Domingo Paes, a visitor from Portugal, saw them between about 1520 and 1522.",
+   "text": "The lake works of Vijayanagara, under the same King Krishnadevaraya. A bank of earth and red stone is to close a valley near today’s Hospet. It has broken, and thousands of people build it again. Domingo Paes saw them between about 1520 and 1522.",
    "start": {
     "at": [
      -48.5,
@@ -65,6 +190,116 @@
     "lakshmiranjanam",
     "festival"
    ]
+  },
+  {
+   "id": "after",
+   "invite": "the morning after the city",
+   "name": "The empty court",
+   "from": 1565,
+   "to": 1855,
+   "year": 1567,
+   "date": "about 1567",
+   "text": "The same court, two years after the great battle of January 1565. The halls of wood are burned. The people are gone.",
+   "start": {
+    "at": [
+     -75,
+     -2
+    ],
+    "look": [
+     0,
+     0,
+     7
+    ],
+    "above": {
+     "from": [
+      -420,
+      330,
+      130
+     ],
+     "look": [
+      -20,
+      0,
+      4
+     ],
+     "by": [
+      [
+       -250,
+       190,
+       85
+      ],
+      [
+       -120,
+       40,
+       30
+      ]
+     ],
+     "secs": 14,
+     "r": 260
+    }
+   },
+   "sources": [
+    "sewell",
+    "longhurst",
+    "ncert"
+   ]
+  },
+  {
+   "id": "today",
+   "invite": "today",
+   "name": "Hampi today",
+   "from": 1856,
+   "to": null,
+   "year": 2026,
+   "date": "today",
+   "text": "The hill above the temple of Virupaksha today. The market street is empty. The temple is not.",
+   "start": {
+    "at": [
+     -1216,
+     1652
+    ],
+    "look": [
+     -1310,
+     1815,
+     18
+    ],
+    "above": {
+     "from": [
+      -640,
+      2260,
+      120
+     ],
+     "look": [
+      -1280,
+      1790,
+      14
+     ],
+     "by": [
+      [
+       -900,
+       2080,
+       95
+      ],
+      [
+       -1130,
+       1890,
+       60
+      ],
+      [
+       -1200,
+       1720,
+       27
+      ]
+     ],
+     "secs": 16,
+     "r": 320
+    }
+   },
+   "sources": [
+    "tirtha",
+    "hampisite",
+    "festival",
+    "canals"
+   ]
   }
  ],
  "evidence_kinds": {
@@ -81,7 +316,14 @@
   "shrine": "The shrine",
   "camp": "The camp",
   "life": "Daily life",
-  "sound": "Sound"
+  "sound": "Sound",
+  "dibba": "The great platform",
+  "hall": "The House of Victory",
+  "court": "The court",
+  "city": "The city",
+  "market": "The market",
+  "feast": "The people of the feast",
+  "hill": "Hemakuta hill"
  },
  "elements": [
   {
@@ -102,7 +344,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -122,7 +368,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -142,7 +392,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "standing",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "standing",
+    "today": "standing"
    }
   },
   {
@@ -162,7 +416,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -187,7 +445,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -213,7 +475,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -233,7 +499,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -260,7 +530,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -282,7 +556,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -306,7 +584,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -326,7 +608,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -346,7 +632,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -366,7 +656,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -400,7 +694,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -425,7 +723,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -445,7 +747,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "absent"
    }
   },
   {
@@ -465,7 +771,11 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "standing",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "standing"
    },
    "afar": true
   },
@@ -486,9 +796,775 @@
     }
    ],
    "phases": {
-    "lake": "standing"
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "standing",
+    "after": "absent",
+    "today": "standing"
    },
    "afar": true
+  },
+  {
+   "id": "hills",
+   "building": "land",
+   "name": "The hills, the river and the ground",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "Granite hills, heaps of round boulders, and the river Tungabhadra, north of the court.",
+   "assumed": [
+    "Heights are measured from space every 30 metres. Boulders and small lumps are ours.",
+    "Where exactly the platform stands in this land: we set it to within about a hundred metres.",
+    "The ground of the court is made level."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "The shape of the hills and the river."
+    }
+   ],
+   "phases": {
+    "founding": "standing",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "standing",
+    "today": "standing"
+   }
+  },
+  {
+   "id": "dibba",
+   "building": "dibba",
+   "name": "The great platform",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A square platform of granite in three steps, its west side covered with green-grey schist. Bands of carving run round it. It still stands at Hampi.",
+   "assumed": [
+    "The exact order of the bands and every figure: the real ones are too many to copy, and ours copy none.",
+    "Books give 40 feet for the height. On photographs about eight and a half metres stand above the court today, and we use that.",
+    "That all three steps stood like this in 1520."
+   ],
+   "sources": [
+    {
+     "id": "longhurst",
+     "says": "The Throne Platform: granite and green stone, bands of soldiers, horses, elephants, camels, dancers and hunting. Above it halls of brick, plaster and carved wood, probably with plates of copper."
+    },
+    {
+     "id": "ncert",
+     "says": "A base of about 11,000 square feet, a height of 40 feet, signs of a wooden hall on top."
+    },
+    {
+     "id": "orias",
+     "says": "Each step was built at a different time; what the bands show."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "standing",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "hall",
+   "building": "hall",
+   "name": "The hall on the platform",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Paes saw a hall of one storey on carved pillars, open in front, with a room of cloth for the goddess. Nothing of it is left.",
+   "assumed": [
+    "Everything you see: the number of roofs, the pillars, the copper, the colours.",
+    "That the House of Victory of Paes stood on this platform. Most writers think so."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    },
+    {
+     "id": "longhurst",
+     "says": "The Throne Platform: granite and green stone, bands of soldiers, horses, elephants, camels, dancers and hunting. Above it halls of brick, plaster and carved wood, probably with plates of copper."
+    },
+    {
+     "id": "ncert",
+     "says": "A base of about 11,000 square feet, a height of 40 feet, signs of a wooden hall on top."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "throne",
+   "building": "hall",
+   "name": "The throne and the seat of the king",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Paes describes a throne with golden lions, plates of gold, rubies and pearls. On it stood a golden image among roses. The king sat on cushions beside it.",
+   "assumed": [
+    "Its shape and every jewel.",
+    "The form of the goddess: we made a plain golden figure."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "verandahs",
+   "building": "court",
+   "name": "The verandahs of the captains",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Low halls along the sides of the court, where captains and great people sat to see the feast.",
+   "assumed": [
+    "Their length, pillars and colours."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "walls",
+   "building": "court",
+   "name": "The high walls",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Walls of fitted granite blocks. Long pieces still stand near the platform. Paes saw lamps on all the battlements.",
+   "assumed": [
+    "The line of the walls round this court, their height and their battlements."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    },
+    {
+     "id": "longhurst",
+     "says": "Walls round the quarter of the king."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "standing",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "gate",
+   "building": "court",
+   "name": "The gate",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Paes went in through a gate with a tower, past doorkeepers with leather whips.",
+   "assumed": [
+    "Its place, shape and height."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "towers",
+   "building": "court",
+   "name": "The wooden towers",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Eleven tall, narrow towers of wood, covered at the top with crimson and green velvet.",
+   "assumed": [
+    "How they were built and where each one stood."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    },
+    {
+     "id": "nuniz",
+     "says": "Fernão Nuniz, in the 1530s: nine castles hung with cloths, wrestlers, and a throne."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "cars",
+   "building": "court",
+   "name": "The cars of the captains",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "After dark the captains sent in cars with rows of stages, one above the other, with dancers on them.",
+   "assumed": [
+    "Their shape, wheels and number. We show three."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "kolam",
+   "building": "court",
+   "name": "Patterns on the ground",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Rings of flowers drawn with white and coloured powder, as people in southern India still draw them.",
+   "assumed": [
+    "That they lay here on this night."
+   ],
+   "sources": [
+    {
+     "id": "festival",
+     "says": "The feasts of this land today."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "lamps",
+   "building": "court",
+   "name": "Lamps and torches",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Torches and great lamps that made the court as light as day, and lamps along all the walls.",
+   "assumed": [
+    "Every lamp."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "fires",
+   "building": "court",
+   "name": "Flames",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Bowls of burning oil on tall stands.",
+   "assumed": [
+    "Their number and places."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "king",
+   "building": "feast",
+   "name": "King Krishnadevaraya",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Paes saw the king in white cloth sewn with golden roses, with a cap of brocade. He ruled from 1509 to 1529.",
+   "assumed": [
+    "His face and build. Paes says he was of middle height, more stout than thin. This is not a portrait."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    },
+    {
+     "id": "nuniz",
+     "says": "Fernão Nuniz, in the 1530s: nine castles hung with cloths, wrestlers, and a throne."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "guests",
+   "building": "feast",
+   "name": "The people of the feast",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Captains, dancing-women, wrestlers, players, doorkeepers, Brahmans, and the women who carry the golden lamps.",
+   "assumed": [
+    "Every face, every pattern of cloth, and who stands where.",
+    "Their number. Paes saw far more people than we can show."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    },
+    {
+     "id": "nuniz",
+     "says": "Fernão Nuniz, in the 1530s: nine castles hung with cloths, wrestlers, and a throne."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "beasts",
+   "building": "feast",
+   "name": "Elephants and horses",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Elephants in velvet with bells, and the horses of the king in silk, in rows before the platform.",
+   "assumed": [
+    "Their number, and every pattern on the cloths."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "river",
+   "building": "land",
+   "name": "The river Tungabhadra and the lake of Kamalapur",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The river bends round the north of the city. The lake to the south of the court still holds water.",
+   "assumed": [
+    "How high the water stood that evening, and the exact edge of the lake."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "The bed of the river."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "standing",
+    "today": "absent"
+   },
+   "afar": true
+  },
+  {
+   "id": "cityview",
+   "building": "city",
+   "name": "The city from above",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Paes found the city as large as Rome. You fly over the temple of Virupaksha, its long market street, and houses among gardens.",
+   "assumed": [
+    "Every house, tree, road and lamp, and the line of the walls.",
+    "The shape of each temple tower. The places of the temples of Virupaksha, Krishna and Rama are right to within about a hundred metres."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who stood in this court: gates, verandahs, towers hung with velvet, the House of Victory, the king, the dancers, the lamps."
+    },
+    {
+     "id": "longhurst",
+     "says": "The Throne Platform: granite and green stone, bands of soldiers, horses, elephants, camels, dancers and hunting. Above it halls of brick, plaster and carved wood, probably with plates of copper."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "standing",
+    "today": "absent"
+   },
+   "afar": true
+  },
+  {
+   "id": "boulders",
+   "building": "land",
+   "name": "Granite boulders",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The hills of Hampi are heaps of huge round stones.",
+   "assumed": [
+    "The place and shape of each one."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "The shape of the hills."
+    }
+   ],
+   "phases": {
+    "founding": "standing",
+    "festival": "standing",
+    "lake": "absent",
+    "after": "standing",
+    "today": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "shrines",
+   "building": "hill",
+   "name": "The shrines on the hill",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Small temples of plain granite with roofs of steps. Several stand on Hemakuta hill today, and some are older than the city.",
+   "assumed": [
+    "Their number, exact places and every stone. In 1336 we show three groups."
+   ],
+   "sources": [
+    {
+     "id": "tirtha",
+     "says": "Hemakuta hill: a shelf of bare granite with small stone shrines, the first of them from about 800, long before the city."
+    },
+    {
+     "id": "longhurst",
+     "says": "The Throne Platform: granite and green stone, bands of soldiers, horses, elephants, camels, dancers and hunting. Above it halls of brick, plaster and carved wood, probably with plates of copper."
+    }
+   ],
+   "phases": {
+    "founding": "standing",
+    "festival": "absent",
+    "lake": "absent",
+    "after": "absent",
+    "today": "standing"
+   }
+  },
+  {
+   "id": "granite",
+   "building": "hill",
+   "name": "The granite of the hill",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Hemakuta hill is one great back of bare granite.",
+   "assumed": [
+    "Its cracks and edges."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "The height of the hill."
+    }
+   ],
+   "phases": {
+    "founding": "standing",
+    "festival": "absent",
+    "lake": "absent",
+    "after": "absent",
+    "today": "standing"
+   }
+  },
+  {
+   "id": "pampa",
+   "building": "hill",
+   "name": "The temple of Virupaksha",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The temple by the river, home of the god Virupaksha and the goddess Pampa. It was small at first. Kings of this city made it great, and its tall gate-tower still stands.",
+   "assumed": [
+    "How it looked in 1336: we show a small temple.",
+    "The number of steps and every figure on the towers."
+   ],
+   "sources": [
+    {
+     "id": "tirtha",
+     "says": "Hemakuta hill: a shelf of bare granite with small stone shrines, the first of them from about 800, long before the city."
+    },
+    {
+     "id": "longhurst",
+     "says": "The Throne Platform: granite and green stone, bands of soldiers, horses, elephants, camels, dancers and hunting. Above it halls of brick, plaster and carved wood, probably with plates of copper."
+    },
+    {
+     "id": "paes",
+     "says": "The temple and its towers about 1520."
+    }
+   ],
+   "phases": {
+    "founding": "standing",
+    "festival": "absent",
+    "lake": "absent",
+    "after": "absent",
+    "today": "standing"
+   }
+  },
+  {
+   "id": "waters",
+   "building": "hill",
+   "name": "The river",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The Tungabhadra, which older books call Pampa, bends round the hills here.",
+   "assumed": [
+    "How high the water stands, and its exact banks."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "The bed of the river."
+    }
+   ],
+   "phases": {
+    "founding": "standing",
+    "festival": "absent",
+    "lake": "absent",
+    "after": "absent",
+    "today": "standing"
+   }
+  },
+  {
+   "id": "street",
+   "building": "hill",
+   "name": "The old market street",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Two rows of stone pavilions, about 730 metres long, before the temple. Families lived between the pillars until 2011 and 2012.",
+   "assumed": [
+    "Which pavilions stand whole today, and which are broken."
+   ],
+   "sources": [
+    {
+     "id": "longhurst",
+     "says": "The Throne Platform: granite and green stone, bands of soldiers, horses, elephants, camels, dancers and hunting. Above it halls of brick, plaster and carved wood, probably with plates of copper."
+    },
+    {
+     "id": "bazaar",
+     "says": "The homes that were cleared."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "absent",
+    "after": "absent",
+    "today": "standing"
+   }
+  },
+  {
+   "id": "canal",
+   "building": "hill",
+   "name": "The canal",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Canals of the kings still carry water from the Tungabhadra to the fields.",
+   "assumed": [
+    "The exact line of this canal."
+   ],
+   "sources": [
+    {
+     "id": "canals",
+     "says": "Eighteen canals of the kings still water the land."
+    },
+    {
+     "id": "ncert",
+     "says": "A base of about 11,000 square feet, a height of 40 feet, signs of a wooden hall on top."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "absent",
+    "after": "absent",
+    "today": "standing"
+   }
+  },
+  {
+   "id": "fields",
+   "building": "hill",
+   "name": "The fields",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Rice and plantains between the hills.",
+   "assumed": [
+    "Each field."
+   ],
+   "sources": [
+    {
+     "id": "canals",
+     "says": "The fields that the old canals water."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "absent",
+    "after": "absent",
+    "today": "standing"
+   }
+  },
+  {
+   "id": "rubble",
+   "building": "court",
+   "name": "Fallen stones and burned beams",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Halls of wood stood on stone. After 1565 they burned. Digs in the quarter of the king found ash and charcoal.",
+   "assumed": [
+    "Where each beam and stone lies."
+   ],
+   "sources": [
+    {
+     "id": "sewell",
+     "says": "Five months of breaking and burning."
+    },
+    {
+     "id": "longhurst",
+     "says": "The Throne Platform: granite and green stone, bands of soldiers, horses, elephants, camels, dancers and hunting. Above it halls of brick, plaster and carved wood, probably with plates of copper."
+    }
+   ],
+   "phases": {
+    "founding": "absent",
+    "festival": "absent",
+    "lake": "absent",
+    "after": "standing",
+    "today": "absent"
+   }
+  },
+  {
+   "id": "folk",
+   "building": "feast",
+   "name": "The people on the hill",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "In 1336: two brothers, Harihara and Bukka, their men and dogs, and a hermit. Today: people who visit the shrines.",
+   "assumed": [
+    "Every face. The story of the hare is a legend."
+   ],
+   "sources": [
+    {
+     "id": "nuniz",
+     "says": "Fernão Nuniz, in the 1530s: nine castles hung with cloths, wrestlers, and a throne."
+    },
+    {
+     "id": "ncert",
+     "says": "A base of about 11,000 square feet, a height of 40 feet, signs of a wooden hall on top."
+    }
+   ],
+   "phases": {
+    "founding": "standing",
+    "festival": "absent",
+    "lake": "absent",
+    "after": "absent",
+    "today": "standing"
+   }
+  },
+  {
+   "id": "hounds",
+   "building": "feast",
+   "name": "The dogs and the hare",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "In the legend, a hare turned round and bit the hunting dogs.",
+   "assumed": [
+    "Everything: it is a legend, written down two hundred years later."
+   ],
+   "sources": [
+    {
+     "id": "nuniz",
+     "says": "Fernão Nuniz, in the 1530s: nine castles hung with cloths, wrestlers, and a throne."
+    }
+   ],
+   "phases": {
+    "founding": "standing",
+    "festival": "absent",
+    "lake": "absent",
+    "after": "absent",
+    "today": "absent"
+   }
   }
  ],
  "not_shown": [
@@ -501,15 +1577,22 @@
    ]
   },
   {
-   "name": "The temples and streets of Hampi",
-   "why": "They stand about 14 kilometres away. This walk shows the lake works first.",
+   "name": "The bridge of stone pillars, the great Narasimha and the temple of Achyutaraya",
+   "why": "They are often shown with this king, but they are younger than this scene.",
    "sources": [
     "longhurst"
    ]
   },
   {
-   "name": "The bridge of stone pillars, the great Narasimha and the temple of Achyutaraya",
-   "why": "They are often shown with this king, but they are younger than this scene.",
+   "name": "The animals given to the Goddess",
+   "why": "Paes saw buffaloes and sheep killed every day of the feast. It belongs to the feast as he saw it. We say so and do not show it.",
+   "sources": [
+    "paes"
+   ]
+  },
+  {
+   "name": "Most of the city",
+   "why": "Hundreds of temples, halls and baths stood here. We show one court, one hill and a view from above.",
    "sources": [
     "longhurst"
    ]
@@ -571,6 +1654,35 @@
      44
     ]
    ]
+  },
+  {
+   "name": "The great platform",
+   "elements": [
+    "dibba"
+   ],
+   "found": true,
+   "phases": [
+    "festival",
+    "after"
+   ],
+   "outline": [
+    [
+     -16,
+     -16
+    ],
+    [
+     16,
+     -16
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     -16,
+     16
+    ]
+   ]
   }
  ],
  "guessed": [
@@ -586,7 +1698,25 @@
   "scrub",
   "stream",
   "groves",
-  "outskirts"
+  "outskirts",
+  "hall",
+  "throne",
+  "verandahs",
+  "gate",
+  "towers",
+  "cars",
+  "kolam",
+  "lamps",
+  "fires",
+  "king",
+  "guests",
+  "beasts",
+  "cityview",
+  "boulders",
+  "rubble",
+  "folk",
+  "hounds",
+  "fields"
  ],
  "finds": [],
  "music": [],
@@ -599,7 +1729,13 @@
    "1521": "fifteen twenty one",
    "1369": "thirteen sixty nine",
    "1518": "fifteen eighteen",
-   "1100": "eleven hundred"
+   "1100": "eleven hundred",
+   "1520": "fifteen twenty",
+   "1336": "thirteen thirty six",
+   "1567": "fifteen sixty seven",
+   "1565": "fifteen sixty five",
+   "2011": "twenty eleven",
+   "2012": "twenty twelve"
   }
  },
  "voices": [],
@@ -607,7 +1743,7 @@
   "lake": [
    {
     "id": "two-hills",
-    "title": "Between two hills",
+    "title": "A wall for water",
     "at": [
      -48.5,
      -1
@@ -622,7 +1758,7 @@
      "land"
     ],
     "via": [],
-    "text": "You are in southern India, in the year 1521 or close to it. Look at the hill ahead. Fourteen kilometres beyond it lies one of the largest cities in the world. Its people call it Vijayanagara, the City of Victory. Today we call the place Hampi. It is a hot city among dry rocks, and it is always thirsty. So its king wants a lake here. You are standing on the wall that is to hold it: a bank of earth from one hill to the other, about a kilometre long. But look down in front of you. The middle is missing.",
+    "text": "This is the other side of that shining city, about 1521. You are fourteen kilometres away, between two hills, and nobody here wears gold. A city on dry rock is always thirsty. So the king who wrote poems wants a lake. You are standing on the wall that is to hold it: a bank of earth from one hill to the other, about a kilometre long. But look down in front of you. The middle is missing.",
     "know": "The bank still stands, with a road on top. In 1900 Robert Sewell thought that it was the lake the traveller Domingo Paes saw. Archaeologists also describe it as a royal dam of this time. We found no inscription that settles it."
    },
    {
@@ -794,8 +1930,503 @@
       -118
      ]
     ],
-    "text": "The king who ordered this was a poet. His name is Krishnadevaraya. In a long poem in the Telugu language he wrote how a king should rule. Even a small country, he says, must be given wells and canals. And be gentle when you ask poor farmers for tax. Every spring, in the great temple by the river, his city celebrates a wedding: the god Virupaksha marries Pampa, the goddess of that river. People still come to it today. And this lake? Nuniz says that it fed the fields. Archaeologists think that the ground let the water through, and that it never filled. Perhaps both are partly true. But the wall is here. They went back to the pit, again and again, until it stood.",
+    "text": "You have met the king who ordered this. In his poem he also wrote how a king should rule. Even a small country, he says, must be given wells and canals. And be gentle when you ask poor farmers for tax. Did he keep to it here? You have seen the price. And this lake? Nuniz says that it fed the fields. Archaeologists think that the ground let the water through, and that it never filled. Perhaps both are partly true. But the wall is here, to this day. They went back to the pit, again and again, until it stood.",
     "know": "The king’s advice is from his poem Amuktamalyada, in the summary of K. Lakshmiranjanam. The wedding is held each year in March or April. Whether the lake ever held water is debated."
+   }
+  ],
+  "festival": [
+   {
+    "id": "ninth-night",
+    "title": "The ninth night",
+    "at": [
+     -75,
+     -2
+    ],
+    "look": [
+     0,
+     0,
+     9
+    ],
+    "elements": [
+     "dibba",
+     "hall",
+     "lamps"
+    ],
+    "via": [],
+    "text": "You are in southern India, about the year 1520. This is Vijayanagara, the City of Victory. Today its ruins are called Hampi. It is one of the largest cities in the world, and this is its greatest night. For nine days the whole kingdom has come here to honour the Goddess, who fought evil and won. A visitor from Portugal, Domingo Paes, stood in this court. He kept turning his head from side to side, until he almost fell off his horse. It seemed to him as if the whole world had gathered here. Look up. Every lamp is lit for her.",
+    "know": "Paes wrote this down himself. That the hall he saw stood on this platform is what most writers think. The nine nights are the feast of Mahanavami."
+   },
+   {
+    "id": "dancing-women",
+    "title": "Jewels that dance",
+    "at": [
+     -51.4,
+     11.4
+    ],
+    "look": [
+     -45,
+     12,
+     1.2
+    ],
+    "elements": [
+     "guests",
+     "kolam"
+    ],
+    "via": [
+     [
+      -58,
+      3
+     ],
+     [
+      -55,
+      9.5
+     ]
+    ],
+    "text": "Listen to the drums. These women belong to the temples of the whole kingdom, and they have walked here from every part of it. Who could describe, Paes asks, the wealth that they carry on their bodies? Collars of gold, with diamonds, rubies and pearls. Some own land, and have servants of their own. He heard of one who was said to own a hundred thousand gold coins, and he believed it, from what he saw. In this court they may do what few others may. They come close to the king, and they dance for the Goddess herself.",
+    "know": "Jewels, land and the hundred thousand coins are told by Paes. The faces, the steps and the cloth are ours. About the lives of these women we have almost only the words of men who visited."
+   },
+   {
+    "id": "wrestlers",
+    "title": "The only ones who sit",
+    "at": [
+     -62,
+     12.5
+    ],
+    "look": [
+     -62,
+     18.5,
+     1
+    ],
+    "elements": [
+     "guests"
+    ],
+    "via": [
+     [
+      -55.5,
+      10.2
+     ],
+     [
+      -58.5,
+      11.2
+     ]
+    ],
+    "text": "Here is a rule that surprised Paes. In front of this king everyone stands, even lords with armies. Only the wrestlers may sit down. They fight hard: he saw blows that broke teeth. But look at the faces around the ring. A captain stands beside a farmer here, and for a moment both want to know the same thing. Who will fall?",
+    "know": "The rule and the hard blows are told by Paes. The ring of sand, and who stands round it, are ours."
+   },
+   {
+    "id": "golden-lamps",
+    "title": "Sixty golden lamps",
+    "at": [
+     -41.2,
+     1.6
+    ],
+    "look": [
+     -35.2,
+     1,
+     1.3
+    ],
+    "elements": [
+     "guests",
+     "lamps"
+    ],
+    "via": [
+     [
+      -62,
+      9
+     ],
+     [
+      -52,
+      1
+     ]
+    ],
+    "text": "Now be still, for they are coming. About sixty women in silk, young and proud, walk from the gate to the king. On their heads are tall caps with flowers of large pearls. They wear so much gold on their arms that other women must hold them up. And each one carries a vessel of gold, with a burning lamp. Three times they walk round. Think of it: the richest things in the kingdom are not behind a wall tonight. They are walking past you, lit by a small flame that each of them keeps safe with her own hands.",
+    "know": "Paes describes this walk: the caps, the pearls, the helpers, the vessels and the three rounds. We show sixty women and leave out the helpers. Patterns and faces are ours."
+   },
+   {
+    "id": "elephants",
+    "title": "The ground shakes",
+    "at": [
+     -27.3,
+     8.4
+    ],
+    "look": [
+     -20.6,
+     8.4,
+     2
+    ],
+    "elements": [
+     "beasts"
+    ],
+    "via": [
+     [
+      -35.8,
+      3.6
+     ]
+    ],
+    "text": "Stand close. These elephants wear velvet and gold, and so many bells that the earth sounds with them, Paes says. On their heads are painted faces of giants and great beasts. When the king looks at them, they lift their trunks to greet him. Behind you stand his horses, in silk, with roses on their heads. They came over the sea from Arabia and Persia, and they cost a fortune. A city far from the coast, on dry rock, lived from trade with half the world. Paes calls it the best provided city there is.",
+    "know": "Bells, velvet, painted heads and the greeting are told by Paes. That horses came by sea is well known from traders of the time. The number of animals here is far too small."
+   },
+   {
+    "id": "carved-night",
+    "title": "The same night in stone",
+    "at": [
+     -6,
+     -18.7
+    ],
+    "look": [
+     -4.2,
+     -16,
+     1.5
+    ],
+    "elements": [
+     "dibba"
+    ],
+    "via": [
+     [
+      -24.6,
+      2
+     ],
+     [
+      -24.6,
+      -22.6
+     ],
+     [
+      -12,
+      -20
+     ]
+    ],
+    "text": "Come round to the quiet side and look at the wall. Elephants. Horses. Dancers. Hunters and soldiers. Somebody has carved the whole feast into the platform. The party ends tonight. By tomorrow the velvet will be rolled up, and the lamps will be cold. The carvers knew that. So they made a second feast, out of stone, that nobody has to put away. Remember this wall. You will see it again when everything above it is gone.",
+    "know": "Longhurst lists these bands on the real platform: elephants, horses, soldiers, dancers and hunting. They are still there. We copied none of them, and their order here is ours."
+   },
+   {
+    "id": "poet-king",
+    "title": "A king who writes",
+    "at": [
+     -13.1,
+     0
+    ],
+    "look": [
+     -9.9,
+     0,
+     10.2
+    ],
+    "elements": [
+     "king",
+     "throne"
+    ],
+    "via": [
+     [
+      -14,
+      -22.6
+     ],
+     [
+      -24.6,
+      -22.6
+     ],
+     [
+      -24.6,
+      0
+     ],
+     [
+      -19,
+      0
+     ]
+    ],
+    "text": "This is Krishnadevaraya. White cloth, sewn with golden roses. Beside him stands an old man, his minister Saluva Timma. He helped him to the throne, and the king, Paes says, calls him lord. Tonight this king does not sit on the great golden throne. That place is for the Goddess. He sits lower, beside her. And he is a poet. In his long poem in Telugu, his people’s tongue, he lets a temple gardener speak: “My hands are rough and callused from digging in the dirt.” A man covered in gold sat down one day and tried to feel another man’s hands.",
+    "know": "Dress, minister and throne are told by Paes. The line is from the poem Amuktamalyada, translated by Srinivas Reddy. Telugu was one of several languages of the kingdom. The face is ours."
+   },
+   {
+    "id": "large-as-rome",
+    "title": "As large as Rome",
+    "at": [
+     -11.5,
+     -6.6
+    ],
+    "look": [
+     -90,
+     40,
+     2
+    ],
+    "elements": [
+     "cityview",
+     "towers",
+     "gate"
+    ],
+    "via": [
+     [
+      -12.1,
+      0
+     ],
+     [
+      -11.7,
+      -1.6
+     ]
+    ],
+    "text": "Turn round. This is what the king sees. Beyond the wall, lamp after lamp after lamp, all the way to the hills. Paes climbed a hill to look at this city, and it seemed to him as large as Rome, and very beautiful. Groves of trees between the houses. Channels of water running through the middle of it. In the evening there was a market where you could buy rubies, pearls and cloth from everywhere. All this stands on bare rock in a dry land. So who would begin a city here? And why?",
+    "know": "“As large as Rome” are the words of Paes. Researchers give very different numbers of people, and nobody counted them. Houses, trees and lamps are ours. The hills are real."
+   }
+  ],
+  "founding": [
+   {
+    "id": "bare-hill",
+    "title": "A hill and a goddess",
+    "at": [
+     -1216,
+     1652
+    ],
+    "look": [
+     -1330,
+     1815,
+     -6
+    ],
+    "elements": [
+     "hills",
+     "pampa",
+     "waters",
+     "shrines"
+    ],
+    "via": [],
+    "text": "The same land, almost two hundred years earlier, about 1336. No city. Rock, river, and a few small temples. But people have come to this bend of the river for a very long time, because of a love story. Pampa, the goddess of this place, wanted to marry the god Shiva. He sat deep in thought and saw nobody. So she stayed on these hills and waited, and did not give up, until he opened his eyes. Here he is called Virupaksha, and that small temple is their home. The name Hampi comes from hers.",
+    "know": "The story of Pampa is told here to this day. An inscription names her at this place in the 600s. How the temple looked in 1336 is our guess. Small shrines on this hill are as old as that, or older."
+   },
+   {
+    "id": "the-hare",
+    "title": "The hare that turned round",
+    "at": [
+     -1213.6,
+     1604
+    ],
+    "look": [
+     -1206.5,
+     1600.5,
+     0.6
+    ],
+    "elements": [
+     "hounds",
+     "folk"
+    ],
+    "via": [
+     [
+      -1219,
+      1624
+     ]
+    ],
+    "text": "And here is a second story. Two brothers, Harihara and Bukka, are hunting. Their dogs chase a hare. And the hare stops, turns round, and bites the dogs. A hermit by the river hears of it, and says: build here. A place where the weak do not run away will be the strongest city in the world. Did it happen? Probably not. It was written down two centuries later, and other cities tell it too. But think about what people chose to remember. Not a lion. A hare.",
+    "know": "Nuniz tells this story in the 1530s about a king he calls Dehorao. The meaning in the words of the hermit is ours: Nuniz says only that the city would be the strongest in the world. That the brothers founded the kingdom in 1336 comes from tradition and inscriptions."
+   },
+   {
+    "id": "why-here",
+    "title": "Why here",
+    "at": [
+     -1203,
+     1464
+    ],
+    "look": [
+     -700,
+     900,
+     -6
+    ],
+    "elements": [
+     "hills",
+     "boulders",
+     "waters"
+    ],
+    "via": [
+     [
+      -1214,
+      1604
+     ],
+     [
+      -1212,
+      1580
+     ],
+     [
+      -1203,
+      1556
+     ],
+     [
+      -1200,
+      1505
+     ]
+    ],
+    "text": "Now look at the land as a builder. The north was full of war in those years. Armies with fast horses had come down and broken the older kingdoms of the south. Here a river guards one side. These hills of giant stones guard the others: no horse can gallop here. There is granite for a thousand temples, under your feet. Only one thing is missing. The river runs deep between rocks, and the fields stay dry. So before this could be a city of victory, it had to become a city of water.",
+    "know": "That hills and river protected the place, and that canals, tanks and seven rings of walls made the city possible, is how historians explain it. Much about the first years is debated."
+   }
+  ],
+  "after": [
+   {
+    "id": "empty-court",
+    "title": "The same court",
+    "at": [
+     -75,
+     -2
+    ],
+    "look": [
+     0,
+     0,
+     7
+    ],
+    "elements": [
+     "dibba",
+     "rubble",
+     "walls"
+    ],
+    "via": [],
+    "text": "You have stood here before. This is the court of the nine nights, about 1567. In January 1565 the army of this city met the armies of its neighbours, the sultans of the Deccan, three days’ ride to the north. The battle was lost in a few hours. The princes came back first. They loaded more than five hundred elephants with treasure, took the throne, and left. The people of the city had believed in their strength. Nobody had told them to run.",
+    "know": "Robert Sewell tells this from old chronicles. He gives 550 elephants. The date is 23 January 1565. “Three days’ ride” is our rough measure for about a hundred kilometres."
+   },
+   {
+    "id": "who-broke-it",
+    "title": "Who broke it",
+    "at": [
+     -27,
+     -3
+    ],
+    "look": [
+     -16,
+     -9,
+     2
+    ],
+    "elements": [
+     "dibba",
+     "rubble"
+    ],
+    "via": [
+     [
+      -45,
+      -3
+     ]
+    ],
+    "text": "For five months, Sewell writes, the city was broken and burned. First robbers from the country around, then the armies. It is easy to make this a story of one faith against another. It was harder than that. These kingdoms had fought each other for two hundred years. They had also hired each other’s soldiers, traded, and borrowed each other’s domes and clothes. And now look at the wall. The elephants and the dancers are still walking. Fire took the wood. It could not take them.",
+    "know": "That the city was sacked is certain. How long it took, and by whom, is debated: some temples were hardly touched. The carved bands survive on the real platform."
+   },
+   {
+    "id": "wild-beasts",
+    "title": "Where the king sat",
+    "at": [
+     -9.4,
+     0
+    ],
+    "look": [
+     -70,
+     6,
+     2
+    ],
+    "elements": [
+     "rubble",
+     "cityview"
+    ],
+    "via": [
+     [
+      -24,
+      0
+     ],
+     [
+      -13,
+      0
+     ]
+    ],
+    "text": "You are standing where the king sat in white and gold. A merchant from Venice, Cesare Federici, passed through two years after the battle. The houses still stood, he says, but nobody lived in them, only tigers and other wild animals. One of the largest cities in the world was empty. So that is the end of the story. Or it would be, if you only look at the throne.",
+    "know": "Federici’s words are quoted by Sewell. Some people stayed or came back, above all near the temple by the river."
+   }
+  ],
+  "today": [
+   {
+    "id": "still-married",
+    "title": "Still married",
+    "at": [
+     -1216,
+     1652
+    ],
+    "look": [
+     -1302,
+     1815,
+     20
+    ],
+    "elements": [
+     "pampa",
+     "hills"
+    ],
+    "via": [],
+    "text": "The hill again, today. Look down at the temple. The king’s hall is gone, his throne is gone. But in there somebody lit a lamp this morning, as people here have done for many centuries. And every spring thousands of people come to this river for a wedding. Pampa marries Virupaksha again. She waited for him on these hills, remember. The empire that built that tower lasted about two hundred years. The love story is older, and it is still going on.",
+    "know": "Worship here is known from about the 600s, and it is often said that it never stopped. The yearly wedding feast is in March or April. An older ceremony of their promise is in winter."
+   },
+   {
+    "id": "empty-street",
+    "title": "A street of pillars",
+    "at": [
+     -1174,
+     1668
+    ],
+    "look": [
+     -1000,
+     1815,
+     -11
+    ],
+    "elements": [
+     "street"
+    ],
+    "via": [
+     [
+      -1219,
+      1624
+     ],
+     [
+      -1196,
+      1612
+     ],
+     [
+      -1184,
+      1630
+     ]
+    ],
+    "text": "This was the market street before the temple, more than seven hundred metres long. Here they sold rubies and roses. Until not long ago families lived and kept shops between these old pillars. Then, in 2011 and 2012, bulldozers cleared their homes, to protect the ruins. Nobody asked us, they said. Who does an old city belong to? To the people who study it, to those who visit, or to those who cook their dinner in it? There is no easy answer. But it is a good question to take home.",
+    "know": "Longhurst gives the length of the street: 800 yards. The clearing of the homes, of about 300 people, is from Archaeology magazine, 2012. Two archaeologists who had studied Hampi for decades called it callous. Which pavilions are broken here is our guess."
+   },
+   {
+    "id": "water-still-runs",
+    "title": "The water still runs",
+    "at": [
+     -1203,
+     1464
+    ],
+    "look": [
+     -1230,
+     1325,
+     -2
+    ],
+    "elements": [
+     "canal",
+     "fields"
+    ],
+    "via": [
+     [
+      -1184,
+      1630
+     ],
+     [
+      -1196,
+      1612
+     ],
+     [
+      -1214,
+      1604
+     ],
+     [
+      -1212,
+      1580
+     ],
+     [
+      -1203,
+      1556
+     ],
+     [
+      -1200,
+      1505
+     ]
+    ],
+    "text": "And now the last thing, and the quietest. Look at the green. Those fields drink from canals that were cut for this city. An inscription of 1521 names the poet king. Eighteen of them still run. Nobody holds a feast of nine nights for a canal. Here is what we learned. We came for the gold and the thousand lamps. All of it was gone within a few months. What lasted was a wedding, some dancers in stone, and a ditch with water in it. Perhaps greatness is not what shines on the ninth night. Perhaps it is what still feeds somebody five hundred years later. Was it worth it? Ask the farmer down there. The rice is nearly ready.",
+    "know": "The canals, the inscription of 1521 and the eleven thousand hectares are from a report in the Deccan Herald in 2024. The line of this canal and the fields are our drawing. The thought at the end is ours."
    }
   ]
  },
@@ -895,6 +2526,5543 @@
    "cite": "Copernicus DEM GLO-30, European Space Agency",
    "url": "https://registry.opendata.aws/copernicus-dem/",
    "note": "Heights every 30 metres. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  {
+   "id": "ncert",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "NCERT, Themes in Indian History, class 12, chapter 7: An Imperial Capital, Vijayanagara",
+   "url": "https://sathee.iitk.ac.in/ncert-books/class-12/themes-in-indian-history/chapter-07-an-imperial-capital-vijayanagara",
+   "note": "The school book of India: the founding, the goddess Pampa, the canals, the size of the platform, the battle."
+  },
+  {
+   "id": "orias",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "ORIAS, University of California, Berkeley: Mahanavami Dibba",
+   "url": "https://orias.berkeley.edu/mahanavami-dibba",
+   "note": "How the platform was built in steps, and its carvings."
+  },
+  {
+   "id": "reddy",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Srinivas G. Reddy, The Āmuktamālyada of Kṛṣṇadevarāya: Language, Power and Devotion in Sixteenth Century South India, dissertation, University of California, Berkeley, 2011",
+   "url": "https://escholarship.org/uc/item/9v6585kp",
+   "note": "The line of the gardener: page 26, verse II.90, in his translation."
+  },
+  {
+   "id": "canals",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "The king of Vijayanagara canals: a gift from the past, Deccan Herald, 2 May 2024",
+   "url": "https://www.deccanherald.com/india/karnataka/the-king-of-vijayanagara-canals-a-gift-from-the-past-3003651",
+   "note": "Eighteen old canals still water nearly 11,000 hectares. The inscription of 1521."
+  },
+  {
+   "id": "bazaar",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Letter from India: Living Heritage at Risk, Archaeology, November/December 2012",
+   "url": "https://archaeology.org/issues/november-december-2012/letters-from/india-living-heritage-at-risk/",
+   "note": "The homes in the old market street, cleared in 2011 and 2012."
+  },
+  {
+   "id": "tirtha",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Candis Haak, An Early Medieval Śaiva Pilgrimage Landscape: The Persistence of Pampa and Bhairava in the Hemakuta Hill Sacred Space, 800–1325 CE, Religions 13 (2022), no. 569",
+   "url": "https://mdpi.com/2077-1444/13/6/569",
+   "note": "The hill is a gently rolling shelf of bare granite, about 300 m by 150 m. The first stone shrines here date from about 800, long before 1336. An inscription of 689-690 already names the holy place of Pampa."
+  },
+  {
+   "id": "hampisite",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Hampi: a travel guide to the ruins",
+   "url": "https://hampi.in/festivals",
+   "note": "The hill, the temple and its feasts today."
+  }
+ ],
+ "opens": "festival",
+ "crews": [
+  {
+   "name": "court",
+   "element": "folk",
+   "phases": [
+    "founding"
+   ],
+   "at": [
+    -1216,
+    1610
+   ],
+   "near": 3000,
+   "who": [],
+   "things": [],
+   "troupes": [
+    {
+     "path": [
+      [
+       -1212,
+       1597.4,
+       15.675
+      ],
+      [
+       -1211.079,
+       1597.789,
+       15.675
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -1208.2,
+       1607.6,
+       14.177
+      ],
+      [
+       -1207.838,
+       1606.668,
+       14.177
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bands",
+   "element": "dibba",
+   "phases": [
+    "festival"
+   ],
+   "at": [
+    -20,
+    0
+   ],
+   "near": 3000,
+   "painted": true,
+   "material": "granite",
+   "who": [
+    [
+     "band-elephants",
+     -15,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     -13,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     5,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     7,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     16.005,
+     -15,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-elephants",
+     16.005,
+     3,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-elephants",
+     16.005,
+     5,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-elephants",
+     -1,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     -3,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     13.905,
+     -6.415,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-elephants",
+     13.905,
+     -4.277,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-horses",
+     -11,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-horses",
+     -9,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-horses",
+     9,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-horses",
+     11,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-horses",
+     16.005,
+     -13,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-horses",
+     16.005,
+     -11,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-horses",
+     16.005,
+     7,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-horses",
+     16.005,
+     9,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-horses",
+     15,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-horses",
+     13,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-horses",
+     -5,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-horses",
+     -7,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     -7,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     -5,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     13,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     15,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     16.005,
+     -9,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-dancers",
+     16.005,
+     -7,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-dancers",
+     16.005,
+     11,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-dancers",
+     16.005,
+     13,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-dancers",
+     11,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     9,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     -9,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     -11,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     13.905,
+     4.277,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-hunt",
+     -3,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     -1,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     16.005,
+     -5,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-hunt",
+     16.005,
+     -3,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-hunt",
+     16.005,
+     15,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-hunt",
+     7,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     5,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     -13,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     -15,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     13.905,
+     -12.831,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-hunt",
+     13.905,
+     6.415,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-hunt",
+     13.905,
+     8.554,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     1,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-soldiers",
+     3,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-soldiers",
+     3,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-soldiers",
+     1,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-soldiers",
+     13.905,
+     -10.692,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     13.905,
+     -8.554,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     13.905,
+     10.692,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     13.905,
+     12.831,
+     3.68,
+     0,
+     1.069
+    ]
+   ],
+   "things": [
+    "band-elephants",
+    "band-horses",
+    "band-dancers",
+    "band-hunt",
+    "band-soldiers"
+   ],
+   "fine": 16
+  },
+  {
+   "name": "bands",
+   "element": "dibba",
+   "phases": [
+    "festival"
+   ],
+   "at": [
+    -20,
+    0
+   ],
+   "near": 3000,
+   "painted": true,
+   "material": "schist",
+   "who": [
+    [
+     "band-horses",
+     -16.005,
+     15,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -16.005,
+     -3,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -16.005,
+     -5,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -16.005,
+     5,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -16.005,
+     3,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -16.005,
+     -15,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -13.905,
+     6.415,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-horses",
+     -13.905,
+     4.277,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-dancers",
+     -16.005,
+     13,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-dancers",
+     -16.005,
+     11,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-dancers",
+     -16.005,
+     -7,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-dancers",
+     -16.005,
+     -9,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     9,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     7,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     -11,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     -13,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     15,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     -3,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     -5,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -13.905,
+     -4.277,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     5,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     3,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     -15,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     13,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     11,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     -7,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     -9,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -13.905,
+     12.831,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     -13.905,
+     -6.415,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     -13.905,
+     -8.554,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-elephants",
+     -16.005,
+     9,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-elephants",
+     -16.005,
+     7,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-elephants",
+     -16.005,
+     -11,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-elephants",
+     -16.005,
+     -13,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-elephants",
+     -13.905,
+     10.692,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-elephants",
+     -13.905,
+     8.554,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-elephants",
+     -13.905,
+     -10.692,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-elephants",
+     -13.905,
+     -12.831,
+     3.68,
+     3.142,
+     1.069
+    ]
+   ],
+   "things": [
+    "band-horses",
+    "band-dancers",
+    "band-hunt",
+    "band-soldiers",
+    "band-elephants"
+   ],
+   "fine": 16
+  },
+  {
+   "name": "court",
+   "element": "king",
+   "phases": [
+    "festival"
+   ],
+   "at": [
+    -20,
+    0
+   ],
+   "near": 3000,
+   "who": [
+    [
+     "king",
+     -9.9,
+     0,
+     9.24,
+     3.142,
+     1
+    ]
+   ],
+   "things": [
+    "king"
+   ],
+   "fine": 40,
+   "troupes": [
+    {
+     "path": [
+      [
+       -10.1,
+       1.75,
+       9.11
+      ],
+      [
+       -11.069,
+       1.503,
+       9.11
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "minister",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -9.15,
+       -1.15,
+       9.11
+      ],
+      [
+       -10.028,
+       -0.671,
+       9.11
+      ]
+     ],
+     "speed": 0,
+     "idle": 3,
+     "who": [
+      [
+       "fanner",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -9.15,
+       1.1,
+       9.11
+      ],
+      [
+       -10.028,
+       0.621,
+       9.11
+      ]
+     ],
+     "speed": 0,
+     "idle": 3,
+     "who": [
+      [
+       "fanner",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -9.6,
+       -3.1,
+       9.11
+      ],
+      [
+       -10.593,
+       -2.98,
+       9.11
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "noble",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -9.3,
+       3.2,
+       9.11
+      ],
+      [
+       -10.293,
+       3.08,
+       9.11
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "noble",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -10.4,
+       -2.2,
+       9.11
+      ],
+      [
+       -11.393,
+       -2.08,
+       9.11
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -10.4,
+       2.2,
+       9.11
+      ],
+      [
+       -11.393,
+       2.08,
+       9.11
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -22.2,
+       -2.7,
+       0.019
+      ],
+      [
+       -23.2,
+       -2.7,
+       0.019
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -92.5,
+       -2.9,
+       0.003
+      ],
+      [
+       -91.5,
+       -2.9,
+       0.003
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -92.5,
+       -5.2,
+       0.007
+      ],
+      [
+       -91.5,
+       -5.2,
+       0.007
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -80,
+       -27.6,
+       0.027
+      ],
+      [
+       -80,
+       -26.6,
+       0.027
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -66,
+       -27.6,
+       0.014
+      ],
+      [
+       -66,
+       -26.6,
+       0.014
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -52,
+       -27.6,
+       0.006
+      ],
+      [
+       -52,
+       -26.6,
+       0.006
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -38,
+       -27.6,
+       0.021
+      ],
+      [
+       -38,
+       -26.6,
+       0.021
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -24,
+       -27.6,
+       0.001
+      ],
+      [
+       -24,
+       -26.6,
+       0.001
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -22.2,
+       2.7,
+       0.012
+      ],
+      [
+       -23.2,
+       2.7,
+       0.012
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -92.5,
+       2.9,
+       -0.001
+      ],
+      [
+       -91.5,
+       2.9,
+       -0.001
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -92.5,
+       5.2,
+       0
+      ],
+      [
+       -91.5,
+       5.2,
+       0
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -80,
+       27.6,
+       0.003
+      ],
+      [
+       -80,
+       26.6,
+       0.003
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -66,
+       27.6,
+       0.025
+      ],
+      [
+       -66,
+       26.6,
+       0.025
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -52,
+       27.6,
+       -0.008
+      ],
+      [
+       -52,
+       26.6,
+       -0.008
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -38,
+       27.6,
+       0.015
+      ],
+      [
+       -38,
+       26.6,
+       0.015
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -24,
+       27.6,
+       0.013
+      ],
+      [
+       -24,
+       26.6,
+       0.013
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -28.5,
+       -20.05,
+       0.001
+      ],
+      [
+       -29.5,
+       -20.05,
+       0.001
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -36.5,
+       -16.35,
+       -0.004
+      ],
+      [
+       -37.5,
+       -16.35,
+       -0.004
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -28.5,
+       21.75,
+       0.027
+      ],
+      [
+       -29.5,
+       21.75,
+       0.027
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -36.5,
+       18.05,
+       0.018
+      ],
+      [
+       -37.5,
+       18.05,
+       0.018
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "shieldman",
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lamps",
+   "element": "guests",
+   "phases": [
+    "festival"
+   ],
+   "at": [
+    -20,
+    0
+   ],
+   "near": 3000,
+   "who": [
+    [
+     "guest",
+     -56.162,
+     18.895,
+     0.003,
+     3.178,
+     1.017
+    ],
+    [
+     "guest",
+     -65.722,
+     22.615,
+     0.012,
+     5.431,
+     1.005
+    ],
+    [
+     "guest",
+     -67.995,
+     19.9,
+     0.009,
+     6.069,
+     0.979
+    ],
+    [
+     "guest",
+     -67.971,
+     16.801,
+     0.01,
+     6.616,
+     0.989
+    ],
+    [
+     "guest",
+     -49.307,
+     -30.628,
+     0.76,
+     1.036,
+     1.003
+    ],
+    [
+     "guest",
+     -42.794,
+     -30.974,
+     0.76,
+     1.144,
+     0.994
+    ],
+    [
+     "guest",
+     -38.337,
+     -30.559,
+     0.76,
+     1.136,
+     0.995
+    ],
+    [
+     "guest",
+     -30.845,
+     -30.506,
+     0.76,
+     1.358,
+     0.997
+    ],
+    [
+     "guest",
+     -77.243,
+     30.588,
+     0.76,
+     -1.026,
+     0.976
+    ],
+    [
+     "guest",
+     -58.561,
+     31.01,
+     0.76,
+     -1.446,
+     0.992
+    ],
+    [
+     "guest",
+     -46.27,
+     31.066,
+     0.76,
+     -1.067,
+     1.008
+    ],
+    [
+     "guest",
+     -36.705,
+     30.272,
+     0.76,
+     -1.429,
+     1.005
+    ],
+    [
+     "guest",
+     -77.787,
+     -11.509,
+     0.014,
+     1.349,
+     0.987
+    ],
+    [
+     "guest",
+     -57.364,
+     -12.118,
+     0.012,
+     1.652,
+     0.979
+    ],
+    [
+     "guest",
+     -67.373,
+     -10.08,
+     0.016,
+     1.654,
+     0.965
+    ],
+    [
+     "guest",
+     -79.166,
+     -10.379,
+     0.016,
+     1.326,
+     1.025
+    ],
+    [
+     "guest",
+     -74.616,
+     -11.766,
+     0.016,
+     1.335,
+     1.023
+    ],
+    [
+     "guest",
+     -56.839,
+     -9.327,
+     0.011,
+     -0.222,
+     0.974
+    ],
+    [
+     "guest",
+     -67.022,
+     -12.196,
+     0.02,
+     1.517,
+     0.977
+    ],
+    [
+     "guest",
+     -69.812,
+     -9.766,
+     0.019,
+     -0.09,
+     1.005
+    ],
+    [
+     "guest",
+     -57.682,
+     -13.278,
+     0.012,
+     0.1,
+     0.997
+    ],
+    [
+     "guest",
+     -83.58,
+     -13.282,
+     0.026,
+     0.033,
+     0.987
+    ],
+    [
+     "guest",
+     -80.355,
+     -11.802,
+     0.019,
+     1.348,
+     0.991
+    ],
+    [
+     "guest",
+     -83.846,
+     -12.614,
+     0.026,
+     1.72,
+     1.001
+    ],
+    [
+     "guest",
+     -59.606,
+     -11.47,
+     0.01,
+     1.704,
+     1.019
+    ],
+    [
+     "guest",
+     -82.662,
+     -10.246,
+     0.02,
+     -0.047,
+     0.988
+    ],
+    [
+     "guest",
+     -80.206,
+     -10,
+     0.017,
+     -0.057,
+     0.964
+    ],
+    [
+     "guest",
+     -58.54,
+     -9.438,
+     0.01,
+     1.753,
+     0.971
+    ],
+    [
+     "guest",
+     -73.153,
+     -11.248,
+     0.019,
+     1.706,
+     1.018
+    ],
+    [
+     "guest",
+     -57.426,
+     -12.737,
+     0.012,
+     1.539,
+     0.995
+    ],
+    [
+     "guest",
+     -79.367,
+     -12.385,
+     0.018,
+     1.54,
+     0.977
+    ],
+    [
+     "guest",
+     -83.129,
+     -10.574,
+     0.021,
+     1.343,
+     0.983
+    ],
+    [
+     "guest",
+     -66.699,
+     -11.508,
+     0.017,
+     1.71,
+     1.014
+    ],
+    [
+     "guest",
+     -67.634,
+     -12.722,
+     0.023,
+     0.032,
+     0.986
+    ],
+    [
+     "guest",
+     -64.158,
+     -13.157,
+     0.015,
+     1.748,
+     0.972
+    ],
+    [
+     "guest",
+     -89.58,
+     12.629,
+     0.012,
+     -1.439,
+     0.998
+    ],
+    [
+     "guest",
+     -73.518,
+     10.216,
+     0.015,
+     0.062,
+     0.966
+    ],
+    [
+     "guest",
+     -82.606,
+     13.418,
+     0.005,
+     -1.396,
+     0.994
+    ],
+    [
+     "guest",
+     -59.384,
+     9.394,
+     0.005,
+     0.179,
+     0.966
+    ],
+    [
+     "guest",
+     -75.41,
+     12.253,
+     0.011,
+     -0.008,
+     0.973
+    ],
+    [
+     "guest",
+     -86.904,
+     11.113,
+     0.009,
+     0.021,
+     1.003
+    ],
+    [
+     "guest",
+     -87.864,
+     13.085,
+     0.01,
+     -1.421,
+     0.978
+    ],
+    [
+     "guest",
+     -87.099,
+     10.763,
+     0.009,
+     0.029,
+     1.01
+    ],
+    [
+     "guest",
+     -72.689,
+     11.465,
+     0.014,
+     -1.653,
+     0.991
+    ],
+    [
+     "guest",
+     -76.395,
+     11.413,
+     0.011,
+     0.019,
+     0.971
+    ],
+    [
+     "guest",
+     -69.361,
+     12.756,
+     0.013,
+     -0.031,
+     1.026
+    ],
+    [
+     "guest",
+     -58.9,
+     9.813,
+     0.007,
+     -1.513,
+     0.979
+    ],
+    [
+     "guest",
+     -56.524,
+     13.13,
+     0.022,
+     -0.098,
+     0.975
+    ],
+    [
+     "guest",
+     -76.342,
+     11.369,
+     0.011,
+     0.02,
+     1.029
+    ],
+    [
+     "guest",
+     -82.65,
+     11.656,
+     0.007,
+     -1.4,
+     1.015
+    ],
+    [
+     "guest",
+     -83.046,
+     10.208,
+     0.013,
+     -1.362,
+     0.993
+    ],
+    [
+     "guest",
+     -52,
+     -18.501,
+     0.011,
+     0.709,
+     0.987
+    ],
+    [
+     "guest",
+     -52,
+     18.333,
+     0.013,
+     -0.709,
+     1.027
+    ],
+    [
+     "guest",
+     -44.4,
+     17.875,
+     0.015,
+     -1.67,
+     1.026
+    ],
+    [
+     "lady",
+     -57.4,
+     21.747,
+     -0.003,
+     3.766,
+     1.002
+    ],
+    [
+     "lady",
+     -59.677,
+     24.009,
+     0.005,
+     4.33,
+     1.015
+    ],
+    [
+     "lady",
+     -63.422,
+     24.185,
+     0.016,
+     4.947,
+     0.961
+    ],
+    [
+     "lady",
+     -64.434,
+     23.345,
+     0.014,
+     5.162,
+     1.015
+    ],
+    [
+     "lady",
+     -59.049,
+     13.172,
+     0.017,
+     8.311,
+     1.011
+    ],
+    [
+     "lady",
+     -57.227,
+     15.893,
+     0.019,
+     8.856,
+     1.015
+    ],
+    [
+     "lady",
+     -56.51,
+     17.55,
+     0.01,
+     9.201,
+     1.006
+    ],
+    [
+     "lady",
+     -80.441,
+     -30.164,
+     0.76,
+     1.113,
+     0.993
+    ],
+    [
+     "lady",
+     -78.775,
+     -30.604,
+     0.76,
+     1.243,
+     1.001
+    ],
+    [
+     "lady",
+     -75.782,
+     -30.841,
+     0.76,
+     1.241,
+     1.001
+    ],
+    [
+     "lady",
+     -71.148,
+     -31.042,
+     0.76,
+     1.216,
+     0.96
+    ],
+    [
+     "lady",
+     -68.025,
+     -30.218,
+     0.76,
+     1.343,
+     1.003
+    ],
+    [
+     "lady",
+     -64.497,
+     -30.214,
+     0.76,
+     1.135,
+     0.986
+    ],
+    [
+     "lady",
+     -56.72,
+     -30.324,
+     0.76,
+     1.366,
+     1.007
+    ],
+    [
+     "lady",
+     -46.03,
+     -31.194,
+     0.76,
+     1.301,
+     1.003
+    ],
+    [
+     "lady",
+     -35.216,
+     -30.592,
+     0.76,
+     1.037,
+     0.978
+    ],
+    [
+     "lady",
+     -32.386,
+     -30.414,
+     0.76,
+     1.379,
+     0.964
+    ],
+    [
+     "lady",
+     -29.011,
+     -30.615,
+     0.76,
+     1.23,
+     1.002
+    ],
+    [
+     "lady",
+     -21.052,
+     -30.76,
+     0.76,
+     1.308,
+     0.976
+    ],
+    [
+     "lady",
+     -81.824,
+     30.526,
+     0.76,
+     -1.031,
+     1.006
+    ],
+    [
+     "lady",
+     -75.555,
+     31.007,
+     0.76,
+     -1.059,
+     0.972
+    ],
+    [
+     "lady",
+     -72.606,
+     30.673,
+     0.76,
+     -1.228,
+     1.026
+    ],
+    [
+     "lady",
+     -66.05,
+     30.119,
+     0.76,
+     -1.133,
+     0.972
+    ],
+    [
+     "lady",
+     -64.571,
+     30.393,
+     0.76,
+     -1.001,
+     0.999
+    ],
+    [
+     "lady",
+     -61.81,
+     31.171,
+     0.76,
+     -1.425,
+     1.022
+    ],
+    [
+     "lady",
+     -53.871,
+     30.689,
+     0.76,
+     -1.255,
+     1.006
+    ],
+    [
+     "lady",
+     -52.435,
+     30.666,
+     0.76,
+     -1.312,
+     0.982
+    ],
+    [
+     "lady",
+     -50.886,
+     30.605,
+     0.76,
+     -0.993,
+     1.029
+    ],
+    [
+     "lady",
+     -44.718,
+     30.544,
+     0.76,
+     -1.228,
+     0.971
+    ],
+    [
+     "lady",
+     -38.442,
+     30.828,
+     0.76,
+     -1.396,
+     0.989
+    ],
+    [
+     "lady",
+     -35.385,
+     30.601,
+     0.76,
+     -1.059,
+     0.998
+    ],
+    [
+     "lady",
+     -33.811,
+     31.114,
+     0.76,
+     -1.154,
+     0.982
+    ],
+    [
+     "lady",
+     -23.08,
+     30.533,
+     0.76,
+     -1.081,
+     0.987
+    ],
+    [
+     "lady",
+     -72.909,
+     -10.535,
+     0.018,
+     -0.052,
+     0.972
+    ],
+    [
+     "lady",
+     -85.246,
+     -10.679,
+     0.02,
+     -0.033,
+     0.965
+    ],
+    [
+     "lady",
+     -58.988,
+     -11.111,
+     0.01,
+     -0.063,
+     0.988
+    ],
+    [
+     "lady",
+     -89.757,
+     -10.92,
+     0.009,
+     -0.024,
+     0.97
+    ],
+    [
+     "lady",
+     -79.781,
+     -10.773,
+     0.017,
+     -0.035,
+     0.964
+    ],
+    [
+     "lady",
+     -75.193,
+     -13.111,
+     0.017,
+     1.481,
+     0.98
+    ],
+    [
+     "lady",
+     -75.478,
+     -12.579,
+     0.016,
+     0.019,
+     1.021
+    ],
+    [
+     "lady",
+     -72.932,
+     11.832,
+     0.013,
+     -1.629,
+     0.985
+    ],
+    [
+     "lady",
+     -74.106,
+     13.384,
+     0.011,
+     -1.402,
+     1.02
+    ],
+    [
+     "lady",
+     -57.096,
+     11.32,
+     0.017,
+     0.056,
+     1.021
+    ],
+    [
+     "lady",
+     -84.006,
+     12.145,
+     0.005,
+     -0.004,
+     1.028
+    ],
+    [
+     "lady",
+     -57.916,
+     9.796,
+     0.007,
+     -1.608,
+     1.019
+    ],
+    [
+     "lady",
+     -56.539,
+     11.851,
+     0.02,
+     -1.484,
+     1.017
+    ],
+    [
+     "lady",
+     -74.61,
+     10.987,
+     0.012,
+     -1.511,
+     0.976
+    ],
+    [
+     "lady",
+     -51.05,
+     -18.292,
+     0.01,
+     0.781,
+     1.017
+    ],
+    [
+     "lady",
+     -50.1,
+     -18.408,
+     0.01,
+     0.866,
+     1.011
+    ],
+    [
+     "lady",
+     -49.15,
+     -18.438,
+     0.01,
+     0.966,
+     0.975
+    ],
+    [
+     "lady",
+     -48.2,
+     -18.44,
+     0.01,
+     1.081,
+     1.019
+    ],
+    [
+     "lady",
+     -47.25,
+     -18.233,
+     0.009,
+     1.212,
+     1.022
+    ],
+    [
+     "lady",
+     -45.35,
+     -17.673,
+     0.006,
+     1.513,
+     1.016
+    ],
+    [
+     "lady",
+     -44.4,
+     -18.183,
+     0.006,
+     1.67,
+     0.986
+    ],
+    [
+     "lady",
+     -43.45,
+     -18.484,
+     0.006,
+     1.824,
+     0.973
+    ],
+    [
+     "lady",
+     -42.5,
+     -18.435,
+     0.005,
+     1.966,
+     1.003
+    ],
+    [
+     "lady",
+     -41.55,
+     -17.755,
+     0.003,
+     2.093,
+     1.023
+    ],
+    [
+     "lady",
+     -39.65,
+     -18.899,
+     0.004,
+     2.299,
+     0.975
+    ],
+    [
+     "lady",
+     -38.7,
+     -17.505,
+     0.001,
+     2.381,
+     0.963
+    ],
+    [
+     "lady",
+     -49.15,
+     18.821,
+     0.019,
+     -0.966,
+     0.991
+    ],
+    [
+     "lady",
+     -48.2,
+     17.685,
+     0.015,
+     -1.081,
+     1.017
+    ],
+    [
+     "lady",
+     -46.3,
+     17.367,
+     0.012,
+     -1.357,
+     0.976
+    ],
+    [
+     "lady",
+     -45.35,
+     17.414,
+     0.012,
+     -1.513,
+     0.972
+    ],
+    [
+     "lady",
+     -41.55,
+     18.225,
+     0.017,
+     -2.093,
+     0.987
+    ],
+    [
+     "lady",
+     -40.6,
+     17.743,
+     0.014,
+     -2.204,
+     0.974
+    ],
+    [
+     "lady",
+     -38.7,
+     18.111,
+     0.017,
+     -2.381,
+     0.963
+    ]
+   ],
+   "things": [
+    "guest",
+    "lady"
+   ],
+   "fine": 16,
+   "troupes": [
+    {
+     "path": [
+      [
+       -90,
+       -6.7,
+       0.009
+      ],
+      [
+       -87,
+       -6.7,
+       0.013
+      ],
+      [
+       -84,
+       -6.7,
+       0.015
+      ],
+      [
+       -81,
+       -6.7,
+       0.015
+      ],
+      [
+       -78,
+       -6.7,
+       0.014
+      ],
+      [
+       -75,
+       -6.7,
+       0.013
+      ],
+      [
+       -72,
+       -6.7,
+       0.014
+      ],
+      [
+       -69,
+       -6.7,
+       0.012
+      ],
+      [
+       -66,
+       -6.7,
+       0.003
+      ],
+      [
+       -63,
+       -6.7,
+       -0.002
+      ],
+      [
+       -60,
+       -6.7,
+       0.003
+      ],
+      [
+       -57,
+       -6.7,
+       0.009
+      ],
+      [
+       -54,
+       -6.7,
+       0.008
+      ],
+      [
+       -51,
+       -6.7,
+       0.002
+      ],
+      [
+       -48,
+       -6.7,
+       -0.001
+      ],
+      [
+       -45,
+       -6.7,
+       0
+      ],
+      [
+       -42,
+       -6.7,
+       0.001
+      ],
+      [
+       -37.6,
+       -6.7,
+       0.013
+      ],
+      [
+       -37.166,
+       -6.662,
+       0.015
+      ],
+      [
+       -36.745,
+       -6.549,
+       0.017
+      ],
+      [
+       -36.35,
+       -6.365,
+       0.018
+      ],
+      [
+       -35.993,
+       -6.115,
+       0.019
+      ],
+      [
+       -35.685,
+       -5.807,
+       0.019
+      ],
+      [
+       -35.435,
+       -5.45,
+       0.019
+      ],
+      [
+       -35.251,
+       -5.055,
+       0.019
+      ],
+      [
+       -35.138,
+       -4.634,
+       0.018
+      ],
+      [
+       -35.1,
+       -4.2,
+       0.018
+      ],
+      [
+       -35.1,
+       -2,
+       0.016
+      ],
+      [
+       -35.1,
+       0,
+       0.014
+      ],
+      [
+       -35.1,
+       2,
+       0.012
+      ],
+      [
+       -35.1,
+       4.2,
+       0.007
+      ],
+      [
+       -35.138,
+       4.634,
+       0.005
+      ],
+      [
+       -35.251,
+       5.055,
+       0.004
+      ],
+      [
+       -35.435,
+       5.45,
+       0.003
+      ],
+      [
+       -35.685,
+       5.807,
+       0.003
+      ],
+      [
+       -35.993,
+       6.115,
+       0.003
+      ],
+      [
+       -36.35,
+       6.365,
+       0.004
+      ],
+      [
+       -36.745,
+       6.549,
+       0.006
+      ],
+      [
+       -37.166,
+       6.662,
+       0.007
+      ],
+      [
+       -37.6,
+       6.7,
+       0.009
+      ],
+      [
+       -40,
+       6.7,
+       0.016
+      ],
+      [
+       -43,
+       6.7,
+       0.02
+      ],
+      [
+       -46,
+       6.7,
+       0.019
+      ],
+      [
+       -49,
+       6.7,
+       0.018
+      ],
+      [
+       -52,
+       6.7,
+       0.012
+      ],
+      [
+       -55,
+       6.7,
+       0
+      ],
+      [
+       -58,
+       6.7,
+       0
+      ],
+      [
+       -61,
+       6.7,
+       0.003
+      ],
+      [
+       -64,
+       6.7,
+       0.006
+      ],
+      [
+       -67,
+       6.7,
+       0.018
+      ],
+      [
+       -70,
+       6.7,
+       0.025
+      ],
+      [
+       -73,
+       6.7,
+       0.02
+      ],
+      [
+       -76,
+       6.7,
+       0.013
+      ],
+      [
+       -79,
+       6.7,
+       0.014
+      ],
+      [
+       -82,
+       6.7,
+       0.018
+      ],
+      [
+       -85,
+       6.7,
+       0.017
+      ],
+      [
+       -88,
+       6.7,
+       0.006
+      ],
+      [
+       -90,
+       6.7,
+       -0.003
+      ]
+     ],
+     "speed": 0.55,
+     "who": [
+      [
+       "lamp-a",
+       0,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       0,
+       0.48
+      ],
+      [
+       "lamp-b",
+       1.55,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       1.55,
+       0.48
+      ],
+      [
+       "lamp-a",
+       3.1,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       3.1,
+       0.48
+      ],
+      [
+       "lamp-b",
+       4.65,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       4.65,
+       0.48
+      ],
+      [
+       "lamp-a",
+       6.2,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       6.2,
+       0.48
+      ],
+      [
+       "lamp-b",
+       7.75,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       7.75,
+       0.48
+      ],
+      [
+       "lamp-a",
+       9.3,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       9.3,
+       0.48
+      ],
+      [
+       "lamp-b",
+       10.85,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       10.85,
+       0.48
+      ],
+      [
+       "lamp-a",
+       12.4,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       12.4,
+       0.48
+      ],
+      [
+       "lamp-b",
+       13.95,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       13.95,
+       0.48
+      ],
+      [
+       "lamp-a",
+       15.5,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       15.5,
+       0.48
+      ],
+      [
+       "lamp-b",
+       17.05,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       17.05,
+       0.48
+      ],
+      [
+       "lamp-a",
+       18.6,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       18.6,
+       0.48
+      ],
+      [
+       "lamp-b",
+       20.15,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       20.15,
+       0.48
+      ],
+      [
+       "lamp-a",
+       21.7,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       21.7,
+       0.48
+      ],
+      [
+       "lamp-b",
+       23.25,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       23.25,
+       0.48
+      ],
+      [
+       "lamp-a",
+       24.8,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       24.8,
+       0.48
+      ],
+      [
+       "lamp-b",
+       26.35,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       26.35,
+       0.48
+      ],
+      [
+       "lamp-a",
+       27.9,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       27.9,
+       0.48
+      ],
+      [
+       "lamp-b",
+       29.45,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       29.45,
+       0.48
+      ],
+      [
+       "lamp-a",
+       31,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       31,
+       0.48
+      ],
+      [
+       "lamp-b",
+       32.55,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       32.55,
+       0.48
+      ],
+      [
+       "lamp-a",
+       34.1,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       34.1,
+       0.48
+      ],
+      [
+       "lamp-b",
+       35.65,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       35.65,
+       0.48
+      ],
+      [
+       "lamp-a",
+       37.2,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       37.2,
+       0.48
+      ],
+      [
+       "lamp-b",
+       38.75,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       38.75,
+       0.48
+      ],
+      [
+       "lamp-a",
+       40.3,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       40.3,
+       0.48
+      ],
+      [
+       "lamp-b",
+       41.85,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       41.85,
+       0.48
+      ],
+      [
+       "lamp-a",
+       43.4,
+       -0.48
+      ],
+      [
+       "lamp-b",
+       43.4,
+       0.48
+      ],
+      [
+       "lamp-b",
+       44.95,
+       -0.48
+      ],
+      [
+       "lamp-a",
+       44.95,
+       0.48
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -28.5,
+       -12.65,
+       0.02
+      ],
+      [
+       -29.5,
+       -12.65,
+       0.02
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "guest",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -32.5,
+       -16.35,
+       0
+      ],
+      [
+       -33.5,
+       -16.35,
+       0
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "guest",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -28.5,
+       14.35,
+       -0.002
+      ],
+      [
+       -29.5,
+       14.35,
+       -0.002
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "guest",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -32.5,
+       18.05,
+       0.018
+      ],
+      [
+       -33.5,
+       18.05,
+       0.018
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "guest",
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "court",
+   "element": "guests",
+   "phases": [
+    "festival"
+   ],
+   "at": [
+    -20,
+    0
+   ],
+   "near": 3000,
+   "who": [
+    [
+     "noble",
+     -67.447,
+     21.421,
+     0.009,
+     5.786,
+     1.006
+    ],
+    [
+     "noble",
+     -57.602,
+     14.851,
+     0.022,
+     8.664,
+     0.963
+    ],
+    [
+     "noble",
+     -81.582,
+     -30.662,
+     0.76,
+     1.438,
+     0.966
+    ],
+    [
+     "noble",
+     -72.524,
+     -30.419,
+     0.76,
+     0.993,
+     1.023
+    ],
+    [
+     "noble",
+     -61.543,
+     -30.363,
+     0.76,
+     1.445,
+     1.01
+    ],
+    [
+     "noble",
+     -60.016,
+     -30.418,
+     0.76,
+     1.316,
+     1.008
+    ],
+    [
+     "noble",
+     -55.467,
+     -30.178,
+     0.76,
+     0.982,
+     0.996
+    ],
+    [
+     "noble",
+     -36.663,
+     -31.015,
+     0.76,
+     1.111,
+     1.027
+    ],
+    [
+     "noble",
+     -33.704,
+     -30.269,
+     0.76,
+     1.43,
+     1.007
+    ],
+    [
+     "noble",
+     -26.18,
+     -30.72,
+     0.76,
+     1.25,
+     0.976
+    ],
+    [
+     "noble",
+     -24.507,
+     -30.397,
+     0.76,
+     1.285,
+     1.025
+    ],
+    [
+     "noble",
+     -78.508,
+     30.839,
+     0.76,
+     -1.416,
+     0.973
+    ],
+    [
+     "noble",
+     -71.046,
+     30.351,
+     0.76,
+     -1.17,
+     0.964
+    ],
+    [
+     "noble",
+     -69.47,
+     30.214,
+     0.76,
+     -1.388,
+     1.019
+    ],
+    [
+     "noble",
+     -67.892,
+     31.053,
+     0.76,
+     -1.444,
+     1.001
+    ],
+    [
+     "noble",
+     -60.124,
+     31.148,
+     0.76,
+     -1.445,
+     1.022
+    ],
+    [
+     "noble",
+     -48.971,
+     30.859,
+     0.76,
+     -1.426,
+     1.001
+    ],
+    [
+     "noble",
+     -47.578,
+     30.628,
+     0.76,
+     -1.1,
+     1.01
+    ],
+    [
+     "noble",
+     -43.022,
+     30.323,
+     0.76,
+     -1.202,
+     1.016
+    ],
+    [
+     "noble",
+     -32.022,
+     30.286,
+     0.76,
+     -1.047,
+     0.984
+    ],
+    [
+     "noble",
+     -30.405,
+     30.59,
+     0.76,
+     -1.105,
+     0.967
+    ],
+    [
+     "noble",
+     -28.8,
+     30.449,
+     0.76,
+     -1.25,
+     0.96
+    ],
+    [
+     "noble",
+     -27.315,
+     31.05,
+     0.76,
+     -1.37,
+     1.01
+    ],
+    [
+     "noble",
+     -21.353,
+     30.999,
+     0.76,
+     -1.066,
+     1.019
+    ],
+    [
+     "noble",
+     -67.852,
+     -11.615,
+     0.021,
+     1.326,
+     1.02
+    ],
+    [
+     "noble",
+     -64.593,
+     -12.567,
+     0.014,
+     1.617,
+     1.023
+    ],
+    [
+     "noble",
+     -89.207,
+     -11.679,
+     0.01,
+     -0.007,
+     1.004
+    ],
+    [
+     "noble",
+     -57.581,
+     -10.953,
+     0.011,
+     1.648,
+     0.979
+    ],
+    [
+     "noble",
+     -89.586,
+     -13.124,
+     0.008,
+     1.785,
+     1.017
+    ],
+    [
+     "noble",
+     -79.507,
+     -9.561,
+     0.016,
+     1.433,
+     0.973
+    ],
+    [
+     "noble",
+     -67.64,
+     13.317,
+     0.011,
+     -0.058,
+     1.016
+    ],
+    [
+     "noble",
+     -87.043,
+     13.343,
+     0.008,
+     -1.781,
+     1.014
+    ],
+    [
+     "noble",
+     -87.309,
+     10.501,
+     0.009,
+     -1.473,
+     0.973
+    ],
+    [
+     "noble",
+     -56.13,
+     9.378,
+     0.005,
+     0.231,
+     1.011
+    ],
+    [
+     "noble",
+     -46.3,
+     -17.562,
+     0.006,
+     1.357,
+     0.981
+    ],
+    [
+     "noble",
+     -43.45,
+     17.381,
+     0.011,
+     -1.824,
+     1.013
+    ],
+    [
+     "noble",
+     -42.5,
+     18.28,
+     0.017,
+     -1.966,
+     0.982
+    ]
+   ],
+   "things": [
+    "noble"
+   ],
+   "fine": 16
+  },
+  {
+   "name": "beasts",
+   "element": "beasts",
+   "phases": [
+    "festival"
+   ],
+   "at": [
+    -20,
+    0
+   ],
+   "near": 3000,
+   "painted": true,
+   "material": "hide",
+   "who": [
+    [
+     "charger-bay",
+     -27,
+     -13.5,
+     0.021,
+     3.142,
+     1
+    ],
+    [
+     "charger-bay",
+     -27,
+     -20.9,
+     0.002,
+     3.142,
+     1
+    ],
+    [
+     "charger-bay",
+     -31,
+     -17.2,
+     0.006,
+     3.142,
+     1
+    ],
+    [
+     "charger-bay",
+     -35,
+     -17.2,
+     -0.003,
+     3.142,
+     1
+    ],
+    [
+     "charger-bay",
+     -27,
+     13.5,
+     -0.003,
+     3.142,
+     1
+    ],
+    [
+     "charger-bay",
+     -27,
+     20.9,
+     0.026,
+     3.142,
+     1
+    ],
+    [
+     "charger-bay",
+     -31,
+     17.2,
+     0.014,
+     3.142,
+     1
+    ],
+    [
+     "charger-bay",
+     -35,
+     17.2,
+     0.019,
+     3.142,
+     1
+    ],
+    [
+     "charger",
+     -27,
+     -17.2,
+     0.013,
+     3.142,
+     1
+    ],
+    [
+     "charger",
+     -31,
+     -13.5,
+     0.009,
+     3.142,
+     1
+    ],
+    [
+     "charger",
+     -31,
+     -20.9,
+     0.001,
+     3.142,
+     1
+    ],
+    [
+     "charger",
+     -35,
+     -20.9,
+     0.003,
+     3.142,
+     1
+    ],
+    [
+     "charger",
+     -27,
+     17.2,
+     0.011,
+     3.142,
+     1
+    ],
+    [
+     "charger",
+     -31,
+     13.5,
+     0.006,
+     3.142,
+     1
+    ],
+    [
+     "charger",
+     -31,
+     20.9,
+     0.023,
+     3.142,
+     1
+    ],
+    [
+     "charger",
+     -35,
+     20.9,
+     0.017,
+     3.142,
+     1
+    ],
+    [
+     "tusker-salute",
+     -20.6,
+     -6.3,
+     0.02,
+     3.082,
+     1
+    ],
+    [
+     "tusker-salute",
+     -20.6,
+     -18.6,
+     0.025,
+     3.082,
+     1
+    ],
+    [
+     "tusker-salute",
+     -20.6,
+     6.3,
+     -0.002,
+     3.202,
+     1.03
+    ],
+    [
+     "tusker-salute",
+     -20.6,
+     18.6,
+     0.009,
+     3.202,
+     1.03
+    ],
+    [
+     "tusker",
+     -20.6,
+     -10.4,
+     0.021,
+     3.082,
+     1.03
+    ],
+    [
+     "tusker-blue",
+     -20.6,
+     -14.5,
+     0.023,
+     3.082,
+     1.06
+    ],
+    [
+     "tusker-blue",
+     -20.6,
+     10.4,
+     0.002,
+     3.202,
+     1.06
+    ],
+    [
+     "tusker-blue",
+     -20.6,
+     14.5,
+     0.007,
+     3.202,
+     1
+    ]
+   ],
+   "things": [
+    "charger-bay",
+    "charger",
+    "tusker-salute",
+    "tusker",
+    "tusker-blue"
+   ],
+   "fine": 40
+  },
+  {
+   "name": "ring",
+   "element": "beasts",
+   "phases": [
+    "festival"
+   ],
+   "at": [
+    -20,
+    0
+   ],
+   "near": 3000,
+   "who": [
+    [
+     "mahout",
+     -21.62,
+     -6.3,
+     2.35,
+     3.082,
+     1
+    ],
+    [
+     "mahout",
+     -21.62,
+     -10.4,
+     2.351,
+     3.082,
+     1
+    ],
+    [
+     "mahout",
+     -21.62,
+     -14.5,
+     2.353,
+     3.082,
+     1
+    ],
+    [
+     "mahout",
+     -21.62,
+     -18.6,
+     2.355,
+     3.082,
+     1
+    ],
+    [
+     "mahout",
+     -21.62,
+     6.3,
+     2.328,
+     3.202,
+     1
+    ],
+    [
+     "mahout",
+     -21.62,
+     10.4,
+     2.332,
+     3.202,
+     1
+    ],
+    [
+     "mahout",
+     -21.62,
+     14.5,
+     2.337,
+     3.202,
+     1
+    ],
+    [
+     "mahout",
+     -21.62,
+     18.6,
+     2.339,
+     3.202,
+     1
+    ]
+   ],
+   "things": [
+    "mahout"
+   ],
+   "fine": 16,
+   "troupes": [
+    {
+     "path": [
+      [
+       -61.592,
+       17.017,
+       0.007
+      ],
+      [
+       -60.637,
+       17.312,
+       0.007
+      ]
+     ],
+     "speed": 0,
+     "idle": 2,
+     "who": [
+      [
+       "wrestler-a",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -60.408,
+       17.383,
+       0.008
+      ],
+      [
+       -61.363,
+       17.088,
+       0.008
+      ]
+     ],
+     "speed": 0,
+     "idle": 2,
+     "who": [
+      [
+       "wrestler-b",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -63.135,
+       20.399,
+       0.008
+      ],
+      [
+       -63.724,
+       21.207,
+       0.008
+      ]
+     ],
+     "speed": 0,
+     "idle": 2,
+     "who": [
+      [
+       "wrestler-a",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -63.865,
+       21.401,
+       0.008
+      ],
+      [
+       -63.276,
+       20.593,
+       0.008
+      ]
+     ],
+     "speed": 0,
+     "idle": 2,
+     "who": [
+      [
+       "wrestler-b",
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dance",
+   "element": "guests",
+   "phases": [
+    "festival"
+   ],
+   "at": [
+    -20,
+    0
+   ],
+   "near": 3000,
+   "who": [],
+   "things": [],
+   "troupes": [
+    {
+     "path": [
+      [
+       -42.893,
+       -11.573,
+       0.001
+      ],
+      [
+       -42.249,
+       -12.338,
+       0.001
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-a",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -43.812,
+       -10.208,
+       0
+      ],
+      [
+       -42.816,
+       -10.293,
+       0
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-b",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -45.427,
+       -9.893,
+       0
+      ],
+      [
+       -44.662,
+       -9.249,
+       0
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-c",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -46.792,
+       -10.812,
+       0
+      ],
+      [
+       -46.707,
+       -9.816,
+       0
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-a",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -47.107,
+       -12.427,
+       0
+      ],
+      [
+       -47.751,
+       -11.662,
+       0
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-b",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -46.188,
+       -13.792,
+       0.001
+      ],
+      [
+       -47.184,
+       -13.707,
+       0.001
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-c",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -44.573,
+       -14.107,
+       0.001
+      ],
+      [
+       -45.338,
+       -14.751,
+       0.001
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-a",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -43.208,
+       -13.188,
+       0.001
+      ],
+      [
+       -43.293,
+       -14.184,
+       0.001
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-b",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -45,
+       -12,
+       0
+      ],
+      [
+       -45.921,
+       -12.389,
+       0
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-c",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -40.4,
+       -10.4,
+       0.002
+      ],
+      [
+       -41.344,
+       -10.729,
+       0.002
+      ]
+     ],
+     "speed": 0,
+     "idle": 3,
+     "who": [
+      [
+       "drummer",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -40.2,
+       -12.2,
+       0
+      ],
+      [
+       -41.2,
+       -12.2,
+       0
+      ]
+     ],
+     "speed": 0,
+     "idle": 3,
+     "who": [
+      [
+       "drummer",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -40.5,
+       -14.1,
+       0
+      ],
+      [
+       -41.406,
+       -13.677,
+       0
+      ]
+     ],
+     "speed": 0,
+     "idle": 3,
+     "who": [
+      [
+       "hornblower",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -42.893,
+       12.427,
+       -0.002
+      ],
+      [
+       -43.537,
+       13.192,
+       -0.002
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-a",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -43.812,
+       13.792,
+       -0.002
+      ],
+      [
+       -44.808,
+       13.877,
+       -0.002
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-b",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -45.427,
+       14.107,
+       0
+      ],
+      [
+       -46.192,
+       13.463,
+       0
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-c",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -46.792,
+       13.188,
+       0.001
+      ],
+      [
+       -46.877,
+       12.192,
+       0.001
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-a",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -47.107,
+       11.573,
+       0.004
+      ],
+      [
+       -46.463,
+       10.808,
+       0.004
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-b",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -46.188,
+       10.208,
+       0.011
+      ],
+      [
+       -45.192,
+       10.123,
+       0.011
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-c",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -44.573,
+       9.893,
+       0.012
+      ],
+      [
+       -43.808,
+       10.537,
+       0.012
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-a",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -43.208,
+       10.812,
+       0.006
+      ],
+      [
+       -43.123,
+       11.808,
+       0.006
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-b",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -45,
+       12,
+       0.001
+      ],
+      [
+       -45.921,
+       12.389,
+       0.001
+      ]
+     ],
+     "speed": 0,
+     "idle": 4,
+     "who": [
+      [
+       "dancer-c",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -40.4,
+       10.4,
+       0.009
+      ],
+      [
+       -41.344,
+       10.729,
+       0.009
+      ]
+     ],
+     "speed": 0,
+     "idle": 3,
+     "who": [
+      [
+       "drummer",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -40.2,
+       12.2,
+       0.003
+      ],
+      [
+       -41.2,
+       12.2,
+       0.003
+      ]
+     ],
+     "speed": 0,
+     "idle": 3,
+     "who": [
+      [
+       "drummer",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -40.5,
+       14.1,
+       0.001
+      ],
+      [
+       -41.406,
+       13.677,
+       0.001
+      ]
+     ],
+     "speed": 0,
+     "idle": 3,
+     "who": [
+      [
+       "hornblower",
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bands",
+   "element": "dibba",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -20,
+    0
+   ],
+   "near": 3000,
+   "painted": true,
+   "material": "granite",
+   "who": [
+    [
+     "band-elephants",
+     -15,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     -13,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     5,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     7,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     16.005,
+     -15,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-elephants",
+     16.005,
+     3,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-elephants",
+     16.005,
+     5,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-elephants",
+     -1,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     -3,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-elephants",
+     13.905,
+     -6.415,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-elephants",
+     13.905,
+     -4.277,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-horses",
+     -11,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-horses",
+     -9,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-horses",
+     9,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-horses",
+     11,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-horses",
+     16.005,
+     -13,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-horses",
+     16.005,
+     -11,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-horses",
+     16.005,
+     7,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-horses",
+     16.005,
+     9,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-horses",
+     15,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-horses",
+     13,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-horses",
+     -5,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-horses",
+     -7,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     -7,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     -5,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     13,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     15,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     16.005,
+     -9,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-dancers",
+     16.005,
+     -7,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-dancers",
+     16.005,
+     11,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-dancers",
+     16.005,
+     13,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-dancers",
+     11,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     9,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     -9,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     -11,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-dancers",
+     13.905,
+     4.277,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-hunt",
+     -3,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     -1,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     16.005,
+     -5,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-hunt",
+     16.005,
+     -3,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-hunt",
+     16.005,
+     15,
+     0.79,
+     0,
+     1
+    ],
+    [
+     "band-hunt",
+     7,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     5,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     -13,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     -15,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-hunt",
+     13.905,
+     -12.831,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-hunt",
+     13.905,
+     6.415,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-hunt",
+     13.905,
+     8.554,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     1,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-soldiers",
+     3,
+     -16.005,
+     0.79,
+     -1.571,
+     1
+    ],
+    [
+     "band-soldiers",
+     3,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-soldiers",
+     1,
+     16.005,
+     0.79,
+     1.571,
+     1
+    ],
+    [
+     "band-soldiers",
+     13.905,
+     -10.692,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     13.905,
+     -8.554,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     13.905,
+     10.692,
+     3.68,
+     0,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     13.905,
+     12.831,
+     3.68,
+     0,
+     1.069
+    ]
+   ],
+   "things": [
+    "band-elephants",
+    "band-horses",
+    "band-dancers",
+    "band-hunt",
+    "band-soldiers"
+   ],
+   "fine": 16
+  },
+  {
+   "name": "bands",
+   "element": "dibba",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -20,
+    0
+   ],
+   "near": 3000,
+   "painted": true,
+   "material": "schist",
+   "who": [
+    [
+     "band-horses",
+     -16.005,
+     15,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -16.005,
+     -3,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -16.005,
+     -5,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -16.005,
+     5,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -16.005,
+     3,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -16.005,
+     -15,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-horses",
+     -13.905,
+     6.415,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-horses",
+     -13.905,
+     4.277,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-dancers",
+     -16.005,
+     13,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-dancers",
+     -16.005,
+     11,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-dancers",
+     -16.005,
+     -7,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-dancers",
+     -16.005,
+     -9,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     9,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     7,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     -11,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     -13,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     15,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     -3,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -16.005,
+     -5,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-hunt",
+     -13.905,
+     -4.277,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     5,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     3,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     -15,
+     0.79,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     13,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     11,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     -7,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -16.005,
+     -9,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-soldiers",
+     -13.905,
+     12.831,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     -13.905,
+     -6.415,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-soldiers",
+     -13.905,
+     -8.554,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-elephants",
+     -16.005,
+     9,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-elephants",
+     -16.005,
+     7,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-elephants",
+     -16.005,
+     -11,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-elephants",
+     -16.005,
+     -13,
+     1.65,
+     3.142,
+     1
+    ],
+    [
+     "band-elephants",
+     -13.905,
+     10.692,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-elephants",
+     -13.905,
+     8.554,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-elephants",
+     -13.905,
+     -10.692,
+     3.68,
+     3.142,
+     1.069
+    ],
+    [
+     "band-elephants",
+     -13.905,
+     -12.831,
+     3.68,
+     3.142,
+     1.069
+    ]
+   ],
+   "things": [
+    "band-horses",
+    "band-dancers",
+    "band-hunt",
+    "band-soldiers",
+    "band-elephants"
+   ],
+   "fine": 16
+  },
+  {
+   "name": "lamps",
+   "element": "folk",
+   "phases": [
+    "today"
+   ],
+   "at": [
+    -1216,
+    1610
+   ],
+   "near": 3000,
+   "who": [],
+   "things": [],
+   "troupes": [
+    {
+     "path": [
+      [
+       -1213.4,
+       1655.6,
+       9.578
+      ],
+      [
+       -1213.806,
+       1656.514,
+       9.578
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "lady",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -1211.9,
+       1656.3,
+       9.387
+      ],
+      [
+       -1212.446,
+       1657.138,
+       9.387
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "guest",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -1221.8,
+       1655.2,
+       10.647
+      ],
+      [
+       -1222.395,
+       1656.004,
+       10.647
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "lady",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -1178.9,
+       1666,
+       5.929
+      ],
+      [
+       -1177.993,
+       1666.422,
+       5.929
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "lady",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -1178.3,
+       1667.4,
+       5.889
+      ],
+      [
+       -1177.375,
+       1667.781,
+       5.889
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "guest",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -1209.5,
+       1612.6,
+       13.341
+      ],
+      [
+       -1209.361,
+       1613.59,
+       13.341
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "lady",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -1208.4,
+       1461.4,
+       12.585
+      ],
+      [
+       -1208.521,
+       1460.407,
+       12.585
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "lady",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -1197.6,
+       1463,
+       14.282
+      ],
+      [
+       -1197.821,
+       1462.025,
+       14.282
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "guest",
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       -1196.5,
+       1461.9,
+       13.941
+      ],
+      [
+       -1196.677,
+       1460.916,
+       13.941
+      ]
+     ],
+     "speed": 0,
+     "idle": 1,
+     "who": [
+      [
+       "lady",
+       0,
+       0
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

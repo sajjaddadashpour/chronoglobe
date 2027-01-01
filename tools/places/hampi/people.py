@@ -207,5 +207,17 @@ def headwear(end, B, P, who):
 G.wrapped = headwear
 P0.PEOPLE, P0.build = PEOPLE, build
 
+# The feast has companies of its own, each fetched apart (`crews` in place.json), or a visitor would wait too long for the first step.
+COMPANIES = {'court': ('king', 'minister', 'noble', 'fanner', 'shieldman'), 'dance': ('dancer-a', 'dancer-b', 'dancer-c', 'drummer', 'hornblower'), 'lamps': ('lamp-a', 'lamp-b', 'lady', 'guest'), 'ring': ('wrestler-a', 'wrestler-b', 'mahout')}
+
+
+def pack():
+    apart = {n for c in COMPANIES.values() for n in c}
+    for stem, names in [('people', [n for n in PEOPLE if n not in apart]), *((f'crew-{k}', v) for k, v in COMPANIES.items())]:
+        P0.STEM, P0.PEOPLE = stem, {n: PEOPLE[n] for n in names}
+        P0.main(['pack'])
+        print(stem, *(os.path.getsize(os.path.join(P0.OUT, stem + e)) // 1000 for e in ('.glb', '-colour.webp', '-form.webp')), 'KB')
+
+
 if __name__ == '__main__':
-    P0.main(sys.argv[1:])
+    P0.main([n for n in sys.argv[1:] if n != 'pack']) if sys.argv[1:] != ['pack'] else pack()

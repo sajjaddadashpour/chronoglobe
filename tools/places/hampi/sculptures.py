@@ -251,5 +251,9 @@ SHAPES = E.SHAPES = {
 }
 
 if __name__ == '__main__':
-    write(OUT, E.main(sys.argv[1:]), 'Chronoglobe, CC BY-SA 4.0')
-    print(os.path.getsize(OUT) / 1e6, 'MB')
+    made = E.main(sys.argv[1:])
+    for name, mine in (('crew-beasts', ('tusker', 'charger')), ('crew-bands', ('band-',)), ('sculptures', ())):  # the beasts and the carved bands of the court come apart (`crews` in place.json)
+        take = {k: made.pop(k) for k in list(made) if k.startswith(mine)} if mine else made
+        to = os.path.join(os.path.dirname(OUT), name + '.glb')
+        write(to, take, 'Chronoglobe, CC BY-SA 4.0')
+        print(name, os.path.getsize(to) / 1e6, 'MB')

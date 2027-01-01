@@ -1,23 +1,77 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/hampi/place.json": "7f3fe95900b7641f234bad698fa404496388ab421fecfb3026a8041e47484bb0",
+  "public/places/hampi/place.json": "667f27984b4064464bbb01c337b25484b5106503664986e3564af0f6cfd664a1",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/hampi/model.mjs": "cacd2e5e81e800929fcacfc5f7063961e02faa130fa833fe4d181f5e746f2bf7",
+  "tools/places/hampi/model.mjs": "1b516f15624240d278c412496e100371cd8c01da742a41d658fa462fda02e3a8",
   "public/places/hampi/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
   "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
-  "tools/places/hampi/afar.mjs": "937a9e349883226c595420ceaf2712debccfc23593bf4a88237738aecfe219ef",
+  "tools/places/hampi/afar.mjs": "ba7e001fa20945f4ac9e32ce12188a7b9f139232e3e223849cc092fca56ff42b",
   "tools/places/hampi/bank.mjs": "dd65c11d772b686f94b029a69dece2aa06af5953b359c1e0ddc34dc4c6207e7f",
+  "tools/places/hampi/cast.mjs": "d02df38e92a5435b59e4a8800c4ebe918de9de3936d9beb571fe2c6a6917febe",
+  "tools/places/hampi/city.mjs": "b84d04e35f339bd273e9ad9200f4c72ea99d46256dd05a33fde8bb7c5dd0ae43",
+  "tools/places/hampi/court.json": "03be6b2bd671042b8c06867bba24baab776ddd80b1fcaca14f5deedc3fc473e1",
+  "tools/places/hampi/court.mjs": "58c64677bbae830a0b446146834266df9f17b1436bc334406ff411fde62a651b",
+  "tools/places/hampi/court_land.mjs": "7ac709d25703fd4c13c45e3413cdb6cc1732a5eb9d70a42e3fdf5ed46a091ba0",
+  "tools/places/hampi/festival.mjs": "305f814eaebaf3d0ad7b4081117f7a401965805f28a6bcbf307022285cf5b4eb",
+  "tools/places/hampi/hill.mjs": "df25371a346b09864e24ee9b67a6cb81feed14b90c50c99d6cfc265b974df3da",
   "tools/places/hampi/land.json": "9e2251f797ccf709a65f6bb501f3ea02b8f24c1651d34757bba10ae925dda215",
   "tools/places/hampi/land.mjs": "f6a971ceccf6e33fc206077ef19faa2f988127a45406bae7b1d767127c44a600",
   "tools/places/hampi/life.mjs": "69dde20e178e1a6c2c74dc6912def1f2141a34c4e31bda9ed0711fd38c4e756b",
+  "tools/places/hampi/ruin.mjs": "fb3a5e835c2a10bea101f8826ac0343e110a04429609b6b6b5db27ddbcc67087",
   "tools/places/hampi/sluice.mjs": "b3daa43659a7fa18549a245daf83e9f9eafbb6c4b46426f464aec921fa450a69",
   "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8",
   "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
  "phases": {
+  "founding": {
+   "elements": [
+    "granite",
+    "hills",
+    "hounds",
+    "pampa",
+    "shrines",
+    "trees",
+    "waters"
+   ],
+   "triangles": 3308246,
+   "bytes": 2551144,
+   "shape": "0855ef019f86ddc7f7094d834d50060f33f4a653e8c58b594b3f42284d16ebd0",
+   "files": {
+    "model-founding.glb": "bd2aadcda1fc74405f863f0e842843934dfcebb5fd290874090c3b434e397b42",
+    "walk-founding.json": "cd59c65b8abac0793b90a40fb75fa8a8894fc8b66975b18de40198c1f9078ade",
+    "afar-founding.glb": "f4904b0031b7682346df18f40717cdfe2eaba0192d264fc1a1ed47209e328832",
+    "nature-founding.bin.gz": "640ada3c220920c507c12c99f6cebc5825e094d4be474e4c6216df98133371af"
+   }
+  },
+  "festival": {
+   "elements": [
+    "cars",
+    "dibba",
+    "fires",
+    "gate",
+    "guests",
+    "hall",
+    "hills",
+    "kolam",
+    "lamps",
+    "throne",
+    "towers",
+    "verandahs",
+    "walls"
+   ],
+   "triangles": 1903642,
+   "bytes": 3420540,
+   "shape": "9c8dd54da83a705c430acb38bdb6166b9257745604bafc1c092ffba9d60c7040",
+   "files": {
+    "model-festival.glb": "2c1bb15975ba66240f0ee3688156cfdc075dbabe5abb2b16c58a05e9faa801cb",
+    "walk-festival.json": "f5ad6a4078e8ca5b3b6f9e7174ea339b50ff7be814080b49dd54f6daa5c1f6e8",
+    "afar-festival.glb": "f76d97c0501e7bd527aa9046f090f9fcf30c3be8ce110d6f94fcca6c41ee7d8f",
+    "nature-festival.bin.gz": "5739c485dcdff8bebf0628c14f85de2648b2f40490134b7bf0e59f8be103974e"
+   }
+  },
   "lake": {
    "elements": [
     "animals",
@@ -38,13 +92,53 @@
     "yard"
    ],
    "triangles": 5196764,
-   "bytes": 5220348,
-   "shape": "c40b425f43b434862f69869d9fb1c697bdc2c97f27b8de803175aeaa92520ab9",
+   "bytes": 5227444,
+   "shape": "738c639ca3906a8ccbfcc38507b261dcbd64caad8665dc941446e17f451e4efa",
    "files": {
-    "model-lake.glb": "d8b95b012b7b9281534506c6274fc98e7888664989edce3e696295c10978c9f1",
+    "model-lake.glb": "a6ad950016618f4016de2e8dc9d15fd556030922ac6e4d4771fd3c4ef640cdd5",
     "walk-lake.json": "16794f08993101ec070f1c0ec743afda9cbbec1807594e9e3536e1402685ec15",
-    "afar-lake.glb": "16124e8240fced98a02afa6b97f27708d6f8789e02fb8af2e7d7c2eab8ca976e",
+    "afar-lake.glb": "f1cd9dc16658e92a08d0f46990b2c781f61f7120852143171333db622712d35d",
     "nature-lake.bin.gz": "4a7e0be8130591912b0577b965637789b1d0ed75b1c2791b4658aa1f2a9de06c"
+   }
+  },
+  "after": {
+   "elements": [
+    "dibba",
+    "hills",
+    "rubble",
+    "trees",
+    "walls"
+   ],
+   "triangles": 1563354,
+   "bytes": 2661436,
+   "shape": "0f4544e634b6185afd416b8be034083c94e9fa6e5ab65120dccffbe4a155f39f",
+   "files": {
+    "model-after.glb": "dd6442a1fba79d382de34ba7941e8b2b722392ab6e58ea4a045dc2d8418ffba3",
+    "walk-after.json": "8d45bf86120264202ea76bfffa1aec2b22ff04d0874f6c11bd26892279221e47",
+    "afar-after.glb": "8b7caae60b04ec0c1229de6678903d554a18ff0b42549e6d3832e61d15affed5",
+    "nature-after.bin.gz": "74d4994322fbf887971797615fb2f329175cb63c9e280dc932db4e2bf77c9be7"
+   }
+  },
+  "today": {
+   "elements": [
+    "canal",
+    "fields",
+    "granite",
+    "hills",
+    "pampa",
+    "shrines",
+    "street",
+    "trees",
+    "waters"
+   ],
+   "triangles": 4178672,
+   "bytes": 3009072,
+   "shape": "598ba36b130a144f236ed3c2acb3a2a29abd2dfd9df026134c15783e9efa0782",
+   "files": {
+    "model-today.glb": "72a71a5ae104c3f940a76c94b291e739042424a30bb9742b165b9d2f4a7a8d2f",
+    "walk-today.json": "0c6f28da27ec08e07fb8e0628d47f05e80bc713afcb6bc099ebfaf209cb1f36a",
+    "afar-today.glb": "393167ba26ad553160e23680352ebdbc32c4ed3e7f777b88439ab31cc177be53",
+    "nature-today.bin.gz": "640ada3c220920c507c12c99f6cebc5825e094d4be474e4c6216df98133371af"
    }
   }
  }
