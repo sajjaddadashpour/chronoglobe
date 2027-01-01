@@ -12,6 +12,7 @@ block on each, and the dated change log. Python 3 stdlib only. See docs/citing.m
 The pages only show what the data already holds and where it comes from. They add no new facts.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -137,7 +138,28 @@ NEXT = ('<p class="fine" id="next">Checked something here? <a href="https://sera
         'Want to see what it changed in you? <a href="https://civilcompass.one/">Go to your compass</a>.</p>')
 
 
-def page(title, canonical, body, meta=None, jsonld=None):
+_SUMS = {}
+
+
+def share_picture(*files):
+    """The first of these files under public/ that exists, as a full address. The sum of its contents is part of the address, because X and
+    others keep a picture for days; a redrawn one gets a new address."""
+    for f in files + ('og.png',):
+        path = os.path.join(ROOT, 'public', *f.split('/'))
+        if f not in _SUMS and os.path.isfile(path):
+            with open(path, 'rb') as fh:
+                _SUMS[f] = hashlib.sha1(fh.read()).hexdigest()[:8]
+        if f in _SUMS:
+            return f'{SITE}/{f}?v={_SUMS[f]}'
+
+
+def share_tags(title, text, picture, alt):
+    """What X, WhatsApp and the like show when somebody shares the page (docs/share-pictures.md). No og:url: some would then open the plain address and lose ?year=."""
+    og = [('type', 'website'), ('site_name', 'Chronoglobe'), ('title', title), ('description', text), ('image', picture), ('image:alt', alt)]
+    return ''.join(f'<meta property="og:{k}" content="{E(v)}">' for k, v in og) + '<meta name="twitter:card" content="summary_large_image">'
+
+
+def page(title, canonical, body, meta=None, jsonld=None, share=''):
     m = ''.join(f'<meta name="{E(k)}" content="{E(v)}">' for k, v in (meta or []))
     ld = ''
     if jsonld:
@@ -145,7 +167,7 @@ def page(title, canonical, body, meta=None, jsonld=None):
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<title>{E(title)} · Chronoglobe</title><link rel="icon" href="/favicon.svg">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<link rel="canonical" href="{E(canonical)}">{m}{ld}<style>{CSS}</style></head><body>'
+            f'<link rel="canonical" href="{E(canonical)}">{share}{m}{ld}<style>{CSS}</style></head><body>'
             '<header><img src="/logo.svg" alt=""><a href="/">Chronoglobe</a> · <a href="/changes/">Change log</a>'
             ' · <a href="/about.html">About</a></header>'
             f'{body}{NEXT}</body></html>')
@@ -432,7 +454,9 @@ def year_page(y):
     if updated:
         ld['dateModified'] = updated
         meta.append(('citation_date', updated.replace('-', '/')))
-    return page(title, url, ''.join(b), meta, ld)
+    share = share_tags(title, f'{len(names)} named places on one map. Borders are approximate, and every correction is dated and names its sources.',
+                       share_picture(f'img/share/year-{year_slug(y)}.jpg'), f'Map of the world in {fmt_year(y)}, with approximate borders')
+    return page(title, url, ''.join(b), meta, ld, share)
 
 
 def changes_page():

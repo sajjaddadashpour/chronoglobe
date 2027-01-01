@@ -38,7 +38,8 @@ Chronoglobe data licences
      Teotihuacan: the wall paintings (relief-colour.webp) are made from 21 photographs on Wikimedia Commons, 20 CC0 and one CC BY-SA 4.0,
      so the joined pictures are CC BY-SA 4.0; list in public/places/teotihuacan/photos/CREDITS.md. Mexico has its own rules for
      commercial use of its monuments: see docs/places.md. The surfaces come from CC0 scans by Poly Haven.
-   - public/img/places/: pictures of our own 3D places, CC BY-SA 4.0
+   - public/img/places/ and public/img/share/place-*.jpg: pictures of our own 3D places, CC BY-SA 4.0
+   - public/img/share/year-*.jpg: border geometry (GPL-3.0, see 2) drawn over NASA Blue Marble (public domain)
    - public/atlas/: Chronoglobe Atlas data, CC BY 4.0 (github.com/sajjaddadashpour/chronoglobe-atlas)
    - Wikidata facts: CC0
    - Portraits and site photos: each file's own Commons licence, recorded with the file
